@@ -387,19 +387,37 @@
     boss: '<path d="M4 20h16M6 20l-1-11 4 3 3-6 3 6 4-3-1 11"/>', voice: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     focus: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>', wrap: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 15l3-3 2 2 3-4"/>',
     season: '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>', ice: '<path d="M12 2v20M4 6l16 12M20 6L4 18"/>', bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>' };
-  /* Live icons for the home strip (owner 2026-11-29, like the PrepReels card): each acts out its game. CSS (prep-play.css
-     .lv-*) runs them and stops them under reduced motion and Low Power Mode. */
-  var LV = {
-    feed: '<rect x="6" y="3" width="12" height="18" rx="2"/><path class="lv-pop" d="M10 9l4 3-4 3z"/>',
-    spot: '<g class="lv-spin"><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g><circle class="lv-pulse" cx="12" cy="12" r="3"/>',
-    boss: '<path class="lv-bob" d="M4 16h16M6 16l-1-9 4 3 3-6 3 6 4-3-1 9"/><g fill="currentColor" stroke="none"><circle class="lv-life l1" cx="8" cy="20.5" r="1.4"/><circle class="lv-life l2" cx="12" cy="20.5" r="1.4"/><circle class="lv-life l3" cx="16" cy="20.5" r="1.4"/></g>',
-    bolt: '<path class="lv-zap" d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
-    voice: '<path class="lv-eq e1" d="M5 10v4"/><path class="lv-eq e2" d="M9.5 6v12"/><path class="lv-eq e3" d="M14.5 8v8"/><path class="lv-eq e4" d="M19 10v4"/>',
-    focus: '<circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5v0"/><path class="lv-hand" d="M12 13V8.5"/>',
-    wrap: '<rect x="8" y="2.5" width="12" height="16" rx="2.5" opacity=".45"/><g class="lv-fan"><rect x="4" y="5.5" width="12" height="16" rx="2.5"/><path d="M7 16l2.5-2.5 2 2 2.5-3.5"/></g>',
-    season: '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path class="lv-twk" d="M12 7.2v1.6M11.2 8h1.6"/>'
+  /* Play cards as small media cards (owner 2026-11-29, "like PrepReels", option 2): each card has its own colours and a
+     scene that acts out its game. Dark in both themes on purpose, like the PrepReels card. CSS: prep-play.css .pl-*;
+     the scenes stop where they rest under reduced motion and Low Power Mode. */
+  var SC = {
+    feed: '<rect class="pl-ln" x="44" y="3" width="32" height="50" rx="6"/><g class="pl-up"><rect class="pl-fa" x="49" y="9" width="22" height="16" rx="3"/><rect class="pl-fb" x="49" y="29" width="22" height="16" rx="3"/></g>',
+    spot: '<rect class="pl-film" x="20" y="3" width="80" height="50" rx="6"/>' +
+      '<path class="pl-ln" d="M60 9v38M60 15c-9 0-19 2-25 7M60 22c-9 0-19 2-25 7M60 29c-9 0-17 2-23 7M60 15c9 0 19 2 25 7M60 22c9 0 19 2 25 7M60 29c9 0 17 2 23 7"/>' +
+      '<circle class="pl-les" cx="76" cy="32" r="3.2"/><rect class="pl-scan" x="20" y="3" width="2.5" height="50" rx="1"/>' +
+      '<g class="pl-ret"><circle cx="76" cy="32" r="7.5"/><path d="M76 20.5v5M76 38.5v5M64.5 32h5M82.5 32h5"/></g>',
+    boss: '<path class="pl-crown" d="M45 34h30M47 34l-2.5-17 8.5 7 7-12 7 12 8.5-7L73 34"/>' +
+      '<rect class="pl-trk" x="34" y="41" width="52" height="5" rx="2.5"/><rect class="pl-hp" x="34" y="41" width="52" height="5" rx="2.5"/>' +
+      '<g class="pl-lives"><path class="pl-h h1" d="M89 12a2.3 2.3 0 0 1 4.6 0a2.3 2.3 0 0 1 4.6 0c0 2.8-4.6 5.6-4.6 5.6S89 14.8 89 12z"/><path class="pl-h h2" d="M89 21a2.3 2.3 0 0 1 4.6 0a2.3 2.3 0 0 1 4.6 0c0 2.8-4.6 5.6-4.6 5.6S89 23.8 89 21z"/><path class="pl-h h3" d="M89 30a2.3 2.3 0 0 1 4.6 0a2.3 2.3 0 0 1 4.6 0c0 2.8-4.6 5.6-4.6 5.6S89 32.8 89 30z"/></g>',
+    quick: '<circle class="pl-trk2" cx="60" cy="28" r="22"/><circle class="pl-cd" cx="60" cy="28" r="22" pathLength="100"/>' +
+      '<path class="pl-bolt" d="M63 12L50 31h9l-2 13 13-19h-9z"/><path class="pl-spk" d="M30 16l6 4M28 30h7M31 43l6-4M90 16l-6 4M92 30h-7M89 43l-6-4"/>',
+    voice: '<rect class="pl-ln" x="14" y="14" width="10" height="18" rx="5"/><path class="pl-ln" d="M10 27a9 9 0 0 0 18 0M19 36v6"/>' +
+      '<g class="pl-wave"><rect x="38" y="20" width="4" height="16" rx="2"/><rect x="46" y="14" width="4" height="28" rx="2"/><rect x="54" y="8" width="4" height="40" rx="2"/><rect x="62" y="16" width="4" height="24" rx="2"/><rect x="70" y="10" width="4" height="36" rx="2"/><rect x="78" y="18" width="4" height="20" rx="2"/><rect x="86" y="13" width="4" height="30" rx="2"/><rect x="94" y="21" width="4" height="14" rx="2"/><rect x="102" y="24" width="4" height="8" rx="2"/></g>',
+    focus: '<circle class="pl-trk2" cx="60" cy="29" r="21"/><circle class="pl-fill" cx="60" cy="29" r="21" pathLength="100"/>' +
+      '<path class="pl-ln" d="M55 4h10M60 4v4"/><path class="pl-hand" d="M60 29V15"/><circle class="pl-dot" cx="60" cy="29" r="2.4"/>',
+    wrap: '<g class="pl-bars"><rect x="36" y="3" width="14" height="2.4" rx="1.2"/><rect x="53" y="3" width="14" height="2.4" rx="1.2"/><rect x="70" y="3" width="14" height="2.4" rx="1.2"/></g>' +
+      '<g class="pl-prog"><rect class="p1" x="36" y="3" width="14" height="2.4" rx="1.2"/><rect class="p2" x="53" y="3" width="14" height="2.4" rx="1.2"/><rect class="p3" x="70" y="3" width="14" height="2.4" rx="1.2"/></g>' +
+      '<rect class="pl-cb" x="47" y="11" width="32" height="42" rx="5"/><g class="pl-cf"><rect x="41" y="9" width="32" height="44" rx="5"/><path d="M47 42l6-7 5 4 8-11"/></g>',
+    season: '<rect class="pl-t t1" x="30" y="38" width="12" height="15" rx="2"/><rect class="pl-t t2" x="46" y="30" width="12" height="23" rx="2"/><rect class="pl-t t3" x="62" y="22" width="12" height="31" rx="2"/>' +
+      '<rect class="pl-t t4" x="78" y="14" width="12" height="39" rx="2"/><path class="pl-gem" d="M84 2l5 5-5 5-5-5z"/>'
   };
-  function lv(k) { return ic(LV[k]).replace("<svg", '<svg class="lv lv-' + k + '"'); }
+  function scene(k) {
+    return '<span class="pl-sc" aria-hidden="true"><span class="pl-glow"></span><svg viewBox="0 0 120 56" preserveAspectRatio="xMidYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round">' + SC[k] + "</svg></span>";
+  }
+  // One Play card: the shared row (same act, title, text), its icon swapped for the scene.
+  function card(k, act, title, sub) {
+    return H.row(act, "", title, sub).replace('class="pn-row', 'class="pn-row pn-pl pl-' + k).replace('<span class="pn-ri" aria-hidden="true"></span>', scene(k));
+  }
   /* The strip slides itself, a card every 2.6 s and back to the start, so a student sees every game, until they touch it
      (owner 2026-11-29). Once touched it stays still until PrepNucleus is opened again. Not under reduced motion or Low
      Power Mode, not while the strip is off screen or the app is in the background. */
@@ -473,14 +491,14 @@
     var arena = !!(G.PREP_ARENA && G.PREP_ARENA.enabled && G.PREP_ARENA.enabled());
     // A sideways strip of cards (prep.css .pn-strip). Swipe feed is PrepReels now (reels()); its row stays only without it.
     return '<h2 class="pn-h">Play</h2><div class="pn-group pn-strip">' +
-      (reels() ? "" : H.row("v-feed", lv("feed"), "Swipe feed", "Questions, pearls and images, one swipe each")) +
-      H.row("v-spot", lv("spot"), "Spot diagnosis of the day", sp ? (sp.ok ? "Right in " + (sp.ms / 1000).toFixed(1) + " s today" : "Done for today") + " · see the board" : "One image, 10 seconds") +
-      H.row("v-boss", lv("boss"), "Boss battles", (beaten ? beaten + " beaten · " : "") + BOSS_N + " hard questions, " + BOSS_LIVES + " lives") +
-      H.row("v-quick", lv("bolt"), "Quick fire", "One question, right now") +
-      H.row("v-voice", lv("voice"), "Voice mode", "Hear the question, say the answer") +
-      (G.PREP_FOCUS ? H.row("v-focus", lv("focus"), "Focus", G.PREP_FOCUS.rowSub(H)) : H.row("v-focus", lv("focus"), "Focus room", focusOn() ? "In session: " + focusLeft() + " min left" : "A timed session with others studying now")) +
-      H.row("v-wrap", lv("wrap"), "Wrapped", "Your month in cards, ready to share") +
-      (arena ? H.row("v-season", lv("season"), "Season", "8-week league, Bronze to Diamond") : "") + "</div>";
+      (reels() ? "" : card("feed", "v-feed", "Swipe feed", "Questions, pearls and images, one swipe each")) +
+      card("spot", "v-spot", "Spot diagnosis of the day", sp ? (sp.ok ? "Right in " + (sp.ms / 1000).toFixed(1) + " s today" : "Done for today") + " · see the board" : "One image, 10 seconds") +
+      card("boss", "v-boss", "Boss battles", (beaten ? beaten + " beaten · " : "") + BOSS_N + " hard questions, " + BOSS_LIVES + " lives") +
+      card("quick", "v-quick", "Quick fire", "One question, right now") +
+      card("voice", "v-voice", "Voice mode", "Hear the question, say the answer") +
+      (G.PREP_FOCUS ? card("focus", "v-focus", "Focus", G.PREP_FOCUS.rowSub(H)) : card("focus", "v-focus", "Focus room", focusOn() ? "In session: " + focusLeft() + " min left" : "A timed session with others studying now")) +
+      card("wrap", "v-wrap", "Wrapped", "Your month in cards, ready to share") +
+      (arena ? card("season", "v-season", "Season", "8-week league, Bronze to Diamond") : "") + "</div>";
   }
   // Streak freezes are a status, not a game: home shows the row with the progress figures.
   function freezeTick() {

@@ -1,7 +1,7 @@
 /* PrepNucleus home: live Play icons, the strip sliding itself, and the three IQoach home looks (owner 2026-11-29).
  * What must hold: every Play strip card has its live icon; the strip slides by itself and stops for good once touched,
  * and stays still under reduced motion; IQoach looks a, b and c (smd_ky_home) are one compact card each with the three
- * group counts, open the full IQoach screen on tap, and fit 390 px. No smd_ky_home keeps the full section.
+ * group counts, open the full IQoach screen on tap, and fit 390 px. Unset is look b (owner pick); "full" is the old section.
  * USAGE: node test/run-prep-home-live-ui.mjs   (CHROME=<path>; SHOTS=<dir>)
  */
 import { spawn } from "node:child_process";
@@ -87,12 +87,26 @@ try {
   // 1. Live icons and the strip sliding itself.
   await openHome("");
   const acts = ["v-spot", "v-boss", "v-quick", "v-voice", "v-focus", "v-wrap"];
-  for (const a of acts) ok(await ev(`return !!document.querySelector('#smdPrep .pn-strip [data-act="${a}"] svg.lv');`) === true, a + " has a live icon");
-  ok(await ev(`var z=document.querySelector("#smdPrep .lv-spot .lv-spin"); return !!z && getComputedStyle(z).animationName === "lv-spin";`) === true, "the spot crosshair turns");
-  ok(await ev(`return !!document.querySelector("#smdPrep .pn-strip .lv-focus .lv-hand");`) === true, "Focus shows a sweeping hand");
+  for (const a of acts) ok(await ev(`var c=document.querySelector('#smdPrep .pn-strip [data-act="${a}"]'); return !!c && c.classList.contains("pn-pl") && !!c.querySelector(".pl-sc svg");`) === true, a + " is a media card with its scene");
+  ok(await ev(`var z=document.querySelector("#smdPrep .pl-spot .pl-ret"); return !!z && getComputedStyle(z).animationName === "pl-lock";`) === true, "spot: the reticle locks onto the lesion");
+  ok(await ev(`var z=document.querySelector("#smdPrep .pl-boss .pl-hp"); return !!z && getComputedStyle(z).animationName === "pl-hp";`) === true, "boss: the health bar drains");
+  ok(await ev(`return getComputedStyle(document.querySelector("#smdPrep .pl-spot")).backgroundColor === "rgb(21, 21, 27)" && getComputedStyle(document.querySelector("#smdPrep .pl-spot .pn-rb b")).color === "rgb(255, 255, 255)";`) === true, "cards are dark with white titles in the light theme too");
   await ev(`document.querySelector("#smdPrep .pn-home > .pn-strip").scrollIntoView({block:"center"}); return 1;`);
   ok(await until(`return document.querySelector("#smdPrep .pn-home > .pn-strip").scrollLeft > 20;`, 7000), "the strip slides on by itself");
   await sleep(300); await shot("strip-sliding");
+  // REC=<dir>: about 10 s of frames of IQoach and the Play strip (light theme) for a screen recording.
+  if (process.env.REC) {
+    await theme(true);
+    await ev(`var s=document.querySelector("#smdPrep .pn-home > .pn-strip"); s.scrollLeft=0; var k=document.querySelector("#smdPrep .ky-home"); (k||s).scrollIntoView({block:"start"}); document.querySelector("#smdPrep .pn-body, #smdPrep .pn-home").scrollTop -= 90; return 1;`);
+    await sleep(200);
+    const box = JSON.parse(await ev(`var a=(document.querySelector("#smdPrep .ky-home")||document.querySelector("#smdPrep .pn-home > .pn-strip")).getBoundingClientRect(), b=document.querySelector("#smdPrep .pn-home > .pn-strip").getBoundingClientRect(); return JSON.stringify({ y: Math.max(0, a.top - 14), h: Math.min(innerHeight, b.bottom + 18) - Math.max(0, a.top - 14) });`));
+    const t0 = Date.now(); let n = 0;
+    while (Date.now() - t0 < 10500) {
+      const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 88, clip: { x: 0, y: box.y, width: 390, height: box.h, scale: 2 } });
+      if (r.result) fs.writeFileSync(join(process.env.REC, "f" + String(n++).padStart(4, "0") + ".jpg"), Buffer.from(r.result.data, "base64"));
+    }
+    console.log("REC " + n + " frames in " + (Date.now() - t0) + " ms");
+  }
   await ev(`var s=document.querySelector("#smdPrep .pn-home > .pn-strip"); s.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true})); window.__x0=s.scrollLeft; return 1;`);
   await sleep(6000);
   ok(await ev(`return Math.abs(document.querySelector("#smdPrep .pn-home > .pn-strip").scrollLeft - window.__x0) < 2;`) === true, "a touch stops it: it stays where the student left it");
@@ -104,12 +118,14 @@ try {
   await ev(`document.querySelector("#smdPrep .pn-home > .pn-strip").scrollIntoView({block:"center"}); return 1;`);
   await sleep(6000);
   ok(await ev(`return document.querySelector("#smdPrep .pn-home > .pn-strip").scrollLeft === 0;`) === true, "reduced motion: the strip does not slide");
-  ok(await ev(`return getComputedStyle(document.querySelector("#smdPrep .lv-spot .lv-spin")).animationName === "none";`) === true, "reduced motion: the icons are still");
+  ok(await ev(`return getComputedStyle(document.querySelector("#smdPrep .pl-spot .pl-ret")).animationName === "none";`) === true, "reduced motion: the scenes are still");
   await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
 
   // 2. IQoach: no choice keeps the full section; a, b, c are one compact card that opens the full screen.
   await openHome("");
-  ok(await ev(`return !!document.querySelector("#smdPrep .pn-home .ky-sec") && !document.querySelector("#smdPrep .ky-home");`) === true, "no smd_ky_home: the full IQoach section as before");
+  ok(await ev(`return !!document.querySelector("#smdPrep .pn-home .ky-home.ky-b") && !document.querySelector("#smdPrep .pn-home .ky-sec");`) === true, "no smd_ky_home: look b, the rising bars (owner pick)");
+  await openHome("full");
+  ok(await ev(`return !!document.querySelector("#smdPrep .pn-home .ky-sec") && !document.querySelector("#smdPrep .ky-home");`) === true, "smd_ky_home=full: the full IQoach section as before");
   const fullH = await ev(`return Math.round(document.querySelector("#smdPrep .pn-home .ky-sec").getBoundingClientRect().height);`);
   for (const look of ["a", "b", "c"]) {
     for (const light of [true, false]) {

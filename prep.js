@@ -1851,7 +1851,8 @@
   /* IQoach on home (owner 2026-11-29: the full section ate the screen and nobody understood it). A compact card in one
      of three looks, chosen by localStorage smd_ky_home ("a", "b", "c"; anything else keeps the full section). The
      mark's three rising bars stand for the three groups. A tap opens the full IQoach screen (renderKy). */
-  function kyLook() { try { var v = G.localStorage.getItem("smd_ky_home"); return v === "a" || v === "b" || v === "c" ? v : ""; } catch (e) { return ""; } }
+  // Owner picked "b", the rising bars (2026-11-29): the default. "full" brings the old section back; "a" and "c" stay.
+  function kyLook() { try { var v = G.localStorage.getItem("smd_ky_home"); if (v === "full") return ""; return v === "a" || v === "c" ? v : "b"; } catch (e) { return "b"; } }
   function coachHomeHtml() {
     var look = kyLook(), CO = G.PREP_COACH;
     if (!look || !CO) return coachSecHtml("home");
