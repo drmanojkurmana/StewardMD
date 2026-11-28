@@ -81,3 +81,32 @@
 .pn-root .pv-tap { margin-top: 18px; font-size: 14px; color: var(--pn-hero-mut); }
 .pn-root .pv-share { align-items: stretch; }
 .pn-root .pv-share .pn-btn { margin-top: 6px; }
+
+/* Live icons on the home Play strip (prep-play.js LV, owner 2026-11-29). Each acts out its game; staggered so they do
+   not all move at once. Still under reduced motion and Low Power Mode. */
+.pn-root .lv * { transform-box: fill-box; transform-origin: center; }
+.pn-root .lv-spot .lv-spin { animation: lv-spin 6s linear infinite; }
+.pn-root .lv-spot .lv-pulse { animation: lv-pulse 1.6s ease-in-out infinite; }
+.pn-root .lv-boss .lv-bob { transform-origin: bottom; animation: lv-bob 2.4s ease-in-out infinite; }
+.pn-root .lv-boss .lv-life { animation: lv-life 4.8s steps(1, end) infinite; }
+.pn-root .lv-boss .l2 { animation-delay: -1.6s; }
+.pn-root .lv-boss .l3 { animation-delay: -3.2s; }
+.pn-root .lv-bolt .lv-zap { animation: lv-zap 2.2s ease-in-out infinite; }
+.pn-root .lv-voice .lv-eq { animation: lv-eq 1s ease-in-out infinite; }
+.pn-root .lv-voice .e2 { animation-delay: -.3s; }
+.pn-root .lv-voice .e3 { animation-delay: -.6s; }
+.pn-root .lv-voice .e4 { animation-delay: -.15s; }
+.pn-root .lv-focus .lv-hand { transform-box: view-box; transform-origin: 12px 13px; animation: lv-spin 4s linear infinite; }
+.pn-root .lv-wrap .lv-fan { transform-origin: 30% 100%; animation: lv-fan 3s ease-in-out infinite; }
+.pn-root .lv-season .lv-twk { animation: lv-twk 2.6s ease-in-out infinite; }
+.pn-root .lv-feed .lv-pop { animation: lv-pulse 1.8s ease-in-out infinite; }
+@keyframes lv-spin { to { transform: rotate(360deg); } }
+@keyframes lv-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(.55); } }
+@keyframes lv-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px) scaleY(1.04); } }
+@keyframes lv-life { 0% { opacity: 1; } 66% { opacity: .2; } }
+@keyframes lv-zap { 0%, 60%, 100% { opacity: 1; transform: none; } 66% { opacity: .35; transform: scale(.9); } 72% { opacity: 1; transform: scale(1.12); } 80% { transform: none; } }
+@keyframes lv-eq { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.4); } }
+@keyframes lv-fan { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-9deg) translateX(-1px); } }
+@keyframes lv-twk { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { .pn-root .lv * { animation: none !important; } }
+html.smd-low-power .pn-root .lv * { animation: none !important; }

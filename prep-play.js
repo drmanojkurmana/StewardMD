@@ -387,6 +387,46 @@
     boss: '<path d="M4 20h16M6 20l-1-11 4 3 3-6 3 6 4-3-1 11"/>', voice: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     focus: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>', wrap: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 15l3-3 2 2 3-4"/>',
     season: '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>', ice: '<path d="M12 2v20M4 6l16 12M20 6L4 18"/>', bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>' };
+  /* Live icons for the home strip (owner 2026-11-29, like the PrepReels card): each acts out its game. CSS (prep-play.css
+     .lv-*) runs them and stops them under reduced motion and Low Power Mode. */
+  var LV = {
+    feed: '<rect x="6" y="3" width="12" height="18" rx="2"/><path class="lv-pop" d="M10 9l4 3-4 3z"/>',
+    spot: '<g class="lv-spin"><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g><circle class="lv-pulse" cx="12" cy="12" r="3"/>',
+    boss: '<path class="lv-bob" d="M4 16h16M6 16l-1-9 4 3 3-6 3 6 4-3-1 9"/><g fill="currentColor" stroke="none"><circle class="lv-life l1" cx="8" cy="20.5" r="1.4"/><circle class="lv-life l2" cx="12" cy="20.5" r="1.4"/><circle class="lv-life l3" cx="16" cy="20.5" r="1.4"/></g>',
+    bolt: '<path class="lv-zap" d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    voice: '<path class="lv-eq e1" d="M5 10v4"/><path class="lv-eq e2" d="M9.5 6v12"/><path class="lv-eq e3" d="M14.5 8v8"/><path class="lv-eq e4" d="M19 10v4"/>',
+    focus: '<circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 5v0"/><path class="lv-hand" d="M12 13V8.5"/>',
+    wrap: '<rect x="8" y="2.5" width="12" height="16" rx="2.5" opacity=".45"/><g class="lv-fan"><rect x="4" y="5.5" width="12" height="16" rx="2.5"/><path d="M7 16l2.5-2.5 2 2 2.5-3.5"/></g>',
+    season: '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path class="lv-twk" d="M12 7.2v1.6M11.2 8h1.6"/>'
+  };
+  function lv(k) { return ic(LV[k]).replace("<svg", '<svg class="lv lv-' + k + '"'); }
+  /* The strip slides itself, a card every 2.6 s and back to the start, so a student sees every game, until they touch it
+     (owner 2026-11-29). Once touched it stays still until PrepNucleus is opened again. Not under reduced motion or Low
+     Power Mode, not while the strip is off screen or the app is in the background. */
+  var SLIDE = { touched: false, t: 0 };
+  function still() {
+    try { if (G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches) return true; } catch (e) {}
+    var de = G.document && G.document.documentElement;
+    return !!(de && de.classList && de.classList.contains("smd-low-power"));
+  }
+  function homeMounted(h) {
+    H = h;
+    if (SLIDE.t) { clearInterval(SLIDE.t); SLIDE.t = 0; }
+    var doc = G.document, root = doc && doc.getElementById("smdPrep"), strip = root && root.querySelector(".pn-home > .pn-strip");
+    if (!strip || SLIDE.touched || still()) return;
+    var vis = true, io = null;
+    function stop() { SLIDE.touched = true; if (SLIDE.t) { clearInterval(SLIDE.t); SLIDE.t = 0; } if (io) io.disconnect(); }
+    ["pointerdown", "touchstart", "wheel", "keydown"].forEach(function (e) { strip.addEventListener(e, stop, { passive: true }); });
+    if (G.IntersectionObserver) { io = new G.IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; }, { threshold: 0.6 }); io.observe(strip); }
+    SLIDE.t = setInterval(function () {
+      if (!strip.isConnected) { clearInterval(SLIDE.t); SLIDE.t = 0; if (io) io.disconnect(); return; }
+      if (!vis || doc.hidden || still()) return;
+      var c = strip.children, max = strip.scrollWidth - strip.clientWidth, x = strip.scrollLeft;
+      if (max <= 4 || c.length < 2) return;
+      var step = c[1].offsetLeft - c[0].offsetLeft, to = x >= max - 4 ? 0 : Math.min(max, x + step);
+      try { strip.scrollTo({ left: to, behavior: "smooth" }); } catch (e) { strip.scrollLeft = to; }
+    }, 2600);
+  }
   function user() { try { var a = G.SMD_AUTH || (G.firebase && G.firebase.auth && G.firebase.auth()); return a && a.currentUser; } catch (e) { return null; } }
   function joinedHere() { try { return G.localStorage.getItem("smd_prep_arena_in") === "1"; } catch (e) { return false; } }
   function api(method, path, body) {
@@ -433,14 +473,14 @@
     var arena = !!(G.PREP_ARENA && G.PREP_ARENA.enabled && G.PREP_ARENA.enabled());
     // A sideways strip of cards (prep.css .pn-strip). Swipe feed is PrepReels now (reels()); its row stays only without it.
     return '<h2 class="pn-h">Play</h2><div class="pn-group pn-strip">' +
-      (reels() ? "" : H.row("v-feed", ic(IC.feed), "Swipe feed", "Questions, pearls and images, one swipe each")) +
-      H.row("v-spot", ic(IC.spot), "Spot diagnosis of the day", sp ? (sp.ok ? "Right in " + (sp.ms / 1000).toFixed(1) + " s today" : "Done for today") + " · see the board" : "One image, 10 seconds") +
-      H.row("v-boss", ic(IC.boss), "Boss battles", (beaten ? beaten + " beaten · " : "") + BOSS_N + " hard questions, " + BOSS_LIVES + " lives") +
-      H.row("v-quick", ic(IC.bolt), "Quick fire", "One question, right now") +
-      H.row("v-voice", ic(IC.voice), "Voice mode", "Hear the question, say the answer") +
-      (G.PREP_FOCUS ? H.row("v-focus", ic(IC.focus), "Focus", G.PREP_FOCUS.rowSub(H)) : H.row("v-focus", ic(IC.focus), "Focus room", focusOn() ? "In session: " + focusLeft() + " min left" : "A timed session with others studying now")) +
-      H.row("v-wrap", ic(IC.wrap), "Wrapped", "Your month in cards, ready to share") +
-      (arena ? H.row("v-season", ic(IC.season), "Season", "8-week league, Bronze to Diamond") : "") + "</div>";
+      (reels() ? "" : H.row("v-feed", lv("feed"), "Swipe feed", "Questions, pearls and images, one swipe each")) +
+      H.row("v-spot", lv("spot"), "Spot diagnosis of the day", sp ? (sp.ok ? "Right in " + (sp.ms / 1000).toFixed(1) + " s today" : "Done for today") + " · see the board" : "One image, 10 seconds") +
+      H.row("v-boss", lv("boss"), "Boss battles", (beaten ? beaten + " beaten · " : "") + BOSS_N + " hard questions, " + BOSS_LIVES + " lives") +
+      H.row("v-quick", lv("bolt"), "Quick fire", "One question, right now") +
+      H.row("v-voice", lv("voice"), "Voice mode", "Hear the question, say the answer") +
+      (G.PREP_FOCUS ? H.row("v-focus", lv("focus"), "Focus", G.PREP_FOCUS.rowSub(H)) : H.row("v-focus", lv("focus"), "Focus room", focusOn() ? "In session: " + focusLeft() + " min left" : "A timed session with others studying now")) +
+      H.row("v-wrap", lv("wrap"), "Wrapped", "Your month in cards, ready to share") +
+      (arena ? H.row("v-season", lv("season"), "Season", "8-week league, Bronze to Diamond") : "") + "</div>";
   }
   // Streak freezes are a status, not a game: home shows the row with the progress figures.
   function freezeTick() {
@@ -1233,5 +1273,5 @@
   // A focus session that outlives a closed PrepNucleus picks its heartbeat back up on the next open.
   function bind(h) { H = h; if (focusOn() && !P.focusT) P.focusT = G.setInterval(focusTick, 60e3); if (G.PREP_FOCUS) G.PREP_FOCUS.bind(h); }
 
-  G.PREP_PLAY = { act: act, back: back, leave: leave, open: open, bind: bind, homeHtml: function (h) { bind(h); return homeHtml(h); }, freezeRow: freezeRow, mnHtml: mnHtml, noteAnswer: noteAnswer, _pure: PURE, _p: P };
+  G.PREP_PLAY = { act: act, back: back, leave: leave, open: open, bind: bind, homeHtml: function (h) { bind(h); return homeHtml(h); }, homeMounted: homeMounted, freezeRow: freezeRow, mnHtml: mnHtml, noteAnswer: noteAnswer, _pure: PURE, _p: P };
 })(typeof window !== "undefined" ? window : this);

@@ -1848,6 +1848,53 @@
     if (grouped.length && G.PREP_ASK) h += askBtn("kyAsk", "Ask MaiK about my " + K.NAME + " pattern", "").replace("pa-ask", "pa-ask ky-ask");
     return h + "</section>";
   }
+  /* IQoach on home (owner 2026-11-29: the full section ate the screen and nobody understood it). A compact card in one
+     of three looks, chosen by localStorage smd_ky_home ("a", "b", "c"; anything else keeps the full section). The
+     mark's three rising bars stand for the three groups. A tap opens the full IQoach screen (renderKy). */
+  function kyLook() { try { var v = G.localStorage.getItem("smd_ky_home"); return v === "a" || v === "b" || v === "c" ? v : ""; } catch (e) { return ""; } }
+  function coachHomeHtml() {
+    var look = kyLook(), CO = G.PREP_COACH;
+    if (!look || !CO) return coachSecHtml("home");
+    var K = CO.KYIQ, s = load(), exam = coachExam(s), td = today(), psubs = planSubjects();
+    var view = coachView(s, exam), due = CO.dueToday(s, td).coach;
+    if (psubs && psubs.length) {
+      var keep = {}; psubs.forEach(function (sb) { keep[sb.id] = 1; });
+      due = due.filter(function (t) { var sid = String(t || "").split("|")[0]; return !sid || !!keep[sid]; });
+    }
+    var n = { reread: 0, revise: 0, ready: 0, fresh: 0 };
+    view.topics.forEach(function (x) { if (n[x.group] != null) n[x.group]++; });
+    var grouped = n.reread + n.revise + n.ready, nd = due.length;
+    var dueTxt = nd ? nd + " due today" : "Nothing due today";
+    var hint = grouped ? "What to revise next, from your own answers" : "Answer " + K.MIN_N + " questions on a topic and IQoach sorts it for you";
+    var lbl = esc(K.NAME) + ". " + dueTxt + ". Read again " + n.reread + ", just revise " + n.revise + ", exam ready " + n.ready + ". Open IQoach";
+    var open = '<button type="button" class="ky-home ky-' + look + '" data-act="kyOpen" aria-label="' + lbl + '">';
+    // The mark on its own deep tile in both themes: the bright version reads, and it is the card's face (owner: "that's a really cool icon").
+    function tile(px) { return '<span class="ky-mt" style="width:' + px + "px;height:" + px + 'px"><img src="/prep/art/knowyouriq-mark-80.webp" srcset="/prep/art/knowyouriq-mark-80.webp 1x, /prep/art/knowyouriq-mark-120.webp 2x" alt="" width="' + Math.round(px * 0.86) + '" height="' + Math.round(px * 0.86) + '" decoding="async"></span>'; }
+    if (look === "c") {
+      var line = nd ? dueTxt : grouped ? n.reread + " to read again · " + n.ready + " exam ready" : hint;
+      if (!nd && n.fresh) line += " · " + n.fresh + " topic" + (n.fresh === 1 ? "" : "s") + " need " + K.MIN_N + " answers";
+      return open + tile(48) + '<span class="ky-hb"><b>' + esc(K.NAME) + "</b><small>" + esc(line) + "</small></span>" + ico("chev").replace("<svg", '<svg class="ky-hc"') + "</button>";
+    }
+    var head = tile(look === "a" ? 56 : 52) + '<span class="ky-hb"><b>' + esc(K.NAME) + "</b><small>" + esc(hint) + "</small></span>" +
+      '<span class="ky-due-b' + (nd ? " on" : "") + '">' + (nd ? "<b>" + nd + "</b> due" : "None due") + "</span>";
+    if (look === "a") {
+      return open + '<span class="ky-hh">' + head + '</span><span class="ky-cts">' +
+        [["reread", "Read again"], ["revise", "Just revise"], ["ready", "Exam ready"]].map(function (g) {
+          return '<span class="ky-ct ky-g-' + g[0] + '"><b>' + n[g[0]] + "</b>" + g[1] + "</span>";
+        }).join("") + "</span></button>";
+    }
+    // b: the counts as the mark's three rising bars (grey, gold, grey), height by share, the label under each.
+    var mx = Math.max(1, n.reread, n.revise, n.ready);
+    return open + '<span class="ky-hh">' + head + '</span><span class="ky-bars">' +
+      [["reread", "Read again", 14], ["revise", "Just revise", 20], ["ready", "Exam ready", 26]].map(function (g) {
+        var h = Math.round(g[2] + 36 * n[g[0]] / mx);
+        return '<span class="ky-bar ky-g-' + g[0] + '"><i style="height:' + h + 'px"></i><b>' + n[g[0]] + "</b><small>" + g[1] + "</small></span>";
+      }).join("") + "</span>" + (n.fresh ? '<span class="ky-fr">' + n.fresh + " more topic" + (n.fresh === 1 ? " needs " : "s need ") + K.MIN_N + " answers first</span>" : "") + "</button>";
+  }
+  function renderKy() {
+    var K = G.PREP_COACH && G.PREP_COACH.KYIQ;
+    paint(bar(K ? esc(K.NAME) : "IQoach", K ? esc(K.TAGLINE) : "", "back") + '<div class="pn-body pn-ky">' + coachSecHtml("home") + "</div>");
+  }
   /* coachResultHtml(r): this run's confidence outcomes (honest counts) plus where to revise first. */
   function coachResultHtml(r) {
     if (insightOn() && r && r.items) { var ih = insightHtml(r); if (ih) return ih; }
@@ -2112,7 +2159,7 @@
       (G.STUDY ? G.STUDY.homeRow(HOST) : "") +
       "</div>" +
       // IQoach (My coaching): due today, groups, pairs and Ask MaiK. Nothing without the coach file.
-      coachSecHtml("home") +
+      coachHomeHtml() +
       (G.PREP_PLAY ? G.PREP_PLAY.homeHtml(HOST) : "") +
       psHomeHtml(s) +
       (scope ? ssHomeSubjects(scope, subs, known) :
@@ -2127,6 +2174,7 @@
       '<p class="pn-note">Practice and progress stay on this device.</p></div>');
     if (arena) G.PREP_ARENA.homeMounted(HOST);
     if (G.PrepPro) G.PrepPro.homeMounted(HOST);
+    if (G.PREP_PLAY && G.PREP_PLAY.homeMounted) G.PREP_PLAY.homeMounted(HOST);
     Promise.all(subs.map(function (sb) { return loadIndex(sb.id); })).then(function () {
       if (!st.open || st.stack[st.stack.length - 1] !== renderHome) return;
       var grid = root.querySelector("#pnGrid");
@@ -4707,6 +4755,7 @@
       st.kySecInfo = !st.kySecInfo; return rerender();
     }
     if (a === "kyAsk") { coachAskOpen(); return; }
+    if (a === "kyOpen") return push(renderKy);
     if (a === "kyDueRun" || a === "kyPairT") return kyTopicRun(b.getAttribute("data-t"));
     if (a === "kyPairQ") return kyPairRun(b.getAttribute("data-t"), b.getAttribute("data-q"));
     if (a === "qgrid") return openGrid();
