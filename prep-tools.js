@@ -1,11 +1,11 @@
 /* PrepNucleus study tools (owner 2026-10-30): cross out options, a note on any question, My notebook (notes and
-   questions marked in tests), how other students answered, anonymous practice statistics and Reset progress.
+   questions marked for review), how other students answered, anonymous practice statistics and Reset progress.
    window.PREP_TOOLS. ES5. Loaded by prep-loader.js after prep.js (optional: without it every screen renders as before);
    draws through PREP._host. prep.js forwards every data-act starting "x-" here and asks back() first.
 
    Store (smd_prep_v1; prep-sync.js syncs qn and mk as last-writer-wins maps, like bm):
      qn[id] = [subject, module, note text, saved ms, stem (first 140 chars)]   a note on any question
-     mk[id] = [subject, module, marked ms, stem]                               a question marked for review in a test
+     mk[id] = [subject, module, marked ms, stem]                               a question marked for review (test or practice)
    Run state: r.strike[i] = { optionIndex: 1 } (cross-outs, this run only; answering a struck option is allowed).
 
    How others answered: GET /api/prep/stats?pct=1&ids= (functions/api/prep/stats.js). The server returns an item only
@@ -195,13 +195,13 @@
   /* ---------- My notebook ---------- */
   function notebookRow(h) {
     H = h; var s = store(), n = Object.keys(s.qn || {}).length, m = Object.keys(s.mk || {}).length;
-    return H.row("x-notebook", ic(IC.book), "My notebook", (n || m) ? H.fmt(n) + (n === 1 ? " note" : " notes") + " · " + H.fmt(m) + " marked in tests" : "Your notes and questions marked in tests");
+    return H.row("x-notebook", ic(IC.book), "My notebook", (n || m) ? H.fmt(n) + (n === 1 ? " note" : " notes") + " · " + H.fmt(m) + " marked for review" : "Your notes and questions marked for review");
   }
   function renderNotebook() {
     var s = store(), tab = T.nb, map = tab === "notes" ? (s.qn || {}) : (s.mk || {}), k = tab === "notes" ? 3 : 2;
     var ids = Object.keys(map).sort(function (a, b) { return (map[b][k] || 0) - (map[a][k] || 0); });
     var nN = Object.keys(s.qn || {}).length, nM = Object.keys(s.mk || {}).length;
-    var tabs = '<div class="pn-wrap pn-seg4 px-tabs" role="tablist" aria-label="Notebook">' + [["notes", "Notes", nN], ["marked", "Marked in tests", nM]].map(function (x) {
+    var tabs = '<div class="pn-wrap pn-seg4 px-tabs" role="tablist" aria-label="Notebook">' + [["notes", "Notes", nN], ["marked", "Marked for review", nM]].map(function (x) {
       return '<button type="button" role="tab" class="pn-chip' + (tab === x[0] ? " on" : "") + '" aria-selected="' + (tab === x[0]) + '" data-act="x-nbtab" data-v="' + x[0] + '">' + x[1] + " (" + x[2] + ")</button>";
     }).join("") + "</div>";
     var list = ids.length ? '<ul class="px-list">' + ids.slice(0, 300).map(function (id) {
@@ -209,7 +209,7 @@
       return '<li class="pn-panel"><p class="pn-mut pn-small">' + esc(subjName(x[0])) + " · " + esc(dayMonth(x[k])) + "</p>" + (st ? '<p class="px-q">' + esc(st) + "</p>" : "") +
         (tab === "notes" ? '<p class="px-nt">' + esc(x[2]).replace(/\n/g, "<br>") + "</p>" : "") +
         '<div class="pn-navrow"><button type="button" class="pn-btn sm" data-act="x-nbone" data-v="' + esc(id) + '">Practise</button><button type="button" class="pn-link" data-act="x-nbdel" data-v="' + esc(id) + '">' + (tab === "notes" ? "Delete note" : "Remove") + "</button></div></li>";
-    }).join("") + "</ul>" : '<p class="pn-mut px-empty">' + (tab === "notes" ? "No notes yet. Tap the pencil on any question to write one." : "Nothing marked. Questions you mark for review in a timed test land here.") + "</p>";
+    }).join("") + "</ul>" : '<p class="pn-mut px-empty">' + (tab === "notes" ? "No notes yet. Tap the pencil on any question to write one." : "Nothing marked. Questions you mark for review in a test or practice land here.") + "</p>";
     var can = ids.some(function (id) { return map[id][0] && map[id][0] !== "deck"; });
     H.paint(H.bar("My notebook", "", "back") + '<div class="pn-body px-nb-body">' + tabs +
       (can ? '<button type="button" class="pn-btn pri" data-act="x-nbrun">' + H.ico("play") + " Practise these (" + Math.min(50, ids.length) + ")</button>" : "") + list + "</div>");
@@ -343,7 +343,7 @@
     if (a === "x-nbtab") { T.nb = v === "marked" ? "marked" : "notes"; return H.rerender(); }
     if (a === "x-nbdel") { var s = store(); if (T.nb === "notes") { if (s.qn) delete s.qn[v]; } else if (s.mk) delete s.mk[v]; H.save(); return H.rerender(); }
     if (a === "x-nbone") return practise([v], "My notebook");
-    if (a === "x-nbrun") { var m = T.nb === "notes" ? store().qn || {} : store().mk || {}; return practise(Object.keys(m), T.nb === "notes" ? "My notes" : "Marked in tests"); }
+    if (a === "x-nbrun") { var m = T.nb === "notes" ? store().qn || {} : store().mk || {}; return practise(Object.keys(m), T.nb === "notes" ? "My notes" : "Marked for review"); }
     if (a === "x-data") return H.push(renderData);
     if (a === "x-stats") { try { G.localStorage.setItem(STATS, statsChoice() === "1" ? "0" : "1"); } catch (e) {} return H.rerender(); }
     if (a === "x-rsub") { T.rs.sid = T.rs.sid === v ? "" : v; if (v !== "*") T.rs.tests = false; return H.rerender(); }
@@ -355,7 +355,7 @@
   // Called by prep.js: a finished test's marks, and leaving PrepNucleus (send what is queued).
   function finished(h, r) {
     H = h;
-    if (r && r.mode === "exam" && r.mark && noteMarks(store(), r.items, r.mark, Date.now())) H.save();
+    if (r && r.mark && noteMarks(store(), r.items, r.mark, Date.now())) H.save();
     flush();
   }
   function bind(h) { H = h; }

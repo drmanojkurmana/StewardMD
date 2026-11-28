@@ -67,6 +67,25 @@ FSRS-6 spaced review through `specialty-core.js`. Students can also turn their o
 - Share IDs: `prep-ids.js` + `prep-ids.css` (optional), `tools/prep-ids.mjs` (fetch, build, verify, publish the
   `v1/ids/` index). See "Share IDs".
 
+## Done ticks and Mark in Learning Mode (2026-11-28, `?v=prep203`)
+Owner: "anything once read must have a tick"; old PYQ sets and daily sets show done once all MCQs are done, redo allowed;
+Mark for review in tests and practice.
+- **Store `dn`** (`{ key: ms }`, synced as a last-writer-wins map in `prep-sync.js` MAPS). `HOST.run(items, mode, title,
+  { doneKey, onDone })`; `finish()` stamps `s.dn[doneKey]` when `doneRun(r)` (pure): a test once submitted, practice only
+  when every question (bar `_gone`) was answered or timed out. A redo stamps it again.
+- **Keys:** `y:<paper>` (PYQ paper, timed or practice), `y:<paper>/<subject>` (setup sheet, only when every question of
+  the subject was chosen), `ym:<module>` (module PYQs), `ys:<paper>` (NEET-SS oncology papers). 30-day plan days use
+  `onDone` to set `store.ys.done[n]` (the manual "Mark day done" stays).
+- **Drawn:** `HOST.doneTick(on)` (`.pn-donetk`, green filled check before the chevron) and `HOST.row(..., done)`; lesson
+  rows (`prep-lessons.js rowHtml`, "Read · read again or take the questions"), Learn subject rows (all read), Find lesson
+  rows, PYQ papers list and subject rows, paper panel line `.pn-donel` "Done on <d Mon>. You can redo it any time.", the
+  module PYQ chip, NEET-SS papers and plan days. Daily 10 ("Done today") and fixed papers already had theirs.
+- **Mark in Learning Mode:** a Mark button beside Next once the answer shows (not in Arena runs); marks from practice go to
+  My notebook too (`prep-tools.js finished` no longer exam-only); notebook tab and setup filter renamed "Marked for review".
+  Result review gains a "Marked" filter when any question was marked.
+- **Tests:** `test/prep-done.test.mjs`; `test/run-prep-pyq-ui.mjs` (Mark beside Next, Marked filter, Done on line, list
+  tick). The pyq/tools/lessons UI runners had 5/3/41 failures before this change in this container (same list after).
+
 ## Startup clip (2026-11-26, `prep-startup.js?v=pnstart3`, loader `prep199`)
 Owner supplied two silent intro clips (cosmos to cell to logo on cream). `prep/startup/prep-startup-v.mp4` (1512x2688,
 7.8 s) plays in portrait, `-h.mp4` (2688x1512, 6.35 s) in landscape; HEVC (`hvc1`) CRF 22, 60 fps, no audio, VMAF about 96

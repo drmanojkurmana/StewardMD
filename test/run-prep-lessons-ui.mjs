@@ -257,7 +257,7 @@ try {
   ok(await until(`return !!document.querySelector("#smdPrep .pn-lsn-fin");`, 3000) && !/\+/.test(await ev(`return document.querySelector("#smdPrep .pn-lsn-xp").textContent;`)), "a second finish earns no XP");
   ok(await store(`s.ls["${MID}"].xp`) === 80, "lesson XP stays 80");
   await ev(`PREP.back(); return 1;`);
-  ok(await until(`return /Finished/.test((document.querySelector("#smdPrep [data-act=l-open]")||{}).textContent||"");`, 3000), "the Lesson row says Finished");
+  ok(await until(`var r = document.querySelector("#smdPrep [data-act=l-open]"); return !!r && /Read/.test(r.textContent) && !!r.querySelector(".pn-donetk");`, 3000), "the Lesson row says Read and carries the done tick");
 
   // ---- offline copy, network, errors
   ok(await evA(`PREP._host.cacheGet("lessons/v1/${MID}.json").then(function(f){ return !!(f && f.steps && f.steps.length===8); })`) === true, "the lesson is kept in IndexedDB for offline");

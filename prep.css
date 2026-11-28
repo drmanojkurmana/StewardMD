@@ -2176,3 +2176,10 @@ body.dark .pn-root .pn-proto-sheet .pn-sheet-act .pn-btn {
   .pn-root .pn-why-chip { transition: none; }
 }
 
+/* Done ticks (owner 2026-11-28): a read lesson, a done paper, subject set or plan day shows a filled check before its
+   chevron; the row still opens to redo. .pn-donel is the "Done on ..." line on a paper's panel. */
+.pn-root .pn-donetk { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--pn-ok); color: #fff; }
+.pn-root .pn-donetk svg { width: 15px; height: 15px; stroke-width: 3; }
+body.dark .pn-root .pn-donetk { color: #0d1f18; }
+.pn-root .pn-donel { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; padding: 8px 12px; border-radius: 12px; background: var(--pn-ok-bg); color: var(--pn-ok); font-size: 14px; font-weight: 600; }
+.pn-root .pn-donel svg { flex: 0 0 auto; width: 16px; height: 16px; }
