@@ -24,14 +24,16 @@ var TOPIC = {
   exposure: "Early oxygen within 6 hours",
   comparator: "Oxygen started later",
   outcome: "Length of hospital stay",
+  primaryOutcome: "Length of hospital stay within 14 days",
   gap: "Local outcome data for this hospital are scarce.",
-  evidence: { total: 84, last5: 9, india: 3, papers: [
+  evidence: { total: 84, last5: 9, india: 3, pmidCheck: "pubmed", papers: [
     { pmid: "30000001", title: "Oxygen timing and outcomes in childhood pneumonia", journal: "Indian Pediatr", year: 2022, authors: ["Rao A", "Menon K"] },
     { pmid: "30000002", title: "Severe pneumonia in Indian children", journal: "Pediatr Pulmonol", year: 2021, authors: ["Shah P"] },
     { pmid: "30000003", title: "Hypoxia in paediatric pneumonia", journal: "Lancet Child Adolesc Health", year: 2020, authors: ["Kumar S", "Das R", "Nair M"] }
   ] },
   scores: { feasibility: 88, novelty: 78, ethics: 85, cost: 90, time: 90, publishability: 72, overall: 82 },
-  sampleSize: { needed: 246, capacity: 720, ratio: 0.34, feasible: true, paragraph: "Assuming an expected proportion of 20% and an absolute precision of 5%, 246 patients are needed.", method: "Single proportion" },
+  sampleSize: { needed: 246, capacity: 720, ratio: 0.34, feasible: true, paragraph: "Assuming an expected proportion of 20% and an absolute precision of 5%, 246 patients are needed.", method: "Single proportion", assumptions: { kind: "singleProportion", p: 0.2, precision: 0.05 } },
+  sample: { kind: "singleProportion", p: 0.2, precision: 0.05 },
   monthsNeeded: 12,
   iecNeeds: "Full committee review with parental consent.",
   dataToCollect: ["Age", "Oxygen start time", "Length of stay"],
@@ -125,10 +127,10 @@ try {
   await call("Page.enable");
   await call("Runtime.enable");
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-  await ev("(function(){try{['smd_research_state_v1','smd_rmd_topic_intake_v1','smd_rmd_topic_intake_v1_" + PID + "','smd_rmd_help','smd_rmd_seen'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})()");
+  await ev("(function(){try{['smd_research_state_v1','smd_rmd_topic_intake_v1','smd_rmd_topic_intake_v1_" + PID + "','smd_research_plan_" + PID + "','smd_rmd_topic_v1_" + PID + "','smd_rmd_help','smd_rmd_seen'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})()");
   await call("Page.navigate", { url: "http://localhost:" + PORT + "/?research=1" });
   ok("modules load", await until("!!(window.SMD_RESEARCH && SMD_RESEARCH.screens && SMD_RESEARCH.screens.topic)", 20000));
-  ok("new screen has a cache-busted tag", await ev("(function(){var s=document.querySelector('script[src*=\"research-screen-topic.js\"]');return !!s && /[?&]v=scip1/.test(s.getAttribute('src'))})()"));
+  ok("new screen has a cache-busted tag", await ev("(function(){var s=document.querySelector('script[src*=\"research-screen-topic.js\"]');return !!s && /[?&]v=scip2/.test(s.getAttribute('src'))})()"));
 
   await ev("(function(){var s={activeProjectId:'" + PID + "',projects:[{id:'" + PID + "',serverId:'" + PID + "',title:'My thesis project',studyType:'Thesis topic search',role:'owner'}]};localStorage.setItem('smd_research_state_v1',JSON.stringify(s));if(SMD_RESEARCH.store&&SMD_RESEARCH.store.init)SMD_RESEARCH.store.init();return 1})()");
   await ev("SMD_RESEARCH.navigate('topic',{projectId:'" + PID + "'});1");
@@ -150,6 +152,7 @@ try {
   ok("verified PMID link is shown", /PMID 30000001/.test(card), card.slice(0, 200));
   ok("feasibility numbers are shown", /Needs about 246 patients/.test(card) && /720/.test(card), card.slice(0, 300));
   ok("India data count is shown", /Indian data: found \(3\)/.test(card));
+  ok("PubMed confirmation is stated", /confirmed in PubMed and Europe PMC/.test(card));
   ok("cost charged is shown", /Charged: 14 MaiK Tokens/.test(await text(".rmd-topic-screen")));
   ok("no horizontal overflow on the result card", await ev("document.documentElement.scrollWidth <= document.documentElement.clientWidth"));
   var shot = await call("Page.captureScreenshot", { format: "png" });
@@ -158,6 +161,22 @@ try {
   await click('[data-rmd-topic="start"]');
   ok("start saved the chosen topic", await until("!!localStorage.getItem('smd_rmd_topic_v1_" + PID + "')", 5000));
   ok("PUT carried the topic title and design", calls.put.length === 1 && /oxygen/i.test(calls.put[0].title) && calls.put[0].studyType === "Cohort study", JSON.stringify(calls.put));
+
+  ok("start lands on Plan", await until("/Plan my study/.test((document.querySelector('.rmd-plan-screen')||{}).innerText||'')", 10000));
+  ok("Plan seeds the sample-size aim from the topic", await ev("(function(){var e=document.querySelector('#rmd_ss_aim');return !!e&&e.value==='single_proportion'})()"));
+  ok("Plan seeds the sample-size assumptions", await ev("(function(){var p=document.querySelector('#rmd_ss_p'),c=document.querySelector('#rmd_ss_prec');return !!p&&!!c&&Number(p.value)===0.2&&Number(c.value)===0.05})()"));
+  ok("Plan seeds the IEC title from the topic", await ev("(function(){var e=document.querySelector('#rmd_iec_title');return !!e&&/oxygen/i.test(e.value)})()"));
+  ok("Plan seeds the IEC sample-size paragraph", await ev("(function(){var e=document.querySelector('#rmd_iec_ss');return !!e&&/246 patients/.test(e.value)})()"));
+  var shotPlan = await call("Page.captureScreenshot", { format: "png" });
+  fs.writeFileSync("/tmp/scifixP-topic-plan-390.png", Buffer.from(shotPlan.data, "base64"));
+
+  await ev("SMD_RESEARCH.navigate('protocol',{projectId:'" + PID + "'});1");
+  ok("protocol offers a topic-filled form", await until("/Your chosen topic is ready/.test((document.querySelector('.rmd-p2-screen')||{}).innerText||'')", 10000));
+  await click('[data-rmd="proto-create"]');
+  ok("protocol seeds PICO and primary outcome", await until("(function(){var p=document.querySelector('#rmd_proto_pop'),o=document.querySelector('#rmd_proto_out'),pr=document.querySelector('#rmd_proto_primary');return !!p&&/Children aged/.test(p.value)&&/hospital stay/.test(o.value)&&/within 14 days/.test(pr.value)})()", 5000));
+  ok("protocol chooses PECO for an observational topic", await ev("(function(){var b=document.querySelector('[data-rmd-framework=\"PECO\"]');return !!b&&/rmd-chip-active/.test(b.className)})()"));
+  var shotProto = await call("Page.captureScreenshot", { format: "png" });
+  fs.writeFileSync("/tmp/scifixP-topic-protocol-390.png", Buffer.from(shotProto.data, "base64"));
   ok("no page errors", pageErrors.length === 0, pageErrors.join(" | ").slice(0, 400));
 } catch (e) {
   failures.push("exception");

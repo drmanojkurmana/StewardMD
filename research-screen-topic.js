@@ -277,7 +277,7 @@
     h.push('<p class="rmd-topic-small">Step ' + STEPS.length + ' of ' + STEPS.length + '</p>');
     h.push('<h2 class="rmd-topic-q">Ready to find topics?</h2>');
     h.push('<p class="rmd-muted">We will propose 3 to 5 topics, then check real papers in Europe PMC before showing them. A topic is dropped if we cannot verify at least 2 PMIDs.</p>');
-    if (st.busy) h.push('<p class="rmd-muted" role="status">Checking published papers. This can take up to a minute.</p>');
+    if (st.busy) h.push('<p class="rmd-muted" role="status">Checking published papers in Europe PMC and PubMed. This can take up to two minutes.</p>');
     h.push('<div class="rmd-topic-review">');
     h.push('<div><b>Course</b> ' + esc(st.intake.course || "Not given") + '</div>');
     h.push('<div><b>Speciality</b> ' + esc(st.intake.speciality || "Not given") + '</div>');
@@ -358,6 +358,11 @@
     h.push('<p class="rmd-topic-small">Studies that exist: ' + esc(countText(ev.total)) +
       '. In the last 5 years: ' + esc(countText(ev.last5)) +
       '. Indian data: ' + (ev.india == null ? "not checked" : (ev.india > 0 ? "found (" + ev.india + ")" : "not found")) + '.</p>');
+    h.push('<p class="rmd-topic-small">' + (ev.pmidCheck === "pubmed"
+      ? "Each PMID was confirmed in PubMed and Europe PMC."
+      : (ev.pubmedChecked && ev.pubmedHits != null && ev.pubmedHits < (ev.papers || []).length
+        ? "PubMed confirmed " + ev.pubmedHits + " of " + (ev.papers || []).length + " PMIDs. Check the rest in PubMed before you cite them."
+        : "PMIDs came from Europe PMC; the PubMed check was unavailable, so confirm them before you cite them.")) + '</p>');
     var papers = ev.papers || [];
     for (var i = 0; i < papers.length; i++) {
       var p = papers[i];
@@ -369,6 +374,7 @@
         '/" target="_blank" rel="noopener">PMID ' + esc(p.pmid) + '</a> ' + esc(p.title) +
         (meta.length ? '<div class="rmd-topic-small">' + esc(meta.join(" · ")) + '</div>' : "") + '</div>');
     }
+    h.push('<p class="rmd-topic-small">Data provided by Europe PMC. PMIDs courtesy of the U.S. National Library of Medicine.</p>');
     h.push('</div>');
     h.push('<div class="rmd-topic-metrics">');
     if (ss.needed != null) {

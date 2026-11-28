@@ -71,7 +71,7 @@ const TASK_QUOTE_PROFILES = {
   polish: { tier: "T1", minIn: 450, maxIn: 2000, minOut: 250, maxOut: 2000 },
   paper_card_explain: { tier: "T1", minIn: 300, maxIn: 1800, minOut: 120, maxOut: 350 },
   thesis_to_paper: { tier: "T1", minIn: 1500, maxIn: 4500, minOut: 400, maxOut: 1200, minCalls: 1, maxCalls: 6 },
-  thesis_topics: { tier: "T1", minIn: 500, maxIn: 1600, minOut: 900, maxOut: 1900 },
+  thesis_topics: { tier: "T1", minIn: 500, maxIn: 1600, minOut: 900, maxOut: 1900, minCalls: 1, maxCalls: 2 },
 };
 
 export function quoteTaskPricing(env, task, inputChars) {

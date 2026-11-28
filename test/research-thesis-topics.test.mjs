@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import {
   sanitizeIntake, intakeProblem, buildPrompt, sampleSizeFor, studyTypeFor,
   noveltyScore, feasibilityScore, pickJournals, scoreTopic, AI_SYSTEM,
+  buildTopUpPrompt, dedupeCandidates, verifyPapersAgainstPubmed, generateVerifiedTopics,
 } from "../functions/api/research/_thesis_topics.js";
 import { quoteTaskPricing, researchPricingView } from "../functions/api/research/_credits.js";
 import sampleSize from "../research-samplesize.js";
@@ -55,6 +56,126 @@ test("the prompt asks for candidates, not citations or PMIDs", () => {
   assert.match(prompt, /Do not name any paper, author, journal, DOI or PMID/);
   assert.match(AI_SYSTEM, /Never invent a citation/);
   assert.doesNotMatch(prompt, /PMID:\s*\d/);
+});
+
+test("the top-up prompt adds missing topics without repeating any title", () => {
+  const intake = sanitizeIntake({ speciality: "Surgery", monthlyCases: 40, monthsLeft: 18 });
+  const prompt = buildTopUpPrompt(intake, ["Accepted one"], ["Dropped two"], 2);
+  assert.match(prompt, /Propose exactly 2 new feasible thesis topics/);
+  assert.match(prompt, /Already accepted: Accepted one/);
+  assert.match(prompt, /Rejected by the paper check: Dropped two/);
+  assert.match(prompt, /Do not name any paper, author, journal, DOI or PMID/);
+  assert.match(prompt, /2 to 5 plain literature keywords/);
+});
+
+test("candidates with the same title, even with punctuation or case changes, are not checked twice", () => {
+  const kept = dedupeCandidates([
+    { title: "Oxygen timing in severe pneumonia!" },
+    { title: "oxygen TIMING in severe pneumonia" },
+    { title: "Vitamin D and pneumonia" },
+  ], ["Oxygen timing in severe pneumonia"]);
+  assert.equal(kept.length, 1);
+  assert.equal(kept[0].title, "Vitamin D and pneumonia");
+});
+
+test("every PMID must exist in PubMed esummary before a topic is shown", () => {
+  const papers = [
+    { pmid: "30000001" }, { pmid: "30000002" }, { pmid: "30000003" },
+  ];
+  const both = verifyPapersAgainstPubmed(papers, [{ uid: "30000001" }, { uid: "30000002" }]);
+  assert.equal(both.hits, 2);
+  assert.deepEqual(both.papers.map((p) => p.pubmedVerified), [true, true, false]);
+  const none = verifyPapersAgainstPubmed(papers, []);
+  assert.equal(none.hits, 0);
+  assert.ok(none.papers.every((p) => p.pubmedVerified === false));
+});
+
+test("the topic quote covers a possible second AI pass", () => {
+  const q = quoteTaskPricing({}, "thesis_topics", 900);
+  assert.ok(q.maxMt >= q.minMt * 2, "two passes are inside the quoted range");
+});
+
+function intakeFixture() {
+  return sanitizeIntake({ speciality: "Paediatrics", monthlyCases: 60, monthsLeft: 24 });
+}
+function topicFixture(title) {
+  return {
+    title, design: "cross-sectional", searchQuery: "children pneumonia oxygen", gap: "Local data are scarce.",
+    why: "It fits your ward.", population: "Children with pneumonia", outcome: "Length of stay",
+    primaryOutcome: "Length of stay", monthsNeeded: 12, ethicsRisk: "low", costRisk: "low",
+    sample: { kind: "singleProportion", p: 0.2, precision: 0.05 },
+  };
+}
+function evidenceFixture(papers) {
+  return {
+    total: 50, last5: 5, india: 1, pmidCheck: "pubmed", pubmedChecked: true, pubmedHits: papers,
+    papers: Array.from({ length: papers }, (_, i) => ({ pmid: String(40000000 + i) })),
+  };
+}
+
+test("one failed literature check triggers one top-up call and no duplicate titles", async () => {
+  const prompts = [];
+  const replies = [
+    JSON.stringify({ topics: [topicFixture("Topic A"), topicFixture("Topic B"), topicFixture("Topic C")] }),
+    JSON.stringify({ topics: [topicFixture("Topic A"), topicFixture("Topic B"), topicFixture("Topic D")] }),
+  ];
+  const out = await generateVerifiedTopics(intakeFixture(), {
+    uuid: (p) => p + "1",
+    runAi: async (prompt) => { prompts.push(prompt); return { text: replies[prompts.length - 1], model: "t1", costInr: 7, costMt: 70 }; },
+    check: async (topic) => (topic.title === "Topic B" ? evidenceFixture(1) : evidenceFixture(2)),
+  });
+  assert.equal(prompts.length, 2);
+  assert.match(prompts[1], /Propose exactly 2 new feasible thesis topics/);
+  assert.match(prompts[1], /Rejected by the paper check: Topic B/);
+  assert.equal(out.passes, 2);
+  assert.equal(out.topics.length, 3);
+  assert.deepEqual(out.topics.map((t) => t.title), ["Topic A", "Topic C", "Topic D"]);
+  assert.equal(out.dropped.length, 1);
+  assert.equal(out.costMt, 140);
+  assert.equal(out.proposed, 4);
+});
+
+test("three verified topics stop after the first call", async () => {
+  let calls = 0;
+  const out = await generateVerifiedTopics(intakeFixture(), {
+    uuid: (p) => p + "1",
+    runAi: async () => {
+      calls++;
+      return { text: JSON.stringify({ topics: [topicFixture("Topic A"), topicFixture("Topic B"), topicFixture("Topic C")] }), costMt: 50 };
+    },
+    check: async () => evidenceFixture(2),
+  });
+  assert.equal(calls, 1);
+  assert.equal(out.passes, 1);
+  assert.equal(out.topics.length, 3);
+});
+
+test("a failed top-up call keeps the topics already verified", async () => {
+  let calls = 0;
+  const out = await generateVerifiedTopics(intakeFixture(), {
+    uuid: (p) => p + "1",
+    runAi: async () => {
+      calls++;
+      if (calls === 2) return { error: { status: 402 } };
+      return { text: JSON.stringify({ topics: [topicFixture("Topic A"), topicFixture("Topic B")] }), costMt: 40 };
+    },
+    check: async (topic) => (topic.title === "Topic B" ? evidenceFixture(1) : evidenceFixture(2)),
+  });
+  assert.equal(calls, 2);
+  assert.equal(out.passes, 1);
+  assert.equal(out.topics.length, 1);
+  assert.equal(out.costMt, 40);
+});
+
+test("a PubMed miss drops a topic even when Europe PMC returned two PMIDs", async () => {
+  const out = await generateVerifiedTopics(intakeFixture(), {
+    uuid: (p) => p + "1",
+    runAi: async () => ({ text: JSON.stringify({ topics: [topicFixture("Topic A")] }), costMt: 10 }),
+    check: async () => ({ total: 50, last5: 5, india: 1, pmidCheck: "europepmc", pubmedChecked: true, pubmedHits: 1, papers: [{ pmid: "1" }, { pmid: "2" }] }),
+  });
+  assert.equal(out.topics.length, 0);
+  assert.equal(out.dropped.length, 1);
+  assert.match(out.dropped[0].reason, /PubMed did not confirm/);
 });
 
 test("sample size uses the same module as the Plan screen", () => {
@@ -115,5 +236,5 @@ test("the client screen stays ES5, has no em dash, and is wired into index.html"
   assert.doesNotMatch(src, /\b(const|let)\s+[A-Za-z_$]/, "ES5 only");
   assert.doesNotMatch(src, /=>/, "no arrow functions");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.match(html, /research-screen-topic\.js\?v=scip1/);
+  assert.match(html, /research-screen-topic\.js\?v=scip2/);
 });

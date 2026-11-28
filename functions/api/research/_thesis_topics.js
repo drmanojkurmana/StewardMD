@@ -12,6 +12,7 @@
 import sampleSize from "../../../research-samplesize.js";
 import { runUserAi, extractJson } from "./_suggest.js";
 import { countAndTop } from "./_connectors/europepmc.js";
+import { fetchRecords as pubmedSummaries } from "./_connectors/pubmed.js";
 import { JOURNAL_SEED } from "./_journals.js";
 
 const MAX_TOPICS = 5;
@@ -63,8 +64,8 @@ export function intakeProblem(intake) {
   return "";
 }
 
-export function buildPrompt(intake) {
-  const rows = [
+function intakeLines(intake) {
+  return [
     "Course: " + (intake.course || "not given"),
     "Speciality: " + intake.speciality,
     "Sub-interest: " + (intake.subInterest || "not given"),
@@ -80,13 +81,54 @@ export function buildPrompt(intake) {
     "Preferred design: " + intake.preferredDesign,
     "Own words: " + (intake.freeText || "none"),
   ];
-  return "Intake:\n" + rows.join("\n") +
+}
+
+export function buildPrompt(intake) {
+  return "Intake:\n" + intakeLines(intake).join("\n") +
     "\n\nPropose " + MIN_TOPICS + " feasible thesis topics (a fourth or fifth only if each stays short). " +
     "Each must be answerable with the patients and resources above in the time left. " +
     "Use plain English. Do not name any paper, author, journal, DOI or PMID: the server verifies the literature separately. " +
     "searchQuery must be 3 to 8 plain literature keywords only (no quotes, brackets, boolean words, dates or names). " +
     "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or} or correlation {r}. " +
     "Values must be realistic for this setting. ethicsRisk and costRisk are low, moderate or high.";
+}
+
+/* One top-up pass after the literature check. Candidates that were rejected
+ * must not come back, and accepted titles are repeated so the model does not
+ * waste the extra call on the same idea. Queries stay broader here: the usual
+ * reason a candidate is dropped is that its keywords were too narrow to find
+ * two real papers. */
+export function buildTopUpPrompt(intake, acceptedTitles, rejectedTitles, need) {
+  const avoid = []
+    .concat((acceptedTitles || []).map((t) => "Already accepted: " + t))
+    .concat((rejectedTitles || []).map((t) => "Rejected by the paper check: " + t));
+  return "Intake:\n" + intakeLines(intake).join("\n") +
+    "\n\n" + avoid.join("\n") +
+    "\n\nPropose exactly " + Math.max(1, need) + " new feasible thesis topics. " +
+    "Do not repeat any title above and do not suggest a near copy of a rejected title. " +
+    "Use broader but still specific literature keywords so real papers exist. " +
+    "Each must be answerable with the patients and resources above in the time left. " +
+    "Use plain English. Do not name any paper, author, journal, DOI or PMID: the server verifies the literature separately. " +
+    "searchQuery must be 2 to 5 plain literature keywords only (no quotes, brackets, boolean words, dates or names). " +
+    "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or} or correlation {r}. " +
+    "Values must be realistic for this setting. ethicsRisk and costRisk are low, moderate or high.";
+}
+
+export function titleKey(title) {
+  return String(title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/^\s+|\s+$/g, "");
+}
+
+export function dedupeCandidates(candidates, existingTitles) {
+  const seen = {};
+  for (const t of existingTitles || []) seen[titleKey(t)] = true;
+  const out = [];
+  for (const c of candidates || []) {
+    const k = titleKey(c && c.title);
+    if (!k || seen[k]) continue;
+    seen[k] = true;
+    out.push(c);
+  }
+  return out;
 }
 
 export const AI_SYSTEM = "You are a research guide for an Indian medical student or resident with little research experience. " +
@@ -261,6 +303,53 @@ function epmcOpts(env) {
   };
 }
 
+/* Europe PMC already supplied these PMIDs, so this map is a second,
+ * independent existence check through PubMed esummary, not a second search.
+ * Free text the model wrote is never used here. */
+export function verifyPapersAgainstPubmed(papers, records) {
+  const uidSeen = {};
+  for (const r of records || []) {
+    const uid = String((r && r.uid) || "").trim();
+    if (uid) uidSeen[uid] = true;
+  }
+  let hits = 0;
+  const out = (papers || []).map((p) => {
+    const ok = !!(p && p.pmid && uidSeen[String(p.pmid)]);
+    if (ok) hits++;
+    return Object.assign({}, p, { pubmedVerified: ok });
+  });
+  return { papers: out, hits };
+}
+
+async function checkPubmed(papers, env) {
+  if (!papers.length) return { papers, hits: 0, checked: false, source: "europepmc" };
+  try {
+    const recs = await pubmedSummaries(papers.map((p) => p.pmid), {
+      env,
+      contactEmail: env.RESEARCH_CONTACT_EMAIL,
+      timeoutMs: 12000,
+      maxRetries: 1,
+      deadline: Date.now() + 20000,
+    });
+    const checked = verifyPapersAgainstPubmed(papers, recs);
+    return {
+      papers: checked.papers,
+      hits: checked.hits,
+      checked: true,
+      source: checked.hits === papers.length ? "pubmed" : "europepmc",
+    };
+  } catch (e) {
+    /* A PubMed outage must not hide real Europe PMC records, but the card
+     * states plainly that only one database confirmed the PMIDs. */
+    return {
+      papers: papers.map((p) => Object.assign({}, p, { pubmedVerified: false })),
+      hits: 0,
+      checked: false,
+      source: "europepmc",
+    };
+  }
+}
+
 async function checkLiterature(topic, env) {
   const opts = epmcOpts(env);
   const recentFrom = new Date(Date.now() - 5 * 365.25 * 24 * 3600 * 1000).toISOString().slice(0, 10);
@@ -288,7 +377,14 @@ async function checkLiterature(topic, env) {
     if (p && !seen[p.pmid]) { seen[p.pmid] = true; papers.push(p); }
     if (papers.length >= 3) break;
   }
-  return { total, last5, india, papers };
+  const pubmed = await checkPubmed(papers, env);
+  return {
+    total, last5, india,
+    papers: pubmed.papers,
+    pmidCheck: pubmed.source,
+    pubmedChecked: pubmed.checked,
+    pubmedHits: pubmed.hits,
+  };
 }
 
 export function scoreTopic(topic, evidence, intake) {
@@ -335,6 +431,84 @@ export function scoreTopic(topic, evidence, intake) {
   };
 }
 
+async function gradeCandidates(candidates, intake, check) {
+  const topics = [];
+  const dropped = [];
+  for (const topic of candidates) {
+    const evidence = await check(topic);
+    if (!evidence || evidence.papers.length < MIN_PAPERS) {
+      dropped.push({ title: topic.title, reason: "Fewer than two verified PMIDs matched the search." });
+      continue;
+    }
+    if (evidence.pubmedChecked && evidence.pubmedHits < MIN_PAPERS) {
+      dropped.push({ title: topic.title, reason: "PubMed did not confirm two of the PMIDs Europe PMC returned." });
+      continue;
+    }
+    const scored = scoreTopic(topic, evidence, intake);
+    topics.push(Object.assign({}, topic, {
+      studyType: studyTypeFor(topic.design),
+      evidence,
+      scores: scored.scores,
+      sampleSize: scored.sampleSize,
+      journals: scored.journals,
+    }));
+  }
+  return { topics, dropped };
+}
+
+function topicsFromText(text) {
+  const parsed = extractJson(text);
+  const raw = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.topics) ? parsed.topics : []);
+  return raw.map(cleanTopic).filter(Boolean).slice(0, MAX_TOPICS);
+}
+
+/* deps.runAi(prompt, refId) -> {text, model, costInr, costMt} or {error};
+ * deps.check(topic) -> evidence or null; deps.uuid(prefix) -> a reference id.
+ * The retry is one extra call at most and only when verified topics are short. */
+export async function generateVerifiedTopics(intake, deps) {
+  const first = await deps.runAi(buildPrompt(intake), deps.uuid("tpc_"));
+  if (first.error) return { fatal: first.error };
+
+  const cleaned = topicsFromText(first.text);
+  const graded = await gradeCandidates(cleaned, intake, deps.check);
+  let topics = graded.topics;
+  let dropped = graded.dropped;
+  let passes = 1;
+  let proposed = cleaned.length;
+  let costInr = first.costInr || 0;
+  let costMt = first.costMt || 0;
+  let model = first.model || "";
+
+  /* The extra call is covered by the task's two-call quote and its cost is
+   * added to the response, never hidden. If it fails (credits, provider), the
+   * verified topics already earned are still returned. */
+  if (topics.length < MIN_TOPICS) {
+    const need = Math.min(3, MIN_TOPICS - topics.length + 1);
+    const retryPrompt = buildTopUpPrompt(
+      intake,
+      topics.map((t) => t.title),
+      dropped.map((d) => d.title),
+      need
+    );
+    const again = await deps.runAi(retryPrompt, deps.uuid("tpc_"));
+    if (!again.error) {
+      passes = 2;
+      costInr += again.costInr || 0;
+      costMt += again.costMt || 0;
+      if (again.model) model = again.model;
+      const more = dedupeCandidates(
+        topicsFromText(again.text),
+        cleaned.map((t) => t.title).concat(dropped.map((d) => d.title))
+      );
+      proposed += more.length;
+      const graded2 = await gradeCandidates(more, intake, deps.check);
+      topics = topics.concat(graded2.topics).slice(0, MAX_TOPICS);
+      dropped = dropped.concat(graded2.dropped);
+    }
+  }
+  return { topics, dropped, passes, proposed, costInr, costMt, model };
+}
+
 export async function thesisTopics(ctx, body) {
   const { env, db, uid, requestId, api } = ctx;
   const { json, err } = api;
@@ -361,53 +535,41 @@ export async function thesisTopics(ctx, body) {
     projectId = owned.id;
   }
 
-  const prompt = buildPrompt(intake);
-  const refId = api.uuid("tpc_");
-  const out = await runUserAi(ctx, projectId, "thesis_topics", AI_SYSTEM, prompt, refId, {
+  const aiOpts = {
     phiMode: "user",
     temperature: 0.35,
     maxOutputTokens: 1900,
     insufficientMessage: "Not enough MaiK Tokens to find topics. Your intake is saved.",
+  };
+  const refId = api.uuid("tpc_");
+  const gen = await generateVerifiedTopics(intake, {
+    uuid: api.uuid,
+    runAi: (prompt, callRef) =>
+      runUserAi(ctx, projectId, "thesis_topics", AI_SYSTEM, prompt, callRef, aiOpts),
+    check: (topic) => checkLiterature(topic, env),
   });
-  if (out.error) return out.error;
+  if (gen.fatal) return gen.fatal;
 
-  const parsed = extractJson(out.text);
-  const rawTopics = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.topics) ? parsed.topics : []);
-  const cleaned = rawTopics.map(cleanTopic).filter(Boolean).slice(0, MAX_TOPICS);
-  const topics = [];
-  const dropped = [];
-  for (const topic of cleaned) {
-    const evidence = await checkLiterature(topic, env);
-    if (!evidence || evidence.papers.length < MIN_PAPERS) {
-      dropped.push({ title: topic.title, reason: "Fewer than two verified PMIDs matched the search." });
-      continue;
-    }
-    const scored = scoreTopic(topic, evidence, intake);
-    topics.push(Object.assign({}, topic, {
-      studyType: studyTypeFor(topic.design),
-      evidence,
-      scores: scored.scores,
-      sampleSize: scored.sampleSize,
-      journals: scored.journals,
-    }));
-  }
+  const topics = gen.topics;
   if (!topics.length) {
     return err(422, "no_verified_topics",
       "We could not verify enough published papers for any proposed topic. Widen your sub-interest or try again.",
       requestId);
   }
   await api.audit(db, projectId, uid, "thesis_topics_suggested", refId, {
-    proposed: cleaned.length, verified: topics.length, dropped: dropped.length, model: out.model,
+    proposed: gen.proposed, verified: topics.length, dropped: gen.dropped.length,
+    passes: gen.passes, model: gen.model,
   });
   return json({
     topics,
-    dropped,
+    dropped: gen.dropped,
     intake,
-    costInr: out.costInr || 0,
-    costMt: out.costMt || 0,
-    model: out.model || "",
+    aiPasses: gen.passes,
+    costInr: gen.costInr,
+    costMt: gen.costMt,
+    model: gen.model,
     notice: topics.length < MIN_TOPICS
-      ? "Only " + topics.length + " topics passed the published-paper check. Widen the intake to see more."
+      ? "Only " + topics.length + " topics passed the published-paper check, even after a second try. Widen the intake to see more."
       : "",
     requestId,
   }, 200, { "x-request-id": requestId });
