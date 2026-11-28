@@ -181,8 +181,11 @@ try {
   ok("timeline module and screen load", await ev("!!(SMD_RESEARCH.timeline && SMD_RESEARCH.screens.timeline && SMD_RESEARCH.openWhySheet)"));
 
   await ev("(function(){var s={activeProjectId:'" + PID + "',projects:[{id:'" + PID + "',serverId:'" + PID + "',title:'My thesis project',studyType:'Thesis topic search',role:'owner'}]};localStorage.setItem('smd_research_state_v1',JSON.stringify(s));if(SMD_RESEARCH.store&&SMD_RESEARCH.store.init)SMD_RESEARCH.store.init();return 1})()");
+  await ev("SMD_RESEARCH.open({projectId:'" + PID + "'});1");
+  ok("ResearchMD overlay is visible", await until("(function(){var r=document.querySelector('#researchMD');return !!r && !r.hasAttribute('hidden') && getComputedStyle(r).display !== 'none'})()", 10000));
   await ev("SMD_RESEARCH.navigate('topic',{projectId:'" + PID + "'});1");
   ok("intake opens one question at a time", await until("/What are you studying/.test((document.querySelector('.rmd-topic-q')||{}).innerText||'')", 10000));
+  ok("intake card is actually laid out", await ev("(function(){var e=document.querySelector('.rmd-topic-q');if(!e)return false;var r=e.getBoundingClientRect();return r.width>100&&r.height>10})()"));
   ok("no horizontal overflow at 390px", await ev("document.documentElement.scrollWidth <= document.documentElement.clientWidth"));
 
   await click('[data-rmd-topic="why"][data-why="course"]');
@@ -211,6 +214,9 @@ try {
   ok("PubMed confirmation is stated", /confirmed in PubMed and Europe PMC/.test(card));
   ok("cost charged is shown", /Charged: 14 MaiK Tokens/.test(await text(".rmd-topic-screen")));
   ok("no horizontal overflow on the result card", await ev("document.documentElement.scrollWidth <= document.documentElement.clientWidth"));
+  await ev("(function(){var e=document.querySelector('.rmd-topic-card');if(!e)return false;var p=e;while(p&&p!==document.body){if(p.scrollHeight>p.clientHeight+2){var r=e.getBoundingClientRect(),pr=p.getBoundingClientRect();p.scrollTop += r.top - pr.top - 8;break}p=p.parentElement}return true})()");
+  await new Promise(function (r) { setTimeout(r, 300); });
+  ok("result card is in the screenshot view", await ev("(function(){var e=document.querySelector('.rmd-topic-card');if(!e)return false;var r=e.getBoundingClientRect();return r.top < innerHeight && r.bottom > 0})()"));
   var shot = await call("Page.captureScreenshot", { format: "png" });
   fs.writeFileSync("/tmp/scifixP-topic-390.png", Buffer.from(shot.data, "base64"));
 

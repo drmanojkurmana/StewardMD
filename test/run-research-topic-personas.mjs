@@ -381,6 +381,8 @@ try {
       "localStorage.setItem('smd_research_state_v1',JSON.stringify({activeProjectId:'" + p.pid + "',projects:[{id:'" + p.pid + "',serverId:'" + p.pid + "',title:'My thesis project',studyType:'Thesis topic search',role:'owner'}]}));" +
       "localStorage.setItem('smd_rmd_topic_intake_v1_" + p.pid + "'," + JSON.stringify(JSON.stringify(p.intake)) + ");" +
       "if(SMD_RESEARCH.store&&SMD_RESEARCH.store.init)SMD_RESEARCH.store.init();1");
+    await ev("SMD_RESEARCH.open({projectId:'" + p.pid + "'});1");
+    ok(id + " ResearchMD overlay is visible", await until("(function(){var r=document.querySelector('#researchMD');return !!r && !r.hasAttribute('hidden') && getComputedStyle(r).display !== 'none'})()", 10000));
     await ev("SMD_RESEARCH.navigate('topic',{projectId:'" + p.pid + "'});1");
     ok(id + " intake resumes with the persona answers", await until("/What are you studying/.test((document.querySelector('.rmd-topic-q')||{}).innerText||'')", 10000));
     for (let step = 0; step < 8; step++) {
@@ -401,6 +403,10 @@ try {
     ok(id + " card keeps the question in PICO/PECO form", /^(In|Among) /.test(await ev("(document.querySelector('.rmd-topic-card h3')||{}).innerText||''")));
     ok(id + " no horizontal overflow on the cards", await ev("document.documentElement.scrollWidth <= document.documentElement.clientWidth"));
     ok(id + " no em or en dashes on the screen", !/[\u2014\u2013]/.test(screen));
+    ok(id + " the first topic card is laid out and visible", await ev("(function(){var e=document.querySelector('.rmd-topic-card');if(!e)return false;var r=e.getBoundingClientRect();return r.height > 40 && r.width > 100})()"), await ev("(function(){var e=document.querySelector('.rmd-topic-card');if(!e)return 'none';var r=e.getBoundingClientRect();return JSON.stringify({w:r.width,h:r.height})})()"));
+    await ev("(function(){var e=document.querySelector('.rmd-topic-card');if(!e)return false;var p=e;while(p&&p!==document.body){if(p.scrollHeight>p.clientHeight+2){var r=e.getBoundingClientRect(),pr=p.getBoundingClientRect();p.scrollTop += r.top - pr.top - 8;break}p=p.parentElement}return true})()");
+    await new Promise((r) => setTimeout(r, 300));
+    ok(id + " the first topic card is in the screenshot view", await ev("(function(){var e=document.querySelector('.rmd-topic-card');if(!e)return false;var r=e.getBoundingClientRect();return r.top < innerHeight && r.bottom > 0})()"));
     await shot("/tmp/scifixP-persona-" + id + "-topics.png");
     await click('[data-rmd-topic="start"]');
     ok(id + " start lands on Plan", await until("/Plan my study/.test((document.querySelector('.rmd-plan-screen')||{}).innerText||'')", 12000));
@@ -416,7 +422,8 @@ try {
     await ev("SMD_RESEARCH.navigate('timeline',{projectId:'" + p.pid + "'});1");
     ok(id + " timeline screen opens", await until("/Month by month/.test((document.querySelector('.rmd-tl-screen')||{}).innerText||'')", 8000));
     const tlt = await text(".rmd-tl-screen");
-    ok(id + " timeline names the last month", tlt.indexOf("Month " + p.intake.monthsLeft) >= 0);
+    ok(id + " timeline names the last month", new RegExp("Month " + p.intake.monthsLeft, "i").test(tlt), tlt.slice(-260));
+    ok(id + " timeline rendered every month row", await ev("document.querySelectorAll('.rmd-tl-month').length === " + p.intake.monthsLeft));
     ok(id + " timeline no horizontal overflow", await ev("document.documentElement.scrollWidth <= document.documentElement.clientWidth"));
     await shot("/tmp/scifixP-persona-" + id + "-timeline.png");
     ok(id + " no page errors", pageErrors.length === 0, pageErrors.join(" | ").slice(0, 300));
