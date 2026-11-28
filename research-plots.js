@@ -163,6 +163,8 @@
       }
 
       weightVal = weights[i] != null ? weights[i] : (s.weight != null ? s.weight : (100 / Math.max(1, rawStudies.length)));
+      if (labelStr.length > 28) labelStr = labelStr.slice(0, 25) + "...";
+      if (dataStr.length > 22) dataStr = dataStr.slice(0, 19) + "...";
 
       rows.push({
         study: s,
@@ -241,7 +243,7 @@
     }
 
     // SVG Coordinate layout
-    var totalWidth = opts.width || 880;
+    var totalWidth = opts.width || 960;
     var rowHeight = opts.rowHeight || 28;
     var topPadding = opts.topPadding || 65;
     var hasPI = predLo != null && predHi != null;
@@ -250,11 +252,11 @@
     var totalHeight = opts.height || (topPadding + (rows.length * rowHeight) + bottomPadding);
 
     var colStudyX = 15;
-    var colDataX = 200;
-    var colEffectX = 330;
-    var colWeightX = totalWidth - 20;
-    var plotRight = colWeightX - 70;
-    var plotLeft = 440;
+    var colDataX = 215;
+    var colEffectX = 365;
+    var colWeightX = totalWidth - 18;
+    var plotRight = colWeightX - 68;
+    var plotLeft = 510;
     var plotWidth = plotRight - plotLeft;
 
     function xCoord(val) {
@@ -475,10 +477,11 @@
 
     var width = opts.width || 640;
     var height = opts.height || 480;
+    var subtitle = opts.subtitle || "";
 
     var marginLeft = 65;
     var marginRight = 35;
-    var marginTop = 45;
+    var marginTop = subtitle ? 58 : 45;
     var marginBottom = 55;
     var plotWidth = width - marginLeft - marginRight;
     var plotHeight = height - marginTop - marginBottom;
@@ -549,6 +552,9 @@
     // Title
     var title = opts.title || "Funnel Plot of Pseudo-95% Confidence Limits";
     svg.push('  <text x="' + (width / 2) + '" y="24" class="fn-text" font-weight="600" font-size="13.5" text-anchor="middle">' + esc(title) + '</text>');
+    if (subtitle) {
+      svg.push('  <text x="' + (width / 2) + '" y="42" class="fn-text" font-size="11" fill="' + colors.muted + '" text-anchor="middle">' + esc(subtitle) + '</text>');
+    }
 
     // Pseudo-95% confidence cone polygon
     var topX = xCoord(theta);
@@ -785,7 +791,12 @@
       altRow: "#fcfdfe"
     };
 
-    var colStudyWidth = opts.colStudyWidth || 190;
+    var maxStudyChars = 0;
+    for (var sIdx = 0; sIdx < studies.length; sIdx++) {
+      var sl = String((studies[sIdx] && studies[sIdx].label) || "");
+      if (sl.length > maxStudyChars) maxStudyChars = sl.length;
+    }
+    var colStudyWidth = opts.colStudyWidth || Math.max(190, Math.min(250, Math.round(maxStudyChars * 7.2) + 28));
     var colDomainWidth = opts.colDomainWidth || 42;
     var rowHeight = opts.rowHeight || 34;
     var headerHeight = 50;
@@ -838,7 +849,9 @@
         svg.push('  <rect x="15" y="' + rowY + '" width="' + (totalWidth - 30) + '" height="' + rowHeight + '" fill="' + colors.altRow + '" />');
       }
 
-      svg.push('  <text x="25" y="' + (rowY + rowHeight / 2 + 4) + '" class="rt-text rt-bold">' + esc(study.label) + '</text>');
+      var sLbl = String(study.label || "");
+      if (sLbl.length > 32) sLbl = sLbl.slice(0, 29) + "...";
+      svg.push('  <text x="25" y="' + (rowY + rowHeight / 2 + 4) + '" class="rt-text rt-bold">' + esc(sLbl) + '</text>');
 
       // Domain Circles
       for (c = 0; c < toolDef.domains.length; c++) {
@@ -1137,6 +1150,187 @@
   }
 
   /* =========================================================================
+   * 5. KAPLAN-MEIER SURVIVAL CURVE WITH NUMBERS AT RISK: kmSvg(km, opts)
+   * ========================================================================= */
+
+  function kmRiskAtTime(group, T) {
+    var n = Number(group && group.n) || 0;
+    var steps = (group && group.steps) || [];
+    for (var i = 0; i < steps.length; i++) {
+      if (steps[i].t <= T) n -= (steps[i].events || 0) + (steps[i].censored || 0);
+    }
+    return Math.max(0, n);
+  }
+
+  function kmSvg(km, opts) {
+    km = km || {};
+    opts = opts || {};
+    var groups = km.groups || [];
+    var isDark = opts.theme === "dark";
+    var colors = isDark ? {
+      bg: opts.transparentBg ? "none" : "#0f172a",
+      text: "#f1f5f9",
+      muted: "#94a3b8",
+      grid: "#1e293b",
+      axis: "#64748b",
+      series: ["#2dd4bf", "#fbbf24", "#fb7185", "#93c5fd"]
+    } : {
+      bg: opts.transparentBg ? "none" : "#ffffff",
+      text: "#12202a",
+      muted: "#64748b",
+      grid: "#e2e8f0",
+      axis: "#475569",
+      series: ["#111c44", "#0f766e", "#b45309", "#be123c"]
+    };
+
+    var maxT = 0;
+    var i, s;
+    for (i = 0; i < groups.length; i++) {
+      var steps = groups[i].steps || [];
+      for (s = 0; s < steps.length; s++) {
+        if (steps[s].t > maxT) maxT = steps[s].t;
+      }
+    }
+    if (!(maxT > 0)) maxT = 1;
+
+    var width = opts.width || 720;
+    var marginLeft = 140;
+    var marginRight = 34;
+    var title = opts.title || "Kaplan-Meier Survival Curve";
+    var subtitle = opts.subtitle || "";
+    if (!subtitle && opts.logRank && opts.logRank.ok && opts.logRank.p != null) {
+      var lrP = Number(opts.logRank.p);
+      var pText = isFinite(lrP) ? (lrP < 0.001 ? "p < 0.001" : "p = " + lrP.toFixed(lrP < 0.01 ? 3 : 2)) : "";
+      if (pText) {
+        subtitle = "Log-rank chi-square = " + fmtNum(opts.logRank.chi2, 2) + ", df = " + (opts.logRank.df || 1) + ", " + pText;
+      }
+    }
+    var marginTop = subtitle ? 64 : 48;
+    var plotHeight = 250;
+    var plotWidth = width - marginLeft - marginRight;
+    var plotBottom = marginTop + plotHeight;
+    var riskHeaderY = plotBottom + 56;
+    var riskRowHeight = 20;
+    var height = riskHeaderY + (Math.max(1, groups.length) * riskRowHeight) + 22;
+
+    function xCoord(t) {
+      return marginLeft + Math.max(0, Math.min(1, t / maxT)) * plotWidth;
+    }
+    function yCoord(surv) {
+      return plotBottom - Math.max(0, Math.min(1, surv)) * plotHeight;
+    }
+    function groupDisplayName(grp, idx) {
+      var raw = grp && grp.name != null ? String(grp.name) : ("Group " + (idx + 1));
+      if (opts.groupLabels && opts.groupLabels[raw]) return String(opts.groupLabels[raw]);
+      return raw;
+    }
+
+    var svg = [];
+    svg.push('<svg class="smd-km-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('  <!-- 300-dpi equivalent publication vector graphic -->');
+    svg.push('  <style>');
+    svg.push('    .km-bg { fill: ' + colors.bg + '; }');
+    svg.push('    .km-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: ' + colors.text + '; }');
+    svg.push('    .km-muted { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: ' + colors.muted + '; }');
+    svg.push('    .km-mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: ' + colors.text + '; }');
+    svg.push('    .km-grid { stroke: ' + colors.grid + '; stroke-width: 1; }');
+    svg.push('    .km-axis { stroke: ' + colors.axis + '; stroke-width: 1.2; }');
+    svg.push('  </style>');
+
+    if (colors.bg !== "none") {
+      svg.push('  <rect width="100%" height="100%" class="km-bg" />');
+    }
+
+    svg.push('  <text x="' + (width / 2) + '" y="24" class="km-text" font-weight="700" font-size="14" text-anchor="middle">' + esc(title) + '</text>');
+    if (subtitle) {
+      svg.push('  <text x="' + (width / 2) + '" y="42" class="km-muted" text-anchor="middle">' + esc(subtitle) + '</text>');
+    }
+
+    // Horizontal grid & Y-axis ticks
+    var yTicks = [0, 0.2, 0.4, 0.6, 0.8, 1.0];
+    for (var yi = 0; yi < yTicks.length; yi++) {
+      var yv = yTicks[yi];
+      var yy = yCoord(yv);
+      if (yv > 0) {
+        svg.push('  <line x1="' + marginLeft + '" y1="' + yy.toFixed(1) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + yy.toFixed(1) + '" class="km-grid" />');
+      }
+      svg.push('  <line x1="' + (marginLeft - 5) + '" y1="' + yy.toFixed(1) + '" x2="' + marginLeft + '" y2="' + yy.toFixed(1) + '" class="km-axis" />');
+      svg.push('  <text x="' + (marginLeft - 9) + '" y="' + (yy + 4).toFixed(1) + '" class="km-mono" text-anchor="end">' + yv.toFixed(1) + '</text>');
+    }
+    var yLabelY = marginTop + plotHeight / 2;
+    svg.push('  <text x="' + (marginLeft - 42) + '" y="' + yLabelY.toFixed(1) + '" class="km-text" font-weight="600" text-anchor="middle" transform="rotate(-90 ' + (marginLeft - 42) + ' ' + yLabelY.toFixed(1) + ')">Survival probability</text>');
+
+    // Axes
+    svg.push('  <line x1="' + marginLeft + '" y1="' + marginTop + '" x2="' + marginLeft + '" y2="' + plotBottom + '" class="km-axis" />');
+    svg.push('  <line x1="' + marginLeft + '" y1="' + plotBottom + '" x2="' + (marginLeft + plotWidth) + '" y2="' + plotBottom + '" class="km-axis" />');
+
+    // X-axis ticks (5 evenly spaced)
+    var fracTicks = [0, 0.25, 0.5, 0.75, 1.0];
+    for (var ti = 0; ti < fracTicks.length; ti++) {
+      var tVal = fracTicks[ti] * maxT;
+      var tx = xCoord(tVal);
+      svg.push('  <line x1="' + tx.toFixed(1) + '" y1="' + plotBottom + '" x2="' + tx.toFixed(1) + '" y2="' + (plotBottom + 5) + '" class="km-axis" />');
+      svg.push('  <text x="' + tx.toFixed(1) + '" y="' + (plotBottom + 18) + '" class="km-mono" text-anchor="middle">' + Math.round(tVal) + '</text>');
+    }
+    var timeLabel = opts.timeLabel || "Follow-up time";
+    svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (plotBottom + 36) + '" class="km-text" font-weight="600" text-anchor="middle">' + esc(timeLabel) + '</text>');
+
+    // Survival step curves & censoring ticks
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      var col = colors.series[g % colors.series.length];
+      var gSteps = grp.steps || [];
+      var d = "M " + xCoord(0).toFixed(1) + " " + yCoord(1).toFixed(1);
+      for (var si = 0; si < gSteps.length; si++) {
+        d += " H " + xCoord(gSteps[si].t).toFixed(1) + " V " + yCoord(gSteps[si].survival).toFixed(1);
+      }
+      svg.push('  <path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2.2" />');
+      for (var ci = 0; ci < gSteps.length; ci++) {
+        if (gSteps[ci].censored > 0) {
+          var cx = xCoord(gSteps[ci].t);
+          var cy = yCoord(gSteps[ci].survival);
+          svg.push('  <line x1="' + cx.toFixed(1) + '" y1="' + (cy - 4).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + (cy + 4).toFixed(1) + '" stroke="' + col + '" stroke-width="1.6" />');
+        }
+      }
+    }
+
+    // Legend inside top-right (or bottom-left if curves stay high, top-right with white backing box)
+    if (groups.length) {
+      var legX = marginLeft + plotWidth - 210;
+      var legY = marginTop + 10;
+      var legH = groups.length * 18 + 10;
+      svg.push('  <rect x="' + legX + '" y="' + legY + '" width="204" height="' + legH + '" rx="4" fill="' + (isDark ? "#0f172a" : "#ffffff") + '" fill-opacity="0.9" stroke="' + colors.grid + '" stroke-width="1" />');
+      for (var lg = 0; lg < groups.length; lg++) {
+        var lCol = colors.series[lg % colors.series.length];
+        var ly = legY + 15 + lg * 18;
+        var lName = groupDisplayName(groups[lg], lg);
+        var lText = lName + " (n=" + (groups[lg].n || 0) + ", " + (groups[lg].nEvents || 0) + " ev)";
+        if (lText.length > 30) lText = lText.slice(0, 27) + "...";
+        svg.push('  <line x1="' + (legX + 10) + '" y1="' + (ly - 4) + '" x2="' + (legX + 28) + '" y2="' + (ly - 4) + '" stroke="' + lCol + '" stroke-width="2.4" />');
+        svg.push('  <text x="' + (legX + 34) + '" y="' + ly + '" class="km-text" font-size="10.5">' + esc(lText) + '</text>');
+      }
+    }
+
+    // Numbers at risk table aligned under X-axis ticks
+    svg.push('  <line x1="16" y1="' + (riskHeaderY - 14) + '" x2="' + (width - 16) + '" y2="' + (riskHeaderY - 14) + '" class="km-grid" />');
+    svg.push('  <text x="16" y="' + riskHeaderY + '" class="km-text" font-weight="700" font-size="11">Number at risk</text>');
+    for (var rg = 0; rg < groups.length; rg++) {
+      var rGrp = groups[rg];
+      var ry = riskHeaderY + (rg + 1) * riskRowHeight;
+      var rLbl = groupDisplayName(rGrp, rg);
+      if (rLbl.length > 18) rLbl = rLbl.slice(0, 15) + "...";
+      svg.push('  <text x="16" y="' + ry + '" class="km-text" font-weight="600" font-size="11" fill="' + colors.series[rg % colors.series.length] + '">' + esc(rLbl) + '</text>');
+      for (var rt = 0; rt < fracTicks.length; rt++) {
+        var rx = xCoord(fracTicks[rt] * maxT);
+        svg.push('  <text x="' + rx.toFixed(1) + '" y="' + ry + '" class="km-mono" text-anchor="middle">' + kmRiskAtTime(rGrp, fracTicks[rt] * maxT) + '</text>');
+      }
+    }
+
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
+  /* =========================================================================
    * EXPORTS
    * ========================================================================= */
 
@@ -1145,7 +1339,8 @@
     funnelSvg: funnelSvg,
     robTrafficLightSvg: robTrafficLightSvg,
     robSummarySvg: robSummarySvg,
-    characteristicsTable: characteristicsTable
+    characteristicsTable: characteristicsTable,
+    kmSvg: kmSvg
   };
 
   if (typeof module !== "undefined" && module.exports) {

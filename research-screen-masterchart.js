@@ -22,8 +22,11 @@
   };
 
   var MC_KEY = "smd_rmd_masterchart_v1";
+  var MC_ANALYSES_KEY = "smd_rmd_mc_analyses_v1";
   var STORE_KIND = "masterchart";
   var STORE_ID = "chart";
+  var ANALYSES_KIND = "masterchart_analyses";
+  var ANALYSES_ID = "all";
   var GROUP_COLORS = ["var(--rmd-acc)", "var(--rmd-warn)", "var(--rmd-bad)", "var(--rmd-mut)"];
   var TYPE_TOKENS = ["numeric", "binary", "categorical", "id", "date", "text"];
   var TYPE_LABELS = {
@@ -265,6 +268,95 @@
       }, function () { return loadLocal(pid); });
     }
     return Promise.resolve(loadLocal(pid));
+  }
+
+  function cloneJsonSafe(obj) {
+    try { return JSON.parse(JSON.stringify(obj)); } catch (e) { return null; }
+  }
+
+  function buildAggregateSnapshot(r) {
+    if (!r || !r.kind) return null;
+    var snap = cloneJsonSafe(r);
+    if (!snap) return null;
+    snap.varLabels = cloneJsonSafe(mc.varLabels || {}) || {};
+    snap.varUnits = cloneJsonSafe(mc.varUnits || {}) || {};
+    snap.valueLabels = cloneJsonSafe(mc.valueLabels || {}) || {};
+    snap.savedAt = Date.now();
+    return snap;
+  }
+
+  function saveAggregateAnalysis(r, explicitPid) {
+    var snap = buildAggregateSnapshot(r);
+    if (!snap) return;
+    var pid = explicitPid || mc.pid || "local";
+    var proj = project();
+    var keys = [pid];
+    if (proj && proj.serverId && proj.serverId !== pid) keys.push(proj.serverId);
+    if (typeof localStorage !== "undefined" && localStorage && typeof localStorage.getItem === "function") {
+      try {
+        var all = JSON.parse(localStorage.getItem(MC_ANALYSES_KEY) || "{}") || {};
+        for (var ki = 0; ki < keys.length; ki++) {
+          if (!all[keys[ki]] || typeof all[keys[ki]] !== "object") all[keys[ki]] = {};
+          all[keys[ki]][snap.kind] = snap;
+        }
+        localStorage.setItem(MC_ANALYSES_KEY, JSON.stringify(all));
+      } catch (e) {}
+    }
+    var st = rmdStore();
+    if (st && st.get && st.put) {
+      for (var si = 0; si < keys.length; si++) {
+        (function (k) {
+          try {
+            st.get(k, ANALYSES_KIND, ANALYSES_ID).then(function (cur) {
+              var map = (cur && typeof cur === "object") ? cur : {};
+              map[snap.kind] = snap;
+              return st.put(k, ANALYSES_KIND, ANALYSES_ID, map);
+            }).catch(function () {});
+          } catch (e) {}
+        })(keys[si]);
+      }
+    }
+  }
+
+  function readLocalAnalyses(localPid, apiPid) {
+    if (typeof localStorage === "undefined" || !localStorage || typeof localStorage.getItem !== "function") return {};
+    try {
+      var all = JSON.parse(localStorage.getItem(MC_ANALYSES_KEY) || "{}") || {};
+      var m1 = (localPid && all[localPid] && typeof all[localPid] === "object") ? all[localPid] : null;
+      var m2 = (apiPid && apiPid !== localPid && all[apiPid] && typeof all[apiPid] === "object") ? all[apiPid] : null;
+      if (!m1 && !m2) return {};
+      var out = {};
+      var srcList = [m2, m1];
+      for (var s = 0; s < srcList.length; s++) {
+        if (!srcList[s]) continue;
+        var ks = Object.keys(srcList[s]);
+        for (var i = 0; i < ks.length; i++) out[ks[i]] = srcList[s][ks[i]];
+      }
+      return out;
+    } catch (e) { return {}; }
+  }
+
+  function readSavedAnalyses(localPid, apiPid) {
+    var localMap = readLocalAnalyses(localPid, apiPid);
+    var st = rmdStore();
+    if (!st || typeof st.get !== "function") return Promise.resolve(localMap);
+    var p1 = localPid ? st.get(localPid, ANALYSES_KIND, ANALYSES_ID).catch(function () { return null; }) : Promise.resolve(null);
+    var p2 = (apiPid && apiPid !== localPid) ? st.get(apiPid, ANALYSES_KIND, ANALYSES_ID).catch(function () { return null; }) : Promise.resolve(null);
+    return Promise.all([p1, p2]).then(function (res) {
+      var out = {};
+      var sources = [res[1], res[0], localMap];
+      for (var s = 0; s < sources.length; s++) {
+        var m = sources[s];
+        if (!m || typeof m !== "object") continue;
+        var ks = Object.keys(m);
+        for (var i = 0; i < ks.length; i++) {
+          if (m[ks[i]] && (!out[ks[i]] || (m[ks[i]].savedAt || 0) >= (out[ks[i]].savedAt || 0))) {
+            out[ks[i]] = m[ks[i]];
+          }
+        }
+      }
+      return out;
+    }, function () { return localMap; });
   }
 
   function adoptSaved(saved) {
@@ -2112,6 +2204,7 @@
 
   function useInManuscript() {
     if (!mc.results) return;
+    saveAggregateAnalysis(mc.results);
     if (!SMD.appendManuscriptResults) {
       mc.error = "The manuscript screen is not available.";
       draw();
@@ -2798,8 +2891,223 @@
     return h;
   }
 
+  function withDictFor(snap, fn) {
+    var prevVL = mc.varLabels;
+    var prevVU = mc.varUnits;
+    var prevValL = mc.valueLabels;
+    if (snap && snap.varLabels && Object.keys(snap.varLabels).length) mc.varLabels = snap.varLabels;
+    if (snap && snap.varUnits && Object.keys(snap.varUnits).length) mc.varUnits = snap.varUnits;
+    if (snap && snap.valueLabels && Object.keys(snap.valueLabels).length) mc.valueLabels = snap.valueLabels;
+    try { return fn(); } finally {
+      mc.varLabels = prevVL; mc.varUnits = prevVU; mc.valueLabels = prevValL;
+    }
+  }
+
+  function buildDocxTablesAndFigures(analysesMap) {
+    var tables = [];
+    var figureSvgs = [];
+    var map = (analysesMap && typeof analysesMap === "object") ? analysesMap : {};
+    var plots = G && G.SMD_RESEARCH_PLOTS;
+    var i, c;
+
+    if (map.table1 && map.table1.table && map.table1.table.rows && map.table1.table.rows.length) {
+      (function (r1) {
+        withDictFor(r1, function () {
+          var t = r1.table;
+          var total = 0;
+          for (i = 0; i < t.groups.length; i++) total += Number(t.groups[i].n) || 0;
+          var headers = ["Variable", "Overall (n=" + total + ")"];
+          for (i = 0; i < t.groups.length; i++) {
+            headers.push(levelLabel(r1.group, t.groups[i].name) + " (n=" + t.groups[i].n + ")");
+          }
+          headers.push("p");
+          var rows = [];
+          for (i = 0; i < t.rows.length; i++) {
+            var row = t.rows[i];
+            var cells = [t1Label(row), row.overall || ""];
+            for (c = 0; c < (row.cells || []).length; c++) cells.push(row.cells[c] || "");
+            cells.push(pStr(row.p));
+            rows.push(cells);
+          }
+          tables.push({
+            id: "table1",
+            caption: "Baseline characteristics stratified by " + humanColumnLabel(r1.group) + " (n = " + total + ").",
+            headers: headers,
+            rows: rows,
+            footnotes: ["Continuous variables are presented as median (IQR) or mean +/- SD as appropriate; categorical variables as n (%)."]
+          });
+        });
+      })(map.table1);
+    }
+
+    if (map.logistic && map.logistic.log && map.logistic.log.coefficients && map.logistic.log.coefficients.length) {
+      (function (rl) {
+        withDictFor(rl, function () {
+          var lg = rl.log;
+          var hasUnadj = !!(rl.unadjusted && Object.keys(rl.unadjusted).length);
+          var headers = ["Factor"];
+          if (hasUnadj) headers.push("Unadjusted OR (95% CI)");
+          headers.push("Adjusted OR (95% CI)");
+          headers.push("p");
+          var rows = [];
+          var paramCount = 0;
+          for (i = 0; i < lg.coefficients.length; i++) {
+            var co = lg.coefficients[i];
+            if (!co || co.name === "Intercept") continue;
+            paramCount++;
+            var orCell = "Not estimable";
+            if (co.or != null && isFinite(co.or)) {
+              orCell = fmt(co.or);
+              if (isFinite(co.ciLower) && isFinite(co.ciUpper)) orCell += " (" + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + ")";
+            }
+            var rowCells = [termLabel(co.name, co.predictor, co.level)];
+            if (hasUnadj) {
+              var u = lookupUnadjusted(rl.unadjusted, co);
+              var uCell = (u && u.or != null && isFinite(u.or))
+                ? (fmt(u.or) + (isFinite(u.ciLower) && isFinite(u.ciUpper) ? (" (" + fmt(u.ciLower) + " to " + fmt(u.ciUpper) + ")") : ""))
+                : "-";
+              rowCells.push(uCell);
+            }
+            rowCells.push(orCell);
+            rowCells.push(pStr(co.p));
+            rows.push(rowCells);
+          }
+          if (rows.length) {
+            var fnotes = [];
+            if (paramCount > 0 && lg.events != null) {
+              fnotes.push("Complete-case n = " + lg.n + ", events = " + lg.events + ", events per variable (EPV) = " + fmt(lg.events / paramCount, 1) + ".");
+            }
+            tables.push({
+              id: "logistic",
+              caption: "Unadjusted and multivariable logistic regression for " + humanColumnLabel(rl.outcome) + " (n = " + lg.n + ", events = " + lg.events + ").",
+              headers: headers,
+              rows: rows,
+              footnotes: fnotes
+            });
+          }
+        });
+      })(map.logistic);
+    }
+
+    if (map.linear && map.linear.lin && map.linear.lin.coefficients && map.linear.lin.coefficients.length) {
+      (function (rlin) {
+        withDictFor(rlin, function () {
+          var ln = rlin.lin;
+          var rows = [];
+          for (i = 0; i < ln.coefficients.length; i++) {
+            var cl = ln.coefficients[i];
+            var clLbl = cl.term === "Intercept" ? "Intercept" : termLabel(cl.term, cl.predictor, cl.level);
+            var estCell = fmt(cl.estimate, 3) + " (" + fmt(cl.ciLower, 3) + " to " + fmt(cl.ciUpper, 3) + ")";
+            rows.push([clLbl, estCell, fmt(cl.se, 3), fmt(cl.t, 2), pStr(cl.p)]);
+          }
+          if (rows.length) {
+            tables.push({
+              id: "linear",
+              caption: "Multivariable linear regression for " + humanColumnLabel(rlin.outcome) + " (n = " + ln.n + ").",
+              headers: ["Factor", "Estimate (95% CI)", "SE", "t", "p"],
+              rows: rows,
+              footnotes: ["R2 = " + fmt(ln.r2, 3) + ", adjusted R2 = " + fmt(ln.adjR2, 3) + ", AIC = " + fmt(ln.aic, 2) + (rlin.robust === "HC3" ? " (HC3 robust standard errors)." : ".")]
+            });
+          }
+        });
+      })(map.linear);
+    }
+
+    if (map.survival && map.survival.ok) {
+      (function (rs) {
+        withDictFor(rs, function () {
+          if (rs.cox && rs.cox.ok && rs.cox.coefficients && rs.cox.coefficients.length) {
+            var hasUnadjCox = !!(rs.unadjusted && Object.keys(rs.unadjusted).length);
+            var cHeaders = ["Factor"];
+            if (hasUnadjCox) cHeaders.push("Unadjusted HR (95% CI)");
+            cHeaders.push("Adjusted HR (95% CI)");
+            cHeaders.push("p");
+            var cRows = [];
+            for (i = 0; i < rs.cox.coefficients.length; i++) {
+              var co = rs.cox.coefficients[i];
+              var cLbl = termLabel(co.term, co.predictor, co.level);
+              var uCox = hasUnadjCox ? lookupUnadjusted(rs.unadjusted, co) : null;
+              var uCell = (uCox && uCox.hr != null && isFinite(uCox.hr))
+                ? (fmt(uCox.hr) + " (" + fmt(uCox.ciLower) + " to " + fmt(uCox.ciUpper) + ")")
+                : "-";
+              var aCell = co.estimable === false
+                ? "Not estimable (separation)"
+                : (fmt(co.hr) + " (" + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + ")");
+              var rowC = [cLbl];
+              if (hasUnadjCox) rowC.push(uCell);
+              rowC.push(aCell);
+              rowC.push(co.estimable === false ? "-" : pStr(co.p));
+              cRows.push(rowC);
+            }
+            if (cRows.length) {
+              var totalEv = 0;
+              if (rs.km && rs.km.groups) {
+                for (var ge = 0; ge < rs.km.groups.length; ge++) totalEv += (Number(rs.km.groups[ge].nEvents) || 0);
+              }
+              var cNotes = [];
+              if (totalEv > 0) {
+                cNotes.push("Events per variable (EPV) = " + fmt(totalEv / rs.cox.coefficients.length, 1) + " (" + totalEv + " events / " + rs.cox.coefficients.length + " parameters).");
+              }
+              if (rs.cox.phTest && rs.cox.phTest.global) {
+                cNotes.push("Proportional hazards check (Schoenfeld): global chi-square = " + fmt(rs.cox.phTest.global.chisq, 2) + ", df = " + rs.cox.phTest.global.df + ", " + pStr(rs.cox.phTest.global.p) + ".");
+              }
+              tables.push({
+                id: "cox",
+                caption: "Unadjusted and multivariable Cox proportional hazards regression for " + humanColumnLabel(rs.event || "outcome") + ".",
+                headers: cHeaders,
+                rows: cRows,
+                footnotes: cNotes
+              });
+            }
+          }
+
+          if (rs.km && rs.km.groups && rs.km.groups.length && plots && typeof plots.kmSvg === "function") {
+            var groupLabels = {};
+            for (i = 0; i < rs.km.groups.length; i++) {
+              var g = rs.km.groups[i];
+              groupLabels[String(g.name)] = survivalGroupLabel(rs.sgroup, g.name);
+            }
+            var sgroupLbl = rs.sgroup ? humanColumnLabel(rs.sgroup) : "";
+            var fuLabel = (rs.followUp && rs.followUp.label) ? rs.followUp.label : "Follow-up time";
+            var kmSvgStr = plots.kmSvg(rs.km, {
+              theme: "light",
+              title: "Kaplan-Meier Survival Curve" + (sgroupLbl ? (" by " + sgroupLbl) : ""),
+              timeLabel: fuLabel,
+              groupLabels: groupLabels,
+              logRank: rs.lr || null
+            });
+            var cap = "Kaplan-Meier survival curve with numbers at risk" +
+              (sgroupLbl ? (" stratified by " + sgroupLbl) : "") +
+              (rs.lr && rs.lr.ok && rs.lr.p != null ? (" (log-rank chi-square = " + fmt(rs.lr.chi2, 2) + ", df = " + (rs.lr.df || 1) + ", " + pStr(rs.lr.p) + ")") : "") + ".";
+            figureSvgs.push({
+              id: "km",
+              svg: kmSvgStr,
+              caption: cap
+            });
+          }
+        });
+      })(map.survival);
+    }
+
+    if (map.roc && map.roc.roc && rocView() && typeof rocView().svg === "function") {
+      (function (rroc) {
+        withDictFor(rroc, function () {
+          var rocSvgStr = rocView().svg(rroc.roc, rocHelpers());
+          figureSvgs.push({
+            id: "roc",
+            svg: rocSvgStr,
+            caption: "Receiver operating characteristic (ROC) curve for predicting " + humanColumnLabel(rroc.outcome || "outcome") + "."
+          });
+        });
+      })(map.roc);
+    }
+
+    return { tables: tables, figureSvgs: figureSvgs };
+  }
+
   function drawResults() {
     var r = mc.results;
+    if (r) saveAggregateAnalysis(r);
     var sub = "";
     if (r.kind === "compare") sub = "Comparing groups by " + humanColumnLabel(r.group) + ".";
     else if (r.kind === "related") sub = humanColumnLabel(r.a) + " vs " + humanColumnLabel(r.b) + ".";
@@ -3195,6 +3503,9 @@
   SMD.screens.masterchart = {
     render: render,
     _humanColumnLabel: humanColumnLabel,
+    _readSavedAnalyses: readSavedAnalyses,
+    _saveAggregateAnalysis: saveAggregateAnalysis,
+    _buildDocxTablesAndFigures: buildDocxTablesAndFigures,
     _manuscriptTextFor: function (resultsObj, varLabels, varUnits, valueLabels) {
       var prevR = mc.results;
       var prevVL = mc.varLabels;
