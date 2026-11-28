@@ -20,6 +20,7 @@ import { normaliseDoi } from "./_dedup.js";
 import { fullTextAllowed } from "./_fulltext_licence.js";
 import { parseFindings } from "./_auto_studies.js";
 import { runUserAi, extractJson } from "./_suggest.js";
+import { formatCrossRefAuthor, formatVancouverCitation } from "./_citations.js";
 
 export { fullTextAllowed };
 
@@ -826,12 +827,36 @@ function buildCard(rec, fullTextData) {
   const canUseFullText = fullTextAllowed(rec);
   const ft = canUseFullText && fullTextData ? fullTextData : { resultsText: "", tableText: "" };
   const sampleText = [whole, ft.resultsText].filter(Boolean).join(" ");
+  const allAuthors = (Array.isArray(rec.authors) ? rec.authors : []).map((a) => String(a || "").trim()).filter(Boolean);
+  const authors = allAuthors.slice(0, 6);
+  const hasMoreAuthors = allAuthors.length > 6;
+  const volume = String(rec.volume || "").trim();
+  const issue = String(rec.issue || "").trim();
+  const pages = String(rec.pages || "").trim();
+  const rawAuthors = (Array.isArray(rec.rawAuthors) ? rec.rawAuthors : allAuthors).slice(0, 6);
+  const citation = formatVancouverCitation({
+    authors: rawAuthors,
+    hasMoreAuthors,
+    title: String(rec.title || ""),
+    journal: String(rec.journal || ""),
+    year,
+    volume,
+    issue,
+    pages,
+    doi,
+    pmid,
+  });
   return {
     pmid, pmcid, doi,
     title: String(rec.title || ""),
     journal: String(rec.journal || ""),
     year,
-    authors: (Array.isArray(rec.authors) ? rec.authors : []).map((a) => String(a || "").trim()).filter(Boolean).slice(0, 6),
+    volume,
+    issue,
+    pages,
+    hasMoreAuthors,
+    citation,
+    authors,
     url: pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/" :
       (doi ? "https://doi.org/" + doi : (pmcid ? "https://europepmc.org/article/PMC/" + pmcid : "")),
     freeFullText: /^PMC\d+$/.test(pmcid),
@@ -872,7 +897,10 @@ async function fromCrossref(doi, config) {
     if (!(e instanceof ConnectorError && e.code === "invalid_search")) fetchErr = e;
   }
   let raw = rows && rows[0];
-  if (!raw) raw = await crossrefDirectWork(doi, config);
+  if (!raw || (!raw.volume && !raw.page && !raw["article-number"])) {
+    const direct = await crossrefDirectWork(doi, config);
+    if (direct) raw = direct;
+  }
   if (!raw) {
     if (fetchErr) throw fetchErr;
     return null;
@@ -881,11 +909,19 @@ async function fromCrossref(doi, config) {
   try { rec = normalise(raw); } catch (e) { return null; }
   const abstract = stripTags(raw.abstract || "");
   const journal = Array.isArray(raw["container-title"]) ? String(raw["container-title"][0] || "") : "";
+  const authors = rec.authors || [];
+  const rawAuthors = Array.isArray(raw.author) && raw.author.length
+    ? raw.author.map(formatCrossRefAuthor).filter(Boolean)
+    : authors;
+  const volume = String(raw.volume || "").trim();
+  const issue = String(raw.issue || "").trim();
+  const pages = String(raw.page || raw["article-number"] || "").trim();
   if (!rec.title && !abstract) return null;
   return {
     pmid: "", pmcid: "", doi: normaliseDoi(rec.doi) || doi,
     title: rec.title || "", journal, year: rec.year,
-    authors: rec.authors || [],
+    volume, issue, pages,
+    authors, rawAuthors,
     sections: abstract ? [{ label: "", text: abstract }] : [],
     publicationTypes: [], mesh: [], keywords: [],
   };
@@ -924,11 +960,16 @@ async function fromEuropePmc(ids, config) {
     }).filter(Boolean);
     const pubTypes = (r.pubTypeList && Array.isArray(r.pubTypeList.pubType)) ? r.pubTypeList.pubType.map((x) => String(x || "")) : [];
     const yr = Number.parseInt(r.pubYear, 10);
+    const jInfo = (r.journalInfo && typeof r.journalInfo === "object") ? r.journalInfo : {};
+    const jObj = (jInfo.journal && typeof jInfo.journal === "object") ? jInfo.journal : {};
     return {
       pmid, pmcid, doi,
       title: stripTags(r.title || ""),
-      journal: String(r.journalTitle || (r.journalInfo && r.journalInfo.journal && r.journalInfo.journal.title) || ""),
+      journal: String(jObj.medlineAbbreviation || jObj.isoAbbreviation || r.journalTitle || jObj.title || ""),
       year: Number.isFinite(yr) ? yr : null,
+      volume: String(jInfo.volume || "").trim(),
+      issue: String(jInfo.issue || "").trim(),
+      pages: String(r.pageInfo || "").trim(),
       authors,
       sections: absText ? [{ label: "", text: absText }] : [],
       publicationTypes: pubTypes, mesh: [], keywords: [],
@@ -949,8 +990,11 @@ async function fromPubmed(pmid, doi, pmcid, config) {
     pmcid: art.pmcid || pmcid || "",
     doi: normaliseDoi(art.doi) || doi || "",
     title: art.title || "",
-    journal: art.journal || art.venue || "",
+    journal: art.journalAbbrev || art.journal || art.venue || "",
     year: art.year,
+    volume: art.volume || "",
+    issue: art.issue || "",
+    pages: art.pages || "",
     authors: art.authors || [],
     sections: art.sections && art.sections.length ? art.sections : (art.abstract ? [{ label: "", text: art.abstract }] : []),
     publicationTypes: art.publicationTypes || [],

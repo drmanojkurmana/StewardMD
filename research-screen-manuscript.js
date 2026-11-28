@@ -364,6 +364,12 @@
     ai: null,
     aiDraftedSections: {},
     draftSyncPromise: null,
+    citeSuggestions: {},
+    citeCustomQuery: "",
+    citeCustomResults: null,
+    citeCustomLoading: false,
+    citeCustomError: "",
+    citeNotice: null,
     polishBusy: false,
     polishError: null,
     polishDraft: null,
@@ -1870,6 +1876,18 @@
     });
   }
 
+  function readLocalMasterChartSource(localPid, apiPid) {
+    if (typeof localStorage === "undefined" || !localStorage || typeof localStorage.getItem !== "function") return null;
+    try {
+      var all = JSON.parse(localStorage.getItem("smd_rmd_masterchart_v1") || "{}") || {};
+      var entry = all[localPid] || (apiPid && apiPid !== localPid ? all[apiPid] : null);
+      if (entry && entry.dataSource && entry.dataSource.mode === "published" && (entry.dataSource.doi || entry.dataSource.pmid)) {
+        return entry.dataSource;
+      }
+    } catch (e) {}
+    return null;
+  }
+
   /* Ask MaiK to draft a manuscript for review / primary projects via the
    * synchronous /ai-draft endpoint so it never triggers an unimplemented /jobs kind. */
   function startManuscriptDraft() {
@@ -1900,11 +1918,14 @@
     var input = {
       title: (man && man.title) || (proj && proj.title) || "",
       studyType: (proj && (proj.studyType || proj.study_type)) || "",
-      researchQuestion: (proj && proj.researchQuestion) || ""
+      researchQuestion: (proj && proj.researchQuestion) || "",
+      fetchBackgroundRefs: true
     };
     if (savedResults) input.resultsText = savedResults.slice(0, 6000);
     var targetJournal = proj && (proj.targetJournal || proj.journal);
     if (targetJournal) input.journalId = targetJournal;
+    var localDs = readLocalMasterChartSource(localPid, pid);
+    if (localDs) input.datasetSource = localDs;
 
     var rawPlan = readLocalPlan(localPid, pid, proj);
     return Promise.all([
@@ -1912,13 +1933,18 @@
       readStoreRec(localPid, pid, "ctri", "registration"),
       readStoreRec(localPid, pid, "randomfingerprint", "main"),
       readStoreRec(localPid, pid, "blinding", "blinding"),
-      readStoreRec(localPid, pid, "consort", "flow")
+      readStoreRec(localPid, pid, "consort", "flow"),
+      readStoreRec(localPid, pid, "masterchart", "chart")
     ]).then(function (recs) {
       var iecRec = recs[0];
       var ctriRec = recs[1];
       var randFp = recs[2];
       var blindingRec = recs[3];
       var consortRec = recs[4];
+      var mcRec = recs[5];
+      if (!input.datasetSource && mcRec && mcRec.dataSource && mcRec.dataSource.mode === "published" && (mcRec.dataSource.doi || mcRec.dataSource.pmid)) {
+        input.datasetSource = mcRec.dataSource;
+      }
       var noteLines = [];
 
       if (rawPlan && typeof rawPlan === "object") {
@@ -2045,10 +2071,12 @@
     });
   }
 
-  function syncDraftSectionsToServer(sectionsList) {
+  function syncDraftSectionsToServer(sectionsList, referencesList) {
     var store = SMD.store;
     var proj = store ? store.getProject(st.projectId) : null;
-    if (!SMD.api || (proj && !proj.serverId && proj.practice) || !sectionsList || !sectionsList.length) {
+    var hasSections = !!(sectionsList && sectionsList.length);
+    var hasRefs = !!(Array.isArray(referencesList) && referencesList.length);
+    if (!SMD.api || (proj && !proj.serverId && proj.practice) || (!hasSections && !hasRefs)) {
       return Promise.resolve();
     }
     var rawPid = apiProjectId();
@@ -2078,12 +2106,34 @@
         throw err;
       });
     }
+    function sendRefsPut(refsArr, useVer, retried) {
+      return SMD.api.request("PUT", "/v1/projects/" + apid + "/manuscript/references", {
+        version: useVer,
+        references: refsArr
+      }).then(function (putRes) {
+        manuscriptMissing[rawPid] = false;
+        if (putRes && typeof putRes.version === "number") {
+          ver = putRes.version;
+          if (st.manuscript) st.manuscript.version = putRes.version;
+        }
+        if (putRes && Array.isArray(putRes.references) && st.manuscript) {
+          st.manuscript.references = putRes.references;
+        }
+      }, function (err) {
+        if (!retried && err && err.code === "stale_version" && err.current && err.current.manuscript && typeof err.current.manuscript.version === "number") {
+          ver = err.current.manuscript.version;
+          if (st.manuscript) st.manuscript.version = ver;
+          return sendRefsPut(refsArr, ver, true);
+        }
+        return null;
+      });
+    }
     var validItems = [];
-    for (var si = 0; si < sectionsList.length; si++) {
+    for (var si = 0; si < (sectionsList || []).length; si++) {
       var item = sectionsList[si];
       if (item && item.id && typeof item.text === "string") validItems.push(item);
     }
-    if (!validItems.length) return Promise.resolve();
+    if (!validItems.length && !hasRefs) return Promise.resolve();
     var chain = prevSync;
     for (var vi = 0; vi < validItems.length; vi++) {
       (function (secItem, idx) {
@@ -2094,6 +2144,14 @@
           return sendItemPut(secItem, ver, false);
         });
       })(validItems[vi], vi);
+    }
+    if (hasRefs) {
+      chain = chain.then(function () {
+        if (st.manuscript && typeof st.manuscript.version === "number") {
+          ver = st.manuscript.version;
+        }
+        return sendRefsPut(referencesList, ver, false);
+      });
     }
     var myPromise;
     myPromise = chain.then(function () {
@@ -2179,7 +2237,7 @@
     st.manuscript.sections = sortSections(st.manuscript.sections);
     recordAiProvenance(res && res.model, draftedHeadings, draftedIds);
     saveLocalManuscript(st.projectId, st.manuscript);
-    syncDraftSectionsToServer(list);
+    syncDraftSectionsToServer(list, st.manuscript.references);
     st.saveNotice = "Drafted by MaiK. Review each section and save when ready.";
     return ["manuscript"];
   }
@@ -2347,7 +2405,7 @@
     return { resolved: false, value: null, formatted: "[result pending]" };
   }
 
-  /* Section text with every token replaced by its resolved value. */
+  /* Section text with every token and citation key replaced by its resolved value. */
   function normalizePairedTokens(text) {
     return String(text || "").replace(
       /(\{\{run:([A-Za-z0-9_-]+)[:.]test\}\})\s*=\s*\{\{run:\2[:.](?:estimate|effect)\}\}/g,
@@ -2355,11 +2413,51 @@
     );
   }
 
-  function plainText(text) {
+  function resolveCitations(text, references) {
+    var refs = Array.isArray(references) ? references : ((st.manuscript && st.manuscript.references) || []);
+    if (!refs.length) return String(text || "");
+    var numByKey = {};
+    for (var i = 0; i < refs.length; i++) {
+      if (refs[i] && refs[i].key) numByKey[refs[i].key] = i + 1;
+    }
+    function formatKeyGroup(rawGroup) {
+      var parts = String(rawGroup || "").split(",");
+      var nums = [];
+      var unresolved = [];
+      var seen = {};
+      for (var p = 0; p < parts.length; p++) {
+        var k = parts[p].replace(/^\s*@?/, "").replace(/\s+$/, "");
+        if (!k) continue;
+        if (numByKey[k]) {
+          var n = numByKey[k];
+          if (!seen[n]) { seen[n] = true; nums.push(n); }
+        } else {
+          unresolved.push("@" + k);
+        }
+      }
+      nums.sort(function (a, b) { return a - b; });
+      var out = [];
+      if (nums.length) out.push("[" + nums.join(", ") + "]");
+      if (unresolved.length) out.push("[" + unresolved.join(", ") + "]");
+      return out.join(" ");
+    }
+    var res = String(text || "").replace(/\[(@[A-Za-z0-9_:-]+(?:\s*,\s*@?[A-Za-z0-9_:-]+)*)\]/g, function (full, grp) {
+      var formatted = formatKeyGroup(grp);
+      return formatted || full;
+    });
+    res = res.replace(/\\cite\{([^}]+)\}/g, function (full, grp) {
+      var formatted = formatKeyGroup(grp);
+      return formatted || full;
+    });
+    return res;
+  }
+
+  function plainText(text, manOpt) {
     var out = normalizePairedTokens(text).replace(TOKEN_RE, function (m, runId, field) {
       var r = resolveToken(runId, field);
       return r.resolved ? r.formatted : "[result pending]";
     });
+    out = resolveCitations(out, manOpt && manOpt.references);
     out = out.replace(/(\d+(?:\.\d+)?)%{2,}/g, "$1%");
     out = out.replace(/\b([pP])\s*=\s*([<>]\s*\.\d+)/g, "$1 $2");
     return out;
@@ -3108,25 +3206,39 @@
     if (man.affiliations) parts.push(docxParagraph(man.affiliations, false, 0));
     var orderedSections = sortSections(man.sections || []);
     var hasPopulatedRefsSection = false;
+    var hasRefsArr = Array.isArray(man.references) && man.references.length > 0;
     for (var i = 0; i < orderedSections.length; i++) {
       var sec = orderedSections[i];
       var sid = String(sec.id || "").toLowerCase();
-      if ((sid === "references" || /(?:^|-)references$/.test(sid)) && String(sec.text || "").trim()) {
+      var isRefsSec = (sid === "references" || /(?:^|-)references$/.test(sid));
+      if (isRefsSec && hasRefsArr) {
+        hasPopulatedRefsSection = true;
+        parts.push(docxParagraph(sec.heading || "References", true, 28));
+        for (var rdi = 0; rdi < man.references.length; rdi++) {
+          var rObj = man.references[rdi];
+          var rLine = typeof rObj === "string"
+            ? rObj
+            : ((rdi + 1) + ". " + ((rObj && (rObj.citation || rObj.title || rObj.key)) || ""));
+          if (rLine) parts.push(docxParagraph(rLine, false, 0));
+        }
+        continue;
+      }
+      if (isRefsSec && String(sec.text || "").trim()) {
         hasPopulatedRefsSection = true;
       }
       parts.push(docxParagraph(sec.heading || sec.id, true, 28));
-      var lines = plainText(sec.text).split("\n");
+      var lines = plainText(sec.text, man).split("\n");
       for (var j = 0; j < lines.length; j++) {
         parts.push(docxParagraph(lines[j], false, 0));
       }
     }
-    if (!hasPopulatedRefsSection && Array.isArray(man.references) && man.references.length) {
+    if (!hasPopulatedRefsSection && hasRefsArr) {
       parts.push(docxParagraph("References", true, 28));
       for (var ri = 0; ri < man.references.length; ri++) {
         var refItem = man.references[ri];
         var refText = typeof refItem === "string"
           ? refItem
-          : ((refItem && refItem.citation) || ((ri + 1) + ". " + ((refItem && (refItem.title || refItem.key)) || "")));
+          : ((ri + 1) + ". " + ((refItem && (refItem.citation || refItem.title || refItem.key)) || ""));
         if (refText) parts.push(docxParagraph(refText, false, 0));
       }
     }
@@ -3359,6 +3471,17 @@
       "#researchMD .rmd-polish-change-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }",
       "#researchMD .rmd-polish-change-actions { display: flex; align-items: center; gap: 6px; }",
       "#researchMD .rmd-polish-diff { font-size: 13.5px; line-height: 1.5; color: var(--rmd-ink); }",
+      "#researchMD .rmd-cite-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }",
+      "#researchMD .rmd-cite-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }",
+      "#researchMD .rmd-cite-head h4 { margin: 0; font: 700 14px var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-cite-item { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }",
+      "#researchMD .rmd-cite-claim { font-size: 13px; line-height: 1.45; color: var(--rmd-ink); margin: 0; }",
+      "#researchMD .rmd-cite-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
+      "#researchMD .rmd-cite-sug { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }",
+      "#researchMD .rmd-cite-sug-text { font-size: 12.5px; line-height: 1.45; color: var(--rmd-ink); }",
+      "#researchMD .rmd-cite-search-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }",
+      "#researchMD .rmd-cite-search-row input[type=text] { flex: 1 1 200px; min-width: 0; min-height: 44px; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 8px 12px; font: 400 13.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
+      "#researchMD .rmd-cite-card .rmd-btn { min-height: 44px; }",
       "@media (max-width: 767px) {",
       "  #researchMD .rmd-man-topbar { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 14px; }",
       "  #researchMD .rmd-man-topbar-info { flex: 0 0 auto; width: 100%; gap: 8px; }",
@@ -3375,6 +3498,185 @@
       "}"
     ].join("\n");
     D.head.appendChild(s);
+  }
+
+  function findUncitedClaims(text, sectionId) {
+    var sid = String(sectionId || "").toLowerCase();
+    if (sid !== "introduction" && sid !== "discussion") return [];
+    var raw = String(text || "");
+    if (!raw.trim()) return [];
+    var parts = raw.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [];
+    var out = [];
+    var claimRe = /\b(?:reduc\w*|decreas\w*|increas\w*|improv\w*|worsen\w*|significant\w*|associat\w*|predict\w*|risk|mortality|morbidity|prevalence|incidence|burden|leading cause|effective\w*|guidelines?|prior (?:stud\w*|trial\w*|meta|review\w*)|previous (?:stud\w*|trial\w*|meta|review\w*)|reported|demonstrated|shown to|accounts? for)\b|%/i;
+    var ownStudyRe = /\b(?:this|our|the present)\s+(?:study|review|analysis|meta-analysis|cohort|paper)\b|\bwhether\b|\b(?:aim(?:s|ed)?|objective|purpose|limitation(?:s)?|strength(?:s)?|we sought|we aimed|data (?:are|were) from)\b/i;
+    var citedRe = /\[@[A-Za-z0-9_:-]+|\\cite\{[^}]+\}|\[\d+(?:\s*,\s*\d+)*\]|\{\{run:/;
+    for (var i = 0; i < parts.length; i++) {
+      var s = parts[i].replace(/\s+/g, " ").trim();
+      if (s.length < 20) continue;
+      if (/^\*\*[^*]+\*\*$/.test(s)) continue;
+      if (citedRe.test(s)) continue;
+      if (ownStudyRe.test(s)) continue;
+      if (claimRe.test(s)) out.push({ index: out.length, sentence: s });
+    }
+    return out;
+  }
+
+  function rebuildReferencesSectionText(refs) {
+    var lines = [];
+    for (var i = 0; i < (refs || []).length; i++) {
+      var r = refs[i];
+      var txt = typeof r === "string" ? r : (r && (r.citation || r.title || r.key));
+      if (txt) lines.push((i + 1) + ". " + txt);
+    }
+    return lines.join("\n");
+  }
+
+  function requestPubmedSuggestions(container, sugKey, payload) {
+    if (!SMD.api || typeof SMD.api.request !== "function") {
+      st.citeSuggestions[sugKey] = { loading: false, error: "PubMed lookup needs an internet connection.", refs: [] };
+      render(container);
+      return;
+    }
+    var pid = apiProjectId();
+    st.citeSuggestions[sugKey] = { loading: true, error: "", refs: [] };
+    render(container);
+    SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/citations/suggest", payload).then(function (res) {
+      var list = (res && Array.isArray(res.references)) ? res.references : [];
+      st.citeSuggestions[sugKey] = {
+        loading: false,
+        error: list.length ? "" : "No matching PubMed records found. Try editing the search words.",
+        query: (res && res.query) || "",
+        refs: list
+      };
+      render(container);
+    }, function (err) {
+      st.citeSuggestions[sugKey] = {
+        loading: false,
+        error: (err && err.message) || "PubMed could not be reached right now.",
+        refs: []
+      };
+      render(container);
+    });
+  }
+
+  function applyCitationToManuscript(secObj, claimSentence, refObj) {
+    if (!secObj || !refObj || !refObj.key || !refObj.citation) return false;
+    if (!st.manuscript) st.manuscript = defaultManuscript(st.projectId);
+    if (!Array.isArray(st.manuscript.references)) st.manuscript.references = [];
+    var existingRef = null;
+    for (var i = 0; i < st.manuscript.references.length; i++) {
+      var r = st.manuscript.references[i];
+      if (!r) continue;
+      if (r.key === refObj.key || (refObj.pmid && r.pmid === refObj.pmid) || (refObj.doi && r.doi && r.doi.toLowerCase() === refObj.doi.toLowerCase())) {
+        existingRef = r;
+        break;
+      }
+    }
+    var citeKey = existingRef ? existingRef.key : refObj.key;
+    if (!existingRef) {
+      st.manuscript.references.push({
+        key: refObj.key,
+        citation: refObj.citation,
+        doi: refObj.doi || "",
+        pmid: refObj.pmid || "",
+        title: refObj.title || "",
+        authors: Array.isArray(refObj.authors) ? refObj.authors.slice() : [],
+        journal: refObj.journal || "",
+        year: refObj.year || null,
+        volume: refObj.volume || "",
+        issue: refObj.issue || "",
+        pages: refObj.pages || ""
+      });
+    }
+    var token = "[@" + citeKey + "]";
+    var curText = String(secObj.text || "");
+    if (claimSentence && curText.indexOf(claimSentence) >= 0) {
+      var withCite = claimSentence.replace(/([.!?]+)$/, " " + token + "$1");
+      if (withCite === claimSentence) withCite = claimSentence + " " + token;
+      secObj.text = curText.replace(claimSentence, withCite);
+    } else if (curText.indexOf(token) < 0) {
+      secObj.text = (curText ? curText + " " : "") + token;
+    }
+    var refSecText = rebuildReferencesSectionText(st.manuscript.references);
+    var refSec = null;
+    for (var si = 0; si < st.manuscript.sections.length; si++) {
+      if (st.manuscript.sections[si].id === "references") { refSec = st.manuscript.sections[si]; break; }
+    }
+    if (refSec) {
+      refSec.text = refSecText;
+    } else if (refSecText) {
+      st.manuscript.sections.push({ id: "references", heading: "References", level: 1, text: refSecText });
+      st.manuscript.sections = sortSections(st.manuscript.sections);
+    }
+    saveLocalManuscript(st.projectId, st.manuscript);
+    var syncList = [{ id: secObj.id, heading: secObj.heading || secObj.id, text: secObj.text }];
+    if (refSecText) syncList.push({ id: "references", heading: "References", text: refSecText });
+    syncDraftSectionsToServer(syncList, st.manuscript.references);
+    st.saveNotice = "Added verified PubMed citation " + token + " and updated References.";
+    return true;
+  }
+
+  function backgroundCitationCardHtml(curSec, isLocked) {
+    if (!curSec || isLocked) return "";
+    var sid = String(curSec.id || "").toLowerCase();
+    if (sid !== "introduction" && sid !== "discussion") return "";
+    var claims = findUncitedClaims(curSec.text, sid);
+    var h = [];
+    h.push('<div class="rmd-cite-card" data-rmd-cite-card="1">');
+    h.push('  <div class="rmd-cite-head">');
+    h.push('    <h4>Background citations (PubMed)</h4>');
+    if (claims.length) {
+      h.push('    <span class="rmd-badge rmd-badge-soft">' + claims.length + ' uncited claim' + (claims.length === 1 ? '' : 's') + ' flagged</span>');
+    } else {
+      h.push('    <span class="rmd-badge rmd-badge-pill">No uncited claims flagged</span>');
+    }
+    h.push('  </div>');
+    if (claims.length) {
+      for (var i = 0; i < claims.length; i++) {
+        var c = claims[i];
+        var sugKey = sid + ":" + i;
+        var sug = st.citeSuggestions[sugKey];
+        h.push('  <div class="rmd-cite-item" data-rmd-cite-claim="' + i + '">');
+        h.push('    <div class="rmd-cite-row">');
+        h.push('      <span class="rmd-badge rmd-badge-soft">Needs citation</span>');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-cite-find="' + i + '"' + (sug && sug.loading ? ' disabled' : '') + '>' + (sug && sug.loading ? 'Searching PubMed...' : 'Find PubMed citations') + '</button>');
+        h.push('    </div>');
+        h.push('    <p class="rmd-cite-claim">' + esc(c.sentence) + '</p>');
+        if (sug && sug.error) {
+          h.push('    <div class="rmd-banner rmd-banner-warn" role="alert">' + esc(sug.error) + '</div>');
+        }
+        if (sug && sug.refs && sug.refs.length) {
+          for (var r = 0; r < sug.refs.length; r++) {
+            var rf = sug.refs[r];
+            h.push('    <div class="rmd-cite-sug">');
+            h.push('      <div class="rmd-cite-sug-text">' + esc(rf.citation) + '</div>');
+            h.push('      <div><button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-cite-apply="' + esc(sugKey) + '" data-rmd-cite-idx="' + r + '">Cite this</button></div>');
+            h.push('    </div>');
+          }
+        }
+        h.push('  </div>');
+      }
+    }
+    var customKey = sid + ":custom";
+    var customSug = st.citeSuggestions[customKey];
+    h.push('  <div class="rmd-cite-search-row">');
+    h.push('    <input type="text" id="rmdCiteCustomQuery" aria-label="Search PubMed for a citation" placeholder="Search PubMed (e.g. heart failure epidemiology)" value="' + esc(st.citeCustomQuery) + '">');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-cite-custom="1"' + (customSug && customSug.loading ? ' disabled' : '') + '>' + (customSug && customSug.loading ? 'Searching...' : 'Search PubMed') + '</button>');
+    h.push('  </div>');
+    if (customSug && customSug.error) {
+      h.push('  <div class="rmd-banner rmd-banner-warn" role="alert">' + esc(customSug.error) + '</div>');
+    }
+    if (customSug && customSug.refs && customSug.refs.length) {
+      for (var cr = 0; cr < customSug.refs.length; cr++) {
+        var crf = customSug.refs[cr];
+        h.push('  <div class="rmd-cite-sug">');
+        h.push('    <div class="rmd-cite-sug-text">' + esc(crf.citation) + '</div>');
+        h.push('    <div><button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-cite-apply="' + esc(customKey) + '" data-rmd-cite-idx="' + cr + '">Cite this</button></div>');
+        h.push('  </div>');
+      }
+    }
+    h.push('</div>');
+    return h.join("\n");
   }
 
   /* Main render */
@@ -3719,6 +4021,7 @@
         ' contenteditable="' + (isReadOnly ? "false" : "true") + '"' +
         (isReadOnly ? ' aria-readonly="true"' : '') + '>' +
         buildEditorHtml(secText) + '</div>');
+      h.push(backgroundCitationCardHtml(curSec, isLocked));
 
       /* Phone action cards */
       if (phone && st.phoneTab === "approve") {
@@ -4087,6 +4390,71 @@
       };
     }
 
+    var citeQueryInp = container.querySelector("#rmdCiteCustomQuery");
+    if (citeQueryInp) {
+      citeQueryInp.oninput = function () {
+        st.citeCustomQuery = String(citeQueryInp.value || "");
+      };
+    }
+    var citeFindBtns = container.querySelectorAll("[data-rmd-cite-find]");
+    for (var cfi = 0; cfi < citeFindBtns.length; cfi++) {
+      citeFindBtns[cfi].onclick = function () {
+        var idx = parseInt(this.getAttribute("data-rmd-cite-find"), 10);
+        var curSec = getSection(st.selectedSectionId);
+        if (!curSec) return;
+        var claims = findUncitedClaims(curSec.text, curSec.id);
+        var claimObj = claims[idx];
+        if (!claimObj) return;
+        requestPubmedSuggestions(container, String(curSec.id || "").toLowerCase() + ":" + idx, {
+          claim: claimObj.sentence,
+          sectionId: curSec.id,
+          limit: 5
+        });
+      };
+    }
+    var citeCustomBtn = container.querySelector("[data-rmd-cite-custom]");
+    if (citeCustomBtn) {
+      citeCustomBtn.onclick = function () {
+        var curSec = getSection(st.selectedSectionId);
+        if (!curSec) return;
+        var q = String(st.citeCustomQuery || "").trim();
+        if (!q) {
+          st.citeSuggestions[String(curSec.id || "").toLowerCase() + ":custom"] = {
+            loading: false, error: "Enter search terms first.", refs: []
+          };
+          render(container);
+          return;
+        }
+        requestPubmedSuggestions(container, String(curSec.id || "").toLowerCase() + ":custom", {
+          query: q,
+          sectionId: curSec.id,
+          limit: 5
+        });
+      };
+    }
+    var citeApplyBtns = container.querySelectorAll("[data-rmd-cite-apply]");
+    for (var cai = 0; cai < citeApplyBtns.length; cai++) {
+      citeApplyBtns[cai].onclick = function () {
+        var sKey = this.getAttribute("data-rmd-cite-apply");
+        var rIdx = parseInt(this.getAttribute("data-rmd-cite-idx"), 10);
+        var sug = st.citeSuggestions[sKey];
+        var refObj = sug && sug.refs && sug.refs[rIdx];
+        var curSec = getSection(st.selectedSectionId);
+        if (!refObj || !curSec) return;
+        var parts = String(sKey || "").split(":");
+        var claimIdx = parseInt(parts[1], 10);
+        var claimText = "";
+        if (!isNaN(claimIdx)) {
+          var claims = findUncitedClaims(curSec.text, curSec.id);
+          if (claims[claimIdx]) claimText = claims[claimIdx].sentence;
+        }
+        if (applyCitationToManuscript(curSec, claimText, refObj)) {
+          delete st.citeSuggestions[sKey];
+          render(container);
+        }
+      };
+    }
+
     if (st.ai) {
       SMD.ai.bind(container, st.ai, {
         pid: st.projectId, task: "manuscript_draft", label: "manuscript draft", cost: 2,
@@ -4271,7 +4639,11 @@
     _openPoConfirm: openPoConfirm,
     _sortSections: sortSections,
     _resolveToken: resolveToken,
+    _resolveCitations: resolveCitations,
     _plainText: plainText,
+    _buildDocxBytes: buildDocxBytes,
+    _findUncitedClaims: findUncitedClaims,
+    _applyCitationToManuscript: applyCitationToManuscript,
     _applyManuscriptDraft: applyManuscriptDraft,
     _findRun: findRun,
     _sectionSidebarItems: sectionSidebarItems,

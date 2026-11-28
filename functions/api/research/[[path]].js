@@ -80,8 +80,9 @@ import { createComment, listComments, createResponse, listResponses,
  * manuscript versions (_manuscript.js) and reporting checklists
  * (_checklists.js). Firebase auth is the block above; each project route
  * uses projectGate and an outsider gets 404. */
-import { listVersions, getManuscript, putSection, requestApproval, approveManuscript,
+import { listVersions, getManuscript, putSection, putReferences, requestApproval, approveManuscript,
   lockManuscript, manuscriptGates, exportManuscript, savePublicationConsent } from "./_manuscript.js";
+import { suggestPubmedCitations } from "./_citations.js";
 import { listChecklists, getChecklist, checklistSnapshot, getManual, putManual } from "./_checklists.js";
 import { findStudies, autoAddStudies } from "./_auto_studies.js";
 import { aiDraft } from "./_ai_draft.js";
@@ -2228,6 +2229,16 @@ export async function onRequest({ request, env, params }) {
   if (manSection && request.method === "PUT") {
     const body = await p3bBody(); if (!body) return err(400, "invalid_body", "Invalid manuscript payload", requestId);
     return putSection(p3Ctx, manSection[1], manSection[2], body);
+  }
+  const manRefs = path.match(/^\/v1\/projects\/([^/]+)\/manuscript\/references$/);
+  if (manRefs && request.method === "PUT") {
+    const body = await p3bBody(); if (!body) return err(400, "invalid_body", "Invalid manuscript payload", requestId);
+    return putReferences(p3Ctx, manRefs[1], body);
+  }
+  const citeSuggest = path.match(/^\/v1\/projects\/([^/]+)\/citations\/suggest$/);
+  if (citeSuggest && request.method === "POST") {
+    const body = await p3bBody(); if (!body) return err(400, "invalid_body", "Invalid citation search payload", requestId);
+    return suggestPubmedCitations(p3Ctx, citeSuggest[1], body);
   }
   const manRequest = path.match(/^\/v1\/projects\/([^/]+)\/manuscript\/approval\/request$/);
   if (manRequest && request.method === "POST") {

@@ -77,6 +77,15 @@ export function parseArticle(block) {
   }
   const journal = block.match(/<Journal>[\s\S]*?<Title>([\s\S]*?)<\/Title>/);
   const venue = journal ? stripTags(journal[1]) : "";
+  const medlineTa = block.match(/<MedlineJournalInfo>[\s\S]*?<MedlineTA>([\s\S]*?)<\/MedlineTA>/);
+  const isoAbbrev = block.match(/<Journal>[\s\S]*?<ISOAbbreviation>([\s\S]*?)<\/ISOAbbreviation>/);
+  const journalAbbrev = medlineTa ? stripTags(medlineTa[1]) : (isoAbbrev ? stripTags(isoAbbrev[1]) : venue);
+  const volMatch = block.match(/<JournalIssue[^>]*>[\s\S]*?<Volume>([\s\S]*?)<\/Volume>/);
+  const issMatch = block.match(/<JournalIssue[^>]*>[\s\S]*?<Issue>([\s\S]*?)<\/Issue>/);
+  const pgnMatch = block.match(/<Pagination>[\s\S]*?<MedlinePgn>([\s\S]*?)<\/MedlinePgn>/);
+  const volume = volMatch ? stripTags(volMatch[1]) : "";
+  const issue = issMatch ? stripTags(issMatch[1]) : "";
+  const pages = pgnMatch ? stripTags(pgnMatch[1]) : "";
   const titleMatch = block.match(/<ArticleTitle>([\s\S]*?)<\/ArticleTitle>/);
   const authors = [];
   const authorRe = /<Author\b[^>]*>[\s\S]*?<\/Author>/g;
@@ -98,7 +107,8 @@ export function parseArticle(block) {
   return {
     pmid, abstract: parts.join(" "), publicationDate, venue,
     title: titleMatch ? stripTags(titleMatch[1]) : "",
-    authors, year: yearMatch ? Number(yearMatch[1]) : null, journal: venue, sections,
+    authors, year: yearMatch ? Number(yearMatch[1]) : null, journal: venue,
+    journalAbbrev, volume, issue, pages, sections,
     publicationTypes: tagList(block, /<PublicationType\b[^>]*>([\s\S]*?)<\/PublicationType>/gi),
     mesh: tagList(block, /<DescriptorName\b[^>]*>([\s\S]*?)<\/DescriptorName>/gi),
     keywords: tagList(block, /<Keyword\b[^>]*>([\s\S]*?)<\/Keyword>/gi),

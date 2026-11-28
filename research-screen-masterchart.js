@@ -35,10 +35,19 @@
   var runSeq = 0;
   var mc = freshState("");
 
+  function defaultDataSource() {
+    return {
+      mode: "own", doi: "", citation: "", title: "", authors: [], hasMoreAuthors: false,
+      journal: "", year: null, volume: "", issue: "", pages: "", pmid: "",
+      verified: false, loading: false, error: ""
+    };
+  }
+
   function freshState(pid) {
     return {
       pid: pid, stage: "upload", fileName: "", sample: false, fromCasefiles: false,
       columns: [], rows: [], types: {}, infer: {}, phiCols: [], varLabels: {},
+      dataSource: defaultDataSource(), editingSource: false,
       analysis: "", showMean: false, matched: false, running: false,
       ctri: null, iecStatus: null, journey: [],
       isSeries: false, isRct: false, isStudy: false, isCohort: false, isCaseControl: false,
@@ -176,11 +185,49 @@
     } catch (e) { return null; }
   }
 
+  function normalizeDataSource(src) {
+    var d = defaultDataSource();
+    if (!src || typeof src !== "object") return d;
+    d.mode = src.mode === "published" ? "published" : "own";
+    d.doi = String(src.doi || "").trim();
+    d.citation = String(src.citation || "").trim();
+    d.title = String(src.title || "").trim();
+    d.authors = Array.isArray(src.authors) ? src.authors.slice() : [];
+    d.hasMoreAuthors = !!src.hasMoreAuthors;
+    d.journal = String(src.journal || "").trim();
+    d.year = src.year || null;
+    d.volume = String(src.volume || "").trim();
+    d.issue = String(src.issue || "").trim();
+    d.pages = String(src.pages || "").trim();
+    d.pmid = String(src.pmid || "").trim();
+    d.verified = !!src.verified;
+    return d;
+  }
+
   function chartPayload() {
     return {
       fileName: mc.fileName, sample: mc.sample, fromCasefiles: mc.fromCasefiles,
-      columns: mc.columns, rows: mc.rows, types: mc.types
+      columns: mc.columns, rows: mc.rows, types: mc.types,
+      dataSource: normalizeDataSource(mc.dataSource)
     };
+  }
+
+  function persistDataSourceQuietly() {
+    var ds = normalizeDataSource(mc.dataSource);
+    try {
+      var all = JSON.parse(localStorage.getItem(MC_KEY) || "{}") || {};
+      var cur = all[mc.pid] || {
+        fileName: mc.fileName, sample: mc.sample,
+        columns: mc.columns, rows: mc.rows, types: mc.types, varLabels: mc.varLabels || {}
+      };
+      cur.dataSource = ds;
+      all[mc.pid] = cur;
+      localStorage.setItem(MC_KEY, JSON.stringify(all));
+    } catch (e) {}
+    var st = rmdStore();
+    if (st && st.put && mc.columns && mc.columns.length) {
+      try { st.put(mc.pid, STORE_KIND, STORE_ID, chartPayload()); } catch (e) {}
+    }
   }
 
   function saveLocal() {
@@ -188,7 +235,8 @@
       var all = JSON.parse(localStorage.getItem(MC_KEY) || "{}") || {};
       all[mc.pid] = {
         fileName: mc.fileName, sample: mc.sample,
-        columns: mc.columns, rows: mc.rows, types: mc.types, varLabels: mc.varLabels || {}
+        columns: mc.columns, rows: mc.rows, types: mc.types, varLabels: mc.varLabels || {},
+        dataSource: normalizeDataSource(mc.dataSource)
       };
       localStorage.setItem(MC_KEY, JSON.stringify(all));
       mc.notice = "Saved on this phone. Nothing was uploaded.";
@@ -221,6 +269,7 @@
     mc.rows = saved.rows;
     mc.types = saved.types || {};
     mc.varLabels = saved.varLabels || {};
+    mc.dataSource = normalizeDataSource(saved.dataSource);
     mc.results = null;
     if (stats()) inferAll();
   }
@@ -1811,6 +1860,13 @@
       "#researchMD .rmd-mc-screen input[type=date] { width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
       "#researchMD .rmd-mc-screen .rmd-mc-check { min-height: 44px; }",
       "#researchMD .rmd-mc-screen .rmd-mc-chips .rmd-chip { min-height: 44px; }",
+      "#researchMD .rmd-mc-source-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 16px; margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }",
+      "#researchMD .rmd-mc-screen .rmd-mc-source-card .rmd-mc-chips .rmd-chip, #researchMD .rmd-mc-screen .rmd-mc-source-card .rmd-btn, #researchMD .rmd-mc-screen .rmd-mc-source-card input[type=text] { min-height: 48px; box-sizing: border-box; }",
+      "#researchMD .rmd-mc-source-card h3 { margin: 0; font: 700 15px var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-mc-source-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }",
+      "#researchMD .rmd-mc-source-row input[type=text] { flex: 1 1 220px; min-width: 0; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
+      "#researchMD .rmd-mc-source-preview { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 8px; padding: 10px 12px; font: 400 13.5px/1.5 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-mc-source-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font: 400 13.5px var(--rmd-f); color: var(--rmd-ink); }",
       "@media (min-width: 768px) {",
       "  #researchMD .rmd-mc-grid { grid-template-columns: 1fr 1fr; }",
       "  #researchMD .rmd-mc-chips .rmd-chip { min-height: 44px; }",
@@ -1898,6 +1954,107 @@
     return h;
   }
 
+  function formatSourceVancouver(card, fallbackDoi) {
+    if (card && typeof card.citation === "string" && card.citation.trim()) return card.citation.trim();
+    var authors = Array.isArray(card && card.authors) ? card.authors.slice() : [];
+    var aStr = "";
+    if (authors.length) {
+      aStr = authors.length > 6 ? (authors.slice(0, 6).join(", ") + ", et al.") : (authors.join(", ") + (card.hasMoreAuthors ? ", et al." : ""));
+    }
+    var parts = [];
+    if (aStr) parts.push(aStr.replace(/\.+$/, "") + ".");
+    if (card && card.title) parts.push(String(card.title).replace(/\.+$/, "") + ".");
+    if (card && card.journal) parts.push(String(card.journal).replace(/\.+$/, "") + ".");
+    var bib = "";
+    if (card && card.year && card.volume) {
+      bib = String(card.year) + ";" + String(card.volume) + (card.issue ? "(" + card.issue + ")" : "") + (card.pages ? ":" + card.pages : "");
+    } else if (card && card.year) {
+      bib = String(card.year);
+    }
+    if (bib) parts.push(bib + ".");
+    var doi = String((card && card.doi) || fallbackDoi || "").trim();
+    if (doi) parts.push("doi:" + doi + ".");
+    if (card && card.pmid) parts.push("PMID " + card.pmid + ".");
+    return parts.join(" ").trim();
+  }
+
+  function lookupSourceDoi() {
+    var ds = mc.dataSource || (mc.dataSource = defaultDataSource());
+    var inp = view ? view.querySelector("#rmdMcSourceDoi") : null;
+    if (inp) ds.doi = String(inp.value || "").trim();
+    if (!ds.doi) {
+      ds.error = "Enter a DOI or CrossRef link first.";
+      draw();
+      return;
+    }
+    if (!SMD.api || typeof SMD.api.request !== "function") {
+      ds.error = "DOI lookup needs an internet connection.";
+      draw();
+      return;
+    }
+    var proj = project();
+    var apid = (proj && proj.serverId) || (mc.pid && mc.pid !== "local" ? mc.pid : "");
+    var endpoint = apid ? ("/v1/projects/" + encodeURIComponent(apid) + "/paper-card") : "/v1/paper-card";
+    ds.loading = true;
+    ds.error = "";
+    draw();
+    SMD.api.request("POST", endpoint, { link: ds.doi }).then(function (res) {
+      ds.loading = false;
+      var card = res && res.card;
+      if (!card) {
+        ds.error = "Could not find a paper for that DOI.";
+        draw();
+        return;
+      }
+      ds.mode = "published";
+      ds.doi = card.doi || ds.doi;
+      ds.pmid = card.pmid || "";
+      ds.title = card.title || "";
+      ds.authors = Array.isArray(card.authors) ? card.authors.slice() : [];
+      ds.hasMoreAuthors = !!card.hasMoreAuthors;
+      ds.journal = card.journal || "";
+      ds.year = card.year || null;
+      ds.volume = card.volume || "";
+      ds.issue = card.issue || "";
+      ds.pages = card.pages || "";
+      ds.citation = formatSourceVancouver(card, ds.doi);
+      ds.verified = !!(ds.citation && (ds.doi || ds.pmid));
+      ds.error = "";
+      persistDataSourceQuietly();
+      draw();
+    }, function (err) {
+      ds.loading = false;
+      ds.error = (err && err.message) || "Could not verify that DOI right now. Check the DOI and try again.";
+      draw();
+    });
+  }
+
+  function drawDataSourceCard() {
+    var ds = mc.dataSource || (mc.dataSource = defaultDataSource());
+    var h = '<div class="rmd-mc-source-card" data-rmd-mc-source-card="1">';
+    h += '  <h3>Where is this data from?</h3>';
+    h += '  <p class="rmd-muted" style="margin:0;">Published or public datasets are cited automatically in Methods and References.</p>';
+    h += '  <div class="rmd-mc-chips">';
+    h += '    <button type="button" class="rmd-chip' + (ds.mode !== "published" ? " rmd-chip-active" : "") + '" data-rmd-mc="source-mode-own">Own hospital or clinic data</button>';
+    h += '    <button type="button" class="rmd-chip' + (ds.mode === "published" ? " rmd-chip-active" : "") + '" data-rmd-mc="source-mode-published">Public or published dataset</button>';
+    h += '  </div>';
+    if (ds.mode === "published") {
+      h += '  <label for="rmdMcSourceDoi" style="font:600 13.5px var(--rmd-f);color:var(--rmd-ink);">Dataset paper DOI or URL</label>';
+      h += '  <div class="rmd-mc-source-row">';
+      h += '    <input type="text" id="rmdMcSourceDoi" placeholder="e.g. 10.1186/s12911-020-1023-5" value="' + esc(ds.doi) + '">';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="lookup-source-doi"' + (ds.loading ? " disabled" : "") + '>' + (ds.loading ? "Verifying..." : "Verify via CrossRef") + '</button>';
+      h += '  </div>';
+      if (ds.error) {
+        h += '  <div class="rmd-banner rmd-banner-warn" role="alert">' + esc(ds.error) + '</div>';
+      }
+      if (ds.verified && ds.citation) {
+        h += '  <div class="rmd-mc-source-preview" role="status"><span class="rmd-badge rmd-badge-pill" style="margin-right:6px;">Verified</span> ' + esc(ds.citation) + '</div>';
+      }
+    }
+    h += '</div>';
+    return h;
+  }
+
   function drawIdentifiers() {
     var h = headHtml("Check for patient identifiers", mc.rows.length + " patients, " + mc.columns.length + " columns in " + mc.fileName + ".");
     if (mc.phiCols.length) {
@@ -1906,6 +2063,7 @@
     } else {
       h += '<div class="rmd-banner rmd-banner-info" role="status">No patient identifier columns were found.</div>';
     }
+    h += drawDataSourceCard();
     h += '<div class="rmd-mc-actions">';
     h += '  <button type="button" class="rmd-btn rmd-btn-primary" data-rmd-mc="continue-identifiers">Continue to columns</button>';
     h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="back-upload">Upload a different chart</button>';
@@ -1945,6 +2103,17 @@
 
   function drawQuestion() {
     var h = headHtml("What do you want to find?", "Pick one. You can come back and ask another question.");
+    var ds = mc.dataSource || defaultDataSource();
+    var dsSummary = (ds.mode === "published" && ds.citation)
+      ? ds.citation
+      : "Own hospital or clinic data";
+    h += '<div class="rmd-mc-source-bar">';
+    h += '  <span><strong>Data source:</strong> ' + esc(dsSummary) + '</span>';
+    h += '  <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="toggle-source-edit">' + (mc.editingSource ? "Done" : "Where is this data from?") + '</button>';
+    h += '</div>';
+    if (mc.editingSource) {
+      h += drawDataSourceCard();
+    }
     h += '<div class="rmd-mc-choices">';
     h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="compare">Compare groups<span>Does HbA1c at 12 weeks differ between Drug A and Drug B? Pick a group column and one or more outcomes.</span></button>';
     h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="table1">Table 1 (baseline characteristics)<span>Age, sex and BMI by group, with p values. The first table of most papers.</span></button>';
@@ -2429,6 +2598,13 @@
     if (selMatchSet) selMatchSet.onchange = function () { mc.form.matchSet = selMatchSet.value; };
     var matchedToggle = view.querySelector("#rmdMcMatched");
     if (matchedToggle) matchedToggle.onchange = function () { mc.matched = matchedToggle.checked; draw(); };
+    var sourceDoiInput = view.querySelector("#rmdMcSourceDoi");
+    if (sourceDoiInput) {
+      sourceDoiInput.oninput = function () {
+        if (!mc.dataSource) mc.dataSource = defaultDataSource();
+        mc.dataSource.doi = String(sourceDoiInput.value || "").trim();
+      };
+    }
     var checks = view.querySelectorAll(".rmd-mc-check-input");
     for (var i = 0; i < checks.length; i++) {
       checks[i].onchange = function () {
@@ -2467,18 +2643,25 @@
     } else if (act === "use-saved") {
       var saved = loadLocal(mc.pid);
       if (saved && saved.columns && saved.columns.length) {
-        mc.fileName = saved.fileName || "Saved chart";
-        mc.sample = !!saved.sample;
-        mc.columns = saved.columns.slice();
-        mc.rows = saved.rows;
-        mc.types = saved.types || {};
-        mc.varLabels = saved.varLabels || {};
-        mc.results = null;
-        inferAll();
+        adoptSaved(saved);
         mc.stage = "identifiers";
         mc.notice = "Using the chart saved on this phone.";
         draw();
       }
+    } else if (act === "source-mode-own") {
+      mc.dataSource = defaultDataSource();
+      persistDataSourceQuietly();
+      draw();
+    } else if (act === "source-mode-published") {
+      if (!mc.dataSource) mc.dataSource = defaultDataSource();
+      mc.dataSource.mode = "published";
+      persistDataSourceQuietly();
+      draw();
+    } else if (act === "lookup-source-doi") {
+      lookupSourceDoi();
+    } else if (act === "toggle-source-edit") {
+      mc.editingSource = !mc.editingSource;
+      draw();
     } else if (act === "continue-identifiers") {
       mc.stage = "columns";
       draw();

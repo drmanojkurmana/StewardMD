@@ -90,6 +90,12 @@
 import { runUserAi, extractJson, parsePhiOverrideRequest, evaluatePhiOverride } from "./_suggest.js";
 import { scan, scanAndMaskThesis } from "./_phi.js";
 import { checklistItems } from "./_checklists.js";
+import {
+  formatVancouverCitation,
+  recordToVancouverMeta,
+  extractPubmedQueryFromClaim,
+  searchPubmedReferences,
+} from "./_citations.js";
 
 const WRITE_ROLES = ["owner", "editor", "analyst"];
 const TOKENS_MESSAGE = "You need more MaiK tokens";
@@ -403,7 +409,7 @@ function extractAllowedNumbers(chunks) {
 }
 function stripBareNumbers(text, allowedNumbers) {
   const tokens = [];
-  const masked = String(text || "").replace(/\{\{run:[A-Za-z0-9_-]+[:.][A-Za-z0-9_.]+\}\}/g, (m) => {
+  const masked = String(text || "").replace(/\{\{run:[A-Za-z0-9_-]+[:.][A-Za-z0-9_.]+\}\}|\[@[A-Za-z0-9_:-]+\]|\\cite\{[^}]+\}/g, (m) => {
     tokens.push(m);
     return "\u0000";
   });
@@ -423,39 +429,17 @@ function normalizePairedRunTokens(text) {
   );
 }
 
-function formatAuthorsShort(authorsJson) {
-  let list = [];
-  try { list = JSON.parse(authorsJson || "[]"); } catch (e) { list = []; }
-  if (!Array.isArray(list) || !list.length) return "";
-  const clean = list.map((a) => String(a || "").trim()).filter(Boolean);
-  if (!clean.length) return "";
-  if (clean.length <= 3) return clean.join(", ");
-  return clean.slice(0, 3).join(", ") + ", et al.";
-}
-
 function formatRecordCitation(rec) {
-  if (!rec) return "";
-  let meta = {};
-  try { meta = JSON.parse(rec.metadata_json || "{}"); } catch (e) { meta = {}; }
-  const authors = formatAuthorsShort(rec.authors_json);
-  const title = asText(rec.title, 300).replace(/\.+$/, "");
-  const journal = asText(meta.journal || meta.venue || meta.source, 160).replace(/\.+$/, "");
-  const year = rec.year ? String(rec.year) : "";
-  const doi = asText(rec.doi, 160);
-  const pmid = (String(rec.source || "").toLowerCase() === "pubmed" && /^\d+$/.test(String(rec.external_id || "")))
-    ? String(rec.external_id)
-    : asText(meta.pmid, 20);
-  const parts = [];
-  if (authors) parts.push(authors + ".");
-  if (title) parts.push(title + ".");
-  if (journal) parts.push(journal + ".");
-  if (year) parts.push(year + ".");
-  if (doi) parts.push("doi:" + doi + ".");
-  if (pmid) parts.push("PMID " + pmid + ".");
-  return parts.join(" ").trim();
+  const meta = recordToVancouverMeta(rec);
+  return meta ? meta.citation : "";
 }
 
-function buildProjectReferences(bits) {
+function refKeySlug(raw, fallback) {
+  const s = String(raw || "").replace(/[^A-Za-z0-9_:-]+/g, "_").replace(/^_+|_+$/g, "");
+  return s || fallback;
+}
+
+function buildProjectReferences(bits, extra) {
   const recByStudy = new Map();
   const recByPmid = new Map();
   const recByDoi = new Map();
@@ -469,19 +453,17 @@ function buildProjectReferences(bits) {
     if (d && !recByDoi.has(d)) recByDoi.set(d, r);
   }
   const refs = [];
+  const bgList = [];
   const seen = new Set();
+  const byKey = new Map();
+  const studyKeyById = new Map();
+  const recKeyById = new Map();
+
   const addRef = (rec, study) => {
-    let cite = rec ? formatRecordCitation(rec) : "";
-    let pmid = "";
-    let doi = "";
-    if (rec) {
-      let meta = {};
-      try { meta = JSON.parse(rec.metadata_json || "{}"); } catch (e) { meta = {}; }
-      doi = asText(rec.doi, 160);
-      pmid = (String(rec.source || "").toLowerCase() === "pubmed" && /^\d+$/.test(String(rec.external_id || "")))
-        ? String(rec.external_id)
-        : asText(meta.pmid, 20);
-    }
+    const meta = rec ? recordToVancouverMeta(rec) : null;
+    let cite = meta ? meta.citation : "";
+    let pmid = meta ? meta.pmid : "";
+    let doi = meta ? meta.doi : "";
     let locCite = "";
     if (study) {
       try {
@@ -500,15 +482,47 @@ function buildProjectReferences(bits) {
     }
     if (!cite) return;
     const dedupKey = (pmid ? "pmid:" + pmid : "") || (doi ? "doi:" + doi.toLowerCase() : "") || cite.toLowerCase();
-    if (seen.has(dedupKey)) return;
+    if (seen.has(dedupKey)) {
+      const existing = refs.find((r) =>
+        (pmid && r.pmid === pmid) ||
+        (doi && r.doi && r.doi.toLowerCase() === doi.toLowerCase()) ||
+        r.citation.toLowerCase() === cite.toLowerCase()
+      );
+      if (existing) {
+        if (study && study.id) studyKeyById.set(study.id, existing.key);
+        if (rec && rec.record_id) recKeyById.set(rec.record_id, existing.key);
+      }
+      return;
+    }
     seen.add(dedupKey);
-    refs.push({
-      key: pmid ? ("pmid" + pmid) : ("ref" + (refs.length + 1)),
+    const key = (study && study.id)
+      ? refKeySlug(study.id, "ref" + (refs.length + 1))
+      : ((rec && rec.record_id)
+        ? refKeySlug(rec.record_id, "ref" + (refs.length + 1))
+        : (pmid ? ("pmid" + pmid) : ("ref" + (refs.length + 1))));
+    const item = {
+      key,
       citation: cite,
       doi,
       pmid,
-    });
+    };
+    if (study && study.id) item.studyId = study.id;
+    if (rec && rec.record_id) item.recordId = rec.record_id;
+    if (meta) {
+      if (meta.title) item.title = meta.title;
+      if (meta.authors && meta.authors.length) item.authors = meta.authors;
+      if (meta.journal) item.journal = meta.journal;
+      if (meta.year) item.year = meta.year;
+      if (meta.volume) item.volume = meta.volume;
+      if (meta.issue) item.issue = meta.issue;
+      if (meta.pages) item.pages = meta.pages;
+    }
+    refs.push(item);
+    byKey.set(key, item);
+    if (study && study.id) studyKeyById.set(study.id, key);
+    if (rec && rec.record_id) recKeyById.set(rec.record_id, key);
   };
+
   for (const st of (bits.studies || [])) {
     let rec = recByStudy.get(st.id) || null;
     if (!rec) {
@@ -524,8 +538,91 @@ function buildProjectReferences(bits) {
     addRef(rec, st);
   }
   for (const r of (bits.includedRecords || [])) addRef(r, null);
+
+  let datasetRef = null;
+  const ds = extra && extra.datasetSource && typeof extra.datasetSource === "object" ? extra.datasetSource : null;
+  if (ds && (ds.doi || ds.pmid) && (ds.citation || ds.title)) {
+    const dsDoi = asText(ds.doi, 160);
+    const dsPmid = /^\d+$/.test(String(ds.pmid || "").trim()) ? String(ds.pmid).trim() : "";
+    const dsCite = ds.title
+      ? (formatVancouverCitation({
+          authors: Array.isArray(ds.authors) ? ds.authors : [],
+          hasMoreAuthors: !!ds.hasMoreAuthors,
+          title: ds.title,
+          journal: ds.journal || "",
+          year: ds.year,
+          volume: ds.volume || "",
+          issue: ds.issue || "",
+          pages: ds.pages || "",
+          doi: dsDoi,
+          pmid: dsPmid,
+        }) || asText(ds.citation, 600))
+      : asText(ds.citation, 600);
+    const dedupKey = (dsPmid ? "pmid:" + dsPmid : "") || (dsDoi ? "doi:" + dsDoi.toLowerCase() : "") || dsCite.toLowerCase();
+    if (dsCite && !seen.has(dedupKey)) {
+      seen.add(dedupKey);
+      const dsKey = dsPmid ? ("dataset_pmid" + dsPmid) : "dataset_source";
+      datasetRef = {
+        key: dsKey,
+        citation: dsCite,
+        doi: dsDoi,
+        pmid: dsPmid,
+        ...(ds.title ? { title: asText(ds.title, 400) } : {}),
+        ...(Array.isArray(ds.authors) && ds.authors.length ? { authors: ds.authors.slice(0, 12) } : {}),
+        ...(ds.journal ? { journal: asText(ds.journal, 180) } : {}),
+        ...(ds.year ? { year: Number(ds.year) } : {}),
+        ...(ds.volume ? { volume: asText(ds.volume, 30) } : {}),
+        ...(ds.issue ? { issue: asText(ds.issue, 30) } : {}),
+        ...(ds.pages ? { pages: asText(ds.pages, 60) } : {}),
+      };
+      refs.push(datasetRef);
+      byKey.set(dsKey, datasetRef);
+    }
+  }
+
+  for (const bg of (extra && Array.isArray(extra.backgroundRefs) ? extra.backgroundRefs : [])) {
+    if (!bg || typeof bg !== "object") continue;
+    const bgPmid = /^\d+$/.test(String(bg.pmid || "").trim()) ? String(bg.pmid).trim() : "";
+    const bgDoi = asText(bg.doi, 160);
+    const bgCite = asText(bg.citation, 800) || formatVancouverCitation(bg);
+    if (!bgCite || (!bgPmid && !bgDoi)) continue;
+    const dedupKey = (bgPmid ? "pmid:" + bgPmid : "") || ("doi:" + bgDoi.toLowerCase());
+    if (seen.has(dedupKey)) continue;
+    seen.add(dedupKey);
+    const bgKey = refKeySlug(bg.key || (bgPmid ? ("bg_pmid" + bgPmid) : ("bg_" + (bgList.length + 1))), "bg_" + (bgList.length + 1));
+    if (byKey.has(bgKey)) continue;
+    const bgItem = {
+      key: bgKey,
+      citation: bgCite,
+      doi: bgDoi,
+      pmid: bgPmid,
+      ...(bg.title ? { title: asText(bg.title, 400) } : {}),
+      ...(Array.isArray(bg.authors) && bg.authors.length ? { authors: bg.authors.slice(0, 12) } : {}),
+      ...(bg.journal ? { journal: asText(bg.journal, 180) } : {}),
+      ...(bg.year ? { year: Number(bg.year) } : {}),
+      ...(bg.volume ? { volume: asText(bg.volume, 30) } : {}),
+      ...(bg.issue ? { issue: asText(bg.issue, 30) } : {}),
+      ...(bg.pages ? { pages: asText(bg.pages, 60) } : {}),
+    };
+    bgList.push(bgItem);
+    byKey.set(bgKey, bgItem);
+  }
+
   const text = refs.map((r, idx) => (idx + 1) + ". " + r.citation).join("\n");
-  return { list: refs, text, recByStudy, recByPmid, recByDoi };
+  return { list: refs, bgList, byKey, datasetRef, text, recByStudy, recByPmid, recByDoi, studyKeyById, recKeyById };
+}
+
+function sanitizeDraftCitations(text, byKey) {
+  if (!byKey || !byKey.size) return String(text || "");
+  return String(text || "")
+    .replace(/\[@([A-Za-z0-9_:-]+)\]/g, (full, key) => (byKey.has(key) ? full : ""))
+    .replace(/\\cite\{([^}]+)\}/g, (full, raw) => {
+      const kept = raw.split(",").map((k) => k.trim()).filter((k) => k && byKey.has(k));
+      return kept.length ? ("\\cite{" + kept.join(", ") + "}") : "";
+    })
+    .replace(/\s+([.,;:])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 
 function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs) {
@@ -549,20 +646,37 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs) {
     }
   }
   const sections = [];
+  const hasKnownRefs = !!(extraRefs && extraRefs.byKey && extraRefs.byKey.size);
   for (const s of THESIS_SECTIONS) {
     const raw = byId.get(s.id);
     if (!raw) continue;
     const norm = normalizePairedRunTokens(raw);
-    const cleaned = noEmDash((s.id === "abstract" || s.id === "results")
+    const cleanedBase = noEmDash((s.id === "abstract" || s.id === "results")
       ? stripBareNumbers(asText(norm, 6000), allowedNumbers)
       : asText(norm, 8000));
+    const cleaned = hasKnownRefs ? sanitizeDraftCitations(cleanedBase, extraRefs.byKey) : cleanedBase;
     if (cleaned) sections.push({ id: s.id, heading: s.heading, text: cleaned });
   }
   if (!sections.length) return null;
   const out = { title, sections };
-  if (extraRefs && Array.isArray(extraRefs.list) && extraRefs.list.length && extraRefs.text) {
-    sections.push({ id: "references", heading: "References", text: noEmDash(extraRefs.text) });
-    out.references = extraRefs.list;
+  if (extraRefs && (Array.isArray(extraRefs.list) || Array.isArray(extraRefs.bgList))) {
+    const finalRefs = Array.isArray(extraRefs.list) ? extraRefs.list.slice() : [];
+    const includedKeys = new Set(finalRefs.map((r) => r.key));
+    const citedKeys = new Set();
+    for (const sec of sections) {
+      for (const k of citeIds(sec.text)) citedKeys.add(k);
+    }
+    for (const bg of (extraRefs.bgList || [])) {
+      if (citedKeys.has(bg.key) && !includedKeys.has(bg.key)) {
+        includedKeys.add(bg.key);
+        finalRefs.push(bg);
+      }
+    }
+    if (finalRefs.length) {
+      const refsText = finalRefs.map((r, idx) => (idx + 1) + ". " + r.citation).join("\n");
+      sections.push({ id: "references", heading: "References", text: noEmDash(refsText) });
+      out.references = finalRefs;
+    }
   }
   return out;
 }
@@ -1699,6 +1813,7 @@ export async function aiDraft(ctx, projectId, body) {
   const project = bits.project || {};
   let system = "";
   let prompt = "";
+  let manuscriptRefsContext = null;
   if (task === "protocol") {
     const added = (Array.isArray(input.studies) ? input.studies : []).map((s) => {
       const title = asText(s && s.title, 300);
@@ -1869,22 +1984,49 @@ export async function aiDraft(ctx, projectId, body) {
     const consortJson = cleanPromptObj(input.consort, 1500);
     const iecJson = cleanPromptObj(input.iec, 1000);
     const ctriJson = cleanPromptObj(input.ctri, 1500);
-    const projRefs = buildProjectReferences(bits);
+    const datasetSource = (input.datasetSource && typeof input.datasetSource === "object") ? input.datasetSource : null;
+    let backgroundRefs = Array.isArray(input.backgroundRefs) ? input.backgroundRefs : [];
+    if (!backgroundRefs.length && input.fetchBackgroundRefs === true && env.RESEARCH_CONTACT_EMAIL) {
+      const bgQuery = extractPubmedQueryFromClaim(question || titleText, titleText);
+      if (bgQuery) {
+        try {
+          backgroundRefs = await searchPubmedReferences(bgQuery, {
+            contactEmail: env.RESEARCH_CONTACT_EMAIL,
+            env,
+            limit: 5,
+            deadline: Date.now() + 4500,
+            timeoutMs: 3500,
+            maxRetries: 1,
+          });
+        } catch (e) {
+          backgroundRefs = [];
+        }
+      }
+    }
+    manuscriptRefsContext = buildProjectReferences(bits, { datasetSource, backgroundRefs });
     const studyList = bits.studies.slice(0, 20)
       .map((s) => {
-        let cite = "";
-        try {
-          const loc = JSON.parse(s.locator_json || "{}");
-          if (loc && loc.citation) cite = String(loc.citation).slice(0, 120);
-        } catch (e) {}
-        let rec = projRefs.recByStudy.get(s.id) || null;
-        if (!rec) {
-          const pm = (String(s.label || "") + " " + cite).match(/\bPMID[:\s]*(\d{5,10})\b/i);
-          if (pm && projRefs.recByPmid.has(pm[1])) rec = projRefs.recByPmid.get(pm[1]);
-        }
-        const fullCite = rec ? formatRecordCitation(rec).slice(0, 240) : cite;
-        return (s.label || "Study") + (fullCite ? " [" + fullCite + "]" : "") + ": " + String(s.quote || "").slice(0, 250);
+        const refKey = manuscriptRefsContext.studyKeyById.get(s.id) || s.id;
+        const refObj = manuscriptRefsContext.byKey.get(refKey);
+        const fullCite = refObj ? refObj.citation.slice(0, 260) : "";
+        return "[@" + refKey + "] " + (s.label || "Study") + (fullCite ? " [" + fullCite + "]" : "") + ": " + String(s.quote || "").slice(0, 250);
       })
+      .join("\n");
+    const otherIncludedList = (bits.includedRecords || [])
+      .map((r) => {
+        const refKey = manuscriptRefsContext.recKeyById.get(r.record_id) || "";
+        if (!refKey || bits.studies.some((s) => manuscriptRefsContext.studyKeyById.get(s.id) === refKey)) return "";
+        const refObj = manuscriptRefsContext.byKey.get(refKey);
+        return refObj ? ("[@" + refKey + "] " + refObj.citation.slice(0, 260)) : "";
+      })
+      .filter(Boolean)
+      .slice(0, 30)
+      .join("\n");
+    const datasetSourceLine = manuscriptRefsContext.datasetRef
+      ? ("[@" + manuscriptRefsContext.datasetRef.key + "] " + manuscriptRefsContext.datasetRef.citation)
+      : "";
+    const backgroundList = (manuscriptRefsContext.bgList || [])
+      .map((r) => "[@" + r.key + "] " + r.citation.slice(0, 260))
       .join("\n");
     const searchSummary = (bits.searches || []).length
       ? bits.searches.map((s) => (s.database || "database") + (s.result_count != null ? " (" + s.result_count + " records)" : "")).join(", ")
@@ -1906,6 +2048,11 @@ export async function aiDraft(ctx, projectId, body) {
       : (savedResults
         ? "For Abstract and Results, report ONLY the exact values from the provided study inputs and saved analysis results below. Every number in every section must exist in the provided inputs; do not invent or alter any number. "
         : "Every number in every section must exist in the provided inputs; do not invent or compute statistical numbers if no analysis results are provided. ");
+    const citationRule = (manuscriptRefsContext.list.length || manuscriptRefsContext.bgList.length)
+      ? "To cite any study, dataset source, or background reference inline, write its exact [@key] token from the lists below (for example [@st_123] or [@rec_456]). Never write raw author-year citations instead of [@key] and never invent a key not listed below. " +
+        (otherIncludedList ? "Cite ALL included studies and records using their exact [@key] tokens across Methods, Results, and Discussion. " : "") +
+        (datasetSourceLine ? "Cite the dataset source using [@" + manuscriptRefsContext.datasetRef.key + "] in Methods and Discussion. " : "")
+      : "";
     const isTrial = /\b(rct|randomi[sz]ed|clinical.?trial)\b/i.test(studyType) || !!(randJson || consortJson || ctriJson);
     const isMeta = /\b(systematic|meta-?analysis)\b/i.test(studyType) || !!tokens.length || bits.studies.length > 0;
     const designGuidance = isTrial
@@ -1916,6 +2063,7 @@ export async function aiDraft(ctx, projectId, body) {
     system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion). " +
       "Return ONLY JSON {title, sections:[{id, heading, text}]} where id is one of abstract, introduction, methods, results, discussion. " +
       designGuidance +
+      citationRule +
       "Never write that details were not provided when those fields are supplied below. " +
       numberRule +
       "Do not invent citations, patient identifiers, or unverified claims.";
@@ -1932,10 +2080,13 @@ export async function aiDraft(ctx, projectId, body) {
       (searchSummary ? "\nDatabase searches: " + searchSummary : "") +
       (robSummary ? "\nRisk of bias summary: " + robSummary : "") +
       (gradeSummary ? "\nGRADE certainty summary: " + gradeSummary : "") +
+      (datasetSourceLine ? "\nDataset source (cite using its [@key]):\n" + datasetSourceLine : "") +
       (notes ? "\nAdditional study notes: " + notes : "") +
       "\nAllowed result tokens (use these exact strings, do not invent numbers): " + (tokens.join(", ") || "(none saved yet)") +
       (savedResults ? "\nSaved study analysis results:\n" + savedResults : "") +
-      (studyList ? "\nIncluded study notes:\n" + studyList : "");
+      (studyList ? "\nExtracted included studies (cite by [@key]):\n" + studyList : "") +
+      (otherIncludedList ? "\nAdditional included records in review (cite by [@key]):\n" + otherIncludedList : "") +
+      (backgroundList ? "\nVerified PubMed background references for Introduction/Discussion (cite by [@key]):\n" + backgroundList : "");
   }
 
   const out = await oneCall(ctx, projectId, task, system, prompt, overrideArgs);
@@ -1985,7 +2136,7 @@ export async function aiDraft(ctx, projectId, body) {
       ...(bits.studies || []).map((s) => (s.label || "") + " " + (s.quote || "") + " " + (s.locator_json || "")),
       ...(bits.searches || []).map((s) => s.result_count != null ? String(s.result_count) : ""),
     ]);
-    draft = manuscriptDraft(parsed, project.title || input.title || "", allowedNumbers, buildProjectReferences(bits));
+    draft = manuscriptDraft(parsed, project.title || input.title || "", allowedNumbers, manuscriptRefsContext || buildProjectReferences(bits));
   }
   if (!draft) return err(422, "invalid_draft", "MaiK did not return a draft that matched the required fields.", requestId);
   const stored = await storeDraft(ctx, projectId, task, draft, usedModel, totalCostInr);

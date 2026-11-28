@@ -6459,6 +6459,18 @@
   // (e.g. "Na 138", "pH 7.32") are never removed.
   function redactPHI(text) {
     var t = String(text == null ? "" : text);
+    var savedScientific = [];
+    t = t.replace(/\b(?:10\.\d{4,9}\/[^\s,;)"'<>\]]+|PMID[:\s]*\d{5,10})\b/gi, function (m) {
+      var trail = "";
+      if (/^10\./.test(m) && /[.)]+$/.test(m)) {
+        var stripped = m.replace(/[.)]+$/, "");
+        trail = m.slice(stripped.length);
+        m = stripped;
+      }
+      var idx = savedScientific.length;
+      savedScientific.push(m);
+      return "__SMD_SCI_REF_" + idx + "__" + trail;
+    });
     t = t.replace(/\b[\w.+-]+@[\w.-]+\.\w{2,}\b/g, "[redacted]");                                  // email
     t = t.replace(/\b(Registration\s*(?:Number|No\.?)|Hospital\s*(?:Number|No\.?)|Hosp\s*(?:Number|No\.?)|Reg\s*(?:Number|No\.?)|OPD\s*(?:Number|No\.?)|OP\s*(?:Number|No\.?)|IPD\s*(?:Number|No\.?)|IP\s*(?:Number|No\.?)|CR\s*(?:Number|No\.?)|UHID(?:\s*(?:Number|No\.?))?|MRN(?:\s*(?:Number|No\.?))?|UID)\b\s*[:#.]?\s*(?:(?=[A-Za-z0-9\/-]*\d)[A-Za-z0-9\/-]{3,20}\b|[\u0966-\u0D6F\/-]{3,25})/gi, "$1: [redacted]");
     t = t.replace(/\b(Aadhar|Aadhaar(?:\s*(?:Number|No\.?))?)\b\s*[:#.]?\s*(?:\d{4}[\s-]\d{4}[\s-]\d{4}|\d{12}|[Xx*]{4}[\s-]?[Xx*]{4}[\s-]?\d{4}|(?=[A-Za-z0-9\/-]*\d)[A-Za-z0-9\/-]{3,20}\b|[\u0966-\u0D6F\/-]{3,25})/gi, "$1: [redacted]");
@@ -6495,6 +6507,11 @@
     // Indian identifiers (ABHA Address, UPI, PAN, Indic-script digits, labelled IDs): phi-india.js,
     // additive only. Flag smd_phi_india, default ON; "0" restores the output above exactly.
     try { var PI = window.SMD_PHI_INDIA; if (PI && PI.enabled()) t = PI.apply(t); } catch (e) {}
+    if (savedScientific.length) {
+      t = t.replace(/__SMD_SCI_REF_(\d+)__/g, function (_, n) {
+        return savedScientific[parseInt(n, 10)] || "";
+      });
+    }
     return t;
   }
   window.SMD_redactPHI = redactPHI;
