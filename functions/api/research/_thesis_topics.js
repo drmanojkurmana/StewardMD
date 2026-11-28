@@ -114,6 +114,48 @@ export function buildTopUpPrompt(intake, acceptedTitles, rejectedTitles, need) {
     "Values must be realistic for this setting. ethicsRisk and costRisk are low, moderate or high.";
 }
 
+const REFINE_MODES = ["narrower", "broader", "outcome"];
+
+/* One refine call changes exactly one thing, so the student can see what the
+ * change did to feasibility and novelty. The model still returns candidates
+ * only; the same Europe PMC and PubMed checks run before anything is shown. */
+export function buildRefinePrompt(intake, topic, mode, newOutcome) {
+  const current = [
+    "Current topic: " + topic.title,
+    "Design: " + topic.design,
+    "Population: " + (topic.population || "not given"),
+    "Exposure: " + (topic.exposure || "not given"),
+    "Comparator: " + (topic.comparator || "not given"),
+    "Outcome: " + (topic.outcome || topic.primaryOutcome || "not given"),
+    "Literature keywords: " + topic.searchQuery,
+    "Gap: " + (topic.gap || "not given"),
+  ].join("\n");
+  let change = "";
+  if (mode === "narrower") {
+    change = "Make it narrower: one subgroup, one age band or one setting that this person can actually reach. " +
+      "Keep the same question type and outcome. Do not make the population so small that data collection fails.";
+  } else if (mode === "broader") {
+    change = "Make it broader: widen the population or the setting so enough patients exist in the time left. " +
+      "Keep the same question type and outcome. Do not turn it into a vague review.";
+  } else {
+    change = "Keep the population, exposure and design but replace the primary outcome with: " + newOutcome + ". " +
+      "The new outcome must be measurable from the data this person can collect.";
+  }
+  return "Intake:\n" + intakeLines(intake).join("\n") +
+    "\n\n" + current +
+    "\n\n" + change +
+    "\n\nPropose 1 or 2 refined topics. Each must be answerable with the patients and resources above in the time left. " +
+    "Use plain English. Do not name any paper, author, journal, DOI or PMID: the server verifies the literature separately. " +
+    "searchQuery must be 3 to 8 plain literature keywords only (no quotes, brackets, boolean words, dates or names). " +
+    "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or} or correlation {r}. " +
+    "Values must be realistic for this setting. ethicsRisk and costRisk are low, moderate or high.";
+}
+
+export function refineMode(mode) {
+  const m = String(mode || "").toLowerCase();
+  return REFINE_MODES.indexOf(m) >= 0 ? m : "";
+}
+
 export function titleKey(title) {
   return String(title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/^\s+|\s+$/g, "");
 }
@@ -463,8 +505,25 @@ function topicsFromText(text) {
 }
 
 /* deps.runAi(prompt, refId) -> {text, model, costInr, costMt} or {error};
- * deps.check(topic) -> evidence or null; deps.uuid(prefix) -> a reference id.
- * The retry is one extra call at most and only when verified topics are short. */
+ * deps.check(topic) -> evidence or null; deps.uuid(prefix) -> a reference id. */
+/* One refine AI call. At most two refined candidates are checked; a candidate
+ * that still cannot show two verified PMIDs is dropped exactly like the first
+ * generation. */
+export async function refineVerifiedTopics(intake, topic, mode, newOutcome, deps) {
+  const call = await deps.runAi(buildRefinePrompt(intake, topic, mode, newOutcome), deps.uuid("tpr_"));
+  if (call.error) return { fatal: call.error };
+  const cleaned = dedupeCandidates(topicsFromText(call.text), [topic.title]).slice(0, 2);
+  const graded = await gradeCandidates(cleaned, intake, deps.check);
+  return {
+    topics: graded.topics,
+    dropped: graded.dropped,
+    costInr: call.costInr || 0,
+    costMt: call.costMt || 0,
+    model: call.model || "",
+  };
+}
+
+/* The retry is one extra call at most and only when verified topics are short. */
 export async function generateVerifiedTopics(intake, deps) {
   const first = await deps.runAi(buildPrompt(intake), deps.uuid("tpc_"));
   if (first.error) return { fatal: first.error };
@@ -571,6 +630,74 @@ export async function thesisTopics(ctx, body) {
     notice: topics.length < MIN_TOPICS
       ? "Only " + topics.length + " topics passed the published-paper check, even after a second try. Widen the intake to see more."
       : "",
+    requestId,
+  }, 200, { "x-request-id": requestId });
+}
+
+/* Refine one shown topic. The intake is unchanged, and the source topic is
+ * re-sanitised on the server so a tampered client cannot inject free text
+ * beyond the fields the finder already allows. */
+export async function refineThesisTopic(ctx, body) {
+  const { env, db, uid, requestId, api } = ctx;
+  const { json, err } = api;
+  const intake = sanitizeIntake(body && body.intake);
+  const problem = intakeProblem(intake);
+  if (problem) return err(400, "invalid_intake", problem, requestId);
+  const mode = refineMode(body && body.mode);
+  if (!mode) return err(400, "invalid_mode", "Choose narrower, broader or a new outcome.", requestId);
+  const source = cleanTopic(body && body.topic);
+  if (!source) return err(400, "invalid_topic", "The topic to refine is missing. Find topics again.", requestId);
+  const newOutcome = mode === "outcome" ? str(body && body.newOutcome, 300) : "";
+  if (mode === "outcome" && newOutcome.length < 3)
+    return err(400, "invalid_outcome", "Write the new outcome you want to measure.", requestId);
+  if (!env.RESEARCH_CONTACT_EMAIL)
+    return err(503, "search_unconfigured", "Research database contact is not configured", requestId);
+
+  let projectId = body && typeof body.projectId === "string" ? body.projectId : "";
+  if (projectId) {
+    const gate = await api.projectGate(db, projectId, uid, ["owner", "editor", "analyst"]);
+    if (gate.status) return api.gateErr(gate, "Refining a topic needs an owner, editor or analyst role", requestId);
+  } else {
+    const owned = await db.prepare(
+      "SELECT p.id FROM research_projects p JOIN research_members m ON m.project_id=p.id " +
+      "WHERE m.uid=? AND m.role IN ('owner','editor','analyst') AND p.status!='deleted' " +
+      "ORDER BY p.updated_ts DESC LIMIT 1"
+    ).bind(uid).first();
+    if (!owned || !owned.id)
+      return err(400, "no_project", "Create a project first so the refined topic has a place to save its cost record.", requestId);
+    projectId = owned.id;
+  }
+
+  const aiOpts = {
+    phiMode: "user",
+    temperature: 0.3,
+    maxOutputTokens: 1500,
+    insufficientMessage: "Not enough MaiK Tokens to refine this topic. The topic is unchanged.",
+  };
+  const refId = api.uuid("tpr_");
+  const gen = await refineVerifiedTopics(intake, source, mode, newOutcome, {
+    uuid: api.uuid,
+    runAi: (prompt, callRef) =>
+      runUserAi(ctx, projectId, "thesis_refine", AI_SYSTEM, prompt, callRef, aiOpts),
+    check: (topic) => checkLiterature(topic, env),
+  });
+  if (gen.fatal) return gen.fatal;
+  if (!gen.topics.length) {
+    return err(422, "no_verified_refine",
+      "The refined topic did not pass the published-paper check. Try a different change or keep the current topic.",
+      requestId);
+  }
+  await api.audit(db, projectId, uid, "thesis_topic_refined", refId, {
+    mode, verified: gen.topics.length, dropped: gen.dropped.length, model: gen.model,
+  });
+  return json({
+    topics: gen.topics,
+    dropped: gen.dropped,
+    mode,
+    newOutcome,
+    costInr: gen.costInr,
+    costMt: gen.costMt,
+    model: gen.model,
     requestId,
   }, 200, { "x-request-id": requestId });
 }

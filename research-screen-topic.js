@@ -123,7 +123,8 @@
       intake: loadDraft(pid),
       topics: null, dropped: null, notice: "",
       busy: false, error: null, lastCostMt: null,
-      started: false, startError: null
+      started: false, startError: null,
+      refine: null, refineError: "", compare: []
     };
   }
 
@@ -156,6 +157,15 @@
       "#researchMD .rmd-topic-review { display: grid; gap: 5px; margin: 10px 0; font-size: 13.5px; }",
       "#researchMD .rmd-topic-review b { color: var(--rmd-mut); font-weight: 600; }",
       "#researchMD .rmd-topic-cost { margin: 12px 0 0; font-size: 12.5px; color: var(--rmd-mut); }",
+      "#researchMD .rmd-topic-refine { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-topic-refine-label { margin: 0 0 6px; font-size: 12.5px; color: var(--rmd-mut); }",
+      "#researchMD .rmd-topic-refine-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }",
+      "#researchMD .rmd-topic-refine-row .rmd-btn { min-height: 36px; padding: 0 10px; font-size: 12.5px; }",
+      "#researchMD .rmd-topic-cmp { display: grid; grid-template-columns: 78px minmax(0, 1fr) minmax(0, 1fr); gap: 5px 8px; margin: 10px 0 2px; font-size: 12px; line-height: 1.35; }",
+      "#researchMD .rmd-topic-cmp .rmd-topic-cmp-h { font-weight: 700; color: var(--rmd-ink); overflow-wrap: anywhere; }",
+      "#researchMD .rmd-topic-cmp .rmd-topic-cmp-l { color: var(--rmd-mut); }",
+      "#researchMD .rmd-topic-cmp .rmd-topic-cmp-v { color: var(--rmd-ink); overflow-wrap: anywhere; }",
+      "#researchMD .rmd-topic-cmp .rmd-topic-cmp-win { color: var(--rmd-acc); font-weight: 700; }",
       "@media (max-width: 430px) { #researchMD .rmd-topic-pico { grid-template-columns: 1fr; gap: 2px; } #researchMD .rmd-topic-pico dd { margin-bottom: 6px; } }",
       "@media (prefers-reduced-motion: reduce) { #researchMD .rmd-topic-progress i { transition: none; } }"
     ].join("\n");
@@ -305,6 +315,103 @@
     return SMD.pricing.quoteText("thesis_topics", { inputLength: JSON.stringify(st.intake).length + 2200 });
   }
 
+  function refineCostText(t) {
+    if (!SMD.pricing || !SMD.pricing.quoteText) return "The refine cost is quoted from the server before the AI runs.";
+    return "Refining runs a new AI check. " + SMD.pricing.quoteText("thesis_refine", {
+      inputLength: JSON.stringify(st.intake).length + JSON.stringify(t || {}).length + 1600
+    });
+  }
+
+  function shortTitle(t) {
+    var s = String((t && t.title) || "Topic");
+    return s.length > 64 ? s.slice(0, 61) + "..." : s;
+  }
+
+  function cmpNum(h, label, a, b, higherBetter) {
+    var an = Number(a), bn = Number(b);
+    var aw = false, bw = false;
+    if (a != null && b != null && isFinite(an) && isFinite(bn) && an !== bn) {
+      if (higherBetter ? an > bn : an < bn) aw = true;
+      else bw = true;
+    }
+    h.push('<div class="rmd-topic-cmp-l">' + esc(label) + '</div>');
+    h.push('<div class="rmd-topic-cmp-v' + (aw ? ' rmd-topic-cmp-win' : '') + '">' + esc(a == null ? "-" : String(a)) + '</div>');
+    h.push('<div class="rmd-topic-cmp-v' + (bw ? ' rmd-topic-cmp-win' : '') + '">' + esc(b == null ? "-" : String(b)) + '</div>');
+  }
+
+  function cmpText(h, label, a, b) {
+    h.push('<div class="rmd-topic-cmp-l">' + esc(label) + '</div>');
+    h.push('<div class="rmd-topic-cmp-v">' + esc(a || "-") + '</div>');
+    h.push('<div class="rmd-topic-cmp-v">' + esc(b || "-") + '</div>');
+  }
+
+  function compareHtml() {
+    if (st.compare.length < 2) return "";
+    var a = st.topics[st.compare[0]];
+    var b = st.topics[st.compare[1]];
+    if (!a || !b) return "";
+    var as = a.scores || {}, bs = b.scores || {};
+    var ap = a.sampleSize || {}, bp = b.sampleSize || {};
+    var ae = a.evidence || {}, be = b.evidence || {};
+    var h = [];
+    h.push('<div class="rmd-card rmd-topic-compare">');
+    h.push('<h2 class="rmd-topic-q">Compare these two topics</h2>');
+    h.push('<p class="rmd-muted">Higher score is better. For patients needed and months, lower is easier. A highlighted value is the stronger side.</p>');
+    h.push('<div class="rmd-topic-cmp">');
+    h.push('<div class="rmd-topic-cmp-l"></div>');
+    h.push('<div class="rmd-topic-cmp-h">' + esc(shortTitle(a)) + '</div>');
+    h.push('<div class="rmd-topic-cmp-h">' + esc(shortTitle(b)) + '</div>');
+    cmpText(h, "Design", a.design, b.design);
+    cmpNum(h, "Match", as.overall, bs.overall, true);
+    cmpNum(h, "Novelty", as.novelty, bs.novelty, true);
+    cmpNum(h, "Feasibility", as.feasibility, bs.feasibility, true);
+    cmpNum(h, "Ethics", as.ethics, bs.ethics, true);
+    cmpNum(h, "Cost", as.cost, bs.cost, true);
+    cmpNum(h, "Time fit", as.time, bs.time, true);
+    cmpNum(h, "Publishability", as.publishability, bs.publishability, true);
+    cmpNum(h, "Needs patients", ap.needed, bp.needed, false);
+    cmpNum(h, "Months needed", a.monthsNeeded, b.monthsNeeded, false);
+    cmpText(h, "Fits your numbers", ap.feasible ? "Yes" : "Too many", bp.feasible ? "Yes" : "Too many");
+    cmpText(h, "Studies found", ae.total, be.total);
+    cmpText(h, "Last 5 years", ae.last5, be.last5);
+    cmpText(h, "Indian data", ae.india, be.india);
+    cmpText(h, "First journal to try", (a.journals || [])[0], (b.journals || [])[0]);
+    cmpText(h, "Primary outcome", a.primaryOutcome || a.outcome, b.primaryOutcome || b.outcome);
+    h.push('</div>');
+
+    var winsA = [], winsB = [];
+    var labels = [
+      ["Overall match", as.overall, bs.overall],
+      ["Novelty", as.novelty, bs.novelty],
+      ["Feasibility", as.feasibility, bs.feasibility],
+      ["Ethics", as.ethics, bs.ethics],
+      ["Cost", as.cost, bs.cost],
+      ["Time fit", as.time, bs.time],
+      ["Publishability", as.publishability, bs.publishability]
+    ];
+    for (var i = 0; i < labels.length; i++) {
+      var x = Number(labels[i][1]), y = Number(labels[i][2]);
+      if (!isFinite(x) || !isFinite(y) || Math.abs(x - y) < 4) continue;
+      if (x > y) winsA.push(labels[i][0].toLowerCase()); else winsB.push(labels[i][0].toLowerCase());
+    }
+    h.push('<p class="rmd-topic-small"><strong>Stronger on</strong> ' +
+      esc("Topic A: " + (winsA.length ? winsA.join(", ") : "no clear lead") + ". Topic B: " +
+        (winsB.length ? winsB.join(", ") : "no clear lead") + ".") + '</p>');
+    h.push('<p class="rmd-topic-small">' + esc(
+      (ap.feasible && !bp.feasible) ? "Topic A is the only one your patients and time can support."
+        : (!ap.feasible && bp.feasible) ? "Topic B is the only one your patients and time can support."
+        : "Both fit the patients you can see. Choose the one whose outcome matters more to your patients."
+    ) + '</p>');
+    if (a.gap || b.gap) {
+      h.push('<p class="rmd-topic-small"><strong>Gaps</strong> A: ' + esc(a.gap || "not given") + ' B: ' + esc(b.gap || "not given") + '</p>');
+    }
+    h.push('<div class="rmd-topic-actions">');
+    h.push('<button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-topic="compare-clear">Clear comparison</button>');
+    h.push('</div>');
+    h.push('</div>');
+    return h.join("");
+  }
+
   function errorHtml() {
     var e = st.error || {};
     if (e.isPhi && e.findings && e.findings.length) {
@@ -334,6 +441,9 @@
     h.push('<h3>' + esc(t.title) + '</h3>');
     h.push('<span class="rmd-badge rmd-badge-pill rmd-topic-fit">Match ' + esc(String(sc.overall != null ? sc.overall : "-")) + '/100</span>');
     h.push('</div>');
+    if (st.compare.indexOf(idx) >= 0) {
+      h.push('<p class="rmd-topic-small">In the comparison below.</p>');
+    }
     h.push('<div class="rmd-topic-metrics">');
     h.push('<span class="rmd-badge rmd-badge-soft">' + esc(t.design || "Design not set") + '</span>');
     h.push('<span class="rmd-badge rmd-badge-soft">Novelty (how new) ' + esc(String(sc.novelty != null ? sc.novelty : "-")) + '/100</span>');
@@ -364,6 +474,10 @@
         ? "PubMed confirmed " + ev.pubmedHits + " of " + (ev.papers || []).length + " PMIDs. Check the rest in PubMed before you cite them."
         : "PMIDs came from Europe PMC; the PubMed check was unavailable, so confirm them before you cite them.")) + '</p>');
     var papers = ev.papers || [];
+    if (papers.length) {
+      h.push('<p class="rmd-topic-small"><strong>Reading list (' + papers.length + ' paper' +
+        (papers.length === 1 ? '' : 's') + ' to read first)</strong></p>');
+    }
     for (var i = 0; i < papers.length; i++) {
       var p = papers[i];
       var meta = [];
@@ -401,6 +515,36 @@
     h.push('<div class="rmd-topic-actions">');
     h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-topic="start" data-rmd-topic-index="' + idx + '">Start this thesis</button>');
     h.push('</div>');
+    h.push('<div class="rmd-topic-refine">');
+    h.push('<p class="rmd-topic-refine-label">Refine this topic (one change at a time)</p>');
+    var busy = st.refine && st.refine.idx === idx && st.refine.busy;
+    h.push('<div class="rmd-topic-refine-row">');
+    h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-topic="refine" data-rmd-topic-index="' + idx +
+      '" data-mode="narrower"' + (busy ? ' disabled' : '') + '>Narrower</button>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-topic="refine" data-rmd-topic-index="' + idx +
+      '" data-mode="broader"' + (busy ? ' disabled' : '') + '>Broader</button>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-topic="refine" data-rmd-topic-index="' + idx +
+      '" data-mode="outcome"' + (busy ? ' disabled' : '') + '>Change outcome</button>');
+    var picked = st.compare.indexOf(idx) >= 0;
+    h.push('<button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-topic="compare" data-rmd-topic-index="' + idx +
+      '" aria-pressed="' + (picked ? "true" : "false") + '">' + (picked ? "Remove from compare" : "Compare") + '</button>');
+    h.push('</div>');
+    if (st.refine && st.refine.idx === idx && st.refine.mode === "outcome" && !st.refine.busy) {
+      h.push('<div class="rmd-field" style="margin-top:8px;">');
+      h.push('<label for="rmdTopicNewOutcome">New primary outcome</label>');
+      h.push('<input id="rmdTopicNewOutcome" type="text" maxlength="300" autocomplete="off" placeholder="Example: time to feed without a tube" value="' +
+        esc(st.refine.outcome || "") + '">');
+      h.push('<div class="rmd-topic-refine-row" style="margin-top:8px;">');
+      h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-topic="refine-apply" data-rmd-topic-index="' + idx + '">Apply change</button>');
+      h.push('<button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-topic="refine-cancel">Cancel</button>');
+      h.push('</div></div>');
+    }
+    if (busy) h.push('<p class="rmd-topic-small" role="status">Checking published papers for the refined topic. This can take up to a minute.</p>');
+    if (st.refineError && st.refine && st.refine.idx === idx) {
+      h.push('<div class="rmd-banner rmd-banner-error" role="alert">' + esc(st.refineError) + '</div>');
+    }
+    h.push('<p class="rmd-topic-cost">' + esc(refineCostText(t)) + '</p>');
+    h.push('</div>');
     h.push('</div>');
     return h.join("");
   }
@@ -417,6 +561,10 @@
     h.push('</div>');
     h.push('<p class="rmd-topic-cost">' + esc(st.lastCostMt != null ? ("Charged: " + st.lastCostMt + " MaiK Tokens") : "") + '</p>');
     h.push('</div>');
+    if (st.compare.length === 1) {
+      h.push('<div class="rmd-card"><p class="rmd-topic-small">One topic is ready to compare. Tap Compare on a second topic to see them side by side.</p></div>');
+    }
+    if (st.compare.length >= 2) h.push(compareHtml());
     for (var i = 0; i < st.topics.length; i++) h.push(topicHtml(st.topics[i], i));
     if (st.dropped && st.dropped.length) {
       h.push('<div class="rmd-card"><p class="rmd-topic-small">' + st.dropped.length +
@@ -552,6 +700,9 @@
     st.busy = true;
     st.error = null;
     st.startError = null;
+    st.refine = null;
+    st.refineError = "";
+    st.compare = [];
     draw();
     var proj = SMD.store && SMD.store.getProject ? SMD.store.getProject(st.pid) : null;
     var apiPid = (proj && proj.serverId) || st.pid;
@@ -614,6 +765,77 @@
     }
   }
 
+  function toggleCompare(idx) {
+    var at = st.compare.indexOf(idx);
+    if (at >= 0) {
+      st.compare.splice(at, 1);
+    } else {
+      if (st.compare.length >= 2) st.compare.shift();
+      st.compare.push(idx);
+      st.compare.sort(function (x, y) { return x - y; });
+    }
+    draw();
+  }
+
+  function refineTopic(idx, mode) {
+    if (st.refine && st.refine.busy) return;
+    var topic = st.topics && st.topics[idx];
+    if (!topic) return;
+    var outcome = "";
+    if (mode === "outcome") {
+      var inp = st.container ? st.container.querySelector("#rmdTopicNewOutcome") : null;
+      if (!inp) {
+        st.refine = { idx: idx, mode: "outcome", outcome: (st.refine && st.refine.outcome) || "", busy: false };
+        st.refineError = "";
+        draw();
+        return;
+      }
+      outcome = trim(inp.value);
+      if (outcome.length < 3) {
+        st.refine = { idx: idx, mode: "outcome", outcome: outcome, busy: false };
+        st.refineError = "Write the new outcome you want to measure, or cancel.";
+        draw();
+        return;
+      }
+    }
+    st.refine = { idx: idx, mode: mode, outcome: outcome, busy: true };
+    st.refineError = "";
+    draw();
+    var proj = SMD.store && SMD.store.getProject ? SMD.store.getProject(st.pid) : null;
+    var apiPid = (proj && proj.serverId) || st.pid;
+    SMD.api.request("POST", "/v1/thesis-topics/refine", {
+      projectId: apiPid, intake: st.intake, topic: topic, mode: mode, newOutcome: outcome
+    }).then(function (res) {
+      var refined = (res && res.topics) || [];
+      if (!refined.length) {
+        st.refine.busy = false;
+        st.refineError = "The refined topic did not pass the published-paper check. Your current topic is unchanged.";
+        draw();
+        return;
+      }
+      var next = st.topics.slice();
+      next.splice.apply(next, [idx, 1].concat(refined));
+      st.topics = next;
+      st.compare = st.compare.map(function (ci) {
+        if (ci < idx) return ci;
+        if (ci === idx) return idx;
+        return ci + refined.length - 1;
+      });
+      var mt = null;
+      if (SMD.pricing && SMD.pricing.chargeMtFromResponse) mt = SMD.pricing.chargeMtFromResponse(res);
+      if (mt != null) st.lastCostMt = (st.lastCostMt || 0) + mt;
+      st.refine = null;
+      st.refineError = "";
+      draw();
+    }, function (err) {
+      st.refine.busy = false;
+      st.refineError = (SMD.p2 && SMD.p2.friendlyError)
+        ? (SMD.p2.friendlyError(err).message || "Could not refine this topic. Your current topic is unchanged.")
+        : "Could not refine this topic. Your current topic is unchanged.";
+      draw();
+    });
+  }
+
   function bind() {
     var c = st.container;
     if (!c) return;
@@ -621,16 +843,30 @@
       var el = ev.target;
       while (el && el !== c) {
         var a = el.getAttribute ? el.getAttribute("data-rmd-topic") : null;
+        var idx = Number(el.getAttribute ? el.getAttribute("data-rmd-topic-index") : 0) || 0;
         if (a === "next") { next(); return; }
         if (a === "skip") { skip(); return; }
         if (a === "back") { back(); return; }
         if (a === "generate") { generate(); return; }
+        if (a === "compare") { toggleCompare(idx); return; }
+        if (a === "compare-clear") { st.compare = []; draw(); return; }
+        if (a === "refine") { refineTopic(idx, el.getAttribute("data-mode")); return; }
+        if (a === "refine-apply") { refineTopic(idx, "outcome"); return; }
+        if (a === "refine-cancel") {
+          st.refine = null;
+          st.refineError = "";
+          draw();
+          return;
+        }
         if (a === "restart") {
           st.topics = null;
           st.step = 0;
           st.error = null;
           st.startError = null;
           st.started = false;
+          st.refine = null;
+          st.refineError = "";
+          st.compare = [];
           draw();
           return;
         }

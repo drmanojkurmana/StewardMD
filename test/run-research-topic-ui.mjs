@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 var ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 var PORT = 9139, CDP = 9539, PID = "prj_topic_1";
 var MIME = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml" };
-var calls = { generate: [], put: [] };
+var calls = { generate: [], refine: [], put: [] };
 
 var TOPIC = {
   title: "In children with severe pneumonia, does early oxygen use shorten hospital stay?",
@@ -42,6 +42,45 @@ var TOPIC = {
   ethicsRisk: "low", costRisk: "low"
 };
 
+var TOPIC2 = {
+  title: "In children with severe pneumonia, does vitamin D level predict oxygen need?",
+  design: "cross-sectional",
+  studyType: "Observational Study",
+  why: "A single blood test you already have access to.",
+  population: "Children admitted with severe pneumonia",
+  exposure: "Serum vitamin D at admission",
+  comparator: "Children without low vitamin D",
+  outcome: "Need for oxygen in the first 48 hours",
+  primaryOutcome: "Oxygen need within 48 hours",
+  gap: "Vitamin D thresholds are not validated in Indian children.",
+  evidence: { total: 310, last5: 40, india: 12, pmidCheck: "pubmed", papers: [
+    { pmid: "30000011", title: "Vitamin D and pneumonia severity", journal: "Indian J Pediatr", year: 2023, authors: ["Iyer R"] },
+    { pmid: "30000012", title: "Vitamin D deficiency in Indian children", journal: "Pediatr Res", year: 2019, authors: ["Bose T"] }
+  ] },
+  scores: { feasibility: 70, novelty: 55, ethics: 90, cost: 70, time: 90, publishability: 63, overall: 71 },
+  sampleSize: { needed: 380, capacity: 720, ratio: 0.53, feasible: true, paragraph: "380 patients are needed for this proportion.", method: "Single proportion", assumptions: { kind: "singleProportion", p: 0.5, precision: 0.05 } },
+  sample: { kind: "singleProportion", p: 0.5, precision: 0.05 },
+  monthsNeeded: 10,
+  iecNeeds: "Review with parental consent for a blood test.",
+  dataToCollect: ["Vitamin D level", "Oxygen use"],
+  risks: ["Blood test may not be routine."],
+  journals: ["BMJ Paediatrics Open"],
+  ethicsRisk: "low", costRisk: "moderate"
+};
+
+var TOPIC_NARROW = Object.assign({}, TOPIC, {
+  title: "In children aged 6 to 24 months with severe pneumonia, does early oxygen within 6 hours shorten hospital stay?",
+  population: "Children aged 6 to 24 months admitted with severe pneumonia",
+  scores: Object.assign({}, TOPIC.scores, { novelty: 84, feasibility: 90, overall: 85 })
+});
+
+var TOPIC_OUTCOME = Object.assign({}, TOPIC, {
+  title: "In children with severe pneumonia, does early oxygen use shorten time to feed without a tube?",
+  primaryOutcome: "Time to feed without a tube",
+  outcome: "Time to full oral feeds",
+  scores: Object.assign({}, TOPIC.scores, { novelty: 80, overall: 83 })
+});
+
 var server = http.createServer(function (req, res) {
   var u = new URL(req.url, "http://localhost");
   if (u.pathname.indexOf("/api/research") === 0) {
@@ -52,16 +91,24 @@ var server = http.createServer(function (req, res) {
       var p = {};
       try { p = JSON.parse(body || "{}"); } catch (e) {}
       if (/\/v1\/credits$/.test(u.pathname)) {
-        res.end(JSON.stringify({ mtPerInr: 2000, usdInrRate: 96, pricing: { mtPerInr: 2000, tasks: { thesis_topics: { tier: "T1", minMt: 8, maxMt: 24, minInr: 0.4, maxInr: 1.2 } } }, tasks: { thesis_topics: { tier: "T1", minMt: 8, maxMt: 24, minInr: 0.4, maxInr: 1.2 } } }));
+        res.end(JSON.stringify({ mtPerInr: 2000, usdInrRate: 96, pricing: { mtPerInr: 2000, tasks: { thesis_topics: { tier: "T1", minMt: 8, maxMt: 24, minInr: 0.4, maxInr: 1.2 }, thesis_refine: { tier: "T1", minMt: 6, maxMt: 16, minInr: 0.3, maxInr: 0.8 } } }, tasks: { thesis_topics: { tier: "T1", minMt: 8, maxMt: 24, minInr: 0.4, maxInr: 1.2 }, thesis_refine: { tier: "T1", minMt: 6, maxMt: 16, minInr: 0.3, maxInr: 0.8 } } }));
         return;
       }
       if (/\/v1\/ai-quote/.test(u.pathname)) {
-        res.end(JSON.stringify({ quote: { task: "thesis_topics", tier: "T1", minMt: 8, maxMt: 24, minInr: 0.4, maxInr: 1.2 } }));
+        var qt = u.searchParams.get("task") || "thesis_topics";
+        var qr = qt === "thesis_refine" ? { minMt: 6, maxMt: 16, minInr: 0.3, maxInr: 0.8 } : { minMt: 8, maxMt: 24, minInr: 0.4, maxInr: 1.2 };
+        res.end(JSON.stringify({ quote: { task: qt, tier: "T1", minMt: qr.minMt, maxMt: qr.maxMt, minInr: qr.minInr, maxInr: qr.maxInr } }));
+        return;
+      }
+      if (/\/v1\/thesis-topics\/refine$/.test(u.pathname)) {
+        calls.refine.push(p);
+        var refined = p.mode === "outcome" ? TOPIC_OUTCOME : TOPIC_NARROW;
+        res.end(JSON.stringify({ topics: [refined], dropped: [], mode: p.mode, newOutcome: p.newOutcome || "", costMt: 6, costInr: 0.3, model: "test" }));
         return;
       }
       if (/\/v1\/thesis-topics$/.test(u.pathname)) {
         calls.generate.push(p);
-        res.end(JSON.stringify({ topics: [TOPIC], dropped: [], notice: "", costMt: 14, costInr: 0.5, model: "test" }));
+        res.end(JSON.stringify({ topics: [TOPIC, TOPIC2], dropped: [], notice: "", costMt: 14, costInr: 0.5, model: "test" }));
         return;
       }
       if (req.method === "PUT" && /\/v1\/projects\/[^/]+$/.test(u.pathname)) {
@@ -130,7 +177,7 @@ try {
   await ev("(function(){try{['smd_research_state_v1','smd_rmd_topic_intake_v1','smd_rmd_topic_intake_v1_" + PID + "','smd_research_plan_" + PID + "','smd_rmd_topic_v1_" + PID + "','smd_rmd_help','smd_rmd_seen'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})()");
   await call("Page.navigate", { url: "http://localhost:" + PORT + "/?research=1" });
   ok("modules load", await until("!!(window.SMD_RESEARCH && SMD_RESEARCH.screens && SMD_RESEARCH.screens.topic)", 20000));
-  ok("new screen has a cache-busted tag", await ev("(function(){var s=document.querySelector('script[src*=\"research-screen-topic.js\"]');return !!s && /[?&]v=scip2/.test(s.getAttribute('src'))})()"));
+  ok("new screen has a cache-busted tag", await ev("(function(){var s=document.querySelector('script[src*=\"research-screen-topic.js\"]');return !!s && /[?&]v=scip3/.test(s.getAttribute('src'))})()"));
 
   await ev("(function(){var s={activeProjectId:'" + PID + "',projects:[{id:'" + PID + "',serverId:'" + PID + "',title:'My thesis project',studyType:'Thesis topic search',role:'owner'}]};localStorage.setItem('smd_research_state_v1',JSON.stringify(s));if(SMD_RESEARCH.store&&SMD_RESEARCH.store.init)SMD_RESEARCH.store.init();return 1})()");
   await ev("SMD_RESEARCH.navigate('topic',{projectId:'" + PID + "'});1");
@@ -158,6 +205,33 @@ try {
   var shot = await call("Page.captureScreenshot", { format: "png" });
   fs.writeFileSync("/tmp/scifixP-topic-390.png", Buffer.from(shot.data, "base64"));
 
+  ok("two topics can be picked for compare", (await ev("document.querySelectorAll('[data-rmd-topic=\"compare\"]').length")) >= 2);
+  await click('[data-rmd-topic="compare"][data-rmd-topic-index="0"]');
+  await click('[data-rmd-topic="compare"][data-rmd-topic-index="1"]');
+  ok("comparison appears when two topics are picked", await until("/Compare these two topics/.test((document.querySelector('.rmd-topic-compare')||{}).innerText||'')", 5000));
+  var cmp = await text(".rmd-topic-compare");
+  ok("comparison shows both topics", /early oxygen use/.test(cmp) && /vitamin D level/.test(cmp), cmp.slice(0, 320));
+  ok("comparison names the stronger side in plain words", /Stronger on/.test(cmp) && /Topic A:/.test(cmp) && /Topic B:/.test(cmp));
+  ok("comparison shows feasibility for both", /Needs patients/.test(cmp) && /Fits your numbers/.test(cmp));
+  ok("no horizontal overflow on the comparison", await ev("document.documentElement.scrollWidth <= document.documentElement.clientWidth"));
+  var shotCmp = await call("Page.captureScreenshot", { format: "png" });
+  fs.writeFileSync("/tmp/scifixP-topic-compare-390.png", Buffer.from(shotCmp.data, "base64"));
+
+  await click('[data-rmd-topic="refine"][data-mode="narrower"]');
+  ok("narrower replaces the card with the verified refinement", await until("(function(){var e=document.querySelector('.rmd-topic-card h3');return !!e&&/aged 6 to 24 months/i.test(e.innerText)})()", 8000));
+  ok("narrower sent the shown topic to the refine endpoint", calls.refine.length === 1 && calls.refine[0].mode === "narrower" && /oxygen/i.test(calls.refine[0].topic.title), JSON.stringify(calls.refine));
+  ok("the refine charge is added to the total", await until("/Charged: 20 MaiK Tokens/.test((document.querySelector('.rmd-topic-screen')||{}).innerText||'')", 4000));
+  ok("no horizontal overflow after refine", await ev("document.documentElement.scrollWidth <= document.documentElement.clientWidth"));
+
+  await click('[data-rmd-topic="refine"][data-mode="outcome"]');
+  ok("change outcome asks for the new outcome first", await until("!!document.querySelector('#rmdTopicNewOutcome')", 4000));
+  await ev("(function(){var e=document.querySelector('#rmdTopicNewOutcome');if(!e)return false;e.value='Time to full oral feeds';return true})()");
+  await click('[data-rmd-topic="refine-apply"]');
+  ok("outcome refine replaces the card with the verified refinement", await until("(function(){var e=document.querySelector('.rmd-topic-card h3');return !!e&&/time to feed/i.test(e.innerText)})()", 8000));
+  ok("outcome refine sent the typed outcome", calls.refine.length === 2 && calls.refine[1].mode === "outcome" && calls.refine[1].newOutcome === "Time to full oral feeds", JSON.stringify(calls.refine));
+  var shotRef = await call("Page.captureScreenshot", { format: "png" });
+  fs.writeFileSync("/tmp/scifixP-topic-refine-390.png", Buffer.from(shotRef.data, "base64"));
+
   await click('[data-rmd-topic="start"]');
   ok("start saved the chosen topic", await until("!!localStorage.getItem('smd_rmd_topic_v1_" + PID + "')", 5000));
   ok("PUT carried the topic title and design", calls.put.length === 1 && /oxygen/i.test(calls.put[0].title) && calls.put[0].studyType === "Cohort study", JSON.stringify(calls.put));
@@ -173,7 +247,7 @@ try {
   await ev("SMD_RESEARCH.navigate('protocol',{projectId:'" + PID + "'});1");
   ok("protocol offers a topic-filled form", await until("/Your chosen topic is ready/.test((document.querySelector('.rmd-p2-screen')||{}).innerText||'')", 10000));
   await click('[data-rmd="proto-create"]');
-  ok("protocol seeds PICO and primary outcome", await until("(function(){var p=document.querySelector('#rmd_proto_pop'),o=document.querySelector('#rmd_proto_out'),pr=document.querySelector('#rmd_proto_primary');return !!p&&/Children aged/.test(p.value)&&/hospital stay/.test(o.value)&&/within 14 days/.test(pr.value)})()", 5000));
+  ok("protocol seeds PICO and primary outcome", await until("(function(){var p=document.querySelector('#rmd_proto_pop'),o=document.querySelector('#rmd_proto_out'),pr=document.querySelector('#rmd_proto_primary');return !!p&&/Children aged/.test(p.value)&&/oral feeds/.test(o.value)&&/Time to feed without a tube/.test(pr.value)})()", 5000));
   ok("protocol chooses PECO for an observational topic", await ev("(function(){var b=document.querySelector('[data-rmd-framework=\"PECO\"]');return !!b&&/rmd-chip-active/.test(b.className)})()"));
   var shotProto = await call("Page.captureScreenshot", { format: "png" });
   fs.writeFileSync("/tmp/scifixP-topic-protocol-390.png", Buffer.from(shotProto.data, "base64"));

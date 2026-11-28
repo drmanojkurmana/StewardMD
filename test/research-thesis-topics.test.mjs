@@ -12,6 +12,7 @@ import {
   sanitizeIntake, intakeProblem, buildPrompt, sampleSizeFor, studyTypeFor,
   noveltyScore, feasibilityScore, pickJournals, scoreTopic, AI_SYSTEM,
   buildTopUpPrompt, dedupeCandidates, verifyPapersAgainstPubmed, generateVerifiedTopics,
+  buildRefinePrompt, refineVerifiedTopics, refineMode,
 } from "../functions/api/research/_thesis_topics.js";
 import { quoteTaskPricing, researchPricingView } from "../functions/api/research/_credits.js";
 import sampleSize from "../research-samplesize.js";
@@ -93,6 +94,8 @@ test("every PMID must exist in PubMed esummary before a topic is shown", () => {
 test("the topic quote covers a possible second AI pass", () => {
   const q = quoteTaskPricing({}, "thesis_topics", 900);
   assert.ok(q.maxMt >= q.minMt * 2, "two passes are inside the quoted range");
+  const refine = quoteTaskPricing({}, "thesis_refine", 900);
+  assert.ok(refine.minMt >= 1 && refine.maxMt >= refine.minMt, "refine has a real quoted range");
 });
 
 function intakeFixture() {
@@ -230,11 +233,48 @@ test("a scored topic carries the feasibility numbers and a sample paragraph", ()
   assert.match(out.sampleSize.paragraph, /significance/);
 });
 
+test("a refine prompt changes one thing and still asks for no citations", () => {
+  const intake = intakeFixture();
+  const topic = topicFixture("Oxygen timing in severe pneumonia");
+  const narrow = buildRefinePrompt(intake, topic, "narrower", "");
+  assert.match(narrow, /Current topic: Oxygen timing in severe pneumonia/);
+  assert.match(narrow, /Make it narrower/);
+  assert.match(narrow, /Do not name any paper, author, journal, DOI or PMID/);
+  const outcome = buildRefinePrompt(intake, topic, "outcome", "time to feed without a tube");
+  assert.match(outcome, /replace the primary outcome with: time to feed without a tube/);
+  assert.equal(refineMode("narrower"), "narrower");
+  assert.equal(refineMode("broader"), "broader");
+  assert.equal(refineMode("outcome"), "outcome");
+  assert.equal(refineMode("sideways"), "");
+});
+
+test("a refine call reuses the literature gate and charges its own AI call", async () => {
+  const prompts = [];
+  const out = await refineVerifiedTopics(intakeFixture(), topicFixture("Old topic"), "narrower", "", {
+    uuid: (p) => p + "1",
+    runAi: async (prompt) => {
+      prompts.push(prompt);
+      return {
+        text: JSON.stringify({ topics: [topicFixture("Old topic"), topicFixture("Refined weak"), topicFixture("Refined good")] }),
+        model: "t1", costInr: 5, costMt: 50,
+      };
+    },
+    check: async (t) => (t.title === "Refined good" ? evidenceFixture(2) : evidenceFixture(1)),
+  });
+  assert.equal(prompts.length, 1);
+  assert.match(prompts[0], /Propose 1 or 2 refined topics/);
+  assert.equal(out.topics.length, 1);
+  assert.equal(out.topics[0].title, "Refined good");
+  assert.equal(out.dropped.length, 1);
+  assert.equal(out.costMt, 50);
+  assert.equal(out.costInr, 5);
+});
+
 test("the client screen stays ES5, has no em dash, and is wired into index.html", () => {
   const src = fs.readFileSync(path.join(root, "research-screen-topic.js"), "utf8");
   assert.doesNotMatch(src, /[\u2014\u2013]/, "no em or en dash");
   assert.doesNotMatch(src, /\b(const|let)\s+[A-Za-z_$]/, "ES5 only");
   assert.doesNotMatch(src, /=>/, "no arrow functions");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.match(html, /research-screen-topic\.js\?v=scip2/);
+  assert.match(html, /research-screen-topic\.js\?v=scip3/);
 });
