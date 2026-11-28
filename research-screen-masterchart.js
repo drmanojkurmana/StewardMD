@@ -46,8 +46,8 @@
   function freshState(pid) {
     return {
       pid: pid, stage: "upload", fileName: "", sample: false, fromCasefiles: false,
-      columns: [], rows: [], types: {}, infer: {}, phiCols: [], varLabels: {},
-      dataSource: defaultDataSource(), editingSource: false,
+      columns: [], rows: [], types: {}, infer: {}, phiCols: [], varLabels: {}, varUnits: {}, valueLabels: {},
+      dataSource: defaultDataSource(), editingSource: false, dictLoaded: false,
       analysis: "", showMean: false, matched: false, running: false,
       ctri: null, iecStatus: null, journey: [],
       isSeries: false, isRct: false, isStudy: false, isCohort: false, isCaseControl: false,
@@ -86,7 +86,7 @@
     var V = rocView(), S = stats();
     return !!(V && S && typeof S.roc === "function" && (typeof V.isEnabled !== "function" || V.isEnabled()));
   }
-  function rocHelpers() { return { esc: esc, fmt: fmt, pStr: pStr, pGloss: pGloss }; }
+  function rocHelpers() { return { esc: esc, fmt: fmt, pStr: pStr, pGloss: pGloss, colLabel: humanColumnLabel }; }
   function rocLevels(col) {
     return (mc.infer[col] && mc.infer[col].levels) || [];
   }
@@ -208,6 +208,7 @@
     return {
       fileName: mc.fileName, sample: mc.sample, fromCasefiles: mc.fromCasefiles,
       columns: mc.columns, rows: mc.rows, types: mc.types,
+      varLabels: mc.varLabels || {}, varUnits: mc.varUnits || {}, valueLabels: mc.valueLabels || {},
       dataSource: normalizeDataSource(mc.dataSource)
     };
   }
@@ -218,8 +219,12 @@
       var all = JSON.parse(localStorage.getItem(MC_KEY) || "{}") || {};
       var cur = all[mc.pid] || {
         fileName: mc.fileName, sample: mc.sample,
-        columns: mc.columns, rows: mc.rows, types: mc.types, varLabels: mc.varLabels || {}
+        columns: mc.columns, rows: mc.rows, types: mc.types,
+        varLabels: mc.varLabels || {}, varUnits: mc.varUnits || {}, valueLabels: mc.valueLabels || {}
       };
+      cur.varLabels = mc.varLabels || cur.varLabels || {};
+      cur.varUnits = mc.varUnits || cur.varUnits || {};
+      cur.valueLabels = mc.valueLabels || cur.valueLabels || {};
       cur.dataSource = ds;
       all[mc.pid] = cur;
       localStorage.setItem(MC_KEY, JSON.stringify(all));
@@ -235,7 +240,8 @@
       var all = JSON.parse(localStorage.getItem(MC_KEY) || "{}") || {};
       all[mc.pid] = {
         fileName: mc.fileName, sample: mc.sample,
-        columns: mc.columns, rows: mc.rows, types: mc.types, varLabels: mc.varLabels || {},
+        columns: mc.columns, rows: mc.rows, types: mc.types,
+        varLabels: mc.varLabels || {}, varUnits: mc.varUnits || {}, valueLabels: mc.valueLabels || {},
         dataSource: normalizeDataSource(mc.dataSource)
       };
       localStorage.setItem(MC_KEY, JSON.stringify(all));
@@ -269,9 +275,12 @@
     mc.rows = saved.rows;
     mc.types = saved.types || {};
     mc.varLabels = saved.varLabels || {};
+    mc.varUnits = saved.varUnits || {};
+    mc.valueLabels = saved.valueLabels || {};
     mc.dataSource = normalizeDataSource(saved.dataSource);
     mc.results = null;
     if (stats()) inferAll();
+    applyColumnDictDefaults();
   }
 
   /* ---------- Sample thesis (synthetic, deterministic) ---------- */
@@ -463,6 +472,8 @@
     mc.fileName = fileName;
     mc.sample = sample;
     mc.varLabels = table.varLabels || {};
+    mc.varUnits = table.varUnits || {};
+    mc.valueLabels = table.valueLabels || {};
     mc.columns = table.columns.slice();
     mc.rows = table.rows;
     mc.types = {};
@@ -470,6 +481,7 @@
     mc.analysis = "";
     mc.error = "";
     inferAll();
+    applyColumnDictDefaults();
     mc.stage = "identifiers";
     draw();
   }
@@ -532,10 +544,22 @@
     var res = SF.read(buf, { name: name });
     var table = SF.toTable(res, { applyLabels: true });
     var varLabels = {};
+    var valueLabels = {};
     for (var i = 0; i < res.variables.length; i++) {
-      if (res.variables[i].label) varLabels[res.variables[i].name] = res.variables[i].label;
+      var v = res.variables[i];
+      if (v.label) varLabels[v.name] = v.label;
+      if (v.valueLabels && typeof v.valueLabels === "object") {
+        var keys = Object.keys(v.valueLabels);
+        if (keys.length) {
+          valueLabels[v.name] = {};
+          for (var j = 0; j < keys.length; j++) {
+            valueLabels[v.name][String(keys[j])] = String(v.valueLabels[keys[j]]);
+          }
+        }
+      }
     }
     table.varLabels = varLabels;
+    table.valueLabels = valueLabels;
     adoptTable(table, name, false);
     if (mc.stage !== "identifiers") return;
     var what = res.format === "dta" ? "Stata" : "SPSS";
@@ -567,15 +591,108 @@
     "mg": "mg", "ug": "ug", "mcg": "mcg", "ml": "mL"
   };
 
-  function humanColumnLabel(colName) {
+  var DEFAULT_CLINICAL_DICT = {
+    age: { label: "age", unit: "years" },
+    ejection_fraction: { label: "ejection fraction", unit: "%" },
+    serum_creatinine: { label: "serum creatinine", unit: "mg/dL" },
+    serum_sodium: { label: "serum sodium", unit: "mEq/L" },
+    creatinine_phosphokinase: { label: "creatinine phosphokinase", unit: "mcg/L" },
+    platelets: { label: "platelets", unit: "kiloplatelets/mL" },
+    time: { label: "follow-up time", unit: "days" },
+    follow_up_time: { label: "follow-up time", unit: "days" },
+    followup_time: { label: "follow-up time", unit: "days" },
+    death_event: { label: "death event", unit: "" },
+    high_blood_pressure: { label: "high blood pressure", unit: "" },
+    anaemia: { label: "anaemia", unit: "" },
+    anemia: { label: "anemia", unit: "" },
+    diabetes: { label: "diabetes", unit: "" },
+    smoking: { label: "smoking", unit: "" },
+    sex: { label: "sex", unit: "" },
+    hba1c: { label: "HbA1c", unit: "%" },
+    bmi: { label: "BMI", unit: "kg/m2" },
+    sbp: { label: "systolic blood pressure", unit: "mmHg" },
+    dbp: { label: "diastolic blood pressure", unit: "mmHg" },
+    heart_rate: { label: "heart rate", unit: "bpm" },
+    weight: { label: "weight", unit: "kg" },
+    height: { label: "height", unit: "cm" },
+    hemoglobin: { label: "haemoglobin", unit: "g/dL" },
+    haemoglobin: { label: "haemoglobin", unit: "g/dL" },
+    glucose: { label: "glucose", unit: "mg/dL" },
+    cholesterol: { label: "cholesterol", unit: "mg/dL" },
+    ldl: { label: "LDL cholesterol", unit: "mg/dL" },
+    hdl: { label: "HDL cholesterol", unit: "mg/dL" },
+    triglycerides: { label: "triglycerides", unit: "mg/dL" },
+    egfr: { label: "eGFR", unit: "mL/min/1.73m2" }
+  };
+
+  function dictEntryFor(colName) {
+    var raw = colName == null ? "" : String(colName).trim();
+    if (!raw) return null;
+    var key = raw.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+    return DEFAULT_CLINICAL_DICT[key] || DEFAULT_CLINICAL_DICT[raw.toLowerCase()] || null;
+  }
+
+  function applyColumnDictDefaults(serverDictCols) {
+    var byCol = {};
+    if (Array.isArray(serverDictCols)) {
+      for (var s = 0; s < serverDictCols.length; s++) {
+        var sc = serverDictCols[s];
+        if (sc && sc.column) byCol[String(sc.column).toLowerCase()] = sc;
+      }
+    }
+    mc.varLabels = mc.varLabels || {};
+    mc.varUnits = mc.varUnits || {};
+    mc.valueLabels = mc.valueLabels || {};
+    for (var i = 0; i < (mc.columns || []).length; i++) {
+      var col = mc.columns[i];
+      var srv = byCol[String(col).toLowerCase()] || null;
+      var def = dictEntryFor(col);
+      if (!mc.varLabels[col]) {
+        if (srv && srv.label) mc.varLabels[col] = String(srv.label).trim();
+        else if (def && def.label && (String(col).indexOf("_") >= 0 || def.label.toLowerCase() !== String(col).toLowerCase())) mc.varLabels[col] = def.label;
+      }
+      if (!mc.varUnits[col]) {
+        if (srv && srv.unit) mc.varUnits[col] = String(srv.unit).trim();
+        else if (def && def.unit) mc.varUnits[col] = def.unit;
+      }
+      if (srv && srv.valueLabels && typeof srv.valueLabels === "object" && !mc.valueLabels[col]) {
+        var vlCopy = {};
+        var vlKeys = Object.keys(srv.valueLabels);
+        for (var vi = 0; vi < vlKeys.length; vi++) {
+          vlCopy[vlKeys[vi]] = srv.valueLabels[vlKeys[vi]];
+        }
+        mc.valueLabels[col] = vlCopy;
+      }
+    }
+  }
+
+  function columnUnit(colName) {
+    var raw = colName == null ? "" : String(colName).trim();
+    if (!raw) return "";
+    if (mc && mc.varUnits && Object.prototype.hasOwnProperty.call(mc.varUnits, raw)) {
+      return String(mc.varUnits[raw] || "").trim();
+    }
+    var def = dictEntryFor(raw);
+    return (def && def.unit) ? def.unit : "";
+  }
+
+  function baseColumnLabel(colName) {
     var raw = colName == null ? "" : String(colName).trim();
     if (!raw) return "";
     var varLbl = mc && mc.varLabels && mc.varLabels[raw];
     if (varLbl && String(varLbl).trim()) {
       return String(varLbl).replace(/_/g, " ").replace(/\s+/g, " ").trim();
     }
+    var def = dictEntryFor(raw);
+    if (def && def.label) {
+      if (raw.indexOf("_") >= 0 || def.label.toLowerCase() !== raw.toLowerCase()) return def.label;
+      return raw;
+    }
     var hadUnderscore = raw.indexOf("_") >= 0;
     var s = raw.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+    if (hadUnderscore && /^[A-Z0-9\s]+$/.test(s) && /[A-Z]{2,}/.test(s)) {
+      s = s.toLowerCase();
+    }
     var tokens = s.split(" ");
     if (tokens.length >= 2) {
       var lastTwo = (tokens[tokens.length - 2] + " " + tokens[tokens.length - 1]).toLowerCase();
@@ -598,6 +715,52 @@
       }
     }
     return s;
+  }
+
+  function humanColumnLabel(colName) {
+    var base = baseColumnLabel(colName);
+    if (!base) return "";
+    var unit = columnUnit(colName);
+    if (unit && !/\([^)]*\)\s*$/.test(base)) {
+      return base + " (" + unit + ")";
+    }
+    return base;
+  }
+
+  function levelLabel(colName, rawVal) {
+    var raw = rawVal == null ? "" : String(rawVal);
+    var map = mc && mc.valueLabels && colName && mc.valueLabels[colName];
+    if (map && map[raw] != null && String(map[raw]).trim()) {
+      return String(map[raw]).trim();
+    }
+    return raw;
+  }
+
+  function termLabel(termName, optPredictor, optLevel) {
+    if (optPredictor) {
+      var pLbl = humanColumnLabel(optPredictor);
+      if (optLevel != null && optLevel !== "") {
+        return pLbl + ": " + levelLabel(optPredictor, optLevel);
+      }
+      return pLbl;
+    }
+    var raw = termName == null ? "" : String(termName).trim();
+    if (!raw) return "";
+    var cols = (mc && mc.columns) || [];
+    for (var i = 0; i < cols.length; i++) {
+      var c = cols[i];
+      if (c === raw) return humanColumnLabel(c);
+      if (raw.indexOf(c + "_") === 0) {
+        return humanColumnLabel(c) + ": " + levelLabel(c, raw.slice(c.length + 1));
+      }
+      if (raw.indexOf(c + ":") === 0) {
+        return humanColumnLabel(c) + ": " + levelLabel(c, raw.slice(c.length + 1));
+      }
+      if (raw.indexOf(c + " = ") === 0) {
+        return humanColumnLabel(c) + ": " + levelLabel(c, raw.slice(c.length + 3));
+      }
+    }
+    return humanColumnLabel(raw);
   }
 
   function sentenceFor(result, outcome, groupLabels, studyType, extra) {
@@ -650,11 +813,13 @@
       var c = res.coefficients[i];
       if (best === null || (c.p != null && c.p < best.p)) best = c;
     }
-    var s = "In linear regression for " + outcome + " (n = " + res.n + ", R2 = " + fmt(res.r2, 2);
+    var outcomeLabel = humanColumnLabel(outcome);
+    var s = "In linear regression for " + outcomeLabel + " (n = " + res.n + ", R2 = " + fmt(res.r2, 2);
     if (res.robust === "HC3") s += ", HC3 robust errors";
     s += ")";
     if (best && isFinite(best.estimate)) {
-      s += ", " + best.term + " had estimate " + fmt(best.estimate, 2) + " (95% CI " + fmt(best.ciLower, 2) + " to " + fmt(best.ciUpper, 2) + ", " + pStr(best.p) + ")";
+      var bestName = termLabel(best.term, best.predictor, best.level);
+      s += ", " + bestName + " had estimate " + fmt(best.estimate, 2) + " (95% CI " + fmt(best.ciLower, 2) + " to " + fmt(best.ciUpper, 2) + ", " + pStr(best.p) + ")";
     }
     return s + ".";
   }
@@ -983,7 +1148,8 @@
             var r = S.compare(colValues(name), colValues(f.group), {
               outcomeType: mc.types[name], paired: false, studyType: studyDesign
             });
-            var sentence = sentenceFor(r, label, groupLevels(f.group), studyDesign, { includeN: true });
+            var gLabels = groupLevels(f.group).map(function (lv) { return levelLabel(f.group, lv); });
+            var sentence = sentenceFor(r, label, gLabels, studyDesign, { includeN: true });
             if (sentence) sentences.push(sentence);
             if (r.dropped > 0) warnings.push(label + ": " + r.dropped + " rows were left out (missing values).");
             items.push({ name: name, label: label, result: r, sentence: sentence, studyDesign: studyDesign });
@@ -1083,7 +1249,7 @@
             if (lgDev.warning) lwDev.push(lgDev.warning);
             mc.results = {
               kind: "logistic", outcome: f.outcome, log: lgDev, warnings: lwDev,
-              paragraph: sentenceFor(lgDev, f.outcome, []), onDevice: true
+              paragraph: sentenceFor(lgDev, humanColumnLabel(f.outcome), []), onDevice: true
             };
             mc.stage = "results";
             draw();
@@ -1096,7 +1262,7 @@
         if (!lg.converged) lw.push("The model could not settle on stable numbers (a factor perfectly predicts the outcome). Try fewer factors.");
         mc.results = {
           kind: "logistic", outcome: f.outcome, log: lg, warnings: lw,
-          paragraph: sentenceFor(lg, f.outcome, [])
+          paragraph: sentenceFor(lg, humanColumnLabel(f.outcome), [])
         };
       } else {
         mc.stage = "question";
@@ -1186,7 +1352,7 @@
     var s = "In this series of " + data.n + " patients";
     if (data.common && data.common.length) {
       var c = data.common[0];
-      s += ", the most common feature was " + c.name + " (" + c.level + "), seen in " + c.n + " of " + c.of + " (" + fmt(c.pct, 1) + "%).";
+      s += ", the most common feature was " + humanColumnLabel(c.name) + " (" + levelLabel(c.name, c.level) + "), seen in " + c.n + " of " + c.of + " (" + fmt(c.pct, 1) + "%).";
     } else {
       s += ".";
     }
@@ -1230,12 +1396,15 @@
   function survivalParagraph(cox, eventName) {
     var EX = explain();
     if (!EX || !EX.effect || !cox || !cox.ok || !cox.coefficients) return "";
+    var outLabel = baseColumnLabel(eventName) || eventName;
     var parts = [];
     for (var k = 0; k < cox.coefficients.length; k++) {
       var co = cox.coefficients[k];
       if (co.estimable === false || co.hr == null || !isFinite(co.hr)) continue;
       var colName = co.predictor || co.term;
       var isNum = mc.types[colName] === "numeric";
+      var gLabel = baseColumnLabel(colName) || termLabel(co.term, co.predictor, co.level);
+      var unitStr = columnUnit(colName);
       try {
         var line = EX.effect({
           measure: "HR",
@@ -1243,8 +1412,9 @@
           ciLower: co.ciLower,
           ciUpper: co.ciUpper,
           p: co.p,
-          outcome: eventName,
-          group: co.term,
+          outcome: outLabel,
+          group: gLabel,
+          units: unitStr || undefined,
           riskFactor: true,
           numeric: isNum
         });
@@ -1318,7 +1488,7 @@
         if (cox && cox.warnings) warnings = warnings.concat(cox.warnings);
         var ok = !!(km && km.ok);
         var paragraph = survivalParagraph(cox, f.event);
-        mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, sgroup: f.sgroup || "", warnings: warnings, paragraph: paragraph, onDevice: true };
+        mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, event: f.event, sgroup: f.sgroup || "", warnings: warnings, paragraph: paragraph, onDevice: true };
         mc.stage = "results";
         draw();
       });
@@ -1350,7 +1520,7 @@
     }
     var ok = !!(km && km.ok);
     var paragraph = survivalParagraph(cox, f.event);
-    mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, sgroup: f.sgroup || "", warnings: warnings, paragraph: paragraph };
+    mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, event: f.event, sgroup: f.sgroup || "", warnings: warnings, paragraph: paragraph };
     mc.stage = "results";
     draw();
   }
@@ -1417,7 +1587,7 @@
     if (res && res.ok && res.or != null && isFinite(res.or)) {
       var EX = explain();
       if (EX && EX.effect) {
-        try { paragraph = EX.effect({ measure: "OR", estimate: res.or, ciLower: res.ciLower, ciUpper: res.ciUpper, p: res.p, outcome: f.exposure }); } catch (e) { paragraph = ""; }
+        try { paragraph = EX.effect({ measure: "OR", estimate: res.or, ciLower: res.ciLower, ciUpper: res.ciUpper, p: res.p, outcome: humanColumnLabel(f.exposure) }); } catch (e) { paragraph = ""; }
       }
     }
     mc.results = { kind: "matched", ok: !!(res && res.ok), res: res, warnings: (res && res.warnings) || [], built: built, paragraph: paragraph };
@@ -1546,11 +1716,12 @@
 
   /* ---------- Export text builders ---------- */
 
-  function table1Text(t, group) {
+  function table1Text(t, group, rawGroupCol) {
     var lines = ["Table 1. Baseline characteristics by " + group + "."];
     var head = ["Variable", "Overall"];
     for (var i = 0; i < t.groups.length; i++) {
-      head.push(t.groups[i].name + " (n=" + t.groups[i].n + ")");
+      var gLbl = rawGroupCol ? levelLabel(rawGroupCol, t.groups[i].name) : t.groups[i].name;
+      head.push(gLbl + " (n=" + t.groups[i].n + ")");
     }
     head.push("p");
     lines.push(head.join(" | "));
@@ -1591,21 +1762,23 @@
 
   function linearText(r) {
     var ln = r.lin;
-    var lines = ["Linear regression for " + r.outcome + " (n = " + ln.n + ", R2 = " + fmt(ln.r2, 3) + ", AIC = " + fmt(ln.aic, 2) + (r.robust === "HC3" ? ", HC3 robust errors" : "") + ")."];
+    var lines = ["Linear regression for " + humanColumnLabel(r.outcome) + " (n = " + ln.n + ", R2 = " + fmt(ln.r2, 3) + ", AIC = " + fmt(ln.aic, 2) + (r.robust === "HC3" ? ", HC3 robust errors" : "") + ")."];
     for (var i = 0; i < ln.coefficients.length; i++) {
       var c = ln.coefficients[i];
-      lines.push(c.term + ": estimate " + fmt(c.estimate, 3) + " (SE " + fmt(c.se, 3) + ", 95% CI " + fmt(c.ciLower, 3) + " to " + fmt(c.ciUpper, 3) + "), " + pStr(c.p));
+      var cLbl = c.term === "Intercept" ? "Intercept" : termLabel(c.term, c.predictor, c.level);
+      lines.push(cLbl + ": estimate " + fmt(c.estimate, 3) + " (SE " + fmt(c.se, 3) + ", 95% CI " + fmt(c.ciLower, 3) + " to " + fmt(c.ciUpper, 3) + "), " + pStr(c.p));
     }
     return lines.join("\n");
   }
 
   function logisticText(r) {
     var lg = r.log;
-    var lines = ["Logistic regression for " + r.outcome + " (n = " + lg.n + ", events = " + lg.events + ")."];
+    var lines = ["Logistic regression for " + humanColumnLabel(r.outcome) + " (n = " + lg.n + ", events = " + lg.events + ")."];
     for (var i = 0; i < lg.coefficients.length; i++) {
       var c = lg.coefficients[i];
       if (c.name === "Intercept") continue;
-      var line = c.name + ": OR " + fmt(c.or);
+      var cLbl = termLabel(c.name, c.predictor, c.level);
+      var line = cLbl + ": OR " + fmt(c.or);
       if (isFinite(c.ciLower) && isFinite(c.ciUpper)) line += " (95% CI " + fmt(c.ciLower) + " to " + fmt(c.ciUpper) + ")";
       line += ", " + pStr(c.p);
       lines.push(line);
@@ -1618,37 +1791,54 @@
     var lines = ["Case series description (n = " + data.n + ")."];
     for (var i = 0; i < data.items.length; i++) {
       var it = data.items[i];
+      var iLbl = humanColumnLabel(it.name);
       if (it.type === "numeric") {
         if (it.rule === "list") {
-          lines.push(it.name + ": " + (it.values || []).join(", "));
+          lines.push(iLbl + ": " + (it.values || []).join(", "));
         } else {
-          lines.push(it.name + ": median " + fmt(it.median, 1) + " (IQR " + fmt(it.q1, 1) + " to " + fmt(it.q3, 1) + "), range " + fmt(it.min, 1) + " to " + fmt(it.max, 1));
+          lines.push(iLbl + ": median " + fmt(it.median, 1) + " (IQR " + fmt(it.q1, 1) + " to " + fmt(it.q3, 1) + "), range " + fmt(it.min, 1) + " to " + fmt(it.max, 1));
         }
       } else {
         var parts = [];
-        for (var j = 0; j < it.counts.length; j++) parts.push(it.counts[j].level + " " + it.counts[j].n + " (" + fmt(it.counts[j].pct, 1) + "%)");
-        lines.push(it.name + ": " + parts.join(", "));
+        for (var j = 0; j < it.counts.length; j++) parts.push(levelLabel(it.name, it.counts[j].level) + " " + it.counts[j].n + " (" + fmt(it.counts[j].pct, 1) + "%)");
+        lines.push(iLbl + ": " + parts.join(", "));
       }
     }
     return lines.join("\n");
   }
 
+  function survivalGroupLabel(sgroup, rawGroupName) {
+    if (!sgroup || rawGroupName === "All") return rawGroupName;
+    var mapped = levelLabel(sgroup, rawGroupName);
+    if (mapped !== String(rawGroupName)) return mapped;
+    return (baseColumnLabel(sgroup) || sgroup) + " " + rawGroupName;
+  }
+
   function survivalText(r) {
-    var lines = ["Time to event (survival analysis)" + (r.sgroup ? (" grouped by " + r.sgroup) : "") + "."];
+    var sgroupLbl = r.sgroup ? humanColumnLabel(r.sgroup) : "";
+    var evNoun = /death|mortal|dead|died/i.test(String(r.event || "")) ? "deaths" : "events";
+    var groupSummaries = [];
+    var medLines = [];
     if (r.km && r.km.groups) {
       for (var i = 0; i < r.km.groups.length; i++) {
         var g = r.km.groups[i];
         var med = g.median && g.median.value != null ? fmt(g.median.value, 1) : "not reached";
-        var glabel = (r.sgroup && g.name !== "All") ? (r.sgroup + " = " + g.name) : g.name;
-        lines.push(glabel + ": n = " + g.n + ", events = " + g.nEvents + ", median survival " + med);
+        var glabel = survivalGroupLabel(r.sgroup, g.name);
+        groupSummaries.push(glabel + " (n=" + g.n + ", " + g.nEvents + " " + evNoun + ")");
+        medLines.push(glabel + ": median survival " + med);
       }
     }
+    var head = "Time to event (survival analysis)" + (sgroupLbl ? (" grouped by " + sgroupLbl) : "");
+    if (groupSummaries.length) head += ": " + groupSummaries.join(" vs ");
+    var lines = [head + "."];
+    for (var ml = 0; ml < medLines.length; ml++) lines.push(medLines[ml]);
     if (r.lr && r.lr.ok && r.lr.p != null) lines.push("Log-rank " + pStr(r.lr.p));
     if (r.cox && r.cox.ok && r.cox.coefficients) {
       for (var k = 0; k < r.cox.coefficients.length; k++) {
         var co = r.cox.coefficients[k];
-        if (co.estimable === false) { lines.push(co.term + ": hazard ratio could not be estimated (separation)."); continue; }
-        lines.push(co.term + ": HR " + fmt(co.hr) + " (95% CI " + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + "), " + pStr(co.p));
+        var cLbl = termLabel(co.term, co.predictor, co.level);
+        if (co.estimable === false) { lines.push(cLbl + ": hazard ratio could not be estimated (separation)."); continue; }
+        lines.push(cLbl + ": HR " + fmt(co.hr) + " (95% CI " + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + "), " + pStr(co.p));
       }
       if (r.cox.phTest && r.cox.phTest.global) {
         lines.push("Proportional hazards check (Schoenfeld): global chi-square = " + fmt(r.cox.phTest.global.chisq, 2) + ", df = " + r.cox.phTest.global.df + ", " + pStr(r.cox.phTest.global.p) + ".");
@@ -1673,7 +1863,7 @@
       return parts.join("\n\n");
     }
     if (r.paragraph) parts.push(r.paragraph);
-    if (r.kind === "table1") parts.push(table1Text(r.table, humanColumnLabel(r.group)));
+    if (r.kind === "table1") parts.push(table1Text(r.table, humanColumnLabel(r.group), r.group));
     else if (r.kind === "linear") parts.push(linearText(r));
     else if (r.kind === "logistic") parts.push(logisticText(r));
     else if (r.kind === "describe") parts.push(describeText(r));
@@ -1708,7 +1898,7 @@
         if (!it.result) continue;
         var res = it.result;
         var e = res.effect || {};
-        lines.push([it.name, res.label, res.statisticName, fmt(res.statistic, 3),
+        lines.push([it.label || humanColumnLabel(it.name), res.label, res.statisticName, fmt(res.statistic, 3),
           res.df == null ? "" : res.df, pStr(res.p), e.measure || "",
           e.estimate == null ? "" : fmt(e.estimate), e.ciLower == null ? "" : fmt(e.ciLower),
           e.ciUpper == null ? "" : fmt(e.ciUpper),
@@ -1719,7 +1909,7 @@
       }
     } else if (r.kind === "table1") {
       var head = ["Variable", "Overall"];
-      for (i = 0; i < r.table.groups.length; i++) head.push(r.table.groups[i].name);
+      for (i = 0; i < r.table.groups.length; i++) head.push(levelLabel(r.group, r.table.groups[i].name));
       head.push("p");
       head.push("Test");
       lines.push(head);
@@ -1735,14 +1925,15 @@
       lines.push(["Factor", "Estimate", "SE", "t", "CI lower", "CI upper", "p"]);
       for (i = 0; i < r.lin.coefficients.length; i++) {
         var cl = r.lin.coefficients[i];
-        lines.push([cl.term, fmt(cl.estimate, 4), fmt(cl.se, 4), fmt(cl.t, 3), fmt(cl.ciLower, 4), fmt(cl.ciUpper, 4), pStr(cl.p)]);
+        var clLbl = cl.term === "Intercept" ? "Intercept" : termLabel(cl.term, cl.predictor, cl.level);
+        lines.push([clLbl, fmt(cl.estimate, 4), fmt(cl.se, 4), fmt(cl.t, 3), fmt(cl.ciLower, 4), fmt(cl.ciUpper, 4), pStr(cl.p)]);
       }
     } else if (r.kind === "logistic") {
       lines.push(["Factor", "OR", "CI lower", "CI upper", "p"]);
       for (i = 0; i < r.log.coefficients.length; i++) {
         var co = r.log.coefficients[i];
         if (co.name === "Intercept") continue;
-        lines.push([co.name, fmt(co.or), fmt(co.ciLower), fmt(co.ciUpper), pStr(co.p)]);
+        lines.push([termLabel(co.name, co.predictor, co.level), fmt(co.or), fmt(co.ciLower), fmt(co.ciUpper), pStr(co.p)]);
       }
     } else if (r.kind === "describe") {
       lines.push(["Variable", "Type", "n", "Missing", "Summary"]);
@@ -1750,8 +1941,8 @@
         var it = r.data.items[i];
         var sum = it.type === "numeric"
           ? (it.rule === "list" ? (it.values || []).join("; ") : "median " + fmt(it.median, 1) + " (IQR " + fmt(it.q1, 1) + " to " + fmt(it.q3, 1) + ")")
-          : it.counts.map(function (x) { return x.level + " " + x.n + " (" + fmt(x.pct, 1) + "%)"; }).join("; ");
-        lines.push([it.name, it.type, it.n, it.missing, sum]);
+          : it.counts.map(function (x) { return levelLabel(it.name, x.level) + " " + x.n + " (" + fmt(x.pct, 1) + "%)"; }).join("; ");
+        lines.push([humanColumnLabel(it.name), it.type, it.n, it.missing, sum]);
       }
     } else if (r.kind === "survival") {
       lines.push(["Group", "n", "Events", "Median survival", "CI lower", "CI upper"]);
@@ -1759,7 +1950,7 @@
         for (i = 0; i < r.km.groups.length; i++) {
           var g = r.km.groups[i];
           var med = g.median || {};
-          lines.push([g.name, g.n, g.nEvents, med.value == null ? "not reached" : fmt(med.value, 1), med.lower == null ? "" : fmt(med.lower, 1), med.upper == null ? "" : fmt(med.upper, 1)]);
+          lines.push([survivalGroupLabel(r.sgroup, g.name), g.n, g.nEvents, med.value == null ? "not reached" : fmt(med.value, 1), med.lower == null ? "" : fmt(med.lower, 1), med.upper == null ? "" : fmt(med.upper, 1)]);
         }
       }
     } else if (r.kind === "roc") {
@@ -1777,7 +1968,7 @@
     if (!r || r.kind !== "table1" || !SMD.docxFromSections || !SMD.p2) return;
     var title = projectTitle() + " Table 1";
     var bytes = SMD.docxFromSections(title, [
-      { id: "table1", heading: "Table 1", level: 1, text: table1Text(r.table, r.group) }
+      { id: "table1", heading: "Table 1", level: 1, text: table1Text(r.table, humanColumnLabel(r.group), r.group) }
     ]);
     SMD.p2.downloadBytes(
       SMD.p2.fileSlug(projectTitle(), "master-chart") + "-table1.docx",
@@ -1821,6 +2012,7 @@
       "#researchMD .rmd-mc-colcard { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 12px; }",
       "#researchMD .rmd-mc-colname { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }",
       "#researchMD .rmd-mc-colname strong { font: 600 14px var(--rmd-f); color: var(--rmd-ink); word-break: break-word; }",
+      "#researchMD .rmd-mc-colvar { font: 400 13px/1.35 var(--rmd-f); color: var(--rmd-mut); margin: -2px 0 8px; }",
       "#researchMD .rmd-mc-missing { font: 400 12px var(--rmd-f); color: var(--rmd-mut); white-space: nowrap; }",
       "#researchMD .rmd-mc-chips { display: flex; flex-wrap: wrap; gap: 6px; }",
       "#researchMD .rmd-mc-choices { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }",
@@ -1860,6 +2052,22 @@
       "#researchMD .rmd-mc-screen input[type=date] { width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
       "#researchMD .rmd-mc-screen .rmd-mc-check { min-height: 44px; }",
       "#researchMD .rmd-mc-screen .rmd-mc-chips .rmd-chip { min-height: 44px; }",
+      "#researchMD .rmd-mc-meta-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }",
+      "#researchMD .rmd-mc-meta-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }",
+      "#researchMD .rmd-mc-meta-field label { font: 500 12.5px var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-mc-meta-field input[type=text] { width: 100%; box-sizing: border-box; min-height: 44px; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 8px 10px; font: 400 16px/1.3 var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-bg); }",
+      "#researchMD .rmd-mc-meta-field input[type=text]:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      "#researchMD .rmd-mc-vlabels { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rmd-line); display: flex; flex-direction: column; gap: 6px; }",
+      "#researchMD .rmd-mc-vlabels-title { font: 500 12.5px var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-mc-vlabel-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }",
+      "#researchMD .rmd-mc-vlabel-row { display: grid; grid-template-columns: minmax(48px, auto) 1fr; gap: 8px; align-items: center; }",
+      "#researchMD .rmd-mc-vlabel-row label { font: 500 13px var(--rmd-f); color: var(--rmd-ink); word-break: break-word; }",
+      "#researchMD .rmd-mc-vlabel-row input[type=text] { width: 100%; box-sizing: border-box; min-height: 44px; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 8px 10px; font: 400 16px/1.3 var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-bg); }",
+      "#researchMD .rmd-mc-vlabel-row input[type=text]:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      "@media (min-width: 480px) {",
+      "  #researchMD .rmd-mc-meta-row { grid-template-columns: 2fr 1fr; }",
+      "  #researchMD .rmd-mc-vlabel-grid { grid-template-columns: 1fr 1fr; }",
+      "}",
       "#researchMD .rmd-mc-source-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 16px; margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }",
       "#researchMD .rmd-mc-screen .rmd-mc-source-card .rmd-mc-chips .rmd-chip, #researchMD .rmd-mc-screen .rmd-mc-source-card .rmd-btn, #researchMD .rmd-mc-screen .rmd-mc-source-card input[type=text] { min-height: 48px; box-sizing: border-box; }",
       "#researchMD .rmd-mc-source-card h3 { margin: 0; font: 700 15px var(--rmd-f); color: var(--rmd-ink); }",
@@ -1919,7 +2127,9 @@
   function selectHtml(id, options, selected) {
     var h = '<select id="' + id + '">';
     for (var i = 0; i < options.length; i++) {
-      h += '<option value="' + esc(options[i]) + '"' + (options[i] === selected ? ' selected' : '') + '>' + esc(options[i]) + '</option>';
+      var opt = options[i];
+      var txt = opt ? humanColumnLabel(opt) : "None";
+      h += '<option value="' + esc(opt) + '"' + (opt === selected ? ' selected' : '') + '>' + esc(txt) + '</option>';
     }
     h += '</select>';
     return h;
@@ -1931,7 +2141,7 @@
       var on = checked.indexOf(options[i]) >= 0;
       var disabled = !on && max && checked.length >= max;
       h += '<label class="rmd-mc-check"><input type="checkbox" class="rmd-mc-check-input" data-rmd-mc-list="' + listName + '" value="' + esc(options[i]) + '"' +
-        (on ? ' checked' : '') + (disabled ? ' disabled' : '') + '> ' + esc(options[i]) + '</label>';
+        (on ? ' checked' : '') + (disabled ? ' disabled' : '') + '> ' + esc(humanColumnLabel(options[i])) + '</label>';
     }
     h += '</div>';
     return h;
@@ -2072,14 +2282,16 @@
   }
 
   function drawColumns() {
-    var h = headHtml("Check the column types", "Tap a type to change it. Identifier columns are left out of every analysis.");
+    var h = headHtml("Check the column types", "Tap a type to change it, and set labels or units for your tables and text. Identifier columns are left out of every analysis.");
     h += '<div class="rmd-mc-grid">';
     for (var i = 0; i < mc.columns.length; i++) {
       var name = mc.columns[i];
       var inf = mc.infer[name] || {};
+      var curLabel = baseColumnLabel(name);
+      var curUnit = columnUnit(name);
       h += '<div class="rmd-mc-colcard" data-rmd-mc-colcard="' + esc(name) + '">';
       h += '  <div class="rmd-mc-colname"><strong>' + esc(name) + '</strong><span class="rmd-mc-missing">' + (inf.missing || 0) + ' missing</span></div>';
-      if (mc.varLabels && mc.varLabels[name]) h += '  <div class="rmd-muted rmd-mc-varlabel">' + esc(mc.varLabels[name]) + '</div>';
+      if (mc.varLabels && mc.varLabels[name]) h += '  <div class="rmd-mc-colvar">' + esc(humanColumnLabel(name)) + '</div>';
       if (isPhi(name)) {
         h += '  <span class="rmd-badge rmd-badge-pill">Left out (identifier)</span>';
       } else {
@@ -2089,6 +2301,22 @@
           h += '<button type="button" class="rmd-chip' + (mc.types[name] === tok ? ' rmd-chip-active' : '') + '" data-rmd-mc-type="' + tok + '" data-rmd-mc-col="' + esc(name) + '">' + TYPE_LABELS[tok] + '</button>';
         }
         h += '  </div>';
+        h += '  <div class="rmd-mc-meta-row">';
+        h += '    <div class="rmd-mc-meta-field"><label for="rmdMcLbl_' + i + '">Label</label><input type="text" id="rmdMcLbl_' + i + '" data-rmd-mc-label="' + esc(name) + '" value="' + esc(curLabel) + '"></div>';
+        h += '    <div class="rmd-mc-meta-field"><label for="rmdMcUnit_' + i + '">Unit</label><input type="text" id="rmdMcUnit_' + i + '" data-rmd-mc-unit="' + esc(name) + '" value="' + esc(curUnit) + '" placeholder="e.g. %, mg/dL"></div>';
+        h += '  </div>';
+        var levels = (inf && Array.isArray(inf.levels)) ? inf.levels : [];
+        if ((mc.types[name] === "binary" || mc.types[name] === "categorical") && levels.length > 0 && levels.length <= 6) {
+          h += '  <div class="rmd-mc-vlabels"><span class="rmd-mc-vlabels-title">Level labels</span><div class="rmd-mc-vlabel-grid">';
+          for (var li = 0; li < levels.length; li++) {
+            var lv = String(levels[li]);
+            var vmap = mc.valueLabels && mc.valueLabels[name];
+            var curLv = (vmap && vmap[lv] != null) ? vmap[lv] : "";
+            var vid = "rmdMcVl_" + i + "_" + li;
+            h += '<div class="rmd-mc-vlabel-row"><label for="' + vid + '">' + esc(lv) + '</label><input type="text" id="' + vid + '" data-rmd-mc-vlabel="' + esc(name) + '" data-rmd-mc-level="' + esc(lv) + '" value="' + esc(curLv) + '" placeholder="' + esc(lv) + '"></div>';
+          }
+          h += '  </div></div>';
+        }
       }
       h += '</div>';
     }
@@ -2270,7 +2498,7 @@
     }
     for (var i = 0; i < data.items.length; i++) {
       var it = data.items[i];
-      h += '<div class="rmd-mc-common"><strong>' + esc(it.name) + "</strong>";
+      h += '<div class="rmd-mc-common"><strong>' + esc(humanColumnLabel(it.name)) + "</strong>";
       if (it.missing) h += ' <span class="rmd-muted">(' + it.missing + " missing)</span>";
       if (it.type === "numeric") {
         if (it.rule === "list") {
@@ -2284,7 +2512,7 @@
         }
       } else {
         var parts = [];
-        for (var j = 0; j < it.counts.length; j++) parts.push(esc(it.counts[j].level) + ": " + it.counts[j].n + " (" + fmt(it.counts[j].pct, 1) + "%)");
+        for (var j = 0; j < it.counts.length; j++) parts.push(esc(levelLabel(it.name, it.counts[j].level)) + ": " + it.counts[j].n + " (" + fmt(it.counts[j].pct, 1) + "%)");
         h += '<p class="rmd-mc-list">' + parts.join(", ") + "</p>";
       }
       h += "</div>";
@@ -2296,7 +2524,7 @@
       h += '<h3>Common features</h3><div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Feature</th><th>Most common</th><th>Count</th></tr></thead><tbody>';
       for (var k = 0; k < data.common.length; k++) {
         var c = data.common[k];
-        h += "<tr><td>" + esc(c.name) + "</td><td>" + esc(c.level) + "</td><td>" + c.n + " of " + c.of + " (" + fmt(c.pct, 1) + "%)</td></tr>";
+        h += "<tr><td>" + esc(humanColumnLabel(c.name)) + "</td><td>" + esc(levelLabel(c.name, c.level)) + "</td><td>" + c.n + " of " + c.of + " (" + fmt(c.pct, 1) + "%)</td></tr>";
       }
       h += "</tbody></table></div>";
     }
@@ -2305,7 +2533,7 @@
     return h;
   }
 
-  function kmSvg(km) {
+  function kmSvg(km, sgroup) {
     var groups = km.groups || [];
     var maxT = 0;
     for (var i = 0; i < groups.length; i++) {
@@ -2336,7 +2564,7 @@
     for (var t = 0; t < times.length; t++) svg += "<th>" + fmt(times[t] * maxT, 0) + "</th>";
     svg += "</tr></thead><tbody>";
     for (var gg = 0; gg < groups.length; gg++) {
-      svg += "<tr><td>" + esc(groups[gg].name) + "</td>";
+      svg += "<tr><td>" + esc(survivalGroupLabel(sgroup, groups[gg].name)) + "</td>";
       for (var tt = 0; tt < times.length; tt++) svg += "<td>" + riskAtTime(groups[gg], times[tt] * maxT) + "</td>";
       svg += "</tr>";
     }
@@ -2353,7 +2581,7 @@
     }
     var km = r.km;
     if (km && km.groups && km.groups.length) {
-      h += kmSvg(km);
+      h += kmSvg(km, r.sgroup);
       h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Group</th><th>n</th><th>Events</th><th>Median survival (95% CI)</th></tr></thead><tbody>';
       for (var i = 0; i < km.groups.length; i++) {
         var g = km.groups[i];
@@ -2365,7 +2593,7 @@
             medStr += " (" + (med.lower == null ? "not reached" : fmt(med.lower, 1)) + " to " + (med.upper == null ? "not reached" : fmt(med.upper, 1)) + ")";
           }
         }
-        h += "<tr><td>" + esc(g.name) + "</td><td>" + g.n + "</td><td>" + g.nEvents + "</td><td>" + esc(medStr) + "</td></tr>";
+        h += "<tr><td>" + esc(survivalGroupLabel(r.sgroup, g.name)) + "</td><td>" + g.n + "</td><td>" + g.nEvents + "</td><td>" + esc(medStr) + "</td></tr>";
       }
       h += "</tbody></table></div>";
     }
@@ -2378,10 +2606,11 @@
       h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Factor</th><th>HR (95% CI)</th><th>p</th></tr></thead><tbody>';
       for (var k = 0; k < r.cox.coefficients.length; k++) {
         var co = r.cox.coefficients[k];
+        var cLbl = termLabel(co.term, co.predictor, co.level);
         if (co.estimable === false) {
-          h += '<tr><td>' + esc(co.term) + '</td><td colspan="2" class="rmd-mc-cox-sep">One group had no events (or only events), so its hazard ratio cannot be estimated.</td></tr>';
+          h += '<tr><td>' + esc(cLbl) + '</td><td colspan="2" class="rmd-mc-cox-sep">One group had no events (or only events), so its hazard ratio cannot be estimated.</td></tr>';
         } else {
-          h += "<tr><td>" + esc(co.term) + "</td><td>" + fmt(co.hr) + " (" + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + ")</td><td>" + esc(pStr(co.p)) + "</td></tr>";
+          h += "<tr><td>" + esc(cLbl) + "</td><td>" + fmt(co.hr) + " (" + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + ")</td><td>" + esc(pStr(co.p)) + "</td></tr>";
         }
       }
       h += "</tbody></table></div>";
@@ -2393,7 +2622,7 @@
         for (var pt = 0; pt < ph.terms.length; pt++) {
           var trm = ph.terms[pt];
           if (trm.p != null && trm.p < 0.05) phBad = true;
-          h += "<tr><td>" + esc(trm.term) + "</td><td>" + fmt(trm.chisq, 2) + "</td><td>" + trm.df + "</td><td>" + esc(pStr(trm.p)) + "</td></tr>";
+          h += "<tr><td>" + esc(termLabel(trm.term)) + "</td><td>" + fmt(trm.chisq, 2) + "</td><td>" + trm.df + "</td><td>" + esc(pStr(trm.p)) + "</td></tr>";
         }
         h += "<tr><td><strong>Global</strong></td><td><strong>" + fmt(ph.global.chisq, 2) + "</strong></td><td><strong>" + ph.global.df + "</strong></td><td><strong>" + esc(pStr(ph.global.p)) + "</strong></td></tr>";
         h += "</tbody></table></div>";
@@ -2430,11 +2659,11 @@
   function drawResults() {
     var r = mc.results;
     var sub = "";
-    if (r.kind === "compare") sub = "Comparing groups by " + r.group + ".";
-    else if (r.kind === "related") sub = r.a + " vs " + r.b + ".";
-    else if (r.kind === "table1") sub = "Baseline characteristics by " + r.group + ".";
-    else if (r.kind === "linear") sub = "Linear regression for " + r.outcome + ".";
-    else if (r.kind === "logistic") sub = "Risk factors for " + r.outcome + ".";
+    if (r.kind === "compare") sub = "Comparing groups by " + humanColumnLabel(r.group) + ".";
+    else if (r.kind === "related") sub = humanColumnLabel(r.a) + " vs " + humanColumnLabel(r.b) + ".";
+    else if (r.kind === "table1") sub = "Baseline characteristics by " + humanColumnLabel(r.group) + ".";
+    else if (r.kind === "linear") sub = "Linear regression for " + humanColumnLabel(r.outcome) + ".";
+    else if (r.kind === "logistic") sub = "Risk factors for " + humanColumnLabel(r.outcome) + ".";
     else if (r.kind === "describe") sub = "Case series description.";
     else if (r.kind === "survival") sub = "Time to event.";
     else if (r.kind === "matched") sub = "Matched pairs.";
@@ -2451,14 +2680,14 @@
     var i;
     if (r.kind === "compare" || r.kind === "related") {
       for (i = 0; i < r.items.length; i++) {
-        h += drawCompareItem(r.items[i], r.kind === "compare" ? r.group : r.a);
+        h += drawCompareItem(r.items[i], r.kind === "compare" ? humanColumnLabel(r.group) : humanColumnLabel(r.a));
       }
     } else if (r.kind === "table1") {
       var t = r.table;
       var total = 0;
       for (i = 0; i < t.groups.length; i++) total += t.groups[i].n;
       h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Variable</th><th>Overall (n=' + total + ')</th>';
-      for (i = 0; i < t.groups.length; i++) h += '<th>' + esc(t.groups[i].name) + ' (n=' + t.groups[i].n + ')</th>';
+      for (i = 0; i < t.groups.length; i++) h += '<th>' + esc(levelLabel(r.group, t.groups[i].name)) + ' (n=' + t.groups[i].n + ')</th>';
       h += '<th>p</th></tr></thead><tbody>';
       for (i = 0; i < t.rows.length; i++) {
         var row = t.rows[i];
@@ -2478,8 +2707,9 @@
       h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Factor</th><th>Estimate (95% CI)</th><th>SE</th><th>t</th><th>p</th></tr></thead><tbody>';
       for (i = 0; i < ln.coefficients.length; i++) {
         var cl = ln.coefficients[i];
+        var clLbl = cl.term === "Intercept" ? "Intercept" : termLabel(cl.term, cl.predictor, cl.level);
         var estCell = fmt(cl.estimate, 3) + " (" + fmt(cl.ciLower, 3) + " to " + fmt(cl.ciUpper, 3) + ")";
-        h += '<tr><td>' + esc(cl.term) + '</td><td>' + esc(estCell) + '</td><td>' + esc(fmt(cl.se, 3)) + '</td><td>' + esc(fmt(cl.t, 2)) + '</td><td>' + esc(pStr(cl.p)) + '</td></tr>';
+        h += '<tr><td>' + esc(clLbl) + '</td><td>' + esc(estCell) + '</td><td>' + esc(fmt(cl.se, 3)) + '</td><td>' + esc(fmt(cl.t, 2)) + '</td><td>' + esc(pStr(cl.p)) + '</td></tr>';
       }
       h += '</tbody></table></div>';
     } else if (r.kind === "logistic") {
@@ -2494,7 +2724,7 @@
           orCell = fmt(co.or);
           if (isFinite(co.ciLower) && isFinite(co.ciUpper)) orCell += " (" + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + ")";
         }
-        h += '<tr><td>' + esc(co.name) + '</td><td>' + esc(orCell) + '</td><td>' + esc(pStr(co.p)) + '</td></tr>';
+        h += '<tr><td>' + esc(termLabel(co.name, co.predictor, co.level)) + '</td><td>' + esc(orCell) + '</td><td>' + esc(pStr(co.p)) + '</td></tr>';
       }
       h += '</tbody></table></div>';
       for (i = 0; i < lg.coefficients.length; i++) {
@@ -2502,7 +2732,7 @@
         if (co2.name === "Intercept" || co2.or == null || !isFinite(co2.or) || !isFinite(co2.ciLower) || !isFinite(co2.ciUpper)) continue;
         /* a risk factor is not a treatment, so the plain line says "linked to", never "people who got" */
         var dir = co2.ciLower > 1 ? "linked to higher odds of the outcome" : (co2.ciUpper < 1 ? "linked to lower odds of the outcome" : "no clear link with the outcome (the 95% CI includes 1)");
-        h += '<p class="rmd-mc-gloss"><strong>' + esc(co2.name) + ':</strong> adjusted odds ratio (aOR) ' + esc(fmt(co2.or)) + ', 95% CI ' + esc(fmt(co2.ciLower)) + ' to ' + esc(fmt(co2.ciUpper)) + ' (' + esc(dir) + ', after allowing for the other factors). ' + esc(pGloss(co2.p)) + '</p>';
+        h += '<p class="rmd-mc-gloss"><strong>' + esc(termLabel(co2.name, co2.predictor, co2.level)) + ':</strong> adjusted odds ratio (aOR) ' + esc(fmt(co2.or)) + ', 95% CI ' + esc(fmt(co2.ciLower)) + ' to ' + esc(fmt(co2.ciUpper)) + ' (' + esc(dir) + ', after allowing for the other factors). ' + esc(pGloss(co2.p)) + '</p>';
       }
     } else if (r.kind === "describe") {
       h += drawDescribe(r);
@@ -2605,6 +2835,40 @@
         mc.dataSource.doi = String(sourceDoiInput.value || "").trim();
       };
     }
+    var lblInputs = view.querySelectorAll("[data-rmd-mc-label]");
+    for (var li = 0; li < lblInputs.length; li++) {
+      lblInputs[li].oninput = function () {
+        var col = this.getAttribute("data-rmd-mc-label");
+        if (!col) return;
+        mc.varLabels = mc.varLabels || {};
+        mc.varLabels[col] = String(this.value || "").trim();
+      };
+      lblInputs[li].onchange = function () { persistDataSourceQuietly(); };
+    }
+    var unitInputs = view.querySelectorAll("[data-rmd-mc-unit]");
+    for (var ui = 0; ui < unitInputs.length; ui++) {
+      unitInputs[ui].oninput = function () {
+        var col = this.getAttribute("data-rmd-mc-unit");
+        if (!col) return;
+        mc.varUnits = mc.varUnits || {};
+        mc.varUnits[col] = String(this.value || "").trim();
+      };
+      unitInputs[ui].onchange = function () { persistDataSourceQuietly(); };
+    }
+    var vlInputs = view.querySelectorAll("[data-rmd-mc-vlabel]");
+    for (var vi = 0; vi < vlInputs.length; vi++) {
+      vlInputs[vi].oninput = function () {
+        var col = this.getAttribute("data-rmd-mc-vlabel");
+        var lv = this.getAttribute("data-rmd-mc-level");
+        if (!col || lv == null) return;
+        mc.valueLabels = mc.valueLabels || {};
+        if (!mc.valueLabels[col]) mc.valueLabels[col] = {};
+        var txt = String(this.value || "").trim();
+        if (txt) mc.valueLabels[col][lv] = txt;
+        else delete mc.valueLabels[col][lv];
+      };
+      vlInputs[vi].onchange = function () { persistDataSourceQuietly(); };
+    }
     var checks = view.querySelectorAll(".rmd-mc-check-input");
     for (var i = 0; i < checks.length; i++) {
       checks[i].onchange = function () {
@@ -2666,6 +2930,7 @@
       mc.stage = "columns";
       draw();
     } else if (act === "continue-columns") {
+      persistDataSourceQuietly();
       mc.stage = "question";
       draw();
     } else if (act === "back-upload") {
@@ -2730,6 +2995,18 @@
         G.RMDIec.status(pid).then(function (v) { mc.iecStatus = v || "none"; draw(); }, function () {});
       } catch (e) {}
     }
+    var proj = project();
+    if (!mc.dictLoaded && SMD.api && typeof SMD.api.request === "function" && proj && proj.serverId) {
+      mc.dictLoaded = true;
+      SMD.api.request("GET", "/v1/projects/" + encodeURIComponent(proj.serverId) + "/data-dictionary")
+        .then(function (res) {
+          var cols = res && res.dictionary && res.dictionary.columns;
+          if (Array.isArray(cols) && cols.length) {
+            applyColumnDictDefaults(cols);
+            if (mc.stage === "columns") draw();
+          }
+        }, function () {});
+    }
   }
 
   function render(container, params) {
@@ -2766,12 +3043,18 @@
   SMD.screens.masterchart = {
     render: render,
     _humanColumnLabel: humanColumnLabel,
-    _manuscriptTextFor: function (resultsObj, varLabels) {
+    _manuscriptTextFor: function (resultsObj, varLabels, varUnits, valueLabels) {
       var prevR = mc.results;
       var prevVL = mc.varLabels;
+      var prevVU = mc.varUnits;
+      var prevValL = mc.valueLabels;
       mc.results = resultsObj;
       if (varLabels) mc.varLabels = varLabels;
-      try { return manuscriptText(); } finally { mc.results = prevR; mc.varLabels = prevVL; }
+      if (varUnits) mc.varUnits = varUnits;
+      if (valueLabels) mc.valueLabels = valueLabels;
+      try { return manuscriptText(); } finally {
+        mc.results = prevR; mc.varLabels = prevVL; mc.varUnits = prevVU; mc.valueLabels = prevValL;
+      }
     }
   };
 

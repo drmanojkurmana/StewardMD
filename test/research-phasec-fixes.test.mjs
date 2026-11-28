@@ -171,7 +171,7 @@ test("manuscript_draft normalizes test=estimate tokens and builds grounded Refer
   const abs = draftRes.draft.sections.find((s) => s.id === "abstract");
   const refsSec = draftRes.draft.sections.find((s) => s.id === "references");
   assert.ok(!abs.text.includes("{{run:r1.test}}={{run:r1.estimate}}"), "paired test=estimate removed: " + abs.text);
-  assert.ok(abs.text.includes("{{run:r1.test}})"), "keeps descriptive test token: " + abs.text);
+  assert.ok(abs.text.includes("{{run:r1.test}} adjusted)"), "keeps descriptive test token: " + abs.text);
   assert.ok(refsSec && refsSec.text.includes("Gungorduk K"), "References section includes real authors: " + (refsSec && refsSec.text));
   assert.ok(refsSec.text.includes("10.1055/s-0032-1326986"), "References section includes DOI");
   assert.equal(draftRes.draft.references.length, 1);
@@ -216,7 +216,14 @@ test("research-screen-manuscript normalizes paired tokens and saves references f
     p1: [{ id: "r1", measure: "RR", result: { test: "knha", pooled: { effect: Math.log(0.83) } } }],
   };
   const rendered = m._plainText("RR 0.83 (0.64 to 1.07; {{run:r1.test}}={{run:r1.estimate}})");
-  assert.equal(rendered, "RR 0.83 (0.64 to 1.07; Knapp-Hartung)");
+  assert.equal(rendered, "RR 0.83 (0.64 to 1.07; Knapp-Hartung adjusted)");
+  const standalone = m._plainText("Pooled result: {{run:r2.test}}={{run:r2.estimate}} (95% CI 0.64 to 1.07)", {
+    tokens: {
+      "r2.test": { value: "knha", formatted: "Knapp-Hartung" },
+      "r2.estimate": { value: 0.83, formatted: "0.83" },
+    },
+  });
+  assert.equal(standalone, "Pooled result: Knapp-Hartung adjusted 0.83 (95% CI 0.64 to 1.07)");
 
   const changed = m._applyManuscriptDraft(null, {
     title: "TXA review",

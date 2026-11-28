@@ -254,10 +254,54 @@
     return undefined;
   }
 
+  function cleanChecklistPairedLabels(text) {
+    return String(text || "").replace(
+      /\b(Knapp-Hartung|Wald|fixed-effect|random-effects\s*\([^)]+\))\s*=\s*(-?\d+(?:\.\d+)?)\b/g,
+      function (full, label, num, offset, fullStr) {
+        var before = fullStr.slice(0, offset).slice(-80);
+        var isTest = label === "Knapp-Hartung" || label === "Wald";
+        var suffix = isTest ? " adjusted" : "";
+        if (before.indexOf(num) >= 0) return label + suffix;
+        return label + suffix + " " + num;
+      }
+    );
+  }
+
   function resolveChecklistText(text, tokensMap, runsList) {
     var s = String(text == null ? "" : text);
-    if (s.indexOf("{{run:") === -1) return s;
-    s = s.replace(/(\{\{run:([A-Za-z0-9_-]+)[:.]test\}\})\s*=\s*\{\{run:\2[:.](?:estimate|effect)\}\}/g, "$1");
+    if (s.indexOf("{{run:") === -1) return cleanChecklistPairedLabels(s);
+    s = s.replace(
+      /\{\{run:([A-Za-z0-9_-]+)[:.](test|model)\}\}\s*=\s*\{\{run:\1[:.](?:estimate|effect)\}\}/g,
+      function (full, runId, kind, offset, fullStr) {
+        var before = fullStr.slice(0, offset);
+        var after = fullStr.slice(offset + full.length);
+        var tok = "{{run:" + runId + "." + kind + "}}";
+        var est = "{{run:" + runId + ".estimate}}";
+        var suffix = kind === "test"
+          ? (/^\s*adjusted\b/i.test(after) ? "" : " adjusted")
+          : (/^\s*model\b/i.test(after) ? "" : " model");
+        var tail = before.slice(-80);
+        var nearby = new RegExp("\\{\\{run:" + runId + "[:.](?:estimate|effect)\\}\\}").test(tail);
+        if (nearby) return tok + suffix;
+        var m = "";
+        if (runsList && runsList.length) {
+          for (var ri = 0; ri < runsList.length; ri++) {
+            if (runsList[ri] && runsList[ri].id === runId && runsList[ri].measure) {
+              m = String(runsList[ri].measure).toUpperCase();
+              break;
+            }
+          }
+        }
+        var prefix = (m && !/(?:risk ratio|odds ratio|hazard ratio|mean difference|risk difference|RR|OR|HR|MD|SMD|RD)\s*$/i.test(before.slice(-30)))
+          ? (m + " ")
+          : "";
+        return tok + suffix + " " + prefix + est;
+      }
+    );
+    s = s.replace(
+      /\{\{run:([A-Za-z0-9_-]+)[:.](?:estimate|effect)\}\}\s*=\s*\{\{run:\1[:.](test|model)\}\}/g,
+      "{{run:$1.$2}} adjusted {{run:$1.estimate}}"
+    );
     s = s.replace(/\{\{run:([A-Za-z0-9_-]+)[:.]([A-Za-z0-9_.]+)\}\}/g, function (match, runId, field) {
       var map = tokensMap || {};
       var entry = map[runId + "." + field] || map[runId + ":" + field];
@@ -279,7 +323,7 @@
       }
       return match;
     });
-    return s;
+    return cleanChecklistPairedLabels(s);
   }
 
   function resolveChecklistSections(secs, tokensMap, runsList) {
@@ -1061,6 +1105,6 @@
     bindBreakpoint();
   }
 
-  SMD.screens.checklist = { render: render };
+  SMD.screens.checklist = { render: render, _resolveChecklistText: resolveChecklistText };
 
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1212,7 +1212,7 @@ export async function explainPaperCard(ctx, projectId, body) {
     "Each value is a short string. mainResult may contain only numbers copied from the abstract" +
     (fullResults ? " or full text Results" : "") + ". Do not invent a number.";
   const prompt = fullResults
-    ? ("Title: " + title + "\nAbstract: " + abstract.slice(0, 1800) + "\nFull text Results: " + fullResults).slice(0, 6000)
+    ? ("Title: " + title + "\nAbstract: " + abstract.slice(0, 1800) + "\nFull text Results: " + fullResults).slice(0, 3000)
     : ("Title: " + title + "\nAbstract: " + abstract).slice(0, 3000);
   const out = await runUserAi(ctx, targetProjectId, "paper_card_explain", system, prompt, api.uuid("pce_"), {
     temperature: 0, maxOutputTokens: 350, insufficientMessage: TOKENS_MESSAGE,

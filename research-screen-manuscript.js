@@ -1926,6 +1926,38 @@
     if (targetJournal) input.journalId = targetJournal;
     var localDs = readLocalMasterChartSource(localPid, pid);
     if (localDs) input.datasetSource = localDs;
+    try {
+      var rawGrade = G.localStorage && G.localStorage.getItem("smd_research_grade_v1");
+      var gradeMap = rawGrade ? JSON.parse(rawGrade) : null;
+      var gp = (gradeMap && (gradeMap[localPid] || gradeMap[pid])) || null;
+      if (gp && gp.outcomes && typeof gp.outcomes === "object") {
+        var gradeOut = [];
+        var oKeys = Object.keys(gp.outcomes);
+        for (var gi = 0; gi < oKeys.length; gi++) {
+          var ga = gp.outcomes[oKeys[gi]];
+          if (!ga || typeof ga !== "object") continue;
+          var cert = ga.certainty || "";
+          if (!cert && G.SMD_RESEARCH_GRADE && typeof G.SMD_RESEARCH_GRADE.assess === "function") {
+            var runObj = findRun(oKeys[gi]);
+            if (runObj && runObj.result) {
+              try {
+                var gr = G.SMD_RESEARCH_GRADE.assess({
+                  outcome: ga.outcome || "",
+                  design: ga.design || "rct",
+                  run: runObj.result,
+                  measure: runObj.measure || "",
+                  domains: ga.domains || {},
+                  upgrades: ga.upgrades || {}
+                });
+                if (gr && gr.certainty) cert = gr.certainty;
+              } catch (ge) {}
+            }
+          }
+          if (ga.outcome && cert) gradeOut.push({ outcome: ga.outcome, certainty: String(cert) });
+        }
+        if (gradeOut.length) input.grade = gradeOut;
+      }
+    } catch (e) {}
 
     var rawPlan = readLocalPlan(localPid, pid, proj);
     return Promise.all([
@@ -2406,11 +2438,62 @@
   }
 
   /* Section text with every token and citation key replaced by its resolved value. */
-  function normalizePairedTokens(text) {
+  function pairedMeasurePrefix(before, runId) {
+    var run = findRun(runId);
+    var m = run && run.measure ? String(run.measure).toUpperCase() : "";
+    if (!m) return "";
+    if (/(?:risk ratio|odds ratio|hazard ratio|mean difference|risk difference|RR|OR|HR|MD|SMD|RD)\s*$/i.test(before.slice(-30))) return "";
+    return m + " ";
+  }
+
+  function hasNearbyEstimateToken(before, runId, tokensMap) {
+    var tail = before.slice(-80);
+    var re = new RegExp("\\{\\{run:" + runId + "[:.](?:estimate|effect)\\}\\}");
+    if (re.test(tail)) return true;
+    var est = resolveToken(runId, "estimate", tokensMap);
+    if (est && est.resolved && est.formatted && tail.indexOf(est.formatted) >= 0) return true;
+    return false;
+  }
+
+  function cleanLiteralPairedLabels(text) {
     return String(text || "").replace(
-      /(\{\{run:([A-Za-z0-9_-]+)[:.]test\}\})\s*=\s*\{\{run:\2[:.](?:estimate|effect)\}\}/g,
-      "$1"
+      /\b(Knapp-Hartung|Wald|fixed-effect|random-effects\s*\([^)]+\))\s*=\s*(-?\d+(?:\.\d+)?)\b/g,
+      function (full, label, num, offset, fullStr) {
+        var before = fullStr.slice(0, offset).slice(-80);
+        var isTest = label === "Knapp-Hartung" || label === "Wald";
+        var suffix = isTest ? " adjusted" : "";
+        if (before.indexOf(num) >= 0) return label + suffix;
+        return label + suffix + " " + num;
+      }
     );
+  }
+
+  function normalizePairedTokens(text, tokensMap) {
+    var out = String(text || "").replace(
+      /\{\{run:([A-Za-z0-9_-]+)[:.](test|model)\}\}\s*=\s*\{\{run:\1[:.](?:estimate|effect)\}\}/g,
+      function (full, runId, kind, offset, fullStr) {
+        var before = fullStr.slice(0, offset);
+        var after = fullStr.slice(offset + full.length);
+        var tok = "{{run:" + runId + "." + kind + "}}";
+        var est = "{{run:" + runId + ".estimate}}";
+        var suffix = kind === "test"
+          ? (/^\s*adjusted\b/i.test(after) ? "" : " adjusted")
+          : (/^\s*model\b/i.test(after) ? "" : " model");
+        if (hasNearbyEstimateToken(before, runId, tokensMap)) return tok + suffix;
+        return tok + suffix + " " + pairedMeasurePrefix(before, runId) + est;
+      }
+    );
+    out = out.replace(
+      /\{\{run:([A-Za-z0-9_-]+)[:.](?:estimate|effect)\}\}\s*=\s*\{\{run:\1[:.](test|model)\}\}/g,
+      function (full, runId, kind, offset, fullStr) {
+        var before = fullStr.slice(0, offset);
+        var tok = "{{run:" + runId + "." + kind + "}}";
+        var est = "{{run:" + runId + ".estimate}}";
+        var suffix = kind === "test" ? " adjusted" : " model";
+        return tok + suffix + " " + pairedMeasurePrefix(before, runId) + est;
+      }
+    );
+    return out;
   }
 
   function resolveCitations(text, references) {
@@ -2453,10 +2536,12 @@
   }
 
   function plainText(text, manOpt) {
-    var out = normalizePairedTokens(text).replace(TOKEN_RE, function (m, runId, field) {
-      var r = resolveToken(runId, field);
+    var tokMap = manOpt && manOpt.tokens;
+    var out = normalizePairedTokens(text, tokMap).replace(TOKEN_RE, function (m, runId, field) {
+      var r = resolveToken(runId, field, tokMap);
       return r.resolved ? r.formatted : "[result pending]";
     });
+    out = cleanLiteralPairedLabels(out);
     out = resolveCitations(out, manOpt && manOpt.references);
     out = out.replace(/(\d+(?:\.\d+)?)%{2,}/g, "$1%");
     out = out.replace(/\b([pP])\s*=\s*([<>]\s*\.\d+)/g, "$1 $2");
@@ -2485,7 +2570,7 @@
    * serialiser can reproduce the source text byte for byte. */
   function buildEditorHtml(rawText) {
     if (!rawText) return "";
-    rawText = normalizePairedTokens(rawText);
+    rawText = cleanLiteralPairedLabels(normalizePairedTokens(rawText));
     var re = /\{\{run:([A-Za-z0-9_-]+)[:.]([A-Za-z0-9_.]+)\}\}/g;
     var last = 0;
     var parts = [];

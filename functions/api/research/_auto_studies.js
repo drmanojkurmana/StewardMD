@@ -52,7 +52,7 @@ const READ_ROLES = ["owner", "editor", "analyst", "reviewer", "viewer"];
 const WRITE_ROLES = ["owner", "editor", "analyst"];
 const MEASURES = ["RR", "OR", "HR", "MD", "SMD"];
 const COUNT_MEASURES = { RR: 1, OR: 1 };
-const KEPT_CAP = 6000;
+const KEPT_CAP = 24000;
 const ABSTRACT_CAP = 1200;
 const AI_MAX_OUT = 300;
 const TOKENS_MESSAGE = "You need more MaiK tokens";
@@ -456,7 +456,22 @@ function rowNumbers(row) {
   if (row.format === "counts") return [row.events1, row.total1, row.events2, row.total2];
   return [row.estimate, row.ciLower, row.ciUpper];
 }
+function reciprocalPresent(quote, n) {
+  const target = Number(n);
+  if (!Number.isFinite(target) || target <= 0) return false;
+  const re = /(?<![0-9.])(\d+(?:\.\d+)?)(?![0-9])(?!\.\d)/g;
+  const text = String(quote || "");
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    const v = Number(m[1]);
+    if (v > 0 && Math.abs((1 / v) - target) <= 0.002) return true;
+  }
+  return false;
+}
 function numbersInQuote(row, quote) {
+  if (row && row.inverted && row.format === "estimate") {
+    return rowNumbers(row).every((n) => numberPresent(quote, n) || reciprocalPresent(quote, n));
+  }
   return rowNumbers(row).every((n) => numberPresent(quote, n));
 }
 function asInt(n) {
@@ -519,6 +534,14 @@ function parseEstimate(sentence, measure) {
   }
   return null;
 }
+function hasInvertedRatioWording(sentence) {
+  const s = String(sentence || "");
+  return /\b(?:lower|fewer|less|reduced|decreased)\b[^.!?]{0,60}?\bin\s+(?:the\s+)?(?:experimental|intervention|treatment|study|active)\b/i.test(s) &&
+    /\b(?:compared\s+with|versus|vs\.?)\b[^.!?]{0,60}?\b(?:placebo|control)\b/i.test(s);
+}
+function round3(n) {
+  return Math.round(Number(n) * 1000) / 1000;
+}
 export function parseText(text, measure, words, location) {
   for (const sentence of sentencesOf(text)) {
     if (!sentenceMatches(sentence, words)) continue;
@@ -528,6 +551,16 @@ export function parseText(text, measure, words, location) {
     if (!row) continue;
     const quote = sentence.slice(0, 2000);
     if (!numbersInQuote(row, quote)) continue;
+    if (row.format === "estimate" && (measure === "RR" || measure === "OR" || measure === "HR") &&
+        row.estimate > 1 && hasInvertedRatioWording(sentence)) {
+      row = {
+        format: "estimate",
+        estimate: round3(1 / row.estimate),
+        ciLower: round3(1 / row.ciUpper),
+        ciUpper: round3(1 / row.ciLower),
+        inverted: true,
+      };
+    }
     return Object.assign({ quote, location: location || "abstract", confidence: 1, measure }, row);
   }
   return null;
@@ -713,7 +746,13 @@ function aiRowOk(parsed, measure, snippets) {
     if (estimate == null || ciLower == null || ciUpper == null) return null;
     if (!(ciLower < estimate && estimate < ciUpper)) return null;
     if ((measure === "RR" || measure === "OR" || measure === "HR") && !(estimate > 0 && ciLower > 0 && ciUpper > 0)) return null;
-    row = { format: "estimate", estimate, ciLower, ciUpper };
+    row = {
+      format: "estimate",
+      estimate,
+      ciLower,
+      ciUpper,
+      ...(parsed.inverted || hasInvertedRatioWording(quote) ? { inverted: true } : {}),
+    };
   }
   if (!numbersInQuote(row, quote)) return null;
   const location = locationString(parsed.location) || "abstract";

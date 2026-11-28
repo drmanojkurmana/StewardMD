@@ -54,7 +54,7 @@ test("masterchart survivalText avoids double 'p = p =' and survival summary cove
   const src = readFileSync(repo + "research-screen-masterchart.js", "utf8");
   assert.equal(src.indexOf("Log-rank p = "), -1, "no double p = prefix before pStr()");
   assert.ok(src.includes("Log-rank \" + pStr(r.lr.p)"), "Log-rank uses single pStr prefix");
-  assert.ok(src.includes("grouped by \" + r.sgroup"), "survivalText names the grouping variable");
+  assert.ok(src.includes("humanColumnLabel(r.sgroup)"), "survivalText names the grouping variable using human label");
   assert.ok(src.includes("function survivalParagraph(cox, eventName)"), "shared survivalParagraph helper exists");
   assert.ok(src.includes("riskFactor: true"), "survivalParagraph sets riskFactor: true");
 });
