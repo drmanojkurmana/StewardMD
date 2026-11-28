@@ -1,0 +1,654 @@
+/* StewardMD - ResearchMD thesis topic finder (window.SMD_RESEARCH.screens.topic).
+ * ES5 only, buildless, mobile-first. One short question per screen, every
+ * question skippable. The server task thesis_topics proposes candidates and
+ * verifies real PMIDs, sample size and feasibility. This screen never prints
+ * a paper or number the server did not return.
+ * Copy rule: scientific term first, plain meaning in brackets.
+ * No em dashes.
+ */
+(function (G) {
+  "use strict";
+
+  var SMD = G.SMD_RESEARCH = G.SMD_RESEARCH || {};
+  SMD.screens = SMD.screens || {};
+  var KEY = "topic";
+  var DRAFT = "smd_rmd_topic_intake_v1";
+
+  function esc(s) {
+    if (s == null) return "";
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  function trim(s) { return String(s == null ? "" : s).replace(/^\s+|\s+$/g, ""); }
+
+  function blankIntake() {
+    return {
+      course: "",
+      speciality: "",
+      subInterest: "",
+      exposure: [],
+      setting: "",
+      monthlyCases: 0,
+      resources: { lab: false, imaging: false, followUp: false, statistician: false, funding: "none" },
+      monthsLeft: 12,
+      preferredDesign: "any",
+      freeText: ""
+    };
+  }
+
+  function draftKey(pid) { return DRAFT + "_" + (pid || "local"); }
+
+  function loadDraft(pid) {
+    try {
+      var d = JSON.parse(localStorage.getItem(draftKey(pid)) || "null");
+      if (d && typeof d === "object") {
+        var out = blankIntake();
+        for (var k in out) if (d[k] !== undefined) out[k] = d[k];
+        if (!out.resources || typeof out.resources !== "object") out.resources = blankIntake().resources;
+        return out;
+      }
+    } catch (e) {}
+    return blankIntake();
+  }
+
+  function saveDraft(intake, pid) {
+    try { localStorage.setItem(draftKey(pid), JSON.stringify(intake)); } catch (e) {}
+  }
+
+  var STEPS = [
+    {
+      key: "course",
+      title: "What are you studying?",
+      help: "This changes how much time and support we assume.",
+      skip: "Skip, use MBBS student"
+    },
+    {
+      key: "speciality",
+      title: "Which speciality?",
+      help: "Write the department you work in, or the subject you want to study.",
+      skip: "Skip, use General medicine"
+    },
+    {
+      key: "subInterest",
+      title: "Any smaller subject inside it?",
+      help: "Example: newborn jaundice, or fever without a clear cause. You can skip this.",
+      skip: "Skip this"
+    },
+    {
+      key: "exposure",
+      title: "What clinical work can you reach?",
+      help: "Pick everything you can realistically collect data from.",
+      skip: "Skip this"
+    },
+    {
+      key: "setting",
+      title: "Where will you collect data?",
+      help: "Count only patients with the condition you are likely to study.",
+      skip: "Skip, use 30 patients a month"
+    },
+    {
+      key: "resources",
+      title: "What tests and support can you use?",
+      help: "Be honest. A topic that needs a test you cannot do is not feasible.",
+      skip: "Skip this"
+    },
+    {
+      key: "time",
+      title: "How much time and what design?",
+      help: "Choose the design only if your guide has already asked for one.",
+      skip: "Skip, use 12 months"
+    },
+    {
+      key: "freeText",
+      title: "Anything else in your own words?",
+      help: "Example: I see many snake bites and want something useful for my district hospital.",
+      skip: "Skip this"
+    },
+    {
+      key: "review",
+      title: "Ready to find topics?",
+      help: "We will check real published papers before showing any topic."
+    }
+  ];
+
+  var st = null;
+
+  function fresh(pid) {
+    return {
+      pid: pid, container: null, step: 0,
+      intake: loadDraft(pid),
+      topics: null, dropped: null, notice: "",
+      busy: false, error: null, lastCostMt: null,
+      started: false, startError: null
+    };
+  }
+
+  function injectCss() {
+    var D = G.document;
+    if (!D || D.getElementById("rmdTopicCss")) return;
+    var s = D.createElement("style");
+    s.id = "rmdTopicCss";
+    s.textContent = [
+      "#researchMD .rmd-topic-progress { height: 4px; background: var(--rmd-line); border-radius: 999px; overflow: hidden; margin: 4px 0 16px; }",
+      "#researchMD .rmd-topic-progress i { display: block; height: 100%; background: var(--rmd-acc); border-radius: 999px; transition: width .18s ease; }",
+      "#researchMD .rmd-topic-q { font: 700 20px/1.3 var(--rmd-f); color: var(--rmd-ink); margin: 0 0 6px; letter-spacing: -0.01em; }",
+      "#researchMD .rmd-topic-choose { display: grid; gap: 8px; margin: 10px 0 4px; }",
+      "#researchMD .rmd-topic-choose label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 11px 12px; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-panel); color: var(--rmd-ink); font: 500 14px/1.35 var(--rmd-f); box-sizing: border-box; }",
+      "#researchMD .rmd-topic-choose input { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; accent-color: var(--rmd-acc); }",
+      "#researchMD .rmd-topic-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-top: 14px; }",
+      "#researchMD .rmd-topic-actions .rmd-btn { min-height: 44px; }",
+      "#researchMD .rmd-topic-card { margin-top: 14px; }",
+      "#researchMD .rmd-topic-card h3 { margin: 0 0 6px; font: 700 18px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
+      "#researchMD .rmd-topic-fit { min-width: 54px; text-align: center; }",
+      "#researchMD .rmd-topic-pico { display: grid; grid-template-columns: 108px 1fr; gap: 6px 10px; margin: 12px 0; font-size: 13.5px; }",
+      "#researchMD .rmd-topic-pico dt { color: var(--rmd-mut); font-weight: 600; }",
+      "#researchMD .rmd-topic-pico dd { margin: 0; color: var(--rmd-ink); }",
+      "#researchMD .rmd-topic-evidence { margin: 12px 0; padding: 12px; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-fill); }",
+      "#researchMD .rmd-topic-paper { padding: 7px 0; border-top: 1px solid var(--rmd-line); font-size: 13px; }",
+      "#researchMD .rmd-topic-paper:first-child { border-top: 0; padding-top: 0; }",
+      "#researchMD .rmd-topic-paper a { color: var(--rmd-acc); font-weight: 600; text-decoration: none; }",
+      "#researchMD .rmd-topic-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }",
+      "#researchMD .rmd-topic-small { font-size: 12.5px; color: var(--rmd-mut); line-height: 1.45; }",
+      "#researchMD .rmd-topic-review { display: grid; gap: 5px; margin: 10px 0; font-size: 13.5px; }",
+      "#researchMD .rmd-topic-review b { color: var(--rmd-mut); font-weight: 600; }",
+      "#researchMD .rmd-topic-cost { margin: 12px 0 0; font-size: 12.5px; color: var(--rmd-mut); }",
+      "@media (max-width: 430px) { #researchMD .rmd-topic-pico { grid-template-columns: 1fr; gap: 2px; } #researchMD .rmd-topic-pico dd { margin-bottom: 6px; } }",
+      "@media (prefers-reduced-motion: reduce) { #researchMD .rmd-topic-progress i { transition: none; } }"
+    ].join("\n");
+    D.head.appendChild(s);
+  }
+
+  function courseOptions() {
+    return [
+      "MBBS 1st year", "MBBS 2nd year", "MBBS 3rd year", "MBBS final year", "Intern",
+      "MD/MS/DNB resident", "Other"
+    ];
+  }
+
+  function currentStep() { return STEPS[st.step] || STEPS[STEPS.length - 1]; }
+
+  function progressHtml() {
+    var pct = Math.round(((st.step + 1) / STEPS.length) * 100);
+    return '<div class="rmd-topic-progress" role="progressbar" aria-valuenow="' + pct +
+      '" aria-valuemin="0" aria-valuemax="100" aria-label="Topic questions"><i style="width:' + pct + '%"></i></div>';
+  }
+
+  function fieldStepHtml() {
+    var s = currentStep();
+    var h = [];
+    h.push('<div class="rmd-card">');
+    h.push(progressHtml());
+    h.push('<p class="rmd-topic-small">Step ' + (st.step + 1) + ' of ' + STEPS.length + '</p>');
+    h.push('<h2 class="rmd-topic-q">' + esc(s.title) + '</h2>');
+    h.push('<p class="rmd-muted">' + esc(s.help) + '</p>');
+    if (s.key === "course") {
+      h.push('<div class="rmd-topic-choose">');
+      for (var i = 0; i < courseOptions().length; i++) {
+        var o = courseOptions()[i];
+        h.push('<label><input type="radio" name="rmdTopicCourse" value="' + esc(o) + '"' +
+          (st.intake.course === o ? ' checked' : '') + '><span>' + esc(o) + '</span></label>');
+      }
+      h.push('</div>');
+    } else if (s.key === "speciality") {
+      h.push('<div class="rmd-field"><label for="rmdTopicSpec">Speciality</label>');
+      h.push('<input id="rmdTopicSpec" type="text" maxlength="80" autocomplete="off" placeholder="Paediatrics" value="' + esc(st.intake.speciality) + '"></div>');
+    } else if (s.key === "subInterest") {
+      h.push('<div class="rmd-field"><label for="rmdTopicSub">Sub-interest (optional)</label>');
+      h.push('<input id="rmdTopicSub" type="text" maxlength="120" autocomplete="off" placeholder="Newborn jaundice" value="' + esc(st.intake.subInterest) + '"></div>');
+    } else if (s.key === "exposure") {
+      var ex = [
+        { id: "wards", label: "Wards (inpatients)" },
+        { id: "opd", label: "OPD (outpatients)" },
+        { id: "procedures", label: "Procedures or theatre" },
+        { id: "lab", label: "Laboratory work" },
+        { id: "community", label: "Community or camp visits" }
+      ];
+      h.push('<div class="rmd-topic-choose">');
+      for (var e = 0; e < ex.length; e++) {
+        h.push('<label><input type="checkbox" data-rmd-topic-ex="' + ex[e].id + '"' +
+          (st.intake.exposure.indexOf(ex[e].label) >= 0 ? ' checked' : '') + '><span>' + esc(ex[e].label) + '</span></label>');
+      }
+      h.push('</div>');
+    } else if (s.key === "setting") {
+      h.push('<div class="rmd-field"><label for="rmdTopicSetting">Setting</label>');
+      h.push('<select id="rmdTopicSetting"><option value="">Choose one</option>');
+      var sets = ["Tertiary hospital", "District hospital", "Private hospital", "Primary health centre", "Community"];
+      for (var t = 0; t < sets.length; t++) {
+        h.push('<option value="' + esc(sets[t]) + '"' + (st.intake.setting === sets[t] ? ' selected' : '') + '>' + esc(sets[t]) + '</option>');
+      }
+      h.push('</select></div>');
+      h.push('<div class="rmd-field"><label for="rmdTopicMonthly">Eligible patients a month</label>');
+      h.push('<input id="rmdTopicMonthly" type="number" inputmode="numeric" min="1" max="100000" value="' +
+        (st.intake.monthlyCases > 0 ? st.intake.monthlyCases : "") + '" placeholder="30">');
+      h.push('<p class="rmd-muted">Count patients with the likely condition, not every patient in the hospital.</p></div>');
+    } else if (s.key === "resources") {
+      var rs = [
+        { id: "lab", label: "Lab tests (blood, urine, culture)" },
+        { id: "imaging", label: "Imaging (X-ray, ultrasound, CT)" },
+        { id: "followUp", label: "Follow-up visits are possible" },
+        { id: "statistician", label: "A statistician can help" }
+      ];
+      h.push('<div class="rmd-topic-choose">');
+      for (var r = 0; r < rs.length; r++) {
+        h.push('<label><input type="checkbox" data-rmd-topic-res="' + rs[r].id + '"' +
+          (st.intake.resources[rs[r].id] ? ' checked' : '') + '><span>' + esc(rs[r].label) + '</span></label>');
+      }
+      h.push('</div>');
+      h.push('<div class="rmd-field"><label for="rmdTopicFunding">Funding</label>');
+      h.push('<select id="rmdTopicFunding">');
+      h.push('<option value="none"' + (st.intake.resources.funding === "none" ? ' selected' : '') + '>None</option>');
+      h.push('<option value="small"' + (st.intake.resources.funding === "small" ? ' selected' : '') + '>Small amount</option>');
+      h.push('</select></div>');
+    } else if (s.key === "time") {
+      h.push('<div class="rmd-field"><label for="rmdTopicMonths">Months before submission</label>');
+      h.push('<input id="rmdTopicMonths" type="number" inputmode="numeric" min="1" max="60" value="' +
+        (st.intake.monthsLeft || 12) + '"></div>');
+      h.push('<div class="rmd-field"><label for="rmdTopicDesign">Preferred design</label>');
+      h.push('<select id="rmdTopicDesign">');
+      var ds = [["any", "No preference"], ["observational", "Observational (no new treatment)"],
+        ["case-control", "Case-control"], ["cohort", "Cohort"], ["interventional", "Interventional (trial)"],
+        ["systematic review", "Systematic review"]];
+      for (var d = 0; d < ds.length; d++) {
+        h.push('<option value="' + esc(ds[d][0]) + '"' + (st.intake.preferredDesign === ds[d][0] ? ' selected' : '') + '>' + esc(ds[d][1]) + '</option>');
+      }
+      h.push('</select></div>');
+    } else if (s.key === "freeText") {
+      h.push('<div class="rmd-field"><label for="rmdTopicFree">Your words</label>');
+      h.push('<textarea id="rmdTopicFree" rows="4" maxlength="600" placeholder="What do you want this study to change?">' + esc(st.intake.freeText) + '</textarea>');
+      h.push('<p class="rmd-muted">Do not write patient names, phone numbers or hospital numbers.</p></div>');
+    }
+    if (st.error) h.push(errorHtml());
+    h.push('<div class="rmd-topic-actions">');
+    if (st.step > 0) h.push('<button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-topic="back">Back</button>');
+    if (s.skip) h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-topic="skip">' + esc(s.skip) + '</button>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-topic="next">Next</button>');
+    h.push('</div></div>');
+    return h.join("");
+  }
+
+  function reviewHtml() {
+    var h = [];
+    h.push('<div class="rmd-card">');
+    h.push(progressHtml());
+    h.push('<p class="rmd-topic-small">Step ' + STEPS.length + ' of ' + STEPS.length + '</p>');
+    h.push('<h2 class="rmd-topic-q">Ready to find topics?</h2>');
+    h.push('<p class="rmd-muted">We will propose 3 to 5 topics, then check real papers in Europe PMC before showing them. A topic is dropped if we cannot verify at least 2 PMIDs.</p>');
+    if (st.busy) h.push('<p class="rmd-muted" role="status">Checking published papers. This can take up to a minute.</p>');
+    h.push('<div class="rmd-topic-review">');
+    h.push('<div><b>Course</b> ' + esc(st.intake.course || "Not given") + '</div>');
+    h.push('<div><b>Speciality</b> ' + esc(st.intake.speciality || "Not given") + '</div>');
+    if (st.intake.subInterest) h.push('<div><b>Sub-interest</b> ' + esc(st.intake.subInterest) + '</div>');
+    h.push('<div><b>Eligible patients</b> ' + esc(st.intake.monthlyCases || "Not given") + ' a month</div>');
+    h.push('<div><b>Time</b> ' + esc(st.intake.monthsLeft || 12) + ' months</div>');
+    if (st.intake.setting) h.push('<div><b>Setting</b> ' + esc(st.intake.setting) + '</div>');
+    if (st.intake.freeText) h.push('<div><b>Your words</b> ' + esc(st.intake.freeText) + '</div>');
+    h.push('</div>');
+    if (st.error) h.push(errorHtml());
+    h.push('<div class="rmd-topic-actions">');
+    h.push('<button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-topic="back">Back</button>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-topic="generate"' +
+      (st.busy ? ' disabled' : '') + '>' + (st.busy ? "Finding topics" : "Find 3 to 5 topics") + '</button>');
+    h.push('</div>');
+    h.push('<p class="rmd-topic-cost" data-rmd-cost-task="thesis_topics" data-rmd-cost-chars="' +
+      esc(String(JSON.stringify(st.intake).length + 2200)) + '">' + esc(costText()) + '</p>');
+    h.push('</div>');
+    return h.join("");
+  }
+
+  function costText() {
+    if (!SMD.pricing || !SMD.pricing.quoteText) return "Cost is quoted from the server before the AI runs.";
+    /* Intake plus the server's fixed instructions and framing. */
+    return SMD.pricing.quoteText("thesis_topics", { inputLength: JSON.stringify(st.intake).length + 2200 });
+  }
+
+  function errorHtml() {
+    var e = st.error || {};
+    if (e.isPhi && e.findings && e.findings.length) {
+      return '<div class="rmd-banner rmd-banner-warn" role="alert"><strong>Remove personal details before searching.</strong> ' +
+        esc(e.findings.join("; ")) + '</div>';
+    }
+    return '<div class="rmd-banner rmd-banner-error" role="alert">' + esc(e.message || "Could not find topics. Try again.") + '</div>';
+  }
+
+  function countText(n) {
+    if (n == null) return "not checked";
+    return String(n);
+  }
+
+  function picoRow(label, value) {
+    if (!value) return "";
+    return '<dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd>';
+  }
+
+  function topicHtml(t, idx) {
+    var sc = t.scores || {};
+    var ev = t.evidence || {};
+    var ss = t.sampleSize || {};
+    var h = [];
+    h.push('<div class="rmd-card rmd-topic-card">');
+    h.push('<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;">');
+    h.push('<h3>' + esc(t.title) + '</h3>');
+    h.push('<span class="rmd-badge rmd-badge-pill rmd-topic-fit">Match ' + esc(String(sc.overall != null ? sc.overall : "-")) + '/100</span>');
+    h.push('</div>');
+    h.push('<div class="rmd-topic-metrics">');
+    h.push('<span class="rmd-badge rmd-badge-soft">' + esc(t.design || "Design not set") + '</span>');
+    h.push('<span class="rmd-badge rmd-badge-soft">Novelty (how new) ' + esc(String(sc.novelty != null ? sc.novelty : "-")) + '/100</span>');
+    h.push('<span class="rmd-badge rmd-badge-soft">Feasibility (can you finish) ' + esc(String(sc.feasibility != null ? sc.feasibility : "-")) + '/100</span>');
+    h.push('<span class="rmd-badge rmd-badge-soft">Ethics (consent load) ' + esc(String(sc.ethics != null ? sc.ethics : "-")) + '/100</span>');
+    h.push('<span class="rmd-badge rmd-badge-soft">Cost (money) ' + esc(String(sc.cost != null ? sc.cost : "-")) + '/100</span>');
+    h.push('<span class="rmd-badge rmd-badge-soft">Time fit ' + esc(String(sc.time != null ? sc.time : "-")) + '/100</span>');
+    h.push('<span class="rmd-badge rmd-badge-soft">Publishability (chance of a journal) ' + esc(String(sc.publishability != null ? sc.publishability : "-")) + '/100</span>');
+    h.push('</div>');
+    if (t.why) h.push('<p>' + esc(t.why) + '</p>');
+    h.push('<dl class="rmd-topic-pico">');
+    h.push(picoRow("Population (who you will study)", t.population));
+    h.push(picoRow("Exposure (what you measure)", t.exposure));
+    h.push(picoRow("Comparator (what you compare with)", t.comparator));
+    h.push(picoRow("Outcome (what you will measure)", t.outcome || t.primaryOutcome));
+    h.push('</dl>');
+    if (t.gap) {
+      h.push('<p><strong>Gap (what is not yet known)</strong> ' + esc(t.gap) + '</p>');
+    }
+    h.push('<div class="rmd-topic-evidence">');
+    h.push('<strong>Published evidence we checked</strong>');
+    h.push('<p class="rmd-topic-small">Studies that exist: ' + esc(countText(ev.total)) +
+      '. In the last 5 years: ' + esc(countText(ev.last5)) +
+      '. Indian data: ' + (ev.india == null ? "not checked" : (ev.india > 0 ? "found (" + ev.india + ")" : "not found")) + '.</p>');
+    var papers = ev.papers || [];
+    for (var i = 0; i < papers.length; i++) {
+      var p = papers[i];
+      var meta = [];
+      if (p.authors && p.authors.length) meta.push(p.authors.join(", ") + (p.authors.length >= 3 ? " et al." : ""));
+      if (p.journal) meta.push(p.journal);
+      if (p.year) meta.push(String(p.year));
+      h.push('<div class="rmd-topic-paper"><a href="https://pubmed.ncbi.nlm.nih.gov/' + esc(p.pmid) +
+        '/" target="_blank" rel="noopener">PMID ' + esc(p.pmid) + '</a> ' + esc(p.title) +
+        (meta.length ? '<div class="rmd-topic-small">' + esc(meta.join(" · ")) + '</div>' : "") + '</div>');
+    }
+    h.push('</div>');
+    h.push('<div class="rmd-topic-metrics">');
+    if (ss.needed != null) {
+      h.push('<span class="rmd-badge ' + (ss.feasible ? 'rmd-badge-soft' : 'rmd-badge-pill') + '">Needs about ' + esc(String(ss.needed)) + ' patients</span>');
+      h.push('<span class="rmd-badge rmd-badge-soft">You can see about ' + esc(String(ss.capacity)) + ' in ' + esc(String(st.intake.monthsLeft)) + ' months</span>');
+      h.push('<span class="rmd-badge ' + (ss.feasible ? 'rmd-badge-pill' : 'rmd-badge-neutral') + '">' + (ss.feasible ? "Feasible" : "Too many for the time") + '</span>');
+    } else {
+      h.push('<span class="rmd-badge rmd-badge-neutral">Sample size needs your inputs</span>');
+    }
+    h.push('<span class="rmd-badge rmd-badge-soft">' + esc(String(t.monthsNeeded || "?")) + ' months</span>');
+    h.push('</div>');
+    if (ss.paragraph) h.push('<p class="rmd-topic-small">' + esc(ss.paragraph) + '</p>');
+    h.push('<p class="rmd-topic-small"><strong>IEC (ethics committee)</strong> ' + esc(t.iecNeeds || "Check with your Institutional Ethics Committee before data collection.") + '</p>');
+    if (t.dataToCollect && t.dataToCollect.length) {
+      h.push('<p class="rmd-topic-small"><strong>Data to collect</strong> ' + esc(t.dataToCollect.join(", ")) + '</p>');
+    }
+    if (t.risks && t.risks.length) {
+      h.push('<p class="rmd-topic-small"><strong>Risks</strong> ' + esc(t.risks.join(" ")) + '</p>');
+    }
+    if (t.journals && t.journals.length) {
+      h.push('<p class="rmd-topic-small"><strong>Journals that publish this design</strong> ' + esc(t.journals.join(", ")) +
+        '. Some are very selective. Ask your guide about a local journal too, and check each journal scope before you submit.</p>');
+    }
+    h.push('<div class="rmd-topic-actions">');
+    h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-topic="start" data-rmd-topic-index="' + idx + '">Start this thesis</button>');
+    h.push('</div>');
+    h.push('</div>');
+    return h.join("");
+  }
+
+  function resultsHtml() {
+    var h = [];
+    h.push('<div class="rmd-card">');
+    h.push('<h2 class="rmd-topic-q">Your thesis topics</h2>');
+    h.push('<p class="rmd-muted">Every topic below has at least 2 real PMIDs from the search. The numbers come from the sample size module and the patients you entered.</p>');
+    if (st.notice) h.push('<div class="rmd-banner rmd-banner-warn" role="status">' + esc(st.notice) + '</div>');
+    if (st.startError) h.push('<div class="rmd-banner rmd-banner-error" role="alert">' + esc(st.startError) + '</div>');
+    h.push('<div class="rmd-topic-actions">');
+    h.push('<button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-topic="restart">Change my answers</button>');
+    h.push('</div>');
+    h.push('<p class="rmd-topic-cost">' + esc(st.lastCostMt != null ? ("Charged: " + st.lastCostMt + " MaiK Tokens") : "") + '</p>');
+    h.push('</div>');
+    for (var i = 0; i < st.topics.length; i++) h.push(topicHtml(st.topics[i], i));
+    if (st.dropped && st.dropped.length) {
+      h.push('<div class="rmd-card"><p class="rmd-topic-small">' + st.dropped.length +
+        ' proposed topic(s) were dropped because fewer than 2 PMIDs could be verified. That is the safety rule, not an error.</p></div>');
+    }
+    return h.join("");
+  }
+
+  function draw() {
+    if (!st || !st.container) return;
+    var h = [];
+    h.push('<div class="rmd-p2-screen rmd-topic-screen">');
+    if (st.topics) h.push(resultsHtml());
+    else if (st.step >= STEPS.length - 1) h.push(reviewHtml());
+    else h.push(fieldStepHtml());
+    h.push('</div>');
+    st.container.innerHTML = h.join("");
+    bind();
+  }
+
+  function collect() {
+    var c = st.container;
+    var s = currentStep();
+    if (!c || !s) return;
+    if (s.key === "course") {
+      var picked = c.querySelector('input[name="rmdTopicCourse"]:checked');
+      st.intake.course = picked ? picked.value : "";
+    } else if (s.key === "speciality") {
+      var sp = c.querySelector("#rmdTopicSpec");
+      if (sp) st.intake.speciality = trim(sp.value);
+    } else if (s.key === "subInterest") {
+      var sub = c.querySelector("#rmdTopicSub");
+      if (sub) st.intake.subInterest = trim(sub.value);
+    } else if (s.key === "exposure") {
+      var list = [];
+      var boxes = c.querySelectorAll("[data-rmd-topic-ex]");
+      for (var i = 0; i < boxes.length; i++) {
+        if (!boxes[i].checked) continue;
+        var id = boxes[i].getAttribute("data-rmd-topic-ex");
+        if (id === "wards") list.push("Wards (inpatients)");
+        else if (id === "opd") list.push("OPD (outpatients)");
+        else if (id === "procedures") list.push("Procedures or theatre");
+        else if (id === "lab") list.push("Laboratory work");
+        else list.push("Community or camp visits");
+      }
+      st.intake.exposure = list;
+    } else if (s.key === "setting") {
+      var se = c.querySelector("#rmdTopicSetting");
+      var mo = c.querySelector("#rmdTopicMonthly");
+      st.intake.setting = se ? se.value : "";
+      var n = mo ? Number(mo.value) : 0;
+      st.intake.monthlyCases = Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+    } else if (s.key === "resources") {
+      var res = st.intake.resources;
+      var rs = c.querySelectorAll("[data-rmd-topic-res]");
+      for (var r = 0; r < rs.length; r++) {
+        var rid = rs[r].getAttribute("data-rmd-topic-res");
+        res[rid] = !!rs[r].checked;
+      }
+      var fu = c.querySelector("#rmdTopicFunding");
+      res.funding = fu && fu.value === "small" ? "small" : "none";
+    } else if (s.key === "time") {
+      var mm = c.querySelector("#rmdTopicMonths");
+      var dd = c.querySelector("#rmdTopicDesign");
+      var mv = mm ? Number(mm.value) : 12;
+      st.intake.monthsLeft = Number.isFinite(mv) && mv >= 1 && mv <= 60 ? Math.round(mv) : 12;
+      st.intake.preferredDesign = dd ? dd.value : "any";
+    } else if (s.key === "freeText") {
+      var ft = c.querySelector("#rmdTopicFree");
+      if (ft) st.intake.freeText = trim(ft.value).slice(0, 600);
+    }
+  }
+
+  function stepError() {
+    var s = currentStep();
+    if (s.key === "speciality" && !st.intake.speciality) return "Write your speciality, or tap the skip button.";
+    if (s.key === "setting" && !st.intake.monthlyCases) return "Add how many eligible patients you see in a month, or tap skip.";
+    return "";
+  }
+
+  function next() {
+    collect();
+    var problem = stepError();
+    if (problem) {
+      st.error = { message: problem };
+      draw();
+      return;
+    }
+    st.error = null;
+    saveDraft(st.intake, st.pid);
+    if (st.step < STEPS.length - 1) st.step++;
+    draw();
+  }
+
+  function skip() {
+    var s = currentStep();
+    if (s.key === "speciality" && !st.intake.speciality) st.intake.speciality = "General medicine";
+    if (s.key === "setting" && !st.intake.monthlyCases) st.intake.monthlyCases = 30;
+    if (s.key === "time" && !st.intake.monthsLeft) st.intake.monthsLeft = 12;
+    st.error = null;
+    saveDraft(st.intake, st.pid);
+    if (st.step < STEPS.length - 1) st.step++;
+    draw();
+  }
+
+  function back() {
+    st.error = null;
+    if (st.step > 0) st.step--;
+    draw();
+  }
+
+  function phiCheck() {
+    if (!G.RMDPhi || !G.RMDPhi.scan) return null;
+    var text = st.intake.freeText || "";
+    if (!text) return null;
+    var hits = G.RMDPhi.scan(text);
+    if (!hits || !hits.length) return null;
+    var findings = [];
+    for (var i = 0; i < hits.length; i++) findings.push(hits[i].kind + ": " + hits[i].match);
+    return findings;
+  }
+
+  function generate() {
+    if (st.busy) return;
+    var hits = phiCheck();
+    if (hits) {
+      st.error = { isPhi: true, findings: hits, message: "Personal details found in your words." };
+      draw();
+      return;
+    }
+    if (!st.intake.speciality) st.intake.speciality = "General medicine";
+    if (!st.intake.monthlyCases) st.intake.monthlyCases = 30;
+    st.busy = true;
+    st.error = null;
+    st.startError = null;
+    draw();
+    var proj = SMD.store && SMD.store.getProject ? SMD.store.getProject(st.pid) : null;
+    var apiPid = (proj && proj.serverId) || st.pid;
+    SMD.api.request("POST", "/v1/thesis-topics", { projectId: apiPid, intake: st.intake })
+      .then(function (res) {
+        st.busy = false;
+        st.topics = (res && res.topics) || [];
+        st.dropped = (res && res.dropped) || [];
+        st.notice = (res && res.notice) || "";
+        var mt = null;
+        if (SMD.pricing && SMD.pricing.chargeMtFromResponse) mt = SMD.pricing.chargeMtFromResponse(res);
+        st.lastCostMt = mt;
+        if (!st.topics.length) {
+          st.error = { message: "No topic passed the published-paper check. Change your answers and try again." };
+        }
+        draw();
+      })
+      .catch(function (err) {
+        st.busy = false;
+        st.error = (SMD.p2 && SMD.p2.friendlyError) ? SMD.p2.friendlyError(err)
+          : { message: (err && err.message) || "Could not find topics. Check your connection and try again." };
+        draw();
+      });
+  }
+
+  function startTopic(idx) {
+    var topic = st.topics && st.topics[idx];
+    if (!topic || st.started) return;
+    st.started = true;
+    st.startError = null;
+    draw();
+    var proj = SMD.store && SMD.store.getProject ? SMD.store.getProject(st.pid) : null;
+    var apiPid = (proj && proj.serverId) || st.pid;
+    var title = trim(topic.title).slice(0, 180) || "My thesis project";
+    var payload = {
+      title: title,
+      studyType: topic.studyType || "Observational Study",
+      researchQuestion: trim(topic.title).slice(0, 2000),
+      specialty: st.intake.speciality || ""
+    };
+    function finish() {
+      if (SMD.store && SMD.store.updateProject) SMD.store.updateProject(st.pid, payload);
+      try {
+        localStorage.setItem("smd_rmd_topic_v1_" + st.pid, JSON.stringify({
+          topic: topic, intake: st.intake, savedAt: Date.now()
+        }));
+      } catch (e) {}
+      var first = "plan";
+      if (SMD.journeyFor) {
+        var j = SMD.journeyFor({ studyType: payload.studyType });
+        if (j && j.length) first = j[0];
+      }
+      if (SMD.navigate) SMD.navigate(first, { projectId: st.pid });
+    }
+    if (SMD.api && apiPid) {
+      SMD.api.request("PUT", "/v1/projects/" + encodeURIComponent(apiPid), payload)
+        .then(finish, finish);
+    } else {
+      finish();
+    }
+  }
+
+  function bind() {
+    var c = st.container;
+    if (!c) return;
+    c.onclick = function (ev) {
+      var el = ev.target;
+      while (el && el !== c) {
+        var a = el.getAttribute ? el.getAttribute("data-rmd-topic") : null;
+        if (a === "next") { next(); return; }
+        if (a === "skip") { skip(); return; }
+        if (a === "back") { back(); return; }
+        if (a === "generate") { generate(); return; }
+        if (a === "restart") {
+          st.topics = null;
+          st.step = 0;
+          st.error = null;
+          st.startError = null;
+          st.started = false;
+          draw();
+          return;
+        }
+        if (a === "start") {
+          startTopic(Number(el.getAttribute("data-rmd-topic-index")) || 0);
+          return;
+        }
+        el = el.parentNode;
+      }
+    };
+  }
+
+  function render(container, params) {
+    if (!container) return;
+    var proj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
+    var pid = (params && params.projectId) || (proj && proj.id) || "local";
+    st = fresh(pid);
+    st.container = container;
+    injectCss();
+    draw();
+  }
+
+  SMD.screens[KEY] = { render: render };
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { render: render };
+  }
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));

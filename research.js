@@ -2548,6 +2548,7 @@
     manuscript: "Manuscript", checklist: "Checklist", ready: "Submit",
     ipd: "IPD", credits: "Credits", institution: "Institution",
     templates: "Templates", journals: "Journals", sources: "Data sources",
+    topic: "Find a thesis topic",
     thesis: "Thesis", "thesis-auto": "Make paper", "thesis-type": "Paper type", "thesis-journal": "Journal",
     "thesis-draft": "Draft", "thesis-tables": "Tables", "thesis-refs": "References",
     masterchart: "Master chart",
@@ -2557,6 +2558,13 @@
   };
 
   var HELP = {
+    topic: {
+      name: "Find a thesis topic",
+      do: "Answer a few short questions. We propose 3 to 5 feasible topics and check real published papers before showing them.",
+      eg: "A paediatric resident with 24 months and about 60 eligible patients a month.",
+      gloss: "",
+      action: { label: "Back to projects", fallback: "projects" }
+    },
     plan: {
       name: "Plan your study",
       do: "Calculate sample size, draft ethics committee application, consent form, and CTRI registration.",
@@ -2926,6 +2934,10 @@
         t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0) {
       return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];
     }
+    /* Topic discovery is a short detour before a study type exists. Reopening
+     * the placeholder project resumes the finder; Start this thesis changes
+     * the type and enters the normal path. */
+    if (t.indexOf("topic") >= 0) return ["topic"];
     if (t.indexOf("thesis") >= 0) return ["thesis", "thesis-type", "thesis-journal", "thesis-draft", "thesis-tables", "thesis-refs", "manuscript", "checklist", "ready"];
     if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0 || t.indexOf("diagnostic") >= 0) {
       return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];

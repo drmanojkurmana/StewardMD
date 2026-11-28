@@ -1,0 +1,414 @@
+/* ResearchMD thesis topic discovery (ES module, server side).
+ * One AI task proposes 3 to 5 candidate topics from a short intake. Every
+ * candidate is then checked against Europe PMC: how many studies exist, how
+ * many in the last 5 years, whether Indian data exists, and the closest real
+ * PMIDs. A candidate with fewer than two verified PMIDs is dropped, so the
+ * app never shows a gap statement backed only by a model's memory.
+ *
+ * Feasibility uses the same sample-size module as the Plan screen
+ * (research-samplesize.js at the repo root, CommonJS). Journal suggestions use
+ * the deterministic seed in _journals.js, not model-invented journal names.
+ */
+import sampleSize from "../../../research-samplesize.js";
+import { runUserAi, extractJson } from "./_suggest.js";
+import { countAndTop } from "./_connectors/europepmc.js";
+import { JOURNAL_SEED } from "./_journals.js";
+
+const MAX_TOPICS = 5;
+const MIN_TOPICS = 3;
+const MAX_QUERY = 180;
+const MIN_PAPERS = 2;
+
+function str(v, max) {
+  return typeof v === "string" ? v.trim().slice(0, max) : "";
+}
+function bool(v) { return v === true; }
+function intIn(v, lo, hi, dflt) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return dflt;
+  const i = Math.round(n);
+  return i >= lo && i <= hi ? i : dflt;
+}
+
+export function sanitizeIntake(raw) {
+  const r = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const res = r.resources && typeof r.resources === "object" ? r.resources : {};
+  const exposure = Array.isArray(r.exposure)
+    ? r.exposure.filter((x) => typeof x === "string" && x.trim()).map((x) => str(x, 40)).slice(0, 8)
+    : [];
+  return {
+    course: str(r.course, 60),
+    speciality: str(r.speciality, 80),
+    subInterest: str(r.subInterest, 120),
+    exposure,
+    setting: str(r.setting, 40),
+    monthlyCases: intIn(r.monthlyCases, 1, 100000, 0),
+    resources: {
+      lab: bool(res.lab),
+      imaging: bool(res.imaging),
+      followUp: bool(res.followUp),
+      statistician: bool(res.statistician),
+      funding: ["none", "small"].indexOf(res.funding) >= 0 ? res.funding : "none",
+    },
+    monthsLeft: intIn(r.monthsLeft, 1, 60, 12),
+    preferredDesign: str(r.preferredDesign, 40) || "any",
+    freeText: str(r.freeText, 600),
+  };
+}
+
+export function intakeProblem(intake) {
+  if (!intake.speciality) return "Add your speciality or the subject you are studying.";
+  if (!intake.monthsLeft) return "Add how many months you have before submission.";
+  if (!intake.monthlyCases) return "Add how many patients with these conditions you see in a month.";
+  return "";
+}
+
+export function buildPrompt(intake) {
+  const rows = [
+    "Course: " + (intake.course || "not given"),
+    "Speciality: " + intake.speciality,
+    "Sub-interest: " + (intake.subInterest || "not given"),
+    "Clinical exposure: " + (intake.exposure.length ? intake.exposure.join(", ") : "not given"),
+    "Setting: " + (intake.setting || "not given"),
+    "Eligible patients per month: " + intake.monthlyCases,
+    "Resources: lab " + (intake.resources.lab ? "yes" : "no") +
+      ", imaging " + (intake.resources.imaging ? "yes" : "no") +
+      ", follow-up " + (intake.resources.followUp ? "yes" : "no") +
+      ", statistician " + (intake.resources.statistician ? "yes" : "no") +
+      ", funding " + intake.resources.funding,
+    "Months before submission: " + intake.monthsLeft,
+    "Preferred design: " + intake.preferredDesign,
+    "Own words: " + (intake.freeText || "none"),
+  ];
+  return "Intake:\n" + rows.join("\n") +
+    "\n\nPropose " + MIN_TOPICS + " feasible thesis topics (a fourth or fifth only if each stays short). " +
+    "Each must be answerable with the patients and resources above in the time left. " +
+    "Use plain English. Do not name any paper, author, journal, DOI or PMID: the server verifies the literature separately. " +
+    "searchQuery must be 3 to 8 plain literature keywords only (no quotes, brackets, boolean words, dates or names). " +
+    "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or} or correlation {r}. " +
+    "Values must be realistic for this setting. ethicsRisk and costRisk are low, moderate or high.";
+}
+
+export const AI_SYSTEM = "You are a research guide for an Indian medical student or resident with little research experience. " +
+  "Return ONLY JSON in the shape {\"topics\":[{\"title\",\"design\",\"population\",\"exposure\",\"comparator\",\"outcome\"," +
+  "\"primaryOutcome\",\"searchQuery\",\"gap\",\"why\",\"monthsNeeded\",\"dataToCollect\",\"iecNeeds\"," +
+  "\"ethicsRisk\",\"vulnerable\",\"intervention\",\"costRisk\",\"risks\",\"sample\"}]}. " +
+  "title is a PICO or PECO style question, not a label. design is one of cross-sectional, cohort, case-control, " +
+  "diagnostic accuracy, randomised trial, qualitative. gap is one short sentence on what is not yet known. " +
+  "why is one short sentence explaining why it fits this person, in plain words. dataToCollect and risks are arrays " +
+  "of short strings. monthsNeeded is an integer. Never invent a citation, number, author or DOI.";
+
+function normDesign(d) {
+  const t = String(d || "").toLowerCase();
+  if (t.indexOf("random") >= 0 || t.indexOf("trial") >= 0) return "rct";
+  if (t.indexOf("case-control") >= 0 || t.indexOf("case control") >= 0) return "case_control";
+  if (t.indexOf("cohort") >= 0) return "cohort";
+  if (t.indexOf("diagnostic") >= 0) return "diagnostic_accuracy";
+  if (t.indexOf("qualitative") >= 0) return "qualitative";
+  return "cross_sectional";
+}
+
+export function studyTypeFor(design) {
+  const d = normDesign(design);
+  if (d === "rct") return "Randomized Controlled Trial";
+  if (d === "case_control") return "Case-control study";
+  if (d === "cohort") return "Cohort study";
+  return "Observational Study";
+}
+
+function riskScore(risk) {
+  const r = String(risk || "").toLowerCase();
+  if (r === "high") return 40;
+  if (r === "moderate" || r === "medium") return 65;
+  return 85;
+}
+
+/* The sample-size module is the single source of truth used by the Plan
+ * screen. Invalid assumptions return null rather than a guessed number. */
+export function sampleSizeFor(sample) {
+  const s = sample && typeof sample === "object" ? sample : {};
+  const kind = String(s.kind || "").trim();
+  try {
+    let out = null;
+    if (kind === "twoProportions") {
+      out = sampleSize.twoProportions({ p1: Number(s.p1), p2: Number(s.p2), dropout: 0.1 });
+      return { needed: out.totalWithDropout || out.total, paragraph: out.paragraph, method: out.formula };
+    }
+    if (kind === "caseControl") {
+      out = sampleSize.caseControl({ p0: Number(s.p0), or: Number(s.or), dropout: 0.1 });
+      if (!out || !out.ok) return null;
+      return { needed: out.total, paragraph: out.cases + " cases and " + out.controls + " controls are needed.", method: out.method };
+    }
+    if (kind === "correlation") {
+      out = sampleSize.correlation({ r: Number(s.r), dropout: 0.1 });
+      return { needed: out.totalWithDropout || out.n, paragraph: out.paragraph, method: out.formula };
+    }
+    if (kind === "singleMean") {
+      out = sampleSize.singleMean({ sd: Number(s.sd), precision: Number(s.precision), dropout: 0.1 });
+      return { needed: out.totalWithDropout || out.n, paragraph: out.paragraph, method: out.formula };
+    }
+    out = sampleSize.singleProportion({ p: Number(s.p), precision: Number(s.precision), dropout: 0.1 });
+    return { needed: out.totalWithDropout || out.n, paragraph: out.paragraph, method: out.formula };
+  } catch (e) {
+    return null;
+  }
+}
+
+export function noveltyScore(last5) {
+  const n = Number(last5);
+  if (!Number.isFinite(n)) return 45;
+  if (n <= 2) return 92;
+  if (n <= 10) return 78;
+  if (n <= 30) return 60;
+  if (n <= 100) return 42;
+  return 25;
+}
+
+export function feasibilityScore(needed, capacity) {
+  if (!(needed > 0) || !(capacity > 0)) return 45;
+  const ratio = needed / capacity;
+  if (ratio <= 0.6) return 92;
+  if (ratio <= 0.85) return 80;
+  if (ratio <= 1) return 65;
+  if (ratio <= 1.3) return 45;
+  if (ratio <= 2) return 28;
+  return 12;
+}
+
+function overlapScore(words, scope) {
+  let hits = 0;
+  for (const w of words) {
+    if (!w || w.length < 4) continue;
+    if (scope.some((s) => String(s).toLowerCase().indexOf(w) >= 0)) hits++;
+  }
+  return hits;
+}
+
+export function pickJournals(design, intake, gap, limit = 3) {
+  const d = normDesign(design);
+  const words = (String(intake.speciality || "") + " " + String(intake.subInterest || "") + " " +
+    String(intake.freeText || "") + " " + String(gap || ""))
+    .toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const scored = [];
+  for (const j of JOURNAL_SEED) {
+    const designHit = (j.designs || []).indexOf(d) >= 0 || ((j.designs || []).indexOf("observational") >= 0 &&
+      ["cross_sectional", "cohort", "case_control", "diagnostic_accuracy"].indexOf(d) >= 0);
+    const score = overlapScore(words, j.scope || []) + (designHit ? 2 : 0);
+    if (score > 0) scored.push({ name: j.name, score });
+  }
+  scored.sort((a, b) => b.score - a.score || (a.name < b.name ? -1 : 1));
+  return scored.slice(0, limit).map((x) => x.name);
+}
+
+function paperOf(r) {
+  const pmid = String((r && r.pmid) || "").trim();
+  if (!pmid) return null;
+  const year = parseInt(r.pubYear, 10);
+  const authors = String(r.authorString || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const title = str(r.title, 300).replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  return {
+    pmid,
+    title: title || "Untitled record",
+    journal: str(r.journalTitle, 120),
+    year: Number.isFinite(year) ? year : null,
+    doi: str(r.doi, 120),
+    authors: authors.slice(0, 3),
+  };
+}
+
+function cleanTopic(raw) {
+  const t = raw && typeof raw === "object" ? raw : {};
+  const title = str(t.title, 300);
+  const gap = str(t.gap, 500);
+  const searchQuery = str(t.searchQuery, MAX_QUERY)
+    .replace(/[()\[\]"]/g, " ")
+    .replace(/\b(AND|OR|NOT)\b/g, " ")
+    .replace(/\s+/g, " ").trim();
+  if (!title || !searchQuery || !gap) return null;
+  const design = str(t.design, 60) || "cross-sectional";
+  const sample = t.sample && typeof t.sample === "object" ? t.sample : {};
+  return {
+    title,
+    design,
+    population: str(t.population, 300),
+    exposure: str(t.exposure, 300),
+    comparator: str(t.comparator, 300),
+    outcome: str(t.outcome, 300),
+    primaryOutcome: str(t.primaryOutcome, 300),
+    searchQuery,
+    gap,
+    why: str(t.why, 500),
+    monthsNeeded: intIn(t.monthsNeeded, 1, 60, 12),
+    dataToCollect: Array.isArray(t.dataToCollect) ? t.dataToCollect.map((x) => str(x, 120)).filter(Boolean).slice(0, 8) : [],
+    iecNeeds: str(t.iecNeeds, 300),
+    ethicsRisk: ["low", "moderate", "high"].indexOf(String(t.ethicsRisk || "").toLowerCase()) >= 0
+      ? String(t.ethicsRisk).toLowerCase() : "moderate",
+    vulnerable: bool(t.vulnerable),
+    intervention: bool(t.intervention),
+    costRisk: ["low", "moderate", "high"].indexOf(String(t.costRisk || "").toLowerCase()) >= 0
+      ? String(t.costRisk).toLowerCase() : "moderate",
+    risks: Array.isArray(t.risks) ? t.risks.map((x) => str(x, 200)).filter(Boolean).slice(0, 5) : [],
+    sample,
+  };
+}
+
+function epmcOpts(env) {
+  return {
+    contactEmail: env.RESEARCH_CONTACT_EMAIL,
+    timeoutMs: 15000,
+    maxRetries: 2,
+    deadline: Date.now() + 45000,
+  };
+}
+
+async function checkLiterature(topic, env) {
+  const opts = epmcOpts(env);
+  const recentFrom = new Date(Date.now() - 5 * 365.25 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+  let total = null;
+  let last5 = null;
+  let india = null;
+  let records = [];
+  try {
+    const head = await countAndTop(topic.searchQuery, {}, opts, 10);
+    total = head.totalCount;
+    records = head.records;
+  } catch (e) {
+    return null;
+  }
+  try {
+    last5 = (await countAndTop(topic.searchQuery, { dateFrom: recentFrom }, opts, 1)).totalCount;
+  } catch (e) { last5 = null; }
+  try {
+    india = (await countAndTop(topic.searchQuery + ' AND AFF:"India"', {}, opts, 1)).totalCount;
+  } catch (e) { india = null; }
+  const papers = [];
+  const seen = {};
+  for (const r of records) {
+    const p = paperOf(r);
+    if (p && !seen[p.pmid]) { seen[p.pmid] = true; papers.push(p); }
+    if (papers.length >= 3) break;
+  }
+  return { total, last5, india, papers };
+}
+
+export function scoreTopic(topic, evidence, intake) {
+  const ss = sampleSizeFor(topic.sample);
+  const capacity = intake.monthlyCases * intake.monthsLeft;
+  const feasibility = feasibilityScore(ss && ss.needed, capacity);
+  const novelty = noveltyScore(evidence.last5);
+  const ethics = riskScore(topic.ethicsRisk) - (topic.vulnerable ? 10 : 0) - (topic.intervention ? 15 : 0);
+  const cost = 100 - (topic.costRisk === "high" ? 55 : topic.costRisk === "moderate" ? 25 : 0) -
+    (intake.resources.funding === "none" && topic.costRisk === "high" ? 15 : 0);
+  const time = topic.monthsNeeded <= intake.monthsLeft
+    ? (topic.monthsNeeded <= intake.monthsLeft * 0.7 ? 90 : 72) : 35;
+  const design = normDesign(topic.design);
+  const journals = pickJournals(topic.design, intake, topic.gap);
+  const publishability = Math.min(90, 45 + journals.length * 9 + (design === "rct" ? 4 : 0));
+  const overall = Math.round(
+    feasibility * 0.28 + novelty * 0.22 + Math.max(0, ethics) * 0.16 +
+    Math.max(0, cost) * 0.10 + time * 0.12 + publishability * 0.12
+  );
+  return {
+    scores: {
+      feasibility,
+      novelty,
+      ethics: Math.max(0, ethics),
+      cost: Math.max(0, cost),
+      time,
+      publishability,
+      overall,
+    },
+    sampleSize: ss ? {
+      needed: ss.needed,
+      capacity,
+      ratio: capacity > 0 ? Math.round((ss.needed / capacity) * 100) / 100 : null,
+      feasible: !!(ss.needed && capacity >= ss.needed),
+      paragraph: ss.paragraph,
+      method: ss.method,
+      assumptions: topic.sample,
+    } : {
+      needed: null, capacity, ratio: null, feasible: false,
+      paragraph: "Sample size could not be calculated from the assumptions. Use the sample size calculator on the Plan screen.",
+      method: "", assumptions: topic.sample,
+    },
+    journals,
+  };
+}
+
+export async function thesisTopics(ctx, body) {
+  const { env, db, uid, requestId, api } = ctx;
+  const { json, err } = api;
+  const intake = sanitizeIntake(body && body.intake);
+  const problem = intakeProblem(intake);
+  if (problem) return err(400, "invalid_intake", problem, requestId);
+  if (!env.RESEARCH_CONTACT_EMAIL)
+    return err(503, "search_unconfigured", "Research database contact is not configured", requestId);
+
+  /* Credits and the daily AI cap are project scoped. Use the active project
+   * when the caller sends one, else the most recent project they own. */
+  let projectId = body && typeof body.projectId === "string" ? body.projectId : "";
+  if (projectId) {
+    const gate = await api.projectGate(db, projectId, uid, ["owner", "editor", "analyst"]);
+    if (gate.status) return api.gateErr(gate, "Finding topics needs an owner, editor or analyst role", requestId);
+  } else {
+    const owned = await db.prepare(
+      "SELECT p.id FROM research_projects p JOIN research_members m ON m.project_id=p.id " +
+      "WHERE m.uid=? AND m.role IN ('owner','editor','analyst') AND p.status!='deleted' " +
+      "ORDER BY p.updated_ts DESC LIMIT 1"
+    ).bind(uid).first();
+    if (!owned || !owned.id)
+      return err(400, "no_project", "Create a project first so the topic search has a place to save its cost record.", requestId);
+    projectId = owned.id;
+  }
+
+  const prompt = buildPrompt(intake);
+  const refId = api.uuid("tpc_");
+  const out = await runUserAi(ctx, projectId, "thesis_topics", AI_SYSTEM, prompt, refId, {
+    phiMode: "user",
+    temperature: 0.35,
+    maxOutputTokens: 1900,
+    insufficientMessage: "Not enough MaiK Tokens to find topics. Your intake is saved.",
+  });
+  if (out.error) return out.error;
+
+  const parsed = extractJson(out.text);
+  const rawTopics = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.topics) ? parsed.topics : []);
+  const cleaned = rawTopics.map(cleanTopic).filter(Boolean).slice(0, MAX_TOPICS);
+  const topics = [];
+  const dropped = [];
+  for (const topic of cleaned) {
+    const evidence = await checkLiterature(topic, env);
+    if (!evidence || evidence.papers.length < MIN_PAPERS) {
+      dropped.push({ title: topic.title, reason: "Fewer than two verified PMIDs matched the search." });
+      continue;
+    }
+    const scored = scoreTopic(topic, evidence, intake);
+    topics.push(Object.assign({}, topic, {
+      studyType: studyTypeFor(topic.design),
+      evidence,
+      scores: scored.scores,
+      sampleSize: scored.sampleSize,
+      journals: scored.journals,
+    }));
+  }
+  if (!topics.length) {
+    return err(422, "no_verified_topics",
+      "We could not verify enough published papers for any proposed topic. Widen your sub-interest or try again.",
+      requestId);
+  }
+  await api.audit(db, projectId, uid, "thesis_topics_suggested", refId, {
+    proposed: cleaned.length, verified: topics.length, dropped: dropped.length, model: out.model,
+  });
+  return json({
+    topics,
+    dropped,
+    intake,
+    costInr: out.costInr || 0,
+    costMt: out.costMt || 0,
+    model: out.model || "",
+    notice: topics.length < MIN_TOPICS
+      ? "Only " + topics.length + " topics passed the published-paper check. Widen the intake to see more."
+      : "",
+    requestId,
+  }, 200, { "x-request-id": requestId });
+}

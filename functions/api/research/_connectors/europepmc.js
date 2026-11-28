@@ -148,6 +148,29 @@ export async function search(query, filters = {}, dateTo = null, opts = {}) {
   return out;
 }
 
+/* One-request count + head records for a query. The paging search() above is
+ * the right primitive for ingesting a review; a topic feasibility check needs
+ * only the hit count and the top few titles, so this avoids walking every id
+ * page for a query that may match thousands of records. */
+export async function countAndTop(query, filters = {}, opts = {}, top = 3) {
+  if (typeof query !== "string" || !query.trim() || query.length > 4000)
+    throw new ConnectorError("invalid_search", "query must be 1-4000 characters");
+  const f = validateFilters(filters);
+  const o = optsOf(opts);
+  const n = Math.max(1, Math.min(25, Number(top) || 3));
+  const p = new URLSearchParams();
+  p.set("query", buildQuery(query, f, null));
+  p.set("resultType", "lite");
+  p.set("format", "json");
+  p.set("pageSize", String(n));
+  const body = await readJson(await fetchWithRetry(SEARCH_URL + "?" + p.toString(), transport(o)));
+  return {
+    totalCount: parseInt(body && body.hitCount, 10) || 0,
+    records: resultListOf(body).slice(0, n),
+    queryEcho: String((body && body.query) || ""),
+  };
+}
+
 /* Batched raw-record fetch (resultType=core for abstracts + licence). */
 export async function fetchRecords(ids, opts = {}) {
   const o = optsOf(opts);

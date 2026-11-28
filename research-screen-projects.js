@@ -27,6 +27,14 @@
 
   var START_CHOICES = [
     {
+      key: "topic",
+      title: "Find a thesis topic",
+      eg: "Answer a few short questions. Get 3 to 5 feasible topics, with real papers checked.",
+      studyType: "Thesis topic search",
+      defaultTitle: "My thesis project",
+      firstScreen: "topic"
+    },
+    {
       key: "thesis",
       title: "Turn my thesis into a journal paper",
       eg: "Upload your MD/MS/DNB thesis; we shape it into a journal article.",
@@ -176,6 +184,16 @@
     h.push('      </button>');
     h.push('    </div>');
     h.push('  </div>');
+
+    // Topic discovery entry: one tap from the projects home, no blank page.
+    h.push('  <div class="rmd-card" data-rmd="topic-entry" style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;">');
+    h.push('    <div style="min-width:200px;flex:1 1 260px;">');
+    h.push('      <h3 style="margin:0 0 4px;">Not sure what to study?</h3>');
+    h.push('      <p class="rmd-muted" style="margin:0;">Find a thesis topic. We check real published papers, sample size and the time you have.</p>');
+    h.push('    </div>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="find-topic">Find a thesis topic</button>');
+    h.push('  </div>');
+    h.push('  <div id="rmdTopicEntryErr"></div>');
 
     // Interactive Tutorials Hub across every study design
     var tut = SMD.tutorial;
@@ -444,6 +462,35 @@
       guidedBtns[g].onclick = function () {
         startChoice = null;
         if (SMD.navigate) SMD.navigate("start", {});
+      };
+    }
+
+    var topicBtn = container.querySelector('[data-rmd="find-topic"]');
+    if (topicBtn) {
+      topicBtn.onclick = function () {
+        if (startBusy) return;
+        var errBox = container.querySelector("#rmdTopicEntryErr");
+        if (errBox) errBox.innerHTML = "";
+        startBusy = true;
+        topicBtn.disabled = true;
+        topicBtn.textContent = "Opening";
+        createOnServer({
+          title: "My thesis project",
+          discipline: "medicine",
+          specialty: "",
+          studyType: "Thesis topic search",
+          researchQuestion: ""
+        }, function (proj) {
+          startBusy = false;
+          if (SMD.navigate) SMD.navigate("topic", { projectId: proj.id });
+          else renderProjects(container);
+        }, function (err) {
+          startBusy = false;
+          topicBtn.disabled = false;
+          topicBtn.textContent = "Find a thesis topic";
+          if (errBox) errBox.innerHTML = bannerHtml(err && err.message
+            ? err : { message: "Could not open the topic finder. Check your connection and sign in, then try again." });
+        });
       };
     }
 

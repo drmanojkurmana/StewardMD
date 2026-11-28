@@ -49,6 +49,7 @@ import { extractionTemplates, getExtraction, putExtraction, verifyExtraction,
   correctExtraction, extractionAudit, acceptSuggestion, promoteExtraction,
   listArtifacts, uploadPdfArtifact, uploadDeviceExtraction, artifactResult } from "./_extraction.js";
 import { extractionSuggestions, screeningSuggestion, listScreeningSuggestions } from "./_suggest.js";
+import { thesisTopics } from "./_thesis_topics.js";
 import { robTools, getRob, submitRob, listRobConflicts, resolveRobConflict, robAudit } from "./_rob.js";
 import { getDictionary, putDictionary, uploadData, createDataImport,
   listDataImports, getDataImport, getDataSnapshot, freezeDataImport } from "./_data.js";
@@ -2460,6 +2461,10 @@ export async function onRequest({ request, env, params }) {
   if (aiDraftRoute && request.method === "POST") {
     let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid draft payload", requestId); }
     return aiDraft(p3Ctx, aiDraftRoute[1], body);
+  }
+  if (path === "/v1/thesis-topics" && request.method === "POST") {
+    let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid topic search payload", requestId); }
+    return thesisTopics(p3Ctx, body);
   }
   const paperExplainStandalone = path === "/v1/paper-card/explain";
   if (paperExplainStandalone && request.method === "POST") {
