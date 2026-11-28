@@ -267,11 +267,14 @@
     st.gradesFetched[project.id] = true;
     SMD.api.request("GET", "/v1/projects/" + encodeURIComponent(project.serverId) + "/grade-assessments").then(function (res) {
       var list = (res && res.assessments) || [];
-      if (!list.length || st.projectId !== project.id) return;
+      if (st.projectId !== project.id) return;
       var changed = false, i, j, row, targetRunId, pd, cur, inp, k, u;
+      var serverRunIds = {};
+      pd = projectData(project.id);
       for (i = 0; i < list.length; i++) {
         row = list[i];
         if (!row || !row.runId) continue;
+        serverRunIds[row.runId] = true;
         targetRunId = row.runId;
         for (j = 0; j < runs.length; j++) {
           if (runs[j].serverId === row.runId || runs[j].id === row.runId) {
@@ -279,7 +282,6 @@
             break;
           }
         }
-        pd = projectData(project.id);
         cur = pd.outcomes[targetRunId];
         if (cur && assessmentHasCustomInput(cur)) continue;
         inp = row.input || {};
@@ -305,6 +307,17 @@
         }
         pd.outcomes[targetRunId] = base;
         changed = true;
+      }
+      /* Push any client-only custom GRADE assessments up to the server so SoF
+       * and Checklist read the complete GRADE table from D1. */
+      for (j = 0; j < runs.length; j++) {
+        var r = runs[j];
+        var srvId = r && (r.serverId || r.id);
+        if (!srvId || serverRunIds[srvId]) continue;
+        var localA = pd.outcomes[r.id] || pd.outcomes[srvId];
+        if (localA && assessmentHasCustomInput(localA)) {
+          syncGradeToServer(project, r, true);
+        }
       }
       if (changed) {
         saveAll();

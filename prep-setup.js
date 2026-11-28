@@ -6,7 +6,7 @@
    The student chooses:
      Question type   All / Image-based / Clinical scenario / One-liner / Mix
      How many        10 / 20 / 30 / 50, or a custom count (stepper), never more than the pool
-     New or repeat   New / Incorrect before / Bookmarked / Due for review / With my note / Marked in tests / All / Mix
+     New or repeat   New / Incorrect before / Bookmarked / Due for review / With my note / Marked for review / All / Mix
                      (the last two from prep-tools.js: store qn and mk; they show only when the pool has such items)
      Difficulty      Easy / Moderate / Hard / Very hard / Mix (item.d 1, 2, 3, 4; Mix keeps the pool's own spread)
      The type, repeat and difficulty rows take several chips at once (owner 2026-11-13): "Image-based" + "Clinical
@@ -102,7 +102,7 @@
   function dOf(it) { return it.vh === true || it.d === 4 ? 4 : it.d === 1 || it.d === 3 ? it.d : 2; }
 
   var TYPES = [["all", "All"], ["img", "Image-based"], ["case", "Clinical scenario"], ["line", "One-liner"], ["mix", "Mix"]];
-  var SEENS = [["new", "New"], ["wrong", "Incorrect before"], ["bm", "Bookmarked"], ["due", "Due for review"], ["nt", "With my note"], ["mk", "Marked in tests"], ["all", "All"], ["mix", "Mix"]];
+  var SEENS = [["new", "New"], ["wrong", "Incorrect before"], ["bm", "Bookmarked"], ["due", "Due for review"], ["nt", "With my note"], ["mk", "Marked for review"], ["all", "All"], ["mix", "Mix"]];
   var DIFFS = [["1", "Easy"], ["2", "Moderate"], ["3", "Hard"], ["4", "Very hard"], ["mix", "Mix"]];
   var COUNTS = [10, 20, 30, 50], N_MAX = 200;
   /* Timer (owner 2026-10-10): on by default, a clock for every question, 60 s each; the student may go up to 100 s.
@@ -306,7 +306,7 @@
     L.forEach(function (l) { flat = flat.concat(l); });
     return core().diverseOrder(diversifySwap(pick(L, sel.n, dims, ctx, rnd), flat, ctx, rnd), rnd);
   }
-  var LABEL = { type: { img: "image-based", "case": "clinical scenario", line: "one-liner" }, seen: { "new": "new", wrong: "incorrect before", bm: "bookmarked", due: "due for review", nt: "with your note", mk: "marked in tests" }, d: { 1: "easy", 2: "moderate", 3: "hard", 4: "very hard" } };
+  var LABEL = { type: { img: "image-based", "case": "clinical scenario", line: "one-liner" }, seen: { "new": "new", wrong: "incorrect before", bm: "bookmarked", due: "due for review", nt: "with your note", mk: "marked for review" }, d: { 1: "easy", 2: "moderate", 3: "hard", 4: "very hard" } };
   // "image-based or clinical scenario"
   function labels(k, v) { return vals(v).map(function (x) { return LABEL[k][x] || x; }).join(" or "); }
   var RELAX = { type: "Question type: All", seen: "New or repeat: All", d: "Difficulty: Mix" };

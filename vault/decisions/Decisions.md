@@ -12665,3 +12665,9 @@ Owner: home "overwhelming, more options more scrolling"; "Swipe feed and PrepRee
   A regulatory record of the same name always wins (the index never lists a draft beside one).
 - **Turning drafts ON for everyone is the owner's clinical call** after review, like CliniX/SURGX/Neonatal drafts.
 - **Not monographs**: catalogue entries "Plain", "Oral Corticosteroids", "Luvistin" are data noise, left alone.
+
+## 2026-11-28 - PrepNucleus: done ticks are earned by finishing, not by opening
+A set (PYQ paper, subject of a paper, module PYQs, NEET-SS paper, plan day) is ticked only when a run of it finishes
+complete: a test once submitted, practice once every question is answered or timed out. A lesson is ticked when its last
+step is reached. Opening alone never ticks; a ticked set still opens and can be redone (the tick date updates). Stored
+in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mode. See [[modules/PrepNucleus]].

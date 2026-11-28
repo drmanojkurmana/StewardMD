@@ -8,6 +8,8 @@
  * version. jobCallback calls ingestManuscriptJob; GET also ingests so a
  * settled job shows up even when the callback already returned.
  */
+import ENGINE from "./_engine.js";
+
 const READ_ROLES = ["owner", "editor", "analyst", "reviewer", "viewer"];
 const WRITE_ROLES = ["owner", "editor", "analyst"];
 const APPROVE_ROLES = ["owner", "editor"];
@@ -25,7 +27,7 @@ const LOOSE_RE = /\{\{run:([^}]*)\}\}/g;
 const NUMBER_RE = /(?<![A-Za-z0-9_])\d+(?:\.\d+)?(?![A-Za-z0-9_])/g;
 const YEAR_RE = /^(?:19|20)\d{2}$/;
 const REVIEWER_RE = /\b\d+\s+(?:reviewers|assessors|screeners)\b|\b(?:reviewers|assessors|screeners)\s*(?:=|:)\s*\d+/gi;
-const THRESHOLD_RE = /\b(?:threshold|cutoff|alpha|significance level|type I error)\b[^.!?]{0,30}?\d+(?:\.\d+)?%?|\b(?:heterogeneity|I2|I\u00b2)\b[^.!?]{0,30}?\b(?:25|50|75)\s*%|\b(?:90|95|99)\s*%\s*(?:CI|confidence)\b/gi;
+const THRESHOLD_RE = /\b(?:threshold|cutoff|alpha|significance level|type I error)\b[^.!?]{0,30}?\d+(?:\.\d+)?%?|\b(?:heterogeneity|I2|I\u00b2)\b[^.!?]{0,30}?\b(?:25|50|75)\s*%|\b(?:90|95|99)\s*%\s*(?:CI|confidence)\b|\b(?:fewer\s+than|less\s+than|at\s+least|minimum\s+of)\s+\d+\s+(?:studies|trials)\b|\bk\s*(?:<|<=|>|>=|=)\s*10\b|\b(?:RoB|ROB|QUADAS|ROBINS-I|GRADE|PRISMA|CONSORT|STROBE)\s*-?\s*(?:20\d{2}|[12])\b|\bDomain\s+[1-5]\b/gi;
 /* An exponent is notation, not a result: I^2, chi^{2}, \\textsuperscript{2}. */
 const EXPONENT_RE = /(?:\^\{?|\\textsuperscript\{)\s*\d+(?:\.\d+)?/g;
 const CITE_RE = /\\cite\{([^}]+)\}|\[@([A-Za-z0-9_:-]+)\]/g;
@@ -349,13 +351,140 @@ function numbersInJson(value, into) {
   }
   return into;
 }
+function addRoundedNumber(set, val) {
+  if (typeof val !== "number" || !Number.isFinite(val)) return;
+  for (const dec of [1, 2, 3]) {
+    const key = numericKey(val.toFixed(dec));
+    if (key != null) set.add(key);
+  }
+  const raw = numericKey(val);
+  if (raw != null) set.add(raw);
+}
 export async function verifiedEvidenceNumbers(db, projectId) {
   const set = new Set();
-  const rows = (await db.prepare("SELECT quote, inputs_json FROM research_studies WHERE project_id=? AND verified=1").bind(projectId).all()).results || [];
+  const rows = (await db.prepare("SELECT id, quote, inputs_json, measure, verified FROM research_studies WHERE project_id=? AND verified=1").bind(projectId).all()).results || [];
+  const studyById = new Map();
   for (const row of rows) {
+    if (row.id) studyById.set(row.id, row);
     numbersInText(row.quote, set);
     numbersInJson(parseJson(row.inputs_json, {}), set);
   }
+  try {
+    const searchRows = (await db.prepare("SELECT result_count FROM research_search_runs WHERE project_id=?").bind(projectId).all()).results || [];
+    for (const sr of searchRows) {
+      if (typeof sr.result_count === "number" && Number.isFinite(sr.result_count)) set.add(String(sr.result_count));
+    }
+  } catch {}
+  try {
+    const prismaRows = (await db.prepare("SELECT * FROM research_prisma_counts WHERE project_id=?").bind(projectId).all()).results || [];
+    const pr = prismaRows[0];
+    if (pr && typeof pr.records_identified === "number") {
+      for (const k of [
+        "records_identified", "records_from_databases", "records_from_other_sources",
+        "records_duplicates_removed", "records_screened", "records_excluded",
+        "reports_sought", "reports_not_retrieved", "reports_assessed",
+        "reports_excluded", "studies_included",
+      ]) {
+        if (typeof pr[k] === "number" && Number.isFinite(pr[k])) set.add(String(pr[k]));
+      }
+    }
+  } catch {}
+  try {
+    const robRows = (await db.prepare("SELECT study_id, tool, overall FROM research_rob_assessments WHERE project_id=? ORDER BY created_ts DESC").bind(projectId).all()).results || [];
+    const seen = new Set();
+    const counts = { low: 0, some_concerns: 0, high: 0 };
+    let total = 0;
+    for (const rr of robRows) {
+      if (!rr || !rr.study_id || !rr.overall) continue;
+      const key = String(rr.study_id) + "|" + String(rr.tool || "rob2");
+      if (seen.has(key)) continue;
+      seen.add(key);
+      total++;
+      if (counts[rr.overall] != null) counts[rr.overall]++;
+    }
+    if (total > 0) {
+      set.add(String(total));
+      if (counts.low > 0) set.add(String(counts.low));
+      if (counts.some_concerns > 0) set.add(String(counts.some_concerns));
+      if (counts.high > 0) set.add(String(counts.high));
+    }
+  } catch {}
+  try {
+    const gradeRows = (await db.prepare("SELECT input_json, result_json, baseline_risk FROM research_grade_assessments WHERE project_id=?").bind(projectId).all()).results || [];
+    for (const gr of gradeRows) {
+      if (typeof gr.baseline_risk === "number") addRoundedNumber(set, gr.baseline_risk);
+      numbersInJson(parseJson(gr.input_json, {}), set);
+      numbersInJson(parseJson(gr.result_json, {}), set);
+    }
+  } catch {}
+  try {
+    const runRows = (await db.prepare("SELECT id, measure, model, test, level, result_json, manifest_json FROM research_runs WHERE project_id=? ORDER BY created_ts DESC LIMIT 3").bind(projectId).all()).results || [];
+    for (const run of runRows) {
+      if (!run || !run.measure || !run.result_json) continue;
+      const resObj = parseJson(run.result_json, {});
+      const manObj = parseJson(run.manifest_json, {});
+      const het = resObj && resObj.heterogeneity;
+      if (het && typeof het.q === "number" && typeof het.df === "number" && het.q > 0 && het.df > 0) {
+        addRoundedNumber(set, Math.max(0, ((het.q - het.df) / het.q) * 100));
+      }
+      const excluded = new Set((Array.isArray(resObj && resObj.excluded) ? resObj.excluded : []).map((e) => String(e && typeof e === "object" ? e.id : e)));
+      const manifestInputs = Array.isArray(manObj && manObj.inputs) ? manObj.inputs : [];
+      const engineStudies = [];
+      for (const inp of manifestInputs) {
+        if (!inp || excluded.has(String(inp.id))) continue;
+        const stRow = studyById.get(inp.id);
+        const vals = (inp.values && typeof inp.values === "object") ? inp.values : (stRow ? parseJson(stRow.inputs_json, null) : null);
+        if (vals && typeof vals === "object") engineStudies.push(Object.assign({ id: inp.id, verified: true }, vals));
+      }
+      if (engineStudies.length >= 2 && ENGINE && typeof ENGINE.run === "function") {
+        const isRatio = RATIO_MEASURES.has(String(run.measure).toUpperCase());
+        const scaleVal = (v) => (isRatio ? Math.exp(v) : v);
+        try {
+          const fx = ENGINE.run({ measure: run.measure, model: "fixed", test: "wald", level: run.level || 0.95, studies: engineStudies });
+          if (fx && fx.pooled) {
+            addRoundedNumber(set, scaleVal(fx.pooled.effect));
+            addRoundedNumber(set, scaleVal(fx.pooled.ciLower));
+            addRoundedNumber(set, scaleVal(fx.pooled.ciUpper));
+            addRoundedNumber(set, fx.pooled.p);
+          }
+          if (fx && fx.heterogeneity) {
+            addRoundedNumber(set, fx.heterogeneity.i2);
+            addRoundedNumber(set, fx.heterogeneity.q);
+          }
+        } catch {}
+        if (engineStudies.length >= 3 && typeof ENGINE.leaveOneOut === "function") {
+          try {
+            const loo = ENGINE.leaveOneOut({ measure: run.measure, model: run.model || "random_reml", test: run.test || "knha", level: run.level || 0.95, studies: engineStudies });
+            let crosses = 0;
+            for (const row of loo) {
+              const est = scaleVal(row.effect);
+              const lo = scaleVal(row.ciLower);
+              const hi = scaleVal(row.ciUpper);
+              addRoundedNumber(set, est);
+              addRoundedNumber(set, lo);
+              addRoundedNumber(set, hi);
+              addRoundedNumber(set, row.i2);
+              const nullVal = isRatio ? 1 : 0;
+              if (lo <= nullVal && hi >= nullVal) crosses++;
+            }
+            set.add(String(loo.length));
+            set.add(String(crosses));
+          } catch {}
+        }
+        if (engineStudies.length >= 10 && typeof ENGINE.egger === "function") {
+          try {
+            const eg = ENGINE.egger({ measure: run.measure, model: run.model || "random_reml", test: run.test || "knha", level: run.level || 0.95, studies: engineStudies });
+            if (eg) {
+              addRoundedNumber(set, eg.est);
+              addRoundedNumber(set, eg.t);
+              addRoundedNumber(set, eg.p);
+              if (eg.df != null) set.add(String(eg.df));
+            }
+          } catch {}
+        }
+      }
+    }
+  } catch {}
   return set;
 }
 function allowedNumberSpans(text) {
@@ -541,7 +670,10 @@ const TEMPLATE_SECTION_RANK = {
   conclusions: 8,
   patientperspective: 9,
   learningpoints: 10,
-  references: 99,
+  declarations: 11,
+  references: 90,
+  appendix: 99,
+  supplementaryappendix: 99,
 };
 
 function sectionTemplateRank(row) {
@@ -786,6 +918,41 @@ export async function listVersions(ctx, projectId) {
     versions.push(summaryOf(row, (n && n.n) || 0));
   }
   return json({ versions }, 200, { "x-request-id": requestId });
+}
+
+export async function createVersion(ctx, projectId) {
+  const { db, uid, requestId, api } = ctx;
+  const { json, audit, uuid, projectGate, gateErr } = api;
+  const gate = await projectGate(db, projectId, uid, WRITE_ROLES);
+  if (gate.status) return gateErr(gate, "Starting a new draft version needs an owner, editor or analyst role", requestId);
+  await ingestProjectDrafts(ctx, projectId);
+  const latest = await latestVersion(db, projectId);
+  const now = Date.now();
+  if (!latest) {
+    const first = await ensureFirstVersion(ctx, projectId, gate.project, now);
+    return json({ manuscript: await manuscriptOf(db, projectId, first) }, 201, { "x-request-id": requestId });
+  }
+  if (latest.status === "draft") {
+    return json({ manuscript: await manuscriptOf(db, projectId, latest) }, 200, { "x-request-id": requestId });
+  }
+  const nextVer = (Number(latest.version) || 0) + 1;
+  const newId = uuid("man_");
+  await db.prepare(
+    "INSERT INTO research_manuscript_versions (id,project_id,version,title,authors_json,affiliations,status,references_json,tokens_json,job_id,created_by,created_ts) " +
+    "VALUES (?,?,?,?,?,?,'draft',?,?,?, ?,?)"
+  ).bind(
+    newId, projectId, nextVer, latest.title || "", latest.authors_json || "[]", latest.affiliations || "",
+    latest.references_json || "[]", latest.tokens_json || "{}", "", uid, now
+  ).run();
+  const prevSections = (await db.prepare("SELECT section_id, heading, level, text, sort_order FROM research_manuscript_sections WHERE version_id=? ORDER BY sort_order ASC, section_id ASC")
+    .bind(latest.id).all()).results || [];
+  for (const s of prevSections) {
+    await db.prepare("INSERT INTO research_manuscript_sections (version_id,section_id,heading,level,text,sort_order,updated_by,updated_ts) VALUES (?,?,?,?,?,?,?,?)")
+      .bind(newId, s.section_id, s.heading, s.level, s.text, s.sort_order, uid, now).run();
+  }
+  await audit(db, projectId, uid, "manuscript_version_created", newId, { version: nextVer, source: "new_revision", fromVersion: latest.version });
+  const created = await versionByNumber(db, projectId, nextVer);
+  return json({ manuscript: await manuscriptOf(db, projectId, created) }, 201, { "x-request-id": requestId });
 }
 
 export async function getManuscript(ctx, projectId, url) {

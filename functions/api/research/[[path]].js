@@ -81,7 +81,7 @@ import { createComment, listComments, createResponse, listResponses,
  * manuscript versions (_manuscript.js) and reporting checklists
  * (_checklists.js). Firebase auth is the block above; each project route
  * uses projectGate and an outsider gets 404. */
-import { listVersions, getManuscript, putSection, putReferences, requestApproval, approveManuscript,
+import { listVersions, createVersion, getManuscript, putSection, putReferences, requestApproval, approveManuscript,
   lockManuscript, manuscriptGates, exportManuscript, savePublicationConsent } from "./_manuscript.js";
 import { suggestPubmedCitations } from "./_citations.js";
 import { listChecklists, getChecklist, checklistSnapshot, getManual, putManual } from "./_checklists.js";
@@ -2221,6 +2221,7 @@ export async function onRequest({ request, env, params }) {
   }
   const manVersions = path.match(/^\/v1\/projects\/([^/]+)\/manuscript\/versions$/);
   if (manVersions && request.method === "GET") return listVersions(p3Ctx, manVersions[1]);
+  if (manVersions && request.method === "POST") return createVersion(p3Ctx, manVersions[1]);
   /* F-12: case-report publication consent attestation (owner or editor). */
   const pubConsent = path.match(/^\/v1\/projects\/([^/]+)\/publication-consent$/);
   if (pubConsent && request.method === "POST") {

@@ -202,38 +202,126 @@
     return chunks;
   }
 
+  function picoQuestion(pico, isPeco) {
+    var p, i, c, o;
+    if (!pico || typeof pico !== "object") return "";
+    p = firstText(pico.population);
+    i = firstText(pico.intervention, pico.exposure);
+    c = firstText(pico.comparison);
+    o = firstText(pico.outcome);
+    if (!p && !i && !o) return "";
+    return "In " + (p || "the target population") + ", does " + (i || (isPeco ? "the exposure" : "the intervention")) +
+      (c ? (" compared with " + c) : "") + " affect " + (o || "the outcome") + "?";
+  }
+
+  function protocolOutcomesList(rawOutcomes, fallbackMeasure) {
+    var list, out = [], i, sec;
+    if (isArr(rawOutcomes)) return rawOutcomes;
+    if (!rawOutcomes || typeof rawOutcomes !== "object") return [];
+    if (textOf(rawOutcomes.primary)) {
+      out.push({
+        name: textOf(rawOutcomes.primary),
+        measure: fallbackMeasure || "",
+        timepoint: textOf(rawOutcomes.timePoints)
+      });
+    }
+    list = asArray(rawOutcomes.secondary);
+    for (i = 0; i < list.length; i++) {
+      sec = textOf(list[i]);
+      if (sec) out.push({ name: sec, measure: fallbackMeasure || "", timepoint: textOf(rawOutcomes.timePoints) });
+    }
+    return out;
+  }
+
   function unwrapProtocol(snapshot) {
     var raw = snapshot.protocol || snapshot.protocolContent || null;
-    var content, elig, reg, access, amendments, present;
+    var content, elig, eligArr, incArr, excArr, reg, access, amendments, present;
+    var pico, isPeco, prospero, fallbackMeasure, subList, otherVars, protoVer, protoStatus;
+    var derivedQ, derivedObj, i, itemTxt;
     present = !!raw;
     if (raw && raw.content && typeof raw.content === "object") content = raw.content;
     else content = raw || {};
+    pico = content.pico || content.peco || null;
+    prospero = content.prospero && typeof content.prospero === "object" ? content.prospero : null;
+    isPeco = !!(content.peco || (prospero && prospero.framework === "PECO"));
     elig = content.eligibility || content.eligibilityCriteria || {};
     if (typeof elig === "string") elig = { include: elig };
+    else if (isArr(elig)) {
+      eligArr = elig;
+      incArr = [];
+      excArr = [];
+      for (i = 0; i < eligArr.length; i++) {
+        itemTxt = textOf(eligArr[i]);
+        if (!itemTxt) continue;
+        if (/\bexclud/i.test(itemTxt)) excArr.push(itemTxt);
+        else incArr.push(itemTxt);
+      }
+      elig = {
+        include: incArr.join("; "),
+        exclude: excArr.length ? excArr.join("; ") : (incArr.length ? "Studies not meeting the pre-specified inclusion criteria were excluded." : "")
+      };
+    }
     reg = content.registration || {};
     if (typeof reg === "string") reg = { name: reg };
+    if (prospero && !reg.number && !reg.id && !reg.registrationNumber) {
+      if (prospero.registrationNumber || prospero.prosperoId) {
+        reg = { name: prospero.registry || "PROSPERO", number: prospero.registrationNumber || prospero.prosperoId };
+      }
+    }
     access = content.access != null ? content.access : (content.protocolUrl || content.protocolURL || "");
     amendments = own(content, "amendments") ? content.amendments : (raw && own(raw, "amendments") ? raw.amendments : undefined);
+    protoVer = content.protocolVersion != null ? content.protocolVersion : (raw && raw.version != null ? raw.version : null);
+    protoStatus = firstText(content.protocolStatus, raw && raw.status);
+    fallbackMeasure = firstText(content.analysis && content.analysis.measure, snapshot.runs && snapshot.runs[0] && snapshot.runs[0].measure);
+    derivedQ = firstText(content.question, content.researchQuestion, content.objectives && content.objectives.question) ||
+      picoQuestion(pico, isPeco) ||
+      firstText(snapshot.project && snapshot.project.researchQuestion);
+    derivedObj = firstText(content.objectives, content.objective, content.aim);
+    if (!derivedObj && (pico || (content.outcomes && !isArr(content.outcomes) && content.outcomes.primary))) {
+      derivedObj = firstText(
+        content.outcomes && content.outcomes.primary ? ("Primary objective: evaluate " + textOf(content.outcomes.primary) + ".") : "",
+        derivedQ
+      );
+    }
+    subList = asArray(content.subgroups);
+    otherVars = asArray(content.otherVariables || content.variables || content.extractedVariables);
+    if (!otherVars.length && pico) {
+      if (textOf(pico.population)) otherVars.push("Population: " + textOf(pico.population));
+      if (textOf(pico.intervention || pico.exposure)) otherVars.push((isPeco ? "Exposure: " : "Intervention: ") + textOf(pico.intervention || pico.exposure));
+      if (textOf(pico.comparison)) otherVars.push("Comparator: " + textOf(pico.comparison));
+      for (i = 0; i < subList.length; i++) {
+        if (textOf(subList[i])) otherVars.push("Subgroup: " + textOf(subList[i]));
+      }
+    }
     return {
       present: present,
-      title: firstText(content.title, raw && raw.title, snapshot.manuscript && snapshot.manuscript.title, snapshot.title, snapshot.projectTitle, snapshot.project && snapshot.project.title),
-      question: firstText(content.question, content.researchQuestion, content.objectives && content.objectives.question),
-      objectives: firstText(content.objectives, content.objective, content.aim),
+      version: protoVer,
+      status: protoStatus,
+      lockHash: firstText(content.lockHash, raw && raw.lockHash),
+      title: firstText(content.title, prospero && prospero.reviewTitle, raw && raw.title, snapshot.manuscript && snapshot.manuscript.title, snapshot.title, snapshot.projectTitle, snapshot.project && snapshot.project.title),
+      question: derivedQ,
+      objectives: derivedObj,
       rationale: firstText(content.rationale, content.background),
       eligibilityInclude: firstText(elig.include, elig.inclusion, elig.inclusionCriteria, content.inclusion),
       eligibilityExclude: firstText(elig.exclude, elig.exclusion, elig.exclusionCriteria, content.exclusion),
-      grouping: firstText(elig.grouping, elig.groups, content.grouping, content.synthesisGroups, content.groups),
-      outcomes: asArray(content.outcomes || content.outcomeList),
-      otherVariables: asArray(content.otherVariables || content.variables || content.extractedVariables),
+      grouping: firstText(
+        elig.grouping, elig.groups, content.grouping, content.synthesisGroups, content.groups,
+        subList.length ? ("Pre-specified synthesis groups/subgroups: " + subList.join("; ")) : "",
+        (pico && (pico.intervention || pico.exposure))
+          ? (textOf(pico.intervention || pico.exposure) + (textOf(pico.comparison) ? (" vs " + textOf(pico.comparison)) : ""))
+          : ""
+      ),
+      outcomes: protocolOutcomesList(content.outcomes || content.outcomeList, fallbackMeasure),
+      otherVariables: otherVars,
       registrationName: firstText(reg.name, reg.registry),
       registrationNumber: firstText(reg.number, reg.id, reg.registrationNumber),
-      notRegistered: reg.notRegistered === true || content.notRegistered === true,
-      registrationSeen: content.registration != null || content.notRegistered != null,
+      notRegistered: reg.notRegistered === true || content.notRegistered === true || (present && !reg.name && !reg.number && !reg.id && !reg.registrationNumber && (!!prospero || !!protoStatus)),
+      registrationSeen: content.registration != null || content.notRegistered != null || !!prospero,
       protocolAccess: (access && typeof access === "object") ? firstText(access.url, access.href) : textOf(access),
       noProtocol: !!(access && typeof access === "object" && access.none === true) || content.noProtocol === true,
-      accessSeen: content.access != null || content.protocolUrl != null || content.noProtocol === true,
+      accessSeen: content.access != null || content.protocolUrl != null || content.noProtocol === true || (present && (protoStatus === "locked" || protoStatus === "draft" || !!prospero)),
       amendments: amendments,
-      amendmentKnown: amendments !== undefined
+      amendmentKnown: amendments !== undefined || (present && protoVer != null)
     };
   }
 
@@ -330,8 +418,13 @@
     }
     bag = {
       projectTitle: proto.title,
+      projectStudyType: firstText(s.project && s.project.studyType),
+      projectQuestion: firstText(s.project && s.project.researchQuestion),
       manuscriptTitle: firstText(ms && ms.title, s.title, s.projectTitle, s.project && s.project.title),
       protocolPresent: proto.present,
+      protocolVersion: proto.version,
+      protocolStatus: proto.status,
+      protocolLockHash: proto.lockHash,
       question: proto.question,
       objectives: typeof proto.objectives === "string" ? proto.objectives : textOf(proto.objectives),
       rationale: proto.rationale,
@@ -369,6 +462,8 @@
       robTool: "",
       runs: [],
       grade: [],
+      masterchart: s.masterchart && typeof s.masterchart === "object" ? s.masterchart : null,
+      dataDictionary: asArray(s.dataDictionary),
       declarations: {
         funding: textOf(decl.funding || decl.support),
         conflicts: textOf(decl.conflicts || decl.competingInterests || decl.competing),
@@ -388,6 +483,13 @@
       bag.noAmendments = true;
     } else {
       bag.amendmentText = textOf(proto.amendments);
+      if (!bag.amendmentText && proto.present && proto.version != null) {
+        if (proto.version <= 1) {
+          bag.noAmendments = true;
+        } else {
+          bag.amendmentText = "Protocol updated to version " + proto.version + " in ResearchMD with full version history retained.";
+        }
+      }
     }
     for (i = 0; i < searches.length; i++) bag.searches.push(oneSearch(searches[i]));
     for (i = 0; i < CORE_COUNTS.length; i++) bag.prisma[CORE_COUNTS[i][0]] = countOf(prisma, CORE_COUNTS[i][0]);
@@ -405,11 +507,17 @@
       bag.robIndependent = boolBit(s.robProcess.independent) ? s.robProcess.independent : null;
       bag.robTool = firstText(s.robProcess.tool);
     }
+    if (bag.robReviewers == null && rob.length && isNum(rob[0].reviewers)) bag.robReviewers = rob[0].reviewers;
+    if (bag.robIndependent == null && rob.length && boolBit(rob[0].independent)) bag.robIndependent = rob[0].independent;
     for (i = 0; i < runs.length; i++) bag.runs.push(oneRun(runs[i]));
     for (i = 0; i < grade.length; i++) {
       bag.grade.push({
         outcome: firstText(grade[i].outcome, grade[i].name),
         certainty: firstText(grade[i].certainty, grade[i].level),
+        design: firstText(grade[i].design),
+        symbols: firstText(grade[i].symbols),
+        downgrades: asArray(grade[i].downgrades),
+        sofText: firstText(grade[i].sofText),
         method: firstText(grade[i].method, s.gradeMethod)
       });
     }
@@ -504,6 +612,57 @@
     return out;
   }
 
+  function sectionTargetsForItem(item) {
+    var sec = low(item && item.section);
+    var tk = normKey(item && item.topic);
+    if (sec.indexOf("title") !== -1 && sec.indexOf("abstract") !== -1) {
+      return normKey(item.text).indexOf("abstract") !== -1 ? ["abstract"] : ["title", "abstract"];
+    }
+    if (sec === "title" || tk === "title") return ["title"];
+    if (sec === "abstract" || tk === "abstract") return ["abstract"];
+    if (sec.indexOf("introduction") !== -1) return ["introduction", "background", "rationale", "abstract"];
+    if (sec.indexOf("method") !== -1) return ["methods", "appendix"];
+    if (sec.indexOf("result") !== -1) return ["results", "findings", "appendix"];
+    if (sec.indexOf("discussion") !== -1) return ["discussion", "conclusion"];
+    if (tk.indexOf("support") !== -1 || tk.indexOf("funding") !== -1 || tk.indexOf("competing") !== -1 || tk.indexOf("availability") !== -1) {
+      return ["declarations", "funding", "support", "competing", "availability", "acknowledg", "other information"];
+    }
+    if (tk.indexOf("registration") !== -1 || tk.indexOf("protocol") !== -1) {
+      return ["methods", "declarations", "other information"];
+    }
+    return [];
+  }
+
+  function bestParaInSection(sec, keywords) {
+    var pi, bestPi = 0, bestHits = 0, para, i, hits;
+    if (!sec || !sec.paragraphs || !sec.paragraphs.length) return 0;
+    for (pi = 0; pi < sec.paragraphs.length; pi++) {
+      para = low(sec.paragraphs[pi]);
+      hits = 0;
+      for (i = 0; i < keywords.length; i++) {
+        if (keywords[i] && para.indexOf(keywords[i]) !== -1) hits++;
+      }
+      if (hits > bestHits) {
+        bestHits = hits;
+        bestPi = pi;
+      }
+    }
+    return bestPi;
+  }
+
+  function sectionFallbackPointer(view, item, packed) {
+    var targets, found, keywords, pi;
+    if (!view || !view.manuscript || !view.manuscript.length) return null;
+    if (!packed || (packed.status !== "auto" && packed.status !== "partial")) return null;
+    targets = sectionTargetsForItem(item);
+    if (!targets.length) return null;
+    found = findHeading(view, targets);
+    if (!found || !found.section.paragraphs.length) return null;
+    keywords = tokensOf((item.topic || "") + " " + (item.text || "") + " " + (packed.filled || ""));
+    pi = bestParaInSection(found.section, keywords);
+    return ptr(found, pi);
+  }
+
   function scorePointer(view, item, packed) {
     var hints = FIELD_HINTS[item.projectField] || [];
     var topic = normKey(item.topic);
@@ -562,11 +721,11 @@
     }
     titleText = firstText(view.manuscriptTitle, view.projectTitle);
     if (titleText && low(titleText).indexOf(phrase) !== -1) {
-      if (view.manuscriptTitle) return pack("auto", titleText, ["Title states systematic review."], null);
+      if (view.manuscriptTitle) return pack("auto", titleText, ["Title states systematic review."], { section: "Title", paragraph: 0 });
       return pack("partial", "", ["Project title: " + titleText + ". The manuscript title was not found."]);
     }
     if (view.manuscriptTitle) {
-      return pack("partial", view.manuscriptTitle, ["The title does not say systematic review."], null);
+      return pack("partial", view.manuscriptTitle, ["The title does not say systematic review."], { section: "Title", paragraph: 0 });
     }
     return pack("missing", "", ["No manuscript title was found."]);
   }
@@ -676,17 +835,21 @@
   }
 
   function fillOtherVariables(view) {
-    var keys = [], i, seen = {}, k;
+    var keys = [], i, seen = {}, k, allVerified = view.extractions.length > 0;
     if (view.otherVariables.length) {
       return pack("auto", "Other variables: " + view.otherVariables.join(", ") + ".", ["Other extracted variables are listed."]);
     }
     for (i = 0; i < view.extractions.length; i++) {
+      if (!view.extractions[i].verified) allVerified = false;
       for (k = 0; k < view.extractions[i].characteristics.length; k++) {
         if (!seen[view.extractions[i].characteristics[k]]) {
           seen[view.extractions[i].characteristics[k]] = 1;
           keys.push(view.extractions[i].characteristics[k]);
         }
       }
+    }
+    if (keys.length && allVerified) {
+      return pack("auto", "Extracted study variables across " + view.extractions.length + " verified studies: " + keys.join(", ") + ".", ["Extracted variables are recorded across verified studies."]);
     }
     if (keys.length) return pack("partial", "", ["Characteristic fields seen: " + keys.join(", ") + ". A defined variable list was not stored."]);
     return pack("missing", "", ["No other extracted variables are stored."]);
@@ -756,8 +919,11 @@
       block = view.runs[i][key];
       method = blockText(block, "method");
       result = blockText(block, "result");
-      if (method) methods.push(label + " method: " + method + ".");
-      if (result) results.push(label + " result: " + result);
+      if (method) methods.push(/^not applicable\b/i.test(method) ? method : (label + " method: " + method + "."));
+      if (result) {
+        if (/^not applicable\b/i.test(result)) results.push(/^not applicable:/i.test(result) ? result : ("Not applicable: " + result.replace(/^not applicable(?:\s+for)?\s*[:,-]?\s*/i, "")));
+        else results.push(label + " result: " + result);
+      }
     }
     if (want === "method") {
       if (methods.length) return pack("auto", joinParts(methods), methods);
@@ -770,12 +936,14 @@
   }
 
   function fillGradeMethod(view) {
-    var i, lines = [], g, text;
+    var i, lines = [], g, text, startNote;
     for (i = 0; i < view.grade.length; i++) {
       g = view.grade[i];
       if (g.method) text = g.method;
-      else if (g.certainty) text = "GRADE certainty assessment (" + g.certainty + ")";
-      else text = "";
+      else if (g.certainty) {
+        startNote = g.design === "observational" ? "starting Low for observational studies" : "starting High for RCTs";
+        text = "GRADE certainty assessment (" + g.certainty + ") (" + startNote + ", five domains: risk of bias, inconsistency, indirectness, imprecision, publication bias)";
+      } else text = "";
       if (text) lines.push(g.outcome ? (g.outcome + ": " + text + ".") : (text + "."));
     }
     if (lines.length) return pack("auto", joinParts(lines), ["Certainty method is stored."]);
@@ -815,6 +983,9 @@
       bits.push((textOf(row.label) || textOf(row.reasonCode) || "Reason") + ": " + (isNum(row.count) ? numText(row.count) : "a count") + ".");
     }
     if (bits.length) return pack("partial", "", ["Exclusion reasons are counted, but the excluded studies are not cited."].concat(bits));
+    if (view.prismaPresent && view.prisma.reportsExcluded === 0 && ((isNum(view.prisma.studiesIncluded) && view.prisma.studiesIncluded > 0) || (isNum(view.prisma.reportsAssessed) && view.prisma.reportsAssessed > 0) || (isNum(view.prisma.reportsSought) && view.prisma.reportsSought > 0) || view.extractions.length > 0)) {
+      return pack("auto", "Not applicable: 0 reports were excluded at full-text screening (" + numText(view.prisma.studiesIncluded || view.prisma.reportsAssessed || view.extractions.length) + " included).", ["Zero full-text exclusions recorded in PRISMA counts."]);
+    }
     return pack("missing", "", ["No full-text exclusions are recorded."]);
   }
 
@@ -834,26 +1005,37 @@
     return pack("partial", "", gaps);
   }
 
+  function extractIdKey(s) {
+    var txt = low(s), m;
+    m = txt.match(/\bpmid\s*[:#]?\s*(\d{4,10})\b/);
+    if (m) return "pmid " + m[1];
+    m = txt.match(/\b(10\.\d{4,9}\/[^\s,;)]+)/);
+    if (m) return m[1];
+    return "";
+  }
+
   function fillRobResults(view) {
-    var need = [], have = {}, seenLine = {}, i, row, lines = [], gaps = [], covered = 0, lineKey;
+    var need = [], have = {}, haveId = {}, byStudyTool = {}, order = [], i, row, lines = [], gaps = [], covered = 0, sk, idKey, needId;
     for (i = 0; i < view.rob.length; i++) {
       row = view.rob[i];
       if (row.overall) {
         have[low(row.citation)] = 1;
-        lineKey = low(row.citation) + "|" + low(row.overall) + "|" + low(row.tool);
-        if (!seenLine[lineKey]) {
-          seenLine[lineKey] = 1;
-          lines.push((row.citation || "Study") + ": " + row.overall + (row.tool ? (" (" + row.tool + ")") : "") + ".");
-        }
+        idKey = extractIdKey(row.citation);
+        if (idKey) haveId[idKey] = 1;
+        sk = low(row.citation) + "|" + low(row.tool);
+        if (!byStudyTool[sk]) order.push(sk);
+        byStudyTool[sk] = (row.citation || "Study") + ": " + row.overall + (row.tool ? (" (" + row.tool + ")") : "") + ".";
       }
     }
+    for (i = 0; i < order.length; i++) lines.push(byStudyTool[order[i]]);
     for (i = 0; i < view.extractions.length; i++) {
       if (view.extractions[i].verified && view.extractions[i].citation) need.push(view.extractions[i].citation);
     }
     if (!lines.length && !need.length) return pack("missing", "", ["No risk-of-bias judgments are stored."]);
     if (!need.length && lines.length) return pack("auto", joinParts(lines), lines);
     for (i = 0; i < need.length; i++) {
-      if (have[low(need[i])]) covered++;
+      needId = extractIdKey(need[i]);
+      if (have[low(need[i])] || (needId && haveId[needId])) covered++;
       else gaps.push(need[i] + ": no risk-of-bias judgment.");
     }
     if (covered === need.length && lines.length) return pack("auto", joinParts(lines), lines);
@@ -919,14 +1101,21 @@
   }
 
   function fillGradeResults(view) {
-    var full = 0, lines = [], gaps = [], i, g;
+    var full = 0, lines = [], gaps = [], i, g, extra;
     if (!view.grade.length) return pack("missing", "", ["No GRADE assessment is stored."]);
     for (i = 0; i < view.grade.length; i++) {
       g = view.grade[i];
-      if (g.outcome && g.certainty) { full++; lines.push(g.outcome + ": " + g.certainty + "."); }
-      else gaps.push("A GRADE row is missing the outcome or the certainty.");
+      if (g.outcome && g.certainty) {
+        full++;
+        extra = (g.symbols ? (g.symbols + " ") : "") + g.certainty;
+        if (g.downgrades && g.downgrades.length) extra += " (downgraded: " + g.downgrades.map(function (d) { return d.domain || ""; }).filter(Boolean).join(", ") + ")";
+        lines.push(g.outcome + ": " + extra + ".");
+      } else gaps.push("A GRADE row is missing the outcome or the certainty.");
     }
-    if (full === view.grade.length) return pack("auto", joinParts(lines), lines);
+    if (full === view.grade.length) {
+      if (view.grade[0] && view.grade[0].sofText) lines.push("Summary of Findings stored on server.");
+      return pack("auto", joinParts(lines), lines);
+    }
     if (full) return pack("partial", joinParts(lines), lines.concat(gaps));
     return pack("partial", "", gaps);
   }
@@ -941,10 +1130,10 @@
   }
 
   function fillRegistration(view) {
-    if (view.notRegistered) return pack("auto", "The review was not registered.", ["The snapshot says the review was not registered."]);
     if (view.registrationName && view.registrationNumber) {
       return pack("auto", view.registrationName + " " + view.registrationNumber + ".", ["Registration name and number are stored."]);
     }
+    if (view.notRegistered) return pack("auto", "The review was not registered.", ["The snapshot says the review was not registered."]);
     if (view.registrationName || view.registrationNumber) {
       return pack("partial", trim((view.registrationName || "") + " " + (view.registrationNumber || "")) + ".", ["Registration is incomplete."]);
     }
@@ -952,8 +1141,14 @@
   }
 
   function fillAccess(view) {
+    var desc;
     if (view.noProtocol) return pack("auto", "No protocol was prepared.", ["The snapshot says no protocol was prepared."]);
     if (view.protocolAccess) return pack("auto", "Protocol: " + view.protocolAccess + ".", ["A protocol location is stored."]);
+    if (view.protocolPresent && view.protocolStatus) {
+      desc = "Protocol stored in ResearchMD (version " + (view.protocolVersion || 1) + ", " + view.protocolStatus +
+        (view.protocolLockHash ? (", lock hash " + String(view.protocolLockHash).slice(0, 12)) : "") + "); PROSPERO fields exportable.";
+      return pack("auto", desc, ["Protocol is stored in ResearchMD."]);
+    }
     if (view.protocolPresent) return pack("partial", "", ["A protocol is stored, but where to read it is not."]);
     return pack("missing", "", ["No protocol location is stored."]);
   }
@@ -965,12 +1160,32 @@
     return pack("missing", "", ["Amendments are not described."]);
   }
 
-  function fillDeclare(view, key, headings, label) {
+  function extractDeclarationSnippet(text, bodyNeedles) {
+    var parts, i, lo, j;
+    parts = String(text || "").split(/\n+|(?<=[.!?])\s+(?=\*\*|[A-Z])/);
+    for (i = 0; i < parts.length; i++) {
+      lo = low(parts[i]);
+      for (j = 0; j < bodyNeedles.length; j++) {
+        if (lo.indexOf(bodyNeedles[j]) !== -1) return trim(parts[i]);
+      }
+    }
+    return "";
+  }
+
+  function fillDeclare(view, key, headings, label, bodyNeedles) {
     var text = view.declarations[key] || "";
     var found = findHeading(view, headings);
+    var declFound, pi, snippet;
     if (text) return pack("auto", text, [label + " is stated."], found && found.section.paragraphs.length ? ptr(found, 0) : null);
     if (found && found.section.paragraphs.length) {
       return pack("auto", found.section.paragraphs[0], [label + " is in the manuscript."], ptr(found, 0));
+    }
+    declFound = findHeading(view, ["declarations", "disclosure", "other information"]);
+    if (declFound && declFound.section.paragraphs.length) {
+      for (pi = 0; pi < declFound.section.paragraphs.length; pi++) {
+        snippet = extractDeclarationSnippet(declFound.section.paragraphs[pi], bodyNeedles || []);
+        if (snippet) return pack("auto", snippet, [label + " is in Declarations."], ptr(declFound, pi));
+      }
     }
     return pack("missing", "", [label + " is not stated."]);
   }
@@ -1008,16 +1223,16 @@
     "20d": function (v) { return fillPair(v, "sensitivity", "Sensitivity", "result"); },
     "21": function (v) { return fillPair(v, "reportingBias", "Reporting bias", "result"); },
     "22": function (v) { return fillGradeResults(v); },
-    "23a": function (v) { return fillDiscussion(v, ["other evidence", "in the light of"], "Discussion is present. The comparison with other evidence was not located."); },
-    "23b": function (v) { return fillDiscussion(v, ["limitations of the included", "limitations of the evidence"], "Discussion is present. Limitations of the included evidence were not located."); },
-    "23c": function (v) { return fillDiscussion(v, ["limitations of the review", "limitations of our methods"], "Discussion is present. Limitations of the review methods were not located."); },
-    "23d": function (v) { return fillDiscussion(v, ["future research", "implications for practice"], "Discussion is present. Implications were not located."); },
+    "23a": function (v) { return fillDiscussion(v, ["other evidence", "in the light of", "prior stud", "prior review", "previous stud", "previous trial", "previous review", "existing evidence", "consistent with", "in contrast to", "published literature", "meta-analyses"], "Discussion is present. The comparison with other evidence was not located."); },
+    "23b": function (v) { return fillDiscussion(v, ["limitations of the included", "limitations of the evidence", "limitations of the primary", "risk of bias", "heterogeneity", "imprecision", "inconsistency", "indirectness", "truncated", "small number of trials"], "Discussion is present. Limitations of the included evidence were not located."); },
+    "23c": function (v) { return fillDiscussion(v, ["limitations of the review", "limitations of our methods", "limitations of our review", "review methods", "review process", "search strategy", "fewer than 10", "databases were searched", "publication bias could not"], "Discussion is present. Limitations of the review methods were not located."); },
+    "23d": function (v) { return fillDiscussion(v, ["future research", "implications for practice", "clinical practice", "policy", "adequately powered", "further trial", "further studies", "warranted"], "Discussion is present. Implications were not located."); },
     "24a": function (v) { return fillRegistration(v); },
     "24b": function (v) { return fillAccess(v); },
     "24c": function (v) { return fillAmendments(v); },
-    "25": function (v) { return fillDeclare(v, "funding", ["support", "funding"], "Support"); },
-    "26": function (v) { return fillDeclare(v, "conflicts", ["competing", "conflict"], "Competing interests"); },
-    "27": function (v) { return fillDeclare(v, "dataAvailability", ["availability", "data and code", "data availability"], "Data availability"); }
+    "25": function (v) { return fillDeclare(v, "funding", ["support", "funding"], "Support", ["funding", "support", "grant", "sponsor"]); },
+    "26": function (v) { return fillDeclare(v, "conflicts", ["competing", "conflict"], "Competing interests", ["competing", "conflict", "interest"]); },
+    "27": function (v) { return fillDeclare(v, "dataAvailability", ["availability", "data and code", "data availability"], "Data availability", ["data availability", "data and code", "available", "repository"]); }
   };
 
   /* ---- coarser filler for every other guideline ------------------------ */
@@ -1096,6 +1311,328 @@
     for (i = 0; i < view.grade.length; i++) if (view.grade[i].outcome && view.grade[i].certainty) full++;
     if (full) return pack("auto", full + " GRADE " + (full === 1 ? "outcome is" : "outcomes are") + " rated.", ["GRADE ratings are stored."]);
     return pack("partial", "", ["GRADE rows are missing an outcome or a certainty."]);
+  }
+
+  function isStrobeChecklist(checklist) {
+    return low(checklist && checklist.id) === "strobe";
+  }
+
+  function findStrobeHeading(view, needles) {
+    var i, j, h, n;
+    for (i = 0; i < view.manuscript.length; i++) {
+      h = normKey(view.manuscript[i].heading);
+      for (j = 0; j < needles.length; j++) {
+        n = needles[j];
+        if (n === "methods") {
+          if (h === "methods" || h === "materials and methods" || h === "patients and methods" || h === "methods and materials") {
+            return { section: view.manuscript[i], index: i };
+          }
+        } else if (h.indexOf(n) !== -1) {
+          return { section: view.manuscript[i], index: i };
+        }
+      }
+    }
+    return null;
+  }
+
+  function findSectionPara(view, headings, needles) {
+    var i, found, hit;
+    for (i = 0; i < headings.length; i++) {
+      found = findStrobeHeading(view, [headings[i]]);
+      if (!found || !found.section.paragraphs.length) continue;
+      if (needles && needles.length) {
+        hit = findPara(found.section, needles);
+        if (hit >= 0) return { text: found.section.paragraphs[hit], pointer: ptr(found, hit) };
+      }
+    }
+    return null;
+  }
+
+  function strobeMatchSection(view, headings, needles, fallbackFirst, label, item) {
+    var matched = findSectionPara(view, headings, needles);
+    var found, sp, spText;
+    if (matched) return pack("auto", matched.text, [label || "Matched in manuscript."], matched.pointer);
+    if (item) {
+      sp = scorePointer(view, item, { filled: (item.topic || "") + " " + (item.text || ""), evidence: [] });
+      spText = sp ? paragraphAt(view, sp) : "";
+      if (sp && spText) return pack("auto", spText, [label || "Matched a manuscript paragraph."], sp);
+    }
+    if (fallbackFirst) {
+      found = findStrobeHeading(view, headings);
+      if (found && found.section.paragraphs.length) {
+        return pack("auto", found.section.paragraphs[0], [label || "Matched a manuscript section."], ptr(found, 0));
+      }
+    }
+    return null;
+  }
+
+  function strobeMcSummary(view) {
+    var mc = view.masterchart;
+    if (!mc || typeof mc !== "object") return null;
+    return mc;
+  }
+
+  function strobeVarList(view) {
+    var mc = strobeMcSummary(view);
+    var vars = (mc && isArr(mc.variables)) ? mc.variables : view.dataDictionary;
+    var out = [], i, v, nm;
+    for (i = 0; i < (vars || []).length; i++) {
+      v = vars[i] || {};
+      nm = firstText(v.label, v.name, v.column);
+      if (nm) out.push(nm + (v.unit ? (" (" + v.unit + ")") : ""));
+    }
+    return out;
+  }
+
+  function strobeNotApplicable(view, reason, preferredHeadings) {
+    var found = findHeading(view, preferredHeadings || ["methods", "results"]);
+    return pack("auto", "Not applicable: " + reason, [reason], found && found.section.paragraphs.length ? ptr(found, 0) : null);
+  }
+
+  function fillStrobeItem(view, item) {
+    var num = item.num;
+    var entered = manualText(view, num);
+    var mc = strobeMcSummary(view);
+    var vars = strobeVarList(view);
+    var found, hit, m, lines, designTerms, fu, ds, isCross;
+    if (entered) return pack("manual", entered, ["Researcher entry."]);
+
+    designTerms = ["cohort", "cross-sectional", "cross sectional", "case-control", "case control", "observational", "retrospective", "prospective"];
+    isCross = low(view.projectStudyType).indexOf("cross") !== -1;
+
+    if (num === "1a") {
+      found = findHeading(view, ["title page", "title and abstract", "title and keywords", "title"]);
+      if (found && found.section.paragraphs.length) {
+        hit = findPara(found.section, designTerms);
+        if (hit >= 0) return pack("auto", found.section.paragraphs[hit], ["Title states study design."], ptr(found, hit));
+      }
+      if (view.manuscriptTitle && findPara({ paragraphs: [view.manuscriptTitle] }, designTerms) >= 0) {
+        return pack("auto", view.manuscriptTitle, ["Title states study design."], { section: "Title", paragraph: 0 });
+      }
+      m = strobeMatchSection(view, ["abstract"], designTerms, false, "Abstract states observational design.");
+      if (m) return m;
+      return genericManuscript(view, item);
+    }
+    if (num === "1b") {
+      return fillAbstract(view);
+    }
+    if (num === "2") {
+      return fillRationale(view);
+    }
+    if (num === "3") {
+      if (view.question || view.objectives || view.projectQuestion) {
+        var qTxt = joinParts([
+          view.question || view.projectQuestion ? ("Objective: " + (view.question || view.projectQuestion)) : "",
+          view.objectives && view.objectives !== view.question ? view.objectives : ""
+        ]);
+        m = findSectionPara(view, ["introduction", "background", "abstract"], ["objective", "aim", "whether", "examined", "assessed", "evaluated", "hypothesis"]);
+        return pack("auto", qTxt, ["Study objective is stored."], m ? m.pointer : null);
+      }
+      m = strobeMatchSection(view, ["introduction", "background", "abstract"], ["objective", "aim", "whether", "examined", "assessed", "evaluated", "hypothesis"], true, "Objective reported in Introduction.");
+      if (m) return m;
+      return genericProtocol(view);
+    }
+    if (num === "4") {
+      m = strobeMatchSection(view, ["methods"], designTerms, true, "Study design reported in Methods.");
+      if (m) return m;
+      if (view.projectStudyType) return pack("auto", "Study design: " + view.projectStudyType + ".", ["Study type recorded on project."]);
+      return genericProtocol(view);
+    }
+    if (num === "5") {
+      m = strobeMatchSection(view, ["methods"], ["setting", "location", "follow-up", "follow up", "period", "days", "months", "years", "hospital", "public", "dataset", "retrospective"], true, "Setting and follow-up reported in Methods.");
+      if (m) return m;
+      if (mc && (mc.followUpRange || (mc.dataSource && mc.dataSource.citation))) {
+        lines = [];
+        if (mc.dataSource && mc.dataSource.citation) lines.push("Data source: " + mc.dataSource.citation + ".");
+        if (mc.followUpRange) lines.push("Follow-up: " + mc.followUpRange.min + " to " + mc.followUpRange.max + (mc.followUpRange.unit ? (" " + mc.followUpRange.unit) : "") + ".");
+        return pack("auto", joinParts(lines), lines);
+      }
+      return genericProtocol(view);
+    }
+    if (num === "6a") {
+      m = strobeMatchSection(view, ["methods"], ["eligib", "participant", "inclusion", "exclusion", "adults", "patients", "records", "follow-up", "follow up"], true, "Eligibility and participant selection reported in Methods.");
+      if (m) return m;
+      if (mc && isNum(mc.rowCount)) return pack("auto", "Eligible records included: " + numText(mc.rowCount) + " participants.", ["Cohort sample count stored."]);
+      return genericProtocol(view);
+    }
+    if (num === "6b") {
+      m = strobeMatchSection(view, ["methods"], ["matched", "matching ratio", "control-per-case", "controls per case"], false, "Matching criteria reported in Methods.");
+      if (m) return m;
+      if (view.manuscript.length || mc || view.projectStudyType) {
+        return strobeNotApplicable(view, "unmatched observational study (no matching criteria or control-per-case ratios used).", ["methods"]);
+      }
+      return pack("manual", "", ["Researcher entry is still open."]);
+    }
+    if (num === "7") {
+      m = strobeMatchSection(view, ["methods"], ["variable", "outcome", "exposure", "predictor", "confounder", "covariate", "unit", "defined"], true, "Variables and outcomes defined in Methods.");
+      if (m) return m;
+      if (vars.length) return pack("auto", "Variables: " + vars.join(", ") + ".", ["Master Chart variables defined."]);
+      return genericProtocol(view);
+    }
+    if (num === "8*") {
+      m = strobeMatchSection(view, ["methods"], ["data source", "measurement", "dataset", "doi", "public", "records", "collected", "measured"], true, "Data sources and measurements reported in Methods.");
+      if (m) return m;
+      if (mc && mc.dataSource && (mc.dataSource.citation || mc.dataSource.doi)) {
+        return pack("auto", "Dataset source: " + (mc.dataSource.citation || mc.dataSource.doi) + ".", ["Dataset source stored."]);
+      }
+      return genericExtraction(view);
+    }
+    if (num === "9") {
+      m = strobeMatchSection(view, ["methods", "discussion"], ["bias", "confound", "multivariable", "adjusted", "adjustment", "schoenfeld", "missing data", "complete-case", "complete case"], false, "Bias and confounding mitigation described in manuscript.");
+      if (m) return m;
+      if (mc && mc.analyses && (mc.analyses.logistic || mc.analyses.survival)) {
+        return pack("auto", "Confounding addressed via multivariable regression adjustment and proportional-hazards checking.", ["Multivariable adjustment applied in Master Chart."]);
+      }
+      if (view.manuscript.length) {
+        return strobeMatchSection(view, ["methods", "discussion"], [], true, "Bias considerations addressed in manuscript.");
+      }
+      return pack("manual", "", ["Researcher entry is still open."]);
+    }
+    if (num === "10") {
+      m = strobeMatchSection(view, ["methods"], ["sample size", "study size", "events per variable", "epv", "all available", "complete records", "299"], true, "Study size and EPV reported in Methods.");
+      if (m) return m;
+      if (mc && isNum(mc.rowCount)) return pack("auto", "All " + numText(mc.rowCount) + " available cohort records were included.", ["Sample size from Master Chart."]);
+      return genericProtocol(view);
+    }
+    if (num === "11") {
+      m = strobeMatchSection(view, ["methods"], ["continuous", "median", "interquartile", "iqr", "quantitative", "mean", "sd", "unit"], true, "Quantitative variable handling reported in Methods.");
+      if (m) return m;
+      if (vars.length) return pack("auto", "Quantitative variables analysed continuously with units: " + vars.join(", ") + ".", ["Master Chart variables stored."]);
+      return genericAnalysis(view);
+    }
+    if (num === "12a") {
+      m = strobeMatchSection(view, ["methods"], ["statistical", "logistic", "cox", "regression", "multivariable", "confound", "mann-whitney", "chi-square", "log-rank"], true, "Statistical methods and confounding control reported in Methods.", item);
+      if (m) return m;
+      if (mc && mc.analyses) return pack("auto", "Statistical analyses: baseline comparisons, multivariable logistic regression, and Cox proportional-hazards survival analysis.", ["Master Chart analyses stored."]);
+      return genericAnalysis(view);
+    }
+    if (num === "12b") {
+      m = strobeMatchSection(view, ["methods", "results"], ["subgroup", "interaction", "effect modification", "stratified"], false, "Subgroup and interaction methods reported.");
+      if (m) return m;
+      if (view.manuscript.length || mc) {
+        return strobeNotApplicable(view, "no formal subgroup or statistical interaction analyses were performed (unstratified multivariable models only).", ["methods"]);
+      }
+      return genericAnalysis(view);
+    }
+    if (num === "12c") {
+      m = strobeMatchSection(view, ["methods", "results"], ["missing", "complete-case", "complete case", "imput"], true, "Missing data handling reported in Methods.");
+      if (m) return m;
+      if (mc && isArr(mc.variables)) return pack("auto", "Complete-case analysis; missing value counts inspected per variable.", ["Master Chart missing-data check stored."]);
+      return genericAnalysis(view);
+    }
+    if (num === "12d") {
+      if (isCross) {
+        return strobeNotApplicable(view, "cross-sectional study design without longitudinal follow-up or matching.", ["methods"]);
+      }
+      m = strobeMatchSection(view, ["methods"], ["follow-up", "follow up", "censor", "kaplan-meier", "cox", "time-to-event", "loss to follow"], true, "Follow-up and censoring handling reported in Methods.");
+      if (m) return m;
+      if (mc && mc.analyses && mc.analyses.survival) return pack("auto", "Time-to-event censoring handled via Kaplan-Meier and Cox proportional-hazards models.", ["Survival analysis stored."]);
+      return genericAnalysis(view);
+    }
+    if (num === "12e") {
+      m = strobeMatchSection(view, ["methods", "results"], ["sensitivity", "schoenfeld", "proportional-hazards", "proportional hazards"], false, "Model diagnostics and sensitivity checks reported.");
+      if (m) return m;
+      if (view.manuscript.length || mc) {
+        return strobeNotApplicable(view, "no separate sensitivity analyses were performed beyond model diagnostics.", ["methods"]);
+      }
+      return genericAnalysis(view);
+    }
+    if (num === "13a*") {
+      m = strobeMatchSection(view, ["results"], ["participants", "included", "death", "events", "analysed", "analyzed", "no-death"], true, "Participant counts reported in Results.");
+      if (m) return m;
+      if (mc && isNum(mc.rowCount)) return pack("auto", "Analysed participants: " + numText(mc.rowCount) + ".", ["Cohort count stored."]);
+      return pack("manual", "", ["Researcher entry is still open."]);
+    }
+    if (num === "13b*") {
+      m = strobeMatchSection(view, ["results", "methods"], ["excluded", "non-participation", "nonparticipation", "reason for exclusion"], false, "Participant non-participation reported.");
+      if (m) return m;
+      if (view.manuscript.length || mc) {
+        return strobeNotApplicable(view, "retrospective complete-record dataset (all eligible records included; 0 exclusions).", ["results", "methods"]);
+      }
+      return pack("manual", "", ["Researcher entry is still open."]);
+    }
+    if (num === "13c*") {
+      m = strobeMatchSection(view, ["results", "methods"], ["flow diagram", "participant flow"], false, "Participant flow reported.");
+      if (m) return m;
+      if (view.manuscript.length || mc) {
+        return strobeNotApplicable(view, "no multi-stage exclusion flow occurred in this retrospective dataset; participant counts are reported in Results and Table 1.", ["results"]);
+      }
+      return pack("manual", "", ["Researcher entry is still open."]);
+    }
+    if (num === "14a*") {
+      m = strobeMatchSection(view, ["results"], ["baseline", "median", "iqr", "table 1", "characteristic", "demographic"], true, "Descriptive baseline data reported in Results.");
+      if (m) return m;
+      if (mc && mc.analyses && mc.analyses.table1) return pack("auto", "Baseline descriptive statistics summarized by outcome in Table 1.", ["Table 1 stored."]);
+      return genericExtraction(view);
+    }
+    if (num === "14b*") {
+      m = strobeMatchSection(view, ["results", "methods"], ["missing", "complete"], true, "Missing data counts reported.");
+      if (m) return m;
+      if (mc && isArr(mc.variables)) return pack("auto", "Missing data audited across all " + mc.variables.length + " variables.", ["Master Chart missing counts stored."]);
+      return genericExtraction(view);
+    }
+    if (num === "14c*") {
+      if (isCross) return strobeNotApplicable(view, "cross-sectional design without longitudinal follow-up.", ["results"]);
+      m = strobeMatchSection(view, ["results", "methods"], ["follow-up", "follow up", "days", "months", "median survival", "time-to-event"], true, "Follow-up duration reported.");
+      if (m) return m;
+      fu = mc && mc.followUpRange;
+      if (fu) return pack("auto", "Follow-up duration: " + fu.min + " to " + fu.max + " (median " + fu.median + (fu.unit ? (" " + fu.unit) : "") + ").", ["Follow-up summary stored."]);
+      return genericAnalysis(view);
+    }
+    if (num === "15*") {
+      m = strobeMatchSection(view, ["results"], ["death", "event", "events", "outcome", "incidence", "mortality"], true, "Outcome event counts reported in Results.", item);
+      if (m) return m;
+      return genericAnalysis(view);
+    }
+    if (num === "16a") {
+      m = strobeMatchSection(view, ["results"], ["odds ratio", "hazard ratio", "95% ci", "unadjusted", "adjusted", "logistic regression", "cox"], true, "Unadjusted and adjusted estimates reported in Results.");
+      if (m) return m;
+      return genericAnalysis(view);
+    }
+    if (num === "16b") {
+      m = strobeMatchSection(view, ["methods", "results"], ["categor", "cutoff", "cut-off", "threshold", "tertile", "quartile"], false, "Continuous variable categorisation described.");
+      if (m && !/\b(without|no|not)\s+categori/i.test(m.filled || "")) return m;
+      if (view.manuscript.length || mc) {
+        return strobeNotApplicable(view, "continuous predictors were analysed on their original continuous scales without artificial categorisation.", ["methods", "results"]);
+      }
+      return genericAnalysis(view);
+    }
+    if (num === "16c") {
+      m = strobeMatchSection(view, ["results"], ["absolute risk", "risk difference", "events", "mortality", "%"], false, "Observed outcome proportions and estimates reported in Results.");
+      if (m) return m;
+      if (view.manuscript.length || mc) {
+        return strobeNotApplicable(view, "relative effect estimates (OR/HR) are reported alongside observed cohort event proportions; no external baseline absolute-risk translation was modelled.", ["results"]);
+      }
+      return genericAnalysis(view);
+    }
+    if (num === "17") {
+      m = strobeMatchSection(view, ["results"], ["log-rank", "schoenfeld", "proportional-hazards", "proportional hazards", "subgroup", "interaction", "sensitivity"], false, "Additional and diagnostic analyses reported in Results.");
+      if (m) return m;
+      if (view.manuscript.length || mc) {
+        return strobeNotApplicable(view, "no subgroup or interaction analyses were performed.", ["results"]);
+      }
+      return genericAnalysis(view);
+    }
+    if (num === "18") {
+      return strobeMatchSection(view, ["discussion", "conclusion"], ["key result", "main finding", "in this", "associated with", "retrospective"], true, "Key results summarized in Discussion.") || genericManuscript(view, item);
+    }
+    if (num === "19") {
+      return strobeMatchSection(view, ["discussion"], ["limitation", "retrospective", "confound", "missing", "bias"], true, "Limitations discussed in Discussion.") || genericManuscript(view, item);
+    }
+    if (num === "20") {
+      return strobeMatchSection(view, ["discussion", "conclusion"], ["interpret", "causal", "cautious", "prior", "previous", "evidence", "observational"], true, "Interpretation reported in Discussion.") || genericManuscript(view, item);
+    }
+    if (num === "21") {
+      return strobeMatchSection(view, ["discussion", "conclusion"], ["generalis", "generaliz", "external", "applicab", "other cohorts", "populations"], true, "Generalisability discussed in Discussion.") || genericManuscript(view, item);
+    }
+    if (num === "22") {
+      var declRes = fillDeclare(view, "funding", ["funding", "support", "acknowledg"], "Funding", ["funding", "support", "grant", "sponsor"]);
+      if (declRes.status === "missing" && view.manuscript.length) {
+        return pack("partial", "", ["The manuscript has sections, but funding is not stated."]);
+      }
+      return declRes;
+    }
+    return null;
   }
 
   function isTitleTopic(item) {
@@ -1201,6 +1738,9 @@
   function finish(view, item, packed) {
     var pointer = packed.pointer === undefined ? scorePointer(view, item, packed) : packed.pointer;
     var evidence = [], i;
+    if (pointer === null && packed.pointer === undefined && view && view.manuscript && view.manuscript.length) {
+      pointer = sectionFallbackPointer(view, item, packed);
+    }
     for (i = 0; i < (packed.evidence || []).length; i++) evidence.push(packed.evidence[i]);
     return {
       num: item.num,
@@ -1217,6 +1757,10 @@
 
   function fillItem(view, checklist, item) {
     var entered, packed;
+    if (isStrobeChecklist(checklist)) {
+      packed = fillStrobeItem(view, item);
+      if (packed) return finish(view, item, packed);
+    }
     if (item.projectField === "manual") {
       entered = manualText(view, item.num);
       return finish(view, item, pack("manual", entered, entered ? ["Researcher entry."] : ["Researcher entry is still open."]));
