@@ -381,7 +381,8 @@ try {
       "localStorage.setItem('smd_research_state_v1',JSON.stringify({activeProjectId:'" + p.pid + "',projects:[{id:'" + p.pid + "',serverId:'" + p.pid + "',title:'My thesis project',studyType:'Thesis topic search',role:'owner'}]}));" +
       "localStorage.setItem('smd_rmd_topic_intake_v1_" + p.pid + "'," + JSON.stringify(JSON.stringify(p.intake)) + ");" +
       "if(SMD_RESEARCH.store&&SMD_RESEARCH.store.init)SMD_RESEARCH.store.init();1");
-    await ev("SMD_RESEARCH.open({projectId:'" + p.pid + "'});1");
+    await ev("(function(){var b=document.getElementById('smdBootSplash');if(b)b.style.display='none';return 1})()");
+  await ev("SMD_RESEARCH.open({projectId:'" + p.pid + "'});1");
     ok(id + " ResearchMD overlay is visible", await until("(function(){var r=document.querySelector('#researchMD');return !!r && !r.hasAttribute('hidden') && getComputedStyle(r).display !== 'none'})()", 10000));
     await ev("SMD_RESEARCH.navigate('topic',{projectId:'" + p.pid + "'});1");
     ok(id + " intake resumes with the persona answers", await until("/What are you studying/.test((document.querySelector('.rmd-topic-q')||{}).innerText||'')", 10000));
