@@ -106,21 +106,24 @@
       var b = box(host); if (!b) return;
       var html = '<section class="pn-yq-note"><p><b>Recall papers, not official ones.</b> NBEMS does not publish NEET-SS papers. These sets were put together from memory after each exam, so wording can differ from the real paper.</p></section>' +
         '<div class="pn-group">' + S.ix.papers.map(function (p) {
-          return '<button type="button" class="pn-row pn-yq-row" data-act="ys-paper" data-v="' + e(p.id) + '"><span class="pn-rb"><b>' + e(paperTitle(p)) + "</b><small>" + host.fmt(p.n) + ' questions</small></span><span class="pn-yq-kind">Recall</span>' + host.ico("chev") + "</button>";
+          var dn = !!(host.doneAt && host.doneAt("ys:" + p.id));
+          return '<button type="button" class="pn-row pn-yq-row' + (dn ? " pn-isdone" : "") + '" data-act="ys-paper" data-v="' + e(p.id) + '"><span class="pn-rb"><b>' + e(paperTitle(p)) + "</b><small>" + host.fmt(p.n) + " questions" + (dn ? " · Done" : "") + '</small></span><span class="pn-yq-kind">Recall</span>' + (dn && host.doneTick ? host.doneTick(true) : "") + host.ico("chev") + "</button>";
         }).join("") + "</div>" +
         '<div class="pn-group"><button type="button" class="pn-row" data-act="ys-all"><span class="pn-rb"><b>All ' + host.fmt(S.items.length) + ' questions</b><small>Practise every set together</small></span>' + host.ico("chev") + "</button>" +
         '<button type="button" class="pn-row" data-act="ys-an"><span class="pn-rb"><b>PYQ analysis</b><small>Topics, frequency, importance</small></span>' + host.ico("chev") + "</button></div>";
       b.innerHTML = html;
     }, function () { failed(host); });
   }
-  function runList(host, list, kind, title) {
+  // o: { doneKey, onDone } for the done ticks (prep.js runQuestions), or nothing.
+  function runList(host, list, kind, title, o) {
     if (!list.length) return host.toast("No questions to show here yet.");
+    o = o || {};
     if (kind === "exam") {
       var n = list.length, mock = host.mockOf("neet-ss", "neet-ss") || { n: 100, min: 150, plus: 1, minus: 0.25, label: "NEET-SS pattern" };
       var lim = Math.round(n * mock.min * 60 / mock.n);
-      return host.run(host.shuffle(list.slice()), "exam", title, { limit: lim, scheme: { plus: mock.plus, minus: mock.minus, label: mock.label } });
+      return host.run(host.shuffle(list.slice()), "exam", title, { limit: lim, scheme: { plus: mock.plus, minus: mock.minus, label: mock.label }, doneKey: o.doneKey, onDone: o.onDone });
     }
-    host.run(list.slice(), "study", title);
+    host.run(list.slice(), "study", title, { doneKey: o.doneKey, onDone: o.onDone });
   }
   function renderPaper(host, pid) {
     var p = null; S.ix.papers.forEach(function (x) { if (x.id === pid) p = x; });
@@ -190,7 +193,8 @@
         (c >= 1 && c <= DAYS ? '<button type="button" class="pn-btn pri" data-act="ys-pday" data-v="' + c + '">' + host.ico("play") + " Open today: " + e(short(ys.days[c - 1].dom)) + "</button>" : "") +
         (missed.length ? '<button type="button" class="pn-btn" data-act="ys-pday" data-v="' + missed[0].n + '">Catch up on the first missed day</button>' : "") + "</section>" +
         '<h2 class="pn-sec">All 30 days</h2><div class="pn-group">' + ys.days.map(function (d) {
-          return '<button type="button" class="pn-row" data-act="ys-pday" data-v="' + d.n + '"><span class="pn-rb"><b>Day ' + d.n + " · " + e(d.dom) + "</b><small>" + (d.k === "test" ? d.q + " questions, timed" : d.tp.length + " topics · " + d.q + " questions") + '</small></span><span class="pn-yq-kind">' + STAT[stat(ys, d.n, td)] + "</span>" + host.ico("chev") + "</button>";
+          var sd = stat(ys, d.n, td), dn = sd === "done";
+          return '<button type="button" class="pn-row' + (dn ? " pn-isdone" : "") + '" data-act="ys-pday" data-v="' + d.n + '"><span class="pn-rb"><b>Day ' + d.n + " · " + e(d.dom) + "</b><small>" + (d.k === "test" ? d.q + " questions, timed" : d.tp.length + " topics · " + d.q + " questions") + "</small></span>" + (dn && host.doneTick ? host.doneTick(true) : STAT[sd] ? '<span class="pn-yq-kind">' + STAT[sd] + "</span>" : "") + host.ico("chev") + "</button>";
         }).join("") + '</div><button type="button" class="pn-btn" data-act="ys-prestart">Restart from today</button>';
     }, function () { failed(host); });
   }
@@ -222,7 +226,7 @@
     if (a === "ys-dom") return need(function () { host.push(function () { renderDomain(host, v); }); });
     if (a === "ys-must") return need(function () { host.push(function () { renderMust(host); }); });
     if (a === "ys-all") return need(function () { runList(host, S.items, "study", "Medical Oncology PYQs"); });
-    if (a === "ys-start") return need(function () { var p = S.ix.papers.filter(function (x) { return x.id === v; })[0]; runList(host, byIds(S.items, p.items), k, paperTitle(p) + " (recall)"); });
+    if (a === "ys-start") return need(function () { var p = S.ix.papers.filter(function (x) { return x.id === v; })[0]; runList(host, byIds(S.items, p.items), k, paperTitle(p) + " (recall)", { doneKey: "ys:" + p.id }); });
     if (a === "ys-pdom") return need(function () { runList(host, inDomain(S.items, v), k, v); });
     if (a === "ys-pmust") return need(function () { runList(host, mustItems(S.items, S.ix.analysis), k, "Must-do topics"); });
     if (a === "ys-plan") return need(function () { host.push(function () { renderPlan(host); }); });
@@ -231,7 +235,8 @@
     if (a === "ys-pday") return need(function () { host.push(function () { renderDay(host, +v); }); });
     if (a === "ys-tick") { var tk = ticks(host); if (tk[v]) delete tk[v]; else tk[v] = 1; host.save(); var row = b.closest && b.closest(".pn-yq-trow"); if (row) { row.classList.toggle("on", !!tk[v]); b.setAttribute("aria-pressed", String(!!tk[v])); } var big = host.root() && host.root().querySelector(".pn-big"); if (big && S.ix && /done$/.test(big.textContent)) big.textContent = S.ix.analysis.mustDo.filter(function (t) { return tk[t.dom + "|" + t.name]; }).length + " of " + S.ix.analysis.mustDo.length + " done"; return; }
     if (a === "ys-pdone") { var y = planOf(host); if (!y) return; y.done = y.done || {}; if (y.done[v]) delete y.done[v]; else y.done[v] = 1; host.save(); if (G.PREP_NATIVE) G.PREP_NATIVE.changed(); return need(function () { renderDay(host, +v); }); }
-    if (a === "ys-pgo") return need(function () { var y = planOf(host), d = y && y.days[+v - 1]; if (d) runList(host, itemsOfDay(S.items, S.ix.analysis, d), k, "Day " + v + " · " + d.dom); });
+    // A day's questions all done (or its test submitted) ticks the day by itself; "Mark day done" stays for a manual tick.
+    if (a === "ys-pgo") return need(function () { var y = planOf(host), d = y && y.days[+v - 1]; if (d) runList(host, itemsOfDay(S.items, S.ix.analysis, d), k, "Day " + v + " · " + d.dom, { onDone: function () { var y2 = planOf(host); if (!y2 || y2.start !== y.start) return; y2.done = y2.done || {}; y2.done[v] = 1; host.save(); if (G.PREP_NATIVE) G.PREP_NATIVE.changed(); } }); });
   }
   G.PREP_PYQSS = { homeRow: homeRow, warm: warm, act: act, notice: notice, _pure: PURE };
 })(typeof window !== "undefined" ? window : this);

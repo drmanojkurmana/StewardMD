@@ -281,6 +281,12 @@ html.smd-low-power .pn-root .pn-mgx-reel i.q { transform: none; }
 .pn-root .pn-stars svg { width: 14px; height: 14px; }
 .pn-root .pn-st { flex: 0 0 auto; padding: 4px 9px; border-radius: var(--pn-r-pill); background: var(--pn-s1); font-size: 12px; font-weight: 650; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
 .pn-root .pn-st.done { background: var(--pn-ok-bg); color: var(--pn-ok); }
+/* Done ticks (owner 2026-11-28): a read lesson, a done paper, subject set or plan day shows a filled check before its
+   chevron; the row still opens to redo. .pn-donel is the "Done on ..." line on a paper's panel. */
+.pn-root .pn-donetk { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--pn-ok); color: var(--pn-card); }
+.pn-root .pn-donetk svg { width: 15px; height: 15px; stroke-width: 3; }
+.pn-root .pn-donel { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; padding: 8px 12px; border-radius: 12px; background: var(--pn-ok-bg); color: var(--pn-ok); font-size: 14px; font-weight: 600; }
+.pn-root .pn-donel svg { flex: 0 0 auto; width: 16px; height: 16px; }
 
 /* ---- panels and buttons ---- */
 .pn-root .pn-panel { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; border-radius: var(--pn-r-lg); background: var(--pn-card); border: 1px solid var(--pn-edge); }
@@ -2233,4 +2239,3 @@ body.dark .pn-root .pn-proto-sheet .pn-sheet-act .pn-btn {
 @media (prefers-reduced-motion: reduce) {
   .pn-root .pn-why-chip { transition: none; }
 }
-

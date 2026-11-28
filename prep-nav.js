@@ -310,7 +310,7 @@
         }).join("") + "</div>" : "") +
         (with_.length ? '<h2 class="pn-sec">Subjects</h2><div class="pn-group">' + with_.map(function (sb) {
           var n = c.n[sb.id], d = c.d[sb.id];
-          return host.row("l-subject", host.subjIco(sb.id), host.tx(sb.name), host.fmt(n) + (n === 1 ? " lesson" : " lessons") + (d ? " · " + host.fmt(d) + " finished" : ""), ' data-s="' + esc(sb.id) + '" style="--h:' + host.subjHue(sb.id) + '"');
+          return host.row("l-subject", host.subjIco(sb.id), host.tx(sb.name), host.fmt(n) + (n === 1 ? " lesson" : " lessons") + (d ? (d >= n ? " · all read" : " · " + host.fmt(d) + " read") : ""), ' data-s="' + esc(sb.id) + '" style="--h:' + host.subjHue(sb.id) + '"', n > 0 && d >= n);
         }).join("") + "</div>" : "");
     }
     host.paint(head + '<div class="pn-body pn-learn" id="pnLearn">' + body + "</div>");
