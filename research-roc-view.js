@@ -41,7 +41,13 @@
 
   function helpers(h) {
     h = h || {};
-    return { esc: h.esc || defEsc, fmt: h.fmt || defFmt, pStr: h.pStr || defP, pGloss: h.pGloss || function () { return ""; } };
+    return {
+      esc: h.esc || defEsc,
+      fmt: h.fmt || defFmt,
+      pStr: h.pStr || defP,
+      pGloss: h.pGloss || function () { return ""; },
+      colLabel: h.colLabel || function (s) { return String(s == null ? "" : s); }
+    };
   }
 
   function stats() { return G && G.SMD_RESEARCH_STATS; }
@@ -73,10 +79,11 @@
     return s;
   }
 
-  function aucGloss(t, r) {
+  function aucGloss(t, r, H) {
     if (t.auc == null || !isFinite(t.auc)) return "";
     var word = t.direction === ">" ? "lower" : "higher";
-    return "Pick one person with " + r.positiveLevel + " and one without at random: " + t.name + " is " + word +
+    var name = H && H.colLabel ? H.colLabel(t.name) : t.name;
+    return "Pick one person with " + r.positiveLevel + " and one without at random: " + name + " is " + word +
       " in the person with " + r.positiveLevel + " " + Math.round(t.auc * 100) + "% of the time (50% is a coin toss).";
   }
 
@@ -120,7 +127,7 @@
       }
       var ly = y0 + 10 + g * 34;
       out += '<line x1="346" y1="' + ly + '" x2="366" y2="' + ly + '" stroke="' + color + '" stroke-width="3"/>';
-      out += '<text x="372" y="' + (ly + 4) + '" font-size="11" fill="var(--rmd-ink, currentColor)">' + H.esc(shorten(t.name, 20)) + '</text>';
+      out += '<text x="372" y="' + (ly + 4) + '" font-size="11" fill="var(--rmd-ink, currentColor)">' + H.esc(shorten(H.colLabel(t.name), 20)) + '</text>';
       out += '<text x="372" y="' + (ly + 18) + '" font-size="10" fill="var(--rmd-mut)">AUC ' + H.fmt(t.auc, 2) + '</text>';
     }
     var ny = y0 + 10 + result.tests.length * 34;
@@ -141,10 +148,10 @@
 
   function testCard(t, r, H) {
     var h = '<div class="rmd-card rmd-mc-result">';
-    h += '<h3>' + H.esc(t.name) + '</h3>';
+    h += '<h3>' + H.esc(H.colLabel(t.name)) + '</h3>';
     h += '<p class="rmd-mc-stat">' + H.esc(aucLine(t, H)) + '</p>';
     var b = band(t.auc);
-    var gl = aucGloss(t, r);
+    var gl = aucGloss(t, r, H);
     if (gl) h += '<p class="rmd-mc-gloss">' + H.esc(gl) + (b ? " Usually called " + H.esc(b) + "." : "") + '</p>';
     h += '<p class="rmd-mc-gloss">n = ' + t.n + ' (' + t.nCases + ' ' + H.esc(r.positiveLevel) + ', ' + t.nControls + ' ' + H.esc(r.negativeLevel) + ').' +
       (t.dropped > 0 ? ' ' + t.dropped + ' rows were left out (missing values).' : '') + '</p>';
@@ -178,7 +185,7 @@
 
   function comparisonCard(c, H) {
     var h = '<div class="rmd-card rmd-mc-result">';
-    h += '<h3>' + H.esc(c.a) + ' vs ' + H.esc(c.b) + '</h3>';
+    h += '<h3>' + H.esc(H.colLabel(c.a)) + ' vs ' + H.esc(H.colLabel(c.b)) + '</h3>';
     if (c.error) {
       h += '<p class="rmd-mc-gloss">Could not compare: ' + H.esc(String(c.error).replace(/^research:\s*/i, "")) + '</p></div>';
       return h;
@@ -196,7 +203,7 @@
 
   function resultsHtml(result, h) {
     var H = helpers(h);
-    var out = '<p class="rmd-mc-stat">Condition: ' + H.esc(result.truth) + ' (positive = ' + H.esc(result.positiveLevel) + ').</p>';
+    var out = '<p class="rmd-mc-stat">Condition: ' + H.esc(H.colLabel(result.truth)) + ' (positive = ' + H.esc(result.positiveLevel) + ').</p>';
     out += '<div class="rmd-card rmd-mc-result"><h3>ROC curve</h3>' + svg(result, H) +
       '<p class="rmd-mc-gloss">The closer a curve bends to the top left corner, the better the test. The dashed line is a coin toss.</p></div>';
     var i;
@@ -220,11 +227,11 @@
     var parts = [], i;
     var t0 = result.tests[0];
     if (!t0) return "";
-    parts.push("We assessed how well " + (result.tests.length === 1 ? t0.name : result.tests.map(function (t) { return t.name; }).join(", ")) +
-      " identified " + result.positiveLevel + " (" + result.truth + ") using ROC curves; the 95% CI of each AUC used the DeLong method.");
+    parts.push("We assessed how well " + (result.tests.length === 1 ? H.colLabel(t0.name) : result.tests.map(function (t) { return H.colLabel(t.name); }).join(", ")) +
+      " identified " + result.positiveLevel + " (" + H.colLabel(result.truth) + ") using ROC curves; the 95% CI of each AUC used the DeLong method.");
     for (i = 0; i < result.tests.length; i++) {
       var t = result.tests[i];
-      var s = t.name + " had an " + aucLine(t, H).replace(", DeLong", "") + " in " + t.n + " patients (" + t.nCases + " with " + result.positiveLevel + ").";
+      var s = H.colLabel(t.name) + " had an " + aucLine(t, H).replace(", DeLong", "") + " in " + t.n + " patients (" + t.nCases + " with " + result.positiveLevel + ").";
       var bs = bestSentence(t, result, H);
       if (bs) s += " " + bs;
       parts.push(s);
@@ -233,7 +240,7 @@
     for (i = 0; i < cs.length; i++) {
       var c = cs[i];
       if (c.error || c.p == null) continue;
-      parts.push("The AUC of " + c.a + " and " + c.b + " differed by " + H.fmt(c.diff, 3) +
+      parts.push("The AUC of " + H.colLabel(c.a) + " and " + H.colLabel(c.b) + " differed by " + H.fmt(c.diff, 3) +
         (c.ciLower != null ? " (95% CI " + H.fmt(c.ciLower, 3) + " to " + H.fmt(c.ciUpper, 3) + ")" : "") +
         " on the " + c.n + " patients with both values (paired DeLong test, " + H.pStr(c.p) + ").");
     }
@@ -242,10 +249,10 @@
 
   function manuscriptText(result, h) {
     var H = helpers(h);
-    var lines = ["ROC analysis for " + result.positiveLevel + " (" + result.truth + ")."];
+    var lines = ["ROC analysis for " + result.positiveLevel + " (" + H.colLabel(result.truth) + ")."];
     for (var i = 0; i < result.tests.length; i++) {
       var t = result.tests[i];
-      var s = t.name + ": n = " + t.n + " (" + t.nCases + " " + result.positiveLevel + ", " + t.nControls + " " + result.negativeLevel + "), " + aucLine(t, H) + ".";
+      var s = H.colLabel(t.name) + ": n = " + t.n + " (" + t.nCases + " " + result.positiveLevel + ", " + t.nControls + " " + result.negativeLevel + "), " + aucLine(t, H) + ".";
       var bs = bestSentence(t, result, H);
       if (bs) s += " " + bs + " TP " + t.best.tp + ", FP " + t.best.fp + ", FN " + t.best.fn + ", TN " + t.best.tn + ".";
       lines.push(s);
@@ -254,7 +261,7 @@
     for (var j = 0; j < cs.length; j++) {
       var c = cs[j];
       if (c.error || c.p == null) continue;
-      lines.push(c.a + " vs " + c.b + ": AUC difference " + H.fmt(c.diff, 3) +
+      lines.push(H.colLabel(c.a) + " vs " + H.colLabel(c.b) + ": AUC difference " + H.fmt(c.diff, 3) +
         (c.ciLower != null ? " (95% CI " + H.fmt(c.ciLower, 3) + " to " + H.fmt(c.ciUpper, 3) + ")" : "") +
         ", paired DeLong " + H.pStr(c.p) + ", n = " + c.n + ".");
     }

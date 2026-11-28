@@ -369,3 +369,56 @@ test("fill reads manuscript title and section aliases for non-PRISMA checklists"
   assert.equal(filled.counts.auto, 3);
   assert.equal(filled.counts.missing, 0);
 });
+
+test("non-PRISMA checklist matches manuscript paragraphs when runs and protocol are absent", function () {
+  const strobeMini = checklistFrom("strobe", "STROBE", [
+    ["Methods", "12a", "Statistical methods", "Describe all statistical methods, including approaches used to control for confounding.", "analysis"],
+    ["Results", "15*", "Outcome data", "Report outcome event counts or summary measures.", "analysis"],
+    ["Methods", "5", "Setting", "Describe study settings, locations, and dates of recruitment.", "protocol"]
+  ]);
+  const snap = {
+    manuscript: {
+      sections: [
+        { heading: "Statistical methods", paragraphs: ["Statistical methods included multivariable logistic regression and Cox proportional hazards models to control for confounding."] },
+        { heading: "Outcome data", paragraphs: ["Outcome data included 96 death events among 299 participants."] }
+      ]
+    }
+  };
+  const filled = CHECK.fill(strobeMini, snap);
+  assert.equal(byNum(filled, "12a").status, "auto");
+  assert.equal(byNum(filled, "15*").status, "auto");
+  assert.equal(byNum(filled, "5").status, "missing");
+});
+
+test("PRISMA RoB deduplicates identical assessor rows and STROBE Discussion aliases match without falsely claiming Funding", function () {
+  const prismaRob = checklistFrom("prisma2020", "PRISMA 2020", [
+    ["Results", "18", "Risk of bias in studies", "Present risk of bias judgments.", "rob"]
+  ]);
+  const dupRob = CHECK.fill(prismaRob, {
+    rob: [
+      { citation: "PMID 23023559", tool: "rob2", overall: "low" },
+      { citation: "PMID 23023559", tool: "rob2", overall: "low" },
+      { citation: "PMID 35241023", tool: "rob2", overall: "some_concerns" }
+    ]
+  });
+  const r18 = byNum(dupRob, "18");
+  assert.equal(r18.status, "auto");
+  assert.equal(r18.filled.split("PMID 23023559").length - 1, 1, "identical RoB row appears once");
+  assert.ok(r18.filled.indexOf("PMID 35241023: some_concerns (rob2).") !== -1);
+
+  const strobeDisc = checklistFrom("strobe", "STROBE", [
+    ["Discussion", "18", "Key results", "Summarize the main findings.", "manuscript"],
+    ["Discussion", "19", "Limitations", "Discuss limitations.", "manuscript"],
+    ["Other information", "22", "Funding", "State funding sources.", "manuscript"]
+  ]);
+  const discFilled = CHECK.fill(strobeDisc, {
+    manuscript: {
+      sections: [
+        { heading: "Discussion", paragraphs: ["In this cohort, age and creatinine predicted mortality."] }
+      ]
+    }
+  });
+  assert.equal(byNum(discFilled, "18").status, "auto");
+  assert.equal(byNum(discFilled, "19").status, "auto");
+  assert.equal(byNum(discFilled, "22").status, "partial", "Funding should not be falsely marked auto from Discussion");
+});

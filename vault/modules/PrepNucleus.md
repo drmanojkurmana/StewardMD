@@ -67,7 +67,7 @@ FSRS-6 spaced review through `specialty-core.js`. Students can also turn their o
 - Share IDs: `prep-ids.js` + `prep-ids.css` (optional), `tools/prep-ids.mjs` (fetch, build, verify, publish the
   `v1/ids/` index). See "Share IDs".
 
-## Study buddy looks, energy, redeem cheer, daily nudge (2026-11-28, `?v=prep204`)
+## Study buddy looks, energy, redeem cheer, daily nudge (2026-11-28, `?v=prep205`)
 Owner (for a friend): "more active and motile, engaging; encouraging when right or when old ones which were wrong are
 now right; 5 more variants, very active, funny; small settings; remind once a day until used, then never".
 - **Looks** (`prep-mascot.js LOOKS`, `PREP_MASCOT.looks/lookOf/thumb`): Nucleo (nucleus, cap), Pulse (heart, ENT head
@@ -106,6 +106,13 @@ Mark for review in tests and practice.
   Result review gains a "Marked" filter when any question was marked.
 - **Tests:** `test/prep-done.test.mjs`; `test/run-prep-pyq-ui.mjs` (Mark beside Next, Marked filter, Done on line, list
   tick). The pyq/tools/lessons UI runners had 5/3/41 failures before this change in this container (same list after).
+
+## Focus (2026-11-28, `prep-focus.js`, loader `prep203`, branch `feat/prep-focus`)
+Owner: Regain-like focus timer with app blocking. Flag `smd_prep_focus` default OFF. Replaces the Play Focus room row when
+on. Timer / Pomodoro / Stopwatch, goal ring, answers during a session counted and tagged by subject, Leave early? sheet,
+summary, timeline, week, recent. App blocking through the native `SmdFocus` plugin (iOS built in a Mac session; JS fails
+open without it). Strict mode is a Pro extra once `smd_prep_pro_enforce` is on. Brief and plugin contract:
+[[plans/PrepNucleus-Focus]]. Tests: `test/prep-focus.test.mjs`, `test/run-prep-focus-ui.mjs`. Not seen on a phone yet.
 
 ## Startup clip (2026-11-26, `prep-startup.js?v=pnstart3`, loader `prep199`)
 Owner supplied two silent intro clips (cosmos to cell to logo on cream). `prep/startup/prep-startup-v.mp4` (1512x2688,

@@ -118,28 +118,52 @@ export async function checklistSnapshot(ctx, projectId) {
     snapshot.prisma = copy;
   }
 
-  const extractions = (await db.prepare("SELECT e.status, e.fields_json, s.label FROM research_extractions e JOIN research_studies s ON s.id=e.study_id WHERE e.project_id=? ORDER BY e.updated_ts ASC, e.id ASC")
+  const extractions = (await db.prepare("SELECT e.study_id, e.status, e.fields_json, s.label FROM research_extractions e JOIN research_studies s ON s.id=e.study_id WHERE e.project_id=? ORDER BY e.updated_ts ASC, e.id ASC")
     .bind(projectId).all()).results || [];
-  if (extractions.length) {
-    snapshot.extractions = extractions.map((row) => {
-      const fields = parseJson(row.fields_json, {});
-      const item = { verified: row.status === "verified" };
-      if (row.label) item.citation = row.label;
-      if (fields && typeof fields === "object" && !Array.isArray(fields) && Object.keys(fields).length) item.characteristics = fields;
-      if (fields && fields.effect != null) item.effect = fields.effect;
-      return item;
-    });
+  const extractedStudyIds = new Set();
+  const extItems = extractions.map((row) => {
+    if (row.study_id) extractedStudyIds.add(row.study_id);
+    const fields = parseJson(row.fields_json, {});
+    const item = { verified: row.status === "verified" };
+    if (row.label) item.citation = row.label;
+    if (fields && typeof fields === "object" && !Array.isArray(fields) && Object.keys(fields).length) item.characteristics = fields;
+    if (fields && fields.effect != null) item.effect = fields.effect;
+    return item;
+  });
+  const verifiedStudies = (await db.prepare("SELECT id, label, measure, inputs_json, quote, verified FROM research_studies WHERE project_id=? AND verified=1 ORDER BY updated_ts ASC, id ASC")
+    .bind(projectId).all()).results || [];
+  for (const st of verifiedStudies) {
+    if (extractedStudyIds.has(st.id)) continue;
+    const inp = parseJson(st.inputs_json, {});
+    const item = { verified: true };
+    if (st.label) item.citation = st.label;
+    if (st.quote) item.characteristics = { quote: st.quote };
+    if (inp && typeof inp.effect === "number" && Number.isFinite(inp.effect)) {
+      item.effect = {
+        estimate: inp.effect,
+        ciLower: typeof inp.ciLower === "number" ? inp.ciLower : null,
+        ciUpper: typeof inp.ciUpper === "number" ? inp.ciUpper : null,
+      };
+    }
+    extItems.push(item);
   }
+  if (extItems.length) snapshot.extractions = extItems;
 
-  const rob = (await db.prepare("SELECT r.tool, r.overall, s.label FROM research_rob_assessments r JOIN research_studies s ON s.id=r.study_id WHERE r.project_id=? ORDER BY r.created_ts ASC, r.id ASC")
+  const rob = (await db.prepare("SELECT r.study_id, r.tool, r.overall, s.label FROM research_rob_assessments r JOIN research_studies s ON s.id=r.study_id WHERE r.project_id=? ORDER BY r.created_ts ASC, r.id ASC")
     .bind(projectId).all()).results || [];
   if (rob.length) {
-    snapshot.rob = rob.map((row) => {
+    const seenRob = new Set();
+    const robItems = [];
+    for (const row of rob) {
+      const k = String(row.study_id || row.label || "") + "|" + String(row.tool || "") + "|" + String(row.overall || "");
+      if (seenRob.has(k)) continue;
+      seenRob.add(k);
       const item = { tool: row.tool };
       if (row.label) item.citation = row.label;
       if (row.overall) item.overall = row.overall;
-      return item;
-    });
+      robItems.push(item);
+    }
+    snapshot.rob = robItems;
   }
 
   const runs = (await db.prepare("SELECT * FROM research_runs WHERE project_id=? ORDER BY created_ts ASC, id ASC").bind(projectId).all()).results || [];

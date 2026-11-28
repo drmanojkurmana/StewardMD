@@ -446,4 +446,18 @@ test("checklists: list, alias, 404, snapshot from real rows, manual round trip",
   assert.equal((await call(env, "PUT", "v1/projects/" + pid + "/checklist-manual/missing", "tok-bob",
     { num: "1a", text: "x" })).http, 404);
   assert.equal((await call(env, "GET", "v1/projects/" + pid + "/checklist-manual/consort", "tok-eve")).http, 404);
+
+  /* Verified research_studies provide extractions fallback and duplicate RoB rows collapse. */
+  const p2 = await makeProject(env, "Studies fallback project");
+  const p2id = p2.id;
+  sql(env).prepare("INSERT INTO research_studies (id,project_id,label,measure,inputs_json,quote,verified,created_ts,updated_ts) VALUES ('stf1',?,'PMID 23023559','RR',?,?,1,?,?)")
+    .run(p2id, JSON.stringify({ effect: 0.266, ciLower: 0.09, ciUpper: 0.788 }), "TXA reduced PPH.", now, now);
+  sql(env).prepare("INSERT INTO research_rob_assessments (id,project_id,study_id,tool,assessor_uid,overall,created_ts) VALUES ('rf1',?,'stf1','rob2','u-alice','low',?)").run(p2id, now);
+  sql(env).prepare("INSERT INTO research_rob_assessments (id,project_id,study_id,tool,assessor_uid,overall,created_ts) VALUES ('rf2',?,'stf1','rob2','u-bob','low',?)").run(p2id, now);
+  const snap2 = await call(env, "GET", "v1/projects/" + p2id + "/checklist-snapshot", "tok-alice");
+  assert.equal(snap2.http, 200);
+  assert.equal(snap2.snapshot.extractions.length, 1);
+  assert.equal(snap2.snapshot.extractions[0].citation, "PMID 23023559");
+  assert.equal(snap2.snapshot.extractions[0].effect.estimate, 0.266);
+  assert.equal(snap2.snapshot.rob.length, 1);
 });

@@ -69,6 +69,8 @@
     serverSugs: {},
     serverRuns: {},
     runsFetched: {},
+    gradesFetched: {},
+    syncTimers: {},
     runsLoading: false,
     runsError: null
   };
@@ -180,6 +182,135 @@
       st.runsError = err || { message: "Could not load saved runs." };
       render(container);
     });
+  }
+
+  function gradePayload(a, run) {
+    var serverRunId = (run && (run.serverId || run.id)) || "";
+    var payload = {
+      runId: serverRunId,
+      outcome: String(a.outcome || "").replace(/^\s+|\s+$/g, "") || ((run.measure || "RR") + " outcome"),
+      design: a.design === "observational" ? "observational" : "rct"
+    };
+    var i, key, br, midVal;
+    for (i = 0; i < DOMAIN_DEFS.length; i++) {
+      key = DOMAIN_DEFS[i].key;
+      payload[key] = {
+        level: a.domains[key].level,
+        reason: a.domains[key].reason || "",
+        by: a.reviewer || defaultReviewer()
+      };
+    }
+    if (payload.design === "observational") {
+      payload.upgrades = {};
+      for (i = 0; i < UPGRADE_DEFS.length; i++) {
+        key = UPGRADE_DEFS[i].key;
+        payload.upgrades[key] = {
+          levels: Number(a.upgrades[key].levels) || 0,
+          reason: a.upgrades[key].reason || "",
+          by: a.reviewer || defaultReviewer()
+        };
+      }
+    }
+    br = parseFloat(a.baselineRisk);
+    if (isFinite(br) && br >= 0 && br <= 1000) payload.baselineRisk = br;
+    midVal = parseFloat(a.mid);
+    if (isFinite(midVal)) payload.mid = midVal;
+    return payload;
+  }
+
+  function syncGradeToServer(project, run, immediate) {
+    if (!canUseServer(project) || !run) return Promise.resolve(null);
+    var a = getAssessment(project.id, run);
+    var res = computeGrade(a, run);
+    if (!res.ok) return Promise.resolve(null);
+    var serverRunId = run.serverId || run.id;
+    if (!serverRunId || /^tut_/.test(String(serverRunId))) return Promise.resolve(null);
+    var timerKey = project.id + "|" + run.id;
+    if (st.syncTimers[timerKey]) {
+      G.clearTimeout(st.syncTimers[timerKey]);
+      delete st.syncTimers[timerKey];
+    }
+    var send = function () {
+      var payload = gradePayload(a, run);
+      return SMD.api.request("PUT", "/v1/projects/" + encodeURIComponent(project.serverId) + "/grade-assessments", payload)
+        .catch(function () { return null; });
+    };
+    if (immediate) return send();
+    return new Promise(function (resolve) {
+      st.syncTimers[timerKey] = G.setTimeout(function () {
+        delete st.syncTimers[timerKey];
+        send().then(resolve, function () { resolve(null); });
+      }, 400);
+    });
+  }
+
+  function syncAllGrades(project, runs) {
+    if (!canUseServer(project) || !runs || !runs.length) return;
+    for (var i = 0; i < runs.length; i++) syncGradeToServer(project, runs[i], true);
+  }
+
+  function assessmentHasCustomInput(a) {
+    if (!a || !a.domains) return false;
+    var i;
+    for (i = 0; i < DOMAIN_DEFS.length; i++) {
+      var d = a.domains[DOMAIN_DEFS[i].key];
+      if (d && (d.level !== "no" || String(d.reason || "").replace(/^\s+|\s+$/g, ""))) return true;
+    }
+    if (a.design === "observational") return true;
+    if (String(a.mid || "").replace(/^\s+|\s+$/g, "")) return true;
+    if (String(a.baselineRisk || "").replace(/^\s+|\s+$/g, "")) return true;
+    return false;
+  }
+
+  function loadServerGrades(container, project, runs) {
+    if (st.gradesFetched[project.id] || !canUseServer(project)) return;
+    st.gradesFetched[project.id] = true;
+    SMD.api.request("GET", "/v1/projects/" + encodeURIComponent(project.serverId) + "/grade-assessments").then(function (res) {
+      var list = (res && res.assessments) || [];
+      if (!list.length || st.projectId !== project.id) return;
+      var changed = false, i, j, row, targetRunId, pd, cur, inp, k, u;
+      for (i = 0; i < list.length; i++) {
+        row = list[i];
+        if (!row || !row.runId) continue;
+        targetRunId = row.runId;
+        for (j = 0; j < runs.length; j++) {
+          if (runs[j].serverId === row.runId || runs[j].id === row.runId) {
+            targetRunId = runs[j].id;
+            break;
+          }
+        }
+        pd = projectData(project.id);
+        cur = pd.outcomes[targetRunId];
+        if (cur && assessmentHasCustomInput(cur)) continue;
+        inp = row.input || {};
+        var base = defaultAssessment({ id: targetRunId, measure: "RR" });
+        base.outcome = row.outcome || inp.outcome || base.outcome;
+        base.design = (row.design || inp.design) === "observational" ? "observational" : "rct";
+        base.baselineRisk = row.baselineRisk != null ? String(row.baselineRisk) : "";
+        base.mid = row.mid != null ? String(row.mid) : "";
+        for (k = 0; k < DOMAIN_DEFS.length; k++) {
+          var dk = DOMAIN_DEFS[k].key;
+          if (inp[dk] && typeof inp[dk] === "object") {
+            base.domains[dk] = { level: inp[dk].level || "no", reason: inp[dk].reason || "" };
+            if (inp[dk].by && !base.reviewer) base.reviewer = inp[dk].by;
+          }
+        }
+        if (inp.upgrades && typeof inp.upgrades === "object") {
+          for (u = 0; u < UPGRADE_DEFS.length; u++) {
+            var uk = UPGRADE_DEFS[u].key;
+            if (inp.upgrades[uk] && typeof inp.upgrades[uk] === "object") {
+              base.upgrades[uk] = { levels: Number(inp.upgrades[uk].levels) || 0, reason: inp.upgrades[uk].reason || "" };
+            }
+          }
+        }
+        pd.outcomes[targetRunId] = base;
+        changed = true;
+      }
+      if (changed) {
+        saveAll();
+        if (lastContainer && D.body && D.body.contains(lastContainer)) render(lastContainer);
+      }
+    }, function () {});
   }
 
   /* ---- grade computation ------------------------------------------------ */
@@ -523,7 +654,7 @@
     h.push('        <span class="rmd-field-hint">For binary outcomes (RR, OR). The pooled relative effect is converted to absolute effects per 1000 with this baseline. RD needs no baseline.</span></div>');
     var nntText = nntLine(a, sel);
     h.push('      <div id="rmdGradeNnt">' + (nntText ? '<p class="rmd-what-mean">' + esc(nntText) + '</p>' : '') + '</div>');
-    h.push('      <p class="rmd-grade-note">Assessments are saved on this device. Server sync ships with the Phase 4.3 API.</p>');
+    h.push('      <p class="rmd-grade-note">Assessments are saved on this device and synced to your project when complete.</p>');
     h.push('    </div>');
 
     h.push('  </div>'); /* form */
@@ -635,23 +766,27 @@
       if (taEl) taEl.value = sug.why;
       SMD.ai.clearNote(st.ai, key);
       refreshDynamic(container, run);
+      syncGradeToServer(SMD.store.getActiveProject(), run, true);
     };
   }
 
   function bindAssess(container, project, run) {
     var pid = project.id;
     function a() { return getAssessment(pid, run); }
+    function syncSoon() { syncGradeToServer(project, run, false); }
 
     var viewBtns = container.querySelectorAll("[data-rmd-grade-view]");
     for (var v = 0; v < viewBtns.length; v++) {
       viewBtns[v].onclick = function () {
         st.view = this.getAttribute("data-rmd-grade-view");
+        if (st.view === "sof") syncAllGrades(project, getRuns(pid));
         render(container);
       };
     }
     var runBtns = container.querySelectorAll("[data-rmd-grade-run]");
     for (var b = 0; b < runBtns.length; b++) {
       runBtns[b].onclick = function () {
+        syncGradeToServer(project, run, true);
         st.selectedRunId = this.getAttribute("data-rmd-grade-run");
         st.ai = null;
         render(container);
@@ -659,23 +794,24 @@
     }
 
     var outcomeEl = container.querySelector("#rmdGradeOutcome");
-    if (outcomeEl) outcomeEl.oninput = function () { a().outcome = this.value; saveAll(); refreshDynamic(container, run); };
+    if (outcomeEl) outcomeEl.oninput = function () { a().outcome = this.value; saveAll(); refreshDynamic(container, run); syncSoon(); };
 
     var designEl = container.querySelector("#rmdGradeDesign");
     if (designEl) designEl.onchange = function () {
       a().design = this.value;
       saveAll();
+      syncSoon();
       render(container); /* structure changes: upgrades card appears or hides */
     };
 
     var reviewerEl = container.querySelector("#rmdGradeReviewer");
-    if (reviewerEl) reviewerEl.oninput = function () { a().reviewer = this.value; saveAll(); refreshDynamic(container, run); };
+    if (reviewerEl) reviewerEl.oninput = function () { a().reviewer = this.value; saveAll(); refreshDynamic(container, run); syncSoon(); };
 
     var midEl = container.querySelector("#rmdGradeMid");
-    if (midEl) midEl.oninput = function () { a().mid = this.value; saveAll(); refreshDynamic(container, run); };
+    if (midEl) midEl.oninput = function () { a().mid = this.value; saveAll(); refreshDynamic(container, run); syncSoon(); };
 
     var baseEl = container.querySelector("#rmdGradeBaseline");
-    if (baseEl) baseEl.oninput = function () { a().baselineRisk = this.value; saveAll(); refreshDynamic(container, run); };
+    if (baseEl) baseEl.oninput = function () { a().baselineRisk = this.value; saveAll(); refreshDynamic(container, run); syncSoon(); };
 
     var levelSels = container.querySelectorAll("[data-rmd-grade-level]");
     for (var l = 0; l < levelSels.length; l++) {
@@ -685,6 +821,7 @@
         saveAll();
         SMD.ai.clearNote(st.ai, key);
         refreshDynamic(container, run);
+        syncSoon();
       };
     }
     var reasonTas = container.querySelectorAll("[data-rmd-grade-reason]");
@@ -695,6 +832,7 @@
         saveAll();
         SMD.ai.clearNote(st.ai, key);
         refreshDynamic(container, run);
+        syncSoon();
       };
     }
     var upSels = container.querySelectorAll("[data-rmd-grade-up]");
@@ -704,6 +842,7 @@
         a().upgrades[key].levels = Number(this.value) || 0;
         saveAll();
         refreshDynamic(container, run);
+        syncSoon();
       };
     }
     var upTas = container.querySelectorAll("[data-rmd-grade-upreason]");
@@ -713,6 +852,7 @@
         a().upgrades[key].reason = this.value;
         saveAll();
         refreshDynamic(container, run);
+        syncSoon();
       };
     }
     bindAccept(container, run, "imprecision");
@@ -907,6 +1047,8 @@
       st.serverSugs = {};
       st.serverRuns = {};
       st.runsFetched = {};
+      st.gradesFetched = {};
+      st.syncTimers = {};
       st.runsLoading = false;
       st.runsError = null;
     }
@@ -931,6 +1073,7 @@
       if (toR) toR.onclick = function () { SMD.navigate("run", {}); };
       return;
     }
+    loadServerGrades(container, project, runs);
     if (isPhone()) {
       renderSof(container, project, runs, true);
     } else if (st.view === "sof") {
