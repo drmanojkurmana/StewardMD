@@ -1204,7 +1204,23 @@
     }
     if (isPrismaChecklist(checklist) && PRISMA[item.num]) packed = PRISMA[item.num](view, item);
     else if (item.projectField === "manuscript") packed = genericManuscript(view, item);
-    else packed = GENERIC[item.projectField](view);
+    else {
+      packed = GENERIC[item.projectField](view);
+      if (packed.status === "missing" && view.manuscript.length) {
+        var msItem = {
+          num: item.num,
+          topic: item.topic,
+          text: item.text,
+          section: item.section,
+          projectField: item.projectField
+        };
+        var msPointer = scorePointer(view, msItem, { filled: (item.topic || "") + " " + (item.text || ""), evidence: [] });
+        var msText = msPointer ? paragraphAt(view, msPointer) : "";
+        if (msPointer && msText) {
+          packed = pack("auto", msText, ["Matched a manuscript paragraph."], msPointer);
+        }
+      }
+    }
     return finish(view, item, packed);
   }
 

@@ -2965,11 +2965,30 @@
 
   function docxParagraph(text, bold, size) {
     if (!text) return "<w:p/>";
-    var rpr = "";
-    if (bold || size) {
-      rpr = "<w:rPr>" + (bold ? "<w:b/>" : "") +
-        (size ? '<w:sz w:val="' + size + '"/><w:szCs w:val="' + size + '"/>' : "") + "</w:rPr>";
+    var szXml = size ? '<w:sz w:val="' + size + '"/><w:szCs w:val="' + size + '"/>' : "";
+    if (bold) {
+      return "<w:p><w:r><w:rPr><w:b/>" + szXml + '</w:rPr><w:t xml:space="preserve">' + xmlEsc(text) + "</w:t></w:r></w:p>";
     }
+    if (text.indexOf("**") !== -1) {
+      var runs = [];
+      var re = /\*\*([^*\n]+)\*\*/g;
+      var last = 0;
+      var m;
+      while ((m = re.exec(text)) !== null) {
+        if (m.index > last) {
+          runs.push("<w:r>" + (szXml ? "<w:rPr>" + szXml + "</w:rPr>" : "") +
+            '<w:t xml:space="preserve">' + xmlEsc(text.slice(last, m.index)) + "</w:t></w:r>");
+        }
+        runs.push("<w:r><w:rPr><w:b/>" + szXml + '</w:rPr><w:t xml:space="preserve">' + xmlEsc(m[1]) + "</w:t></w:r>");
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) {
+        runs.push("<w:r>" + (szXml ? "<w:rPr>" + szXml + "</w:rPr>" : "") +
+          '<w:t xml:space="preserve">' + xmlEsc(text.slice(last)) + "</w:t></w:r>");
+      }
+      if (runs.length) return "<w:p>" + runs.join("") + "</w:p>";
+    }
+    var rpr = szXml ? "<w:rPr>" + szXml + "</w:rPr>" : "";
     return "<w:p><w:r>" + rpr + '<w:t xml:space="preserve">' + xmlEsc(text) + "</w:t></w:r></w:p>";
   }
 

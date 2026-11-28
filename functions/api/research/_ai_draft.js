@@ -1735,9 +1735,16 @@ export async function aiDraft(ctx, projectId, body) {
       : (savedResults
         ? "For Abstract and Results, report ONLY the exact values from the provided study inputs and saved analysis results below. Every number in every section must exist in the provided inputs; do not invent or alter any number. "
         : "Every number in every section must exist in the provided inputs; do not invent or compute statistical numbers if no analysis results are provided. ");
+    const isTrial = /\b(rct|randomi[sz]ed|clinical.?trial)\b/i.test(studyType) || !!(randJson || consortJson || ctriJson);
+    const isMeta = /\b(systematic|meta-?analysis)\b/i.test(studyType) || !!tokens.length || bits.studies.length > 0;
+    const designGuidance = isTrial
+      ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
+      : (isMeta
+        ? "Follow PRISMA 2020 reporting for systematic reviews and meta-analyses. Do NOT report missing randomisation, blinding, CONSORT flow, or CTRI trial registration unless supplied. Use all study details provided in Protocol, Searches, Studies, Ethics, and Notes. "
+        : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing unless provided below. Use all supplied details from Plan, Sample Size, Protocol, Ethics (IEC), and Notes when writing Methods and Abstract. ");
     system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion). " +
       "Return ONLY JSON {title, sections:[{id, heading, text}]} where id is one of abstract, introduction, methods, results, discussion. " +
-      "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. " +
+      designGuidance +
       "Never write that details were not provided when those fields are supplied below. " +
       numberRule +
       "Do not invent citations, patient identifiers, or unverified claims.";

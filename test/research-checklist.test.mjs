@@ -369,3 +369,23 @@ test("fill reads manuscript title and section aliases for non-PRISMA checklists"
   assert.equal(filled.counts.auto, 3);
   assert.equal(filled.counts.missing, 0);
 });
+
+test("non-PRISMA checklist matches manuscript paragraphs when runs and protocol are absent", function () {
+  const strobeMini = checklistFrom("strobe", "STROBE", [
+    ["Methods", "12a", "Statistical methods", "Describe all statistical methods, including approaches used to control for confounding.", "analysis"],
+    ["Results", "15*", "Outcome data", "Report outcome event counts or summary measures.", "analysis"],
+    ["Methods", "5", "Setting", "Describe study settings, locations, and dates of recruitment.", "protocol"]
+  ]);
+  const snap = {
+    manuscript: {
+      sections: [
+        { heading: "Statistical methods", paragraphs: ["Statistical methods included multivariable logistic regression and Cox proportional hazards models to control for confounding."] },
+        { heading: "Outcome data", paragraphs: ["Outcome data included 96 death events among 299 participants."] }
+      ]
+    }
+  };
+  const filled = CHECK.fill(strobeMini, snap);
+  assert.equal(byNum(filled, "12a").status, "auto");
+  assert.equal(byNum(filled, "15*").status, "auto");
+  assert.equal(byNum(filled, "5").status, "missing");
+});

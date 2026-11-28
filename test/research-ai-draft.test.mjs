@@ -888,4 +888,33 @@ describe("research ai draft", { concurrency: false, skip: SKIP }, () => {
     assert.equal(missingOutcome.error.code, "invalid_draft");
     assert.equal(llm.calls.length, 2);
   });
+
+  test("manuscript_draft uses STROBE guidance and omits CONSORT/CTRI expectations for Cohort studies", async () => {
+    const env = freshEnv();
+    fundWallet(env, "alice@example.com", 100);
+    const project = await makeProject(env);
+    const pid = project.id;
+    resetLlm(async () => JSON.stringify({
+      title: "Heart failure cohort",
+      sections: [
+        { id: "abstract", heading: "Abstract", text: "Retrospective cohort of 299 adults with 96 events." },
+        { id: "introduction", heading: "Introduction", text: "Heart failure carries high mortality." },
+        { id: "methods", heading: "Methods", text: "Retrospective cohort following STROBE principles." },
+        { id: "results", heading: "Results", text: "299 participants and 96 events were analysed." },
+        { id: "discussion", heading: "Discussion", text: "Higher serum creatinine was associated with mortality." }
+      ]
+    }));
+    const res = await call(env, "POST", "v1/projects/" + pid + "/ai-draft", "tok-alice", {
+      task: "manuscript_draft",
+      input: {
+        title: "Heart failure cohort",
+        studyType: "Cohort study",
+        resultsText: "n = 299, events = 96."
+      }
+    });
+    assert.equal(res.http, 200, JSON.stringify(res));
+    const sys = llm.calls[0].opts.system || "";
+    assert.ok(sys.includes("STROBE"), "system prompt mentions STROBE");
+    assert.ok(sys.includes("Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI"), "system prompt suppresses trial-only items");
+  });
 });

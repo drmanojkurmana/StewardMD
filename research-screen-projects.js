@@ -111,8 +111,11 @@
         onErr({ message: "The server did not return a project." });
         return;
       }
+      if (!sp.researchQuestion && payload && payload.researchQuestion) {
+        sp.researchQuestion = String(payload.researchQuestion);
+      }
       var store = SMD.store;
-      var proj = store.adoptServerProject ? store.adoptServerProject(sp) : sp;
+      var proj = store.adoptServerProject ? store.adoptServerProject(sp, payload) : sp;
       onDone(proj);
     }).catch(onErr);
   }

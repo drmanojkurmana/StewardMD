@@ -1178,6 +1178,33 @@
     return n;
   }
 
+  function survivalParagraph(cox, eventName) {
+    var EX = explain();
+    if (!EX || !EX.effect || !cox || !cox.ok || !cox.coefficients) return "";
+    var parts = [];
+    for (var k = 0; k < cox.coefficients.length; k++) {
+      var co = cox.coefficients[k];
+      if (co.estimable === false || co.hr == null || !isFinite(co.hr)) continue;
+      var colName = co.predictor || co.term;
+      var isNum = mc.types[colName] === "numeric";
+      try {
+        var line = EX.effect({
+          measure: "HR",
+          estimate: co.hr,
+          ciLower: co.ciLower,
+          ciUpper: co.ciUpper,
+          p: co.p,
+          outcome: eventName,
+          group: co.term,
+          riskFactor: true,
+          numeric: isNum
+        });
+        if (line) parts.push(line);
+      } catch (e) {}
+    }
+    return parts.join(" ");
+  }
+
   function runSurvival() {
     var S = stats();
     var f = mc.form;
@@ -1241,20 +1268,7 @@
         if (lr && lr.warnings) warnings = warnings.concat(lr.warnings);
         if (cox && cox.warnings) warnings = warnings.concat(cox.warnings);
         var ok = !!(km && km.ok);
-        var paragraph = "";
-        if (cox && cox.ok && cox.coefficients) {
-          for (var k = 0; k < cox.coefficients.length; k++) {
-            var co = cox.coefficients[k];
-            if (co.estimable === false || co.hr == null || !isFinite(co.hr)) continue;
-            var EX = explain();
-            if (EX && EX.effect) {
-              try {
-                paragraph = EX.effect({ measure: "HR", estimate: co.hr, ciLower: co.ciLower, ciUpper: co.ciUpper, p: co.p, outcome: f.event, group: co.term });
-              } catch (e) { paragraph = ""; }
-            }
-            break;
-          }
-        }
+        var paragraph = survivalParagraph(cox, f.event);
         mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, warnings: warnings, paragraph: paragraph, onDevice: true };
         mc.stage = "results";
         draw();
@@ -1286,20 +1300,7 @@
       if (cox && cox.warnings) warnings = warnings.concat(cox.warnings);
     }
     var ok = !!(km && km.ok);
-    var paragraph = "";
-    if (cox && cox.ok && cox.coefficients) {
-      for (var k = 0; k < cox.coefficients.length; k++) {
-        var co = cox.coefficients[k];
-        if (co.estimable === false || co.hr == null || !isFinite(co.hr)) continue;
-        var EX = explain();
-        if (EX && EX.effect) {
-          try {
-            paragraph = EX.effect({ measure: "HR", estimate: co.hr, ciLower: co.ciLower, ciUpper: co.ciUpper, p: co.p, outcome: f.event, group: co.term });
-          } catch (e) { paragraph = ""; }
-        }
-        break;
-      }
-    }
+    var paragraph = survivalParagraph(cox, f.event);
     mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, warnings: warnings, paragraph: paragraph };
     mc.stage = "results";
     draw();
@@ -1592,7 +1593,7 @@
         lines.push(g.name + ": n = " + g.n + ", events = " + g.nEvents + ", median survival " + med);
       }
     }
-    if (r.lr && r.lr.ok && r.lr.p != null) lines.push("Log-rank p = " + pStr(r.lr.p));
+    if (r.lr && r.lr.ok && r.lr.p != null) lines.push("Log-rank " + pStr(r.lr.p));
     if (r.cox && r.cox.ok && r.cox.coefficients) {
       for (var k = 0; k < r.cox.coefficients.length; k++) {
         var co = r.cox.coefficients[k];

@@ -313,7 +313,7 @@ async function createProject(db, uid, body) {
     db.prepare("INSERT INTO research_audit_events (id,project_id,actor_uid,event_type,resource_id,metadata_json,created_ts) VALUES (?,?,?,'project.created',?,'{}',?)")
       .bind(uuid("aud_"), id, uid, id, now),
   ]);
-  return { project: { id, title, discipline, specialty, studyType, role: "owner", createdAt: now } };
+  return { project: { id, title, discipline, specialty, studyType, researchQuestion: question, role: "owner", createdAt: now } };
 }
 
 async function listProjects(db, uid, url, requestId) {
