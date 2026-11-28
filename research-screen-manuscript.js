@@ -79,6 +79,7 @@
     patientPerspective: { label: "Patient Perspective", hint: "Patient's own view on treatment and recovery." },
     learningPoints: { label: "Learning Points", hint: "3-5 clear clinical lessons for readers." },
     declarations: { label: "Declarations", hint: "Ethics approval, funding, competing interests, data availability, and author contributions." },
+    references: { label: "References", hint: "Numbered Vancouver bibliography verified from project records." },
     appendix: { label: "Appendix", hint: "Full database search strategies and included study characteristics." }
   };
 
@@ -2207,9 +2208,23 @@
               } catch (ge) {}
             }
           }
-          if (ga.outcome && cert) gradeOut.push({ outcome: ga.outcome, certainty: String(cert) });
+          if (ga.outcome && cert) {
+            var gItem = { outcome: ga.outcome, certainty: String(cert) };
+            if (ga.domains && typeof ga.domains === "object") gItem.domains = ga.domains;
+            if (ga.baselineRisk != null && ga.baselineRisk !== "" && isFinite(Number(ga.baselineRisk))) {
+              gItem.baselineRisk = Number(ga.baselineRisk);
+            }
+            gradeOut.push(gItem);
+          }
         }
-        if (gradeOut.length) input.grade = gradeOut;
+        var namedGradeOut = [];
+        for (var ngi = 0; ngi < gradeOut.length; ngi++) {
+          if (!/^(?:RR|OR|HR|MD|SMD|RD) outcome$/i.test(String(gradeOut[ngi].outcome || "").trim())) {
+            namedGradeOut.push(gradeOut[ngi]);
+          }
+        }
+        if (namedGradeOut.length) input.grade = namedGradeOut;
+        else if (gradeOut.length) input.grade = gradeOut;
       }
     } catch (e) {}
 
@@ -3360,6 +3375,39 @@
     } else {
       done(null);
     }
+  }
+
+  function startNewDraftVersion(container) {
+    if (!st.manuscript || st.manuscript.status !== "locked") return;
+    var pid = encodeURIComponent(apiProjectId());
+    if (!SMD.api) {
+      st.manuscript.version = (Number(st.manuscript.version) || 1) + 1;
+      st.manuscript.status = "draft";
+      st.manuscript.approval = null;
+      st.manuscript.lock = null;
+      st.approvedSections = {};
+      saveLocalManuscript(st.projectId, st.manuscript);
+      st.saveNotice = "Started draft Version " + st.manuscript.version + ".";
+      render(container);
+      return;
+    }
+    st.saveNotice = "Starting a new draft version...";
+    render(container);
+    SMD.api.request("POST", "/v1/projects/" + pid + "/manuscript/versions", {}).then(function (res) {
+      if (res && res.manuscript) {
+        st.manuscript = res.manuscript;
+        st.approvedSections = {};
+        saveLocalManuscript(st.projectId, st.manuscript);
+        st.saveNotice = "Started draft Version " + st.manuscript.version + ".";
+        SMD.api.request("GET", "/v1/projects/" + pid + "/manuscript/versions").then(function (vr) {
+          if (vr && Array.isArray(vr.versions)) st.versions = vr.versions;
+          render(container);
+        }, function () { render(container); });
+      }
+    }, function (err) {
+      st.saveNotice = (err && err.message) || "Could not start a new draft version.";
+      render(container);
+    });
   }
 
   /* ---------- DOCX (built on device after server gates pass) ---------- */
@@ -4676,7 +4724,8 @@
       "#researchMD .rmd-diff-same { color: var(--rmd-ink); }",
       "#researchMD .rmd-diff-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px; background: var(--rmd-fill); border-radius: 8px; }",
       "#researchMD .rmd-diff-select { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font-size: 13px; }",
-      "#researchMD .rmd-locked-banner { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-acc); border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--rmd-acc); }",
+      "#researchMD .rmd-locked-banner { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-acc); border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--rmd-acc); }",
+      "#researchMD .rmd-locked-banner .rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-phone-notice { flex-shrink: 0; background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; color: var(--rmd-mut); }",
       "#researchMD .rmd-polish-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }",
       "#researchMD .rmd-polish-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }",
@@ -5087,10 +5136,11 @@
 
     if (isLocked) {
       h.push('<div class="rmd-locked-banner">');
-      h.push('  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>');
-      h.push('  <div>');
+      h.push('  <div style="display:flex;align-items:center;gap:10px;">');
+      h.push('    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>');
       h.push('    <strong>This version is locked. It can be read but not changed.</strong>');
       h.push('  </div>');
+      h.push('  <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-new-version">Start new draft version</button>');
       h.push('</div>');
     }
 
@@ -5529,6 +5579,13 @@
     for (var bl = 0; bl < btnLock.length; bl++) {
       btnLock[bl].onclick = function () {
         lockManuscript(container);
+      };
+    }
+
+    var btnNewVer = container.querySelector('[data-rmd="manuscript-new-version"]');
+    if (btnNewVer) {
+      btnNewVer.onclick = function () {
+        startNewDraftVersion(container);
       };
     }
 

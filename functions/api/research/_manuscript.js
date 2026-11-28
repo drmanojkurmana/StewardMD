@@ -27,7 +27,7 @@ const LOOSE_RE = /\{\{run:([^}]*)\}\}/g;
 const NUMBER_RE = /(?<![A-Za-z0-9_])\d+(?:\.\d+)?(?![A-Za-z0-9_])/g;
 const YEAR_RE = /^(?:19|20)\d{2}$/;
 const REVIEWER_RE = /\b\d+\s+(?:reviewers|assessors|screeners)\b|\b(?:reviewers|assessors|screeners)\s*(?:=|:)\s*\d+/gi;
-const THRESHOLD_RE = /\b(?:threshold|cutoff|alpha|significance level|type I error)\b[^.!?]{0,30}?\d+(?:\.\d+)?%?|\b(?:heterogeneity|I2|I\u00b2)\b[^.!?]{0,30}?\b(?:25|50|75)\s*%|\b(?:90|95|99)\s*%\s*(?:CI|confidence)\b|\b(?:fewer|less|at\s+least)\s+than\s+\d+\s+(?:studies|trials)\b|\b(?:RoB|ROB|QUADAS|ROBINS-I|GRADE|PRISMA|CONSORT|STROBE)\s*-?\s*[12]\b|\bDomain\s+[1-5]\b/gi;
+const THRESHOLD_RE = /\b(?:threshold|cutoff|alpha|significance level|type I error)\b[^.!?]{0,30}?\d+(?:\.\d+)?%?|\b(?:heterogeneity|I2|I\u00b2)\b[^.!?]{0,30}?\b(?:25|50|75)\s*%|\b(?:90|95|99)\s*%\s*(?:CI|confidence)\b|\b(?:fewer\s+than|less\s+than|at\s+least|minimum\s+of)\s+\d+\s+(?:studies|trials)\b|\bk\s*(?:<|<=|>|>=|=)\s*10\b|\b(?:RoB|ROB|QUADAS|ROBINS-I|GRADE|PRISMA|CONSORT|STROBE)\s*-?\s*(?:20\d{2}|[12])\b|\bDomain\s+[1-5]\b/gi;
 /* An exponent is notation, not a result: I^2, chi^{2}, \\textsuperscript{2}. */
 const EXPONENT_RE = /(?:\^\{?|\\textsuperscript\{)\s*\d+(?:\.\d+)?/g;
 const CITE_RE = /\\cite\{([^}]+)\}|\[@([A-Za-z0-9_:-]+)\]/g;
@@ -918,6 +918,41 @@ export async function listVersions(ctx, projectId) {
     versions.push(summaryOf(row, (n && n.n) || 0));
   }
   return json({ versions }, 200, { "x-request-id": requestId });
+}
+
+export async function createVersion(ctx, projectId) {
+  const { db, uid, requestId, api } = ctx;
+  const { json, audit, uuid, projectGate, gateErr } = api;
+  const gate = await projectGate(db, projectId, uid, WRITE_ROLES);
+  if (gate.status) return gateErr(gate, "Starting a new draft version needs an owner, editor or analyst role", requestId);
+  await ingestProjectDrafts(ctx, projectId);
+  const latest = await latestVersion(db, projectId);
+  const now = Date.now();
+  if (!latest) {
+    const first = await ensureFirstVersion(ctx, projectId, gate.project, now);
+    return json({ manuscript: await manuscriptOf(db, projectId, first) }, 201, { "x-request-id": requestId });
+  }
+  if (latest.status === "draft") {
+    return json({ manuscript: await manuscriptOf(db, projectId, latest) }, 200, { "x-request-id": requestId });
+  }
+  const nextVer = (Number(latest.version) || 0) + 1;
+  const newId = uuid("man_");
+  await db.prepare(
+    "INSERT INTO research_manuscript_versions (id,project_id,version,title,authors_json,affiliations,status,references_json,tokens_json,job_id,created_by,created_ts) " +
+    "VALUES (?,?,?,?,?,?,'draft',?,?,?, ?,?)"
+  ).bind(
+    newId, projectId, nextVer, latest.title || "", latest.authors_json || "[]", latest.affiliations || "",
+    latest.references_json || "[]", latest.tokens_json || "{}", "", uid, now
+  ).run();
+  const prevSections = (await db.prepare("SELECT section_id, heading, level, text, sort_order FROM research_manuscript_sections WHERE version_id=? ORDER BY sort_order ASC, section_id ASC")
+    .bind(latest.id).all()).results || [];
+  for (const s of prevSections) {
+    await db.prepare("INSERT INTO research_manuscript_sections (version_id,section_id,heading,level,text,sort_order,updated_by,updated_ts) VALUES (?,?,?,?,?,?,?,?)")
+      .bind(newId, s.section_id, s.heading, s.level, s.text, s.sort_order, uid, now).run();
+  }
+  await audit(db, projectId, uid, "manuscript_version_created", newId, { version: nextVer, source: "new_revision", fromVersion: latest.version });
+  const created = await versionByNumber(db, projectId, nextVer);
+  return json({ manuscript: await manuscriptOf(db, projectId, created) }, 201, { "x-request-id": requestId });
 }
 
 export async function getManuscript(ctx, projectId, url) {

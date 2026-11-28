@@ -368,3 +368,176 @@ test("D3 Master Chart: computes unadjusted OR/HR, EPV, and follow-up range along
     assert.equal(JSON.stringify(postedBody.input.masterchart).includes("68"), false, "no raw patient values leaked in masterchart metadata");
   });
 });
+
+test("D3 audit fixes: fetchBackgroundRefs uses ctx.env, stripBareNumbers keeps structural notation/labels/units, Pass 2 sees tokens, and gate allows k < 10", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "TXA meta-analysis",
+    studyType: "systematic_review",
+    researchQuestion: "Does TXA reduce PPH?",
+  });
+  const pid = created.project.id;
+  const db = env.RESEARCH_DB._db;
+  const now = Date.now();
+  db.prepare("INSERT INTO research_studies (id,project_id,label,quote,measure,inputs_json,verified,verified_by,verified_at,version,created_by,created_ts,updated_ts) VALUES ('st_1',?,?,?,?,?,1,'u-alice',?,1,'u-alice',?,?)")
+    .run(pid, "Trial A", "Blood loss >= 500 mL within 24 hours.", "RR", JSON.stringify({ events1: 4, n1: 100, events2: 8, n2: 100 }), now, now, now);
+  db.prepare("INSERT INTO research_rob_assessments (id,project_id,study_id,tool,assessor_uid,domains_json,overall,created_ts) VALUES ('rob_1',?,?,'rob2','u-alice','[]','low',?)")
+    .run(pid, "st_1", now);
+  db.prepare("INSERT INTO research_runs (id,project_id,measure,model,test,level,result_json,manifest_json,created_by,created_ts) VALUES ('run_1',?,'RR','random_reml','knha',0.95,?,?,'u-alice',?)")
+    .run(
+      pid,
+      JSON.stringify({ model: "random_reml", test: "knha", pooled: { effect: -0.6931, ciLower: -1.386, ciUpper: 0, p: 0.05 }, heterogeneity: { i2: 0, tau2: 0, q: 0.5, df: 1 }, weights: [1] }),
+      JSON.stringify({ inputs: [{ id: "st_1", values: { events1: 4, n1: 100, events2: 8, n2: 100 } }] }),
+      now
+    );
+
+  let callIdx = 0;
+  llmResponder = async () => {
+    callIdx++;
+    if (callIdx === 1) {
+      return JSON.stringify({
+        title: "TXA meta-analysis",
+        sections: [
+          { id: "abstract", heading: "Abstract", text: "Background and objective: evaluate TXA. Results showed RR 0.49 {{run:run_1.estimate}} (95% CI {{run:run_1.ciLower}} to {{run:run_1.ciUpper}}), I^2 {{run:run_1.i2}}, k < 10. " + words(30, "abs") },
+          { id: "introduction", heading: "Introduction", text: "Short intro. " + words(30, "intro0") },
+          { id: "methods", heading: "Methods", text: "PRISMA 2020 methods. " + words(40, "meth") },
+          { id: "results", heading: "Results", text: "Table 1 summarises 0 high risk studies on RoB 2; PPH (> 500 mL within 24 hours) was {{run:run_1.estimate}} (95% CI {{run:run_1.ciLower}} to {{run:run_1.ciUpper}}), I^2 {{run:run_1.i2}}. Bare 42 removed. Egger omitted for k < 10 and at least 10 studies required. " + words(30, "res") },
+          { id: "discussion", heading: "Discussion", text: "Short discussion. " + words(20, "disc0") },
+        ],
+      });
+    }
+    return JSON.stringify({
+      sections: [
+        { id: "introduction", heading: "Introduction", text: words(340, "intro") },
+        { id: "discussion", heading: "Discussion", text: words(830, "disc") + " {{run:run_1.estimate}}" },
+      ],
+    });
+  };
+
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ esearchresult: { idlist: [] } }), { status: 200, headers: { "content-type": "application/json" } });
+  let res;
+  try {
+    res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+      task: "manuscript_draft",
+      input: { title: "TXA review", studyType: "systematic_review", fetchBackgroundRefs: true },
+    });
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+  assert.equal(res.http, 200, JSON.stringify(res));
+  assert.equal(llmCalls.length, 2, "Pass 2 expansion ran");
+  const pass2Prompt = llmCalls[1].parts[0].text;
+  assert.ok(pass2Prompt.includes("{{run:run_1.estimate}}"), "Pass 2 receives allowed run tokens");
+  assert.ok(pass2Prompt.includes("Initial Introduction:"), "Pass 2 receives initial intro");
+  assert.ok(pass2Prompt.includes("Higgins-Thompson I^2"), "Pass 2 receives heterogeneity note");
+
+  const abs = res.draft.sections.find((s) => s.id === "abstract").text;
+  const rsl = res.draft.sections.find((s) => s.id === "results").text;
+  assert.equal(abs.includes("0.49"), false, "bare unverified 0.49 stripped from Abstract");
+  assert.ok(abs.includes("95% CI") && abs.includes("I^2") && abs.includes("k < 10"), abs);
+  assert.equal(rsl.includes("42"), false, "bare unverified 42 stripped from Results");
+  assert.ok(rsl.includes("Table 1") && rsl.includes("0 high risk") && rsl.includes("RoB 2") && rsl.includes("500 mL") && rsl.includes("24 hours") && rsl.includes("I^2") && rsl.includes("k < 10"), rsl);
+
+  const gateRes = gateManuscript(
+    [{ id: "results", heading: "Results", text: "In PRISMA 2020 with RoB 2, Egger was omitted because k < 10 (at least 10 studies required)." }],
+    [],
+    {}
+  );
+  assert.equal(gateRes.gatesPassed, true, JSON.stringify(gateRes.gateFailures));
+});
+
+test("D3/D6 audit fixes: cited background PubMed refs enter References and pass gateManuscript, and GRADE level='no' is not logged as a downgrade", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "TXA meta-analysis",
+    studyType: "systematic_review",
+    researchQuestion: "Does TXA reduce PPH after vaginal birth?",
+  });
+  const pid = created.project.id;
+  const db = env.RESEARCH_DB._db;
+  const now = Date.now();
+  db.prepare("INSERT INTO research_studies (id,project_id,label,quote,measure,inputs_json,locator_json,verified,verified_by,verified_at,version,created_by,created_ts,updated_ts) VALUES ('st_1',?,?,?,?,?,?,1,'u-alice',?,1,'u-alice',?,?)")
+    .run(pid, "Sentilhes 2018", "PPH 156/1921 vs 188/1918.", "RR", JSON.stringify({ events1: 156, n1: 1921, events2: 188, n2: 1918 }), JSON.stringify({ citation: "Sentilhes L, et al. N Engl J Med 2018. PMID 30134136." }), now, now, now);
+  db.prepare("INSERT INTO research_runs (id,project_id,measure,model,test,level,result_json,manifest_json,created_by,created_ts) VALUES ('run_1',?,'RR','random_reml','knha',0.95,?,?,'u-alice',?)")
+    .run(
+      pid,
+      JSON.stringify({ model: "random_reml", test: "knha", pooled: { effect: Math.log(0.83), ciLower: Math.log(0.64), ciUpper: Math.log(1.07), p: 0.09 }, heterogeneity: { i2: 0, tau2: 0, q: 0.5, df: 1 }, weights: [1] }),
+      JSON.stringify({ inputs: [{ id: "st_1", values: { events1: 156, n1: 1921, events2: 188, n2: 1918 } }] }),
+      now
+    );
+  db.prepare("INSERT INTO research_grade_assessments (id,project_id,run_id,outcome,design,input_json,result_json,baseline_risk,created_ts,updated_ts) VALUES ('gr_1',?,'run_1','Postpartum haemorrhage','rct',?,?,0.1,?,?)")
+    .run(
+      pid,
+      JSON.stringify({
+        domains: {
+          riskOfBias: { level: "no", reason: "" },
+          inconsistency: { level: "no", reason: "" },
+          indirectness: { level: "no", reason: "" },
+          imprecision: { level: "serious", reason: "95% CI crosses 1.0" },
+          publicationBias: { level: "no", reason: "" },
+        },
+      }),
+      JSON.stringify({ certainty: "moderate" }),
+      now,
+      now
+    );
+
+  llmResponder = async () => JSON.stringify({
+    title: "TXA meta-analysis",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Background: whether TXA reduces bleeding after vaginal birth [@bg_pmid998877]. Results: {{run:run_1.test}} adjusted RR {{run:run_1.estimate}} (95% CI {{run:run_1.ciLower}} to {{run:run_1.ciUpper}})." },
+      { id: "introduction", heading: "Introduction", text: "Postpartum haemorrhage remains a major cause of maternal death [@bg_pmid998877]. " + words(320, "intro") },
+      { id: "methods", heading: "Methods", text: "Methods following PRISMA 2020." },
+      { id: "results", heading: "Results", text: "Trial [@st_1] contributed {{run:run_1.n}} participants with RR {{run:run_1.estimate}} (95% CI {{run:run_1.ciLower}} to {{run:run_1.ciUpper}})." },
+      { id: "discussion", heading: "Discussion", text: "Our findings align with prior reports [@bg_pmid998877] and trial [@st_1]. " + words(820, "disc") },
+    ],
+  });
+
+  const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: {
+      title: "TXA meta-analysis",
+      studyType: "systematic_review",
+      backgroundRefs: [
+        {
+          key: "bg_pmid998877",
+          pmid: "998877",
+          doi: "10.1000/bg.998877",
+          citation: "Say L, et al. Global causes of maternal death. Lancet Glob Health. 2014;2(6):e323-333. doi:10.1000/bg.998877. PMID 998877.",
+        },
+        {
+          key: "bg_unused",
+          pmid: "112233",
+          doi: "10.1000/bg.112233",
+          citation: "Unused ref. 2020. doi:10.1000/bg.112233. PMID 112233.",
+        },
+      ],
+    },
+  });
+  assert.equal(res.http, 200, JSON.stringify(res));
+  const sysPrompt = String((llmCalls[0].opts && llmCalls[0].opts.system) || "");
+  const userPrompt = String(llmCalls[0].parts[0].text || "");
+  assert.ok(sysPrompt.includes("Abstract, Results, and Discussion"), "system prompt instructs claim linking across Abstract, Results, and Discussion");
+  assert.ok(userPrompt.includes("imprecision (serious: 95% CI crosses 1.0)"), "serious GRADE domain included");
+  assert.equal(userPrompt.includes("risk of bias (no)"), false, "GRADE level='no' must not appear as a downgrade");
+  assert.equal(userPrompt.includes("inconsistency (no)"), false, "GRADE level='no' must not appear as a downgrade");
+
+  const refKeys = (res.draft.references || []).map((r) => r.key);
+  assert.ok(refKeys.includes("st_1"), "study ref included");
+  assert.ok(refKeys.includes("bg_pmid998877"), "cited background PubMed ref included in draft.references");
+  assert.equal(refKeys.includes("bg_unused"), false, "uncited background ref omitted");
+  const refsSec = res.draft.sections.find((s) => s.id === "references");
+  assert.ok(refsSec && refsSec.text.includes("PMID 998877"), "References section includes cited background ref");
+
+  const gateRes = gateManuscript(res.draft.sections, res.draft.references, {
+    "run_1.test": { value: "knha", runId: "run_1", measure: "RR", null: 1 },
+    "run_1.estimate": { value: 0.83, runId: "run_1", measure: "RR", null: 1 },
+    "run_1.ciLower": { value: 0.64, runId: "run_1", measure: "RR", null: 1 },
+    "run_1.ciUpper": { value: 1.07, runId: "run_1", measure: "RR", null: 1 },
+    "run_1.n": { value: 3839, runId: "run_1", measure: "RR", null: 1 },
+  });
+  assert.equal(gateRes.gatesPassed, true, JSON.stringify(gateRes.gateFailures));
+});

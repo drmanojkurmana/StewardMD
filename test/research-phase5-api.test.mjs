@@ -252,6 +252,27 @@ test("manuscript: draft job becomes a version, roles, stale 409, approve, lock, 
   assert.ok(queued.jobId);
   assert.equal(exportCount(env, pid), 1);
 
+  /* POST /manuscript/versions creates a new editable draft version (v2) while v1 stays locked */
+  const v2Res = await call(env, "POST", "v1/projects/" + pid + "/manuscript/versions", "tok-alice", {});
+  assert.equal(v2Res.http, 201, JSON.stringify(v2Res));
+  assert.equal(v2Res.manuscript.version, 2);
+  assert.equal(v2Res.manuscript.status, "draft");
+  assert.ok(v2Res.manuscript.sections[0].text.includes(TOKEN));
+  const v1StillLocked = await call(env, "PUT", "v1/projects/" + pid + "/manuscript/sections/results", "tok-bob",
+    { version: 1, text: "cannot touch v1" });
+  assert.equal(v1StillLocked.http, 409);
+  assert.equal(v1StillLocked.error.code, "stale_version");
+  const v1Pinned = await call(env, "GET", "v1/projects/" + pid + "/manuscript?version=1", "tok-alice");
+  assert.equal(v1Pinned.manuscript.status, "locked");
+  assert.ok(!v1Pinned.manuscript.sections[0].text.includes("cannot touch v1"));
+  const v2Edit = await call(env, "PUT", "v1/projects/" + pid + "/manuscript/sections/results", "tok-bob",
+    { version: 2, text: "Revised pooled " + TOKEN + "." });
+  assert.equal(v2Edit.http, 200, JSON.stringify(v2Edit));
+  assert.equal(v2Edit.version, 2);
+  const v2Again = await call(env, "POST", "v1/projects/" + pid + "/manuscript/versions", "tok-alice", {});
+  assert.equal(v2Again.http, 200);
+  assert.equal(v2Again.manuscript.version, 2);
+
   assert.equal((await call(env, "GET", "v1/projects/" + pid + "/manuscript", "tok-eve")).http, 404);
   assert.equal((await call(env, "GET", "v1/projects/" + pid + "/manuscript", "tok-eve")).error.code, "project_not_found");
   assert.equal((await call(env, "PUT", "v1/projects/" + pid + "/manuscript/sections/results", "tok-eve",
