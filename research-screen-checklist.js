@@ -131,18 +131,182 @@
     });
   }
 
+  function activeTokenBundle() {
+    var manObj = st.manuscript || null;
+    var snapMan = st.snapshot && st.snapshot.manuscript;
+    return {
+      tokensMap: (manObj && manObj.tokens) || (snapMan && snapMan.tokens) || st._tokensMap || null,
+      runsList: st._runsList || null,
+      refsList: (manObj && manObj.references) || (snapMan && snapMan.references) || null
+    };
+  }
+
+  function resolveItemTokensInPlace(filledObj, bundle) {
+    var items = (filledObj && filledObj.items) || [];
+    var i, j, it;
+    if (!bundle) return;
+    for (i = 0; i < items.length; i++) {
+      it = items[i];
+      if (!it) continue;
+      if (it.filled) {
+        it.filled = resolveChecklistText(it.filled, bundle.tokensMap, bundle.runsList);
+        if (bundle.refsList && bundle.refsList.length) {
+          it.filled = resolveChecklistCitations(it.filled, bundle.refsList);
+        }
+      }
+      if (it.evidence && it.evidence.length) {
+        for (j = 0; j < it.evidence.length; j++) {
+          if (!it.evidence[j]) continue;
+          it.evidence[j] = resolveChecklistText(it.evidence[j], bundle.tokensMap, bundle.runsList);
+          if (bundle.refsList && bundle.refsList.length) {
+            it.evidence[j] = resolveChecklistCitations(it.evidence[j], bundle.refsList);
+          }
+        }
+      }
+    }
+  }
+
+  function readLocalMasterChartSnapshot(pid, apiPid) {
+    var out = null, raw, parsed, entry, cols, rows, types, vLabels, vUnits, c, r, name, t, miss, vars = [], fu = null, nums, rf, nv, mid, med;
+    var mcScreen = SMD.screens && SMD.screens.masterchart;
+    var rawAn, parsedAn, an, analyses = {};
+    try {
+      raw = G.localStorage && G.localStorage.getItem("smd_rmd_mc_v1");
+      parsed = raw ? JSON.parse(raw) : null;
+      entry = parsed && (parsed[pid] || parsed[apiPid]);
+      if (entry && entry.columns && entry.columns.length) {
+        cols = entry.columns;
+        rows = entry.rows || [];
+        types = entry.types || {};
+        vLabels = entry.varLabels || {};
+        vUnits = entry.varUnits || {};
+        for (c = 0; c < cols.length; c++) {
+          name = cols[c];
+          if (!name) continue;
+          t = types[name] || "";
+          if (t === "id" || t === "date") continue;
+          miss = 0;
+          for (r = 0; r < rows.length; r++) {
+            var v = rows[r] && rows[r][c];
+            var sv = v == null ? "" : String(v).replace(/^\s+|\s+$/g, "");
+            if (sv === "" || sv === "NA" || sv === "N/A" || sv === "na" || sv === "null" || sv === ".") miss++;
+          }
+          vars.push({ name: name, label: vLabels[name] || String(name).replace(/_/g, " "), unit: vUnits[name] || "", type: t || "unknown", missing: miss });
+          if (!fu && t === "numeric" && /^(?:time|follow[-_\s]?up(?:[-_\s]?time)?)$/i.test(String(name)) && rows.length) {
+            nums = [];
+            for (rf = 0; rf < rows.length; rf++) {
+              nv = Number(rows[rf] && rows[rf][c]);
+              if (rows[rf] && rows[rf][c] !== "" && rows[rf][c] != null && isFinite(nv)) nums.push(nv);
+            }
+            if (nums.length) {
+              nums.sort(function (a, b) { return a - b; });
+              mid = Math.floor(nums.length / 2);
+              med = nums.length % 2 === 1 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+              fu = { label: vLabels[name] || name, unit: vUnits[name] || "", min: nums[0], max: nums[nums.length - 1], median: Math.round(med * 10) / 10 };
+            }
+          }
+        }
+        out = { rowCount: rows.length, variables: vars, followUpRange: fu };
+        if (entry.dataSource && (entry.dataSource.citation || entry.dataSource.doi)) out.dataSource = entry.dataSource;
+      }
+    } catch (e) {}
+    try {
+      rawAn = G.localStorage && G.localStorage.getItem("smd_rmd_mc_analyses_v1");
+      parsedAn = rawAn ? JSON.parse(rawAn) : null;
+      an = parsedAn && (parsedAn[pid] || parsedAn[apiPid]);
+      if (an && typeof an === "object") {
+        if (an.table1) analyses.table1 = true;
+        if (an.logistic) analyses.logistic = true;
+        if (an.survival) analyses.survival = true;
+        if (an.roc) analyses.roc = true;
+        if (Object.keys(analyses).length) {
+          if (!out) out = {};
+          out.analyses = analyses;
+        }
+      }
+    } catch (e2) {}
+    if (!out && mcScreen && typeof mcScreen._readSavedAnalyses === "function" && st._mcAnalyses) {
+      an = st._mcAnalyses;
+      if (an && typeof an === "object" && Object.keys(an).length) {
+        out = { analyses: { table1: !!an.table1, logistic: !!an.logistic, survival: !!an.survival, roc: !!an.roc } };
+      }
+    }
+    return out;
+  }
+
+  function readLocalGradeFallback(pid, apiPid) {
+    var raw, parsed, gp, outcomes, oKeys, i, ga, cert, out = [];
+    try {
+      raw = G.localStorage && G.localStorage.getItem("smd_research_grade_v1");
+      parsed = raw ? JSON.parse(raw) : null;
+      gp = parsed && (parsed[pid] || parsed[apiPid]);
+      outcomes = gp && gp.outcomes;
+      if (!outcomes || typeof outcomes !== "object") return out;
+      oKeys = Object.keys(outcomes);
+      for (i = 0; i < oKeys.length; i++) {
+        ga = outcomes[oKeys[i]];
+        if (!ga || typeof ga !== "object" || !ga.outcome) continue;
+        cert = ga.certainty || "";
+        if (!cert && G.SMD_RESEARCH_GRADE && typeof G.SMD_RESEARCH_GRADE.assessOutcome === "function" && st._runsList) {
+          var ri, runObj = null;
+          for (ri = 0; ri < st._runsList.length; ri++) {
+            if (st._runsList[ri] && (st._runsList[ri].id === oKeys[i] || st._runsList[ri].serverId === oKeys[i])) {
+              runObj = st._runsList[ri];
+              break;
+            }
+          }
+          if (runObj && runObj.result) {
+            try {
+              var assessed = G.SMD_RESEARCH_GRADE.assessOutcome({
+                outcome: ga.outcome,
+                design: ga.design === "observational" ? "observational" : "rct",
+                run: runObj.result,
+                riskOfBias: ga.domains && ga.domains.riskOfBias ? { level: ga.domains.riskOfBias.level, reason: ga.domains.riskOfBias.reason || "", by: ga.reviewer || "clinician" } : { level: "no", reason: "", by: "clinician" },
+                inconsistency: ga.domains && ga.domains.inconsistency ? { level: ga.domains.inconsistency.level, reason: ga.domains.inconsistency.reason || "", by: ga.reviewer || "clinician" } : { level: "no", reason: "", by: "clinician" },
+                indirectness: ga.domains && ga.domains.indirectness ? { level: ga.domains.indirectness.level, reason: ga.domains.indirectness.reason || "", by: ga.reviewer || "clinician" } : { level: "no", reason: "", by: "clinician" },
+                imprecision: ga.domains && ga.domains.imprecision ? { level: ga.domains.imprecision.level, reason: ga.domains.imprecision.reason || "", by: ga.reviewer || "clinician" } : { level: "no", reason: "", by: "clinician" },
+                publicationBias: ga.domains && ga.domains.publicationBias ? { level: ga.domains.publicationBias.level, reason: ga.domains.publicationBias.reason || "", by: ga.reviewer || "clinician" } : { level: "no", reason: "", by: "clinician" }
+              });
+              if (assessed && assessed.certainty) cert = assessed.certainty;
+            } catch (ge) {}
+          }
+        }
+        if (cert) out.push({ outcome: ga.outcome, certainty: cert, design: ga.design || "rct" });
+      }
+    } catch (e) {}
+    return out;
+  }
+
   function compute() {
     var src = st.snapshot || {};
     var snap = {};
     var key;
+    var proj = activeProject();
+    var apiPid = (proj && (proj.serverId || proj.id)) || st.projectId;
     for (key in src) {
       if (Object.prototype.hasOwnProperty.call(src, key)) snap[key] = src[key];
+    }
+    if (!snap.project && proj && (proj.studyType || proj.study_type || proj.researchQuestion)) {
+      snap.project = {
+        title: proj.title || "",
+        studyType: proj.studyType || proj.study_type || "",
+        researchQuestion: proj.researchQuestion || ""
+      };
+    }
+    if (!snap.masterchart) {
+      var mcSnap = readLocalMasterChartSnapshot(st.projectId, apiPid);
+      if (mcSnap) snap.masterchart = mcSnap;
+    }
+    if (!snap.grade || !snap.grade.length) {
+      var lg = readLocalGradeFallback(st.projectId, apiPid);
+      if (lg.length) snap.grade = lg;
     }
     snap.manual = {};
     for (key in st.manual) {
       if (Object.prototype.hasOwnProperty.call(st.manual, key)) snap.manual[key] = st.manual[key];
     }
     st.filled = engine().fill(st.checklist, snap);
+    resolveItemTokensInPlace(st.filled, activeTokenBundle());
     if (SMD_RESEARCH_DOC && SMD_RESEARCH_DOC.outlineFor) {
       st.docOutline = SMD_RESEARCH_DOC.outlineFor(st.checklist);
       st.itemSub = st.docOutline.itemSub;
@@ -191,7 +355,7 @@
     knha: "Knapp-Hartung"
   };
 
-  function sectionsHaveTokens(secs) {
+  function sectionsHaveRunTokens(secs) {
     var i, s, t;
     if (!secs || !secs.length) return false;
     for (i = 0; i < secs.length; i++) {
@@ -201,6 +365,42 @@
       if (t.indexOf("{{run:") !== -1) return true;
     }
     return false;
+  }
+
+  function sectionsHaveTokens(secs) {
+    var i, s, t;
+    if (!secs || !secs.length) return false;
+    for (i = 0; i < secs.length; i++) {
+      s = secs[i];
+      if (!s) continue;
+      t = typeof s.text === "string" ? s.text : (s.paragraphs ? s.paragraphs.join("\n") : "");
+      if (t.indexOf("{{run:") !== -1 || /\[@[A-Za-z0-9_:-]+(?:\s*,\s*@?[A-Za-z0-9_:-]+)*\]|\\cite\{[^}]+\}/.test(t)) return true;
+    }
+    return false;
+  }
+
+  function resolveChecklistCitations(text, references) {
+    var s = String(text == null ? "" : text);
+    var map = {}, i, r, out;
+    if (!references || !references.length) return s;
+    if (s.indexOf("[@") === -1 && s.indexOf("\\cite{") === -1) return s;
+    for (i = 0; i < references.length; i++) {
+      r = references[i];
+      if (r && r.key) map[String(r.key)] = i + 1;
+    }
+    out = s.replace(/\[@([A-Za-z0-9_:@,\s-]+)\]|\\cite\{([^}]+)\}/g, function (match, k1, k2) {
+      var raw = k1 || k2 || "";
+      var parts = raw.split(/\s*,\s*/);
+      var nums = [], pi, key, n;
+      for (pi = 0; pi < parts.length; pi++) {
+        key = String(parts[pi] || "").replace(/^@+/, "").replace(/^\s+|\s+$/g, "");
+        n = map[key];
+        if (n) nums.push(n);
+      }
+      if (!nums.length) return match;
+      return "[" + nums.join(",") + "]";
+    });
+    return out;
   }
 
   function formatChecklistRunField(fieldPath, val) {
@@ -216,12 +416,36 @@
         return val.toFixed(3).replace(/^0/, "");
       }
       if (last === "i2" || last === "i_squared") return val.toFixed(1) + "%";
-      if (last === "k" || last === "studies" || last === "n" || last === "total" || last === "participants" || last === "df") {
+      if (last === "k" || last === "studies" || last === "n" || last === "total" || last === "participants" || last === "sample_size" || last === "df") {
         return String(Math.round(val));
       }
       return val.toFixed(2);
     }
     return String(val);
+  }
+
+  function runTotalParticipants(run) {
+    var man = run && run.manifest;
+    var res = run && run.result;
+    var inputs = man && man.inputs;
+    var excluded = {}, exList, i, total = 0, inp, n1, n2;
+    if (!inputs || !inputs.length) return undefined;
+    exList = (res && res.excluded) || [];
+    for (i = 0; i < exList.length; i++) {
+      if (exList[i] && typeof exList[i] === "object") excluded[String(exList[i].id)] = 1;
+      else if (exList[i] != null) excluded[String(exList[i])] = 1;
+    }
+    var count = 0;
+    for (i = 0; i < inputs.length; i++) {
+      inp = inputs[i];
+      if (!inp || excluded[String(inp.id)]) continue;
+      count++;
+      n1 = inp.values && Number(inp.values.n1);
+      n2 = inp.values && Number(inp.values.n2);
+      if (!inp.values || inp.values.n1 == null || inp.values.n2 == null || !isFinite(n1) || !isFinite(n2)) return undefined;
+      total += n1 + n2;
+    }
+    return count > 0 ? total : undefined;
   }
 
   function runLookupValue(run, field) {
@@ -230,27 +454,48 @@
     if (res[field] !== undefined && res[field] !== null) return res[field];
     var measure = run.measure || (run.manifest && run.manifest.measure) || "";
     var ratio = measure === "RR" || measure === "OR" || measure === "HR";
+    var isRatio = ratio && res.scale !== "ratio";
     var pooled = res.pooled || {};
     var het = res.heterogeneity || {};
     var v;
     if (field === "estimate" || field === "effect" || field === "pooled.effect") {
       v = pooled.effect;
-      return v == null ? undefined : (ratio ? Math.exp(v) : v);
+      return v == null ? undefined : (isRatio ? Math.exp(v) : v);
     }
     if (field === "ciLower" || field === "pooled.ciLower") {
       v = pooled.ciLower;
-      return v == null ? undefined : (ratio ? Math.exp(v) : v);
+      return v == null ? undefined : (isRatio ? Math.exp(v) : v);
     }
     if (field === "ciUpper" || field === "pooled.ciUpper") {
       v = pooled.ciUpper;
-      return v == null ? undefined : (ratio ? Math.exp(v) : v);
+      return v == null ? undefined : (isRatio ? Math.exp(v) : v);
+    }
+    if (field === "ci" || field === "ci95" || field === "confidence_interval") {
+      if (pooled.ciLower != null && pooled.ciUpper != null) {
+        var lo = isRatio ? Math.exp(pooled.ciLower) : pooled.ciLower;
+        var hi = isRatio ? Math.exp(pooled.ciUpper) : pooled.ciUpper;
+        return "(95% CI " + lo.toFixed(2) + " to " + hi.toFixed(2) + ")";
+      }
+      return undefined;
     }
     if (field === "i2" || field === "heterogeneity.i2" || field === "i_squared") return het.i2 == null ? undefined : het.i2;
     if (field === "tau2" || field === "heterogeneity.tau2") return het.tau2 == null ? undefined : het.tau2;
     if (field === "q" || field === "heterogeneity.q") return het.q == null ? undefined : het.q;
     if (field === "df" || field === "heterogeneity.df") return het.df == null ? undefined : het.df;
     if (field === "k" || field === "studies") return res.weights ? res.weights.length : undefined;
+    if (field === "n" || field === "total" || field === "sample_size" || field === "participants") return runTotalParticipants(run);
     if (field === "p" || field === "pooled.p") return pooled.p == null ? undefined : pooled.p;
+    if (field.indexOf(".") !== -1) {
+      var parts = field.split(".");
+      var cur = res, pi;
+      for (pi = 0; pi < parts.length && cur != null; pi++) cur = cur[parts[pi]];
+      if (typeof cur === "number" && isFinite(cur)) {
+        if (isRatio && /^(?:wald|hksj|predictionInterval)\.(?:effect|ciLower|ciUpper|lower|upper)$/.test(field)) {
+          return Math.exp(cur);
+        }
+        return cur;
+      }
+    }
     return undefined;
   }
 
@@ -326,16 +571,20 @@
     return cleanChecklistPairedLabels(s);
   }
 
-  function resolveChecklistSections(secs, tokensMap, runsList) {
+  function resolveChecklistSections(secs, tokensMap, runsList, refsList) {
     var out = [], i, s, copy, j, paras;
     for (i = 0; i < secs.length; i++) {
       s = secs[i];
       if (!s) continue;
       copy = { id: s.id, heading: s.heading, level: s.level };
-      if (typeof s.text === "string") copy.text = resolveChecklistText(s.text, tokensMap, runsList);
+      if (typeof s.text === "string") {
+        copy.text = resolveChecklistCitations(resolveChecklistText(s.text, tokensMap, runsList), refsList);
+      }
       if (s.paragraphs && s.paragraphs.length) {
         paras = [];
-        for (j = 0; j < s.paragraphs.length; j++) paras.push(resolveChecklistText(s.paragraphs[j], tokensMap, runsList));
+        for (j = 0; j < s.paragraphs.length; j++) {
+          paras.push(resolveChecklistCitations(resolveChecklistText(s.paragraphs[j], tokensMap, runsList), refsList));
+        }
         copy.paragraphs = paras;
       }
       out.push(copy);
@@ -347,6 +596,7 @@
     var base;
     var proj = activeProject();
     var apiPid = (proj && (proj.serverId || proj.id)) || pid;
+    var mcScreen = SMD.screens && SMD.screens.masterchart;
     st.guidelineId = gid;
     st.loading = true;
     st.error = "";
@@ -361,18 +611,26 @@
     st.doc = null;
     st.docOutline = null;
     st.itemSub = null;
+    st._runsList = null;
+    st._tokensMap = null;
+    st._mcAnalyses = null;
     closeDocEditor();
     if (lastContainer) paint(lastContainer);
     base = "/v1/projects/" + encodeURIComponent(pid);
+    var mcPromise = (mcScreen && typeof mcScreen._readSavedAnalyses === "function")
+      ? Promise.resolve(mcScreen._readSavedAnalyses(pid, apiPid)).catch(function () { return null; })
+      : Promise.resolve(null);
     return Promise.all([
       api("GET", "/v1/checklists/" + encodeURIComponent(gid)),
       api("GET", base + "/checklist-snapshot"),
-      api("GET", base + "/checklist-manual/" + encodeURIComponent(gid))
+      api("GET", base + "/checklist-manual/" + encodeURIComponent(gid)),
+      mcPromise
     ]).then(function (parts) {
       if (seq !== st.seq) return null;
       st.checklist = unwrapChecklist(parts[0]);
       st.snapshot = unwrapSnapshot(parts[1]);
       st.manual = (parts[2] && parts[2].entries) ? parts[2].entries : {};
+      st._mcAnalyses = parts[3] || null;
       st.approved = !!approvalRecord(st.manual);
       st.approveError = "";
       /* A project with no manuscript yet is a normal state, not an error.
@@ -398,9 +656,10 @@
       var manSecs = nonEmptySections(manObj && manObj.sections);
       var chosenSecs = snapSecs.length ? snapSecs : manSecs;
       var tokensMap = (manObj && manObj.tokens) || (st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.tokens) || null;
-      if (!sectionsHaveTokens(chosenSecs)) return { manObj: manObj, runsList: null };
-      var resolvedPreview = resolveChecklistSections(chosenSecs, tokensMap, null);
-      if (!sectionsHaveTokens(resolvedPreview) || (proj && (proj.tutorial || proj.practice))) {
+      var refsList = (manObj && manObj.references) || (st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.references) || null;
+      if (!sectionsHaveRunTokens(chosenSecs)) return { manObj: manObj, runsList: null };
+      var resolvedPreview = resolveChecklistSections(chosenSecs, tokensMap, null, refsList);
+      if (!sectionsHaveRunTokens(resolvedPreview) || (proj && (proj.tutorial || proj.practice))) {
         return { manObj: manObj, runsList: null };
       }
       return api("GET", "/v1/projects/" + encodeURIComponent(apiPid) + "/runs?limit=50").then(function (rRes) {
@@ -409,11 +668,12 @@
         return { manObj: manObj, runsList: null };
       });
     }).then(function (bundle) {
-      var manObj, runsList, snapSecs, manSecs, chosenSecs, rawTitle, tokensMap;
+      var manObj, runsList, snapSecs, manSecs, chosenSecs, rawTitle, tokensMap, refsList;
       if (seq !== st.seq || !bundle) return;
       manObj = bundle.manObj || null;
       runsList = bundle.runsList || null;
       st.manuscript = manObj;
+      st._runsList = runsList;
       rawTitle = (manObj && manObj.title) ||
         (st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.title) ||
         (st.snapshot && st.snapshot.title) ||
@@ -424,13 +684,16 @@
       manSecs = nonEmptySections(manObj && manObj.sections);
       chosenSecs = snapSecs.length ? snapSecs : manSecs;
       tokensMap = (manObj && manObj.tokens) || (st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.tokens) || null;
+      refsList = (manObj && manObj.references) || (st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.references) || null;
+      st._tokensMap = tokensMap;
       if (sectionsHaveTokens(chosenSecs)) {
-        chosenSecs = resolveChecklistSections(chosenSecs, tokensMap, runsList);
+        chosenSecs = resolveChecklistSections(chosenSecs, tokensMap, runsList, refsList);
       }
       if (chosenSecs.length || st.manuscriptTitle) {
         st.snapshot.manuscript = {
           title: st.manuscriptTitle,
-          sections: chosenSecs
+          sections: chosenSecs,
+          references: refsList || undefined
         };
       }
       st.loading = false;

@@ -77,7 +77,9 @@
     timeline: { label: "Timeline", hint: "Chronological events from presentation to follow-up." },
     conclusion: { label: "Conclusion", hint: "Main clinical takeaway." },
     patientPerspective: { label: "Patient Perspective", hint: "Patient's own view on treatment and recovery." },
-    learningPoints: { label: "Learning Points", hint: "3-5 clear clinical lessons for readers." }
+    learningPoints: { label: "Learning Points", hint: "3-5 clear clinical lessons for readers." },
+    declarations: { label: "Declarations", hint: "Ethics approval, funding, competing interests, data availability, and author contributions." },
+    appendix: { label: "Appendix", hint: "Full database search strategies and included study characteristics." }
   };
 
   function isPrimaryStudyType(proj) {
@@ -130,7 +132,10 @@
     conclusions: 8,
     patientperspective: 9,
     learningpoints: 10,
-    references: 99
+    declarations: 11,
+    references: 90,
+    appendix: 99,
+    supplementaryappendix: 99
   };
 
   function sectionTemplateRank(sec) {
@@ -2059,16 +2064,82 @@
     });
   }
 
-  function readLocalMasterChartSource(localPid, apiPid) {
+  function readLocalMasterChartEntry(localPid, apiPid) {
     if (typeof localStorage === "undefined" || !localStorage || typeof localStorage.getItem !== "function") return null;
     try {
       var all = JSON.parse(localStorage.getItem("smd_rmd_masterchart_v1") || "{}") || {};
-      var entry = all[localPid] || (apiPid && apiPid !== localPid ? all[apiPid] : null);
-      if (entry && entry.dataSource && entry.dataSource.mode === "published" && (entry.dataSource.doi || entry.dataSource.pmid)) {
-        return entry.dataSource;
-      }
+      return all[localPid] || (apiPid && apiPid !== localPid ? all[apiPid] : null) || null;
     } catch (e) {}
     return null;
+  }
+
+  function readLocalMasterChartSource(localPid, apiPid) {
+    var entry = readLocalMasterChartEntry(localPid, apiPid);
+    if (entry && entry.dataSource && entry.dataSource.mode === "published" && (entry.dataSource.doi || entry.dataSource.pmid)) {
+      return entry.dataSource;
+    }
+    return null;
+  }
+
+  function isMcMissing(v) {
+    if (v == null) return true;
+    var s = String(v).replace(/^\s+|\s+$/g, "");
+    return s === "" || s === "NA" || s === "N/A" || s === "na" || s === "null" || s === ".";
+  }
+
+  function summarizeMasterChartMeta(entry) {
+    if (!entry || !Array.isArray(entry.columns) || !entry.columns.length) return null;
+    var cols = entry.columns;
+    var rows = Array.isArray(entry.rows) ? entry.rows : [];
+    var types = entry.types || {};
+    var vLabels = entry.varLabels || {};
+    var vUnits = entry.varUnits || {};
+    var valLabels = entry.valueLabels || {};
+    var variables = [];
+    var followUpRange = null;
+    for (var c = 0; c < cols.length; c++) {
+      var name = cols[c];
+      if (!name) continue;
+      var t = types[name] || "";
+      if (t === "id" || t === "date") continue;
+      var miss = 0;
+      for (var r = 0; r < rows.length; r++) {
+        if (isMcMissing(rows[r][c])) miss++;
+      }
+      var lbl = vLabels[name] || String(name).replace(/_/g, " ");
+      var unit = vUnits[name] || "";
+      var item = { name: name, label: lbl, unit: unit, type: t || "unknown", missing: miss };
+      if (valLabels[name] && typeof valLabels[name] === "object") item.valueLabels = valLabels[name];
+      variables.push(item);
+      if (!followUpRange && t === "numeric" && /^(?:time|follow[-_\s]?up(?:[-_\s]?time)?)$/i.test(String(name)) && rows.length) {
+        var nums = [];
+        for (var rf = 0; rf < rows.length; rf++) {
+          if (isMcMissing(rows[rf][c])) continue;
+          var nv = Number(rows[rf][c]);
+          if (isFinite(nv)) nums.push(nv);
+        }
+        if (nums.length) {
+          nums.sort(function (a, b) { return a - b; });
+          var mid = Math.floor(nums.length / 2);
+          var med = nums.length % 2 === 1 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+          followUpRange = {
+            label: lbl,
+            unit: unit,
+            min: nums[0],
+            max: nums[nums.length - 1],
+            median: Math.round(med * 10) / 10
+          };
+        }
+      }
+    }
+    var statsVer = (G.SMD_RESEARCH_STATS && G.SMD_RESEARCH_STATS.version) || "rod2";
+    return {
+      rowCount: rows.length,
+      columnCount: cols.length,
+      followUpRange: followUpRange,
+      variables: variables,
+      software: "StewardMD ResearchMD statistical engine (" + statsVer + ")"
+    };
   }
 
   /* Ask MaiK to draft a manuscript for review / primary projects via the
@@ -2160,6 +2231,8 @@
       if (!input.datasetSource && mcRec && mcRec.dataSource && mcRec.dataSource.mode === "published" && (mcRec.dataSource.doi || mcRec.dataSource.pmid)) {
         input.datasetSource = mcRec.dataSource;
       }
+      var mcMeta = summarizeMasterChartMeta(readLocalMasterChartEntry(localPid, pid) || mcRec);
+      if (mcMeta) input.masterchart = mcMeta;
       var noteLines = [];
 
       if (rawPlan && typeof rawPlan === "object") {
@@ -3331,40 +3404,65 @@
 
   /* Minimal ZIP with stored (uncompressed) entries: enough for a .docx. */
   function zipStore(files) {
-    var out = [];
+    var chunks = [];
     var central = [];
-    var i, f, nameB, data, crc, headStart;
+    var offset = 0;
+    var centralLen = 0;
+    var i, f, nameB, data, crc, headStart, hdr, cd;
+    function pushChunk(arrOrU8) {
+      var u8 = (arrOrU8 instanceof Uint8Array) ? arrOrU8 : new Uint8Array(arrOrU8);
+      chunks.push(u8);
+      offset += u8.length;
+    }
+    function pushCentral(arr) {
+      var u8 = new Uint8Array(arr);
+      central.push(u8);
+      centralLen += u8.length;
+    }
     for (i = 0; i < files.length; i++) {
       f = files[i];
       nameB = utf8Bytes(f.name);
-      data = f.data;
+      data = (f.data instanceof Uint8Array) ? f.data : new Uint8Array(f.data || []);
       crc = crc32(data);
-      headStart = out.length;
-      push32(out, 0x04034b50);
-      push16(out, 20); push16(out, 0x0800); push16(out, 0);
-      push16(out, 0); push16(out, 0x5021);
-      push32(out, crc); push32(out, data.length); push32(out, data.length);
-      push16(out, nameB.length); push16(out, 0);
-      out = out.concat(nameB);
-      out = out.concat(data);
+      headStart = offset;
+      hdr = [];
+      push32(hdr, 0x04034b50);
+      push16(hdr, 20); push16(hdr, 0x0800); push16(hdr, 0);
+      push16(hdr, 0); push16(hdr, 0x5021);
+      push32(hdr, crc); push32(hdr, data.length); push32(hdr, data.length);
+      push16(hdr, nameB.length); push16(hdr, 0);
+      pushChunk(hdr);
+      pushChunk(nameB);
+      pushChunk(data);
 
-      push32(central, 0x02014b50);
-      push16(central, 20); push16(central, 20); push16(central, 0x0800); push16(central, 0);
-      push16(central, 0); push16(central, 0x5021);
-      push32(central, crc); push32(central, data.length); push32(central, data.length);
-      push16(central, nameB.length); push16(central, 0); push16(central, 0);
-      push16(central, 0); push16(central, 0);
-      push32(central, 0); push32(central, headStart);
-      central = central.concat(nameB);
+      cd = [];
+      push32(cd, 0x02014b50);
+      push16(cd, 20); push16(cd, 20); push16(cd, 0x0800); push16(cd, 0);
+      push16(cd, 0); push16(cd, 0x5021);
+      push32(cd, crc); push32(cd, data.length); push32(cd, data.length);
+      push16(cd, nameB.length); push16(cd, 0); push16(cd, 0);
+      push16(cd, 0); push16(cd, 0);
+      push32(cd, 0); push32(cd, headStart);
+      pushCentral(cd);
+      pushCentral(nameB);
     }
-    var cdStart = out.length;
-    out = out.concat(central);
-    push32(out, 0x06054b50);
-    push16(out, 0); push16(out, 0);
-    push16(out, files.length); push16(out, files.length);
-    push32(out, central.length); push32(out, cdStart);
-    push16(out, 0);
-    return new Uint8Array(out);
+    var cdStart = offset;
+    for (i = 0; i < central.length; i++) pushChunk(central[i]);
+    var eocd = [];
+    push32(eocd, 0x06054b50);
+    push16(eocd, 0); push16(eocd, 0);
+    push16(eocd, files.length); push16(eocd, files.length);
+    push32(eocd, centralLen); push32(eocd, cdStart);
+    push16(eocd, 0);
+    pushChunk(eocd);
+
+    var out = new Uint8Array(offset);
+    var pos = 0;
+    for (i = 0; i < chunks.length; i++) {
+      out.set(chunks[i], pos);
+      pos += chunks[i].length;
+    }
+    return out;
   }
 
   function docxParagraph(text, bold, size) {
@@ -3460,7 +3558,141 @@
     return st.manuscript.ai;
   }
 
-  function buildDocxBytes(man) {
+  function docxCaptionParagraph(labelPrefix, captionText) {
+    return "<w:p><w:pPr><w:keepNext/></w:pPr>" +
+      '<w:r><w:rPr><w:b/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(labelPrefix) + "</w:t></w:r>" +
+      '<w:r><w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(captionText || "") + "</w:t></w:r></w:p>";
+  }
+
+  function docxTableXml(tbl, tableNumber) {
+    var headers = (tbl && Array.isArray(tbl.headers)) ? tbl.headers : [];
+    var rows = (tbl && Array.isArray(tbl.rows)) ? tbl.rows : [];
+    var colCount = headers.length || (rows[0] ? rows[0].length : 0);
+    if (!colCount) return "";
+    var totalWidth = 9026;
+    var widths = [];
+    var i, r, c;
+    if (Array.isArray(tbl.colWidths) && tbl.colWidths.length === colCount) {
+      var sumW = 0;
+      for (i = 0; i < colCount; i++) sumW += Number(tbl.colWidths[i]) || 1;
+      for (i = 0; i < colCount; i++) widths.push(Math.max(700, Math.round((Number(tbl.colWidths[i]) || 1) / sumW * totalWidth)));
+    } else {
+      var firstW = colCount >= 3 ? Math.round(totalWidth * 0.28) : Math.round(totalWidth / colCount);
+      var restW = colCount > 1 ? Math.floor((totalWidth - firstW) / (colCount - 1)) : totalWidth;
+      for (i = 0; i < colCount; i++) widths.push(i === 0 ? firstW : restW);
+    }
+    var xml = [];
+    xml.push(docxCaptionParagraph("Table " + tableNumber + ". ", tbl.caption || ""));
+    xml.push("<w:tbl>");
+    xml.push("<w:tblPr>" +
+      '<w:tblW w:w="' + totalWidth + '" w:type="dxa"/>' +
+      "<w:tblBorders>" +
+      '<w:top w:val="single" w:sz="8" w:space="0" w:color="111C44"/>' +
+      '<w:bottom w:val="single" w:sz="8" w:space="0" w:color="111C44"/>' +
+      '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>' +
+      '<w:left w:val="none"/><w:right w:val="none"/><w:insideV w:val="none"/>' +
+      "</w:tblBorders>" +
+      "<w:tblCellMar>" +
+      '<w:top w:w="70" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/>' +
+      '<w:left w:w="90" w:type="dxa"/><w:right w:w="90" w:type="dxa"/>' +
+      "</w:tblCellMar>" +
+      "</w:tblPr>");
+    xml.push("<w:tblGrid>");
+    for (i = 0; i < colCount; i++) xml.push('<w:gridCol w:w="' + widths[i] + '"/>');
+    xml.push("</w:tblGrid>");
+
+    if (headers.length) {
+      xml.push("<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>");
+      for (c = 0; c < colCount; c++) {
+        var hText = headers[c] != null ? String(headers[c]) : "";
+        xml.push("<w:tc><w:tcPr>" +
+          '<w:tcW w:w="' + widths[c] + '" w:type="dxa"/>' +
+          '<w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/>' +
+          '<w:tcBorders><w:bottom w:val="single" w:sz="6" w:space="0" w:color="111C44"/></w:tcBorders>' +
+          "</w:tcPr>" +
+          (hText
+            ? '<w:p><w:r><w:rPr><w:b/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(hText) + "</w:t></w:r></w:p>"
+            : "<w:p/>") +
+          "</w:tc>");
+      }
+      xml.push("</w:tr>");
+    }
+
+    for (r = 0; r < rows.length; r++) {
+      var rowCells = rows[r] || [];
+      xml.push("<w:tr><w:trPr><w:cantSplit/></w:trPr>");
+      for (c = 0; c < colCount; c++) {
+        var cellVal = rowCells[c] != null ? String(rowCells[c]) : "";
+        xml.push("<w:tc><w:tcPr>" +
+          '<w:tcW w:w="' + widths[c] + '" w:type="dxa"/>' +
+          "</w:tcPr>" +
+          (cellVal
+            ? '<w:p><w:r><w:rPr><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(cellVal) + "</w:t></w:r></w:p>"
+            : "<w:p/>") +
+          "</w:tc>");
+      }
+      xml.push("</w:tr>");
+    }
+    xml.push("</w:tbl>");
+    if (Array.isArray(tbl.footnotes) && tbl.footnotes.length) {
+      for (i = 0; i < tbl.footnotes.length; i++) {
+        if (tbl.footnotes[i]) xml.push(docxParagraph(String(tbl.footnotes[i]), false, 18));
+      }
+    }
+    xml.push("<w:p/>");
+    return xml.join("");
+  }
+
+  function docxFigureXml(fig, figNumber, relId, docPrId) {
+    var maxW = 5600000;
+    var maxH = 6800000;
+    var pw = Number(fig && fig.width) || 720;
+    var ph = Number(fig && fig.height) || 480;
+    if (!(pw > 0)) pw = 720;
+    if (!(ph > 0)) ph = 480;
+    var cx = maxW;
+    var cy = Math.round(maxW * (ph / pw));
+    if (cy > maxH) {
+      cy = maxH;
+      cx = Math.round(maxH * (pw / ph));
+    }
+    var fileName = "figure" + figNumber + ".png";
+    var drawing = "<w:p><w:pPr><w:jc w:val=\"center\"/><w:keepNext/></w:pPr><w:r><w:drawing>" +
+      '<wp:inline distT="0" distB="0" distL="0" distR="0">' +
+      '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+      '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+      '<wp:docPr id="' + docPrId + '" name="Figure ' + figNumber + '"/>' +
+      '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+      '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+      '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      "<pic:nvPicPr>" +
+      '<pic:cNvPr id="' + docPrId + '" name="' + xmlEsc(fileName) + '"/>' +
+      "<pic:cNvPicPr/>" +
+      "</pic:nvPicPr>" +
+      "<pic:blipFill>" +
+      '<a:blip r:embed="' + xmlEsc(relId) + '"/>' +
+      "<a:stretch><a:fillRect/></a:stretch>" +
+      "</pic:blipFill>" +
+      "<pic:spPr>" +
+      '<a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
+      '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>' +
+      "</pic:spPr>" +
+      "</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>";
+    var cap = "<w:p>" +
+      '<w:r><w:rPr><w:b/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:t xml:space="preserve">Figure ' + figNumber + ". </w:t></w:r>" +
+      '<w:r><w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:t xml:space="preserve">' + xmlEsc((fig && fig.caption) || "") + "</w:t></w:r></w:p>";
+    return drawing + cap + "<w:p/>";
+  }
+
+  function buildDocxBytes(man, extras) {
+    extras = extras || {};
+    var tables = Array.isArray(extras.tables) ? extras.tables : [];
+    var figures = Array.isArray(extras.figures) ? extras.figures : [];
+    var validFigures = [];
+    for (var fi = 0; fi < figures.length; fi++) {
+      if (figures[fi] && figures[fi].bytes && figures[fi].bytes.length) validFigures.push(figures[fi]);
+    }
     var parts = [];
     parts.push(docxParagraph(man.title || "Manuscript", true, 32));
     if (man.authors && man.authors.length) {
@@ -3475,8 +3707,16 @@
     var orderedSections = sortSections(man.sections || []);
     var hasPopulatedRefsSection = false;
     var hasRefsArr = Array.isArray(man.references) && man.references.length > 0;
-    for (var i = 0; i < orderedSections.length; i++) {
-      var sec = orderedSections[i];
+    var appendixSections = [];
+    var bodySections = [];
+    for (var si = 0; si < orderedSections.length; si++) {
+      var sItem = orderedSections[si];
+      var sNorm = String((sItem && sItem.id) || "").toLowerCase();
+      if (sNorm === "appendix" || sNorm === "supplementaryappendix") appendixSections.push(sItem);
+      else bodySections.push(sItem);
+    }
+    for (var i = 0; i < bodySections.length; i++) {
+      var sec = bodySections[i];
       var sid = String(sec.id || "").toLowerCase();
       var isRefsSec = (sid === "references" || /(?:^|-)references$/.test(sid));
       if (isRefsSec && hasRefsArr) {
@@ -3510,9 +3750,42 @@
         if (refText) parts.push(docxParagraph(refText, false, 0));
       }
     }
+    if (tables.length) {
+      parts.push(docxParagraph("Tables", true, 28));
+      for (var ti = 0; ti < tables.length; ti++) {
+        var tblXml = docxTableXml(tables[ti], ti + 1);
+        if (tblXml) parts.push(tblXml);
+      }
+    }
+    var docRels = [];
+    var mediaFiles = [];
+    if (validFigures.length) {
+      parts.push(docxParagraph("Figures", true, 28));
+      for (var fgi = 0; fgi < validFigures.length; fgi++) {
+        var figObj = validFigures[fgi];
+        var figNum = fgi + 1;
+        var relId = "rId" + figNum;
+        var mediaName = "word/media/figure" + figNum + ".png";
+        docRels.push('<Relationship Id="' + relId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/figure' + figNum + '.png"/>');
+        mediaFiles.push({ name: mediaName, data: figObj.bytes });
+        parts.push(docxFigureXml(figObj, figNum, relId, figNum));
+      }
+    }
+    for (var ai = 0; ai < appendixSections.length; ai++) {
+      var aSec = appendixSections[ai];
+      parts.push(docxParagraph(aSec.heading || aSec.id, true, 28));
+      var aLines = plainText(aSec.text, man).split("\n");
+      for (var aj = 0; aj < aLines.length; aj++) {
+        parts.push(docxParagraph(aLines[aj], false, 0));
+      }
+    }
     parts.push(docxParagraph(aiDisclosureText(man.ai), false, 0));
     var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"' +
+      ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"' +
+      ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"' +
+      ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"' +
+      ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>' +
       parts.join("") +
       '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
       '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>' +
@@ -3521,17 +3794,660 @@
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
       '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
       '<Default Extension="xml" ContentType="application/xml"/>' +
+      (validFigures.length ? '<Default Extension="png" ContentType="image/png"/>' : "") +
       '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
       "</Types>";
     var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
       '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
       "</Relationships>";
-    return zipStore([
+    var zipEntries = [
       { name: "[Content_Types].xml", data: utf8Bytes(contentTypes) },
       { name: "_rels/.rels", data: utf8Bytes(rels) },
       { name: "word/document.xml", data: utf8Bytes(doc) }
-    ]);
+    ];
+    if (docRels.length) {
+      var docRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        docRels.join("") +
+        "</Relationships>";
+      zipEntries.push({ name: "word/_rels/document.xml.rels", data: utf8Bytes(docRelsXml) });
+      for (var mi = 0; mi < mediaFiles.length; mi++) zipEntries.push(mediaFiles[mi]);
+    }
+    return zipStore(zipEntries);
+  }
+
+  function svgToPngBytes(svgHtml) {
+    return new Promise(function (resolve, reject) {
+      if (!svgHtml || !D || typeof G.Image !== "function") {
+        reject(new Error("SVG rasterizer unavailable"));
+        return;
+      }
+      var cleanSvg = String(svgHtml)
+        .replace(/var\(--rmd-acc-soft[^)]*\)/g, "#e4e9f8")
+        .replace(/var\(--rmd-panel[^)]*\)/g, "#ffffff")
+        .replace(/var\(--rmd-bg[^)]*\)/g, "#ffffff")
+        .replace(/var\(--rmd-mut[^)]*\)/g, "#5b607a")
+        .replace(/var\(--rmd-line[^)]*\)/g, "#e5ddce")
+        .replace(/var\(--rmd-acc-dark[^)]*\)/g, "#142f8c")
+        .replace(/var\(--rmd-acc[^)]*\)/g, "#1b41bf")
+        .replace(/var\(--rmd-ink[^)]*\)/g, "#111c44")
+        .replace(/var\(--rmd-warn[^)]*\)/g, "#b45309")
+        .replace(/var\(--rmd-bad[^)]*\)/g, "#be123c")
+        .replace(/fill:\s*currentColor/g, "fill: #111c44")
+        .replace(/&larr;/g, "&#8592;")
+        .replace(/&rarr;/g, "&#8594;")
+        .replace(/&sup2;/g, "&#178;")
+        .replace(/&nbsp;/g, "&#160;");
+      if (cleanSvg.indexOf("xmlns=") < 0) {
+        cleanSvg = cleanSvg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+      var vb = cleanSvg.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+      var wAttr = cleanSvg.match(/\bwidth="(\d+(?:\.\d+)?)"/);
+      var hAttr = cleanSvg.match(/\bheight="(\d+(?:\.\d+)?)"/);
+      var w = Math.ceil(vb ? parseFloat(vb[1]) : (wAttr ? parseFloat(wAttr[1]) : 720));
+      var h = Math.ceil(vb ? parseFloat(vb[2]) : (hAttr ? parseFloat(hAttr[1]) : 480));
+      if (/\bwidth="[^"]*"/.test(cleanSvg)) cleanSvg = cleanSvg.replace(/\bwidth="[^"]*"/, 'width="' + w + '"');
+      else cleanSvg = cleanSvg.replace("<svg", '<svg width="' + w + '"');
+      if (/\bheight="[^"]*"/.test(cleanSvg)) cleanSvg = cleanSvg.replace(/\bheight="[^"]*"/, 'height="' + h + '"');
+      else cleanSvg = cleanSvg.replace("<svg", '<svg height="' + h + '"');
+
+      var scale = 2;
+      var canvas = D.createElement("canvas");
+      canvas.width = w * scale;
+      canvas.height = h * scale;
+      var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+      if (!ctx) {
+        reject(new Error("Canvas unavailable"));
+        return;
+      }
+      var img = new G.Image();
+      var url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(cleanSvg);
+      img.onload = function () {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.scale(scale, scale);
+        ctx.drawImage(img, 0, 0, w, h);
+        if (canvas.toBlob) {
+          canvas.toBlob(function (blob) {
+            if (!blob) { reject(new Error("PNG blob empty")); return; }
+            if (blob.arrayBuffer) {
+              blob.arrayBuffer().then(function (ab) { resolve({ bytes: new Uint8Array(ab), width: w, height: h }); }, reject);
+            } else if (typeof G.FileReader === "function") {
+              var fr = new G.FileReader();
+              fr.onload = function () { resolve({ bytes: new Uint8Array(fr.result), width: w, height: h }); };
+              fr.onerror = function () { reject(fr.error || new Error("PNG read failed")); };
+              fr.readAsArrayBuffer(blob);
+            } else {
+              reject(new Error("FileReader unavailable"));
+            }
+          }, "image/png");
+        } else {
+          try {
+            var b64 = String(canvas.toDataURL("image/png")).split(",")[1] || "";
+            var bin = G.atob(b64), arr = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            resolve({ bytes: arr, width: w, height: h });
+          } catch (e) { reject(e); }
+        }
+      };
+      img.onerror = function () { reject(new Error("Failed to rasterize SVG")); };
+      img.src = url;
+    });
+  }
+
+  function extractPmidDoi(text) {
+    var s = String(text || "");
+    var pm = s.match(/\bPMID\s*[:#]?\s*(\d{5,10})\b/i);
+    var dm = s.match(/\b(10\.\d{4,9}\/[^\s,;)\]]+)/i);
+    return {
+      pmid: pm ? pm[1] : "",
+      doi: dm ? dm[1].replace(/[.,;)]+$/, "") : ""
+    };
+  }
+
+  function shortAuthorYear(rec, fallback) {
+    if (rec && Array.isArray(rec.authors) && rec.authors.length) {
+      var a0 = String(rec.authors[0] || "").trim();
+      var surname = a0.split(/\s+/)[0] || a0;
+      return surname + (rec.authors.length > 1 ? " et al." : "") + (rec.year ? (" " + rec.year) : "");
+    }
+    return fallback || "Study";
+  }
+
+  function formatStudyDataSummary(study) {
+    var inp = (study && study.inputs) || {};
+    var m = (study && study.measure) || "RR";
+    if (inp.events1 != null && inp.n1 != null && inp.events2 != null && inp.n2 != null) {
+      return inp.events1 + "/" + inp.n1 + " vs " + inp.events2 + "/" + inp.n2;
+    }
+    if (inp.mean1 != null && inp.mean2 != null) {
+      return inp.mean1 + (inp.sd1 != null ? (" +/- " + inp.sd1) : "") + " vs " + inp.mean2 + (inp.sd2 != null ? (" +/- " + inp.sd2) : "");
+    }
+    if (inp.effect != null && inp.ciLower != null && inp.ciUpper != null) {
+      return m + " " + Number(inp.effect).toFixed(2) + " (" + Number(inp.ciLower).toFixed(2) + " to " + Number(inp.ciUpper).toFixed(2) + ")";
+    }
+    return "Data extracted";
+  }
+
+  function buildSrDocxSpec(data) {
+    data = data || {};
+    var tables = [];
+    var figureSvgs = [];
+    var plots = G && G.SMD_RESEARCH_PLOTS;
+    var engine = G && G.SMD_RESEARCH_ENGINE;
+    var gradeMod = G && G.SMD_RESEARCH_GRADE;
+    var studies = Array.isArray(data.studies) ? data.studies : [];
+    var records = Array.isArray(data.includedRecords) ? data.includedRecords : [];
+    var runs = Array.isArray(data.runs) ? data.runs : [];
+    var i, j;
+
+    var recByPmid = {};
+    var recByDoi = {};
+    for (i = 0; i < records.length; i++) {
+      var rc = records[i];
+      if (!rc) continue;
+      if (rc.source === "pubmed" && rc.externalId) recByPmid[String(rc.externalId)] = rc;
+      if (rc.pmid) recByPmid[String(rc.pmid)] = rc;
+      if (rc.doi) recByDoi[String(rc.doi).toLowerCase()] = rc;
+    }
+
+    function matchRecordForStudy(study) {
+      if (!study) return null;
+      var loc = study.locator || {};
+      var ids = extractPmidDoi((study.label || "") + " " + (loc.citation || ""));
+      if (ids.pmid && recByPmid[ids.pmid]) return recByPmid[ids.pmid];
+      if (ids.doi && recByDoi[ids.doi.toLowerCase()]) return recByDoi[ids.doi.toLowerCase()];
+      return null;
+    }
+
+    function displayStudyName(study) {
+      var rec = matchRecordForStudy(study);
+      if (rec) return shortAuthorYear(rec, study && study.label);
+      return (study && study.label) || (study && study.id) || "Study";
+    }
+
+    // 1. PRISMA 2020 flow diagram
+    var prismaObj = data.prisma;
+    if (prismaObj && (prismaObj.recordsIdentified > 0 || prismaObj.recordsScreened > 0 || prismaObj.studiesIncluded > 0)) {
+      var prismaScreen = SMD.screens && SMD.screens.prisma;
+      if (prismaScreen && typeof prismaScreen.buildDiagramSvg === "function") {
+        figureSvgs.push({
+          id: "prisma",
+          svg: prismaScreen.buildDiagramSvg(prismaObj, data.reasons || []),
+          caption: "PRISMA 2020 flow diagram of record identification, screening, eligibility assessment, and study inclusion."
+        });
+      }
+    }
+
+    // 2. Characteristics of included studies table
+    if (studies.length || records.length) {
+      var charRows = [];
+      var matchedRecIds = {};
+      for (i = 0; i < studies.length; i++) {
+        var stItem = studies[i];
+        var mRec = matchRecordForStudy(stItem);
+        if (mRec && mRec.id) matchedRecIds[mRec.id] = true;
+        var idsSt = extractPmidDoi((stItem.label || "") + " " + ((stItem.locator && stItem.locator.citation) || ""));
+        var idParts = [];
+        if (idsSt.pmid || (mRec && (mRec.pmid || (mRec.source === "pubmed" && mRec.externalId)))) {
+          idParts.push("PMID " + (idsSt.pmid || mRec.pmid || mRec.externalId));
+        }
+        if (idsSt.doi || (mRec && mRec.doi)) idParts.push("DOI " + (idsSt.doi || mRec.doi));
+        var yr = (mRec && mRec.year) ? String(mRec.year) : "";
+        var journal = (mRec && (mRec.journal || (mRec.metadata && mRec.metadata.journal))) || "";
+        charRows.push([
+          displayStudyName(stItem),
+          yr || "-",
+          idParts.join("; ") || stItem.label || "-",
+          journal || ((stItem.locator && stItem.locator.section) || "-"),
+          formatStudyDataSummary(stItem),
+          stItem.verified ? "Verified and pooled" : "Extracted (pending verification)"
+        ]);
+      }
+      for (i = 0; i < records.length; i++) {
+        var recItem = records[i];
+        if (!recItem || (recItem.id && matchedRecIds[recItem.id])) continue;
+        var rIds = [];
+        if (recItem.source === "pubmed" && recItem.externalId) rIds.push("PMID " + recItem.externalId);
+        else if (recItem.pmid) rIds.push("PMID " + recItem.pmid);
+        if (recItem.doi) rIds.push("DOI " + recItem.doi);
+        var rJournal = recItem.journal || (recItem.metadata && recItem.metadata.journal) || "-";
+        charRows.push([
+          shortAuthorYear(recItem, recItem.title ? recItem.title.slice(0, 32) : recItem.id),
+          recItem.year ? String(recItem.year) : "-",
+          rIds.join("; ") || recItem.externalId || "-",
+          rJournal,
+          "Not pooled in primary meta-analysis",
+          "Included in review (qualitative)"
+        ]);
+      }
+      if (charRows.length) {
+        tables.push({
+          id: "characteristics",
+          caption: "Characteristics of included studies (n = " + charRows.length + ").",
+          headers: ["Study", "Year", "Identifier", "Journal / Source", "Outcome data / Effect", "Synthesis role"],
+          colWidths: [20, 8, 22, 16, 20, 14],
+          rows: charRows,
+          footnotes: []
+        });
+      }
+    }
+
+    // 3. Risk of Bias 2 traffic-light figure
+    var robAssessments = Array.isArray(data.robAssessments) ? data.robAssessments : [];
+    var robTool = data.robTool || "rob2";
+    if (robAssessments.length && plots && typeof plots.robTrafficLightSvg === "function") {
+      var robSvg = plots.robTrafficLightSvg(robAssessments, robTool, { theme: "light" });
+      var toolTitle = robTool === "robins_i" ? "ROBINS-I" : (robTool === "quadas2" ? "QUADAS-2" : "RoB 2");
+      figureSvgs.push({
+        id: "rob",
+        svg: robSvg,
+        caption: "Risk of bias traffic-light plot across domains (" + toolTitle + "; k = " + robAssessments.length + " assessed studies). Green (+): low risk; yellow (?): some concerns; red (-): high risk."
+      });
+    }
+
+    // 4. Forest plot & 5. Funnel plot (from latest valid meta-analysis run)
+    var primaryRun = null;
+    for (i = 0; i < runs.length; i++) {
+      if (runs[i] && runs[i].result && runs[i].result.pooled) { primaryRun = runs[i]; break; }
+    }
+    if (primaryRun && plots && typeof plots.forestSvg === "function") {
+      var manObj = primaryRun.manifest || {};
+      var resObj = primaryRun.result || {};
+      var measure = primaryRun.measure || manObj.measure || "RR";
+      var modelCode = primaryRun.model || manObj.model || resObj.model || "random_dl";
+      var testCode = manObj.test || resObj.test || "wald";
+      var studyById = {};
+      for (i = 0; i < studies.length; i++) {
+        if (studies[i] && studies[i].id) studyById[studies[i].id] = studies[i];
+      }
+      var alignedStudies = [];
+      var engStudies = [];
+      var rawInputs = Array.isArray(manObj.inputs) && manObj.inputs.length
+        ? manObj.inputs
+        : (Array.isArray(primaryRun.studies) ? primaryRun.studies : studies);
+      for (i = 0; i < rawInputs.length; i++) {
+        var inpEntry = rawInputs[i] || {};
+        var stMatch = studyById[inpEntry.id] || null;
+        var vals = inpEntry.values || inpEntry.inputs || (stMatch && stMatch.inputs) || inpEntry;
+        var lbl = stMatch ? displayStudyName(stMatch) : (inpEntry.label || inpEntry.id || ("Study " + (i + 1)));
+        alignedStudies.push({ id: inpEntry.id || ("s" + (i + 1)), label: lbl, inputs: vals, verified: true });
+        var esItem = { id: inpEntry.id || ("s" + (i + 1)), label: lbl, verified: true };
+        var vk = Object.keys(vals || {});
+        for (j = 0; j < vk.length; j++) esItem[vk[j]] = vals[vk[j]];
+        engStudies.push(esItem);
+      }
+      var forestRun = {
+        pooled: resObj.pooled,
+        weights: resObj.weights || [],
+        heterogeneity: resObj.heterogeneity || null,
+        predictionInterval: resObj.predictionInterval || null,
+        manifest: {
+          measure: measure,
+          model: modelCode,
+          test: testCode,
+          level: manObj.level || 0.95,
+          engine: "research-engine"
+        }
+      };
+      var modelLabel = MODEL_LABELS[modelCode] || modelCode;
+      var testLabel = TEST_LABELS[testCode] || testCode;
+      var kCount = (resObj.weights && resObj.weights.length) || alignedStudies.length;
+      var isRatio = measure === "RR" || measure === "OR" || measure === "HR";
+      var pEst = isRatio ? Math.exp(resObj.pooled.effect) : resObj.pooled.effect;
+      var pLo = isRatio ? Math.exp(resObj.pooled.ciLower) : resObj.pooled.ciLower;
+      var pHi = isRatio ? Math.exp(resObj.pooled.ciUpper) : resObj.pooled.ciUpper;
+      var i2Str = (resObj.heterogeneity && resObj.heterogeneity.i2 != null) ? Number(resObj.heterogeneity.i2).toFixed(1) : "0.0";
+
+      figureSvgs.push({
+        id: "forest",
+        svg: plots.forestSvg(forestRun, {
+          theme: "light",
+          studies: alignedStudies,
+          title: "Forest Plot (" + measure + ", " + modelLabel + ")"
+        }),
+        caption: "Forest plot of individual trial and pooled " + (MEASURE_NAMES[measure] || measure) +
+          " (" + modelLabel + ", " + testLabel + " adjustment; k = " + kCount + ", " + measure + " " +
+          Number(pEst).toFixed(2) + ", 95% CI " + Number(pLo).toFixed(2) + " to " + Number(pHi).toFixed(2) +
+          ", I2 = " + i2Str + "%)."
+      });
+
+      if (engine && typeof engine.funnel === "function" && typeof plots.funnelSvg === "function" && engStudies.length >= 2) {
+        try {
+          var funnelData = engine.funnel({
+            measure: measure,
+            model: modelCode,
+            test: testCode,
+            level: manObj.level || 0.95,
+            studies: engStudies
+          });
+          var kFun = (funnelData && funnelData.points) ? funnelData.points.length : engStudies.length;
+          var funnelSub = kFun < 10
+            ? ("Exploratory visual only (k = " + kFun + " < 10; Egger test requires >= 10 studies)")
+            : "";
+          var eggerText = "";
+          if (kFun >= 10 && typeof engine.egger === "function") {
+            try {
+              var eg = engine.egger({ measure: measure, model: modelCode, level: manObj.level || 0.95, studies: engStudies });
+              eggerText = " Egger regression test for funnel asymmetry: intercept = " + Number(eg.est).toFixed(3) +
+                " (t = " + Number(eg.t).toFixed(2) + ", df = " + eg.df + ", p " + formatApaP(eg.p) + ").";
+            } catch (eEg) {}
+          }
+          var funCap = kFun < 10
+            ? ("Funnel plot of pseudo-95% confidence limits (k = " + kFun + "). Because fewer than 10 studies were pooled (k < 10), formal Egger asymmetry testing was not performed and visual inspection is underpowered to distinguish chance from publication bias.")
+            : ("Funnel plot of pseudo-95% confidence limits (k = " + kFun + ")." + eggerText);
+          figureSvgs.push({
+            id: "funnel",
+            svg: plots.funnelSvg(funnelData, {
+              theme: "light",
+              title: "Funnel Plot of Pseudo-95% Confidence Limits",
+              subtitle: funnelSub,
+              xLabel: (isRatio ? ("Log " + measure) : measure) + " (Analysis Scale)",
+              yLabel: "Standard Error"
+            }),
+            caption: funCap
+          });
+        } catch (eFun) {}
+      }
+    }
+
+    // 6. GRADE Summary of Findings table
+    if (gradeMod && typeof gradeMod.assessOutcome === "function" && typeof gradeMod.summaryOfFindings === "function" && runs.length) {
+      var runLookup = {};
+      for (i = 0; i < runs.length; i++) {
+        if (runs[i] && runs[i].id) runLookup[runs[i].id] = runs[i];
+        if (runs[i] && runs[i].serverId) runLookup[runs[i].serverId] = runs[i];
+      }
+      function gradeRunResult(runObj) {
+        var r = runObj && runObj.result;
+        if (!r || typeof r !== "object") return null;
+        if (r.manifest && r.manifest.measure) return r;
+        var copy = {};
+        var ks = Object.keys(r);
+        for (var k = 0; k < ks.length; k++) copy[ks[k]] = r[ks[k]];
+        copy.manifest = runObj.manifest || { measure: runObj.measure || "RR", level: 0.95 };
+        return copy;
+      }
+      var gradeCandidates = {};
+      var serverRows = Array.isArray(data.gradeServerRows) ? data.gradeServerRows : [];
+      for (i = 0; i < serverRows.length; i++) {
+        var sr = serverRows[i];
+        if (!sr || !sr.runId) continue;
+        var matchedRun = runLookup[sr.runId];
+        var mRes = gradeRunResult(matchedRun);
+        if (!matchedRun || !mRes) continue;
+        var inpS = sr.input || {};
+        gradeCandidates[matchedRun.id] = {
+          outcome: sr.outcome || inpS.outcome || ((matchedRun.measure || "RR") + " outcome"),
+          design: (sr.design || inpS.design) === "observational" ? "observational" : "rct",
+          run: mRes,
+          baselineRisk: sr.baselineRisk != null ? sr.baselineRisk : undefined,
+          riskOfBias: inpS.riskOfBias || { level: "no", reason: "", by: "clinician" },
+          inconsistency: inpS.inconsistency || { level: "no", reason: "", by: "clinician" },
+          indirectness: inpS.indirectness || { level: "no", reason: "", by: "clinician" },
+          imprecision: inpS.imprecision || { level: "no", reason: "", by: "clinician" },
+          publicationBias: inpS.publicationBias || { level: "no", reason: "", by: "clinician" },
+          upgrades: inpS.upgrades || {}
+        };
+      }
+      var localMap = (data.localGradeOutcomes && typeof data.localGradeOutcomes === "object") ? data.localGradeOutcomes : {};
+      var lKeys = Object.keys(localMap);
+      for (i = 0; i < lKeys.length; i++) {
+        var lk = lKeys[i];
+        var la = localMap[lk];
+        var lRun = runLookup[lk];
+        var lRes = gradeRunResult(lRun);
+        if (!la || !lRun || !lRes || gradeCandidates[lRun.id]) continue;
+        var doms = la.domains || {};
+        var brNum = parseFloat(la.baselineRisk);
+        gradeCandidates[lRun.id] = {
+          outcome: la.outcome || ((lRun.measure || "RR") + " outcome"),
+          design: la.design === "observational" ? "observational" : "rct",
+          run: lRes,
+          baselineRisk: isFinite(brNum) ? brNum : undefined,
+          riskOfBias: doms.riskOfBias ? { level: doms.riskOfBias.level || "no", reason: doms.riskOfBias.reason || "", by: la.reviewer || "clinician" } : { level: "no", reason: "", by: "clinician" },
+          inconsistency: doms.inconsistency ? { level: doms.inconsistency.level || "no", reason: doms.inconsistency.reason || "", by: la.reviewer || "clinician" } : { level: "no", reason: "", by: "clinician" },
+          indirectness: doms.indirectness ? { level: doms.indirectness.level || "no", reason: doms.indirectness.reason || "", by: la.reviewer || "clinician" } : { level: "no", reason: "", by: "clinician" },
+          imprecision: doms.imprecision ? { level: doms.imprecision.level || "no", reason: doms.imprecision.reason || "", by: la.reviewer || "clinician" } : { level: "no", reason: "", by: "clinician" },
+          publicationBias: doms.publicationBias ? { level: doms.publicationBias.level || "no", reason: doms.publicationBias.reason || "", by: la.reviewer || "clinician" } : { level: "no", reason: "", by: "clinician" },
+          upgrades: la.upgrades || {}
+        };
+      }
+      var sofInputs = [];
+      var cKeys = Object.keys(gradeCandidates);
+      for (i = 0; i < cKeys.length; i++) {
+        var cand = gradeCandidates[cKeys[i]];
+        try {
+          var assessed = gradeMod.assessOutcome({
+            outcome: cand.outcome,
+            design: cand.design,
+            run: cand.run,
+            riskOfBias: cand.riskOfBias,
+            inconsistency: cand.inconsistency,
+            indirectness: cand.indirectness,
+            imprecision: cand.imprecision,
+            publicationBias: cand.publicationBias,
+            upgrades: cand.design === "observational" ? cand.upgrades : undefined
+          });
+          sofInputs.push({
+            outcome: cand.outcome,
+            run: cand.run,
+            grade: assessed,
+            baselineRisk: cand.baselineRisk
+          });
+        } catch (eGrade) {}
+      }
+      if (sofInputs.length) {
+        try {
+          var sofTable = gradeMod.summaryOfFindings(sofInputs);
+          var sofRows = [];
+          for (i = 0; i < sofTable.rows.length; i++) {
+            var srRow = sofTable.rows[i];
+            sofRows.push([
+              srRow.outcome,
+              srRow.participants == null ? "Not reported" : String(srRow.participants),
+              String(srRow.studies),
+              srRow.relative ? srRow.relative.text : "-",
+              srRow.absolute ? srRow.absolute.text : "Baseline risk not set",
+              srRow.symbols + " " + srRow.certainty,
+              (srRow.footnotes && srRow.footnotes.length) ? srRow.footnotes.join("; ") : "None"
+            ]);
+          }
+          tables.push({
+            id: "grade",
+            caption: "GRADE Summary of Findings.",
+            headers: ["Outcome", "Participants", "Studies", "Relative effect (95% CI)", "Absolute effect per 1000", "Certainty", "Footnotes"],
+            colWidths: [18, 11, 8, 17, 15, 13, 18],
+            rows: sofRows,
+            footnotes: ["GRADE Working Group grades of evidence: High (++++), Moderate (+++o), Low (++oo), Very low (+ooo)."]
+          });
+        } catch (eSof) {}
+      }
+    }
+
+    return { tables: tables, figureSvgs: figureSvgs };
+  }
+
+  function withTimeout(promise, ms, fallbackVal) {
+    return new Promise(function (resolve) {
+      var done = false;
+      var timer = setTimeout(function () {
+        if (!done) { done = true; resolve(fallbackVal); }
+      }, ms);
+      Promise.resolve(promise).then(function (v) {
+        if (!done) { done = true; clearTimeout(timer); resolve(v); }
+      }, function () {
+        if (!done) { done = true; clearTimeout(timer); resolve(fallbackVal); }
+      });
+    });
+  }
+
+  function fetchAllIncludedRecords(base) {
+    if (!SMD.api || typeof SMD.api.request !== "function") return Promise.resolve([]);
+    var out = [];
+    function step(cursor, page) {
+      if (page > 5) return Promise.resolve(out);
+      var url = base + "/records?decision=include&limit=100" + (cursor ? ("&cursor=" + encodeURIComponent(cursor)) : "");
+      return SMD.api.request("GET", url).then(function (res) {
+        var list = (res && Array.isArray(res.records)) ? res.records : [];
+        for (var i = 0; i < list.length; i++) out.push(list[i]);
+        if (res && res.nextCursor && list.length) return step(res.nextCursor, page + 1);
+        return out;
+      }, function () { return out; });
+    }
+    return step(null, 0);
+  }
+
+  function rasterizeFigures(figureSvgs) {
+    var list = Array.isArray(figureSvgs) ? figureSvgs : [];
+    if (!list.length) return Promise.resolve([]);
+    var jobs = [];
+    for (var i = 0; i < list.length; i++) {
+      (function (item) {
+        jobs.push(
+          withTimeout(svgToPngBytes(item.svg), 5000, null).then(function (png) {
+            if (!png || !png.bytes || !png.bytes.length) return null;
+            return {
+              id: item.id,
+              bytes: png.bytes,
+              width: png.width,
+              height: png.height,
+              caption: item.caption || ""
+            };
+          })
+        );
+      })(list[i]);
+    }
+    return Promise.all(jobs).then(function (res) {
+      var out = [];
+      for (var j = 0; j < res.length; j++) if (res[j]) out.push(res[j]);
+      return out;
+    });
+  }
+
+  function collectDocxExtras(man, proj) {
+    var localPid = activeProjectId();
+    var mpid = apiProjectId();
+    var mcScreen = SMD.screens && SMD.screens.masterchart;
+    var readMcP = (mcScreen && typeof mcScreen._readSavedAnalyses === "function")
+      ? withTimeout(mcScreen._readSavedAnalyses(localPid, mpid), 2000, {})
+      : Promise.resolve({});
+
+    return readMcP.then(function (mcAnalyses) {
+      var hasMc = !!(mcAnalyses && typeof mcAnalyses === "object" && Object.keys(mcAnalyses).length > 0);
+      if (hasMc && mcScreen && typeof mcScreen._buildDocxTablesAndFigures === "function") {
+        var mcSpec = mcScreen._buildDocxTablesAndFigures(mcAnalyses);
+        return rasterizeFigures(mcSpec.figureSvgs).then(function (figs) {
+          return { tables: mcSpec.tables || [], figures: figs };
+        });
+      }
+      if (isPrimaryStudyType(proj) || isCaseProject(proj) || !SMD.api || typeof SMD.api.request !== "function") {
+        return { tables: [], figures: [] };
+      }
+
+      var base = "/v1/projects/" + encodeURIComponent(mpid);
+      var store = SMD.store;
+      var storeState = store ? store.getState() : null;
+      var localStudies = (store && typeof store.getStudies === "function") ? (store.getStudies(st.projectId) || []) : [];
+      var localRuns = (storeState && storeState.runs && storeState.runs[st.projectId]) || [];
+      var existingServerRuns = st.serverRuns[st.projectId] || [];
+
+      var pPrisma = withTimeout(SMD.api.request("GET", base + "/prisma").then(function (r) { return r && r.prisma ? r.prisma : null; }, function () { return null; }), 4000, null);
+      var pReasons = withTimeout(SMD.api.request("GET", base + "/exclusion-reasons").then(function (r) { return (r && r.reasons) || []; }, function () { return []; }), 4000, []);
+      var pStudies = withTimeout(SMD.api.request("GET", base + "/studies?limit=100").then(function (r) { return (r && r.studies) || []; }, function () { return []; }), 4000, []);
+      var pRecords = withTimeout(fetchAllIncludedRecords(base), 5000, []);
+      var pGrades = withTimeout(SMD.api.request("GET", base + "/grade-assessments").then(function (r) { return (r && r.assessments) || []; }, function () { return []; }), 4000, []);
+      var pRuns = existingServerRuns.length
+        ? Promise.resolve(existingServerRuns)
+        : withTimeout(SMD.api.request("GET", base + "/runs?limit=50").then(function (r) { return (r && r.runs) || []; }, function () { return []; }), 4000, []);
+
+      return Promise.all([pPrisma, pReasons, pStudies, pRecords, pGrades, pRuns]).then(function (res) {
+        var prismaObj = res[0];
+        var reasonsList = res[1] || [];
+        var srvStudies = res[2] || [];
+        var incRecords = res[3] || [];
+        var gradeRows = res[4] || [];
+        var srvRuns = res[5] || [];
+
+        var mergedStudies = srvStudies.length ? srvStudies : localStudies;
+        var mergedRuns = [];
+        var seenRunIds = {};
+        var ri;
+        for (ri = 0; ri < srvRuns.length; ri++) {
+          if (srvRuns[ri] && srvRuns[ri].id && !seenRunIds[srvRuns[ri].id]) {
+            seenRunIds[srvRuns[ri].id] = true;
+            mergedRuns.push(srvRuns[ri]);
+          }
+        }
+        for (ri = 0; ri < localRuns.length; ri++) {
+          if (localRuns[ri] && localRuns[ri].id && !seenRunIds[localRuns[ri].id]) {
+            seenRunIds[localRuns[ri].id] = true;
+            mergedRuns.push(localRuns[ri]);
+          }
+        }
+
+        var localGradeOutcomes = {};
+        try {
+          var rawGrade = G.localStorage && G.localStorage.getItem("smd_research_grade_v1");
+          var gradeMap = rawGrade ? JSON.parse(rawGrade) : null;
+          var gp = (gradeMap && (gradeMap[localPid] || gradeMap[mpid])) || null;
+          if (gp && gp.outcomes) localGradeOutcomes = gp.outcomes;
+        } catch (e) {}
+
+        var robCandidates = mergedStudies.slice(0, 30);
+        var robPromises = [];
+        var recByPmid = {}, recByDoi = {};
+        for (var rci = 0; rci < incRecords.length; rci++) {
+          var rce = incRecords[rci];
+          if (!rce) continue;
+          if (rce.source === "pubmed" && rce.externalId) recByPmid[String(rce.externalId)] = rce;
+          if (rce.pmid) recByPmid[String(rce.pmid)] = rce;
+          if (rce.doi) recByDoi[String(rce.doi).toLowerCase()] = rce;
+        }
+        for (var si = 0; si < robCandidates.length; si++) {
+          (function (stRow) {
+            var sid = stRow.serverId || stRow.id;
+            if (!sid) { robPromises.push(Promise.resolve(null)); return; }
+            robPromises.push(
+              withTimeout(
+                SMD.api.request("GET", base + "/studies/" + encodeURIComponent(sid) + "/rob?tool=rob2").then(function (r) {
+                  var a = r && r.assessment;
+                  if (!a) return null;
+                  var hasData = (a.consensus && a.consensus.domains && a.consensus.domains.length) ||
+                    (a.self && a.self.submitted && a.self.domains && a.self.domains.length);
+                  if (!hasData) return null;
+                  var ids = extractPmidDoi((stRow.label || "") + " " + ((stRow.locator && stRow.locator.citation) || ""));
+                  var mRec = (ids.pmid && recByPmid[ids.pmid]) || (ids.doi && recByDoi[ids.doi.toLowerCase()]) || null;
+                  a.studyLabel = mRec ? shortAuthorYear(mRec, stRow.label) : (stRow.label || sid);
+                  return a;
+                }, function () { return null; }),
+                3000,
+                null
+              )
+            );
+          })(robCandidates[si]);
+        }
+        return Promise.all(robPromises).then(function (robRaw) {
+          var robList = [];
+          for (var rbi = 0; rbi < robRaw.length; rbi++) if (robRaw[rbi]) robList.push(robRaw[rbi]);
+          var srSpec = buildSrDocxSpec({
+            prisma: prismaObj,
+            reasons: reasonsList,
+            studies: mergedStudies,
+            includedRecords: incRecords,
+            robAssessments: robList,
+            robTool: "rob2",
+            runs: mergedRuns,
+            gradeServerRows: gradeRows,
+            localGradeOutcomes: localGradeOutcomes
+          });
+          return rasterizeFigures(srSpec.figureSvgs).then(function (figs) {
+            return { tables: srSpec.tables || [], figures: figs };
+          });
+        });
+      });
+    }).catch(function () { return { tables: [], figures: [] }; });
   }
 
   function exportDocx(container) {
@@ -3569,21 +4485,22 @@
 
     function deliverDocx() {
       var man = st.manuscript || defaultManuscript(st.projectId);
-      var bytes = buildDocxBytes(man);
       var name = SMD.p2.fileSlug(man.title, "manuscript") + "-draft.docx";
-      return SMD.p2.downloadBytes(name, bytes,
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document", man.title)
-        .then(function () {
-          st.exporting = false;
-          st.exportNotice = "Your file is ready to save or share.";
-          st.exportNoticeKind = "info";
-          render(container);
-        }, function (err) {
-          st.exporting = false;
-          st.exportNotice = SMD.p2.friendlyError(err).message;
-          st.exportNoticeKind = "error";
-          render(container);
-        });
+      return collectDocxExtras(man, proj).then(function (extras) {
+        var bytes = buildDocxBytes(man, extras);
+        return SMD.p2.downloadBytes(name, bytes,
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document", man.title);
+      }).then(function () {
+        st.exporting = false;
+        st.exportNotice = "Your file is ready to save or share.";
+        st.exportNoticeKind = "info";
+        render(container);
+      }, function (err) {
+        st.exporting = false;
+        st.exportNotice = SMD.p2.friendlyError(err).message;
+        st.exportNoticeKind = "error";
+        render(container);
+      });
     }
 
     if (SMD.api) {
@@ -5076,8 +5993,8 @@
   SMD.appendManuscriptResults = appendManuscriptResults;
   SMD.aiDisclosureText = aiDisclosureText;
   SMD.zipStore = zipStore;
-  SMD.docxFromSections = function (title, sections) {
-    return buildDocxBytes({ title: title, sections: sections || [] });
+  SMD.docxFromSections = function (title, sections, extras) {
+    return buildDocxBytes({ title: title, sections: sections || [] }, extras);
   };
 
   /* Register screen */
@@ -5107,6 +6024,9 @@
     _resolveCitations: resolveCitations,
     _plainText: plainText,
     _buildDocxBytes: buildDocxBytes,
+    _buildSrDocxSpec: buildSrDocxSpec,
+    _svgToPngBytes: svgToPngBytes,
+    _collectDocxExtras: collectDocxExtras,
     _findUncitedClaims: findUncitedClaims,
     _applyCitationToManuscript: applyCitationToManuscript,
     _applyManuscriptDraft: applyManuscriptDraft,

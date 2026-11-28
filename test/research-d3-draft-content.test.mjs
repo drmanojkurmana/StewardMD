@@ -1,0 +1,370 @@
+import "./helpers/json-import-attr.mjs";
+/* Phase D3 unit tests: design-aware manuscript_draft content (PRISMA 2020 & STROBE),
+ * Pass 2 length expansion, Declarations + Appendix, gate compatibility, and Master Chart
+ * unadjusted estimates + EPV + aggregate variable metadata.
+ * node --test --experimental-test-module-mocks --experimental-sqlite test/research-d3-draft-content.test.mjs
+ */
+import { test, mock } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createContext, runInContext } from "node:vm";
+
+let DatabaseSync = null;
+try { ({ DatabaseSync } = await import("node:sqlite")); } catch (e) {}
+const SKIP = DatabaseSync ? false : "node:sqlite unavailable";
+
+const repo = new URL("../", import.meta.url);
+const read = (rel) => readFileSync(new URL(rel, repo), "utf8");
+
+const CLAIMS = {
+  "tok-alice": { sub: "u-alice", email: "alice@example.com", email_verified: true },
+};
+const realAuth = await import("../functions/_fbauth.js");
+mock.module("../functions/_fbauth.js", {
+  namedExports: { ...realAuth, verifyFirebaseClaims: async (t) => CLAIMS[t] || null },
+});
+
+const llmCalls = [];
+let llmResponder = async () => JSON.stringify({ title: "Test", sections: [] });
+mock.module("../functions/api/ai/[[path]].js", {
+  namedExports: {
+    callGemini: async (env, parts, maxTokens, opts) => {
+      llmCalls.push({ parts, maxTokens, opts });
+      if (opts && opts.meta) {
+        opts.meta.usage = { promptTokenCount: 200, candidatesTokenCount: 150, thoughtsTokenCount: 0 };
+        opts.meta.model = opts.model;
+      }
+      return llmResponder(env, parts, maxTokens, opts);
+    },
+  },
+});
+
+const { onRequest } = await import("../functions/api/research/[[path]].js");
+const { gateManuscript, verifiedEvidenceNumbers, tokenTable, sortSectionsInTemplateOrder } = await import("../functions/api/research/_manuscript.js");
+const SCHEMA = read("functions/db/research_schema.sql");
+
+function makeEnv() {
+  const db = new DatabaseSync(":memory:");
+  db.exec(SCHEMA);
+  const stmt = (sql, args = []) => ({
+    bind: (...a) => stmt(sql, a),
+    run: async () => { const r = db.prepare(sql).run(...args); return { success: true, meta: { changes: r.changes } }; },
+    first: async () => db.prepare(sql).get(...args) || null,
+    all: async () => ({ results: db.prepare(sql).all(...args) }),
+    _exec: () => db.prepare(sql).run(...args),
+  });
+  const kv = new Map();
+  kv.set("maik:credit:em:alice@example.com", JSON.stringify({ balance: 500, day: "", chargedToday: 0 }));
+  return {
+    RESEARCH_MODE: "pilot",
+    RESEARCH_CONTACT_EMAIL: "support@example.com",
+    RESEARCH_DB: {
+      _db: db,
+      prepare: (s) => stmt(s),
+      batch: async (list) => {
+        db.exec("BEGIN");
+        try { list.forEach((s) => s._exec()); db.exec("COMMIT"); } catch (e) { db.exec("ROLLBACK"); throw e; }
+        return [];
+      },
+    },
+    MAIK_KV: {
+      async get(k, type) { const v = kv.get(k); return v == null ? null : (type === "json" ? JSON.parse(v) : v); },
+      async put(k, v) { kv.set(k, String(v)); },
+    },
+  };
+}
+
+async function api(env, method, path, body) {
+  const req = new Request("https://stewardmd.in/api/research/" + path, {
+    method,
+    headers: { Authorization: "Bearer tok-alice", ...(body !== undefined ? { "content-type": "application/json" } : {}) },
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+  });
+  const res = await onRequest({ request: req, env, params: { path: path.split("?")[0].split("/").filter(Boolean) } });
+  let data = null;
+  try { data = await res.json(); } catch {}
+  return { http: res.status, ...(data || {}) };
+}
+
+function words(n, seed) {
+  return Array.from({ length: n }, (_, i) => seed + "_" + i).join(" ");
+}
+
+test("D3 PRISMA 2020: manuscript_draft sends protocol/search dates/PRISMA/RoB domains/GRADE reasons/sensitivity, runs Pass 2 expansion, strips boilerplate, and attaches Declarations + Appendix", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "Tranexamic acid for postpartum haemorrhage",
+    studyType: "systematic_review",
+    researchQuestion: "Does prophylactic intravenous TXA reduce PPH after vaginal delivery?",
+  });
+  const pid = created.project.id;
+  const db = env.RESEARCH_DB._db;
+  const now = Date.now();
+
+  db.prepare("INSERT INTO research_protocols (id,project_id,version,status,content_json,lock_hash,locked_at,created_by,created_ts) VALUES (?,?,1,'locked',?,?,?,?,?)")
+    .run("prot_1", pid, JSON.stringify({
+      pico: { population: "Women undergoing vaginal birth", intervention: "Prophylactic IV TXA", comparison: "Placebo", outcome: "PPH >= 500 mL" },
+      eligibility: ["Randomised controlled trials"],
+      prospero: { registrationNumber: "CRD42026000123" },
+    }), "hash1", now, "u-alice", now);
+
+  db.prepare("INSERT INTO research_search_runs (id,project_id,database,query,date_to,result_count,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?)")
+    .run("sr_pm", pid, "pubmed", "(tranexamic acid[tiab]) AND (postpartum hemorrhage[mh])", "2026-11-15", 97, "u-alice", now);
+  db.prepare("INSERT INTO research_search_runs (id,project_id,database,query,date_to,result_count,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?)")
+    .run("sr_ep", pid, "europe_pmc", "tranexamic acid AND postpartum haemorrhage", "2026-11-15", 92, "u-alice", now);
+
+  const trials = [
+    { id: "st_1", pmid: "23023559", label: "Gungorduk 2013", e1: 4, n1: 222, e2: 15, n2: 220, overall: "some_concerns" },
+    { id: "st_2", pmid: "30134136", label: "Sentilhes 2018", e1: 156, n1: 1921, e2: 188, n2: 1918, overall: "low" },
+    { id: "st_3", pmid: "39129492", label: "Zhang 2024", e1: 186, n1: 1128, e2: 215, n2: 1117, overall: "low" },
+    { id: "st_4", pmid: "35241023", label: "Igboke 2022", e1: 10, n1: 195, e2: 14, n2: 196, overall: "low" },
+  ];
+  for (const t of trials) {
+    db.prepare("INSERT INTO research_studies (id,project_id,label,measure,inputs_json,locator_json,quote,verified,verified_by,verified_at,version,created_by,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,1,'u-alice',?,1,'u-alice',?,?)")
+      .run(t.id, pid, t.label, "RR",
+        JSON.stringify({ events1: t.e1, n1: t.n1, events2: t.e2, n2: t.n2 }),
+        JSON.stringify({ citation: t.label + " Trial. PMID " + t.pmid + "." }),
+        "Events were " + t.e1 + "/" + t.n1 + " vs " + t.e2 + "/" + t.n2 + ".", now, now, now);
+    db.prepare("INSERT INTO research_rob_assessments (id,project_id,study_id,tool,assessor_uid,domains_json,overall,created_ts) VALUES (?,?,?,'rob2','u-alice',?,?,?)")
+      .run("rb_" + t.id, pid, t.id, JSON.stringify([{ key: "d1", judgement: "low" }, { key: "d2", judgement: t.overall }]), t.overall, now);
+  }
+
+  db.prepare("INSERT INTO research_runs (id,project_id,measure,model,test,level,result_json,manifest_json,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .run("run_1", pid, "RR", "random_reml", "knha", 0.95,
+      JSON.stringify({
+        model: "random_reml",
+        test: "knha",
+        pooled: { effect: Math.log(0.83), ciLower: Math.log(0.64), ciUpper: Math.log(1.07), p: 0.09 },
+        heterogeneity: { q: 4.54, df: 3, i2: 0, tau2: 0, tau2Estimator: "REML" },
+        weights: [10, 40, 35, 15],
+      }),
+      JSON.stringify({
+        inputs: trials.map((t) => ({ id: t.id, values: { events1: t.e1, n1: t.n1, events2: t.e2, n2: t.n2 } })),
+      }),
+      "u-alice", now);
+
+  db.prepare("INSERT INTO research_grade_assessments (id,project_id,run_id,outcome,design,input_json,result_json,baseline_risk,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .run("gr_1", pid, "run_1", "PPH >= 500 mL", "rct",
+      JSON.stringify({ domains: { imprecision: { rating: "serious", reason: "95% CI crosses line of no effect" } } }),
+      JSON.stringify({ certainty: "moderate" }), 0.12, now, now);
+
+  let callIdx = 0;
+  llmResponder = async () => {
+    callIdx++;
+    if (callIdx === 1) {
+      return JSON.stringify({
+        title: "Prophylactic tranexamic acid for postpartum haemorrhage",
+        sections: [
+          { id: "abstract", heading: "Abstract", text: "Across {{run:run_1.k}} trials ({{run:run_1.n}} participants), {{run:run_1.test}} adjusted RR {{run:run_1.estimate}} (95% CI {{run:run_1.ciLower}} to {{run:run_1.ciUpper}}); moderate certainty." },
+          { id: "introduction", heading: "Introduction", text: "Short intro needing expansion." },
+          { id: "methods", heading: "Methods", text: "No additional protocol, sample-size, randomisation or blinding, study-flow, ethics, or trial-registration details are asserted here. " + words(60, "method") },
+          { id: "results", heading: "Results", text: "Fixed-effect RR 0.829 (95% CI 0.730 to 0.942, I^2 = 34.0%). Leave-one-out refits crossed no effect in 3 of 4 iterations. RoB 2 assessed 4 trials: 3 low risk, 1 some concerns. Pooled {{run:run_1.estimate}} (95% CI {{run:run_1.ciLower}} to {{run:run_1.ciUpper}}). Funnel plot and Egger test were omitted with fewer than 10 studies. " + words(40, "result") },
+          { id: "discussion", heading: "Discussion", text: "Short discussion needing expansion [@st_2]." },
+        ],
+      });
+    }
+    return JSON.stringify({
+      sections: [
+        { id: "introduction", heading: "Introduction", text: words(340, "intro") + " [@st_1]." },
+        { id: "discussion", heading: "Discussion", text: "TXA may reduce blood loss [@st_2] " + words(850, "disc") + " {{run:run_1.estimate}}." },
+      ],
+    });
+  };
+
+  const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { title: "TXA for PPH", studyType: "systematic_review" },
+  });
+  assert.equal(res.http, 200, JSON.stringify(res));
+  assert.equal(llmCalls.length, 2, "Pass 2 expanded short Introduction and Discussion");
+  assert.equal(llmCalls[0].maxTokens, 4000, "T2 ceiling used for manuscript_draft");
+
+  const sent1 = llmCalls[0].parts[0].text;
+  const sys1 = llmCalls[0].opts.system;
+  assert.ok(sys1.includes("300 to 500 words") && sys1.includes("800 to 1,200 words"), "Word count targets in system prompt");
+  assert.ok(sent1.includes("CRD42026000123"), "PROSPERO registration passed");
+  assert.ok(sent1.includes("pubmed (97 records) [searched November 2026]"), "Search date formatted as Month YYYY (PHI-safe)");
+  assert.ok(sent1.includes("D1 randomisation: low"), "RoB 2 domains passed");
+  assert.ok(sent1.includes("Overall RoB counts across 4 assessed studies: 3 low risk, 1 some concerns"), "RoB overall counts passed");
+  assert.ok(sent1.includes("downgraded for imprecision"), "GRADE downgrade reason passed");
+  assert.ok(sent1.includes("Fixed-effect sensitivity analysis:"), "Fixed-effect sensitivity passed");
+  assert.ok(sent1.includes("Leave-one-out sensitivity (4 refits"), "Leave-one-out sensitivity passed");
+  assert.ok(sent1.includes("fewer than 10 studies (k = 4)"), "k<10 reporting bias note passed");
+
+  const byId = new Map(res.draft.sections.map((s) => [s.id, s]));
+  assert.ok(byId.get("introduction").text.split(/\s+/).length >= 300, "Expanded introduction meets 300+ words");
+  assert.ok(byId.get("discussion").text.split(/\s+/).length >= 800, "Expanded discussion meets 800+ words");
+  assert.equal(byId.get("methods").text.includes("No additional protocol"), false, "Boilerplate stripped");
+  assert.ok(byId.has("declarations"), "Declarations section present");
+  assert.ok(byId.has("references"), "References section present");
+  assert.ok(byId.has("appendix"), "Appendix section present");
+  assert.ok(byId.get("appendix").text.includes("(tranexamic acid[tiab]) AND (postpartum hemorrhage[mh])"), "Verbatim PubMed query in Appendix");
+  assert.ok(byId.get("appendix").text.includes("[@st_1]"), "Study characteristics in Appendix");
+
+  // Verify export gate accepts the drafted Results (sensitivity + RoB 2 + k<10 + PRISMA) and canonical order
+  const table = await tokenTable(env.RESEARCH_DB, pid, {});
+  const evidence = await verifiedEvidenceNumbers(env.RESEARCH_DB, pid);
+  const gate = gateManuscript(res.draft.sections, res.draft.references, table, { requireRunTokens: true, traceableNumbers: evidence });
+  assert.deepEqual(gate.gateFailures, [], "Drafted sections pass gateManuscript: " + JSON.stringify(gate.gateFailures));
+
+  const sortedIds = sortSectionsInTemplateOrder(res.draft.sections.map((s) => ({ section_id: s.id, heading: s.heading, level: 1 }))).map((s) => s.section_id);
+  assert.deepEqual(sortedIds, ["abstract", "introduction", "methods", "results", "discussion", "declarations", "references", "appendix"]);
+});
+
+test("D3 STROBE: manuscript_draft sends Master Chart metadata, covariate rationale & public-dataset Declarations", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "Heart failure mortality risk factors",
+    studyType: "cohort",
+    researchQuestion: "Which clinical factors predict mortality in chronic heart failure?",
+  });
+  const pid = created.project.id;
+  llmResponder = async () => JSON.stringify({
+    title: "Heart failure mortality risk factors",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Retrospective cohort of 299 patients with 96 deaths." },
+      { id: "introduction", heading: "Introduction", text: "Heart failure carries high mortality." },
+      { id: "methods", heading: "Methods", text: "Variables included ejection fraction (%) and serum creatinine (mg/dL). Same adjustment covariates were selected." },
+      { id: "results", heading: "Results", text: "Unadjusted and adjusted estimates matched." },
+      { id: "discussion", heading: "Discussion", text: "Findings highlight renal and systolic risk [@dataset_source]." },
+    ],
+  });
+
+  const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: {
+      title: "Heart failure mortality risk factors",
+      studyType: "cohort",
+      datasetSource: {
+        mode: "published",
+        doi: "10.1186/s12911-020-1023-5",
+        title: "Machine learning can predict survival of patients with heart failure from serum creatinine and ejection fraction alone",
+        authors: ["Chicco D", "Jurman G"],
+        journal: "BMC Med Inform Decis Mak",
+        year: 2020,
+        volume: "20",
+        pages: "16",
+      },
+      masterchart: {
+        rowCount: 299,
+        columnCount: 13,
+        followUpRange: { label: "follow-up time", unit: "days", min: 4, max: 285, median: 115 },
+        variables: [
+          { name: "ejection_fraction", label: "ejection fraction", unit: "%", type: "numeric", missing: 0 },
+          { name: "serum_creatinine", label: "serum creatinine", unit: "mg/dL", type: "numeric", missing: 0 },
+          { name: "sex", label: "sex", unit: "", type: "binary", missing: 0, valueLabels: { "0": "women", "1": "men" } },
+        ],
+        software: "StewardMD ResearchMD statistical engine (rod2)",
+      },
+      resultsText: "n = 299, events = 96. Ejection fraction (%): OR 0.93, unadjusted OR 0.94.",
+    },
+  });
+  assert.equal(res.http, 200, JSON.stringify(res));
+  const sys = llmCalls[0].opts.system;
+  const sent = llmCalls[0].parts[0].text;
+  assert.ok(sys.includes("unadjusted") && sys.includes("adjusted"), "STROBE prompt requests unadjusted and adjusted estimates");
+  assert.ok(sys.includes("same adjustment set") && sys.includes("Schoenfeld"), "STROBE prompt requests covariate rationale and PH check");
+  assert.ok(sys.includes("events per variable (EPV)"), "STROBE prompt requests EPV");
+  assert.ok(sent.includes("Cohort sample size: n = 299 participants across 13 recorded variables"), "Master Chart sample size passed");
+  assert.ok(sent.includes("Follow-up duration (follow-up time): range 4 to 285 days, median 115 days"), "Follow-up range passed");
+  assert.ok(sent.includes("ejection fraction (%) [numeric, 0 missing]"), "Variable definition, unit, and missingness passed");
+  assert.ok(sent.includes("StewardMD ResearchMD statistical engine (rod2)"), "Software version passed");
+  const decl = res.draft.sections.find((s) => s.id === "declarations");
+  assert.ok(decl && decl.text.includes("public de-identified clinical dataset"), "Fallback Declarations includes public de-identified data statement");
+  assert.ok(decl && decl.text.includes("10.1186/s12911-020-1023-5"), "Declarations includes dataset citation");
+});
+
+test("D3 Master Chart: computes unadjusted OR/HR, EPV, and follow-up range alongside adjusted models, and Manuscript forwards aggregate metadata", () => {
+  const ctx = { console, setTimeout, clearTimeout, setInterval, clearInterval };
+  ctx.window = ctx; ctx.globalThis = ctx;
+  const rows = [];
+  for (let i = 0; i < 60; i++) {
+    const dead = i < 20 ? "1" : "0";
+    const age = String(i < 20 ? 68 + (i % 10) : 45 + (i % 12));
+    const ef = String(i < 20 ? 25 + (i % 10) : 45 + (i % 15));
+    const t = String(10 + i * 3);
+    rows.push([age, ef, t, dead]);
+  }
+  const lsMap = {
+    smd_rmd_masterchart_v1: JSON.stringify({
+      p1: {
+        fileName: "hf.csv",
+        columns: ["age", "ejection_fraction", "time", "DEATH_EVENT"],
+        rows,
+        types: { age: "numeric", ejection_fraction: "numeric", time: "numeric", DEATH_EVENT: "binary" },
+        varLabels: { age: "age", ejection_fraction: "ejection fraction", time: "follow-up time", DEATH_EVENT: "death event" },
+        varUnits: { age: "years", ejection_fraction: "%", time: "days" },
+        valueLabels: {},
+      },
+    }),
+  };
+  ctx.localStorage = { getItem: (k) => lsMap[k] || null, setItem: () => {} };
+  let postedBody = null;
+  ctx.SMD = {
+    store: { getState: () => ({ runs: {} }), getActiveProject: () => ({ id: "p1", serverId: "p1", studyType: "cohort" }) },
+    api: { request: (_m, _u, b) => { postedBody = b; return Promise.resolve({ draft: {} }); } },
+    p2: {}, ai: { state: () => ({}) },
+  };
+  ctx.SMD_RESEARCH = ctx.SMD;
+  ctx.document = { querySelector: () => null, getElementById: () => null, addEventListener() {}, removeEventListener() {} };
+  createContext(ctx);
+  runInContext(read("research-stats.js"), ctx);
+  runInContext(read("research-explain.js"), ctx);
+  runInContext(read("research-roc-view.js"), ctx);
+  runInContext(read("research-screen-masterchart.js"), ctx);
+  runInContext(read("research-screen-manuscript.js"), ctx);
+
+  const mc = ctx.SMD_RESEARCH.screens.masterchart;
+  const logTxt = mc._manuscriptTextFor({
+    kind: "logistic",
+    outcome: "DEATH_EVENT",
+    totalRows: 60,
+    unadjusted: {
+      age: { or: 1.25, ciLower: 1.12, ciUpper: 1.40, p: 0.0001 },
+      ejection_fraction: { or: 0.85, ciLower: 0.78, ciUpper: 0.93, p: 0.0004 },
+    },
+    log: {
+      n: 60, events: 20,
+      coefficients: [
+        { name: "Intercept", or: 1 },
+        { name: "age", predictor: "age", or: 1.20, ciLower: 1.05, ciUpper: 1.38, p: 0.008 },
+        { name: "ejection_fraction", predictor: "ejection_fraction", or: 0.88, ciLower: 0.79, ciUpper: 0.98, p: 0.02 },
+      ],
+    },
+  });
+  assert.ok(logTxt.includes("Events per variable (EPV): 10.0 (20 events / 2 parameters)"), logTxt);
+  assert.ok(logTxt.includes("age (years): OR 1.20"), logTxt);
+  assert.ok(logTxt.includes("unadjusted OR 1.25 (95% CI 1.12 to 1.40)"), logTxt);
+
+  const survTxt = mc._manuscriptTextFor({
+    kind: "survival",
+    ok: true,
+    event: "DEATH_EVENT",
+    followUp: { label: "follow-up time (days)", min: 10, max: 187, median: 98.5 },
+    km: { groups: [{ name: "All", n: 60, nEvents: 20, median: { value: null } }] },
+    unadjusted: {
+      age: { hr: 1.10, ciLower: 1.02, ciUpper: 1.19, p: 0.01 },
+      ejection_fraction: { hr: 0.90, ciLower: 0.84, ciUpper: 0.96, p: 0.002 },
+    },
+    cox: {
+      ok: true,
+      coefficients: [
+        { term: "age", predictor: "age", hr: 1.08, ciLower: 1.00, ciUpper: 1.17, p: 0.04, estimable: true },
+        { term: "ejection_fraction", predictor: "ejection_fraction", hr: 0.91, ciLower: 0.85, ciUpper: 0.98, p: 0.01, estimable: true },
+      ],
+    },
+  });
+  assert.ok(survTxt.includes("follow-up time (days): range 10.0 to 187.0, median 98.5"), survTxt);
+  assert.ok(survTxt.includes("Cox model events per variable (EPV): 10.0 (20 events / 2 parameters)"), survTxt);
+  assert.ok(survTxt.includes("unadjusted HR 1.10 (95% CI 1.02 to 1.19)"), survTxt);
+
+  return ctx.SMD_RESEARCH.screens.manuscript._startManuscriptDraft().then(() => {
+    assert.ok(postedBody && postedBody.input && postedBody.input.masterchart, "startManuscriptDraft forwards masterchart summary");
+    assert.equal(postedBody.input.masterchart.rowCount, 60);
+    assert.equal(postedBody.input.masterchart.followUpRange.min, 10);
+    assert.equal(postedBody.input.masterchart.followUpRange.max, 187);
+    assert.equal(JSON.stringify(postedBody.input.masterchart).includes("68"), false, "no raw patient values leaked in masterchart metadata");
+  });
+});

@@ -114,8 +114,9 @@
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="rp-arrow" marker-end="url(#rpArrowHead)"/>';
   }
 
-  function buildDiagramSvg(pr) {
+  function buildDiagramSvg(pr, reasonsOpt) {
     var byReason = pr.excludedByReason || [];
+    var reasonList = Array.isArray(reasonsOpt) ? reasonsOpt : st.reasons;
     var boxH = 74;
     var reasonH = boxH + byReason.length * 18;
     var totalH = Math.max(660, 442 + reasonH + 24);
@@ -159,7 +160,8 @@
     s.push(svgArrow(360, 479, 418, 479));
     s.push(svgBox(420, 442, 280, reasonH, ["Reports excluded, with reasons"], pr.reportsExcluded, "reportsExcluded", false));
     for (var i = 0; i < byReason.length; i++) {
-      var label = p2().reasonLabel(byReason[i].reasonCode, st.reasons);
+      var rFn = p2().reasonLabel;
+      var label = rFn ? rFn(byReason[i].reasonCode, reasonList) : String(byReason[i].reasonCode || "Excluded");
       s.push('<text x="434" y="' + (442 + boxH + 14 + i * 18) + '" class="rp-reason">' + esc(label) + ': ' + byReason[i].count + '</text>');
     }
     s.push(svgArrow(190, 516, 190, 564));

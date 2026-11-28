@@ -262,7 +262,8 @@ describe("research ai draft", { concurrency: false, skip: SKIP }, () => {
     assert.equal(res.http, 200, JSON.stringify(res));
     assert.equal(res.draft.status, "unverified");
     assert.equal(res.draft.task, "manuscript_draft");
-    assert.equal(res.draft.sections.length, 5);
+    assert.equal(res.draft.sections.length, 6);
+    assert.ok(res.draft.sections.some((s) => s.id === "declarations"));
     const abs = res.draft.sections.find((s) => s.id === "abstract");
     const rSec = res.draft.sections.find((s) => s.id === "results");
     assert.ok(abs.text.includes("{{run:r1.effect}}"));
@@ -273,7 +274,7 @@ describe("research ai draft", { concurrency: false, skip: SKIP }, () => {
     assert.equal(sent.includes("0.49"), false);
     assert.equal(sent.includes("72.8"), false);
     assert.ok(sent.includes("{{run:r1.effect}}"));
-    assert.equal(llm.calls[0].maxTokens, 2000);
+    assert.equal(llm.calls[0].maxTokens, 4000);
     assert.equal(n(env, "research_manuscript_sections"), 0);
 
     resetLlm(async () => JSON.stringify({ title: "Empty", sections: [] }));
