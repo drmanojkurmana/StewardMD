@@ -670,7 +670,8 @@
 
     if (st.topicNote) {
       h.push('  <div class="rmd-banner rmd-banner-info" role="status"><strong>Filled from your chosen topic.</strong> ' +
-        esc(st.topicNote) + ' Check every field, then save the plan.</div>');
+        esc(st.topicNote) + ' Check every field, then save the plan. ' +
+        '<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd="plan-timeline">View my timeline</button></div>');
     }
 
     // CARD 1: Sample size
@@ -1206,6 +1207,9 @@
 
     // Global Save plan
     on('[data-rmd="plan-save"]', function () { saveCurrent(proj.id, container); });
+    on('[data-rmd="plan-timeline"]', function () {
+      if (SMD.navigate) SMD.navigate("timeline", { projectId: proj.id });
+    });
 
     // Sample size aim change
     var aimSel = container.querySelector("#rmd_ss_aim");

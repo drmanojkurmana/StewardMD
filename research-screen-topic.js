@@ -117,6 +117,57 @@
 
   var st = null;
 
+  /* One plain reason for each intake step. Terms must exist in
+   * research-glossary.js; openWhySheet skips any that do not. */
+  var WHY_TIPS = {
+    course: {
+      body: "Your course decides how much time and support we assume. An MBBS student usually has less protected time than a resident.",
+      terms: ["protocol"]
+    },
+    speciality: {
+      body: "Topics only work when you can reach the right patients. The speciality tells us which conditions and records are realistic for you.",
+      terms: ["PICO"]
+    },
+    subInterest: {
+      body: "A narrow subject makes a focused question. A focused question needs fewer patients and is easier to finish.",
+      terms: ["PICO"]
+    },
+    exposure: {
+      body: "We only suggest studies you can actually collect data for. If you cannot reach theatre or a lab, we avoid topics that need them.",
+      terms: ["STROBE"]
+    },
+    setting: {
+      body: "Patient numbers decide whether a sample size is possible. A good topic can still be impossible if you see too few eligible patients.",
+      terms: []
+    },
+    resources: {
+      body: "A test or scan you cannot do is a hidden cost. Feasible topics use what your hospital already provides.",
+      terms: []
+    },
+    time: {
+      body: "Your deadline decides the design. A trial or cohort needs more months than a cross-sectional study.",
+      terms: ["protocol"]
+    },
+    freeText: {
+      body: "Your own words help us match the topic to your patients and your reason for doing research.",
+      terms: []
+    },
+    review: {
+      body: "We check real papers before showing a topic. A gap statement without verified papers is not evidence.",
+      terms: ["publication bias", "systematic review"]
+    },
+    results: {
+      body: "Each score is a reason to trust or question a topic. High novelty with too few patients is still a bad thesis.",
+      terms: ["PICO", "STROBE"]
+    }
+  };
+
+  function whyTip(key) {
+    var w = WHY_TIPS[key];
+    if (!w) return { title: "", body: "This step protects your patients and your thesis.", terms: [] };
+    return { title: "", body: w.body, terms: w.terms };
+  }
+
   function fresh(pid) {
     return {
       pid: pid, container: null, step: 0,
@@ -142,6 +193,9 @@
       "#researchMD .rmd-topic-choose input { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; accent-color: var(--rmd-acc); }",
       "#researchMD .rmd-topic-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-top: 14px; }",
       "#researchMD .rmd-topic-actions .rmd-btn { min-height: 44px; }",
+      "#researchMD .rmd-topic-helprow { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }",
+      "#researchMD .rmd-topic-helprow .rmd-muted { flex: 1 1 190px; margin: 0; }",
+      "#researchMD .rmd-topic-why { min-height: 44px; padding: 0 8px; font-size: 12.5px; }",
       "#researchMD .rmd-topic-card { margin-top: 14px; }",
       "#researchMD .rmd-topic-card h3 { margin: 0 0 6px; font: 700 18px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
       "#researchMD .rmd-topic-fit { min-width: 54px; text-align: center; }",
@@ -194,7 +248,8 @@
     h.push(progressHtml());
     h.push('<p class="rmd-topic-small">Step ' + (st.step + 1) + ' of ' + STEPS.length + '</p>');
     h.push('<h2 class="rmd-topic-q">' + esc(s.title) + '</h2>');
-    h.push('<p class="rmd-muted">' + esc(s.help) + '</p>');
+    h.push('<div class="rmd-topic-helprow"><p class="rmd-muted">' + esc(s.help) + '</p>' +
+      '<button type="button" class="rmd-btn rmd-btn-quiet rmd-topic-why" data-rmd-topic="why" data-why="' + esc(s.key) + '">Why this matters</button></div>');
     if (s.key === "course") {
       h.push('<div class="rmd-topic-choose">');
       for (var i = 0; i < courseOptions().length; i++) {
@@ -287,6 +342,7 @@
     h.push('<p class="rmd-topic-small">Step ' + STEPS.length + ' of ' + STEPS.length + '</p>');
     h.push('<h2 class="rmd-topic-q">Ready to find topics?</h2>');
     h.push('<p class="rmd-muted">We will propose 3 to 5 topics, then check real papers in Europe PMC before showing them. A topic is dropped if we cannot verify at least 2 PMIDs.</p>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-quiet rmd-topic-why" data-rmd-topic="why" data-why="review">Why this matters</button>');
     if (st.busy) h.push('<p class="rmd-muted" role="status">Checking published papers in Europe PMC and PubMed. This can take up to two minutes.</p>');
     h.push('<div class="rmd-topic-review">');
     h.push('<div><b>Course</b> ' + esc(st.intake.course || "Not given") + '</div>');
@@ -554,6 +610,7 @@
     h.push('<div class="rmd-card">');
     h.push('<h2 class="rmd-topic-q">Your thesis topics</h2>');
     h.push('<p class="rmd-muted">Every topic below has at least 2 real PMIDs from the search. The numbers come from the sample size module and the patients you entered.</p>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-quiet rmd-topic-why" data-rmd-topic="why" data-why="results">Why these scores matter</button>');
     if (st.notice) h.push('<div class="rmd-banner rmd-banner-warn" role="status">' + esc(st.notice) + '</div>');
     if (st.startError) h.push('<div class="rmd-banner rmd-banner-error" role="alert">' + esc(st.startError) + '</div>');
     h.push('<div class="rmd-topic-actions">');
@@ -750,6 +807,19 @@
           topic: topic, intake: st.intake, savedAt: Date.now()
         }));
       } catch (e) {}
+      if (SMD.timeline && SMD.timeline.build && SMD.timeline.save) {
+        var existing = SMD.timeline.get(st.pid);
+        if (!existing || existing.title !== topic.title) {
+          SMD.timeline.save(SMD.timeline.build({
+            projectId: st.pid,
+            months: st.intake.monthsLeft || topic.monthsNeeded || 12,
+            studyType: payload.studyType,
+            topic: topic,
+            intake: st.intake,
+            startDate: new Date()
+          }));
+        }
+      }
       var first = "plan";
       if (SMD.journeyFor) {
         var j = SMD.journeyFor({ studyType: payload.studyType });
@@ -845,6 +915,10 @@
         var a = el.getAttribute ? el.getAttribute("data-rmd-topic") : null;
         var idx = Number(el.getAttribute ? el.getAttribute("data-rmd-topic-index") : 0) || 0;
         if (a === "next") { next(); return; }
+        if (a === "why") {
+          if (SMD.openWhySheet) SMD.openWhySheet(whyTip(el.getAttribute("data-why")));
+          return;
+        }
         if (a === "skip") { skip(); return; }
         if (a === "back") { back(); return; }
         if (a === "generate") { generate(); return; }

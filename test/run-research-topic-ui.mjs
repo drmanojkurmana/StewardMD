@@ -174,15 +174,24 @@ try {
   await call("Page.enable");
   await call("Runtime.enable");
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-  await ev("(function(){try{['smd_research_state_v1','smd_rmd_topic_intake_v1','smd_rmd_topic_intake_v1_" + PID + "','smd_research_plan_" + PID + "','smd_rmd_topic_v1_" + PID + "','smd_rmd_help','smd_rmd_seen'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})()");
+  await ev("(function(){try{['smd_research_state_v1','smd_rmd_topic_intake_v1','smd_rmd_topic_intake_v1_" + PID + "','smd_research_plan_" + PID + "','smd_rmd_topic_v1_" + PID + "','smd_rmd_thesis_timeline_v1_" + PID + "','smd_rmd_help','smd_rmd_seen'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})()");
   await call("Page.navigate", { url: "http://localhost:" + PORT + "/?research=1" });
   ok("modules load", await until("!!(window.SMD_RESEARCH && SMD_RESEARCH.screens && SMD_RESEARCH.screens.topic)", 20000));
-  ok("new screen has a cache-busted tag", await ev("(function(){var s=document.querySelector('script[src*=\"research-screen-topic.js\"]');return !!s && /[?&]v=scip3/.test(s.getAttribute('src'))})()"));
+  ok("new screen has a cache-busted tag", await ev("(function(){var s=document.querySelector('script[src*=\"research-screen-topic.js\"]');return !!s && /[?&]v=scip4/.test(s.getAttribute('src'))})()"));
+  ok("timeline module and screen load", await ev("!!(SMD_RESEARCH.timeline && SMD_RESEARCH.screens.timeline && SMD_RESEARCH.openWhySheet)"));
 
   await ev("(function(){var s={activeProjectId:'" + PID + "',projects:[{id:'" + PID + "',serverId:'" + PID + "',title:'My thesis project',studyType:'Thesis topic search',role:'owner'}]};localStorage.setItem('smd_research_state_v1',JSON.stringify(s));if(SMD_RESEARCH.store&&SMD_RESEARCH.store.init)SMD_RESEARCH.store.init();return 1})()");
   await ev("SMD_RESEARCH.navigate('topic',{projectId:'" + PID + "'});1");
   ok("intake opens one question at a time", await until("/What are you studying/.test((document.querySelector('.rmd-topic-q')||{}).innerText||'')", 10000));
   ok("no horizontal overflow at 390px", await ev("document.documentElement.scrollWidth <= document.documentElement.clientWidth"));
+
+  await click('[data-rmd-topic="why"][data-why="course"]');
+  ok("why this matters sheet opens", await until("!!document.querySelector('#rmdWhyModal')", 4000));
+  var whyText = await text("#rmdWhyModal");
+  ok("why sheet gives a plain reason", /Your course decides/.test(whyText), whyText.slice(0, 220));
+  ok("why sheet uses the glossary", /protocol/.test(whyText) && /A predefined, formal document/.test(whyText), whyText.slice(0, 320));
+  await click("#rmdWhyModal [data-rmd-why-close]");
+  ok("why sheet closes", await until("!document.querySelector('#rmdWhyModal')", 4000));
 
   for (var s = 0; s < 8; s++) {
     var skipped = await click('[data-rmd-topic="skip"]');
@@ -243,6 +252,39 @@ try {
   ok("Plan seeds the IEC sample-size paragraph", await ev("(function(){var e=document.querySelector('#rmd_iec_ss');return !!e&&/246 patients/.test(e.value)})()"));
   var shotPlan = await call("Page.captureScreenshot", { format: "png" });
   fs.writeFileSync("/tmp/scifixP-topic-plan-390.png", Buffer.from(shotPlan.data, "base64"));
+
+  ok("start built a month-by-month timeline", await until("(function(){try{var t=JSON.parse(localStorage.getItem('smd_rmd_thesis_timeline_v1_" + PID + "')||'null');return !!t&&t.months===12&&t.plan.length===12&&t.checkpoints.length===6}catch(e){return false}})()", 5000));
+  ok("timeline is tied to the chosen topic", await ev("(function(){try{var t=JSON.parse(localStorage.getItem('smd_rmd_thesis_timeline_v1_" + PID + "'));return /oxygen/i.test(t.title)}catch(e){return false}})()"));
+  ok("Plan banner links to the timeline", await ev("!!document.querySelector('[data-rmd=\"plan-timeline\"]')"));
+
+  await ev("SMD_RESEARCH.navigate('projects',{});1");
+  ok("project card shows timeline progress", await until("(function(){var e=document.querySelector('[data-rmd-proj-timeline]');return !!e&&/0 of 6 checkpoints/.test(e.innerText)})()", 8000));
+  ok("project card names the next checkpoint", await ev("(function(){var e=document.querySelector('[data-rmd-proj-timeline]');return !!e&&/Next: Synopsis and protocol/.test(e.innerText)})()"));
+
+  await click('[data-rmd-timeline]');
+  ok("timeline screen opens from the project", await until("/Month by month/.test((document.querySelector('.rmd-tl-screen')||{}).innerText||'')", 8000));
+  var tlText = await text(".rmd-tl-screen");
+  ok("timeline shows the 12 month plan", /Month 1/.test(tlText) && /Month 12/.test(tlText));
+  ok("timeline lists checkpoints with plain explanations", /Ethics committee approval/.test(tlText) && /Get written approval/.test(tlText));
+  ok("timeline links to app screens", (await ev("document.querySelectorAll('[data-rmd-tl=\"open\"]').length")) >= 6);
+  ok("timeline text has no em or en dashes", !/[\u2014\u2013]/.test(tlText), tlText.slice(0, 200));
+  ok("no horizontal overflow on the timeline", await ev("document.documentElement.scrollWidth <= document.documentElement.clientWidth"));
+  var shotTl = await call("Page.captureScreenshot", { format: "png" });
+  fs.writeFileSync("/tmp/scifixP-topic-timeline-390.png", Buffer.from(shotTl.data, "base64"));
+
+  await click('[data-rmd-tl="why"][data-why-id="iec"]');
+  ok("checkpoint why sheet opens", await until("!!document.querySelector('#rmdWhyModal')", 4000));
+  var whyIec = await text("#rmdWhyModal");
+  ok("checkpoint why sheet uses a real glossary term", /SPIRIT/.test(whyIec) && /33 core items/.test(whyIec), whyIec.slice(0, 300));
+  await click("#rmdWhyModal [data-rmd-why-close]");
+  await until("!document.querySelector('#rmdWhyModal')", 4000);
+
+  await click('[data-rmd-tl="done"][data-check-id="synopsis"]');
+  ok("mark done updates the timeline progress", await until("/1 of 6 checkpoints done/.test((document.querySelector('.rmd-tl-screen')||{}).innerText||'')", 4000));
+  ok("mark done advances the next checkpoint", await ev("(function(){var e=document.querySelector('.rmd-tl-next');return !!e&&/Next: Ethics committee approval/.test(e.innerText)})()"));
+
+  await click('[data-rmd-tl="open"][data-screen="protocol"]');
+  ok("a checkpoint opens its app screen", await until("/Create Protocol from your topic|Your chosen topic is ready/.test((document.querySelector('.rmd-p2-screen')||{}).innerText||'')", 8000));
 
   await ev("SMD_RESEARCH.navigate('protocol',{projectId:'" + PID + "'});1");
   ok("protocol offers a topic-filled form", await until("/Your chosen topic is ready/.test((document.querySelector('.rmd-p2-screen')||{}).innerText||'')", 10000));

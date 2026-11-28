@@ -1674,6 +1674,14 @@
       "#researchMD .rmd-glossary-item strong { font: 600 14px var(--rmd-f); color: var(--rmd-ink); display: block; margin-bottom: 4px; }",
       "#researchMD .rmd-glossary-item p { margin: 0; font: 400 13px/1.45 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-glossary-eg { margin-top: 4px !important; color: var(--rmd-mut) !important; font-size: 12.5px !important; }",
+      "/* Why this matters sheet */",
+      "#researchMD .rmd-why-card { max-width: 560px; }",
+      "#researchMD .rmd-why-lead { margin: 0; font: 400 14px/1.55 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-why-words { margin: 0; font: 600 11.5px var(--rmd-f); text-transform: uppercase; letter-spacing: 0.04em; color: var(--rmd-mut); }",
+      "#researchMD .rmd-why-term { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 10px 12px; }",
+      "#researchMD .rmd-why-term strong { display: block; font: 600 14px var(--rmd-f); color: var(--rmd-ink); margin-bottom: 3px; }",
+      "#researchMD .rmd-why-term p { margin: 0; font: 400 13px/1.45 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-why-eg { margin-top: 4px !important; color: var(--rmd-mut) !important; font-size: 12.5px !important; }",
       "/* 409 Conflict Dialog */",
       "#researchMD .rmd-conflict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }",
       "#researchMD .rmd-conflict-col { background: var(--rmd-fill); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--rmd-line); }",
@@ -2549,6 +2557,7 @@
     ipd: "IPD", credits: "Credits", institution: "Institution",
     templates: "Templates", journals: "Journals", sources: "Data sources",
     topic: "Find a thesis topic",
+    timeline: "Thesis timeline",
     thesis: "Thesis", "thesis-auto": "Make paper", "thesis-type": "Paper type", "thesis-journal": "Journal",
     "thesis-draft": "Draft", "thesis-tables": "Tables", "thesis-refs": "References",
     masterchart: "Master chart",
@@ -2562,6 +2571,13 @@
       name: "Find a thesis topic",
       do: "Answer a few short questions. We propose 3 to 5 feasible topics and check real published papers before showing them.",
       eg: "A paediatric resident with 24 months and about 60 eligible patients a month.",
+      gloss: "",
+      action: { label: "Back to projects", fallback: "projects" }
+    },
+    timeline: {
+      name: "Thesis timeline",
+      do: "Follow the month-by-month plan, open the screen for each checkpoint and mark progress.",
+      eg: "Synopsis in month 1, ethics approval by month 3, data collection to month 15.",
       gloss: "",
       action: { label: "Back to projects", fallback: "projects" }
     },
@@ -2885,7 +2901,8 @@
     pubconsent: "get consent to publish the case.",
     images: "hide anything that could identify the patient.",
     ctri: "register the trial before the first patient.",
-    randomise: "make the allocation list and keep it hidden."
+    randomise: "make the allocation list and keep it hidden.",
+    timeline: "open the month plan, checkpoint by checkpoint."
   };
 
   var FALLBACK_JOURNEYS = {
@@ -3039,6 +3056,76 @@
     document.addEventListener("keydown", glossaryKeyHandler);
   }
   SMD.openGlossary = openGlossary;
+
+  var whyKeyHandler = null;
+  var whyReturnFocus = null;
+  function findGlossaryTerm(name) {
+    var terms = G.SMD_RESEARCH_GLOSSARY || [];
+    var want = String(name || "").toLowerCase();
+    for (var i = 0; i < terms.length; i++) {
+      if (String(terms[i].term || "").toLowerCase() === want) return terms[i];
+    }
+    return null;
+  }
+  function closeWhySheet() {
+    var m = root ? root.querySelector("#rmdWhyModal") : null;
+    if (m && m.parentNode) m.parentNode.removeChild(m);
+    if (whyKeyHandler) {
+      document.removeEventListener("keydown", whyKeyHandler);
+      whyKeyHandler = null;
+    }
+    if (whyReturnFocus && whyReturnFocus.focus) {
+      try { whyReturnFocus.focus(); } catch (e) {}
+    }
+    whyReturnFocus = null;
+  }
+  /* openWhySheet({ title, body, terms }) -> bottom sheet with the plain
+   * reason and the matching glossary entries. Terms come from
+   * research-glossary.js; unknown terms are skipped, never invented. */
+  function openWhySheet(opts) {
+    if (!root) return;
+    opts = opts || {};
+    closeWhySheet();
+    whyReturnFocus = document.activeElement;
+    var back = document.createElement("div");
+    back.className = "rmd-modal-backdrop";
+    back.id = "rmdWhyModal";
+    var h = [];
+    h.push('<div class="rmd-modal-card rmd-why-card" role="dialog" aria-modal="true" aria-labelledby="rmdWhyTitle" tabindex="-1">');
+    h.push('<div class="rmd-modal-header"><h3 id="rmdWhyTitle">Why this matters</h3>');
+    h.push('<button type="button" class="rmd-btn-close" data-rmd-why-close="1" aria-label="Close why this matters">&times;</button></div>');
+    if (opts.title) h.push('<p class="rmd-why-words" style="margin:0;">' + esc(opts.title) + '</p>');
+    h.push('<p class="rmd-why-lead">' + esc(opts.body || "This step protects your patients and your thesis.") + '</p>');
+    var terms = opts.terms || [];
+    var found = [];
+    for (var i = 0; i < terms.length; i++) {
+      var t = findGlossaryTerm(terms[i]);
+      if (t) found.push(t);
+    }
+    if (found.length) {
+      h.push('<p class="rmd-why-words" style="margin:4px 0 0;">Words used here</p>');
+      for (var f = 0; f < found.length; f++) {
+        h.push('<div class="rmd-why-term"><strong>' + esc(found[f].term) + '</strong><p>' + esc(found[f].plain) + '</p>');
+        if (found[f].example) h.push('<p class="rmd-why-eg">Example: ' + esc(found[f].example) + '</p>');
+        h.push('</div>');
+      }
+    }
+    h.push('<div class="rmd-modal-footer"><button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-why-all="1">See all words</button>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-why-close="1">Close</button></div>');
+    h.push('</div>');
+    back.innerHTML = h.join("");
+    root.appendChild(back);
+    var card = back.querySelector(".rmd-why-card");
+    if (card && card.focus) { try { card.focus(); } catch (fe) {} }
+    back.addEventListener("click", function (e) { if (e.target === back) closeWhySheet(); });
+    var closeBtns = back.querySelectorAll("[data-rmd-why-close]");
+    for (var c = 0; c < closeBtns.length; c++) closeBtns[c].onclick = closeWhySheet;
+    var allBtn = back.querySelector("[data-rmd-why-all]");
+    if (allBtn) allBtn.onclick = function () { closeWhySheet(); openGlossary(); };
+    whyKeyHandler = function (e) { if (e.key === "Escape") closeWhySheet(); };
+    document.addEventListener("keydown", whyKeyHandler);
+  }
+  SMD.openWhySheet = openWhySheet;
 
   var feedbackKeyHandler = null;
   function closeFeedback() {

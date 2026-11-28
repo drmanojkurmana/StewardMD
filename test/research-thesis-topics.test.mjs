@@ -276,5 +276,7 @@ test("the client screen stays ES5, has no em dash, and is wired into index.html"
   assert.doesNotMatch(src, /\b(const|let)\s+[A-Za-z_$]/, "ES5 only");
   assert.doesNotMatch(src, /=>/, "no arrow functions");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.match(html, /research-screen-topic\.js\?v=scip3/);
+  assert.match(html, /research-screen-topic\.js\?v=scip4/);
+  assert.match(html, /research-timeline\.js\?v=scip4/);
+  assert.match(html, /research-screen-timeline\.js\?v=scip4/);
 });
