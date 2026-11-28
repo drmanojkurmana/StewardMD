@@ -167,6 +167,27 @@ async function handleApi(req, res, path, query) {
     return send(200, { versions: db.versions });
   }
 
+  // POST /v1/projects/:projectId/manuscript/versions
+  if (path.match(/^\/v1\/projects\/[^/]+\/manuscript\/versions$/) && req.method === 'POST') {
+    const nextVer = (Number(db.manuscript.version) || 1) + 1;
+    db.manuscript = Object.assign({}, db.manuscript, {
+      id: 'man_v' + nextVer,
+      version: nextVer,
+      status: 'draft',
+      approval: null,
+      lock: null
+    });
+    db.versions.push({
+      id: db.manuscript.id,
+      version: nextVer,
+      title: db.manuscript.title,
+      status: 'draft',
+      sectionCount: db.manuscript.sections.length,
+      createdAt: new Date().toISOString()
+    });
+    return send(201, { manuscript: db.manuscript });
+  }
+
   // GET /v1/projects/:projectId/manuscript
   if (path.match(/^\/v1\/projects\/[^/]+\/manuscript$/) && req.method === 'GET') {
     if (firstSaveMode && !firstSaveCreated) {
@@ -815,6 +836,12 @@ try {
       ok(await ev(`(()=>{const l=document.querySelector('.rmd-man-left');const r=document.querySelector('.rmd-man-right');return l&&r&&getComputedStyle(l).display!=='none'&&getComputedStyle(r).display!=='none'})()`), `two-pane visible at ${width}px`);
     }
   }
+
+  /* 11a. Locked manuscript offers Start new draft version (next draft version) */
+  ok(await ev(`!!document.querySelector('[data-rmd="manuscript-new-version"]')`), 'locked banner offers Start new draft version button');
+  ok(await ev(`document.querySelector('[data-rmd="manuscript-new-version"]').offsetHeight >= 44`), 'Start new draft version button meets 44px touch target');
+  await click('[data-rmd="manuscript-new-version"]');
+  ok(await until(`/Version (?:2|3).*Draft/.test((document.querySelector('.rmd-man-meta')||{}).textContent||'') && !document.querySelector('.rmd-locked-banner') && !!document.querySelector('[data-rmd="section-save"]')`, 5000), 'Start new draft version creates editable next draft version');
 
   /* 11b. Fresh project (GET /manuscript 404 before first save): before a draft only drafting shows; once draft text entered locally, Export hits 404 recovery, then Save syncs version 1, then export sends version 1 */
   firstSaveMode = true;

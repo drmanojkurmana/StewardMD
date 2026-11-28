@@ -769,7 +769,7 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
       for (const k of citeIds(appRaw)) citedKeys.add(k);
     }
     for (const bg of (extraRefs.bgList || [])) {
-      if (citedKeys.has(bg.key) && !includedKeys.has(bg.key)) {
+      if ((citedKeys.has(bg.key) || citedKeys.has("k:" + bg.key)) && !includedKeys.has(bg.key)) {
         includedKeys.add(bg.key);
         finalRefs.push(bg);
       }
@@ -2040,6 +2040,19 @@ function buildGradeDetailedSummary(bits, input) {
     publicationBias: "publication bias",
   };
   const nums = [];
+  const collectDomainReasons = (doms) => {
+    const reasons = [];
+    if (!doms || typeof doms !== "object") return reasons;
+    for (const dk of Object.keys(domainLabels)) {
+      const d = doms[dk];
+      const rating = d && typeof d === "object" ? (d.rating || d.level || d.downgrade) : d;
+      const norm = String(rating == null ? "" : rating).trim().toLowerCase();
+      if (norm && norm !== "no" && norm !== "none" && norm !== "not_serious" && norm !== "0" && norm !== "false") {
+        reasons.push(domainLabels[dk] + " (" + norm.replace(/_/g, " ") + (d && d.reason ? ": " + String(d.reason).slice(0, 120) : "") + ")");
+      }
+    }
+    return reasons;
+  };
   const dbGradeItems = (bits.grade || []).map((g) => {
     let resObj = {};
     let inpObj = {};
@@ -2047,17 +2060,7 @@ function buildGradeDetailedSummary(bits, input) {
     try { inpObj = JSON.parse(g.input_json || "{}"); } catch (e) {}
     const cert = resObj.certainty || "";
     if (!g.outcome || !cert) return null;
-    const reasons = [];
-    const doms = inpObj.domains || resObj.domains || {};
-    if (doms && typeof doms === "object") {
-      for (const dk of Object.keys(domainLabels)) {
-        const d = doms[dk];
-        const rating = d && typeof d === "object" ? (d.rating || d.level || d.downgrade) : d;
-        if (rating && rating !== "none" && rating !== "not_serious" && rating !== 0) {
-          reasons.push(domainLabels[dk] + " (" + String(rating).replace(/_/g, " ") + (d && d.reason ? ": " + String(d.reason).slice(0, 120) : "") + ")");
-        }
-      }
-    }
+    const reasons = collectDomainReasons(inpObj.domains || resObj.domains || {});
     if (typeof g.baseline_risk === "number" && Number.isFinite(g.baseline_risk)) nums.push(String(g.baseline_risk));
     return {
       outcome: g.outcome,
@@ -2067,7 +2070,17 @@ function buildGradeDetailedSummary(bits, input) {
     };
   }).filter(Boolean);
   const inputGradeItems = Array.isArray(input.grade)
-    ? input.grade.map((g) => (g && g.outcome && g.certainty ? { outcome: asText(g.outcome, 200), certainty: asText(g.certainty, 40), reasons: [] } : null)).filter(Boolean)
+    ? input.grade.map((g) => {
+        if (!g || !g.outcome || !g.certainty) return null;
+        const br = g.baselineRisk != null && Number.isFinite(Number(g.baselineRisk)) ? Number(g.baselineRisk) : null;
+        if (br != null) nums.push(String(br));
+        return {
+          outcome: asText(g.outcome, 200),
+          certainty: asText(g.certainty, 40),
+          reasons: collectDomainReasons(g.domains),
+          baselineRisk: br,
+        };
+      }).filter(Boolean)
     : [];
   const items = dbGradeItems.length ? dbGradeItems : inputGradeItems;
   const text = items.map((g) => {
@@ -2570,7 +2583,7 @@ export async function aiDraft(ctx, projectId, body) {
       "For metadata only the author can supply that is absent below (author names, affiliations, PROSPERO registration number, ethics approval number, funding, competing interests), use a clearly marked fill-in placeholder such as [Author: insert PROSPERO registration number] rather than inventing values. ";
     const lengthRule = "Target Introduction: 300 to 500 words (clinical burden, rationale, evidence gap citing [@key], and study objective). " +
       "Target Discussion: 800 to 1,200 words (main findings, comparison with prior studies/reviews using [@key], strengths and limitations, clinical and research implications). " +
-      "In Discussion, ensure every sentence stating a clinical effect or direction includes a [@key] citation or {{run:...}} token. ";
+      "In Abstract, Results, and Discussion, ensure every sentence stating a clinical effect, direction, or association (such as reduce, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating the study objective with 'whether' or 'aimed to'). ";
     const designGuidance = isTrial
       ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
       : (isMeta
@@ -2686,7 +2699,7 @@ export async function aiDraft(ctx, projectId, body) {
           "Introduction MUST be 300 to 500 words (aim for ~400 words). " +
           "Discussion MUST be 800 to 1,200 words (aim for ~950 words). " +
           "Cite studies, dataset sources, and background references ONLY using the listed [@key] tokens. " +
-          "Use {{run:...}} tokens where referencing pooled meta-analysis estimates. In Discussion, ensure every sentence stating a clinical effect or direction includes a [@key] citation or {{run:...}} token. " +
+          "Use {{run:...}} tokens where referencing pooled meta-analysis estimates. In Discussion, ensure every sentence stating a clinical effect, direction, or association (reduce, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating an objective with 'whether' or 'aimed to'). " +
           "Never invent citations, numbers, or claims. Never write negative boilerplate.";
         const expPrompt = "Title: " + manuscriptDraftCtx.titleText +
           "\nStudy type: " + manuscriptDraftCtx.studyType +
