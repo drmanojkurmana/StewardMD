@@ -137,19 +137,20 @@ export async function runUserAi(ctx, projectId, purpose, system, prompt, refId, 
     }
   }
   /* 2. Caps: per-call input ceiling, then daily AI spend (quote included). */
-  const ceiling = TIER_CEILINGS.T1;
+  const tier = (opts && opts.tier && TIER_CEILINGS[opts.tier]) ? opts.tier : "T1";
+  const ceiling = TIER_CEILINGS[tier];
   if (estimateTokens(assembled) > ceiling.maxInputTokens)
     return { error: err(400, "ceiling_input_tokens", HARD_STOP_MESSAGES.ceiling_input_tokens, requestId) };
-  const model = tierModel(env, "T1");
+  const model = tierModel(env, tier);
   const maxOut = opts.maxOutputTokens
     ? Math.min(ceiling.maxOutputTokens, opts.maxOutputTokens)
     : ceiling.maxOutputTokens;
   const temperature = opts.temperature === undefined ? 0.2 : opts.temperature;
-  const quote = quoteAiCall(env, "T1", model);
+  const quote = quoteAiCall(env, tier, model);
   const now = Date.now();
   const capBreach = await checkAiCaps(db, projectId, uid, quote, now);
   if (capBreach) return { error: err(429, capBreach.code, capBreach.message, requestId) };
-  /* 3. Credits: available -> reserve. The reserve is the full T1 ceiling. */
+  /* 3. Credits: available -> reserve. The reserve is the full tier ceiling. */
   const credits = await availableCredits(db, env, uid, email);
   if (credits.availableMicroUsd < quote)
     return { error: err(402, "insufficient_credits",
@@ -171,9 +172,9 @@ export async function runUserAi(ctx, projectId, purpose, system, prompt, refId, 
   const usedModel = meta.model || model;
   const actual = aiActualMicroUsd(env, usedModel, inTok, outTok);
   await db.prepare("INSERT INTO research_ai_usage (id,project_id,user_id,job_id,step,tier,model,tokens_in,tokens_out,cost_micro_usd,ts) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
-    .bind(uuid("aiu_"), projectId, uid, refId, purpose, "T1", usedModel, inTok, outTok, actual, Date.now()).run();
+    .bind(uuid("aiu_"), projectId, uid, refId, purpose, tier, usedModel, inTok, outTok, actual, Date.now()).run();
   await settleCredits(db, env, uuid, reservation, actual);
-  await audit(db, projectId, uid, "ai_call", refId, { tier: "T1", model: usedModel, purpose, tokensIn: inTok, tokensOut: outTok, costMicroUsd: actual });
+  await audit(db, projectId, uid, "ai_call", refId, { tier, model: usedModel, purpose, tokensIn: inTok, tokensOut: outTok, costMicroUsd: actual });
   return {
     text: String(text || ""), model: usedModel,
     usage: { inputTokens: inTok, outputTokens: outTok },

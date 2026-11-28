@@ -1121,6 +1121,94 @@
     draw();
   }
 
+  function computeUnadjustedLogistic(outcome, predictors) {
+    var S = stats();
+    if (!S || typeof S.logistic !== "function" || !predictors || predictors.length <= 1) return null;
+    var map = {};
+    var tmap = typesMap();
+    for (var i = 0; i < predictors.length; i++) {
+      var p = predictors[i];
+      try {
+        var uni = S.logistic(mc.rows, mc.columns, outcome, [p], tmap);
+        var coefs = (uni && uni.coefficients) || [];
+        var nonInt = [];
+        for (var j = 0; j < coefs.length; j++) {
+          if (coefs[j] && coefs[j].name !== "Intercept") nonInt.push(coefs[j]);
+        }
+        for (var k = 0; k < nonInt.length; k++) {
+          var c = nonInt[k];
+          if (c.or == null || !isFinite(c.or)) continue;
+          var entry = { or: c.or, ciLower: c.ciLower, ciUpper: c.ciUpper, p: c.p };
+          if (c.name) map[c.name] = entry;
+          var catM = String(c.name || "").match(/^([^:]+):\s*(.+?)\s+vs\s+/);
+          if (catM) map[catM[1] + ":" + catM[2]] = entry;
+          if (nonInt.length === 1) map[p] = entry;
+        }
+      } catch (e) {}
+    }
+    return Object.keys(map).length ? map : null;
+  }
+
+  function computeUnadjustedCox(timeCol, eventCol, predictors) {
+    var S = stats();
+    if (!S || typeof S.cox !== "function" || !predictors || predictors.length <= 1) return null;
+    var times = colValues(timeCol);
+    var events = colValues(eventCol);
+    var map = {};
+    for (var i = 0; i < predictors.length; i++) {
+      var p = predictors[i];
+      try {
+        var pVals = colValues(p);
+        var rows = [];
+        for (var r = 0; r < mc.rows.length; r++) {
+          var obj = { time: times[r], event: events[r] };
+          obj[p] = pVals[r];
+          rows.push(obj);
+        }
+        var pType = mc.types[p] === "numeric" ? "numeric" : "categorical";
+        var uni = S.cox(rows, { time: "time", event: "event", predictors: [{ name: p, type: pType }] });
+        var coefs = (uni && uni.ok && uni.coefficients) || [];
+        for (var j = 0; j < coefs.length; j++) {
+          var c = coefs[j];
+          if (!c || c.estimable === false || c.hr == null || !isFinite(c.hr)) continue;
+          var entry = { hr: c.hr, ciLower: c.ciLower, ciUpper: c.ciUpper, p: c.p };
+          if (c.term) map[c.term] = entry;
+          if (c.predictor && c.level != null && c.level !== "") map[c.predictor + ":" + c.level] = entry;
+          if (coefs.length === 1) map[p] = entry;
+        }
+      } catch (e) {}
+    }
+    return Object.keys(map).length ? map : null;
+  }
+
+  function lookupUnadjusted(unadj, c) {
+    if (!unadj || !c) return null;
+    if (c.name && unadj[c.name]) return unadj[c.name];
+    if (c.term && unadj[c.term]) return unadj[c.term];
+    if (c.predictor && c.level != null && c.level !== "" && unadj[c.predictor + ":" + c.level]) return unadj[c.predictor + ":" + c.level];
+    if (c.predictor && unadj[c.predictor]) return unadj[c.predictor];
+    var raw = String(c.name || c.term || "");
+    var m = raw.match(/^(.+?)_([^_]+)$/);
+    if (m && unadj[m[1] + ":" + m[2]]) return unadj[m[1] + ":" + m[2]];
+    if (m && unadj[m[1]]) return unadj[m[1]];
+    return null;
+  }
+
+  function computeFollowUpSummary(timeCol) {
+    if (!timeCol) return null;
+    var nums = presentNums(colValues(timeCol));
+    if (!nums.length) return null;
+    nums.sort(function (a, b) { return a - b; });
+    var mid = Math.floor(nums.length / 2);
+    var med = nums.length % 2 === 1 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+    return {
+      label: humanColumnLabel(timeCol),
+      min: nums[0],
+      max: nums[nums.length - 1],
+      median: med
+    };
+  }
+
   function runAnalysis() {
     var S = stats();
     var f = mc.form;
@@ -1241,6 +1329,7 @@
             types: typesMap()
           };
           var logRows = subTable(logCols);
+          var logUnadjDev = computeUnadjustedLogistic(f.outcome, f.predictors);
           runWithDeviceFallback("logistic:" + f.outcome, logSpec, function (resumeCtx) {
             return onDeviceStats().run(logSpec, logRows, { signal: resumeCtx && resumeCtx.signal });
           }, function (res) {
@@ -1248,7 +1337,8 @@
             var lwDev = [];
             if (lgDev.warning) lwDev.push(lgDev.warning);
             mc.results = {
-              kind: "logistic", outcome: f.outcome, log: lgDev, warnings: lwDev,
+              kind: "logistic", outcome: f.outcome, log: lgDev, unadjusted: logUnadjDev,
+              totalRows: mc.rows.length, warnings: lwDev,
               paragraph: sentenceFor(lgDev, humanColumnLabel(f.outcome), []), onDevice: true
             };
             mc.stage = "results";
@@ -1261,7 +1351,9 @@
         if (lg.warning) lw.push(lg.warning);
         if (!lg.converged) lw.push("The model could not settle on stable numbers (a factor perfectly predicts the outcome). Try fewer factors.");
         mc.results = {
-          kind: "logistic", outcome: f.outcome, log: lg, warnings: lw,
+          kind: "logistic", outcome: f.outcome, log: lg,
+          unadjusted: computeUnadjustedLogistic(f.outcome, f.predictors),
+          totalRows: mc.rows.length, warnings: lw,
           paragraph: sentenceFor(lg, humanColumnLabel(f.outcome), [])
         };
       } else {
@@ -1488,7 +1580,12 @@
         if (cox && cox.warnings) warnings = warnings.concat(cox.warnings);
         var ok = !!(km && km.ok);
         var paragraph = survivalParagraph(cox, f.event);
-        mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, event: f.event, sgroup: f.sgroup || "", warnings: warnings, paragraph: paragraph, onDevice: true };
+        mc.results = {
+          kind: "survival", ok: ok, km: km, lr: lr, cox: cox, event: f.event, sgroup: f.sgroup || "",
+          unadjusted: computeUnadjustedCox(f.time, f.event, f.cox),
+          followUp: computeFollowUpSummary(f.time),
+          totalRows: mc.rows.length, warnings: warnings, paragraph: paragraph, onDevice: true
+        };
         mc.stage = "results";
         draw();
       });
@@ -1520,7 +1617,12 @@
     }
     var ok = !!(km && km.ok);
     var paragraph = survivalParagraph(cox, f.event);
-    mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, event: f.event, sgroup: f.sgroup || "", warnings: warnings, paragraph: paragraph };
+    mc.results = {
+      kind: "survival", ok: ok, km: km, lr: lr, cox: cox, event: f.event, sgroup: f.sgroup || "",
+      unadjusted: computeUnadjustedCox(f.time, f.event, f.cox),
+      followUp: computeFollowUpSummary(f.time),
+      totalRows: mc.rows.length, warnings: warnings, paragraph: paragraph
+    };
     mc.stage = "results";
     draw();
   }
@@ -1773,7 +1875,15 @@
 
   function logisticText(r) {
     var lg = r.log;
-    var lines = ["Logistic regression for " + humanColumnLabel(r.outcome) + " (n = " + lg.n + ", events = " + lg.events + ")."];
+    var paramCount = 0;
+    for (var pi = 0; pi < lg.coefficients.length; pi++) {
+      if (lg.coefficients[pi] && lg.coefficients[pi].name !== "Intercept") paramCount++;
+    }
+    var epvStr = (paramCount > 0 && lg.events != null) ? ("Events per variable (EPV): " + fmt(lg.events / paramCount, 1) + " (" + lg.events + " events / " + paramCount + " parameters).") : "";
+    var excludedN = (r.totalRows != null && lg.n != null && r.totalRows > lg.n) ? (r.totalRows - lg.n) : 0;
+    var head = "Logistic regression for " + humanColumnLabel(r.outcome) + " (n = " + lg.n + ", events = " + lg.events + (r.totalRows != null ? (", complete-case excluded = " + excludedN) : "") + ").";
+    var lines = [head];
+    if (epvStr) lines.push(epvStr);
     for (var i = 0; i < lg.coefficients.length; i++) {
       var c = lg.coefficients[i];
       if (c.name === "Intercept") continue;
@@ -1781,6 +1891,12 @@
       var line = cLbl + ": OR " + fmt(c.or);
       if (isFinite(c.ciLower) && isFinite(c.ciUpper)) line += " (95% CI " + fmt(c.ciLower) + " to " + fmt(c.ciUpper) + ")";
       line += ", " + pStr(c.p);
+      var u = lookupUnadjusted(r.unadjusted, c);
+      if (u && u.or != null && isFinite(u.or)) {
+        line += "; unadjusted OR " + fmt(u.or);
+        if (isFinite(u.ciLower) && isFinite(u.ciUpper)) line += " (95% CI " + fmt(u.ciLower) + " to " + fmt(u.ciUpper) + ")";
+        if (u.p != null) line += ", " + pStr(u.p);
+      }
       lines.push(line);
     }
     return lines.join("\n");
@@ -1831,14 +1947,30 @@
     var head = "Time to event (survival analysis)" + (sgroupLbl ? (" grouped by " + sgroupLbl) : "");
     if (groupSummaries.length) head += ": " + groupSummaries.join(" vs ");
     var lines = [head + "."];
+    if (r.followUp && r.followUp.min != null && r.followUp.max != null) {
+      lines.push((r.followUp.label || "Follow-up") + ": range " + fmt(r.followUp.min, 1) + " to " + fmt(r.followUp.max, 1) + (r.followUp.median != null ? (", median " + fmt(r.followUp.median, 1)) : "") + ".");
+    }
     for (var ml = 0; ml < medLines.length; ml++) lines.push(medLines[ml]);
     if (r.lr && r.lr.ok && r.lr.p != null) lines.push("Log-rank " + pStr(r.lr.p));
     if (r.cox && r.cox.ok && r.cox.coefficients) {
+      var totalEvents = 0;
+      if (r.km && r.km.groups) {
+        for (var ge = 0; ge < r.km.groups.length; ge++) totalEvents += (Number(r.km.groups[ge].nEvents) || 0);
+      }
+      var coxParams = r.cox.coefficients.length;
+      if (totalEvents > 0 && coxParams > 0) {
+        lines.push("Cox model events per variable (EPV): " + fmt(totalEvents / coxParams, 1) + " (" + totalEvents + " events / " + coxParams + " parameters).");
+      }
       for (var k = 0; k < r.cox.coefficients.length; k++) {
         var co = r.cox.coefficients[k];
         var cLbl = termLabel(co.term, co.predictor, co.level);
         if (co.estimable === false) { lines.push(cLbl + ": hazard ratio could not be estimated (separation)."); continue; }
-        lines.push(cLbl + ": HR " + fmt(co.hr) + " (95% CI " + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + "), " + pStr(co.p));
+        var cLine = cLbl + ": HR " + fmt(co.hr) + " (95% CI " + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + "), " + pStr(co.p);
+        var uCox = lookupUnadjusted(r.unadjusted, co);
+        if (uCox && uCox.hr != null && isFinite(uCox.hr)) {
+          cLine += "; unadjusted HR " + fmt(uCox.hr) + " (95% CI " + fmt(uCox.ciLower) + " to " + fmt(uCox.ciUpper) + "), " + pStr(uCox.p);
+        }
+        lines.push(cLine);
       }
       if (r.cox.phTest && r.cox.phTest.global) {
         lines.push("Proportional hazards check (Schoenfeld): global chi-square = " + fmt(r.cox.phTest.global.chisq, 2) + ", df = " + r.cox.phTest.global.df + ", " + pStr(r.cox.phTest.global.p) + ".");
@@ -2603,14 +2735,24 @@
       if (pg) h += '<p class="rmd-mc-gloss">' + esc(pg) + "</p>";
     }
     if (r.cox && r.cox.ok && r.cox.coefficients && r.cox.coefficients.length) {
-      h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Factor</th><th>HR (95% CI)</th><th>p</th></tr></thead><tbody>';
+      var hasUnadjCox = !!(r.unadjusted && Object.keys(r.unadjusted).length);
+      var coxTotalEv = 0;
+      if (r.km && r.km.groups) {
+        for (var ge2 = 0; ge2 < r.km.groups.length; ge2++) coxTotalEv += (Number(r.km.groups[ge2].nEvents) || 0);
+      }
+      if (coxTotalEv > 0) {
+        h += '<p class="rmd-mc-stat">Cox events per variable (EPV): ' + fmt(coxTotalEv / r.cox.coefficients.length, 1) + " (" + coxTotalEv + " events / " + r.cox.coefficients.length + " parameters)</p>";
+      }
+      h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Factor</th>' + (hasUnadjCox ? '<th>Unadjusted HR (95% CI)</th>' : '') + '<th>Adjusted HR (95% CI)</th><th>p</th></tr></thead><tbody>';
       for (var k = 0; k < r.cox.coefficients.length; k++) {
         var co = r.cox.coefficients[k];
         var cLbl = termLabel(co.term, co.predictor, co.level);
+        var uCox = hasUnadjCox ? lookupUnadjusted(r.unadjusted, co) : null;
+        var uCoxCell = (uCox && uCox.hr != null && isFinite(uCox.hr)) ? (fmt(uCox.hr) + " (" + fmt(uCox.ciLower) + " to " + fmt(uCox.ciUpper) + ")") : "-";
         if (co.estimable === false) {
-          h += '<tr><td>' + esc(cLbl) + '</td><td colspan="2" class="rmd-mc-cox-sep">One group had no events (or only events), so its hazard ratio cannot be estimated.</td></tr>';
+          h += '<tr><td>' + esc(cLbl) + '</td>' + (hasUnadjCox ? '<td>' + esc(uCoxCell) + '</td>' : '') + '<td colspan="2" class="rmd-mc-cox-sep">One group had no events (or only events), so its hazard ratio cannot be estimated.</td></tr>';
         } else {
-          h += "<tr><td>" + esc(cLbl) + "</td><td>" + fmt(co.hr) + " (" + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + ")</td><td>" + esc(pStr(co.p)) + "</td></tr>";
+          h += "<tr><td>" + esc(cLbl) + "</td>" + (hasUnadjCox ? ("<td>" + esc(uCoxCell) + "</td>") : "") + "<td>" + fmt(co.hr) + " (" + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + ")</td><td>" + esc(pStr(co.p)) + "</td></tr>";
         }
       }
       h += "</tbody></table></div>";
@@ -2714,8 +2856,14 @@
       h += '</tbody></table></div>';
     } else if (r.kind === "logistic") {
       var lg = r.log;
-      h += '<p class="rmd-mc-stat">n = ' + lg.n + ', events = ' + lg.events + '</p>';
-      h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Factor</th><th>OR (95% CI)</th><th>p</th></tr></thead><tbody>';
+      var logParams = 0;
+      for (var lpi = 0; lpi < lg.coefficients.length; lpi++) {
+        if (lg.coefficients[lpi] && lg.coefficients[lpi].name !== "Intercept") logParams++;
+      }
+      var hasUnadjLog = !!(r.unadjusted && Object.keys(r.unadjusted).length);
+      var epvTxt = (logParams > 0 && lg.events != null) ? (", EPV = " + fmt(lg.events / logParams, 1)) : "";
+      h += '<p class="rmd-mc-stat">n = ' + lg.n + ', events = ' + lg.events + epvTxt + '</p>';
+      h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Factor</th>' + (hasUnadjLog ? '<th>Unadjusted OR (95% CI)</th>' : '') + '<th>Adjusted OR (95% CI)</th><th>p</th></tr></thead><tbody>';
       for (i = 0; i < lg.coefficients.length; i++) {
         var co = lg.coefficients[i];
         if (co.name === "Intercept") continue;
@@ -2724,7 +2872,11 @@
           orCell = fmt(co.or);
           if (isFinite(co.ciLower) && isFinite(co.ciUpper)) orCell += " (" + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + ")";
         }
-        h += '<tr><td>' + esc(termLabel(co.name, co.predictor, co.level)) + '</td><td>' + esc(orCell) + '</td><td>' + esc(pStr(co.p)) + '</td></tr>';
+        var uLog = hasUnadjLog ? lookupUnadjusted(r.unadjusted, co) : null;
+        var uOrCell = (uLog && uLog.or != null && isFinite(uLog.or))
+          ? (fmt(uLog.or) + (isFinite(uLog.ciLower) && isFinite(uLog.ciUpper) ? (" (" + fmt(uLog.ciLower) + " to " + fmt(uLog.ciUpper) + ")") : ""))
+          : "-";
+        h += '<tr><td>' + esc(termLabel(co.name, co.predictor, co.level)) + '</td>' + (hasUnadjLog ? ('<td>' + esc(uOrCell) + '</td>') : '') + '<td>' + esc(orCell) + '</td><td>' + esc(pStr(co.p)) + '</td></tr>';
       }
       h += '</tbody></table></div>';
       for (i = 0; i < lg.coefficients.length; i++) {

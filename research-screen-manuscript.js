@@ -77,7 +77,9 @@
     timeline: { label: "Timeline", hint: "Chronological events from presentation to follow-up." },
     conclusion: { label: "Conclusion", hint: "Main clinical takeaway." },
     patientPerspective: { label: "Patient Perspective", hint: "Patient's own view on treatment and recovery." },
-    learningPoints: { label: "Learning Points", hint: "3-5 clear clinical lessons for readers." }
+    learningPoints: { label: "Learning Points", hint: "3-5 clear clinical lessons for readers." },
+    declarations: { label: "Declarations", hint: "Ethics approval, funding, competing interests, data availability, and author contributions." },
+    appendix: { label: "Appendix", hint: "Full database search strategies and included study characteristics." }
   };
 
   function isPrimaryStudyType(proj) {
@@ -130,7 +132,10 @@
     conclusions: 8,
     patientperspective: 9,
     learningpoints: 10,
-    references: 99
+    declarations: 11,
+    references: 90,
+    appendix: 99,
+    supplementaryappendix: 99
   };
 
   function sectionTemplateRank(sec) {
@@ -1876,16 +1881,82 @@
     });
   }
 
-  function readLocalMasterChartSource(localPid, apiPid) {
+  function readLocalMasterChartEntry(localPid, apiPid) {
     if (typeof localStorage === "undefined" || !localStorage || typeof localStorage.getItem !== "function") return null;
     try {
       var all = JSON.parse(localStorage.getItem("smd_rmd_masterchart_v1") || "{}") || {};
-      var entry = all[localPid] || (apiPid && apiPid !== localPid ? all[apiPid] : null);
-      if (entry && entry.dataSource && entry.dataSource.mode === "published" && (entry.dataSource.doi || entry.dataSource.pmid)) {
-        return entry.dataSource;
-      }
+      return all[localPid] || (apiPid && apiPid !== localPid ? all[apiPid] : null) || null;
     } catch (e) {}
     return null;
+  }
+
+  function readLocalMasterChartSource(localPid, apiPid) {
+    var entry = readLocalMasterChartEntry(localPid, apiPid);
+    if (entry && entry.dataSource && entry.dataSource.mode === "published" && (entry.dataSource.doi || entry.dataSource.pmid)) {
+      return entry.dataSource;
+    }
+    return null;
+  }
+
+  function isMcMissing(v) {
+    if (v == null) return true;
+    var s = String(v).replace(/^\s+|\s+$/g, "");
+    return s === "" || s === "NA" || s === "N/A" || s === "na" || s === "null" || s === ".";
+  }
+
+  function summarizeMasterChartMeta(entry) {
+    if (!entry || !Array.isArray(entry.columns) || !entry.columns.length) return null;
+    var cols = entry.columns;
+    var rows = Array.isArray(entry.rows) ? entry.rows : [];
+    var types = entry.types || {};
+    var vLabels = entry.varLabels || {};
+    var vUnits = entry.varUnits || {};
+    var valLabels = entry.valueLabels || {};
+    var variables = [];
+    var followUpRange = null;
+    for (var c = 0; c < cols.length; c++) {
+      var name = cols[c];
+      if (!name) continue;
+      var t = types[name] || "";
+      if (t === "id" || t === "date") continue;
+      var miss = 0;
+      for (var r = 0; r < rows.length; r++) {
+        if (isMcMissing(rows[r][c])) miss++;
+      }
+      var lbl = vLabels[name] || String(name).replace(/_/g, " ");
+      var unit = vUnits[name] || "";
+      var item = { name: name, label: lbl, unit: unit, type: t || "unknown", missing: miss };
+      if (valLabels[name] && typeof valLabels[name] === "object") item.valueLabels = valLabels[name];
+      variables.push(item);
+      if (!followUpRange && t === "numeric" && /^(?:time|follow[-_\s]?up(?:[-_\s]?time)?)$/i.test(String(name)) && rows.length) {
+        var nums = [];
+        for (var rf = 0; rf < rows.length; rf++) {
+          if (isMcMissing(rows[rf][c])) continue;
+          var nv = Number(rows[rf][c]);
+          if (isFinite(nv)) nums.push(nv);
+        }
+        if (nums.length) {
+          nums.sort(function (a, b) { return a - b; });
+          var mid = Math.floor(nums.length / 2);
+          var med = nums.length % 2 === 1 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+          followUpRange = {
+            label: lbl,
+            unit: unit,
+            min: nums[0],
+            max: nums[nums.length - 1],
+            median: Math.round(med * 10) / 10
+          };
+        }
+      }
+    }
+    var statsVer = (G.SMD_RESEARCH_STATS && G.SMD_RESEARCH_STATS.version) || "rod2";
+    return {
+      rowCount: rows.length,
+      columnCount: cols.length,
+      followUpRange: followUpRange,
+      variables: variables,
+      software: "StewardMD ResearchMD statistical engine (" + statsVer + ")"
+    };
   }
 
   /* Ask MaiK to draft a manuscript for review / primary projects via the
@@ -1977,6 +2048,8 @@
       if (!input.datasetSource && mcRec && mcRec.dataSource && mcRec.dataSource.mode === "published" && (mcRec.dataSource.doi || mcRec.dataSource.pmid)) {
         input.datasetSource = mcRec.dataSource;
       }
+      var mcMeta = summarizeMasterChartMeta(readLocalMasterChartEntry(localPid, pid) || mcRec);
+      if (mcMeta) input.masterchart = mcMeta;
       var noteLines = [];
 
       if (rawPlan && typeof rawPlan === "object") {
