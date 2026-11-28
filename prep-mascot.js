@@ -14,7 +14,10 @@
    (a tap wakes him with a start). Tense: the body colour runs from hematoxylin blue to flushed red (registered custom
    properties, so it fades), sweat drops, gritted teeth, a tremble and glances up at the clock; panic adds steam from
    under the cap, a scream face and flailing arms; time up is mind-blown (the cap shoots off). Relief: colour back, a wipe
-   of the brow. */
+   of the brow.
+   Owner 2026-11-28: five more looks on the same rig (LOOKS: Pulse, Neura, Capsy, Mito, Ruby; opts.look), an energy level
+   (opts.energy 0 calm, 1 lively, 2 hyper: idle pace, roam, tricks: flip, twirl, zoomies, wiggle) and the "redeem" cue
+   (an old mistake now right). thumb(look) draws a still figure for pickers. */
 (function (G) {
   "use strict";
   if (typeof document === "undefined" || G.PREP_MASCOT) return;
@@ -24,12 +27,89 @@
   var C = { hi: "#7F8FEA", lo: "#3B49A3", rim: "#28337E", pore: "#D6DCFF", nuc: "#26307A", chr: "#B9C3FA",
     cap: "#13203D", capEdge: "#3A4A78", amber: "#EFC07B", amberLo: "#D9A24F", eye: "#FFFFFF", pupil: "#141B3D", cheek: "#F49AB4" };
 
+  /* Looks (owner 2026-11-28: "5 more variants, different looks, very active, funny, must suit the needs"). One rig: the
+     face, arms, feet, sweat, steam and tear are shared, so every face, pose, tension state and celebration works for all;
+     a look swaps only the body (.pnm-body) and the head piece (.pnm-cap, whose .pnm-tassel swings, flicks and blows off).
+     Body colours are --pnm-hi/lo/rim set per look in CSS ([data-look]), so the clock's flush still fades them to red. */
+  var LOOKS = [
+    { id: "nucleo", name: "Nucleo", what: "Cell nucleus", hi: C.hi, lo: C.lo, rim: C.rim },
+    { id: "pulse", name: "Pulse", what: "Heart", hi: "#FFA3B5", lo: "#E23E66", rim: "#9C1B40" },
+    { id: "neura", name: "Neura", what: "Brain", hi: "#FBC3D6", lo: "#D9709A", rim: "#9A3863" },
+    { id: "capsy", name: "Capsy", what: "Capsule", hi: "#7FE3D5", lo: "#14998D", rim: "#0B5F58" },
+    { id: "mito", name: "Mito", what: "Mitochondrion", hi: "#FFC27A", lo: "#E57A1F", rim: "#9A4A0C" },
+    { id: "ruby", name: "Ruby", what: "Red blood cell", hi: "#FF8A78", lo: "#C8283A", rim: "#7A1020" }
+  ];
+  function lookOf(id) { for (var i = 0; i < LOOKS.length; i++) if (LOOKS[i].id === id) return LOOKS[i]; return LOOKS[0]; }
+  var CAP = '<path d="M22 23.5h20v5.5q-10 3.2-20 0z" fill="' + C.cap + '" stroke="' + C.capEdge + '" stroke-width=".8"/>' +
+    '<path d="M32 13.5L51 20.5L32 27.5L13 20.5z" fill="' + C.cap + '" stroke="' + C.capEdge + '" stroke-width=".9" stroke-linejoin="round"/>' +
+    '<circle cx="32" cy="20.5" r="1.5" fill="' + C.amber + '"/>' +
+    '<g class="pnm-tassel"><path d="M32 20.5L46 23v8" fill="none" stroke="' + C.amber + '" stroke-width="1.1" stroke-linecap="round"/><path d="M44.6 30.5h2.8l.6 4.6h-4z" fill="' + C.amber + '" stroke="' + C.amberLo + '" stroke-width=".5"/></g>';
+  var FILL = function (gid) { return 'fill="url(#' + gid + ')" stroke-width="2.2" style="stroke:var(--pnm-rim)"'; };
+  function body(look, gid) {
+    var i, a, out = "";
+    switch (look) {
+      case "pulse":   // a heart: two lobes, the aorta's stub on top, a pale shine
+        return '<path d="M32 67C17 57 7.5 47 8.6 35.4 9.6 25.6 19.4 21.2 26.2 25.4 29 27.2 31 29.6 32 31.6 33 29.6 35 27.2 37.8 25.4 44.6 21.2 54.4 25.6 55.4 35.4 56.5 47 47 57 32 67z" ' + FILL(gid) + "/>" +
+          '<path d="M41.5 25.2c.6-3 .4-5.6-1-7.6" fill="none" stroke-width="3.6" stroke-linecap="round" style="stroke:var(--pnm-rim)"/>' +
+          '<path d="M46 58.5c2.6-2 4.6-4.6 5.8-7.4" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".3"/>' +
+          '<ellipse cx="18" cy="32" rx="4.4" ry="2.6" fill="#fff" opacity=".25" transform="rotate(-35 18 32)"/>';
+      case "neura":   // a brain: lumpy lobes with gyri, a midline
+        return '<path d="M32 23c3.6-3 9.4-2.6 11.6 1 4.4-.8 8.6 2.4 8.6 6.8 3.8 1.8 5 6.4 3 9.8 2 3.4.6 8-3 9.6.2 4.6-3.6 8.2-8.2 7.8-2.2 3.2-6.4 4.4-9.6 3-.8.2-1.6.2-2.4 0-3.2 1.4-7.4.2-9.6-3-4.6.4-8.4-3.2-8.2-7.8-3.6-1.6-5-6.2-3-9.6-2-3.4-.8-8 3-9.8 0-4.4 4.2-7.6 8.6-6.8C22.6 20.4 28.4 20 32 23z" ' + FILL(gid) + "/>" +
+          '<g fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".38"><path d="M32 24v4M32 58v3"/><path d="M14 33c2.6-1.6 4.4.4 6.6-1"/><path d="M50 33c-2.6-1.6-4.4.4-6.6-1"/><path d="M12.6 46c2-.6 3 1.6 5 .8"/><path d="M51.4 46c-2-.6-3 1.6-5 .8"/><path d="M20 57c1.6-2 3.6-1 4.6-2.6"/><path d="M44 57c-1.6-2-3.6-1-4.6-2.6"/></g>';
+      case "capsy":   // a capsule: coloured cap half on top, cream body half below, a seam, a shine
+        return '<rect x="10" y="22" width="44" height="45" rx="20" fill="#FFF6E6" stroke-width="2.2" style="stroke:var(--pnm-rim)"/>' +
+          '<path d="M10 45V42a20 20 0 0 1 20-20h4a20 20 0 0 1 20 20v3z" ' + FILL(gid) + "/>" +
+          '<path d="M11.2 45h41.6" stroke-width="1.4" style="stroke:var(--pnm-rim)"/>' +
+          '<rect x="15" y="27" width="5" height="12" rx="2.5" fill="#fff" opacity=".35"/>' +
+          '<g fill="#E9DCC4"><circle cx="20" cy="60" r=".9"/><circle cx="44" cy="61" r=".9"/><circle cx="39" cy="63.5" r=".7"/></g>';
+      case "mito":    // a mitochondrion: outer membrane, the inner membrane folded into cristae
+        return '<ellipse cx="32" cy="44.5" rx="25" ry="22" ' + FILL(gid) + "/>" +
+          '<path d="M13 44.5c0-9.6 8.4-17 19-17s19 7.4 19 17-8.4 17-19 17-19-7.4-19-17z" fill="none" stroke="#FFE2BC" stroke-width="1.1" opacity=".55"/>' +
+          '<path d="M15 50c3-6 4 4 7-2s4 4 7-2M35 58c3-6 4 4 7-2s4 4 6-1" fill="none" stroke="#FFE2BC" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>' +
+          '<ellipse cx="21" cy="34" rx="5" ry="2.8" fill="#fff" opacity=".22" transform="rotate(-25 21 34)"/>';
+      case "ruby":    // a red cell seen face on: a disc with its pale biconcave centre
+        return '<ellipse cx="32" cy="44.5" rx="24.5" ry="22.5" ' + FILL(gid) + "/>" +
+          '<ellipse cx="32" cy="46" rx="15.5" ry="13" fill="#fff" opacity=".13"/>' +
+          '<path d="M14 40c1.4-7 7.6-12.6 15-13.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".3"/>';
+      default:        // Nucleo: nucleus, membrane, pores, chromatin, nucleolus
+        for (i = 0; i < 10; i++) { a = (i / 10) * Math.PI * 2 + 0.3; out += '<circle cx="' + (32 + Math.cos(a) * 21).toFixed(2) + '" cy="' + (44 + Math.sin(a) * 21).toFixed(2) + '" r="1.05" fill="' + C.pore + '"/>'; }
+        return '<circle cx="32" cy="44" r="22" ' + FILL(gid) + "/>" + out +
+          '<path d="M18 37c3-4 6-1 8-4s5-3 6 0" fill="none" stroke="' + C.chr + '" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>' +
+          '<path d="M41 57c2 1 4 0 5-2" fill="none" stroke="' + C.chr + '" stroke-width="1.2" stroke-linecap="round" opacity=".45"/>' +
+          '<ellipse cx="45.5" cy="49" rx="3.6" ry="3.1" fill="' + C.nuc + '" opacity=".75"/><circle cx="44.5" cy="48" r=".9" fill="' + C.chr + '" opacity=".7"/>' +
+          '<ellipse cx="24" cy="33" rx="5" ry="3" fill="#fff" opacity=".18" transform="rotate(-25 24 33)"/>';
+    }
+  }
+  // The head piece. .pnm-tassel is the part that swings (flick, jump) around (32, 20.5).
+  function cap(look) {
+    switch (look) {
+      case "pulse":   // an ENT head mirror on a band: the mirror glints
+        return '<path d="M13.5 30.5Q32 16 50.5 30.5" fill="none" stroke="#2B3550" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<g class="pnm-tassel"><circle cx="32" cy="17.5" r="6.4" fill="#E8EEF6" stroke="#8A97AE" stroke-width="1.1"/><circle cx="32" cy="17.5" r="1.6" fill="#2B3550"/><path d="M28.6 15q1.6-2 3.8-2.2" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g>';
+      case "neura":   // round specs pushed up on the forehead, a spark of an idea
+        return '<g fill="none" stroke="#2B3550" stroke-width="1.6"><circle cx="25.5" cy="25.5" r="4.6" fill="#DDF1FF" fill-opacity=".55"/><circle cx="38.5" cy="25.5" r="4.6" fill="#DDF1FF" fill-opacity=".55"/><path d="M30 25.2q2-1.4 4 0"/></g>' +
+          '<g class="pnm-tassel"><path d="M46.5 11.5l-3.6 6h3l-2.4 5.6 6-7.4h-3.2l2.2-4.2z" fill="' + C.amber + '" stroke="' + C.amberLo + '" stroke-width=".6" stroke-linejoin="round"/></g>';
+      case "capsy":   // a propeller beanie: the blades spin
+        return '<path d="M20.5 25.5a11.5 9 0 0 1 23 0z" fill="#F2557A" stroke="#A3214A" stroke-width=".9"/><path d="M26.2 25.2a5.8 6.6 0 0 1 11.6 0z" fill="#FFD166"/>' +
+          '<path d="M32 16.5v-3.2" stroke="#2B3550" stroke-width="1.4"/>' +
+          '<g class="pnm-tassel"><g class="pnm-prop"><ellipse cx="26.5" cy="12.6" rx="5.6" ry="1.7" fill="#4C8DF6"/><ellipse cx="37.5" cy="12.6" rx="5.6" ry="1.7" fill="#22C3A6"/><circle cx="32" cy="12.6" r="1.5" fill="#2B3550"/></g></g>';
+      case "mito":    // a sweatband with a lightning bolt: the powerhouse, ready to train; the band's tails flutter
+        return '<path d="M13 28.6Q32 17.4 51 28.6l-1 3.6Q32 21.6 14 32.2z" fill="#FFFFFF" stroke="#C4CEDD" stroke-width=".7"/>' +
+          '<path d="M13.6 30.5Q32 19.6 50.4 30.5" fill="none" stroke="#E5484D" stroke-width="1.2"/>' +
+          '<path d="M33.4 21.4l-2.8 3.8h2.1l-1.4 3.1 3.7-4.3h-2.2l1.4-2.6z" fill="' + C.amber + '" stroke="' + C.amberLo + '" stroke-width=".5" stroke-linejoin="round"/>' +
+          '<g class="pnm-tassel"><path d="M50.6 30q4.6-.6 7.6 2M50.8 31.6q3.6 1.2 5.2 4.6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/></g>';
+      case "ruby":    // an O2 balloon on a string, and a bow
+        return '<path d="M27 24.5l-4.6-2.6v6.2zM27 24.5l4.6-2.6v6.2z" fill="#FFD166" stroke="#C98A1B" stroke-width=".7" stroke-linejoin="round"/><circle cx="27" cy="24.5" r="1.5" fill="#C98A1B"/>' +
+          '<g class="pnm-tassel"><path d="M40 27q4-6 6.4-12" fill="none" stroke="#8A97AE" stroke-width=".9"/><circle cx="47" cy="10.5" r="5.6" fill="#BFE6FF" stroke="#5FA8D9" stroke-width=".9"/>' +
+          '<text x="47" y="12.4" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="5.2" font-weight="800" fill="#1E5F8C">O<tspan font-size="3.4" dy="1.2">2</tspan></text></g>';
+      default: return CAP;
+    }
+  }
+
   var seq = 0;
   // gid: this mascot's own gradient id (two on one page would otherwise both paint with the first one's colours).
-  function svg(gid) {
-    gid = gid || "pnmG";
-    var pores = "", i, a;
-    for (i = 0; i < 10; i++) { a = (i / 10) * Math.PI * 2 + 0.3; pores += '<circle cx="' + (32 + Math.cos(a) * 21).toFixed(2) + '" cy="' + (44 + Math.sin(a) * 21).toFixed(2) + '" r="1.05" fill="' + C.pore + '"/>'; }
+  function svg(gid, look) {
+    gid = gid || "pnmG"; look = lookOf(look).id;
     return '<svg class="pnm-svg" viewBox="0 0 64 76" width="64" height="76" aria-hidden="true" focusable="false">' +
       '<defs><radialGradient id="' + gid + '" cx="38%" cy="32%" r="75%"><stop offset="0" style="stop-color:var(--pnm-hi)"/><stop offset="1" style="stop-color:var(--pnm-lo)"/></radialGradient></defs>' +
       '<ellipse class="pnm-shadow" cx="32" cy="72.5" rx="15" ry="2.6" fill="#0b1230" opacity=".22"/>' +
@@ -39,12 +119,7 @@
         // arms (rotate at the shoulder per pose)
         '<g class="pnm-armL"><ellipse cx="8.4" cy="52.5" rx="3.8" ry="7.6" stroke-width="1.2" style="fill:var(--pnm-lo);stroke:var(--pnm-rim)"/></g>' +
         '<g class="pnm-armR"><ellipse cx="55.6" cy="52.5" rx="3.8" ry="7.6" stroke-width="1.2" style="fill:var(--pnm-lo);stroke:var(--pnm-rim)"/></g>' +
-        // body: nucleus, membrane, pores, chromatin, nucleolus
-        '<circle cx="32" cy="44" r="22" fill="url(#' + gid + ')" stroke-width="2.2" style="stroke:var(--pnm-rim)"/>' + pores +
-        '<path d="M18 37c3-4 6-1 8-4s5-3 6 0" fill="none" stroke="' + C.chr + '" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>' +
-        '<path d="M41 57c2 1 4 0 5-2" fill="none" stroke="' + C.chr + '" stroke-width="1.2" stroke-linecap="round" opacity=".45"/>' +
-        '<ellipse cx="45.5" cy="49" rx="3.6" ry="3.1" fill="' + C.nuc + '" opacity=".75"/><circle cx="44.5" cy="48" r=".9" fill="' + C.chr + '" opacity=".7"/>' +
-        '<ellipse cx="24" cy="33" rx="5" ry="3" fill="#fff" opacity=".18" transform="rotate(-25 24 33)"/>' +
+        '<g class="pnm-body">' + body(look, gid) + "</g>" +
         // cheeks
         '<g class="pnm-cheeks" fill="' + C.cheek + '"><ellipse cx="20" cy="49.5" rx="3.3" ry="2" opacity=".55"/><ellipse cx="44" cy="49.5" rx="3.3" ry="2" opacity=".55"/></g>' +
         // brows
@@ -69,11 +144,7 @@
         '<g class="pnm-steam" fill="#F4F2F7" opacity=".9"><g class="p1"><circle cx="11" cy="21" r="3"/><circle cx="8.6" cy="18.6" r="2.2"/></g><g class="p2"><circle cx="53" cy="21" r="3"/><circle cx="55.4" cy="18.6" r="2.2"/></g></g>' +
         // tear (sad)
         '<path class="pnm-tear" d="M20.6 46.5q-1.6 2.6 0 3.6q1.6-1 0-3.6z" fill="#8FD3FF"/>' +
-        // graduation cap: band, board, button, tassel (the tassel swings)
-        '<g class="pnm-cap"><path d="M22 23.5h20v5.5q-10 3.2-20 0z" fill="' + C.cap + '" stroke="' + C.capEdge + '" stroke-width=".8"/>' +
-          '<path d="M32 13.5L51 20.5L32 27.5L13 20.5z" fill="' + C.cap + '" stroke="' + C.capEdge + '" stroke-width=".9" stroke-linejoin="round"/>' +
-          '<circle cx="32" cy="20.5" r="1.5" fill="' + C.amber + '"/>' +
-          '<g class="pnm-tassel"><path d="M32 20.5L46 23v8" fill="none" stroke="' + C.amber + '" stroke-width="1.1" stroke-linecap="round"/><path d="M44.6 30.5h2.8l.6 4.6h-4z" fill="' + C.amber + '" stroke="' + C.amberLo + '" stroke-width=".5"/></g></g>' +
+        '<g class="pnm-cap">' + cap(look) + "</g>" +
       "</g></svg>";
   }
 
@@ -82,6 +153,8 @@
     "@property --pnm-rim{syntax:'<color>';inherits:true;initial-value:#28337E}" +
     ".pnm{position:absolute;right:0;bottom:0;width:64px;height:76px;pointer-events:none;--pnm-hi:" + C.hi + ";--pnm-lo:" + C.lo + ";--pnm-rim:" + C.rim + ";" +
       "transform:translateX(var(--pnm-x,0px));transition:--pnm-hi .8s ease,--pnm-lo .8s ease,--pnm-rim .8s ease,transform var(--pnm-walk,1s) cubic-bezier(.45,0,.3,1)}" +
+    // each look's own body colours (before the flush, which overrides them)
+    LOOKS.map(function (l) { return ".pnm[data-look=" + l.id + "]{--pnm-hi:" + l.hi + ";--pnm-lo:" + l.lo + ";--pnm-rim:" + l.rim + "}"; }).join("") +
     // the flush: tense, then panic red
     ".pnm.t1{--pnm-hi:#F0A08F;--pnm-lo:#C84A5C;--pnm-rim:#8F2A40}" +
     ".pnm.t2{--pnm-hi:#FF7B66;--pnm-lo:#C21F2F;--pnm-rim:#7A0E1C;transition-duration:.45s}" +
@@ -192,13 +265,29 @@
     "@keyframes pnm-toss{0%{transform:none}45%{transform:translateY(-30px) rotate(200deg)}80%{transform:translateY(2px) rotate(360deg)}100%{transform:rotate(360deg)}}" +
     "@keyframes pnm-swing{0%,100%{transform:none}50%{transform:rotate(-14deg)}}" +
     "@keyframes pnm-wave{0%,100%{transform:rotate(-140deg)}50%{transform:rotate(-115deg)}}" +
+    // more motion (owner 2026-11-28 "more active and motile"): backflip, twirl, zoomies, a happy wiggle
+    ".pnm.go-flip .pnm-fig{transform-origin:32px 44px;animation:pnm-flip .9s cubic-bezier(.3,.6,.35,1)}" +
+    ".pnm.go-twirl .pnm-fig{transform-origin:32px 44px;animation:pnm-twirl .8s ease-in-out}" +
+    ".pnm.go-zoom .pnm-fig{animation:pnm-walk .12s ease-in-out infinite alternate}" +
+    ".pnm.go-wiggle .pnm-fig{animation:pnm-wiggle .7s ease-in-out}" +
+    "@keyframes pnm-flip{0%{transform:none}15%{transform:scale(1.08,.9)}50%{transform:translateY(-26px) rotate(-200deg)}85%{transform:translateY(0) rotate(-360deg) scale(1.08,.92)}100%{transform:rotate(-360deg)}}" +
+    "@keyframes pnm-twirl{0%,100%{transform:none}25%{transform:translateY(-8px) scaleX(0)}50%{transform:translateY(-10px) scaleX(-1)}75%{transform:translateY(-6px) scaleX(0)}}" +
+    "@keyframes pnm-wiggle{0%,100%{transform:none}20%{transform:rotate(-10deg) scale(1.04)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}" +
+    // Capsy's propeller turns all the time, fast when he jumps, dances or panics
+    ".pnm-prop{transform-box:fill-box;transform-origin:50% 50%;animation:pnm-prop .9s linear infinite}" +
+    ".pnm.go-jump .pnm-prop,.pnm.go-jump2 .pnm-prop,.pnm.go-dance .pnm-prop,.pnm.go-flip .pnm-prop,.pnm.go-zoom .pnm-prop,.pnm.t2 .pnm-prop{animation-duration:.18s}" +
+    "@keyframes pnm-prop{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}" +
+    // a still picture of a look (settings, the picker bubble): a happy face, no idle life
+    ".pnm.pnm-thumb{position:relative;display:inline-block;vertical-align:middle;width:46px;height:54px;transform:none;pointer-events:none}" +
+    ".pnm.pnm-thumb .pnm-svg{width:100%;height:100%;filter:none}" +
+    ".pnm.pnm-thumb .pnm-fig{animation:none}" +
     // floating bits: hearts, stars, check, sweat drop
     ".pnm-fx{position:absolute;pointer-events:none;font:700 13px/1 Inter,system-ui,sans-serif;animation:pnm-rise 1.3s ease-out forwards}" +
     "@keyframes pnm-rise{0%{opacity:0;transform:translateY(4px) scale(.6)}20%{opacity:1;transform:translateY(-4px) scale(1)}100%{opacity:0;transform:translateY(-30px) scale(.9)}}" +
     ".pnm-tab{display:none;position:absolute;right:0;bottom:8px;width:22px;height:40px;border:1px solid #d5dde6;border-right:0;border-radius:10px 0 0 10px;background:#fff;color:#3B49A3;font:700 15px/1 Inter,system-ui,sans-serif;pointer-events:auto;padding:0}" +
     "body.dark .pnm-tab{background:#16222b;border-color:#2a3a46;color:#B9C3FA}" +
     ".pnm.hid .pnm-svg,.pnm.hid .pnm-hit{display:none}.pnm.hid .pnm-tab{display:block}" +
-    "@media (prefers-reduced-motion: reduce){.pnm .pnm-fig,.pnm .pnm-cap,.pnm .pnm-tassel,.pnm .pnm-armL,.pnm .pnm-armR,.pnm .pnm-svg,.pnm .pnm-look,.pnm .pnm-pupils,.pnm-sweat path,.pnm-steam g{animation:none!important}.pnm-fx{display:none}.pnm-armL,.pnm-armR,.pnm-look{transition:none}}";
+    "@media (prefers-reduced-motion: reduce){.pnm .pnm-fig,.pnm .pnm-cap,.pnm .pnm-tassel,.pnm .pnm-armL,.pnm .pnm-armR,.pnm .pnm-svg,.pnm .pnm-look,.pnm .pnm-pupils,.pnm-sweat path,.pnm-steam g,.pnm .pnm-prop{animation:none!important}.pnm-fx{display:none}.pnm-armL,.pnm-armR,.pnm-look{transition:none}}";
   function css() { if (D.getElementById("pnm-css")) return; var s = D.createElement("style"); s.id = "pnm-css"; s.textContent = CSS; (D.head || D.documentElement).appendChild(s); }
 
   var FX = {
@@ -217,9 +306,12 @@
     opts = opts || {};
     css();
     var reduce = !!opts.reduceMotion, hideKey = opts.hideKey || "smd_prep_buddy_off";
+    var lookId = lookOf(opts.look).id;
+    // energy 0 calm, 1 lively (default), 2 hyper: how often he does something on his own and how far he roams.
+    var energy = opts.energy === 0 || opts.energy === 2 ? opts.energy : 1, roam = [48, 64, 120][energy];
     var el = D.createElement("div"); el.className = "pnm"; el.setAttribute("aria-hidden", "true");
-    el.setAttribute("data-face", "normal"); el.setAttribute("data-pose", "rest");
-    el.innerHTML = svg("pnmG" + (++seq)) + '<div class="pnm-hit" data-buddy=""></div><button type="button" class="pnm-tab" aria-label="Show the PrepNucleus buddy" tabindex="-1">&#8249;</button>';
+    el.setAttribute("data-face", "normal"); el.setAttribute("data-pose", "rest"); el.setAttribute("data-look", lookId);
+    el.innerHTML = svg("pnmG" + (++seq), lookId) + '<div class="pnm-hit" data-buddy=""></div><button type="button" class="pnm-tab" aria-label="Show the PrepNucleus buddy" tabindex="-1">&#8249;</button>';
     host.appendChild(el);
     var hit = el.querySelector(".pnm-hit"), tab = el.querySelector(".pnm-tab");
     var timers = [], faceT = 0, poseT = 0, goT = 0, blinkT = 0, mood = 0.2, face = "normal", pose = "rest", hidden = false, dead = false;
@@ -241,7 +333,7 @@
       G.clearTimeout(poseT);
       if (holdMs) poseT = later(function () { setPose(basePose()); }, holdMs);
     }
-    var MOVES = ["go-walk", "go-pep", "go-bounce", "go-tilt", "go-jump", "go-jump2", "go-nod", "go-sink", "go-shake", "go-toss", "go-squish", "go-hop", "go-stretch", "go-sway", "go-peek", "go-dance", "go-flick", "go-startle", "go-boom", "go-exhale"];
+    var MOVES = ["go-flip", "go-twirl", "go-zoom", "go-wiggle", "go-walk", "go-pep", "go-bounce", "go-tilt", "go-jump", "go-jump2", "go-nod", "go-sink", "go-shake", "go-toss", "go-squish", "go-hop", "go-stretch", "go-sway", "go-peek", "go-dance", "go-flick", "go-startle", "go-boom", "go-exhale"];
     function go(name, ms) {
       if (reduce) return;
       for (var i = 0; i < MOVES.length; i++) el.classList.remove(MOVES[i]);
@@ -294,15 +386,24 @@
           else if (!sleepy) idleAct();
         }
         idle();
-      }, 2000 + Math.random() * 2400);
+      }, energy === 2 ? 1100 + Math.random() * 1300 : energy === 0 ? 4200 + Math.random() * 3200 : 1800 + Math.random() * 2000);
     }
     function idleAct() {
       acts++;
       var r = Math.random(), happy = mood > 0.5;
       if (reduce) { if (r < 0.5) look(-2, -1.6, 1400); else look(2, 0, 1200); return; }
       if (happy && r < 0.22) { go("dance", 1900); setPose("cheer", 1700); return; }
+      // Hyper (and now and then lively): tricks. A backflip, a twirl, zoomies across the edge and back, a wiggle.
+      var trick = energy === 2 ? 0.34 : energy === 1 ? 0.1 : 0;
+      if (Math.random() < trick) {
+        var t = Math.random();
+        if (t < 0.28) { go("flip", 950); setFace("happy", 1000, baseFace()); return; }
+        if (t < 0.52) { go("twirl", 850); return; }
+        if (t < 0.76 && !held) { zoomies(); return; }
+        go("wiggle", 750); setPose("cheer", 700); return;
+      }
       // Away from the corner he usually heads home next; from the corner he sometimes sets off.
-      if (!held && (x < -8 ? Math.random() < 0.55 : Math.random() < 0.16)) { walkTo(x < -8 ? 0 : -(24 + Math.random() * 40)); return; }
+      if (!held && (x < -8 ? Math.random() < 0.55 : Math.random() < 0.16)) { walkTo(x < -8 ? 0 : -(24 + Math.random() * (roam - 24))); return; }
       if (Math.random() < 0.08) { go("bounce", 1300); return; }
       if (Math.random() < 0.08) { go("tilt", 1400); look(1.8, -0.4, 1400); setFace("proud", 1300, baseFace()); return; }
       if (r < 0.2) { look(-2.1, -1.7, 1800); go("peek", 1500); return; }                 // a look at the question
@@ -319,13 +420,22 @@
        open (its tail points at him), not while tense, asleep or under reduced motion. */
     function walkTo(nx) {
       if (reduce || held || tens || sleepy) return;
-      nx = Math.max(-64, Math.min(0, Math.round(nx)));
+      nx = Math.max(-roam, Math.min(0, Math.round(nx)));
       var d = Math.abs(nx - x); if (d < 8) return;
       var ms = Math.round(300 + d * 14);
       look(nx < x ? -2.1 : 2.1, 0.3, ms);
       el.style.setProperty("--pnm-walk", ms + "ms"); el.style.setProperty("--pnm-x", nx + "px"); x = nx;
       el.classList.add("go-walk"); G.clearTimeout(walkT);
       walkT = later(function () { el.classList.remove("go-walk"); if (Math.random() < 0.5) go("squish", 350); }, ms);
+    }
+    // Zoomies: a quick dash to the far end of his patch and straight back.
+    function zoomies() {
+      if (reduce || held || tens || sleepy) return;
+      var far = -roam, ms = Math.round(160 + roam * 3);
+      look(-2.1, 0, ms); el.style.setProperty("--pnm-walk", ms + "ms"); el.style.setProperty("--pnm-x", far + "px"); x = far;
+      el.classList.add("go-zoom"); setFace("happy", ms * 2 + 300, baseFace());
+      G.clearTimeout(walkT);
+      walkT = later(function () { look(2.1, 0, ms); el.style.setProperty("--pnm-x", "0px"); x = 0; walkT = later(function () { el.classList.remove("go-zoom"); go("squish", 350); }, ms); }, ms + 120);
     }
     function hold(on) {
       held = !!on;
@@ -389,6 +499,8 @@
           mood = 0.9; setFace("happy", 2600); setPose("cheer", 1800); go(n >= 5 ? "jump2" : "jump", 1300); fx(n >= 10 ? "star" : "heart", n >= 10 ? 4 : 3);
           if (!reduce && n >= 5) later(function () { go("dance", 1900); }, 1300);
           break;
+        // An old mistake answered right at last: the biggest single-answer cheer (flip, stars, a check).
+        case "redeem": mood = 1; setFace("happy", 3200); setPose("cheer", 1900); go("flip", 950); fx("star", 3); later(function () { fx("check"); }, 500); break;
         case "back": mood = 0.5; setFace("happy", 2000); setPose("cheer", 1300); go("jump", 700); fx("star", 2); break;
         case "wrong": mood = -0.3; setFace("sad", 0); setPose("droop", 0); go("nod", 600); break;
         case "slump": mood = -0.6; setFace("cry", 0); setPose("droop", 0); go("sink"); fx("drop"); break;
@@ -436,7 +548,7 @@
       // Same fields the MaiK companion reports, so tests read either: mood, face, gesture (pose), mouth.
       state: function () {
         var mouth = { normal: "smile", happy: "grin", proud: "grin", sad: "frown", cry: "frown", wow: "o", think: "flat", tense: "grit", panic: "yell", drowsy: "smile", sleep: "o" }[face] || "smile";
-        return { style: "nucleo", mood: Math.round(mood * 100) / 100, face: face, gesture: pose, mouth: mouth, hidden: hidden, reduce: reduce, tension: tens, sleepy: sleepy, acts: acts, x: x, held: held };
+        return { style: "nucleo", look: lookId, energy: energy, mood: Math.round(mood * 100) / 100, face: face, gesture: pose, mouth: mouth, hidden: hidden, reduce: reduce, tension: tens, sleepy: sleepy, acts: acts, x: x, held: held };
       },
       setHidden: function (h) { applyHidden(h, true); },
       // Test hooks: run one idle act now; pretend he has been left alone for ms.
@@ -455,5 +567,7 @@
     };
   }
 
-  G.PREP_MASCOT = { version: "1.1.0", name: "Nucleo", mount: mount, svg: svg };
+  /* thumb(look): a still picture of a look for settings and the picker (a happy face, waving). */
+  function thumb(look) { css(); var l = lookOf(look); return '<span class="pnm pnm-thumb" data-look="' + l.id + '" data-face="happy" data-pose="wave" aria-hidden="true">' + svg("pnmT" + l.id + (++seq), l.id) + "</span>"; }
+  G.PREP_MASCOT = { version: "1.2.0", name: "Nucleo", mount: mount, svg: svg, thumb: thumb, looks: LOOKS.map(function (l) { return { id: l.id, name: l.name, what: l.what }; }), lookOf: function (id) { var l = lookOf(id); return { id: l.id, name: l.name, what: l.what }; } };
 })(typeof window !== "undefined" ? window : this);

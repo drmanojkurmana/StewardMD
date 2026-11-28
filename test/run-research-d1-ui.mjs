@@ -262,8 +262,13 @@ try {
   ok(await until(`!!document.querySelector('.rmd-manuscript-screen')`, 5000), 'manuscript screen opened');
 
   // Click Ask MaiK to draft manuscript and verify datasetSource was forwarded
-  await click('.rmd-man-ai-wrap [data-rmd-ai="ask"], .rmd-man-ai-wrap button');
+  // A saved draft collapses the AI card to "Draft ready"; Redraft opens it.
+  await click('[data-rmd="manuscript-redraft"]');
+  await until(`!!document.querySelector('.rmd-man-ai-wrap [data-rmd-ai="ask"]')`, 3000);
+  await click('.rmd-man-ai-wrap [data-rmd-ai="ask"]');
   ok(await until(`!!document.querySelector('.rmd-drafted-by-maik') || (document.body.innerText||'').includes('Drafted by MaiK')`, 5000), 'Ask MaiK draft applied');
+  const quoteCalls = apiCalls.filter((c) => /\/v1\/(ai-quote|credits)/.test(c.path)).length;
+  ok(quoteCalls <= 6, 'failed price quote is not retried on every render: ' + quoteCalls + ' calls');
   const aiReq = apiCalls.find((c) => c.path.endsWith('/ai-draft'));
   ok(!!aiReq && aiReq.body.input && aiReq.body.input.datasetSource && aiReq.body.input.datasetSource.doi === '10.1186/s12911-020-1023-5', 'ai-draft input includes verified datasetSource DOI');
   ok(!!aiReq && aiReq.body.input.fetchBackgroundRefs === true, 'ai-draft input requests fetchBackgroundRefs');

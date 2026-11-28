@@ -37,7 +37,7 @@
   function examOf(id) { for (var i = 0; i < EXAMS.length; i++) if (EXAMS[i].id === id) return EXAMS[i]; return EXAMS[0]; }
   // mt: mistakes { itemId: [subject, module, tag, ts, preview] }, removed when the item is next answered right.
   // goal: new questions a day for the daily plan. mh: finished mocks, newest last, at most 20 ({ ts, label, marks, max, n }).
-  function emptyStore() { return { v: 1, cards: {}, conf: {}, days: {}, mod: {}, bm: {}, bmx: {}, bmt: {}, bma: {}, rep: {}, exam: "neet-pg", last: null, dl: {}, hid: { ids: {}, ts: 0 }, mt: {}, goal: 30, mh: [], ls: {}, lsp: { r: 1, au: 0 }, pl: null, pt: null, ra: [], ask: null, cel: null, ml: null, ps: {} }; }
+  function emptyStore() { return { v: 1, cards: {}, conf: {}, days: {}, mod: {}, bm: {}, bmx: {}, bmt: {}, bma: {}, rep: {}, exam: "neet-pg", last: null, dl: {}, hid: { ids: {}, ts: 0 }, mt: {}, goal: 30, mh: [], ls: {}, lsp: { r: 1, au: 0 }, pl: null, pt: null, ra: [], ask: null, cel: null, ml: null, ps: {}, dn: {} }; }
   function deckKey(moduleId) { return "p:" + moduleId; }
   /* Universal-search question status (runFind/paintQ): the finished state never keeps the pn-load
      skeleton styling. finished is true only when every subject answered; retry is true when at least
@@ -516,6 +516,20 @@
     return r;
   }
   function reviewDefault(sp) { return sp.wrong.length ? "wrong" : "all"; }
+  /* doneRun(r) -> true when a finished set counts as done for its tick: a test (exam mode) once submitted; a practice set
+     once every question still in it was answered or ran out of time. Withdrawn placeholders (_gone) are left out. */
+  function doneRun(r) {
+    if (!r || !r.items || !r.items.length) return false;
+    if (r.mode === "exam") return true;
+    for (var i = 0; i < r.items.length; i++) if (!(r.items[i] && r.items[i]._gone) && !(r.ans[i] >= 0) && !(r.qc && r.qc.out && r.qc.out[i])) return false;
+    return true;
+  }
+  // When a set was last done (ms), or 0. Read by the lists that draw a done tick.
+  function doneAt(key) { var s = load(); return (s.dn && key && s.dn[key]) || 0; }
+  // The done tick drawn at the end of a row (before its chevron): a filled check, read as "Done".
+  // A lesson counts as read once its last step was reached (store.ls[key].done, prep-lessons.js).
+  function lessonRead(key) { var s = load(); return !!(s.ls && key && s.ls[key] && s.ls[key].done); }
+  function doneTick(on) { return on ? '<span class="pn-donetk" role="img" aria-label="Done">' + ico("check") + "</span>" : ""; }
   /* Saved practice sets (owner 2026-10-09): every set made in the practice setup sheet or as a custom module is kept
      7 days from creation, as item ids and answers only (never item bodies), in the synced store map s.ps (prep-sync
      MAPS). Entry: { t title, k kind, md mode, c created, x expires, f finished, m ["subject|module"], q [[module index,
@@ -735,7 +749,7 @@
   var BM_TAGS = [["hy", "High Yield", 168], ["dif", "Difficult", 212], ["rm", "Repeated Mistake", 16], ["mr", "Must Revise", 4]];
   var BM_NOTE_MAX = 500;
   var PURE = { dayHash: dayHash, selfShare: selfShare, buildSearch: buildSearch, searchFile: searchFile, pickLine: pickLine, setSubject: setSubject, mileSnap: mileSnap, milestone: milestone, noteCele: noteCele, levelN: levelN, xpOfStore: xpOfStore, streakMile: streakMile, EXAMS: EXAMS, examOf: examOf, emptyStore: emptyStore, deckKey: deckKey, usable: usable, qualBlocked: qualBlocked, isOutdated: isOutdated, poolFor: poolFor, progressByModule: progressByModule, findQStatus: findQStatus,
-    statusOf: statusOf, stars: stars, countFor: countFor, ovFor: ovFor, normStem: normStem, unionItems: unionItems, xgroupsFor: xgroupsFor, xgroupById: xgroupById, xlistRow: xlistRow, solveNext: solveNext, filterModules: filterModules, customDraw: customDraw, oldOverlays: oldOverlays, levelOf: levelOf, markLevels: markLevels, shuffle: shuffle, fmtTime: fmtTime, qcNew: qcNew, qcPause: qcPause, qcShow: qcShow, qcLeft: qcLeft, qcTick: qcTick, qcNext: qcNext, qcStep: qcStep, qcLevel: qcLevel, qcAfter: qcAfter, qcStats: qcStats, QC_GAP: QC_GAP, reviewSplit: reviewSplit, reviewDefault: reviewDefault, psPack: psPack, psPurge: psPurge, psCap: psCap, psList: psList, psDaysLeft: psDaysLeft, psUnpack: psUnpack, PS_DAYS: PS_DAYS, PS_MAX: PS_MAX,
+    statusOf: statusOf, stars: stars, countFor: countFor, ovFor: ovFor, normStem: normStem, unionItems: unionItems, xgroupsFor: xgroupsFor, xgroupById: xgroupById, xlistRow: xlistRow, solveNext: solveNext, filterModules: filterModules, customDraw: customDraw, oldOverlays: oldOverlays, levelOf: levelOf, markLevels: markLevels, shuffle: shuffle, fmtTime: fmtTime, qcNew: qcNew, qcPause: qcPause, qcShow: qcShow, qcLeft: qcLeft, qcTick: qcTick, qcNext: qcNext, qcStep: qcStep, qcLevel: qcLevel, qcAfter: qcAfter, qcStats: qcStats, QC_GAP: QC_GAP, reviewSplit: reviewSplit, reviewDefault: reviewDefault, doneRun: doneRun, psPack: psPack, psPurge: psPurge, psCap: psCap, psList: psList, psDaysLeft: psDaysLeft, psUnpack: psUnpack, PS_DAYS: PS_DAYS, PS_MAX: PS_MAX,
     targetDifficulty: targetDifficulty, adaptiveNew: adaptiveNew, conceptKeyOf: conceptKeyOf, conceptKeys: conceptKeys, diversePick: diversePick, diverseOrder: diverseOrder,
     weakModules: weakModules, planToday: planToday, MISTAKE_TAGS: MISTAKE_TAGS, mistakeCounts: mistakeCounts,
     MOCKS: MOCKS, mockOf: mockOf, mockModules: mockModules, scoreMock: scoreMock, findModule: findModule,
@@ -1576,6 +1590,7 @@
     if (G.PREP_STARTUP && G.PREP_STARTUP._active && G.PREP_STARTUP._active()) { G.PREP_STARTUP.skip(); return true; }
     if (closeCreditSheet()) return true;   // an image credit sheet closes first
     if (G.PREP_TOOLS && G.PREP_TOOLS.back()) return true;   // a note or reset sheet (prep-tools.js) closes first
+    if (G.PREP_FOCUS && G.PREP_FOCUS.back()) return true;   // a Focus sheet (prep-focus.js) first
     if (G.PREP_PLAY && G.PREP_PLAY.back()) return true;   // a play sheet or the feed's own state (prep-play.js) first
     if (G.PREP_SOUND && G.PREP_SOUND.back()) return true;   // the Sound sheet (prep-sound.js) closes first
     if (G.PREP_MEDIGRAM && G.PREP_MEDIGRAM.back()) return true;   // PrepReels (prep-medigram.js): release the player first
@@ -1674,7 +1689,11 @@
       // Play (prep-play.js): a widget, watch or notification link straight into quick fire, the spot or the feed.
       else if (opts && opts.play && G.PREP_PLAY) { push(renderHome); G.PREP_PLAY.open(String(opts.play), HOST); }
       // First plain open: onboarding (prep-plan.js), skippable. SMD_PREP_ONBOARD = false (UI tests) skips it.
-      else if (G.PREP_PLAN && G.SMD_PREP_ONBOARD !== false && G.PREP_PLAN.needsOnboard(load())) push(function () { G.PREP_PLAN.onboard(HOST); });
+      else if (G.PREP_PLAN && G.SMD_PREP_ONBOARD !== false && G.PREP_PLAN.needsOnboard(load())) {
+        push(function () { G.PREP_PLAN.onboard(HOST); });
+        // The particle story (onboard-story.js, flag smd_onboard_story) plays over it once; the plan steps wait underneath.
+        if (G.SMD_STORY && G.SMD_STORY.enabled() && !G.SMD_STORY.seen("prep")) G.SMD_STORY.play("prep");
+      }
       else push(renderHome);
     }, function () { paint(bar("PrepNucleus", "", "close") + '<div class="pn-body"><p class="pn-err" role="alert">PrepNucleus did not load. Check the connection and try again.</p><button type="button" class="pn-btn" data-act="retry">Try again</button></div>'); });
     return true;
@@ -1700,6 +1719,7 @@
     stopTimer();
     try { if (G.PREP_TOOLS) G.PREP_TOOLS.flush(); } catch (e) {}
     try { if (G.PREP_PLAY) G.PREP_PLAY.leave(); } catch (e) {}
+    try { if (G.PREP_FOCUS) G.PREP_FOCUS.leave(); } catch (e) {}
     try { if (G.PREP_BUDDY) G.PREP_BUDDY.leave(); } catch (e) {}
     try { if (G.PREP_SOUND) G.PREP_SOUND.leave(); } catch (e) {}
     try { if (G.PREP_MEDIGRAM) G.PREP_MEDIGRAM.leave(); } catch (e) {}
@@ -2000,8 +2020,9 @@
     }, function () { toast("This topic did not load. Check the connection and try again."); });
   }
   // A row in a grouped list: icon, title, one line of detail, chevron.
-  function row(act, icon, title, sub, attrs) {
-    return '<button type="button" class="pn-row" data-act="' + act + '"' + (attrs || "") + '><span class="pn-ri" aria-hidden="true">' + icon + '</span><span class="pn-rb"><b>' + title + "</b><small>" + sub + "</small></span>" + ico("chev") + "</button>";
+  // done: the row's set is finished (a read lesson, a done paper); it shows the done tick and still opens to redo.
+  function row(act, icon, title, sub, attrs, done) {
+    return '<button type="button" class="pn-row' + (done ? " pn-isdone" : "") + '" data-act="' + act + '"' + (attrs || "") + '><span class="pn-ri" aria-hidden="true">' + icon + '</span><span class="pn-rb"><b>' + title + "</b><small>" + sub + "</small></span>" + doneTick(done) + ico("chev") + "</button>";
   }
   /* The stored NEET-SS group, or null. Home, the custom module and the hub narrow to it; switching it clears
      nothing else (history, bookmarks and confidence stay in the store). */
@@ -2086,6 +2107,8 @@
       // Cards due (prep-flash.js): shows once the student has studied any module card.
       (G.PREP_FLASH ? G.PREP_FLASH.homeRow(HOST) : "") +
       (G.PREP_C ? row("c-home", ico("deck"), "Your decks", "Questions and cards from your PDF or notes") : "") +
+      // Focus (prep-focus.js): its own tile, amber so it is seen (owner 2026-11-28); Play's Focus row stays too.
+      (G.PREP_FOCUS ? G.PREP_FOCUS.homeRow(HOST) : "") +
       (G.STUDY ? G.STUDY.homeRow(HOST) : "") +
       "</div>" +
       // IQoach (My coaching): due today, groups, pairs and Ask MaiK. Nothing without the coach file.
@@ -2468,6 +2491,10 @@
     // A set made by the student (practice setup sheet, custom module) is saved when it finishes (psSave); a re-practise
     // of a whole saved set updates that set (psId).
     if (opts.save && !opts.custom) st.run.save = opts.save;
+    // Done ticks (owner 2026-11-28): a set with a doneKey (a PYQ paper, a subject of it, a day of a plan) is stamped done
+    // in s.dn when it finishes complete (doneRun); onDone lets the caller keep its own record too. A redo stamps it again.
+    if (opts.doneKey) st.run.doneKey = String(opts.doneKey);
+    if (typeof opts.onDone === "function") st.run.onDone = opts.onDone;
     // Play runs (prep-play.js): onAnswer(r, k) after each answer, onRender(r) after each paint of a question, norec =
     // answers are not recorded (battle replays carry no bank id).
     if (opts.onAnswer) st.run.onAnswer = opts.onAnswer;
@@ -2980,7 +3007,7 @@
       '<button type="button" class="pn-btn' + (r.mark[r.i] ? " on" : "") + '" data-act="markq" aria-label="Mark for review" aria-pressed="' + !!r.mark[r.i] + '">' + ico("flag", !!r.mark[r.i]) + " Mark</button>" +
       (r.i < r.items.length - 1 ? '<button type="button" class="pn-btn pri" data-act="next">Next</button>' : '<button type="button" class="pn-btn pri" data-act="submit">Submit</button>') + "</div>" +
       '<button type="button" class="pn-link" data-act="qgrid">' + ico("grid") + " All questions · " + r.ans.filter(function (a) { return a >= 0; }).length + " of " + r.items.length + " answered</button>"
-      : shown || locked ? '<div class="pn-navrow"><button type="button" class="pn-btn pri" data-act="next">' + (r.i < r.items.length - 1 ? "Next question" : "Finish") + " " + ico("next") + "</button></div>" : "";
+      : shown || locked ? '<div class="pn-navrow">' + (r.custom ? "" : '<button type="button" class="pn-btn' + (r.mark[r.i] ? " on" : "") + '" data-act="markq" aria-label="Mark for review" aria-pressed="' + !!r.mark[r.i] + '">' + ico("flag", !!r.mark[r.i]) + " Mark</button>") + '<button type="button" class="pn-btn pri" data-act="next">' + (r.i < r.items.length - 1 ? "Next question" : "Finish") + " " + ico("next") + "</button></div>" : "";
     // A swipe arrives from the side it was thrown toward (shared axis); taps and keys change the question in place.
     var enter = st.swipeIn ? (st.swipeIn > 0 ? " in-r" : " in-l") : "";
     st.swipeIn = 0;
@@ -3261,6 +3288,8 @@
     if (G.PREP_TOOLS && !(st.run && st.run.t2)) G.PREP_TOOLS.noteAnswer(it, chosen, msT, s.exam);
     // Play (prep-play.js): the study hour, this month's subject counts, earned streak freezes.
     if (G.PREP_PLAY && chosen >= 0) G.PREP_PLAY.noteAnswer(s, it, ok, td);
+    // Focus (prep-focus.js): answers given during a focus session count toward it and tag it by subject.
+    if (G.PREP_FOCUS && chosen >= 0) G.PREP_FOCUS.noteAnswer(it, ok);
     // Mistakes (bank questions only; a deck's questions live in Layer C storage): kept until answered right.
     // PYQ items live in their paper, not a module file, so My mistakes (which reloads modules) leaves them out.
     if (it._s !== "deck" && !it._py) { if (ok) delete s.mt[it.id]; else s.mt[it.id] = [it._s, it._m || it.t, (s.mt[it.id] || [])[2] || null, Date.now(), String(it.q || "").slice(0, 140)]; }
@@ -3273,6 +3302,9 @@
     if (r.qc) { var i0 = r.i; qtick(r); if (r.done || r.i !== i0 || r.qc.out[i0]) return; }   // the time ran out first: no answer after it
     if (r.sc) { secTick(r); if (r.done || r.phase === "between" || !inSec(r, r.i)) return; }   // a closed section never takes an answer
     if (r.changed && r.ans[r.i] >= 0 && r.ans[r.i] !== k) r.changed[r.i]++;
+    // The buddy's "old mistake now right" (prep-buddy.js redeem): when this question was in My mistakes before this
+    // answer, keep when it was missed; record() drops it from My mistakes once it is answered right.
+    if (r.mode === "study" && !(r.ans[r.i] >= 0) && !r.norec) { var pm = (load().mt || {})[r.items[r.i].id]; if (pm) (r.wasWrong || (r.wasWrong = {}))[r.i] = pm[3] || 1; }
     if (r.mode === "study") { if (r.ans[r.i] >= 0) return; r.ans[r.i] = k; r.fresh = st.kb ? -1 : r.i; r.kyHide = true; if (!r.norec) record(r.items[r.i], k, { conf: r.conf && r.conf[r.i], pair: r.confPair && r.confPair[r.i], ms: Date.now() - (r.qt0 || r.t0) }); }
     else r.ans[r.i] = k;
     streakCele(r);
@@ -3301,6 +3333,11 @@
     // Tests 2: the attempt record (prep-assess.js result), daily completion, the saved session cleared.
     if (r.t2 && G.PREP_TESTS) { try { G.PREP_TESTS.finished(r); } catch (e) {} }
     if (r.save || r.psId) psSave(r);
+    // Done ticks: a test submitted, or a practice set with every question answered (or timed out), counts as done.
+    if (doneRun(r)) {
+      if (r.doneKey) { var sd = load(); (sd.dn || (sd.dn = {}))[r.doneKey] = Date.now(); save(); }
+      if (r.onDone) { try { r.onDone(r); } catch (e) {} }
+    }
     // Study tools: questions left marked for review go to My notebook; queued anonymous statistics are sent.
     if (G.PREP_TOOLS) { try { G.PREP_TOOLS.finished(HOST, r); } catch (e) {} }
     // ReWise (prep-timetable.js) reviews a grand test from its own misses: wq = the wrong or blank question ids (150 at
@@ -3371,9 +3408,12 @@
      Wrong first when there is any. A filter with nothing in it stays visible but disabled. */
   var RV_LIST_MAX = 200;
   function reviewHtml(r) {
-    var sp = reviewSplit(r.items, r.ans, r.qc && r.qc.out, load().bm), f = r.rf && sp[r.rf] ? r.rf : (r.rf = reviewDefault(sp));
+    var sp = reviewSplit(r.items, r.ans, r.qc && r.qc.out, load().bm);
+    // Marked: the questions left marked for review in this set (shown only when there is any).
+    sp.mk = []; r.items.forEach(function (it, i) { if (r.mark && r.mark[i]) sp.mk.push(i); });
+    var f = r.rf && sp[r.rf] ? r.rf : (r.rf = reviewDefault(sp));
     var skipL = sp.out.length ? (sp.out.length === sp.skip.length ? "Time up" : "Skipped or time up") : "Skipped";
-    var F = [["all", "All"], ["wrong", "Wrong"], ["right", "Correct"], ["skip", skipL], ["bm", "Bookmarked"]];
+    var F = [["all", "All"], ["wrong", "Wrong"], ["right", "Correct"], ["skip", skipL], ["bm", "Bookmarked"]].concat(sp.mk.length ? [["mk", "Marked"]] : []);
     var list = sp[f].slice(0, RV_LIST_MAX); r.rvList = sp[f];
     return '<h2 class="pn-sec" id="pnRvH">Review</h2><div class="pn-filters pn-rvf" role="group" aria-labelledby="pnRvH">' + F.map(function (x) {
       var n = sp[x[0]].length, on = x[0] === f;
@@ -3858,7 +3898,7 @@
       });
       if (!wantL) les = [];
       if (les.length) out += '<h2 class="pn-sec">Lessons and pearls</h2><ul class="pn-mods">' + les.slice(0, capL).map(function (x) {
-        return '<li><button type="button" class="pn-mod" data-act="l-open" data-s="' + esc(x.sid) + '" data-m="' + esc(x.mod) + '" data-l="' + esc(x.key) + '"><span class="pn-ic sm" style="--h:' + subjHue(x.sid) + '" aria-hidden="true">' + ico("book") + '</span><span class="pn-mb"><b>' + hl(esc(x.e.title || x.key), q) + "</b><small>" + (x.pid ? esc(x.pid) + " · " : "") + (x.e.minutes ? x.e.minutes + " min" : "Lesson") + "</small></span>" + ico("chev") + "</button></li>";
+        return '<li><button type="button" class="pn-mod" data-act="l-open" data-s="' + esc(x.sid) + '" data-m="' + esc(x.mod) + '" data-l="' + esc(x.key) + '"><span class="pn-ic sm" style="--h:' + subjHue(x.sid) + '" aria-hidden="true">' + ico("book") + '</span><span class="pn-mb"><b>' + hl(esc(x.e.title || x.key), q) + "</b><small>" + (x.pid ? esc(x.pid) + " · " : "") + (x.e.minutes ? x.e.minutes + " min" : "Lesson") + (lessonRead(x.key) ? " · Read" : "") + "</small></span>" + doneTick(lessonRead(x.key)) + ico("chev") + "</button></li>";
       }).join("") + "</ul>" + (les.length > capL ? '<p class="pn-mut pn-small">' + (les.length - capL) + " more lessons. " + (K === "all" ? "Tap Lessons to see more, or add a word." : "Add a word to narrow.") + "</p>" : "");
       // modules
       var mods = [];
@@ -4594,6 +4634,8 @@
     if (a.indexOf("t2-") === 0 && G.PREP_TESTS) return G.PREP_TESTS.act(a, b, HOST);
     if (a.indexOf("x-") === 0 && G.PREP_TOOLS) return G.PREP_TOOLS.act(a, b, HOST);
     if (a.indexOf("tt-") === 0 && G.PREP_TT) return G.PREP_TT.act(a, b, HOST);
+    if (a.indexOf("fo-") === 0 && G.PREP_FOCUS) return G.PREP_FOCUS.act(a, b, HOST);
+    if (a.indexOf("wl-") === 0 && G.PREP_WELCOME) return G.PREP_WELCOME.act(a, b, HOST);
     if (a.indexOf("v-") === 0 && G.PREP_PLAY) return G.PREP_PLAY.act(a, b, HOST);
     if (a.indexOf("mg-") === 0 && G.PREP_MEDIGRAM) return G.PREP_MEDIGRAM.act(a, b, HOST);
     // Sound (prep-sound.js) owns every data-act starting "s-" except "sp-" (the Spotify mini-player owns that; its check runs later).
@@ -4935,7 +4977,7 @@
     // setExam(id): what the Settings exam row does to the exam tab (tests use it to switch exams without the sheet).
     setExam: function (id) { var s = load(); s.exam = examOf(id).id; save(); nav(0); rerender(); },
     // Arena and My stats (prep-arena.js)
-    subjIco: subjIco, subjHue: subjHue, row: row, fmtTime: fmtTime, mockOf: mockOf, subjectOfModule: subjectOfModule, moduleTitleOf: function (mid) { return moduleTitleOf(mid, st.tax); }, subjectById: subjectById, tx: tx,
+    subjIco: subjIco, subjHue: subjHue, row: row, doneAt: doneAt, doneTick: doneTick, fmtTime: fmtTime, mockOf: mockOf, subjectOfModule: subjectOfModule, moduleTitleOf: function (mid) { return moduleTitleOf(mid, st.tax); }, subjectById: subjectById, tx: tx,
     stackTop: function () { return st.stack[st.stack.length - 1]; }, home: renderHome,
     // Tab roots for the floating tab bar (prep-nav.js): Tests and You.
     screens: { mocks: renderMocks, menu: renderMenu }, run_: function () { return st.run; },

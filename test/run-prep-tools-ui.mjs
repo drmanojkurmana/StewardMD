@@ -5,7 +5,7 @@
  *  - notes: the pencil opens a sheet, Save puts the note under the explanation and in the store, Delete removes it;
  *  - how others answered: bars show only for an item the server returned (MOCKED /api/prep/stats?pct=1), never for
  *    one it left out; with anonymous statistics on, a finished practice set POSTs its answers (type practice);
- *  - a timed test's marked question lands in My notebook (Marked in tests), and the notebook lists notes;
+ *  - a timed test's marked question lands in My notebook (Marked for review), and the notebook lists notes;
  *  - Reset progress: refused with sync on; one subject clears its cards and keeps bookmarks and notes;
  *  - ReWise: made by topic (ticked weak topic first), six daily blocks with targets, Today's plan and the reminder line
  *    name what to read and practise, the day list lines up with the Today card (phone and iPad), a rest day plans
@@ -159,16 +159,16 @@ try {
   await until(`return !!document.querySelector("#smdPrep [data-act=submit]");`, 3000);
   await click("#smdPrep [data-act=submit]");
   ok(await until(`return PREP._st.run.done === true;`, 5000), "the test is submitted");
-  ok(await store(`!!(s.mk && s.mk["${Q1}"] && s.mk["${Q1}"][0] === "anatomy") && !s.mk["${Q2}"]`) === true, "the marked question is in Marked in tests, the unmarked one is not");
+  ok(await store(`!!(s.mk && s.mk["${Q1}"] && s.mk["${Q1}"][0] === "anatomy") && !s.mk["${Q2}"]`) === true, "the marked question is in Marked for review, the unmarked one is not");
 
   // ---- My notebook
   await act("x-notebook");
   ok(await until(`return /My notebook/.test(document.querySelector("#smdPrep .pn-bar h1").textContent) && /Axillary: C5, C6/.test(document.querySelector("#smdPrep .px-list").innerText);`, 3000), "My notebook lists the note");
-  ok(await ev(`return /Notes \\(1\\)/.test(document.querySelector("#smdPrep .px-tabs").innerText) && /Marked in tests \\(1\\)/.test(document.querySelector("#smdPrep .px-tabs").innerText);`) === true, "tabs count 1 note and 1 marked");
+  ok(await ev(`return /Notes \\(1\\)/.test(document.querySelector("#smdPrep .px-tabs").innerText) && /Marked for review \\(1\\)/.test(document.querySelector("#smdPrep .px-tabs").innerText);`) === true, "tabs count 1 note and 1 marked");
   ok(await small("#smdPrep .px-nb-body") === "", "notebook buttons at least 44 px " + await small("#smdPrep .px-nb-body"));
   await shot("tools-notebook");
   await click('#smdPrep [data-act=x-nbtab][data-v=marked]');
-  ok(await until(`return /Fixture question 1/.test(document.querySelector("#smdPrep .px-list").innerText);`, 3000), "Marked in tests lists the question");
+  ok(await until(`return /Fixture question 1/.test(document.querySelector("#smdPrep .px-list").innerText);`, 3000), "Marked for review lists the question");
   await click("#smdPrep [data-act=x-nbrun]");
   ok(await until(`return !!PREP._st.run && !PREP._st.run.done && PREP._st.run.items.length === 1 && PREP._st.run.items[0].id === "${Q1}";`, 8000), "Practise these reloads the marked question");
   await ev(`PREP._host.back(); return 1;`);
