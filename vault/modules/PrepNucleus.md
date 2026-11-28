@@ -67,6 +67,27 @@ FSRS-6 spaced review through `specialty-core.js`. Students can also turn their o
 - Share IDs: `prep-ids.js` + `prep-ids.css` (optional), `tools/prep-ids.mjs` (fetch, build, verify, publish the
   `v1/ids/` index). See "Share IDs".
 
+## Study buddy looks, energy, redeem cheer, daily nudge (2026-11-28, `?v=prep204`)
+Owner (for a friend): "more active and motile, engaging; encouraging when right or when old ones which were wrong are
+now right; 5 more variants, very active, funny; small settings; remind once a day until used, then never".
+- **Looks** (`prep-mascot.js LOOKS`, `PREP_MASCOT.looks/lookOf/thumb`): Nucleo (nucleus, cap), Pulse (heart, ENT head
+  mirror), Neura (brain, specs pushed up, idea spark), Capsy (capsule, propeller beanie that spins), Mito (mitochondrion,
+  sweatband with a bolt), Ruby (red cell, O2 balloon, bow). One rig: only `.pnm-body` and `.pnm-cap` change, so every
+  face, pose, tension flush and cue works for all. Colours per look in CSS `[data-look]` (before `.t1/.t2`, which win).
+  **Gotcha:** inside `mount()` the eye function is `look()`; the look id is `lookId` (shadowing it broke idle and taps).
+- **Energy** `smd_prep_energy` 0 calm / 1 lively (default) / 2 hyper: idle gap 4.2-7.4 s / 1.8-3.8 s / 1.1-2.4 s, roam
+  48 / 64 / 120 px, tricks (flip, twirl, zoomies, wiggle) 0 / 10% / 34% of idle acts.
+- **Redeem:** `prep.js answer()` keeps `r.wasWrong[i]` = the My-mistakes timestamp before `record()` drops it;
+  `decide(..., { was })` -> kind `redeem` (always speaks, with the miss date "12 Nov"; every 3rd says the count); the end
+  line adds "N old mistakes fixed this set". Mascot cue `redeem` = backflip + stars + check. Signature lines per look
+  (`L.sig`) on some 5+ streaks.
+- **Settings:** "Study buddy" section in the plan settings sheet (`PREP_BUDDY.settingsHtml`, acts `p-pal` / `p-en` /
+  `p-buddy` via `PREP_PLAN.act` -> `settingsAct`): show/hide, 6 looks, energy. Applied at once (localStorage, this phone).
+- **Nudge:** practice only, before the first answer, at most once a day (`smd_prep_pal_day`) until any change in the bubble
+  or Settings sets `smd_prep_pal_used=1` (`nudgeDue`), then never. The bubble is the picker itself; "Not now" closes it.
+- **Tests:** `test/prep-buddy.test.mjs` (redeem, count, nudgeDue, no dash), `test/run-prep-buddy-ui.mjs` (redeem date,
+  nudge picker swaps to Mito, Hyper, never again once used, Settings picks Capsy). Not seen on a phone yet.
+
 ## Done ticks and Mark in Learning Mode (2026-11-28, `?v=prep203`)
 Owner: "anything once read must have a tick"; old PYQ sets and daily sets show done once all MCQs are done, redo allowed;
 Mark for review in tests and practice.
@@ -155,7 +176,7 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   "Subject · " prefix); tail aimed at the mascot from layout sizes (`aim()`; rects are scaled mid-entrance); quick ask =
   title, one hairline list with chevrons, one field with an inline send (disabled until typed). Entrance 280 ms
   `--pn-ease` from the tail, 140 ms exit. Impeccable detector clean.
-- **Nucleo, PrepNucleus's own mascot (2026-11-20, `prep-mascot.js`, `?v=prep190`, owner: "create new mascot to suit
+- **Nucleo, PrepNucleus's own mascot (2026-11-20, `prep-mascot.js`, `?v=prep190`; 5 more looks 2026-11-28, see above, owner: "create new mascot to suit
   prepnucleus"):** default character of the buddy. A cell nucleus in hematoxylin blue-violet (membrane with pores,
   nucleolus, chromatin curl) in a graduation cap with a PrepNucleus-amber tassel. One inline SVG; faces (`data-face`:
   normal, proud, happy, sad, cry, think, wow) and arm poses (`data-pose`: rest, thumbs, cheer, wave, droop, hug) are CSS

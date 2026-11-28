@@ -3292,6 +3292,9 @@
     if (r.qc) { var i0 = r.i; qtick(r); if (r.done || r.i !== i0 || r.qc.out[i0]) return; }   // the time ran out first: no answer after it
     if (r.sc) { secTick(r); if (r.done || r.phase === "between" || !inSec(r, r.i)) return; }   // a closed section never takes an answer
     if (r.changed && r.ans[r.i] >= 0 && r.ans[r.i] !== k) r.changed[r.i]++;
+    // The buddy's "old mistake now right" (prep-buddy.js redeem): when this question was in My mistakes before this
+    // answer, keep when it was missed; record() drops it from My mistakes once it is answered right.
+    if (r.mode === "study" && !(r.ans[r.i] >= 0) && !r.norec) { var pm = (load().mt || {})[r.items[r.i].id]; if (pm) (r.wasWrong || (r.wasWrong = {}))[r.i] = pm[3] || 1; }
     if (r.mode === "study") { if (r.ans[r.i] >= 0) return; r.ans[r.i] = k; r.fresh = st.kb ? -1 : r.i; r.kyHide = true; if (!r.norec) record(r.items[r.i], k, { conf: r.conf && r.conf[r.i], pair: r.confPair && r.confPair[r.i], ms: Date.now() - (r.qt0 || r.t0) }); }
     else r.ans[r.i] = k;
     streakCele(r);

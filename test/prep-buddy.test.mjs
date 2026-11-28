@@ -65,7 +65,9 @@ test("end of set: perfect, high, mid, low", () => {
 });
 
 test("no em-dash or hyphen-dash in any line", () => {
-  for (const list of Object.values(P.lines)) for (const l of list) assert.doesNotMatch(l, /—|–| - /);
+  // sig is one list per look
+  const lists = Object.entries(P.lines).flatMap(([k, v]) => k === "sig" ? Object.values(v) : [v]);
+  for (const list of lists) for (const l of list) assert.doesNotMatch(l, /—|–| - /);
 });
 
 test("late hours", () => {
@@ -96,4 +98,37 @@ test("clock tension: the whole test", () => {
   assert.equal(P.tension(18, 600, false), 2);
   // no clock
   assert.equal(P.tension(null, 0, false), 0);
+});
+
+// Owner 2026-11-28: personal wins and the pick-your-buddy nudge.
+test("redeem: an old mistake answered right is its own cheer with the miss date, and always speaks", () => {
+  const P2 = P;
+  const r = { items: [{ id: "a", a: 0 }, { id: "b", a: 1 }], ans: [0, -1] };
+  const ms = new Date(2026, 10, 12, 10).getTime();
+  const d = P2.decide(r, 0, { rnd: 0.9, was: ms });
+  assert.equal(d.kind, "redeem");
+  assert.match(d.say, /12 Nov/);
+  assert.equal(r.buddy.fixed, 1);
+  // a wrong answer on an old mistake is a plain miss
+  r.ans[1] = 0;
+  assert.equal(P2.decide(r, 1, { rnd: 0.1, was: ms }).kind, "wrong");
+});
+test("redeem: every third fix this set says the count", () => {
+  const P2 = P;
+  const items = [0, 1, 2].map((i) => ({ id: "q" + i, a: 0 }));
+  const r = { items, ans: [0, 0, 0] };
+  P2.decide(r, 0, { rnd: 0.5, was: 5 }); P2.decide(r, 1, { rnd: 0.5, was: 5 });
+  assert.match(P2.decide(r, 2, { rnd: 0.1, was: 5 }).say, /3 old mistakes/);
+});
+test("nudge: once a day until the buddy was changed once, then never", () => {
+  const P2 = P;
+  assert.equal(P2.nudgeDue(false, null, "2026-11-28"), true);
+  assert.equal(P2.nudgeDue(false, "2026-11-28", "2026-11-28"), false);
+  assert.equal(P2.nudgeDue(false, "2026-11-27", "2026-11-28"), true);
+  assert.equal(P2.nudgeDue(true, "2026-11-01", "2026-11-28"), false);
+});
+test("signature lines: no dash in any line", () => {
+  const P2 = P;
+  const all = JSON.stringify(P2.lines);
+  assert.ok(!/[–—]/.test(all));
 });

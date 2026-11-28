@@ -712,7 +712,7 @@
     var ch = choiceOf(SET.exam), mins = SET.min < 60 ? SET.min + " min" : SET.min === 60 ? "1 hour" : SET.min === 90 ? "1 h 30 min" : "2 hours";
     var sec = function (k, icon, title, body) { return '<section class="pl-grp pl-g-' + k + '"><h3 class="pl-sh"><span class="pl-sic" aria-hidden="true">' + ic(icon) + "</span>" + title + "</h3>" + body + "</section>"; };
     var html = '<span class="pn-grab" aria-hidden="true"></span><div class="pl-shead"><span class="pl-shart" aria-hidden="true"></span><div><h2 id="pnSetT">Your plan</h2><p class="pn-mut pn-small">' + esc((ch ? ch.label : "Your exam") + scopeLabel(SET) + " · " + mins + " a day" + (SET.rem ? " · reminder " + SET.rem : "")) + '</p></div></div><div class="pl-setbody">' +
-      sec("exam", "cap", "Exam", f.exam) + sec("date", "cal", "Exam date", f.date) + sec("min", "clock", "Time a day", f.min) + sec("rem", "bell", "Reminder", f.rem) + (G.PREP_ASK ? G.PREP_ASK.settingsHtml(H) : "") + soundSettingsHtml() + (G.PREP_NATIVE ? G.PREP_NATIVE.syncHtml() : "") + "</div>" +
+      sec("exam", "cap", "Exam", f.exam) + sec("date", "cal", "Exam date", f.date) + sec("min", "clock", "Time a day", f.min) + sec("rem", "bell", "Reminder", f.rem) + (G.PREP_ASK ? G.PREP_ASK.settingsHtml(H) : "") + (G.PREP_BUDDY && G.PREP_BUDDY.settingsHtml ? G.PREP_BUDDY.settingsHtml() : "") + soundSettingsHtml() + (G.PREP_NATIVE ? G.PREP_NATIVE.syncHtml() : "") + "</div>" +
       '<div class="pn-sheet-act"><button type="button" class="pn-btn pri" data-act="p-save">Save</button><button type="button" class="pn-btn" data-act="p-close">Cancel</button></div>';
     if (first) openSheet("set", html, "pnSetT");
     else {
@@ -860,6 +860,8 @@
     var v = b.getAttribute("data-v");
     if (a === "p-why") return whySheet();
     if (a === "p-settings") return settingsSheet();
+    // Study buddy (prep-buddy.js): look, energy, show or hide; saved at once, the sheet redraws in place.
+    if ((a === "p-pal" || a === "p-en" || a === "p-buddy") && G.PREP_BUDDY && G.PREP_BUDDY.settingsAct) { G.PREP_BUDDY.settingsAct(a, v); drawSettings(false); return true; }
     if (a === "p-close") return closeSheet();
     if (a === "p-spotify") {
       var want = b && b.getAttribute("data-v") === "1";

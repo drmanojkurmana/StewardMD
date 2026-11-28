@@ -68,7 +68,7 @@ try {
   await call("Page.addScriptToEvaluateOnNewDocument", { source: `window.SMD_PREP_SETUP=false; window.SMD_PREP_BANK_VER="v1"; window.SMD_PREP_PYQ_VER="v2"; window.SMD_PREP_BASE=${JSON.stringify(FIX)}; window.SMD_PREP_BANK_API=${JSON.stringify(FIX + "api/")}; window.SMD_PREP_FLAG_API=${JSON.stringify(FIX + "hidden.json")}; window.confirm=function(){return true;}; window.SMD_PREP_ONBOARD=false;` });
   const clean = `["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`;
   await call("Page.navigate", { url: BASE }); await until(`return !!window.PREP;`, 30000);
-  await ev(`try{localStorage.setItem("smd_prep","1"); localStorage.removeItem("smd_prep_v1");}catch(e){} indexedDB.deleteDatabase("prep-bank"); return 1;`);
+  await ev(`try{localStorage.setItem("smd_prep","1"); localStorage.removeItem("smd_prep_v1"); localStorage.setItem("smd_prep_pal_used","1");}catch(e){} indexedDB.deleteDatabase("prep-bank"); return 1;`);
   await call("Page.navigate", { url: BASE + "?prep=1" }); await until(`return !!(window.PREP && window.SMD_showHome);`, 30000); await ev(clean);
   await theme(false);
 
@@ -234,6 +234,44 @@ try {
   await pickAns(1); await next(); await pickAns(1); await next(); await pickAns(1);
   ok(await until(`return /after this set/.test((document.querySelector(".pnb-bub")||{}).textContent||"");`, 2000) && await ev(`return !document.querySelector(".pnb-bub [data-b=rev]");`) === true, "no module to open: no Revise button, revise after the set (" + await bub() + ")");
   await ev(`PREP.back(); return 1;`); await sleep(200);
+
+  // Owner 2026-11-28: an old mistake answered right is the personal win, with the day it was missed.
+  await ev(`var s=PREP._host.store(); s.mt = s.mt || {}; Object.keys(s.mt).forEach(function(k){ delete s.mt[k]; }); s.mt["bq0"] = ["anatomy","ana-gametogenesis",null,new Date(2026,10,12,10).getTime(),"Buddy question 0?"]; return 1;`);
+  await startSet("study");
+  await until(`return /Buddy question 0/.test((document.querySelector("#smdPrep .pn-q")||{}).textContent||"");`, 4000);
+  await pickAns(0);
+  ok(await until(`return /12 Nov/.test((document.querySelector(".pnb-bub:not(.out)")||{}).textContent||"");`, 2000), "an old mistake now right: he names the day it was missed (" + await bub() + ")");
+  m = await mood(); ok(m && m.face === "happy" && m.gesture === "cheer", "the redeem cheer: happy face, arms up (" + (m && m.face) + "/" + (m && m.gesture) + ")");
+  await shot("redeem");
+  await ev(`PREP.back(); return 1;`); await sleep(200);
+
+  // The once-a-day nudge: in a practice set before the first answer the bubble offers the looks; picking one swaps him
+  // at once and retires the nudge for good.
+  await ev(`localStorage.removeItem("smd_prep_pal_used"); localStorage.removeItem("smd_prep_pal_day"); return 1;`);
+  await startSet("study");
+  ok(await until(`return document.querySelectorAll(".pnb-pick .pnb-looks button").length === 6;`, 4000), "first set of the day: the buddy offers his 6 looks");
+  await shot("nudge");
+  await click(`.pnb-pick [data-look=mito]`); await sleep(300);
+  ok(await ev(`return !!document.querySelector("#pnBuddy .pnm[data-look=mito]") && localStorage.getItem("smd_prep_mascot")==="mito" && localStorage.getItem("smd_prep_pal_used")==="1";`) === true, "picking Mito swaps him at once and the nudge retires");
+  ok(/Mito/.test(await bub()), "he says hello as Mito (" + await bub() + ")");
+  await click(`.pnb-pick [data-en="2"]`); await sleep(300);
+  m = await mood(); ok(m && m.energy === 2 && m.look === "mito", "Hyper: the new buddy runs at energy 2");
+  await shot("picked-mito");
+  await ev(`PREP.back(); return 1;`); await sleep(200);
+  await ev(`localStorage.removeItem("smd_prep_pal_day"); return 1;`);
+  await startSet("study"); await sleep(2200);
+  ok(await ev(`return !document.querySelector(".pnb-pick");`) === true, "once used, the nudge never shows again (even on a new day)");
+  await ev(`PREP.back(); localStorage.removeItem("smd_prep_energy"); var s=PREP._host.store(); Object.keys(s.mt||{}).forEach(function(k){ delete s.mt[k]; }); return 1;`); await sleep(200);
+
+  // Settings: the Study buddy section lists the looks; a tap changes the buddy.
+  await ev(`PREP.open(); return 1;`); await sleep(400);
+  await ev(`var b=document.createElement("button"); b.setAttribute("data-act","p-settings"); PREP_PLAN.act("p-settings", b, PREP._host); return 1;`);
+  ok(await until(`return document.querySelectorAll(".pl-g-buddy .pnb-looks button").length === 6;`, 4000), "Settings has a Study buddy section with the 6 looks");
+  await ev(`document.querySelector(".pl-g-buddy [data-v=capsy]").click(); return 1;`); await sleep(300);
+  ok(await ev(`return localStorage.getItem("smd_prep_mascot")==="capsy" && document.querySelector(".pl-g-buddy [data-v=capsy]").getAttribute("aria-checked")==="true";`) === true, "Settings: tapping Capsy picks Capsy");
+  await ev(`document.querySelector(".pl-g-buddy").scrollIntoView({ block: "center" }); return 1;`); await sleep(300);
+  await shot("settings-buddy");
+  await ev(`PREP_PLAN.back(); localStorage.removeItem("smd_prep_mascot"); return 1;`); await sleep(200);
 
   // The MaiK companion is still there for those who prefer him: smd_prep_mascot = "maik".
   await ev(`localStorage.setItem("smd_prep_mascot","maik"); return 1;`);

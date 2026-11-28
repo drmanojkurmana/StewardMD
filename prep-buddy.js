@@ -35,8 +35,24 @@
     hi50: ["Good work, {p}%. Review the misses once.", "{p}%. Solid. Go over the misses."],
     lo: ["Tough set, {p}%. Revise the misses and try again.", "{p}% this time. Revise, then retry. You'll get there."],
     perfect: ["Every one right. Brilliant."],
-    late: ["Late study session. Short breaks help it stick."]
+    late: ["Late study session. Short breaks help it stick."],
+    // An old mistake (in My mistakes before this answer) answered right: the personal win (owner 2026-11-28).
+    redeem: ["You missed this one on {d}. Not anymore.", "Got it this time. On {d} this one beat you.", "Old mistake, now fixed. You missed it on {d}."],
+    redeemN: ["That's {n} old mistakes fixed in this set.", "{n} old mistakes turned right this set. That is real progress."],
+    redeemEnd: ["{n} old mistakes fixed this set."],
+    // Each look's own voice, used on some streaks and comebacks.
+    sig: {
+      nucleo: ["Core knowledge, locked in.", "Nucleus-level focus."],
+      pulse: ["My heart skipped a beat. Brilliant!", "Strong rhythm. Keep it going."],
+      neura: ["Big brain energy.", "Synapses firing nicely."],
+      capsy: ["Right dose of right answers.", "Take that, exam. Twice daily."],
+      mito: ["Powerhouse of the cell? Powerhouse of the exam!", "Full ATP. Keep going."],
+      ruby: ["Oxygen to the brain, answers to the paper.", "Flowing nicely. Keep it up."]
+    }
   };
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  // "12 Nov" for a past miss (ms); "earlier" when the date is not known.
+  function dayLabel(ms) { if (!(ms > 1)) return "earlier"; var d = new Date(ms); return d.getDate() + " " + MON[d.getMonth()]; }
   function fill(s, o) { return String(s).replace(/\{(\w)\}/g, function (m, k) { return o && o[k] != null ? o[k] : ""; }); }
   function pick(list, rnd) { return list[Math.min(list.length - 1, Math.floor((rnd == null ? Math.random() : rnd) * list.length))]; }
   function modOf(it) { return it ? String((it._s || "") + "|" + (it._m || it.t || "")) : ""; }
@@ -52,11 +68,17 @@
     for (k = i; k >= 0 && ans[k] >= 0 && ans[k] === items[k].a; k--) rightRun++;
     for (k = i; k >= 0 && ans[k] >= 0 && ans[k] !== items[k].a; k--) wrongRun++;
     if (ok) {
+      // An old mistake now right comes first, and always speaks: it is the most personal win there is.
+      if (o.was) {
+        mem.fixed = (mem.fixed || 0) + 1;
+        return { kind: "redeem", n: mem.fixed, say: mem.fixed >= 3 && mem.fixed % 3 === 0 ? fill(pick(L.redeemN, rnd), { n: mem.fixed }) : fill(pick(L.redeem, rnd), { d: dayLabel(o.was) }) };
+      }
       // Misses just before this one: the comeback.
       var before = 0;
       for (k = i - 1; k >= 0 && ans[k] >= 0 && ans[k] !== items[k].a; k--) before++;
+      var sig = o.look && L.sig[o.look] && rnd < 0.5 ? L.sig[o.look] : null;
       if (before >= 2) return { kind: "back", say: pick(L.back, rnd) };
-      if (isMs(rightRun)) return { kind: "streak", n: rightRun, say: fill(pick(rightRun === 3 ? L.streak3 : rightRun === 5 ? L.streak5 : L.streakN, rnd), { n: rightRun }) };
+      if (isMs(rightRun)) return { kind: "streak", n: rightRun, say: sig && rightRun >= 5 ? pick(sig, rnd * 2) : fill(pick(rightRun === 3 ? L.streak3 : rightRun === 5 ? L.streak5 : L.streakN, rnd), { n: rightRun }) };
       // A plain right answer speaks about one time in three (never twice running), else only the body says it.
       var talk = mem.quiet >= 2 || (mem.quiet >= 1 && rnd < 0.34);
       mem.quiet = talk ? 0 : mem.quiet + 1;
@@ -92,7 +114,10 @@
     return left <= t2 ? 2 : left <= t1 ? 1 : 0;
   }
   function lateNow(d) { var h = (d || new Date()).getHours(); return h >= 23 || h < 4; }
-  var PURE = { decide: decide, doneLine: doneLine, lines: L, fill: fill, isMs: isMs, lateNow: lateNow, tension: tension };
+  /* nudgeDue(used, lastDay, today): the "pick your buddy" nudge shows once a day until the student has changed the look
+     or the energy once (used); after that, never again. */
+  function nudgeDue(used, lastDay, today) { return !used && String(lastDay || "") !== String(today); }
+  var PURE = { decide: decide, doneLine: doneLine, lines: L, fill: fill, isMs: isMs, lateNow: lateNow, tension: tension, dayLabel: dayLabel, nudgeDue: nudgeDue };
   if (typeof document === "undefined") { G.PREP_BUDDY = { _pure: PURE }; return; }
 
   /* ================= DOM ================= */
@@ -100,7 +125,13 @@
   function on() { try { return G.localStorage.getItem("smd_prep_buddy") !== "0"; } catch (e) { return true; } }
   function reduced() { try { return G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
   // Which character: "nucleo" (prep-mascot.js, PrepNucleus's own, default) or "maik" (the MaiK companion). smd_prep_mascot.
-  function charOf() { var v = ""; try { v = G.localStorage.getItem("smd_prep_mascot") || ""; } catch (e) {} return v === "maik" || !G.PREP_MASCOT ? "maik" : "nucleo"; }
+  function lsGet(k) { try { return G.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { if (v == null) G.localStorage.removeItem(k); else G.localStorage.setItem(k, v); } catch (e) {} }
+  function charOf() { var v = lsGet("smd_prep_mascot") || ""; return v === "maik" || !G.PREP_MASCOT ? "maik" : "nucleo"; }
+  // The look (prep-mascot.js LOOKS id) kept in smd_prep_mascot; anything unknown is Nucleo.
+  function lookOf() { var v = lsGet("smd_prep_mascot") || "nucleo"; return G.PREP_MASCOT && G.PREP_MASCOT.lookOf ? G.PREP_MASCOT.lookOf(v).id : "nucleo"; }
+  // smd_prep_energy: "0" calm, "1" lively (default), "2" hyper.
+  function energyOf() { var v = lsGet("smd_prep_energy"); return v === "0" ? 0 : v === "2" ? 2 : 1; }
   function styleOf() { var v = ""; try { v = G.localStorage.getItem("smd_maik_doc_style") || ""; } catch (e) {} return v === "oncall" || v === "bot" ? v : "attending"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   // --pnb-lift: the height of the sticky Next bar when it is on screen (place()), so he stands on it, never over it.
@@ -133,6 +164,17 @@
     // quick ask: a title, the suggestions as one hairline-divided list, and one field with a send button inside it
     ".pnb-ask{width:min(288px,calc(100vw - 24px));padding:14px 16px 12px}" +
     ".pnb-ask .pnb-t{font-weight:650}" +
+    // the look picker (bubble and Settings): a 3 x 2 grid of still figures with names; energy as a segmented row
+    ".pnb-pick{max-width:min(320px,calc(100vw - 24px))}" +
+    ".pnb-looks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 0}" +
+    ".pnb-looks button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:84px;padding:6px 4px;border:1px solid var(--pn-line,#e9e7e1);border-radius:var(--pn-r-md,12px);background:var(--pn-card,#fff);color:inherit;font-weight:600;font-size:13px;line-height:1.2;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--pn-d-press,120ms) var(--pn-ease,ease)}" +
+    ".pnb-looks button.on{border-color:var(--pn-pri,#0f3460);box-shadow:inset 0 0 0 1px var(--pn-pri,#0f3460);background:var(--pn-pri-soft,#e4eaf3)}" +
+    ".pnb-looks button:active{transform:scale(.96)}" +
+    ".pnb-en{display:flex;gap:4px;margin:10px 0 0;padding:3px;border-radius:var(--pn-r-md,12px);background:var(--pn-s1,#ebe9e3)}" +
+    ".pnb-en button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;color:var(--pn-mut,#556079);font-weight:600;font-size:14px;line-height:1;font-family:inherit;cursor:pointer}" +
+    ".pnb-en button.on{background:var(--pn-card,#fff);color:var(--pn-text,#13203d);box-shadow:0 1px 2px rgba(19,32,61,.12)}" +
+    ".pnb-hint{margin-left:auto;padding-right:8px;font-size:13px;color:var(--pn-mut2,#6f7890)}" +
+    ".pl-g-buddy .pnb-looks{margin:10px 0 4px}" +
     ".pnb-list{margin:8px -16px 0;border-top:1px solid var(--pn-line,#e9e7e1)}" +
     ".pnb-list button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px 0 16px;border:0;border-bottom:1px solid var(--pn-line,#e9e7e1);background:none;color:inherit;font-weight:500;font-size:15px;line-height:1.25;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
     ".pnb-list button span{flex:1}.pnb-list button svg{flex:0 0 auto;color:var(--pn-mut2,#6f7890)}" +
@@ -159,7 +201,7 @@
     var box = D.createElement("div"); box.id = "pnBuddy"; if (who === "nucleo") box.className = "pnb-nuc"; D.body.appendChild(box); S.box = box;
     D.body.classList.toggle("pnb-nucleo", who === "nucleo");
     try {
-      S.mk = MC.mount(box, { style: styleOf(), reduceMotion: reduced(), greet: false, hideKey: "smd_prep_buddy_off", sleepMs: 60000, onTap: quickAsk });
+      S.mk = MC.mount(box, { look: lookOf(), energy: energyOf(), style: styleOf(), reduceMotion: reduced(), greet: false, hideKey: "smd_prep_buddy_off", sleepMs: 60000, onTap: quickAsk });
     } catch (e) { S.mk = null; }
     if (!S.mk) { box.remove(); S.box = null; return false; }
     return true;
@@ -271,13 +313,90 @@
     var rt = S.host && S.host.root && S.host.root(); if (rt) rt.classList.add("pnb-on");
     place();
     if (!S.lateSaid && lateNow()) { S.lateSaid = true; G.setTimeout(function () { if (S.run === r && !S.bub) say(pick(L.late), 4200); }, 900); }
+    maybeNudge(r);
+  }
+  /* The once-a-day nudge (owner 2026-11-28): until the student changes the look or the energy once, the buddy offers it
+     once a day, in practice only (never in a test), before the first answer. The bubble itself is the picker; Settings
+     has the same choices. Once used: never again. */
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function maybeNudge(r) {
+    if (S.nudged || r.mode !== "study" || r.done || charOf() !== "nucleo" || !G.PREP_MASCOT.thumb) return;
+    if (!nudgeDue(lsGet("smd_prep_pal_used") === "1", lsGet("smd_prep_pal_day"), today())) return;
+    S.nudged = true;
+    G.setTimeout(function () {
+      if (S.run !== r || S.bub || r.done || !S.mk || r.ans.some(function (a) { return a >= 0; })) { S.nudged = false; return; }
+      lsSet("smd_prep_pal_day", today());
+      pickerBubble("Psst. I come in " + G.PREP_MASCOT.looks.length + " looks and 3 energy levels. Pick your study buddy?", true);
+    }, 1400);
+  }
+  function lookBtns() {
+    var cur = lookOf();
+    return '<div class="pnb-looks" role="radiogroup" aria-label="Study buddy look">' + G.PREP_MASCOT.looks.map(function (l) {
+      var on = l.id === cur;
+      return '<button type="button" role="radio" aria-checked="' + on + '" class="' + (on ? "on" : "") + '" data-look="' + l.id + '" aria-label="' + esc(l.name + ", " + l.what) + '">' + G.PREP_MASCOT.thumb(l.id) + "<span>" + esc(l.name) + "</span></button>";
+    }).join("") + "</div>";
+  }
+  function energyBtns() {
+    var cur = energyOf();
+    return '<div class="pnb-en" role="radiogroup" aria-label="Energy">' + [["0", "Calm"], ["1", "Lively"], ["2", "Hyper"]].map(function (x) {
+      var on = String(cur) === x[0];
+      return '<button type="button" role="radio" aria-checked="' + on + '" class="' + (on ? "on" : "") + '" data-en="' + x[0] + '">' + x[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  function pickerBubble(head, nudge) {
+    bubble('<p class="pnb-t">' + esc(head) + "</p>" + lookBtns() + energyBtns() + (nudge ? '<div class="pnb-row"><button type="button" class="txt" data-b="later">Not now</button><span class="pnb-hint">Also in Settings</span></div>' : ""), 0, function (e) {
+      var t = e.target && e.target.closest && e.target.closest("[data-look],[data-en],[data-b]"); if (!t) return;
+      if (t.getAttribute("data-b")) { bubble(null); return; }
+      if (t.hasAttribute("data-look")) setLook(t.getAttribute("data-look"));
+      else setEnergy(+t.getAttribute("data-en"));
+      pickerBubble(hello(), false);
+    }, "pnb-ask pnb-pick");
+  }
+  function hello() { var l = G.PREP_MASCOT.lookOf(lookOf()); return "Hi, I'm " + l.name + ". " + ["Calm and steady.", "Ready when you are.", "Let's GO!"][energyOf()]; }
+  // Changing the look or energy: kept on this phone, the nudge retires, and a buddy on screen is swapped at once.
+  function setLook(id) {
+    lsSet("smd_prep_mascot", id === "maik" ? "maik" : G.PREP_MASCOT ? G.PREP_MASCOT.lookOf(id).id : "nucleo"); lsSet("smd_prep_pal_used", "1");
+    remount(); G.setTimeout(function () { cue("streak", 3); }, 120);
+  }
+  function setEnergy(n) { lsSet("smd_prep_energy", String(n === 0 || n === 2 ? n : 1)); lsSet("smd_prep_pal_used", "1"); remount(); G.setTimeout(function () { cue(n === 2 ? "perfect" : "right"); }, 120); }
+  function setOn(v) { lsSet("smd_prep_buddy", v ? null : "0"); lsSet("smd_prep_pal_used", "1"); if (!v && S.box) { var keep = S.run; unmount(); S.run = keep; } }
+  function remount() {
+    if (!S.box) return;
+    var keep = S.bub; S.bub = null;   // the picker bubble stays while the figure under it changes
+    if (S.mk) { try { S.mk.destroy(); } catch (e) {} S.mk = null; }
+    if (S.box.parentNode) S.box.parentNode.removeChild(S.box); S.box = null;
+    mount(); place(); S.bub = keep;
+  }
+  /* settingsHtml(): the Study buddy section of PrepNucleus Settings (prep-plan.js drawSettings). Acts p-pal, p-en, p-buddy
+     come back through PREP_PLAN.act to settingsAct. */
+  function settingsHtml() {
+    if (!G.PREP_MASCOT || !G.PREP_MASCOT.thumb) return "";
+    css();
+    var onNow = on(), cur = charOf() === "maik" ? "maik" : lookOf(), en = energyOf();
+    var chip = function (act, v, on, label) { return '<button type="button" class="pn-chip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="' + act + '" data-v="' + v + '">' + label + "</button>"; };
+    return '<section class="pl-grp pl-g-buddy"><h3 class="pl-sh"><span class="pl-sic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M9 12h.01M15 12h.01M9.5 15.5q2.5 2 5 0M8 5.5 12 3l4 2.5"/></svg></span>Study buddy</h3>' +
+      '<div class="pn-wrap">' + chip("p-buddy", "1", onNow, "Show") + chip("p-buddy", "0", !onNow, "Hide") + "</div>" +
+      (onNow ? '<div class="pnb-looks pnb-looks-set" role="radiogroup" aria-label="Look">' + G.PREP_MASCOT.looks.map(function (l) {
+        var o = l.id === cur;
+        return '<button type="button" role="radio" aria-checked="' + o + '" class="' + (o ? "on" : "") + '" data-act="p-pal" data-v="' + l.id + '" aria-label="' + esc(l.name + ", " + l.what) + '">' + G.PREP_MASCOT.thumb(l.id) + "<span>" + esc(l.name) + "</span></button>";
+      }).join("") + "</div>" +
+      '<p class="pn-mut pn-small pl-segsub">Energy</p><div class="pn-wrap">' + chip("p-en", "0", en === 0, "Calm") + chip("p-en", "1", en === 1, "Lively") + chip("p-en", "2", en === 2, "Hyper") + "</div>" +
+      '<p class="pn-mut pn-small pl-segsub">Cheers right answers, celebrates old mistakes you now get right, and keeps you company in practice. In a test your buddy only watches the clock.</p>' : "") +
+      "</section>";
+  }
+  function settingsAct(a, v) {
+    css();
+    if (a === "p-pal") { setLook(v); return true; }
+    if (a === "p-en") { setEnergy(+v); return true; }
+    if (a === "p-buddy") { setOn(v === "1"); return true; }
+    return false;
   }
   /* answered(r): after an answer in practice. */
   function answered(r) {
     if (!S.mk || r !== S.run || r.mode !== "study") return;
     var it = r.items[r.i], topic = "";
     try { topic = S.host && S.host.buddyTopic ? S.host.buddyTopic(it) : ""; } catch (e) {}
-    var d = decide(r, r.i, { ms: Date.now() - (r.qt0 || r.t0 || Date.now()), topic: topic });
+    var d = decide(r, r.i, { ms: Date.now() - (r.qt0 || r.t0 || Date.now()), topic: topic, was: r.wasWrong && r.wasWrong[r.i], look: charOf() === "nucleo" ? lookOf() : "" });
     if (!d) return;
     cue(d.kind, d.n);
     var canRev = false; try { canRev = !!(d.revise && S.host && S.host.buddyCanRevise && S.host.buddyCanRevise(it)); } catch (e) {}
@@ -293,7 +412,7 @@
       if (b) { var f = b.querySelector("button"); try { f.focus({ preventScroll: true }); } catch (x) {} }
       return;
     }
-    if (d.say) say(d.say, d.kind === "streak" ? 3000 : 3400);
+    if (d.say) say(d.say, d.kind === "streak" ? 3000 : d.kind === "redeem" ? 4200 : 3400);
   }
   /* finished(r): the practice set is done. Speaks once, over the result. */
   function finished(r) {
@@ -304,7 +423,8 @@
     r.buddyDone = true;
     var d = doneLine(ok, n);
     // A perfect set already plays "You are the boss" (prep.js perfectCele); he bows under it and keeps quiet.
-    G.setTimeout(function () { cue(d.kind, d.n); if (d.kind !== "perfect") say(d.say, 4200); }, d.kind === "perfect" ? 1600 : 500);
+    var fx = (r.buddy && r.buddy.fixed) || 0, line = d.say + (fx ? " " + fill(pick(L.redeemEnd), { n: fx }) : "");
+    G.setTimeout(function () { cue(d.kind, d.n); if (d.kind !== "perfect") say(line, fx ? 5200 : 4200); else if (fx) say(fill(pick(L.redeemEnd), { n: fx }), 4200); }, d.kind === "perfect" ? 1600 : 500);
     // A tough set: after the thought, a fist pump. Then a nudge that he has ideas for what next.
     if (d.kind === "done" && d.n < 50) G.setTimeout(function () { if (S.run === r) cue("pep"); }, 3600);
     G.setTimeout(function () { if (S.run === r && !S.bub) cue("beckon"); }, 5200);
@@ -353,5 +473,5 @@
   D.addEventListener("scroll", placeSoon, true);
   G.addEventListener("resize", placeSoon);
 
-  G.PREP_BUDDY = { sync: sync, answered: answered, finished: finished, leave: leave, quickAsk: quickAsk, _pure: PURE, _s: function () { return S; } };
+  G.PREP_BUDDY = { sync: sync, answered: answered, finished: finished, leave: leave, quickAsk: quickAsk, settingsHtml: settingsHtml, settingsAct: settingsAct, setLook: setLook, setEnergy: setEnergy, picker: function () { pickerBubble(hello(), false); }, _pure: PURE, _s: function () { return S; } };
 })(typeof window !== "undefined" ? window : this);
