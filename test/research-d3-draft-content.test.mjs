@@ -21,13 +21,13 @@ const CLAIMS = {
 };
 const realAuth = await import("../functions/_fbauth.js");
 mock.module("../functions/_fbauth.js", {
-  exports: { ...realAuth, verifyFirebaseClaims: async (t) => CLAIMS[t] || null },
+  namedExports: { ...realAuth, verifyFirebaseClaims: async (t) => CLAIMS[t] || null },
 });
 
 const llmCalls = [];
 let llmResponder = async () => JSON.stringify({ title: "Test", sections: [] });
 mock.module("../functions/api/ai/[[path]].js", {
-  exports: {
+  namedExports: {
     callGemini: async (env, parts, maxTokens, opts) => {
       llmCalls.push({ parts, maxTokens, opts });
       if (opts && opts.meta) {
