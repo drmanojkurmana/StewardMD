@@ -437,9 +437,14 @@ function extractAllowedNumbers(chunks) {
   }
   return out;
 }
+const NON_RESULT_LABEL_SRC = "(?:\\^\\{?|\\\\textsuperscript\\{)\\s*\\d+(?:\\.\\d+)?\\}?|\\b(?:90|95|99)\\s*%\\s*(?:CI|confidence)\\b|\\b(?:RoB|ROB|QUADAS|ROBINS-I|GRADE|PRISMA|CONSORT|STROBE)\\s*-?\\s*(?:20\\d{2}|[12])\\b|\\b(?:Table|Figure|Fig\\.|Supplementary Table|eTable|eFigure|Appendix|Domain|Phase)\\s+\\d+[A-Za-z]?\\b|\\b(?:fewer\\s+than|less\\s+than|at\\s+least|minimum\\s+of)\\s+\\d+\\s+(?:studies|trials)\\b|\\bk\\s*(?:<|<=|>|>=|=)\\s*10\\b|(?:^|\\n)\\s*\\d+\\.\\s|(?<![A-Za-z0-9_.])\\d+(?:\\.\\d+)?\\s*(?:mL|ml|millilit(?:re|er)s?|litres?|liters?|hours?|hrs?|minutes?|mins?|days?|weeks?|months?|kg|mg|mcg|µg|ug|mmHg|°C)\\b|(?<![A-Za-z0-9_.])(?:19|20)\\d{2}(?![A-Za-z0-9_.])";
+const BARE_NUM_MASK_RE = new RegExp("\\{\\{run:[A-Za-z0-9_-]+[:.][A-Za-z0-9_.]+\\}\\}|\\[@[A-Za-z0-9_:-]+\\]|\\\\cite\\{[^}]+\\}|" + NON_RESULT_LABEL_SRC, "gi");
+const TOKEN_ONLY_MASK_RE = /\{\{run:[A-Za-z0-9_-]+[:.][A-Za-z0-9_.]+\}\}|\[@[A-Za-z0-9_:-]+\]|\\cite\{[^}]+\}/g;
 function stripBareNumbers(text, allowedNumbers) {
   const tokens = [];
-  const masked = String(text || "").replace(/\{\{run:[A-Za-z0-9_-]+[:.][A-Za-z0-9_.]+\}\}|\[@[A-Za-z0-9_:-]+\]|\\cite\{[^}]+\}/g, (m) => {
+  const maskRe = allowedNumbers ? BARE_NUM_MASK_RE : TOKEN_ONLY_MASK_RE;
+  maskRe.lastIndex = 0;
+  const masked = String(text || "").replace(maskRe, (m) => {
     tokens.push(m);
     return "\u0000";
   });
@@ -2016,7 +2021,7 @@ function buildRobDetailedSummary(bits, refsContext) {
     perStudy.push((r.label || "Study") + ": " + r.overall + (r.tool ? " (" + r.tool + ")" : "") + (refKey ? " [@" + refKey + "]" : "") + domText);
   }
   const total = counts.low + counts.some_concerns + counts.high;
-  const nums = total > 0 ? [String(total), String(counts.low), String(counts.some_concerns), String(counts.high)].filter((x) => x !== "0") : [];
+  const nums = total > 0 ? [String(total), String(counts.low), String(counts.some_concerns), String(counts.high)] : [];
   const overview = total > 0
     ? ("Overall RoB counts across " + total + " assessed studies: " + counts.low + " low risk, " + counts.some_concerns + " some concerns, " + counts.high + " high risk. ")
     : "";
@@ -2258,6 +2263,7 @@ function formatMasterchartContext(mc) {
 
 export async function aiDraft(ctx, projectId, body) {
   const { db, uid, requestId, api } = ctx;
+  const env = (ctx && ctx.env) || {};
   const { err, projectGate, gateErr } = api;
   const gate = await projectGate(db, projectId, uid, WRITE_ROLES);
   if (gate.status) return gateErr(gate, gate.status === 404 ? "Project not found" : "Ask MaiK needs an owner, editor or analyst role", requestId);
@@ -2622,6 +2628,10 @@ export async function aiDraft(ctx, projectId, body) {
       question,
       datasetSourceLine,
       iecJson,
+      tokens,
+      mcContext,
+      heterogeneityNote,
+      prismaSummary: prismaCtx.summaryText,
       robSummary,
       gradeSummary,
       sensSummary: sensCtx.summaryText,
@@ -2681,11 +2691,17 @@ export async function aiDraft(ctx, projectId, body) {
         const expPrompt = "Title: " + manuscriptDraftCtx.titleText +
           "\nStudy type: " + manuscriptDraftCtx.studyType +
           "\nResearch question: " + manuscriptDraftCtx.question +
+          (pMap.get("introduction") ? "\nInitial Introduction:\n" + pMap.get("introduction").slice(0, 2000) : "") +
           (pMap.get("methods") ? "\nDrafted Methods:\n" + pMap.get("methods").slice(0, 3500) : "") +
           (pMap.get("results") ? "\nDrafted Results:\n" + pMap.get("results").slice(0, 3500) : "") +
+          (pMap.get("discussion") ? "\nInitial Discussion:\n" + pMap.get("discussion").slice(0, 2000) : "") +
+          (manuscriptDraftCtx.prismaSummary ? "\n" + manuscriptDraftCtx.prismaSummary : "") +
+          (manuscriptDraftCtx.heterogeneityNote ? "\n" + manuscriptDraftCtx.heterogeneityNote : "") +
           (manuscriptDraftCtx.robSummary ? "\nRisk of bias: " + manuscriptDraftCtx.robSummary : "") +
           (manuscriptDraftCtx.gradeSummary ? "\nGRADE certainty: " + manuscriptDraftCtx.gradeSummary : "") +
           (manuscriptDraftCtx.sensSummary ? "\nSensitivity & reporting bias:\n" + manuscriptDraftCtx.sensSummary : "") +
+          (manuscriptDraftCtx.mcContext ? "\nMaster Chart dataset summary:\n" + manuscriptDraftCtx.mcContext : "") +
+          (manuscriptDraftCtx.tokens && manuscriptDraftCtx.tokens.length ? "\nAllowed result tokens: " + manuscriptDraftCtx.tokens.join(", ") : "") +
           (manuscriptDraftCtx.datasetSourceLine ? "\nDataset source: " + manuscriptDraftCtx.datasetSourceLine : "") +
           (manuscriptDraftCtx.studyList ? "\nIncluded studies:\n" + manuscriptDraftCtx.studyList.slice(0, 8000) : "") +
           (manuscriptDraftCtx.otherIncludedList ? "\nAdditional included records:\n" + manuscriptDraftCtx.otherIncludedList : "") +
@@ -2693,6 +2709,7 @@ export async function aiDraft(ctx, projectId, body) {
         const expOut = await oneCall(ctx, projectId, task, expSys, expPrompt, callArgs);
         if (!expOut.error) {
           totalCostInr += expOut.costInr || 0;
+          totalCostMt += expOut.costMt != null ? expOut.costMt : inrToMt(expOut.costInr || 0);
           usedModel = expOut.model || usedModel;
           const expParsed = extractJson(expOut.text);
           if (expParsed && Array.isArray(expParsed.sections)) {
