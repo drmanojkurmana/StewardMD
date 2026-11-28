@@ -110,14 +110,28 @@ function sectionGated(section, names) {
   const heading = String(section.heading || "").toLowerCase();
   return names.some((n) => id.indexOf(n) >= 0 || heading.indexOf(n) >= 0);
 }
+const MODEL_LABELS = {
+  fixed: "fixed-effect",
+  random_dl: "random-effects (DerSimonian-Laird)",
+  random_reml: "random-effects (REML)",
+};
+const TEST_LABELS = {
+  wald: "Wald",
+  knha: "Knapp-Hartung",
+};
 function formatP(p) {
   if (p < 0.001) return "< .001";
   if (p > 0.999) return "> .999";
   return p.toFixed(3).replace(/^0/, "");
 }
 function formatField(fieldPath, value) {
-  if (typeof value !== "number" || !Number.isFinite(value)) return null;
   const last = String(fieldPath).split(".").pop();
+  if (typeof value === "string") {
+    if (last === "model") return MODEL_LABELS[value] || value;
+    if (last === "test") return TEST_LABELS[value] || value;
+    return null;
+  }
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
   if (last === "p" || last === "pValue" || last === "p_value" || last === "pval") return formatP(value);
   if (last === "i2" || last === "i_squared") return value.toFixed(1) + "%";
   if (INT_FIELDS[last]) return String(Math.round(value));
@@ -882,6 +896,67 @@ export async function putSection(ctx, projectId, sectionId, body) {
   const stored = parseJson(row.tokens_json, {});
   const table = await tokenTable(db, projectId, stored);
   return json({ section: sectionOf(fresh), version: row.version, tokens: publicTokens(fresh.text, table) }, 200, { "x-request-id": requestId });
+}
+
+function cleanRefItem(r) {
+  if (!r || typeof r !== "object" || Array.isArray(r)) return null;
+  const key = typeof r.key === "string" ? r.key.trim().slice(0, 120) : "";
+  const citation = typeof r.citation === "string" ? r.citation.trim().slice(0, 1000) : "";
+  if (!key || !citation) return null;
+  const out = {
+    key,
+    citation,
+    doi: typeof r.doi === "string" ? r.doi.trim().slice(0, 200) : "",
+    pmid: typeof r.pmid === "string" ? r.pmid.trim().slice(0, 40) : "",
+  };
+  if (typeof r.studyId === "string" && r.studyId.trim()) out.studyId = r.studyId.trim().slice(0, 80);
+  if (typeof r.recordId === "string" && r.recordId.trim()) out.recordId = r.recordId.trim().slice(0, 80);
+  if (typeof r.title === "string" && r.title.trim()) out.title = r.title.trim().slice(0, 400);
+  if (Array.isArray(r.authors)) out.authors = r.authors.map((a) => String(a || "").trim()).filter(Boolean).slice(0, 30);
+  if (typeof r.journal === "string" && r.journal.trim()) out.journal = r.journal.trim().slice(0, 200);
+  if (Number.isFinite(Number(r.year)) && Number(r.year) > 1000) out.year = Number(r.year);
+  if (typeof r.volume === "string" && r.volume.trim()) out.volume = r.volume.trim().slice(0, 30);
+  if (typeof r.issue === "string" && r.issue.trim()) out.issue = r.issue.trim().slice(0, 30);
+  if (typeof r.pages === "string" && r.pages.trim()) out.pages = r.pages.trim().slice(0, 60);
+  return out;
+}
+
+export async function putReferences(ctx, projectId, body) {
+  const { db, uid, requestId, api } = ctx;
+  const { json, err, audit, projectGate, gateErr } = api;
+  const gate = await projectGate(db, projectId, uid, WRITE_ROLES);
+  if (gate.status) return gateErr(gate, "Reference edits need an owner, editor or analyst role", requestId);
+  const version = versionNumber(body);
+  if (version == null || version < 1) return err(400, "invalid_body", "version must be an integer", requestId);
+  if (!Array.isArray(body.references) || body.references.length > 200)
+    return err(400, "invalid_body", "references must be an array of at most 200 items", requestId);
+  const cleanRefs = [];
+  const seenKeys = new Set();
+  for (const rawRef of body.references) {
+    const item = cleanRefItem(rawRef);
+    if (!item || seenKeys.has(item.key)) continue;
+    seenKeys.add(item.key);
+    cleanRefs.push(item);
+  }
+  await ingestProjectDrafts(ctx, projectId);
+  let row = await latestVersion(db, projectId);
+  if (row) {
+    if (version !== row.version) {
+      return json({
+        error: { code: "stale_version", message: "Manuscript changed on the server", requestId },
+        current: { manuscript: await manuscriptOf(db, projectId, row) },
+      }, 409, { "x-request-id": requestId });
+    }
+    if (row.status === "locked") return err(403, "manuscript_locked", "This manuscript version is locked", requestId);
+  } else {
+    row = await ensureFirstVersion(ctx, projectId, gate.project, Date.now());
+    if (row.status === "locked") return err(403, "manuscript_locked", "This manuscript version is locked", requestId);
+  }
+  const nextStatus = (row.status === "review" || row.status === "approved") ? "draft" : row.status;
+  await db.prepare("UPDATE research_manuscript_versions SET references_json=?, status=? WHERE id=?")
+    .bind(JSON.stringify(cleanRefs), nextStatus, row.id).run();
+  await audit(db, projectId, uid, "manuscript_references_saved", row.id, { count: cleanRefs.length, version: row.version });
+  return json({ references: cleanRefs, version: row.version }, 200, { "x-request-id": requestId });
 }
 
 export async function requestApproval(ctx, projectId, body) {

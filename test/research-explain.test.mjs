@@ -323,3 +323,18 @@ test("OR sentences say odds, never chance or risk", () => {
   const b = EXPLAIN.effect({ measure: "RR", estimate: 0.49, ciLower: 0.34, ciUpper: 0.70, group: "BCG" });
   assert.ok(b.indexOf("people who got BCG had") !== -1);
 });
+
+test("riskFactor mode avoids 'people who got' and preserves numeric direction", () => {
+  const protective = EXPLAIN.effect({
+    measure: "HR", estimate: 0.95, ciLower: 0.94, ciUpper: 0.97, p: 2e-6,
+    group: "ejection_fraction", outcome: "DEATH_EVENT", riskFactor: true, numeric: true
+  });
+  assert.ok(protective.indexOf("higher ejection_fraction was linked to lower hazard; 5% lower") !== -1, protective);
+  assert.equal(protective.indexOf("people who got"), -1, protective);
+  const harmful = EXPLAIN.effect({
+    measure: "HR", estimate: 1.47, ciLower: 1.29, ciUpper: 1.67, p: 1e-7,
+    group: "serum_creatinine", outcome: "DEATH_EVENT", riskFactor: true, numeric: true
+  });
+  assert.ok(harmful.indexOf("higher serum_creatinine was linked to higher hazard; 47% higher") !== -1, harmful);
+  assert.equal(harmful.indexOf("people who got"), -1, harmful);
+});

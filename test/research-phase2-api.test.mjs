@@ -95,8 +95,12 @@ async function call(env, method, path, token, body) {
 }
 
 async function makeProject(env, token, title) {
-  const r = await call(env, "POST", "v1/projects", token, { title: title || "Phase 2 review" });
+  const r = await call(env, "POST", "v1/projects", token, {
+    title: title || "Phase 2 review",
+    researchQuestion: "P: adults; O: mortality"
+  });
   assert.equal(r.http, 201, "project create: " + JSON.stringify(r));
+  assert.equal(r.project.researchQuestion, "P: adults; O: mortality");
   return r.project;
 }
 async function addMember(env, projectId, uid, role) {

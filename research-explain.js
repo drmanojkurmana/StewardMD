@@ -77,7 +77,11 @@
 
     var harmful = (opts.harmful === undefined) ? true : Boolean(opts.harmful);
     var group = (typeof opts.group === "string" && opts.group.trim()) ? opts.group.trim() : "treatment";
-    var whoGot = "people who got " + (group === "treatment" ? "the treatment" : group);
+    var riskFactor = Boolean(opts.riskFactor);
+    var whoGot = riskFactor
+      ? ((opts.numeric ? "higher " : "") + group)
+      : ("people who got " + (group === "treatment" ? "the treatment" : group));
+    var verb = riskFactor ? " was linked to " : " had ";
     var units = (typeof opts.units === "string" && opts.units.trim()) ? opts.units.trim() : "";
 
     var stat = "";
@@ -177,7 +181,7 @@
         } else {
           phraseGood = "higher " + noun + " of benefit";
         }
-        sentence1 = whoGot + " had " + phraseGood + "; " + pctHigher + "% higher.";
+        sentence1 = whoGot + verb + phraseGood + "; " + pctHigher + "% higher.";
         var pLoGood = Math.round((opts.ciLower - 1) * 100);
         var pHiGood = Math.round((opts.ciUpper - 1) * 100);
         var minG = Math.min(pLoGood, pHiGood);
@@ -192,7 +196,7 @@
         } else {
           phraseWorse = "lower " + noun + " of benefit";
         }
-        sentence1 = whoGot + " had " + phraseWorse + "; " + pctLowerWorse + "% lower.";
+        sentence1 = whoGot + verb + phraseWorse + "; " + pctLowerWorse + "% lower.";
         var p1W = Math.round((1 - opts.ciUpper) * 100);
         var p2W = Math.round((1 - opts.ciLower) * 100);
         var minW = Math.min(p1W, p2W);
@@ -209,7 +213,7 @@
         } else {
           phraseBad = "lower " + noun;
         }
-        sentence1 = whoGot + " had " + phraseBad + "; " + pctLower + "% lower.";
+        sentence1 = whoGot + verb + phraseBad + "; " + pctLower + "% lower.";
         var p1 = Math.round((1 - opts.ciUpper) * 100);
         var p2 = Math.round((1 - opts.ciLower) * 100);
         var minVal = Math.min(p1, p2);
@@ -223,7 +227,7 @@
         } else {
           phraseHarm = "higher " + noun;
         }
-        sentence1 = whoGot + " had " + phraseHarm + "; " + pctHigherHarm + "% higher.";
+        sentence1 = whoGot + verb + phraseHarm + "; " + pctHigherHarm + "% higher.";
         var pLoH = Math.round((opts.ciLower - 1) * 100);
         var pHiH = Math.round((opts.ciUpper - 1) * 100);
         var minH = Math.min(pLoH, pHiH);

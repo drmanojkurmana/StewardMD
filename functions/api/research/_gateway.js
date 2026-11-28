@@ -281,9 +281,10 @@ export async function llmRoute(ctx) {
 
 /* ---- Internal literature search (SEAMS.md seam 2) ------------------------- */
 
+const JATS_TAG_RE = /<(?:!--[\s\S]*?--|[!?][^>]*|\/?[a-zA-Z][a-zA-Z0-9:_-]*(?:\s[^>]*)?\/?)>/g;
 function stripJats(s) {
   return String(s == null ? "" : s)
-    .replace(/<[^>]*>/g, " ")
+    .replace(JATS_TAG_RE, " ")
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
     .replace(/\s+/g, " ").trim();
 }

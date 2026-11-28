@@ -982,6 +982,8 @@
   function ensurePricingLoaded() {
     if (pricingCache.loaded) return Promise.resolve(pricingCache);
     if (pricingCache.inFlight) return pricingCache.inFlight;
+    /* A failed fetch re-renders the card; retrying at once on that render loops forever offline. */
+    if (pricingCache.failed && Date.now() - (pricingCache.failedAt || 0) < 60000) return Promise.resolve(pricingCache);
     if (!SMD.api || typeof SMD.api.request !== "function") {
       return Promise.resolve(pricingCache);
     }
@@ -990,11 +992,11 @@
       var ok = applyPricingPayload(res);
       if (!ok) {
         return SMD.api.request("GET", "/v1/ai-quote").then(function (qRes) {
-          if (!applyPricingPayload(qRes)) pricingCache.failed = true;
+          if (!applyPricingPayload(qRes)) pricingCache.failed = true; pricingCache.failedAt = Date.now();
           notifyPricingListeners();
           return pricingCache;
         }, function () {
-          pricingCache.failed = true;
+          pricingCache.failed = true; pricingCache.failedAt = Date.now();
           notifyPricingListeners();
           return pricingCache;
         });
@@ -1004,16 +1006,16 @@
     }, function () {
       pricingCache.inFlight = null;
       if (!SMD.api || typeof SMD.api.request !== "function") {
-        pricingCache.failed = true;
+        pricingCache.failed = true; pricingCache.failedAt = Date.now();
         notifyPricingListeners();
         return pricingCache;
       }
       return SMD.api.request("GET", "/v1/ai-quote").then(function (qRes) {
-        if (!applyPricingPayload(qRes)) pricingCache.failed = true;
+        if (!applyPricingPayload(qRes)) pricingCache.failed = true; pricingCache.failedAt = Date.now();
         notifyPricingListeners();
         return pricingCache;
       }, function () {
-        pricingCache.failed = true;
+        pricingCache.failed = true; pricingCache.failedAt = Date.now();
         notifyPricingListeners();
         return pricingCache;
       });
@@ -1031,6 +1033,8 @@
     }
     if (!SMD.api || typeof SMD.api.request !== "function") return Promise.resolve(null);
     if (pricingCache.quoteInFlight[key]) return pricingCache.quoteInFlight[key];
+    var qf = pricingCache.quoteFailedAt || (pricingCache.quoteFailedAt = {});
+    if (qf[key] && Date.now() - qf[key] < 60000) return Promise.resolve(getTaskQuoteSync(task, len));
     var url = "/v1/ai-quote?task=" + encodeURIComponent(task) + (len > 0 ? "&inputChars=" + encodeURIComponent(Math.round(len)) : "");
     pricingCache.quoteInFlight[key] = SMD.api.request("GET", url).then(function (res) {
       delete pricingCache.quoteInFlight[key];
@@ -1040,6 +1044,7 @@
       return (res && res.quote) || null;
     }, function () {
       delete pricingCache.quoteInFlight[key];
+      qf[key] = Date.now();
       return ensurePricingLoaded().then(function () {
         return getTaskQuoteSync(task, len);
       });

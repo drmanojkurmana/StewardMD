@@ -694,21 +694,24 @@
       return project;
     },
 
-    adoptServerProject: function (sp) {
+    adoptServerProject: function (sp, seed) {
       var now = Date.now();
       var prev = null;
       for (var pi = 0; pi < state.projects.length; pi++) {
         if (state.projects[pi].id === sp.id) { prev = state.projects[pi]; break; }
       }
+      /* The create response can omit fields the person just typed (older
+       * server builds drop researchQuestion). Keep the submitted values. */
+      seed = seed || {};
       var project = {
         id: sp.id,
         serverId: sp.id,
         practice: false,
-        title: sp.title || "Untitled project",
-        discipline: sp.discipline || "medicine",
-        specialty: sp.specialty || "",
-        studyType: sp.studyType || "Systematic Review",
-        researchQuestion: sp.researchQuestion || "",
+        title: sp.title || seed.title || "Untitled project",
+        discipline: sp.discipline || seed.discipline || "medicine",
+        specialty: sp.specialty || seed.specialty || "",
+        studyType: sp.studyType || seed.studyType || "Systematic Review",
+        researchQuestion: sp.researchQuestion || seed.researchQuestion || "",
         targetJournal: sp.targetJournal || (prev && prev.targetJournal) || "",
         targetJournalName: sp.targetJournalName || (prev && prev.targetJournalName) || "",
         role: sp.role || "owner",

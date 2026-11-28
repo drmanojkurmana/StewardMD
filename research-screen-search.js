@@ -699,7 +699,7 @@
         locator: {
           kind: "manual",
           citation: parts.join(". "),
-          quote: String(item.abstract || "").trim().slice(0, 400)
+          quote: String(item.abstract || "").trim().slice(0, 2000)
         },
         verified: false
       });
