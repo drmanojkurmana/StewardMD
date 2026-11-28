@@ -541,3 +541,64 @@ test("D3/D6 audit fixes: cited background PubMed refs enter References and pass 
   });
   assert.equal(gateRes.gatesPassed, true, JSON.stringify(gateRes.gateFailures));
 });
+
+test("D6 reliability: oneCall passes json:true through runUserAi, manuscriptDraft unwraps nested objects, and manuscript_expand expands intro/discussion independently", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "Heart failure cohort",
+    studyType: "Cohort study",
+    researchQuestion: "Baseline predictors of mortality",
+  });
+  const pid = created.project.id;
+
+  llmResponder = async () => JSON.stringify({
+    manuscript: {
+      title: "Heart failure cohort",
+      sections: [
+        { id: "abstract", heading: "Abstract", text: "**Background:** Heart failure cohort. **Methods:** Retrospective cohort. **Results:** 299 patients. **Conclusion:** Associations noted." },
+        { id: "introduction", heading: "Introduction", text: words(320, "intro") },
+        { id: "methods", heading: "Methods", text: words(350, "meth") },
+        { id: "results", heading: "Results", text: words(300, "res") },
+        { id: "discussion", heading: "Discussion", text: words(820, "disc") },
+      ],
+    },
+  });
+
+  const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { title: "Heart failure cohort", studyType: "Cohort study" },
+  });
+  assert.equal(res.http, 200, JSON.stringify(res));
+  assert.equal(llmCalls[0].opts.json, true, "oneCall forwards json:true through runUserAi to callGemini");
+  assert.ok(res.draft.sections.some((s) => s.id === "introduction"), "unwrapped nested manuscript object");
+
+  llmCalls.length = 0;
+  llmResponder = async () => JSON.stringify({
+    sections: [
+      { id: "introduction", heading: "Introduction", text: "Expanded background [@bg_pmid998877]. " + words(330, "expintro") },
+      { id: "discussion", heading: "Discussion", text: "Expanded clinical discussion [@bg_pmid998877]. " + words(820, "expdisc") },
+    ],
+  });
+  const expRes = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_expand",
+    input: {
+      title: "Heart failure cohort",
+      studyType: "Cohort study",
+      introduction: "Short intro.",
+      discussion: "Short discussion.",
+      backgroundRefs: [
+        {
+          key: "bg_pmid998877",
+          pmid: "998877",
+          doi: "10.1000/bg.998877",
+          citation: "Chicco D, Jurman G. Heart failure survival. BMC Med Inform Decis Mak. 2020;20:16. doi:10.1000/bg.998877. PMID 998877.",
+        },
+      ],
+    },
+  });
+  assert.equal(expRes.http, 200, JSON.stringify(expRes));
+  assert.equal(llmCalls[0].opts.json, true, "manuscript_expand forwards json:true");
+  assert.equal(expRes.draft.sections.length, 2, "returns introduction and discussion");
+  assert.ok((expRes.draft.references || []).some((r) => r.key === "bg_pmid998877"), "includes newly cited background ref");
+});

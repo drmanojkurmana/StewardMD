@@ -2368,6 +2368,69 @@
       return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
         task: "manuscript_draft",
         input: input
+      }).then(function (res) {
+        var d = res && (res.draft || res);
+        var secs = (d && Array.isArray(d.sections)) ? d.sections : [];
+        var secMap = {};
+        for (var si = 0; si < secs.length; si++) {
+          if (secs[si] && secs[si].id) secMap[String(secs[si].id).toLowerCase()] = secs[si];
+        }
+        if (!d || d.needsExpansion !== true) return res;
+        var expInput = {
+          title: d.title || input.title,
+          studyType: input.studyType,
+          researchQuestion: input.researchQuestion,
+          introduction: (secMap.introduction && secMap.introduction.text) || "",
+          methods: (secMap.methods && secMap.methods.text) || "",
+          results: (secMap.results && secMap.results.text) || input.resultsText || "",
+          discussion: (secMap.discussion && secMap.discussion.text) || ""
+        };
+        if (input.datasetSource) expInput.datasetSource = input.datasetSource;
+        if (input.masterchart) expInput.masterchart = input.masterchart;
+        if (input.grade) expInput.grade = input.grade;
+        if (Array.isArray(d.backgroundRefs) && d.backgroundRefs.length) expInput.backgroundRefs = d.backgroundRefs;
+        return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+          task: "manuscript_expand",
+          input: expInput
+        }).then(function (expRes) {
+          var ed = expRes && (expRes.draft || expRes);
+          var eSecs = (ed && Array.isArray(ed.sections)) ? ed.sections : [];
+          for (var ei = 0; ei < eSecs.length; ei++) {
+            var es = eSecs[ei];
+            if (!es || !es.id || typeof es.text !== "string") continue;
+            var eid = String(es.id).toLowerCase();
+            if (eid !== "introduction" && eid !== "discussion") continue;
+            if (secMap[eid]) {
+              if (wordCount(es.text) > wordCount(secMap[eid].text)) secMap[eid].text = es.text;
+            } else {
+              secs.push({ id: eid, heading: es.heading || (eid === "introduction" ? "Introduction" : "Discussion"), text: es.text });
+            }
+          }
+          if (ed && Array.isArray(ed.references) && ed.references.length) {
+            var curRefs = Array.isArray(d.references) ? d.references.slice() : [];
+            var seenRef = {};
+            for (var ri = 0; ri < curRefs.length; ri++) {
+              if (curRefs[ri] && curRefs[ri].key) seenRef[curRefs[ri].key] = true;
+            }
+            for (var nri = 0; nri < ed.references.length; nri++) {
+              var nr = ed.references[nri];
+              if (nr && nr.key && !seenRef[nr.key]) {
+                seenRef[nr.key] = true;
+                curRefs.push(nr);
+              }
+            }
+            d.references = curRefs;
+          }
+          if (expRes && expRes.costInr != null && res && res.costInr != null) {
+            res.costInr = Math.round((Number(res.costInr) + Number(expRes.costInr)) * 100) / 100;
+          }
+          if (expRes && expRes.costMt != null && res && res.costMt != null) {
+            res.costMt = Math.round(Number(res.costMt) + Number(expRes.costMt));
+          }
+          return res;
+        }, function () {
+          return res;
+        });
       });
     }).catch(function (err) {
       throw manuscriptAiError(err, "MaiK could not draft the manuscript. Try again.");

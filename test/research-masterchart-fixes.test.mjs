@@ -65,3 +65,10 @@ test("primary study types show primary-study Methods and Results hints instead o
   assert.ok(src.includes("Study design, setting, participants, variables, and statistical analysis."), "primary Methods hint present");
   assert.ok(src.includes("Participant characteristics and main study findings."), "primary Results hint present");
 });
+
+test("masterchart termLabel trims colon level spacing and survival time/event onchange redraws Cox checklist", () => {
+  const src = readFileSync(repo + "research-screen-masterchart.js", "utf8");
+  assert.ok(src.includes("raw.slice(c.length + 1).trim()"), "termLabel trims space after colon in binary terms");
+  assert.ok(src.includes("if (selTime) selTime.onchange = function () {\n      mc.form.time = selTime.value;"), "selTime onchange present");
+  assert.ok(src.includes("mc.form.cox = mc.form.cox.filter(function (c) { return c !== selTime.value && c !== mc.form.event; });"), "selTime onchange updates cox list and redraws");
+});

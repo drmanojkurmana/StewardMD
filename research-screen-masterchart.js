@@ -846,10 +846,10 @@
         return humanColumnLabel(c) + ": " + levelLabel(c, raw.slice(c.length + 1));
       }
       if (raw.indexOf(c + ":") === 0) {
-        return humanColumnLabel(c) + ": " + levelLabel(c, raw.slice(c.length + 1));
+        return humanColumnLabel(c) + ": " + levelLabel(c, raw.slice(c.length + 1).trim());
       }
       if (raw.indexOf(c + " = ") === 0) {
-        return humanColumnLabel(c) + ": " + levelLabel(c, raw.slice(c.length + 3));
+        return humanColumnLabel(c) + ": " + levelLabel(c, raw.slice(c.length + 3).trim());
       }
     }
     return humanColumnLabel(raw);
@@ -3277,7 +3277,13 @@
       };
     }
     var outcome = view.querySelector("#rmdMcOutcome");
-    if (outcome) outcome.onchange = function () { mc.form.outcome = outcome.value; };
+    if (outcome) outcome.onchange = function () {
+      mc.form.outcome = outcome.value;
+      if (Array.isArray(mc.form.predictors)) {
+        mc.form.predictors = mc.form.predictors.filter(function (c) { return c !== outcome.value; });
+      }
+      draw();
+    };
     var hc3 = view.querySelector("#rmdMcHc3");
     if (hc3) hc3.onchange = function () { mc.form.robustHc3 = hc3.checked; };
     var selA = view.querySelector("#rmdMcA");
@@ -3285,9 +3291,21 @@
     var selB = view.querySelector("#rmdMcB");
     if (selB) selB.onchange = function () { mc.form.b = selB.value; };
     var selTime = view.querySelector("#rmdMcTime");
-    if (selTime) selTime.onchange = function () { mc.form.time = selTime.value; };
+    if (selTime) selTime.onchange = function () {
+      mc.form.time = selTime.value;
+      if (Array.isArray(mc.form.cox)) {
+        mc.form.cox = mc.form.cox.filter(function (c) { return c !== selTime.value && c !== mc.form.event; });
+      }
+      draw();
+    };
     var selEvent = view.querySelector("#rmdMcEvent");
-    if (selEvent) selEvent.onchange = function () { mc.form.event = selEvent.value; };
+    if (selEvent) selEvent.onchange = function () {
+      mc.form.event = selEvent.value;
+      if (Array.isArray(mc.form.cox)) {
+        mc.form.cox = mc.form.cox.filter(function (c) { return c !== mc.form.time && c !== selEvent.value; });
+      }
+      draw();
+    };
     var selSgroup = view.querySelector("#rmdMcSgroup");
     if (selSgroup) selSgroup.onchange = function () { mc.form.sgroup = selSgroup.value; };
     var selTruth = view.querySelector("#rmdMcTruth");

@@ -160,7 +160,10 @@ export async function runUserAi(ctx, projectId, purpose, system, prompt, refId, 
   const meta = {};
   let text;
   try {
-    text = await callGemini(env, [{ text: prompt }], maxOut, { model, system: finalSystem, temperature, meta });
+    const callOpts = { model, system: finalSystem, temperature, meta };
+    if (opts && opts.json === true) callOpts.json = true;
+    if (opts && Number.isFinite(opts.deadlineMs) && opts.deadlineMs > 0) callOpts.deadlineMs = opts.deadlineMs;
+    text = await callGemini(env, [{ text: prompt }], maxOut, callOpts);
   } catch (e) {
     await releaseCredits(db, uuid, reservation);
     return { error: err(502, "ai_provider_error", "The AI service could not complete this request. Try again.", requestId) };
@@ -192,13 +195,13 @@ async function runT1(ctx, projectId, purpose, system, prompt, refId, opts) {
 /* Pull the first JSON value (array or object) out of a model reply, tolerating
  * code fences and prose. Deterministic; never evaluates the text. */
 export function extractJson(text) {
-  const s = String(text || "").replace(/```(?:json)?/gi, "");
+  const s = String(text || "").replace(/```(?:json)?/gi, "").trim();
   const start = s.search(/[[{]/);
   if (start < 0) return null;
   for (let end = s.length; end > start; end--) {
-    const slice = s.slice(start, end);
-    if (!/[\]}]$/.test(slice.trim())) continue;
-    try { return JSON.parse(slice); } catch (e) { /* keep shrinking */ }
+    const ch = s[end - 1];
+    if (ch !== "}" && ch !== "]") continue;
+    try { return JSON.parse(s.slice(start, end)); } catch (e) { /* keep shrinking */ }
   }
   return null;
 }
