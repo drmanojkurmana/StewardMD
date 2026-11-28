@@ -207,7 +207,7 @@ async function loadProjectBits(db, projectId) {
     .bind(projectId).first();
   let protocol = {};
   try { protocol = JSON.parse((protocolRow && protocolRow.content_json) || "{}"); } catch (e) { protocol = {}; }
-  const studies = (await db.prepare("SELECT id, label, quote, measure FROM research_studies WHERE project_id=? ORDER BY updated_ts DESC LIMIT 30")
+  const studies = (await db.prepare("SELECT id, label, quote, measure, locator_json FROM research_studies WHERE project_id=? ORDER BY updated_ts DESC LIMIT 30")
     .bind(projectId).all()).results || [];
   const run = await db.prepare("SELECT id, result_json, measure FROM research_runs WHERE project_id=? ORDER BY created_ts DESC LIMIT 1")
     .bind(projectId).first();
@@ -218,7 +218,31 @@ async function loadProjectBits(db, projectId) {
     sections = (await db.prepare("SELECT section_id, heading, text FROM research_manuscript_sections WHERE version_id=? ORDER BY sort_order ASC")
       .bind(version.id).all()).results || [];
   }
-  return { project, protocol, studies, run, sections };
+  let rob = [];
+  try {
+    rob = (await db.prepare("SELECT r.study_id, r.tool, r.overall, s.label FROM research_rob_assessments r JOIN research_studies s ON s.id=r.study_id WHERE r.project_id=? ORDER BY r.created_ts DESC")
+      .bind(projectId).all()).results || [];
+  } catch (e) { rob = []; }
+  let grade = [];
+  try {
+    grade = (await db.prepare("SELECT outcome, result_json FROM research_grade_assessments WHERE project_id=? ORDER BY created_ts DESC LIMIT 10")
+      .bind(projectId).all()).results || [];
+  } catch (e) { grade = []; }
+  let searches = [];
+  try {
+    searches = (await db.prepare("SELECT database, result_count FROM research_search_runs WHERE project_id=? ORDER BY created_ts ASC LIMIT 10")
+      .bind(projectId).all()).results || [];
+  } catch (e) { searches = []; }
+  let includedRecords = [];
+  try {
+    includedRecords = (await db.prepare(
+      "SELECT rep.study_id, rep.status AS report_status, rec.id AS record_id, rec.source, rec.external_id, rec.title, rec.authors_json, rec.year, rec.doi, rec.metadata_json " +
+      "FROM research_reports rep JOIN research_records rec ON rec.id=rep.record_id " +
+      "WHERE rep.project_id=? AND (rep.status='included' OR rep.study_id IS NOT NULL) " +
+      "ORDER BY rec.year ASC, rec.id ASC LIMIT 40"
+    ).bind(projectId).all()).results || [];
+  } catch (e) { includedRecords = []; }
+  return { project, protocol, studies, run, sections, rob, grade, searches, includedRecords };
 }
 
 function protocolDraft(parsed) {
@@ -392,7 +416,119 @@ function stripBareNumbers(text, allowedNumbers) {
   let i = 0;
   return stripped.replace(/\u0000/g, () => tokens[i++] || "").replace(/\s{2,}/g, " ").trim();
 }
-function manuscriptDraft(parsed, fallbackTitle, allowedNumbers) {
+function normalizePairedRunTokens(text) {
+  return String(text || "").replace(
+    /(\{\{run:([A-Za-z0-9_-]+)\.test\}\})\s*=\s*\{\{run:\2\.(?:estimate|effect)\}\}/g,
+    "$1"
+  );
+}
+
+function formatAuthorsShort(authorsJson) {
+  let list = [];
+  try { list = JSON.parse(authorsJson || "[]"); } catch (e) { list = []; }
+  if (!Array.isArray(list) || !list.length) return "";
+  const clean = list.map((a) => String(a || "").trim()).filter(Boolean);
+  if (!clean.length) return "";
+  if (clean.length <= 3) return clean.join(", ");
+  return clean.slice(0, 3).join(", ") + ", et al.";
+}
+
+function formatRecordCitation(rec) {
+  if (!rec) return "";
+  let meta = {};
+  try { meta = JSON.parse(rec.metadata_json || "{}"); } catch (e) { meta = {}; }
+  const authors = formatAuthorsShort(rec.authors_json);
+  const title = asText(rec.title, 300).replace(/\.+$/, "");
+  const journal = asText(meta.journal || meta.venue || meta.source, 160).replace(/\.+$/, "");
+  const year = rec.year ? String(rec.year) : "";
+  const doi = asText(rec.doi, 160);
+  const pmid = (String(rec.source || "").toLowerCase() === "pubmed" && /^\d+$/.test(String(rec.external_id || "")))
+    ? String(rec.external_id)
+    : asText(meta.pmid, 20);
+  const parts = [];
+  if (authors) parts.push(authors + ".");
+  if (title) parts.push(title + ".");
+  if (journal) parts.push(journal + ".");
+  if (year) parts.push(year + ".");
+  if (doi) parts.push("doi:" + doi + ".");
+  if (pmid) parts.push("PMID " + pmid + ".");
+  return parts.join(" ").trim();
+}
+
+function buildProjectReferences(bits) {
+  const recByStudy = new Map();
+  const recByPmid = new Map();
+  const recByDoi = new Map();
+  for (const r of (bits.includedRecords || [])) {
+    if (r.study_id && !recByStudy.has(r.study_id)) recByStudy.set(r.study_id, r);
+    const ext = String(r.external_id || "").trim();
+    if (String(r.source || "").toLowerCase() === "pubmed" && /^\d+$/.test(ext) && !recByPmid.has(ext)) {
+      recByPmid.set(ext, r);
+    }
+    const d = String(r.doi || "").trim().toLowerCase();
+    if (d && !recByDoi.has(d)) recByDoi.set(d, r);
+  }
+  const refs = [];
+  const seen = new Set();
+  const addRef = (rec, study) => {
+    let cite = rec ? formatRecordCitation(rec) : "";
+    let pmid = "";
+    let doi = "";
+    if (rec) {
+      let meta = {};
+      try { meta = JSON.parse(rec.metadata_json || "{}"); } catch (e) { meta = {}; }
+      doi = asText(rec.doi, 160);
+      pmid = (String(rec.source || "").toLowerCase() === "pubmed" && /^\d+$/.test(String(rec.external_id || "")))
+        ? String(rec.external_id)
+        : asText(meta.pmid, 20);
+    }
+    let locCite = "";
+    if (study) {
+      try {
+        const loc = JSON.parse(study.locator_json || "{}");
+        if (loc && loc.citation) locCite = String(loc.citation).trim();
+      } catch (e) {}
+      if (!pmid) {
+        const pm = (String(study.label || "") + " " + locCite).match(/\bPMID[:\s]*(\d{5,10})\b/i);
+        if (pm) pmid = pm[1];
+      }
+      if (!doi) {
+        const dm = (String(study.label || "") + " " + locCite).match(/\b(10\.\d{4,9}\/[^\s,;]+)/i);
+        if (dm) doi = dm[1].replace(/[.)]+$/, "");
+      }
+      if (!cite) cite = locCite || asText(study.label, 200);
+    }
+    if (!cite) return;
+    const dedupKey = (pmid ? "pmid:" + pmid : "") || (doi ? "doi:" + doi.toLowerCase() : "") || cite.toLowerCase();
+    if (seen.has(dedupKey)) return;
+    seen.add(dedupKey);
+    refs.push({
+      key: pmid ? ("pmid" + pmid) : ("ref" + (refs.length + 1)),
+      citation: cite,
+      doi,
+      pmid,
+    });
+  };
+  for (const st of (bits.studies || [])) {
+    let rec = recByStudy.get(st.id) || null;
+    if (!rec) {
+      let locCite = "";
+      try { locCite = String((JSON.parse(st.locator_json || "{}")).citation || ""); } catch (e) {}
+      const pm = (String(st.label || "") + " " + locCite).match(/\bPMID[:\s]*(\d{5,10})\b/i);
+      if (pm && recByPmid.has(pm[1])) rec = recByPmid.get(pm[1]);
+      if (!rec) {
+        const dm = (String(st.label || "") + " " + locCite).match(/\b(10\.\d{4,9}\/[^\s,;]+)/i);
+        if (dm && recByDoi.has(dm[1].toLowerCase())) rec = recByDoi.get(dm[1].toLowerCase());
+      }
+    }
+    addRef(rec, st);
+  }
+  for (const r of (bits.includedRecords || [])) addRef(r, null);
+  const text = refs.map((r, idx) => (idx + 1) + ". " + r.citation).join("\n");
+  return { list: refs, text, recByStudy, recByPmid, recByDoi };
+}
+
+function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs) {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
   const title = noEmDash(stripBareNumbers(asText(parsed.title, 300), allowedNumbers)) || noEmDash(asText(fallbackTitle, 300));
   const byId = new Map();
@@ -416,13 +552,19 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers) {
   for (const s of THESIS_SECTIONS) {
     const raw = byId.get(s.id);
     if (!raw) continue;
+    const norm = normalizePairedRunTokens(raw);
     const cleaned = noEmDash((s.id === "abstract" || s.id === "results")
-      ? stripBareNumbers(asText(raw, 6000), allowedNumbers)
-      : asText(raw, 8000));
+      ? stripBareNumbers(asText(norm, 6000), allowedNumbers)
+      : asText(norm, 8000));
     if (cleaned) sections.push({ id: s.id, heading: s.heading, text: cleaned });
   }
   if (!sections.length) return null;
-  return { title, sections };
+  const out = { title, sections };
+  if (extraRefs && Array.isArray(extraRefs.list) && extraRefs.list.length && extraRefs.text) {
+    sections.push({ id: "references", heading: "References", text: noEmDash(extraRefs.text) });
+    out.references = extraRefs.list;
+  }
+  return out;
 }
 function titleDraft(parsed) {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
@@ -1727,11 +1869,40 @@ export async function aiDraft(ctx, projectId, body) {
     const consortJson = cleanPromptObj(input.consort, 1500);
     const iecJson = cleanPromptObj(input.iec, 1000);
     const ctriJson = cleanPromptObj(input.ctri, 1500);
+    const projRefs = buildProjectReferences(bits);
     const studyList = bits.studies.slice(0, 20)
-      .map((s) => (s.label || "Study") + ": " + String(s.quote || "").slice(0, 250))
+      .map((s) => {
+        let cite = "";
+        try {
+          const loc = JSON.parse(s.locator_json || "{}");
+          if (loc && loc.citation) cite = String(loc.citation).slice(0, 120);
+        } catch (e) {}
+        let rec = projRefs.recByStudy.get(s.id) || null;
+        if (!rec) {
+          const pm = (String(s.label || "") + " " + cite).match(/\bPMID[:\s]*(\d{5,10})\b/i);
+          if (pm && projRefs.recByPmid.has(pm[1])) rec = projRefs.recByPmid.get(pm[1]);
+        }
+        const fullCite = rec ? formatRecordCitation(rec).slice(0, 240) : cite;
+        return (s.label || "Study") + (fullCite ? " [" + fullCite + "]" : "") + ": " + String(s.quote || "").slice(0, 250);
+      })
       .join("\n");
+    const searchSummary = (bits.searches || []).length
+      ? bits.searches.map((s) => (s.database || "database") + (s.result_count != null ? " (" + s.result_count + " records)" : "")).join(", ")
+      : "";
+    const robSeen = new Set();
+    const robSummary = (bits.rob || []).map((r) => {
+      const k = String(r.study_id || r.label || "") + "|" + String(r.overall || "");
+      if (!r.overall || robSeen.has(k)) return "";
+      robSeen.add(k);
+      return (r.label || "Study") + ": " + r.overall + (r.tool ? " (" + r.tool + ")" : "");
+    }).filter(Boolean).join("; ");
+    const gradeSummary = (bits.grade || []).map((g) => {
+      let cert = "";
+      try { cert = (JSON.parse(g.result_json || "{}")).certainty || ""; } catch (e) {}
+      return g.outcome ? (g.outcome + (cert ? ": " + cert : "")) : "";
+    }).filter(Boolean).join("; ");
     const numberRule = tokens.length
-      ? "For Abstract and Results, any statistical result must be one of the allowed {{run:...}} tokens. Do not invent or compute numbers. "
+      ? "For Abstract and Results, any statistical result must be one of the allowed {{run:...}} tokens. Do not invent or compute numbers. Never pair test and estimate tokens with '=' (never write {{run:id.test}}={{run:id.estimate}}); use {{run:id.test}} only as a descriptive label such as 'Knapp-Hartung adjusted'. "
       : (savedResults
         ? "For Abstract and Results, report ONLY the exact values from the provided study inputs and saved analysis results below. Every number in every section must exist in the provided inputs; do not invent or alter any number. "
         : "Every number in every section must exist in the provided inputs; do not invent or compute statistical numbers if no analysis results are provided. ");
@@ -1740,7 +1911,7 @@ export async function aiDraft(ctx, projectId, body) {
     const designGuidance = isTrial
       ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
       : (isMeta
-        ? "Follow PRISMA 2020 reporting for systematic reviews and meta-analyses. Do NOT report missing randomisation, blinding, CONSORT flow, or CTRI trial registration unless supplied. Use all study details provided in Protocol, Searches, Studies, Ethics, and Notes. "
+        ? "Follow PRISMA 2020 reporting for systematic reviews and meta-analyses. Do NOT report missing randomisation, blinding, CONSORT flow, or CTRI trial registration unless supplied. Use all study details provided in Protocol, Searches, Studies, Risk of Bias, GRADE certainty, Ethics, and Notes. "
         : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing unless provided below. Use all supplied details from Plan, Sample Size, Protocol, Ethics (IEC), and Notes when writing Methods and Abstract. ");
     system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion). " +
       "Return ONLY JSON {title, sections:[{id, heading, text}]} where id is one of abstract, introduction, methods, results, discussion. " +
@@ -1753,11 +1924,14 @@ export async function aiDraft(ctx, projectId, body) {
       "\nResearch question: " + question +
       (journalId ? "\nTarget journal: " + journalId : "") +
       (planJson ? "\nPlan & sample size: " + planJson : "") +
-      "\nProtocol: " + (mergedProto || "{}") +
+      (mergedProto && mergedProto !== "{}" ? "\nProtocol: " + mergedProto : "") +
       (randJson ? "\nRandomisation & blinding: " + randJson : "") +
       (consortJson ? "\nCONSORT participant flow: " + consortJson : "") +
       (iecJson ? "\nEthics approval (IEC): " + iecJson : "") +
       (ctriJson ? "\nTrial registration (CTRI): " + ctriJson : "") +
+      (searchSummary ? "\nDatabase searches: " + searchSummary : "") +
+      (robSummary ? "\nRisk of bias summary: " + robSummary : "") +
+      (gradeSummary ? "\nGRADE certainty summary: " + gradeSummary : "") +
       (notes ? "\nAdditional study notes: " + notes : "") +
       "\nAllowed result tokens (use these exact strings, do not invent numbers): " + (tokens.join(", ") || "(none saved yet)") +
       (savedResults ? "\nSaved study analysis results:\n" + savedResults : "") +
@@ -1807,10 +1981,11 @@ export async function aiDraft(ctx, projectId, body) {
       project.title,
       project.research_question,
       bits.protocol ? JSON.stringify(bits.protocol) : "",
-      !bits.run && dbResSec ? dbResSec.text : "",
-      ...(bits.studies || []).map((s) => (s.label || "") + " " + (s.quote || "")),
+      !(bits && bits.run) && dbResSec ? dbResSec.text : "",
+      ...(bits.studies || []).map((s) => (s.label || "") + " " + (s.quote || "") + " " + (s.locator_json || "")),
+      ...(bits.searches || []).map((s) => s.result_count != null ? String(s.result_count) : ""),
     ]);
-    draft = manuscriptDraft(parsed, project.title || input.title || "", allowedNumbers);
+    draft = manuscriptDraft(parsed, project.title || input.title || "", allowedNumbers, buildProjectReferences(bits));
   }
   if (!draft) return err(422, "invalid_draft", "MaiK did not return a draft that matched the required fields.", requestId);
   const stored = await storeDraft(ctx, projectId, task, draft, usedModel, totalCostInr);

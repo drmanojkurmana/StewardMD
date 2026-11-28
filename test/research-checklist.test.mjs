@@ -389,3 +389,36 @@ test("non-PRISMA checklist matches manuscript paragraphs when runs and protocol 
   assert.equal(byNum(filled, "15*").status, "auto");
   assert.equal(byNum(filled, "5").status, "missing");
 });
+
+test("PRISMA RoB deduplicates identical assessor rows and STROBE Discussion aliases match without falsely claiming Funding", function () {
+  const prismaRob = checklistFrom("prisma2020", "PRISMA 2020", [
+    ["Results", "18", "Risk of bias in studies", "Present risk of bias judgments.", "rob"]
+  ]);
+  const dupRob = CHECK.fill(prismaRob, {
+    rob: [
+      { citation: "PMID 23023559", tool: "rob2", overall: "low" },
+      { citation: "PMID 23023559", tool: "rob2", overall: "low" },
+      { citation: "PMID 35241023", tool: "rob2", overall: "some_concerns" }
+    ]
+  });
+  const r18 = byNum(dupRob, "18");
+  assert.equal(r18.status, "auto");
+  assert.equal(r18.filled.split("PMID 23023559").length - 1, 1, "identical RoB row appears once");
+  assert.ok(r18.filled.indexOf("PMID 35241023: some_concerns (rob2).") !== -1);
+
+  const strobeDisc = checklistFrom("strobe", "STROBE", [
+    ["Discussion", "18", "Key results", "Summarize the main findings.", "manuscript"],
+    ["Discussion", "19", "Limitations", "Discuss limitations.", "manuscript"],
+    ["Other information", "22", "Funding", "State funding sources.", "manuscript"]
+  ]);
+  const discFilled = CHECK.fill(strobeDisc, {
+    manuscript: {
+      sections: [
+        { heading: "Discussion", paragraphs: ["In this cohort, age and creatinine predicted mortality."] }
+      ]
+    }
+  });
+  assert.equal(byNum(discFilled, "18").status, "auto");
+  assert.equal(byNum(discFilled, "19").status, "auto");
+  assert.equal(byNum(discFilled, "22").status, "partial", "Funding should not be falsely marked auto from Discussion");
+});

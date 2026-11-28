@@ -106,8 +106,9 @@ function capAbstract(s) {
   const t = String(s || "").replace(/\s+/g, " ").trim();
   return t.length > ABSTRACT_CAP ? t.slice(0, ABSTRACT_CAP) : t;
 }
+const TAG_RE = /<(?:!--[\s\S]*?--|[!?][^>]*|\/?[a-zA-Z][a-zA-Z0-9:_-]*(?:\s[^>]*)?\/?)>/g;
 function stripTags(s) {
-  return String(s || "").replace(/<[^>]*>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  return String(s || "").replace(TAG_RE, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#39;/g, "'").replace(/&amp;/g, "&")
     .replace(/\s+/g, " ").trim();
 }

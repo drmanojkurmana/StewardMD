@@ -181,6 +181,124 @@
     return out;
   }
 
+  var CHECKLIST_MODEL_LABELS = {
+    fixed: "fixed-effect",
+    random_dl: "random-effects (DerSimonian-Laird)",
+    random_reml: "random-effects (REML)"
+  };
+  var CHECKLIST_TEST_LABELS = {
+    wald: "Wald",
+    knha: "Knapp-Hartung"
+  };
+
+  function sectionsHaveTokens(secs) {
+    var i, s, t;
+    if (!secs || !secs.length) return false;
+    for (i = 0; i < secs.length; i++) {
+      s = secs[i];
+      if (!s) continue;
+      t = typeof s.text === "string" ? s.text : (s.paragraphs ? s.paragraphs.join("\n") : "");
+      if (t.indexOf("{{run:") !== -1) return true;
+    }
+    return false;
+  }
+
+  function formatChecklistRunField(fieldPath, val) {
+    if (val == null) return "";
+    var parts = String(fieldPath).split(".");
+    var last = parts[parts.length - 1];
+    if (last === "model") return CHECKLIST_MODEL_LABELS[String(val)] || String(val);
+    if (last === "test") return CHECKLIST_TEST_LABELS[String(val)] || String(val);
+    if (typeof val === "number") {
+      if (last === "p" || last === "pValue" || last === "p_value" || last === "pval") {
+        if (val < 0.001) return "< .001";
+        if (val > 0.999) return "> .999";
+        return val.toFixed(3).replace(/^0/, "");
+      }
+      if (last === "i2" || last === "i_squared") return val.toFixed(1) + "%";
+      if (last === "k" || last === "studies" || last === "n" || last === "total" || last === "participants" || last === "df") {
+        return String(Math.round(val));
+      }
+      return val.toFixed(2);
+    }
+    return String(val);
+  }
+
+  function runLookupValue(run, field) {
+    var res = run && run.result;
+    if (!res) return undefined;
+    if (res[field] !== undefined && res[field] !== null) return res[field];
+    var measure = run.measure || (run.manifest && run.manifest.measure) || "";
+    var ratio = measure === "RR" || measure === "OR" || measure === "HR";
+    var pooled = res.pooled || {};
+    var het = res.heterogeneity || {};
+    var v;
+    if (field === "estimate" || field === "effect" || field === "pooled.effect") {
+      v = pooled.effect;
+      return v == null ? undefined : (ratio ? Math.exp(v) : v);
+    }
+    if (field === "ciLower" || field === "pooled.ciLower") {
+      v = pooled.ciLower;
+      return v == null ? undefined : (ratio ? Math.exp(v) : v);
+    }
+    if (field === "ciUpper" || field === "pooled.ciUpper") {
+      v = pooled.ciUpper;
+      return v == null ? undefined : (ratio ? Math.exp(v) : v);
+    }
+    if (field === "i2" || field === "heterogeneity.i2" || field === "i_squared") return het.i2 == null ? undefined : het.i2;
+    if (field === "tau2" || field === "heterogeneity.tau2") return het.tau2 == null ? undefined : het.tau2;
+    if (field === "q" || field === "heterogeneity.q") return het.q == null ? undefined : het.q;
+    if (field === "df" || field === "heterogeneity.df") return het.df == null ? undefined : het.df;
+    if (field === "k" || field === "studies") return res.weights ? res.weights.length : undefined;
+    if (field === "p" || field === "pooled.p") return pooled.p == null ? undefined : pooled.p;
+    return undefined;
+  }
+
+  function resolveChecklistText(text, tokensMap, runsList) {
+    var s = String(text == null ? "" : text);
+    if (s.indexOf("{{run:") === -1) return s;
+    s = s.replace(/(\{\{run:([A-Za-z0-9_-]+)[:.]test\}\})\s*=\s*\{\{run:\2[:.](?:estimate|effect)\}\}/g, "$1");
+    s = s.replace(/\{\{run:([A-Za-z0-9_-]+)[:.]([A-Za-z0-9_.]+)\}\}/g, function (match, runId, field) {
+      var map = tokensMap || {};
+      var entry = map[runId + "." + field] || map[runId + ":" + field];
+      if (entry != null) {
+        if (typeof entry === "object" && entry.formatted) return String(entry.formatted);
+        var rawVal = typeof entry === "object" ? entry.value : entry;
+        var f1 = formatChecklistRunField(field, rawVal);
+        if (f1) return f1;
+      }
+      var i, r, val;
+      if (runsList && runsList.length) {
+        for (i = 0; i < runsList.length; i++) {
+          r = runsList[i];
+          if (r && r.id === runId) {
+            val = runLookupValue(r, field);
+            if (val !== undefined && val !== null) return formatChecklistRunField(field, val);
+          }
+        }
+      }
+      return match;
+    });
+    return s;
+  }
+
+  function resolveChecklistSections(secs, tokensMap, runsList) {
+    var out = [], i, s, copy, j, paras;
+    for (i = 0; i < secs.length; i++) {
+      s = secs[i];
+      if (!s) continue;
+      copy = { id: s.id, heading: s.heading, level: s.level };
+      if (typeof s.text === "string") copy.text = resolveChecklistText(s.text, tokensMap, runsList);
+      if (s.paragraphs && s.paragraphs.length) {
+        paras = [];
+        for (j = 0; j < s.paragraphs.length; j++) paras.push(resolveChecklistText(s.paragraphs[j], tokensMap, runsList));
+        copy.paragraphs = paras;
+      }
+      out.push(copy);
+    }
+    return out;
+  }
+
   function loadGuideline(pid, gid, seq) {
     var base;
     var proj = activeProject();
@@ -214,10 +332,12 @@
       st.approved = !!approvalRecord(st.manual);
       st.approveError = "";
       /* A project with no manuscript yet is a normal state, not an error.
-       * Skip the request when the snapshot already carries the sections or a
-       * previous 404 already established there is nothing saved. */
-      var snapHasMan = nonEmptySections(st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.sections).length > 0;
-      if (snapHasMan || manuscriptMissing[apiPid]) return null;
+       * Skip the request when the snapshot already carries token-free sections
+       * or a previous 404 already established there is nothing saved. */
+      var snapSecsNow = nonEmptySections(st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.sections);
+      var snapHasMan = snapSecsNow.length > 0;
+      var snapNeedsTokens = sectionsHaveTokens(snapSecsNow);
+      if ((snapHasMan && !snapNeedsTokens) || manuscriptMissing[apiPid]) return null;
       return api("GET", "/v1/projects/" + encodeURIComponent(apiPid) + "/manuscript").then(function (m) {
         return m;
       }, function (err) {
@@ -228,9 +348,27 @@
         throw err;
       });
     }).then(function (manPart) {
-      var manObj, snapSecs, manSecs, chosenSecs, rawTitle;
-      if (seq !== st.seq) return;
-      manObj = (manPart && manPart.manuscript) || null;
+      if (seq !== st.seq) return null;
+      var manObj = (manPart && manPart.manuscript) || null;
+      var snapSecs = nonEmptySections(st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.sections);
+      var manSecs = nonEmptySections(manObj && manObj.sections);
+      var chosenSecs = snapSecs.length ? snapSecs : manSecs;
+      var tokensMap = (manObj && manObj.tokens) || (st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.tokens) || null;
+      if (!sectionsHaveTokens(chosenSecs)) return { manObj: manObj, runsList: null };
+      var resolvedPreview = resolveChecklistSections(chosenSecs, tokensMap, null);
+      if (!sectionsHaveTokens(resolvedPreview) || (proj && (proj.tutorial || proj.practice))) {
+        return { manObj: manObj, runsList: null };
+      }
+      return api("GET", "/v1/projects/" + encodeURIComponent(apiPid) + "/runs?limit=50").then(function (rRes) {
+        return { manObj: manObj, runsList: (rRes && rRes.runs) || [] };
+      }, function () {
+        return { manObj: manObj, runsList: null };
+      });
+    }).then(function (bundle) {
+      var manObj, runsList, snapSecs, manSecs, chosenSecs, rawTitle, tokensMap;
+      if (seq !== st.seq || !bundle) return;
+      manObj = bundle.manObj || null;
+      runsList = bundle.runsList || null;
       st.manuscript = manObj;
       rawTitle = (manObj && manObj.title) ||
         (st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.title) ||
@@ -241,6 +379,10 @@
       snapSecs = nonEmptySections(st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.sections);
       manSecs = nonEmptySections(manObj && manObj.sections);
       chosenSecs = snapSecs.length ? snapSecs : manSecs;
+      tokensMap = (manObj && manObj.tokens) || (st.snapshot && st.snapshot.manuscript && st.snapshot.manuscript.tokens) || null;
+      if (sectionsHaveTokens(chosenSecs)) {
+        chosenSecs = resolveChecklistSections(chosenSecs, tokensMap, runsList);
+      }
       if (chosenSecs.length || st.manuscriptTitle) {
         st.snapshot.manuscript = {
           title: st.manuscriptTitle,

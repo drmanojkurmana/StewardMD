@@ -917,4 +917,45 @@ describe("research ai draft", { concurrency: false, skip: SKIP }, () => {
     assert.ok(sys.includes("STROBE"), "system prompt mentions STROBE");
     assert.ok(sys.includes("Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI"), "system prompt suppresses trial-only items");
   });
+
+  test("manuscript_draft passes RoB, GRADE, and search summaries for systematic reviews without leaking run values", async () => {
+    const env = freshEnv();
+    fundWallet(env, "alice@example.com", 100);
+    const project = await makeProject(env);
+    const pid = project.id;
+    const study = await makeStudy(env, pid);
+    const now = Date.now();
+    sql(env).prepare("INSERT INTO research_runs (id,project_id,measure,result_json,created_by,created_ts) VALUES ('r1',?,'RR',?,'u-alice',?)")
+      .run(pid, JSON.stringify({ effect: 0.83, i2: 12.4 }), now);
+    sql(env).prepare("INSERT INTO research_search_runs (id,project_id,database,query,result_count,created_by,created_ts) VALUES ('sr1',?,'pubmed','txa',97,'u-alice',?)")
+      .run(pid, now);
+    sql(env).prepare("INSERT INTO research_rob_assessments (id,project_id,study_id,tool,assessor_uid,overall,created_ts) VALUES ('rb1',?,?,'rob2','u-alice','low',?)")
+      .run(pid, study.id, now);
+    sql(env).prepare("INSERT INTO research_grade_assessments (id,project_id,run_id,outcome,design,result_json,created_ts,updated_ts) VALUES ('gr1',?,'r1','Postpartum haemorrhage','rct',?,?,?)")
+      .run(pid, JSON.stringify({ certainty: "moderate" }), now, now);
+
+    resetLlm(async () => JSON.stringify({
+      title: "TXA for PPH",
+      sections: [
+        { id: "abstract", heading: "Abstract", text: "Pooled {{run:r1.effect}} across trials." },
+        { id: "introduction", heading: "Introduction", text: "PPH is a major complication." },
+        { id: "methods", heading: "Methods", text: "PubMed returned 97 records; RoB 2 and GRADE were assessed." },
+        { id: "results", heading: "Results", text: "Pooled {{run:r1.effect}}, heterogeneity {{run:r1.i2}}." },
+        { id: "discussion", heading: "Discussion", text: "Evidence certainty was moderate." }
+      ]
+    }));
+    const res = await call(env, "POST", "v1/projects/" + pid + "/ai-draft", "tok-alice", {
+      task: "manuscript_draft",
+      input: { title: "TXA for PPH", studyType: "systematic_review" }
+    });
+    assert.equal(res.http, 200, JSON.stringify(res));
+    const promptSent = llm.calls[0].parts[0].text;
+    const sysSent = llm.calls[0].opts.system || "";
+    assert.ok(promptSent.includes("pubmed (97 records)"));
+    assert.ok(promptSent.includes("Smith 2020: low (rob2)"));
+    assert.ok(promptSent.includes("Postpartum haemorrhage: moderate"));
+    assert.ok(sysSent.includes("Never pair test and estimate tokens with '='"));
+    assert.equal(promptSent.includes("0.83"), false);
+    assert.equal(promptSent.includes("12.4"), false);
+  });
 });

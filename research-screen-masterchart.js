@@ -1269,7 +1269,7 @@
         if (cox && cox.warnings) warnings = warnings.concat(cox.warnings);
         var ok = !!(km && km.ok);
         var paragraph = survivalParagraph(cox, f.event);
-        mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, warnings: warnings, paragraph: paragraph, onDevice: true };
+        mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, sgroup: f.sgroup || "", warnings: warnings, paragraph: paragraph, onDevice: true };
         mc.stage = "results";
         draw();
       });
@@ -1301,7 +1301,7 @@
     }
     var ok = !!(km && km.ok);
     var paragraph = survivalParagraph(cox, f.event);
-    mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, warnings: warnings, paragraph: paragraph };
+    mc.results = { kind: "survival", ok: ok, km: km, lr: lr, cox: cox, sgroup: f.sgroup || "", warnings: warnings, paragraph: paragraph };
     mc.stage = "results";
     draw();
   }
@@ -1585,12 +1585,13 @@
   }
 
   function survivalText(r) {
-    var lines = ["Time to event (survival analysis)."];
+    var lines = ["Time to event (survival analysis)" + (r.sgroup ? (" grouped by " + r.sgroup) : "") + "."];
     if (r.km && r.km.groups) {
       for (var i = 0; i < r.km.groups.length; i++) {
         var g = r.km.groups[i];
         var med = g.median && g.median.value != null ? fmt(g.median.value, 1) : "not reached";
-        lines.push(g.name + ": n = " + g.n + ", events = " + g.nEvents + ", median survival " + med);
+        var glabel = (r.sgroup && g.name !== "All") ? (r.sgroup + " = " + g.name) : g.name;
+        lines.push(glabel + ": n = " + g.n + ", events = " + g.nEvents + ", median survival " + med);
       }
     }
     if (r.lr && r.lr.ok && r.lr.p != null) lines.push("Log-rank " + pStr(r.lr.p));

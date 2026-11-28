@@ -770,8 +770,14 @@
   }
 
   function fillGradeMethod(view) {
-    var i, lines = [];
-    for (i = 0; i < view.grade.length; i++) if (view.grade[i].method) lines.push(view.grade[i].outcome ? (view.grade[i].outcome + ": " + view.grade[i].method + ".") : (view.grade[i].method + "."));
+    var i, lines = [], g, text;
+    for (i = 0; i < view.grade.length; i++) {
+      g = view.grade[i];
+      if (g.method) text = g.method;
+      else if (g.certainty) text = "GRADE certainty assessment (" + g.certainty + ")";
+      else text = "";
+      if (text) lines.push(g.outcome ? (g.outcome + ": " + text + ".") : (text + "."));
+    }
     if (lines.length) return pack("auto", joinParts(lines), ["Certainty method is stored."]);
     if (view.grade.length) return pack("partial", "", ["GRADE rows are stored, but the method is not named."]);
     return pack("missing", "", ["No certainty method is stored."]);
@@ -829,12 +835,16 @@
   }
 
   function fillRobResults(view) {
-    var need = [], have = {}, i, row, lines = [], gaps = [], covered = 0;
+    var need = [], have = {}, seenLine = {}, i, row, lines = [], gaps = [], covered = 0, lineKey;
     for (i = 0; i < view.rob.length; i++) {
       row = view.rob[i];
       if (row.overall) {
         have[low(row.citation)] = 1;
-        lines.push((row.citation || "Study") + ": " + row.overall + (row.tool ? (" (" + row.tool + ")") : "") + ".");
+        lineKey = low(row.citation) + "|" + low(row.overall) + "|" + low(row.tool);
+        if (!seenLine[lineKey]) {
+          seenLine[lineKey] = 1;
+          lines.push((row.citation || "Study") + ": " + row.overall + (row.tool ? (" (" + row.tool + ")") : "") + ".");
+        }
       }
     }
     for (i = 0; i < view.extractions.length; i++) {
@@ -1106,14 +1116,26 @@
       return ["introduction", "background", "rationale"];
     }
     if (tk.indexOf("abstract") !== -1) return ["abstract"];
-    if (tk.indexOf("discussion") !== -1 || tk.indexOf("take home") !== -1 || tk.indexOf("conclusion") !== -1) {
+    if (tk.indexOf("discussion") !== -1 || tk.indexOf("take home") !== -1 || tk.indexOf("conclusion") !== -1 ||
+        tk.indexOf("key result") !== -1 || tk.indexOf("limitation") !== -1 ||
+        tk.indexOf("interpretation") !== -1 || tk.indexOf("generalisability") !== -1 ||
+        tk.indexOf("generalizability") !== -1) {
       return ["discussion", "conclusion"];
     }
-    if (tk.indexOf("study design") !== -1 || tk.indexOf("sample size") !== -1 || tk.indexOf("study size") !== -1 || tk.indexOf("statistical") !== -1) {
+    if (tk.indexOf("study design") !== -1 || tk.indexOf("sample size") !== -1 || tk.indexOf("study size") !== -1 ||
+        tk.indexOf("statistical") !== -1 || tk.indexOf("setting") !== -1 || tk.indexOf("variable") !== -1 ||
+        tk.indexOf("data source") !== -1) {
       return ["methods"];
     }
-    if (tk.indexOf("outcome") !== -1 || tk.indexOf("main result") !== -1 || tk.indexOf("synthesis") !== -1) {
+    if (tk.indexOf("participant") !== -1) {
+      return low(item && item.section).indexOf("result") !== -1 ? ["results", "findings"] : ["methods"];
+    }
+    if (tk.indexOf("outcome") !== -1 || tk.indexOf("main result") !== -1 || tk.indexOf("synthesis") !== -1 ||
+        tk.indexOf("descriptive data") !== -1) {
       return ["results", "findings"];
+    }
+    if (tk.indexOf("funding") !== -1) {
+      return ["funding", "support", "acknowledg"];
     }
     return [];
   }

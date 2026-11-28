@@ -303,10 +303,11 @@ function xmlBlock(xml, tag) {
   const m = String(xml || "").match(new RegExp("<" + tag + "\\b[^>]*>([\\s\\S]*?)</" + tag + ">", "i"));
   return m ? m[1] : "";
 }
+const XML_TAG_RE = /<(?:!--[\s\S]*?--|[!?][^>]*|\/?[a-zA-Z][a-zA-Z0-9:_-]*(?:\s[^>]*)?\/?)>/g;
 function xmlPlain(xml, tag) {
   const inner = xmlBlock(xml, tag);
   if (!inner) return "";
-  return decodeXml(inner.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+  return decodeXml(inner.replace(XML_TAG_RE, " ")).replace(/\s+/g, " ").trim();
 }
 function xmlAll(xml, tag) {
   const re = new RegExp("<" + tag + "\\b[^>]*>([\\s\\S]*?)</" + tag + ">", "gi");
@@ -314,7 +315,7 @@ function xmlAll(xml, tag) {
   let m;
   const src = String(xml || "");
   while ((m = re.exec(src))) {
-    const text = decodeXml(m[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+    const text = decodeXml(m[1].replace(XML_TAG_RE, " ")).replace(/\s+/g, " ").trim();
     if (text) out.push(text);
   }
   return out;

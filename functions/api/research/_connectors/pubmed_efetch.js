@@ -29,8 +29,9 @@ function decodeEntities(s) {
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'").replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 }
+const TAG_RE = /<(?:!--[\s\S]*?--|[!?][^>]*|\/?[a-zA-Z][a-zA-Z0-9:_-]*(?:\s[^>]*)?\/?)>/g;
 function stripTags(s) {
-  return decodeEntities(String(s).replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+  return decodeEntities(String(s).replace(TAG_RE, " ")).replace(/\s+/g, " ").trim();
 }
 function tagList(block, re) {
   const out = [];

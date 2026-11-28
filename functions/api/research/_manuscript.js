@@ -110,14 +110,28 @@ function sectionGated(section, names) {
   const heading = String(section.heading || "").toLowerCase();
   return names.some((n) => id.indexOf(n) >= 0 || heading.indexOf(n) >= 0);
 }
+const MODEL_LABELS = {
+  fixed: "fixed-effect",
+  random_dl: "random-effects (DerSimonian-Laird)",
+  random_reml: "random-effects (REML)",
+};
+const TEST_LABELS = {
+  wald: "Wald",
+  knha: "Knapp-Hartung",
+};
 function formatP(p) {
   if (p < 0.001) return "< .001";
   if (p > 0.999) return "> .999";
   return p.toFixed(3).replace(/^0/, "");
 }
 function formatField(fieldPath, value) {
-  if (typeof value !== "number" || !Number.isFinite(value)) return null;
   const last = String(fieldPath).split(".").pop();
+  if (typeof value === "string") {
+    if (last === "model") return MODEL_LABELS[value] || value;
+    if (last === "test") return TEST_LABELS[value] || value;
+    return null;
+  }
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
   if (last === "p" || last === "pValue" || last === "p_value" || last === "pval") return formatP(value);
   if (last === "i2" || last === "i_squared") return value.toFixed(1) + "%";
   if (INT_FIELDS[last]) return String(Math.round(value));

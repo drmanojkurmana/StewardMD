@@ -66,6 +66,11 @@
     { id: "discussion", label: "Discussion", hint: "What the findings mean, their strengths and limits." }
   ];
 
+  var PRIMARY_IMRAD_HINTS = {
+    methods: "Study design, setting, participants, variables, and statistical analysis.",
+    results: "Participant characteristics and main study findings."
+  };
+
   var EXTRA_SECTION_META = {
     title: { label: "Title Page", hint: "Concise title with study design or 'a case report'." },
     casePresentation: { label: "Case Presentation", hint: "De-identified patient story, examination, labs, imaging, and course." },
@@ -164,10 +169,14 @@
     var secs = (man && man.sections) || [];
     var useOnlyMan = isCaseProject(proj);
     var i;
+    var isPrimary = isPrimaryStudyType(proj);
     if (!useOnlyMan) {
       for (i = 0; i < IMRAD_SECTIONS.length; i++) {
-        seen[IMRAD_SECTIONS[i].id] = true;
-        items.push(IMRAD_SECTIONS[i]);
+        var baseItem = IMRAD_SECTIONS[i];
+        seen[baseItem.id] = true;
+        items.push((isPrimary && PRIMARY_IMRAD_HINTS[baseItem.id])
+          ? { id: baseItem.id, label: baseItem.label, hint: PRIMARY_IMRAD_HINTS[baseItem.id] }
+          : baseItem);
       }
     }
     for (i = 0; i < secs.length; i++) {
@@ -2112,11 +2121,32 @@
     }
     var list = [];
     if (Array.isArray(secs)) {
-      list = secs;
+      list = secs.slice();
     } else if (typeof secs === "object") {
       var keys = Object.keys(secs);
       for (var k = 0; k < keys.length; k++) {
         list.push({ id: keys[k], heading: keys[k].charAt(0).toUpperCase() + keys[k].slice(1), text: secs[keys[k]] });
+      }
+    }
+    if (Array.isArray(d.references) && d.references.length) {
+      st.manuscript.references = d.references.slice();
+      var hasRefSec = false;
+      for (var rci = 0; rci < list.length; rci++) {
+        if (list[rci] && String(list[rci].id || "").toLowerCase() === "references" && String(list[rci].text || "").trim()) {
+          hasRefSec = true;
+          break;
+        }
+      }
+      if (!hasRefSec) {
+        var refLines = [];
+        for (var rli = 0; rli < d.references.length; rli++) {
+          var rf = d.references[rli];
+          var rtxt = typeof rf === "string" ? rf : (rf && (rf.citation || rf.title || rf.key));
+          if (rtxt) refLines.push((rli + 1) + ". " + rtxt);
+        }
+        if (refLines.length) {
+          list.push({ id: "references", heading: "References", text: refLines.join("\n") });
+        }
       }
     }
     var draftedHeadings = [];
@@ -2318,8 +2348,15 @@
   }
 
   /* Section text with every token replaced by its resolved value. */
+  function normalizePairedTokens(text) {
+    return String(text || "").replace(
+      /(\{\{run:([A-Za-z0-9_-]+)[:.]test\}\})\s*=\s*\{\{run:\2[:.](?:estimate|effect)\}\}/g,
+      "$1"
+    );
+  }
+
   function plainText(text) {
-    var out = String(text || "").replace(TOKEN_RE, function (m, runId, field) {
+    var out = normalizePairedTokens(text).replace(TOKEN_RE, function (m, runId, field) {
       var r = resolveToken(runId, field);
       return r.resolved ? r.formatted : "[result pending]";
     });
@@ -2350,6 +2387,7 @@
    * serialiser can reproduce the source text byte for byte. */
   function buildEditorHtml(rawText) {
     if (!rawText) return "";
+    rawText = normalizePairedTokens(rawText);
     var re = /\{\{run:([A-Za-z0-9_-]+)[:.]([A-Za-z0-9_.]+)\}\}/g;
     var last = 0;
     var parts = [];
@@ -4233,6 +4271,8 @@
     _openPoConfirm: openPoConfirm,
     _sortSections: sortSections,
     _resolveToken: resolveToken,
+    _plainText: plainText,
+    _applyManuscriptDraft: applyManuscriptDraft,
     _findRun: findRun,
     _sectionSidebarItems: sectionSidebarItems,
     _startManuscriptDraft: startManuscriptDraft,

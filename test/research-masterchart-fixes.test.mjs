@@ -54,6 +54,14 @@ test("masterchart survivalText avoids double 'p = p =' and survival summary cove
   const src = readFileSync(repo + "research-screen-masterchart.js", "utf8");
   assert.equal(src.indexOf("Log-rank p = "), -1, "no double p = prefix before pStr()");
   assert.ok(src.includes("Log-rank \" + pStr(r.lr.p)"), "Log-rank uses single pStr prefix");
+  assert.ok(src.includes("grouped by \" + r.sgroup"), "survivalText names the grouping variable");
   assert.ok(src.includes("function survivalParagraph(cox, eventName)"), "shared survivalParagraph helper exists");
   assert.ok(src.includes("riskFactor: true"), "survivalParagraph sets riskFactor: true");
+});
+
+test("primary study types show primary-study Methods and Results hints instead of meta-analysis wording", () => {
+  const src = readFileSync(repo + "research-screen-manuscript.js", "utf8");
+  assert.ok(src.includes("PRIMARY_IMRAD_HINTS"), "primary IMRAD hints table defined");
+  assert.ok(src.includes("Study design, setting, participants, variables, and statistical analysis."), "primary Methods hint present");
+  assert.ok(src.includes("Participant characteristics and main study findings."), "primary Results hint present");
 });
