@@ -177,7 +177,7 @@ try {
   await ev("(function(){try{['smd_research_state_v1','smd_rmd_topic_intake_v1','smd_rmd_topic_intake_v1_" + PID + "','smd_research_plan_" + PID + "','smd_rmd_topic_v1_" + PID + "','smd_rmd_thesis_timeline_v1_" + PID + "','smd_rmd_help','smd_rmd_seen'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}})()");
   await call("Page.navigate", { url: "http://localhost:" + PORT + "/?research=1" });
   ok("modules load", await until("!!(window.SMD_RESEARCH && SMD_RESEARCH.screens && SMD_RESEARCH.screens.topic)", 20000));
-  ok("new screen has a cache-busted tag", await ev("(function(){var s=document.querySelector('script[src*=\"research-screen-topic.js\"]');return !!s && /[?&]v=scip4/.test(s.getAttribute('src'))})()"));
+  ok("new screen has a cache-busted tag", await ev("(function(){var s=document.querySelector('script[src*=\"research-screen-topic.js\"]');return !!s && /[?&]v=scip5/.test(s.getAttribute('src'))})()"));
   ok("timeline module and screen load", await ev("!!(SMD_RESEARCH.timeline && SMD_RESEARCH.screens.timeline && SMD_RESEARCH.openWhySheet)"));
 
   await ev("(function(){var s={activeProjectId:'" + PID + "',projects:[{id:'" + PID + "',serverId:'" + PID + "',title:'My thesis project',studyType:'Thesis topic search',role:'owner'}]};localStorage.setItem('smd_research_state_v1',JSON.stringify(s));if(SMD_RESEARCH.store&&SMD_RESEARCH.store.init)SMD_RESEARCH.store.init();return 1})()");

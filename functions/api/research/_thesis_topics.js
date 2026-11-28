@@ -13,7 +13,7 @@ import sampleSize from "../../../research-samplesize.js";
 import { runUserAi, extractJson } from "./_suggest.js";
 import { countAndTop } from "./_connectors/europepmc.js";
 import { fetchRecords as pubmedSummaries } from "./_connectors/pubmed.js";
-import { JOURNAL_SEED } from "./_journals.js";
+import { JOURNALS_CATALOGUE } from "./_journals.js";
 
 const MAX_TOPICS = 5;
 const MIN_TOPICS = 3;
@@ -83,10 +83,28 @@ function intakeLines(intake) {
   ];
 }
 
+/* The patient count is a hard ceiling, and resources are not negotiable. The
+ * guide rejects a topic that needs tests the student cannot order or more
+ * patients than they can see before submission, so the model is told the
+ * arithmetic before it proposes anything. */
+function feasibilityRule(intake) {
+  const capacity = intake.monthlyCases * intake.monthsLeft;
+  return "You can see about " + capacity + " patients in " + intake.monthsLeft + " months. " +
+    "Do not propose a sample that needs more than that. " +
+    (intake.monthsLeft < 6
+      ? "With less than 6 months left, prefer a short cross-sectional study and choose a precision that fits these numbers. "
+      : "") +
+    (intake.resources.lab ? "" : "No lab tests are available: do not build the question on blood tests, cultures, histopathology or other laboratory results. ") +
+    (intake.resources.imaging ? "" : "No imaging is available: do not require scans. ") +
+    (intake.resources.funding === "none" ? "There is no funding: do not require paid tests or equipment. " : "") +
+    "monthsNeeded must fit inside the time left.";
+}
+
 export function buildPrompt(intake) {
   return "Intake:\n" + intakeLines(intake).join("\n") +
     "\n\nPropose " + MIN_TOPICS + " feasible thesis topics (a fourth or fifth only if each stays short). " +
     "Each must be answerable with the patients and resources above in the time left. " +
+    feasibilityRule(intake) + " " +
     "Use plain English. Do not name any paper, author, journal, DOI or PMID: the server verifies the literature separately. " +
     "searchQuery must be 3 to 8 plain literature keywords only (no quotes, brackets, boolean words, dates or names). " +
     "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or} or correlation {r}. " +
@@ -106,8 +124,9 @@ export function buildTopUpPrompt(intake, acceptedTitles, rejectedTitles, need) {
     "\n\n" + avoid.join("\n") +
     "\n\nPropose exactly " + Math.max(1, need) + " new feasible thesis topics. " +
     "Do not repeat any title above and do not suggest a near copy of a rejected title. " +
-    "Use broader but still specific literature keywords so real papers exist. " +
+    "Use broader but still specific literature keywords so real papers exist, and use words likely to appear in paper titles. " +
     "Each must be answerable with the patients and resources above in the time left. " +
+    feasibilityRule(intake) + " " +
     "Use plain English. Do not name any paper, author, journal, DOI or PMID: the server verifies the literature separately. " +
     "searchQuery must be 2 to 5 plain literature keywords only (no quotes, brackets, boolean words, dates or names). " +
     "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or} or correlation {r}. " +
@@ -145,6 +164,7 @@ export function buildRefinePrompt(intake, topic, mode, newOutcome) {
     "\n\n" + current +
     "\n\n" + change +
     "\n\nPropose 1 or 2 refined topics. Each must be answerable with the patients and resources above in the time left. " +
+    feasibilityRule(intake) + " " +
     "Use plain English. Do not name any paper, author, journal, DOI or PMID: the server verifies the literature separately. " +
     "searchQuery must be 3 to 8 plain literature keywords only (no quotes, brackets, boolean words, dates or names). " +
     "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or} or correlation {r}. " +
@@ -259,29 +279,99 @@ export function feasibilityScore(needed, capacity) {
   return 12;
 }
 
-function overlapScore(words, scope) {
-  let hits = 0;
-  for (const w of words) {
-    if (!w || w.length < 4) continue;
-    if (scope.some((s) => String(s).toLowerCase().indexOf(w) >= 0)) hits++;
-  }
-  return hits;
+/* Journals a first-time Indian thesis author can realistically target. The
+ * catalogue is the same record set the Journals screen uses. Top-tier general
+ * journals are excluded: a beginner's 200-patient ward study is desk-rejected
+ * there, and a guide would call that suggestion naive. Indian, PubMed-indexed,
+ * free-to-publish journals come first, with specialty matching on the journal
+ * specialty field. */
+const JOURNAL_STOP = {
+  medicine: true, medical: true, health: true, care: true, general: true, journal: true,
+  research: true, study: true, clinical: true, patient: true, patients: true, disease: true,
+  diseases: true, hospital: true, indian: true, thesis: true, project: true, want: true,
+  need: true, data: true, local: true, limited: true, available: true, district: true,
+  tertiary: true, private: true,
+};
+const HIGH_TIER = { nejm: true, thelancet: true, jama: true, thebmj: true, annals_internal_med: true };
+
+function journalWords(intake, gap) {
+  const text = (String(intake.speciality || "") + " " + String(intake.subInterest || "") + " " +
+    String(intake.freeText || "") + " " + String(gap || ""))
+    .toLowerCase().replace(/paediatr/g, "pediatr").replace(/[^a-z0-9]+/g, " ");
+  const seen = {};
+  return text.split(" ").filter((w) => {
+    if (w.length < 4 || JOURNAL_STOP[w] || seen[w]) return false;
+    seen[w] = true;
+    return true;
+  });
 }
 
 export function pickJournals(design, intake, gap, limit = 3) {
   const d = normDesign(design);
-  const words = (String(intake.speciality || "") + " " + String(intake.subInterest || "") + " " +
-    String(intake.freeText || "") + " " + String(gap || ""))
-    .toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const words = journalWords(intake, gap);
   const scored = [];
-  for (const j of JOURNAL_SEED) {
-    const designHit = (j.designs || []).indexOf(d) >= 0 || ((j.designs || []).indexOf("observational") >= 0 &&
-      ["cross_sectional", "cohort", "case_control", "diagnostic_accuracy"].indexOf(d) >= 0);
-    const score = overlapScore(words, j.scope || []) + (designHit ? 2 : 0);
-    if (score > 0) scored.push({ name: j.name, score });
-  }
-  scored.sort((a, b) => b.score - a.score || (a.name < b.name ? -1 : 1));
+  JOURNALS_CATALOGUE.forEach((j, idx) => {
+    if (HIGH_TIER[j.id] || j.indexedPubMed !== true) return;
+    const spec = String(j.specialty || "").toLowerCase().replace(/paediatr/g, "pediatr");
+    let specHits = 0;
+    for (const w of words) {
+      if (spec.indexOf(w) >= 0) specHits++;
+    }
+    const broad = /general|internal|family/.test(spec);
+    /* A cardiology or critical care journal is not a target for an unmatched
+     * topic; broad-scope journals are the honest fallback. */
+    if (!specHits && !broad) return;
+    let score = specHits * 5;
+    if (broad) score += 1;
+    if (j.isIndian) score += 4;
+    if (j.noFee) score += 2;
+    if (j.openAccess) score += 1;
+    if (j.indexedPubMed) score += 1;
+    const types = (j.articleTypes || []).join(" ").toLowerCase();
+    const wantsTrial = d === "rct" || d === "systematic_review";
+    if (wantsTrial ? /trial|research|original/.test(types) : /original|research|observational|study/.test(types)) score += 2;
+    scored.push({ name: j.name, score, idx });
+  });
+  scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
   return scored.slice(0, limit).map((x) => x.name);
+}
+
+/* Search ranking sometimes puts unrelated case reports in the top rows. A
+ * reading list is only useful if the titles are about the question, so at
+ * least half of the plain query words (minimum two) must appear in the title.
+ * This is a relevance filter on the same search, never a second search. */
+const STOP_WORDS = {
+  the: true, and: true, with: true, for: true, does: true, do: true, did: true,
+  "in": true, of: true, on: true, to: true, at: true, by: true, from: true,
+  vs: true, versus: true, among: true, between: true, after: true, before: true,
+  is: true, are: true, was: true, were: true, a: true, an: true, or: true,
+  how: true, what: true, whether: true, its: true, their: true,
+};
+
+export function queryWords(query) {
+  const seen = {};
+  return String(query || "").toLowerCase().split(/[^a-z0-9]+/).filter((w) => {
+    if (w.length < 3 || STOP_WORDS[w] || seen[w]) return false;
+    seen[w] = true;
+    return true;
+  });
+}
+
+export function relevantRecords(query, records) {
+  const words = queryWords(query);
+  if (!words.length) return [];
+  const need = Math.max(2, Math.ceil(words.length * 0.5));
+  const scored = [];
+  (records || []).forEach((r, i) => {
+    const title = String((r && r.title) || "").toLowerCase().replace(/<[^>]*>/g, " ");
+    let hits = 0;
+    for (const w of words) {
+      if (title.indexOf(w) >= 0) hits++;
+    }
+    if (hits >= need) scored.push({ r, hits, i });
+  });
+  scored.sort((a, b) => b.hits - a.hits || a.i - b.i);
+  return scored.map((x) => x.r);
 }
 
 function paperOf(r) {
@@ -392,7 +482,7 @@ async function checkPubmed(papers, env) {
   }
 }
 
-async function checkLiterature(topic, env) {
+export async function checkLiterature(topic, env) {
   const opts = epmcOpts(env);
   const recentFrom = new Date(Date.now() - 5 * 365.25 * 24 * 3600 * 1000).toISOString().slice(0, 10);
   let total = null;
@@ -402,7 +492,7 @@ async function checkLiterature(topic, env) {
   try {
     const head = await countAndTop(topic.searchQuery, {}, opts, 10);
     total = head.totalCount;
-    records = head.records;
+    records = relevantRecords(topic.searchQuery, head.records);
   } catch (e) {
     return null;
   }
@@ -473,6 +563,13 @@ export function scoreTopic(topic, evidence, intake) {
   };
 }
 
+const LAB_TEST = /\b(serum|plasma|culture|biopsy|histopatholog|haematolog|hematolog|elisa|pcr|blood test|urine test|swab)\b/i;
+const IMAGING = /\b(x-ray|ultrasound|computed tomography|ct scan|mri|imaging|radiograph)\b/i;
+
+function needsResource(items, pattern) {
+  return (items || []).some((x) => pattern.test(String(x || "")));
+}
+
 async function gradeCandidates(candidates, intake, check) {
   const topics = [];
   const dropped = [];
@@ -487,6 +584,29 @@ async function gradeCandidates(candidates, intake, check) {
       continue;
     }
     const scored = scoreTopic(topic, evidence, intake);
+    /* Two guide-level rejections happen here, before the card is shown: a
+     * topic with no usable sample size, and one that needs more patients than
+     * this person can see before submission. The all-time patient count is a
+     * ceiling, so it is safe to stop these topics outright. */
+    if (!scored.sampleSize || !scored.sampleSize.needed) {
+      dropped.push({ title: topic.title, reason: "No usable sample size could be calculated from the assumptions." });
+      continue;
+    }
+    if (scored.sampleSize.capacity && scored.sampleSize.needed > scored.sampleSize.capacity) {
+      dropped.push({
+        title: topic.title,
+        reason: "Needs " + scored.sampleSize.needed + " patients but only " + scored.sampleSize.capacity + " are likely in the time left.",
+      });
+      continue;
+    }
+    if (!intake.resources.lab && needsResource(topic.dataToCollect, LAB_TEST)) {
+      dropped.push({ title: topic.title, reason: "Needs a lab test that you said is not available." });
+      continue;
+    }
+    if (!intake.resources.imaging && needsResource(topic.dataToCollect, IMAGING)) {
+      dropped.push({ title: topic.title, reason: "Needs imaging that you said is not available." });
+      continue;
+    }
     topics.push(Object.assign({}, topic, {
       studyType: studyTypeFor(topic.design),
       evidence,

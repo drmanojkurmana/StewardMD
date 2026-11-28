@@ -341,7 +341,7 @@
     h.push(progressHtml());
     h.push('<p class="rmd-topic-small">Step ' + STEPS.length + ' of ' + STEPS.length + '</p>');
     h.push('<h2 class="rmd-topic-q">Ready to find topics?</h2>');
-    h.push('<p class="rmd-muted">We will propose 3 to 5 topics, then check real papers in Europe PMC before showing them. A topic is dropped if we cannot verify at least 2 PMIDs.</p>');
+    h.push('<p class="rmd-muted">We will propose 3 to 5 topics, then check real papers in Europe PMC and your patient numbers before showing them. A topic is dropped if we cannot verify at least 2 PMIDs or if it needs more patients than you can see in the time left.</p>');
     h.push('<button type="button" class="rmd-btn rmd-btn-quiet rmd-topic-why" data-rmd-topic="why" data-why="review">Why this matters</button>');
     if (st.busy) h.push('<p class="rmd-muted" role="status">Checking published papers in Europe PMC and PubMed. This can take up to two minutes.</p>');
     h.push('<div class="rmd-topic-review">');
@@ -625,7 +625,7 @@
     for (var i = 0; i < st.topics.length; i++) h.push(topicHtml(st.topics[i], i));
     if (st.dropped && st.dropped.length) {
       h.push('<div class="rmd-card"><p class="rmd-topic-small">' + st.dropped.length +
-        ' proposed topic(s) were dropped because fewer than 2 PMIDs could be verified. That is the safety rule, not an error.</p></div>');
+        ' proposed topic(s) were dropped because the published-paper or patient-number check did not pass. That is the safety rule, not an error.</p></div>');
     }
     return h.join("");
   }
@@ -773,7 +773,7 @@
         if (SMD.pricing && SMD.pricing.chargeMtFromResponse) mt = SMD.pricing.chargeMtFromResponse(res);
         st.lastCostMt = mt;
         if (!st.topics.length) {
-          st.error = { message: "No topic passed the published-paper check. Change your answers and try again." };
+          st.error = { message: "No topic passed the published-paper and patient-number checks. Change your answers and try again." };
         }
         draw();
       })
