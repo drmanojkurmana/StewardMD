@@ -13,6 +13,9 @@ test("every cue prep-buddy.js sends maps to a pack action, or is a loop change",
   const loops = new Set(["tense", "quiz"]);   // "quiz" is cue()'s first argument, not a kind
   for (const k of kinds) if (!loops.has(k)) assert.ok(P.cueAction(k, 50), "no action for cue " + k);
   assert.equal(P.cueAction("perfect"), "power");
+  assert.equal(P.cueAction("streak", 3), "streak");
+  assert.equal(P.cueAction("streak", 5), "power");   // 5 in a row: the celebration
+  assert.equal(P.cueAction("streak", 10), "power");
   assert.equal(P.cueAction("done", 90), "streak");
   assert.equal(P.cueAction("done", 60), "right");
   assert.equal(P.cueAction("done", 20), "wrong");

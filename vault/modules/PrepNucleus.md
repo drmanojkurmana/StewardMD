@@ -209,6 +209,11 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   beat, right/wrong decoded ahead, an action waits for its atlas. No repack. The real fix is a per-action VIDEO source
   (coherent 24 fps): prompts at `~/Desktop/Mascot-Video-Prompts.md`. Review motion with `FILM=<dir>` on
   `test/run-prep-mascot-pack-ui.mjs` (canvas every 33 ms).
+  **Celebrations (2026-11-29, owner: "power move when 5 are correct", "remove green screen, play on the MCQ screen"):**
+  5 in a row (every streak milestone from 5) and a perfect set play the power move. A pack with `manifest.cinema`
+  (Zenitsu v3, `tools/mascot/cinema.py`) plays it as a full-screen transparent video over the question (`.pmp-cine`,
+  HEVC+alpha on iOS, VP9+alpha elsewhere; only that one is downloaded), haptics on `cinema.beats`, tap skips, cues
+  ignored while it plays, reduced motion or a failed play falls back to the power atlas.
   Cue map (`cueAction`): right/back/pep > right, streak, wrong, slump, perfect > power (Hollow Purple, never cut
   short), done by % (80+ streak, 50+ right, else wrong), timeout > timeup, newq, beckon/calm/tap > hello; tense 1/2 =
   tense/panic loops (answers do not interrupt them); 60 s untouched = sleep (doze frames, then the z loop; a touch

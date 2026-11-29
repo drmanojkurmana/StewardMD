@@ -15,7 +15,8 @@ if (!dir || !fs.existsSync(path.join(dir, "manifest.json"))) { console.error("us
 const man = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"));
 if (!/^[a-z0-9-]{2,30}$/.test(man.id) || !(man.version > 0)) { console.error("manifest needs id and version"); process.exit(2); }
 const prefix = `mascots/${man.id}/${man.version}/`;
-const files = ["manifest.json", "thumb.webp", ...Object.values(man.actions).map((a) => a.file)];
+const files = ["manifest.json", "thumb.webp", ...Object.values(man.actions).map((a) => a.file),
+  ...(man.cinema ? [man.cinema.webm.file, man.cinema.mp4.file] : [])];   // the full-screen celebration (tools/mascot/cinema.py)
 for (const f of files) if (!fs.existsSync(path.join(dir, f))) { console.error("missing " + f); process.exit(2); }
 
 const wcfg = os.homedir() + "/Library/Preferences/.wrangler/config/default.toml";
@@ -26,7 +27,7 @@ const API = `https://api.cloudflare.com/client/v4/accounts/${A}/r2/buckets/stewa
 const H = { Authorization: `Bearer ${readTok()}` };
 // A wrangler login token lasts about an hour: on a 401/403 refresh it and read it again.
 function refresh() { if (process.env.CLOUDFLARE_API_TOKEN) return; try { execSync("npx wrangler whoami", { stdio: "ignore" }); } catch (e) {} H.Authorization = `Bearer ${readTok()}`; }
-const type = (f) => (f.endsWith(".json") ? "application/json" : "image/webp");
+const type = (f) => (f.endsWith(".json") ? "application/json" : f.endsWith(".webm") ? "video/webm" : f.endsWith(".mp4") ? "video/mp4" : "image/webp");
 
 async function have() {
   const r = await fetch(`${API}?prefix=${encodeURIComponent(prefix)}&per_page=1000`, { headers: H });
