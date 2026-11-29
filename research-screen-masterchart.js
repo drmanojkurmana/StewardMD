@@ -3041,19 +3041,29 @@
           }
           headers.push("p");
           var rows = [];
+          var hasMedian = false, hasMean = false;
           for (i = 0; i < t.rows.length; i++) {
             var row = t.rows[i];
+            if (row && row.type === "numeric") {
+              if (/mean/i.test(row.label || "")) hasMean = true;
+              else hasMedian = true;
+            }
             var cells = [t1Label(row), row.overall || ""];
             for (c = 0; c < (row.cells || []).length; c++) cells.push(row.cells[c] || "");
             cells.push(pStr(row.p));
             rows.push(cells);
           }
+          var fnParts = [];
+          if (hasMedian && hasMean) fnParts.push("Continuous variables are presented as median (IQR) or mean +/- SD as appropriate");
+          else if (hasMean) fnParts.push("Continuous variables are presented as mean +/- SD");
+          else if (hasMedian) fnParts.push("Continuous variables are presented as median (IQR)");
+          fnParts.push("categorical variables as n (%).");
           tables.push({
             id: "table1",
             caption: "Baseline characteristics stratified by " + humanColumnLabel(r1.group) + " (n = " + total + ").",
             headers: headers,
             rows: rows,
-            footnotes: ["Continuous variables are presented as median (IQR) or mean +/- SD as appropriate; categorical variables as n (%)."]
+            footnotes: [fnParts.join("; ")]
           });
         });
       })(map.table1);

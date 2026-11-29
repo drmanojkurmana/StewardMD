@@ -481,3 +481,57 @@ test("D6 checklist fixes: latestRunsByMeasure avoids 5x run duplication and doc-
   const titleHtml = doc.sections[0].subheadings.map((s) => s.html).join(" ");
   assert.ok(!titleHtml.includes("europe_pmc") && !titleHtml.includes("Sentilhes"), "References and Appendix are not scattered into Title subheading: " + titleHtml);
 });
+
+test("D6 checklist precision: PRISMA 24a aligns with Methods placeholder, PRISMA 17 prints real values + qualitative studies, and STROBE 16b/16c resist false matches", () => {
+  const prismaMini = {
+    id: "prisma2020",
+    name: "PRISMA 2020",
+    sections: [
+      { title: "Results", items: [{ num: "17", topic: "Study characteristics", text: "Characteristics.", projectField: "extraction" }] },
+      { title: "Other information", items: [{ num: "24a", topic: "Registration and protocol", text: "Registration.", projectField: "protocol" }] },
+    ],
+  };
+  const pendingSnap = {
+    protocol: { protocolStatus: "locked", prospero: { framework: "PICO" } },
+    extractions: [{
+      citation: "Gungorduk K et al., 2013, Am J Perinatol, PMID 23023559",
+      verified: true,
+      characteristics: { measure: "RR", year: 2013, locator: "PMID 23023559", quote: "PPH 4/222 vs 15/220." },
+    }],
+    includedStudies: [{ citation: "Mirghafourvand M et al., 2015, PMID 25688820" }],
+  };
+  const f1 = CHECK.fill(prismaMini, pendingSnap);
+  assert.equal(f1.items[0].status, "auto");
+  assert.ok(f1.items[0].filled.includes("measure: RR"), f1.items[0].filled);
+  assert.ok(f1.items[0].filled.includes("Mirghafourvand"), f1.items[0].filled);
+  assert.ok(!f1.items[0].filled.includes("measure, locator, quote"), f1.items[0].filled);
+  assert.equal(f1.items[1].status, "auto");
+  assert.ok(f1.items[1].filled.includes("[Author: insert PROSPERO registration number]"), f1.items[1].filled);
+
+  const notRegSnap = { protocol: { protocolStatus: "locked", prospero: { notRegistered: true } } };
+  const f2 = CHECK.fill(prismaMini, notRegSnap);
+  assert.equal(f2.items[1].filled, "The review was not registered.");
+
+  const strobeMini = {
+    id: "strobe",
+    name: "STROBE (Combined Checklist)",
+    sections: [{
+      title: "Results",
+      items: [
+        { num: "16b", topic: "Main results", text: "Category boundaries.", projectField: "manuscript" },
+        { num: "16c", topic: "Main results", text: "Absolute risk.", projectField: "manuscript" },
+      ],
+    }],
+  };
+  const strobeSnap = {
+    manuscript: {
+      sections: [
+        { heading: "Methods", text: "Continuous baseline variables are summarized as median (interquartile range [IQR]) and categorical variables as count (percentage)." },
+        { heading: "Results", text: "Among 299 participants, 96 deaths (32.1%) occurred; mortality events are shown in Table 1." },
+      ],
+    },
+  };
+  const fs1 = CHECK.fill(strobeMini, strobeSnap);
+  assert.match(fs1.items[0].filled, /^Not applicable:/);
+  assert.match(fs1.items[1].filled, /^Not applicable:/);
+});

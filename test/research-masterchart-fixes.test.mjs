@@ -187,4 +187,11 @@ test("Master Chart Table 1 uses levelLabel for categorical rows and survival man
     src.includes("if (prevGroup && prevGroup !== group.value && keep.indexOf(prevGroup) < 0)"),
     "changing Table 1 Group column restores the previous group column into mc.form.variables"
   );
+  assert.ok(
+    src.includes("Continuous variables are presented as median (IQR)"),
+    "Table 1 DOCX footnote adapts to median (IQR) rows without claiming mean +/- SD when absent"
+  );
+  const manSrc = readFileSync(repo + "research-screen-manuscript.js", "utf8");
+  assert.ok(manSrc.includes("mergeManuscriptTokens(putRes.tokens)"), "syncDraftSectionsToServer merges tokens instead of overwriting");
+  assert.ok(manSrc.includes("clearLocalChecklistDoc(st.projectId)"), "redraft/new version clears stale checklist doc editor cache");
 });

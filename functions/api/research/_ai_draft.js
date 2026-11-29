@@ -426,7 +426,7 @@ function planProportionPctStrings(plan) {
 }
 function extractAllowedNumbers(chunks) {
   const out = new Set();
-  const re = /(?<![A-Za-z0-9_.])\d+(?:\.\d+)?%?/g;
+  const re = /(?<![A-Za-z0-9_.])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?/g;
   for (const raw of chunks || []) {
     const s = String(raw || "");
     if (!s) continue;
@@ -434,7 +434,9 @@ function extractAllowedNumbers(chunks) {
     re.lastIndex = 0;
     while ((m = re.exec(s)) !== null) {
       out.add(m[0]);
+      out.add(m[0].replace(/,/g, ""));
       out.add(m[0].replace(/%$/, ""));
+      out.add(m[0].replace(/[,%]/g, ""));
     }
   }
   return out;
@@ -450,14 +452,19 @@ function stripBareNumbers(text, allowedNumbers) {
     tokens.push(m);
     return "\u0000";
   });
-  const stripped = masked.replace(/(?<![A-Za-z0-9_.])\d+(?:\.\d+)?%?/g, (m, offset, str) => {
+  const stripped = masked.replace(/(?<![A-Za-z0-9_.])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?/g, (m, offset, str) => {
     /* Preserve standard hyphenated identifiers (e.g. COVID-19, SARS-CoV-2, IL-6). */
     if (offset >= 2 && /[A-Za-z]-$/.test(str.slice(0, offset))) return m;
-    if (allowedNumbers && (allowedNumbers.has(m) || allowedNumbers.has(m.replace(/%$/, "")))) return m;
+    if (allowedNumbers && (
+      allowedNumbers.has(m) ||
+      allowedNumbers.has(m.replace(/,/g, "")) ||
+      allowedNumbers.has(m.replace(/%$/, "")) ||
+      allowedNumbers.has(m.replace(/[,%]/g, ""))
+    )) return m;
     return "";
   });
   let i = 0;
-  return stripped.replace(/\u0000/g, () => tokens[i++] || "").replace(/\s{2,}/g, " ").trim();
+  return stripped.replace(/\u0000/g, () => tokens[i++] || "").replace(/[^\S\n]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
 }
 function normalizePairedRunTokens(text, measureByRunId) {
   const s = String(text || "");
@@ -706,10 +713,60 @@ function sanitizeDraftCitations(text, byKey) {
 }
 
 const BOILERPLATE_SENTENCE_RE = /[^.!?]*\bno additional protocol,\s*sample-size,\s*randomi[sz]ation or blinding[^.!?]*[.!?]?/gi;
-const OBS_PROSPERO_RE = /\bPROSPERO\s+registration\s*:[^.\n]*(?:\.|$)/gi;
+const OBS_PROSPERO_RE = /(?:\*{0,2}\b(?:PROSPERO|Protocol|Review|Trial)\s+registration\b\*{0,2}\s*:[^.\n]*(?:\.|$))/gi;
 
 function stripDraftBoilerplate(text) {
   return String(text || "").replace(BOILERPLATE_SENTENCE_RE, "").replace(/[^\S\n]{2,}/g, " ").trim();
+}
+
+function limitRepeatedSectionCitations(text, opts) {
+  const s = String(text || "");
+  if (!s) return "";
+  const isMeta = !!(opts && opts.isMeta);
+  const datasetKey = opts && opts.datasetKey ? String(opts.datasetKey) : "";
+  const sid = String((opts && opts.sectionId) || "").toLowerCase();
+  if (sid === "references" || sid === "appendix") return s;
+
+  let out = s;
+  if (datasetKey) {
+    const dsToken = "[@" + datasetKey + "]";
+    const escDs = datasetKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const dsRe = new RegExp("\\s*\\[@" + escDs + "\\]", "g");
+    if (sid === "results") {
+      out = out.replace(dsRe, "");
+    } else if (sid === "abstract" || sid === "discussion" || sid === "conclusion") {
+      const statSentenceRe = /\b(?:OR|HR|RR|CI|log-rank|Schoenfeld|logistic|Cox|hazard|odds\s+ratio|chi-?square|unadjusted|adjusted|table\s*1|interquartile|IQR|median)\b|\bp\s*[<=>]/i;
+      const dataIntroRe = /\b(?:dataset|data\s+source|reported\s+by|described\s+by|publicly\s+available|derived\s+from|extracted\s+from|original\s+cohort|Chicco)\b/i;
+      out = out.split(/(\n+)/).map((chunk) => {
+        if (!chunk || /^\n+$/.test(chunk)) return chunk;
+        return chunk.split(/(?<=[.!?])\s+/).map((sent) => {
+          if (sent.indexOf(dsToken) >= 0 && statSentenceRe.test(sent) && !dataIntroRe.test(sent)) {
+            return sent.replace(dsRe, "");
+          }
+          return sent;
+        }).join(" ");
+      }).join("");
+    }
+    let seenDs = 0;
+    out = out.replace(new RegExp("\\[@" + escDs + "\\]", "g"), (full) => {
+      seenDs++;
+      return seenDs <= 1 ? full : "";
+    });
+  }
+
+  if (!isMeta) {
+    const counts = new Map();
+    out = out.replace(/\[@([A-Za-z0-9_:-]+)\]/g, (full, key) => {
+      const n = (counts.get(key) || 0) + 1;
+      counts.set(key, n);
+      return n <= 2 ? full : "";
+    });
+  }
+
+  return out
+    .replace(/[^\S\n]+([.,;:])/g, "$1")
+    .replace(/[^\S\n]{2,}/g, " ")
+    .trim();
 }
 
 function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measureByRunId, extras) {
@@ -765,7 +822,12 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
     const cleanedBase = noEmDash(stripDraftBoilerplate((s.id === "abstract" || s.id === "results")
       ? stripBareNumbers(baseInput, allowedNumbers)
       : baseInput));
-    const cleaned = hasKnownRefs ? sanitizeDraftCitations(cleanedBase, extraRefs.byKey) : cleanedBase;
+    const sanitized = hasKnownRefs ? sanitizeDraftCitations(cleanedBase, extraRefs.byKey) : cleanedBase;
+    const cleaned = limitRepeatedSectionCitations(sanitized, {
+      isMeta: !!(extras && extras.isMeta),
+      datasetKey: extraRefs && extraRefs.datasetRef ? extraRefs.datasetRef.key : "",
+      sectionId: s.id,
+    });
     if (cleaned) sections.push({ id: s.id, heading: s.heading, text: cleaned });
   }
   if (!sections.length) return null;
@@ -1874,27 +1936,48 @@ function tokenList(run) {
   try { result = JSON.parse(run.result_json || "{}"); } catch (e) { result = {}; }
   return Object.keys(result).filter((k) => /^[A-Za-z0-9_]+$/.test(k)).map((k) => "{{run:" + run.id + "." + k + "}}");
 }
-function runTotalParticipants(run) {
-  if (!run) return null;
+function runParticipantInfo(run, studies) {
+  if (!run) return { totalTrials: 0, reportedCount: 0, missingCount: 0, knownTotal: 0, allReported: false };
   let result = {};
   let manifest = {};
   try { result = JSON.parse(run.result_json || "{}"); } catch (e) { result = {}; }
   try { manifest = JSON.parse(run.manifest_json || "{}"); } catch (e) { manifest = {}; }
   const inputs = Array.isArray(manifest && manifest.inputs) ? manifest.inputs : [];
-  if (!inputs.length) return null;
+  if (!inputs.length) return { totalTrials: 0, reportedCount: 0, missingCount: 0, knownTotal: 0, allReported: false };
   const excluded = new Set((Array.isArray(result && result.excluded) ? result.excluded : [])
     .map((e) => String(e && typeof e === "object" ? e.id : e)));
-  const analysed = inputs.filter((inp) => !excluded.has(String(inp && inp.id)));
-  if (!analysed.length) return null;
-  let total = 0;
+  const studyById = new Map((Array.isArray(studies) ? studies : []).map((s) => [s.id, s]));
+  const analysed = inputs.filter((inp) => inp && !excluded.has(String(inp.id)));
+  let knownTotal = 0;
+  let reportedCount = 0;
+  let missingCount = 0;
   for (const inp of analysed) {
-    const v = inp && inp.values;
-    const n1 = v && v.n1 != null ? Number(v.n1) : NaN;
-    const n2 = v && v.n2 != null ? Number(v.n2) : NaN;
-    if (!Number.isFinite(n1) || !Number.isFinite(n2)) return null;
-    total += n1 + n2;
+    let v = inp && inp.values && typeof inp.values === "object" ? inp.values : {};
+    if (v.n1 == null || v.n2 == null) {
+      const st = studyById.get(inp.id);
+      if (st && st.inputs_json) {
+        try {
+          const stVals = JSON.parse(st.inputs_json || "{}");
+          if (stVals && typeof stVals === "object") v = Object.assign({}, stVals, v);
+        } catch (e) {}
+      }
+    }
+    const n1 = v.n1 != null ? Number(v.n1) : (v.total1 != null ? Number(v.total1) : NaN);
+    const n2 = v.n2 != null ? Number(v.n2) : (v.total2 != null ? Number(v.total2) : NaN);
+    if (Number.isFinite(n1) && Number.isFinite(n2) && n1 > 0 && n2 > 0) {
+      knownTotal += Math.round(n1 + n2);
+      reportedCount++;
+    } else {
+      missingCount++;
+    }
   }
-  return total > 0 ? Math.round(total) : null;
+  const totalTrials = analysed.length;
+  const allReported = totalTrials > 0 && missingCount === 0 && knownTotal > 0;
+  return { totalTrials, reportedCount, missingCount, knownTotal, allReported };
+}
+function runTotalParticipants(run, studies) {
+  const info = runParticipantInfo(run, studies);
+  return info.allReported ? info.knownTotal : null;
 }
 function studyInputsSummary(study) {
   if (!study) return "";
@@ -1921,7 +2004,7 @@ function studyInputNumbersText(study) {
   try { inp = JSON.parse(study.inputs_json || "{}"); } catch (e) { inp = {}; }
   return Object.values(inp).filter((v) => typeof v === "number" && Number.isFinite(v)).join(" ");
 }
-function manuscriptTokenList(run) {
+function manuscriptTokenList(run, studies) {
   if (!run) return [];
   let result = {};
   try { result = JSON.parse(run.result_json || "{}"); } catch (e) { result = {}; }
@@ -1945,7 +2028,7 @@ function manuscriptTokenList(run) {
     }
   }
   if (Array.isArray(result.weights)) add("k");
-  if (runTotalParticipants(run) != null) add("n");
+  if (runTotalParticipants(run, studies) != null) add("n");
   return out;
 }
 
@@ -1968,13 +2051,14 @@ function monthYearLabel(dateStr, ts) {
 
 function buildPrismaFlowSummary(bits) {
   const p = bits && bits.prisma;
+  const hasPrisma = !!(p && (p.recordsIdentified > 0 || p.recordsScreened > 0 || p.studiesIncluded > 0 || (Array.isArray(p.excludedByReason) && p.excludedByReason.length > 0)));
   const lines = [];
   const nums = [];
   const revN = Number(bits && bits.reviewerCount) || 0;
   const revMode = revN >= 2
     ? ("independent screening by " + revN + " reviewers with conflict resolution")
     : "single-reviewer screening";
-  if (p) {
+  if (hasPrisma) {
     lines.push(
       "PRISMA 2020 selection flow (" + revMode + "): " +
       p.recordsIdentified + " records identified (databases: " + p.recordsFromDatabases +
@@ -2359,13 +2443,18 @@ function extractDraftSectionMap(parsed) {
   return byId.size ? byId : null;
 }
 
-const MANUSCRIPT_EXPAND_SYS = "You expand the Introduction and Discussion sections of an academic medical manuscript. " +
-  "Return ONLY JSON {sections:[{id:'introduction',heading:'Introduction',text:'...'},{id:'discussion',heading:'Discussion',text:'...'}]}. " +
-  "Introduction MUST be 300 to 500 words (aim for ~400 words). " +
-  "Discussion MUST be 800 to 1,200 words (aim for ~950 words). " +
-  "Cite studies, dataset sources, and background references ONLY using the listed [@key] tokens. " +
-  "Use {{run:...}} tokens where referencing pooled meta-analysis estimates. In Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (including any form of reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior, benefit) includes a [@key] citation or {{run:...}} token (unless stating an objective with 'whether' or 'aimed to'). " +
-  "Never invent citations, numbers, or claims. Never write negative boilerplate.";
+function manuscriptExpandSys(isMeta) {
+  const citeScope = isMeta
+    ? "Use {{run:...}} tokens where referencing pooled meta-analysis estimates. In Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (including any form of reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior, benefit) includes a [@key] citation or {{run:...}} token (unless stating an objective with 'whether' or 'aimed to'). "
+    : "Cite [@key] ONLY for external prior literature or once when identifying the dataset source; NEVER append the dataset source [@dataset_...] citation to sentences reporting or interpreting this study's own statistical comparisons or regression results. ";
+  return "You expand the Introduction and Discussion sections of an academic medical manuscript. " +
+    "Return ONLY JSON {sections:[{id:'introduction',heading:'Introduction',text:'...'},{id:'discussion',heading:'Discussion',text:'...'}]}. " +
+    "Introduction MUST be 300 to 500 words (aim for ~400 words), structured into 2 to 4 clear paragraphs separated by blank lines (\\n\\n). " +
+    "Discussion MUST be 800 to 1,200 words (aim for ~950 words), structured into 4 to 6 clear paragraphs separated by blank lines (\\n\\n) covering main findings, comparison with prior studies, strengths/limitations, and clinical/research implications. " +
+    "Cite studies, dataset sources, and background references ONLY using the listed [@key] tokens. " +
+    citeScope +
+    "Never invent citations, numbers, or claims. Never write negative boilerplate.";
+}
 
 function buildManuscriptExpandPrompt(ctx) {
   return "Title: " + (ctx.titleText || "") +
@@ -2376,6 +2465,7 @@ function buildManuscriptExpandPrompt(ctx) {
     (ctx.draftedResults ? "\nDrafted Results:\n" + String(ctx.draftedResults).slice(0, 3500) : "") +
     (ctx.initialDiscussion ? "\nInitial Discussion:\n" + String(ctx.initialDiscussion).slice(0, 2000) : "") +
     (ctx.prismaSummary ? "\n" + ctx.prismaSummary : "") +
+    (ctx.runSummaryLine ? "\n" + ctx.runSummaryLine : "") +
     (ctx.heterogeneityNote ? "\n" + ctx.heterogeneityNote : "") +
     (ctx.robSummary ? "\nRisk of bias: " + ctx.robSummary : "") +
     (ctx.gradeSummary ? "\nGRADE certainty: " + ctx.gradeSummary : "") +
@@ -2389,10 +2479,26 @@ function buildManuscriptExpandPrompt(ctx) {
 }
 
 function buildManuscriptSharedContext(bits, input, manuscriptRefsContext) {
-  const tokens = manuscriptTokenList(bits.run);
+  const tokens = manuscriptTokenList(bits.run, bits.studies);
   const titleText = asText(input.title || (bits.project && bits.project.title), 300);
   const studyType = asText(input.studyType || (bits.project && bits.project.study_type), 120);
   const question = asText(input.researchQuestion || (bits.project && bits.project.research_question), 1000);
+  const rid = bits.run && bits.run.id ? bits.run.id : "";
+  const partInfo = runParticipantInfo(bits.run, bits.studies);
+  const runN = partInfo.allReported ? partInfo.knownTotal : null;
+  const partPromptNote = runN != null
+    ? ("total pooled participants N = {{run:" + rid + ".n}}, ")
+    : (partInfo.knownTotal > 0
+      ? ("participant totals were not reported for all trials (known total across " + partInfo.reportedCount + " of " + partInfo.totalTrials + " trials with reported arm counts: " + partInfo.knownTotal + "; state 'participant totals were not reported for all trials' and report " + partInfo.knownTotal + " only for those " + partInfo.reportedCount + " trials), ")
+      : "participant totals were not reported for all trials (do not invent N), ");
+  const runSummaryLine = (bits.run && rid && tokens.length)
+    ? ("Saved primary meta-analysis run IS PRESENT (ALWAYS cite using these exact tokens in Abstract, Results, and Discussion; NEVER claim the pooled estimate is unavailable): " +
+        "k = {{run:" + rid + ".k}} pooled trials, " +
+        partPromptNote +
+        "measure = " + (bits.run.measure || "RR") + ", model = {{run:" + rid + ".model}}, test = {{run:" + rid + ".test}}, " +
+        "pooled estimate = {{run:" + rid + ".estimate}} (95% CI {{run:" + rid + ".ciLower}} to {{run:" + rid + ".ciUpper}}), " +
+        "Cochran's Q = {{run:" + rid + ".q}} (df = {{run:" + rid + ".df}}), REML I^2 = {{run:" + rid + ".i2}}%, tau^2 = {{run:" + rid + ".tau2}}.")
+    : "";
   const studyList = bits.studies.slice(0, 50)
     .map((s) => {
       const refKey = manuscriptRefsContext.studyKeyById.get(s.id) || s.id;
@@ -2455,6 +2561,7 @@ function buildManuscriptSharedContext(bits, input, manuscriptRefsContext) {
     mcContext,
     heterogeneityNote,
     feQBasedI2,
+    runSummaryLine,
   };
 }
 
@@ -2502,6 +2609,7 @@ export async function aiDraft(ctx, projectId, body) {
   let prompt = "";
   let manuscriptRefsContext = null;
   let manuscriptDraftCtx = null;
+  let expandIsMeta = false;
   const draftStartMs = Date.now();
   if (task === "protocol") {
     const added = (Array.isArray(input.studies) ? input.studies : []).map((s) => {
@@ -2660,7 +2768,8 @@ export async function aiDraft(ctx, projectId, body) {
     const backgroundRefs = Array.isArray(input.backgroundRefs) ? input.backgroundRefs : [];
     manuscriptRefsContext = buildProjectReferences(bits, { datasetSource, backgroundRefs });
     const shared = buildManuscriptSharedContext(bits, input, manuscriptRefsContext);
-    system = MANUSCRIPT_EXPAND_SYS;
+    expandIsMeta = /\b(systematic|meta-?analysis)\b/i.test(shared.studyType) || !!shared.tokens.length || bits.studies.length > 0;
+    system = manuscriptExpandSys(expandIsMeta);
     prompt = buildManuscriptExpandPrompt({
       titleText: shared.titleText,
       studyType: shared.studyType,
@@ -2670,6 +2779,7 @@ export async function aiDraft(ctx, projectId, body) {
       draftedResults: asText(input.results, 4000),
       initialDiscussion: asText(input.discussion, 3000),
       prismaSummary: shared.prismaCtx.summaryText,
+      runSummaryLine: shared.runSummaryLine,
       heterogeneityNote: shared.heterogeneityNote,
       robSummary: shared.robCtx.summaryText,
       gradeSummary: shared.gradeCtx.summaryText,
@@ -2721,7 +2831,7 @@ export async function aiDraft(ctx, projectId, body) {
     const {
       tokens, titleText, studyType, question, studyList, otherIncludedList,
       datasetSourceLine, backgroundList, prismaCtx, robCtx, gradeCtx, sensCtx,
-      mcContext, heterogeneityNote,
+      mcContext, heterogeneityNote, runSummaryLine,
     } = shared;
     const robSummary = robCtx.summaryText;
     const gradeSummary = gradeCtx.summaryText;
@@ -2731,7 +2841,8 @@ export async function aiDraft(ctx, projectId, body) {
           return (s.database || "database") + (s.result_count != null ? " (" + s.result_count + " records)" : "") + (when ? " [searched " + when + "]" : "");
         }).join(", ")
       : "";
-    const runN = runTotalParticipants(bits.run);
+    const partInfo = runParticipantInfo(bits.run, bits.studies);
+    const runN = partInfo.allReported ? partInfo.knownTotal : null;
     const numberRule = tokens.length
       ? "For Abstract and Results, any statistical result must be one of the allowed {{run:...}} tokens. Do not invent or compute numbers. Never pair test and estimate tokens with '=' (never write {{run:id.test}}={{run:id.estimate}} or {{run:id.model}}={{run:id.estimate}}); write e.g. '{{run:id.test}} adjusted " + (bits.run && bits.run.measure ? bits.run.measure + " " : "") + "{{run:id.estimate}} (95% CI {{run:id.ciLower}} to {{run:id.ciUpper}})' using a {{run:id.model}} model. "
       : (savedResults
@@ -2757,12 +2868,14 @@ export async function aiDraft(ctx, projectId, body) {
       "Abstract (180-220 words), Methods (320-480 words), " +
       ((!isMeta && !isTrial && mcContext && savedResults) ? "Results (concise prose preserving all Table 1 rows, regression covariates, unadjusted/adjusted estimates, EPV, and Schoenfeld PH checks without repeating identical covariates twice), " : "Results (280-480 words), ") +
       "and Declarations (80-120 words) so the entire JSON object stays compact (under 2,200 tokens). " +
-      "In Abstract, Results, and Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (such as reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating the study objective with 'whether' or 'aimed to'). ";
+      (isMeta
+        ? "In Abstract, Results, and Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (such as reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating the study objective with 'whether' or 'aimed to'). "
+        : "Cite [@key] ONLY for external prior literature or once in Methods/Discussion when identifying the dataset source; NEVER repeat the dataset source [@dataset_...] citation after this study's own statistical comparisons or regression findings in Abstract, Results, or Discussion. ");
     const designGuidance = isTrial
       ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
       : (isMeta
         ? "Follow PRISMA 2020 reporting for systematic reviews and meta-analyses. Do NOT report missing randomisation, blinding, CONSORT flow, or CTRI trial registration unless supplied. Use all study details provided in Protocol, Searches, PRISMA Flow, Studies, Risk of Bias, GRADE certainty, Sensitivity/Reporting Bias, Ethics, and Notes. " +
-          "In the Abstract (structured: Background, Objectives, Methods, Results, Conclusion), include database search month and year, number of pooled trials ({{run:id.k}} when a run exists) and total included studies, total pooled participants ({{run:id.n}} when available; otherwise omit N without claiming the pooled estimate is missing), pooled estimate with 95% CI using the exact {{run:...}} tokens, heterogeneity, and GRADE certainty. " +
+          "In the Abstract (structured: Background, Objectives, Methods, Results, Conclusion), include database search month and year, number of pooled trials ({{run:id.k}} when a run exists) and total included studies, total pooled participants ({{run:id.n}} when available; if participant totals were not reported for all trials, state 'participant totals were not reported for all trials' and give the known total for those that reported them, without claiming the pooled estimate is missing), pooled estimate with 95% CI using the exact {{run:...}} tokens, heterogeneity, and GRADE certainty. " +
           "In Methods, cover: (1) protocol & registration (cite protocol status/PROSPERO ID or [Author: insert PROSPERO registration number]); (2) PICO eligibility criteria; (3) information sources with search dates (month/year) and note that full search strings are in the Appendix; (4) selection process (deduplication, screening workflow); (5) data collection & data items; (6) RoB 2 assessment across 5 domains; (7) effect measures and synthesis (REML + Knapp-Hartung, Cochran's Q, and exact Higgins-Thompson I^2 = tau^2 / (tau^2 + s^2) vs Q-based fixed-effect I^2 = max(0, (Q - df)/Q)); (8) sensitivity analyses (leave-one-out, fixed-effect comparison); (9) reporting bias assessment (Egger/funnel threshold k >= 10); and (10) GRADE certainty assessment across 5 domains. " +
           "In Results, cover: PRISMA selection flow, study characteristics summary (referencing Appendix), RoB 2 domain and overall results, individual trial and pooled outcome results (using the exact {{run:...}} tokens; never say the primary pooled estimate is unavailable when a saved run is present), leave-one-out and fixed-effect sensitivity results, reporting bias (or why omitted when k < 10), and GRADE Summary of Findings prose. " +
           "Include a Declarations section covering ethics (aggregate published data), funding, competing interests, data availability, and author contributions (with [Author: ...] fill-in placeholders where needed). "
@@ -2781,15 +2894,6 @@ export async function aiDraft(ctx, projectId, body) {
       "Never write that details were not provided when those fields are supplied below. " +
       numberRule +
       "Do not invent citations, patient identifiers, or unverified claims.";
-    const rid = bits.run && bits.run.id ? bits.run.id : "";
-    const runSummaryLine = (bits.run && rid && tokens.length)
-      ? ("Saved primary meta-analysis run IS PRESENT (ALWAYS cite using these exact tokens in Abstract, Results, and Discussion; NEVER claim the pooled estimate is unavailable): " +
-          "k = {{run:" + rid + ".k}} pooled trials, " +
-          (runN != null ? ("total pooled participants N = {{run:" + rid + ".n}}, ") : "pooled participant total N was not entered on this effect-size run (do not invent N), ") +
-          "measure = {{run:" + rid + ".measure}}, model = {{run:" + rid + ".model}}, test = {{run:" + rid + ".test}}, " +
-          "pooled estimate = {{run:" + rid + ".estimate}} (95% CI {{run:" + rid + ".ciLower}} to {{run:" + rid + ".ciUpper}}), " +
-          "Cochran's Q = {{run:" + rid + ".q}} (df = {{run:" + rid + ".df}}), REML I^2 = {{run:" + rid + ".i2}}%, tau^2 = {{run:" + rid + ".tau2}}.")
-      : "";
     prompt = "Title: " + titleText +
       "\nStudy type: " + studyType +
       "\nResearch question: " + question +
@@ -2829,6 +2933,7 @@ export async function aiDraft(ctx, projectId, body) {
       mcContext,
       heterogeneityNote,
       prismaSummary: prismaCtx.summaryText,
+      runSummaryLine,
       robSummary,
       gradeSummary,
       sensSummary: sensCtx.summaryText,
@@ -2887,7 +2992,12 @@ export async function aiDraft(ctx, projectId, body) {
       const eid = es.id;
       const norm = normalizePairedRunTokens(es.text, measureByRunId);
       const cleanedBase = noEmDash(stripDraftBoilerplate(asText(norm, 14000)));
-      const cleaned = hasKnownRefs ? sanitizeDraftCitations(cleanedBase, manuscriptRefsContext.byKey) : cleanedBase;
+      const sanitized = hasKnownRefs ? sanitizeDraftCitations(cleanedBase, manuscriptRefsContext.byKey) : cleanedBase;
+      const cleaned = limitRepeatedSectionCitations(sanitized, {
+        isMeta: expandIsMeta,
+        datasetKey: manuscriptRefsContext && manuscriptRefsContext.datasetRef ? manuscriptRefsContext.datasetRef.key : "",
+        sectionId: eid,
+      });
       if (cleaned) {
         expSections.push({
           id: eid,
@@ -2938,6 +3048,7 @@ export async function aiDraft(ctx, projectId, body) {
             draftedResults: pMap.get("results") || "",
             initialDiscussion: pMap.get("discussion") || "",
             prismaSummary: manuscriptDraftCtx.prismaSummary,
+            runSummaryLine: manuscriptDraftCtx.runSummaryLine,
             heterogeneityNote: manuscriptDraftCtx.heterogeneityNote,
             robSummary: manuscriptDraftCtx.robSummary,
             gradeSummary: manuscriptDraftCtx.gradeSummary,
@@ -2950,7 +3061,7 @@ export async function aiDraft(ctx, projectId, body) {
             backgroundList: manuscriptDraftCtx.backgroundList,
           });
           const expArgs = Object.assign({}, callArgs, { deadlineMs: Math.max(8000, 22000 - elapsedMs) });
-          const expOut = await oneCall(ctx, projectId, task, MANUSCRIPT_EXPAND_SYS, expPrompt, expArgs);
+          const expOut = await oneCall(ctx, projectId, task, manuscriptExpandSys(manuscriptDraftCtx.isMeta), expPrompt, expArgs);
           if (!expOut.error) {
             totalCostInr += expOut.costInr || 0;
             totalCostMt += expOut.costMt != null ? expOut.costMt : inrToMt(expOut.costInr || 0);
@@ -3014,15 +3125,32 @@ export async function aiDraft(ctx, projectId, body) {
       ...((manuscriptDraftCtx && manuscriptDraftCtx.gradeNums) || []),
       ...((manuscriptDraftCtx && manuscriptDraftCtx.sensNums) || []),
       (() => {
-        const runN = runTotalParticipants(bits.run);
-        return runN != null ? String(runN) : "";
+        const pi = runParticipantInfo(bits.run, bits.studies);
+        return pi.knownTotal > 0 ? [pi.knownTotal, pi.reportedCount, pi.totalTrials].join(" ") : "";
       })(),
       (() => {
         let r = {};
         try { r = bits.run ? JSON.parse(bits.run.result_json || "{}") : {}; } catch (e) { r = {}; }
         const h = (r && r.heterogeneity) || {};
+        const p = (r && r.pooled) || {};
         const parts = [];
-        const q = Number(h.q), df = Number(h.df), hp = Number(h.p);
+        if (typeof r.k === "number" && Number.isFinite(r.k)) parts.push(String(Math.round(r.k)));
+        if (Array.isArray(r.weights) && r.weights.length) parts.push(String(r.weights.length));
+        if (typeof p.p === "number" && Number.isFinite(p.p)) {
+          parts.push(p.p.toFixed(1), p.p.toFixed(2), p.p.toFixed(3));
+        }
+        const isRatioRun = /^(?:RR|OR|HR)$/i.test(String((bits.run && bits.run.measure) || "")) && r.scale !== "ratio";
+        for (const pv of [p.effect, p.ciLower, p.ciUpper]) {
+          if (typeof pv === "number" && Number.isFinite(pv)) {
+            const disp = isRatioRun ? Math.exp(pv) : pv;
+            if (Number.isFinite(disp)) parts.push(disp.toFixed(2), disp.toFixed(3));
+          }
+        }
+        const q = Number(h.q), df = Number(h.df), hp = Number(h.p), i2 = Number(h.i2), tau2 = Number(h.tau2);
+        if (Number.isFinite(q)) parts.push(q.toFixed(2), String(q));
+        if (Number.isFinite(df)) parts.push(String(Math.round(df)));
+        if (Number.isFinite(i2)) parts.push(i2.toFixed(1) + "%", String(i2));
+        if (Number.isFinite(tau2)) parts.push(tau2.toFixed(2), tau2.toFixed(3), String(tau2));
         if (Number.isFinite(q) && q > 0 && Number.isFinite(df) && df > 0) {
           parts.push(Math.max(0, ((q - df) / q) * 100).toFixed(1) + "%");
         }
@@ -3034,6 +3162,7 @@ export async function aiDraft(ctx, projectId, body) {
     ]);
     const measureByRunId = bits.run && bits.run.id && bits.run.measure ? { [bits.run.id]: bits.run.measure } : {};
     draft = manuscriptDraft(parsed, project.title || input.title || "", allowedNumbers, manuscriptRefsContext || buildProjectReferences(bits), measureByRunId, {
+      isMeta: !!(manuscriptDraftCtx && manuscriptDraftCtx.isMeta),
       declarations: manuscriptDraftCtx ? manuscriptDraftCtx.fallbackDeclarations : "",
       appendix: manuscriptDraftCtx ? manuscriptDraftCtx.appendixText : "",
       appendixHeading: "Appendix: Search Strategies and Study Characteristics",
