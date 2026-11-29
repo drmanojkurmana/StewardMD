@@ -2238,6 +2238,164 @@
     SMD.p2.downloadText(SMD.p2.fileSlug(projectTitle(), "master-chart") + "-results.csv", csv, "text/csv");
   }
 
+  function figureExportModule() {
+    return G.SMD_FIGURE_EXPORT || null;
+  }
+
+  function stringBytes(str) {
+    if (G.TextEncoder) return new G.TextEncoder().encode(String(str));
+    var s = String(str), out = new Uint8Array(s.length), i;
+    for (i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 255;
+    return out;
+  }
+
+  function canvasToBytes(canvas, mime, quality) {
+    return new Promise(function (resolve, reject) {
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { reject(new Error("Could not encode the figure image.")); return; }
+          if (blob.arrayBuffer) {
+            blob.arrayBuffer().then(function (ab) { resolve(new G.Uint8Array(ab)); }, reject);
+          } else {
+            var fr = new G.FileReader();
+            fr.onload = function () { resolve(new G.Uint8Array(fr.result)); };
+            fr.onerror = function () { reject(fr.error || new Error("Image read failed")); };
+            fr.readAsArrayBuffer(blob);
+          }
+        }, mime || "image/png", quality);
+      } else {
+        try {
+          var b64 = String(canvas.toDataURL(mime || "image/png", quality)).split(",")[1] || "";
+          var bin = G.atob(b64), arr = new Uint8Array(bin.length), i;
+          for (i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          resolve(arr);
+        } catch (e) { reject(e); }
+      }
+    });
+  }
+
+  function rasterizeSvgToCanvas(svgHtml, widthPx, heightPx) {
+    return new Promise(function (resolve, reject) {
+      var FE = figureExportModule();
+      if (!FE || !svgHtml || !G.document) {
+        reject(new Error("The figure image is unavailable."));
+        return;
+      }
+      var clean = FE.prepareSvg(svgHtml, widthPx, heightPx);
+      var canvas = G.document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(widthPx));
+      canvas.height = Math.max(1, Math.round(heightPx));
+      var ctx = canvas.getContext("2d");
+      if (!ctx) {
+        reject(new Error("Canvas rendering is not supported."));
+        return;
+      }
+      var img = new G.Image();
+      img.onload = function () {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas);
+      };
+      img.onerror = function () {
+        reject(new Error("Could not rasterize the figure."));
+      };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(clean);
+    });
+  }
+
+  function deflateBytes(bytes) {
+    if (!G.CompressionStream || !G.Blob || !G.Response) return Promise.resolve(null);
+    try {
+      var stream = new G.Blob([bytes]).stream().pipeThrough(new G.CompressionStream("deflate"));
+      return new G.Response(stream).arrayBuffer().then(function (ab) {
+        return new Uint8Array(ab);
+      }, function () { return null; });
+    } catch (e) {
+      return Promise.resolve(null);
+    }
+  }
+
+  function currentMcFigureSvg(index) {
+    var figEl = view ? view.querySelector('[data-rmd-mc-fig="' + index + '"]') : null;
+    var svgEl = figEl ? figEl.querySelector("svg") : null;
+    if (!svgEl || !G.XMLSerializer) return "";
+    return new G.XMLSerializer().serializeToString(svgEl);
+  }
+
+  /* Same journal export path as the Run screen forest: PNG/SVG/TIFF/PDF at
+   * 300 or 600 dpi, sized from the requested print width. */
+  function exportMcFigure() {
+    var fmtSel = view ? view.querySelector('[data-rmd-mc-export="format"]') : null;
+    var dpiSel = view ? view.querySelector('[data-rmd-mc-export="dpi"]') : null;
+    var widthSel = view ? view.querySelector('[data-rmd-mc-export="width"]') : null;
+    var figSel = view ? view.querySelector('[data-rmd-mc-export="figure"]') : null;
+    var format = String(fmtSel ? fmtSel.value : "png").toLowerCase();
+    var dpi = Number(dpiSel && dpiSel.value) === 600 ? 600 : 300;
+    var widthIn = Number(widthSel && widthSel.value) > 0 ? Number(widthSel.value) : 7;
+    var idx = figSel ? Math.max(0, parseInt(figSel.value, 10) || 0) : 0;
+    var FE = figureExportModule();
+    if (!FE) {
+      if (SMD.p2 && SMD.p2.flashNotice) SMD.p2.flashNotice(view, "The figure export module is not loaded.", "error");
+      return;
+    }
+    var svgHtml = currentMcFigureSvg(idx);
+    if (!svgHtml) {
+      if (SMD.p2 && SMD.p2.flashNotice) SMD.p2.flashNotice(view, "Run an analysis before exporting the figure.", "error");
+      return;
+    }
+    var dims = FE.svgDimensions(svgHtml);
+    var slug = (SMD.p2 && SMD.p2.fileSlug ? SMD.p2.fileSlug(projectTitle(), "master-chart") : "master-chart") + "-figure-" + (idx + 1);
+    var ratio = dims.height / Math.max(1, dims.width);
+    var title = "Figure " + (idx + 1);
+
+    function deliver(bytes, name, mime) {
+      if (!SMD.p2 || !SMD.p2.downloadBytes) return;
+      SMD.p2.downloadBytes(name, bytes, mime, title).then(function (res) {
+        if (res && res.cancelled) return;
+        if (SMD.p2.flashNotice) SMD.p2.flashNotice(view, "Your figure is ready to save or share.", "info");
+      }, function (err) {
+        if (SMD.p2.flashNotice) SMD.p2.flashNotice(view, (SMD.p2.friendlyError ? SMD.p2.friendlyError(err).message : "Could not export the figure."), "error");
+      });
+    }
+
+    if (format === "svg") {
+      var svgOut = FE.prepareSvg(svgHtml, Math.round(widthIn * 96), Math.round(widthIn * 96 * ratio));
+      deliver(stringBytes(svgOut), slug + ".svg", "image/svg+xml");
+      return;
+    }
+
+    var pxW = Math.max(1, Math.round(widthIn * dpi));
+    var pxH = Math.max(1, Math.round(pxW * ratio));
+    rasterizeSvgToCanvas(svgHtml, pxW, pxH).then(function (canvas) {
+      if (format === "png") {
+        return canvasToBytes(canvas, "image/png").then(function (bytes) {
+          deliver(FE.withPngDpi(bytes, dpi), slug + "-" + dpi + "dpi.png", "image/png");
+        });
+      }
+      var rgba = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+      var rgb = FE.rgbaToRgb(rgba, canvas.width, canvas.height);
+      if (format === "tiff") {
+        deliver(FE.tiffFromRgb(rgb, canvas.width, canvas.height, dpi), slug + "-" + dpi + "dpi.tiff", "image/tiff");
+        return;
+      }
+      if (format === "pdf") {
+        return deflateBytes(rgb).then(function (compressed) {
+          if (compressed) {
+            deliver(FE.pdfFromRgbFlate(compressed, canvas.width, canvas.height, dpi), slug + "-" + dpi + "dpi.pdf", "application/pdf");
+            return;
+          }
+          return canvasToBytes(canvas, "image/jpeg", 0.95).then(function (jpeg) {
+            deliver(FE.pdfFromJpeg(jpeg, canvas.width, canvas.height, dpi), slug + "-" + dpi + "dpi.pdf", "application/pdf");
+          });
+        });
+      }
+      throw new Error("Unknown figure format: " + format);
+    }).then(null, function (err) {
+      if (SMD.p2 && SMD.p2.flashNotice) SMD.p2.flashNotice(view, (SMD.p2.friendlyError ? SMD.p2.friendlyError(err).message : "Could not export the figure."), "error");
+    });
+  }
+
   function exportDocx() {
     var r = mc.results;
     if (!r || r.kind !== "table1" || !SMD.docxFromSections || !SMD.p2) return;
@@ -2293,6 +2451,12 @@
       "#researchMD .rmd-mc-chips { display: flex; flex-wrap: wrap; gap: 6px; }",
       "#researchMD .rmd-mc-choices { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }",
       "#researchMD .rmd-mc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }",
+      "#researchMD .rmd-mc-export { margin: 14px 0; padding: 12px; }",
+      "#researchMD .rmd-mc-export-title { margin: 0 0 8px; font: 600 13px var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-mc-export-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }",
+      "#researchMD .rmd-mc-export-field { display: flex; flex-direction: column; gap: 4px; font: 600 11px var(--rmd-f); color: var(--rmd-mut); min-width: 0; }",
+      "#researchMD .rmd-mc-export-field select { min-height: 44px; max-width: 210px; font: 13px var(--rmd-f); padding: 7px 8px; border-radius: 8px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); }",
+      "#researchMD .rmd-mc-export-actions .rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-mc-result { padding: 14px 16px; margin: 12px 0; }",
       "#researchMD .rmd-mc-result h3 { margin: 0 0 6px; font: 700 15.5px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-mc-test { margin: 4px 0; font: 400 14px var(--rmd-f); color: var(--rmd-ink); }",
@@ -3371,7 +3535,10 @@
   }
 
   function mcFigure(title, svg, help) {
-    return '<div class="rmd-mc-figure">' +
+    if (!mc.figureTitles) mc.figureTitles = [];
+    var figIndex = mc.figureTitles.length;
+    mc.figureTitles.push(title);
+    return '<div class="rmd-mc-figure" data-rmd-mc-fig="' + figIndex + '">' +
       '<h4>' + esc(title) + '</h4>' +
       '<div class="rmd-mc-figwrap">' + svg + '</div>' +
       '<p class="rmd-mc-gloss">' + esc(help) + '</p></div>';
@@ -3380,6 +3547,7 @@
   function drawResults() {
     var r = mc.results;
     if (r) saveAggregateAnalysis(r);
+    mc.figureTitles = [];
     var sub = "";
     if (r.kind === "compare") sub = "Comparing groups by " + humanColumnLabel(r.group) + ".";
     else if (r.kind === "related") sub = humanColumnLabel(r.a) + " vs " + humanColumnLabel(r.b) + ".";
@@ -3535,6 +3703,26 @@
       h += '<p class="rmd-mc-sentence">' + esc(r.paragraph) + '</p>';
       h += '<p class="rmd-mc-gloss">Built from the computed numbers only. No AI.</p></div>';
     }
+    if (mc.figureTitles && mc.figureTitles.length) {
+      h += '<div class="rmd-card rmd-mc-export">';
+      h += '<p class="rmd-mc-export-title">Export figure</p>';
+      h += '<div class="rmd-mc-export-actions">';
+      h += '  <label class="rmd-mc-export-field">Figure<select data-rmd-mc-export="figure">';
+      for (i = 0; i < mc.figureTitles.length; i++) {
+        h += '<option value="' + i + '">Figure ' + (i + 1) + ': ' + esc(mc.figureTitles[i]) + '</option>';
+      }
+      h += '  </select></label>';
+      h += '  <label class="rmd-mc-export-field">Format<select data-rmd-mc-export="format">' +
+        '<option value="png" selected>PNG</option><option value="svg">SVG (vector)</option>' +
+        '<option value="tiff">TIFF</option><option value="pdf">PDF</option></select></label>';
+      h += '  <label class="rmd-mc-export-field">DPI<select data-rmd-mc-export="dpi">' +
+        '<option value="300" selected>300</option><option value="600">600</option></select></label>';
+      h += '  <label class="rmd-mc-export-field">Width<select data-rmd-mc-export="width">' +
+        '<option value="3.5">1 column (3.5 in)</option><option value="7" selected>2 columns (7 in)</option></select></label>';
+      h += '  <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-mc="export-figure">' +
+        '<span data-rmd-mc-export="label">Download PNG</span></button>';
+      h += '</div></div>';
+    }
     h += '<div class="rmd-mc-actions">';
     h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="export-csv">Download results (CSV)</button>';
     if (r.kind === "table1") h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="export-docx">Download Table 1 (DOCX)</button>';
@@ -3636,6 +3824,18 @@
     };
     var selCaseLevel = view.querySelector("#rmdMcCaseLevel");
     if (selCaseLevel) selCaseLevel.onchange = function () { mc.form.caseLevel = selCaseLevel.value; };
+    var mcFmtSel = view.querySelector('[data-rmd-mc-export="format"]');
+    var mcDpiSel = view.querySelector('[data-rmd-mc-export="dpi"]');
+    var mcFigLabel = view.querySelector('[data-rmd-mc-export="label"]');
+    function syncMcExportUi() {
+      var fmt = mcFmtSel ? String(mcFmtSel.value || "png") : "png";
+      var raster = fmt !== "svg";
+      if (mcDpiSel) mcDpiSel.disabled = !raster;
+      if (mcDpiSel && mcDpiSel.parentNode && mcDpiSel.parentNode.style) mcDpiSel.parentNode.style.opacity = raster ? "1" : "0.45";
+      if (mcFigLabel) mcFigLabel.textContent = "Download " + fmt.toUpperCase();
+    }
+    if (mcFmtSel) mcFmtSel.onchange = syncMcExportUi;
+    if (mcFmtSel) syncMcExportUi();
     var selExposure = view.querySelector("#rmdMcExposure");
     if (selExposure) selExposure.onchange = function () { mc.form.exposure = selExposure.value; };
     var selMatchSet = view.querySelector("#rmdMcMatchSet");
@@ -3770,6 +3970,8 @@
       exportCsv();
     } else if (act === "export-docx") {
       exportDocx();
+    } else if (act === "export-figure") {
+      exportMcFigure();
     } else if (act === "use-manuscript") {
       useInManuscript();
     } else if (act === "open-manuscript") {
@@ -3861,6 +4063,7 @@
     _readSavedAnalyses: readSavedAnalyses,
     _saveAggregateAnalysis: saveAggregateAnalysis,
     _buildDocxTablesAndFigures: buildDocxTablesAndFigures,
+    _exportMcFigure: exportMcFigure,
     _manuscriptTextFor: function (resultsObj, varLabels, varUnits, valueLabels) {
       var prevR = mc.results;
       var prevVL = mc.varLabels;

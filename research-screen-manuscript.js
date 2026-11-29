@@ -3927,6 +3927,30 @@
     return drawing + cap + "<w:p/>";
   }
 
+  function shortFigureLabel(caption) {
+    var s = String(caption || "").replace(/\s+/g, " ").trim();
+    var cut = s.search(/[.;:]/);
+    if (cut > 0) s = s.slice(0, cut);
+    if (s.length > 72) s = s.slice(0, 69).replace(/\s+\S*$/, "") + "...";
+    return s.replace(/[.,;:]+$/, "");
+  }
+
+  /* Body paragraph that names each figure that the body text does not already
+   * cite, so every numbered caption has a matching "Figure n" reference. */
+  function figureRefsSentence(figures, numbers) {
+    var items = [];
+    for (var i = 0; i < numbers.length; i++) {
+      var n = numbers[i];
+      var label = shortFigureLabel(figures[n - 1] && figures[n - 1].caption);
+      items.push("Figure " + n + (label ? " (" + label + ")" : ""));
+    }
+    var list;
+    if (items.length === 1) list = items[0];
+    else if (items.length === 2) list = items[0] + " and " + items[1];
+    else list = items.slice(0, -1).join(", ") + ", and " + items[items.length - 1];
+    return "The results are illustrated in " + list + ".";
+  }
+
   function buildDocxBytes(man, extras) {
     extras = extras || {};
     var tables = Array.isArray(extras.tables) ? extras.tables : [];
@@ -3951,6 +3975,8 @@
     var hasRefsArr = Array.isArray(man.references) && man.references.length > 0;
     var appendixSections = [];
     var bodySections = [];
+    var bodyTextForRefs = "";
+    var resultsInsertAt = -1;
     for (var si = 0; si < orderedSections.length; si++) {
       var sItem = orderedSections[si];
       var sNorm = String((sItem && sItem.id) || "").toLowerCase();
@@ -3977,9 +4003,24 @@
         hasPopulatedRefsSection = true;
       }
       parts.push(docxParagraph(sec.heading || sec.id, true, 28));
-      var lines = plainText(sec.text, man).split("\n");
+      var secPlain = plainText(sec.text, man);
+      bodyTextForRefs += secPlain + "\n";
+      var lines = secPlain.split("\n");
       for (var j = 0; j < lines.length; j++) {
         parts.push(docxParagraph(lines[j], false, 0));
+      }
+      if (sid === "results" && resultsInsertAt < 0) resultsInsertAt = parts.length;
+    }
+    if (validFigures.length) {
+      var missingFigureRefs = [];
+      for (var vf = 0; vf < validFigures.length; vf++) {
+        var refNo = vf + 1;
+        if (!(new RegExp("\\bFigure\\s*" + refNo + "\\b", "i")).test(bodyTextForRefs)) missingFigureRefs.push(refNo);
+      }
+      if (missingFigureRefs.length) {
+        var refsPara = docxParagraph(figureRefsSentence(validFigures, missingFigureRefs), false, 0);
+        if (resultsInsertAt >= 0) parts.splice(resultsInsertAt, 0, refsPara);
+        else parts.push(refsPara);
       }
     }
     if (!hasPopulatedRefsSection && hasRefsArr) {
