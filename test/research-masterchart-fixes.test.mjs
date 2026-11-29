@@ -36,7 +36,14 @@ test("docxFromSections converts inline **bold** markers into Word <w:b/> runs", 
     p2: {}, ai: { state: () => ({}) }
   };
   ctx.SMD_RESEARCH = ctx.SMD;
-  ctx.document = { querySelector: () => null, getElementById: () => null, addEventListener() {}, removeEventListener() {} };
+  ctx.document = {
+    querySelector: () => null,
+    getElementById: () => null,
+    createElement: () => ({ style: {}, setAttribute() {} }),
+    head: { appendChild() {} },
+    addEventListener() {},
+    removeEventListener() {}
+  };
   createContext(ctx);
   runInContext(readFileSync(repo + "research-screen-manuscript.js", "utf8"), ctx);
 
@@ -69,6 +76,99 @@ test("primary study types show primary-study Methods and Results hints instead o
 test("masterchart termLabel trims colon level spacing and survival time/event onchange redraws Cox checklist", () => {
   const src = readFileSync(repo + "research-screen-masterchart.js", "utf8");
   assert.ok(src.includes("raw.slice(c.length + 1).trim()"), "termLabel trims space after colon in binary terms");
+  assert.ok(src.includes('raw.indexOf(c + "=") === 0'), "termLabel handles col=level PH test terms");
+  assert.ok(src.includes("term-level departure for "), "survivalText reports term-level PH test departures when p < 0.05");
   assert.ok(src.includes("if (selTime) selTime.onchange = function () {\n      mc.form.time = selTime.value;"), "selTime onchange present");
   assert.ok(src.includes("mc.form.cox = mc.form.cox.filter(function (c) { return c !== selTime.value && c !== mc.form.event; });"), "selTime onchange updates cox list and redraws");
+});
+
+test("masterchart back-upload preserves cohort flags so survival analysis remains available", () => {
+  const src = readFileSync(repo + "research-screen-masterchart.js", "utf8");
+  assert.ok(src.includes('else if (act === "back-upload") {\n      ++runSeq;\n      var pid = mc.pid;\n      mc = freshState(pid);\n      updateFlags();\n      draw();'), "back-upload calls updateFlags()");
+  assert.ok(src.includes("function drawQuestion() {\n    updateFlags();"), "drawQuestion refreshes flags");
+});
+
+test("manuscript redraft skips stale meta-analysis resultsText and updates References text when expand adds refs", async () => {
+  const posted = [];
+  const ctx = { console, setTimeout, clearTimeout, setInterval, clearInterval, TextEncoder };
+  ctx.window = ctx; ctx.globalThis = ctx;
+  ctx.SMD = {
+    store: {
+      getState: () => ({ runs: { p_meta: [{ id: "run_1", measure: "RR" }] } }),
+      getActiveProject: () => ({ id: "p_meta", serverId: "p_meta", title: "TXA", studyType: "Systematic Review & Meta-Analysis" }),
+      getProject: () => ({ id: "p_meta", serverId: "p_meta", title: "TXA", studyType: "Systematic Review & Meta-Analysis" }),
+    },
+    api: {
+      request: (method, path, body) => {
+        if (path.endsWith("/ai-draft")) {
+          posted.push(body);
+          if (body.task === "manuscript_draft") {
+            return Promise.resolve({
+              costInr: 1,
+              costMt: 10,
+              draft: {
+                title: "TXA",
+                needsExpansion: true,
+                sections: [
+                  { id: "introduction", heading: "Introduction", text: "Short intro." },
+                  { id: "methods", heading: "Methods", text: "Methods." },
+                  { id: "results", heading: "Results", text: "Fresh {{run:run_1.estimate}}." },
+                  { id: "discussion", heading: "Discussion", text: "Short disc." },
+                  { id: "references", heading: "References", text: "1. Study A." }
+                ],
+                references: [{ key: "st_1", citation: "Study A.", pmid: "111" }]
+              }
+            });
+          }
+          return Promise.resolve({
+            costInr: 0.5,
+            costMt: 5,
+            draft: {
+              sections: [
+                { id: "introduction", heading: "Introduction", text: "Expanded intro with [@bg_1] and enough words to exceed the short intro." },
+                { id: "discussion", heading: "Discussion", text: "Expanded discussion with [@bg_1] and enough words to exceed the short disc." }
+              ],
+              references: [
+                { key: "st_1", citation: "Study A.", pmid: "111" },
+                { key: "bg_1", citation: "Background B.", pmid: "222" }
+              ]
+            }
+          });
+        }
+        if (path.endsWith("/manuscript")) {
+          return Promise.resolve({
+            manuscript: {
+              id: "m1",
+              version: 2,
+              status: "draft",
+              sections: [{ id: "results", heading: "Results", text: "Stale v1 truncated text." }]
+            }
+          });
+        }
+        return Promise.resolve({ runs: [{ id: "run_1", measure: "RR" }] });
+      }
+    },
+    p2: { ensureRuns: () => Promise.resolve([{ id: "run_1", measure: "RR" }]) },
+    ai: { state: () => ({}), barHtml: () => "" }
+  };
+  ctx.SMD_RESEARCH = ctx.SMD;
+  const fakeEl = { innerHTML: "", querySelector: () => null, querySelectorAll: () => [] };
+  ctx.document = {
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    getElementById: () => null,
+    createElement: () => ({ style: {}, setAttribute() {} }),
+    head: { appendChild() {} },
+    addEventListener() {},
+    removeEventListener() {}
+  };
+  createContext(ctx);
+  runInContext(readFileSync(repo + "research-screen-manuscript.js", "utf8"), ctx);
+
+  ctx.SMD_RESEARCH.screens.manuscript.render(fakeEl, { projectId: "p_meta" });
+  await new Promise((r) => setTimeout(r, 30));
+  const res = await ctx.SMD_RESEARCH.screens.manuscript._startManuscriptDraft();
+  assert.equal(posted[0].input.resultsText, undefined, "meta-analysis redraft does not resend stale v1 resultsText");
+  const refSec = res.draft.sections.find((s) => s.id === "references");
+  assert.ok(refSec && refSec.text.includes("2. Background B."), "References section text updated with expanded background ref");
 });

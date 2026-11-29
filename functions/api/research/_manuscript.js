@@ -403,6 +403,7 @@ export async function verifiedEvidenceNumbers(db, projectId) {
       if (counts[rr.overall] != null) counts[rr.overall]++;
     }
     if (total > 0) {
+      set.add("0");
       set.add(String(total));
       if (counts.low > 0) set.add(String(counts.low));
       if (counts.some_concerns > 0) set.add(String(counts.some_concerns));

@@ -851,6 +851,9 @@
       if (raw.indexOf(c + " = ") === 0) {
         return humanColumnLabel(c) + ": " + levelLabel(c, raw.slice(c.length + 3).trim());
       }
+      if (raw.indexOf(c + "=") === 0) {
+        return humanColumnLabel(c) + ": " + levelLabel(c, raw.slice(c.length + 1).trim());
+      }
     }
     return humanColumnLabel(raw);
   }
@@ -2090,7 +2093,18 @@
         lines.push(cLine);
       }
       if (r.cox.phTest && r.cox.phTest.global) {
-        lines.push("Proportional hazards check (Schoenfeld): global chi-square = " + fmt(r.cox.phTest.global.chisq, 2) + ", df = " + r.cox.phTest.global.df + ", " + pStr(r.cox.phTest.global.p) + ".");
+        var phViolations = [];
+        if (Array.isArray(r.cox.phTest.terms)) {
+          for (var pti = 0; pti < r.cox.phTest.terms.length; pti++) {
+            var pht = r.cox.phTest.terms[pti];
+            if (pht && pht.p != null && pht.p < 0.05) {
+              phViolations.push(termLabel(pht.term) + " (chi-square = " + fmt(pht.chisq, 2) + ", " + pStr(pht.p) + ")");
+            }
+          }
+        }
+        var phLine = "Proportional hazards check (Schoenfeld): global chi-square = " + fmt(r.cox.phTest.global.chisq, 2) + ", df = " + r.cox.phTest.global.df + ", " + pStr(r.cox.phTest.global.p);
+        if (phViolations.length) phLine += "; term-level departure for " + phViolations.join(", ");
+        lines.push(phLine + ".");
       }
     }
     return lines.join("\n");
@@ -2580,6 +2594,7 @@
   }
 
   function drawQuestion() {
+    updateFlags();
     var h = headHtml("What do you want to find?", "Pick one. You can come back and ask another question.");
     var ds = mc.dataSource || defaultDataSource();
     var dsSummary = (ds.mode === "published" && ds.citation)
@@ -3440,6 +3455,7 @@
       ++runSeq;
       var pid = mc.pid;
       mc = freshState(pid);
+      updateFlags();
       draw();
     } else if (act === "save-phone") {
       saveLocal();

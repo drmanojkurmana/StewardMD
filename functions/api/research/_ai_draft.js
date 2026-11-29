@@ -2282,6 +2282,36 @@ function formatMasterchartContext(mc) {
   return lines.join("\n");
 }
 
+function extractExpandSections(parsed) {
+  let root = parsed;
+  if (Array.isArray(root)) root = root.length ? root[0] : null;
+  if (root && typeof root === "object" && !Array.isArray(root) && !root.sections) {
+    const inner = root.manuscript || root.draft || root.data;
+    if (inner && typeof inner === "object" && !Array.isArray(inner)) root = inner;
+  }
+  if (!root || typeof root !== "object" || Array.isArray(root)) return [];
+  const out = [];
+  if (Array.isArray(root.sections)) {
+    for (const es of root.sections) {
+      if (!es || !es.id || typeof es.text !== "string") continue;
+      const eid = String(es.id).trim().toLowerCase();
+      if (eid === "introduction" || eid === "discussion") out.push({ id: eid, text: es.text });
+    }
+  } else if (root.sections && typeof root.sections === "object") {
+    for (const eid of ["introduction", "discussion"]) {
+      if (typeof root.sections[eid] === "string" && root.sections[eid].trim()) {
+        out.push({ id: eid, text: root.sections[eid] });
+      }
+    }
+  }
+  for (const eid of ["introduction", "discussion"]) {
+    if (!out.some((x) => x.id === eid) && typeof root[eid] === "string" && root[eid].trim()) {
+      out.push({ id: eid, text: root[eid] });
+    }
+  }
+  return out;
+}
+
 const MANUSCRIPT_EXPAND_SYS = "You expand the Introduction and Discussion sections of an academic medical manuscript. " +
   "Return ONLY JSON {sections:[{id:'introduction',heading:'Introduction',text:'...'},{id:'discussion',heading:'Discussion',text:'...'}]}. " +
   "Introduction MUST be 300 to 500 words (aim for ~400 words). " +
@@ -2722,7 +2752,7 @@ export async function aiDraft(ctx, projectId, body) {
       (datasetSourceLine ? "\nDataset source (cite using its [@key]):\n" + datasetSourceLine : "") +
       (notes ? "\nAdditional study notes: " + notes : "") +
       "\nAllowed result tokens (use these exact strings, do not invent numbers): " + (tokens.join(", ") || "(none saved yet)") +
-      (savedResults ? "\nSaved study analysis results:\n" + savedResults : "") +
+      (savedResults && !(isMeta && tokens.length && !input.savedResults) ? "\nSaved study analysis results:\n" + savedResults : "") +
       (studyList ? "\nExtracted included studies (cite by [@key]):\n" + studyList : "") +
       (otherIncludedList ? "\nAdditional included records in review (cite by [@key]):\n" + otherIncludedList : "") +
       (backgroundList ? "\nVerified PubMed background references for Introduction/Discussion (cite by [@key]):\n" + backgroundList : "");
@@ -2783,14 +2813,12 @@ export async function aiDraft(ctx, projectId, body) {
   else if (task === "publication_consent") draft = publicationConsentDraft(parsed, input.language);
   else if (task === "case_report_draft") draft = caseReportDraft(parsed);
   else if (task === "manuscript_expand") {
-    const expArr = parsed && !Array.isArray(parsed) && Array.isArray(parsed.sections) ? parsed.sections : [];
+    const expArr = extractExpandSections(parsed);
     const expSections = [];
     const hasKnownRefs = !!(manuscriptRefsContext && manuscriptRefsContext.byKey && manuscriptRefsContext.byKey.size);
     const measureByRunId = bits.run && bits.run.id && bits.run.measure ? { [bits.run.id]: bits.run.measure } : {};
     for (const es of expArr) {
-      if (!es || !es.id || typeof es.text !== "string") continue;
-      const eid = String(es.id).trim().toLowerCase();
-      if (eid !== "introduction" && eid !== "discussion") continue;
+      const eid = es.id;
       const norm = normalizePairedRunTokens(es.text, measureByRunId);
       const cleanedBase = noEmDash(stripDraftBoilerplate(asText(norm, 14000)));
       const cleaned = hasKnownRefs ? sanitizeDraftCitations(cleanedBase, manuscriptRefsContext.byKey) : cleanedBase;
@@ -2857,12 +2885,10 @@ export async function aiDraft(ctx, projectId, body) {
             totalCostInr += expOut.costInr || 0;
             totalCostMt += expOut.costMt != null ? expOut.costMt : inrToMt(expOut.costInr || 0);
             usedModel = expOut.model || usedModel;
-            const expParsed = extractJson(expOut.text);
-            if (expParsed && Array.isArray(expParsed.sections)) {
-              for (const es of expParsed.sections) {
-                if (!es || !es.id || typeof es.text !== "string") continue;
-                const eid = String(es.id).toLowerCase();
-                if (eid !== "introduction" && eid !== "discussion") continue;
+            const expSections = extractExpandSections(extractJson(expOut.text));
+            if (expSections.length) {
+              for (const es of expSections) {
+                const eid = es.id;
                 const oldSec = parsed.sections.find((s) => s && String(s.id).toLowerCase() === eid);
                 if (wordCount(es.text) > wordCount(oldSec && oldSec.text)) {
                   if (oldSec) oldSec.text = es.text;
@@ -2882,7 +2908,7 @@ export async function aiDraft(ctx, projectId, body) {
       input.researchQuestion,
       input.notes,
       input.note,
-      input.resultsText,
+      !(manuscriptDraftCtx && manuscriptDraftCtx.isMeta && manuscriptDraftCtx.tokens && manuscriptDraftCtx.tokens.length && !input.savedResults) ? input.resultsText : "",
       input.savedResults,
       cleanPromptObj(input.plan, 3000),
       planProportionPctStrings(input.plan),

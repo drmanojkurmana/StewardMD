@@ -601,4 +601,65 @@ test("D6 reliability: oneCall passes json:true through runUserAi, manuscriptDraf
   assert.equal(llmCalls[0].opts.json, true, "manuscript_expand forwards json:true");
   assert.equal(expRes.draft.sections.length, 2, "returns introduction and discussion");
   assert.ok((expRes.draft.references || []).some((r) => r.key === "bg_pmid998877"), "includes newly cited background ref");
+
+  llmCalls.length = 0;
+  llmResponder = async () => JSON.stringify({
+    draft: {
+      sections: {
+        introduction: "Wrapped object intro. " + words(310, "wintro"),
+        discussion: "Wrapped object disc. " + words(810, "wdisc"),
+      },
+    },
+  });
+  const wrapExp = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_expand",
+    input: { title: "Heart failure cohort", studyType: "Cohort study", introduction: "Short.", discussion: "Short." },
+  });
+  assert.equal(wrapExp.http, 200, JSON.stringify(wrapExp));
+  assert.equal(wrapExp.draft.sections.length, 2, "unwraps nested draft.sections object in manuscript_expand");
+});
+
+test("meta-analysis manuscript_draft does not feed stale v1 resultsText into prompt when bits.run exists", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "TXA meta-analysis",
+    studyType: "Systematic Review & Meta-Analysis",
+    researchQuestion: "TXA vs placebo for PPH",
+  });
+  const pid = created.project.id;
+  const db = env.RESEARCH_DB._db;
+  const now = Date.now();
+  db.prepare("INSERT INTO research_studies (id,project_id,label,quote,measure,inputs_json,verified,verified_by,verified_at,version,created_by,created_ts,updated_ts) VALUES ('st_g',?,?,?,?,?,1,'u-alice',?,1,'u-alice',?,?)")
+    .run(pid, "PMID 23023559", "PPH > 500 mL occurred in 4/222 vs 15/220 (RR 0.266).", "RR", JSON.stringify({ effect: 0.266, ciLower: 0.09, ciUpper: 0.788 }), now, now, now);
+  db.prepare("INSERT INTO research_runs (id,project_id,measure,model,test,level,result_json,manifest_json,created_by,created_ts) VALUES ('run_new',?,'RR','random_reml','knha',0.95,?,?,'u-alice',?)")
+    .run(
+      pid,
+      JSON.stringify({ model: "random_reml", test: "knha", pooled: { effect: -0.186, ciLower: -0.446, ciUpper: 0.068, p: 0.14 }, heterogeneity: { i2: 0, tau2: 0, q: 4.54, df: 3 }, weights: [100] }),
+      JSON.stringify({ inputs: [{ id: "st_g", values: { effect: 0.266, ciLower: 0.09, ciUpper: 0.788 } }] }),
+      now
+    );
+
+  llmResponder = async () => JSON.stringify({
+    title: "TXA meta-analysis",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Background objective evaluate TXA. Results {{run:run_new.estimate}} (95% CI {{run:run_new.ciLower}} to {{run:run_new.ciUpper}}). " + words(30, "a") },
+      { id: "introduction", heading: "Introduction", text: words(320, "i") },
+      { id: "methods", heading: "Methods", text: words(350, "m") },
+      { id: "results", heading: "Results", text: "Pooled {{run:run_new.estimate}} (95% CI {{run:run_new.ciLower}} to {{run:run_new.ciUpper}}); [@st_g] RR 0.266. " + words(30, "r") },
+      { id: "discussion", heading: "Discussion", text: words(820, "d") + " {{run:run_new.estimate}}" },
+    ],
+  });
+
+  const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: {
+      title: "TXA meta-analysis",
+      studyType: "Systematic Review & Meta-Analysis",
+      resultsText: "Old v1 {{run:run_old.estimate}} but its accompanying text is truncated.",
+    },
+  });
+  assert.equal(res.http, 200, JSON.stringify(res));
+  const promptText = String((llmCalls[0].parts && llmCalls[0].parts[0] && llmCalls[0].parts[0].text) || "");
+  assert.equal(promptText.includes("its accompanying text is truncated"), false, "stale v1 resultsText excluded from meta-analysis prompt");
 });

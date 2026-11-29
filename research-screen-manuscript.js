@@ -2176,7 +2176,9 @@
       researchQuestion: (proj && proj.researchQuestion) || "",
       fetchBackgroundRefs: true
     };
-    if (savedResults) input.resultsText = savedResults.slice(0, 6000);
+    var hasMetaRuns = !!(latestRun() || (st.serverRuns && st.serverRuns[st.projectId] && st.serverRuns[st.projectId].length));
+    var isMetaDraft = !isPrimaryStudyType() && hasMetaRuns;
+    if (savedResults && !isMetaDraft) input.resultsText = savedResults.slice(0, 6000);
     var targetJournal = proj && (proj.targetJournal || proj.journal);
     if (targetJournal) input.journalId = targetJournal;
     var localDs = readLocalMasterChartSource(localPid, pid);
@@ -2420,6 +2422,21 @@
               }
             }
             d.references = curRefs;
+            var refLines = [];
+            for (var rli = 0; rli < curRefs.length; rli++) {
+              var crf = curRefs[rli];
+              var crTxt = typeof crf === "string" ? crf : (crf && (crf.citation || crf.title || crf.key));
+              if (crTxt) refLines.push((rli + 1) + ". " + crTxt);
+            }
+            if (refLines.length) {
+              if (secMap.references) {
+                secMap.references.text = refLines.join("\n");
+              } else {
+                var rSec = { id: "references", heading: "References", text: refLines.join("\n") };
+                secs.push(rSec);
+                secMap.references = rSec;
+              }
+            }
           }
           if (expRes && expRes.costInr != null && res && res.costInr != null) {
             res.costInr = Math.round((Number(res.costInr) + Number(expRes.costInr)) * 100) / 100;

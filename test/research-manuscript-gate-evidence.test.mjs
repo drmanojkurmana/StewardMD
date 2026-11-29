@@ -131,3 +131,17 @@ test("verifiedEvidenceNumbers reads verified quotes and extraction inputs only",
   assert.ok(set.has("1.79"));
   assert.ok(!set.has("0.86"));
 });
+
+test("verifiedEvidenceNumbers includes '0' when RoB assessments exist so '0 high risk' passes gate", async () => {
+  const db = {
+    prepare(sql) {
+      if (/research_rob_assessments/.test(sql)) {
+        return { bind: () => ({ all: async () => ({ results: [{ study_id: "s1", tool: "rob2", overall: "low" }] }) }) };
+      }
+      return { bind: () => ({ all: async () => ({ results: [] }) }) };
+    },
+  };
+  const set = await verifiedEvidenceNumbers(db, "p1");
+  assert.ok(set.has("0"), "zero count is traceable when RoB rows exist");
+  assert.ok(set.has("1"), "total count is traceable");
+});
