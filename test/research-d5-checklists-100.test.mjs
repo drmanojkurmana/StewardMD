@@ -526,7 +526,7 @@ test("D6 checklist precision: PRISMA 24a aligns with Methods placeholder, PRISMA
   const strobeSnap = {
     manuscript: {
       sections: [
-        { heading: "Methods", text: "Continuous baseline variables are summarized as median (IQR) and categorical variables as count (percentage)." },
+        { heading: "Methods", text: "Continuous baseline variables are summarized as median (interquartile range [IQR]) and categorical variables as count (percentage)." },
         { heading: "Results", text: "Among 299 participants, 96 deaths (32.1%) occurred; mortality events are shown in Table 1." },
       ],
     },

@@ -1650,7 +1650,7 @@
     }
     if (num === "16b") {
       m = strobeMatchSection(view, ["methods", "results"], ["categoriz", "categoris", "cutoff", "cut-off", "cutpoint", "cut-point", "threshold", "tertile", "quartile", "quintile", "dichotom"], false, "Continuous variable categorisation described.");
-      if (m && !/\b(without|no|not)\s+(?:artificial\s+)?categori/i.test(m.filled || "")) return m;
+      if (m && /\b(?:categoriz|categoris|cutoff|cut-off|cutpoint|cut-point|threshold|tertile|quartile|quintile|dichotom)/i.test(m.filled || "") && !/\b(without|no|not)\s+(?:artificial\s+)?categori/i.test(m.filled || "")) return m;
       if (view.manuscript.length || mc) {
         return strobeNotApplicable(view, "continuous predictors were analysed on their original continuous scales without artificial categorisation.", ["methods", "results"]);
       }
