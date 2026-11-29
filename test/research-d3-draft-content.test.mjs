@@ -663,3 +663,131 @@ test("meta-analysis manuscript_draft does not feed stale v1 resultsText into pro
   const promptText = String((llmCalls[0].parts && llmCalls[0].parts[0] && llmCalls[0].parts[0].text) || "");
   assert.equal(promptText.includes("its accompanying text is truncated"), false, "stale v1 resultsText excluded from meta-analysis prompt");
 });
+
+test("wrapped manuscript_draft triggers needsExpansion when inline Pass 2 fails and preserves 1,000 mL / 24 h", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "TXA for postpartum haemorrhage",
+    studyType: "Systematic Review & Meta-Analysis",
+    researchQuestion: "TXA vs placebo for PPH",
+  });
+  const pid = created.project.id;
+  let callNum = 0;
+  llmResponder = async () => {
+    callNum++;
+    if (callNum === 1) {
+      return JSON.stringify({
+        manuscript: {
+          title: "TXA for PPH",
+          sections: [
+            { id: "abstract", heading: "Abstract", text: "Severe PPH (1,000 mL within 24 h) was evaluated." },
+            { id: "introduction", heading: "Introduction", text: "Short intro." },
+            { id: "methods", heading: "Methods", text: words(320, "meth") },
+            { id: "results", heading: "Results", text: "Severe PPH was 1,000 mL within 24 h." },
+            { id: "discussion", heading: "Discussion", text: "Short discussion." },
+          ],
+        },
+      });
+    }
+    throw new Error("simulated inline timeout");
+  };
+  const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { title: "TXA for postpartum haemorrhage", studyType: "Systematic Review & Meta-Analysis" },
+  });
+  assert.equal(res.http, 200, JSON.stringify(res));
+  assert.equal(res.draft.needsExpansion, true, "falls back to client manuscript_expand when inline Pass 2 errors");
+  const abs = res.draft.sections.find((s) => s.id === "abstract").text;
+  assert.ok(abs.includes("1,000 mL") && abs.includes("24 h"), "preserves 1,000 mL and 24 h in Abstract");
+  assert.ok(Number.isFinite(llmCalls[0].opts.deadlineMs) && llmCalls[0].opts.deadlineMs <= 24000, "passes bounded deadlineMs to Call 1");
+});
+
+test("manuscript_draft instructs brief first-pass Intro/Discussion and skips inline Pass 2 when Call 1 exceeds 2s", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "TXA for postpartum haemorrhage",
+    studyType: "Systematic Review & Meta-Analysis",
+    researchQuestion: "TXA vs placebo for PPH",
+  });
+  const pid = created.project.id;
+  let clock = 1000;
+  const realNow = Date.now;
+  Date.now = () => clock;
+  try {
+    llmResponder = async () => {
+      clock += 3500;
+      return JSON.stringify({
+        title: "TXA for PPH",
+        sections: [
+          { id: "abstract", heading: "Abstract", text: "TXA was evaluated." },
+          { id: "introduction", heading: "Introduction", text: "Brief outline introduction." },
+          { id: "methods", heading: "Methods", text: words(200, "meth") },
+          { id: "results", heading: "Results", text: words(200, "res") },
+          { id: "discussion", heading: "Discussion", text: "Brief outline discussion." },
+        ],
+      });
+    };
+    const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+      task: "manuscript_draft",
+      input: { title: "TXA for PPH", studyType: "Systematic Review & Meta-Analysis" },
+    });
+    assert.equal(res.http, 200, JSON.stringify(res));
+    assert.equal(llmCalls.length, 1, "does not fire inline Pass 2 when Call 1 took >= 2s");
+    assert.equal(res.draft.needsExpansion, true, "hands off expansion to client manuscript_expand window");
+    assert.ok(llmCalls[0].opts.system.includes("60-100 words outline") && llmCalls[0].opts.system.includes("80-120 words outline"), "prompts compact Call 1");
+  } finally {
+    Date.now = realNow;
+  }
+});
+
+test("buildGradeDetailedSummary reads top-level GRADE domain ratings from research_grade_assessments", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "TXA for postpartum haemorrhage",
+    studyType: "Systematic Review & Meta-Analysis",
+    researchQuestion: "TXA vs placebo for PPH",
+  });
+  const pid = created.project.id;
+  const db = env.RESEARCH_DB._db;
+  db.prepare("INSERT INTO research_runs (id,project_id,measure,model,test,level,result_json,manifest_json,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .run("run_top_1", pid, "RR", "random_reml", "knha", 0.95, JSON.stringify({ model: "random_reml", test: "knha", pooled: { effect: Math.log(0.83), ciLower: Math.log(0.64), ciUpper: Math.log(1.07) }, heterogeneity: { q: 4.54, df: 3, p: 0.209, i2: 0, tau2: 0 }, weights: [50, 50] }), JSON.stringify({ inputs: [] }), "u-alice", 1);
+  db.prepare(
+    "INSERT INTO research_grade_assessments (id,project_id,run_id,outcome,design,input_json,result_json,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,?,?)"
+  ).run(
+    "grd_top_1",
+    pid,
+    "run_top_1",
+    "Postpartum haemorrhage (blood loss 500 mL or more)",
+    "rct",
+    JSON.stringify({
+      outcome: "Postpartum haemorrhage (blood loss 500 mL or more)",
+      design: "rct",
+      riskOfBias: { level: "no", reason: "Low risk." },
+      imprecision: { level: "serious", reason: "Only four trials contributed and the 95% confidence interval includes no effect." },
+    }),
+    JSON.stringify({ certainty: "Moderate", downgrades: [{ domain: "imprecision", label: "Imprecision", levels: 1, reason: "Only four trials contributed and the 95% confidence interval includes no effect." }] }),
+    1,
+    1
+  );
+
+  llmResponder = async () => JSON.stringify({
+    title: "TXA for PPH",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Moderate certainty evidence." },
+      { id: "introduction", heading: "Introduction", text: words(320, "intro") },
+      { id: "methods", heading: "Methods", text: words(250, "meth") },
+      { id: "results", heading: "Results", text: words(250, "res") },
+      { id: "discussion", heading: "Discussion", text: words(820, "disc") },
+    ],
+  });
+  const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { title: "TXA for PPH", studyType: "Systematic Review & Meta-Analysis" },
+  });
+  assert.equal(res.http, 200, JSON.stringify(res));
+  const sent = llmCalls[0].parts[0].text;
+  assert.ok(sent.includes("Moderate certainty (downgraded for imprecision (serious: Only four trials contributed"), "includes top-level GRADE downgrade reason in prompt: " + sent);
+});

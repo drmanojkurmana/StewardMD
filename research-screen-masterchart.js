@@ -1630,7 +1630,12 @@
           riskFactor: true,
           numeric: isNum
         });
-        if (line) parts.push(line);
+        if (line) {
+          if (gLabel && line.toLowerCase().indexOf(gLabel.toLowerCase()) < 0) {
+            line = gLabel + (unitStr ? " (" + unitStr + ")" : "") + ": " + line;
+          }
+          parts.push(line);
+        }
       } catch (e) {}
     }
     return parts.join(" ");
@@ -1873,7 +1878,8 @@
   function t1Label(row) {
     var v = humanColumnLabel(row.variable);
     if (!row.label) return v;
-    return row.type === "numeric" ? v + ", " + row.label : v + ": " + row.label;
+    if (row.type === "numeric") return v + ", " + row.label;
+    return v + ": " + levelLabel(row.variable, row.label);
   }
 
   function effectGloss(effect, p, groupLabel, outcomeName, studyDesign) {
@@ -2125,7 +2131,7 @@
       else parts.push(compareText(r));
       return parts.join("\n\n");
     }
-    if (r.paragraph) parts.push(r.paragraph);
+    if (r.paragraph && r.kind !== "survival") parts.push(r.paragraph);
     if (r.kind === "table1") parts.push(table1Text(r.table, humanColumnLabel(r.group), r.group));
     else if (r.kind === "linear") parts.push(linearText(r));
     else if (r.kind === "logistic") parts.push(logisticText(r));

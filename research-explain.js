@@ -120,6 +120,10 @@
       if (measure === "OR" && isCaseControl) {
         return stat + " (cases vs controls did not clearly differ in odds of " + expName + ")";
       }
+      if (opts.riskFactor) {
+        var outLabel = (typeof opts.outcome === "string" && opts.outcome.trim()) ? opts.outcome.trim() : "the outcome";
+        return stat + " (no statistically significant association with " + outLabel + " in this model)";
+      }
       return stat + " (the result could go either way; these studies cannot tell if it helps or harms)";
     }
 

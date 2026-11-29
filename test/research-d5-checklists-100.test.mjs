@@ -412,3 +412,31 @@ test("research-screen-checklist resolves run n/k/test=estimate and [@cite] in CS
   assert.ok(csv.includes("[1,2]"), "CSV resolves [@st_1,@st_2] citation token: " + csv);
   assert.ok(!csv.includes("{{run:") && !csv.includes("[@st_"), "CSV has zero unresolved tokens: " + csv);
 });
+
+test("PRISMA item 27 matches 'Availability of data and materials' inside Declarations", () => {
+  const prisma = {
+    id: "prisma2020",
+    name: "PRISMA 2020",
+    sections: [{
+      title: "Other information",
+      items: [
+        { num: "25", topic: "Support", text: "Funding/support.", projectField: "manuscript" },
+        { num: "26", topic: "Competing interests", text: "Conflicts.", projectField: "manuscript" },
+        { num: "27", topic: "Availability of data, code and other materials", text: "Data availability.", projectField: "manuscript" },
+      ],
+    }],
+  };
+  const snap = {
+    manuscript: {
+      sections: [{
+        heading: "Declarations",
+        text: "Funding: [Author: state funding sources].\nCompeting interests: The authors declare no competing interests.\nAvailability of data and materials: All extracted study data, search strategies, and analytic code inputs are included in the manuscript and appendix.",
+      }],
+    },
+  };
+  const filled = CHECK.fill(prisma, snap);
+  assert.equal(filled.items[0].status, "auto");
+  assert.equal(filled.items[1].status, "auto");
+  assert.equal(filled.items[2].status, "auto");
+  assert.ok(filled.items[2].filled.includes("Availability of data and materials"));
+});

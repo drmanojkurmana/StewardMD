@@ -439,7 +439,7 @@ function extractAllowedNumbers(chunks) {
   }
   return out;
 }
-const NON_RESULT_LABEL_SRC = "(?:\\^\\{?|\\\\textsuperscript\\{)\\s*\\d+(?:\\.\\d+)?\\}?|\\b(?:90|95|99)\\s*%\\s*(?:CI|confidence)\\b|\\b(?:RoB|ROB|QUADAS|ROBINS-I|GRADE|PRISMA|CONSORT|STROBE)\\s*-?\\s*(?:20\\d{2}|[12])\\b|\\b(?:Table|Figure|Fig\\.|Supplementary Table|eTable|eFigure|Appendix|Domain|Phase)\\s+\\d+[A-Za-z]?\\b|\\b(?:fewer\\s+than|less\\s+than|at\\s+least|minimum\\s+of)\\s+\\d+\\s+(?:studies|trials)\\b|\\bk\\s*(?:<|<=|>|>=|=)\\s*10\\b|(?:^|\\n)\\s*\\d+\\.\\s|(?<![A-Za-z0-9_.])\\d+(?:\\.\\d+)?\\s*(?:mL|ml|millilit(?:re|er)s?|litres?|liters?|hours?|hrs?|minutes?|mins?|days?|weeks?|months?|kg|mg|mcg|µg|ug|mmHg|°C)\\b|(?<![A-Za-z0-9_.])(?:19|20)\\d{2}(?![A-Za-z0-9_.])";
+const NON_RESULT_LABEL_SRC = "(?:\\^\\{?|\\\\textsuperscript\\{)\\s*\\d+(?:\\.\\d+)?\\}?|\\b(?:90|95|99)\\s*%\\s*(?:CI|confidence)\\b|\\b(?:RoB|ROB|QUADAS|ROBINS-I|GRADE|PRISMA|CONSORT|STROBE)\\s*-?\\s*(?:20\\d{2}|[12])\\b|\\b(?:Table|Figure|Fig\\.|Supplementary Table|eTable|eFigure|Appendix|Domain|Phase)\\s+\\d+[A-Za-z]?\\b|\\b(?:fewer\\s+than|less\\s+than|at\\s+least|minimum\\s+of)\\s+\\d+\\s+(?:studies|trials)\\b|\\bk\\s*(?:<|<=|>|>=|=)\\s*10\\b|(?:^|\\n)\\s*\\d+\\.\\s|(?<![A-Za-z0-9_.])\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?\\s*(?:mL|ml|millilit(?:re|er)s?|litres?|liters?|hours?|hrs?|h|minutes?|mins?|days?|weeks?|months?|kg|mg|mcg|µg|ug|mmHg|°C)\\b|(?<![A-Za-z0-9_.])(?:19|20)\\d{2}(?![A-Za-z0-9_.])";
 const BARE_NUM_MASK_RE = new RegExp("\\{\\{run:[A-Za-z0-9_-]+[:.][A-Za-z0-9_.]+\\}\\}|\\[@[A-Za-z0-9_:-]+\\]|\\\\cite\\{[^}]+\\}|" + NON_RESULT_LABEL_SRC, "gi");
 const TOKEN_ONLY_MASK_RE = /\{\{run:[A-Za-z0-9_-]+[:.][A-Za-z0-9_.]+\}\}|\[@[A-Za-z0-9_:-]+\]|\\cite\{[^}]+\}/g;
 function stripBareNumbers(text, allowedNumbers) {
@@ -2013,7 +2013,7 @@ function buildRobDetailedSummary(bits, refsContext) {
   };
   for (const r of (bits.rob || [])) {
     if (!r || !r.overall) continue;
-    const dedupKey = String(r.study_id || r.label || "") + "|" + String(r.tool || "") + "|" + String(r.overall || "");
+    const dedupKey = String(r.study_id || r.label || "") + "|" + String(r.tool || "");
     if (seen.has(dedupKey)) continue;
     seen.add(dedupKey);
     if (counts[r.overall] != null) counts[r.overall]++;
@@ -2068,7 +2068,16 @@ function buildGradeDetailedSummary(bits, input) {
     try { inpObj = JSON.parse(g.input_json || "{}"); } catch (e) {}
     const cert = resObj.certainty || "";
     if (!g.outcome || !cert) return null;
-    const reasons = collectDomainReasons(inpObj.domains || resObj.domains || {});
+    let reasons = collectDomainReasons(inpObj.domains || resObj.domains || inpObj || {});
+    if (!reasons.length && Array.isArray(resObj.downgrades)) {
+      reasons = resObj.downgrades
+        .filter((dw) => dw && (dw.label || dw.domain))
+        .map((dw) => {
+          const lbl = String(dw.label || dw.domain).toLowerCase();
+          const sev = Number(dw.levels) >= 2 ? "very serious" : "serious";
+          return lbl + " (" + sev + (dw.reason ? ": " + String(dw.reason).slice(0, 120) : "") + ")";
+        });
+    }
     if (typeof g.baseline_risk === "number" && Number.isFinite(g.baseline_risk)) nums.push(String(g.baseline_risk));
     return {
       outcome: g.outcome,
@@ -2310,6 +2319,39 @@ function extractExpandSections(parsed) {
     }
   }
   return out;
+}
+
+function unwrapDraftRoot(parsed) {
+  let root = parsed;
+  if (Array.isArray(root)) root = root.length ? root[0] : null;
+  if (root && typeof root === "object" && !Array.isArray(root) && !Array.isArray(root.sections)) {
+    const inner = root.manuscript || root.draft || root.data;
+    if (inner && typeof inner === "object" && !Array.isArray(inner)) root = inner;
+  }
+  return (root && typeof root === "object" && !Array.isArray(root)) ? root : null;
+}
+
+function extractDraftSectionMap(parsed) {
+  const root = unwrapDraftRoot(parsed);
+  if (!root) return null;
+  const byId = new Map();
+  if (Array.isArray(root.sections)) {
+    for (const s of root.sections) {
+      if (!s || typeof s !== "object") continue;
+      const id = String(s.id || s.sectionId || "").trim().toLowerCase();
+      if (id && typeof s.text === "string" && s.text.trim()) byId.set(id, s.text);
+    }
+  } else if (root.sections && typeof root.sections === "object") {
+    for (const [k, v] of Object.entries(root.sections)) {
+      if (typeof v === "string" && v.trim()) byId.set(String(k).trim().toLowerCase(), v);
+    }
+  }
+  for (const id of ["abstract", "introduction", "methods", "results", "discussion", "conclusion", "declarations"]) {
+    if (!byId.has(id) && typeof root[id] === "string" && root[id].trim()) {
+      byId.set(id, root[id]);
+    }
+  }
+  return byId.size ? byId : null;
 }
 
 const MANUSCRIPT_EXPAND_SYS = "You expand the Introduction and Discussion sections of an academic medical manuscript. " +
@@ -2638,7 +2680,7 @@ export async function aiDraft(ctx, projectId, body) {
     const notes = scrubFullDatesForPrompt(asText(input.notes || input.note, 3000));
     const journalId = asText(input.journalId, 80);
     const dbResultsSec = (bits.sections || []).find((s) => s && s.section_id === "results" && s.text && s.text.trim());
-    const savedResults = asText(input.resultsText || input.savedResults || (dbResultsSec ? dbResultsSec.text : ""), 6000);
+    const savedResults = asText(input.resultsText || input.savedResults || (dbResultsSec ? dbResultsSec.text : ""), 10000);
     const planJson = cleanPromptObj(input.plan, 3000);
     const protoObj = (input.protocol && typeof input.protocol === "object") ? input.protocol : null;
     const mergedProto = (bits.protocol && Object.keys(bits.protocol).length)
@@ -2653,15 +2695,15 @@ export async function aiDraft(ctx, projectId, body) {
     const titleSeed = asText(input.title || project.title, 300);
     const questionSeed = asText(input.researchQuestion || project.research_question, 1000);
     if (!backgroundRefs.length && input.fetchBackgroundRefs === true && env.RESEARCH_CONTACT_EMAIL) {
-      const bgQuery = extractPubmedQueryFromClaim(questionSeed || titleSeed, titleSeed);
+      const bgQuery = extractPubmedQueryFromClaim(titleSeed || questionSeed, questionSeed || titleSeed);
       if (bgQuery) {
         try {
           backgroundRefs = await searchPubmedReferences(bgQuery, {
             contactEmail: env.RESEARCH_CONTACT_EMAIL,
             env,
             limit: 5,
-            deadline: Date.now() + 3000,
-            timeoutMs: 2500,
+            deadline: Date.now() + 2200,
+            timeoutMs: 1800,
             maxRetries: 1,
           });
         } catch (e) {
@@ -2703,9 +2745,11 @@ export async function aiDraft(ctx, projectId, body) {
       : "";
     const boilerplateRule = "NEVER write negative boilerplate or defensive disclaimers such as 'No additional protocol, sample-size, randomisation or blinding, study-flow, ethics, or trial-registration details are asserted here' or 'The supplied study inputs did not include...'. " +
       "For metadata only the author can supply that is absent below (author names, affiliations, PROSPERO registration number, ethics approval number, funding, competing interests), use a clearly marked fill-in placeholder such as [Author: insert PROSPERO registration number] rather than inventing values. ";
-    const lengthRule = "Target Introduction: 300 to 500 words (clinical burden, rationale, evidence gap citing [@key], and study objective). " +
-      "Target Discussion: 800 to 1,200 words (main findings, comparison with prior studies/reviews using [@key], strengths and limitations, clinical and research implications). " +
-      "Keep Abstract (180-240 words), Methods (350-550 words), Results (300-550 words), and Declarations (80-150 words) crisp so the entire JSON object stays well under 3,500 tokens. " +
+    const lengthRule = "Target final manuscript lengths: Introduction 300 to 500 words and Discussion 800 to 1,200 words (expanded in the dedicated second step). " +
+      "In this first pass, keep Introduction (60-100 words outline citing [@key]) and Discussion (80-120 words outline citing [@key]) brief so the call finishes reliably under server limits, while writing complete " +
+      "Abstract (180-220 words), Methods (320-480 words), " +
+      ((!isMeta && !isTrial && mcContext && savedResults) ? "Results (concise prose preserving all Table 1 rows, regression covariates, unadjusted/adjusted estimates, EPV, and Schoenfeld PH checks without repeating identical covariates twice), " : "Results (280-480 words), ") +
+      "and Declarations (80-120 words) so the entire JSON object stays compact (under 2,200 tokens). " +
       "In Abstract, Results, and Discussion, ensure every sentence stating a clinical effect, direction, or association (such as reduce, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating the study objective with 'whether' or 'aimed to'). ";
     const designGuidance = isTrial
       ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
@@ -2718,7 +2762,7 @@ export async function aiDraft(ctx, projectId, body) {
         : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing unless provided below. " +
           "Use all supplied details from Plan, Sample Size, Protocol, Master Chart Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
           "In Methods, cover STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), statistical methods (descriptive tests, multivariable logistic and Cox models, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set or the clinical/methodological reason if they differ, Schoenfeld proportional-hazards check, and software/engine name and version). " +
-          "In Results, cover: participants and follow-up duration, descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values, proportional hazards check, and sensitivity/other analyses. " +
+          "In Results, cover: participants and follow-up duration, descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values, proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the saved analysis results without omitting rows or covariates. " +
           "In Discussion, cover: key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
           "Include a Declarations section with an explicit public de-identified dataset ethics statement (plus [Author: confirm institutional ethics exemption if required]), funding, competing interests, data availability, and author contributions ([Author: ...] placeholders). ");
     system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion, Declarations). " +
@@ -2784,7 +2828,12 @@ export async function aiDraft(ctx, projectId, body) {
   }
 
   const callArgs = (task === "manuscript_draft" || task === "manuscript_expand")
-    ? Object.assign({ tier: "T2" }, overrideArgs)
+    ? Object.assign({
+        tier: "T2",
+        deadlineMs: task === "manuscript_draft"
+          ? Math.max(15000, 24000 - (Date.now() - draftStartMs))
+          : 25000,
+      }, overrideArgs)
     : overrideArgs;
   const out = await oneCall(ctx, projectId, task, system, prompt, callArgs);
   if (out.error) return out.error;
@@ -2850,16 +2899,19 @@ export async function aiDraft(ctx, projectId, body) {
   }
   else if (task === "manuscript_draft") {
     let needsClientExpand = false;
-    if (parsed && typeof parsed === "object" && !Array.isArray(parsed) && Array.isArray(parsed.sections) && manuscriptDraftCtx) {
-      const pMap = new Map(parsed.sections.filter((s) => s && s.id).map((s) => [String(s.id).toLowerCase(), String(s.text || "")]));
-      const introW = wordCount(pMap.get("introduction") || "");
-      const discW = wordCount(pMap.get("discussion") || "");
-      const totW = parsed.sections.reduce((acc, s) => acc + wordCount(s && s.text), 0);
+    const pMap = extractDraftSectionMap(parsed);
+    if (pMap && manuscriptDraftCtx) {
+      let introW = wordCount(pMap.get("introduction") || "");
+      let discW = wordCount(pMap.get("discussion") || "");
+      let totW = 0;
+      for (const txt of pMap.values()) totW += wordCount(txt);
       if (totW >= 120 && (introW < 300 || discW < 800)) {
         /* Guard against Cloudflare Pages ~30s origin timeout: only run a second
-         * LLM call inline when Call 1 finished quickly (< 10s); otherwise let the
-         * client issue a dedicated manuscript_expand call in its own request window. */
-        if (Date.now() - draftStartMs < 10000) {
+         * LLM call inline when Call 1 finished near-instantly (< 2s, e.g. unit
+         * tests); in live calls let the client issue manuscript_expand in its
+         * own 30s request window. */
+        const elapsedMs = Date.now() - draftStartMs;
+        if (elapsedMs < 2000) {
           const expPrompt = buildManuscriptExpandPrompt({
             titleText: manuscriptDraftCtx.titleText,
             studyType: manuscriptDraftCtx.studyType,
@@ -2880,22 +2932,38 @@ export async function aiDraft(ctx, projectId, body) {
             otherIncludedList: manuscriptDraftCtx.otherIncludedList,
             backgroundList: manuscriptDraftCtx.backgroundList,
           });
-          const expOut = await oneCall(ctx, projectId, task, MANUSCRIPT_EXPAND_SYS, expPrompt, callArgs);
+          const expArgs = Object.assign({}, callArgs, { deadlineMs: Math.max(8000, 22000 - elapsedMs) });
+          const expOut = await oneCall(ctx, projectId, task, MANUSCRIPT_EXPAND_SYS, expPrompt, expArgs);
           if (!expOut.error) {
             totalCostInr += expOut.costInr || 0;
             totalCostMt += expOut.costMt != null ? expOut.costMt : inrToMt(expOut.costInr || 0);
             usedModel = expOut.model || usedModel;
             const expSections = extractExpandSections(extractJson(expOut.text));
             if (expSections.length) {
+              const root = unwrapDraftRoot(parsed);
               for (const es of expSections) {
                 const eid = es.id;
-                const oldSec = parsed.sections.find((s) => s && String(s.id).toLowerCase() === eid);
-                if (wordCount(es.text) > wordCount(oldSec && oldSec.text)) {
-                  if (oldSec) oldSec.text = es.text;
-                  else parsed.sections.push({ id: eid, heading: eid === "introduction" ? "Introduction" : "Discussion", text: es.text });
+                if (wordCount(es.text) > wordCount(pMap.get(eid) || "")) {
+                  pMap.set(eid, es.text);
+                  if (root && Array.isArray(root.sections)) {
+                    const oldSec = root.sections.find((s) => s && String(s.id).toLowerCase() === eid);
+                    if (oldSec) oldSec.text = es.text;
+                    else root.sections.push({ id: eid, heading: eid === "introduction" ? "Introduction" : "Discussion", text: es.text });
+                  } else if (root && root.sections && typeof root.sections === "object") {
+                    root.sections[eid] = es.text;
+                  } else if (root) {
+                    root[eid] = es.text;
+                  }
                 }
               }
+              introW = wordCount(pMap.get("introduction") || "");
+              discW = wordCount(pMap.get("discussion") || "");
+              if (introW < 280 || discW < 750) needsClientExpand = true;
+            } else {
+              needsClientExpand = true;
             }
+          } else {
+            needsClientExpand = true;
           }
         } else {
           needsClientExpand = true;
@@ -2936,11 +3004,15 @@ export async function aiDraft(ctx, projectId, body) {
         let r = {};
         try { r = bits.run ? JSON.parse(bits.run.result_json || "{}") : {}; } catch (e) { r = {}; }
         const h = (r && r.heterogeneity) || {};
-        const q = Number(h.q), df = Number(h.df);
+        const parts = [];
+        const q = Number(h.q), df = Number(h.df), hp = Number(h.p);
         if (Number.isFinite(q) && q > 0 && Number.isFinite(df) && df > 0) {
-          return Math.max(0, ((q - df) / q) * 100).toFixed(1) + "%";
+          parts.push(Math.max(0, ((q - df) / q) * 100).toFixed(1) + "%");
         }
-        return "";
+        if (h.p != null && Number.isFinite(hp)) {
+          parts.push(hp.toFixed(1), hp.toFixed(2), hp.toFixed(3));
+        }
+        return parts.join(" ");
       })(),
     ]);
     const measureByRunId = bits.run && bits.run.id && bits.run.measure ? { [bits.run.id]: bits.run.measure } : {};

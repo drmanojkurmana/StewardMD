@@ -1223,16 +1223,16 @@
     "20d": function (v) { return fillPair(v, "sensitivity", "Sensitivity", "result"); },
     "21": function (v) { return fillPair(v, "reportingBias", "Reporting bias", "result"); },
     "22": function (v) { return fillGradeResults(v); },
-    "23a": function (v) { return fillDiscussion(v, ["other evidence", "in the light of", "prior stud", "prior review", "previous stud", "previous trial", "previous review", "existing evidence", "consistent with", "in contrast to", "published literature", "meta-analyses"], "Discussion is present. The comparison with other evidence was not located."); },
+    "23a": function (v) { return fillDiscussion(v, ["other evidence", "in the light of", "prior stud", "prior review", "prior meta-analys", "previous stud", "previous trial", "previous review", "previous meta-analys", "earlier trial", "earlier stud", "earlier review", "existing evidence", "consistent with", "in contrast to", "published literature", "meta-analyses"], "Discussion is present. The comparison with other evidence was not located."); },
     "23b": function (v) { return fillDiscussion(v, ["limitations of the included", "limitations of the evidence", "limitations of the primary", "risk of bias", "heterogeneity", "imprecision", "inconsistency", "indirectness", "truncated", "small number of trials"], "Discussion is present. Limitations of the included evidence were not located."); },
-    "23c": function (v) { return fillDiscussion(v, ["limitations of the review", "limitations of our methods", "limitations of our review", "review methods", "review process", "search strategy", "fewer than 10", "databases were searched", "publication bias could not"], "Discussion is present. Limitations of the review methods were not located."); },
-    "23d": function (v) { return fillDiscussion(v, ["future research", "implications for practice", "clinical practice", "policy", "adequately powered", "further trial", "further studies", "warranted"], "Discussion is present. Implications were not located."); },
+    "23c": function (v) { return fillDiscussion(v, ["limitations of the review", "limitations of our methods", "limitations of our review", "review limitations", "review-level", "review methods", "review process", "search strategy", "fewer than 10", "k < 10", "databases were searched", "publication bias could not", "publication bias was not", "single-reviewer"], "Discussion is present. Limitations of the review methods were not located."); },
+    "23d": function (v) { return fillDiscussion(v, ["future research", "implications for", "clinical practice", "clinical decision", "policy", "adequately powered", "further trial", "future trials", "larger trials", "large-scale trials", "further studies", "warranted"], "Discussion is present. Implications were not located."); },
     "24a": function (v) { return fillRegistration(v); },
     "24b": function (v) { return fillAccess(v); },
     "24c": function (v) { return fillAmendments(v); },
     "25": function (v) { return fillDeclare(v, "funding", ["support", "funding"], "Support", ["funding", "support", "grant", "sponsor"]); },
     "26": function (v) { return fillDeclare(v, "conflicts", ["competing", "conflict"], "Competing interests", ["competing", "conflict", "interest"]); },
-    "27": function (v) { return fillDeclare(v, "dataAvailability", ["availability", "data and code", "data availability"], "Data availability", ["data availability", "data and code", "available", "repository"]); }
+    "27": function (v) { return fillDeclare(v, "dataAvailability", ["availability", "data and code", "data availability"], "Data availability", ["data availability", "availability of data", "data and materials", "data and code", "available", "repository", "included in the manuscript", "analytic code"]); }
   };
 
   /* ---- coarser filler for every other guideline ------------------------ */
