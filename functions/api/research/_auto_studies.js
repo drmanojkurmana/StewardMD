@@ -482,9 +482,13 @@ function asFin(n) {
 }
 
 function parseCounts(sentence) {
+  const gap80 = "(?:[^.!?]|\\.\\d){0,80}?";
+  const gap40 = "(?:[^.!?]|\\.\\d){0,40}?";
   const slash = sentence.match(/(\d+)\s*\/\s*(\d+)\s*(?:\(\s*\d+(?:\.\d+)?\s*%\s*\))?\s*(?:vs\.?|versus|compared with|compared to)\s*(\d+)\s*\/\s*(\d+)/i);
-  const of = sentence.match(/(\d+)\s+of\s+(\d+)\b[^.!?]{0,80}?\b(?:versus|vs\.?|compared with|compared to)\s+(\d+)\s+of\s+(\d+)/i);
-  const m = slash || of;
+  const of = sentence.match(new RegExp("(\\d+)\\s+of\\s+(\\d+)\\b" + gap80 + "\\b(?:versus|vs\\.?|compared with|compared to)\\s+(\\d+)\\s+of\\s+(\\d+)", "i"));
+  const ofAnd = sentence.match(new RegExp("(\\d+)\\s+of\\s+(\\d+)\\b" + gap80 + "\\b(?:group|arm)\\b" + gap40 + "\\band(?:\\s+in)?\\s+(\\d+)\\s+of\\s+(\\d+)\\b", "i"));
+  const slashAnd = sentence.match(new RegExp("(\\d+)\\s*/\\s*(\\d+)\\s*(?:\\(\\s*\\d+(?:\\.\\d+)?\\s*%\\s*\\))?" + gap80 + "\\b(?:group|arm)\\b" + gap40 + "\\band(?:\\s+in)?\\s+(\\d+)\\s*/\\s*(\\d+)", "i"));
+  const m = slash || of || ofAnd || slashAnd;
   if (!m) return null;
   const events1 = Number(m[1]), total1 = Number(m[2]), events2 = Number(m[3]), total2 = Number(m[4]);
   if (![events1, total1, events2, total2].every((n) => Number.isInteger(n))) return null;
@@ -676,11 +680,16 @@ function snippetsFromXml(xml, words) {
   for (const table of tables) {
     const cap = stripTags((table.match(/<caption[\s\S]*?<\/caption>/i) || table.match(/<title[\s\S]*?<\/title>/i) || [""])[0]);
     const tableName = (cap.match(/table\s+\d+[a-z]?/i) || [""])[0];
+    const theadText = stripTags((table.match(/<thead[\s\S]*?<\/thead>/i) || [""])[0]);
     const rows = table.match(/<tr[\s\S]*?<\/tr>/gi) || [];
+    const headerPrefix = theadText || (rows[0] && /<th\b/i.test(rows[0]) ? stripTags(rows[0]) : "");
     for (const row of rows) {
       const text = stripTags(row);
       if (!text || !hasResultNumber(text) || !sentenceMatches(text, words)) continue;
-      out.push({ text: text.slice(0, 1000), location: tableName || "table" });
+      const combined = (headerPrefix && text.indexOf(headerPrefix) < 0)
+        ? ("Header: " + headerPrefix + " | " + text)
+        : text;
+      out.push({ text: combined.slice(0, 1000), location: tableName || "table" });
     }
   }
   const paras = String(xml || "").match(/<p[\s\S]*?<\/p>/gi) || [];
@@ -939,9 +948,13 @@ export async function autoAddStudies(ctx, projectId, body) {
     }
     let method = "parser";
     if (!parsed) {
+      const countPref = COUNT_MEASURES[measure]
+        ? "For " + measure + ", if raw event counts and arm totals (events1, total1, events2, total2) appear in the snippets (including table headers with N = ...), ALWAYS prefer format=\"counts\" over format=\"estimate\". "
+        : "";
       const system = "You extract one result from the snippets for the outcome the user names. " +
         "Return ONLY a JSON object {measure, format, events1, total1, events2, total2, estimate, ciLower, ciUpper, quote, location, confidence}. " +
         "format is \"counts\" or \"estimate\". measure is " + measure + ". " +
+        countPref +
         "quote is copied exactly from the snippets. location is a short place such as abstract or a table name. " +
         "confidence is from 0 to 1. Do not invent a number. If the snippets do not contain a complete " + measure + " result, return {\"measure\":\"" + measure + "\",\"format\":\"estimate\",\"quote\":\"\",\"location\":\"\",\"confidence\":0}.";
       const prompt = "Outcome: " + outcome + "\nMeasure: " + measure + "\n\nSnippets:\n" + kept;

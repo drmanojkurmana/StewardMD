@@ -768,7 +768,14 @@
 
   function exportCsv() {
     if (!st.filled || !engine() || typeof engine().toCsv !== "function") return;
-    st.csv = engine().toCsv(st.filled);
+    var csv = engine().toCsv(st.filled);
+    if (/\{\{run:[^}]*\}\}|\[result pending\]/i.test(csv)) {
+      st.csv = "";
+      if (lastContainer) paint(lastContainer);
+      SMD.p2.flashNotice(lastContainer, "Export blocked: checklist CSV contains unresolved analysis tokens.", "error");
+      return;
+    }
+    st.csv = csv;
     if (lastContainer) paint(lastContainer);
     var proj = activeProject();
     var name = SMD.p2.fileSlug(proj && proj.title, "reporting-checklist") + "-checklist.csv";
@@ -1369,6 +1376,6 @@
     bindBreakpoint();
   }
 
-  SMD.screens.checklist = { render: render, _resolveChecklistText: resolveChecklistText };
+  SMD.screens.checklist = { render: render, _resolveChecklistText: resolveChecklistText, _exportCsv: exportCsv, _getState: function () { return st; } };
 
 })(typeof window !== "undefined" ? window : globalThis);

@@ -35,7 +35,7 @@ const CLAIM_RE = /\b(?:reduc\w*|decreas\w*|increas\w*|improv\w*|worsen\w*|signif
 /* A research question or objective is not a result claim; it needs no source. */
 const WHETHER_RE = /\bwhether\b/i;
 const OBJECTIVE_RE = /\b(?:aim(?:s|ed)?|objective|purpose|we (?:sought|set out) to|this (?:review|study|analysis) (?:asks|examines|assesses|evaluates|addresses))\b/i;
-const CAUTION_RE = /\b(?:should\s+distinguish|distinguish\s+(?:a\s+)?(?:possible|potential)\s+\w+\s+in\b[^.!?]*\bfrom\s+evidence\s+of|should\s+not\s+be\s+(?:assumed|taken|treated|extrapolated|interpreted)\s+(?:to|as))\b/i;
+const CAUTION_RE = /\b(?:should\s+distinguish|distinguish\s+(?:a\s+)?(?:possible|potential)\s+\w+(?:\s+in\b[^.!?]*)?\s+from\s+evidence\s+of|should\s+not\s+be\s+(?:assumed|taken|treated|extrapolated|interpreted)\s+(?:to|as))\b/i;
 const DIR_DOWN_RE = /\b(?:reduc\w*|decreas\w*|lower(?:ed|ing|s)?|declin\w*)\b/i;
 const DIR_UP_RE = /\b(?:increas\w*|higher|elevat\w*|greater)\b/i;
 const SIG_NEG_RE = /\b(?:not|no|without|neither|nor|never)\s+(?:statistically\s+|clinically\s+|significantly\s+|reach\s+(?:statistical\s+)?|achieve\s+(?:statistical\s+)?)?significan\w*|\bfail(?:s|ed)?\s+to\s+reach\s+(?:statistical\s+)?significan\w*|\bdid\s+not\s+(?:reach|achieve|attain|show|demonstrate)\s+(?:statistical\s+)?significan\w*|\bdid\s+not\s+significantly\b|\bnon-?significan\w*|\bcross(?:ed|es|ing)?\s+(?:the\s+)?(?:null|unity|no\s+effect|1(?:\.0)?)\b|\binclud(?:e|es|ed|ing)\s+(?:the\s+)?(?:null|unity|no\s+effect|1(?:\.0)?)\b|\blimited\s+(?:statistical\s+)?power\s+to\s+detect\b|\b(?:cannot|could\s+not)\s+exclude\s+(?:a\s+)?(?:clinically\s+|statistically\s+)?significan\w*|\b(?:was|were|is|are)\s+not(?=\s*(?:[,;.]|$))/i;
@@ -43,6 +43,7 @@ const SIG_RE = /\bsignificant(?:ly)?\b/i;
 const SENTENCE_RE = /(?<=[.!?])\s+/;
 const NUMBER_SECTIONS = ["abstract", "results"];
 const CLAIM_SECTIONS = ["abstract", "results", "discussion"];
+const BRACKET_SECTIONS = ["abstract", "introduction", "methods", "results", "discussion", "conclusion"];
 const CI_ALIASES = { ci: 1, ci95: 1, confidence_interval: 1, confidenceinterval: 1 };
 const TWO_DEC = { estimate: 1, effect: 1, yi: 1, or: 1, rr: 1, rd: 1, md: 1, smd: 1, hr: 1, hedges_g: 1, ciLower: 1, ciUpper: 1, ci_lower: 1, ci_upper: 1, lower: 1, upper: 1, tau2: 1, tau: 1, se: 1, se_yi: 1, q: 1 };
 const INT_FIELDS = { k: 1, n: 1, total: 1, sample_size: 1, count: 1, studies: 1, participants: 1, events: 1, events_intervention: 1, events_control: 1, df: 1 };
@@ -162,6 +163,11 @@ export async function tokenTable(db, projectId, stored) {
     };
   }
   const runs = (await db.prepare("SELECT id, measure, result_json, manifest_json FROM research_runs WHERE project_id=?").bind(projectId).all()).results || [];
+  let studyById = null;
+  try {
+    const stRows = (await db.prepare("SELECT id, inputs_json FROM research_studies WHERE project_id=?").bind(projectId).all()).results || [];
+    studyById = new Map(stRows.map((r) => [r.id, r]));
+  } catch {}
   for (const run of runs) {
     const result = parseJson(run.result_json, {});
     const manifest = parseJson(run.manifest_json, {});
@@ -170,7 +176,7 @@ export async function tokenTable(db, projectId, stored) {
       result.scale !== "ratio";
     walkResult(result, "", table, run.id, run.measure, isEngineRatio);
     addRunMetadata(table, run, result);
-    addRunCounts(table, run, result, manifest);
+    addRunCounts(table, run, result, manifest, studyById);
   }
   return table;
 }
@@ -185,7 +191,7 @@ function addRunMetadata(table, run, result) {
     if (typeof v === "string" && v && !table[key]) table[key] = { value: v, runId: run.id, measure: run.measure, null: NULLS[run.measure] };
   }
 }
-function addRunCounts(table, run, result, manifest) {
+function addRunCounts(table, run, result, manifest, studyById) {
   const weights = Array.isArray(result && result.weights) ? result.weights : null;
   const inputs = Array.isArray(manifest && manifest.inputs) ? manifest.inputs : [];
   const excluded = new Set((Array.isArray(result && result.excluded) ? result.excluded : [])
@@ -202,9 +208,16 @@ function addRunCounts(table, run, result, manifest) {
    * not a partial one, so only publish it when every analysed trial has n. */
   let total = 0;
   const complete = analysed.length > 0 && analysed.every((input) => {
-    const n1 = Number(input && input.values && input.values.n1);
-    const n2 = Number(input && input.values && input.values.n2);
-    if (input && input.values && input.values.n1 != null && input.values.n2 != null && Number.isFinite(n1) && Number.isFinite(n2)) {
+    let vals = input && input.values && typeof input.values === "object" ? input.values : {};
+    if ((vals.n1 == null || vals.n2 == null) && studyById && input && input.id) {
+      const stRow = studyById.get(input.id);
+      if (stRow && stRow.inputs_json) vals = Object.assign({}, parseJson(stRow.inputs_json, {}), vals);
+    }
+    const rawN1 = vals.n1 != null ? vals.n1 : vals.total1;
+    const rawN2 = vals.n2 != null ? vals.n2 : vals.total2;
+    const n1 = Number(rawN1);
+    const n2 = Number(rawN2);
+    if (rawN1 != null && rawN2 != null && Number.isFinite(n1) && Number.isFinite(n2) && n1 > 0 && n2 > 0) {
       total += n1 + n2;
       return true;
     }
@@ -437,11 +450,31 @@ export async function verifiedEvidenceNumbers(db, projectId) {
       const excluded = new Set((Array.isArray(resObj && resObj.excluded) ? resObj.excluded : []).map((e) => String(e && typeof e === "object" ? e.id : e)));
       const manifestInputs = Array.isArray(manObj && manObj.inputs) ? manObj.inputs : [];
       const engineStudies = [];
+      let knownTotal = 0;
+      let reportedCount = 0;
+      let analysedCount = 0;
       for (const inp of manifestInputs) {
         if (!inp || excluded.has(String(inp.id))) continue;
+        analysedCount++;
         const stRow = studyById.get(inp.id);
-        const vals = (inp.values && typeof inp.values === "object") ? inp.values : (stRow ? parseJson(stRow.inputs_json, null) : null);
-        if (vals && typeof vals === "object") engineStudies.push(Object.assign({ id: inp.id, verified: true }, vals));
+        const stVals = stRow ? parseJson(stRow.inputs_json, {}) : {};
+        const vals = (inp.values && typeof inp.values === "object") ? Object.assign({}, stVals, inp.values) : stVals;
+        if (vals && typeof vals === "object") {
+          engineStudies.push(Object.assign({ id: inp.id, verified: true }, vals));
+          const rn1 = vals.n1 != null ? vals.n1 : vals.total1;
+          const rn2 = vals.n2 != null ? vals.n2 : vals.total2;
+          const n1 = Number(rn1);
+          const n2 = Number(rn2);
+          if (rn1 != null && rn2 != null && Number.isFinite(n1) && Number.isFinite(n2) && n1 > 0 && n2 > 0) {
+            knownTotal += Math.round(n1 + n2);
+            reportedCount++;
+          }
+        }
+      }
+      if (knownTotal > 0) {
+        set.add(String(knownTotal));
+        if (reportedCount > 0) set.add(String(reportedCount));
+        if (analysedCount > 0) set.add(String(analysedCount));
       }
       if (engineStudies.length >= 2 && ENGINE && typeof ENGINE.run === "function") {
         const isRatio = RATIO_MEASURES.has(String(run.measure).toUpperCase());
@@ -516,6 +549,30 @@ function allowedNumberSpans(text) {
 }
 function spanAllowed(spans, start, end) {
   return spans.some((s) => s[0] === start && s[1] === end);
+}
+
+function hasUnbalancedBrackets(sentence) {
+  const cleaned = String(sentence || "")
+    .replace(/(?:^|\n|[.;:]\s+)(?:\d{1,2}|[a-zA-Z])\)\s+/g, " ")
+    .replace(/\[@[A-Za-z0-9_:-]+(?:\s*,\s*@?[A-Za-z0-9_:-]+)*\]/g, " ")
+    .replace(/\\cite\{[^}]+\}/g, " ");
+  const hasNumberStmt = new RegExp(TOKEN_RE.source).test(cleaned) || /\d/.test(cleaned);
+  if (!hasNumberStmt) return false;
+  let round = 0;
+  let square = 0;
+  for (let i = 0; i < cleaned.length; i++) {
+    const ch = cleaned.charAt(i);
+    if (ch === "(") round++;
+    else if (ch === ")") {
+      round--;
+      if (round < 0) return true;
+    } else if (ch === "[") square++;
+    else if (ch === "]") {
+      square--;
+      if (square < 0) return true;
+    }
+  }
+  return round !== 0 || square !== 0;
 }
 
 /* Release gates. Types follow manuscript-api.md. Values compared here are
@@ -597,6 +654,25 @@ export function gateManuscript(sections, references, table, opts) {
               : "Citation key " + key + " is not in the manuscript references.",
             key, sectionId: sid, location,
           });
+        }
+      }
+    }
+    if (sectionGated(section, BRACKET_SECTIONS)) {
+      const bracketLines = text.split(/\n+/);
+      let pushedBracket = false;
+      for (const bLine of bracketLines) {
+        if (pushedBracket) break;
+        for (const bSent of bLine.split(SENTENCE_RE)) {
+          if (hasUnbalancedBrackets(bSent)) {
+            failures.push({
+              type: "unbalanced_brackets",
+              message: "A number statement in " + location + " has unbalanced brackets or parentheses.",
+              sectionId: sid,
+              location,
+            });
+            pushedBracket = true;
+            break;
+          }
         }
       }
     }
