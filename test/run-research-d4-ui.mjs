@@ -69,7 +69,8 @@ const SR_RECORDS = [
   { id: 'rec2', source: 'pubmed', externalId: '35241023', authors: ['Igboke FN'], year: 2022, doi: '10.1186/s12884-022-04462-z', journal: 'BMC Pregnancy Childbirth' },
   { id: 'rec3', source: 'pubmed', externalId: '39129492', authors: ['Zhang P'], year: 2024, doi: '10.1080/07853890.2024.2389302', journal: 'Ann Med' },
   { id: 'rec4', source: 'pubmed', externalId: '30134136', authors: ['Sentilhes L'], year: 2018, doi: '10.1056/NEJMoa1800942', journal: 'N Engl J Med' },
-  { id: 'rec5', source: 'pubmed', externalId: '34024233', authors: ['Kashanian M'], year: 2022, doi: '10.1080/14767058.2021.1888911', journal: 'J Matern Fetal Neonatal Med' }
+  { id: 'rec5', source: 'pubmed', externalId: '34024233', authors: ['Kashanian M'], year: 2022, doi: '10.1080/14767058.2021.1888911', journal: 'J Matern Fetal Neonatal Med' },
+  { id: 'rec6_excluded', source: 'pubmed', externalId: '99999999', authors: ['Excluded Z'], year: 2020, doi: '10.1000/excluded', journal: 'Excluded J' }
 ];
 
 const SR_RUN = {
@@ -136,6 +137,12 @@ function apiHandler(req, res) {
     if (pid === PID_SR) {
       if (sub === '/runs') return send(200, { runs: [SR_RUN] });
       if (sub === '/studies') return send(200, { studies: SR_STUDIES });
+      if (sub === '/reports') {
+        return send(200, {
+          reports: SR_RECORDS.slice(0, 5).map((r, idx) => ({ id: 'rep' + (idx + 1), recordId: r.id, status: 'included', studyId: null })),
+          nextCursor: null
+        });
+      }
       if (sub === '/records') return send(200, { records: SR_RECORDS, nextCursor: null });
       if (sub === '/prisma') {
         return send(200, {
@@ -304,6 +311,7 @@ try {
   const srRels = srZip['word/_rels/document.xml.rels'] ? srZip['word/_rels/document.xml.rels'].toString('utf8') : '';
 
   ok((srDoc.match(/<w:tbl>/g) || []).length === 2, 'Paper A DOCX has 2 real Word tables (Characteristics + GRADE SoF)');
+  ok(/Characteristics of included studies \(n = 5\)\./.test(srDoc) && !/Excluded Z/.test(srDoc), 'Paper A DOCX Characteristics table includes only the 5 /reports-included studies');
   ok((srDoc.match(/<w:drawing>/g) || []).length === 4, 'Paper A DOCX has 4 embedded figures (PRISMA, RoB 2, Forest, Funnel)');
   ok(/Table 1\. /.test(srDoc) && /Table 2\. /.test(srDoc), 'Paper A DOCX has Table 1 and Table 2 captions');
   ok(/Figure 1\. /.test(srDoc) && /Figure 4\. /.test(srDoc), 'Paper A DOCX has Figure 1..4 captions');

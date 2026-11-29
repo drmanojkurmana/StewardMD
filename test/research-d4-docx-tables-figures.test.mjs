@@ -295,3 +295,104 @@ test("Master Chart persists sequential analyses by kind and builds Table 1, Logi
   assert.match(built.figureSvgs[0].svg, /Number at risk/);
   assert.match(built.figureSvgs[0].caption, /Kaplan-Meier survival curve with numbers at risk/);
 });
+
+test("buildSrDocxSpec omits unedited RR outcome placeholders when named GRADE outcomes exist and labels partial participants", () => {
+  const { ctx } = bootManuscriptEnv();
+  const m = ctx.SMD.screens.manuscript;
+  const runNew = {
+    id: "run_new",
+    measure: "RR",
+    model: "random_reml",
+    createdTs: 2000,
+    manifest: {
+      measure: "RR",
+      model: "random_reml",
+      test: "knha",
+      level: 0.95,
+      inputs: [
+        { id: "s1", values: { events1: 10, n1: 100, events2: 20, n2: 100 } },
+        { id: "s2", values: { effect: 0.5, ciLower: 0.2, ciUpper: 1.2 } }
+      ]
+    },
+    result: {
+      model: "random_reml",
+      test: "knha",
+      weights: [50, 50],
+      pooled: { effect: Math.log(0.5), ciLower: Math.log(0.3), ciUpper: Math.log(0.83) },
+      heterogeneity: { i2: 0, tau2: 0, q: 0.5, df: 1 }
+    }
+  };
+  const runOld = {
+    id: "run_old",
+    measure: "RR",
+    model: "random_dl",
+    createdTs: 1000,
+    manifest: { measure: "RR", model: "random_dl", test: "wald", level: 0.95, inputs: [] },
+    result: {
+      model: "random_dl",
+      test: "wald",
+      weights: [50, 50],
+      pooled: { effect: Math.log(0.81), ciLower: Math.log(0.67), ciUpper: Math.log(0.98) },
+      heterogeneity: { i2: 0, tau2: 0, q: 0.5, df: 1 }
+    }
+  };
+  const spec = m._buildSrDocxSpec({
+    studies: [
+      { id: "s1", label: "Trial 1", inputs: { events1: 10, n1: 100, events2: 20, n2: 100 }, verified: true },
+      { id: "s2", label: "Trial 2", inputs: { effect: 0.5, ciLower: 0.2, ciUpper: 1.2 }, verified: true }
+    ],
+    includedRecords: [],
+    runs: [runNew, runOld],
+    gradeServerRows: [{
+      runId: "run_new",
+      outcome: "Postpartum haemorrhage (>= 500 mL)",
+      design: "rct",
+      input: { imprecision: { level: "serious", reason: "Small sample", by: "clinician" } }
+    }],
+    localGradeOutcomes: {
+      run_old: {
+        outcome: "RR outcome",
+        design: "rct",
+        domains: { riskOfBias: { level: "no", reason: "" }, inconsistency: { level: "no", reason: "" }, indirectness: { level: "no", reason: "" }, imprecision: { level: "no", reason: "" }, publicationBias: { level: "no", reason: "" } }
+      }
+    }
+  });
+  const gradeTbl = spec.tables.find((t) => t.id === "grade");
+  assert.ok(gradeTbl, "GRADE table built");
+  assert.equal(gradeTbl.rows.length, 1, "Unedited RR outcome placeholder omitted");
+  assert.equal(gradeTbl.rows[0][0], "Postpartum haemorrhage (>= 500 mL)");
+  assert.equal(gradeTbl.rows[0][1], "200 (1 of 2 trials)");
+});
+
+test("collectDocxExtras filters included records strictly by /reports status instead of all search records", async () => {
+  const { ctx } = bootManuscriptEnv();
+  const m = ctx.SMD.screens.manuscript;
+  ctx.SMD.api.request = (method, url) => {
+    if (url.indexOf("/reports") >= 0) {
+      return Promise.resolve({
+        reports: [{ id: "rep1", recordId: "rec_inc", status: "included", studyId: null }],
+        nextCursor: null
+      });
+    }
+    if (url.indexOf("/records") >= 0) {
+      return Promise.resolve({
+        records: [
+          { id: "rec_inc", source: "pubmed", externalId: "111", authors: ["Alpha A"], year: 2022, title: "Included Study" },
+          { id: "rec_exc", source: "pubmed", externalId: "222", authors: ["Beta B"], year: 2021, title: "Excluded Search Hit" }
+        ],
+        nextCursor: null
+      });
+    }
+    if (url.indexOf("/studies") >= 0) return Promise.resolve({ studies: [] });
+    if (url.indexOf("/runs") >= 0) return Promise.resolve({ runs: [] });
+    if (url.indexOf("/grade-assessments") >= 0) return Promise.resolve({ assessments: [] });
+    if (url.indexOf("/exclusion-reasons") >= 0) return Promise.resolve({ reasons: [] });
+    if (url.indexOf("/prisma") >= 0) return Promise.resolve({ prisma: null });
+    return Promise.resolve({});
+  };
+  const extras = await m._collectDocxExtras({ id: "man1", sections: [] }, { id: "p1", serverId: "p1", studyType: "systematic_review" });
+  const charTbl = (extras.tables || []).find((t) => t.id === "characteristics");
+  assert.ok(charTbl, "Characteristics table present");
+  assert.equal(charTbl.rows.length, 1, "Excludes search hits not in /reports included");
+  assert.match(charTbl.rows[0][0], /Alpha/);
+});
