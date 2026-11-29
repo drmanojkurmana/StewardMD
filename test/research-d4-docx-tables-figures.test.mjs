@@ -796,4 +796,19 @@ test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend,
   const fallbackTbl = fallbackRefSpec.tables.find((t) => t.id === "characteristics");
   assert.equal(fallbackTbl.rows[0][0], "Sentilhes et al. 2018");
   assert.equal(fallbackTbl.rows[0][1], "2018");
+
+  const pprSpec = m._buildSrDocxSpec({
+    studies: [],
+    includedRecords: [{
+      id: "rec_hasan", source: "pubmed", externalId: "", doi: "10.21203/rs.3.rs-216447/v1",
+      authors: ["Hasan CS", "Alalaf SK"], year: 2021, journal: "PPR"
+    }],
+    references: [{
+      doi: "10.21203/rs.3.rs-216447/v1", journal: "PPR",
+      citation: "Hasan CS, Alalaf SK. TXA in high-risk vaginal delivery. Research Square (Preprint). 2021. doi:10.21203/rs.3.rs-216447/v1."
+    }],
+    runs: [run]
+  });
+  const pprTbl = pprSpec.tables.find((t) => t.id === "characteristics");
+  assert.equal(pprTbl.rows[0][3], "Research Square (Preprint)");
 });
