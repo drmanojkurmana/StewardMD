@@ -1396,4 +1396,11 @@ test("PRISMA 4/23b/23c, STROBE 20/21, and Abstract cleanups match live publicati
   });
   assert.equal(sSprint3.items[0].pointer.paragraph, 0);
   assert.equal(sSprint3.items[1].pointer.paragraph, 1);
+
+  // PMID / PMCID identifiers inside Results must not trigger unresolved_token bare-number gate
+  const okPmid = gateManuscript([
+    { id: "abstract", heading: "Abstract", text: "Methods: Searched. Results: Pooled {{run:run_txa.estimate}} (95% CI {{run:run_txa.ciLower}} to {{run:run_txa.ciUpper}})." },
+    { id: "results", heading: "Results", text: "Omitting PMID 30134136 gave {{run:run_txa.estimate}} (95% CI {{run:run_txa.ciLower}} to {{run:run_txa.ciUpper}})." }
+  ], [], tbl, { requireRunTokens: true });
+  assert.equal(okPmid.gateFailures.filter((f) => f.type === "unresolved_token").length, 0);
 });
