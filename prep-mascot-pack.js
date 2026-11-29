@@ -394,6 +394,9 @@
     ".pmp-hit{position:absolute;inset:-4px;pointer-events:auto;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
     ".pmp-tab{display:none;position:absolute;right:0;bottom:8px;width:22px;height:40px;border:1px solid var(--pn-edge,#d5dde6);border-right:0;border-radius:10px 0 0 10px;background:var(--pn-card,#fff);color:var(--pn-mut,#556079);font:700 15px/1 system-ui,sans-serif;pointer-events:auto;padding:0}" +
     ".pmp.hid .pmp-cv,.pmp.hid .pmp-hit{display:none}.pmp.hid .pmp-tab{display:block}" +
+    // 13 looks are taller than a phone: cap the sheet and scroll only the list, so a drag scrolls instead of closing it.
+    ".pmp-wrap .pn-sheet{max-height:calc(100% - 24px - env(safe-area-inset-top,0px));min-height:0;overflow:hidden}" +
+    ".pmp-wrap .pn-sheet-b{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}" +
     ".pmp-wrap .pn-sheet-h{display:flex;align-items:center;justify-content:space-between;gap:12px}" +
     ".pmp-list{display:grid;gap:8px;margin:0;padding:0}" +
     ".pmp-opt{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 14px 10px 10px;border:1px solid var(--pn-edge,#e3e1da);border-radius:var(--pn-r-md,12px);background:var(--pn-card,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color var(--pn-d-quick,180ms) ease,transform var(--pn-d-press,120ms) var(--pn-ease,ease)}" +
