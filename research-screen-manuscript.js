@@ -2910,6 +2910,72 @@
     return t ? t.split(/\s+/).length : 0;
   }
 
+  function manuscriptWordCounts(man) {
+    var secs = (man && Array.isArray(man.sections)) ? man.sections : [];
+    var body = 0;
+    var references = 0;
+    var appendix = 0;
+    for (var i = 0; i < secs.length; i++) {
+      var s = secs[i];
+      if (!s) continue;
+      var sid = String(s.id || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+      var w = wordCount(s.text || "");
+      if (sid === "references" || sid === "bibliography" || /references$/.test(sid)) {
+        references += w;
+      } else if (sid === "appendix" || sid === "supplementaryappendix" || sid.indexOf("supplementary") === 0) {
+        appendix += w;
+      } else if (sid !== "declarations" && sid !== "tables" && sid !== "figures") {
+        body += w;
+      }
+    }
+    return { body: body, references: references, appendix: appendix, total: body + references + appendix };
+  }
+
+  function findUnresolvedTokens(man) {
+    var secs = (man && Array.isArray(man.sections)) ? man.sections : [];
+    var tokMap = (man && man.tokens) || {};
+    var out = [];
+    for (var i = 0; i < secs.length; i++) {
+      var s = secs[i];
+      if (!s || typeof s.text !== "string") continue;
+      var raw = s.text;
+      var looseRe = /\{\{run:([^}]*)\}\}/g;
+      var m;
+      var secFail = false;
+      while ((m = looseRe.exec(raw)) !== null) {
+        var canon = m[0].match(/^\{\{run:([A-Za-z0-9_-]+)[:.]([A-Za-z0-9_.]+)\}\}$/);
+        var ok = false;
+        if (canon) {
+          var r = resolveToken(canon[1], canon[2], tokMap);
+          ok = !!(r && r.resolved);
+        }
+        if (!ok) {
+          out.push({
+            type: "unresolved_token",
+            token: m[0],
+            sectionId: s.id || "results",
+            location: (s.heading || s.id || "Section") + " section",
+            message: "Token " + m[0] + " could not be resolved from saved analysis runs."
+          });
+          secFail = true;
+        }
+      }
+      if (!secFail) {
+        var rendered = plainText(raw, man);
+        if (/\{\{run:[^}]*\}\}|\[result pending\]/i.test(rendered)) {
+          out.push({
+            type: "unresolved_token",
+            token: "{{run:...}}",
+            sectionId: s.id || "results",
+            location: (s.heading || s.id || "Section") + " section",
+            message: "This section still contains an unresolved analysis token."
+          });
+        }
+      }
+    }
+    return out;
+  }
+
   /* ---------- Editor DOM ---------- */
 
   function numSpanHtml(tokenStr, runId, fieldPath) {
@@ -3341,6 +3407,10 @@
     significance_mismatch: {
       label: "Significance does not match",
       message: "The sentence says significant or not significant, but the saved range says otherwise. Check the number and reword."
+    },
+    unbalanced_brackets: {
+      label: "Unclosed bracket",
+      message: "A number statement has an opening or closing bracket without its pair. Check parentheses and brackets in this section."
     }
   };
 
@@ -4620,12 +4690,30 @@
 
     function deliverDocx() {
       var man = st.manuscript || defaultManuscript(st.projectId);
+      var unresolved = findUnresolvedTokens(man);
+      if (unresolved.length) {
+        showGates(unresolved);
+        return Promise.resolve(false);
+      }
       var name = SMD.p2.fileSlug(man.title, "manuscript") + "-draft.docx";
       return collectDocxExtras(man, proj).then(function (extras) {
         var bytes = buildDocxBytes(man, extras);
+        var decoded = "";
+        if (typeof G.TextDecoder === "function" && bytes && bytes.length) {
+          try { decoded = new G.TextDecoder().decode(bytes); } catch (e) {}
+        }
+        if (decoded && (/\{\{run:[^}]*\}\}/i.test(decoded) || /\[result pending\]/i.test(decoded))) {
+          showGates([{
+            type: "unresolved_token",
+            sectionId: "results",
+            message: "Export blocked: the rendered Word file contains unresolved analysis tokens."
+          }]);
+          return false;
+        }
         return SMD.p2.downloadBytes(name, bytes,
           "application/vnd.openxmlformats-officedocument.wordprocessingml.document", man.title);
-      }).then(function () {
+      }).then(function (ok) {
+        if (ok === false) return;
         st.exporting = false;
         st.exportNotice = "Your file is ready to save or share.";
         st.exportNoticeKind = "info";
@@ -4718,6 +4806,7 @@
       "#researchMD .rmd-man-topbar-info { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 1 280px; min-width: 0; }",
       "#researchMD .rmd-man-title { margin: 0; font: 700 17px/1.3 var(--rmd-f); color: var(--rmd-ink); min-width: 0; width: 100%; display: block; overflow: visible; white-space: normal; word-break: break-word; }",
       "#researchMD .rmd-man-meta { margin: 0; font: 500 13px/1.4 var(--rmd-f); color: var(--rmd-mut); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }",
+      "#researchMD .rmd-man-wordcounts { margin: 0; font: 500 12px/1.35 var(--rmd-f); color: var(--rmd-mut); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }",
       "#researchMD .rmd-man-actions { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; flex-wrap: wrap; min-width: 0; max-width: 100%; position: relative; }",
       "#researchMD .rmd-man-actions .rmd-btn { white-space: nowrap; flex-shrink: 0; min-height: 44px; max-width: 100%; }",
       "#researchMD .rmd-man-more-wrap { position: relative; display: inline-flex; }",
@@ -5068,6 +5157,13 @@
 
     var verNum = man.version || 1;
     var statusText = isLocked ? "Locked (final)" : (isApproved ? "Approved" : "Draft (not final yet)");
+    var wc = manuscriptWordCounts(man);
+    var wcParts = [];
+    if (wc.body > 0 || wc.references > 0 || wc.appendix > 0) {
+      wcParts.push("IMRaD body: " + wc.body + " words");
+      if (wc.references > 0) wcParts.push("References: " + wc.references + " words");
+      if (wc.appendix > 0) wcParts.push("Appendix: " + wc.appendix + " words");
+    }
 
     var h = [];
     h.push('<div class="rmd-manuscript-screen">');
@@ -5080,6 +5176,9 @@
     h.push('  <div class="rmd-man-topbar-info">');
     h.push('    <h3 class="rmd-man-title">' + esc(man.title || "ResearchMD Manuscript") + '</h3>');
     h.push('    <p class="rmd-man-meta">Version ' + esc(verNum) + ' &#183; ' + esc(statusText) + '</p>');
+    if (wcParts.length) {
+      h.push('    <p class="rmd-man-wordcounts" data-rmd-wordcounts="1">' + wcParts.join(" &#183; ") + '</p>');
+    }
     h.push('  </div>');
 
     /* Stage-matched action buttons */
@@ -6195,7 +6294,10 @@
     _resolveToken: resolveToken,
     _resolveCitations: resolveCitations,
     _plainText: plainText,
+    _findUnresolvedTokens: findUnresolvedTokens,
+    _manuscriptWordCounts: manuscriptWordCounts,
     _buildDocxBytes: buildDocxBytes,
+    _exportDocx: exportDocx,
     _buildSrDocxSpec: buildSrDocxSpec,
     _svgToPngBytes: svgToPngBytes,
     _collectDocxExtras: collectDocxExtras,

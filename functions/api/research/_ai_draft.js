@@ -712,6 +712,52 @@ function stripDraftBoilerplate(text) {
   return String(text || "").replace(BOILERPLATE_SENTENCE_RE, "").replace(/[^\S\n]{2,}/g, " ").trim();
 }
 
+function limitRepeatedSectionCitations(text, opts) {
+  const s = String(text || "");
+  if (!s) return "";
+  const isMeta = !!(opts && opts.isMeta);
+  const datasetKey = opts && opts.datasetKey ? String(opts.datasetKey) : "";
+  const sid = String((opts && opts.sectionId) || "").toLowerCase();
+  if (sid === "references" || sid === "appendix") return s;
+
+  let out = s;
+  if (datasetKey) {
+    const dsToken = "[@" + datasetKey + "]";
+    const escDs = datasetKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const dsRe = new RegExp("\\s*\\[@" + escDs + "\\]", "g");
+    if (sid === "abstract" || sid === "results") {
+      const statSentenceRe = /\b(?:OR|HR|RR|CI|log-rank|Schoenfeld|logistic|Cox|hazard|odds\s+ratio|chi-?square|unadjusted|adjusted)\b|\bp\s*[<=>]/i;
+      const dataIntroRe = /\b(?:dataset|data\s+source|reported\s+by|described\s+by|publicly\s+available|Chicco)\b/i;
+      const parts = out.split(/(?<=[.!?])\s+/);
+      out = parts.map((sent) => {
+        if (sent.indexOf(dsToken) >= 0 && statSentenceRe.test(sent) && !dataIntroRe.test(sent)) {
+          return sent.replace(dsRe, "");
+        }
+        return sent;
+      }).join(" ");
+    }
+    let seenDs = 0;
+    out = out.replace(new RegExp("\\[@" + escDs + "\\]", "g"), (full) => {
+      seenDs++;
+      return seenDs <= 1 ? full : "";
+    });
+  }
+
+  if (!isMeta) {
+    const counts = new Map();
+    out = out.replace(/\[@([A-Za-z0-9_:-]+)\]/g, (full, key) => {
+      const n = (counts.get(key) || 0) + 1;
+      counts.set(key, n);
+      return n <= 2 ? full : "";
+    });
+  }
+
+  return out
+    .replace(/[^\S\n]+([.,;:])/g, "$1")
+    .replace(/[^\S\n]{2,}/g, " ")
+    .trim();
+}
+
 function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measureByRunId, extras) {
   let root = parsed;
   if (Array.isArray(root)) root = root.length ? root[0] : null;
@@ -765,7 +811,12 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
     const cleanedBase = noEmDash(stripDraftBoilerplate((s.id === "abstract" || s.id === "results")
       ? stripBareNumbers(baseInput, allowedNumbers)
       : baseInput));
-    const cleaned = hasKnownRefs ? sanitizeDraftCitations(cleanedBase, extraRefs.byKey) : cleanedBase;
+    const sanitized = hasKnownRefs ? sanitizeDraftCitations(cleanedBase, extraRefs.byKey) : cleanedBase;
+    const cleaned = limitRepeatedSectionCitations(sanitized, {
+      isMeta: !!(extras && extras.isMeta),
+      datasetKey: extraRefs && extraRefs.datasetRef ? extraRefs.datasetRef.key : "",
+      sectionId: s.id,
+    });
     if (cleaned) sections.push({ id: s.id, heading: s.heading, text: cleaned });
   }
   if (!sections.length) return null;
@@ -1874,27 +1925,48 @@ function tokenList(run) {
   try { result = JSON.parse(run.result_json || "{}"); } catch (e) { result = {}; }
   return Object.keys(result).filter((k) => /^[A-Za-z0-9_]+$/.test(k)).map((k) => "{{run:" + run.id + "." + k + "}}");
 }
-function runTotalParticipants(run) {
-  if (!run) return null;
+function runParticipantInfo(run, studies) {
+  if (!run) return { totalTrials: 0, reportedCount: 0, missingCount: 0, knownTotal: 0, allReported: false };
   let result = {};
   let manifest = {};
   try { result = JSON.parse(run.result_json || "{}"); } catch (e) { result = {}; }
   try { manifest = JSON.parse(run.manifest_json || "{}"); } catch (e) { manifest = {}; }
   const inputs = Array.isArray(manifest && manifest.inputs) ? manifest.inputs : [];
-  if (!inputs.length) return null;
+  if (!inputs.length) return { totalTrials: 0, reportedCount: 0, missingCount: 0, knownTotal: 0, allReported: false };
   const excluded = new Set((Array.isArray(result && result.excluded) ? result.excluded : [])
     .map((e) => String(e && typeof e === "object" ? e.id : e)));
-  const analysed = inputs.filter((inp) => !excluded.has(String(inp && inp.id)));
-  if (!analysed.length) return null;
-  let total = 0;
+  const studyById = new Map((Array.isArray(studies) ? studies : []).map((s) => [s.id, s]));
+  const analysed = inputs.filter((inp) => inp && !excluded.has(String(inp.id)));
+  let knownTotal = 0;
+  let reportedCount = 0;
+  let missingCount = 0;
   for (const inp of analysed) {
-    const v = inp && inp.values;
-    const n1 = v && v.n1 != null ? Number(v.n1) : NaN;
-    const n2 = v && v.n2 != null ? Number(v.n2) : NaN;
-    if (!Number.isFinite(n1) || !Number.isFinite(n2)) return null;
-    total += n1 + n2;
+    let v = inp && inp.values && typeof inp.values === "object" ? inp.values : {};
+    if (v.n1 == null || v.n2 == null) {
+      const st = studyById.get(inp.id);
+      if (st && st.inputs_json) {
+        try {
+          const stVals = JSON.parse(st.inputs_json || "{}");
+          if (stVals && typeof stVals === "object") v = Object.assign({}, stVals, v);
+        } catch (e) {}
+      }
+    }
+    const n1 = v.n1 != null ? Number(v.n1) : (v.total1 != null ? Number(v.total1) : NaN);
+    const n2 = v.n2 != null ? Number(v.n2) : (v.total2 != null ? Number(v.total2) : NaN);
+    if (Number.isFinite(n1) && Number.isFinite(n2) && n1 > 0 && n2 > 0) {
+      knownTotal += Math.round(n1 + n2);
+      reportedCount++;
+    } else {
+      missingCount++;
+    }
   }
-  return total > 0 ? Math.round(total) : null;
+  const totalTrials = analysed.length;
+  const allReported = totalTrials > 0 && missingCount === 0 && knownTotal > 0;
+  return { totalTrials, reportedCount, missingCount, knownTotal, allReported };
+}
+function runTotalParticipants(run, studies) {
+  const info = runParticipantInfo(run, studies);
+  return info.allReported ? info.knownTotal : null;
 }
 function studyInputsSummary(study) {
   if (!study) return "";
@@ -1921,7 +1993,7 @@ function studyInputNumbersText(study) {
   try { inp = JSON.parse(study.inputs_json || "{}"); } catch (e) { inp = {}; }
   return Object.values(inp).filter((v) => typeof v === "number" && Number.isFinite(v)).join(" ");
 }
-function manuscriptTokenList(run) {
+function manuscriptTokenList(run, studies) {
   if (!run) return [];
   let result = {};
   try { result = JSON.parse(run.result_json || "{}"); } catch (e) { result = {}; }
@@ -1945,7 +2017,7 @@ function manuscriptTokenList(run) {
     }
   }
   if (Array.isArray(result.weights)) add("k");
-  if (runTotalParticipants(run) != null) add("n");
+  if (runTotalParticipants(run, studies) != null) add("n");
   return out;
 }
 
@@ -2395,7 +2467,7 @@ function buildManuscriptExpandPrompt(ctx) {
 }
 
 function buildManuscriptSharedContext(bits, input, manuscriptRefsContext) {
-  const tokens = manuscriptTokenList(bits.run);
+  const tokens = manuscriptTokenList(bits.run, bits.studies);
   const titleText = asText(input.title || (bits.project && bits.project.title), 300);
   const studyType = asText(input.studyType || (bits.project && bits.project.study_type), 120);
   const question = asText(input.researchQuestion || (bits.project && bits.project.research_question), 1000);
@@ -2508,6 +2580,7 @@ export async function aiDraft(ctx, projectId, body) {
   let prompt = "";
   let manuscriptRefsContext = null;
   let manuscriptDraftCtx = null;
+  let expandIsMeta = false;
   const draftStartMs = Date.now();
   if (task === "protocol") {
     const added = (Array.isArray(input.studies) ? input.studies : []).map((s) => {
@@ -2666,7 +2739,7 @@ export async function aiDraft(ctx, projectId, body) {
     const backgroundRefs = Array.isArray(input.backgroundRefs) ? input.backgroundRefs : [];
     manuscriptRefsContext = buildProjectReferences(bits, { datasetSource, backgroundRefs });
     const shared = buildManuscriptSharedContext(bits, input, manuscriptRefsContext);
-    const expandIsMeta = /\b(systematic|meta-?analysis)\b/i.test(shared.studyType) || !!shared.tokens.length || bits.studies.length > 0;
+    expandIsMeta = /\b(systematic|meta-?analysis)\b/i.test(shared.studyType) || !!shared.tokens.length || bits.studies.length > 0;
     system = manuscriptExpandSys(expandIsMeta);
     prompt = buildManuscriptExpandPrompt({
       titleText: shared.titleText,
@@ -2738,7 +2811,8 @@ export async function aiDraft(ctx, projectId, body) {
           return (s.database || "database") + (s.result_count != null ? " (" + s.result_count + " records)" : "") + (when ? " [searched " + when + "]" : "");
         }).join(", ")
       : "";
-    const runN = runTotalParticipants(bits.run);
+    const partInfo = runParticipantInfo(bits.run, bits.studies);
+    const runN = partInfo.allReported ? partInfo.knownTotal : null;
     const numberRule = tokens.length
       ? "For Abstract and Results, any statistical result must be one of the allowed {{run:...}} tokens. Do not invent or compute numbers. Never pair test and estimate tokens with '=' (never write {{run:id.test}}={{run:id.estimate}} or {{run:id.model}}={{run:id.estimate}}); write e.g. '{{run:id.test}} adjusted " + (bits.run && bits.run.measure ? bits.run.measure + " " : "") + "{{run:id.estimate}} (95% CI {{run:id.ciLower}} to {{run:id.ciUpper}})' using a {{run:id.model}} model. "
       : (savedResults
@@ -2771,7 +2845,7 @@ export async function aiDraft(ctx, projectId, body) {
       ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
       : (isMeta
         ? "Follow PRISMA 2020 reporting for systematic reviews and meta-analyses. Do NOT report missing randomisation, blinding, CONSORT flow, or CTRI trial registration unless supplied. Use all study details provided in Protocol, Searches, PRISMA Flow, Studies, Risk of Bias, GRADE certainty, Sensitivity/Reporting Bias, Ethics, and Notes. " +
-          "In the Abstract (structured: Background, Objectives, Methods, Results, Conclusion), include database search month and year, number of pooled trials ({{run:id.k}} when a run exists) and total included studies, total pooled participants ({{run:id.n}} when available; otherwise omit N without claiming the pooled estimate is missing), pooled estimate with 95% CI using the exact {{run:...}} tokens, heterogeneity, and GRADE certainty. " +
+          "In the Abstract (structured: Background, Objectives, Methods, Results, Conclusion), include database search month and year, number of pooled trials ({{run:id.k}} when a run exists) and total included studies, total pooled participants ({{run:id.n}} when available; if participant totals were not reported for all trials, state 'participant totals were not reported for all trials' and give the known total for those that reported them, without claiming the pooled estimate is missing), pooled estimate with 95% CI using the exact {{run:...}} tokens, heterogeneity, and GRADE certainty. " +
           "In Methods, cover: (1) protocol & registration (cite protocol status/PROSPERO ID or [Author: insert PROSPERO registration number]); (2) PICO eligibility criteria; (3) information sources with search dates (month/year) and note that full search strings are in the Appendix; (4) selection process (deduplication, screening workflow); (5) data collection & data items; (6) RoB 2 assessment across 5 domains; (7) effect measures and synthesis (REML + Knapp-Hartung, Cochran's Q, and exact Higgins-Thompson I^2 = tau^2 / (tau^2 + s^2) vs Q-based fixed-effect I^2 = max(0, (Q - df)/Q)); (8) sensitivity analyses (leave-one-out, fixed-effect comparison); (9) reporting bias assessment (Egger/funnel threshold k >= 10); and (10) GRADE certainty assessment across 5 domains. " +
           "In Results, cover: PRISMA selection flow, study characteristics summary (referencing Appendix), RoB 2 domain and overall results, individual trial and pooled outcome results (using the exact {{run:...}} tokens; never say the primary pooled estimate is unavailable when a saved run is present), leave-one-out and fixed-effect sensitivity results, reporting bias (or why omitted when k < 10), and GRADE Summary of Findings prose. " +
           "Include a Declarations section covering ethics (aggregate published data), funding, competing interests, data availability, and author contributions (with [Author: ...] fill-in placeholders where needed). "
@@ -2791,10 +2865,15 @@ export async function aiDraft(ctx, projectId, body) {
       numberRule +
       "Do not invent citations, patient identifiers, or unverified claims.";
     const rid = bits.run && bits.run.id ? bits.run.id : "";
+    const partPromptNote = runN != null
+      ? ("total pooled participants N = {{run:" + rid + ".n}}, ")
+      : (partInfo.knownTotal > 0
+        ? ("participant totals were not reported for all trials (known total across " + partInfo.reportedCount + " of " + partInfo.totalTrials + " trials with reported arm counts: " + partInfo.knownTotal + "; state 'participant totals were not reported for all trials' and report " + partInfo.knownTotal + " only for those " + partInfo.reportedCount + " trials), ")
+        : "participant totals were not reported for all trials (do not invent N), ");
     const runSummaryLine = (bits.run && rid && tokens.length)
       ? ("Saved primary meta-analysis run IS PRESENT (ALWAYS cite using these exact tokens in Abstract, Results, and Discussion; NEVER claim the pooled estimate is unavailable): " +
           "k = {{run:" + rid + ".k}} pooled trials, " +
-          (runN != null ? ("total pooled participants N = {{run:" + rid + ".n}}, ") : "pooled participant total N was not entered on this effect-size run (do not invent N), ") +
+          partPromptNote +
           "measure = {{run:" + rid + ".measure}}, model = {{run:" + rid + ".model}}, test = {{run:" + rid + ".test}}, " +
           "pooled estimate = {{run:" + rid + ".estimate}} (95% CI {{run:" + rid + ".ciLower}} to {{run:" + rid + ".ciUpper}}), " +
           "Cochran's Q = {{run:" + rid + ".q}} (df = {{run:" + rid + ".df}}), REML I^2 = {{run:" + rid + ".i2}}%, tau^2 = {{run:" + rid + ".tau2}}.")
@@ -2896,7 +2975,12 @@ export async function aiDraft(ctx, projectId, body) {
       const eid = es.id;
       const norm = normalizePairedRunTokens(es.text, measureByRunId);
       const cleanedBase = noEmDash(stripDraftBoilerplate(asText(norm, 14000)));
-      const cleaned = hasKnownRefs ? sanitizeDraftCitations(cleanedBase, manuscriptRefsContext.byKey) : cleanedBase;
+      const sanitized = hasKnownRefs ? sanitizeDraftCitations(cleanedBase, manuscriptRefsContext.byKey) : cleanedBase;
+      const cleaned = limitRepeatedSectionCitations(sanitized, {
+        isMeta: expandIsMeta,
+        datasetKey: manuscriptRefsContext && manuscriptRefsContext.datasetRef ? manuscriptRefsContext.datasetRef.key : "",
+        sectionId: eid,
+      });
       if (cleaned) {
         expSections.push({
           id: eid,
@@ -3023,8 +3107,8 @@ export async function aiDraft(ctx, projectId, body) {
       ...((manuscriptDraftCtx && manuscriptDraftCtx.gradeNums) || []),
       ...((manuscriptDraftCtx && manuscriptDraftCtx.sensNums) || []),
       (() => {
-        const runN = runTotalParticipants(bits.run);
-        return runN != null ? String(runN) : "";
+        const pi = runParticipantInfo(bits.run, bits.studies);
+        return pi.knownTotal > 0 ? [pi.knownTotal, pi.reportedCount, pi.totalTrials].join(" ") : "";
       })(),
       (() => {
         let r = {};
@@ -3043,6 +3127,7 @@ export async function aiDraft(ctx, projectId, body) {
     ]);
     const measureByRunId = bits.run && bits.run.id && bits.run.measure ? { [bits.run.id]: bits.run.measure } : {};
     draft = manuscriptDraft(parsed, project.title || input.title || "", allowedNumbers, manuscriptRefsContext || buildProjectReferences(bits), measureByRunId, {
+      isMeta: !!(manuscriptDraftCtx && manuscriptDraftCtx.isMeta),
       declarations: manuscriptDraftCtx ? manuscriptDraftCtx.fallbackDeclarations : "",
       appendix: manuscriptDraftCtx ? manuscriptDraftCtx.appendixText : "",
       appendixHeading: "Appendix: Search Strategies and Study Characteristics",
