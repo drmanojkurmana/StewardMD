@@ -130,3 +130,42 @@ body.dark .pn-root {
   --pn-ok-bg: #14301f; --pn-bad-bg: #3a1c1c;
   --pn-tile-ink: #d4d4d4;
 }
+
+/* IQoach home card, three looks (smd_ky_home a / b / c; prep.js coachHomeHtml). Owner 2026-11-29: compact, the mark
+   leads. The mark's bars map to the groups: grey Read again, gold Just revise, diamond-blue Exam ready. */
+.pn-root .ky-home { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: 100%; max-width: 720px; margin: 18px auto 0; padding: 14px; border: 1px solid var(--pn-card-edge, var(--ky-edge)); border-radius: var(--pn-r-lg, 16px); background: var(--ky-bg); box-shadow: var(--pn-elev, none); color: var(--ky-text); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pn-root .ky-home:active { transform: scale(.985); }
+.pn-root .ky-home .ky-hh { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pn-root .ky-home .ky-mark { border-radius: 12px; }
+.pn-root .ky-home .ky-hb { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.pn-root .ky-home .ky-hb b { font-size: 17px; font-weight: 750; letter-spacing: -.01em; }
+.pn-root .ky-home .ky-hb small { font-size: 13px; line-height: 1.35; color: var(--ky-mut); }
+.pn-root .ky-due-b { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; background: var(--ky-bg2); color: var(--ky-mut); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.pn-root .ky-due-b.on { background: var(--ky-acc-soft); color: var(--ky-acc); }
+.pn-root .ky-due-b b { font-weight: 800; }
+.pn-root .ky-g-reread { --ky-g: var(--ky-silver); }
+.pn-root .ky-g-revise { --ky-g: var(--ky-gold); }
+.pn-root .ky-g-ready { --ky-g: var(--ky-diamond); }
+/* a: three counts in one row */
+.pn-root .ky-cts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pn-root .ky-ct { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 12px; background: var(--ky-bg2); border-left: 3px solid var(--ky-g); font-size: 12px; color: var(--ky-mut); min-width: 0; }
+.pn-root .ky-ct b { font-size: 18px; font-weight: 800; color: var(--ky-text); font-variant-numeric: tabular-nums; }
+/* b: the counts as rising bars */
+.pn-root .ky-bars { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 10px; padding: 2px 4px 0; }
+.pn-root .ky-bar { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.pn-root .ky-bar i { display: block; width: 28px; border-radius: 6px 6px 3px 3px; background: var(--ky-g); transform-origin: bottom; animation: ky-rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+.pn-root .ky-g-revise i { animation-delay: .08s; }
+.pn-root .ky-g-ready i { animation-delay: .16s; }
+.pn-root .ky-bar b { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pn-root .ky-bar small { font-size: 12px; color: var(--ky-mut); white-space: nowrap; }
+.pn-root .ky-fr { font-size: 12.5px; color: var(--ky-mut); text-align: center; }
+@keyframes ky-rise { from { transform: scaleY(.15); } to { transform: none; } }
+/* c: one line */
+.pn-root .ky-home.ky-c { flex-direction: row; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; }
+.pn-root .ky-home .ky-hc { flex: 0 0 auto; width: 20px; height: 20px; color: var(--ky-mut); }
+.pn-root .pn-ky .ky-sec { margin-top: 0; }
+.pn-root .ky-mt { display: grid; place-items: center; flex: 0 0 auto; border-radius: 14px; background: #14213d; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.pn-root .ky-mt img { display: block; }
+body.dark .pn-root .ky-mt { background: #1c2437; }
+@media (prefers-reduced-motion: reduce) { .pn-root .ky-bar i { animation: none; } .pn-root .ky-home:active { transform: none; } }
+html.smd-low-power .pn-root .ky-bar i { animation: none; }
