@@ -811,7 +811,299 @@
   }
 
   /* =========================================================================
-   * 3. RISK OF BIAS: robTrafficLightSvg and robSummarySvg
+   * 3. LEAVE-ONE-OUT FOREST: leaveOneOutSvg(rows, opts)
+   * ========================================================================= */
+
+  /* One row per omitted study: point estimate and CI from the stored engine
+   * leaveOneOut() result. Engine rows are on the analysis scale (log for
+   * ratio measures), so ratios are exponentiated once for display unless
+   * opts.logScale === false. A dashed vertical line marks the all-studies
+   * pooled estimate when opts.overall is supplied. */
+  function leaveOneOutSvg(rows, opts) {
+    rows = rows || [];
+    opts = opts || {};
+    var isDark = opts.theme === "dark";
+    var colors = resolveColors(opts, isDark);
+    var measure = opts.measure || "RR";
+    var isRatio = !!RATIO_MEASURES[measure] && opts.logScale !== false;
+    var fontSize = numOpt(opts.fontSize, 12);
+    var decimals = opts.decimals != null && isFinite(Number(opts.decimals)) ? Math.max(0, Math.min(6, Number(opts.decimals))) : 2;
+    var labelMap = opts.labelMap || {};
+    var labelOf = typeof opts.labelOf === "function" ? opts.labelOf : null;
+
+    var data = [], i, r, pt, lo, hi;
+    for (i = 0; i < rows.length; i++) {
+      r = rows[i] || {};
+      pt = Number(r.effect);
+      lo = Number(r.ciLower);
+      hi = Number(r.ciUpper);
+      if (!isFinite(pt) || !isFinite(lo) || !isFinite(hi)) continue;
+      if (isRatio) { pt = Math.exp(pt); lo = Math.exp(lo); hi = Math.exp(hi); }
+      var label = r.label || (labelOf ? labelOf(r, i) : (labelMap[r.id] || r.id || ("Study " + (i + 1))));
+      if (label.length > 26) label = label.slice(0, 23) + "...";
+      data.push({ id: r.id, label: label, pt: pt, lo: lo, hi: hi });
+    }
+    if (opts.order === "estimate") {
+      data.sort(function (a, b) { return a.pt - b.pt; });
+    }
+
+    var overall = null;
+    if (opts.overall) {
+      var op = Number(opts.overall.effect);
+      var olo = Number(opts.overall.ciLower);
+      var ohi = Number(opts.overall.ciUpper);
+      if (isFinite(op)) {
+        overall = { pt: op, lo: olo, hi: ohi };
+        if (isRatio) { overall.pt = Math.exp(op); overall.lo = Math.exp(olo); overall.hi = Math.exp(ohi); }
+      }
+    }
+
+    var minVal = Infinity, maxVal = -Infinity;
+    for (i = 0; i < data.length; i++) {
+      if (data[i].lo < minVal) minVal = data[i].lo;
+      if (data[i].hi > maxVal) maxVal = data[i].hi;
+    }
+    if (overall) {
+      if (overall.lo < minVal) minVal = overall.lo;
+      if (overall.hi > maxVal) maxVal = overall.hi;
+    }
+    if (!isFinite(minVal) || !isFinite(maxVal)) { minVal = 0; maxVal = 1; }
+    var nullVal = isRatio ? 1 : 0;
+    if (nullVal < minVal) minVal = nullVal;
+    if (nullVal > maxVal) maxVal = nullVal;
+    if (isRatio) {
+      minVal = Math.max(0.01, minVal * 0.8);
+      maxVal = Math.min(100, maxVal * 1.25);
+    } else {
+      var pad = Math.max((maxVal - minVal) * 0.15, 0.001);
+      minVal -= pad; maxVal += pad;
+    }
+    if (opts.xMin != null) minVal = opts.xMin;
+    if (opts.xMax != null) maxVal = opts.xMax;
+
+    var width = opts.width || 900;
+    var rowHeight = opts.rowHeight || 26;
+    var topPadding = opts.title ? 64 : 46;
+    if (opts.subtitle) topPadding = Math.max(topPadding, opts.title ? 80 : 62);
+    var axisY = topPadding + (data.length * rowHeight) + 12;
+    var height = opts.height || (axisY + 74);
+
+    var labelX = 16;
+    var valueX = 250;
+    var plotLeft = 440;
+    var plotRight = width - 24;
+    var plotWidth = plotRight - plotLeft;
+
+    function xCoord(val) {
+      if (val == null || !isFinite(val)) return plotLeft + plotWidth / 2;
+      var t;
+      if (isRatio) {
+        var safe = Math.max(minVal, Math.min(maxVal, val));
+        t = (Math.log(safe) - Math.log(minVal)) / (Math.log(maxVal) - Math.log(minVal));
+      } else {
+        var safeL = Math.max(minVal, Math.min(maxVal, val));
+        t = (safeL - minVal) / (maxVal - minVal);
+      }
+      return plotLeft + t * plotWidth;
+    }
+
+    var svg = [];
+    svg.push('<svg class="smd-loo-svg rmd-loo-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('  <!-- 300-dpi equivalent publication vector graphic -->');
+    svg.push('  <style>');
+    svg.push('    .lo-bg { fill: ' + colors.bg + '; }');
+    svg.push('    .lo-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: ' + fontSize + 'px; fill: ' + colors.text + '; }');
+    svg.push('    .lo-hdr { font-weight: 600; font-size: ' + (fontSize - 0.5) + 'px; fill: ' + colors.muted + '; text-transform: uppercase; letter-spacing: 0.04em; }');
+    svg.push('    .lo-mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Monaco, Consolas, monospace; font-size: ' + (fontSize - 0.5) + 'px; }');
+    svg.push('    .lo-axis { stroke: ' + colors.axis + '; stroke-width: 1.2; }');
+    svg.push('    .lo-ci { stroke: ' + colors.ci + '; stroke-width: 1.8; stroke-linecap: round; }');
+    svg.push('    .lo-point { fill: ' + colors.box + '; }');
+    svg.push('    .lo-overall { stroke: ' + colors.poolLine + '; stroke-width: 1.4; stroke-dasharray: 5,4; }');
+    svg.push('    .lo-null { stroke: ' + colors.nullLine + '; stroke-width: 1.2; stroke-dasharray: 3,3; }');
+    svg.push('  </style>');
+    if (colors.bg !== "none") svg.push('  <rect width="100%" height="100%" class="lo-bg" />');
+
+    if (opts.title) {
+      svg.push('  <text x="' + labelX + '" y="22" class="lo-text" font-weight="600" font-size="14">' + esc(opts.title) + '</text>');
+    }
+    if (opts.subtitle) {
+      svg.push('  <text x="' + labelX + '" y="' + (opts.title ? 42 : 24) + '" class="lo-text" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '">' + esc(opts.subtitle) + '</text>');
+    }
+
+    var headerY = opts.subtitle ? topPadding - 20 : topPadding - 18;
+    svg.push('  <text x="' + labelX + '" y="' + headerY + '" class="lo-hdr">Study omitted</text>');
+    svg.push('  <text x="' + valueX + '" y="' + headerY + '" class="lo-hdr">Pooled ' + esc(measure) + ' [' + Math.round((opts.level || 0.95) * 100) + '% CI]</text>');
+    svg.push('  <line x1="' + labelX + '" y1="' + (headerY + 8) + '" x2="' + (width - 16) + '" y2="' + (headerY + 8) + '" stroke="' + colors.line + '" stroke-width="1.2" />');
+
+    var plotTopY = topPadding - 8;
+    var plotBottomY = topPadding + (data.length * rowHeight);
+    if (overall) {
+      svg.push('  <line x1="' + xCoord(overall.pt) + '" y1="' + plotTopY + '" x2="' + xCoord(overall.pt) + '" y2="' + plotBottomY + '" class="lo-overall" />');
+    }
+    svg.push('  <line x1="' + xCoord(nullVal) + '" y1="' + plotTopY + '" x2="' + xCoord(nullVal) + '" y2="' + plotBottomY + '" class="lo-null" />');
+
+    for (i = 0; i < data.length; i++) {
+      var d = data[i];
+      var y = topPadding + (i * rowHeight) + 10;
+      svg.push('  <text x="' + labelX + '" y="' + y + '" class="lo-text" font-weight="600">' + esc(d.label) + '</text>');
+      svg.push('  <text x="' + valueX + '" y="' + y + '" class="lo-mono">' + esc(fmtNum(d.pt, decimals) + " [" + fmtNum(d.lo, decimals) + ", " + fmtNum(d.hi, decimals) + "]") + '</text>');
+      svg.push('  <line x1="' + xCoord(d.lo) + '" y1="' + y + '" x2="' + xCoord(d.hi) + '" y2="' + y + '" class="lo-ci" />');
+      svg.push('  <circle cx="' + xCoord(d.pt) + '" cy="' + y + '" r="4" class="lo-point" />');
+    }
+
+    svg.push('  <line x1="' + plotLeft + '" y1="' + axisY + '" x2="' + plotRight + '" y2="' + axisY + '" class="lo-axis" />');
+    var ticks = [];
+    if (isRatio) {
+      var cand = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100];
+      for (var t = 0; t < cand.length; t++) if (cand[t] >= minVal * 0.96 && cand[t] <= maxVal * 1.04) ticks.push(cand[t]);
+    } else {
+      var range = maxVal - minVal;
+      var step = range / 4;
+      for (var sv = 0; sv <= 4; sv++) ticks.push(minVal + sv * step);
+    }
+    for (var k = 0; k < ticks.length; k++) {
+      var tv = ticks[k], tx = xCoord(tv);
+      svg.push('  <line x1="' + tx + '" y1="' + axisY + '" x2="' + tx + '" y2="' + (axisY + 4) + '" class="lo-axis" />');
+      var tickLabel = isRatio ? (tv >= 1 ? tv.toFixed(0) : (tv >= 0.1 ? tv.toFixed(1) : tv.toFixed(2))) : fmtNum(tv, decimals);
+      svg.push('  <text x="' + tx + '" y="' + (axisY + 17) + '" class="lo-text lo-mono" text-anchor="middle" font-size="' + (fontSize - 1.5) + '">' + esc(tickLabel) + '</text>');
+    }
+    var xLabel = opts.xLabel || ("Pooled effect (" + measure + ")");
+    svg.push('  <text x="' + (plotLeft + plotWidth / 2) + '" y="' + (axisY + 38) + '" class="lo-text" font-weight="600" font-size="' + fontSize + '" text-anchor="middle">' + esc(xLabel) + '</text>');
+    var note = opts.note || "Each row refits the model with that one study removed. Dashed line: all studies pooled.";
+    svg.push('  <text x="' + labelX + '" y="' + (axisY + 62) + '" class="lo-text" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '">' + esc(note) + '</text>');
+
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
+  /* =========================================================================
+   * 4. GALBRAITH RADIAL PLOT: galbraithSvg(points, opts)
+   * ========================================================================= */
+
+  /* points are {id, yi, se} on the analysis scale (log for ratios), as
+   * returned by ENGINE.galbraith(). x = 1/se, y = yi/se; the reference line
+   * has slope opts.effect (the stored pooled estimate) and the dashed bands
+   * are at +/- z for the requested level. No model is refitted here. */
+  function galbraithSvg(points, opts) {
+    points = points || [];
+    opts = opts || {};
+    var isDark = opts.theme === "dark";
+    var colors = resolveColors(opts, isDark);
+    var fontSize = numOpt(opts.fontSize, 12);
+    var decimals = opts.decimals != null && isFinite(Number(opts.decimals)) ? Math.max(0, Math.min(6, Number(opts.decimals))) : 2;
+    var level = opts.level || 0.95;
+    var z = level === 0.9 ? 1.644853 : (level === 0.99 ? 2.575829 : 1.959964);
+    var labelMap = opts.labelMap || {};
+
+    var data = [], i, p;
+    for (i = 0; i < points.length; i++) {
+      p = points[i] || {};
+      var se = Number(p.se);
+      var yi = Number(p.yi);
+      if (!isFinite(se) || !(se > 0) || !isFinite(yi)) continue;
+      var precision = p.precision != null && isFinite(Number(p.precision)) ? Number(p.precision) : 1 / se;
+      var standardised = p.standardised != null && isFinite(Number(p.standardised)) ? Number(p.standardised) : yi / se;
+      data.push({
+        id: p.id,
+        label: p.label || labelMap[p.id] || p.id || ("Study " + (i + 1)),
+        precision: precision,
+        standardised: standardised
+      });
+    }
+
+    var effect = opts.effect != null && isFinite(Number(opts.effect)) ? Number(opts.effect) : null;
+    var xMax = 0;
+    for (i = 0; i < data.length; i++) if (data[i].precision > xMax) xMax = data[i].precision;
+    if (!(xMax > 0)) xMax = 1;
+    xMax *= 1.08;
+    var yMin = 0, yMax = 0;
+    for (i = 0; i < data.length; i++) {
+      if (data[i].standardised < yMin) yMin = data[i].standardised;
+      if (data[i].standardised > yMax) yMax = data[i].standardised;
+    }
+    if (effect != null) {
+      var b0 = effect * 0 - z, b1 = effect * xMax + z;
+      var c0 = effect * 0 + z, c1 = effect * xMax - z;
+      yMin = Math.min(yMin, b0, c1);
+      yMax = Math.max(yMax, c0, b1);
+    }
+    var yPad = Math.max((yMax - yMin) * 0.12, 0.2);
+    yMin -= yPad; yMax += yPad;
+
+    var width = opts.width || 680;
+    var height = opts.height || 460;
+    var marginLeft = 66, marginRight = 30;
+    var marginTop = opts.subtitle || opts.title ? 64 : 44;
+    var marginBottom = 58;
+    var plotWidth = width - marginLeft - marginRight;
+    var plotHeight = height - marginTop - marginBottom;
+
+    function xCoord(v) { return marginLeft + (Math.max(0, Math.min(xMax, v)) / xMax) * plotWidth; }
+    function yCoord(v) { return marginTop + (1 - (Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * plotHeight; }
+
+    var svg = [];
+    svg.push('<svg class="smd-galbraith-svg rmd-galbraith-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('  <!-- 300-dpi equivalent publication vector graphic -->');
+    svg.push('  <style>');
+    svg.push('    .gb-bg { fill: ' + colors.bg + '; }');
+    svg.push('    .gb-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: ' + fontSize + 'px; fill: ' + colors.text + '; }');
+    svg.push('    .gb-axis { stroke: ' + colors.axis + '; stroke-width: 1.2; }');
+    svg.push('    .gb-zero { stroke: ' + colors.nullLine + '; stroke-width: 1; stroke-dasharray: 3,3; }');
+    svg.push('    .gb-ref { stroke: ' + colors.poolLine + '; stroke-width: 1.8; }');
+    svg.push('    .gb-band { stroke: ' + colors.muted + '; stroke-width: 1.2; stroke-dasharray: 5,4; }');
+    svg.push('    .gb-point { fill: ' + colors.box + '; stroke: ' + colors.bg + '; stroke-width: 1.2; }');
+    svg.push('    .gb-line { stroke: ' + colors.line + '; stroke-width: 1; }');
+    svg.push('  </style>');
+    if (colors.bg !== "none") svg.push('  <rect width="100%" height="100%" class="gb-bg" />');
+
+    var title = opts.title || "Galbraith plot";
+    svg.push('  <text x="' + marginLeft + '" y="22" class="gb-text" font-weight="600" font-size="14">' + esc(title) + '</text>');
+    if (opts.subtitle) svg.push('  <text x="' + marginLeft + '" y="42" class="gb-text" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '">' + esc(opts.subtitle) + '</text>');
+
+    if (effect != null) {
+      svg.push('  <line x1="' + xCoord(0) + '" y1="' + yCoord(effect * 0) + '" x2="' + xCoord(xMax) + '" y2="' + yCoord(effect * xMax) + '" class="gb-ref" />');
+      svg.push('  <line x1="' + xCoord(0) + '" y1="' + yCoord(effect * 0 + z) + '" x2="' + xCoord(xMax) + '" y2="' + yCoord(effect * xMax + z) + '" class="gb-band" />');
+      svg.push('  <line x1="' + xCoord(0) + '" y1="' + yCoord(effect * 0 - z) + '" x2="' + xCoord(xMax) + '" y2="' + yCoord(effect * xMax - z) + '" class="gb-band" />');
+    }
+    svg.push('  <line x1="' + marginLeft + '" y1="' + yCoord(0) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + yCoord(0) + '" class="gb-zero" />');
+
+    for (i = 0; i < data.length; i++) {
+      var cx = xCoord(data[i].precision), cy = yCoord(data[i].standardised);
+      svg.push('  <circle cx="' + cx + '" cy="' + cy + '" r="4.2" class="gb-point"><title>' + esc(data[i].label) + '</title></circle>');
+      if (opts.pointLabels) {
+        svg.push('  <text x="' + (cx + 7) + '" y="' + (cy - 5) + '" class="gb-text" font-size="' + (fontSize - 2) + '" fill="' + colors.muted + '">' + esc(data[i].label) + '</text>');
+      }
+    }
+
+    svg.push('  <line x1="' + marginLeft + '" y1="' + marginTop + '" x2="' + marginLeft + '" y2="' + (marginTop + plotHeight) + '" class="gb-axis" />');
+    svg.push('  <line x1="' + marginLeft + '" y1="' + (marginTop + plotHeight) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + (marginTop + plotHeight) + '" class="gb-axis" />');
+
+    for (i = 0; i <= 4; i++) {
+      var xv = (xMax / 4) * i, xx = xCoord(xv);
+      svg.push('  <line x1="' + xx + '" y1="' + (marginTop + plotHeight) + '" x2="' + xx + '" y2="' + (marginTop + plotHeight + 5) + '" class="gb-axis" />');
+      svg.push('  <text x="' + xx + '" y="' + (marginTop + plotHeight + 18) + '" class="gb-text" font-size="' + (fontSize - 1) + '" text-anchor="middle">' + esc(fmtNum(xv, 1)) + '</text>');
+      var yv = yMin + ((yMax - yMin) / 4) * i, yy = yCoord(yv);
+      svg.push('  <line x1="' + (marginLeft - 5) + '" y1="' + yy + '" x2="' + marginLeft + '" y2="' + yy + '" class="gb-axis" />');
+      svg.push('  <text x="' + (marginLeft - 9) + '" y="' + (yy + 4) + '" class="gb-text" font-size="' + (fontSize - 1) + '" text-anchor="end">' + esc(fmtNum(yv, 1)) + '</text>');
+    }
+    var xLabel = opts.xLabel || "Precision (1/SE)";
+    var yLabel = opts.yLabel || "Standardised effect (effect/SE)";
+    svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (height - 16) + '" class="gb-text" font-weight="600" font-size="' + fontSize + '" text-anchor="middle">' + esc(xLabel) + '</text>');
+    var rotY = marginTop + plotHeight / 2;
+    svg.push('  <text x="18" y="' + rotY + '" class="gb-text" font-weight="600" font-size="' + fontSize + '" text-anchor="middle" transform="rotate(-90 18 ' + rotY + ')">' + esc(yLabel) + '</text>');
+
+    if (effect != null) {
+      var legY = marginTop + 12;
+      var legend = "Solid: pooled slope " + fmtNum(effect, decimals) + ". Dashed: " + Math.round(level * 100) + "% limits.";
+      svg.push('  <text x="' + (width - 12) + '" y="' + legY + '" class="gb-text" font-size="' + (fontSize - 1.5) + '" fill="' + colors.muted + '" text-anchor="end">' + esc(legend) + '</text>');
+    }
+
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
+  /* =========================================================================
+   * 5. RISK OF BIAS: robTrafficLightSvg and robSummarySvg
    * ========================================================================= */
 
   var ROB_TOOL_DEFS = {
@@ -1248,7 +1540,7 @@
   }
 
   /* =========================================================================
-   * 4. CHARACTERISTICS TABLE: characteristicsTable(studies, fields)
+   * 6. CHARACTERISTICS TABLE: characteristicsTable(studies, fields)
    * ========================================================================= */
 
   /* RFC 4180 CSV cell escaping */
@@ -1340,7 +1632,7 @@
   }
 
   /* =========================================================================
-   * 5. KAPLAN-MEIER SURVIVAL CURVE WITH NUMBERS AT RISK: kmSvg(km, opts)
+   * 7. KAPLAN-MEIER SURVIVAL CURVE WITH NUMBERS AT RISK: kmSvg(km, opts)
    * ========================================================================= */
 
   function kmRiskAtTime(group, T) {
@@ -1527,6 +1819,8 @@
   var PLOTS = {
     forestSvg: forestSvg,
     funnelSvg: funnelSvg,
+    leaveOneOutSvg: leaveOneOutSvg,
+    galbraithSvg: galbraithSvg,
     robTrafficLightSvg: robTrafficLightSvg,
     robSummarySvg: robSummarySvg,
     characteristicsTable: characteristicsTable,

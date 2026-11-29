@@ -164,3 +164,100 @@ test("Run screen forest delegates to the shared PLOTS builder and carries the pr
   assert.match(svg, /Prediction Interval/);
   assert.equal((svg.match(/class="rf-ci-line"/g) || []).length, 3);
 });
+
+test("ENGINE.galbraith returns precision and standardised effect from stored studies", () => {
+  const project = { measure: "RR", model: "random_dl", studies: BCG };
+  const g = ENGINE.galbraith(project);
+  const run = ENGINE.run(project);
+
+  assert.equal(g.k, BCG.length);
+  assert.equal(g.points.length, BCG.length);
+  assert.equal(g.effect, run.pooled.effect, "reference slope is the stored pooled estimate");
+
+  const first = g.points[0];
+  const eff = ENGINE.effectFromRaw(BCG[0], "RR");
+  assert.ok(Math.abs(first.precision - 1 / eff.se) < 1e-12);
+  assert.ok(Math.abs(first.standardised - eff.yi / eff.se) < 1e-12);
+});
+
+test("leaveOneOutSvg: one CI row per omitted study, stored values and overall marker", () => {
+  const project = { measure: "RR", model: "random_dl", studies: BCG };
+  const rows = ENGINE.leaveOneOut(project);
+  const run = ENGINE.run(project);
+  const svg = PLOTS.leaveOneOutSvg(rows, {
+    measure: "RR",
+    level: 0.95,
+    overall: run.pooled,
+    title: "Leave-one-out meta-analysis"
+  });
+
+  assertWellFormedSvg(svg);
+  assert.equal((svg.match(/class="lo-ci"/g) || []).length, rows.length);
+  assert.equal((svg.match(/class="lo-point"/g) || []).length, rows.length);
+  assert.equal((svg.match(/class="lo-overall"/g) || []).length, 1);
+
+  // Ratio rows are exponentiated once for display; the figure keeps stored values.
+  const want = Math.exp(rows[0].effect).toFixed(2);
+  assert.match(svg, new RegExp("a1[\\s\\S]*?" + want.replace(".", "\\.")));
+  assert.match(svg, /Each row refits the model/);
+
+  const labels = PLOTS.leaveOneOutSvg(rows, {
+    measure: "RR",
+    labelMap: { a1: "Aronson 1948" }
+  });
+  assert.match(labels, /Aronson 1948/);
+});
+
+test("galbraithSvg: reference line, two limits and labelled points from stored data", () => {
+  // Direct points so the plot does not depend on ratio conversion.
+  const pts = [
+    { id: "p1", yi: 0.1, se: 0.2 },
+    { id: "p2", yi: 0.3, se: 0.1 },
+    { id: "p3", yi: -0.2, se: 0.4 }
+  ];
+  const svg = PLOTS.galbraithSvg(pts, { effect: 0.2, level: 0.95, pointLabels: true });
+
+  assertWellFormedSvg(svg);
+  assert.equal((svg.match(/class="gb-point"/g) || []).length, 3);
+  assert.equal((svg.match(/class="gb-ref"/g) || []).length, 1);
+  assert.equal((svg.match(/class="gb-band"/g) || []).length, 2, "two 95% limit lines");
+  assert.match(svg, /p1/);
+  assert.match(svg, /Precision \(1\/SE\)/);
+  assert.match(svg, /Standardised effect/);
+
+  const g = ENGINE.galbraith({ measure: "RR", model: "random_dl", studies: BCG });
+  const svg2 = PLOTS.galbraithSvg(g.points, { effect: g.effect, level: g.level });
+  assertWellFormedSvg(svg2);
+  assert.equal((svg2.match(/class="gb-point"/g) || []).length, BCG.length);
+});
+
+test("Run screen sensitivity blocks render the leave-one-out forest and Galbraith plot", async () => {
+  globalThis.window = globalThis;
+  if (!globalThis.document) {
+    globalThis.document = {
+      head: { appendChild: () => {} },
+      body: { contains: () => true, classList: { contains: () => false } },
+      getElementById: () => null,
+      createElement: () => ({ style: {}, setAttribute: () => {}, getContext: () => null })
+    };
+  }
+  const SMD = await import("../research.js");
+  globalThis.SMD_RESEARCH = SMD.default || SMD;
+  globalThis.SMD_RESEARCH_ENGINE = ENGINE;
+  globalThis.SMD_RESEARCH_PLOTS = PLOTS;
+  await import("../research-screen-run.js");
+
+  const project = { measure: "RR", model: "random_dl", level: 0.95, studies: BCG };
+  const run = ENGINE.run(project);
+  const ap = { measure: "RR", level: 0.95, studies: BCG };
+  const screens = globalThis.SMD_RESEARCH.screens.run;
+
+  const looHtml = screens.renderLooBlock(ENGINE.leaveOneOut(project), ap, { result: run });
+  assert.match(looHtml, /class="smd-loo-svg rmd-loo-svg"/);
+  assert.match(looHtml, /sens-loo-help/);
+  assert.match(looHtml, /sens-loo-table/);
+
+  const gHtml = screens.renderGalbraithBlock(ENGINE.galbraith(project), ap);
+  assert.match(gHtml, /class="smd-galbraith-svg rmd-galbraith-svg"/);
+  assert.match(gHtml, /sens-galbraith-help/);
+});

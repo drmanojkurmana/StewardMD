@@ -248,6 +248,7 @@
     h.push('  <p class="rmd-muted">Checks that the pooled result is not carried by one study, and looks for small-study effects when there are enough studies.</p>');
     h.push('  <div class="rmd-run-export-actions" style="display:flex;flex-wrap:wrap;gap:8px;">');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-loo"' + (k < 3 ? ' disabled' : '') + '>Leave-one-out</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-galbraith"' + (k < 2 ? ' disabled' : '') + '>Galbraith plot</button>');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-fixed">Fixed-effect check</button>');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-funnel"' + (k < 10 ? ' disabled' : '') + '>Funnel plot</button>');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-egger"' + (k < 10 ? ' disabled' : '') + '>Egger test</button>');
@@ -309,6 +310,69 @@
       '</tbody></table><p class="rmd-muted">A fixed-effect estimate assumes every study measures the same effect. A large difference from the random-effects estimate is another sign of between-study heterogeneity.</p>';
   }
 
+  function sensThemeName() {
+    var dark = false;
+    try { dark = document.body.classList.contains("v3-dark") || document.body.classList.contains("dark"); } catch (e) {}
+    return dark ? "dark" : "light";
+  }
+
+  function sensLabelMap(studies) {
+    var map = {};
+    for (var i = 0; i < (studies || []).length; i++) {
+      if (studies[i] && studies[i].id != null) map[studies[i].id] = studies[i].label || studies[i].id;
+    }
+    return map;
+  }
+
+  function renderLooBlock(rows, ap, activeResult) {
+    var plots = G.SMD_RESEARCH_PLOTS;
+    var h = [];
+    if (plots && typeof plots.leaveOneOutSvg === "function") {
+      var overall = activeResult && activeResult.result ? activeResult.result.pooled : null;
+      h.push('<div class="rmd-svg-scroll-container" data-rmd="sens-loo-plot">');
+      h.push(plots.leaveOneOutSvg(rows, {
+        theme: sensThemeName(),
+        width: 980,
+        measure: ap.measure,
+        level: ap.level,
+        labelMap: sensLabelMap(ap.studies),
+        title: "Leave-one-out meta-analysis",
+        subtitle: "Pooled " + outcomeLabel(ap.measure) + " after omitting one study at a time",
+        overall: overall
+      }));
+      h.push('</div>');
+      h.push('<p class="rmd-what-mean" data-rmd="sens-loo-help">How to read this: leave-one-out analysis (each row re-pools the studies after leaving one out). If every row stays on the same side of the line, no single study is carrying the result.</p>');
+    } else {
+      h.push('<p class="rmd-muted">The leave-one-out figure could not be drawn.</p>');
+    }
+    h.push(renderLooTable(rows, ap));
+    return h.join("");
+  }
+
+  function renderGalbraithBlock(data, ap) {
+    var plots = G.SMD_RESEARCH_PLOTS;
+    if (!plots || typeof plots.galbraithSvg !== "function") return '<p class="rmd-muted">The Galbraith plot could not be drawn.</p>';
+    var isRatio = !!RATIO_MEASURES[ap.measure];
+    var yLabel = isRatio ? ("Standardised log " + outcomeLabel(ap.measure) + " (log effect/SE)") : "Standardised effect (effect/SE)";
+    var h = [];
+    h.push('<div class="rmd-svg-scroll-container" data-rmd="sens-galbraith-plot">');
+    h.push(plots.galbraithSvg(data.points, {
+      theme: sensThemeName(),
+      effect: data.effect,
+      level: data.level,
+      measure: data.measure,
+      labelMap: sensLabelMap(ap.studies),
+      pointLabels: true,
+      title: "Galbraith plot",
+      subtitle: "Precision against standardised effect, with the pooled slope",
+      yLabel: yLabel
+    }));
+    h.push('</div>');
+    h.push('<p class="rmd-what-mean" data-rmd="sens-galbraith-help">How to read this: Galbraith plot (each dot is a study, placed by its precision and standardised effect). Dots close to the solid line agree with the pooled estimate; dots far outside the dashed band are the studies adding most heterogeneity.</p>');
+    h.push('<p class="rmd-muted">Pooled slope ' + fmtNum(data.effect, 3) + ' on the ' + esc(RATIO_MEASURES[ap.measure] ? "log" : "analysis") + ' scale, k = ' + data.k + '.</p>');
+    return h.join("");
+  }
+
   function funnelBlockHtml(fd, eggerRes, ap) {
     var plots = G.SMD_RESEARCH_PLOTS;
     if (!plots || typeof plots.funnelSvg !== "function") return '<p class="rmd-muted">The funnel plot could not be drawn.</p>';
@@ -353,6 +417,7 @@
       };
     }
     if (kind === "loo") return { kind: kind, rows: engine.leaveOneOut(project) };
+    if (kind === "galbraith") return { kind: kind, data: engine.galbraith(project) };
     if (kind === "fixed") {
       return { kind: kind, result: engine.run({
         measure: project.measure, model: "fixed", test: "wald", level: project.level,
@@ -370,6 +435,7 @@
     if (!out) return;
     var ap = activeAnalysisProject(project, verifiedStudies);
     var looBtn = container.querySelector('[data-rmd="sens-loo"]');
+    var galbraithBtn = container.querySelector('[data-rmd="sens-galbraith"]');
     var fixedBtn = container.querySelector('[data-rmd="sens-fixed"]');
     var funnelBtn = container.querySelector('[data-rmd="sens-funnel"]');
     var eggerBtn = container.querySelector('[data-rmd="sens-egger"]');
@@ -377,7 +443,10 @@
       out.innerHTML = '<div class="rmd-banner rmd-banner-error" role="alert"><strong>' + esc((err && err.message) || "Could not run this check.") + '</strong></div>';
     }
     if (looBtn) looBtn.onclick = function () {
-      try { out.innerHTML = renderLooTable(analyzeSensitivity(ap, "loo").rows, ap); } catch (e) { fail(e); }
+      try { out.innerHTML = renderLooBlock(analyzeSensitivity(ap, "loo").rows, ap, activeResult); } catch (e) { fail(e); }
+    };
+    if (galbraithBtn) galbraithBtn.onclick = function () {
+      try { out.innerHTML = renderGalbraithBlock(analyzeSensitivity(ap, "galbraith").data, ap); } catch (e) { fail(e); }
     };
     if (fixedBtn) fixedBtn.onclick = function () {
       try { out.innerHTML = renderFixedTable(ap); } catch (e) { fail(e); }
@@ -1119,6 +1188,8 @@
     exportForestPng: exportForestPng,
     generateForestPlotSvg: generateForestPlotSvg,
     analyzeSensitivity: analyzeSensitivity,
+    renderLooBlock: renderLooBlock,
+    renderGalbraithBlock: renderGalbraithBlock,
     activeAnalysisProject: activeAnalysisProject
   };
 
