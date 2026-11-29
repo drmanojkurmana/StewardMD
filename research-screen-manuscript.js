@@ -2935,6 +2935,7 @@
     out = cleanLiteralPairedLabels(out);
     out = resolveCitations(out, manOpt && manOpt.references);
     out = out.replace(/(\d+(?:\.\d+)?)%{2,}/g, "$1%");
+    out = out.replace(/\b(random-effects|fixed-effect)\s+(estimate|result|analysis|model)\s+(was|of)\s+(random-effects\s*\([^)]+\)|fixed-effect)/gi, "$4 $2 $3");
     out = out.replace(/\b([pP])\s*=\s*([<>]\s*\.\d+)/g, "$1 $2");
     return out;
   }
@@ -4417,12 +4418,31 @@
         copy.manifest = runObj.manifest || { measure: runObj.measure || "RR", level: 0.95 };
         return copy;
       }
+      function runHasParticipantCounts(runObj) {
+        var inps = (runObj && runObj.manifest && runObj.manifest.inputs) || [];
+        for (var ri = 0; ri < inps.length; ri++) {
+          var iv = (inps[ri] && inps[ri].values) || {};
+          var n1v = Number(iv.n1 != null ? iv.n1 : iv.total1);
+          var n2v = Number(iv.n2 != null ? iv.n2 : iv.total2);
+          if (isFinite(n1v) && isFinite(n2v) && n1v > 0 && n2v > 0) return true;
+        }
+        return false;
+      }
+      function latestMatchingRun(runObj) {
+        if (!runObj || !primaryRun || primaryRun.id === runObj.id) return runObj;
+        var mOld = runObj.measure || (runObj.manifest && runObj.manifest.measure) || "RR";
+        var mNew = primaryRun.measure || (primaryRun.manifest && primaryRun.manifest.measure) || "RR";
+        if (mOld === mNew && !runHasParticipantCounts(runObj) && runHasParticipantCounts(primaryRun)) {
+          return primaryRun;
+        }
+        return runObj;
+      }
       var gradeCandidates = {};
       var serverRows = Array.isArray(data.gradeServerRows) ? data.gradeServerRows : [];
       for (i = 0; i < serverRows.length; i++) {
         var sr = serverRows[i];
         if (!sr || !sr.runId) continue;
-        var matchedRun = runLookup[sr.runId];
+        var matchedRun = latestMatchingRun(runLookup[sr.runId]);
         var mRes = gradeRunResult(matchedRun);
         if (!matchedRun || !mRes) continue;
         var inpS = sr.input || {};
@@ -4444,7 +4464,7 @@
       for (i = 0; i < lKeys.length; i++) {
         var lk = lKeys[i];
         var la = localMap[lk];
-        var lRun = runLookup[lk];
+        var lRun = latestMatchingRun(runLookup[lk]);
         var lRes = gradeRunResult(lRun);
         if (!la || !lRun || !lRes || gradeCandidates[lRun.id]) continue;
         var doms = la.domains || {};

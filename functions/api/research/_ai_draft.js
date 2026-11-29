@@ -513,6 +513,14 @@ function normalizePairedRunTokens(text, measureByRunId) {
       return label + suffix + " " + num;
     }
   );
+  out = out.replace(
+    /\b(random-effects|fixed-effect)\s+(estimate|result|analysis|model)\s+(?:was|of)\s+\{\{run:([A-Za-z0-9_-]+)[:.]model\}\}/gi,
+    "{{run:$3.model}} $2 was"
+  );
+  out = out.replace(
+    /(\d+(?:\.\d+)?)\s*\/\s*(?:approximately|approx\.?|about|~)(?=\s|$|[.,;:\)\]])/gi,
+    "$1 events"
+  );
   return out;
 }
 
@@ -2495,9 +2503,10 @@ function buildManuscriptSharedContext(bits, input, manuscriptRefsContext) {
     ? ("Saved primary meta-analysis run IS PRESENT (ALWAYS cite using these exact tokens in Abstract, Results, and Discussion; NEVER claim the pooled estimate is unavailable): " +
         "k = {{run:" + rid + ".k}} pooled trials, " +
         partPromptNote +
-        "measure = " + (bits.run.measure || "RR") + ", model = {{run:" + rid + ".model}}, test = {{run:" + rid + ".test}}, " +
+        "measure = " + (bits.run.measure || "RR") + ", model = {{run:" + rid + ".model}} (note: {{run:" + rid + ".model}} already expands to 'random-effects (REML)' or 'fixed-effect', so write 'The pooled {{run:" + rid + ".model}} estimate was' instead of repeating 'random-effects'), test = {{run:" + rid + ".test}}, " +
         "pooled estimate = {{run:" + rid + ".estimate}} (95% CI {{run:" + rid + ".ciLower}} to {{run:" + rid + ".ciUpper}}), " +
-        "Cochran's Q = {{run:" + rid + ".q}} (df = {{run:" + rid + ".df}}), REML I^2 = {{run:" + rid + ".i2}}%, tau^2 = {{run:" + rid + ".tau2}}.")
+        "Cochran's Q = {{run:" + rid + ".q}} (df = {{run:" + rid + ".df}}), REML I^2 = {{run:" + rid + ".i2}}%, tau^2 = {{run:" + rid + ".tau2}}. " +
+        "When a trial only has an extracted RR/OR/HR and 95% CI without arm denominators, NEVER write 'events/approximately' or fabricate denominators; report its event counts/percentages as quoted and/or its extracted estimate and 95% CI.")
     : "";
   const studyList = bits.studies.slice(0, 50)
     .map((s) => {
@@ -2875,7 +2884,7 @@ export async function aiDraft(ctx, projectId, body) {
       ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
       : (isMeta
         ? "Follow PRISMA 2020 reporting for systematic reviews and meta-analyses. Do NOT report missing randomisation, blinding, CONSORT flow, or CTRI trial registration unless supplied. Use all study details provided in Protocol, Searches, PRISMA Flow, Studies, Risk of Bias, GRADE certainty, Sensitivity/Reporting Bias, Ethics, and Notes. " +
-          "In the Abstract (structured: Background, Objectives, Methods, Results, Conclusion), include database search month and year, number of pooled trials ({{run:id.k}} when a run exists) and total included studies, total pooled participants ({{run:id.n}} when available; if participant totals were not reported for all trials, state 'participant totals were not reported for all trials' and give the known total for those that reported them, without claiming the pooled estimate is missing), pooled estimate with 95% CI using the exact {{run:...}} tokens, heterogeneity, and GRADE certainty. " +
+          "In the Abstract (structured: Background, Objectives, Methods, Results, Conclusion), ALWAYS include both the database search month AND four-digit year (e.g. November 2026), number of pooled trials ({{run:id.k}} when a run exists) and total included studies, total pooled participants ({{run:id.n}} when available; if participant totals were not reported for all trials, state 'participant totals were not reported for all trials' and give the known total for those that reported them, without claiming the pooled estimate is missing), pooled estimate with 95% CI using the exact {{run:...}} tokens (do not repeat 'random-effects' before {{run:id.model}}), heterogeneity, and GRADE certainty. " +
           "In Methods, cover: (1) protocol & registration (cite protocol status/PROSPERO ID or [Author: insert PROSPERO registration number]); (2) PICO eligibility criteria; (3) information sources with search dates (month/year) and note that full search strings are in the Appendix; (4) selection process (deduplication, screening workflow); (5) data collection & data items; (6) RoB 2 assessment across 5 domains; (7) effect measures and synthesis (REML + Knapp-Hartung, Cochran's Q, and exact Higgins-Thompson I^2 = tau^2 / (tau^2 + s^2) vs Q-based fixed-effect I^2 = max(0, (Q - df)/Q)); (8) sensitivity analyses (leave-one-out, fixed-effect comparison); (9) reporting bias assessment (Egger/funnel threshold k >= 10); and (10) GRADE certainty assessment across 5 domains. " +
           "In Results, cover: PRISMA selection flow, study characteristics summary (referencing Appendix), RoB 2 domain and overall results, individual trial and pooled outcome results (using the exact {{run:...}} tokens; never say the primary pooled estimate is unavailable when a saved run is present), leave-one-out and fixed-effect sensitivity results, reporting bias (or why omitted when k < 10), and GRADE Summary of Findings prose. " +
           "Include a Declarations section covering ethics (aggregate published data), funding, competing interests, data availability, and author contributions (with [Author: ...] fill-in placeholders where needed). "

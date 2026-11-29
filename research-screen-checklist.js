@@ -505,7 +505,7 @@
   }
 
   function cleanChecklistPairedLabels(text) {
-    return String(text || "").replace(
+    var out = String(text || "").replace(
       /\b(Knapp-Hartung|Wald|fixed-effect|random-effects\s*\([^)]+\))\s*=\s*(-?\d+(?:\.\d+)?)\b/g,
       function (full, label, num, offset, fullStr) {
         var before = fullStr.slice(0, offset).slice(-80);
@@ -515,6 +515,9 @@
         return label + suffix + " " + num;
       }
     );
+    out = out.replace(/(\d+(?:\.\d+)?)\s*%{2,}/g, "$1%");
+    out = out.replace(/\b(random-effects|fixed-effect)\s+(estimate|result|analysis|model)\s+(was|of)\s+(random-effects\s*\([^)]+\)|fixed-effect)/gi, "$4 $2 $3");
+    return out;
   }
 
   function resolveChecklistText(text, tokensMap, runsList) {
