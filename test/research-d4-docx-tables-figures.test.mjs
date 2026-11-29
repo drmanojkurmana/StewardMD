@@ -748,4 +748,52 @@ test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend,
   const openParens = (calloutMatch[1].match(/\(/g) || []).length;
   const closeParens = (calloutMatch[1].match(/\)/g) || []).length;
   assert.equal(openParens, closeParens, "nested parens must stay balanced in shortFigureLabel");
+
+  // 10. Sprint 3: KM integer tick alignment at maxT=285, Cox forest binary "1 vs 0" + p=0.020,
+  //     duplicate {{run:r.effect}} {{run:r.estimate}} collapse, all 7 Paper A inline labels bolded,
+  //     and PMID study label fallback from references
+  const kmOddMax = PLOTS.kmSvg({
+    groups: [{
+      label: "Men", n: 10, nEvents: 0,
+      steps: [
+        { t: 71, nAtRisk: 1, survival: 1, censored: 9 },
+        { t: 285, nAtRisk: 0, survival: 1, censored: 1 }
+      ]
+    }]
+  });
+  assert.match(kmOddMax, />10<\/text>/, "tick at round(0.25*285)=71 keeps censored-at-71 at risk");
+  assert.match(kmOddMax, />1<\/text>/, "tick at 285 keeps final censored-at-285 subject at risk");
+
+  const coxFig = mcBuilt.figureSvgs.find((f) => f.id === "cox_forest");
+  assert.match(coxFig.svg, /anaemia: 1 vs 0/);
+  const cfP20 = PLOTS.coefficientForestSvg([{ label: "HBP: 1 vs 0", estimate: 1.64, lower: 1.08, upper: 2.48, p: 0.02 }], { ratio: true, measure: "HR" });
+  assert.match(cfP20, />0\.020<\/text>/);
+
+  const dupResolved = m._plainText("Pooled estimate was {{run:r1.effect}} {{run:r1.estimate}} (95% CI).", {
+    tokens: { "r1.effect": 0.83, "r1.estimate": 0.83 }
+  });
+  assert.equal(dupResolved, "Pooled estimate was 0.83 (95% CI).");
+
+  const boldAllDocx = m._buildDocxBytes({
+    title: "All Bold Labels",
+    sections: [
+      { id: "methods", heading: "Methods", text: "Data and appraisal: Collected data. Synthesis: Used REML." },
+      { id: "results", heading: "Results", text: "Selection and study characteristics: Thirteen studies. Sensitivity and certainty: Moderate." }
+    ]
+  });
+  const boldAllXml = parseZipEntries(boldAllDocx)["word/document.xml"].toString("utf8");
+  assert.match(boldAllXml, /<w:b\/>[\s\S]*?>Data and appraisal:/);
+  assert.match(boldAllXml, /<w:b\/>[\s\S]*?>Synthesis:/);
+  assert.match(boldAllXml, /<w:b\/>[\s\S]*?>Selection and study characteristics:/);
+  assert.match(boldAllXml, /<w:b\/>[\s\S]*?>Sensitivity and certainty:/);
+
+  const fallbackRefSpec = m._buildSrDocxSpec({
+    studies: [{ id: "s_p", label: "PMID 30134136", measure: "RR", verified: true, inputs: { events1: 156, n1: 1921, events2: 188, n2: 1918 } }],
+    includedRecords: [],
+    references: [{ citation: "Sentilhes L, Winer N. TXA trial. N Engl J Med. 2018;379(8):731-742. PMID 30134136." }],
+    runs: [run]
+  });
+  const fallbackTbl = fallbackRefSpec.tables.find((t) => t.id === "characteristics");
+  assert.equal(fallbackTbl.rows[0][0], "Sentilhes et al. 2018");
+  assert.equal(fallbackTbl.rows[0][1], "2018");
 });

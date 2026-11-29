@@ -2864,6 +2864,10 @@
 
   function normalizePairedTokens(text, tokensMap) {
     var out = String(text || "").replace(
+      /\{\{run:([A-Za-z0-9_-]+)[:.](?:estimate|effect|rr|or|hr|md|smd|rd)\}\}\s*\{\{run:\1[:.](?:estimate|effect|rr|or|hr|md|smd|rd)\}\}/g,
+      "{{run:$1.estimate}}"
+    );
+    out = out.replace(
       /\{\{run:([A-Za-z0-9_-]+)[:.](test|model)\}\}\s*=\s*\{\{run:\1[:.](?:estimate|effect)\}\}/g,
       function (full, runId, kind, offset, fullStr) {
         var before = fullStr.slice(0, offset);
@@ -3767,7 +3771,7 @@
     return out;
   }
 
-  var INLINE_BOLD_LABEL_G_RE = /(^|[.!?]\s+)((?:Background|Objectives?|Methods|Results|Conclusions?|Protocol\s+and\s+eligibility|Protocol\s+and\s+registration|Information\s+sources\s+and\s+selection|Data\s+collection\s+and\s+appraisal|Synthesis\s+methods|Effect\s+measures\s+and\s+synthesis|Sensitivity\s+and\s+reporting\s+bias|Certainty\s+assessment|Robustness,\s+reporting\s+bias,\s+certainty|Study\s+selection\s+and\s+characteristics|Risk\s+of\s+bias\s+and\s+primary\s+outcome|Sensitivity,\s+reporting\s+bias,\s+and\s+certainty|Design,\s+setting,\s+and\s+participants|Variables\s+and\s+outcomes|Bias\s+and\s+sample\s+size|Statistical\s+analysis|Participants\s+and\s+follow-up|Regression\s+results|Participants|Ethics(?:\s+approval\s+and\s+consent\s+to\s+participate)?|Funding|Competing\s+interests|Data\s+availability|Availability\s+of\s+data\s+and\s+materials|Author\s+contributions|Authors'\s+contributions|Authors\s+and\s+affiliations):)/g;
+  var INLINE_BOLD_LABEL_G_RE = /(^|[.!?]\s+)((?:Background|Objectives?|Methods|Results|Conclusions?|Protocol\s+and\s+eligibility|Protocol\s+and\s+registration|Information\s+sources\s+and\s+selection|Data\s+and\s+appraisal|Data\s+collection\s+and\s+appraisal|Synthesis|Synthesis\s+methods|Effect\s+measures\s+and\s+synthesis|Sensitivity\s+and\s+reporting\s+bias|Certainty\s+assessment|Sensitivity\s+and\s+certainty|Robustness,\s+reporting\s+bias,\s+certainty|Selection\s+and\s+study\s+characteristics|Study\s+selection\s+and\s+characteristics|Risk\s+of\s+bias\s+and\s+primary\s+outcome|Sensitivity,\s+reporting\s+bias,\s+and\s+certainty|Design,\s+setting,\s+and\s+participants|Variables\s+and\s+outcomes|Bias\s+and\s+sample\s+size|Statistical\s+analysis|Participants\s+and\s+follow-up|Regression\s+results|Participants|Ethics(?:\s+approval\s+and\s+consent\s+to\s+participate)?|Funding|Competing\s+interests|Data\s+availability|Availability\s+of\s+data\s+and\s+materials|Author\s+contributions|Authors'\s+contributions|Authors\s+and\s+affiliations):)/g;
 
   function docxParagraph(text, bold, size) {
     if (!text) return "<w:p/>";
@@ -4344,12 +4348,33 @@
     var refJournalByDoi = {};
     var refOrderByPmid = {};
     var refOrderByDoi = {};
+    var refMetaByPmid = {};
+    var refMetaByDoi = {};
+    function metaFromCitationText(citeStr) {
+      var t = String(citeStr || "").replace(/\s+/g, " ").trim().replace(/^\d+\.\s*/, "");
+      var ym = t.match(/\b((?:19|20)\d{2})\s*(?:[;.(,]|$)/);
+      var year = ym ? ym[1] : "";
+      var firstAuthor = t.split(",")[0].split(".")[0].trim();
+      var surname = firstAuthor ? (firstAuthor.split(/\s+/)[0] || firstAuthor) : "";
+      var hasMany = t.indexOf("et al.") >= 0 || t.indexOf(",") >= 0;
+      var label = surname ? (surname + (hasMany ? " et al." : "") + (year ? (" " + year) : "")) : "";
+      return { year: year, label: label };
+    }
     for (i = 0; i < references.length; i++) {
       var rf = references[i];
       var rTxt = typeof rf === "string" ? rf : ((rf && (rf.citation || rf.text || rf.title)) || "");
       var rIds = extractPmidDoi(rTxt + " " + ((rf && rf.pmid) ? ("PMID " + rf.pmid) : "") + " " + ((rf && rf.doi) || ""));
       if (rIds.pmid && refOrderByPmid[String(rIds.pmid)] == null) refOrderByPmid[String(rIds.pmid)] = i;
       if (rIds.doi && refOrderByDoi[String(rIds.doi).toLowerCase()] == null) refOrderByDoi[String(rIds.doi).toLowerCase()] = i;
+      var rMeta = metaFromCitationText(rTxt);
+      if (rf && typeof rf === "object") {
+        if (!rMeta.year && rf.year) rMeta.year = String(rf.year);
+        if (Array.isArray(rf.authors) && rf.authors.length) rMeta.label = shortAuthorYear(rf, rMeta.label);
+      }
+      if (rMeta.year || rMeta.label) {
+        if (rIds.pmid) refMetaByPmid[String(rIds.pmid)] = rMeta;
+        if (rIds.doi) refMetaByDoi[String(rIds.doi).toLowerCase()] = rMeta;
+      }
       var rJrn = (rf && typeof rf === "object" && rf.journal) ? String(rf.journal) : journalFromCitationText(rTxt);
       if (rJrn) {
         if (rIds.pmid) refJournalByPmid[String(rIds.pmid)] = rJrn;
@@ -4397,10 +4422,22 @@
       return null;
     }
 
+    function refMetaFor(pmidVal, doiVal) {
+      if (pmidVal && refMetaByPmid[String(pmidVal)]) return refMetaByPmid[String(pmidVal)];
+      if (doiVal && refMetaByDoi[String(doiVal).toLowerCase()]) return refMetaByDoi[String(doiVal).toLowerCase()];
+      return null;
+    }
+
     function displayStudyName(study) {
       var rec = matchRecordForStudy(study);
       if (rec) return shortAuthorYear(rec, study && study.label);
-      return (study && study.label) || (study && study.id) || "Study";
+      var lbl = (study && study.label) || "";
+      if (!lbl || /^(?:PMID\s*\d+|DOI\s*\S+)$/i.test(lbl.trim())) {
+        var ids = extractPmidDoi(lbl + " " + ((study && study.locator && study.locator.citation) || ""));
+        var rm = refMetaFor(ids.pmid, ids.doi);
+        if (rm && rm.label) return rm.label;
+      }
+      return lbl || (study && study.id) || "Study";
     }
 
     // 1. PRISMA 2020 flow diagram
@@ -4438,7 +4475,8 @@
         var stDoi = idsSt.doi || (mRec && mRec.doi) || "";
         if (stPmid) idParts.push("PMID " + stPmid);
         if (stDoi) idParts.push("DOI " + stDoi);
-        var yr = (mRec && mRec.year) ? String(mRec.year) : "";
+        var rMetaSt = refMetaFor(stPmid, stDoi);
+        var yr = (mRec && mRec.year) ? String(mRec.year) : ((rMetaSt && rMetaSt.year) ? rMetaSt.year : "");
         var journal = resolveJournalName(mRec, stPmid, stDoi);
         charEntries.push({
           order: resolveRefOrder(stPmid, stDoi, i),
@@ -4994,7 +5032,7 @@
       var pPrisma = withTimeout(SMD.api.request("GET", base + "/prisma").then(function (r) { return r && r.prisma ? r.prisma : null; }, function () { return null; }), 4000, null);
       var pReasons = withTimeout(SMD.api.request("GET", base + "/exclusion-reasons").then(function (r) { return (r && r.reasons) || []; }, function () { return []; }), 4000, []);
       var pStudies = withTimeout(SMD.api.request("GET", base + "/studies?limit=100").then(function (r) { return (r && r.studies) || []; }, function () { return []; }), 4000, []);
-      var pRecords = withTimeout(fetchAllIncludedRecords(base), 5000, []);
+      var pRecords = withTimeout(fetchAllIncludedRecords(base), 15000, []);
       var pGrades = withTimeout(SMD.api.request("GET", base + "/grade-assessments").then(function (r) { return (r && r.assessments) || []; }, function () { return []; }), 4000, []);
       var pRuns = existingServerRuns.length
         ? Promise.resolve(existingServerRuns)

@@ -521,6 +521,10 @@ function normalizePairedRunTokens(text, measureByRunId) {
     /(\d+(?:\.\d+)?)\s*\/\s*(?:approximately|approx\.?|about|~)(?=\s|$|[.,;:\)\]])/gi,
     "$1 events"
   );
+  out = out.replace(
+    /\{\{run:([A-Za-z0-9_-]+)[:.](?:estimate|effect|rr|or|hr|md|smd|rd)\}\}\s*\{\{run:\1[:.](?:estimate|effect|rr|or|hr|md|smd|rd)\}\}/g,
+    "{{run:$1.estimate}}"
+  );
   return out;
 }
 
@@ -2960,7 +2964,7 @@ export async function aiDraft(ctx, projectId, body) {
           "Include a Declarations section covering ethics (aggregate published data), funding, competing interests, data availability, authors and affiliations, and author contributions (with [Author: ...] fill-in placeholders where needed). "
         : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing, and do NOT include PROSPERO registration, unless provided below. " +
           "Use all supplied details from Plan, Sample Size, Protocol, Master Chart Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
-          "In Methods, cover STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), statistical methods (descriptive tests, multivariable logistic and Cox models, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set or the clinical/methodological reason if they differ, Schoenfeld proportional-hazards check, and software/engine name and version). " +
+          "In Methods, cover STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), and statistical methods (explicitly naming Mann-Whitney U or t-test for continuous variables and chi-square or Fisher's exact test for categorical variables rather than vague phrasing like 'tests underlying Table 1', multivariable logistic and Cox regression with Efron approximation for ties, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set, Schoenfeld proportional-hazards check using Kaplan-Meier time transformation, and software name ResearchMD without internal version codenames like 'rod2'). " +
           "In Results, cover: participants and follow-up duration, descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values, proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the saved analysis results without omitting rows or covariates. " +
           "In Discussion, cover: key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
           "Include a Declarations section with an explicit public de-identified dataset ethics statement (plus [Author: confirm institutional ethics exemption if required]), funding, competing interests, data availability, and author contributions ([Author: ...] placeholders). Do NOT include PROSPERO registration or clinical trial registration in Declarations. ");

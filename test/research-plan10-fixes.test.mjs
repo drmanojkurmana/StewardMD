@@ -1344,4 +1344,56 @@ test("PRISMA 4/23b/23c, STROBE 20/21, and Abstract cleanups match live publicati
     { id: "discussion", heading: "Discussion", text: "TXA significantly improved mortality in all mothers." }
   ], [], tbl, { requireRunTokens: true });
   assert.equal(badDisc.gateFailures.filter((f) => f.type === "unlinked_claim").length, 1);
+
+  // Sprint 3: duplicate .effect + .estimate collapse in server draft, PRISMA 6/7 DB labels,
+  // PRISMA 23b limitations priority, STROBE 20 non-duplicate mapping, and CSV ** stripping
+  llmResponder = async () => JSON.stringify({
+    title: "TXA Review",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Methods: Searched Europe PMC in November 2026. Results: Pooled {{run:run_abs1.effect}} {{run:run_abs1.estimate}} (95% CI {{run:run_abs1.ciLower}} to {{run:run_abs1.ciUpper}})." },
+      { id: "results", heading: "Results", text: "Estimate {{run:run_abs1.effect}} {{run:run_abs1.estimate}} [@st_abs1]." }
+    ]
+  });
+  const drDup = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { studyType: "systematic_review" }
+  });
+  assert.equal(drDup.http, 200);
+  const absDup = drDup.draft.sections.find((s) => s.id === "abstract").text;
+  assert.equal((absDup.match(/\{\{run:run_abs1\.(?:effect|estimate)\}\}/g) || []).length, 1);
+
+  const pSprint3 = CHECK.fill({
+    id: "prisma2020", name: "PRISMA 2020",
+    sections: [
+      { title: "Methods", items: [{ num: "6", topic: "Sources", text: "Sources.", projectField: "search" }] },
+      { title: "Discussion", items: [{ num: "23b", topic: "Evidence limitations", text: "Limitations.", projectField: "manuscript" }] }
+    ]
+  }, {
+    searches: [{ database: "europe_pmc", lastSearchDate: "2026-11-10", resultCount: 92 }],
+    manuscript: {
+      sections: [
+        { heading: "Discussion", text: "**Summary:** Participant totals were not reported for all trials.\nImportant limitations remain because only four trials supplied counts." }
+      ]
+    }
+  });
+  assert.match(pSprint3.items[0].filled, /^Europe PMC,/);
+  assert.equal(pSprint3.items[1].pointer.paragraph, 1);
+  assert.doesNotMatch(CHECK.toCsv(pSprint3), /\*\*/);
+
+  const sSprint3 = CHECK.fill({
+    id: "strobe", name: "STROBE",
+    sections: [{ title: "Discussion", items: [
+      { num: "18", topic: "Key results", text: "Key results.", projectField: "manuscript" },
+      { num: "20", topic: "Interpretation", text: "Interpretation.", projectField: "manuscript" }
+    ] }]
+  }, {
+    manuscript: {
+      sections: [{
+        heading: "Discussion",
+        text: "In this retrospective cohort, age predicted death; results should not be interpreted as causal.\nThe Cox result should be interpreted cautiously given observational design."
+      }]
+    }
+  });
+  assert.equal(sSprint3.items[0].pointer.paragraph, 0);
+  assert.equal(sSprint3.items[1].pointer.paragraph, 1);
 });
