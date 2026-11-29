@@ -713,7 +713,7 @@ function sanitizeDraftCitations(text, byKey) {
 }
 
 const BOILERPLATE_SENTENCE_RE = /[^.!?]*\bno additional protocol,\s*sample-size,\s*randomi[sz]ation or blinding[^.!?]*[.!?]?/gi;
-const OBS_PROSPERO_RE = /\bPROSPERO\s+registration\s*:[^.\n]*(?:\.|$)/gi;
+const OBS_PROSPERO_RE = /(?:\*{0,2}\b(?:PROSPERO|Protocol|Review|Trial)\s+registration\b\*{0,2}\s*:[^.\n]*(?:\.|$))/gi;
 
 function stripDraftBoilerplate(text) {
   return String(text || "").replace(BOILERPLATE_SENTENCE_RE, "").replace(/[^\S\n]{2,}/g, " ").trim();
@@ -732,7 +732,9 @@ function limitRepeatedSectionCitations(text, opts) {
     const dsToken = "[@" + datasetKey + "]";
     const escDs = datasetKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const dsRe = new RegExp("\\s*\\[@" + escDs + "\\]", "g");
-    if (sid === "abstract" || sid === "results" || sid === "discussion" || sid === "conclusion") {
+    if (sid === "results") {
+      out = out.replace(dsRe, "");
+    } else if (sid === "abstract" || sid === "discussion" || sid === "conclusion") {
       const statSentenceRe = /\b(?:OR|HR|RR|CI|log-rank|Schoenfeld|logistic|Cox|hazard|odds\s+ratio|chi-?square|unadjusted|adjusted|table\s*1|interquartile|IQR|median)\b|\bp\s*[<=>]/i;
       const dataIntroRe = /\b(?:dataset|data\s+source|reported\s+by|described\s+by|publicly\s+available|derived\s+from|extracted\s+from|original\s+cohort|Chicco)\b/i;
       out = out.split(/(\n+)/).map((chunk) => {
@@ -2463,6 +2465,7 @@ function buildManuscriptExpandPrompt(ctx) {
     (ctx.draftedResults ? "\nDrafted Results:\n" + String(ctx.draftedResults).slice(0, 3500) : "") +
     (ctx.initialDiscussion ? "\nInitial Discussion:\n" + String(ctx.initialDiscussion).slice(0, 2000) : "") +
     (ctx.prismaSummary ? "\n" + ctx.prismaSummary : "") +
+    (ctx.runSummaryLine ? "\n" + ctx.runSummaryLine : "") +
     (ctx.heterogeneityNote ? "\n" + ctx.heterogeneityNote : "") +
     (ctx.robSummary ? "\nRisk of bias: " + ctx.robSummary : "") +
     (ctx.gradeSummary ? "\nGRADE certainty: " + ctx.gradeSummary : "") +
@@ -2480,6 +2483,22 @@ function buildManuscriptSharedContext(bits, input, manuscriptRefsContext) {
   const titleText = asText(input.title || (bits.project && bits.project.title), 300);
   const studyType = asText(input.studyType || (bits.project && bits.project.study_type), 120);
   const question = asText(input.researchQuestion || (bits.project && bits.project.research_question), 1000);
+  const rid = bits.run && bits.run.id ? bits.run.id : "";
+  const partInfo = runParticipantInfo(bits.run, bits.studies);
+  const runN = partInfo.allReported ? partInfo.knownTotal : null;
+  const partPromptNote = runN != null
+    ? ("total pooled participants N = {{run:" + rid + ".n}}, ")
+    : (partInfo.knownTotal > 0
+      ? ("participant totals were not reported for all trials (known total across " + partInfo.reportedCount + " of " + partInfo.totalTrials + " trials with reported arm counts: " + partInfo.knownTotal + "; state 'participant totals were not reported for all trials' and report " + partInfo.knownTotal + " only for those " + partInfo.reportedCount + " trials), ")
+      : "participant totals were not reported for all trials (do not invent N), ");
+  const runSummaryLine = (bits.run && rid && tokens.length)
+    ? ("Saved primary meta-analysis run IS PRESENT (ALWAYS cite using these exact tokens in Abstract, Results, and Discussion; NEVER claim the pooled estimate is unavailable): " +
+        "k = {{run:" + rid + ".k}} pooled trials, " +
+        partPromptNote +
+        "measure = " + (bits.run.measure || "RR") + ", model = {{run:" + rid + ".model}}, test = {{run:" + rid + ".test}}, " +
+        "pooled estimate = {{run:" + rid + ".estimate}} (95% CI {{run:" + rid + ".ciLower}} to {{run:" + rid + ".ciUpper}}), " +
+        "Cochran's Q = {{run:" + rid + ".q}} (df = {{run:" + rid + ".df}}), REML I^2 = {{run:" + rid + ".i2}}%, tau^2 = {{run:" + rid + ".tau2}}.")
+    : "";
   const studyList = bits.studies.slice(0, 50)
     .map((s) => {
       const refKey = manuscriptRefsContext.studyKeyById.get(s.id) || s.id;
@@ -2542,6 +2561,7 @@ function buildManuscriptSharedContext(bits, input, manuscriptRefsContext) {
     mcContext,
     heterogeneityNote,
     feQBasedI2,
+    runSummaryLine,
   };
 }
 
@@ -2759,6 +2779,7 @@ export async function aiDraft(ctx, projectId, body) {
       draftedResults: asText(input.results, 4000),
       initialDiscussion: asText(input.discussion, 3000),
       prismaSummary: shared.prismaCtx.summaryText,
+      runSummaryLine: shared.runSummaryLine,
       heterogeneityNote: shared.heterogeneityNote,
       robSummary: shared.robCtx.summaryText,
       gradeSummary: shared.gradeCtx.summaryText,
@@ -2810,7 +2831,7 @@ export async function aiDraft(ctx, projectId, body) {
     const {
       tokens, titleText, studyType, question, studyList, otherIncludedList,
       datasetSourceLine, backgroundList, prismaCtx, robCtx, gradeCtx, sensCtx,
-      mcContext, heterogeneityNote,
+      mcContext, heterogeneityNote, runSummaryLine,
     } = shared;
     const robSummary = robCtx.summaryText;
     const gradeSummary = gradeCtx.summaryText;
@@ -2873,20 +2894,6 @@ export async function aiDraft(ctx, projectId, body) {
       "Never write that details were not provided when those fields are supplied below. " +
       numberRule +
       "Do not invent citations, patient identifiers, or unverified claims.";
-    const rid = bits.run && bits.run.id ? bits.run.id : "";
-    const partPromptNote = runN != null
-      ? ("total pooled participants N = {{run:" + rid + ".n}}, ")
-      : (partInfo.knownTotal > 0
-        ? ("participant totals were not reported for all trials (known total across " + partInfo.reportedCount + " of " + partInfo.totalTrials + " trials with reported arm counts: " + partInfo.knownTotal + "; state 'participant totals were not reported for all trials' and report " + partInfo.knownTotal + " only for those " + partInfo.reportedCount + " trials), ")
-        : "participant totals were not reported for all trials (do not invent N), ");
-    const runSummaryLine = (bits.run && rid && tokens.length)
-      ? ("Saved primary meta-analysis run IS PRESENT (ALWAYS cite using these exact tokens in Abstract, Results, and Discussion; NEVER claim the pooled estimate is unavailable): " +
-          "k = {{run:" + rid + ".k}} pooled trials, " +
-          partPromptNote +
-          "measure = " + (bits.run.measure || "RR") + ", model = {{run:" + rid + ".model}}, test = {{run:" + rid + ".test}}, " +
-          "pooled estimate = {{run:" + rid + ".estimate}} (95% CI {{run:" + rid + ".ciLower}} to {{run:" + rid + ".ciUpper}}), " +
-          "Cochran's Q = {{run:" + rid + ".q}} (df = {{run:" + rid + ".df}}), REML I^2 = {{run:" + rid + ".i2}}%, tau^2 = {{run:" + rid + ".tau2}}.")
-      : "";
     prompt = "Title: " + titleText +
       "\nStudy type: " + studyType +
       "\nResearch question: " + question +
@@ -2926,6 +2933,7 @@ export async function aiDraft(ctx, projectId, body) {
       mcContext,
       heterogeneityNote,
       prismaSummary: prismaCtx.summaryText,
+      runSummaryLine,
       robSummary,
       gradeSummary,
       sensSummary: sensCtx.summaryText,
@@ -3040,6 +3048,7 @@ export async function aiDraft(ctx, projectId, body) {
             draftedResults: pMap.get("results") || "",
             initialDiscussion: pMap.get("discussion") || "",
             prismaSummary: manuscriptDraftCtx.prismaSummary,
+            runSummaryLine: manuscriptDraftCtx.runSummaryLine,
             heterogeneityNote: manuscriptDraftCtx.heterogeneityNote,
             robSummary: manuscriptDraftCtx.robSummary,
             gradeSummary: manuscriptDraftCtx.gradeSummary,

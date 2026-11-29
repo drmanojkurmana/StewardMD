@@ -619,13 +619,13 @@ test("Plan 10 extras: table-row count parsing (Igboke), stale estimate cache upg
       { id: "abstract", heading: "Abstract", text: "We analysed 299 patients from the public cohort [@dataset_pmid32013925]." },
       { id: "introduction", heading: "Introduction", text: "Heart failure mortality remains substantial." },
       { id: "methods", heading: "Methods", text: "Data came from a published hospital cohort [@dataset_pmid32013925]." },
-      { id: "results", heading: "Results", text: "Serum creatinine was associated with mortality (adjusted OR 1.92, p = 0.001)." },
+      { id: "results", heading: "Results", text: "There were 96 deaths [@dataset_pmid32013925]. Serum creatinine was associated with mortality (adjusted OR 1.92, p = 0.001)." },
       {
         id: "discussion",
         heading: "Discussion",
         text: "Our analysis used a previously published heart failure dataset [@dataset_pmid32013925]. Higher serum creatinine remained associated with mortality (adjusted OR 1.92) [@dataset_pmid32013925]. Ejection fraction violated proportional hazards (p = 0.042) [@dataset_pmid32013925].",
       },
-      { id: "declarations", heading: "Declarations", text: "Ethics: public de-identified dataset." },
+      { id: "declarations", heading: "Declarations", text: "Ethics: public de-identified dataset. Review registration: [Author: insert PROSPERO]." },
     ],
   });
   const mcDraft = await api(env, "POST", "v1/projects/" + mcPid + "/ai-draft", {
@@ -644,10 +644,41 @@ test("Plan 10 extras: table-row count parsing (Igboke), stale estimate cache upg
     },
   });
   assert.equal(mcDraft.http, 200);
+  const resSecMc = mcDraft.draft.sections.find((s) => s.id === "results");
+  assert.equal((resSecMc.text.match(/\[@dataset_pmid32013925\]/g) || []).length, 0);
+  const declSecMc = mcDraft.draft.sections.find((s) => s.id === "declarations");
+  assert.doesNotMatch(declSecMc.text, /Review registration/i);
   const discSec = mcDraft.draft.sections.find((s) => s.id === "discussion");
   assert.equal((discSec.text.match(/\[@dataset_pmid32013925\]/g) || []).length, 1);
   assert.match(discSec.text, /heart failure dataset \[@dataset_pmid32013925\]/);
   assert.doesNotMatch(discSec.text, /OR 1\.92\) \[@dataset_pmid32013925\]/);
+
+  // 4b. manuscript_expand on meta-analysis receives Saved primary meta-analysis run summary + partial N guidance
+  llmCalls.length = 0;
+  llmResponder = async () => JSON.stringify({
+    sections: [
+      { id: "introduction", heading: "Introduction", text: Array(310).fill("intro").join(" ") + " [@s_z]." },
+      { id: "discussion", heading: "Discussion", text: "Pooled {{run:r_p.estimate}} (95% CI {{run:r_p.ciLower}} to {{run:r_p.ciUpper}}). " + Array(810).fill("disc").join(" ") },
+    ],
+  });
+  const expMeta = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_expand",
+    input: { studyType: "meta-analysis", introduction: "Short", discussion: "Short" },
+  });
+  assert.equal(expMeta.http, 200);
+  assert.match(llmCalls[0].parts[0].text, /Saved primary meta-analysis run IS PRESENT/);
+  assert.match(llmCalls[0].parts[0].text, /participant totals were not reported for all trials.*6246/);
+
+  // 4c. gateManuscript allows numberless power-limited / negative methodological sentences, still blocks unlinked efficacy claims
+  const negMethodOk = gateManuscript([
+    { id: "discussion", heading: "Discussion", text: "The included studies had limited statistical power to detect a modest reduction in PPH. These findings do not establish a reliable reduction across subgroups." },
+  ], [], {});
+  assert.equal(negMethodOk.gatesPassed, true, JSON.stringify(negMethodOk.gateFailures));
+  const posClaimBad = gateManuscript([
+    { id: "discussion", heading: "Discussion", text: "Prophylactic TXA reduced postpartum blood loss across vaginal deliveries." },
+  ], [], {});
+  assert.equal(posClaimBad.gatesPassed, false);
+  assert.ok(posClaimBad.gateFailures.some((f) => f.type === "unlinked_claim"));
 
   // 5. Client manuscript _applyManuscriptDraft clears exportNotice and runFieldValue n returns undefined on partial totals
   const ctxMan2 = {
