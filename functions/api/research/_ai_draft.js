@@ -884,9 +884,42 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
       }
     }
     if (finalRefs.length) {
-      const refsText = finalRefs.map((r, idx) => (idx + 1) + ". " + r.citation).join("\n");
+      const refByCiteKey = new Map();
+      for (const r of finalRefs) {
+        if (r && r.key) {
+          refByCiteKey.set(r.key, r);
+          if (!refByCiteKey.has("k:" + r.key)) refByCiteKey.set("k:" + r.key, r);
+        }
+      }
+      const orderedRefs = [];
+      const seenRefObjs = new Set();
+      const bodyTexts = sections
+        .filter((sec) => !/references$/i.test(String(sec.id || "")))
+        .map((sec) => sec.text);
+      if (appRaw) bodyTexts.push(appRaw);
+      const citeTokRe = /\[(@[A-Za-z0-9_:-]+(?:\s*,\s*@?[A-Za-z0-9_:-]+)*)\]|\\cite\{([^}]+)\}/g;
+      for (const txt of bodyTexts) {
+        let m;
+        citeTokRe.lastIndex = 0;
+        while ((m = citeTokRe.exec(String(txt || ""))) !== null) {
+          const grp = m[1] != null ? m[1] : m[2];
+          for (const part of String(grp || "").split(",")) {
+            const k = part.replace(/^\s*@?/, "").trim();
+            if (!k) continue;
+            const hit = refByCiteKey.get(k) || (/^k:/.test(k) ? refByCiteKey.get(k.slice(2)) : null);
+            if (hit && !seenRefObjs.has(hit)) {
+              seenRefObjs.add(hit);
+              orderedRefs.push(hit);
+            }
+          }
+        }
+      }
+      for (const r of finalRefs) {
+        if (!seenRefObjs.has(r)) orderedRefs.push(r);
+      }
+      const refsText = orderedRefs.map((r, idx) => (idx + 1) + ". " + r.citation).join("\n");
       sections.push({ id: "references", heading: "References", text: noEmDash(refsText) });
-      out.references = finalRefs;
+      out.references = orderedRefs;
     }
   }
   const appText = byId.get("appendix");
@@ -2323,10 +2356,20 @@ function buildSensitivityAndBiasContext(bits, refsContext) {
 function buildMetaAppendixText(bits, refsContext) {
   const sections = [];
   const searches = Array.isArray(bits.searches) ? bits.searches : [];
+  const DB_LABELS = {
+    pubmed: "PubMed",
+    europe_pmc: "Europe PMC",
+    crossref: "Crossref",
+    semantic_scholar: "Semantic Scholar",
+    openalex: "OpenAlex",
+    cochrane: "Cochrane Library",
+    clinicaltrials: "ClinicalTrials.gov",
+  };
   if (searches.length) {
     const sLines = ["Appendix A. Full Database Search Strategies"];
     for (const s of searches) {
-      const dbName = s.database || "Database";
+      const rawDb = String(s.database || "").trim();
+      const dbName = DB_LABELS[rawDb.toLowerCase()] || rawDb || "Database";
       const when = monthYearLabel(s.date_to, s.created_ts);
       const count = s.result_count != null ? (s.result_count + " records") : "";
       const meta = [when ? ("searched " + when) : "", count].filter(Boolean).join(", ");
@@ -2380,6 +2423,7 @@ function buildFallbackDeclarations(isMeta, isTrial, datasetSourceLine, iecJson) 
     "Funding: [Author: state funding sources or 'This study received no external funding.']",
     "Competing interests: [Author: declare competing interests or 'The authors declare that they have no competing interests.']",
     dataLine,
+    "Authors and affiliations: [Author: insert full author names, degrees, and institutional affiliations.]",
     "Authors' contributions: [Author: insert CRediT author contributions after listing author names and affiliations.]",
   ].join("\n");
 }
@@ -2913,7 +2957,7 @@ export async function aiDraft(ctx, projectId, body) {
           "In the Abstract (structured: Background, Objectives, Methods, Results, Conclusion), ALWAYS include both the database search month AND four-digit year (e.g. November 2026), number of pooled trials (e.g. 'four trials', WITHOUT putting ({{run:id.k}}) in parentheses after it) and total included studies, total pooled participants ({{run:id.n}} when available; if participant totals were not reported for all trials, state 'participant totals were not reported for all trials' and give the known total for those that reported them, without claiming the pooled estimate is missing), pooled estimate with 95% CI using the exact {{run:...}} tokens (do not repeat 'random-effects' before {{run:id.model}}), heterogeneity, GRADE certainty, and NO [@key] citations. " +
           "In Methods, cover: (1) protocol & registration (cite protocol status/PROSPERO ID or [Author: insert PROSPERO registration number]); (2) PICO eligibility criteria; (3) information sources with search dates (month/year) and note that full search strings are in the Appendix; (4) selection process (deduplication, screening workflow); (5) data collection & data items; (6) RoB 2 assessment across 5 domains; (7) effect measures and synthesis (REML + Knapp-Hartung, Cochran's Q, and exact Higgins-Thompson I^2 = tau^2 / (tau^2 + s^2) vs Q-based fixed-effect I^2 = max(0, (Q - df)/Q); state when trial-level CIs or directional standardisations are computed from extracted 2x2 counts via Wald log-RR or reciprocal RR); (8) sensitivity analyses (leave-one-out, fixed-effect comparison); (9) reporting bias assessment (Egger/funnel threshold k >= 10); and (10) GRADE certainty assessment across 5 domains. " +
           "In Results, cover: PRISMA selection flow, study characteristics summary (referencing Appendix and explicitly stating why non-pooled included studies were summarised qualitatively rather than pooled, e.g. missing extractable dichotomous primary-outcome data), RoB 2 domain and overall results, individual trial and pooled outcome results (using the exact {{run:...}} tokens; never say the primary pooled estimate is unavailable when a saved run is present; if a trial quote includes event counts or percentages without arm denominators, include those quoted event counts/percentages consistently in Results; when a trial's pooled/Table-1 effect (e.g. RR 0.266, 95% CI 0.09 to 0.788) is the directional standardisation of a paper-printed opposite-direction RR (e.g. 3.76) or uses exact Wald 2x2 CIs, explicitly state BOTH the direction-standardised pooled value and the paper-printed value so Results never contradict Table 1 or Figure 4), leave-one-out and fixed-effect sensitivity results, reporting bias (or why omitted when k < 10), and GRADE Summary of Findings prose. " +
-          "Include a Declarations section covering ethics (aggregate published data), funding, competing interests, data availability, and author contributions (with [Author: ...] fill-in placeholders where needed). "
+          "Include a Declarations section covering ethics (aggregate published data), funding, competing interests, data availability, authors and affiliations, and author contributions (with [Author: ...] fill-in placeholders where needed). "
         : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing, and do NOT include PROSPERO registration, unless provided below. " +
           "Use all supplied details from Plan, Sample Size, Protocol, Master Chart Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
           "In Methods, cover STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), statistical methods (descriptive tests, multivariable logistic and Cox models, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set or the clinical/methodological reason if they differ, Schoenfeld proportional-hazards check, and software/engine name and version). " +
