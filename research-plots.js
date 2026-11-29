@@ -1813,6 +1813,379 @@
   }
 
   /* =========================================================================
+   * 8. REGRESSION DIAGNOSTICS AND COEFFICIENT FORESTS
+   * ========================================================================= */
+
+  /* Acklam inverse standard-normal CDF, same coefficients as the stats engine. */
+  function invNorm(p) {
+    var a = [-39.69683028665376, 220.9460984245205, -275.9285104469687,
+      138.3577518672690, -30.66479806614716, 2.506628277459239];
+    var b = [-54.47609879822406, 161.5858368580409, -155.6989798598866,
+      66.80131188771972, -13.28068155288572];
+    var c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838,
+      -2.549732539343734, 4.374664141464968, 2.938163982698783];
+    var d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996,
+      3.754408661907416];
+    if (p <= 0 || p >= 1) return NaN;
+    var q, r;
+    if (p < 0.02425) {
+      q = Math.sqrt(-2 * Math.log(p));
+      return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+        ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    }
+    if (p > 1 - 0.02425) {
+      q = Math.sqrt(-2 * Math.log(1 - p));
+      return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+        ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    }
+    q = p - 0.5;
+    r = q * q;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
+      (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  }
+
+  /* R ppoints() positions used by qqnorm(): (i - a) / (n + 1 - 2a). */
+  function qqPosition(i, n) {
+    var a = n > 10 ? 0.375 : 0.5;
+    return (i + 1 - a) / (n + 1 - 2 * a);
+  }
+
+  /* R quantile(type = 7): linear interpolation between order statistics. */
+  function quantileSorted(sorted, p) {
+    var n = sorted.length;
+    if (!n) return NaN;
+    if (n === 1) return sorted[0];
+    var h = (n - 1) * p;
+    var lo = Math.floor(h);
+    var frac = h - lo;
+    if (lo + 1 >= n) return sorted[n - 1];
+    return sorted[lo] + frac * (sorted[lo + 1] - sorted[lo]);
+  }
+
+  function residualSvg(model, opts) {
+    model = model || {};
+    opts = opts || {};
+    var fitted = model.fitted || [];
+    var residuals = model.residuals || [];
+    var isDark = opts.theme === "dark";
+    var colors = resolveColors(opts, isDark);
+    var fontSize = numOpt(opts.fontSize, 12);
+    var decimals = opts.decimals != null && isFinite(Number(opts.decimals)) ? Math.max(0, Math.min(6, Number(opts.decimals))) : 2;
+
+    var pts = [], i;
+    for (i = 0; i < fitted.length && i < residuals.length; i++) {
+      var fx = Number(fitted[i]), ry = Number(residuals[i]);
+      if (isFinite(fx) && isFinite(ry)) pts.push({ x: fx, y: ry });
+    }
+
+    var width = opts.width || 640;
+    var height = opts.height || 400;
+    var marginLeft = 68, marginRight = 28;
+    var marginTop = opts.subtitle ? 64 : 46;
+    var marginBottom = 58;
+    var plotWidth = width - marginLeft - marginRight;
+    var plotHeight = height - marginTop - marginBottom;
+
+    var xMin = 0, xMax = 1, yMin = 0, yMax = 1;
+    if (pts.length) {
+      xMin = xMax = pts[0].x;
+      yMin = yMax = pts[0].y;
+      for (i = 0; i < pts.length; i++) {
+        if (pts[i].x < xMin) xMin = pts[i].x;
+        if (pts[i].x > xMax) xMax = pts[i].x;
+        if (pts[i].y < yMin) yMin = pts[i].y;
+        if (pts[i].y > yMax) yMax = pts[i].y;
+      }
+    }
+    if (yMin > 0) yMin = 0;
+    if (yMax < 0) yMax = 0;
+    var xPad = Math.max((xMax - xMin) * 0.05, Math.abs(xMax - xMin) === 0 ? 0.5 : 0);
+    var yPad = Math.max((yMax - yMin) * 0.08, 0.05);
+    xMin -= xPad; xMax += xPad;
+    yMin -= yPad; yMax += yPad;
+    if (!(xMax > xMin)) xMax = xMin + 1;
+    if (!(yMax > yMin)) yMax = yMin + 1;
+
+    function xCoord(v) { return marginLeft + ((v - xMin) / (xMax - xMin)) * plotWidth; }
+    function yCoord(v) { return marginTop + (1 - (v - yMin) / (yMax - yMin)) * plotHeight; }
+
+    var svg = [];
+    svg.push('<svg class="smd-residual-svg rmd-residual-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('  <!-- 300-dpi equivalent publication vector graphic -->');
+    svg.push('  <style>');
+    svg.push('    .rs-bg { fill: ' + colors.bg + '; }');
+    svg.push('    .rs-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: ' + fontSize + 'px; fill: ' + colors.text + '; }');
+    svg.push('    .rs-axis { stroke: ' + colors.axis + '; stroke-width: 1.2; }');
+    svg.push('    .rs-zero { stroke: ' + colors.nullLine + '; stroke-width: 1.1; stroke-dasharray: 4,3; }');
+    svg.push('    .rs-point { fill: ' + (opts.pointColor || colors.box) + '; fill-opacity: 0.62; stroke: none; }');
+    svg.push('  </style>');
+    if (colors.bg !== "none") svg.push('  <rect width="100%" height="100%" class="rs-bg" />');
+
+    var title = opts.title || "Residuals vs fitted values";
+    svg.push('  <text x="' + marginLeft + '" y="22" class="rs-text" font-weight="600" font-size="14">' + esc(title) + '</text>');
+    if (opts.subtitle) svg.push('  <text x="' + marginLeft + '" y="42" class="rs-text" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '">' + esc(opts.subtitle) + '</text>');
+
+    for (i = 0; i <= 4; i++) {
+      var xv = xMin + ((xMax - xMin) / 4) * i;
+      var xx = xCoord(xv);
+      svg.push('  <line x1="' + xx.toFixed(1) + '" y1="' + (marginTop + plotHeight) + '" x2="' + xx.toFixed(1) + '" y2="' + (marginTop + plotHeight + 5) + '" class="rs-axis" />');
+      svg.push('  <text x="' + xx.toFixed(1) + '" y="' + (marginTop + plotHeight + 18) + '" class="rs-text" font-size="' + (fontSize - 1) + '" text-anchor="middle">' + esc(fmtNum(xv, decimals)) + '</text>');
+      var yv = yMin + ((yMax - yMin) / 4) * i;
+      var yy = yCoord(yv);
+      svg.push('  <line x1="' + (marginLeft - 5) + '" y1="' + yy.toFixed(1) + '" x2="' + marginLeft + '" y2="' + yy.toFixed(1) + '" class="rs-axis" />');
+      svg.push('  <text x="' + (marginLeft - 9) + '" y="' + (yy + 4).toFixed(1) + '" class="rs-text" font-size="' + (fontSize - 1) + '" text-anchor="end">' + esc(fmtNum(yv, decimals)) + '</text>');
+    }
+
+    svg.push('  <line x1="' + marginLeft + '" y1="' + yCoord(0).toFixed(1) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + yCoord(0).toFixed(1) + '" class="rs-zero" />');
+    svg.push('  <line x1="' + marginLeft + '" y1="' + marginTop + '" x2="' + marginLeft + '" y2="' + (marginTop + plotHeight) + '" class="rs-axis" />');
+    svg.push('  <line x1="' + marginLeft + '" y1="' + (marginTop + plotHeight) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + (marginTop + plotHeight) + '" class="rs-axis" />');
+
+    for (i = 0; i < pts.length; i++) {
+      svg.push('  <circle cx="' + xCoord(pts[i].x).toFixed(1) + '" cy="' + yCoord(pts[i].y).toFixed(1) + '" r="2.6" class="rs-point" />');
+    }
+
+    var xLabel = opts.xLabel || "Fitted value";
+    var yLabel = opts.yLabel || "Residual";
+    svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (height - 16) + '" class="rs-text" font-weight="600" text-anchor="middle">' + esc(xLabel) + '</text>');
+    var rotY = marginTop + plotHeight / 2;
+    svg.push('  <text x="18" y="' + rotY + '" class="rs-text" font-weight="600" text-anchor="middle" transform="rotate(-90 18 ' + rotY + ')">' + esc(yLabel) + '</text>');
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
+  function qqSvg(model, opts) {
+    opts = opts || {};
+    var residuals = (model && model.residuals) ? model.residuals : (model || []);
+    var isDark = opts.theme === "dark";
+    var colors = resolveColors(opts, isDark);
+    var fontSize = numOpt(opts.fontSize, 12);
+    var decimals = opts.decimals != null && isFinite(Number(opts.decimals)) ? Math.max(0, Math.min(6, Number(opts.decimals))) : 2;
+
+    var sorted = [], i;
+    for (i = 0; i < residuals.length; i++) {
+      var r = Number(residuals[i]);
+      if (isFinite(r)) sorted.push(r);
+    }
+    sorted.sort(function (a, b) { return a - b; });
+    var n = sorted.length;
+    var zvals = [], qvals = [];
+    for (i = 0; i < n; i++) {
+      zvals.push(invNorm(qqPosition(i, n)));
+      qvals.push(sorted[i]);
+    }
+
+    var width = opts.width || 620;
+    var height = opts.height || 420;
+    var marginLeft = 68, marginRight = 28;
+    var marginTop = opts.subtitle ? 64 : 46;
+    var marginBottom = 58;
+    var plotWidth = width - marginLeft - marginRight;
+    var plotHeight = height - marginTop - marginBottom;
+
+    var xMin = n ? zvals[0] : -3, xMax = n ? zvals[n - 1] : 3;
+    var yMin = n ? qvals[0] : -3, yMax = n ? qvals[n - 1] : 3;
+    if (!(xMax > xMin)) { xMin -= 1; xMax += 1; }
+
+    var q1 = n ? quantileSorted(sorted, 0.25) : 0;
+    var q3 = n ? quantileSorted(sorted, 0.75) : 1;
+    var zRef = 0.6744897501960817;
+    var refSlope = (q3 - q1) / (2 * zRef);
+    if (!isFinite(refSlope)) refSlope = 0;
+    var refIntercept = (q1 + q3) / 2;
+    var lineA = refIntercept + refSlope * xMin;
+    var lineB = refIntercept + refSlope * xMax;
+    yMin = Math.min(yMin, lineA, lineB);
+    yMax = Math.max(yMax, lineA, lineB);
+    var yPad = Math.max((yMax - yMin) * 0.06, 0.05);
+    yMin -= yPad; yMax += yPad;
+    if (!(yMax > yMin)) yMax = yMin + 1;
+
+    function xCoord(v) { return marginLeft + ((v - xMin) / (xMax - xMin)) * plotWidth; }
+    function yCoord(v) { return marginTop + (1 - (v - yMin) / (yMax - yMin)) * plotHeight; }
+
+    var svg = [];
+    svg.push('<svg class="smd-qq-svg rmd-qq-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('  <!-- 300-dpi equivalent publication vector graphic -->');
+    svg.push('  <style>');
+    svg.push('    .qq-bg { fill: ' + colors.bg + '; }');
+    svg.push('    .qq-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: ' + fontSize + 'px; fill: ' + colors.text + '; }');
+    svg.push('    .qq-axis { stroke: ' + colors.axis + '; stroke-width: 1.2; }');
+    svg.push('    .qq-ref { stroke: ' + colors.poolLine + '; stroke-width: 1.6; stroke-dasharray: 5,4; }');
+    svg.push('    .qq-point { fill: ' + (opts.pointColor || colors.box) + '; fill-opacity: 0.62; stroke: none; }');
+    svg.push('  </style>');
+    if (colors.bg !== "none") svg.push('  <rect width="100%" height="100%" class="qq-bg" />');
+
+    var title = opts.title || "Normal Q-Q plot of residuals";
+    svg.push('  <text x="' + marginLeft + '" y="22" class="qq-text" font-weight="600" font-size="14">' + esc(title) + '</text>');
+    if (opts.subtitle) svg.push('  <text x="' + marginLeft + '" y="42" class="qq-text" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '">' + esc(opts.subtitle) + '</text>');
+
+    svg.push('  <line x1="' + marginLeft + '" y1="' + yCoord(lineA).toFixed(1) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + yCoord(lineB).toFixed(1) + '" class="qq-ref" />');
+    for (i = 0; i < n; i++) {
+      svg.push('  <circle cx="' + xCoord(zvals[i]).toFixed(1) + '" cy="' + yCoord(qvals[i]).toFixed(1) + '" r="2.5" class="qq-point" />');
+    }
+
+    svg.push('  <line x1="' + marginLeft + '" y1="' + marginTop + '" x2="' + marginLeft + '" y2="' + (marginTop + plotHeight) + '" class="qq-axis" />');
+    svg.push('  <line x1="' + marginLeft + '" y1="' + (marginTop + plotHeight) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + (marginTop + plotHeight) + '" class="qq-axis" />');
+
+    for (i = 0; i <= 4; i++) {
+      var xv = xMin + ((xMax - xMin) / 4) * i;
+      var xx = xCoord(xv);
+      svg.push('  <line x1="' + xx.toFixed(1) + '" y1="' + (marginTop + plotHeight) + '" x2="' + xx.toFixed(1) + '" y2="' + (marginTop + plotHeight + 5) + '" class="qq-axis" />');
+      svg.push('  <text x="' + xx.toFixed(1) + '" y="' + (marginTop + plotHeight + 18) + '" class="qq-text" font-size="' + (fontSize - 1) + '" text-anchor="middle">' + esc(fmtNum(xv, 1)) + '</text>');
+      var yv = yMin + ((yMax - yMin) / 4) * i;
+      var yy = yCoord(yv);
+      svg.push('  <line x1="' + (marginLeft - 5) + '" y1="' + yy.toFixed(1) + '" x2="' + marginLeft + '" y2="' + yy.toFixed(1) + '" class="qq-axis" />');
+      svg.push('  <text x="' + (marginLeft - 9) + '" y="' + (yy + 4).toFixed(1) + '" class="qq-text" font-size="' + (fontSize - 1) + '" text-anchor="end">' + esc(fmtNum(yv, decimals)) + '</text>');
+    }
+
+    var xLabel = opts.xLabel || "Theoretical normal quantile";
+    var yLabel = opts.yLabel || "Residual";
+    svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (height - 16) + '" class="qq-text" font-weight="600" text-anchor="middle">' + esc(xLabel) + '</text>');
+    var rotY = marginTop + plotHeight / 2;
+    svg.push('  <text x="18" y="' + rotY + '" class="qq-text" font-weight="600" text-anchor="middle" transform="rotate(-90 18 ' + rotY + ')">' + esc(yLabel) + '</text>');
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
+  /* One coefficient/OR/HR row per factor. Ratio rows use a log x axis and a
+   * null line at 1; linear coefficients use a linear axis and a null line at 0. */
+  function coefficientForestSvg(rows, opts) {
+    rows = rows || [];
+    opts = opts || {};
+    var isDark = opts.theme === "dark";
+    var colors = resolveColors(opts, isDark);
+    var fontSize = numOpt(opts.fontSize, 12);
+    var decimals = opts.decimals != null && isFinite(Number(opts.decimals)) ? Math.max(0, Math.min(6, Number(opts.decimals))) : 2;
+    var measure = opts.measure || (opts.ratio ? "OR" : "Coefficient");
+    var ratio = opts.ratio != null ? !!opts.ratio : !!RATIO_MEASURES[measure];
+    var nullValue = opts.nullValue != null && isFinite(Number(opts.nullValue)) ? Number(opts.nullValue) : (ratio ? 1 : 0);
+    var showP = opts.showP !== false;
+
+    var data = [], i;
+    for (i = 0; i < rows.length; i++) {
+      var row = rows[i] || {};
+      var est = Number(row.estimate != null ? row.estimate : row.effect);
+      var lo = Number(row.lower != null ? row.lower : row.ciLower);
+      var hi = Number(row.upper != null ? row.upper : row.ciUpper);
+      if (!isFinite(est)) continue;
+      if (!isFinite(lo)) lo = est;
+      if (!isFinite(hi)) hi = est;
+      if (lo > hi) { var tmp = lo; lo = hi; hi = tmp; }
+      if (ratio) {
+        if (!(est > 0) || !(hi > 0)) continue;
+        if (!(lo > 0)) lo = Math.min(est, hi) / 100;
+      }
+      data.push({
+        label: row.label != null ? String(row.label) : ("Factor " + (i + 1)),
+        estimate: est, lower: lo, upper: hi,
+        p: row.p != null && isFinite(Number(row.p)) ? Number(row.p) : null
+      });
+    }
+    if (opts.sort === "asc" || opts.sort === "desc") {
+      data.sort(function (a, b) { return opts.sort === "asc" ? a.estimate - b.estimate : b.estimate - a.estimate; });
+    }
+
+    var width = opts.width || 720;
+    var labelWidth = opts.labelWidth || Math.round(width * 0.36);
+    var valueWidth = 148;
+    var pWidth = showP ? 56 : 0;
+    var marginLeft = 14 + labelWidth;
+    var marginRight = 14 + valueWidth + pWidth;
+    var headerH = 22;
+    var marginTop = (opts.subtitle ? 64 : 46) + headerH;
+    var rowHeight = 22;
+    var marginBottom = 46;
+    var plotWidth = width - marginLeft - marginRight;
+    var height = opts.height || Math.max(200, marginTop + data.length * rowHeight + marginBottom);
+    if (opts.height) marginBottom = Math.max(20, height - marginTop - data.length * rowHeight);
+    var plotHeight = Math.max(40, height - marginTop - marginBottom);
+
+    function t(v) { return ratio ? Math.log(v) / Math.LN10 : v; }
+    var tNull = t(nullValue);
+    var tMin = tNull, tMax = tNull;
+    for (i = 0; i < data.length; i++) {
+      tMin = Math.min(tMin, t(data[i].lower), t(data[i].upper));
+      tMax = Math.max(tMax, t(data[i].lower), t(data[i].upper));
+    }
+    var span = tMax - tMin;
+    var pad = span > 0 ? span * 0.06 : (ratio ? 0.2 : 1);
+    tMin -= pad; tMax += pad;
+    if (!(tMax > tMin)) tMax = tMin + 1;
+
+    function xCoord(v) { return marginLeft + ((t(v) - tMin) / (tMax - tMin)) * plotWidth; }
+
+    var svg = [];
+    svg.push('<svg class="smd-coef-forest-svg rmd-coef-forest-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('  <!-- 300-dpi equivalent publication vector graphic -->');
+    svg.push('  <style>');
+    svg.push('    .cf-bg { fill: ' + colors.bg + '; }');
+    svg.push('    .cf-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: ' + fontSize + 'px; fill: ' + colors.text + '; }');
+    svg.push('    .cf-axis { stroke: ' + colors.axis + '; stroke-width: 1.2; }');
+    svg.push('    .cf-null { stroke: ' + colors.nullLine + '; stroke-width: 1.1; stroke-dasharray: 4,3; }');
+    svg.push('    .cf-ci { stroke: ' + colors.ci + '; stroke-width: 1.4; }');
+    svg.push('    .cf-point { fill: ' + (opts.pointColor || colors.box) + '; stroke: ' + colors.bg + '; stroke-width: 0.8; }');
+    svg.push('  </style>');
+    if (colors.bg !== "none") svg.push('  <rect width="100%" height="100%" class="cf-bg" />');
+
+    var title = opts.title || ("Forest plot of " + measure + " values");
+    svg.push('  <text x="14" y="22" class="cf-text" font-weight="600" font-size="14">' + esc(title) + '</text>');
+    if (opts.subtitle) svg.push('  <text x="14" y="42" class="cf-text" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '">' + esc(opts.subtitle) + '</text>');
+
+    var headerY = marginTop - 8;
+    svg.push('  <text x="14" y="' + headerY + '" class="cf-text" font-weight="600" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '">Factor</text>');
+    svg.push('  <text x="' + (width - 14 - pWidth) + '" y="' + headerY + '" class="cf-text" font-weight="600" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '" text-anchor="end">' + esc(measure) + ' (95% CI)</text>');
+    if (showP) svg.push('  <text x="' + (width - 14) + '" y="' + headerY + '" class="cf-text" font-weight="600" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '" text-anchor="end">p</text>');
+    svg.push('  <line x1="14" y1="' + (marginTop - 2) + '" x2="' + (width - 14) + '" y2="' + (marginTop - 2) + '" class="cf-axis" />');
+
+    svg.push('  <line x1="' + xCoord(nullValue).toFixed(1) + '" y1="' + marginTop + '" x2="' + xCoord(nullValue).toFixed(1) + '" y2="' + (marginTop + plotHeight) + '" class="cf-null" />');
+
+    for (i = 0; i < data.length; i++) {
+      var cy = marginTop + (i + 0.5) * rowHeight;
+      var d = data[i];
+      var lbl = d.label;
+      if (lbl.length > 38) lbl = lbl.slice(0, 35) + "...";
+      svg.push('  <text x="14" y="' + (cy + 4).toFixed(1) + '" class="cf-text">' + esc(lbl) + '</text>');
+      var x0 = xCoord(d.lower), x1 = xCoord(d.upper), xp = xCoord(d.estimate);
+      svg.push('  <line x1="' + x0.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + cy.toFixed(1) + '" class="cf-ci" />');
+      svg.push('  <rect x="' + (xp - 3).toFixed(1) + '" y="' + (cy - 3).toFixed(1) + '" width="6" height="6" class="cf-point" />');
+      var valTxt = fmtNum(d.estimate, decimals) + " (" + fmtNum(d.lower, decimals) + " to " + fmtNum(d.upper, decimals) + ")";
+      svg.push('  <text x="' + (width - 14 - pWidth) + '" y="' + (cy + 4).toFixed(1) + '" class="cf-text" font-size="' + (fontSize - 1) + '" text-anchor="end">' + esc(valTxt) + '</text>');
+      if (showP) svg.push('  <text x="' + (width - 14) + '" y="' + (cy + 4).toFixed(1) + '" class="cf-text" font-size="' + (fontSize - 1) + '" text-anchor="end">' + esc(fmtPValue(d.p)) + '</text>');
+    }
+
+    svg.push('  <line x1="' + marginLeft + '" y1="' + (marginTop + plotHeight) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + (marginTop + plotHeight) + '" class="cf-axis" />');
+
+    var ticks = [];
+    if (ratio) {
+      var candidates = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+      for (i = 0; i < candidates.length; i++) {
+        var tv = candidates[i];
+        if (t(tv) >= tMin - 1e-12 && t(tv) <= tMax + 1e-12) ticks.push(tv);
+      }
+    }
+    if (ticks.length < 2) {
+      ticks = [];
+      for (i = 0; i <= 4; i++) ticks.push(ratio ? Math.pow(10, tMin + ((tMax - tMin) / 4) * i) : (tMin + ((tMax - tMin) / 4) * i));
+    }
+    for (i = 0; i < ticks.length; i++) {
+      var tx = xCoord(ticks[i]);
+      svg.push('  <line x1="' + tx.toFixed(1) + '" y1="' + (marginTop + plotHeight) + '" x2="' + tx.toFixed(1) + '" y2="' + (marginTop + plotHeight + 5) + '" class="cf-axis" />');
+      svg.push('  <text x="' + tx.toFixed(1) + '" y="' + (marginTop + plotHeight + 18) + '" class="cf-text" font-size="' + (fontSize - 1) + '" text-anchor="middle">' + esc(ratio ? fmtNum(ticks[i], ticks[i] < 1 ? 2 : 0) : fmtNum(ticks[i], decimals)) + '</text>');
+    }
+
+    var xLabel = opts.xLabel || (ratio ? (measure + " (log scale)") : "Coefficient");
+    svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (height - 12) + '" class="cf-text" font-weight="600" text-anchor="middle">' + esc(xLabel) + '</text>');
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
+  function fmtPValue(p) {
+    if (p == null || !isFinite(p)) return "";
+    if (p < 0.001) return "<0.001";
+    return Number(p).toFixed(p < 0.01 ? 3 : 2);
+  }
+
+  /* =========================================================================
    * EXPORTS
    * ========================================================================= */
 
@@ -1824,7 +2197,10 @@
     robTrafficLightSvg: robTrafficLightSvg,
     robSummarySvg: robSummarySvg,
     characteristicsTable: characteristicsTable,
-    kmSvg: kmSvg
+    kmSvg: kmSvg,
+    residualSvg: residualSvg,
+    qqSvg: qqSvg,
+    coefficientForestSvg: coefficientForestSvg
   };
 
   if (typeof module !== "undefined" && module.exports) {

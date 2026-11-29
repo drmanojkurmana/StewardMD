@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import PLOTS from "../research-plots.js";
 import ENGINE from "../research-engine.js";
+import STATS from "../research-stats.js";
 
 function assertWellFormedSvg(svgStr) {
   assert.ok(typeof svgStr === "string" && svgStr.length > 0);
@@ -260,4 +261,106 @@ test("Run screen sensitivity blocks render the leave-one-out forest and Galbrait
   const gHtml = screens.renderGalbraithBlock(ENGINE.galbraith(project), ap);
   assert.match(gHtml, /class="smd-galbraith-svg rmd-galbraith-svg"/);
   assert.match(gHtml, /sens-galbraith-help/);
+});
+
+test("linear regression stores fitted values and residuals aligned with the analysed rows", () => {
+  const xs = [1, 2, 3, 4, 5, 6, 7, 8];
+  const ys = [2.3, 4.1, 5.7, 8.4, 9.8, 11.9, 13.2, 15.6];
+  const rows = xs.map((x, i) => [String(x), String(ys[i])]);
+  const res = STATS.linear(rows, ["x", "y"], "y", ["x"], { x: "numeric" }, {});
+  assert.equal(res.n, xs.length);
+  assert.equal(res.fitted.length, xs.length);
+  assert.equal(res.residuals.length, xs.length);
+  assert.equal(res.response.length, xs.length);
+
+  // Closed-form OLS, computed here rather than by the engine.
+  const xbar = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const ybar = ys.reduce((a, b) => a + b, 0) / ys.length;
+  let sxy = 0, sxx = 0;
+  for (let i = 0; i < xs.length; i++) {
+    sxy += (xs[i] - xbar) * (ys[i] - ybar);
+    sxx += (xs[i] - xbar) * (xs[i] - xbar);
+  }
+  const b1 = sxy / sxx;
+  const b0 = ybar - b1 * xbar;
+  const coef = res.coefficients;
+  assert.ok(Math.abs(coef[0].estimate - b0) < 1e-9, "intercept matches closed-form OLS");
+  assert.ok(Math.abs(coef[1].estimate - b1) < 1e-9, "slope matches closed-form OLS");
+
+  let residSum = 0;
+  for (let i = 0; i < xs.length; i++) {
+    assert.ok(Math.abs(res.fitted[i] + res.residuals[i] - res.response[i]) < 1e-12, "fitted + residual = observed");
+    residSum += res.residuals[i];
+  }
+  assert.ok(Math.abs(residSum) < 1e-10, "residuals sum to zero");
+});
+
+test("residualSvg: one point per analysed row, zero reference line and labelled axes", () => {
+  const rows = [];
+  for (let i = 0; i < 24; i++) rows.push([String(i + 1), String(3 + i * 1.1 + (i % 3) - 1)]);
+  const res = STATS.linear(rows, ["x", "y"], "y", ["x"], { x: "numeric" }, {});
+  const svg = PLOTS.residualSvg(res, { title: "Residuals", xLabel: "Fitted HbA1c", yLabel: "Residual" });
+
+  assertWellFormedSvg(svg);
+  assert.equal((svg.match(/class="rs-point"/g) || []).length, res.n);
+  assert.equal((svg.match(/class="rs-zero"/g) || []).length, 1);
+  assert.match(svg, /Fitted HbA1c/);
+  assert.match(svg, /Residual/);
+});
+
+test("qqSvg: normal quantiles use R ppoints positions and residuals rise along the line", () => {
+  const rows = [];
+  for (let i = 0; i < 30; i++) rows.push([String(i + 1), String(4 + i * 0.8 + Math.sin(i) * 2)]);
+  const res = STATS.linear(rows, ["x", "y"], "y", ["x"], { x: "numeric" }, {});
+  const svg = PLOTS.qqSvg(res, {});
+
+  assertWellFormedSvg(svg);
+  assert.equal((svg.match(/class="qq-point"/g) || []).length, res.n);
+  assert.equal((svg.match(/class="qq-ref"/g) || []).length, 1);
+  assert.match(svg, /Theoretical normal quantile/);
+
+  const points = [...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="2.5" class="qq-point" \/>/g)]
+    .map((m) => ({ cx: Number(m[1]), cy: Number(m[2]) }));
+  assert.equal(points.length, res.n);
+  for (let i = 1; i < points.length; i++) {
+    assert.ok(points[i].cx > points[i - 1].cx, "theoretical quantiles increase");
+    assert.ok(points[i].cy <= points[i - 1].cy, "ordered residuals rise up the plot");
+  }
+  assert.ok(points[0].cx < points[points.length - 1].cx, "quantile axis spans both tails");
+});
+
+test("coefficientForestSvg: ratio rows use a log axis, a null line at 1 and 95% CI text", () => {
+  const rows = [
+    { label: "Age (per year)", estimate: 1, lower: 0.9, upper: 1.1, p: 0.31 },
+    { label: "Male sex", estimate: 2, lower: 1.4, upper: 2.9, p: 0.0004 },
+    { label: "Stage III", estimate: 4, lower: 2.2, upper: 7.4, p: 0.02 }
+  ];
+  const svg = PLOTS.coefficientForestSvg(rows, { ratio: true, measure: "OR", title: "Adjusted odds ratios" });
+
+  assertWellFormedSvg(svg);
+  assert.equal((svg.match(/class="cf-point"/g) || []).length, 3);
+  assert.equal((svg.match(/class="cf-null"/g) || []).length, 1);
+  assert.match(svg, /OR \(95% CI\)/);
+  assert.match(svg, /&lt;0\.001/);
+  assert.match(svg, /2\.00 \(1\.40 to 2\.90\)/);
+
+  // Equal log distances: 1 -> 2 and 2 -> 4 must have the same pixel width.
+  const rects = [...svg.matchAll(/<rect x="([\d.]+)" y="[\d.]+" width="6" height="6" class="cf-point" \/>/g)]
+    .map((m) => Number(m[1]));
+  assert.equal(rects.length, 3);
+  const step1 = rects[1] - rects[0];
+  const step2 = rects[2] - rects[1];
+  assert.ok(Math.abs(step1 - step2) < 0.6, "log scale gives equal spacing for equal ratios");
+});
+
+test("coefficientForestSvg: linear coefficients use a zero null line and signed estimates", () => {
+  const svg = PLOTS.coefficientForestSvg([
+    { label: "Intervention", estimate: -0.5, lower: -1.2, upper: 0.2, p: 0.1 },
+    { label: "Age", estimate: 0.08, lower: 0.01, upper: 0.15, p: 0.03 }
+  ], { ratio: false, measure: "Estimate", title: "Coefficients" });
+
+  assertWellFormedSvg(svg);
+  assert.equal((svg.match(/class="cf-null"/g) || []).length, 1);
+  assert.match(svg, /-0\.50 \(-1\.20 to 0\.20\)/);
+  assert.match(svg, /Estimate \(95% CI\)/);
 });

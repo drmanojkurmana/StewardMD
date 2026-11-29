@@ -290,8 +290,54 @@ test("Master Chart persists sequential analyses by kind and builds Table 1, Logi
   assert.equal(built.tables.length, 3, "Table 1 + Logistic + Cox Word tables");
   assert.deepEqual(Array.from(built.tables.map((t) => t.id)), ["table1", "logistic", "cox"]);
   assert.match(built.tables[1].footnotes.join(" "), /EPV/);
-  assert.equal(built.figureSvgs.length, 1, "Kaplan-Meier SVG with numbers at risk");
-  assert.equal(built.figureSvgs[0].id, "km");
-  assert.match(built.figureSvgs[0].svg, /Number at risk/);
-  assert.match(built.figureSvgs[0].caption, /Kaplan-Meier survival curve with numbers at risk/);
+  assert.equal(built.figureSvgs.length, 2, "Cox HR forest and Kaplan-Meier SVG");
+  assert.deepEqual(Array.from(built.figureSvgs.map((f) => f.id)), ["cox_forest", "km"]);
+  assert.match(built.figureSvgs[0].svg, /class="cf-null"/);
+  assert.match(built.figureSvgs[0].caption, /Adjusted hazard ratios/);
+  assert.match(built.figureSvgs[1].svg, /Number at risk/);
+  assert.match(built.figureSvgs[1].caption, /Kaplan-Meier survival curve with numbers at risk/);
+});
+
+test("Master Chart DOCX adds an adjusted odds-ratio forest for logistic regression", () => {
+  const { ctx } = bootManuscriptEnv();
+  const mc = ctx.SMD.screens.masterchart;
+  const built = mc._buildDocxTablesAndFigures({
+    logistic: {
+      kind: "logistic", outcome: "DEATH_EVENT", unadjusted: {},
+      log: {
+        n: 40, events: 12,
+        coefficients: [
+          { name: "Intercept", or: null },
+          { name: "age", term: "age", predictor: "age", or: 1.25, ciLower: 1.04, ciUpper: 1.5, p: 0.016 },
+          { name: "sex", term: "sex", predictor: "sex", or: 0.7, ciLower: 0.3, ciUpper: 1.6, p: 0.4 }
+        ]
+      }
+    }
+  });
+  assert.equal(built.tables.length, 1);
+  assert.equal(built.figureSvgs.length, 1);
+  assert.equal(built.figureSvgs[0].id, "logistic_forest");
+  assert.equal((built.figureSvgs[0].svg.match(/class="cf-point"/g) || []).length, 2);
+  assert.match(built.figureSvgs[0].caption, /Adjusted odds ratios/);
+});
+
+test("Master Chart DOCX adds residual and normal Q-Q figures for linear regression", () => {
+  const { ctx } = bootManuscriptEnv();
+  const mc = ctx.SMD.screens.masterchart;
+  const S = ctx.SMD_RESEARCH_STATS;
+  const cols = ["age", "sbp"];
+  const rows = [];
+  for (let i = 0; i < 36; i++) rows.push([String(40 + i), String(110 + (i % 7) * 6 + i * 0.4)]);
+  const lin = S.linear(rows, cols, "sbp", ["age"], { age: "numeric" }, {});
+
+  const built = mc._buildDocxTablesAndFigures({
+    linear: { kind: "linear", outcome: "sbp", robust: null, lin }
+  });
+  assert.equal(built.tables.length, 1);
+  assert.equal(built.tables[0].id, "linear");
+  assert.deepEqual(Array.from(built.figureSvgs.map((f) => f.id)), ["linear_residuals", "linear_qq"]);
+  assert.match(built.figureSvgs[0].svg, /class="rs-point"/);
+  assert.match(built.figureSvgs[1].svg, /class="qq-ref"/);
+  assert.match(built.figureSvgs[0].caption, /Residuals versus fitted values/);
+  assert.match(built.figureSvgs[1].caption, /Normal Q-Q plot/);
 });

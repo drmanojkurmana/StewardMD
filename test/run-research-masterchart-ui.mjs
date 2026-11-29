@@ -338,6 +338,8 @@ try {
   ok(/n = 200/.test(lgHead), 'logistic reports the analysed n');
   const lgTable = await text('.rmd-mc-table');
   ok(/ to /.test(lgTable) && /\(/.test(lgTable), 'OR cells carry confidence intervals');
+  ok(await ev(`!!document.querySelector('.rmd-coef-forest-svg')`), 'adjusted odds-ratio forest figure shown');
+  ok(/How to read this: each square is an adjusted odds ratio/.test(await text('.rmd-mc-screen')), 'OR forest has a plain how-to-read note');
   ok(await ev(`document.querySelectorAll('.rmd-mc-gloss').length >= 1`), 'od ratios explained in plain language');
   await shot('phone-390-logistic');
 

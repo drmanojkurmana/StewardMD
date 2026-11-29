@@ -2304,6 +2304,9 @@
       "#researchMD .rmd-mc-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; font: 500 14px var(--rmd-f); color: var(--rmd-ink); margin: 10px 0; }",
       "#researchMD .rmd-mc-toggle input { width: 20px; height: 20px; }",
       "#researchMD .rmd-mc-km { width: 100%; height: auto; display: block; margin: 8px 0; }",
+      "#researchMD .rmd-mc-figure { margin: 12px 0; }",
+      "#researchMD .rmd-mc-figure h4 { margin: 6px 0; font-size: 14px; }",
+      "#researchMD .rmd-mc-figwrap svg { width: 100%; height: auto; display: block; }",
       "#researchMD .rmd-mc-roc { width: 100%; max-width: 560px; height: auto; display: block; margin: 8px 0; }",
       "#researchMD .rmd-mc-risk { font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-mc-atrisk { width: 100%; border-collapse: collapse; font: 400 12px var(--rmd-f); color: var(--rmd-mut); margin: 4px 0 10px; }",
@@ -2895,6 +2898,29 @@
         }
       }
       h += "</tbody></table></div>";
+      var coxPlots = G && G.SMD_RESEARCH_PLOTS;
+      if (coxPlots && typeof coxPlots.coefficientForestSvg === "function") {
+        var hrRows = [];
+        for (var hk = 0; hk < r.cox.coefficients.length; hk++) {
+          var hco = r.cox.coefficients[hk];
+          if (!hco || hco.estimable === false || hco.hr == null || !isFinite(hco.hr)) continue;
+          hrRows.push({
+            label: termLabel(hco.term, hco.predictor, hco.level),
+            estimate: hco.hr,
+            lower: hco.ciLower,
+            upper: hco.ciUpper,
+            p: hco.p
+          });
+        }
+        if (hrRows.length) {
+          h += mcFigure("Adjusted hazard ratios", coxPlots.coefficientForestSvg(hrRows, {
+            ratio: true,
+            measure: "HR",
+            title: "Adjusted hazard ratios",
+            subtitle: "Each factor after allowing for the other factors."
+          }), "How to read this: each square is an adjusted hazard ratio and the line is its 95% confidence interval. If the line crosses 1, the factor could have no effect on the event rate.");
+        }
+      }
       if (onDeviceV2Enabled() && r.cox.phTest && r.cox.phTest.terms && r.cox.phTest.global) {
         var ph = r.cox.phTest;
         var phBad = ph.global.p != null && ph.global.p < 0.05;
@@ -3031,6 +3057,32 @@
               footnotes: fnotes
             });
           }
+          if (plots && typeof plots.coefficientForestSvg === "function") {
+            var lgRows = [];
+            for (i = 0; i < lg.coefficients.length; i++) {
+              var lco = lg.coefficients[i];
+              if (!lco || lco.name === "Intercept" || lco.or == null || !isFinite(lco.or)) continue;
+              lgRows.push({
+                label: termLabel(lco.name, lco.predictor, lco.level),
+                estimate: lco.or,
+                lower: lco.ciLower,
+                upper: lco.ciUpper,
+                p: lco.p
+              });
+            }
+            if (lgRows.length) {
+              figureSvgs.push({
+                id: "logistic_forest",
+                svg: plots.coefficientForestSvg(lgRows, {
+                  ratio: true,
+                  measure: "OR",
+                  title: "Adjusted odds ratios",
+                  width: 720
+                }),
+                caption: "Adjusted odds ratios for " + humanColumnLabel(rl.outcome) + " after allowing for the other factors, with 95% confidence intervals."
+              });
+            }
+          }
         });
       })(map.logistic);
     }
@@ -3053,6 +3105,24 @@
               headers: ["Factor", "Estimate (95% CI)", "SE", "t", "p"],
               rows: rows,
               footnotes: ["R2 = " + fmt(ln.r2, 3) + ", adjusted R2 = " + fmt(ln.adjR2, 3) + ", AIC = " + fmt(ln.aic, 2) + (rlin.robust === "HC3" ? " (HC3 robust standard errors)." : ".")]
+            });
+          }
+          if (plots && typeof plots.residualSvg === "function" && ln.fitted && ln.fitted.length) {
+            figureSvgs.push({
+              id: "linear_residuals",
+              svg: plots.residualSvg(ln, {
+                title: "Residuals vs fitted values",
+                xLabel: "Fitted " + humanColumnLabel(rlin.outcome),
+                yLabel: "Residual"
+              }),
+              caption: "Residuals versus fitted values for the linear regression of " + humanColumnLabel(rlin.outcome) + "."
+            });
+          }
+          if (plots && typeof plots.qqSvg === "function" && ln.residuals && ln.residuals.length) {
+            figureSvgs.push({
+              id: "linear_qq",
+              svg: plots.qqSvg(ln, { title: "Normal Q-Q plot of residuals", yLabel: "Residual" }),
+              caption: "Normal Q-Q plot of the residuals from the linear regression of " + humanColumnLabel(rlin.outcome) + "."
             });
           }
         });
@@ -3105,6 +3175,32 @@
                 footnotes: cNotes
               });
             }
+            if (plots && typeof plots.coefficientForestSvg === "function") {
+              var coxRows = [];
+              for (i = 0; i < rs.cox.coefficients.length; i++) {
+                var xco = rs.cox.coefficients[i];
+                if (!xco || xco.estimable === false || xco.hr == null || !isFinite(xco.hr)) continue;
+                coxRows.push({
+                  label: termLabel(xco.term, xco.predictor, xco.level),
+                  estimate: xco.hr,
+                  lower: xco.ciLower,
+                  upper: xco.ciUpper,
+                  p: xco.p
+                });
+              }
+              if (coxRows.length) {
+                figureSvgs.push({
+                  id: "cox_forest",
+                  svg: plots.coefficientForestSvg(coxRows, {
+                    ratio: true,
+                    measure: "HR",
+                    title: "Adjusted hazard ratios",
+                    width: 720
+                  }),
+                  caption: "Adjusted hazard ratios for " + humanColumnLabel(rs.event || "outcome") + " after allowing for the other factors, with 95% confidence intervals."
+                });
+              }
+            }
           }
 
           if (rs.km && rs.km.groups && rs.km.groups.length && plots && typeof plots.kmSvg === "function") {
@@ -3149,6 +3245,13 @@
     }
 
     return { tables: tables, figureSvgs: figureSvgs };
+  }
+
+  function mcFigure(title, svg, help) {
+    return '<div class="rmd-mc-figure">' +
+      '<h4>' + esc(title) + '</h4>' +
+      '<div class="rmd-mc-figwrap">' + svg + '</div>' +
+      '<p class="rmd-mc-gloss">' + esc(help) + '</p></div>';
   }
 
   function drawResults() {
@@ -3208,6 +3311,20 @@
         h += '<tr><td>' + esc(clLbl) + '</td><td>' + esc(estCell) + '</td><td>' + esc(fmt(cl.se, 3)) + '</td><td>' + esc(fmt(cl.t, 2)) + '</td><td>' + esc(pStr(cl.p)) + '</td></tr>';
       }
       h += '</tbody></table></div>';
+      var linPlots = G && G.SMD_RESEARCH_PLOTS;
+      if (linPlots && typeof linPlots.residualSvg === "function" && ln.fitted && ln.fitted.length) {
+        h += mcFigure("Residuals vs fitted values", linPlots.residualSvg(ln, {
+          title: "Residuals vs fitted values",
+          xLabel: "Fitted " + humanColumnLabel(r.outcome),
+          yLabel: "Residual"
+        }), "How to read this: each dot is one patient, and the dashed line is a perfect prediction. The dots should scatter evenly above and below the line, with no funnel or curve.");
+      }
+      if (linPlots && typeof linPlots.qqSvg === "function" && ln.residuals && ln.residuals.length) {
+        h += mcFigure("Normal Q-Q plot of residuals", linPlots.qqSvg(ln, {
+          title: "Normal Q-Q plot of residuals",
+          yLabel: "Residual"
+        }), "How to read this: if the residuals follow a normal distribution, the dots lie close to the dashed line. Large bends at either end mean the model's errors are not normal.");
+      }
     } else if (r.kind === "logistic") {
       var lg = r.log;
       var logParams = 0;
@@ -3239,6 +3356,29 @@
         /* a risk factor is not a treatment, so the plain line says "linked to", never "people who got" */
         var dir = co2.ciLower > 1 ? "linked to higher odds of the outcome" : (co2.ciUpper < 1 ? "linked to lower odds of the outcome" : "no clear link with the outcome (the 95% CI includes 1)");
         h += '<p class="rmd-mc-gloss"><strong>' + esc(termLabel(co2.name, co2.predictor, co2.level)) + ':</strong> adjusted odds ratio (aOR) ' + esc(fmt(co2.or)) + ', 95% CI ' + esc(fmt(co2.ciLower)) + ' to ' + esc(fmt(co2.ciUpper)) + ' (' + esc(dir) + ', after allowing for the other factors). ' + esc(pGloss(co2.p)) + '</p>';
+      }
+      var lgPlots = G && G.SMD_RESEARCH_PLOTS;
+      if (lgPlots && typeof lgPlots.coefficientForestSvg === "function") {
+        var orRows = [];
+        for (i = 0; i < lg.coefficients.length; i++) {
+          var cor = lg.coefficients[i];
+          if (!cor || cor.name === "Intercept" || cor.or == null || !isFinite(cor.or)) continue;
+          orRows.push({
+            label: termLabel(cor.name, cor.predictor, cor.level),
+            estimate: cor.or,
+            lower: cor.ciLower,
+            upper: cor.ciUpper,
+            p: cor.p
+          });
+        }
+        if (orRows.length) {
+          h += mcFigure("Adjusted odds ratios", lgPlots.coefficientForestSvg(orRows, {
+            ratio: true,
+            measure: "OR",
+            title: "Adjusted odds ratios",
+            subtitle: "Each factor after allowing for the other factors."
+          }), "How to read this: each square is an adjusted odds ratio and the line is its 95% confidence interval. If the line crosses 1, the factor could have no effect.");
+        }
       }
     } else if (r.kind === "describe") {
       h += drawDescribe(r);
