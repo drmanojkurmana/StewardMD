@@ -1100,3 +1100,92 @@ test("Plan10 final polish: 4/approximately + doubled model + %% collapse + GRADE
   assert.match(sOut.items[2].filled, /^Important limitations remain:/);
   assert.equal(sOut.items[2].pointer.paragraph, 1);
 });
+
+test("Plan10 10/10 polish: Abstract search year + PRISMA 4/11/19 primary targets + STROBE 3/10/11/12a/16a/16b", { skip: SKIP }, async () => {
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", { title: "TXA SR", studyType: "systematic_review" });
+  const pid = created.project.id;
+  const db = env.RESEARCH_DB._db;
+  const now = Date.now();
+  db.prepare("INSERT INTO research_search_runs (id,project_id,database,query,filters_json,date_to,api_version,result_count,r2_key,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
+    .run("srch_1", pid, "pubmed", "tranexamic acid", "{}", "2026-11-28", "v1", 97, "", "u-alice", now);
+  llmResponder = async () => JSON.stringify({
+    title: "TXA SR",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Methods: We searched PubMed in November. Results: Included 4 trials." },
+      { id: "introduction", heading: "Introduction", text: "Intro." },
+      { id: "methods", heading: "Methods", text: "Methods." },
+      { id: "results", heading: "Results", text: "Results." },
+      { id: "discussion", heading: "Discussion", text: "Discussion." },
+    ],
+  });
+  const dr = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", { task: "manuscript_draft", input: { studyType: "systematic_review" } });
+  assert.equal(dr.http, 200);
+  const absTxt = dr.draft.sections.find((s) => s.id === "abstract").text;
+  assert.match(absTxt, /searched PubMed in November 2026\./);
+
+  const chkCtx = { window: {}, console };
+  chkCtx.window = chkCtx; chkCtx.globalThis = chkCtx;
+  createContext(chkCtx);
+  runInContext(read("research-checklist.js"), chkCtx, { filename: "research-checklist.js" });
+  const CHECK = chkCtx.SMD_RESEARCH_CHECKLIST;
+
+  const pGuide = {
+    id: "prisma2020", name: "PRISMA 2020",
+    sections: [
+      { title: "Introduction", items: [{ num: "4", topic: "Objectives", text: "Provide an explicit statement of the objectives.", projectField: "protocol" }] },
+      { title: "Methods", items: [{ num: "11", topic: "Study risk of bias assessment", text: "Specify the methods used to assess risk of bias in the included studies.", projectField: "rob" }] },
+      { title: "Results", items: [{ num: "19", topic: "Results of individual studies", text: "For all outcomes, present summary statistics and effect estimates.", projectField: "extraction" }] },
+    ],
+  };
+  const pSnap = {
+    protocol: { objectives: "Assess TXA for PPH.", population: "Vaginal birth", intervention: "TXA", comparator: "Placebo", outcomes: ["PPH"] },
+    rob: [{ studyId: "s1", overall: "low", tool: "rob2" }],
+    studies: [{ id: "s1", label: "Sentilhes 2018", measure: "RR", inputs: { effect: 0.83, ciLower: 0.68, ciUpper: 1.01 } }],
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "Objectives: Assess TXA for PPH." },
+        { heading: "Introduction", text: "Background paragraph.\nObjectives paragraph: We aimed to assess TXA for PPH." },
+        { heading: "Methods", text: "Search paragraph.\nRisk of bias was assessed using RoB 2 across five domains." },
+        { heading: "Results", text: "Selection paragraph.\nIndividual study effect estimates were Sentilhes RR 0.83." },
+        { heading: "Appendix: Search Strategies and Study Characteristics", text: "Sentilhes 2018 | Risk of bias: low (rob2) | Extracted data: RR 0.83." },
+      ],
+    },
+  };
+  const pOut = CHECK.fill(pGuide, pSnap);
+  assert.equal(pOut.items[0].pointer.section, "Introduction");
+  assert.equal(pOut.items[1].pointer.section, "Methods");
+  assert.equal(pOut.items[2].pointer.section, "Results");
+
+  const sGuide = {
+    id: "strobe", name: "STROBE",
+    sections: [
+      { title: "Introduction", items: [{ num: "3", topic: "Objectives", text: "State specific objectives.", projectField: "manuscript" }] },
+      { title: "Methods", items: [
+        { num: "10", topic: "Study size", text: "Explain how the study size was arrived at.", projectField: "manuscript" },
+        { num: "11", topic: "Quantitative variables", text: "Explain how quantitative variables were handled.", projectField: "manuscript" },
+        { num: "12a", topic: "Statistical methods", text: "Describe all statistical methods, including control for confounding.", projectField: "manuscript" },
+      ] },
+      { title: "Results", items: [
+        { num: "16a", topic: "Main results", text: "Give unadjusted and confounder-adjusted estimates.", projectField: "manuscript" },
+        { num: "16b", topic: "Main results", text: "Report category boundaries when continuous variables were categorized.", projectField: "manuscript" },
+      ] },
+    ],
+  };
+  const sSnap = {
+    manuscript: {
+      sections: [
+        { heading: "Introduction", text: "Heart failure background.\nPrior studies.\nThis cohort evaluated risk factors; the objective was to characterize associations." },
+        { heading: "Methods", text: "Design: 299 adults, median 115 days.\nVariables: age, anaemia.\nBias and sample size: 299 patients, 96 deaths, 16.0 EPV in logistic and Cox models.\nStatistical analysis: Continuous variables reported as medians and interquartile ranges; multivariable logistic and Cox regression." },
+        { heading: "Results", text: "Participants: 299 adults.\nRegression results: Logistic adjusted OR 1.05.\nIn Cox regression, adjusted HR 1.05." },
+      ],
+    },
+  };
+  const sOut = CHECK.fill(sGuide, sSnap);
+  assert.equal(sOut.items[0].pointer.paragraph, 2);
+  assert.equal(sOut.items[1].pointer.paragraph, 2);
+  assert.equal(sOut.items[2].pointer.paragraph, 3);
+  assert.equal(sOut.items[3].pointer.paragraph, 3);
+  assert.match(sOut.items[4].filled, /Logistic adjusted OR 1\.05[\s\S]*In Cox regression, adjusted HR 1\.05/);
+  assert.equal(sOut.items[5].pointer.section, "Results");
+});

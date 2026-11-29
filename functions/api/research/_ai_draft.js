@@ -441,7 +441,7 @@ function extractAllowedNumbers(chunks) {
   }
   return out;
 }
-const NON_RESULT_LABEL_SRC = "(?:\\^\\{?|\\\\textsuperscript\\{)\\s*\\d+(?:\\.\\d+)?\\}?|\\b(?:90|95|99)\\s*%\\s*(?:CI|confidence)\\b|\\b(?:RoB|ROB|QUADAS|ROBINS-I|GRADE|PRISMA|CONSORT|STROBE)\\s*-?\\s*(?:20\\d{2}|[12])\\b|\\b(?:Table|Figure|Fig\\.|Supplementary Table|eTable|eFigure|Appendix|Domain|Phase)\\s+\\d+[A-Za-z]?\\b|\\b(?:fewer\\s+than|less\\s+than|at\\s+least|minimum\\s+of)\\s+\\d+\\s+(?:studies|trials)\\b|\\bk\\s*(?:<|<=|>|>=|=)\\s*10\\b|(?:^|\\n)\\s*\\d+\\.\\s|(?<![A-Za-z0-9_.])\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?\\s*(?:mL|ml|millilit(?:re|er)s?|litres?|liters?|hours?|hrs?|h|minutes?|mins?|days?|weeks?|months?|kg|mg|mcg|µg|ug|mmHg|°C)\\b|(?<![A-Za-z0-9_.])(?:19|20)\\d{2}(?![A-Za-z0-9_.])";
+const NON_RESULT_LABEL_SRC = "(?:\\^\\{?|\\\\textsuperscript\\{)\\s*\\d+(?:\\.\\d+)?\\}?|\\b(?:90|95|99)\\s*%\\s*(?:CI|confidence)\\b|\\b(?:RoB|ROB|QUADAS|ROBINS-I|GRADE|PRISMA|CONSORT|STROBE)\\s*-?\\s*(?:20\\d{2}|[12])\\b|\\b(?:Table|Figure|Fig\\.|Supplementary Table|eTable|eFigure|Appendix|Domain|Phase)\\s+\\d+[A-Za-z]?\\b|\\b(?:fewer\\s+than|less\\s+than|at\\s+least|minimum\\s+of)\\s+\\d+\\s+(?:studies|trials)\\b|\\bk\\s*(?:<|<=|>|>=|=)\\s*10\\b|(?:^|\\n)\\s*\\d+\\.\\s|(?<![A-Za-z0-9_.])\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?\\s*(?:mL|ml|millilit(?:re|er)s?|litres?|liters?|hours?|hrs?|h|minutes?|mins?|days?|weeks?|months?|kg|mg|mcg|µg|ug|mmHg|°C)\\b|(?<![A-Za-z0-9_.])(?:19|20)\\d{2}(?!\\.\\d|[A-Za-z0-9_])";
 const BARE_NUM_MASK_RE = new RegExp("\\{\\{run:[A-Za-z0-9_-]+[:.][A-Za-z0-9_.]+\\}\\}|\\[@[A-Za-z0-9_:-]+\\]|\\\\cite\\{[^}]+\\}|" + NON_RESULT_LABEL_SRC, "gi");
 const TOKEN_ONLY_MASK_RE = /\{\{run:[A-Za-z0-9_-]+[:.][A-Za-z0-9_.]+\}\}|\[@[A-Za-z0-9_:-]+\]|\\cite\{[^}]+\}/g;
 function stripBareNumbers(text, allowedNumbers) {
@@ -826,6 +826,12 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
     let baseInput = asText(norm, maxLen);
     if (s.id === "declarations" && extras && extras.stripProspero) {
       baseInput = baseInput.replace(OBS_PROSPERO_RE, "");
+    }
+    if (s.id === "abstract" && extras && extras.isMeta && extras.searchYear) {
+      baseInput = baseInput.replace(
+        /\b(in\s+(?:January|February|March|April|May|June|July|August|September|October|November|December))\b(?!\s+\d{4})/gi,
+        "$1 " + extras.searchYear
+      );
     }
     const cleanedBase = noEmDash(stripDraftBoilerplate((s.id === "abstract" || s.id === "results")
       ? stripBareNumbers(baseInput, allowedNumbers)
@@ -2863,7 +2869,7 @@ export async function aiDraft(ctx, projectId, body) {
         (datasetSourceLine ? "Cite the dataset source using [@" + manuscriptRefsContext.datasetRef.key + "] in Methods and Discussion. " : "")
       : "";
     const isTrial = /\b(rct|randomi[sz]ed|clinical.?trial)\b/i.test(studyType) || !!(randJson || consortJson || ctriJson);
-    const isMeta = /\b(systematic|meta-?analysis)\b/i.test(studyType) || !!tokens.length || bits.studies.length > 0;
+    const isMeta = /\b(systematic(?:[_-]review)?|meta-?analysis)\b/i.test(studyType) || !!tokens.length || bits.studies.length > 0;
     const prosperoObj = (bits.protocol && bits.protocol.prospero && typeof bits.protocol.prospero === "object") ? bits.protocol.prospero : null;
     const prosperoId = (prosperoObj && (prosperoObj.registrationNumber || prosperoObj.prosperoId || prosperoObj.id)) || "";
     const prosperoNotReg = !!(prosperoObj && prosperoObj.notRegistered && !prosperoId);
@@ -2886,7 +2892,7 @@ export async function aiDraft(ctx, projectId, body) {
         ? "Follow PRISMA 2020 reporting for systematic reviews and meta-analyses. Do NOT report missing randomisation, blinding, CONSORT flow, or CTRI trial registration unless supplied. Use all study details provided in Protocol, Searches, PRISMA Flow, Studies, Risk of Bias, GRADE certainty, Sensitivity/Reporting Bias, Ethics, and Notes. " +
           "In the Abstract (structured: Background, Objectives, Methods, Results, Conclusion), ALWAYS include both the database search month AND four-digit year (e.g. November 2026), number of pooled trials ({{run:id.k}} when a run exists) and total included studies, total pooled participants ({{run:id.n}} when available; if participant totals were not reported for all trials, state 'participant totals were not reported for all trials' and give the known total for those that reported them, without claiming the pooled estimate is missing), pooled estimate with 95% CI using the exact {{run:...}} tokens (do not repeat 'random-effects' before {{run:id.model}}), heterogeneity, and GRADE certainty. " +
           "In Methods, cover: (1) protocol & registration (cite protocol status/PROSPERO ID or [Author: insert PROSPERO registration number]); (2) PICO eligibility criteria; (3) information sources with search dates (month/year) and note that full search strings are in the Appendix; (4) selection process (deduplication, screening workflow); (5) data collection & data items; (6) RoB 2 assessment across 5 domains; (7) effect measures and synthesis (REML + Knapp-Hartung, Cochran's Q, and exact Higgins-Thompson I^2 = tau^2 / (tau^2 + s^2) vs Q-based fixed-effect I^2 = max(0, (Q - df)/Q)); (8) sensitivity analyses (leave-one-out, fixed-effect comparison); (9) reporting bias assessment (Egger/funnel threshold k >= 10); and (10) GRADE certainty assessment across 5 domains. " +
-          "In Results, cover: PRISMA selection flow, study characteristics summary (referencing Appendix), RoB 2 domain and overall results, individual trial and pooled outcome results (using the exact {{run:...}} tokens; never say the primary pooled estimate is unavailable when a saved run is present), leave-one-out and fixed-effect sensitivity results, reporting bias (or why omitted when k < 10), and GRADE Summary of Findings prose. " +
+          "In Results, cover: PRISMA selection flow, study characteristics summary (referencing Appendix), RoB 2 domain and overall results, individual trial and pooled outcome results (using the exact {{run:...}} tokens; never say the primary pooled estimate is unavailable when a saved run is present; if a trial quote includes event counts or percentages without arm denominators, include those quoted event counts/percentages consistently in Results alongside its RR/OR and 95% CI without inventing denominators), leave-one-out and fixed-effect sensitivity results, reporting bias (or why omitted when k < 10), and GRADE Summary of Findings prose. " +
           "Include a Declarations section covering ethics (aggregate published data), funding, competing interests, data availability, and author contributions (with [Author: ...] fill-in placeholders where needed). "
         : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing, and do NOT include PROSPERO registration, unless provided below. " +
           "Use all supplied details from Plan, Sample Size, Protocol, Master Chart Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
@@ -3170,8 +3176,16 @@ export async function aiDraft(ctx, projectId, body) {
       })(),
     ]);
     const measureByRunId = bits.run && bits.run.id && bits.run.measure ? { [bits.run.id]: bits.run.measure } : {};
+    const searchYearSet = new Set();
+    for (const bs of (bits.searches || [])) {
+      const when = monthYearLabel(bs.date_to, bs.created_ts);
+      const ym = when ? when.match(/\b(20\d{2})\b/) : null;
+      if (ym) searchYearSet.add(ym[1]);
+    }
+    const singleSearchYear = searchYearSet.size === 1 ? Array.from(searchYearSet)[0] : "";
     draft = manuscriptDraft(parsed, project.title || input.title || "", allowedNumbers, manuscriptRefsContext || buildProjectReferences(bits), measureByRunId, {
       isMeta: !!(manuscriptDraftCtx && manuscriptDraftCtx.isMeta),
+      searchYear: singleSearchYear,
       declarations: manuscriptDraftCtx ? manuscriptDraftCtx.fallbackDeclarations : "",
       appendix: manuscriptDraftCtx ? manuscriptDraftCtx.appendixText : "",
       appendixHeading: "Appendix: Search Strategies and Study Characteristics",
