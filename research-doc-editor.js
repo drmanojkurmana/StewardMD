@@ -1176,7 +1176,9 @@
 
     function refreshCounts() {
       var total = 0;
-      var i, j, sec, sub, words, el;
+      var refWords = 0;
+      var appWords = 0;
+      var i, j, sec, sub, words, el, secKey;
       for (i = 0; i < state.doc.sections.length; i++) {
         sec = state.doc.sections[i];
         var secWords = 0;
@@ -1187,11 +1189,38 @@
           el = host.querySelector('[data-doc-words="' + sub.id + '"]');
           if (el) el.textContent = words + (words === 1 ? " word" : " words");
         }
-        total += secWords;
+        secKey = trim(sec.title || sec.id);
+        if (/^(references|bibliography)\b/i.test(secKey)) {
+          refWords += secWords;
+        } else if (/^(appendix|supplementary)\b/i.test(secKey)) {
+          appWords += secWords;
+        } else if (!/^(tables|figures)\b/i.test(secKey)) {
+          total += secWords;
+        }
         el = host.querySelector('[data-doc-sec-words="' + sec.id + '"]');
         if (el) el.textContent = secWords + (secWords === 1 ? " word" : " words");
       }
+      if (opts && opts.sources && (refWords === 0 || appWords === 0)) {
+        var srcSecs = sourceSections(opts.sources);
+        var srcRef = 0, srcApp = 0;
+        for (i = 0; i < srcSecs.length; i++) {
+          var ss = srcSecs[i];
+          var sk = trim(ss.heading);
+          if (/^(references|bibliography)\b/i.test(sk)) srcRef += countWords(ss.text);
+          else if (/^(appendix|supplementary)\b/i.test(sk)) srcApp += countWords(ss.text);
+        }
+        if (refWords === 0 && srcRef === 0 && Array.isArray(opts.sources.references)) {
+          for (i = 0; i < opts.sources.references.length; i++) {
+            var rf = opts.sources.references[i];
+            srcRef += countWords(typeof rf === "string" ? rf : (rf && (rf.citation || rf.title || "")));
+          }
+        }
+        if (refWords === 0) refWords = srcRef;
+        if (appWords === 0) appWords = srcApp;
+      }
       state.totalWords = total;
+      state.refWords = refWords;
+      state.appWords = appWords;
       el = host.querySelector("[data-doc-total]");
       if (el) {
         el.textContent = total + " of " + limit + " words";
@@ -1202,6 +1231,13 @@
       if (el) {
         var over = total - limit;
         el.textContent = over > 0 ? "Over by " + over + " words" : "";
+      }
+      el = host.querySelector("[data-doc-extras]");
+      if (el) {
+        var extraParts = [];
+        if (refWords > 0) extraParts.push("References: " + refWords + (refWords === 1 ? " word" : " words"));
+        if (appWords > 0) extraParts.push("Appendix: " + appWords + (appWords === 1 ? " word" : " words"));
+        el.textContent = extraParts.join(" · ");
       }
     }
 
@@ -1468,7 +1504,7 @@
       h.push('</div></div>');
       h.push(aiBarHtml());
       h.push(toolbarHtml());
-      h.push('<div class="rmd-doc-meta"><span data-doc-total>0 of ' + esc(limit) + ' words</span><span data-doc-over></span><span data-doc-notice role="status">' + esc(state.saveNotice) + '</span></div>');
+      h.push('<div class="rmd-doc-meta"><span data-doc-total>0 of ' + esc(limit) + ' words</span><span data-doc-over></span><span class="rmd-doc-extras" data-doc-extras></span><span data-doc-notice role="status">' + esc(state.saveNotice) + '</span></div>');
       h.push('<div class="rmd-doc-scroll">');
       if (!outline.sections.length) {
         h.push('<p class="rmd-doc-empty">No checklist headings are available. Pick a guideline and try again.</p>');
