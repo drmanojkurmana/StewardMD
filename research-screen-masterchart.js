@@ -3562,9 +3562,18 @@
     var group = view.querySelector("#rmdMcGroup");
     if (group) {
       group.onchange = function () {
+        var prevGroup = mc.form.group;
         mc.form.group = group.value;
         if (mc.analysis === "table1") {
-          mc.form.variables = mc.form.variables.filter(function (c) { return c !== group.value; });
+          var keep = mc.form.variables.slice();
+          if (prevGroup && prevGroup !== group.value && keep.indexOf(prevGroup) < 0) {
+            keep.push(prevGroup);
+          }
+          var eligCols = eligible();
+          mc.form.variables = eligCols.filter(function (c) {
+            return c !== group.value && keep.indexOf(c) >= 0;
+          });
+          draw();
         }
       };
     }

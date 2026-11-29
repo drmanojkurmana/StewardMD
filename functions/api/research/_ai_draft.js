@@ -162,7 +162,7 @@ function asText(value, max) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 function noEmDash(text) {
-  return String(text || "").replace(/\s*\u2014\s*/g, " - ").replace(/\s{2,}/g, " ").trim();
+  return String(text || "").replace(/\s*\u2014\s*/g, " - ").replace(/[^\S\n]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
 }
 function roundInr(n) {
   return Math.round((Number(n) || 0) * 100) / 100;
@@ -701,14 +701,15 @@ function sanitizeDraftCitations(text, byKey) {
       return kept.length ? ("\\cite{" + kept.join(", ") + "}") : "";
     })
     .replace(/\s+([.,;:])/g, "$1")
-    .replace(/\s{2,}/g, " ")
+    .replace(/[^\S\n]{2,}/g, " ")
     .trim();
 }
 
 const BOILERPLATE_SENTENCE_RE = /[^.!?]*\bno additional protocol,\s*sample-size,\s*randomi[sz]ation or blinding[^.!?]*[.!?]?/gi;
+const OBS_PROSPERO_RE = /\bPROSPERO\s+registration\s*:[^.\n]*(?:\.|$)/gi;
 
 function stripDraftBoilerplate(text) {
-  return String(text || "").replace(BOILERPLATE_SENTENCE_RE, "").replace(/\s{2,}/g, " ").trim();
+  return String(text || "").replace(BOILERPLATE_SENTENCE_RE, "").replace(/[^\S\n]{2,}/g, " ").trim();
 }
 
 function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measureByRunId, extras) {
@@ -757,9 +758,13 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
     if (!raw) continue;
     const norm = normalizePairedRunTokens(raw, measureByRunId);
     const maxLen = s.id === "abstract" ? 6000 : (s.id === "results" ? 12000 : 14000);
+    let baseInput = asText(norm, maxLen);
+    if (s.id === "declarations" && extras && extras.stripProspero) {
+      baseInput = baseInput.replace(OBS_PROSPERO_RE, "");
+    }
     const cleanedBase = noEmDash(stripDraftBoilerplate((s.id === "abstract" || s.id === "results")
-      ? stripBareNumbers(asText(norm, maxLen), allowedNumbers)
-      : asText(norm, maxLen)));
+      ? stripBareNumbers(baseInput, allowedNumbers)
+      : baseInput));
     const cleaned = hasKnownRefs ? sanitizeDraftCitations(cleanedBase, extraRefs.byKey) : cleanedBase;
     if (cleaned) sections.push({ id: s.id, heading: s.heading, text: cleaned });
   }
@@ -2359,7 +2364,7 @@ const MANUSCRIPT_EXPAND_SYS = "You expand the Introduction and Discussion sectio
   "Introduction MUST be 300 to 500 words (aim for ~400 words). " +
   "Discussion MUST be 800 to 1,200 words (aim for ~950 words). " +
   "Cite studies, dataset sources, and background references ONLY using the listed [@key] tokens. " +
-  "Use {{run:...}} tokens where referencing pooled meta-analysis estimates. In Discussion, ensure every sentence stating a clinical effect, direction, or association (reduce, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating an objective with 'whether' or 'aimed to'). " +
+  "Use {{run:...}} tokens where referencing pooled meta-analysis estimates. In Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (including any form of reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior, benefit) includes a [@key] citation or {{run:...}} token (unless stating an objective with 'whether' or 'aimed to'). " +
   "Never invent citations, numbers, or claims. Never write negative boilerplate.";
 
 function buildManuscriptExpandPrompt(ctx) {
@@ -2739,9 +2744,11 @@ export async function aiDraft(ctx, projectId, body) {
       : "";
     const isTrial = /\b(rct|randomi[sz]ed|clinical.?trial)\b/i.test(studyType) || !!(randJson || consortJson || ctriJson);
     const isMeta = /\b(systematic|meta-?analysis)\b/i.test(studyType) || !!tokens.length || bits.studies.length > 0;
-    const prosperoId = (bits.protocol && bits.protocol.prospero && (bits.protocol.prospero.registrationNumber || bits.protocol.prospero.prosperoId || bits.protocol.prospero.id)) || "";
+    const prosperoObj = (bits.protocol && bits.protocol.prospero && typeof bits.protocol.prospero === "object") ? bits.protocol.prospero : null;
+    const prosperoId = (prosperoObj && (prosperoObj.registrationNumber || prosperoObj.prosperoId || prosperoObj.id)) || "";
+    const prosperoNotReg = !!(prosperoObj && prosperoObj.notRegistered && !prosperoId);
     const protoStatusNote = bits.protocolMeta
-      ? ("Protocol version " + bits.protocolMeta.version + " (" + bits.protocolMeta.status + (bits.protocolMeta.lockedMonthYear ? ", locked " + bits.protocolMeta.lockedMonthYear : "") + ")" + (prosperoId ? ", registration " + prosperoId : ""))
+      ? ("Protocol version " + bits.protocolMeta.version + " (" + bits.protocolMeta.status + (bits.protocolMeta.lockedMonthYear ? ", locked " + bits.protocolMeta.lockedMonthYear : "") + ")" + (prosperoId ? ", registration " + prosperoId : (prosperoNotReg ? ", not registered in PROSPERO (do not contradict this with a registration placeholder)" : "")))
       : "";
     const boilerplateRule = "NEVER write negative boilerplate or defensive disclaimers such as 'No additional protocol, sample-size, randomisation or blinding, study-flow, ethics, or trial-registration details are asserted here' or 'The supplied study inputs did not include...'. " +
       "For metadata only the author can supply that is absent below (author names, affiliations, PROSPERO registration number, ethics approval number, funding, competing interests), use a clearly marked fill-in placeholder such as [Author: insert PROSPERO registration number] rather than inventing values. ";
@@ -2750,21 +2757,21 @@ export async function aiDraft(ctx, projectId, body) {
       "Abstract (180-220 words), Methods (320-480 words), " +
       ((!isMeta && !isTrial && mcContext && savedResults) ? "Results (concise prose preserving all Table 1 rows, regression covariates, unadjusted/adjusted estimates, EPV, and Schoenfeld PH checks without repeating identical covariates twice), " : "Results (280-480 words), ") +
       "and Declarations (80-120 words) so the entire JSON object stays compact (under 2,200 tokens). " +
-      "In Abstract, Results, and Discussion, ensure every sentence stating a clinical effect, direction, or association (such as reduce, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating the study objective with 'whether' or 'aimed to'). ";
+      "In Abstract, Results, and Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (such as reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating the study objective with 'whether' or 'aimed to'). ";
     const designGuidance = isTrial
       ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
       : (isMeta
         ? "Follow PRISMA 2020 reporting for systematic reviews and meta-analyses. Do NOT report missing randomisation, blinding, CONSORT flow, or CTRI trial registration unless supplied. Use all study details provided in Protocol, Searches, PRISMA Flow, Studies, Risk of Bias, GRADE certainty, Sensitivity/Reporting Bias, Ethics, and Notes. " +
-          "In the Abstract (structured: Background, Objectives, Methods, Results, Conclusion), report number of pooled trials ({{run:id.k}} when a run exists) and total included studies, total pooled participants ({{run:id.n}} when available), pooled estimate with 95% CI, heterogeneity, and GRADE certainty. " +
+          "In the Abstract (structured: Background, Objectives, Methods, Results, Conclusion), include database search month and year, number of pooled trials ({{run:id.k}} when a run exists) and total included studies, total pooled participants ({{run:id.n}} when available; otherwise omit N without claiming the pooled estimate is missing), pooled estimate with 95% CI using the exact {{run:...}} tokens, heterogeneity, and GRADE certainty. " +
           "In Methods, cover: (1) protocol & registration (cite protocol status/PROSPERO ID or [Author: insert PROSPERO registration number]); (2) PICO eligibility criteria; (3) information sources with search dates (month/year) and note that full search strings are in the Appendix; (4) selection process (deduplication, screening workflow); (5) data collection & data items; (6) RoB 2 assessment across 5 domains; (7) effect measures and synthesis (REML + Knapp-Hartung, Cochran's Q, and exact Higgins-Thompson I^2 = tau^2 / (tau^2 + s^2) vs Q-based fixed-effect I^2 = max(0, (Q - df)/Q)); (8) sensitivity analyses (leave-one-out, fixed-effect comparison); (9) reporting bias assessment (Egger/funnel threshold k >= 10); and (10) GRADE certainty assessment across 5 domains. " +
-          "In Results, cover: PRISMA selection flow, study characteristics summary (referencing Appendix), RoB 2 domain and overall results, individual trial and pooled outcome results, leave-one-out and fixed-effect sensitivity results, reporting bias (or why omitted when k < 10), and GRADE Summary of Findings prose. " +
+          "In Results, cover: PRISMA selection flow, study characteristics summary (referencing Appendix), RoB 2 domain and overall results, individual trial and pooled outcome results (using the exact {{run:...}} tokens; never say the primary pooled estimate is unavailable when a saved run is present), leave-one-out and fixed-effect sensitivity results, reporting bias (or why omitted when k < 10), and GRADE Summary of Findings prose. " +
           "Include a Declarations section covering ethics (aggregate published data), funding, competing interests, data availability, and author contributions (with [Author: ...] fill-in placeholders where needed). "
-        : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing unless provided below. " +
+        : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing, and do NOT include PROSPERO registration, unless provided below. " +
           "Use all supplied details from Plan, Sample Size, Protocol, Master Chart Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
           "In Methods, cover STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), statistical methods (descriptive tests, multivariable logistic and Cox models, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set or the clinical/methodological reason if they differ, Schoenfeld proportional-hazards check, and software/engine name and version). " +
           "In Results, cover: participants and follow-up duration, descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values, proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the saved analysis results without omitting rows or covariates. " +
           "In Discussion, cover: key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
-          "Include a Declarations section with an explicit public de-identified dataset ethics statement (plus [Author: confirm institutional ethics exemption if required]), funding, competing interests, data availability, and author contributions ([Author: ...] placeholders). ");
+          "Include a Declarations section with an explicit public de-identified dataset ethics statement (plus [Author: confirm institutional ethics exemption if required]), funding, competing interests, data availability, and author contributions ([Author: ...] placeholders). Do NOT include PROSPERO registration or clinical trial registration in Declarations. ");
     system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion, Declarations). " +
       "Return ONLY JSON {title, sections:[{id, heading, text}]} where id is one of abstract, introduction, methods, results, discussion, declarations. " +
       designGuidance +
@@ -2774,6 +2781,15 @@ export async function aiDraft(ctx, projectId, body) {
       "Never write that details were not provided when those fields are supplied below. " +
       numberRule +
       "Do not invent citations, patient identifiers, or unverified claims.";
+    const rid = bits.run && bits.run.id ? bits.run.id : "";
+    const runSummaryLine = (bits.run && rid && tokens.length)
+      ? ("Saved primary meta-analysis run IS PRESENT (ALWAYS cite using these exact tokens in Abstract, Results, and Discussion; NEVER claim the pooled estimate is unavailable): " +
+          "k = {{run:" + rid + ".k}} pooled trials, " +
+          (runN != null ? ("total pooled participants N = {{run:" + rid + ".n}}, ") : "pooled participant total N was not entered on this effect-size run (do not invent N), ") +
+          "measure = {{run:" + rid + ".measure}}, model = {{run:" + rid + ".model}}, test = {{run:" + rid + ".test}}, " +
+          "pooled estimate = {{run:" + rid + ".estimate}} (95% CI {{run:" + rid + ".ciLower}} to {{run:" + rid + ".ciUpper}}), " +
+          "Cochran's Q = {{run:" + rid + ".q}} (df = {{run:" + rid + ".df}}), REML I^2 = {{run:" + rid + ".i2}}%, tau^2 = {{run:" + rid + ".tau2}}.")
+      : "";
     prompt = "Title: " + titleText +
       "\nStudy type: " + studyType +
       "\nResearch question: " + question +
@@ -2789,6 +2805,7 @@ export async function aiDraft(ctx, projectId, body) {
       (prismaCtx.summaryText ? "\n" + prismaCtx.summaryText : "") +
       (robSummary ? "\nRisk of bias summary: " + robSummary : "") +
       (gradeSummary ? "\nGRADE certainty summary: " + gradeSummary : "") +
+      (runSummaryLine ? "\n" + runSummaryLine : "") +
       (runN != null ? "\nTotal pooled participants across analysed trials: " + runN : "") +
       (heterogeneityNote ? "\n" + heterogeneityNote : "") +
       (sensCtx.summaryText ? "\n" + sensCtx.summaryText : "") +
@@ -3020,6 +3037,7 @@ export async function aiDraft(ctx, projectId, body) {
       declarations: manuscriptDraftCtx ? manuscriptDraftCtx.fallbackDeclarations : "",
       appendix: manuscriptDraftCtx ? manuscriptDraftCtx.appendixText : "",
       appendixHeading: "Appendix: Search Strategies and Study Characteristics",
+      stripProspero: !!(manuscriptDraftCtx && !manuscriptDraftCtx.isMeta && !manuscriptDraftCtx.isTrial),
     });
     if (draft && needsClientExpand) {
       draft.needsExpansion = true;

@@ -1180,11 +1180,11 @@
       thesisPid: apiPid,
       project: proj,
       projectTitle: st.manuscriptTitle || (proj && proj.title),
-      onChange: function (doc) { syncDocStatuses(doc); }
+      onChange: function (doc) { syncDocStatuses(doc, true); }
     });
     if (st.docEditor) {
       st.doc = st.docEditor.getDoc();
-      syncDocStatuses(st.doc);
+      syncDocStatuses(st.doc, false);
     }
   }
 
@@ -1270,7 +1270,7 @@
     }
   }
 
-  function syncDocStatuses(doc) {
+  function syncDocStatuses(doc, fromUserInput) {
     if (!st.filled || !SMD_RESEARCH_DOC) return;
     if (doc) st.doc = doc;
     var d = st.doc;
@@ -1293,6 +1293,7 @@
       if (!sid || !bySub[sid]) continue;
       row = bySub[sid];
       if (row.words > 0) {
+        if (!fromUserInput && it._baseStatus === "auto") continue;
         before = it.status;
         it.status = "auto";
         it.filled = row.text;
