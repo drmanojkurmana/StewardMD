@@ -1038,12 +1038,23 @@
     var len = Number(inputLength) || 0;
     var key = quoteCacheKey(task, len, opts);
     if (pricingCache.quotes[key]) return Promise.resolve(pricingCache.quotes[key]);
+    if (pricingCache.failed && Date.now() - (pricingCache.failedAt || 0) < 60000) {
+      return Promise.resolve(getTaskQuoteSync(task, len, opts));
+    }
     var o = (opts && opts.draftOption && typeof opts.draftOption === "object") ? opts.draftOption : (opts || {});
     var hasDraftOpt = !!(o && (o.lengthMode || o.mode || o.draftMode || o.journalId || o.sectionId));
     if (!(len > 0) && !hasDraftOpt && pricingCache.loaded && pricingCache.tasks && pricingCache.tasks[task]) {
       return Promise.resolve(pricingCache.tasks[task]);
     }
     if (!SMD.api || typeof SMD.api.request !== "function") return Promise.resolve(null);
+    if (!pricingCache.loaded) {
+      return ensurePricingLoaded().then(function () {
+        if (pricingCache.failed) return getTaskQuoteSync(task, len, opts);
+        var synced = getTaskQuoteSync(task, len, opts);
+        if (synced && !(len > 0) && pricingCache.tasks && pricingCache.tasks[task]) return synced;
+        return fetchTaskQuote(task, len, opts);
+      });
+    }
     if (pricingCache.quoteInFlight[key]) return pricingCache.quoteInFlight[key];
     var qf = pricingCache.quoteFailedAt || (pricingCache.quoteFailedAt = {});
     if (qf[key] && Date.now() - qf[key] < 60000) return Promise.resolve(getTaskQuoteSync(task, len, opts));
@@ -1143,11 +1154,11 @@
     if (q && q.minMt != null && q.maxMt != null) {
       return formatQuote(q);
     }
-    if (len > 0 || dOpt) fetchTaskQuote(task, len, dOpt || o);
-    else ensurePricingLoaded();
-    if (pricingCache.failed) {
+    if (pricingCache.failed && Date.now() - (pricingCache.failedAt || 0) < 60000) {
       return "Cost estimate shown once connected to server pricing";
     }
+    if (len > 0 || dOpt) fetchTaskQuote(task, len, dOpt || o);
+    else ensurePricingLoaded();
     return "Checking live server estimate...";
   }
 

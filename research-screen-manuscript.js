@@ -945,10 +945,10 @@
     var tokText = poQuoteTokensText(opt);
     if (tokText) {
       var inr = st.poQuoteInr != null ? (" (Rs " + (Math.round(Number(st.poQuoteInr) * 100) / 100) + " ceiling)") : "";
-      return "Server quote (" + poOptionSummary(opt) + "): " + tokText + inr + " for up to " + calls + " model calls.";
+      return "Server quote: " + tokText + inr + " (" + poOptionSummary(opt) + ", up to " + calls + " model calls).";
     }
     if (st.poQuoteMicroUsd != null) {
-      return "Server quote (" + poOptionSummary(opt) + "): " + quoteUsdText(st.poQuoteMicroUsd) + " for up to " + calls + " model calls.";
+      return "Server quote: " + quoteUsdText(st.poQuoteMicroUsd) + " (" + poOptionSummary(opt) + ", up to " + calls + " model calls).";
     }
     return "Cost shown before the draft starts (" + poOptionSummary(opt) + ", up to " + calls + " model calls). The server quotes this job separately from Ask MaiK.";
   }
@@ -7428,9 +7428,14 @@
         }
         st.humanizeOpen = true;
         st.humanizeError = null;
+        st.redraftOpen = false;
         st.viewMode = "editor";
         if (isPhone()) st.phoneTab = "detail";
         render(container);
+        var hp = container.querySelector('[data-rmd="humanize-panel"]');
+        if (hp && typeof hp.scrollIntoView === "function") {
+          try { hp.scrollIntoView({ block: "nearest" }); } catch (e) {}
+        }
       };
     }
     var btnHumClose = container.querySelector('[data-rmd="humanize-close"]');
