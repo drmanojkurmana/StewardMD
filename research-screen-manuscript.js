@@ -2178,7 +2178,7 @@
     };
     var hasMetaRuns = !!(latestRun() || (st.serverRuns && st.serverRuns[st.projectId] && st.serverRuns[st.projectId].length));
     var isMetaDraft = !isPrimaryStudyType() && hasMetaRuns;
-    if (savedResults && !isMetaDraft) input.resultsText = savedResults.slice(0, 6000);
+    if (savedResults && !isMetaDraft) input.resultsText = savedResults.slice(0, 10000);
     var targetJournal = proj && (proj.targetJournal || proj.journal);
     if (targetJournal) input.journalId = targetJournal;
     var localDs = readLocalMasterChartSource(localPid, pid);

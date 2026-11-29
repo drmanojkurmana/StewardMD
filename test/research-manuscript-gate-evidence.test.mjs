@@ -145,3 +145,15 @@ test("verifiedEvidenceNumbers includes '0' when RoB assessments exist so '0 high
   assert.ok(set.has("0"), "zero count is traceable when RoB rows exist");
   assert.ok(set.has("1"), "total count is traceable");
 });
+
+test("gateManuscript accepts negated statistical significance phrases and comma/h units", async () => {
+  const table = await tokenTable(fakeDb({ runs: [RUN] }), "p1", {});
+  const sections = [{
+    id: "results",
+    heading: "Results",
+    text: "Severe PPH was defined as 1,000 mL within 24 h. The pooled effect ({{run:run_x.effect}}) was not statistically significant and did not significantly reduce risk, and failed to reach statistical significance ({{run:run_x.ciLower}} to {{run:run_x.ciUpper}}).",
+  }];
+  const report = gateManuscript(sections, [], table, { requireRunTokens: true });
+  assert.deepEqual(report.gateFailures, [], JSON.stringify(report.gateFailures));
+  assert.equal(report.gatesPassed, true);
+});

@@ -19,7 +19,7 @@ const CLAIM_STOPWORDS = new Set([
   "studies", "study", "trial", "trials", "patients", "patient", "women", "men",
   "associated", "significant", "significantly", "increased", "decreased",
   "reduced", "higher", "lower", "remains", "important", "common", "risk",
-  "outcome", "outcomes", "clinical", "mortality", "rate", "rates", "effect",
+  "outcome", "outcomes", "clinical", "rate", "rates", "effect",
   "effects", "reported", "shown", "demonstrated", "evidence", "data",
 ]);
 

@@ -663,3 +663,42 @@ test("meta-analysis manuscript_draft does not feed stale v1 resultsText into pro
   const promptText = String((llmCalls[0].parts && llmCalls[0].parts[0] && llmCalls[0].parts[0].text) || "");
   assert.equal(promptText.includes("its accompanying text is truncated"), false, "stale v1 resultsText excluded from meta-analysis prompt");
 });
+
+test("wrapped manuscript_draft triggers needsExpansion when inline Pass 2 fails and preserves 1,000 mL / 24 h", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "TXA for postpartum haemorrhage",
+    studyType: "Systematic Review & Meta-Analysis",
+    researchQuestion: "TXA vs placebo for PPH",
+  });
+  const pid = created.project.id;
+  let callNum = 0;
+  llmResponder = async () => {
+    callNum++;
+    if (callNum === 1) {
+      return JSON.stringify({
+        manuscript: {
+          title: "TXA for PPH",
+          sections: [
+            { id: "abstract", heading: "Abstract", text: "Severe PPH (1,000 mL within 24 h) was evaluated." },
+            { id: "introduction", heading: "Introduction", text: "Short intro." },
+            { id: "methods", heading: "Methods", text: words(320, "meth") },
+            { id: "results", heading: "Results", text: "Severe PPH was 1,000 mL within 24 h." },
+            { id: "discussion", heading: "Discussion", text: "Short discussion." },
+          ],
+        },
+      });
+    }
+    throw new Error("simulated inline timeout");
+  };
+  const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { title: "TXA for postpartum haemorrhage", studyType: "Systematic Review & Meta-Analysis" },
+  });
+  assert.equal(res.http, 200, JSON.stringify(res));
+  assert.equal(res.draft.needsExpansion, true, "falls back to client manuscript_expand when inline Pass 2 errors");
+  const abs = res.draft.sections.find((s) => s.id === "abstract").text;
+  assert.ok(abs.includes("1,000 mL") && abs.includes("24 h"), "preserves 1,000 mL and 24 h in Abstract");
+  assert.ok(Number.isFinite(llmCalls[0].opts.deadlineMs) && llmCalls[0].opts.deadlineMs <= 24000, "passes bounded deadlineMs to Call 1");
+});

@@ -37,7 +37,7 @@ const WHETHER_RE = /\bwhether\b/i;
 const OBJECTIVE_RE = /\b(?:aim(?:s|ed)?|objective|purpose|we (?:sought|set out) to|this (?:review|study|analysis) (?:asks|examines|assesses|evaluates|addresses))\b/i;
 const DIR_DOWN_RE = /\b(?:reduc\w*|decreas\w*|lower(?:ed|ing|s)?|declin\w*)\b/i;
 const DIR_UP_RE = /\b(?:increas\w*|higher|elevat\w*|greater)\b/i;
-const SIG_NEG_RE = /\b(?:not|no|without)\s+significan\w*|\bnon-?significan\w*/i;
+const SIG_NEG_RE = /\b(?:not|no|without|neither|nor|never)\s+(?:statistically\s+|clinically\s+|significantly\s+|reach\s+(?:statistical\s+)?)?significan\w*|\bfail(?:s|ed)?\s+to\s+reach\s+(?:statistical\s+)?significan\w*|\bdid\s+not\s+significantly\b|\bnon-?significan\w*/i;
 const SIG_RE = /\bsignificant(?:ly)?\b/i;
 const SENTENCE_RE = /(?<=[.!?])\s+/;
 const NUMBER_SECTIONS = ["abstract", "results"];
@@ -321,7 +321,7 @@ const TABLE_FIGURE_RE = /\b(?:Table|Figure|Fig\.|Supplementary Table|eTable|eFig
 const LIST_NUMBER_RE = /(?:^|\n)\s*\d+\.\s/g;
 /* A number carrying a measurement unit states a definition or a timepoint
  * ("500 mL", "24 hours", "10 mg"), not a result effect. */
-const UNIT_RE = /(?<![A-Za-z0-9_.])\d+(?:\.\d+)?\s*(?:mL|ml|millilit(?:re|er)s?|litres?|liters?|hours?|hrs?|minutes?|mins?|days?|weeks?|months?|kg|mg|µg|ug|mmHg|°C)\b/gi;
+const UNIT_RE = /(?<![A-Za-z0-9_.])\d{1,3}(?:,\d{3})*(?:\.\d+)?\s*(?:mL|ml|millilit(?:re|er)s?|litres?|liters?|hours?|hrs?|h|minutes?|mins?|days?|weeks?|months?|kg|mg|µg|ug|mmHg|°C)\b/gi;
 const NUMBER_IN_TEXT_RE = /\d+(?:\.\d+)?/g;
 function numericKey(token) {
   const n = Number(token);
@@ -425,8 +425,12 @@ export async function verifiedEvidenceNumbers(db, projectId) {
       const resObj = parseJson(run.result_json, {});
       const manObj = parseJson(run.manifest_json, {});
       const het = resObj && resObj.heterogeneity;
-      if (het && typeof het.q === "number" && typeof het.df === "number" && het.q > 0 && het.df > 0) {
-        addRoundedNumber(set, Math.max(0, ((het.q - het.df) / het.q) * 100));
+      if (het) {
+        if (typeof het.p === "number" && Number.isFinite(het.p)) addRoundedNumber(set, het.p);
+        if (typeof het.df === "number" && Number.isFinite(het.df)) set.add(String(Math.round(het.df)));
+        if (typeof het.q === "number" && typeof het.df === "number" && het.q > 0 && het.df > 0) {
+          addRoundedNumber(set, Math.max(0, ((het.q - het.df) / het.q) * 100));
+        }
       }
       const excluded = new Set((Array.isArray(resObj && resObj.excluded) ? resObj.excluded : []).map((e) => String(e && typeof e === "object" ? e.id : e)));
       const manifestInputs = Array.isArray(manObj && manObj.inputs) ? manObj.inputs : [];
@@ -451,6 +455,12 @@ export async function verifiedEvidenceNumbers(db, projectId) {
           if (fx && fx.heterogeneity) {
             addRoundedNumber(set, fx.heterogeneity.i2);
             addRoundedNumber(set, fx.heterogeneity.q);
+            if (typeof fx.heterogeneity.df === "number" && Number.isFinite(fx.heterogeneity.df)) {
+              set.add(String(Math.round(fx.heterogeneity.df)));
+            }
+            if (typeof fx.heterogeneity.p === "number" && Number.isFinite(fx.heterogeneity.p)) {
+              addRoundedNumber(set, fx.heterogeneity.p);
+            }
           }
         } catch {}
         if (engineStudies.length >= 3 && typeof ENGINE.leaveOneOut === "function") {

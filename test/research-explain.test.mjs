@@ -337,4 +337,10 @@ test("riskFactor mode avoids 'people who got' and preserves numeric direction", 
   });
   assert.ok(harmful.indexOf("higher serum_creatinine was linked to higher hazard; 47% higher") !== -1, harmful);
   assert.equal(harmful.indexOf("people who got"), -1, harmful);
+  const nonSig = EXPLAIN.effect({
+    measure: "HR", estimate: 0.96, ciLower: 0.92, ciUpper: 1.01, p: 0.11,
+    group: "serum_sodium", outcome: "mortality", riskFactor: true, numeric: true
+  });
+  assert.ok(nonSig.indexOf("no statistically significant association with mortality in this model") !== -1, nonSig);
+  assert.equal(nonSig.indexOf("these studies"), -1, nonSig);
 });

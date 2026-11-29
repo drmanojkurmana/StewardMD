@@ -1630,7 +1630,12 @@
           riskFactor: true,
           numeric: isNum
         });
-        if (line) parts.push(line);
+        if (line) {
+          if (gLabel && line.toLowerCase().indexOf(gLabel.toLowerCase()) < 0) {
+            line = gLabel + (unitStr ? " (" + unitStr + ")" : "") + ": " + line;
+          }
+          parts.push(line);
+        }
       } catch (e) {}
     }
     return parts.join(" ");
