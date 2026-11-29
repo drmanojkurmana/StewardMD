@@ -412,7 +412,7 @@
       '<rect class="pl-t t4" x="78" y="14" width="12" height="39" rx="2"/><path class="pl-gem" d="M84 2l5 5-5 5-5-5z"/>'
   };
   function scene(k) {
-    return '<span class="pl-sc" aria-hidden="true"><span class="pl-glow"></span><svg viewBox="0 0 120 56" preserveAspectRatio="xMidYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round">' + SC[k] + "</svg></span>";
+    return '<span class="pl-sc" aria-hidden="true"><svg viewBox="0 0 120 56" preserveAspectRatio="xMidYMid meet" fill="none" stroke-linecap="round" stroke-linejoin="round">' + SC[k] + "</svg></span>";
   }
   // One Play card: the shared row (same act, title, text), its icon swapped for the scene.
   function card(k, act, title, sub) {

@@ -86,15 +86,14 @@
    both themes: its own two colours (--pl-a, --pl-b) light a soft glow and the edge, and its scene acts out the game.
    Staggered so they do not all move at once. Still under reduced motion and Low Power Mode. */
 .pn-root .pn-home > .pn-strip > .pn-row.pn-pl { --pl-ground: #15151b; position: relative; isolation: isolate; overflow: hidden; flex: 0 0 168px; gap: 10px; min-height: 0; padding: 0 0 13px;
-  border: 1px solid rgb(var(--pl-a-rgb) / .38); background: var(--pl-ground); color: #fff;
-  box-shadow: 0 12px 24px -16px rgb(var(--pl-a-rgb) / .7); transition: transform 160ms cubic-bezier(.16, 1, .3, 1); }
+  border: 1px solid rgb(255 255 255 / .08); background: var(--pl-ground); color: #fff;
+  transition: transform 160ms cubic-bezier(.16, 1, .3, 1); }
 .pn-root .pn-home > .pn-strip > .pn-row.pn-pl:active { transform: scale(.975); }
 .pn-root .pn-pl .pn-rb { padding: 0 12px; }
 .pn-root .pn-pl .pn-rb b { color: #fff; }
 .pn-root .pn-pl .pn-rb small { color: rgb(255 255 255 / .72); }
 .pn-root .pl-sc { position: relative; display: block; width: 100%; height: 70px; border-bottom: 1px solid rgb(255 255 255 / .06); color: var(--pl-a); }
 .pn-root .pl-sc svg { position: relative; display: block; width: 100%; height: 100%; padding: 7px 0; box-sizing: border-box; stroke-width: 2; }
-.pn-root .pl-glow { position: absolute; inset: -40% -20%; z-index: -1; background: radial-gradient(45% 55% at 30% 45%, rgb(var(--pl-a-rgb) / .38), transparent 70%), radial-gradient(40% 50% at 78% 60%, rgb(var(--pl-b-rgb) / .4), transparent 72%); animation: pl-drift 9s ease-in-out infinite alternate; }
 .pn-root .pl-sc * { transform-box: fill-box; transform-origin: center; }
 .pn-root .pl-ln { stroke: rgb(255 255 255 / .55); stroke-width: 1.6; }
 .pn-root .pl-trk, .pn-root .pl-trk2 { fill: none; stroke: rgb(255 255 255 / .12); }
@@ -148,7 +147,6 @@
 .pn-root .pl-season .t3 { fill: #d3b578; animation-delay: .3s; } .pn-root .pl-season .t4 { fill: var(--pl-a); animation-delay: .45s; }
 .pn-root .pl-season .pl-gem { fill: var(--pl-a); stroke: #fff; stroke-width: 1; animation: pl-pulse 2s ease-in-out infinite; }
 
-@keyframes pl-drift { to { transform: translateX(10%); } }
 @keyframes pl-spin { to { transform: rotate(360deg); } }
 @keyframes pl-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .7; } }
 @keyframes pl-scan { 0% { transform: translateX(0); } 50% { transform: translateX(3000%); } 100% { transform: translateX(0); } }
@@ -167,5 +165,5 @@
 @keyframes pl-card { 0%, 55% { transform: none; opacity: 1; } 80% { transform: translateX(-14px) rotate(-10deg); opacity: 0; } 81% { transform: translateX(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @keyframes pl-rise { 0% { transform: scaleY(.1); } 30%, 100% { transform: none; } }
 @keyframes pl-feed { 0%, 30% { transform: none; } 50%, 80% { transform: translateY(-20px); } 100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .pn-root .pn-pl .pl-sc *, .pn-root .pl-glow { animation: none !important; } .pn-root .pl-wrap .pl-prog .p1 { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pn-root .pn-pl .pl-sc * { animation: none !important; } .pn-root .pl-wrap .pl-prog .p1 { transform: none; } }
 
