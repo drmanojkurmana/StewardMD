@@ -2413,8 +2413,8 @@
               secs.push({ id: eid, heading: es.heading || (eid === "introduction" ? "Introduction" : "Discussion"), text: es.text });
             }
           }
+          var curRefs = Array.isArray(d.references) ? d.references.slice() : [];
           if (ed && Array.isArray(ed.references) && ed.references.length) {
-            var curRefs = Array.isArray(d.references) ? d.references.slice() : [];
             var seenRef = {};
             for (var ri = 0; ri < curRefs.length; ri++) {
               if (curRefs[ri] && curRefs[ri].key) seenRef[curRefs[ri].key] = true;
@@ -2426,6 +2426,9 @@
                 curRefs.push(nr);
               }
             }
+          }
+          if (curRefs.length) {
+            curRefs = orderedReferences({ sections: secs, references: curRefs });
             d.references = curRefs;
             var refLines = [];
             for (var rli = 0; rli < curRefs.length; rli++) {

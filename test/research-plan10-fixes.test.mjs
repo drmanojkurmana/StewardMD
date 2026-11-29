@@ -1321,4 +1321,27 @@ test("PRISMA 4/23b/23c, STROBE 20/21, and Abstract cleanups match live publicati
   assert.equal(pResOut.items[3].pointer.section, "Results");
   assert.equal(pResOut.items[4].pointer.section, "Discussion");
   assert.equal(pResOut.items[4].pointer.paragraph, 1);
+
+  // Methodological future-research precision statements in Discussion must not trip unlinked_claim,
+  // while real unlinked efficacy claims must still be blocked
+  const { gateManuscript } = await import("../functions/api/research/_manuscript.js");
+  const tbl = {
+    "run_txa.model": "random-effects (REML)",
+    "run_txa.estimate": "0.83",
+    "run_txa.ciLower": "0.64",
+    "run_txa.ciUpper": "1.07",
+  };
+  const okDisc = gateManuscript([
+    { id: "abstract", heading: "Abstract", text: "Methods: Searched. Results: Pooled {{run:run_txa.estimate}} (95% CI {{run:run_txa.ciLower}} to {{run:run_txa.ciUpper}})." },
+    { id: "results", heading: "Results", text: "The pooled {{run:run_txa.model}} estimate was {{run:run_txa.estimate}} (95% CI {{run:run_txa.ciLower}} to {{run:run_txa.ciUpper}})." },
+    { id: "discussion", heading: "Discussion", text: "Future trials should report prespecified outcomes. Complete reporting would allow more trials to contribute and improve the precision of future estimates." }
+  ], [], tbl, { requireRunTokens: true });
+  assert.equal(okDisc.gateFailures.filter((f) => f.type === "unlinked_claim").length, 0);
+
+  const badDisc = gateManuscript([
+    { id: "abstract", heading: "Abstract", text: "Methods: Searched. Results: Pooled {{run:run_txa.estimate}} (95% CI {{run:run_txa.ciLower}} to {{run:run_txa.ciUpper}})." },
+    { id: "results", heading: "Results", text: "The pooled {{run:run_txa.model}} estimate was {{run:run_txa.estimate}} (95% CI {{run:run_txa.ciLower}} to {{run:run_txa.ciUpper}})." },
+    { id: "discussion", heading: "Discussion", text: "TXA significantly improved mortality in all mothers." }
+  ], [], tbl, { requireRunTokens: true });
+  assert.equal(badDisc.gateFailures.filter((f) => f.type === "unlinked_claim").length, 1);
 });
