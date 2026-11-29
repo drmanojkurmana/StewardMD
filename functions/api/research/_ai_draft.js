@@ -3139,6 +3139,13 @@ export async function aiDraft(ctx, projectId, body) {
         if (typeof p.p === "number" && Number.isFinite(p.p)) {
           parts.push(p.p.toFixed(1), p.p.toFixed(2), p.p.toFixed(3));
         }
+        const isRatioRun = /^(?:RR|OR|HR)$/i.test(String((bits.run && bits.run.measure) || "")) && r.scale !== "ratio";
+        for (const pv of [p.effect, p.ciLower, p.ciUpper]) {
+          if (typeof pv === "number" && Number.isFinite(pv)) {
+            const disp = isRatioRun ? Math.exp(pv) : pv;
+            if (Number.isFinite(disp)) parts.push(disp.toFixed(2), disp.toFixed(3));
+          }
+        }
         const q = Number(h.q), df = Number(h.df), hp = Number(h.p), i2 = Number(h.i2), tau2 = Number(h.tau2);
         if (Number.isFinite(q)) parts.push(q.toFixed(2), String(q));
         if (Number.isFinite(df)) parts.push(String(Math.round(df)));
