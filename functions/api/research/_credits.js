@@ -70,6 +70,7 @@ const TASK_QUOTE_PROFILES = {
   case_report_draft: { tier: "T1", minIn: 600, maxIn: 4500, minOut: 700, maxOut: 2500 },
   manuscript_draft: { tier: "T1", minIn: 800, maxIn: 5500, minOut: 600, maxOut: 2000 },
   polish: { tier: "T1", minIn: 450, maxIn: 2000, minOut: 250, maxOut: 2000 },
+  humanize: { tier: "T1", minIn: 500, maxIn: 2500, minOut: 300, maxOut: 3500 },
   paper_card_explain: { tier: "T1", minIn: 300, maxIn: 1800, minOut: 120, maxOut: 350 },
   thesis_to_paper: { tier: "T1", minIn: 1500, maxIn: 4500, minOut: 400, maxOut: 1200, minCalls: 1, maxCalls: 6 },
   thesis_topics: { tier: "T1", minIn: 500, maxIn: 1600, minOut: 900, maxOut: 1900, minCalls: 1, maxCalls: 2 },
@@ -125,10 +126,16 @@ export function quoteTaskPricing(env, task, inputChars, opts) {
     const estIn = Math.max(150, Math.ceil((nChars + 1200) / 4));
     minIn = Math.max(150, Math.floor(estIn * 0.85));
     maxIn = Math.max(minIn, Math.ceil(estIn * 1.15));
-    if (key === "polish") {
+    if (key === "polish" || key === "humanize") {
       const textTok = Math.max(40, Math.ceil(nChars / 4));
-      minOut = Math.min(prof.maxOut, Math.max(80, Math.floor(textTok * 0.9)));
-      maxOut = Math.min(prof.maxOut, Math.max(minOut + 60, Math.ceil(textTok * 1.35) + 160));
+      const batches = key === "humanize" ? Math.max(1, Math.ceil(nChars / 5500)) : 1;
+      const outCeil = prof.maxOut * batches;
+      minOut = Math.min(outCeil, Math.max(80, Math.floor(textTok * 0.9)));
+      maxOut = Math.min(outCeil, Math.max(minOut + 60, Math.ceil(textTok * 1.35) + 160 * batches));
+      if (batches > 1) {
+        minIn += 450 * (batches - 1);
+        maxIn += 600 * (batches - 1);
+      }
     }
   }
   const minCalls = prof.minCalls || 1;

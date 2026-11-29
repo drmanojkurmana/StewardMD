@@ -100,11 +100,12 @@ import {
 import { inrToMt } from "./_credits.js";
 import { loadJournalDraftSpec } from "./_journals.js";
 import DRAFT_OPTIONS from "../../../research-draft-options.js";
+import HUMANIZER from "../../../research-humanizer.js";
 
 const WRITE_ROLES = ["owner", "editor", "analyst"];
 const TOKENS_MESSAGE = "You need more MaiK tokens";
 export const TASKS = [
-  "protocol", "search_query", "rob", "checklist", "title_abstract", "thesis_to_paper", "polish",
+  "protocol", "search_query", "rob", "checklist", "title_abstract", "thesis_to_paper", "polish", "humanize",
   "iec_application", "consent_form", "ctri_fields",
   "publication_consent", "case_report_draft", "manuscript_draft", "manuscript_expand",
 ];
@@ -116,6 +117,7 @@ const MAX_OUT = {
   title_abstract: 800,
   thesis_to_paper: 1200,
   polish: 2000,
+  humanize: 3500,
   iec_application: 2000,
   consent_form: 2000,
   ctri_fields: 2000,
@@ -128,6 +130,7 @@ const MAX_OUT = {
  * for the polished text inside the 2000 token output ceiling. */
 const POLISH_TEXT_MAX = 5000;
 const POLISH_CHANGES_MAX = 40;
+const HUMANIZE_TEXT_MAX = 8000;
 const AMERICAN_JOURNALS = new Set(["nejm", "jama", "jama_internal_medicine", "annals", "plos_medicine"]);
 const PUBMED_TAGS = new Set([
   "ti", "tiab", "tw", "ab", "mh", "mesh", "majr", "au", "pt", "dp", "la", "sh", "sb",
@@ -2026,6 +2029,80 @@ async function polishTask(ctx, projectId, input, extraOpts) {
   return respond(ctx, stored, out.model, out.costInr || 0, out.costMt);
 }
 
+async function humanizeTask(ctx, projectId, input, extraOpts) {
+  const { db, requestId, api } = ctx;
+  const { err } = api;
+  const sectionId = asText(input.sectionId, 80);
+  const sectionHeading = asText(input.sectionHeading, 120);
+  const journalId = asText(input.journalId, 80);
+  const scope = asText(input.scope, 40) || "section";
+  let text = typeof input.text === "string" ? input.text : "";
+  if (!text.trim()) {
+    if (!sectionId) return err(400, "invalid_body", "Section text is required.", requestId);
+    const version = await db.prepare("SELECT id FROM research_manuscript_versions WHERE project_id=? ORDER BY version DESC LIMIT 1")
+      .bind(projectId).first();
+    if (!version) return err(404, "manuscript_not_found", "Manuscript not found", requestId);
+    const section = await db.prepare("SELECT text FROM research_manuscript_sections WHERE version_id=? AND section_id=?")
+      .bind(version.id, sectionId).first();
+    if (!section) return err(404, "section_not_found", "Section not found", requestId);
+    text = String(section.text || "");
+  }
+  if (!text.trim()) return err(400, "invalid_body", "Section text is required.", requestId);
+  if (text.length > HUMANIZE_TEXT_MAX)
+    return err(400, "invalid_body", "Text must be 8000 characters or fewer per humanizer pass.", requestId);
+
+  const extraDrugs = Array.isArray(input.drugNames) ? input.drugNames.slice(0, 30).map((d) => asText(d, 80)).filter(Boolean) : [];
+  try {
+    const pRow = await db.prepare("SELECT content_json FROM research_protocols WHERE project_id=? ORDER BY version DESC LIMIT 1")
+      .bind(projectId).first();
+    if (pRow && pRow.content_json) {
+      const pObj = JSON.parse(pRow.content_json);
+      if (pObj && pObj.pico) {
+        if (pObj.pico.intervention) extraDrugs.push(String(pObj.pico.intervention));
+        if (pObj.pico.comparison) extraDrugs.push(String(pObj.pico.comparison));
+      }
+    }
+  } catch (e) {}
+
+  const spelling = spellingOf(journalId);
+  const locked = HUMANIZER.lockParagraphs(text, { extraDrugs });
+  const system = HUMANIZER.buildSystemPrompt(spelling);
+  const prompt = HUMANIZER.buildUserPrompt(locked, { sectionId, sectionHeading, journalId });
+  const out = await oneCall(ctx, projectId, "humanize", system, prompt, extraOpts);
+  if (out.error) return out.error;
+  const parsed = extractJson(out.text);
+  const verified = HUMANIZER.restoreAndVerify(locked, parsed, { extraDrugs });
+  if (!verified.ok) {
+    return err(422, "invalid_draft", verified.error || "Humanizer output failed locked-value verification.", requestId);
+  }
+  if (verified.text.length > Math.ceil(text.length * 1.35) + 120) {
+    return err(422, "invalid_draft", "The humanizer expanded the text past the allowed length.", requestId);
+  }
+  const paragraphs = locked.paragraphs.map((lp, idx) => {
+    const after = verified.paragraphs[idx];
+    const tells = (verified.tellsByParagraph && verified.tellsByParagraph[idx]) || [];
+    return {
+      index: idx,
+      before: lp.original,
+      after,
+      changed: after !== lp.original,
+      tellsRemoved: tells,
+    };
+  });
+  const draft = {
+    humanized: verified.text,
+    paragraphs,
+    sectionId,
+    sectionHeading,
+    scope,
+    journalId,
+    spelling,
+    attribution: HUMANIZER.ATTRIBUTION,
+  };
+  const stored = await storeDraft(ctx, projectId, "humanize", draft, out.model, out.costInr || 0);
+  return respond(ctx, stored, out.model, out.costInr || 0, out.costMt);
+}
+
 function tokenList(run) {
   if (!run) return [];
   let result = {};
@@ -2712,13 +2789,14 @@ export async function aiDraft(ctx, projectId, body) {
   if (gate.status) return gateErr(gate, gate.status === 404 ? "Project not found" : "Ask MaiK needs an owner, editor or analyst role", requestId);
   const task = body && typeof body.task === "string" ? body.task : "";
   if (TASKS.indexOf(task) < 0)
-    return err(400, "invalid_task", "Unknown task. Use protocol, search_query, rob, checklist, title_abstract, thesis_to_paper, polish, iec_application, consent_form, ctri_fields, publication_consent, case_report_draft, manuscript_draft or manuscript_expand.", requestId);
+    return err(400, "invalid_task", "Unknown task. Use protocol, search_query, rob, checklist, title_abstract, thesis_to_paper, polish, humanize, iec_application, consent_form, ctri_fields, publication_consent, case_report_draft, manuscript_draft or manuscript_expand.", requestId);
   const input = inputOf(body);
   const canOverride = overrideEnabled(ctx.env);
   const phiOverrideRequest = parsePhiOverrideRequest(body);
   const overrideArgs = overrideOpts(canOverride, phiOverrideRequest);
   if (task === "thesis_to_paper") return thesisTask(ctx, projectId, input);
   if (task === "polish") return polishTask(ctx, projectId, input, overrideArgs);
+  if (task === "humanize") return humanizeTask(ctx, projectId, input, overrideArgs);
   if (task === "case_report_draft") {
     const caseText = typeof input.caseText === "string" ? input.caseText : "";
     if (!caseText.trim()) {

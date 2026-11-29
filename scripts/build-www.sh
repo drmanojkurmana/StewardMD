@@ -33,6 +33,7 @@ done
 [ -f research-ondevice-jobs.js ] && cp research-ondevice-jobs.js "$WWW/"
 [ -f research-ondevice-pdf.js ] && cp research-ondevice-pdf.js "$WWW/"
 [ -f research-draft-options.js ] && cp research-draft-options.js "$WWW/"
+[ -f research-humanizer.js ] && cp research-humanizer.js "$WWW/"
 [ -f research-po-prompts.js ] && cp research-po-prompts.js "$WWW/"
 [ -f research-po-gates.js ] && cp research-po-gates.js "$WWW/"
 [ -f research-ondevice-draft.js ] && cp research-ondevice-draft.js "$WWW/"

@@ -303,7 +303,8 @@ async function handleApi(req, res, path, query) {
         tasks: {
           manuscript_draft: { minMt: 18, maxMt: 32, typicalMt: 25, inr: 25, po: false },
           case_report_draft: { minMt: 12, maxMt: 22, typicalMt: 17, inr: 17, po: false },
-          polish: { minMt: 2, maxMt: 5, typicalMt: 3, inr: 3, po: false }
+          polish: { minMt: 2, maxMt: 5, typicalMt: 3, inr: 3, po: false },
+          humanize: { minMt: 3, maxMt: 8, typicalMt: 5, inr: 5, po: false }
         }
       }
     });
@@ -411,6 +412,44 @@ async function handleApi(req, res, path, query) {
         },
         model: 'gemini-2.5-flash',
         costInr: 0.42
+      });
+    }
+    if (body.task === 'humanize') {
+      if (globalThis.__humanizeMockFail) {
+        return send(422, { error: { code: 'invalid_draft', message: 'Humanizer rejected: model altered a number.' } });
+      }
+      const txt = String((body.input && body.input.text) || '');
+      const rawParas = txt.split(/\n\n+/);
+      const paras = rawParas.map((p, idx) => {
+        let after = p
+          .replace(/\bIt is important to note that\s+/gi, '')
+          .replace(/\bpivotal\s+/gi, '')
+          .replace(/\bdelve into\s+/gi, 'examine ')
+          .replace(/\bsubstantial protective efficacy\b/gi, 'protective efficacy');
+        if (after === p && /Updated single section text/.test(p)) {
+          after = p.replace('Updated single section text', 'Revised single section text');
+        }
+        return {
+          index: idx,
+          before: p,
+          after,
+          changed: after !== p,
+          tellsRemoved: after !== p ? ['stock_ai_word', 'staged_runup'] : []
+        };
+      });
+      return send(200, {
+        draft: {
+          id: 'draft_hum_1',
+          status: 'unverified',
+          task: 'humanize',
+          humanized: paras.map((x) => x.after).join('\n\n'),
+          paragraphs: paras,
+          sectionId: (body.input && body.input.sectionId) || '',
+          sectionHeading: (body.input && body.input.sectionHeading) || ''
+        },
+        model: 'gemini-2.5-flash',
+        costInr: 0.15,
+        costMt: 4
       });
     }
     return send(400, { error: { code: 'invalid_task', message: 'Unexpected task: ' + body.task } });
@@ -1129,6 +1168,77 @@ try {
   if (await until(`!!document.querySelector('[data-rmd="po-cancel"]')`, 2000)) {
     await click('[data-rmd="po-cancel"]');
   }
+
+  /* 11e. Humanizer flow at 390x844 (phone) and 1024x1366 (iPad): end-of-draft button, ICMJE notice, cost quote, text selection, offline safety, diff per paragraph, Accept/Undo, version history */
+  await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await ev(`(function(){ localStorage.removeItem('smd_rmd_po'); localStorage.removeItem('smd_rmd_humanize_history_v1'); SMD_RESEARCH.open({ screen: 'manuscript' }); return 1; })()`);
+  ok(await until(`!!document.querySelector('[data-rmd="humanize-open"]')`, 5000), 'Humanize text button appears at end of drafting on phone');
+  ok(await ev(`Array.from(document.querySelectorAll('[data-rmd="humanize-open"]')).filter(function(b){ return b.offsetParent !== null; }).every(function(b){ return b.offsetHeight >= 44; })`), 'Humanize text button meets 44px touch target at 390x844');
+  await click('[data-rmd="humanize-open"]');
+  ok(await until(`!!document.querySelector('[data-rmd="humanize-panel"]')`, 5000), 'Humanizer panel opens on phone');
+  ok(await ev(`document.documentElement.scrollWidth <= window.innerWidth && document.querySelector('#researchMD').scrollWidth <= document.querySelector('#researchMD').clientWidth + 1`), 'no horizontal overflow with Humanizer panel at 390x844');
+  const humNotice = await text('.rmd-humanize-notice');
+  ok(/does not hide AI use/i.test(humNotice) && /ICMJE/i.test(humNotice), 'Humanizer states plainly it does not hide AI use and preserves ICMJE disclosure');
+  ok(/Estimated|Checking/i.test(await text('[data-rmd="humanize-panel"] [data-rmd-cost-task="humanize"]')), 'Humanizer quotes cost');
+  ok(await ev(`Array.from(document.querySelectorAll('[data-rmd-hum-scope]')).every(function(b){ return b.offsetHeight >= 44; })`), 'Humanizer scope buttons meet 44px touch target at 390x844');
+
+  // Switch to iPad 1024x1366: test text selection inside editor, offline error (no partial overwrite), whole-manuscript diff, Accept per paragraph, Undo, and version history
+  await call('Emulation.setDeviceMetricsOverride', { width: 1024, height: 1366, deviceScaleFactor: 2, mobile: false });
+  await sleep(200);
+  ok(await until(`!!document.querySelector('#rmdSectionEditor') && document.querySelector('#rmdSectionEditor').getAttribute('contenteditable') === 'true'`, 5000), 'iPad shows editable editor with Humanizer');
+  await click('.rmd-section-item[data-section-id="discussion"]');
+  await until(`/#?Discussion/i.test((document.querySelector('.rmd-editor-title')||{}).textContent||'')`, 3000);
+
+  // Put AI tells + locked citation + number in Discussion, then select a sub-passage
+  await ev(`(function(){
+    var ed = document.getElementById('rmdSectionEditor');
+    ed.innerText = 'It is important to note that BCG showed pivotal protection in 120 infants [@colditz1994].\\n\\nWe delve into substantial protective efficacy across 95% CI 0.34 to 0.70.';
+    ed.dispatchEvent(new Event('input', { bubbles: true }));
+    var range = document.createRange();
+    var tn = ed.firstChild;
+    if (tn && tn.nodeType === 3) {
+      range.setStart(tn, 0);
+      range.setEnd(tn, Math.min(45, tn.nodeValue.length));
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    ed.dispatchEvent(new Event('mouseup', { bubbles: true }));
+    return 1;
+  })()`);
+  await click('[data-rmd="humanize-open"]');
+  ok(await until(`document.querySelector('[data-rmd-hum-scope="selection"]')?.getAttribute('aria-checked') === 'true'`, 3000), 'Text selection inside editor enables Selected text scope');
+
+  // Offline-safe check: simulated offline fails cleanly with zero partial overwrite
+  const beforeOfflineText = await ev(`document.getElementById('rmdSectionEditor').innerText`);
+  await ev(`(function(){ Object.defineProperty(navigator, 'onLine', { configurable: true, get: function(){ return false; } }); return 1; })()`);
+  await click('[data-rmd="humanize-run"]');
+  ok(await until(`/offline/i.test((document.querySelector('[data-rmd="humanize-panel"] .rmd-banner-error')||{}).textContent||'')`, 3000), 'Offline humanize shows clear error');
+  ok((await ev(`document.getElementById('rmdSectionEditor').innerText`)) === beforeOfflineText, 'Offline failure leaves manuscript untouched');
+  await ev(`(function(){ Object.defineProperty(navigator, 'onLine', { configurable: true, get: function(){ return true; } }); return 1; })()`);
+
+  // Switch to Whole manuscript scope and run Humanizer
+  await click('[data-rmd-hum-scope="manuscript"]');
+  await click('[data-rmd="humanize-run"]');
+  ok(await until(`!!document.querySelector('[data-rmd="humanize-accept-all"]') && document.querySelectorAll('[data-rmd-hum-para]').length >= 2`, 5000), 'Whole-manuscript humanize renders per-paragraph before/after diff');
+  ok(await ev(`document.documentElement.scrollWidth <= window.innerWidth && document.querySelector('#researchMD').scrollWidth <= document.querySelector('#researchMD').clientWidth + 1`), 'no horizontal overflow with Humanizer diff at 1024x1366');
+
+  // Accept one paragraph, verify Undo reverts it, then Accept all, verify locked items preserved, then Undo last humanize, and check Earlier versions
+  const firstAcceptKey = await ev(`document.querySelector('[data-rmd-hum-accept]').getAttribute('data-rmd-hum-accept')`);
+  await click('[data-rmd-hum-accept="' + firstAcceptKey + '"]');
+  ok(await until(`!!document.querySelector('[data-rmd-hum-undo]') && !!document.querySelector('[data-rmd="humanize-undo-draft"]')`, 3000), 'Accepting paragraph shows per-paragraph Undo and draft Undo options');
+  await click('[data-rmd-hum-undo]');
+  ok(await until(`!!document.querySelector('[data-rmd-hum-accept="' + ${JSON.stringify('')} + '"]') || document.querySelectorAll('[data-rmd-hum-accept]').length >= 2`, 3000), 'Per-paragraph Undo reverts paragraph back to pending');
+  await click('[data-rmd="humanize-accept-all"]');
+  ok(await until(`/120 infants/.test(document.getElementById('rmdSectionEditor').innerText) && !/pivotal|delve into/i.test(document.getElementById('rmdSectionEditor').innerText)`, 3000), 'Accept all removes AI tells while preserving numbers and citations');
+
+  await click('[data-rmd="humanize-undo-last"]');
+  ok(await until(`/pivotal/.test(document.getElementById('rmdSectionEditor').innerText)`, 3000), 'Undo last humanize restores pre-humanize text');
+
+  await click('[data-rmd="manuscript-more-toggle"]');
+  await click('[data-rmd="manuscript-versions-toggle"]');
+  ok(await until(`/Humanizer revision history/.test((document.querySelector('.rmd-man-right')||{}).textContent||'')`, 3000), 'Earlier versions displays Humanizer revision history');
+  await click('[data-rmd="manuscript-mode-editor"]');
 
   /* 12. No page errors, Escape closes */
   if (pageErrors.length) console.log('PAGE ERRORS:\n' + pageErrors.join('\n'));

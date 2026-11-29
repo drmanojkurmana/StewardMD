@@ -1094,13 +1094,16 @@
     var tier = (base && base.tier) || "T1";
     var tr = pricingCache.tiers && pricingCache.tiers[tier];
     if (tr && tr.inMtPer1k > 0 && base) {
-      var estInTok = Math.max(150, Math.ceil((len + 1200) / 4));
+      var isEditTask = task === "polish" || task === "humanize";
+      var batches = task === "humanize" ? Math.max(1, Math.ceil(len / 5500)) : 1;
+      var estInTok = Math.max(150, Math.ceil((len + 1200 * batches) / 4));
       var inLowMt = Math.round((Math.max(150, Math.floor(estInTok * 0.85)) / 1000) * tr.inMtPer1k);
       var inHighMt = Math.round((Math.ceil(estInTok * 1.15) / 1000) * tr.inMtPer1k);
-      var outLow = task === "polish" ? Math.max(80, Math.floor((len / 4) * 0.9)) : 300;
-      var outHigh = task === "polish" ? Math.min(2000, Math.max(outLow + 60, Math.ceil((len / 4) * 1.35) + 160)) : (base.maxMt > inHighMt ? (base.maxMt - inHighMt) : Math.round((1500 / 1000) * tr.outMtPer1k));
-      var outLowMt = task === "polish" ? Math.round((outLow / 1000) * tr.outMtPer1k) : Math.max(0, Math.round(base.minMt * 0.55));
-      var outHighMt = task === "polish" ? Math.round((outHigh / 1000) * tr.outMtPer1k) : Math.max(outLowMt, Math.round(base.maxMt * 0.65));
+      var outCeil = (task === "humanize" ? 3500 : 2000) * batches;
+      var outLow = isEditTask ? Math.max(80, Math.floor((len / 4) * 0.9)) : 300;
+      var outHigh = isEditTask ? Math.min(outCeil, Math.max(outLow + 60, Math.ceil((len / 4) * 1.35) + 160 * batches)) : (base.maxMt > inHighMt ? (base.maxMt - inHighMt) : Math.round((1500 / 1000) * tr.outMtPer1k));
+      var outLowMt = isEditTask ? Math.round((outLow / 1000) * tr.outMtPer1k) : Math.max(0, Math.round(base.minMt * 0.55));
+      var outHighMt = isEditTask ? Math.round((outHigh / 1000) * tr.outMtPer1k) : Math.max(outLowMt, Math.round(base.maxMt * 0.65));
       return applyDraftOptionQuote({
         task: task,
         minMt: Math.max(1, inLowMt + outLowMt),
