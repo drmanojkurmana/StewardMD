@@ -119,3 +119,25 @@ test("empty chart returns no items and an empty paragraph, never throws", () => 
   assert.deepEqual(data.items, []);
   assert.equal(MC.describeParagraph(data), "");
 });
+
+test("figure data carries raw numeric values and categorical counts for n >= 6", () => {
+  const sexes = X20.map((_, i) => (i < 14 ? "Male" : "Female"));
+  const c = chart(X20, sexes);
+  const data = MC.computeDescribeData(c.columns, c.rows, c.types);
+  assert.equal(data.plots.numeric.length, 1);
+  assert.equal(data.plots.numeric[0].name, "Age");
+  assert.deepEqual(data.plots.numeric[0].values, X20);
+  assert.equal(data.plots.categorical.length, 1);
+  const cat = data.plots.categorical[0];
+  assert.equal(cat.name, "Sex");
+  assert.equal(cat.total, 20);
+  assert.equal(cat.counts.find((x) => x.level === "Male").n, 14);
+});
+
+test("tiny series (n <= 5) lists values and draws no distribution figures", () => {
+  const c = chart(X3);
+  const data = MC.computeDescribeData(c.columns, c.rows, c.types);
+  assert.equal(data.rule, "list");
+  assert.deepEqual(data.plots.numeric, []);
+  assert.deepEqual(data.plots.categorical, []);
+});

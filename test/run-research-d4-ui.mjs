@@ -312,7 +312,7 @@ try {
 
   ok((srDoc.match(/<w:tbl>/g) || []).length === 2, 'Paper A DOCX has 2 real Word tables (Characteristics + GRADE SoF)');
   ok(/Characteristics of included studies \(n = 5\)\./.test(srDoc) && !/Excluded Z/.test(srDoc), 'Paper A DOCX Characteristics table includes only the 5 /reports-included studies');
-  ok((srDoc.match(/<w:drawing>/g) || []).length === 4, 'Paper A DOCX has 4 embedded figures (PRISMA, RoB 2, Forest, Funnel)');
+  ok((srDoc.match(/<w:drawing>/g) || []).length === 5, 'Paper A DOCX has 5 embedded figures (PRISMA, RoB 2 traffic light, RoB 2 summary, Forest, Funnel)');
   ok(/Table 1\. /.test(srDoc) && /Table 2\. /.test(srDoc), 'Paper A DOCX has Table 1 and Table 2 captions');
   ok(/Figure 1\. /.test(srDoc) && /Figure 4\. /.test(srDoc), 'Paper A DOCX has Figure 1..4 captions');
   ok(/fewer than 10 studies|k < 10/i.test(srDoc), 'Paper A DOCX states k < 10 funnel plot limits');
@@ -356,7 +356,7 @@ try {
   const mcZip = parseZipEntries(Buffer.from(mcB64, 'base64'));
   const mcDoc = mcZip['word/document.xml'] ? mcZip['word/document.xml'].toString('utf8') : '';
   ok((mcDoc.match(/<w:tbl>/g) || []).length === 3, 'Paper B DOCX has 3 real Word tables (Table 1, Logistic, Cox)');
-  ok((mcDoc.match(/<w:drawing>/g) || []).length === 1, 'Paper B DOCX has 1 embedded figure (Kaplan-Meier with numbers at risk)');
+  ok((mcDoc.match(/<w:drawing>/g) || []).length === 2, 'Paper B DOCX has 2 embedded figures (adjusted hazard ratio forest, Kaplan-Meier with numbers at risk)');
   ok(/Table 1\. /.test(mcDoc) && /Table 2\. /.test(mcDoc) && /Table 3\. /.test(mcDoc), 'Paper B DOCX has Table 1, Table 2, Table 3 captions');
   ok(/Figure 1\. .*Kaplan-Meier survival curve with numbers at risk/i.test(mcDoc), 'Paper B DOCX has Figure 1 KM caption');
   const kmPng = mcZip['word/media/figure1.png'];

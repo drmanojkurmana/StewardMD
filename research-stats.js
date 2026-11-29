@@ -2218,6 +2218,7 @@
     var typeMap, yRaw, pSpec, predVals, designNames, levelInfo, y, X, i, j, k, yv, xv, skip, rowx, lab;
     var dropped = 0, n, p, robust, level, qr, qty, beta, bread, yhat, resid, ssr, ySum, yMean, sst;
     var V, a, b, c, h, denom, w, meat, tmp, s2, crit, coefs, est, se, tStat, pVal, sigma, r2, adjR2, fStat, fDf, fP, aic;
+    var predValues = {};
     if (!isArray(rows) || !isArray(columns) || !isArray(predictors)) bad("linear needs rows, columns, and predictors");
     opts = opts || {};
     robust = opts.robust == null ? null : opts.robust;
@@ -2232,6 +2233,9 @@
     levelInfo = pSpec.levelInfo;
     y = [];
     X = [];
+    for (j = 0; j < predictors.length; j++) {
+      if (levelInfo[j].kind === "num") predValues[predictors[j]] = [];
+    }
     for (i = 0; i < rows.length; i++) {
       if (isMissingToken(yRaw[i])) { dropped++; continue; }
       yv = parseNumber(yRaw[i]);
@@ -2252,6 +2256,9 @@
       if (skip) { dropped++; continue; }
       y.push(yv);
       X.push(rowx);
+      for (j = 0; j < predictors.length; j++) {
+        if (levelInfo[j].kind === "num") predValues[predictors[j]].push(parseNumber(predVals[j][i]));
+      }
     }
     n = y.length;
     p = designNames.length;
@@ -2370,6 +2377,10 @@
       coefficients: coefs,
       n: n,
       dropped: dropped,
+      response: y.slice(),
+      fitted: yhat.slice(),
+      residuals: resid.slice(),
+      predictorValues: predValues,
       dfResidual: n - p,
       sigma: sigma,
       r2: r2,

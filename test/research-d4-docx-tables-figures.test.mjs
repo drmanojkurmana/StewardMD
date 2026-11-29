@@ -250,10 +250,13 @@ test("buildSrDocxSpec generates all 6 Paper A artifacts (PRISMA, Characteristics
   assert.equal(spec.tables[1].id, "grade");
   assert.match(spec.tables[1].rows[0][5], /Moderate/);
 
-  assert.equal(spec.figureSvgs.length, 4, "PRISMA + RoB 2 + Forest + Funnel SVGs");
-  assert.deepEqual(Array.from(spec.figureSvgs.map((f) => f.id)), ["prisma", "rob", "forest", "funnel"]);
-  assert.match(spec.figureSvgs[3].svg, /k = 4 (&lt;|<) 10/, "Funnel SVG warns about k < 10");
-  assert.match(spec.figureSvgs[3].caption, /k < 10|fewer than 10 studies/i, "Funnel caption states k < 10 limitations");
+  assert.equal(spec.figureSvgs.length, 5, "PRISMA + RoB traffic light + RoB summary + Forest + Funnel SVGs");
+  assert.deepEqual(Array.from(spec.figureSvgs.map((f) => f.id)), ["prisma", "rob", "rob_summary", "forest", "funnel"]);
+  assert.match(spec.figureSvgs[1].svg, /smd-rob-traffic-svg/);
+  assert.match(spec.figureSvgs[2].svg, /smd-rob-summary-svg/);
+  assert.match(spec.figureSvgs[2].caption, /Risk of bias summary/);
+  assert.match(spec.figureSvgs[4].svg, /k = 4 (&lt;|<) 10/, "Funnel SVG warns about k < 10");
+  assert.match(spec.figureSvgs[4].caption, /k < 10|fewer than 10 studies/i, "Funnel caption states k < 10 limitations");
 });
 
 test("Master Chart persists sequential analyses by kind and builds Table 1, Logistic, Cox, and KM with numbers at risk", async () => {
@@ -290,10 +293,86 @@ test("Master Chart persists sequential analyses by kind and builds Table 1, Logi
   assert.equal(built.tables.length, 3, "Table 1 + Logistic + Cox Word tables");
   assert.deepEqual(Array.from(built.tables.map((t) => t.id)), ["table1", "logistic", "cox"]);
   assert.match(built.tables[1].footnotes.join(" "), /EPV/);
-  assert.equal(built.figureSvgs.length, 1, "Kaplan-Meier SVG with numbers at risk");
-  assert.equal(built.figureSvgs[0].id, "km");
-  assert.match(built.figureSvgs[0].svg, /Number at risk/);
-  assert.match(built.figureSvgs[0].caption, /Kaplan-Meier survival curve with numbers at risk/);
+  assert.equal(built.figureSvgs.length, 2, "Cox HR forest and Kaplan-Meier SVG");
+  assert.deepEqual(Array.from(built.figureSvgs.map((f) => f.id)), ["cox_forest", "km"]);
+  assert.match(built.figureSvgs[0].svg, /class="cf-null"/);
+  assert.match(built.figureSvgs[0].caption, /Adjusted hazard ratios/);
+  assert.match(built.figureSvgs[1].svg, /Number at risk/);
+  assert.match(built.figureSvgs[1].caption, /Kaplan-Meier survival curve with numbers at risk/);
+});
+
+test("Master Chart DOCX adds an adjusted odds-ratio forest for logistic regression", () => {
+  const { ctx } = bootManuscriptEnv();
+  const mc = ctx.SMD.screens.masterchart;
+  const built = mc._buildDocxTablesAndFigures({
+    logistic: {
+      kind: "logistic", outcome: "DEATH_EVENT", unadjusted: {},
+      log: {
+        n: 40, events: 12,
+        coefficients: [
+          { name: "Intercept", or: null },
+          { name: "age", term: "age", predictor: "age", or: 1.25, ciLower: 1.04, ciUpper: 1.5, p: 0.016 },
+          { name: "sex", term: "sex", predictor: "sex", or: 0.7, ciLower: 0.3, ciUpper: 1.6, p: 0.4 }
+        ]
+      }
+    }
+  });
+  assert.equal(built.tables.length, 1);
+  assert.equal(built.figureSvgs.length, 1);
+  assert.equal(built.figureSvgs[0].id, "logistic_forest");
+  assert.equal((built.figureSvgs[0].svg.match(/class="cf-point"/g) || []).length, 2);
+  assert.match(built.figureSvgs[0].caption, /Adjusted odds ratios/);
+});
+
+test("Master Chart DOCX adds residual and normal Q-Q figures for linear regression", () => {
+  const { ctx } = bootManuscriptEnv();
+  const mc = ctx.SMD.screens.masterchart;
+  const S = ctx.SMD_RESEARCH_STATS;
+  const cols = ["age", "sbp"];
+  const rows = [];
+  for (let i = 0; i < 36; i++) rows.push([String(40 + i), String(110 + (i % 7) * 6 + i * 0.4)]);
+  const lin = S.linear(rows, cols, "sbp", ["age"], { age: "numeric" }, {});
+
+  const built = mc._buildDocxTablesAndFigures({
+    linear: { kind: "linear", outcome: "sbp", robust: null, lin }
+  });
+  assert.equal(built.tables.length, 1);
+  assert.equal(built.tables[0].id, "linear");
+  assert.deepEqual(Array.from(built.figureSvgs.map((f) => f.id)), ["linear_residuals", "linear_qq", "linear_scatter"]);
+  assert.match(built.figureSvgs[0].svg, /class="rs-point"/);
+  assert.match(built.figureSvgs[1].svg, /class="qq-ref"/);
+  assert.match(built.figureSvgs[2].svg, /class="sc-fit"/);
+  assert.match(built.figureSvgs[0].caption, /Residuals versus fitted values/);
+  assert.match(built.figureSvgs[1].caption, /Normal Q-Q plot/);
+  assert.match(built.figureSvgs[2].caption, /with the regression line \(r = /);
+});
+
+test("Master Chart DOCX adds descriptive box, histogram and bar figures with 95% intervals", () => {
+  const { ctx } = bootManuscriptEnv();
+  const mc = ctx.SMD.screens.masterchart;
+  const vals = [];
+  for (let i = 0; i < 24; i++) vals.push(20 + i);
+  const built = mc._buildDocxTablesAndFigures({
+    describe: {
+      kind: "describe",
+      data: {
+        n: 24,
+        rule: "median-mean",
+        items: [],
+        common: [],
+        plots: {
+          numeric: [{ name: "Age", values: vals }],
+          categorical: [{ name: "Sex", total: 24, counts: [{ level: "Male", n: 14, pct: 58.3 }, { level: "Female", n: 10, pct: 41.7 }] }]
+        }
+      }
+    }
+  });
+  assert.equal(built.figureSvgs.length, 3);
+  assert.deepEqual(Array.from(built.figureSvgs.map((f) => f.id)), ["describe_box_0", "describe_hist_0", "describe_bar_0"]);
+  assert.match(built.figureSvgs[0].svg, /class="bx-violin"/);
+  assert.match(built.figureSvgs[1].svg, /class="hs-bar"/);
+  assert.match(built.figureSvgs[2].svg, /class="br-err"/);
+  assert.match(built.figureSvgs[2].caption, /95% confidence intervals/);
 });
 
 test("buildSrDocxSpec omits unedited RR outcome placeholders when named GRADE outcomes exist and labels partial participants", () => {

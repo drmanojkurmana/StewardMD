@@ -1518,6 +1518,7 @@
     var n = rows.length;
     var rule = describeRule(n);
     var items = [];
+    var plotNumeric = [], plotCategorical = [];
     for (var c = 0; c < columns.length; c++) {
       var name = columns[c];
       var values = [];
@@ -1536,12 +1537,17 @@
         item.median = d.median; item.q1 = d.q1; item.q3 = d.q3;
         item.min = d.min; item.max = d.max; item.mean = d.mean; item.sd = d.sd;
         if (rule === "list") item.values = presentNums(values);
+        else if (d.n >= 6) plotNumeric.push({ name: name, values: presentNums(values) });
       } else {
         item.counts = d.counts || [];
+        if (rule !== "list" && item.counts.length) plotCategorical.push({ name: name, total: d.n, counts: item.counts });
       }
       items.push(item);
     }
-    return { n: n, rule: rule, items: items, common: commonFeaturesFrom(items) };
+    return {
+      n: n, rule: rule, items: items, common: commonFeaturesFrom(items),
+      plots: { numeric: plotNumeric, categorical: plotCategorical }
+    };
   }
 
   function commonFeaturesFrom(items) {
@@ -2304,6 +2310,9 @@
       "#researchMD .rmd-mc-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; font: 500 14px var(--rmd-f); color: var(--rmd-ink); margin: 10px 0; }",
       "#researchMD .rmd-mc-toggle input { width: 20px; height: 20px; }",
       "#researchMD .rmd-mc-km { width: 100%; height: auto; display: block; margin: 8px 0; }",
+      "#researchMD .rmd-mc-figure { margin: 12px 0; }",
+      "#researchMD .rmd-mc-figure h4 { margin: 6px 0; font-size: 14px; }",
+      "#researchMD .rmd-mc-figwrap svg { width: 100%; height: auto; display: block; }",
       "#researchMD .rmd-mc-roc { width: 100%; max-width: 560px; height: auto; display: block; margin: 8px 0; }",
       "#researchMD .rmd-mc-risk { font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-mc-atrisk { width: 100%; border-collapse: collapse; font: 400 12px var(--rmd-f); color: var(--rmd-mut); margin: 4px 0 10px; }",
@@ -2799,6 +2808,47 @@
       }
       h += "</tbody></table></div>";
     }
+    var dPlots = G && G.SMD_RESEARCH_PLOTS;
+    if (dPlots && data.rule !== "list" && data.plots) {
+      var plotNums = data.plots.numeric || [];
+      var plotCats = data.plots.categorical || [];
+      for (var pn = 0; pn < plotNums.length; pn++) {
+        (function (pitem) {
+          var colLabel = humanColumnLabel(pitem.name);
+          if (typeof dPlots.boxSvg === "function") {
+            h += mcFigure("Spread of " + colLabel, dPlots.boxSvg([{ label: colLabel, values: pitem.values }], {
+              title: "Spread of " + colLabel,
+              yLabel: colLabel,
+              violin: true,
+              width: 640
+            }), "How to read this: the box holds the middle half of patients and the line is the median. Each dot is one patient; dots beyond the whiskers are unusually high or low.");
+          }
+          if (typeof dPlots.histogramSvg === "function") {
+            h += mcFigure("Distribution of " + colLabel, dPlots.histogramSvg(pitem.values, {
+              title: "Distribution of " + colLabel,
+              xLabel: colLabel,
+              yLabel: "Number of patients",
+              width: 640
+            }), "How to read this: each bar counts patients in a range of values. Taller bars mean more patients had values in that range.");
+          }
+        })(plotNums[pn]);
+      }
+      for (var pc = 0; pc < plotCats.length; pc++) {
+        (function (citem) {
+          if (typeof dPlots.barSvg !== "function") return;
+          var cLabel = humanColumnLabel(citem.name);
+          var catRows = [];
+          for (var cj = 0; cj < citem.counts.length; cj++) {
+            catRows.push({ label: levelLabel(citem.name, citem.counts[cj].level), count: citem.counts[cj].n, total: citem.total });
+          }
+          h += mcFigure("Share in each group: " + cLabel, dPlots.barSvg(catRows, {
+            title: "Share in each group: " + cLabel,
+            yLabel: "Percent of patients",
+            width: 640
+          }), "How to read this: each bar is the share of patients in that group. The thin line is the 95% confidence interval; it gets shorter as the number of patients grows.");
+        })(plotCats[pc]);
+      }
+    }
     h += '<p class="rmd-mc-gloss">For a surgical case series, many journals ask for PROCESS 2025. Check the journal\'s instructions.</p>';
     h += "</div>";
     return h;
@@ -2895,6 +2945,29 @@
         }
       }
       h += "</tbody></table></div>";
+      var coxPlots = G && G.SMD_RESEARCH_PLOTS;
+      if (coxPlots && typeof coxPlots.coefficientForestSvg === "function") {
+        var hrRows = [];
+        for (var hk = 0; hk < r.cox.coefficients.length; hk++) {
+          var hco = r.cox.coefficients[hk];
+          if (!hco || hco.estimable === false || hco.hr == null || !isFinite(hco.hr)) continue;
+          hrRows.push({
+            label: termLabel(hco.term, hco.predictor, hco.level),
+            estimate: hco.hr,
+            lower: hco.ciLower,
+            upper: hco.ciUpper,
+            p: hco.p
+          });
+        }
+        if (hrRows.length) {
+          h += mcFigure("Adjusted hazard ratios", coxPlots.coefficientForestSvg(hrRows, {
+            ratio: true,
+            measure: "HR",
+            title: "Adjusted hazard ratios",
+            subtitle: "Each factor after allowing for the other factors."
+          }), "How to read this: each square is an adjusted hazard ratio and the line is its 95% confidence interval. If the line crosses 1, the factor could have no effect on the event rate.");
+        }
+      }
       if (onDeviceV2Enabled() && r.cox.phTest && r.cox.phTest.terms && r.cox.phTest.global) {
         var ph = r.cox.phTest;
         var phBad = ph.global.p != null && ph.global.p < 0.05;
@@ -2996,6 +3069,50 @@
       })(map.table1);
     }
 
+    if (map.describe && map.describe.data && map.describe.data.plots && plots) {
+      (function (rd) {
+        withDictFor(rd, function () {
+          var dp = rd.data.plots || {};
+          var dnums = dp.numeric || [], dcats = dp.categorical || [];
+          var di;
+          for (di = 0; di < dnums.length; di++) {
+            (function (item, idx) {
+              var label = humanColumnLabel(item.name);
+              if (typeof plots.boxSvg === "function") {
+                figureSvgs.push({
+                  id: "describe_box_" + idx,
+                  svg: plots.boxSvg([{ label: label, values: item.values }], { title: "Spread of " + label, yLabel: label, violin: true, width: 720 }),
+                  caption: "Distribution of " + label + " in the series: box, whiskers and one dot per patient."
+                });
+              }
+              if (typeof plots.histogramSvg === "function") {
+                figureSvgs.push({
+                  id: "describe_hist_" + idx,
+                  svg: plots.histogramSvg(item.values, { title: "Distribution of " + label, xLabel: label, yLabel: "Number of patients", width: 720 }),
+                  caption: "Histogram of " + label + " in the series."
+                });
+              }
+            })(dnums[di], di);
+          }
+          for (di = 0; di < dcats.length; di++) {
+            (function (item, idx) {
+              if (typeof plots.barSvg !== "function") return;
+              var label = humanColumnLabel(item.name);
+              var barRows = [];
+              for (var bi = 0; bi < item.counts.length; bi++) {
+                barRows.push({ label: levelLabel(item.name, item.counts[bi].level), count: item.counts[bi].n, total: item.total });
+              }
+              figureSvgs.push({
+                id: "describe_bar_" + idx,
+                svg: plots.barSvg(barRows, { title: "Share in each group: " + label, yLabel: "Percent of patients", width: 720 }),
+                caption: "Share of patients in each " + label + " group, with 95% confidence intervals."
+              });
+            })(dcats[di], di);
+          }
+        });
+      })(map.describe);
+    }
+
     if (map.logistic && map.logistic.log && map.logistic.log.coefficients && map.logistic.log.coefficients.length) {
       (function (rl) {
         withDictFor(rl, function () {
@@ -3041,6 +3158,32 @@
               footnotes: fnotes
             });
           }
+          if (plots && typeof plots.coefficientForestSvg === "function") {
+            var lgRows = [];
+            for (i = 0; i < lg.coefficients.length; i++) {
+              var lco = lg.coefficients[i];
+              if (!lco || lco.name === "Intercept" || lco.or == null || !isFinite(lco.or)) continue;
+              lgRows.push({
+                label: termLabel(lco.name, lco.predictor, lco.level),
+                estimate: lco.or,
+                lower: lco.ciLower,
+                upper: lco.ciUpper,
+                p: lco.p
+              });
+            }
+            if (lgRows.length) {
+              figureSvgs.push({
+                id: "logistic_forest",
+                svg: plots.coefficientForestSvg(lgRows, {
+                  ratio: true,
+                  measure: "OR",
+                  title: "Adjusted odds ratios",
+                  width: 720
+                }),
+                caption: "Adjusted odds ratios for " + humanColumnLabel(rl.outcome) + " after allowing for the other factors, with 95% confidence intervals."
+              });
+            }
+          }
         });
       })(map.logistic);
     }
@@ -3064,6 +3207,46 @@
               rows: rows,
               footnotes: ["R2 = " + fmt(ln.r2, 3) + ", adjusted R2 = " + fmt(ln.adjR2, 3) + ", AIC = " + fmt(ln.aic, 2) + (rlin.robust === "HC3" ? " (HC3 robust standard errors)." : ".")]
             });
+          }
+          if (plots && typeof plots.residualSvg === "function" && ln.fitted && ln.fitted.length) {
+            figureSvgs.push({
+              id: "linear_residuals",
+              svg: plots.residualSvg(ln, {
+                title: "Residuals vs fitted values",
+                xLabel: "Fitted " + humanColumnLabel(rlin.outcome),
+                yLabel: "Residual"
+              }),
+              caption: "Residuals versus fitted values for the linear regression of " + humanColumnLabel(rlin.outcome) + "."
+            });
+          }
+          if (plots && typeof plots.qqSvg === "function" && ln.residuals && ln.residuals.length) {
+            figureSvgs.push({
+              id: "linear_qq",
+              svg: plots.qqSvg(ln, { title: "Normal Q-Q plot of residuals", yLabel: "Residual" }),
+              caption: "Normal Q-Q plot of the residuals from the linear regression of " + humanColumnLabel(rlin.outcome) + "."
+            });
+          }
+          if (plots && typeof plots.scatterFitSvg === "function" && ln.predictors && ln.predictors.length === 1 && ln.predictorValues && ln.predictorValues[ln.predictors[0]] && ln.response && ln.coefficients.length === 2) {
+            var dx = ln.predictorValues[ln.predictors[0]];
+            if (dx.length === ln.response.length && dx.length) {
+              var dPts = [];
+              for (i = 0; i < dx.length; i++) dPts.push({ x: dx[i], y: ln.response[i] });
+              var dSlope = ln.coefficients[1].estimate;
+              var dR = (dSlope >= 0 ? 1 : -1) * Math.sqrt(Math.max(0, ln.r2));
+              figureSvgs.push({
+                id: "linear_scatter",
+                svg: plots.scatterFitSvg(dPts, {
+                  title: humanColumnLabel(rlin.outcome) + " vs " + humanColumnLabel(ln.predictors[0]),
+                  xLabel: humanColumnLabel(ln.predictors[0]),
+                  yLabel: humanColumnLabel(rlin.outcome),
+                  slope: dSlope,
+                  intercept: ln.coefficients[0].estimate,
+                  r: dR,
+                  width: 720
+                }),
+                caption: humanColumnLabel(rlin.outcome) + " plotted against " + humanColumnLabel(ln.predictors[0]) + " with the regression line (r = " + fmt(dR, 2) + ")."
+              });
+            }
           }
         });
       })(map.linear);
@@ -3115,6 +3298,32 @@
                 footnotes: cNotes
               });
             }
+            if (plots && typeof plots.coefficientForestSvg === "function") {
+              var coxRows = [];
+              for (i = 0; i < rs.cox.coefficients.length; i++) {
+                var xco = rs.cox.coefficients[i];
+                if (!xco || xco.estimable === false || xco.hr == null || !isFinite(xco.hr)) continue;
+                coxRows.push({
+                  label: termLabel(xco.term, xco.predictor, xco.level),
+                  estimate: xco.hr,
+                  lower: xco.ciLower,
+                  upper: xco.ciUpper,
+                  p: xco.p
+                });
+              }
+              if (coxRows.length) {
+                figureSvgs.push({
+                  id: "cox_forest",
+                  svg: plots.coefficientForestSvg(coxRows, {
+                    ratio: true,
+                    measure: "HR",
+                    title: "Adjusted hazard ratios",
+                    width: 720
+                  }),
+                  caption: "Adjusted hazard ratios for " + humanColumnLabel(rs.event || "outcome") + " after allowing for the other factors, with 95% confidence intervals."
+                });
+              }
+            }
           }
 
           if (rs.km && rs.km.groups && rs.km.groups.length && plots && typeof plots.kmSvg === "function") {
@@ -3159,6 +3368,13 @@
     }
 
     return { tables: tables, figureSvgs: figureSvgs };
+  }
+
+  function mcFigure(title, svg, help) {
+    return '<div class="rmd-mc-figure">' +
+      '<h4>' + esc(title) + '</h4>' +
+      '<div class="rmd-mc-figwrap">' + svg + '</div>' +
+      '<p class="rmd-mc-gloss">' + esc(help) + '</p></div>';
   }
 
   function drawResults() {
@@ -3218,6 +3434,38 @@
         h += '<tr><td>' + esc(clLbl) + '</td><td>' + esc(estCell) + '</td><td>' + esc(fmt(cl.se, 3)) + '</td><td>' + esc(fmt(cl.t, 2)) + '</td><td>' + esc(pStr(cl.p)) + '</td></tr>';
       }
       h += '</tbody></table></div>';
+      var linPlots = G && G.SMD_RESEARCH_PLOTS;
+      if (linPlots && typeof linPlots.residualSvg === "function" && ln.fitted && ln.fitted.length) {
+        h += mcFigure("Residuals vs fitted values", linPlots.residualSvg(ln, {
+          title: "Residuals vs fitted values",
+          xLabel: "Fitted " + humanColumnLabel(r.outcome),
+          yLabel: "Residual"
+        }), "How to read this: each dot is one patient, and the dashed line is a perfect prediction. The dots should scatter evenly above and below the line, with no funnel or curve.");
+      }
+      if (linPlots && typeof linPlots.qqSvg === "function" && ln.residuals && ln.residuals.length) {
+        h += mcFigure("Normal Q-Q plot of residuals", linPlots.qqSvg(ln, {
+          title: "Normal Q-Q plot of residuals",
+          yLabel: "Residual"
+        }), "How to read this: if the residuals follow a normal distribution, the dots lie close to the dashed line. Large bends at either end mean the model's errors are not normal.");
+      }
+      if (linPlots && typeof linPlots.scatterFitSvg === "function" && ln.predictors && ln.predictors.length === 1 && ln.predictorValues && ln.predictorValues[ln.predictors[0]] && ln.response && ln.coefficients.length === 2) {
+        var scatterX = ln.predictorValues[ln.predictors[0]];
+        if (scatterX.length === ln.response.length && scatterX.length) {
+          var scPoints = [];
+          for (var sci = 0; sci < scatterX.length; sci++) scPoints.push({ x: scatterX[sci], y: ln.response[sci] });
+          var scSlope = ln.coefficients[1].estimate;
+          var scR = (scSlope >= 0 ? 1 : -1) * Math.sqrt(Math.max(0, ln.r2));
+          h += mcFigure(humanColumnLabel(r.outcome) + " vs " + humanColumnLabel(ln.predictors[0]), linPlots.scatterFitSvg(scPoints, {
+            title: humanColumnLabel(r.outcome) + " vs " + humanColumnLabel(ln.predictors[0]),
+            xLabel: humanColumnLabel(ln.predictors[0]),
+            yLabel: humanColumnLabel(r.outcome),
+            slope: scSlope,
+            intercept: ln.coefficients[0].estimate,
+            r: scR,
+            width: 640
+          }), "How to read this: each dot is one patient and the solid line is the regression fit. r runs from -1 to 1; values closer to 1 or -1 mean a stronger straight-line link.");
+        }
+      }
     } else if (r.kind === "logistic") {
       var lg = r.log;
       var logParams = 0;
@@ -3249,6 +3497,29 @@
         /* a risk factor is not a treatment, so the plain line says "linked to", never "people who got" */
         var dir = co2.ciLower > 1 ? "linked to higher odds of the outcome" : (co2.ciUpper < 1 ? "linked to lower odds of the outcome" : "no clear link with the outcome (the 95% CI includes 1)");
         h += '<p class="rmd-mc-gloss"><strong>' + esc(termLabel(co2.name, co2.predictor, co2.level)) + ':</strong> adjusted odds ratio (aOR) ' + esc(fmt(co2.or)) + ', 95% CI ' + esc(fmt(co2.ciLower)) + ' to ' + esc(fmt(co2.ciUpper)) + ' (' + esc(dir) + ', after allowing for the other factors). ' + esc(pGloss(co2.p)) + '</p>';
+      }
+      var lgPlots = G && G.SMD_RESEARCH_PLOTS;
+      if (lgPlots && typeof lgPlots.coefficientForestSvg === "function") {
+        var orRows = [];
+        for (i = 0; i < lg.coefficients.length; i++) {
+          var cor = lg.coefficients[i];
+          if (!cor || cor.name === "Intercept" || cor.or == null || !isFinite(cor.or)) continue;
+          orRows.push({
+            label: termLabel(cor.name, cor.predictor, cor.level),
+            estimate: cor.or,
+            lower: cor.ciLower,
+            upper: cor.ciUpper,
+            p: cor.p
+          });
+        }
+        if (orRows.length) {
+          h += mcFigure("Adjusted odds ratios", lgPlots.coefficientForestSvg(orRows, {
+            ratio: true,
+            measure: "OR",
+            title: "Adjusted odds ratios",
+            subtitle: "Each factor after allowing for the other factors."
+          }), "How to read this: each square is an adjusted odds ratio and the line is its 95% confidence interval. If the line crosses 1, the factor could have no effect.");
+        }
       }
     } else if (r.kind === "describe") {
       h += drawDescribe(r);

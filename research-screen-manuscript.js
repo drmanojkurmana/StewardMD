@@ -4286,6 +4286,13 @@
         svg: robSvg,
         caption: "Risk of bias traffic-light plot across domains (" + toolTitle + "; k = " + robAssessments.length + " assessed studies). Green (+): low risk; yellow (?): some concerns; red (-): high risk."
       });
+      if (typeof plots.robSummarySvg === "function") {
+        figureSvgs.push({
+          id: "rob_summary",
+          svg: plots.robSummarySvg(robAssessments, robTool, { theme: "light", title: toolTitle + " summary" }),
+          caption: "Risk of bias summary: the percentage of assessed studies at each judgment (low, some concerns, high) for every " + toolTitle + " domain and for the overall judgment."
+        });
+      }
     }
 
     // 4. Forest plot & 5. Funnel plot (from latest valid meta-analysis run)

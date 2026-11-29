@@ -248,6 +248,7 @@
     h.push('  <p class="rmd-muted">Checks that the pooled result is not carried by one study, and looks for small-study effects when there are enough studies.</p>');
     h.push('  <div class="rmd-run-export-actions" style="display:flex;flex-wrap:wrap;gap:8px;">');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-loo"' + (k < 3 ? ' disabled' : '') + '>Leave-one-out</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-galbraith"' + (k < 2 ? ' disabled' : '') + '>Galbraith plot</button>');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-fixed">Fixed-effect check</button>');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-funnel"' + (k < 10 ? ' disabled' : '') + '>Funnel plot</button>');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-egger"' + (k < 10 ? ' disabled' : '') + '>Egger test</button>');
@@ -309,16 +310,92 @@
       '</tbody></table><p class="rmd-muted">A fixed-effect estimate assumes every study measures the same effect. A large difference from the random-effects estimate is another sign of between-study heterogeneity.</p>';
   }
 
+  function sensThemeName() {
+    var dark = false;
+    try { dark = document.body.classList.contains("v3-dark") || document.body.classList.contains("dark"); } catch (e) {}
+    return dark ? "dark" : "light";
+  }
+
+  function sensLabelMap(studies) {
+    var map = {};
+    for (var i = 0; i < (studies || []).length; i++) {
+      if (studies[i] && studies[i].id != null) map[studies[i].id] = studies[i].label || studies[i].id;
+    }
+    return map;
+  }
+
+  function renderLooBlock(rows, ap, activeResult) {
+    var plots = G.SMD_RESEARCH_PLOTS;
+    var h = [];
+    if (plots && typeof plots.leaveOneOutSvg === "function") {
+      var overall = activeResult && activeResult.result ? activeResult.result.pooled : null;
+      h.push('<div class="rmd-svg-scroll-container" data-rmd="sens-loo-plot">');
+      h.push(plots.leaveOneOutSvg(rows, {
+        theme: sensThemeName(),
+        width: 980,
+        measure: ap.measure,
+        level: ap.level,
+        labelMap: sensLabelMap(ap.studies),
+        title: "Leave-one-out meta-analysis",
+        subtitle: "Pooled " + outcomeLabel(ap.measure) + " after omitting one study at a time",
+        overall: overall
+      }));
+      h.push('</div>');
+      h.push('<p class="rmd-what-mean" data-rmd="sens-loo-help">How to read this: leave-one-out analysis (each row re-pools the studies after leaving one out). If every row stays on the same side of the line, no single study is carrying the result.</p>');
+    } else {
+      h.push('<p class="rmd-muted">The leave-one-out figure could not be drawn.</p>');
+    }
+    h.push(renderLooTable(rows, ap));
+    return h.join("");
+  }
+
+  function renderGalbraithBlock(data, ap) {
+    var plots = G.SMD_RESEARCH_PLOTS;
+    if (!plots || typeof plots.galbraithSvg !== "function") return '<p class="rmd-muted">The Galbraith plot could not be drawn.</p>';
+    var isRatio = !!RATIO_MEASURES[ap.measure];
+    var yLabel = isRatio ? ("Standardised log " + outcomeLabel(ap.measure) + " (log effect/SE)") : "Standardised effect (effect/SE)";
+    var h = [];
+    h.push('<div class="rmd-svg-scroll-container" data-rmd="sens-galbraith-plot">');
+    h.push(plots.galbraithSvg(data.points, {
+      theme: sensThemeName(),
+      effect: data.effect,
+      level: data.level,
+      measure: data.measure,
+      labelMap: sensLabelMap(ap.studies),
+      pointLabels: true,
+      title: "Galbraith plot",
+      subtitle: "Precision against standardised effect, with the pooled slope",
+      yLabel: yLabel
+    }));
+    h.push('</div>');
+    h.push('<p class="rmd-what-mean" data-rmd="sens-galbraith-help">How to read this: Galbraith plot (each dot is a study, placed by its precision and standardised effect). Dots close to the solid line agree with the pooled estimate; dots far outside the dashed band are the studies adding most heterogeneity.</p>');
+    h.push('<p class="rmd-muted">Pooled slope ' + fmtNum(data.effect, 3) + ' on the ' + esc(RATIO_MEASURES[ap.measure] ? "log" : "analysis") + ' scale, k = ' + data.k + '.</p>');
+    return h.join("");
+  }
+
   function funnelBlockHtml(fd, eggerRes, ap) {
     var plots = G.SMD_RESEARCH_PLOTS;
     if (!plots || typeof plots.funnelSvg !== "function") return '<p class="rmd-muted">The funnel plot could not be drawn.</p>';
     var dark = false;
     try { dark = document.body.classList.contains("v3-dark") || document.body.classList.contains("dark"); } catch (e) {}
+    var points = [], i, pt;
+    for (i = 0; i < (fd.points || []).length; i++) {
+      pt = fd.points[i];
+      points.push({ id: pt.id, label: sensLabel(ap.studies, pt.id), yi: pt.yi, se: pt.se });
+    }
     var h = [];
     h.push('<div class="rmd-svg-scroll-container" data-rmd="sens-funnel-plot">');
-    h.push(plots.funnelSvg(fd, { theme: dark ? "dark" : "light", title: "Funnel plot of pseudo-95% limits" }));
+    h.push(plots.funnelSvg({ points: points, fe: fd.fe, limits: fd.limits }, {
+      theme: dark ? "dark" : "light",
+      title: "Funnel plot of pseudo-95% limits",
+      xLabel: "Effect estimate (" + outcomeLabel(ap.measure) + ")",
+      yLabel: "Standard error",
+      pointLabels: true,
+      egger: eggerRes,
+      contourEnhanced: false
+    }));
     h.push('</div>');
-    h.push('<p class="rmd-muted">Plotted on the analysis scale (log scale for ratios). Asymmetry suggests small-study effects; it is not proof of publication bias.</p>');
+    h.push('<p class="rmd-what-mean" data-rmd="sens-funnel-help">How to read this: each dot is one study, and studies with more people sit higher up. If the dots are lopsided, small studies may differ from large ones, which suggests small-study effects but is not proof of publication bias.</p>');
     if (eggerRes) {
       h.push('<p class="rmd-muted" data-rmd="sens-egger-result">Egger test: intercept ' + fmtNum(eggerRes.est, 3) + ' (t = ' + fmtNum(eggerRes.t, 2) + ', df = ' + eggerRes.df + ', p ' + esc(fmtP(eggerRes.p)) + ').</p>');
     }
@@ -340,6 +417,7 @@
       };
     }
     if (kind === "loo") return { kind: kind, rows: engine.leaveOneOut(project) };
+    if (kind === "galbraith") return { kind: kind, data: engine.galbraith(project) };
     if (kind === "fixed") {
       return { kind: kind, result: engine.run({
         measure: project.measure, model: "fixed", test: "wald", level: project.level,
@@ -357,6 +435,7 @@
     if (!out) return;
     var ap = activeAnalysisProject(project, verifiedStudies);
     var looBtn = container.querySelector('[data-rmd="sens-loo"]');
+    var galbraithBtn = container.querySelector('[data-rmd="sens-galbraith"]');
     var fixedBtn = container.querySelector('[data-rmd="sens-fixed"]');
     var funnelBtn = container.querySelector('[data-rmd="sens-funnel"]');
     var eggerBtn = container.querySelector('[data-rmd="sens-egger"]');
@@ -364,7 +443,10 @@
       out.innerHTML = '<div class="rmd-banner rmd-banner-error" role="alert"><strong>' + esc((err && err.message) || "Could not run this check.") + '</strong></div>';
     }
     if (looBtn) looBtn.onclick = function () {
-      try { out.innerHTML = renderLooTable(analyzeSensitivity(ap, "loo").rows, ap); } catch (e) { fail(e); }
+      try { out.innerHTML = renderLooBlock(analyzeSensitivity(ap, "loo").rows, ap, activeResult); } catch (e) { fail(e); }
+    };
+    if (galbraithBtn) galbraithBtn.onclick = function () {
+      try { out.innerHTML = renderGalbraithBlock(analyzeSensitivity(ap, "galbraith").data, ap); } catch (e) { fail(e); }
     };
     if (fixedBtn) fixedBtn.onclick = function () {
       try { out.innerHTML = renderFixedTable(ap); } catch (e) { fail(e); }
@@ -664,241 +746,59 @@
     return h.join("\n");
   }
 
-  /* ==================== INLINE SVG FOREST PLOT ==================== */
-  function generateForestPlotSvg(result, manifest, studies) {
+  /* ==================== FOREST PLOT (shared builder) ==================== */
+  /* renderRunResultsHtml and the PNG export both go through this helper, so the
+   * screen, the DOCX and the exported image use one geometry implementation. */
+  function plotStudiesFor(studies, result, measure, level) {
     var engine = G.SMD_RESEARCH_ENGINE;
-    var measure = manifest.measure;
-    var isRatio = !!RATIO_MEASURES[measure];
     var weights = result.weights || [];
-
-    // Calculate individual study effects for plotting
-    var rows = [];
-    for (var i = 0; i < studies.length; i++) {
-      var s = studies[i];
-      var eff = null;
+    var out = [], i, s, eff;
+    for (i = 0; i < studies.length; i++) {
+      s = studies[i];
+      eff = null;
       try {
         if (s.inputs && s.inputs.events1 !== undefined) {
-          eff = engine.effectFromRaw(s.inputs, measure, manifest.level || 0.95);
+          eff = engine.effectFromRaw(s.inputs, measure, level || 0.95);
         } else if (s.inputs && s.inputs.effect !== undefined) {
           eff = engine.effectFromCI(s.inputs, measure);
         } else if (s.inputs && s.inputs.yi !== undefined) {
-          eff = engine.effectFromGeneric(s.inputs, measure, manifest.level || 0.95);
+          eff = engine.effectFromGeneric(s.inputs, measure, level || 0.95);
         }
       } catch (e) {
         eff = null;
       }
-      rows.push({
-        study: s,
+      out.push({
+        id: s.id,
+        label: s.label || ("Study " + (i + 1)),
+        inputs: s.inputs,
         calc: eff,
-        weight: weights[i] != null ? weights[i] : (100 / studies.length)
+        weight: weights[i] != null ? weights[i] : (100 / Math.max(1, studies.length))
       });
     }
+    return out;
+  }
 
-    // SVG Coordinate layout
-    var rowHeight = 28;
-    var topPadding = 50;
-    var bottomPadding = 75;
-    var totalHeight = topPadding + (rows.length * rowHeight) + bottomPadding;
-    var totalWidth = 1040;
-
-    // Column positions (wide enough that Data and Effect [CI] never overlap)
-    var colStudyX = 15;
-    var colDataX = 205;
-    var colEffectX = 390;
-    var plotLeft = 580;
-    var plotRight = 955;
-    var plotWidth = plotRight - plotLeft;
-    var colWeightX = 1025;
-
-    // X-Axis range determination (r.calc.effect / ciLower / ciUpper are already on display scale)
-    var minVal = Infinity, maxVal = -Infinity;
-    for (var j = 0; j < rows.length; j++) {
-      var r = rows[j];
-      if (r.calc && !r.calc.excluded) {
-        var lo = r.calc.ciLower;
-        var hi = r.calc.ciUpper;
-        var pt = (r.calc.effect != null && isFinite(r.calc.effect))
-          ? r.calc.effect
-          : (isRatio ? Math.exp(r.calc.yi) : r.calc.yi);
-        if (lo < minVal) minVal = lo;
-        if (hi > maxVal) maxVal = hi;
-        if (pt < minVal) minVal = pt;
-        if (pt > maxVal) maxVal = pt;
-      }
+  function generateForestPlotSvg(result, manifest, studies) {
+    var plots = G.SMD_RESEARCH_PLOTS;
+    if (!plots && typeof require === "function") {
+      try { plots = require("./research-plots.js"); } catch (e) { plots = null; }
     }
-
-    var pooledPt = isRatio ? Math.exp(result.pooled.effect) : result.pooled.effect;
-    var pooledLo = isRatio ? Math.exp(result.pooled.ciLower) : result.pooled.ciLower;
-    var pooledHi = isRatio ? Math.exp(result.pooled.ciUpper) : result.pooled.ciUpper;
-    if (pooledLo < minVal) minVal = pooledLo;
-    if (pooledHi > maxVal) maxVal = pooledHi;
-
-    // Default bounds with padding
-    if (isRatio) {
-      if (minVal > 0.1) minVal = 0.1;
-      if (maxVal < 10) maxVal = 10;
-      minVal = Math.max(0.05, minVal * 0.7);
-      maxVal = Math.min(20, maxVal * 1.4);
-    } else {
-      if (minVal > -1) minVal = -1;
-      if (maxVal < 1) maxVal = 1;
-      var pad = (maxVal - minVal) * 0.15;
-      minVal -= pad;
-      maxVal += pad;
+    var measure = manifest.measure;
+    var rows = plotStudiesFor(studies, result, measure, manifest.level);
+    var dark = false;
+    try { dark = document.body.classList.contains("v3-dark") || document.body.classList.contains("dark"); } catch (e) {}
+    if (plots && typeof plots.forestSvg === "function") {
+      return plots.forestSvg({
+        pooled: result.pooled,
+        predictionInterval: result.predictionInterval,
+        heterogeneity: result.heterogeneity,
+        weights: result.weights,
+        manifest: manifest,
+        subgroups: result.subgroups || manifest.subgroups,
+        studies: rows
+      }, { theme: dark ? "dark" : "light", width: 1040 });
     }
-
-    // Coordinate mapping functions
-    function xCoord(val) {
-      if (val == null || !isFinite(val)) return plotLeft + plotWidth / 2;
-      var t;
-      if (isRatio) {
-        var safeVal = Math.max(minVal, Math.min(maxVal, val));
-        t = (Math.log(safeVal) - Math.log(minVal)) / (Math.log(maxVal) - Math.log(minVal));
-      } else {
-        var safeVal2 = Math.max(minVal, Math.min(maxVal, val));
-        t = (safeVal2 - minVal) / (maxVal - minVal);
-      }
-      return plotLeft + t * plotWidth;
-    }
-
-    var nullVal = isRatio ? 1.0 : 0.0;
-    var nullX = xCoord(nullVal);
-    var pooledX = xCoord(pooledPt);
-
-    var svg = [];
-    svg.push('<svg class="rmd-forest-svg" viewBox="0 0 ' + totalWidth + ' ' + totalHeight + '" width="100%" height="' + totalHeight + '" xmlns="http://www.w3.org/2000/svg">');
-    svg.push('  <style>');
-    svg.push('    .rf-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; font-size: 12px; fill: currentColor; }');
-    svg.push('    .rf-hdr { font-weight: 600; font-size: 11.5px; fill: var(--rmd-mut, #5b607a); text-transform: uppercase; letter-spacing: 0.03em; }');
-    svg.push('    .rf-bold { font-weight: 600; }');
-    svg.push('    .rf-mono { font-family: ui-monospace, "SF Mono", monospace; font-size: 11.5px; }');
-    svg.push('    .rf-null-line { stroke: var(--rmd-line, #e5ddce); stroke-width: 1.5; stroke-dasharray: 4,3; }');
-    svg.push('    .rf-pool-line { stroke: var(--rmd-acc, #1b41bf); stroke-width: 1.2; stroke-dasharray: 2,2; opacity: 0.7; }');
-    svg.push('    .rf-axis-line { stroke: var(--rmd-mut, #5b607a); stroke-width: 1; }');
-    svg.push('    .rf-ci-line { stroke: var(--rmd-ink, #111c44); stroke-width: 1.8; stroke-linecap: round; }');
-    svg.push('    .rf-box { fill: var(--rmd-acc, #1b41bf); }');
-    svg.push('    .rf-diamond { fill: var(--rmd-acc, #1b41bf); stroke: var(--rmd-acc-dark, #142f8c); stroke-width: 1; }');
-    svg.push('  </style>');
-
-    // 1. Column Headers
-    var headerY = 25;
-    svg.push('  <text x="' + colStudyX + '" y="' + headerY + '" class="rf-hdr">Study</text>');
-    svg.push('  <text x="' + colDataX + '" y="' + headerY + '" class="rf-hdr">Data</text>');
-    svg.push('  <text x="' + colEffectX + '" y="' + headerY + '" class="rf-hdr">' + esc(measure) + ' [95% CI]</text>');
-    svg.push('  <text x="' + colWeightX + '" y="' + headerY + '" class="rf-hdr" text-anchor="end">Weight</text>');
-    svg.push('  <line x1="' + colStudyX + '" y1="' + (headerY + 10) + '" x2="' + (totalWidth - 15) + '" y2="' + (headerY + 10) + '" stroke="var(--rmd-line, #e5ddce)" stroke-width="1" />');
-
-    // 2. Reference line of no effect (dashed)
-    var plotTopY = topPadding - 10;
-    var plotBottomY = topPadding + (rows.length * rowHeight) + 15;
-    svg.push('  <line x1="' + nullX + '" y1="' + plotTopY + '" x2="' + nullX + '" y2="' + plotBottomY + '" class="rf-null-line" />');
-
-    // 3. Vertical dotted line passing through summary pooled estimate
-    svg.push('  <line x1="' + pooledX + '" y1="' + plotTopY + '" x2="' + pooledX + '" y2="' + (plotBottomY + 20) + '" class="rf-pool-line" />');
-
-    // 4. Study Rows
-    for (var k = 0; k < rows.length; k++) {
-      var row = rows[k];
-      var y = topPadding + (k * rowHeight);
-      var studyLabel = row.study.label || ("Study " + (k + 1));
-      if (studyLabel.length > 26) studyLabel = studyLabel.slice(0, 23) + "...";
-
-      // Study label
-      svg.push('  <text x="' + colStudyX + '" y="' + (y + 4) + '" class="rf-text rf-bold">' + esc(studyLabel) + '</text>');
-
-      // Data summary string
-      var dataStr = "";
-      if (row.study.inputs && row.study.inputs.events1 !== undefined) {
-        dataStr = row.study.inputs.events1 + "/" + row.study.inputs.n1 + " vs " + row.study.inputs.events2 + "/" + row.study.inputs.n2;
-      } else if (row.study.inputs && row.study.inputs.mean1 !== undefined) {
-        dataStr = row.study.inputs.mean1 + " vs " + row.study.inputs.mean2;
-      }
-      if (dataStr.length > 24) dataStr = dataStr.slice(0, 21) + "...";
-      svg.push('  <text x="' + colDataX + '" y="' + (y + 4) + '" class="rf-text rf-mono">' + esc(dataStr) + '</text>');
-
-      if (row.calc && !row.calc.excluded) {
-        var effPt = (row.calc.effect != null && isFinite(row.calc.effect))
-          ? row.calc.effect
-          : (isRatio ? Math.exp(row.calc.yi) : row.calc.yi);
-        var effLo = row.calc.ciLower;
-        var effHi = row.calc.ciUpper;
-
-        // Effect [CI] text
-        var effStr = fmtNum(effPt, 2) + " [" + fmtNum(effLo, 2) + ", " + fmtNum(effHi, 2) + "]";
-        svg.push('  <text x="' + colEffectX + '" y="' + (y + 4) + '" class="rf-text rf-mono">' + esc(effStr) + '</text>');
-
-        // Graphic: Horizontal CI line
-        var x1 = xCoord(effLo);
-        var x2 = xCoord(effHi);
-        svg.push('  <line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" class="rf-ci-line" />');
-
-        // Graphic: Square box proportional to study weight
-        var boxSize = Math.max(5, Math.min(22, 5 + Math.sqrt(row.weight || 1) * 3));
-        var boxX = xCoord(effPt) - (boxSize / 2);
-        var boxY = y - (boxSize / 2);
-        svg.push('  <rect x="' + boxX + '" y="' + boxY + '" width="' + boxSize + '" height="' + boxSize + '" class="rf-box" rx="1" />');
-
-        // Weight text
-        svg.push('  <text x="' + colWeightX + '" y="' + (y + 4) + '" class="rf-text rf-mono" text-anchor="end">' + fmtNum(row.weight, 1) + '%</text>');
-      } else {
-        svg.push('  <text x="' + colEffectX + '" y="' + (y + 4) + '" class="rf-text" fill="var(--rmd-mut)">Excluded</text>');
-        svg.push('  <text x="' + colWeightX + '" y="' + (y + 4) + '" class="rf-text rf-mono" text-anchor="end">0.0%</text>');
-      }
-    }
-
-    // 5. Divider before summary diamond
-    var summaryY = topPadding + (rows.length * rowHeight) + 12;
-    svg.push('  <line x1="' + colStudyX + '" y1="' + (summaryY - 8) + '" x2="' + (totalWidth - 15) + '" y2="' + (summaryY - 8) + '" stroke="var(--rmd-line, #e5ddce)" stroke-width="1" />');
-
-    // 6. Summary Diamond & Text
-    var summaryLabel = manifest.model === "fixed" ? "Fixed Effect Model" : "Random Effects Model (" + (manifest.model === "random_reml" ? "REML" : "DL") + ")";
-    svg.push('  <text x="' + colStudyX + '" y="' + (summaryY + 4) + '" class="rf-text rf-bold">' + esc(summaryLabel) + '</text>');
-
-    var poolStr = fmtNum(pooledPt, 2) + " [" + fmtNum(pooledLo, 2) + ", " + fmtNum(pooledHi, 2) + "]";
-    svg.push('  <text x="' + colEffectX + '" y="' + (summaryY + 4) + '" class="rf-text rf-mono rf-bold">' + esc(poolStr) + '</text>');
-    svg.push('  <text x="' + colWeightX + '" y="' + (summaryY + 4) + '" class="rf-text rf-mono rf-bold" text-anchor="end">100.0%</text>');
-
-    // Diamond polygon points
-    var dLeft = xCoord(pooledLo);
-    var dRight = xCoord(pooledHi);
-    var dCenter = xCoord(pooledPt);
-    var dTop = summaryY - 7;
-    var dBottom = summaryY + 7;
-    var diamondPoints = dLeft + "," + summaryY + " " + dCenter + "," + dTop + " " + dRight + "," + summaryY + " " + dCenter + "," + dBottom;
-    svg.push('  <polygon points="' + diamondPoints + '" class="rf-diamond" />');
-
-    // 7. X-Axis line and tick marks
-    var axisY = summaryY + 26;
-    svg.push('  <line x1="' + plotLeft + '" y1="' + axisY + '" x2="' + plotRight + '" y2="' + axisY + '" class="rf-axis-line" />');
-
-    // Ticks
-    var ticks = [];
-    if (isRatio) {
-      var candidateTicks = [0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0];
-      for (var t = 0; t < candidateTicks.length; t++) {
-        var tickVal = candidateTicks[t];
-        if (tickVal >= minVal * 0.95 && tickVal <= maxVal * 1.05) ticks.push(tickVal);
-      }
-    } else {
-      var step = (maxVal - minVal) / 4;
-      for (var s = minVal; s <= maxVal; s += step) {
-        ticks.push(s);
-      }
-    }
-
-    for (var u = 0; u < ticks.length; u++) {
-      var tv = ticks[u];
-      var tx = xCoord(tv);
-      svg.push('  <line x1="' + tx + '" y1="' + axisY + '" x2="' + tx + '" y2="' + (axisY + 4) + '" class="rf-axis-line" />');
-      svg.push('  <text x="' + tx + '" y="' + (axisY + 16) + '" class="rf-text rf-mono" text-anchor="middle" font-size="10.5">' + (isRatio ? (tv >= 1 ? tv.toFixed(0) : tv.toFixed(1)) : tv.toFixed(1)) + '</text>');
-    }
-
-    // Directional labels below axis
-    svg.push('  <text x="' + (plotLeft + 30) + '" y="' + (axisY + 32) + '" class="rf-text" font-size="10.5" fill="var(--rmd-mut)">&larr; Favors Intervention</text>');
-    svg.push('  <text x="' + (plotRight - 30) + '" y="' + (axisY + 32) + '" class="rf-text" font-size="10.5" fill="var(--rmd-mut)" text-anchor="end">Favors Control &rarr;</text>');
-
-    svg.push('</svg>');
-    return svg.join("\n");
+    throw new Error("The forest plot module is not loaded.");
   }
 
   /* ==================== CSV & MANIFEST EXPORT ==================== */
@@ -1288,6 +1188,8 @@
     exportForestPng: exportForestPng,
     generateForestPlotSvg: generateForestPlotSvg,
     analyzeSensitivity: analyzeSensitivity,
+    renderLooBlock: renderLooBlock,
+    renderGalbraithBlock: renderGalbraithBlock,
     activeAnalysisProject: activeAnalysisProject
   };
 

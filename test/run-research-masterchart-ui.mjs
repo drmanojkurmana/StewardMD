@@ -338,6 +338,8 @@ try {
   ok(/n = 200/.test(lgHead), 'logistic reports the analysed n');
   const lgTable = await text('.rmd-mc-table');
   ok(/ to /.test(lgTable) && /\(/.test(lgTable), 'OR cells carry confidence intervals');
+  ok(await ev(`!!document.querySelector('.rmd-coef-forest-svg')`), 'adjusted odds-ratio forest figure shown');
+  ok(/How to read this: each square is an adjusted odds ratio/.test(await text('.rmd-mc-screen')), 'OR forest has a plain how-to-read note');
   ok(await ev(`document.querySelectorAll('.rmd-mc-gloss').length >= 1`), 'od ratios explained in plain language');
   await shot('phone-390-logistic');
 
@@ -368,6 +370,57 @@ try {
   ok(await until(`/HbA1c/.test(document.querySelector('.rmd-manuscript-screen').innerText)`, 3000), 'earlier compare results still in the manuscript');
   ok(await ev(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`), 'no horizontal overflow at 1024px (manuscript)');
   await shot('ipad-1024-manuscript');
+
+  // 11b. Describe mode with n >= 6 draws distribution figures (box, histogram, bar).
+  await viewport(390, 844, true);
+  await sleep(200);
+  await ev(`(async()=>{
+    const rows=[];
+    for(let i=0;i<24;i++){ rows.push([String(20+i), i<14?'Male':'Female', (2+((i*7)%17)/10).toFixed(1)]); }
+    const saved={fileName:'Seeded series', sample:false, fromCasefiles:true,
+      columns:['Age','Sex','Troponin I'], rows,
+      types:{'Age':'numeric','Sex':'categorical','Troponin I':'numeric'},
+      varLabels:{}, varUnits:{}, valueLabels:{}, dataSource:{mode:'own'}};
+    await window.RMDStore.put('prj_mc_1','masterchart','chart', saved);
+    return 1;
+  })()`);
+  await ev(`SMD_RESEARCH.open({screen:'masterchart', describe:true});1`);
+  ok(await until(`!!document.querySelector('.rmd-box-svg')`, 8000), 'describe mode draws a box plot for a numeric column');
+  ok(await ev(`document.querySelectorAll('.rmd-hist-svg').length >= 1`), 'describe mode draws histograms');
+  ok(await ev(`document.querySelectorAll('.rmd-bar-svg').length >= 1`), 'describe mode draws a bar chart with 95% intervals');
+  ok(await ev(`document.querySelectorAll('.rmd-box-svg .bx-point').length > 0`), 'box plot shows one dot per patient');
+  ok(/How to read this: the box holds the middle half of patients/.test(await text('.rmd-mc-screen')), 'box plot has a plain how-to-read note');
+  ok(/How to read this: each bar counts patients in a range of values/.test(await text('.rmd-mc-screen')), 'histogram has a plain how-to-read note');
+  ok(/How to read this: each bar is the share of patients in that group/.test(await text('.rmd-mc-screen')), 'bar chart has a plain how-to-read note');
+  ok(await ev(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`), 'no horizontal overflow at 390px (descriptive figures)');
+  await shot('phone-390-descriptive-figures');
+  await viewport(1024, 1366, false);
+  await sleep(200);
+  ok(await ev(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`), 'no horizontal overflow at 1024px (descriptive figures)');
+  await shot('ipad-1024-descriptive-figures');
+  await viewport(390, 844, true);
+  await sleep(200);
+
+  // 11c. Linear regression draws an observed-vs-predictor scatter with the fit line and r.
+  await click('[data-rmd-mc="ask-another"]');
+  ok(await until(`!!document.querySelector('[data-rmd-mc-choice="linear"]')`, 3000), 'linear question offered for the seeded series');
+  await click('[data-rmd-mc-choice="linear"]');
+  ok(await until(`!!document.querySelector('#rmdMcOutcome')`, 3000), 'linear form shows the outcome picker');
+  ok(await setSelect('#rmdMcOutcome', 'Troponin I'), 'outcome set to Troponin I');
+  ok(await tick('predictors', 'Age'), 'Age ticked as a factor');
+  await click('[data-rmd-mc="run"]');
+  ok(await until(`!!document.querySelector('.rmd-scatter-svg')`, 8000), 'linear results draw a scatter with the fit line');
+  ok(await ev(`document.querySelectorAll('.rmd-scatter-svg .sc-fit').length === 1`), 'scatter carries one regression line');
+  ok(await ev(`/r = -?\\d/.test(document.querySelector('.rmd-scatter-svg').textContent)`), 'scatter shows Pearson r');
+  ok(/How to read this: each dot is one patient and the solid line is the regression fit/.test(await text('.rmd-mc-screen')), 'scatter has a plain how-to-read note');
+  ok(await ev(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`), 'no horizontal overflow at 390px (scatter)');
+  await shot('phone-390-linear-scatter');
+  await viewport(1024, 1366, false);
+  await sleep(200);
+  ok(await ev(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`), 'no horizontal overflow at 1024px (scatter)');
+  await shot('ipad-1024-linear-scatter');
+  await viewport(390, 844, true);
+  await sleep(200);
 
   // 12. Privacy + responsive + dash + page-error sweeps.
   await viewport(390, 844, true);

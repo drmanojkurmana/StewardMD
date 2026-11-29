@@ -100,7 +100,19 @@ const db = {
     { key: 'd2', judgment: 'low', quote: 'blinded', locator: { kind: 'manual', citation: 'Aronson 1948', page: '3', quote: 'blinded' } },
     { key: 'd3', judgment: 'low', quote: 'complete follow-up', locator: { kind: 'manual', citation: 'Aronson 1948', page: '4', quote: 'complete follow-up' } },
     { key: 'd4', judgment: 'low', quote: 'objective outcome', locator: { kind: 'manual', citation: 'Aronson 1948', page: '4', quote: 'objective outcome' } },
-    { key: 'd5', judgment: 'low', quote: 'pre-specified', locator: { kind: 'manual', citation: 'Aronson 1948', page: '5', quote: 'pre-specified' } } ] } } },
+    { key: 'd5', judgment: 'low', quote: 'pre-specified', locator: { kind: 'manual', citation: 'Aronson 1948', page: '5', quote: 'pre-specified' } } ] } },
+    'st_2:rob2': { self: { submitted: true, domains: [
+    { key: 'd1', judgment: 'low', quote: 'random sequence', locator: { kind: 'manual', citation: 'Ferguson 1949', page: '2', quote: 'random sequence' } },
+    { key: 'd2', judgment: 'low', quote: 'no deviations', locator: { kind: 'manual', citation: 'Ferguson 1949', page: '2', quote: 'no deviations' } },
+    { key: 'd3', judgment: 'some_concerns', quote: 'some missing data', locator: { kind: 'manual', citation: 'Ferguson 1949', page: '3', quote: 'some missing data' } },
+    { key: 'd4', judgment: 'low', quote: 'objective outcome', locator: { kind: 'manual', citation: 'Ferguson 1949', page: '3', quote: 'objective outcome' } },
+    { key: 'd5', judgment: 'low', quote: 'pre-specified', locator: { kind: 'manual', citation: 'Ferguson 1949', page: '4', quote: 'pre-specified' } } ] },
+    peer: { submitted: true, domains: [
+    { key: 'd1', judgment: 'low', quote: 'random sequence', locator: { kind: 'manual', citation: 'Ferguson 1949', page: '2', quote: 'random sequence' } },
+    { key: 'd2', judgment: 'low', quote: 'no deviations', locator: { kind: 'manual', citation: 'Ferguson 1949', page: '2', quote: 'no deviations' } },
+    { key: 'd3', judgment: 'some_concerns', quote: 'some missing data', locator: { kind: 'manual', citation: 'Ferguson 1949', page: '3', quote: 'some missing data' } },
+    { key: 'd4', judgment: 'low', quote: 'objective outcome', locator: { kind: 'manual', citation: 'Ferguson 1949', page: '3', quote: 'objective outcome' } },
+    { key: 'd5', judgment: 'low', quote: 'pre-specified', locator: { kind: 'manual', citation: 'Ferguson 1949', page: '4', quote: 'pre-specified' } } ] } } },
   robConflicts: [],
   dictionary: { version: 1, columns: [
     { column: 'study_id', label: 'Study ID', type: 'string', required: true },
@@ -543,6 +555,9 @@ try {
   await nav('rob');
   ok(await until(`!!document.querySelector('[data-rmd-domain="d1"]')`, 8000), 'RoB 2 domain forms render');
   ok(await ev(`document.querySelectorAll('[data-rmd-tool]').length === 4`), 'four tools offered (RoB 2, ROBINS-I, QUADAS-2, NOS)');
+  ok(await until(`!!document.querySelector('.rmd-rob-figures .smd-rob-traffic-svg') && !!document.querySelector('.rmd-rob-figures .smd-rob-summary-svg')`, 8000), 'RoB traffic-light and summary figures render across all assessed studies');
+  ok(await until(`/Ferguson 1949/.test(document.querySelector('.rmd-rob-figures').textContent)`, 3000), 'figures include every study with a submitted assessment');
+  ok(await until(`/each row is one study/.test(document.querySelector('.rmd-rob-figures').textContent) && /share of studies at each judgment/.test(document.querySelector('.rmd-rob-figures').textContent)`, 3000), 'each figure carries a plain-language how-to-read caption');
   ok(await until(`/Hidden until both assessors submit/.test(document.querySelector('.rmd-rob-summary-pane').textContent)`, 3000), 'blinded: peer assessment hidden before both submit');
   await shot('tablet-1024-rob-blinded');
   for (const d of ['d1', 'd2', 'd3', 'd4', 'd5']) {
@@ -554,6 +569,7 @@ try {
   ok(await until(`/conflict/.test(document.querySelector('#rmdScreenBody').textContent)`, 6000), 'disagreeing second assessment opens a conflict');
   ok(await until(`!(/Hidden until both assessors submit/.test(document.querySelector('.rmd-rob-summary-pane').textContent))`, 3000), 'after both submit the peer assessment becomes visible');
   ok(await until(`!!document.querySelector('.rmd-light')`, 3000), 'traffic-light summary renders');
+  ok(await until(`/Aronson 1948/.test(document.querySelector('.rmd-rob-figures').textContent)`, 6000), 'figures refresh after a new assessment is submitted');
   ok(await until(`!!document.querySelector('.rmd-rob-consensus')`, 3000), 'consensus form offered for the open conflict');
   for (const d of ['d1', 'd2', 'd3', 'd4', 'd5']) {
     await setVal(`[data-rmd-consensus="${d}"]`, 'low');
@@ -565,10 +581,13 @@ try {
   ok(await until(`/Showing consensus judgments/.test(document.querySelector('#rmdScreenBody').textContent)`, 3000), 'summary shows consensus judgments');
   await click('[data-rmd-tool="nos"]');
   ok(await until(`!!document.querySelector('[data-rmd-star="sel1:1"]')`, 5000), 'Newcastle-Ottawa renders star items');
+  ok(await until(`/records stars, not risk judgments/.test(document.querySelector('.rmd-rob-figures').textContent)`, 3000), 'NOS explains why judgment figures do not apply');
   await click('[data-rmd-tool="quadas2"]');
   ok(await until(`!!document.querySelector('[data-rmd-app="patient_selection"]')`, 5000), 'QUADAS-2 renders applicability concerns');
+  ok(await until(`/No submitted assessments/.test(document.querySelector('.rmd-rob-figures').textContent)`, 3000), 'a tool with no assessments shows an honest empty state');
   await click('[data-rmd-tool="rob2"]');
   await until(`!!document.querySelector('[data-rmd-domain="d1"]')`, 5000);
+  ok(await until(`!!document.querySelector('.rmd-rob-figures .smd-rob-traffic-svg')`, 6000), 'figures return when switching back to RoB 2');
   await shot('tablet-1024-rob-consensus');
 
   /* 4. Data import: dictionary, CSV checks, errors shown, versions, freeze */
