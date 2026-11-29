@@ -17,7 +17,7 @@
 
   /* ================= pure ================= */
   var PACKS = {
-    gojo: { id: "gojo", name: "Gojo", sub: "Reacts to every answer. Hollow Purple on a perfect set.", version: 2, approxBytes: 9444670 },
+    gojo: { id: "gojo", name: "Gojo", sub: "Reacts to every answer. Hollow Purple on a perfect set.", version: 3, approxBytes: 20398854 },
     tanjiro: { id: "tanjiro", name: "Tanjiro", sub: "Reacts to every answer. Water Breathing on a perfect set.", version: 2, approxBytes: 5190772 },
     zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "Reacts to every answer. Thunderclap and Flash on a perfect set.", version: 2, approxBytes: 31286756 },
     inosuke: { id: "inosuke", name: "Inosuke", sub: "Reacts to every answer. Beast Breathing on a perfect set.", version: 2, approxBytes: 31451314 },
@@ -48,6 +48,7 @@
   /* Where frame i of action meta goes: source rect in the atlas and the destination rect, so his shoes land on (fx, fy)
      at shoe width shoeW (all in canvas CSS px). */
   function frameRect(meta, i, fx, fy, shoeW) {
+    if (meta.order) i = meta.order[i % meta.order.length];   // a loop played forward then back (video packs)
     var g = meta.gutter || 0, col = i % meta.cols, row = Math.floor(i / meta.cols), f = meta.feet[i] || meta.feet[0];
     var s = shoeW / f[2];
     return { sx: col * (meta.w + g), sy: row * (meta.h + g), sw: meta.w, sh: meta.h, dx: fx - f[0] * s, dy: fy - f[1] * s, dw: meta.w * s, dh: meta.h * s };
@@ -231,14 +232,14 @@
         a = man.actions[play.name]; i = play.i++;
         if (i >= (play.end != null ? play.end : a.frames)) { var done = play.done; play = null; loopI = 0; if (done) done(); return tick(); }
         // one-shots a little quicker than the sheet's timing; the peak is held only slightly (it was 1.8x: sluggish)
-        ms = a.ms * 0.8 * (a.hold && i + 1 >= a.hold[0] && i + 1 <= a.hold[1] ? 1.25 : 1);
+        ms = a.rt ? a.ms : a.ms * 0.8 * (a.hold && i + 1 >= a.hold[0] && i + 1 <= a.hold[1] ? 1.25 : 1);
         draw(play.name, i, i === 0 ? 150 : ms * 0.6);
         if (i === (play.beat != null ? play.beat : beatFrame(a))) beat(play.wake ? "wake" : play.name);
       } else {
         if (!tens && !asleep && man.actions.sleep && Date.now() - lastInput > sleepMs) { sleep(); return tick(); }
         var n = loopName(); a = man.actions[n];
         if (n === "sleep") { var f0 = (a.loopFrom || 1) - 1, f1 = (a.loopTo || a.frames) - 1; i = f0 + (loopI++ % (f1 - f0 + 1)); }
-        else i = loopI++ % a.frames;
+        else i = loopI++ % (a.order ? a.order.length : a.frames);
         ms = a.ms;
         draw(n, i, i === 0 && !cur || (cur && cur.name !== n) ? 170 : ms * 0.7);
       }

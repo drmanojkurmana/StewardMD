@@ -28,6 +28,20 @@ and copies the sheets; continue at step 3. Gemini share links: download the zips
    a changed pack is a new `version` in the spec and in `PACKS` in `prep-mascot-pack.js`.
 6. Add the character to `PACKS` in `prep-mascot-pack.js` (name, line, version, approxBytes = manifest `bytes`).
 
+## From a video (best: real motion, 24 fps)
+
+One locked-camera take on a flat green screen, every action back to a neutral pose between (prompts:
+`~/Desktop/Gojo-Video-Prompts.md`). The spec gets a `video` block (crop that keeps the generator's watermark out, scale
+for the phone) and per action the 1-based video `frames` [first, last]; `key: "green"` (key on g - max(r, b), not the
+flat-colour key: a filmed screen is shaded), `despill`, `rt` (the video's own timing, no speed-up or held peak),
+`pingpong` for loops that do not join end to start. All actions share idle's shoe anchor (one camera).
+
+    uv run --with pillow python -I tools/mascot/video-sheets.py tools/mascot/gojo.json <video.mp4> <work>
+    uv run --with pillow python tools/mascot/pack.py <work>/spec.json --src <work> --out <pack> --report
+
+Gojo v3 (2026-11-29): 20 s video at 0.5 scale (figure ~390 px tall, above the ~340 device px it is drawn at),
+11 actions, 386 frames, 19.5 MB, SSIM >= 0.998. No sleep yet (the video's is a 1 s yawn): the player then stays in idle.
+
 ## Quality (owner 2026-11-29: "best quality possible compression, no compromise in quality of character")
 
 Frames keep the generator's own pixels (no resize; the phone scales once, on screen). Encoder chosen by measuring

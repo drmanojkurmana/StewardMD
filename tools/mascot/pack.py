@@ -45,7 +45,7 @@ def bg_of(rgb):
     return tuple(sorted(c[i] for c in cs)[2] for i in range(3))
 
 
-def key_alpha(rgb, lifted, edge=.05, corner=.2):
+def key_alpha(rgb, lifted, edge=.05, corner=.2, despill=False, green=False):
     """Final alpha = max(Vision's figure mask, colour key against the background). Key: 0 below a sum-of-channel
     distance of 30, opaque above 150, a ramp between (soft glows stay soft). Corners and an edge band: Vision only.
     Whole-image Pillow operations (a 512 px, 36-frame sheet is too slow pixel by pixel in Python)."""
@@ -63,6 +63,13 @@ def key_alpha(rgb, lifted, edge=.05, corner=.2):
     if corner:
         for box in [(0, 0, cx, cy), (w - cx, 0, w, cy), (0, h - cy, cx, h), (w - cx, h - cy, w, h)]: k.paste(0, box)
     A = ImageChops.lighter(lifted.getchannel("A"), k)
+    if green:
+        # a real green screen is shaded and noisy (video), so the distance key above picks up haze. Key on how green a
+        # pixel is instead: g - max(r, b) is ~85 on the screen and <= 0 on him (white, black, skin, purple, cyan glows);
+        # clear above 70, solid below 25, a ramp between for soft edges and glows.
+        R0, G0, B0 = rgb.split(); mx = ImageChops.lighter(R0, B0)
+        gd = ImageChops.subtract(G0, mx)   # clamps at 0
+        A = gd.point(lambda v: 255 if v <= 25 else 0 if v >= 70 else int(255 * (70 - v) / 45))
     # Unmix the sheet's background from every see-through pixel (glows, sparkles, soft edges): the sheet shows
     # C = a*F + (1-a)*B, so F = (C - (1-a)*B) / a. Without this a glow keeps the navy it was drawn on and looks muddy
     # on the light theme. Opaque pixels are unchanged.
@@ -70,7 +77,10 @@ def key_alpha(rgb, lifted, edge=.05, corner=.2):
         if ev:
             return ev(lambda e: e["convert"](e["min"](e["max"]((e["c"] * 255 - (255 - e["a"]) * bgc) / e["max"](e["a"], 1), 0), 255), "L"), c=c, a=A)
         return ImageMath.eval("convert(min(max((c*255-(255-a)*%d)/max(a,1),0),255),'L')" % bgc, c=c, a=A)
-    im = Image.merge("RGB", [unmix(ch, bgc) for ch, bgc in zip(rgb.split(), bg)]).convert("RGBA"); im.putalpha(A)
+    R, G, B = [unmix(ch, bgc) for ch, bgc in zip(rgb.split(), bg)]
+    # green screen: the screen's light spills onto his edges; green above max(red, blue) is spill, never his colour
+    if despill: G = ImageChops.darker(G, ImageChops.lighter(R, B))
+    im = Image.merge("RGB", [R, G, B]).convert("RGBA"); im.putalpha(A)
     return im
 
 
@@ -100,10 +110,10 @@ def cells_of(sheet, act):
         return [tuple(b) for b in act["boxes"]]
     cols, rows = act["grid"]
     cw, ch = sheet.width // cols, sheet.height // rows
-    return [(c * cw, r * ch, (c + 1) * cw, (r + 1) * ch) for r in range(rows) for c in range(cols)][: act.get("frames", cols * rows)]
+    return [(c * cw, r * ch, (c + 1) * cw, (r + 1) * ch) for r in range(rows) for c in range(cols)][: act.get("count", act.get("frames") if isinstance(act.get("frames"), int) else cols * rows)]
 
 
-def build_action(name, act, src_dir, tmp, cut):
+def build_action(name, act, src_dir, tmp, cut, shared=None):
     frames, lifts = [], []
     sheets = act["sheet"] if isinstance(act["sheet"], list) else [act["sheet"]]
     for si, sname in enumerate(sheets):
@@ -119,7 +129,7 @@ def build_action(name, act, src_dir, tmp, cut):
             lifted = Image.open(p_out).convert("RGBA")
             lifts.append(lifted.getchannel("A"))
             # keyEdge / keyCorner: sheets with panel borders or frame numbers need them (defaults); clean sheets set 0
-            frames.append(key_alpha(cell, lifted, act.get("keyEdge", .05), act.get("keyCorner", .2)))
+            frames.append(key_alpha(cell, lifted, act.get("keyEdge", .05), act.get("keyCorner", .2), act.get("despill", False), act.get("key") == "green"))
     # shoes per frame, by the action's alignment rule
     cols = act.get("grid", [5, 0])[0]
     measured = [feet(a) for a in lifts]
@@ -135,6 +145,11 @@ def build_action(name, act, src_dir, tmp, cut):
         ws = sorted(f[2] for f in measured if f); med = ws[len(ws) // 2]
         good = [k for k, f in enumerate(measured) if f and abs(f[2] - med) < med * 0.15]
         anchors = [measured[k] if k in good else measured[min(good, key=lambda g: abs(g - k))] for k in range(len(frames))]
+    elif shared is not None:
+        # one camera for the whole video: every action stands on the first action's shoes (idle, frame 1), so his size
+        # and spot never change between actions
+        if "feet" not in shared: shared["feet"] = measured[0]
+        anchors = [shared["feet"]] * len(frames)
     else:
         anchors = [measured[0]] * len(frames)
     # one crop box for the whole action: the union of everything drawn (alpha > 4), so frames stay registered
@@ -155,8 +170,11 @@ def build_action(name, act, src_dir, tmp, cut):
         "feet": [[round(a[0] - box[0], 1), round(a[1] - box[1], 1), round(a[2], 1)] for a in anchors],
         "ms": act.get("ms", 110), "loop": bool(act.get("loop")),
     }
+    if act.get("pingpong"): meta["order"] = list(range(len(frames))) + list(range(len(frames) - 2, 0, -1))
+    if act.get("rt"): meta["rt"] = True   # a video's own timing: the player neither speeds it up nor holds a peak
     if act.get("hold") == "auto":   # peak found from the frames: held a little, and the haptic lands on it
-        pk = auto_peak(frames); meta["hold"] = [max(1, pk - 1), min(len(frames), pk + 1)]; meta["beat"] = pk
+        pk = auto_peak(frames); meta["beat"] = pk
+        if not act.get("rt"): meta["hold"] = [max(1, pk - 1), min(len(frames), pk + 1)]
     elif act.get("hold"): meta["hold"] = act["hold"]
     if act.get("beat"): meta["beat"] = act["beat"]   # frame (1-based) where the action's haptic lands; else hold[0]
     if act.get("loopFrom"): meta["loopFrom"] = act["loopFrom"]; meta["loopTo"] = act["loopTo"]
@@ -192,10 +210,10 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     tmp = tempfile.mkdtemp(); cut = cutout_bin()
     man = {"id": spec["id"], "name": spec["name"], "version": spec["version"], "actions": {}}
-    total = 0
+    total = 0; shared = {} if "video" in spec else None
     for name, act in spec["actions"].items():
         if a.only and name not in a.only.split(","): continue
-        atlas, meta = build_action(name, act, a.src, tmp, cut)
+        atlas, meta = build_action(name, act, a.src, tmp, cut, shared)
         png = os.path.join(tmp, name + ".png"); atlas.save(png)
         w = os.path.join(tmp, name + ".webp"); encode(png, w, enc)
         h = hashlib.sha256(open(w, "rb").read()).hexdigest()[:10]

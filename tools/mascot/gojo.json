@@ -1,28 +1,175 @@
 {
  "id": "gojo",
  "name": "Gojo",
- "version": 2,
- "_sources": "Owner's image-generator sheets (2026-11-29), kept outside the repo: ~/Desktop/Gojo-Mascot-Assets/source/",
+ "version": 3,
+ "_sources": "Owner's Gemini video 2026-11-29 (gemini_generated_video_07170254.mp4, 720x1280, 24 fps, 20 s, green screen), kept outside the repo. tools/mascot/video-sheets.py cuts it; frames are 1-based video frames.",
+ "video": {
+  "crop": [
+   0,
+   80,
+   720,
+   980
+  ],
+  "scale": 0.5,
+  "fps": 24
+ },
  "actions": {
-  "idle":   { "sheet": "idle.png",   "grid": [4, 4], "align": "sheet", "ms": 115, "loop": true },
-  "right":  { "sheet": "right.png",  "grid": [4, 4], "align": "sheet", "ms": 120, "hold": [4, 6] },
-  "streak": { "sheet": "streak.png", "grid": [4, 2], "align": "sheet", "ms": 120, "hold": [4, 7] },
-  "wrong":  { "sheet": "wrong.png",  "grid": [4, 4], "align": "sheet", "ms": 140, "hold": [4, 6] },
-  "slump":  { "sheet": "slump.png",  "grid": [4, 2], "align": "sheet", "ms": 150, "hold": [4, 6] },
-  "tense":  { "sheet": "tense.png",  "grid": [4, 4], "align": "sheet", "ms": 115, "loop": true },
-  "panic":  { "sheet": "panic.png",  "grid": [5, 5], "align": "sheet", "ms": 115, "loop": true },
-  "timeup": { "sheet": "timeup.png", "grid": [5, 4], "align": "row",   "ms": 105, "hold": [6, 11] },
-  "newq":   { "sheet": "newq.png",   "grid": [5, 4], "align": "row",   "ms": 100, "hold": [6, 9] },
-  "hello":  { "sheet": "hello.png",  "grid": [5, 4], "align": "row",   "ms": 100, "hold": [6, 13] },
-  "sleep":  { "sheet": "sleep.png",  "grid": [5, 4], "align": "row",   "ms": 160, "loopFrom": 4, "loopTo": 10 },
-  "power":  { "sheet": ["power-1.png", "power-2.png"], "align": "frame", "ms": 95, "hold": [10, 16],
-              "boxes": [
-                [[0,0,400,400],[400,0,800,400],[800,0,1200,400],[1200,0,1600,400],[1600,0,2000,400],
-                 [0,400,400,800],[400,400,800,800],[800,400,1200,800],[1200,400,1600,800],[1600,400,2000,800],
-                 [0,800,490,1200],[490,800,980,1200],[980,800,1470,1200]],
-                [[0,0,448,448],[448,0,896,448],[896,0,1344,448],[1344,0,1792,448],
-                 [0,448,448,896],[448,448,896,896],[896,448,1344,896],[1344,448,1792,896],
-                 [0,896,448,1344],[448,896,896,1344],[896,896,1344,1344],[1344,896,1792,1344]]
-              ] }
+  "idle": {
+   "frames": [
+    1,
+    48
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "loop": true,
+   "pingpong": true,
+   "key": "green"
+  },
+  "hello": {
+   "frames": [
+    49,
+    76
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "newq": {
+   "frames": [
+    77,
+    108
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "right": {
+   "frames": [
+    109,
+    140
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "streak": {
+   "frames": [
+    146,
+    196
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "wrong": {
+   "frames": [
+    199,
+    229
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "slump": {
+   "frames": [
+    244,
+    270
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "tense": {
+   "frames": [
+    274,
+    296
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "loop": true,
+   "pingpong": true,
+   "key": "green"
+  },
+  "panic": {
+   "frames": [
+    316,
+    340
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "loop": true,
+   "pingpong": true,
+   "key": "green"
+  },
+  "timeup": {
+   "frames": [
+    361,
+    387
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "power": {
+   "frames": [
+    397,
+    458
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  }
  }
 }
