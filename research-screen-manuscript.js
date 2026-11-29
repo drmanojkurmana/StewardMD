@@ -4360,6 +4360,7 @@
       var label = surname ? (surname + (hasMany ? " et al." : "") + (year ? (" " + year) : "")) : "";
       return { year: year, label: label };
     }
+    var RAW_PREPRINT_JOURNAL_RE = /^(?:ppr|preprint)$/i;
     for (i = 0; i < references.length; i++) {
       var rf = references[i];
       var rTxt = typeof rf === "string" ? rf : ((rf && (rf.citation || rf.text || rf.title)) || "");
@@ -4375,14 +4376,17 @@
         if (rIds.pmid) refMetaByPmid[String(rIds.pmid)] = rMeta;
         if (rIds.doi) refMetaByDoi[String(rIds.doi).toLowerCase()] = rMeta;
       }
-      var rJrn = (rf && typeof rf === "object" && rf.journal) ? String(rf.journal) : journalFromCitationText(rTxt);
+      var rawRefJrn = (rf && typeof rf === "object" && rf.journal) ? String(rf.journal).trim() : "";
+      var parsedRefJrn = journalFromCitationText(rTxt);
+      var rJrn = (rawRefJrn && !RAW_PREPRINT_JOURNAL_RE.test(rawRefJrn))
+        ? rawRefJrn
+        : (parsedRefJrn || (RAW_PREPRINT_JOURNAL_RE.test(rawRefJrn) ? "Preprint" : ""));
       if (rJrn) {
         if (rIds.pmid) refJournalByPmid[String(rIds.pmid)] = rJrn;
         if (rIds.doi) refJournalByDoi[String(rIds.doi).toLowerCase()] = rJrn;
       }
     }
 
-    var RAW_PREPRINT_JOURNAL_RE = /^(?:ppr|preprint)$/i;
     function resolveJournalName(mRec, pmidVal, doiVal) {
       if (mRec) {
         var direct = mRec.journal || mRec.venue || (mRec.metadata && (mRec.metadata.journal || mRec.metadata.venue)) || "";
