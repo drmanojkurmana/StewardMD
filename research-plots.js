@@ -209,6 +209,40 @@
         }
       }
 
+      if (effPt == null && !s.excluded) {
+        var engRef = G.SMD_RESEARCH_ENGINE;
+        if (!engRef && typeof require === "function") {
+          try { engRef = require("./research-engine.js"); } catch (eEng) { engRef = null; }
+        }
+        var rawSrc = (s.inputs && typeof s.inputs === "object") ? s.inputs
+          : ((s.values && typeof s.values === "object") ? s.values : s);
+        if (engRef && rawSrc && !s.excluded) {
+          var fbCalc = null;
+          try {
+            if ((rawSrc.events1 !== undefined && rawSrc.n1 !== undefined && rawSrc.events2 !== undefined && rawSrc.n2 !== undefined) ||
+                (rawSrc.mean1 !== undefined && rawSrc.sd1 !== undefined && rawSrc.n1 !== undefined && rawSrc.mean2 !== undefined && rawSrc.sd2 !== undefined && rawSrc.n2 !== undefined)) {
+              fbCalc = engRef.effectFromRaw(rawSrc, measure, confLevel);
+            } else if (rawSrc.effect !== undefined && rawSrc.ciLower !== undefined && rawSrc.ciUpper !== undefined) {
+              fbCalc = engRef.effectFromCI(rawSrc, measure);
+            } else if (rawSrc.yi !== undefined) {
+              fbCalc = engRef.effectFromGeneric(rawSrc, measure, confLevel);
+            }
+          } catch (eFb) { fbCalc = null; }
+          if (fbCalc && !fbCalc.excluded) {
+            if (fbCalc.effect !== undefined && fbCalc.ciLower !== undefined && fbCalc.ciUpper !== undefined) {
+              effPt = fbCalc.effect;
+              effLo = fbCalc.ciLower;
+              effHi = fbCalc.ciUpper;
+            } else if (fbCalc.yi !== undefined) {
+              var fbSe = fbCalc.se !== undefined ? fbCalc.se : (fbCalc.vi ? Math.sqrt(fbCalc.vi) : 0);
+              effPt = isRatio ? Math.exp(fbCalc.yi) : fbCalc.yi;
+              effLo = isRatio ? Math.exp(fbCalc.yi - zCrit * fbSe) : (fbCalc.yi - zCrit * fbSe);
+              effHi = isRatio ? Math.exp(fbCalc.yi + zCrit * fbSe) : (fbCalc.yi + zCrit * fbSe);
+            }
+          }
+        }
+      }
+
       weightVal = weights[i] != null ? weights[i] : (s.weight != null ? s.weight : (100 / Math.max(1, rawStudies.length)));
       if (labelStr.length > 28) labelStr = labelStr.slice(0, 25) + "...";
       if (dataStr.length > 22) dataStr = dataStr.slice(0, 19) + "...";
@@ -1284,7 +1318,7 @@
     var headerHeight = 50;
 
     var numCols = toolDef.domains.length + 1; // domains + overall
-    var totalWidth = opts.width || Math.max(520, colStudyWidth + (numCols * colDomainWidth) + 30);
+    var totalWidth = opts.width || Math.max(590, colStudyWidth + (numCols * colDomainWidth) + 30);
 
     var legendHeight = 110 + (toolDef.domains.length * 16);
     var gridHeight = headerHeight + (studies.length * rowHeight);

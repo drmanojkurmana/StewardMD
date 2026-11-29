@@ -520,7 +520,7 @@ test("D3/D6 audit fixes: cited background PubMed refs enter References and pass 
   assert.equal(res.http, 200, JSON.stringify(res));
   const sysPrompt = String((llmCalls[0].opts && llmCalls[0].opts.system) || "");
   const userPrompt = String(llmCalls[0].parts[0].text || "");
-  assert.ok(sysPrompt.includes("Abstract, Results, and Discussion"), "system prompt instructs claim linking across Abstract, Results, and Discussion");
+  assert.ok(sysPrompt.includes("Results and Discussion"), "system prompt instructs claim linking in Results and Discussion without Abstract citations");
   assert.ok(userPrompt.includes("imprecision (serious: 95% CI crosses 1.0)"), "serious GRADE domain included");
   assert.equal(userPrompt.includes("risk of bias (no)"), false, "GRADE level='no' must not appear as a downgrade");
   assert.equal(userPrompt.includes("inconsistency (no)"), false, "GRADE level='no' must not appear as a downgrade");

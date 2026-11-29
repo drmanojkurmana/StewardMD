@@ -3452,7 +3452,18 @@
                 cNotes.push("Events per variable (EPV) = " + fmt(totalEv / rs.cox.coefficients.length, 1) + " (" + totalEv + " events / " + rs.cox.coefficients.length + " parameters).");
               }
               if (rs.cox.phTest && rs.cox.phTest.global) {
-                cNotes.push("Proportional hazards check (Schoenfeld): global chi-square = " + fmt(rs.cox.phTest.global.chisq, 2) + ", df = " + rs.cox.phTest.global.df + ", " + pStr(rs.cox.phTest.global.p) + ".");
+                var phFn = "Proportional hazards check (Schoenfeld): global chi-square = " + fmt(rs.cox.phTest.global.chisq, 2) + ", df = " + rs.cox.phTest.global.df + ", " + pStr(rs.cox.phTest.global.p);
+                var fnViolations = [];
+                if (rs.cox.phTest.terms && rs.cox.phTest.terms.length) {
+                  for (var pvi = 0; pvi < rs.cox.phTest.terms.length; pvi++) {
+                    var pvTerm = rs.cox.phTest.terms[pvi];
+                    if (pvTerm && pvTerm.p != null && pvTerm.p < 0.05) {
+                      fnViolations.push(termLabel(pvTerm.term) + " (chi-square = " + fmt(pvTerm.chisq, 2) + ", " + pStr(pvTerm.p) + ")");
+                    }
+                  }
+                }
+                if (fnViolations.length) phFn += "; term-level departure for " + fnViolations.join(", ");
+                cNotes.push(phFn + ".");
               }
               tables.push({
                 id: "cox",
