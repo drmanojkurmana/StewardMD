@@ -440,10 +440,12 @@
       inp = inputs[i];
       if (!inp || excluded[String(inp.id)]) continue;
       count++;
-      n1 = inp.values && Number(inp.values.n1);
-      n2 = inp.values && Number(inp.values.n2);
-      if (!inp.values || inp.values.n1 == null || inp.values.n2 == null || !isFinite(n1) || !isFinite(n2)) return undefined;
-      total += n1 + n2;
+      var rn1 = inp.values && (inp.values.n1 != null ? inp.values.n1 : inp.values.total1);
+      var rn2 = inp.values && (inp.values.n2 != null ? inp.values.n2 : inp.values.total2);
+      n1 = Number(rn1);
+      n2 = Number(rn2);
+      if (!inp.values || rn1 == null || rn2 == null || !isFinite(n1) || !isFinite(n2) || n1 <= 0 || n2 <= 0) return undefined;
+      total += Math.round(n1 + n2);
     }
     return count > 0 ? total : undefined;
   }
@@ -453,6 +455,9 @@
     if (!res) return undefined;
     if (res[field] !== undefined && res[field] !== null) return res[field];
     var measure = run.measure || (run.manifest && run.manifest.measure) || "";
+    if (field === "model") return res.model || run.model;
+    if (field === "test") return res.test || run.test;
+    if (field === "measure") return measure || undefined;
     var ratio = measure === "RR" || measure === "OR" || measure === "HR";
     var isRatio = ratio && res.scale !== "ratio";
     var pooled = res.pooled || {};

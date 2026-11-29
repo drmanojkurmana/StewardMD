@@ -24,7 +24,7 @@ const CASE_STUDY_RE = /case[-_\s]?(?:report|series)/i;
 export const PUBLICATION_CONSENT_MESSAGE =
   "Confirm the patient's written consent for publication first (Publication consent step).";
 const LOOSE_RE = /\{\{run:([^}]*)\}\}/g;
-const NUMBER_RE = /(?<![A-Za-z0-9_])\d+(?:\.\d+)?(?![A-Za-z0-9_])/g;
+const NUMBER_RE = /(?<![A-Za-z0-9_])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![A-Za-z0-9_])/g;
 const YEAR_RE = /^(?:19|20)\d{2}$/;
 const REVIEWER_RE = /\b\d+\s+(?:reviewers|assessors|screeners)\b|\b(?:reviewers|assessors|screeners)\s*(?:=|:)\s*\d+/gi;
 const THRESHOLD_RE = /\b(?:threshold|cutoff|alpha|significance level|type I error)\b[^.!?]{0,30}?\d+(?:\.\d+)?%?|\b(?:heterogeneity|I2|I\u00b2)\b[^.!?]{0,30}?\b(?:25|50|75)\s*%|\b(?:90|95|99)\s*%\s*(?:CI|confidence)\b|\b(?:fewer\s+than|less\s+than|at\s+least|minimum\s+of)\s+\d+\s+(?:studies|trials)\b|\bk\s*(?:<|<=|>|>=|=)\s*10\b|\b(?:RoB|ROB|QUADAS|ROBINS-I|GRADE|PRISMA|CONSORT|STROBE)\s*-?\s*(?:20\d{2}|[12])\b|\bDomain\s+[1-5]\b/gi;
@@ -36,6 +36,7 @@ const CLAIM_RE = /\b(?:reduc\w*|decreas\w*|increas\w*|improv\w*|worsen\w*|signif
 const WHETHER_RE = /\bwhether\b/i;
 const OBJECTIVE_RE = /\b(?:aim(?:s|ed)?|objective|purpose|we (?:sought|set out) to|this (?:review|study|analysis) (?:asks|examines|assesses|evaluates|addresses))\b/i;
 const CAUTION_RE = /\b(?:should\s+distinguish|distinguish\s+(?:a\s+)?(?:possible|potential)\s+\w+(?:\s+in\b[^.!?]*)?\s+from\s+evidence\s+of|should\s+not\s+be\s+(?:assumed|taken|treated|extrapolated|interpreted)\s+(?:to|as))\b/i;
+const NEG_METHOD_RE = /\b(?:do\s+not|does\s+not|did\s+not|cannot|could\s+not|unable\s+to)\s+(?:establish|prove|justify|confirm|demonstrate|support|exclude)\b|\blimit(?:ed|ing)\s+(?:statistical\s+)?power\s+to\s+detect\b/i;
 const DIR_DOWN_RE = /\b(?:reduc\w*|decreas\w*|lower(?:ed|ing|s)?|declin\w*)\b/i;
 const DIR_UP_RE = /\b(?:increas\w*|higher|elevat\w*|greater)\b/i;
 const SIG_NEG_RE = /\b(?:not|no|without|neither|nor|never)\s+(?:statistically\s+|clinically\s+|significantly\s+|reach\s+(?:statistical\s+)?|achieve\s+(?:statistical\s+)?)?significan\w*|\bfail(?:s|ed)?\s+to\s+reach\s+(?:statistical\s+)?significan\w*|\bdid\s+not\s+(?:reach|achieve|attain|show|demonstrate)\s+(?:statistical\s+)?significan\w*|\bdid\s+not\s+significantly\b|\bnon-?significan\w*|\bcross(?:ed|es|ing)?\s+(?:the\s+)?(?:null|unity|no\s+effect|1(?:\.0)?)\b|\binclud(?:e|es|ed|ing)\s+(?:the\s+)?(?:null|unity|no\s+effect|1(?:\.0)?)\b|\blimited\s+(?:statistical\s+)?power\s+to\s+detect\b|\b(?:cannot|could\s+not)\s+exclude\s+(?:a\s+)?(?:clinically\s+|statistically\s+)?significan\w*|\b(?:was|were|is|are)\s+not(?=\s*(?:[,;.]|$))/i;
@@ -133,6 +134,7 @@ function formatField(fieldPath, value) {
   if (typeof value === "string") {
     if (last === "model") return MODEL_LABELS[value] || value;
     if (last === "test") return TEST_LABELS[value] || value;
+    if (last === "measure") return value;
     return null;
   }
   if (typeof value !== "number" || !Number.isFinite(value)) return null;
@@ -185,8 +187,8 @@ export async function tokenTable(db, projectId, stored) {
  * inputs). The client resolver has always derived these; the export gate
  * needs the same view or it blocks a manuscript the app itself drafted. */
 function addRunMetadata(table, run, result) {
-  for (const field of ["model", "test"]) {
-    const v = result && result[field];
+  for (const field of ["model", "test", "measure"]) {
+    const v = (result && result[field]) || (run && run[field]);
     const key = run.id + "." + field;
     if (typeof v === "string" && v && !table[key]) table[key] = { value: v, runId: run.id, measure: run.measure, null: NULLS[run.measure] };
   }
@@ -336,9 +338,9 @@ const LIST_NUMBER_RE = /(?:^|\n)\s*\d+\.\s/g;
 /* A number carrying a measurement unit states a definition or a timepoint
  * ("500 mL", "24 hours", "10 mg"), not a result effect. */
 const UNIT_RE = /(?<![A-Za-z0-9_.])\d{1,3}(?:,\d{3})*(?:\.\d+)?\s*(?:mL|ml|millilit(?:re|er)s?|litres?|liters?|hours?|hrs?|h|minutes?|mins?|days?|weeks?|months?|kg|mg|µg|ug|mmHg|°C)\b/gi;
-const NUMBER_IN_TEXT_RE = /\d+(?:\.\d+)?/g;
+const NUMBER_IN_TEXT_RE = /(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g;
 function numericKey(token) {
-  const n = Number(token);
+  const n = Number(String(token).replace(/,/g, ""));
   return Number.isFinite(n) ? String(n) : null;
 }
 /* Numbers a human verified on the extraction screen are traceable evidence,
@@ -439,10 +441,19 @@ export async function verifiedEvidenceNumbers(db, projectId) {
       if (!run || !run.measure || !run.result_json) continue;
       const resObj = parseJson(run.result_json, {});
       const manObj = parseJson(run.manifest_json, {});
+      if (typeof resObj.k === "number" && Number.isFinite(resObj.k)) set.add(String(Math.round(resObj.k)));
+      if (Array.isArray(resObj.weights) && resObj.weights.length) set.add(String(resObj.weights.length));
+      if (resObj.pooled && typeof resObj.pooled.p === "number" && Number.isFinite(resObj.pooled.p)) {
+        addRoundedNumber(set, resObj.pooled.p);
+        if (resObj.pooled.p >= 0 && resObj.pooled.p < 0.001) set.add("0.001");
+      }
       const het = resObj && resObj.heterogeneity;
       if (het) {
         if (typeof het.p === "number" && Number.isFinite(het.p)) addRoundedNumber(set, het.p);
         if (typeof het.df === "number" && Number.isFinite(het.df)) set.add(String(Math.round(het.df)));
+        if (typeof het.q === "number" && Number.isFinite(het.q)) addRoundedNumber(set, het.q);
+        if (typeof het.i2 === "number" && Number.isFinite(het.i2)) addRoundedNumber(set, het.i2);
+        if (typeof het.tau2 === "number" && Number.isFinite(het.tau2)) addRoundedNumber(set, het.tau2);
         if (typeof het.q === "number" && typeof het.df === "number" && het.q > 0 && het.df > 0) {
           addRoundedNumber(set, Math.max(0, ((het.q - het.df) / het.q) * 100));
         }
@@ -659,30 +670,28 @@ export function gateManuscript(sections, references, table, opts) {
     }
     if (sectionGated(section, BRACKET_SECTIONS)) {
       const bracketLines = text.split(/\n+/);
-      let pushedBracket = false;
       for (const bLine of bracketLines) {
-        if (pushedBracket) break;
-        for (const bSent of bLine.split(SENTENCE_RE)) {
-          if (hasUnbalancedBrackets(bSent)) {
-            failures.push({
-              type: "unbalanced_brackets",
-              message: "A number statement in " + location + " has unbalanced brackets or parentheses.",
-              sectionId: sid,
-              location,
-            });
-            pushedBracket = true;
-            break;
-          }
+        if (hasUnbalancedBrackets(bLine)) {
+          failures.push({
+            type: "unbalanced_brackets",
+            message: "A number statement in " + location + " has unbalanced brackets or parentheses.",
+            sectionId: sid,
+            location,
+          });
+          break;
         }
       }
     }
     if (!requireRunTokens || !sectionGated(section, CLAIM_SECTIONS)) continue;
     for (const sentence of text.split(SENTENCE_RE)) {
       if (!CLAIM_RE.test(sentence)) continue;
-      const claimExempt = WHETHER_RE.test(sentence) || OBJECTIVE_RE.test(sentence) || CAUTION_RE.test(sentence);
+      const hasToken = new RegExp(TOKEN_RE.source).test(sentence);
+      const hasNum = new RegExp(NUMBER_RE.source).test(maskTokens(sentence));
+      const claimExempt = WHETHER_RE.test(sentence) || OBJECTIVE_RE.test(sentence) || CAUTION_RE.test(sentence) ||
+        (!hasToken && !hasNum && (SIG_NEG_RE.test(sentence) || NEG_METHOD_RE.test(sentence)));
       if (!claimExempt) {
         checks.claims.total++;
-        const linked = new RegExp(TOKEN_RE.source).test(sentence) || new RegExp(CITE_RE.source).test(sentence);
+        const linked = hasToken || new RegExp(CITE_RE.source).test(sentence);
         if (linked) checks.claims.linked++;
         else {
           checks.claims.unlinked++;

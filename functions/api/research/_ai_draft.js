@@ -426,7 +426,7 @@ function planProportionPctStrings(plan) {
 }
 function extractAllowedNumbers(chunks) {
   const out = new Set();
-  const re = /(?<![A-Za-z0-9_.])\d+(?:\.\d+)?%?/g;
+  const re = /(?<![A-Za-z0-9_.])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?/g;
   for (const raw of chunks || []) {
     const s = String(raw || "");
     if (!s) continue;
@@ -434,7 +434,9 @@ function extractAllowedNumbers(chunks) {
     re.lastIndex = 0;
     while ((m = re.exec(s)) !== null) {
       out.add(m[0]);
+      out.add(m[0].replace(/,/g, ""));
       out.add(m[0].replace(/%$/, ""));
+      out.add(m[0].replace(/[,%]/g, ""));
     }
   }
   return out;
@@ -450,14 +452,19 @@ function stripBareNumbers(text, allowedNumbers) {
     tokens.push(m);
     return "\u0000";
   });
-  const stripped = masked.replace(/(?<![A-Za-z0-9_.])\d+(?:\.\d+)?%?/g, (m, offset, str) => {
+  const stripped = masked.replace(/(?<![A-Za-z0-9_.])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?/g, (m, offset, str) => {
     /* Preserve standard hyphenated identifiers (e.g. COVID-19, SARS-CoV-2, IL-6). */
     if (offset >= 2 && /[A-Za-z]-$/.test(str.slice(0, offset))) return m;
-    if (allowedNumbers && (allowedNumbers.has(m) || allowedNumbers.has(m.replace(/%$/, "")))) return m;
+    if (allowedNumbers && (
+      allowedNumbers.has(m) ||
+      allowedNumbers.has(m.replace(/,/g, "")) ||
+      allowedNumbers.has(m.replace(/%$/, "")) ||
+      allowedNumbers.has(m.replace(/[,%]/g, ""))
+    )) return m;
     return "";
   });
   let i = 0;
-  return stripped.replace(/\u0000/g, () => tokens[i++] || "").replace(/\s{2,}/g, " ").trim();
+  return stripped.replace(/\u0000/g, () => tokens[i++] || "").replace(/[^\S\n]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
 }
 function normalizePairedRunTokens(text, measureByRunId) {
   const s = String(text || "");
@@ -706,7 +713,7 @@ function sanitizeDraftCitations(text, byKey) {
 }
 
 const BOILERPLATE_SENTENCE_RE = /[^.!?]*\bno additional protocol,\s*sample-size,\s*randomi[sz]ation or blinding[^.!?]*[.!?]?/gi;
-const OBS_PROSPERO_RE = /\bPROSPERO\s+registration\s*:[^.\n]*(?:\.|$)/gi;
+const OBS_PROSPERO_RE = /(?:\*{0,2}\b(?:PROSPERO|Protocol|Review|Trial)\s+registration\b\*{0,2}\s*:[^.\n]*(?:\.|$))/gi;
 
 function stripDraftBoilerplate(text) {
   return String(text || "").replace(BOILERPLATE_SENTENCE_RE, "").replace(/[^\S\n]{2,}/g, " ").trim();
@@ -725,16 +732,20 @@ function limitRepeatedSectionCitations(text, opts) {
     const dsToken = "[@" + datasetKey + "]";
     const escDs = datasetKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const dsRe = new RegExp("\\s*\\[@" + escDs + "\\]", "g");
-    if (sid === "abstract" || sid === "results") {
-      const statSentenceRe = /\b(?:OR|HR|RR|CI|log-rank|Schoenfeld|logistic|Cox|hazard|odds\s+ratio|chi-?square|unadjusted|adjusted)\b|\bp\s*[<=>]/i;
-      const dataIntroRe = /\b(?:dataset|data\s+source|reported\s+by|described\s+by|publicly\s+available|Chicco)\b/i;
-      const parts = out.split(/(?<=[.!?])\s+/);
-      out = parts.map((sent) => {
-        if (sent.indexOf(dsToken) >= 0 && statSentenceRe.test(sent) && !dataIntroRe.test(sent)) {
-          return sent.replace(dsRe, "");
-        }
-        return sent;
-      }).join(" ");
+    if (sid === "results") {
+      out = out.replace(dsRe, "");
+    } else if (sid === "abstract" || sid === "discussion" || sid === "conclusion") {
+      const statSentenceRe = /\b(?:OR|HR|RR|CI|log-rank|Schoenfeld|logistic|Cox|hazard|odds\s+ratio|chi-?square|unadjusted|adjusted|table\s*1|interquartile|IQR|median)\b|\bp\s*[<=>]/i;
+      const dataIntroRe = /\b(?:dataset|data\s+source|reported\s+by|described\s+by|publicly\s+available|derived\s+from|extracted\s+from|original\s+cohort|Chicco)\b/i;
+      out = out.split(/(\n+)/).map((chunk) => {
+        if (!chunk || /^\n+$/.test(chunk)) return chunk;
+        return chunk.split(/(?<=[.!?])\s+/).map((sent) => {
+          if (sent.indexOf(dsToken) >= 0 && statSentenceRe.test(sent) && !dataIntroRe.test(sent)) {
+            return sent.replace(dsRe, "");
+          }
+          return sent;
+        }).join(" ");
+      }).join("");
     }
     let seenDs = 0;
     out = out.replace(new RegExp("\\[@" + escDs + "\\]", "g"), (full) => {
@@ -2438,8 +2449,8 @@ function manuscriptExpandSys(isMeta) {
     : "Cite [@key] ONLY for external prior literature or once when identifying the dataset source; NEVER append the dataset source [@dataset_...] citation to sentences reporting or interpreting this study's own statistical comparisons or regression results. ";
   return "You expand the Introduction and Discussion sections of an academic medical manuscript. " +
     "Return ONLY JSON {sections:[{id:'introduction',heading:'Introduction',text:'...'},{id:'discussion',heading:'Discussion',text:'...'}]}. " +
-    "Introduction MUST be 300 to 500 words (aim for ~400 words). " +
-    "Discussion MUST be 800 to 1,200 words (aim for ~950 words). " +
+    "Introduction MUST be 300 to 500 words (aim for ~400 words), structured into 2 to 4 clear paragraphs separated by blank lines (\\n\\n). " +
+    "Discussion MUST be 800 to 1,200 words (aim for ~950 words), structured into 4 to 6 clear paragraphs separated by blank lines (\\n\\n) covering main findings, comparison with prior studies, strengths/limitations, and clinical/research implications. " +
     "Cite studies, dataset sources, and background references ONLY using the listed [@key] tokens. " +
     citeScope +
     "Never invent citations, numbers, or claims. Never write negative boilerplate.";
@@ -2454,6 +2465,7 @@ function buildManuscriptExpandPrompt(ctx) {
     (ctx.draftedResults ? "\nDrafted Results:\n" + String(ctx.draftedResults).slice(0, 3500) : "") +
     (ctx.initialDiscussion ? "\nInitial Discussion:\n" + String(ctx.initialDiscussion).slice(0, 2000) : "") +
     (ctx.prismaSummary ? "\n" + ctx.prismaSummary : "") +
+    (ctx.runSummaryLine ? "\n" + ctx.runSummaryLine : "") +
     (ctx.heterogeneityNote ? "\n" + ctx.heterogeneityNote : "") +
     (ctx.robSummary ? "\nRisk of bias: " + ctx.robSummary : "") +
     (ctx.gradeSummary ? "\nGRADE certainty: " + ctx.gradeSummary : "") +
@@ -2471,6 +2483,22 @@ function buildManuscriptSharedContext(bits, input, manuscriptRefsContext) {
   const titleText = asText(input.title || (bits.project && bits.project.title), 300);
   const studyType = asText(input.studyType || (bits.project && bits.project.study_type), 120);
   const question = asText(input.researchQuestion || (bits.project && bits.project.research_question), 1000);
+  const rid = bits.run && bits.run.id ? bits.run.id : "";
+  const partInfo = runParticipantInfo(bits.run, bits.studies);
+  const runN = partInfo.allReported ? partInfo.knownTotal : null;
+  const partPromptNote = runN != null
+    ? ("total pooled participants N = {{run:" + rid + ".n}}, ")
+    : (partInfo.knownTotal > 0
+      ? ("participant totals were not reported for all trials (known total across " + partInfo.reportedCount + " of " + partInfo.totalTrials + " trials with reported arm counts: " + partInfo.knownTotal + "; state 'participant totals were not reported for all trials' and report " + partInfo.knownTotal + " only for those " + partInfo.reportedCount + " trials), ")
+      : "participant totals were not reported for all trials (do not invent N), ");
+  const runSummaryLine = (bits.run && rid && tokens.length)
+    ? ("Saved primary meta-analysis run IS PRESENT (ALWAYS cite using these exact tokens in Abstract, Results, and Discussion; NEVER claim the pooled estimate is unavailable): " +
+        "k = {{run:" + rid + ".k}} pooled trials, " +
+        partPromptNote +
+        "measure = " + (bits.run.measure || "RR") + ", model = {{run:" + rid + ".model}}, test = {{run:" + rid + ".test}}, " +
+        "pooled estimate = {{run:" + rid + ".estimate}} (95% CI {{run:" + rid + ".ciLower}} to {{run:" + rid + ".ciUpper}}), " +
+        "Cochran's Q = {{run:" + rid + ".q}} (df = {{run:" + rid + ".df}}), REML I^2 = {{run:" + rid + ".i2}}%, tau^2 = {{run:" + rid + ".tau2}}.")
+    : "";
   const studyList = bits.studies.slice(0, 50)
     .map((s) => {
       const refKey = manuscriptRefsContext.studyKeyById.get(s.id) || s.id;
@@ -2533,6 +2561,7 @@ function buildManuscriptSharedContext(bits, input, manuscriptRefsContext) {
     mcContext,
     heterogeneityNote,
     feQBasedI2,
+    runSummaryLine,
   };
 }
 
@@ -2750,6 +2779,7 @@ export async function aiDraft(ctx, projectId, body) {
       draftedResults: asText(input.results, 4000),
       initialDiscussion: asText(input.discussion, 3000),
       prismaSummary: shared.prismaCtx.summaryText,
+      runSummaryLine: shared.runSummaryLine,
       heterogeneityNote: shared.heterogeneityNote,
       robSummary: shared.robCtx.summaryText,
       gradeSummary: shared.gradeCtx.summaryText,
@@ -2801,7 +2831,7 @@ export async function aiDraft(ctx, projectId, body) {
     const {
       tokens, titleText, studyType, question, studyList, otherIncludedList,
       datasetSourceLine, backgroundList, prismaCtx, robCtx, gradeCtx, sensCtx,
-      mcContext, heterogeneityNote,
+      mcContext, heterogeneityNote, runSummaryLine,
     } = shared;
     const robSummary = robCtx.summaryText;
     const gradeSummary = gradeCtx.summaryText;
@@ -2864,20 +2894,6 @@ export async function aiDraft(ctx, projectId, body) {
       "Never write that details were not provided when those fields are supplied below. " +
       numberRule +
       "Do not invent citations, patient identifiers, or unverified claims.";
-    const rid = bits.run && bits.run.id ? bits.run.id : "";
-    const partPromptNote = runN != null
-      ? ("total pooled participants N = {{run:" + rid + ".n}}, ")
-      : (partInfo.knownTotal > 0
-        ? ("participant totals were not reported for all trials (known total across " + partInfo.reportedCount + " of " + partInfo.totalTrials + " trials with reported arm counts: " + partInfo.knownTotal + "; state 'participant totals were not reported for all trials' and report " + partInfo.knownTotal + " only for those " + partInfo.reportedCount + " trials), ")
-        : "participant totals were not reported for all trials (do not invent N), ");
-    const runSummaryLine = (bits.run && rid && tokens.length)
-      ? ("Saved primary meta-analysis run IS PRESENT (ALWAYS cite using these exact tokens in Abstract, Results, and Discussion; NEVER claim the pooled estimate is unavailable): " +
-          "k = {{run:" + rid + ".k}} pooled trials, " +
-          partPromptNote +
-          "measure = {{run:" + rid + ".measure}}, model = {{run:" + rid + ".model}}, test = {{run:" + rid + ".test}}, " +
-          "pooled estimate = {{run:" + rid + ".estimate}} (95% CI {{run:" + rid + ".ciLower}} to {{run:" + rid + ".ciUpper}}), " +
-          "Cochran's Q = {{run:" + rid + ".q}} (df = {{run:" + rid + ".df}}), REML I^2 = {{run:" + rid + ".i2}}%, tau^2 = {{run:" + rid + ".tau2}}.")
-      : "";
     prompt = "Title: " + titleText +
       "\nStudy type: " + studyType +
       "\nResearch question: " + question +
@@ -2917,6 +2933,7 @@ export async function aiDraft(ctx, projectId, body) {
       mcContext,
       heterogeneityNote,
       prismaSummary: prismaCtx.summaryText,
+      runSummaryLine,
       robSummary,
       gradeSummary,
       sensSummary: sensCtx.summaryText,
@@ -3031,6 +3048,7 @@ export async function aiDraft(ctx, projectId, body) {
             draftedResults: pMap.get("results") || "",
             initialDiscussion: pMap.get("discussion") || "",
             prismaSummary: manuscriptDraftCtx.prismaSummary,
+            runSummaryLine: manuscriptDraftCtx.runSummaryLine,
             heterogeneityNote: manuscriptDraftCtx.heterogeneityNote,
             robSummary: manuscriptDraftCtx.robSummary,
             gradeSummary: manuscriptDraftCtx.gradeSummary,
@@ -3114,8 +3132,18 @@ export async function aiDraft(ctx, projectId, body) {
         let r = {};
         try { r = bits.run ? JSON.parse(bits.run.result_json || "{}") : {}; } catch (e) { r = {}; }
         const h = (r && r.heterogeneity) || {};
+        const p = (r && r.pooled) || {};
         const parts = [];
-        const q = Number(h.q), df = Number(h.df), hp = Number(h.p);
+        if (typeof r.k === "number" && Number.isFinite(r.k)) parts.push(String(Math.round(r.k)));
+        if (Array.isArray(r.weights) && r.weights.length) parts.push(String(r.weights.length));
+        if (typeof p.p === "number" && Number.isFinite(p.p)) {
+          parts.push(p.p.toFixed(1), p.p.toFixed(2), p.p.toFixed(3));
+        }
+        const q = Number(h.q), df = Number(h.df), hp = Number(h.p), i2 = Number(h.i2), tau2 = Number(h.tau2);
+        if (Number.isFinite(q)) parts.push(q.toFixed(2), String(q));
+        if (Number.isFinite(df)) parts.push(String(Math.round(df)));
+        if (Number.isFinite(i2)) parts.push(i2.toFixed(1) + "%", String(i2));
+        if (Number.isFinite(tau2)) parts.push(tau2.toFixed(2), tau2.toFixed(3), String(tau2));
         if (Number.isFinite(q) && q > 0 && Number.isFinite(df) && df > 0) {
           parts.push(Math.max(0, ((q - df) / q) * 100).toFixed(1) + "%");
         }
