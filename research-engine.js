@@ -743,7 +743,12 @@
         createdAt: project.createdAt, studies: byGroup[g].studies
       };
       res = run(sub);
-      results.push({ group: byGroup[g].group, k: inc, result: res });
+      results.push({
+        group: byGroup[g].group,
+        k: inc,
+        ids: byGroup[g].studies.map(function (s2) { return s2.id; }),
+        result: res
+      });
     }
     sumW = 0; sumWY = 0;
     for (i = 0; i < results.length; i++) {
@@ -804,6 +809,41 @@
       });
     }
     return out;
+  }
+
+  /* Galbraith radial plot DATA (no drawing). Each included study contributes
+   * x = 1/se (precision) and y = yi/se (standardised effect), the classic
+   * Galbraith (1988) axes. The reference line has slope pooled.effect; under
+   * homogeneity points scatter within +/- z of that line. The renderer draws
+   * only these stored numbers and never refits the model. */
+  function galbraith(project) {
+    var prep, inc, res, points, i;
+    prep = prepareProject(project);
+    inc = includedRows(prep.rows);
+    if (inc.length < 2) {
+      throw new Error("research: Galbraith plot needs at least two included studies (got " + inc.length + ")");
+    }
+    res = pool(inc, { model: prep.model, level: prep.level, test: prep.test });
+    points = [];
+    for (i = 0; i < inc.length; i++) {
+      points.push({
+        id: inc[i].id,
+        yi: inc[i].yi,
+        se: inc[i].se,
+        precision: 1 / inc[i].se,
+        standardised: inc[i].yi / inc[i].se
+      });
+    }
+    return {
+      points: points,
+      effect: res.pooled.effect,
+      se: res.pooled.se,
+      tau2: res.heterogeneity.tau2,
+      k: inc.length,
+      level: prep.level,
+      measure: prep.measure,
+      model: prep.model
+    };
   }
 
   /* Re-run excluding studies. Second argument is either an array of study ids
@@ -1109,6 +1149,7 @@
     normalQuantile: normalQuantile,
     subgroup: subgroup,
     leaveOneOut: leaveOneOut,
+    galbraith: galbraith,
     sensitivity: sensitivity,
     egger: egger,
     funnel: funnel,
