@@ -2179,6 +2179,485 @@
     return svg.join("\n");
   }
 
+  /* =========================================================================
+   * 11. DESCRIPTIVE FIGURES: histogramSvg, boxSvg, barSvg, scatterFitSvg
+   * All four are pure and take already-stored numbers. Quartiles use R type 7
+   * (the same rule as research-stats describe()), so a figure and the table
+   * beside it always agree.
+   * ========================================================================= */
+
+  function finiteValues(values) {
+    var out = [], i, n;
+    if (!values || typeof values.length !== "number") return out;
+    for (i = 0; i < values.length; i++) {
+      if (values[i] == null || values[i] === "") continue;
+      n = Number(values[i]);
+      if (isFinite(n)) out.push(n);
+    }
+    return out;
+  }
+
+  function sortedValues(values) {
+    var out = finiteValues(values);
+    out.sort(function (a, b) { return a - b; });
+    return out;
+  }
+
+  /* R quantile(type = 7) on an already sorted array. */
+  function quantileType7(sorted, p) {
+    var n = sorted.length;
+    if (!n) return null;
+    if (n === 1) return sorted[0];
+    var h = (n - 1) * p;
+    var lo = Math.floor(h);
+    var hi = Math.ceil(h);
+    return sorted[lo] + (h - lo) * (sorted[hi] - sorted[lo]);
+  }
+
+  function niceTicks(min, max, target) {
+    if (!(max > min)) return [min];
+    target = target || 5;
+    var raw = (max - min) / target;
+    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var norm = raw / mag;
+    var step = (norm <= 1 ? 1 : (norm <= 2 ? 2 : (norm <= 5 ? 5 : 10))) * mag;
+    var start = Math.ceil(min / step - 1e-9) * step;
+    var out = [], v;
+    for (v = start; v <= max + step * 1e-9; v += step) out.push(Math.round(v / step) * step);
+    return out.length ? out : [min, max];
+  }
+
+  function desFont(opts, colors, cls) {
+    return '    .' + cls + ' { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: ' + numOpt(opts.fontSize, 12) + 'px; fill: ' + colors.text + '; }';
+  }
+
+  function desDecimals(opts) {
+    return opts.decimals != null && isFinite(Number(opts.decimals)) ? Math.max(0, Math.min(6, Number(opts.decimals))) : 1;
+  }
+
+  function emptyFigureSvg(opts, message) {
+    opts = opts || {};
+    var width = opts.width || 640;
+    var height = opts.height || 160;
+    var colors = resolveColors(opts, opts.theme === "dark");
+    var svg = ['<svg class="smd-empty-figure rmd-empty-figure" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">'];
+    svg.push('  <rect width="100%" height="100%" fill="' + colors.bg + '" />');
+    svg.push('  <text x="' + (width / 2) + '" y="' + (height / 2 + 4) + '" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="' + numOpt(opts.fontSize, 12) + '" fill="' + colors.muted + '">' + esc(message) + '</text>');
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
+  function histogramSvg(values, opts) {
+    opts = opts || {};
+    var data = finiteValues(values);
+    if (!data.length) return emptyFigureSvg(opts, "No values to plot.");
+    var isDark = opts.theme === "dark";
+    var colors = resolveColors(opts, isDark);
+    var fontSize = numOpt(opts.fontSize, 12);
+    var decimals = desDecimals(opts);
+    var width = opts.width || 640;
+    var height = opts.height || 360;
+    var marginLeft = 64, marginRight = 20, marginTop = opts.title ? 48 : 28, marginBottom = 58;
+    var plotWidth = width - marginLeft - marginRight;
+    var plotHeight = height - marginTop - marginBottom;
+
+    var bins = opts.bins > 0 ? Math.floor(opts.bins) : Math.ceil(Math.log(data.length) / Math.LN2) + 1;
+    bins = Math.max(1, Math.min(bins, 60));
+    var min = Math.min.apply(null, data), max = Math.max.apply(null, data), i;
+    if (min === max) { min -= 0.5; max += 0.5; }
+    var binWidth = (max - min) / bins;
+    var counts = [];
+    for (i = 0; i < bins; i++) counts.push(0);
+    for (i = 0; i < data.length; i++) {
+      var idx = Math.floor((data[i] - min) / binWidth);
+      if (idx >= bins) idx = bins - 1;
+      if (idx < 0) idx = 0;
+      counts[idx] += 1;
+    }
+    var maxCount = Math.max.apply(null, counts);
+    var yTicks = niceTicks(0, maxCount, 4);
+    var yMax = Math.max(maxCount, yTicks[yTicks.length - 1] || maxCount);
+    var xTicks = niceTicks(min, max, 5);
+
+    function X(v) { return marginLeft + ((v - min) / (max - min)) * plotWidth; }
+    function Y(c) { return marginTop + plotHeight - (yMax > 0 ? (c / yMax) * plotHeight : 0); }
+
+    var svg = [];
+    svg.push('<svg class="smd-hist-svg rmd-hist-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('  <style>');
+    svg.push(desFont(opts, colors, "hs-text"));
+    svg.push('    .hs-axis { stroke: ' + colors.axis + '; stroke-width: 1.1; }');
+    svg.push('    .hs-bar { fill: ' + colors.box + '; stroke: ' + colors.bg + '; stroke-width: 0.8; }');
+    svg.push('  </style>');
+    if (colors.bg !== "none") svg.push('  <rect width="100%" height="100%" fill="' + colors.bg + '" />');
+    if (opts.title) svg.push('  <text x="14" y="24" class="hs-text" font-weight="600" font-size="' + (fontSize + 2) + '">' + esc(opts.title) + '</text>');
+
+    svg.push('  <line x1="' + marginLeft + '" y1="' + (marginTop + plotHeight) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + (marginTop + plotHeight) + '" class="hs-axis" />');
+    svg.push('  <line x1="' + marginLeft + '" y1="' + marginTop + '" x2="' + marginLeft + '" y2="' + (marginTop + plotHeight) + '" class="hs-axis" />');
+
+    for (i = 0; i < bins; i++) {
+      if (!counts[i]) continue;
+      var bx = X(min + i * binWidth);
+      var bw = X(min + (i + 1) * binWidth) - bx;
+      var by = Y(counts[i]);
+      svg.push('  <rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + Math.max(0.6, bw - 0.6).toFixed(1) + '" height="' + (marginTop + plotHeight - by).toFixed(1) + '" class="hs-bar" />');
+    }
+
+    for (i = 0; i < xTicks.length; i++) {
+      var tx = X(xTicks[i]);
+      svg.push('  <line x1="' + tx.toFixed(1) + '" y1="' + (marginTop + plotHeight) + '" x2="' + tx.toFixed(1) + '" y2="' + (marginTop + plotHeight + 5) + '" class="hs-axis" />');
+      svg.push('  <text x="' + tx.toFixed(1) + '" y="' + (marginTop + plotHeight + 18) + '" class="hs-text" font-size="' + (fontSize - 1) + '" text-anchor="middle">' + esc(fmtNum(xTicks[i], decimals)) + '</text>');
+    }
+    for (i = 0; i < yTicks.length; i++) {
+      var ty = Y(yTicks[i]);
+      svg.push('  <line x1="' + (marginLeft - 5) + '" y1="' + ty.toFixed(1) + '" x2="' + marginLeft + '" y2="' + ty.toFixed(1) + '" class="hs-axis" />');
+      svg.push('  <text x="' + (marginLeft - 9) + '" y="' + (ty + 4).toFixed(1) + '" class="hs-text" font-size="' + (fontSize - 1) + '" text-anchor="end">' + esc(String(Math.round(yTicks[i]))) + '</text>');
+    }
+    svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (height - 12) + '" class="hs-text" font-weight="600" text-anchor="middle">' + esc(opts.xLabel || "Value") + '</text>');
+    var rotY = marginTop + plotHeight / 2;
+    svg.push('  <text x="18" y="' + rotY + '" class="hs-text" font-weight="600" text-anchor="middle" transform="rotate(-90 18 ' + rotY + ')">' + esc(opts.yLabel || "Number of patients") + '</text>');
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
+  function boxSvg(groups, opts) {
+    opts = opts || {};
+    var raw = groups || [];
+    if (raw.length && typeof raw[0] !== "object") raw = [{ label: opts.label || "All values", values: raw }];
+    var prepared = [], i, g;
+    for (i = 0; i < raw.length; i++) {
+      g = raw[i] || {};
+      var vals = sortedValues(g.values);
+      if (!vals.length) continue;
+      var q1 = quantileType7(vals, 0.25);
+      var med = quantileType7(vals, 0.5);
+      var q3 = quantileType7(vals, 0.75);
+      var iqr = q3 - q1;
+      var loFence = q1 - 1.5 * iqr, hiFence = q3 + 1.5 * iqr;
+      var whislo = vals[0], whishi = vals[vals.length - 1], j;
+      for (j = 0; j < vals.length; j++) if (vals[j] >= loFence) { whislo = vals[j]; break; }
+      for (j = vals.length - 1; j >= 0; j--) if (vals[j] <= hiFence) { whishi = vals[j]; break; }
+      prepared.push({
+        label: g.label != null ? String(g.label) : "Group " + (i + 1),
+        values: vals, q1: q1, median: med, q3: q3, whislo: whislo, whishi: whishi, iqr: iqr
+      });
+    }
+    if (!prepared.length) return emptyFigureSvg(opts, "No values to plot.");
+
+    var isDark = opts.theme === "dark";
+    var colors = resolveColors(opts, isDark);
+    var fontSize = numOpt(opts.fontSize, 12);
+    var decimals = desDecimals(opts);
+    var width = opts.width || 640;
+    var height = opts.height || 360;
+    var marginLeft = 64, marginRight = 20, marginTop = opts.title ? 48 : 28, marginBottom = 58;
+    var plotWidth = width - marginLeft - marginRight;
+    var plotHeight = height - marginTop - marginBottom;
+
+    var yMin = Infinity, yMax = -Infinity;
+    for (i = 0; i < prepared.length; i++) {
+      yMin = Math.min(yMin, prepared[i].whislo, prepared[i].q1);
+      yMax = Math.max(yMax, prepared[i].whishi, prepared[i].q3);
+    }
+    var pad = (yMax - yMin) * 0.08 || 1;
+    yMin -= pad; yMax += pad;
+    var yTicks = niceTicks(yMin, yMax, 5);
+
+    function Y(v) { return marginTop + plotHeight - ((v - yMin) / (yMax - yMin)) * plotHeight; }
+    var groupWidth = plotWidth / prepared.length;
+    var half = Math.min(groupWidth * 0.26, 46);
+
+    var svg = [];
+    svg.push('<svg class="smd-box-svg rmd-box-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('  <style>');
+    svg.push(desFont(opts, colors, "bx-text"));
+    svg.push('    .bx-axis { stroke: ' + colors.axis + '; stroke-width: 1.1; }');
+    svg.push('    .bx-whisker { stroke: ' + colors.axis + '; stroke-width: 1.2; }');
+    svg.push('    .bx-box { fill: ' + colors.box + '; fill-opacity: 0.14; stroke: ' + colors.box + '; stroke-width: 1.4; }');
+    svg.push('    .bx-median { stroke: ' + colors.poolLine + '; stroke-width: 2; }');
+    svg.push('    .bx-point { fill: ' + colors.box + '; fill-opacity: 0.6; }');
+    if (opts.violin) svg.push('    .bx-violin { fill: ' + colors.box + '; fill-opacity: 0.12; stroke: ' + colors.box + '; stroke-width: 0.9; }');
+    svg.push('  </style>');
+    if (colors.bg !== "none") svg.push('  <rect width="100%" height="100%" fill="' + colors.bg + '" />');
+    if (opts.title) svg.push('  <text x="14" y="24" class="bx-text" font-weight="600" font-size="' + (fontSize + 2) + '">' + esc(opts.title) + '</text>');
+
+    svg.push('  <line x1="' + marginLeft + '" y1="' + (marginTop + plotHeight) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + (marginTop + plotHeight) + '" class="bx-axis" />');
+    svg.push('  <line x1="' + marginLeft + '" y1="' + marginTop + '" x2="' + marginLeft + '" y2="' + (marginTop + plotHeight) + '" class="bx-axis" />');
+    for (i = 0; i < yTicks.length; i++) {
+      var ty = Y(yTicks[i]);
+      svg.push('  <line x1="' + (marginLeft - 5) + '" y1="' + ty.toFixed(1) + '" x2="' + marginLeft + '" y2="' + ty.toFixed(1) + '" class="bx-axis" />');
+      svg.push('  <text x="' + (marginLeft - 9) + '" y="' + (ty + 4).toFixed(1) + '" class="bx-text" font-size="' + (fontSize - 1) + '" text-anchor="end">' + esc(fmtNum(yTicks[i], decimals)) + '</text>');
+    }
+
+    for (i = 0; i < prepared.length; i++) {
+      var st = prepared[i];
+      var center = marginLeft + (i + 0.5) * groupWidth;
+
+      if (opts.violin) {
+        var n = st.values.length;
+        var sum = 0, jv;
+        for (jv = 0; jv < n; jv++) sum += st.values[jv];
+        var mean = sum / n;
+        var ss = 0;
+        for (jv = 0; jv < n; jv++) ss += (st.values[jv] - mean) * (st.values[jv] - mean);
+        var sd = n > 1 ? Math.sqrt(ss / (n - 1)) : 0;
+        var iqrScale = st.iqr / 1.34;
+        var scale = sd > 0 && (!(iqrScale > 0) || sd < iqrScale) ? sd : iqrScale;
+        var bw = 0.9 * scale * Math.pow(n, -0.2);
+        if (!(bw > 0)) bw = (st.values[n - 1] - st.values[0]) / 10 || 1;
+        var gridN = 48, grid = [], dens = [], maxD = 0;
+        var gLo = Math.min(st.values[0], st.whislo), gHi = Math.max(st.values[n - 1], st.whishi);
+        for (jv = 0; jv < gridN; jv++) grid.push(gLo + (gHi - gLo) * (jv / (gridN - 1)));
+        for (jv = 0; jv < gridN; jv++) {
+          var d = 0;
+          for (var kv = 0; kv < n; kv++) {
+            var z = (grid[jv] - st.values[kv]) / bw;
+            d += Math.exp(-0.5 * z * z);
+          }
+          dens.push(d);
+          if (d > maxD) maxD = d;
+        }
+        var vpath = "";
+        for (jv = 0; jv < gridN; jv++) {
+          var vx = center + (maxD > 0 ? (dens[jv] / maxD) * half * 1.4 : 0);
+          vpath += (jv === 0 ? "M " : " L ") + vx.toFixed(1) + " " + Y(grid[jv]).toFixed(1);
+        }
+        for (jv = gridN - 1; jv >= 0; jv--) {
+          var vx2 = center - (maxD > 0 ? (dens[jv] / maxD) * half * 1.4 : 0);
+          vpath += " L " + vx2.toFixed(1) + " " + Y(grid[jv]).toFixed(1);
+        }
+        svg.push('  <path d="' + vpath + ' Z" class="bx-violin" />');
+      }
+
+      svg.push('  <line x1="' + center.toFixed(1) + '" y1="' + Y(st.whislo).toFixed(1) + '" x2="' + center.toFixed(1) + '" y2="' + Y(st.whishi).toFixed(1) + '" class="bx-whisker" />');
+      svg.push('  <line x1="' + (center - half * 0.5).toFixed(1) + '" y1="' + Y(st.whislo).toFixed(1) + '" x2="' + (center + half * 0.5).toFixed(1) + '" y2="' + Y(st.whislo).toFixed(1) + '" class="bx-whisker" />');
+      svg.push('  <line x1="' + (center - half * 0.5).toFixed(1) + '" y1="' + Y(st.whishi).toFixed(1) + '" x2="' + (center + half * 0.5).toFixed(1) + '" y2="' + Y(st.whishi).toFixed(1) + '" class="bx-whisker" />');
+      var boxTop = Y(st.q3), boxBottom = Y(st.q1);
+      svg.push('  <rect x="' + (center - half).toFixed(1) + '" y="' + boxTop.toFixed(1) + '" width="' + (half * 2).toFixed(1) + '" height="' + (boxBottom - boxTop).toFixed(1) + '" class="bx-box" />');
+      svg.push('  <line x1="' + (center - half).toFixed(1) + '" y1="' + Y(st.median).toFixed(1) + '" x2="' + (center + half).toFixed(1) + '" y2="' + Y(st.median).toFixed(1) + '" class="bx-median" />');
+
+      for (var p = 0; p < st.values.length; p++) {
+        var jitter = (((p * 37) % 101) / 100 - 0.5) * 2;
+        var px = center + jitter * half * 0.85;
+        svg.push('  <circle cx="' + px.toFixed(1) + '" cy="' + Y(st.values[p]).toFixed(1) + '" r="1.9" class="bx-point" />');
+      }
+
+      var lbl = st.label;
+      if (lbl.length > 16) lbl = lbl.slice(0, 14) + "...";
+      svg.push('  <text x="' + center.toFixed(1) + '" y="' + (marginTop + plotHeight + 18) + '" class="bx-text" font-size="' + (fontSize - 1) + '" text-anchor="middle">' + esc(lbl) + '</text>');
+    }
+
+    if (opts.yLabel) {
+      var rotY = marginTop + plotHeight / 2;
+      svg.push('  <text x="18" y="' + rotY + '" class="bx-text" font-weight="600" text-anchor="middle" transform="rotate(-90 18 ' + rotY + ')">' + esc(opts.yLabel) + '</text>');
+    }
+    if (opts.xLabel) svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (height - 12) + '" class="bx-text" font-weight="600" text-anchor="middle">' + esc(opts.xLabel) + '</text>');
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
+  function wilsonInterval(k, n, z) {
+    if (!(n > 0)) return null;
+    var p = k / n;
+    var denom = 1 + z * z / n;
+    var centre = (p + z * z / (2 * n)) / denom;
+    var half = (z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / denom;
+    return { p: p, lower: Math.max(0, centre - half), upper: Math.min(1, centre + half) };
+  }
+
+  /* Bar chart of stored counts (Wilson 95% interval) or of stored percentages
+   * with optional lower/upper. Values are on a 0 to 100 percent axis. */
+  function barSvg(rows, opts) {
+    opts = opts || {};
+    var isDark = opts.theme === "dark";
+    var colors = resolveColors(opts, isDark);
+    var fontSize = numOpt(opts.fontSize, 12);
+    var level = opts.level != null && opts.level > 0 && opts.level < 1 ? Number(opts.level) : 0.95;
+    var z = invNorm(0.5 + level / 2);
+    var data = [], i, row;
+    for (i = 0; i < (rows || []).length; i++) {
+      row = rows[i] || {};
+      var value = null, lower = null, upper = null;
+      if (row.count != null && row.total != null && Number(row.total) > 0) {
+        var ci = wilsonInterval(Number(row.count), Number(row.total), z);
+        if (ci) {
+          value = ci.p;
+          lower = ci.lower;
+          upper = ci.upper;
+        }
+      } else if (row.value != null && isFinite(Number(row.value))) {
+        value = Number(row.value) / 100;
+        lower = row.lower != null && isFinite(Number(row.lower)) ? Number(row.lower) / 100 : value;
+        upper = row.upper != null && isFinite(Number(row.upper)) ? Number(row.upper) / 100 : value;
+      }
+      if (value == null) continue;
+      if (lower == null || !isFinite(lower)) lower = value;
+      if (upper == null || !isFinite(upper)) upper = value;
+      data.push({ label: row.label != null ? String(row.label) : "Item " + (i + 1), value: value, lower: lower, upper: upper });
+    }
+    if (!data.length) return emptyFigureSvg(opts, "No groups to plot.");
+
+    var width = opts.width || 640;
+    var height = opts.height || 360;
+    var marginLeft = 64, marginRight = 20, marginTop = opts.title ? 48 : 28, marginBottom = 58;
+    var plotWidth = width - marginLeft - marginRight;
+    var plotHeight = height - marginTop - marginBottom;
+    var yMax = 1;
+    for (i = 0; i < data.length; i++) yMax = Math.max(yMax, data[i].upper);
+    yMax = Math.min(1, yMax * 1.08);
+    var yTicks = niceTicks(0, yMax, 4);
+    var top = Math.max(yMax, yTicks[yTicks.length - 1] || yMax);
+
+    function Y(v) { return marginTop + plotHeight - (v / top) * plotHeight; }
+    var bandWidth = plotWidth / data.length;
+    var barWidth = Math.min(bandWidth * 0.56, 72);
+
+    var svg = [];
+    svg.push('<svg class="smd-bar-svg rmd-bar-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('  <style>');
+    svg.push(desFont(opts, colors, "br-text"));
+    svg.push('    .br-axis { stroke: ' + colors.axis + '; stroke-width: 1.1; }');
+    svg.push('    .br-bar { fill: ' + colors.box + '; }');
+    svg.push('    .br-err { stroke: ' + colors.text + '; stroke-width: 1.3; }');
+    svg.push('  </style>');
+    if (colors.bg !== "none") svg.push('  <rect width="100%" height="100%" fill="' + colors.bg + '" />');
+    if (opts.title) svg.push('  <text x="14" y="24" class="br-text" font-weight="600" font-size="' + (fontSize + 2) + '">' + esc(opts.title) + '</text>');
+
+    svg.push('  <line x1="' + marginLeft + '" y1="' + (marginTop + plotHeight) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + (marginTop + plotHeight) + '" class="br-axis" />');
+    svg.push('  <line x1="' + marginLeft + '" y1="' + marginTop + '" x2="' + marginLeft + '" y2="' + (marginTop + plotHeight) + '" class="br-axis" />');
+    for (i = 0; i < yTicks.length; i++) {
+      var ty = Y(yTicks[i]);
+      svg.push('  <line x1="' + (marginLeft - 5) + '" y1="' + ty.toFixed(1) + '" x2="' + marginLeft + '" y2="' + ty.toFixed(1) + '" class="br-axis" />');
+      svg.push('  <text x="' + (marginLeft - 9) + '" y="' + (ty + 4).toFixed(1) + '" class="br-text" font-size="' + (fontSize - 1) + '" text-anchor="end">' + esc(fmtNum(yTicks[i] * 100, 0) + "%") + '</text>');
+    }
+
+    for (i = 0; i < data.length; i++) {
+      var center = marginLeft + (i + 0.5) * bandWidth;
+      var d = data[i];
+      var topY = Y(d.value), bottomY = Y(0);
+      svg.push('  <rect x="' + (center - barWidth / 2).toFixed(1) + '" y="' + topY.toFixed(1) + '" width="' + barWidth.toFixed(1) + '" height="' + Math.max(0.5, bottomY - topY).toFixed(1) + '" class="br-bar" />');
+      var upperY = Y(d.upper), lowerY = Y(d.lower);
+      svg.push('  <line x1="' + center.toFixed(1) + '" y1="' + upperY.toFixed(1) + '" x2="' + center.toFixed(1) + '" y2="' + lowerY.toFixed(1) + '" class="br-err" />');
+      var cap = Math.min(barWidth * 0.3, 12);
+      svg.push('  <line x1="' + (center - cap).toFixed(1) + '" y1="' + upperY.toFixed(1) + '" x2="' + (center + cap).toFixed(1) + '" y2="' + upperY.toFixed(1) + '" class="br-err" />');
+      svg.push('  <line x1="' + (center - cap).toFixed(1) + '" y1="' + lowerY.toFixed(1) + '" x2="' + (center + cap).toFixed(1) + '" y2="' + lowerY.toFixed(1) + '" class="br-err" />');
+      if (opts.showValues !== false) {
+        svg.push('  <text x="' + center.toFixed(1) + '" y="' + (upperY - 6).toFixed(1) + '" class="br-text" font-size="' + (fontSize - 1) + '" text-anchor="middle">' + esc(fmtNum(d.value * 100, 0) + "%") + '</text>');
+      }
+      var lbl = d.label;
+      if (lbl.length > 18) lbl = lbl.slice(0, 16) + "...";
+      svg.push('  <text x="' + center.toFixed(1) + '" y="' + (marginTop + plotHeight + 18) + '" class="br-text" font-size="' + (fontSize - 1) + '" text-anchor="middle">' + esc(lbl) + '</text>');
+    }
+    if (opts.yLabel) {
+      var rotY = marginTop + plotHeight / 2;
+      svg.push('  <text x="18" y="' + rotY + '" class="br-text" font-weight="600" text-anchor="middle" transform="rotate(-90 18 ' + rotY + ')">' + esc(opts.yLabel) + '</text>');
+    }
+    if (opts.xLabel) svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (height - 12) + '" class="br-text" font-weight="600" text-anchor="middle">' + esc(opts.xLabel) + '</text>');
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
+  /* Scatter with a least-squares fit line and Pearson r. Callers that already
+   * hold the model should pass opts.slope, opts.intercept and opts.r so the
+   * figure reuses the stored numbers instead of refitting. */
+  function scatterFitSvg(points, opts) {
+    opts = opts || {};
+    var data = [], i, pt;
+    for (i = 0; i < (points || []).length; i++) {
+      pt = points[i];
+      var x, y;
+      if (pt && typeof pt === "object" && Object.prototype.toString.call(pt) !== "[object Array]") {
+        x = pt.x; y = pt.y;
+      } else {
+        x = pt ? pt[0] : null; y = pt ? pt[1] : null;
+      }
+      x = Number(x);
+      y = Number(y);
+      if (isFinite(x) && isFinite(y)) data.push({ x: x, y: y });
+    }
+    if (!data.length) return emptyFigureSvg(opts, "No pairs to plot.");
+
+    var n = data.length;
+    var sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+    for (i = 0; i < n; i++) {
+      sx += data[i].x; sy += data[i].y;
+      sxx += data[i].x * data[i].x; syy += data[i].y * data[i].y;
+      sxy += data[i].x * data[i].y;
+    }
+    var denom = n * sxx - sx * sx;
+    var slope = opts.slope != null && isFinite(Number(opts.slope)) ? Number(opts.slope) : (denom !== 0 ? (n * sxy - sx * sy) / denom : 0);
+    var intercept = opts.intercept != null && isFinite(Number(opts.intercept)) ? Number(opts.intercept) : (sy - slope * sx) / n;
+    var r = opts.r != null && isFinite(Number(opts.r)) ? Number(opts.r) : (denom > 0 && n * syy - sy * sy > 0 ? (n * sxy - sx * sy) / Math.sqrt((n * sxx - sx * sx) * (n * syy - sy * sy)) : 0);
+
+    var isDark = opts.theme === "dark";
+    var colors = resolveColors(opts, isDark);
+    var fontSize = numOpt(opts.fontSize, 12);
+    var decimals = desDecimals(opts);
+    var width = opts.width || 640;
+    var height = opts.height || 360;
+    var marginLeft = 64, marginRight = 20, marginTop = opts.title ? 48 : 28, marginBottom = 58;
+    var plotWidth = width - marginLeft - marginRight;
+    var plotHeight = height - marginTop - marginBottom;
+
+    var xMin = Infinity, xMax = -Infinity, yMin = Infinity, yMax = -Infinity;
+    for (i = 0; i < n; i++) {
+      xMin = Math.min(xMin, data[i].x); xMax = Math.max(xMax, data[i].x);
+      yMin = Math.min(yMin, data[i].y); yMax = Math.max(yMax, data[i].y);
+    }
+    if (opts.fit !== false) {
+      yMin = Math.min(yMin, intercept + slope * xMin, intercept + slope * xMax);
+      yMax = Math.max(yMax, intercept + slope * xMin, intercept + slope * xMax);
+    }
+    if (xMin === xMax) { xMin -= 0.5; xMax += 0.5; }
+    if (yMin === yMax) { yMin -= 0.5; yMax += 0.5; }
+    var xPad = (xMax - xMin) * 0.05, yPad = (yMax - yMin) * 0.08;
+    xMin -= xPad; xMax += xPad; yMin -= yPad; yMax += yPad;
+    var xTicks = niceTicks(xMin, xMax, 5);
+    var yTicks = niceTicks(yMin, yMax, 5);
+
+    function X(v) { return marginLeft + ((v - xMin) / (xMax - xMin)) * plotWidth; }
+    function Y(v) { return marginTop + plotHeight - ((v - yMin) / (yMax - yMin)) * plotHeight; }
+
+    var svg = [];
+    svg.push('<svg class="smd-scatter-svg rmd-scatter-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('  <style>');
+    svg.push(desFont(opts, colors, "sc-text"));
+    svg.push('    .sc-axis { stroke: ' + colors.axis + '; stroke-width: 1.1; }');
+    svg.push('    .sc-point { fill: ' + colors.box + '; fill-opacity: 0.55; }');
+    svg.push('    .sc-fit { stroke: ' + colors.poolLine + '; stroke-width: 1.8; }');
+    svg.push('  </style>');
+    if (colors.bg !== "none") svg.push('  <rect width="100%" height="100%" fill="' + colors.bg + '" />');
+    if (opts.title) svg.push('  <text x="14" y="24" class="sc-text" font-weight="600" font-size="' + (fontSize + 2) + '">' + esc(opts.title) + '</text>');
+    if (opts.rLabel !== false) {
+      svg.push('  <text x="' + (width - 16) + '" y="' + (opts.title ? 24 : 18) + '" class="sc-text" font-size="' + fontSize + '" text-anchor="end" fill="' + colors.muted + '">r = ' + esc(fmtNum(r, 2)) + '</text>');
+    }
+
+    svg.push('  <line x1="' + marginLeft + '" y1="' + (marginTop + plotHeight) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + (marginTop + plotHeight) + '" class="sc-axis" />');
+    svg.push('  <line x1="' + marginLeft + '" y1="' + marginTop + '" x2="' + marginLeft + '" y2="' + (marginTop + plotHeight) + '" class="sc-axis" />');
+    for (i = 0; i < xTicks.length; i++) {
+      var tx = X(xTicks[i]);
+      svg.push('  <line x1="' + tx.toFixed(1) + '" y1="' + (marginTop + plotHeight) + '" x2="' + tx.toFixed(1) + '" y2="' + (marginTop + plotHeight + 5) + '" class="sc-axis" />');
+      svg.push('  <text x="' + tx.toFixed(1) + '" y="' + (marginTop + plotHeight + 18) + '" class="sc-text" font-size="' + (fontSize - 1) + '" text-anchor="middle">' + esc(fmtNum(xTicks[i], decimals)) + '</text>');
+    }
+    for (i = 0; i < yTicks.length; i++) {
+      var ty = Y(yTicks[i]);
+      svg.push('  <line x1="' + (marginLeft - 5) + '" y1="' + ty.toFixed(1) + '" x2="' + marginLeft + '" y2="' + ty.toFixed(1) + '" class="sc-axis" />');
+      svg.push('  <text x="' + (marginLeft - 9) + '" y="' + (ty + 4).toFixed(1) + '" class="sc-text" font-size="' + (fontSize - 1) + '" text-anchor="end">' + esc(fmtNum(yTicks[i], decimals)) + '</text>');
+    }
+
+    if (opts.fit !== false) {
+      svg.push('  <line x1="' + X(xMin).toFixed(1) + '" y1="' + Y(intercept + slope * xMin).toFixed(1) + '" x2="' + X(xMax).toFixed(1) + '" y2="' + Y(intercept + slope * xMax).toFixed(1) + '" class="sc-fit" />');
+    }
+    for (i = 0; i < n; i++) {
+      svg.push('  <circle cx="' + X(data[i].x).toFixed(1) + '" cy="' + Y(data[i].y).toFixed(1) + '" r="2.6" class="sc-point" />');
+    }
+    svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (height - 12) + '" class="sc-text" font-weight="600" text-anchor="middle">' + esc(opts.xLabel || "X") + '</text>');
+    var rotY = marginTop + plotHeight / 2;
+    svg.push('  <text x="18" y="' + rotY + '" class="sc-text" font-weight="600" text-anchor="middle" transform="rotate(-90 18 ' + rotY + ')">' + esc(opts.yLabel || "Y") + '</text>');
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
   function fmtPValue(p) {
     if (p == null || !isFinite(p)) return "";
     if (p < 0.001) return "<0.001";
@@ -2200,7 +2679,13 @@
     kmSvg: kmSvg,
     residualSvg: residualSvg,
     qqSvg: qqSvg,
-    coefficientForestSvg: coefficientForestSvg
+    coefficientForestSvg: coefficientForestSvg,
+    histogramSvg: histogramSvg,
+    boxSvg: boxSvg,
+    barSvg: barSvg,
+    scatterFitSvg: scatterFitSvg,
+    quantileType7: quantileType7,
+    wilsonInterval: wilsonInterval
   };
 
   if (typeof module !== "undefined" && module.exports) {

@@ -364,3 +364,92 @@ test("coefficientForestSvg: linear coefficients use a zero null line and signed 
   assert.match(svg, /-0\.50 \(-1\.20 to 0\.20\)/);
   assert.match(svg, /Estimate \(95% CI\)/);
 });
+
+test("boxSvg: R type-7 quartiles match the describe table, points and a violin outline", () => {
+  const values = [23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61];
+  const d = STATS.describe(values, "numeric");
+  assert.equal(PLOTS.quantileType7(values.slice().sort((a, b) => a - b), 0.25), d.q1);
+  assert.equal(PLOTS.quantileType7(values.slice().sort((a, b) => a - b), 0.5), d.median);
+  assert.equal(PLOTS.quantileType7(values.slice().sort((a, b) => a - b), 0.75), d.q3);
+
+  const svg = PLOTS.boxSvg([{ label: "Age", values }], { title: "Spread of Age", yLabel: "Age", violin: true });
+  assertWellFormedSvg(svg);
+  assert.equal((svg.match(/class="bx-point"/g) || []).length, values.length);
+  assert.equal((svg.match(/class="bx-box"/g) || []).length, 1);
+  assert.equal((svg.match(/class="bx-median"/g) || []).length, 1);
+  assert.equal((svg.match(/class="bx-violin"/g) || []).length, 1);
+  assert.match(svg, /Spread of Age/);
+  assert.match(svg, />Age</);
+
+  const plain = PLOTS.boxSvg(values, {});
+  assertWellFormedSvg(plain);
+  assert.doesNotMatch(plain, /bx-violin/);
+});
+
+test("histogramSvg: Sturges/default bins, every value counted and labelled axes", () => {
+  const values = [23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61];
+  const svg = PLOTS.histogramSvg(values, { title: "Distribution of Age", xLabel: "Age", yLabel: "Number of patients", bins: 4 });
+  assertWellFormedSvg(svg);
+  assert.equal((svg.match(/class="hs-bar"/g) || []).length, 4);
+  assert.match(svg, /Distribution of Age/);
+  assert.match(svg, /Number of patients/);
+
+  // With all counts in one bin the y axis must still be positive and single-bar.
+  const one = PLOTS.histogramSvg([5, 5, 5, 5], { bins: 3 });
+  assertWellFormedSvg(one);
+  assert.equal((one.match(/class="hs-bar"/g) || []).length, 1);
+});
+
+test("barSvg: Wilson 95% interval from stored counts and percentage labels", () => {
+  const ci = PLOTS.wilsonInterval(15, 20, 1.959964);
+  assert.ok(Math.abs(ci.lower - 0.5312991206074114) < 1e-12);
+  assert.ok(Math.abs(ci.upper - 0.8881382993000237) < 1e-12);
+
+  const svg = PLOTS.barSvg([
+    { label: "Male", count: 15, total: 20 },
+    { label: "Female", count: 5, total: 20 }
+  ], { title: "Share in each group: Sex", yLabel: "Percent of patients" });
+
+  assertWellFormedSvg(svg);
+  assert.equal((svg.match(/class="br-bar"/g) || []).length, 2);
+  assert.equal((svg.match(/class="br-err"/g) || []).length, 6, "one line plus two caps per bar");
+  assert.match(svg, /75%/);
+  assert.match(svg, /25%/);
+
+  const errs = [...svg.matchAll(/<line x1="([\d.]+)" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)" class="br-err" \/>/g)];
+  assert.ok(Number(errs[0][2]) < Number(errs[0][3]), "upper limit is above the lower limit on the SVG");
+});
+
+test("scatterFitSvg: OLS line and Pearson r from points, or stored model values when given", () => {
+  const pts = [[1, 2], [2, 4], [3, 5], [4, 8]];
+  const svg = PLOTS.scatterFitSvg(pts, { title: "X vs Y", xLabel: "X", yLabel: "Y" });
+  assertWellFormedSvg(svg);
+  assert.equal((svg.match(/class="sc-point"/g) || []).length, 4);
+  assert.equal((svg.match(/class="sc-fit"/g) || []).length, 1);
+
+  // Closed-form Pearson r for these four pairs.
+  const xs = [1, 2, 3, 4], ys = [2, 4, 5, 8];
+  const mx = 2.5, my = 4.75;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < 4; i++) {
+    sxy += (xs[i] - mx) * (ys[i] - my);
+    sxx += (xs[i] - mx) ** 2;
+    syy += (ys[i] - my) ** 2;
+  }
+  const r = sxy / Math.sqrt(sxx * syy);
+  assert.match(svg, new RegExp("r = " + r.toFixed(2).replace(".", "\\.")));
+
+  const stored = PLOTS.scatterFitSvg(pts, { slope: 2, intercept: 1, r: 0.9 });
+  assert.match(stored, /r = 0\.90/);
+});
+
+test("linear regression stores complete-case predictor values aligned with the response", () => {
+  const rows = [["1", "2.0"], ["2", ""], ["3", "6.0"], ["4", "8.2"]];
+  const res = STATS.linear(rows, ["x", "y"], "y", ["x"], { x: "numeric", y: "numeric" }, {});
+  assert.equal(res.n, 3);
+  assert.deepEqual(res.predictorValues.x, [1, 3, 4]);
+  assert.deepEqual(res.response, [2, 6, 8.2]);
+  for (let i = 0; i < res.n; i++) {
+    assert.ok(Math.abs(res.fitted[i] + res.residuals[i] - res.response[i]) < 1e-12);
+  }
+});

@@ -635,6 +635,8 @@
                 coefficients: res.coefficients,
                 n: res.n,
                 dropped: res.dropped || 0,
+                predictors: res.predictors,
+                predictorValues: res.predictorValues,
                 response: res.response,
                 fitted: res.fitted,
                 residuals: res.residuals,

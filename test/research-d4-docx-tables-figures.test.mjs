@@ -335,9 +335,39 @@ test("Master Chart DOCX adds residual and normal Q-Q figures for linear regressi
   });
   assert.equal(built.tables.length, 1);
   assert.equal(built.tables[0].id, "linear");
-  assert.deepEqual(Array.from(built.figureSvgs.map((f) => f.id)), ["linear_residuals", "linear_qq"]);
+  assert.deepEqual(Array.from(built.figureSvgs.map((f) => f.id)), ["linear_residuals", "linear_qq", "linear_scatter"]);
   assert.match(built.figureSvgs[0].svg, /class="rs-point"/);
   assert.match(built.figureSvgs[1].svg, /class="qq-ref"/);
+  assert.match(built.figureSvgs[2].svg, /class="sc-fit"/);
   assert.match(built.figureSvgs[0].caption, /Residuals versus fitted values/);
   assert.match(built.figureSvgs[1].caption, /Normal Q-Q plot/);
+  assert.match(built.figureSvgs[2].caption, /with the regression line \(r = /);
+});
+
+test("Master Chart DOCX adds descriptive box, histogram and bar figures with 95% intervals", () => {
+  const { ctx } = bootManuscriptEnv();
+  const mc = ctx.SMD.screens.masterchart;
+  const vals = [];
+  for (let i = 0; i < 24; i++) vals.push(20 + i);
+  const built = mc._buildDocxTablesAndFigures({
+    describe: {
+      kind: "describe",
+      data: {
+        n: 24,
+        rule: "median-mean",
+        items: [],
+        common: [],
+        plots: {
+          numeric: [{ name: "Age", values: vals }],
+          categorical: [{ name: "Sex", total: 24, counts: [{ level: "Male", n: 14, pct: 58.3 }, { level: "Female", n: 10, pct: 41.7 }] }]
+        }
+      }
+    }
+  });
+  assert.equal(built.figureSvgs.length, 3);
+  assert.deepEqual(Array.from(built.figureSvgs.map((f) => f.id)), ["describe_box_0", "describe_hist_0", "describe_bar_0"]);
+  assert.match(built.figureSvgs[0].svg, /class="bx-violin"/);
+  assert.match(built.figureSvgs[1].svg, /class="hs-bar"/);
+  assert.match(built.figureSvgs[2].svg, /class="br-err"/);
+  assert.match(built.figureSvgs[2].caption, /95% confidence intervals/);
 });
