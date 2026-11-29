@@ -819,3 +819,130 @@ test("A1/A2/D3: autoAddStudies handles PPH acronym, US spelling, primary outcome
   assert.match(llmCalls[0].opts.system, /2 to 4 clear paragraphs separated by blank lines/);
   assert.match(llmCalls[0].opts.system, /4 to 6 clear paragraphs separated by blank lines/);
 });
+
+test("Plan10 pre-deploy polish: Call 1 keeps bare pooled CI numbers, manuscript hydrates serverStudies for run.n, and PRISMA 23a matches Cochrane review", { skip: SKIP }, async () => {
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", { title: "TXA meta", studyType: "systematic_review" });
+  const pid = created.project.id;
+  const db = env.RESEARCH_DB._db;
+  const now = Date.now();
+  db.prepare("INSERT INTO research_runs (id,project_id,measure,model,test,level,result_json,manifest_json,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .run("r_reml2", pid, "RR", "random_reml", "knha", 0.95,
+      JSON.stringify({
+        k: 4,
+        model: "random_reml",
+        test: "knha",
+        pooled: { effect: Math.log(0.83), ciLower: Math.log(0.64), ciUpper: Math.log(1.07), p: 0.097 },
+        heterogeneity: { i2: 0, tau2: 0, q: 4.40, df: 3, p: 0.221 },
+        weights: [2, 3, 40, 55],
+      }),
+      JSON.stringify({ inputs: [{ id: "st_1" }] }), "u-alice", now);
+
+  llmResponder = async () => JSON.stringify({
+    title: "TXA meta-analysis",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Pooled RR {{run:r_reml2.estimate}} (95% CI {{run:r_reml2.ciLower}} to {{run:r_reml2.ciUpper}})." },
+      { id: "introduction", heading: "Introduction", text: "Intro." },
+      { id: "methods", heading: "Methods", text: "Methods." },
+      { id: "results", heading: "Results", text: "Results RR {{run:r_reml2.estimate}} (95% CI {{run:r_reml2.ciLower}} to {{run:r_reml2.ciUpper}})." },
+      { id: "discussion", heading: "Discussion", text: "The pooled RR of 0.83 (95% CI 0.64 to 1.07) remained uncertain." },
+    ],
+  });
+  const drafted = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { studyType: "systematic_review" },
+  });
+  assert.equal(drafted.http, 200);
+  const discText = drafted.draft.sections.find((s) => s.id === "discussion").text;
+  assert.match(discText, /0\.83 \(95% CI 0\.64 to 1\.07\)/, "Call 1 stripBareNumbers keeps pooled REML RR and CI bounds");
+
+  // Client loadManuscript hydrates serverStudies so {{run:id.n}} resolves after reload
+  const ctx = { console, setTimeout, clearTimeout, setInterval, clearInterval };
+  ctx.window = ctx; ctx.globalThis = ctx;
+  ctx.SMD = {
+    store: {
+      getState: () => ({ runs: {}, studies: {} }),
+      getActiveProject: () => ({ id: "p_rel", serverId: "p_rel", title: "TXA", studyType: "systematic_review" }),
+      getProject: () => ({ id: "p_rel", serverId: "p_rel", title: "TXA", studyType: "systematic_review" }),
+    },
+    api: {
+      request: async (_method, path) => {
+        if (path.endsWith("/manuscript")) {
+          return {
+            manuscript: {
+              version: 2,
+              status: "draft",
+              sections: [{ id: "results", heading: "Results", text: "Total {{run:r_n.n}} participants across {{run:r_n.k}} trials." }],
+              references: [],
+            },
+          };
+        }
+        if (path.endsWith("/manuscript/versions")) return { versions: [] };
+        if (path.includes("/runs?")) {
+          return {
+            runs: [{
+              id: "r_n",
+              measure: "RR",
+              manifest: { inputs: [{ id: "st_a", values: { effect: 0.83, ciLower: 0.68, ciUpper: 1.01 } }] },
+              result: { weights: [100], pooled: { effect: Math.log(0.83) } },
+            }],
+          };
+        }
+        if (path.includes("/studies?")) {
+          return {
+            studies: [{ id: "st_a", inputs: { events1: 156, n1: 1921, events2: 188, n2: 1918 } }],
+          };
+        }
+        return null;
+      },
+    },
+    p2: {},
+    ai: { state: () => ({}), barHtml: () => "", noteHtml: () => "", bind: () => {}, clearNote: () => {} },
+  };
+  ctx.SMD_RESEARCH = ctx.SMD;
+  ctx.document = {
+    head: { appendChild() {} },
+    createElement: () => ({ id: "", textContent: "", style: {}, setAttribute() {} }),
+    querySelector: () => null,
+    getElementById: () => null,
+    addEventListener() {},
+    removeEventListener() {},
+  };
+  createContext(ctx);
+  runInContext(read("research-screen-manuscript.js"), ctx, { filename: "research-screen-manuscript.js" });
+  const m = ctx.SMD.screens.manuscript;
+  const host = { innerHTML: "", querySelector: () => null, querySelectorAll: () => [] };
+  m.render(host);
+  for (let i = 0; i < 40 && !m._getState().manuscript; i++) {
+    await new Promise((r) => setTimeout(r, 10));
+  }
+  const nTok = m._resolveToken("r_n", "n");
+  assert.equal(nTok.resolved, true);
+  assert.equal(nTok.formatted, "3839");
+
+  // PRISMA 23a matches "A prior Cochrane review" directly with Discussion pointer
+  const chkCtx = { window: {}, console };
+  chkCtx.window = chkCtx; chkCtx.globalThis = chkCtx;
+  createContext(chkCtx);
+  runInContext(read("research-checklist.js"), chkCtx, { filename: "research-checklist.js" });
+  const CHECK = chkCtx.SMD_RESEARCH_CHECKLIST;
+  const prisma23a = {
+    id: "prisma2020",
+    name: "PRISMA 2020",
+    sections: [{
+      title: "Discussion",
+      items: [{ num: "23a", topic: "Discussion", text: "Interpret in light of other evidence.", projectField: "manuscript" }],
+    }],
+  };
+  const snap23a = {
+    manuscript: {
+      sections: [{
+        heading: "Discussion",
+        text: "Main findings paragraph.\n\nA prior Cochrane review evaluated TXA after vaginal birth and informs these results.",
+      }],
+    },
+  };
+  const filled23a = CHECK.fill(prisma23a, snap23a);
+  assert.equal(filled23a.items[0].status, "auto");
+  assert.deepEqual(JSON.parse(JSON.stringify(filled23a.items[0].pointer)), { section: "Discussion", paragraph: 1 });
+});

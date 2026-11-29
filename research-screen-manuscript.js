@@ -366,6 +366,7 @@
     missingManuscriptBlocked: false,
     saveNotice: null,
     serverRuns: {},
+    serverStudies: {},
     phoneTab: "sections", /* "sections" | "detail" | "approve" */
     lastRange: null,
     ai: null,
@@ -1350,14 +1351,17 @@
       /* Saved runs are server data; hydrate them so a manuscript drafted in an
        * earlier session can still resolve its {{run:...}} tokens after reload. */
       var pRuns = SMD.api ? SMD.api.request("GET", base + "/runs?limit=50").catch(function () { return null; }) : Promise.resolve(null);
-      return Promise.all([pMan, pVers, pRuns]);
+      var pStudies = SMD.api ? SMD.api.request("GET", base + "/studies?limit=100").catch(function () { return null; }) : Promise.resolve(null);
+      return Promise.all([pMan, pVers, pRuns, pStudies]);
     }).then(function (res) {
       if (!res || mySeq !== seq) return;
       st.loading = false;
       var manRes = res && res[0];
       var versRes = res && res[1];
       var runsRes = res && res[2];
+      var studiesRes = res && res[3];
       st.serverRuns[st.projectId] = (runsRes && runsRes.runs) || [];
+      st.serverStudies[st.projectId] = (studiesRes && studiesRes.studies) || [];
       if (manRes && manRes.manuscript) {
         manuscriptMissing[mpid] = false;
         st.manuscript = manRes.manuscript;
