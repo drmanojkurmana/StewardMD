@@ -1187,7 +1187,9 @@
           el = host.querySelector('[data-doc-words="' + sub.id + '"]');
           if (el) el.textContent = words + (words === 1 ? " word" : " words");
         }
-        total += secWords;
+        if (!/^(references|bibliography|appendix|supplementary|tables|figures)\b/i.test(trim(sec.title || sec.id))) {
+          total += secWords;
+        }
         el = host.querySelector('[data-doc-sec-words="' + sec.id + '"]');
         if (el) el.textContent = secWords + (secWords === 1 ? " word" : " words");
       }

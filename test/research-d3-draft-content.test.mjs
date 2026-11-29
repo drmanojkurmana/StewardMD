@@ -840,4 +840,26 @@ test("D6 fixes: preserves Appendix newline separation and strips PROSPERO regist
   assert.equal(resMeta.http, 200, JSON.stringify(resMeta));
   const app = resMeta.draft.sections.find((s) => s.id === "appendix");
   assert.ok(app && app.text.includes("Appendix A. Full Database Search Strategies\n") && app.text.includes("\n\nAppendix B. Characteristics of Included Studies\n"), "Appendix keeps newline separation: " + JSON.stringify(app && app.text));
+
+  // Observational manuscript_expand instructs model NOT to repeat [@dataset_...] after internal findings
+  llmCalls.length = 0;
+  llmResponder = async () => JSON.stringify({
+    sections: [
+      { id: "introduction", heading: "Introduction", text: words(320, "intro") },
+      { id: "discussion", heading: "Discussion", text: words(820, "disc") },
+    ],
+  });
+  const expRes = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_expand",
+    input: {
+      title: "Heart failure cohort mortality",
+      studyType: "cohort",
+      datasetSource: { citation: "Chicco D, Jurman G. 2020.", doi: "10.1186/s12911-020-1023-5", pmid: "32013925" },
+      introduction: "Short intro",
+      discussion: "Short disc",
+    },
+  });
+  assert.equal(expRes.http, 200, JSON.stringify(expRes));
+  assert.ok(llmCalls[0].opts.system.includes("NEVER append the dataset source [@dataset_...]"), llmCalls[0].opts.system);
+  assert.ok(!llmCalls[0].parts[0].text.includes("PRISMA 2020 selection flow"), llmCalls[0].parts[0].text);
 });

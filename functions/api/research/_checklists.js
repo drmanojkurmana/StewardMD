@@ -270,13 +270,20 @@ export async function checklistSnapshot(ctx, projectId) {
     .bind(projectId).all()).results || [];
   const verifiedById = new Map();
   let incRecByStudy = new Map();
+  const qualIncluded = [];
   try {
     const incRows = (await db.prepare(
       "SELECT rep.study_id, rec.id AS record_id, rec.source, rec.external_id, rec.title, rec.authors_json, rec.year, rec.doi, rec.metadata_json " +
       "FROM research_reports rep JOIN research_records rec ON rec.id=rep.record_id " +
       "WHERE rep.project_id=? AND (rep.status='included' OR rep.study_id IS NOT NULL)"
     ).bind(projectId).all()).results || [];
-    for (const r of incRows) if (r.study_id) incRecByStudy.set(r.study_id, r);
+    for (const r of incRows) {
+      if (r.study_id) incRecByStudy.set(r.study_id, r);
+      else {
+        const qCite = shortRecordCitation(r) || r.title || r.record_id;
+        if (qCite) qualIncluded.push({ citation: qCite, year: r.year || null });
+      }
+    }
   } catch {}
   for (const st of verifiedStudies) {
     verifiedById.set(st.id, st);
@@ -307,6 +314,7 @@ export async function checklistSnapshot(ctx, projectId) {
     extItems.push(item);
   }
   if (extItems.length) snapshot.extractions = extItems;
+  if (qualIncluded.length) snapshot.includedStudies = qualIncluded;
   if (verifiedStudies.length && extUids.size) {
     let hasExtAi = false;
     try {

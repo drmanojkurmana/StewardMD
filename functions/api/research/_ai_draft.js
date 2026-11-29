@@ -1968,13 +1968,14 @@ function monthYearLabel(dateStr, ts) {
 
 function buildPrismaFlowSummary(bits) {
   const p = bits && bits.prisma;
+  const hasPrisma = !!(p && (p.recordsIdentified > 0 || p.recordsScreened > 0 || p.studiesIncluded > 0 || (Array.isArray(p.excludedByReason) && p.excludedByReason.length > 0)));
   const lines = [];
   const nums = [];
   const revN = Number(bits && bits.reviewerCount) || 0;
   const revMode = revN >= 2
     ? ("independent screening by " + revN + " reviewers with conflict resolution")
     : "single-reviewer screening";
-  if (p) {
+  if (hasPrisma) {
     lines.push(
       "PRISMA 2020 selection flow (" + revMode + "): " +
       p.recordsIdentified + " records identified (databases: " + p.recordsFromDatabases +
@@ -2359,13 +2360,18 @@ function extractDraftSectionMap(parsed) {
   return byId.size ? byId : null;
 }
 
-const MANUSCRIPT_EXPAND_SYS = "You expand the Introduction and Discussion sections of an academic medical manuscript. " +
-  "Return ONLY JSON {sections:[{id:'introduction',heading:'Introduction',text:'...'},{id:'discussion',heading:'Discussion',text:'...'}]}. " +
-  "Introduction MUST be 300 to 500 words (aim for ~400 words). " +
-  "Discussion MUST be 800 to 1,200 words (aim for ~950 words). " +
-  "Cite studies, dataset sources, and background references ONLY using the listed [@key] tokens. " +
-  "Use {{run:...}} tokens where referencing pooled meta-analysis estimates. In Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (including any form of reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior, benefit) includes a [@key] citation or {{run:...}} token (unless stating an objective with 'whether' or 'aimed to'). " +
-  "Never invent citations, numbers, or claims. Never write negative boilerplate.";
+function manuscriptExpandSys(isMeta) {
+  const citeScope = isMeta
+    ? "Use {{run:...}} tokens where referencing pooled meta-analysis estimates. In Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (including any form of reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior, benefit) includes a [@key] citation or {{run:...}} token (unless stating an objective with 'whether' or 'aimed to'). "
+    : "Cite [@key] ONLY for external prior literature or once when identifying the dataset source; NEVER append the dataset source [@dataset_...] citation to sentences reporting or interpreting this study's own statistical comparisons or regression results. ";
+  return "You expand the Introduction and Discussion sections of an academic medical manuscript. " +
+    "Return ONLY JSON {sections:[{id:'introduction',heading:'Introduction',text:'...'},{id:'discussion',heading:'Discussion',text:'...'}]}. " +
+    "Introduction MUST be 300 to 500 words (aim for ~400 words). " +
+    "Discussion MUST be 800 to 1,200 words (aim for ~950 words). " +
+    "Cite studies, dataset sources, and background references ONLY using the listed [@key] tokens. " +
+    citeScope +
+    "Never invent citations, numbers, or claims. Never write negative boilerplate.";
+}
 
 function buildManuscriptExpandPrompt(ctx) {
   return "Title: " + (ctx.titleText || "") +
@@ -2660,7 +2666,8 @@ export async function aiDraft(ctx, projectId, body) {
     const backgroundRefs = Array.isArray(input.backgroundRefs) ? input.backgroundRefs : [];
     manuscriptRefsContext = buildProjectReferences(bits, { datasetSource, backgroundRefs });
     const shared = buildManuscriptSharedContext(bits, input, manuscriptRefsContext);
-    system = MANUSCRIPT_EXPAND_SYS;
+    const expandIsMeta = /\b(systematic|meta-?analysis)\b/i.test(shared.studyType) || !!shared.tokens.length || bits.studies.length > 0;
+    system = manuscriptExpandSys(expandIsMeta);
     prompt = buildManuscriptExpandPrompt({
       titleText: shared.titleText,
       studyType: shared.studyType,
@@ -2757,7 +2764,9 @@ export async function aiDraft(ctx, projectId, body) {
       "Abstract (180-220 words), Methods (320-480 words), " +
       ((!isMeta && !isTrial && mcContext && savedResults) ? "Results (concise prose preserving all Table 1 rows, regression covariates, unadjusted/adjusted estimates, EPV, and Schoenfeld PH checks without repeating identical covariates twice), " : "Results (280-480 words), ") +
       "and Declarations (80-120 words) so the entire JSON object stays compact (under 2,200 tokens). " +
-      "In Abstract, Results, and Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (such as reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating the study objective with 'whether' or 'aimed to'). ";
+      (isMeta
+        ? "In Abstract, Results, and Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (such as reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating the study objective with 'whether' or 'aimed to'). "
+        : "Cite [@key] ONLY for external prior literature or once in Methods/Discussion when identifying the dataset source; NEVER repeat the dataset source [@dataset_...] citation after this study's own statistical comparisons or regression findings in Abstract, Results, or Discussion. ");
     const designGuidance = isTrial
       ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
       : (isMeta
@@ -2950,7 +2959,7 @@ export async function aiDraft(ctx, projectId, body) {
             backgroundList: manuscriptDraftCtx.backgroundList,
           });
           const expArgs = Object.assign({}, callArgs, { deadlineMs: Math.max(8000, 22000 - elapsedMs) });
-          const expOut = await oneCall(ctx, projectId, task, MANUSCRIPT_EXPAND_SYS, expPrompt, expArgs);
+          const expOut = await oneCall(ctx, projectId, task, manuscriptExpandSys(manuscriptDraftCtx.isMeta), expPrompt, expArgs);
           if (!expOut.error) {
             totalCostInr += expOut.costInr || 0;
             totalCostMt += expOut.costMt != null ? expOut.costMt : inrToMt(expOut.costInr || 0);

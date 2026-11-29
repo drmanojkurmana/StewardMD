@@ -2478,7 +2478,7 @@
           if (st.manuscript) st.manuscript.version = putRes.version;
         }
         if (putRes && putRes.tokens && st.manuscript) {
-          st.manuscript.tokens = putRes.tokens;
+          mergeManuscriptTokens(putRes.tokens);
         }
       }, function (err) {
         if (!retried && err && err.code === "stale_version" && err.current && err.current.manuscript && typeof err.current.manuscript.version === "number") {
@@ -2621,6 +2621,7 @@
     st.manuscript.sections = sortSections(st.manuscript.sections);
     recordAiProvenance(res && res.model, draftedHeadings, draftedIds);
     saveLocalManuscript(st.projectId, st.manuscript);
+    clearLocalChecklistDoc(st.projectId);
     syncDraftSectionsToServer(list, st.manuscript.references);
     st.saveNotice = "Drafted by MaiK. Review each section and save when ready.";
     return ["manuscript"];
@@ -2722,6 +2723,10 @@
         return het.df == null ? undefined : het.df;
       case "k": case "studies":
         return res.weights ? res.weights.length : undefined;
+      case "model":
+        return res.model || run.model;
+      case "test":
+        return res.test || run.test;
       case "n": case "total": case "sample_size": case "participants":
         var inputs = (run.manifest && run.manifest.inputs) || [];
         var sum = 0, found = false;
@@ -3387,7 +3392,7 @@
       }).then(function (res) {
         manuscriptMissing[rawPid] = false;
         if (res && typeof res.version === "number") st.manuscript.version = res.version;
-        if (res && res.tokens) st.manuscript.tokens = res.tokens;
+        if (res && res.tokens) mergeManuscriptTokens(res.tokens);
         if (wasMissing && st.manuscript && Array.isArray(st.manuscript.sections)) {
           var otherNonEmpty = [];
           for (var i = 0; i < st.manuscript.sections.length; i++) {
@@ -3479,6 +3484,7 @@
         st.manuscript = res.manuscript;
         st.approvedSections = {};
         saveLocalManuscript(st.projectId, st.manuscript);
+        clearLocalChecklistDoc(st.projectId);
         st.saveNotice = "Started draft Version " + st.manuscript.version + ".";
         SMD.api.request("GET", "/v1/projects/" + pid + "/manuscript/versions").then(function (vr) {
           if (vr && Array.isArray(vr.versions)) st.versions = vr.versions;
@@ -5993,6 +5999,34 @@
     try {
       return JSON.parse(localStorage.getItem(LOCAL_DRAFT_KEY) || "{}") || {};
     } catch (e) { return {}; }
+  }
+
+  function mergeManuscriptTokens(tokObj) {
+    if (!tokObj || typeof tokObj !== "object" || !st.manuscript) return;
+    if (!st.manuscript.tokens || typeof st.manuscript.tokens !== "object") st.manuscript.tokens = {};
+    var ks = Object.keys(tokObj);
+    for (var i = 0; i < ks.length; i++) {
+      st.manuscript.tokens[ks[i]] = tokObj[ks[i]];
+    }
+  }
+
+  function clearLocalChecklistDoc(pid) {
+    try {
+      if (typeof localStorage === "undefined") return;
+      var raw = localStorage.getItem("smd_rmd_doc_v1");
+      if (!raw) return;
+      var all = JSON.parse(raw);
+      if (!all || typeof all !== "object") return;
+      var changed = false;
+      var ids = [pid, apiProjectId()];
+      for (var i = 0; i < ids.length; i++) {
+        if (ids[i] && Object.prototype.hasOwnProperty.call(all, ids[i])) {
+          delete all[ids[i]];
+          changed = true;
+        }
+      }
+      if (changed) localStorage.setItem("smd_rmd_doc_v1", JSON.stringify(all));
+    } catch (e) {}
   }
 
   function saveLocalManuscript(pid, man) {
