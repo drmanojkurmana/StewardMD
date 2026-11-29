@@ -645,21 +645,23 @@
     var sec = low(item && item.section);
     var tk = normKey(item && item.topic);
     if (sec.indexOf("title") !== -1 && sec.indexOf("abstract") !== -1) {
-      return normKey(item.text).indexOf("abstract") !== -1 ? ["abstract"] : ["title", "abstract"];
+      return normKey(item.text).indexOf("abstract") !== -1
+        ? { primary: ["abstract"], secondary: [] }
+        : { primary: ["title", "abstract"], secondary: [] };
     }
-    if (sec === "title" || tk === "title") return ["title"];
-    if (sec === "abstract" || tk === "abstract") return ["abstract"];
-    if (sec.indexOf("introduction") !== -1) return ["introduction", "background", "rationale", "abstract"];
-    if (sec.indexOf("method") !== -1) return ["methods", "appendix"];
-    if (sec.indexOf("result") !== -1) return ["results", "findings", "appendix"];
-    if (sec.indexOf("discussion") !== -1) return ["discussion", "conclusion"];
+    if (sec === "title" || tk === "title") return { primary: ["title"], secondary: [] };
+    if (sec === "abstract" || tk === "abstract") return { primary: ["abstract"], secondary: [] };
+    if (sec.indexOf("introduction") !== -1) return { primary: ["introduction", "background", "rationale"], secondary: ["abstract"] };
+    if (sec.indexOf("method") !== -1) return { primary: ["methods"], secondary: ["appendix"] };
+    if (sec.indexOf("result") !== -1) return { primary: ["results", "findings"], secondary: ["appendix"] };
+    if (sec.indexOf("discussion") !== -1) return { primary: ["discussion", "conclusion"], secondary: [] };
     if (tk.indexOf("support") !== -1 || tk.indexOf("funding") !== -1 || tk.indexOf("competing") !== -1 || tk.indexOf("availability") !== -1) {
-      return ["declarations", "funding", "support", "competing", "availability", "acknowledg", "other information"];
+      return { primary: ["declarations", "funding", "support", "competing", "availability", "acknowledg", "other information"], secondary: [] };
     }
     if (tk.indexOf("registration") !== -1 || tk.indexOf("protocol") !== -1) {
-      return ["methods", "declarations", "other information"];
+      return { primary: ["methods", "declarations", "other information"], secondary: [] };
     }
-    return [];
+    return { primary: [], secondary: [] };
   }
 
   function bestParaInSection(sec, keywords) {
@@ -684,8 +686,9 @@
     if (!view || !view.manuscript || !view.manuscript.length) return null;
     if (!packed || (packed.status !== "auto" && packed.status !== "partial")) return null;
     targets = sectionTargetsForItem(item);
-    if (!targets.length) return null;
-    found = findHeading(view, targets);
+    if (!targets.primary.length && !targets.secondary.length) return null;
+    found = targets.primary.length ? findHeading(view, targets.primary) : null;
+    if (!found && targets.secondary.length) found = findHeading(view, targets.secondary);
     if (!found || !found.section.paragraphs.length) return null;
     keywords = tokensOf((item.topic || "") + " " + (item.text || "") + " " + (packed.filled || ""));
     pi = bestParaInSection(found.section, keywords);
@@ -695,23 +698,31 @@
   function scorePointer(view, item, packed) {
     var hints = FIELD_HINTS[item.projectField] || [];
     var targets = sectionTargetsForItem(item);
+    var hasTargets = !!(targets.primary.length || targets.secondary.length);
     var topic = normKey(item.topic);
     var topicWords = topic.split(" ");
     var evidence = tokensOf((packed.filled || "") + " " + (packed.evidence || []).join(" "));
     var best = null, bestScore = 0;
-    var si, pi, sec, para, score, h, i, blob, hits, targetHit;
+    var si, pi, sec, para, score, h, i, blob, hits, primaryHit, secondaryHit;
     for (si = 0; si < view.manuscript.length; si++) {
       sec = view.manuscript[si];
       h = normKey(sec.heading);
-      targetHit = false;
-      for (i = 0; i < targets.length; i++) {
-        if (h === targets[i] || h.indexOf(targets[i]) !== -1) { targetHit = true; break; }
+      primaryHit = false;
+      secondaryHit = false;
+      for (i = 0; i < targets.primary.length; i++) {
+        if (h === targets.primary[i] || h.indexOf(targets.primary[i]) !== -1) { primaryHit = true; break; }
+      }
+      if (!primaryHit) {
+        for (i = 0; i < targets.secondary.length; i++) {
+          if (h === targets.secondary[i] || h.indexOf(targets.secondary[i]) !== -1) { secondaryHit = true; break; }
+        }
       }
       for (pi = 0; pi < sec.paragraphs.length; pi++) {
         para = low(sec.paragraphs[pi]);
         score = 0;
-        if (targetHit) score += 12;
-        else if (targets.length && h === "abstract" && targets.indexOf("abstract") < 0) score -= 6;
+        if (primaryHit) score += 16;
+        else if (secondaryHit) score += 4;
+        else if (hasTargets && h === "abstract" && targets.primary.indexOf("abstract") < 0) score -= 6;
         if (topic && h === topic) score += 10;
         for (i = 0; i < hints.length; i++) {
           if (h.indexOf(hints[i]) !== -1) score += 4;
@@ -1515,10 +1526,12 @@
           view.question || view.projectQuestion ? ("Objective: " + (view.question || view.projectQuestion)) : "",
           view.objectives && view.objectives !== view.question ? view.objectives : ""
         ]);
-        m = findSectionPara(view, ["introduction", "background", "abstract"], ["objective", "aim", "whether", "examined", "assessed", "evaluated", "hypothesis"]);
+        m = findSectionPara(view, ["introduction", "background", "abstract"], ["objective", "aimed to", "aim of", "purpose of", "evaluated"]) ||
+          findSectionPara(view, ["introduction", "background", "abstract"], ["aim", "whether", "examined", "assessed", "hypothesis"]);
         return pack("auto", qTxt, ["Study objective is stored."], m ? m.pointer : null);
       }
-      m = strobeMatchSection(view, ["introduction", "background", "abstract"], ["objective", "aim", "whether", "examined", "assessed", "evaluated", "hypothesis"], true, "Objective reported in Introduction.");
+      m = strobeMatchSection(view, ["introduction", "background", "abstract"], ["objective", "aimed to", "aim of", "purpose of", "evaluated"], false, "Objective reported in Introduction.") ||
+        strobeMatchSection(view, ["introduction", "background", "abstract"], ["aim", "whether", "examined", "assessed", "hypothesis"], true, "Objective reported in Introduction.");
       if (m) return m;
       return genericProtocol(view);
     }
@@ -1579,19 +1592,21 @@
       return pack("manual", "", ["Researcher entry is still open."]);
     }
     if (num === "10") {
-      m = strobeMatchSection(view, ["methods"], ["sample size", "study size", "events per variable", "epv", "all available", "complete records", "299"], true, "Study size and EPV reported in Methods.");
+      m = strobeMatchSection(view, ["methods"], ["bias and sample size", "sample size", "study size", "events per variable", "epv", "all available", "complete records"], true, "Study size and EPV reported in Methods.");
       if (m) return m;
       if (mc && isNum(mc.rowCount)) return pack("auto", "All " + numText(mc.rowCount) + " available cohort records were included.", ["Sample size from Master Chart."]);
       return genericProtocol(view);
     }
     if (num === "11") {
-      m = strobeMatchSection(view, ["methods"], ["continuous", "median", "interquartile", "iqr", "quantitative", "mean", "sd", "unit"], true, "Quantitative variable handling reported in Methods.");
+      m = strobeMatchSection(view, ["methods"], ["continuous variables", "medians and interquartile", "interquartile ranges", "quantitative variables"], false, "Quantitative variable handling reported in Methods.") ||
+        strobeMatchSection(view, ["methods"], ["continuous", "median", "interquartile", "iqr", "quantitative", "mean", "sd", "unit"], true, "Quantitative variable handling reported in Methods.");
       if (m) return m;
       if (vars.length) return pack("auto", "Quantitative variables analysed continuously with units: " + vars.join(", ") + ".", ["Master Chart variables stored."]);
       return genericAnalysis(view);
     }
     if (num === "12a") {
-      m = strobeMatchSection(view, ["methods"], ["statistical", "logistic", "cox", "regression", "multivariable", "confound", "mann-whitney", "chi-square", "log-rank"], true, "Statistical methods and confounding control reported in Methods.", item);
+      m = strobeMatchSection(view, ["methods"], ["statistical analysis", "statistical methods"], false, "Statistical methods and confounding control reported in Methods.", item) ||
+        strobeMatchSection(view, ["methods"], ["statistical", "logistic", "cox", "regression", "multivariable", "confound", "mann-whitney", "chi-square", "log-rank"], true, "Statistical methods and confounding control reported in Methods.", item);
       if (m) return m;
       if (mc && mc.analyses) return pack("auto", "Statistical analyses: baseline comparisons, multivariable logistic regression, and Cox proportional-hazards survival analysis.", ["Master Chart analyses stored."]);
       return genericAnalysis(view);
@@ -1676,14 +1691,24 @@
     }
     if (num === "16a") {
       m = strobeMatchSection(view, ["results"], ["odds ratio", "hazard ratio", "95% ci", "unadjusted", "adjusted", "logistic regression", "cox"], true, "Unadjusted and adjusted estimates reported in Results.");
-      if (m) return m;
+      if (m) {
+        if (m.pointer && m.pointer.paragraph != null) {
+          var rFound = findStrobeHeading(view, ["results"]);
+          var nextIdx = m.pointer.paragraph + 1;
+          var nextP = rFound && rFound.section && rFound.section.paragraphs ? rFound.section.paragraphs[nextIdx] : "";
+          if (nextP && /\b(?:cox|hazard ratio|hr\s+\d)/i.test(nextP) && m.filled.indexOf(nextP) < 0) {
+            m.filled = m.filled + "\n" + nextP;
+          }
+        }
+        return m;
+      }
       return genericAnalysis(view);
     }
     if (num === "16b") {
       m = strobeMatchSection(view, ["methods", "results"], ["categoriz", "categoris", "cutoff", "cut-off", "cutpoint", "cut-point", "threshold", "tertile", "quartile", "quintile", "dichotom"], false, "Continuous variable categorisation described.");
       if (m && /\b(?:categoriz|categoris|cutoff|cut-off|cutpoint|cut-point|threshold|tertile|quartile|quintile|dichotom)/i.test(m.filled || "") && !/\b(without|no|not)\s+(?:artificial\s+)?categori/i.test(m.filled || "")) return m;
       if (view.manuscript.length || mc) {
-        return strobeNotApplicable(view, "continuous predictors were analysed on their original continuous scales without artificial categorisation.", ["methods", "results"]);
+        return strobeNotApplicable(view, "continuous predictors were analysed on their original continuous scales without artificial categorisation.", ["results", "methods"]);
       }
       return genericAnalysis(view);
     }
