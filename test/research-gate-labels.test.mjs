@@ -33,6 +33,12 @@ test("a research-question sentence is not an unlinked claim", () => {
 
 test("a plain claim without a source still fails", () => {
   assert.equal(unlinkedClaims("BCG vaccination reduces tuberculosis in infants.").length, 1);
+  assert.equal(unlinkedClaims("Tranexamic acid caused a reduction in postpartum haemorrhage.").length, 1);
+});
+
+test("cautionary methodological distinction does not trigger unlinked_claim", () => {
+  const text = "The clinical interpretation should distinguish a possible reduction in the frequency of the threshold-defined outcome from evidence of a dependable, patient-important benefit.";
+  assert.deepEqual(unlinkedClaims(text, "discussion"), []);
 });
 
 test("exponent digits (I^2, chi^{2}) are notation, not result numbers; a bare result number still fails", async () => {

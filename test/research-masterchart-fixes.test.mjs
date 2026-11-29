@@ -183,4 +183,8 @@ test("Master Chart Table 1 uses levelLabel for categorical rows and survival man
     src.includes("if (r.paragraph && r.kind !== \"survival\") parts.push(r.paragraph);"),
     "manuscriptText excludes lay survival paragraph duplication"
   );
+  assert.ok(
+    src.includes("if (prevGroup && prevGroup !== group.value && keep.indexOf(prevGroup) < 0)"),
+    "changing Table 1 Group column restores the previous group column into mc.form.variables"
+  );
 });

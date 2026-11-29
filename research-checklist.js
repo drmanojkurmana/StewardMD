@@ -885,23 +885,51 @@
     return pack("missing", "", ["Grouping for synthesis is not stored."]);
   }
 
+  function dedupeLines(lines) {
+    var out = [], seen = {}, i, k;
+    for (i = 0; i < lines.length; i++) {
+      k = String(lines[i] || "");
+      if (!k || seen[k]) continue;
+      seen[k] = 1;
+      out.push(k);
+    }
+    return out;
+  }
+
+  function latestRunsByMeasure(runs) {
+    var out = [], seen = {}, i, r, m;
+    if (!runs || !runs.length) return out;
+    for (i = runs.length - 1; i >= 0; i--) {
+      r = runs[i];
+      if (!r) continue;
+      m = low(r.measure || ("idx_" + i));
+      if (seen[m]) continue;
+      seen[m] = 1;
+      out.unshift(r);
+    }
+    return out;
+  }
+
   function fillRunNote(view, key, label) {
+    var runs = latestRunsByMeasure(view.runs);
     var lines = [], i, text;
-    if (!view.runs.length) return pack("missing", "", ["No analysis run is stored."]);
-    for (i = 0; i < view.runs.length; i++) {
-      text = view.runs[i][key];
+    if (!runs.length) return pack("missing", "", ["No analysis run is stored."]);
+    for (i = 0; i < runs.length; i++) {
+      text = runs[i][key];
       if (text) lines.push(label + ": " + text);
     }
-    if (lines.length === view.runs.length) return pack("auto", joinParts(lines), lines);
+    lines = dedupeLines(lines);
+    if (lines.length >= runs.length) return pack("auto", joinParts(lines), lines);
     if (lines.length) return pack("partial", joinParts(lines), lines.concat(["Some runs do not record " + label.toLowerCase() + "."]));
     return pack("partial", "", [label + " is not recorded on the saved runs."]);
   }
 
   function fillModel(view) {
+    var runs = latestRunsByMeasure(view.runs);
     var lines = [], gaps = [], full = 0, i, r, line;
-    if (!view.runs.length) return pack("missing", "", ["No analysis run is stored."]);
-    for (i = 0; i < view.runs.length; i++) {
-      r = view.runs[i];
+    if (!runs.length) return pack("missing", "", ["No analysis run is stored."]);
+    for (i = 0; i < runs.length; i++) {
+      r = runs[i];
       if (r.measure && r.model && r.software && (isNum(r.i2) || isNum(r.tau2) || isNum(r.q))) {
         full++;
         line = r.measure + ", model " + r.model + ", software " + r.software;
@@ -910,13 +938,15 @@
         lines.push(line + ".");
       } else gaps.push("Run " + (i + 1) + " is missing the model, the software, or the heterogeneity figure.");
     }
-    return pack(full === view.runs.length ? "auto" : "partial", joinParts(lines), lines.concat(gaps));
+    lines = dedupeLines(lines);
+    return pack(full === runs.length ? "auto" : "partial", joinParts(lines), lines.concat(gaps));
   }
 
   function fillPair(view, key, label, want) {
+    var runs = latestRunsByMeasure(view.runs);
     var methods = [], results = [], i, block, method, result;
-    for (i = 0; i < view.runs.length; i++) {
-      block = view.runs[i][key];
+    for (i = 0; i < runs.length; i++) {
+      block = runs[i][key];
       method = blockText(block, "method");
       result = blockText(block, "result");
       if (method) methods.push(/^not applicable\b/i.test(method) ? method : (label + " method: " + method + "."));
@@ -925,6 +955,8 @@
         else results.push(label + " result: " + result);
       }
     }
+    methods = dedupeLines(methods);
+    results = dedupeLines(results);
     if (want === "method") {
       if (methods.length) return pack("auto", joinParts(methods), methods);
       if (results.length) return pack("partial", "", [label + " results are stored, but the method is not."]);
@@ -1080,10 +1112,11 @@
   }
 
   function fillPooled(view) {
+    var runs = latestRunsByMeasure(view.runs);
     var lines = [], gaps = [], full = 0, i, r, line;
-    if (!view.runs.length) return pack("missing", "", ["No analysis run is stored."]);
-    for (i = 0; i < view.runs.length; i++) {
-      r = view.runs[i];
+    if (!runs.length) return pack("missing", "", ["No analysis run is stored."]);
+    for (i = 0; i < runs.length; i++) {
+      r = runs[i];
       if (isNum(r.effect) && isNum(r.ciLower) && isNum(r.ciUpper)) {
         line = (r.measure || "Effect") + " estimate " + numText(r.effect) + ", CI " + numText(r.ciLower) + " to " + numText(r.ciUpper);
         if (isNum(r.i2) || isNum(r.tau2) || isNum(r.q)) {
@@ -1095,9 +1128,10 @@
         } else gaps.push(line + ". Heterogeneity was not stored.");
       } else gaps.push("Run " + (i + 1) + " has no estimate with a confidence interval.");
     }
-    if (full === view.runs.length) return pack("auto", joinParts(lines), lines);
+    lines = dedupeLines(lines);
+    if (full === runs.length) return pack("auto", joinParts(lines), lines);
     if (full || lines.length) return pack("partial", joinParts(lines), lines.concat(gaps));
-    return pack(view.runs.length ? "partial" : "missing", "", gaps.length ? gaps : ["No pooled estimate is stored."]);
+    return pack(runs.length ? "partial" : "missing", "", gaps.length ? gaps : ["No pooled estimate is stored."]);
   }
 
   function fillGradeResults(view) {

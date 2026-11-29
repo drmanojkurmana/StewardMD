@@ -440,3 +440,44 @@ test("PRISMA item 27 matches 'Availability of data and materials' inside Declara
   assert.equal(filled.items[2].status, "auto");
   assert.ok(filled.items[2].filled.includes("Availability of data and materials"));
 });
+
+test("D6 checklist fixes: latestRunsByMeasure avoids 5x run duplication and doc-editor skips References/Appendix", () => {
+  const prisma = {
+    id: "prisma2020",
+    name: "PRISMA 2020",
+    sections: [{
+      title: "Results",
+      items: [
+        { num: "20b", topic: "Results of syntheses", text: "Pooled.", projectField: "analysis" },
+        { num: "21", topic: "Reporting biases", text: "Bias.", projectField: "analysis" },
+      ],
+    }],
+  };
+  const snap = {
+    runs: [
+      { measure: "RR", model: "random_dl", software: "rod2", effect: 0.808, ciLower: 0.666, ciUpper: 0.98, i2: 33.95, tau2: 0.012, q: 4.542, reportingBias: { method: "Funnel + Egger k>=10", result: "Not applicable: k < 10." } },
+      { measure: "RR", model: "random_reml", software: "rod2", effect: 0.829, ciLower: 0.642, ciUpper: 1.071, i2: 0, tau2: 0, q: 4.542, reportingBias: { method: "Funnel + Egger k>=10", result: "Not applicable: k < 10." } },
+    ],
+  };
+  const filled = CHECK.fill(prisma, snap);
+  assert.ok(filled.items[0].filled.includes("0.829") && !filled.items[0].filled.includes("0.808"), "uses latest run per measure: " + filled.items[0].filled);
+  assert.equal((filled.items[1].filled.match(/Not applicable:/g) || []).length, 1, "no duplicate reporting bias lines: " + filled.items[1].filled);
+
+  const docWin = { console };
+  new Function("window", "global", readFileSync(new URL("../research-doc-editor.js", import.meta.url), "utf8"))(docWin, docWin);
+  const outline = docWin.SMD_RESEARCH_DOC.outlineFor({
+    id: "prisma2020",
+    name: "PRISMA 2020",
+    sections: [{ title: "Title", items: [{ num: "1", topic: "Title", text: "Title." }] }],
+  });
+  const doc = docWin.SMD_RESEARCH_DOC.emptyDoc(outline);
+  docWin.SMD_RESEARCH_DOC.applySources(doc, outline, {
+    sections: [
+      { heading: "Title", text: "TXA systematic review" },
+      { heading: "References", text: "1. Sentilhes L. Tranexamic acid title." },
+      { heading: "Appendix: Search Strategies and Study Characteristics", text: "europe_pmc (TITLE:\"tranexamic acid\")" },
+    ],
+  });
+  const titleHtml = doc.sections[0].subheadings.map((s) => s.html).join(" ");
+  assert.ok(!titleHtml.includes("europe_pmc") && !titleHtml.includes("Sentilhes"), "References and Appendix are not scattered into Title subheading: " + titleHtml);
+});

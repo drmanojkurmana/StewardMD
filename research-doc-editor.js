@@ -598,6 +598,9 @@
     if (!doc || !outline || !sections.length) return filled;
     for (i = 0; i < sections.length; i++) {
       item = sections[i];
+      if (/^(references|bibliography|appendix|supplementary|tables|figures)\b/i.test(trim(item.heading))) {
+        continue;
+      }
       direct = findDirectSub(outline, item.heading);
       if (direct) {
         if (addToSub(doc, direct.section.id, direct.sub.id, item.text, onlyEmpty)) {
