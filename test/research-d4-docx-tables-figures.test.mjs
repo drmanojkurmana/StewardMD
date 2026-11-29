@@ -184,8 +184,37 @@ test("buildDocxBytes embeds real Word tables (<w:tbl>) and Uint8Array PNG figure
   assert.match(docXml, /Table 1\. /);
   assert.match(docXml, /<w:drawing>[\s\S]*<a:blip r:embed="rId1"\/>[\s\S]*<\/w:drawing>/);
   assert.match(docXml, /Figure 1\. /);
+  assert.match(docXml, /The results are illustrated in Figure 1 \(Forest plot of pooled RR\)\./, "body text cites Figure 1 when the manuscript does not");
+  assert.ok(docXml.indexOf("The results are illustrated in Figure 1") < docXml.indexOf("Tables"), "figure reference sits in the body before the tables");
   assert.ok(docXml.indexOf("Tables") < docXml.indexOf("Appendix"), "Tables placed before Appendix");
   assert.ok(docXml.indexOf("Figures") < docXml.indexOf("Appendix"), "Figures placed before Appendix");
+});
+
+test("buildDocxBytes keeps an existing in-text figure reference and does not add a duplicate", () => {
+  const { ctx } = bootManuscriptEnv();
+  const m = ctx.SMD.screens.manuscript;
+  const pngBytes = new Uint8Array([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+    0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+    0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+    0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4,
+    0x89, 0x00, 0x00, 0x00, 0x0a, 0x49, 0x44, 0x41,
+    0x54, 0x78, 0x9c, 0x63, 0x00, 0x01, 0x00, 0x00,
+    0x05, 0x00, 0x01, 0x0d, 0x0a, 0x2d, 0xb4, 0x00,
+    0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae,
+    0x42, 0x60, 0x82
+  ]);
+  const bytes = m._buildDocxBytes({
+    title: "Cited Figures",
+    sections: [
+      { id: "results", heading: "Results", text: "The pooled effect is shown in Figure 1." }
+    ]
+  }, {
+    figures: [{ bytes: pngBytes, width: 640, height: 480, caption: "Forest plot of pooled RR." }]
+  });
+  const docXml = parseZipEntries(bytes)["word/document.xml"].toString("utf8");
+  assert.match(docXml, /shown in Figure 1\./);
+  assert.doesNotMatch(docXml, /The results are illustrated in/, "no duplicate reference is added");
 });
 
 test("buildSrDocxSpec generates all 6 Paper A artifacts (PRISMA, Characteristics, RoB 2, Forest, Funnel with k<10 note, GRADE SoF)", () => {

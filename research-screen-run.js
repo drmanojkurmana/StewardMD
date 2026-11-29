@@ -20,6 +20,14 @@
 
   var RATIO_MEASURES = { OR: 1, RR: 1, HR: 1 };
 
+  function figureExportModule() {
+    var m = G.SMD_FIGURE_EXPORT;
+    if (!m && typeof require === "function") {
+      try { m = require("./research-figure-export.js"); } catch (e) { m = null; }
+    }
+    return m;
+  }
+
   // Current analysis settings
   var runSettings = {
     projectId: null,
@@ -724,9 +732,24 @@
     h.push('  <div class="rmd-card rmd-run-export-bar">');
     h.push('    <p class="rmd-run-export-title">Export results &amp; plot</p>');
     h.push('    <div class="rmd-run-export-actions">');
+    h.push('      <label style="display:flex;align-items:center;gap:6px;font:600 11px var(--rmd-f);color:var(--rmd-mut);">Format');
+    h.push('        <select data-rmd="export-figure-format" style="font:12px var(--rmd-f);padding:7px 8px;border-radius:8px;border:1px solid var(--rmd-line);background:var(--rmd-card);color:var(--rmd-ink);">');
+    h.push('          <option value="png" selected>PNG</option><option value="svg">SVG (vector)</option><option value="tiff">TIFF</option><option value="pdf">PDF</option>');
+    h.push('        </select>');
+    h.push('      </label>');
+    h.push('      <label style="display:flex;align-items:center;gap:6px;font:600 11px var(--rmd-f);color:var(--rmd-mut);">DPI');
+    h.push('        <select data-rmd="export-figure-dpi" style="font:12px var(--rmd-f);padding:7px 8px;border-radius:8px;border:1px solid var(--rmd-line);background:var(--rmd-card);color:var(--rmd-ink);">');
+    h.push('          <option value="300" selected>300</option><option value="600">600</option>');
+    h.push('        </select>');
+    h.push('      </label>');
+    h.push('      <label style="display:flex;align-items:center;gap:6px;font:600 11px var(--rmd-f);color:var(--rmd-mut);">Width');
+    h.push('        <select data-rmd="export-figure-width" style="font:12px var(--rmd-f);padding:7px 8px;border-radius:8px;border:1px solid var(--rmd-line);background:var(--rmd-card);color:var(--rmd-ink);">');
+    h.push('          <option value="3.5">1 column (3.5 in)</option><option value="7" selected>2 columns (7 in)</option>');
+    h.push('        </select>');
+    h.push('      </label>');
     h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="export-png">');
     h.push('        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>');
-    h.push('        <span>Download Forest Plot (PNG)</span>');
+    h.push('        <span data-rmd="export-figure-label">Download PNG</span>');
     h.push('      </button>');
     h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="export-csv">');
     h.push('        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>');
@@ -883,89 +906,165 @@
     });
   }
 
-  function svgToPngBytes(svgHtml) {
+  function stringBytes(str) {
+    if (G.TextEncoder) return new G.TextEncoder().encode(String(str));
+    var s = String(str), out = new Uint8Array(s.length), i;
+    for (i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 255;
+    return out;
+  }
+
+  function canvasToBytes(canvas, mime, quality) {
     return new Promise(function (resolve, reject) {
-      if (!svgHtml || !G.document) {
-        reject(new Error("Forest plot SVG is unavailable."));
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { reject(new Error("Could not encode the figure image.")); return; }
+          if (blob.arrayBuffer) {
+            blob.arrayBuffer().then(function (ab) { resolve(new G.Uint8Array(ab)); }, reject);
+          } else {
+            var fr = new G.FileReader();
+            fr.onload = function () { resolve(new G.Uint8Array(fr.result)); };
+            fr.onerror = function () { reject(fr.error || new Error("Image read failed")); };
+            fr.readAsArrayBuffer(blob);
+          }
+        }, mime || "image/png", quality);
+      } else {
+        try {
+          var b64 = String(canvas.toDataURL(mime || "image/png", quality)).split(",")[1] || "";
+          var bin = G.atob(b64), arr = new Uint8Array(bin.length), i;
+          for (i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          resolve(arr);
+        } catch (e) { reject(e); }
+      }
+    });
+  }
+
+  function rasterizeSvgToCanvas(svgHtml, widthPx, heightPx) {
+    return new Promise(function (resolve, reject) {
+      var FE = figureExportModule();
+      if (!FE || !svgHtml || !G.document) {
+        reject(new Error("The figure image is unavailable."));
         return;
       }
-      var cleanSvg = String(svgHtml)
-        .replace(/var\(--rmd-mut[^)]*\)/g, "#5b607a")
-        .replace(/var\(--rmd-line[^)]*\)/g, "#e5ddce")
-        .replace(/var\(--rmd-acc-dark[^)]*\)/g, "#142f8c")
-        .replace(/var\(--rmd-acc[^)]*\)/g, "#1b41bf")
-        .replace(/var\(--rmd-ink[^)]*\)/g, "#111c44")
-        .replace(/fill:\s*currentColor/g, "fill: #111c44")
-        .replace(/&larr;/g, "&#8592;")
-        .replace(/&rarr;/g, "&#8594;");
-      if (cleanSvg.indexOf("xmlns=") < 0) {
-        cleanSvg = cleanSvg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
-      }
-      var vb = cleanSvg.match(/viewBox="0 0 (\d+) (\d+)"/);
-      var w = vb ? parseInt(vb[1], 10) : 1040;
-      var h = vb ? parseInt(vb[2], 10) : 480;
-      cleanSvg = cleanSvg.replace(/width="100%"/, 'width="' + w + '"');
-      var scale = 2;
+      var clean = FE.prepareSvg(svgHtml, widthPx, heightPx);
       var canvas = G.document.createElement("canvas");
-      canvas.width = w * scale;
-      canvas.height = h * scale;
+      canvas.width = Math.max(1, Math.round(widthPx));
+      canvas.height = Math.max(1, Math.round(heightPx));
       var ctx = canvas.getContext("2d");
       if (!ctx) {
         reject(new Error("Canvas rendering is not supported."));
         return;
       }
       var img = new G.Image();
-      var url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(cleanSvg);
       img.onload = function () {
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.scale(scale, scale);
-        ctx.drawImage(img, 0, 0, w, h);
-        if (canvas.toBlob) {
-          canvas.toBlob(function (blob) {
-            if (!blob) { reject(new Error("Could not encode PNG image.")); return; }
-            if (blob.arrayBuffer) {
-              blob.arrayBuffer().then(function (ab) { resolve(new G.Uint8Array(ab)); }, reject);
-            } else {
-              var fr = new G.FileReader();
-              fr.onload = function () { resolve(new G.Uint8Array(fr.result)); };
-              fr.onerror = function () { reject(fr.error || new Error("PNG read failed")); };
-              fr.readAsArrayBuffer(blob);
-            }
-          }, "image/png");
-        } else {
-          try {
-            var b64 = String(canvas.toDataURL("image/png")).split(",")[1] || "";
-            var bin = G.atob(b64), arr = new G.Uint8Array(bin.length);
-            for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-            resolve(arr);
-          } catch (e) { reject(e); }
-        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas);
       };
       img.onerror = function () {
-        reject(new Error("Could not rasterize forest plot SVG."));
+        reject(new Error("Could not rasterize the figure."));
       };
-      img.src = url;
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(clean);
     });
   }
 
-  function exportForestPng(activeResult, project, verifiedStudies) {
+  function deflateBytes(bytes) {
+    if (!G.CompressionStream || !G.Blob || !G.Response) return Promise.resolve(null);
+    try {
+      var stream = new G.Blob([bytes]).stream().pipeThrough(new G.CompressionStream("deflate"));
+      return new G.Response(stream).arrayBuffer().then(function (ab) {
+        return new Uint8Array(ab);
+      }, function () { return null; });
+    } catch (e) {
+      return Promise.resolve(null);
+    }
+  }
+
+  function currentForestSvg(activeResult, verifiedStudies) {
     var container = document.querySelector(".rmd-run-screen") || document.getElementById("rmdScreenBody");
-    if (!activeResult || !activeResult.result || !activeResult.manifest) return Promise.resolve();
     var svgEl = container ? container.querySelector("svg.rmd-forest-svg") : null;
-    var svgHtml = svgEl && G.XMLSerializer
-      ? new G.XMLSerializer().serializeToString(svgEl)
-      : generateForestPlotSvg(activeResult.result, activeResult.manifest, verifiedStudies || []);
-    var filename = SMD.p2.fileSlug(project && project.title, "meta-analysis") + "-forest-plot.png";
-    return svgToPngBytes(svgHtml).then(function (bytes) {
-      return SMD.p2.downloadBytes(filename, bytes, "image/png", "Forest Plot");
-    }).then(function (res) {
+    if (svgEl && G.XMLSerializer) {
+      return new G.XMLSerializer().serializeToString(svgEl);
+    }
+    if (!activeResult || !activeResult.result || !activeResult.manifest) return "";
+    return generateForestPlotSvg(activeResult.result, activeResult.manifest, verifiedStudies || []);
+  }
+
+  function deliverFigure(container, bytes, filename, mime, title) {
+    return SMD.p2.downloadBytes(filename, bytes, mime, title).then(function (res) {
       if (res && res.cancelled) return res;
       SMD.p2.flashNotice(container, "Your file is ready to save or share.", "info");
       return res;
     }, function (err) {
       SMD.p2.flashNotice(container, SMD.p2.friendlyError(err).message, "error");
     });
+  }
+
+  /* Journal-ready forest plot export. Formats: png, svg, tiff, pdf.
+   * Raster output is sized from the requested print width and DPI, and the
+   * physical resolution is written into PNG pHYs and TIFF/PDF headers. */
+  function exportFigure(activeResult, project, verifiedStudies, opts) {
+    opts = opts || {};
+    var format = String(opts.format || "png").toLowerCase();
+    var dpi = Number(opts.dpi) === 600 ? 600 : 300;
+    var widthIn = Number(opts.widthIn) > 0 ? Number(opts.widthIn) : 7;
+    var container = document.querySelector(".rmd-run-screen") || document.getElementById("rmdScreenBody");
+    var FE = figureExportModule();
+    if (!FE) {
+      SMD.p2.flashNotice(container, "The figure export module is not loaded.", "error");
+      return Promise.resolve();
+    }
+    var svgHtml = currentForestSvg(activeResult, verifiedStudies);
+    if (!svgHtml) {
+      SMD.p2.flashNotice(container, "Run the analysis before exporting the figure.", "error");
+      return Promise.resolve();
+    }
+    var dims = FE.svgDimensions(svgHtml);
+    var slug = SMD.p2.fileSlug(project && project.title, "meta-analysis");
+    var ratio = dims.height / Math.max(1, dims.width);
+
+    if (format === "svg") {
+      var svgOut = FE.prepareSvg(svgHtml, Math.round(widthIn * 96), Math.round(widthIn * 96 * ratio));
+      return deliverFigure(container, stringBytes(svgOut), slug + "-forest-plot.svg", "image/svg+xml", "Forest Plot");
+    }
+
+    var pxW = Math.max(1, Math.round(widthIn * dpi));
+    var pxH = Math.max(1, Math.round(pxW * ratio));
+    return rasterizeSvgToCanvas(svgHtml, pxW, pxH).then(function (canvas) {
+      if (format === "png") {
+        return canvasToBytes(canvas, "image/png").then(function (bytes) {
+          return deliverFigure(container, FE.withPngDpi(bytes, dpi),
+            slug + "-forest-plot-" + dpi + "dpi.png", "image/png", "Forest Plot");
+        });
+      }
+      var rgba = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+      var rgb = FE.rgbaToRgb(rgba, canvas.width, canvas.height);
+      if (format === "tiff") {
+        var tiff = FE.tiffFromRgb(rgb, canvas.width, canvas.height, dpi);
+        return deliverFigure(container, tiff,
+          slug + "-forest-plot-" + dpi + "dpi.tiff", "image/tiff", "Forest Plot");
+      }
+      if (format === "pdf") {
+        return deflateBytes(rgb).then(function (compressed) {
+          if (compressed) {
+            return deliverFigure(container, FE.pdfFromRgbFlate(compressed, canvas.width, canvas.height, dpi),
+              slug + "-forest-plot-" + dpi + "dpi.pdf", "application/pdf", "Forest Plot");
+          }
+          /* Older browsers without CompressionStream: lossy fallback. */
+          return canvasToBytes(canvas, "image/jpeg", 0.95).then(function (jpeg) {
+            return deliverFigure(container, FE.pdfFromJpeg(jpeg, canvas.width, canvas.height, dpi),
+              slug + "-forest-plot-" + dpi + "dpi.pdf", "application/pdf", "Forest Plot");
+          });
+        });
+      }
+      throw new Error("Unknown figure format: " + format);
+    }).then(null, function (err) {
+      SMD.p2.flashNotice(container, SMD.p2.friendlyError(err).message, "error");
+    });
+  }
+
+  function exportForestPng(activeResult, project, verifiedStudies) {
+    return exportFigure(activeResult, project, verifiedStudies, { format: "png", dpi: 300, widthIn: 7 });
   }
 
   function exportManifest(activeResult, project) {
@@ -1001,11 +1100,34 @@
     }
 
     // Export buttons (located below the Forest Plot)
+    var formatSel = container.querySelector('[data-rmd="export-figure-format"]');
+    var dpiSel = container.querySelector('[data-rmd="export-figure-dpi"]');
+    var widthSel = container.querySelector('[data-rmd="export-figure-width"]');
     var expPngBtn = container.querySelector('[data-rmd="export-png"]');
+    var figLabel = container.querySelector('[data-rmd="export-figure-label"]');
+
+    function syncFigureExportUi() {
+      var fmt = formatSel ? String(formatSel.value || "png") : "png";
+      var raster = fmt !== "svg";
+      if (dpiSel) dpiSel.disabled = !raster;
+      if (figLabel) figLabel.textContent = "Download " + fmt.toUpperCase();
+      if (dpiSel) {
+        var dpiLabel = dpiSel.parentNode;
+        if (dpiLabel && dpiLabel.style) dpiLabel.style.opacity = raster ? "1" : "0.45";
+      }
+    }
+    if (formatSel) formatSel.onchange = syncFigureExportUi;
+    syncFigureExportUi();
+
     if (expPngBtn) {
       expPngBtn.onclick = function () {
         var activeRes = store.getActiveRunResult();
-        if (activeRes) exportForestPng(activeRes, project, verifiedStudies);
+        if (!activeRes) return;
+        exportFigure(activeRes, project, verifiedStudies, {
+          format: formatSel ? formatSel.value : "png",
+          dpi: dpiSel ? dpiSel.value : 300,
+          widthIn: widthSel ? widthSel.value : 7
+        });
       };
     }
 
@@ -1186,6 +1308,8 @@
     exportCsv: exportCsv,
     exportManifest: exportManifest,
     exportForestPng: exportForestPng,
+    exportFigure: exportFigure,
+    currentForestSvg: currentForestSvg,
     generateForestPlotSvg: generateForestPlotSvg,
     analyzeSensitivity: analyzeSensitivity,
     renderLooBlock: renderLooBlock,

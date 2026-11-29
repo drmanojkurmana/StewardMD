@@ -464,6 +464,67 @@ try {
   })()`);
   ok(pngCheck, 'Forest Plot PNG export produces valid image/png blob');
 
+  // Journal figure export: format and DPI selectors, PNG pHYs, SVG, TIFF, PDF
+  const formatUi = await ev(`(()=>{
+    const bar = document.querySelector('.rmd-run-export-bar');
+    if (!bar) return false;
+    return !!bar.querySelector('[data-rmd="export-figure-format"]') &&
+      !!bar.querySelector('[data-rmd="export-figure-dpi"]') &&
+      !!bar.querySelector('[data-rmd="export-figure-width"]') &&
+      (bar.querySelector('[data-rmd="export-figure-label"]') || {}).textContent === 'Download PNG';
+  })()`);
+  ok(formatUi, 'Figure export offers format, DPI and print-width controls');
+
+  const formats = await ev(`(async()=>{
+    const store = SMD_RESEARCH.store;
+    const runRes = store.getActiveRunResult();
+    const project = store.getActiveProject();
+    const studies = store.getStudies();
+    const blobs = {};
+    const orig = URL.createObjectURL;
+    URL.createObjectURL = (b) => {
+      if (b) { (blobs[b.type] = blobs[b.type] || []).push(b); }
+      return 'blob:mock';
+    };
+    const order = [['png',300],['png',600],['svg',300],['tiff',300],['pdf',300]];
+    for (const [format, dpi] of order) {
+      await SMD_RESEARCH.screens.run.exportFigure(runRes, project, studies, { format, dpi, widthIn: 3.5 });
+    }
+    URL.createObjectURL = orig;
+    const head = async (blob, n) => {
+      const ab = await blob.arrayBuffer();
+      return Array.from(new Uint8Array(ab).slice(0, n));
+    };
+    const pngInfo = async (blob) => {
+      const ab = await blob.arrayBuffer();
+      const dv = new DataView(ab);
+      return {
+        phys: String.fromCharCode(...new Uint8Array(ab.slice(37, 41))) === 'pHYs',
+        ppm: dv.getUint32(41)
+      };
+    };
+    const png300 = await pngInfo(blobs['image/png'][0]);
+    const png600 = await pngInfo(blobs['image/png'][1]);
+    const svgText = blobs['image/svg+xml'][0] ? await blobs['image/svg+xml'][0].text() : '';
+    const tiff = blobs['image/tiff'][0] ? await blobs['image/tiff'][0].arrayBuffer() : null;
+    const tiffDv = tiff ? new DataView(tiff) : null;
+    const pdfText = blobs['application/pdf'][0] ? await blobs['application/pdf'][0].text() : '';
+    const pdfHead = await head(blobs['application/pdf'][0], 5);
+    return {
+      png300: png300.phys && png300.ppm === 11811,
+      png600: png600.phys && png600.ppm === 23622,
+      svg: svgText.indexOf('<svg') >= 0 && svgText.indexOf('width="336"') >= 0,
+      tiff: !!tiffDv && tiffDv.getUint16(0, true) === 0x4949 && tiffDv.getUint16(2, true) === 42 &&
+        tiffDv.getUint32(18, true) === 1050 && tiffDv.getUint32(30, true) > 100,
+      pdf: pdfHead.join(',') === '37,80,68,70,45' && pdfText.indexOf('/MediaBox [0 0 252 ') >= 0
+    };
+  })()`);
+  ok(formats.png300, 'PNG export at 300 dpi carries pHYs metadata');
+  ok(formats.png600, 'PNG export at 600 dpi carries pHYs metadata');
+  ok(formats.svg, 'SVG export is vector with the requested print width');
+  ok(formats.tiff, 'TIFF export has an II header, width and height tags');
+  ok(formats.pdf, 'PDF export has a PDF header and physical page size');
+
   const shareCancelQuiet = await ev(`(async()=>{
     window.Capacitor = {
       isNativePlatform: function () { return true; },

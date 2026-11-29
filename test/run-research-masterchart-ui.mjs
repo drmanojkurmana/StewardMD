@@ -340,6 +340,12 @@ try {
   ok(/ to /.test(lgTable) && /\(/.test(lgTable), 'OR cells carry confidence intervals');
   ok(await ev(`!!document.querySelector('.rmd-coef-forest-svg')`), 'adjusted odds-ratio forest figure shown');
   ok(/How to read this: each square is an adjusted odds ratio/.test(await text('.rmd-mc-screen')), 'OR forest has a plain how-to-read note');
+  ok(await ev(`!!document.querySelector('[data-rmd-mc-fig="0"] svg')`), 'figure is addressable for export');
+  ok(await ev(`!!document.querySelector('[data-rmd-mc-export="figure"]')`), 'figure export picker present');
+  ok(await ev(`/Figure 1: Adjusted odds ratios/.test(document.querySelector('[data-rmd-mc-export="figure"]').textContent)`), 'export picker names the rendered figure');
+  ok(await ev(`!!document.querySelector('[data-rmd-mc-export="format"] option[value="tiff"]') && !!document.querySelector('[data-rmd-mc-export="format"] option[value="pdf"]') && !!document.querySelector('[data-rmd-mc-export="format"] option[value="svg"]')`), 'export offers PNG, SVG, TIFF and PDF');
+  ok(await ev(`!!document.querySelector('[data-rmd-mc-export="dpi"] option[value="600"]') && !!document.querySelector('[data-rmd-mc-export="width"] option[value="3.5"]')`), 'export offers 600 dpi and one-column width');
+  ok(await ev(`!!document.querySelector('[data-rmd-mc="export-figure"]')`), 'Download figure button present');
   ok(await ev(`document.querySelectorAll('.rmd-mc-gloss').length >= 1`), 'od ratios explained in plain language');
   await shot('phone-390-logistic');
 
