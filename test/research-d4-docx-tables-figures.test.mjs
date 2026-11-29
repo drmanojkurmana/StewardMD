@@ -250,10 +250,13 @@ test("buildSrDocxSpec generates all 6 Paper A artifacts (PRISMA, Characteristics
   assert.equal(spec.tables[1].id, "grade");
   assert.match(spec.tables[1].rows[0][5], /Moderate/);
 
-  assert.equal(spec.figureSvgs.length, 4, "PRISMA + RoB 2 + Forest + Funnel SVGs");
-  assert.deepEqual(Array.from(spec.figureSvgs.map((f) => f.id)), ["prisma", "rob", "forest", "funnel"]);
-  assert.match(spec.figureSvgs[3].svg, /k = 4 (&lt;|<) 10/, "Funnel SVG warns about k < 10");
-  assert.match(spec.figureSvgs[3].caption, /k < 10|fewer than 10 studies/i, "Funnel caption states k < 10 limitations");
+  assert.equal(spec.figureSvgs.length, 5, "PRISMA + RoB traffic light + RoB summary + Forest + Funnel SVGs");
+  assert.deepEqual(Array.from(spec.figureSvgs.map((f) => f.id)), ["prisma", "rob", "rob_summary", "forest", "funnel"]);
+  assert.match(spec.figureSvgs[1].svg, /smd-rob-traffic-svg/);
+  assert.match(spec.figureSvgs[2].svg, /smd-rob-summary-svg/);
+  assert.match(spec.figureSvgs[2].caption, /Risk of bias summary/);
+  assert.match(spec.figureSvgs[4].svg, /k = 4 (&lt;|<) 10/, "Funnel SVG warns about k < 10");
+  assert.match(spec.figureSvgs[4].caption, /k < 10|fewer than 10 studies/i, "Funnel caption states k < 10 limitations");
 });
 
 test("Master Chart persists sequential analyses by kind and builds Table 1, Logistic, Cox, and KM with numbers at risk", async () => {

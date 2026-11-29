@@ -37,9 +37,55 @@
     tools: [], tool: "rob2", studies: [], studyId: null,
     assessment: null, assessmentLoading: false,
     draft: {}, busy: false, actionError: null, announce: "",
-    consensus: {}, note: "", phoneView: "assess", ai: null
+    consensus: {}, note: "", phoneView: "assess", ai: null,
+    figures: { loading: false, loaded: false, error: null, tool: null, assessments: [] }
   };
   var seq = 0;
+  var figSeq = 0;
+
+  function themeName() {
+    var dark = false;
+    try { dark = document.body.classList.contains("v3-dark") || document.body.classList.contains("dark"); } catch (e) {}
+    return dark ? "dark" : "light";
+  }
+
+  /* NOS records stars, not risk judgments, so the judgment-based plots do not apply. */
+  function plotTool(def) {
+    var doms = (def && def.domains) || [];
+    if (!doms.length) return null;
+    for (var i = 0; i < doms.length; i++) if (doms[i].maxStars != null) return null;
+    return def;
+  }
+
+  function assessmentFigureData(a) {
+    if (!a) return null;
+    var source = a.consensus || a.self;
+    if (!source || !source.domains || !source.domains.length) return null;
+    return { domains: source.domains, overall: source.overall };
+  }
+
+  function figureEntry(study, data) {
+    return {
+      studyId: study.id,
+      label: study.label || study.id,
+      domains: data.domains,
+      overall: data.overall
+    };
+  }
+
+  function syncFigureEntry(studyId, assessment) {
+    if (!st.figures.loaded || st.figures.tool !== st.tool) return;
+    var data = assessmentFigureData(assessment);
+    if (!data) return;
+    var study = null;
+    for (var i = 0; i < st.studies.length; i++) if (st.studies[i].id === studyId) study = st.studies[i];
+    if (!study) return;
+    var list = st.figures.assessments;
+    for (var j = 0; j < list.length; j++) {
+      if (list[j].studyId === studyId) { list[j] = figureEntry(study, data); return; }
+    }
+    list.push(figureEntry(study, data));
+  }
 
   function toolDef() {
     for (var i = 0; i < st.tools.length; i++) if (st.tools[i].id === st.tool) return st.tools[i];
@@ -82,10 +128,43 @@
       if (st.tools.length) st.tool = st.tools[0].id;
       if (!st.studyId && st.studies.length) st.studyId = st.studies[0].id;
       render(container);
+      loadAllAssessments(container);
       if (st.studyId) loadAssessment(container);
     }).catch(function (err) {
       if (mySeq !== seq) return;
       st.loading = false; st.loaded = true; st.error = err; render(container);
+    });
+  }
+
+  /* Figures cover every study, so fetch the current tool's assessment for each
+   * study once per tool change (an N+1 read on a review-sized list). */
+  function loadAllAssessments(container) {
+    var myFigSeq = ++figSeq;
+    var def = toolDef();
+    if (!plotTool(def) || !st.studies.length) {
+      st.figures = { loading: false, loaded: true, error: null, tool: st.tool, assessments: [] };
+      return;
+    }
+    st.figures = { loading: true, loaded: false, error: null, tool: st.tool, assessments: [] };
+    render(container);
+    var pid = st.projectId;
+    var studies = st.studies.slice();
+    var base = "/v1/projects/" + encodeURIComponent(pid) + "/studies/";
+    var requests = [];
+    for (var i = 0; i < studies.length; i++) {
+      requests.push(SMD.api.request("GET", base + encodeURIComponent(studies[i].id) + "/rob?tool=" + encodeURIComponent(st.tool)).then(function (res) {
+        return (res && res.assessment) || null;
+      }, function () { return null; }));
+    }
+    Promise.all(requests).then(function (results) {
+      if (myFigSeq !== figSeq || pid !== st.projectId) return;
+      var assessments = [];
+      for (var j = 0; j < results.length; j++) {
+        var data = assessmentFigureData(results[j]);
+        if (data) assessments.push(figureEntry(studies[j], data));
+      }
+      st.figures = { loading: false, loaded: true, error: null, tool: st.tool, assessments: assessments };
+      render(container);
     });
   }
 
@@ -97,6 +176,7 @@
     SMD.api.request("GET", url).then(function (data) {
       if (mySeq !== seq) return;
       st.assessmentLoading = false; st.assessment = data.assessment;
+      syncFigureEntry(st.studyId, st.assessment);
       st.draft = {}; st.consensus = {}; st.ai = null;
       var self = st.assessment && st.assessment.self;
       if (self && self.domains) {
@@ -141,6 +221,7 @@
       if (data.outcome === "conflict") st.announce = "Both assessors have submitted. Judgments disagree, so a conflict is open and both assessments are now visible. Resolve it by consensus below.";
       else if (data.outcome === "agreed") st.announce = "Both assessors agree. The assessment is complete.";
       else st.announce = "Assessment submitted. Waiting for the second assessor.";
+      loadAllAssessments(container);
       loadAssessment(container);
     }).catch(function (err) {
       if (mySeq !== seq) return;
@@ -170,6 +251,7 @@
       if (mySeq !== seq) return;
       st.busy = false; st.announce = "Consensus recorded. The overall judgment is recomputed from the agreed domains.";
       st.assessment = data.assessment; st.consensus = {}; st.note = "";
+      loadAllAssessments(container);
       render(container);
     }).catch(function (err) {
       if (mySeq !== seq) return;
@@ -303,6 +385,44 @@
     return h.join("\n");
   }
 
+  function figuresHtml() {
+    var plots = G.SMD_RESEARCH_PLOTS;
+    var def = toolDef();
+    var h = ['<div class="rmd-section-block rmd-rob-figures"><h4 class="rmd-section-label">Across all studies</h4>'];
+    if (!plotTool(def)) {
+      h.push('<p class="rmd-muted">This tool records stars, not risk judgments, so the traffic-light and summary figures do not apply.</p>');
+      h.push('</div>');
+      return h.join("\n");
+    }
+    if (st.figures.loading) {
+      h.push('<p class="rmd-muted">Loading figures</p>');
+      h.push('</div>');
+      return h.join("\n");
+    }
+    var list = st.figures.assessments || [];
+    if (!plots || typeof plots.robTrafficLightSvg !== "function") {
+      h.push('<p class="rmd-muted">Figures are unavailable in this build.</p>');
+      h.push('</div>');
+      return h.join("\n");
+    }
+    if (!list.length) {
+      h.push('<p class="rmd-muted">No submitted assessments for this tool yet. The figures appear after the first assessment is submitted.</p>');
+      h.push('</div>');
+      return h.join("\n");
+    }
+    var theme = themeName();
+    h.push('<p class="rmd-muted rmd-rob-fig-cap">Traffic-light plot (a grid of studies by domain): each row is one study and each column one domain of the tool. A green + means low risk of bias, a yellow ? some concerns, and a red - high risk.</p>');
+    h.push('<div class="rmd-rob-fig-scroll" tabindex="0" role="group" aria-label="Traffic-light plot for all assessed studies">');
+    h.push(plots.robTrafficLightSvg(list, def, { theme: theme, width: 720 }));
+    h.push('</div>');
+    h.push('<p class="rmd-muted rmd-rob-fig-cap">Summary bar (the share of studies at each judgment): each bar is one domain, split into low risk, some concerns and high risk. Read it to see which domain drives the overall risk across the review.</p>');
+    h.push('<div class="rmd-rob-fig-scroll" tabindex="0" role="group" aria-label="Risk-of-bias summary bar for all assessed studies">');
+    h.push(plots.robSummarySvg(list, def, { theme: theme, width: 720, title: (def.name || "Risk of bias") + " summary" }));
+    h.push('</div>');
+    h.push('</div>');
+    return h.join("\n");
+  }
+
   function render(container) {
     var store = SMD.store;
     var project = store ? store.getActiveProject() : null;
@@ -315,6 +435,7 @@
     if (st.projectId !== project.id) {
       st.projectId = project.id; st.loaded = false; st.loading = false; st.error = null;
       st.tools = []; st.studies = []; st.studyId = null; st.assessment = null; st.draft = {}; st.consensus = {}; st.announce = ""; st.actionError = null;
+      st.figures = { loading: false, loaded: false, error: null, tool: null, assessments: [] };
     }
     if (!st.loaded && !st.loading) {
       container.innerHTML = '<div class="rmd-p2-screen">' + p2().loadingHtml("Loading risk-of-bias tools") + '</div>';
@@ -376,6 +497,7 @@
     if (a && a.outcome) h.push('<p class="rmd-muted">Outcome: <strong>' + esc(a.outcome) + '</strong></p>');
     h.push('</div>');
     h.push(summaryHtml());
+    h.push(figuresHtml());
     h.push(consensusHtml(role));
     h.push('</div>');
     h.push('</div></div>');
@@ -390,7 +512,7 @@
     var viewBtns = container.querySelectorAll("[data-rmd-rob-view]");
     for (var v = 0; v < viewBtns.length; v++) viewBtns[v].onclick = function () { st.phoneView = this.getAttribute("data-rmd-rob-view"); render(container); };
     var toolBtns = container.querySelectorAll("[data-rmd-tool]");
-    for (var t = 0; t < toolBtns.length; t++) toolBtns[t].onclick = function () { st.tool = this.getAttribute("data-rmd-tool"); st.draft = {}; st.consensus = {}; st.announce = ""; loadAssessment(container); };
+    for (var t = 0; t < toolBtns.length; t++) toolBtns[t].onclick = function () { st.tool = this.getAttribute("data-rmd-tool"); st.draft = {}; st.consensus = {}; st.announce = ""; loadAllAssessments(container); loadAssessment(container); };
     var studySel = container.querySelector("#rmdRobStudy");
     if (studySel) studySel.onchange = function () { st.studyId = this.value; st.draft = {}; st.consensus = {}; loadAssessment(container); };
 
