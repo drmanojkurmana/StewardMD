@@ -702,3 +702,42 @@ test("wrapped manuscript_draft triggers needsExpansion when inline Pass 2 fails 
   assert.ok(abs.includes("1,000 mL") && abs.includes("24 h"), "preserves 1,000 mL and 24 h in Abstract");
   assert.ok(Number.isFinite(llmCalls[0].opts.deadlineMs) && llmCalls[0].opts.deadlineMs <= 24000, "passes bounded deadlineMs to Call 1");
 });
+
+test("manuscript_draft instructs brief first-pass Intro/Discussion and skips inline Pass 2 when Call 1 exceeds 2s", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "TXA for postpartum haemorrhage",
+    studyType: "Systematic Review & Meta-Analysis",
+    researchQuestion: "TXA vs placebo for PPH",
+  });
+  const pid = created.project.id;
+  let clock = 1000;
+  const realNow = Date.now;
+  Date.now = () => clock;
+  try {
+    llmResponder = async () => {
+      clock += 3500;
+      return JSON.stringify({
+        title: "TXA for PPH",
+        sections: [
+          { id: "abstract", heading: "Abstract", text: "TXA was evaluated." },
+          { id: "introduction", heading: "Introduction", text: "Brief outline introduction." },
+          { id: "methods", heading: "Methods", text: words(200, "meth") },
+          { id: "results", heading: "Results", text: words(200, "res") },
+          { id: "discussion", heading: "Discussion", text: "Brief outline discussion." },
+        ],
+      });
+    };
+    const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+      task: "manuscript_draft",
+      input: { title: "TXA for PPH", studyType: "Systematic Review & Meta-Analysis" },
+    });
+    assert.equal(res.http, 200, JSON.stringify(res));
+    assert.equal(llmCalls.length, 1, "does not fire inline Pass 2 when Call 1 took >= 2s");
+    assert.equal(res.draft.needsExpansion, true, "hands off expansion to client manuscript_expand window");
+    assert.ok(llmCalls[0].opts.system.includes("60-100 words outline") && llmCalls[0].opts.system.includes("80-120 words outline"), "prompts compact Call 1");
+  } finally {
+    Date.now = realNow;
+  }
+});

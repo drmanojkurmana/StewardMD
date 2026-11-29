@@ -2693,8 +2693,8 @@ export async function aiDraft(ctx, projectId, body) {
             contactEmail: env.RESEARCH_CONTACT_EMAIL,
             env,
             limit: 5,
-            deadline: Date.now() + 3000,
-            timeoutMs: 2500,
+            deadline: Date.now() + 2200,
+            timeoutMs: 1800,
             maxRetries: 1,
           });
         } catch (e) {
@@ -2736,11 +2736,11 @@ export async function aiDraft(ctx, projectId, body) {
       : "";
     const boilerplateRule = "NEVER write negative boilerplate or defensive disclaimers such as 'No additional protocol, sample-size, randomisation or blinding, study-flow, ethics, or trial-registration details are asserted here' or 'The supplied study inputs did not include...'. " +
       "For metadata only the author can supply that is absent below (author names, affiliations, PROSPERO registration number, ethics approval number, funding, competing interests), use a clearly marked fill-in placeholder such as [Author: insert PROSPERO registration number] rather than inventing values. ";
-    const lengthRule = "Target Introduction: 300 to 500 words (clinical burden, rationale, evidence gap citing [@key], and study objective). " +
-      "Target Discussion: 800 to 1,200 words (main findings, comparison with prior studies/reviews using [@key], strengths and limitations, clinical and research implications). " +
-      "Keep Abstract (180-240 words), Methods (350-550 words), " +
-      ((!isMeta && !isTrial && mcContext && savedResults) ? "Results (complete without dropping Table 1 rows, regression covariates, unadjusted/adjusted estimates, EPV, or proportional-hazards checks), " : "Results (300-550 words), ") +
-      "and Declarations (80-150 words) crisp so the entire JSON object stays well under 3,500 tokens. " +
+    const lengthRule = "Target final manuscript lengths: Introduction 300 to 500 words and Discussion 800 to 1,200 words (expanded in the dedicated second step). " +
+      "In this first pass, keep Introduction (60-100 words outline citing [@key]) and Discussion (80-120 words outline citing [@key]) brief so the call finishes reliably under server limits, while writing complete " +
+      "Abstract (180-220 words), Methods (320-480 words), " +
+      ((!isMeta && !isTrial && mcContext && savedResults) ? "Results (concise prose preserving all Table 1 rows, regression covariates, unadjusted/adjusted estimates, EPV, and Schoenfeld PH checks without repeating identical covariates twice), " : "Results (280-480 words), ") +
+      "and Declarations (80-120 words) so the entire JSON object stays compact (under 2,200 tokens). " +
       "In Abstract, Results, and Discussion, ensure every sentence stating a clinical effect, direction, or association (such as reduce, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating the study objective with 'whether' or 'aimed to'). ";
     const designGuidance = isTrial
       ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
@@ -2822,7 +2822,7 @@ export async function aiDraft(ctx, projectId, body) {
     ? Object.assign({
         tier: "T2",
         deadlineMs: task === "manuscript_draft"
-          ? Math.max(12000, 24000 - (Date.now() - draftStartMs))
+          ? Math.max(15000, 24000 - (Date.now() - draftStartMs))
           : 25000,
       }, overrideArgs)
     : overrideArgs;
@@ -2898,10 +2898,11 @@ export async function aiDraft(ctx, projectId, body) {
       for (const txt of pMap.values()) totW += wordCount(txt);
       if (totW >= 120 && (introW < 300 || discW < 800)) {
         /* Guard against Cloudflare Pages ~30s origin timeout: only run a second
-         * LLM call inline when Call 1 finished quickly (< 7s); otherwise let the
-         * client issue a dedicated manuscript_expand call in its own request window. */
+         * LLM call inline when Call 1 finished near-instantly (< 2s, e.g. unit
+         * tests); in live calls let the client issue manuscript_expand in its
+         * own 30s request window. */
         const elapsedMs = Date.now() - draftStartMs;
-        if (elapsedMs < 7000) {
+        if (elapsedMs < 2000) {
           const expPrompt = buildManuscriptExpandPrompt({
             titleText: manuscriptDraftCtx.titleText,
             studyType: manuscriptDraftCtx.studyType,

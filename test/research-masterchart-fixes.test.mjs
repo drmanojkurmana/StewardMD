@@ -172,3 +172,15 @@ test("manuscript redraft skips stale meta-analysis resultsText and updates Refer
   const refSec = res.draft.sections.find((s) => s.id === "references");
   assert.ok(refSec && refSec.text.includes("2. Background B."), "References section text updated with expanded background ref");
 });
+
+test("Master Chart Table 1 uses levelLabel for categorical rows and survival manuscriptText omits lay paragraph", () => {
+  const src = readFileSync(repo + "research-screen-masterchart.js", "utf8");
+  assert.ok(
+    src.includes("if (row.type === \"numeric\") return v + \", \" + row.label;\n    return v + \": \" + levelLabel(row.variable, row.label);"),
+    "t1Label maps categorical levels through levelLabel"
+  );
+  assert.ok(
+    src.includes("if (r.paragraph && r.kind !== \"survival\") parts.push(r.paragraph);"),
+    "manuscriptText excludes lay survival paragraph duplication"
+  );
+});
