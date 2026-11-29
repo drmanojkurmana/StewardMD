@@ -183,27 +183,56 @@
       while (lru.length > 1 && total > DECODE_PX) { var old = lru[0] === keep ? lru.splice(1, 1)[0] : lru.shift(); total -= px(old); drop(old); }
     }
     function drop(name) { var p = imgs[name]; delete imgs[name]; if (p) p.then(function (im) { try { G.URL.revokeObjectURL(im._u); } catch (e) {} }, function () {}); }
-    function draw(name, i) {
+    /* Motion (owner 2026-11-29: "transitioning is so fake, looks sluggish"): the generator's frames are far apart, so each
+       frame dissolves into the next on screen (fadeMs, at the display's rate) instead of cutting, a new action eases in
+       over a longer fade, and each beat gives a small squash-and-stretch pop from his feet. */
+    var cur = null, prev = null, raf = 0, popT0 = -1e9, POP_MS = 420;
+    function now() { return G.performance && G.performance.now ? G.performance.now() : Date.now(); }
+    function draw(name, i, fadeMs) {
       return image(name).then(function (im) {
-        if (dead || hidden) return;
-        var r = frameRect(man.actions[name], i, FX, FY, SHOE);
-        cx.clearRect(0, 0, W, H);
-        cx.drawImage(im, r.sx, r.sy, r.sw, r.sh, r.dx, r.dy, r.dw, r.dh);
+        if (dead) return;
+        var t = now();
+        // mid-fade: the outgoing picture is whichever of the two shows more
+        var out = cur && cur.fade && prev && (t - cur.t0) / cur.fade < 0.5 ? prev : cur;
+        prev = out; cur = { im: im, name: name, i: i, t0: t, fade: reduce || !prev ? 0 : fadeMs || 0 };
+        kick();
       });
     }
-    function beat(name) { if (opts.onBeat) try { opts.onBeat(name); } catch (e) {} }
+    function kick() { if (!raf && !dead) raf = (G.requestAnimationFrame || function (f) { return G.setTimeout(function () { f(now()); }, 16); })(render); }
+    function blit(f, alpha) {
+      if (!f || alpha <= 0) return;
+      var r = frameRect(man.actions[f.name], f.i, FX, FY, SHOE);
+      cx.globalAlpha = alpha; cx.drawImage(f.im, r.sx, r.sy, r.sw, r.sh, r.dx, r.dy, r.dw, r.dh);
+    }
+    function render() {
+      raf = 0; if (dead || !cur || !man) return;
+      var t = now(), k = cur.fade ? Math.min(1, (t - cur.t0) / cur.fade) : 1, pt = t - popT0, more = k < 1;
+      k = k * k * (3 - 2 * k);   // smoothstep
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
+      var dpr = cv.width / (W || 1), sx = 1, sy = 1;
+      if (pt < POP_MS && !reduce) { var e = Math.exp(-pt / 110) * Math.cos(pt / 52); sy = 1 + 0.07 * e; sx = 1 - 0.045 * e; more = true; }
+      // scaled about his shoes, so he squashes onto the ground rather than floating
+      cx.setTransform(dpr * sx, 0, 0, dpr * sy, dpr * FX * (1 - sx), dpr * FY * (1 - sy));
+      // "lighter" adds premultiplied pixels: prev*(1-k) + cur*k is a true blend, no see-through dip mid-fade
+      if (k < 1 && prev) { cx.globalCompositeOperation = "lighter"; blit(prev, 1 - k); blit(cur, k); cx.globalCompositeOperation = "source-over"; }
+      else blit(cur, 1);
+      cx.globalAlpha = 1; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (more && !D.hidden && !hidden) kick();
+    }
+    function beat(name) { if (!reduce) { popT0 = now(); kick(); } if (opts.onBeat) try { opts.onBeat(name); } catch (e) {} }
     // the loop that is playing when no one-shot is: idle, tense, panic or asleep
     function loopName() { return tens === 1 ? "tense" : tens === 2 ? "panic" : asleep ? "sleep" : "idle"; }
     function tick() {
       timer = 0; if (dead) return;
-      if (reduce) { draw(play ? play.name : loopName(), 0); return; }
+      if (reduce) { draw(play ? play.name : loopName(), 0, 0); return; }
       if (D.hidden || hidden) { timer = G.setTimeout(tick, 400); return; }
       var a, i, ms;
       if (play) {
         a = man.actions[play.name]; i = play.i++;
         if (i >= (play.end != null ? play.end : a.frames)) { var done = play.done; play = null; loopI = 0; if (done) done(); return tick(); }
-        ms = a.ms * (a.hold && i + 1 >= a.hold[0] && i + 1 <= a.hold[1] ? 1.8 : 1);
-        draw(play.name, i);
+        // one-shots a little quicker than the sheet's timing; the peak is held only slightly (it was 1.8x: sluggish)
+        ms = a.ms * 0.8 * (a.hold && i + 1 >= a.hold[0] && i + 1 <= a.hold[1] ? 1.25 : 1);
+        draw(play.name, i, i === 0 ? 150 : ms * 0.6);
         if (i === (play.beat != null ? play.beat : beatFrame(a))) beat(play.wake ? "wake" : play.name);
       } else {
         if (!tens && !asleep && man.actions.sleep && Date.now() - lastInput > sleepMs) { sleep(); return tick(); }
@@ -211,14 +240,16 @@
         if (n === "sleep") { var f0 = (a.loopFrom || 1) - 1, f1 = (a.loopTo || a.frames) - 1; i = f0 + (loopI++ % (f1 - f0 + 1)); }
         else i = loopI++ % a.frames;
         ms = a.ms;
-        draw(n, i);
+        draw(n, i, i === 0 && !cur || (cur && cur.name !== n) ? 170 : ms * 0.7);
       }
       timer = G.setTimeout(tick, ms);
     }
     function restart() { if (timer) G.clearTimeout(timer); timer = 0; tick(); }
     function start(name, done) {
       if (!man || !man.actions[name]) return;
-      play = { name: name, i: 0, done: done }; image(name); restart();
+      // starts once its atlas is decoded: the frames are never skipped while it loads
+      var p = { name: name, i: 0, done: done }; play = p;
+      image(name).then(function () { if (play === p && !dead) restart(); }, function () { if (play === p) { play = null; restart(); } });
     }
     // dozing off: the sheet's first frames once (up to loopFrom), then the asleep loop (loopFrom..loopTo) until woken
     function sleep() { asleep = true; loopI = 0; play = { name: "sleep", i: 0, end: (man.actions.sleep.loopFrom || 1) - 1, beat: -1 }; }
@@ -270,7 +301,11 @@
     }).then(function (m) {
       if (dead) return;
       man = m; size();
-      return image("idle").then(function () { if (!dead) tick(); });
+      return image("idle").then(function () {
+        if (dead) return; tick();
+        // the reactions a set needs first, decoded ahead so the first answer is not late
+        G.setTimeout(function () { if (!dead) ["right", "wrong"].forEach(function (n) { if (man.actions[n]) image(n); }); }, 600);
+      });
     }).then(null, function () { if (!dead) { lsSet("smd_mascot_" + id, null); el.classList.add("hid"); } });
 
     return {
@@ -284,7 +319,7 @@
       hold: function () {},
       leftAlone: function (ms) { lastInput = Date.now() - ms; },
       destroy: function () {
-        dead = true; if (timer) G.clearTimeout(timer);
+        dead = true; if (timer) G.clearTimeout(timer); if (raf && G.cancelAnimationFrame) G.cancelAnimationFrame(raf);
         D.removeEventListener("pointerdown", onDocDown, true); G.removeEventListener("resize", onResize);
         Object.keys(imgs).forEach(drop);
         if (el.parentNode) el.parentNode.removeChild(el);
