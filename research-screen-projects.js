@@ -27,6 +27,14 @@
 
   var START_CHOICES = [
     {
+      key: "topic",
+      title: "Find a thesis topic",
+      eg: "Answer a few short questions. Get 3 to 5 feasible topics, with real papers checked.",
+      studyType: "Thesis topic search",
+      defaultTitle: "My thesis project",
+      firstScreen: "topic"
+    },
+    {
       key: "thesis",
       title: "Turn my thesis into a journal paper",
       eg: "Upload your MD/MS/DNB thesis; we shape it into a journal article.",
@@ -153,7 +161,52 @@
     }
   }
 
+  function injectCss() {
+    var D = G.document;
+    if (!D || D.getElementById("rmdProjectsCss")) return;
+    var s = D.createElement("style");
+    s.id = "rmdProjectsCss";
+    s.textContent = [
+      "#researchMD .rmd-proj-tl { margin: 10px 0 2px; padding: 10px 12px; border: 1px solid var(--rmd-line); border-radius: 10px; background: var(--rmd-fill); }",
+      "#researchMD .rmd-proj-tl-head { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; font: 500 12.5px/1.4 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-proj-tl-bar { height: 6px; background: var(--rmd-line); border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }",
+      "#researchMD .rmd-proj-tl-bar i { display: block; height: 100%; background: var(--rmd-acc); border-radius: 999px; }",
+      "#researchMD .rmd-proj-tl-next { margin: 0; font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-proj-tl-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }",
+      "#researchMD .rmd-proj-tl-actions .rmd-btn { min-height: 44px; }",
+      "@media (prefers-reduced-motion: reduce) { #researchMD .rmd-proj-tl-bar i { transition: none; } }"
+    ].join("\n");
+    D.head.appendChild(s);
+  }
+
+  function timelineBlock(pid) {
+    var tl = SMD.timeline;
+    if (!tl) return "";
+    var rec = tl.get ? tl.get(pid) : null;
+    if (!rec && tl.fromTopic) rec = tl.fromTopic(pid);
+    if (!rec) return "";
+    var pr = tl.progress(rec);
+    var next = pr.next;
+    var h = [];
+    h.push('<div class="rmd-proj-tl" data-rmd-proj-timeline="' + esc(pid) + '">');
+    h.push('<div class="rmd-proj-tl-head"><span>Thesis timeline, ' + esc(String(rec.months)) + ' months</span><span>' + pr.done + ' of ' + pr.total + ' checkpoints</span></div>');
+    h.push('<div class="rmd-proj-tl-bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Thesis timeline progress"><i style="width:' + pr.pct + '%"></i></div>');
+    h.push('<p class="rmd-proj-tl-next">' + (next
+      ? "Next: " + esc(next.label) + " in month " + esc(String(next.month)) + " (" + esc(tl.monthLabel(tl.parseDate(rec.startDate), next.month)) + ")."
+      : "All checkpoints done. Finish the submission step.") + '</p>');
+    h.push('<div class="rmd-proj-tl-actions">');
+    if (tl.get && tl.get(pid)) {
+      h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-timeline="' + esc(pid) + '">View timeline</button>');
+    } else {
+      h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-timeline-build="' + esc(pid) + '">Build my timeline</button>');
+    }
+    h.push('</div>');
+    h.push('</div>');
+    return h.join("");
+  }
+
   function renderProjects(container) {
+    injectCss();
     var store = SMD.store;
     if (!store) return;
     var projects = store.getProjects();
@@ -176,6 +229,16 @@
     h.push('      </button>');
     h.push('    </div>');
     h.push('  </div>');
+
+    // Topic discovery entry: one tap from the projects home, no blank page.
+    h.push('  <div class="rmd-card" data-rmd="topic-entry" style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;">');
+    h.push('    <div style="min-width:200px;flex:1 1 260px;">');
+    h.push('      <h3 style="margin:0 0 4px;">Not sure what to study?</h3>');
+    h.push('      <p class="rmd-muted" style="margin:0;">Find a thesis topic. We check real published papers, sample size and the time you have.</p>');
+    h.push('    </div>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="find-topic">Find a thesis topic</button>');
+    h.push('  </div>');
+    h.push('  <div id="rmdTopicEntryErr"></div>');
 
     // Interactive Tutorials Hub across every study design
     var tut = SMD.tutorial;
@@ -266,6 +329,8 @@
           h.push('        <div class="rmd-meta-date">Updated ' + esc(formatDate(p.updatedAt)) + '</div>');
         }
         h.push('      </div>');
+
+        h.push(timelineBlock(p.id));
 
         h.push('      <div class="rmd-card-actions">');
         h.push('        <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-open-project="' + esc(p.id) + '">Open Workspace</button>');
@@ -447,6 +512,35 @@
       };
     }
 
+    var topicBtn = container.querySelector('[data-rmd="find-topic"]');
+    if (topicBtn) {
+      topicBtn.onclick = function () {
+        if (startBusy) return;
+        var errBox = container.querySelector("#rmdTopicEntryErr");
+        if (errBox) errBox.innerHTML = "";
+        startBusy = true;
+        topicBtn.disabled = true;
+        topicBtn.textContent = "Opening";
+        createOnServer({
+          title: "My thesis project",
+          discipline: "medicine",
+          specialty: "",
+          studyType: "Thesis topic search",
+          researchQuestion: ""
+        }, function (proj) {
+          startBusy = false;
+          if (SMD.navigate) SMD.navigate("topic", { projectId: proj.id });
+          else renderProjects(container);
+        }, function (err) {
+          startBusy = false;
+          topicBtn.disabled = false;
+          topicBtn.textContent = "Find a thesis topic";
+          if (errBox) errBox.innerHTML = bannerHtml(err && err.message
+            ? err : { message: "Could not open the topic finder. Check your connection and sign in, then try again." });
+        });
+      };
+    }
+
     var tutLaunchBtns = container.querySelectorAll("[data-rmd-tut-launch]");
     for (var tl = 0; tl < tutLaunchBtns.length; tl++) {
       tutLaunchBtns[tl].onclick = function () {
@@ -460,6 +554,29 @@
     if (tutGlobalChk && SMD.tutorial && SMD.tutorial.setTutorialDefault) {
       tutGlobalChk.onchange = function () {
         SMD.tutorial.setTutorialDefault("", !!this.checked);
+        renderProjects(container);
+      };
+    }
+
+    var tlBtns = container.querySelectorAll("[data-rmd-timeline]");
+    for (var tb = 0; tb < tlBtns.length; tb++) {
+      tlBtns[tb].onclick = function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        var pid = this.getAttribute("data-rmd-timeline");
+        if (!pid) return;
+        store.setActiveProject(pid);
+        if (SMD.navigate) SMD.navigate("timeline", { projectId: pid });
+      };
+    }
+    var tlBuildBtns = container.querySelectorAll("[data-rmd-timeline-build]");
+    for (var tbb = 0; tbb < tlBuildBtns.length; tbb++) {
+      tlBuildBtns[tbb].onclick = function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        var pid = this.getAttribute("data-rmd-timeline-build");
+        if (!pid || !SMD.timeline) return;
+        var rec = SMD.timeline.fromTopic(pid);
+        if (!rec) return;
+        SMD.timeline.save(rec);
         renderProjects(container);
       };
     }
@@ -563,6 +680,7 @@
           var confirmText = "Delete project '" + (proj ? proj.title : pid) + "' and all its extracted study data?";
           if (confirm(confirmText)) {
             store.deleteProject(pid);
+            if (SMD.timeline && SMD.timeline.remove) SMD.timeline.remove(pid);
             renderProjects(container);
           }
         }

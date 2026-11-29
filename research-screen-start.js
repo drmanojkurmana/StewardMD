@@ -304,6 +304,9 @@
       probEvent: 0.70
     },
     ssResult: null,
+    topicNote: "",
+    topicAppliedStamp: "",
+    planSavedFromDisk: false,
 
     /* IEC form state */
     iecOpen: false,
@@ -481,7 +484,7 @@
   }
 
   function loadSaved(pid) {
-    if (!pid) return;
+    if (!pid) return false;
     try {
       var raw = localStorage.getItem("smd_research_plan_" + pid);
       if (raw) {
@@ -496,8 +499,81 @@
         if (saved.consentLang) st.consentLang = saved.consentLang;
         if (saved.ctriData) { st.ctriData = Object.assign(st.ctriData, saved.ctriData); st.ctriOpen = true; }
         if (saved.ctriDrafted) st.ctriDrafted = saved.ctriDrafted;
+        return true;
       }
     } catch (e) {}
+    return false;
+  }
+
+  function savedTopicFor(pid) {
+    try {
+      var d = JSON.parse(localStorage.getItem("smd_rmd_topic_v1_" + pid) || "null");
+      return d && d.topic ? d : null;
+    } catch (e) { return null; }
+  }
+
+  function aimForSampleKind(kind) {
+    var k = String(kind || "");
+    if (k === "twoProportions") return "two_proportions";
+    if (k === "caseControl") return "case_control";
+    if (k === "correlation") return "correlation";
+    if (k === "singleMean") return "single_mean";
+    if (k === "singleProportion") return "single_proportion";
+    return "";
+  }
+
+  /* Start this thesis stores the chosen topic verbatim. On the first visit to
+   * Plan, seed the existing fields from it without inventing anything: the
+   * sample assumptions are the ones the server scored, the prose is the
+   * topic's own PICO text, and a saved plan always wins over this seed. */
+  function applyTopicPrefill(saved) {
+    var t = saved.topic || {};
+    var intake = saved.intake || {};
+    var ss = t.sampleSize || {};
+    var assumptions = (ss.assumptions && typeof ss.assumptions === "object") ? ss.assumptions : (t.sample || {});
+    var aim = aimForSampleKind(assumptions.kind);
+    if (aim) {
+      st.aim = aim;
+      var inp = st.ssInputs;
+      if (assumptions.p != null) inp.p = Number(assumptions.p);
+      if (assumptions.precision != null) inp.precision = Number(assumptions.precision);
+      if (assumptions.p1 != null) inp.p1 = Number(assumptions.p1);
+      if (assumptions.p2 != null) inp.p2 = Number(assumptions.p2);
+      if (assumptions.p0 != null) inp.p0 = Number(assumptions.p0);
+      if (assumptions.or != null) inp.or = Number(assumptions.or);
+      if (assumptions.r != null) inp.r = Number(assumptions.r);
+      if (assumptions.sd != null) inp.sd = Number(assumptions.sd);
+      if (assumptions.diff != null) inp.diff = Number(assumptions.diff);
+      inp.dropout = 0.1;
+    }
+    var method = [];
+    if (t.population) method.push("Population: " + t.population + ".");
+    if (t.exposure) method.push((t.intervention ? "Intervention: " : "Exposure: ") + t.exposure + ".");
+    if (t.comparator) method.push("Comparator: " + t.comparator + ".");
+    if (t.outcome || t.primaryOutcome) method.push("Outcome: " + (t.primaryOutcome || t.outcome) + ".");
+    var iec = st.iecData;
+    if (!iec.title) iec.title = t.title || "";
+    if (!iec.design) iec.design = t.design || "";
+    if (!iec.setting) iec.setting = intake.setting || "";
+    if (!iec.duration) iec.duration = t.monthsNeeded ? (t.monthsNeeded + " months") : (intake.monthsLeft ? (intake.monthsLeft + " months") : "");
+    if (!iec.sampleSize && ss.paragraph) iec.sampleSize = ss.paragraph;
+    if (!iec.objectives && t.why) iec.objectives = t.why;
+    if (!iec.methodology && method.length) iec.methodology = method.join(" ");
+    if (!iec.inclusion && t.population) iec.inclusion = t.population;
+    if (!iec.risks && t.risks && t.risks.length) iec.risks = t.risks.join(" ");
+    if (!iec.vulnerablePopulations && t.vulnerable) iec.vulnerablePopulations = "The topic involves a vulnerable group. Describe the extra safeguards in the consent process.";
+    st.iecOpen = true;
+    st.topicNote = t.title || "Your chosen topic";
+  }
+
+  function maybeApplyTopicPrefill(pid) {
+    if (st.planSavedFromDisk) return;
+    var saved = savedTopicFor(pid);
+    if (!saved) return;
+    var stamp = String(saved.savedAt || (saved.topic && saved.topic.title) || "");
+    if (!stamp || st.topicAppliedStamp === stamp) return;
+    st.topicAppliedStamp = stamp;
+    applyTopicPrefill(saved);
   }
 
   function saveCurrent(pid, container) {
@@ -520,6 +596,8 @@
       var store = SMD.store;
       var proj = store ? store.getActiveProject() : null;
       if (proj) proj.plan = payload;
+      st.topicNote = "";
+      st.planSavedFromDisk = true;
       if (p2().flashNotice) p2().flashNotice(container, "Plan saved to this project.", "info");
     } catch (e) {
       if (p2().flashNotice) p2().flashNotice(container, "Could not save plan locally.", "error");
@@ -563,8 +641,12 @@
 
     if (st.projectId !== proj.id) {
       st.projectId = proj.id;
-      loadSaved(proj.id);
+      st.topicNote = "";
+      st.topicAppliedStamp = "";
+      st.planSavedFromDisk = loadSaved(proj.id);
+      maybeApplyTopicPrefill(proj.id);
     }
+    maybeApplyTopicPrefill(proj.id);
 
     if (!st.iecAi) st.iecAi = SMD.ai ? SMD.ai.state() : { busy: false, error: null, drafted: {} };
     if (!st.consentAi) st.consentAi = SMD.ai ? SMD.ai.state() : { busy: false, error: null, drafted: {} };
@@ -585,6 +667,12 @@
     h.push('      <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="plan-save">Save plan</button>');
     h.push('    </div>');
     h.push('  </div>');
+
+    if (st.topicNote) {
+      h.push('  <div class="rmd-banner rmd-banner-info" role="status"><strong>Filled from your chosen topic.</strong> ' +
+        esc(st.topicNote) + ' Check every field, then save the plan. ' +
+        '<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd="plan-timeline">View my timeline</button></div>');
+    }
 
     // CARD 1: Sample size
     h.push('  <div class="rmd-card" id="rmdCardSampleSize">');
@@ -1119,6 +1207,9 @@
 
     // Global Save plan
     on('[data-rmd="plan-save"]', function () { saveCurrent(proj.id, container); });
+    on('[data-rmd="plan-timeline"]', function () {
+      if (SMD.navigate) SMD.navigate("timeline", { projectId: proj.id });
+    });
 
     // Sample size aim change
     var aimSel = container.querySelector("#rmd_ss_aim");

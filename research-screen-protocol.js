@@ -56,6 +56,35 @@
     };
   }
 
+  function savedTopicFor(pid) {
+    try {
+      var d = JSON.parse(localStorage.getItem("smd_rmd_topic_v1_" + pid) || "null");
+      return d && d.topic ? d : null;
+    } catch (e) { return null; }
+  }
+
+  function frameworkForTopic(topic) {
+    var t = String((topic && topic.design) || "").toLowerCase();
+    if (topic && topic.intervention) return "PICO";
+    if (t.indexOf("random") >= 0 || t.indexOf("trial") >= 0) return "PICO";
+    return t ? "PECO" : "PICO";
+  }
+
+  /* Everything here is copied from the stored topic that the server scored;
+   * no criterion, outcome or time point is invented. */
+  function draftFromTopic(saved) {
+    var d = emptyDraft();
+    var t = (saved && saved.topic) || {};
+    d.title = String(t.title || "");
+    d.population = String(t.population || "");
+    d.intervention = String(t.exposure || "");
+    d.comparison = String(t.comparator || "");
+    d.outcome = String(t.outcome || "");
+    d.primary = String(t.primaryOutcome || t.outcome || "");
+    if (t.population) d.eligibility = [String(t.population)];
+    return d;
+  }
+
   function draftFromContent(title, content) {
     var c = content || {};
     var pico = c.pico || {};
@@ -247,10 +276,13 @@
     }
 
     if (!proto && !st.editing && st.loaded) {
+      var topicReady = savedTopicFor(project.id);
       h.push('<div class="rmd-empty-state">');
       h.push('<h3>No protocol yet</h3>');
       h.push('<p>Define the question, eligibility and outcomes before any screening. The protocol is locked with a timestamped hash once it is final.</p>');
-      if (canEdit) h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="proto-create">Create Protocol</button>');
+      if (topicReady) h.push('<p class="rmd-muted">Your chosen topic is ready. Create Protocol fills the question and outcomes from it so you can check and edit them.</p>');
+      if (canEdit) h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="proto-create">' +
+        (topicReady ? "Create Protocol from your topic" : "Create Protocol") + '</button>');
       else h.push('<p class="rmd-muted">Only an owner or editor can create the protocol.</p>');
       h.push('</div>');
     }
@@ -558,7 +590,9 @@
     on('[data-rmd="to-projects"]', function () { SMD.navigate("projects"); });
     on('[data-rmd="proto-retry"]', function () { reload(container); });
     on('[data-rmd="proto-create"]', function () {
-      st.draft = emptyDraft();
+      var savedTopic = savedTopicFor(project.id);
+      st.draft = savedTopic ? draftFromTopic(savedTopic) : emptyDraft();
+      if (savedTopic) st.framework = frameworkForTopic(savedTopic.topic);
       st.editing = true;
       st.startingNew = true;
       st.ai = SMD.ai.state();
