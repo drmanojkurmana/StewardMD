@@ -300,6 +300,16 @@ try {
     await ev(`document.getElementById("pnmShow").remove(); document.body.classList.remove("dark"); return 1;`);
   }
 
+  // Haptics (owner 2026-11-29): each of Nucleo's actions asks SMD_HAPTICS for its feel at the peak of his move.
+  await ev(`window.__hp=[]; window.SMD_HAPTICS = {}; ["tap","light","medium","heavy","selection","success","warning","error","celebrate"].forEach(function(k){ SMD_HAPTICS[k]=function(){ __hp.push(k); }; }); return 1;`);
+  for (const [kind, n, feel] of [["right", 0, "light"], ["wrong", 0, "selection"], ["streak", 5, "medium,light"], ["slump", 3, "medium"], ["newq", 0, "selection"], ["perfect", 0, "celebrate"], ["tense", 2, "warning,heavy"], ["tense", 0, ""]]) {
+    await startSet("study"); await until(`return !!document.querySelector("#pnBuddy .pnm-hit");`, 4000); await sleep(800);
+    await ev(`__hp.length = 0; PREP_BUDDY._s().mk.cue("quiz", { kind: ${JSON.stringify(kind)}, n: ${n} }); return 1;`);
+    await sleep(900);
+    const got = await ev(`return __hp.join(",");`);
+    ok(got === feel, "Nucleo " + kind + (n ? " " + n : "") + ": haptic " + (feel || "none") + " (" + got + ")");
+  }
+
   // Flag off: no buddy.
   await ev(`localStorage.setItem("smd_prep_buddy","0"); return 1;`);
   await startSet("study");

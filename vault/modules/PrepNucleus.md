@@ -82,7 +82,8 @@ now right; 5 more variants, very active, funny; small settings; remind once a da
   line adds "N old mistakes fixed this set". Mascot cue `redeem` = backflip + stars + check. Signature lines per look
   (`L.sig`) on some 5+ streaks.
 - **Settings:** "Study buddy" section in the plan settings sheet (`PREP_BUDDY.settingsHtml`, acts `p-pal` / `p-en` /
-  `p-buddy` via `PREP_PLAN.act` -> `settingsAct`): show/hide, 6 looks, energy. Applied at once (localStorage, this phone).
+  `p-buddy` via `PREP_PLAN.act` -> `settingsAct`): On/Off, 6 looks, energy. The Study buddy sheet (Menu) has the
+  same switch as its first row, **Off** (owner 2026-11-29); picking any buddy there turns it back on (`smd_prep_buddy`). Applied at once (localStorage, this phone).
 - **Nudge:** practice only, before the first answer, at most once a day (`smd_prep_pal_day`) until any change in the bubble
   or Settings sets `smd_prep_pal_used=1` (`nudgeDue`), then never. The bubble is the picker itself; "Not now" closes it.
 - **Tests:** `test/prep-buddy.test.mjs` (redeem, count, nudgeDue, no dash), `test/run-prep-buddy-ui.mjs` (redeem date,
@@ -194,6 +195,45 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   motion: faces only. `window.PREP_MASCOT.mount(host, opts)` has the companion's shape (`cue("quiz")`, `state()`,
   `destroy()`), so `prep-buddy.js` drives either. `smd_prep_mascot = "maik"` brings back the MaiK companion.
   Face sheet: `SHOTS=<dir> node test/run-prep-buddy-ui.mjs` writes `nucleo-faces.png` / `-dark.png`.
+- **Downloadable buddies: Gojo (2026-11-29, `prep-mascot-pack.js`, loader `prep200`, owner: "best quality possible
+  compression, no compromise in quality of character", "downloadable on click selection (will stay in R2)"):**
+  Menu > You > **Study buddy** opens a sheet: Nucleo (built in) or Gojo (Download 8.2 MB). Tapping Gojo downloads his
+  whole pack into Cache Storage `smd-mascot-v1` with progress, then selects him; Remove download deletes it and goes back
+  to Nucleo. Ready mark: `smd_mascot_gojo` (version-checked); choice: `smd_prep_mascot = "gojo"`. `prep-buddy.js`
+  `charOf()` mounts him only when picked AND on the phone, else Nucleo (box `#pnBuddy.pnb-pack` 72x112, body
+  `pnb-packed`). He is drawn on a canvas at device pixel ratio from one WebP atlas per action, each frame placed on the
+  same shoe spot at the same shoe width (manifest `feet`); at most 5 atlases decoded besides idle (LRU).
+  Cue map (`cueAction`): right/back/pep > right, streak, wrong, slump, perfect > power (Hollow Purple, never cut
+  short), done by % (80+ streak, 50+ right, else wrong), timeout > timeup, newq, beckon/calm/tap > hello; tense 1/2 =
+  tense/panic loops (answers do not interrupt them); 60 s untouched = sleep (doze frames, then the z loop; a touch
+  anywhere plays the wake frames). Reduced motion: his first idle frame, still.
+  Pack: R2 `stewardmd-public-media` key `mascots/<id>/2/` = `https://media.stewardmd.in/mascots/<id>/2/` (manifest,
+  thumb, 12 content-addressed atlases, immutable; bucket CORS already allows the app's origins). Built by
+  `tools/mascot/pack.py` from `tools/mascot/gojo.json` + the owner's sheets (kept OUTSIDE the repo at
+  `~/Desktop/Gojo-Mascot-Assets/source/`), uploaded by `tools/mascot/upload.mjs`. Quality numbers: `tools/mascot/README.md`.
+  Override host for tests: `window.SMD_MASCOT_MEDIA`. Tests: `test/prep-mascot-pack.test.mjs`,
+  `PACK=<dir> node test/run-prep-mascot-pack-ui.mjs` (61 checks Gojo, 59 Tanjiro). Licensing: Gojo and Tanjiro are
+  licensed characters (Jujutsu Kaisen, Demon Slayer); owner informed.
+  **Tanjiro (2026-11-29, `tools/mascot/tanjiro.json`, R2 `mascots/tanjiro/2/`, ~4.8 MB, 11 actions x 25 frames, no sleep
+  sheet so he never sleeps):** the owner's sheets are 204 px cells, so he is softer than Gojo on a 3x screen
+  (about 1.8x up-scale); a sharper set is a new pack `version` (one more download for those who have him).
+  **Nine more (2026-11-29, Gemini shares, 6x6 of 512 px cells, 36 frames, 12 fps, no sleep sheet):** Zenitsu,
+  Inosuke, Giyu, Rengoku, Mitsuri, Muzan, Sukuna, Luffy, Pikachu. Specs written by `tools/mascot/spec-from-sheets.py`
+  (hold "auto": pack.py finds each action's peak). At native 512 px near-lossless they are 16 to 36 MB each: the
+  owner's no-compromise call; lossy q95 would be about a third. Pack v2 (all 11): pack.py unmixes the sheet's navy
+  from see-through pixels (glows looked muddy on the light theme in v1). v1 keys in R2 are orphans, never shipped.
+  Player keeps decoded atlases under 24 MP (DECODE_PX) besides idle.
+  **One-time download (owner: "one time download, not every time from R2"):** after the install nothing of a pack is
+  fetched again: atlases, manifest AND thumbnail are read from Cache Storage (the picker shows the cached thumb as a
+  blob), `navigator.storage.persist()` is asked once. Only an evicted cache (mount finds a file missing: the ready mark
+  is dropped, Nucleo stands in) brings the Download offer back.
+  **Haptics for every buddy action (owner: "add haptics to all mascots actions, previous, this and coming up"):**
+  `prep-buddy.js` `BEAT` maps an action to its feel (tap light, hello/wrong/newq selection, right light, streak medium
+  then light, slump medium, timeup and tense warning, panic warning then heavy, power celebrate, wake light). The
+  answer already buzzes in `prep-motion.js`, so the buddy's feel lands on HIS peak: characters with `beats: true`
+  call `opts.onBeat(name)` there (Nucleo: timed to his CSS moves; packs: the manifest `beat` frame, else `hold[0]`);
+  any other character (MaiK, a future one without beats) gets the same feel from `cue()` after `BEAT_MS`. Loops buzz
+  once on entering, never per frame. `SMD_HAPTICS` keeps the haptics setting and is a no-op off the phone.
 
 ## Arena server (2026-10-06, merged into `feat/prepnucleus`, not deployed)
 Plan: [[plans/PrepNucleus-Arena]] (deviations listed there). Flags `smd_prep` + `smd_prep_arena` stay OFF.
