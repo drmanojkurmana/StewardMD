@@ -802,10 +802,17 @@
   }
 
   function fillObjectives(view) {
-    return fromBits([
+    var res = fromBits([
       { ok: !!view.question, line: view.question ? ("Question: " + view.question) : "", gap: "The review question is not stored." },
       { ok: !!view.objectives, line: view.objectives ? ("Objectives: " + view.objectives) : "", gap: "The objectives are not stored." }
     ]);
+    var introFound = findHeading(view, ["introduction", "background"]);
+    if (introFound && introFound.section.paragraphs.length) {
+      var objHit = findPara(introFound.section, ["this systematic review", "this review aims", "evaluates randomised", "evaluates randomized", "aims to", "objective", "primary outcome is"]);
+      if (objHit < 0) objHit = introFound.section.paragraphs.length - 1;
+      res.pointer = ptr(introFound, objHit);
+    }
+    return res;
   }
 
   function fillEligibility(view) {
@@ -1320,8 +1327,8 @@
     "21": function (v) { return fillPair(v, "reportingBias", "Reporting bias", "result"); },
     "22": function (v) { return fillGradeResults(v); },
     "23a": function (v) { return fillDiscussion(v, ["other evidence", "in the light of", "prior stud", "prior review", "prior cochrane", "cochrane review", "prior meta-analys", "previous stud", "previous trial", "previous review", "previous meta-analys", "earlier trial", "earlier stud", "earlier review", "earlier cochrane", "existing evidence", "existing literature", "consistent with", "in contrast to", "published literature", "meta-analyses"], "Discussion is present. The comparison with other evidence was not located."); },
-    "23b": function (v) { return fillDiscussion(v, ["important limitations", "limitations remain", "limitations of the included", "limitations of the evidence", "limitations of the primary", "participant totals were unavailable"], "Discussion is present. Limitations of the included evidence were not located.", ["risk of bias", "heterogeneity", "imprecision", "inconsistency", "indirectness", "truncated", "small number of trials"]); },
-    "23c": function (v) { return fillDiscussion(v, ["limitations of the review", "limitations of our methods", "limitations of our review", "review limitations", "review-level", "review methods", "review process", "small-study tests", "publication bias is absent", "reporting bias cannot", "did not contribute to the primary", "funnel-plot asymmetry and egger regression were not assessed"], "Discussion is present. Limitations of the review methods were not located.", ["fewer than 10", "k < 10", "databases were searched", "search strategy", "single-reviewer", "important limitations", "limitations remain"]); },
+    "23b": function (v) { return fillDiscussion(v, ["limitations of the included", "limitations of the evidence", "limitations of the primary", "important limitations", "limitations remain", "not fully concordant", "internal inconsistency", "participant totals were unavailable"], "Discussion is present. Limitations of the included evidence were not located.", ["warrants verification", "risk of bias", "heterogeneity", "imprecision", "inconsistency", "indirectness", "truncated", "small number of trials"]); },
+    "23c": function (v) { return fillDiscussion(v, ["limitations of the review", "limitations of our methods", "limitations of our review", "review limitations", "review-level", "review methods", "review process", "review also has limits", "limits in the breadth", "search was limited", "small-study tests", "publication bias is absent", "publication bias cannot", "publication bias therefore could not", "funnel-plot asymmetry and egger regression were not conducted", "funnel-plot asymmetry and egger regression were not assessed", "did not contribute to the primary"], "Discussion is present. Limitations of the review methods were not located.", ["fewer than 10", "k < 10", "databases were searched", "search strategy", "single-reviewer", "important limitations", "limitations remain"]); },
     "23d": function (v) { return fillDiscussion(v, ["for clinical practice", "future trials", "future research", "implications for", "clinical decision", "clinical practice"], "Discussion is present. Implications were not located.", ["policy", "adequately powered", "further trial", "larger trials", "large-scale trials", "further studies", "warranted"]); },
     "24a": function (v) { return fillRegistration(v); },
     "24b": function (v) { return fillAccess(v); },
@@ -1737,10 +1744,14 @@
         genericManuscript(view, item);
     }
     if (num === "20") {
-      return strobeMatchSection(view, ["discussion", "conclusion"], ["interpret", "causal", "cautious", "prior", "previous", "evidence", "observational"], true, "Interpretation reported in Discussion.") || genericManuscript(view, item);
+      return strobeMatchSection(view, ["discussion", "conclusion"], ["clinically coherent", "prior work", "prior stud", "previous stud", "consistent with", "broader", "warrants caution", "not be interpreted as"], false, "Interpretation reported in Discussion.") ||
+        strobeMatchSection(view, ["discussion", "conclusion"], ["interpret", "causal", "cautious", "prior", "previous", "evidence", "observational"], true, "Interpretation reported in Discussion.", item) ||
+        genericManuscript(view, item);
     }
     if (num === "21") {
-      return strobeMatchSection(view, ["discussion", "conclusion"], ["generalis", "generaliz", "external", "applicab", "other cohorts", "populations"], true, "Generalisability discussed in Discussion.") || genericManuscript(view, item);
+      return strobeMatchSection(view, ["discussion", "conclusion"], ["generalis", "generaliz", "external validity", "applicab", "independent populations"], false, "Generalisability discussed in Discussion.") ||
+        strobeMatchSection(view, ["discussion", "conclusion"], ["external", "other cohorts", "populations"], true, "Generalisability discussed in Discussion.", item) ||
+        genericManuscript(view, item);
     }
     if (num === "22") {
       var declRes = fillDeclare(view, "funding", ["funding", "support", "acknowledg"], "Funding", ["funding", "support", "grant", "sponsor"]);

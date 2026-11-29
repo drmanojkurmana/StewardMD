@@ -1615,6 +1615,7 @@
     if (G.PREP_RAD && G.PREP_RAD.back()) return true;
     // Plan: a readiness or settings sheet closes first; onboarding steps back.
     if (G.PREP_PLAN && G.PREP_PLAN.back()) return true;
+    if (G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.back()) return true;
     if (st.run && st.run.t2 && !st.run.done) {
       // Tests 2: the test is saved; leaving keeps it for Resume on Tests. A locked section's clock keeps running (the rule
       // in prep-assess.js), so the confirm says so.
@@ -2312,6 +2313,7 @@
       row("bookmarks", ico("bm"), "Bookmarks", fmt(Object.keys(s.bm).length) + " saved") +
       row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") +
       (G.PREP_TOOLS ? G.PREP_TOOLS.notebookRow(HOST) + G.PREP_TOOLS.dataRow(HOST) : "") +
+      (G.PREP_MASCOT_PACK && G.PREP_BUDDY ? row("buddy", ico("user"), "Study buddy", G.PREP_MASCOT_PACK.label() === "Off" ? "Off" : esc(G.PREP_MASCOT_PACK.label()) + " · reacts to your answers") : "") +
       row("img-credits", ico("tag"), "Image credits", "Attribution for openly licensed images") +
       (G.PrepSocial ? row("soc-open", ico("user"), "Friends and groups", "Challenge a friend, college boards") + row("soc-acc", ico("check"), "Accuracy", "Your public accuracy page") : "") + "</div>" +
       '<p class="pn-note">Practice and progress stay on this device.</p></div>');
@@ -4875,6 +4877,8 @@
     if (a === "downloads") return push(renderDownloads);
     if (a === "menu") return push(renderMenu);
     if (a === "img-credits") return push(renderImageCredits);
+    // Study buddy sheet (prep-mascot-pack.js): pick Nucleo or download a figure buddy; the menu row redraws on close.
+    if (a === "buddy") return G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.openPicker(root, { ico: ico, onClose: function () { if (root && root.querySelector(".pn-body.pn-menu")) rerender(); } });
     if (a === "me-edit") return openProfile();
     if (a === "credit-close") return closeCreditSheet();
     if (a === "img-credit") {

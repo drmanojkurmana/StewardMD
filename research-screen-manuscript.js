@@ -3707,6 +3707,8 @@
     return out;
   }
 
+  var INLINE_BOLD_LABEL_G_RE = /(^|[.!?]\s+)((?:Background|Objectives?|Methods|Results|Conclusions?|Ethics(?:\s+approval\s+and\s+consent\s+to\s+participate)?|Funding|Competing\s+interests|Data\s+availability|Availability\s+of\s+data\s+and\s+materials|Author\s+contributions|Authors'\s+contributions|Authors\s+and\s+affiliations):)/g;
+
   function docxParagraph(text, bold, size) {
     if (!text) return "<w:p/>";
     var szXml = size ? '<w:sz w:val="' + size + '"/><w:szCs w:val="' + size + '"/>' : "";
@@ -3731,6 +3733,27 @@
           '<w:t xml:space="preserve">' + xmlEsc(text.slice(last)) + "</w:t></w:r>");
       }
       if (runs.length) return "<w:p>" + runs.join("") + "</w:p>";
+    }
+    INLINE_BOLD_LABEL_G_RE.lastIndex = 0;
+    if (INLINE_BOLD_LABEL_G_RE.test(text)) {
+      INLINE_BOLD_LABEL_G_RE.lastIndex = 0;
+      var lRuns = [];
+      var lLast = 0;
+      var lm;
+      while ((lm = INLINE_BOLD_LABEL_G_RE.exec(text)) !== null) {
+        var preEnd = lm.index + lm[1].length;
+        if (preEnd > lLast) {
+          lRuns.push("<w:r>" + (szXml ? "<w:rPr>" + szXml + "</w:rPr>" : "") +
+            '<w:t xml:space="preserve">' + xmlEsc(text.slice(lLast, preEnd)) + "</w:t></w:r>");
+        }
+        lRuns.push("<w:r><w:rPr><w:b/>" + szXml + '</w:rPr><w:t xml:space="preserve">' + xmlEsc(lm[2]) + "</w:t></w:r>");
+        lLast = preEnd + lm[2].length;
+      }
+      if (lLast < text.length) {
+        lRuns.push("<w:r>" + (szXml ? "<w:rPr>" + szXml + "</w:rPr>" : "") +
+          '<w:t xml:space="preserve">' + xmlEsc(text.slice(lLast)) + "</w:t></w:r>");
+      }
+      if (lRuns.length) return "<w:p>" + lRuns.join("") + "</w:p>";
     }
     var rpr = szXml ? "<w:rPr>" + szXml + "</w:rPr>" : "";
     return "<w:p><w:r>" + rpr + '<w:t xml:space="preserve">' + xmlEsc(text) + "</w:t></w:r></w:p>";
@@ -3929,9 +3952,28 @@
 
   function shortFigureLabel(caption) {
     var s = String(caption || "").replace(/\s+/g, " ").trim();
-    var cut = s.search(/[.;:]/);
+    var depth = 0, cut = -1, i, ch;
+    for (i = 0; i < s.length; i++) {
+      ch = s.charAt(i);
+      if (ch === "(") depth++;
+      else if (ch === ")" && depth > 0) depth--;
+      else if (depth === 0 && (ch === "." || ch === ";")) {
+        if (ch === "." && i + 1 < s.length && !/\s/.test(s.charAt(i + 1))) continue;
+        cut = i;
+        break;
+      }
+    }
     if (cut > 0) s = s.slice(0, cut);
-    if (s.length > 72) s = s.slice(0, 69).replace(/\s+\S*$/, "") + "...";
+    if (s.length > 125) {
+      s = s.slice(0, 122).replace(/\s+\S*$/, "");
+      var op = 0, cl = 0;
+      for (i = 0; i < s.length; i++) {
+        if (s.charAt(i) === "(") op++;
+        else if (s.charAt(i) === ")") cl++;
+      }
+      if (op > cl) s = s.replace(/\s*\([^()]*$/, "");
+      return s.replace(/[.,;:]+$/, "") + "...";
+    }
     return s.replace(/[.,;:]+$/, "");
   }
 
@@ -4223,7 +4265,40 @@
     var studies = Array.isArray(data.studies) ? data.studies : [];
     var records = Array.isArray(data.includedRecords) ? data.includedRecords : [];
     var runs = Array.isArray(data.runs) ? data.runs : [];
+    var searches = Array.isArray(data.searches) ? data.searches : [];
+    var references = Array.isArray(data.references) ? data.references : [];
     var i, j;
+
+    function journalFromCitationText(citeStr) {
+      var t = String(citeStr || "").replace(/\s+/g, " ").trim();
+      if (!t) return "";
+      t = t.replace(/^\d+\.\s*/, "");
+      var m = t.match(/\.\s+([^.;]{2,100}?)\.\s*(?:19|20)\d{2}\s*(?:[;.(,]|$)/);
+      return m ? m[1].replace(/^\s+|\s+$/g, "") : "";
+    }
+
+    var refJournalByPmid = {};
+    var refJournalByDoi = {};
+    for (i = 0; i < references.length; i++) {
+      var rf = references[i];
+      var rTxt = typeof rf === "string" ? rf : ((rf && (rf.citation || rf.text || rf.title)) || "");
+      var rIds = extractPmidDoi(rTxt + " " + ((rf && rf.pmid) ? ("PMID " + rf.pmid) : "") + " " + ((rf && rf.doi) || ""));
+      var rJrn = (rf && typeof rf === "object" && rf.journal) ? String(rf.journal) : journalFromCitationText(rTxt);
+      if (rJrn) {
+        if (rIds.pmid) refJournalByPmid[String(rIds.pmid)] = rJrn;
+        if (rIds.doi) refJournalByDoi[String(rIds.doi).toLowerCase()] = rJrn;
+      }
+    }
+
+    function resolveJournalName(mRec, pmidVal, doiVal) {
+      if (mRec) {
+        var direct = mRec.journal || mRec.venue || (mRec.metadata && (mRec.metadata.journal || mRec.metadata.venue)) || "";
+        if (direct) return String(direct);
+      }
+      if (pmidVal && refJournalByPmid[String(pmidVal)]) return refJournalByPmid[String(pmidVal)];
+      if (doiVal && refJournalByDoi[String(doiVal).toLowerCase()]) return refJournalByDoi[String(doiVal).toLowerCase()];
+      return "-";
+    }
 
     var recByPmid = {};
     var recByDoi = {};
@@ -4255,9 +4330,17 @@
     if (prismaObj && (prismaObj.recordsIdentified > 0 || prismaObj.recordsScreened > 0 || prismaObj.studiesIncluded > 0)) {
       var prismaScreen = SMD.screens && SMD.screens.prisma;
       if (prismaScreen && typeof prismaScreen.buildDiagramSvg === "function") {
+        var searchedDbs = [], dbSeen = {};
+        for (i = 0; i < searches.length; i++) {
+          var dbKey = searches[i] && (searches[i].database || searches[i].source);
+          if (dbKey && !dbSeen[dbKey]) {
+            dbSeen[dbKey] = true;
+            searchedDbs.push(dbKey);
+          }
+        }
         figureSvgs.push({
           id: "prisma",
-          svg: prismaScreen.buildDiagramSvg(prismaObj, data.reasons || []),
+          svg: prismaScreen.buildDiagramSvg(prismaObj, data.reasons || [], { databases: searchedDbs }),
           caption: "PRISMA 2020 flow diagram of record identification, screening, eligibility assessment, and study inclusion."
         });
       }
@@ -4273,17 +4356,17 @@
         if (mRec && mRec.id) matchedRecIds[mRec.id] = true;
         var idsSt = extractPmidDoi((stItem.label || "") + " " + ((stItem.locator && stItem.locator.citation) || ""));
         var idParts = [];
-        if (idsSt.pmid || (mRec && (mRec.pmid || (mRec.source === "pubmed" && mRec.externalId)))) {
-          idParts.push("PMID " + (idsSt.pmid || mRec.pmid || mRec.externalId));
-        }
-        if (idsSt.doi || (mRec && mRec.doi)) idParts.push("DOI " + (idsSt.doi || mRec.doi));
+        var stPmid = idsSt.pmid || (mRec && (mRec.pmid || (mRec.source === "pubmed" && mRec.externalId))) || "";
+        var stDoi = idsSt.doi || (mRec && mRec.doi) || "";
+        if (stPmid) idParts.push("PMID " + stPmid);
+        if (stDoi) idParts.push("DOI " + stDoi);
         var yr = (mRec && mRec.year) ? String(mRec.year) : "";
-        var journal = (mRec && (mRec.journal || (mRec.metadata && mRec.metadata.journal))) || "";
+        var journal = resolveJournalName(mRec, stPmid, stDoi);
         charRows.push([
           displayStudyName(stItem),
           yr || "-",
           idParts.join("; ") || stItem.label || "-",
-          journal || ((stItem.locator && stItem.locator.section) || "-"),
+          journal,
           formatStudyDataSummary(stItem),
           stItem.verified ? "Verified and pooled" : "Extracted (pending verification)"
         ]);
@@ -4292,10 +4375,11 @@
         var recItem = records[i];
         if (!recItem || (recItem.id && matchedRecIds[recItem.id])) continue;
         var rIds = [];
-        if (recItem.source === "pubmed" && recItem.externalId) rIds.push("PMID " + recItem.externalId);
-        else if (recItem.pmid) rIds.push("PMID " + recItem.pmid);
-        if (recItem.doi) rIds.push("DOI " + recItem.doi);
-        var rJournal = recItem.journal || (recItem.metadata && recItem.metadata.journal) || "-";
+        var rPmid = (recItem.source === "pubmed" && recItem.externalId) ? String(recItem.externalId) : (recItem.pmid ? String(recItem.pmid) : "");
+        var rDoi = recItem.doi ? String(recItem.doi) : "";
+        if (rPmid) rIds.push("PMID " + rPmid);
+        if (rDoi) rIds.push("DOI " + rDoi);
+        var rJournal = resolveJournalName(recItem, rPmid, rDoi);
         charRows.push([
           shortAuthorYear(recItem, recItem.title ? recItem.title.slice(0, 32) : recItem.id),
           recItem.year ? String(recItem.year) : "-",
@@ -4357,12 +4441,34 @@
       var rawInputs = Array.isArray(manObj.inputs) && manObj.inputs.length
         ? manObj.inputs
         : (Array.isArray(primaryRun.studies) ? primaryRun.studies : studies);
+      var confLvl = manObj.level || 0.95;
+      var runWeights = Array.isArray(resObj.weights) ? resObj.weights : [];
       for (i = 0; i < rawInputs.length; i++) {
         var inpEntry = rawInputs[i] || {};
         var stMatch = studyById[inpEntry.id] || null;
         var vals = inpEntry.values || inpEntry.inputs || (stMatch && stMatch.inputs) || inpEntry;
         var lbl = stMatch ? displayStudyName(stMatch) : (inpEntry.label || inpEntry.id || ("Study " + (i + 1)));
-        alignedStudies.push({ id: inpEntry.id || ("s" + (i + 1)), label: lbl, inputs: vals, verified: true });
+        var stCalc = null;
+        if (engine && vals) {
+          try {
+            if ((vals.events1 !== undefined && vals.n1 !== undefined && vals.events2 !== undefined && vals.n2 !== undefined) ||
+                (vals.mean1 !== undefined && vals.sd1 !== undefined && vals.n1 !== undefined && vals.mean2 !== undefined && vals.sd2 !== undefined && vals.n2 !== undefined)) {
+              stCalc = engine.effectFromRaw(vals, measure, confLvl);
+            } else if (vals.effect !== undefined && vals.ciLower !== undefined && vals.ciUpper !== undefined) {
+              stCalc = engine.effectFromCI(vals, measure);
+            } else if (vals.yi !== undefined) {
+              stCalc = engine.effectFromGeneric(vals, measure, confLvl);
+            }
+          } catch (eCalc) { stCalc = null; }
+        }
+        alignedStudies.push({
+          id: inpEntry.id || ("s" + (i + 1)),
+          label: lbl,
+          inputs: vals,
+          calc: stCalc,
+          weight: runWeights[i] != null ? runWeights[i] : undefined,
+          verified: true
+        });
         var esItem = { id: inpEntry.id || ("s" + (i + 1)), label: lbl, verified: true };
         var vk = Object.keys(vals || {});
         for (j = 0; j < vk.length; j++) esItem[vk[j]] = vals[vk[j]];
@@ -4564,7 +4670,35 @@
         }
         return String(totalKnown);
       }
+      function derivedControlBaseline(runObj) {
+        if (!runObj) return null;
+        var m = String(runObj.measure || (runObj.manifest && runObj.manifest.measure) || "").toUpperCase();
+        if (m !== "RR" && m !== "OR") return null;
+        var inputs = (runObj.manifest && runObj.manifest.inputs) || [];
+        var ex = runObj.excluded || [];
+        var exMap = {};
+        for (var ei = 0; ei < ex.length; ei++) {
+          var exItem = ex[ei];
+          exMap[String(exItem && typeof exItem === "object" ? exItem.id : exItem)] = true;
+        }
+        var sumE2 = 0, sumN2 = 0;
+        for (var ii = 0; ii < inputs.length; ii++) {
+          var inp = inputs[ii];
+          if (!inp || exMap[String(inp.id)]) continue;
+          var v = inp.values || {};
+          var e2 = Number(v.events2);
+          var n2 = Number(v.n2 != null ? v.n2 : v.total2);
+          if (isFinite(e2) && isFinite(n2) && n2 > 0 && e2 >= 0) {
+            sumE2 += e2;
+            sumN2 += n2;
+          }
+        }
+        if (sumN2 <= 0) return null;
+        var per1000 = Math.round((sumE2 / sumN2) * 1000);
+        return { per1000: per1000, sumE2: sumE2, sumN2: sumN2 };
+      }
       var sofInputs = [];
+      var derivedBaselineNotes = [];
       var cKeys = Object.keys(gradeCandidates);
       var hasNamedGrade = false;
       for (i = 0; i < cKeys.length; i++) {
@@ -4589,11 +4723,19 @@
             publicationBias: cand.publicationBias,
             upgrades: cand.design === "observational" ? cand.upgrades : undefined
           });
+          var brToUse = cand.baselineRisk;
+          if (brToUse == null) {
+            var dbr = derivedControlBaseline(cand.run);
+            if (dbr) {
+              brToUse = dbr.per1000;
+              derivedBaselineNotes.push("Assumed baseline risk derived from pooled control arms (" + dbr.sumE2 + "/" + dbr.sumN2 + " = " + dbr.per1000 + " per 1000).");
+            }
+          }
           sofInputs.push({
             outcome: cand.outcome,
             run: cand.run,
             grade: assessed,
-            baselineRisk: cand.baselineRisk
+            baselineRisk: brToUse
           });
         } catch (eGrade) {}
       }
@@ -4616,13 +4758,15 @@
               (srRow.footnotes && srRow.footnotes.length) ? srRow.footnotes.join("; ") : "None"
             ]);
           }
+          var gradeFootnotes = ["GRADE Working Group grades of evidence: High (\u2295\u2295\u2295\u2295), Moderate (\u2295\u2295\u2295\u25ef), Low (\u2295\u2295\u25ef\u25ef), Very low (\u2295\u25ef\u25ef\u25ef)."];
+          for (var dbi = 0; dbi < derivedBaselineNotes.length; dbi++) gradeFootnotes.push(derivedBaselineNotes[dbi]);
           tables.push({
             id: "grade",
             caption: "GRADE Summary of Findings.",
             headers: ["Outcome", "Participants", "Studies", "Relative effect (95% CI)", "Absolute effect per 1000", "Certainty", "Footnotes"],
             colWidths: [18, 11, 8, 17, 15, 13, 18],
             rows: sofRows,
-            footnotes: ["GRADE Working Group grades of evidence: High (++++), Moderate (+++o), Low (++oo), Very low (+ooo)."]
+            footnotes: gradeFootnotes
           });
         } catch (eSof) {}
       }
@@ -4764,14 +4908,16 @@
       var pRuns = existingServerRuns.length
         ? Promise.resolve(existingServerRuns)
         : withTimeout(SMD.api.request("GET", base + "/runs?limit=50").then(function (r) { return (r && r.runs) || []; }, function () { return []; }), 4000, []);
+      var pSearches = withTimeout(SMD.api.request("GET", base + "/searches?limit=50").then(function (r) { return (r && (r.searchRuns || r.searches)) || []; }, function () { return []; }), 4000, []);
 
-      return Promise.all([pPrisma, pReasons, pStudies, pRecords, pGrades, pRuns]).then(function (res) {
+      return Promise.all([pPrisma, pReasons, pStudies, pRecords, pGrades, pRuns, pSearches]).then(function (res) {
         var prismaObj = res[0];
         var reasonsList = res[1] || [];
         var srvStudies = res[2] || [];
         var incRecords = res[3] || [];
         var gradeRows = res[4] || [];
         var srvRuns = res[5] || [];
+        var searchesList = res[6] || [];
 
         var mergedStudies = srvStudies.length ? srvStudies : localStudies;
         var mergedRuns = [];
@@ -4842,6 +4988,8 @@
             reasons: reasonsList,
             studies: mergedStudies,
             includedRecords: incRecords,
+            searches: searchesList,
+            references: (man && Array.isArray(man.references)) ? man.references : [],
             robAssessments: robList,
             robTool: "rob2",
             runs: mergedRuns,

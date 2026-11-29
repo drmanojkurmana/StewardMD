@@ -361,7 +361,7 @@ test("B3: observational manuscript_draft and manuscript_expand remove dataset ci
   });
   assert.equal(dr.http, 200);
   const byId = new Map(dr.draft.sections.map((s) => [s.id, s.text]));
-  assert.equal((byId.get("abstract").match(/\[@dataset_pmid32013925\]/g) || []).length, 1);
+  assert.equal((byId.get("abstract").match(/\[@dataset_pmid32013925\]/g) || []).length, 0);
   assert.equal((byId.get("results").match(/\[@dataset_pmid32013925\]/g) || []).length, 0);
   assert.equal((byId.get("methods").match(/\[@dataset_pmid32013925\]/g) || []).length, 1);
   assert.equal((byId.get("discussion").match(/\[@dataset_pmid32013925\]/g) || []).length, 1);
@@ -1188,4 +1188,95 @@ test("Plan10 10/10 polish: Abstract search year + PRISMA 4/11/19 primary targets
   assert.equal(sOut.items[3].pointer.paragraph, 3);
   assert.match(sOut.items[4].filled, /Logistic adjusted OR 1\.05[\s\S]*In Cox regression, adjusted HR 1\.05/);
   assert.equal(sOut.items[5].pointer.section, "Results");
+});
+
+test("PRISMA 4/23b/23c, STROBE 20/21, and Abstract cleanups match live publication audit fixes", async () => {
+  const ckCtx = { window: {}, console };
+  ckCtx.window = ckCtx; ckCtx.globalThis = ckCtx;
+  ckCtx.SMD = { screens: {} }; ckCtx.SMD_RESEARCH = ckCtx.SMD;
+  createContext(ckCtx);
+  runInContext(read("research-checklist.js"), ckCtx, { filename: "research-checklist.js" });
+  const CHECK = ckCtx.SMD_RESEARCH_CHECKLIST;
+
+  // PRISMA 4 -> Objectives paragraph, 23b -> evidence limitations, 23c -> review limitations
+  const pGuide = {
+    id: "prisma2020", name: "PRISMA 2020",
+    sections: [
+      { title: "Introduction", items: [{ num: "4", topic: "Objectives", text: "Objectives.", projectField: "protocol" }] },
+      { title: "Discussion", items: [
+        { num: "23b", topic: "Evidence limitations", text: "Discuss any limitations of the evidence included in the review.", projectField: "manuscript" },
+        { num: "23c", topic: "Review limitations", text: "Discuss any limitations of the review processes used.", projectField: "manuscript" }
+      ] }
+    ]
+  };
+  const pSnap = {
+    protocol: { question: "P: Women; I: TXA", objectives: "Evaluate prophylactic TXA." },
+    manuscript: {
+      sections: [
+        { heading: "Introduction", text: "Background on PPH.\nPrior Cochrane reviews exist.\nThis systematic review evaluates randomised trials of TXA; the primary outcome is PPH." },
+        { heading: "Discussion", text: "In this review, four trials contributed to pooling.\nIndividual trial results were not fully concordant for Gungorduk.\nStrengths include independent screening.\nWith only four studies, funnel-plot asymmetry and Egger regression were not conducted; limits in the breadth of outcomes remain." }
+      ]
+    }
+  };
+  const pOut = CHECK.fill(pGuide, pSnap);
+  assert.equal(pOut.items[0].pointer.section, "Introduction");
+  assert.equal(pOut.items[0].pointer.paragraph, 2);
+  assert.equal(pOut.items[1].pointer.paragraph, 1);
+  assert.equal(pOut.items[2].pointer.paragraph, 3);
+  assert.ok(pOut.items[2].evidence.length > 0);
+
+  // STROBE 20 -> Interpretation (not duplicating 18 at p0), 21 -> Generalisability paragraph 5
+  const sGuide = {
+    id: "strobe", name: "STROBE",
+    sections: [
+      { title: "Discussion", items: [
+        { num: "18", topic: "Key results", text: "Key results.", projectField: "manuscript" },
+        { num: "20", topic: "Interpretation", text: "Give a cautious overall interpretation.", projectField: "manuscript" },
+        { num: "21", topic: "Generalisability", text: "Discuss generalisability.", projectField: "manuscript" }
+      ] }
+    ]
+  };
+  const sSnap = {
+    manuscript: {
+      sections: [
+        { heading: "Discussion", text: "In this retrospective cohort of 299 adults, age and EF were associated with mortality.\nThe pattern for age and renal status is clinically coherent with prior work and external cohort validation notes.\nDifference between Cox and logistic models warrants caution.\nImportant limitations remain.\nSchoenfeld PH caveats.\nClinically, future cohorts are needed to test whether they generalize across independent populations." }
+      ]
+    }
+  };
+  const sOut = CHECK.fill(sGuide, sSnap);
+  assert.equal(sOut.items[0].pointer.paragraph, 0);
+  assert.notEqual(sOut.items[1].pointer.paragraph, 0);
+  assert.equal(sOut.items[2].pointer.paragraph, 5);
+
+  // AI Draft Abstract cleanup strips redundant ({{run:...k}}) and safe [@key] citations
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", { title: "TXA Review", studyType: "systematic_review" });
+  const pid = created.project.id;
+  const db = env.RESEARCH_DB._db;
+  const now = Date.now();
+  db.prepare("INSERT INTO research_studies (id,project_id,label,measure,inputs_json,locator_json,quote,verified,verified_by,verified_at,version,created_by,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,1,'u-alice',?,1,'u-alice',?,?)")
+    .run("st_abs1", pid, "Gungorduk 2013", "RR", JSON.stringify({ effect: 0.266, ciLower: 0.09, ciUpper: 0.788 }), JSON.stringify({ citation: "Gungorduk 2013. PMID 23023559." }), "4, 1.8% vs 15, 6.8%", now, now, now);
+  db.prepare("INSERT INTO research_runs (id,project_id,measure,model,test,level,result_json,manifest_json,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .run("run_abs1", pid, "RR", "random_reml", "knha", 0.95,
+      JSON.stringify({ model: "random_reml", test: "knha", pooled: { effect: Math.log(0.83), ciLower: Math.log(0.64), ciUpper: Math.log(1.07), p: 0.09 }, heterogeneity: { q: 4.4, df: 1, i2: 0, tau2: 0 }, weights: [100] }),
+      JSON.stringify({ inputs: [{ id: "st_abs1", values: { effect: 0.266, ciLower: 0.09, ciUpper: 0.788 } }] }),
+      "u-alice", now);
+  db.prepare("INSERT INTO research_search_runs (id,project_id,database,query,filters_json,date_to,api_version,result_count,r2_key,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
+    .run("srch_abs1", pid, "pubmed", "txa[ti]", "{}", "2026-11-10", "v1", 97, "", "u-alice", now);
+  llmResponder = async () => JSON.stringify({
+    title: "TXA Review",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Background: PPH matters [@bg_abs]. Objectives: Assess whether TXA works. Methods: Searched PubMed in November. Results: Four trials contributed to the pooled estimate ({{run:run_abs1.k}}). The pooled estimate was {{run:run_abs1.estimate}} (95% CI {{run:run_abs1.ciLower}} to {{run:run_abs1.ciUpper}}) [@st_abs1]. Conclusion: Interpret cautiously [@st_abs1]." },
+      { id: "results", heading: "Results", text: "Gungorduk reported 4 (1.8%) vs 15 (6.8%), pooled RR 0.266 [@st_abs1]." }
+    ]
+  });
+  const dr = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { studyType: "systematic_review", backgroundRefs: [{ key: "bg_abs", pmid: "141414", citation: "Bg 2025. PMID 141414." }] }
+  });
+  assert.equal(dr.http, 200);
+  const absText = dr.draft.sections.find((s) => s.id === "abstract").text;
+  assert.match(absText, /November 2026/);
+  assert.doesNotMatch(absText, /\(\{\{run:run_abs1\.k\}\}\)/);
+  assert.doesNotMatch(absText, /\[@(?:st_abs1|bg_abs)\]/);
 });

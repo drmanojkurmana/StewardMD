@@ -38,6 +38,24 @@ was exposed to this, not only Settings.
 **Status.** Test `test/run-swipe-guard-ui.mjs` (Settings, AI Usage, Help & support from the menu; fails without the fix).
 `run-swipe-back-ui` keeps its 5 failures that exist on main without this change. Needs OTA.
 
+## 2026-11-29 · Downloadable figure buddies from R2: Gojo (owner: "no compromise in quality", "downloadable on click selection (will stay in R2)")
+
+**Decision.** A second kind of buddy: a sprite-frame character (Gojo, from the owner's image-generator sheets) in a
+pack that downloads only when picked in Menu > Study buddy (`prep-mascot-pack.js`), from the public media bucket
+(`media.stewardmd.in/mascots/<id>/<v>/`), into Cache Storage. Frames keep the generator's pixels (no resize) as
+near-lossless WebP atlases; the phone scales once on a canvas. Nucleo stays the built-in default and the fallback.
+**Why.** 229 frames at full quality are 8.2 MB: too big to ship in every install, fine as an opt-in download.
+Near-lossless measured SSIM >= 0.998 (50+ dB) against lossless at two thirds of its size; lossy q95 was smaller
+still, but the owner asked for no compromise. Canvas with per-frame shoe anchors (not CSS sprites) because the
+generator's sheets differ in zoom by sheet and even by row; resampling them to one size would have cost quality.
+**Trade-off.** 8.2 MB per student who picks him; the R2 public bucket serves it from the edge (no Function, no bank
+read). Decoded atlases are large (up to ~28 MB for Hollow Purple), hence the LRU of 5. A new character is a new pack
+spec, not code, except one `PACKS` entry. Gojo is a licensed character (Jujutsu Kaisen): owner's call to ship.
+**Status.** Pack uploaded and read back through media.stewardmd.in with both app origins' CORS. Loader `prep200`.
+Needs build-www + cap sync + native rebuild/OTA. See [[modules/PrepNucleus]].
+**Same day:** Tanjiro added (4.7 MB); haptics for every buddy action, felt at the character's own peak (one table in
+`prep-buddy.js`, so later characters need nothing); downloads strictly one-time (thumbnail cached too, persist()).
+
 ## 2026-11-20 · Nucleo: PrepNucleus gets its own mascot (owner: "Create new mascot to suit prepnucleus")
 
 **Decision.** A new character, Nucleo (`prep-mascot.js`), replaces the MaiK companion as the PrepNucleus buddy by

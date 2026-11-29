@@ -219,3 +219,6 @@ test/fixtures/research/parity-5d.json
 test/fixtures/research/parity-epi.json
 test/fixtures/research/parity-roc.json
 test/fixtures/research/parity-statfile.json
+
+# Mascot pack copied in by test/run-prep-mascot-pack-ui.mjs while it runs (served same-origin), removed after
+.mascot-test/
