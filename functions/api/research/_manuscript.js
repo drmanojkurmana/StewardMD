@@ -35,6 +35,7 @@ const CLAIM_RE = /\b(?:reduc\w*|decreas\w*|increas\w*|improv\w*|worsen\w*|signif
 /* A research question or objective is not a result claim; it needs no source. */
 const WHETHER_RE = /\bwhether\b/i;
 const OBJECTIVE_RE = /\b(?:aim(?:s|ed)?|objective|purpose|we (?:sought|set out) to|this (?:review|study|analysis) (?:asks|examines|assesses|evaluates|addresses))\b/i;
+const CAUTION_RE = /\b(?:should\s+distinguish|distinguish\s+(?:a\s+)?(?:possible|potential)\s+\w+\s+in\b[^.!?]*\bfrom\s+evidence\s+of|should\s+not\s+be\s+(?:assumed|taken|treated|extrapolated|interpreted)\s+(?:to|as))\b/i;
 const DIR_DOWN_RE = /\b(?:reduc\w*|decreas\w*|lower(?:ed|ing|s)?|declin\w*)\b/i;
 const DIR_UP_RE = /\b(?:increas\w*|higher|elevat\w*|greater)\b/i;
 const SIG_NEG_RE = /\b(?:not|no|without|neither|nor|never)\s+(?:statistically\s+|clinically\s+|significantly\s+|reach\s+(?:statistical\s+)?|achieve\s+(?:statistical\s+)?)?significan\w*|\bfail(?:s|ed)?\s+to\s+reach\s+(?:statistical\s+)?significan\w*|\bdid\s+not\s+(?:reach|achieve|attain|show|demonstrate)\s+(?:statistical\s+)?significan\w*|\bdid\s+not\s+significantly\b|\bnon-?significan\w*|\bcross(?:ed|es|ing)?\s+(?:the\s+)?(?:null|unity|no\s+effect|1(?:\.0)?)\b|\binclud(?:e|es|ed|ing)\s+(?:the\s+)?(?:null|unity|no\s+effect|1(?:\.0)?)\b|\blimited\s+(?:statistical\s+)?power\s+to\s+detect\b|\b(?:cannot|could\s+not)\s+exclude\s+(?:a\s+)?(?:clinically\s+|statistically\s+)?significan\w*|\b(?:was|were|is|are)\s+not(?=\s*(?:[,;.]|$))/i;
@@ -602,7 +603,7 @@ export function gateManuscript(sections, references, table, opts) {
     if (!requireRunTokens || !sectionGated(section, CLAIM_SECTIONS)) continue;
     for (const sentence of text.split(SENTENCE_RE)) {
       if (!CLAIM_RE.test(sentence)) continue;
-      const claimExempt = WHETHER_RE.test(sentence) || OBJECTIVE_RE.test(sentence);
+      const claimExempt = WHETHER_RE.test(sentence) || OBJECTIVE_RE.test(sentence) || CAUTION_RE.test(sentence);
       if (!claimExempt) {
         checks.claims.total++;
         const linked = new RegExp(TOKEN_RE.source).test(sentence) || new RegExp(CITE_RE.source).test(sentence);

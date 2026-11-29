@@ -2557,6 +2557,7 @@
     }
     if (!st.manuscript) st.manuscript = defaultManuscript(st.projectId);
     if (!st.manuscript.sections) st.manuscript.sections = [];
+    st.gateFailures = [];
     if (typeof d.title === "string" && d.title.trim()) {
       st.manuscript.title = d.title.trim();
     }

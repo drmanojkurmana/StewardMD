@@ -790,4 +790,54 @@ test("buildGradeDetailedSummary reads top-level GRADE domain ratings from resear
   assert.equal(res.http, 200, JSON.stringify(res));
   const sent = llmCalls[0].parts[0].text;
   assert.ok(sent.includes("Moderate certainty (downgraded for imprecision (serious: Only four trials contributed"), "includes top-level GRADE downgrade reason in prompt: " + sent);
+  assert.ok(sent.includes("Saved primary meta-analysis run IS PRESENT"), "includes explicit run summary with {{run:...}} tokens: " + sent);
+  assert.ok(sent.includes("{{run:run_top_1.estimate}}"), "includes pooled estimate token in run summary: " + sent);
+});
+
+test("D6 fixes: preserves Appendix newline separation and strips PROSPERO registration from observational Declarations", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "Heart failure cohort mortality",
+    studyType: "cohort",
+    researchQuestion: "What factors predict mortality?",
+  });
+  const pid = created.project.id;
+  llmResponder = async () => JSON.stringify({
+    title: "Heart failure cohort mortality",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Cohort of 299 adults." },
+      { id: "introduction", heading: "Introduction", text: words(320, "intro") },
+      { id: "methods", heading: "Methods", text: words(250, "meth") },
+      { id: "results", heading: "Results", text: words(250, "res") },
+      { id: "discussion", heading: "Discussion", text: words(820, "disc") },
+      { id: "declarations", heading: "Declarations", text: "Ethics: Public de-identified dataset. Funding: [Author: insert funding]. PROSPERO registration: [Author: insert PROSPERO registration number, if applicable]." },
+    ],
+  });
+  const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { title: "Heart failure cohort mortality", studyType: "cohort" },
+  });
+  assert.equal(res.http, 200, JSON.stringify(res));
+  const decl = res.draft.sections.find((s) => s.id === "declarations");
+  assert.ok(decl && !/PROSPERO/i.test(decl.text), "strips spurious PROSPERO registration from observational Declarations: " + (decl && decl.text));
+
+  // Also verify Appendix A / B keeps paragraph separation on meta-analysis draft
+  const metaCreated = await api(env, "POST", "v1/projects", {
+    title: "TXA meta-analysis",
+    studyType: "Systematic Review & Meta-Analysis",
+  });
+  const mpid = metaCreated.project.id;
+  const db = env.RESEARCH_DB._db;
+  db.prepare("INSERT INTO research_search_runs (id,project_id,database,query,result_count,created_by,created_ts) VALUES (?,?,?,?,?,?,?)")
+    .run("sr_1", mpid, "pubmed", "tranexamic acid[ti]", 97, "u-alice", 1);
+  db.prepare("INSERT INTO research_studies (id,project_id,label,measure,inputs_json,quote,verified,created_by,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .run("st_app_1", mpid, "Gungorduk 2013", "RR", JSON.stringify({ effect: 0.266, ciLower: 0.09, ciUpper: 0.788 }), "RR 0.266", 1, "u-alice", 1, 1);
+  const resMeta = await api(env, "POST", "v1/projects/" + mpid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { title: "TXA meta-analysis", studyType: "Systematic Review & Meta-Analysis" },
+  });
+  assert.equal(resMeta.http, 200, JSON.stringify(resMeta));
+  const app = resMeta.draft.sections.find((s) => s.id === "appendix");
+  assert.ok(app && app.text.includes("Appendix A. Full Database Search Strategies\n") && app.text.includes("\n\nAppendix B. Characteristics of Included Studies\n"), "Appendix keeps newline separation: " + JSON.stringify(app && app.text));
 });
