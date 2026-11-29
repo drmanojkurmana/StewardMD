@@ -504,3 +504,144 @@ test("collectDocxExtras filters included records strictly by /reports status ins
   assert.equal(charTbl.rows.length, 1, "Excludes search hits not in /reports included");
   assert.match(charTbl.rows[0][0], /Alpha/);
 });
+
+test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend, searched DBs, journal resolution, GRADE baseline, figure callouts, bold labels, Schoenfeld term departure", () => {
+  const { ctx } = bootManuscriptEnv();
+  const m = ctx.SMD.screens.manuscript;
+  const mc = ctx.SMD.screens.masterchart;
+  const PLOTS = ctx.SMD_RESEARCH_PLOTS;
+  const PRISMA_SCR = ctx.SMD.screens.prisma;
+
+  const mixedStudies = [
+    { id: "s1", label: "Sentilhes 2018", measure: "RR", verified: true, inputs: { events1: 156, n1: 1921, events2: 188, n2: 1918 }, locator: { citation: "PMID 30134136. DOI 10.1056/NEJMoa1800942", section: "abstract, Results" } },
+    { id: "s2", label: "Zhang 2024", measure: "RR", verified: true, inputs: { events1: 186, n1: 1128, events2: 215, n2: 1117 }, locator: { citation: "PMID 39129492. DOI 10.1080/07853890.2024.2389302", section: "Results" } },
+    { id: "s3", label: "Igboke 2022", measure: "RR", verified: true, inputs: { events1: 4, n1: 78, events2: 6, n2: 84 }, locator: { citation: "PMID 35241023. DOI 10.1186/s12884-022-04462-z", section: "full text" } },
+    { id: "s4", label: "Gungorduk 2013", measure: "RR", verified: true, inputs: { effect: 0.266, ciLower: 0.09, ciUpper: 0.788 }, locator: { citation: "PMID 23023559. DOI 10.1055/s-0032-1326986", section: "abstract" } }
+  ];
+  const engInputs = mixedStudies.map((s) => ({ id: s.id, ...s.inputs, verified: true }));
+  const engRes = ENGINE.run({ measure: "RR", model: "random_reml", test: "knha", level: 0.95, studies: engInputs });
+  const run = {
+    id: "run_txa_mixed",
+    measure: "RR",
+    model: "random_reml",
+    manifest: { measure: "RR", model: "random_reml", test: "knha", level: 0.95, inputs: mixedStudies.map((s) => ({ id: s.id, values: s.inputs })) },
+    result: { ...engRes, model: "random_reml", test: "knha" }
+  };
+  const robAssessments = mixedStudies.map((s) => ({
+    studyId: s.id,
+    studyLabel: s.label,
+    self: { submitted: true, overall: "low", domains: [{ key: "d1", judgment: "low" }, { key: "d2", judgment: "low" }, { key: "d3", judgment: "low" }, { key: "d4", judgment: "low" }, { key: "d5", judgment: "low" }] }
+  }));
+
+  const spec = m._buildSrDocxSpec({
+    prisma: {
+      recordsIdentified: 189, recordsFromDatabases: 189, recordsFromOtherSources: 0,
+      recordsDuplicatesRemoved: 87, recordsScreened: 102, recordsExcluded: 89,
+      reportsSought: 13, reportsNotRetrieved: 0, reportsAssessed: 13, reportsExcluded: 0,
+      studiesIncluded: 13, conflictsOpen: 0, excludedByReason: []
+    },
+    reasons: [],
+    searches: [{ database: "pubmed" }, { database: "europe_pmc" }, { database: "pubmed" }],
+    studies: mixedStudies,
+    includedRecords: [],
+    references: [
+      { citation: "Sentilhes L, Winer N, et al. Tranexamic Acid for the Prevention of Blood Loss after Vaginal Delivery. N Engl J Med. 2018;379(8):731-742. PMID 30134136." },
+      { citation: "Zhang P, et al. Ann Med. 2024;56(1):2389302. PMID 39129492." },
+      { citation: "Igboke FN, et al. BMC Pregnancy Childbirth. 2022;22(1):178. PMID 35241023." },
+      { citation: "Gungorduk K, et al. Am J Perinatol. 2013;30(5):407-13. PMID 23023559." }
+    ],
+    robAssessments,
+    robTool: "rob2",
+    runs: [run],
+    gradeServerRows: [{
+      runId: "run_txa_mixed",
+      outcome: "Postpartum haemorrhage",
+      design: "rct",
+      input: { imprecision: { level: "serious", reason: "CI crosses 1.0", by: "clinician" } }
+    }],
+    localGradeOutcomes: {}
+  });
+
+  // 1. Forest plot must NOT mark count studies Excluded
+  const forest = spec.figureSvgs.find((f) => f.id === "forest");
+  assert.ok(forest, "forest SVG present");
+  assert.doesNotMatch(forest.svg, />Excluded</, "no arm-count study is marked Excluded in forest SVG");
+  assert.doesNotMatch(forest.svg, />0\.0%</, "no pooled arm-count study has 0.0% weight");
+  assert.match(forest.svg, /0\.83 \[0\.64, 1\.07\]|0\.83 \[0\.64, 1\.08\]/, "individual and pooled CIs plot cleanly");
+
+  // 2. Direct forestSvg fallback test when called without precomputed calc
+  const directForest = PLOTS.forestSvg({ pooled: engRes.pooled, weights: engRes.weights, manifest: { measure: "RR", model: "random_reml", engine: "research-engine" } }, { studies: mixedStudies.map((s) => ({ id: s.id, label: s.label, inputs: s.inputs })) });
+  assert.doesNotMatch(directForest, />Excluded</, "forestSvg fallback computes arm-count study estimates directly");
+
+  // 3. RoB 2 traffic light min width >= 590 to prevent clipping 'No information'
+  const robFig = spec.figureSvgs.find((f) => f.id === "rob");
+  assert.ok(robFig);
+  const wMatch = robFig.svg.match(/viewBox="0 0 (\d+) /);
+  assert.ok(wMatch && Number(wMatch[1]) >= 590, "RoB traffic light width >= 590");
+
+  // 4. PRISMA Figure 1 shows actual searched databases
+  const prismaFig = spec.figureSvgs.find((f) => f.id === "prisma");
+  assert.match(prismaFig.svg, /\(PubMed, Europe PMC\)/);
+  assert.doesNotMatch(prismaFig.svg, /Crossref, S2/);
+  if (PRISMA_SCR && typeof PRISMA_SCR.buildDiagramSvg === "function") {
+    assert.match(PRISMA_SCR.buildDiagramSvg({ recordsIdentified: 10 }, []), /\(Database searches\)/);
+  }
+
+  // 5. Table 1 resolves real journal names instead of extraction location
+  const charTbl = spec.tables.find((t) => t.id === "characteristics");
+  assert.equal(charTbl.rows[0][3], "N Engl J Med");
+  assert.equal(charTbl.rows[3][3], "Am J Perinatol");
+  assert.doesNotMatch(charTbl.rows.map((r) => r[3]).join(" "), /abstract|full text/i);
+
+  // 6. Table 2 GRADE derives baseline risk from pooled control arms and uses Unicode symbols
+  const gradeTbl = spec.tables.find((t) => t.id === "grade");
+  assert.doesNotMatch(gradeTbl.rows[0][4], /Baseline risk not set/i);
+  assert.match(gradeTbl.footnotes.join(" "), /409\/3119 = 131 per 1000/);
+
+  // 7. DOCX inline labels & balanced shortFigureLabel callout (no truncated 'after allowing for the other' or broken parens)
+  const pngBytes = new Uint8Array([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+    0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4,
+    0x89, 0x00, 0x00, 0x00, 0x0a, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9c, 0x63, 0x00, 0x01, 0x00, 0x00,
+    0x05, 0x00, 0x01, 0x0d, 0x0a, 0x2d, 0xb4, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae,
+    0x42, 0x60, 0x82
+  ]);
+  const docxBytes = m._buildDocxBytes({
+    title: "Test Callout and Bold Labels",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Background: Heart failure is common. Methods: Cohort study. Results: Mortality differed. Conclusions: Caution warranted." },
+      { id: "results", heading: "Results", text: "Summary results." }
+    ]
+  }, {
+    figures: [
+      { bytes: pngBytes, width: 640, height: 480, caption: "Risk of bias traffic-light plot across domains (RoB 2; k = 4 assessed studies). Green (+): low risk." },
+      { bytes: pngBytes, width: 640, height: 480, caption: "Adjusted odds ratios for death event after allowing for the other factors in the multivariable model (n = 299)." }
+    ]
+  });
+  const docXml = parseZipEntries(docxBytes)["word/document.xml"].toString("utf8");
+  assert.match(docXml, /\(RoB 2; k = 4 assessed studies\)\)/);
+  assert.match(docXml, /after allowing for the other factors in the multivariable model \(n = 299\)\)/);
+  assert.match(docXml, /<w:b\/>[\s\S]*?>Background:/);
+  assert.match(docXml, /<w:b\/>[\s\S]*?>Methods:/);
+  assert.match(docXml, /<w:b\/>[\s\S]*?>Results:/);
+  assert.match(docXml, /<w:b\/>[\s\S]*?>Conclusions:/);
+
+  // 8. Master Chart Table 3 Cox footnote includes Schoenfeld term-level departure when p < 0.05
+  const mcBuilt = mc._buildDocxTablesAndFigures({
+    survival: {
+      kind: "survival", event: "DEATH_EVENT", ok: true,
+      km: { groups: [{ group: "0", nEvents: 34 }, { group: "1", nEvents: 62 }] },
+      lr: { chiSq: 0.004, df: 1, p: 0.95 },
+      cox: {
+        ok: true,
+        coefficients: [{ term: "ejection_fraction", predictor: "ejection_fraction", hr: 0.96, ciLower: 0.94, ciUpper: 0.97, p: 0.0001 }],
+        phTest: {
+          global: { chisq: 8.53, df: 6, p: 0.20 },
+          terms: [{ term: "ejection_fraction", chisq: 4.12, p: 0.042 }, { term: "age", chisq: 0.16, p: 0.69 }]
+        }
+      }
+    }
+  });
+  const coxTbl = mcBuilt.tables.find((t) => t.id === "cox");
+  assert.match(coxTbl.footnotes.join(" "), /term-level departure for ejection fraction \(%\) \(chi-square = 4\.12, p = 0\.042\)/);
+});

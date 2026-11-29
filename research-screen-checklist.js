@@ -1312,7 +1312,10 @@
         before = it.status;
         it.status = "auto";
         it.filled = row.text;
-        it.evidence = [];
+        it.evidence = (it._baseEvidence && it._baseEvidence.length)
+          ? it._baseEvidence
+          : ["Entered in checklist document editor (" + sec.heading + ")."];
+        if (!it.pointer) it.pointer = { section: sec.heading, paragraph: 0 };
         it._doc = 1;
         if (before !== it.status) st.csv = "";
       } else if (it._doc) {

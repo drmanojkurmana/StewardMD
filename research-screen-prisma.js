@@ -114,9 +114,36 @@
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="rp-arrow" marker-end="url(#rpArrowHead)"/>';
   }
 
-  function buildDiagramSvg(pr, reasonsOpt) {
+  var PRISMA_DB_LABELS = {
+    pubmed: "PubMed",
+    europe_pmc: "Europe PMC",
+    europepmc: "Europe PMC",
+    crossref: "Crossref",
+    semantic_scholar: "Semantic Scholar",
+    s2: "Semantic Scholar",
+    openalex: "OpenAlex"
+  };
+
+  function formatDatabaseList(raw) {
+    var arr = Array.isArray(raw) ? raw : (typeof raw === "string" && raw ? raw.split(/[,\s]+/) : []);
+    var out = [], seen = {}, i, k, lbl;
+    for (i = 0; i < arr.length; i++) {
+      k = String(arr[i] || "").replace(/^\s+|\s+$/g, "").toLowerCase();
+      if (!k) continue;
+      lbl = PRISMA_DB_LABELS[k] || String(arr[i]).replace(/^\s+|\s+$/g, "");
+      if (lbl && !seen[lbl]) {
+        seen[lbl] = true;
+        out.push(lbl);
+      }
+    }
+    return out.length ? ("(" + out.join(", ") + ")") : "(Database searches)";
+  }
+
+  function buildDiagramSvg(pr, reasonsOpt, opts) {
     var byReason = pr.excludedByReason || [];
     var reasonList = Array.isArray(reasonsOpt) ? reasonsOpt : st.reasons;
+    var dbSource = (opts && opts.databases) || (pr && pr.databases) || (st && st.databases) || null;
+    var dbLabel = formatDatabaseList(dbSource);
     var boxH = 74;
     var reasonH = boxH + byReason.length * 18;
     var totalH = Math.max(660, 442 + reasonH + 24);
@@ -132,7 +159,7 @@
     s.push('</style>');
 
     // Identification row
-    s.push(svgBox(20, 16, 340, boxH, ["Records identified from databases", "(PubMed, Europe PMC, Crossref, S2)"], pr.recordsFromDatabases, "recordsFromDatabases", false));
+    s.push(svgBox(20, 16, 340, boxH, ["Records identified from databases", dbLabel], pr.recordsFromDatabases, "recordsFromDatabases", false));
     s.push(svgBox(380, 16, 320, boxH, ["Records identified from other sources", "(RIS, BibTeX, CSV imports)"], pr.recordsFromOtherSources, "recordsFromOtherSources", false));
 
     // Merge junction, duplicates branch
