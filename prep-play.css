@@ -81,3 +81,93 @@
 .pn-root .pv-tap { margin-top: 18px; font-size: 14px; color: var(--pn-hero-mut); }
 .pn-root .pv-share { align-items: stretch; }
 .pn-root .pv-share .pn-btn { margin-top: 6px; }
+
+/* Play cards on home (prep-play.js SC, owner 2026-11-29, "like PrepReels"). Each is a small media card on a dark ground in
+   both themes: its own two colours (--pl-a, --pl-b) light a soft glow and the edge, and its scene acts out the game.
+   Staggered so they do not all move at once. Still under reduced motion and Low Power Mode. */
+.pn-root .pn-home > .pn-strip > .pn-row.pn-pl { --pl-ground: #15151b; position: relative; isolation: isolate; overflow: hidden; flex: 0 0 168px; gap: 10px; min-height: 0; padding: 0 0 13px;
+  border: 1px solid rgb(var(--pl-a-rgb) / .38); background: var(--pl-ground); color: #fff;
+  box-shadow: 0 12px 24px -16px rgb(var(--pl-a-rgb) / .7); transition: transform 160ms cubic-bezier(.16, 1, .3, 1); }
+.pn-root .pn-home > .pn-strip > .pn-row.pn-pl:active { transform: scale(.975); }
+.pn-root .pn-pl .pn-rb { padding: 0 12px; }
+.pn-root .pn-pl .pn-rb b { color: #fff; }
+.pn-root .pn-pl .pn-rb small { color: rgb(255 255 255 / .72); }
+.pn-root .pl-sc { position: relative; display: block; width: 100%; height: 70px; border-bottom: 1px solid rgb(255 255 255 / .06); color: var(--pl-a); }
+.pn-root .pl-sc svg { position: relative; display: block; width: 100%; height: 100%; padding: 7px 0; box-sizing: border-box; stroke-width: 2; }
+.pn-root .pl-glow { position: absolute; inset: -40% -20%; z-index: -1; background: radial-gradient(45% 55% at 30% 45%, rgb(var(--pl-a-rgb) / .38), transparent 70%), radial-gradient(40% 50% at 78% 60%, rgb(var(--pl-b-rgb) / .4), transparent 72%); animation: pl-drift 9s ease-in-out infinite alternate; }
+.pn-root .pl-sc * { transform-box: fill-box; transform-origin: center; }
+.pn-root .pl-ln { stroke: rgb(255 255 255 / .55); stroke-width: 1.6; }
+.pn-root .pl-trk, .pn-root .pl-trk2 { fill: none; stroke: rgb(255 255 255 / .12); }
+.pn-root .pl-trk { fill: rgb(255 255 255 / .1); stroke: none; }
+.pn-root .pl-trk2 { stroke-width: 4; }
+
+.pn-root .pl-feed { --pl-a: #f0d9b5; --pl-a-rgb: 240 217 181; --pl-b-rgb: 106 90 205; }
+.pn-root .pl-feed .pl-up { animation: pl-feed 3.2s cubic-bezier(.16, 1, .3, 1) infinite; }
+.pn-root .pl-feed .pl-fa { fill: var(--pl-a); stroke: none; } .pn-root .pl-feed .pl-fb { fill: #a678b9; stroke: none; }
+
+.pn-root .pl-spot { --pl-a: #5fd4ea; --pl-a-rgb: 95 212 234; --pl-b-rgb: 43 108 176; }
+.pn-root .pl-spot .pl-film { fill: rgb(255 255 255 / .04); stroke: rgb(255 255 255 / .2); stroke-width: 1.2; }
+.pn-root .pl-spot .pl-ln { stroke: rgb(255 255 255 / .3); stroke-width: 1.3; }
+.pn-root .pl-spot .pl-les { fill: #ff8a7a; stroke: none; animation: pl-pulse 1.4s ease-in-out infinite; }
+.pn-root .pl-spot .pl-scan { fill: var(--pl-a); stroke: none; opacity: .7; animation: pl-scan 3.6s ease-in-out infinite; }
+.pn-root .pl-spot .pl-ret { stroke: var(--pl-a); stroke-width: 1.8; animation: pl-lock 3.6s cubic-bezier(.16, 1, .3, 1) infinite; }
+
+.pn-root .pl-boss { --pl-a: #f4c430; --pl-a-rgb: 244 196 48; --pl-b-rgb: 226 59 79; }
+.pn-root .pl-boss .pl-crown { stroke: var(--pl-a); stroke-width: 2.4; transform-origin: bottom; animation: pl-bob 2.4s ease-in-out infinite; filter: drop-shadow(0 0 4px rgb(244 196 48 / .6)); }
+.pn-root .pl-boss .pl-hp { fill: #e23b4f; stroke: none; transform-origin: left; animation: pl-hp 4.8s steps(1, end) infinite; }
+.pn-root .pl-boss .pl-h { fill: #e23b4f; stroke: none; animation: pl-life 4.8s steps(1, end) infinite; }
+.pn-root .pl-boss .h2 { animation-name: pl-life2; } .pn-root .pl-boss .h3 { animation-name: pl-life3; }
+
+.pn-root .pl-quick { --pl-a: #ffb020; --pl-a-rgb: 255 176 32; --pl-b-rgb: 255 106 61; }
+.pn-root .pl-quick .pl-cd { fill: none; stroke: var(--pl-a); stroke-width: 4; stroke-dasharray: 100; transform: rotate(-90deg); animation: pl-cd 3s linear infinite; }
+.pn-root .pl-quick .pl-bolt { fill: var(--pl-a); stroke: none; animation: pl-zap 3s ease-in-out infinite; }
+.pn-root .pl-quick .pl-spk { stroke: #ffd27a; stroke-width: 2; opacity: 0; animation: pl-spark 3s ease-out infinite; }
+
+.pn-root .pl-voice { --pl-a: #a99bff; --pl-a-rgb: 169 155 255; --pl-b-rgb: 230 110 190; }
+.pn-root .pl-voice .pl-wave rect { fill: var(--pl-a); stroke: none; animation: pl-eq 1.1s ease-in-out infinite; }
+.pn-root .pl-voice .pl-wave rect:nth-child(2n) { fill: #e68fd0; animation-delay: -.35s; }
+.pn-root .pl-voice .pl-wave rect:nth-child(3n) { animation-delay: -.7s; }
+.pn-root .pl-voice .pl-wave rect:nth-child(4n) { animation-delay: -.2s; }
+
+.pn-root .pl-focus { --pl-a: #efc07b; --pl-a-rgb: 239 192 123; --pl-b-rgb: 244 166 42; }
+.pn-root .pl-focus .pl-fill { fill: none; stroke: var(--pl-a); stroke-width: 4; stroke-dasharray: 100; transform: rotate(-90deg); animation: pl-fill 6s linear infinite; }
+.pn-root .pl-focus .pl-hand { stroke: #fff; stroke-width: 2; transform-box: view-box; transform-origin: 60px 29px; animation: pl-spin 6s linear infinite; }
+.pn-root .pl-focus .pl-dot { fill: #fff; stroke: none; }
+
+.pn-root .pl-wrap { --pl-a: #ff7aa8; --pl-a-rgb: 255 122 168; --pl-b-rgb: 166 120 185; }
+.pn-root .pl-wrap .pl-bars rect { fill: rgb(255 255 255 / .2); stroke: none; }
+.pn-root .pl-wrap .pl-prog rect { fill: #fff; stroke: none; transform-origin: left; transform: scaleX(0); animation: pl-story 6s linear infinite; }
+.pn-root .pl-wrap .pl-prog .p2 { animation-delay: 2s; } .pn-root .pl-wrap .pl-prog .p3 { animation-delay: 4s; }
+.pn-root .pl-wrap .pl-cb { fill: #a678b9; stroke: none; opacity: .55; }
+.pn-root .pl-wrap .pl-cf rect { fill: var(--pl-a); stroke: none; } .pn-root .pl-wrap .pl-cf path { stroke: #2a1020; stroke-width: 2.2; }
+.pn-root .pl-wrap .pl-cf { transform-origin: 30% 100%; animation: pl-card 2s cubic-bezier(.16, 1, .3, 1) infinite; }
+
+.pn-root .pl-season { --pl-a: #8fc3e8; --pl-a-rgb: 143 195 232; --pl-b-rgb: 211 181 120; }
+.pn-root .pl-season .pl-t { stroke: none; transform-origin: bottom; animation: pl-rise 4s cubic-bezier(.16, 1, .3, 1) infinite; }
+.pn-root .pl-season .t1 { fill: #b87333; } .pn-root .pl-season .t2 { fill: #c9cfd8; animation-delay: .15s; }
+.pn-root .pl-season .t3 { fill: #d3b578; animation-delay: .3s; } .pn-root .pl-season .t4 { fill: var(--pl-a); animation-delay: .45s; }
+.pn-root .pl-season .pl-gem { fill: var(--pl-a); stroke: #fff; stroke-width: 1; animation: pl-pulse 2s ease-in-out infinite; }
+
+@keyframes pl-drift { to { transform: translateX(10%); } }
+@keyframes pl-spin { to { transform: rotate(360deg); } }
+@keyframes pl-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .7; } }
+@keyframes pl-scan { 0% { transform: translateX(0); } 50% { transform: translateX(3000%); } 100% { transform: translateX(0); } }
+@keyframes pl-lock { 0% { transform: translate(-26px, -12px) scale(1.5); opacity: .4; } 45% { transform: translate(-6px, 4px) scale(1.2); opacity: .9; } 70%, 100% { transform: none; opacity: 1; } }
+@keyframes pl-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px) scaleY(1.04); } }
+@keyframes pl-hp { 0% { transform: scaleX(1); } 33% { transform: scaleX(.66); } 66% { transform: scaleX(.33); } }
+@keyframes pl-life { 0% { opacity: 1; } }
+@keyframes pl-life2 { 0% { opacity: 1; } 66% { opacity: .18; } }
+@keyframes pl-life3 { 0% { opacity: 1; } 33% { opacity: .18; } }
+@keyframes pl-cd { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
+@keyframes pl-zap { 0%, 80%, 100% { transform: none; opacity: 1; } 85% { transform: scale(.88); opacity: .5; } 90% { transform: scale(1.18); opacity: 1; } }
+@keyframes pl-spark { 0%, 84% { opacity: 0; } 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pl-eq { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.35); } }
+@keyframes pl-fill { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes pl-story { 0% { transform: scaleX(0); } 33%, 100% { transform: scaleX(1); } }
+@keyframes pl-card { 0%, 55% { transform: none; opacity: 1; } 80% { transform: translateX(-14px) rotate(-10deg); opacity: 0; } 81% { transform: translateX(10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes pl-rise { 0% { transform: scaleY(.1); } 30%, 100% { transform: none; } }
+@keyframes pl-feed { 0%, 30% { transform: none; } 50%, 80% { transform: translateY(-20px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pn-root .pn-pl .pl-sc *, .pn-root .pl-glow { animation: none !important; } .pn-root .pl-wrap .pl-prog .p1 { transform: none; } }
+html.smd-low-power .pn-root .pn-pl .pl-sc *, html.smd-low-power .pn-root .pl-glow { animation: none !important; }
+html.smd-low-power .pn-root .pl-wrap .pl-prog .p1 { transform: none; }
+
