@@ -102,7 +102,8 @@ try {
   const files = Object.values(MAN.actions).map((a) => a.file);
   ok(files.every((f) => reqs.some((u) => u.endsWith("/" + f))), "every atlas in the manifest was fetched (" + files.length + ")");
   const cached = await evA(`(async function(){ var c=await caches.open("smd-mascot-v1"); return (await c.keys()).length; })()`);
-  ok(cached === files.length + 2, "Cache Storage holds the manifest, the thumbnail and every atlas (" + cached + ")");
+  const hasCine = !!JSON.parse(fs.readFileSync(join(PACK, "manifest.json"), "utf8")).cinema;
+  ok(cached === files.length + 2 + (hasCine ? 1 : 0), "Cache Storage holds the manifest, the thumbnail, every atlas" + (hasCine ? " and the one celebration video this phone plays" : "") + " (" + cached + ")");
   ok(/Remove download/.test(await text(`.pmp-wrap .pmp-sub`)), "a Remove download button is offered");
   await shot("picker-done");
   await click(`.pmp-wrap .pn-btn[data-pmp=close]`);
@@ -144,7 +145,7 @@ try {
   }
   await act("right", 0, "right", "light", "right answer: the thumbs-up plays");
   await act("wrong", 0, "wrong", "selection", "wrong answer: the wrong reaction plays");
-  await act("streak", 5, "streak", "medium,light", "a streak: the celebration plays");
+  await act("streak", 3, "streak", "medium,light", "a streak: the celebration plays");
   await act("slump", 3, "slump", "medium", "a slump: the slump plays");
   await act("newq", 0, "newq", "selection", "a new question: he thinks");
   await idle(); await hp();
@@ -159,11 +160,33 @@ try {
   ok((await st()).tension === 0, "and the clock tension is over");
   ok(await idle(8000), "time up: back to idle"); await sleep(200);
   ok(await hp() === "warning", "time up: a warning haptic at the shock");
-  await act("perfect", 0, "power", "celebrate", "a perfect set: the power move");
-  await cue("perfect"); await until(`return PREP_BUDDY._s().mk.state().face === "power";`, 1500); await sleep(500); await shot("set-power");
-  await cue("wrong"); await sleep(200);
-  ok((await st()).face === "power", "the power move is never cut short");
-  await idle(10000); await hp();
+  const CINE = !!JSON.parse(fs.readFileSync(join(PACK, "manifest.json"), "utf8")).cinema;
+  if (!CINE) {
+    await act("streak", 5, "power", "celebrate", "5 in a row: the power move");
+    await act("perfect", 0, "power", "celebrate", "a perfect set: the power move");
+    await cue("perfect"); await until(`return PREP_BUDDY._s().mk.state().face === "power";`, 1500); await sleep(500); await shot("set-power");
+    await cue("wrong"); await sleep(200);
+    ok((await st()).face === "power", "the power move is never cut short");
+    await idle(10000); await hp();
+  } else {
+    // the full-screen celebration: transparent video over the question screen, haptics on its strikes, tap skips
+    await idle(); await hp();
+    await cue("streak", 5);
+    ok(await until(`var v=document.querySelector(".pmp-cine video"); return !!(v && v.currentTime > 0.4 && PREP_BUDDY._s().mk.state().cinema);`, 8000), "5 in a row: the full-screen power move plays over the question");
+    ok(await ev(`return getComputedStyle(document.querySelector("#pnBuddy .pmp-cv")).opacity === "0";`) === true, "he steps out of his corner while it plays");
+    await sleep(2400); await shot("set-cinema");
+    const h1 = await hp(); ok(/^celebrate(,celebrate)*$/.test(h1), "its strikes buzz (" + h1 + ")");
+    await cue("wrong"); await sleep(200);
+    ok((await st()).cinema === true, "the celebration is never cut short by a cue");
+    await click(".pmp-cine");
+    ok(await until(`return !document.querySelector(".pmp-cine") && !PREP_BUDDY._s().mk.state().cinema;`, 2000), "a tap skips it");
+    ok(await idle(4000), "and he is back in his corner, idle");
+    ok(await ev(`return getComputedStyle(document.querySelector("#pnBuddy .pmp-cv")).opacity === "1";`) === true, "visible again");
+    await cue("perfect");
+    ok(await until(`return !!document.querySelector(".pmp-cine video");`, 4000), "a perfect set: the celebration too");
+    ok(await until(`return !document.querySelector(".pmp-cine");`, 14000), "it ends by itself");
+    await idle(4000); await hp();
+  }
 
   // A tap: an instant tick, the wave (its own beat) and the quick-ask bubble
   await ev(`var h=document.querySelector("#pnBuddy .pmp-hit"), r=h.getBoundingClientRect(), o={bubbles:true, clientX:r.left+r.width/2, clientY:r.top+r.height/2, pointerId:1}; h.dispatchEvent(new PointerEvent("pointerdown", o)); h.dispatchEvent(new PointerEvent("pointerup", o)); return 1;`);

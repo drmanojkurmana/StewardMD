@@ -19,7 +19,7 @@
   var PACKS = {
     gojo: { id: "gojo", name: "Gojo", sub: "Reacts to every answer. Hollow Purple on a perfect set.", version: 3, approxBytes: 20398854 },
     tanjiro: { id: "tanjiro", name: "Tanjiro", sub: "Reacts to every answer. Water Breathing on a perfect set.", version: 2, approxBytes: 5190772 },
-    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "Reacts to every answer. Thunderclap and Flash on a perfect set.", version: 2, approxBytes: 31286756 },
+    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "Reacts to every answer. Thunderclap and Flash, full screen, on 5 in a row.", version: 3, approxBytes: 38100000 },
     inosuke: { id: "inosuke", name: "Inosuke", sub: "Reacts to every answer. Beast Breathing on a perfect set.", version: 2, approxBytes: 31451314 },
     giyu: { id: "giyu", name: "Giyu", sub: "Reacts to every answer. Water Dragon on a perfect set.", version: 2, approxBytes: 31888066 },
     rengoku: { id: "rengoku", name: "Rengoku", sub: "Reacts to every answer. Flame Breathing on a perfect set.", version: 2, approxBytes: 38498946 },
@@ -34,7 +34,9 @@
   function cueAction(kind, n) {
     switch (kind) {
       case "right": case "back": case "pep": return "right";
-      case "streak": case "redeem": return "streak";
+      // 5 in a row (and every streak milestone after): the power move, as a celebration (owner 2026-11-29)
+      case "streak": return n >= 5 ? "power" : "streak";
+      case "redeem": return "streak";
       case "wrong": return "wrong";
       case "slump": return "slump";
       case "perfect": return "power";
@@ -62,6 +64,13 @@
   var D = document, CACHE = "smd-mascot-v1";
   function mediaBase() { var b = G.SMD_MASCOT_MEDIA; return String(b || "https://media.stewardmd.in/").replace(/\/?$/, "/"); }
   function packBase(id) { var p = PACKS[id]; return mediaBase() + "mascots/" + id + "/" + p.version + "/"; }
+  // a pack's full-screen celebration (manifest "cinema"): HEVC + alpha on Apple's WebView, VP9 + alpha elsewhere; the
+  // phone downloads only the one it plays
+  function cinemaOf(m) {
+    var c = m && m.cinema; if (!c) return null;
+    var ua = (G.navigator && G.navigator.userAgent) || "", apple = /iPhone|iPad|iPod|Macintosh/.test(ua) && !/Android|Chrome|CriOS/.test(ua);
+    return apple ? c.mp4 : c.webm;
+  }
   function lsGet(k) { try { return G.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { if (v == null) G.localStorage.removeItem(k); else G.localStorage.setItem(k, v); } catch (e) {} }
   function rec(id) { try { var r = JSON.parse(lsGet("smd_mascot_" + id) || "null"); return r && PACKS[id] && r.v === PACKS[id].version ? r : null; } catch (e) { return null; } }
@@ -80,7 +89,7 @@
     var base = packBase(id), cache, man, got = 0, total = 1;
     j.pr = G.caches.open(CACHE).then(function (c) { cache = c; return getJSON(base + "manifest.json"); }).then(function (m) {
       if (!m || m.id !== id || !m.actions || !m.actions.idle) throw new Error("bad manifest");
-      man = m; total = m.bytes || 1;
+      man = m; var cin = cinemaOf(m); total = (m.bytes || 1) + (cin ? cin.bytes : 0);
       var names = Object.keys(m.actions), k = 0;
       function one() {
         if (j.cancelled) return G.Promise.reject(new Error("cancelled"));
@@ -98,7 +107,18 @@
           }).then(function () { got += a.bytes; j.p = got / total; emit(id); return one(); });
         });
       }
-      return G.Promise.all([one(), one()]);
+      return G.Promise.all([one(), one()]).then(function () {
+        if (!cin || j.cancelled) return;
+        var url = base + cin.file, type = /\.mp4$/.test(cin.file) ? "video/mp4" : "video/webm";
+        return cache.match(url).then(function (hit) {
+          if (hit) return;
+          return G.fetch(url).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.blob(); }).then(function (b) {
+            if (b.size !== cin.bytes) throw new Error("size");
+            if (j.cancelled) throw new Error("cancelled");
+            return cache.put(url, new G.Response(b, { headers: { "Content-Type": type } }));
+          });
+        }).then(function () { got += cin.bytes; j.p = got / total; emit(id); });
+      });
     }).then(function () {
       // the picker's thumbnail too, so after this one download nothing of the pack is ever fetched again
       return G.fetch(base + "thumb.webp").then(function (r) { return r.ok ? cache.put(base + "thumb.webp", r) : null; }, function () {});
@@ -187,7 +207,7 @@
     /* Motion (owner 2026-11-29: "transitioning is so fake, looks sluggish"): the generator's frames are far apart, so each
        frame dissolves into the next on screen (fadeMs, at the display's rate) instead of cutting, a new action eases in
        over a longer fade, and each beat gives a small squash-and-stretch pop from his feet. */
-    var cur = null, prev = null, raf = 0, popT0 = -1e9, POP_MS = 420;
+    var cur = null, prev = null, raf = 0, popT0 = -1e9, POP_MS = 420, cine = null;
     function now() { return G.performance && G.performance.now ? G.performance.now() : Date.now(); }
     function draw(name, i, fadeMs) {
       return image(name).then(function (im) {
@@ -262,14 +282,50 @@
       play = { name: "sleep", i: from, beat: from, wake: true }; restart();   // the sheet's wake-up frames, then idle
       return true;
     }
+    /* The full-screen celebration: the pack's cinematic, keyed transparent, over the question screen itself. He steps out
+       of his corner while it plays; a tap skips it; haptics on its strikes. Without one (or with reduced motion) his
+       power atlas plays instead. */
+    function cinema() {
+      var c = cinemaOf(man); if (!c || reduce || cine) return false;
+      var url = base + c.file, me = cine = { t: [] };
+      G.caches.open(CACHE).then(function (k) { return k.match(url); }).then(function (r) { return r ? r.blob() : null; }).then(function (b) {
+        if (cine !== me || dead) return;
+        if (!b) { cine = null; start("power"); return; }
+        var u = G.URL.createObjectURL(b), w = D.createElement("div"), v = D.createElement("video");
+        w.className = "pmp-cine"; w.setAttribute("aria-hidden", "true");
+        v.muted = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.playsInline = true;
+        v.preload = "auto"; v.src = u; w.appendChild(v); D.body.appendChild(w); el.classList.add("cine");
+        var ended = false;
+        function end(fallback) {
+          if (ended) return; ended = true;
+          me.t.forEach(G.clearTimeout); try { v.pause(); } catch (e) {}
+          if (w.parentNode) w.parentNode.removeChild(w); G.URL.revokeObjectURL(u);
+          el.classList.remove("cine"); if (cine === me) cine = null;
+          if (!dead) { if (fallback) start("power"); else { play = null; loopI = 0; restart(); } }
+        }
+        me.end = end;
+        v.addEventListener("ended", function () { end(false); });
+        v.addEventListener("error", function () { end(true); });
+        w.addEventListener("click", function () { end(false); });
+        v.addEventListener("playing", function () {
+          if (me.t.length) return;
+          (man.cinema.beats || []).forEach(function (ms) { me.t.push(G.setTimeout(function () { if (!ended) beat("power"); }, ms)); });
+          me.t.push(G.setTimeout(function () { end(false); }, (man.cinema.ms || 10000) + 1500));   // never stuck on screen
+        });
+        var p = v.play(); if (p && p.then) p.then(null, function () { end(true); });
+      }, function () { if (cine === me) { cine = null; start("power"); } });
+      return true;
+    }
     function onQuiz(kind, n) {
       if (!man) return;
+      if (cine) return;   // the celebration is never cut short
       if (wake() && kind !== "tense") return;
       if (kind === "tense") { n = n | 0; if (n === tens) return; tens = n; if (n) { play = null; loopI = 0; restart(); beat(n === 2 ? "panic" : "tense"); } return; }
       if (kind === "timeout") tens = 0;
       var name = cueAction(kind, n);
       if (!name || (tens && name !== "timeup")) return;
       if (play && play.name === "power") return;   // the signature move is never cut short
+      if (name === "power" && cinema()) return;
       start(name);
     }
 
@@ -313,13 +369,14 @@
       el: el,
       cue: function (kind, data) { try { if (kind === "quiz") onQuiz(data && data.kind, data && data.n); } catch (e) {} },
       state: function () {
-        return { style: id, face: play ? play.name : loopName(), gesture: play ? play.name : "rest", mood: 0, hidden: hidden, reduce: reduce, tension: tens, sleepy: asleep ? 2 : 0, ready: !!man };
+        return { style: id, face: cine ? "power" : play ? play.name : loopName(), cinema: !!cine, gesture: play ? play.name : "rest", mood: 0, hidden: hidden, reduce: reduce, tension: tens, sleepy: asleep ? 2 : 0, ready: !!man };
       },
       setHidden: function (h) { setHidden(h, true); },
       beats: true,   // calls opts.onBeat on each action's beat frame (prep-buddy.js haptics)
       hold: function () {},
       leftAlone: function (ms) { lastInput = Date.now() - ms; },
       destroy: function () {
+        if (cine && cine.end) cine.end(false); cine = null;
         dead = true; if (timer) G.clearTimeout(timer); if (raf && G.cancelAnimationFrame) G.cancelAnimationFrame(raf);
         D.removeEventListener("pointerdown", onDocDown, true); G.removeEventListener("resize", onResize);
         Object.keys(imgs).forEach(drop);
@@ -330,6 +387,9 @@
 
   /* ================= picker (Menu > Study buddy) ================= */
   var CSS = ".pmp{position:absolute;inset:0;pointer-events:none}" +
+    ".pmp.cine .pmp-cv{opacity:0;transition:opacity 160ms ease}" +
+    ".pmp-cine{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:transparent}" +
+    ".pmp-cine video{width:min(100vw,calc(100vh * 540 / 960));height:auto;max-height:100vh;background:transparent;pointer-events:none}" +
     ".pmp-cv{position:absolute;pointer-events:none}" +
     ".pmp-hit{position:absolute;inset:-4px;pointer-events:auto;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
     ".pmp-tab{display:none;position:absolute;right:0;bottom:8px;width:22px;height:40px;border:1px solid var(--pn-edge,#d5dde6);border-right:0;border-radius:10px 0 0 10px;background:var(--pn-card,#fff);color:var(--pn-mut,#556079);font:700 15px/1 system-ui,sans-serif;pointer-events:auto;padding:0}" +
