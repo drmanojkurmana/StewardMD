@@ -170,7 +170,7 @@ test("manuscript redraft skips stale meta-analysis resultsText and updates Refer
   const res = await ctx.SMD_RESEARCH.screens.manuscript._startManuscriptDraft();
   assert.equal(posted[0].input.resultsText, undefined, "meta-analysis redraft does not resend stale v1 resultsText");
   const refSec = res.draft.sections.find((s) => s.id === "references");
-  assert.ok(refSec && refSec.text.includes("2. Background B."), "References section text updated with expanded background ref");
+  assert.ok(refSec && refSec.text.includes("1. Background B.") && refSec.text.includes("Study A."), "References section text updated and reordered in Vancouver citation order");
 });
 
 test("Master Chart Table 1 uses levelLabel for categorical rows and survival manuscriptText omits lay paragraph", () => {
