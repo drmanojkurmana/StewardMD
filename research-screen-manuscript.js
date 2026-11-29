@@ -2887,6 +2887,63 @@
     return out;
   }
 
+  function orderedReferences(man) {
+    var refs = (man && Array.isArray(man.references)) ? man.references : [];
+    if (!refs.length) return [];
+    var byKey = {};
+    var i, r;
+    for (i = 0; i < refs.length; i++) {
+      r = refs[i];
+      if (r && r.key) {
+        byKey[r.key] = i;
+        if (byKey["k:" + r.key] == null) byKey["k:" + r.key] = i;
+      }
+    }
+    var orderedSecs = typeof sortSections === "function" ? sortSections(man.sections || []) : (man.sections || []);
+    var scanBody = [];
+    var scanApp = [];
+    for (i = 0; i < orderedSecs.length; i++) {
+      var s = orderedSecs[i];
+      if (!s || !s.text) continue;
+      var sid = String(s.id || "").toLowerCase();
+      if (sid === "references" || /(?:^|-)references$/.test(sid)) continue;
+      if (sid === "appendix" || sid === "supplementaryappendix") scanApp.push(s.text);
+      else scanBody.push(s.text);
+    }
+    var scanList = scanBody.concat(scanApp);
+    var seenIdx = {};
+    var orderedIdxs = [];
+    function recordKey(rawKey) {
+      var k = String(rawKey || "").replace(/^\s*@?/, "").replace(/\s+$/, "");
+      if (!k) return;
+      var idx = byKey[k];
+      if (idx == null && /^k:/.test(k)) idx = byKey[k.slice(2)];
+      if (idx != null && !seenIdx[idx]) {
+        seenIdx[idx] = true;
+        orderedIdxs.push(idx);
+      }
+    }
+    function recordGroup(grp) {
+      var parts = String(grp || "").split(",");
+      for (var p = 0; p < parts.length; p++) recordKey(parts[p]);
+    }
+    for (i = 0; i < scanList.length; i++) {
+      var txt = String(scanList[i]);
+      var tokRe = /\[(@[A-Za-z0-9_:-]+(?:\s*,\s*@?[A-Za-z0-9_:-]+)*)\]|\\cite\{([^}]+)\}/g;
+      var m;
+      while ((m = tokRe.exec(txt)) !== null) {
+        recordGroup(m[1] != null ? m[1] : m[2]);
+      }
+    }
+    if (!orderedIdxs.length) return refs.slice();
+    var out = [];
+    for (i = 0; i < orderedIdxs.length; i++) out.push(refs[orderedIdxs[i]]);
+    for (i = 0; i < refs.length; i++) {
+      if (!seenIdx[i]) out.push(refs[i]);
+    }
+    return out;
+  }
+
   function resolveCitations(text, references) {
     var refs = Array.isArray(references) ? references : ((st.manuscript && st.manuscript.references) || []);
     if (!refs.length) return String(text || "");
@@ -3707,10 +3764,13 @@
     return out;
   }
 
-  var INLINE_BOLD_LABEL_G_RE = /(^|[.!?]\s+)((?:Background|Objectives?|Methods|Results|Conclusions?|Ethics(?:\s+approval\s+and\s+consent\s+to\s+participate)?|Funding|Competing\s+interests|Data\s+availability|Availability\s+of\s+data\s+and\s+materials|Author\s+contributions|Authors'\s+contributions|Authors\s+and\s+affiliations):)/g;
+  var INLINE_BOLD_LABEL_G_RE = /(^|[.!?]\s+)((?:Background|Objectives?|Methods|Results|Conclusions?|Protocol\s+and\s+eligibility|Protocol\s+and\s+registration|Information\s+sources\s+and\s+selection|Data\s+collection\s+and\s+appraisal|Synthesis\s+methods|Effect\s+measures\s+and\s+synthesis|Sensitivity\s+and\s+reporting\s+bias|Certainty\s+assessment|Robustness,\s+reporting\s+bias,\s+certainty|Study\s+selection\s+and\s+characteristics|Risk\s+of\s+bias\s+and\s+primary\s+outcome|Sensitivity,\s+reporting\s+bias,\s+and\s+certainty|Design,\s+setting,\s+and\s+participants|Variables\s+and\s+outcomes|Bias\s+and\s+sample\s+size|Statistical\s+analysis|Participants\s+and\s+follow-up|Regression\s+results|Participants|Ethics(?:\s+approval\s+and\s+consent\s+to\s+participate)?|Funding|Competing\s+interests|Data\s+availability|Availability\s+of\s+data\s+and\s+materials|Author\s+contributions|Authors'\s+contributions|Authors\s+and\s+affiliations):)/g;
 
   function docxParagraph(text, bold, size) {
     if (!text) return "<w:p/>";
+    if (!bold && !size && /^Appendix\s+[A-Z]\.\s+\S/.test(String(text).trim())) {
+      return docxParagraph(String(text).trim(), true, 0);
+    }
     var szXml = size ? '<w:sz w:val="' + size + '"/><w:szCs w:val="' + size + '"/>' : "";
     if (bold) {
       return "<w:p><w:r><w:rPr><w:b/>" + szXml + '</w:rPr><w:t xml:space="preserve">' + xmlEsc(text) + "</w:t></w:r></w:p>";
@@ -3966,13 +4026,13 @@
     if (cut > 0) s = s.slice(0, cut);
     if (s.length > 125) {
       s = s.slice(0, 122).replace(/\s+\S*$/, "");
-      var op = 0, cl = 0;
+      var stack = [];
       for (i = 0; i < s.length; i++) {
-        if (s.charAt(i) === "(") op++;
-        else if (s.charAt(i) === ")") cl++;
+        if (s.charAt(i) === "(") stack.push(i);
+        else if (s.charAt(i) === ")" && stack.length) stack.pop();
       }
-      if (op > cl) s = s.replace(/\s*\([^()]*$/, "");
-      return s.replace(/[.,;:]+$/, "") + "...";
+      if (stack.length) s = s.slice(0, stack[0]);
+      return s.replace(/[\s.,;:]+$/, "") + "...";
     }
     return s.replace(/[.,;:]+$/, "");
   }
@@ -4279,10 +4339,14 @@
 
     var refJournalByPmid = {};
     var refJournalByDoi = {};
+    var refOrderByPmid = {};
+    var refOrderByDoi = {};
     for (i = 0; i < references.length; i++) {
       var rf = references[i];
       var rTxt = typeof rf === "string" ? rf : ((rf && (rf.citation || rf.text || rf.title)) || "");
       var rIds = extractPmidDoi(rTxt + " " + ((rf && rf.pmid) ? ("PMID " + rf.pmid) : "") + " " + ((rf && rf.doi) || ""));
+      if (rIds.pmid && refOrderByPmid[String(rIds.pmid)] == null) refOrderByPmid[String(rIds.pmid)] = i;
+      if (rIds.doi && refOrderByDoi[String(rIds.doi).toLowerCase()] == null) refOrderByDoi[String(rIds.doi).toLowerCase()] = i;
       var rJrn = (rf && typeof rf === "object" && rf.journal) ? String(rf.journal) : journalFromCitationText(rTxt);
       if (rJrn) {
         if (rIds.pmid) refJournalByPmid[String(rIds.pmid)] = rJrn;
@@ -4290,14 +4354,25 @@
       }
     }
 
+    var RAW_PREPRINT_JOURNAL_RE = /^(?:ppr|preprint)$/i;
     function resolveJournalName(mRec, pmidVal, doiVal) {
       if (mRec) {
         var direct = mRec.journal || mRec.venue || (mRec.metadata && (mRec.metadata.journal || mRec.metadata.venue)) || "";
-        if (direct) return String(direct);
+        if (direct && !RAW_PREPRINT_JOURNAL_RE.test(String(direct).trim())) return String(direct);
       }
       if (pmidVal && refJournalByPmid[String(pmidVal)]) return refJournalByPmid[String(pmidVal)];
       if (doiVal && refJournalByDoi[String(doiVal).toLowerCase()]) return refJournalByDoi[String(doiVal).toLowerCase()];
+      if (mRec) {
+        var rawDirect = mRec.journal || mRec.venue || (mRec.metadata && (mRec.metadata.journal || mRec.metadata.venue)) || "";
+        if (RAW_PREPRINT_JOURNAL_RE.test(String(rawDirect).trim())) return "Preprint";
+      }
       return "-";
+    }
+
+    function resolveRefOrder(pmidVal, doiVal, fallbackIdx) {
+      if (pmidVal && refOrderByPmid[String(pmidVal)] != null) return refOrderByPmid[String(pmidVal)];
+      if (doiVal && refOrderByDoi[String(doiVal).toLowerCase()] != null) return refOrderByDoi[String(doiVal).toLowerCase()];
+      return 100000 + fallbackIdx;
     }
 
     var recByPmid = {};
@@ -4348,7 +4423,7 @@
 
     // 2. Characteristics of included studies table
     if (studies.length || records.length) {
-      var charRows = [];
+      var charEntries = [];
       var matchedRecIds = {};
       for (i = 0; i < studies.length; i++) {
         var stItem = studies[i];
@@ -4362,14 +4437,18 @@
         if (stDoi) idParts.push("DOI " + stDoi);
         var yr = (mRec && mRec.year) ? String(mRec.year) : "";
         var journal = resolveJournalName(mRec, stPmid, stDoi);
-        charRows.push([
-          displayStudyName(stItem),
-          yr || "-",
-          idParts.join("; ") || stItem.label || "-",
-          journal,
-          formatStudyDataSummary(stItem),
-          stItem.verified ? "Verified and pooled" : "Extracted (pending verification)"
-        ]);
+        charEntries.push({
+          order: resolveRefOrder(stPmid, stDoi, i),
+          seq: i,
+          row: [
+            displayStudyName(stItem),
+            yr || "-",
+            idParts.join("; ") || stItem.label || "-",
+            journal,
+            formatStudyDataSummary(stItem),
+            stItem.verified ? "Verified and pooled" : "Extracted (pending verification)"
+          ]
+        });
       }
       for (i = 0; i < records.length; i++) {
         var recItem = records[i];
@@ -4380,15 +4459,24 @@
         if (rPmid) rIds.push("PMID " + rPmid);
         if (rDoi) rIds.push("DOI " + rDoi);
         var rJournal = resolveJournalName(recItem, rPmid, rDoi);
-        charRows.push([
-          shortAuthorYear(recItem, recItem.title ? recItem.title.slice(0, 32) : recItem.id),
-          recItem.year ? String(recItem.year) : "-",
-          rIds.join("; ") || recItem.externalId || "-",
-          rJournal,
-          "Not pooled in primary meta-analysis",
-          "Included in review (qualitative)"
-        ]);
+        charEntries.push({
+          order: resolveRefOrder(rPmid, rDoi, studies.length + i),
+          seq: studies.length + i,
+          row: [
+            shortAuthorYear(recItem, recItem.title ? recItem.title.slice(0, 32) : recItem.id),
+            recItem.year ? String(recItem.year) : "-",
+            rIds.join("; ") || recItem.externalId || "-",
+            rJournal,
+            "Not pooled in primary meta-analysis",
+            "Included in review (qualitative)"
+          ]
+        });
       }
+      charEntries.sort(function (a, b) {
+        return (a.order - b.order) || (a.seq - b.seq);
+      });
+      var charRows = [];
+      for (i = 0; i < charEntries.length; i++) charRows.push(charEntries[i].row);
       if (charRows.length) {
         tables.push({
           id: "characteristics",
@@ -4410,7 +4498,7 @@
       figureSvgs.push({
         id: "rob",
         svg: robSvg,
-        caption: "Risk of bias traffic-light plot across domains (" + toolTitle + "; k = " + robAssessments.length + " assessed studies). Green (+): low risk; yellow (?): some concerns; red (-): high risk."
+        caption: "Risk of bias traffic-light plot across domains (" + toolTitle + "; k = " + robAssessments.length + " assessed studies). Green (+): low risk; yellow (?): some concerns; red (-): high risk; blue (!): no information."
       });
       if (typeof plots.robSummarySvg === "function") {
         figureSvgs.push({
@@ -4755,7 +4843,7 @@
               srRow.relative ? srRow.relative.text : "-",
               srRow.absolute ? srRow.absolute.text : "Baseline risk not set",
               srRow.symbols + " " + srRow.certainty,
-              (srRow.footnotes && srRow.footnotes.length) ? srRow.footnotes.join("; ") : "None"
+              (srRow.footnotes && srRow.footnotes.length) ? srRow.footnotes.map(function (fn) { return String(fn == null ? "" : fn).replace(/\.+$/, ""); }).join("; ") : "None"
             ]);
           }
           var gradeFootnotes = ["GRADE Working Group grades of evidence: High (\u2295\u2295\u2295\u2295), Moderate (\u2295\u2295\u2295\u25ef), Low (\u2295\u2295\u25ef\u25ef), Very low (\u2295\u25ef\u25ef\u25ef)."];
@@ -4989,7 +5077,7 @@
             studies: mergedStudies,
             includedRecords: incRecords,
             searches: searchesList,
-            references: (man && Array.isArray(man.references)) ? man.references : [],
+            references: man ? orderedReferences(man) : [],
             robAssessments: robList,
             robTool: "rob2",
             runs: mergedRuns,
@@ -6641,6 +6729,7 @@
     _openPoConfirm: openPoConfirm,
     _sortSections: sortSections,
     _resolveToken: resolveToken,
+    _orderedReferences: orderedReferences,
     _resolveCitations: resolveCitations,
     _plainText: plainText,
     _findUnresolvedTokens: findUnresolvedTokens,

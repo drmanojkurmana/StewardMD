@@ -1248,7 +1248,8 @@ test("PRISMA 4/23b/23c, STROBE 20/21, and Abstract cleanups match live publicati
   assert.notEqual(sOut.items[1].pointer.paragraph, 0);
   assert.equal(sOut.items[2].pointer.paragraph, 5);
 
-  // AI Draft Abstract cleanup strips redundant ({{run:...k}}) and safe [@key] citations
+  // AI Draft Abstract cleanup strips redundant ({{run:...k}}) and safe [@key] citations,
+  // reorders References sequentially by first citation appearance, maps DB labels in Appendix A, and includes Authors & affiliations in Declarations
   const env = makeEnv();
   const created = await api(env, "POST", "v1/projects", { title: "TXA Review", studyType: "systematic_review" });
   const pid = created.project.id;
@@ -1262,11 +1263,12 @@ test("PRISMA 4/23b/23c, STROBE 20/21, and Abstract cleanups match live publicati
       JSON.stringify({ inputs: [{ id: "st_abs1", values: { effect: 0.266, ciLower: 0.09, ciUpper: 0.788 } }] }),
       "u-alice", now);
   db.prepare("INSERT INTO research_search_runs (id,project_id,database,query,filters_json,date_to,api_version,result_count,r2_key,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
-    .run("srch_abs1", pid, "pubmed", "txa[ti]", "{}", "2026-11-10", "v1", 97, "", "u-alice", now);
+    .run("srch_abs1", pid, "europe_pmc", "txa[ti]", "{}", "2026-11-10", "v1", 97, "", "u-alice", now);
   llmResponder = async () => JSON.stringify({
     title: "TXA Review",
     sections: [
-      { id: "abstract", heading: "Abstract", text: "Background: PPH matters [@bg_abs]. Objectives: Assess whether TXA works. Methods: Searched PubMed in November. Results: Four trials contributed to the pooled estimate ({{run:run_abs1.k}}). The pooled estimate was {{run:run_abs1.estimate}} (95% CI {{run:run_abs1.ciLower}} to {{run:run_abs1.ciUpper}}) [@st_abs1]. Conclusion: Interpret cautiously [@st_abs1]." },
+      { id: "abstract", heading: "Abstract", text: "Background: PPH matters [@bg_abs]. Objectives: Assess whether TXA works. Methods: Searched Europe PMC in November. Results: Four trials contributed to the pooled estimate ({{run:run_abs1.k}}). The pooled estimate was {{run:run_abs1.estimate}} (95% CI {{run:run_abs1.ciLower}} to {{run:run_abs1.ciUpper}}) [@st_abs1]. Conclusion: Interpret cautiously [@st_abs1]." },
+      { id: "introduction", heading: "Introduction", text: "Prior reviews examined TXA [@bg_abs]." },
       { id: "results", heading: "Results", text: "Gungorduk reported 4 (1.8%) vs 15 (6.8%), pooled RR 0.266 [@st_abs1]." }
     ]
   });
@@ -1279,4 +1281,44 @@ test("PRISMA 4/23b/23c, STROBE 20/21, and Abstract cleanups match live publicati
   assert.match(absText, /November 2026/);
   assert.doesNotMatch(absText, /\(\{\{run:run_abs1\.k\}\}\)/);
   assert.doesNotMatch(absText, /\[@(?:st_abs1|bg_abs)\]/);
+  assert.equal(dr.draft.references[0].key, "bg_abs", "first-cited background ref is numbered 1 before later study ref");
+  assert.equal(dr.draft.references[1].key, "st_abs1");
+  const appSec = dr.draft.sections.find((s) => s.id === "appendix");
+  assert.match(appSec.text, /Europe PMC \(searched November 2026, 97 records\)/);
+  const declSec = dr.draft.sections.find((s) => s.id === "declarations");
+  assert.match(declSec.text, /Authors and affiliations:/);
+
+  // PRISMA 19, 20b, 20c, 21 target Results, and 23b hits evidence-limitations sentence
+  const pResGuide = {
+    id: "prisma2020", name: "PRISMA 2020",
+    sections: [
+      { title: "Results", items: [
+        { num: "19", topic: "Results of individual studies", text: "Present summary statistics and effect estimates.", projectField: "manuscript" },
+        { num: "20b", topic: "Results of syntheses", text: "Present results of statistical syntheses and heterogeneity.", projectField: "manuscript" },
+        { num: "20c", topic: "Investigations of heterogeneity", text: "Present results of investigations of heterogeneity.", projectField: "manuscript" },
+        { num: "21", topic: "Reporting biases", text: "Present assessments of risk of bias due to missing results.", projectField: "manuscript" }
+      ] },
+      { title: "Discussion", items: [
+        { num: "23b", topic: "Evidence limitations", text: "Discuss any limitations of the evidence included in the review.", projectField: "manuscript" }
+      ] }
+    ]
+  };
+  const pResSnap = {
+    manuscript: {
+      sections: [
+        { heading: "Methods", text: "Pooled effect measures and heterogeneity were computed; sensitivity and reporting bias planned." },
+        { heading: "Results", text: "Trial counts reported.\nSentilhes 2018 showed RR 0.83; Zhang 2024 showed RR 0.86.\nThe pooled random-effects REML estimate was RR 0.83 (I^2 = 0%).\nSensitivity leave-one-out analyses ranged from RR 0.78 to 0.90.\nWith four trials, funnel asymmetry and Egger tests were omitted." },
+        { heading: "Discussion", text: "Principal findings agree with prior work.\nIncluded trials had limited blinding and participant totals were not reported for all outcomes, which limits precision." }
+      ]
+    },
+    runs: [{ id: "r1", measure: "RR", model: "random_reml", result: { pooled: { effect: Math.log(0.83), ciLower: Math.log(0.64), ciUpper: Math.log(1.07) }, heterogeneity: { i2: 0 }, weights: [50, 50] }, manifest: { inputs: [{ id: "s1" }, { id: "s2" }] } }],
+    studies: [{ id: "s1", label: "Sentilhes 2018", measure: "RR", inputs: { effect: 0.83 } }]
+  };
+  const pResOut = CHECK.fill(pResGuide, pResSnap);
+  assert.equal(pResOut.items[0].pointer.section, "Results");
+  assert.equal(pResOut.items[1].pointer.section, "Results");
+  assert.equal(pResOut.items[2].pointer.section, "Results");
+  assert.equal(pResOut.items[3].pointer.section, "Results");
+  assert.equal(pResOut.items[4].pointer.section, "Discussion");
+  assert.equal(pResOut.items[4].pointer.paragraph, 1);
 });

@@ -1016,7 +1016,20 @@
       if (results.length) return pack("partial", "", [label + " results are stored, but the method is not."]);
       return pack("missing", "", ["No " + label.toLowerCase() + " method is stored."]);
     }
-    if (results.length) return pack("auto", joinParts(results), results);
+    if (results.length) {
+      var rFound = findHeading(view, ["results", "findings"]);
+      var rPtr = null;
+      if (rFound && rFound.section.paragraphs.length) {
+        var rNeedles = key === "reportingBias"
+          ? ["funnel", "egger", "asymmetry", "reporting bias", "publication bias", "fewer than 10"]
+          : (key === "subgroup"
+            ? ["heterogeneity", "reml i", "cochran", "leave-one-out", "sensitivity", "subgroup"]
+            : ["sensitivity", "fixed-effect", "leave-one-out"]);
+        var rHit = findPara(rFound.section, rNeedles);
+        if (rHit >= 0) rPtr = ptr(rFound, rHit);
+      }
+      return pack("auto", joinParts(results), results, rPtr != null ? rPtr : undefined);
+    }
     if (methods.length) return pack("partial", "", [label + " method is stored, but the result is not."]);
     return pack("missing", "", ["No " + label.toLowerCase() + " result is stored."]);
   }
@@ -1145,8 +1158,16 @@
     return label + " estimate " + numText(effect.estimate) + ", CI " + numText(effect.ciLower) + " to " + numText(effect.ciUpper) + ".";
   }
 
+  function resultsParaPtr(view, needles) {
+    var rFound = findHeading(view, ["results", "findings"]);
+    var hit;
+    if (!rFound || !rFound.section.paragraphs.length) return undefined;
+    hit = findPara(rFound.section, needles);
+    return hit >= 0 ? ptr(rFound, hit) : undefined;
+  }
+
   function fillStudyEffects(view) {
-    var lines = [], gaps = [], i, row, line, seen = 0;
+    var lines = [], gaps = [], i, row, line, seen = 0, stPtr;
     for (i = 0; i < view.extractions.length; i++) {
       row = view.extractions[i];
       line = effectLine(row.citation || ("Study " + (i + 1)), row.effect);
@@ -1161,9 +1182,10 @@
         if (line) lines.push(line);
       }
     }
-    if (lines.length && !gaps.length) return pack("auto", joinParts(lines), lines);
-    if (lines.length) return pack("partial", joinParts(lines), lines.concat(gaps));
-    if (view.extractions.length || view.runs.length) return pack("partial", "", gaps.length ? gaps : ["Study-level estimates are not stored."]);
+    stPtr = resultsParaPtr(view, ["individual", "sentilhes", "zhang", "igboke", "gungorduk", "risk of bias and primary outcome", "95% ci", "rr "]);
+    if (lines.length && !gaps.length) return pack("auto", joinParts(lines), lines, stPtr);
+    if (lines.length) return pack("partial", joinParts(lines), lines.concat(gaps), stPtr);
+    if (view.extractions.length || view.runs.length) return pack("partial", "", gaps.length ? gaps : ["Study-level estimates are not stored."], stPtr);
     return pack("missing", "", ["No study-level results are stored."]);
   }
 
@@ -1194,8 +1216,9 @@
       } else gaps.push("Run " + (i + 1) + " has no estimate with a confidence interval.");
     }
     lines = dedupeLines(lines);
-    if (full === runs.length) return pack("auto", joinParts(lines), lines);
-    if (full || lines.length) return pack("partial", joinParts(lines), lines.concat(gaps));
+    var poolPtr = resultsParaPtr(view, ["pooled random-effects", "pooled estimate", "reml", "cochran", "primary outcome"]);
+    if (full === runs.length) return pack("auto", joinParts(lines), lines, poolPtr);
+    if (full || lines.length) return pack("partial", joinParts(lines), lines.concat(gaps), poolPtr);
     return pack(runs.length ? "partial" : "missing", "", gaps.length ? gaps : ["No pooled estimate is stored."]);
   }
 
@@ -1327,7 +1350,7 @@
     "21": function (v) { return fillPair(v, "reportingBias", "Reporting bias", "result"); },
     "22": function (v) { return fillGradeResults(v); },
     "23a": function (v) { return fillDiscussion(v, ["other evidence", "in the light of", "prior stud", "prior review", "prior cochrane", "cochrane review", "prior meta-analys", "previous stud", "previous trial", "previous review", "previous meta-analys", "earlier trial", "earlier stud", "earlier review", "earlier cochrane", "existing evidence", "existing literature", "consistent with", "in contrast to", "published literature", "meta-analyses"], "Discussion is present. The comparison with other evidence was not located."); },
-    "23b": function (v) { return fillDiscussion(v, ["limitations of the included", "limitations of the evidence", "limitations of the primary", "important limitations", "limitations remain", "not fully concordant", "internal inconsistency", "participant totals were unavailable"], "Discussion is present. Limitations of the included evidence were not located.", ["warrants verification", "risk of bias", "heterogeneity", "imprecision", "inconsistency", "indirectness", "truncated", "small number of trials"]); },
+    "23b": function (v) { return fillDiscussion(v, ["limitations of the included", "limitations of the evidence", "limitations of the primary", "important limitations", "limitations remain", "not fully concordant", "internal inconsistency", "participant totals were unavailable", "participant totals were not reported", "incomplete outcome extraction", "supplied extraction did not provide usable", "limits precision"], "Discussion is present. Limitations of the included evidence were not located.", ["warrants verification", "risk of bias", "heterogeneity", "imprecision", "inconsistency", "indirectness", "truncated", "small number of trials"]); },
     "23c": function (v) { return fillDiscussion(v, ["limitations of the review", "limitations of our methods", "limitations of our review", "review limitations", "review-level", "review methods", "review process", "review also has limits", "limits in the breadth", "search was limited", "small-study tests", "publication bias is absent", "publication bias cannot", "publication bias therefore could not", "funnel-plot asymmetry and egger regression were not conducted", "funnel-plot asymmetry and egger regression were not assessed", "did not contribute to the primary"], "Discussion is present. Limitations of the review methods were not located.", ["fewer than 10", "k < 10", "databases were searched", "search strategy", "single-reviewer", "important limitations", "limitations remain"]); },
     "23d": function (v) { return fillDiscussion(v, ["for clinical practice", "future trials", "future research", "implications for", "clinical decision", "clinical practice"], "Discussion is present. Implications were not located.", ["policy", "adequately powered", "further trial", "larger trials", "large-scale trials", "further studies", "warranted"]); },
     "24a": function (v) { return fillRegistration(v); },
