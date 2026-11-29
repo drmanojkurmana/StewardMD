@@ -479,8 +479,9 @@
 
       var row = item.row;
       var labelX = item.indent ? colStudyX + 12 : colStudyX;
+      var dispData = row.dataStr || ((!row.excluded && row.effPt != null && isFinite(row.effPt)) ? "NR" : "");
       svg.push('  <text x="' + labelX + '" y="' + (y + 4) + '" class="rf-text rf-bold">' + esc(row.label) + '</text>');
-      svg.push('  <text x="' + colDataX + '" y="' + (y + 4) + '" class="rf-text rf-mono">' + esc(row.dataStr) + '</text>');
+      svg.push('  <text x="' + colDataX + '" y="' + (y + 4) + '" class="rf-text rf-mono">' + esc(dispData) + '</text>');
 
       if (!row.excluded && row.effPt != null && isFinite(row.effPt)) {
         var effStr = fmtNum(row.effPt, decimals) + " [" + fmtNum(row.effLo, decimals) + ", " + fmtNum(row.effHi, decimals) + "]";
@@ -1673,7 +1674,7 @@
     var n = Number(group && group.n) || 0;
     var steps = (group && group.steps) || [];
     for (var i = 0; i < steps.length; i++) {
-      if (steps[i].t <= T) n -= (steps[i].events || 0) + (steps[i].censored || 0);
+      if (steps[i].t < T) n -= (steps[i].events || 0) + (steps[i].censored || 0);
     }
     return Math.max(0, n);
   }

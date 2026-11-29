@@ -626,15 +626,26 @@ test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend,
   assert.match(docXml, /<w:b\/>[\s\S]*?>Results:/);
   assert.match(docXml, /<w:b\/>[\s\S]*?>Conclusions:/);
 
-  // 8. Master Chart Table 3 Cox footnote includes Schoenfeld term-level departure when p < 0.05
+  // 8. Master Chart Table 1 capitalized group headers + Table 3 Cox binary label + Schoenfeld term-level departure
   const mcBuilt = mc._buildDocxTablesAndFigures({
+    table1: {
+      group: "DEATH_EVENT",
+      valueLabels: { DEATH_EVENT: { "0": "survivors", "1": "deaths" } },
+      table: {
+        groups: [{ name: "0", n: 203 }, { name: "1", n: 96 }],
+        rows: [{ type: "numeric", label: "Age, years", overall: "60.0 (51.0 to 70.0)", cells: ["60.0", "65.0"], p: 0.001 }]
+      }
+    },
     survival: {
       kind: "survival", event: "DEATH_EVENT", ok: true,
       km: { groups: [{ group: "0", nEvents: 34 }, { group: "1", nEvents: 62 }] },
       lr: { chiSq: 0.004, df: 1, p: 0.95 },
       cox: {
         ok: true,
-        coefficients: [{ term: "ejection_fraction", predictor: "ejection_fraction", hr: 0.96, ciLower: 0.94, ciUpper: 0.97, p: 0.0001 }],
+        coefficients: [
+          { term: "ejection_fraction", predictor: "ejection_fraction", hr: 0.96, ciLower: 0.94, ciUpper: 0.97, p: 0.0001 },
+          { term: "anaemia", predictor: "anaemia", level: "1", hr: 1.55, ciLower: 1.02, ciUpper: 2.35, p: 0.04 }
+        ],
         phTest: {
           global: { chisq: 8.53, df: 6, p: 0.20 },
           terms: [{ term: "ejection_fraction", chisq: 4.12, p: 0.042 }, { term: "age", chisq: 0.16, p: 0.69 }]
@@ -642,6 +653,99 @@ test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend,
       }
     }
   });
+  const t1Tbl = mcBuilt.tables.find((t) => t.id === "table1");
+  assert.ok(t1Tbl.headers.includes("Survivors (n=203)"));
+  assert.ok(t1Tbl.headers.includes("Deaths (n=96)"));
   const coxTbl = mcBuilt.tables.find((t) => t.id === "cox");
+  assert.equal(coxTbl.rows[1][0], "anaemia: 1 vs 0");
   assert.match(coxTbl.footnotes.join(" "), /term-level departure for ejection fraction \(%\) \(chi-square = 4\.12, p = 0\.042\)/);
+
+  // 9. KM risk table keeps subjects censored at exact tick boundary at risk (t < T),
+  //    forestSvg renders "NR" when counts unavailable, RoB2 caption includes blue (!), GRADE strips ".;",
+  //    shortFigureLabel balances nested parens, and orderedReferences numbers Vancouver citations sequentially
+  const kmRiskSvg = PLOTS.kmSvg({
+    groups: [{
+      label: "Group 0", n: 10, nEvents: 1,
+      steps: [
+        { t: 71, nAtRisk: 8, survival: 0.9, censored: 2 },
+        { t: 284, nAtRisk: 3, survival: 0.7, censored: 1 }
+      ]
+    }]
+  });
+  assert.match(kmRiskSvg, />10<\/text>/, "tick at t=71 keeps censored-at-71 subjects at risk");
+  assert.match(kmRiskSvg, />8<\/text>/, "later ticks step down after t=71");
+
+  const missingDataForest = PLOTS.forestSvg(
+    { pooled: { effect: Math.log(0.27), ciLower: Math.log(0.09), ciUpper: Math.log(0.79) }, heterogeneity: { i2: 0 }, weights: [100], manifest: { measure: "RR", model: "random_reml" } },
+    { studies: [{ id: "g1", label: "Gungorduk 2013", inputs: { effect: 0.266, ciLower: 0.09, ciUpper: 0.788 } }] }
+  );
+  assert.match(missingDataForest, />NR<\/text>/);
+
+  const specPpr = m._buildSrDocxSpec({
+    studies: [
+      { id: "s_first", label: "Zeta 2022", measure: "RR", verified: true, inputs: { events1: 2, n1: 50, events2: 4, n2: 50 }, locator: { citation: "DOI 10.1234/zeta" } },
+      { id: "s_second", label: "Hasan 2021", measure: "RR", verified: true, inputs: { events1: 1, n1: 20, events2: 2, n2: 20 }, locator: { citation: "DOI 10.21203/hasan" } }
+    ],
+    includedRecords: [
+      { id: "r_h", authors: ["Hasan M"], year: 2021, doi: "10.21203/hasan", journal: "PPR" },
+      { id: "r_z", authors: ["Zeta A"], year: 2022, doi: "10.1234/zeta", journal: "BMJ" }
+    ],
+    references: [
+      { key: "st_hasan", citation: "Hasan M. Preprint trial. Research Square (Preprint). 2021. doi:10.21203/hasan", doi: "10.21203/hasan" },
+      { key: "st_zeta", citation: "Zeta A. Trial. BMJ. 2022. doi:10.1234/zeta", doi: "10.1234/zeta" }
+    ],
+    robAssessments,
+    robTool: "rob2",
+    runs: [run],
+    gradeServerRows: [{
+      runId: "run_txa_mixed",
+      outcome: "PPH",
+      design: "rct",
+      input: { imprecision: { level: "serious", reason: "Wide CI.", by: "clinician" }, riskOfBias: { level: "serious", reason: "Open label.", by: "clinician" } }
+    }],
+    localGradeOutcomes: {}
+  });
+  const charPpr = specPpr.tables.find((t) => t.id === "characteristics");
+  assert.equal(charPpr.rows[0][0], "Hasan 2021");
+  assert.equal(charPpr.rows[0][3], "Research Square (Preprint)");
+  assert.equal(charPpr.rows[1][3], "BMJ");
+  const robPpr = specPpr.figureSvgs.find((f) => f.id === "rob");
+  assert.match(robPpr.caption, /blue \(!\): no information/);
+  const gradePpr = specPpr.tables.find((t) => t.id === "grade");
+  assert.doesNotMatch(gradePpr.rows[0][6], /\.;/);
+
+  const nestedMan = {
+    title: "Citation Order & Callout Balance",
+    sections: [
+      { id: "introduction", heading: "Introduction", text: "Second array ref cited first [@r2]." },
+      { id: "methods", heading: "Methods", text: "Statistical analysis: We tested regression. Next study [@r1]." },
+      { id: "results", heading: "Results", text: "Regression results: Summary shown." },
+      { id: "appendix", heading: "Appendix", text: "Appendix A. Full Database Search Strategies\nPubMed search line." }
+    ],
+    references: [
+      { key: "r1", citation: "First Array Ref. BMJ. 2020." },
+      { key: "r2", citation: "Second Array Ref. Lancet. 2021." }
+    ]
+  };
+  const seqRefs = m._orderedReferences(nestedMan);
+  assert.deepEqual(Array.from(seqRefs, (r) => r.key), ["r2", "r1"]);
+  nestedMan.references = seqRefs;
+  const nestedDocx = m._buildDocxBytes(nestedMan, {
+    figures: [
+      { bytes: pngBytes, width: 640, height: 480, caption: "Forest plot of post-partum haemorrhage across all included randomised trials using inverse-variance random-effects (REML (Hartung-Knapp)) weights, RR 0.83" }
+    ]
+  });
+  const nestedXml = parseZipEntries(nestedDocx)["word/document.xml"].toString("utf8");
+  assert.match(nestedXml, /Second array ref cited first \[1\]\./);
+  assert.match(nestedXml, /Next study \[2\]\./);
+  assert.match(nestedXml, />1\. Second Array Ref\. Lancet\. 2021\.</);
+  assert.match(nestedXml, />2\. First Array Ref\. BMJ\. 2020\.</);
+  assert.match(nestedXml, /<w:b\/>[\s\S]*?>Statistical analysis:/);
+  assert.match(nestedXml, /<w:b\/>[\s\S]*?>Regression results:/);
+  assert.match(nestedXml, /<w:b\/>[\s\S]*?>Appendix A\. Full Database Search Strategies</);
+  const calloutMatch = nestedXml.match(/The results are illustrated in Figure 1 \(([^<]+)\)\./);
+  assert.ok(calloutMatch, "Figure 1 callout present");
+  const openParens = (calloutMatch[1].match(/\(/g) || []).length;
+  const closeParens = (calloutMatch[1].match(/\)/g) || []).length;
+  assert.equal(openParens, closeParens, "nested parens must stay balanced in shortFigureLabel");
 });

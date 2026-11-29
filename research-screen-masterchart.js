@@ -3201,7 +3201,9 @@
           for (i = 0; i < t.groups.length; i++) total += Number(t.groups[i].n) || 0;
           var headers = ["Variable", "Overall (n=" + total + ")"];
           for (i = 0; i < t.groups.length; i++) {
-            headers.push(levelLabel(r1.group, t.groups[i].name) + " (n=" + t.groups[i].n + ")");
+            var gLbl = String(levelLabel(r1.group, t.groups[i].name) || "");
+            if (gLbl) gLbl = gLbl.charAt(0).toUpperCase() + gLbl.slice(1);
+            headers.push(gLbl + " (n=" + t.groups[i].n + ")");
           }
           headers.push("p");
           var rows = [];
@@ -3426,9 +3428,22 @@
             cHeaders.push("Adjusted HR (95% CI)");
             cHeaders.push("p");
             var cRows = [];
+            var coxPredictorCounts = {};
+            for (i = 0; i < rs.cox.coefficients.length; i++) {
+              var pc = rs.cox.coefficients[i] && rs.cox.coefficients[i].predictor;
+              if (pc) coxPredictorCounts[pc] = (coxPredictorCounts[pc] || 0) + 1;
+            }
+            function coxTermDisplayLabel(coItem) {
+              var baseLbl = termLabel(coItem.term, coItem.predictor, coItem.level);
+              if (coItem && coItem.predictor && String(coItem.level) === "1" && coxPredictorCounts[coItem.predictor] === 1 && !/: .+ vs /.test(baseLbl)) {
+                var zeroLbl = levelLabel(coItem.predictor, "0");
+                if (zeroLbl && zeroLbl !== levelLabel(coItem.predictor, "1")) return baseLbl + " vs " + zeroLbl;
+              }
+              return baseLbl;
+            }
             for (i = 0; i < rs.cox.coefficients.length; i++) {
               var co = rs.cox.coefficients[i];
-              var cLbl = termLabel(co.term, co.predictor, co.level);
+              var cLbl = coxTermDisplayLabel(co);
               var uCox = hasUnadjCox ? lookupUnadjusted(rs.unadjusted, co) : null;
               var uCell = (uCox && uCox.hr != null && isFinite(uCox.hr))
                 ? (fmt(uCox.hr) + " (" + fmt(uCox.ciLower) + " to " + fmt(uCox.ciUpper) + ")")
