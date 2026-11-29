@@ -390,7 +390,7 @@
     var maxRounds = opts.maxRefinementRounds != null
       ? Math.min(Number(opts.maxRefinementRounds), ceiling.maxRefinementRounds)
       : ceiling.maxRefinementRounds;
-    if (draftOption && draftOption.lengthMode === "short" && opts.maxRefinementRounds == null) {
+    if (draftOption && (draftOption.lengthMode === "short" || draftOption.sectionId) && opts.maxRefinementRounds == null) {
       maxRounds = Math.min(maxRounds, 1);
     }
     if (maxRounds < 0 || !isFinite(maxRounds)) maxRounds = 0;
@@ -900,7 +900,27 @@
       });
     }).then(function () {
       /* Step 3: section:<name> for each section the outline lists */
-      var order = state.sectionOrder || buildSectionOrder(state.outline);
+      var fullOrder = state.sectionOrder || buildSectionOrder(state.outline);
+      var targetSecId = draftOption && draftOption.sectionId ? String(draftOption.sectionId).trim().toLowerCase() : "";
+      function normPoSecId(rawId) {
+        var s = String(rawId || "").toLowerCase().trim()
+          .replace(/^\d+[\s._-]*/, "")
+          .replace(/[\s_]+/g, "-");
+        if (s === "conclusions") s = "conclusion";
+        if (s === "background") s = "introduction";
+        return s;
+      }
+      var order = fullOrder;
+      if (targetSecId) {
+        var wantNorm = normPoSecId(targetSecId);
+        var filteredOrder = fullOrder.filter(function (secItem) {
+          var sid = normPoSecId(secItem && secItem.id);
+          var stitle = normPoSecId(secItem && secItem.title);
+          return sid === wantNorm || stitle === wantNorm ||
+            sid.indexOf(wantNorm) !== -1 || wantNorm.indexOf(sid) !== -1;
+        });
+        if (filteredOrder.length) order = filteredOrder;
+      }
       state.sectionOrder = order;
       var outlineJsonStr = JSON.stringify(state.outline, null, 2);
 
@@ -1331,6 +1351,8 @@
         outline: state.outline
       });
       manuscript.provenance.gateHits = state.gateHits.slice();
+      if (draftOption && draftOption.sectionId) manuscript.sectionId = draftOption.sectionId;
+      if (draftOption) manuscript.draftOption = draftOption;
       manuscript.provenance.usage = {
         calls: state.usage.calls,
         inputTokens: state.usage.inputTokens,

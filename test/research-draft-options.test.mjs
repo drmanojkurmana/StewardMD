@@ -45,6 +45,7 @@ mock.module("../functions/api/ai/[[path]].js", {
 
 const { onRequest } = await import("../functions/api/research/[[path]].js");
 const { quoteTaskPricing, researchPricingView } = await import("../functions/api/research/_credits.js");
+const { ingestManuscriptJob } = await import("../functions/api/research/_manuscript.js");
 const SCHEMA = readFileSync(new URL("../functions/db/research_schema.sql", import.meta.url), "utf8");
 
 function d1() {
@@ -128,11 +129,22 @@ async function call(env, method, path, token, body) {
 
 describe("ResearchMD drafting options & real-paper calibration", () => {
   test("client files stay ES5-safe and contain no em or en dashes", () => {
-    for (const file of ["research-draft-options.js", "research-po-prompts.js", "research-ondevice-draft.js"]) {
+    const stripComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    for (const file of [
+      "research-draft-options.js",
+      "research-po-prompts.js",
+      "research-ondevice-draft.js",
+      "research-screen-journals.js",
+      "research-screen-manuscript.js",
+      "research-doc-editor.js",
+      "research-screen-thesis.js",
+      "research.js",
+    ]) {
       const src = readFileSync(new URL("../" + file, import.meta.url), "utf8");
+      const codeOnly = stripComments(src);
       assert.equal(src.includes("\u2014") || src.includes("\u2013"), false, file + " must not contain em/en dash");
-      assert.doesNotMatch(src, /\b(const|let)\s+/, file + " must be ES5");
-      assert.equal(/=>/.test(src), false, file + " must not use arrow functions");
+      assert.doesNotMatch(codeOnly, /\b(const|let)\s+/, file + " must be ES5");
+      assert.equal(/=>/.test(codeOnly), false, file + " must not use arrow functions");
     }
   });
 
@@ -454,5 +466,151 @@ describe("ResearchMD drafting options & real-paper calibration", () => {
     });
     assert.ok(ms && ms.sections && ms.sections.length === 2);
     assert.ok(seenGateway.some((p) => p.prompt && p.prompt.includes("BMJ Open")), "on-device PO gateway prompt must include journal rules");
+  });
+
+  test("case_report_draft carries draftOption directives and flags journal over-limits", { skip: SKIP }, async () => {
+    const env = freshEnv();
+    fundWallet(env, "alice@example.com", 200);
+    const pr = await call(env, "POST", "v1/projects", "tok-alice", {
+      title: "Rare scrub typhus case",
+      studyType: "case-report",
+    });
+    assert.equal(pr.http, 201);
+    const pid = pr.project.id;
+
+    resetLlm(async () => JSON.stringify({
+      sections: {
+        title: "Scrub typhus with ARDS",
+        abstract: Array(380).fill("word").join(" "),
+        introduction: "Scrub typhus is endemic.",
+        casePresentation: "A 40-year-old presented with eschar.",
+        timeline: "Day 1 admission.",
+        discussion: "Early doxycycline helped.",
+        conclusion: "Prompt recognition matters.",
+        patientPerspective: "",
+        learningPoints: ["Look for eschar"],
+      },
+    }));
+    const res = await call(env, "POST", "v1/projects/" + pid + "/ai-draft", "tok-alice", {
+      task: "case_report_draft",
+      input: {
+        caseText: "40yo male with fever and eschar improved with doxycycline.",
+        draftOption: { lengthMode: "journal", journalId: "ijccm", articleType: "Original Article" },
+      },
+    });
+    assert.equal(res.http, 200, JSON.stringify(res));
+    assert.ok(llm.calls[0].opts.system.includes("Indian Journal of Critical Care Medicine"));
+    assert.equal(res.draft.draftOption.journalId, "ijccm");
+    assert.ok(Array.isArray(res.draft.warnings) && res.draft.warnings.some((w) => w.check === "abstract"));
+  });
+
+  test("single-section on-device PO drafts only target section and ingest preserves untouched sections", { skip: SKIP }, async () => {
+    const env = freshEnv();
+    fundWallet(env, "alice@example.com", 500);
+    const pr = await call(env, "POST", "v1/projects", "tok-alice", {
+      title: "BCG single section PO test",
+      studyType: "systematic_review",
+      researchQuestion: "Does BCG prevent TB?",
+    });
+    const pid = pr.project.id;
+    const now = Date.now();
+    env.RESEARCH_DB._db.prepare(
+      "INSERT INTO research_protocols (id,project_id,version,status,content_json,lock_hash,locked_at,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?)"
+    ).run(
+      "prot_" + pid + "_1", pid, 1, "locked",
+      JSON.stringify({ pico: { population: "adults", intervention: "BCG", comparison: "placebo", outcome: "TB" }, eligibility: ["RCTs"], outcomes: { primary: "TB", secondary: [] } }),
+      "a".repeat(64), now, "u-alice", now
+    );
+    const st = await call(env, "POST", "v1/projects/" + pid + "/studies", "tok-alice", {
+      label: "Trial One",
+      measure: "RR",
+      inputs: { events1: 4, n1: 100, events2: 12, n2: 100 },
+      locator: { kind: "manual", citation: "Trial One 2020", page: "2" },
+      quote: "4/100 vs 12/100",
+    });
+    env.RESEARCH_DB._db.prepare("UPDATE research_studies SET verified=1 WHERE id=?").run(st.study.id);
+    env.RESEARCH_DB._db.prepare(
+      "INSERT INTO research_runs (id,project_id,measure,model,result_json,engine,engine_version,created_by,created_ts) VALUES (?,?,'RR','random_reml',?,'research-engine','rmd1','u-alice',?)"
+    ).run("run_1", pid, JSON.stringify({ estimate: 0.49, ciLower: 0.31, ciUpper: 0.78, p: 0.002, k: 4, i2: 18.5 }), now);
+
+    // Seed existing v1 manuscript with Abstract + Methods + Discussion
+    await env.RESEARCH_R2.put("r2/seed_full.json", JSON.stringify({
+      draft: {
+        title: "BCG Original Title",
+        authors: ["Dr. A"],
+        references: [{ key: "trial2020", citation: "Trial 2020" }],
+        sections: [
+          { id: "abstract", heading: "Abstract", level: 1, text: "Untouched abstract text." },
+          { id: "methods", heading: "Methods", level: 1, text: "Untouched methods text." },
+          { id: "discussion", heading: "Discussion", level: 1, text: "Old discussion text." },
+        ],
+      },
+    }));
+    const ctx = { db: env.RESEARCH_DB, env, api: { uuid: (p) => p + Math.random().toString(36).slice(2, 10), audit: async () => {} } };
+    const v1Id = await ingestManuscriptJob(ctx, {
+      id: "job_seed_1", project_id: pid, kind: "manuscript_draft", status: "succeeded", result_r2_key: "r2/seed_full.json", created_by: "u-alice",
+    });
+    assert.ok(v1Id);
+
+    const jobRes = await call(env, "POST", "v1/projects/" + pid + "/jobs", "tok-alice", {
+      kind: "manuscript_draft",
+      runner: "device",
+      idempotencyKey: "q-single-sec-1",
+      draftOption: { lengthMode: "short", sectionId: "discussion" },
+    });
+    assert.equal(jobRes.http, 202, JSON.stringify(jobRes));
+
+    const seenSteps = [];
+    const ms = await ONDEVICE_DRAFT.run({
+      job: jobRes.job,
+      manifest: jobRes.manifest,
+      token: "tok",
+    }, {
+      maxRefinementRounds: 0,
+      gatewayRequest: async (url, payload) => {
+        seenSteps.push(payload.stepId);
+        if (payload.stepId === "outline") {
+          return {
+            status: 200,
+            data: {
+              text: JSON.stringify({
+                plotting_plan: [],
+                intro_related_work_plan: {},
+                section_plan: [
+                  { section_title: "Abstract", subsections: [{ subsection_title: "Abstract Content", content_bullets: ["Aim"], citation_hints: [] }] },
+                  { section_title: "Methods", subsections: [{ subsection_title: "Methods", content_bullets: ["PRISMA"], citation_hints: [] }] },
+                  { section_title: "Discussion", subsections: [{ subsection_title: "Discussion", content_bullets: ["Findings"], citation_hints: [] }] },
+                ],
+              }),
+              usage: { inputTokens: 80, outputTokens: 40 },
+            },
+          };
+        }
+        return {
+          status: 200,
+          data: {
+            text: "```latex\n\\section{Discussion}\nRewritten discussion from single-section PO.\n```",
+            usage: { inputTokens: 90, outputTokens: 35 },
+          },
+        };
+      },
+      apiRequest: async () => ({ ok: true }),
+    });
+    assert.deepEqual(seenSteps, ["outline", "section:discussion"], "single-section PO must only draft outline + Discussion section");
+    assert.equal(ms.sectionId, "discussion");
+    assert.equal(ms.sections.length, 1);
+
+    // Ingest single-section PO output onto existing v1 and confirm untouched sections stay intact
+    await env.RESEARCH_R2.put("r2/single_sec.json", JSON.stringify({ draft: ms }));
+    const v2Id = await ingestManuscriptJob(ctx, {
+      id: "job_single_2", project_id: pid, kind: "manuscript_draft", status: "succeeded", result_r2_key: "r2/single_sec.json", created_by: "u-alice",
+    });
+    assert.ok(v2Id);
+    const msGet = await call(env, "GET", "v1/projects/" + pid + "/manuscript", "tok-alice");
+    assert.equal(msGet.http, 200);
+    const byId = Object.fromEntries(msGet.manuscript.sections.map((s) => [s.id, s.text]));
+    assert.equal(byId.abstract, "Untouched abstract text.");
+    assert.equal(byId.methods, "Untouched methods text.");
+    assert.match(byId.discussion, /Rewritten discussion from single-section PO/);
   });
 });

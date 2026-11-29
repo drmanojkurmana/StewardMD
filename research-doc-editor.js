@@ -1108,8 +1108,66 @@
       totalWords: 0,
       moreOpen: false,
       menuBound: false,
+      draftOption: null,
       ai: (SMD.ai && SMD.ai.state) ? SMD.ai.state() : { busy: false, error: null, drafted: {} }
     };
+
+    function getDraftOpt() {
+      var optApi = G.SMD_RMD_DRAFT_OPTIONS;
+      var jApi = G.SMD_RMD_JOURNALS || (SMD && SMD.journals);
+      if (state.draftOption) {
+        return optApi ? optApi.normalizeDraftOption(state.draftOption, state.draftOption.journalId, state.draftOption.journalSpec) : state.draftOption;
+      }
+      if (jApi && typeof jApi.getProjectDraftOption === "function") {
+        return jApi.getProjectDraftOption(proj);
+      }
+      var jid = (proj && (proj.targetJournal || proj.journal)) || "";
+      return optApi ? optApi.normalizeDraftOption({ lengthMode: "balanced", journalId: jid }, jid, null) : { lengthMode: "balanced", journalId: jid, sectionId: "" };
+    }
+
+    function setDraftOpt(patch) {
+      var optApi = G.SMD_RMD_DRAFT_OPTIONS;
+      var jApi = G.SMD_RMD_JOURNALS || (SMD && SMD.journals);
+      var cur = getDraftOpt();
+      var nextRaw = {
+        lengthMode: (patch && patch.lengthMode !== undefined) ? patch.lengthMode : cur.lengthMode,
+        journalId: (patch && patch.journalId !== undefined) ? patch.journalId : cur.journalId,
+        journalSpec: (patch && patch.journalSpec !== undefined) ? patch.journalSpec : cur.journalSpec,
+        articleType: (patch && patch.articleType !== undefined) ? patch.articleType : cur.articleType,
+        sectionId: (patch && patch.sectionId !== undefined) ? patch.sectionId : cur.sectionId
+      };
+      state.draftOption = (jApi && typeof jApi.saveProjectDraftOption === "function")
+        ? jApi.saveProjectDraftOption(proj, nextRaw)
+        : (optApi ? optApi.normalizeDraftOption(nextRaw, nextRaw.journalId, nextRaw.journalSpec) : nextRaw);
+      if (state.draftOption && state.draftOption.lengthMode === "journal" && state.draftOption.journalSpec && state.draftOption.journalSpec.wordLimit) {
+        limit = state.draftOption.journalSpec.wordLimit;
+      } else {
+        limit = options.journalLimit || thesisLimit(thesisPid) || DEFAULT_LIMIT;
+      }
+      return state.draftOption;
+    }
+
+    function docScopeSections() {
+      var out = [];
+      for (var i = 0; i < (outline.sections || []).length; i++) {
+        var sec = outline.sections[i];
+        if (!sec || !sec.id) continue;
+        var lowId = low(sec.id);
+        if (lowId === "references" || lowId === "appendix" || lowId === "tables" || lowId === "figures") continue;
+        out.push({ id: sec.id, label: sec.title || sec.id });
+      }
+      return out;
+    }
+
+    function docManuscriptView() {
+      var secs = docToSections(state.doc);
+      var manSecs = [];
+      for (var i = 0; i < secs.length; i++) {
+        manSecs.push({ id: secs[i].id, heading: secs[i].heading, text: secs[i].text });
+      }
+      var refs = (options.sources && Array.isArray(options.sources.references)) ? options.sources.references : [];
+      return { sections: manSecs, references: refs };
+    }
 
     function applyTitleFallback(doc) {
       var titleText = trim(options.manuscriptTitle || (proj && proj.title ? String(proj.title).replace(/^\[Tutorial\]\s*/i, "") : ""));
@@ -1467,12 +1525,27 @@
     }
 
     function aiBarHtml() {
-      if (SMD.ai && SMD.ai.barHtml) {
-        return SMD.ai.barHtml(state.ai, { task: "manuscript_draft", label: "manuscript" });
+      var dOpt = getDraftOpt();
+      var optApi = G.SMD_RMD_DRAFT_OPTIONS;
+      var panelHtml = "";
+      if (optApi && typeof optApi.renderPanelHtml === "function") {
+        panelHtml = optApi.renderPanelHtml({
+          idPrefix: "rmdDocDopt_" + slug(pid),
+          option: dOpt,
+          manuscript: docManuscriptView(),
+          sections: docScopeSections(),
+          allowSectionScope: true,
+          task: "manuscript_draft",
+          inputLength: 1500
+        });
       }
-      var costTxt = (SMD.pricing && SMD.pricing.quoteText) ? SMD.pricing.quoteText("manuscript_draft") : "Checking live server estimate...";
+      var askLbl = dOpt && dOpt.sectionId ? "Draft section (Ask MaiK)" : "Ask MaiK to draft it";
+      if (SMD.ai && SMD.ai.barHtml) {
+        return panelHtml + SMD.ai.barHtml(state.ai, { task: "manuscript_draft", label: "manuscript", draftOption: dOpt, askLabel: askLbl });
+      }
+      var costTxt = (SMD.pricing && SMD.pricing.quoteText) ? SMD.pricing.quoteText("manuscript_draft", { draftOption: dOpt }) : "Checking live server estimate...";
       var chgHtml = (SMD.pricing && SMD.pricing.chargedHtml) ? SMD.pricing.chargedHtml(state.ai) : "";
-      return '<div class="rmd-ai-bar"><div class="rmd-ai-actions"><button type="button" class="rmd-doc-btn rmd-doc-btn-primary" data-doc-ai="ask">Ask MaiK to draft it</button></div><p class="rmd-ai-cost" data-rmd-cost-task="manuscript_draft">' + esc(costTxt) + '</p>' + chgHtml + '</div>';
+      return panelHtml + '<div class="rmd-ai-bar"><div class="rmd-ai-actions"><button type="button" class="rmd-doc-btn rmd-doc-btn-primary" data-doc-ai="ask">' + esc(askLbl) + '</button></div><p class="rmd-ai-cost" data-rmd-cost-task="manuscript_draft">' + esc(costTxt) + '</p>' + chgHtml + '</div>';
     }
 
     function bodyHtml(section, sub) {
@@ -1633,11 +1706,23 @@
           pasteInto(this, ev);
         };
       }
+      if (G.SMD_RMD_DRAFT_OPTIONS && typeof G.SMD_RMD_DRAFT_OPTIONS.bindPanel === "function") {
+        G.SMD_RMD_DRAFT_OPTIONS.bindPanel(host, {
+          option: getDraftOpt(),
+          sections: docScopeSections(),
+          onChange: function (nextOpt) {
+            setDraftOpt(nextOpt);
+            renderAll();
+          },
+          onCatalogueLoaded: function () { renderAll(); }
+        });
+      }
       if (SMD.ai && SMD.ai.bind) {
         SMD.ai.bind(host, state.ai, {
           pid: apiPid,
           task: "manuscript_draft",
           label: "manuscript",
+          getDraftOption: getDraftOpt,
           request: requestDraft,
           apply: applyDraft,
           render: function () { renderAll(); }
@@ -1785,12 +1870,32 @@
       if (!SMD.api || !SMD.api.request) {
         return Promise.reject({ message: "The research API is not available." });
       }
+      var dOpt = getDraftOpt();
       var input = {
         title: projectTitle,
         studyType: (proj && (proj.studyType || proj.study_type)) || "",
-        researchQuestion: (proj && proj.researchQuestion) || ""
+        researchQuestion: (proj && proj.researchQuestion) || "",
+        lengthMode: dOpt.lengthMode || "balanced",
+        draftOption: {
+          lengthMode: dOpt.lengthMode || "balanced",
+          journalId: dOpt.journalId || "",
+          articleType: dOpt.articleType || "",
+          sectionId: dOpt.sectionId || ""
+        }
       };
-      var journal = proj && (proj.targetJournal || proj.journal);
+      if (dOpt.articleType) input.articleType = dOpt.articleType;
+      if (dOpt.sectionId) {
+        input.sectionId = dOpt.sectionId;
+        var curSecs = docToSections(state.doc);
+        var ex = [];
+        for (var esi = 0; esi < curSecs.length; esi++) {
+          if (curSecs[esi].id !== dOpt.sectionId && trim(curSecs[esi].text)) {
+            ex.push({ id: curSecs[esi].id, heading: curSecs[esi].heading, text: String(curSecs[esi].text).slice(0, 800) });
+          }
+        }
+        if (ex.length) input.existingSections = ex;
+      }
+      var journal = dOpt.journalId || (proj && (proj.targetJournal || proj.journal));
       if (journal) input.journalId = journal;
       return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(apiPid) + "/ai-draft", {
         task: "manuscript_draft",

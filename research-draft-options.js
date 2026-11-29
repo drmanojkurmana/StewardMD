@@ -727,14 +727,345 @@
     if (baseQuote.minInr != null) out.minInr = Math.round(Number(baseQuote.minInr) * mult * 10000) / 10000;
     if (baseQuote.maxInr != null) out.maxInr = Math.max(out.minInr || 0, Math.round(Number(baseQuote.maxInr) * mult * 10000) / 10000);
     if (baseQuote.expectedMinMt != null) {
-      var poMult = prof.poExpectedMultiplier || 1;
+      var poMult = o.sectionId ? (prof.sectionQuoteMultiplier || 0.55) : (prof.poExpectedMultiplier || 1);
       out.expectedMinMt = Math.max(1, Math.round(Number(baseQuote.expectedMinMt) * poMult));
       out.expectedMaxMt = Math.max(out.expectedMinMt, Math.round(Number(baseQuote.expectedMaxMt || baseQuote.expectedMinMt) * poMult));
-      if (baseQuote.calls != null) out.calls = o.poCallBudget;
+      if (baseQuote.calls != null) out.calls = o.sectionId ? Math.min(o.poCallBudget, 16) : o.poCallBudget;
     }
     out.lengthMode = o.lengthMode;
     out.sectionId = o.sectionId || "";
     return out;
+  }
+
+  function escHtml(s) {
+    if (s == null) return "";
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function resolveJournalList() {
+    var smdJ = (G && G.SMD_RMD_JOURNALS) || (G && G.SMD_RESEARCH && G.SMD_RESEARCH.journals);
+    if (smdJ && typeof smdJ.getCatalogue === "function") {
+      var cat = smdJ.getCatalogue();
+      if (Array.isArray(cat) && cat.length) return cat;
+    }
+    var out = [];
+    var ks = Object.keys(FALLBACK_JOURNALS);
+    for (var i = 0; i < ks.length; i++) {
+      if (ks[i] === "default") continue;
+      out.push(FALLBACK_JOURNALS[ks[i]]);
+    }
+    return out;
+  }
+
+  function resolveJournalSpecFromCatalogue(journalId) {
+    if (!journalId) return null;
+    var smdJ = (G && G.SMD_RMD_JOURNALS) || (G && G.SMD_RESEARCH && G.SMD_RESEARCH.journals);
+    if (smdJ && typeof smdJ.getJournal === "function") {
+      var found = smdJ.getJournal(journalId);
+      if (found) return resolveJournalSpec(found.id, found);
+    }
+    return resolveJournalSpec(journalId, null);
+  }
+
+  function injectOptionsCss() {
+    var D = G && G.document;
+    if (!D || !D.head || D.getElementById("rmdDraftOptionsCss")) return;
+    var s = D.createElement("style");
+    s.id = "rmdDraftOptionsCss";
+    s.textContent = [
+      "/* ResearchMD Drafting Options (4px rhythm, 44px+ targets, existing --rmd-* palette) */",
+      "#researchMD .rmd-dopt-panel { display: flex; flex-direction: column; gap: 12px; background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 12px; min-width: 0; max-width: 100%; }",
+      "#researchMD .rmd-dopt-panel.rmd-dopt-compact { padding: 10px; gap: 8px; }",
+      "#researchMD .rmd-dopt-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }",
+      "#researchMD .rmd-dopt-lbl { margin: 0; font: 600 12.5px/1.35 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-dopt-seg { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }",
+      "#researchMD .rmd-dopt-seg-btn { flex: 1 1 132px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--rmd-line); border-radius: 8px; background: var(--rmd-panel); color: var(--rmd-ink); font: 600 13px/1.3 var(--rmd-f); text-align: center; cursor: pointer; touch-action: manipulation; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), border-color 140ms ease-out, background-color 140ms ease-out; }",
+      "#researchMD .rmd-dopt-seg-btn:active { transform: scale(0.97); }",
+      "#researchMD .rmd-dopt-seg-btn[aria-checked=\"true\"] { background: var(--rmd-acc-soft); border: 2px solid var(--rmd-acc); color: var(--rmd-ink); }",
+      "#researchMD .rmd-dopt-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }",
+      "@media (max-width: 520px) { #researchMD .rmd-dopt-modes { grid-template-columns: 1fr; } }",
+      "#researchMD .rmd-dopt-mode-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--rmd-line); border-radius: 10px; background: var(--rmd-panel); color: var(--rmd-ink); text-align: left; cursor: pointer; touch-action: manipulation; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), border-color 140ms ease-out, background-color 140ms ease-out; }",
+      "#researchMD .rmd-dopt-mode-btn:active { transform: scale(0.97); }",
+      "#researchMD .rmd-dopt-mode-btn[aria-checked=\"true\"] { background: var(--rmd-acc-soft); border: 2px solid var(--rmd-acc); }",
+      "#researchMD .rmd-dopt-mode-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }",
+      "#researchMD .rmd-dopt-mode-name { font: 600 13.5px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-dopt-mode-tag { font: 600 11px/1.2 var(--rmd-f); color: var(--rmd-acc); }",
+      "#researchMD .rmd-dopt-mode-desc { font: 400 12px/1.35 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-dopt-mode-cost { font: 500 11.5px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-dopt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }",
+      "@media (max-width: 600px) { #researchMD .rmd-dopt-row { grid-template-columns: 1fr; } }",
+      "#researchMD .rmd-dopt-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }",
+      "#researchMD .rmd-dopt-field label { font: 600 12px/1.3 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-dopt-select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--rmd-line); border-radius: 8px; background: var(--rmd-panel); color: var(--rmd-ink); font: 400 max(1rem, 1em)/1.3 var(--rmd-f); }",
+      "#researchMD .rmd-dopt-journal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
+      "#researchMD .rmd-dopt-link-btn { min-height: 44px; padding: 6px 10px; border: 1px solid var(--rmd-line); border-radius: 8px; background: var(--rmd-panel); color: var(--rmd-acc); font: 600 12.5px/1.2 var(--rmd-f); cursor: pointer; touch-action: manipulation; }",
+      "#researchMD .rmd-dopt-summary { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 8px; padding: 10px 12px; font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-ink); display: flex; flex-direction: column; gap: 4px; }",
+      "#researchMD .rmd-dopt-summary-meta { color: var(--rmd-mut); font-size: 12px; }",
+      "#researchMD .rmd-dopt-warn-box { background: var(--rmd-warn-soft); border: 1px solid var(--rmd-warn); border-radius: 8px; padding: 10px 12px; color: var(--rmd-warn); font: 500 12.5px/1.45 var(--rmd-f); display: flex; flex-direction: column; gap: 4px; }",
+      "#researchMD .rmd-dopt-warn-box ul { margin: 2px 0 0 18px; padding: 0; }",
+      "@media (prefers-reduced-motion: reduce) { #researchMD .rmd-dopt-seg-btn, #researchMD .rmd-dopt-mode-btn { transition: none !important; } }"
+    ].join("\n");
+    D.head.appendChild(s);
+  }
+
+  function optionCostLine(task, inputLength, opt) {
+    var smd = G && G.SMD_RESEARCH;
+    var pr = smd && smd.pricing;
+    if (!pr || typeof pr.quoteText !== "function") return "";
+    return pr.quoteText(task || "manuscript_draft", {
+      inputLength: Number(inputLength) || 0,
+      draftOption: opt
+    });
+  }
+
+  function renderPanelHtml(cfg) {
+    injectOptionsCss();
+    var c = cfg || {};
+    var journals = resolveJournalList();
+    var rawOpt = c.option || {};
+    var jIdForNorm = rawOpt.journalId || (journals[0] && journals[0].id) || "bmj_open";
+    var jSpecForNorm = rawOpt.journalSpec || resolveJournalSpecFromCatalogue(jIdForNorm);
+    var opt = normalizeDraftOption(rawOpt, jIdForNorm, jSpecForNorm);
+    var allowScope = c.allowSectionScope !== false;
+    var sections = Array.isArray(c.sections) && c.sections.length ? c.sections : [
+      { id: "abstract", label: "Abstract" },
+      { id: "introduction", label: "Introduction" },
+      { id: "methods", label: "Methods" },
+      { id: "results", label: "Results" },
+      { id: "discussion", label: "Discussion" },
+      { id: "declarations", label: "Declarations" }
+    ];
+    var activeSecId = opt.sectionId || c.currentSectionId || (sections[0] && sections[0].id) || "introduction";
+    var isSectionScope = !!opt.sectionId;
+    var task = c.task || "manuscript_draft";
+    var inLen = Number(c.inputLength) || 0;
+    var idPref = c.idPrefix || "rmdDopt";
+
+    var h = [];
+    h.push('<div class="rmd-dopt-panel' + (c.compact ? ' rmd-dopt-compact' : '') + '" data-rmd-dopt-panel="1">');
+
+    if (allowScope) {
+      h.push('  <div class="rmd-dopt-group">');
+      h.push('    <p class="rmd-dopt-lbl" id="' + escHtml(idPref) + 'ScopeLbl">Draft scope</p>');
+      h.push('    <div class="rmd-dopt-seg" role="radiogroup" aria-labelledby="' + escHtml(idPref) + 'ScopeLbl">');
+      h.push('      <button type="button" class="rmd-dopt-seg-btn" role="radio" aria-checked="' + (!isSectionScope ? 'true' : 'false') + '" data-rmd-dopt-scope="whole">Whole paper</button>');
+      h.push('      <button type="button" class="rmd-dopt-seg-btn" role="radio" aria-checked="' + (isSectionScope ? 'true' : 'false') + '" data-rmd-dopt-scope="section">Single section</button>');
+      h.push('    </div>');
+      if (isSectionScope) {
+        h.push('    <div class="rmd-dopt-field">');
+        h.push('      <label for="' + escHtml(idPref) + 'SectionSel">Section to draft</label>');
+        h.push('      <select class="rmd-dopt-select" id="' + escHtml(idPref) + 'SectionSel" data-rmd-dopt-section="1">');
+        for (var si = 0; si < sections.length; si++) {
+          var sec = sections[si];
+          h.push('        <option value="' + escHtml(sec.id) + '"' + (sec.id === activeSecId ? ' selected' : '') + '>' + escHtml(sec.label || sec.id) + '</option>');
+        }
+        h.push('      </select>');
+        h.push('    </div>');
+      }
+      h.push('  </div>');
+    }
+
+    var modeCards = [
+      { id: "short", name: "Short", summary: "Concise letter or brief report (~950 to 1,400 words)" },
+      { id: "balanced", name: "Balanced", summary: "Default original article (~2,150 to 3,450 words)" },
+      { id: "detailed", name: "Detailed", summary: "Full article: Intro 400 to 600, Disc 1,000 to 1,500, all checklist items" },
+      { id: "journal", name: "Journal-specific", summary: "Apply chosen journal limits, abstract headings, and citation style" }
+    ];
+
+    h.push('  <div class="rmd-dopt-group">');
+    h.push('    <p class="rmd-dopt-lbl" id="' + escHtml(idPref) + 'ModeLbl">Draft length and style</p>');
+    h.push('    <div class="rmd-dopt-modes" role="radiogroup" aria-labelledby="' + escHtml(idPref) + 'ModeLbl">');
+    for (var mi = 0; mi < modeCards.length; mi++) {
+      var mc = modeCards[mi];
+      var isSel = opt.lengthMode === mc.id;
+      var qOpt = {
+        lengthMode: mc.id,
+        journalId: mc.id === "journal" ? opt.journalId : "",
+        journalSpec: mc.id === "journal" ? opt.journalSpec : null,
+        sectionId: opt.sectionId || ""
+      };
+      var costStr = optionCostLine(task, inLen, qOpt);
+      h.push('      <button type="button" class="rmd-dopt-mode-btn" role="radio" aria-checked="' + (isSel ? 'true' : 'false') + '" data-rmd-dopt-mode="' + escHtml(mc.id) + '">');
+      h.push('        <span class="rmd-dopt-mode-head"><span class="rmd-dopt-mode-name">' + escHtml(mc.name) + '</span>' + (isSel ? '<span class="rmd-dopt-mode-tag">Selected</span>' : '') + '</span>');
+      h.push('        <span class="rmd-dopt-mode-desc">' + escHtml(mc.summary) + '</span>');
+      if (costStr) {
+        h.push('        <span class="rmd-dopt-mode-cost" data-rmd-cost-task="' + escHtml(task) + '" data-rmd-cost-chars="' + escHtml(String(Math.round(inLen))) + '" data-rmd-cost-mode="' + escHtml(mc.id) + '" data-rmd-cost-journal="' + escHtml(qOpt.journalId || "") + '" data-rmd-cost-section="' + escHtml(qOpt.sectionId || "") + '">' + escHtml(costStr) + '</span>');
+      }
+      h.push('      </button>');
+    }
+    h.push('    </div>');
+    h.push('  </div>');
+
+    if (opt.lengthMode === "journal") {
+      var jSpec = opt.journalSpec || resolveJournalSpecFromCatalogue(opt.journalId || "bmj_open");
+      var jTypes = (jSpec && Array.isArray(jSpec.articleTypes) && jSpec.articleTypes.length) ? jSpec.articleTypes : ["Original Article"];
+      var activeType = opt.articleType && jTypes.indexOf(opt.articleType) >= 0 ? opt.articleType : jTypes[0];
+
+      h.push('  <div class="rmd-dopt-group" data-rmd-dopt-journal-box="1">');
+      h.push('    <div class="rmd-dopt-journal-head">');
+      h.push('      <p class="rmd-dopt-lbl">Journal rules (from Journals)</p>');
+      if (c.showOpenJournals !== false && G && G.SMD_RESEARCH && typeof G.SMD_RESEARCH.navigate === "function") {
+        h.push('      <button type="button" class="rmd-dopt-link-btn" data-rmd-dopt-open-journals="1">Browse Journals</button>');
+      }
+      h.push('    </div>');
+      h.push('    <div class="rmd-dopt-row">');
+      h.push('      <div class="rmd-dopt-field">');
+      h.push('        <label for="' + escHtml(idPref) + 'JournalSel">Target journal</label>');
+      h.push('        <select class="rmd-dopt-select" id="' + escHtml(idPref) + 'JournalSel" data-rmd-dopt-journal="1">');
+      var hasOptId = false;
+      for (var ji = 0; ji < journals.length; ji++) {
+        if (journals[ji].id === (jSpec && jSpec.id)) hasOptId = true;
+      }
+      if (jSpec && !hasOptId) {
+        h.push('          <option value="' + escHtml(jSpec.id) + '" selected>' + escHtml(jSpec.name) + '</option>');
+      }
+      for (var jj = 0; jj < journals.length; jj++) {
+        var jr = journals[jj];
+        var jSelected = jSpec && jr.id === jSpec.id;
+        h.push('          <option value="' + escHtml(jr.id) + '"' + (jSelected ? ' selected' : '') + '>' + escHtml(jr.name) + '</option>');
+      }
+      h.push('        </select>');
+      h.push('      </div>');
+
+      h.push('      <div class="rmd-dopt-field">');
+      h.push('        <label for="' + escHtml(idPref) + 'ArticleTypeSel">Article type</label>');
+      h.push('        <select class="rmd-dopt-select" id="' + escHtml(idPref) + 'ArticleTypeSel" data-rmd-dopt-article-type="1">');
+      for (var ti = 0; ti < jTypes.length; ti++) {
+        h.push('          <option value="' + escHtml(jTypes[ti]) + '"' + (jTypes[ti] === activeType ? ' selected' : '') + '>' + escHtml(jTypes[ti]) + '</option>');
+      }
+      h.push('        </select>');
+      h.push('      </div>');
+      h.push('    </div>');
+
+      if (jSpec) {
+        var limBits = [];
+        limBits.push(jSpec.wordLimit ? ("Main limit: " + jSpec.wordLimit + " words") : "Main limit: no strict cap");
+        if (jSpec.abstractWordLimit) limBits.push("Abstract: " + jSpec.abstractWordLimit + " words");
+        limBits.push("References: " + String(jSpec.referenceStyle || "vancouver").toUpperCase());
+        var capBits = [];
+        if (jSpec.maxReferences != null) capBits.push("max " + jSpec.maxReferences + " refs");
+        if (jSpec.maxTables != null) capBits.push("max " + jSpec.maxTables + " tables");
+        if (jSpec.maxFigures != null) capBits.push("max " + jSpec.maxFigures + " figures");
+        h.push('    <div class="rmd-dopt-summary" data-rmd-dopt-summary="1">');
+        h.push('      <div><strong>' + escHtml(jSpec.name) + '</strong> (' + escHtml(activeType) + ')</div>');
+        h.push('      <div class="rmd-dopt-summary-meta">' + escHtml(limBits.join(" | ")) + (capBits.length ? (" | " + escHtml(capBits.join(", "))) : "") + '</div>');
+        if (jSpec.abstractFormat) {
+          h.push('      <div class="rmd-dopt-summary-meta">Abstract format: ' + escHtml(jSpec.abstractFormat) + '</div>');
+        }
+        h.push('    </div>');
+      }
+
+      if (c.manuscript && jSpec) {
+        var limRes = checkJournalLimits(c.manuscript, jSpec, activeType);
+        if (limRes.over && limRes.warnings.length) {
+          h.push('    <div class="rmd-dopt-warn-box" role="status" data-rmd-dopt-warnings="1">');
+          h.push('      <strong>Over journal limits in current manuscript:</strong>');
+          h.push('      <ul>');
+          for (var wi = 0; wi < limRes.warnings.length; wi++) {
+            h.push('        <li>' + escHtml(limRes.warnings[wi].message) + '</li>');
+          }
+          h.push('      </ul>');
+          h.push('    </div>');
+        }
+      }
+      h.push('  </div>');
+    }
+
+    h.push('</div>');
+    return h.join("\n");
+  }
+
+  function bindPanel(container, cfg) {
+    if (!container) return;
+    var c = cfg || {};
+    var root = container.querySelector("[data-rmd-dopt-panel]");
+    if (!root) return;
+    var onChange = typeof c.onChange === "function" ? c.onChange : function () {};
+    var currentOpt = normalizeDraftOption(c.option || {}, (c.option && c.option.journalId) || "", c.option && c.option.journalSpec);
+
+    function emit(patch) {
+      var jid = (patch.journalId !== undefined) ? patch.journalId : currentOpt.journalId;
+      if ((patch.lengthMode === "journal" || currentOpt.lengthMode === "journal") && !jid) {
+        var list = resolveJournalList();
+        jid = (list[0] && list[0].id) || "bmj_open";
+      }
+      var jSpec = jid ? resolveJournalSpecFromCatalogue(jid) : null;
+      var next = normalizeDraftOption({
+        lengthMode: patch.lengthMode !== undefined ? patch.lengthMode : currentOpt.lengthMode,
+        journalId: jid,
+        journalSpec: jSpec,
+        articleType: patch.articleType !== undefined ? patch.articleType : ((patch.journalId !== undefined && patch.journalId !== currentOpt.journalId) ? "" : currentOpt.articleType),
+        sectionId: patch.sectionId !== undefined ? patch.sectionId : currentOpt.sectionId
+      }, jid, jSpec);
+      currentOpt = next;
+      onChange(next);
+    }
+
+    var scopeBtns = root.querySelectorAll("[data-rmd-dopt-scope]");
+    for (var sb = 0; sb < scopeBtns.length; sb++) {
+      scopeBtns[sb].onclick = function () {
+        var sc = this.getAttribute("data-rmd-dopt-scope");
+        if (sc === "whole") {
+          emit({ sectionId: "" });
+        } else {
+          var fallbackSec = c.currentSectionId || (c.sections && c.sections[0] && c.sections[0].id) || "introduction";
+          emit({ sectionId: currentOpt.sectionId || fallbackSec });
+        }
+      };
+    }
+
+    var secSel = root.querySelector("[data-rmd-dopt-section]");
+    if (secSel) {
+      secSel.onchange = function () {
+        emit({ sectionId: this.value });
+      };
+    }
+
+    var modeBtns = root.querySelectorAll("[data-rmd-dopt-mode]");
+    for (var mb = 0; mb < modeBtns.length; mb++) {
+      modeBtns[mb].onclick = function () {
+        var m = this.getAttribute("data-rmd-dopt-mode");
+        emit({ lengthMode: m });
+      };
+    }
+
+    var jSel = root.querySelector("[data-rmd-dopt-journal]");
+    if (jSel) {
+      jSel.onchange = function () {
+        emit({ lengthMode: "journal", journalId: this.value });
+      };
+    }
+
+    var tSel = root.querySelector("[data-rmd-dopt-article-type]");
+    if (tSel) {
+      tSel.onchange = function () {
+        emit({ articleType: this.value });
+      };
+    }
+
+    var openJ = root.querySelector("[data-rmd-dopt-open-journals]");
+    if (openJ) {
+      openJ.onclick = function () {
+        if (G && G.SMD_RESEARCH && typeof G.SMD_RESEARCH.navigate === "function") {
+          G.SMD_RESEARCH.navigate("journals", {});
+        }
+      };
+    }
+
+    var smdJ = (G && G.SMD_RMD_JOURNALS) || (G && G.SMD_RESEARCH && G.SMD_RESEARCH.journals);
+    if (smdJ && typeof smdJ.loadCatalogue === "function" && currentOpt.lengthMode === "journal") {
+      var prevLen = resolveJournalList().length;
+      smdJ.loadCatalogue().then(function (list) {
+        if (Array.isArray(list) && list.length > prevLen && typeof c.onCatalogueLoaded === "function") {
+          c.onCatalogueLoaded(list);
+        }
+      }).catch(function () {});
+    }
   }
 
   var API = {
@@ -748,7 +1079,9 @@
     buildAskMaikDirectives: buildAskMaikDirectives,
     buildPoGuidelines: buildPoGuidelines,
     checkJournalLimits: checkJournalLimits,
-    quoteDraftOption: quoteDraftOption
+    quoteDraftOption: quoteDraftOption,
+    renderPanelHtml: renderPanelHtml,
+    bindPanel: bindPanel
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = API;

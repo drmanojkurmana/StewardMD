@@ -2748,6 +2748,7 @@ export async function aiDraft(ctx, projectId, body) {
   let prompt = "";
   let manuscriptRefsContext = null;
   let manuscriptDraftCtx = null;
+  let caseReportDraftOpt = null;
   let expandIsMeta = false;
   const draftStartMs = Date.now();
   if (task === "protocol") {
@@ -2895,12 +2896,20 @@ export async function aiDraft(ctx, projectId, body) {
       "\nIncludes images: " + includesImages;
   } else if (task === "case_report_draft") {
     const caseText = typeof input.caseText === "string" ? input.caseText : "";
+    caseReportDraftOpt = await resolveAiDraftOption(db, input);
+    const crDir = DRAFT_OPTIONS && typeof DRAFT_OPTIONS.buildAskMaikDirectives === "function"
+      ? DRAFT_OPTIONS.buildAskMaikDirectives(caseReportDraftOpt, {})
+      : { lengthRule: "", journalRule: "" };
     system = "You draft a clinical case report manuscript from de-identified case notes following CARE guidelines. " +
       "Return ONLY JSON {sections:{title, abstract, introduction, casePresentation, timeline, discussion, conclusion, patientPerspective, learningPoints}}. " +
       "learningPoints must be an array of strings. patientPerspective is a string or empty string ''. " +
       "Do not invent facts, numbers, dates, patient names, or hospital numbers. " +
-      "All facts and numbers must come directly from the case text.";
+      "All facts and numbers must come directly from the case text." +
+      (crDir.lengthRule ? " " + crDir.lengthRule : "") +
+      (crDir.journalRule ? " " + crDir.journalRule : "");
     prompt = "Project title: " + (project.title || "") +
+      (caseReportDraftOpt.journalSpec ? "\nTarget journal: " + (caseReportDraftOpt.journalSpec.name || caseReportDraftOpt.journalId) +
+        (caseReportDraftOpt.articleType ? " (" + caseReportDraftOpt.articleType + ")" : "") : "") +
       "\nCase notes:\n" + caseText;
   } else if (task === "manuscript_expand") {
     const datasetSource = (input.datasetSource && typeof input.datasetSource === "object") ? input.datasetSource : null;
@@ -3140,7 +3149,32 @@ export async function aiDraft(ctx, projectId, body) {
     }
   }
   else if (task === "publication_consent") draft = publicationConsentDraft(parsed, input.language);
-  else if (task === "case_report_draft") draft = caseReportDraft(parsed);
+  else if (task === "case_report_draft") {
+    draft = caseReportDraft(parsed);
+    if (draft && caseReportDraftOpt) {
+      draft.draftOption = {
+        lengthMode: caseReportDraftOpt.lengthMode,
+        journalId: caseReportDraftOpt.journalId || "",
+        articleType: caseReportDraftOpt.articleType || "",
+        sectionId: caseReportDraftOpt.sectionId || "",
+      };
+      if (caseReportDraftOpt.journalSpec && DRAFT_OPTIONS && typeof DRAFT_OPTIONS.checkJournalLimits === "function") {
+        const crLim = DRAFT_OPTIONS.checkJournalLimits({
+          sections: [
+            { id: "abstract", text: draft.sections.abstract || "" },
+            { id: "introduction", text: draft.sections.introduction || "" },
+            { id: "casePresentation", text: draft.sections.casePresentation || "" },
+            { id: "discussion", text: draft.sections.discussion || "" },
+            { id: "conclusion", text: draft.sections.conclusion || "" },
+          ],
+          references: [],
+        }, caseReportDraftOpt.journalSpec, caseReportDraftOpt.articleType);
+        if (crLim && crLim.warnings && crLim.warnings.length) {
+          draft.warnings = crLim.warnings;
+        }
+      }
+    }
+  }
   else if (task === "manuscript_expand") {
     const expArr = extractExpandSections(parsed);
     const expSections = [];

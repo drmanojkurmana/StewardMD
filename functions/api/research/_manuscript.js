@@ -949,6 +949,13 @@ async function readR2Json(env, key) {
 }
 
 /* Insert one version from a manuscript_draft result.json. Idempotent on job id. */
+function normIngestSectionId(id) {
+  let s = String(id || "").trim().toLowerCase().replace(/^\d+[\s._-]*/, "").replace(/[\s_]+/g, "-");
+  if (s === "conclusions") s = "conclusion";
+  if (s === "background") s = "introduction";
+  return s;
+}
+
 export async function ingestManuscriptJob(ctx, job) {
   if (!job || job.kind !== "manuscript_draft" || job.status !== "succeeded" || !job.result_r2_key) return null;
   const { db, env, api } = ctx;
@@ -959,15 +966,77 @@ export async function ingestManuscriptJob(ctx, job) {
   const stored = await readR2Json(env, job.result_r2_key);
   const draft = stored && stored.draft;
   if (!draft || typeof draft !== "object" || !Array.isArray(draft.sections) || !draft.sections.length) return null;
+  const singleSecRaw = draft.sectionId || (draft.draftOption && draft.draftOption.sectionId) || "";
+  const singleSecId = typeof singleSecRaw === "string" ? normIngestSectionId(singleSecRaw) : "";
+  const prevRow = singleSecId ? await latestVersion(db, job.project_id) : null;
+  const prevSections = prevRow ? await loadSections(db, prevRow.id) : [];
   const project = await db.prepare("SELECT title FROM research_projects WHERE id=?").bind(job.project_id).first();
-  const title = typeof draft.title === "string" && draft.title.trim() ? draft.title.trim().slice(0, 500) : ((project && project.title) || "");
+  const title = typeof draft.title === "string" && draft.title.trim() ? draft.title.trim().slice(0, 500)
+    : ((prevRow && prevRow.title) || (project && project.title) || "");
   /* F-10: AI tool names are rejected as author entries on save. */
-  const authors = Array.isArray(draft.authors)
+  let authors = Array.isArray(draft.authors)
     ? draft.authors.filter((a) => typeof a === "string" && !isAiAuthor(a)).slice(0, 40)
     : [];
-  const affiliations = typeof draft.affiliations === "string" ? draft.affiliations.slice(0, 500) : "";
-  const references = Array.isArray(draft.references) ? draft.references : [];
-  const tokens = draft.tokens && typeof draft.tokens === "object" && !Array.isArray(draft.tokens) ? draft.tokens : {};
+  if (!authors.length && prevRow) authors = parseJson(prevRow.authors_json, []);
+  const affiliations = typeof draft.affiliations === "string" && draft.affiliations
+    ? draft.affiliations.slice(0, 500)
+    : ((prevRow && prevRow.affiliations) || "");
+  let references = Array.isArray(draft.references) ? draft.references : [];
+  if (!references.length && prevRow) references = parseJson(prevRow.references_json, []);
+  let tokens = draft.tokens && typeof draft.tokens === "object" && !Array.isArray(draft.tokens) ? draft.tokens : {};
+  if (prevRow) {
+    const prevTokens = parseJson(prevRow.tokens_json, {});
+    if (prevTokens && typeof prevTokens === "object" && !Array.isArray(prevTokens)) {
+      tokens = Object.assign({}, prevTokens, tokens);
+    }
+  }
+  const incomingValid = [];
+  for (const s of draft.sections) {
+    if (!s || typeof s !== "object") continue;
+    const sid = typeof s.id === "string" && s.id ? s.id.slice(0, 80) : "";
+    if (!sid) continue;
+    incomingValid.push({
+      id: sid,
+      normId: normIngestSectionId(sid),
+      heading: typeof s.heading === "string" ? s.heading.slice(0, 300) : sid,
+      level: Number.isInteger(s.level) && s.level >= 1 && s.level <= 6 ? s.level : 1,
+      text: typeof s.text === "string" ? s.text : "",
+    });
+  }
+  let mergedSections = incomingValid;
+  if (singleSecId && prevSections.length) {
+    const byNorm = new Map();
+    const matchedIncoming = new Set();
+    for (let idx = 0; idx < incomingValid.length; idx++) {
+      const inc = incomingValid[idx];
+      if (!byNorm.has(inc.normId)) byNorm.set(inc.normId, inc);
+      if (inc.normId === singleSecId && !byNorm.has(singleSecId)) byNorm.set(singleSecId, inc);
+    }
+    mergedSections = [];
+    for (const ps of prevSections) {
+      const pNorm = normIngestSectionId(ps.section_id);
+      const rep = byNorm.get(pNorm) || (pNorm === singleSecId ? incomingValid[0] : null);
+      if (rep && (pNorm === singleSecId || byNorm.has(pNorm))) {
+        matchedIncoming.add(rep.normId);
+        mergedSections.push({
+          id: ps.section_id || rep.id,
+          heading: rep.heading || ps.heading || ps.section_id,
+          level: rep.level || ps.level || 1,
+          text: rep.text,
+        });
+      } else {
+        mergedSections.push({
+          id: ps.section_id,
+          heading: ps.heading,
+          level: Number.isInteger(ps.level) && ps.level >= 1 && ps.level <= 6 ? ps.level : 1,
+          text: typeof ps.text === "string" ? ps.text : "",
+        });
+      }
+    }
+    for (const inc of incomingValid) {
+      if (!matchedIncoming.has(inc.normId)) mergedSections.push(inc);
+    }
+  }
   const max = await db.prepare("SELECT MAX(version) AS v FROM research_manuscript_versions WHERE project_id=?").bind(job.project_id).first();
   const version = ((max && max.v) || 0) + 1;
   const id = uuid("man_");
@@ -982,7 +1051,7 @@ export async function ingestManuscriptJob(ctx, job) {
   }
   let order = 0;
   const seen = new Set();
-  for (const s of draft.sections) {
+  for (const s of mergedSections) {
     if (!s || typeof s !== "object") continue;
     const sid = typeof s.id === "string" && s.id ? s.id.slice(0, 80) : "";
     if (!sid || seen.has(sid)) continue;
