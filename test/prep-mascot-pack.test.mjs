@@ -51,3 +51,9 @@ test("an action's haptic lands on its beat frame, else its first held frame, els
   assert.equal(P.beatFrame({ hold: [11, 16] }), 10);
   assert.equal(P.beatFrame({ frames: 25 }), 0);
 });
+
+test("a video pack's loop plays forward then back (manifest order)", () => {
+  const meta = { cols: 4, w: 10, h: 20, gutter: 0, feet: [[5, 20, 4]], order: [0, 1, 2, 3, 2, 1] };
+  assert.equal(P.frameRect(meta, 4, 0, 0, 4).sx, 20);   // step 4 is frame 2
+  assert.equal(P.frameRect(meta, 6, 0, 0, 4).sx, 0);    // wraps to frame 0
+});
