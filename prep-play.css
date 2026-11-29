@@ -168,6 +168,4 @@
 @keyframes pl-rise { 0% { transform: scaleY(.1); } 30%, 100% { transform: none; } }
 @keyframes pl-feed { 0%, 30% { transform: none; } 50%, 80% { transform: translateY(-20px); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pn-root .pn-pl .pl-sc *, .pn-root .pl-glow { animation: none !important; } .pn-root .pl-wrap .pl-prog .p1 { transform: none; } }
-html.smd-low-power .pn-root .pn-pl .pl-sc *, html.smd-low-power .pn-root .pl-glow { animation: none !important; }
-html.smd-low-power .pn-root .pl-wrap .pl-prog .p1 { transform: none; }
 

@@ -419,13 +419,11 @@
     return H.row(act, "", title, sub).replace('class="pn-row', 'class="pn-row pn-pl pl-' + k).replace('<span class="pn-ri" aria-hidden="true"></span>', scene(k));
   }
   /* The strip slides itself, a card every 2.6 s and back to the start, so a student sees every game, until they touch it
-     (owner 2026-11-29). Once touched it stays still until PrepNucleus is opened again. Not under reduced motion or Low
-     Power Mode, not while the strip is off screen or the app is in the background. */
+     (owner 2026-11-29). Once touched it stays still until PrepNucleus is opened again. Not under reduced motion (Low Power
+     Mode no longer stops it, owner 2026-11-29), not while the strip is off screen or the app is in the background. */
   var SLIDE = { touched: false, t: 0 };
   function still() {
-    try { if (G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches) return true; } catch (e) {}
-    var de = G.document && G.document.documentElement;
-    return !!(de && de.classList && de.classList.contains("smd-low-power"));
+    try { return !!(G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; }
   }
   function homeMounted(h) {
     H = h;

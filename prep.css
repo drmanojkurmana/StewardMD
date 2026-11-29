@@ -236,8 +236,7 @@ body.dark .pn-root .pn-bar-logo.pn-lg-d { display: inline-block; }
   .pn-root .pn-home .pn-next.pn-mgx, .pn-root .pn-mgx-glow::before, .pn-root .pn-mgx-glow::after, .pn-root .pn-next.pn-mgx .pn-ri::after, .pn-root .pn-mgx-reel i, .pn-root .pn-mgx-track { animation: none; }
   .pn-root .pn-mgx-reel i.q { transform: none; }
 }
-html.smd-low-power .pn-root .pn-home .pn-next.pn-mgx, html.smd-low-power .pn-root .pn-mgx-glow::before, html.smd-low-power .pn-root .pn-mgx-glow::after, html.smd-low-power .pn-root .pn-next.pn-mgx .pn-ri::after, html.smd-low-power .pn-root .pn-mgx-reel i, html.smd-low-power .pn-root .pn-mgx-track { animation: none; }
-html.smd-low-power .pn-root .pn-mgx-reel i.q { transform: none; }
+/* Low Power no longer stills the PrepReels card (owner 2026-11-29: it must stay live); reduced motion still does. */
 .pn-root .pn-subs.pn-cut > .pn-tile:nth-child(n+7) { display: none; }
 .pn-root .pn-subs-all { align-self: stretch; }
 

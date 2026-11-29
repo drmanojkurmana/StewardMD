@@ -121,6 +121,15 @@ try {
   ok(await ev(`return getComputedStyle(document.querySelector("#smdPrep .pl-spot .pl-ret")).animationName === "none";`) === true, "reduced motion: the scenes are still");
   await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
 
+  // Low Power Mode (html.smd-low-power) keeps everything live now (owner 2026-11-29); close sits right of search.
+  await ev(`document.documentElement.classList.add("smd-low-power"); return 1;`);
+  await openHome("");
+  await ev(`document.querySelector("#smdPrep .pn-home > .pn-strip").scrollIntoView({block:"center"}); return 1;`);
+  ok(await until(`return document.querySelector("#smdPrep .pn-home > .pn-strip").scrollLeft > 20;`, 7000), "Low Power: the strip still slides");
+  ok(await ev(`return getComputedStyle(document.querySelector("#smdPrep .pl-spot .pl-ret")).animationName === "pl-lock" && getComputedStyle(document.querySelector("#smdPrep .pn-mgx-track")).animationName !== "none";`) === true, "Low Power: Play scenes and the PrepReels reel stay live");
+  ok(await ev(`var b=document.querySelector("#smdPrep .pn-bar"), l=b.lastElementChild, f=l.previousElementSibling; return l.getAttribute("data-act")==="close" && f.getAttribute("data-act")==="menu" || (f.getAttribute("data-act")==="find" && l.getAttribute("data-act")==="close");`) === true, "close is the last button, beside search");
+  await ev(`document.documentElement.classList.remove("smd-low-power"); return 1;`);
+
   // 2. IQoach: no choice keeps the full section; a, b, c are one compact card that opens the full screen.
   await openHome("");
   ok(await ev(`return !!document.querySelector("#smdPrep .pn-home .ky-home.ky-b") && !document.querySelector("#smdPrep .pn-home .ky-sec");`) === true, "no smd_ky_home: look b, the rising bars (owner pick)");
