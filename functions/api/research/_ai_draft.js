@@ -98,6 +98,8 @@ import {
   searchPubmedReferences,
 } from "./_citations.js";
 import { inrToMt } from "./_credits.js";
+import { loadJournalDraftSpec } from "./_journals.js";
+import DRAFT_OPTIONS from "../../../research-draft-options.js";
 
 const WRITE_ROLES = ["owner", "editor", "analyst"];
 const TOKENS_MESSAGE = "You need more MaiK tokens";
@@ -807,22 +809,29 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
       byId.set(s.id, root[s.id]);
     }
   }
-  const hasCore = ["abstract", "introduction", "methods", "results", "discussion", "conclusion"].some((id) => byId.has(id));
+  const singleSecId = extras && extras.singleSectionId ? String(extras.singleSectionId).trim().toLowerCase() : "";
+  const hasCore = ["abstract", "introduction", "methods", "results", "discussion", "conclusion"].some((id) => byId.has(id)) ||
+    (singleSecId && byId.has(singleSecId));
   if (!hasCore) return null;
-  if (extras && extras.declarations && !byId.has("declarations")) {
-    byId.set("declarations", extras.declarations);
+  if (!singleSecId || singleSecId === "declarations") {
+    if (extras && extras.declarations && !byId.has("declarations")) {
+      byId.set("declarations", extras.declarations);
+    }
   }
-  if (extras && extras.appendix) {
-    const existingApp = byId.get("appendix");
-    byId.set("appendix", existingApp && existingApp.indexOf(extras.appendix.slice(0, 40)) >= 0
-      ? existingApp
-      : extras.appendix);
+  if (!singleSecId || singleSecId === "appendix") {
+    if (extras && extras.appendix) {
+      const existingApp = byId.get("appendix");
+      byId.set("appendix", existingApp && existingApp.indexOf(extras.appendix.slice(0, 40)) >= 0
+        ? existingApp
+        : extras.appendix);
+    }
   }
   const sections = [];
   const hasKnownRefs = !!(extraRefs && extraRefs.byKey && extraRefs.byKey.size);
   const preRefIds = ["abstract", "introduction", "methods", "results", "discussion", "conclusion", "declarations"];
   for (const s of DRAFT_SECTIONS) {
     if (preRefIds.indexOf(s.id) < 0) continue;
+    if (singleSecId && s.id !== singleSecId) continue;
     const raw = byId.get(s.id);
     if (!raw) continue;
     const norm = normalizePairedRunTokens(raw, measureByRunId);
@@ -922,12 +931,14 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
         if (!seenRefObjs.has(r)) orderedRefs.push(r);
       }
       const refsText = orderedRefs.map((r, idx) => (idx + 1) + ". " + r.citation).join("\n");
-      sections.push({ id: "references", heading: "References", text: noEmDash(refsText) });
+      if (!singleSecId || singleSecId === "references") {
+        sections.push({ id: "references", heading: "References", text: noEmDash(refsText) });
+      }
       out.references = orderedRefs;
     }
   }
   const appText = byId.get("appendix");
-  if (appText) {
+  if (appText && (!singleSecId || singleSecId === "appendix")) {
     const cleanedApp = noEmDash(asText(normalizePairedRunTokens(appText, measureByRunId), 16000));
     if (cleanedApp) {
       sections.push({
@@ -935,6 +946,20 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
         heading: (extras && extras.appendixHeading) || "Appendix",
         text: cleanedApp,
       });
+    }
+  }
+  if (extras && extras.draftOption) {
+    out.draftOption = {
+      lengthMode: extras.draftOption.lengthMode,
+      journalId: extras.draftOption.journalId || "",
+      articleType: extras.draftOption.articleType || "",
+      sectionId: singleSecId || "",
+    };
+    if (extras.draftOption.journalSpec) {
+      const limCheck = DRAFT_OPTIONS.checkJournalLimits(out, extras.draftOption.journalSpec, extras.draftOption.articleType);
+      if (limCheck && limCheck.warnings && limCheck.warnings.length) {
+        out.warnings = limCheck.warnings;
+      }
     }
   }
   return out;
@@ -2525,14 +2550,45 @@ function extractDraftSectionMap(parsed) {
   return byId.size ? byId : null;
 }
 
-function manuscriptExpandSys(isMeta) {
+async function resolveAiDraftOption(db, input) {
+  const src = (input && typeof input === "object") ? input : {};
+  const raw = (src.draftOption && typeof src.draftOption === "object") ? src.draftOption : {};
+  const lengthMode = raw.lengthMode || raw.mode || raw.draftMode || src.lengthMode || src.draftMode || "";
+  const journalId = asText(raw.journalId || src.journalId, 80);
+  const articleType = asText(raw.articleType || src.articleType, 80);
+  const sectionId = asText(raw.sectionId || src.sectionId, 60);
+  let jSpec = (raw.journalSpec && typeof raw.journalSpec === "object") ? raw.journalSpec : null;
+  if (!jSpec && journalId) {
+    jSpec = await loadJournalDraftSpec(db, journalId);
+  }
+  return DRAFT_OPTIONS.normalizeDraftOption({
+    lengthMode: lengthMode || (journalId ? "journal" : "balanced"),
+    journalId,
+    articleType,
+    sectionId,
+    journalSpec: jSpec,
+  });
+}
+
+function manuscriptExpandSys(isMeta, directives) {
   const citeScope = isMeta
     ? "Use {{run:...}} tokens where referencing pooled meta-analysis estimates. In Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (including any form of reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior, benefit) includes a [@key] citation or {{run:...}} token (unless stating an objective with 'whether' or 'aimed to'). "
     : "Cite [@key] ONLY for external prior literature or once when identifying the dataset source; NEVER append the dataset source [@dataset_...] citation to sentences reporting or interpreting this study's own statistical comparisons or regression results. ";
+  const d = directives || {};
+  const introMin = d.expandIntroMin || 300;
+  const introMax = d.expandIntroMax || 500;
+  const introAim = Math.round((introMin + introMax) / 2);
+  const discMin = d.expandDiscMin || 800;
+  const discMax = d.expandDiscMax || 1200;
+  const discAim = Math.round((discMin + discMax) / 2);
+  const introParas = (d.option && d.option.targets && d.option.targets.introduction && d.option.targets.introduction.paragraphs) || "2 to 4";
+  const discParas = (d.option && d.option.targets && d.option.targets.discussion && d.option.targets.discussion.paragraphs) || "4 to 6";
   return "You expand the Introduction and Discussion sections of an academic medical manuscript. " +
     "Return ONLY JSON {sections:[{id:'introduction',heading:'Introduction',text:'...'},{id:'discussion',heading:'Discussion',text:'...'}]}. " +
-    "Introduction MUST be 300 to 500 words (aim for ~400 words), structured into 2 to 4 clear paragraphs separated by blank lines (\\n\\n). " +
-    "Discussion MUST be 800 to 1,200 words (aim for ~950 words), structured into 4 to 6 clear paragraphs separated by blank lines (\\n\\n) covering main findings, comparison with prior studies, strengths/limitations, and clinical/research implications. " +
+    "Introduction MUST be " + introMin + " to " + introMax + " words (aim for ~" + introAim + " words), structured into " + introParas + " clear paragraphs separated by blank lines (\\n\\n). " +
+    "Discussion MUST be " + discMin + " to " + discMax + " words (aim for ~" + discAim + " words), structured into " + discParas + " clear paragraphs separated by blank lines (\\n\\n) covering main findings, comparison with prior studies, strengths/limitations, and clinical/research implications. " +
+    (d.depthRule || "") +
+    (d.journalRule || "") +
     "Cite studies, dataset sources, and background references ONLY using the listed [@key] tokens. " +
     citeScope +
     "Never invent citations, numbers, or claims. Never write negative boilerplate.";
@@ -2852,7 +2908,12 @@ export async function aiDraft(ctx, projectId, body) {
     manuscriptRefsContext = buildProjectReferences(bits, { datasetSource, backgroundRefs });
     const shared = buildManuscriptSharedContext(bits, input, manuscriptRefsContext);
     expandIsMeta = /\b(systematic|meta-?analysis)\b/i.test(shared.studyType) || !!shared.tokens.length || bits.studies.length > 0;
-    system = manuscriptExpandSys(expandIsMeta);
+    const expDraftOpt = await resolveAiDraftOption(db, input);
+    const expDirectives = DRAFT_OPTIONS.buildAskMaikDirectives(expDraftOpt, {
+      isMeta: expandIsMeta,
+      isTrial: /\b(rct|randomi[sz]ed|clinical.?trial)\b/i.test(shared.studyType),
+    });
+    system = manuscriptExpandSys(expandIsMeta, expDirectives);
     prompt = buildManuscriptExpandPrompt({
       titleText: shared.titleText,
       studyType: shared.studyType,
@@ -2873,10 +2934,11 @@ export async function aiDraft(ctx, projectId, body) {
       studyList: shared.studyList,
       otherIncludedList: shared.otherIncludedList,
       backgroundList: shared.backgroundList,
-    });
+    }) + (expDraftOpt.journalSpec ? ("\nTarget journal: " + expDraftOpt.journalSpec.name + (expDraftOpt.articleType ? " (" + expDraftOpt.articleType + ")" : "")) : "");
   } else if (task === "manuscript_draft") {
     const notes = scrubFullDatesForPrompt(asText(input.notes || input.note, 3000));
-    const journalId = asText(input.journalId, 80);
+    const draftOpt = await resolveAiDraftOption(db, input);
+    const journalId = draftOpt.journalId || asText(input.journalId, 80);
     const dbResultsSec = (bits.sections || []).find((s) => s && s.section_id === "results" && s.text && s.text.trim());
     const savedResults = asText(input.resultsText || input.savedResults || (dbResultsSec ? dbResultsSec.text : ""), 10000);
     const planJson = cleanPromptObj(input.plan, 3000);
@@ -2946,14 +3008,20 @@ export async function aiDraft(ctx, projectId, body) {
       : "";
     const boilerplateRule = "NEVER write negative boilerplate or defensive disclaimers such as 'No additional protocol, sample-size, randomisation or blinding, study-flow, ethics, or trial-registration details are asserted here' or 'The supplied study inputs did not include...'. " +
       "For metadata only the author can supply that is absent below (author names, affiliations, PROSPERO registration number, ethics approval number, funding, competing interests), use a clearly marked fill-in placeholder such as [Author: insert PROSPERO registration number] rather than inventing values. ";
-    const lengthRule = "Target final manuscript lengths: Introduction 300 to 500 words and Discussion 800 to 1,200 words (expanded in the dedicated second step). " +
-      "In this first pass, keep Introduction (60-100 words outline citing [@key]) and Discussion (80-120 words outline citing [@key]) brief so the call finishes reliably under server limits, while writing complete " +
-      "Abstract (180-220 words), Methods (320-480 words), " +
-      ((!isMeta && !isTrial && mcContext && savedResults) ? "Results (concise prose preserving all Table 1 rows, regression covariates, unadjusted/adjusted estimates, EPV, and Schoenfeld PH checks without repeating identical covariates twice), " : "Results (280-480 words), ") +
-      "and Declarations (80-120 words) so the entire JSON object stays compact (under 2,200 tokens). " +
-      (isMeta
-        ? "NEVER place [@key] citations in the Abstract (per ICMJE/BMJ/Lancet/JAMA rules); keep Quantitative Abstract results backed strictly by {{run:...}} tokens, and NEVER append ({{run:id.k}}) in parentheses after spelling out a trial count. In Results and Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (such as reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating the study objective with 'whether' or 'aimed to'). "
-        : "NEVER place [@key] citations in the Abstract; cite [@key] ONLY for external prior literature in Introduction/Discussion or once in Methods/Discussion when identifying the dataset source, and NEVER repeat the dataset source [@dataset_...] citation after this study's own statistical comparisons or regression findings in Results or Discussion. ");
+    const directives = DRAFT_OPTIONS.buildAskMaikDirectives(draftOpt, {
+      isMeta,
+      isTrial,
+      hasMcSavedResults: !!(!isMeta && !isTrial && mcContext && savedResults),
+    });
+    const lengthRule = directives.lengthRule;
+    const existingSecsContext = draftOpt.sectionId
+      ? (Array.isArray(input.existingSections) && input.existingSections.length
+        ? input.existingSections
+        : (bits.sections || []).map((s) => ({ id: s.section_id, heading: s.heading, text: s.text })))
+          .filter((s) => s && s.id && String(s.id).toLowerCase() !== draftOpt.sectionId && String(s.text || "").trim())
+          .map((s) => "[" + (s.heading || s.id) + "]: " + String(s.text).slice(0, 600))
+          .join("\n")
+      : "";
     const designGuidance = isTrial
       ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
       : (isMeta
@@ -2971,6 +3039,9 @@ export async function aiDraft(ctx, projectId, body) {
     system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion, Declarations). " +
       "Return ONLY JSON {title, sections:[{id, heading, text}]} where id is one of abstract, introduction, methods, results, discussion, declarations. " +
       designGuidance +
+      directives.depthRule +
+      directives.journalRule +
+      directives.sectionFocusRule +
       lengthRule +
       boilerplateRule +
       citationRule +
@@ -2980,7 +3051,9 @@ export async function aiDraft(ctx, projectId, body) {
     prompt = "Title: " + titleText +
       "\nStudy type: " + studyType +
       "\nResearch question: " + question +
-      (journalId ? "\nTarget journal: " + journalId : "") +
+      "\nDrafting option: " + draftOpt.label +
+      (journalId ? "\nTarget journal: " + (draftOpt.journalSpec ? draftOpt.journalSpec.name : journalId) + (draftOpt.articleType ? " (" + draftOpt.articleType + ")" : "") : "") +
+      (existingSecsContext ? "\nExisting manuscript sections (for consistency):\n" + existingSecsContext : "") +
       (protoStatusNote ? "\nProtocol status: " + protoStatusNote : "") +
       (planJson ? "\nPlan & sample size: " + planJson : "") +
       (mergedProto && mergedProto !== "{}" ? "\nProtocol: " + mergedProto : "") +
@@ -3029,6 +3102,8 @@ export async function aiDraft(ctx, projectId, body) {
       sensNums: sensCtx.allowedNums,
       appendixText: isMeta ? buildMetaAppendixText(bits, manuscriptRefsContext) : "",
       fallbackDeclarations: buildFallbackDeclarations(isMeta, isTrial, datasetSourceLine, iecJson),
+      draftOption: draftOpt,
+      directives,
     };
   }
 
@@ -3110,12 +3185,19 @@ export async function aiDraft(ctx, projectId, body) {
   else if (task === "manuscript_draft") {
     let needsClientExpand = false;
     const pMap = extractDraftSectionMap(parsed);
-    if (pMap && manuscriptDraftCtx) {
+    const ctxDraftOpt = manuscriptDraftCtx && manuscriptDraftCtx.draftOption;
+    const ctxDirectives = manuscriptDraftCtx && manuscriptDraftCtx.directives;
+    const allowExpand = !(ctxDraftOpt && (ctxDraftOpt.sectionId || !ctxDraftOpt.needsExpand));
+    const introTrig = (ctxDirectives && ctxDirectives.expandIntroTrigger) || 300;
+    const discTrig = (ctxDirectives && ctxDirectives.expandDiscTrigger) || 800;
+    const introMinAccept = Math.max(200, introTrig - 20);
+    const discMinAccept = Math.max(500, discTrig - 50);
+    if (allowExpand && pMap && manuscriptDraftCtx) {
       let introW = wordCount(pMap.get("introduction") || "");
       let discW = wordCount(pMap.get("discussion") || "");
       let totW = 0;
       for (const txt of pMap.values()) totW += wordCount(txt);
-      if (totW >= 120 && (introW < 300 || discW < 800)) {
+      if (totW >= 120 && (introW < introTrig || discW < discTrig)) {
         /* Guard against Cloudflare Pages ~30s origin timeout: only run a second
          * LLM call inline when Call 1 finished near-instantly (< 2s, e.g. unit
          * tests); in live calls let the client issue manuscript_expand in its
@@ -3144,7 +3226,7 @@ export async function aiDraft(ctx, projectId, body) {
             backgroundList: manuscriptDraftCtx.backgroundList,
           });
           const expArgs = Object.assign({}, callArgs, { deadlineMs: Math.max(8000, 22000 - elapsedMs) });
-          const expOut = await oneCall(ctx, projectId, task, manuscriptExpandSys(manuscriptDraftCtx.isMeta), expPrompt, expArgs);
+          const expOut = await oneCall(ctx, projectId, task, manuscriptExpandSys(manuscriptDraftCtx.isMeta, ctxDirectives), expPrompt, expArgs);
           if (!expOut.error) {
             totalCostInr += expOut.costInr || 0;
             totalCostMt += expOut.costMt != null ? expOut.costMt : inrToMt(expOut.costInr || 0);
@@ -3169,7 +3251,7 @@ export async function aiDraft(ctx, projectId, body) {
               }
               introW = wordCount(pMap.get("introduction") || "");
               discW = wordCount(pMap.get("discussion") || "");
-              if (introW < 280 || discW < 750) needsClientExpand = true;
+              if (introW < introMinAccept || discW < discMinAccept) needsClientExpand = true;
             } else {
               needsClientExpand = true;
             }
@@ -3258,10 +3340,20 @@ export async function aiDraft(ctx, projectId, body) {
       appendix: manuscriptDraftCtx ? manuscriptDraftCtx.appendixText : "",
       appendixHeading: "Appendix: Search Strategies and Study Characteristics",
       stripProspero: !!(manuscriptDraftCtx && !manuscriptDraftCtx.isMeta && !manuscriptDraftCtx.isTrial),
+      singleSectionId: ctxDraftOpt && ctxDraftOpt.sectionId ? ctxDraftOpt.sectionId : "",
+      draftOption: ctxDraftOpt || null,
     });
     if (draft && needsClientExpand) {
       draft.needsExpansion = true;
       draft.backgroundRefs = (manuscriptRefsContext && manuscriptRefsContext.bgList) || [];
+    }
+    if (draft && ctxDraftOpt) {
+      draft.draftOption = {
+        lengthMode: ctxDraftOpt.lengthMode,
+        journalId: ctxDraftOpt.journalId || "",
+        articleType: ctxDraftOpt.articleType || "",
+        sectionId: ctxDraftOpt.sectionId || "",
+      };
     }
   }
   if (!draft) return err(422, "invalid_draft", "MaiK did not return a draft that matched the required fields.", requestId);

@@ -384,11 +384,15 @@
     var tier = opts.tier && TIER_CEILINGS[opts.tier] ? opts.tier : "T2";
     var ceiling = TIER_CEILINGS[tier];
     var ceilingsObj = job.ceilings || {};
+    var draftOption = (opts && opts.draftOption) || (manifest && manifest.draftOption) || null;
     var maxCalls = Math.min(Number(opts.maxCalls || ceilingsObj.maxCalls || PO_MAX_CALLS), PO_MAX_CALLS);
     var maxSeconds = Math.min(Number(opts.maxSeconds || ceilingsObj.maxSeconds || PO_MAX_SECONDS), PO_MAX_SECONDS);
     var maxRounds = opts.maxRefinementRounds != null
       ? Math.min(Number(opts.maxRefinementRounds), ceiling.maxRefinementRounds)
       : ceiling.maxRefinementRounds;
+    if (draftOption && draftOption.lengthMode === "short" && opts.maxRefinementRounds == null) {
+      maxRounds = Math.min(maxRounds, 1);
+    }
     if (maxRounds < 0 || !isFinite(maxRounds)) maxRounds = 0;
 
     var baseOrigin = (opts.baseUrl != null ? opts.baseUrl : (G && G.SMD_API_BASE)) || "";
@@ -811,6 +815,8 @@
         }
       }
 
+      if (!draftOption && manifest && manifest.draftOption) draftOption = manifest.draftOption;
+
       /* Pre-flight ceiling check BEFORE spending any gateway calls. */
       if (!opts.resume || !state.completedSteps["outline"]) {
         var preOutReq = PROMPTS.buildOutlinePrompt({
@@ -818,6 +824,7 @@
           experimentalLogMd: inputs.experimentalLogMd,
           templateTex: inputs.templateTex,
           guidelinesMd: inputs.guidelinesMd,
+          draftOption: draftOption,
           cutoffDate: cutoffDate
         });
         var preOutTok = promptTokenEstimate(preOutReq);
@@ -835,6 +842,7 @@
         experimentalLogMd: inputs.experimentalLogMd,
         guidelinesMd: inputs.guidelinesMd,
         templateTex: inputs.templateTex,
+        draftOption: draftOption,
         sectionTitle: "Methods",
         maxPromptChars: maxPromptCharsForCeiling(ceiling)
       });
@@ -865,6 +873,7 @@
         experimentalLogMd: inputs.experimentalLogMd,
         templateTex: inputs.templateTex,
         guidelinesMd: inputs.guidelinesMd,
+        draftOption: draftOption,
         cutoffDate: cutoffDate
       });
 
@@ -928,6 +937,7 @@
               experimentalLogMd: inputs.experimentalLogMd,
               guidelinesMd: inputs.guidelinesMd,
               templateTex: inputs.templateTex,
+              draftOption: draftOption,
               sectionTitle: secItem.title,
               maxPromptChars: maxPromptCharsForCeiling(ceiling),
               retryReason: retryReason
@@ -1068,6 +1078,7 @@
               currentScore: curScore,
               currentReview: curReview,
               guidelinesMd: inputs.guidelinesMd,
+              draftOption: draftOption,
               experimentalLogMd: inputs.experimentalLogMd,
               citationMap: citationMap,
               targetSectionTitle: secItem.title,
@@ -1140,6 +1151,7 @@
               currentScore: state.currentScore,
               currentReview: state.currentReview,
               guidelinesMd: inputs.guidelinesMd,
+              draftOption: draftOption,
               experimentalLogMd: inputs.experimentalLogMd,
               citationMap: citationMap,
               currentTex: state.currentTex,

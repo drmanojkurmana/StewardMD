@@ -307,14 +307,61 @@
       .replace(/\}\}/g, "}");
   }
 
+  function getDraftOptions() {
+    if (G && G.SMD_RMD_DRAFT_OPTIONS) return G.SMD_RMD_DRAFT_OPTIONS;
+    if (typeof require === "function") {
+      try { return require("./research-draft-options.js"); } catch (e) {}
+    }
+    return null;
+  }
+
+  function applyDraftOptionGuidelines(baseGuidelines, draftOption) {
+    if (!draftOption) return baseGuidelines;
+    var optsApi = getDraftOptions();
+    if (optsApi && typeof optsApi.buildPoGuidelines === "function") {
+      return optsApi.buildPoGuidelines(draftOption, baseGuidelines);
+    }
+    return baseGuidelines;
+  }
+
+  function sectionTargetLine(draftOption, sectionTitle) {
+    if (!draftOption || !sectionTitle) return "";
+    var optsApi = getDraftOptions();
+    var norm = (optsApi && typeof optsApi.normalizeDraftOption === "function")
+      ? optsApi.normalizeDraftOption(draftOption)
+      : draftOption;
+    var targets = norm && norm.targets;
+    if (!targets) return "";
+    var low = normSecTitle(sectionTitle);
+    var key = "";
+    if (low.indexOf("abstract") >= 0) key = "abstract";
+    else if (low.indexOf("intro") >= 0 || low.indexOf("background") >= 0) key = "introduction";
+    else if (low.indexOf("method") >= 0) key = "methods";
+    else if (low.indexOf("result") >= 0) key = "results";
+    else if (low.indexOf("discuss") >= 0 || low.indexOf("conclus") >= 0) key = "discussion";
+    var t = key && targets[key];
+    if (!t) return "";
+    var extra = "";
+    if (key === "abstract" && norm.journalSpec) {
+      if (norm.journalSpec.structuredAbstract && norm.journalSpec.abstractHeadings && norm.journalSpec.abstractHeadings.length) {
+        extra = " Use headings: " + norm.journalSpec.abstractHeadings.join(", ") + ".";
+      } else if (norm.journalSpec.abstractFormat && !norm.journalSpec.structuredAbstract) {
+        extra = " Write as an unstructured single paragraph without headings.";
+      }
+    }
+    return "\n- Target length for " + sectionTitle + ": " + t.min + " to " + t.max + " words" +
+      (t.paragraphs ? (" (" + t.paragraphs + " paragraphs)") : "") + "." + extra;
+  }
+
   function buildOutlinePrompt(opts) {
     var o = opts || {};
+    var guideStr = applyDraftOptionGuidelines(o.guidelinesMd || GUIDELINES, o.draftOption);
     var parts = [
       outlineSystemPrompt(o.cutoffDate, !!o.withLiterature),
       "'idea.md':\n" + (o.ideaMd || ""),
       "'experimental_log.md':\n" + (o.experimentalLogMd || ""),
       "'template.tex':\n" + (o.templateTex || IMRAD_TEMPLATE),
-      o.guidelinesMd || GUIDELINES
+      guideStr
     ];
     return { system: null, prompt: parts.join("\n\n") };
   }
@@ -565,7 +612,7 @@
     var outlineStr = compactOutlineForSection(rawOutlineStr, o.sectionTitle);
     var ideaStr = o.ideaMd || "";
     var expStr = o.experimentalLogMd || "";
-    var guideStr = o.guidelinesMd || GUIDELINES;
+    var guideStr = applyDraftOptionGuidelines(o.guidelinesMd || GUIDELINES, o.draftOption);
     var tmplStr = o.templateTex || IMRAD_TEMPLATE;
     var maxPromptChars = o.maxPromptChars > 0 ? o.maxPromptChars : 55000;
     var baseLen = SECTION_WRITING_AGENT_PROMPT.length + outlineStr.length + ideaStr.length + expStr.length + guideStr.length + tmplStr.length + (o.sectionTitle ? String(o.sectionTitle).length + 180 : 0) + (o.retryReason ? String(o.retryReason).length + 140 : 0) + 1400;
@@ -612,6 +659,7 @@
     ].join("\n");
     if (o.sectionTitle) {
       prompt += "\nFocus on writing ONLY the section \"" + o.sectionTitle + "\" (starting with its \\section command) and any subsections defined for it in outline.json, wrapped in ```latex ... ```.";
+      prompt += sectionTargetLine(o.draftOption, o.sectionTitle);
     }
     if (o.retryReason) {
       prompt += "\n\nPrevious attempt failed integrity checks:\n" + o.retryReason + "\nFix every listed violation in the revised LaTeX.";
@@ -730,7 +778,7 @@
   function buildRefinementPrompt(opts) {
     var o = opts || {};
     var reviewStr = JSON.stringify(o.currentReview || {}, null, 2);
-    var guideStr = o.guidelinesMd || GUIDELINES;
+    var guideStr = applyDraftOptionGuidelines(o.guidelinesMd || GUIDELINES, o.draftOption);
     var expStr = o.experimentalLogMd || "";
     var curTex = o.currentTex || "";
     var maxPromptChars = o.maxPromptChars > 0 ? o.maxPromptChars : 55000;
@@ -786,7 +834,7 @@
   function buildSectionRefinementPrompt(opts) {
     var o = opts || {};
     var reviewStr = JSON.stringify(o.currentReview || {}, null, 2);
-    var guideStr = o.guidelinesMd || GUIDELINES;
+    var guideStr = applyDraftOptionGuidelines(o.guidelinesMd || GUIDELINES, o.draftOption);
     var expStr = o.experimentalLogMd || "";
     var targetTex = o.targetSectionTex || "";
     var targetTitle = o.targetSectionTitle || "Target Section";
@@ -979,6 +1027,7 @@
     buildReviewPrompt: buildReviewPrompt,
     buildSummarizedReviewPrompt: buildSummarizedReviewPrompt,
     buildMetaReviewPrompt: buildMetaReviewPrompt,
+    applyDraftOptionGuidelines: applyDraftOptionGuidelines,
     estimatePromptTokens: estimatePromptTokens
   };
 

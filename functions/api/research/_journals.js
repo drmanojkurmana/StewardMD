@@ -1447,6 +1447,33 @@ export async function loadJournal(db, id) {
   return null;
 }
 
+/* Rich journal spec for drafting options (merges DB row with JOURNALS_CATALOGUE
+ * so articleTypes, abstractFormat, maxTables/Figures/References are available). */
+export async function loadJournalDraftSpec(db, id) {
+  if (!id) return null;
+  const cat = JOURNALS_CATALOGUE.find((j) => j.id === id) || null;
+  let dbRow = null;
+  if (db) {
+    try {
+      await ensureSeeded(db);
+      const row = await db.prepare("SELECT * FROM research_journals WHERE id=?").bind(id).first();
+      if (row) dbRow = journalOf(row);
+    } catch (e) {}
+  }
+  if (!cat && !dbRow) {
+    return id === "default" ? await loadJournal(db, "default") : null;
+  }
+  const base = cat ? Object.assign({}, cat) : {};
+  if (dbRow) {
+    if (dbRow.name && !base.name) base.name = dbRow.name;
+    if (dbRow.referenceStyle) base.referenceStyle = dbRow.referenceStyle;
+    if (dbRow.wordLimits && dbRow.wordLimits.main != null) base.wordLimit = dbRow.wordLimits.main;
+    if (dbRow.wordLimits && dbRow.wordLimits.abstract != null) base.abstractWordLimit = dbRow.wordLimits.abstract;
+    if (dbRow.authorInstructionsUrl && !base.url) base.url = dbRow.authorInstructionsUrl;
+  }
+  return base;
+}
+
 /* GET /v1/journals/{id} */
 export async function getJournal(ctx, id) {
   const { db, requestId, api } = ctx;

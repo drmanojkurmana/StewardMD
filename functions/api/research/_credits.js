@@ -34,6 +34,7 @@ import { getCreditRecord, putCreditRecord, getCredits, MT_PER_INR, inrToMt, mtTo
 import { modelRate, envModel, MODEL_HARD_DEFAULT } from "../../_ai_usage.js";
 import { TIER_CEILINGS } from "./_caps.js";
 import { refundCloudFallbackForJob } from "./_cloud_fallback.js";
+import DRAFT_OPTIONS from "../../../research-draft-options.js";
 
 export { MT_PER_INR, inrToMt, mtToInr };
 
@@ -75,7 +76,7 @@ const TASK_QUOTE_PROFILES = {
   thesis_refine: { tier: "T1", minIn: 500, maxIn: 1800, minOut: 700, maxOut: 1500 },
 };
 
-export function quoteTaskPricing(env, task, inputChars) {
+export function quoteTaskPricing(env, task, inputChars, opts) {
   const key = String(task || "protocol").trim();
   const prof = TASK_QUOTE_PROFILES[key] || { tier: "T1", minIn: 500, maxIn: 3000, minOut: 300, maxOut: 1200 };
   const tier = prof.tier || "T1";
@@ -136,7 +137,7 @@ export function quoteTaskPricing(env, task, inputChars) {
   const maxInr = ((maxIn / 1000) * r.in + (maxOut / 1000) * r.out) * maxCalls;
   const minMt = Math.max(1, inrToMt(minInr));
   const maxMt = Math.max(minMt, inrToMt(maxInr));
-  return {
+  const baseQuote = {
     task: key,
     tier,
     model,
@@ -150,6 +151,11 @@ export function quoteTaskPricing(env, task, inputChars) {
     inMtPer1k: Math.round(r.in * MT_PER_INR * 100) / 100,
     outMtPer1k: Math.round(r.out * MT_PER_INR * 100) / 100,
   };
+  if ((key === "manuscript_draft" || key === "manuscript_expand") && opts &&
+      (opts.lengthMode || opts.mode || opts.draftMode || opts.journalId || opts.sectionId)) {
+    return DRAFT_OPTIONS.quoteDraftOption(baseQuote, opts);
+  }
+  return baseQuote;
 }
 
 export function researchPricingView(env) {
@@ -171,6 +177,11 @@ export function researchPricingView(env) {
       maxInr: q.maxInr,
     };
   }
+  const draftModeQuotes = {};
+  for (const mode of ["short", "balanced", "detailed", "journal"]) {
+    draftModeQuotes[mode] = quoteTaskPricing(env, "manuscript_draft", 6000, { lengthMode: mode });
+  }
+  tasks.manuscript_draft.modes = draftModeQuotes;
   return {
     mtPerInr: MT_PER_INR,
     usdInrRate: rate,
@@ -521,13 +532,20 @@ export async function aiQuoteView(ctx) {
   const { request, env, requestId, api } = ctx;
   let task = "";
   let inputChars = 0;
+  let quoteOpts = null;
   try {
     const u = new URL(request.url);
     task = u.searchParams.get("task") || "";
     inputChars = Number(u.searchParams.get("inputChars") || 0) || 0;
+    const lengthMode = u.searchParams.get("lengthMode") || u.searchParams.get("draftMode") || "";
+    const journalId = u.searchParams.get("journalId") || "";
+    const sectionId = u.searchParams.get("sectionId") || "";
+    if (lengthMode || journalId || sectionId) {
+      quoteOpts = { lengthMode, journalId, sectionId };
+    }
   } catch (e) {}
   if (task) {
-    return api.json({ quote: quoteTaskPricing(env, task, inputChars), pricing: researchPricingView(env), requestId },
+    return api.json({ quote: quoteTaskPricing(env, task, inputChars, quoteOpts), pricing: researchPricingView(env), requestId },
       200, { "x-request-id": requestId });
   }
   return api.json({ pricing: researchPricingView(env), requestId }, 200, { "x-request-id": requestId });
