@@ -2068,7 +2068,16 @@ function buildGradeDetailedSummary(bits, input) {
     try { inpObj = JSON.parse(g.input_json || "{}"); } catch (e) {}
     const cert = resObj.certainty || "";
     if (!g.outcome || !cert) return null;
-    const reasons = collectDomainReasons(inpObj.domains || resObj.domains || {});
+    let reasons = collectDomainReasons(inpObj.domains || resObj.domains || inpObj || {});
+    if (!reasons.length && Array.isArray(resObj.downgrades)) {
+      reasons = resObj.downgrades
+        .filter((dw) => dw && (dw.label || dw.domain))
+        .map((dw) => {
+          const lbl = String(dw.label || dw.domain).toLowerCase();
+          const sev = Number(dw.levels) >= 2 ? "very serious" : "serious";
+          return lbl + " (" + sev + (dw.reason ? ": " + String(dw.reason).slice(0, 120) : "") + ")";
+        });
+    }
     if (typeof g.baseline_risk === "number" && Number.isFinite(g.baseline_risk)) nums.push(String(g.baseline_risk));
     return {
       outcome: g.outcome,
@@ -2995,11 +3004,15 @@ export async function aiDraft(ctx, projectId, body) {
         let r = {};
         try { r = bits.run ? JSON.parse(bits.run.result_json || "{}") : {}; } catch (e) { r = {}; }
         const h = (r && r.heterogeneity) || {};
-        const q = Number(h.q), df = Number(h.df);
+        const parts = [];
+        const q = Number(h.q), df = Number(h.df), hp = Number(h.p);
         if (Number.isFinite(q) && q > 0 && Number.isFinite(df) && df > 0) {
-          return Math.max(0, ((q - df) / q) * 100).toFixed(1) + "%";
+          parts.push(Math.max(0, ((q - df) / q) * 100).toFixed(1) + "%");
         }
-        return "";
+        if (h.p != null && Number.isFinite(hp)) {
+          parts.push(hp.toFixed(1), hp.toFixed(2), hp.toFixed(3));
+        }
+        return parts.join(" ");
       })(),
     ]);
     const measureByRunId = bits.run && bits.run.id && bits.run.measure ? { [bits.run.id]: bits.run.measure } : {};

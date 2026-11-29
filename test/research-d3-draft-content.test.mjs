@@ -741,3 +741,53 @@ test("manuscript_draft instructs brief first-pass Intro/Discussion and skips inl
     Date.now = realNow;
   }
 });
+
+test("buildGradeDetailedSummary reads top-level GRADE domain ratings from research_grade_assessments", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "TXA for postpartum haemorrhage",
+    studyType: "Systematic Review & Meta-Analysis",
+    researchQuestion: "TXA vs placebo for PPH",
+  });
+  const pid = created.project.id;
+  const db = env.RESEARCH_DB._db;
+  db.prepare("INSERT INTO research_runs (id,project_id,measure,model,test,level,result_json,manifest_json,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .run("run_top_1", pid, "RR", "random_reml", "knha", 0.95, JSON.stringify({ model: "random_reml", test: "knha", pooled: { effect: Math.log(0.83), ciLower: Math.log(0.64), ciUpper: Math.log(1.07) }, heterogeneity: { q: 4.54, df: 3, p: 0.209, i2: 0, tau2: 0 }, weights: [50, 50] }), JSON.stringify({ inputs: [] }), "u-alice", 1);
+  db.prepare(
+    "INSERT INTO research_grade_assessments (id,project_id,run_id,outcome,design,input_json,result_json,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,?,?)"
+  ).run(
+    "grd_top_1",
+    pid,
+    "run_top_1",
+    "Postpartum haemorrhage (blood loss 500 mL or more)",
+    "rct",
+    JSON.stringify({
+      outcome: "Postpartum haemorrhage (blood loss 500 mL or more)",
+      design: "rct",
+      riskOfBias: { level: "no", reason: "Low risk." },
+      imprecision: { level: "serious", reason: "Only four trials contributed and the 95% confidence interval includes no effect." },
+    }),
+    JSON.stringify({ certainty: "Moderate", downgrades: [{ domain: "imprecision", label: "Imprecision", levels: 1, reason: "Only four trials contributed and the 95% confidence interval includes no effect." }] }),
+    1,
+    1
+  );
+
+  llmResponder = async () => JSON.stringify({
+    title: "TXA for PPH",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Moderate certainty evidence." },
+      { id: "introduction", heading: "Introduction", text: words(320, "intro") },
+      { id: "methods", heading: "Methods", text: words(250, "meth") },
+      { id: "results", heading: "Results", text: words(250, "res") },
+      { id: "discussion", heading: "Discussion", text: words(820, "disc") },
+    ],
+  });
+  const res = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { title: "TXA for PPH", studyType: "Systematic Review & Meta-Analysis" },
+  });
+  assert.equal(res.http, 200, JSON.stringify(res));
+  const sent = llmCalls[0].parts[0].text;
+  assert.ok(sent.includes("Moderate certainty (downgraded for imprecision (serious: Only four trials contributed"), "includes top-level GRADE downgrade reason in prompt: " + sent);
+});

@@ -157,3 +157,22 @@ test("gateManuscript accepts negated statistical significance phrases and comma/
   assert.deepEqual(report.gateFailures, [], JSON.stringify(report.gateFailures));
   assert.equal(report.gatesPassed, true);
 });
+
+test("gateManuscript allows fixed-effect contrast sentence while still blocking false pooled significance", async () => {
+  const table = await tokenTable(fakeDb({ runs: [RUN] }), "p1", {});
+  const okSections = [{
+    id: "discussion",
+    heading: "Discussion",
+    text: "Whereas the fixed-effect sensitivity analysis was statistically significant, the primary REML estimate ({{run:run_x.estimate}}, 95% CI {{run:run_x.ciLower}} to {{run:run_x.ciUpper}}) crossed unity and did not achieve statistical significance. In contrast, the pooled effect ({{run:run_x.estimate}}) was not.",
+  }];
+  const okReport = gateManuscript(okSections, [], table, { requireRunTokens: true });
+  assert.deepEqual(okReport.gateFailures, [], JSON.stringify(okReport.gateFailures));
+
+  const badSections = [{
+    id: "results",
+    heading: "Results",
+    text: "The pooled estimate ({{run:run_x.estimate}}, 95% CI {{run:run_x.ciLower}} to {{run:run_x.ciUpper}}) was statistically significant.",
+  }];
+  const badReport = gateManuscript(badSections, [], table, { requireRunTokens: true });
+  assert.ok(badReport.gateFailures.some((f) => f.type === "significance_mismatch"), "still blocks false pooled significance");
+});

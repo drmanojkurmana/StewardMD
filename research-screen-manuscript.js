@@ -6167,6 +6167,7 @@
     _findUncitedClaims: findUncitedClaims,
     _applyCitationToManuscript: applyCitationToManuscript,
     _applyManuscriptDraft: applyManuscriptDraft,
+    _waitForSync: function () { return st.draftSyncPromise || Promise.resolve(); },
     _findRun: findRun,
     _sectionSidebarItems: sectionSidebarItems,
     _startManuscriptDraft: startManuscriptDraft,

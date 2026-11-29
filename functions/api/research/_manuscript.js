@@ -37,7 +37,7 @@ const WHETHER_RE = /\bwhether\b/i;
 const OBJECTIVE_RE = /\b(?:aim(?:s|ed)?|objective|purpose|we (?:sought|set out) to|this (?:review|study|analysis) (?:asks|examines|assesses|evaluates|addresses))\b/i;
 const DIR_DOWN_RE = /\b(?:reduc\w*|decreas\w*|lower(?:ed|ing|s)?|declin\w*)\b/i;
 const DIR_UP_RE = /\b(?:increas\w*|higher|elevat\w*|greater)\b/i;
-const SIG_NEG_RE = /\b(?:not|no|without|neither|nor|never)\s+(?:statistically\s+|clinically\s+|significantly\s+|reach\s+(?:statistical\s+)?)?significan\w*|\bfail(?:s|ed)?\s+to\s+reach\s+(?:statistical\s+)?significan\w*|\bdid\s+not\s+significantly\b|\bnon-?significan\w*/i;
+const SIG_NEG_RE = /\b(?:not|no|without|neither|nor|never)\s+(?:statistically\s+|clinically\s+|significantly\s+|reach\s+(?:statistical\s+)?|achieve\s+(?:statistical\s+)?)?significan\w*|\bfail(?:s|ed)?\s+to\s+reach\s+(?:statistical\s+)?significan\w*|\bdid\s+not\s+(?:reach|achieve|attain|show|demonstrate)\s+(?:statistical\s+)?significan\w*|\bdid\s+not\s+significantly\b|\bnon-?significan\w*|\bcross(?:ed|es|ing)?\s+(?:the\s+)?(?:null|unity|no\s+effect|1(?:\.0)?)\b|\binclud(?:e|es|ed|ing)\s+(?:the\s+)?(?:null|unity|no\s+effect|1(?:\.0)?)\b|\blimited\s+(?:statistical\s+)?power\s+to\s+detect\b|\b(?:cannot|could\s+not)\s+exclude\s+(?:a\s+)?(?:clinically\s+|statistically\s+)?significan\w*|\b(?:was|were|is|are)\s+not(?=\s*(?:[,;.]|$))/i;
 const SIG_RE = /\bsignificant(?:ly)?\b/i;
 const SENTENCE_RE = /(?<=[.!?])\s+/;
 const NUMBER_SECTIONS = ["abstract", "results"];
@@ -367,6 +367,7 @@ export async function verifiedEvidenceNumbers(db, projectId) {
   for (const row of rows) {
     if (row.id) studyById.set(row.id, row);
     numbersInText(row.quote, set);
+    if (/\bp\s*<\s*\.?001\b/i.test(String(row.quote || ""))) set.add("0.001");
     numbersInJson(parseJson(row.inputs_json, {}), set);
   }
   try {
@@ -451,6 +452,7 @@ export async function verifiedEvidenceNumbers(db, projectId) {
             addRoundedNumber(set, scaleVal(fx.pooled.ciLower));
             addRoundedNumber(set, scaleVal(fx.pooled.ciUpper));
             addRoundedNumber(set, fx.pooled.p);
+            if (typeof fx.pooled.p === "number" && fx.pooled.p >= 0 && fx.pooled.p < 0.001) set.add("0.001");
           }
           if (fx && fx.heterogeneity) {
             addRoundedNumber(set, fx.heterogeneity.i2);
