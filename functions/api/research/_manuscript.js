@@ -441,10 +441,19 @@ export async function verifiedEvidenceNumbers(db, projectId) {
       if (!run || !run.measure || !run.result_json) continue;
       const resObj = parseJson(run.result_json, {});
       const manObj = parseJson(run.manifest_json, {});
+      if (typeof resObj.k === "number" && Number.isFinite(resObj.k)) set.add(String(Math.round(resObj.k)));
+      if (Array.isArray(resObj.weights) && resObj.weights.length) set.add(String(resObj.weights.length));
+      if (resObj.pooled && typeof resObj.pooled.p === "number" && Number.isFinite(resObj.pooled.p)) {
+        addRoundedNumber(set, resObj.pooled.p);
+        if (resObj.pooled.p >= 0 && resObj.pooled.p < 0.001) set.add("0.001");
+      }
       const het = resObj && resObj.heterogeneity;
       if (het) {
         if (typeof het.p === "number" && Number.isFinite(het.p)) addRoundedNumber(set, het.p);
         if (typeof het.df === "number" && Number.isFinite(het.df)) set.add(String(Math.round(het.df)));
+        if (typeof het.q === "number" && Number.isFinite(het.q)) addRoundedNumber(set, het.q);
+        if (typeof het.i2 === "number" && Number.isFinite(het.i2)) addRoundedNumber(set, het.i2);
+        if (typeof het.tau2 === "number" && Number.isFinite(het.tau2)) addRoundedNumber(set, het.tau2);
         if (typeof het.q === "number" && typeof het.df === "number" && het.q > 0 && het.df > 0) {
           addRoundedNumber(set, Math.max(0, ((het.q - het.df) / het.q) * 100));
         }

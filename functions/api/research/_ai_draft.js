@@ -2449,8 +2449,8 @@ function manuscriptExpandSys(isMeta) {
     : "Cite [@key] ONLY for external prior literature or once when identifying the dataset source; NEVER append the dataset source [@dataset_...] citation to sentences reporting or interpreting this study's own statistical comparisons or regression results. ";
   return "You expand the Introduction and Discussion sections of an academic medical manuscript. " +
     "Return ONLY JSON {sections:[{id:'introduction',heading:'Introduction',text:'...'},{id:'discussion',heading:'Discussion',text:'...'}]}. " +
-    "Introduction MUST be 300 to 500 words (aim for ~400 words). " +
-    "Discussion MUST be 800 to 1,200 words (aim for ~950 words). " +
+    "Introduction MUST be 300 to 500 words (aim for ~400 words), structured into 2 to 4 clear paragraphs separated by blank lines (\\n\\n). " +
+    "Discussion MUST be 800 to 1,200 words (aim for ~950 words), structured into 4 to 6 clear paragraphs separated by blank lines (\\n\\n) covering main findings, comparison with prior studies, strengths/limitations, and clinical/research implications. " +
     "Cite studies, dataset sources, and background references ONLY using the listed [@key] tokens. " +
     citeScope +
     "Never invent citations, numbers, or claims. Never write negative boilerplate.";
@@ -3132,8 +3132,18 @@ export async function aiDraft(ctx, projectId, body) {
         let r = {};
         try { r = bits.run ? JSON.parse(bits.run.result_json || "{}") : {}; } catch (e) { r = {}; }
         const h = (r && r.heterogeneity) || {};
+        const p = (r && r.pooled) || {};
         const parts = [];
-        const q = Number(h.q), df = Number(h.df), hp = Number(h.p);
+        if (typeof r.k === "number" && Number.isFinite(r.k)) parts.push(String(Math.round(r.k)));
+        if (Array.isArray(r.weights) && r.weights.length) parts.push(String(r.weights.length));
+        if (typeof p.p === "number" && Number.isFinite(p.p)) {
+          parts.push(p.p.toFixed(1), p.p.toFixed(2), p.p.toFixed(3));
+        }
+        const q = Number(h.q), df = Number(h.df), hp = Number(h.p), i2 = Number(h.i2), tau2 = Number(h.tau2);
+        if (Number.isFinite(q)) parts.push(q.toFixed(2), String(q));
+        if (Number.isFinite(df)) parts.push(String(Math.round(df)));
+        if (Number.isFinite(i2)) parts.push(i2.toFixed(1) + "%", String(i2));
+        if (Number.isFinite(tau2)) parts.push(tau2.toFixed(2), tau2.toFixed(3), String(tau2));
         if (Number.isFinite(q) && q > 0 && Number.isFinite(df) && df > 0) {
           parts.push(Math.max(0, ((q - df) / q) * 100).toFixed(1) + "%");
         }

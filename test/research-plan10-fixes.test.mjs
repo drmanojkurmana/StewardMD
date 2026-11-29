@@ -712,3 +712,110 @@ test("Plan 10 extras: table-row count parsing (Igboke), stale estimate cache upg
   assert.equal(st2.exportNotice, null);
   assert.equal(ctxMan2.SMD.screens.manuscript._resolveToken("r_part", "n").resolved, false, "partial n must not resolve as a total");
 });
+
+test("A1/A2/D3: autoAddStudies handles PPH acronym, US spelling, primary outcome link, and OA counts over abstract estimate; run stats survive stripBareNumbers and gate", { skip: SKIP }, async () => {
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", { title: "TXA real outcome", studyType: "systematic_review" });
+  const pid = created.project.id;
+
+  // Zhang 2024 ("PPH occurred in 186 of 1128..."), Sentilhes 2018 ("The primary outcome was postpartum hemorrhage... The primary outcome occurred in 156 of 1921..."),
+  // Igboke 2022 (abstract has RR 0.71 estimate, OA Table 4 has 4/78 vs 6/84 counts)
+  netStub.byPmid.set("39129492", {
+    title: "Zhang 2024",
+    doi: "10.1080/07853890.2024.2389302",
+    abstract: "PPH occurred in 186 of 1128 women in the TXA group and in 215 of 1117 women in the placebo group (16.5% vs. 19.2%; RR, 0.86; 95% CI, 0.72 to 1.02; p = 0.088).",
+  });
+  netStub.byPmid.set("30134136", {
+    title: "Sentilhes 2018",
+    doi: "10.1056/NEJMoa1800942",
+    abstract: "The primary outcome was postpartum hemorrhage, defined as blood loss of at least 500 ml. The primary outcome occurred in 156 of 1921 women (8.1%) in the tranexamic acid group and in 188 of 1918 (9.8%) in the placebo group (relative risk, 0.83; 95% confidence interval [CI], 0.68 to 1.01; P=0.07). Women in the tranexamic acid group had a lower rate of provider-assessed clinically significant postpartum hemorrhage (7.8% vs. 10.4%; relative risk, 0.74; 95% CI, 0.61 to 0.91).",
+  });
+  netStub.byPmid.set("35241023", {
+    title: "Igboke 2022",
+    doi: "10.1186/s12884-022-04462-z",
+    abstract: "PPH (blood loss > 500 ml) was 5.13% in the study arm compared to the control arm 7.14%- risk ratio (RR) 0.71; 95% CI: 0.38-1.79, p = 0.5956].",
+  });
+  netStub.epmcByPmid.set("35241023", {
+    pmid: "35241023",
+    pmcid: "PMC8896099",
+    isOpenAccess: "Y",
+    license: "cc by",
+    doi: "10.1186/s12884-022-04462-z",
+    title: "Igboke 2022",
+  });
+  netStub.xmlByPmcid.set("PMC8896099", [
+    "<article><body>",
+    "<table-wrap><caption><title>Table 4</title></caption>",
+    "<table><thead><tr><th>Variable</th><th>Study group N = 78, n (%)</th><th>Placebo group N = 84, n (%)</th><th>RR (95%CI)</th></tr></thead>",
+    "<tbody><tr><td>Blood loss &gt; 500 (ml)</td><td>4(5.13%)</td><td>6(7.14%)</td><td>0.71(0.38-1.79)</td></tr></tbody></table></table-wrap>",
+    "</body></article>",
+  ].join(""));
+
+  llmCalls.length = 0;
+  const autoRes = await api(env, "POST", "v1/projects/" + pid + "/studies/auto-add", {
+    items: [{ pmid: "39129492" }, { pmid: "30134136" }, { pmid: "35241023" }],
+    outcome: "Postpartum haemorrhage (blood loss 500 mL or more)",
+    measure: "RR",
+  });
+  assert.equal(autoRes.http, 200);
+  assert.equal(llmCalls.length, 0);
+  assert.deepEqual(autoRes.results[0].fields, { events1: 186, total1: 1128, events2: 215, total2: 1117 });
+  assert.deepEqual(autoRes.results[1].fields, { events1: 156, total1: 1921, events2: 188, total2: 1918 });
+  assert.deepEqual(autoRes.results[2].fields, { events1: 4, total1: 78, events2: 6, total2: 84 });
+
+  // Verify run heterogeneity & count numbers survive stripBareNumbers and gateManuscript
+  const db = env.RESEARCH_DB._db;
+  const now = Date.now();
+  db.prepare("INSERT INTO research_runs (id,project_id,measure,model,test,level,result_json,manifest_json,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .run("r_reml", pid, "RR", "random_reml", "knha", 0.95,
+      JSON.stringify({
+        k: 4,
+        model: "random_reml",
+        test: "knha",
+        pooled: { effect: Math.log(0.83), ciLower: Math.log(0.64), ciUpper: Math.log(1.07), p: 0.097 },
+        heterogeneity: { i2: 0, tau2: 0, q: 4.54, df: 3, p: 0.209 },
+        weights: [2, 3, 40, 55],
+      }),
+      JSON.stringify({ inputs: [{ id: "st_1" }] }), "u-alice", now);
+  llmResponder = async () => JSON.stringify({
+    title: "TXA meta-analysis",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Pooling {{run:r_reml.k}} trials (k = 4) yielded RR {{run:r_reml.estimate}} (95% CI {{run:r_reml.ciLower}} to {{run:r_reml.ciUpper}}; p = 0.097; Q = 4.54, df = 3, tau^2 = 0.00, I^2 = 0.0%)." },
+      { id: "introduction", heading: "Introduction", text: "Paragraph 1.\n\nParagraph 2." },
+      { id: "methods", heading: "Methods", text: "REML and Knapp-Hartung." },
+      { id: "results", heading: "Results", text: "Across k = 4 trials, RR {{run:r_reml.estimate}} (95% CI {{run:r_reml.ciLower}} to {{run:r_reml.ciUpper}}; Q = 4.54, df = 3, tau^2 = 0.00, I^2 = 0.0%)." },
+      { id: "discussion", heading: "Discussion", text: "Discussion paragraph 1.\n\nDiscussion paragraph 2." },
+    ],
+  });
+  const drafted = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: { studyType: "systematic_review" },
+  });
+  assert.equal(drafted.http, 200);
+  const absText = drafted.draft.sections.find((s) => s.id === "abstract").text;
+  assert.match(absText, /Q = 4\.54, df = 3, tau\^2 = 0\.00, I\^2 = 0\.0%/);
+  assert.match(absText, /p = 0\.097/);
+
+  const evNums = await verifiedEvidenceNumbers(env.RESEARCH_DB, pid);
+  const tokTab = await tokenTable(env.RESEARCH_DB, pid, {});
+  const gated = gateManuscript(drafted.draft.sections, drafted.draft.references || [], tokTab, {
+    requireRunTokens: true,
+    traceableNumbers: evNums,
+  });
+  assert.equal(gated.gatesPassed, true, JSON.stringify(gated.gateFailures));
+
+  // Verify manuscriptExpandSys prompts for paragraph breaks
+  llmCalls.length = 0;
+  llmResponder = async () => JSON.stringify({
+    sections: [
+      { id: "introduction", heading: "Introduction", text: "Para 1.\n\nPara 2." },
+      { id: "discussion", heading: "Discussion", text: "Para 1.\n\nPara 2.\n\nPara 3.\n\nPara 4." },
+    ],
+  });
+  await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_expand",
+    input: { studyType: "systematic_review", introduction: "Short", discussion: "Short" },
+  });
+  assert.match(llmCalls[0].opts.system, /2 to 4 clear paragraphs separated by blank lines/);
+  assert.match(llmCalls[0].opts.system, /4 to 6 clear paragraphs separated by blank lines/);
+});

@@ -419,12 +419,34 @@ function normOutcome(s) {
   return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 function outcomeWords(outcome) {
-  return normOutcome(outcome).split(" ").filter((w) => w.length >= 4 && !STOP.has(w));
+  const raw = String(outcome || "");
+  const out = [];
+  const seen = new Set();
+  const add = (w) => {
+    const lw = String(w || "").toLowerCase();
+    if (lw && !seen.has(lw)) { seen.add(lw); out.push(lw); }
+  };
+  for (const w of normOutcome(raw).split(" ")) {
+    if (w.length < 4 || STOP.has(w)) continue;
+    add(w);
+    if (/haem/.test(w)) add(w.replace(/haem/g, "hem"));
+    else if (/hem/.test(w)) add(w.replace(/hem/g, "haem"));
+    if (/anaem/.test(w)) add(w.replace(/anaem/g, "anem"));
+    if (/oedema/.test(w)) add(w.replace(/oedema/g, "edema"));
+    if (/tumour/.test(w)) add(w.replace(/tumour/g, "tumor"));
+    if (/caesar/.test(w)) add(w.replace(/caesar/g, "cesar"));
+  }
+  const acronyms = raw.match(/\b[A-Z]{2,4}\b/g) || [];
+  for (const ac of acronyms) add(ac);
+  if (/\bpostpartum\b/i.test(raw) && /\bha?emorrhag/i.test(raw)) add("pph");
+  return out;
 }
 function sentenceMatches(sentence, words) {
   if (!words.length) return true;
   const s = sentence.toLowerCase();
-  return words.some((w) => s.indexOf(w) >= 0);
+  return words.some((w) => (w.length <= 3
+    ? new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(s)
+    : s.indexOf(w) >= 0));
 }
 function sentencesOf(text) {
   return String(text || "").split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
@@ -554,27 +576,39 @@ function round3(n) {
   return Math.round(Number(n) * 1000) / 1000;
 }
 export function parseText(text, measure, words, location) {
-  for (const sentence of sentencesOf(text)) {
-    if (!sentenceMatches(sentence, words)) continue;
-    let row = null;
-    if (COUNT_MEASURES[measure]) row = parseCounts(sentence);
-    if (!row) row = parseEstimate(sentence, measure);
-    if (!row) continue;
+  const sents = sentencesOf(text);
+  const primaryOutcomeMatches = sents.some((s) => /\bprimary\s+(?:outcome|end\s*point)s?\b/i.test(s) && sentenceMatches(s, words));
+  let firstEstimate = null;
+  for (const sentence of sents) {
+    const matched = sentenceMatches(sentence, words) ||
+      (primaryOutcomeMatches && /\bprimary\s+(?:outcome|end\s*point)s?\b/i.test(sentence));
+    if (!matched) continue;
     const quote = sentence.slice(0, 2000);
-    if (!numbersInQuote(row, quote)) continue;
-    if (row.format === "estimate" && (measure === "RR" || measure === "OR" || measure === "HR") &&
-        row.estimate > 1 && hasInvertedRatioWording(sentence)) {
-      row = {
-        format: "estimate",
-        estimate: round3(1 / row.estimate),
-        ciLower: round3(1 / row.ciUpper),
-        ciUpper: round3(1 / row.ciLower),
-        inverted: true,
-      };
+    if (COUNT_MEASURES[measure]) {
+      const countsRow = parseCounts(sentence);
+      if (countsRow && numbersInQuote(countsRow, quote)) {
+        return Object.assign({ quote, location: location || "abstract", confidence: 1, measure }, countsRow);
+      }
     }
-    return Object.assign({ quote, location: location || "abstract", confidence: 1, measure }, row);
+    if (!firstEstimate) {
+      let estRow = parseEstimate(sentence, measure);
+      if (estRow && numbersInQuote(estRow, quote)) {
+        if ((measure === "RR" || measure === "OR" || measure === "HR") &&
+            estRow.estimate > 1 && hasInvertedRatioWording(sentence)) {
+          estRow = {
+            format: "estimate",
+            estimate: round3(1 / estRow.estimate),
+            ciLower: round3(1 / estRow.ciUpper),
+            ciUpper: round3(1 / estRow.ciLower),
+            inverted: true,
+          };
+        }
+        firstEstimate = Object.assign({ quote, location: location || "abstract", confidence: 1, measure }, estRow);
+        if (!COUNT_MEASURES[measure]) return firstEstimate;
+      }
+    }
   }
-  return null;
+  return firstEstimate;
 }
 
 /* p next to an estimate, kept as the comparison the abstract printed ("<0.001"). */
@@ -964,8 +998,12 @@ export async function autoAddStudies(ctx, projectId, body) {
     }
     let parsed = null;
     for (const piece of pieces) {
-      parsed = parseText(piece.text, measure, words, piece.location);
-      if (parsed) break;
+      const hit = parseText(piece.text, measure, words, piece.location);
+      if (!hit) continue;
+      if (!parsed || (COUNT_MEASURES[measure] && parsed.format !== "counts" && hit.format === "counts")) {
+        parsed = hit;
+      }
+      if (!COUNT_MEASURES[measure] || parsed.format === "counts") break;
     }
     let method = "parser";
     if (!parsed) {
