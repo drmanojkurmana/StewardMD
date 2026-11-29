@@ -1838,8 +1838,9 @@
       if (rLbl.length > 18) rLbl = rLbl.slice(0, 15) + "...";
       svg.push('  <text x="16" y="' + ry + '" class="km-text" font-weight="600" font-size="11" fill="' + colors.series[rg % colors.series.length] + '">' + esc(rLbl) + '</text>');
       for (var rt = 0; rt < fracTicks.length; rt++) {
+        var rtVal = maxT >= 10 ? Math.round(fracTicks[rt] * maxT) : (fracTicks[rt] * maxT);
         var rx = xCoord(fracTicks[rt] * maxT);
-        svg.push('  <text x="' + rx.toFixed(1) + '" y="' + ry + '" class="km-mono" text-anchor="middle">' + kmRiskAtTime(rGrp, fracTicks[rt] * maxT) + '</text>');
+        svg.push('  <text x="' + rx.toFixed(1) + '" y="' + ry + '" class="km-mono" text-anchor="middle">' + kmRiskAtTime(rGrp, rtVal) + '</text>');
       }
     }
 
@@ -2696,7 +2697,7 @@
   function fmtPValue(p) {
     if (p == null || !isFinite(p)) return "";
     if (p < 0.001) return "<0.001";
-    return Number(p).toFixed(p < 0.01 ? 3 : 2);
+    return Number(p).toFixed(p < 0.05 ? 3 : 2);
   }
 
   /* =========================================================================
