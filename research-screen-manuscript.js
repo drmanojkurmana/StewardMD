@@ -2935,6 +2935,7 @@
     out = cleanLiteralPairedLabels(out);
     out = resolveCitations(out, manOpt && manOpt.references);
     out = out.replace(/(\d+(?:\.\d+)?)%{2,}/g, "$1%");
+    out = out.replace(/\b(random-effects|fixed-effect)\s+(estimate|result|analysis|model)\s+(was|of)\s+(random-effects\s*\([^)]+\)|fixed-effect)/gi, "$4 $2 $3");
     out = out.replace(/\b([pP])\s*=\s*([<>]\s*\.\d+)/g, "$1 $2");
     return out;
   }
@@ -4417,12 +4418,31 @@
         copy.manifest = runObj.manifest || { measure: runObj.measure || "RR", level: 0.95 };
         return copy;
       }
+      function runHasParticipantCounts(runObj) {
+        var inps = (runObj && runObj.manifest && runObj.manifest.inputs) || [];
+        for (var ri = 0; ri < inps.length; ri++) {
+          var iv = (inps[ri] && inps[ri].values) || {};
+          var n1v = Number(iv.n1 != null ? iv.n1 : iv.total1);
+          var n2v = Number(iv.n2 != null ? iv.n2 : iv.total2);
+          if (isFinite(n1v) && isFinite(n2v) && n1v > 0 && n2v > 0) return true;
+        }
+        return false;
+      }
+      function latestMatchingRun(runObj) {
+        if (!runObj || !primaryRun || primaryRun.id === runObj.id) return runObj;
+        var mOld = runObj.measure || (runObj.manifest && runObj.manifest.measure) || "RR";
+        var mNew = primaryRun.measure || (primaryRun.manifest && primaryRun.manifest.measure) || "RR";
+        if (mOld === mNew && !runHasParticipantCounts(runObj) && runHasParticipantCounts(primaryRun)) {
+          return primaryRun;
+        }
+        return runObj;
+      }
       var gradeCandidates = {};
       var serverRows = Array.isArray(data.gradeServerRows) ? data.gradeServerRows : [];
       for (i = 0; i < serverRows.length; i++) {
         var sr = serverRows[i];
         if (!sr || !sr.runId) continue;
-        var matchedRun = runLookup[sr.runId];
+        var matchedRun = latestMatchingRun(runLookup[sr.runId]);
         var mRes = gradeRunResult(matchedRun);
         if (!matchedRun || !mRes) continue;
         var inpS = sr.input || {};
@@ -4444,7 +4464,7 @@
       for (i = 0; i < lKeys.length; i++) {
         var lk = lKeys[i];
         var la = localMap[lk];
-        var lRun = runLookup[lk];
+        var lRun = latestMatchingRun(runLookup[lk]);
         var lRes = gradeRunResult(lRun);
         if (!la || !lRun || !lRes || gradeCandidates[lRun.id]) continue;
         var doms = la.domains || {};
@@ -4462,10 +4482,60 @@
           upgrades: la.upgrades || {}
         };
       }
+      function isDefaultGradePlaceholder(cand) {
+        if (!cand) return true;
+        if (!/^(?:RR|OR|HR|MD|SMD|RD)\s+outcome$/i.test(String(cand.outcome || "").trim())) return false;
+        if (cand.baselineRisk != null) return false;
+        var dKeys = ["riskOfBias", "inconsistency", "indirectness", "imprecision", "publicationBias"];
+        for (var di = 0; di < dKeys.length; di++) {
+          var dom = cand[dKeys[di]];
+          if (dom && ((dom.level && dom.level !== "no") || String(dom.reason || "").trim())) return false;
+        }
+        var ups = cand.upgrades || {};
+        var uKeys = Object.keys(ups);
+        for (var ui = 0; ui < uKeys.length; ui++) {
+          var uo = ups[uKeys[ui]];
+          if (uo && ((uo.levels && Number(uo.levels) > 0) || String(uo.reason || "").trim())) return false;
+        }
+        return true;
+      }
+      function partialParticipantLabel(runObj, totalKnown) {
+        if (totalKnown == null || !runObj) return null;
+        var inputs = (runObj.manifest && runObj.manifest.inputs) || [];
+        var ex = runObj.excluded || [];
+        var exMap = {};
+        for (var ei = 0; ei < ex.length; ei++) {
+          var exItem = ex[ei];
+          exMap[String(exItem && typeof exItem === "object" ? exItem.id : exItem)] = true;
+        }
+        var analysed = 0, reported = 0;
+        for (var ii = 0; ii < inputs.length; ii++) {
+          var inp = inputs[ii];
+          if (!inp || exMap[String(inp.id)]) continue;
+          analysed++;
+          var v = inp.values || {};
+          var n1 = Number(v.n1 != null ? v.n1 : v.total1);
+          var n2 = Number(v.n2 != null ? v.n2 : v.total2);
+          if (isFinite(n1) && isFinite(n2) && n1 > 0 && n2 > 0) reported++;
+        }
+        if (reported > 0 && reported < analysed) {
+          return String(totalKnown) + " (" + reported + " of " + analysed + " trials)";
+        }
+        return String(totalKnown);
+      }
       var sofInputs = [];
       var cKeys = Object.keys(gradeCandidates);
+      var hasNamedGrade = false;
+      for (i = 0; i < cKeys.length; i++) {
+        if (!isDefaultGradePlaceholder(gradeCandidates[cKeys[i]])) { hasNamedGrade = true; break; }
+      }
+      var seenOutcomeKeys = {};
       for (i = 0; i < cKeys.length; i++) {
         var cand = gradeCandidates[cKeys[i]];
+        if (hasNamedGrade && isDefaultGradePlaceholder(cand)) continue;
+        var outKey = String(cand.outcome || "").trim().toLowerCase();
+        if (outKey && seenOutcomeKeys[outKey]) continue;
+        if (outKey) seenOutcomeKeys[outKey] = true;
         try {
           var assessed = gradeMod.assessOutcome({
             outcome: cand.outcome,
@@ -4492,9 +4562,12 @@
           var sofRows = [];
           for (i = 0; i < sofTable.rows.length; i++) {
             var srRow = sofTable.rows[i];
+            var pCell = srRow.participants == null
+              ? "Not reported"
+              : (partialParticipantLabel(sofInputs[i] && sofInputs[i].run, srRow.participants) || String(srRow.participants));
             sofRows.push([
               srRow.outcome,
-              srRow.participants == null ? "Not reported" : String(srRow.participants),
+              pCell,
               String(srRow.studies),
               srRow.relative ? srRow.relative.text : "-",
               srRow.absolute ? srRow.absolute.text : "Baseline risk not set",
@@ -4533,18 +4606,59 @@
 
   function fetchAllIncludedRecords(base) {
     if (!SMD.api || typeof SMD.api.request !== "function") return Promise.resolve([]);
-    var out = [];
-    function step(cursor, page) {
-      if (page > 5) return Promise.resolve(out);
-      var url = base + "/records?decision=include&limit=100" + (cursor ? ("&cursor=" + encodeURIComponent(cursor)) : "");
+    function fetchReports(cursor, page, acc) {
+      if (page >= 20) return Promise.resolve({ hasReportsApi: true, list: acc });
+      var url = base + "/reports?limit=100" + (cursor ? ("&cursor=" + encodeURIComponent(cursor)) : "");
       return SMD.api.request("GET", url).then(function (res) {
-        var list = (res && Array.isArray(res.records)) ? res.records : [];
-        for (var i = 0; i < list.length; i++) out.push(list[i]);
-        if (res && res.nextCursor && list.length) return step(res.nextCursor, page + 1);
-        return out;
-      }, function () { return out; });
+        if (!res || !Array.isArray(res.reports)) {
+          return { hasReportsApi: page > 0, list: acc };
+        }
+        var list = res.reports;
+        for (var i = 0; i < list.length; i++) acc.push(list[i]);
+        if (res.nextCursor && list.length) return fetchReports(res.nextCursor, page + 1, acc);
+        return { hasReportsApi: true, list: acc };
+      }, function () {
+        return { hasReportsApi: page > 0, list: acc };
+      });
     }
-    return step(null, 0);
+    return fetchReports(null, 0, []).then(function (repInfo) {
+      var includedMap = null;
+      var includedCount = 0;
+      if (repInfo.hasReportsApi) {
+        includedMap = {};
+        for (var ri = 0; ri < repInfo.list.length; ri++) {
+          var rep = repInfo.list[ri];
+          if (rep && rep.recordId && (rep.status === "included" || rep.studyId)) {
+            if (!includedMap[rep.recordId]) {
+              includedMap[rep.recordId] = true;
+              includedCount++;
+            }
+          }
+        }
+        if (includedCount === 0) return [];
+      }
+      var out = [];
+      var matchedCount = 0;
+      function step(cursor, page) {
+        if (page >= 20) return Promise.resolve(out);
+        var url = base + "/records?limit=100" + (cursor ? ("&cursor=" + encodeURIComponent(cursor)) : "");
+        return SMD.api.request("GET", url).then(function (res) {
+          var list = (res && Array.isArray(res.records)) ? res.records : [];
+          for (var i = 0; i < list.length; i++) {
+            var rec = list[i];
+            if (!rec) continue;
+            if (!includedMap || includedMap[rec.id]) {
+              out.push(rec);
+              matchedCount++;
+            }
+          }
+          if (includedMap && matchedCount >= includedCount) return out;
+          if (res && res.nextCursor && list.length) return step(res.nextCursor, page + 1);
+          return out;
+        }, function () { return out; });
+      }
+      return step(null, 0);
+    });
   }
 
   function rasterizeFigures(figureSvgs) {
@@ -4634,6 +4748,9 @@
             mergedRuns.push(localRuns[ri]);
           }
         }
+        mergedRuns.sort(function (a, b) {
+          return (Number(b && b.createdTs) || 0) - (Number(a && a.createdTs) || 0);
+        });
 
         var localGradeOutcomes = {};
         try {

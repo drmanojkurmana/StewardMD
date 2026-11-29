@@ -946,3 +946,157 @@ test("Plan10 pre-deploy polish: Call 1 keeps bare pooled CI numbers, manuscript 
   assert.equal(filled23a.items[0].status, "auto");
   assert.deepEqual(JSON.parse(JSON.stringify(filled23a.items[0].pointer)), { section: "Discussion", paragraph: 1 });
 });
+
+test("Plan10 final polish: 4/approximately + doubled model + %% collapse + GRADE SoF latest run + checklist section/paragraph alignment", { skip: SKIP }, async () => {
+  // 1. Server _ai_draft cleanup: 4/approximately -> 4 events & doubled model collapse
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", { title: "TXA SR", studyType: "systematic_review" });
+  const pid = created.project.id;
+  const db = env.RESEARCH_DB._db;
+  const now = Date.now();
+  db.prepare("INSERT INTO research_studies (id,project_id,label,measure,inputs_json,locator_json,quote,verified,verified_by,verified_at,version,created_by,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,1,'u-alice',?,1,'u-alice',?,?)")
+    .run("st_1", pid, "Gungorduk 2013", "RR", JSON.stringify({ effect: 0.266, ciLower: 0.09, ciUpper: 0.788 }), JSON.stringify({ citation: "Gungorduk 2013. PMID 23023559." }), "4, 1.8% vs 15, 6.8%", now, now, now);
+  db.prepare("INSERT INTO research_studies (id,project_id,label,measure,inputs_json,locator_json,quote,verified,verified_by,verified_at,version,created_by,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,1,'u-alice',?,1,'u-alice',?,?)")
+    .run("st_2", pid, "Sentilhes 2018", "RR", JSON.stringify({ events1: 156, n1: 1921, events2: 188, n2: 1918 }), JSON.stringify({ citation: "Sentilhes 2018. PMID 30134136." }), "156/1921 vs 188/1918", now, now, now);
+  db.prepare("INSERT INTO research_runs (id,project_id,measure,model,test,level,result_json,manifest_json,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .run("run_pol", pid, "RR", "random_reml", "knha", 0.95,
+      JSON.stringify({ model: "random_reml", test: "knha", pooled: { effect: Math.log(0.83), ciLower: Math.log(0.64), ciUpper: Math.log(1.07), p: 0.09 }, heterogeneity: { q: 4.4, df: 1, i2: 0, tau2: 0 }, weights: [10, 90] }),
+      JSON.stringify({ inputs: [{ id: "st_1", values: { effect: 0.266, ciLower: 0.09, ciUpper: 0.788 } }, { id: "st_2", values: { events1: 156, n1: 1921, events2: 188, n2: 1918 } }] }),
+      "u-alice", now);
+  llmResponder = async () => JSON.stringify({
+    title: "TXA SR",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "The pooled random-effects estimate was {{run:run_pol.model}} RR {{run:run_pol.estimate}} (95% CI {{run:run_pol.ciLower}} to {{run:run_pol.ciUpper}})." },
+      { id: "introduction", heading: "Introduction", text: "Intro [@st_1] [@st_2]." },
+      { id: "methods", heading: "Methods", text: "Methods." },
+      { id: "results", heading: "Results", text: "Trial counts were 156/1921 vs 188/1918 [@st_2] and 4/approximately versus 15/approximately [@st_1]. The random-effects result was {{run:run_pol.model}} RR {{run:run_pol.estimate}} (95% CI {{run:run_pol.ciLower}} to {{run:run_pol.ciUpper}})." },
+      { id: "discussion", heading: "Discussion", text: "Discussion [@st_1]." },
+    ],
+  });
+  const dr = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", { task: "manuscript_draft", input: { studyType: "systematic_review" } });
+  assert.equal(dr.http, 200);
+  const absRaw = dr.draft.sections.find((s) => s.id === "abstract").text;
+  const resRaw = dr.draft.sections.find((s) => s.id === "results").text;
+  assert.doesNotMatch(resRaw, /approximately/i);
+  assert.match(resRaw, /4 events versus 15 events/);
+  assert.doesNotMatch(absRaw, /random-effects estimate was \{\{run:run_pol\.model\}\}/i);
+
+  // 2. Checklist screen resolveChecklistText collapses 0.0%% and doubled model phrasing
+  const scCtx = { window: {}, console, setTimeout, clearTimeout, document: { querySelector: () => null, getElementById: () => null } };
+  scCtx.window = scCtx; scCtx.globalThis = scCtx;
+  scCtx.SMD = { screens: {}, store: { getState: () => ({}), getActiveProject: () => null }, p2: {}, api: {} };
+  scCtx.SMD_RESEARCH = scCtx.SMD;
+  createContext(scCtx);
+  runInContext(read("research-screen-checklist.js"), scCtx, { filename: "research-screen-checklist.js" });
+  const resolved = scCtx.SMD.screens.checklist._resolveChecklistText(
+    "The pooled random-effects estimate was {{run:r1.model}} RR 0.83, I2 {{run:r1.i2}}%%.",
+    { "r1.model": { value: "random_reml", formatted: "random-effects (REML)" }, "r1.i2": { value: 0, formatted: "0.0%" } },
+    []
+  );
+  assert.equal(resolved, "The pooled random-effects (REML) estimate was RR 0.83, I2 0.0%.");
+
+  // 3. GRADE SoF upgrades older run without counts to latest primaryRun with partial counts
+  const GRADE = (await import("../research-grade.js")).default;
+  const manCtx = {
+    window: null, console, setTimeout, clearTimeout,
+    document: { getElementById: () => null, createElement: () => ({ style: {}, setAttribute() {}, appendChild() {} }), head: { appendChild() {} }, addEventListener() {}, removeEventListener() {} },
+    navigator: {}, localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    SMD_RESEARCH_GRADE: GRADE,
+    SMD: { screens: {}, store: { getActiveProject: () => null, getProject: () => null, getState: () => ({}) }, p2: {}, api: {}, ai: { state: () => ({}), barHtml: () => "", noteHtml: () => "", bind() {}, clearNote() {} } },
+  };
+  manCtx.window = manCtx; manCtx.globalThis = manCtx; manCtx.SMD_RESEARCH = manCtx.SMD;
+  createContext(manCtx);
+  runInContext(read("research-screen-manuscript.js"), manCtx, { filename: "research-screen-manuscript.js" });
+  const spec = manCtx.SMD.screens.manuscript._buildSrDocxSpec({
+    studies: [],
+    includedRecords: [],
+    runs: [
+      {
+        id: "run_new", measure: "RR", model: "random_reml", createdTs: 2000,
+        manifest: { measure: "RR", model: "random_reml", inputs: [{ id: "s1", values: { effect: 0.266, ciLower: 0.09, ciUpper: 0.788 } }, { id: "s2", values: { events1: 156, n1: 1921, events2: 188, n2: 1918 } }] },
+        result: { pooled: { effect: Math.log(0.83), ciLower: Math.log(0.64), ciUpper: Math.log(1.07) }, heterogeneity: { i2: 0 }, weights: [10, 90] },
+      },
+      {
+        id: "run_old", measure: "RR", model: "random_reml", createdTs: 1000,
+        manifest: { measure: "RR", model: "random_reml", inputs: [{ id: "s1", values: { effect: 0.266, ciLower: 0.09, ciUpper: 0.788 } }, { id: "s2", values: { effect: 0.83, ciLower: 0.68, ciUpper: 1.01 } }] },
+        result: { pooled: { effect: Math.log(0.83), ciLower: Math.log(0.64), ciUpper: Math.log(1.07) }, heterogeneity: { i2: 0 }, weights: [10, 90] },
+      },
+    ],
+    gradeServerRows: [{ runId: "run_old", outcome: "PPH >= 500 mL", design: "rct", input: { imprecision: { level: "serious", reason: "CI crosses null", by: "clinician" } } }],
+  });
+  const gradeTbl = spec.tables.find((t) => t.id === "grade");
+  assert.ok(gradeTbl && gradeTbl.rows.length === 1);
+  assert.equal(gradeTbl.rows[0][1], "3839 (1 of 2 trials)");
+
+  // 4. Checklist section/paragraph alignment for PRISMA 20b/22/23b/23c/23d & STROBE 13b*/16a/19
+  const chkCtx = { window: {}, console };
+  chkCtx.window = chkCtx; chkCtx.globalThis = chkCtx;
+  createContext(chkCtx);
+  runInContext(read("research-checklist.js"), chkCtx, { filename: "research-checklist.js" });
+  const CHECK = chkCtx.SMD_RESEARCH_CHECKLIST;
+
+  const prismaGuide = {
+    id: "prisma2020", name: "PRISMA 2020",
+    sections: [
+      { title: "Results", items: [
+        { num: "20b", topic: "Results of syntheses", text: "Present results of all statistical syntheses conducted.", projectField: "analysis" },
+        { num: "22", topic: "Certainty of evidence", text: "Present assessments of certainty in the body of evidence.", projectField: "grade" },
+      ] },
+      { title: "Discussion", items: [
+        { num: "23b", topic: "Discussion", text: "Discuss any limitations of the evidence included in the review.", projectField: "manuscript" },
+        { num: "23c", topic: "Discussion", text: "Discuss any limitations of the review processes used.", projectField: "manuscript" },
+        { num: "23d", topic: "Discussion", text: "Discuss implications of the results for practice, policy, and future research.", projectField: "manuscript" },
+      ] },
+    ],
+  };
+  const prismaSnap = {
+    runs: [{ id: "r1", measure: "RR", effect: 0.83, ciLower: 0.64, ciUpper: 1.07, i2: 0, tau2: 0, q: 4.4 }],
+    grade: [{ outcome: "PPH", certainty: "Moderate", downgrades: [{ domain: "imprecision" }] }],
+    manuscript: {
+      sections: [
+        { heading: "Abstract", text: "Results: GRADE certainty was moderate, downgraded for imprecision." },
+        { heading: "Methods", text: "Meta-analysis used REML and heterogeneity was assessed." },
+        { heading: "Results", text: "Pooled RR was 0.83 (95% CI 0.64 to 1.07).\nGRADE certainty for PPH was moderate." },
+        { heading: "Discussion", text: "Main findings showed RR 0.83 with serious imprecision.\nImportant limitations remain: participant totals were unavailable for one trial.\nThe absence of small-study tests reflects k < 10 and publication bias cannot be excluded.\nFor clinical practice, future trials should be adequately powered." },
+      ],
+    },
+  };
+  const pOut = CHECK.fill(prismaGuide, prismaSnap);
+  assert.equal(pOut.items[0].pointer.section, "Results");
+  assert.equal(pOut.items[1].pointer.section, "Results");
+  assert.equal(pOut.items[2].status, "auto");
+  assert.equal(pOut.items[2].pointer.paragraph, 1);
+  assert.equal(pOut.items[3].status, "auto");
+  assert.equal(pOut.items[3].pointer.paragraph, 2);
+  assert.equal(pOut.items[4].status, "auto");
+  assert.equal(pOut.items[4].pointer.paragraph, 3);
+
+  const strobeGuide = {
+    id: "strobe", name: "STROBE",
+    sections: [
+      { title: "Results", items: [
+        { num: "13b*", topic: "Participants", text: "Give reasons for non-participation at each stage.", projectField: "manuscript" },
+        { num: "16a", topic: "Main results", text: "Give unadjusted estimates and confounder-adjusted estimates.", projectField: "manuscript" },
+      ] },
+      { title: "Discussion", items: [
+        { num: "19", topic: "Limitations", text: "Discuss limitations of the study.", projectField: "manuscript" },
+      ] },
+    ],
+  };
+  const strobeSnap = {
+    manuscript: {
+      sections: [
+        { heading: "Methods", text: "Cohort design methods paragraph with retrospective data.\nVariables and outcomes definitions paragraph." },
+        { heading: "Results", text: "Participants and follow-up: 299 adults analysed with zero exclusions.\nRegression results: Logistic and Cox unadjusted OR 1.05 and adjusted OR 1.05 (95% CI 1.03 to 1.08)." },
+        { heading: "Discussion", text: "In this retrospective cohort of 299 adults, age predicted death.\nImportant limitations remain: retrospective data lacked setting and enrolment dates." },
+      ],
+    },
+  };
+  const sOut = CHECK.fill(strobeGuide, strobeSnap);
+  assert.match(sOut.items[0].filled, /^Not applicable:/);
+  assert.equal(sOut.items[0].pointer.section, "Results");
+  assert.match(sOut.items[1].filled, /^Regression results:/);
+  assert.equal(sOut.items[1].pointer.paragraph, 1);
+  assert.match(sOut.items[2].filled, /^Important limitations remain:/);
+  assert.equal(sOut.items[2].pointer.paragraph, 1);
+});

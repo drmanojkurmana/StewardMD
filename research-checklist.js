@@ -187,10 +187,28 @@
   function normKey(s) { return low(s).replace(/[^a-z0-9]+/g, " ").replace(/^\s+|\s+$/g, ""); }
 
   function paragraphsOf(section) {
-    var raw, chunks, out, i, t;
+    var raw, chunks, out, i, t, lineChunks, sumLen, avgLen;
     if (!section) return [];
     if (isArr(section.paragraphs)) raw = section.paragraphs;
-    else if (section.text != null) raw = String(section.text).split(/\n\s*\n/);
+    else if (section.text != null) {
+      raw = String(section.text).split(/\n\s*\n/);
+      if (raw.length === 1 && String(section.text).indexOf("\n") !== -1 && !/^(?:references|appendix)\b/i.test(trim(section.heading || ""))) {
+        lineChunks = String(section.text).split(/\n+/);
+        sumLen = 0;
+        out = [];
+        for (i = 0; i < lineChunks.length; i++) {
+          t = trim(lineChunks[i]);
+          if (t) {
+            out.push(t);
+            sumLen += t.length;
+          }
+        }
+        avgLen = out.length ? (sumLen / out.length) : 0;
+        if (out.length >= 2 && avgLen >= 40 && !(/^\d+\.\s/.test(out[0]) && /^\d+\.\s/.test(out[1]))) {
+          raw = out;
+        }
+      }
+    }
     else if (section.body != null) raw = String(section.body).split(/\n\s*\n/);
     else raw = [];
     out = [];
@@ -676,17 +694,24 @@
 
   function scorePointer(view, item, packed) {
     var hints = FIELD_HINTS[item.projectField] || [];
+    var targets = sectionTargetsForItem(item);
     var topic = normKey(item.topic);
     var topicWords = topic.split(" ");
     var evidence = tokensOf((packed.filled || "") + " " + (packed.evidence || []).join(" "));
     var best = null, bestScore = 0;
-    var si, pi, sec, para, score, h, i, blob, hits;
+    var si, pi, sec, para, score, h, i, blob, hits, targetHit;
     for (si = 0; si < view.manuscript.length; si++) {
       sec = view.manuscript[si];
       h = normKey(sec.heading);
+      targetHit = false;
+      for (i = 0; i < targets.length; i++) {
+        if (h === targets[i] || h.indexOf(targets[i]) !== -1) { targetHit = true; break; }
+      }
       for (pi = 0; pi < sec.paragraphs.length; pi++) {
         para = low(sec.paragraphs[pi]);
         score = 0;
+        if (targetHit) score += 12;
+        else if (targets.length && h === "abstract" && targets.indexOf("abstract") < 0) score -= 6;
         if (topic && h === topic) score += 10;
         for (i = 0; i < hints.length; i++) {
           if (h.indexOf(hints[i]) !== -1) score += 4;
@@ -1176,11 +1201,12 @@
     return pack("partial", "", gaps);
   }
 
-  function fillDiscussion(view, needles, gap) {
+  function fillDiscussion(view, needles, gap, fallbackNeedles) {
     var found = findHeading(view, ["discussion"]);
     var hit;
     if (!found) return pack("missing", "", ["No discussion section was found."]);
     hit = findPara(found.section, needles);
+    if (hit < 0 && fallbackNeedles && fallbackNeedles.length) hit = findPara(found.section, fallbackNeedles);
     if (hit >= 0) return pack("auto", found.section.paragraphs[hit], ["Matched a discussion paragraph."], ptr(found, hit));
     return pack("partial", "", [gap], null);
   }
@@ -1283,9 +1309,9 @@
     "21": function (v) { return fillPair(v, "reportingBias", "Reporting bias", "result"); },
     "22": function (v) { return fillGradeResults(v); },
     "23a": function (v) { return fillDiscussion(v, ["other evidence", "in the light of", "prior stud", "prior review", "prior cochrane", "cochrane review", "prior meta-analys", "previous stud", "previous trial", "previous review", "previous meta-analys", "earlier trial", "earlier stud", "earlier review", "earlier cochrane", "existing evidence", "existing literature", "consistent with", "in contrast to", "published literature", "meta-analyses"], "Discussion is present. The comparison with other evidence was not located."); },
-    "23b": function (v) { return fillDiscussion(v, ["limitations of the included", "limitations of the evidence", "limitations of the primary", "risk of bias", "heterogeneity", "imprecision", "inconsistency", "indirectness", "truncated", "small number of trials"], "Discussion is present. Limitations of the included evidence were not located."); },
-    "23c": function (v) { return fillDiscussion(v, ["limitations of the review", "limitations of our methods", "limitations of our review", "review limitations", "review-level", "review methods", "review process", "search strategy", "fewer than 10", "k < 10", "databases were searched", "publication bias could not", "publication bias was not", "single-reviewer"], "Discussion is present. Limitations of the review methods were not located."); },
-    "23d": function (v) { return fillDiscussion(v, ["future research", "implications for", "clinical practice", "clinical decision", "policy", "adequately powered", "further trial", "future trials", "larger trials", "large-scale trials", "further studies", "warranted"], "Discussion is present. Implications were not located."); },
+    "23b": function (v) { return fillDiscussion(v, ["important limitations", "limitations remain", "limitations of the included", "limitations of the evidence", "limitations of the primary", "participant totals were unavailable"], "Discussion is present. Limitations of the included evidence were not located.", ["risk of bias", "heterogeneity", "imprecision", "inconsistency", "indirectness", "truncated", "small number of trials"]); },
+    "23c": function (v) { return fillDiscussion(v, ["limitations of the review", "limitations of our methods", "limitations of our review", "review limitations", "review-level", "review methods", "review process", "small-study tests", "publication bias is absent", "reporting bias cannot", "did not contribute to the primary", "funnel-plot asymmetry and egger regression were not assessed"], "Discussion is present. Limitations of the review methods were not located.", ["fewer than 10", "k < 10", "databases were searched", "search strategy", "single-reviewer", "important limitations", "limitations remain"]); },
+    "23d": function (v) { return fillDiscussion(v, ["for clinical practice", "future trials", "future research", "implications for", "clinical decision", "clinical practice"], "Discussion is present. Implications were not located.", ["policy", "adequately powered", "further trial", "larger trials", "large-scale trials", "further studies", "warranted"]); },
     "24a": function (v) { return fillRegistration(v); },
     "24b": function (v) { return fillAccess(v); },
     "24c": function (v) { return fillAmendments(v); },
@@ -1444,7 +1470,12 @@
   }
 
   function strobeNotApplicable(view, reason, preferredHeadings) {
-    var found = findHeading(view, preferredHeadings || ["methods", "results"]);
+    var hs = preferredHeadings || ["methods", "results"];
+    var found = null, i;
+    for (i = 0; i < hs.length; i++) {
+      found = findStrobeHeading(view, [hs[i]]);
+      if (found && found.section.paragraphs.length) break;
+    }
     return pack("auto", "Not applicable: " + reason, [reason], found && found.section.paragraphs.length ? ptr(found, 0) : null);
   }
 
@@ -1676,7 +1707,9 @@
       return strobeMatchSection(view, ["discussion", "conclusion"], ["key result", "main finding", "in this", "associated with", "retrospective"], true, "Key results summarized in Discussion.") || genericManuscript(view, item);
     }
     if (num === "19") {
-      return strobeMatchSection(view, ["discussion"], ["limitation", "retrospective", "confound", "missing", "bias"], true, "Limitations discussed in Discussion.") || genericManuscript(view, item);
+      return strobeMatchSection(view, ["discussion"], ["important limitations", "limitations remain", "limitation"], false, "Limitations discussed in Discussion.") ||
+        strobeMatchSection(view, ["discussion"], ["residual confounding", "selection and measurement bias", "bias", "confound"], true, "Limitations discussed in Discussion.", item) ||
+        genericManuscript(view, item);
     }
     if (num === "20") {
       return strobeMatchSection(view, ["discussion", "conclusion"], ["interpret", "causal", "cautious", "prior", "previous", "evidence", "observational"], true, "Interpretation reported in Discussion.") || genericManuscript(view, item);
