@@ -743,7 +743,12 @@
         createdAt: project.createdAt, studies: byGroup[g].studies
       };
       res = run(sub);
-      results.push({ group: byGroup[g].group, k: inc, result: res });
+      results.push({
+        group: byGroup[g].group,
+        k: inc,
+        ids: byGroup[g].studies.map(function (s2) { return s2.id; }),
+        result: res
+      });
     }
     sumW = 0; sumWY = 0;
     for (i = 0; i < results.length; i++) {

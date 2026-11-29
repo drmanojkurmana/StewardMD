@@ -28,6 +28,74 @@
     return Number(n).toFixed(digits);
   }
 
+  function clippedNum(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, Number(v)));
+  }
+
+  function numOpt(v, fallback) {
+    var n = Number(v);
+    return isFinite(n) && n > 0 ? n : fallback;
+  }
+
+  /* Journal-safe palettes. "default" is the StewardMD ink/teal pair;
+   * "greyscale" survives black-and-white print; "colourblind" uses
+   * Okabe-Ito blue/orange/green. Callers may override any entry with opts.colors. */
+  var PALETTES = {
+    default: {
+      light: { bg: "#ffffff", text: "#12202a", muted: "#64748b", line: "#e2e8f0", nullLine: "#94a3b8", poolLine: "#111c44", axis: "#475569", ci: "#12202a", box: "#111c44", diamondFill: "#111c44", diamondStroke: "#0a1230", piBar: "#b45309" },
+      dark: { bg: "#0f172a", text: "#f1f5f9", muted: "#94a3b8", line: "#334155", nullLine: "#64748b", poolLine: "#2dd4bf", axis: "#64748b", ci: "#f1f5f9", box: "#14b8a6", diamondFill: "#14b8a6", diamondStroke: "#2dd4bf", piBar: "#fbbf24" }
+    },
+    greyscale: {
+      light: { bg: "#ffffff", text: "#111111", muted: "#555555", line: "#d4d4d4", nullLine: "#777777", poolLine: "#000000", axis: "#333333", ci: "#111111", box: "#000000", diamondFill: "#000000", diamondStroke: "#000000", piBar: "#555555" },
+      dark: { bg: "#111111", text: "#f5f5f5", muted: "#bdbdbd", line: "#3a3a3a", nullLine: "#888888", poolLine: "#ffffff", axis: "#bbbbbb", ci: "#f5f5f5", box: "#ffffff", diamondFill: "#ffffff", diamondStroke: "#ffffff", piBar: "#cccccc" }
+    },
+    colourblind: {
+      light: { bg: "#ffffff", text: "#12202a", muted: "#5a5a5a", line: "#e2e8f0", nullLine: "#666666", poolLine: "#000000", axis: "#444444", ci: "#111111", box: "#0072B2", diamondFill: "#009E73", diamondStroke: "#006644", piBar: "#E69F00" },
+      dark: { bg: "#0f172a", text: "#f1f5f9", muted: "#a8b3c2", line: "#334155", nullLine: "#94a3b8", poolLine: "#56B4E9", axis: "#94a3b8", ci: "#f1f5f9", box: "#56B4E9", diamondFill: "#009E73", diamondStroke: "#34d399", piBar: "#E69F00" }
+    }
+  };
+
+  function paletteName(name) {
+    var n = String(name || "default").toLowerCase();
+    if (n === "colorblind" || n === "color-blind" || n === "colour-blind safe" || n === "colourblind-safe") return "colourblind";
+    if (n === "grey" || n === "grayscale" || n === "greyscale") return "greyscale";
+    return PALETTES[n] ? n : "default";
+  }
+
+  function resolveColors(opts, isDark, extra) {
+    var base = PALETTES[paletteName(opts.palette)][isDark ? "dark" : "light"];
+    var out = {}, k;
+    for (k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+    out.bg = opts.transparentBg ? "none" : out.bg;
+    if (extra) for (k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) {
+      out[k] = (k === "bg" && opts.transparentBg) ? "none" : extra[k];
+    }
+    if (opts.colors) for (k in opts.colors) if (Object.prototype.hasOwnProperty.call(opts.colors, k)) {
+      out[k] = (k === "bg" && opts.transparentBg) ? "none" : opts.colors[k];
+    }
+    return out;
+  }
+
+  /* Normalise either the engine subgroup() object or a plain array of
+   * {group, k, ids, result}. Returns null when there are no subgroups. */
+  function groupList(run, opts) {
+    var raw = opts.subgroups || run.subgroups;
+    if (!raw) return null;
+    var groups = raw.groups || (Object.prototype.toString.call(raw) === "[object Array]" ? raw : null);
+    if (!groups || !groups.length) return null;
+    var out = [], i, g, ids, j;
+    for (i = 0; i < groups.length; i++) {
+      g = groups[i] || {};
+      ids = g.ids;
+      if (!ids && g.result && g.result.manifest && g.result.manifest.inputs) {
+        ids = [];
+        for (j = 0; j < g.result.manifest.inputs.length; j++) ids.push(g.result.manifest.inputs[j].id);
+      }
+      out.push({ group: g.group != null ? String(g.group) : "Group " + (i + 1), k: g.k, ids: ids || [], result: g.result || g });
+    }
+    return out;
+  }
+
   /* =========================================================================
    * 1. FOREST PLOT: forestSvg(run, opts)
    * ========================================================================= */
@@ -45,33 +113,12 @@
     var themeName = opts.theme === "dark" ? "dark" : "light";
     var isDark = themeName === "dark";
 
-    var colors = isDark ? {
-      bg: opts.transparentBg ? "none" : "#0f172a",
-      text: "#f1f5f9",
-      muted: "#94a3b8",
-      line: "#334155",
-      nullLine: "#64748b",
-      poolLine: "#2dd4bf",
-      axis: "#64748b",
-      ci: "#f1f5f9",
-      box: "#14b8a6",
-      diamondFill: "#14b8a6",
-      diamondStroke: "#2dd4bf",
-      piBar: "#fbbf24"
-    } : {
-      bg: opts.transparentBg ? "none" : "#ffffff",
-      text: "#12202a",
-      muted: "#64748b",
-      line: "#e2e8f0",
-      nullLine: "#94a3b8",
-      poolLine: "#111c44",
-      axis: "#475569",
-      ci: "#12202a",
-      box: "#111c44",
-      diamondFill: "#111c44",
-      diamondStroke: "#0a1230",
-      piBar: "#b45309"
-    };
+    var colors = resolveColors(opts, isDark);
+    var fontSize = numOpt(opts.fontSize, 12);
+    var decimals = opts.decimals != null && isFinite(Number(opts.decimals)) ? Math.max(0, Math.min(6, Number(opts.decimals))) : 2;
+    var groups = groupList(run, opts);
+    var groupSource = opts.subgroups || run.subgroups;
+    var betweenTest = (groupSource && groupSource.between) || (run.subgroups && run.subgroups.between) || null;
 
     var rawStudies = opts.studies || run.studies || manifest.studies || manifest.inputs || [];
     var weights = run.weights || [];
@@ -178,31 +225,76 @@
       });
     }
 
-    // Pooled estimate handling
-    var pooledPt = null, pooledLo = null, pooledHi = null;
-    if (run.pooled) {
+    // Pooled estimate handling. Engine ratio estimates are on the log scale;
+    // pre-scaled run objects keep display-scale ratios. Never re-exponentiate twice.
+    function displayPooled(pooled, engineFlag) {
+      if (!pooled) return null;
       if (isRatio) {
-        if (run.pooled.ciLower < 0 || run.pooled.effect < 0 || manifest.engine) {
-          pooledPt = Math.exp(run.pooled.effect);
-          pooledLo = Math.exp(run.pooled.ciLower);
-          pooledHi = Math.exp(run.pooled.ciUpper);
-        } else {
-          pooledPt = run.pooled.effect;
-          pooledLo = run.pooled.ciLower;
-          pooledHi = run.pooled.ciUpper;
+        if (pooled.ciLower < 0 || pooled.effect < 0 || engineFlag) {
+          return { pt: Math.exp(pooled.effect), lo: Math.exp(pooled.ciLower), hi: Math.exp(pooled.ciUpper) };
         }
-      } else {
-        pooledPt = run.pooled.effect;
-        pooledLo = run.pooled.ciLower;
-        pooledHi = run.pooled.ciUpper;
+        return { pt: pooled.effect, lo: pooled.ciLower, hi: pooled.ciUpper };
       }
+      return { pt: pooled.effect, lo: pooled.ciLower, hi: pooled.ciUpper };
     }
+
+    var pooled = displayPooled(run.pooled, !!manifest.engine);
+    var pooledPt = pooled ? pooled.pt : null;
+    var pooledLo = pooled ? pooled.lo : null;
+    var pooledHi = pooled ? pooled.hi : null;
 
     // Prediction interval handling
     var predLo = null, predHi = null;
     if (run.predictionInterval && run.predictionInterval.lower != null && run.predictionInterval.upper != null) {
       predLo = isRatio ? Math.exp(run.predictionInterval.lower) : run.predictionInterval.lower;
       predHi = isRatio ? Math.exp(run.predictionInterval.upper) : run.predictionInterval.upper;
+    }
+
+    // Subgroup results: heading, member studies, subgroup diamond, in order.
+    var groupsDisplay = null;
+    if (groups) {
+      groupsDisplay = [];
+      for (var gi = 0; gi < groups.length; gi++) {
+        var gd = displayPooled(groups[gi].result && groups[gi].result.pooled,
+          !!(groups[gi].result && groups[gi].result.manifest && groups[gi].result.manifest.engine));
+        groupsDisplay.push({
+          label: groups[gi].group,
+          k: groups[gi].k,
+          ids: groups[gi].ids,
+          pt: gd ? gd.pt : null,
+          lo: gd ? gd.lo : null,
+          hi: gd ? gd.hi : null
+        });
+      }
+    }
+
+    // One ordered render list so study rows, subgroup headings, subgroup
+    // diamonds and the overall summary share one y-coordinate system.
+    var items = [];
+    if (groupsDisplay) {
+      var idIndex = {}, usedRow = {}, ri, gj, id, rowIdx;
+      for (ri = 0; ri < rows.length; ri++) {
+        var rowId = rows[ri].study && rows[ri].study.id != null ? String(rows[ri].study.id) : String(ri);
+        idIndex[rowId] = ri;
+      }
+      for (gj = 0; gj < groupsDisplay.length; gj++) {
+        var g = groupsDisplay[gj];
+        items.push({ type: "group", label: g.label, k: g.k });
+        for (var gk = 0; gk < g.ids.length; gk++) {
+          id = String(g.ids[gk]);
+          rowIdx = idIndex[id];
+          if (rowIdx != null && !usedRow[rowIdx]) {
+            items.push({ type: "study", row: rows[rowIdx], indent: true });
+            usedRow[rowIdx] = true;
+          }
+        }
+        items.push({ type: "subtotal", group: g });
+      }
+      for (ri = 0; ri < rows.length; ri++) {
+        if (!usedRow[ri]) items.push({ type: "study", row: rows[ri], indent: false });
+      }
+    } else {
+      for (var ri2 = 0; ri2 < rows.length; ri2++) items.push({ type: "study", row: rows[ri2], indent: false });
     }
 
     // Determine coordinate scale bounds
@@ -214,6 +306,12 @@
         if (r.effHi != null && r.effHi > maxVal) maxVal = r.effHi;
         if (r.effPt < minVal) minVal = r.effPt;
         if (r.effPt > maxVal) maxVal = r.effPt;
+      }
+    }
+    if (groupsDisplay) {
+      for (var gb = 0; gb < groupsDisplay.length; gb++) {
+        if (groupsDisplay[gb].lo != null && groupsDisplay[gb].lo < minVal) minVal = groupsDisplay[gb].lo;
+        if (groupsDisplay[gb].hi != null && groupsDisplay[gb].hi > maxVal) maxVal = groupsDisplay[gb].hi;
       }
     }
 
@@ -248,8 +346,9 @@
     var topPadding = opts.topPadding || 65;
     var hasPI = predLo != null && predHi != null;
     var hasHet = !!(run.heterogeneity);
-    var bottomPadding = 90 + (hasPI ? 24 : 0) + (hasHet ? 24 : 0);
-    var totalHeight = opts.height || (topPadding + (rows.length * rowHeight) + bottomPadding);
+    var hasBetween = !!betweenTest;
+    var bottomPadding = 90 + (hasPI ? 24 : 0) + (hasHet ? 24 : 0) + (hasBetween ? 22 : 0);
+    var totalHeight = opts.height || (topPadding + (items.length * rowHeight) + bottomPadding);
 
     var colStudyX = 15;
     var colDataX = 215;
@@ -276,20 +375,22 @@
     var pooledX = pooledPt != null ? xCoord(pooledPt) : null;
 
     var svg = [];
-    svg.push('<svg class="smd-forest-svg" viewBox="0 0 ' + totalWidth + ' ' + totalHeight + '" width="' + totalWidth + '" height="' + totalHeight + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('<svg class="smd-forest-svg rmd-forest-svg" viewBox="0 0 ' + totalWidth + ' ' + totalHeight + '" width="' + totalWidth + '" height="' + totalHeight + '" xmlns="http://www.w3.org/2000/svg">');
     svg.push('  <!-- 300-dpi equivalent publication vector graphic -->');
     svg.push('  <style>');
     svg.push('    .rf-bg { fill: ' + colors.bg + '; }');
-    svg.push('    .rf-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: ' + colors.text + '; }');
-    svg.push('    .rf-hdr { font-weight: 600; font-size: 11.5px; fill: ' + colors.muted + '; text-transform: uppercase; letter-spacing: 0.04em; }');
+    svg.push('    .rf-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: ' + fontSize + 'px; fill: ' + colors.text + '; }');
+    svg.push('    .rf-hdr { font-weight: 600; font-size: ' + (fontSize - 0.5) + 'px; fill: ' + colors.muted + '; text-transform: uppercase; letter-spacing: 0.04em; }');
     svg.push('    .rf-bold { font-weight: 600; }');
-    svg.push('    .rf-mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.5px; }');
+    svg.push('    .rf-mono { font-family: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Monaco, Consolas, monospace; font-size: ' + (fontSize - 0.5) + 'px; }');
     svg.push('    .rf-null-line { stroke: ' + colors.nullLine + '; stroke-width: 1.5; stroke-dasharray: 4,3; }');
     svg.push('    .rf-pool-line { stroke: ' + colors.poolLine + '; stroke-width: 1.2; stroke-dasharray: 2,2; opacity: 0.65; }');
     svg.push('    .rf-axis-line { stroke: ' + colors.axis + '; stroke-width: 1.2; }');
     svg.push('    .rf-ci-line { stroke: ' + colors.ci + '; stroke-width: 1.8; stroke-linecap: round; }');
     svg.push('    .rf-box { fill: ' + colors.box + '; }');
     svg.push('    .rf-diamond { fill: ' + colors.diamondFill + '; stroke: ' + colors.diamondStroke + '; stroke-width: 1.2; }');
+    svg.push('    .rf-subdiamond { fill: none; stroke: ' + colors.diamondStroke + '; stroke-width: 1.6; }');
+    svg.push('    .rf-group { fill: ' + colors.text + '; font-weight: 600; }');
     svg.push('    .rf-pibar { stroke: ' + colors.piBar + '; stroke-width: 2.2; stroke-linecap: square; }');
     svg.push('  </style>');
 
@@ -315,23 +416,40 @@
 
     // Reference lines
     var plotTopY = topPadding - 10;
-    var plotBottomY = topPadding + (rows.length * rowHeight) + 16;
+    var plotBottomY = topPadding + (items.length * rowHeight) + 16;
     svg.push('  <line x1="' + nullX + '" y1="' + plotTopY + '" x2="' + nullX + '" y2="' + plotBottomY + '" class="rf-null-line" />');
 
     if (pooledX != null) {
       svg.push('  <line x1="' + pooledX + '" y1="' + plotTopY + '" x2="' + pooledX + '" y2="' + (plotBottomY + 22) + '" class="rf-pool-line" />');
     }
 
-    // Study Rows
-    for (var k = 0; k < rows.length; k++) {
-      var row = rows[k];
+    // Ordered study, subgroup-heading and subgroup-diamond rows.
+    for (var k = 0; k < items.length; k++) {
+      var item = items[k];
       var y = topPadding + (k * rowHeight);
+      if (item.type === "group") {
+        svg.push('  <text x="' + colStudyX + '" y="' + (y + 4) + '" class="rf-text rf-group" fill="' + colors.text + '">' + esc(item.label) + (item.k != null ? ' (k=' + item.k + ')' : '') + '</text>');
+        svg.push('  <line x1="' + colStudyX + '" y1="' + (y + 9) + '" x2="' + (totalWidth - 15) + '" y2="' + (y + 9) + '" stroke="' + colors.line + '" stroke-width="0.8" />');
+        continue;
+      }
+      if (item.type === "subtotal") {
+        var sg = item.group;
+        svg.push('  <text x="' + (colStudyX + 12) + '" y="' + (y + 4) + '" class="rf-text rf-bold">' + esc("Subtotal " + sg.label) + '</text>');
+        if (sg.pt != null && sg.lo != null && sg.hi != null) {
+          svg.push('  <text x="' + colEffectX + '" y="' + (y + 4) + '" class="rf-text rf-mono rf-bold">' + esc(fmtNum(sg.pt, decimals) + " [" + fmtNum(sg.lo, decimals) + ", " + fmtNum(sg.hi, decimals) + "]") + '</text>');
+          var sdL = xCoord(sg.lo), sdR = xCoord(sg.hi), sdC = xCoord(sg.pt);
+          svg.push('  <polygon points="' + sdL + ',' + y + ' ' + sdC + ',' + (y - 6) + ' ' + sdR + ',' + y + ' ' + sdC + ',' + (y + 6) + '" class="rf-subdiamond" />');
+        }
+        continue;
+      }
 
-      svg.push('  <text x="' + colStudyX + '" y="' + (y + 4) + '" class="rf-text rf-bold">' + esc(row.label) + '</text>');
+      var row = item.row;
+      var labelX = item.indent ? colStudyX + 12 : colStudyX;
+      svg.push('  <text x="' + labelX + '" y="' + (y + 4) + '" class="rf-text rf-bold">' + esc(row.label) + '</text>');
       svg.push('  <text x="' + colDataX + '" y="' + (y + 4) + '" class="rf-text rf-mono">' + esc(row.dataStr) + '</text>');
 
       if (!row.excluded && row.effPt != null && isFinite(row.effPt)) {
-        var effStr = fmtNum(row.effPt, 2) + " [" + fmtNum(row.effLo, 2) + ", " + fmtNum(row.effHi, 2) + "]";
+        var effStr = fmtNum(row.effPt, decimals) + " [" + fmtNum(row.effLo, decimals) + ", " + fmtNum(row.effHi, decimals) + "]";
         svg.push('  <text x="' + colEffectX + '" y="' + (y + 4) + '" class="rf-text rf-mono">' + esc(effStr) + '</text>');
 
         var x1 = xCoord(row.effLo);
@@ -350,8 +468,8 @@
       }
     }
 
-    // Divider before summary
-    var summaryY = topPadding + (rows.length * rowHeight) + 14;
+    // Divider before the overall summary
+    var summaryY = topPadding + (items.length * rowHeight) + 14;
     svg.push('  <line x1="' + colStudyX + '" y1="' + (summaryY - 8) + '" x2="' + (totalWidth - 15) + '" y2="' + (summaryY - 8) + '" stroke="' + colors.line + '" stroke-width="1.2" />');
 
     // Pooled Estimate Diamond
@@ -362,7 +480,7 @@
 
       svg.push('  <text x="' + colStudyX + '" y="' + (summaryY + 4) + '" class="rf-text rf-bold">' + esc(summaryLabel) + '</text>');
 
-      var poolStr = fmtNum(pooledPt, 2) + " [" + fmtNum(pooledLo, 2) + ", " + fmtNum(pooledHi, 2) + "]";
+      var poolStr = fmtNum(pooledPt, decimals) + " [" + fmtNum(pooledLo, decimals) + ", " + fmtNum(pooledHi, decimals) + "]";
       svg.push('  <text x="' + colEffectX + '" y="' + (summaryY + 4) + '" class="rf-text rf-mono rf-bold">' + esc(poolStr) + '</text>');
       svg.push('  <text x="' + colWeightX + '" y="' + (summaryY + 4) + '" class="rf-text rf-mono rf-bold" text-anchor="end">100.0%</text>');
 
@@ -382,7 +500,7 @@
       var pBarX1 = xCoord(predLo);
       var pBarX2 = xCoord(predHi);
       svg.push('  <text x="' + colStudyX + '" y="' + (curY + 4) + '" class="rf-text" fill="' + colors.piBar + '">Prediction Interval</text>');
-      var piText = "[" + fmtNum(predLo, 2) + ", " + fmtNum(predHi, 2) + "]";
+      var piText = "[" + fmtNum(predLo, decimals) + ", " + fmtNum(predHi, decimals) + "]";
       svg.push('  <text x="' + colEffectX + '" y="' + (curY + 4) + '" class="rf-text rf-mono" fill="' + colors.piBar + '">' + esc(piText) + '</text>');
       svg.push('  <line x1="' + pBarX1 + '" y1="' + curY + '" x2="' + pBarX2 + '" y2="' + curY + '" class="rf-pibar" />');
       svg.push('  <line x1="' + pBarX1 + '" y1="' + (curY - 4) + '" x2="' + pBarX1 + '" y2="' + (curY + 4) + '" stroke="' + colors.piBar + '" stroke-width="2" />');
@@ -415,7 +533,7 @@
       var tx = xCoord(tv);
       svg.push('  <line x1="' + tx + '" y1="' + axisY + '" x2="' + tx + '" y2="' + (axisY + 4) + '" class="rf-axis-line" />');
       var tickLabel = isRatio ? (tv >= 1 ? tv.toFixed(0) : (tv >= 0.1 ? tv.toFixed(1) : tv.toFixed(2))) : tv.toFixed(1);
-      svg.push('  <text x="' + tx + '" y="' + (axisY + 16) + '" class="rf-text rf-mono" text-anchor="middle" font-size="10.5">' + esc(tickLabel) + '</text>');
+      svg.push('  <text x="' + tx + '" y="' + (axisY + 16) + '" class="rf-text rf-mono" text-anchor="middle" font-size="' + (fontSize - 1.5) + '">' + esc(tickLabel) + '</text>');
     }
 
     // Directional labels below axis
@@ -433,7 +551,13 @@
       if (het.q != null) hetParts.push("Q = " + fmtNum(het.q, 2) + " (p = " + fmtNum(het.p, 3) + ")");
       if (het.i2 != null) hetParts.push("I2 = " + fmtNum(het.i2, 1) + "%");
       var hetStr = "Heterogeneity: " + hetParts.join(", ");
-      svg.push('  <text x="' + colStudyX + '" y="' + hetY + '" class="rf-text" font-size="11" fill="' + colors.muted + '">' + esc(hetStr) + '</text>');
+      svg.push('  <text x="' + colStudyX + '" y="' + hetY + '" class="rf-text" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '">' + esc(hetStr) + '</text>');
+    }
+    if (hasBetween) {
+      var bt = betweenTest;
+      var btY = axisY + 48 + (hasHet ? 18 : 0);
+      var btStr = "Test for subgroup differences: Q = " + fmtNum(bt.q, 2) + " (df = " + bt.df + ", p = " + fmtNum(bt.p, 3) + ")";
+      svg.push('  <text x="' + colStudyX + '" y="' + btY + '" class="rf-text" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '">' + esc(btStr) + '</text>');
     }
 
     svg.push('</svg>');
@@ -451,29 +575,25 @@
     var themeName = opts.theme === "dark" ? "dark" : "light";
     var isDark = themeName === "dark";
 
-    var colors = isDark ? {
-      bg: opts.transparentBg ? "none" : "#0f172a",
-      text: "#f1f5f9",
-      muted: "#94a3b8",
-      line: "#334155",
-      axis: "#64748b",
+    var colors = resolveColors(opts, isDark, isDark ? {
       feLine: "#2dd4bf",
       limitLine: "#94a3b8",
       coneFill: "rgba(45, 212, 191, 0.08)",
       pointFill: "#14b8a6",
-      pointStroke: "#f1f5f9"
+      pointStroke: "#f1f5f9",
+      egger: "#E69F00",
+      contours: ["rgba(148,163,184,0.10)", "rgba(148,163,184,0.20)", "rgba(148,163,184,0.34)"]
     } : {
-      bg: opts.transparentBg ? "none" : "#ffffff",
-      text: "#12202a",
-      muted: "#64748b",
-      line: "#e2e8f0",
-      axis: "#475569",
       feLine: "#111c44",
       limitLine: "#64748b",
       coneFill: "rgba(15, 118, 110, 0.07)",
       pointFill: "#111c44",
-      pointStroke: "#ffffff"
-    };
+      pointStroke: "#ffffff",
+      egger: "#b45309",
+      contours: ["rgba(100,116,139,0.08)", "rgba(100,116,139,0.18)", "rgba(100,116,139,0.32)"]
+    });
+    var fontSize = numOpt(opts.fontSize, 12);
+    var decimals = opts.decimals != null && isFinite(Number(opts.decimals)) ? Math.max(0, Math.min(6, Number(opts.decimals))) : 2;
 
     var width = opts.width || 640;
     var height = opts.height || 480;
@@ -500,6 +620,16 @@
     }
     if (!(seMax > 0)) seMax = 1.0;
 
+    // Egger regression line: yi = est + slope * se. Use only stored engine numbers.
+    var egger = opts.egger || funnelData.egger || null;
+    var eggerLine = null;
+    if (egger && isFinite(Number(egger.est)) && isFinite(Number(egger.slope))) {
+      eggerLine = {
+        se0: 0, yi0: Number(egger.est),
+        se1: seMax, yi1: Number(egger.est) + Number(egger.slope) * seMax
+      };
+    }
+
     // Determine horizontal bounds centered symmetrically on theta
     var minYi = theta, maxYi = theta;
     for (i = 0; i < points.length; i++) {
@@ -508,6 +638,12 @@
         if (pt.yi < minYi) minYi = pt.yi;
         if (pt.yi > maxYi) maxYi = pt.yi;
       }
+    }
+    if (eggerLine) {
+      if (eggerLine.yi0 < minYi) minYi = eggerLine.yi0;
+      if (eggerLine.yi0 > maxYi) maxYi = eggerLine.yi0;
+      if (eggerLine.yi1 < minYi) minYi = eggerLine.yi1;
+      if (eggerLine.yi1 > maxYi) maxYi = eggerLine.yi1;
     }
 
     var coneLeft = theta - z * seMax;
@@ -519,6 +655,19 @@
     spread = Math.max(spread * 1.15, 0.4);
     var xMin = theta - spread;
     var xMax = theta + spread;
+
+    // Contour-enhanced option: shade two-sided p bands outside the centre.
+    var contour = !!opts.contourEnhanced || !!opts.contours;
+    var contourZ = [1.644854, 1.959964, 2.575829];
+    if (Object.prototype.toString.call(opts.contourLevels) === "[object Array]" && opts.contourLevels.length === 3) {
+      contourZ = opts.contourLevels.map(Number);
+    }
+    // A k < 10 note is required on the figure when the option is enabled.
+    var showKNote = opts.kNote !== false && points.length < 10;
+    if (showKNote) {
+      marginTop = Math.max(marginTop, subtitle ? 74 : 62);
+      plotHeight = height - marginTop - marginBottom;
+    }
 
     function xCoord(yi) {
       if (yi == null || !isFinite(yi)) return marginLeft + plotWidth / 2;
@@ -533,15 +682,17 @@
     }
 
     var svg = [];
-    svg.push('<svg class="smd-funnel-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('<svg class="smd-funnel-svg rmd-funnel-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
     svg.push('  <!-- 300-dpi equivalent publication vector graphic -->');
     svg.push('  <style>');
     svg.push('    .fn-bg { fill: ' + colors.bg + '; }');
-    svg.push('    .fn-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: ' + colors.text + '; }');
+    svg.push('    .fn-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: ' + fontSize + 'px; fill: ' + colors.text + '; }');
     svg.push('    .fn-axis { stroke: ' + colors.axis + '; stroke-width: 1.2; }');
     svg.push('    .fn-grid { stroke: ' + colors.line + '; stroke-width: 1; stroke-dasharray: 2,3; }');
     svg.push('    .fn-fe { stroke: ' + colors.feLine + '; stroke-width: 1.8; stroke-dasharray: 4,3; }');
     svg.push('    .fn-limit { stroke: ' + colors.limitLine + '; stroke-width: 1.5; stroke-dasharray: 3,3; }');
+    svg.push('    .fn-contour { stroke: ' + colors.limitLine + '; stroke-width: 0.9; stroke-dasharray: 2,3; fill: none; }');
+    svg.push('    .fn-egger { stroke: ' + colors.egger + '; stroke-width: 1.8; }');
     svg.push('    .fn-point { fill: ' + colors.pointFill + '; stroke: ' + colors.pointStroke + '; stroke-width: 1.5; }');
     svg.push('  </style>');
 
@@ -551,9 +702,36 @@
 
     // Title
     var title = opts.title || "Funnel Plot of Pseudo-95% Confidence Limits";
-    svg.push('  <text x="' + (width / 2) + '" y="24" class="fn-text" font-weight="600" font-size="13.5" text-anchor="middle">' + esc(title) + '</text>');
+    svg.push('  <text x="' + (width / 2) + '" y="24" class="fn-text" font-weight="600" font-size="' + (fontSize + 1.5) + '" text-anchor="middle">' + esc(title) + '</text>');
     if (subtitle) {
-      svg.push('  <text x="' + (width / 2) + '" y="42" class="fn-text" font-size="11" fill="' + colors.muted + '" text-anchor="middle">' + esc(subtitle) + '</text>');
+      svg.push('  <text x="' + (width / 2) + '" y="42" class="fn-text" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '" text-anchor="middle">' + esc(subtitle) + '</text>');
+    }
+    if (showKNote) {
+      var noteY = subtitle ? 60 : 44;
+      svg.push('  <text x="' + (width / 2) + '" y="' + noteY + '" class="fn-text" font-size="' + (fontSize - 1.5) + '" fill="' + colors.muted + '" text-anchor="middle">k = ' + points.length + ' studies: funnel plots are unreliable below 10 studies; interpret with caution.</text>');
+    }
+
+    // Contour-enhanced shading (drawn under the cone and guide lines)
+    if (contour) {
+      var z10 = contourZ[0], z05 = contourZ[1], z01 = contourZ[2];
+      var topYc = yCoord(0), botYc = yCoord(seMax);
+      var bands = [
+        { lo: 0, hi: z10, fill: colors.contours[0] },
+        { lo: z10, hi: z05, fill: colors.contours[1] },
+        { lo: z05, hi: z01, fill: colors.contours[2] }
+      ];
+      for (var bi = 0; bi < bands.length; bi++) {
+        var b = bands[bi];
+        var xlLo = xCoord(theta - b.lo * seMax), xlHi = xCoord(theta - b.hi * seMax);
+        var xrLo = xCoord(theta + b.lo * seMax), xrHi = xCoord(theta + b.hi * seMax);
+        svg.push('  <polygon points="' + xCoord(theta) + ',' + topYc + ' ' + xlHi + ',' + botYc + ' ' + xlLo + ',' + botYc + '" fill="' + b.fill + '" opacity="0.9" />');
+        svg.push('  <polygon points="' + xCoord(theta) + ',' + topYc + ' ' + xrHi + ',' + botYc + ' ' + xrLo + ',' + botYc + '" fill="' + b.fill + '" opacity="0.9" />');
+      }
+      var guide = [z10, z05, z01];
+      for (var ci = 0; ci < guide.length; ci++) {
+        svg.push('  <line x1="' + xCoord(theta - guide[ci] * seMax) + '" y1="' + botYc + '" x2="' + xCoord(theta) + '" y2="' + topYc + '" class="fn-contour" />');
+        svg.push('  <line x1="' + xCoord(theta + guide[ci] * seMax) + '" y1="' + botYc + '" x2="' + xCoord(theta) + '" y2="' + topYc + '" class="fn-contour" />');
+      }
     }
 
     // Pseudo-95% confidence cone polygon
@@ -573,14 +751,26 @@
     // Fixed Effect reference line
     svg.push('  <line x1="' + topX + '" y1="' + topY + '" x2="' + topX + '" y2="' + botY + '" class="fn-fe" />');
 
+    // Egger regression line (stored intercept and slope)
+    if (eggerLine) {
+      svg.push('  <line x1="' + xCoord(eggerLine.yi0) + '" y1="' + yCoord(eggerLine.se0) + '" x2="' + xCoord(eggerLine.yi1) + '" y2="' + yCoord(eggerLine.se1) + '" class="fn-egger" />');
+      if (opts.eggerLabel !== false) {
+        svg.push('  <text x="' + (width - 10) + '" y="' + (subtitle ? 60 : 40) + '" class="fn-text" font-size="' + (fontSize - 1.5) + '" fill="' + colors.egger + '" text-anchor="end">Egger line (stored slope)</text>');
+      }
+    }
+
     // Plot Points
     for (var k = 0; k < points.length; k++) {
       var p = points[k];
       if (p.yi != null && isFinite(p.yi) && p.se != null && isFinite(p.se)) {
         var px = xCoord(p.yi);
         var py = yCoord(p.se);
-        var tipText = (p.id || ("Study " + (k + 1))) + " (effect=" + fmtNum(p.yi, 2) + ", se=" + fmtNum(p.se, 2) + ")";
+        var pointLabel = p.label || p.id || ("Study " + (k + 1));
+        var tipText = pointLabel + " (effect=" + fmtNum(p.yi, decimals) + ", se=" + fmtNum(p.se, decimals) + ")";
         svg.push('  <circle cx="' + px + '" cy="' + py + '" r="5" class="fn-point"><title>' + esc(tipText) + '</title></circle>');
+        if (opts.pointLabels || opts.labels === true || (opts.labels && opts.labels.points)) {
+          svg.push('  <text x="' + (px + 7) + '" y="' + (py - 6) + '" class="fn-text" font-size="' + (fontSize - 2) + '" fill="' + colors.muted + '">' + esc(pointLabel) + '</text>');
+        }
       }
     }
 
@@ -596,7 +786,7 @@
       var xVal = xMin + xi * xStep;
       var curX = xCoord(xVal);
       svg.push('  <line x1="' + curX + '" y1="' + botY + '" x2="' + curX + '" y2="' + (botY + 5) + '" class="fn-axis" />');
-      svg.push('  <text x="' + curX + '" y="' + (botY + 18) + '" class="fn-text" font-size="11" text-anchor="middle">' + fmtNum(xVal, 2) + '</text>');
+      svg.push('  <text x="' + curX + '" y="' + (botY + 18) + '" class="fn-text" font-size="' + (fontSize - 1) + '" text-anchor="middle">' + fmtNum(xVal, decimals) + '</text>');
     }
 
     // Y-Axis Ticks (4 intervals: 0 at top, increasing downwards)
@@ -605,16 +795,16 @@
       var yVal = yi * yStep;
       var curY = yCoord(yVal);
       svg.push('  <line x1="' + (marginLeft - 5) + '" y1="' + curY + '" x2="' + marginLeft + '" y2="' + curY + '" class="fn-axis" />');
-      svg.push('  <text x="' + (marginLeft - 8) + '" y="' + (curY + 4) + '" class="fn-text" font-size="11" text-anchor="end">' + fmtNum(yVal, 2) + '</text>');
+      svg.push('  <text x="' + (marginLeft - 8) + '" y="' + (curY + 4) + '" class="fn-text" font-size="' + (fontSize - 1) + '" text-anchor="end">' + fmtNum(yVal, decimals) + '</text>');
     }
 
     // Axis Labels
     var xLabel = opts.xLabel || "Effect Estimate";
     var yLabel = opts.yLabel || "Standard Error";
-    svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (height - 14) + '" class="fn-text" font-weight="600" font-size="12" text-anchor="middle">' + esc(xLabel) + '</text>');
+    svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (height - 14) + '" class="fn-text" font-weight="600" font-size="' + fontSize + '" text-anchor="middle">' + esc(xLabel) + '</text>');
 
     var rotY = marginTop + plotHeight / 2;
-    svg.push('  <text x="' + 18 + '" y="' + rotY + '" class="fn-text" font-weight="600" font-size="12" text-anchor="middle" transform="rotate(-90 18 ' + rotY + ')">' + esc(yLabel) + '</text>');
+    svg.push('  <text x="' + 18 + '" y="' + rotY + '" class="fn-text" font-weight="600" font-size="' + fontSize + '" text-anchor="middle" transform="rotate(-90 18 ' + rotY + ')">' + esc(yLabel) + '</text>');
 
     svg.push('</svg>');
     return svg.join("\n");
