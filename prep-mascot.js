@@ -320,6 +320,8 @@
       var t = G.setTimeout(function () { var k = timers.indexOf(t); if (k >= 0) timers.splice(k, 1); if (!dead) fn(); }, ms);
       timers.push(t); return t;
     }
+    // beat(name, ms): this action's haptic moment (prep-buddy.js onBeat), timed to the peak of his CSS move
+    function beat(name, ms) { if (opts.onBeat) later(function () { try { opts.onBeat(name); } catch (e) {} }, ms || 0); }
     // Where face and arms settle after a reaction: the clock's tension first, then the mood.
     function baseFace() { return tens === 2 ? "panic" : tens === 1 ? "tense" : sleepy === 2 ? "sleep" : sleepy === 1 ? "drowsy" : mood < -0.2 ? "sad" : "normal"; }
     function basePose() { return tens === 2 ? "flail" : tens === 1 ? "hug" : mood < -0.2 ? "droop" : "rest"; }
@@ -449,7 +451,7 @@
       lastInput = Date.now();
       if (!sleepy) return;
       var was = sleepy; sleepy = 0; el.classList.remove("sleep"); G.clearTimeout(zzT);
-      if (was === 2 && startle && !tens) { setFace("wow", 900); go("startle", 600); later(function () { setPose("wave", 1100); }, 500); }
+      if (was === 2 && startle && !tens) { beat("wake", 0); setFace("wow", 900); go("startle", 600); later(function () { setPose("wave", 1100); }, 500); }
       else setFace(baseFace());
     }
     function onDocDown(e) { if (dead || hidden) return; wake(true); if (!el.contains(e.target)) lookAt(e.clientX, e.clientY); }
@@ -470,8 +472,8 @@
       var was = tens; tens = n;
       wake(false);
       el.classList.toggle("t1", n === 1); el.classList.toggle("t2", n === 2);
-      if (n === 2) { setFace("panic"); setPose("flail"); fx("drop", 2); go("startle", 500); }
-      else if (n === 1) { setFace("tense"); setPose("hug"); fx("drop"); go("nod", 500); }
+      if (n === 2) { setFace("panic"); setPose("flail"); fx("drop", 2); go("startle", 500); beat("panic", 0); }
+      else if (n === 1) { setFace("tense"); setPose("hug"); fx("drop"); go("nod", 500); beat("tense", 0); }
       else if (was) {
         // An answer that just got its own reaction keeps its face; the relief is the colour and a breath.
         if (Date.now() - lastReact > 1500) { setFace("normal", 0); setPose("wipe", 1000); go("exhale", 1100); }
@@ -481,35 +483,35 @@
     function timeUp() {
       lastReact = Date.now();
       el.classList.remove("t1"); el.classList.add("t2");
-      setFace("wow", 1300, "sad"); setPose("cheer", 900); go("boom", 1300); fx("bang"); fx("star", 3);
+      setFace("wow", 1300, "sad"); setPose("cheer", 900); go("boom", 1300); fx("bang"); fx("star", 3); beat("timeup", 300);
       later(function () { tens = 0; el.classList.remove("t1", "t2"); mood = Math.min(mood, -0.25); setPose("droop"); }, 1500);
     }
     function onQuiz(kind, n) {
       wake(false);
       if (kind === "tense") return setTension(n);
       if (kind === "timeout") return timeUp();
-      if (kind === "pep") { lastReact = Date.now(); mood = Math.max(mood, 0.2); setFace("proud", 2000); setPose("fist", 1300); go("pep", 900); fx("star", 2); return; }
-      if (kind === "beckon") { if (!tens && !sleepy) { look(-1.6, -1.6, 1300); setPose("beckon", 1300); go("hop", 500); } return; }
-      if (kind === "newq") { if (!tens && !reduce) { setFace("wow", 700, baseFace()); look(-2, -1.8, 1400); go("hop", 500); } return; }
+      if (kind === "pep") { lastReact = Date.now(); mood = Math.max(mood, 0.2); setFace("proud", 2000); setPose("fist", 1300); go("pep", 900); fx("star", 2); beat("right", 500); return; }
+      if (kind === "beckon") { if (!tens && !sleepy) { look(-1.6, -1.6, 1300); setPose("beckon", 1300); go("hop", 500); beat("hello", 200); } return; }
+      if (kind === "newq") { if (!tens && !reduce) { setFace("wow", 700, baseFace()); look(-2, -1.8, 1400); go("hop", 500); beat("newq", 200); } return; }
       lastReact = Date.now();
       el.classList.remove("go-sink");
       switch (kind) {
-        case "right": mood = Math.max(mood, 0) + 0.25; setFace("proud", 1800); setPose("thumbs", 1300); go("squish", 400); fx("check"); break;
+        case "right": mood = Math.max(mood, 0) + 0.25; setFace("proud", 1800); setPose("thumbs", 1300); go("squish", 400); fx("check"); beat("right", 130); break;
         case "streak":
-          mood = 0.9; setFace("happy", 2600); setPose("cheer", 1800); go(n >= 5 ? "jump2" : "jump", 1300); fx(n >= 10 ? "star" : "heart", n >= 10 ? 4 : 3);
+          mood = 0.9; setFace("happy", 2600); setPose("cheer", 1800); go(n >= 5 ? "jump2" : "jump", 1300); fx(n >= 10 ? "star" : "heart", n >= 10 ? 4 : 3); beat("streak", 430);
           if (!reduce && n >= 5) later(function () { go("dance", 1900); }, 1300);
           break;
         // An old mistake answered right at last: the biggest single-answer cheer (flip, stars, a check).
-        case "redeem": mood = 1; setFace("happy", 3200); setPose("cheer", 1900); go("flip", 950); fx("star", 3); later(function () { fx("check"); }, 500); break;
-        case "back": mood = 0.5; setFace("happy", 2000); setPose("cheer", 1300); go("jump", 700); fx("star", 2); break;
-        case "wrong": mood = -0.3; setFace("sad", 0); setPose("droop", 0); go("nod", 600); break;
-        case "slump": mood = -0.6; setFace("cry", 0); setPose("droop", 0); go("sink"); fx("drop"); break;
-        case "perfect": mood = 1; setFace("happy", 4000); setPose("cheer", 2400); go("toss", 1300); later(function () { go("dance", 1900); }, 1300); fx("star", 4); break;
+        case "redeem": mood = 1; setFace("happy", 3200); setPose("cheer", 1900); go("flip", 950); fx("star", 3); later(function () { fx("check"); }, 500); beat("streak", 450); break;
+        case "back": mood = 0.5; setFace("happy", 2000); setPose("cheer", 1300); go("jump", 700); fx("star", 2); beat("right", 430); break;
+        case "wrong": mood = -0.3; setFace("sad", 0); setPose("droop", 0); go("nod", 600); beat("wrong", 240); break;
+        case "slump": mood = -0.6; setFace("cry", 0); setPose("droop", 0); go("sink"); fx("drop"); beat("slump", 560); break;
+        case "perfect": mood = 1; setFace("happy", 4000); setPose("cheer", 2400); go("toss", 1300); later(function () { go("dance", 1900); }, 1300); fx("star", 4); beat("power", 520); break;
         case "done":
           var p = n || 0;
-          if (p >= 80) { mood = 0.8; setFace("happy", 3500); setPose("cheer", 2000); go("toss", 1300); fx("star", 3); }
-          else if (p >= 50) { mood = 0.3; setFace("proud", 3000); setPose("thumbs", 1800); go("squish", 400); }
-          else { mood = -0.1; setFace("think", 3000, "normal"); setPose("hug", 2200); go("nod", 600); }
+          if (p >= 80) { mood = 0.8; setFace("happy", 3500); setPose("cheer", 2000); go("toss", 1300); fx("star", 3); beat("streak", 520); }
+          else if (p >= 50) { mood = 0.3; setFace("proud", 3000); setPose("thumbs", 1800); go("squish", 400); beat("right", 130); }
+          else { mood = -0.1; setFace("think", 3000, "normal"); setPose("hug", 2200); go("nod", 600); beat("wrong", 240); }
           break;
         case "calm": mood = 0.1; setFace("normal"); setPose("wave", 1100); break;
       }
@@ -527,7 +529,7 @@
       if (!pd) return; var was = pd, dx = e.clientX - was.x; pd = null;
       el.querySelector(".pnm-svg").style.transform = "";
       if (dx < -56) { applyHidden(true, true); return; }
-      if (!was.moved) { lastReact = Date.now(); go("squish", 400); setPose(tens ? basePose() : "wave", 1100); if (face === "sad" || face === "cry") setFace("think", 1600); if (opts.onTap) { try { opts.onTap(); } catch (x) {} } }
+      if (!was.moved) { beat("tap", 0); lastReact = Date.now(); go("squish", 400); setPose(tens ? basePose() : "wave", 1100); if (face === "sad" || face === "cry") setFace("think", 1600); if (opts.onTap) { try { opts.onTap(); } catch (x) {} } }
     }
     function onCancel() { pd = null; el.querySelector(".pnm-svg").style.transform = ""; }
     hit.addEventListener("pointerdown", onDown); hit.addEventListener("pointermove", onMove);
@@ -551,6 +553,7 @@
         return { style: "nucleo", look: lookId, energy: energy, mood: Math.round(mood * 100) / 100, face: face, gesture: pose, mouth: mouth, hidden: hidden, reduce: reduce, tension: tens, sleepy: sleepy, acts: acts, x: x, held: held };
       },
       setHidden: function (h) { applyHidden(h, true); },
+      beats: true,   // calls opts.onBeat at each action's peak (prep-buddy.js haptics)
       // Test hooks: run one idle act now; pretend he has been left alone for ms.
       idleNow: function () { idleAct(); },
       hold: hold,
@@ -569,5 +572,5 @@
 
   /* thumb(look): a still picture of a look for settings and the picker (a happy face, waving). */
   function thumb(look) { css(); var l = lookOf(look); return '<span class="pnm pnm-thumb" data-look="' + l.id + '" data-face="happy" data-pose="wave" aria-hidden="true">' + svg("pnmT" + l.id + (++seq), l.id) + "</span>"; }
-  G.PREP_MASCOT = { version: "1.2.0", name: "Nucleo", mount: mount, svg: svg, thumb: thumb, looks: LOOKS.map(function (l) { return { id: l.id, name: l.name, what: l.what }; }), lookOf: function (id) { var l = lookOf(id); return { id: l.id, name: l.name, what: l.what }; } };
+  G.PREP_MASCOT = { version: "1.2.0", name: "Nucleo", mount: mount, svg: svg, css: css, thumb: thumb, looks: LOOKS.map(function (l) { return { id: l.id, name: l.name, what: l.what }; }), lookOf: function (id) { var l = lookOf(id); return { id: l.id, name: l.name, what: l.what }; } };
 })(typeof window !== "undefined" ? window : this);

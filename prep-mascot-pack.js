@@ -1,0 +1,436 @@
+/* PrepNucleus downloadable buddies (window.PREP_MASCOT_PACK). ES5.
+   Owner 2026-11-29: a Gojo figure as the PrepNucleus buddy, "best quality possible compression, no compromise in quality
+   of character", "downloadable on click selection (will stay in R2)".
+   - A pack is built by tools/mascot/pack.py from the owner's sprite sheets: one WebP atlas per action (near-lossless,
+     the generator's own pixels, never resized) plus manifest.json, which says per frame where his shoes are. It lives in
+     the public R2 bucket stewardmd-public-media at media.stewardmd.in/mascots/<id>/<version>/ (content-addressed file
+     names, immutable). tools/mascot/upload.mjs puts it there.
+   - Nothing downloads until the student picks the buddy (Menu > Study buddy). The whole pack then downloads into Cache
+     Storage ("smd-mascot-v1") with progress, and plays offline from then on. Remove deletes it again.
+   - mount(id, host, opts) has prep-mascot.js's shape (cue("quiz", {kind, n}), state(), setHidden(), hold(), destroy()),
+     so prep-buddy.js drives it like Nucleo. Frames are drawn on a canvas at the phone's pixel density, each lined up on
+     the same shoe spot at the same shoe width. Only the actions in use stay decoded (LRU), so an old phone keeps memory.
+   - Reduced motion: his first idle frame, still. Hidden document: no drawing.
+   Pure helpers (fmtMB, cueAction, frameRect) load under node for tests. */
+(function (G) {
+  "use strict";
+
+  /* ================= pure ================= */
+  var PACKS = {
+    gojo: { id: "gojo", name: "Gojo", sub: "Reacts to every answer. Hollow Purple on a perfect set.", version: 2, approxBytes: 9444670 },
+    tanjiro: { id: "tanjiro", name: "Tanjiro", sub: "Reacts to every answer. Water Breathing on a perfect set.", version: 2, approxBytes: 5190772 },
+    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "Reacts to every answer. Thunderclap and Flash on a perfect set.", version: 2, approxBytes: 31286756 },
+    inosuke: { id: "inosuke", name: "Inosuke", sub: "Reacts to every answer. Beast Breathing on a perfect set.", version: 2, approxBytes: 31451314 },
+    giyu: { id: "giyu", name: "Giyu", sub: "Reacts to every answer. Water Dragon on a perfect set.", version: 2, approxBytes: 31888066 },
+    rengoku: { id: "rengoku", name: "Rengoku", sub: "Reacts to every answer. Flame Breathing on a perfect set.", version: 2, approxBytes: 38498946 },
+    mitsuri: { id: "mitsuri", name: "Mitsuri", sub: "Reacts to every answer. Love Breathing on a perfect set.", version: 2, approxBytes: 27004160 },
+    muzan: { id: "muzan", name: "Muzan", sub: "Reacts to every answer. Blood Whips on a perfect set.", version: 2, approxBytes: 24011676 },
+    sukuna: { id: "sukuna", name: "Sukuna", sub: "Reacts to every answer. Malevolent Shrine on a perfect set.", version: 2, approxBytes: 31790836 },
+    luffy: { id: "luffy", name: "Luffy", sub: "Reacts to every answer. Gum-Gum Pistol on a perfect set.", version: 2, approxBytes: 32491538 },
+    pikachu: { id: "pikachu", name: "Pikachu", sub: "Reacts to every answer. Thunderbolt on a perfect set.", version: 2, approxBytes: 17500412 }
+  };
+  function fmtMB(b) { return (Math.round((b || 0) / 104857.6) / 10).toFixed(1) + " MB"; }
+  // A quiz cue (prep-buddy.js kinds) -> the pack action that plays, or a loop change. null: nothing to play.
+  function cueAction(kind, n) {
+    switch (kind) {
+      case "right": case "back": case "pep": return "right";
+      case "streak": case "redeem": return "streak";
+      case "wrong": return "wrong";
+      case "slump": return "slump";
+      case "perfect": return "power";
+      case "done": return n >= 80 ? "streak" : n >= 50 ? "right" : "wrong";
+      case "timeout": return "timeup";
+      case "newq": return "newq";
+      case "beckon": case "calm": case "hello": return "hello";
+    }
+    return null;
+  }
+  /* Where frame i of action meta goes: source rect in the atlas and the destination rect, so his shoes land on (fx, fy)
+     at shoe width shoeW (all in canvas CSS px). */
+  function frameRect(meta, i, fx, fy, shoeW) {
+    var g = meta.gutter || 0, col = i % meta.cols, row = Math.floor(i / meta.cols), f = meta.feet[i] || meta.feet[0];
+    var s = shoeW / f[2];
+    return { sx: col * (meta.w + g), sy: row * (meta.h + g), sw: meta.w, sh: meta.h, dx: fx - f[0] * s, dy: fy - f[1] * s, dw: meta.w * s, dh: meta.h * s };
+  }
+  // The frame (0-based) where an action's haptic lands: the manifest's beat, else the first held frame, else frame 1.
+  function beatFrame(meta) { return ((meta && (meta.beat || (meta.hold && meta.hold[0]))) || 1) - 1; }
+  var PURE = { fmtMB: fmtMB, cueAction: cueAction, frameRect: frameRect, beatFrame: beatFrame, PACKS: PACKS };
+  if (typeof document === "undefined") { G.PREP_MASCOT_PACK = { _pure: PURE }; return; }
+
+  /* ================= storage ================= */
+  var D = document, CACHE = "smd-mascot-v1";
+  function mediaBase() { var b = G.SMD_MASCOT_MEDIA; return String(b || "https://media.stewardmd.in/").replace(/\/?$/, "/"); }
+  function packBase(id) { var p = PACKS[id]; return mediaBase() + "mascots/" + id + "/" + p.version + "/"; }
+  function lsGet(k) { try { return G.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { if (v == null) G.localStorage.removeItem(k); else G.localStorage.setItem(k, v); } catch (e) {} }
+  function rec(id) { try { var r = JSON.parse(lsGet("smd_mascot_" + id) || "null"); return r && PACKS[id] && r.v === PACKS[id].version ? r : null; } catch (e) { return null; } }
+  function canStore() { return !!(G.caches && G.fetch && G.Promise && G.URL && G.URL.createObjectURL); }
+  function ready(id) { return !!(PACKS[id] && canStore() && rec(id)); }
+  function getJSON(url) { return G.fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }); }
+
+  var jobs = {};   // id -> { p: done 0..1, err, cancel, listeners: [] }
+  function emit(id) { var j = jobs[id]; if (j) j.ls.forEach(function (f) { try { f(j); } catch (e) {} }); }
+  /* install(id): manifest, then every atlas (two at a time) into Cache Storage. Each atlas must be a WebP of exactly the
+     size the manifest says; anything else fails the install and nothing is marked ready. */
+  function install(id, onProgress) {
+    if (!PACKS[id]) return G.Promise.reject(new Error("unknown pack"));
+    if (jobs[id] && !jobs[id].err && !jobs[id].done) { if (onProgress) jobs[id].ls.push(onProgress); return jobs[id].pr; }
+    var j = jobs[id] = { p: 0, err: null, done: false, cancelled: false, ls: onProgress ? [onProgress] : [] };
+    var base = packBase(id), cache, man, got = 0, total = 1;
+    j.pr = G.caches.open(CACHE).then(function (c) { cache = c; return getJSON(base + "manifest.json"); }).then(function (m) {
+      if (!m || m.id !== id || !m.actions || !m.actions.idle) throw new Error("bad manifest");
+      man = m; total = m.bytes || 1;
+      var names = Object.keys(m.actions), k = 0;
+      function one() {
+        if (j.cancelled) return G.Promise.reject(new Error("cancelled"));
+        if (k >= names.length) return G.Promise.resolve();
+        var a = m.actions[names[k++]], url = base + a.file;
+        return cache.match(url).then(function (hit) {
+          if (hit) { got += a.bytes; j.p = got / total; emit(id); return one(); }
+          return G.fetch(url).then(function (r) {
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.blob();
+          }).then(function (b) {
+            if (b.size !== a.bytes || !/webp/.test(b.type || "image/webp")) throw new Error("size");
+            if (j.cancelled) throw new Error("cancelled");
+            return cache.put(url, new G.Response(b, { headers: { "Content-Type": "image/webp" } }));
+          }).then(function () { got += a.bytes; j.p = got / total; emit(id); return one(); });
+        });
+      }
+      return G.Promise.all([one(), one()]);
+    }).then(function () {
+      // the picker's thumbnail too, so after this one download nothing of the pack is ever fetched again
+      return G.fetch(base + "thumb.webp").then(function (r) { return r.ok ? cache.put(base + "thumb.webp", r) : null; }, function () {});
+    }).then(function () {
+      return cache.put(base + "manifest.json", new G.Response(JSON.stringify(man), { headers: { "Content-Type": "application/json" } }));
+    }).then(function () {
+      // ask the phone to keep the cache under storage pressure (best effort; refused or absent is fine)
+      try { if (G.navigator.storage && G.navigator.storage.persist) G.navigator.storage.persist().then(null, function () {}); } catch (e) {}
+      lsSet("smd_mascot_" + id, JSON.stringify({ v: PACKS[id].version, bytes: man.bytes, at: Date.now() }));
+      j.done = true; j.p = 1; emit(id); delete jobs[id];
+      return man;
+    }, function (e) {
+      j.err = j.cancelled ? "cancelled" : (G.navigator && G.navigator.onLine === false ? "offline" : "failed"); emit(id); delete jobs[id];
+      throw e;
+    });
+    return j.pr;
+  }
+  function cancel(id) { if (jobs[id]) jobs[id].cancelled = true; }
+  // remove(id): the cached files and the ready mark. A selected pack falls back to Nucleo.
+  function remove(id) {
+    cancel(id);
+    if (thumbs[id]) { try { G.URL.revokeObjectURL(thumbs[id]); } catch (e) {} delete thumbs[id]; }
+    lsSet("smd_mascot_" + id, null);
+    if (lsGet("smd_prep_mascot") === id) lsSet("smd_prep_mascot", lsGet("smd_prep_mascot_look") || "nucleo");
+    if (!canStore()) return G.Promise.resolve();
+    var pre = mediaBase() + "mascots/" + id + "/";
+    return G.caches.open(CACHE).then(function (c) {
+      return c.keys().then(function (ks) { return G.Promise.all(ks.filter(function (rq) { return rq.url.indexOf(pre) === 0; }).map(function (rq) { return c.delete(rq); })); });
+    });
+  }
+
+  /* ================= player ================= */
+  var seq = 0, DECODE_PX = 24e6;   // ~96 MB of decoded atlases at most, besides idle
+  /* mount(id, host, opts): the buddy. opts: reduceMotion, hideKey, sleepMs, onTap, height (figure height, px).
+     Returns null when the pack is not ready (prep-buddy.js then mounts Nucleo). */
+  function mount(id, host, opts) {
+    if (!ready(id)) return null;
+    opts = opts || {};
+    css();
+    var reduce = !!opts.reduceMotion, hideKey = opts.hideKey || "smd_prep_buddy_off", sleepMs = opts.sleepMs || 60000;
+    var el = D.createElement("div"); el.className = "pmp"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<canvas class="pmp-cv"></canvas><div class="pmp-hit"></div><button type="button" class="pmp-tab" aria-label="Show the PrepNucleus buddy" tabindex="-1">&#8249;</button>';
+    host.appendChild(el);
+    var cv = el.querySelector("canvas"), cx = cv.getContext("2d"), hit = el.querySelector(".pmp-hit"), tab = el.querySelector(".pmp-tab");
+    var base = packBase(id), man = null, imgs = {}, lru = [], dead = false, hidden = false, timer = 0;
+    var tens = 0, asleep = false, lastInput = Date.now(), play = null, loopI = 0, me = ++seq;
+    var W = 0, H = 0, FX = 0, FY = 0, SHOE = 0;
+
+    function size() {
+      var hw = host.clientWidth || 84, hh = host.clientHeight || 112, dpr = Math.min(3, G.devicePixelRatio || 1);
+      // the canvas reaches past his box so effects (rings, orbs, sparkles) are not clipped; his shoes sit at the box bottom
+      W = Math.round(hw * 3); H = Math.round(hh * 1.9);
+      cv.style.width = W + "px"; cv.style.height = H + "px"; cv.style.left = Math.round((hw - W) / 2) + "px"; cv.style.top = Math.round(hh - H * 0.82) + "px";
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      try { cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high"; } catch (e) {}
+      FX = W / 2; FY = H * 0.82 - 2;
+      if (man) { var a = man.actions.idle, f = a.feet[0]; SHOE = f[2] * ((opts.height || hh) / f[1]); }
+    }
+    // image(name): the decoded atlas, from Cache Storage (a blob URL); at most 5 kept besides idle
+    function image(name) {
+      if (imgs[name]) { lru = lru.filter(function (n) { return n !== name; }); if (name !== "idle") lru.push(name); return imgs[name]; }
+      var url = base + man.actions[name].file;
+      imgs[name] = G.caches.open(CACHE).then(function (c) { return c.match(url); }).then(function (r) {
+        if (!r) throw new Error("missing " + name);
+        return r.blob();
+      }).then(function (b) {
+        return new G.Promise(function (ok, no) {
+          var im = new G.Image(), u = G.URL.createObjectURL(b);
+          im.onload = function () { im._u = u; ok(im); };
+          im.onerror = function () { G.URL.revokeObjectURL(u); no(new Error("decode " + name)); };
+          im.src = u;
+        });
+      });
+      imgs[name].then(null, function () { delete imgs[name]; lsSet("smd_mascot_" + id, null); });   // evicted: the picker offers the download again
+      // keep the decoded atlases (besides idle) under DECODE_PX pixels: a 512 px character's action is ~8 MP (32 MB)
+      if (name !== "idle") { lru.push(name); trim(name); }
+      return imgs[name];
+    }
+    function px(n) { var a = man && man.actions[n]; return a ? a.cols * (a.w + (a.gutter || 0)) * Math.ceil(a.frames / a.cols) * (a.h + (a.gutter || 0)) : 0; }
+    function trim(keep) {
+      var total = 0; lru.forEach(function (n) { total += px(n); });
+      while (lru.length > 1 && total > DECODE_PX) { var old = lru[0] === keep ? lru.splice(1, 1)[0] : lru.shift(); total -= px(old); drop(old); }
+    }
+    function drop(name) { var p = imgs[name]; delete imgs[name]; if (p) p.then(function (im) { try { G.URL.revokeObjectURL(im._u); } catch (e) {} }, function () {}); }
+    function draw(name, i) {
+      return image(name).then(function (im) {
+        if (dead || hidden) return;
+        var r = frameRect(man.actions[name], i, FX, FY, SHOE);
+        cx.clearRect(0, 0, W, H);
+        cx.drawImage(im, r.sx, r.sy, r.sw, r.sh, r.dx, r.dy, r.dw, r.dh);
+      });
+    }
+    function beat(name) { if (opts.onBeat) try { opts.onBeat(name); } catch (e) {} }
+    // the loop that is playing when no one-shot is: idle, tense, panic or asleep
+    function loopName() { return tens === 1 ? "tense" : tens === 2 ? "panic" : asleep ? "sleep" : "idle"; }
+    function tick() {
+      timer = 0; if (dead) return;
+      if (reduce) { draw(play ? play.name : loopName(), 0); return; }
+      if (D.hidden || hidden) { timer = G.setTimeout(tick, 400); return; }
+      var a, i, ms;
+      if (play) {
+        a = man.actions[play.name]; i = play.i++;
+        if (i >= (play.end != null ? play.end : a.frames)) { var done = play.done; play = null; loopI = 0; if (done) done(); return tick(); }
+        ms = a.ms * (a.hold && i + 1 >= a.hold[0] && i + 1 <= a.hold[1] ? 1.8 : 1);
+        draw(play.name, i);
+        if (i === (play.beat != null ? play.beat : beatFrame(a))) beat(play.wake ? "wake" : play.name);
+      } else {
+        if (!tens && !asleep && man.actions.sleep && Date.now() - lastInput > sleepMs) { sleep(); return tick(); }
+        var n = loopName(); a = man.actions[n];
+        if (n === "sleep") { var f0 = (a.loopFrom || 1) - 1, f1 = (a.loopTo || a.frames) - 1; i = f0 + (loopI++ % (f1 - f0 + 1)); }
+        else i = loopI++ % a.frames;
+        ms = a.ms;
+        draw(n, i);
+      }
+      timer = G.setTimeout(tick, ms);
+    }
+    function restart() { if (timer) G.clearTimeout(timer); timer = 0; tick(); }
+    function start(name, done) {
+      if (!man || !man.actions[name]) return;
+      play = { name: name, i: 0, done: done }; image(name); restart();
+    }
+    // dozing off: the sheet's first frames once (up to loopFrom), then the asleep loop (loopFrom..loopTo) until woken
+    function sleep() { asleep = true; loopI = 0; play = { name: "sleep", i: 0, end: (man.actions.sleep.loopFrom || 1) - 1, beat: -1 }; }
+    function wake() {
+      lastInput = Date.now();
+      if (!asleep) return false;
+      asleep = false;
+      var a = man.actions.sleep, from = a.loopTo || a.frames;
+      play = { name: "sleep", i: from, beat: from, wake: true }; restart();   // the sheet's wake-up frames, then idle
+      return true;
+    }
+    function onQuiz(kind, n) {
+      if (!man) return;
+      if (wake() && kind !== "tense") return;
+      if (kind === "tense") { n = n | 0; if (n === tens) return; tens = n; if (n) { play = null; loopI = 0; restart(); beat(n === 2 ? "panic" : "tense"); } return; }
+      if (kind === "timeout") tens = 0;
+      var name = cueAction(kind, n);
+      if (!name || (tens && name !== "timeup")) return;
+      if (play && play.name === "power") return;   // the signature move is never cut short
+      start(name);
+    }
+
+    // input: tap = hello + opts.onTap; swipe left hides him (kept in hideKey); the tab brings him back
+    var pd = null;
+    function onDown(e) { e.stopPropagation(); pd = { x: e.clientX, y: e.clientY, moved: false }; }
+    function onMove(e) { if (!pd) return; var dx = e.clientX - pd.x; if (Math.abs(dx) > 8 || Math.abs(e.clientY - pd.y) > 8) pd.moved = true; if (pd.moved && dx < 0) cv.style.transform = "translateX(" + Math.round(dx) + "px)"; }
+    function onUp(e) {
+      if (!pd) return; var was = pd, dx = e.clientX - was.x; pd = null; cv.style.transform = "";
+      if (dx < -56) { setHidden(true, true); return; }
+      if (!was.moved) { beat("tap"); if (!wake() && !tens) start("hello"); if (opts.onTap) { try { opts.onTap(); } catch (x) {} } }
+    }
+    function onCancel() { pd = null; cv.style.transform = ""; }
+    function onDocDown() { if (!dead) wake(); }
+    hit.addEventListener("pointerdown", onDown); hit.addEventListener("pointermove", onMove);
+    hit.addEventListener("pointerup", onUp); hit.addEventListener("pointercancel", onCancel);
+    D.addEventListener("pointerdown", onDocDown, true);
+    tab.addEventListener("click", function () { setHidden(false, true); });
+    function setHidden(h, persist) {
+      hidden = !!h; el.classList.toggle("hid", hidden);
+      if (persist) lsSet(hideKey, hidden ? "1" : "0");
+      if (!hidden && persist) start("hello");
+    }
+    setHidden(lsGet(hideKey) === "1", false);
+    function onResize() { if (man) { size(); if (reduce) tick(); } }
+    G.addEventListener("resize", onResize);
+
+    G.caches.open(CACHE).then(function (c) { return c.match(base + "manifest.json"); }).then(function (r) {
+      if (!r) throw new Error("no manifest"); return r.json();
+    }).then(function (m) {
+      if (dead) return;
+      man = m; size();
+      return image("idle").then(function () { if (!dead) tick(); });
+    }).then(null, function () { if (!dead) { lsSet("smd_mascot_" + id, null); el.classList.add("hid"); } });
+
+    return {
+      el: el,
+      cue: function (kind, data) { try { if (kind === "quiz") onQuiz(data && data.kind, data && data.n); } catch (e) {} },
+      state: function () {
+        return { style: id, face: play ? play.name : loopName(), gesture: play ? play.name : "rest", mood: 0, hidden: hidden, reduce: reduce, tension: tens, sleepy: asleep ? 2 : 0, ready: !!man };
+      },
+      setHidden: function (h) { setHidden(h, true); },
+      beats: true,   // calls opts.onBeat on each action's beat frame (prep-buddy.js haptics)
+      hold: function () {},
+      leftAlone: function (ms) { lastInput = Date.now() - ms; },
+      destroy: function () {
+        dead = true; if (timer) G.clearTimeout(timer);
+        D.removeEventListener("pointerdown", onDocDown, true); G.removeEventListener("resize", onResize);
+        Object.keys(imgs).forEach(drop);
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }
+    };
+  }
+
+  /* ================= picker (Menu > Study buddy) ================= */
+  var CSS = ".pmp{position:absolute;inset:0;pointer-events:none}" +
+    ".pmp-cv{position:absolute;pointer-events:none}" +
+    ".pmp-hit{position:absolute;inset:-4px;pointer-events:auto;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
+    ".pmp-tab{display:none;position:absolute;right:0;bottom:8px;width:22px;height:40px;border:1px solid var(--pn-edge,#d5dde6);border-right:0;border-radius:10px 0 0 10px;background:var(--pn-card,#fff);color:var(--pn-mut,#556079);font:700 15px/1 system-ui,sans-serif;pointer-events:auto;padding:0}" +
+    ".pmp.hid .pmp-cv,.pmp.hid .pmp-hit{display:none}.pmp.hid .pmp-tab{display:block}" +
+    ".pmp-wrap .pn-sheet-h{display:flex;align-items:center;justify-content:space-between;gap:12px}" +
+    ".pmp-list{display:grid;gap:8px;margin:0;padding:0}" +
+    ".pmp-opt{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 14px 10px 10px;border:1px solid var(--pn-edge,#e3e1da);border-radius:var(--pn-r-md,12px);background:var(--pn-card,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color var(--pn-d-quick,180ms) ease,transform var(--pn-d-press,120ms) var(--pn-ease,ease)}" +
+    ".pmp-opt:active{transform:scale(.985)}" +
+    ".pmp-opt[aria-checked=true]{border-color:var(--pn-pri,#0f3460);box-shadow:inset 0 0 0 1px var(--pn-pri,#0f3460)}" +
+    ".pmp-opt:focus-visible{outline:2px solid var(--pn-pri,#0f3460);outline-offset:2px}" +
+    ".pmp-th{width:56px;height:56px;border-radius:10px;background:var(--pn-s1,#ebe9e3);display:grid;place-items:center;overflow:hidden}" +
+    ".pmp-th{position:relative}.pmp-th img{width:100%;height:100%;object-fit:contain}" +
+    ".pmp-th .pmp-nuc{right:auto;bottom:auto;left:50%;top:50%;transform:translate(-50%,-50%) scale(.66)!important}" +
+    ".pmp-tx{min-width:0}.pmp-tx b{display:block;font-weight:650;font-size:16px}" +
+    ".pmp-tx small{display:block;color:var(--pn-mut,#556079);font-size:13px;line-height:1.35;margin-top:2px}" +
+    ".pmp-st{font-size:13px;font-weight:600;color:var(--pn-mut,#556079);white-space:nowrap;font-variant-numeric:tabular-nums}" +
+    ".pmp-st.on{color:var(--pn-pri,#0f3460)}" +
+    ".pmp-bar{grid-column:2 / 4;height:4px;border-radius:2px;background:var(--pn-s1,#ebe9e3);overflow:hidden;margin-top:2px}" +
+    ".pmp-bar i{display:block;height:100%;width:0;background:var(--pn-pri,#0f3460);transition:width .25s linear}" +
+    ".pmp-err{grid-column:2 / 4;color:var(--pn-bad,#b42318);font-size:13px;margin:0}" +
+    ".pmp-sub{display:flex;gap:4px;justify-content:flex-end;margin:2px 0 0}" +
+    ".pmp-sub button{min-height:40px;padding:0 12px;border:0;border-radius:var(--pn-r-md,12px);background:none;color:var(--pn-mut,#556079);font-family:inherit;font-weight:550;font-size:14px;line-height:1;cursor:pointer}" +
+    ".pmp-sub button:active{background:var(--pn-s1,#ebe9e3)}" +
+    ".pmp-note{color:var(--pn-mut,#556079);font-size:13px;margin:12px 2px 0}" +
+    "@media (prefers-reduced-motion: reduce){.pmp-opt,.pmp-bar i{transition:none}}";
+  function css() { if (D.getElementById("pmp-css")) return; var s = D.createElement("style"); s.id = "pmp-css"; s.textContent = CSS; (D.head || D.documentElement).appendChild(s); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function current() { var v = lsGet("smd_prep_mascot"); return PACKS[v] && ready(v) ? v : v === "maik" ? "maik" : "nucleo"; }
+  // smd_prep_mascot also holds Nucleo's look (prep-mascot.js LOOKS): picking a character keeps the look aside, so
+  // picking Nucleo again brings that look back.
+  function pickChar(id) {
+    var v = lsGet("smd_prep_mascot") || "";
+    if (id === "nucleo") { if (PACKS[v] || !v) lsSet("smd_prep_mascot", lsGet("smd_prep_mascot_look") || "nucleo"); return; }
+    if (!PACKS[v] && v !== "maik" && v) lsSet("smd_prep_mascot_look", v);
+    lsSet("smd_prep_mascot", id);
+  }
+  function label() { var c = current(); return isOff() ? "Off" : c === "maik" ? "MaiK" : PACKS[c] ? PACKS[c].name : "Nucleo"; }
+  // Off is prep-buddy.js's own switch (smd_prep_buddy "0", the Settings On/Off chips), so both places agree
+  function isOff() { return lsGet("smd_prep_buddy") === "0"; }
+  function setOn(v) { if (G.PREP_BUDDY && G.PREP_BUDDY.settingsAct) G.PREP_BUDDY.settingsAct("p-buddy", v ? "1" : "0"); else lsSet("smd_prep_buddy", v ? null : "0"); }
+
+  var thumbs = {};   // id -> blob URL of the cached thumbnail
+  var pick = null;   // the open picker { wrap, ico, onClose, err: {id: text} }
+  function closePicker() {
+    if (!pick) return false;
+    var p = pick; pick = null;
+    try { if (p.wrap.parentNode) p.wrap.parentNode.removeChild(p.wrap); } catch (e) {}
+    try { if (p.ret && p.ret.focus) p.ret.focus(); } catch (e) {}
+    if (p.onClose) try { p.onClose(); } catch (e) {}
+    return true;
+  }
+  function optHtml(id) {
+    var on = id === "off" ? isOff() : !isOff() && current() === id, j = jobs[id], st, bar = "", err = "", th, name, sub, size = "";
+    if (id === "off") { name = "Off"; sub = "No study buddy in practice sets."; th = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg>'; st = on ? "Selected" : ""; }
+    else if (id === "nucleo") {
+      name = "Nucleo"; sub = "PrepNucleus's own. Built in.";
+      // Nucleo himself, at rest (his own CSS supplies the colours and hides the other faces)
+      if (G.PREP_MASCOT && G.PREP_MASCOT.svg) { try { if (G.PREP_MASCOT.css) G.PREP_MASCOT.css(); } catch (e) {} th = '<span class="pnm pmp-nuc" data-face="normal" data-pose="rest">' + G.PREP_MASCOT.svg("pmpN") + "</span>"; } else th = "";
+      st = on ? "Selected" : "";
+    } else {
+      var p = PACKS[id], r = rec(id);
+      name = p.name; sub = p.sub;
+      th = ready(id) ? '<img alt="" decoding="async">' : '<img alt="" src="' + esc(packBase(id) + "thumb.webp") + '" decoding="async" onerror="this.style.visibility=\'hidden\'">';
+      size = fmtMB(r ? r.bytes : p.approxBytes);
+      if (j && !j.err) { st = Math.round(j.p * 100) + "%"; bar = '<span class="pmp-bar" role="progressbar" aria-label="Downloading ' + esc(name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(j.p * 100) + '"><i style="width:' + (j.p * 100).toFixed(1) + '%"></i></span>'; }
+      else if (ready(id)) st = on ? "Selected" : "Downloaded";
+      else st = "Download " + size;
+      if (pick && pick.err[id]) err = '<p class="pmp-err" role="alert">' + esc(pick.err[id]) + "</p>";
+    }
+    return '<button type="button" class="pmp-opt" role="radio" aria-checked="' + on + '" data-pmp="pick" data-id="' + id + '">' +
+      '<span class="pmp-th" aria-hidden="true">' + th + '</span><span class="pmp-tx"><b>' + esc(name) + "</b><small>" + esc(sub) + "</small></span>" +
+      '<span class="pmp-st' + (on ? " on" : "") + '">' + esc(st) + "</span>" + bar + err + "</button>" +
+      (id !== "nucleo" && id !== "off" && (ready(id) || (j && !j.err)) ? '<div class="pmp-sub">' + (j && !j.err ? '<button type="button" data-pmp="cancel" data-id="' + id + '">Cancel download</button>' : '<button type="button" data-pmp="remove" data-id="' + id + '">Remove download (' + esc(size) + ")</button>") + "</div>" : "");
+  }
+  function paintPicker() {
+    if (!pick) return;
+    var list = pick.wrap.querySelector(".pmp-list"), f = D.activeElement, fid = f && f.getAttribute && f.getAttribute("data-id"), fk = f && f.getAttribute && f.getAttribute("data-pmp");
+    list.innerHTML = ["off", "nucleo"].concat(Object.keys(PACKS)).map(optHtml).join("");
+    // a downloaded character's thumbnail comes from the phone's copy, never from R2 again
+    Object.keys(PACKS).forEach(function (id) {
+      if (!ready(id)) return;
+      var im = list.querySelector('.pmp-opt[data-id="' + id + '"] img'); if (!im) return;
+      if (thumbs[id]) { im.src = thumbs[id]; return; }
+      im.removeAttribute("src");
+      G.caches.open(CACHE).then(function (c) { return c.match(packBase(id) + "thumb.webp"); }).then(function (r) { return r && r.blob(); }).then(function (b) {
+        if (!b) return; thumbs[id] = G.URL.createObjectURL(b);
+        var cur = pick && pick.wrap.querySelector('.pmp-opt[data-id="' + id + '"] img'); if (cur) cur.src = thumbs[id];
+      }, function () {});
+    });
+    if (fid) { var back = list.querySelector('[data-pmp="' + fk + '"][data-id="' + fid + '"]') || list.querySelector('[data-id="' + fid + '"]'); if (back) back.focus(); }
+  }
+  function choose(id) {
+    if (id === "off") { setOn(false); paintPicker(); return; }
+    if (id === "nucleo" || ready(id)) { pickChar(id); setOn(true); paintPicker(); return; }
+    if (!canStore()) { pick.err[id] = "This phone cannot keep downloads for PrepNucleus."; paintPicker(); return; }
+    delete pick.err[id];
+    install(id, function () { paintPicker(); }).then(function () {
+      pickChar(id); setOn(true); paintPicker();
+    }, function () {
+      var j = { offline: "You are offline. Connect and tap to try again.", cancelled: "" };
+      if (pick) { var m = G.navigator && G.navigator.onLine === false ? j.offline : "Download did not finish. Tap to try again."; if (m) pick.err[id] = m; paintPicker(); }
+    });
+    paintPicker();
+  }
+  /* openPicker(root, o): the Study buddy sheet over PrepNucleus. o.ico(name) draws PrepNucleus icons, o.onClose runs
+     after it closes (the menu redraws its row). */
+  function openPicker(root, o) {
+    o = o || {};
+    if (!root) return false;
+    closePicker(); css();
+    var wrap = D.createElement("div");
+    wrap.className = "pn-sheet-wrap pmp-wrap";
+    wrap.innerHTML = '<div class="pn-scrim" data-pmp="close"></div>' +
+      '<section class="pn-sheet" role="dialog" aria-modal="true" aria-labelledby="pmpT" tabindex="-1">' +
+      '<span class="pn-grab" aria-hidden="true"></span>' +
+      '<div class="pn-sheet-h"><h2 id="pmpT">Study buddy</h2><button type="button" class="pn-ib" data-pmp="close" aria-label="Close">' + (o.ico ? o.ico("close") : "&times;") + "</button></div>" +
+      '<div class="pn-sheet-b"><div class="pmp-list" role="radiogroup" aria-labelledby="pmpT"></div>' +
+      '<p class="pmp-note">A downloaded buddy stays on this phone and works offline.</p></div>' +
+      '<div class="pn-sheet-act"><button type="button" class="pn-btn pri" data-pmp="close">Done</button></div></section>';
+    pick = { wrap: wrap, onClose: o.onClose, err: {}, ret: D.activeElement };
+    wrap.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-pmp]"); if (!b || !pick) return;
+      var k = b.getAttribute("data-pmp"), id = b.getAttribute("data-id");
+      e.stopPropagation();
+      if (k === "close") closePicker();
+      else if (k === "pick") choose(id);
+      else if (k === "cancel") cancel(id);
+      else if (k === "remove") remove(id).then(paintPicker, paintPicker);
+    });
+    root.appendChild(wrap);
+    paintPicker();
+    try { wrap.querySelector(".pn-sheet").focus(); } catch (e) {}
+    return true;
+  }
+
+  G.PREP_MASCOT_PACK = {
+    _pure: PURE, PACKS: PACKS, ready: ready, install: install, cancel: cancel, remove: remove, mount: mount,
+    openPicker: openPicker, back: closePicker, current: current, label: label
+  };
+})(typeof window !== "undefined" ? window : this);

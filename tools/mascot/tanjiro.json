@@ -1,0 +1,19 @@
+{
+ "id": "tanjiro",
+ "name": "Tanjiro",
+ "version": 2,
+ "_sources": "Owner's image-generator sheets (2026-11-29, 5x5 of 204 px cells, background #0B1520, no borders or numbers), kept outside the repo: ~/Desktop/Tanjiro-Mascot-Assets/source/. No sleep sheet: he stays in his idle loop when left alone.",
+ "actions": {
+  "idle":   { "sheet": "idle.png",   "grid": [5, 5], "align": "sheet", "keyEdge": 0, "keyCorner": 0, "ms": 110, "loop": true },
+  "right":  { "sheet": "right.png",  "grid": [5, 5], "align": "sheet", "keyEdge": 0, "keyCorner": 0, "ms": 85,  "hold": [11, 16] },
+  "streak": { "sheet": "streak.png", "grid": [5, 5], "align": "sheet", "keyEdge": 0, "keyCorner": 0, "ms": 85,  "hold": [11, 15] },
+  "wrong":  { "sheet": "wrong.png",  "grid": [5, 5], "align": "sheet", "keyEdge": 0, "keyCorner": 0, "ms": 95,  "hold": [12, 16] },
+  "slump":  { "sheet": "slump.png",  "grid": [5, 5], "align": "sheet", "keyEdge": 0, "keyCorner": 0, "ms": 100, "hold": [8, 18], "beat": 6 },
+  "tense":  { "sheet": "tense.png",  "grid": [5, 5], "align": "sheet", "keyEdge": 0, "keyCorner": 0, "ms": 110, "loop": true },
+  "panic":  { "sheet": "panic.png",  "grid": [5, 5], "align": "sheet", "keyEdge": 0, "keyCorner": 0, "ms": 90,  "loop": true },
+  "timeup": { "sheet": "timeup.png", "grid": [5, 5], "align": "sheet", "keyEdge": 0, "keyCorner": 0, "ms": 90,  "hold": [2, 5] },
+  "newq":   { "sheet": "newq.png",   "grid": [5, 5], "align": "sheet", "keyEdge": 0, "keyCorner": 0, "ms": 80,  "hold": [6, 15], "beat": 5 },
+  "hello":  { "sheet": "hello.png",  "grid": [5, 5], "align": "sheet", "keyEdge": 0, "keyCorner": 0, "ms": 85,  "beat": 7 },
+  "power":  { "sheet": "power.png",  "grid": [5, 5], "align": "sheet", "keyEdge": 0, "keyCorner": 0, "ms": 95,  "hold": [11, 16] }
+ }
+}

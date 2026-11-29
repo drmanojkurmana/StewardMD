@@ -127,7 +127,12 @@
   // Which character: "nucleo" (prep-mascot.js, PrepNucleus's own, default) or "maik" (the MaiK companion). smd_prep_mascot.
   function lsGet(k) { try { return G.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { if (v == null) G.localStorage.removeItem(k); else G.localStorage.setItem(k, v); } catch (e) {} }
-  function charOf() { var v = lsGet("smd_prep_mascot") || ""; return v === "maik" || !G.PREP_MASCOT ? "maik" : "nucleo"; }
+  // A downloaded buddy (prep-mascot-pack.js, e.g. "gojo") when it is picked and on the phone; else MaiK or Nucleo.
+  function charOf() {
+    var v = lsGet("smd_prep_mascot") || "", P = G.PREP_MASCOT_PACK;
+    if (P && P.PACKS[v] && P.ready(v)) return v;
+    return v === "maik" || !G.PREP_MASCOT ? "maik" : "nucleo";
+  }
   // The look (prep-mascot.js LOOKS id) kept in smd_prep_mascot; anything unknown is Nucleo.
   function lookOf() { var v = lsGet("smd_prep_mascot") || "nucleo"; return G.PREP_MASCOT && G.PREP_MASCOT.lookOf ? G.PREP_MASCOT.lookOf(v).id : "nucleo"; }
   // smd_prep_energy: "0" calm, "1" lively (default), "2" hyper.
@@ -139,6 +144,10 @@
     "#pnBuddy .mkc{top:0}" +
     "#pnBuddy.pnb-nuc{width:64px;height:76px}" +
     "body.pnb-nucleo .pn-root.pnb-on > .pn-body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}" +
+    // a downloaded figure buddy (prep-mascot-pack.js): taller than Nucleo; his effects draw past this box
+    "#pnBuddy.pnb-pack{width:72px;height:112px}" +
+    "body.pnb-packed .pn-root.pnb-on > .pn-body{padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}" +
+    "body.pnb-packed .pnb-bub{bottom:calc(var(--pnb-lift,0px) + 128px + var(--pnb-safe,env(safe-area-inset-bottom,0px)))}" +
     "#pnBuddy .mkc-tab{left:auto;right:0;bottom:2px;border-left:1px solid var(--pn-edge,#d5dde6);border-right:0;border-radius:10px 0 0 10px;pointer-events:auto}" +
     "body:has(#pnAsk) #pnBuddy,body:has(.pn-zoom) #pnBuddy{display:none}" +
     /* The bubble lives on <body> (the set repaints #smdPrep), so it carries PrepNucleus's own tokens copied from the root
@@ -196,12 +205,15 @@
 
   function mount() {
     if (S.box) return true;
-    var who = charOf(), MC = who === "nucleo" ? G.PREP_MASCOT : G.MaiKCompanion; if (!MC || !MC.mount) return false;
+    var who = charOf(), pack = who !== "nucleo" && who !== "maik";
+    var MC = pack ? { mount: function (h, o) { return G.PREP_MASCOT_PACK.mount(who, h, o); } } : who === "nucleo" ? G.PREP_MASCOT : G.MaiKCompanion;
+    if (!MC || !MC.mount) return false;
     css();
-    var box = D.createElement("div"); box.id = "pnBuddy"; if (who === "nucleo") box.className = "pnb-nuc"; D.body.appendChild(box); S.box = box;
+    var box = D.createElement("div"); box.id = "pnBuddy"; if (who === "nucleo") box.className = "pnb-nuc"; else if (pack) box.className = "pnb-pack"; D.body.appendChild(box); S.box = box;
     D.body.classList.toggle("pnb-nucleo", who === "nucleo");
+    D.body.classList.toggle("pnb-packed", pack);
     try {
-      S.mk = MC.mount(box, { look: lookOf(), energy: energyOf(), style: styleOf(), reduceMotion: reduced(), greet: false, hideKey: "smd_prep_buddy_off", sleepMs: 60000, onTap: quickAsk });
+      S.mk = MC.mount(box, { look: lookOf(), energy: energyOf(), style: styleOf(), reduceMotion: reduced(), greet: false, hideKey: "smd_prep_buddy_off", sleepMs: 60000, onTap: quickAsk, onBeat: beat });
     } catch (e) { S.mk = null; }
     if (!S.mk) { box.remove(); S.box = null; return false; }
     return true;
@@ -211,7 +223,7 @@
     if (S.mk) { try { S.mk.destroy(); } catch (e) {} S.mk = null; }
     if (S.box && S.box.parentNode) S.box.parentNode.removeChild(S.box);
     S.box = null;
-    D.body.classList.remove("pnb-nucleo");
+    D.body.classList.remove("pnb-nucleo"); D.body.classList.remove("pnb-packed");
     try { D.documentElement.style.removeProperty("--pnb-lift"); D.documentElement.style.removeProperty("--pnb-safe"); } catch (e) {}
     var rt = S.host && S.host.root && S.host.root(); if (rt) rt.classList.remove("pnb-on");
   }
@@ -255,8 +267,32 @@
     }
   }
   function hiddenByUser() { try { return G.localStorage.getItem("smd_prep_buddy_off") === "1"; } catch (e) { return false; } }
+  /* Haptics for every buddy action (owner 2026-11-29: "add haptics to all mascots actions, previous, this and coming
+     up"). The answer itself already buzzes (prep-motion.js: success / error), so the buddy's feel lands on his own
+     peak instead: the thumbs-up, the landing, the burst. A character that knows its peaks (Nucleo, every downloaded
+     pack: mount() returns beats: true) calls opts.onBeat(name) at that frame; for any other character (the MaiK
+     companion, or one added later without beats) cue() fires the same feel after BEAT_MS. SMD_HAPTICS keeps the
+     student's haptics setting, throttles and is a no-op off the phone. One table, so a new character needs nothing. */
+  var BEAT = {
+    tap: ["light"], hello: ["selection"], right: ["light"], streak: ["medium", 110, "light"], wrong: ["selection"],
+    slump: ["medium"], newq: ["selection"], timeup: ["warning"], tense: ["warning"], panic: ["warning", 150, "heavy"],
+    power: ["celebrate"], wake: ["light"]
+  };
+  var KIND_BEAT = { right: "right", back: "right", pep: "right", streak: "streak", redeem: "streak", wrong: "wrong", slump: "slump", perfect: "power", timeout: "timeup", newq: "newq", beckon: "hello" };
+  var BEAT_MS = { right: 150, streak: 250, wrong: 250, slump: 500, power: 600, timeup: 200, newq: 200, hello: 200 };
+  function beat(name) {
+    var H = G.SMD_HAPTICS, p = BEAT[name]; if (!H || !p || D.hidden) return;
+    var at = 0;
+    p.forEach(function (x) { if (typeof x === "number") { at += x; return; } var f = H[x]; if (f) { if (at) G.setTimeout(function () { try { f(); } catch (e) {} }, at); else try { f(); } catch (e) {} } });
+  }
   // Every cue goes to the character as cue("quiz", { kind, n }); the MaiK companion ignores the kinds it does not know.
-  function cue(kind, n) { if (S.mk) try { S.mk.cue("quiz", { kind: kind, n: n }); } catch (e) {} }
+  function cue(kind, n) {
+    if (!S.mk) return;
+    try { S.mk.cue("quiz", { kind: kind, n: n }); } catch (e) {}
+    if (S.mk.beats) return;
+    var b = kind === "tense" ? (n === 2 ? "panic" : n === 1 ? "tense" : "") : kind === "done" ? (n >= 80 ? "streak" : n >= 50 ? "right" : "wrong") : KIND_BEAT[kind];
+    if (b) G.setTimeout(function () { if (S.mk) beat(b); }, BEAT_MS[b] || 0);
+  }
 
   /* bubble(html, life, onClick): one bubble at a time; life 0 = stays until tapped away or replaced. */
   // PrepNucleus tokens the bubble needs, read from the root (theme-correct, dark included) onto the bubble.
@@ -372,10 +408,11 @@
   function settingsHtml() {
     if (!G.PREP_MASCOT || !G.PREP_MASCOT.thumb) return "";
     css();
-    var onNow = on(), cur = charOf() === "maik" ? "maik" : lookOf(), en = energyOf();
+    // a downloaded character (prep-mascot-pack.js) is not one of Nucleo's looks: none of them shows picked then
+    var who = charOf(), onNow = on(), cur = who === "maik" ? "maik" : who === "nucleo" ? lookOf() : "", en = energyOf();
     var chip = function (act, v, on, label) { return '<button type="button" class="pn-chip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="' + act + '" data-v="' + v + '">' + label + "</button>"; };
     return '<section class="pl-grp pl-g-buddy"><h3 class="pl-sh"><span class="pl-sic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M9 12h.01M15 12h.01M9.5 15.5q2.5 2 5 0M8 5.5 12 3l4 2.5"/></svg></span>Study buddy</h3>' +
-      '<div class="pn-wrap">' + chip("p-buddy", "1", onNow, "Show") + chip("p-buddy", "0", !onNow, "Hide") + "</div>" +
+      '<div class="pn-wrap">' + chip("p-buddy", "1", onNow, "On") + chip("p-buddy", "0", !onNow, "Off") + "</div>" +
       (onNow ? '<div class="pnb-looks pnb-looks-set" role="radiogroup" aria-label="Look">' + G.PREP_MASCOT.looks.map(function (l) {
         var o = l.id === cur;
         return '<button type="button" role="radio" aria-checked="' + o + '" class="' + (o ? "on" : "") + '" data-act="p-pal" data-v="' + l.id + '" aria-label="' + esc(l.name + ", " + l.what) + '">' + G.PREP_MASCOT.thumb(l.id) + "<span>" + esc(l.name) + "</span></button>";
@@ -473,5 +510,5 @@
   D.addEventListener("scroll", placeSoon, true);
   G.addEventListener("resize", placeSoon);
 
-  G.PREP_BUDDY = { sync: sync, answered: answered, finished: finished, leave: leave, quickAsk: quickAsk, settingsHtml: settingsHtml, settingsAct: settingsAct, setLook: setLook, setEnergy: setEnergy, picker: function () { pickerBubble(hello(), false); }, _pure: PURE, _s: function () { return S; } };
+  G.PREP_BUDDY = { sync: sync, answered: answered, finished: finished, leave: leave, quickAsk: quickAsk, settingsHtml: settingsHtml, settingsAct: settingsAct, setLook: setLook, setEnergy: setEnergy, picker: function () { pickerBubble(hello(), false); }, _pure: PURE, _s: function () { return S; }, _beat: BEAT };
 })(typeof window !== "undefined" ? window : this);
