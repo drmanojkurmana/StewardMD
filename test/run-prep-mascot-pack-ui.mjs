@@ -117,6 +117,16 @@ try {
   const t0 = Date.now(); let px = 0; while (Date.now() - t0 < 3000 && (px = await drawn()) <= 50) await sleep(100);
   ok(px > 50, "he is drawn (" + px + " opaque samples)");
   ok(await ev(`var r=document.querySelector("#pnBuddy .pmp-hit").getBoundingClientRect(); return r.right <= innerWidth && r.bottom <= innerHeight && r.height > 80;`) === true, "his tap area is fully on screen");
+  // FILM=<dir>: the canvas every 33 ms through a right answer and a wrong one (motion review, not a check)
+  if (process.env.FILM) {
+    await until(`return PREP_BUDDY._s().mk.state().face === "idle";`, 8000);
+    await ev(`window.__film=[]; var c=document.querySelector("#pnBuddy canvas"), t0=performance.now(); var iv=setInterval(function(){ window.__film.push(c.toDataURL("image/png")); if (performance.now()-t0>3600) clearInterval(iv); }, 33); return 1;`);
+    await sleep(150); await cue("right", 1); await sleep(1800); await cue("wrong", 1); await sleep(1800);
+    const film = await ev(`return window.__film;`);
+    fs.mkdirSync(process.env.FILM, { recursive: true });
+    film.forEach((d, i) => fs.writeFileSync(join(process.env.FILM, String(i).padStart(3, "0") + ".png"), Buffer.from(d.split(",")[1], "base64")));
+    console.log("film: " + film.length + " frames -> " + process.env.FILM);
+  }
   await shot("set-idle");
 
   // Haptics: record what the buddy asks SMD_HAPTICS for (haptics.js is a no-op off the phone, so swap in a recorder)

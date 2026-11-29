@@ -203,6 +203,12 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   `charOf()` mounts him only when picked AND on the phone, else Nucleo (box `#pnBuddy.pnb-pack` 72x112, body
   `pnb-packed`). He is drawn on a canvas at device pixel ratio from one WebP atlas per action, each frame placed on the
   same shoe spot at the same shoe width (manifest `feet`); at most 5 atlases decoded besides idle (LRU).
+  **Motion (2026-11-29, owner: "transitioning is so fake, looks sluggish", rated 4/10):** the player blends each frame
+  into the next at display rate (canvas `lighter` = true premultiplied mix), eases a new action in over 150 ms, one-shots
+  run at 0.8x the sheet time with the peak held only 1.25x (was 1.8x), a squash-and-stretch pop from the shoes on each
+  beat, right/wrong decoded ahead, an action waits for its atlas. No repack. The real fix is a per-action VIDEO source
+  (coherent 24 fps): prompts at `~/Desktop/Mascot-Video-Prompts.md`. Review motion with `FILM=<dir>` on
+  `test/run-prep-mascot-pack-ui.mjs` (canvas every 33 ms).
   Cue map (`cueAction`): right/back/pep > right, streak, wrong, slump, perfect > power (Hollow Purple, never cut
   short), done by % (80+ streak, 50+ right, else wrong), timeout > timeup, newq, beckon/calm/tap > hello; tense 1/2 =
   tense/panic loops (answers do not interrupt them); 60 s untouched = sleep (doze frames, then the z loop; a touch
