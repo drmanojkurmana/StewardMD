@@ -426,7 +426,7 @@ function planProportionPctStrings(plan) {
 }
 function extractAllowedNumbers(chunks) {
   const out = new Set();
-  const re = /(?<![A-Za-z0-9_.])\d+(?:\.\d+)?%?/g;
+  const re = /(?<![A-Za-z0-9_.])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?/g;
   for (const raw of chunks || []) {
     const s = String(raw || "");
     if (!s) continue;
@@ -434,7 +434,9 @@ function extractAllowedNumbers(chunks) {
     re.lastIndex = 0;
     while ((m = re.exec(s)) !== null) {
       out.add(m[0]);
+      out.add(m[0].replace(/,/g, ""));
       out.add(m[0].replace(/%$/, ""));
+      out.add(m[0].replace(/[,%]/g, ""));
     }
   }
   return out;
@@ -450,14 +452,19 @@ function stripBareNumbers(text, allowedNumbers) {
     tokens.push(m);
     return "\u0000";
   });
-  const stripped = masked.replace(/(?<![A-Za-z0-9_.])\d+(?:\.\d+)?%?/g, (m, offset, str) => {
+  const stripped = masked.replace(/(?<![A-Za-z0-9_.])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?/g, (m, offset, str) => {
     /* Preserve standard hyphenated identifiers (e.g. COVID-19, SARS-CoV-2, IL-6). */
     if (offset >= 2 && /[A-Za-z]-$/.test(str.slice(0, offset))) return m;
-    if (allowedNumbers && (allowedNumbers.has(m) || allowedNumbers.has(m.replace(/%$/, "")))) return m;
+    if (allowedNumbers && (
+      allowedNumbers.has(m) ||
+      allowedNumbers.has(m.replace(/,/g, "")) ||
+      allowedNumbers.has(m.replace(/%$/, "")) ||
+      allowedNumbers.has(m.replace(/[,%]/g, ""))
+    )) return m;
     return "";
   });
   let i = 0;
-  return stripped.replace(/\u0000/g, () => tokens[i++] || "").replace(/\s{2,}/g, " ").trim();
+  return stripped.replace(/\u0000/g, () => tokens[i++] || "").replace(/[^\S\n]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
 }
 function normalizePairedRunTokens(text, measureByRunId) {
   const s = String(text || "");
@@ -725,16 +732,18 @@ function limitRepeatedSectionCitations(text, opts) {
     const dsToken = "[@" + datasetKey + "]";
     const escDs = datasetKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const dsRe = new RegExp("\\s*\\[@" + escDs + "\\]", "g");
-    if (sid === "abstract" || sid === "results") {
-      const statSentenceRe = /\b(?:OR|HR|RR|CI|log-rank|Schoenfeld|logistic|Cox|hazard|odds\s+ratio|chi-?square|unadjusted|adjusted)\b|\bp\s*[<=>]/i;
-      const dataIntroRe = /\b(?:dataset|data\s+source|reported\s+by|described\s+by|publicly\s+available|Chicco)\b/i;
-      const parts = out.split(/(?<=[.!?])\s+/);
-      out = parts.map((sent) => {
-        if (sent.indexOf(dsToken) >= 0 && statSentenceRe.test(sent) && !dataIntroRe.test(sent)) {
-          return sent.replace(dsRe, "");
-        }
-        return sent;
-      }).join(" ");
+    if (sid === "abstract" || sid === "results" || sid === "discussion" || sid === "conclusion") {
+      const statSentenceRe = /\b(?:OR|HR|RR|CI|log-rank|Schoenfeld|logistic|Cox|hazard|odds\s+ratio|chi-?square|unadjusted|adjusted|table\s*1|interquartile|IQR|median)\b|\bp\s*[<=>]/i;
+      const dataIntroRe = /\b(?:dataset|data\s+source|reported\s+by|described\s+by|publicly\s+available|derived\s+from|extracted\s+from|original\s+cohort|Chicco)\b/i;
+      out = out.split(/(\n+)/).map((chunk) => {
+        if (!chunk || /^\n+$/.test(chunk)) return chunk;
+        return chunk.split(/(?<=[.!?])\s+/).map((sent) => {
+          if (sent.indexOf(dsToken) >= 0 && statSentenceRe.test(sent) && !dataIntroRe.test(sent)) {
+            return sent.replace(dsRe, "");
+          }
+          return sent;
+        }).join(" ");
+      }).join("");
     }
     let seenDs = 0;
     out = out.replace(new RegExp("\\[@" + escDs + "\\]", "g"), (full) => {
@@ -2874,7 +2883,7 @@ export async function aiDraft(ctx, projectId, body) {
       ? ("Saved primary meta-analysis run IS PRESENT (ALWAYS cite using these exact tokens in Abstract, Results, and Discussion; NEVER claim the pooled estimate is unavailable): " +
           "k = {{run:" + rid + ".k}} pooled trials, " +
           partPromptNote +
-          "measure = {{run:" + rid + ".measure}}, model = {{run:" + rid + ".model}}, test = {{run:" + rid + ".test}}, " +
+          "measure = " + (bits.run.measure || "RR") + ", model = {{run:" + rid + ".model}}, test = {{run:" + rid + ".test}}, " +
           "pooled estimate = {{run:" + rid + ".estimate}} (95% CI {{run:" + rid + ".ciLower}} to {{run:" + rid + ".ciUpper}}), " +
           "Cochran's Q = {{run:" + rid + ".q}} (df = {{run:" + rid + ".df}}), REML I^2 = {{run:" + rid + ".i2}}%, tau^2 = {{run:" + rid + ".tau2}}.")
       : "";

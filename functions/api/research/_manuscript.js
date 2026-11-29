@@ -24,7 +24,7 @@ const CASE_STUDY_RE = /case[-_\s]?(?:report|series)/i;
 export const PUBLICATION_CONSENT_MESSAGE =
   "Confirm the patient's written consent for publication first (Publication consent step).";
 const LOOSE_RE = /\{\{run:([^}]*)\}\}/g;
-const NUMBER_RE = /(?<![A-Za-z0-9_])\d+(?:\.\d+)?(?![A-Za-z0-9_])/g;
+const NUMBER_RE = /(?<![A-Za-z0-9_])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![A-Za-z0-9_])/g;
 const YEAR_RE = /^(?:19|20)\d{2}$/;
 const REVIEWER_RE = /\b\d+\s+(?:reviewers|assessors|screeners)\b|\b(?:reviewers|assessors|screeners)\s*(?:=|:)\s*\d+/gi;
 const THRESHOLD_RE = /\b(?:threshold|cutoff|alpha|significance level|type I error)\b[^.!?]{0,30}?\d+(?:\.\d+)?%?|\b(?:heterogeneity|I2|I\u00b2)\b[^.!?]{0,30}?\b(?:25|50|75)\s*%|\b(?:90|95|99)\s*%\s*(?:CI|confidence)\b|\b(?:fewer\s+than|less\s+than|at\s+least|minimum\s+of)\s+\d+\s+(?:studies|trials)\b|\bk\s*(?:<|<=|>|>=|=)\s*10\b|\b(?:RoB|ROB|QUADAS|ROBINS-I|GRADE|PRISMA|CONSORT|STROBE)\s*-?\s*(?:20\d{2}|[12])\b|\bDomain\s+[1-5]\b/gi;
@@ -133,6 +133,7 @@ function formatField(fieldPath, value) {
   if (typeof value === "string") {
     if (last === "model") return MODEL_LABELS[value] || value;
     if (last === "test") return TEST_LABELS[value] || value;
+    if (last === "measure") return value;
     return null;
   }
   if (typeof value !== "number" || !Number.isFinite(value)) return null;
@@ -185,8 +186,8 @@ export async function tokenTable(db, projectId, stored) {
  * inputs). The client resolver has always derived these; the export gate
  * needs the same view or it blocks a manuscript the app itself drafted. */
 function addRunMetadata(table, run, result) {
-  for (const field of ["model", "test"]) {
-    const v = result && result[field];
+  for (const field of ["model", "test", "measure"]) {
+    const v = (result && result[field]) || (run && run[field]);
     const key = run.id + "." + field;
     if (typeof v === "string" && v && !table[key]) table[key] = { value: v, runId: run.id, measure: run.measure, null: NULLS[run.measure] };
   }
@@ -336,9 +337,9 @@ const LIST_NUMBER_RE = /(?:^|\n)\s*\d+\.\s/g;
 /* A number carrying a measurement unit states a definition or a timepoint
  * ("500 mL", "24 hours", "10 mg"), not a result effect. */
 const UNIT_RE = /(?<![A-Za-z0-9_.])\d{1,3}(?:,\d{3})*(?:\.\d+)?\s*(?:mL|ml|millilit(?:re|er)s?|litres?|liters?|hours?|hrs?|h|minutes?|mins?|days?|weeks?|months?|kg|mg|µg|ug|mmHg|°C)\b/gi;
-const NUMBER_IN_TEXT_RE = /\d+(?:\.\d+)?/g;
+const NUMBER_IN_TEXT_RE = /(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g;
 function numericKey(token) {
-  const n = Number(token);
+  const n = Number(String(token).replace(/,/g, ""));
   return Number.isFinite(n) ? String(n) : null;
 }
 /* Numbers a human verified on the extraction screen are traceable evidence,
@@ -659,20 +660,15 @@ export function gateManuscript(sections, references, table, opts) {
     }
     if (sectionGated(section, BRACKET_SECTIONS)) {
       const bracketLines = text.split(/\n+/);
-      let pushedBracket = false;
       for (const bLine of bracketLines) {
-        if (pushedBracket) break;
-        for (const bSent of bLine.split(SENTENCE_RE)) {
-          if (hasUnbalancedBrackets(bSent)) {
-            failures.push({
-              type: "unbalanced_brackets",
-              message: "A number statement in " + location + " has unbalanced brackets or parentheses.",
-              sectionId: sid,
-              location,
-            });
-            pushedBracket = true;
-            break;
-          }
+        if (hasUnbalancedBrackets(bLine)) {
+          failures.push({
+            type: "unbalanced_brackets",
+            message: "A number statement in " + location + " has unbalanced brackets or parentheses.",
+            sectionId: sid,
+            location,
+          });
+          break;
         }
       }
     }

@@ -285,6 +285,7 @@
     if (RULE_TABLE[last]) return RULE_TABLE[last](value);
     if (last === "model") return MODEL_LABELS[String(value)] || String(value);
     if (last === "test") return TEST_LABELS[String(value)] || String(value);
+    if (last === "measure") return String(value);
     if (typeof value === "number") return value.toFixed(2);
     return String(value);
   }
@@ -2558,6 +2559,7 @@
     if (!st.manuscript) st.manuscript = defaultManuscript(st.projectId);
     if (!st.manuscript.sections) st.manuscript.sections = [];
     st.gateFailures = [];
+    st.exportNotice = null;
     if (typeof d.title === "string" && d.title.trim()) {
       st.manuscript.title = d.title.trim();
     }
@@ -2727,17 +2729,45 @@
         return res.model || run.model;
       case "test":
         return res.test || run.test;
+      case "measure":
+        return run.measure || (run.manifest && run.manifest.measure) || res.measure;
       case "n": case "total": case "sample_size": case "participants":
         var inputs = (run.manifest && run.manifest.inputs) || [];
-        var sum = 0, found = false;
-        for (var i = 0; i < inputs.length; i++) {
-          var vals = inputs[i] && inputs[i].values;
-          if (vals && vals.n1 != null && vals.n2 != null) {
-            sum += Number(vals.n1) + Number(vals.n2);
-            found = true;
-          }
+        var exArr = (res && Array.isArray(res.excluded)) ? res.excluded : [];
+        var exMap = {}, ei;
+        for (ei = 0; ei < exArr.length; ei++) {
+          var exItem = exArr[ei];
+          exMap[String(exItem && typeof exItem === "object" ? exItem.id : exItem)] = 1;
         }
-        return found ? sum : undefined;
+        var sum = 0, analysedCount = 0, i;
+        var sState = SMD.store ? SMD.store.getState() : null;
+        var localSt = (sState && sState.studies && sState.studies[st.projectId]) || [];
+        var serverSt = (st.serverStudies && st.serverStudies[st.projectId]) || [];
+        var allStudies = localSt.concat(serverSt);
+        for (i = 0; i < inputs.length; i++) {
+          var inp = inputs[i];
+          if (!inp || exMap[String(inp.id)]) continue;
+          analysedCount++;
+          var vals = inp.values || {};
+          var rn1 = vals.n1 != null ? vals.n1 : vals.total1;
+          var rn2 = vals.n2 != null ? vals.n2 : vals.total2;
+          if ((rn1 == null || rn2 == null) && inp.id) {
+            for (var si = 0; si < allStudies.length; si++) {
+              if (allStudies[si] && allStudies[si].id === inp.id && allStudies[si].inputs) {
+                var stIn = allStudies[si].inputs;
+                if (rn1 == null) rn1 = stIn.n1 != null ? stIn.n1 : stIn.total1;
+                if (rn2 == null) rn2 = stIn.n2 != null ? stIn.n2 : stIn.total2;
+                break;
+              }
+            }
+          }
+          var n1 = Number(rn1), n2 = Number(rn2);
+          if (rn1 == null || rn2 == null || !isFinite(n1) || !isFinite(n2) || n1 <= 0 || n2 <= 0) {
+            return undefined;
+          }
+          sum += Math.round(n1 + n2);
+        }
+        return analysedCount > 0 ? sum : undefined;
     }
     return undefined;
   }
@@ -2905,8 +2935,8 @@
     return out;
   }
 
-  function wordCount(text) {
-    var t = plainText(text).trim();
+  function wordCount(text, manOpt) {
+    var t = plainText(text, manOpt).trim();
     return t ? t.split(/\s+/).length : 0;
   }
 
@@ -2919,7 +2949,7 @@
       var s = secs[i];
       if (!s) continue;
       var sid = String(s.id || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
-      var w = wordCount(s.text || "");
+      var w = wordCount(s.text || "", man);
       if (sid === "references" || sid === "bibliography" || /references$/.test(sid)) {
         references += w;
       } else if (sid === "appendix" || sid === "supplementaryappendix" || sid.indexOf("supplementary") === 0) {
@@ -3553,6 +3583,8 @@
       if (res && res.manuscript) {
         st.manuscript = res.manuscript;
         st.approvedSections = {};
+        st.gateFailures = [];
+        st.exportNotice = null;
         saveLocalManuscript(st.projectId, st.manuscript);
         clearLocalChecklistDoc(st.projectId);
         st.saveNotice = "Started draft Version " + st.manuscript.version + ".";

@@ -488,9 +488,16 @@ function parseCounts(sentence) {
   const of = sentence.match(new RegExp("(\\d+)\\s+of\\s+(\\d+)\\b" + gap80 + "\\b(?:versus|vs\\.?|compared with|compared to)\\s+(\\d+)\\s+of\\s+(\\d+)", "i"));
   const ofAnd = sentence.match(new RegExp("(\\d+)\\s+of\\s+(\\d+)\\b" + gap80 + "\\b(?:group|arm)\\b" + gap40 + "\\band(?:\\s+in)?\\s+(\\d+)\\s+of\\s+(\\d+)\\b", "i"));
   const slashAnd = sentence.match(new RegExp("(\\d+)\\s*/\\s*(\\d+)\\s*(?:\\(\\s*\\d+(?:\\.\\d+)?\\s*%\\s*\\))?" + gap80 + "\\b(?:group|arm)\\b" + gap40 + "\\band(?:\\s+in)?\\s+(\\d+)\\s*/\\s*(\\d+)", "i"));
+  const tblPct = sentence.match(/Header:\s*[^|]*?\b[Nn]\s*=\s*(\d+)\b[^|]*?\b[Nn]\s*=\s*(\d+)\b[^|]*\|\s*[^|]*?(\d+)\s*\(\s*\d+(?:\.\d+)?\s*%\s*\)\s+(\d+)\s*\(\s*\d+(?:\.\d+)?\s*%\s*\)/);
   const m = slash || of || ofAnd || slashAnd;
-  if (!m) return null;
-  const events1 = Number(m[1]), total1 = Number(m[2]), events2 = Number(m[3]), total2 = Number(m[4]);
+  let events1, total1, events2, total2;
+  if (m) {
+    events1 = Number(m[1]); total1 = Number(m[2]); events2 = Number(m[3]); total2 = Number(m[4]);
+  } else if (tblPct) {
+    total1 = Number(tblPct[1]); total2 = Number(tblPct[2]); events1 = Number(tblPct[3]); events2 = Number(tblPct[4]);
+  } else {
+    return null;
+  }
   if (![events1, total1, events2, total2].every((n) => Number.isInteger(n))) return null;
   if (total1 < 1 || total2 < 1 || events1 < 0 || events2 < 0) return null;
   if (events1 > total1 || events2 > total2) return null;
@@ -908,8 +915,22 @@ export async function autoAddStudies(ctx, projectId, body) {
     const key = await cacheKey(api, requestPmid, doiIn, outcome, measure);
     const cached = await readCache(db, key);
     if (cached && cached.measure === measure && numbersInQuote(cached, cached.quote)) {
-      results.push(await insertStudy(db, api, uid, projectId, measure, cached, "cache"));
-      continue;
+      if (COUNT_MEASURES[measure] && cached.format === "estimate") {
+        const upgradedCounts = parseCounts(cached.quote || "");
+        if (upgradedCounts && numbersInQuote(upgradedCounts, cached.quote)) {
+          const upgraded = Object.assign({}, cached, upgradedCounts, { countsChecked: true });
+          await writeCache(db, api, uid, projectId, key, requestPmid, doiIn, outcome, measure, upgraded);
+          results.push(await insertStudy(db, api, uid, projectId, measure, upgraded, "cache"));
+          continue;
+        }
+        if (cached.countsChecked) {
+          results.push(await insertStudy(db, api, uid, projectId, measure, cached, "cache"));
+          continue;
+        }
+      } else {
+        results.push(await insertStudy(db, api, uid, projectId, measure, cached, "cache"));
+        continue;
+      }
     }
     if (!env.RESEARCH_CONTACT_EMAIL)
       return err(503, "search_unconfigured", "Research database contact is not configured", requestId);
@@ -990,6 +1011,7 @@ export async function autoAddStudies(ctx, projectId, body) {
       label: labelOf(loaded.authors, loaded.year, loaded.title, loaded.pmid),
       citation: citationOf(loaded.pmid, loaded.doi),
       method,
+      countsChecked: true,
     });
     const filled = await insertStudy(db, api, uid, projectId, measure, packed, method);
     const cacheValue = Object.assign({}, packed, { method });

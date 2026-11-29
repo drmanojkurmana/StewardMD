@@ -192,8 +192,52 @@ test("A2: parseText extracts arm counts from Sentilhes 2018 & Zhang 2024 'and in
   });
   assert.equal(autoRes.http, 200);
   assert.equal(autoRes.results[0].status, "filled");
+  assert.equal(autoRes.results[0].method, "parser");
   assert.deepEqual(autoRes.results[0].fields, { events1: 4, total1: 78, events2: 6, total2: 84 });
-  assert.match(llmCalls[0].parts[0].text, /Study group N = 78, n \(%\) Placebo group N = 84/);
+  assert.match(autoRes.results[0].quote, /Study group N = 78, n \(%\) Placebo group N = 84/);
+  assert.equal(llmCalls.length, 0);
+
+  // When deterministic parser cannot match a non-standard table row, OA table headers reach the AI prompt with counts preference
+  netStub.byPmid.set("35241024", {
+    title: "Other TXA table study",
+    doi: "10.1186/other-2022",
+    abstract: "Postpartum haemorrhage > 500 ml was evaluated.",
+  });
+  netStub.epmcByPmid.set("35241024", {
+    pmid: "35241024",
+    pmcid: "PMC8896100",
+    isOpenAccess: "Y",
+    license: "cc by",
+    doi: "10.1186/other-2022",
+    title: "Other TXA table study",
+  });
+  netStub.xmlByPmcid.set("PMC8896100", [
+    "<article><body>",
+    "<table-wrap><caption><title>Table 2 Outcomes</title></caption>",
+    "<table><thead><tr><th>Outcome</th><th>TXA N = 50</th><th>Control N = 52</th></tr></thead>",
+    "<tbody><tr><td>Blood loss &gt; 500 ml</td><td>10.0% (5)</td><td>17.3% (9)</td></tr></tbody></table></table-wrap>",
+    "</body></article>",
+  ].join(""));
+  llmResponder = async () => JSON.stringify({
+    measure: "RR",
+    format: "counts",
+    events1: 5,
+    total1: 50,
+    events2: 9,
+    total2: 52,
+    quote: "Header: Outcome TXA N = 50 Control N = 52 | Blood loss > 500 ml 10.0% (5) 17.3% (9)",
+    location: "Table 2",
+    confidence: 0.95,
+  });
+  const aiRes = await api(env, "POST", "v1/projects/" + pid + "/studies/auto-add", {
+    items: [{ pmid: "35241024" }],
+    outcome: "blood loss > 500 ml",
+    measure: "RR",
+  });
+  assert.equal(aiRes.http, 200);
+  assert.equal(aiRes.results[0].status, "filled");
+  assert.deepEqual(aiRes.results[0].fields, { events1: 5, total1: 50, events2: 9, total2: 52 });
+  assert.match(llmCalls[0].parts[0].text, /TXA N = 50 Control N = 52/);
   assert.match(llmCalls[0].opts.system, /ALWAYS prefer format="counts"/);
 });
 
@@ -486,4 +530,154 @@ test("A3 & A8: manuscript unresolved-token export block + IMRaD word counts + do
   assert.equal(flashes.length, 1);
   assert.equal(flashes[0].kind, "error");
   assert.match(flashes[0].msg, /Export blocked: checklist CSV contains unresolved analysis tokens\./);
+
+  // resolveChecklistText handles measure and model fallback on run object
+  const resolvedChk = ctxChk.SMD.screens.checklist._resolveChecklistText(
+    "Measure {{run:rchk.measure}} using {{run:rchk.model}} and {{run:rchk.test}}",
+    {},
+    [{ id: "rchk", measure: "RR", model: "random_reml", test: "knha", result: { pooled: { effect: -0.18 } } }]
+  );
+  assert.equal(resolvedChk, "Measure RR using random-effects (REML) and Knapp-Hartung");
+});
+
+test("Plan 10 extras: table-row count parsing (Igboke), stale estimate cache upgrade, comma-formatted totals, and Discussion dataset citation stripping", { skip: SKIP }, async () => {
+  // 1. Igboke 2022 XML table row with Header N = 78 / N = 84 and n (%) cells parses deterministically to counts
+  const igRow = "Header: Variable Study group N = 78, n (%) Placebo group N = 84, n (%) RR (95%CI) P -value | Blood loss > 500 (ml) 4(5.13%) 6(7.14%) 0.71(0.38-1.79) 0.5956";
+  const parsedIg = parseText(igRow, "RR", ["blood", "loss", "500"], "Table 4");
+  assert.ok(parsedIg);
+  assert.equal(parsedIg.format, "counts");
+  assert.equal(parsedIg.events1, 4);
+  assert.equal(parsedIg.total1, 78);
+  assert.equal(parsedIg.events2, 6);
+  assert.equal(parsedIg.total2, 84);
+
+  // 2. Stale cached estimate row with arm counts in quote upgrades to format=counts without external network calls
+  const env = makeEnv();
+  const db = env.RESEARCH_DB._db;
+  const created = await api(env, "POST", "v1/projects", { title: "TXA Review", studyType: "meta-analysis" });
+  const pid = created.project.id;
+  const sha = async (s) => {
+    const dig = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return [...new Uint8Array(dig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  };
+  const ck = await sha("39129492||10.1080/07853890.2024.2389302|postpartum haemorrhage|RR");
+  db.prepare("INSERT INTO research_paper_numbers VALUES (?,?,?,?,?,?,?)").run(
+    ck, "39129492", "10.1080/07853890.2024.2389302", "postpartum haemorrhage", "RR",
+    JSON.stringify({
+      measure: "RR", format: "estimate", estimate: 0.86, ciLower: 0.72, ciUpper: 1.02,
+      quote: "PPH occurred in 186 of 1128 women in the TXA group and in 215 of 1117 women in the placebo group (16.5% vs. 19.2%; RR, 0.86; 95% CI, 0.72 to 1.02; p = 0.088).",
+      location: "abstract", method: "ai", pmid: "39129492", doi: "10.1080/07853890.2024.2389302", label: "Zhang 2024",
+    }),
+    1000
+  );
+  const autoRes = await api(env, "POST", "v1/projects/" + pid + "/studies/auto-add", {
+    outcome: "postpartum haemorrhage",
+    measure: "RR",
+    items: [{ pmid: "39129492", doi: "10.1080/07853890.2024.2389302" }],
+  });
+  assert.equal(autoRes.http, 200);
+  assert.equal(autoRes.results[0].study.inputs.n1, 1128);
+  assert.equal(autoRes.results[0].study.inputs.n2, 1117);
+  assert.equal(autoRes.results[0].study.inputs.events1, 186);
+  assert.equal(autoRes.results[0].study.inputs.events2, 215);
+
+  // 3. Comma-formatted known total (6,246), measure token, and parenthetical abbreviations pass gateManuscript
+  const now = Date.now();
+  db.prepare("INSERT INTO research_studies (id,project_id,label,measure,inputs_json,locator_json,quote,verified,verified_by,verified_at,version,created_by,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,1,'u-alice',?,1,'u-alice',?,?)")
+    .run("s_z", pid, "Zhang 2024", "RR", JSON.stringify({ events1: 186, n1: 1128, events2: 215, n2: 1117 }), "{}", "186 of 1128 vs 215 of 1117", now, now, now);
+  db.prepare("INSERT INTO research_studies (id,project_id,label,measure,inputs_json,locator_json,quote,verified,verified_by,verified_at,version,created_by,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,1,'u-alice',?,1,'u-alice',?,?)")
+    .run("s_s", pid, "Sentilhes 2018", "RR", JSON.stringify({ events1: 156, n1: 1921, events2: 188, n2: 1918 }), "{}", "156 of 1921 vs 188 of 1918", now, now, now);
+  db.prepare("INSERT INTO research_studies (id,project_id,label,measure,inputs_json,locator_json,quote,verified,verified_by,verified_at,version,created_by,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,1,'u-alice',?,1,'u-alice',?,?)")
+    .run("s_i", pid, "Igboke 2022", "RR", JSON.stringify({ events1: 4, n1: 78, events2: 6, n2: 84 }), "{}", "4 vs 6", now, now, now);
+  db.prepare("INSERT INTO research_studies (id,project_id,label,measure,inputs_json,locator_json,quote,verified,verified_by,verified_at,version,created_by,created_ts,updated_ts) VALUES (?,?,?,?,?,?,?,1,'u-alice',?,1,'u-alice',?,?)")
+    .run("s_g", pid, "Gungorduk 2013", "RR", JSON.stringify({ effect: 0.266, ciLower: 0.09, ciUpper: 0.788 }), "{}", "RR 0.266", now, now, now);
+  db.prepare("INSERT INTO research_runs (id,project_id,measure,model,test,level,manifest_json,result_json,created_by,created_ts) VALUES (?,?,?,?,?,?,?,?,?,?)").run(
+    "r_p", pid, "RR", "random_reml", "knha", 0.95,
+    JSON.stringify({ inputs: [{ id: "s_z", values: { events1: 186, n1: 1128, events2: 215, n2: 1117 } }, { id: "s_s", values: { events1: 156, n1: 1921, events2: 188, n2: 1918 } }, { id: "s_i", values: { events1: 4, n1: 78, events2: 6, n2: 84 } }, { id: "s_g", values: { effect: 0.266, ciLower: 0.09, ciUpper: 0.788 } }] }),
+    JSON.stringify({ model: "random_reml", test: "knha", pooled: { effect: -0.187, ciLower: -0.443, ciUpper: 0.068 }, heterogeneity: { q: 4.54, df: 3, i2: 0, tau2: 0 }, weights: [54, 42, 2.7, 1.3] }),
+    "u-alice", now
+  );
+  const table = await tokenTable(env.RESEARCH_DB, pid, {});
+  const evNums = await verifiedEvidenceNumbers(env.RESEARCH_DB, pid);
+  const gPass = gateManuscript(
+    [
+      { id: "abstract", heading: "Abstract", text: "Across 3 of 4 trials (6,246 participants; participant totals were not reported for all trials), {{run:r_p.measure}} was {{run:r_p.estimate}}." },
+      { id: "results", heading: "Results", text: "Sensitivity analyses (e.g. Sentilhes et al. 2018; RR 0.83) confirmed stability." },
+    ],
+    [],
+    table,
+    { traceableNumbers: evNums }
+  );
+  assert.equal(gPass.gatesPassed, true, JSON.stringify(gPass.gateFailures));
+
+  // 4. Discussion strips [@dataset_...] from statistical result sentences while preserving dataset description
+  const mcCreated = await api(env, "POST", "v1/projects", { title: "HF Mortality", studyType: "cohort" });
+  const mcPid = mcCreated.project.id;
+  llmResponder = async () => JSON.stringify({
+    title: "Heart failure risk factors",
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "We analysed 299 patients from the public cohort [@dataset_pmid32013925]." },
+      { id: "introduction", heading: "Introduction", text: "Heart failure mortality remains substantial." },
+      { id: "methods", heading: "Methods", text: "Data came from a published hospital cohort [@dataset_pmid32013925]." },
+      { id: "results", heading: "Results", text: "Serum creatinine was associated with mortality (adjusted OR 1.92, p = 0.001)." },
+      {
+        id: "discussion",
+        heading: "Discussion",
+        text: "Our analysis used a previously published heart failure dataset [@dataset_pmid32013925]. Higher serum creatinine remained associated with mortality (adjusted OR 1.92) [@dataset_pmid32013925]. Ejection fraction violated proportional hazards (p = 0.042) [@dataset_pmid32013925].",
+      },
+      { id: "declarations", heading: "Declarations", text: "Ethics: public de-identified dataset." },
+    ],
+  });
+  const mcDraft = await api(env, "POST", "v1/projects/" + mcPid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: {
+      datasetSource: {
+        doi: "10.1186/s12911-020-1023-5",
+        pmid: "32013925",
+        title: "Machine learning can predict survival of patients with heart failure",
+        authors: ["Chicco D", "Jurman G"],
+        journal: "BMC Med Inform Decis Mak",
+        year: 2020,
+      },
+      masterchart: { rowCount: 299, variables: [{ name: "serum_creatinine", label: "serum creatinine", unit: "mg/dL", type: "numeric", missing: 0 }] },
+      savedResults: "Adjusted OR 1.92, p = 0.001; p = 0.042.",
+    },
+  });
+  assert.equal(mcDraft.http, 200);
+  const discSec = mcDraft.draft.sections.find((s) => s.id === "discussion");
+  assert.equal((discSec.text.match(/\[@dataset_pmid32013925\]/g) || []).length, 1);
+  assert.match(discSec.text, /heart failure dataset \[@dataset_pmid32013925\]/);
+  assert.doesNotMatch(discSec.text, /OR 1\.92\) \[@dataset_pmid32013925\]/);
+
+  // 5. Client manuscript _applyManuscriptDraft clears exportNotice and runFieldValue n returns undefined on partial totals
+  const ctxMan2 = {
+    window: null,
+    document: { getElementById: () => null, createElement: () => ({ id: "", textContent: "", innerHTML: "", style: {} }), head: { appendChild: () => {} } },
+    localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+    SMD: {
+      screens: {},
+      store: {
+        getProject: () => ({ id: "p1", serverId: "p1" }),
+        getActiveProject: () => ({ id: "p1", serverId: "p1" }),
+        getState: () => ({ runs: { p1: [{ id: "r_part", measure: "RR", manifest: { inputs: [{ id: "s1", values: { n1: 100, n2: 100 } }, { id: "s2", values: { effect: 0.5 } }] }, result: { pooled: { effect: -0.2 }, weights: [50, 50] } }] }, studies: { p1: [] } }),
+      },
+      p2: { fileSlug: () => "txa", downloadBytes: async () => {}, friendlyError: (e) => ({ message: String(e) }) },
+      api: { request: async () => ({}) },
+    },
+  };
+  ctxMan2.window = ctxMan2;
+  ctxMan2.globalThis = ctxMan2;
+  ctxMan2.SMD_RESEARCH = ctxMan2.SMD;
+  runInContext(read("research-screen-manuscript.js"), createContext(ctxMan2));
+  const st2 = ctxMan2.SMD.screens.manuscript._getState();
+  st2.projectId = "p1";
+  st2.gateFailures = [{ type: "unlinked_claim", message: "stale" }];
+  st2.exportNotice = "Fix before download: Claim needs a result";
+  ctxMan2.SMD.screens.manuscript._applyManuscriptDraft(null, {
+    title: "Updated",
+    sections: [{ id: "abstract", heading: "Abstract", text: "Updated abstract text." }],
+  }, { model: "test" });
+  assert.equal(st2.gateFailures.length, 0);
+  assert.equal(st2.exportNotice, null);
+  assert.equal(ctxMan2.SMD.screens.manuscript._resolveToken("r_part", "n").resolved, false, "partial n must not resolve as a total");
 });
