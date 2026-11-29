@@ -858,6 +858,23 @@
     return humanColumnLabel(raw);
   }
 
+  function formatCoxTermLabel(coItem, allCoeffs) {
+    if (!coItem) return "";
+    var baseLbl = termLabel(coItem.term, coItem.predictor, coItem.level);
+    var pred = coItem.predictor;
+    if (pred && String(coItem.level) === "1" && !/: .+ vs /.test(baseLbl)) {
+      var cnt = 0;
+      for (var ci = 0; ci < (allCoeffs || []).length; ci++) {
+        if (allCoeffs[ci] && allCoeffs[ci].predictor === pred) cnt++;
+      }
+      if (cnt === 1) {
+        var zeroLbl = levelLabel(pred, "0");
+        if (zeroLbl && zeroLbl !== levelLabel(pred, "1")) return baseLbl + " vs " + zeroLbl;
+      }
+    }
+    return baseLbl;
+  }
+
   function sentenceFor(result, outcome, groupLabels, studyType, extra) {
     try {
       var opts = { outcome: outcome, groupLabels: groupLabels || [], studyType: studyType || "" };
@@ -1606,7 +1623,7 @@
     var n = group.n;
     var steps = group.steps || [];
     for (var i = 0; i < steps.length; i++) {
-      if (steps[i].t <= T) n -= (steps[i].events || 0) + (steps[i].censored || 0);
+      if (steps[i].t < T) n -= (steps[i].events || 0) + (steps[i].censored || 0);
     }
     return n;
   }
@@ -2095,7 +2112,7 @@
       }
       for (var k = 0; k < r.cox.coefficients.length; k++) {
         var co = r.cox.coefficients[k];
-        var cLbl = termLabel(co.term, co.predictor, co.level);
+        var cLbl = formatCoxTermLabel(co, r.cox.coefficients);
         if (co.estimable === false) { lines.push(cLbl + ": hazard ratio could not be estimated (separation)."); continue; }
         var cLine = cLbl + ": HR " + fmt(co.hr) + " (95% CI " + fmt(co.ciLower) + " to " + fmt(co.ciUpper) + "), " + pStr(co.p);
         var uCox = lookupUnadjusted(r.unadjusted, co);
@@ -3050,7 +3067,10 @@
     svg += "</tr></thead><tbody>";
     for (var gg = 0; gg < groups.length; gg++) {
       svg += "<tr><td>" + esc(survivalGroupLabel(sgroup, groups[gg].name)) + "</td>";
-      for (var tt = 0; tt < times.length; tt++) svg += "<td>" + riskAtTime(groups[gg], times[tt] * maxT) + "</td>";
+      for (var tt = 0; tt < times.length; tt++) {
+        var tickT = maxT >= 10 ? Math.round(times[tt] * maxT) : (times[tt] * maxT);
+        svg += "<td>" + riskAtTime(groups[gg], tickT) + "</td>";
+      }
       svg += "</tr>";
     }
     svg += "</tbody></table>";
@@ -3099,7 +3119,7 @@
       h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Factor</th>' + (hasUnadjCox ? '<th>Unadjusted HR (95% CI)</th>' : '') + '<th>Adjusted HR (95% CI)</th><th>p</th></tr></thead><tbody>';
       for (var k = 0; k < r.cox.coefficients.length; k++) {
         var co = r.cox.coefficients[k];
-        var cLbl = termLabel(co.term, co.predictor, co.level);
+        var cLbl = formatCoxTermLabel(co, r.cox.coefficients);
         var uCox = hasUnadjCox ? lookupUnadjusted(r.unadjusted, co) : null;
         var uCoxCell = (uCox && uCox.hr != null && isFinite(uCox.hr)) ? (fmt(uCox.hr) + " (" + fmt(uCox.ciLower) + " to " + fmt(uCox.ciUpper) + ")") : "-";
         if (co.estimable === false) {
@@ -3116,7 +3136,7 @@
           var hco = r.cox.coefficients[hk];
           if (!hco || hco.estimable === false || hco.hr == null || !isFinite(hco.hr)) continue;
           hrRows.push({
-            label: termLabel(hco.term, hco.predictor, hco.level),
+            label: formatCoxTermLabel(hco, r.cox.coefficients),
             estimate: hco.hr,
             lower: hco.ciLower,
             upper: hco.ciUpper,
@@ -3428,22 +3448,9 @@
             cHeaders.push("Adjusted HR (95% CI)");
             cHeaders.push("p");
             var cRows = [];
-            var coxPredictorCounts = {};
-            for (i = 0; i < rs.cox.coefficients.length; i++) {
-              var pc = rs.cox.coefficients[i] && rs.cox.coefficients[i].predictor;
-              if (pc) coxPredictorCounts[pc] = (coxPredictorCounts[pc] || 0) + 1;
-            }
-            function coxTermDisplayLabel(coItem) {
-              var baseLbl = termLabel(coItem.term, coItem.predictor, coItem.level);
-              if (coItem && coItem.predictor && String(coItem.level) === "1" && coxPredictorCounts[coItem.predictor] === 1 && !/: .+ vs /.test(baseLbl)) {
-                var zeroLbl = levelLabel(coItem.predictor, "0");
-                if (zeroLbl && zeroLbl !== levelLabel(coItem.predictor, "1")) return baseLbl + " vs " + zeroLbl;
-              }
-              return baseLbl;
-            }
             for (i = 0; i < rs.cox.coefficients.length; i++) {
               var co = rs.cox.coefficients[i];
-              var cLbl = coxTermDisplayLabel(co);
+              var cLbl = formatCoxTermLabel(co, rs.cox.coefficients);
               var uCox = hasUnadjCox ? lookupUnadjusted(rs.unadjusted, co) : null;
               var uCell = (uCox && uCox.hr != null && isFinite(uCox.hr))
                 ? (fmt(uCox.hr) + " (" + fmt(uCox.ciLower) + " to " + fmt(uCox.ciUpper) + ")")
@@ -3494,7 +3501,7 @@
                 var xco = rs.cox.coefficients[i];
                 if (!xco || xco.estimable === false || xco.hr == null || !isFinite(xco.hr)) continue;
                 coxRows.push({
-                  label: termLabel(xco.term, xco.predictor, xco.level),
+                  label: formatCoxTermLabel(xco, rs.cox.coefficients),
                   estimate: xco.hr,
                   lower: xco.ciLower,
                   upper: xco.ciUpper,

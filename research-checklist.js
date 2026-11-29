@@ -823,33 +823,50 @@
     ]);
   }
 
+  var DB_DISPLAY_NAMES = {
+    pubmed: "PubMed",
+    europe_pmc: "Europe PMC",
+    crossref: "Crossref",
+    semantic_scholar: "Semantic Scholar",
+    openalex: "OpenAlex",
+    cochrane: "Cochrane Library",
+    clinicaltrials: "ClinicalTrials.gov"
+  };
+
+  function formatDbName(raw) {
+    var s = trim(raw);
+    return DB_DISPLAY_NAMES[s.toLowerCase()] || s;
+  }
+
   function fillSources(view) {
-    var rows = view.searches, known = [], gaps = [], i, row, bits = 0, line;
+    var rows = view.searches, known = [], gaps = [], i, row, bits = 0, line, dbLabel;
     if (!rows.length) return pack("missing", "", ["No saved searches."]);
     for (i = 0; i < rows.length; i++) {
       row = rows[i];
-      if (row.database && row.lastSearchDate) {
+      dbLabel = formatDbName(row.database);
+      if (dbLabel && row.lastSearchDate) {
         bits++;
-        line = row.database + ", last searched " + row.lastSearchDate;
+        line = dbLabel + ", last searched " + row.lastSearchDate;
         if (row.resultCount != null) line += ", " + numText(row.resultCount) + " records";
         known.push(line + ".");
-      } else if (!row.database) gaps.push("Search " + (i + 1) + " has no database name.");
-      else gaps.push(row.database + ": last search date not recorded.");
+      } else if (!dbLabel) gaps.push("Search " + (i + 1) + " has no database name.");
+      else gaps.push(dbLabel + ": last search date not recorded.");
     }
     return pack(bits === rows.length ? "auto" : "partial", joinParts(known), known.concat(gaps));
   }
 
   function fillQueries(view) {
-    var rows = view.searches, known = [], gaps = [], i, row, bits = 0, line;
+    var rows = view.searches, known = [], gaps = [], i, row, bits = 0, line, dbLabel;
     if (!rows.length) return pack("missing", "", ["No saved searches."]);
     for (i = 0; i < rows.length; i++) {
       row = rows[i];
+      dbLabel = formatDbName(row.database);
       if (row.query) {
         bits++;
-        line = (row.database || ("Search " + (i + 1))) + ": " + row.query;
+        line = (dbLabel || ("Search " + (i + 1))) + ": " + row.query;
         if (row.filters) line += " Filters: " + row.filters;
         known.push(line + ".");
-      } else gaps.push((row.database || ("Search " + (i + 1))) + ": query not recorded.");
+      } else gaps.push((dbLabel || ("Search " + (i + 1))) + ": query not recorded.");
     }
     return pack(bits === rows.length ? "auto" : "partial", joinParts(known), known.concat(gaps));
   }
@@ -1350,7 +1367,7 @@
     "21": function (v) { return fillPair(v, "reportingBias", "Reporting bias", "result"); },
     "22": function (v) { return fillGradeResults(v); },
     "23a": function (v) { return fillDiscussion(v, ["other evidence", "in the light of", "prior stud", "prior review", "prior cochrane", "cochrane review", "prior meta-analys", "previous stud", "previous trial", "previous review", "previous meta-analys", "earlier trial", "earlier stud", "earlier review", "earlier cochrane", "existing evidence", "existing literature", "consistent with", "in contrast to", "published literature", "meta-analyses"], "Discussion is present. The comparison with other evidence was not located."); },
-    "23b": function (v) { return fillDiscussion(v, ["limitations of the included", "limitations of the evidence", "limitations of the primary", "important limitations", "limitations remain", "not fully concordant", "internal inconsistency", "participant totals were unavailable", "participant totals were not reported", "incomplete outcome extraction", "supplied extraction did not provide usable", "limits precision"], "Discussion is present. Limitations of the included evidence were not located.", ["warrants verification", "risk of bias", "heterogeneity", "imprecision", "inconsistency", "indirectness", "truncated", "small number of trials"]); },
+    "23b": function (v) { return fillDiscussion(v, ["important limitations", "limitations remain", "limitations of the included", "limitations of the evidence", "limitations of the primary", "not fully concordant", "internal inconsistency", "incomplete outcome extraction", "supplied extraction did not provide usable", "limits precision"], "Discussion is present. Limitations of the included evidence were not located.", ["participant totals were unavailable", "participant totals were not reported", "warrants verification", "risk of bias", "heterogeneity", "imprecision", "inconsistency", "indirectness", "truncated", "small number of trials"]); },
     "23c": function (v) { return fillDiscussion(v, ["limitations of the review", "limitations of our methods", "limitations of our review", "review limitations", "review-level", "review methods", "review process", "review also has limits", "limits in the breadth", "search was limited", "small-study tests", "publication bias is absent", "publication bias cannot", "publication bias therefore could not", "funnel-plot asymmetry and egger regression were not conducted", "funnel-plot asymmetry and egger regression were not assessed", "did not contribute to the primary"], "Discussion is present. Limitations of the review methods were not located.", ["fewer than 10", "k < 10", "databases were searched", "search strategy", "single-reviewer", "important limitations", "limitations remain"]); },
     "23d": function (v) { return fillDiscussion(v, ["for clinical practice", "future trials", "future research", "implications for", "clinical decision", "clinical practice"], "Discussion is present. Implications were not located.", ["policy", "adequately powered", "further trial", "larger trials", "large-scale trials", "further studies", "warranted"]); },
     "24a": function (v) { return fillRegistration(v); },
@@ -1767,7 +1784,7 @@
         genericManuscript(view, item);
     }
     if (num === "20") {
-      return strobeMatchSection(view, ["discussion", "conclusion"], ["clinically coherent", "prior work", "prior stud", "previous stud", "consistent with", "broader", "warrants caution", "not be interpreted as"], false, "Interpretation reported in Discussion.") ||
+      return strobeMatchSection(view, ["discussion", "conclusion"], ["clinically coherent", "prior work", "prior stud", "previous stud", "consistent with", "broader", "warrants caution", "cautiously", "interpreted cautiously", "attenuation may reflect", "need not coincide"], false, "Interpretation reported in Discussion.") ||
         strobeMatchSection(view, ["discussion", "conclusion"], ["interpret", "causal", "cautious", "prior", "previous", "evidence", "observational"], true, "Interpretation reported in Discussion.", item) ||
         genericManuscript(view, item);
     }
@@ -1986,7 +2003,7 @@
         csvCell(it.topic),
         csvCell(it.status),
         csvCell(it.text),
-        csvCell(it.filled),
+        csvCell(String(it.filled || "").replace(/\*\*([^*\n]+)\*\*/g, "$1")),
         csvCell(ev),
         csvCell(it.pointer ? it.pointer.section : ""),
         csvCell(paragraph),
