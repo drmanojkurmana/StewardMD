@@ -510,7 +510,7 @@
     ];
     var tiles = KINDS.map(function (k) { return '<span class="pn-mgx-k ' + k[0] + '">' + k[1] + "<b>" + k[2] + "</b><small>" + k[3] + "</small></span>"; }).join("");
     return '<div class="pn-mgh"><button type="button" class="pn-next pn-mgx" data-act="mg-open" aria-label="PrepReels: questions, videos, images, pearls and lessons, one swipe each">' +
-      '<span class="pn-mgx-in" aria-hidden="true">' +
+      '<span class="pn-mgx-in" aria-hidden="true"><span class="pn-mgx-glow"></span>' +
       '<span class="pn-mgx-top"><span class="pn-ri">' + ico("play") + '</span><span class="pn-rb"><small>PrepReels</small><b>Questions, videos, images</b></span>' +
       '<span class="pn-mgx-reel">' + KINDS.slice(0, 3).map(function (k) { return '<i class="' + k[0] + '">' + k[1] + "</i>"; }).join("") + "</span></span>" +
       '<span class="pn-mgx-strip"><span class="pn-mgx-track">' + tiles + tiles + "</span></span></span></button>" +

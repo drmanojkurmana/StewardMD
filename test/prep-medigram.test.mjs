@@ -227,9 +227,9 @@ test("home card: one PrepReels card in the Solve next style, Saved beside it onc
   assert.ok(mg, "PREP_MEDIGRAM registered");
   const host = (mgsv) => ({ ico: (n) => `<ico-${n}/>`, store: () => ({ mgsv }) });
   const html = mg.homeHtml(host({}));
-  // Quiet dark card (unslop 2026-11-29, was the glowing card of 2026-11-28): play chip, mini reel of three
+  // Glowing card (owner 2026-11-28, palette 02, mix of variants A and B): rim, glow, play chip, mini reel of three
   // kinds and a strip of the feed's five kinds drawn twice for the loop; the label carries the full text.
-  assert.match(html, /^<div class="pn-mgh"><button type="button" class="pn-next pn-mgx" data-act="mg-open" aria-label="PrepReels: questions, videos, images, pearls and lessons, one swipe each"><span class="pn-mgx-in" aria-hidden="true"><span class="pn-mgx-top"><span class="pn-ri"><ico-play\/><\/span><span class="pn-rb"><small>PrepReels<\/small><b>Questions, videos, images<\/b><\/span><span class="pn-mgx-reel">/);
+  assert.match(html, /^<div class="pn-mgh"><button type="button" class="pn-next pn-mgx" data-act="mg-open" aria-label="PrepReels: questions, videos, images, pearls and lessons, one swipe each"><span class="pn-mgx-in" aria-hidden="true"><span class="pn-mgx-glow"><\/span><span class="pn-mgx-top"><span class="pn-ri"><ico-play\/><\/span><span class="pn-rb"><small>PrepReels<\/small><b>Questions, videos, images<\/b><\/span><span class="pn-mgx-reel">/);
   assert.equal((html.match(/<i class="[qvi]">/g) || []).length, 3, "the mini reel slides a question, a video and an image");
   for (const k of ["Questions", "Videos", "Images", "Pearls", "Lessons"]) assert.equal(html.split("<b>" + k + "</b>").length - 1, 2, "the strip shows " + k + " (twice, for the loop)");
   assert.ok(html.endsWith("</span></span></span></button></div>"), "no Saved button and nothing after the strip");
