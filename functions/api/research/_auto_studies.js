@@ -419,12 +419,34 @@ function normOutcome(s) {
   return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 function outcomeWords(outcome) {
-  return normOutcome(outcome).split(" ").filter((w) => w.length >= 4 && !STOP.has(w));
+  const raw = String(outcome || "");
+  const out = [];
+  const seen = new Set();
+  const add = (w) => {
+    const lw = String(w || "").toLowerCase();
+    if (lw && !seen.has(lw)) { seen.add(lw); out.push(lw); }
+  };
+  for (const w of normOutcome(raw).split(" ")) {
+    if (w.length < 4 || STOP.has(w)) continue;
+    add(w);
+    if (/haem/.test(w)) add(w.replace(/haem/g, "hem"));
+    else if (/hem/.test(w)) add(w.replace(/hem/g, "haem"));
+    if (/anaem/.test(w)) add(w.replace(/anaem/g, "anem"));
+    if (/oedema/.test(w)) add(w.replace(/oedema/g, "edema"));
+    if (/tumour/.test(w)) add(w.replace(/tumour/g, "tumor"));
+    if (/caesar/.test(w)) add(w.replace(/caesar/g, "cesar"));
+  }
+  const acronyms = raw.match(/\b[A-Z]{2,4}\b/g) || [];
+  for (const ac of acronyms) add(ac);
+  if (/\bpostpartum\b/i.test(raw) && /\bha?emorrhag/i.test(raw)) add("pph");
+  return out;
 }
 function sentenceMatches(sentence, words) {
   if (!words.length) return true;
   const s = sentence.toLowerCase();
-  return words.some((w) => s.indexOf(w) >= 0);
+  return words.some((w) => (w.length <= 3
+    ? new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(s)
+    : s.indexOf(w) >= 0));
 }
 function sentencesOf(text) {
   return String(text || "").split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
@@ -482,11 +504,22 @@ function asFin(n) {
 }
 
 function parseCounts(sentence) {
+  const gap80 = "(?:[^.!?]|\\.\\d){0,80}?";
+  const gap40 = "(?:[^.!?]|\\.\\d){0,40}?";
   const slash = sentence.match(/(\d+)\s*\/\s*(\d+)\s*(?:\(\s*\d+(?:\.\d+)?\s*%\s*\))?\s*(?:vs\.?|versus|compared with|compared to)\s*(\d+)\s*\/\s*(\d+)/i);
-  const of = sentence.match(/(\d+)\s+of\s+(\d+)\b[^.!?]{0,80}?\b(?:versus|vs\.?|compared with|compared to)\s+(\d+)\s+of\s+(\d+)/i);
-  const m = slash || of;
-  if (!m) return null;
-  const events1 = Number(m[1]), total1 = Number(m[2]), events2 = Number(m[3]), total2 = Number(m[4]);
+  const of = sentence.match(new RegExp("(\\d+)\\s+of\\s+(\\d+)\\b" + gap80 + "\\b(?:versus|vs\\.?|compared with|compared to)\\s+(\\d+)\\s+of\\s+(\\d+)", "i"));
+  const ofAnd = sentence.match(new RegExp("(\\d+)\\s+of\\s+(\\d+)\\b" + gap80 + "\\b(?:group|arm)\\b" + gap40 + "\\band(?:\\s+in)?\\s+(\\d+)\\s+of\\s+(\\d+)\\b", "i"));
+  const slashAnd = sentence.match(new RegExp("(\\d+)\\s*/\\s*(\\d+)\\s*(?:\\(\\s*\\d+(?:\\.\\d+)?\\s*%\\s*\\))?" + gap80 + "\\b(?:group|arm)\\b" + gap40 + "\\band(?:\\s+in)?\\s+(\\d+)\\s*/\\s*(\\d+)", "i"));
+  const tblPct = sentence.match(/Header:\s*[^|]*?\b[Nn]\s*=\s*(\d+)\b[^|]*?\b[Nn]\s*=\s*(\d+)\b[^|]*\|\s*[^|]*?(\d+)\s*\(\s*\d+(?:\.\d+)?\s*%\s*\)\s+(\d+)\s*\(\s*\d+(?:\.\d+)?\s*%\s*\)/);
+  const m = slash || of || ofAnd || slashAnd;
+  let events1, total1, events2, total2;
+  if (m) {
+    events1 = Number(m[1]); total1 = Number(m[2]); events2 = Number(m[3]); total2 = Number(m[4]);
+  } else if (tblPct) {
+    total1 = Number(tblPct[1]); total2 = Number(tblPct[2]); events1 = Number(tblPct[3]); events2 = Number(tblPct[4]);
+  } else {
+    return null;
+  }
   if (![events1, total1, events2, total2].every((n) => Number.isInteger(n))) return null;
   if (total1 < 1 || total2 < 1 || events1 < 0 || events2 < 0) return null;
   if (events1 > total1 || events2 > total2) return null;
@@ -543,27 +576,39 @@ function round3(n) {
   return Math.round(Number(n) * 1000) / 1000;
 }
 export function parseText(text, measure, words, location) {
-  for (const sentence of sentencesOf(text)) {
-    if (!sentenceMatches(sentence, words)) continue;
-    let row = null;
-    if (COUNT_MEASURES[measure]) row = parseCounts(sentence);
-    if (!row) row = parseEstimate(sentence, measure);
-    if (!row) continue;
+  const sents = sentencesOf(text);
+  const primaryOutcomeMatches = sents.some((s) => /\bprimary\s+(?:outcome|end\s*point)s?\b/i.test(s) && sentenceMatches(s, words));
+  let firstEstimate = null;
+  for (const sentence of sents) {
+    const matched = sentenceMatches(sentence, words) ||
+      (primaryOutcomeMatches && /\bprimary\s+(?:outcome|end\s*point)s?\b/i.test(sentence));
+    if (!matched) continue;
     const quote = sentence.slice(0, 2000);
-    if (!numbersInQuote(row, quote)) continue;
-    if (row.format === "estimate" && (measure === "RR" || measure === "OR" || measure === "HR") &&
-        row.estimate > 1 && hasInvertedRatioWording(sentence)) {
-      row = {
-        format: "estimate",
-        estimate: round3(1 / row.estimate),
-        ciLower: round3(1 / row.ciUpper),
-        ciUpper: round3(1 / row.ciLower),
-        inverted: true,
-      };
+    if (COUNT_MEASURES[measure]) {
+      const countsRow = parseCounts(sentence);
+      if (countsRow && numbersInQuote(countsRow, quote)) {
+        return Object.assign({ quote, location: location || "abstract", confidence: 1, measure }, countsRow);
+      }
     }
-    return Object.assign({ quote, location: location || "abstract", confidence: 1, measure }, row);
+    if (!firstEstimate) {
+      let estRow = parseEstimate(sentence, measure);
+      if (estRow && numbersInQuote(estRow, quote)) {
+        if ((measure === "RR" || measure === "OR" || measure === "HR") &&
+            estRow.estimate > 1 && hasInvertedRatioWording(sentence)) {
+          estRow = {
+            format: "estimate",
+            estimate: round3(1 / estRow.estimate),
+            ciLower: round3(1 / estRow.ciUpper),
+            ciUpper: round3(1 / estRow.ciLower),
+            inverted: true,
+          };
+        }
+        firstEstimate = Object.assign({ quote, location: location || "abstract", confidence: 1, measure }, estRow);
+        if (!COUNT_MEASURES[measure]) return firstEstimate;
+      }
+    }
   }
-  return null;
+  return firstEstimate;
 }
 
 /* p next to an estimate, kept as the comparison the abstract printed ("<0.001"). */
@@ -676,11 +721,16 @@ function snippetsFromXml(xml, words) {
   for (const table of tables) {
     const cap = stripTags((table.match(/<caption[\s\S]*?<\/caption>/i) || table.match(/<title[\s\S]*?<\/title>/i) || [""])[0]);
     const tableName = (cap.match(/table\s+\d+[a-z]?/i) || [""])[0];
+    const theadText = stripTags((table.match(/<thead[\s\S]*?<\/thead>/i) || [""])[0]);
     const rows = table.match(/<tr[\s\S]*?<\/tr>/gi) || [];
+    const headerPrefix = theadText || (rows[0] && /<th\b/i.test(rows[0]) ? stripTags(rows[0]) : "");
     for (const row of rows) {
       const text = stripTags(row);
       if (!text || !hasResultNumber(text) || !sentenceMatches(text, words)) continue;
-      out.push({ text: text.slice(0, 1000), location: tableName || "table" });
+      const combined = (headerPrefix && text.indexOf(headerPrefix) < 0)
+        ? ("Header: " + headerPrefix + " | " + text)
+        : text;
+      out.push({ text: combined.slice(0, 1000), location: tableName || "table" });
     }
   }
   const paras = String(xml || "").match(/<p[\s\S]*?<\/p>/gi) || [];
@@ -899,8 +949,22 @@ export async function autoAddStudies(ctx, projectId, body) {
     const key = await cacheKey(api, requestPmid, doiIn, outcome, measure);
     const cached = await readCache(db, key);
     if (cached && cached.measure === measure && numbersInQuote(cached, cached.quote)) {
-      results.push(await insertStudy(db, api, uid, projectId, measure, cached, "cache"));
-      continue;
+      if (COUNT_MEASURES[measure] && cached.format === "estimate") {
+        const upgradedCounts = parseCounts(cached.quote || "");
+        if (upgradedCounts && numbersInQuote(upgradedCounts, cached.quote)) {
+          const upgraded = Object.assign({}, cached, upgradedCounts, { countsChecked: true });
+          await writeCache(db, api, uid, projectId, key, requestPmid, doiIn, outcome, measure, upgraded);
+          results.push(await insertStudy(db, api, uid, projectId, measure, upgraded, "cache"));
+          continue;
+        }
+        if (cached.countsChecked) {
+          results.push(await insertStudy(db, api, uid, projectId, measure, cached, "cache"));
+          continue;
+        }
+      } else {
+        results.push(await insertStudy(db, api, uid, projectId, measure, cached, "cache"));
+        continue;
+      }
     }
     if (!env.RESEARCH_CONTACT_EMAIL)
       return err(503, "search_unconfigured", "Research database contact is not configured", requestId);
@@ -934,14 +998,22 @@ export async function autoAddStudies(ctx, projectId, body) {
     }
     let parsed = null;
     for (const piece of pieces) {
-      parsed = parseText(piece.text, measure, words, piece.location);
-      if (parsed) break;
+      const hit = parseText(piece.text, measure, words, piece.location);
+      if (!hit) continue;
+      if (!parsed || (COUNT_MEASURES[measure] && parsed.format !== "counts" && hit.format === "counts")) {
+        parsed = hit;
+      }
+      if (!COUNT_MEASURES[measure] || parsed.format === "counts") break;
     }
     let method = "parser";
     if (!parsed) {
+      const countPref = COUNT_MEASURES[measure]
+        ? "For " + measure + ", if raw event counts and arm totals (events1, total1, events2, total2) appear in the snippets (including table headers with N = ...), ALWAYS prefer format=\"counts\" over format=\"estimate\". "
+        : "";
       const system = "You extract one result from the snippets for the outcome the user names. " +
         "Return ONLY a JSON object {measure, format, events1, total1, events2, total2, estimate, ciLower, ciUpper, quote, location, confidence}. " +
         "format is \"counts\" or \"estimate\". measure is " + measure + ". " +
+        countPref +
         "quote is copied exactly from the snippets. location is a short place such as abstract or a table name. " +
         "confidence is from 0 to 1. Do not invent a number. If the snippets do not contain a complete " + measure + " result, return {\"measure\":\"" + measure + "\",\"format\":\"estimate\",\"quote\":\"\",\"location\":\"\",\"confidence\":0}.";
       const prompt = "Outcome: " + outcome + "\nMeasure: " + measure + "\n\nSnippets:\n" + kept;
@@ -977,6 +1049,7 @@ export async function autoAddStudies(ctx, projectId, body) {
       label: labelOf(loaded.authors, loaded.year, loaded.title, loaded.pmid),
       citation: citationOf(loaded.pmid, loaded.doi),
       method,
+      countsChecked: true,
     });
     const filled = await insertStudy(db, api, uid, projectId, measure, packed, method);
     const cacheValue = Object.assign({}, packed, { method });

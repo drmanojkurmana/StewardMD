@@ -285,6 +285,7 @@
     if (RULE_TABLE[last]) return RULE_TABLE[last](value);
     if (last === "model") return MODEL_LABELS[String(value)] || String(value);
     if (last === "test") return TEST_LABELS[String(value)] || String(value);
+    if (last === "measure") return String(value);
     if (typeof value === "number") return value.toFixed(2);
     return String(value);
   }
@@ -365,6 +366,7 @@
     missingManuscriptBlocked: false,
     saveNotice: null,
     serverRuns: {},
+    serverStudies: {},
     phoneTab: "sections", /* "sections" | "detail" | "approve" */
     lastRange: null,
     ai: null,
@@ -1349,14 +1351,17 @@
       /* Saved runs are server data; hydrate them so a manuscript drafted in an
        * earlier session can still resolve its {{run:...}} tokens after reload. */
       var pRuns = SMD.api ? SMD.api.request("GET", base + "/runs?limit=50").catch(function () { return null; }) : Promise.resolve(null);
-      return Promise.all([pMan, pVers, pRuns]);
+      var pStudies = SMD.api ? SMD.api.request("GET", base + "/studies?limit=100").catch(function () { return null; }) : Promise.resolve(null);
+      return Promise.all([pMan, pVers, pRuns, pStudies]);
     }).then(function (res) {
       if (!res || mySeq !== seq) return;
       st.loading = false;
       var manRes = res && res[0];
       var versRes = res && res[1];
       var runsRes = res && res[2];
+      var studiesRes = res && res[3];
       st.serverRuns[st.projectId] = (runsRes && runsRes.runs) || [];
+      st.serverStudies[st.projectId] = (studiesRes && studiesRes.studies) || [];
       if (manRes && manRes.manuscript) {
         manuscriptMissing[mpid] = false;
         st.manuscript = manRes.manuscript;
@@ -2478,7 +2483,7 @@
           if (st.manuscript) st.manuscript.version = putRes.version;
         }
         if (putRes && putRes.tokens && st.manuscript) {
-          st.manuscript.tokens = putRes.tokens;
+          mergeManuscriptTokens(putRes.tokens);
         }
       }, function (err) {
         if (!retried && err && err.code === "stale_version" && err.current && err.current.manuscript && typeof err.current.manuscript.version === "number") {
@@ -2558,6 +2563,7 @@
     if (!st.manuscript) st.manuscript = defaultManuscript(st.projectId);
     if (!st.manuscript.sections) st.manuscript.sections = [];
     st.gateFailures = [];
+    st.exportNotice = null;
     if (typeof d.title === "string" && d.title.trim()) {
       st.manuscript.title = d.title.trim();
     }
@@ -2621,6 +2627,7 @@
     st.manuscript.sections = sortSections(st.manuscript.sections);
     recordAiProvenance(res && res.model, draftedHeadings, draftedIds);
     saveLocalManuscript(st.projectId, st.manuscript);
+    clearLocalChecklistDoc(st.projectId);
     syncDraftSectionsToServer(list, st.manuscript.references);
     st.saveNotice = "Drafted by MaiK. Review each section and save when ready.";
     return ["manuscript"];
@@ -2722,17 +2729,49 @@
         return het.df == null ? undefined : het.df;
       case "k": case "studies":
         return res.weights ? res.weights.length : undefined;
+      case "model":
+        return res.model || run.model;
+      case "test":
+        return res.test || run.test;
+      case "measure":
+        return run.measure || (run.manifest && run.manifest.measure) || res.measure;
       case "n": case "total": case "sample_size": case "participants":
         var inputs = (run.manifest && run.manifest.inputs) || [];
-        var sum = 0, found = false;
-        for (var i = 0; i < inputs.length; i++) {
-          var vals = inputs[i] && inputs[i].values;
-          if (vals && vals.n1 != null && vals.n2 != null) {
-            sum += Number(vals.n1) + Number(vals.n2);
-            found = true;
-          }
+        var exArr = (res && Array.isArray(res.excluded)) ? res.excluded : [];
+        var exMap = {}, ei;
+        for (ei = 0; ei < exArr.length; ei++) {
+          var exItem = exArr[ei];
+          exMap[String(exItem && typeof exItem === "object" ? exItem.id : exItem)] = 1;
         }
-        return found ? sum : undefined;
+        var sum = 0, analysedCount = 0, i;
+        var sState = SMD.store ? SMD.store.getState() : null;
+        var localSt = (sState && sState.studies && sState.studies[st.projectId]) || [];
+        var serverSt = (st.serverStudies && st.serverStudies[st.projectId]) || [];
+        var allStudies = localSt.concat(serverSt);
+        for (i = 0; i < inputs.length; i++) {
+          var inp = inputs[i];
+          if (!inp || exMap[String(inp.id)]) continue;
+          analysedCount++;
+          var vals = inp.values || {};
+          var rn1 = vals.n1 != null ? vals.n1 : vals.total1;
+          var rn2 = vals.n2 != null ? vals.n2 : vals.total2;
+          if ((rn1 == null || rn2 == null) && inp.id) {
+            for (var si = 0; si < allStudies.length; si++) {
+              if (allStudies[si] && allStudies[si].id === inp.id && allStudies[si].inputs) {
+                var stIn = allStudies[si].inputs;
+                if (rn1 == null) rn1 = stIn.n1 != null ? stIn.n1 : stIn.total1;
+                if (rn2 == null) rn2 = stIn.n2 != null ? stIn.n2 : stIn.total2;
+                break;
+              }
+            }
+          }
+          var n1 = Number(rn1), n2 = Number(rn2);
+          if (rn1 == null || rn2 == null || !isFinite(n1) || !isFinite(n2) || n1 <= 0 || n2 <= 0) {
+            return undefined;
+          }
+          sum += Math.round(n1 + n2);
+        }
+        return analysedCount > 0 ? sum : undefined;
     }
     return undefined;
   }
@@ -2896,13 +2935,80 @@
     out = cleanLiteralPairedLabels(out);
     out = resolveCitations(out, manOpt && manOpt.references);
     out = out.replace(/(\d+(?:\.\d+)?)%{2,}/g, "$1%");
+    out = out.replace(/\b(random-effects|fixed-effect)\s+(estimate|result|analysis|model)\s+(was|of)\s+(random-effects\s*\([^)]+\)|fixed-effect)/gi, "$4 $2 $3");
     out = out.replace(/\b([pP])\s*=\s*([<>]\s*\.\d+)/g, "$1 $2");
     return out;
   }
 
-  function wordCount(text) {
-    var t = plainText(text).trim();
+  function wordCount(text, manOpt) {
+    var t = plainText(text, manOpt).trim();
     return t ? t.split(/\s+/).length : 0;
+  }
+
+  function manuscriptWordCounts(man) {
+    var secs = (man && Array.isArray(man.sections)) ? man.sections : [];
+    var body = 0;
+    var references = 0;
+    var appendix = 0;
+    for (var i = 0; i < secs.length; i++) {
+      var s = secs[i];
+      if (!s) continue;
+      var sid = String(s.id || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+      var w = wordCount(s.text || "", man);
+      if (sid === "references" || sid === "bibliography" || /references$/.test(sid)) {
+        references += w;
+      } else if (sid === "appendix" || sid === "supplementaryappendix" || sid.indexOf("supplementary") === 0) {
+        appendix += w;
+      } else if (sid !== "declarations" && sid !== "tables" && sid !== "figures") {
+        body += w;
+      }
+    }
+    return { body: body, references: references, appendix: appendix, total: body + references + appendix };
+  }
+
+  function findUnresolvedTokens(man) {
+    var secs = (man && Array.isArray(man.sections)) ? man.sections : [];
+    var tokMap = (man && man.tokens) || {};
+    var out = [];
+    for (var i = 0; i < secs.length; i++) {
+      var s = secs[i];
+      if (!s || typeof s.text !== "string") continue;
+      var raw = s.text;
+      var looseRe = /\{\{run:([^}]*)\}\}/g;
+      var m;
+      var secFail = false;
+      while ((m = looseRe.exec(raw)) !== null) {
+        var canon = m[0].match(/^\{\{run:([A-Za-z0-9_-]+)[:.]([A-Za-z0-9_.]+)\}\}$/);
+        var ok = false;
+        if (canon) {
+          var r = resolveToken(canon[1], canon[2], tokMap);
+          ok = !!(r && r.resolved);
+        }
+        if (!ok) {
+          out.push({
+            type: "unresolved_token",
+            token: m[0],
+            sectionId: s.id || "results",
+            location: (s.heading || s.id || "Section") + " section",
+            message: "Token " + m[0] + " could not be resolved from saved analysis runs."
+          });
+          secFail = true;
+        }
+      }
+      if (!secFail) {
+        var rendered = plainText(raw, man);
+        if (/\{\{run:[^}]*\}\}|\[result pending\]/i.test(rendered)) {
+          out.push({
+            type: "unresolved_token",
+            token: "{{run:...}}",
+            sectionId: s.id || "results",
+            location: (s.heading || s.id || "Section") + " section",
+            message: "This section still contains an unresolved analysis token."
+          });
+        }
+      }
+    }
+    return out;
   }
 
   /* ---------- Editor DOM ---------- */
@@ -3336,6 +3442,10 @@
     significance_mismatch: {
       label: "Significance does not match",
       message: "The sentence says significant or not significant, but the saved range says otherwise. Check the number and reword."
+    },
+    unbalanced_brackets: {
+      label: "Unclosed bracket",
+      message: "A number statement has an opening or closing bracket without its pair. Check parentheses and brackets in this section."
     }
   };
 
@@ -3387,7 +3497,7 @@
       }).then(function (res) {
         manuscriptMissing[rawPid] = false;
         if (res && typeof res.version === "number") st.manuscript.version = res.version;
-        if (res && res.tokens) st.manuscript.tokens = res.tokens;
+        if (res && res.tokens) mergeManuscriptTokens(res.tokens);
         if (wasMissing && st.manuscript && Array.isArray(st.manuscript.sections)) {
           var otherNonEmpty = [];
           for (var i = 0; i < st.manuscript.sections.length; i++) {
@@ -3478,7 +3588,10 @@
       if (res && res.manuscript) {
         st.manuscript = res.manuscript;
         st.approvedSections = {};
+        st.gateFailures = [];
+        st.exportNotice = null;
         saveLocalManuscript(st.projectId, st.manuscript);
+        clearLocalChecklistDoc(st.projectId);
         st.saveNotice = "Started draft Version " + st.manuscript.version + ".";
         SMD.api.request("GET", "/v1/projects/" + pid + "/manuscript/versions").then(function (vr) {
           if (vr && Array.isArray(vr.versions)) st.versions = vr.versions;
@@ -4346,12 +4459,31 @@
         copy.manifest = runObj.manifest || { measure: runObj.measure || "RR", level: 0.95 };
         return copy;
       }
+      function runHasParticipantCounts(runObj) {
+        var inps = (runObj && runObj.manifest && runObj.manifest.inputs) || [];
+        for (var ri = 0; ri < inps.length; ri++) {
+          var iv = (inps[ri] && inps[ri].values) || {};
+          var n1v = Number(iv.n1 != null ? iv.n1 : iv.total1);
+          var n2v = Number(iv.n2 != null ? iv.n2 : iv.total2);
+          if (isFinite(n1v) && isFinite(n2v) && n1v > 0 && n2v > 0) return true;
+        }
+        return false;
+      }
+      function latestMatchingRun(runObj) {
+        if (!runObj || !primaryRun || primaryRun.id === runObj.id) return runObj;
+        var mOld = runObj.measure || (runObj.manifest && runObj.manifest.measure) || "RR";
+        var mNew = primaryRun.measure || (primaryRun.manifest && primaryRun.manifest.measure) || "RR";
+        if (mOld === mNew && !runHasParticipantCounts(runObj) && runHasParticipantCounts(primaryRun)) {
+          return primaryRun;
+        }
+        return runObj;
+      }
       var gradeCandidates = {};
       var serverRows = Array.isArray(data.gradeServerRows) ? data.gradeServerRows : [];
       for (i = 0; i < serverRows.length; i++) {
         var sr = serverRows[i];
         if (!sr || !sr.runId) continue;
-        var matchedRun = runLookup[sr.runId];
+        var matchedRun = latestMatchingRun(runLookup[sr.runId]);
         var mRes = gradeRunResult(matchedRun);
         if (!matchedRun || !mRes) continue;
         var inpS = sr.input || {};
@@ -4373,7 +4505,7 @@
       for (i = 0; i < lKeys.length; i++) {
         var lk = lKeys[i];
         var la = localMap[lk];
-        var lRun = runLookup[lk];
+        var lRun = latestMatchingRun(runLookup[lk]);
         var lRes = gradeRunResult(lRun);
         if (!la || !lRun || !lRes || gradeCandidates[lRun.id]) continue;
         var doms = la.domains || {};
@@ -4391,10 +4523,60 @@
           upgrades: la.upgrades || {}
         };
       }
+      function isDefaultGradePlaceholder(cand) {
+        if (!cand) return true;
+        if (!/^(?:RR|OR|HR|MD|SMD|RD)\s+outcome$/i.test(String(cand.outcome || "").trim())) return false;
+        if (cand.baselineRisk != null) return false;
+        var dKeys = ["riskOfBias", "inconsistency", "indirectness", "imprecision", "publicationBias"];
+        for (var di = 0; di < dKeys.length; di++) {
+          var dom = cand[dKeys[di]];
+          if (dom && ((dom.level && dom.level !== "no") || String(dom.reason || "").trim())) return false;
+        }
+        var ups = cand.upgrades || {};
+        var uKeys = Object.keys(ups);
+        for (var ui = 0; ui < uKeys.length; ui++) {
+          var uo = ups[uKeys[ui]];
+          if (uo && ((uo.levels && Number(uo.levels) > 0) || String(uo.reason || "").trim())) return false;
+        }
+        return true;
+      }
+      function partialParticipantLabel(runObj, totalKnown) {
+        if (totalKnown == null || !runObj) return null;
+        var inputs = (runObj.manifest && runObj.manifest.inputs) || [];
+        var ex = runObj.excluded || [];
+        var exMap = {};
+        for (var ei = 0; ei < ex.length; ei++) {
+          var exItem = ex[ei];
+          exMap[String(exItem && typeof exItem === "object" ? exItem.id : exItem)] = true;
+        }
+        var analysed = 0, reported = 0;
+        for (var ii = 0; ii < inputs.length; ii++) {
+          var inp = inputs[ii];
+          if (!inp || exMap[String(inp.id)]) continue;
+          analysed++;
+          var v = inp.values || {};
+          var n1 = Number(v.n1 != null ? v.n1 : v.total1);
+          var n2 = Number(v.n2 != null ? v.n2 : v.total2);
+          if (isFinite(n1) && isFinite(n2) && n1 > 0 && n2 > 0) reported++;
+        }
+        if (reported > 0 && reported < analysed) {
+          return String(totalKnown) + " (" + reported + " of " + analysed + " trials)";
+        }
+        return String(totalKnown);
+      }
       var sofInputs = [];
       var cKeys = Object.keys(gradeCandidates);
+      var hasNamedGrade = false;
+      for (i = 0; i < cKeys.length; i++) {
+        if (!isDefaultGradePlaceholder(gradeCandidates[cKeys[i]])) { hasNamedGrade = true; break; }
+      }
+      var seenOutcomeKeys = {};
       for (i = 0; i < cKeys.length; i++) {
         var cand = gradeCandidates[cKeys[i]];
+        if (hasNamedGrade && isDefaultGradePlaceholder(cand)) continue;
+        var outKey = String(cand.outcome || "").trim().toLowerCase();
+        if (outKey && seenOutcomeKeys[outKey]) continue;
+        if (outKey) seenOutcomeKeys[outKey] = true;
         try {
           var assessed = gradeMod.assessOutcome({
             outcome: cand.outcome,
@@ -4421,9 +4603,12 @@
           var sofRows = [];
           for (i = 0; i < sofTable.rows.length; i++) {
             var srRow = sofTable.rows[i];
+            var pCell = srRow.participants == null
+              ? "Not reported"
+              : (partialParticipantLabel(sofInputs[i] && sofInputs[i].run, srRow.participants) || String(srRow.participants));
             sofRows.push([
               srRow.outcome,
-              srRow.participants == null ? "Not reported" : String(srRow.participants),
+              pCell,
               String(srRow.studies),
               srRow.relative ? srRow.relative.text : "-",
               srRow.absolute ? srRow.absolute.text : "Baseline risk not set",
@@ -4462,18 +4647,59 @@
 
   function fetchAllIncludedRecords(base) {
     if (!SMD.api || typeof SMD.api.request !== "function") return Promise.resolve([]);
-    var out = [];
-    function step(cursor, page) {
-      if (page > 5) return Promise.resolve(out);
-      var url = base + "/records?decision=include&limit=100" + (cursor ? ("&cursor=" + encodeURIComponent(cursor)) : "");
+    function fetchReports(cursor, page, acc) {
+      if (page >= 20) return Promise.resolve({ hasReportsApi: true, list: acc });
+      var url = base + "/reports?limit=100" + (cursor ? ("&cursor=" + encodeURIComponent(cursor)) : "");
       return SMD.api.request("GET", url).then(function (res) {
-        var list = (res && Array.isArray(res.records)) ? res.records : [];
-        for (var i = 0; i < list.length; i++) out.push(list[i]);
-        if (res && res.nextCursor && list.length) return step(res.nextCursor, page + 1);
-        return out;
-      }, function () { return out; });
+        if (!res || !Array.isArray(res.reports)) {
+          return { hasReportsApi: page > 0, list: acc };
+        }
+        var list = res.reports;
+        for (var i = 0; i < list.length; i++) acc.push(list[i]);
+        if (res.nextCursor && list.length) return fetchReports(res.nextCursor, page + 1, acc);
+        return { hasReportsApi: true, list: acc };
+      }, function () {
+        return { hasReportsApi: page > 0, list: acc };
+      });
     }
-    return step(null, 0);
+    return fetchReports(null, 0, []).then(function (repInfo) {
+      var includedMap = null;
+      var includedCount = 0;
+      if (repInfo.hasReportsApi) {
+        includedMap = {};
+        for (var ri = 0; ri < repInfo.list.length; ri++) {
+          var rep = repInfo.list[ri];
+          if (rep && rep.recordId && (rep.status === "included" || rep.studyId)) {
+            if (!includedMap[rep.recordId]) {
+              includedMap[rep.recordId] = true;
+              includedCount++;
+            }
+          }
+        }
+        if (includedCount === 0) return [];
+      }
+      var out = [];
+      var matchedCount = 0;
+      function step(cursor, page) {
+        if (page >= 20) return Promise.resolve(out);
+        var url = base + "/records?limit=100" + (cursor ? ("&cursor=" + encodeURIComponent(cursor)) : "");
+        return SMD.api.request("GET", url).then(function (res) {
+          var list = (res && Array.isArray(res.records)) ? res.records : [];
+          for (var i = 0; i < list.length; i++) {
+            var rec = list[i];
+            if (!rec) continue;
+            if (!includedMap || includedMap[rec.id]) {
+              out.push(rec);
+              matchedCount++;
+            }
+          }
+          if (includedMap && matchedCount >= includedCount) return out;
+          if (res && res.nextCursor && list.length) return step(res.nextCursor, page + 1);
+          return out;
+        }, function () { return out; });
+      }
+      return step(null, 0);
+    });
   }
 
   function rasterizeFigures(figureSvgs) {
@@ -4563,6 +4789,9 @@
             mergedRuns.push(localRuns[ri]);
           }
         }
+        mergedRuns.sort(function (a, b) {
+          return (Number(b && b.createdTs) || 0) - (Number(a && a.createdTs) || 0);
+        });
 
         var localGradeOutcomes = {};
         try {
@@ -4662,12 +4891,30 @@
 
     function deliverDocx() {
       var man = st.manuscript || defaultManuscript(st.projectId);
+      var unresolved = findUnresolvedTokens(man);
+      if (unresolved.length) {
+        showGates(unresolved);
+        return Promise.resolve(false);
+      }
       var name = SMD.p2.fileSlug(man.title, "manuscript") + "-draft.docx";
       return collectDocxExtras(man, proj).then(function (extras) {
         var bytes = buildDocxBytes(man, extras);
+        var decoded = "";
+        if (typeof G.TextDecoder === "function" && bytes && bytes.length) {
+          try { decoded = new G.TextDecoder().decode(bytes); } catch (e) {}
+        }
+        if (decoded && (/\{\{run:[^}]*\}\}/i.test(decoded) || /\[result pending\]/i.test(decoded))) {
+          showGates([{
+            type: "unresolved_token",
+            sectionId: "results",
+            message: "Export blocked: the rendered Word file contains unresolved analysis tokens."
+          }]);
+          return false;
+        }
         return SMD.p2.downloadBytes(name, bytes,
           "application/vnd.openxmlformats-officedocument.wordprocessingml.document", man.title);
-      }).then(function () {
+      }).then(function (ok) {
+        if (ok === false) return;
         st.exporting = false;
         st.exportNotice = "Your file is ready to save or share.";
         st.exportNoticeKind = "info";
@@ -4760,6 +5007,7 @@
       "#researchMD .rmd-man-topbar-info { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 1 280px; min-width: 0; }",
       "#researchMD .rmd-man-title { margin: 0; font: 700 17px/1.3 var(--rmd-f); color: var(--rmd-ink); min-width: 0; width: 100%; display: block; overflow: visible; white-space: normal; word-break: break-word; }",
       "#researchMD .rmd-man-meta { margin: 0; font: 500 13px/1.4 var(--rmd-f); color: var(--rmd-mut); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }",
+      "#researchMD .rmd-man-wordcounts { margin: 0; font: 500 12px/1.35 var(--rmd-f); color: var(--rmd-mut); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }",
       "#researchMD .rmd-man-actions { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; flex-wrap: wrap; min-width: 0; max-width: 100%; position: relative; }",
       "#researchMD .rmd-man-actions .rmd-btn { white-space: nowrap; flex-shrink: 0; min-height: 44px; max-width: 100%; }",
       "#researchMD .rmd-man-more-wrap { position: relative; display: inline-flex; }",
@@ -5110,6 +5358,13 @@
 
     var verNum = man.version || 1;
     var statusText = isLocked ? "Locked (final)" : (isApproved ? "Approved" : "Draft (not final yet)");
+    var wc = manuscriptWordCounts(man);
+    var wcParts = [];
+    if (wc.body > 0 || wc.references > 0 || wc.appendix > 0) {
+      wcParts.push("IMRaD body: " + wc.body + " words");
+      if (wc.references > 0) wcParts.push("References: " + wc.references + " words");
+      if (wc.appendix > 0) wcParts.push("Appendix: " + wc.appendix + " words");
+    }
 
     var h = [];
     h.push('<div class="rmd-manuscript-screen">');
@@ -5122,6 +5377,9 @@
     h.push('  <div class="rmd-man-topbar-info">');
     h.push('    <h3 class="rmd-man-title">' + esc(man.title || "ResearchMD Manuscript") + '</h3>');
     h.push('    <p class="rmd-man-meta">Version ' + esc(verNum) + ' &#183; ' + esc(statusText) + '</p>');
+    if (wcParts.length) {
+      h.push('    <p class="rmd-man-wordcounts" data-rmd-wordcounts="1">' + wcParts.join(" &#183; ") + '</p>');
+    }
     h.push('  </div>');
 
     /* Stage-matched action buttons */
@@ -6043,6 +6301,34 @@
     } catch (e) { return {}; }
   }
 
+  function mergeManuscriptTokens(tokObj) {
+    if (!tokObj || typeof tokObj !== "object" || !st.manuscript) return;
+    if (!st.manuscript.tokens || typeof st.manuscript.tokens !== "object") st.manuscript.tokens = {};
+    var ks = Object.keys(tokObj);
+    for (var i = 0; i < ks.length; i++) {
+      st.manuscript.tokens[ks[i]] = tokObj[ks[i]];
+    }
+  }
+
+  function clearLocalChecklistDoc(pid) {
+    try {
+      if (typeof localStorage === "undefined") return;
+      var raw = localStorage.getItem("smd_rmd_doc_v1");
+      if (!raw) return;
+      var all = JSON.parse(raw);
+      if (!all || typeof all !== "object") return;
+      var changed = false;
+      var ids = [pid, apiProjectId()];
+      for (var i = 0; i < ids.length; i++) {
+        if (ids[i] && Object.prototype.hasOwnProperty.call(all, ids[i])) {
+          delete all[ids[i]];
+          changed = true;
+        }
+      }
+      if (changed) localStorage.setItem("smd_rmd_doc_v1", JSON.stringify(all));
+    } catch (e) {}
+  }
+
   function saveLocalManuscript(pid, man) {
     if (!pid || !man || !man.sections) return;
     var all = readLocalDrafts();
@@ -6209,7 +6495,10 @@
     _resolveToken: resolveToken,
     _resolveCitations: resolveCitations,
     _plainText: plainText,
+    _findUnresolvedTokens: findUnresolvedTokens,
+    _manuscriptWordCounts: manuscriptWordCounts,
     _buildDocxBytes: buildDocxBytes,
+    _exportDocx: exportDocx,
     _buildSrDocxSpec: buildSrDocxSpec,
     _svgToPngBytes: svgToPngBytes,
     _collectDocxExtras: collectDocxExtras,
