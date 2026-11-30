@@ -1291,7 +1291,7 @@
     var useVec = (GUIDE || !rt.length) && !!(BV && BV.available());
     return KB.loadBook(RAG).then(function (bk) {
       if (!useVec) return [bk, null];
-      return BV.topRows(question, BV.POOL, bk.rows).then(function (d) { return [bk, d]; }, function () { return [bk, null]; });
+      return BV.topRows(question, BV.POOL, bk.rowOk || bk.rows).then(function (d) { return [bk, d]; }, function () { return [bk, null]; });
     }).then(function (pair) {
       var bk = pair[0], dense = pair[1];
       var A = anchorsFor(bk, RAG, question);
@@ -1316,17 +1316,26 @@
       if (expansion.length) q += " " + expansion.slice(0, 4).join(" ");
       // Search wider than we keep: the relevant passages are often ranks 2-8 behind a glossary
       // chapter that matches every word. The rerank below is what picks from this pool.
-      var hits = dense ? BV.fuse(bk.search(q, BV.POOL), dense, TK * 4, RAG.MIN_SCORE)
-                       : bk.search(q, TK * 4);
-      if (!hits.length || hits[0][0] < RAG.MIN_SCORE) return null;
-      // A value question also searches its own words: the expansion ("valve") pushed the passage with
-      // "target INR of 2.5-3.5" out of the pool. Value questions only, so other answers are unchanged.
+      // searchP/loadRows: the native book (iOS guideline book) searches in Rust and fetches passages on demand; the JS book
+      // answers the same calls synchronously wrapped in promises.
       var isValue = VALUE_Q.test(question);
-      if (isValue && q !== question) {
-        var have = {};
-        hits.forEach(function (h) { have[h[1]] = 1; });
-        bk.search(question, TK * 4).forEach(function (h) { if (!have[h[1]]) hits.push(h); });
-      }
+      function searchP(qq, k) { return bk.searchP ? bk.searchP(qq, k) : Promise.resolve(bk.search(qq, k)); }
+      return searchP(q, dense ? BV.POOL : TK * 4).then(function (h0) {
+        var hits = dense ? BV.fuse(h0, dense, TK * 4, RAG.MIN_SCORE) : h0;
+        if (!hits.length || hits[0][0] < RAG.MIN_SCORE) return null;
+        // A value question also searches its own words: the expansion ("valve") pushed the passage with
+        // "target INR of 2.5-3.5" out of the pool. Value questions only, so other answers are unchanged.
+        var more = (isValue && q !== question) ? searchP(question, TK * 4) : Promise.resolve(null);
+        return more.then(function (extra) {
+          if (extra) {
+            var have = {};
+            hits.forEach(function (h) { have[h[1]] = 1; });
+            extra.forEach(function (h) { if (!have[h[1]]) hits.push(h); });
+          }
+          return (bk.loadRows ? bk.loadRows(hits.map(function (h) { return h[1]; })) : Promise.resolve()).then(function () { return hits; });
+        });
+      }).then(function (hits) {
+      if (!hits) return null;
       var cited = hits.map(function (h) {
         var p = bk.cite(h[1]);
         return { score: h[0], p: p, hay: ((p.heading || "") + " " + (p.text || "")).toLowerCase() };
@@ -1354,6 +1363,7 @@
         return "[" + (n + 1) + "]" + headPart + " " + p.text.slice(0, Math.max(400, 700 - headPart.length - 1));
       }).join("\n\n");
       return { evidenceText: evidenceText, passages: passages, RAG: RAG, anchors: anchors, expansion: expansion, topk: TK };
+      });
     }).catch(function () { return null; });
   }
 

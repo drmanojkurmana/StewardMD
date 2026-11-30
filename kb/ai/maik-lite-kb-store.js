@@ -35,7 +35,13 @@
     // guide1 (2026-11-30): onco1's rows unchanged, then 64,266 section-aware chunks from Indian and international guidelines and
     // four textbooks (CMDT 2025, DeVita, Nelson, API), near-duplicates merged. Searched with BM25 + EmbeddingGemma 2 vectors.
     guide1: { name: "maik-kb-guide1.jsonl", bytes: 154827810, rows: 119651,
-              sha: "9842b4269611edaa9c3d24c91c87f43d6391e37396a26651b6725eb041bc8303" }
+              sha: "9842b4269611edaa9c3d24c91c87f43d6391e37396a26651b6725eb041bc8303",
+              // Native search files (scripts/build-maik-book-native.mjs, rust/maik-book). On iOS the Rust core memory-maps the
+              // index and the book, so this book never builds in WebView memory (owner 2026-11-30: the JS build restarted the app).
+              native: [
+                { name: "maik-kb-guide1.mbx", bytes: 317960438, sha: "3a5b2a682d22a1761ef3c818c3e5e623c42a9d1a2148c2f936e9afbcca0b4524" },
+                { name: "maik-kb-guide1.mbd", bytes: 8045472, sha: "ecf6e746718673a97ec23715c347912706c157118a630a61d983656f9cad23ca" }
+              ] }
   };
   var FLAG_ONCO = "smd_maik_kb_onco";
   function oncoOn() { try { return localStorage.getItem(FLAG_ONCO) === "1"; } catch (e) { return false; } }
@@ -49,7 +55,29 @@
       return localStorage.getItem("stewardmd.maikPack") === "maik-clinical";
     } catch (e) { return false; }
   }
-  var BOOK = guideOn() ? BOOKS.guide1 : oncoOn() ? BOOKS.onco1 : BOOKS.base;
+  /* Crash-loop guard (owner 2026-11-30: "app keeps restarting"). A build that runs out of WebView memory kills the page, Capacitor
+   * reloads it, and the start-up warm-up began the same build again. INFLIGHT is set while the guideline book builds; finding it at
+   * start means the last build died, so this session (and the next, until Retry) uses the smaller book and says why. */
+  var INFLIGHT = "smd_maik_kb_build_inflight", CRASHED = "smd_maik_kb_guide_crash";
+  var GUIDE_CRASHED = false;
+  try {
+    if (localStorage.getItem(INFLIGHT) === BOOKS.guide1.name) localStorage.setItem(CRASHED, "1");
+    localStorage.removeItem(INFLIGHT);
+    GUIDE_CRASHED = localStorage.getItem(CRASHED) === "1";
+  } catch (e) {}
+  var WANT_GUIDE = guideOn();
+  /* The guideline book needs the native search on iOS: in the WebView it ran the phone out of memory. An iOS app build without
+   * the MaikBook plugin (2.1 (66) and older, reached by OTA) keeps the cancer book and says an app update is needed. */
+  function capP() { return (typeof window !== "undefined" && window.Capacitor) || null; }
+  function iosApp() { var c = capP(); try { return !!(c && c.getPlatform && c.getPlatform() === "ios"); } catch (e) { return false; } }
+  function nativeSearch() { var c = capP(); return !!(c && c.Plugins && c.Plugins.MaikBook); }
+  var GUIDE_NEEDS_UPDATE = WANT_GUIDE && iosApp() && !nativeSearch();
+  var BOOK = (WANT_GUIDE && !GUIDE_CRASHED && !GUIDE_NEEDS_UPDATE) ? BOOKS.guide1 : oncoOn() || WANT_GUIDE ? BOOKS.onco1 : BOOKS.base;
+  var NATIVE = !!(BOOK.native && iosApp() && nativeSearch());
+  // Every file this book needs on this phone: the book itself first (keeps the old markers), then the native index files.
+  var FILES = [{ name: BOOK.name, bytes: BOOK.bytes, sha: BOOK.sha, mark: "smd_maik_kb_installed", markSha: "smd_maik_kb_sha" }]
+    .concat(NATIVE ? BOOK.native.map(function (f) { return { name: f.name, bytes: f.bytes, sha: f.sha, mark: "smd_maik_kb_installed:" + f.name, markSha: "smd_maik_kb_sha:" + f.name }; }) : []);
+  var TOTAL_BYTES = FILES.reduce(function (a, f) { return a + f.bytes; }, 0);
   var NAME = BOOK.name;
   var URL = "https://models.stewardmd.in/maik/" + BOOK.name;
   var BYTES = BOOK.bytes;           // exact, from the upload
@@ -179,27 +207,28 @@
   }
   function lget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function relPath() { return SUBDIR + "/" + NAME; }
+  function lrem(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function relPath(name) { return SUBDIR + "/" + (name || NAME); }
 
-  function sizeOf() {
+  function sizeOf(name) {
     var F = fs(); if (!F) return Promise.resolve(0);
-    return F.stat({ path: relPath(), directory: DIR }).then(function (s) { return (s && s.size) || 0; }).catch(function () { return 0; });
+    return F.stat({ path: relPath(name), directory: DIR }).then(function (s) { return (s && s.size) || 0; }).catch(function () { return 0; });
   }
 
   /** Same-size-but-stale detection: a republished KB asset must be re-fetched even though the
    * byte count did not change (found live, 2026-09-03, on the model download path - fixed here
-   * from day one instead of waiting to hit it again). */
-  function stale() { return lget(MARK_SHA) !== SHA256; }
-  function installedCached() { return lget(MARK) === "1" && !stale(); }
+   * from day one instead of waiting to hit it again). Per file since the native index files joined the book. */
+  function staleF(f) { return lget(f.markSha) !== f.sha; }
+  function stale() { return FILES.some(staleF); }
+  function installedCached() { return FILES.every(function (f) { return lget(f.mark) === "1" && !staleF(f); }); }
 
+  function installedF(f) {
+    if (staleF(f)) { lset(f.mark, "0"); return Promise.resolve(false); }
+    return sizeOf(f.name).then(function (n) { var ok = n === f.bytes; lset(f.mark, ok ? "1" : "0"); return ok; });
+  }
   function installed() {
     if (!isNative() || !fs()) return Promise.resolve(false);
-    if (stale()) { lset(MARK, "0"); return Promise.resolve(false); }
-    return sizeOf().then(function (n) {
-      var ok = n === BYTES;
-      lset(MARK, ok ? "1" : "0");
-      return ok;
-    });
+    return Promise.all(FILES.map(installedF)).then(function (r) { return r.every(Boolean); });
   }
 
   var _state = { downloading: false, frac: 0, note: "", err: null };
@@ -208,73 +237,84 @@
   function subscribe(fn) { _subs.push(fn); return function () { _subs = _subs.filter(function (f) { return f !== fn; }); }; }
   function state() { return _state; }
 
+  /** Download one file in 2 MB ranges, resuming a partial file. report(bytesOfThisFile) drives the overall progress. */
+  function downloadFile(F, fx, f, report, isCancelled) {
+    var url = "https://models.stewardmd.in/maik/" + f.name;
+    return sizeOf(f.name).then(function (have) {
+      if (have >= f.bytes) { return F.deleteFile({ path: relPath(f.name), directory: DIR }).catch(function () {}).then(function () { return 0; }); }
+      return have;
+    }).then(function (have) {
+      function chunk(offset, end, attempt) {
+        return fx(url, { headers: { Range: "bytes=" + offset + "-" + end } }).catch(function (e) {
+          if (attempt >= CHUNK_TRIES || isCancelled()) throw e;
+          var wait = 800 * Math.pow(2, attempt - 1);
+          return new Promise(function (res) { setTimeout(res, wait); }).then(function () { return chunk(offset, end, attempt + 1); });
+        });
+      }
+      function step(offset) {
+        if (isCancelled()) throw new Error("cancelled");
+        if (offset >= f.bytes) return Promise.resolve();
+        var end = Math.min(offset + CHUNK_BYTES, f.bytes) - 1;
+        return chunk(offset, end, 1).then(function (r) {
+          if (!r || (r.status !== 206 && r.status !== 200)) throw new Error("download failed (" + (r && r.status) + ")");
+          return r.arrayBuffer();
+        }).then(function (ab) {
+          // String.fromCharCode.apply(null, largeArray) blows the JS call-stack limit well
+          // before 2 MiB of arguments (verified live: "Maximum call stack size exceeded" at
+          // this exact chunk size) - sub-chunk in 0x8000-byte pieces, same fix already proven
+          // in maik-models.js's abToB64().
+          var bytes = new Uint8Array(ab), bin = "", CH = 0x8000;
+          for (var bi = 0; bi < bytes.length; bi += CH) bin += String.fromCharCode.apply(null, bytes.subarray(bi, bi + CH));
+          var b64 = btoa(bin);
+          return F.appendFile({ path: relPath(f.name), directory: DIR, data: b64 }).then(function () {
+            report(offset + ab.byteLength);
+            return step(offset + ab.byteLength);
+          });
+        });
+      }
+      return step(have);
+    }).then(function () {
+      return sizeOf(f.name);
+    }).then(function (n) {
+      /* NO whole-file hash on device. The first version read the finished 38 MB file back as
+       * ONE base64 string across the plugin bridge (~50 MB), then looped 38 million charCodeAt()
+       * calls on the main thread to feed SubtleCrypto - minutes of a pegged UI thread and a memory
+       * spike, which on the owner's iPhone was a jetsam kill (found live, 2026-09-03, on the
+       * fresh-install path every earlier test had skipped). Same reasoning as maik-models.js: exact
+       * byte count here, and loadBook() then proves the content (the JS book by parsing every line and
+       * requiring the exact row count; the native index by the Rust core's size and offset checks). */
+      if (n !== f.bytes) {
+        return F.deleteFile({ path: relPath(f.name), directory: DIR }).catch(function () {}).then(function () {
+          throw new Error("KB download incomplete (" + n + " of " + f.bytes + " bytes), please retry");
+        });
+      }
+      lset(f.mark, "1"); lset(f.markSha, f.sha);
+    });
+  }
+
   function ensure(onProgress) {
     var F = fs(), fx = fetchImpl();
     if (!isNative() || !F) return Promise.reject(new Error("on-device KB needs the native app"));
     if (!fx) return Promise.reject(new Error("no fetch available"));
     if (_state.downloading) return Promise.reject(new Error("already downloading"));
 
-    return installed().then(function (ok) {
-      if (ok) { _state = { downloading: false, frac: 1, note: "Ready", err: null }; emit(); return { installed: true }; }
+    return Promise.all(FILES.map(installedF)).then(function (oks) {
+      if (oks.every(Boolean)) { _state = { downloading: false, frac: 1, note: "Ready", err: null }; emit(); return { installed: true }; }
 
       _state = { downloading: true, frac: 0, note: "Starting", err: null }; emit();
-      var cancelled = false;
-
+      var cancelled = false, done = 0;
+      FILES.forEach(function (f, i) { if (oks[i]) done += f.bytes; });
       return F.mkdir({ path: SUBDIR, directory: DIR, recursive: true }).catch(function () {}).then(function () {
-        return sizeOf();
-      }).then(function (have) {
-        if (have >= BYTES) { return F.deleteFile({ path: relPath(), directory: DIR }).catch(function () {}).then(function () { return 0; }); }
-        return have;
-      }).then(function (have) {
-        function report(bytes) {
-          _state = { downloading: true, frac: Math.min(1, bytes / BYTES), note: "Downloading knowledge base", err: null };
-          emit(); if (onProgress) onProgress(_state.frac, _state.note);
-        }
-        function chunk(offset, end, attempt) {
-          return fx(URL, { headers: { Range: "bytes=" + offset + "-" + end } }).catch(function (e) {
-            if (attempt >= CHUNK_TRIES || cancelled) throw e;
-            var wait = 800 * Math.pow(2, attempt - 1);
-            return new Promise(function (res) { setTimeout(res, wait); }).then(function () { return chunk(offset, end, attempt + 1); });
+        return FILES.reduce(function (p, f, i) {
+          if (oks[i]) return p;
+          return p.then(function () {
+            return downloadFile(F, fx, f, function (bytes) {
+              _state = { downloading: true, frac: Math.min(1, (done + bytes) / TOTAL_BYTES), note: "Downloading knowledge base", err: null };
+              emit(); if (onProgress) onProgress(_state.frac, _state.note);
+            }, function () { return cancelled; }).then(function () { done += f.bytes; });
           });
-        }
-        function step(offset) {
-          if (cancelled) throw new Error("cancelled");
-          if (offset >= BYTES) return Promise.resolve();
-          var end = Math.min(offset + CHUNK_BYTES, BYTES) - 1;
-          return chunk(offset, end, 1).then(function (r) {
-            if (!r || (r.status !== 206 && r.status !== 200)) throw new Error("download failed (" + (r && r.status) + ")");
-            return r.arrayBuffer();
-          }).then(function (ab) {
-            // String.fromCharCode.apply(null, largeArray) blows the JS call-stack limit well
-            // before 2 MiB of arguments (verified live: "Maximum call stack size exceeded" at
-            // this exact chunk size) - sub-chunk in 0x8000-byte pieces, same fix already proven
-            // in maik-models.js's abToB64().
-            var bytes = new Uint8Array(ab), bin = "", CH = 0x8000;
-            for (var bi = 0; bi < bytes.length; bi += CH) bin += String.fromCharCode.apply(null, bytes.subarray(bi, bi + CH));
-            var b64 = btoa(bin);
-            return F.appendFile({ path: relPath(), directory: DIR, data: b64 }).then(function () {
-              report(offset + ab.byteLength);
-              return step(offset + ab.byteLength);
-            });
-          });
-        }
-        return step(have);
+        }, Promise.resolve());
       }).then(function () {
-        return sizeOf();
-      }).then(function (n) {
-        /* NO whole-file hash on device. The first version read the finished 38 MB file back as
-         * ONE base64 string across the plugin bridge (~50 MB), then looped 38 million charCodeAt()
-         * calls on the main thread to feed SubtleCrypto - minutes of a pegged UI thread and a memory
-         * spike, which on the owner's iPhone was a jetsam kill (found live, 2026-09-03, on the
-         * fresh-install path every earlier test had skipped). Same reasoning as maik-models.js: exact
-         * byte count here, and loadBook() then proves the content by parsing every line and
-         * requiring the exact row count - a truncated or corrupt file cannot pass that. */
-        if (n !== BYTES) {
-          return F.deleteFile({ path: relPath(), directory: DIR }).catch(function () {}).then(function () {
-            throw new Error("KB download incomplete (" + n + " of " + BYTES + " bytes), please retry");
-          });
-        }
-        lset(MARK, "1"); lset(MARK_SHA, SHA256);
         _state = { downloading: false, frac: 1, note: "Ready", err: null }; emit();
         return { installed: true };
       }).catch(function (e) {
@@ -282,6 +322,31 @@
         emit();
         throw e;
       });
+    });
+  }
+
+  /* Open the native book: the Rust core maps the .mbx index and the book file; JS keeps only the 8 MB .mbd dictionary. */
+  function fileUrl(F, name) {
+    return F.getUri({ path: relPath(name), directory: DIR }).then(function (u) { return u.uri; });
+  }
+  function loadNative(RAG) {
+    var F = fs(), c = capP(), P = c.Plugins.MaikBook, NB = (typeof window !== "undefined") && window.SMD_MAIK_BOOK_NATIVE;
+    if (!NB) return Promise.reject(new Error("native book module missing"));
+    var mbx = BOOK.native[0].name, mbd = BOOK.native[1].name;
+    return Promise.all([fileUrl(F, BOOK.name), fileUrl(F, mbx), fileUrl(F, mbd)]).then(function (u) {
+      return P.open({ book: u[0], mbx: u[1] }).then(function () {
+        return fetch(c.convertFileSrc(u[2])).then(function (r) { if (!r.ok) throw new Error("dictionary " + r.status); return r.arrayBuffer(); });
+      });
+    }).then(function (ab) {
+      function call(m, key, arg) {
+        var o = {}; o[key] = JSON.stringify(arg);
+        return P[m](o).then(function (r) { var j = JSON.parse(r.json); if (j.error) throw new Error(j.error); return j; });
+      }
+      var be = {
+        search: function (req) { return call("search", "req", req).then(function (j) { return j.hits; }); },
+        rows: function (ids) { return call("rows", "ids", ids).then(function (j) { return j.rows; }); }
+      };
+      return new NB.NativeBook(NB.parseDict(ab), be, RAG);
     });
   }
 
@@ -323,14 +388,24 @@
     if (_loading) return _loading;
     setTimeout(emit, 0);   // listeners (the pack card's "Preparing the offline book") see loading() flip on
     _err = null;
+    if (NATIVE) {
+      _loading = ensure(onProgress).then(function () { return loadNative(RAG); }).then(function (book) {
+        _book = book; _loading = null; emit(); return _book;
+      }, function (e) {
+        _loading = null; _err = String((e && e.message) || e).slice(0, 120); emit(); throw e;
+      });
+      return _loading;
+    }
     _loading = ensure(onProgress).then(function () {
+      if (BOOK === BOOKS.guide1) lset(INFLIGHT, BOOK.name);
       return readBookText(F);
     }).then(function (text) {
       var r = { data: text };
-      var lines = r.data.split("\n"), rows = [];
-      for (var i = 0; i < lines.length; i++) {
-        if (!lines[i]) continue;
-        try { rows.push(JSON.parse(lines[i])); } catch (e) {}
+      var rows = [];
+      // Walk the text line by line instead of split(): split() held a second full copy of the book (310 MB for guide1).
+      for (var a = 0, b; a < text.length; a = b + 1) {
+        b = text.indexOf("\n", a); if (b < 0) b = text.length;
+        if (b > a) { try { rows.push(JSON.parse(text.slice(a, b))); } catch (e) {} }
       }
       // The content check that replaced the on-device hash: every line parsed AND the exact row
       // count. Anything short means a truncated or corrupt file - wipe it and the markers so the
@@ -354,7 +429,8 @@
       // behaviour); the write itself is deferred off this task and quota-checked (see
       // persistIndexDeferred).
       function buildFresh() {
-        return RAG.buildBookAsync ? RAG.buildBookAsync(rows, r.data, persistIndexDeferred) : new RAG.Book(rows);
+        var src = r.data; r.data = null; text = null;   // nothing on this thread needs the raw text after parsing
+        return RAG.buildBookAsync ? RAG.buildBookAsync(rows, src, persistIndexDeferred, { big: rows.length > 60000 }) : new RAG.Book(rows);
       }
       if (!idxCacheEnabled()) return buildFresh();
       return idbGetIndex().then(function (cachedIdx) {
@@ -362,10 +438,10 @@
         try { return new RAG.Book(rows, cachedIdx); } catch (e) { return buildFresh(); }
       });
     }).then(function (book) {
-      _book = book; _loading = null; emit();
+      _book = book; _loading = null; lrem(INFLIGHT); emit();
       return _book;
     }, function (e) {
-      _loading = null; _err = String((e && e.message) || e).slice(0, 120); emit();
+      lrem(INFLIGHT); _loading = null; _err = String((e && e.message) || e).slice(0, 120); emit();
       throw e;
     });
     return _loading;
@@ -380,8 +456,10 @@
   function ready() { return !!_book; }
   function loading() { return !!_loading; }
   function lastError() { return _err; }
+  /* Retry after a crash: clears the guard; the guideline book is tried again on the next app start. */
+  function retryGuide() { lrem(CRASHED); }
 
   return { installedCached: installedCached, installed: installed, ensure: ensure, state: state,
-           subscribe: subscribe, loadBook: loadBook, warm: warm, ready: ready, loading: loading, lastError: lastError, BYTES: BYTES, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL,
-           GUIDE: BOOK === BOOKS.guide1, GUIDE_NAME: BOOKS.guide1.name, FLAG_GUIDE: FLAG_GUIDE };
+           subscribe: subscribe, loadBook: loadBook, warm: warm, ready: ready, loading: loading, lastError: lastError, BYTES: BYTES, TOTAL_BYTES: TOTAL_BYTES, NATIVE: NATIVE, GUIDE_NEEDS_UPDATE: GUIDE_NEEDS_UPDATE, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL,
+           GUIDE: BOOK === BOOKS.guide1, GUIDE_CRASHED: WANT_GUIDE && GUIDE_CRASHED, retryGuide: retryGuide, GUIDE_NAME: BOOKS.guide1.name, FLAG_GUIDE: FLAG_GUIDE };
 });

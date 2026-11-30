@@ -134,7 +134,8 @@
       s[i] = acc / meta.scale;
     }
     var idx = [];
-    for (i = 0; i < n; i++) if (!rows || (rows[i] && String(rows[i].text || "").length >= MIN_ROW_CHARS)) idx.push(i);
+    // rows: the JS book's rows, or the native book's rowOk(i) (no rows in memory there)
+    for (i = 0; i < n; i++) if (!rows || (typeof rows === "function" ? rows(i) : (rows[i] && String(rows[i].text || "").length >= MIN_ROW_CHARS))) idx.push(i);
     idx.sort(function (a, b) { return s[b] - s[a]; });
     var out = [];
     for (i = 0; i < Math.min(k, idx.length); i++) out.push([s[idx[i]], idx[i]]);

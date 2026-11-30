@@ -1,0 +1,76 @@
+import Foundation
+import Capacitor
+import MaikBookCore
+
+/**
+ * MaiK offline book search in Rust (rust/maik-book). The index (.mbx) and the book (.jsonl) are memory-mapped by the
+ * Rust core, so the guideline book's ~470 MB never enters WebView memory (owner 2026-11-30: the JS index restarted the app).
+ * JS side: kb/ai/maik-book-native.js builds the request; this plugin only moves JSON strings across.
+ * Exposed to JS as `Capacitor.Plugins.MaikBook`:
+ *   open({ mbx, book })  paths or file:// URIs   -> {}            (replaces any open book)
+ *   search({ req })      JSON string             -> { json }      {"hits":[[score,row],...]}
+ *   rows({ ids })        JSON string "[1,2]"     -> { json }      {"rows":["<json line>",...]}
+ *   close()
+ * Every call runs on one serial background queue: searches never block the main thread and never overlap.
+ */
+@objc(MaikBookPlugin)
+public class MaikBookPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "MaikBookPlugin"
+    public let jsName = "MaikBook"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "open", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "search", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "rows", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "close", returnType: CAPPluginReturnPromise)
+    ]
+
+    private let queue = DispatchQueue(label: "in.stewardmd.maikbook", qos: .userInitiated)
+    private var handle: OpaquePointer?
+
+    private static func path(_ s: String) -> String {
+        if s.hasPrefix("file://"), let u = URL(string: s) { return u.path }
+        return s
+    }
+
+    private func closeHandle() {
+        if let h = handle { mb_close(h); handle = nil }
+    }
+
+    @objc func open(_ call: CAPPluginCall) {
+        guard let mbx = call.getString("mbx"), let book = call.getString("book") else {
+            call.reject("mbx and book are required"); return
+        }
+        queue.async {
+            self.closeHandle()
+            var err: UnsafeMutablePointer<CChar>? = nil
+            let h = mb_open(MaikBookPlugin.path(mbx), MaikBookPlugin.path(book), &err)
+            if let h = h {
+                self.handle = h
+                call.resolve()
+            } else {
+                let msg = err.map { String(cString: $0) } ?? "could not open the book"
+                if let e = err { mb_free(e) }
+                call.reject(msg)
+            }
+        }
+    }
+
+    private func run(_ call: CAPPluginCall, key: String, _ fn: @escaping (OpaquePointer, String) -> UnsafeMutablePointer<CChar>?) {
+        guard let arg = call.getString(key) else { call.reject(key + " is required"); return }
+        queue.async {
+            guard let h = self.handle else { call.reject("book not open"); return }
+            guard let out = fn(h, arg) else { call.reject("no result"); return }
+            let json = String(cString: out)
+            mb_free(out)
+            call.resolve(["json": json])
+        }
+    }
+
+    @objc func search(_ call: CAPPluginCall) { run(call, key: "req") { h, s in mb_search(h, s) } }
+
+    @objc func rows(_ call: CAPPluginCall) { run(call, key: "ids") { h, s in mb_rows(h, s) } }
+
+    @objc func close(_ call: CAPPluginCall) {
+        queue.async { self.closeHandle(); call.resolve() }
+    }
+}
