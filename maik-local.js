@@ -1212,6 +1212,23 @@
     var s = String(t || ""), refs = (s.match(/\b\d{3,4}[tf]?\b(?!\s*(?:mg|mcg|µg|g|ml|l|mmol|meq|iu|units?|%|kg|cells|\/|mm|cm|mosm))/gi) || []).length;
     return refs >= 6 && refs >= s.length / 120;
   }
+  /* Background book warm-up (owner 2026-11-30): parse + index the offline book (and load its meaning vectors) once, at app
+   * start or when an on-device pack is picked, so the first question does not pay the build. Only when MaiK answers on this
+   * phone with a pack that reads the book; cloud users never hold the book in memory. Never rejects. */
+  function warmBook() {
+    try {
+      var W = window, KB = W.SMD_MAIK_KB_STORE, RAG = W.SMD_MAIK_RAG, BV = W.SMD_MAIK_BOOK_VEC, E = W.SMD_MAIK_ENGINE;
+      if (!KB || !KB.warm || !RAG) return Promise.resolve(null);
+      if (!E || !E.effective || E.effective() !== "local") return Promise.resolve(null);   // only confirmed on-device use
+      if (!ragEligible(currentPack())) return Promise.resolve(null);
+      return KB.warm(RAG).then(function (b) {
+        if (b && BV && BV.available && BV.available() && BV.load) BV.load().catch(function () {});
+        return b;
+      });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  if (typeof window !== "undefined" && typeof setTimeout === "function") setTimeout(warmBook, 4000);
+
   /* Keep the sentences of a passage that share the most words with the question, in their original order, up to cap
    * chars (guideline book only: its chunks are ~1,700 chars, so the first 700 often missed the answer). */
   function trimToQuestion(text, query, cap) {
@@ -3302,5 +3319,6 @@
     engine: function () { return _engine; }, engineFor: engineFor
   };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
+  API.warmBook = warmBook;
   if (typeof window !== "undefined") window.SMD_MAIK_LOCAL = API;
 })();

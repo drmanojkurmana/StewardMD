@@ -24,3 +24,11 @@ test("explicit switch wins over the active pack", () => {
   assert.equal(load({ "stewardmd.maikPack": "maik-lite", smd_maik_kb_guide1: "1" }).GUIDE, true);
   assert.equal(load({ smd_maik_kb_guide1: "0", smd_maik_kb_onco: "1" }).NAME, "maik-lite-kb-onco1.jsonl", "onco switch still works");
 });
+
+test("warm() never downloads: a book that is not on the phone resolves null and nothing is loading", async () => {
+  const KB = load({ "stewardmd.maikPack": "maik-clinical" });
+  assert.equal(KB.ready(), false);
+  assert.equal(await KB.warm({ Book: function () {} }), null);
+  assert.equal(KB.loading(), false);
+  assert.equal(await KB.warm(null), null, "no RAG module: nothing to build");
+});

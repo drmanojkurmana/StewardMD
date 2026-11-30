@@ -306,6 +306,7 @@
     var F = fs();
     if (_book) return Promise.resolve(_book);
     if (_loading) return _loading;
+    setTimeout(emit, 0);   // listeners (the pack card's "Preparing the offline book") see loading() flip on
     _loading = ensure(onProgress).then(function () {
       // encoding REQUIRED: readFile defaults to base64 (as used deliberately in ensure()'s sha
       // check above), so without this every line failed JSON.parse silently and the book built
@@ -347,16 +348,25 @@
         try { return new RAG.Book(rows, cachedIdx); } catch (e) { return buildFresh(); }
       });
     }).then(function (book) {
-      _book = book; _loading = null;
+      _book = book; _loading = null; emit();
       return _book;
     }, function (e) {
-      _loading = null;
+      _loading = null; emit();
       throw e;
     });
     return _loading;
   }
+  /* Build the index in the background at app start or when an on-device pack is picked (owner 2026-11-30: no waiting on the
+   * first question). Never downloads: a book that is not on the phone stays a Settings download. Never rejects. */
+  function warm(RAG) {
+    if (_book || _loading) return _loading || Promise.resolve(_book);
+    if (!RAG || !installedCached()) return Promise.resolve(null);
+    return loadBook(RAG).catch(function () { return null; });
+  }
+  function ready() { return !!_book; }
+  function loading() { return !!_loading; }
 
   return { installedCached: installedCached, installed: installed, ensure: ensure, state: state,
-           subscribe: subscribe, loadBook: loadBook, BYTES: BYTES, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL,
+           subscribe: subscribe, loadBook: loadBook, warm: warm, ready: ready, loading: loading, BYTES: BYTES, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL,
            GUIDE: BOOK === BOOKS.guide1, GUIDE_NAME: BOOKS.guide1.name, FLAG_GUIDE: FLAG_GUIDE };
 });

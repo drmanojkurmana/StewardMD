@@ -913,6 +913,7 @@
           '</div>' +
           '<div style="font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:4px">' + esc(meta) + '</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">' + chips + '</div>' +
+          bookPrepHTML(e === "local" && kbOn) +
           (fit && fit.reasons && fit.reasons.length ? '<div style="font:500 12px/1.5 var(--sans,system-ui);color:' + (fit.level === "no" ? "#991b1b" : "var(--yellow,#92620a)") + ';margin-top:8px">' + esc(fit.reasons.join(" ")) + '</div>' : "") +
           '<div data-me-device style="font:500 11.5px/1.5 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:8px">' + esc(devLine) + '</div>' +
         '</div>' +
@@ -1441,6 +1442,29 @@
     });
   }
 
+  /* "Preparing the offline book" on the answering pack's card while the background warm-up builds the index (owner 2026-11-30:
+   * an orb loading animation until it is ready, then ask). Uses the same Thinking Orbs as MaiK's buffering state. */
+  function bookPrepHTML(on) {
+    var KB = window.SMD_MAIK_KB_STORE;
+    if (!on || !KB || !KB.loading) return "";
+    var line = 'font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)';
+    if (KB.ready && KB.ready()) return '<div data-me-bookprep style="' + line + ';margin-top:8px">Offline book ready. Ask MaiK anything.</div>';
+    if (!KB.loading()) return "";
+    var orb = (window.ThinkingOrbs && window.ThinkingOrbs.getOrbClusterHTML) ? window.ThinkingOrbs.getOrbClusterHTML("Preparing the offline book", "") : "";
+    return '<div data-me-bookprep role="status" aria-live="polite" style="display:flex;align-items:center;gap:10px;margin-top:10px">' + orb +
+      '<span style="' + line + '">Preparing the offline book, about 20 seconds. You can ask once it is ready.</span></div>';
+  }
+  function warmSoon(root) {
+    var L = window.SMD_MAIK_LOCAL, KB = window.SMD_MAIK_KB_STORE;
+    if (!L || !L.warmBook) return;
+    var p = L.warmBook();
+    if (KB && KB.loading && KB.loading() && p && p.then) {
+      var seg = root && root.querySelector ? root.querySelector(".me-seg") : null;
+      if (seg) rerender(seg.querySelector("[data-me-opt]") || seg, root);
+      p.then(function () { var s2 = document.querySelector(".me-seg"); if (s2) rerender(s2.querySelector("[data-me-opt]") || s2, document); });
+    }
+  }
+
   function rerender(anchor, root) {
     var host = anchor && anchor.closest ? anchor.closest(".me-seg") : null;
     // A detached section was already replaced by the live patcher's own rerender (a delete emits
@@ -1460,6 +1484,7 @@
         if (want === "local" && !packInstalled()) { setPref(want); rerender(b, root); return startDownload(b, root); }
         setPref(want);
         rerender(b, root);
+        if (want === "local") warmSoon(root);
       });
     });
     root.querySelectorAll("[data-me-pack]").forEach(function (b) {
@@ -1467,6 +1492,7 @@
         var M = window.SMD_MAIK_MODELS;
         if (M && M.setActivePack) M.setActivePack(b.getAttribute("data-me-pack"));
         rerender(b, root);
+        warmSoon(root);
       });
     });
     // Knowledge Base link. rerender() redraws the row so the label flips Connected/Disconnected and
