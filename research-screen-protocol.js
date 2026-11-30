@@ -41,6 +41,37 @@
 
   function p2() { return SMD.p2 || {}; }
 
+  function isObservationalStudy(project) {
+    var t = String((project && (project.studyType || project.study_type)) || "").toLowerCase();
+    if (!t || t.indexOf("synthesis") >= 0 || t.indexOf("systematic review") >= 0 || t.indexOf("meta-analysis") >= 0 || t.indexOf("meta analysis") >= 0) {
+      return false;
+    }
+    return t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0 || t.indexOf("survey") >= 0 ||
+      t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("case-control") >= 0 || t.indexOf("case control") >= 0 ||
+      t.indexOf("master chart") >= 0;
+  }
+
+  function isPrimaryStudy(project) {
+    var t = String((project && (project.studyType || project.study_type)) || "").toLowerCase();
+    if (!t || t.indexOf("synthesis") >= 0 || t.indexOf("systematic review") >= 0 || t.indexOf("meta-analysis") >= 0 || t.indexOf("meta analysis") >= 0 || t.indexOf("diagnostic accuracy review") >= 0) {
+      return false;
+    }
+    return isObservationalStudy(project) || t.indexOf("rct") >= 0 || t.indexOf("randomized") >= 0 || t.indexOf("randomised") >= 0 || t.indexOf("trial") >= 0;
+  }
+
+  function injectCss() {
+    var D = G.document;
+    if (!D || D.getElementById("rmdProtocolCss")) return;
+    var s = D.createElement("style");
+    s.id = "rmdProtocolCss";
+    s.textContent = [
+      "#researchMD .rmd-proto-screen .rmd-chip { min-height: 44px; padding: 8px 14px; display: inline-flex; align-items: center; }",
+      "#researchMD .rmd-proto-screen .rmd-btn-close, #researchMD .rmd-proto-screen .rmd-icon-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }",
+      "#researchMD .rmd-proto-screen input[type=text], #researchMD .rmd-proto-screen textarea { min-height: 44px; }"
+    ].join("\n");
+    D.head.appendChild(s);
+  }
+
   function emptyDraft() {
     return {
       title: "",
@@ -212,6 +243,7 @@
   }
 
   function render(container) {
+    injectCss();
     var store = SMD.store;
     var project = store ? store.getActiveProject() : null;
     if (!project) {
@@ -250,7 +282,7 @@
     var isLocked = proto && proto.status === "locked";
     var h = [];
 
-    h.push('<div class="rmd-p2-screen">');
+    h.push('<div class="rmd-p2-screen rmd-proto-screen">');
     h.push('<div class="rmd-screen-header">');
     h.push('<div><h2 class="rmd-screen-title">Protocol</h2>');
     h.push('<p class="rmd-screen-subtitle">' + esc(project.title) + '</p></div>');
@@ -277,9 +309,12 @@
 
     if (!proto && !st.editing && st.loaded) {
       var topicReady = savedTopicFor(project.id);
+      var primaryProj = isPrimaryStudy(project);
       h.push('<div class="rmd-empty-state">');
       h.push('<h3>No protocol yet</h3>');
-      h.push('<p>Define the question, eligibility and outcomes before any screening. The protocol is locked with a timestamped hash once it is final.</p>');
+      h.push('<p>' + (primaryProj
+        ? 'Define the study question, eligibility criteria and outcomes before collecting data. The protocol is locked with a timestamped hash once it is final.'
+        : 'Define the question, eligibility and outcomes before any screening. The protocol is locked with a timestamped hash once it is final.') + '</p>');
       if (topicReady) h.push('<p class="rmd-muted">Your chosen topic is ready. Create Protocol fills the question and outcomes from it so you can check and edit them.</p>');
       if (canEdit) h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="proto-create">' +
         (topicReady ? "Create Protocol from your topic" : "Create Protocol") + '</button>');
@@ -289,9 +324,9 @@
 
     if (st.editing && st.draft) {
       if (!st.ai) st.ai = SMD.ai.state();
-      h.push(renderForm(canEdit));
+      h.push(renderForm(canEdit, project));
     } else if (proto) {
-      h.push(renderView(proto, canEdit, canLock));
+      h.push(renderView(proto, canEdit, canLock, project));
     }
 
     if (st.versions.length) {
@@ -324,9 +359,11 @@
     return h.join("\n");
   }
 
-  function renderForm(canEdit) {
+  function renderForm(canEdit, project) {
     var d = st.draft;
     var peco = st.framework === "PECO";
+    var primaryProj = isPrimaryStudy(project);
+    var obsProj = isObservationalStudy(project);
     var h = [];
     h.push('<div class="rmd-form-card">');
     h.push('<div class="rmd-detail-header"><h3 class="rmd-detail-title">' + (st.protocol && !st.startingNew ? "Edit Protocol (saves as v" + ((st.protocol.version || 1) + 1) + ")" : "New Protocol") + '</h3>');
@@ -335,8 +372,8 @@
 
     if (canEdit && st.ai) h.push(SMD.ai.barHtml(st.ai, { task: "protocol", label: "protocol" }));
 
-    h.push('<div class="rmd-field"><label for="rmd_proto_title">Review Title</label>');
-    h.push('<input type="text" id="rmd_proto_title" maxlength="240" value="' + esc(d.title) + '" placeholder="e.g. BCG vaccination for tuberculosis prevention…" autocomplete="off">' + SMD.ai.noteHtml(st.ai, "title") + '</div>');
+    h.push('<div class="rmd-field"><label for="rmd_proto_title">' + (primaryProj ? "Study Title" : "Review Title") + '</label>');
+    h.push('<input type="text" id="rmd_proto_title" maxlength="240" value="' + esc(d.title) + '" placeholder="' + (obsProj ? "e.g. Sleep quality and bedtime screen time among medical students…" : "e.g. BCG vaccination for tuberculosis prevention…") + '" autocomplete="off">' + SMD.ai.noteHtml(st.ai, "title") + '</div>');
 
     h.push('<div class="rmd-field"><span class="rmd-section-label">Question Framework</span>');
     h.push('<div class="rmd-filter-tabs" role="group" aria-label="Question framework">');
@@ -346,22 +383,22 @@
 
     h.push('<div class="rmd-form-row">');
     h.push('<div class="rmd-field"><label for="rmd_proto_pop">Population (who was studied) <span class="rmd-req">*</span></label>');
-    h.push('<textarea id="rmd_proto_pop" data-rmd-pico="population" rows="2" maxlength="2000" placeholder="e.g. Adults with latent tuberculosis infection…">' + esc(d.population) + '</textarea>' + SMD.ai.noteHtml(st.ai, "population") + '</div>');
+    h.push('<textarea id="rmd_proto_pop" data-rmd-pico="population" rows="2" maxlength="2000" placeholder="' + (obsProj ? "e.g. Undergraduate medical students aged 18 to 25 years…" : "e.g. Adults with latent tuberculosis infection…") + '">' + esc(d.population) + '</textarea>' + SMD.ai.noteHtml(st.ai, "population") + '</div>');
     h.push('<div class="rmd-field"><label for="rmd_proto_int">' + (peco ? "Exposure (what people were exposed to)" : "Intervention (what was given or done)") + ' <span class="rmd-req">*</span></label>');
-    h.push('<textarea id="rmd_proto_int" data-rmd-pico="intervention" rows="2" maxlength="2000" placeholder="' + (peco ? "e.g. Occupational silica dust exposure…" : "e.g. BCG vaccination at birth…") + '">' + esc(d.intervention) + '</textarea>' + SMD.ai.noteHtml(st.ai, "intervention") + '</div>');
+    h.push('<textarea id="rmd_proto_int" data-rmd-pico="intervention" rows="2" maxlength="2000" placeholder="' + (peco ? "e.g. Bedtime smartphone screen time >= 2 hours/night…" : "e.g. BCG vaccination at birth…") + '">' + esc(d.intervention) + '</textarea>' + SMD.ai.noteHtml(st.ai, "intervention") + '</div>');
     h.push('</div>');
     h.push('<div class="rmd-form-row">');
     h.push('<div class="rmd-field"><label for="rmd_proto_cmp">' + (peco ? "Comparator (the unexposed group)" : "Comparison (what it was compared with)") + '</label>');
-    h.push('<textarea id="rmd_proto_cmp" data-rmd-pico="comparison" rows="2" maxlength="2000" placeholder="e.g. No vaccination or placebo…">' + esc(d.comparison) + '</textarea>' + SMD.ai.noteHtml(st.ai, "comparison") + '</div>');
+    h.push('<textarea id="rmd_proto_cmp" data-rmd-pico="comparison" rows="2" maxlength="2000" placeholder="' + (peco ? "e.g. Bedtime screen time < 2 hours/night…" : "e.g. No vaccination or placebo…") + '">' + esc(d.comparison) + '</textarea>' + SMD.ai.noteHtml(st.ai, "comparison") + '</div>');
     h.push('<div class="rmd-field"><label for="rmd_proto_out">Outcome (what was measured) <span class="rmd-req">*</span></label>');
-    h.push('<textarea id="rmd_proto_out" data-rmd-pico="outcome" rows="2" maxlength="2000" placeholder="e.g. Incidence of active tuberculosis…">' + esc(d.outcome) + '</textarea>' + SMD.ai.noteHtml(st.ai, "outcome") + '</div>');
+    h.push('<textarea id="rmd_proto_out" data-rmd-pico="outcome" rows="2" maxlength="2000" placeholder="' + (obsProj ? "e.g. Poor sleep quality (PSQI global score > 5)…" : "e.g. Incidence of active tuberculosis…") + '">' + esc(d.outcome) + '</textarea>' + SMD.ai.noteHtml(st.ai, "outcome") + '</div>');
     h.push('</div>');
 
-    h.push(fieldListHtml("Eligibility Criteria (who can be included) *", "eligibility", d.eligibility, "e.g. Randomized or quasi-randomized trials…", 500));
+    h.push(fieldListHtml("Eligibility Criteria (who can be included) *", "eligibility", d.eligibility, primaryProj ? "e.g. Enrolled students providing informed consent…" : "e.g. Randomized or quasi-randomized trials…", 500));
     h.push(SMD.ai.noteHtml(st.ai, "eligibility"));
 
     h.push('<div class="rmd-field"><label for="rmd_proto_primary">Primary Outcome (the main result measured) <span class="rmd-req">*</span></label>');
-    h.push('<input type="text" id="rmd_proto_primary" data-rmd-out="primary" maxlength="500" value="' + esc(d.primary) + '" placeholder="e.g. Confirmed tuberculosis at any follow-up…" autocomplete="off">' + SMD.ai.noteHtml(st.ai, "primary") + '</div>');
+    h.push('<input type="text" id="rmd_proto_primary" data-rmd-out="primary" maxlength="500" value="' + esc(d.primary) + '" placeholder="' + (obsProj ? "e.g. Poor sleep quality (PSQI global score > 5)…" : "e.g. Confirmed tuberculosis at any follow-up…") + '" autocomplete="off">' + SMD.ai.noteHtml(st.ai, "primary") + '</div>');
     h.push(fieldListHtml("Secondary Outcomes (other results measured)", "secondary", d.secondary, "e.g. All-cause mortality…", 500));
     h.push(SMD.ai.noteHtml(st.ai, "secondary"));
     h.push(fieldListHtml("Time Points (when outcomes were measured)", "timePoints", d.timePoints, "e.g. 12 months…", 200));
@@ -379,12 +416,13 @@
     return h.join("\n");
   }
 
-  function renderView(proto, canEdit, canLock) {
+  function renderView(proto, canEdit, canLock, project) {
     var c = proto.content || {};
     var pico = c.pico || {};
     var out = c.outcomes || {};
     var peco = c.prospero && c.prospero.framework === "PECO";
     var locked = proto.status === "locked";
+    var primaryProj = isPrimaryStudy(project);
     var h = [];
 
     if (locked) {
@@ -426,7 +464,9 @@
 
     if (st.viewedVersion == null) {
       h.push('<div class="rmd-card-actions">');
-      h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-prospero">Export PROSPERO Fields</button>');
+      if (!primaryProj) {
+        h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-prospero">Export PROSPERO Fields</button>');
+      }
       if (!locked && canEdit) {
         h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-edit">Edit &amp; Save New Version</button>');
       }
@@ -592,7 +632,9 @@
     on('[data-rmd="proto-create"]', function () {
       var savedTopic = savedTopicFor(project.id);
       st.draft = savedTopic ? draftFromTopic(savedTopic) : emptyDraft();
-      if (savedTopic) st.framework = frameworkForTopic(savedTopic.topic);
+      st.framework = savedTopic
+        ? frameworkForTopic(savedTopic.topic)
+        : (isObservationalStudy(project) ? "PECO" : "PICO");
       st.editing = true;
       st.startingNew = true;
       st.ai = SMD.ai.state();

@@ -469,7 +469,12 @@ function stripBareNumbers(text, allowedNumbers) {
     return "";
   });
   let i = 0;
-  return stripped.replace(/\u0000/g, () => tokens[i++] || "").replace(/[^\S\n]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  return stripped
+    .replace(/\u0000/g, () => tokens[i++] || "")
+    .replace(/\(\s*\)/g, "")
+    .replace(/[^\S\n]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 function normalizePairedRunTokens(text, measureByRunId) {
   const s = String(text || "");
@@ -882,6 +887,17 @@ function manuscriptDraft(parsed, fallbackTitle, allowedNumbers, extraRefs, measu
   }
   if (!sections.length) return null;
   const out = { title, sections };
+  const rawKw = root.keywords || (root.sections && !Array.isArray(root.sections) && root.sections.keywords);
+  let kwList = [];
+  if (Array.isArray(rawKw)) {
+    kwList = rawKw.map((k) => noEmDash(asText(k, 80))).filter(Boolean).slice(0, 6);
+  } else if (typeof rawKw === "string" && rawKw.trim()) {
+    kwList = rawKw.split(/[;,]/).map((k) => noEmDash(asText(k, 80))).filter(Boolean).slice(0, 6);
+  }
+  if (kwList.length && !sections.some((sec) => String(sec.id || "").toLowerCase() === "keywords")) {
+    sections.splice(1, 0, { id: "keywords", heading: "Keywords", text: kwList.join("; ") });
+  }
+  if (kwList.length) out.keywords = kwList;
   if (extraRefs && (Array.isArray(extraRefs.list) || Array.isArray(extraRefs.bgList))) {
     const finalRefs = Array.isArray(extraRefs.list) ? extraRefs.list.slice() : [];
     const includedKeys = new Set(finalRefs.map((r) => r.key));
@@ -2527,15 +2543,33 @@ function buildMetaAppendixText(bits, refsContext) {
   return sections.join("\n\n");
 }
 
+function masterChartPctStrings(savedResults) {
+  const txt = String(savedResults || "");
+  if (!txt) return "";
+  const out = [];
+  const re = /\bn\s*=\s*(\d+)\s*,\s*events\s*=\s*(\d+)/gi;
+  let m;
+  while ((m = re.exec(txt)) !== null) {
+    const n = Number(m[1]), ev = Number(m[2]);
+    if (n > 0 && ev >= 0 && ev <= n) {
+      const pct = (ev / n) * 100;
+      out.push(pct.toFixed(1) + "%", pct.toFixed(2) + "%", String(Math.round(pct)) + "%");
+    }
+  }
+  return out.join(" ");
+}
+
 function buildFallbackDeclarations(isMeta, isTrial, datasetSourceLine, iecJson) {
   const ethicsLine = isMeta
     ? "Ethics approval and consent to participate: Not applicable, as this systematic review and meta-analysis synthesised aggregate data from previously published studies."
     : (isTrial
       ? ("Ethics approval and consent to participate: " + (iecJson ? ("Ethics committee details (" + iecJson + "). [Author: confirm IEC approval number and participant consent statement]") : "[Author: insert institutional ethics committee approval number and participant informed consent statement]"))
-      : ("Ethics approval and consent to participate: This observational analysis used a public de-identified clinical dataset" + (datasetSourceLine ? (" (" + datasetSourceLine + ")") : "") + ". [Author: confirm institutional ethics exemption or approval reference if required]"));
+      : (datasetSourceLine
+        ? ("Ethics approval and consent to participate: This observational analysis used a public de-identified clinical dataset (" + datasetSourceLine + "). [Author: confirm institutional ethics exemption or approval reference if required]")
+        : ("Ethics approval and consent to participate: " + (iecJson ? ("Institutional ethics committee details (" + iecJson + ") and written informed consent from participants.") : "[Author: insert institutional ethics committee approval number and participant informed consent statement]"))));
   const dataLine = isMeta
     ? "Availability of data and materials: All extracted study data, search strategies, and analytic code inputs are included in the manuscript and appendix."
-    : ("Availability of data and materials: " + (datasetSourceLine ? ("Analysed dataset source: " + datasetSourceLine + ".") : "[Author: specify dataset repository URL, accession, or availability statement]"));
+    : ("Availability of data and materials: " + (datasetSourceLine ? ("Analysed dataset source: " + datasetSourceLine + ".") : "De-identified participant data supporting the conclusions of this article are available from the corresponding author on reasonable request."));
   return [
     ethicsLine,
     "Funding: [Author: state funding sources or 'This study received no external funding.']",
@@ -2848,14 +2882,26 @@ export async function aiDraft(ctx, projectId, body) {
       return title ? title + ": " + abstract : "";
     }).filter(Boolean);
     const stored = bits.studies.map((s) => (s.label || "Study") + ": " + String(s.quote || "").slice(0, 400));
-    system = "You draft a review protocol. Return ONLY JSON with title, pico {population, intervention, comparison, outcome}, " +
-      "peco or null, eligibility (array of strings), outcomes {primary, secondary}, analysis {measure, model}. " +
-      "measure is RR, OR, HR, MD or SMD. Do not invent results.";
+    const protoType = String(project.study_type || "").toLowerCase();
+    const isPrimaryProto = !!protoType &&
+      protoType.indexOf("systematic") < 0 &&
+      protoType.indexOf("meta-analysis") < 0 &&
+      protoType.indexOf("meta analysis") < 0 &&
+      protoType.indexOf("synthesis") < 0 &&
+      protoType.indexOf("diagnostic accuracy review") < 0;
+    const isObsProto = isPrimaryProto && protoType.indexOf("rct") < 0 && protoType.indexOf("randomized") < 0 && protoType.indexOf("randomised") < 0 && protoType.indexOf("trial") < 0;
+    system = isPrimaryProto
+      ? ("You draft a primary clinical study protocol for " + (project.study_type || "an observational study") + ". Return ONLY JSON with title, pico {population, intervention, comparison, outcome}, " +
+        "peco " + (isObsProto ? "{population, exposure, comparison, outcome}" : "or null") + ", eligibility (array of participant-level inclusion and exclusion criteria strings), outcomes {primary, secondary}, analysis {measure, model}. " +
+        "Populate population, " + (isObsProto ? "exposure (in both pico.intervention and peco.exposure), " : "intervention, ") + "comparison, and outcome directly from the supplied Question; never write 'Not applicable' when an exposure, comparator, or outcome is provided. Write participant-level eligibility criteria, never 'Include studies...'. measure is RR, OR, HR, MD or SMD. Do not invent results.")
+      : ("You draft a review protocol. Return ONLY JSON with title, pico {population, intervention, comparison, outcome}, " +
+        "peco or null, eligibility (array of strings), outcomes {primary, secondary}, analysis {measure, model}. " +
+        "measure is RR, OR, HR, MD or SMD. Do not invent results.");
     prompt = "Title: " + (project.title || "") +
       "\nPaper type: " + (project.study_type || "") +
       "\nQuestion: " + (project.research_question || "") +
       "\nOutcome notes: " + JSON.stringify(bits.protocol.outcomes || {}) +
-      "\nStudies:\n" + stored.concat(added).slice(0, 30).join("\n");
+      (stored.length || added.length ? ("\nStudies:\n" + stored.concat(added).slice(0, 30).join("\n")) : "");
   } else if (task === "search_query") {
     const pico = bits.protocol.pico || {};
     system = "You write a PubMed search and a Europe PMC variant. Return ONLY JSON {pubmed, europePmc}. " +
@@ -3133,6 +3179,14 @@ export async function aiDraft(ctx, projectId, body) {
           .map((s) => "[" + (s.heading || s.id) + "]: " + String(s.text).slice(0, 600))
           .join("\n")
       : "";
+    const hasSurvivalAnalysis = /\b(?:cox|kaplan[- ]meier|log-rank|schoenfeld|hazard ratio|time[- ]to[- ]event)\b/i.test(savedResults || "") ||
+      !!(input.masterchart && input.masterchart.followUpRange && !/\bcross[- ]sectional\b|\bsurvey\b/i.test(studyType));
+    const statMethodsGuidance = hasSurvivalAnalysis
+      ? "statistical methods (explicitly naming Mann-Whitney U or t-test for continuous variables and chi-square or Fisher's exact test for categorical variables rather than vague phrasing like 'tests underlying Table 1', multivariable logistic and Cox regression with Efron approximation for ties, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set, Schoenfeld proportional-hazards check using Kaplan-Meier time transformation, and software name ResearchMD without internal version codenames like 'rod2')"
+      : "statistical methods (explicitly naming the exact tests used in the saved analyses such as Mann-Whitney U or t-test, chi-square or Fisher's exact test, multivariable logistic regression, linear regression, or Spearman/Pearson correlation, explaining why adjustment covariates were selected, and software name ResearchMD without internal version codenames like 'rod2'; do NOT mention or apologise for missing Cox regression, survival analysis, or Schoenfeld checks)";
+    const declObsGuidance = datasetSourceLine
+      ? "Include a Declarations section with an explicit public de-identified dataset ethics statement (plus [Author: confirm institutional ethics exemption if required]), funding, competing interests, data availability, and author contributions ([Author: ...] placeholders). "
+      : "Include a Declarations section covering institutional ethics committee approval and participant informed consent (using the supplied IEC details or [Author: insert IEC approval number]), funding, competing interests, data availability, and author contributions ([Author: ...] placeholders); do NOT claim the data came from a public dataset. ";
     const designGuidance = isTrial
       ? "Use all study details provided in Plan, Sample Size, Protocol, Randomisation/Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes when writing Methods and Abstract. "
       : (isMeta
@@ -3143,12 +3197,12 @@ export async function aiDraft(ctx, projectId, body) {
           "Include a Declarations section covering ethics (aggregate published data), funding, competing interests, data availability, authors and affiliations, and author contributions (with [Author: ...] fill-in placeholders where needed). "
         : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing, and do NOT include PROSPERO registration, unless provided below. " +
           "Use all supplied details from Plan, Sample Size, Protocol, Master Chart Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
-          "In Methods, cover STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), and statistical methods (explicitly naming Mann-Whitney U or t-test for continuous variables and chi-square or Fisher's exact test for categorical variables rather than vague phrasing like 'tests underlying Table 1', multivariable logistic and Cox regression with Efron approximation for ties, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set, Schoenfeld proportional-hazards check using Kaplan-Meier time transformation, and software name ResearchMD without internal version codenames like 'rod2'). " +
-          "In Results, cover: participants and follow-up duration, descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values, proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the saved analysis results without omitting rows or covariates. " +
+          "In Methods, cover STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), and " + statMethodsGuidance + ". " +
+          "In Results, cover: participants" + (hasSurvivalAnalysis ? " and follow-up duration" : "") + ", descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values, " + (hasSurvivalAnalysis ? "proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the saved analysis results without omitting rows or covariates. " : "and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, and EPV from the saved analysis results without omitting rows or covariates. ") +
           "In Discussion, cover: key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
-          "Include a Declarations section with an explicit public de-identified dataset ethics statement (plus [Author: confirm institutional ethics exemption if required]), funding, competing interests, data availability, and author contributions ([Author: ...] placeholders). Do NOT include PROSPERO registration or clinical trial registration in Declarations. ");
+          declObsGuidance + "Do NOT include PROSPERO registration or clinical trial registration in Declarations. ");
     system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion, Declarations). " +
-      "Return ONLY JSON {title, sections:[{id, heading, text}]} where id is one of abstract, introduction, methods, results, discussion, declarations. " +
+      "Return ONLY JSON {title, keywords, sections:[{id, heading, text}]} where keywords is an array of 3 to 6 short MeSH-style terms and id is one of abstract, introduction, methods, results, discussion, declarations. " +
       designGuidance +
       directives.depthRule +
       directives.journalRule +
@@ -3407,6 +3461,8 @@ export async function aiDraft(ctx, projectId, body) {
       input.note,
       !(manuscriptDraftCtx && manuscriptDraftCtx.isMeta && manuscriptDraftCtx.tokens && manuscriptDraftCtx.tokens.length && !input.savedResults) ? input.resultsText : "",
       input.savedResults,
+      masterChartPctStrings(input.savedResults),
+      masterChartPctStrings(input.resultsText),
       cleanPromptObj(input.plan, 3000),
       planProportionPctStrings(input.plan),
       cleanPromptObj(input.protocol, 2500),

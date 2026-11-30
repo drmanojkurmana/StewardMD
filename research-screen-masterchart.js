@@ -1427,8 +1427,19 @@
         var labelB = humanColumnLabel(f.b);
         var rr = S.compare(colValues(f.b), colValues(f.a), { outcomeType: "numeric" });
         var relSentence = sentenceFor(rr, labelB + " vs " + labelA, [labelA, labelB]);
+        var xs = colValues(f.a);
+        var ys = colValues(f.b);
+        var relPts = [];
+        for (var rpi = 0; rpi < xs.length && rpi < ys.length; rpi++) {
+          var sxv = xs[rpi], syv = ys[rpi];
+          if (sxv === "" || syv === "" || sxv == null || syv == null) continue;
+          var rx = Number(sxv);
+          var ry = Number(syv);
+          if (isFinite(rx) && isFinite(ry)) relPts.push({ x: rx, y: ry });
+        }
         mc.results = {
           kind: "related", a: f.a, b: f.b,
+          pts: relPts,
           items: [{ name: labelB + " vs " + labelA, label: labelB + " vs " + labelA, result: rr, sentence: relSentence }],
           warnings: rr.dropped > 0 ? [rr.dropped + " rows were left out (missing values)."] : [],
           paragraph: relSentence
@@ -2063,7 +2074,8 @@
     }
     var epvStr = (paramCount > 0 && lg.events != null) ? ("Events per variable (EPV): " + fmt(lg.events / paramCount, 1) + " (" + lg.events + " events / " + paramCount + " parameters).") : "";
     var excludedN = (r.totalRows != null && lg.n != null && r.totalRows > lg.n) ? (r.totalRows - lg.n) : 0;
-    var head = "Logistic regression for " + humanColumnLabel(r.outcome) + " (n = " + lg.n + ", events = " + lg.events + (r.totalRows != null ? (", complete-case excluded = " + excludedN) : "") + ").";
+    var pctStr = (lg.n > 0 && lg.events != null) ? (" (" + fmt((lg.events / lg.n) * 100, 1) + "%)") : "";
+    var head = "Logistic regression for " + humanColumnLabel(r.outcome) + " (n = " + lg.n + ", events = " + lg.events + pctStr + (r.totalRows != null ? (", complete-case excluded = " + excludedN) : "") + ").";
     var lines = [head];
     if (epvStr) lines.push(epvStr);
     for (var i = 0; i < lg.coefficients.length; i++) {
@@ -2547,7 +2559,7 @@
       "#researchMD .rmd-mc-screen input[type=text], #researchMD .rmd-mc-screen input[type=number], #researchMD .rmd-mc-screen input[type=date], #researchMD .rmd-mc-screen select, #researchMD .rmd-mc-screen textarea { min-height: 44px; }",
       "#researchMD .rmd-mc-screen input[type=date] { width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
       "#researchMD .rmd-mc-screen .rmd-mc-check { min-height: 44px; }",
-      "#researchMD .rmd-mc-screen .rmd-mc-chips .rmd-chip { min-height: 44px; }",
+      "#researchMD .rmd-mc-screen .rmd-mc-chips .rmd-chip { min-height: 44px; min-width: 44px; }",
       "#researchMD .rmd-mc-meta-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }",
       "#researchMD .rmd-mc-meta-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }",
       "#researchMD .rmd-mc-meta-field label { font: 500 12.5px var(--rmd-f); color: var(--rmd-mut); }",
@@ -2602,7 +2614,11 @@
       h += '<div class="rmd-banner rmd-banner-warn" role="alert">Register on CTRI before you enrol the first patient.</div>';
     }
     if (mc.isStudy && mc.iecStatus !== "approved" && mc.iecStatus !== "waiver") {
-      h += '<div class="rmd-banner rmd-banner-info" role="status">The ethics committee has not approved this study yet. Enter patient data only after approval or a waiver.</div>';
+      h += '<div class="rmd-banner rmd-banner-info" role="status"><span>The ethics committee has not approved this study yet. Enter patient data only after approval or a waiver.</span>';
+      if (SMD.navigate) {
+        h += '<div style="margin-top:6px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
+      }
+      h += '</div>';
     }
     return h;
   }
@@ -3625,6 +3641,27 @@
       })(map.roc);
     }
 
+    if (map.related && map.related.pts && map.related.pts.length >= 3 && plots && typeof plots.scatterFitSvg === "function") {
+      (function (rrel) {
+        withDictFor(rrel, function () {
+          var lblA = humanColumnLabel(rrel.a);
+          var lblB = humanColumnLabel(rrel.b);
+          var rEff = (rrel.items && rrel.items[0] && rrel.items[0].result && rrel.items[0].result.effect) ? rrel.items[0].result.effect.estimate : null;
+          figureSvgs.push({
+            id: "related_scatter",
+            svg: plots.scatterFitSvg(rrel.pts, {
+              title: lblB + " vs " + lblA,
+              xLabel: lblA,
+              yLabel: lblB,
+              r: rEff,
+              width: 720
+            }),
+            caption: "Scatter plot of " + lblB + " against " + lblA + (rEff != null && isFinite(rEff) ? (" (correlation = " + fmt(rEff, 2) + ")") : "") + "."
+          });
+        });
+      })(map.related);
+    }
+
     return { tables: tables, figureSvgs: figureSvgs };
   }
 
@@ -3699,6 +3736,19 @@
     if (r.kind === "compare" || r.kind === "related") {
       for (i = 0; i < r.items.length; i++) {
         h += drawCompareItem(r.items[i], r.kind === "compare" ? humanColumnLabel(r.group) : humanColumnLabel(r.a));
+      }
+      if (r.kind === "related" && r.pts && r.pts.length >= 3 && G.SMD_RESEARCH_PLOTS && typeof G.SMD_RESEARCH_PLOTS.scatterFitSvg === "function") {
+        var relLblA = humanColumnLabel(r.a);
+        var relLblB = humanColumnLabel(r.b);
+        var relEff = (r.items[0] && r.items[0].result && r.items[0].result.effect) ? r.items[0].result.effect.estimate : null;
+        var relTitle = relLblB + " vs " + relLblA;
+        h += mcFigure(mcFigTitle(relTitle), G.SMD_RESEARCH_PLOTS.scatterFitSvg(r.pts, mcFigOpts({
+          title: relTitle,
+          xLabel: relLblA,
+          yLabel: relLblB,
+          r: relEff,
+          width: 640
+        }, 360)), "How to read this: each dot is one participant and the solid line shows the overall trend.");
       }
     } else if (r.kind === "table1") {
       var t = r.table;
@@ -4101,6 +4151,8 @@
     mc.notice = "";
     if (act === "sample") {
       adoptTable(sampleChart(), "Sample thesis master chart", true);
+    } else if (act === "open-iec") {
+      if (SMD.navigate) SMD.navigate("iec", {});
     } else if (act === "use-saved") {
       var saved = loadLocal(mc.pid);
       if (saved && saved.columns && saved.columns.length) {

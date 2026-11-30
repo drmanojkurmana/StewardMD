@@ -27,10 +27,17 @@ const TYPE_CHECKLIST = {
   randomised: "consort",
   randomized: "consort",
   randomized_trial: "consort",
+  randomized_controlled_trial: "consort",
   cohort: "strobe",
+  cohort_study: "strobe",
   observational: "strobe",
+  observational_study: "strobe",
   cross_sectional: "strobe",
+  cross_sectional_survey: "strobe",
+  cross_sectional_master_chart_study: "strobe",
+  survey: "strobe",
   case_control: "strobe",
+  case_control_study: "strobe",
   diagnostic_accuracy: "stard",
   diagnostic: "stard",
   prognostic: "tripod",
@@ -40,6 +47,16 @@ const TYPE_CHECKLIST = {
   case_series: "care",
   protocol: "spirit",
 };
+
+function guideIdForStudyType(studyType) {
+  const k = normTypeKey(studyType);
+  if (TYPE_CHECKLIST[k]) return TYPE_CHECKLIST[k];
+  if (k.indexOf("case_series") >= 0 || k.indexOf("case_report") >= 0) return "care";
+  if (k.indexOf("systematic_review") >= 0 || k.indexOf("meta_analysis") >= 0) return "prisma";
+  if (k.indexOf("cross_sectional") >= 0 || k.indexOf("observational") >= 0 || k.indexOf("survey") >= 0 || k.indexOf("case_control") >= 0 || k.indexOf("cohort") >= 0) return "strobe";
+  if (k.indexOf("randomized") >= 0 || k.indexOf("randomised") >= 0 || k.indexOf("rct") >= 0) return "consort";
+  return "";
+}
 const CHECKLIST_PLAIN = {
   consort2010: "CONSORT (the randomised trial report checklist)",
   strobe: "STROBE (the observational study report checklist)",
@@ -110,7 +127,13 @@ function sectionBlob(section) {
   return (String(section && section.id || "") + " " + String(section && section.heading || "")).toLowerCase();
 }
 function findSection(sections, re) {
-  return (sections || []).find((s) => re.test(sectionBlob(s)) && String(s.text || "").trim());
+  return (sections || []).find((s) => {
+    const txt = String((s && s.text) || "").trim();
+    if (!txt) return false;
+    const blob = sectionBlob(s);
+    if (re.test(blob)) return true;
+    return /declaration/.test(blob) && re.test(txt.toLowerCase());
+  });
 }
 function maskTokens(text) {
   return String(text || "").replace(new RegExp(TOKEN_RE.source, "g"), " ");
@@ -534,7 +557,7 @@ export async function formatCheck(ctx, projectId, url) {
   const sections = sectionRows.map((s) => ({ id: s.section_id, heading: s.heading, text: s.text }));
   const runs = (await db.prepare("SELECT id, result_json FROM research_runs WHERE project_id=?").bind(projectId).all()).results || [];
   const studyType = String((gate.project && gate.project.study_type) || "");
-  const guideId = TYPE_CHECKLIST[normTypeKey(studyType)] || "";
+  const guideId = guideIdForStudyType(studyType);
   const guide = guideId ? checklistItems(guideId) : null;
   let checklist = null;
   if (guide) {

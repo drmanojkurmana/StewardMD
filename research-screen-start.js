@@ -628,6 +628,37 @@
     D.head.appendChild(s);
   }
 
+  function isTrialProject(proj) {
+    var t = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
+    return t.indexOf("rct") >= 0 || t.indexOf("randomized") >= 0 || t.indexOf("randomised") >= 0 || t.indexOf("trial") >= 0;
+  }
+
+  function isCaseControlProject(proj) {
+    var t = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
+    return t.indexOf("case-control") >= 0 || t.indexOf("case control") >= 0;
+  }
+
+  function isSurveyProject(proj) {
+    var t = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
+    return t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0 || t.indexOf("survey") >= 0;
+  }
+
+  function defaultAimForProject(proj) {
+    var t = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
+    if (isCaseControlProject(proj)) return "case_control";
+    if (isSurveyProject(proj)) return "single_proportion";
+    if (t.indexOf("cohort") >= 0 && t.indexOf("synthesis") < 0) return "two_proportions";
+    return "two_proportions";
+  }
+
+  function buildSurveyTemplateCsv() {
+    return [
+      "participant_id,age_years,sex,residence,exposure_primary,exposure_hours,validated_scale_score,outcome_yes_no,notes",
+      "P001,20,Female,Hostel,Yes,2.5,8,Yes,Sample row - replace with your anonymised survey responses",
+      "P002,19,Male,Day Scholar,No,1.0,4,No,Sample row - keep one row per participant without names or phone numbers"
+    ].join("\n") + "\n";
+  }
+
   function render(container) {
     injectCss();
     var store = SMD.store;
@@ -644,6 +675,7 @@
       st.topicNote = "";
       st.topicAppliedStamp = "";
       st.planSavedFromDisk = loadSaved(proj.id);
+      if (!st.planSavedFromDisk) st.aim = defaultAimForProject(proj);
       maybeApplyTopicPrefill(proj.id);
     }
     maybeApplyTopicPrefill(proj.id);
@@ -841,24 +873,44 @@
     h.push('  </div>'); // End Card 1
 
     // CARD 1b: Choosing controls (case-control guidance, 0 MaiK tokens)
-    h.push('  <div class="rmd-card" id="rmdCardControls">');
-    h.push('    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
-    h.push('      <h3 class="rmd-card-heading">Choosing controls (who to compare against)</h3>');
-    h.push('      <span class="rmd-badge rmd-badge-pill" style="font-weight:600;">0 MaiK tokens</span>');
-    h.push('    </div>');
-    h.push('    <ul class="rmd-list" style="margin:8px 0 0;">');
-    h.push('      <li>Source of controls: pick controls from the same source population (the population that gave rise to the cases), not from a different hospital or clinic.</li>');
-    h.push('      <li>Matching on age and sex removes their confounding (mixing of effects); do not over-match on factors tied to the exposure, or you hide the very link you are studying.</li>');
-    h.push('      <li>Controls per case: each extra control adds power (chance of detecting a real difference), but the gain flattens beyond about 4 controls per case.</li>');
-    h.push('    </ul>');
-    h.push('    <div class="rmd-quote-block" style="margin-top:10px;">');
-    h.push('      <div class="rmd-quote-tag">Methods paragraph</div>');
-    h.push('      <blockquote id="rmd_controls_paragraph">' + esc(controlsParagraph()) + '</blockquote>');
-    h.push('    </div>');
-    h.push('    <div style="display:flex;justify-content:flex-end;margin-top:8px;">');
-    h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="controls-copy">Copy paragraph</button>');
-    h.push('    </div>');
-    h.push('  </div>'); // End Card 1b
+    if (isCaseControlProject(proj) || st.aim === "case_control") {
+      h.push('  <div class="rmd-card" id="rmdCardControls">');
+      h.push('    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
+      h.push('      <h3 class="rmd-card-heading">Choosing controls (who to compare against)</h3>');
+      h.push('      <span class="rmd-badge rmd-badge-pill" style="font-weight:600;">0 MaiK tokens</span>');
+      h.push('    </div>');
+      h.push('    <ul class="rmd-list" style="margin:8px 0 0;">');
+      h.push('      <li>Source of controls: pick controls from the same source population (the population that gave rise to the cases), not from a different hospital or clinic.</li>');
+      h.push('      <li>Matching on age and sex removes their confounding (mixing of effects); do not over-match on factors tied to the exposure, or you hide the very link you are studying.</li>');
+      h.push('      <li>Controls per case: each extra control adds power (chance of detecting a real difference), but the gain flattens beyond about 4 controls per case.</li>');
+      h.push('    </ul>');
+      h.push('    <div class="rmd-quote-block" style="margin-top:10px;">');
+      h.push('      <div class="rmd-quote-tag">Methods paragraph</div>');
+      h.push('      <blockquote id="rmd_controls_paragraph">' + esc(controlsParagraph()) + '</blockquote>');
+      h.push('    </div>');
+      h.push('    <div style="display:flex;justify-content:flex-end;margin-top:8px;">');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="controls-copy">Copy paragraph</button>');
+      h.push('    </div>');
+      h.push('  </div>'); // End Card 1b
+    }
+
+    // CARD 1c: Survey questionnaire & data sheet guide (cross-sectional / survey, 0 MaiK tokens)
+    if (isSurveyProject(proj)) {
+      h.push('  <div class="rmd-card" id="rmdCardQuestionnaire">');
+      h.push('    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
+      h.push('      <h3 class="rmd-card-heading">Questionnaire and data sheet design</h3>');
+      h.push('      <span class="rmd-badge rmd-badge-pill" style="font-weight:600;">0 MaiK tokens</span>');
+      h.push('    </div>');
+      h.push('    <ul class="rmd-list" style="margin:8px 0 0;">');
+      h.push('      <li>Use a validated instrument where one exists (for example PSQI for sleep quality, PHQ-9 for depression, or PSS-10 for stress) and cite its original scoring cut-off.</li>');
+      h.push('      <li>Group questions cleanly: (1) coded ID (never names, roll numbers, or phone numbers), (2) demographics, (3) main exposure, (4) confounders, (5) validated outcome score.</li>');
+      h.push('      <li>Keep one row per respondent and one column per item in CSV or Excel so Master Chart computes Table 1, adjusted odds ratios, and figures directly on your phone.</li>');
+      h.push('    </ul>');
+      h.push('    <div style="display:flex;justify-content:flex-end;margin-top:10px;">');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="survey-csv-template">Download survey CSV template</button>');
+      h.push('    </div>');
+      h.push('  </div>');
+    }
 
     // CARD 2: Ethics committee (IEC) application
     h.push('  <div class="rmd-card" id="rmdCardIec">');
@@ -1081,10 +1133,11 @@
     h.push('  </div>'); // End Card 3
 
     // CARD 4: CTRI registration
+    var isTrial = isTrialProject(proj);
     h.push('  <div class="rmd-card" id="rmdCardCtri">');
     h.push('    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
-    h.push('      <h3 class="rmd-card-heading">CTRI registration</h3>');
-    h.push('      <span class="rmd-badge rmd-badge-neutral">Clinical Trials Registry - India</span>');
+    h.push('      <h3 class="rmd-card-heading">CTRI registration' + (isTrial ? '' : ' (optional, for trials)') + '</h3>');
+    h.push('      <span class="rmd-badge rmd-badge-neutral">' + (isTrial ? 'Clinical Trials Registry - India' : 'Required only for clinical trials') + '</span>');
     h.push('    </div>');
     h.push(SMD.ai ? SMD.ai.barHtml(st.ctriAi, { task: "ctri_fields", label: "CTRI fields" }) : "");
     h.push('    <div class="rmd-ctri-form rmd-form"' + (st.ctriOpen ? '' : ' style="display:none;"') + '>');
@@ -1188,7 +1241,9 @@
     h.push('  </div>'); // End Card 4
 
     // Under CTRI card notice
-    h.push('  <p class="rmd-field-hint" style="margin:2px 4px 16px;">Register on ctri.nic.in before enrolling the first patient (required for clinical trials in India).</p>');
+    h.push('  <p class="rmd-field-hint" style="margin:2px 4px 16px;">' + (isTrial
+      ? 'Register on ctri.nic.in before enrolling the first patient (required for clinical trials in India).'
+      : 'CTRI registration is required for clinical trials in India; optional for observational and survey studies.') + '</p>');
 
     h.push('  <p class="rmd-next-line">Next: Protocol (the full study plan).</p>');
 
@@ -1263,6 +1318,14 @@
     // Copy Choosing controls methods paragraph
     on('[data-rmd="controls-copy"]', function () {
       copyToClipboard(controlsParagraph(), container, "Methods paragraph copied.");
+    });
+
+    // Download survey CSV template
+    on('[data-rmd="survey-csv-template"]', function () {
+      var csv = buildSurveyTemplateCsv();
+      if (p2().downloadText) {
+        p2().downloadText("survey-masterchart-template.csv", csv, "text/csv;charset=utf-8");
+      }
     });
 
     // IEC Form inputs

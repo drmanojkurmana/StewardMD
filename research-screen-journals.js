@@ -329,7 +329,8 @@
 
     Promise.all([
       SMD.api.request("GET", base + "/reviewer-comments").catch(function () { return { comments: [] }; }),
-      SMD.api.request("GET", base + "/reviewer-responses").catch(function () { return { responses: [] }; })
+      SMD.api.request("GET", base + "/reviewer-responses").catch(function () { return { responses: [] }; }),
+      loadCatalogue()
     ]).then(function (res) {
       if (mySeq !== seq) return;
       st.comments = (res[0] && res[0].comments) || [];
@@ -540,10 +541,17 @@
     for (var i = 0; i < st.matches.length; i++) {
       var m = st.matches[i];
       var j = m.journal || m;
+      var catJ = getJournal(j.id);
       var limits = j.wordLimits || {};
-      var absLimit = limits.abstract != null ? limits.abstract + " words" : "Not specified";
-      var mainLimit = limits.main != null ? limits.main + " words" : "Not specified";
-      var refStyle = j.referenceStyle ? j.referenceStyle.toUpperCase() : "Not specified";
+      var absNum = limits.abstract != null ? limits.abstract : (catJ && catJ.abstractWordLimit != null ? catJ.abstractWordLimit : null);
+      var mainNum = limits.main != null ? limits.main : (catJ && catJ.wordLimit != null ? catJ.wordLimit : null);
+      var absLimit = absNum != null ? absNum + " words" : "Not specified";
+      var mainLimit = mainNum != null ? mainNum + " words" : "Not specified";
+      var refStyle = (j.referenceStyle || (catJ && catJ.referenceStyle) || "");
+      refStyle = refStyle ? refStyle.toUpperCase() : "Not specified";
+      var instrUrl = j.authorInstructionsUrl || (catJ && catJ.url) || "";
+      var pubmedVal = j.indexedPubMed != null ? j.indexedPubMed : (catJ && catJ.indexedPubMed != null ? catJ.indexedPubMed : null);
+      var apcText = j.apcNote || (catJ && catJ.apcNote) || ((j.noFee === true || (catJ && catJ.noFee === true)) ? "No publication fee" : "");
 
       h.push('<div class="rmd-card" style="margin-bottom:12px" data-rmd-journal-card="' + esc(j.id) + '">');
       h.push('<div class="rmd-card-top">');
@@ -556,8 +564,8 @@
 
       // Author instruction link text requirement
       h.push('<div class="rmd-prov-row"><span class="rmd-prov-lbl">Instructions</span>');
-      if (j.authorInstructionsUrl) {
-        h.push('<a href="' + esc(j.authorInstructionsUrl) + '" target="_blank" rel="noopener" class="rmd-link rmd-author-instruction-link" style="color:var(--rmd-acc)">Author instructions (' + esc(j.name) + ')</a>');
+      if (instrUrl) {
+        h.push('<a href="' + esc(instrUrl) + '" target="_blank" rel="noopener" class="rmd-link rmd-author-instruction-link" style="color:var(--rmd-acc)">Author instructions (' + esc(j.name) + ')</a>');
       } else {
         h.push('<span class="rmd-muted">Author instructions: Not specified in seed</span>');
       }
@@ -569,6 +577,12 @@
       h.push('</div>');
 
       h.push('<div class="rmd-prov-row"><span class="rmd-prov-lbl">Ref style</span><span>' + esc(refStyle) + '</span></div>');
+      if (pubmedVal != null) {
+        h.push('<div class="rmd-prov-row"><span class="rmd-prov-lbl">Indexing</span><span>' + (pubmedVal ? 'PubMed-indexed' : 'Not PubMed-indexed') + '</span></div>');
+      }
+      if (apcText) {
+        h.push('<div class="rmd-prov-row"><span class="rmd-prov-lbl">APC / Fee</span><span>' + esc(apcText) + '</span></div>');
+      }
       h.push('</div>');
 
       if (j.scope && j.scope.length) {
@@ -731,7 +745,47 @@
     return h.join("\n");
   }
 
+  function defaultDesignFor(project) {
+    var t = String((project && (project.studyType || project.study_type)) || "").toLowerCase();
+    if (!t) return "systematic_review";
+    if (t.indexOf("systematic") >= 0 || t.indexOf("meta-analysis") >= 0 || t.indexOf("meta analysis") >= 0) return "systematic_review";
+    if (t.indexOf("rct") >= 0 || t.indexOf("randomized") >= 0 || t.indexOf("randomised") >= 0 || t.indexOf("trial") >= 0) return "rct";
+    if (t.indexOf("cohort") >= 0) return "cohort";
+    if (t.indexOf("diagnostic") >= 0) return "diagnostic_accuracy";
+    if (t.indexOf("prognostic") >= 0) return "prognostic";
+    if (t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0 || t.indexOf("survey") >= 0 ||
+        t.indexOf("case-control") >= 0 || t.indexOf("case control") >= 0 || t.indexOf("observational") >= 0 || t.indexOf("master chart") >= 0) {
+      return "observational";
+    }
+    return "systematic_review";
+  }
+
+  function defaultKeywordsFor(project) {
+    var parts = [];
+    if (project && project.specialty) parts.push(String(project.specialty).trim().toLowerCase());
+    var des = defaultDesignFor(project);
+    if (des === "observational") parts.push("observational studies", "public health");
+    else if (des === "cohort") parts.push("cohort studies");
+    else if (des === "rct") parts.push("clinical trials");
+    else parts.push("general medicine");
+    if (!parts.length) return "clinical trials, general medicine, systematic review";
+    return parts.join(", ");
+  }
+
+  function injectCss() {
+    var D = G.document;
+    if (!D || D.getElementById("rmdJournalsCss")) return;
+    var s = D.createElement("style");
+    s.id = "rmdJournalsCss";
+    s.textContent = [
+      "#researchMD .rmd-journals-screen .rmd-seg-btn { min-height: 44px; }",
+      "#researchMD .rmd-journals-screen .rmd-author-instruction-link { display: inline-flex; align-items: center; min-height: 44px; }"
+    ].join("\n");
+    D.head.appendChild(s);
+  }
+
   function render(container) {
+    injectCss();
     var store = SMD.store;
     var project = store ? store.getActiveProject() : null;
 
@@ -752,6 +806,8 @@
       st.selectedCommentId = null;
       st.announce = "";
       st.actionError = null;
+      st.designInput = defaultDesignFor(project);
+      st.keywordsInput = defaultKeywordsFor(project);
     }
 
     if (!st.loaded && !st.loading) {
@@ -761,7 +817,7 @@
     }
 
     var h = [];
-    h.push('<div class="rmd-studies-screen">');
+    h.push('<div class="rmd-studies-screen rmd-journals-screen">');
     h.push('<div class="rmd-studies-topbar"><div class="rmd-topbar-left"><div class="rmd-topbar-proj-info">');
     h.push('<h2 class="rmd-topbar-proj-title">Journals and Responses</h2><span class="rmd-badge rmd-badge-soft">' + esc(project.title) + '</span>');
     h.push('</div></div></div>');

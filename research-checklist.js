@@ -1590,7 +1590,12 @@
     }
     if (num === "5") {
       m = strobeMatchSection(view, ["methods"], ["setting", "location", "follow-up", "follow up", "period", "days", "months", "years", "hospital", "public", "dataset", "retrospective"], true, "Setting and follow-up reported in Methods.");
-      if (m) return m;
+      if (m) {
+        if (m.excerpt && /\[Author:/i.test(m.excerpt)) {
+          return pack("partial", m.excerpt, ["Replace the [Author: ...] placeholder in Methods with your actual institution setting and enrolment dates."], m.pointer);
+        }
+        return m;
+      }
       if (mc && (mc.followUpRange || (mc.dataSource && mc.dataSource.citation))) {
         lines = [];
         if (mc.dataSource && mc.dataSource.citation) lines.push("Data source: " + mc.dataSource.citation + ".");
