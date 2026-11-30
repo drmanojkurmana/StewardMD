@@ -32,3 +32,19 @@ test("warm() never downloads: a book that is not on the phone resolves null and 
   assert.equal(KB.loading(), false);
   assert.equal(await KB.warm(null), null, "no RAG module: nothing to build");
 });
+
+test("crash-loop guard: a guideline build that died falls back to the cancer book until Try again (owner 2026-11-30)", () => {
+  const kv = { "stewardmd.maikPack": "maik-clinical", smd_maik_kb_build_inflight: "maik-kb-guide1.jsonl" };
+  globalThis.localStorage = { getItem: (k) => (k in kv ? kv[k] : null), setItem: (k, v) => { kv[k] = String(v); }, removeItem: (k) => { delete kv[k]; } };
+  delete require.cache[STORE];
+  let KB = require(STORE);
+  assert.equal(KB.GUIDE, false);
+  assert.equal(KB.GUIDE_CRASHED, true);
+  assert.equal(KB.NAME, "maik-lite-kb-onco1.jsonl");
+  assert.equal(kv.smd_maik_kb_build_inflight, undefined, "inflight marker cleared");
+  delete require.cache[STORE]; KB = require(STORE);
+  assert.equal(KB.GUIDE, false, "still off on the next start: no loop");
+  KB.retryGuide();
+  delete require.cache[STORE]; KB = require(STORE);
+  assert.equal(KB.GUIDE, true, "Try again restores the guideline book");
+});

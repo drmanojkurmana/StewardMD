@@ -49,7 +49,18 @@
       return localStorage.getItem("stewardmd.maikPack") === "maik-clinical";
     } catch (e) { return false; }
   }
-  var BOOK = guideOn() ? BOOKS.guide1 : oncoOn() ? BOOKS.onco1 : BOOKS.base;
+  /* Crash-loop guard (owner 2026-11-30: "app keeps restarting"). A build that runs out of WebView memory kills the page, Capacitor
+   * reloads it, and the start-up warm-up began the same build again. INFLIGHT is set while the guideline book builds; finding it at
+   * start means the last build died, so this session (and the next, until Retry) uses the smaller book and says why. */
+  var INFLIGHT = "smd_maik_kb_build_inflight", CRASHED = "smd_maik_kb_guide_crash";
+  var GUIDE_CRASHED = false;
+  try {
+    if (localStorage.getItem(INFLIGHT) === BOOKS.guide1.name) localStorage.setItem(CRASHED, "1");
+    localStorage.removeItem(INFLIGHT);
+    GUIDE_CRASHED = localStorage.getItem(CRASHED) === "1";
+  } catch (e) {}
+  var WANT_GUIDE = guideOn();
+  var BOOK = (WANT_GUIDE && !GUIDE_CRASHED) ? BOOKS.guide1 : oncoOn() || WANT_GUIDE ? BOOKS.onco1 : BOOKS.base;
   var NAME = BOOK.name;
   var URL = "https://models.stewardmd.in/maik/" + BOOK.name;
   var BYTES = BOOK.bytes;           // exact, from the upload
@@ -179,6 +190,7 @@
   }
   function lget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lrem(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function relPath() { return SUBDIR + "/" + NAME; }
 
   function sizeOf() {
@@ -324,13 +336,15 @@
     setTimeout(emit, 0);   // listeners (the pack card's "Preparing the offline book") see loading() flip on
     _err = null;
     _loading = ensure(onProgress).then(function () {
+      if (BOOK === BOOKS.guide1) lset(INFLIGHT, BOOK.name);
       return readBookText(F);
     }).then(function (text) {
       var r = { data: text };
-      var lines = r.data.split("\n"), rows = [];
-      for (var i = 0; i < lines.length; i++) {
-        if (!lines[i]) continue;
-        try { rows.push(JSON.parse(lines[i])); } catch (e) {}
+      var rows = [];
+      // Walk the text line by line instead of split(): split() held a second full copy of the book (310 MB for guide1).
+      for (var a = 0, b; a < text.length; a = b + 1) {
+        b = text.indexOf("\n", a); if (b < 0) b = text.length;
+        if (b > a) { try { rows.push(JSON.parse(text.slice(a, b))); } catch (e) {} }
       }
       // The content check that replaced the on-device hash: every line parsed AND the exact row
       // count. Anything short means a truncated or corrupt file - wipe it and the markers so the
@@ -354,7 +368,8 @@
       // behaviour); the write itself is deferred off this task and quota-checked (see
       // persistIndexDeferred).
       function buildFresh() {
-        return RAG.buildBookAsync ? RAG.buildBookAsync(rows, r.data, persistIndexDeferred) : new RAG.Book(rows);
+        var src = r.data; r.data = null; text = null;   // nothing on this thread needs the raw text after parsing
+        return RAG.buildBookAsync ? RAG.buildBookAsync(rows, src, persistIndexDeferred, { big: rows.length > 60000 }) : new RAG.Book(rows);
       }
       if (!idxCacheEnabled()) return buildFresh();
       return idbGetIndex().then(function (cachedIdx) {
@@ -362,10 +377,10 @@
         try { return new RAG.Book(rows, cachedIdx); } catch (e) { return buildFresh(); }
       });
     }).then(function (book) {
-      _book = book; _loading = null; emit();
+      _book = book; _loading = null; lrem(INFLIGHT); emit();
       return _book;
     }, function (e) {
-      _loading = null; _err = String((e && e.message) || e).slice(0, 120); emit();
+      lrem(INFLIGHT); _loading = null; _err = String((e && e.message) || e).slice(0, 120); emit();
       throw e;
     });
     return _loading;
@@ -380,8 +395,10 @@
   function ready() { return !!_book; }
   function loading() { return !!_loading; }
   function lastError() { return _err; }
+  /* Retry after a crash: clears the guard; the guideline book is tried again on the next app start. */
+  function retryGuide() { lrem(CRASHED); }
 
   return { installedCached: installedCached, installed: installed, ensure: ensure, state: state,
            subscribe: subscribe, loadBook: loadBook, warm: warm, ready: ready, loading: loading, lastError: lastError, BYTES: BYTES, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL,
-           GUIDE: BOOK === BOOKS.guide1, GUIDE_NAME: BOOKS.guide1.name, FLAG_GUIDE: FLAG_GUIDE };
+           GUIDE: BOOK === BOOKS.guide1, GUIDE_CRASHED: WANT_GUIDE && GUIDE_CRASHED, retryGuide: retryGuide, GUIDE_NAME: BOOKS.guide1.name, FLAG_GUIDE: FLAG_GUIDE };
 });

@@ -1451,7 +1451,11 @@
     var KB = window.SMD_MAIK_KB_STORE;
     if (!on || !KB || !KB.loading) return "";
     var line = 'font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)';
-    if (KB.ready && KB.ready()) return '<div data-me-bookprep style="' + line + ';margin-top:8px">Offline book ready. Ask MaiK anything.</div>';
+    var crash = KB.GUIDE_CRASHED ? '<div data-me-bookprep style="display:flex;align-items:center;gap:12px;margin-top:10px">' +
+      '<span style="' + line + ';flex:1;color:#991b1b">The guidelines and textbooks book needed more memory than this phone had free, and the app restarted. MaiK is using the standard + cancer book for now.</span>' +
+      '<button class="smd-nav-btn" data-me-guideretry style="margin:0;min-height:44px;flex:0 0 auto">Try again</button></div>' : "";
+    if (KB.ready && KB.ready()) return crash || '<div data-me-bookprep style="' + line + ';margin-top:8px">Offline book ready. Ask MaiK anything.</div>';
+    if (crash && !KB.loading()) return crash;
     var err = KB.lastError && KB.lastError();
     if (!KB.loading() && err) return '<div data-me-bookprep style="display:flex;align-items:center;gap:12px;margin-top:10px">' +
       '<span style="' + line + ';flex:1;color:#991b1b">The offline book did not load (' + esc(err) + '). MaiK is answering from its own knowledge.</span>' +
@@ -1489,6 +1493,12 @@
     var KBs = window.SMD_MAIK_KB_STORE;
     if (root.querySelector && (root.querySelector("[data-me-bookwarm]") || (root.querySelector("[data-me-bookprep]") && KBs && KBs.loading && KBs.loading() && !_warmTried)))
       setTimeout(function () { warmSoon(root); }, 0);   // also attaches to a startup build already in flight
+    root.querySelectorAll("[data-me-guideretry]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var K = window.SMD_MAIK_KB_STORE; if (K && K.retryGuide) K.retryGuide();
+        toast("The guidelines and textbooks book will load again after you restart the app.");
+      });
+    });
     root.querySelectorAll("[data-me-bookretry]").forEach(function (b) {
       b.addEventListener("click", function () { warmSoon(root); });
     });
