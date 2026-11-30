@@ -529,6 +529,62 @@
   var _engine = "llama";          // "llama" | "mlx": the engine that holds, or is about to hold, the model
   var _mlxOff = {};               // packId -> true: MLX failed to load it this session, stay on llama.cpp
   var _adapter = null;
+  var _lastDiag = null;
+  function diagOn() {
+    try {
+      var ls = (typeof window !== "undefined" && window.localStorage) || (typeof localStorage !== "undefined" ? localStorage : null);
+      return !!(ls && ls.getItem && ls.getItem("smd_maik_diag") === "1");
+    } catch (e) { return false; }
+  }
+  function readAvailMem(L) {
+    if (!L || typeof L.available !== "function") return Promise.resolve(null);
+    try {
+      return Promise.resolve(L.available()).then(function (a) {
+        var v = a && Number(a.availableMemory);
+        return (v > 0 && isFinite(v)) ? v : null;
+      }, function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function formatDiag(d) {
+    if (!d || typeof d !== "object") return "";
+    var parts = [];
+    if (d.engine) parts.push("Engine " + d.engine + (d.mlxFallback ? " (mlx fallback)" : ""));
+    if (d.pack) parts.push(String(d.pack));
+    if (typeof d.loadMs === "number" && isFinite(d.loadMs) && d.loadMs >= 0) {
+      parts.push("load " + (d.loadMs === 0 ? "0" : (d.loadMs / 1000).toFixed(1)) + " s");
+    }
+    if (typeof d.prefillMs === "number" && isFinite(d.prefillMs) && d.prefillMs >= 0) {
+      parts.push("prefill " + (d.prefillMs / 1000).toFixed(1) + " s");
+    }
+    if (typeof d.firstWordMs === "number" && isFinite(d.firstWordMs) && d.firstWordMs >= 0) {
+      parts.push("first word " + (d.firstWordMs / 1000).toFixed(1) + " s");
+    }
+    if (typeof d.tokPerSec === "number" && isFinite(d.tokPerSec) && d.tokPerSec > 0) {
+      parts.push(d.tokPerSec.toFixed(1) + " tok/s");
+    }
+    if (typeof d.tokens === "number" && isFinite(d.tokens) && d.tokens > 0) {
+      parts.push(Math.round(d.tokens) + " tokens");
+    }
+    var mb = (typeof d.memBefore === "number" && isFinite(d.memBefore) && d.memBefore > 0) ? d.memBefore : 0;
+    var ma = (typeof d.memAfter === "number" && isFinite(d.memAfter) && d.memAfter > 0) ? d.memAfter : 0;
+    if (mb && ma) {
+      parts.push("memory " + (mb / 1e9).toFixed(1) + " to " + (ma / 1e9).toFixed(1) + " GB free");
+    } else if (mb) {
+      parts.push("memory " + (mb / 1e9).toFixed(1) + " GB free before");
+    } else if (ma) {
+      parts.push("memory " + (ma / 1e9).toFixed(1) + " GB free after");
+    }
+    if (typeof d.bookMs === "number" && isFinite(d.bookMs) && d.bookMs >= 0) {
+      parts.push("book " + (d.bookMs / 1000).toFixed(1) + " s");
+    }
+    return parts.join(" | ");
+  }
+  function lastDiag() {
+    if (!diagOn() || !_lastDiag) return null;
+    var copy = {};
+    for (var k in _lastDiag) if (Object.prototype.hasOwnProperty.call(_lastDiag, k)) copy[k] = _lastDiag[k];
+    return copy;
+  }
   function plugins() { var c = cap(); return (c && c.Plugins) || null; }
   function activePlugin() {
     var P = plugins(); if (!P) return null;
@@ -780,7 +836,7 @@
     if (_loadedPack === packId) {
       // The plugin drops the model on app pause, so confirm it is still resident before answering.
       return L.available().then(function (a) {
-        if (a && a.loaded) return null;
+        if (a && a.loaded) { if (loadOpts && loadOpts._diag) loadOpts._diag.loadMs = 0; return null; }
         _loadedPack = null;
         return ensureLoaded(packId, loadOpts);
       });
@@ -862,7 +918,7 @@
       // A bigger window the device then refuses falls back to the proven size rather than failing.
       var base = pk.nCtx || 4096, want = wantCtx(packId, pk, _mem);
       return want > base ? loadAt(want).catch(function () { return loadAt(base); }) : loadAt(base);
-    }).then(function () { _loadedPack = packId; if (_engine !== "mlx") fetchDraftOnce(packId); return null; }, function (err) {
+    }).then(function () { _loadedPack = packId; if (loadOpts && loadOpts._diag) loadOpts._diag.loadMs = Math.max(0, Date.now() - loadOpts._diag.t0); if (_engine !== "mlx") fetchDraftOnce(packId); return null; }, function (err) {
       /* MLX NEVER COSTS AN ANSWER. Any MLX load failure (too little memory, a runtime that rejects the
        * files) switches this pack back to llama.cpp for the session and loads the GGUF instead. The
        * MLX files are NOT deleted here: a failure is not proof they are corrupt, and the GGUF must
@@ -870,6 +926,7 @@
       if (_engine === "mlx") {
         _mlxOff[packId] = true;
         _loadedPack = null;
+        if (loadOpts && loadOpts._diag) loadOpts._diag.mlxFallback = true;
         return ensureLoaded(packId, loadOpts);
       }
       /* A CORRUPT MODEL IS A DEAD END UNLESS WE CLEAR IT.
@@ -1758,7 +1815,11 @@
     var t0 = Date.now();
     var acc = "";
     var sub = null;
+    var _diag = diagOn();
+    if (!_diag) _lastDiag = null;
+    var _diagBookMs = (opts && opts._diagBookMs !== undefined) ? opts._diagBookMs : null;
 
+    function runAnswer(memBefore) {
     // A greeting is not a question: no retrieval, so no "Source:" line on a hello (owner
     // screenshot, 2026-09-04).
     // RETRIES REUSE THE FIRST ATTEMPT'S EVIDENCE (audit T57, 2026-09-25). A retry used to retrieve
@@ -1769,12 +1830,22 @@
     var _willSearch = !(opts && opts._grounding !== undefined) && !images.length && !(opts && opts._ungrounded) && !isGreeting(pkg && pkg.question);
     if (_willSearch && ragEligible(packId)) localStatus({ stage: "searching" });
     else if (_willSearch) localStatus({ stage: "memory", off: !ragLinkedPref() });
-    var groundingP = (opts && opts._grounding !== undefined) ? Promise.resolve(opts._grounding)
-      : (images.length || (opts && opts._ungrounded) || isGreeting(pkg && pkg.question)) ? Promise.resolve(null)
+    var groundingP;
+    if (opts && opts._grounding !== undefined) {
+      groundingP = Promise.resolve(opts._grounding);
+    } else if (images.length || (opts && opts._ungrounded) || isGreeting(pkg && pkg.question)) {
+      groundingP = Promise.resolve(null);
+    } else {
+      var _rgQ = ragQuestion(pkg);
+      var _measureBook = _diag && ragEligible(packId) && !!_rgQ && !!(typeof window !== "undefined" && window.SMD_MAIK_RAG && window.SMD_MAIK_KB_STORE);
+      var _bookT0 = _measureBook ? Date.now() : 0;
+      var _rgP = retrieveGrounding(packId, _rgQ, routerTopic(pkg), pkg);
+      if (_measureBook) _rgP = _rgP.then(function (g) { _diagBookMs = Math.max(0, Date.now() - _bookT0); return g; }, function (e) { _diagBookMs = Math.max(0, Date.now() - _bookT0); throw e; });
       // pkg goes in so expansionTerms() can mine RAG #1's own vocabulary. It is read HERE, before
       // the citation-bearing fields are stripped off the package further down.
-      : Promise.all([retrieveGrounding(packId, ragQuestion(pkg), routerTopic(pkg), pkg), loadProtocols(), drugEvidence(pkg), refEvidence(pkg)])
-          .then(function (r) { return withCurated(r[0], pkg, packId, r[1], r[2], r[3]); });
+      groundingP = Promise.all([_rgP, loadProtocols(), drugEvidence(pkg), refEvidence(pkg)])
+        .then(function (r) { return withCurated(r[0], pkg, packId, r[1], r[2], r[3]); });
+    }
 
     // One thing at a time (owner 2026-11-30): the search is finished here, so its tools leave memory before MaiK writes.
     return groundingP.then(function (grounding) {
@@ -1800,7 +1871,10 @@
     // Queued like every other local generation, and NOT background: the clinician is watching this
     // one, so it goes ahead of any queued Scribe drafting (it cannot interrupt one already running).
     return serial(function () {
-    return ensureLoaded(packId, { vision: images.length > 0 }).then(function () {
+    var _tSend = _diag ? Date.now() : 0;
+    var _diagLoad = _diag ? { t0: _tSend, loadMs: 0, mlxFallback: false } : null;
+    var _tFirstTok = 0, _tLastTok = 0, _streamTokens = 0, _firstTokCount = 0;
+    return ensureLoaded(packId, { vision: images.length > 0, _diag: _diagLoad }).then(function () {
       var prompt = buildPrompt(pkg, packId);
       if (!prompt) return { error: "no-package" };
       if (grounding) {
@@ -1884,6 +1958,13 @@
       var attach = (typeof onDelta === "function" && L.addListener)
         ? Promise.resolve(L.addListener("llamaToken", function (ev) {
             if (_detached || _loopStop) return;
+            if (_diag) {
+              var _tokNow = Date.now();
+              var _tokN = (ev && typeof ev.count === "number" && ev.count > 0) ? ev.count : 1;
+              if (!_tFirstTok) { _tFirstTok = _tokNow; _firstTokCount = _tokN; }
+              _tLastTok = _tokNow;
+              _streamTokens += _tokN;
+            }
             acc += (ev && ev.text) || "";
             // A model stuck repeating one list line is stopped now, not after the whole token budget.
             if (isLooping(acc)) { _loopStop = true; try { cancel(); } catch (e) {} }
@@ -2006,7 +2087,8 @@
         // Text path only: an image answer costs a full vision prefill and is not think-prone.
         if (!text && !images.length && !(opts && opts._retried)) {
           // Same evidence as this attempt, so the retry is checked like any answer (T57).
-          return retry({ _retried: true, temperature: 0.35, nudge: true, pack: packId, _grounding: grounding });
+          return retry({ _retried: true, temperature: 0.35, nudge: true, pack: packId, _grounding: grounding,
+                         _diagBookMs: _diagBookMs, _diagMemBefore: memBefore, _diagMlxFallback: _diagLoad && _diagLoad.mlxFallback });
         }
         if (!text) return { error: EMPTY_ANSWER };
         // NO-COVERAGE FALLBACK (owner, 2026-09-04, from a live screenshot). Retrieval can miss: a
@@ -2029,7 +2111,8 @@
         // The one re-ask left: the first try produced NOTHING usable (only talk about the material), so the doctor would
         // otherwise get an error. Never when the first try had real content: that is one answer, kept.
         if (!substance.replace(/\s+/g, "")) {
-          if (grounding && !images.length && !(opts && opts._ungrounded)) return retry({ _ungrounded: true, pack: packId, _grounding: null });
+          if (grounding && !images.length && !(opts && opts._ungrounded)) return retry({ _ungrounded: true, pack: packId, _grounding: null,
+            _diagBookMs: _diagBookMs, _diagMemBefore: memBefore, _diagMlxFallback: _diagLoad && _diagLoad.mlxFallback });
           return { error: EMPTY_ANSWER };
         }
         text = clean;
@@ -2107,7 +2190,7 @@
         else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) &&
                  ((opts && opts._ungrounded) || VALUE_Q.test(String((pkg && pkg.question) || "")))) text += "\n\n" + NOT_CHECKED;
         if (!quotedPassage) text = emphasize(text);
-        return {
+        var out = {
           text: text,
           checked: !!groundingOut,   // the claim check ran on this text
           truncated: !!(cut && cut.truncated),   // hit the output budget; finished at the last full sentence
@@ -2125,6 +2208,36 @@
           // perf plan #8: what the native engine measured (prefill, reuse, tok/s, thermal, draft).
           perf: (r && r.perf) || null
         };
+        if (!_diag) return out;
+        var _tokCount = (r && r.perf && typeof r.perf.tokens === "number" && r.perf.tokens > 0)
+          ? Math.round(r.perf.tokens)
+          : (_streamTokens > 0 ? _streamTokens : null);
+        var _firstWordMs = _tFirstTok ? Math.max(0, _tFirstTok - _tSend) : null;
+        var _loadMs = (_diagLoad && typeof _diagLoad.loadMs === "number") ? _diagLoad.loadMs : 0;
+        var _prefillMs = (_firstWordMs !== null) ? Math.max(0, _firstWordMs - _loadMs) : null;
+        var _tokPerSec = (_tFirstTok && _tLastTok > _tFirstTok && _streamTokens > _firstTokCount)
+          ? ((_streamTokens - _firstTokCount) * 1000) / (_tLastTok - _tFirstTok)
+          : (r && r.perf && typeof r.perf.tokPerSec === "number" && r.perf.tokPerSec > 0 ? Number(r.perf.tokPerSec) : null);
+        var _mlxFallback = !!(opts && opts._diagMlxFallback) || !!(_diagLoad && _diagLoad.mlxFallback);
+        var _eng = _engine;
+        return readAvailMem(L).then(function (memAfter) {
+          var diag = {
+            engine: _eng,
+            mlxFallback: _mlxFallback,
+            pack: packId,
+            bookMs: _diagBookMs,
+            loadMs: _loadMs,
+            prefillMs: _prefillMs,
+            firstWordMs: _firstWordMs,
+            tokPerSec: (_tokPerSec !== null && isFinite(_tokPerSec)) ? Math.round(_tokPerSec * 10) / 10 : null,
+            tokens: _tokCount,
+            memBefore: memBefore,
+            memAfter: memAfter
+          };
+          _lastDiag = diag;
+          out.diag = diag;
+          return out;
+        });
       });
     }).catch(function (e) {
       var msg = String((e && e.message) || "");
@@ -2143,6 +2256,11 @@
     });
     }, { reentrant: !!(opts && (opts._retried || opts._ungrounded || opts._regen)) });
     });
+    }
+    if (_diag && !(opts && opts._diagMemBefore !== undefined)) {
+      return readAvailMem(L).then(runAnswer);
+    }
+    return runAnswer((opts && opts._diagMemBefore !== undefined) ? opts._diagMemBefore : null);
   }
 
   /**
@@ -3410,7 +3528,8 @@
     vivaJudge: tracked(vivaJudge), opdSuggest: tracked(opdSuggest), parseJsonLoose: parseJsonLoose,
     VIVA_SYS: VIVA_SYS, OPD_SYS: OPD_SYS, webAnswer: tracked(webAnswer), WEB_SYS: WEB_SYS, SCRIBE_SYS: SCRIBE_SYS,
     // Which native engine holds the model ("llama" | "mlx") and which one a pack would get (2026-09-28).
-    engine: function () { return _engine; }, engineFor: engineFor
+    engine: function () { return _engine; }, engineFor: engineFor,
+    lastDiag: lastDiag, formatDiag: formatDiag
   };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   API.warmBook = warmBook;
