@@ -947,3 +947,11 @@ body.dark #dxOverlay #dxMgmt.dx-reader .kbr-fold-sum { color: #f4f5f7; }
 .kblib-discover .kbl-empty strong { color: var(--ink); font-size: 18px; font-weight: 600; }
 .kblib-discover .kbl-empty > span:last-child { color: var(--kl-muted); font-size: 15px; }
 @media (prefers-reduced-motion: reduce) { .kblib-discover .kbl-chev { transition: none; } }
+/* iPathway tab: one row per pathway diagram, opens the diagram in place */
+.ip-card { border-radius:14px; }
+.ip-card > summary { list-style:none; cursor:pointer; }
+.ip-card > summary::-webkit-details-marker { display:none; }
+.ip-card[open] > summary .il-play { transform:rotate(90deg); }
+.ip-slot { padding:8px 0 0; }
+.ip-hosts { display:flex; flex-wrap:wrap; gap:8px; padding:0 0 12px; }
+.ip-hosts .il-chip { min-height:40px; font-size:13px; }
