@@ -2,6 +2,15 @@
    ES5, no libs. Arrangement (order, columns, edges, ids) is unchanged; only node heights and y positions move. */
 (function () {
   'use strict';
+  // Light only (owner 2026-12-01): pin data-theme="light" over the page's OS-dark sync. Runs in <head>, before first paint.
+  var de = document.documentElement;
+  function light() {
+    if (de.getAttribute('data-theme') !== 'light') de.setAttribute('data-theme', 'light');
+    if (document.body && document.body.classList.contains('dark-mode')) document.body.classList.remove('dark-mode');
+  }
+  light(); de.style.colorScheme = 'light';
+  if (window.MutationObserver) new MutationObserver(light).observe(de, { attributes: true, attributeFilter: ['data-theme'] });
+  document.addEventListener('DOMContentLoaded', light);
   var SVGNS = 'http://www.w3.org/2000/svg';
   var PADX = 16, PADV = 11, LH = 1.22, GAP = 3, HW = 160, HH0 = 48, HHMAX = 420, CORNER = 18.9;
   var layer = null, svg = null, obs = null, busy = false, dirty = false, snap = null;

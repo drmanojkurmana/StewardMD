@@ -211,3 +211,8 @@ body{font-family:var(--ff-sans);font-variant-numeric:tabular-nums lining-nums;-w
   .diagram-panel,.summary-card,.compare-panel{border-radius:8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+/* ---------- de-slop (owner 2026-12-01): sentence-case labels, no tracked small caps, no card around the legend ---------- */
+.control-field > label,.control-label-row > .lumi-body-s,.meta-label,.warning-label,.verdict-pill,.compare-table th{font-variant-caps:normal;text-transform:none;letter-spacing:0;font-weight:600;font-size:14px}
+.verdict-pill{border:0;padding:3px 8px}
+.pw-legend{background:transparent;border:0;border-radius:0;padding:2px 12px 0;color:var(--a-ink2)}
