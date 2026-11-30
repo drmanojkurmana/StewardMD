@@ -27,10 +27,17 @@ const TYPE_CHECKLIST = {
   randomised: "consort",
   randomized: "consort",
   randomized_trial: "consort",
+  randomized_controlled_trial: "consort",
   cohort: "strobe",
+  cohort_study: "strobe",
   observational: "strobe",
+  observational_study: "strobe",
   cross_sectional: "strobe",
+  cross_sectional_survey: "strobe",
+  cross_sectional_master_chart_study: "strobe",
+  survey: "strobe",
   case_control: "strobe",
+  case_control_study: "strobe",
   diagnostic_accuracy: "stard",
   diagnostic: "stard",
   prognostic: "tripod",
@@ -40,6 +47,16 @@ const TYPE_CHECKLIST = {
   case_series: "care",
   protocol: "spirit",
 };
+
+function guideIdForStudyType(studyType) {
+  const k = normTypeKey(studyType);
+  if (TYPE_CHECKLIST[k]) return TYPE_CHECKLIST[k];
+  if (k.indexOf("case_series") >= 0 || k.indexOf("case_report") >= 0) return "care";
+  if (k.indexOf("systematic_review") >= 0 || k.indexOf("meta_analysis") >= 0) return "prisma";
+  if (k.indexOf("cross_sectional") >= 0 || k.indexOf("observational") >= 0 || k.indexOf("survey") >= 0 || k.indexOf("case_control") >= 0 || k.indexOf("cohort") >= 0) return "strobe";
+  if (k.indexOf("randomized") >= 0 || k.indexOf("randomised") >= 0 || k.indexOf("rct") >= 0) return "consort";
+  return "";
+}
 const CHECKLIST_PLAIN = {
   consort2010: "CONSORT (the randomised trial report checklist)",
   strobe: "STROBE (the observational study report checklist)",
@@ -59,12 +76,35 @@ const REQUIRED = [
   { id: "conflicts", re: /conflict|competing interest|\bcoi\b/, label: "Conflicts of interest (relationships that could sway the paper)" },
   { id: "data_availability", re: /data availability|data sharing|availability of data/, label: "Data availability (where the data can be obtained)" },
 ];
+const REQUIRED_CASE_REPORT = [
+  { id: "introduction", re: /introduc/, label: "Introduction (why the case matters)" },
+  { id: "casePresentation", re: /case[\s_-]?presentation|case[\s_-]?report|clinical[\s_-]?presentation/, label: "Case Presentation (clinical story, workup, and outcome)" },
+  { id: "discussion", re: /discussion/, label: "Discussion (what the case teaches)" },
+  { id: "conclusion", re: /conclus/, label: "Conclusion (key clinical takeaway)" },
+  { id: "ethics", re: /ethic|consent|declaration/, label: "Ethics and patient consent" },
+  { id: "funding", re: /funding|financial support|sources of funding|declaration/, label: "Funding (who paid for the work)" },
+  { id: "conflicts", re: /conflict|competing interest|\bcoi\b|declaration/, label: "Conflicts of interest (relationships that could sway the paper)" },
+  { id: "data_availability", re: /data availability|data sharing|availability of data|declaration/, label: "Data availability (where the data can be obtained)" },
+];
 const ABSTRACT_HEADS = [
   { name: "Background or Objective", re: /\b(?:background|objectives?|aims?)\s*:/i },
   { name: "Methods", re: /\b(?:methods?|methodology|materials and methods)\s*:/i },
   { name: "Results", re: /\bresults?\s*:/i },
   { name: "Conclusion", re: /\bconclusions?\s*:/i },
 ];
+const CASE_ABSTRACT_HEADS = [
+  { name: "Background", re: /\b(?:background|introduction|objectives?)\s*:/i },
+  { name: "Case Presentation", re: /\b(?:case[\s_-]?presentation|case[\s_-]?summary|case[\s_-]?report|case)\s*:/i },
+  { name: "Conclusion", re: /\bconclusions?\s*:/i },
+];
+
+function normTypeKey(studyType) {
+  return String(studyType || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+}
+function isCaseDesign(studyType) {
+  const k = normTypeKey(studyType);
+  return k === "case_report" || k === "case_series";
+}
 
 function words(text) {
   const m = String(text || "").trim().match(/\S+/g);
@@ -87,7 +127,13 @@ function sectionBlob(section) {
   return (String(section && section.id || "") + " " + String(section && section.heading || "")).toLowerCase();
 }
 function findSection(sections, re) {
-  return (sections || []).find((s) => re.test(sectionBlob(s)) && String(s.text || "").trim());
+  return (sections || []).find((s) => {
+    const txt = String((s && s.text) || "").trim();
+    if (!txt) return false;
+    const blob = sectionBlob(s);
+    if (re.test(blob)) return true;
+    return /declaration/.test(blob) && re.test(txt.toLowerCase());
+  });
 }
 function maskTokens(text) {
   return String(text || "").replace(new RegExp(TOKEN_RE.source, "g"), " ");
@@ -198,7 +244,9 @@ function checkAbstract(spec) {
     return item("abstract", "fail", "The abstract is missing.", "abstract");
   }
   const text = String(section.text).replace(/(?:^|\n)\s*keywords?\s*:[^\n]*/gi, "\n");
-  const missing = ABSTRACT_HEADS.filter((h) => !h.re.test(text)).map((h) => h.name);
+  const heads = isCaseDesign(spec.studyType) ? CASE_ABSTRACT_HEADS : ABSTRACT_HEADS;
+  const headListLabel = isCaseDesign(spec.studyType) ? "Background, Case Presentation and Conclusion" : "Background or Objective, Methods, Results and Conclusion";
+  const missing = heads.filter((h) => !h.re.test(text)).map((h) => h.name);
   const n = words(text);
   if (missing.length) {
     return item("abstract", "fail",
@@ -206,7 +254,7 @@ function checkAbstract(spec) {
   }
   if (limit == null) {
     return item("abstract", "warn",
-      "The abstract is " + n + " words and has Background or Objective, Methods, Results and Conclusion. No abstract word limit is on file for " + name + ".",
+      "The abstract is " + n + " words and has " + headListLabel + ". No abstract word limit is on file for " + name + ".",
       "abstract");
   }
   if (n > limit) {
@@ -420,10 +468,14 @@ function checkKeywords(spec) {
 }
 
 function checkRequired(spec) {
-  const missing = REQUIRED.filter((req) => !findSection(spec.sections, req.re));
+  const isCase = isCaseDesign(spec.studyType);
+  const reqList = isCase ? REQUIRED_CASE_REPORT : REQUIRED;
+  const missing = reqList.filter((req) => !findSection(spec.sections, req.re));
   if (!missing.length) {
     return item("required_sections", "pass",
-      "Introduction, Methods, Results, Discussion, ethics, funding, conflicts and data availability are present.",
+      isCase
+        ? "Introduction, Case Presentation, Discussion, Conclusion, ethics/consent, funding, conflicts and data availability are present."
+        : "Introduction, Methods, Results, Discussion, ethics, funding, conflicts and data availability are present.",
       "introduction");
   }
   return item("required_sections", "fail",
@@ -505,7 +557,7 @@ export async function formatCheck(ctx, projectId, url) {
   const sections = sectionRows.map((s) => ({ id: s.section_id, heading: s.heading, text: s.text }));
   const runs = (await db.prepare("SELECT id, result_json FROM research_runs WHERE project_id=?").bind(projectId).all()).results || [];
   const studyType = String((gate.project && gate.project.study_type) || "");
-  const guideId = TYPE_CHECKLIST[studyType] || "";
+  const guideId = guideIdForStudyType(studyType);
   const guide = guideId ? checklistItems(guideId) : null;
   let checklist = null;
   if (guide) {

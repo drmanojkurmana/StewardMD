@@ -73,6 +73,7 @@
 
   var EXTRA_SECTION_META = {
     title: { label: "Title Page", hint: "Concise title with study design or 'a case report'." },
+    keywords: { label: "Keywords", hint: "3 to 6 medical index terms for database indexing." },
     casePresentation: { label: "Case Presentation", hint: "De-identified patient story, examination, labs, imaging, and course." },
     timeline: { label: "Timeline", hint: "Chronological events from presentation to follow-up." },
     conclusion: { label: "Conclusion", hint: "Main clinical takeaway." },
@@ -94,6 +95,7 @@
       t.indexOf("trial") >= 0 && t.indexOf("trials") < 0 ||
       t.indexOf("master") >= 0 || t.indexOf("observational") >= 0 ||
       t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0 ||
+      t.indexOf("survey") >= 0 ||
       t.indexOf("thesis") >= 0;
   }
 
@@ -101,6 +103,11 @@
     var t = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
     return t.indexOf("case-report") >= 0 || t.indexOf("case report") >= 0 ||
       t.indexOf("case-series") >= 0 || t.indexOf("case series") >= 0;
+  }
+
+  function isCaseSeriesProject(proj) {
+    var t = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
+    return t.indexOf("case-series") >= 0 || t.indexOf("case series") >= 0;
   }
 
   /* Only the built-in BCG demo carries the seeded BCG manuscript. A new
@@ -119,6 +126,7 @@
     title: 0,
     titlepage: 0,
     abstract: 1,
+    keywords: 1.5,
     introduction: 2,
     background: 2,
     methods: 3,
@@ -185,6 +193,23 @@
           : baseItem);
       }
     }
+    if (useOnlyMan) {
+      var caseSeeds = [
+        { id: "abstract", heading: "Abstract" },
+        { id: "introduction", heading: "Introduction" },
+        { id: "casePresentation", heading: "Case Presentation" },
+        { id: "timeline", heading: "Timeline" },
+        { id: "discussion", heading: "Discussion" },
+        { id: "conclusion", heading: "Conclusion" }
+      ];
+      var hasCaseAny = false;
+      for (var cs0 = 0; cs0 < secs.length; cs0++) {
+        if (secs[cs0] && (secs[cs0].id === "abstract" || secs[cs0].id === "casePresentation" || secs[cs0].id === "discussion")) {
+          hasCaseAny = true; break;
+        }
+      }
+      if (!hasCaseAny) secs = secs.concat(caseSeeds);
+    }
     for (i = 0; i < secs.length; i++) {
       var s = secs[i];
       if (!s || !s.id || seen[s.id]) continue;
@@ -192,7 +217,12 @@
       var meta = EXTRA_SECTION_META[s.id];
       if (!meta) {
         for (var j = 0; j < IMRAD_SECTIONS.length; j++) {
-          if (IMRAD_SECTIONS[j].id === s.id) { meta = IMRAD_SECTIONS[j]; break; }
+          if (IMRAD_SECTIONS[j].id === s.id) {
+            meta = (isPrimary && PRIMARY_IMRAD_HINTS[s.id])
+              ? { id: s.id, label: IMRAD_SECTIONS[j].label, hint: PRIMARY_IMRAD_HINTS[s.id] }
+              : IMRAD_SECTIONS[j];
+            break;
+          }
         }
       }
       items.push({
@@ -201,6 +231,17 @@
         label: (meta && meta.label) || s.heading || s.id,
         hint: (meta && meta.hint) || "Manuscript section."
       });
+    }
+    if (!items.length && useOnlyMan) {
+      var caseDefs = [
+        { id: "abstract", label: "Abstract", hint: "Structured summary of the case or series." },
+        { id: "introduction", label: "Introduction", hint: "Clinical background and why this presentation matters." },
+        { id: "casePresentation", label: "Case Presentation", hint: EXTRA_SECTION_META.casePresentation.hint },
+        { id: "timeline", label: "Timeline", hint: EXTRA_SECTION_META.timeline.hint },
+        { id: "discussion", label: "Discussion", hint: "Clinical interpretation, literature context, and limitations." },
+        { id: "conclusion", label: "Conclusion", hint: EXTRA_SECTION_META.conclusion.hint }
+      ];
+      return sortSections(caseDefs);
     }
     var result = items.length ? items : IMRAD_SECTIONS.slice();
     return sortSections(result);
@@ -368,6 +409,7 @@
     serverRuns: {},
     serverStudies: {},
     phoneTab: "sections", /* "sections" | "detail" | "approve" */
+    phoneEditMode: false,
     lastRange: null,
     ai: null,
     aiDraftedSections: {},
@@ -542,7 +584,7 @@
         id: "man_v1",
         projectId: pid,
         version: 1,
-        title: (proj && proj.title) || "Clinical Case Report",
+        title: (proj && proj.title) || (isCaseSeriesProject(proj) ? "Clinical Case Series" : "Clinical Case Report"),
         authors: [],
         affiliations: "",
         status: "draft",
@@ -1502,6 +1544,12 @@
       if (manRes && manRes.manuscript) {
         manuscriptMissing[mpid] = false;
         st.manuscript = manRes.manuscript;
+        if (!Array.isArray(st.manuscript.sections) || !st.manuscript.sections.length) {
+          var localHydrate = localManuscript(st.projectId) || thesisManuscript(st.projectId) || defaultManuscript(st.projectId);
+          if (localHydrate && Array.isArray(localHydrate.sections) && localHydrate.sections.length) {
+            st.manuscript.sections = localHydrate.sections.slice();
+          }
+        }
         if (st.manuscript.sections) st.manuscript.sections = sortSections(st.manuscript.sections);
         if (st.manuscript.status === "approved" || st.manuscript.status === "locked") {
           var loadedSecs = st.manuscript.sections || [];
@@ -1829,7 +1877,7 @@
     var snapSecs = [];
     for (var i = 0; i < draft.sections.length; i++) {
       var sr = draft.sections[i];
-      var liveSec = getSection(sr.sectionId);
+      var liveSec = findSectionById(sr.sectionId);
       snapSecs.push({
         sectionId: sr.sectionId,
         sectionHeading: sr.sectionHeading || sr.sectionId,
@@ -1899,7 +1947,7 @@
     for (var i = 0; i < draft.sections.length; i++) {
       var sr = draft.sections[i];
       var nextText = rebuildHumanizeSectionText(sr, hApi);
-      var sec = getSection(sr.sectionId);
+      var sec = findSectionById(sr.sectionId);
       if (sec) {
         sec.text = nextText;
         changedSync.push({ id: sec.id, heading: sec.heading || sec.id, text: sec.text });
@@ -1939,7 +1987,7 @@
     var changedSync = [];
     for (var k = 0; k < draft.sections.length; k++) {
       var sRec = draft.sections[k];
-      var sec = getSection(sRec.sectionId);
+      var sec = findSectionById(sRec.sectionId);
       if (sec) {
         sec.text = sRec.selectionRange ? String(sRec.originalSectionText || "") : rebuildHumanizeSectionText(sRec, hApi);
         changedSync.push({ id: sec.id, heading: sec.heading || sec.id, text: sec.text });
@@ -1971,7 +2019,7 @@
     var changedSync = [];
     for (var j = 0; j < target.sections.length; j++) {
       var item = target.sections[j];
-      var sec = getSection(item.sectionId);
+      var sec = findSectionById(item.sectionId);
       if (sec && typeof item.before === "string") {
         sec.text = item.before;
         changedSync.push({ id: sec.id, heading: sec.heading || sec.id, text: sec.text });
@@ -2213,32 +2261,75 @@
     });
   }
 
-  function loadCasePromise(id) {
-    if (!G.RMDStore) return Promise.resolve(null);
+  function normalizeCaseRecord(casefile) {
+    return {
+      age: casefile.age,
+      sex: casefile.sex,
+      presentingComplaint: casefile.presentingComplaint || casefile.presenting || "",
+      presentingDate: casefile.presentingDate || casefile.presentationDate || "",
+      history: casefile.history || "",
+      examination: casefile.examination || casefile.exam || "",
+      investigations: casefile.investigations || casefile.labs || [],
+      diagnosis: casefile.diagnosis || "",
+      diagnosisDate: casefile.diagnosisDate || "",
+      treatment: casefile.treatment || "",
+      treatmentDate: casefile.treatmentDate || "",
+      outcome: casefile.outcome || "",
+      outcomeDate: casefile.outcomeDate || "",
+      followup: casefile.followup || casefile.followUp || "",
+      followupDate: casefile.followupDate || "",
+      unusual: casefile.unusual || casefile.uniquePoint || "",
+      patientPerspective: casefile.patientPerspective || "",
+      learningPoints: casefile.learningPoints || ""
+    };
+  }
+
+  function loadCaseListPromise(id) {
+    if (!G.RMDStore) return Promise.resolve([]);
     if (typeof G.RMDStore.list === "function") {
       return G.RMDStore.list(id, "casefile").then(function (items) {
         if (items && items.length) {
-          for (var i = 0; i < items.length; i++) {
-            if (items[i] && (items[i].id === "case" || items[i].id === "1" || items[i].id === "main")) {
-              return items[i].value || items[i];
-            }
+          var sorted = items.slice().sort(function (a, b) {
+            var na = parseInt(a && a.id, 10);
+            var nb = parseInt(b && b.id, 10);
+            if (isFinite(na) && isFinite(nb)) return na - nb;
+            return String((a && a.id) || "").localeCompare(String((b && b.id) || ""));
+          });
+          var out = [];
+          for (var i = 0; i < sorted.length; i++) {
+            var v = (sorted[i] && (sorted[i].value || sorted[i])) || null;
+            if (v) out.push({ id: sorted[i].id || String(i + 1), value: v });
           }
-          return (items[0] && (items[0].value || items[0])) || null;
+          if (out.length) return out;
         }
         if (typeof G.RMDStore.get === "function") {
           return G.RMDStore.get(id, "casefile", "case").then(function (r) {
             return r || G.RMDStore.get(id, "casefile", "main");
+          }).then(function (one) {
+            return one ? [{ id: "case", value: one }] : [];
           });
         }
-        return null;
+        return [];
       });
     }
     if (typeof G.RMDStore.get === "function") {
       return G.RMDStore.get(id, "casefile", "case").then(function (r) {
         return r || G.RMDStore.get(id, "casefile", "main");
+      }).then(function (one) {
+        return one ? [{ id: "case", value: one }] : [];
       });
     }
-    return Promise.resolve(null);
+    return Promise.resolve([]);
+  }
+
+  function loadCasePromise(id) {
+    return loadCaseListPromise(id).then(function (list) {
+      if (!list || !list.length) return null;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === "case" || list[i].id === "1" || list[i].id === "main") return list[i].value;
+      }
+      return list[0].value || null;
+    });
   }
 
   function openCaseReportDraftModal(container) {
@@ -2246,15 +2337,21 @@
     var proj = store ? store.getActiveProject() : null;
     var pid = (proj && proj.id) || activeProjectId();
     var apiPid = (proj && (proj.serverId || proj.id)) || pid;
+    var isSeries = isCaseSeriesProject(proj);
 
-    var getPromise = loadCasePromise(pid).then(function (cf) {
-      if (cf || apiPid === pid) return cf;
-      return loadCasePromise(apiPid);
+    var getPromise = loadCaseListPromise(pid).then(function (list) {
+      if ((list && list.length) || apiPid === pid) return list || [];
+      return loadCaseListPromise(apiPid);
     });
 
-    getPromise.then(function (casefile) {
-      if (!casefile) {
-        casefile = {
+    getPromise.then(function (caseList) {
+      var phiReady = !!(G.RMDPhi && G.RMDPhi.prepareCaseText);
+      if (!phiReady) {
+        showDraftPreviewModal(container, apiPid, "", ["The privacy check did not load. Close and reopen the app, then try again."], true, pid, { isCaseSeries: isSeries });
+        return;
+      }
+      if (!caseList || !caseList.length) {
+        var fallback = {
           age: (proj && proj.patientAge) || 45,
           sex: (proj && proj.patientSex) || "Female",
           presentingComplaint: (proj && proj.researchQuestion) || (proj && proj.title) || "Acute symptoms requiring clinical evaluation.",
@@ -2263,42 +2360,50 @@
           investigations: [
             { date: "Day 0", test: "Diagnostic workup", value: "abnormal", unit: "" }
           ],
-          diagnosis: (proj && proj.title) || "Clinical case report",
+          diagnosis: (proj && proj.title) || (isSeries ? "Clinical case series" : "Clinical case report"),
           treatment: "Supportive care and guideline-directed therapy.",
           outcome: "Patient improved and was discharged in stable condition.",
           unusual: "Unusual clinical features and therapeutic response."
         };
-      } else {
-        casefile = {
-          age: casefile.age,
-          sex: casefile.sex,
-          presentingComplaint: casefile.presentingComplaint || casefile.presenting || "",
-          history: casefile.history || "",
-          examination: casefile.examination || casefile.exam || "",
-          investigations: casefile.investigations || casefile.labs || [],
-          diagnosis: casefile.diagnosis || "",
-          treatment: casefile.treatment || "",
-          outcome: casefile.outcome || "",
-          unusual: casefile.unusual || casefile.uniquePoint || "",
-          patientPerspective: casefile.patientPerspective || "",
-          learningPoints: casefile.learningPoints || ""
-        };
+        var prepOne = G.RMDPhi.prepareCaseText(fallback, {});
+        showDraftPreviewModal(container, apiPid, prepOne.text, prepOne.findings, prepOne.blocked, pid, { isCaseSeries: isSeries });
+        return;
       }
-
-      var prep = (G.RMDPhi && G.RMDPhi.prepareCaseText)
-        ? G.RMDPhi.prepareCaseText(casefile, {})
-        : { text: "", blocked: true, findings: ["The privacy check did not load. Close and reopen the app, then try again."] }; // never send an unchecked case file
-
-      showDraftPreviewModal(container, apiPid, prep.text, prep.findings, prep.blocked, pid);
+      if (!isSeries && caseList.length === 1) {
+        var prepSingle = G.RMDPhi.prepareCaseText(normalizeCaseRecord(caseList[0].value), {});
+        showDraftPreviewModal(container, apiPid, prepSingle.text, prepSingle.findings, prepSingle.blocked, pid, { isCaseSeries: false });
+        return;
+      }
+      var chunks = [];
+      var allFindings = [];
+      var anyBlocked = false;
+      for (var ci = 0; ci < caseList.length; ci++) {
+        var rec = caseList[ci];
+        var prepN = G.RMDPhi.prepareCaseText(normalizeCaseRecord(rec.value), {});
+        if (prepN.blocked) anyBlocked = true;
+        if (prepN.findings && prepN.findings.length) {
+          for (var fi = 0; fi < prepN.findings.length; fi++) allFindings.push("Patient " + (ci + 1) + ": " + prepN.findings[fi]);
+        }
+        chunks.push("Patient " + (ci + 1) + ":\n" + prepN.text);
+      }
+      var resSec = findSectionById("results");
+      if (resSec && resSec.text && resSec.text.trim()) {
+        var safeMcSummary = resSec.text.trim().replace(/^Patient\s*:\s*([\d,\s]+)$/gim, "Case numbers: $1");
+        var resPrep = G.RMDPhi.prepareCaseText(safeMcSummary, {});
+        if (resPrep.blocked) anyBlocked = true;
+        chunks.push("Series Summary (Master Chart):\n" + resPrep.text);
+      }
+      showDraftPreviewModal(container, apiPid, chunks.join("\n\n"), allFindings, anyBlocked, pid, { isCaseSeries: true });
     }).catch(function () {
-      showDraftPreviewModal(container, apiPid, "Error loading case file.", ["Error loading case file."], true, pid);
+      showDraftPreviewModal(container, apiPid, "Error loading case file.", ["Error loading case file."], true, pid, { isCaseSeries: isSeries });
     });
   }
 
-  function showDraftPreviewModal(container, pid, initialText, initialFindings, initialBlocked, localPid) {
+  function showDraftPreviewModal(container, pid, initialText, initialFindings, initialBlocked, localPid, modalOpts) {
     var modal = D.getElementById("rmdCaseReportDraftModal");
     if (modal && modal.parentNode) modal.parentNode.removeChild(modal);
 
+    var isSeries = !!(modalOpts && modalOpts.isCaseSeries);
     var currentText = initialText || "";
     var currentFindings = initialFindings || [];
     var currentBlocked = true;
@@ -2307,7 +2412,7 @@
       lengthMode: crDraftOpt.lengthMode,
       journalId: crDraftOpt.journalId,
       journalSpec: crDraftOpt.journalSpec,
-      articleType: crDraftOpt.articleType || "Case Report",
+      articleType: crDraftOpt.articleType || (isSeries ? "Case Series" : "Case Report"),
       sectionId: ""
     }, crDraftOpt.journalId, crDraftOpt.journalSpec) : crDraftOpt;
 
@@ -2399,7 +2504,7 @@
 
     var h = [];
     h.push('<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">');
-    h.push('  <h3 style="margin:0; font-size:18px;">Draft Case Report with MaiK</h3>');
+    h.push('  <h3 style="margin:0; font-size:18px;">' + (isSeries ? 'Draft Case Series with MaiK' : 'Draft Case Report with MaiK') + '</h3>');
     h.push('  <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" id="rmd-cr-close-modal">Cancel</button>');
     h.push('</div>');
     h.push('<p style="font-size:13px; color:var(--rmd-mut); margin-bottom:12px;">Preview of the exact text that will be sent to MaiK. Ensure all personal identifiers are removed.</p>');
@@ -2471,7 +2576,7 @@
     sendBtn.onclick = function () {
       if (currentBlocked || !tickBox.checked) return;
       sendBtn.disabled = true;
-      if (statusMsg) statusMsg.innerHTML = '<span style="color:var(--rmd-acc);">Drafting case report sections with MaiK...</span>';
+      if (statusMsg) statusMsg.innerHTML = '<span style="color:var(--rmd-acc);">' + (isSeries ? 'Drafting case series sections with MaiK...' : 'Drafting case report sections with MaiK...') + '</span>';
 
       var body = {
         task: "case_report_draft",
@@ -2513,16 +2618,21 @@
           if (!st.manuscript) st.manuscript = defaultManuscript(pid);
           if (!st.manuscript.sections) st.manuscript.sections = [];
 
-          var keys = ["title", "abstract", "introduction", "casePresentation", "timeline", "discussion", "conclusion", "patientPerspective", "learningPoints"];
+          if (typeof secMap.title === "string" && secMap.title.trim()) {
+            st.manuscript.title = secMap.title.trim();
+          }
+          var keys = ["title", "keywords", "abstract", "introduction", "casePresentation", "timeline", "discussion", "conclusion", "patientPerspective", "learningPoints"];
           for (var k = 0; k < keys.length; k++) {
             var key = keys[k];
             var val = secMap[key];
             if (!val) continue;
-            var textVal = Array.isArray(val) ? val.join("\n- ") : String(val);
-            if (Array.isArray(val)) textVal = "- " + textVal;
+            var textVal = key === "keywords"
+              ? (Array.isArray(val) ? val.join(", ") : String(val))
+              : (Array.isArray(val) ? ("- " + val.join("\n- ")) : String(val));
+            if (!textVal || !textVal.replace(/^\s+|\s+$/g, "")) continue;
             fullDraftText += " " + textVal;
 
-            var existingSec = getSection(key);
+            var existingSec = findSectionById(key);
             st.aiDraftedSections[key] = true;
             draftedIds.push(key);
             if (existingSec) {
@@ -2546,6 +2656,50 @@
             }
           }
 
+          /* Auto-build Case Report Declarations from recorded IEC + Consent + AI disclosure if absent */
+          if (!findSectionById("declarations")) {
+            var storeRef = G.RMDStore;
+            var declPromise = Promise.resolve({});
+            if (storeRef && typeof storeRef.list === "function") {
+              var localId = localPid || st.projectId || pid;
+              declPromise = Promise.all([
+                storeRef.list(localId, "iec").catch(function () { return []; }),
+                storeRef.list(localId, "pubconsent").catch(function () { return []; })
+              ]).then(function (pair) {
+                var iecItem = pair[0] && pair[0][0] ? (pair[0][0].value || pair[0][0]) : null;
+                var pcItem = pair[1] && pair[1][0] ? (pair[1][0].value || pair[1][0]) : null;
+                return { iec: iecItem, pubconsent: pcItem };
+              });
+            }
+            declPromise.then(function (meta) {
+              if (findSectionById("declarations")) return;
+              var dLines = [];
+              var iec = meta.iec || {};
+              var pc = meta.pubconsent || {};
+              var iecStatus = iec.status ? String(iec.status) : "waived";
+              var iecLine = "Ethics approval: Institutional Ethics Committee (" + iecStatus +
+                (iec.reference ? (", reference " + iec.reference) : "") +
+                (iec.date ? (", dated " + iec.date) : "") + ").";
+              dLines.push(iecLine);
+              var noun = isSeries ? "case series" : "case report";
+              var pcLine = pc.confirmedDate
+                ? ("Consent for publication: Written informed consent was obtained from the " + (isSeries ? "patients" : "patient") + " for publication of this " + noun + " and any accompanying images (confirmed " + pc.confirmedDate + ").")
+                : ("Consent for publication: Written informed consent was obtained from the " + (isSeries ? "patients" : "patient") + " for publication of this " + noun + " and any accompanying images.");
+              dLines.push(pcLine);
+              dLines.push("Funding: No external funding was received for this work.");
+              dLines.push("Competing interests: The authors declare no competing interests.");
+              dLines.push("Data availability: All de-identified clinical data supporting this " + noun + " are included within the article.");
+              dLines.push("Authors' contributions: [Author: insert CRediT author contributions after listing author names and affiliations.]");
+              dLines.push("Use of AI: StewardMD ResearchMD (MaiK) assisted in drafting the initial manuscript structure from de-identified case notes; all clinical details were verified and approved by the authors.");
+              var declText = dLines.join("\n\n");
+              st.manuscript.sections.push({ id: "declarations", heading: "Declarations", text: declText });
+              st.manuscript.sections = sortSections(st.manuscript.sections);
+              saveLocalManuscript(localPid || st.projectId || pid, st.manuscript);
+              syncDraftSectionsToServer([{ id: "declarations", heading: "Declarations", text: declText }]);
+              render(container);
+            });
+          }
+
           if (G.RMDPhi && G.RMDPhi.numbersNotIn) {
             st.caseReportMissingNumbers = G.RMDPhi.numbersNotIn(fullDraftText, currentText);
           } else {
@@ -2557,11 +2711,11 @@
           saveLocalManuscript(localPid || st.projectId || pid, st.manuscript);
           var syncedList = [];
           for (var sk = 0; sk < draftedIds.length; sk++) {
-            var sObj = getSection(draftedIds[sk]);
+            var sObj = findSectionById(draftedIds[sk]);
             if (sObj) syncedList.push({ id: sObj.id, heading: sObj.heading, text: sObj.text });
           }
           syncDraftSectionsToServer(syncedList);
-          if (getSection("casePresentation")) st.selectedSectionId = "casePresentation";
+          if (findSectionById("casePresentation")) st.selectedSectionId = "casePresentation";
           var crMt = (SMD.pricing && SMD.pricing.chargeMtFromResponse) ? SMD.pricing.chargeMtFromResponse(resp.data) : null;
           st.saveNotice = "Drafted by MaiK. Review and verify every clinical detail before approving." + (crMt != null ? (" Charged: " + (SMD.pricing && SMD.pricing.formatMt ? SMD.pricing.formatMt(crMt) : (crMt + " MaiK Tokens")) + ".") : "");
           closeModal();
@@ -2640,10 +2794,19 @@
     return true;
   }
 
+  function hasSectionText(man, secId) {
+    var secs = (man && Array.isArray(man.sections)) ? man.sections : [];
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i] && secs[i].id === secId && String(secs[i].text || "").trim()) return true;
+    }
+    return false;
+  }
+
   function renderDraftCard(man, proj, isCaseReport, hasDraft) {
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
     var poBusyOrReview = !!(st.poConfirm || isPoActive || st.poResumeCheckpoint || st.poStatus === "failed" || st.poStatus === "paused" || st.poStatus === "cancelled" || st.poError || (st.ai && (st.ai.busy || st.ai.error)));
-    var showFullCard = !hasDraft || st.redraftOpen || poBusyOrReview;
+    var caseStillEmpty = isCaseReport && !hasSectionText(man, "casePresentation") && !hasSectionText(man, "abstract");
+    var showFullCard = !hasDraft || caseStillEmpty || st.redraftOpen || poBusyOrReview;
     var optApi = draftOptionsApi();
     var draftOpt = getActiveDraftOption();
     var h = [];
@@ -2706,9 +2869,10 @@
       }));
       h.push('    </div>');
     } else {
+      var isSeriesCard = isCaseSeriesProject(proj);
       h.push('    <div class="rmd-draft-opt">');
-      h.push('      <div class="rmd-draft-opt-label">Case report draft</div>');
-      h.push('      <div class="rmd-draft-opt-desc">Draft your CARE (case report) sections after an on-device identifier check, or write manually.</div>');
+      h.push('      <div class="rmd-draft-opt-label">' + (isSeriesCard ? 'Case series draft' : 'Case report draft') + '</div>');
+      h.push('      <div class="rmd-draft-opt-desc">' + (isSeriesCard ? 'Draft your CARE (case series) sections across all entered patients after an on-device identifier check, or write manually.' : 'Draft your CARE (case report) sections after an on-device identifier check, or write manually.') + '</div>');
       h.push('      <div class="rmd-ai-actions">');
       h.push('        <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="ask-maik-case-report">Ask MaiK to draft it</button>');
       h.push('        <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-ai="manual">Write it myself</button>');
@@ -3214,8 +3378,7 @@
             d.references = curRefs;
             var refLines = [];
             for (var rli = 0; rli < curRefs.length; rli++) {
-              var crf = curRefs[rli];
-              var crTxt = typeof crf === "string" ? crf : (crf && (crf.citation || crf.title || crf.key));
+              var crTxt = formatReferenceLine(curRefs[rli]);
               if (crTxt) refLines.push((rli + 1) + ". " + crTxt);
             }
             if (refLines.length) {
@@ -3256,17 +3419,25 @@
     var apid = encodeURIComponent(rawPid);
     var prevSync = st.draftSyncPromise ? st.draftSyncPromise.catch(function () {}) : Promise.resolve();
     var ver = (st.manuscript && typeof st.manuscript.version === "number") ? st.manuscript.version : 1;
+    function syncServerResetDraft(putRes) {
+      manuscriptMissing[rawPid] = false;
+      if (putRes && typeof putRes.version === "number") {
+        ver = putRes.version;
+        if (st.manuscript) st.manuscript.version = putRes.version;
+      }
+      if (st.manuscript && (st.manuscript.status === "approved" || st.manuscript.status === "review")) {
+        st.manuscript.status = "draft";
+        st.manuscript.approval = null;
+        saveLocalManuscript(st.projectId, st.manuscript);
+      }
+    }
     function sendItemPut(secItem, useVer, retried) {
       return SMD.api.request("PUT", "/v1/projects/" + apid + "/manuscript/sections/" + encodeURIComponent(secItem.id), {
         version: useVer,
         heading: secItem.heading || secItem.id,
         text: secItem.text
       }).then(function (putRes) {
-        manuscriptMissing[rawPid] = false;
-        if (putRes && typeof putRes.version === "number") {
-          ver = putRes.version;
-          if (st.manuscript) st.manuscript.version = putRes.version;
-        }
+        syncServerResetDraft(putRes);
         if (putRes && putRes.tokens && st.manuscript) {
           mergeManuscriptTokens(putRes.tokens);
         }
@@ -3284,11 +3455,7 @@
         version: useVer,
         references: refsArr
       }).then(function (putRes) {
-        manuscriptMissing[rawPid] = false;
-        if (putRes && typeof putRes.version === "number") {
-          ver = putRes.version;
-          if (st.manuscript) st.manuscript.version = putRes.version;
-        }
+        syncServerResetDraft(putRes);
         if (putRes && Array.isArray(putRes.references) && st.manuscript) {
           st.manuscript.references = putRes.references;
         }
@@ -3298,7 +3465,7 @@
           if (st.manuscript) st.manuscript.version = ver;
           return sendRefsPut(refsArr, ver, true);
         }
-        return null;
+        throw err;
       });
     }
     var validItems = [];
@@ -3308,16 +3475,6 @@
     }
     if (!validItems.length && !hasRefs) return Promise.resolve();
     var chain = prevSync;
-    for (var vi = 0; vi < validItems.length; vi++) {
-      (function (secItem, idx) {
-        chain = chain.then(function () {
-          if (idx === 0 && st.manuscript && typeof st.manuscript.version === "number") {
-            ver = st.manuscript.version;
-          }
-          return sendItemPut(secItem, ver, false);
-        });
-      })(validItems[vi], vi);
-    }
     if (hasRefs) {
       chain = chain.then(function () {
         if (st.manuscript && typeof st.manuscript.version === "number") {
@@ -3325,6 +3482,16 @@
         }
         return sendRefsPut(referencesList, ver, false);
       });
+    }
+    for (var vi = 0; vi < validItems.length; vi++) {
+      (function (secItem, idx) {
+        chain = chain.then(function () {
+          if (!hasRefs && idx === 0 && st.manuscript && typeof st.manuscript.version === "number") {
+            ver = st.manuscript.version;
+          }
+          return sendItemPut(secItem, ver, false);
+        });
+      })(validItems[vi], vi);
     }
     var myPromise;
     myPromise = chain.then(function () {
@@ -3361,6 +3528,18 @@
         list.push({ id: keys[k], heading: keys[k].charAt(0).toUpperCase() + keys[k].slice(1), text: secs[keys[k]] });
       }
     }
+    if (Array.isArray(d.keywords) && d.keywords.length) {
+      var hasKwSec = false;
+      for (var kci = 0; kci < list.length; kci++) {
+        if (list[kci] && String(list[kci].id || "").toLowerCase() === "keywords" && String(list[kci].text || "").trim()) {
+          hasKwSec = true;
+          break;
+        }
+      }
+      if (!hasKwSec) {
+        list.push({ id: "keywords", heading: "Keywords", text: d.keywords.join("; ") });
+      }
+    }
     if (Array.isArray(d.references) && d.references.length) {
       st.manuscript.references = d.references.slice();
       var hasRefSec = false;
@@ -3373,8 +3552,7 @@
       if (!hasRefSec) {
         var refLines = [];
         for (var rli = 0; rli < d.references.length; rli++) {
-          var rf = d.references[rli];
-          var rtxt = typeof rf === "string" ? rf : (rf && (rf.citation || rf.title || rf.key));
+          var rtxt = formatReferenceLine(d.references[rli]);
           if (rtxt) refLines.push((rli + 1) + ". " + rtxt);
         }
         if (refLines.length) {
@@ -3411,7 +3589,7 @@
     }
     st.manuscript.sections = sortSections(st.manuscript.sections);
     var activeOpt = getActiveDraftOption();
-    if (activeOpt && activeOpt.sectionId && getSection(activeOpt.sectionId)) {
+    if (activeOpt && activeOpt.sectionId && findSectionById(activeOpt.sectionId)) {
       st.selectedSectionId = activeOpt.sectionId;
     }
     var optApi = draftOptionsApi();
@@ -3429,11 +3607,18 @@
     return ["manuscript"];
   }
 
-  function getSection(id) {
-    if (!st.manuscript || !st.manuscript.sections) return null;
+  function findSectionById(id) {
+    if (!st.manuscript || !st.manuscript.sections || !id) return null;
     for (var i = 0; i < st.manuscript.sections.length; i++) {
       if (st.manuscript.sections[i].id === id) return st.manuscript.sections[i];
     }
+    return null;
+  }
+
+  function getSection(id) {
+    var exact = findSectionById(id);
+    if (exact) return exact;
+    if (!st.manuscript || !st.manuscript.sections) return null;
     return st.manuscript.sections[0] || null;
   }
 
@@ -4462,13 +4647,30 @@
     function done() {
       st.manuscript.status = "approved";
       st.manuscript.approval = { status: "approved", approvedBy: "clinician", approvedAt: new Date().toISOString() };
+      saveLocalManuscript(st.projectId, st.manuscript);
       st.saveNotice = "Marked as final.";
       render(container);
     }
 
+    function sendApprove(useVer, retried) {
+      return SMD.api.request("POST", "/v1/projects/" + pid + "/manuscript/approval/approve", {
+        version: useVer,
+        decision: "approved"
+      }).then(function () {
+        manuscriptMissing[apiProjectId()] = false;
+        done();
+      }, function (err) {
+        if (!retried && err && err.code === "stale_version" && err.current && err.current.manuscript && typeof err.current.manuscript.version === "number") {
+          st.manuscript.version = err.current.manuscript.version;
+          return sendApprove(st.manuscript.version, true);
+        }
+        st.saveNotice = (err && err.message) ? ("Could not mark as final: " + err.message) : "Could not mark as final on server.";
+        render(container);
+      });
+    }
+
     if (SMD.api) {
-      SMD.api.request("POST", "/v1/projects/" + pid + "/manuscript/approval/approve", payload)
-        .then(function () { manuscriptMissing[apiProjectId()] = false; done(); }, done);
+      sendApprove(st.manuscript.version, false);
     } else {
       done();
     }
@@ -4927,6 +5129,64 @@
     return "The results are illustrated in " + list + ".";
   }
 
+  function splitMdPipeRow(line) {
+    var trimmed = String(line || "").trim();
+    if (!trimmed || trimmed.charAt(0) !== "|" || trimmed.charAt(trimmed.length - 1) !== "|") return null;
+    var raw = trimmed.slice(1, -1).split("|");
+    var out = [];
+    for (var i = 0; i < raw.length; i++) out.push(raw[i].trim());
+    return out.length >= 2 ? out : null;
+  }
+
+  function isMdSepRow(line) {
+    var trimmed = String(line || "").trim();
+    return /^\|\s*[:-]+[-:\s|]*\|$/.test(trimmed);
+  }
+
+  function appendSectionBodyBlocks(parts, secPlain, secHeading, tableCounter) {
+    var lines = String(secPlain || "").split("\n");
+    var i = 0;
+    while (i < lines.length) {
+      var headers = splitMdPipeRow(lines[i]);
+      if (headers && i + 1 < lines.length && isMdSepRow(lines[i + 1])) {
+        var rows = [];
+        var j = i + 2;
+        while (j < lines.length) {
+          var row = splitMdPipeRow(lines[j]);
+          if (!row) break;
+          while (row.length < headers.length) row.push("");
+          if (row.length > headers.length) row = row.slice(0, headers.length);
+          rows.push(row);
+          j++;
+        }
+        if (rows.length) {
+          var tblXml = docxTableXml({
+            caption: (secHeading ? (secHeading + " summary.") : "Summary table."),
+            headers: headers,
+            rows: rows
+          }, tableCounter.n++);
+          if (tblXml) parts.push(tblXml);
+          i = j;
+          continue;
+        }
+      }
+      parts.push(docxParagraph(lines[i], false, 0));
+      i++;
+    }
+  }
+
+  function effectiveManTitle(man) {
+    var baseTitle = (man && man.title) ? String(man.title).trim() : "";
+    var secs = (man && Array.isArray(man.sections)) ? man.sections : [];
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i] && String(secs[i].id || "").toLowerCase() === "title") {
+        var tPlain = plainText(secs[i].text, man).trim();
+        if (tPlain) return tPlain;
+      }
+    }
+    return baseTitle;
+  }
+
   function buildDocxBytes(man, extras) {
     extras = extras || {};
     var tables = Array.isArray(extras.tables) ? extras.tables : [];
@@ -4936,7 +5196,15 @@
       if (figures[fi] && figures[fi].bytes && figures[fi].bytes.length) validFigures.push(figures[fi]);
     }
     var parts = [];
-    parts.push(docxParagraph(man.title || "Manuscript", true, 32));
+    var orderedSections = sortSections(man.sections || []);
+    var titleFromSec = "";
+    for (var tsi = 0; tsi < orderedSections.length; tsi++) {
+      if (orderedSections[tsi] && String(orderedSections[tsi].id || "").toLowerCase() === "title") {
+        titleFromSec = plainText(orderedSections[tsi].text, man).trim();
+        break;
+      }
+    }
+    parts.push(docxParagraph(titleFromSec || man.title || "Manuscript", true, 32));
     if (man.authors && man.authors.length) {
       /* F-10: an AI tool name is rejected from the byline. */
       var humanAuthors = [];
@@ -4946,16 +5214,17 @@
       if (humanAuthors.length) parts.push(docxParagraph(humanAuthors.join(", "), false, 0));
     }
     if (man.affiliations) parts.push(docxParagraph(man.affiliations, false, 0));
-    var orderedSections = sortSections(man.sections || []);
     var hasPopulatedRefsSection = false;
     var hasRefsArr = Array.isArray(man.references) && man.references.length > 0;
     var appendixSections = [];
     var bodySections = [];
     var bodyTextForRefs = "";
     var resultsInsertAt = -1;
+    var tableCounter = { n: 1 };
     for (var si = 0; si < orderedSections.length; si++) {
       var sItem = orderedSections[si];
       var sNorm = String((sItem && sItem.id) || "").toLowerCase();
+      if (sNorm === "title" && titleFromSec) continue;
       if (sNorm === "appendix" || sNorm === "supplementaryappendix") appendixSections.push(sItem);
       else bodySections.push(sItem);
     }
@@ -4968,9 +5237,8 @@
         parts.push(docxParagraph(sec.heading || "References", true, 28));
         for (var rdi = 0; rdi < man.references.length; rdi++) {
           var rObj = man.references[rdi];
-          var rLine = typeof rObj === "string"
-            ? rObj
-            : ((rdi + 1) + ". " + ((rObj && (rObj.citation || rObj.title || rObj.key)) || ""));
+          var rFmt = formatReferenceLine(rObj);
+          var rLine = typeof rObj === "string" ? rFmt : (rFmt ? ((rdi + 1) + ". " + rFmt) : "");
           if (rLine) parts.push(docxParagraph(rLine, false, 0));
         }
         continue;
@@ -4981,10 +5249,7 @@
       parts.push(docxParagraph(sec.heading || sec.id, true, 28));
       var secPlain = plainText(sec.text, man);
       bodyTextForRefs += secPlain + "\n";
-      var lines = secPlain.split("\n");
-      for (var j = 0; j < lines.length; j++) {
-        parts.push(docxParagraph(lines[j], false, 0));
-      }
+      appendSectionBodyBlocks(parts, secPlain, sec.heading || sec.id, tableCounter);
       if (sid === "results" && resultsInsertAt < 0) resultsInsertAt = parts.length;
     }
     if (validFigures.length) {
@@ -5003,16 +5268,15 @@
       parts.push(docxParagraph("References", true, 28));
       for (var ri = 0; ri < man.references.length; ri++) {
         var refItem = man.references[ri];
-        var refText = typeof refItem === "string"
-          ? refItem
-          : ((ri + 1) + ". " + ((refItem && (refItem.citation || refItem.title || refItem.key)) || ""));
+        var refFmt = formatReferenceLine(refItem);
+        var refText = typeof refItem === "string" ? refFmt : (refFmt ? ((ri + 1) + ". " + refFmt) : "");
         if (refText) parts.push(docxParagraph(refText, false, 0));
       }
     }
     if (tables.length) {
       parts.push(docxParagraph("Tables", true, 28));
       for (var ti = 0; ti < tables.length; ti++) {
-        var tblXml = docxTableXml(tables[ti], ti + 1);
+        var tblXml = docxTableXml(tables[ti], tableCounter.n++);
         if (tblXml) parts.push(tblXml);
       }
     }
@@ -5076,6 +5340,67 @@
     return zipStore(zipEntries);
   }
 
+  function canvasToPngBytes(canvas, w, h, resolve, reject) {
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) { reject(new Error("PNG blob empty")); return; }
+        if (blob.arrayBuffer) {
+          blob.arrayBuffer().then(function (ab) { resolve({ bytes: new Uint8Array(ab), width: w, height: h }); }, reject);
+        } else if (typeof G.FileReader === "function") {
+          var fr = new G.FileReader();
+          fr.onload = function () { resolve({ bytes: new Uint8Array(fr.result), width: w, height: h }); };
+          fr.onerror = function () { reject(fr.error || new Error("PNG read failed")); };
+          fr.readAsArrayBuffer(blob);
+        } else {
+          reject(new Error("FileReader unavailable"));
+        }
+      }, "image/png");
+    } else {
+      try {
+        var b64 = String(canvas.toDataURL("image/png")).split(",")[1] || "";
+        var bin = G.atob(b64), arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        resolve({ bytes: arr, width: w, height: h });
+      } catch (e) { reject(e); }
+    }
+  }
+
+  function dataUrlToPngBytes(dataUrl, width, height) {
+    return new Promise(function (resolve, reject) {
+      var s = String(dataUrl || "");
+      if (!s) { reject(new Error("Empty image data")); return; }
+      var w = Number(width) || 720;
+      var h = Number(height) || 480;
+      if (/^data:image\/png;base64,/i.test(s) && typeof G.atob === "function") {
+        try {
+          var b64 = s.split(",")[1] || "";
+          var bin = G.atob(b64), arr = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          resolve({ bytes: arr, width: w, height: h });
+          return;
+        } catch (e0) {}
+      }
+      if (!D || typeof G.Image !== "function") {
+        reject(new Error("Image converter unavailable"));
+        return;
+      }
+      var canvas = D.createElement("canvas");
+      var img = new G.Image();
+      img.onload = function () {
+        var rw = img.naturalWidth || img.width || w;
+        var rh = img.naturalHeight || img.height || h;
+        canvas.width = rw;
+        canvas.height = rh;
+        var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+        if (!ctx) { reject(new Error("Canvas unavailable")); return; }
+        ctx.drawImage(img, 0, 0, rw, rh);
+        canvasToPngBytes(canvas, rw, rh, resolve, reject);
+      };
+      img.onerror = function () { reject(new Error("Failed to load image")); };
+      img.src = s;
+    });
+  }
+
   function svgToPngBytes(svgHtml) {
     return new Promise(function (resolve, reject) {
       if (!svgHtml || !D || typeof G.Image !== "function") {
@@ -5127,28 +5452,7 @@
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.scale(scale, scale);
         ctx.drawImage(img, 0, 0, w, h);
-        if (canvas.toBlob) {
-          canvas.toBlob(function (blob) {
-            if (!blob) { reject(new Error("PNG blob empty")); return; }
-            if (blob.arrayBuffer) {
-              blob.arrayBuffer().then(function (ab) { resolve({ bytes: new Uint8Array(ab), width: w, height: h }); }, reject);
-            } else if (typeof G.FileReader === "function") {
-              var fr = new G.FileReader();
-              fr.onload = function () { resolve({ bytes: new Uint8Array(fr.result), width: w, height: h }); };
-              fr.onerror = function () { reject(fr.error || new Error("PNG read failed")); };
-              fr.readAsArrayBuffer(blob);
-            } else {
-              reject(new Error("FileReader unavailable"));
-            }
-          }, "image/png");
-        } else {
-          try {
-            var b64 = String(canvas.toDataURL("image/png")).split(",")[1] || "";
-            var bin = G.atob(b64), arr = new Uint8Array(bin.length);
-            for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-            resolve({ bytes: arr, width: w, height: h });
-          } catch (e) { reject(e); }
-        }
+        canvasToPngBytes(canvas, w, h, resolve, reject);
       };
       img.onerror = function () { reject(new Error("Failed to rasterize SVG")); };
       img.src = url;
@@ -5873,6 +6177,40 @@
     });
   }
 
+  function readSavedImagesForDocx(localPid, mpid) {
+    var rmdStore = G.RMDStore;
+    if (!rmdStore || typeof rmdStore.list !== "function") return Promise.resolve([]);
+    return Promise.resolve().then(function () {
+      return rmdStore.list(localPid, "image");
+    }).then(function (recs) {
+      if (recs && recs.length) return recs;
+      if (mpid && mpid !== localPid) return rmdStore.list(mpid, "image");
+      return [];
+    }).catch(function () { return []; }).then(function (recs) {
+      var list = Array.isArray(recs) ? recs : [];
+      if (!list.length) return [];
+      var jobs = [];
+      for (var i = 0; i < list.length; i++) {
+        (function (rec, idx) {
+          var val = (rec && rec.value) || rec || {};
+          if (!val || !val.dataUrl) return;
+          var cap = String(val.caption || val.name || ("De-identified clinical figure " + (idx + 1))).replace(/\.[a-z0-9]{2,5}$/i, "");
+          jobs.push(
+            withTimeout(dataUrlToPngBytes(val.dataUrl, val.width, val.height), 4000, null).then(function (png) {
+              if (!png || !png.bytes || !png.bytes.length) return null;
+              return { id: (rec && rec.id) || ("img_" + (idx + 1)), bytes: png.bytes, width: png.width, height: png.height, caption: cap };
+            })
+          );
+        })(list[i], i);
+      }
+      return Promise.all(jobs).then(function (res) {
+        var out = [];
+        for (var j = 0; j < res.length; j++) if (res[j]) out.push(res[j]);
+        return out;
+      });
+    });
+  }
+
   function collectDocxExtras(man, proj) {
     var localPid = activeProjectId();
     var mpid = apiProjectId();
@@ -5886,10 +6224,12 @@
     var readStrobeP = isObs
       ? withTimeout(readStoreRec(localPid, mpid, "strobe", "flow"), 2000, null)
       : Promise.resolve(null);
+    var readImagesP = withTimeout(readSavedImagesForDocx(localPid, mpid), 3000, []);
 
-    return Promise.all([readMcP, readStrobeP]).then(function (pair) {
+    return Promise.all([readMcP, readStrobeP, readImagesP]).then(function (pair) {
       var mcAnalyses = pair[0];
       var strobeRec = pair[1];
+      var savedImages = Array.isArray(pair[2]) ? pair[2] : [];
       var strobeFigs = [];
       if (isObs && strobeScreen && typeof strobeScreen.hasData === "function" &&
           typeof strobeScreen.generateSvg === "function" && strobeScreen.hasData(strobeRec)) {
@@ -5904,16 +6244,16 @@
         var mcSpec = mcScreen._buildDocxTablesAndFigures(mcAnalyses);
         var combinedFigs = strobeFigs.concat(mcSpec.figureSvgs || []);
         return rasterizeFigures(combinedFigs).then(function (figs) {
-          return { tables: mcSpec.tables || [], figures: figs };
+          return { tables: mcSpec.tables || [], figures: figs.concat(savedImages) };
         });
       }
       if (strobeFigs.length) {
         return rasterizeFigures(strobeFigs).then(function (figs) {
-          return { tables: [], figures: figs };
+          return { tables: [], figures: figs.concat(savedImages) };
         });
       }
       if (isPrimaryStudyType(proj) || isCaseProject(proj) || !SMD.api || typeof SMD.api.request !== "function") {
-        return { tables: [], figures: [] };
+        return { tables: [], figures: savedImages };
       }
 
       var base = "/v1/projects/" + encodeURIComponent(mpid);
@@ -6357,11 +6697,28 @@
     return out;
   }
 
+  function formatReferenceLine(r) {
+    if (typeof r === "string") return r.replace(/^\s+|\s+$/g, "");
+    if (!r || typeof r !== "object") return "";
+    var base = String(r.citation || r.title || r.key || "").replace(/^\s+|\s+$/g, "");
+    if (!base) return "";
+    var doi = r.doi ? String(r.doi).replace(/^\s+|\s+$/g, "").replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").replace(/\.+$/, "") : "";
+    var pmid = r.pmid ? String(r.pmid).replace(/^\s+|\s+$/g, "").replace(/^PMID[:\s]*/i, "") : "";
+    if (doi && base.toLowerCase().indexOf(doi.toLowerCase()) < 0) {
+      if (!/[.!?]$/.test(base)) base += ".";
+      base += " doi:" + doi + ".";
+    }
+    if (pmid && !new RegExp("\\bPMID[:\\s]*" + pmid.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(base)) {
+      if (!/[.!?]$/.test(base)) base += ".";
+      base += " PMID: " + pmid + ".";
+    }
+    return base;
+  }
+
   function rebuildReferencesSectionText(refs) {
     var lines = [];
     for (var i = 0; i < (refs || []).length; i++) {
-      var r = refs[i];
-      var txt = typeof r === "string" ? r : (r && (r.citation || r.title || r.key));
+      var txt = formatReferenceLine(refs[i]);
       if (txt) lines.push((i + 1) + ". " + txt);
     }
     return lines.join("\n");
@@ -6412,7 +6769,7 @@
     if (!existingRef) {
       st.manuscript.references.push({
         key: refObj.key,
-        citation: refObj.citation,
+        citation: formatReferenceLine(refObj) || refObj.citation,
         doi: refObj.doi || "",
         pmid: refObj.pmid || "",
         title: refObj.title || "",
@@ -6562,7 +6919,7 @@
     /* Header */
     h.push('<div class="rmd-man-topbar">');
     h.push('  <div class="rmd-man-topbar-info">');
-    h.push('    <h3 class="rmd-man-title">' + esc(man.title || "ResearchMD Manuscript") + '</h3>');
+    h.push('    <h3 class="rmd-man-title">' + esc(effectiveManTitle(man) || "ResearchMD Manuscript") + '</h3>');
     h.push('    <p class="rmd-man-meta">Version ' + esc(verNum) + ' &#183; ' + esc(statusText) + '</p>');
     if (wcParts.length) {
       h.push('    <p class="rmd-man-wordcounts" data-rmd-wordcounts="1">' + wcParts.join(" &#183; ") + '</p>');
@@ -6607,7 +6964,7 @@
       h.push('  <button type="button" role="tab" aria-selected="' + (st.phoneTab === "approve" ? "true" : "false") + '" class="rmd-man-phone-btn' + (st.phoneTab === "approve" ? " rmd-seg-active" : "") + '" data-rmd-phone-tab="approve">Approve</button>');
       h.push('</div>');
       h.push('<div class="rmd-phone-notice">');
-      h.push('  Read and approve sections here. Editing needs a tablet.');
+      h.push('  Tap a section to read, edit, or approve.');
       h.push('</div>');
     }
 
@@ -6869,7 +7226,7 @@
     else {
       var curSec = getSection(st.selectedSectionId);
       var secText = curSec ? curSec.text : "";
-      var isReadOnly = isLocked || phone;
+      var isReadOnly = isLocked || (phone && !st.phoneEditMode);
       var curSecApproved = !!(curSec && st.approvedSections && st.approvedSections[curSec.id]);
 
       h.push('<div class="rmd-editor-card">');
@@ -6897,6 +7254,10 @@
         h.push('    </div>');
       } else if (!isLocked && phone) {
         h.push('    <div class="rmd-editor-actions" style="margin-top:8px;">');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="phone-edit-toggle">' + (st.phoneEditMode ? 'Done editing' : 'Edit text') + '</button>');
+        if (st.phoneEditMode) {
+          h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="section-save">Save</button>');
+        }
         if (curSec && wordCount(secText) > 0) {
           h.push('      <button type="button" class="rmd-btn ' + (curSecApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '">' + (curSecApproved ? 'Approved section' : 'Approve section') + '</button>');
         }
@@ -7115,6 +7476,7 @@
         if (sid) {
           st.selectedSectionId = sid;
           st.viewMode = "editor";
+          st.phoneEditMode = false;
           if (isPhone()) st.phoneTab = "detail";
           render(container);
         }
@@ -7284,6 +7646,18 @@
       }
     }
 
+    var btnPhoneEdit = container.querySelector('[data-rmd="phone-edit-toggle"]');
+    if (btnPhoneEdit) {
+      btnPhoneEdit.onclick = function () {
+        if (st.phoneEditMode) {
+          var edEl = container.querySelector("#rmdSectionEditor");
+          if (edEl && edEl.getAttribute("contenteditable") === "true") syncEditorText(edEl);
+        }
+        st.phoneEditMode = !st.phoneEditMode;
+        render(container);
+      };
+    }
+
     var btnSave = container.querySelector('[data-rmd="section-save"]');
     if (btnSave) {
       btnSave.onclick = function () {
@@ -7341,7 +7715,7 @@
         st.exportNotice = null;
         var curP = SMD.store ? (SMD.store.getActiveProject ? SMD.store.getActiveProject() : SMD.store.getProject(st.projectId)) : null;
         var sType = String((curP && (curP.studyType || curP.study_type)) || "").toLowerCase().replace(/[-_\s]+/g, "");
-        if (sType === "casereport") {
+        if (sType === "casereport" || sType === "caseseries") {
           openCaseReportDraftModal(container);
           return;
         }

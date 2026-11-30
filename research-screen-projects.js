@@ -99,6 +99,14 @@
       firstScreen: "plan"
     },
     {
+      key: "survey",
+      title: "Run a cross-sectional survey",
+      eg: "A cross-sectional prevalence or questionnaire study. Example: sleep quality and screen time among medical students.",
+      studyType: "Cross-Sectional Survey",
+      defaultTitle: "My cross-sectional survey",
+      firstScreen: "plan"
+    },
+    {
       key: "obs",
       title: "Study patient records or a survey",
       eg: "An observational study. Example: outcomes after a new clinic pathway.",
@@ -174,6 +182,8 @@
       "#researchMD .rmd-proj-tl-next { margin: 0; font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-proj-tl-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }",
       "#researchMD .rmd-proj-tl-actions .rmd-btn { min-height: 44px; }",
+      "#researchMD .rmd-tut-def { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 2px; cursor: pointer; }",
+      "#researchMD .rmd-tut-def input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--rmd-acc); }",
       "@media (prefers-reduced-motion: reduce) { #researchMD .rmd-proj-tl-bar i { transition: none; } }"
     ].join("\n");
     D.head.appendChild(s);
@@ -231,8 +241,8 @@
     h.push('  </div>');
 
     // Topic discovery entry: one tap from the projects home, no blank page.
-    h.push('  <div class="rmd-card" data-rmd="topic-entry" style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;">');
-    h.push('    <div style="min-width:200px;flex:1 1 260px;">');
+    h.push('  <div class="rmd-card" data-rmd="topic-entry" style="display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">');
+    h.push('    <div style="min-width:0;flex:1 1 220px;">');
     h.push('      <h3 style="margin:0 0 4px;">Not sure what to study?</h3>');
     h.push('      <p class="rmd-muted" style="margin:0;">Find a thesis topic. We check real published papers, sample size and the time you have.</p>');
     h.push('    </div>');
@@ -383,6 +393,7 @@
       h.push('            <option value="Cohort study">Cohort Study (STROBE)</option>');
       h.push('            <option value="Case-Control study">Case-Control Study (STROBE)</option>');
       h.push('            <option value="Randomized Controlled Trial">Randomized Controlled Trial (CONSORT)</option>');
+      h.push('            <option value="Cross-Sectional Survey">Cross-Sectional Survey (STROBE)</option>');
       h.push('            <option value="Cross-Sectional / Master Chart Study">Original Study / Master Chart (STROBE)</option>');
       h.push('            <option value="Thesis to Journal Article">Thesis to Journal Article</option>');
       h.push('            <option value="Randomized Controlled Trials">Randomized Controlled Trials Review</option>');

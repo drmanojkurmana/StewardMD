@@ -144,9 +144,18 @@
     return out;
   }
 
+  function splitValueUnit(rawVal, rawUnit) {
+    var u = trim(rawUnit);
+    var v = trim(rawVal);
+    if (u) return { value: str(rawVal), unit: u };
+    var m = v.match(/^(-?\d+(?:\.\d+)?)\s+([A-Za-z%\/µμ][A-Za-z0-9\/%µμ^.\-]{0,20})$/);
+    if (m) return { value: m[1], unit: m[2] };
+    return { value: str(rawVal), unit: "" };
+  }
+
   /* Pure: per-patient case files become a master chart (one row per patient). */
   function chartFromCasefiles(records) {
-    var list = [], tests = [], seen = {}, i, j, k, cf, inv, name;
+    var list = [], tests = [], seen = {}, i, j, k, cf, inv, name, vu;
     var recs = Object.prototype.toString.call(records) === "[object Array]" ? records : [];
     for (i = 0; i < recs.length; i++) {
       cf = normCasefile(recs[i] && recs[i].value);
@@ -155,7 +164,8 @@
         inv = cf.investigations[j];
         name = trim(inv.test);
         if (!name) continue;
-        if (trim(inv.unit)) name += " (" + trim(inv.unit) + ")";
+        vu = splitValueUnit(inv.value, inv.unit);
+        if (vu.unit) name += " (" + vu.unit + ")";
         if (!seen[name]) { seen[name] = 1; tests.push(name); }
       }
     }
@@ -171,8 +181,9 @@
         for (k = 0; k < cf.investigations.length; k++) {
           inv = cf.investigations[k];
           name = trim(inv.test);
-          if (trim(inv.unit)) name += " (" + trim(inv.unit) + ")";
-          if (name === tests[j]) { val = inv.value; break; }
+          vu = splitValueUnit(inv.value, inv.unit);
+          if (vu.unit) name += " (" + vu.unit + ")";
+          if (name === tests[j]) { val = vu.value; break; }
         }
         row.push(val);
       }
@@ -367,7 +378,7 @@
     h += '<h3>Summarise the series</h3>';
     h += '<p class="rmd-muted">Turn the case files into a master chart to describe age, sex, test values and common features. No hypothesis test is run unless you ask for one.</p>';
     h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-cf="tochart"' + (st.busy ? " disabled" : "") + '>Turn into master chart</button>';
-    h += '<p class="rmd-muted">For a surgical case series, many journals ask for PROCESS 2025. Check the journal\u2019s instructions.</p>';
+    h += '<p class="rmd-muted">For a surgical case series, many journals ask for PROCESS 2025 (the reporting checklist for surgical case series). Check the journal\u2019s instructions.</p>';
     h += '</div>';
     return h;
   }

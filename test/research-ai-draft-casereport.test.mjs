@@ -199,11 +199,12 @@ describe("case report AI drafts and consent", { concurrency: false, skip: SKIP }
     const crSections = {
       sections: {
         title: "Adult onset Still disease presenting with acute liver dysfunction",
-        abstract: "A 45-year-old female presented with high grade spiking fevers, evanescent salmon-pink rash, and arthralgia.",
-        introduction: "Adult onset Still disease is a rare systemic autoinflammatory disorder of unknown etiology.",
+        keywords: ["Adult onset Still disease", "Liver dysfunction", "Ferritin", "Case Report"],
+        abstract: "Background: Rare disorder. Case Presentation: A 45-year-old female presented with high grade spiking fevers, evanescent salmon-pink rash, and arthralgia. Conclusion: Steroids led to recovery.",
+        introduction: "Adult onset Still disease is a rare systemic autoinflammatory disorder of unknown etiology. [@key]",
         casePresentation: "Day 1: Patient presented with 39 C fever and joint pain. Day 3: Liver enzymes elevated with ferritin 4500 ng/mL.",
         timeline: "Day 1: Presentation. Day 3: Liver injury identified. Day 7: Remission achieved on steroids.",
-        discussion: "This case highlights the importance of recognising acute hepatic involvement in autoinflammatory illness.",
+        discussion: "This case highlights the importance of recognising acute hepatic involvement in autoinflammatory illness. [@smith2020]",
         conclusion: "Prompt immunosuppressive therapy led to full biochemical recovery.",
         patientPerspective: "The patient reported rapid relief of debilitating fevers within 48 hours of starting treatment.",
         learningPoints: [
@@ -227,10 +228,14 @@ describe("case report AI drafts and consent", { concurrency: false, skip: SKIP }
     assert.equal(res.draft.status, "unverified");
     assert.ok(res.draft.sections, "sections object exists");
     assert.equal(res.draft.sections.title, "Adult onset Still disease presenting with acute liver dysfunction");
+    assert.deepEqual(res.draft.sections.keywords, ["Adult onset Still disease", "Liver dysfunction", "Ferritin", "Case Report"]);
     assert.equal(res.draft.sections.abstract.length > 20, true);
     assert.equal(res.draft.sections.casePresentation.length > 20, true);
     assert.equal(res.draft.sections.learningPoints.length, 2);
     assert.equal(res.draft.sections.learningPoints[0], "Hyperferritinemia exceeding 4000 ng/mL is a strong clue.");
+    assert.equal(/\[@/.test(res.draft.sections.introduction + " " + res.draft.sections.discussion), false, "stray [@key] stripped");
+    assert.equal(llm.calls[0].opts.system.includes("80-120 words outline"), false, "case report prompt does not use IMRaD two-pass outline");
+    assert.ok(llm.calls[0].opts.system.includes("CARE"), "case report prompt uses CARE directives");
   });
 
   test("402 on empty wallet", async () => {
@@ -307,5 +312,40 @@ describe("case report AI drafts and consent", { concurrency: false, skip: SKIP }
     assert.equal(res.http, 422, "PHI gate refused with 422");
     assert.equal(res.error.code, "phi_blocked");
     assert.equal(llm.calls.length, 0, "LLM was not called");
+  });
+
+  test("case_report_draft uses Case Series CARE prompt when studyType is case_series or multi-patient notes", async () => {
+    const env = freshEnv();
+    fundWallet(env, "alice@example.com", 50);
+    const proj = await makeProject(env, "case_series");
+    await call(env, "POST", "v1/projects/" + proj.id + "/publication-consent", "tok-alice", {
+      writtenConsentObtained: true, manuscriptSeen: true, confirmedDate: "2026-10-25"
+    });
+    resetLlm(async () => JSON.stringify({
+      sections: {
+        title: "Scrub Typhus Presenting with Acute Pancreatitis: A Five-Patient Case Series",
+        keywords: ["Scrub typhus", "Acute pancreatitis", "Case Series"],
+        abstract: "Background: Scrub typhus rarely causes acute pancreatitis.",
+        introduction: "Introduction text.",
+        casePresentation: "Patient 1 through Patient 5 presented with fever and epigastric pain.",
+        timeline: "Day 0 admission through Day 21 follow-up.",
+        discussion: "Early doxycycline led to rapid recovery.",
+        conclusion: "Consider scrub typhus in endemic acute pancreatitis.",
+        patientPerspective: "Patients reported relief with conservative therapy.",
+        learningPoints: ["Examine for eschar in febrile pancreatitis."]
+      }
+    }));
+    const res = await call(env, "POST", "v1/projects/" + proj.id + "/ai-draft", "tok-alice", {
+      task: "case_report_draft",
+      input: {
+        articleType: "Case Series",
+        caseText: "Patient 1:\nAge: 28 Sex: Male\n\nPatient 2:\nAge: 35 Sex: Female"
+      }
+    });
+    assert.equal(res.http, 200, JSON.stringify(res));
+    assert.ok(llm.calls.length === 1);
+    assert.match(llm.calls[0].parts[0].text, /case series/i);
+    assert.match(llm.calls[0].parts[0].text, /Patient 2/);
+    assert.ok(res.draft.sections.keywords.includes("Case Series"));
   });
 });

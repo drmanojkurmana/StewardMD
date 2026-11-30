@@ -863,3 +863,85 @@ test("D6 fixes: preserves Appendix newline separation and strips PROSPERO regist
   assert.ok(llmCalls[0].opts.system.includes("NEVER append the dataset source [@dataset_...]"), llmCalls[0].opts.system);
   assert.ok(!llmCalls[0].parts[0].text.includes("PRISMA 2020 selection flow"), llmCalls[0].parts[0].text);
 });
+
+test("Cross-Sectional Survey: protocol uses participant criteria; manuscript_draft omits Cox/Schoenfeld, preserves derived % and own-data IEC Declarations, and emits Keywords", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const created = await api(env, "POST", "v1/projects", {
+    title: "Poor sleep quality and bedtime screen time among medical students",
+    studyType: "Cross-Sectional Survey",
+    researchQuestion: "What is the prevalence of poor sleep quality and is bedtime screen time associated with it?",
+  });
+  const pid = created.project.id;
+
+  // 1) Primary study protocol must frame participant-level eligibility, not literature-review studies
+  llmResponder = async () => JSON.stringify({
+    title: "Poor sleep quality and bedtime screen time among medical students",
+    pico: {
+      population: "Undergraduate medical students aged 18 to 25 years",
+      intervention: "Bedtime smartphone and screen exposure (>= 2 hours before sleep)",
+      comparison: "Bedtime screen exposure < 2 hours before sleep",
+      outcome: "Poor sleep quality (PSQI > 5)",
+    },
+    peco: {
+      population: "Undergraduate medical students aged 18 to 25 years",
+      exposure: "Bedtime smartphone and screen exposure (>= 2 hours before sleep)",
+      comparison: "Bedtime screen exposure < 2 hours before sleep",
+      outcome: "Poor sleep quality (PSQI > 5)",
+    },
+    eligibility: [
+      "Include: Undergraduate MBBS students aged 18-25 years who give informed consent",
+      "Exclude: Incomplete PSQI responses or diagnosed sleep disorder on sedatives",
+    ],
+    outcomes: { primary: "Poor sleep quality (PSQI > 5)", secondary: ["Global PSQI score"] },
+    analysis: { measure: "OR", model: "multivariable logistic regression" },
+  });
+  const protoRes = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "protocol",
+    input: {
+      title: "Poor sleep quality and bedtime screen time among medical students",
+      studyType: "Cross-Sectional Survey",
+      question: "What is the prevalence of poor sleep quality and is bedtime screen time associated with it?",
+    },
+  });
+  assert.equal(protoRes.http, 200, JSON.stringify(protoRes));
+  assert.ok(llmCalls[0].opts.system.includes("primary clinical study protocol"), "Protocol system prompt switches to primary study framing");
+  assert.ok(llmCalls[0].opts.system.includes("participant-level eligibility criteria"), "Protocol prompt requires participant-level criteria");
+
+  // 2) Cross-sectional manuscript_draft omits Cox/Schoenfeld, keeps (53.0%) derived from 212/400, includes Keywords & own-data IEC Declarations
+  llmCalls.length = 0;
+  llmResponder = async () => JSON.stringify({
+    title: "Poor sleep quality and bedtime screen time among medical students: a cross-sectional study",
+    keywords: ["Sleep Quality", "Medical Students", "Screen Time", "Cross-Sectional Studies", "PSQI"],
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "Background: Medical students often report poor sleep. Methods: Cross-sectional survey of 400 students. Results: Poor sleep was present in 212/400 (53.0%) students. Conclusion: Bedtime screen time is associated with poor sleep." },
+      { id: "introduction", heading: "Introduction", text: "Poor sleep impairs academic performance among undergraduate medical students." },
+      { id: "methods", heading: "Methods", text: "Students completed PSQI and bedtime screen questionnaires." },
+      { id: "results", heading: "Results", text: "Poor sleep quality was found in 212/400 participants (53.0%)." },
+      { id: "discussion", heading: "Discussion", text: "Over half of surveyed students had poor sleep quality." },
+    ],
+  });
+  const manRes = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: {
+      title: "Poor sleep quality and bedtime screen time among medical students",
+      studyType: "Cross-Sectional Survey",
+      iec: { committee: "Institutional Ethics Committee, GMC", approvalNumber: "IEC-2026-CM-042", approvalDate: "2026-03-10" },
+      savedResults: [
+        { type: "logistic", title: "Adjusted odds ratios", text: "n = 400, events = 212 (53.0%), model p < 0.001." },
+      ],
+      resultsText: "n = 400, events = 212 (53.0%).",
+    },
+  });
+  assert.equal(manRes.http, 200, JSON.stringify(manRes));
+  const sys = llmCalls[0].opts.system;
+  assert.ok(sys.includes("do NOT mention or apologise for missing Cox regression") && !/Efron/i.test(sys), "Non-survival cross-sectional prompt must forbid Cox/Schoenfeld apologies and omit Efron: " + sys);
+  const resSec = manRes.draft.sections.find((s) => s.id === "results");
+  assert.ok(resSec && resSec.text.includes("(53.0%)"), "Derived Master Chart percentage 53.0% preserved without empty (): " + (resSec && resSec.text));
+  assert.ok(!resSec.text.includes("()"), "No empty parentheses left by stripBareNumbers: " + resSec.text);
+  const kwSec = manRes.draft.sections.find((s) => s.id === "keywords");
+  assert.ok(kwSec && kwSec.text.includes("Sleep Quality"), "Keywords array promoted to keywords section: " + (kwSec && kwSec.text));
+  const declSec = manRes.draft.sections.find((s) => s.id === "declarations");
+  assert.ok(declSec && !declSec.text.includes("public de-identified clinical dataset"), "Own-data survey must not claim public dataset: " + (declSec && declSec.text));
+  assert.ok(declSec && declSec.text.includes("IEC-2026-CM-042"), "Declarations cites IEC approval number: " + (declSec && declSec.text));
+});

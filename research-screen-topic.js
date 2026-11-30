@@ -341,8 +341,8 @@
     h.push(progressHtml());
     h.push('<p class="rmd-topic-small">Step ' + STEPS.length + ' of ' + STEPS.length + '</p>');
     h.push('<h2 class="rmd-topic-q">Ready to find topics?</h2>');
-    h.push('<p class="rmd-muted">We will propose 3 to 5 topics, then check real papers in Europe PMC and your patient numbers before showing them. A topic is dropped if we cannot verify at least 2 PMIDs or if it needs more patients than you can see in the time left.</p>');
-    h.push('<button type="button" class="rmd-btn rmd-btn-quiet rmd-topic-why" data-rmd-topic="why" data-why="review">Why this matters</button>');
+    h.push('<div class="rmd-topic-helprow"><p class="rmd-muted">We will propose 3 to 5 topics, then check real papers in Europe PMC and your patient numbers before showing them. A topic is dropped if we cannot verify at least 2 PMIDs or if it needs more patients than you can see in the time left.</p>' +
+      '<button type="button" class="rmd-btn rmd-btn-quiet rmd-topic-why" data-rmd-topic="why" data-why="review">Why this matters</button></div>');
     if (st.busy) h.push('<p class="rmd-muted" role="status">Checking published papers in Europe PMC and PubMed. This can take up to two minutes.</p>');
     h.push('<div class="rmd-topic-review">');
     h.push('<div><b>Course</b> ' + esc(st.intake.course || "Not given") + '</div>');
