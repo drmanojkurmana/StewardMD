@@ -113,88 +113,19 @@
       "caption": "Clinical pathway for the evaluation and management of colorectal cancer."
     },
     {
-      "id": "colorectal_cancer-surgical-timing-pmmr",
-      "title": "Colon cancer surgical timing pathway: pMMR / MSS",
-      "steps": [
-        {
-          "step": "Stage I (cT1–T2, N0)",
-          "branch": "Upfront Surgery",
-          "action": "Upfront Colectomy + ≥12 LN Harvest (or Favorable T1 Polypectomy). Anatomic colectomy with en bloc regional lymphadenectomy (≥12 nodes). Complete endoscopic resection alone is acceptable for favorable T1 malignant polyps with clear margins, grade 1–2 histology, and no lymphovascular invasion or high-grade tumor budding. Surgical timing: Immediate upfront surgical or endoscopic resection. Alternative: No Adjuvant Chemo (Surveillance only). Guardrail: Adjuvant chemotherapy is not indicated for Stage I colon cancer; resect if high-risk polyp features (positive margin, LVI, grade 3, deep sm3) are present. Trials and guidelines: NCCN Colon v3.2026 Surgical Standards."
-        },
-        {
-          "step": "Stage II (T3–T4, N0 · Low vs High-Risk)",
-          "branch": "Upfront Surgery",
-          "action": "Upfront Colectomy → Risk-Stratified Adjuvant Decision. Upfront colectomy with ≥12 lymph nodes. Low-risk Stage II (T3N0, no high-risk features) proceeds to surveillance. High-risk Stage II (T4, <12 nodes, LVI/PNI, obstruction/perforation, poorly differentiated) receives adjuvant CAPOX (3 mo) or FOLFOX/5-FU (6 mo). Surgical timing: Immediate upfront colectomy; initiate adjuvant therapy within 6–8 weeks if high-risk. Alternative: Low Risk: Observe (High Risk: Adj Chemo). Guardrail: Confirm MMR/MSI status and evaluate pretreatment DPYD testing before starting fluoropyrimidines; consider low-dose aspirin if PI3K pathway-altered (NCCN v3.2026). Trials and guidelines: IDEA, MOSAIC, NCCN Colon v3.2026."
-        },
-        {
-          "step": "Resectable Stage III (Any T, N1–N2)",
-          "branch": "Upfront Surgery",
-          "action": "Upfront Colectomy → Adjuvant Oxaliplatin-Based Chemotherapy. Upfront oncologic colectomy followed by risk-adapted adjuvant oxaliplatin-based chemotherapy per IDEA: 3 months of CAPOX for low-risk Stage III (T1–3, N1), and 6 months of FOLFOX or 3–6 months of CAPOX for high-risk Stage III (T4 and/or N2). Surgical timing: Immediate upfront colectomy; start adjuvant chemo within 6–8 weeks. Alternative: IDEA Risk Split (3 mo vs 6 mo duration). Guardrail: Avoid anti-EGFR or bevacizumab in the adjuvant setting; counsel on cumulative oxaliplatin neuropathy and consider pretreatment DPYD testing. Trials and guidelines: IDEA Collaboration, MOSAIC, NCCN v3.2026."
-        },
-        {
-          "step": "Locally Advanced cT4b / Bulky Nodal",
-          "branch": "Neoadjuvant → Surgery",
-          "action": "Neoadjuvant FOLFOX/CAPOX (6 wk) → En Bloc Colectomy. Neoadjuvant FOLFOX or CAPOX for 6 weeks followed by multivisceral en bloc colectomy and completion of adjuvant chemotherapy (FOxTROT) to improve R0 resection rates and downstaging. Upfront en bloc surgery remains standard if obstructing or perforated. Surgical timing: Resection after 6 weeks (3 cycles FOLFOX / 2 cycles CAPOX) neoadjuvant chemo. Alternative: Or Upfront En Bloc (If obstructing/bleeding). Guardrail: Always confirm pMMR/MSS status before giving neoadjuvant chemotherapy—dMMR tumors respond poorly to cytotoxic neoadjuvant chemo and should receive IO instead. Trials and guidelines: FOxTROT, NCCN Colon v3.2026."
-        },
-        {
-          "step": "Resectable / Conversion Oligometastatic Stage IV · RAS/BRAF WT (Left)",
-          "branch": "Conversion → Surgery",
-          "action": "Conversion FOLFOX/FOLFIRI + Anti-EGFR → R0 Metastasectomy. For borderline-resectable liver/lung oligometastases in left-sided RAS/BRAF wild-type colon cancer, deliver doublet chemotherapy (FOLFOX or FOLFIRI) plus anti-EGFR (panitumumab or cetuximab; PARADIGM) to maximize tumor shrinkage, then proceed to R0 resection. If clearly resectable upfront, proceed to surgery ± perioperative FOLFOX/CAPOX. Surgical timing: Restage every 2 months; operate as soon as R0 resectable (limit pre-op chemo to 2–3 mo). Alternative: Or Upfront Resection (If clearly resectable). Guardrail: Do not combine anti-EGFR therapy with upfront resectable liver-limited surgery (New EPOC showed worse PFS); limit oxaliplatin/irinotecan pre-op cycles to avoid liver injury. Trials and guidelines: PARADIGM, EPOC, NCCN Colon v3.2026."
-        },
-        {
-          "step": "Resectable / Conversion Oligometastatic Stage IV · RAS/BRAF WT (Right) or RAS-Mutant",
-          "branch": "Conversion → Surgery",
-          "action": "Conversion Doublet or FOLFOXIRI + Bevacizumab → R0 Resection. For borderline-resectable oligometastatic right-sided or RAS-mutant colon cancer, deliver FOLFOX/FOLFIRI or FOLFOXIRI (in fit ECOG 0–1 patients; TRIBE/TRIBE-2) plus bevacizumab to achieve conversion to R0 resection. Upfront resection ± perioperative FOLFOX/CAPOX is preferred if clearly resectable. Surgical timing: Restage q2 mo; hold bevacizumab ≥28 days before and after major surgery. Alternative: Or Upfront Resection (Hold bev ≥28 days). Guardrail: Anti-EGFR agents are contraindicated in RAS-mutant tumors and lack first-line benefit in right-sided primary tumors; strictly respect the 28-day bevacizumab surgical washout. Trials and guidelines: TRIBE, TRIBE-2, NCCN Colon v3.2026."
-        },
-        {
-          "step": "Resectable / Conversion Oligometastatic Stage IV · BRAF V600E+",
-          "branch": "Systemic → Reassess",
-          "action": "1st-Line Encorafenib + Cetuximab + mFOLFOX6/FOLFIRI → MDT Reassess. BRAF V600E-mutant oligometastatic disease carries high early-relapse risk after upfront metastasectomy. Initiate first-line encorafenib + cetuximab + mFOLFOX6 or FOLFIRI (BREAKWATER; ORR 64–66%, mOS 30.3 mo; FDA traditional approval Feb 2026), and evaluate for selective consolidation surgery only upon durable systemic response. Surgical timing: Systemic induction first; multidisciplinary reassessment after 2–4 months. Alternative: High Relapse Risk (Selective surgery only). Guardrail: Avoid upfront metastasectomy without systemic induction in BRAF V600E+ mCRC due to aggressive biology; verify MSS/pMMR status first. Trials and guidelines: BREAKWATER (FDA Feb 2026), BREAKWATER Cohort 3."
-        },
-        {
-          "step": "Unresectable Widespread Stage IV · RAS/BRAF WT (Left)",
-          "branch": "Systemic Only",
-          "action": "1st-Line FOLFOX or FOLFIRI + Panitumumab / Cetuximab. First-line fluoropyrimidine doublet (FOLFOX or FOLFIRI) combined with panitumumab or cetuximab is standard for left-sided RAS/BRAF wild-type pMMR mCRC (PARADIGM demonstrated superior OS vs bevacizumab). No curative surgical role; reserve surgery for symptomatic obstruction/bleeding. Surgical timing: No curative surgery; asymptomatic primary tumor does not require upfront resection. Alternative: No Curative Surgery (Palliative if obstruct). Guardrail: Confirm extended RAS (KRAS/NRAS exons 2–4), BRAF V600E, and HER2 status prior to initiating anti-EGFR therapy. Trials and guidelines: PARADIGM, CALGB 80405, FIRE-3."
-        },
-        {
-          "step": "Unresectable Widespread Stage IV · RAS/BRAF WT (Right) or RAS-Mutant",
-          "branch": "Systemic Only",
-          "action": "1st-Line Doublet or FOLFOXIRI + Bevacizumab (No Curative Surgery). First-line FOLFOX, FOLFIRI, CAPOX, or intensified FOLFOXIRI (fit patients ≤75 yr, ECOG 0; TRIBE/TRIBE-2) combined with bevacizumab. Transition to fluoropyrimidine + bevacizumab maintenance after induction to reduce toxicity. Surgical timing: No curative surgical role; hold bevacizumab ≥28 days before any palliative procedure. Alternative: No Curative Surgery (Palliative if obstruct). Guardrail: Do not use anti-EGFR monoclonal antibodies in RAS-mutant or right-sided first-line mCRC; test for KRAS G12C and HER2 for later-line targeted options. Trials and guidelines: TRIBE, TRIBE-2, CAIRO3, AVEX."
-        },
-        {
-          "step": "Unresectable Widespread Stage IV · BRAF V600E+",
-          "branch": "Systemic Only",
-          "action": "1st-Line Encorafenib + Cetuximab + mFOLFOX6 or FOLFIRI. First-line encorafenib + cetuximab combined with mFOLFOX6 (mOS 30.3 vs 15.1 mo, HR 0.49; FDA traditional approval Feb 24, 2026) or FOLFIRI (BREAKWATER Cohort 3, ORR 64.4% vs 39.2%) is the standard of care for BRAF V600E-mutant pMMR mCRC. Surgical timing: No curative surgery; palliative intervention only for acute obstruction/perforation. Alternative: BREAKWATER SOC (mOS 30.3 vs 15.1 mo). Guardrail: Monitor for QTc prolongation, dermatologic/GI toxicities, and cutaneous malignancies; verify DPYD status before 5-FU initiation. Trials and guidelines: BREAKWATER (FDA Feb 2026), BREAKWATER Cohort 3."
-        }
-      ],
-      "caption": "Surgical timing decision tree: primary modality, sequence and timing by stage and biomarker. Verify against current NCCN/ESMO guidance and the tumour board before acting."
+      "id": "colorectal_cancer-surgical-timing",
+      "title": "Colon Cancer Surgical Timing Decision Tree",
+      "page": "/kb/pathways/colon-cancer-surgical-timing.html"
     },
     {
-      "id": "colorectal_cancer-surgical-timing-dmmr",
-      "title": "Colon cancer surgical timing pathway: dMMR / MSI-H",
-      "steps": [
-        {
-          "step": "Stage I – II (T1–T4a, N0)",
-          "branch": "Upfront Surgery",
-          "action": "Upfront Colectomy with En Bloc Lymphadenectomy (≥12 Nodes). Upfront oncologic colectomy with ≥12 lymph nodes sampled (or endoscopic polypectomy for favorable pedunculated T1 polyps). Stage I–II dMMR/MSI-H tumors carry favorable prognosis and do not benefit from adjuvant 5-FU monotherapy. Surgical timing: Immediate upfront resection. Alternative: No Adj 5-FU Alone (Observe T1–T4a N0). Guardrail: Do not administer single-agent fluoropyrimidine adjuvant therapy for Stage II dMMR/MSI-H colon cancer; confirm universal germline Lynch syndrome testing. Trials and guidelines: NCCN Colon v3.2026, ESMO Localized Colon."
-        },
-        {
-          "step": "Locally Advanced cT4b / Bulky Stage III",
-          "branch": "Neoadjuvant → Surgery",
-          "action": "Neoadjuvant Checkpoint Inhibitor (Dual-IO / Anti-PD-1) → Colectomy. Short-course neoadjuvant immunotherapy (nivolumab + ipilimumab per NICHE-2, or pembrolizumab/dostarlimab) yields high pathologic complete response rates and facilitates R0 resection of bulky/cT4b tumors. Alternatively, upfront en bloc resection followed by adjuvant FOLFOX/CAPOX + atezolizumab (ATOMIC / NCCN 2026). Surgical timing: Surgery ~4–6 weeks after neoadjuvant IO (or upfront en bloc if obstructing). Alternative: Or Upfront Surgery (Then ATOMIC regimen). Guardrail: Verify biopsy-confirmed dMMR/MSI-H status prior to neoadjuvant immunotherapy; emergency obstructing lesions require upfront diversion or resection. Trials and guidelines: NICHE-2, ATOMIC (NCCN v1–3.2026)."
-        },
-        {
-          "step": "Resectable Stage III (Upfront Resected)",
-          "branch": "Upfront Surgery",
-          "action": "Upfront Colectomy → Adjuvant FOLFOX/CAPOX + Atezolizumab. Oncologic colectomy followed by adjuvant fluoropyrimidine + oxaliplatin combined with atezolizumab (ATOMIC; DFS HR 0.50, P=0.0001; FDA approved Oct 8, 2026; NCCN Category 2A preferred for both low- and high-risk Stage III and Stage II T4bN0 dMMR colon cancer). Surgical timing: Immediate upfront surgery; start adjuvant chemo-IO within 6–8 weeks. Alternative: FDA Approved Oct 2026 (ATOMIC DFS HR 0.50). Guardrail: Consider pretreatment DPYD testing prior to fluoropyrimidine initiation; fluoropyrimidine monotherapy is downgraded to Category 2B in dMMR Stage III. Trials and guidelines: ATOMIC (FDA Oct 2026), NCCN Colon v3.2026."
-        },
-        {
-          "step": "Metastatic Stage IV (Oligo or Widespread)",
-          "branch": "Systemic IO First",
-          "action": "1st-Line Nivolumab + Ipilimumab or Pembrolizumab (No Upfront Surgery). First-line nivolumab + ipilimumab (CheckMate 8HW: superior PFS over chemotherapy and single-agent nivolumab) or pembrolizumab monotherapy (KEYNOTE-177). Reserve surgical resection only for selected patients with isolated persistent oligometastatic lesions after maximal IO response. Surgical timing: No upfront metastasectomy; reassess for delayed resection only if residual focus. Alternative: Delayed Surgery Only (If isolated residual). Guardrail: Prioritize immune checkpoint inhibition over cytotoxic chemotherapy or anti-EGFR/BRAF regimens regardless of RAS/BRAF mutation or tumor sidedness. Trials and guidelines: CheckMate 8HW, KEYNOTE-177."
-        }
-      ],
-      "caption": "Surgical timing decision tree: primary modality, sequence and timing by stage and biomarker. Verify against current NCCN/ESMO guidance and the tumour board before acting."
+      "id": "colorectal_cancer-rectal-cancer-total-management-decision-tree",
+      "title": "Rectal Cancer Total Management Decision Tree",
+      "page": "/kb/pathways/rectal-cancer-total-management-decision-tree.html"
+    },
+    {
+      "id": "colorectal_cancer-rectal-cancer-surgical-timing-decision-tree",
+      "title": "Rectal Cancer Surgical Timing Decision Tree",
+      "page": "/kb/pathways/rectal-cancer-surgical-timing-decision-tree.html"
     }
   ],
   "tables": [
