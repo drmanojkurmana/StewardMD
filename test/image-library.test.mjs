@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { buildAll, canonicalSystem, captionOf, commonsSrc, commonsTitle, kindOf, tidyCommonsCaption, writeIndex } from "../tools/build-image-library.mjs";
+import { buildAll, buildTopics, topicKey, canonicalSystem, captionOf, commonsSrc, commonsTitle, kindOf, tidyCommonsCaption, writeIndex } from "../tools/build-image-library.mjs";
 
 const require = createRequire(import.meta.url);
 const PURE = require("../image-library.js");
@@ -31,13 +31,29 @@ test("builder: every entry has src and caption, no duplicates", () => {
 
 test("builder: teaching animations are listed and every GIF file ships", () => {
   const anims = Object.values(data().bySystem).flat().filter((e) => e.f === "Animations");
-  assert.ok(anims.length >= 158, "animations in the bank, got " + anims.length);
+  assert.ok(anims.length >= 629, "animations in the bank, got " + anims.length);
   for (const e of anims) {
     assert.equal(e.k, "Animation");
-    assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", e.s)), "GIF file exists: " + e.s);
+    assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", e.s)), "file exists: " + e.s);
+    const base = PURE.animBase(e);
+    if (/^media\/anim\//.test(e.s)) {
+      assert.ok(base, "media/anim entries play as video: " + e.s);
+      for (const x of [".av1.mp4", ".mp4"]) assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", base + x)), "video ships: " + base + x);
+    }
   }
   const sh = fs.readFileSync(path.join(import.meta.dirname, "..", "scripts/build-www.sh"), "utf8");
   assert.ok(sh.includes("media/anim"), "build-www copies media/anim (left out with SMD_REMOTE_MEDIA=1)");
+  assert.ok(/media\/anim\/\*\.mp4/.test(sh), "build-www copies the animation videos");
+});
+
+test("animations: poster plus AV1 when the phone can play it, HEVC otherwise", () => {
+  const e = { s: "media/anim/gif011_immune-response.webp", k: "Animation" };
+  assert.equal(PURE.animBase(e), "media/anim/gif011_immune-response");
+  assert.equal(PURE.animBase({ s: e.s, k: "Photo" }), null, "only animations");
+  assert.equal(PURE.animBase({ s: "surgx/media/x.gif", k: "Animation" }), null, "SurgX GIFs stay images");
+  assert.equal(PURE.animSrc("media/anim/a", (t) => (/av01/.test(t) ? "probably" : "")), "media/anim/a.av1.mp4");
+  assert.equal(PURE.animSrc("media/anim/a", () => ""), "media/anim/a.mp4");
+  assert.equal(PURE.animSrc("media/anim/a", () => { throw new Error("x"); }), "media/anim/a.mp4");
 });
 
 test("builder: ECGs sit under Cardiology with ECG kind, eye images under Eye", () => {
@@ -245,4 +261,23 @@ test("viewer gesture maths: swipe navigates only at fit (scale <= 1.01)", () => 
   // Non-swipe drags at 1x (below threshold or vertical) do not navigate
   assert.equal(PURE.shouldSwipeNav(1.0, -30, 5), false, "small drag (<60px) does not navigate");
   assert.equal(PURE.shouldSwipeNav(1.0, -70, 60), false, "vertical/diagonal drag does not navigate");
+});
+
+test("topics: one bank reused by every module (drug, class, disease, operation)", () => {
+  const d = data(), T = buildTopics(d);
+  const titles = (q) => (T.t[topicKey(q)] || []).map((r) => d.bySystem[T.sys[r[0]]][r[1]].t);
+  assert.ok(titles("tamsulosin").some((t) => /alpha-adrenergic blocker/i.test(t)), "Tamsulosin reaches the alpha-blocker mechanism picture");
+  assert.ok(titles("tamsulosin").includes("Tamsulosin"), "and its animation");
+  assert.ok(titles("sepsis").length >= 5, "sepsis has pictures");
+  assert.ok(titles("inguinal hernia").length >= 3, "inguinal hernia has pictures");
+  for (const refs of Object.values(T.t)) assert.ok(refs.length <= 16);
+});
+
+test("client topicKeys: same key rule as the builder, longest topics only", () => {
+  assert.equal(PURE.topicWords("Septic Shocks").join(" "), topicKey("Septic Shocks"));
+  const has = (k) => ["septic shock", "shock", "sepsi", "liver abscess", "liver"].includes(k);
+  assert.deepEqual(PURE.topicKeys(["Septic shock management"], has), ["septic shock"]);
+  assert.deepEqual(PURE.topicKeys(["Sepsis and septic shock"], has), ["sepsi", "septic shock"]);
+  assert.deepEqual(PURE.topicKeys(["Liver abscess"], has), ["liver abscess"]);
+  assert.deepEqual(PURE.topicKeys(["Septic shock (severe)"], has, true), ["septic shock", "shock"]);
 });

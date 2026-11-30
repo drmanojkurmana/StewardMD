@@ -67,6 +67,77 @@ FSRS-6 spaced review through `specialty-core.js`. Students can also turn their o
 - Share IDs: `prep-ids.js` + `prep-ids.css` (optional), `tools/prep-ids.mjs` (fetch, build, verify, publish the
   `v1/ids/` index). See "Share IDs".
 
+## Study buddy looks, energy, redeem cheer, daily nudge (2026-11-28, `?v=prep210`)
+Owner (for a friend): "more active and motile, engaging; encouraging when right or when old ones which were wrong are
+now right; 5 more variants, very active, funny; small settings; remind once a day until used, then never".
+- **Looks** (`prep-mascot.js LOOKS`, `PREP_MASCOT.looks/lookOf/thumb`): Nucleo (nucleus, cap), Pulse (heart, ENT head
+  mirror), Neura (brain, specs pushed up, idea spark), Capsy (capsule, propeller beanie that spins), Mito (mitochondrion,
+  sweatband with a bolt), Ruby (red cell, O2 balloon, bow). One rig: only `.pnm-body` and `.pnm-cap` change, so every
+  face, pose, tension flush and cue works for all. Colours per look in CSS `[data-look]` (before `.t1/.t2`, which win).
+  **Gotcha:** inside `mount()` the eye function is `look()`; the look id is `lookId` (shadowing it broke idle and taps).
+- **Energy** `smd_prep_energy` 0 calm / 1 lively (default) / 2 hyper: idle gap 4.2-7.4 s / 1.8-3.8 s / 1.1-2.4 s, roam
+  48 / 64 / 120 px, tricks (flip, twirl, zoomies, wiggle) 0 / 10% / 34% of idle acts.
+- **Redeem:** `prep.js answer()` keeps `r.wasWrong[i]` = the My-mistakes timestamp before `record()` drops it;
+  `decide(..., { was })` -> kind `redeem` (always speaks, with the miss date "12 Nov"; every 3rd says the count); the end
+  line adds "N old mistakes fixed this set". Mascot cue `redeem` = backflip + stars + check. Signature lines per look
+  (`L.sig`) on some 5+ streaks.
+- **Settings:** "Study buddy" section in the plan settings sheet (`PREP_BUDDY.settingsHtml`, acts `p-pal` / `p-en` /
+  `p-buddy` via `PREP_PLAN.act` -> `settingsAct`): On/Off, 6 looks, energy. The Study buddy sheet (Menu) has the
+  same switch as its first row, **Off** (owner 2026-11-29); picking any buddy there turns it back on (`smd_prep_buddy`). Applied at once (localStorage, this phone).
+- **Nudge:** practice only, before the first answer, at most once a day (`smd_prep_pal_day`) until any change in the bubble
+  or Settings sets `smd_prep_pal_used=1` (`nudgeDue`), then never. The bubble is the picker itself; "Not now" closes it.
+- **Tests:** `test/prep-buddy.test.mjs` (redeem, count, nudgeDue, no dash), `test/run-prep-buddy-ui.mjs` (redeem date,
+  nudge picker swaps to Mito, Hyper, never again once used, Settings picks Capsy). Not seen on a phone yet.
+
+## Done ticks and Mark in Learning Mode (2026-11-28, `?v=prep203`)
+Owner: "anything once read must have a tick"; old PYQ sets and daily sets show done once all MCQs are done, redo allowed;
+Mark for review in tests and practice.
+- **Store `dn`** (`{ key: ms }`, synced as a last-writer-wins map in `prep-sync.js` MAPS). `HOST.run(items, mode, title,
+  { doneKey, onDone })`; `finish()` stamps `s.dn[doneKey]` when `doneRun(r)` (pure): a test once submitted, practice only
+  when every question (bar `_gone`) was answered or timed out. A redo stamps it again.
+- **Keys:** `y:<paper>` (PYQ paper, timed or practice), `y:<paper>/<subject>` (setup sheet, only when every question of
+  the subject was chosen), `ym:<module>` (module PYQs), `ys:<paper>` (NEET-SS oncology papers). 30-day plan days use
+  `onDone` to set `store.ys.done[n]` (the manual "Mark day done" stays).
+- **Drawn:** `HOST.doneTick(on)` (`.pn-donetk`, green filled check before the chevron) and `HOST.row(..., done)`; lesson
+  rows (`prep-lessons.js rowHtml`, "Read · read again or take the questions"), Learn subject rows (all read), Find lesson
+  rows, PYQ papers list and subject rows, paper panel line `.pn-donel` "Done on <d Mon>. You can redo it any time.", the
+  module PYQ chip, NEET-SS papers and plan days. Daily 10 ("Done today") and fixed papers already had theirs.
+- **Mark in Learning Mode:** a Mark button beside Next once the answer shows (not in Arena runs); marks from practice go to
+  My notebook too (`prep-tools.js finished` no longer exam-only); notebook tab and setup filter renamed "Marked for review".
+  Result review gains a "Marked" filter when any question was marked.
+- **Tests:** `test/prep-done.test.mjs`; `test/run-prep-pyq-ui.mjs` (Mark beside Next, Marked filter, Done on line, list
+  tick). The pyq/tools/lessons UI runners had 5/3/41 failures before this change in this container (same list after).
+
+## Focus (2026-11-28, `prep-focus.js`, loader `prep203`, branch `feat/prep-focus`)
+Owner: Regain-like focus timer with app blocking. Flag `smd_prep_focus` default ON since 2026-11-28 (loader `prep204`; `"0"` off). Own amber tile in the Practise grid (prep205; full-width bar when alone on its row). Replaces the Play Focus room row when
+on. Timer / Pomodoro / Stopwatch, goal ring, answers during a session counted and tagged by subject, Leave early? sheet,
+summary, timeline, week, recent. App blocking through the native `SmdFocus` plugin (iOS built in a Mac session; JS fails
+open without it). Strict mode is a Pro extra once `smd_prep_pro_enforce` is on. Brief and plugin contract:
+[[plans/PrepNucleus-Focus]]. Tests: `test/prep-focus.test.mjs`, `test/run-prep-focus-ui.mjs`. Not seen on a phone yet.
+iOS native (2026-11-28, branch `feat/prep-focus-ios`): `ios/App/App/SmdFocusPlugin.swift` (+ `SmdFocusShared.swift`) and
+extensions `ios/App/FocusMonitor`, `FocusShield`, `FocusShieldAction` (bundle IDs `in.stewardmd.app.Focus*`). Extensions
+build signed for device with the app (all checks in the plan); the on-phone acceptance is still open.
+
+## Startup clip (2026-11-26, `prep-startup.js?v=pnstart3`, loader `prep199`)
+Owner supplied two silent intro clips (cosmos to cell to logo on cream). `prep/startup/prep-startup-v.mp4` (1512x2688,
+7.8 s) plays in portrait, `-h.mp4` (2688x1512, 6.35 s) in landscape; HEVC (`hvc1`) CRF 22, 60 fps, no audio, VMAF about 96
+against the originals (native resolution: the sources are not 4K, an upscale adds bytes and no detail).
+- Full screen `object-fit: cover`; the logo sits in the middle third so tall phones and 4:3 iPads only lose starfield.
+  No glow, blur or feather layers. The last frame (logo) holds until PrepNucleus is ready, then fades (0.5 s).
+- `prep-loader.js` opens PrepNucleus under the clip (`PREP.opened()` = the taxonomy load and first screen), so the home
+  is painted before the fade. Orientation change swaps clip at the same fraction. Reduced motion: end still for 0.95 s.
+- A WebView that cannot decode HEVC fires `error`: the clip closes at once and the app opens normally.
+- Test: `test/prep-startup.test.mjs`, `test/run-prep-startup-ui.mjs` (7 iPhone/iPad sizes, `SHOTS=<dir>`).
+
+## Search type bar (2026-11-24, `?v=prep197`)
+Owner screenshot of a QBank search with All / QBank / Videos / Tests / Pearls tabs: "need this type of division filter".
+- `renderFind` (Home's search) has a `.pn-seg.pn-fkind` bar under the box: All, Questions, Lessons, Modules (`fnd.kind`,
+  reset to All on each open). `setFindKind` patches the bar in place (thumb slides, box keeps text and focus) and reruns
+  `runFind`, which skips the sections not chosen; a single type lifts its cap (lessons 15 -> 60, modules 8 -> 60).
+- No Pearls tab: the lessons index has no pearl flag (`PREP_PEARL.isPearl` needs the full lesson), and every lesson has
+  a PN- ID, so pearls live under Lessons.
+- CSS `.pn-fkind` drops the side inset of `.pn-seg` (it sits inside `.pn-body`). Test: `test/run-prep-subject-ui.mjs`.
+
 ## MaiK buddy (2026-11-20, `prep-buddy.js`, `?v=prep189`)
 Owner: "mascot to celebrate user if gets correct mcq or three in a row correct, motivate user, feel sad if wrong mcqs,
 more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
@@ -116,7 +187,7 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   "Subject · " prefix); tail aimed at the mascot from layout sizes (`aim()`; rects are scaled mid-entrance); quick ask =
   title, one hairline list with chevrons, one field with an inline send (disabled until typed). Entrance 280 ms
   `--pn-ease` from the tail, 140 ms exit. Impeccable detector clean.
-- **Nucleo, PrepNucleus's own mascot (2026-11-20, `prep-mascot.js`, `?v=prep190`, owner: "create new mascot to suit
+- **Nucleo, PrepNucleus's own mascot (2026-11-20, `prep-mascot.js`, `?v=prep190`; 5 more looks 2026-11-28, see above, owner: "create new mascot to suit
   prepnucleus"):** default character of the buddy. A cell nucleus in hematoxylin blue-violet (membrane with pores,
   nucleolus, chromatin curl) in a graduation cap with a PrepNucleus-amber tassel. One inline SVG; faces (`data-face`:
   normal, proud, happy, sad, cry, think, wow) and arm poses (`data-pose`: rest, thumbs, cheer, wave, droop, hug) are CSS
@@ -124,6 +195,56 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   motion: faces only. `window.PREP_MASCOT.mount(host, opts)` has the companion's shape (`cue("quiz")`, `state()`,
   `destroy()`), so `prep-buddy.js` drives either. `smd_prep_mascot = "maik"` brings back the MaiK companion.
   Face sheet: `SHOTS=<dir> node test/run-prep-buddy-ui.mjs` writes `nucleo-faces.png` / `-dark.png`.
+- **Downloadable buddies: Gojo (2026-11-29, `prep-mascot-pack.js`, loader `prep200`, owner: "best quality possible
+  compression, no compromise in quality of character", "downloadable on click selection (will stay in R2)"):**
+  Menu > You > **Study buddy** opens a sheet: Nucleo (built in) or Gojo (Download 8.2 MB). Tapping Gojo downloads his
+  whole pack into Cache Storage `smd-mascot-v1` with progress, then selects him; Remove download deletes it and goes back
+  to Nucleo. Ready mark: `smd_mascot_gojo` (version-checked); choice: `smd_prep_mascot = "gojo"`. `prep-buddy.js`
+  `charOf()` mounts him only when picked AND on the phone, else Nucleo (box `#pnBuddy.pnb-pack` 72x112, body
+  `pnb-packed`). He is drawn on a canvas at device pixel ratio from one WebP atlas per action, each frame placed on the
+  same shoe spot at the same shoe width (manifest `feet`); at most 5 atlases decoded besides idle (LRU).
+  **Motion (2026-11-29, owner: "transitioning is so fake, looks sluggish", rated 4/10):** the player blends each frame
+  into the next at display rate (canvas `lighter` = true premultiplied mix), eases a new action in over 150 ms, one-shots
+  run at 0.8x the sheet time with the peak held only 1.25x (was 1.8x), a squash-and-stretch pop from the shoes on each
+  beat, right/wrong decoded ahead, an action waits for its atlas. No repack. The real fix is a per-action VIDEO source
+  (coherent 24 fps): prompts at `~/Desktop/Mascot-Video-Prompts.md`. Review motion with `FILM=<dir>` on
+  `test/run-prep-mascot-pack-ui.mjs` (canvas every 33 ms).
+  **Celebrations (2026-11-29, owner: "power move when 5 are correct", "remove green screen, play on the MCQ screen"):**
+  5 in a row (every streak milestone from 5) and a perfect set play the power move. A pack with `manifest.cinema`
+  (Zenitsu v3, `tools/mascot/cinema.py`) plays it as a full-screen transparent video over the question (`.pmp-cine`,
+  HEVC+alpha on iOS, VP9+alpha elsewhere; only that one is downloaded), haptics on `cinema.beats`, tap skips, cues
+  ignored while it plays, reduced motion or a failed play falls back to the power atlas.
+  Cue map (`cueAction`): right/back/pep > right, streak, wrong, slump, perfect > power (Hollow Purple, never cut
+  short), done by % (80+ streak, 50+ right, else wrong), timeout > timeup, newq, beckon/calm/tap > hello; tense 1/2 =
+  tense/panic loops (answers do not interrupt them); 60 s untouched = sleep (doze frames, then the z loop; a touch
+  anywhere plays the wake frames). Reduced motion: his first idle frame, still.
+  Pack: R2 `stewardmd-public-media` key `mascots/<id>/2/` = `https://media.stewardmd.in/mascots/<id>/2/` (manifest,
+  thumb, 12 content-addressed atlases, immutable; bucket CORS already allows the app's origins). Built by
+  `tools/mascot/pack.py` from `tools/mascot/gojo.json` + the owner's sheets (kept OUTSIDE the repo at
+  `~/Desktop/Gojo-Mascot-Assets/source/`), uploaded by `tools/mascot/upload.mjs`. Quality numbers: `tools/mascot/README.md`.
+  Override host for tests: `window.SMD_MASCOT_MEDIA`. Tests: `test/prep-mascot-pack.test.mjs`,
+  `PACK=<dir> node test/run-prep-mascot-pack-ui.mjs` (61 checks Gojo, 59 Tanjiro). Licensing: Gojo and Tanjiro are
+  licensed characters (Jujutsu Kaisen, Demon Slayer); owner informed.
+  **Tanjiro (2026-11-29, `tools/mascot/tanjiro.json`, R2 `mascots/tanjiro/2/`, ~4.8 MB, 11 actions x 25 frames, no sleep
+  sheet so he never sleeps):** the owner's sheets are 204 px cells, so he is softer than Gojo on a 3x screen
+  (about 1.8x up-scale); a sharper set is a new pack `version` (one more download for those who have him).
+  **Nine more (2026-11-29, Gemini shares, 6x6 of 512 px cells, 36 frames, 12 fps, no sleep sheet):** Zenitsu,
+  Inosuke, Giyu, Rengoku, Mitsuri, Muzan, Sukuna, Luffy, Pikachu. Specs written by `tools/mascot/spec-from-sheets.py`
+  (hold "auto": pack.py finds each action's peak). At native 512 px near-lossless they are 16 to 36 MB each: the
+  owner's no-compromise call; lossy q95 would be about a third. Pack v2 (all 11): pack.py unmixes the sheet's navy
+  from see-through pixels (glows looked muddy on the light theme in v1). v1 keys in R2 are orphans, never shipped.
+  Player keeps decoded atlases under 24 MP (DECODE_PX) besides idle.
+  **One-time download (owner: "one time download, not every time from R2"):** after the install nothing of a pack is
+  fetched again: atlases, manifest AND thumbnail are read from Cache Storage (the picker shows the cached thumb as a
+  blob), `navigator.storage.persist()` is asked once. Only an evicted cache (mount finds a file missing: the ready mark
+  is dropped, Nucleo stands in) brings the Download offer back.
+  **Haptics for every buddy action (owner: "add haptics to all mascots actions, previous, this and coming up"):**
+  `prep-buddy.js` `BEAT` maps an action to its feel (tap light, hello/wrong/newq selection, right light, streak medium
+  then light, slump medium, timeup and tense warning, panic warning then heavy, power celebrate, wake light). The
+  answer already buzzes in `prep-motion.js`, so the buddy's feel lands on HIS peak: characters with `beats: true`
+  call `opts.onBeat(name)` there (Nucleo: timed to his CSS moves; packs: the manifest `beat` frame, else `hold[0]`);
+  any other character (MaiK, a future one without beats) gets the same feel from `cue()` after `BEAT_MS`. Loops buzz
+  once on entering, never per frame. `SMD_HAPTICS` keeps the haptics setting and is a no-op off the phone.
 
 ## Arena server (2026-10-06, merged into `feat/prepnucleus`, not deployed)
 Plan: [[plans/PrepNucleus-Arena]] (deviations listed there). Flags `smd_prep` + `smd_prep_arena` stay OFF.
@@ -2163,3 +2284,11 @@ Owner (Revenge screenshot, "No explanation is stored for this question yet"): "I
   `scan` reads every served file from R2 (live bank version per subject, listed overlay sets, PYQ), `run --max-usd n` writes the
   missing explanations with claude-haiku-5-5 Message Batches (resumable, one retry), `apply --yes` uploads the changed files and then
   the touched manifests. Items get `x`, `r` (when none) and `ax: 1`. Work dir `~/prep-data/fill-missing`. Test: `test/prep-fill-missing.test.mjs`.
+
+## Fixes 2026-11-27 (owner screenshots)
+- Lesson image "Image Attribution and License (i)" opened its sheet behind the PrepNucleus overlay (z 60 under 885); now z 1000 (`prep-pearl.css`).
+- Learn more lesson rows use the lesson index title when the links shard carries only a slug ("Lesson: son cll"): `titled()` in `prep-reason.js`.
+- NEET-SS Medical Oncology topic rows: `lesFor()` in `prep-pyqss.js` corrects lexical mismatches from `tools/pyq-ss-build.mjs` (Cisplatin emetogenicity -> `son-cinv`); the build applies the same map.
+- Ask MaiK on iPad with a hardware keyboard: WebKit panned the page for the small shortcut bar; `onVV` in `prep-ask.js` undoes the pan when the gap is under 160 px. Not yet checked on the iPad.
+- `son-fn-infections` step 5 now lists all seven MASCC criteria (max 26). Phones that cached the lesson (remote media builds keep it in IndexedDB) need the R2 copy at `app/prep/lessons/v1/` re-uploaded or a Review Desk lesson fix.
+

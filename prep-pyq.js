@@ -169,7 +169,8 @@
       ys.forEach(function (y) {
         html += '<h2 class="pn-sec">' + esc(y) + '</h2><div class="pn-group">' + years[y].map(function (p) {
           var list = paperItems(items, p.id), ok = list.filter(function (it) { return usable(it, hid, qual); }), img = ok.filter(function (it) { return it.img; }).length;
-          return '<button type="button" class="pn-row pn-yq-row" data-act="y-paper" data-v="' + esc(p.id) + '"><span class="pn-ri" aria-hidden="true">' + icon() + '</span><span class="pn-rb"><b>' + esc(paperTitle(p)) + "</b><small>" + host.fmt(ok.length) + " questions" + (img ? " · " + img + " with images" : "") + '</small></span><span class="pn-yq-kind">' + (p.kind === "official" ? "Official" : "Recall") + "</span>" + host.ico("chev") + "</button>";
+          var dn = !!doneAt(host, "y:" + p.id);
+          return '<button type="button" class="pn-row pn-yq-row' + (dn ? " pn-isdone" : "") + '" data-act="y-paper" data-v="' + esc(p.id) + '"><span class="pn-ri" aria-hidden="true">' + icon() + '</span><span class="pn-rb"><b>' + esc(paperTitle(p)) + "</b><small>" + host.fmt(ok.length) + " questions" + (img ? " · " + img + " with images" : "") + (dn ? " · Done" : "") + '</small></span><span class="pn-yq-kind">' + (p.kind === "official" ? "Official" : "Recall") + "</span>" + tick(host, dn) + host.ico("chev") + "</button>";
         }).join("") + "</div>";
       });
       box.innerHTML = bar + NOTE + html;
@@ -177,6 +178,16 @@
       var box = host.root() && host.root().querySelector("#pnYq"); if (!box) return;
       box.innerHTML = NOTE + '<p class="pn-err" role="alert">Previous year papers need a connection the first time. Once opened they work offline.</p><button type="button" class="pn-btn" data-act="y-home-retry">Try again</button>';
     });
+  }
+  /* Done ticks (owner 2026-11-28): a paper, a subject of a paper or a module's PYQs is done once a run of it finishes
+     complete (prep.js doneRun: a timed test submitted, or practice with every question answered). Keys in store.dn:
+     "y:<paper>", "y:<paper>/<subject>", "ym:<module>". Done sets still open and can be redone. */
+  function doneAt(host, key) { return host.doneAt ? host.doneAt(key) : 0; }
+  function tick(host, on) { return on && host.doneTick ? host.doneTick(true) : ""; }
+  function doneLine(host, key) {
+    var t = doneAt(host, key); if (!t) return "";
+    var d = new Date(t), M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return '<p class="pn-donel">' + host.ico("check") + "<span>Done on " + d.getDate() + " " + M[d.getMonth()] + ". You can redo it any time.</span></p>";
   }
   function hiddenOf(host) { try { var h = host.store().hid; return (h && h.ids) || {}; } catch (e) { return {}; } }
   function fmtMin(m) { var h = Math.floor(m / 60), r = m % 60; return (h ? h + " h" : "") + (h && r ? " " : "") + (r ? r + " min" : ""); }
@@ -199,10 +210,10 @@
       // With the practice setup sheet each subject row opens it for that subject's questions in this paper.
       var su = G.PREP_SETUP && G.PREP_SETUP.enabled();
       return (su ? '<li><button type="button" class="pn-yq-subb" data-act="y-ssub" data-v="' + esc(pid) + '" data-s="' + esc(sid) + '" aria-label="Practise ' + (sb ? host.tx(sb.name) : EXTRA_SUBJ[sid] || "questions not sorted yet") + ' from this paper">' : "<li>") + (sb ? '<span class="pn-ic xs" style="--h:' + host.subjHue(sid) + '" aria-hidden="true">' + host.subjIco(sid) + "</span>" : '<span class="pn-ic xs pn-ic-none" aria-hidden="true">' + host.subjIco("") + "</span>") +
-        '<span class="pn-yq-sn">' + (sb ? host.tx(sb.name) : EXTRA_SUBJ[sid] || "Not sorted yet") + '<span class="pn-yq-bar" aria-hidden="true"><i data-p="' + (subj[sid] / top).toFixed(3) + '" style="transform:scaleX(' + (subj[sid] / top).toFixed(3) + ')"></i></span></span><span class="pn-st">' + subj[sid] + "</span>" + (su ? "</button>" : "") + "</li>";
+        '<span class="pn-yq-sn">' + (sb ? host.tx(sb.name) : EXTRA_SUBJ[sid] || "Not sorted yet") + '<span class="pn-yq-bar" aria-hidden="true"><i data-p="' + (subj[sid] / top).toFixed(3) + '" style="transform:scaleX(' + (subj[sid] / top).toFixed(3) + ')"></i></span></span><span class="pn-st">' + subj[sid] + "</span>" + tick(host, !!doneAt(host, "y:" + pid + "/" + sid)) + (su ? "</button>" : "") + "</li>";
     }).join("");
     host.paint(host.bar(esc(paperTitle(p)), "Recall paper", "back") + '<div class="pn-body"><section class="pn-panel pn-modp pn-yqp" style="--h:262">' +
-      '<p class="pn-big">' + host.fmt(ok.length) + ' questions</p><p class="pn-mut">' + (held ? held + " held back (unclear key or missing image) · " : "") + "memory-based recall" + (tOnly ? " · a topic set, not a single paper" : "") + "</p>" +
+      '<p class="pn-big">' + host.fmt(ok.length) + ' questions</p><p class="pn-mut">' + (held ? held + " held back (unclear key or missing image) · " : "") + "memory-based recall" + (tOnly ? " · a topic set, not a single paper" : "") + "</p>" + doneLine(host, "y:" + pid) +
       (tOnly ? "" : '<button type="button" class="pn-btn pri" data-act="y-start" data-v="' + esc(pid) + '" data-k="exam"' + (ok.length ? "" : " disabled") + ">" + host.ico("clock") + " Timed test: " + (tn < ok.length ? tn + " random questions, " : "") + fmtMin(Math.round(sc.limit / 60)) + ", +" + mock.plus + " / −" + fmtMark(mock.minus) + "</button>") +
       '<button type="button" class="pn-btn" data-act="y-start" data-v="' + esc(pid) + '" data-k="study"' + (ok.length ? "" : " disabled") + ">" + host.ico("play") + " Practice in paper order</button>" +
       (G.PREP_SETUP && G.PREP_SETUP.enabled() ? '<button type="button" class="pn-btn" data-act="y-setup" data-v="' + esc(pid) + '"' + (ok.length ? "" : " disabled") + ">" + host.ico("next") + " Choose questions</button>" : "") +
@@ -218,9 +229,9 @@
       var title = paperTitle(p) + " (recall)";
       if (kind === "exam") {
         var mock = mockFor(host, patternOf(p)), pick = ok.length > mock.n ? host.shuffle(ok.slice()).slice(0, mock.n) : ok.slice(), sc = paperScheme(mock, pick.length);
-        return host.run(pick, "exam", title, { limit: sc.limit, scheme: { plus: sc.plus, minus: sc.minus, label: sc.label } });
+        return host.run(pick, "exam", title, { limit: sc.limit, scheme: { plus: sc.plus, minus: sc.minus, label: sc.label }, doneKey: "y:" + pid });
       }
-      host.run(ok.slice(), "study", title);
+      host.run(ok.slice(), "study", title, { doneKey: "y:" + pid });
     });
   }
 
@@ -239,8 +250,8 @@
     if (main) main.hidden = on;
     slot.innerHTML = '<div class="pn-wrap pn-yq-chips" role="group" aria-label="Show questions">' +
       '<button type="button" class="pn-chip' + (on ? "" : " on") + '" aria-pressed="' + !on + '" data-act="y-mf" data-v="all" data-s="' + host.esc(sid) + '" data-m="' + host.esc(mid) + '">All questions</button>' +
-      '<button type="button" class="pn-chip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="y-mf" data-v="pyq" data-s="' + host.esc(sid) + '" data-m="' + host.esc(mid) + '">PYQ · ' + n + "</button></div>" +
-      (on ? '<section class="pn-panel pn-modp" style="--h:262"><p class="pn-big">' + n + ' PYQs</p><p class="pn-mut">Asked in NEET-PG and INI-CET, from recall papers</p>' +
+      '<button type="button" class="pn-chip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="y-mf" data-v="pyq" data-s="' + host.esc(sid) + '" data-m="' + host.esc(mid) + '">PYQ · ' + n + (doneAt(host, "ym:" + mid) ? " " + host.ico("check") : "") + "</button></div>" +
+      (on ? '<section class="pn-panel pn-modp" style="--h:262"><p class="pn-big">' + n + ' PYQs</p><p class="pn-mut">Asked in NEET-PG and INI-CET, from recall papers</p>' + doneLine(host, "ym:" + mid) +
         '<button type="button" class="pn-btn pri" data-act="y-mstart" data-k="study" data-s="' + host.esc(sid) + '" data-m="' + host.esc(mid) + '">' + host.ico("play") + " Practice PYQs</button>" +
         '<button type="button" class="pn-btn" data-act="y-mstart" data-k="exam" data-s="' + host.esc(sid) + '" data-m="' + host.esc(mid) + '">' + host.ico("clock") + " Timed test of PYQs</button></section>" : "");
   }
@@ -253,13 +264,15 @@
     o.scheme = { plus: sc.plus, minus: sc.minus, label: sc.label };
     host.run(list, "exam", title, o);
   }
+  // ro + doneKey (a copy; ro is the setup sheet's own options). Only a run of the whole set gets a key.
+  function withDone(ro, key) { var o = {}, k; for (k in ro || {}) o[k] = ro[k]; if (key) o.doneKey = key; return o; }
   function setupPaper(host, pid, sid) {
     var p = null; (P.ix ? P.ix.papers : []).forEach(function (x) { if (x.id === pid) p = x; });
     if (!p || !P.items) return;
-    var sb = sid ? host.subjectById(sid) : null, title = paperTitle(p) + " (recall)", sname = sid ? (sb ? host.tx(sb.name) : EXTRA_SUBJ[sid] || "Not sorted yet") : "";
+    var full = Infinity, sb = sid ? host.subjectById(sid) : null, title = paperTitle(p) + " (recall)", sname = sid ? (sb ? host.tx(sb.name) : EXTRA_SUBJ[sid] || "Not sorted yet") : "";
     return G.PREP_SETUP.open({ kind: "pyq", id: pid + (sid ? "/" + sid : ""), title: paperTitle(p), sub: sid ? sname : "Recall paper", hue: sb ? host.subjHue(sid) : 262,
-      load: function () { var hid = hiddenOf(host); return qualOf(host).then(function (qual) { return [paperItems(P.items, pid).filter(function (it) { return usable(it, hid, qual) && (!sid || (it.subject || "unsorted") === sid); })]; }); },
-      start: function (list, mode, ro) { setupRun(host, list, mode, sid ? sname + " \u00b7 " + title : title, ro); } }, host);
+      load: function () { var hid = hiddenOf(host); return qualOf(host).then(function (qual) { var l = paperItems(P.items, pid).filter(function (it) { return usable(it, hid, qual) && (!sid || (it.subject || "unsorted") === sid); }); full = l.length; return [l]; }); },
+      start: function (list, mode, ro) { setupRun(host, list, mode, sid ? sname + " \u00b7 " + title : title, withDone(ro, list.length >= full ? "y:" + pid + (sid ? "/" + sid : "") : "")); } }, host);
   }
   function setupModulePyq(host, sid, mid, kind) {
     var t = host.subjectById(sid);
@@ -281,7 +294,7 @@
       var list = bank.concat(own);
       if (!list.length) return host.toast("No previous-year questions to show here yet.");
       var t = host.subjectById(sid), title = "PYQs" + (t ? " · " + host.tx(t.name) : "");
-      host.run(list, kind === "exam" ? "exam" : "study", title);
+      host.run(list, kind === "exam" ? "exam" : "study", title, { doneKey: "ym:" + mid });
     }, function () { host.toast("The questions did not load. Check the connection and try again."); });
   }
 

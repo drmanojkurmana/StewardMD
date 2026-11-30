@@ -1,0 +1,141 @@
+{
+ "id": "zenitsu",
+ "name": "Zenitsu",
+ "version": 3,
+ "_sources": "Owner's image-generator sheets (2026-11-29, Gemini share, 6x6 of 512 px cells, background #0B1520, no borders or numbers, 12 fps), kept outside the repo: ~/Desktop/Zenitsu-Mascot-Assets/source/. No sleep sheet. Peaks (hold, beat) found from the frames (hold: auto).",
+ "actions": {
+  "idle": {
+   "sheet": "idle.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "loop": true
+  },
+  "right": {
+   "sheet": "right.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "streak": {
+   "sheet": "streak.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "wrong": {
+   "sheet": "wrong.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "slump": {
+   "sheet": "slump.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "tense": {
+   "sheet": "tense.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "loop": true
+  },
+  "panic": {
+   "sheet": "panic.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "loop": true
+  },
+  "timeup": {
+   "sheet": "timeup.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "newq": {
+   "sheet": "newq.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "hello": {
+   "sheet": "hello.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "power": {
+   "sheet": "power.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  }
+ },
+ "cinema": "Full-screen celebration (5 in a row, perfect set): owner's Gemini video 2026-11-29 (gemini_generated_video_AD6AD108.mp4, 10 s, green screen), built with tools/mascot/cinema.py at --scale 0.75; v3 = the v2 atlases plus cinema.webm / cinema.mp4 and manifest.cinema (beats [500, 2600, 6700, 8000] ms)."
+}

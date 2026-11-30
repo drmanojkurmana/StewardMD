@@ -1,0 +1,62 @@
+// PrepNucleus downloadable buddies (prep-mascot-pack.js): cue mapping, frame placement, sizes.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+const G = {};
+new Function(fs.readFileSync(new URL("../prep-mascot-pack.js", import.meta.url), "utf8")).call(G);
+const P = G.PREP_MASCOT_PACK._pure;
+
+test("every cue prep-buddy.js sends maps to a pack action, or is a loop change", () => {
+  const buddy = fs.readFileSync(new URL("../prep-buddy.js", import.meta.url), "utf8");
+  const kinds = new Set([...buddy.matchAll(/kind: "([a-z]+)"/g), ...buddy.matchAll(/cue\("([a-z]+)"/g)].map((m) => m[1]));
+  const loops = new Set(["tense", "quiz"]);   // "quiz" is cue()'s first argument, not a kind
+  for (const k of kinds) if (!loops.has(k)) assert.ok(P.cueAction(k, 50), "no action for cue " + k);
+  assert.equal(P.cueAction("perfect"), "power");
+  assert.equal(P.cueAction("streak", 3), "streak");
+  assert.equal(P.cueAction("streak", 5), "power");   // 5 in a row: the celebration
+  assert.equal(P.cueAction("streak", 10), "power");
+  assert.equal(P.cueAction("done", 90), "streak");
+  assert.equal(P.cueAction("done", 60), "right");
+  assert.equal(P.cueAction("done", 20), "wrong");
+  assert.equal(P.cueAction("timeout"), "timeup");
+  assert.equal(P.cueAction("nonsense"), null);
+});
+
+test("frameRect puts the shoes on the anchor at the asked width, from the right atlas cell", () => {
+  const meta = { cols: 5, w: 200, h: 300, gutter: 2, feet: [[100, 290, 50], [120, 280, 100]] };
+  const a = P.frameRect(meta, 0, 500, 400, 25);
+  assert.deepEqual([a.sx, a.sy, a.sw, a.sh], [0, 0, 200, 300]);
+  assert.equal(a.dx + 100 * 0.5, 500); assert.equal(a.dy + 290 * 0.5, 400); assert.equal(a.dw, 100);
+  const b = P.frameRect(meta, 1, 500, 400, 25);               // shoes 100 px wide in the sheet: scaled by 0.25
+  assert.equal(b.sx, 202); assert.equal(b.dx + 120 * 0.25, 500); assert.equal(b.dy + 280 * 0.25, 400); assert.equal(b.dh, 75);
+  const c = P.frameRect({ ...meta, feet: [[100, 290, 50]] }, 7, 0, 0, 50);   // row 2, col 3; missing feet falls back to frame 1
+  assert.deepEqual([c.sx, c.sy], [2 * 202, 302]);
+});
+
+test("sizes read in MB with one decimal", () => {
+  assert.equal(P.fmtMB(8570470), "8.2 MB");
+  assert.equal(P.fmtMB(0), "0.0 MB");
+  assert.equal(P.fmtMB(1048576), "1.0 MB");
+});
+
+for (const id of Object.keys(P.PACKS)) test(id + " pack spec covers every action the player uses", () => {
+  const spec = JSON.parse(fs.readFileSync(new URL("../tools/mascot/" + id + ".json", import.meta.url), "utf8"));
+  const used = ["idle", "tense", "panic", "right", "streak", "wrong", "slump", "power", "timeup", "newq", "hello"];   // sleep is optional
+  for (const a of used) assert.ok(spec.actions[a], "spec lacks " + a);
+  assert.ok(spec.actions.idle.loop && spec.actions.tense.loop && spec.actions.panic.loop);
+  if (spec.actions.sleep) assert.ok(spec.actions.sleep.loopFrom < spec.actions.sleep.loopTo);
+  assert.equal(spec.id, id); assert.equal(spec.version, P.PACKS[id].version);
+});
+
+test("an action's haptic lands on its beat frame, else its first held frame, else frame 1", () => {
+  assert.equal(P.beatFrame({ beat: 7, hold: [11, 16] }), 6);
+  assert.equal(P.beatFrame({ hold: [11, 16] }), 10);
+  assert.equal(P.beatFrame({ frames: 25 }), 0);
+});
+
+test("a video pack's loop plays forward then back (manifest order)", () => {
+  const meta = { cols: 4, w: 10, h: 20, gutter: 0, feet: [[5, 20, 4]], order: [0, 1, 2, 3, 2, 1] };
+  assert.equal(P.frameRect(meta, 4, 0, 0, 4).sx, 20);   // step 4 is frame 2
+  assert.equal(P.frameRect(meta, 6, 0, 0, 4).sx, 0);    // wraps to frame 0
+});

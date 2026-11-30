@@ -1,0 +1,175 @@
+{
+ "id": "gojo",
+ "name": "Gojo",
+ "version": 3,
+ "_sources": "Owner's Gemini video 2026-11-29 (gemini_generated_video_07170254.mp4, 720x1280, 24 fps, 20 s, green screen), kept outside the repo. tools/mascot/video-sheets.py cuts it; frames are 1-based video frames.",
+ "video": {
+  "crop": [
+   0,
+   80,
+   720,
+   980
+  ],
+  "scale": 0.5,
+  "fps": 24
+ },
+ "actions": {
+  "idle": {
+   "frames": [
+    1,
+    48
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "loop": true,
+   "pingpong": true,
+   "key": "green"
+  },
+  "hello": {
+   "frames": [
+    49,
+    76
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "newq": {
+   "frames": [
+    77,
+    108
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "right": {
+   "frames": [
+    109,
+    140
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "streak": {
+   "frames": [
+    146,
+    196
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "wrong": {
+   "frames": [
+    199,
+    229
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "slump": {
+   "frames": [
+    244,
+    270
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "tense": {
+   "frames": [
+    274,
+    296
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "loop": true,
+   "pingpong": true,
+   "key": "green"
+  },
+  "panic": {
+   "frames": [
+    316,
+    340
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "loop": true,
+   "pingpong": true,
+   "key": "green"
+  },
+  "timeup": {
+   "frames": [
+    361,
+    387
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  },
+  "power": {
+   "frames": [
+    397,
+    458
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 42,
+   "rt": true,
+   "despill": true,
+   "hold": "auto",
+   "key": "green"
+  }
+ }
+}

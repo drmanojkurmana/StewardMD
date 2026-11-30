@@ -119,6 +119,10 @@ try {
   ok(/2025 recall question \(memory-based, not an official paper\)/.test(await text("#smdPrep .pn-prov")), "the source line says recall, not official");
   ok(await ev(`var h=Array.from(document.querySelectorAll("#smdPrep .pn-fb h3")).map(function(x){return x.textContent;}).join("|"), w=document.querySelectorAll("#smdPrep .pn-why li"); return h==="Why C is right|Why the others are wrong" && w.length===3 && /A is a distractor/.test(w[0].textContent) && !/AI/.test(document.querySelector("#smdPrep .pn-fb").textContent.replace(/NEET-PG|AIIMS/g,""));`) === true, "round 7: why the key is right, then a reason for each other option, no AI label");
   await shot("practice-answer");
+  // Owner 2026-11-28: Mark for review in Learning Mode too, beside Next.
+  ok(await ev(`return !!document.querySelector("#smdPrep .pn-navrow [data-act=markq]") && !!document.querySelector("#smdPrep .pn-navrow [data-act=next]");`) === true, "Learning Mode shows Mark beside Next once answered");
+  await click("#smdPrep [data-act=markq]");
+  ok(await ev(`return document.querySelector("#smdPrep [data-act=markq]").getAttribute("aria-pressed");`) === "true", "Mark toggles on");
   await click("#smdPrep [data-act=next]");
   ok(await until(`var i=document.querySelector("#smdPrep .pn-yq-fig img"); return !!(i && i.complete && i.naturalWidth > 0);`, 6000), "an image question shows its image (loaded)");
   ok(await ev(`var f=document.querySelector("#smdPrep .pn-yq-fig"), q=document.querySelector("#smdPrep .pn-q"), o=document.querySelector("#smdPrep .pn-opts"); return !!(q.compareDocumentPosition(f) & 4) && !!(f.compareDocumentPosition(o) & 4);`) === true, "the image sits between the stem and the options");
@@ -141,7 +145,17 @@ try {
   await click("#smdPrep [data-act=next]");
   ok(await until(`return !!document.querySelector("#smdPrep [data-act=donerun]");`, 3000), "the set finishes after 3 questions");
   ok(await ev(`var s=JSON.parse(localStorage.getItem("smd_prep_v1")); return !!s.cards["p:ana-brachial-plexus:pyq-fx-2025-r1-1"] && !s.mt["pyq-fx-2025-r1-2"];`) === true, "answers write FSRS cards under the mapped module; recall items stay out of My mistakes");
+  ok(await ev(`var c=document.querySelector("#smdPrep [data-act=rfilter][data-v=mk]"); return !!c && /Marked\\s*1/.test(c.textContent);`) === true, "the review has a Marked filter with the marked question");
+  await shot("review-marked");
   await click("#smdPrep [data-act=donerun]");
+  // Done ticks: every question of the paper practised -> the paper panel says done, the papers list carries the tick.
+  ok(await until(`return /Done on/.test((document.querySelector("#smdPrep .pn-donel")||{}).textContent||"");`, 3000), "the paper panel says Done on <date>, redo any time");
+  ok(await ev(`var s=JSON.parse(localStorage.getItem("smd_prep_v1")); return !!(s.dn && s.dn["y:" + document.querySelector("#smdPrep [data-act=y-start]").getAttribute("data-v")]);`) === true, "the done paper is stamped in store.dn");
+  await shot("paper-done");
+  await ev(`PREP.back(); return 1;`);
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-yq-row.pn-isdone .pn-donetk");`, 3000), "the papers list shows the done tick on that paper");
+  await shot("papers-done");
+  await click("#smdPrep .pn-yq-row.pn-isdone");
 
   // ---- timed test
   await until(`return !!document.querySelector("#smdPrep [data-act=y-start][data-k=exam]");`, 3000);

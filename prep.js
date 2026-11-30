@@ -37,7 +37,7 @@
   function examOf(id) { for (var i = 0; i < EXAMS.length; i++) if (EXAMS[i].id === id) return EXAMS[i]; return EXAMS[0]; }
   // mt: mistakes { itemId: [subject, module, tag, ts, preview] }, removed when the item is next answered right.
   // goal: new questions a day for the daily plan. mh: finished mocks, newest last, at most 20 ({ ts, label, marks, max, n }).
-  function emptyStore() { return { v: 1, cards: {}, conf: {}, days: {}, mod: {}, bm: {}, bmx: {}, bmt: {}, bma: {}, rep: {}, exam: "neet-pg", last: null, dl: {}, hid: { ids: {}, ts: 0 }, mt: {}, goal: 30, mh: [], ls: {}, lsp: { r: 1, au: 0 }, pl: null, pt: null, ra: [], ask: null, cel: null, ml: null, ps: {} }; }
+  function emptyStore() { return { v: 1, cards: {}, conf: {}, days: {}, mod: {}, bm: {}, bmx: {}, bmt: {}, bma: {}, rep: {}, exam: "neet-pg", last: null, dl: {}, hid: { ids: {}, ts: 0 }, mt: {}, goal: 30, mh: [], ls: {}, lsp: { r: 1, au: 0 }, pl: null, pt: null, ra: [], ask: null, cel: null, ml: null, ps: {}, dn: {} }; }
   function deckKey(moduleId) { return "p:" + moduleId; }
   /* Universal-search question status (runFind/paintQ): the finished state never keeps the pn-load
      skeleton styling. finished is true only when every subject answered; retry is true when at least
@@ -516,6 +516,20 @@
     return r;
   }
   function reviewDefault(sp) { return sp.wrong.length ? "wrong" : "all"; }
+  /* doneRun(r) -> true when a finished set counts as done for its tick: a test (exam mode) once submitted; a practice set
+     once every question still in it was answered or ran out of time. Withdrawn placeholders (_gone) are left out. */
+  function doneRun(r) {
+    if (!r || !r.items || !r.items.length) return false;
+    if (r.mode === "exam") return true;
+    for (var i = 0; i < r.items.length; i++) if (!(r.items[i] && r.items[i]._gone) && !(r.ans[i] >= 0) && !(r.qc && r.qc.out && r.qc.out[i])) return false;
+    return true;
+  }
+  // When a set was last done (ms), or 0. Read by the lists that draw a done tick.
+  function doneAt(key) { var s = load(); return (s.dn && key && s.dn[key]) || 0; }
+  // The done tick drawn at the end of a row (before its chevron): a filled check, read as "Done".
+  // A lesson counts as read once its last step was reached (store.ls[key].done, prep-lessons.js).
+  function lessonRead(key) { var s = load(); return !!(s.ls && key && s.ls[key] && s.ls[key].done); }
+  function doneTick(on) { return on ? '<span class="pn-donetk" role="img" aria-label="Done">' + ico("check") + "</span>" : ""; }
   /* Saved practice sets (owner 2026-10-09): every set made in the practice setup sheet or as a custom module is kept
      7 days from creation, as item ids and answers only (never item bodies), in the synced store map s.ps (prep-sync
      MAPS). Entry: { t title, k kind, md mode, c created, x expires, f finished, m ["subject|module"], q [[module index,
@@ -735,7 +749,7 @@
   var BM_TAGS = [["hy", "High Yield", 168], ["dif", "Difficult", 212], ["rm", "Repeated Mistake", 16], ["mr", "Must Revise", 4]];
   var BM_NOTE_MAX = 500;
   var PURE = { dayHash: dayHash, selfShare: selfShare, buildSearch: buildSearch, searchFile: searchFile, pickLine: pickLine, setSubject: setSubject, mileSnap: mileSnap, milestone: milestone, noteCele: noteCele, levelN: levelN, xpOfStore: xpOfStore, streakMile: streakMile, EXAMS: EXAMS, examOf: examOf, emptyStore: emptyStore, deckKey: deckKey, usable: usable, qualBlocked: qualBlocked, isOutdated: isOutdated, poolFor: poolFor, progressByModule: progressByModule, findQStatus: findQStatus,
-    statusOf: statusOf, stars: stars, countFor: countFor, ovFor: ovFor, normStem: normStem, unionItems: unionItems, xgroupsFor: xgroupsFor, xgroupById: xgroupById, xlistRow: xlistRow, solveNext: solveNext, filterModules: filterModules, customDraw: customDraw, oldOverlays: oldOverlays, levelOf: levelOf, markLevels: markLevels, shuffle: shuffle, fmtTime: fmtTime, qcNew: qcNew, qcPause: qcPause, qcShow: qcShow, qcLeft: qcLeft, qcTick: qcTick, qcNext: qcNext, qcStep: qcStep, qcLevel: qcLevel, qcAfter: qcAfter, qcStats: qcStats, QC_GAP: QC_GAP, reviewSplit: reviewSplit, reviewDefault: reviewDefault, psPack: psPack, psPurge: psPurge, psCap: psCap, psList: psList, psDaysLeft: psDaysLeft, psUnpack: psUnpack, PS_DAYS: PS_DAYS, PS_MAX: PS_MAX,
+    statusOf: statusOf, stars: stars, countFor: countFor, ovFor: ovFor, normStem: normStem, unionItems: unionItems, xgroupsFor: xgroupsFor, xgroupById: xgroupById, xlistRow: xlistRow, solveNext: solveNext, filterModules: filterModules, customDraw: customDraw, oldOverlays: oldOverlays, levelOf: levelOf, markLevels: markLevels, shuffle: shuffle, fmtTime: fmtTime, qcNew: qcNew, qcPause: qcPause, qcShow: qcShow, qcLeft: qcLeft, qcTick: qcTick, qcNext: qcNext, qcStep: qcStep, qcLevel: qcLevel, qcAfter: qcAfter, qcStats: qcStats, QC_GAP: QC_GAP, reviewSplit: reviewSplit, reviewDefault: reviewDefault, doneRun: doneRun, psPack: psPack, psPurge: psPurge, psCap: psCap, psList: psList, psDaysLeft: psDaysLeft, psUnpack: psUnpack, PS_DAYS: PS_DAYS, PS_MAX: PS_MAX,
     targetDifficulty: targetDifficulty, adaptiveNew: adaptiveNew, conceptKeyOf: conceptKeyOf, conceptKeys: conceptKeys, diversePick: diversePick, diverseOrder: diverseOrder,
     weakModules: weakModules, planToday: planToday, MISTAKE_TAGS: MISTAKE_TAGS, mistakeCounts: mistakeCounts,
     MOCKS: MOCKS, mockOf: mockOf, mockModules: mockModules, scoreMock: scoreMock, findModule: findModule,
@@ -1353,7 +1367,10 @@
     var tHtml = isPN
       ? '<h1 class="pn-t-brand"><img class="pn-bar-logo pn-lg-l" src="/prep/art/logo-mark-prussian-96.webp" alt="" width="24" height="24" decoding="async"><img class="pn-bar-logo pn-lg-d" src="/prep/art/logo-mark-amber-96.webp" alt="" width="24" height="24" decoding="async"><span>' + title + "</span></h1>"
       : "<h1>" + title + "</h1>";
-    return '<header class="pn-bar' + (isPN ? " pn-bar-brand" : "") + '"><button type="button" class="pn-ib" data-act="' + (left || "back") + '" aria-label="' + (left === "close" ? "Close PrepNucleus" : "Back") + '">' + ico(left === "close" ? "close" : "back") + "</button>" +
+    var lb = '<button type="button" class="pn-ib" data-act="' + (left || "back") + '" aria-label="' + (left === "close" ? "Close PrepNucleus" : "Back") + '">' + ico(left === "close" ? "close" : "back") + "</button>";
+    // Close sits on the right, beside search (owner 2026-11-29); Back stays on the left.
+    if (left === "close") return '<header class="pn-bar' + (isPN ? " pn-bar-brand" : "") + '"><div class="pn-t">' + tHtml + (sub ? "<p>" + sub + "</p>" : "") + "</div>" + (right || "") + lb + "</header>";
+    return '<header class="pn-bar' + (isPN ? " pn-bar-brand" : "") + '">' + lb +
       '<div class="pn-t">' + tHtml + (sub ? "<p>" + sub + "</p>" : "") + "</div>" + (right || '<span class="pn-ib-sp"></span>') + "</header>";
   }
   // Round 4: a navigation (push, back, a tab) marks the next paint so prep-motion.js can play the shared-axis slide or
@@ -1573,8 +1590,10 @@
   function rerender() { var v = st.stack[st.stack.length - 1]; if (v) v(); }
   function back() {
     if (!st.open) return false;
+    if (G.PREP_STARTUP && G.PREP_STARTUP._active && G.PREP_STARTUP._active()) { G.PREP_STARTUP.skip(); return true; }
     if (closeCreditSheet()) return true;   // an image credit sheet closes first
     if (G.PREP_TOOLS && G.PREP_TOOLS.back()) return true;   // a note or reset sheet (prep-tools.js) closes first
+    if (G.PREP_FOCUS && G.PREP_FOCUS.back()) return true;   // a Focus sheet (prep-focus.js) first
     if (G.PREP_PLAY && G.PREP_PLAY.back()) return true;   // a play sheet or the feed's own state (prep-play.js) first
     if (G.PREP_SOUND && G.PREP_SOUND.back()) return true;   // the Sound sheet (prep-sound.js) closes first
     if (G.PREP_MEDIGRAM && G.PREP_MEDIGRAM.back()) return true;   // PrepReels (prep-medigram.js): release the player first
@@ -1596,6 +1615,7 @@
     if (G.PREP_RAD && G.PREP_RAD.back()) return true;
     // Plan: a readiness or settings sheet closes first; onboarding steps back.
     if (G.PREP_PLAN && G.PREP_PLAN.back()) return true;
+    if (G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.back()) return true;
     if (st.run && st.run.t2 && !st.run.done) {
       // Tests 2: the test is saved; leaving keeps it for Resume on Tests. A locked section's clock keeps running (the rule
       // in prep-assess.js), so the confirm says so.
@@ -1613,6 +1633,10 @@
     // A shared ID (deep link stewardmd://prep/<ID>) while PrepNucleus is already open: open it over the current screen.
     // Still loading (the taxonomy): kept for the first screen, which opens it.
     if (st.open) { if (opts && opts.id && G.PREP_IDS) { if (st.tax && st.stack.length) G.PREP_IDS.open(String(opts.id), HOST); else st.pendId = String(opts.id); } return true; }
+    var play = false;
+    try { play = !!(G.PREP_STARTUP && G.PREP_STARTUP.willPlay && G.PREP_STARTUP.willPlay(opts) && !G.PREP_STARTUP._active()); } catch (e) {}
+    try { if (G.PREP_STARTUP && G.PREP_STARTUP.noteOpen) G.PREP_STARTUP.noteOpen(); } catch (e) {}
+    try { if (play) G.PREP_STARTUP.play({ opts: opts }); } catch (e) {}
     load();
     st.prevFocus = D.activeElement; st.prevOverflow = D.body.style.overflow;
     root = D.createElement("div"); root.id = "smdPrep"; root.className = "pn-root";
@@ -1651,7 +1675,7 @@
     if (G.PREP_QGEN) G.PREP_QGEN.refresh(HOST);
     root.innerHTML = '<div class="pn-load" role="status">Loading PrepNucleus…</div>';
     st.pendId = opts && opts.id ? String(opts.id) : null;
-    loadTax().then(function () {
+    st.openP = loadTax().then(function () {
       var pid = st.pendId; st.pendId = null;
       if (pid && G.PREP_IDS) { push(renderHome); G.PREP_IDS.open(pid, HOST); }
       else if (opts && opts.subject && subjectById(opts.subject)) { st.stack = [renderHome]; push(function () { renderSubject(opts.subject); }); if (opts.module) push(function () { renderModule(opts.subject, opts.module); }); }
@@ -1669,7 +1693,11 @@
       // Play (prep-play.js): a widget, watch or notification link straight into quick fire, the spot or the feed.
       else if (opts && opts.play && G.PREP_PLAY) { push(renderHome); G.PREP_PLAY.open(String(opts.play), HOST); }
       // First plain open: onboarding (prep-plan.js), skippable. SMD_PREP_ONBOARD = false (UI tests) skips it.
-      else if (G.PREP_PLAN && G.SMD_PREP_ONBOARD !== false && G.PREP_PLAN.needsOnboard(load())) push(function () { G.PREP_PLAN.onboard(HOST); });
+      else if (G.PREP_PLAN && G.SMD_PREP_ONBOARD !== false && G.PREP_PLAN.needsOnboard(load())) {
+        push(function () { G.PREP_PLAN.onboard(HOST); });
+        // The particle story (onboard-story.js, flag smd_onboard_story) plays over it once; the plan steps wait underneath.
+        if (G.SMD_STORY && G.SMD_STORY.enabled() && !G.SMD_STORY.seen("prep")) G.SMD_STORY.play("prep");
+      }
       else push(renderHome);
     }, function () { paint(bar("PrepNucleus", "", "close") + '<div class="pn-body"><p class="pn-err" role="alert">PrepNucleus did not load. Check the connection and try again.</p><button type="button" class="pn-btn" data-act="retry">Try again</button></div>'); });
     return true;
@@ -1691,9 +1719,11 @@
     });
   }
   function close() {
+    try { if (G.PREP_STARTUP && G.PREP_STARTUP.abort) G.PREP_STARTUP.abort(); } catch (e) {}
     stopTimer();
     try { if (G.PREP_TOOLS) G.PREP_TOOLS.flush(); } catch (e) {}
     try { if (G.PREP_PLAY) G.PREP_PLAY.leave(); } catch (e) {}
+    try { if (G.PREP_FOCUS) G.PREP_FOCUS.leave(); } catch (e) {}
     try { if (G.PREP_BUDDY) G.PREP_BUDDY.leave(); } catch (e) {}
     try { if (G.PREP_SOUND) G.PREP_SOUND.leave(); } catch (e) {}
     try { if (G.PREP_MEDIGRAM) G.PREP_MEDIGRAM.leave(); } catch (e) {}
@@ -1821,6 +1851,54 @@
     }
     if (grouped.length && G.PREP_ASK) h += askBtn("kyAsk", "Ask MaiK about my " + K.NAME + " pattern", "").replace("pa-ask", "pa-ask ky-ask");
     return h + "</section>";
+  }
+  /* IQoach on home (owner 2026-11-29: the full section ate the screen and nobody understood it). A compact card in one
+     of three looks, chosen by localStorage smd_ky_home ("a", "b", "c"; anything else keeps the full section). The
+     mark's three rising bars stand for the three groups. A tap opens the full IQoach screen (renderKy). */
+  // Owner picked "b", the rising bars (2026-11-29): the default. "full" brings the old section back; "a" and "c" stay.
+  function kyLook() { try { var v = G.localStorage.getItem("smd_ky_home"); if (v === "full") return ""; return v === "a" || v === "c" ? v : "b"; } catch (e) { return "b"; } }
+  function coachHomeHtml() {
+    var look = kyLook(), CO = G.PREP_COACH;
+    if (!look || !CO) return coachSecHtml("home");
+    var K = CO.KYIQ, s = load(), exam = coachExam(s), td = today(), psubs = planSubjects();
+    var view = coachView(s, exam), due = CO.dueToday(s, td).coach;
+    if (psubs && psubs.length) {
+      var keep = {}; psubs.forEach(function (sb) { keep[sb.id] = 1; });
+      due = due.filter(function (t) { var sid = String(t || "").split("|")[0]; return !sid || !!keep[sid]; });
+    }
+    var n = { reread: 0, revise: 0, ready: 0, fresh: 0 };
+    view.topics.forEach(function (x) { if (n[x.group] != null) n[x.group]++; });
+    var grouped = n.reread + n.revise + n.ready, nd = due.length;
+    var dueTxt = nd ? nd + " due today" : "Nothing due today";
+    var hint = grouped ? "What to revise next, from your own answers" : "Answer " + K.MIN_N + " questions on a topic and IQoach sorts it for you";
+    var lbl = esc(K.NAME) + ". " + dueTxt + ". Read again " + n.reread + ", just revise " + n.revise + ", exam ready " + n.ready + ". Open IQoach";
+    var open = '<button type="button" class="ky-home ky-' + look + '" data-act="kyOpen" aria-label="' + lbl + '">';
+    // The mark on its own deep tile in both themes: the bright version reads, and it is the card's face (owner: "that's a really cool icon").
+    function tile(px) { return '<span class="ky-mt" style="width:' + px + "px;height:" + px + 'px"><img src="/prep/art/knowyouriq-mark-80.webp" srcset="/prep/art/knowyouriq-mark-80.webp 1x, /prep/art/knowyouriq-mark-120.webp 2x" alt="" width="' + Math.round(px * 0.86) + '" height="' + Math.round(px * 0.86) + '" decoding="async"></span>'; }
+    if (look === "c") {
+      var line = nd ? dueTxt : grouped ? n.reread + " to read again · " + n.ready + " exam ready" : hint;
+      if (!nd && n.fresh) line += " · " + n.fresh + " topic" + (n.fresh === 1 ? "" : "s") + " need " + K.MIN_N + " answers";
+      return open + tile(48) + '<span class="ky-hb"><b>' + esc(K.NAME) + "</b><small>" + esc(line) + "</small></span>" + ico("chev").replace("<svg", '<svg class="ky-hc"') + "</button>";
+    }
+    var head = tile(look === "a" ? 56 : 52) + '<span class="ky-hb"><b>' + esc(K.NAME) + "</b><small>" + esc(hint) + "</small></span>" +
+      '<span class="ky-due-b' + (nd ? " on" : "") + '">' + (nd ? "<b>" + nd + "</b> due" : "None due") + "</span>";
+    if (look === "a") {
+      return open + '<span class="ky-hh">' + head + '</span><span class="ky-cts">' +
+        [["reread", "Read again"], ["revise", "Just revise"], ["ready", "Exam ready"]].map(function (g) {
+          return '<span class="ky-ct ky-g-' + g[0] + '"><b>' + n[g[0]] + "</b>" + g[1] + "</span>";
+        }).join("") + "</span></button>";
+    }
+    // b: the counts as the mark's three rising bars (grey, gold, grey), height by share, the label under each.
+    var mx = Math.max(1, n.reread, n.revise, n.ready);
+    return open + '<span class="ky-hh">' + head + '</span><span class="ky-bars">' +
+      [["reread", "Read again", 14], ["revise", "Just revise", 20], ["ready", "Exam ready", 26]].map(function (g) {
+        var h = Math.round(g[2] + 36 * n[g[0]] / mx);
+        return '<span class="ky-bar ky-g-' + g[0] + '"><i style="height:' + h + 'px"></i><b>' + n[g[0]] + "</b><small>" + g[1] + "</small></span>";
+      }).join("") + "</span>" + (n.fresh ? '<span class="ky-fr">' + n.fresh + " more topic" + (n.fresh === 1 ? " needs " : "s need ") + K.MIN_N + " answers first</span>" : "") + "</button>";
+  }
+  function renderKy() {
+    var K = G.PREP_COACH && G.PREP_COACH.KYIQ;
+    paint(bar(K ? esc(K.NAME) : "IQoach", K ? esc(K.TAGLINE) : "", "back") + '<div class="pn-body pn-ky">' + coachSecHtml("home") + "</div>");
   }
   /* coachResultHtml(r): this run's confidence outcomes (honest counts) plus where to revise first. */
   function coachResultHtml(r) {
@@ -1994,8 +2072,9 @@
     }, function () { toast("This topic did not load. Check the connection and try again."); });
   }
   // A row in a grouped list: icon, title, one line of detail, chevron.
-  function row(act, icon, title, sub, attrs) {
-    return '<button type="button" class="pn-row" data-act="' + act + '"' + (attrs || "") + '><span class="pn-ri" aria-hidden="true">' + icon + '</span><span class="pn-rb"><b>' + title + "</b><small>" + sub + "</small></span>" + ico("chev") + "</button>";
+  // done: the row's set is finished (a read lesson, a done paper); it shows the done tick and still opens to redo.
+  function row(act, icon, title, sub, attrs, done) {
+    return '<button type="button" class="pn-row' + (done ? " pn-isdone" : "") + '" data-act="' + act + '"' + (attrs || "") + '><span class="pn-ri" aria-hidden="true">' + icon + '</span><span class="pn-rb"><b>' + title + "</b><small>" + sub + "</small></span>" + doneTick(done) + ico("chev") + "</button>";
   }
   /* The stored NEET-SS group, or null. Home, the custom module and the hub narrow to it; switching it clears
      nothing else (history, bookmarks and confidence stay in the store). */
@@ -2080,10 +2159,12 @@
       // Cards due (prep-flash.js): shows once the student has studied any module card.
       (G.PREP_FLASH ? G.PREP_FLASH.homeRow(HOST) : "") +
       (G.PREP_C ? row("c-home", ico("deck"), "Your decks", "Questions and cards from your PDF or notes") : "") +
+      // Focus (prep-focus.js): its own tile, amber so it is seen (owner 2026-11-28); Play's Focus row stays too.
+      (G.PREP_FOCUS ? G.PREP_FOCUS.homeRow(HOST) : "") +
       (G.STUDY ? G.STUDY.homeRow(HOST) : "") +
       "</div>" +
       // IQoach (My coaching): due today, groups, pairs and Ask MaiK. Nothing without the coach file.
-      coachSecHtml("home") +
+      coachHomeHtml() +
       (G.PREP_PLAY ? G.PREP_PLAY.homeHtml(HOST) : "") +
       psHomeHtml(s) +
       (scope ? ssHomeSubjects(scope, subs, known) :
@@ -2098,6 +2179,7 @@
       '<p class="pn-note">Practice and progress stay on this device.</p></div>');
     if (arena) G.PREP_ARENA.homeMounted(HOST);
     if (G.PrepPro) G.PrepPro.homeMounted(HOST);
+    if (G.PREP_PLAY && G.PREP_PLAY.homeMounted) G.PREP_PLAY.homeMounted(HOST);
     Promise.all(subs.map(function (sb) { return loadIndex(sb.id); })).then(function () {
       if (!st.open || st.stack[st.stack.length - 1] !== renderHome) return;
       var grid = root.querySelector("#pnGrid");
@@ -2231,6 +2313,7 @@
       row("bookmarks", ico("bm"), "Bookmarks", fmt(Object.keys(s.bm).length) + " saved") +
       row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") +
       (G.PREP_TOOLS ? G.PREP_TOOLS.notebookRow(HOST) + G.PREP_TOOLS.dataRow(HOST) : "") +
+      (G.PREP_MASCOT_PACK && G.PREP_BUDDY ? row("buddy", ico("user"), "Study buddy", G.PREP_MASCOT_PACK.label() === "Off" ? "Off" : esc(G.PREP_MASCOT_PACK.label()) + " · reacts to your answers") : "") +
       row("img-credits", ico("tag"), "Image credits", "Attribution for openly licensed images") +
       (G.PrepSocial ? row("soc-open", ico("user"), "Friends and groups", "Challenge a friend, college boards") + row("soc-acc", ico("check"), "Accuracy", "Your public accuracy page") : "") + "</div>" +
       '<p class="pn-note">Practice and progress stay on this device.</p></div>');
@@ -2462,6 +2545,10 @@
     // A set made by the student (practice setup sheet, custom module) is saved when it finishes (psSave); a re-practise
     // of a whole saved set updates that set (psId).
     if (opts.save && !opts.custom) st.run.save = opts.save;
+    // Done ticks (owner 2026-11-28): a set with a doneKey (a PYQ paper, a subject of it, a day of a plan) is stamped done
+    // in s.dn when it finishes complete (doneRun); onDone lets the caller keep its own record too. A redo stamps it again.
+    if (opts.doneKey) st.run.doneKey = String(opts.doneKey);
+    if (typeof opts.onDone === "function") st.run.onDone = opts.onDone;
     // Play runs (prep-play.js): onAnswer(r, k) after each answer, onRender(r) after each paint of a question, norec =
     // answers are not recorded (battle replays carry no bank id).
     if (opts.onAnswer) st.run.onAnswer = opts.onAnswer;
@@ -2974,7 +3061,7 @@
       '<button type="button" class="pn-btn' + (r.mark[r.i] ? " on" : "") + '" data-act="markq" aria-label="Mark for review" aria-pressed="' + !!r.mark[r.i] + '">' + ico("flag", !!r.mark[r.i]) + " Mark</button>" +
       (r.i < r.items.length - 1 ? '<button type="button" class="pn-btn pri" data-act="next">Next</button>' : '<button type="button" class="pn-btn pri" data-act="submit">Submit</button>') + "</div>" +
       '<button type="button" class="pn-link" data-act="qgrid">' + ico("grid") + " All questions · " + r.ans.filter(function (a) { return a >= 0; }).length + " of " + r.items.length + " answered</button>"
-      : shown || locked ? '<div class="pn-navrow"><button type="button" class="pn-btn pri" data-act="next">' + (r.i < r.items.length - 1 ? "Next question" : "Finish") + " " + ico("next") + "</button></div>" : "";
+      : shown || locked ? '<div class="pn-navrow">' + (r.custom ? "" : '<button type="button" class="pn-btn' + (r.mark[r.i] ? " on" : "") + '" data-act="markq" aria-label="Mark for review" aria-pressed="' + !!r.mark[r.i] + '">' + ico("flag", !!r.mark[r.i]) + " Mark</button>") + '<button type="button" class="pn-btn pri" data-act="next">' + (r.i < r.items.length - 1 ? "Next question" : "Finish") + " " + ico("next") + "</button></div>" : "";
     // A swipe arrives from the side it was thrown toward (shared axis); taps and keys change the question in place.
     var enter = st.swipeIn ? (st.swipeIn > 0 ? " in-r" : " in-l") : "";
     st.swipeIn = 0;
@@ -3255,6 +3342,8 @@
     if (G.PREP_TOOLS && !(st.run && st.run.t2)) G.PREP_TOOLS.noteAnswer(it, chosen, msT, s.exam);
     // Play (prep-play.js): the study hour, this month's subject counts, earned streak freezes.
     if (G.PREP_PLAY && chosen >= 0) G.PREP_PLAY.noteAnswer(s, it, ok, td);
+    // Focus (prep-focus.js): answers given during a focus session count toward it and tag it by subject.
+    if (G.PREP_FOCUS && chosen >= 0) G.PREP_FOCUS.noteAnswer(it, ok);
     // Mistakes (bank questions only; a deck's questions live in Layer C storage): kept until answered right.
     // PYQ items live in their paper, not a module file, so My mistakes (which reloads modules) leaves them out.
     if (it._s !== "deck" && !it._py) { if (ok) delete s.mt[it.id]; else s.mt[it.id] = [it._s, it._m || it.t, (s.mt[it.id] || [])[2] || null, Date.now(), String(it.q || "").slice(0, 140)]; }
@@ -3267,6 +3356,9 @@
     if (r.qc) { var i0 = r.i; qtick(r); if (r.done || r.i !== i0 || r.qc.out[i0]) return; }   // the time ran out first: no answer after it
     if (r.sc) { secTick(r); if (r.done || r.phase === "between" || !inSec(r, r.i)) return; }   // a closed section never takes an answer
     if (r.changed && r.ans[r.i] >= 0 && r.ans[r.i] !== k) r.changed[r.i]++;
+    // The buddy's "old mistake now right" (prep-buddy.js redeem): when this question was in My mistakes before this
+    // answer, keep when it was missed; record() drops it from My mistakes once it is answered right.
+    if (r.mode === "study" && !(r.ans[r.i] >= 0) && !r.norec) { var pm = (load().mt || {})[r.items[r.i].id]; if (pm) (r.wasWrong || (r.wasWrong = {}))[r.i] = pm[3] || 1; }
     if (r.mode === "study") { if (r.ans[r.i] >= 0) return; r.ans[r.i] = k; r.fresh = st.kb ? -1 : r.i; r.kyHide = true; if (!r.norec) record(r.items[r.i], k, { conf: r.conf && r.conf[r.i], pair: r.confPair && r.confPair[r.i], ms: Date.now() - (r.qt0 || r.t0) }); }
     else r.ans[r.i] = k;
     streakCele(r);
@@ -3295,6 +3387,11 @@
     // Tests 2: the attempt record (prep-assess.js result), daily completion, the saved session cleared.
     if (r.t2 && G.PREP_TESTS) { try { G.PREP_TESTS.finished(r); } catch (e) {} }
     if (r.save || r.psId) psSave(r);
+    // Done ticks: a test submitted, or a practice set with every question answered (or timed out), counts as done.
+    if (doneRun(r)) {
+      if (r.doneKey) { var sd = load(); (sd.dn || (sd.dn = {}))[r.doneKey] = Date.now(); save(); }
+      if (r.onDone) { try { r.onDone(r); } catch (e) {} }
+    }
     // Study tools: questions left marked for review go to My notebook; queued anonymous statistics are sent.
     if (G.PREP_TOOLS) { try { G.PREP_TOOLS.finished(HOST, r); } catch (e) {} }
     // ReWise (prep-timetable.js) reviews a grand test from its own misses: wq = the wrong or blank question ids (150 at
@@ -3365,9 +3462,12 @@
      Wrong first when there is any. A filter with nothing in it stays visible but disabled. */
   var RV_LIST_MAX = 200;
   function reviewHtml(r) {
-    var sp = reviewSplit(r.items, r.ans, r.qc && r.qc.out, load().bm), f = r.rf && sp[r.rf] ? r.rf : (r.rf = reviewDefault(sp));
+    var sp = reviewSplit(r.items, r.ans, r.qc && r.qc.out, load().bm);
+    // Marked: the questions left marked for review in this set (shown only when there is any).
+    sp.mk = []; r.items.forEach(function (it, i) { if (r.mark && r.mark[i]) sp.mk.push(i); });
+    var f = r.rf && sp[r.rf] ? r.rf : (r.rf = reviewDefault(sp));
     var skipL = sp.out.length ? (sp.out.length === sp.skip.length ? "Time up" : "Skipped or time up") : "Skipped";
-    var F = [["all", "All"], ["wrong", "Wrong"], ["right", "Correct"], ["skip", skipL], ["bm", "Bookmarked"]];
+    var F = [["all", "All"], ["wrong", "Wrong"], ["right", "Correct"], ["skip", skipL], ["bm", "Bookmarked"]].concat(sp.mk.length ? [["mk", "Marked"]] : []);
     var list = sp[f].slice(0, RV_LIST_MAX); r.rvList = sp[f];
     return '<h2 class="pn-sec" id="pnRvH">Review</h2><div class="pn-filters pn-rvf" role="group" aria-labelledby="pnRvH">' + F.map(function (x) {
       var n = sp[x[0]].length, on = x[0] === f;
@@ -3790,7 +3890,28 @@
    * Home's search button. One box: a shared ID (Q-, L-) or a pearl ID (PN-) opens it; words search the lessons and
    * pearls (title, key, module), the modules (title), and the questions of every subject in the chosen scope (the
    * subject search indexes, read one subject at a time and shown as they arrive). Scope: my plan, or every subject. */
-  var fnd = { q: "", scope: "plan", timer: 0, seq: 0 };
+  var fnd = { q: "", scope: "plan", kind: "all", timer: 0, seq: 0 };
+  // Owner 2026-11-24: a type bar under the box (All, Questions, Lessons, Modules), like a QBank search. Lessons carry
+  // the pearl IDs (the lesson index has no pearl flag, so pearls are not a tab of their own).
+  var FIND_KINDS = [["all", "All"], ["q", "Questions"], ["les", "Lessons"], ["mod", "Modules"]];
+  function findKindHtml() {
+    var fi = 0; FIND_KINDS.forEach(function (k, i) { if (fnd.kind === k[0]) fi = i; });
+    return '<div class="pn-filters pn-seg pn-fkind" role="group" aria-label="Show" style="--n:' + FIND_KINDS.length + ";--i:" + fi + '"><span class="pn-seg-th" aria-hidden="true"></span>' + FIND_KINDS.map(function (k) {
+      return '<button type="button" class="pn-chip' + (fnd.kind === k[0] ? " on" : "") + '" aria-pressed="' + (fnd.kind === k[0]) + '" data-act="find-kind" data-v="' + k[0] + '">' + k[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  // In place, so the thumb slides and the box keeps its text and focus.
+  function setFindKind(v) {
+    var ok = false; FIND_KINDS.forEach(function (k) { if (k[0] === v) ok = true; });
+    fnd.kind = ok ? v : "all";
+    var seg = root && root.querySelector(".pn-fkind");
+    if (seg) {
+      var i = 0; FIND_KINDS.forEach(function (k, j) { if (k[0] === fnd.kind) i = j; });
+      seg.style.setProperty("--i", String(i));
+      Array.prototype.forEach.call(seg.querySelectorAll(".pn-chip"), function (c) { var on = c.getAttribute("data-v") === fnd.kind; c.classList.toggle("on", on); c.setAttribute("aria-pressed", String(on)); });
+    }
+    runFind();
+  }
   function findWords(q) { return String(q).toLowerCase().split(/[^a-z0-9]+/).filter(function (x) { return x.length >= 2; }); }
   function findAll(text, words) { var t = String(text).toLowerCase(); for (var i = 0; i < words.length; i++) if (t.indexOf(words[i]) < 0) return false; return !!words.length; }
   function findSubjects() { var s = load(); return fnd.scope === "all" ? subjectsOf(s.exam) : (ssScope() ? planSubjects() : subjectsOf(s.exam)); }
@@ -3798,7 +3919,7 @@
   function renderFind() {
     paint(bar("Search", "Questions, lessons, pearls and IDs", "back") + '<div class="pn-body"><label class="pn-sl" for="pnFind"><span class="pn-mut pn-small">A word, or an ID such as Q-XXX-XXX-XXX, L-XXXX-XXXX-X or PN-XXXX</span>' +
       '<span class="pn-srch">' + ico("search") + '<input id="pnFind" class="pn-in" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(fnd.q) + '"></span></label>' +
-      (G.PREP_IDS ? G.PREP_IDS.searchExtra() : "") +
+      findKindHtml() + (G.PREP_IDS ? G.PREP_IDS.searchExtra() : "") +
       '<div class="pn-seg4 pn-fscope" role="group" aria-label="Where to search">' + [["plan", "My plan"], ["all", "All subjects"]].map(function (c) {
         return '<button type="button" class="pn-chip' + (fnd.scope === c[0] ? " on" : "") + '" aria-pressed="' + (fnd.scope === c[0]) + '" data-act="find-scope" data-v="' + c[0] + '">' + c[1] + "</button>";
       }).join("") + "</div>" +
@@ -3808,7 +3929,9 @@
   function runFind() {
     var box = root && root.querySelector("#pnFound"), q = fnd.q.trim(), seq = ++fnd.seq;
     if (!box) return;
-    if (!q) { box.innerHTML = '<p class="pn-empty pn-art-sc pn-hint">Search every question, lesson and pearl by a word, or open one by its ID.</p>'; return; }
+    var K = fnd.kind, wantL = K === "all" || K === "les", wantM = K === "all" || K === "mod", wantQ = K === "all" || K === "q";
+    var capL = K === "les" ? 60 : 15, capM = K === "mod" ? 60 : 8;
+    if (!q) { box.innerHTML = '<p class="pn-empty pn-art-sc pn-hint">' + (K === "q" ? "Search every question by a word from its stem or options." : K === "les" ? "Search every lesson and pearl by a word, or open a pearl by its PN- ID." : K === "mod" ? "Search every module by a word from its title." : "Search every question, lesson and pearl by a word, or open one by its ID.") + "</p>"; return; }
     // IDs: a shared question or lesson ID, or a pearl ID (PN-XXXX = the first four characters of its lesson's ID).
     var idh = G.PREP_IDS ? G.PREP_IDS.searchHtml(q) : null;
     if (idh) { box.innerHTML = idh; return; }
@@ -3827,18 +3950,20 @@
         var hit = pm ? pid && pid.toUpperCase() === ("PN-" + pm[1]).toUpperCase() : findAll(e.title + " " + key + " " + mod.replace(/-/g, " ") + " " + pid, words);
         if (hit) { var sid = subjectOfModule(mod); if (sid) les.push({ key: key, e: e, mod: mod, sid: sid, pid: pid }); }
       });
-      if (les.length) out += '<h2 class="pn-sec">Lessons and pearls</h2><ul class="pn-mods">' + les.slice(0, 15).map(function (x) {
-        return '<li><button type="button" class="pn-mod" data-act="l-open" data-s="' + esc(x.sid) + '" data-m="' + esc(x.mod) + '" data-l="' + esc(x.key) + '"><span class="pn-ic sm" style="--h:' + subjHue(x.sid) + '" aria-hidden="true">' + ico("book") + '</span><span class="pn-mb"><b>' + hl(esc(x.e.title || x.key), q) + "</b><small>" + (x.pid ? esc(x.pid) + " · " : "") + (x.e.minutes ? x.e.minutes + " min" : "Lesson") + "</small></span>" + ico("chev") + "</button></li>";
-      }).join("") + "</ul>" + (les.length > 15 ? '<p class="pn-mut pn-small">' + (les.length - 15) + " more lessons. Add a word to narrow.</p>" : "");
+      if (!wantL) les = [];
+      if (les.length) out += '<h2 class="pn-sec">Lessons and pearls</h2><ul class="pn-mods">' + les.slice(0, capL).map(function (x) {
+        return '<li><button type="button" class="pn-mod" data-act="l-open" data-s="' + esc(x.sid) + '" data-m="' + esc(x.mod) + '" data-l="' + esc(x.key) + '"><span class="pn-ic sm" style="--h:' + subjHue(x.sid) + '" aria-hidden="true">' + ico("book") + '</span><span class="pn-mb"><b>' + hl(esc(x.e.title || x.key), q) + "</b><small>" + (x.pid ? esc(x.pid) + " · " : "") + (x.e.minutes ? x.e.minutes + " min" : "Lesson") + (lessonRead(x.key) ? " · Read" : "") + "</small></span>" + doneTick(lessonRead(x.key)) + ico("chev") + "</button></li>";
+      }).join("") + "</ul>" + (les.length > capL ? '<p class="pn-mut pn-small">' + (les.length - capL) + " more lessons. " + (K === "all" ? "Tap Lessons to see more, or add a word." : "Add a word to narrow.") + "</p>" : "");
       // modules
       var mods = [];
-      if (!pm) subs.forEach(function (sb) { var x = st.ix[sb.id]; if (x) (x.topics || []).forEach(function (t) { if (t.group !== "mixed" && t.group !== "xlist" && findAll(tx(t.title) + " " + t.id.replace(/-/g, " "), words)) mods.push({ sb: sb, t: t }); }); });
-      if (mods.length) out += '<h2 class="pn-sec">Modules</h2><ul class="pn-mods">' + mods.slice(0, 8).map(function (x) {
+      if (!pm && wantM) subs.forEach(function (sb) { var x = st.ix[sb.id]; if (x) (x.topics || []).forEach(function (t) { if (t.group !== "mixed" && t.group !== "xlist" && findAll(tx(t.title) + " " + t.id.replace(/-/g, " "), words)) mods.push({ sb: sb, t: t }); }); });
+      if (mods.length) out += '<h2 class="pn-sec">Modules</h2><ul class="pn-mods">' + mods.slice(0, capM).map(function (x) {
         var n = countFor(x.t, load().exam);
         return '<li><button type="button" class="pn-mod" data-act="module" data-s="' + esc(x.sb.id) + '" data-m="' + esc(x.t.id) + '"><span class="pn-ic sm" style="--h:' + subjHue(x.sb.id) + '" aria-hidden="true">' + ico("grid") + '</span><span class="pn-mb"><b>' + hl(esc(tx(x.t.title)), q) + "</b><small>" + esc(tx(x.sb.name)) + (n ? " · " + n + " MCQs" : "") + "</small></span>" + ico("chev") + "</button></li>";
-      }).join("") + "</ul>";
+      }).join("") + "</ul>" + (mods.length > capM ? '<p class="pn-mut pn-small">' + (mods.length - capM) + " more modules. " + (K === "all" ? "Tap Modules to see more, or add a word." : "Add a word to narrow.") + "</p>" : "");
       box.innerHTML = out + '<div id="pnFoundQ"></div>';
-      if (!out) box.querySelector("#pnFoundQ").innerHTML = pm ? '<p class="pn-empty pn-art-sc">No pearl has that ID.</p>' : "";
+      if (!out) box.querySelector("#pnFoundQ").innerHTML = pm ? (wantL ? '<p class="pn-empty pn-art-sc">No pearl has that ID.</p>' : '<p class="pn-mut pn-small">A PN- ID is a pearl. Tap Lessons or All to open it.</p>') : "";
+      if (!wantQ) { if (!out && !pm) box.querySelector("#pnFoundQ").innerHTML = '<p class="pn-empty pn-art-sc">No ' + (K === "les" ? "lesson" : "module") + " matches. Try fewer or other words.</p>"; return; }
       if (pm || words.join("").length < 3) { if (!pm && !out) box.querySelector("#pnFoundQ").innerHTML = '<p class="pn-mut pn-small">Type at least 3 letters to search the questions.</p>'; return; }
       if (!BANK) { box.querySelector("#pnFoundQ").innerHTML = '<p class="pn-err">Question search did not load. Close and open PrepNucleus again.</p>'; return; }
       // questions: one subject at a time (three in flight), shown as they arrive
@@ -4563,6 +4688,8 @@
     if (a.indexOf("t2-") === 0 && G.PREP_TESTS) return G.PREP_TESTS.act(a, b, HOST);
     if (a.indexOf("x-") === 0 && G.PREP_TOOLS) return G.PREP_TOOLS.act(a, b, HOST);
     if (a.indexOf("tt-") === 0 && G.PREP_TT) return G.PREP_TT.act(a, b, HOST);
+    if (a.indexOf("fo-") === 0 && G.PREP_FOCUS) return G.PREP_FOCUS.act(a, b, HOST);
+    if (a.indexOf("wl-") === 0 && G.PREP_WELCOME) return G.PREP_WELCOME.act(a, b, HOST);
     if (a.indexOf("v-") === 0 && G.PREP_PLAY) return G.PREP_PLAY.act(a, b, HOST);
     if (a.indexOf("mg-") === 0 && G.PREP_MEDIGRAM) return G.PREP_MEDIGRAM.act(a, b, HOST);
     // Sound (prep-sound.js) owns every data-act starting "s-" except "sp-" (the Spotify mini-player owns that; its check runs later).
@@ -4575,7 +4702,8 @@
     if (a === "filter") { st.filter = v; nav(0); return rerender(); }
     if (a === "search") { srch.sid = b.getAttribute("data-s"); srch.q = ""; return loadIndex(srch.sid).then(function () { push(renderSearch); }); }
     if (a === "hit") return openHit(b.getAttribute("data-m"), b.getAttribute("data-i"));
-    if (a === "find") { fnd.q = ""; return push(renderFind); }
+    if (a === "find") { fnd.q = ""; fnd.kind = "all"; return push(renderFind); }
+    if (a === "find-kind") return setFindKind(v);
     if (a === "find-scope") { fnd.scope = b.getAttribute("data-v") === "all" ? "all" : "plan"; return rerender(); }
     if (a === "find-hit") { srch.sid = b.getAttribute("data-s"); return openHit(b.getAttribute("data-m"), b.getAttribute("data-i")); }
     if (a === "find-retry") return runFind();
@@ -4633,6 +4761,7 @@
       st.kySecInfo = !st.kySecInfo; return rerender();
     }
     if (a === "kyAsk") { coachAskOpen(); return; }
+    if (a === "kyOpen") return push(renderKy);
     if (a === "kyDueRun" || a === "kyPairT") return kyTopicRun(b.getAttribute("data-t"));
     if (a === "kyPairQ") return kyPairRun(b.getAttribute("data-t"), b.getAttribute("data-q"));
     if (a === "qgrid") return openGrid();
@@ -4748,6 +4877,8 @@
     if (a === "downloads") return push(renderDownloads);
     if (a === "menu") return push(renderMenu);
     if (a === "img-credits") return push(renderImageCredits);
+    // Study buddy sheet (prep-mascot-pack.js): pick Nucleo or download a figure buddy; the menu row redraws on close.
+    if (a === "buddy") return G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.openPicker(root, { ico: ico, onClose: function () { if (root && root.querySelector(".pn-body.pn-menu")) rerender(); } });
     if (a === "me-edit") return openProfile();
     if (a === "credit-close") return closeCreditSheet();
     if (a === "img-credit") {
@@ -4903,7 +5034,7 @@
     // setExam(id): what the Settings exam row does to the exam tab (tests use it to switch exams without the sheet).
     setExam: function (id) { var s = load(); s.exam = examOf(id).id; save(); nav(0); rerender(); },
     // Arena and My stats (prep-arena.js)
-    subjIco: subjIco, subjHue: subjHue, row: row, fmtTime: fmtTime, mockOf: mockOf, subjectOfModule: subjectOfModule, moduleTitleOf: function (mid) { return moduleTitleOf(mid, st.tax); }, subjectById: subjectById, tx: tx,
+    subjIco: subjIco, subjHue: subjHue, row: row, doneAt: doneAt, doneTick: doneTick, fmtTime: fmtTime, mockOf: mockOf, subjectOfModule: subjectOfModule, moduleTitleOf: function (mid) { return moduleTitleOf(mid, st.tax); }, subjectById: subjectById, tx: tx,
     stackTop: function () { return st.stack[st.stack.length - 1]; }, home: renderHome,
     // Tab roots for the floating tab bar (prep-nav.js): Tests and You.
     screens: { mocks: renderMocks, menu: renderMenu }, run_: function () { return st.run; },
@@ -4927,6 +5058,6 @@
 
   var API_OBJ = { open: open, close: close, back: back, loadItems: function (subject, module) { return loadModule(subject, module); }, fixesFor: fixesFor,
     // After an editor saves or reverts a fix on this phone: forget the cached index and the loaded modules so the next open shows it.
-    refreshFixes: function () { var s = load(); delete s.fxix; save(); Object.keys(st.mem).forEach(function (k) { if (k.indexOf("mod:") === 0 || k.indexOf("fx:") === 0) delete st.mem[k]; }); }, isOpen: function () { return st.open; }, _pure: PURE, _tableFit: tableFit, _st: st, _host: HOST, openCreditSheet: openCreditSheet, closeCreditSheet: closeCreditSheet, renderImageCredits: renderImageCredits };
+    refreshFixes: function () { var s = load(); delete s.fxix; save(); Object.keys(st.mem).forEach(function (k) { if (k.indexOf("mod:") === 0 || k.indexOf("fx:") === 0) delete st.mem[k]; }); }, isOpen: function () { return st.open; }, opened: function () { return st.openP || Promise.resolve(); }, _pure: PURE, _tableFit: tableFit, _st: st, _host: HOST, openCreditSheet: openCreditSheet, closeCreditSheet: closeCreditSheet, renderImageCredits: renderImageCredits };
   G.PREP = API_OBJ;
 })(typeof window !== "undefined" ? window : this);

@@ -5,6 +5,19 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-11-27 · ResearchMD: trials, retractions, OpenAlex and PaperOrchestra ON for all
+**Decision.** Owner turned the four research features on for every phone: app flags default ON (`!== "0"`, so "0" is a per-device off switch) and server switches `RESEARCH_TRIALS_ENABLED="1"`, `RESEARCH_PO_ENABLED="1"` in `wrangler.toml` production. The research worker now forwards `RESEARCH_GATEWAY_URL` and `RESEARCH_API_URL` to the container; without them every manuscript_draft job failed `gateway_unconfigured`.
+**Why.** Owner: ship all, AI drafting on. The app reads these flags only from localStorage, so default ON in code is the only way to reach every phone through OTA.
+**Trade-off.** The PHI override on `/ai-draft` ships with terms still marked DRAFT (legal review sent to counsel 2026-11-27). Server switches are the fleet-wide off switch; the app flag is per device.
+**Status.** Live with OTA. Worker jobs need the R2 S3 keys set on the worker (owner).
+
+## 2026-11-26 · ResearchMD Phase 1 free APIs: NCBI key fallback and ClinicalTrials.gov v2 connector
+
+**Decision.** Added `resolveNcbiApiKey` (`env.RESEARCH_NCBI_API_KEY`, else `env.NCBI_API_KEY`, else none) and `selectBucket` (10 req/s keyed bucket only when non-empty after trim, else 3 req/s anonymous bucket) across `pubmed.js`, `pubmed_efetch.js`, `_gateway.js`, and `[[path]].js`. Added `clinicaltrials.js` against `https://clinicaltrials.gov/api/v2` with a 50/60 req/s bucket (`<= 50 req/min`), Essie `filter.advanced` phase mapping (`AREA[Phase]...`), `filter.overallStatus`, strict `^NCT\d{8}$` lookup validation, strict 9-field normalisation (`{nct, title, phase, status, enrollment, arms, primaryOutcome, resultsPosted, source: "ClinicalTrials.gov"}` with nothing else), 24 h caching (`caches.default` with in-memory TTL fallback), clean `{available: false}` fallback on 5xx/timeout/429, server switch `env.RESEARCH_TRIALS_ENABLED === "1"` (default off -> 404 `not_found`), and client lookup UI behind `smd_research_trials` (default off, hidden when unavailable).
+**Why.** Unblocks keyed NCBI throughput when only `NCBI_API_KEY` is bound in the environment, satisfies ClinicalTrials.gov API v2 terms (no email harvesting, fresh 24 h cache, `Data: ClinicalTrials.gov` attribution, <= 50 req/min), and keeps patient data out of outbound requests.
+**Trade-off.** Phase filtering uses `filter.advanced` (`AREA[Phase]...`) because `filter.phase` is not part of the `ctg-oas-v2.yaml` `/studies` query spec; `_auto_studies.js` and `_paper_card.js` use the same fallback. The shared `createBucket` now has a capacity of at least 1 token: a rate under 1/s (ClinicalTrials.gov 50/min) never filled before and waited forever. App-facing trials routes retry twice (about 3 s) then hide the feature.
+**Status.** Branch `w-fa-trials`. Covered by `test/research-trials.test.mjs` and `test/run-research-trials-ui.mjs`; server switch `RESEARCH_TRIALS_ENABLED` and client flag `smd_research_trials` remain default OFF. See [[modules/ResearchMD]].
+
 ## 2026-11-21 · Calculators: modern classic list and full-screen calculator (owner picked variant A plus variant C score card)
 
 **Decision.** Calculators v2 behind `smd_calc_v2`, default ON (`"0"` restores the old accordion). List is variant A grouped rows with Starred and Recent. A calculator is a full-screen pushed view with Auto-fill from patient and Ask MaiK on every screen, a grouped form with no silent select defaults, live compute, and variant C's pinned score card. The scale bar draws only when max and cut-off come from the calculator's own result.
@@ -24,6 +37,24 @@ was exposed to this, not only Settings.
 **Trade-off.** None found: the held control is used only when the live search comes back empty.
 **Status.** Test `test/run-swipe-guard-ui.mjs` (Settings, AI Usage, Help & support from the menu; fails without the fix).
 `run-swipe-back-ui` keeps its 5 failures that exist on main without this change. Needs OTA.
+
+## 2026-11-29 · Downloadable figure buddies from R2: Gojo (owner: "no compromise in quality", "downloadable on click selection (will stay in R2)")
+
+**Decision.** A second kind of buddy: a sprite-frame character (Gojo, from the owner's image-generator sheets) in a
+pack that downloads only when picked in Menu > Study buddy (`prep-mascot-pack.js`), from the public media bucket
+(`media.stewardmd.in/mascots/<id>/<v>/`), into Cache Storage. Frames keep the generator's pixels (no resize) as
+near-lossless WebP atlases; the phone scales once on a canvas. Nucleo stays the built-in default and the fallback.
+**Why.** 229 frames at full quality are 8.2 MB: too big to ship in every install, fine as an opt-in download.
+Near-lossless measured SSIM >= 0.998 (50+ dB) against lossless at two thirds of its size; lossy q95 was smaller
+still, but the owner asked for no compromise. Canvas with per-frame shoe anchors (not CSS sprites) because the
+generator's sheets differ in zoom by sheet and even by row; resampling them to one size would have cost quality.
+**Trade-off.** 8.2 MB per student who picks him; the R2 public bucket serves it from the edge (no Function, no bank
+read). Decoded atlases are large (up to ~28 MB for Hollow Purple), hence the LRU of 5. A new character is a new pack
+spec, not code, except one `PACKS` entry. Gojo is a licensed character (Jujutsu Kaisen): owner's call to ship.
+**Status.** Pack uploaded and read back through media.stewardmd.in with both app origins' CORS. Loader `prep200`.
+Needs build-www + cap sync + native rebuild/OTA. See [[modules/PrepNucleus]].
+**Same day:** Tanjiro added (4.7 MB); haptics for every buddy action, felt at the character's own peak (one table in
+`prep-buddy.js`, so later characters need nothing); downloads strictly one-time (thumbnail cached too, persist()).
 
 ## 2026-11-20 · Nucleo: PrepNucleus gets its own mascot (owner: "Create new mascot to suit prepnucleus")
 
@@ -12574,3 +12605,87 @@ Owner: home "overwhelming, more options more scrolling"; "Swipe feed and PrepRee
 - **Kept**: Layer 0 rules under `smd_edge`; EmbeddingGemma 2 search pack; scripts/edge dataset tooling (dev only).
 - **Side effect**: the "phone is hot" hint in MaiK read thermal state through Needle; it no longer shows.
 - **Native**: the Needle removal reaches phones only with the next store build; OTA carries the JS side.
+
+## 2026-11-23 - ResearchMD Phase 2 integration: two contract additions, chain-handle protocol list
+- **Context**: screens and API were built in parallel; the protocol screen calls GET /v1/projects/{id}/protocols
+  and the search screen posts multipart to /v1/projects/{id}/import-uploads. Neither was frozen in 2.0.
+- **Decision**: add the two small API routes instead of changing screens (documented in
+  `docs/research/contracts/phase-2/contract-additions.md` + schemas). import-uploads stores bytes in R2 at
+  `projects/{id}/imports/{sha256}.{ext}` (5 MiB, .ris/.bib/.bibtex/.csv, owner/editor/analyst) and returns
+  `{storageKey, sha256, bytes}` for POST /imports. The protocol list returns protocol objects whose `id` is the
+  chain handle (first version's id), because the screen groups versions by id and every /v1/protocols/{id} route
+  already resolves any chain id to the project; per-version identity is (id, version).
+- **GRADE wiring**: research-grade.js + research-screen-grade.js load with `?v=rmd2` before research.js; GRADE tab
+  after Run. Assessments stay device-local until the 4.3 API contract lands.
+- **Gate**: test/research-phase2-e2e.test.mjs drives the exact screen sequence in-process (SQLite D1 mock, R2 stub,
+  connector fetch mocked) and asserts GET /prisma equals counts derived independently from stored decision rows;
+  an outsider gets 404 on every route in the sequence.
+
+## 2026-11-24 ResearchMD: no BYOK, flag default ON
+- D-6: no BYOK. Research AI is paid with platform credits through MaiK Wallet only; no user API keys stored. Package 6.2 closed.
+- `smd_research` flips to DEFAULT ON at merge of PR #2730; `"0"` / `?research=0` is the per-device kill switch.
+- CARE and SPIRIT checklists: owner will supply the Case Report and clinical trial protocol checklist PDFs to use in place of the CC BY-NC-ND text.
+
+## 2026-11-26 - ResearchMD Phase 1 enrichment: retraction badges and OpenAlex signals
+- **Owner rules**: server side only; outbound requests carry bibliographic identifiers (DOI, PMID) or literature search terms, never case text; each feature has its own per-device flag, default OFF; every provider answer is cached; an unavailable provider hides the feature silently; a source credit is shown wherever data appears.
+- **Retractions (1.2)**: extended `_connectors/crossref.js` with `retractionForDoi` / `retractionsForDois`. Crossref's `filter=updates:{DOI}` plus `update-to` gives the notice DOI, type and date; only `retraction` and `expression_of_concern` are surfaced (corrections, errata and withdrawals are ignored). A retraction outranks an expression of concern. 24-hour Cache API cache keyed by DOI. Credit: "Retraction data: Crossref / Retraction Watch".
+- **OpenAlex (1.4)**: new `_connectors/openalex.js` reads `OPENALEX_API_KEY` from env and sends it as `api_key`. Batches DOIs with `doi:a|b|c` and PMIDs with `pmid:1|2` (max 50 per call; documented OR limit is 100), expands at most five related works, and caches each work for 7 days. Missing key, provider failure or timeout returns `{available:false}`. Credit: "Data: OpenAlex".
+- **Routes**: new `functions/api/research/_enrich.js` with `POST /v1/enrich/retraction` and `POST /v1/enrich/openalex`, hooked after Firebase auth in `[[path]].js`. `_gateway.js` and the search screen were not touched (another worker owns them). Every failure is a clean 200 unavailable, never an error banner.
+- **Flags**: `smd_research_retraction` and `smd_research_openalex` are localStorage keys read as exactly `"1"`; absent or any other value means OFF. No flag registry existed for ResearchMD, so the checks live in `research-screen-papercard.js` and `research-screen-studies.js`.
+- **UI**: a restrained badge (owner tokens, no glow) with date and notice DOI on the study row, study detail and paper card; OpenAlex cited-by, OA status/link and up to five related works on the paper card only. Both hidden when the server says unavailable or returns `none`.
+- **Tests**: `test/research-enrich.test.mjs`, 17 tests, mocked fetch only: retraction parsing (retracted/EoC/none), cache, unavailable; OpenAlex batch, PMID path, related expansion, missing key, cache; client flags off, on with data, unavailable. Existing connector, audit, journey and paper-card suites still pass.
+- **Not enabled**: `OPENALEX_API_KEY` is an owner step. `RESEARCH_CONTACT_EMAIL` is already required by the existing Crossref connector and is reused for retractions.
+
+## 2026-11-27 - Study Studio becomes NoteBook, on the PrepNucleus skin
+- **Owner**: rename Study Studio to NoteBook; its UI did not match PrepNucleus and much of it did not work.
+- **Name**: user-facing only (bottom-nav tab, library bar, backup file name and messages, "Open in NoteBook"). Code ids,
+  the `smd_study` flag, `st-*` actions, the IndexedDB `study` store and file names stay, so existing libraries,
+  backups and flags keep working. Restore still accepts older backups (the manifest format is unchanged).
+- **Skin**: the navy + gold "GoodNotes" reskin is gone. study.css uses `--pn-*` tokens only; the `--st-*` names are
+  aliases of them. The library is a normal PrepNucleus tab: `pn-bar` (back, NoteBook, More, New), a `pn-seg`
+  (Documents / Search / Favourites) and the PrepNucleus bottom nav, which Study used to hide behind its own tab bar.
+- **Navigation**: the editor is one screen on the PrepNucleus stack. Its back button pops it (it used to paint the
+  library on top, so the stack grew per open and the system back reopened the document); the system back closes
+  sheets, then a lasso selection, then the editor (it used to leave the editor live under the library, with its top
+  bar put back over it). Switching document tabs replaces the editor. On the library, back leaves a folder or Trash
+  before leaving NoteBook.
+
+## 2026-11-27: Alerts screen (bell) rebuilt as a native grouped list
+- **What**: `home.js` Notifications/Medical updates overlay (`#ntfOverlay`, `#ntfDetail`, class `mu`). Large title that hands off to the bar title on scroll, underline tabs with a sliding ink bar, filled search field, 8px-radius type filters, teal unread dot, importance as red text (no badges), digest as a plain row. **Layout: timeline** (owner picked B of three on 2026-11-27, over A grouped inset lists and C priority first): full-bleed rows with a date column (day + month), age headings (Today / Yesterday / This week / This month / Earlier) pinned while their rows scroll. Solid page; the appearance themes' glass and gradient do not apply here.
+- **Motion**: the overlay keeps the shared slide-up from `dialog-motion.js` (owner rule 2026-10-31). The update detail opts out (`data-own-motion`) and pushes in from the right, since it is navigation inside the screen. Pull to refresh, refresh-button spin while loading, a short row cascade on load. All off under reduced motion.
+- **States**: loading, empty, filtered-to-nothing, and load error with Try again. A failed pull/refresh keeps the old list and says so.
+- **Tests**: `test/run-notifications.mjs` (7), `test/run-bulletins-ui.mjs` (rows are `.mu-row`).
+
+## 2026-11-27: Dose calculator result-first layout (owner picked variant C)
+- **What**: `dose-calc.js` result renders dose-first: drug, indication chips, a hero card with the dose to give
+  (kidney/liver-adjusted when the monograph has a factor), warnings sorted by severity, then the patient folded
+  to value chips with Edit. Light and dark (OLED) from the app theme.
+- **Why**: the classic card made the unadjusted dose the biggest number and the adjusted one a smaller line
+  under it, which invites the wrong dose. Three variants were mocked on a Design canvas; owner chose C.
+- **Flag**: `smd_dose_v3`, DEFAULT ON; `"0"` restores the classic card. Recovery point: parent commit of this change.
+- **Not built**: the mockup's titration ladder. The rules have no structured titration (step size, interval,
+  ceiling as one object), so drawing a ladder would mean inferring it from free text.
+- **Tests**: `test/run-dose-calc-ui.mjs` (classic path with `?dosev3=0`, plus 17 v3 checks incl. light/dark).
+
+## 2026-11-27 - Drugs: every catalogue molecule gets a monograph; drafts behind `smd_drug_drafts` (default OFF)
+
+- **Owner ask**: "All drugs should have the monograph" (after the Oxandrolone "No drugs match" report).
+- **Source order**: US FDA label (DailyMed, openFDA) > Health Canada product monograph > EU/UK SmPC > StewardMD-authored draft.
+  Owner chose "EU/UK labels, then author" for molecules with no US/Canadian label.
+- **EU/UK step not done**: the session's safety classifier refused scraping the MHRA product site (its search API key lives in
+  page JavaScript) and a retry of EMA product-information PDFs after a 429. ~15 molecules that have an SmPC (Strepsils actives,
+  S-1 components, benserazide, gestodene, sertindole, casirivimab) were drafted instead and should be replaced by SmPC text when
+  a sanctioned route exists.
+- **Drafts**: `data/authored/<slug>.json`, gold schema, `status: "ai_drafted"`, `src: "stewardmd-authored"`, references to named
+  works (Martindale, NIH ODS/NCCIH, LiverTox, NCVBDC, IAP, EMA/FDA safety pages) and a footer saying no regulatory label exists.
+  Index rows carry `d:1` and are hidden unless `smd_drug_drafts` = "1" (Settings > Experimental Features > Draft drug monographs,
+  or `?drug_drafts=1`). The drug page shows a Draft banner; the result row says "draft monograph".
+  A regulatory record of the same name always wins (the index never lists a draft beside one).
+- **Turning drafts ON for everyone is the owner's clinical call** after review, like CliniX/SURGX/Neonatal drafts.
+- **Not monographs**: catalogue entries "Plain", "Oral Corticosteroids", "Luvistin" are data noise, left alone.
+
+## 2026-11-28 - PrepNucleus: done ticks are earned by finishing, not by opening
+A set (PYQ paper, subject of a paper, module PYQs, NEET-SS paper, plan day) is ticked only when a run of it finishes
+complete: a test once submitted, practice once every question is answered or timed out. A lesson is ticked when its last
+step is reached. Opening alone never ticks; a ticked set still opens and can be redone (the tick date updates). Stored
+in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mode. See [[modules/PrepNucleus]].

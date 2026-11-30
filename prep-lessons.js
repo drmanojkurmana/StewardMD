@@ -693,6 +693,7 @@
     cards: '<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>', list: '<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>'
   };
   function svg(body, size) { return '<svg viewBox="0 0 24 24" width="' + (size || 20) + '" height="' + (size || 20) + '" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + body + "</svg>"; }
+  function doneTk() { return host && host.doneTick ? host.doneTick(true) : '<span class="pn-donetk" role="img" aria-label="Done">' + ico("check") + "</span>"; }
   function ic(n) { return ICO[n] ? svg(ICO[n]) : ico(n); }
 
   function tableHtml(v) {
@@ -1064,6 +1065,11 @@
     L.dir = 0;
     if (!L.fin) { bindSwipe(r.querySelector("#pnLsn")); bindIx(r); if (!L.playing) primeVoice(); }
     if (L.zoom) bindPinch(r.querySelector(".pn-zoom-sc"));
+    // Finished: more pictures and animations on this topic from the shared Image Library bank (owner 2026-11-23).
+    if (L.fin && G.SMD_IMGLIB && G.SMD_IMGLIB.strip) {
+      var fb = r.querySelector(".pn-body"), own = lessonImages(L.les).map(function (u) { return String(u).split("/").pop(); });
+      if (fb) G.SMD_IMGLIB.strip(fb, [L.les.title], { skip: function (s) { return own.indexOf(String(s).split("/").pop()) >= 0; } });
+    }
   }
   function bindIx(r) {
     [].forEach.call(r.querySelectorAll("[data-spot]"), function (st) { ON(st, "lsn-spot", "click", function (e) { spotTap(st, e); }); });
@@ -1180,13 +1186,15 @@
   function entrySub(key, meta, s) {
     // a lesson keyed apart from its module (radnotes) may carry fewer than 3 questions, and the index does not say how many
     var p = s.ls && s.ls[key], sub = meta.minutes + " min · " + meta.steps + " steps" + (meta.module && meta.module !== key ? "" : ", then 3 quick questions");
-    if (p && p.done) sub = "Finished · read again or take the questions";
+    if (p && p.done) sub = "Read · read again or take the questions";
     else if (p && p.i) sub = "Continue from step " + (p.i + 1) + " of " + meta.steps;
     return sub;
   }
+  // A read lesson (its last step reached) carries the done tick; it still opens to read again.
   function rowHtml(sid, mid, key, meta, s, label) {
-    return '<button type="button" class="pn-row" data-act="l-open" data-s="' + escH(sid) + '" data-m="' + escH(mid) + '" data-l="' + escH(key) + '"><span class="pn-ri" aria-hidden="true">' + ic("book") +
-      '</span><span class="pn-rb"><b>' + escH(label) + newTag(meta) + "</b><small>" + escH(entrySub(key, meta, s)) + "</small></span>" + ico("chev") + "</button>";
+    var rd = !!(s.ls && s.ls[key] && s.ls[key].done);
+    return '<button type="button" class="pn-row' + (rd ? " pn-isdone" : "") + '" data-act="l-open" data-s="' + escH(sid) + '" data-m="' + escH(mid) + '" data-l="' + escH(key) + '"><span class="pn-ri" aria-hidden="true">' + ic("book") +
+      '</span><span class="pn-rb"><b>' + escH(label) + newTag(meta) + "</b><small>" + escH(entrySub(key, meta, s)) + "</small></span>" + (rd ? doneTk() : "") + ico("chev") + "</button>";
   }
   var SHOW = 3;
   /* The module's lessons: one row reads "Lesson"; several are listed by title, the first 3 then "Show all". */
@@ -1256,7 +1264,7 @@
         var mods = subjectLessons(ix, topics, sb && sb.sections), s = store(), n = 0, done = 0, nn = 0;
         mods.forEach(function (m) { m.list.forEach(function (x) { n++; if (isNew(x[1])) nn++; if (s.ls[x[0]] && s.ls[x[0]].done) done++; }); });
         host.paint(host.bar("Learn", escH(name), "back") + '<div class="pn-body pn-lsn-all">' +
-          (n ? '<p class="pn-mut pn-lsn-sum">' + n + (n === 1 ? " lesson" : " lessons") + " in " + mods.length + (mods.length === 1 ? " module" : " modules") + (nn ? ", " + nn + " new" : "") + (done ? ", " + done + " finished" : "") + ". Each is a few short steps you can listen to, then quick questions.</p>" : '<p class="pn-empty">No lessons for this subject yet.</p>') +
+          (n ? '<p class="pn-mut pn-lsn-sum">' + n + (n === 1 ? " lesson" : " lessons") + " in " + mods.length + (mods.length === 1 ? " module" : " modules") + (nn ? ", " + nn + " new" : "") + (done ? ", " + done + " read" : "") + ". Each is a few short steps you can listen to, then quick questions.</p>" : '<p class="pn-empty">No lessons for this subject yet.</p>') +
           groups(mods).map(function (g) {
             // One heading per system (taxonomy section) with all its lessons; a module outside every section keeps its own heading.
             return '<section class="pn-lsn-mod"><h2 class="pn-sec">' + host.tx(g.title) + (g.n > 1 ? ' <small class="pn-mut">' + g.n + " lessons</small>" : "") + '</h2><div class="pn-group">' + g.mods.map(function (m) { return m.list.map(function (x) { return rowHtml(sid, m.mid, x[0], x[1], s, x[1].title || host.tx(m.topic.title) || "Lesson"); }).join(""); }).join("") + "</div></section>";
