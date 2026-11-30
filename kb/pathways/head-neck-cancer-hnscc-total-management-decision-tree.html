@@ -1988,8 +1988,8 @@ function getBioObj(bid) {
 function resolvePathway(gid, sid, bid) {
   const map = CFG.pathways;
   return map[`${gid}|${sid}|${bid}`]
-      || map[`${gid}|${sid}|*`]
       || map[`*|${sid}|${bid}`]
+      || map[`${gid}|${sid}|*`]
       || map[`*|${sid}|*`];
 }
 
