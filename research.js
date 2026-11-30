@@ -1677,12 +1677,13 @@
       "#researchMD .rmd-check-note { margin: 3px 0 0 24px; font-size: 11.5px; color: var(--rmd-mut); }",
       "/* Run Meta-Analysis Screen */",
       "#researchMD .rmd-run-screen { display: flex; flex-direction: column; flex: 1; height: 100%; min-height: 0; overflow-y: auto; }",
-      "#researchMD .rmd-run-layout { display: grid; grid-template-columns: 310px 1fr; gap: 18px; padding: 18px 22px 40px; max-width: 1280px; margin: 0 auto; width: 100%; }",
-      "#researchMD .rmd-run-settings-panel { display: flex; flex-direction: column; gap: 14px; }",
+      "#researchMD .rmd-run-layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 18px; padding: 18px 22px 40px; max-width: 1280px; margin: 0 auto; width: 100%; }",
+      "#researchMD .rmd-run-layout > * { min-width: 0; }",
+      "#researchMD .rmd-run-settings-panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }",
       "#researchMD .rmd-eligibility-box { background: var(--rmd-fill); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }",
       "#researchMD .rmd-elig-stat { font-weight: 500; }",
       "#researchMD .rmd-elig-warn { font-size: 12px; color: var(--rmd-warn); display: flex; align-items: center; gap: 5px; }",
-      "#researchMD .rmd-results-wrap { display: flex; flex-direction: column; gap: 16px; }",
+      "#researchMD .rmd-results-wrap { display: flex; flex-direction: column; gap: 16px; min-width: 0; }",
       "#researchMD .rmd-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }",
       "#researchMD .rmd-kpi-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }",
       "#researchMD .rmd-kpi-highlight { border-color: var(--rmd-acc); background: var(--rmd-acc-soft); }",
@@ -1712,6 +1713,19 @@
       "#researchMD .rmd-run-export-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; }",
       "#researchMD .rmd-run-export-title { margin: 0; font: 600 13.5px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-run-export-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }",
+      "#researchMD .rmd-fig-custom { flex-basis: 100%; width: 100%; border: 1px solid var(--rmd-line); border-radius: 10px; background: var(--rmd-fill); margin-top: 8px; box-sizing: border-box; }",
+      "#researchMD .rmd-fig-custom-toggle { list-style: none; cursor: pointer; min-height: 48px; padding: 10px 14px; font: 600 13px var(--rmd-f); color: var(--rmd-ink); display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; touch-action: manipulation; }",
+      "#researchMD .rmd-fig-custom-toggle::-webkit-details-marker { display: none; }",
+      "#researchMD .rmd-fig-custom-chev { transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); flex-shrink: 0; color: var(--rmd-mut); }",
+      "#researchMD .rmd-fig-custom[open] .rmd-fig-custom-chev { transform: rotate(180deg); }",
+      "#researchMD .rmd-fig-custom:not([open]) .rmd-fig-custom-grid { display: none; }",
+      "#researchMD .rmd-fig-custom-grid { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid var(--rmd-line); }",
+      "@media (min-width: 600px) { #researchMD .rmd-fig-custom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }",
+      "#researchMD .rmd-fig-custom-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }",
+      "#researchMD .rmd-fig-custom-field label { font: 600 12px var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-fig-custom-field input, #researchMD .rmd-fig-custom-field select { width: 100%; box-sizing: border-box; min-height: 48px; padding: 8px 10px; font: 400 16px/1.3 var(--rmd-f); border: 1px solid var(--rmd-line); border-radius: 8px; background: var(--rmd-panel); color: var(--rmd-ink); }",
+      "#researchMD .rmd-fig-custom-actions { display: flex; justify-content: flex-end; align-items: center; grid-column: 1 / -1; }",
+      "#researchMD .rmd-fig-custom-actions .rmd-btn { min-height: 48px; }",
       "#researchMD .rmd-mobile-back-studies { display: none; margin-bottom: 10px; }",
       "/* Modals */",
       "#researchMD .rmd-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10060; display: flex; align-items: center; justify-content: center; padding: 16px; }",
@@ -1761,7 +1775,7 @@
       "  #researchMD .rmd-mobile-back-studies { display: inline-flex; }",
       "  #researchMD .rmd-run-export-actions { width: 100%; }",
       "  #researchMD .rmd-run-export-actions .rmd-btn { flex: 1 1 auto; min-height: 44px; justify-content: center; }",
-      "  #researchMD .rmd-run-layout { grid-template-columns: 1fr; padding: 12px 14px; }",
+      "  #researchMD .rmd-run-layout { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; }",
       "  #researchMD .rmd-conflict-grid { grid-template-columns: 1fr; }",
       "}",
       "@media (max-width: 1023px) {",
@@ -1841,7 +1855,8 @@
       "#researchMD .rmd-count-table td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }",
       "#researchMD .rmd-count-table th { padding: 8px 10px; text-align: left; font-size: 12px; font-weight: 600; color: var(--rmd-mut); border-bottom: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-count-table th:last-child { text-align: right; }",
-      "#researchMD .rmd-sens-card { margin-top: 16px; }",
+      "#researchMD .rmd-sens-card { margin-top: 16px; min-width: 0; overflow: hidden; }",
+      "#researchMD .rmd-sens-card .rmd-baujat-svg, #researchMD .rmd-sens-card .rmd-galbraith-svg { max-width: 100%; height: auto; display: block; }",
       "#researchMD .rmd-sens-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }",
       "#researchMD .rmd-sens-table-wrap .rmd-count-table { min-width: 460px; }",
       "/* Phase 2: responsive */",
@@ -2471,9 +2486,12 @@
       h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-expanded="' + (moreOpen ? "true" : "false") + '">More</button>');
       h.push('</nav>');
       if (moreOpen) {
+        var moreTabs = [];
+        if (isObservationalDesign(proj)) moreTabs.push("strobe");
+        for (var a = 0; a < ADVANCED_TABS.length; a++) moreTabs.push(ADVANCED_TABS[a]);
         h.push('<nav class="rmd-shell-tabs rmd-shell-tabs-more" aria-label="More tools">');
-        for (var a = 0; a < ADVANCED_TABS.length; a++) {
-          var aName = ADVANCED_TABS[a];
+        for (var mt = 0; mt < moreTabs.length; mt++) {
+          var aName = moreTabs[mt];
           var aActive = currentScreen === aName;
           var aPill = PILL_LABELS[aName] || TAB_LABELS[aName] || aName;
           var aFull = TAB_LABELS[aName] || aName;
@@ -2605,7 +2623,8 @@
     masterchart: "Chart",
     iec: "Ethics",
     pubconsent: "Consent",
-    consort: "CONSORT"
+    consort: "CONSORT",
+    strobe: "STROBE"
   };
 
   var TAB_LABELS = {
@@ -2623,7 +2642,7 @@
     masterchart: "Master chart",
     casefile: "Case file", novelty: "Novelty", iec: "Ethics committee",
     pubconsent: "Consent for publication", images: "Images", ctri: "CTRI",
-    randomise: "Randomise", consort: "CONSORT flow", backup: "Backup"
+    randomise: "Randomise", consort: "CONSORT flow", strobe: "STROBE flow", backup: "Backup"
   };
 
   var HELP = {
@@ -2914,6 +2933,13 @@
       gloss: "New words: CONSORT (the standard reporting flow diagram for randomised controlled trials).",
       action: { label: "Next: master chart", fallback: "masterchart" }
     },
+    strobe: {
+      name: "STROBE flow diagram",
+      do: "Enter how many participants were potentially eligible, examined, excluded, confirmed eligible, included, followed up and analysed.",
+      eg: "320 potentially eligible, 280 examined, 40 excluded, 240 confirmed eligible.",
+      gloss: "New words: STROBE (Strengthening the Reporting of Observational Studies in Epidemiology, the reporting guideline for cohort, case-control and cross-sectional studies).",
+      action: { label: "Next: master chart", fallback: "masterchart" }
+    },
     backup: {
       name: "Back up your data",
       do: "Export an encrypted backup file or restore an earlier backup so your study records stay safe.",
@@ -2986,6 +3012,21 @@
     var i;
     for (i = 0; i < list.length; i++) out.push(list[i]);
     return out;
+  }
+
+  function isObservationalDesign(project) {
+    var t = String((project && (project.studyType || project.study_type)) || "").toLowerCase();
+    if (!t) return false;
+    if (t.indexOf("synthesis") >= 0 || t.indexOf("systematic review") >= 0 ||
+        t.indexOf("meta-analysis") >= 0 || t.indexOf("meta analysis") >= 0 ||
+        t.indexOf("diagnostic accuracy review") >= 0) {
+      return false;
+    }
+    if (t.indexOf("case-control") >= 0 || t.indexOf("case control") >= 0) return true;
+    if (t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0) return true;
+    if (t.indexOf("cohort") >= 0) return true;
+    if (t.indexOf("observational") >= 0) return true;
+    return false;
   }
 
   /* Match case-control and case-series before case-report. Never test the bare word case. */
@@ -3781,6 +3822,8 @@
             var sKey = studyKey(activeP);
             if (sKey === "rct") {
               navigate("consort", {});
+            } else if (isObservationalDesign(activeP)) {
+              navigate("strobe", {});
             } else if (!sKey && ((activeP && activeP.studyType) || "").toLowerCase().indexOf("master") < 0 && ((activeP && activeP.studyType) || "").toLowerCase().indexOf("thesis") < 0) {
               navigate("prisma", {});
             } else {
@@ -3802,14 +3845,15 @@
   SMD.screens.ready = { render: renderReady };
 
   function navigate(screenName, params, isBack) {
-    if (screenName === "projects") {
-      navStack = [];
+    if (screenName === "projects" || screenName === "start") {
+      if (screenName === "projects") navStack = [];
       moreOpen = false;
     } else if (!isBack && currentScreen && currentScreen !== screenName) {
       navStack.push({ screen: currentScreen, params: {} });
     }
     currentScreen = screenName;
-    if (ADVANCED_SCREENS[screenName]) moreOpen = true;
+    var activeForNav = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+    if (ADVANCED_SCREENS[screenName] || (screenName === "strobe" && isObservationalDesign(activeForNav))) moreOpen = true;
     renderShell();
 
     var body = root.querySelector("#rmdScreenBody");
@@ -4046,7 +4090,8 @@
     openSyncSheet: openSyncSheet,
     closeSyncSheet: closeSyncSheet,
     getSyncBadgeHtml: getSyncBadgeHtml,
-    updateSyncBadge: updateSyncBadge
+    updateSyncBadge: updateSyncBadge,
+    isObservationalDesign: isObservationalDesign
   };
 
   for (var k in SHELL) {

@@ -46,6 +46,36 @@
     };
   }
 
+  function defaultFigCustom() {
+    return {
+      title: "", xLabel: "", yLabel: "", palette: "default",
+      fontSize: 12, decimals: 2, width: "", height: ""
+    };
+  }
+
+  function mcFigOpts(base, minWidth) {
+    var fc = (mc && mc.figCustom) || defaultFigCustom();
+    var out = {}, k;
+    if (base) for (k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+    if (fc.title) out.title = fc.title;
+    if (fc.xLabel) out.xLabel = fc.xLabel;
+    if (fc.yLabel) out.yLabel = fc.yLabel;
+    if (fc.palette && fc.palette !== "default") out.palette = fc.palette;
+    var fs = Number(fc.fontSize);
+    if (isFinite(fs) && fs >= 8 && fs <= 20) out.fontSize = fs;
+    var dec = (fc.decimals !== "" && fc.decimals != null) ? Number(fc.decimals) : NaN;
+    if (isFinite(dec) && dec >= 0 && dec <= 6) out.decimals = Math.round(dec);
+    var w = Number(fc.width);
+    if (isFinite(w) && w >= 320 && w <= 2400) out.width = minWidth ? Math.max(minWidth, Math.round(w)) : Math.round(w);
+    var h = Number(fc.height);
+    if (isFinite(h) && h >= 200 && h <= 2400) out.height = Math.round(h);
+    return out;
+  }
+
+  function mcFigTitle(defaultTitle) {
+    return (mc && mc.figCustom && mc.figCustom.title) ? mc.figCustom.title : defaultTitle;
+  }
+
   function freshState(pid) {
     return {
       pid: pid, stage: "upload", fileName: "", sample: false, fromCasefiles: false,
@@ -54,6 +84,7 @@
       analysis: "", showMean: false, matched: false, running: false,
       ctri: null, iecStatus: null, journey: [],
       isSeries: false, isRct: false, isStudy: false, isCohort: false, isCaseControl: false,
+      figCustom: defaultFigCustom(),
       form: {
         group: "", outcomes: [], variables: [], outcome: "", predictors: [], robustHc3: false, a: "", b: "",
         time: "", event: "", sgroup: "", cox: [],
@@ -89,7 +120,9 @@
     var V = rocView(), S = stats();
     return !!(V && S && typeof S.roc === "function" && (typeof V.isEnabled !== "function" || V.isEnabled()));
   }
-  function rocHelpers() { return { esc: esc, fmt: fmt, pStr: pStr, pGloss: pGloss, colLabel: humanColumnLabel }; }
+  function rocHelpers() {
+    return { esc: esc, fmt: fmt, pStr: pStr, pGloss: pGloss, colLabel: humanColumnLabel, figOpts: mcFigOpts({}, 360) };
+  }
   function rocLevels(col) {
     return (mc.infer[col] && mc.infer[col].levels) || [];
   }
@@ -2336,6 +2369,9 @@
   function currentMcFigureSvg(index) {
     var figEl = view ? view.querySelector('[data-rmd-mc-fig="' + index + '"]') : null;
     var svgEl = figEl ? figEl.querySelector("svg") : null;
+    if (!svgEl && view && Number(index) === 0 && mc && mc.results && mc.results.kind === "roc") {
+      svgEl = view.querySelector("svg.rmd-mc-roc");
+    }
     if (!svgEl || !G.XMLSerializer) return "";
     return new G.XMLSerializer().serializeToString(svgEl);
   }
@@ -2997,20 +3033,22 @@
         (function (pitem) {
           var colLabel = humanColumnLabel(pitem.name);
           if (typeof dPlots.boxSvg === "function") {
-            h += mcFigure("Spread of " + colLabel, dPlots.boxSvg([{ label: colLabel, values: pitem.values }], {
+            var boxTitle = mcFigTitle("Spread of " + colLabel);
+            h += mcFigure(boxTitle, dPlots.boxSvg([{ label: colLabel, values: pitem.values }], mcFigOpts({
               title: "Spread of " + colLabel,
               yLabel: colLabel,
               violin: true,
               width: 640
-            }), "How to read this: the box holds the middle half of patients and the line is the median. Each dot is one patient; dots beyond the whiskers are unusually high or low.");
+            }, 360)), "How to read this: the box holds the middle half of patients and the line is the median. Each dot is one patient; dots beyond the whiskers are unusually high or low.");
           }
           if (typeof dPlots.histogramSvg === "function") {
-            h += mcFigure("Distribution of " + colLabel, dPlots.histogramSvg(pitem.values, {
+            var histTitle = mcFigTitle("Distribution of " + colLabel);
+            h += mcFigure(histTitle, dPlots.histogramSvg(pitem.values, mcFigOpts({
               title: "Distribution of " + colLabel,
               xLabel: colLabel,
               yLabel: "Number of patients",
               width: 640
-            }), "How to read this: each bar counts patients in a range of values. Taller bars mean more patients had values in that range.");
+            }, 360)), "How to read this: each bar counts patients in a range of values. Taller bars mean more patients had values in that range.");
           }
         })(plotNums[pn]);
       }
@@ -3022,11 +3060,12 @@
           for (var cj = 0; cj < citem.counts.length; cj++) {
             catRows.push({ label: levelLabel(citem.name, citem.counts[cj].level), count: citem.counts[cj].n, total: citem.total });
           }
-          h += mcFigure("Share in each group: " + cLabel, dPlots.barSvg(catRows, {
+          var barTitle = mcFigTitle("Share in each group: " + cLabel);
+          h += mcFigure(barTitle, dPlots.barSvg(catRows, mcFigOpts({
             title: "Share in each group: " + cLabel,
             yLabel: "Percent of patients",
             width: 640
-          }), "How to read this: each bar is the share of patients in that group. The thin line is the 95% confidence interval; it gets shorter as the number of patients grows.");
+          }, 360)), "How to read this: each bar is the share of patients in that group. The thin line is the 95% confidence interval; it gets shorter as the number of patients grows.");
         })(plotCats[pc]);
       }
     }
@@ -3035,7 +3074,19 @@
     return h;
   }
 
+  function kmPalette(name) {
+    var n = String(name || "default").toLowerCase();
+    if (n === "colourblind" || n === "colorblind") return ["#0072B2", "#E69F00", "#009E73", "#CC79A7"];
+    if (n === "greyscale" || n === "grayscale") return ["#111111", "#525252", "#737373", "#a3a3a3"];
+    return GROUP_COLORS;
+  }
+
   function kmSvg(km, sgroup) {
+    var opts = mcFigOpts({}, 360);
+    var pal = kmPalette(opts.palette);
+    var width = Number(opts.width) >= 360 ? Math.round(Number(opts.width)) : 600;
+    var height = Number(opts.height) >= 220 ? Math.round(Number(opts.height)) : 300;
+    var fontSize = Number(opts.fontSize) || 12;
     var groups = km.groups || [];
     var maxT = 0;
     for (var i = 0; i < groups.length; i++) {
@@ -3043,12 +3094,22 @@
       for (var s = 0; s < steps.length; s++) if (steps[s].t > maxT) maxT = steps[s].t;
     }
     if (maxT <= 0) maxT = 1;
-    var x0 = 46, x1 = 580, y0 = 16, y1 = 230;
-    var svg = '<svg class="rmd-mc-km" viewBox="0 0 600 300" role="img" aria-label="Kaplan-Meier survival curves">';
+    var x0 = 46, x1 = width - 20, y0 = opts.title ? 34 : 16, y1 = height - 70;
+    var svg = '<svg class="rmd-mc-km" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" role="img" aria-label="Kaplan-Meier survival curves">';
+    if (opts.title) {
+      svg += '<text x="' + (width / 2) + '" y="22" font-size="' + (fontSize + 2) + '" font-weight="600" text-anchor="middle" fill="var(--rmd-ink, currentColor)">' + esc(opts.title) + '</text>';
+    }
     svg += '<line x1="' + x0 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="var(--rmd-line)" stroke-width="1"/>';
     svg += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="var(--rmd-line)" stroke-width="1"/>';
+    if (opts.xLabel) {
+      svg += '<text x="' + ((x0 + x1) / 2) + '" y="' + (y1 + 26) + '" font-size="' + fontSize + '" text-anchor="middle" fill="var(--rmd-mut)">' + esc(opts.xLabel) + '</text>';
+    }
+    if (opts.yLabel) {
+      var yMid = (y0 + y1) / 2;
+      svg += '<text x="14" y="' + yMid + '" font-size="' + fontSize + '" text-anchor="middle" fill="var(--rmd-mut)" transform="rotate(-90 14 ' + yMid + ')">' + esc(opts.yLabel) + '</text>';
+    }
     for (var g = 0; g < groups.length; g++) {
-      var color = GROUP_COLORS[g % GROUP_COLORS.length];
+      var color = pal[g % pal.length];
       var grp = groups[g];
       svg += '<path d="' + buildKmPath(grp.steps || [], maxT, x0, x1, y0, y1) + '" fill="none" stroke="' + color + '" stroke-width="2"/>';
       var st = grp.steps || [];
@@ -3144,12 +3205,12 @@
           });
         }
         if (hrRows.length) {
-          h += mcFigure("Adjusted hazard ratios", coxPlots.coefficientForestSvg(hrRows, {
+          h += mcFigure(mcFigTitle("Adjusted hazard ratios"), coxPlots.coefficientForestSvg(hrRows, mcFigOpts({
             ratio: true,
             measure: "HR",
             title: "Adjusted hazard ratios",
             subtitle: "Each factor after allowing for the other factors."
-          }), "How to read this: each square is an adjusted hazard ratio and the line is its 95% confidence interval. If the line crosses 1, the factor could have no effect on the event rate.");
+          }, 520)), "How to read this: each square is an adjusted hazard ratio and the line is its 95% confidence interval. If the line crosses 1, the factor could have no effect on the event rate.");
         }
       }
       if (onDeviceV2Enabled() && r.cox.phTest && r.cox.phTest.terms && r.cox.phTest.global) {
@@ -3577,9 +3638,43 @@
       '<p class="rmd-mc-gloss">' + esc(help) + '</p></div>';
   }
 
-  function drawResults() {
+  function mcFigureCustomiseHtml() {
+    var fc = mc.figCustom || defaultFigCustom();
+    var pal = fc.palette || "default";
+    var fs = Number(fc.fontSize) || 12;
+    var dec = (fc.decimals !== "" && fc.decimals != null) ? Number(fc.decimals) : 2;
+    var h = '';
+    h += '<details class="rmd-fig-custom" data-rmd-mc-custom>';
+    h += '<summary class="rmd-fig-custom-toggle"><span>Customise figures</span><svg class="rmd-fig-custom-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>';
+    h += '<div class="rmd-fig-custom-grid">';
+    h += '<div class="rmd-fig-custom-field"><label>Figure title<input type="text" data-rmd-mc-opt="title" placeholder="Default title" value="' + esc(fc.title) + '"></label></div>';
+    h += '<div class="rmd-fig-custom-field"><label>Palette<select data-rmd-mc-opt="palette">' +
+      '<option value="default"' + (pal === "default" ? ' selected' : '') + '>Default</option>' +
+      '<option value="colourblind"' + (pal === "colourblind" ? ' selected' : '') + '>Colour-blind safe</option>' +
+      '<option value="greyscale"' + (pal === "greyscale" ? ' selected' : '') + '>Greyscale</option></select></label></div>';
+    h += '<div class="rmd-fig-custom-field"><label>X-axis label<input type="text" data-rmd-mc-opt="xLabel" placeholder="Default X-axis label" value="' + esc(fc.xLabel) + '"></label></div>';
+    h += '<div class="rmd-fig-custom-field"><label>Y-axis label<input type="text" data-rmd-mc-opt="yLabel" placeholder="Default Y-axis label" value="' + esc(fc.yLabel) + '"></label></div>';
+    h += '<div class="rmd-fig-custom-field"><label>Font size<select data-rmd-mc-opt="fontSize">' +
+      '<option value="10"' + (fs === 10 ? ' selected' : '') + '>10 px</option>' +
+      '<option value="11"' + (fs === 11 ? ' selected' : '') + '>11 px</option>' +
+      '<option value="12"' + (fs === 12 ? ' selected' : '') + '>12 px (default)</option>' +
+      '<option value="14"' + (fs === 14 ? ' selected' : '') + '>14 px</option>' +
+      '<option value="16"' + (fs === 16 ? ' selected' : '') + '>16 px</option></select></label></div>';
+    h += '<div class="rmd-fig-custom-field"><label>Decimal places<select data-rmd-mc-opt="decimals">' +
+      '<option value="1"' + (dec === 1 ? ' selected' : '') + '>1</option>' +
+      '<option value="2"' + (dec === 2 ? ' selected' : '') + '>2 (default)</option>' +
+      '<option value="3"' + (dec === 3 ? ' selected' : '') + '>3</option>' +
+      '<option value="4"' + (dec === 4 ? ' selected' : '') + '>4</option></select></label></div>';
+    h += '<div class="rmd-fig-custom-field"><label>Width (px)<input type="number" min="360" max="2400" step="20" data-rmd-mc-opt="width" placeholder="Auto" value="' + esc(fc.width) + '"></label></div>';
+    h += '<div class="rmd-fig-custom-field"><label>Height (px)<input type="number" min="200" max="2400" step="20" data-rmd-mc-opt="height" placeholder="Auto" value="' + esc(fc.height) + '"></label></div>';
+    h += '<div class="rmd-fig-custom-actions"><button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-mc="reset-fig-custom">Reset defaults</button></div>';
+    h += '</div></details>';
+    return h;
+  }
+
+  function drawResults(skipSave) {
     var r = mc.results;
-    if (r) saveAggregateAnalysis(r);
+    if (r && !skipSave) saveAggregateAnalysis(r);
     mc.figureTitles = [];
     var sub = "";
     if (r.kind === "compare") sub = "Comparing groups by " + humanColumnLabel(r.group) + ".";
@@ -3637,17 +3732,17 @@
       h += '</tbody></table></div>';
       var linPlots = G && G.SMD_RESEARCH_PLOTS;
       if (linPlots && typeof linPlots.residualSvg === "function" && ln.fitted && ln.fitted.length) {
-        h += mcFigure("Residuals vs fitted values", linPlots.residualSvg(ln, {
+        h += mcFigure(mcFigTitle("Residuals vs fitted values"), linPlots.residualSvg(ln, mcFigOpts({
           title: "Residuals vs fitted values",
           xLabel: "Fitted " + humanColumnLabel(r.outcome),
           yLabel: "Residual"
-        }), "How to read this: each dot is one patient, and the dashed line is a perfect prediction. The dots should scatter evenly above and below the line, with no funnel or curve.");
+        }, 360)), "How to read this: each dot is one patient, and the dashed line is a perfect prediction. The dots should scatter evenly above and below the line, with no funnel or curve.");
       }
       if (linPlots && typeof linPlots.qqSvg === "function" && ln.residuals && ln.residuals.length) {
-        h += mcFigure("Normal Q-Q plot of residuals", linPlots.qqSvg(ln, {
+        h += mcFigure(mcFigTitle("Normal Q-Q plot of residuals"), linPlots.qqSvg(ln, mcFigOpts({
           title: "Normal Q-Q plot of residuals",
           yLabel: "Residual"
-        }), "How to read this: if the residuals follow a normal distribution, the dots lie close to the dashed line. Large bends at either end mean the model's errors are not normal.");
+        }, 360)), "How to read this: if the residuals follow a normal distribution, the dots lie close to the dashed line. Large bends at either end mean the model's errors are not normal.");
       }
       if (linPlots && typeof linPlots.scatterFitSvg === "function" && ln.predictors && ln.predictors.length === 1 && ln.predictorValues && ln.predictorValues[ln.predictors[0]] && ln.response && ln.coefficients.length === 2) {
         var scatterX = ln.predictorValues[ln.predictors[0]];
@@ -3656,15 +3751,16 @@
           for (var sci = 0; sci < scatterX.length; sci++) scPoints.push({ x: scatterX[sci], y: ln.response[sci] });
           var scSlope = ln.coefficients[1].estimate;
           var scR = (scSlope >= 0 ? 1 : -1) * Math.sqrt(Math.max(0, ln.r2));
-          h += mcFigure(humanColumnLabel(r.outcome) + " vs " + humanColumnLabel(ln.predictors[0]), linPlots.scatterFitSvg(scPoints, {
-            title: humanColumnLabel(r.outcome) + " vs " + humanColumnLabel(ln.predictors[0]),
+          var scDefaultTitle = humanColumnLabel(r.outcome) + " vs " + humanColumnLabel(ln.predictors[0]);
+          h += mcFigure(mcFigTitle(scDefaultTitle), linPlots.scatterFitSvg(scPoints, mcFigOpts({
+            title: scDefaultTitle,
             xLabel: humanColumnLabel(ln.predictors[0]),
             yLabel: humanColumnLabel(r.outcome),
             slope: scSlope,
             intercept: ln.coefficients[0].estimate,
             r: scR,
             width: 640
-          }), "How to read this: each dot is one patient and the solid line is the regression fit. r runs from -1 to 1; values closer to 1 or -1 mean a stronger straight-line link.");
+          }, 360)), "How to read this: each dot is one patient and the solid line is the regression fit. r runs from -1 to 1; values closer to 1 or -1 mean a stronger straight-line link.");
         }
       }
     } else if (r.kind === "logistic") {
@@ -3714,12 +3810,12 @@
           });
         }
         if (orRows.length) {
-          h += mcFigure("Adjusted odds ratios", lgPlots.coefficientForestSvg(orRows, {
+          h += mcFigure(mcFigTitle("Adjusted odds ratios"), lgPlots.coefficientForestSvg(orRows, mcFigOpts({
             ratio: true,
             measure: "OR",
             title: "Adjusted odds ratios",
             subtitle: "Each factor after allowing for the other factors."
-          }), "How to read this: each square is an adjusted odds ratio and the line is its 95% confidence interval. If the line crosses 1, the factor could have no effect.");
+          }, 520)), "How to read this: each square is an adjusted odds ratio and the line is its 95% confidence interval. If the line crosses 1, the factor could have no effect.");
         }
       }
     } else if (r.kind === "describe") {
@@ -3730,6 +3826,9 @@
       h += drawMatched(r);
     } else if (r.kind === "roc") {
       h += rocView().resultsHtml(r.roc, rocHelpers());
+      if (!mc.figureTitles.length && r.roc && r.roc.tests && r.roc.tests.length) {
+        mc.figureTitles.push(mcFigTitle("ROC curve"));
+      }
     }
     if (r.paragraph) {
       h += '<div class="rmd-card rmd-mc-result"><h3>Results paragraph</h3>';
@@ -3754,7 +3853,9 @@
         '<option value="3.5">1 column (3.5 in)</option><option value="7" selected>2 columns (7 in)</option></select></label>';
       h += '  <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-mc="export-figure">' +
         '<span data-rmd-mc-export="label">Download PNG</span></button>';
-      h += '</div></div>';
+      h += '</div>';
+      h += mcFigureCustomiseHtml();
+      h += '</div>';
     }
     h += '<div class="rmd-mc-actions">';
     h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="export-csv">Download results (CSV)</button>';
@@ -3763,6 +3864,11 @@
     h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="open-manuscript">Open manuscript</button>';
     h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="ask-another">Ask another question</button>';
     h += '</div>';
+    if (!(mc.figureTitles && mc.figureTitles.length) && r.kind === "survival" && r.ok && r.km && r.km.groups && r.km.groups.length) {
+      h += '<div class="rmd-card rmd-mc-export">';
+      h += mcFigureCustomiseHtml();
+      h += '</div>';
+    }
     return h;
   }
 
@@ -3869,6 +3975,50 @@
     }
     if (mcFmtSel) mcFmtSel.onchange = syncMcExportUi;
     if (mcFmtSel) syncMcExportUi();
+    function refreshMcFigures() {
+      if (!view || mc.stage !== "results" || !mc.results || !G.document) return;
+      var tmp = G.document.createElement("div");
+      tmp.innerHTML = drawResults(true);
+      var liveFigs = view.querySelectorAll("[data-rmd-mc-fig]");
+      var nextFigs = tmp.querySelectorAll("[data-rmd-mc-fig]");
+      for (var fi = 0; fi < liveFigs.length && fi < nextFigs.length; fi++) {
+        var lh = liveFigs[fi].querySelector("h4");
+        var nh = nextFigs[fi].querySelector("h4");
+        if (lh && nh) lh.textContent = nh.textContent;
+        var lw = liveFigs[fi].querySelector(".rmd-mc-figwrap");
+        var nw = nextFigs[fi].querySelector(".rmd-mc-figwrap");
+        if (lw && nw) lw.innerHTML = nw.innerHTML;
+      }
+      var liveKm = view.querySelector("svg.rmd-mc-km");
+      var nextKm = tmp.querySelector("svg.rmd-mc-km");
+      if (liveKm && nextKm && liveKm.parentNode) {
+        liveKm.outerHTML = nextKm.outerHTML;
+      }
+      var liveRoc = view.querySelector("svg.rmd-mc-roc");
+      var nextRoc = tmp.querySelector("svg.rmd-mc-roc");
+      if (liveRoc && nextRoc && liveRoc.parentNode) {
+        liveRoc.outerHTML = nextRoc.outerHTML;
+      }
+      var figPicker = view.querySelector('[data-rmd-mc-export="figure"]');
+      if (figPicker && mc.figureTitles) {
+        for (var oi = 0; oi < figPicker.options.length && oi < mc.figureTitles.length; oi++) {
+          figPicker.options[oi].textContent = "Figure " + (oi + 1) + ": " + mc.figureTitles[oi];
+        }
+      }
+    }
+    var mcOptInputs = view.querySelectorAll("[data-rmd-mc-opt]");
+    for (var moi = 0; moi < mcOptInputs.length; moi++) {
+      (function (el) {
+        var key = el.getAttribute("data-rmd-mc-opt");
+        var isSel = el.tagName && el.tagName.toLowerCase() === "select";
+        var evName = isSel ? "onchange" : "oninput";
+        el[evName] = function () {
+          if (!mc.figCustom) mc.figCustom = defaultFigCustom();
+          mc.figCustom[key] = isSel ? el.value : String(el.value || "").trim();
+          refreshMcFigures();
+        };
+      })(mcOptInputs[moi]);
+    }
     var selExposure = view.querySelector("#rmdMcExposure");
     if (selExposure) selExposure.onchange = function () { mc.form.exposure = selExposure.value; };
     var selMatchSet = view.querySelector("#rmdMcMatchSet");
@@ -4005,6 +4155,14 @@
       exportDocx();
     } else if (act === "export-figure") {
       exportMcFigure();
+    } else if (act === "reset-fig-custom") {
+      mc.figCustom = defaultFigCustom();
+      var wasOpen = !!(view && view.querySelector("[data-rmd-mc-custom]") && view.querySelector("[data-rmd-mc-custom]").open);
+      draw();
+      if (wasOpen && view) {
+        var det = view.querySelector("[data-rmd-mc-custom]");
+        if (det) det.open = true;
+      }
     } else if (act === "use-manuscript") {
       useInManuscript();
     } else if (act === "open-manuscript") {

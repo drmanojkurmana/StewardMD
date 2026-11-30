@@ -846,6 +846,76 @@
     };
   }
 
+  /* Baujat diagnostic plot DATA (no drawing), matching metafor::baujat.rma().
+   * Each included study i contributes:
+   *   x = (yi_i - theta)^2 / (tau2_used + vi_i)   (heterogeneity contribution / squared Pearson residual)
+   *   y = (theta_(-i) - theta)^2 / se_(-i)^2        (influence on overall pooled result)
+   * where tau2_used is 0 under model "fixed" and res.heterogeneity.tau2 under
+   * random-effects models. Needs >= 3 included studies so every leave-one-out
+   * refit keeps >= 2 studies. Optional opts.full / opts.loo reuse stored run
+   * numbers without changing the calculation. */
+  function baujat(project, opts) {
+    var prep, inc, fullRes, pooledEffect, pooledSe, tau2Used, qVal;
+    var looRows, points, i, rest, looRes, looEff, looSe, dx, dy, vi, xVal, yVal;
+    opts = opts || {};
+    prep = prepareProject(project);
+    inc = includedRows(prep.rows);
+    if (inc.length < 3) {
+      throw new Error("research: Baujat plot needs at least three included studies (got " + inc.length + ")");
+    }
+    fullRes = (opts.full && opts.full.pooled && opts.full.heterogeneity &&
+      isFin(opts.full.pooled.effect) && isFin(opts.full.heterogeneity.tau2)) ? opts.full : null;
+    if (!fullRes) {
+      fullRes = pool(inc, { model: prep.model, level: prep.level, test: prep.test });
+    }
+    pooledEffect = fullRes.pooled.effect;
+    pooledSe = fullRes.pooled.se;
+    tau2Used = (prep.model === "fixed") ? 0 : fullRes.heterogeneity.tau2;
+    qVal = fullRes.heterogeneity.q;
+    looRows = (opts.loo && opts.loo.length === inc.length) ? opts.loo : null;
+    points = [];
+    for (i = 0; i < inc.length; i++) {
+      if (looRows && looRows[i] && looRows[i].id === inc[i].id &&
+          isFin(looRows[i].effect) && isFin(looRows[i].se) && looRows[i].se > 0) {
+        looEff = looRows[i].effect;
+        looSe = looRows[i].se;
+      } else {
+        rest = inc.slice(0, i).concat(inc.slice(i + 1));
+        looRes = pool(rest, { model: prep.model, level: prep.level, test: prep.test });
+        looEff = looRes.pooled.effect;
+        looSe = looRes.pooled.se;
+      }
+      vi = inc[i].vi;
+      dx = inc[i].yi - pooledEffect;
+      xVal = (dx * dx) / (tau2Used + vi);
+      dy = looEff - pooledEffect;
+      yVal = (dy * dy) / (looSe * looSe);
+      points.push({
+        id: inc[i].id,
+        yi: inc[i].yi,
+        se: inc[i].se,
+        x: xVal,
+        y: yVal,
+        contribution: xVal,
+        influence: yVal,
+        looEffect: looEff,
+        looSe: looSe
+      });
+    }
+    return {
+      points: points,
+      effect: pooledEffect,
+      se: pooledSe,
+      tau2: tau2Used,
+      q: qVal,
+      k: inc.length,
+      level: prep.level,
+      measure: prep.measure,
+      model: prep.model,
+      test: prep.test
+    };
+  }
+
   /* Re-run excluding studies. Second argument is either an array of study ids
    * or an EXCLUSION predicate: filterFn(study) === true drops the study.
    * Returns {run: <run result on the kept studies>, excluded: [ids removed]}.
@@ -1150,6 +1220,7 @@
     subgroup: subgroup,
     leaveOneOut: leaveOneOut,
     galbraith: galbraith,
+    baujat: baujat,
     sensitivity: sensitivity,
     egger: egger,
     funnel: funnel,

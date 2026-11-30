@@ -37,6 +37,68 @@
     level: 0.95
   };
 
+  function defaultFigCustom() {
+    return {
+      title: "", xLabel: "", yLabel: "", palette: "default",
+      fontSize: 12, decimals: 2, width: "", height: ""
+    };
+  }
+  var figCustom = defaultFigCustom();
+  var figCustomProjectId = null;
+  var activeSensKind = "";
+
+  function mergeFigCustomOpts(base, minWidth) {
+    var out = {}, k;
+    if (base) for (k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+    if (figCustom.title) out.title = figCustom.title;
+    if (figCustom.xLabel) out.xLabel = figCustom.xLabel;
+    if (figCustom.yLabel) out.yLabel = figCustom.yLabel;
+    if (figCustom.palette && figCustom.palette !== "default") out.palette = figCustom.palette;
+    var fs = Number(figCustom.fontSize);
+    if (isFinite(fs) && fs >= 8 && fs <= 20) out.fontSize = fs;
+    var dec = (figCustom.decimals !== "" && figCustom.decimals != null) ? Number(figCustom.decimals) : NaN;
+    if (isFinite(dec) && dec >= 0 && dec <= 6) out.decimals = Math.round(dec);
+    var w = Number(figCustom.width);
+    if (isFinite(w) && w >= 320 && w <= 2400) out.width = minWidth ? Math.max(minWidth, Math.round(w)) : Math.round(w);
+    var h = Number(figCustom.height);
+    if (isFinite(h) && h >= 200 && h <= 2400) out.height = Math.round(h);
+    return out;
+  }
+
+  function figureCustomiseHtml() {
+    var pal = figCustom.palette || "default";
+    var fs = Number(figCustom.fontSize) || 12;
+    var dec = (figCustom.decimals !== "" && figCustom.decimals != null) ? Number(figCustom.decimals) : 2;
+    var h = [];
+    h.push('    <details class="rmd-fig-custom" data-rmd="run-fig-custom">');
+    h.push('      <summary class="rmd-fig-custom-toggle"><span>Customise figure</span><svg class="rmd-fig-custom-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>');
+    h.push('      <div class="rmd-fig-custom-grid">');
+    h.push('        <div class="rmd-fig-custom-field"><label>Figure title<input type="text" data-rmd="fig-opt-title" placeholder="Default title" value="' + esc(figCustom.title) + '"></label></div>');
+    h.push('        <div class="rmd-fig-custom-field"><label>Palette<select data-rmd="fig-opt-palette">' +
+      '<option value="default"' + (pal === "default" ? ' selected' : '') + '>Default</option>' +
+      '<option value="colourblind"' + (pal === "colourblind" ? ' selected' : '') + '>Colour-blind safe</option>' +
+      '<option value="greyscale"' + (pal === "greyscale" ? ' selected' : '') + '>Greyscale</option></select></label></div>');
+    h.push('        <div class="rmd-fig-custom-field"><label>X-axis label<input type="text" data-rmd="fig-opt-xlabel" placeholder="Default X-axis label" value="' + esc(figCustom.xLabel) + '"></label></div>');
+    h.push('        <div class="rmd-fig-custom-field"><label>Y-axis label<input type="text" data-rmd="fig-opt-ylabel" placeholder="Default Y-axis label" value="' + esc(figCustom.yLabel) + '"></label></div>');
+    h.push('        <div class="rmd-fig-custom-field"><label>Font size<select data-rmd="fig-opt-fontsize">' +
+      '<option value="10"' + (fs === 10 ? ' selected' : '') + '>10 px</option>' +
+      '<option value="11"' + (fs === 11 ? ' selected' : '') + '>11 px</option>' +
+      '<option value="12"' + (fs === 12 ? ' selected' : '') + '>12 px (default)</option>' +
+      '<option value="14"' + (fs === 14 ? ' selected' : '') + '>14 px</option>' +
+      '<option value="16"' + (fs === 16 ? ' selected' : '') + '>16 px</option></select></label></div>');
+    h.push('        <div class="rmd-fig-custom-field"><label>Decimal places<select data-rmd="fig-opt-decimals">' +
+      '<option value="1"' + (dec === 1 ? ' selected' : '') + '>1</option>' +
+      '<option value="2"' + (dec === 2 ? ' selected' : '') + '>2 (default)</option>' +
+      '<option value="3"' + (dec === 3 ? ' selected' : '') + '>3</option>' +
+      '<option value="4"' + (dec === 4 ? ' selected' : '') + '>4</option></select></label></div>');
+    h.push('        <div class="rmd-fig-custom-field"><label>Width (px)<input type="number" min="360" max="2400" step="20" data-rmd="fig-opt-width" placeholder="Auto" value="' + esc(figCustom.width) + '"></label></div>');
+    h.push('        <div class="rmd-fig-custom-field"><label>Height (px)<input type="number" min="200" max="2400" step="20" data-rmd="fig-opt-height" placeholder="Auto" value="' + esc(figCustom.height) + '"></label></div>');
+    h.push('        <div class="rmd-fig-custom-actions"><button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd="fig-opt-reset">Reset defaults</button></div>');
+    h.push('      </div>');
+    h.push('    </details>');
+    return h.join("\n");
+  }
+
   function hasCountInputs(inp) {
     return !!(inp && inp.events1 !== undefined && inp.events1 !== null && inp.n1 !== undefined && inp.n1 !== null &&
       inp.events2 !== undefined && inp.events2 !== null && inp.n2 !== undefined && inp.n2 !== null);
@@ -254,14 +316,16 @@
     h.push('<div class="rmd-card rmd-sens-card" id="rmdSensitivityCard">');
     h.push('  <h3 class="rmd-card-heading">Sensitivity and publication bias</h3>');
     h.push('  <p class="rmd-muted">Checks that the pooled result is not carried by one study, and looks for small-study effects when there are enough studies.</p>');
+    var sbStyle = ' style="min-height:48px;"';
     h.push('  <div class="rmd-run-export-actions" style="display:flex;flex-wrap:wrap;gap:8px;">');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-loo"' + (k < 3 ? ' disabled' : '') + '>Leave-one-out</button>');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-galbraith"' + (k < 2 ? ' disabled' : '') + '>Galbraith plot</button>');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-fixed">Fixed-effect check</button>');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-funnel"' + (k < 10 ? ' disabled' : '') + '>Funnel plot</button>');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-egger"' + (k < 10 ? ' disabled' : '') + '>Egger test</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-loo"' + (k < 3 ? ' disabled' : '') + sbStyle + '>Leave-one-out</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-baujat"' + (k < 3 ? ' disabled' : '') + sbStyle + '>Baujat plot</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-galbraith"' + (k < 2 ? ' disabled' : '') + sbStyle + '>Galbraith plot</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-fixed"' + sbStyle + '>Fixed-effect check</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-funnel"' + (k < 10 ? ' disabled' : '') + sbStyle + '>Funnel plot</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sens-egger"' + (k < 10 ? ' disabled' : '') + sbStyle + '>Egger test</button>');
     h.push('  </div>');
-    if (k < 3) h.push('  <p class="rmd-muted">Leave-one-out needs at least three studies.</p>');
+    if (k < 3) h.push('  <p class="rmd-muted">Leave-one-out and Baujat plot need at least three studies.</p>');
     if (k < 10) h.push('  <p class="rmd-muted">The funnel plot and Egger test are only used at 10 or more studies. This analysis has ' + k + '.</p>');
     h.push('  <div id="rmdSensitivityOut" role="status" aria-live="polite"></div>');
     h.push('</div>');
@@ -338,7 +402,7 @@
     if (plots && typeof plots.leaveOneOutSvg === "function") {
       var overall = activeResult && activeResult.result ? activeResult.result.pooled : null;
       h.push('<div class="rmd-svg-scroll-container" data-rmd="sens-loo-plot">');
-      h.push(plots.leaveOneOutSvg(rows, {
+      h.push(plots.leaveOneOutSvg(rows, mergeFigCustomOpts({
         theme: sensThemeName(),
         width: 980,
         measure: ap.measure,
@@ -347,13 +411,118 @@
         title: "Leave-one-out meta-analysis",
         subtitle: "Pooled " + outcomeLabel(ap.measure) + " after omitting one study at a time",
         overall: overall
-      }));
+      }, 600)));
       h.push('</div>');
       h.push('<p class="rmd-what-mean" data-rmd="sens-loo-help">How to read this: leave-one-out analysis (each row re-pools the studies after leaving one out). If every row stays on the same side of the line, no single study is carrying the result.</p>');
     } else {
       h.push('<p class="rmd-muted">The leave-one-out figure could not be drawn.</p>');
     }
     h.push(renderLooTable(rows, ap));
+    return h.join("");
+  }
+
+  function figureExportControlsHtml(attrs, btnClass) {
+    var selStyle = 'font:13px var(--rmd-f);padding:8px 10px;height:48px;min-height:48px;box-sizing:border-box;border-radius:8px;border:1px solid var(--rmd-line);background:var(--rmd-card);color:var(--rmd-ink);';
+    var lblStyle = 'display:inline-flex;align-items:center;gap:6px;font:600 12px var(--rmd-f);color:var(--rmd-mut);min-height:48px;';
+    var h = [];
+    h.push('      <label style="' + lblStyle + '">Format');
+    h.push('        <select ' + attrs.format + ' style="' + selStyle + '">');
+    h.push('          <option value="png" selected>PNG</option><option value="svg">SVG (vector)</option><option value="tiff">TIFF</option><option value="pdf">PDF</option>');
+    h.push('        </select>');
+    h.push('      </label>');
+    h.push('      <label style="' + lblStyle + '">DPI');
+    h.push('        <select ' + attrs.dpi + ' style="' + selStyle + '">');
+    h.push('          <option value="300" selected>300</option><option value="600">600</option>');
+    h.push('        </select>');
+    h.push('      </label>');
+    h.push('      <label style="' + lblStyle + '">Width');
+    h.push('        <select ' + attrs.width + ' style="' + selStyle + '">');
+    h.push('          <option value="3.5">1 column (3.5 in)</option><option value="7" selected>2 columns (7 in)</option>');
+    h.push('        </select>');
+    h.push('      </label>');
+    h.push('      <button type="button" class="rmd-btn ' + (btnClass || 'rmd-btn-primary') + ' rmd-btn-sm" ' + attrs.button + ' style="min-height:48px;">');
+    h.push('        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>');
+    h.push('        <span ' + attrs.label + '>Download PNG</span>');
+    h.push('      </button>');
+    return h.join("\n");
+  }
+
+  function bindFigureExportControls(root, attrs, onExport) {
+    if (!root) return;
+    var formatSel = root.querySelector('[' + attrs.format + ']');
+    var dpiSel = root.querySelector('[' + attrs.dpi + ']');
+    var widthSel = root.querySelector('[' + attrs.width + ']');
+    var expBtn = root.querySelector('[' + attrs.button + ']');
+    var figLabel = root.querySelector('[' + attrs.label + ']');
+    function sync() {
+      var fmt = formatSel ? String(formatSel.value || "png") : "png";
+      var raster = fmt !== "svg";
+      if (dpiSel) dpiSel.disabled = !raster;
+      if (figLabel) figLabel.textContent = "Download " + fmt.toUpperCase();
+      if (dpiSel && dpiSel.parentNode && dpiSel.parentNode.style) {
+        dpiSel.parentNode.style.opacity = raster ? "1" : "0.45";
+      }
+    }
+    if (formatSel) formatSel.onchange = sync;
+    sync();
+    if (expBtn) {
+      expBtn.onclick = function () {
+        onExport({
+          format: formatSel ? formatSel.value : "png",
+          dpi: dpiSel ? dpiSel.value : 300,
+          widthIn: widthSel ? widthSel.value : 7
+        });
+      };
+    }
+  }
+
+  var BAUJAT_EXPORT_ATTRS = {
+    format: 'data-rmd="baujat-export-format"',
+    dpi: 'data-rmd="baujat-export-dpi"',
+    width: 'data-rmd="baujat-export-width"',
+    button: 'data-rmd="baujat-export-btn"',
+    label: 'data-rmd="baujat-export-label"'
+  };
+
+  var FOREST_EXPORT_ATTRS = {
+    format: 'data-rmd="export-figure-format"',
+    dpi: 'data-rmd="export-figure-dpi"',
+    width: 'data-rmd="export-figure-width"',
+    button: 'data-rmd="export-png"',
+    label: 'data-rmd="export-figure-label"'
+  };
+
+  function renderBaujatBlock(data, ap) {
+    var plots = G.SMD_RESEARCH_PLOTS;
+    if (!plots || typeof plots.baujatSvg !== "function") return '<p class="rmd-muted">The Baujat plot could not be drawn.</p>';
+    var labels = sensLabelMap(ap.studies);
+    var h = [];
+    h.push('<div class="rmd-svg-scroll-container" data-rmd="sens-baujat-plot">');
+    h.push(plots.baujatSvg(data.points, mergeFigCustomOpts({
+      theme: sensThemeName(),
+      labelMap: labels,
+      pointLabels: true,
+      title: "Baujat plot",
+      subtitle: "Heterogeneity contribution (Q) against influence on the pooled " + outcomeLabel(ap.measure)
+    }, 360)));
+    h.push('</div>');
+    h.push('<p class="rmd-what-mean" data-rmd="sens-baujat-help">How to read this: Baujat plot (each dot shows how much one study adds to heterogeneity on the bottom axis and shifts the pooled result on the side axis). Studies toward the top-right corner drive both inconsistency and the overall result.</p>');
+    h.push('<div class="rmd-run-export-actions" data-rmd="sens-baujat-export" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px;">');
+    h.push(figureExportControlsHtml(BAUJAT_EXPORT_ATTRS, "rmd-btn-subtle"));
+    h.push('</div>');
+    var sorted = (data.points || []).slice().sort(function (a, b) {
+      return (b.x + b.y) - (a.x + a.y);
+    });
+    h.push('<div class="rmd-sens-table-wrap">');
+    h.push('<table class="rmd-count-table" data-rmd="sens-baujat-table">');
+    h.push('<thead><tr><th scope="col">Study</th><th scope="col">Heterogeneity contribution (Q)</th><th scope="col">Influence on pooled result</th></tr></thead><tbody>');
+    for (var i = 0; i < sorted.length; i++) {
+      var pt = sorted[i];
+      var lbl = labels[pt.id] || pt.id || ("Study " + (i + 1));
+      h.push('<tr><td>' + esc(lbl) + '</td><td>' + fmtNum(pt.x, 3) + '</td><td>' + fmtNum(pt.y, 3) + '</td></tr>');
+    }
+    h.push('</tbody></table>');
+    h.push('</div>');
     return h.join("");
   }
 
@@ -364,7 +533,7 @@
     var yLabel = isRatio ? ("Standardised log " + outcomeLabel(ap.measure) + " (log effect/SE)") : "Standardised effect (effect/SE)";
     var h = [];
     h.push('<div class="rmd-svg-scroll-container" data-rmd="sens-galbraith-plot">');
-    h.push(plots.galbraithSvg(data.points, {
+    h.push(plots.galbraithSvg(data.points, mergeFigCustomOpts({
       theme: sensThemeName(),
       effect: data.effect,
       level: data.level,
@@ -374,7 +543,7 @@
       title: "Galbraith plot",
       subtitle: "Precision against standardised effect, with the pooled slope",
       yLabel: yLabel
-    }));
+    }, 360)));
     h.push('</div>');
     h.push('<p class="rmd-what-mean" data-rmd="sens-galbraith-help">How to read this: Galbraith plot (each dot is a study, placed by its precision and standardised effect). Dots close to the solid line agree with the pooled estimate; dots far outside the dashed band are the studies adding most heterogeneity.</p>');
     h.push('<p class="rmd-muted">Pooled slope ' + fmtNum(data.effect, 3) + ' on the ' + esc(RATIO_MEASURES[ap.measure] ? "log" : "analysis") + ' scale, k = ' + data.k + '.</p>');
@@ -393,7 +562,7 @@
     }
     var h = [];
     h.push('<div class="rmd-svg-scroll-container" data-rmd="sens-funnel-plot">');
-    h.push(plots.funnelSvg({ points: points, fe: fd.fe, limits: fd.limits }, {
+    h.push(plots.funnelSvg({ points: points, fe: fd.fe, limits: fd.limits }, mergeFigCustomOpts({
       theme: dark ? "dark" : "light",
       title: "Funnel plot of pseudo-95% limits",
       xLabel: "Effect estimate (" + outcomeLabel(ap.measure) + ")",
@@ -401,7 +570,7 @@
       pointLabels: true,
       egger: eggerRes,
       contourEnhanced: false
-    }));
+    }, 360)));
     h.push('</div>');
     h.push('<p class="rmd-what-mean" data-rmd="sens-funnel-help">How to read this: each dot is one study, and studies with more people sit higher up. If the dots are lopsided, small studies may differ from large ones, which suggests small-study effects but is not proof of publication bias.</p>');
     if (eggerRes) {
@@ -410,9 +579,9 @@
     return h.join("");
   }
 
-  /* One entry point for the four checks so the UI and the tests exercise the
-   * same code path. kind is loo, fixed, funnel or egger. */
-  function analyzeSensitivity(project, kind) {
+  /* One entry point for the sensitivity checks so the UI and the tests exercise
+   * the same code path. kind is loo, baujat, galbraith, fixed, funnel or egger. */
+  function analyzeSensitivity(project, kind, activeResult) {
     var engine = G.SMD_RESEARCH_ENGINE;
     if (!engine) throw new Error("The analysis engine is not loaded.");
     if (!project) throw new Error("Run the meta-analysis first.");
@@ -425,6 +594,12 @@
       };
     }
     if (kind === "loo") return { kind: kind, rows: engine.leaveOneOut(project) };
+    if (kind === "baujat") {
+      var res = activeResult && activeResult.result;
+      var sameCount = res && res.weights && project.studies &&
+        (res.weights.length + (res.excluded ? res.excluded.length : 0)) === project.studies.length;
+      return { kind: kind, data: engine.baujat(project, sameCount ? { full: res } : undefined) };
+    }
     if (kind === "galbraith") return { kind: kind, data: engine.galbraith(project) };
     if (kind === "fixed") {
       return { kind: kind, result: engine.run({
@@ -437,37 +612,52 @@
     throw new Error("Unknown check: " + kind);
   }
 
+  function renderSensitivityKind(kind, out, ap, project, verifiedStudies, activeResult) {
+    if (!out || !kind) return;
+    function fail(err) {
+      out.innerHTML = '<div class="rmd-banner rmd-banner-error" role="alert"><strong>' + esc((err && err.message) || "Could not run this check.") + '</strong></div>';
+    }
+    try {
+      activeSensKind = kind;
+      if (kind === "loo") {
+        out.innerHTML = renderLooBlock(analyzeSensitivity(ap, "loo").rows, ap, activeResult);
+      } else if (kind === "baujat") {
+        out.innerHTML = renderBaujatBlock(analyzeSensitivity(ap, "baujat", activeResult).data, ap);
+        bindFigureExportControls(out, BAUJAT_EXPORT_ATTRS, function (opts) {
+          exportBaujatFigure(project, verifiedStudies, activeResult, opts);
+        });
+      } else if (kind === "galbraith") {
+        out.innerHTML = renderGalbraithBlock(analyzeSensitivity(ap, "galbraith").data, ap);
+      } else if (kind === "fixed") {
+        out.innerHTML = renderFixedTable(ap);
+      } else if (kind === "funnel") {
+        out.innerHTML = funnelBlockHtml(analyzeSensitivity(ap, "funnel").data, null, ap);
+      } else if (kind === "egger") {
+        var res = analyzeSensitivity(ap, "egger");
+        out.innerHTML = funnelBlockHtml(res.data, res.egger, ap);
+      }
+    } catch (e) {
+      fail(e);
+    }
+  }
+
   function bindSensitivity(container, project, verifiedStudies, activeResult) {
     if (!activeResult) return;
     var out = container.querySelector("#rmdSensitivityOut");
     if (!out) return;
     var ap = activeAnalysisProject(project, verifiedStudies);
     var looBtn = container.querySelector('[data-rmd="sens-loo"]');
+    var baujatBtn = container.querySelector('[data-rmd="sens-baujat"]');
     var galbraithBtn = container.querySelector('[data-rmd="sens-galbraith"]');
     var fixedBtn = container.querySelector('[data-rmd="sens-fixed"]');
     var funnelBtn = container.querySelector('[data-rmd="sens-funnel"]');
     var eggerBtn = container.querySelector('[data-rmd="sens-egger"]');
-    function fail(err) {
-      out.innerHTML = '<div class="rmd-banner rmd-banner-error" role="alert"><strong>' + esc((err && err.message) || "Could not run this check.") + '</strong></div>';
-    }
-    if (looBtn) looBtn.onclick = function () {
-      try { out.innerHTML = renderLooBlock(analyzeSensitivity(ap, "loo").rows, ap, activeResult); } catch (e) { fail(e); }
-    };
-    if (galbraithBtn) galbraithBtn.onclick = function () {
-      try { out.innerHTML = renderGalbraithBlock(analyzeSensitivity(ap, "galbraith").data, ap); } catch (e) { fail(e); }
-    };
-    if (fixedBtn) fixedBtn.onclick = function () {
-      try { out.innerHTML = renderFixedTable(ap); } catch (e) { fail(e); }
-    };
-    if (funnelBtn) funnelBtn.onclick = function () {
-      try { out.innerHTML = funnelBlockHtml(analyzeSensitivity(ap, "funnel").data, null, ap); } catch (e) { fail(e); }
-    };
-    if (eggerBtn) eggerBtn.onclick = function () {
-      try {
-        var res = analyzeSensitivity(ap, "egger");
-        out.innerHTML = funnelBlockHtml(res.data, res.egger, ap);
-      } catch (e) { fail(e); }
-    };
+    if (looBtn) looBtn.onclick = function () { renderSensitivityKind("loo", out, ap, project, verifiedStudies, activeResult); };
+    if (baujatBtn) baujatBtn.onclick = function () { renderSensitivityKind("baujat", out, ap, project, verifiedStudies, activeResult); };
+    if (galbraithBtn) galbraithBtn.onclick = function () { renderSensitivityKind("galbraith", out, ap, project, verifiedStudies, activeResult); };
+    if (fixedBtn) fixedBtn.onclick = function () { renderSensitivityKind("fixed", out, ap, project, verifiedStudies, activeResult); };
+    if (funnelBtn) funnelBtn.onclick = function () { renderSensitivityKind("funnel", out, ap, project, verifiedStudies, activeResult); };
+    if (eggerBtn) eggerBtn.onclick = function () { renderSensitivityKind("egger", out, ap, project, verifiedStudies, activeResult); };
   }
 
   function renderRunScreen(container) {
@@ -488,6 +678,11 @@
     if (runSettings.projectId !== project.id) {
       runSettings.projectId = project.id;
       runSettings.measure = null;
+    }
+    if (figCustomProjectId !== project.id) {
+      figCustomProjectId = project.id;
+      figCustom = defaultFigCustom();
+      activeSensKind = "";
     }
     var compatList = compatibleMeasuresFor(verifiedStudies);
     var defaultMeasure = "RR";
@@ -732,25 +927,7 @@
     h.push('  <div class="rmd-card rmd-run-export-bar">');
     h.push('    <p class="rmd-run-export-title">Export results &amp; plot</p>');
     h.push('    <div class="rmd-run-export-actions">');
-    h.push('      <label style="display:flex;align-items:center;gap:6px;font:600 11px var(--rmd-f);color:var(--rmd-mut);">Format');
-    h.push('        <select data-rmd="export-figure-format" style="font:12px var(--rmd-f);padding:7px 8px;border-radius:8px;border:1px solid var(--rmd-line);background:var(--rmd-card);color:var(--rmd-ink);">');
-    h.push('          <option value="png" selected>PNG</option><option value="svg">SVG (vector)</option><option value="tiff">TIFF</option><option value="pdf">PDF</option>');
-    h.push('        </select>');
-    h.push('      </label>');
-    h.push('      <label style="display:flex;align-items:center;gap:6px;font:600 11px var(--rmd-f);color:var(--rmd-mut);">DPI');
-    h.push('        <select data-rmd="export-figure-dpi" style="font:12px var(--rmd-f);padding:7px 8px;border-radius:8px;border:1px solid var(--rmd-line);background:var(--rmd-card);color:var(--rmd-ink);">');
-    h.push('          <option value="300" selected>300</option><option value="600">600</option>');
-    h.push('        </select>');
-    h.push('      </label>');
-    h.push('      <label style="display:flex;align-items:center;gap:6px;font:600 11px var(--rmd-f);color:var(--rmd-mut);">Width');
-    h.push('        <select data-rmd="export-figure-width" style="font:12px var(--rmd-f);padding:7px 8px;border-radius:8px;border:1px solid var(--rmd-line);background:var(--rmd-card);color:var(--rmd-ink);">');
-    h.push('          <option value="3.5">1 column (3.5 in)</option><option value="7" selected>2 columns (7 in)</option>');
-    h.push('        </select>');
-    h.push('      </label>');
-    h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="export-png">');
-    h.push('        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>');
-    h.push('        <span data-rmd="export-figure-label">Download PNG</span>');
-    h.push('      </button>');
+    h.push(figureExportControlsHtml(FOREST_EXPORT_ATTRS, "rmd-btn-primary"));
     h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="export-csv">');
     h.push('        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>');
     h.push('        <span>Download CSV</span>');
@@ -760,6 +937,7 @@
     h.push('        <span>Download details (JSON)</span>');
     h.push('      </button>');
     h.push('    </div>');
+    h.push(figureCustomiseHtml());
     h.push('  </div>');
 
     h.push(sensitivityCardHtml(activeResult, verifiedStudies));
@@ -819,7 +997,7 @@
         manifest: manifest,
         subgroups: result.subgroups || manifest.subgroups,
         studies: rows
-      }, { theme: dark ? "dark" : "light", width: 1040 });
+      }, mergeFigCustomOpts({ theme: dark ? "dark" : "light", width: 1040 }, 640));
     }
     throw new Error("The forest plot module is not loaded.");
   }
@@ -980,14 +1158,36 @@
     }
   }
 
-  function currentForestSvg(activeResult, verifiedStudies) {
+  function serializeDomSvg(selector) {
     var container = document.querySelector(".rmd-run-screen") || document.getElementById("rmdScreenBody");
-    var svgEl = container ? container.querySelector("svg.rmd-forest-svg") : null;
+    var svgEl = container ? container.querySelector(selector) : null;
     if (svgEl && G.XMLSerializer) {
       return new G.XMLSerializer().serializeToString(svgEl);
     }
+    return "";
+  }
+
+  function currentForestSvg(activeResult, verifiedStudies) {
+    var domSvg = serializeDomSvg("svg.rmd-forest-svg");
+    if (domSvg) return domSvg;
     if (!activeResult || !activeResult.result || !activeResult.manifest) return "";
     return generateForestPlotSvg(activeResult.result, activeResult.manifest, verifiedStudies || []);
+  }
+
+  function currentBaujatSvg(project, verifiedStudies, activeResult) {
+    var domSvg = serializeDomSvg("svg.rmd-baujat-svg");
+    if (domSvg) return domSvg;
+    var plots = G.SMD_RESEARCH_PLOTS;
+    if (!plots || typeof plots.baujatSvg !== "function" || !activeResult) return "";
+    var ap = activeAnalysisProject(project, verifiedStudies || []);
+    var res = analyzeSensitivity(ap, "baujat", activeResult);
+    return plots.baujatSvg(res.data.points, mergeFigCustomOpts({
+      theme: sensThemeName(),
+      labelMap: sensLabelMap(ap.studies),
+      pointLabels: true,
+      title: "Baujat plot",
+      subtitle: "Heterogeneity contribution (Q) against influence on the pooled " + outcomeLabel(ap.measure)
+    }, 360));
   }
 
   function deliverFigure(container, bytes, filename, mime, title) {
@@ -1000,10 +1200,10 @@
     });
   }
 
-  /* Journal-ready forest plot export. Formats: png, svg, tiff, pdf.
-   * Raster output is sized from the requested print width and DPI, and the
-   * physical resolution is written into PNG pHYs and TIFF/PDF headers. */
-  function exportFigure(activeResult, project, verifiedStudies, opts) {
+  /* Shared journal-ready figure exporter for Run screen SVGs.
+   * Formats: png, svg, tiff, pdf. Physical resolution is written into
+   * PNG pHYs and TIFF/PDF headers. */
+  function exportSvgFigure(svgHtml, title, fileBase, opts) {
     opts = opts || {};
     var format = String(opts.format || "png").toLowerCase();
     var dpi = Number(opts.dpi) === 600 ? 600 : 300;
@@ -1014,18 +1214,16 @@
       SMD.p2.flashNotice(container, "The figure export module is not loaded.", "error");
       return Promise.resolve();
     }
-    var svgHtml = currentForestSvg(activeResult, verifiedStudies);
     if (!svgHtml) {
       SMD.p2.flashNotice(container, "Run the analysis before exporting the figure.", "error");
       return Promise.resolve();
     }
     var dims = FE.svgDimensions(svgHtml);
-    var slug = SMD.p2.fileSlug(project && project.title, "meta-analysis");
     var ratio = dims.height / Math.max(1, dims.width);
 
     if (format === "svg") {
       var svgOut = FE.prepareSvg(svgHtml, Math.round(widthIn * 96), Math.round(widthIn * 96 * ratio));
-      return deliverFigure(container, stringBytes(svgOut), slug + "-forest-plot.svg", "image/svg+xml", "Forest Plot");
+      return deliverFigure(container, stringBytes(svgOut), fileBase + ".svg", "image/svg+xml", title);
     }
 
     var pxW = Math.max(1, Math.round(widthIn * dpi));
@@ -1034,7 +1232,7 @@
       if (format === "png") {
         return canvasToBytes(canvas, "image/png").then(function (bytes) {
           return deliverFigure(container, FE.withPngDpi(bytes, dpi),
-            slug + "-forest-plot-" + dpi + "dpi.png", "image/png", "Forest Plot");
+            fileBase + "-" + dpi + "dpi.png", "image/png", title);
         });
       }
       var rgba = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
@@ -1042,18 +1240,18 @@
       if (format === "tiff") {
         var tiff = FE.tiffFromRgb(rgb, canvas.width, canvas.height, dpi);
         return deliverFigure(container, tiff,
-          slug + "-forest-plot-" + dpi + "dpi.tiff", "image/tiff", "Forest Plot");
+          fileBase + "-" + dpi + "dpi.tiff", "image/tiff", title);
       }
       if (format === "pdf") {
         return deflateBytes(rgb).then(function (compressed) {
           if (compressed) {
             return deliverFigure(container, FE.pdfFromRgbFlate(compressed, canvas.width, canvas.height, dpi),
-              slug + "-forest-plot-" + dpi + "dpi.pdf", "application/pdf", "Forest Plot");
+              fileBase + "-" + dpi + "dpi.pdf", "application/pdf", title);
           }
           /* Older browsers without CompressionStream: lossy fallback. */
           return canvasToBytes(canvas, "image/jpeg", 0.95).then(function (jpeg) {
             return deliverFigure(container, FE.pdfFromJpeg(jpeg, canvas.width, canvas.height, dpi),
-              slug + "-forest-plot-" + dpi + "dpi.pdf", "application/pdf", "Forest Plot");
+              fileBase + "-" + dpi + "dpi.pdf", "application/pdf", title);
           });
         });
       }
@@ -1061,6 +1259,18 @@
     }).then(null, function (err) {
       SMD.p2.flashNotice(container, SMD.p2.friendlyError(err).message, "error");
     });
+  }
+
+  function exportFigure(activeResult, project, verifiedStudies, opts) {
+    var slug = SMD.p2.fileSlug(project && project.title, "meta-analysis");
+    return exportSvgFigure(currentForestSvg(activeResult, verifiedStudies), "Forest Plot", slug + "-forest-plot", opts);
+  }
+
+  function exportBaujatFigure(project, verifiedStudies, activeResult, opts) {
+    var slug = SMD.p2.fileSlug(project && project.title, "meta-analysis");
+    var svgHtml = "";
+    try { svgHtml = currentBaujatSvg(project, verifiedStudies, activeResult); } catch (e) { svgHtml = ""; }
+    return exportSvgFigure(svgHtml, "Baujat Plot", slug + "-baujat-plot", opts);
   }
 
   function exportForestPng(activeResult, project, verifiedStudies) {
@@ -1100,36 +1310,11 @@
     }
 
     // Export buttons (located below the Forest Plot)
-    var formatSel = container.querySelector('[data-rmd="export-figure-format"]');
-    var dpiSel = container.querySelector('[data-rmd="export-figure-dpi"]');
-    var widthSel = container.querySelector('[data-rmd="export-figure-width"]');
-    var expPngBtn = container.querySelector('[data-rmd="export-png"]');
-    var figLabel = container.querySelector('[data-rmd="export-figure-label"]');
-
-    function syncFigureExportUi() {
-      var fmt = formatSel ? String(formatSel.value || "png") : "png";
-      var raster = fmt !== "svg";
-      if (dpiSel) dpiSel.disabled = !raster;
-      if (figLabel) figLabel.textContent = "Download " + fmt.toUpperCase();
-      if (dpiSel) {
-        var dpiLabel = dpiSel.parentNode;
-        if (dpiLabel && dpiLabel.style) dpiLabel.style.opacity = raster ? "1" : "0.45";
-      }
-    }
-    if (formatSel) formatSel.onchange = syncFigureExportUi;
-    syncFigureExportUi();
-
-    if (expPngBtn) {
-      expPngBtn.onclick = function () {
-        var activeRes = store.getActiveRunResult();
-        if (!activeRes) return;
-        exportFigure(activeRes, project, verifiedStudies, {
-          format: formatSel ? formatSel.value : "png",
-          dpi: dpiSel ? dpiSel.value : 300,
-          widthIn: widthSel ? widthSel.value : 7
-        });
-      };
-    }
+    bindFigureExportControls(container, FOREST_EXPORT_ATTRS, function (opts) {
+      var activeRes = store.getActiveRunResult();
+      if (!activeRes) return;
+      exportFigure(activeRes, project, verifiedStudies, opts);
+    });
 
     var expCsvBtn = container.querySelector('[data-rmd="export-csv"]');
     if (expCsvBtn) {
@@ -1144,6 +1329,55 @@
       expManBtn.onclick = function () {
         var activeRes = store.getActiveRunResult();
         if (activeRes) exportManifest(activeRes, project);
+      };
+    }
+
+    function refreshRunFigures() {
+      var activeRes = store.getActiveRunResult();
+      if (!activeRes || !activeRes.result || !activeRes.manifest) return;
+      var forestWrap = container.querySelector(".rmd-forest-card .rmd-svg-scroll-container");
+      if (forestWrap) {
+        forestWrap.innerHTML = generateForestPlotSvg(activeRes.result, activeRes.manifest, verifiedStudies);
+      }
+      if (activeSensKind) {
+        var sensOut = container.querySelector("#rmdSensitivityOut");
+        if (sensOut) {
+          renderSensitivityKind(activeSensKind, sensOut, activeAnalysisProject(project, verifiedStudies), project, verifiedStudies, activeRes);
+        }
+      }
+    }
+
+    function bindFigOpt(sel, key, eventName, trimVal) {
+      var el = container.querySelector(sel);
+      if (!el) return;
+      el["on" + eventName] = function () {
+        figCustom[key] = trimVal ? String(el.value || "").trim() : el.value;
+        refreshRunFigures();
+      };
+    }
+    bindFigOpt('[data-rmd="fig-opt-title"]', "title", "input", true);
+    bindFigOpt('[data-rmd="fig-opt-xlabel"]', "xLabel", "input", true);
+    bindFigOpt('[data-rmd="fig-opt-ylabel"]', "yLabel", "input", true);
+    bindFigOpt('[data-rmd="fig-opt-palette"]', "palette", "change", false);
+    bindFigOpt('[data-rmd="fig-opt-fontsize"]', "fontSize", "change", false);
+    bindFigOpt('[data-rmd="fig-opt-decimals"]', "decimals", "change", false);
+    bindFigOpt('[data-rmd="fig-opt-width"]', "width", "input", true);
+    bindFigOpt('[data-rmd="fig-opt-height"]', "height", "input", true);
+
+    var resetFigBtn = container.querySelector('[data-rmd="fig-opt-reset"]');
+    if (resetFigBtn) {
+      resetFigBtn.onclick = function () {
+        figCustom = defaultFigCustom();
+        var map = {
+          "fig-opt-title": "", "fig-opt-xlabel": "", "fig-opt-ylabel": "",
+          "fig-opt-palette": "default", "fig-opt-fontsize": "12", "fig-opt-decimals": "2",
+          "fig-opt-width": "", "fig-opt-height": ""
+        };
+        for (var attr in map) {
+          var inp = container.querySelector('[data-rmd="' + attr + '"]');
+          if (inp) inp.value = map[attr];
+        }
+        refreshRunFigures();
       };
     }
 
@@ -1284,6 +1518,7 @@
       };
 
       try {
+        activeSensKind = "";
         var res = engine.run(spec);
         store.saveRunResult(res, res.manifest, function (err) {
           if (!err) return;
@@ -1309,11 +1544,15 @@
     exportManifest: exportManifest,
     exportForestPng: exportForestPng,
     exportFigure: exportFigure,
+    exportBaujatFigure: exportBaujatFigure,
     currentForestSvg: currentForestSvg,
+    currentBaujatSvg: currentBaujatSvg,
     generateForestPlotSvg: generateForestPlotSvg,
     analyzeSensitivity: analyzeSensitivity,
     renderLooBlock: renderLooBlock,
+    renderBaujatBlock: renderBaujatBlock,
     renderGalbraithBlock: renderGalbraithBlock,
+    sensitivityCardHtml: sensitivityCardHtml,
     activeAnalysisProject: activeAnalysisProject
   };
 

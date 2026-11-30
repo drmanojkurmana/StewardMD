@@ -26,7 +26,7 @@
   };
 
   var STORE_KINDS = [
-    "casefile", "masterchart", "image", "randomlist", "randomfingerprint", "consort",
+    "casefile", "masterchart", "image", "randomlist", "randomfingerprint", "consort", "strobe",
     "iec", "ctri", "blinding", "samplesize", "draftmeta", "pubconsent"
   ];
 
@@ -45,6 +45,7 @@
     ctri: "CTRI",
     randomise: "Randomise",
     consort: "CONSORT flow",
+    strobe: "STROBE flow",
     backup: "Backup",
     studies: "Studies",
     search: "Search",

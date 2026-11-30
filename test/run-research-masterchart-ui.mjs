@@ -428,6 +428,52 @@ try {
   await viewport(390, 844, true);
   await sleep(200);
 
+  // 11d. Master Chart figure customisation controls (title, axis labels, palette, font size, decimals, width/height)
+  const mcCustomCheck = await ev(`(()=>{
+    const det = document.querySelector('[data-rmd-mc-custom]');
+    if (!det) return { ok: false, reason: 'missing' };
+    det.open = true;
+    const set = (attr, val, evName) => {
+      const el = det.querySelector('[data-rmd-mc-opt="' + attr + '"]');
+      if (!el) return false;
+      el.value = val;
+      el.dispatchEvent(new Event(evName || 'input', { bubbles: true }));
+      return true;
+    };
+    const r = det.querySelector('.rmd-fig-custom-toggle').getBoundingClientRect();
+    const okSet = set('title', 'Custom Regression Scatter') &&
+      set('xLabel', 'Age (years)') &&
+      set('yLabel', 'Troponin I (ng/mL)') &&
+      set('palette', 'greyscale', 'change') &&
+      set('fontSize', '14', 'change') &&
+      set('decimals', '3', 'change') &&
+      set('width', '700') &&
+      set('height', '420');
+    const sc = document.querySelector('svg.rmd-scatter-svg');
+    const scTxt = sc ? sc.outerHTML : '';
+    const pickerTxt = (document.querySelector('[data-rmd-mc-export="figure"]') || {}).textContent || '';
+    const applied = okSet &&
+      scTxt.indexOf('Custom Regression Scatter') >= 0 &&
+      scTxt.indexOf('Age (years)') >= 0 &&
+      scTxt.indexOf('Troponin I (ng/mL)') >= 0 &&
+      scTxt.indexOf('#111111') >= 0 &&
+      scTxt.indexOf('font-size: 14px') >= 0 &&
+      scTxt.indexOf('width="700"') >= 0 &&
+      scTxt.indexOf('height="420"') >= 0 &&
+      pickerTxt.indexOf('Custom Regression Scatter') >= 0;
+    const resetBtn = det.querySelector('[data-rmd-mc="reset-fig-custom"]');
+    if (resetBtn) resetBtn.click();
+    const afterSc = (document.querySelector('svg.rmd-scatter-svg') || {}).outerHTML || '';
+    const detAfter = document.querySelector('[data-rmd-mc-custom]');
+    if (detAfter) detAfter.open = false;
+    return {
+      ok: applied && r.height >= 44 && afterSc.indexOf('Custom Regression Scatter') < 0,
+      toggleH: r.height,
+      applied
+    };
+  })()`);
+  ok(mcCustomCheck.ok, 'Master Chart figure customisation updates live SVG + export picker and resets cleanly (' + JSON.stringify(mcCustomCheck) + ')');
+
   // 12. Privacy + responsive + dash + page-error sweeps.
   await viewport(390, 844, true);
   await sleep(200);
