@@ -706,8 +706,9 @@
       return { message: e.message || "The uploaded file could not be processed. Try a selectable-text PDF or Word (.docx) file.", action: "retry", actionLabel: "Try again" };
     }
     var isTimeout = code === "timeout" || code === "timed_out" || code === "SocketTimeoutException" ||
-      code === "http_504" || code === "http_408" || status === 504 || status === 408 ||
-      /SocketTimeoutException|timed?\s*out|ETIMEDOUT/i.test(String(code + " " + (e.message || "")));
+      code === "http_504" || code === "http_524" || code === "http_408" ||
+      status === 504 || status === 524 || status === 408 ||
+      /SocketTimeoutException|timed?\s*out|ETIMEDOUT|origin_response_timeout/i.test(String(code + " " + (e.message || "")));
     if (isTimeout) {
       return { message: "MaiK is taking longer than usual. Try again.", action: "retry", actionLabel: "Try again" };
     }
@@ -1100,7 +1101,9 @@
     var key = quoteCacheKey(task, len, opts);
     if (pricingCache.quotes[key]) return pricingCache.quotes[key];
     var base = pricingCache.tasks && pricingCache.tasks[task] ? pricingCache.tasks[task] : null;
-    if (!(len > 0)) return applyDraftOptionQuote(base, task, opts);
+    if (!(len > 0) || task === "thesis_topics" || task === "ctri_fields" || task === "thesis_to_paper") {
+      return applyDraftOptionQuote(base, task, opts);
+    }
     /* Scale input tokens cleanly from server tier rates when pricing is loaded. */
     var tier = (base && base.tier) || "T1";
     var tr = pricingCache.tiers && pricingCache.tiers[tier];
@@ -1150,8 +1153,12 @@
     if (!task) return "Estimate unavailable until a task is chosen";
     var len = typeof o.getInputLength === "function" ? o.getInputLength() : (Number(o.inputLength) || 0);
     var dOpt = typeof o.getDraftOption === "function" ? o.getDraftOption() : (o.draftOption || null);
+    var key = quoteCacheKey(task, len, dOpt || o);
     var q = getTaskQuoteSync(task, len, dOpt || o);
     if (q && q.minMt != null && q.maxMt != null) {
+      if ((len > 0 || dOpt) && pricingCache.loaded && !pricingCache.quotes[key]) {
+        fetchTaskQuote(task, len, dOpt || o);
+      }
       return formatQuote(q);
     }
     if (pricingCache.failed && Date.now() - (pricingCache.failedAt || 0) < 60000) {

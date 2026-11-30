@@ -6,8 +6,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { MT_PER_INR, inrToMt, quoteTaskPricing, researchPricingView } from "../functions/api/research/_credits.js";
+
+const require = createRequire(import.meta.url);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CLIENT_FILES = fs.readdirSync(root)
@@ -71,5 +74,35 @@ test("every task quote is a real range with the rupee value", () => {
     assert.ok(q.minMt >= 1, task + " min");
     assert.ok(q.maxMt >= q.minMt, task + " max");
     assert.ok(q.minInr >= 0 && q.maxInr >= q.minInr, task + " INR range");
+  }
+});
+
+test("client pricing keeps multi-call task range and still fetches live /v1/ai-quote for inputLength", async () => {
+  const SMD = require("../research.js");
+  SMD.pricing._resetForTest();
+  const seenUrls = [];
+  const origApi = SMD.api;
+  try {
+    SMD.api = {
+      request: async (_method, url) => {
+        seenUrls.push(url);
+        if (url === "/v1/credits") return { pricing: researchPricingView({}) };
+        if (url.indexOf("/v1/ai-quote?") === 0) {
+          return { quote: quoteTaskPricing({}, "thesis_topics", 2700) };
+        }
+        return {};
+      },
+    };
+    await SMD.pricing.ensureLoaded();
+    const initial = SMD.pricing.quoteText("thesis_topics", { inputLength: 2647 });
+    assert.match(initial, /283 to 1,248 MaiK Tokens/, "sync fallback does not shrink multi-call range: " + initial);
+    await new Promise((r) => setTimeout(r, 20));
+    assert.ok(seenUrls.some((u) => /\/v1\/ai-quote\?task=thesis_topics&inputChars=2647/.test(u)), "live server quote fetched: " + seenUrls.join(", "));
+    const after = SMD.pricing.quoteText("thesis_topics", { inputLength: 2647 });
+    const serverQ = quoteTaskPricing({}, "thesis_topics", 2700);
+    assert.ok(after.indexOf(String(serverQ.minMt)) >= 0, "updated quote uses server range: " + after);
+  } finally {
+    SMD.pricing._resetForTest();
+    SMD.api = origApi;
   }
 });

@@ -13,6 +13,7 @@ import {
   noveltyScore, feasibilityScore, pickJournals, scoreTopic, AI_SYSTEM,
   buildTopUpPrompt, dedupeCandidates, verifyPapersAgainstPubmed, generateVerifiedTopics,
   buildRefinePrompt, refineVerifiedTopics, refineMode, relevantRecords, queryWords,
+  checkLiterature,
 } from "../functions/api/research/_thesis_topics.js";
 import { quoteTaskPricing, researchPricingView } from "../functions/api/research/_credits.js";
 import sampleSize from "../research-samplesize.js";
@@ -361,4 +362,57 @@ test("the client screen stays ES5, has no em dash, and is wired into index.html"
   assert.match(html, /research-screen-topic\.js\?v=scip5/);
   assert.match(html, /research-timeline\.js\?v=scip4/);
   assert.match(html, /research-screen-timeline\.js\?v=scip4/);
+});
+
+test("checkLiterature falls back to PubMed esearch + esummary when Europe PMC fails", async () => {
+  let epmcCalls = 0;
+  let pmCalls = 0;
+  const state = {};
+  const pmRecords = [
+    {
+      uid: "36867730",
+      title: "Intermittent phototherapy versus continuous phototherapy for neonatal jaundice.",
+      source: "Cochrane Database Syst Rev",
+      pubdate: "2023 Mar 10",
+      authors: [{ name: "Bhatia J" }, { name: "Rao S" }],
+      articleids: [{ idtype: "doi", value: "10.1002/14651858.CD008168.pub2" }],
+    },
+    {
+      uid: "27057645",
+      title: "Phototherapy for neonatal jaundice and phototherapy duration outcomes.",
+      source: "Indian Pediatr",
+      pubdate: "2016 Apr",
+      authors: [{ name: "Kumar A" }],
+      articleids: [],
+    },
+  ];
+  const io = {
+    epmcCountAndTop: async () => {
+      epmcCalls++;
+      throw new Error("timeout");
+    },
+    pmCountAndTop: async (q, filters, _opts, top) => {
+      pmCalls++;
+      if (top === 0 && filters && filters.dateFrom) return { totalCount: 18, records: [] };
+      if (top === 0 && q.includes("India[Affiliation]")) return { totalCount: 4, records: [] };
+      return { totalCount: 120, records: pmRecords };
+    },
+  };
+  const topic = { searchQuery: "neonatal jaundice phototherapy duration" };
+  const ev1 = await checkLiterature(topic, { RESEARCH_CONTACT_EMAIL: "test@example.com" }, state, io);
+  assert.equal(epmcCalls, 1);
+  assert.equal(pmCalls, 3);
+  assert.equal(state.epmcDown, true);
+  assert.equal(ev1.total, 120);
+  assert.equal(ev1.last5, 18);
+  assert.equal(ev1.india, 4);
+  assert.equal(ev1.pmidCheck, "pubmed_only");
+  assert.equal(ev1.pubmedChecked, true);
+  assert.equal(ev1.pubmedHits, 2);
+  assert.ok(ev1.papers.every((p) => p.pubmedVerified === true));
+
+  // Second candidate in same request skips Europe PMC immediately.
+  const ev2 = await checkLiterature(topic, { RESEARCH_CONTACT_EMAIL: "test@example.com" }, state, io);
+  assert.equal(epmcCalls, 1, "Europe PMC is skipped once marked down in the request");
+  assert.equal(ev2.pubmedHits, 2);
 });

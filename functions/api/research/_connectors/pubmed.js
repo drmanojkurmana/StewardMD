@@ -128,7 +128,11 @@ export async function search(query, filters = {}, dateTo = null, opts = {}) {
   first.set("usehistory", "y");
   first.set("retmode", "json");
   if (dateTo) { first.set("datetype", "crdt"); first.set("maxdate", ncbiDate(dateTo)); }
-  if (f.dateFrom) { first.set("datetype", "crdt"); first.set("mindate", ncbiDate(f.dateFrom)); }
+  if (f.dateFrom) {
+    first.set("datetype", "crdt");
+    first.set("mindate", ncbiDate(f.dateFrom));
+    if (!dateTo) first.set("maxdate", ncbiDate(executedAt.slice(0, 10)));
+  }
   const head = await readJson(await fetchWithRetry(BASE + "esearch.fcgi?" + first.toString(), transport(o)));
   const esr = (head && head.esearchresult) || {};
   const totalCount = parseInt(esr.count, 10) || 0;
@@ -163,6 +167,39 @@ export async function search(query, filters = {}, dateTo = null, opts = {}) {
   if (ids.length !== totalCount)
     throw new ConnectorError("search_failed", "PubMed id count mismatch: " + ids.length + " of " + totalCount);
   return { ids, totalCount, metadata };
+}
+
+/* One-request count + head records via esearch + esummary. */
+export async function countAndTop(query, filters = {}, opts = {}, top = 3) {
+  if (typeof query !== "string" || !query.trim() || query.length > 4000)
+    throw new ConnectorError("invalid_search", "query must be 1-4000 characters");
+  const f = validateFilters(filters);
+  const o = optsOf(opts);
+  const n = top === undefined ? 3 : Math.max(0, Math.min(25, Number(top) || 0));
+  const p = commonParams(o);
+  p.set("db", "pubmed");
+  p.set("term", buildTerm(query.trim(), f));
+  p.set("retmax", String(n));
+  p.set("retmode", "json");
+  if (n > 0) p.set("sort", "relevance");
+  if (f.dateFrom) {
+    p.set("datetype", "crdt");
+    p.set("mindate", ncbiDate(f.dateFrom));
+    p.set("maxdate", ncbiDate(new Date(o.now()).toISOString().slice(0, 10)));
+  }
+  const body = await readJson(await fetchWithRetry(BASE + "esearch.fcgi?" + p.toString(), transport(o)));
+  const esr = (body && body.esearchresult) || {};
+  const totalCount = parseInt(esr.count, 10) || 0;
+  const idlist = Array.isArray(esr.idlist) ? esr.idlist.slice(0, n) : [];
+  let records = [];
+  if (n > 0 && idlist.length) {
+    records = await fetchRecords(idlist, opts);
+  }
+  return {
+    totalCount,
+    records,
+    queryEcho: String(esr.querytranslation || ""),
+  };
 }
 
 /* Batched raw-record fetch (esummary, 200 ids per request). Returns the native
