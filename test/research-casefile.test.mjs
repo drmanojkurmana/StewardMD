@@ -198,3 +198,33 @@ test("normCasefile never throws and keeps only known string fields", () => {
   assert.equal(cf.investigations[0].value, "5");
   assert.equal(cf.investigations[0].unit, "");
 });
+
+test("chartFromCasefiles splits inline numeric+unit values when unit field is blank", () => {
+  const chart = CF.chartFromCasefiles([
+    {
+      id: "1",
+      value: {
+        age: "28", sex: "Male", diagnosis: "Scrub typhus pancreatitis",
+        investigations: [
+          { test: "Serum lipase", value: "980 U/L", unit: "" },
+          { test: "Platelets", value: "68000 /uL", unit: "" }
+        ]
+      }
+    },
+    {
+      id: "2",
+      value: {
+        age: "35", sex: "Female", diagnosis: "Scrub typhus pancreatitis",
+        investigations: [
+          { test: "Serum lipase", value: "740", unit: "U/L" },
+          { test: "Platelets", value: "84000 /uL", unit: "" }
+        ]
+      }
+    }
+  ]);
+  assert.deepEqual(chart.columns, ["Patient", "Age", "Sex", "Diagnosis", "Platelets (/uL)", "Serum lipase (U/L)"]);
+  assert.deepEqual(chart.rows, [
+    ["1", "28", "Male", "Scrub typhus pancreatitis", "68000", "980"],
+    ["2", "35", "Female", "Scrub typhus pancreatitis", "84000", "740"]
+  ]);
+});

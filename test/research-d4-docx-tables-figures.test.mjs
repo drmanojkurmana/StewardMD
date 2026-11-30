@@ -812,3 +812,26 @@ test("Publication readiness fixes: raw count forest plot, unclipped RoB2 legend,
   const pprTbl = pprSpec.tables.find((t) => t.id === "characteristics");
   assert.equal(pprTbl.rows[0][3], "Research Square (Preprint)");
 });
+
+test("buildDocxBytes promotes title section without duplicate heading and renders Markdown pipe tables as Word tables", () => {
+  const { ctx } = bootManuscriptEnv();
+  const m = ctx.SMD.screens.manuscript;
+  const csBytes = m._buildDocxBytes({
+    title: "My case series",
+    sections: [
+      { id: "title", heading: "Title", text: "Scrub Typhus Acute Pancreatitis: Five-Patient Case Series" },
+      {
+        id: "timeline",
+        heading: "Timeline",
+        text: "| Patient | Admission | Outcome |\n|---|---|---|\n| 1 | Fever day 7, lipase 980 U/L | Discharged day 8 |\n| 2 | Fever day 6, lipase 740 U/L | Discharged day 7 |"
+      }
+    ]
+  });
+  const xml = parseZipEntries(csBytes)["word/document.xml"].toString("utf8");
+  assert.match(xml, /Scrub Typhus Acute Pancreatitis: Five-Patient Case Series/);
+  assert.doesNotMatch(xml, />My case series<\/w:t>/);
+  assert.doesNotMatch(xml, />Title<\/w:t>/);
+  assert.match(xml, /<w:tbl>/);
+  assert.match(xml, /Table 1\.\s*<\/w:t>/);
+  assert.match(xml, /Discharged day 8/);
+});

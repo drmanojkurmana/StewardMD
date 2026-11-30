@@ -383,13 +383,26 @@ test("Client resolveCitations, DOCX References, uncited claim detection, and app
   assert.ok(m._getState().manuscript.sections[0].text.includes("Heart failure causes high mortality worldwide [@pmid99999]."));
   assert.equal(m._getState().manuscript.references.length, 3);
   if (m._getState().draftSyncPromise) await m._getState().draftSyncPromise;
-  assert.ok(puts.some((p) => p.method === "PUT" && p.path.endsWith("/manuscript/references")));
+  const refPutIdx = puts.findIndex((p) => p.method === "PUT" && p.path.endsWith("/manuscript/references"));
+  const secPutIdx = puts.findIndex((p) => p.method === "PUT" && p.path.endsWith("/manuscript/sections/introduction"));
+  assert.ok(refPutIdx >= 0 && secPutIdx >= 0 && refPutIdx < secPutIdx, "PUT /manuscript/references runs before section PUT");
+  const refSec = m._getState().manuscript.sections.find((s) => s.id === "references");
+  assert.ok(refSec && refSec.text.includes("PMID 99999.") && refSec.text.includes("doi:10.1136/heartjnl-2021-1."));
 
   const docxBytes = m._buildDocxBytes(m._getState().manuscript);
   const docxStr = Buffer.from(docxBytes).toString("utf8");
   assert.ok(docxStr.includes("Heart failure causes high mortality worldwide [3]."), "DOCX resolves in-text citation to [3]");
   assert.ok(docxStr.includes("1. Chicco D, Jurman G."), "DOCX contains numbered References section");
   assert.ok(docxStr.includes("3. Jones B. Heart. 2021;107:10-15. PMID 99999."));
+
+  // Verify sectionSidebarItems for a Case Series project with pre-existing Results section includes CARE sections & primary hints
+  const csSidebar = m._sectionSidebarItems(
+    { sections: [{ id: "results", heading: "Results", text: "n = 5" }] },
+    { studyType: "Case series" }
+  );
+  assert.ok(csSidebar.some((s) => s.id === "casePresentation"), "Case Series sidebar keeps Case Presentation");
+  const csRes = csSidebar.find((s) => s.id === "results");
+  assert.ok(csRes && /Participant characteristics/.test(csRes.hint), "Case Series Results uses primary hint, not SR hint");
 });
 
 test("SMD_redactPHI preserves valid DOIs and PMIDs while still redacting phone numbers", () => {

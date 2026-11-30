@@ -1810,23 +1810,30 @@
 
   function headingAliasNeedles(item) {
     var tk = normKey(item && item.topic);
-    if (!tk) return [];
-    if (tk.indexOf("patient information") !== -1 || tk.indexOf("clinical finding") !== -1 ||
-        tk.indexOf("diagnostic") !== -1 || tk.indexOf("therapeutic") !== -1 ||
-        tk.indexOf("follow up") !== -1) {
-      return ["patient information", "case presentation", "case report", "clinical findings"];
-    }
-    if (tk.indexOf("timeline") !== -1) return ["timeline", "clinical timeline"];
-    if (tk.indexOf("introduction") !== -1 || tk.indexOf("background") !== -1 || tk.indexOf("rationale") !== -1) {
-      return ["introduction", "background", "rationale"];
-    }
-    if (tk.indexOf("abstract") !== -1) return ["abstract"];
-    if (tk.indexOf("discussion") !== -1 || tk.indexOf("take home") !== -1 || tk.indexOf("conclusion") !== -1 ||
+    var sk = normKey(item && item.section);
+    if (!tk && !sk) return [];
+    if (tk.indexOf("keyword") !== -1) return ["keywords", "title and keywords", "title and abstract"];
+    if (sk.indexOf("discussion") !== -1 || tk.indexOf("discussion") !== -1 ||
+        tk.indexOf("take home") !== -1 || tk.indexOf("conclusion") !== -1 ||
         tk.indexOf("key result") !== -1 || tk.indexOf("limitation") !== -1 ||
         tk.indexOf("interpretation") !== -1 || tk.indexOf("generalisability") !== -1 ||
         tk.indexOf("generalizability") !== -1) {
       return ["discussion", "conclusion"];
     }
+    if (sk.indexOf("patient information") !== -1 || sk.indexOf("clinical finding") !== -1 ||
+        sk.indexOf("diagnostic") !== -1 || sk.indexOf("therapeutic") !== -1 ||
+        sk.indexOf("follow up") !== -1 ||
+        tk.indexOf("patient information") !== -1 || tk.indexOf("clinical finding") !== -1 ||
+        tk.indexOf("diagnostic") !== -1 || tk.indexOf("therapeutic") !== -1 ||
+        tk.indexOf("follow up") !== -1) {
+      return ["patient information", "case presentation", "case report", "clinical findings"];
+    }
+    if (tk.indexOf("timeline") !== -1 || sk.indexOf("timeline") !== -1) return ["timeline", "clinical timeline"];
+    if (sk.indexOf("introduction") !== -1 || tk.indexOf("introduction") !== -1 ||
+        tk.indexOf("background") !== -1 || tk.indexOf("rationale") !== -1) {
+      return ["introduction", "background", "rationale"];
+    }
+    if (tk.indexOf("abstract") !== -1 || sk.indexOf("abstract") !== -1) return ["abstract"];
     if (tk.indexOf("study design") !== -1 || tk.indexOf("sample size") !== -1 || tk.indexOf("study size") !== -1 ||
         tk.indexOf("statistical") !== -1 || tk.indexOf("setting") !== -1 || tk.indexOf("variable") !== -1 ||
         tk.indexOf("data source") !== -1) {
@@ -1929,9 +1936,12 @@
       packed = fillStrobeItem(view, item);
       if (packed) return finish(view, item, packed);
     }
+    entered = manualText(view, item.num);
+    if (entered) {
+      return finish(view, item, pack("manual", entered, ["Researcher entry."]));
+    }
     if (item.projectField === "manual") {
-      entered = manualText(view, item.num);
-      return finish(view, item, pack("manual", entered, entered ? ["Researcher entry."] : ["Researcher entry is still open."]));
+      return finish(view, item, pack("manual", "", ["Researcher entry is still open."]));
     }
     if (!FIELDS[item.projectField]) {
       return finish(view, item, pack("missing", "", ["This item is not mapped to a project field."]));
