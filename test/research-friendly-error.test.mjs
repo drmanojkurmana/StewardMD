@@ -51,6 +51,8 @@ ok("bare 403 maps like not_member", F({ status: 403 }).action === "back");
 }
 ok("SocketTimeoutException code maps to taking longer", F({ code: "SocketTimeoutException" }).message === "MaiK is taking longer than usual. Try again.");
 ok("status 504 maps to taking longer", F({ status: 504 }).message === "MaiK is taking longer than usual. Try again.");
+ok("status 524 maps to taking longer", F({ status: 524 }).message === "MaiK is taking longer than usual. Try again.");
+ok("http_524 code maps to taking longer", F({ code: "http_524" }).message === "MaiK is taking longer than usual. Try again.");
 ok("status 408 maps to taking longer", F({ status: 408 }).message === "MaiK is taking longer than usual. Try again.");
 ok("java.net.SocketTimeoutException message maps to taking longer", F({ message: "java.net.SocketTimeoutException: timeout" }).message === "MaiK is taking longer than usual. Try again.");
 {

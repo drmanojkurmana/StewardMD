@@ -526,9 +526,11 @@
       '. Indian data: ' + (ev.india == null ? "not checked" : (ev.india > 0 ? "found (" + ev.india + ")" : "not found")) + '.</p>');
     h.push('<p class="rmd-topic-small">' + (ev.pmidCheck === "pubmed"
       ? "Each PMID was confirmed in PubMed and Europe PMC."
-      : (ev.pubmedChecked && ev.pubmedHits != null && ev.pubmedHits < (ev.papers || []).length
-        ? "PubMed confirmed " + ev.pubmedHits + " of " + (ev.papers || []).length + " PMIDs. Check the rest in PubMed before you cite them."
-        : "PMIDs came from Europe PMC; the PubMed check was unavailable, so confirm them before you cite them.")) + '</p>');
+      : (ev.pmidCheck === "pubmed_only"
+        ? "Each PMID was confirmed in PubMed (Europe PMC was unavailable)."
+        : (ev.pubmedChecked && ev.pubmedHits != null && ev.pubmedHits < (ev.papers || []).length
+          ? "PubMed confirmed " + ev.pubmedHits + " of " + (ev.papers || []).length + " PMIDs. Check the rest in PubMed before you cite them."
+          : "PMIDs came from Europe PMC; the PubMed check was unavailable, so confirm them before you cite them."))) + '</p>');
     var papers = ev.papers || [];
     if (papers.length) {
       h.push('<p class="rmd-topic-small"><strong>Reading list (' + papers.length + ' paper' +

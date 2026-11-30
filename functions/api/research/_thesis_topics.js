@@ -12,7 +12,10 @@
 import sampleSize from "../../../research-samplesize.js";
 import { runUserAi, extractJson } from "./_suggest.js";
 import { countAndTop } from "./_connectors/europepmc.js";
-import { fetchRecords as pubmedSummaries } from "./_connectors/pubmed.js";
+import {
+  countAndTop as pubmedCountAndTop,
+  fetchRecords as pubmedSummaries,
+} from "./_connectors/pubmed.js";
 import { JOURNALS_CATALOGUE } from "./_journals.js";
 
 const MAX_TOPICS = 5;
@@ -374,18 +377,34 @@ export function relevantRecords(query, records) {
   return scored.map((x) => x.r);
 }
 
+function cleanTitle(s) {
+  return str(s, 300).replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+}
+
 function paperOf(r) {
-  const pmid = String((r && r.pmid) || "").trim();
+  if (!r || typeof r !== "object") return null;
+  const pmid = String(r.pmid || r.uid || "").trim();
   if (!pmid) return null;
-  const year = parseInt(r.pubYear, 10);
-  const authors = String(r.authorString || "").split(",").map((s) => s.trim()).filter(Boolean);
-  const title = str(r.title, 300).replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const isPubmed = !r.pmid && !!r.uid;
+  let year = parseInt(r.pubYear, 10);
+  if (!Number.isFinite(year) && isPubmed) {
+    const ym = String(r.pubdate || r.epubdate || "").match(/[0-9]{4}/);
+    if (ym) year = parseInt(ym[0], 10);
+  }
+  const authors = Array.isArray(r.authors)
+    ? r.authors.map((a) => String((a && a.name) || "").trim()).filter(Boolean)
+    : String(r.authorString || "").split(",").map((s) => s.trim()).filter(Boolean);
+  let doi = str(r.doi, 120);
+  if (!doi && isPubmed && Array.isArray(r.articleids)) {
+    const hit = r.articleids.find((a) => a && a.idtype === "doi");
+    if (hit) doi = str(hit.value, 120);
+  }
   return {
     pmid,
-    title: title || "Untitled record",
-    journal: str(r.journalTitle, 120),
+    title: cleanTitle(r.title) || "Untitled record",
+    journal: str(r.journalTitle || r.source || r.fulljournalname, 120),
     year: Number.isFinite(year) ? year : null,
-    doi: str(r.doi, 120),
+    doi: doi.replace(/[.,;]+$/, ""),
     authors: authors.slice(0, 3),
   };
 }
@@ -429,9 +448,19 @@ function cleanTopic(raw) {
 function epmcOpts(env) {
   return {
     contactEmail: env.RESEARCH_CONTACT_EMAIL,
-    timeoutMs: 15000,
-    maxRetries: 2,
-    deadline: Date.now() + 45000,
+    timeoutMs: 6000,
+    maxRetries: 1,
+    deadline: Date.now() + 12000,
+  };
+}
+
+function pmOpts(env) {
+  return {
+    env,
+    contactEmail: env.RESEARCH_CONTACT_EMAIL,
+    timeoutMs: 10000,
+    maxRetries: 1,
+    deadline: Date.now() + 20000,
   };
 }
 
@@ -453,16 +482,10 @@ export function verifyPapersAgainstPubmed(papers, records) {
   return { papers: out, hits };
 }
 
-async function checkPubmed(papers, env) {
+async function checkPubmed(papers, env, pmFetch = pubmedSummaries) {
   if (!papers.length) return { papers, hits: 0, checked: false, source: "europepmc" };
   try {
-    const recs = await pubmedSummaries(papers.map((p) => p.pmid), {
-      env,
-      contactEmail: env.RESEARCH_CONTACT_EMAIL,
-      timeoutMs: 12000,
-      maxRetries: 1,
-      deadline: Date.now() + 20000,
-    });
+    const recs = await pmFetch(papers.map((p) => p.pmid), pmOpts(env));
     const checked = verifyPapersAgainstPubmed(papers, recs);
     return {
       papers: checked.papers,
@@ -482,34 +505,86 @@ async function checkPubmed(papers, env) {
   }
 }
 
-export async function checkLiterature(topic, env) {
-  const opts = epmcOpts(env);
-  const recentFrom = new Date(Date.now() - 5 * 365.25 * 24 * 3600 * 1000).toISOString().slice(0, 10);
-  let total = null;
-  let last5 = null;
-  let india = null;
-  let records = [];
-  try {
-    const head = await countAndTop(topic.searchQuery, {}, opts, 10);
-    total = head.totalCount;
-    records = relevantRecords(topic.searchQuery, head.records);
-  } catch (e) {
-    return null;
-  }
-  try {
-    last5 = (await countAndTop(topic.searchQuery, { dateFrom: recentFrom }, opts, 1)).totalCount;
-  } catch (e) { last5 = null; }
-  try {
-    india = (await countAndTop(topic.searchQuery + ' AND AFF:"India"', {}, opts, 1)).totalCount;
-  } catch (e) { india = null; }
+function takePapers(records) {
   const papers = [];
   const seen = {};
-  for (const r of records) {
+  for (const r of records || []) {
     const p = paperOf(r);
     if (p && !seen[p.pmid]) { seen[p.pmid] = true; papers.push(p); }
     if (papers.length >= 3) break;
   }
-  const pubmed = await checkPubmed(papers, env);
+  return papers;
+}
+
+export async function checkLiterature(topic, env, state = {}, io = {}) {
+  const epmc = io.epmcCountAndTop || countAndTop;
+  const pm = io.pmCountAndTop || pubmedCountAndTop;
+  const pmFetch = io.pmSummaries || pubmedSummaries;
+  const recentFrom = new Date(Date.now() - 5 * 365.25 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+  let total = null;
+  let last5 = null;
+  let india = null;
+  let epmcFailed = !!(state && state.epmcDown);
+  let records = [];
+
+  if (!epmcFailed) {
+    const opts = epmcOpts(env);
+    try {
+      const head = await epmc(topic.searchQuery, {}, opts, 10);
+      total = head.totalCount;
+      records = relevantRecords(topic.searchQuery, head.records);
+      if (records.length >= MIN_PAPERS) {
+        try {
+          last5 = (await epmc(topic.searchQuery, { dateFrom: recentFrom }, epmcOpts(env), 1)).totalCount;
+        } catch (e) { last5 = null; }
+        try {
+          india = (await epmc(topic.searchQuery + ' AND AFF:"India"', {}, epmcOpts(env), 1)).totalCount;
+        } catch (e) { india = null; }
+        const papers = takePapers(records);
+        const pubmed = await checkPubmed(papers, env, pmFetch);
+        return {
+          total, last5, india,
+          papers: pubmed.papers,
+          pmidCheck: pubmed.source,
+          pubmedChecked: pubmed.checked,
+          pubmedHits: pubmed.hits,
+        };
+      }
+    } catch (e) {
+      epmcFailed = true;
+      if (state && typeof state === "object") state.epmcDown = true;
+    }
+  }
+
+  /* Fallback to PubMed esearch + esummary when Europe PMC is unreachable or
+   * its top-10 ranking lacked enough title-matching papers. */
+  try {
+    const pmHead = await pm(topic.searchQuery, {}, pmOpts(env), 10);
+    const pmRecords = relevantRecords(topic.searchQuery, pmHead.records);
+    const pmPapers = takePapers(pmRecords);
+    if (pmPapers.length >= MIN_PAPERS || epmcFailed) {
+      total = pmHead.totalCount;
+      try {
+        last5 = (await pm(topic.searchQuery, { dateFrom: recentFrom }, pmOpts(env), 0)).totalCount;
+      } catch (e) { last5 = null; }
+      try {
+        india = (await pm(topic.searchQuery + " AND India[Affiliation]", {}, pmOpts(env), 0)).totalCount;
+      } catch (e) { india = null; }
+      const checked = verifyPapersAgainstPubmed(pmPapers, pmRecords);
+      return {
+        total, last5, india,
+        papers: checked.papers,
+        pmidCheck: epmcFailed ? "pubmed_only" : "pubmed",
+        pubmedChecked: true,
+        pubmedHits: checked.hits,
+      };
+    }
+  } catch (e) {
+    if (epmcFailed) return null;
+  }
+
+  const papers = takePapers(records);
+  const pubmed = await checkPubmed(papers, env, pmFetch);
   return {
     total, last5, india,
     papers: pubmed.papers,
@@ -570,11 +645,12 @@ function needsResource(items, pattern) {
   return (items || []).some((x) => pattern.test(String(x || "")));
 }
 
-async function gradeCandidates(candidates, intake, check) {
+async function gradeCandidates(candidates, intake, check, litState) {
   const topics = [];
   const dropped = [];
+  const state = litState || {};
   for (const topic of candidates) {
-    const evidence = await check(topic);
+    const evidence = await check(topic, state);
     if (!evidence || evidence.papers.length < MIN_PAPERS) {
       dropped.push({ title: topic.title, reason: "Fewer than two verified PMIDs matched the search." });
       continue;
@@ -633,7 +709,7 @@ export async function refineVerifiedTopics(intake, topic, mode, newOutcome, deps
   const call = await deps.runAi(buildRefinePrompt(intake, topic, mode, newOutcome), deps.uuid("tpr_"));
   if (call.error) return { fatal: call.error };
   const cleaned = dedupeCandidates(topicsFromText(call.text), [topic.title]).slice(0, 2);
-  const graded = await gradeCandidates(cleaned, intake, deps.check);
+  const graded = await gradeCandidates(cleaned, intake, deps.check, deps.litState);
   return {
     topics: graded.topics,
     dropped: graded.dropped,
@@ -648,8 +724,9 @@ export async function generateVerifiedTopics(intake, deps) {
   const first = await deps.runAi(buildPrompt(intake), deps.uuid("tpc_"));
   if (first.error) return { fatal: first.error };
 
+  const litState = deps.litState || {};
   const cleaned = topicsFromText(first.text);
-  const graded = await gradeCandidates(cleaned, intake, deps.check);
+  const graded = await gradeCandidates(cleaned, intake, deps.check, litState);
   let topics = graded.topics;
   let dropped = graded.dropped;
   let passes = 1;
@@ -680,7 +757,7 @@ export async function generateVerifiedTopics(intake, deps) {
         cleaned.map((t) => t.title).concat(dropped.map((d) => d.title))
       );
       proposed += more.length;
-      const graded2 = await gradeCandidates(more, intake, deps.check);
+      const graded2 = await gradeCandidates(more, intake, deps.check, litState);
       topics = topics.concat(graded2.topics).slice(0, MAX_TOPICS);
       dropped = dropped.concat(graded2.dropped);
     }
@@ -725,7 +802,7 @@ export async function thesisTopics(ctx, body) {
     uuid: api.uuid,
     runAi: (prompt, callRef) =>
       runUserAi(ctx, projectId, "thesis_topics", AI_SYSTEM, prompt, callRef, aiOpts),
-    check: (topic) => checkLiterature(topic, env),
+    check: (topic, litState) => checkLiterature(topic, env, litState),
   });
   if (gen.fatal) return gen.fatal;
 
@@ -799,7 +876,7 @@ export async function refineThesisTopic(ctx, body) {
     uuid: api.uuid,
     runAi: (prompt, callRef) =>
       runUserAi(ctx, projectId, "thesis_refine", AI_SYSTEM, prompt, callRef, aiOpts),
-    check: (topic) => checkLiterature(topic, env),
+    check: (topic, litState) => checkLiterature(topic, env, litState),
   });
   if (gen.fatal) return gen.fatal;
   if (!gen.topics.length) {
