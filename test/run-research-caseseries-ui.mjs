@@ -164,7 +164,7 @@ try {
   ok(await until(`/Patients in this series/.test(document.querySelector('.rmd-casefile-screen').innerText)`, 5000), 'series mode shows the patient list');
   ok(await ev(`!!document.querySelector('[data-rmd-cf="addpatient"]')`), 'Add patient button present');
   ok(await ev(`!!document.querySelector('[data-rmd-cf="tochart"]')`), 'Turn into master chart button present');
-  ok(/Next:/.test(await text('.rmd-casefile-screen')), 'a plain Next line is shown');
+  ok(/Next:/.test((await text('#rmdStepBanner')) + ' ' + (await text('.rmd-casefile-screen'))), 'a plain Next line is shown');
   await shot('caseseries-phone-390-casefile');
 
   // 2. Four synthetic patients (no names, hospital numbers, addresses or phones).
