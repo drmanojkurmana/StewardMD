@@ -83,7 +83,9 @@ test("end to end: the follow-up is grounded on the previous topic and its doses 
   assert.equal(r.grounded, true);
   const plain = r.text.replace(/\*\*/g, "");   // emphasize() bolds drugs and doses for the renderer
   assert.match(plain, /Amlodipine 5 to 10 mg/); assert.match(plain, /Losartan 50 to 100 mg/);
-  assert.doesNotMatch(plain, /Atenolol/, "a dose for a drug the passage does not have is left out");
+  // One answer (owner 2026-11-30): a dose for a drug the passage does not have stays, but only under the own-knowledge heading.
+  const [book, own] = plain.split("From MaiK's own knowledge (not in your offline book):");
+  assert.doesNotMatch(book, /Atenolol/, "never in the book-backed part");
+  assert.match(own || "", /Atenolol/, "labelled as MaiK's own knowledge");
   assert.doesNotMatch(plain, /Left out:/, "the verdict no longer sits inside the clinical text (owner audit 2026-09-19)");
-  assert.equal(r.grounding.removed.length, 1, "it travels in result.grounding for the UI's meta line");
 });

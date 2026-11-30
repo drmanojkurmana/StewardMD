@@ -940,7 +940,18 @@
   // claims are left out unless the owner turns this on, and then they appear under their own heading,
   // never mixed into the Knowledge-Base-backed text.
   function generalKnowledgeAllowed() { try { return localStorage.getItem("smd_maik_general_knowledge") === "1"; } catch (e) { return false; } }
-  var GENERAL_HEAD = "Not in the StewardMD Knowledge Base (general model knowledge, unverified):";
+  var GENERAL_HEAD = "From MaiK's own knowledge (not in your offline book):";
+  var ABOUT_MATERIAL = /\b(reference material|provided (text|material|passages?|excerpts?|context)|the (evidence|passages?|excerpts?|context|retrieved \w+))\b/i;
+  /** An answer the book does not cover, as the model wrote it, minus any line the book contradicts. */
+  function ownAnswer(text, g) {
+    var clash = (g && g.claims || []).filter(function (c) { return c.status === "contradicted"; });
+    return String(text || "").split("\n").filter(function (ln) {
+      var l1 = ln.replace(/\s+/g, " ");
+      return !clash.some(function (c) { return l1.indexOf(c.text) !== -1; });
+    }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  // generalKnowledgeAllowed() (smd_maik_general_knowledge) is no longer read by the answer path: since the single-answer
+  // change the book-less part of an answer is always shown under GENERAL_HEAD.
   var NOT_CHECKED = "Not checked against the StewardMD Knowledge Base.";
   // The doctor never sees the reference material, so the answer never talks about it (owner, 2026-09-26:
   // "why is agent tell the passage yu sent is irrelavant?"). A gap is stated about the medicine.
@@ -1767,7 +1778,9 @@
     /** The claim-check options, shared by the live stream view and the final check. */
     function groundOpts(nerDrugs) {
       return {
-        allowGeneral: generalKnowledgeAllowed(), inlineRefs: true,
+        // ONE ANSWER (owner 2026-11-30: "just give passages which are closely related; if correct it will use that, or
+        // generate from its memory"): what the book does not cover stays, under its own heading, instead of forcing a rewrite.
+        allowGeneral: true, inlineRefs: true,
         drugs: nerDrugs,
         // The app's drug lexicon (drug-lexicon.js), so drugs the suffix rule cannot see (warfarin,
         // aspirin, hydralazine...) are checked too, and a bare "- Warfarin" bullet is a claim (T02).
@@ -1786,7 +1799,7 @@
         // tokens on every turn of a thread, so the engine can keep its KV and prefill only the rest.
         var parts = buildPromptParts(pkg, packId) || { history: "", question: prompt };
         prompt = parts.history + "Reference material from the StewardMD Knowledge Base:\n" + grounding.evidenceText +
-          "\n\nUsing the reference material above where it applies, answer:\n" + parts.question;
+          "\n\nUse the reference material above where it answers the question. Where it does not, answer from your own medical knowledge. Answer:\n" + parts.question;
       }
       // Retry-after-blank: nudge the model out of the deliberation attractor it fell into.
       if (opts && opts.nudge) prompt += "\nGive the final answer directly, no deliberation.";
@@ -1817,7 +1830,9 @@
           _doneSrc = done;
           try {
             var gs = _Gs.groundAnswer(done, grounding.passages, pkg && pkg.question, groundOpts(null));
-            _doneShown = gs.text + (gs.general ? "\n\n" + GENERAL_HEAD + "\n" + gs.general : "");
+            // Same shape as the final answer, so the screen never switches form at the end (one answer, owner 2026-11-30).
+            _doneShown = gs.verdict === "ungrounded" ? (ownAnswer(done, gs) ? GENERAL_HEAD + "\n\n" + ownAnswer(done, gs) : "")
+              : gs.text + (gs.general ? "\n\n" + GENERAL_HEAD + "\n" + gs.general : "");
           } catch (e) { _doneShown = ""; }
         }
         return _doneShown + (part ? (_doneShown ? "\n" : "") + part : "");
@@ -1992,13 +2007,19 @@
         // retrieval, not an answer, so re-ask ONCE with no reference material: the model answers
         // from its own weights, marked ungrounded, no gate, no source line (the banner already says
         // "AI-generated, no sources").
-        if (grounding && !images.length && !(opts && opts._ungrounded) && NO_COVERAGE.test(text)) {
-          return retry({ _ungrounded: true, pack: packId, _grounding: null });
-        }
+        // No re-ask any more (owner 2026-11-30: one answer, never two): the prompt already tells the model to answer from its
+        // own knowledge where the book is silent. A "not covered" sentence is talk about the material and is scrubbed below.
         // No talk about the reference material (see METATALK). An answer that was ONLY that talk ("the
         // retrieved passages discuss a different condition") is the same retrieval miss as above.
         var clean = METATALK.scrub(text);
-        if (!clean.replace(/\s+/g, "")) {
+        // A "not covered in the material" sentence is a verdict on the search, not medicine: it counts as nothing.
+        // So is a sentence about the material itself ("the evidence covers diverticular disease"). First, grounded try only.
+        var substance = (grounding && !(opts && opts._ungrounded))
+          ? (clean.match(/[^.!?\n]+[.!?]*/g) || []).filter(function (st) { return !NO_COVERAGE.test(st) && !ABOUT_MATERIAL.test(st); }).join(" ")
+          : clean;
+        // The one re-ask left: the first try produced NOTHING usable (only talk about the material), so the doctor would
+        // otherwise get an error. Never when the first try had real content: that is one answer, kept.
+        if (!substance.replace(/\s+/g, "")) {
           if (grounding && !images.length && !(opts && opts._ungrounded)) return retry({ _ungrounded: true, pack: packId, _grounding: null });
           return { error: EMPTY_ANSWER };
         }
@@ -2036,15 +2057,11 @@
             }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
             if (!text) return { error: EMPTY_ANSWER };
           } else if (g.verdict === "ungrounded") {
-            if (!(opts && opts._regen)) {
-              // Constrained to the SAME passages, so the regenerated answer is claim-checked too (T57).
-              return retry({ _regen: true, temperature: 0.2, pack: packId, _grounding: grounding });
-            }
-            var pass0 = grounding.passages[0]; quotedPassage = true;
-            var shown0 = cleanPassage(pass0.text);
-            if (shown0.length > 700) shown0 = shown0.slice(0, 700).replace(/\s+\S*$/, "") + "…";
-            text = "The on-device model's answer could not be verified against the StewardMD Knowledge Base " +
-              "(none of its statements were supported there). Here is the reference passage on this topic instead:\n\n" + shown0;
+            // Nothing in the answer is in the book: it is MaiK's own answer. Shown once, as written, under the own-knowledge
+            // heading, minus any line the book CONTRADICTS (a different dose for that drug). No rewrite, no passage swap.
+            var own = ownAnswer(text, g);
+            if (!own) return { error: EMPTY_ANSWER };
+            text = GENERAL_HEAD + "\n\n" + own;
           } else {
             text = g.text;
             if (g.general) text += "\n\n" + GENERAL_HEAD + "\n" + g.general;
