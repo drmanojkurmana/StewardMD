@@ -122,6 +122,26 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of skin cancer."
+    },
+    {
+      "id": "skin_cancer-basal-cell-carcinoma-bcc-total-management",
+      "title": "Basal Cell Carcinoma (BCC) Total Management",
+      "page": "/kb/pathways/basal-cell-carcinoma-bcc-total-management.html"
+    },
+    {
+      "id": "skin_cancer-cutaneous-squamous-cell-carcinoma-cscc-total-management",
+      "title": "Cutaneous Squamous Cell Carcinoma (cSCC) Total Management",
+      "page": "/kb/pathways/cutaneous-squamous-cell-carcinoma-cscc-total-management.html"
+    },
+    {
+      "id": "skin_cancer-cutaneous-melanoma-total-management-decision-tree",
+      "title": "Cutaneous Melanoma Total Management Decision Tree",
+      "page": "/kb/pathways/cutaneous-melanoma-total-management-decision-tree.html"
+    },
+    {
+      "id": "skin_cancer-merkel-cell-carcinoma-mcc-total-management",
+      "title": "Merkel Cell Carcinoma (MCC) Total Management",
+      "page": "/kb/pathways/merkel-cell-carcinoma-mcc-total-management.html"
     }
   ],
   "tables": [
@@ -274,8 +294,8 @@
             {
               "text": "Over 1.0 to 2.0 mm",
               "range": [
-                1.0,
-                2.0
+                1,
+                2
               ]
             },
             {
@@ -291,7 +311,7 @@
             {
               "text": "Over 4.0 mm",
               "op": ">",
-              "value": 4.0
+              "value": 4
             },
             {
               "text": "Thickest band, worst prognosis"
@@ -306,7 +326,7 @@
             {
               "text": "Recommended for Breslow 1.0 mm or more without palpable nodes",
               "op": ">=",
-              "value": 1.0
+              "value": 1
             },
             {
               "text": "Consider for 0.8 to 1.0 mm, or under 0.8 mm with ulceration"
