@@ -65,3 +65,35 @@ test("native book ranks and cites exactly like the JS Book on real questions", {
   assert.ok(n >= Math.min(N, 50), "too few questions checked: " + n);
   console.log(`parity: ${n} questions, ${cited} citations identical`);
 });
+
+const VEC = process.env.MAIK_NATIVE_VEC || path.join(HOME, "medgemma-train/lookup/guide1_out/maik-kb-guide1.vec-q8");
+test("native meaning search returns the same top rows and scores as maik-book-vec.js topRowsFor", { skip: !(fs.existsSync(CLI) && fs.existsSync(BOOK) && fs.existsSync(VEC + ".i8")) && "needs rust CLI + book + vectors" }, async () => {
+  const BV = require(path.join(ROOT, "kb/ai/maik-book-vec.js"));
+  let prefix = process.env.MAIK_NATIVE_PREFIX;
+  if (!prefix) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mbx-"));
+    prefix = path.join(dir, "book");
+    execFileSync(process.execPath, ["--max-old-space-size=12000", path.join(ROOT, "scripts/build-maik-book-native.mjs"), BOOK, prefix]);
+  }
+  const meta = JSON.parse(fs.readFileSync(VEC + ".json", "utf8"));
+  const buf = fs.readFileSync(VEC + ".i8"), vec = new Int8Array(buf.buffer, buf.byteOffset, buf.byteLength);
+  const dict = NB.parseDict(new Uint8Array(fs.readFileSync(prefix + ".mbd")).buffer);
+  const rowOk = (i) => dict.textLen[i] >= RAG.MIN_CHUNK;
+  const p = spawn(CLI, [prefix + ".mbx", BOOK, VEC + ".i8", String(meta.dims)], { stdio: ["pipe", "pipe", "inherit"] });
+  const rl = readline.createInterface({ input: p.stdout }), waiting = [];
+  rl.on("line", (l) => waiting.shift()(JSON.parse(l)));
+  const call = (o) => new Promise((res) => { waiting.push(res); p.stdin.write(JSON.stringify(o) + "\n"); });
+  let seed = 7; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648) - 0.5;
+  try {
+    for (let t = 0; t < 60; t++) {
+      // a real row's vector plus noise, unit length, rounded to float32 like the native embedder's output
+      const r = Math.floor((t * 1993) % meta.rows), q = new Array(meta.dims);
+      let nrm = 0;
+      for (let d = 0; d < meta.dims; d++) { q[d] = vec[r * meta.dims + d] / meta.scale + rnd() * 0.05; nrm += q[d] * q[d]; }
+      for (let d = 0; d < meta.dims; d++) q[d] = Math.fround(q[d] / Math.sqrt(nrm));
+      const want = BV.topRowsFor(q, vec, meta, 40, rowOk);
+      const got = await call({ op: "vec", req: { q, k: 40, scale: meta.scale } });
+      assert.deepEqual(got.hits, want, "vector ranking differs on query " + t);
+    }
+  } finally { p.kill(); }
+});

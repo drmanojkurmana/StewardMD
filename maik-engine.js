@@ -59,7 +59,7 @@
   var KEY_KB_ONCO = "smd_maik_kb_onco";      // "1" = book with the cancer notes (45 MB download)
   var KEY_BOOK_VEC = "smd_maik_book_vec";    // "1" = meaning search when the router names no disease
   // 481 = the 155 MB book + its 326 MB native search index (iPhone, rust/maik-book). The store reports the exact total.
-  var GUIDE_BOOK_MB = 481, GUIDE_VEC_MB = 92;
+  var GUIDE_BOOK_MB = 573, GUIDE_VEC_MB = 92;   // 573 on iPhone: book + native index + dictionary + vectors
   function guideMB() { var K = window.SMD_MAIK_KB_STORE; return (K && K.GUIDE && K.TOTAL_BYTES) ? Math.round(K.TOTAL_BYTES / 1e6) : GUIDE_BOOK_MB; }
   var KEY_KB_GUIDE = "smd_maik_kb_guide1";    // guideline + textbook book: "1" on, "0" off, absent = on while MAiK Clinical is active
 
@@ -1322,6 +1322,7 @@
     var guideLines = !guide ? "" : (KB && KB.GUIDE_NEEDS_UPDATE) ? '<div class="me-bookdl" style="margin:0 0 12px;padding:0 16px;font:500 12px/1.45 var(--sans,system-ui);color:#991b1b">Guidelines and textbooks need the latest app version from TestFlight. Until then MaiK reads the standard + cancer book.</div>' : dlLine("book", "Guideline book", guideMB(),
         !!(KB && KB.installedCached && KB.installedCached()), KB && KB.state ? KB.state() : null, !guideActive) +
       (!pack ? '<div class="me-bookdl" style="margin:0 0 12px;padding:0 16px;font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)">Meaning search needs the On-phone search pack (210 MB) from the model list above.</div>'
+        : (KB && KB.NATIVE) ? ""   // iPhone: the vectors are part of the guideline book download (Rust reads them from disk)
         : dlLine("vec", "Guideline search data", GUIDE_VEC_MB, !!(BV && BV.downloaded && BV.downloaded()), BV && BV.state ? BV.state() : null, !guideActive));
     var bookLine = (guide || !onc) ? "" : dlLine("book", "Cancer book", 45,
       !!(KB && KB.installedCached && KB.installedCached()), KB && KB.state ? KB.state() : null,
@@ -1349,7 +1350,7 @@
         (level === "onco" ? bookLine + row(KEY_BOOK_VEC, vec && canVec, "Search by meaning", vecSub, !canVec) + vecLine : "") +
         choice("guide", "Standard + cancer notes + guidelines and textbooks",
           "Adds Indian and international guidelines plus CMDT, DeVita, Nelson and API, searched by words and by meaning. About " +
-          GUIDE_BOOK_MB + " MB plus " + GUIDE_VEC_MB + " MB search data. Chosen automatically with MAiK Clinical. Applies after you restart the app.") +
+          guideMB() + " MB" + ((KB && KB.NATIVE) ? " including its search data" : " plus " + GUIDE_VEC_MB + " MB search data") + ". Chosen automatically with MAiK Clinical. Applies after you restart the app.") +
         (level === "guide" ? guideLines : "") +
       '</div>';
   }

@@ -1212,6 +1212,20 @@
     var s = String(t || ""), refs = (s.match(/\b\d{3,4}[tf]?\b(?!\s*(?:mg|mcg|µg|g|ml|l|mmol|meq|iu|units?|%|kg|cells|\/|mm|cm|mosm))/gi) || []).length;
     return refs >= 6 && refs >= s.length / 120;
   }
+  /* Shut the search down before the model writes (owner 2026-11-30: "MaiK runs after search and rag run is done ... it should
+   * shutdown and then maik model takes over"). Closes the Rust book maps (kb store) and frees the EmbeddingGemma model
+   * (Llama.releaseEmbed, app 2.1 (68)+; older builds reject, which is ignored). Never waits more than 1.5 s. */
+  function releaseSearch() {
+    var ps = [];
+    try { var K = window.SMD_MAIK_KB_STORE; if (K && K.releaseSearch) ps.push(K.releaseSearch()); } catch (e) {}
+    try {
+      var L = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Llama;
+      if (L && typeof L.releaseEmbed === "function") ps.push(Promise.resolve(L.releaseEmbed()).catch(function () {}));
+    } catch (e) {}
+    if (!ps.length) return Promise.resolve();
+    return Promise.race([Promise.all(ps).catch(function () {}), new Promise(function (r) { setTimeout(r, 1500); })]);
+  }
+
   /* What offline MaiK is doing, for the answer bubble (owner 2026-11-30: "confirm the user it is using the book or its memory").
    * home.js listens for "maik:local-status": {stage: "searching"} then {stage: "grounded", passages: n, guide: bool}. */
   function localStatus(d) {
@@ -1291,7 +1305,14 @@
     var useVec = (GUIDE || !rt.length) && !!(BV && BV.available());
     return KB.loadBook(RAG).then(function (bk) {
       if (!useVec) return [bk, null];
-      return BV.topRows(question, BV.POOL, bk.rowOk || bk.rows).then(function (d) { return [bk, d]; }, function () { return [bk, null]; });
+      // Native book (iOS guideline book): Rust searches the memory-mapped vectors; only the question is embedded here.
+      // vecTopP resolves null on an app build without native vectors, and the JS vectors take over.
+      var dense = bk.vecTopP
+        ? BV.queryVec(question).then(function (qv) {
+            return qv ? bk.vecTopP(qv, BV.POOL).then(function (d) { return d || BV.topRows(question, BV.POOL, bk.rowOk || bk.rows); }) : null;
+          })
+        : BV.topRows(question, BV.POOL, bk.rowOk || bk.rows);
+      return dense.then(function (d) { return [bk, d]; }, function () { return [bk, null]; });
     }).then(function (pair) {
       var bk = pair[0], dense = pair[1];
       var A = anchorsFor(bk, RAG, question);
@@ -1735,7 +1756,10 @@
       : Promise.all([retrieveGrounding(packId, ragQuestion(pkg), routerTopic(pkg), pkg), loadProtocols(), drugEvidence(pkg), refEvidence(pkg)])
           .then(function (r) { return withCurated(r[0], pkg, packId, r[1], r[2], r[3]); });
 
+    // One thing at a time (owner 2026-11-30): the search is finished here, so its tools leave memory before MaiK writes.
     return groundingP.then(function (grounding) {
+      return (_willSearch ? releaseSearch() : Promise.resolve()).then(function () { return grounding; });
+    }).then(function (grounding) {
     if (_willSearch && ragEligible(packId)) {
       var _n = (grounding && grounding.passages && grounding.passages.length) || 0, _K = (typeof window !== "undefined") && window.SMD_MAIK_KB_STORE;
       localStatus({ stage: "grounded", passages: _n, guide: !!(_K && _K.GUIDE) });

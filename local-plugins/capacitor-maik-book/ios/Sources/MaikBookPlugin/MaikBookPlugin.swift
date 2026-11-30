@@ -10,6 +10,8 @@ import MaikBookCore
  *   open({ mbx, book })  paths or file:// URIs   -> {}            (replaces any open book)
  *   search({ req })      JSON string             -> { json }      {"hits":[[score,row],...]}
  *   rows({ ids })        JSON string "[1,2]"     -> { json }      {"rows":["<json line>",...]}
+ *   openVec({ path, dims })                      -> {}            meaning-search int8 vectors, memory-mapped
+ *   vecSearch({ req })   JSON {q,k,scale}        -> { json }      {"hits":[[cosine,row],...]}
  *   close()
  * Every call runs on one serial background queue: searches never block the main thread and never overlap.
  */
@@ -21,6 +23,8 @@ public class MaikBookPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "open", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "search", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "rows", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openVec", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "vecSearch", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "close", returnType: CAPPluginReturnPromise)
     ]
 
@@ -69,6 +73,18 @@ public class MaikBookPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func search(_ call: CAPPluginCall) { run(call, key: "req") { h, s in mb_search(h, s) } }
 
     @objc func rows(_ call: CAPPluginCall) { run(call, key: "ids") { h, s in mb_rows(h, s) } }
+
+    @objc func openVec(_ call: CAPPluginCall) {
+        guard let path = call.getString("path"), let dims = call.getInt("dims") else { call.reject("path and dims are required"); return }
+        queue.async {
+            guard let h = self.handle else { call.reject("book not open"); return }
+            if let e = mb_open_vec(h, MaikBookPlugin.path(path), UInt32(dims)) {
+                let msg = String(cString: e); mb_free(e); call.reject(msg)
+            } else { call.resolve() }
+        }
+    }
+
+    @objc func vecSearch(_ call: CAPPluginCall) { run(call, key: "req") { h, s in mb_vec_search(h, s) } }
 
     @objc func close(_ call: CAPPluginCall) {
         queue.async { self.closeHandle(); call.resolve() }
