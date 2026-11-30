@@ -931,6 +931,14 @@
    * status/bar hooks; the small files get hidden status hooks so the patcher does not mistake their
    * updates for "section gone" and unsubscribe. Its buttons use data-me-mlx, not data-me-actions, so
    * the patcher never swaps them for single-file ones. */
+  function mlxPackNames(M) {
+    if (!M || !M.hasMlx || !M.PACKS) return "";
+    var ids = (M.packIds ? M.packIds() : Object.keys(M.PACKS)).filter(function (pid) { return M.hasMlx(pid); });
+    var names = ids.map(function (pid) { return (M.PACKS[pid] && M.PACKS[pid].label) || pid; });
+    if (!names.length) return "";
+    if (names.length === 1) return names[0];
+    return names.slice(0, -1).join(", ") + " or " + names[names.length - 1];
+  }
   function mlxRowHTML() {
     var M = window.SMD_MAIK_MODELS;
     if (!M || !M.mlxEnabled) return "";
@@ -939,12 +947,13 @@
     // capacitor-mlx, default off. A tester turns it on here; nobody else is ever moved to MLX.
     if (!on && !(M.mlxAvailable && M.mlxAvailable())) return "";
     var id = M.activePack ? M.activePack() : PACK_ID;
+    var names = mlxPackNames(M);
     var sw = '<div class="smd-nav-row">' +
         '<div class="smd-nav-rl">' +
           '<div class="smd-nav-lbl">Faster iPhone engine (Labs)</div>' +
           '<div class="smd-nav-sub">' + (on
             ? "On. Models with a faster engine download it below. The standard engine stays as the fallback."
-            : "Try a faster engine built for iPhone with MAiK Prime. Experimental, off by default.") + '</div>' +
+            : (names ? "Try a faster engine built for iPhone with " + esc(names) + ". " : "") + "Experimental, off by default.") + '</div>' +
         '</div>' +
         '<button class="smd-nav-sw' + (on ? " on" : "") + '" data-me-mlx="toggle" role="switch" aria-checked="' + on + '"' +
           ' aria-label="Faster iPhone engine"><span></span></button>' +
@@ -953,7 +962,7 @@
     if (!on) return head + '</div>';
     if (!M.hasMlx(id)) {
       return head + '<div style="font:500 12px/1.5 var(--sans,system-ui);color:var(--slate,#2d4356);margin-top:3px">' +
-        'Not available for the selected model. Select MAiK Prime to try it.</div></div>';
+        'Not available for the selected model.' + (names ? ' Select ' + esc(names) + ' to try it.' : '') + '</div></div>';
     }
     var main = M.mlxMainIdOf(id), st = M.state(main) || {}, ready = M.mlxInstalledCached(id);
     var size = M.fmtGB(M.mlxBytes(id));
