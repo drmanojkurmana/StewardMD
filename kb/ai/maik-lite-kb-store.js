@@ -31,11 +31,25 @@
     base: { name: "maik-lite-kb.jsonl", bytes: 37976783, rows: 42176,
             sha: "96b4504ac62dfa50d672913aa7d52fbdb5f949de0b52dc9aed2fd73e74be480b" },
     onco1: { name: "maik-lite-kb-onco1.jsonl", bytes: 44952641, rows: 55385,
-             sha: "9de2045d281fc05473b809401bd7dc2b3df9520505ab84c58be03d76dc5f4b43" }
+             sha: "9de2045d281fc05473b809401bd7dc2b3df9520505ab84c58be03d76dc5f4b43" },
+    // guide1 (2026-11-30): onco1's rows unchanged, then 64,266 section-aware chunks from Indian and international guidelines and
+    // four textbooks (CMDT 2025, DeVita, Nelson, API), near-duplicates merged. Searched with BM25 + EmbeddingGemma 2 vectors.
+    guide1: { name: "maik-kb-guide1.jsonl", bytes: 154827810, rows: 119651,
+              sha: "9842b4269611edaa9c3d24c91c87f43d6391e37396a26651b6725eb041bc8303" }
   };
   var FLAG_ONCO = "smd_maik_kb_onco";
   function oncoOn() { try { return localStorage.getItem(FLAG_ONCO) === "1"; } catch (e) { return false; } }
-  var BOOK = oncoOn() ? BOOKS.onco1 : BOOKS.base;
+  /* Guideline book: an explicit switch wins ("1" on, "0" off); with no switch it follows the active pack, so MAiK Clinical
+   * gets the hybrid guideline lookup it was tuned for without a separate step (owner 2026-11-30). */
+  var FLAG_GUIDE = "smd_maik_kb_guide1";
+  function guideOn() {
+    try {
+      var v = localStorage.getItem(FLAG_GUIDE);
+      if (v === "1" || v === "0") return v === "1";
+      return localStorage.getItem("stewardmd.maikPack") === "maik-clinical";
+    } catch (e) { return false; }
+  }
+  var BOOK = guideOn() ? BOOKS.guide1 : oncoOn() ? BOOKS.onco1 : BOOKS.base;
   var NAME = BOOK.name;
   var URL = "https://models.stewardmd.in/maik/" + BOOK.name;
   var BYTES = BOOK.bytes;           // exact, from the upload
@@ -292,6 +306,7 @@
     var F = fs();
     if (_book) return Promise.resolve(_book);
     if (_loading) return _loading;
+    setTimeout(emit, 0);   // listeners (the pack card's "Preparing the offline book") see loading() flip on
     _loading = ensure(onProgress).then(function () {
       // encoding REQUIRED: readFile defaults to base64 (as used deliberately in ensure()'s sha
       // check above), so without this every line failed JSON.parse silently and the book built
@@ -333,15 +348,25 @@
         try { return new RAG.Book(rows, cachedIdx); } catch (e) { return buildFresh(); }
       });
     }).then(function (book) {
-      _book = book; _loading = null;
+      _book = book; _loading = null; emit();
       return _book;
     }, function (e) {
-      _loading = null;
+      _loading = null; emit();
       throw e;
     });
     return _loading;
   }
+  /* Build the index in the background at app start or when an on-device pack is picked (owner 2026-11-30: no waiting on the
+   * first question). Never downloads: a book that is not on the phone stays a Settings download. Never rejects. */
+  function warm(RAG) {
+    if (_book || _loading) return _loading || Promise.resolve(_book);
+    if (!RAG || !installedCached()) return Promise.resolve(null);
+    return loadBook(RAG).catch(function () { return null; });
+  }
+  function ready() { return !!_book; }
+  function loading() { return !!_loading; }
 
   return { installedCached: installedCached, installed: installed, ensure: ensure, state: state,
-           subscribe: subscribe, loadBook: loadBook, BYTES: BYTES, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL };
+           subscribe: subscribe, loadBook: loadBook, warm: warm, ready: ready, loading: loading, BYTES: BYTES, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL,
+           GUIDE: BOOK === BOOKS.guide1, GUIDE_NAME: BOOKS.guide1.name, FLAG_GUIDE: FLAG_GUIDE };
 });

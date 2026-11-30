@@ -1212,6 +1212,42 @@
     var s = String(t || ""), refs = (s.match(/\b\d{3,4}[tf]?\b(?!\s*(?:mg|mcg|µg|g|ml|l|mmol|meq|iu|units?|%|kg|cells|\/|mm|cm|mosm))/gi) || []).length;
     return refs >= 6 && refs >= s.length / 120;
   }
+  /* Background book warm-up (owner 2026-11-30): parse + index the offline book (and load its meaning vectors) once, at app
+   * start or when an on-device pack is picked, so the first question does not pay the build. Only when MaiK answers on this
+   * phone with a pack that reads the book; cloud users never hold the book in memory. Never rejects. */
+  function warmBook() {
+    try {
+      var W = window, KB = W.SMD_MAIK_KB_STORE, RAG = W.SMD_MAIK_RAG, BV = W.SMD_MAIK_BOOK_VEC, E = W.SMD_MAIK_ENGINE;
+      if (!KB || !KB.warm || !RAG) return Promise.resolve(null);
+      if (!E || !E.effective || E.effective() !== "local") return Promise.resolve(null);   // only confirmed on-device use
+      if (!ragEligible(currentPack())) return Promise.resolve(null);
+      return KB.warm(RAG).then(function (b) {
+        if (b && BV && BV.available && BV.available() && BV.load) BV.load().catch(function () {});
+        return b;
+      });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  if (typeof window !== "undefined" && typeof setTimeout === "function") setTimeout(warmBook, 4000);
+
+  /* Keep the sentences of a passage that share the most words with the question, in their original order, up to cap
+   * chars (guideline book only: its chunks are ~1,700 chars, so the first 700 often missed the answer). */
+  function trimToQuestion(text, query, cap) {
+    text = String(text || "");
+    if (text.length <= cap) return text;
+    var qw = {}, sents = text.match(/[^.!?\n]+[.!?]*\s*/g) || [text];
+    String(query || "").toLowerCase().split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) qw[w] = 1; });
+    var scored = sents.map(function (st, i) {
+      var n = 0; st.toLowerCase().split(/[^a-z0-9]+/).forEach(function (w) { if (qw[w]) n++; });
+      return { i: i, n: n, s: st };
+    });
+    var pick = {}, used = 0;
+    scored.slice().sort(function (a, b) { return b.n - a.n || a.i - b.i; }).forEach(function (x) {
+      if (used + x.s.length <= cap) { pick[x.i] = 1; used += x.s.length; }
+    });
+    var out = scored.filter(function (x) { return pick[x.i]; }).map(function (x) { return x.s.trim(); }).join(" ");
+    return out || text.slice(0, cap);
+  }
+
   function retrieveGrounding(packId, question, topic, pkg) {
     if (!ragEligible(packId) || !question) return Promise.resolve(null);
     var RAG = (typeof window !== "undefined") && window.SMD_MAIK_RAG;
@@ -1222,7 +1258,10 @@
      * the router named no disease: measured, it lifts router-miss key points 49.0% -> 54.5% and
      * does nothing useful when the router matched. Any missing piece yields null = keyword only. */
     var BV = (typeof window !== "undefined") && window.SMD_MAIK_BOOK_VEC;
-    var useVec = !rt.length && !!(BV && BV.available());
+    // Guideline book (KB.GUIDE, 2026-11-30): built for hybrid search, so meaning search always joins and more, shorter
+    // passages fill the evidence (5 x <=600 chars, each trimmed to its most relevant sentences: ~800 tokens).
+    var GUIDE = !!KB.GUIDE, TK = GUIDE ? 5 : RAG.TOPK;   // owner 'make them faster': 5 x 600 chars (~800 tokens)
+    var useVec = (GUIDE || !rt.length) && !!(BV && BV.available());
     return KB.loadBook(RAG).then(function (bk) {
       if (!useVec) return [bk, null];
       return BV.topRows(question, BV.POOL, bk.rows).then(function (d) { return [bk, d]; }, function () { return [bk, null]; });
@@ -1250,8 +1289,8 @@
       if (expansion.length) q += " " + expansion.slice(0, 4).join(" ");
       // Search wider than we keep: the relevant passages are often ranks 2-8 behind a glossary
       // chapter that matches every word. The rerank below is what picks from this pool.
-      var hits = dense ? BV.fuse(bk.search(q, BV.POOL), dense, RAG.TOPK * 4, RAG.MIN_SCORE)
-                       : bk.search(q, RAG.TOPK * 4);
+      var hits = dense ? BV.fuse(bk.search(q, BV.POOL), dense, TK * 4, RAG.MIN_SCORE)
+                       : bk.search(q, TK * 4);
       if (!hits.length || hits[0][0] < RAG.MIN_SCORE) return null;
       // A value question also searches its own words: the expansion ("valve") pushed the passage with
       // "target INR of 2.5-3.5" out of the pool. Value questions only, so other answers are unchanged.
@@ -1259,7 +1298,7 @@
       if (isValue && q !== question) {
         var have = {};
         hits.forEach(function (h) { have[h[1]] = 1; });
-        bk.search(question, RAG.TOPK * 4).forEach(function (h) { if (!have[h[1]]) hits.push(h); });
+        bk.search(question, TK * 4).forEach(function (h) { if (!have[h[1]]) hits.push(h); });
       }
       var cited = hits.map(function (h) {
         var p = bk.cite(h[1]);
@@ -1267,11 +1306,15 @@
       }).filter(function (c) { return !isIndexPage(c.p.text); });
       var kept = rerankPassages(cited, {
         anchors: anchors, expansion: expansion, mods: A.mods,
-        treat: TREAT_Q.test(question), value: isValue, topk: RAG.TOPK
+        treat: TREAT_Q.test(question), value: isValue, topk: TK
       });
       // Every candidate failed the floor: supported by neither an anchor nor RAG #1's vocabulary.
       if (!kept.length) return null;
-      var passages = kept.map(function (c) { c.p.text = cleanPassage(c.p.text); return c.p; });
+      var passages = kept.map(function (c) {
+        c.p.text = cleanPassage(c.p.text);
+        if (GUIDE) c.p.text = trimToQuestion(c.p.text, question + " " + anchors.join(" "), 600);
+        return c.p;
+      });
       /* SOURCE METADATA IN THE EVIDENCE (requirement 6). The heading travels with each passage so
        * the model can say which chapter a statement came from, and so maik-grounding.js can attach
        * a real citation to a surviving claim. Page numbers stay in the passage objects and out of
@@ -1283,7 +1326,7 @@
         // 700 chars INCLUDING the heading: the cap is a prefill budget, not a text length.
         return "[" + (n + 1) + "]" + headPart + " " + p.text.slice(0, Math.max(400, 700 - headPart.length - 1));
       }).join("\n\n");
-      return { evidenceText: evidenceText, passages: passages, RAG: RAG, anchors: anchors, expansion: expansion };
+      return { evidenceText: evidenceText, passages: passages, RAG: RAG, anchors: anchors, expansion: expansion, topk: TK };
     }).catch(function () { return null; });
   }
 
@@ -1612,7 +1655,7 @@
     if (!cur.length && !refPs.length) return g;
     var RAG = (g && g.RAG) || ((typeof window !== "undefined") && window.SMD_MAIK_RAG);
     if (!RAG) return g;
-    var cap = RAG.TOPK || 3, book = (g && g.passages) || [];
+    var cap = (g && g.topk) || RAG.TOPK || 3, book = (g && g.passages) || [];   // guideline book: its own wider cap
     // A treatment question with a curated regimen keeps BOTH curated passages (regimen + management
     // notes) and the best book passage: the book's second hit was usually an index page or an
     // unrelated chapter, while the notes carry fluids / vasopressors / monitoring (bench 2026-10-02).
@@ -3276,5 +3319,6 @@
     engine: function () { return _engine; }, engineFor: engineFor
   };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
+  API.warmBook = warmBook;
   if (typeof window !== "undefined") window.SMD_MAIK_LOCAL = API;
 })();

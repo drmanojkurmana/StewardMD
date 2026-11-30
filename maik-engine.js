@@ -58,6 +58,8 @@
   // kb/ai/maik-book-vec.js when the app starts, so a change applies on the next app start.
   var KEY_KB_ONCO = "smd_maik_kb_onco";      // "1" = book with the cancer notes (45 MB download)
   var KEY_BOOK_VEC = "smd_maik_book_vec";    // "1" = meaning search when the router names no disease
+  var GUIDE_BOOK_MB = 155, GUIDE_VEC_MB = 92;
+  var KEY_KB_GUIDE = "smd_maik_kb_guide1";    // guideline + textbook book: "1" on, "0" off, absent = on while MAiK Clinical is active
 
   function lget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -67,6 +69,9 @@
   function oncoBookOn() { return lget(KEY_KB_ONCO) === "1"; }
   function setOncoBook(on) { if (on) lset(KEY_KB_ONCO, "1"); else lrem(KEY_KB_ONCO); return oncoBookOn(); }
   function bookVecOn() { return lget(KEY_BOOK_VEC) === "1"; }
+  // Same rule as kb/ai/maik-lite-kb-store.js guideOn(): an explicit switch wins, else it follows MAiK Clinical.
+  function guideBookOn() { var v = lget(KEY_KB_GUIDE); return v === "1" || (v !== "0" && lget("stewardmd.maikPack") === "maik-clinical"); }
+  function setGuideBook(on) { lset(KEY_KB_GUIDE, on ? "1" : "0"); return guideBookOn(); }
   function setBookVec(on) { if (on) lset(KEY_BOOK_VEC, "1"); else lrem(KEY_BOOK_VEC); return bookVecOn(); }
   function searchPackReady() {
     try { var E = window.SMD_EMBED_LOCAL; return !!(E && E.packReady && E.packReady()); } catch (e) { return false; }
@@ -908,6 +913,7 @@
           '</div>' +
           '<div style="font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:4px">' + esc(meta) + '</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">' + chips + '</div>' +
+          bookPrepHTML(e === "local" && kbOn) +
           (fit && fit.reasons && fit.reasons.length ? '<div style="font:500 12px/1.5 var(--sans,system-ui);color:' + (fit.level === "no" ? "#991b1b" : "var(--yellow,#92620a)") + ';margin-top:8px">' + esc(fit.reasons.join(" ")) + '</div>' : "") +
           '<div data-me-device style="font:500 11.5px/1.5 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:8px">' + esc(devLine) + '</div>' +
         '</div>' +
@@ -1309,20 +1315,37 @@
           '<span data-me-bookst="' + kind + '" aria-live="polite" style="flex:1;min-width:0;font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)">' + txt + '</span>' +
           btn + '</div>';
     }
-    var KB = window.SMD_MAIK_KB_STORE, BV = window.SMD_MAIK_BOOK_VEC;
-    var bookLine = !onc ? "" : dlLine("book", "Cancer book", 45,
+    var KB = window.SMD_MAIK_KB_STORE, BV = window.SMD_MAIK_BOOK_VEC, guide = guideBookOn();
+    var guideActive = !!(KB && KB.GUIDE);
+    var guideLines = !guide ? "" : dlLine("book", "Guideline book", GUIDE_BOOK_MB,
+        !!(KB && KB.installedCached && KB.installedCached()), KB && KB.state ? KB.state() : null, !guideActive) +
+      (!pack ? '<div class="me-bookdl" style="margin:0 0 12px;padding:0 16px;font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)">Meaning search needs the On-phone search pack (210 MB) from the model list above.</div>'
+        : dlLine("vec", "Guideline search data", GUIDE_VEC_MB, !!(BV && BV.downloaded && BV.downloaded()), BV && BV.state ? BV.state() : null, !guideActive));
+    var bookLine = (guide || !onc) ? "" : dlLine("book", "Cancer book", 45,
       !!(KB && KB.installedCached && KB.installedCached()), KB && KB.state ? KB.state() : null,
       !(KB && KB.NAME === "maik-lite-kb-onco1.jsonl"));
     var vecLine = !(vec && canVec) ? "" : dlLine("vec", "Search data", 43,
       !!(BV && BV.downloaded && BV.downloaded()), BV && BV.state ? BV.state() : null,
       !(KB && KB.NAME === "maik-lite-kb-onco1.jsonl"));
-    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px">' +
-        row(KEY_KB_ONCO, onc, "Cancer knowledge in the offline book",
-          onc ? "The book includes 13,209 cancer notes: diagnosis, staging, treatment and trials. Applies after you restart the app."
-              : "Off: the standard book. On: adds 13,209 cancer notes, one 45 MB download, applies after you restart the app.", false) +
-        bookLine +
-        row(KEY_BOOK_VEC, vec && canVec, "Search by meaning", vecSub, !canVec) +
-        vecLine +
+    /* One choice, three levels (owner 2026-11-30: "arrange them correctly, remove nothing"). Each level includes the one above
+     * it; only the chosen book is downloaded. The old keys stay the source of truth, so every existing setting carries over. */
+    var level = guide ? "guide" : onc ? "onco" : "std";
+    function choice(val, label, sub) {
+      var on = level === val;
+      return '<div class="smd-nav-row">' +
+          '<div class="smd-nav-rl"><div class="smd-nav-lbl">' + label + '</div><div class="smd-nav-sub">' + sub + '</div></div>' +
+          '<button class="smd-nav-sw' + (on ? " on" : "") + '" data-me-booklevel="' + val + '" role="radio" aria-checked="' + on + '" aria-label="' + label + '"><span></span></button>' +
+        '</div>';
+    }
+    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px" role="radiogroup" aria-label="Book on this phone">' +
+        '<div class="smd-nav-sub" style="padding:12px 2px 4px;font-weight:600">Book on this phone (MaiK reads it before answering)</div>' +
+        choice("std", "Standard Knowledge Base", "The default book. Searched by words. No extra download.") +
+        choice("onco", "Standard + cancer notes", "Adds 13,209 cancer notes. One 45 MB download, applies after you restart the app.") +
+        (level === "onco" ? bookLine + row(KEY_BOOK_VEC, vec && canVec, "Search by meaning", vecSub, !canVec) + vecLine : "") +
+        choice("guide", "Standard + cancer notes + guidelines and textbooks",
+          "Adds Indian and international guidelines plus CMDT, DeVita, Nelson and API, searched by words and by meaning. About " +
+          GUIDE_BOOK_MB + " MB plus " + GUIDE_VEC_MB + " MB search data. Chosen automatically with MAiK Clinical. Applies after you restart the app.") +
+        (level === "guide" ? guideLines : "") +
       '</div>';
   }
 
@@ -1419,6 +1442,29 @@
     });
   }
 
+  /* "Preparing the offline book" on the answering pack's card while the background warm-up builds the index (owner 2026-11-30:
+   * an orb loading animation until it is ready, then ask). Uses the same Thinking Orbs as MaiK's buffering state. */
+  function bookPrepHTML(on) {
+    var KB = window.SMD_MAIK_KB_STORE;
+    if (!on || !KB || !KB.loading) return "";
+    var line = 'font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)';
+    if (KB.ready && KB.ready()) return '<div data-me-bookprep style="' + line + ';margin-top:8px">Offline book ready. Ask MaiK anything.</div>';
+    if (!KB.loading()) return "";
+    var orb = (window.ThinkingOrbs && window.ThinkingOrbs.getOrbClusterHTML) ? window.ThinkingOrbs.getOrbClusterHTML("Preparing the offline book", "") : "";
+    return '<div data-me-bookprep role="status" aria-live="polite" style="display:flex;align-items:center;gap:10px;margin-top:10px">' + orb +
+      '<span style="' + line + '">Preparing the offline book, about 20 seconds. You can ask once it is ready.</span></div>';
+  }
+  function warmSoon(root) {
+    var L = window.SMD_MAIK_LOCAL, KB = window.SMD_MAIK_KB_STORE;
+    if (!L || !L.warmBook) return;
+    var p = L.warmBook();
+    if (KB && KB.loading && KB.loading() && p && p.then) {
+      var seg = root && root.querySelector ? root.querySelector(".me-seg") : null;
+      if (seg) rerender(seg.querySelector("[data-me-opt]") || seg, root);
+      p.then(function () { var s2 = document.querySelector(".me-seg"); if (s2) rerender(s2.querySelector("[data-me-opt]") || s2, document); });
+    }
+  }
+
   function rerender(anchor, root) {
     var host = anchor && anchor.closest ? anchor.closest(".me-seg") : null;
     // A detached section was already replaced by the live patcher's own rerender (a delete emits
@@ -1438,6 +1484,7 @@
         if (want === "local" && !packInstalled()) { setPref(want); rerender(b, root); return startDownload(b, root); }
         setPref(want);
         rerender(b, root);
+        if (want === "local") warmSoon(root);
       });
     });
     root.querySelectorAll("[data-me-pack]").forEach(function (b) {
@@ -1445,6 +1492,7 @@
         var M = window.SMD_MAIK_MODELS;
         if (M && M.setActivePack) M.setActivePack(b.getAttribute("data-me-pack"));
         rerender(b, root);
+        warmSoon(root);
       });
     });
     // Knowledge Base link. rerender() redraws the row so the label flips Connected/Disconnected and
@@ -1459,7 +1507,7 @@
         var kind = b.getAttribute("data-me-bookdl"), KB = window.SMD_MAIK_KB_STORE, BV = window.SMD_MAIK_BOOK_VEC;
         var src = kind === "book" ? KB : BV;
         if (!src) return;
-        var label = kind === "book" ? "cancer book" : "search data";
+        var label = kind === "book" ? (KB && KB.GUIDE ? "guideline book" : "cancer book") : "search data";
         var stop = src.subscribe ? src.subscribe(function (st) {
           var el = document.querySelector('[data-me-bookst="' + kind + '"]');
           if (el && st && st.downloading) el.textContent = "Downloading " + label + ", " + Math.round((st.frac || 0) * 100) + "%";
@@ -1471,6 +1519,14 @@
         }, function () {
           toast("Download stopped. Tap Download to try again.");
         }).then(function () { if (stop) stop(); rerender(b, root); });
+      });
+    });
+    root.querySelectorAll("[data-me-booklevel]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-me-booklevel");
+        setGuideBook(v === "guide");
+        if (v === "std") { setOncoBook(false); setBookVec(false); } else if (v === "onco") setOncoBook(true);
+        rerender(b, root);
       });
     });
     root.querySelectorAll("[data-me-book]").forEach(function (b) {
