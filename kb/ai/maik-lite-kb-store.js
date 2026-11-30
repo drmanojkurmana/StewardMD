@@ -40,7 +40,11 @@
               // index and the book, so this book never builds in WebView memory (owner 2026-11-30: the JS build restarted the app).
               native: [
                 { name: "maik-kb-guide1.mbx", bytes: 317960438, sha: "3a5b2a682d22a1761ef3c818c3e5e623c42a9d1a2148c2f936e9afbcca0b4524" },
-                { name: "maik-kb-guide1.mbd", bytes: 8045472, sha: "ecf6e746718673a97ec23715c347912706c157118a630a61d983656f9cad23ca" }
+                { name: "maik-kb-guide1.mbd", bytes: 8045472, sha: "ecf6e746718673a97ec23715c347912706c157118a630a61d983656f9cad23ca" },
+                // Meaning-search vectors as a FILE the Rust core maps (owner 2026-11-30: bring the load down). Same bytes as
+                // maik-book-vec.js downloads into IndexedDB; on iOS they no longer sit in WebView memory.
+                { name: "maik-kb-guide1.vec-q8.i8", bytes: 91891968, sha: "12e012f9a9d21af256047efa8b75c912f717b102094631bd2f46d74b564f1c74",
+                  vec: { dims: 768, scale: 350.97271728515625 } }
               ] }
   };
   var FLAG_ONCO = "smd_maik_kb_onco";
@@ -329,26 +333,57 @@
   function fileUrl(F, name) {
     return F.getUri({ path: relPath(name), directory: DIR }).then(function (u) { return u.uri; });
   }
+  /* The Rust core holds the book, its index and the meaning-search vectors as memory maps. releaseSearch() closes them once
+   * a question's passages are chosen (owner 2026-11-30: "only one run at a time": search, then shut down, then MaiK writes);
+   * the next search reopens them (a few ms: the files stay in the OS file cache). */
+  var _open = null, _vecOk = false;
+  function openNative() {
+    if (_open) return _open;
+    var F = fs(), P = capP().Plugins.MaikBook, mbx = BOOK.native[0].name, vf = BOOK.native[2];
+    _open = Promise.all([fileUrl(F, BOOK.name), fileUrl(F, mbx), vf ? fileUrl(F, vf.name) : null]).then(function (u) {
+      return P.open({ book: u[0], mbx: u[1] }).then(function () {
+        if (!u[2] || !P.openVec) { _vecOk = false; return; }
+        // 2.1 (67) has no openVec: meaning search then stays on maik-book-vec.js
+        return P.openVec({ path: u[2], dims: vf.vec.dims }).then(function () { _vecOk = true; }, function () { _vecOk = false; });
+      });
+    });
+    _open.catch(function () { _open = null; });
+    return _open;
+  }
+  function releaseSearch() {
+    var c = capP(), P = c && c.Plugins && c.Plugins.MaikBook;
+    if (!NATIVE || !P || !_open) return Promise.resolve();
+    var was = _open; _open = null;
+    return was.then(function () { return P.close(); }).catch(function () {});
+  }
   function loadNative(RAG) {
     var F = fs(), c = capP(), P = c.Plugins.MaikBook, NB = (typeof window !== "undefined") && window.SMD_MAIK_BOOK_NATIVE;
     if (!NB) return Promise.reject(new Error("native book module missing"));
-    var mbx = BOOK.native[0].name, mbd = BOOK.native[1].name;
-    return Promise.all([fileUrl(F, BOOK.name), fileUrl(F, mbx), fileUrl(F, mbd)]).then(function (u) {
-      return P.open({ book: u[0], mbx: u[1] }).then(function () {
-        return fetch(c.convertFileSrc(u[2])).then(function (r) { if (!r.ok) throw new Error("dictionary " + r.status); return r.arrayBuffer(); });
-      });
+    var mbd = BOOK.native[1].name, vf = BOOK.native[2];
+    return openNative().then(function () { return fileUrl(F, mbd); }).then(function (u) {
+      return fetch(c.convertFileSrc(u)).then(function (r) { if (!r.ok) throw new Error("dictionary " + r.status); return r.arrayBuffer(); });
     }).then(function (ab) {
       function call(m, key, arg) {
-        var o = {}; o[key] = JSON.stringify(arg);
-        return P[m](o).then(function (r) { var j = JSON.parse(r.json); if (j.error) throw new Error(j.error); return j; });
+        return openNative().then(function () {
+          var o = {}; o[key] = JSON.stringify(arg);
+          return P[m](o);
+        }).then(function (r) { var j = JSON.parse(r.json); if (j.error) throw new Error(j.error); return j; });
       }
       var be = {
         search: function (req) { return call("search", "req", req).then(function (j) { return j.hits; }); },
-        rows: function (ids) { return call("rows", "ids", ids).then(function (j) { return j.rows; }); }
+        rows: function (ids) { return call("rows", "ids", ids).then(function (j) { return j.rows; }); },
+        // null when this app build cannot search vectors natively (caller falls back to maik-book-vec.js)
+        vec: function (qv, k) {
+          return openNative().then(function () {
+            if (!_vecOk) return null;
+            return call("vecSearch", "req", { q: Array.prototype.slice.call(qv), k: k, scale: vf.vec.scale }).then(function (j) { return j.hits; });
+          });
+        }
       };
       return new NB.NativeBook(NB.parseDict(ab), be, RAG);
     });
   }
+
 
   var _book = null;
   var _loading = null;
@@ -460,6 +495,6 @@
   function retryGuide() { lrem(CRASHED); }
 
   return { installedCached: installedCached, installed: installed, ensure: ensure, state: state,
-           subscribe: subscribe, loadBook: loadBook, warm: warm, ready: ready, loading: loading, lastError: lastError, BYTES: BYTES, TOTAL_BYTES: TOTAL_BYTES, NATIVE: NATIVE, GUIDE_NEEDS_UPDATE: GUIDE_NEEDS_UPDATE, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL,
+           subscribe: subscribe, loadBook: loadBook, releaseSearch: releaseSearch, warm: warm, ready: ready, loading: loading, lastError: lastError, BYTES: BYTES, TOTAL_BYTES: TOTAL_BYTES, NATIVE: NATIVE, GUIDE_NEEDS_UPDATE: GUIDE_NEEDS_UPDATE, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL,
            GUIDE: BOOK === BOOKS.guide1, GUIDE_CRASHED: WANT_GUIDE && GUIDE_CRASHED, retryGuide: retryGuide, GUIDE_NAME: BOOKS.guide1.name, FLAG_GUIDE: FLAG_GUIDE };
 });

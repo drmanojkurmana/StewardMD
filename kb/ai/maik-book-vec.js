@@ -156,6 +156,13 @@
     }).catch(function () { return null; });
   }
 
+  /** The question's embedding only (the native book searches the vectors itself, kb/ai/maik-book-native.js). */
+  function queryVec(question, opt) {
+    if (!available() && !(opt && opt.force)) return Promise.resolve(null);
+    var E = (opt && opt.embedder) || embedder();
+    return E.embedText(String(question || "")).then(function (qv) { return (qv && qv.length === DIMS) ? qv : null; }, function () { return null; });
+  }
+
   /** Reciprocal-rank fusion of the keyword pool and the dense pool, in Book.search's [score, row]
    * shape. Keyword hits keep their own score; dense-only rows get a keyword-scale score so the
    * MIN_SCORE gate and the rerank downstream treat them like any other candidate. */
@@ -175,5 +182,5 @@
 
   return { FLAG: FLAG, DIMS: DIMS, POOL: POOL, BYTES: 55385 * DIMS, available: available, load: load, topRows: topRows,
            state: state, subscribe: subscribe, downloaded: downloaded,
-           topRowsFor: topRowsFor, fuse: fuse, reset: reset };
+           topRowsFor: topRowsFor, queryVec: queryVec, fuse: fuse, reset: reset };
 });

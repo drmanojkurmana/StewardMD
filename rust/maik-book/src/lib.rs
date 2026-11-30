@@ -27,6 +27,14 @@ pub struct Book {
     idf: (usize, usize),
     tbyte: (usize, usize),
     blob: usize,
+    vec: Option<(Mmap, usize)>,   // meaning-search int8 vectors (.vec-q8.i8), rows x dims, opened by open_vec
+}
+
+#[derive(Deserialize)]
+pub struct VecRequest {
+    pub q: Vec<f64>,
+    pub k: usize,
+    pub scale: f64,
 }
 
 #[derive(Deserialize)]
@@ -66,7 +74,7 @@ impl Book {
         let idf = sec(t, 8, 8);
         let tbyte = sec(t + 1, 4, 4);
         let blob = o;
-        let b = Book { mbx, text, n, t, avg, off, pd, pf, len, topic, intent, pg, flags, line, idf, tbyte, blob };
+        let b = Book { mbx, text, n, t, avg, off, pd, pf, len, topic, intent, pg, flags, line, idf, tbyte, blob, vec: None };
         let blob_len = b.u32s(b.tbyte)[t] as usize;
         if b.blob + blob_len != b.mbx.len() { return Err(format!("index size mismatch ({} vs {})", b.blob + blob_len, b.mbx.len())); }
         if b.u64s(b.line)[n] as usize > b.text.len() { return Err("book file shorter than the index expects".into()); }
@@ -176,6 +184,33 @@ impl Book {
         top
     }
 
+    /// Map the meaning-search vectors (int8, one row per book row). Replaces any open vector file.
+    pub fn open_vec(&mut self, path: &str, dims: usize) -> Result<(), String> {
+        let m = unsafe { Mmap::map(&File::open(path).map_err(|e| format!("open vectors: {e}"))?) }.map_err(|e| e.to_string())?;
+        if dims == 0 || m.len() != self.n * dims { return Err(format!("vector file is {} bytes, expected {}", m.len(), self.n * dims)); }
+        self.vec = Some((m, dims));
+        Ok(())
+    }
+
+    /// kb/ai/maik-book-vec.js topRowsFor, exactly: f64 dot product in dimension order, divided by scale and rounded to f32,
+    /// rows shorter than MIN_CHUNK skipped, stable sort best first, top k as [score, row].
+    pub fn vec_search(&self, r: &VecRequest) -> Result<Vec<(f64, u32)>, String> {
+        let (m, dims) = self.vec.as_ref().ok_or("vectors not open")?;
+        if r.q.len() != *dims { return Err(format!("query has {} dims, vectors {}", r.q.len(), dims)); }
+        let v: &[i8] = unsafe { std::slice::from_raw_parts(m.as_ptr() as *const i8, m.len()) };
+        let flags = self.u32s(self.flags);
+        let mut s = vec![0f32; self.n];
+        for i in 0..self.n {
+            let row = &v[i * dims..(i + 1) * dims];
+            let mut acc = 0f64;
+            for d in 0..*dims { acc += row[d] as f64 * r.q[d]; }
+            s[i] = (acc / r.scale) as f32;
+        }
+        let mut idx: Vec<u32> = (0..self.n as u32).filter(|&i| flags[i as usize] & 2 == 0).collect();
+        idx.sort_by(|&a, &b| s[b as usize].partial_cmp(&s[a as usize]).unwrap_or(std::cmp::Ordering::Equal));
+        Ok(idx.into_iter().take(r.k).map(|i| (s[i as usize] as f64, i)).collect())
+    }
+
     /// The book's JSON line for each row id (no trailing newline). None for an id out of range.
     pub fn row(&self, i: usize) -> Option<&str> {
         if i >= self.n { return None; }
@@ -228,6 +263,32 @@ pub extern "C" fn mb_rows(h: *const Book, ids: *const c_char) -> *mut c_char {
         Ok(Ok(rows)) => serde_json::json!({ "rows": rows }).to_string(),
         Ok(Err(e)) => err(&format!("bad ids: {e}")),
         Err(_) => err("rows panicked"),
+    })
+}
+
+/// Maps the vectors file. Returns null on success, else an error string (free with mb_free).
+#[no_mangle]
+pub extern "C" fn mb_open_vec(h: *mut Book, path: *const c_char, dims: u32) -> *mut c_char {
+    if h.is_null() { return out("book not open".into()); }
+    let bk = unsafe { &mut *h };
+    let p = cstr(path);
+    match catch_unwind(std::panic::AssertUnwindSafe(|| bk.open_vec(&p, dims as usize))) {
+        Ok(Ok(())) => std::ptr::null_mut(),
+        Ok(Err(e)) => out(e),
+        Err(_) => out("panic opening vectors".into()),
+    }
+}
+
+/// {"q":[...768 floats],"k":40,"scale":...} -> {"hits": [[cosine, row], ...]}
+#[no_mangle]
+pub extern "C" fn mb_vec_search(h: *const Book, req: *const c_char) -> *mut c_char {
+    if h.is_null() { return out(err("book not open")); }
+    let bk = unsafe { &*h };
+    let q = cstr(req);
+    out(match catch_unwind(|| serde_json::from_str::<VecRequest>(&q).map_err(|e| e.to_string()).and_then(|r| bk.vec_search(&r))) {
+        Ok(Ok(hits)) => serde_json::json!({ "hits": hits }).to_string(),
+        Ok(Err(e)) => err(&e),
+        Err(_) => err("vector search panicked"),
     })
 }
 

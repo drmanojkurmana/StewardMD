@@ -77,6 +77,9 @@
   };
 
   NativeBook.prototype.searchP = function (q, k) { return this.be.search(this.request(q, k)); };
+  /** Meaning search in Rust over the memory-mapped vectors: [[cosine, row]] best first, or null when this app build has no
+   * native vector search (the caller then uses maik-book-vec.js). qv is the query embedding. */
+  NativeBook.prototype.vecTopP = function (qv, k) { return this.be.vec ? this.be.vec(qv, k) : Promise.resolve(null); };
 
   /** Fetch passages (only the ones not cached) so cite() can run synchronously. */
   NativeBook.prototype.loadRows = function (ids) {

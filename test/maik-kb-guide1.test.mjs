@@ -56,7 +56,7 @@ test("iOS: the guideline book uses the native Rust search when the app has it, a
     ios({ MaikBook: {} });
     let KB = load(kv);
     assert.equal(KB.GUIDE, true); assert.equal(KB.NATIVE, true);
-    assert.equal(KB.TOTAL_BYTES, 154827810 + 317960438 + 8045472, "book + index + dictionary");
+    assert.equal(KB.TOTAL_BYTES, 154827810 + 317960438 + 8045472 + 91891968, "book + index + dictionary + vectors");
     ios({});   // 2.1 (66) and older: no MaikBook plugin
     KB = load(kv);
     assert.equal(KB.GUIDE, false); assert.equal(KB.GUIDE_NEEDS_UPDATE, true);
