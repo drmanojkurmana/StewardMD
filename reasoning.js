@@ -3053,6 +3053,7 @@
     if (window.SMD_KBV2_ON) sections.push({ ic: rIco("table"), title: "Tables and flowchart", html: '<div class="kbv2-slot" data-kbv2-id="' + esc(id) + '"></div>' });
     if (e.algorithms && e.algorithms.length) {
       var algHtml = e.algorithms.map(function (a) {
+        if (a.page) return '<div style="margin-bottom:12px"><strong style="display:block;margin-bottom:6px;color:#0f172a;font-size:13px">' + esc(a.title) + '</strong>' + kbrAlgoBody(a) + '</div>';
         var steps = (a.steps || []).map(function (st, idx) {
           return '<div class="kbp-flow-node' + (st.critical ? " kbp-flow-crit" : "") + '" style="margin-bottom:8px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc">' +
             '<div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:12px;margin-bottom:4px"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#0284c7;color:#fff;font-size:10px">' + (idx + 1) + '</span><span>' + esc(st.step) + '</span>' +
@@ -4425,10 +4426,23 @@
       (t.caption ? '<p class="kbr-note">' + esc(t.caption) + '</p>' : '') + '</figure>';
   }
   // A step pathway is long: it folds shut under its title and opens on a tap (owner 2026-11-05: "make this pathway collapsable").
+  // A pathway page frame grows to its content (same-origin), and keeps tracking it as the page switches views.
+  document.addEventListener("load", function (ev) {
+    var f = ev.target;
+    if (!f || f.tagName !== "IFRAME" || !/(^|\s)kbr-page(\s|$)/.test(f.className)) return;
+    try {
+      var root = f.contentDocument.documentElement;
+      var fit = function () { f.style.height = root.scrollHeight + "px"; };
+      fit();
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+    } catch (_) {}
+  }, true);
   function kbrAlgo(a) {
     return '<details class="kbr-fold"><summary class="kbr-fold-sum"><span>' + esc(a.title || "Pathway") + '</span>' + DX_CHEV + '</summary>' + kbrAlgoBody(a) + '</details>';
   }
   function kbrAlgoBody(a) {
+    // An owner-supplied interactive pathway page (kb/pathways/*.html) is shown as-is, never re-drawn as steps.
+    if (a.page) return '<iframe class="kbr-page" src="' + esc(a.page) + '" title="' + esc(a.title || "Pathway") + '" loading="lazy"></iframe>';
     return '<figure class="kbr-fig"><ol class="kbr-steps">' +
       (a.steps || []).map(function (st) {
         return '<li class="kbr-step' + (st.critical ? " kbr-step--crit" : "") + '"><b>' + esc(st.step) + '</b>' +
