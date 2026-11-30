@@ -445,6 +445,10 @@ if (fail) process.exit(1);
   ok("bare 'thought' preamble is stripped", L.stripReasoning(leak) === "5 mg PO once daily");
   ok("gemma control tokens are stripped",
      L.stripReasoning("<start_of_turn>5 mg PO<end_of_turn>") === "5 mg PO");
+  ok("MedGemma multi-paragraph <unused94>thought block is stripped completely",
+     L.stripReasoning("<unused94>thought\nStep 1\n\nStep 2<unused95>5 mg PO once daily") === "5 mg PO once daily");
+  ok("unterminated MedGemma <unused94>thought block returns empty while streaming",
+     L.stripReasoning("<unused94>thought\nStep 1\n\nStep 2") === "");
   ok("an answer that merely begins with a normal word is untouched",
      L.stripReasoning("Thoughtful monitoring is required.") === "Thoughtful monitoring is required.");
   ok("plain text passes through unchanged",

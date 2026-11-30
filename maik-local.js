@@ -190,6 +190,8 @@
     var out = String(t == null ? "" : t);
     // A verbatim echo of our own system prompt has no answer worth recovering from it - see SYSTEM_LEAK.
     if (SYSTEM_LEAK.test(out)) return "";
+    // MedGemma 1.5 encloses internal reasoning in <unused94>thought...<unused95> before GEMMA_CTRL strips the tags.
+    out = out.replace(/<unused94>\s*(?:thought|thinking)?[\s\S]*?<unused95>/gi, "").replace(/<unused94>\s*(?:thought|thinking)?[\s\S]*$/i, "");
     out = out.replace(THINK_TAG, "").replace(GEMMA_CTRL, "").replace(CITE_MARK, "");
     // An unterminated <think> means the budget ran out mid-reasoning: there is no answer after it,
     // so keep whatever came BEFORE rather than shipping raw reasoning.

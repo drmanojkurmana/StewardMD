@@ -60,8 +60,8 @@ test("flag off by default, and on Android: MLX is inert", () => {
 test("registry: pinned, hashed, weights last, no name collisions", () => {
   const { M } = models();
   const withMlx = M.packIds().filter((id) => M.hasMlx(id));
-  // Only MAiK Prime: the 8.62 GB MAiK Max 2 MLX build was dropped (owner, 2026-09-28).
-  assert.deepEqual(withMlx.sort(), ["bonsai-ternary-8b"]);
+  // MAiK Prime and MAiK Clinical carry MLX builds (the 8.62 GB MAiK Max 2 build was dropped).
+  assert.deepEqual(withMlx.sort(), ["bonsai-ternary-8b", "maik-clinical"]);
   const ggufNames = new Set(M.packIds().flatMap((id) => M.PACKS[id].files.map((f) => f.name)));
   const seen = new Set();
   for (const id of withMlx) {
@@ -70,7 +70,11 @@ test("registry: pinned, hashed, weights last, no name collisions", () => {
     for (const f of files) {
       assert.match(f.sha256, /^[0-9a-f]{64}$/, f.name);
       assert.ok(f.bytes > 0, f.name);
-      assert.match(f.url, /\/resolve\/[0-9a-f]{40}\//, "pinned to a commit, never main: " + f.url);
+      if (f.url.includes("huggingface.co")) {
+        assert.match(f.url, /\/resolve\/[0-9a-f]{40}\//, "pinned to a commit, never main: " + f.url);
+      } else {
+        assert.match(f.url, /^https:\/\/models\.stewardmd\.in\/maik\/clinical-mlx-4bit\//, "hosted on StewardMD R2: " + f.url);
+      }
       assert.ok(!ggufNames.has(f.name) && !seen.has(f.name), "unique on-disk name " + f.name);
       seen.add(f.name);
     }
@@ -85,8 +89,9 @@ test("registry: pinned, hashed, weights last, no name collisions", () => {
       assert.equal(M.totalBytes(sid), M.mlxFiles(id).find((f) => sid.endsWith(":" + f.file)).bytes);
     }
   }
-  // Exact byte totals, from the Hugging Face API and the files hashed at the pinned commits.
+  // Exact byte totals, from the Hugging Face API and the files hashed at the pinned commits / R2 upload.
   assert.equal(M.mlxBytes("bonsai-ternary-8b"), 3118 + 11422650 + 348 + 4063 + 64065 + 2303661704);
+  assert.equal(M.mlxBytes("maik-clinical"), 12059 + 33384567 + 753 + 1638 + 65938 + 2641460867);
 });
 
 test("mlxReady only when every MLX file is verified; a moved hash un-readies it", () => {
