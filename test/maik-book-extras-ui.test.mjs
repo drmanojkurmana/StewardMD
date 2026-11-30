@@ -24,8 +24,10 @@ const lv = (html, v) => html.match(new RegExp('<button[^>]*data-me-booklevel="' 
 test("one choice, three levels (2026-11-30): Standard by default, nothing removed", () => {
   const { E } = load();
   const h = E.bookExtrasHTML();
-  assert.match(h, /role="radiogroup"/);
-  assert.match(lv(h, "std"), /role="radio" aria-checked="true"/);
+  assert.match(h, /role="group" aria-label="Book on this phone"/);
+  // real switches: settings-ui.css restyles every [role=radio] as a transparent row (no track, no green), owner 2026-11-30
+  assert.doesNotMatch(h, /data-me-booklevel="[a-z]+" role="radio"/);
+  assert.match(lv(h, "std"), /class="smd-nav-sw on"[^>]*role="switch" aria-checked="true"/);
   assert.match(lv(h, "onco"), /aria-checked="false"/);
   assert.match(lv(h, "guide"), /aria-checked="false"/);
   assert.doesNotMatch(h, /data-me-book="smd_maik_book_vec"/, "meaning search shows under the cancer level only");

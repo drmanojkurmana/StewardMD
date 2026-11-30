@@ -1334,10 +1334,12 @@
       var on = level === val;
       return '<div class="smd-nav-row">' +
           '<div class="smd-nav-rl"><div class="smd-nav-lbl">' + label + '</div><div class="smd-nav-sub">' + sub + '</div></div>' +
-          '<button class="smd-nav-sw' + (on ? " on" : "") + '" data-me-booklevel="' + val + '" role="radio" aria-checked="' + on + '" aria-label="' + label + '"><span></span></button>' +
+          // role="switch", not "radio": settings-ui.css restyles every [role=radio] as a transparent row, which stripped the
+          // track and the green (owner 2026-11-30 screenshot). Turning one on turns the others off.
+          '<button class="smd-nav-sw' + (on ? " on" : "") + '" data-me-booklevel="' + val + '" role="switch" aria-checked="' + on + '" aria-label="' + label + '"><span></span></button>' +
         '</div>';
     }
-    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px" role="radiogroup" aria-label="Book on this phone">' +
+    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px" role="group" aria-label="Book on this phone">' +
         '<div class="smd-nav-sub" style="padding:12px 2px 4px;font-weight:600">Book on this phone (MaiK reads it before answering)</div>' +
         choice("std", "Standard Knowledge Base", "The default book. Searched by words. No extra download.") +
         choice("onco", "Standard + cancer notes", "Adds 13,209 cancer notes. One 45 MB download, applies after you restart the app.") +
@@ -1449,21 +1451,26 @@
     if (!on || !KB || !KB.loading) return "";
     var line = 'font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)';
     if (KB.ready && KB.ready()) return '<div data-me-bookprep style="' + line + ';margin-top:8px">Offline book ready. Ask MaiK anything.</div>';
-    if (!KB.loading()) return "";
+    var err = KB.lastError && KB.lastError();
+    if (!KB.loading() && err) return '<div data-me-bookprep style="display:flex;align-items:center;gap:12px;margin-top:10px">' +
+      '<span style="' + line + ';flex:1;color:#991b1b">The offline book did not load (' + esc(err) + '). MaiK is answering from its own knowledge.</span>' +
+      '<button class="smd-nav-btn" data-me-bookretry style="margin:0;min-height:44px;flex:0 0 auto">Retry</button></div>';
+    if (!KB.loading()) return _warmTried ? "" : '<div data-me-bookprep data-me-bookwarm style="' + line + ';margin-top:8px">Checking the offline book...</div>';
     var orb = (window.ThinkingOrbs && window.ThinkingOrbs.getOrbClusterHTML) ? window.ThinkingOrbs.getOrbClusterHTML("Preparing the offline book", "") : "";
     return '<div data-me-bookprep role="status" aria-live="polite" style="display:flex;align-items:center;gap:10px;margin-top:10px">' + orb +
       '<span style="' + line + '">Preparing the offline book, about 20 seconds. You can ask once it is ready.</span></div>';
   }
+  var _warmTried = false;
   function warmSoon(root) {
-    var L = window.SMD_MAIK_LOCAL, KB = window.SMD_MAIK_KB_STORE;
+    var L = window.SMD_MAIK_LOCAL;
     if (!L || !L.warmBook) return;
+    _warmTried = true;
+    var redraw = function () { var s2 = document.querySelector(".me-seg"); if (s2) rerender(s2.querySelector("[data-me-opt]") || s2, document); };
     var p = L.warmBook();
-    if (KB && KB.loading && KB.loading() && p && p.then) {
-      var seg = root && root.querySelector ? root.querySelector(".me-seg") : null;
-      if (seg) rerender(seg.querySelector("[data-me-opt]") || seg, root);
-      p.then(function () { var s2 = document.querySelector(".me-seg"); if (s2) rerender(s2.querySelector("[data-me-opt]") || s2, document); });
-    }
+    redraw();                                   // shows the orb at once if a build started
+    if (p && p.then) p.then(redraw, redraw);    // and ready / failed when it ends (one redraw: no loop)
   }
+
 
   function rerender(anchor, root) {
     var host = anchor && anchor.closest ? anchor.closest(".me-seg") : null;
@@ -1477,6 +1484,13 @@
 
   function wireSettings(container) {
     var root = container || document;
+    // A card that still says "Checking the offline book" starts the warm-up itself; Retry re-runs it after a failure.
+    var KBs = window.SMD_MAIK_KB_STORE;
+    if (root.querySelector && (root.querySelector("[data-me-bookwarm]") || (root.querySelector("[data-me-bookprep]") && KBs && KBs.loading && KBs.loading() && !_warmTried)))
+      setTimeout(function () { warmSoon(root); }, 0);   // also attaches to a startup build already in flight
+    root.querySelectorAll("[data-me-bookretry]").forEach(function (b) {
+      b.addEventListener("click", function () { warmSoon(root); });
+    });
     root.querySelectorAll("[data-me-opt]").forEach(function (b) {
       b.addEventListener("click", function () {
         var want = b.getAttribute("data-me-opt");
