@@ -141,6 +141,7 @@ const putLog = [];
 const exportLog = [];
 const aiDraftCalls = [];
 const jobsCalls = [];
+const jobsQuoteCalls = [];
 const jobsCancelCalls = [];
 let exportGatesPass = false;
 let firstSaveMode = false;
@@ -291,6 +292,81 @@ async function handleApi(req, res, path, query) {
     });
   }
 
+  // GET /v1/credits
+  if (path === '/v1/credits' && req.method === 'GET') {
+    return send(200, {
+      balanceInr: 500,
+      balanceMt: 500,
+      pricing: {
+        mtPerInr: 1,
+        usdInrRate: 85,
+        tasks: {
+          manuscript_draft: { minMt: 18, maxMt: 32, typicalMt: 25, inr: 25, po: false },
+          case_report_draft: { minMt: 12, maxMt: 22, typicalMt: 17, inr: 17, po: false },
+          polish: { minMt: 2, maxMt: 5, typicalMt: 3, inr: 3, po: false },
+          humanize: { minMt: 3, maxMt: 8, typicalMt: 5, inr: 5, po: false }
+        }
+      }
+    });
+  }
+
+  // GET /v1/journals
+  if (path === '/v1/journals' && req.method === 'GET') {
+    const catalogue = [
+      { id: 'ijccm', name: 'Indian Journal of Critical Care Medicine (IJCCM)', wordLimit: 3000, abstractWordLimit: 350, structuredAbstract: true, abstractHeadings: ['Background', 'Methods', 'Results', 'Conclusion'], referenceLimit: 30, tableLimit: 5, figureLimit: 5, reportingGuideline: 'STROBE / CONSORT / PRISMA', articleTypes: ['Original Article', 'Short Communication', 'Case Report'] },
+      { id: 'bmj_open', name: 'BMJ Open', wordLimit: 4000, abstractWordLimit: 300, structuredAbstract: true, abstractHeadings: ['Objectives', 'Design', 'Setting', 'Participants', 'Interventions', 'Primary outcome measures', 'Results', 'Conclusions'], referenceLimit: null, tableLimit: null, figureLimit: null, reportingGuideline: 'CONSORT / STROBE / PRISMA', articleTypes: ['Research', 'Protocol'] },
+      { id: 'plos_one', name: 'PLOS ONE', wordLimit: null, abstractWordLimit: 300, structuredAbstract: false, abstractHeadings: [], referenceLimit: null, tableLimit: null, figureLimit: null, reportingGuideline: 'PRISMA / CONSORT / STROBE', articleTypes: ['Research Article'] }
+    ];
+    return send(200, { journals: catalogue, catalogue });
+  }
+
+  // GET /v1/ai-quote
+  if (path === '/v1/ai-quote' && req.method === 'GET') {
+    const taskName = (query && query.get('task')) || 'manuscript_draft';
+    const lm = (query && query.get('lengthMode')) || 'balanced';
+    const sec = (query && query.get('sectionId')) || '';
+    const mult = lm === 'short' ? 0.5 : (lm === 'detailed' ? 1.55 : 1.0);
+    const secScale = sec ? 0.35 : 1.0;
+    const minMt = Math.max(2, Math.round(18 * mult * secScale));
+    const maxMt = Math.max(minMt + 2, Math.round(32 * mult * secScale));
+    const typicalMt = Math.round((minMt + maxMt) / 2);
+    return send(200, {
+      pricing: {
+        mtPerInr: 1,
+        usdInrRate: 85
+      },
+      quote: {
+        task: taskName,
+        lengthMode: lm,
+        sectionId: sec,
+        typicalMt, minMt, maxMt, inr: typicalMt,
+        mtPerInr: 1,
+        usdInrRate: 85,
+        quoteText: 'Typically ' + minMt + ' to ' + maxMt + ' MaiK tokens (INR ' + minMt + ' to ' + maxMt + ')'
+      }
+    });
+  }
+
+  // GET /v1/projects/:projectId/jobs/quote
+  if (path.match(/^\/v1\/projects\/[^/]+\/jobs\/quote$/) && req.method === 'GET') {
+    const lm = (query && query.get('lengthMode')) || 'balanced';
+    const sec = (query && query.get('sectionId')) || '';
+    const mult = lm === 'short' ? 0.45 : (lm === 'detailed' ? 1.35 : 1.0);
+    const secScale = sec ? 0.3 : 1.0;
+    const quoteMt = Math.max(40, Math.round(180 * mult * secScale));
+    const calls = sec ? 16 : (lm === 'short' ? 24 : 64);
+    const jId = (query && query.get('journalId')) || '';
+    jobsQuoteCalls.push({ lengthMode: lm, journalId: jId, sectionId: sec });
+    return send(200, {
+      kind: 'manuscript_draft',
+      calls,
+      quoteMt,
+      expectedMinMt: Math.round(quoteMt * 0.65),
+      expectedMaxMt: Math.round(quoteMt * 1.15),
+      draftOption: { lengthMode: lm, journalId: jId, sectionId: sec }
+    });
+  }
+
   // POST /v1/projects/:projectId/ai-draft
   if (path.match(/^\/v1\/projects\/[^/]+\/ai-draft$/) && req.method === 'POST') {
     aiDraftCalls.push(body);
@@ -315,22 +391,65 @@ async function handleApi(req, res, path, query) {
       });
     }
     if (body.task === 'manuscript_draft') {
+      const secOnly = body.input && (body.input.sectionId || (body.input.draftOption && body.input.draftOption.sectionId));
+      const fullSections = [
+        { id: 'abstract', heading: 'Abstract', text: 'Objective: Evaluate BCG efficacy against tuberculosis.\nResults: Pooled RR {{run:run_1.estimate}} (95% CI {{run:run_1.ciLower}} to {{run:run_1.ciUpper}}).' },
+        { id: 'introduction', heading: 'Introduction', text: 'Tuberculosis remains a global priority [@who2023].' },
+        { id: 'methods', heading: 'Methods', text: 'Systematic review and meta-analysis following PRISMA 2020.' },
+        { id: 'results', heading: 'Results', text: RESULTS_TEXT },
+        { id: 'discussion', heading: 'Discussion', text: 'BCG vaccination offers protection in high-burden cohorts [@colditz1994].' }
+      ];
       return send(200, {
         draft: {
           id: 'draft_man_1',
           status: 'unverified',
           task: 'manuscript_draft',
+          draftOption: body.input && body.input.draftOption ? body.input.draftOption : null,
           title: db.manuscript.title,
-          sections: [
-            { id: 'abstract', heading: 'Abstract', text: 'Objective: Evaluate BCG efficacy against tuberculosis.\nResults: Pooled RR {{run:run_1.estimate}} (95% CI {{run:run_1.ciLower}} to {{run:run_1.ciUpper}}).' },
-            { id: 'introduction', heading: 'Introduction', text: 'Tuberculosis remains a global priority [@who2023].' },
-            { id: 'methods', heading: 'Methods', text: 'Systematic review and meta-analysis following PRISMA 2020.' },
-            { id: 'results', heading: 'Results', text: RESULTS_TEXT },
-            { id: 'discussion', heading: 'Discussion', text: 'BCG vaccination offers protection in high-burden cohorts [@colditz1994].' }
-          ]
+          sections: secOnly
+            ? [{ id: secOnly, heading: secOnly.charAt(0).toUpperCase() + secOnly.slice(1), text: 'Updated single section text for ' + secOnly + ' [@colditz1994].' }]
+            : fullSections
         },
         model: 'gemini-2.5-flash',
         costInr: 0.42
+      });
+    }
+    if (body.task === 'humanize') {
+      if (globalThis.__humanizeMockFail) {
+        return send(422, { error: { code: 'invalid_draft', message: 'Humanizer rejected: model altered a number.' } });
+      }
+      const txt = String((body.input && body.input.text) || '');
+      const rawParas = txt.split(/\n\n+/);
+      const paras = rawParas.map((p, idx) => {
+        let after = p
+          .replace(/\bIt is important to note that\s+/gi, '')
+          .replace(/\bpivotal\s+/gi, '')
+          .replace(/\bdelve into\s+/gi, 'examine ')
+          .replace(/\bsubstantial protective efficacy\b/gi, 'protective efficacy');
+        if (after === p && /Updated single section text/.test(p)) {
+          after = p.replace('Updated single section text', 'Revised single section text');
+        }
+        return {
+          index: idx,
+          before: p,
+          after,
+          changed: after !== p,
+          tellsRemoved: after !== p ? ['stock_ai_word', 'staged_runup'] : []
+        };
+      });
+      return send(200, {
+        draft: {
+          id: 'draft_hum_1',
+          status: 'unverified',
+          task: 'humanize',
+          humanized: paras.map((x) => x.after).join('\n\n'),
+          paragraphs: paras,
+          sectionId: (body.input && body.input.sectionId) || '',
+          sectionHeading: (body.input && body.input.sectionHeading) || ''
+        },
+        model: 'gemini-2.5-flash',
+        costInr: 0.15,
+        costMt: 4
       });
     }
     return send(400, { error: { code: 'invalid_task', message: 'Unexpected task: ' + body.task } });
@@ -901,9 +1020,12 @@ try {
   ok(await until(`!!document.querySelector('[data-rmd="ask-maik-case-report"]')`, 5000), 'case report manuscript screen opens on phone');
   await click('[data-rmd="ask-maik-case-report"]');
   ok(await until(`!!document.querySelector('#rmdCaseReportDraftModal')`, 5000), 'case report Ask MaiK modal opens');
+  ok(await ev(`!!document.querySelector('#rmdCaseReportDraftModal [data-rmd-dopt-panel]')`), 'case report Ask MaiK modal includes drafting options panel');
+  await click('#rmdCaseReportDraftModal [data-rmd-dopt-mode="short"]');
   await click('#rmd-cr-tick-noid');
   await click('#rmd-cr-send-btn');
   ok(await until(`!document.querySelector('#rmdCaseReportDraftModal')`, 5000), 'case report Ask MaiK draft closes modal');
+  ok(aiDraftCalls.some((c) => c.task === 'case_report_draft' && c.input && c.input.draftOption && c.input.draftOption.lengthMode === 'short'), 'case report Ask MaiK sends selected draftOption');
   for (let i = 0; i < 50 && putLog.length < 6; i++) await sleep(100);
   ok(putLog.length >= 6, 'case report Ask MaiK draft syncs drafted sections to server');
   await call('Emulation.setDeviceMetricsOverride', { width: 1024, height: 1366, deviceScaleFactor: 2, mobile: false });
@@ -929,6 +1051,194 @@ try {
     return 1;
   })()`);
   firstSaveMode = false;
+
+  /* 11d. Drafting Options UI at 390x844 and 1024x1366 (Short/Balanced/Detailed/Journal-specific + over-limit warnings + Single section + PO quote/start) */
+  await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await ev(`(function(){
+    localStorage.removeItem('smd_rmd_draft_opt_v1');
+    localStorage.removeItem('smd_rmd_po');
+    var st = SMD_RESEARCH.store;
+    var list = st.listProjects ? st.listProjects() : [];
+    var revProj = list.find(function(x){ return x && x.serverId === ${JSON.stringify(PID)}; });
+    if (revProj) st.setActiveProject(revProj.id);
+    SMD_RESEARCH.open({ screen: 'manuscript' });
+    return 1;
+  })()`);
+  ok(await until(`!!document.querySelector('.rmd-manuscript-screen')`, 5000), 'systematic review manuscript reopens for 11d at 390x844');
+  if (await until(`!!document.querySelector('[data-rmd="manuscript-redraft"]')`, 2000)) {
+    await click('[data-rmd="manuscript-redraft"]');
+  }
+  ok(await until(`!!document.querySelector('#rmdManDraftCard [data-rmd-dopt-panel]')`, 5000), 'drafting options panel renders at 390x844');
+  ok(await ev(`document.documentElement.scrollWidth <= window.innerWidth && document.querySelector('#researchMD').scrollWidth <= document.querySelector('#researchMD').clientWidth + 1`), 'no horizontal overflow with drafting options at 390x844');
+  ok(await ev(`['short','balanced','detailed','journal'].every(function(m){ var b = document.querySelector('#rmdManDraftCard [data-rmd-dopt-mode="'+m+'"]'); return b && b.offsetHeight >= 44; })`), 'all four drafting mode buttons meet 44px touch target at 390x844');
+  ok(await ev(`document.querySelector('#rmdManDraftCard [data-rmd-dopt-scope="whole"]').offsetHeight >= 44 && document.querySelector('#rmdManDraftCard [data-rmd-dopt-scope="section"]').offsetHeight >= 44`), 'scope toggle buttons meet 44px touch target at 390x844');
+
+  // Switch between Short and Detailed and verify live quote & Ask MaiK payload
+  await click('#rmdManDraftCard [data-rmd-dopt-mode="short"]');
+  await until(`!!document.querySelector('#rmdManDraftCard [data-rmd-dopt-mode="short"] .rmd-dopt-mode-cost')`, 3000);
+  const shortBtnText = await text('#rmdManDraftCard [data-rmd-dopt-mode="short"]');
+  const detBtnText = await text('#rmdManDraftCard [data-rmd-dopt-mode="detailed"]');
+  ok(/INR|MaiK|token/i.test(shortBtnText) && /INR|MaiK|token/i.test(detBtnText), 'drafting mode cards show live cost quotes');
+  aiDraftCalls.length = 0;
+  await click('[data-rmd-ai="ask"]');
+  for (let i = 0; i < 50; i++) {
+    if (aiDraftCalls.some((c) => c.task === 'manuscript_draft')) break;
+    await sleep(100);
+  }
+  ok(aiDraftCalls.some((c) => c.task === 'manuscript_draft' && c.input && c.input.lengthMode === 'short'), 'Short mode sends lengthMode=short to Ask MaiK');
+
+  // Open Draft card again, choose Journal-specific -> BMJ Open -> inspect constraints -> then IJCCM
+  if (await until(`!!document.querySelector('[data-rmd="manuscript-redraft"]')`, 3000)) {
+    await click('[data-rmd="manuscript-redraft"]');
+  }
+  await click('#rmdManDraftCard [data-rmd-dopt-mode="journal"]');
+  ok(await until(`!!document.querySelector('#rmdManDraftCard [data-rmd-dopt-journal]')`, 3000), 'Journal-specific shows journal dropdown');
+  await ev(`(function(){
+    var sel = document.querySelector('#rmdManDraftCard [data-rmd-dopt-journal]');
+    sel.value = 'bmj_open';
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    return 1;
+  })()`);
+  ok(await until(`/Objectives.*Design/.test((document.querySelector('#rmdManDraftCard [data-rmd-dopt-summary]')||{}).textContent||'')`, 3000), 'BMJ Open shows structured abstract constraints');
+
+  // Switch to iPad (1024x1366): verify no overflow, over-limit warning when Abstract > 350 words for IJCCM, single-section Draft button from editor, & PO option wiring
+  await call('Emulation.setDeviceMetricsOverride', { width: 1024, height: 1366, deviceScaleFactor: 2, mobile: false });
+  await sleep(200);
+  ok(await ev(`document.documentElement.scrollWidth <= window.innerWidth && document.querySelector('#researchMD').scrollWidth <= document.querySelector('#researchMD').clientWidth + 1`), 'no horizontal overflow with drafting options at 1024x1366');
+
+  // Select Abstract, paste 380 words, switch Journal to IJCCM -> live over-limit warning displays
+  await click('.rmd-section-item[data-section-id="abstract"]');
+  await until(`/#?Abstract/i.test((document.getElementById('rmdSectionEditor')&&document.getElementById('rmdSectionEditor').getAttribute('aria-label'))||'')`, 3000);
+  await ev(`(function(){
+    var ed = document.getElementById('rmdSectionEditor');
+    if (ed) {
+      ed.innerText = Array(380).fill('overlimitword').join(' ');
+      ed.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    var sel = document.querySelector('#rmdManDraftCard [data-rmd-dopt-journal]');
+    if (sel) {
+      sel.value = 'ijccm';
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    return 1;
+  })()`);
+  ok(await until(`!!document.querySelector('#rmdManDraftCard [data-rmd-dopt-warnings]') && /Abstract is 380 words, over .*350-word limit/i.test(document.querySelector('#rmdManDraftCard [data-rmd-dopt-warnings]').textContent||'')`, 3000), 'over-limit warning displays when Abstract exceeds IJCCM 350-word limit');
+
+  // Switch editor section to Discussion and click "Draft section"
+  await click('.rmd-section-item[data-section-id="discussion"]');
+  ok(await until(`!!document.querySelector('[data-rmd="draft-this-section"]')`, 3000), 'editor actions include Draft section button on tablet');
+  const absBeforeSingle = await ev(`document.querySelector('.rmd-section-item[data-section-id="abstract"] .rmd-section-item-meta').textContent`);
+  await click('[data-rmd="draft-this-section"]');
+  ok(await until(`document.querySelector('#rmdManDraftCard [data-rmd-dopt-scope="section"]')?.getAttribute('aria-checked') === 'true'`, 3000), 'Draft section selects Single section scope');
+  ok(await ev(`document.querySelector('#rmdManDraftCard [data-rmd-dopt-section]')?.value === 'discussion'`), 'Draft section pre-selects Discussion');
+  ok((await text('[data-rmd="full-draft-po"]')).trim() === 'Draft section (PaperOrchestra)' && /discussion section only/i.test(await text('[data-rmd-po-cost]')), 'PO button and quote note update for Single section scope');
+
+  aiDraftCalls.length = 0;
+  await click('[data-rmd-ai="ask"]');
+  for (let i = 0; i < 50; i++) {
+    if (aiDraftCalls.some((c) => c.task === 'manuscript_draft')) break;
+    await sleep(100);
+  }
+  ok(aiDraftCalls.some((c) => c.task === 'manuscript_draft' && c.input && c.input.sectionId === 'discussion' && c.input.draftOption && c.input.draftOption.sectionId === 'discussion'), 'Single-section Ask MaiK sends sectionId=discussion');
+  await until(`!!document.querySelector('.rmd-section-item[data-section-id="abstract"] .rmd-section-item-meta')`, 3000);
+  const absAfterSingle = await ev(`document.querySelector('.rmd-section-item[data-section-id="abstract"] .rmd-section-item-meta').textContent`);
+  ok(absAfterSingle === absBeforeSingle, 'single-section draft preserves untouched Abstract word count');
+
+  // Check PO confirm receives lengthMode/journalId/sectionId
+  if (await until(`!!document.querySelector('[data-rmd="manuscript-redraft"]')`, 3000)) {
+    await click('[data-rmd="manuscript-redraft"]');
+  }
+  await click('#rmdManDraftCard [data-rmd-dopt-scope="whole"]');
+  await click('#rmdManDraftCard [data-rmd-dopt-mode="short"]');
+  const poQuoteCount11d = jobsQuoteCalls.length;
+  const poJobCount11d = jobsCalls.length;
+  await click('[data-rmd="full-draft-po"]');
+  ok(await until(`!!document.querySelector('[data-rmd="po-start"]')`, 4000), 'PO confirmation opens for Short mode');
+  for (let i = 0; i < 30; i++) {
+    if (jobsQuoteCalls.length > poQuoteCount11d) break;
+    await sleep(100);
+  }
+  ok(jobsQuoteCalls.slice(poQuoteCount11d).some((j) => j.lengthMode === 'short'), 'PO quote request sends lengthMode=short');
+  await click('[data-rmd="po-start"]');
+  for (let i = 0; i < 50; i++) {
+    if (jobsCalls.length > poJobCount11d) break;
+    await sleep(100);
+  }
+  ok(jobsCalls.slice(poJobCount11d).some((j) => j.kind === 'manuscript_draft' && j.draftOption && j.draftOption.lengthMode === 'short'), 'PO job POST carries draftOption.lengthMode=short');
+  if (await until(`!!document.querySelector('[data-rmd="po-cancel"]')`, 2000)) {
+    await click('[data-rmd="po-cancel"]');
+  }
+
+  /* 11e. Humanizer flow at 390x844 (phone) and 1024x1366 (iPad): end-of-draft button, ICMJE notice, cost quote, text selection, offline safety, diff per paragraph, Accept/Undo, version history */
+  await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await ev(`(function(){ localStorage.removeItem('smd_rmd_po'); localStorage.removeItem('smd_rmd_humanize_history_v1'); SMD_RESEARCH.open({ screen: 'manuscript' }); return 1; })()`);
+  ok(await until(`!!document.querySelector('[data-rmd="humanize-open"]')`, 5000), 'Humanize text button appears at end of drafting on phone');
+  ok(await ev(`Array.from(document.querySelectorAll('[data-rmd="humanize-open"]')).filter(function(b){ return b.offsetParent !== null; }).every(function(b){ return b.offsetHeight >= 44; })`), 'Humanize text button meets 44px touch target at 390x844');
+  await click('[data-rmd="humanize-open"]');
+  ok(await until(`!!document.querySelector('[data-rmd="humanize-panel"]')`, 5000), 'Humanizer panel opens on phone');
+  ok(await ev(`document.documentElement.scrollWidth <= window.innerWidth && document.querySelector('#researchMD').scrollWidth <= document.querySelector('#researchMD').clientWidth + 1`), 'no horizontal overflow with Humanizer panel at 390x844');
+  const humNotice = await text('.rmd-humanize-notice');
+  ok(/does not hide AI use/i.test(humNotice) && /ICMJE/i.test(humNotice), 'Humanizer states plainly it does not hide AI use and preserves ICMJE disclosure');
+  ok(/Estimated|Checking/i.test(await text('[data-rmd="humanize-panel"] [data-rmd-cost-task="humanize"]')), 'Humanizer quotes cost');
+  ok(await ev(`Array.from(document.querySelectorAll('[data-rmd-hum-scope]')).every(function(b){ return b.offsetHeight >= 44; })`), 'Humanizer scope buttons meet 44px touch target at 390x844');
+
+  // Switch to iPad 1024x1366: test text selection inside editor, offline error (no partial overwrite), whole-manuscript diff, Accept per paragraph, Undo, and version history
+  await call('Emulation.setDeviceMetricsOverride', { width: 1024, height: 1366, deviceScaleFactor: 2, mobile: false });
+  await sleep(200);
+  ok(await until(`!!document.querySelector('#rmdSectionEditor') && document.querySelector('#rmdSectionEditor').getAttribute('contenteditable') === 'true'`, 5000), 'iPad shows editable editor with Humanizer');
+  await click('.rmd-section-item[data-section-id="discussion"]');
+  await until(`/#?Discussion/i.test((document.querySelector('.rmd-editor-title')||{}).textContent||'')`, 3000);
+
+  // Put AI tells + locked citation + number in Discussion, then select a sub-passage
+  await ev(`(function(){
+    var ed = document.getElementById('rmdSectionEditor');
+    ed.innerText = 'It is important to note that BCG showed pivotal protection in 120 infants [@colditz1994].\\n\\nWe delve into substantial protective efficacy across 95% CI 0.34 to 0.70.';
+    ed.dispatchEvent(new Event('input', { bubbles: true }));
+    var range = document.createRange();
+    var tn = ed.firstChild;
+    if (tn && tn.nodeType === 3) {
+      range.setStart(tn, 0);
+      range.setEnd(tn, Math.min(45, tn.nodeValue.length));
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    ed.dispatchEvent(new Event('mouseup', { bubbles: true }));
+    return 1;
+  })()`);
+  await click('[data-rmd="humanize-open"]');
+  ok(await until(`document.querySelector('[data-rmd-hum-scope="selection"]')?.getAttribute('aria-checked') === 'true'`, 3000), 'Text selection inside editor enables Selected text scope');
+
+  // Offline-safe check: simulated offline fails cleanly with zero partial overwrite
+  const beforeOfflineText = await ev(`document.getElementById('rmdSectionEditor').innerText`);
+  await ev(`(function(){ Object.defineProperty(navigator, 'onLine', { configurable: true, get: function(){ return false; } }); return 1; })()`);
+  await click('[data-rmd="humanize-run"]');
+  ok(await until(`/offline/i.test((document.querySelector('[data-rmd="humanize-panel"] .rmd-banner-error')||{}).textContent||'')`, 3000), 'Offline humanize shows clear error');
+  ok((await ev(`document.getElementById('rmdSectionEditor').innerText`)) === beforeOfflineText, 'Offline failure leaves manuscript untouched');
+  await ev(`(function(){ Object.defineProperty(navigator, 'onLine', { configurable: true, get: function(){ return true; } }); return 1; })()`);
+
+  // Switch to Whole manuscript scope and run Humanizer
+  await click('[data-rmd-hum-scope="manuscript"]');
+  await click('[data-rmd="humanize-run"]');
+  ok(await until(`!!document.querySelector('[data-rmd="humanize-accept-all"]') && document.querySelectorAll('[data-rmd-hum-para]').length >= 2`, 5000), 'Whole-manuscript humanize renders per-paragraph before/after diff');
+  ok(await ev(`document.documentElement.scrollWidth <= window.innerWidth && document.querySelector('#researchMD').scrollWidth <= document.querySelector('#researchMD').clientWidth + 1`), 'no horizontal overflow with Humanizer diff at 1024x1366');
+
+  // Accept one paragraph, verify Undo reverts it, then Accept all, verify locked items preserved, then Undo last humanize, and check Earlier versions
+  const firstAcceptKey = await ev(`document.querySelector('[data-rmd-hum-accept]').getAttribute('data-rmd-hum-accept')`);
+  await click('[data-rmd-hum-accept="' + firstAcceptKey + '"]');
+  ok(await until(`!!document.querySelector('[data-rmd-hum-undo]') && !!document.querySelector('[data-rmd="humanize-undo-draft"]')`, 3000), 'Accepting paragraph shows per-paragraph Undo and draft Undo options');
+  await click('[data-rmd-hum-undo]');
+  ok(await until(`!!document.querySelector('[data-rmd-hum-accept="' + ${JSON.stringify('')} + '"]') || document.querySelectorAll('[data-rmd-hum-accept]').length >= 2`, 3000), 'Per-paragraph Undo reverts paragraph back to pending');
+  await click('[data-rmd="humanize-accept-all"]');
+  ok(await until(`/120 infants/.test(document.getElementById('rmdSectionEditor').innerText) && !/pivotal|delve into/i.test(document.getElementById('rmdSectionEditor').innerText)`, 3000), 'Accept all removes AI tells while preserving numbers and citations');
+
+  await click('[data-rmd="humanize-undo-last"]');
+  ok(await until(`/pivotal/.test(document.getElementById('rmdSectionEditor').innerText)`, 3000), 'Undo last humanize restores pre-humanize text');
+
+  await click('[data-rmd="manuscript-more-toggle"]');
+  await click('[data-rmd="manuscript-versions-toggle"]');
+  ok(await until(`/Humanizer revision history/.test((document.querySelector('.rmd-man-right')||{}).textContent||'')`, 3000), 'Earlier versions displays Humanizer revision history');
+  await click('[data-rmd="manuscript-mode-editor"]');
 
   /* 12. No page errors, Escape closes */
   if (pageErrors.length) console.log('PAGE ERRORS:\n' + pageErrors.join('\n'));

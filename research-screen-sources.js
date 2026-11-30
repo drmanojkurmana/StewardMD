@@ -236,6 +236,29 @@
     return h.join("\n");
   }
 
+  var OPEN_SOURCE_LICENCES = [
+    {
+      id: "blader-humanizer",
+      name: "Humanizer (blader/humanizer)",
+      author: "Siqi Chen (Copyright (c) 2025)",
+      licence: "MIT License",
+      site: "https://github.com/blader/humanizer",
+      note: "AI-phrasing pattern list used for readability editing, restricted by ResearchMD's locked-value, no-new-facts, and academic-register rules."
+    }
+  ];
+
+  function openSourceCardHtml(lib) {
+    var h = [];
+    h.push('<div class="rmd-proc-box" data-rmd-licence="' + esc(lib.id) + '">');
+    h.push('<div class="rmd-prov-row"><span class="rmd-prov-lbl">Component</span><span class="rmd-proc-name">' + esc(lib.name) + '</span></div>');
+    h.push('<div class="rmd-prov-row"><span class="rmd-prov-lbl">Copyright</span><span>' + esc(lib.author) + '</span></div>');
+    h.push('<div class="rmd-prov-row"><span class="rmd-prov-lbl">Licence</span><span>' + esc(lib.licence) + '</span></div>');
+    h.push('<div class="rmd-prov-row"><span class="rmd-prov-lbl">Use</span><span>' + esc(lib.note) + '</span></div>');
+    h.push('<div class="rmd-src-links"><a href="' + esc(lib.site) + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + esc(lib.name) + ' repository">Repository</a></div>');
+    h.push('</div>');
+    return h.join("\n");
+  }
+
   function render(container) {
     if (!container) return;
     ensureCss();
@@ -277,6 +300,14 @@
     h.push('<h3 class="rmd-card-heading">Credit lines and retrieval dates</h3>');
     h.push('<p class="rmd-muted" style="margin:0">Screens that show literature results also show the credit line each source requires, and the date the results were retrieved when the screen knows it. The credit lines are the exact wording the database terms ask for.</p>');
     h.push('</div>');
+
+    h.push('<div class="rmd-card">');
+    h.push('<h3 class="rmd-card-heading">Open-source licences</h3>');
+    h.push('<p class="rmd-muted" style="margin:0">Third-party open-source components and pattern libraries used in StewardMD ResearchMD:</p>');
+    for (var li = 0; li < OPEN_SOURCE_LICENCES.length; li++) {
+      h.push(openSourceCardHtml(OPEN_SOURCE_LICENCES[li]));
+    }
+    h.push('</div>');
     h.push('</div>');
 
     h.push('</div>');
@@ -292,6 +323,7 @@
     NOTICES: NOTICES,
     SOURCES: SOURCES,
     PROCESSORS: PROCESSORS,
+    OPEN_SOURCE_LICENCES: OPEN_SOURCE_LICENCES,
     notice: function (id) { return NOTICES[id] || ""; },
     itemsSources: itemsSources,
     creditHtml: creditHtml,

@@ -91,6 +91,234 @@
     newResponseSectionId: "methods-statistical-analysis",
     newResponseChangeNote: ""
   };
+  var DRAFT_OPT_STORAGE_KEY = "smd_rmd_draft_opt_v1";
+  var catalogueCache = null;
+  var cataloguePromise = null;
+
+  function activeProj() {
+    return (SMD.store && typeof SMD.store.getActiveProject === "function") ? SMD.store.getActiveProject() : null;
+  }
+
+  function normCatalogueEntry(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var id = String(raw.id || "").trim();
+    if (!id) return null;
+    var lim = (raw.wordLimits && typeof raw.wordLimits === "object") ? raw.wordLimits : {};
+    var dispLim = (raw.limits && typeof raw.limits === "object") ? raw.limits : {};
+    return {
+      id: id,
+      name: String(raw.name || id),
+      shortName: String(raw.shortName || raw.name || id),
+      issn: raw.issn || "",
+      specialty: raw.specialty || "",
+      region: raw.region || "",
+      url: raw.url || raw.authorInstructionsUrl || "",
+      wordLimit: raw.wordLimit != null ? raw.wordLimit : (lim.main != null ? lim.main : null),
+      abstractWordLimit: raw.abstractWordLimit != null ? raw.abstractWordLimit : (lim.abstract != null ? lim.abstract : null),
+      abstractFormat: raw.abstractFormat || "",
+      referenceStyle: raw.referenceStyle || "vancouver",
+      maxReferences: raw.maxReferences != null ? raw.maxReferences : (dispLim.references != null ? dispLim.references : null),
+      maxTables: raw.maxTables != null ? raw.maxTables : (dispLim.tables != null ? dispLim.tables : null),
+      maxFigures: raw.maxFigures != null ? raw.maxFigures : (dispLim.figures != null ? dispLim.figures : null),
+      articleTypes: Array.isArray(raw.articleTypes) && raw.articleTypes.length ? raw.articleTypes.slice() : ["Original Article"]
+    };
+  }
+
+  function buildFallbackCatalogue() {
+    var out = [];
+    var seen = {};
+    var optApi = G.SMD_RMD_DRAFT_OPTIONS;
+    var fb = (optApi && optApi.FALLBACK_JOURNALS) || {};
+    var fbKeys = Object.keys(fb);
+    for (var i = 0; i < fbKeys.length; i++) {
+      var k = fbKeys[i];
+      if (k === "default") continue;
+      var n = normCatalogueEntry(fb[k]);
+      if (n && !seen[n.id]) {
+        seen[n.id] = true;
+        out.push(n);
+      }
+    }
+    for (var m = 0; m < DEFAULT_MATCHES.length; m++) {
+      var mj = normCatalogueEntry(DEFAULT_MATCHES[m] && DEFAULT_MATCHES[m].journal);
+      if (mj && !seen[mj.id]) {
+        seen[mj.id] = true;
+        out.push(mj);
+      }
+    }
+    if (Array.isArray(st.matches)) {
+      for (var s = 0; s < st.matches.length; s++) {
+        var sj = normCatalogueEntry(st.matches[s] && (st.matches[s].journal || st.matches[s]));
+        if (sj && !seen[sj.id]) {
+          seen[sj.id] = true;
+          out.push(sj);
+        }
+      }
+    }
+    return out;
+  }
+
+  function mergeCatalogue(list) {
+    var base = buildFallbackCatalogue();
+    var byId = {};
+    var out = [];
+    for (var i = 0; i < base.length; i++) {
+      byId[base[i].id] = base[i];
+      out.push(base[i]);
+    }
+    for (var j = 0; j < (list || []).length; j++) {
+      var item = normCatalogueEntry(list[j]);
+      if (!item) continue;
+      if (byId[item.id]) {
+        var cur = byId[item.id];
+        if (item.name) cur.name = item.name;
+        if (item.shortName) cur.shortName = item.shortName;
+        if (item.wordLimit != null) cur.wordLimit = item.wordLimit;
+        if (item.abstractWordLimit != null) cur.abstractWordLimit = item.abstractWordLimit;
+        if (item.abstractFormat) cur.abstractFormat = item.abstractFormat;
+        if (item.referenceStyle) cur.referenceStyle = item.referenceStyle;
+        if (item.maxReferences != null) cur.maxReferences = item.maxReferences;
+        if (item.maxTables != null) cur.maxTables = item.maxTables;
+        if (item.maxFigures != null) cur.maxFigures = item.maxFigures;
+        if (item.articleTypes && item.articleTypes.length) cur.articleTypes = item.articleTypes;
+        if (item.url) cur.url = item.url;
+      } else {
+        byId[item.id] = item;
+        out.push(item);
+      }
+    }
+    catalogueCache = out;
+    return out;
+  }
+
+  function getCatalogue() {
+    if (catalogueCache && catalogueCache.length) return catalogueCache;
+    return buildFallbackCatalogue();
+  }
+
+  function loadCatalogue() {
+    if (catalogueCache && catalogueCache.length > 13) return Promise.resolve(catalogueCache);
+    if (cataloguePromise) return cataloguePromise;
+    if (!SMD.api || typeof SMD.api.request !== "function") {
+      return Promise.resolve(getCatalogue());
+    }
+    cataloguePromise = SMD.api.request("GET", "/v1/journals?catalogue=1").then(function (res) {
+      var list = (res && Array.isArray(res.journals)) ? res.journals : [];
+      cataloguePromise = null;
+      return mergeCatalogue(list);
+    }, function () {
+      cataloguePromise = null;
+      return getCatalogue();
+    });
+    return cataloguePromise;
+  }
+
+  function aliasJournalId(id) {
+    var low = String(id || "").trim();
+    if (low === "thebmj") return "bmj";
+    if (low === "thelancet") return "lancet";
+    if (low === "annals_internal_med") return "annals";
+    return low;
+  }
+
+  function getJournal(id) {
+    var want = String(id || "").trim();
+    if (!want) return null;
+    var list = getCatalogue();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === want) return list[i];
+    }
+    var alt = aliasJournalId(want);
+    for (var j = 0; j < list.length; j++) {
+      if (list[j].id === alt || aliasJournalId(list[j].id) === alt) return list[j];
+    }
+    return null;
+  }
+
+  function readDraftOptMap() {
+    try {
+      if (typeof localStorage === "undefined" || !localStorage) return {};
+      return JSON.parse(localStorage.getItem(DRAFT_OPT_STORAGE_KEY) || "{}") || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function writeDraftOptMap(map) {
+    try {
+      if (typeof localStorage === "undefined" || !localStorage) return;
+      localStorage.setItem(DRAFT_OPT_STORAGE_KEY, JSON.stringify(map || {}));
+    } catch (e) {}
+  }
+
+  function getProjectDraftOption(proj) {
+    var p = proj || activeProj();
+    var pid = (p && (p.id || p.serverId)) || "default";
+    var map = readDraftOptMap();
+    var saved = map[pid] || (p && p.serverId && map[p.serverId]) || (p && p.draftOption) || {};
+    var jid = saved.journalId || (p && (p.targetJournal || p.journal)) || "";
+    var jSpec = jid ? getJournal(jid) : null;
+    var optApi = G.SMD_RMD_DRAFT_OPTIONS;
+    var raw = {
+      lengthMode: saved.lengthMode || "balanced",
+      journalId: jid,
+      journalSpec: jSpec || saved.journalSpec || null,
+      articleType: saved.articleType || "",
+      sectionId: saved.sectionId || ""
+    };
+    return (optApi && typeof optApi.normalizeDraftOption === "function")
+      ? optApi.normalizeDraftOption(raw, jid, jSpec)
+      : raw;
+  }
+
+  function saveProjectDraftOption(proj, patch) {
+    var p = proj || activeProj();
+    var pid = (p && (p.id || p.serverId)) || "default";
+    var prev = getProjectDraftOption(p);
+    var nextRaw = {
+      lengthMode: (patch && patch.lengthMode !== undefined) ? patch.lengthMode : prev.lengthMode,
+      journalId: (patch && patch.journalId !== undefined) ? patch.journalId : prev.journalId,
+      articleType: (patch && patch.articleType !== undefined) ? patch.articleType : prev.articleType,
+      sectionId: (patch && patch.sectionId !== undefined) ? patch.sectionId : prev.sectionId
+    };
+    if (patch && patch.journalId !== undefined && patch.journalId !== prev.journalId && patch.articleType === undefined) {
+      nextRaw.articleType = "";
+    }
+    var jSpec = nextRaw.journalId ? getJournal(nextRaw.journalId) : null;
+    var optApi = G.SMD_RMD_DRAFT_OPTIONS;
+    var norm = (optApi && typeof optApi.normalizeDraftOption === "function")
+      ? optApi.normalizeDraftOption(nextRaw, nextRaw.journalId, jSpec)
+      : nextRaw;
+    var compact = {
+      lengthMode: norm.lengthMode,
+      journalId: norm.journalId || "",
+      articleType: norm.articleType || "",
+      sectionId: norm.sectionId || ""
+    };
+    var map = readDraftOptMap();
+    map[pid] = compact;
+    if (p && p.serverId && p.serverId !== pid) map[p.serverId] = compact;
+    writeDraftOptMap(map);
+    if (p && SMD.store && typeof SMD.store.updateProject === "function") {
+      var upd = { draftOption: compact };
+      if (compact.journalId) {
+        upd.targetJournal = compact.journalId;
+        if (norm.journalSpec && norm.journalSpec.name) upd.targetJournalName = norm.journalSpec.name;
+      }
+      try { SMD.store.updateProject(p.id, upd); } catch (e) {}
+    }
+    return norm;
+  }
+
+  SMD.journals = {
+    getCatalogue: getCatalogue,
+    loadCatalogue: loadCatalogue,
+    getJournal: getJournal,
+    getProjectDraftOption: getProjectDraftOption,
+    saveProjectDraftOption: saveProjectDraftOption
+  };
+  G.SMD_RMD_JOURNALS = SMD.journals;
+
   var seq = 0;
 
   function load(container) {
@@ -351,6 +579,13 @@
         h.push('</div>');
       }
 
+      var curProj = activeProj();
+      var curTarget = curProj && (curProj.targetJournal || curProj.journal);
+      var isPicked = !!(curTarget && (curTarget === j.id || aliasJournalId(curTarget) === aliasJournalId(j.id)));
+      h.push('<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap">');
+      h.push('<button type="button" class="rmd-btn ' + (isPicked ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-select-journal="' + esc(j.id) + '" aria-pressed="' + (isPicked ? 'true' : 'false') + '">' + (isPicked ? 'Selected for drafting' : 'Use for drafting') + '</button>');
+      h.push('</div>');
+
       h.push('</div>');
     }
     h.push('</div>');
@@ -598,6 +833,19 @@
       desInput.onchange = function () { st.designInput = this.value; };
     }
     on('[data-rmd="match-journals"]', function () { runJournalMatch(container); });
+    var selBtns = container.querySelectorAll("[data-rmd-select-journal]");
+    for (var sj = 0; sj < selBtns.length; sj++) {
+      selBtns[sj].onclick = function () {
+        var jid = this.getAttribute("data-rmd-select-journal");
+        var proj = activeProj();
+        var picked = getJournal(jid);
+        if (proj && jid) {
+          saveProjectDraftOption(proj, { lengthMode: "journal", journalId: jid });
+          st.announce = "Target journal set to " + ((picked && picked.name) || jid) + " for manuscript drafting.";
+          render(container);
+        }
+      };
+    }
 
     // Reviewer comment binds
     var rLabelInput = container.querySelector("#rmdReviewerLabel");

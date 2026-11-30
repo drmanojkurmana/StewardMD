@@ -3513,15 +3513,42 @@
     throw err;
   }
 
+  function thesisDraftOpt() {
+    var optApi = G.SMD_RMD_DRAFT_OPTIONS;
+    var jr = journalOf();
+    var jid = (jr && jr.id) || "default";
+    var mode = (ts && ts.draftLengthMode) || "journal";
+    var at = (ts && ts.draftArticleType) || "";
+    return optApi
+      ? optApi.normalizeDraftOption({ lengthMode: mode, journalId: jid, journalSpec: jr, articleType: at }, jid, jr)
+      : { lengthMode: mode, journalId: jid, journalSpec: jr, articleType: at, sectionId: "" };
+  }
+
+  function effectiveThesisWordLimit(jr) {
+    var opt = thesisDraftOpt();
+    var base = (jr && jr.wordLimit) || 3000;
+    if (opt.lengthMode === "short") return Math.min(base, 1400);
+    if (opt.lengthMode === "balanced") return Math.min(base, 3000);
+    if (opt.lengthMode === "detailed") return Math.max(base, 4000);
+    return base;
+  }
+
   function callThesisAi(reqSection, pages, budget, extraMeta) {
     var jr = journalOf();
+    var opt = thesisDraftOpt();
     var inp = {
       pages: pages || [],
       filename: ts.filename || "",
       paperType: labelFor(ts.paperType || "obs"),
       checklist: ts.checklist || "strobe",
       journalId: jr.id || "",
-      wordLimit: budget
+      wordLimit: budget,
+      lengthMode: opt.lengthMode || "journal",
+      draftOption: {
+        lengthMode: opt.lengthMode || "journal",
+        journalId: jr.id || "",
+        articleType: opt.articleType || ""
+      }
     };
     if (reqSection) inp.section = reqSection;
     if (extraMeta && extraMeta.abstractLimit) inp.abstractLimit = extraMeta.abstractLimit;
@@ -3780,7 +3807,7 @@
     opts = opts || {};
     ts = loadThesis(tpid);
     var jr = journalOf();
-    var mainLimit = jr.wordLimit || 3000;
+    var mainLimit = effectiveThesisWordLimit(jr);
     var absLimit = abstractLimitOf(jr);
     var allPages = ts.pages || [];
     var chars = totalThesisChars(allPages);
@@ -4300,15 +4327,28 @@
     var gate = aiGate(proj);
     if (!ts.pages || !ts.pages.length) { needPagesHtml(container); return; }
     var jr = journalOf();
+    var dOpt = thesisDraftOpt();
     var mayAi = gate.allowed;
     var h = ['<div class="rmd-p2-screen rmd-thesis-screen">'];
     h.push('<div class="rmd-card">');
     h.push('<h2>Shape the draft</h2>');
-    h.push('<p class="rmd-screen-subtitle">Target: ' + esc(jr.name) + '. Word limit: ' + jr.wordLimit + ' words. ' + esc(jr.abstractFormat) + '. MaiK keeps your wording and never invents a number; every number is checked against your thesis.</p>');
+    h.push('<p class="rmd-screen-subtitle">Target: ' + esc(jr.name) + '. Word limit: ' + effectiveThesisWordLimit(jr) + ' words. ' + esc(jr.abstractFormat) + '. MaiK keeps your wording and never invents a number; every number is checked against your thesis.</p>');
     h.push('<div class="rmd-chapter-map smd-books-keep" id="rmdChapterMap"></div>');
     if (mayAi) {
+      var optApi = G.SMD_RMD_DRAFT_OPTIONS;
+      if (optApi && typeof optApi.renderPanelHtml === "function") {
+        h.push(optApi.renderPanelHtml({
+          idPrefix: "rmdThesisDopt",
+          option: dOpt,
+          manuscript: ts.draft ? { sections: ts.draft.sections || [], references: ts.draft.references || [] } : null,
+          allowSectionScope: false,
+          showOpenJournals: false,
+          task: "thesis_to_paper",
+          inputLength: totalThesisChars(ts.pages || [])
+        }));
+      }
       var st = draftAi || (draftAi = SMD.ai.state());
-      h.push(SMD.ai.barHtml(st, { task: "thesis_to_paper", label: "paper draft", inputLength: totalThesisChars(ts.pages || []) }));
+      h.push(SMD.ai.barHtml(st, { task: "thesis_to_paper", label: "paper draft", inputLength: totalThesisChars(ts.pages || []), draftOption: dOpt }));
     } else {
       h.push('<p class="rmd-thesis-meta">Only the project owner, editor or analyst can ask MaiK. You can still edit and save the draft yourself.</p>');
     }
@@ -4324,6 +4364,25 @@
     renderSectionProgress(container);
     renderDraftBody(container);
     if (mayAi) {
+      if (G.SMD_RMD_DRAFT_OPTIONS && typeof G.SMD_RMD_DRAFT_OPTIONS.bindPanel === "function") {
+        G.SMD_RMD_DRAFT_OPTIONS.bindPanel(container, {
+          option: dOpt,
+          onChange: function (nextOpt) {
+            var patch = {
+              draftLengthMode: nextOpt.lengthMode,
+              draftArticleType: nextOpt.articleType || ""
+            };
+            if (nextOpt.journalId && nextOpt.journalSpec) {
+              patch.journal = journalFromCatalogue(nextOpt.journalSpec);
+              syncProjectJournal(tpid, patch.journal);
+            }
+            saveThesis(tpid, patch);
+            ts = loadThesis(tpid);
+            renderDraft(container);
+          },
+          onCatalogueLoaded: function () { renderDraft(container); }
+        });
+      }
       var st2 = draftAi;
       SMD.ai.bind(container, st2, {
         pid: tpid,

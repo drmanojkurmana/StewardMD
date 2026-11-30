@@ -381,6 +381,14 @@
     polishBusy: false,
     polishError: null,
     polishDraft: null,
+    humanizeOpen: false,
+    humanizeScope: "section",
+    humanizeBusy: false,
+    humanizeError: null,
+    humanizeDraft: null,
+    humanizeSelection: null,
+    humanizeHistory: [],
+    humanizeHistoryPid: null,
     poJobId: null,
     poStatus: null,
     poError: null,
@@ -396,8 +404,77 @@
     poActualInr: null,
     approvedSections: {},
     redraftOpen: false,
-    moreMenuOpen: false
+    moreMenuOpen: false,
+    draftOption: null,
+    draftWarnings: [],
+    poQuoteOptionKey: ""
   };
+
+  function draftOptionsApi() {
+    return (G && G.SMD_RMD_DRAFT_OPTIONS) || null;
+  }
+
+  function journalsApi() {
+    return (G && (G.SMD_RMD_JOURNALS || (SMD && SMD.journals))) || null;
+  }
+
+  function getActiveDraftOption() {
+    var optApi = draftOptionsApi();
+    var jApi = journalsApi();
+    var store = SMD.store;
+    var proj = store ? store.getActiveProject() : null;
+    if (st.draftOption) {
+      return optApi ? optApi.normalizeDraftOption(st.draftOption, st.draftOption.journalId, st.draftOption.journalSpec) : st.draftOption;
+    }
+    if (jApi && typeof jApi.getProjectDraftOption === "function") {
+      return jApi.getProjectDraftOption(proj);
+    }
+    var jid = (proj && (proj.targetJournal || proj.journal)) || "";
+    return optApi ? optApi.normalizeDraftOption({ lengthMode: "balanced", journalId: jid }, jid, null) : { lengthMode: "balanced", journalId: jid, sectionId: "" };
+  }
+
+  function setActiveDraftOption(patch) {
+    var optApi = draftOptionsApi();
+    var jApi = journalsApi();
+    var store = SMD.store;
+    var proj = store ? store.getActiveProject() : null;
+    var cur = getActiveDraftOption();
+    var nextRaw = {
+      lengthMode: (patch && patch.lengthMode !== undefined) ? patch.lengthMode : cur.lengthMode,
+      journalId: (patch && patch.journalId !== undefined) ? patch.journalId : cur.journalId,
+      journalSpec: (patch && patch.journalSpec !== undefined) ? patch.journalSpec : cur.journalSpec,
+      articleType: (patch && patch.articleType !== undefined) ? patch.articleType : cur.articleType,
+      sectionId: (patch && patch.sectionId !== undefined) ? patch.sectionId : cur.sectionId
+    };
+    var next = jApi && typeof jApi.saveProjectDraftOption === "function"
+      ? jApi.saveProjectDraftOption(proj, nextRaw)
+      : (optApi ? optApi.normalizeDraftOption(nextRaw, nextRaw.journalId, nextRaw.journalSpec) : nextRaw);
+    st.draftOption = next;
+    st.poConfirm = null;
+    st.poQuoteOptionKey = "";
+    return next;
+  }
+
+  function draftOptionKey(opt) {
+    var o = opt || {};
+    return [o.lengthMode || "balanced", o.journalId || "", o.articleType || "", o.sectionId || ""].join("|");
+  }
+
+  function isDraftableSectionId(sid) {
+    var id = String(sid || "").toLowerCase();
+    return id !== "references" && id !== "appendix";
+  }
+
+  function draftScopeSections(man, proj) {
+    var nav = sectionSidebarItems(man, proj);
+    var out = [];
+    for (var i = 0; i < nav.length; i++) {
+      if (nav[i] && isDraftableSectionId(nav[i].id)) {
+        out.push({ id: nav[i].id, label: nav[i].label || nav[i].id });
+      }
+    }
+    return out;
+  }
 
   var seq = 0;
   var lastContainer = null;
@@ -830,38 +907,66 @@
     try { return v.toLocaleString("en-IN"); } catch (e) { return String(v); }
   }
 
-  function poQuoteTokensText() {
-    if (st.poQuoteMinMt != null && st.poQuoteMaxMt != null) {
-      return poMtText(st.poQuoteMinMt) + " to " + poMtText(st.poQuoteMaxMt) + " MaiK Tokens";
+  function poQuoteTokensText(opt) {
+    var optApi = draftOptionsApi();
+    var minMt = st.poQuoteMinMt;
+    var maxMt = st.poQuoteMaxMt;
+    if (minMt != null && maxMt != null) {
+      if (opt && optApi && typeof optApi.quoteDraftOption === "function" && st.poQuoteOptionKey !== draftOptionKey(opt)) {
+        var scaled = optApi.quoteDraftOption({ expectedMinMt: minMt, expectedMaxMt: maxMt, calls: 64 }, opt);
+        minMt = scaled.expectedMinMt;
+        maxMt = scaled.expectedMaxMt;
+      }
+      return poMtText(minMt) + " to " + poMtText(maxMt) + " MaiK Tokens";
     }
     if (st.poQuoteMt != null) return poMtText(st.poQuoteMt) + " MaiK Tokens";
     return "";
   }
 
+  function poCallBudgetFor(opt) {
+    if (opt && opt.sectionId) return Math.min(opt.poCallBudget || 24, 16);
+    return (opt && opt.poCallBudget) || 64;
+  }
+
+  function poOptionSummary(opt) {
+    if (!opt) return "Balanced";
+    var parts = [opt.label || opt.lengthMode || "Balanced"];
+    if (opt.lengthMode === "journal" && opt.journalSpec) {
+      parts.push(opt.journalSpec.shortName || opt.journalSpec.name);
+      if (opt.articleType) parts.push(opt.articleType);
+    }
+    if (opt.sectionId) parts.push(opt.sectionId + " section only");
+    return parts.join(" | ");
+  }
+
   function poQuoteNote() {
-    var tokText = poQuoteTokensText();
+    var opt = getActiveDraftOption();
+    var calls = poCallBudgetFor(opt);
+    var tokText = poQuoteTokensText(opt);
     if (tokText) {
       var inr = st.poQuoteInr != null ? (" (Rs " + (Math.round(Number(st.poQuoteInr) * 100) / 100) + " ceiling)") : "";
-      return "Server quote: " + tokText + inr + " for up to 64 model calls.";
+      return "Server quote: " + tokText + inr + " (" + poOptionSummary(opt) + ", up to " + calls + " model calls).";
     }
     if (st.poQuoteMicroUsd != null) {
-      return "Server quote: " + quoteUsdText(st.poQuoteMicroUsd) + " for up to 64 model calls.";
+      return "Server quote: " + quoteUsdText(st.poQuoteMicroUsd) + " (" + poOptionSummary(opt) + ", up to " + calls + " model calls).";
     }
-    return "Cost shown before the draft starts. The server quotes this job separately from Ask MaiK.";
+    return "Cost shown before the draft starts (" + poOptionSummary(opt) + ", up to " + calls + " model calls). The server quotes this job separately from Ask MaiK.";
   }
 
   function poConfirmHtml() {
     if (!st.poConfirm) return "";
+    var opt = getActiveDraftOption();
+    var calls = poCallBudgetFor(opt);
     var q = st.poConfirm.quote;
-    var tokText = poQuoteTokensText();
+    var tokText = poQuoteTokensText(opt);
     var sentence = tokText
-      ? "The server quotes " + esc(tokText) + (st.poQuoteInr != null ? (" (Rs " + esc(Math.round(Number(st.poQuoteInr) * 100) / 100) + " ceiling)") : "") + " for up to 64 model calls."
+      ? "The server quotes " + esc(tokText) + (st.poQuoteInr != null ? (" (Rs " + esc(Math.round(Number(st.poQuoteInr) * 100) / 100) + " ceiling)") : "") + " for up to " + calls + " model calls."
       : (q != null
-        ? "The server quotes " + esc(quoteUsdText(q)) + " for up to 64 model calls."
-        : "Cost shown before the draft starts. The server quotes the exact cost when the job is created, and you can cancel while it is queued.");
+        ? "The server quotes " + esc(quoteUsdText(q)) + " for up to " + calls + " model calls."
+        : "Cost shown before the draft starts (" + esc(poOptionSummary(opt)) + ", up to " + calls + " model calls). The server quotes the exact cost when the job is created, and you can cancel while it is queued.");
     var h = [];
     h.push('<div class="rmd-po-confirm" role="group" aria-label="Confirm the full draft">');
-    h.push('  <p><strong>Start a full draft?</strong> PaperOrchestra writes every section from your locked protocol, verified studies and saved analysis. You review and approve the result.</p>');
+    h.push('  <p><strong>' + (opt.sectionId ? 'Draft this section?' : 'Start a full draft?') + '</strong> Option: ' + esc(poOptionSummary(opt)) + '. PaperOrchestra writes from your locked protocol, verified studies and saved analysis. You review and approve the result.</p>');
     h.push('  <p class="rmd-po-cost-note" data-rmd-po-quote>' + sentence + '</p>');
     h.push('  <div class="rmd-po-confirm-actions">');
     h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="po-start">Start draft</button>');
@@ -881,10 +986,12 @@
 
   function poBlockHtml() {
     if (!isPoEnabled()) return "";
+    var opt = getActiveDraftOption();
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
+    var btnLabel = opt && opt.sectionId ? "Draft section (PaperOrchestra)" : "Full draft (PaperOrchestra)";
     var h = [];
     h.push('<div class="rmd-po-block">');
-    h.push('  <button type="button" class="rmd-btn rmd-btn-primary rmd-po-btn" data-rmd="full-draft-po"' + (isPoActive ? ' disabled="disabled"' : '') + '>Full draft (PaperOrchestra)</button>');
+    h.push('  <button type="button" class="rmd-btn rmd-btn-primary rmd-po-btn" data-rmd="full-draft-po"' + (isPoActive ? ' disabled="disabled"' : '') + '>' + esc(btnLabel) + '</button>');
     if (!isPoActive && st.poResumeCheckpoint && isOnDeviceDraftEnabled()) {
       h.push('  <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="po-continue">Continue draft</button>');
     }
@@ -902,10 +1009,17 @@
     if (st.poCreating || st.poStatus === "queued" || st.poStatus === "running") return;
     var store = SMD.store;
     var proj = store ? store.getActiveProject() : null;
+    var opt = getActiveDraftOption();
+    var optKey = draftOptionKey(opt);
     st.poConfirm = { quote: st.poQuoteMicroUsd };
     render(container);
     if (!SMD.api || !proj || !proj.serverId || proj.tutorial || proj.practice) return;
-    SMD.api.request("GET", "/v1/projects/" + encodeURIComponent(proj.serverId) + "/jobs/quote?kind=manuscript_draft").then(function (res) {
+    var qUrl = "/v1/projects/" + encodeURIComponent(proj.serverId) + "/jobs/quote?kind=manuscript_draft" +
+      "&lengthMode=" + encodeURIComponent(opt.lengthMode || "balanced") +
+      (opt.journalId ? "&journalId=" + encodeURIComponent(opt.journalId) : "") +
+      (opt.articleType ? "&articleType=" + encodeURIComponent(opt.articleType) : "") +
+      (opt.sectionId ? "&sectionId=" + encodeURIComponent(opt.sectionId) : "");
+    SMD.api.request("GET", qUrl).then(function (res) {
       var micro = res && (res.quoteMicroUsd != null ? res.quoteMicroUsd : (res.quote && res.quote.quoteMicroUsd));
       if (micro != null) {
         st.poQuoteMicroUsd = micro;
@@ -917,6 +1031,7 @@
         if (res.quoteInr != null) st.poQuoteInr = Number(res.quoteInr);
         if (res.expectedMinMt != null) st.poQuoteMinMt = Number(res.expectedMinMt);
         if (res.expectedMaxMt != null) st.poQuoteMaxMt = Number(res.expectedMaxMt);
+        if (res.lengthMode && res.lengthMode === opt.lengthMode) st.poQuoteOptionKey = optKey;
       }
       render(container);
     }, function () {
@@ -952,6 +1067,7 @@
     if (!JR) {
       return G.SMD_RMD_ONDEVICE_DRAFT.run(jobBundle, {
         resume: !!resume,
+        draftOption: (jobBundle && jobBundle.manifest && jobBundle.manifest.draftOption) || getActiveDraftOption(),
         phiOverride: jobBundle && jobBundle.phiOverride,
         onPhiOverride: poOverridePrompt,
         onProgress: function (info) {
@@ -1000,6 +1116,7 @@
       return G.SMD_RMD_ONDEVICE_DRAFT.run(jobBundle, {
         resume: !!(resume || (resumeCtx && resumeCtx.resume)),
         tryNumber: (resumeCtx && resumeCtx.tryNumber) || 1,
+        draftOption: (jobBundle && jobBundle.manifest && jobBundle.manifest.draftOption) || getActiveDraftOption(),
         phiOverride: jobBundle && jobBundle.phiOverride,
         onPhiOverride: poOverridePrompt,
         signal: resumeCtx && resumeCtx.signal,
@@ -1212,10 +1329,19 @@
     var pid = encodeURIComponent(apiProjectId());
     var randKey = "po_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
     var onDevice = useOnDeviceDraft();
+    var draftOpt = getActiveDraftOption();
     var body = {
       kind: "manuscript_draft",
-      idempotencyKey: randKey
+      idempotencyKey: randKey,
+      draftOption: {
+        lengthMode: draftOpt.lengthMode || "balanced",
+        journalId: draftOpt.journalId || "",
+        articleType: draftOpt.articleType || "",
+        sectionId: draftOpt.sectionId || "",
+        journalSpec: draftOpt.journalSpec || null
+      }
     };
+    if (draftOpt.journalId) body.journalId = draftOpt.journalId;
     if (onDevice) body.runner = "device";
     var store = SMD.store;
     /* The job reads studies and runs on the server. Let the immediate study
@@ -1304,6 +1430,14 @@
       st.polishBusy = false;
       st.polishError = null;
       st.polishDraft = null;
+      st.humanizeOpen = false;
+      st.humanizeScope = "section";
+      st.humanizeBusy = false;
+      st.humanizeError = null;
+      st.humanizeDraft = null;
+      st.humanizeSelection = null;
+      st.humanizeHistory = [];
+      st.humanizeHistoryPid = null;
       clearPoPoll();
       st.poJobId = null;
       st.poStatus = null;
@@ -1322,6 +1456,9 @@
       st.redraftOpen = false;
       st.moreMenuOpen = false;
       st.phoneTab = "sections";
+      st.draftOption = null;
+      st.draftWarnings = [];
+      st.poQuoteOptionKey = "";
     }
     st.projectId = newPid;
     if (params && params.sectionId) {
@@ -1543,6 +1680,539 @@
     });
   }
 
+  /* ---------- Humanizer (MIT blader/humanizer rules + ResearchMD locks) ---------- */
+
+  var HUMANIZE_HIST_KEY = "smd_rmd_humanize_history_v1";
+
+  function humanizerApi() {
+    return (G && G.SMD_RMD_HUMANIZER) || (SMD && SMD.humanizer) || null;
+  }
+
+  function ensureHumanizeHistory() {
+    var pid = st.projectId || activeProjectId();
+    if (!pid) return [];
+    if (st.humanizeHistoryPid === pid && Array.isArray(st.humanizeHistory)) return st.humanizeHistory;
+    var list = [];
+    try {
+      if (typeof localStorage !== "undefined" && localStorage.getItem) {
+        var all = JSON.parse(localStorage.getItem(HUMANIZE_HIST_KEY) || "{}") || {};
+        if (Array.isArray(all[pid])) list = all[pid];
+      }
+    } catch (e) { list = []; }
+    st.humanizeHistory = list;
+    st.humanizeHistoryPid = pid;
+    return list;
+  }
+
+  function persistHumanizeHistory() {
+    var pid = st.projectId || activeProjectId();
+    if (!pid) return;
+    try {
+      if (typeof localStorage !== "undefined" && localStorage.setItem) {
+        var all = {};
+        try { all = JSON.parse(localStorage.getItem(HUMANIZE_HIST_KEY) || "{}") || {}; } catch (e2) { all = {}; }
+        all[pid] = (st.humanizeHistory || []).slice(-12);
+        localStorage.setItem(HUMANIZE_HIST_KEY, JSON.stringify(all));
+      }
+    } catch (e) {}
+  }
+
+  function isHumanizableSection(sec) {
+    if (!sec || !sec.id || typeof sec.text !== "string" || !sec.text.trim()) return false;
+    var sid = String(sec.id).toLowerCase().replace(/[^a-z0-9]+/g, "");
+    if (sid === "references" || sid === "bibliography" || sid === "declarations" ||
+        sid === "tables" || sid === "figures" || /references$/.test(sid)) {
+      return false;
+    }
+    return true;
+  }
+
+  function activeHumanizeSelection() {
+    var sel = st.humanizeSelection;
+    var cur = getSection(st.selectedSectionId);
+    if (!sel || !cur || sel.sectionId !== cur.id) return null;
+    if (typeof sel.start !== "number" || typeof sel.end !== "number" || sel.end <= sel.start) return null;
+    var curText = String(cur.text || "");
+    if (sel.end > curText.length || curText.slice(sel.start, sel.end) !== sel.text) return null;
+    if (!String(sel.text || "").trim()) return null;
+    return sel;
+  }
+
+  function humanizeInputCharsForScope(scope) {
+    var s = scope || st.humanizeScope || "section";
+    if (s === "selection") {
+      var sel = activeHumanizeSelection();
+      if (sel) return String(sel.text || "").length;
+    }
+    if (s === "manuscript" && st.manuscript && Array.isArray(st.manuscript.sections)) {
+      var total = 0;
+      for (var i = 0; i < st.manuscript.sections.length; i++) {
+        if (isHumanizableSection(st.manuscript.sections[i])) {
+          total += String(st.manuscript.sections[i].text || "").length;
+        }
+      }
+      return total;
+    }
+    var cur = getSection(st.selectedSectionId);
+    return cur ? String(cur.text || "").length : 0;
+  }
+
+  function humanizeReasonText(code) {
+    var hApi = humanizerApi();
+    var map = (hApi && hApi.REASON_MAP) || {};
+    var k = String(code || "").toLowerCase().replace(/[\s-]+/g, "_");
+    return map[k] || map[code] || (code ? String(code).replace(/_/g, " ") : "AI phrasing removed");
+  }
+
+  function sameBagMap(a, b) {
+    var ak = Object.keys(a || {});
+    var bk = Object.keys(b || {});
+    if (ak.length !== bk.length) return false;
+    for (var i = 0; i < ak.length; i++) {
+      if (a[ak[i]] !== b[ak[i]]) return false;
+    }
+    return true;
+  }
+
+  function verifyHumanizeParagraph(before, after, hApi, extraDrugs) {
+    if (typeof after !== "string" || !after.trim()) {
+      return "Humanizer returned empty paragraph text.";
+    }
+    if (!hApi) return "";
+    if (!sameBagMap(hApi.tokenBagOf(before), hApi.tokenBagOf(after))) {
+      return "Humanizer changed or dropped a {{run:...}} result token.";
+    }
+    if (!sameBagMap(hApi.numberBagOf(before), hApi.numberBagOf(after))) {
+      return "Humanizer changed or added a number.";
+    }
+    if (!sameBagMap(hApi.citeBagOf(before), hApi.citeBagOf(after))) {
+      return "Humanizer changed or added a citation marker.";
+    }
+    if (!sameBagMap(hApi.tableFigBagOf(before), hApi.tableFigBagOf(after))) {
+      return "Humanizer changed or added a table or figure reference.";
+    }
+    if (!sameBagMap(hApi.drugBagOf(before, extraDrugs), hApi.drugBagOf(after, extraDrugs))) {
+      return "Humanizer changed or added a drug name.";
+    }
+    return "";
+  }
+
+  function chunkSectionParagraphs(text, hApi, maxChars) {
+    var limit = maxChars || 5500;
+    var splitObj = hApi ? hApi.splitParagraphs(text) : { paragraphs: [String(text || "")], separators: [], leading: "", trailing: "" };
+    var paras = splitObj.paragraphs || [];
+    var batches = [];
+    var curParas = [];
+    var curChars = 0;
+    for (var i = 0; i < paras.length; i++) {
+      var p = paras[i];
+      var addLen = p.length + 2;
+      if (curParas.length > 0 && (curChars + addLen) > limit) {
+        batches.push({ startIndex: i - curParas.length, text: curParas.join("\n\n") });
+        curParas = [p];
+        curChars = p.length;
+      } else {
+        curParas.push(p);
+        curChars += addLen;
+      }
+    }
+    if (curParas.length) {
+      batches.push({ startIndex: paras.length - curParas.length, text: curParas.join("\n\n") });
+    }
+    return { splitObj: splitObj, batches: batches };
+  }
+
+  function recordHumanizeSnapshot(draft) {
+    if (!draft || !draft.sections || !draft.sections.length) return null;
+    if (draft.historyId) return draft.historyId;
+    var list = ensureHumanizeHistory();
+    var snapSecs = [];
+    for (var i = 0; i < draft.sections.length; i++) {
+      var sr = draft.sections[i];
+      var liveSec = getSection(sr.sectionId);
+      snapSecs.push({
+        sectionId: sr.sectionId,
+        sectionHeading: sr.sectionHeading || sr.sectionId,
+        before: liveSec ? String(liveSec.text || "") : String(sr.originalSectionText || "")
+      });
+    }
+    var hid = "hum_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    list.push({
+      id: hid,
+      ts: Date.now(),
+      scope: draft.scope,
+      label: draft.scope === "manuscript"
+        ? "Whole manuscript (" + snapSecs.length + " sections)"
+        : (draft.scope === "selection" ? "Selected passage (" + (snapSecs[0] ? snapSecs[0].sectionHeading : "section") + ")" : (snapSecs[0] ? snapSecs[0].sectionHeading : "Section")),
+      sections: snapSecs,
+      undone: false
+    });
+    st.humanizeHistory = list;
+    persistHumanizeHistory();
+    draft.historyId = hid;
+    return hid;
+  }
+
+  function rebuildHumanizeSectionText(secRec, hApi) {
+    var list = [];
+    for (var i = 0; i < secRec.paragraphs.length; i++) {
+      var p = secRec.paragraphs[i];
+      list.push(p.status === "accepted" ? p.after : p.before);
+    }
+    var joined = hApi ? hApi.joinParagraphs(secRec.splitObj, list) : list.join("\n\n");
+    if (secRec.selectionRange) {
+      var base = String(secRec.originalSectionText || "");
+      return base.slice(0, secRec.selectionRange.start) + joined + base.slice(secRec.selectionRange.end);
+    }
+    return joined;
+  }
+
+  function syncHumanizedSectionsToServer(changedSecObjs) {
+    if (!changedSecObjs || !changedSecObjs.length) return Promise.resolve();
+    saveLocalManuscript(st.projectId, st.manuscript);
+    if (!SMD.api) return Promise.resolve();
+    return syncDraftSectionsToServer(changedSecObjs);
+  }
+
+  function noteHumanizeInAiProvenance(secHeadings, modelName) {
+    if (!st.manuscript) return;
+    var prev = (st.manuscript.ai && typeof st.manuscript.ai === "object") ? st.manuscript.ai : null;
+    if (!prev || (!prev.whatItDid && (!prev.draftedSections || !prev.draftedSections.length))) {
+      st.manuscript.ai = {
+        model: String(modelName || ""),
+        draftedSections: [],
+        draftedSectionIds: [],
+        whatItDid: "It edited wording for readability in " + (secHeadings.length ? secHeadings.join(", ") : "the manuscript")
+      };
+    } else if (!prev.model && modelName) {
+      prev.model = String(modelName);
+    }
+  }
+
+  function applyHumanizeStatusToManuscript(container, statusMsg) {
+    var draft = st.humanizeDraft;
+    if (!draft || !st.manuscript || st.manuscript.status === "locked") return;
+    var hApi = humanizerApi();
+    recordHumanizeSnapshot(draft);
+    var changedSync = [];
+    var headings = [];
+    for (var i = 0; i < draft.sections.length; i++) {
+      var sr = draft.sections[i];
+      var nextText = rebuildHumanizeSectionText(sr, hApi);
+      var sec = getSection(sr.sectionId);
+      if (sec) {
+        sec.text = nextText;
+        changedSync.push({ id: sec.id, heading: sec.heading || sec.id, text: sec.text });
+        headings.push(sec.heading || sec.id);
+      }
+    }
+    noteHumanizeInAiProvenance(headings, draft.model);
+    st.saveNotice = statusMsg || "Humanizer changes applied.";
+    render(container);
+    syncHumanizedSectionsToServer(changedSync);
+  }
+
+  function acceptAllHumanize(container) {
+    var draft = st.humanizeDraft;
+    if (!draft || !st.manuscript || st.manuscript.status === "locked") return;
+    for (var i = 0; i < draft.sections.length; i++) {
+      var sr = draft.sections[i];
+      for (var j = 0; j < sr.paragraphs.length; j++) {
+        if (sr.paragraphs[j].changed && sr.paragraphs[j].status !== "rejected") {
+          sr.paragraphs[j].status = "accepted";
+        }
+      }
+    }
+    applyHumanizeStatusToManuscript(container, "All humanizer suggestions accepted.");
+  }
+
+  function undoDraftHumanize(container) {
+    var draft = st.humanizeDraft;
+    if (!draft || !st.manuscript || st.manuscript.status === "locked") return;
+    for (var i = 0; i < draft.sections.length; i++) {
+      var sr = draft.sections[i];
+      for (var j = 0; j < sr.paragraphs.length; j++) {
+        if (sr.paragraphs[j].status === "accepted") sr.paragraphs[j].status = "pending";
+      }
+    }
+    var hApi = humanizerApi();
+    var changedSync = [];
+    for (var k = 0; k < draft.sections.length; k++) {
+      var sRec = draft.sections[k];
+      var sec = getSection(sRec.sectionId);
+      if (sec) {
+        sec.text = sRec.selectionRange ? String(sRec.originalSectionText || "") : rebuildHumanizeSectionText(sRec, hApi);
+        changedSync.push({ id: sec.id, heading: sec.heading || sec.id, text: sec.text });
+      }
+    }
+    if (draft.historyId) {
+      var list = ensureHumanizeHistory();
+      for (var hi = 0; hi < list.length; hi++) {
+        if (list[hi].id === draft.historyId) list[hi].undone = true;
+      }
+      persistHumanizeHistory();
+    }
+    st.saveNotice = "Reverted humanizer changes.";
+    render(container);
+    syncHumanizedSectionsToServer(changedSync);
+  }
+
+  function restoreHumanizeHistoryEntry(container, hid) {
+    if (!st.manuscript || st.manuscript.status === "locked") return;
+    var list = ensureHumanizeHistory();
+    var target = null;
+    for (var i = list.length - 1; i >= 0; i--) {
+      if (hid ? (list[i].id === hid) : !list[i].undone) {
+        target = list[i];
+        break;
+      }
+    }
+    if (!target || !target.sections) return;
+    var changedSync = [];
+    for (var j = 0; j < target.sections.length; j++) {
+      var item = target.sections[j];
+      var sec = getSection(item.sectionId);
+      if (sec && typeof item.before === "string") {
+        sec.text = item.before;
+        changedSync.push({ id: sec.id, heading: sec.heading || sec.id, text: sec.text });
+      }
+    }
+    target.undone = true;
+    persistHumanizeHistory();
+    if (st.humanizeDraft && st.humanizeDraft.historyId === target.id) {
+      for (var dsi = 0; dsi < st.humanizeDraft.sections.length; dsi++) {
+        var ps = st.humanizeDraft.sections[dsi].paragraphs;
+        for (var pi = 0; pi < ps.length; pi++) {
+          if (ps[pi].status === "accepted") ps[pi].status = "pending";
+        }
+      }
+    }
+    st.saveNotice = "Restored manuscript text before humanizing.";
+    render(container);
+    syncHumanizedSectionsToServer(changedSync);
+  }
+
+  function runHumanize(container) {
+    if (!st.manuscript || st.manuscript.status === "locked") return;
+    var editor = container ? container.querySelector("#rmdSectionEditor") : null;
+    if (editor && editor.getAttribute("contenteditable") === "true") {
+      syncEditorText(editor);
+    }
+    st.humanizeOpen = true;
+    st.humanizeError = null;
+    st.humanizeDraft = null;
+
+    /* Offline-safe check: fail clearly without touching any section */
+    if (G.navigator && G.navigator.onLine === false) {
+      st.humanizeBusy = false;
+      st.humanizeError = {
+        message: "You appear to be offline. Connect to the internet to run the Humanizer. Your manuscript was not changed."
+      };
+      render(container);
+      return;
+    }
+    if (!SMD.api) {
+      st.humanizeBusy = false;
+      st.humanizeError = {
+        message: "Not connected to the server. Your manuscript was not changed."
+      };
+      render(container);
+      return;
+    }
+
+    var scope = st.humanizeScope || "section";
+    var curSec = getSection(st.selectedSectionId);
+    var targets = [];
+    if (scope === "selection") {
+      var sel = activeHumanizeSelection();
+      if (!sel) {
+        st.humanizeError = { message: "Select a passage inside the current section editor first, or choose Selected section." };
+        render(container);
+        return;
+      }
+      targets.push({
+        sectionId: curSec.id,
+        sectionHeading: curSec.heading || curSec.id,
+        text: sel.text,
+        selectionRange: { start: sel.start, end: sel.end },
+        originalSectionText: String(curSec.text || "")
+      });
+    } else if (scope === "manuscript") {
+      var secs = (st.manuscript && st.manuscript.sections) || [];
+      for (var i = 0; i < secs.length; i++) {
+        if (isHumanizableSection(secs[i])) {
+          targets.push({
+            sectionId: secs[i].id,
+            sectionHeading: secs[i].heading || secs[i].id,
+            text: String(secs[i].text || "")
+          });
+        }
+      }
+      if (!targets.length) {
+        st.humanizeError = { message: "Draft or write at least one manuscript section first before running the Humanizer." };
+        render(container);
+        return;
+      }
+    } else {
+      if (!curSec || !String(curSec.text || "").trim()) {
+        st.humanizeError = { message: "Write a few lines in this section first before running the Humanizer." };
+        render(container);
+        return;
+      }
+      targets.push({
+        sectionId: curSec.id,
+        sectionHeading: curSec.heading || curSec.id,
+        text: String(curSec.text || "")
+      });
+    }
+
+    var hApi = humanizerApi();
+    var store = SMD.store;
+    var proj = store ? store.getActiveProject() : null;
+    var pid = encodeURIComponent(apiProjectId());
+    var dOpt = getActiveDraftOption();
+    var targetJournal = (dOpt && dOpt.journalId) || (proj && (proj.targetJournal || proj.journal)) || "";
+    var extraDrugs = [];
+    if (proj && proj.pico) {
+      if (proj.pico.intervention) extraDrugs.push(String(proj.pico.intervention));
+      if (proj.pico.comparison) extraDrugs.push(String(proj.pico.comparison));
+    }
+
+    /* Validate single-paragraph ceiling before issuing any call */
+    var jobs = [];
+    for (var ti = 0; ti < targets.length; ti++) {
+      var t = targets[ti];
+      var chunked = chunkSectionParagraphs(t.text, hApi, 5500);
+      for (var bi = 0; bi < chunked.batches.length; bi++) {
+        if (chunked.batches[bi].text.length > 8000) {
+          st.humanizeError = { message: "One paragraph in " + t.sectionHeading + " exceeds the 8,000-character limit. Split it into shorter paragraphs and try again." };
+          render(container);
+          return;
+        }
+      }
+      jobs.push({ target: t, splitObj: chunked.splitObj, batches: chunked.batches });
+    }
+
+    st.humanizeBusy = true;
+    render(container);
+
+    var resultsByTarget = [];
+    var totalCostInr = 0;
+    var totalCostMt = 0;
+    var modelUsed = "";
+    var hasMt = false;
+
+    function runJob(ji) {
+      if (ji >= jobs.length) {
+        /* All batches succeeded & verified in memory: build review draft without touching st.manuscript */
+        var totalChanges = 0;
+        for (var ri = 0; ri < resultsByTarget.length; ri++) {
+          var ps = resultsByTarget[ri].paragraphs;
+          for (var pi = 0; pi < ps.length; pi++) {
+            if (ps[pi].changed) totalChanges++;
+          }
+        }
+        st.humanizeBusy = false;
+        st.humanizeDraft = {
+          scope: scope,
+          sections: resultsByTarget,
+          changedCount: totalChanges,
+          costInr: Math.round(totalCostInr * 100) / 100,
+          costMt: hasMt ? Math.round(totalCostMt) : null,
+          model: modelUsed,
+          historyId: null
+        };
+        if (SMD.pricing && SMD.pricing.recordCharge && hasMt) {
+          SMD.pricing.recordCharge(st.ai || (st.ai = SMD.ai ? SMD.ai.state() : {}), { costMt: totalCostMt, costInr: totalCostInr });
+        }
+        render(container);
+        return Promise.resolve();
+      }
+
+      var job = jobs[ji];
+      var secParas = [];
+      function runBatch(bi) {
+        if (bi >= job.batches.length) {
+          resultsByTarget.push({
+            sectionId: job.target.sectionId,
+            sectionHeading: job.target.sectionHeading,
+            originalSectionText: job.target.originalSectionText || job.target.text,
+            selectionRange: job.target.selectionRange || null,
+            splitObj: job.splitObj,
+            paragraphs: secParas
+          });
+          return runJob(ji + 1);
+        }
+        var b = job.batches[bi];
+        var reqInput = {
+          sectionId: job.target.sectionId,
+          sectionHeading: job.target.sectionHeading,
+          scope: scope,
+          text: b.text
+        };
+        if (targetJournal) reqInput.journalId = targetJournal;
+        if (extraDrugs.length) reqInput.drugNames = extraDrugs;
+        return SMD.api.request("POST", "/v1/projects/" + pid + "/ai-draft", {
+          task: "humanize",
+          input: reqInput
+        }).then(function (res) {
+          var d = res && res.draft ? res.draft : (res || {});
+          if (res && res.model && !modelUsed) modelUsed = String(res.model);
+          if (res && res.costInr != null) totalCostInr += Number(res.costInr) || 0;
+          if (res && res.costMt != null) { totalCostMt += Number(res.costMt) || 0; hasMt = true; }
+          var returnedParas = Array.isArray(d.paragraphs) ? d.paragraphs : null;
+          if (!returnedParas) {
+            var fbSplit = hApi ? hApi.splitParagraphs(typeof d.humanized === "string" ? d.humanized : b.text) : { paragraphs: [b.text] };
+            var origSplit = hApi ? hApi.splitParagraphs(b.text) : { paragraphs: [b.text] };
+            returnedParas = [];
+            for (var fi = 0; fi < origSplit.paragraphs.length; fi++) {
+              var bef = origSplit.paragraphs[fi];
+              var aft = (fbSplit.paragraphs && fbSplit.paragraphs[fi] != null) ? fbSplit.paragraphs[fi] : bef;
+              returnedParas.push({ index: fi, before: bef, after: aft, changed: aft !== bef, tellsRemoved: [] });
+            }
+          }
+          for (var pi = 0; pi < returnedParas.length; pi++) {
+            var rp = returnedParas[pi] || {};
+            var absIdx = b.startIndex + pi;
+            var origP = (job.splitObj.paragraphs && job.splitObj.paragraphs[absIdx] != null)
+              ? job.splitObj.paragraphs[absIdx]
+              : String(rp.before || "");
+            var nextP = typeof rp.after === "string" ? rp.after : origP;
+            var verifyErr = verifyHumanizeParagraph(origP, nextP, hApi, extraDrugs);
+            if (verifyErr) {
+              throw { code: "invalid_draft", message: verifyErr };
+            }
+            secParas.push({
+              key: job.target.sectionId + ":" + absIdx,
+              index: absIdx,
+              sectionId: job.target.sectionId,
+              sectionHeading: job.target.sectionHeading,
+              before: origP,
+              after: nextP,
+              changed: nextP !== origP,
+              tellsRemoved: Array.isArray(rp.tellsRemoved) ? rp.tellsRemoved : [],
+              status: nextP !== origP ? "pending" : "unchanged"
+            });
+          }
+          return runBatch(bi + 1);
+        });
+      }
+      return runBatch(0);
+    }
+
+    runJob(0).catch(function (err) {
+      /* Abort cleanly with zero partial overwrite */
+      st.humanizeBusy = false;
+      st.humanizeDraft = null;
+      if (err && (err.status === 0 || /network|fetch|offline|timeout/i.test(String(err.message || "")))) {
+        st.humanizeError = { message: "Connection failed before completing. Your manuscript was not changed." };
+      } else {
+        st.humanizeError = manuscriptAiError(err, "MaiK could not humanize the text. Your manuscript was not changed.");
+      }
+      render(container);
+    });
+  }
+
   function loadCasePromise(id) {
     if (!G.RMDStore) return Promise.resolve(null);
     if (typeof G.RMDStore.list === "function") {
@@ -1632,6 +2302,14 @@
     var currentText = initialText || "";
     var currentFindings = initialFindings || [];
     var currentBlocked = true;
+    var crDraftOpt = getActiveDraftOption();
+    crDraftOpt = draftOptionsApi() ? draftOptionsApi().normalizeDraftOption({
+      lengthMode: crDraftOpt.lengthMode,
+      journalId: crDraftOpt.journalId,
+      journalSpec: crDraftOpt.journalSpec,
+      articleType: crDraftOpt.articleType || "Case Report",
+      sectionId: ""
+    }, crDraftOpt.journalId, crDraftOpt.journalSpec) : crDraftOpt;
 
     modal = D.createElement("div");
     modal.id = "rmdCaseReportDraftModal";
@@ -1642,6 +2320,35 @@
     var box = D.createElement("div");
     box.className = "rmd-modal-card rmd-modal-wide";
     box.style.cssText = "background:var(--rmd-panel); border:1px solid var(--rmd-line); border-radius:8px; max-width:680px; width:100%; max-height:90vh; max-height:90dvh; overflow-y:auto; padding:20px; color:var(--rmd-ink);";
+
+    function renderCrDraftOpts() {
+      var host = box.querySelector("#rmd-cr-dopt-host");
+      var optApi = draftOptionsApi();
+      if (!host || !optApi || typeof optApi.renderPanelHtml !== "function") return;
+      host.innerHTML = optApi.renderPanelHtml({
+        idPrefix: "rmdCrDopt",
+        option: crDraftOpt,
+        allowSectionScope: false,
+        showOpenJournals: false,
+        compact: true,
+        task: "case_report_draft",
+        inputLength: String(currentText || "").length
+      });
+      optApi.bindPanel(host, {
+        option: crDraftOpt,
+        onChange: function (next) {
+          crDraftOpt = setActiveDraftOption({
+            lengthMode: next.lengthMode,
+            journalId: next.journalId,
+            journalSpec: next.journalSpec,
+            articleType: next.articleType
+          });
+          renderCrDraftOpts();
+          updateView();
+        },
+        onCatalogueLoaded: function () { renderCrDraftOpts(); }
+      });
+    }
 
     function updateView() {
       if (G.RMDPhi && G.RMDPhi.prepareCaseText) {
@@ -1685,7 +2392,7 @@
       var costEl = box.querySelector("#rmd-cr-cost");
       if (costEl) {
         costEl.textContent = (SMD.pricing && SMD.pricing.quoteText)
-          ? SMD.pricing.quoteText("case_report_draft", { inputLength: String(currentText || "").length })
+          ? SMD.pricing.quoteText("case_report_draft", { inputLength: String(currentText || "").length, draftOption: crDraftOpt })
           : "Checking live server estimate...";
       }
     }
@@ -1702,8 +2409,9 @@
     h.push('  <textarea id="rmd-cr-preview-text" rows="10" style="width:100%; padding:10px; background:var(--rmd-fill); border:1px solid var(--rmd-line); color:var(--rmd-ink); border-radius:4px; font-family:inherit; font-size:13px; line-height:1.4;">' + esc(currentText) + '</textarea>');
     h.push('</div>');
 
+    h.push('<div id="rmd-cr-dopt-host" style="margin-top:10px;"></div>');
     h.push('<div id="rmd-cr-findings-container"></div>');
-    h.push('<p class="rmd-ai-cost" id="rmd-cr-cost">' + esc((SMD.pricing && SMD.pricing.quoteText) ? SMD.pricing.quoteText("case_report_draft", { inputLength: String(currentText || "").length }) : "Checking live server estimate...") + '</p>');
+    h.push('<p class="rmd-ai-cost" id="rmd-cr-cost">' + esc((SMD.pricing && SMD.pricing.quoteText) ? SMD.pricing.quoteText("case_report_draft", { inputLength: String(currentText || "").length, draftOption: crDraftOpt }) : "Checking live server estimate...") + '</p>');
 
     h.push('<div style="margin:14px 0 16px 0;">');
     h.push('  <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">');
@@ -1757,6 +2465,7 @@
       updateView();
     };
 
+    renderCrDraftOpts();
     updateView();
 
     sendBtn.onclick = function () {
@@ -1766,7 +2475,17 @@
 
       var body = {
         task: "case_report_draft",
-        input: { caseText: currentText }
+        input: {
+          caseText: currentText,
+          lengthMode: crDraftOpt.lengthMode || "balanced",
+          journalId: crDraftOpt.journalId || "",
+          articleType: crDraftOpt.articleType || "",
+          draftOption: {
+            lengthMode: crDraftOpt.lengthMode || "balanced",
+            journalId: crDraftOpt.journalId || "",
+            articleType: crDraftOpt.articleType || ""
+          }
+        }
       };
 
       var draftPromise;
@@ -1925,31 +2644,54 @@
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
     var poBusyOrReview = !!(st.poConfirm || isPoActive || st.poResumeCheckpoint || st.poStatus === "failed" || st.poStatus === "paused" || st.poStatus === "cancelled" || st.poError || (st.ai && (st.ai.busy || st.ai.error)));
     var showFullCard = !hasDraft || st.redraftOpen || poBusyOrReview;
+    var optApi = draftOptionsApi();
+    var draftOpt = getActiveDraftOption();
     var h = [];
     if (!showFullCard) {
       h.push('<div class="rmd-man-redraft-bar">');
       h.push('  <span class="rmd-man-redraft-note">Draft ready. Check every section before marking as final.</span>');
-      h.push('  <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-redraft">Redraft</button>');
+      h.push('  <div class="rmd-man-redraft-actions">');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="humanize-open">Humanize text</button>');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-redraft">Redraft</button>');
+      h.push('  </div>');
       h.push('</div>');
       return h.join("\n");
     }
     h.push('<section class="rmd-man-draft-card" id="rmdManDraftCard" aria-labelledby="rmdDraftCardTitle">');
     h.push('  <div class="rmd-man-draft-head">');
     h.push('    <h3 id="rmdDraftCardTitle" class="rmd-man-draft-title">Draft your paper</h3>');
-    if (hasDraft && !poBusyOrReview) {
-      h.push('    <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd="manuscript-redraft-close">Hide</button>');
+    if (hasDraft) {
+      h.push('    <div class="rmd-man-redraft-actions">');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="humanize-open">Humanize text</button>');
+      if (!poBusyOrReview) {
+        h.push('      <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd="manuscript-redraft-close">Hide</button>');
+      }
+      h.push('    </div>');
     }
     h.push('  </div>');
+    if (optApi && typeof optApi.renderPanelHtml === "function") {
+      h.push(optApi.renderPanelHtml({
+        idPrefix: "rmdManDopt",
+        option: draftOpt,
+        manuscript: man,
+        sections: draftScopeSections(man, proj),
+        currentSectionId: isDraftableSectionId(st.selectedSectionId) ? st.selectedSectionId : "introduction",
+        allowSectionScope: !isCaseReport,
+        task: isCaseReport ? "case_report_draft" : "manuscript_draft",
+        inputLength: manuscriptInputChars()
+      }));
+    }
     h.push('  <div class="rmd-man-draft-options">');
     if (!isCaseReport) {
       if (isPoEnabled()) {
         h.push('    <div class="rmd-draft-opt">');
-        h.push('      <div class="rmd-draft-opt-label">Full paper (PaperOrchestra)</div>');
+        h.push('      <div class="rmd-draft-opt-label">' + (draftOpt.sectionId ? 'Section draft (PaperOrchestra)' : 'Full paper (PaperOrchestra)') + '</div>');
         h.push('      <div class="rmd-draft-opt-desc">Drafts IMRaD (all manuscript sections) from your protocol, verified studies and saved analysis on this phone.</div>');
         h.push(poBlockHtml());
         h.push('    </div>');
       }
       if (!st.ai) st.ai = SMD.ai.state();
+      var askLbl = draftOpt.sectionId ? "Draft section (Ask MaiK)" : "Quick draft (Ask MaiK)";
       h.push('    <div class="rmd-draft-opt">');
       h.push('      <div class="rmd-draft-opt-label">Quick draft or write it yourself</div>');
       h.push('      <div class="rmd-draft-opt-desc">Draft quickly from your study summary with MaiK, or type sections manually.</div>');
@@ -1957,7 +2699,8 @@
         task: "manuscript_draft",
         label: "manuscript draft",
         inputLength: manuscriptInputChars(),
-        askLabel: "Quick draft (Ask MaiK)",
+        draftOption: draftOpt,
+        askLabel: askLbl,
         manualLabel: "Write it myself",
         askBtnClass: isPoEnabled() ? "rmd-btn-subtle" : "rmd-btn-primary"
       }));
@@ -2175,16 +2918,35 @@
         }
       }
     }
+    var draftOpt = getActiveDraftOption();
     var input = {
       title: (man && man.title) || (proj && proj.title) || "",
       studyType: (proj && (proj.studyType || proj.study_type)) || "",
       researchQuestion: (proj && proj.researchQuestion) || "",
-      fetchBackgroundRefs: true
+      fetchBackgroundRefs: true,
+      lengthMode: draftOpt.lengthMode || "balanced",
+      draftOption: {
+        lengthMode: draftOpt.lengthMode || "balanced",
+        journalId: draftOpt.journalId || "",
+        articleType: draftOpt.articleType || "",
+        sectionId: draftOpt.sectionId || ""
+      }
     };
+    if (draftOpt.articleType) input.articleType = draftOpt.articleType;
+    if (draftOpt.sectionId) {
+      input.sectionId = draftOpt.sectionId;
+      var exList = [];
+      for (var esi = 0; esi < secs.length; esi++) {
+        if (secs[esi] && secs[esi].id && secs[esi].id !== draftOpt.sectionId && String(secs[esi].text || "").trim()) {
+          exList.push({ id: secs[esi].id, heading: secs[esi].heading || secs[esi].id, text: String(secs[esi].text).slice(0, 800) });
+        }
+      }
+      if (exList.length) input.existingSections = exList;
+    }
     var hasMetaRuns = !!(latestRun() || (st.serverRuns && st.serverRuns[st.projectId] && st.serverRuns[st.projectId].length));
     var isMetaDraft = !isPrimaryStudyType() && hasMetaRuns;
     if (savedResults && !isMetaDraft) input.resultsText = savedResults.slice(0, 10000);
-    var targetJournal = proj && (proj.targetJournal || proj.journal);
+    var targetJournal = draftOpt.journalId || (proj && (proj.targetJournal || proj.journal));
     if (targetJournal) input.journalId = targetJournal;
     var localDs = readLocalMasterChartSource(localPid, pid);
     if (localDs) input.datasetSource = localDs;
@@ -2390,8 +3152,12 @@
           introduction: (secMap.introduction && secMap.introduction.text) || "",
           methods: (secMap.methods && secMap.methods.text) || "",
           results: (secMap.results && secMap.results.text) || input.resultsText || "",
-          discussion: (secMap.discussion && secMap.discussion.text) || ""
+          discussion: (secMap.discussion && secMap.discussion.text) || "",
+          lengthMode: input.lengthMode,
+          draftOption: input.draftOption
         };
+        if (input.journalId) expInput.journalId = input.journalId;
+        if (input.articleType) expInput.articleType = input.articleType;
         if (input.datasetSource) expInput.datasetSource = input.datasetSource;
         if (input.masterchart) expInput.masterchart = input.masterchart;
         if (input.grade) expInput.grade = input.grade;
@@ -2628,6 +3394,17 @@
       return [];
     }
     st.manuscript.sections = sortSections(st.manuscript.sections);
+    var activeOpt = getActiveDraftOption();
+    if (activeOpt && activeOpt.sectionId && getSection(activeOpt.sectionId)) {
+      st.selectedSectionId = activeOpt.sectionId;
+    }
+    var optApi = draftOptionsApi();
+    var warns = (d && Array.isArray(d.warnings) && d.warnings.length) ? d.warnings.slice() : [];
+    if (!warns.length && activeOpt && activeOpt.lengthMode === "journal" && activeOpt.journalSpec && optApi && typeof optApi.checkJournalLimits === "function") {
+      var lim = optApi.checkJournalLimits(st.manuscript, activeOpt.journalSpec, activeOpt.articleType);
+      if (lim && lim.over && lim.warnings) warns = lim.warnings;
+    }
+    st.draftWarnings = warns;
     recordAiProvenance(res && res.model, draftedHeadings, draftedIds);
     saveLocalManuscript(st.projectId, st.manuscript);
     clearLocalChecklistDoc(st.projectId);
@@ -3163,6 +3940,80 @@
   function saveCaret(editor) {
     var r = caretRange(editor);
     st.lastRange = r ? r.cloneRange() : null;
+  }
+
+  function serializedOffsetAtPoint(root, targetNode, targetOffset, snapAfter) {
+    var total = 0;
+    var found = false;
+    function walk(node) {
+      if (found) return;
+      if (node === targetNode) {
+        if (node.nodeType === 3) {
+          total += Math.min(targetOffset, (node.nodeValue || "").length);
+          found = true;
+          return;
+        }
+        var kids = node.childNodes;
+        for (var i = 0; i < targetOffset && i < kids.length; i++) {
+          walk(kids[i]);
+          if (found) return;
+        }
+        found = true;
+        return;
+      }
+      if (node.nodeType === 3) {
+        total += (node.nodeValue || "").length;
+      } else if (node.nodeType === 1) {
+        var tok = node.getAttribute("data-token");
+        if (tok) {
+          if (node.contains(targetNode)) {
+            if (snapAfter) total += tok.length;
+            found = true;
+            return;
+          }
+          total += tok.length;
+        } else if (node.tagName === "BR") {
+          if (!node.getAttribute("data-rmd-pad")) total += 1;
+        } else {
+          if ((node.tagName === "DIV" || node.tagName === "P") && total > 0) {
+            total += 1;
+          }
+          var children = node.childNodes;
+          for (var c = 0; c < children.length; c++) {
+            walk(children[c]);
+            if (found) return;
+          }
+        }
+      }
+    }
+    walk(root);
+    return total;
+  }
+
+  function saveSelection(editor) {
+    if (!editor) return;
+    var r = caretRange(editor);
+    var curSec = getSection(st.selectedSectionId);
+    if (!r || !curSec) return;
+    if (r.collapsed) {
+      st.humanizeSelection = null;
+      return;
+    }
+    var raw = serializeEditor(editor);
+    var start = serializedOffsetAtPoint(editor, r.startContainer, r.startOffset, false);
+    var end = serializedOffsetAtPoint(editor, r.endContainer, r.endOffset, true);
+    if (end < start) { var tmp = start; start = end; end = tmp; }
+    var slice = raw.slice(start, end);
+    if (slice && slice.trim()) {
+      st.humanizeSelection = {
+        sectionId: curSec.id,
+        start: start,
+        end: end,
+        text: slice
+      };
+    } else {
+      st.humanizeSelection = null;
+    }
   }
 
   function placeCaretAfter(node) {
@@ -5393,6 +6244,22 @@
       "#researchMD .rmd-polish-change-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }",
       "#researchMD .rmd-polish-change-actions { display: flex; align-items: center; gap: 6px; }",
       "#researchMD .rmd-polish-diff { font-size: 13.5px; line-height: 1.5; color: var(--rmd-ink); }",
+      "#researchMD .rmd-man-redraft-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }",
+      "#researchMD .rmd-man-redraft-actions .rmd-btn, #researchMD .rmd-editor-actions [data-rmd=\"humanize-open\"] { min-height: 44px; }",
+      "#researchMD .rmd-humanize-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }",
+      "#researchMD .rmd-humanize-card .rmd-btn { min-height: 44px; max-width: 100%; }",
+      "#researchMD .rmd-humanize-notice { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--rmd-mut); margin: 0; }",
+      "#researchMD .rmd-humanize-scopes { display: flex; flex-wrap: wrap; gap: 8px; }",
+      "#researchMD .rmd-humanize-scope-btn { min-height: 44px; padding: 8px 12px; border: 1px solid var(--rmd-line); border-radius: 8px; background: var(--rmd-bg); color: var(--rmd-ink); font: 500 13px/1.3 var(--rmd-f); cursor: pointer; text-align: left; }",
+      "#researchMD .rmd-humanize-scope-btn[aria-checked=\"true\"] { border-color: var(--rmd-acc); background: var(--rmd-acc-soft); font-weight: 600; }",
+      "#researchMD .rmd-humanize-scope-btn:disabled { opacity: 0.55; cursor: not-allowed; }",
+      "#researchMD .rmd-humanize-sel-preview { font-size: 12.5px; color: var(--rmd-mut); background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 6px; padding: 8px 10px; margin: 0; overflow-wrap: anywhere; }",
+      "#researchMD .rmd-humanize-para { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }",
+      "#researchMD .rmd-humanize-para-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
+      "#researchMD .rmd-humanize-tells { display: flex; flex-wrap: wrap; gap: 6px; }",
+      "#researchMD .rmd-humanize-diff { font-size: 13.5px; line-height: 1.55; color: var(--rmd-ink); overflow-wrap: anywhere; }",
+      "#researchMD .rmd-humanize-hist-item { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }",
+      "#researchMD .rmd-humanize-hist-item .rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-cite-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }",
       "#researchMD .rmd-cite-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }",
       "#researchMD .rmd-cite-head h4 { margin: 0; font: 700 14px var(--rmd-f); color: var(--rmd-ink); }",
@@ -5786,6 +6653,13 @@
     if (st.saveNotice) {
       h.push('<div class="rmd-banner rmd-banner-info" role="status"><span>' + esc(st.saveNotice) + '</span></div>');
     }
+    if (st.draftWarnings && st.draftWarnings.length) {
+      h.push('<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-draft-warnings="1"><strong>Journal limit warnings:</strong>');
+      for (var dwi = 0; dwi < st.draftWarnings.length; dwi++) {
+        h.push('<span>' + esc(st.draftWarnings[dwi].message || String(st.draftWarnings[dwi])) + '</span>');
+      }
+      h.push('</div>');
+    }
     if (st.exportNotice) {
       var noticeClass = st.exportNoticeKind === "info" ? "rmd-banner-info" :
         (st.exportNoticeKind === "error" ? "rmd-banner-error" : "rmd-banner-warn");
@@ -5832,6 +6706,29 @@
         h.push('    </div>');
       }
       h.push('  </div>');
+      var humHist = ensureHumanizeHistory();
+      if (humHist.length) {
+        h.push('  <div class="rmd-editor-head" style="margin-top:14px;">');
+        h.push('    <h5 class="rmd-card-heading" style="margin:0;">Humanizer revision history</h5>');
+        h.push('  </div>');
+        h.push('  <div class="rmd-polish-list">');
+        for (var hh = humHist.length - 1; hh >= 0; hh--) {
+          var he = humHist[hh];
+          var hDate = (SMD.p2 && SMD.p2.fmtTs && he.ts) ? SMD.p2.fmtTs(he.ts) : "";
+          h.push('    <div class="rmd-humanize-hist-item" data-rmd-hum-hist="' + esc(he.id) + '">');
+          h.push('      <div>');
+          h.push('        <strong>' + esc(he.label || "Humanizer pass") + '</strong>');
+          if (hDate) h.push('        <div class="rmd-muted">' + esc(hDate) + '</div>');
+          h.push('      </div>');
+          if (he.undone) {
+            h.push('      <span class="rmd-badge rmd-badge-soft">Restored</span>');
+          } else if (!isLocked) {
+            h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-hum-restore="' + esc(he.id) + '">Restore before humanize</button>');
+          }
+          h.push('    </div>');
+        }
+        h.push('  </div>');
+      }
       h.push('</div>');
     }
     /* Sub-view: what changed */
@@ -5948,7 +6845,11 @@
 
       if (!isLocked && !phone) {
         h.push('    <div class="rmd-editor-actions">');
+        if (curSec && isDraftableSectionId(curSec.id)) {
+          h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="draft-this-section">Draft section</button>');
+        }
         h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="polish-wording">Ask MaiK: polish the wording</button>');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="humanize-open">Humanize text</button>');
         h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="insert-result">Insert a result</button>');
         if (curSec && wordCount(secText) > 0) {
           h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '">' + (curSecApproved ? 'Approved section' : 'Approve section') + '</button>');
@@ -5960,7 +6861,11 @@
         if (curSec && wordCount(secText) > 0) {
           h.push('      <button type="button" class="rmd-btn ' + (curSecApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '">' + (curSecApproved ? 'Approved section' : 'Approve section') + '</button>');
         }
+        if (curSec && isDraftableSectionId(curSec.id)) {
+          h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="draft-this-section">Draft section</button>');
+        }
         h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="polish-wording">Ask MaiK: polish the wording</button>');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="humanize-open">Humanize text</button>');
         h.push('    </div>');
       }
       h.push('  </div>');
@@ -6021,6 +6926,124 @@
           h.push('    </div>');
         }
         h.push('  </div>');
+      }
+
+      if (!isLocked && (st.humanizeOpen || st.humanizeBusy || st.humanizeError || st.humanizeDraft)) {
+        var humScope = st.humanizeScope || "section";
+        var humSel = activeHumanizeSelection();
+        if (humScope === "selection" && !humSel) humScope = "section";
+        var humChars = humanizeInputCharsForScope(humScope);
+        var humCostTxt = (SMD.pricing && SMD.pricing.quoteText)
+          ? SMD.pricing.quoteText("humanize", { inputLength: humChars })
+          : "Checking live server estimate...";
+        var humHistList = ensureHumanizeHistory();
+        var hasUndoableHist = false;
+        for (var hhi = humHistList.length - 1; hhi >= 0; hhi--) {
+          if (!humHistList[hhi].undone) { hasUndoableHist = true; break; }
+        }
+        h.push('  <section class="rmd-humanize-card" data-rmd="humanize-panel" aria-labelledby="rmdHumanizeTitle">');
+        h.push('    <div class="rmd-polish-head">');
+        h.push('      <div>');
+        h.push('        <h4 id="rmdHumanizeTitle" class="rmd-card-heading">Humanize text (remove AI phrasing)</h4>');
+        h.push('        <span class="rmd-muted">Readability pass using MIT Humanizer rules with locked numbers, drugs, citations, and result tokens.</span>');
+        h.push('      </div>');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd="humanize-close">Close</button>');
+        h.push('    </div>');
+        h.push('    <p class="rmd-humanize-notice">For readability only. This does not hide AI use, and the ICMJE (International Committee of Medical Journal Editors) AI-use disclosure statement remains in your manuscript.</p>');
+        h.push('    <div class="rmd-humanize-scopes" role="radiogroup" aria-label="Humanizer scope">');
+        h.push('      <button type="button" role="radio" aria-checked="' + (humScope === "section" ? "true" : "false") + '" class="rmd-humanize-scope-btn" data-rmd-hum-scope="section">Selected section (' + esc(curSec ? curSec.heading : "Section") + ')</button>');
+        h.push('      <button type="button" role="radio" aria-checked="' + (humScope === "manuscript" ? "true" : "false") + '" class="rmd-humanize-scope-btn" data-rmd-hum-scope="manuscript">Whole manuscript</button>');
+        h.push('      <button type="button" role="radio" aria-checked="' + (humScope === "selection" ? "true" : "false") + '" class="rmd-humanize-scope-btn" data-rmd-hum-scope="selection"' + (humSel ? '' : ' disabled aria-disabled="true"') + '>' + (humSel ? ('Selected text (' + wordCount(humSel.text) + ' words)') : 'Selected text (select in editor)') + '</button>');
+        h.push('    </div>');
+        if (humScope === "selection" && humSel) {
+          var selPreview = plainText(humSel.text, man).replace(/\s+/g, " ").trim();
+          if (selPreview.length > 160) selPreview = selPreview.slice(0, 157) + "...";
+          h.push('    <p class="rmd-humanize-sel-preview"><strong>Selected passage:</strong> ' + esc(selPreview) + '</p>');
+        }
+        h.push('    <p class="rmd-ai-cost" style="margin:0;" data-rmd-cost-task="humanize" data-rmd-cost-chars="' + esc(humChars) + '">' + esc(humCostTxt) + '</p>');
+        h.push('    <div class="rmd-polish-head-actions" style="flex-wrap:wrap;">');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="humanize-run"' + (st.humanizeBusy ? ' disabled' : '') + '>' + (st.humanizeBusy ? 'Humanizing...' : 'Run Humanizer') + '</button>');
+        if (hasUndoableHist) {
+          h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="humanize-undo-last">Undo last humanize</button>');
+        }
+        h.push('    </div>');
+
+        if (st.humanizeBusy) {
+          h.push('    <div class="rmd-banner rmd-banner-info" role="status"><span>Locking numbers, drugs, citations, and result tokens, then removing AI tells...</span></div>');
+        }
+        if (st.humanizeError) {
+          h.push('    ' + p2().errHtml(st.humanizeError, "humanize-retry"));
+        }
+        if (st.humanizeDraft) {
+          var hDraft = st.humanizeDraft;
+          var hPending = 0;
+          var hAccepted = 0;
+          var hChangedList = [];
+          for (var hsi = 0; hsi < hDraft.sections.length; hsi++) {
+            var hSec = hDraft.sections[hsi];
+            for (var hpi = 0; hpi < hSec.paragraphs.length; hpi++) {
+              var hp = hSec.paragraphs[hpi];
+              if (hp.changed) {
+                hChangedList.push(hp);
+                if (hp.status === "pending") hPending++;
+                if (hp.status === "accepted") hAccepted++;
+              }
+            }
+          }
+          h.push('    <div class="rmd-polish-head" style="border-top:1px solid var(--rmd-line);padding-top:10px;">');
+          h.push('      <div>');
+          h.push('        <h5 class="rmd-card-heading" style="margin:0;">Before and after review</h5>');
+          h.push('        <span class="rmd-muted">' + (hChangedList.length ? (hChangedList.length + ' paragraph' + (hChangedList.length === 1 ? '' : 's') + ' with phrasing edits (' + hPending + ' pending, ' + hAccepted + ' accepted)') : 'No AI-phrasing tells found.') + '</span>');
+          if (hDraft.costMt != null) {
+            h.push('        <div class="rmd-muted">Charged: ' + esc(SMD.pricing && SMD.pricing.formatMt ? SMD.pricing.formatMt(hDraft.costMt) : (hDraft.costMt + ' MT')) + '</div>');
+          }
+          h.push('      </div>');
+          h.push('      <div class="rmd-polish-head-actions" style="flex-wrap:wrap;">');
+          if (hPending > 0) {
+            h.push('        <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="humanize-accept-all">Accept all</button>');
+          }
+          if (hAccepted > 0) {
+            h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="humanize-undo-draft">Undo</button>');
+          }
+          h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="humanize-dismiss">Dismiss</button>');
+          h.push('      </div>');
+          h.push('    </div>');
+          if (hChangedList.length) {
+            h.push('    <div class="rmd-polish-list">');
+            for (var hci = 0; hci < hChangedList.length; hci++) {
+              var chp = hChangedList[hci];
+              var pDiffHtml = computeDiff(plainText(chp.before, man), plainText(chp.after, man));
+              h.push('      <div class="rmd-humanize-para" data-rmd-hum-para="' + esc(chp.key) + '">');
+              h.push('        <div class="rmd-humanize-para-head">');
+              h.push('          <strong>' + esc(chp.sectionHeading || chp.sectionId) + ' - Paragraph ' + (chp.index + 1) + '</strong>');
+              if (chp.status === "pending") {
+                h.push('          <div class="rmd-polish-change-actions">');
+                h.push('            <button type="button" class="rmd-btn rmd-btn-sm rmd-btn-primary" data-rmd-hum-accept="' + esc(chp.key) + '">Accept</button>');
+                h.push('            <button type="button" class="rmd-btn rmd-btn-sm rmd-btn-subtle" data-rmd-hum-reject="' + esc(chp.key) + '">Skip</button>');
+                h.push('          </div>');
+              } else if (chp.status === "accepted") {
+                h.push('          <div class="rmd-polish-change-actions">');
+                h.push('            <span class="rmd-badge rmd-badge-pill">Accepted</span>');
+                h.push('            <button type="button" class="rmd-btn rmd-btn-sm rmd-btn-subtle" data-rmd-hum-undo="' + esc(chp.key) + '">Undo</button>');
+                h.push('          </div>');
+              } else {
+                h.push('          <span class="rmd-badge rmd-badge-soft">Skipped</span>');
+              }
+              h.push('        </div>');
+              if (chp.tellsRemoved && chp.tellsRemoved.length) {
+                h.push('        <div class="rmd-humanize-tells">');
+                for (var tri = 0; tri < chp.tellsRemoved.length; tri++) {
+                  h.push('          <span class="rmd-badge rmd-badge-soft">' + esc(humanizeReasonText(chp.tellsRemoved[tri])) + '</span>');
+                }
+                h.push('        </div>');
+              }
+              h.push('        <div class="rmd-humanize-diff">' + pDiffHtml + '</div>');
+              h.push('      </div>');
+            }
+            h.push('    </div>');
+          }
+        }
+        h.push('  </section>');
       }
 
       h.push('  <div id="rmdSectionEditor" class="rmd-man-editor" role="textbox" aria-multiline="true"' +
@@ -6392,6 +7415,133 @@
       };
     }
 
+    /* Humanizer buttons, scopes, review diff actions, and history restore */
+    var humOpenBtns = container.querySelectorAll('[data-rmd="humanize-open"]');
+    for (var hoi = 0; hoi < humOpenBtns.length; hoi++) {
+      humOpenBtns[hoi].onclick = function () {
+        var edNow = container.querySelector("#rmdSectionEditor");
+        if (edNow) saveSelection(edNow);
+        if (activeHumanizeSelection()) {
+          st.humanizeScope = "selection";
+        } else if (st.humanizeScope === "selection") {
+          st.humanizeScope = "section";
+        }
+        st.humanizeOpen = true;
+        st.humanizeError = null;
+        st.redraftOpen = false;
+        st.viewMode = "editor";
+        if (isPhone()) st.phoneTab = "detail";
+        render(container);
+        var hp = container.querySelector('[data-rmd="humanize-panel"]');
+        if (hp && typeof hp.scrollIntoView === "function") {
+          try { hp.scrollIntoView({ block: "nearest" }); } catch (e) {}
+        }
+      };
+    }
+    var btnHumClose = container.querySelector('[data-rmd="humanize-close"]');
+    if (btnHumClose) {
+      btnHumClose.onclick = function () {
+        st.humanizeOpen = false;
+        st.humanizeError = null;
+        render(container);
+      };
+    }
+    var humScopeBtns = container.querySelectorAll("[data-rmd-hum-scope]");
+    for (var hsi = 0; hsi < humScopeBtns.length; hsi++) {
+      humScopeBtns[hsi].onclick = function () {
+        if (this.disabled) return;
+        var nextScope = this.getAttribute("data-rmd-hum-scope");
+        if (nextScope === "selection" && !activeHumanizeSelection()) return;
+        st.humanizeScope = nextScope || "section";
+        st.humanizeError = null;
+        render(container);
+      };
+    }
+    var btnHumRun = container.querySelector('[data-rmd="humanize-run"]');
+    if (btnHumRun) {
+      btnHumRun.onclick = function () {
+        runHumanize(container);
+      };
+    }
+    var btnHumRetry = container.querySelector('[data-rmd="humanize-retry"]');
+    if (btnHumRetry) {
+      btnHumRetry.onclick = function () {
+        runHumanize(container);
+      };
+    }
+    var btnHumAccAll = container.querySelector('[data-rmd="humanize-accept-all"]');
+    if (btnHumAccAll) {
+      btnHumAccAll.onclick = function () {
+        acceptAllHumanize(container);
+      };
+    }
+    var btnHumUndoDraft = container.querySelector('[data-rmd="humanize-undo-draft"]');
+    if (btnHumUndoDraft) {
+      btnHumUndoDraft.onclick = function () {
+        undoDraftHumanize(container);
+      };
+    }
+    var btnHumUndoLast = container.querySelector('[data-rmd="humanize-undo-last"]');
+    if (btnHumUndoLast) {
+      btnHumUndoLast.onclick = function () {
+        restoreHumanizeHistoryEntry(container, null);
+      };
+    }
+    var btnHumDismiss = container.querySelector('[data-rmd="humanize-dismiss"]');
+    if (btnHumDismiss) {
+      btnHumDismiss.onclick = function () {
+        st.humanizeDraft = null;
+        st.humanizeError = null;
+        render(container);
+      };
+    }
+    function findHumanizePara(key) {
+      if (!st.humanizeDraft || !st.humanizeDraft.sections) return null;
+      for (var i = 0; i < st.humanizeDraft.sections.length; i++) {
+        var ps = st.humanizeDraft.sections[i].paragraphs || [];
+        for (var j = 0; j < ps.length; j++) {
+          if (ps[j].key === key) return ps[j];
+        }
+      }
+      return null;
+    }
+    var humAccBtns = container.querySelectorAll("[data-rmd-hum-accept]");
+    for (var hab = 0; hab < humAccBtns.length; hab++) {
+      humAccBtns[hab].onclick = function () {
+        var p = findHumanizePara(this.getAttribute("data-rmd-hum-accept"));
+        if (p && p.status === "pending") {
+          p.status = "accepted";
+          applyHumanizeStatusToManuscript(container, "Paragraph change accepted.");
+        }
+      };
+    }
+    var humRejBtns = container.querySelectorAll("[data-rmd-hum-reject]");
+    for (var hrb = 0; hrb < humRejBtns.length; hrb++) {
+      humRejBtns[hrb].onclick = function () {
+        var p = findHumanizePara(this.getAttribute("data-rmd-hum-reject"));
+        if (p && p.status === "pending") {
+          p.status = "rejected";
+          render(container);
+        }
+      };
+    }
+    var humUndoBtns = container.querySelectorAll("[data-rmd-hum-undo]");
+    for (var hub = 0; hub < humUndoBtns.length; hub++) {
+      humUndoBtns[hub].onclick = function () {
+        var p = findHumanizePara(this.getAttribute("data-rmd-hum-undo"));
+        if (p && p.status === "accepted") {
+          p.status = "pending";
+          applyHumanizeStatusToManuscript(container, "Paragraph reverted.");
+        }
+      };
+    }
+    var humRestoreBtns = container.querySelectorAll("[data-rmd-hum-restore]");
+    for (var hsb = 0; hsb < humRestoreBtns.length; hsb++) {
+      humRestoreBtns[hsb].onclick = function () {
+        restoreHumanizeHistoryEntry(container, this.getAttribute("data-rmd-hum-restore"));
+      };
+    }
+
     /* Jump buttons for gate failures */
     var jumpBtns = container.querySelectorAll("[data-rmd-jump]");
     for (var j = 0; j < jumpBtns.length; j++) {
@@ -6466,10 +7616,11 @@
         }
       };
 
-      editor.onkeyup = function () { saveCaret(editor); };
-      editor.onmouseup = function () { saveCaret(editor); };
+      editor.onkeyup = function () { saveCaret(editor); saveSelection(editor); };
+      editor.onmouseup = function () { saveCaret(editor); saveSelection(editor); };
       editor.onblur = function () { saveCaret(editor); };
       editor.oninput = function () {
+        st.humanizeSelection = null;
         if (!readOnly) {
           ensurePad(editor);
           syncEditorText(editor);
@@ -6542,17 +7693,59 @@
       };
     }
 
+    var btnDraftThisSec = container.querySelector('[data-rmd="draft-this-section"]');
+    if (btnDraftThisSec) {
+      btnDraftThisSec.onclick = function () {
+        var cur = getSection(st.selectedSectionId);
+        if (cur && isDraftableSectionId(cur.id)) {
+          setActiveDraftOption({ sectionId: cur.id });
+        }
+        st.redraftOpen = true;
+        if (isPhone()) st.phoneTab = "sections";
+        render(container);
+        setTimeout(function () {
+          var card = container.querySelector("#rmdManDraftCard");
+          if (card && typeof card.scrollIntoView === "function") {
+            var reduceMotion = G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          }
+        }, 40);
+      };
+    }
+
+    var optApiBind = draftOptionsApi();
+    if (optApiBind && typeof optApiBind.bindPanel === "function" && container.querySelector("#rmdManDraftCard")) {
+      var curStore = SMD.store;
+      var curProj = curStore ? curStore.getActiveProject() : null;
+      optApiBind.bindPanel(container.querySelector("#rmdManDraftCard"), {
+        option: getActiveDraftOption(),
+        sections: draftScopeSections(st.manuscript, curProj),
+        currentSectionId: isDraftableSectionId(st.selectedSectionId) ? st.selectedSectionId : "introduction",
+        onChange: function (nextOpt) {
+          setActiveDraftOption(nextOpt);
+          render(container);
+        },
+        onCatalogueLoaded: function () {
+          render(container);
+        }
+      });
+    }
+
     if (st.ai) {
       SMD.ai.bind(container, st.ai, {
-        pid: st.projectId, task: "manuscript_draft", label: "manuscript draft", inputLength: manuscriptInputChars(),
+        pid: st.projectId,
+        task: "manuscript_draft",
+        label: "manuscript draft",
+        inputLength: manuscriptInputChars(),
+        getDraftOption: getActiveDraftOption,
         request: function () {
           return startManuscriptDraft().then(function (res) {
             if (SMD.pricing && SMD.pricing.recordCharge) SMD.pricing.recordCharge(st.ai, res);
             return res;
           });
         },
-        apply: function (draft) {
-          return applyManuscriptDraft(container, draft);
+        apply: function (draft, res) {
+          return applyManuscriptDraft(container, draft, res);
         },
         render: function () { render(container); }
       });

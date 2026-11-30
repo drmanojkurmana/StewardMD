@@ -34,6 +34,7 @@ import { getCreditRecord, putCreditRecord, getCredits, MT_PER_INR, inrToMt, mtTo
 import { modelRate, envModel, MODEL_HARD_DEFAULT } from "../../_ai_usage.js";
 import { TIER_CEILINGS } from "./_caps.js";
 import { refundCloudFallbackForJob } from "./_cloud_fallback.js";
+import DRAFT_OPTIONS from "../../../research-draft-options.js";
 
 export { MT_PER_INR, inrToMt, mtToInr };
 
@@ -69,13 +70,14 @@ const TASK_QUOTE_PROFILES = {
   case_report_draft: { tier: "T1", minIn: 600, maxIn: 4500, minOut: 700, maxOut: 2500 },
   manuscript_draft: { tier: "T1", minIn: 800, maxIn: 5500, minOut: 600, maxOut: 2000 },
   polish: { tier: "T1", minIn: 450, maxIn: 2000, minOut: 250, maxOut: 2000 },
+  humanize: { tier: "T1", minIn: 500, maxIn: 2500, minOut: 300, maxOut: 3500 },
   paper_card_explain: { tier: "T1", minIn: 300, maxIn: 1800, minOut: 120, maxOut: 350 },
   thesis_to_paper: { tier: "T1", minIn: 1500, maxIn: 4500, minOut: 400, maxOut: 1200, minCalls: 1, maxCalls: 6 },
   thesis_topics: { tier: "T1", minIn: 500, maxIn: 1600, minOut: 900, maxOut: 1900, minCalls: 1, maxCalls: 2 },
   thesis_refine: { tier: "T1", minIn: 500, maxIn: 1800, minOut: 700, maxOut: 1500 },
 };
 
-export function quoteTaskPricing(env, task, inputChars) {
+export function quoteTaskPricing(env, task, inputChars, opts) {
   const key = String(task || "protocol").trim();
   const prof = TASK_QUOTE_PROFILES[key] || { tier: "T1", minIn: 500, maxIn: 3000, minOut: 300, maxOut: 1200 };
   const tier = prof.tier || "T1";
@@ -124,10 +126,16 @@ export function quoteTaskPricing(env, task, inputChars) {
     const estIn = Math.max(150, Math.ceil((nChars + 1200) / 4));
     minIn = Math.max(150, Math.floor(estIn * 0.85));
     maxIn = Math.max(minIn, Math.ceil(estIn * 1.15));
-    if (key === "polish") {
+    if (key === "polish" || key === "humanize") {
       const textTok = Math.max(40, Math.ceil(nChars / 4));
-      minOut = Math.min(prof.maxOut, Math.max(80, Math.floor(textTok * 0.9)));
-      maxOut = Math.min(prof.maxOut, Math.max(minOut + 60, Math.ceil(textTok * 1.35) + 160));
+      const batches = key === "humanize" ? Math.max(1, Math.ceil(nChars / 5500)) : 1;
+      const outCeil = prof.maxOut * batches;
+      minOut = Math.min(outCeil, Math.max(80, Math.floor(textTok * 0.9)));
+      maxOut = Math.min(outCeil, Math.max(minOut + 60, Math.ceil(textTok * 1.35) + 160 * batches));
+      if (batches > 1) {
+        minIn += 450 * (batches - 1);
+        maxIn += 600 * (batches - 1);
+      }
     }
   }
   const minCalls = prof.minCalls || 1;
@@ -136,7 +144,7 @@ export function quoteTaskPricing(env, task, inputChars) {
   const maxInr = ((maxIn / 1000) * r.in + (maxOut / 1000) * r.out) * maxCalls;
   const minMt = Math.max(1, inrToMt(minInr));
   const maxMt = Math.max(minMt, inrToMt(maxInr));
-  return {
+  const baseQuote = {
     task: key,
     tier,
     model,
@@ -150,6 +158,11 @@ export function quoteTaskPricing(env, task, inputChars) {
     inMtPer1k: Math.round(r.in * MT_PER_INR * 100) / 100,
     outMtPer1k: Math.round(r.out * MT_PER_INR * 100) / 100,
   };
+  if ((key === "manuscript_draft" || key === "manuscript_expand") && opts &&
+      (opts.lengthMode || opts.mode || opts.draftMode || opts.journalId || opts.sectionId)) {
+    return DRAFT_OPTIONS.quoteDraftOption(baseQuote, opts);
+  }
+  return baseQuote;
 }
 
 export function researchPricingView(env) {
@@ -171,6 +184,11 @@ export function researchPricingView(env) {
       maxInr: q.maxInr,
     };
   }
+  const draftModeQuotes = {};
+  for (const mode of ["short", "balanced", "detailed", "journal"]) {
+    draftModeQuotes[mode] = quoteTaskPricing(env, "manuscript_draft", 6000, { lengthMode: mode });
+  }
+  tasks.manuscript_draft.modes = draftModeQuotes;
   return {
     mtPerInr: MT_PER_INR,
     usdInrRate: rate,
@@ -521,13 +539,20 @@ export async function aiQuoteView(ctx) {
   const { request, env, requestId, api } = ctx;
   let task = "";
   let inputChars = 0;
+  let quoteOpts = null;
   try {
     const u = new URL(request.url);
     task = u.searchParams.get("task") || "";
     inputChars = Number(u.searchParams.get("inputChars") || 0) || 0;
+    const lengthMode = u.searchParams.get("lengthMode") || u.searchParams.get("draftMode") || "";
+    const journalId = u.searchParams.get("journalId") || "";
+    const sectionId = u.searchParams.get("sectionId") || "";
+    if (lengthMode || journalId || sectionId) {
+      quoteOpts = { lengthMode, journalId, sectionId };
+    }
   } catch (e) {}
   if (task) {
-    return api.json({ quote: quoteTaskPricing(env, task, inputChars), pricing: researchPricingView(env), requestId },
+    return api.json({ quote: quoteTaskPricing(env, task, inputChars, quoteOpts), pricing: researchPricingView(env), requestId },
       200, { "x-request-id": requestId });
   }
   return api.json({ pricing: researchPricingView(env), requestId }, 200, { "x-request-id": requestId });

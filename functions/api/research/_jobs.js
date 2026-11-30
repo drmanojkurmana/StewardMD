@@ -26,6 +26,8 @@ import { PHI_OVERRIDE_TERMS_VERSION, parsePhiOverrideRequest, evaluatePhiOverrid
 import { mintJobToken } from "./_gateway.js";
 import { gateManuscript, ingestManuscriptJob, tokenTable, verifiedEvidenceNumbers } from "./_manuscript.js";
 import { checkCloudFallbackAvailable, parseFormFallback, recordCloudFallbackUsed, refundCloudFallbackForJob } from "./_cloud_fallback.js";
+import { loadJournalDraftSpec } from "./_journals.js";
+import DRAFT_OPTIONS from "../../../research-draft-options.js";
 
 const WRITE_ROLES = ["owner", "editor", "analyst"];
 const SETTLED = ["succeeded", "failed", "cancelled"];
@@ -644,10 +646,31 @@ function scanSnapshotPhi(snapshot) {
   return { blocked: hits.length > 0, hits };
 }
 
+async function resolveJobDraftOption(db, raw) {
+  const src = (raw && typeof raw === "object") ? raw : {};
+  const d = (src.draftOption && typeof src.draftOption === "object") ? src.draftOption : src;
+  const lengthMode = d.lengthMode || d.draftMode || d.mode || "";
+  const journalId = d.journalId || src.journalId || "";
+  const articleType = d.articleType || src.articleType || "";
+  const sectionId = d.sectionId || src.sectionId || "";
+  if (!lengthMode && !journalId && !articleType && !sectionId && !d.journalSpec) return null;
+  let jSpec = d.journalSpec || null;
+  if (!jSpec && journalId) {
+    jSpec = await loadJournalDraftSpec(db, String(journalId).trim());
+  }
+  return DRAFT_OPTIONS.normalizeDraftOption({
+    lengthMode: lengthMode || (journalId ? "journal" : "balanced"),
+    journalId,
+    articleType,
+    sectionId,
+    journalSpec: jSpec,
+  });
+}
+
 /* GET /v1/projects/{id}/jobs/quote?kind=manuscript_draft. The same ceiling the
  * create route reserves, with no credits held. */
 export async function quoteManuscriptJob(ctx) {
-  const { env, db, uid, projectId, requestId, api } = ctx;
+  const { request, env, db, uid, projectId, requestId, api } = ctx;
   const { json, err, projectGate, gateErr } = api;
   if (!env || env.RESEARCH_PO_ENABLED !== "1")
     return err(404, "not_found", "Unknown Research API endpoint", requestId);
@@ -655,7 +678,20 @@ export async function quoteManuscriptJob(ctx) {
   if (gate.status) return gateErr(gate, "Jobs need an owner, editor or analyst role", requestId);
   if (!isSystematicReviewStudyType(gate.project && gate.project.study_type))
     return err(409, "not_systematic_review", "Manuscript drafting jobs are only available for systematic review and meta-analysis projects", requestId);
-  const quoteMicroUsd = quoteAiCall(env, "T2") * PO_CALL_BUDGET;
+  let draftOpt = null;
+  if (request && request.url) {
+    try {
+      const u = new URL(request.url);
+      draftOpt = await resolveJobDraftOption(db, {
+        lengthMode: u.searchParams.get("lengthMode") || u.searchParams.get("draftMode") || "",
+        journalId: u.searchParams.get("journalId") || "",
+        articleType: u.searchParams.get("articleType") || "",
+        sectionId: u.searchParams.get("sectionId") || "",
+      });
+    } catch (e) {}
+  }
+  const callBudget = (draftOpt && draftOpt.poCallBudget) ? draftOpt.poCallBudget : PO_CALL_BUDGET;
+  const quoteMicroUsd = quoteAiCall(env, "T2") * callBudget;
   const rate = usdInrRate(env);
   const quoteInr = microUsdToInr(quoteMicroUsd, rate);
   const quoteMt = microUsdToMt(quoteMicroUsd, rate);
@@ -663,8 +699,13 @@ export async function quoteManuscriptJob(ctx) {
   const r = modelRate(env, t2Model);
   const minCallInr = (3500 / 1000) * r.in + (700 / 1000) * r.out;
   const maxTypCallInr = (9000 / 1000) * r.in + (2200 / 1000) * r.out;
-  const expectedMinMt = Math.min(quoteMt, inrToMt(minCallInr * 10));
-  const expectedMaxMt = Math.min(quoteMt, Math.max(expectedMinMt, inrToMt(maxTypCallInr * 45)));
+  const baseMinMt = Math.min(quoteMt, inrToMt(minCallInr * 10));
+  const baseMaxMt = Math.min(quoteMt, Math.max(baseMinMt, inrToMt(maxTypCallInr * 45)));
+  const scaled = draftOpt
+    ? DRAFT_OPTIONS.quoteDraftOption({ expectedMinMt: baseMinMt, expectedMaxMt: baseMaxMt, calls: callBudget }, draftOpt)
+    : { expectedMinMt: baseMinMt, expectedMaxMt: baseMaxMt };
+  const expectedMinMt = Math.min(quoteMt, scaled.expectedMinMt);
+  const expectedMaxMt = Math.min(quoteMt, Math.max(expectedMinMt, scaled.expectedMaxMt));
   return json({
     quoteMicroUsd,
     usd: quoteMicroUsd / 1000000,
@@ -674,7 +715,8 @@ export async function quoteManuscriptJob(ctx) {
     expectedMaxMt,
     mtPerInr: MT_PER_INR,
     usdInrRate: rate,
-    calls: PO_CALL_BUDGET,
+    calls: callBudget,
+    lengthMode: draftOpt ? draftOpt.lengthMode : "balanced",
     tier: "T2",
     model: t2Model,
     requestId,
@@ -756,8 +798,11 @@ export async function createManuscriptJob(ctx, body) {
   const capBreach = await checkPoJobCaps(db, projectId, uid, now);
   if (capBreach) return err(429, capBreach.code, capBreach.message, requestId);
 
-  /* 6. Quote 64 calls at T2 and reserve credits. */
-  const quote = quoteAiCall(env, "T2") * PO_CALL_BUDGET;
+  const draftOpt = await resolveJobDraftOption(db, body);
+  const callBudget = (draftOpt && draftOpt.poCallBudget) ? draftOpt.poCallBudget : PO_CALL_BUDGET;
+
+  /* 6. Quote calls at T2 and reserve credits. */
+  const quote = quoteAiCall(env, "T2") * callBudget;
   const credits = await availableCredits(db, env, uid, claims && claims.email);
   if (credits.availableMicroUsd < quote)
     return err(402, "insufficient_credits", "Not enough research credits for this job. Top up the MaiK wallet or ask your institution admin.", requestId);
@@ -773,6 +818,7 @@ export async function createManuscriptJob(ctx, body) {
   try {
     snapshot = await buildManuscriptSnapshot(db, gate.project, proto, projectId, jobId);
     phi = scanSnapshotPhi(snapshot);
+    if (draftOpt) snapshot.draftOption = draftOpt;
     let canWrite = !phi.blocked;
     if (phi.blocked) {
       const overrideReq = parsePhiOverrideRequest(body);
@@ -816,7 +862,7 @@ export async function createManuscriptJob(ctx, body) {
   }
 
   /* 10. Insert research_job_runs row (same bound-kind shape as pdf_extract). */
-  const ceilings = { maxSeconds: PO_MAX_SECONDS, maxCalls: PO_MAX_CALLS, quoteMicroUsd: quote };
+  const ceilings = { maxSeconds: PO_MAX_SECONDS, maxCalls: callBudget, quoteMicroUsd: quote };
   const outputMeta = isDevice ? { runner: "device", heartbeatTs: now } : (body.runner === "container" ? { runner: "container" } : {});
   if (phiOverrideAccepted) {
     outputMeta.phiOverride = {

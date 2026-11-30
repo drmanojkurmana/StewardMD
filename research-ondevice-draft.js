@@ -384,11 +384,15 @@
     var tier = opts.tier && TIER_CEILINGS[opts.tier] ? opts.tier : "T2";
     var ceiling = TIER_CEILINGS[tier];
     var ceilingsObj = job.ceilings || {};
+    var draftOption = (opts && opts.draftOption) || (manifest && manifest.draftOption) || null;
     var maxCalls = Math.min(Number(opts.maxCalls || ceilingsObj.maxCalls || PO_MAX_CALLS), PO_MAX_CALLS);
     var maxSeconds = Math.min(Number(opts.maxSeconds || ceilingsObj.maxSeconds || PO_MAX_SECONDS), PO_MAX_SECONDS);
     var maxRounds = opts.maxRefinementRounds != null
       ? Math.min(Number(opts.maxRefinementRounds), ceiling.maxRefinementRounds)
       : ceiling.maxRefinementRounds;
+    if (draftOption && (draftOption.lengthMode === "short" || draftOption.sectionId) && opts.maxRefinementRounds == null) {
+      maxRounds = Math.min(maxRounds, 1);
+    }
     if (maxRounds < 0 || !isFinite(maxRounds)) maxRounds = 0;
 
     var baseOrigin = (opts.baseUrl != null ? opts.baseUrl : (G && G.SMD_API_BASE)) || "";
@@ -811,6 +815,8 @@
         }
       }
 
+      if (!draftOption && manifest && manifest.draftOption) draftOption = manifest.draftOption;
+
       /* Pre-flight ceiling check BEFORE spending any gateway calls. */
       if (!opts.resume || !state.completedSteps["outline"]) {
         var preOutReq = PROMPTS.buildOutlinePrompt({
@@ -818,6 +824,7 @@
           experimentalLogMd: inputs.experimentalLogMd,
           templateTex: inputs.templateTex,
           guidelinesMd: inputs.guidelinesMd,
+          draftOption: draftOption,
           cutoffDate: cutoffDate
         });
         var preOutTok = promptTokenEstimate(preOutReq);
@@ -835,6 +842,7 @@
         experimentalLogMd: inputs.experimentalLogMd,
         guidelinesMd: inputs.guidelinesMd,
         templateTex: inputs.templateTex,
+        draftOption: draftOption,
         sectionTitle: "Methods",
         maxPromptChars: maxPromptCharsForCeiling(ceiling)
       });
@@ -865,6 +873,7 @@
         experimentalLogMd: inputs.experimentalLogMd,
         templateTex: inputs.templateTex,
         guidelinesMd: inputs.guidelinesMd,
+        draftOption: draftOption,
         cutoffDate: cutoffDate
       });
 
@@ -891,7 +900,27 @@
       });
     }).then(function () {
       /* Step 3: section:<name> for each section the outline lists */
-      var order = state.sectionOrder || buildSectionOrder(state.outline);
+      var fullOrder = state.sectionOrder || buildSectionOrder(state.outline);
+      var targetSecId = draftOption && draftOption.sectionId ? String(draftOption.sectionId).trim().toLowerCase() : "";
+      function normPoSecId(rawId) {
+        var s = String(rawId || "").toLowerCase().trim()
+          .replace(/^\d+[\s._-]*/, "")
+          .replace(/[\s_]+/g, "-");
+        if (s === "conclusions") s = "conclusion";
+        if (s === "background") s = "introduction";
+        return s;
+      }
+      var order = fullOrder;
+      if (targetSecId) {
+        var wantNorm = normPoSecId(targetSecId);
+        var filteredOrder = fullOrder.filter(function (secItem) {
+          var sid = normPoSecId(secItem && secItem.id);
+          var stitle = normPoSecId(secItem && secItem.title);
+          return sid === wantNorm || stitle === wantNorm ||
+            sid.indexOf(wantNorm) !== -1 || wantNorm.indexOf(sid) !== -1;
+        });
+        if (filteredOrder.length) order = filteredOrder;
+      }
       state.sectionOrder = order;
       var outlineJsonStr = JSON.stringify(state.outline, null, 2);
 
@@ -928,6 +957,7 @@
               experimentalLogMd: inputs.experimentalLogMd,
               guidelinesMd: inputs.guidelinesMd,
               templateTex: inputs.templateTex,
+              draftOption: draftOption,
               sectionTitle: secItem.title,
               maxPromptChars: maxPromptCharsForCeiling(ceiling),
               retryReason: retryReason
@@ -1068,6 +1098,7 @@
               currentScore: curScore,
               currentReview: curReview,
               guidelinesMd: inputs.guidelinesMd,
+              draftOption: draftOption,
               experimentalLogMd: inputs.experimentalLogMd,
               citationMap: citationMap,
               targetSectionTitle: secItem.title,
@@ -1140,6 +1171,7 @@
               currentScore: state.currentScore,
               currentReview: state.currentReview,
               guidelinesMd: inputs.guidelinesMd,
+              draftOption: draftOption,
               experimentalLogMd: inputs.experimentalLogMd,
               citationMap: citationMap,
               currentTex: state.currentTex,
@@ -1319,6 +1351,8 @@
         outline: state.outline
       });
       manuscript.provenance.gateHits = state.gateHits.slice();
+      if (draftOption && draftOption.sectionId) manuscript.sectionId = draftOption.sectionId;
+      if (draftOption) manuscript.draftOption = draftOption;
       manuscript.provenance.usage = {
         calls: state.usage.calls,
         inputTokens: state.usage.inputTokens,

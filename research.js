@@ -936,10 +936,20 @@
     return sa + " to " + sb + " MaiK Tokens";
   }
 
-  function quoteCacheKey(task, inputLength) {
+  function quoteOptSuffix(opts) {
+    if (!opts || typeof opts !== "object") return "";
+    var o = opts.draftOption && typeof opts.draftOption === "object" ? opts.draftOption : opts;
+    var mode = o.lengthMode || o.mode || o.draftMode || "";
+    var jid = o.journalId || "";
+    var sec = o.sectionId || "";
+    if (!mode && !jid && !sec) return "";
+    return ":" + mode + ":" + jid + ":" + sec;
+  }
+
+  function quoteCacheKey(task, inputLength, opts) {
     var len = Number(inputLength) || 0;
     var bucket = len > 0 ? Math.max(100, Math.ceil(len / 100) * 100) : 0;
-    return String(task || "") + ":" + bucket;
+    return String(task || "") + ":" + bucket + quoteOptSuffix(opts);
   }
 
   function applyPricingPayload(res) {
@@ -1023,22 +1033,44 @@
     return pricingCache.inFlight;
   }
 
-  function fetchTaskQuote(task, inputLength) {
+  function fetchTaskQuote(task, inputLength, opts) {
     if (!task || isTutorialActive()) return Promise.resolve(null);
     var len = Number(inputLength) || 0;
-    var key = quoteCacheKey(task, len);
+    var key = quoteCacheKey(task, len, opts);
     if (pricingCache.quotes[key]) return Promise.resolve(pricingCache.quotes[key]);
-    if (!(len > 0) && pricingCache.loaded && pricingCache.tasks && pricingCache.tasks[task]) {
+    if (pricingCache.failed && Date.now() - (pricingCache.failedAt || 0) < 60000) {
+      return Promise.resolve(getTaskQuoteSync(task, len, opts));
+    }
+    var o = (opts && opts.draftOption && typeof opts.draftOption === "object") ? opts.draftOption : (opts || {});
+    var hasDraftOpt = !!(o && (o.lengthMode || o.mode || o.draftMode || o.journalId || o.sectionId));
+    if (!(len > 0) && !hasDraftOpt && pricingCache.loaded && pricingCache.tasks && pricingCache.tasks[task]) {
       return Promise.resolve(pricingCache.tasks[task]);
     }
     if (!SMD.api || typeof SMD.api.request !== "function") return Promise.resolve(null);
+    if (!pricingCache.loaded) {
+      return ensurePricingLoaded().then(function () {
+        if (pricingCache.failed) return getTaskQuoteSync(task, len, opts);
+        var synced = getTaskQuoteSync(task, len, opts);
+        if (synced && !(len > 0) && pricingCache.tasks && pricingCache.tasks[task]) return synced;
+        return fetchTaskQuote(task, len, opts);
+      });
+    }
     if (pricingCache.quoteInFlight[key]) return pricingCache.quoteInFlight[key];
     var qf = pricingCache.quoteFailedAt || (pricingCache.quoteFailedAt = {});
-    if (qf[key] && Date.now() - qf[key] < 60000) return Promise.resolve(getTaskQuoteSync(task, len));
+    if (qf[key] && Date.now() - qf[key] < 60000) return Promise.resolve(getTaskQuoteSync(task, len, opts));
     var url = "/v1/ai-quote?task=" + encodeURIComponent(task) + (len > 0 ? "&inputChars=" + encodeURIComponent(Math.round(len)) : "");
+    if (task === "manuscript_draft" || task === "manuscript_expand" || task === "case_report_draft") {
+      var mode = o.lengthMode || o.mode || o.draftMode || "";
+      if (mode) url += "&lengthMode=" + encodeURIComponent(mode);
+      if (o.journalId) url += "&journalId=" + encodeURIComponent(o.journalId);
+      if (o.sectionId) url += "&sectionId=" + encodeURIComponent(o.sectionId);
+    }
     pricingCache.quoteInFlight[key] = SMD.api.request("GET", url).then(function (res) {
       delete pricingCache.quoteInFlight[key];
-      if (res && res.quote) res.quote._inputLength = len;
+      if (res && res.quote) {
+        res.quote._inputLength = len;
+        pricingCache.quotes[key] = res.quote;
+      }
       applyPricingPayload(res);
       notifyPricingListeners();
       return (res && res.quote) || null;
@@ -1046,37 +1078,50 @@
       delete pricingCache.quoteInFlight[key];
       qf[key] = Date.now();
       return ensurePricingLoaded().then(function () {
-        return getTaskQuoteSync(task, len);
+        return getTaskQuoteSync(task, len, opts);
       });
     });
     return pricingCache.quoteInFlight[key];
   }
 
-  function getTaskQuoteSync(task, inputLength) {
+  function applyDraftOptionQuote(baseQuote, task, opts) {
+    if (!baseQuote || (task !== "manuscript_draft" && task !== "manuscript_expand")) return baseQuote;
+    var o = (opts && opts.draftOption && typeof opts.draftOption === "object") ? opts.draftOption : opts;
+    if (!o || (!o.lengthMode && !o.mode && !o.draftMode && !o.journalId && !o.sectionId)) return baseQuote;
+    if (G.SMD_RMD_DRAFT_OPTIONS && typeof G.SMD_RMD_DRAFT_OPTIONS.quoteDraftOption === "function") {
+      return G.SMD_RMD_DRAFT_OPTIONS.quoteDraftOption(baseQuote, o);
+    }
+    return baseQuote;
+  }
+
+  function getTaskQuoteSync(task, inputLength, opts) {
     if (!task) return null;
     var len = Number(inputLength) || 0;
-    var key = quoteCacheKey(task, len);
+    var key = quoteCacheKey(task, len, opts);
     if (pricingCache.quotes[key]) return pricingCache.quotes[key];
     var base = pricingCache.tasks && pricingCache.tasks[task] ? pricingCache.tasks[task] : null;
-    if (!(len > 0)) return base;
+    if (!(len > 0)) return applyDraftOptionQuote(base, task, opts);
     /* Scale input tokens cleanly from server tier rates when pricing is loaded. */
     var tier = (base && base.tier) || "T1";
     var tr = pricingCache.tiers && pricingCache.tiers[tier];
     if (tr && tr.inMtPer1k > 0 && base) {
-      var estInTok = Math.max(150, Math.ceil((len + 1200) / 4));
+      var isEditTask = task === "polish" || task === "humanize";
+      var batches = task === "humanize" ? Math.max(1, Math.ceil(len / 5500)) : 1;
+      var estInTok = Math.max(150, Math.ceil((len + 1200 * batches) / 4));
       var inLowMt = Math.round((Math.max(150, Math.floor(estInTok * 0.85)) / 1000) * tr.inMtPer1k);
       var inHighMt = Math.round((Math.ceil(estInTok * 1.15) / 1000) * tr.inMtPer1k);
-      var outLow = task === "polish" ? Math.max(80, Math.floor((len / 4) * 0.9)) : 300;
-      var outHigh = task === "polish" ? Math.min(2000, Math.max(outLow + 60, Math.ceil((len / 4) * 1.35) + 160)) : (base.maxMt > inHighMt ? (base.maxMt - inHighMt) : Math.round((1500 / 1000) * tr.outMtPer1k));
-      var outLowMt = task === "polish" ? Math.round((outLow / 1000) * tr.outMtPer1k) : Math.max(0, Math.round(base.minMt * 0.55));
-      var outHighMt = task === "polish" ? Math.round((outHigh / 1000) * tr.outMtPer1k) : Math.max(outLowMt, Math.round(base.maxMt * 0.65));
-      return {
+      var outCeil = (task === "humanize" ? 3500 : 2000) * batches;
+      var outLow = isEditTask ? Math.max(80, Math.floor((len / 4) * 0.9)) : 300;
+      var outHigh = isEditTask ? Math.min(outCeil, Math.max(outLow + 60, Math.ceil((len / 4) * 1.35) + 160 * batches)) : (base.maxMt > inHighMt ? (base.maxMt - inHighMt) : Math.round((1500 / 1000) * tr.outMtPer1k));
+      var outLowMt = isEditTask ? Math.round((outLow / 1000) * tr.outMtPer1k) : Math.max(0, Math.round(base.minMt * 0.55));
+      var outHighMt = isEditTask ? Math.round((outHigh / 1000) * tr.outMtPer1k) : Math.max(outLowMt, Math.round(base.maxMt * 0.65));
+      return applyDraftOptionQuote({
         task: task,
         minMt: Math.max(1, inLowMt + outLowMt),
         maxMt: Math.max(Math.max(1, inLowMt + outLowMt), inHighMt + outHighMt)
-      };
+      }, task, opts);
     }
-    return base;
+    return applyDraftOptionQuote(base, task, opts);
   }
 
   function formatInr(n) {
@@ -1104,15 +1149,16 @@
     if (o.cost === 0 || o.free || isTutorialActive()) return "No MaiK tokens needed";
     if (!task) return "Estimate unavailable until a task is chosen";
     var len = typeof o.getInputLength === "function" ? o.getInputLength() : (Number(o.inputLength) || 0);
-    var q = getTaskQuoteSync(task, len);
+    var dOpt = typeof o.getDraftOption === "function" ? o.getDraftOption() : (o.draftOption || null);
+    var q = getTaskQuoteSync(task, len, dOpt || o);
     if (q && q.minMt != null && q.maxMt != null) {
       return formatQuote(q);
     }
-    if (len > 0) fetchTaskQuote(task, len);
-    else ensurePricingLoaded();
-    if (pricingCache.failed) {
+    if (pricingCache.failed && Date.now() - (pricingCache.failedAt || 0) < 60000) {
       return "Cost estimate shown once connected to server pricing";
     }
+    if (len > 0 || dOpt) fetchTaskQuote(task, len, dOpt || o);
+    else ensurePricingLoaded();
     return "Checking live server estimate...";
   }
 
@@ -1125,7 +1171,12 @@
       var len = Number(el.getAttribute("data-rmd-cost-chars") || 0) || 0;
       var freeAttr = el.getAttribute("data-rmd-cost-free") === "1";
       var prefix = el.getAttribute("data-rmd-cost-prefix") || "";
-      var txt = quoteTextFor(task, { inputLength: len, free: freeAttr });
+      var dOpt = {
+        lengthMode: el.getAttribute("data-rmd-cost-mode") || "",
+        journalId: el.getAttribute("data-rmd-cost-journal") || "",
+        sectionId: el.getAttribute("data-rmd-cost-section") || ""
+      };
+      var txt = quoteTextFor(task, { inputLength: len, free: freeAttr, draftOption: (dOpt.lengthMode || dOpt.journalId || dOpt.sectionId) ? dOpt : null });
       el.textContent = prefix ? (prefix + txt) : txt;
     }
   }
@@ -1214,13 +1265,17 @@
     var manualLbl = o.manualLabel || "Do it myself";
     var askCls = o.askBtnClass || "rmd-btn-primary";
     var inputLen = typeof o.getInputLength === "function" ? o.getInputLength() : (Number(o.inputLength) || 0);
-    var costLine = o.costText || (isFree ? "No MaiK tokens needed" : quoteTextFor(o.task, { inputLength: inputLen, free: isFree }));
+    var dOpt = typeof o.getDraftOption === "function" ? o.getDraftOption() : (o.draftOption || null);
+    var costLine = o.costText || (isFree ? "No MaiK tokens needed" : quoteTextFor(o.task, { inputLength: inputLen, free: isFree, draftOption: dOpt }));
     var h = '<div class="rmd-ai-bar">';
     h += '<div class="rmd-ai-actions">';
     h += '<button type="button" class="rmd-btn ' + askCls + '" data-rmd-ai="ask"' + (st.busy ? " disabled" : "") + '><span class="rmd-ai-mark" aria-hidden="true">' + rmdMarkSvg(14) + '</span>' + esc(askLbl) + '</button>';
     h += '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-ai="manual">' + esc(manualLbl) + '</button>';
     h += '</div>';
-    h += '<p class="rmd-ai-cost" data-rmd-cost-task="' + esc(o.task || "") + '" data-rmd-cost-chars="' + esc(String(Math.round(inputLen))) + '" data-rmd-cost-free="' + (isFree ? "1" : "0") + '">' + esc(costLine) + '</p>';
+    var optAttrs = dOpt
+      ? (' data-rmd-cost-mode="' + esc(dOpt.lengthMode || "") + '" data-rmd-cost-journal="' + esc(dOpt.journalId || "") + '" data-rmd-cost-section="' + esc(dOpt.sectionId || "") + '"')
+      : '';
+    h += '<p class="rmd-ai-cost" data-rmd-cost-task="' + esc(o.task || "") + '" data-rmd-cost-chars="' + esc(String(Math.round(inputLen))) + '" data-rmd-cost-free="' + (isFree ? "1" : "0") + '"' + optAttrs + '>' + esc(costLine) + '</p>';
     if (st && st.lastCostMt != null) h += chargedHtml(st);
     if (st.notice) h += st.notice;
     if (st.busy) {
@@ -1251,7 +1306,8 @@
     }
     if (o.task && o.cost !== 0 && !o.free && !isTutorialActive()) {
       var len = typeof o.getInputLength === "function" ? o.getInputLength() : (Number(o.inputLength) || 0);
-      if (len > 0) fetchTaskQuote(o.task, len);
+      var dOptB = typeof o.getDraftOption === "function" ? o.getDraftOption() : (o.draftOption || null);
+      if (len > 0 || dOptB) fetchTaskQuote(o.task, len, dOptB || o);
       else ensurePricingLoaded();
     }
     if (ask) {
