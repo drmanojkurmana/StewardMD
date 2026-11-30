@@ -8426,7 +8426,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (_maikDone || _streamStarted) { window.removeEventListener("maik:local-status", _bookStatus); return; }
         var t = d.stage === "searching" ? "MaiK is going through your offline book"
           : d.stage === "grounded" ? (d.passages ? "Found " + d.passages + " passage" + (d.passages === 1 ? "" : "s") + " in your " + (d.guide ? "guidelines and textbooks" : "offline book") + ". Writing the answer"
-            : "Nothing on this in your offline book. MaiK is answering from its own knowledge") : "";
+            : "Nothing on this in your offline book. MaiK is answering from its own knowledge")
+          : d.stage === "memory" ? (d.off ? "Book is off in Settings. MaiK is answering from its own knowledge" : "This model does not read the book. Answering from its own knowledge") : "";
         if (!t) return;
         _clearStages();   // the book status replaces the timed reassurance lines
         try { think.innerHTML = maikBufferHTML(t, "maik-thinking"); scroll(); } catch (e) {}

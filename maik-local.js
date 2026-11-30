@@ -1717,6 +1717,7 @@
     // (null = deliberately ungrounded, the no-coverage retry).
     var _willSearch = !(opts && opts._grounding !== undefined) && !images.length && !(opts && opts._ungrounded) && !isGreeting(pkg && pkg.question);
     if (_willSearch && ragEligible(packId)) localStatus({ stage: "searching" });
+    else if (_willSearch) localStatus({ stage: "memory", off: !ragLinkedPref() });
     var groundingP = (opts && opts._grounding !== undefined) ? Promise.resolve(opts._grounding)
       : (images.length || (opts && opts._ungrounded) || isGreeting(pkg && pkg.question)) ? Promise.resolve(null)
       // pkg goes in so expansionTerms() can mine RAG #1's own vocabulary. It is read HERE, before

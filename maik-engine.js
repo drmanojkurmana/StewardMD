@@ -1341,6 +1341,7 @@
     }
     return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px" role="group" aria-label="Book on this phone">' +
         '<div class="smd-nav-sub" style="padding:12px 2px 4px;font-weight:600">Book on this phone (MaiK reads it before answering)</div>' +
+        (ragLinked() ? "" : '<div class="smd-nav-sub" style="padding:0 2px 6px;color:#991b1b;font-weight:600">Off: MaiK is not reading any book. Turn on "Check answers against the Knowledge Base" above, or pick a book below.</div>') +
         choice("std", "Standard Knowledge Base", "The default book. Searched by words. No extra download.") +
         choice("onco", "Standard + cancer notes", "Adds 13,209 cancer notes. One 45 MB download, applies after you restart the app.") +
         (level === "onco" ? bookLine + row(KEY_BOOK_VEC, vec && canVec, "Search by meaning", vecSub, !canVec) + vecLine : "") +
@@ -1539,6 +1540,7 @@
       b.addEventListener("click", function () {
         var v = b.getAttribute("data-me-booklevel");
         setGuideBook(v === "guide");
+        if (!ragLinked()) setRagLinked(true);   // picking a book means MaiK should read it (owner 2026-11-30)
         if (v === "std") { setOncoBook(false); setBookVec(false); } else if (v === "onco") setOncoBook(true);
         rerender(b, root);
       });
