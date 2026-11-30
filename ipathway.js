@@ -53,8 +53,8 @@
     if (!l.length) return '<p class="il-empty">No matching pathways. Try a broader search.</p>';
     return '<div class="il-grid ip-grid">' + l.map(function (p, i) {
       var n = p.hosts.length;
-      return '<details class="ip-card" data-ip-i="' + i + '"><summary class="il-card"><span class="il-play" aria-hidden="true">&#9654;</span><span class="il-body"><b>' + esc(p.title) + "</b>" +
-        "<small>" + esc(p.hosts.slice(0, 3).map(function (h) { return h.name; }).join(", ") + (n > 3 ? " and " + (n - 3) + " more" : "")) + '</small><i class="il-tag">Pathway</i></span></summary><div class="ip-slot"></div></details>';
+      return '<button type="button" class="il-card ip-card" data-ip-i="' + i + '"><span class="il-play" aria-hidden="true">&#9654;</span><span class="il-body"><b>' + esc(p.title) + "</b>" +
+        "<small>" + esc(p.hosts.slice(0, 3).map(function (h) { return h.name; }).join(", ") + (n > 3 ? " and " + (n - 3) + " more" : "")) + '</small><i class="il-tag">Pathway</i></span></button>';
     }).join("") + "</div>";
   }
   var cur = [];
@@ -136,17 +136,10 @@
     var body = bodyEl(); if (!body || !body.classList.contains("kblib-tool-ipathway") || !body.contains(t)) return;
     var go = t.closest("[data-ip-go]");
     if (go) { if (G.SB && G.SB.openRef) G.SB.openRef(go.getAttribute("data-ip-go")); return; }
-    var host = t.closest("[data-ip-host]");
+    var card = t.closest(".ip-card");
+    if (card) { var q = cur[+card.getAttribute("data-ip-i")]; if (q && G.SMD_PATHVIEW) G.SMD_PATHVIEW.open(q.page, q.title); return; }
     if (host) { var id = host.getAttribute("data-ip-host"); if (G.DX && G.DX.openRef) G.DX.openRef(id, { from: "knowledge-library" }); return; }
   });
-  // build the frame only when a row is opened, so 300+ diagrams are never loaded at once
-  D.addEventListener("toggle", function (e) {
-    var d = e.target; if (!d || !d.classList || !d.classList.contains("ip-card") || !d.open) return;
-    var slot = d.querySelector(".ip-slot"); if (!slot || slot.firstChild) return;
-    var p = cur[+d.getAttribute("data-ip-i")]; if (!p) return;
-    slot.innerHTML = '<iframe class="kbr-page" src="' + esc(p.page) + '" title="' + esc(p.title) + '"></iframe>' +
-      '<div class="ip-hosts">' + p.hosts.slice(0, 6).map(function (h) { return '<button type="button" class="il-chip" data-ip-host="' + esc(h.id) + '">' + esc(h.name) + "</button>"; }).join("") + "</div>";
-  }, true);
   D.addEventListener("input", function (e) {
     var t = e.target; if (!t || t.id !== "ipSearch") return;
     var body = bodyEl(); st.q = t.value || ""; if (body) paint(body);
