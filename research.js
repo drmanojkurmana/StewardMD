@@ -1717,6 +1717,7 @@
       "#researchMD .rmd-fig-custom-toggle::-webkit-details-marker { display: none; }",
       "#researchMD .rmd-fig-custom-chev { transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); flex-shrink: 0; color: var(--rmd-mut); }",
       "#researchMD .rmd-fig-custom[open] .rmd-fig-custom-chev { transform: rotate(180deg); }",
+      "#researchMD .rmd-fig-custom:not([open]) .rmd-fig-custom-grid { display: none; }",
       "#researchMD .rmd-fig-custom-grid { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid var(--rmd-line); }",
       "@media (min-width: 600px) { #researchMD .rmd-fig-custom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }",
       "#researchMD .rmd-fig-custom-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }",

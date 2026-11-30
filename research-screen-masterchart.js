@@ -3856,10 +3856,6 @@
       h += '</div>';
       h += mcFigureCustomiseHtml();
       h += '</div>';
-    } else if (r.kind === "survival" && r.ok && r.km && r.km.groups && r.km.groups.length) {
-      h += '<div class="rmd-card rmd-mc-export">';
-      h += mcFigureCustomiseHtml();
-      h += '</div>';
     }
     h += '<div class="rmd-mc-actions">';
     h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="export-csv">Download results (CSV)</button>';
@@ -3868,6 +3864,11 @@
     h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="open-manuscript">Open manuscript</button>';
     h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="ask-another">Ask another question</button>';
     h += '</div>';
+    if (!(mc.figureTitles && mc.figureTitles.length) && r.kind === "survival" && r.ok && r.km && r.km.groups && r.km.groups.length) {
+      h += '<div class="rmd-card rmd-mc-export">';
+      h += mcFigureCustomiseHtml();
+      h += '</div>';
+    }
     return h;
   }
 
