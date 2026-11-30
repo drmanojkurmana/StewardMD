@@ -722,12 +722,19 @@
   function buildPrompt(pkg, packId) { var p = buildPromptParts(pkg, packId); return p ? p.history + p.question : ""; }
 
   /** Does this pack's base model need its thinking mode switched off? Registry-driven, not hardcoded. */
-  /* OpenMed drug tagger (openmed-ner.js, flag smd_openmed_pharma, DEFAULT OFF, fails closed until the
-   * checkpoint licence and sha256s are pinned). Tags drug names in the answer and the retrieved passages
-   * so claim grounding also checks drugs its suffix rule cannot see (paracetamol, aspirin, warfarin...).
-   * Stricter checking only; any failure, timeout or an off flag leaves `r` exactly as it was. */
+  /* OpenMed drug tagger (openmed-ner.js, flag smd_openmed_pharma) is OFF on the offline answer
+   * path unless localStorage smd_maik_local_ner === "1". Owner 2026-12-01 reported the app crashed
+   * right after the last token when the 133 MB int8 ONNX drug tagger ran inside the WebView while
+   * the chat model was still resident (one run at a time). When opted in, tags drug names in the
+   * answer and retrieved passages; claim check works without NER drugs (nerDrugs = null). */
   var NER_TIMEOUT_MS = 8000;
   function withNerDrugs(r, grounding) {
+    var nerOn = false;
+    try {
+      var ls = (typeof window !== "undefined" && window.localStorage) || (typeof localStorage !== "undefined" ? localStorage : null);
+      nerOn = !!(ls && ls.getItem && ls.getItem("smd_maik_local_ner") === "1");
+    } catch (e) {}
+    if (!nerOn) return r;
     var N = (typeof window !== "undefined") && window.SMD_OPENMED_NER;
     if (!r || r.error || !grounding || !N || !N.status || !N.status("pharma").ok) return r;
     var src = String(r.text || "") + "\n" + (grounding.passages || []).map(function (p) { return p && p.text || ""; }).join("\n");
