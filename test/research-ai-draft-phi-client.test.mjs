@@ -335,4 +335,20 @@ describe("research.js apiRequest client PHI gate for POST /ai-draft", () => {
     assert.ok(barHtml.indexOf('data-rmd-cost-task="protocol"') >= 0, "cost line is server-quoted for the task");
     assert.ok(barHtml.indexOf("rmd-ai-phi-note") >= 0, "notice uses its own class for styling");
   });
+
+  test("institutional IEC approvalDate (Month YYYY) is preserved without triggering Date removal notice", async () => {
+    const sb = createSandbox();
+    const res = await sb.win.SMD_RESEARCH.api.request("POST", "/v1/projects/p1/ai-draft", {
+      task: "manuscript_draft",
+      input: {
+        iec: { status: "approved", reference: "IEC-2026-CARD-118", approvalDate: "October 2026" },
+        ctri: { status: "registered", ctriNumber: "CTRI/2026/01/000111", registrationDate: "January 2026" }
+      }
+    });
+    assert.equal(sb.fetchCalls.length, 1);
+    const sent = JSON.parse(sb.fetchCalls[0].init.body);
+    assert.equal(sent.input.iec.approvalDate, "October 2026");
+    assert.equal(sent.input.ctri.registrationDate, "January 2026");
+    assert.equal(res._phiRemovedCategories, undefined);
+  });
 });

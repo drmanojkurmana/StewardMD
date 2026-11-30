@@ -28,7 +28,7 @@
     { id: "single_proportion", label: "estimate how common something is" },
     { id: "single_mean", label: "estimate an average" },
     { id: "correlation", label: "check if two measurements are related" },
-    { id: "case_control", label: "Case-control (from an expected odds ratio)" },
+    { id: "case_control", label: "Case-control (expected odds ratio)" },
     { id: "time_to_event", label: "Time to event (from a hazard ratio)" }
   ];
 

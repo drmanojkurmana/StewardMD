@@ -106,8 +106,11 @@
       G.RMDPhi && typeof G.RMDPhi.scan === "function";
   }
 
-  function scrubPhiInput(val, state) {
+  function scrubPhiInput(val, state, keyName) {
     if (typeof val === "string") {
+      if ((keyName === "approvalDate" || keyName === "registrationDate") && /^[A-Za-z]+ (?:19|20)\d{2}$/.test(val.replace(/^\s+|\s+$/g, ""))) {
+        return val;
+      }
       var raw = val;
       var s = G.SMD_redactPHI(val);
       s = G.SMD_PHI_INDIA.apply(s);
@@ -155,7 +158,7 @@
     if (Array.isArray(val)) {
       var arr = new Array(val.length);
       for (var i = 0; i < val.length; i++) {
-        arr[i] = scrubPhiInput(val[i], state);
+        arr[i] = scrubPhiInput(val[i], state, "");
       }
       return arr;
     }
@@ -164,7 +167,7 @@
       var keys = Object.keys(val);
       for (var j = 0; j < keys.length; j++) {
         var k = keys[j];
-        out[k] = scrubPhiInput(val[k], state);
+        out[k] = scrubPhiInput(val[k], state, k);
       }
       return out;
     }
@@ -1596,9 +1599,10 @@
       "#researchMD .rmd-req { color: var(--rmd-bad); }",
       "#researchMD .rmd-field-hint { font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD input[type=text], #researchMD input[type=email], #researchMD input[type=number], #researchMD select, #researchMD textarea {",
-      "  width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f);",
+      "  width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f);",
       "  color: var(--rmd-ink); background: var(--rmd-panel); outline: none;",
       "}",
+      "#researchMD select { padding-right: 34px; text-overflow: ellipsis; }",
       "#researchMD input:focus, #researchMD select:focus, #researchMD textarea:focus { border-color: var(--rmd-acc); box-shadow: 0 0 0 2px var(--rmd-acc-soft); }",
       "#researchMD .rmd-icon-btn { border: 0; background: none; color: var(--rmd-mut); cursor: pointer; padding: 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }",
       "#researchMD .rmd-icon-btn:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
@@ -2047,7 +2051,9 @@
       "#researchMD .rmd-tut-how-tip p { margin: 3px 0; }",
       "@media (max-width: 600px) {",
       "  #researchMD .rmd-tut-bar { margin: 6px 10px 0; padding: 8px 10px; border-radius: 10px; }",
-      "  #researchMD .rmd-tut-compact { gap: 6px; }",
+      "  #researchMD .rmd-tut-compact { flex-wrap: wrap; gap: 6px; }",
+      "  #researchMD .rmd-tut-compact-main { flex: 1 1 100%; }",
+      "  #researchMD .rmd-tut-short { white-space: normal; }",
       "  #researchMD .rmd-tut-compact-btns .rmd-btn { padding: 6px 10px; font-size: 12.5px; }",
       "  #researchMD .rmd-tut-def { margin-left: 0; }",
       "}",

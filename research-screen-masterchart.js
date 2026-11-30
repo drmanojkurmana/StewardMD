@@ -81,7 +81,7 @@
       pid: pid, stage: "upload", fileName: "", sample: false, fromCasefiles: false,
       columns: [], rows: [], types: {}, infer: {}, phiCols: [], varLabels: {}, varUnits: {}, valueLabels: {},
       dataSource: defaultDataSource(), editingSource: false, dictLoaded: false,
-      analysis: "", showMean: false, matched: false, running: false,
+      analysis: "", showMean: false, matched: false, matchedToggled: false, running: false,
       ctri: null, iecStatus: null, journey: [],
       isSeries: false, isRct: false, isStudy: false, isCohort: false, isCaseControl: false,
       figCustom: defaultFigCustom(),
@@ -209,6 +209,10 @@
       mc.infer[name] = inf;
       if (!mc.types[name]) mc.types[name] = inf.type;
       if (inf.phi) mc.phiCols.push(name);
+      if (mc.isCaseControl && !mc.matchedToggled && /^(?:match(?:ed)?[_ -]?(?:id|set|no|num|pair)?|pair[_ -]?(?:id|set|no|num)?)$/i.test(name)) {
+        mc.matched = true;
+        if (!mc.form.matchSet) mc.form.matchSet = name;
+      }
     }
   }
 
@@ -1881,7 +1885,7 @@
     if (res && res.ok && res.or != null && isFinite(res.or)) {
       var EX = explain();
       if (EX && EX.effect) {
-        try { paragraph = EX.effect({ measure: "OR", estimate: res.or, ciLower: res.ciLower, ciUpper: res.ciUpper, p: res.p, outcome: humanColumnLabel(f.exposure) }); } catch (e) { paragraph = ""; }
+        try { paragraph = EX.effect({ measure: "OR", estimate: res.or, ciLower: res.ciLower, ciUpper: res.ciUpper, p: res.p, caseControl: true, studyType: "Case-control study", outcome: humanColumnLabel(f.exposure) }); } catch (e) { paragraph = ""; }
       }
     }
     mc.results = { kind: "matched", ok: !!(res && res.ok), res: res, warnings: (res && res.warnings) || [], built: built, paragraph: paragraph };
@@ -4074,7 +4078,7 @@
     var selMatchSet = view.querySelector("#rmdMcMatchSet");
     if (selMatchSet) selMatchSet.onchange = function () { mc.form.matchSet = selMatchSet.value; };
     var matchedToggle = view.querySelector("#rmdMcMatched");
-    if (matchedToggle) matchedToggle.onchange = function () { mc.matched = matchedToggle.checked; draw(); };
+    if (matchedToggle) matchedToggle.onchange = function () { mc.matchedToggled = true; mc.matched = matchedToggle.checked; draw(); };
     var sourceDoiInput = view.querySelector("#rmdMcSourceDoi");
     if (sourceDoiInput) {
       sourceDoiInput.oninput = function () {

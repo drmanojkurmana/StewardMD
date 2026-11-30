@@ -3242,7 +3242,6 @@
         input.iec = iecOut;
         var iecParts = ["Ethics committee (IEC) status: " + iecOut.status];
         if (iecOut.reference) iecParts.push("reference " + iecOut.reference);
-        if (iecOut.approvalDate) iecParts.push("dated " + iecOut.approvalDate);
         noteLines.push(iecParts.join(", ") + ".");
       }
 
@@ -6565,7 +6564,7 @@
       "#researchMD .rmd-po-confirm .rmd-po-cost-note { color: var(--rmd-mut); }",
       "#researchMD .rmd-po-confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; }",
       "#researchMD .rmd-po-confirm-actions .rmd-btn { min-height: 44px; }",
-      "#researchMD .rmd-man-phone-bar { display: none; flex-shrink: 0; background: var(--rmd-fill); padding: 4px; border-bottom: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-man-phone-bar { display: none; flex-shrink: 0; background: var(--rmd-panel); padding: 4px; border-bottom: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-man-phone-btn { flex: 1; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px; border-radius: 6px; cursor: pointer; }",
       "#researchMD .rmd-man-phone-btn.rmd-seg-active { background: var(--rmd-panel); color: var(--rmd-ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }",
       "#researchMD .rmd-man-split { display: flex; flex: 1; min-height: 0; overflow: hidden; }",
@@ -6660,7 +6659,7 @@
       "  #researchMD .rmd-man-actions .rmd-btn:focus-visible { outline-offset: -2px; }",
       "  #researchMD .rmd-man-more-menu { left: 0; right: auto; }",
       "  #researchMD .rmd-man-ai-wrap { margin: 12px 16px 0; }",
-      "  #researchMD .rmd-man-phone-bar { display: flex; position: sticky; top: 0; z-index: 6; }",
+      "  #researchMD .rmd-man-phone-bar { display: flex; position: sticky; top: 0; z-index: 20; background: var(--rmd-panel); }",
       "  #researchMD .rmd-man-phone-btn { min-height: 44px; }",
       "  #researchMD .rmd-phone-notice { display: block; }",
       "  #researchMD .rmd-man-split { flex-direction: column; flex: none; min-height: auto; overflow: visible; }",
