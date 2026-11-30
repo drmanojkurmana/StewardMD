@@ -817,6 +817,22 @@ async function hashRun(shas) {
          f.url.startsWith("https://models.stewardmd.in/maik/clinical-mlx-4bit/" + f.file);
      }));
   ok("MAiK Clinical MLX total bytes is exact", M.mlxBytes("maik-clinical") === 2674925822);
+
+  // MAiK Clinical Compact shares the exact same MLX files and installed state as MAiK Clinical.
+  ok("MAiK Clinical Compact has an MLX build", M.hasMlx("maik-clinical-compact") === true);
+  const compactFiles = M.mlxFiles("maik-clinical-compact");
+  ok("MAiK Clinical Compact shares Clinical's exact MLX files (name, bytes, sha256, url)",
+     compactFiles.length === files.length && compactFiles.every((f, i) =>
+       f.file === files[i].file && f.name === files[i].name && f.bytes === files[i].bytes &&
+       f.sha256 === files[i].sha256 && f.url === files[i].url));
+  ok("MAiK Clinical Compact MLX total bytes matches Clinical", M.mlxBytes("maik-clinical-compact") === M.mlxBytes("maik-clinical"));
+  const { M: M2, ls: ls2 } = loadNative();
+  for (const sid of M2.mlxIdsOf("maik-clinical")) {
+    const f = M2.mlxFiles("maik-clinical").find((x) => sid.endsWith(":" + x.file));
+    ls2.setItem("smd_maik_pack_" + sid, "1");
+    ls2.setItem("smd_maik_packsha_" + sid, f.sha256);
+  }
+  ok("Marking Clinical MLX installed marks Compact mlxInstalledCached true", M2.mlxInstalledCached("maik-clinical-compact") === true);
 }
 
 process.exit(fail ? 1 : 0);

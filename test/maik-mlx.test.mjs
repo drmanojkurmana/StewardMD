@@ -60,12 +60,14 @@ test("flag off by default, and on Android: MLX is inert", () => {
 test("registry: pinned, hashed, weights last, no name collisions", () => {
   const { M } = models();
   const withMlx = M.packIds().filter((id) => M.hasMlx(id));
-  // MAiK Prime and MAiK Clinical carry MLX builds (the 8.62 GB MAiK Max 2 build was dropped).
-  assert.deepEqual(withMlx.sort(), ["bonsai-ternary-8b", "maik-clinical"]);
+  // MAiK Prime, MAiK Clinical and MAiK Clinical Compact carry MLX builds (the 8.62 GB MAiK Max 2 build was dropped).
+  assert.deepEqual(withMlx.sort(), ["bonsai-ternary-8b", "maik-clinical", "maik-clinical-compact"]);
   const ggufNames = new Set(M.packIds().flatMap((id) => M.PACKS[id].files.map((f) => f.name)));
-  const seen = new Set();
+  const seen = new Map();
   for (const id of withMlx) {
     const files = M.mlxFiles(id);
+    const ids = M.mlxIdsOf(id);
+    const owner = M.baseIdOf(ids[0]);
     assert.ok(files.some((f) => f.file === "config.json") && files.some((f) => f.file === "tokenizer.json"));
     for (const f of files) {
       assert.match(f.sha256, /^[0-9a-f]{64}$/, f.name);
@@ -75,16 +77,17 @@ test("registry: pinned, hashed, weights last, no name collisions", () => {
       } else {
         assert.match(f.url, /^https:\/\/models\.stewardmd\.in\/maik\/clinical-mlx-4bit\//, "hosted on StewardMD R2: " + f.url);
       }
-      assert.ok(!ggufNames.has(f.name) && !seen.has(f.name), "unique on-disk name " + f.name);
-      seen.add(f.name);
+      assert.ok(!ggufNames.has(f.name), "no GGUF collision " + f.name);
+      const prev = seen.get(f.name);
+      assert.ok(!prev || (prev.owner === owner && prev.sha256 === f.sha256), "unique on-disk name per MLX owner " + f.name);
+      seen.set(f.name, { owner, sha256: f.sha256 });
     }
-    const ids = M.mlxIdsOf(id);
     assert.equal(ids.length, files.length);
     assert.ok(ids[ids.length - 1].endsWith(":model.safetensors"), "weights download last");
     assert.equal(M.mlxMainIdOf(id), ids[ids.length - 1]);
     for (const sid of ids) {
       assert.equal(M.isMlxId(sid), true);
-      assert.equal(M.baseIdOf(sid), id);
+      assert.equal(M.baseIdOf(sid), owner);
       assert.equal(M.PACKS[sid], undefined, "sub-pack ids are not registry keys");
       assert.equal(M.totalBytes(sid), M.mlxFiles(id).find((f) => sid.endsWith(":" + f.file)).bytes);
     }
@@ -92,6 +95,7 @@ test("registry: pinned, hashed, weights last, no name collisions", () => {
   // Exact byte totals, from the Hugging Face API and the files hashed at the pinned commits / R2 upload.
   assert.equal(M.mlxBytes("bonsai-ternary-8b"), 3118 + 11422650 + 348 + 4063 + 64065 + 2303661704);
   assert.equal(M.mlxBytes("maik-clinical"), 12059 + 33384567 + 753 + 1638 + 65938 + 2641460867);
+  assert.equal(M.mlxBytes("maik-clinical-compact"), M.mlxBytes("maik-clinical"));
 });
 
 test("mlxReady only when every MLX file is verified; a moved hash un-readies it", () => {
@@ -290,4 +294,87 @@ test("Labs switch: offered only on an iPhone build with the Mlx plugin, off by d
   const lsA = fakeLS(), winA = { Capacitor: { isNativePlatform: () => true, getPlatform: () => "android", Plugins: { Llama: {}, Mlx: {} } }, localStorage: lsA };
   android(winA, lsA, () => 0);
   assert.equal(winA.SMD_MAIK_MODELS.mlxAvailable(), false, "never on Android");
+});
+
+test("MAiK Clinical Compact shares MAiK Clinical's MLX files, sub-pack IDs, and installed state", async () => {
+  const started = [];
+  const deleted = [];
+  const Llama = {
+    modelPath: async ({ name }) => ({ path: "/docs/maik-models/" + name, bytes: started.includes(name) ? size(name) : 0, partial: false, freeBytes: 50e9 }),
+    downloadStart: async ({ name }) => { started.push(name); return { id: "dl-" + name }; },
+    downloadStatus: async ({ name }) => ({ state: "done", bytes: size(name), onDisk: size(name), total: size(name), live: false }),
+    modelVerify: async ({ name }) => ({ sha256: sha(name), bytes: size(name) }),
+    modelDelete: async ({ name }) => { deleted.push(name); return { ok: true }; },
+    excludeFromBackup: async () => ({ ok: true })
+  };
+  const { M, ls } = models({ flag: "1", Llama });
+  const cFiles = M.mlxFiles("maik-clinical");
+  const kFiles = M.mlxFiles("maik-clinical-compact");
+  function size(name) { return cFiles.find((f) => f.name === name).bytes; }
+  function sha(name) { return cFiles.find((f) => f.name === name).sha256; }
+
+  assert.equal(kFiles.length, cFiles.length);
+  for (let i = 0; i < cFiles.length; i++) {
+    assert.equal(kFiles[i].name, cFiles[i].name);
+    assert.equal(kFiles[i].bytes, cFiles[i].bytes);
+    assert.equal(kFiles[i].sha256, cFiles[i].sha256);
+    assert.equal(kFiles[i].url, cFiles[i].url);
+  }
+  assert.deepEqual(M.mlxIdsOf("maik-clinical-compact"), M.mlxIdsOf("maik-clinical"));
+  assert.equal(M.mlxMainIdOf("maik-clinical-compact"), M.mlxMainIdOf("maik-clinical"));
+
+  // Marking Clinical installed immediately marks Compact installed & ready (and vice versa).
+  markInstalled(M, ls, "maik-clinical");
+  assert.equal(M.mlxInstalledCached("maik-clinical-compact"), true);
+  assert.equal(M.mlxReady("maik-clinical-compact"), true);
+
+  // Downloading via ensureMlx("maik-clinical-compact") when already installed starts nothing;
+  // after removeMlx, downloading once for Compact marks Clinical ready without re-downloading.
+  await M.ensureMlx("maik-clinical-compact");
+  assert.equal(started.length, 0, "Clinical install already satisfies Compact");
+
+  await M.removeMlx("maik-clinical-compact");
+  assert.equal(deleted.length, 6);
+  assert.equal(M.mlxInstalledCached("maik-clinical"), false);
+  assert.equal(M.mlxInstalledCached("maik-clinical-compact"), false);
+
+  await M.ensureMlx("maik-clinical-compact");
+  assert.equal(started.length, 6, "downloaded once");
+  assert.equal(M.mlxInstalledCached("maik-clinical"), true);
+  assert.equal(M.mlxInstalledCached("maik-clinical-compact"), true);
+  assert.equal(M.mlxReady("maik-clinical"), true);
+  assert.equal(M.mlxReady("maik-clinical-compact"), true);
+
+  const mpC = await M.mlxPaths("maik-clinical");
+  const mpK = await M.mlxPaths("maik-clinical-compact");
+  assert.deepEqual(mpK, mpC);
+});
+
+test("maik-engine.js mlxRowHTML lists every MLX-capable pack from the registry", () => {
+  const ENGINE_SRC = read("maik-engine.js");
+  function renderSettings({ flag = null, active = "maik-lite" } = {}) {
+    const ls = fakeLS(Object.assign(
+      { "stewardmd.maikPack": active },
+      flag == null ? {} : { smd_maik_mlx: flag }
+    ));
+    const win = {
+      Capacitor: { isNativePlatform: () => true, getPlatform: () => "ios", Plugins: { Llama: {}, Mlx: {}, Filesystem: {} } },
+      SMD_AI: {},
+      SMD_MAIK_LOCAL: { answer: async () => ({}) },
+      localStorage: ls
+    };
+    new Function("window", "localStorage", "setTimeout", MODELS_SRC)(win, ls, () => 0);
+    new Function("window", "localStorage", ENGINE_SRC)(win, ls);
+    return win.SMD_MAIK_ENGINE.settingsHTML();
+  }
+
+  const offHtml = renderSettings({ flag: null, active: "maik-lite" });
+  assert.ok(offHtml.includes("Try a faster engine built for iPhone with MAiK Prime, MAiK Clinical or MAiK Clinical Compact. Experimental, off by default."), offHtml);
+  assert.ok(!offHtml.includes("\u2014"), "no em-dash in settingsHTML");
+
+  const unavailableHtml = renderSettings({ flag: "1", active: "maik-lite" });
+  assert.ok(unavailableHtml.includes("Not available for the selected model. Select MAiK Prime, MAiK Clinical or MAiK Clinical Compact to try it."), unavailableHtml);
+
+  const compactHtml = renderSettings({ flag: "1", active: "maik-clinical-compact" });
+  assert.ok(compactHtml.includes('data-me-mlx="get"') && compactHtml.includes("2.67 GB"), "Compact offers MLX download");
 });
