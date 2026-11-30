@@ -2180,22 +2180,50 @@
 
   /* ---- linear regression (OLS with optional HC3 robust SEs) ---- */
 
-  function buildPredictorSpec(rows, columns, predictors, typeMap) {
-    var predVals = [], designNames = ["Intercept"], levelInfo = [], j, i, t, levels, tmpSeen, tmp, ref, dummies, lv;
+  /* Filter complete cases before extracting factor levels so levels that only
+   * appear in dropped rows do not leave empty dummy columns (matching R lm()). */
+  function buildPredictorSpec(rows, columns, yRaw, predictors, typeMap) {
+    var predVals = [], predKinds = [], designNames = ["Intercept"], levelInfo = [];
+    var keptY = [], keptRows = [], dropped = 0;
+    var j, i, r, t, yv, xv, skip, rowVals, levels, tmpSeen, tmp, ref, dummies, lv;
     for (j = 0; j < predictors.length; j++) predVals.push(columnValues(rows, columns, predictors[j]));
     for (j = 0; j < predictors.length; j++) {
       t = typeMap[predictors[j]];
       if (!t) t = inferColumn(predictors[j], predVals[j]).type;
-      if (t === "binary" || t === "categorical") {
-        levels = inferColumn(predictors[j], predVals[j]).levels;
-        if (!levels.length) {
-          tmpSeen = {}; tmp = [];
-          for (i = 0; i < predVals[j].length; i++) {
-            if (isMissingToken(predVals[j][i])) continue;
-            if (!tmpSeen[trim(predVals[j][i])]) { tmpSeen[trim(predVals[j][i])] = 1; tmp.push(trim(predVals[j][i])); }
-          }
-          levels = sortLevels(tmp);
+      if (t === "binary" || t === "categorical") predKinds.push("cat");
+      else if (t === "numeric") predKinds.push("num");
+      else bad("predictor " + predictors[j] + " must be numeric, binary, or categorical");
+    }
+    for (i = 0; i < rows.length; i++) {
+      if (isMissingToken(yRaw[i])) { dropped++; continue; }
+      yv = parseNumber(yRaw[i]);
+      if (yv === null) { dropped++; continue; }
+      skip = false;
+      rowVals = [];
+      for (j = 0; j < predictors.length; j++) {
+        if (isMissingToken(predVals[j][i])) { skip = true; break; }
+        if (predKinds[j] === "num") {
+          xv = parseNumber(predVals[j][i]);
+          if (xv === null) { skip = true; break; }
+          rowVals.push(xv);
+        } else {
+          rowVals.push(trim(predVals[j][i]));
         }
+      }
+      if (skip) { dropped++; continue; }
+      keptY.push(yv);
+      keptRows.push(rowVals);
+    }
+    if (keptY.length <= (predictors.length ? 1 : 0)) {
+      badCode("too_few_rows", "not enough complete rows for linear regression");
+    }
+    for (j = 0; j < predictors.length; j++) {
+      if (predKinds[j] === "cat") {
+        tmpSeen = {}; tmp = [];
+        for (r = 0; r < keptRows.length; r++) {
+          if (!tmpSeen[keptRows[r][j]]) { tmpSeen[keptRows[r][j]] = 1; tmp.push(keptRows[r][j]); }
+        }
+        levels = sortLevels(tmp);
         if (levels.length < 2) bad("predictor " + predictors[j] + " has fewer than 2 levels");
         ref = levels[0];
         dummies = [];
@@ -2204,19 +2232,17 @@
           designNames.push(predictors[j] + ": " + levels[lv] + " vs " + ref);
         }
         levelInfo.push({ kind: "cat", levels: levels, ref: ref, dummies: dummies });
-      } else if (t === "numeric") {
+      } else {
         designNames.push(predictors[j]);
         levelInfo.push({ kind: "num" });
-      } else {
-        bad("predictor " + predictors[j] + " must be numeric, binary, or categorical");
       }
     }
-    return { predVals: predVals, designNames: designNames, levelInfo: levelInfo };
+    return { keptY: keptY, keptRows: keptRows, dropped: dropped, designNames: designNames, levelInfo: levelInfo };
   }
 
   function linear(rows, columns, outcome, predictors, types, opts) {
-    var typeMap, yRaw, pSpec, predVals, designNames, levelInfo, y, X, i, j, k, yv, xv, skip, rowx, lab;
-    var dropped = 0, n, p, robust, level, qr, qty, beta, bread, yhat, resid, ssr, ySum, yMean, sst;
+    var typeMap, yRaw, pSpec, designNames, levelInfo, y, X, i, j, k, rowx, lab;
+    var dropped, n, p, robust, level, qr, qty, beta, bread, yhat, resid, ssr, ySum, yMean, sst;
     var V, a, b, c, h, denom, w, meat, tmp, s2, crit, coefs, est, se, tStat, pVal, sigma, r2, adjR2, fStat, fDf, fP, aic;
     var predValues = {};
     if (!isArray(rows) || !isArray(columns) || !isArray(predictors)) bad("linear needs rows, columns, and predictors");
@@ -2227,38 +2253,27 @@
     if (!isFin(level) || !(level > 0 && level < 1)) bad("level must be between 0 and 1");
     typeMap = resolveTypes(columns, types);
     yRaw = columnValues(rows, columns, outcome);
-    pSpec = buildPredictorSpec(rows, columns, predictors, typeMap);
-    predVals = pSpec.predVals;
+    pSpec = buildPredictorSpec(rows, columns, yRaw, predictors, typeMap);
     designNames = pSpec.designNames;
     levelInfo = pSpec.levelInfo;
-    y = [];
+    y = pSpec.keptY;
+    dropped = pSpec.dropped;
     X = [];
     for (j = 0; j < predictors.length; j++) {
       if (levelInfo[j].kind === "num") predValues[predictors[j]] = [];
     }
-    for (i = 0; i < rows.length; i++) {
-      if (isMissingToken(yRaw[i])) { dropped++; continue; }
-      yv = parseNumber(yRaw[i]);
-      if (yv === null) { dropped++; continue; }
-      skip = false;
+    for (i = 0; i < y.length; i++) {
       rowx = [1];
       for (j = 0; j < predictors.length; j++) {
-        if (isMissingToken(predVals[j][i])) { skip = true; break; }
         if (levelInfo[j].kind === "num") {
-          xv = parseNumber(predVals[j][i]);
-          if (xv === null) { skip = true; break; }
-          rowx.push(xv);
+          rowx.push(pSpec.keptRows[i][j]);
+          predValues[predictors[j]].push(pSpec.keptRows[i][j]);
         } else {
-          lab = trim(predVals[j][i]);
+          lab = pSpec.keptRows[i][j];
           for (k = 0; k < levelInfo[j].dummies.length; k++) rowx.push(lab === levelInfo[j].dummies[k] ? 1 : 0);
         }
       }
-      if (skip) { dropped++; continue; }
-      y.push(yv);
       X.push(rowx);
-      for (j = 0; j < predictors.length; j++) {
-        if (levelInfo[j].kind === "num") predValues[predictors[j]].push(parseNumber(predVals[j][i]));
-      }
     }
     n = y.length;
     p = designNames.length;

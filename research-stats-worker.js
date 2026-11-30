@@ -8,7 +8,7 @@
 
   try {
     if (G && typeof G.importScripts === "function" && !G.SMD_RESEARCH_STATS) {
-      G.importScripts("/research-stats.js?v=ra3-rod2-roc1-scia1-scie1-scik1");
+      G.importScripts("/research-stats.js?v=ra3-rod2-roc1-scia1-scie1-scik1-scirfig4-scir2-3");
     }
   } catch (err) {
     try {
