@@ -21,7 +21,7 @@
   var PLAN_PREFIX = "smd_research_plan_";
   var NOTICE = "Research data is saved in this browser for now. Back up when you can.";
   var FALLBACK_KINDS = [
-    "casefile", "masterchart", "image", "randomlist", "randomfingerprint", "consort",
+    "casefile", "masterchart", "image", "randomlist", "randomfingerprint", "consort", "strobe",
     "iec", "ctri", "blinding", "samplesize", "draftmeta", "pubconsent"
   ];
 

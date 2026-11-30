@@ -142,6 +142,10 @@
   }
 
   var CSS_VAR_MAP = [
+    [/var\(--rmd-acc-soft[^)]*\)/g, "#e4e9f8"],
+    [/var\(--rmd-panel[^)]*\)/g, "#ffffff"],
+    [/var\(--rmd-bg[^)]*\)/g, "#ffffff"],
+    [/var\(--rmd-fill[^)]*\)/g, "#f8fafc"],
     [/var\(--rmd-mut[^)]*\)/g, "#5b607a"],
     [/var\(--rmd-line[^)]*\)/g, "#e5ddce"],
     [/var\(--rmd-acc-dark[^)]*\)/g, "#142f8c"],

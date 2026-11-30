@@ -2471,9 +2471,12 @@
       h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-expanded="' + (moreOpen ? "true" : "false") + '">More</button>');
       h.push('</nav>');
       if (moreOpen) {
+        var moreTabs = [];
+        if (isObservationalDesign(proj)) moreTabs.push("strobe");
+        for (var a = 0; a < ADVANCED_TABS.length; a++) moreTabs.push(ADVANCED_TABS[a]);
         h.push('<nav class="rmd-shell-tabs rmd-shell-tabs-more" aria-label="More tools">');
-        for (var a = 0; a < ADVANCED_TABS.length; a++) {
-          var aName = ADVANCED_TABS[a];
+        for (var mt = 0; mt < moreTabs.length; mt++) {
+          var aName = moreTabs[mt];
           var aActive = currentScreen === aName;
           var aPill = PILL_LABELS[aName] || TAB_LABELS[aName] || aName;
           var aFull = TAB_LABELS[aName] || aName;
@@ -2605,7 +2608,8 @@
     masterchart: "Chart",
     iec: "Ethics",
     pubconsent: "Consent",
-    consort: "CONSORT"
+    consort: "CONSORT",
+    strobe: "STROBE"
   };
 
   var TAB_LABELS = {
@@ -2623,7 +2627,7 @@
     masterchart: "Master chart",
     casefile: "Case file", novelty: "Novelty", iec: "Ethics committee",
     pubconsent: "Consent for publication", images: "Images", ctri: "CTRI",
-    randomise: "Randomise", consort: "CONSORT flow", backup: "Backup"
+    randomise: "Randomise", consort: "CONSORT flow", strobe: "STROBE flow", backup: "Backup"
   };
 
   var HELP = {
@@ -2914,6 +2918,13 @@
       gloss: "New words: CONSORT (the standard reporting flow diagram for randomised controlled trials).",
       action: { label: "Next: master chart", fallback: "masterchart" }
     },
+    strobe: {
+      name: "STROBE flow diagram",
+      do: "Enter how many participants were potentially eligible, examined, excluded, confirmed eligible, included, followed up and analysed.",
+      eg: "320 potentially eligible, 280 examined, 40 excluded, 240 confirmed eligible.",
+      gloss: "New words: STROBE (Strengthening the Reporting of Observational Studies in Epidemiology, the reporting guideline for cohort, case-control and cross-sectional studies).",
+      action: { label: "Next: master chart", fallback: "masterchart" }
+    },
     backup: {
       name: "Back up your data",
       do: "Export an encrypted backup file or restore an earlier backup so your study records stay safe.",
@@ -2986,6 +2997,21 @@
     var i;
     for (i = 0; i < list.length; i++) out.push(list[i]);
     return out;
+  }
+
+  function isObservationalDesign(project) {
+    var t = String((project && (project.studyType || project.study_type)) || "").toLowerCase();
+    if (!t) return false;
+    if (t.indexOf("synthesis") >= 0 || t.indexOf("systematic review") >= 0 ||
+        t.indexOf("meta-analysis") >= 0 || t.indexOf("meta analysis") >= 0 ||
+        t.indexOf("diagnostic accuracy review") >= 0) {
+      return false;
+    }
+    if (t.indexOf("case-control") >= 0 || t.indexOf("case control") >= 0) return true;
+    if (t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0) return true;
+    if (t.indexOf("cohort") >= 0) return true;
+    if (t.indexOf("observational") >= 0) return true;
+    return false;
   }
 
   /* Match case-control and case-series before case-report. Never test the bare word case. */
@@ -3781,6 +3807,8 @@
             var sKey = studyKey(activeP);
             if (sKey === "rct") {
               navigate("consort", {});
+            } else if (isObservationalDesign(activeP)) {
+              navigate("strobe", {});
             } else if (!sKey && ((activeP && activeP.studyType) || "").toLowerCase().indexOf("master") < 0 && ((activeP && activeP.studyType) || "").toLowerCase().indexOf("thesis") < 0) {
               navigate("prisma", {});
             } else {
@@ -3802,14 +3830,15 @@
   SMD.screens.ready = { render: renderReady };
 
   function navigate(screenName, params, isBack) {
-    if (screenName === "projects") {
-      navStack = [];
+    if (screenName === "projects" || screenName === "start") {
+      if (screenName === "projects") navStack = [];
       moreOpen = false;
     } else if (!isBack && currentScreen && currentScreen !== screenName) {
       navStack.push({ screen: currentScreen, params: {} });
     }
     currentScreen = screenName;
-    if (ADVANCED_SCREENS[screenName]) moreOpen = true;
+    var activeForNav = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+    if (ADVANCED_SCREENS[screenName] || (screenName === "strobe" && isObservationalDesign(activeForNav))) moreOpen = true;
     renderShell();
 
     var body = root.querySelector("#rmdScreenBody");
@@ -4046,7 +4075,8 @@
     openSyncSheet: openSyncSheet,
     closeSyncSheet: closeSyncSheet,
     getSyncBadgeHtml: getSyncBadgeHtml,
-    updateSyncBadge: updateSyncBadge
+    updateSyncBadge: updateSyncBadge,
+    isObservationalDesign: isObservationalDesign
   };
 
   for (var k in SHELL) {

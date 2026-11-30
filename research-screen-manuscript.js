@@ -3004,7 +3004,8 @@
       readStoreRec(localPid, pid, "randomfingerprint", "main"),
       readStoreRec(localPid, pid, "blinding", "blinding"),
       readStoreRec(localPid, pid, "consort", "flow"),
-      readStoreRec(localPid, pid, "masterchart", "chart")
+      readStoreRec(localPid, pid, "masterchart", "chart"),
+      readStoreRec(localPid, pid, "strobe", "flow")
     ]).then(function (recs) {
       var iecRec = recs[0];
       var ctriRec = recs[1];
@@ -3012,6 +3013,7 @@
       var blindingRec = recs[3];
       var consortRec = recs[4];
       var mcRec = recs[5];
+      var strobeRec = recs[6];
       if (!input.datasetSource && mcRec && mcRec.dataSource && mcRec.dataSource.mode === "published" && (mcRec.dataSource.doi || mcRec.dataSource.pmid)) {
         input.datasetSource = mcRec.dataSource;
       }
@@ -3130,6 +3132,20 @@
           (consortRec.nameA || "Intervention") + ": allocated " + (consortRec.allocatedA || 0) + ", analysed " + (consortRec.analysedA || 0) + "; " +
           (consortRec.nameB || "Control") + ": allocated " + (consortRec.allocatedB || 0) + ", analysed " + (consortRec.analysedB || 0) + ")."
         );
+      }
+
+      var strobeScreen = SMD.screens && SMD.screens.strobe;
+      if (strobeRec && typeof strobeRec === "object" && strobeScreen && typeof strobeScreen.hasData === "function" && strobeScreen.hasData(strobeRec)) {
+        input.strobe = strobeRec;
+        var stParts = [];
+        if (strobeRec.potentiallyEligible !== "" && strobeRec.potentiallyEligible != null) stParts.push(strobeRec.potentiallyEligible + " potentially eligible");
+        if (strobeRec.examinedForEligibility !== "" && strobeRec.examinedForEligibility != null) stParts.push(strobeRec.examinedForEligibility + " examined for eligibility");
+        if (strobeRec.excludedTotal !== "" && strobeRec.excludedTotal != null) stParts.push(strobeRec.excludedTotal + " excluded");
+        if (strobeRec.confirmedEligible !== "" && strobeRec.confirmedEligible != null) stParts.push(strobeRec.confirmedEligible + " confirmed eligible");
+        if (strobeRec.includedInStudy !== "" && strobeRec.includedInStudy != null) stParts.push(strobeRec.includedInStudy + " included");
+        if (strobeRec.completedFollowUp !== "" && strobeRec.completedFollowUp != null) stParts.push(strobeRec.completedFollowUp + " completed follow-up");
+        if (strobeRec.analysed !== "" && strobeRec.analysed != null) stParts.push(strobeRec.analysed + " analysed");
+        if (stParts.length) noteLines.push("STROBE flow: " + stParts.join(", ") + ".");
       }
 
       if (noteLines.length) input.notes = noteLines.join("\n").slice(0, 2000);
@@ -5861,16 +5877,39 @@
     var localPid = activeProjectId();
     var mpid = apiProjectId();
     var mcScreen = SMD.screens && SMD.screens.masterchart;
+    var strobeScreen = SMD.screens && SMD.screens.strobe;
+    var isObs = !!(proj && ((strobeScreen && typeof strobeScreen.isObservationalProject === "function" && strobeScreen.isObservationalProject(proj)) ||
+      (typeof SMD.isObservationalDesign === "function" && SMD.isObservationalDesign(proj))));
     var readMcP = (mcScreen && typeof mcScreen._readSavedAnalyses === "function")
       ? withTimeout(mcScreen._readSavedAnalyses(localPid, mpid), 2000, {})
       : Promise.resolve({});
+    var readStrobeP = isObs
+      ? withTimeout(readStoreRec(localPid, mpid, "strobe", "flow"), 2000, null)
+      : Promise.resolve(null);
 
-    return readMcP.then(function (mcAnalyses) {
+    return Promise.all([readMcP, readStrobeP]).then(function (pair) {
+      var mcAnalyses = pair[0];
+      var strobeRec = pair[1];
+      var strobeFigs = [];
+      if (isObs && strobeScreen && typeof strobeScreen.hasData === "function" &&
+          typeof strobeScreen.generateSvg === "function" && strobeScreen.hasData(strobeRec)) {
+        strobeFigs.push({
+          id: "strobe",
+          svg: strobeScreen.generateSvg(strobeRec, { theme: "light" }),
+          caption: "STROBE participant flow diagram showing eligibility screening, inclusion, follow-up, and analysis."
+        });
+      }
       var hasMc = !!(mcAnalyses && typeof mcAnalyses === "object" && Object.keys(mcAnalyses).length > 0);
       if (hasMc && mcScreen && typeof mcScreen._buildDocxTablesAndFigures === "function") {
         var mcSpec = mcScreen._buildDocxTablesAndFigures(mcAnalyses);
-        return rasterizeFigures(mcSpec.figureSvgs).then(function (figs) {
+        var combinedFigs = strobeFigs.concat(mcSpec.figureSvgs || []);
+        return rasterizeFigures(combinedFigs).then(function (figs) {
           return { tables: mcSpec.tables || [], figures: figs };
+        });
+      }
+      if (strobeFigs.length) {
+        return rasterizeFigures(strobeFigs).then(function (figs) {
+          return { tables: [], figures: figs };
         });
       }
       if (isPrimaryStudyType(proj) || isCaseProject(proj) || !SMD.api || typeof SMD.api.request !== "function") {

@@ -42,6 +42,7 @@
       ctri: "CTRI",
       randomise: "Randomise",
       consort: "CONSORT flow",
+      strobe: "STROBE flow",
       backup: "Backup"
     };
     if (C && C.STEP_LABELS && C.STEP_LABELS[name]) return C.STEP_LABELS[name];
