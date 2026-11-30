@@ -1501,15 +1501,15 @@
       "#researchMD .rmd-head-read-bar .rmd-head-read-input { flex: 1 1 0; width: auto; min-width: 0; height: 36px; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); font: 400 13px var(--rmd-f); color: var(--rmd-ink); box-sizing: border-box; }",
       "#researchMD .rmd-head-read-bar .rmd-head-read-btn { min-height: 36px; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; flex: 0 0 auto; }",
       "#researchMD .rmd-shell-right { display: flex; align-items: center; gap: 8px; justify-content: flex-end; flex: 0 0 auto; }",
-      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { display: none; min-height: 34px; height: 34px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; flex: 0 0 auto; }",
+      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { display: none; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; flex: 0 0 auto; }",
       "@media (max-width: 767px) {",
       "  #researchMD .rmd-shell-top { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding-left: 10px; padding-right: 10px; }",
       "  #researchMD .rmd-shell-brand { gap: 6px; }",
       "  #researchMD .rmd-shell-right { gap: 5px; }",
       "  #researchMD .rmd-sync-pill { padding: 4px 10px; font-size: 11px; min-height: 48px; min-width: 48px; }",
-      "  #researchMD .rmd-shell-close { width: 34px; height: 34px; }",
+      "  #researchMD .rmd-shell-close { width: 44px; height: 44px; }",
       "  #researchMD .rmd-shell-center { display: none; }",
-      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; height: 32px; min-height: 32px; padding: 0 9px; font-size: 11.5px; }",
+      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; min-height: 44px; padding: 0 11px; font-size: 12px; }",
       "}",
       "#researchMD .rmd-sync-pill {",
       "  font: 500 12px/1.3 var(--rmd-f); border-radius: 999px; padding: 6px 12px;",
@@ -1537,7 +1537,7 @@
       "#researchMD .rmd-sync-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--rmd-line); padding-top: 14px; margin-top: 4px; }",
       "#researchMD .rmd-sync-actions button, #researchMD .rmd-sync-confirm-actions button, #researchMD .rmd-sync-discard-wrap button { min-height: 44px; min-width: 44px; }",
       "#researchMD .rmd-shell-close {",
-      "  border: 0; width: 40px; height: 40px; border-radius: 999px; padding: 0; cursor: pointer;",
+      "  border: 0; width: 44px; height: 44px; border-radius: 999px; padding: 0; cursor: pointer;",
       "  display: inline-flex; align-items: center; justify-content: center; flex: none;",
       "  color: var(--rmd-ink); background: color-mix(in srgb, var(--rmd-panel) 72%, transparent);",
       "  box-shadow: 0 1px 2px rgba(17, 28, 68, 0.12); transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);",
@@ -1551,7 +1551,7 @@
       "}",
       "/* Common Components: Buttons, Badges, Cards */",
       "#researchMD .rmd-btn {",
-      "  display: inline-flex; align-items: center; justify-content: center; gap: 6px;",
+      "  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;",
       "  border: 0; border-radius: 8px; padding: 8px 14px; font: 600 14px var(--rmd-f); cursor: pointer;",
       "  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.15s ease, background 0.15s ease; touch-action: manipulation;",
       "}",
@@ -1595,7 +1595,7 @@
       "#researchMD .rmd-field label { font: 600 12.5px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-req { color: var(--rmd-bad); }",
       "#researchMD .rmd-field-hint { font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
-      "#researchMD input[type=text], #researchMD input[type=number], #researchMD select, #researchMD textarea {",
+      "#researchMD input[type=text], #researchMD input[type=email], #researchMD input[type=number], #researchMD select, #researchMD textarea {",
       "  width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f);",
       "  color: var(--rmd-ink); background: var(--rmd-panel); outline: none;",
       "}",
@@ -1874,10 +1874,10 @@
       "@media (max-width: 767px) {",
       "  #researchMD .rmd-vote-btn { min-height: 58px; }",
       "  #researchMD .rmd-form-row { grid-template-columns: 1fr; }",
-      "  #researchMD .rmd-step-banner { padding: 4px 8px; font-size: 12px; }",
-      "  #researchMD .rmd-step-next { padding: 4px 9px; font-size: 11.5px; min-height: 32px; }",
-      "  #researchMD .rmd-step-how { font-size: 11.5px; min-height: 32px; }",
-      "  #researchMD .rmd-step-dismiss { min-height: 32px; }",
+      "  #researchMD .rmd-step-banner { padding: 6px 10px; font-size: 12.5px; }",
+      "  #researchMD .rmd-step-next { padding: 6px 12px; font-size: 12px; min-height: 44px; }",
+      "  #researchMD .rmd-step-how { font-size: 12px; min-height: 44px; padding: 6px 6px; }",
+      "  #researchMD .rmd-step-dismiss { min-height: 44px; min-width: 44px; }",
       "}",
       "/* iPad and wider: full-width forms, two-column short fields, roomy gutters */",
       "@media (min-width: 768px) {",
@@ -1974,14 +1974,15 @@
       "#researchMD .rmd-banner-sub { display: block; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); margin-top: 2px; }",
       "#researchMD .rmd-banner-details { margin-top: 6px; font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-banner-details summary { cursor: pointer; }",
-      "#researchMD .rmd-step-banner { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-line); border-radius: 10px; margin: 8px 0; padding: 6px 10px; font: 500 13px var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-step-line { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }",
-      "#researchMD .rmd-step-text { flex: 1 1 auto; min-width: 0; line-height: 1.35; }",
+      "#researchMD .rmd-step-banner { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-line); border-radius: 10px; margin: 8px 0; padding: 8px 10px; font: 500 13px var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-step-line { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }",
+      "#researchMD .rmd-step-text { flex: 1 1 180px; min-width: 0; line-height: 1.35; }",
       "#researchMD .rmd-step-text strong { color: var(--rmd-acc); font-weight: 700; }",
-      "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }",
-      "#researchMD .rmd-step-next { border: 0; background: var(--rmd-acc); color: #fff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 36px; touch-action: manipulation; white-space: nowrap; }",
-      "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12.5px var(--rmd-f); cursor: pointer; padding: 6px 4px; min-height: 36px; text-decoration: underline; touch-action: manipulation; }",
-      "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 6px; min-height: 36px; line-height: 1; touch-action: manipulation; }",
+      "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }",
+      "#researchMD .rmd-step-next { border: 0; background: var(--rmd-acc); color: #fff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; }",
+      "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12.5px var(--rmd-f); cursor: pointer; padding: 6px 6px; min-height: 44px; text-decoration: underline; touch-action: manipulation; }",
+      "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
+      "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",
       "#researchMD .rmd-step-tip { margin-top: 6px; font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-mut); border-top: 1px solid var(--rmd-line); padding-top: 6px; }",
       "#researchMD .rmd-step-tip p { margin: 3px 0; }",
       "#researchMD .rmd-tab-done { color: var(--rmd-acc); opacity: 1; }",
@@ -2467,7 +2468,7 @@
     h.push('  </div>');
 
     h.push('  <div class="rmd-shell-right">');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm rmd-head-rstu-btn" data-rmd="open-read-study" aria-label="Open Read Study page">RStudy</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm rmd-head-rstu-btn" data-rmd="open-read-study" title="Read Study: open and highlight a published paper" aria-label="Open Read Study to inspect a published paper">RStudy</button>');
     h.push(getSyncBadgeHtml(syncState, queueCount, queue));
     h.push('    <button type="button" class="rmd-shell-close" data-rmd="close" aria-label="Close ResearchMD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>');
     h.push('  </div>');
@@ -3364,6 +3365,10 @@
       }
     }
     wrap.innerHTML = h;
+    if (root && root.classList) {
+      if (h || (proj && proj.tutorial)) root.classList.add("rmd-has-shell-banner");
+      else root.classList.remove("rmd-has-shell-banner");
+    }
     var howBtn = wrap.querySelector("[data-rmd-step-how]");
     var tipEl = wrap.querySelector(".rmd-step-tip");
     if (howBtn && tipEl) {
@@ -3568,7 +3573,9 @@
         thesisRec = allTh[proj.serverId || proj.id] || allTh[proj.id] || null;
       }
     } catch (e) {}
-    var targetJournal = proj.targetJournal || proj.journalId || proj.journal || (thesisRec && thesisRec.journal && (thesisRec.journal.id || (thesisRec.journal.custom ? "custom" : "default"))) || "jama";
+    var readyStudyKey = studyKey(proj);
+    var defaultJournalId = (readyStudyKey === "case-report" || readyStudyKey === "case-series") ? "jpgm" : "jama";
+    var targetJournal = proj.targetJournal || proj.journalId || proj.journal || (thesisRec && thesisRec.journal && (thesisRec.journal.id || (thesisRec.journal.custom ? "custom" : "default"))) || defaultJournalId;
     var targetJournalName = proj.targetJournalName || proj.journalName || (thesisRec && thesisRec.journal && (thesisRec.journal.shortName || thesisRec.journal.name)) || "";
     /* Wait for any in-flight thesis section save before checking word count and
      * format rules, then fetch the manuscript before format-check (Live BUG-09). */
@@ -3580,7 +3587,8 @@
     }).then(function (manRes) {
       var reqs = [
         SMD.api.request("GET", base + "/checklist-snapshot").catch(softFail),
-        SMD.api.request("GET", "/v1/checklists/" + gid).catch(function () { return null; })
+        SMD.api.request("GET", "/v1/checklists/" + gid).catch(function () { return null; }),
+        SMD.api.request("GET", "/v1/journals").catch(function () { return null; })
       ];
       if (manRes && manRes.manuscript) {
         reqs.push(SMD.api.request("GET", base + "/format-check?journal=" + encodeURIComponent(targetJournal)).catch(function () { return null; }));
@@ -3595,7 +3603,8 @@
       var man = manRes && manRes.manuscript;
       var snap = res[0] && (res[0].snapshot || res[0]);
       var checklist = res[1] && (res[1].checklist || res[1]);
-      var formatCheck = res[2] || null;
+      var journalsRes = res[2] || null;
+      var formatCheck = res[3] || null;
       var approved = !!man && (man.status === "approved" || man.status === "locked" || (man.approval && man.approval.status === "approved"));
       var counts = null;
       if (G.SMD_RESEARCH_CHECKLIST && checklist && snap) {
@@ -3728,7 +3737,59 @@
       /* Submission & Publication milestone card (real projects & tutorials) */
       var pubRec = (SMD.tutorial && SMD.tutorial.getPubStatus) ? SMD.tutorial.getPubStatus(proj.id) : null;
       var pubStage = (pubRec && pubRec.status) || "draft";
-      var selJournal = (pubRec && pubRec.journal) || targetJournalName || (formatCheck && formatCheck.journalName) || journalTitle(targetJournal);
+      var catJournals = (journalsRes && Array.isArray(journalsRes.journals)) ? journalsRes.journals : [];
+      var isCaseType = (readyStudyKey === "case-report" || readyStudyKey === "case-series");
+      var filteredJournals = [];
+      for (var cji = 0; cji < catJournals.length; cji++) {
+        var cj = catJournals[cji];
+        if (!cj || !cj.id) continue;
+        if (isCaseType && Array.isArray(cj.articleTypes)) {
+          var acceptsCase = false;
+          for (var ati = 0; ati < cj.articleTypes.length; ati++) {
+            if (/case\s*report/i.test(String(cj.articleTypes[ati] || ""))) { acceptsCase = true; break; }
+          }
+          if (!acceptsCase) continue;
+        }
+        filteredJournals.push(cj);
+      }
+      if (!filteredJournals.length) filteredJournals = catJournals;
+      var selectedJObj = null;
+      for (var sji = 0; sji < catJournals.length; sji++) {
+        if (catJournals[sji] && catJournals[sji].id === targetJournal) { selectedJObj = catJournals[sji]; break; }
+      }
+      var selJournal = (pubRec && pubRec.journal) || (selectedJObj && selectedJObj.name) || targetJournalName || (formatCheck && formatCheck.journalName) || journalTitle(targetJournal);
+
+      /* Submission Pack card: Title page, Cover letter, ICMJE/COI, CRediT, AI-use, Data availability */
+      var subPackKey = "smd_rmd_subpack_v1_" + (proj.serverId || proj.id);
+      var subPack = { authors: "", affiliations: "", corresponding: "", funding: "No external funding was received for this work.", conflicts: "The authors declare no competing interests.", credit: "", dataAvailability: "All de-identified clinical data supporting this work are included in the manuscript.", aiUse: "StewardMD ResearchMD (MaiK) assisted with drafting structure from de-identified notes; all clinical details and conclusions were verified by the authors." };
+      try {
+        var savedSub = JSON.parse(localStorage.getItem(subPackKey) || "null");
+        if (savedSub && typeof savedSub === "object") {
+          for (var spk in savedSub) if (Object.prototype.hasOwnProperty.call(savedSub, spk) && savedSub[spk] != null) subPack[spk] = String(savedSub[spk]);
+        }
+      } catch (e) {}
+
+      h += '<div class="rmd-card" style="margin-top:14px;" data-rmd="submission-pack-card">';
+      h += '  <h3 style="margin:0;">Submission package (files journals ask for)</h3>';
+      h += '  <p class="rmd-muted" style="margin:4px 0 8px;font-size:13px;">Fill your author and declaration details once, then download the Title page, Cover letter, ICMJE/COI, CRediT, and AI-use statements alongside your Word file and checklist.</p>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_authors">Authors (in submission order)</label><input id="rmd_sp_authors" type="text" placeholder="e.g. Dr A. Sharma, Dr R. Nair" value="' + esc(subPack.authors) + '"></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_affil">Department and institution (affiliations)</label><input id="rmd_sp_affil" type="text" placeholder="e.g. Department of General Medicine, Government Medical College" value="' + esc(subPack.affiliations) + '"></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_corr">Corresponding author email</label><input id="rmd_sp_corr" type="email" placeholder="e.g. author@hospital.edu" value="' + esc(subPack.corresponding) + '"></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_credit">Author contributions (CRediT roles)</label><input id="rmd_sp_credit" type="text" placeholder="e.g. Conceptualization, Data curation, Writing - original draft, Supervision" value="' + esc(subPack.credit) + '"></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_funding">Funding statement</label><input id="rmd_sp_funding" type="text" value="' + esc(subPack.funding) + '"></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_coi">Competing interests / ICMJE COI statement</label><input id="rmd_sp_coi" type="text" value="' + esc(subPack.conflicts) + '"></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_data">Data availability statement</label><input id="rmd_sp_data" type="text" value="' + esc(subPack.dataAvailability) + '"></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_ai">AI-use disclosure statement</label><input id="rmd_sp_ai" type="text" value="' + esc(subPack.aiUse) + '"></div>';
+      h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-save">Save details</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="sp-cover-dl">Download Cover Letter (.txt)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-title-dl">Download Title Page &amp; COI (.txt)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-man">Word file (.docx)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-chk">Checklist (.csv)</button>';
+      h += '  </div>';
+      h += '  <div id="rmdSpPreview" class="rmd-muted" style="margin-top:8px;font-size:12.5px;"></div>';
+      h += '</div>';
+
       h += '<div class="rmd-card rmd-pub-card" data-rmd="submission-tracker">';
       h += '  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
       h += '    <h3 style="margin:0;">Submission &amp; Publication</h3>';
@@ -3750,12 +3811,37 @@
         h += '  <div class="rmd-field" style="margin-top:8px;">';
         h += '    <label for="rmd_sub_journal">Target Journal</label>';
         h += '    <select id="rmd_sub_journal">';
-        var jOpts = ["JAMA", "The Lancet", "BMJ", "NEJM", "PLOS ONE", "Indian Journal of Medical Research"];
-        if (selJournal && jOpts.indexOf(selJournal) < 0) jOpts.unshift(selJournal);
-        for (var ji = 0; ji < jOpts.length; ji++) {
-          h += '<option value="' + esc(jOpts[ji]) + '"' + (selJournal === jOpts[ji] ? ' selected' : '') + '>' + esc(jOpts[ji]) + '</option>';
+        if (filteredJournals.length) {
+          var hasTargetInFiltered = false;
+          for (var hti = 0; hti < filteredJournals.length; hti++) {
+            if (filteredJournals[hti] && filteredJournals[hti].id === targetJournal) { hasTargetInFiltered = true; break; }
+          }
+          if (!hasTargetInFiltered && targetJournal) {
+            filteredJournals.unshift({ id: targetJournal, name: selJournal });
+          }
+          for (var jfi = 0; jfi < filteredJournals.length; jfi++) {
+            var fj = filteredJournals[jfi];
+            var fjId = fj.id;
+            var fjLabel = fj.name || fj.shortName || fjId;
+            h += '<option value="' + esc(fjId) + '"' + (targetJournal === fjId ? ' selected' : '') + '>' + esc(fjLabel) + '</option>';
+          }
+        } else {
+          var jOpts = isCaseType
+            ? [["jpgm", "Journal of Postgraduate Medicine (JPGM)"], ["ijmr", "Indian Journal of Medical Research"], ["japi", "Journal of The Association of Physicians of India (JAPI)"], ["ijccm", "Indian Journal of Critical Care Medicine (IJCCM)"], ["bmj", "The BMJ"], ["plos_one", "PLOS ONE"]]
+            : [["jama", "JAMA"], ["lancet", "The Lancet"], ["bmj", "The BMJ"], ["nejm", "NEJM"], ["plos_one", "PLOS ONE"], ["ijmr", "Indian Journal of Medical Research"]];
+          for (var ji = 0; ji < jOpts.length; ji++) {
+            h += '<option value="' + esc(jOpts[ji][0]) + '"' + (targetJournal === jOpts[ji][0] ? ' selected' : '') + '>' + esc(jOpts[ji][1]) + '</option>';
+          }
         }
         h += '    </select>';
+        if (selectedJObj) {
+          var jMeta = [];
+          if (selectedJObj.indexedPubMed) jMeta.push("PubMed-indexed");
+          if (selectedJObj.apcNote) jMeta.push(selectedJObj.apcNote);
+          if (selectedJObj.wordLimits && selectedJObj.wordLimits.main) jMeta.push("Main limit: " + selectedJObj.wordLimits.main + " words");
+          if (selectedJObj.referenceStyle) jMeta.push("Refs: " + selectedJObj.referenceStyle);
+          if (jMeta.length) h += '<p class="rmd-muted" style="margin:4px 0 0;font-size:12px;">' + esc(jMeta.join(" · ")) + '</p>';
+        }
         h += '  </div>';
         h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">';
         h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="submit-paper"' + (!allDone ? ' disabled' : '') + '>Confirm &amp; Submit Paper</button>';
@@ -3770,11 +3856,108 @@
       if (btn) {
         btn.onclick = function () { navigate(this.getAttribute("data-rmd-ready"), {}); };
       }
+      var jSelEl = container.querySelector("#rmd_sub_journal");
+      if (jSelEl) {
+        jSelEl.onchange = function () {
+          var nextId = jSelEl.value || defaultJournalId;
+          var nextName = (jSelEl.options && jSelEl.selectedIndex >= 0) ? jSelEl.options[jSelEl.selectedIndex].text : nextId;
+          if (SMD.store && SMD.store.updateProject) {
+            SMD.store.updateProject(proj.id, { targetJournal: nextId, targetJournalName: nextName });
+          }
+          renderReady(container);
+        };
+      }
+      function readSubPackInputs() {
+        var g = function (id) { var el = container.querySelector("#" + id); return el ? String(el.value || "").replace(/^\s+|\s+$/g, "") : ""; };
+        var d = {
+          authors: g("rmd_sp_authors"),
+          affiliations: g("rmd_sp_affil"),
+          corresponding: g("rmd_sp_corr"),
+          credit: g("rmd_sp_credit"),
+          funding: g("rmd_sp_funding"),
+          conflicts: g("rmd_sp_coi"),
+          dataAvailability: g("rmd_sp_data"),
+          aiUse: g("rmd_sp_ai")
+        };
+        try { localStorage.setItem(subPackKey, JSON.stringify(d)); } catch (e) {}
+        return d;
+      }
+      function dlTextFile(filename, content) {
+        try {
+          var blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+          saveFile(filename, blob, filename);
+        } catch (e) {}
+      }
+      var spSaveBtn = container.querySelector('[data-rmd="sp-save"]');
+      if (spSaveBtn) {
+        spSaveBtn.onclick = function () {
+          readSubPackInputs();
+          var pv = container.querySelector("#rmdSpPreview");
+          if (pv) pv.textContent = "Submission details saved on this device.";
+        };
+      }
+      var spCovBtn = container.querySelector('[data-rmd="sp-cover-dl"]');
+      if (spCovBtn) {
+        spCovBtn.onclick = function () {
+          var d = readSubPackInputs();
+          var SUB = G.SMD_RESEARCH_SUBMISSION;
+          var today = new Date().toISOString().slice(0, 10);
+          var declRes = SUB && SUB.declarations ? SUB.declarations({
+            funding: d.funding, conflicts: d.conflicts,
+            ethics: { notRequired: false, board: "Institutional Ethics Committee", consent: "Written informed consent obtained from patient." },
+            dataAvailability: d.dataAvailability, aiUse: d.aiUse
+          }) : { text: "" };
+          var letter = SUB && SUB.coverLetter ? SUB.coverLetter({
+            title: (man && man.title) || proj.title,
+            journal: selJournal,
+            date: today,
+            editor: "Editor-in-Chief",
+            summary: "We submit this manuscript for consideration as a " + (proj.studyType || "research article") + ".",
+            studyType: proj.studyType || "",
+            authors: d.authors || "[Author names]",
+            corresponding: d.corresponding || "[Corresponding email]",
+            declarations: declRes.text
+          }) : { body: "" };
+          dlTextFile("cover-letter.txt", letter.body || "");
+          var pv = container.querySelector("#rmdSpPreview");
+          if (pv) pv.textContent = "Cover letter prepared for " + selJournal + ".";
+        };
+      }
+      var spTitleBtn = container.querySelector('[data-rmd="sp-title-dl"]');
+      if (spTitleBtn) {
+        spTitleBtn.onclick = function () {
+          var d = readSubPackInputs();
+          var lines = [
+            "TITLE PAGE & DECLARATIONS",
+            "Target Journal: " + selJournal,
+            "Title: " + ((man && man.title) || proj.title || ""),
+            "Article Type: " + (proj.studyType || ""),
+            "Authors: " + (d.authors || "[Author names]"),
+            "Affiliations: " + (d.affiliations || "[Department and Institution]"),
+            "Corresponding Author: " + (d.corresponding || "[Email]"),
+            "",
+            "DECLARATIONS (ICMJE / COI / CRediT / AI-USE)",
+            "Author Contributions (CRediT): " + (d.credit || "[Insert CRediT roles]"),
+            "Funding: " + d.funding,
+            "Competing Interests (ICMJE COI): " + d.conflicts,
+            "Data Availability: " + d.dataAvailability,
+            "AI-Use Disclosure: " + d.aiUse
+          ];
+          dlTextFile("title-page-declarations.txt", lines.join("\n"));
+          var pv = container.querySelector("#rmdSpPreview");
+          if (pv) pv.textContent = "Title page and declarations file prepared.";
+        };
+      }
+      var spGoMan = container.querySelector('[data-rmd="sp-go-man"]');
+      if (spGoMan) spGoMan.onclick = function () { navigate("manuscript", {}); };
+      var spGoChk = container.querySelector('[data-rmd="sp-go-chk"]');
+      if (spGoChk) spGoChk.onclick = function () { navigate("checklist", {}); };
+
       var subBtn = container.querySelector('[data-rmd="submit-paper"]');
       if (subBtn) {
         subBtn.onclick = function () {
           var jEl = container.querySelector("#rmd_sub_journal");
-          var jName = (jEl && jEl.value) || selJournal || "JAMA";
+          var jName = (jEl && jEl.options && jEl.selectedIndex >= 0) ? jEl.options[jEl.selectedIndex].text : ((jEl && jEl.value) || selJournal || "JAMA");
           var rec = {
             status: "submitted",
             journal: jName,

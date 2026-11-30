@@ -181,7 +181,7 @@
       h.push('<p class="rmd-muted">No images saved yet.</p>');
     }
     h.push('</div>');
-    return h;
+    return h.join("");
   }
 
   function draw() {

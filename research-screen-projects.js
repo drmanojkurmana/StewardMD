@@ -231,8 +231,8 @@
     h.push('  </div>');
 
     // Topic discovery entry: one tap from the projects home, no blank page.
-    h.push('  <div class="rmd-card" data-rmd="topic-entry" style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;">');
-    h.push('    <div style="min-width:200px;flex:1 1 260px;">');
+    h.push('  <div class="rmd-card" data-rmd="topic-entry" style="display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">');
+    h.push('    <div style="min-width:0;flex:1 1 220px;">');
     h.push('      <h3 style="margin:0 0 4px;">Not sure what to study?</h3>');
     h.push('      <p class="rmd-muted" style="margin:0;">Find a thesis topic. We check real published papers, sample size and the time you have.</p>');
     h.push('    </div>');

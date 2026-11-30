@@ -516,8 +516,32 @@
     var fl = flags || {};
     var isMeta = !!fl.isMeta;
     var isTrial = !!fl.isTrial;
+    var isCaseReport = !!fl.isCaseReport;
     var t = o.targets;
     var jText = formatJournalConstraintsText(o);
+    if (isCaseReport) {
+      var crShort = o.lengthMode === "short";
+      var crDet = o.lengthMode === "detailed";
+      var crLen = crShort
+        ? "Drafting option: SHORT case report (~800 to 1,200 words total). Keep Abstract 120 to 180 words (Background:, Case Presentation:, Conclusion:), Introduction 120 to 180 words, Case Presentation 280 to 420 words, Timeline table, Discussion 250 to 400 words, and Conclusion 60 to 100 words. "
+        : (crDet
+          ? "Drafting option: DETAILED case report (~1,600 to 2,400 words total). Write Abstract 180 to 250 words (Background:, Case Presentation:, Conclusion:), Introduction 250 to 400 words (2 to 3 paragraphs), Case Presentation 500 to 800 words (full CARE chronology including vitals, labs with units/normal ranges, imaging, differential diagnosis, treatment, outcome, and follow-up), Timeline table covering all Day N events through follow-up, Discussion 650 to 1,000 words (4 to 5 paragraphs covering diagnostic reasoning, pathophysiology, management rationale, general literature context without inventing citations, limitations, and clinical lessons), and Conclusion 90 to 150 words. "
+          : "Drafting option: BALANCED case report (~1,200 to 1,800 words total). Write Abstract 150 to 240 words (structured with Background:, Case Presentation:, Conclusion:; do not repeat the title inside the abstract), Introduction 200 to 320 words (2 to 3 paragraphs explaining clinical context and why this case is notable), Case Presentation 400 to 650 words (full CARE narrative with demographics, presenting complaint, history, vitals, examination, investigations with exact values/units, diagnosis, conservative/active treatment, discharge outcome, and follow-up), Timeline markdown table covering every Day N milestone including follow-up, Discussion 500 to 800 words (4 paragraphs covering clinical significance, pathophysiology/differential diagnosis, management rationale, limitations of a single case, and takeaway lessons), and Conclusion 80 to 130 words. ");
+      crLen += "Include 3 to 6 keywords (always including 'Case Report'). NEVER output placeholder citation keys such as [@key], and NEVER invent citations, authors, PMIDs, or DOIs.";
+      return {
+        option: o,
+        lengthRule: crLen,
+        depthRule: "Follow CARE 2013 case report reporting items completely without inventing facts or numbers outside the case notes.",
+        journalRule: jText ? ("JOURNAL REQUIREMENTS: " + jText + " ") : "",
+        sectionFocusRule: "",
+        expandIntroMin: 0,
+        expandIntroMax: 0,
+        expandDiscMin: 0,
+        expandDiscMax: 0,
+        expandIntroTrigger: 99999,
+        expandDiscTrigger: 99999
+      };
+    }
     var citeTail = isMeta
       ? "NEVER place [@key] citations in the Abstract (per ICMJE/BMJ/Lancet/JAMA rules); keep Quantitative Abstract results backed strictly by {{run:...}} tokens, and NEVER append ({{run:id.k}}) in parentheses after spelling out a trial count. In Results and Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (such as reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior) includes a [@key] citation or {{run:...}} token (unless stating the study objective with 'whether' or 'aimed to'). "
       : "NEVER place [@key] citations in the Abstract; cite [@key] ONLY for external prior literature in Introduction/Discussion or once in Methods/Discussion when identifying the dataset source, and NEVER repeat the dataset source [@dataset_...] citation after this study's own statistical comparisons or regression findings in Results or Discussion. ";

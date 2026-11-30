@@ -196,9 +196,14 @@
     sex: true,
     gender: true,
     presentationDate: true,
+    presentingDate: true,
     presentation_date: true,
     dateOfPresentation: true,
     firstPresentationDate: true,
+    diagnosisDate: true,
+    treatmentDate: true,
+    outcomeDate: true,
+    followupDate: true,
     date: true,
     presentingComplaint: true,
     presenting_complaint: true,
@@ -215,6 +220,7 @@
     outcome: true,
     outcomeAndFollowUp: true,
     followUp: true,
+    followup: true,
     unusual: true,
     novelty: true,
     whatIsNew: true,
@@ -273,6 +279,8 @@
     var baseDate = null;
     if (opts.presentationDate) {
       baseDate = parseDateStr(opts.presentationDate);
+    } else if (casefile.presentingDate) {
+      baseDate = parseDateStr(casefile.presentingDate);
     } else if (casefile.presentationDate) {
       baseDate = parseDateStr(casefile.presentationDate);
     } else if (casefile.dateOfPresentation) {
@@ -354,8 +362,14 @@
     var treat = casefile.treatment || casefile.management || casefile.interventions;
     if (treat) parts.push("Treatment: " + treat);
 
-    var outc = casefile.outcome || casefile.outcomeAndFollowUp || casefile.followUp;
-    if (outc) parts.push("Outcome and follow-up: " + outc);
+    var outc = casefile.outcome || casefile.outcomeAndFollowUp || "";
+    if (outc) parts.push("Outcome: " + outc);
+
+    var fup = casefile.followup || casefile.followUp || "";
+    if (fup) {
+      var fupDay = (baseDate && casefile.followupDate) ? replaceDatesWithDayN(casefile.followupDate, baseDate) : "";
+      parts.push("Follow-up" + (fupDay ? (" (" + fupDay + ")") : "") + ": " + fup);
+    }
 
     var unus = casefile.unusual || casefile.novelty || casefile.whatIsNew || casefile.whatIsNewOrUnusual;
     if (unus) parts.push("What is unusual: " + unus);
@@ -376,6 +390,19 @@
       } else {
         parts.push("Timeline: " + String(casefile.timeline));
       }
+    } else if (baseDate) {
+      var autoTime = ["Timeline:"];
+      var addMile = function (dt, label, txt) {
+        if (!dt && !txt) return;
+        var day = dt ? replaceDatesWithDayN(dt, baseDate) : "";
+        if (day || txt) autoTime.push("- " + (day ? day + ": " : "") + label + (txt ? " - " + txt : ""));
+      };
+      addMile(casefile.presentingDate || casefile.presentationDate, "Presentation", complaint);
+      addMile(casefile.diagnosisDate, "Diagnosis", diag);
+      addMile(casefile.treatmentDate, "Treatment", treat);
+      addMile(casefile.outcomeDate, "Outcome", outc);
+      addMile(casefile.followupDate, "Follow-up", fup);
+      if (autoTime.length > 1) parts.push(autoTime.join("\n"));
     }
 
     if (casefile.patientPerspective) parts.push("Patient perspective: " + casefile.patientPerspective);

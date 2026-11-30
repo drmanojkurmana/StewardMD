@@ -330,5 +330,29 @@ describe("format check route", { concurrency: false, skip: SKIP }, () => {
     assert.equal(byId(catCheck.checks, "word_count").status, "pass");
     assert.equal(byId(catCheck.checks, "tables_figures").status, "pass");
     assert.equal(byId(catCheck.checks, "reference_count").status, "pass");
+
+    // Case Report uses CARE abstract + required sections and maps "Case Report" -> "care" checklist
+    const crRes = await call(env, "POST", "v1/projects", "tok-alice", { title: "Dengue Case Report", studyType: "Case Report" });
+    const crPid = crRes.project.id;
+    sql(env).prepare("INSERT INTO research_manuscript_versions (id,project_id,version,title,status,references_json,created_by,created_ts) VALUES ('mv_cr',?,1,?,'draft','[]','u-alice',?)")
+      .run(crPid, "Dengue fever complicated by acute pancreatitis: a case report", now);
+    [
+      ["abstract", "Abstract", "Background: Dengue can cause rare visceral complications. Case Presentation: A 22-year-old man recovered conservatively. Conclusion: Early recognition avoids surgery."],
+      ["keywords", "Keywords", "Dengue, Pancreatitis, Cholecystitis, Case Report"],
+      ["introduction", "Introduction", "Dengue is endemic in tropical regions."],
+      ["casePresentation", "Case Presentation", "A 22-year-old male presented with fever and epigastric pain."],
+      ["discussion", "Discussion", "Conservative management was successful."],
+      ["conclusion", "Conclusion", "Early supportive therapy prevents unnecessary cholecystectomy."],
+      ["declarations", "Declarations", "Ethics approval: IEC waiver. Consent for publication: written consent obtained. Funding: none. Competing interests: none. Data availability: included in manuscript."],
+    ].forEach((s, i) => {
+      sql(env).prepare("INSERT INTO research_manuscript_sections (version_id,section_id,heading,level,text,sort_order,updated_by,updated_ts) VALUES ('mv_cr',?,?,1,?,?, 'u-alice',?)")
+        .run(s[0], s[1], s[2], i, now);
+    });
+    const crCheck = await call(env, "GET", "v1/projects/" + crPid + "/format-check?journal=jpgm", "tok-alice");
+    assert.equal(crCheck.http, 200, JSON.stringify(crCheck));
+    assert.equal(byId(crCheck.checks, "abstract").status, "pass", JSON.stringify(crCheck.checks));
+    assert.equal(byId(crCheck.checks, "required_sections").status, "pass", JSON.stringify(crCheck.checks));
+    assert.equal(byId(crCheck.checks, "keywords").status, "pass");
+    assert.match(byId(crCheck.checks, "reporting_checklist").detail, /CARE/);
   });
 });

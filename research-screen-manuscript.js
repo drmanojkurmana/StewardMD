@@ -73,6 +73,7 @@
 
   var EXTRA_SECTION_META = {
     title: { label: "Title Page", hint: "Concise title with study design or 'a case report'." },
+    keywords: { label: "Keywords", hint: "3 to 6 medical index terms including Case Report." },
     casePresentation: { label: "Case Presentation", hint: "De-identified patient story, examination, labs, imaging, and course." },
     timeline: { label: "Timeline", hint: "Chronological events from presentation to follow-up." },
     conclusion: { label: "Conclusion", hint: "Main clinical takeaway." },
@@ -119,6 +120,7 @@
     title: 0,
     titlepage: 0,
     abstract: 1,
+    keywords: 1.5,
     introduction: 2,
     background: 2,
     methods: 3,
@@ -368,6 +370,7 @@
     serverRuns: {},
     serverStudies: {},
     phoneTab: "sections", /* "sections" | "detail" | "approve" */
+    phoneEditMode: false,
     lastRange: null,
     ai: null,
     aiDraftedSections: {},
@@ -2273,12 +2276,18 @@
           age: casefile.age,
           sex: casefile.sex,
           presentingComplaint: casefile.presentingComplaint || casefile.presenting || "",
+          presentingDate: casefile.presentingDate || casefile.presentationDate || "",
           history: casefile.history || "",
           examination: casefile.examination || casefile.exam || "",
           investigations: casefile.investigations || casefile.labs || [],
           diagnosis: casefile.diagnosis || "",
+          diagnosisDate: casefile.diagnosisDate || "",
           treatment: casefile.treatment || "",
+          treatmentDate: casefile.treatmentDate || "",
           outcome: casefile.outcome || "",
+          outcomeDate: casefile.outcomeDate || "",
+          followup: casefile.followup || casefile.followUp || "",
+          followupDate: casefile.followupDate || "",
           unusual: casefile.unusual || casefile.uniquePoint || "",
           patientPerspective: casefile.patientPerspective || "",
           learningPoints: casefile.learningPoints || ""
@@ -2513,13 +2522,15 @@
           if (!st.manuscript) st.manuscript = defaultManuscript(pid);
           if (!st.manuscript.sections) st.manuscript.sections = [];
 
-          var keys = ["title", "abstract", "introduction", "casePresentation", "timeline", "discussion", "conclusion", "patientPerspective", "learningPoints"];
+          var keys = ["title", "keywords", "abstract", "introduction", "casePresentation", "timeline", "discussion", "conclusion", "patientPerspective", "learningPoints"];
           for (var k = 0; k < keys.length; k++) {
             var key = keys[k];
             var val = secMap[key];
             if (!val) continue;
-            var textVal = Array.isArray(val) ? val.join("\n- ") : String(val);
-            if (Array.isArray(val)) textVal = "- " + textVal;
+            var textVal = key === "keywords"
+              ? (Array.isArray(val) ? val.join(", ") : String(val))
+              : (Array.isArray(val) ? ("- " + val.join("\n- ")) : String(val));
+            if (!textVal || !textVal.replace(/^\s+|\s+$/g, "")) continue;
             fullDraftText += " " + textVal;
 
             var existingSec = getSection(key);
@@ -2544,6 +2555,49 @@
                 text: textVal
               });
             }
+          }
+
+          /* Auto-build Case Report Declarations from recorded IEC + Consent + AI disclosure if absent */
+          if (!getSection("declarations")) {
+            var storeRef = G.RMDStore;
+            var declPromise = Promise.resolve({});
+            if (storeRef && typeof storeRef.list === "function") {
+              var localId = localPid || st.projectId || pid;
+              declPromise = Promise.all([
+                storeRef.list(localId, "iec").catch(function () { return []; }),
+                storeRef.list(localId, "pubconsent").catch(function () { return []; })
+              ]).then(function (pair) {
+                var iecItem = pair[0] && pair[0][0] ? (pair[0][0].value || pair[0][0]) : null;
+                var pcItem = pair[1] && pair[1][0] ? (pair[1][0].value || pair[1][0]) : null;
+                return { iec: iecItem, pubconsent: pcItem };
+              });
+            }
+            declPromise.then(function (meta) {
+              if (getSection("declarations")) return;
+              var dLines = [];
+              var iec = meta.iec || {};
+              var pc = meta.pubconsent || {};
+              var iecStatus = iec.status ? String(iec.status) : "waived";
+              var iecLine = "Ethics approval: Institutional Ethics Committee (" + iecStatus +
+                (iec.reference ? (", reference " + iec.reference) : "") +
+                (iec.date ? (", dated " + iec.date) : "") + ").";
+              dLines.push(iecLine);
+              var pcLine = pc.confirmedDate
+                ? ("Consent for publication: Written informed consent was obtained from the patient for publication of this case report and any accompanying images (confirmed " + pc.confirmedDate + ").")
+                : "Consent for publication: Written informed consent was obtained from the patient for publication of this case report and any accompanying images.";
+              dLines.push(pcLine);
+              dLines.push("Funding: No external funding was received for this work.");
+              dLines.push("Competing interests: The authors declare no competing interests.");
+              dLines.push("Data availability: All de-identified clinical data supporting this case report are included within the article.");
+              dLines.push("Authors' contributions: [Author: insert CRediT author contributions after listing author names and affiliations.]");
+              dLines.push("Use of AI: StewardMD ResearchMD (MaiK) assisted in drafting the initial manuscript structure from de-identified case notes; all clinical details were verified and approved by the authors.");
+              var declText = dLines.join("\n\n");
+              st.manuscript.sections.push({ id: "declarations", heading: "Declarations", text: declText });
+              st.manuscript.sections = sortSections(st.manuscript.sections);
+              saveLocalManuscript(localPid || st.projectId || pid, st.manuscript);
+              syncDraftSectionsToServer([{ id: "declarations", heading: "Declarations", text: declText }]);
+              render(container);
+            });
           }
 
           if (G.RMDPhi && G.RMDPhi.numbersNotIn) {
@@ -6607,7 +6661,7 @@
       h.push('  <button type="button" role="tab" aria-selected="' + (st.phoneTab === "approve" ? "true" : "false") + '" class="rmd-man-phone-btn' + (st.phoneTab === "approve" ? " rmd-seg-active" : "") + '" data-rmd-phone-tab="approve">Approve</button>');
       h.push('</div>');
       h.push('<div class="rmd-phone-notice">');
-      h.push('  Read and approve sections here. Editing needs a tablet.');
+      h.push('  Tap a section to read, edit, or approve.');
       h.push('</div>');
     }
 
@@ -6869,7 +6923,7 @@
     else {
       var curSec = getSection(st.selectedSectionId);
       var secText = curSec ? curSec.text : "";
-      var isReadOnly = isLocked || phone;
+      var isReadOnly = isLocked || (phone && !st.phoneEditMode);
       var curSecApproved = !!(curSec && st.approvedSections && st.approvedSections[curSec.id]);
 
       h.push('<div class="rmd-editor-card">');
@@ -6897,6 +6951,10 @@
         h.push('    </div>');
       } else if (!isLocked && phone) {
         h.push('    <div class="rmd-editor-actions" style="margin-top:8px;">');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="phone-edit-toggle">' + (st.phoneEditMode ? 'Done editing' : 'Edit text') + '</button>');
+        if (st.phoneEditMode) {
+          h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="section-save">Save</button>');
+        }
         if (curSec && wordCount(secText) > 0) {
           h.push('      <button type="button" class="rmd-btn ' + (curSecApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '">' + (curSecApproved ? 'Approved section' : 'Approve section') + '</button>');
         }
@@ -7115,6 +7173,7 @@
         if (sid) {
           st.selectedSectionId = sid;
           st.viewMode = "editor";
+          st.phoneEditMode = false;
           if (isPhone()) st.phoneTab = "detail";
           render(container);
         }
@@ -7282,6 +7341,18 @@
           continuePoDraft(container);
         };
       }
+    }
+
+    var btnPhoneEdit = container.querySelector('[data-rmd="phone-edit-toggle"]');
+    if (btnPhoneEdit) {
+      btnPhoneEdit.onclick = function () {
+        if (st.phoneEditMode) {
+          var edEl = container.querySelector("#rmdSectionEditor");
+          if (edEl && edEl.getAttribute("contenteditable") === "true") syncEditorText(edEl);
+        }
+        st.phoneEditMode = !st.phoneEditMode;
+        render(container);
+      };
     }
 
     var btnSave = container.querySelector('[data-rmd="section-save"]');
