@@ -82,7 +82,7 @@ export async function bench({ bookPath, router = "", cases, src = "maik-local.js
   };
   const win = {
     Capacitor: { isNativePlatform: () => true, Plugins: { Llama } },
-    SMD_MAIK_RAG: RAG, SMD_MAIK_KB_STORE: { loadBook: () => Promise.resolve(book) },
+    SMD_MAIK_RAG: RAG, SMD_MAIK_KB_STORE: { loadBook: () => Promise.resolve(book), GUIDE: process.env.BENCH_GUIDE === "1" },   // BENCH_GUIDE=1: guideline-book path
     // The app fetches this file from its own bundle; the bench hands it over directly.
     SMD_MAIK_PROTOCOLS: JSON.parse(readFileSync(new URL("kb/clinical-protocols/index.json", ROOT), "utf8")),
     SMD_MAIK_MODELS: { PACKS: { "maik-lite": { label: "MAiK Lite", nCtx: 4096, nPredict: 512, noThink: true } },

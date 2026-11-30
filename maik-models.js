@@ -286,7 +286,7 @@
      * the Knowledge Base exactly as for MxCore. Weights are ours, so they live on OUR R2 bucket (models.stewardmd.in), never HF.
      * Vision: the fine-tune never touched the vision tower, so the base MedGemma projector is reused unchanged.
      * A Q4_K_M build for 6 GB phones is already on R2 (maik/maik-medgemma-ck544-Q4_K_M.gguf, 2489894048 bytes, sha256
-     * 8d0513aebfa2901d2241ae17dc6b2737bd6819d11a3e651c0368711d1cfd153b) but is NOT offered yet: being 928 bytes smaller than
+     * 8d0513aebfa2901d2241ae17dc6b2737bd6819d11a3e651c0368711d1cfd153b) and is offered TEXT-ONLY as maik-clinical-compact: with a projector, being 928 bytes smaller than
      * MxCore it would silently become every user's "smallest pack that can see" (test/maik-policy.test.mjs). */
     "maik-clinical": {
       label: "MAiK Clinical",
@@ -315,6 +315,30 @@
         bytes: 851252224,
         sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
       }
+    },
+    /* MAiK Clinical Compact: the same fine-tune at Q4_K_M, TEXT-ONLY on purpose. With a projector it would be 928 bytes smaller
+     * than MxCore and silently become every user's "smallest pack that can see" (test/maik-policy.test.mjs). Faster option. */
+    "maik-clinical-compact": {
+      label: "MAiK Clinical Compact",
+      actual: "MaiK Clinical 4B (StewardMD fine-tune of MedGemma 1.5 4B, Q4_K_M)",
+      draft: DRAFT_GEMMA3,
+      tier: 1,
+      own: true,
+      note: "MAiK Clinical at Q4: smaller and faster, slightly more numeric slips, text only. Checked against the Knowledge Base. Testing build.",
+      guide: {
+        speed: 3, medical: 3, general: 1,
+        bestFor: "MAiK Clinical when you want quicker answers or have less memory.",
+        why: "The same StewardMD fine-tune stored at Q4, so it loads and answers faster.",
+        pick: "Testing build: choose this for speed. Text only; use MAiK Clinical or MxCore to read photos."
+      },
+      nCtx: 4096,
+      nPredict: 512,
+      files: [{
+        name: "maik-medgemma-ck544-Q4_K_M.gguf",
+        url: R2 + "/maik-medgemma-ck544-Q4_K_M.gguf",
+        bytes: 2489894048,   // exact
+        sha256: "8d0513aebfa2901d2241ae17dc6b2737bd6819d11a3e651c0368711d1cfd153b"   // VERIFIED against the public download
+      }]
     },
     "maik-neural": {
       // LABS (audit T27, 2026-09-25): still downloadable, shown under the picker's collapsed "Labs"
@@ -602,6 +626,7 @@
     "maik-lite":         { medical: true,  kb: true,  json: 2, reasoning: 1, ramGB: 6,  kvGBat4k: 0.47, lang: [] },
     "maik-mxcore":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-clinical":     { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
+    "maik-clinical-compact": { medical: true, kb: true, json: 2, reasoning: 2, ramGB: 6, kvGBat4k: 0.55, lang: [] },
     "maik-neural":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-horizon":      { medical: false, kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [],
                            warn8: "On an 8 GB phone this pack needs the increased-memory entitlement and is unloaded whenever you switch apps." },
