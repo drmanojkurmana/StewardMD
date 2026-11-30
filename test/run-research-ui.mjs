@@ -525,6 +525,74 @@ try {
   ok(formats.tiff, 'TIFF export has an II header, width and height tags');
   ok(formats.pdf, 'PDF export has a PDF header and physical page size');
 
+  // 9a. Baujat plot next to Leave-one-out (k >= 3), How to read this, export + touch targets
+  const baujatOrderOk = await ev(`(()=>{
+    const loo = document.querySelector('[data-rmd="sens-loo"]');
+    const bau = document.querySelector('[data-rmd="sens-baujat"]');
+    if (!loo || !bau || loo.disabled || bau.disabled) return false;
+    return !!(loo.compareDocumentPosition(bau) & Node.DOCUMENT_POSITION_FOLLOWING);
+  })()`);
+  ok(baujatOrderOk, 'Baujat plot button sits next to Leave-one-out and is enabled at k >= 3');
+
+  await click('[data-rmd="sens-baujat"]');
+  ok(await until(`!!document.querySelector('svg.rmd-baujat-svg')`, 5000), 'Baujat SVG renders on click');
+  const baujatDom = await ev(`(()=>{
+    const svg = document.querySelector('svg.rmd-baujat-svg');
+    const help = document.querySelector('[data-rmd="sens-baujat-help"]');
+    const tbl = document.querySelector('[data-rmd="sens-baujat-table"]');
+    const exp = document.querySelector('[data-rmd="sens-baujat-export"]');
+    const btn = document.querySelector('[data-rmd="baujat-export-btn"]');
+    const sel = document.querySelector('[data-rmd="baujat-export-format"]');
+    const bauBtn = document.querySelector('[data-rmd="sens-baujat"]');
+    const bRect = btn ? btn.getBoundingClientRect() : null;
+    const sRect = sel ? sel.getBoundingClientRect() : null;
+    const bauRect = bauBtn ? bauBtn.getBoundingClientRect() : null;
+    return {
+      points: svg ? svg.querySelectorAll('circle.bj-point').length : 0,
+      helpOk: !!(help && /How to read this:/.test(help.textContent || '')),
+      rows: tbl ? tbl.querySelectorAll('tbody tr').length : 0,
+      hasExport: !!(exp && btn && sel),
+      touchOk: !!(bRect && bRect.height >= 44 && sRect && sRect.height >= 44 && bauRect && bauRect.height >= 44),
+      heights: { btn: bRect && bRect.height, sel: sRect && sRect.height, bau: bauRect && bauRect.height }
+    };
+  })()`);
+  ok(baujatDom.points === 13, 'Baujat SVG draws all 13 BCG study points');
+  ok(baujatDom.helpOk, 'Baujat plot shows plain How to read this explanation');
+  ok(baujatDom.rows === 13, 'Baujat table lists all 13 studies');
+  ok(baujatDom.hasExport && baujatDom.touchOk, 'Baujat export controls present with >= 44px touch targets (' + JSON.stringify(baujatDom.heights) + ')');
+  await shot('phone-375-baujat');
+
+  const baujatExports = await ev(`(async()=>{
+    const store = SMD_RESEARCH.store;
+    const runRes = store.getActiveRunResult();
+    const project = store.getActiveProject();
+    const studies = store.getStudies().filter((s) => !!s.verified);
+    const blobs = {};
+    const orig = URL.createObjectURL;
+    URL.createObjectURL = (b) => {
+      if (b) { (blobs[b.type] = blobs[b.type] || []).push(b); }
+      return 'blob:mock';
+    };
+    for (const [format, dpi] of [['png',300],['png',600],['svg',300],['tiff',300],['pdf',300]]) {
+      await SMD_RESEARCH.screens.run.exportBaujatFigure(project, studies, runRes, { format, dpi, widthIn: 3.5 });
+    }
+    URL.createObjectURL = orig;
+    const pngInfo = async (blob) => {
+      const ab = await blob.arrayBuffer();
+      const dv = new DataView(ab);
+      return String.fromCharCode(...new Uint8Array(ab.slice(37, 41))) === 'pHYs' && dv.getUint32(41) > 10000;
+    };
+    return {
+      png300: !!(blobs['image/png'] && blobs['image/png'][0] && await pngInfo(blobs['image/png'][0])),
+      png600: !!(blobs['image/png'] && blobs['image/png'][1] && await pngInfo(blobs['image/png'][1])),
+      svg: !!(blobs['image/svg+xml'] && blobs['image/svg+xml'][0] && (await blobs['image/svg+xml'][0].text()).indexOf('rmd-baujat-svg') >= 0),
+      tiff: !!(blobs['image/tiff'] && blobs['image/tiff'][0] && (await blobs['image/tiff'][0].arrayBuffer()).byteLength > 100),
+      pdf: !!(blobs['application/pdf'] && blobs['application/pdf'][0] && (await blobs['application/pdf'][0].text()).indexOf('%PDF-') === 0)
+    };
+  })()`);
+  ok(baujatExports.png300 && baujatExports.png600 && baujatExports.svg && baujatExports.tiff && baujatExports.pdf,
+    'Baujat plot exports cleanly to PNG (300/600 dpi), SVG, TIFF, and PDF');
+
   const shareCancelQuiet = await ev(`(async()=>{
     window.Capacitor = {
       isNativePlatform: function () { return true; },

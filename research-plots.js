@@ -1138,6 +1138,120 @@
   }
 
   /* =========================================================================
+   * 4b. BAUJAT DIAGNOSTIC PLOT: baujatSvg(points, opts)
+   * ========================================================================= */
+
+  /* points are {id, x, y} (or {id, contribution, influence}) from stored
+   * ENGINE.baujat() output. x = contribution to overall heterogeneity Q;
+   * y = influence on the pooled result. Pure renderer: never refits. */
+  function baujatSvg(points, opts) {
+    points = points || [];
+    opts = opts || {};
+    var isDark = opts.theme === "dark";
+    var colors = resolveColors(opts, isDark);
+    var fontSize = numOpt(opts.fontSize, 12);
+    var decimals = opts.decimals != null && isFinite(Number(opts.decimals)) ? Math.max(0, Math.min(6, Number(opts.decimals))) : 2;
+    var labelMap = opts.labelMap || {};
+    var showLabels = opts.pointLabels !== false;
+
+    var data = [], i, p;
+    for (i = 0; i < points.length; i++) {
+      p = points[i] || {};
+      var xv = p.x != null ? Number(p.x) : Number(p.contribution);
+      var yv = p.y != null ? Number(p.y) : Number(p.influence);
+      if (!isFinite(xv) || !isFinite(yv)) continue;
+      if (xv < 0) xv = 0;
+      if (yv < 0) yv = 0;
+      var lbl = String(p.label || labelMap[p.id] || p.id || ("Study " + (i + 1)));
+      var shortLbl = lbl.length > 22 ? lbl.slice(0, 19) + "..." : lbl;
+      data.push({ id: p.id, label: lbl, shortLabel: shortLbl, x: xv, y: yv });
+    }
+
+    var xMax = 0, yMax = 0;
+    for (i = 0; i < data.length; i++) {
+      if (data[i].x > xMax) xMax = data[i].x;
+      if (data[i].y > yMax) yMax = data[i].y;
+    }
+    xMax = xMax > 0 ? xMax * 1.12 : 1;
+    yMax = yMax > 0 ? yMax * 1.12 : 1;
+    if (opts.xMax != null && isFinite(Number(opts.xMax)) && Number(opts.xMax) > 0) xMax = Number(opts.xMax);
+    if (opts.yMax != null && isFinite(Number(opts.yMax)) && Number(opts.yMax) > 0) yMax = Number(opts.yMax);
+
+    var width = opts.width || 680;
+    var height = opts.height || 460;
+    var marginLeft = 72, marginRight = 32;
+    var marginTop = (opts.subtitle || opts.title) ? 64 : 44;
+    var marginBottom = 58;
+    var plotWidth = width - marginLeft - marginRight;
+    var plotHeight = height - marginTop - marginBottom;
+
+    function xCoord(v) { return marginLeft + (Math.max(0, Math.min(xMax, v)) / xMax) * plotWidth; }
+    function yCoord(v) { return marginTop + (1 - Math.max(0, Math.min(yMax, v)) / yMax) * plotHeight; }
+    function tickDigits(maxVal) {
+      if (opts.decimals != null) return decimals;
+      if (maxVal < 0.2) return 3;
+      if (maxVal < 5) return 2;
+      return 1;
+    }
+
+    var xTickDec = tickDigits(xMax);
+    var yTickDec = tickDigits(yMax);
+
+    var svg = [];
+    svg.push('<svg class="smd-baujat-svg rmd-baujat-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    svg.push('  <!-- 300-dpi equivalent publication vector graphic -->');
+    svg.push('  <style>');
+    svg.push('    .bj-bg { fill: ' + colors.bg + '; }');
+    svg.push('    .bj-text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: ' + fontSize + 'px; fill: ' + colors.text + '; }');
+    svg.push('    .bj-axis { stroke: ' + colors.axis + '; stroke-width: 1.2; }');
+    svg.push('    .bj-point { fill: ' + colors.box + '; stroke: ' + colors.bg + '; stroke-width: 1.2; }');
+    svg.push('    .bj-label { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: ' + Math.max(9, fontSize - 2) + 'px; fill: ' + colors.muted + '; }');
+    svg.push('  </style>');
+    if (colors.bg !== "none") svg.push('  <rect width="100%" height="100%" class="bj-bg" />');
+
+    var title = opts.title || "Baujat plot";
+    svg.push('  <text x="' + marginLeft + '" y="22" class="bj-text" font-weight="600" font-size="14">' + esc(title) + '</text>');
+    if (opts.subtitle) {
+      svg.push('  <text x="' + marginLeft + '" y="42" class="bj-text" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '">' + esc(opts.subtitle) + '</text>');
+    }
+
+    svg.push('  <line x1="' + marginLeft + '" y1="' + marginTop + '" x2="' + marginLeft + '" y2="' + (marginTop + plotHeight) + '" class="bj-axis" />');
+    svg.push('  <line x1="' + marginLeft + '" y1="' + (marginTop + plotHeight) + '" x2="' + (marginLeft + plotWidth) + '" y2="' + (marginTop + plotHeight) + '" class="bj-axis" />');
+
+    for (i = 0; i <= 4; i++) {
+      var xv = (xMax / 4) * i, xx = xCoord(xv);
+      svg.push('  <line x1="' + xx + '" y1="' + (marginTop + plotHeight) + '" x2="' + xx + '" y2="' + (marginTop + plotHeight + 5) + '" class="bj-axis" />');
+      svg.push('  <text x="' + xx + '" y="' + (marginTop + plotHeight + 18) + '" class="bj-text" font-size="' + (fontSize - 1) + '" text-anchor="middle">' + esc(fmtNum(xv, xTickDec)) + '</text>');
+      var yv = (yMax / 4) * i, yy = yCoord(yv);
+      svg.push('  <line x1="' + (marginLeft - 5) + '" y1="' + yy + '" x2="' + marginLeft + '" y2="' + yy + '" class="bj-axis" />');
+      svg.push('  <text x="' + (marginLeft - 9) + '" y="' + (yy + 4) + '" class="bj-text" font-size="' + (fontSize - 1) + '" text-anchor="end">' + esc(fmtNum(yv, yTickDec)) + '</text>');
+    }
+
+    for (i = 0; i < data.length; i++) {
+      var cx = xCoord(data[i].x), cy = yCoord(data[i].y);
+      var tip = data[i].label + " (Q contribution " + fmtNum(data[i].x, decimals) + ", influence " + fmtNum(data[i].y, decimals) + ")";
+      svg.push('  <circle cx="' + cx + '" cy="' + cy + '" r="4.5" class="bj-point"><title>' + esc(tip) + '</title></circle>');
+      if (showLabels) {
+        var nearRight = cx > marginLeft + plotWidth * 0.74;
+        var nearTop = cy < marginTop + 16;
+        var lx = nearRight ? (cx - 7) : (cx + 7);
+        var ly = nearTop ? (cy + 12) : (cy - 5);
+        var anchor = nearRight ? "end" : "start";
+        svg.push('  <text x="' + lx + '" y="' + ly + '" class="bj-label" text-anchor="' + anchor + '">' + esc(data[i].shortLabel) + '</text>');
+      }
+    }
+
+    var xLabel = opts.xLabel || "Contribution to overall heterogeneity (Q)";
+    var yLabel = opts.yLabel || "Influence on pooled result";
+    svg.push('  <text x="' + (marginLeft + plotWidth / 2) + '" y="' + (height - 16) + '" class="bj-text" font-weight="600" font-size="' + fontSize + '" text-anchor="middle">' + esc(xLabel) + '</text>');
+    var rotY = marginTop + plotHeight / 2;
+    svg.push('  <text x="18" y="' + rotY + '" class="bj-text" font-weight="600" font-size="' + fontSize + '" text-anchor="middle" transform="rotate(-90 18 ' + rotY + ')">' + esc(yLabel) + '</text>');
+
+    svg.push('</svg>');
+    return svg.join("\n");
+  }
+
+  /* =========================================================================
    * 5. RISK OF BIAS: robTrafficLightSvg and robSummarySvg
    * ========================================================================= */
 
@@ -2709,6 +2823,7 @@
     funnelSvg: funnelSvg,
     leaveOneOutSvg: leaveOneOutSvg,
     galbraithSvg: galbraithSvg,
+    baujatSvg: baujatSvg,
     robTrafficLightSvg: robTrafficLightSvg,
     robSummarySvg: robSummarySvg,
     characteristicsTable: characteristicsTable,
