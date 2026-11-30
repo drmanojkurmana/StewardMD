@@ -796,4 +796,27 @@ async function hashRun(shas) {
   ok("SMD-03 remove() notifies the UI", told >= 1 && r1.M.installedCached("maik-mxcore") === false);
 }
 
+// ── MAiK Clinical MLX build ──
+{
+  const { M } = loadNative();
+  ok("MAiK Clinical has an MLX build", M.hasMlx("maik-clinical") === true);
+  const files = M.mlxFiles("maik-clinical");
+  const expected = {
+    "config.json": [12059, "097334177be47b904d8435158c0177ef6132c199812d58fb550540009307e4ff"],
+    "tokenizer.json": [33384567, "daab2354f8a74e70d70b4d1f804939b68a8c9624dd06cb7858e52dd8970e9726"],
+    "tokenizer_config.json": [753, "7061e5e809451014f0d11647e8d3c5d5e526f763a02228a2476abf6e66e56f8f"],
+    "chat_template.jinja": [1638, "42245274a9e05c6a52192104f7ef21575c5bf2f60e8506af3874cbed669dd150"],
+    "model.safetensors.index.json": [65938, "2238c19de63910f2f9d9bb8ca874bc57a686e9f0da392597dbfd43a4d32dba6b"],
+    "model.safetensors": [2641460867, "5620b4d172163c7caeb3034c7c1afb607a906763a0b5a3b2014e216752d3e105"]
+  };
+  ok("MAiK Clinical lists all 6 MLX files with exact bytes, sha256, prefix, and R2 URL",
+     files.length === 6 && files.every((f) => {
+       const e = expected[f.file];
+       return e && f.bytes === e[0] && f.sha256 === e[1] &&
+         f.name === "clinical-mlx--" + f.file &&
+         f.url.startsWith("https://models.stewardmd.in/maik/clinical-mlx-4bit/" + f.file);
+     }));
+  ok("MAiK Clinical MLX total bytes is exact", M.mlxBytes("maik-clinical") === 2674925822);
+}
+
 process.exit(fail ? 1 : 0);

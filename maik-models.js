@@ -190,8 +190,9 @@
    * URLs are pinned to a Hugging Face COMMIT, not "main", so a file can never change under its hash.
    * Weights sha256 = the HF lfs oid; every small file was downloaded at that commit and hashed
    * (2026-09-28). tokenizer.json's own hash matched its lfs oid, which checks the method.
-   * Only MAiK Prime has an MLX build: the 8.62 GB MAiK Max 2 one was dropped by the owner. */
+   * MAiK Prime and MAiK Clinical have MLX builds; the 8.62 GB MAiK Max 2 one was dropped by the owner. */
   var MLX_TB8 = HF + "/prism-ml/Ternary-Bonsai-8B-mlx-2bit/resolve/9260b24298e4211e804663e9f519962cf59f34be/";
+  var MLX_CLINICAL = R2 + "/clinical-mlx-4bit/";
   function mlxF(base, prefix, file, bytes, sha) {
     return { file: file, name: prefix + "--" + file, url: base + file + "?download=true", bytes: bytes, sha256: sha };
   }
@@ -314,7 +315,17 @@
         url: HF + "/unsloth/medgemma-1.5-4b-it-GGUF/resolve/main/mmproj-F16.gguf?download=true",
         bytes: 851252224,
         sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
-      }
+      },
+      /* MLX build for iPhone (flag smd_maik_mlx): same ck544 weights, MLX mixed_4_6 + 8-bit embeddings,
+       * text-only (vision questions stay on llama.cpp). Hosted on our R2 bucket (models.stewardmd.in). */
+      mlx: [
+        mlxF(MLX_CLINICAL, "clinical-mlx", "config.json", 12059, "097334177be47b904d8435158c0177ef6132c199812d58fb550540009307e4ff"),
+        mlxF(MLX_CLINICAL, "clinical-mlx", "tokenizer.json", 33384567, "daab2354f8a74e70d70b4d1f804939b68a8c9624dd06cb7858e52dd8970e9726"),
+        mlxF(MLX_CLINICAL, "clinical-mlx", "tokenizer_config.json", 753, "7061e5e809451014f0d11647e8d3c5d5e526f763a02228a2476abf6e66e56f8f"),
+        mlxF(MLX_CLINICAL, "clinical-mlx", "chat_template.jinja", 1638, "42245274a9e05c6a52192104f7ef21575c5bf2f60e8506af3874cbed669dd150"),
+        mlxF(MLX_CLINICAL, "clinical-mlx", "model.safetensors.index.json", 65938, "2238c19de63910f2f9d9bb8ca874bc57a686e9f0da392597dbfd43a4d32dba6b"),
+        mlxF(MLX_CLINICAL, "clinical-mlx", "model.safetensors", 2641460867, "5620b4d172163c7caeb3034c7c1afb607a906763a0b5a3b2014e216752d3e105")
+      ]
     },
     /* MAiK Clinical Compact: the same fine-tune at Q4_K_M, TEXT-ONLY on purpose. With a projector it would be 928 bytes smaller
      * than MxCore and silently become every user's "smallest pack that can see" (test/maik-policy.test.mjs). Faster option. */
