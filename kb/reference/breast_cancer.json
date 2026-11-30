@@ -104,6 +104,132 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of breast cancer."
+    },
+    {
+      "id": "breast_cancer-surgical-timing-hr",
+      "title": "Breast cancer surgical timing pathway: HR+ / HER2-",
+      "steps": [
+        {
+          "step": "DCIS (Stage 0)",
+          "branch": "Upfront Surgery",
+          "action": "Upfront Breast-Conserving Surgery + RT (or Mastectomy). Upfront breast-conserving surgery (≥2 mm margins) followed by whole-breast RT, or mastectomy without RT. Offer 5 years of tamoxifen or an aromatase inhibitor for ER+ DCIS to reduce ipsilateral and contralateral recurrence. Surgical timing: Immediate upfront surgery; no sentinel node biopsy for pure DCIS undergoing BCS. Alternative: Adj Tamoxifen / AI (5 yr if ER+). Guardrail: No systemic chemotherapy or HER2 testing is indicated for pure DCIS. Trials and guidelines: NSABP B-17, NSABP B-24, NCCN Breast v4.2026."
+        },
+        {
+          "step": "Early Stage I (cT1N0)",
+          "branch": "Upfront Surgery",
+          "action": "Upfront BCS + SLNB (or Mastectomy) → Oncotype/MammaPrint. Upfront breast-conserving surgery or mastectomy with sentinel lymph node biopsy (SLNB can be omitted in select low-risk elderly cN0 per SOUND/INSEMA). Adjuvant chemotherapy is guided by Oncotype DX/MammaPrint; follow with RT and 5–10 yr endocrine therapy. Surgical timing: Immediate upfront surgery. Alternative: Low RS: ET Alone (High RS: Chemo → ET). Guardrail: Give chemotherapy before radiation and endocrine therapy if high genomic risk. Trials and guidelines: TAILORx, RxPONDER, SOUND, PRIME II."
+        },
+        {
+          "step": "Stage II – III Resectable · gBRCA1/2+",
+          "branch": "Surgery + Adj PARP",
+          "action": "Surgery + Chemo → Adjuvant Olaparib 1 yr + Endocrine Therapy. Upfront surgery (or neoadjuvant chemo if downstaging needed) followed by (neo)adjuvant chemotherapy and 1 year of adjuvant olaparib for high-risk germline BRCA1/2+ HR+ breast cancer (OlympiA), plus standard adjuvant endocrine therapy and RT. Surgical timing: Upfront surgery preferred unless downstaging for BCS/axilla is needed. Alternative: OlympiA Regimen (High-risk gBRCA1/2+). Guardrail: Do not co-administer olaparib and CDK4/6 inhibitors concurrently; sequence olaparib first if eligible. Trials and guidelines: OlympiA, NCCN Breast v4.2026."
+        },
+        {
+          "step": "Stage II – III Resectable · High-Risk / Non-pCR",
+          "branch": "Surgery + Adj CDK4/6i",
+          "action": "Surgery + Chemo → Adjuvant Abemaciclib or Ribociclib + ET. Upfront surgery (or neoadjuvant chemo for downstaging) followed by adjuvant chemotherapy, RT, and endocrine therapy combined with 2 years of abemaciclib (monarchE: OS HR 0.842, P=0.027) or 3 years of ribociclib (NATALEE: 5-yr IDFS HR 0.716). Surgical timing: Upfront surgery preferred; neoadjuvant chemo if cN2/large tumor needing downstaging. Alternative: monarchE / NATALEE (2 yr Abema / 3 yr Ribo). Guardrail: Do not use Oncotype DX to omit chemotherapy in N2 (≥4 positive nodes) disease; monitor CBC/LFT/ECG on ribociclib. Trials and guidelines: monarchE (ESMO 2025 OS), NATALEE."
+        },
+        {
+          "step": "Stage II – III Resectable · Low-Risk / pCR",
+          "branch": "Upfront Surgery",
+          "action": "Upfront Surgery → Adjuvant Endocrine Therapy ± Ribociclib. Upfront surgery followed by adjuvant RT and 5–10 years of endocrine therapy. Postmenopausal pN1 (1–3 nodes) with Oncotype RS ≤25 can safely omit chemotherapy (RxPONDER); consider ribociclib (NATALEE) for Stage II N1. Surgical timing: Immediate upfront surgery. Alternative: Genomic-Guided (Omit chemo if low RS). Guardrail: Premenopausal pN1 patients still derive benefit from chemotherapy or ovarian function suppression + AI. Trials and guidelines: RxPONDER, NATALEE."
+        },
+        {
+          "step": "Stage II – III Resectable · PIK3CA / ESR1 / PD-L1+",
+          "branch": "Upfront Surgery",
+          "action": "Upfront Surgery + Chemo → Adjuvant ET + CDK4/6i. PIK3CA and ESR1 mutations guide metastatic rather than early-stage therapy. Manage Stage II–III HR+/HER2- with surgery, genomic/nodal-guided chemotherapy, RT, and adjuvant ET + CDK4/6 inhibitor (monarchE/NATALEE). Surgical timing: Upfront surgery unless neoadjuvant downstaging is required. Alternative: PIK3CA/ESR1 for Stg IV (Not adjuvant targets). Guardrail: Do not use PI3K/AKT inhibitors or oral SERDs in the standard adjuvant setting outside clinical trials. Trials and guidelines: monarchE, NATALEE, RxPONDER."
+        },
+        {
+          "step": "Inflammatory / Inoperable III (T4d)",
+          "branch": "Neoadjuvant → MRM",
+          "action": "Mandatory Neoadjuvant Chemo → Modified Radical Mastectomy → PMRT. Inflammatory breast cancer (T4d) requires mandatory trimodality therapy: neoadjuvant anthracycline-taxane chemotherapy, followed by modified radical mastectomy (no BCS, no SLNB, no immediate reconstruction) and post-mastectomy RT, then adjuvant ET + CDK4/6i. Surgical timing: Surgery only after completing full neoadjuvant chemotherapy. Alternative: No BCS / No SLNB (Trimodality required). Guardrail: Never perform upfront surgery or breast-conserving surgery in inflammatory breast cancer (T4d). Trials and guidelines: NCCN Breast v4.2026 IBC Pathway."
+        },
+        {
+          "step": "Metastatic Stage IV · gBRCA1/2+ or High-Risk / Non-pCR or Low-Risk / pCR",
+          "branch": "Systemic Only",
+          "action": "1st-Line Aromatase Inhibitor + CDK4/6 Inhibitor (Ribociclib/Abema). First-line aromatase inhibitor + CDK4/6 inhibitor (ribociclib or abemaciclib preferred for OS). For gBRCA1/2+, PARP inhibitors (olaparib/talazoparib) are standard. Later lines include T-DXd for HER2-low/ultralow (DESTINY-Breast04/06) and Trop-2 ADCs. Surgical timing: No curative surgery; palliative local surgery only for ulcerating/bleeding primary. Alternative: No Routine Primary OR (EA2108 no OS gain). Guardrail: Avoid routine upfront resection of the intact primary tumor in de novo metastatic breast cancer. Trials and guidelines: MONALEESA-2/7, MONARCH 3, DESTINY-Breast06."
+        },
+        {
+          "step": "Metastatic Stage IV · PIK3CA / ESR1 / PD-L1+",
+          "branch": "Systemic Only",
+          "action": "1L ET + CDK4/6i (or Inavolisib Triplet / Camizestrant Switch). First-line AI + CDK4/6i; for PIK3CA-mutant endocrine-resistant relapse (≤12 mo post-adj ET), use inavolisib + palbociclib + fulvestrant (INAVO120). On emergent ctDNA ESR1 mutation, camizestrant + CDK4/6i (SERENA-6, FDA Sept 2026) or post-CDK4/6i elacestrant/imlunestrant (EMBER-3) or capivasertib (CAPItello-291). Surgical timing: No routine primary breast surgery in de novo Stage IV (EA2108). Alternative: INAVO120 / SERENA-6 (2L: Elacestrant/Capiva). Guardrail: Test ctDNA/tissue for PIK3CA, AKT1, PTEN, ESR1, gBRCA, and HER2-low/ultralow status to sequence targeted therapies. Trials and guidelines: INAVO120, SERENA-6 (FDA 2026), EMBER-3, CAPItello-291."
+        }
+      ],
+      "caption": "Surgical timing decision tree: primary modality, sequence and timing by stage and biomarker. Verify against current NCCN/ESMO guidance and the tumour board before acting."
+    },
+    {
+      "id": "breast_cancer-surgical-timing-her2",
+      "title": "Breast cancer surgical timing pathway: HER2+",
+      "steps": [
+        {
+          "step": "Small Node-Negative (cT1a–b/c N0 ≤2 cm)",
+          "branch": "Upfront Surgery",
+          "action": "Upfront Surgery → Adjuvant Weekly Paclitaxel + Trastuzumab (APT). Upfront surgery with SLNB for small node-negative cT1N0 (≤2 cm) HER2+ tumors, followed by de-escalated adjuvant weekly paclitaxel ×12 weeks + 1 year of trastuzumab (APT regimen; or T-DM1 per ATEMPT). Surgical timing: Immediate upfront surgery. Alternative: De-Escalated Chemo (12 wk Taxol + 1 yr H). Guardrail: Perform baseline and q3-month LVEF monitoring during HER2-directed therapy. Trials and guidelines: APT Trial, ATEMPT, NCCN Breast v4.2026."
+        },
+        {
+          "step": "Stage II – III (≥2 cm or N+) · gBRCA1/2+ or Low-Risk / pCR or PIK3CA / ESR1 / PD-L1+",
+          "branch": "Neoadjuvant → Surgery",
+          "action": "Neoadjuvant HER2-Directed Chemo → Surgery → Complete 1 yr HP. Neoadjuvant TCHP or T-DXd → THP (DESTINY-Breast11) followed by surgery. Patients achieving pathologic complete response (pCR) complete 1 year total of trastuzumab ± pertuzumab (plus adjuvant ET if HR+ and RT as indicated). Surgical timing: Surgery 3–6 weeks after neoadjuvant therapy. Alternative: If pCR: Finish 1 yr HP (APHINITY (if N+/HR-)). Guardrail: Do not omit neoadjuvant systemic therapy in cT2+ or cN+ HER2+ breast cancer, as pCR status dictates post-op escalation. Trials and guidelines: DESTINY-Breast11 (FDA May 2026), APHINITY, TRYPHAENA."
+        },
+        {
+          "step": "Stage II – III (≥2 cm or N+) · High-Risk / Non-pCR",
+          "branch": "Neoadjuvant → Surgery",
+          "action": "Neoadjuvant HER2-Directed Therapy → Surgery → Post-Op T-DXd (Non-pCR). Neoadjuvant TCHP or T-DXd → THP (DESTINY-Breast11: pCR 67.3% vs 56.3%, FDA May 2026) followed by surgery. For residual invasive disease (non-pCR), switch to adjuvant T-DXd (DESTINY-Breast05: 3-yr IDFS 92.4% vs 83.7% vs T-DM1, HR 0.47; FDA May 15, 2026) or T-DM1 (KATHERINE). Surgical timing: Surgery 3–6 weeks after completing neoadjuvant systemic therapy. Alternative: DB05 & DB11 (May 2026) (T-DXd IDFS HR 0.47). Guardrail: Monitor closely for T-DXd-associated interstitial lung disease (ILD) and LVEF decline. Trials and guidelines: DESTINY-Breast05 & DB11 (FDA May 2026), KATHERINE."
+        },
+        {
+          "step": "Inflammatory / Inoperable III (T4d)",
+          "branch": "Neoadjuvant → MRM",
+          "action": "Mandatory Neoadjuvant HER2 Therapy → MRM → PMRT. Inflammatory HER2+ breast cancer requires neoadjuvant dual HER2 blockade + chemotherapy (or T-DXd → THP), followed by modified radical mastectomy, PMRT, and adjuvant T-DXd (if residual disease) or completion of 1 yr HP (if pCR). Surgical timing: MRM after neoadjuvant systemic therapy; never upfront surgery. Alternative: Trimodality Required (DB05 T-DXd if non-pCR). Guardrail: No breast-conserving surgery or SLNB in T4d inflammatory breast cancer. Trials and guidelines: DESTINY-Breast05/11, KATHERINE, NCCN Breast v4.2026."
+        },
+        {
+          "step": "Metastatic Stage IV",
+          "branch": "Systemic Only",
+          "action": "1st-Line T-DXd + Pertuzumab (DB09) or THP → PATINA (if HR+). First-line T-DXd + pertuzumab (DESTINY-Breast09: mPFS 40.7 vs 26.9 mo, HR 0.56; FDA Dec 15, 2025) or THP (CLEOPATRA) followed by maintenance palbociclib + HP + ET in HR+/HER2+ disease (PATINA: mPFS 44.3 vs 29.1 mo). Tucatinib + trastuzumab + capecitabine is preferred for active brain metastases. Surgical timing: No curative surgical role. Alternative: DB09 FDA Dec 2025 (mPFS 40.7 vs 26.9 mo). Guardrail: Monitor for ILD/pneumonitis on T-DXd; perform brain MRI promptly if CNS symptoms occur. Trials and guidelines: DESTINY-Breast09 (FDA Dec 2025), PATINA, HER2CLIMB."
+        }
+      ],
+      "caption": "Surgical timing decision tree: primary modality, sequence and timing by stage and biomarker. Verify against current NCCN/ESMO guidance and the tumour board before acting."
+    },
+    {
+      "id": "breast_cancer-surgical-timing-tnbc",
+      "title": "Breast cancer surgical timing pathway: TNBC",
+      "steps": [
+        {
+          "step": "Small Node-Negative (cT1a–b/c N0 <2 cm)",
+          "branch": "Upfront Surgery",
+          "action": "Upfront Surgery → Adjuvant TC ×4 (if >0.5–1 cm). Upfront surgery with SLNB for small cT1N0 (<2 cm) TNBC. Tumors ≤5 mm (T1aN0) generally undergo observation; tumors 0.6–2 cm typically receive adjuvant docetaxel + cyclophosphamide (TC ×4) without pembrolizumab. Surgical timing: Immediate upfront surgery. Alternative: Observe if T1a ≤5 mm (No routine IO in T1N0). Guardrail: Do not administer KEYNOTE-522 pembrolizumab for Stage I (<2 cm, N0) TNBC. Trials and guidelines: NCCN Breast v4.2026."
+        },
+        {
+          "step": "Stage II – III (≥2 cm or N+) · gBRCA1/2+",
+          "branch": "Neoadjuvant → Surgery",
+          "action": "Neoadjuvant KEYNOTE-522 → Surgery → Adj Olaparib (if Non-pCR). Neoadjuvant pembrolizumab + carboplatin/paclitaxel → AC/EC (KEYNOTE-522: pCR 64.8%, OS HR 0.66) followed by surgery. For residual disease in gBRCA1/2+ TNBC, give 1 year of adjuvant olaparib (OlympiA; can be combined with adjuvant pembrolizumab). Surgical timing: Surgery 3–6 weeks after completing neoadjuvant KEYNOTE-522. Alternative: OlympiA if Residual (Olaparib 1 yr ± Pembro). Guardrail: Universal germline BRCA1/2 testing is mandatory for all Stage II–III TNBC. Trials and guidelines: KEYNOTE-522, OlympiA."
+        },
+        {
+          "step": "Stage II – III (≥2 cm or N+) · High-Risk / Non-pCR",
+          "branch": "Neoadjuvant → Surgery",
+          "action": "Neoadjuvant KEYNOTE-522 → Surgery → Adj Capecitabine + Pembro. Neoadjuvant pembrolizumab + carboplatin/paclitaxel → AC/EC followed by surgery. For BRCA-wild-type residual invasive disease (non-pCR), add adjuvant capecitabine (CREATE-X: OS HR 0.52) alongside completing 9 cycles of adjuvant pembrolizumab. Surgical timing: Surgery 3–6 weeks after neoadjuvant chemo-IO. Alternative: CREATE-X if Residual (6–8 cyc Capecitabine). Guardrail: Monitor for immune-related endocrinopathies (thyroid, adrenal, hypophysitis) throughout perioperative pembrolizumab. Trials and guidelines: KEYNOTE-522, CREATE-X."
+        },
+        {
+          "step": "Stage II – III (≥2 cm or N+) · Low-Risk / pCR or PIK3CA / ESR1 / PD-L1+",
+          "branch": "Neoadjuvant → Surgery",
+          "action": "Neoadjuvant KEYNOTE-522 → Surgery → Complete Adj Pembrolizumab. Neoadjuvant pembrolizumab + carboplatin/paclitaxel followed by AC/EC, then definitive surgery and completion of 9 cycles of adjuvant pembrolizumab (KEYNOTE-522). Note: PD-L1 testing is NOT required for early-stage TNBC. Surgical timing: Surgery 3–6 weeks after completing neoadjuvant chemo-IO. Alternative: pCR: 64.8% Rate (OS HR 0.66). Guardrail: Never restrict early-stage KEYNOTE-522 pembrolizumab by PD-L1 CPS—benefit is independent of PD-L1. Trials and guidelines: KEYNOTE-522 (OS Update 2024)."
+        },
+        {
+          "step": "Inflammatory / Inoperable III (T4d)",
+          "branch": "Neoadjuvant → MRM",
+          "action": "Mandatory Neoadjuvant Chemo-IO → MRM → PMRT. Inflammatory TNBC (T4d) receives neoadjuvant KEYNOTE-522 chemo-immunotherapy, followed by modified radical mastectomy, PMRT, and adjuvant pembrolizumab (plus olaparib if gBRCA+ or capecitabine if non-pCR). Surgical timing: MRM after neoadjuvant chemo-IO; never upfront surgery. Alternative: Trimodality Required (No BCS / No SLNB). Guardrail: Avoid breast-conserving surgery and sentinel node biopsy in T4d inflammatory TNBC. Trials and guidelines: KEYNOTE-522, NCCN Breast v4.2026."
+        },
+        {
+          "step": "Metastatic Stage IV · gBRCA1/2+ or High-Risk / Non-pCR or Low-Risk / pCR",
+          "branch": "Systemic Only",
+          "action": "1st-Line Olaparib/Talazoparib (gBRCA+) or Single/Doublet Chemo. For PD-L1 CPS <10 metastatic TNBC, offer a PARP inhibitor (olaparib/talazoparib) or platinum (TNT trial) if germline BRCA1/2+; otherwise single-agent chemotherapy followed by sacituzumab govitecan (ASCENT) or T-DXd if HER2-low. Surgical timing: No curative surgery. Alternative: 2L: Sacituzumab (ASCENT mOS 12.1 mo). Guardrail: Test PD-L1 CPS, germline BRCA1/2, and HER2-low status before initiating first-line therapy. Trials and guidelines: OlympiAD, EMBRACA, ASCENT, DESTINY-Breast04."
+        },
+        {
+          "step": "Metastatic Stage IV · PIK3CA / ESR1 / PD-L1+",
+          "branch": "Systemic Only",
+          "action": "1st-Line Chemotherapy + Pembrolizumab (PD-L1 CPS ≥10). For PD-L1 CPS ≥10 metastatic TNBC, first-line chemotherapy (nab-paclitaxel, paclitaxel, or gemcitabine/carboplatin) + pembrolizumab (KEYNOTE-355). Second-line standard: sacituzumab govitecan (ASCENT: mOS 12.1 vs 6.7 mo) or T-DXd if HER2-low. Surgical timing: No curative surgery. Alternative: KEYNOTE-355 SOC (2L: Sacituzumab (ASCENT)). Guardrail: PD-L1 CPS ≥10 is mandatory for first-line pembrolizumab in metastatic TNBC. Trials and guidelines: KEYNOTE-355, ASCENT, DESTINY-Breast04."
+        }
+      ],
+      "caption": "Surgical timing decision tree: primary modality, sequence and timing by stage and biomarker. Verify against current NCCN/ESMO guidance and the tumour board before acting."
     }
   ],
   "tables": [
