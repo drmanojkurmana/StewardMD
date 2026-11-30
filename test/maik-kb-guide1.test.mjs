@@ -48,3 +48,19 @@ test("crash-loop guard: a guideline build that died falls back to the cancer boo
   delete require.cache[STORE]; KB = require(STORE);
   assert.equal(KB.GUIDE, true, "Try again restores the guideline book");
 });
+
+test("iOS: the guideline book uses the native Rust search when the app has it, and never the JS build without it", () => {
+  const kv = { "stewardmd.maikPack": "maik-clinical" };
+  const ios = (plugins) => { globalThis.window = { Capacitor: { getPlatform: () => "ios", isNativePlatform: () => true, Plugins: plugins } }; };
+  try {
+    ios({ MaikBook: {} });
+    let KB = load(kv);
+    assert.equal(KB.GUIDE, true); assert.equal(KB.NATIVE, true);
+    assert.equal(KB.TOTAL_BYTES, 154827810 + 317960438 + 8045472, "book + index + dictionary");
+    ios({});   // 2.1 (66) and older: no MaikBook plugin
+    KB = load(kv);
+    assert.equal(KB.GUIDE, false); assert.equal(KB.GUIDE_NEEDS_UPDATE, true);
+    assert.equal(KB.NAME, "maik-lite-kb-onco1.jsonl", "keeps the cancer book instead of the memory-heavy build");
+    assert.equal(KB.TOTAL_BYTES, KB.BYTES);
+  } finally { delete globalThis.window; }
+});

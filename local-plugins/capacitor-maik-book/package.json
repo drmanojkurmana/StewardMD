@@ -1,0 +1,18 @@
+{
+  "name": "@stewardmd/capacitor-maik-book",
+  "version": "1.0.0",
+  "description": "MaiK offline book search in native Rust (rust/maik-book): BM25 over memory-mapped index files, so the guideline book never sits in WebView memory. Exposed as Capacitor.Plugins.MaikBook. iOS only; Android keeps the JS book.",
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    }
+  },
+  "files": [
+    "ios/Sources",
+    "ios/MaikBookCore.xcframework",
+    "Package.swift",
+    "package.json"
+  ],
+  "author": "StewardMD",
+  "license": "UNLICENSED"
+}

@@ -449,6 +449,10 @@
     return top;
   };
 
+  // Same calls as the native book (kb/ai/maik-book-native.js), so retrieval code is one path for both.
+  Book.prototype.searchP = function (q, k) { return Promise.resolve(this.search(q, k)); };
+  Book.prototype.loadRows = function () { return Promise.resolve(); };
+
   Book.prototype.cite = function (i) {
     var r = this.rows[i];
     var pages = r.pages || [];
@@ -553,7 +557,9 @@
   var RAG_API = {
     Book: Book, MIN_SCORE: MIN_SCORE, TOPK: TOPK,
     toks: toks, expand: expand, gloss: gloss, buildIndex: buildIndex, buildBookAsync: buildBookAsync,
-    evidenceGate: evidenceGate, citationsOf: citationsOf, drugsOf: drugsOf
+    evidenceGate: evidenceGate, citationsOf: citationsOf, drugsOf: drugsOf,
+    // for the native book (kb/ai/maik-book-native.js + scripts/build-maik-book-native.mjs): same constants, one source
+    INTENT: INTENT, QSTOP: QSTOP, PAGE_CAP: PAGE_CAP, MIN_CHUNK: MIN_CHUNK, bigrams: bigrams, inheritTopics: inheritTopics, sortedTid: sortedTid
   };
   return RAG_API;
 });

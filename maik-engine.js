@@ -58,7 +58,9 @@
   // kb/ai/maik-book-vec.js when the app starts, so a change applies on the next app start.
   var KEY_KB_ONCO = "smd_maik_kb_onco";      // "1" = book with the cancer notes (45 MB download)
   var KEY_BOOK_VEC = "smd_maik_book_vec";    // "1" = meaning search when the router names no disease
-  var GUIDE_BOOK_MB = 155, GUIDE_VEC_MB = 92;
+  // 481 = the 155 MB book + its 326 MB native search index (iPhone, rust/maik-book). The store reports the exact total.
+  var GUIDE_BOOK_MB = 481, GUIDE_VEC_MB = 92;
+  function guideMB() { var K = window.SMD_MAIK_KB_STORE; return (K && K.GUIDE && K.TOTAL_BYTES) ? Math.round(K.TOTAL_BYTES / 1e6) : GUIDE_BOOK_MB; }
   var KEY_KB_GUIDE = "smd_maik_kb_guide1";    // guideline + textbook book: "1" on, "0" off, absent = on while MAiK Clinical is active
 
   function lget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -1317,7 +1319,7 @@
     }
     var KB = window.SMD_MAIK_KB_STORE, BV = window.SMD_MAIK_BOOK_VEC, guide = guideBookOn();
     var guideActive = !!(KB && KB.GUIDE);
-    var guideLines = !guide ? "" : dlLine("book", "Guideline book", GUIDE_BOOK_MB,
+    var guideLines = !guide ? "" : (KB && KB.GUIDE_NEEDS_UPDATE) ? '<div class="me-bookdl" style="margin:0 0 12px;padding:0 16px;font:500 12px/1.45 var(--sans,system-ui);color:#991b1b">Guidelines and textbooks need the latest app version from TestFlight. Until then MaiK reads the standard + cancer book.</div>' : dlLine("book", "Guideline book", guideMB(),
         !!(KB && KB.installedCached && KB.installedCached()), KB && KB.state ? KB.state() : null, !guideActive) +
       (!pack ? '<div class="me-bookdl" style="margin:0 0 12px;padding:0 16px;font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)">Meaning search needs the On-phone search pack (210 MB) from the model list above.</div>'
         : dlLine("vec", "Guideline search data", GUIDE_VEC_MB, !!(BV && BV.downloaded && BV.downloaded()), BV && BV.state ? BV.state() : null, !guideActive));
