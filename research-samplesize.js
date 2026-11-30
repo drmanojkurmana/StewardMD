@@ -451,12 +451,27 @@
         total = ceilEps(events / prob / (1 - dropout));
         if (total == null) return ssFail([]);
       }
+      var para = "Assuming a hazard ratio of " + hr +
+        (prob != null ? (", an overall event probability of " + pctStr(prob)) : "") +
+        ", " + pctStr(allocation) + " in Group 1, " + pctStr(alpha) + " significance (alpha), and " + pctStr(power) +
+        " power (chance of detecting a real difference) using Schoenfeld's log-rank method, " +
+        events + " events are needed";
+      if (total != null) {
+        if (dropout > 0) {
+          para += "; allowing for " + pctStr(dropout) + " loss to follow-up, " + total + " patients in total will be enrolled.";
+        } else {
+          para += " (" + total + " patients in total).";
+        }
+      } else {
+        para += ".";
+      }
       return {
         ok: true,
         warnings: [],
         method: "Schoenfeld",
         events: events,
-        total: total
+        total: total,
+        paragraph: para
       };
     } catch (errEv) {
       return ssFail([]);

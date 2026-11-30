@@ -200,4 +200,21 @@ describe("Submit (ready) screen single source of truth (BUG-09)", () => {
     assert.ok(!sb.calls.some((c) => c.url.indexOf("journal=jama") >= 0), "does not fall back to JAMA when journal is chosen");
     assert.ok(container.innerHTML.indexOf("Indian Journal of Critical Care Medicine") >= 0, "heading shows chosen journal name");
   });
+
+  test("deduplicates Target Journal names across seed and catalogue, and respects format-check unpersisted checklist failure", async () => {
+    const sb = createSandbox(Object.assign({}, BASE, {
+      "/v1/projects/p1/manuscript": { manuscript: { id: "m1", status: "approved", sections: [] } },
+      "/v1/checklists/care": { checklist: { id: "care", sections: [] } },
+      "/v1/projects/p1/checklist-snapshot": { snapshot: {} },
+      "/v1/journals": { journals: [{ id: "bmj", name: "The BMJ" }, { id: "lancet", name: "The Lancet" }] },
+      "/v1/journals?catalogue=1": { journals: [{ id: "the_bmj", name: "The BMJ", wordLimit: 4000, openAccess: false }, { id: "the_lancet", name: "The Lancet", wordLimit: 3500 }] },
+      "/v1/projects/p1/format-check?journal=jpgm": { checks: [{ check: "reporting_checklist", status: "fail", detail: "0 of 24 items" }] }
+    }));
+    const container = createContainer();
+    await renderReadyAsync(sb, container);
+    const html = container.innerHTML;
+    assert.equal((html.match(/>The BMJ</g) || []).length, 1, "The BMJ appears once in Target Journal dropdown");
+    assert.equal((html.match(/>The Lancet</g) || []).length, 1, "The Lancet appears once in Target Journal dropdown");
+    assert.ok(html.indexOf("Some reporting checklist items are still missing.") >= 0, "unpersisted format-check fail prevents premature Done pill");
+  });
 });

@@ -3375,6 +3375,11 @@
           if (curRefs.length) {
             curRefs = orderedReferences({ sections: secs, references: curRefs });
             d.references = curRefs;
+            for (var rsl = 0; rsl < secs.length; rsl++) {
+              if (secs[rsl] && String(secs[rsl].id || "").toLowerCase() !== "references" && typeof secs[rsl].text === "string") {
+                secs[rsl].text = resolveCitations(secs[rsl].text, curRefs);
+              }
+            }
             var refLines = [];
             for (var rli = 0; rli < curRefs.length; rli++) {
               var crTxt = formatReferenceLine(curRefs[rli]);
@@ -3540,23 +3545,28 @@
       }
     }
     if (Array.isArray(d.references) && d.references.length) {
-      st.manuscript.references = d.references.slice();
+      var ordRefs = orderedReferences({ sections: list, references: d.references.slice() });
+      st.manuscript.references = ordRefs;
+      for (var rsl2 = 0; rsl2 < list.length; rsl2++) {
+        if (list[rsl2] && String(list[rsl2].id || "").toLowerCase() !== "references" && typeof list[rsl2].text === "string") {
+          list[rsl2].text = resolveCitations(list[rsl2].text, ordRefs);
+        }
+      }
+      var refLines = [];
+      for (var rli = 0; rli < ordRefs.length; rli++) {
+        var rtxt = formatReferenceLine(ordRefs[rli]);
+        if (rtxt) refLines.push((rli + 1) + ". " + rtxt);
+      }
       var hasRefSec = false;
       for (var rci = 0; rci < list.length; rci++) {
-        if (list[rci] && String(list[rci].id || "").toLowerCase() === "references" && String(list[rci].text || "").trim()) {
+        if (list[rci] && String(list[rci].id || "").toLowerCase() === "references") {
           hasRefSec = true;
+          if (refLines.length) list[rci].text = refLines.join("\n");
           break;
         }
       }
-      if (!hasRefSec) {
-        var refLines = [];
-        for (var rli = 0; rli < d.references.length; rli++) {
-          var rtxt = formatReferenceLine(d.references[rli]);
-          if (rtxt) refLines.push((rli + 1) + ". " + rtxt);
-        }
-        if (refLines.length) {
-          list.push({ id: "references", heading: "References", text: refLines.join("\n") });
-        }
+      if (!hasRefSec && refLines.length) {
+        list.push({ id: "references", heading: "References", text: refLines.join("\n") });
       }
     }
     var draftedHeadings = [];

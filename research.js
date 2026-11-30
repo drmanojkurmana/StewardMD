@@ -3643,6 +3643,27 @@
       for (jidKey in mergedById) {
         if (Object.prototype.hasOwnProperty.call(mergedById, jidKey)) mergedList.push(mergedById[jidKey]);
       }
+      var dedupByName = {};
+      var dedupedList = [];
+      for (jmi = 0; jmi < mergedList.length; jmi++) {
+        jmo = mergedList[jmi];
+        var jNameKey = String((jmo && (jmo.name || jmo.shortName || jmo.id)) || "").trim().toLowerCase().replace(/^the\s+/, "");
+        if (!jNameKey) { dedupedList.push(jmo); continue; }
+        if (!dedupByName[jNameKey]) {
+          dedupByName[jNameKey] = jmo;
+          dedupedList.push(jmo);
+        } else {
+          var prevJ = dedupByName[jNameKey];
+          var curScore = (jmo.wordLimit != null ? 1 : 0) + (jmo.abstractLimit != null ? 1 : 0) + (jmo.openAccess != null ? 1 : 0) + (jmo.indexed ? 1 : 0);
+          var prevScore = (prevJ.wordLimit != null ? 1 : 0) + (prevJ.abstractLimit != null ? 1 : 0) + (prevJ.openAccess != null ? 1 : 0) + (prevJ.indexed ? 1 : 0);
+          if (curScore > prevScore) {
+            var repIdx = dedupedList.indexOf(prevJ);
+            if (repIdx >= 0) dedupedList[repIdx] = jmo;
+            dedupByName[jNameKey] = jmo;
+          }
+        }
+      }
+      mergedList = dedupedList;
       mergedList.sort(function (a, b) {
         var an = String(a.name || a.id || ""), bn = String(b.name || b.id || "");
         return an < bn ? -1 : (an > bn ? 1 : 0);
@@ -3654,10 +3675,18 @@
         try { counts = G.SMD_RESEARCH_CHECKLIST.fill(checklist, snap).counts; } catch (e) { counts = null; }
       }
       /* One source of truth: the persisted checklist approval wins; otherwise
-       * the snapshot fill counts decide. A snapshot with no computable counts
-       * is NOT a pass (that fallback showed contradictory states). */
+       * the snapshot fill counts decide, unless format-check reports 0%
+       * persisted checklist items on the server. */
       var checklistApproved = !!snapshotChecklistApproval(snap, gid);
-      var checklistDone = checklistApproved || (counts ? (counts.missing === 0 && counts.partial === 0) : false);
+      var fcList = (formatCheck && Array.isArray(formatCheck.checks)) ? formatCheck.checks : [];
+      var fcChecklistFail = false;
+      for (var fci = 0; fci < fcList.length; fci++) {
+        if (fcList[fci] && fcList[fci].check === "reporting_checklist" && fcList[fci].status === "fail") {
+          fcChecklistFail = true;
+          break;
+        }
+      }
+      var checklistDone = checklistApproved || (!fcChecklistFail && counts ? (counts.missing === 0 && counts.partial === 0) : false);
       var typeKey = studyKey(proj);
       var isReview = t.indexOf("thesis") >= 0
         ? gid === "prisma2020"

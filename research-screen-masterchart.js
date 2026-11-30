@@ -200,6 +200,7 @@
   }
 
   function inferAll() {
+    updateFlags();
     var S = stats();
     mc.infer = {};
     mc.phiCols = [];
@@ -212,6 +213,21 @@
       if (mc.isCaseControl && !mc.matchedToggled && /^(?:match(?:ed)?[_ -]?(?:id|set|no|num|pair)?|pair[_ -]?(?:id|set|no|num)?)$/i.test(name)) {
         mc.matched = true;
         if (!mc.form.matchSet) mc.form.matchSet = name;
+      }
+    }
+    if (mc.isCohort) {
+      var nums = numericOptions();
+      var bins = binaryOptions();
+      var groups = groupOptions();
+      if (!mc.form.time && nums.length) {
+        mc.form.time = nums.find(function (c) { return /(?:follow[_ -]?up|surv|time)/i.test(c) && !/age/i.test(c); }) ||
+          nums.find(function (c) { return /(?:duration|days?|months?|years?)/i.test(c) && !/age|los|stay/i.test(c); }) || "";
+      }
+      if (!mc.form.event && bins.length) {
+        mc.form.event = bins.find(function (c) { return /(?:died|death|mortal|event|outcome|status|complic|relapse|fail)/i.test(c); }) || "";
+      }
+      if (!mc.form.sgroup && groups.length) {
+        mc.form.sgroup = groups.find(function (c) { return /(?:group|arm|cohort|expos|elevated|high[_ -]?|treatment|pathway|nlr)/i.test(c) && c !== mc.form.event; }) || "";
       }
     }
   }
@@ -2536,6 +2552,7 @@
       "#researchMD .rmd-mc-tablewrap { overflow-x: auto; margin: 8px 0; }",
       "#researchMD .rmd-mc-table { width: 100%; border-collapse: collapse; font: 400 13px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-mc-table th, #researchMD .rmd-mc-table td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--rmd-line); white-space: nowrap; }",
+      "@media (max-width: 420px) { #researchMD .rmd-mc-table { font-size: 12px; } #researchMD .rmd-mc-table th, #researchMD .rmd-mc-table td { padding: 6px 6px; } }",
       "#researchMD .rmd-mc-table th { font-weight: 600; background: var(--rmd-fill); }",
       "#researchMD .rmd-mc-checklist { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }",
       "#researchMD .rmd-mc-check { display: flex; align-items: center; gap: 8px; font: 400 14px var(--rmd-f); color: var(--rmd-ink); min-height: 32px; }",
@@ -2617,7 +2634,7 @@
     if (mc.isRct && mc.ctri === false) {
       h += '<div class="rmd-banner rmd-banner-warn" role="alert">Register on CTRI before you enrol the first patient.</div>';
     }
-    if (mc.isStudy && mc.iecStatus !== "approved" && mc.iecStatus !== "waiver") {
+    if (mc.isStudy && mc.iecStatus != null && mc.iecStatus !== "approved" && mc.iecStatus !== "waiver") {
       h += '<div class="rmd-banner rmd-banner-info" role="status"><span>The ethics committee has not approved this study yet. Enter patient data only after approval or a waiver.</span>';
       if (SMD.navigate) {
         h += '<div style="margin-top:6px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
@@ -2862,6 +2879,9 @@
     h += '<div class="rmd-mc-choices">';
     h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="compare">Compare groups<span>Does HbA1c at 12 weeks differ between Drug A and Drug B? Pick a group column and one or more outcomes.</span></button>';
     h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="table1">Table 1 (baseline characteristics)<span>Age, sex and BMI by group, with p values. The first table of most papers.</span></button>';
+    if (mc.isCohort) {
+      h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="survival">Time to event (survival analysis)<span>Kaplan-Meier curves, median survival, log-rank test and a Cox model for hazard ratios.</span></button>';
+    }
     h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="logistic">Risk factors (logistic regression)<span>Which factors raise the odds of a yes-no outcome, like a complication? Up to 6 factors.</span></button>';
     if (onDeviceV2Enabled()) {
       h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="linear">Linear regression (numeric outcome)<span>How much does a number outcome like HbA1c change for each factor? Up to 6 factors.</span></button>';
@@ -2873,14 +2893,15 @@
     if (mc.isSeries) {
       h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="describe">Describe the series<span>List every value for a small series, or median (IQR) and range. Counts as n (%). No hypothesis test unless you ask.</span></button>';
     }
-    if (mc.isCohort) {
-      h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="survival">Time to event (survival analysis)<span>Kaplan-Meier curves, median survival, log-rank test and a Cox model for hazard ratios.</span></button>';
-    }
     if (mc.matched) {
       h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="matched">Matched case-control (odds ratio)<span>Conditional odds ratio from matched pairs (pairs that differ in exposure).</span></button>';
     }
     h += '</div>';
     h += '<label class="rmd-mc-toggle"><input type="checkbox" id="rmdMcMatched"' + (mc.matched ? ' checked' : '') + '> My controls were matched</label>';
+    h += '<div class="rmd-mc-actions">';
+    h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="to-columns">Edit columns &amp; labels</button>';
+    h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="back-upload">Upload a different chart</button>';
+    h += '</div>';
     return h;
   }
 
@@ -3105,8 +3126,9 @@
     var opts = mcFigOpts({}, 360);
     var pal = kmPalette(opts.palette);
     var width = Number(opts.width) >= 360 ? Math.round(Number(opts.width)) : 600;
-    var height = Number(opts.height) >= 220 ? Math.round(Number(opts.height)) : 300;
+    var height = Number(opts.height) >= 220 ? Math.round(Number(opts.height)) : 320;
     var fontSize = Number(opts.fontSize) || 12;
+    var tickSize = Math.max(10, fontSize - 1);
     var groups = km.groups || [];
     var maxT = 0;
     for (var i = 0; i < groups.length; i++) {
@@ -3114,24 +3136,54 @@
       for (var s = 0; s < steps.length; s++) if (steps[s].t > maxT) maxT = steps[s].t;
     }
     if (maxT <= 0) maxT = 1;
-    var x0 = 46, x1 = width - 20, y0 = opts.title ? 34 : 16, y1 = height - 70;
+    var x0 = 56, x1 = width - 20;
+    var topPad = opts.title ? 30 : 12;
+    var y0 = topPad + (groups.length ? 24 : 4);
+    var y1 = height - 42;
     var svg = '<svg class="rmd-mc-km" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" role="img" aria-label="Kaplan-Meier survival curves">';
     if (opts.title) {
-      svg += '<text x="' + (width / 2) + '" y="22" font-size="' + (fontSize + 2) + '" font-weight="600" text-anchor="middle" fill="var(--rmd-ink, currentColor)">' + esc(opts.title) + '</text>';
+      svg += '<text x="' + (width / 2) + '" y="20" font-size="' + (fontSize + 2) + '" font-weight="600" text-anchor="middle" fill="var(--rmd-ink, currentColor)">' + esc(opts.title) + '</text>';
     }
-    svg += '<line x1="' + x0 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="var(--rmd-line)" stroke-width="1"/>';
-    svg += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="var(--rmd-line)" stroke-width="1"/>';
-    if (opts.xLabel) {
-      svg += '<text x="' + ((x0 + x1) / 2) + '" y="' + (y1 + 26) + '" font-size="' + fontSize + '" text-anchor="middle" fill="var(--rmd-mut)">' + esc(opts.xLabel) + '</text>';
+    if (groups.length) {
+      var lx = x0;
+      var ly = topPad + 10;
+      for (var lg = 0; lg < groups.length; lg++) {
+        var lCol = pal[lg % pal.length];
+        var lTxt = survivalGroupLabel(sgroup, groups[lg].name);
+        if (lTxt.length > 26) lTxt = lTxt.slice(0, 25) + "...";
+        svg += '<line x1="' + lx + '" y1="' + ly + '" x2="' + (lx + 16) + '" y2="' + ly + '" stroke="' + lCol + '" stroke-width="2.5"/>';
+        svg += '<text x="' + (lx + 21) + '" y="' + (ly + 4) + '" font-size="' + tickSize + '" font-weight="500" fill="var(--rmd-ink, currentColor)">' + esc(lTxt) + '</text>';
+        lx += Math.min(250, Math.max(120, lTxt.length * 7 + 36));
+      }
     }
-    if (opts.yLabel) {
-      var yMid = (y0 + y1) / 2;
-      svg += '<text x="14" y="' + yMid + '" font-size="' + fontSize + '" text-anchor="middle" fill="var(--rmd-mut)" transform="rotate(-90 14 ' + yMid + ')">' + esc(opts.yLabel) + '</text>';
+    var yTicks = [0, 0.25, 0.5, 0.75, 1];
+    for (var yt = 0; yt < yTicks.length; yt++) {
+      var yVal = yTicks[yt];
+      var yy = y1 - yVal * (y1 - y0);
+      if (yVal > 0) {
+        svg += '<line x1="' + x0 + '" y1="' + yy.toFixed(1) + '" x2="' + x1 + '" y2="' + yy.toFixed(1) + '" stroke="var(--rmd-line)" stroke-opacity="0.45" stroke-dasharray="3 3" stroke-width="1"/>';
+      }
+      svg += '<line x1="' + (x0 - 4) + '" y1="' + yy.toFixed(1) + '" x2="' + x0 + '" y2="' + yy.toFixed(1) + '" stroke="var(--rmd-line)" stroke-width="1"/>';
+      svg += '<text x="' + (x0 - 8) + '" y="' + (yy + 4).toFixed(1) + '" font-size="' + tickSize + '" text-anchor="end" fill="var(--rmd-mut, currentColor)">' + yVal.toFixed(2) + '</text>';
     }
+    svg += '<line x1="' + x0 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="var(--rmd-line)" stroke-width="1.2"/>';
+    svg += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="var(--rmd-line)" stroke-width="1.2"/>';
+    var xTimes = [0, 0.25, 0.5, 0.75, 1];
+    for (var xt = 0; xt < xTimes.length; xt++) {
+      var xv = xTimes[xt] * maxT;
+      var xx = x0 + xTimes[xt] * (x1 - x0);
+      svg += '<line x1="' + xx.toFixed(1) + '" y1="' + y1 + '" x2="' + xx.toFixed(1) + '" y2="' + (y1 + 4) + '" stroke="var(--rmd-line)" stroke-width="1"/>';
+      svg += '<text x="' + xx.toFixed(1) + '" y="' + (y1 + 16) + '" font-size="' + tickSize + '" text-anchor="middle" fill="var(--rmd-mut, currentColor)">' + fmt(xv, maxT >= 10 ? 0 : 1) + '</text>';
+    }
+    var xLabelTxt = opts.xLabel || (mc.form && mc.form.time ? humanColumnLabel(mc.form.time) : "Follow-up time");
+    var yLabelTxt = opts.yLabel || "Survival probability";
+    svg += '<text x="' + ((x0 + x1) / 2) + '" y="' + (y1 + 33) + '" font-size="' + fontSize + '" text-anchor="middle" fill="var(--rmd-mut, currentColor)">' + esc(xLabelTxt) + '</text>';
+    var yMid = (y0 + y1) / 2;
+    svg += '<text x="14" y="' + yMid.toFixed(1) + '" font-size="' + fontSize + '" text-anchor="middle" fill="var(--rmd-mut, currentColor)" transform="rotate(-90 14 ' + yMid.toFixed(1) + ')">' + esc(yLabelTxt) + '</text>';
     for (var g = 0; g < groups.length; g++) {
       var color = pal[g % pal.length];
       var grp = groups[g];
-      svg += '<path d="' + buildKmPath(grp.steps || [], maxT, x0, x1, y0, y1) + '" fill="none" stroke="' + color + '" stroke-width="2"/>';
+      svg += '<path d="' + buildKmPath(grp.steps || [], maxT, x0, x1, y0, y1) + '" fill="none" stroke="' + color + '" stroke-width="2.2"/>';
       var st = grp.steps || [];
       for (var c = 0; c < st.length; c++) {
         if (st[c].censored > 0) {
@@ -4185,6 +4237,12 @@
     } else if (act === "continue-columns") {
       persistDataSourceQuietly();
       mc.stage = "question";
+      draw();
+    } else if (act === "to-columns") {
+      ++runSeq;
+      mc.running = false;
+      mc.stage = "columns";
+      mc.error = "";
       draw();
     } else if (act === "back-upload") {
       ++runSeq;
