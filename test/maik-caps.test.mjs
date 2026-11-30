@@ -103,7 +103,7 @@ test("recommend(): filters by capability, ranks ok before warn then smallest, ke
   const { M, ls } = load();
   const d8 = dev({ ramGB: 8 });
   const vis = M.recommend({ vision: true }, d8);
-  assert.deepEqual(vis.recommended.map((x) => x.id), ["maik-mxcore", "maik-neural", "maik-horizon"], "only packs with a projector, smallest first");
+  assert.deepEqual(vis.recommended.map((x) => x.id), ["maik-mxcore", "maik-clinical", "maik-neural", "maik-horizon"], "only packs with a projector, smallest first");
   assert.ok(vis.recommended.every((x) => x.level === "warn"), "vision on 8 GB is a warning on every pack");
   assert.ok(vis.unsuitable.some((x) => x.id === "bonsai-27b"), "Max is listed as unsuitable, not hidden");
   const json = M.recommend({ json: 2 }, d8);

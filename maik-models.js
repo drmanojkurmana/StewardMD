@@ -279,6 +279,43 @@
         sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
       }
     },
+    /* MAiK Clinical (2026-11-30): StewardMD's own fine-tune of MedGemma 1.5 4B (plan v2.4 stage 5, checkpoint 544 of run full2,
+     * LoRA merged into the base, GGUF with a medical importance matrix). Clean benchmark 63.8% vs base 62.2% (p=0.001), no
+     * significant loss on any test; ruler lookup-off 57.0 vs base 56.0. Like every 4B model it still makes confident closed-book
+     * slips (2026-11-30 smoke test: wrong malaria first-line, wrong mitral INR range), so answers stay grounded and checked against
+     * the Knowledge Base exactly as for MxCore. Weights are ours, so they live on OUR R2 bucket (models.stewardmd.in), never HF.
+     * Vision: the fine-tune never touched the vision tower, so the base MedGemma projector is reused unchanged.
+     * A Q4_K_M build for 6 GB phones is already on R2 (maik/maik-medgemma-ck544-Q4_K_M.gguf, 2489894048 bytes, sha256
+     * 8d0513aebfa2901d2241ae17dc6b2737bd6819d11a3e651c0368711d1cfd153b) but is NOT offered yet: being 928 bytes smaller than
+     * MxCore it would silently become every user's "smallest pack that can see" (test/maik-policy.test.mjs). */
+    "maik-clinical": {
+      label: "MAiK Clinical",
+      actual: "MaiK Clinical 4B (StewardMD fine-tune of MedGemma 1.5 4B, Q5_K_M)",
+      draft: DRAFT_GEMMA3,
+      tier: 1,
+      own: true,
+      note: "StewardMD's own fine-tune of MedGemma 1.5 4B. Higher exam accuracy than MxCore, answers checked against the Knowledge Base. Testing build.",
+      guide: {
+        speed: 2, medical: 3, general: 1,
+        bestFor: "Clinical and exam questions when you want the most accurate 4B pack.",
+        why: "MedGemma 1.5 4B tuned by StewardMD on exam reasoning and guideline passages, held at higher precision.",
+        pick: "Testing build: compare it with MxCore on your own questions. Expect 30 to 50 seconds per answer. Check figures against the Knowledge Base."
+      },
+      nCtx: 4096,
+      nPredict: 512,
+      files: [{
+        name: "maik-medgemma-ck544-Q5_K_M.gguf",
+        url: R2 + "/maik-medgemma-ck544-Q5_K_M.gguf",
+        bytes: 2829698208,   // exact
+        sha256: "d972947ac9fa887065a4fa8a40a900655d12b49f773d052f8951caa7ab053753"   // VERIFIED against the complete file before upload
+      }],
+      vision: {
+        name: "mmproj-medgemma-1.5-4b-F16.gguf",
+        url: HF + "/unsloth/medgemma-1.5-4b-it-GGUF/resolve/main/mmproj-F16.gguf?download=true",
+        bytes: 851252224,
+        sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
+      }
+    },
     "maik-neural": {
       // LABS (audit T27, 2026-09-25): still downloadable, shown under the picker's collapsed "Labs"
       // group rather than beside the recommended packs.
@@ -564,6 +601,7 @@
   var CAPS = {
     "maik-lite":         { medical: true,  kb: true,  json: 2, reasoning: 1, ramGB: 6,  kvGBat4k: 0.47, lang: [] },
     "maik-mxcore":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
+    "maik-clinical":     { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-neural":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-horizon":      { medical: false, kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [],
                            warn8: "On an 8 GB phone this pack needs the increased-memory entitlement and is unloaded whenever you switch apps." },
