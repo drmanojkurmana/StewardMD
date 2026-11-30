@@ -354,5 +354,30 @@ describe("format check route", { concurrency: false, skip: SKIP }, () => {
     assert.equal(byId(crCheck.checks, "required_sections").status, "pass", JSON.stringify(crCheck.checks));
     assert.equal(byId(crCheck.checks, "keywords").status, "pass");
     assert.match(byId(crCheck.checks, "reporting_checklist").detail, /CARE/);
+
+    // Cross-Sectional Survey & Master Chart Study map to STROBE, and a combined Declarations section satisfies all four declaration requirements
+    for (const st of ["Cross-Sectional Survey", "Cross-Sectional / Master Chart Study"]) {
+      const xsRes = await call(env, "POST", "v1/projects", "tok-alice", { title: "Sleep Survey", studyType: st });
+      const xsPid = xsRes.project.id;
+      const mvId = "mv_" + st.replace(/[^a-z0-9]/gi, "_").toLowerCase();
+      sql(env).prepare("INSERT INTO research_manuscript_versions (id,project_id,version,title,status,references_json,created_by,created_ts) VALUES (?,?,1,?,'draft','[]','u-alice',?)")
+        .run(mvId, xsPid, "Sleep quality and screen time among medical students: a cross-sectional study", now);
+      [
+        ["abstract", "Abstract", "Background: Sleep issues are common. Methods: 400 medical students surveyed. Results: Poor sleep prevalence was 53.0%. Conclusion: Screen hygiene may help."],
+        ["keywords", "Keywords", "Sleep Quality; Medical Students; Cross-Sectional Studies; Screen Time"],
+        ["introduction", "Introduction", "Medical students experience poor sleep."],
+        ["methods", "Methods", "A cross-sectional survey was conducted."],
+        ["results", "Results", "Of 400 students, 212 had poor sleep."],
+        ["discussion", "Discussion", "Findings align with prior surveys."],
+        ["declarations", "Declarations", "Ethics approval and consent to participate: IEC approved. Funding: None. Competing interests: None declared. Availability of data and materials: De-identified data available on request."],
+      ].forEach((s, i) => {
+        sql(env).prepare("INSERT INTO research_manuscript_sections (version_id,section_id,heading,level,text,sort_order,updated_by,updated_ts) VALUES (?,?,?,1,?,?, 'u-alice',?)")
+          .run(mvId, s[0], s[1], s[2], i, now);
+      });
+      const xsCheck = await call(env, "GET", "v1/projects/" + xsPid + "/format-check?journal=bmj_open", "tok-alice");
+      assert.equal(xsCheck.http, 200, JSON.stringify(xsCheck));
+      assert.equal(byId(xsCheck.checks, "required_sections").status, "pass", st + ": " + JSON.stringify(xsCheck.checks));
+      assert.match(byId(xsCheck.checks, "reporting_checklist").detail, /STROBE/);
+    }
   });
 });

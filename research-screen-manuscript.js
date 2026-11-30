@@ -73,7 +73,7 @@
 
   var EXTRA_SECTION_META = {
     title: { label: "Title Page", hint: "Concise title with study design or 'a case report'." },
-    keywords: { label: "Keywords", hint: "3 to 6 medical index terms including Case Report." },
+    keywords: { label: "Keywords", hint: "3 to 6 medical index terms for database indexing." },
     casePresentation: { label: "Case Presentation", hint: "De-identified patient story, examination, labs, imaging, and course." },
     timeline: { label: "Timeline", hint: "Chronological events from presentation to follow-up." },
     conclusion: { label: "Conclusion", hint: "Main clinical takeaway." },
@@ -95,6 +95,7 @@
       t.indexOf("trial") >= 0 && t.indexOf("trials") < 0 ||
       t.indexOf("master") >= 0 || t.indexOf("observational") >= 0 ||
       t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0 ||
+      t.indexOf("survey") >= 0 ||
       t.indexOf("thesis") >= 0;
   }
 
@@ -3525,6 +3526,18 @@
       var keys = Object.keys(secs);
       for (var k = 0; k < keys.length; k++) {
         list.push({ id: keys[k], heading: keys[k].charAt(0).toUpperCase() + keys[k].slice(1), text: secs[keys[k]] });
+      }
+    }
+    if (Array.isArray(d.keywords) && d.keywords.length) {
+      var hasKwSec = false;
+      for (var kci = 0; kci < list.length; kci++) {
+        if (list[kci] && String(list[kci].id || "").toLowerCase() === "keywords" && String(list[kci].text || "").trim()) {
+          hasKwSec = true;
+          break;
+        }
+      }
+      if (!hasKwSec) {
+        list.push({ id: "keywords", heading: "Keywords", text: d.keywords.join("; ") });
       }
     }
     if (Array.isArray(d.references) && d.references.length) {

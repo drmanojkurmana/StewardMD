@@ -45,6 +45,10 @@ test("checklist picker uses protocol and publication keys", function () {
   assert.equal(SMD.checklistFor({ studyType: "Case-control study" }, "publication"), "strobe");
   assert.equal(SMD.checklistFor({ studyType: "Cohort study" }, "protocol"), "none");
   assert.equal(SMD.checklistFor({ studyType: "Cohort study" }, "publication"), "strobe");
+  assert.equal(SMD.checklistFor({ studyType: "Cross-Sectional Survey" }, "protocol"), "none");
+  assert.equal(SMD.checklistFor({ studyType: "Cross-Sectional Survey" }, "publication"), "strobe");
+  assert.ok(journey("Cross-Sectional Survey").indexOf("iec") >= 0);
+  assert.ok(journey("Cross-Sectional Survey").indexOf("masterchart") > journey("Cross-Sectional Survey").indexOf("iec"));
   assert.equal(SMD.checklistFor({ studyType: "Randomized Controlled Trial" }, "protocol"), "spirit");
   assert.equal(SMD.checklistFor({ studyType: "Randomized Controlled Trial" }, "publication"), "consort");
   assert.equal(contracts.CHECKLISTS["case-report"].note, "SCARE for surgical case reports");

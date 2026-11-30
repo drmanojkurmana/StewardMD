@@ -1633,7 +1633,7 @@
       "#researchMD .rmd-topbar-proj-title { margin: 0; font: 600 16px var(--rmd-f); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
       "#researchMD .rmd-topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 0 1 auto; min-width: 0; max-width: 100%; }",
       "#researchMD .rmd-phone-seg { display: none; background: var(--rmd-fill); padding: 3px; border-bottom: 1px solid var(--rmd-line); }",
-      "#researchMD .rmd-seg-btn { flex: 1; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px; border-radius: 6px; cursor: pointer; }",
+      "#researchMD .rmd-seg-btn { flex: 1; min-height: 44px; box-sizing: border-box; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px; border-radius: 6px; cursor: pointer; }",
       "#researchMD .rmd-seg-btn.rmd-seg-active { background: var(--rmd-panel); color: var(--rmd-ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }",
       "#researchMD .rmd-split-layout { display: flex; flex: 1; min-height: 0; overflow: hidden; }",
       "#researchMD .rmd-pane-left { flex: 0 0 42%; border-right: 1px solid var(--rmd-line); display: flex; flex-direction: column; overflow-y: auto; background: var(--rmd-panel); min-width: 320px; }",
@@ -2015,7 +2015,7 @@
       "#researchMD .rmd-format-check-label { font: 600 13.5px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-format-check-detail { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); line-height: 1.4; }",
       "#researchMD .rmd-shell-footer { display: flex; justify-content: center; padding: 10px 16px 14px; }",
-      "#researchMD .rmd-footer-feedback { background: none; border: none; padding: 6px 10px; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; cursor: pointer; }",
+      "#researchMD .rmd-footer-feedback { background: none; border: none; padding: 10px 14px; min-height: 44px; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; cursor: pointer; }",
       "#researchMD .rmd-feedback-card { max-width: 480px; }",
       "#researchMD .rmd-feedback-note { font: 400 13px var(--rmd-f); color: var(--rmd-mut); margin: 8px 0; }",
       "#researchMD .rmd-feedback-text { width: 100%; box-sizing: border-box; font: 400 14px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 10px; resize: vertical; }",
@@ -2041,7 +2041,7 @@
       "#researchMD .rmd-tut-why { margin: 0 0 8px; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); line-height: 1.4; }",
       "#researchMD .rmd-tut-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }",
       "#researchMD .rmd-tut-actions .rmd-btn { min-height: 44px; }",
-      "#researchMD .rmd-tut-def { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 400 12px var(--rmd-f); color: var(--rmd-mut); margin-left: auto; cursor: pointer; }",
+      "#researchMD .rmd-tut-def { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; box-sizing: border-box; padding: 4px 2px; font: 400 12px var(--rmd-f); color: var(--rmd-mut); margin-left: auto; cursor: pointer; }",
       "#researchMD .rmd-tut-how-tip { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--rmd-fill); border: 1px solid var(--rmd-line); font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-tut-how-tip[hidden] { display: none; }",
       "#researchMD .rmd-tut-how-tip p { margin: 3px 0; }",
@@ -2496,6 +2496,9 @@
       if (moreOpen) {
         var moreTabs = [];
         if (isObservationalDesign(proj)) moreTabs.push("strobe");
+        if (journey.indexOf("iec") < 0 && (isObservationalDesign(proj) || String((proj && proj.studyType) || "").toLowerCase().indexOf("master chart") >= 0)) {
+          moreTabs.push("iec");
+        }
         for (var a = 0; a < ADVANCED_TABS.length; a++) moreTabs.push(ADVANCED_TABS[a]);
         h.push('<nav class="rmd-shell-tabs rmd-shell-tabs-more" aria-label="More tools">');
         for (var mt = 0; mt < moreTabs.length; mt++) {
@@ -2558,7 +2561,10 @@
     for (var i = 0; i < tabBtns.length; i++) {
       tabBtns[i].onclick = function () {
         var name = this.getAttribute("data-rmd-tab");
-        if (name && name !== currentScreen) navigate(name, {});
+        if (name && name !== currentScreen) {
+          moreOpen = false;
+          navigate(name, {});
+        }
       };
     }
 
@@ -3056,6 +3062,9 @@
     var t;
     if (steps) return copySteps(steps);
     t = ((project && project.studyType) || "").toLowerCase();
+    if (t.indexOf("survey") >= 0 && t.indexOf("synthesis") < 0) {
+      return ["plan", "protocol", "iec", "masterchart", "manuscript", "checklist", "ready"];
+    }
     if (t.indexOf("master chart") >= 0 || t.indexOf("masterchart") >= 0 ||
         t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0) {
       return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];
@@ -3082,6 +3091,7 @@
       return which || "none";
     }
     t = ((project && project.studyType) || "").toLowerCase();
+    if (step === "protocol") return "none";
     if (t.indexOf("thesis") >= 0) return preferredChecklist(project && (project.serverId || project.id)) || "strobe";
     if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0 || t.indexOf("diagnostic") >= 0) return "strobe";
     return "prisma2020";
@@ -3574,7 +3584,8 @@
       }
     } catch (e) {}
     var readyStudyKey = studyKey(proj);
-    var defaultJournalId = (readyStudyKey === "case-report" || readyStudyKey === "case-series") ? "jpgm" : "jama";
+    var isPrimaryObs = isObservationalDesign(proj) || t.indexOf("master chart") >= 0 || t.indexOf("masterchart") >= 0 || t.indexOf("survey") >= 0;
+    var defaultJournalId = (readyStudyKey === "case-report" || readyStudyKey === "case-series") ? "jpgm" : (isPrimaryObs ? "bmj_open" : "jama");
     var targetJournal = proj.targetJournal || proj.journalId || proj.journal || (thesisRec && thesisRec.journal && (thesisRec.journal.id || (thesisRec.journal.custom ? "custom" : "default"))) || defaultJournalId;
     var targetJournalName = proj.targetJournalName || proj.journalName || (thesisRec && thesisRec.journal && (thesisRec.journal.shortName || thesisRec.journal.name)) || "";
     /* Wait for any in-flight thesis section save before checking word count and
@@ -3588,7 +3599,8 @@
       var reqs = [
         SMD.api.request("GET", base + "/checklist-snapshot").catch(softFail),
         SMD.api.request("GET", "/v1/checklists/" + gid).catch(function () { return null; }),
-        SMD.api.request("GET", "/v1/journals").catch(function () { return null; })
+        SMD.api.request("GET", "/v1/journals").catch(function () { return null; }),
+        SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; })
       ];
       if (manRes && manRes.manuscript) {
         reqs.push(SMD.api.request("GET", base + "/format-check?journal=" + encodeURIComponent(targetJournal)).catch(function () { return null; }));
@@ -3603,8 +3615,33 @@
       var man = manRes && manRes.manuscript;
       var snap = res[0] && (res[0].snapshot || res[0]);
       var checklist = res[1] && (res[1].checklist || res[1]);
-      var journalsRes = res[2] || null;
-      var formatCheck = res[3] || null;
+      var journalsSeed = res[2] || null;
+      var journalsCat = res[3] || null;
+      var formatCheck = res[4] || null;
+      var mergedById = {};
+      var mergedList = [];
+      var catArr = (journalsCat && Array.isArray(journalsCat.journals)) ? journalsCat.journals : [];
+      var seedArr = (journalsSeed && Array.isArray(journalsSeed.journals)) ? journalsSeed.journals : [];
+      var jmi, jmo, jidKey;
+      for (jmi = 0; jmi < seedArr.length; jmi++) {
+        jmo = seedArr[jmi];
+        if (!jmo || !jmo.id) continue;
+        mergedById[jmo.id] = Object.assign({}, jmo);
+      }
+      for (jmi = 0; jmi < catArr.length; jmi++) {
+        jmo = catArr[jmi];
+        if (!jmo || !jmo.id) continue;
+        jidKey = jmo.id;
+        mergedById[jidKey] = Object.assign({}, mergedById[jidKey] || {}, jmo);
+      }
+      for (jidKey in mergedById) {
+        if (Object.prototype.hasOwnProperty.call(mergedById, jidKey)) mergedList.push(mergedById[jidKey]);
+      }
+      mergedList.sort(function (a, b) {
+        var an = String(a.name || a.id || ""), bn = String(b.name || b.id || "");
+        return an < bn ? -1 : (an > bn ? 1 : 0);
+      });
+      var journalsRes = { journals: mergedList };
       var approved = !!man && (man.status === "approved" || man.status === "locked" || (man.approval && man.approval.status === "approved"));
       var counts = null;
       if (G.SMD_RESEARCH_CHECKLIST && checklist && snap) {
@@ -3616,7 +3653,9 @@
       var checklistApproved = !!snapshotChecklistApproval(snap, gid);
       var checklistDone = checklistApproved || (counts ? (counts.missing === 0 && counts.partial === 0) : false);
       var typeKey = studyKey(proj);
-      var isReview = t.indexOf("thesis") >= 0 ? gid === "prisma2020" : (typeKey !== "case-report" && typeKey !== "case-series" && typeKey !== "case-control" && typeKey !== "rct" && typeKey !== "cohort");
+      var isReview = t.indexOf("thesis") >= 0
+        ? gid === "prisma2020"
+        : (!isPrimaryObs && typeKey !== "case-report" && typeKey !== "case-series" && typeKey !== "case-control" && typeKey !== "rct" && typeKey !== "cohort");
       var flowDone = !isReview || !!(snap && snap.prisma && snap.prisma.studiesIncluded > 0);
       var items = [
         { done: approved, yes: "The manuscript is approved by a clinician.", no: "The manuscript still needs clinician approval.", screen: "manuscript" },
@@ -3836,9 +3875,13 @@
         h += '    </select>';
         if (selectedJObj) {
           var jMeta = [];
+          var mainLim = (selectedJObj.wordLimits && selectedJObj.wordLimits.main) || selectedJObj.wordLimit;
+          var absLim = (selectedJObj.wordLimits && selectedJObj.wordLimits.abstract) || selectedJObj.abstractWordLimit;
           if (selectedJObj.indexedPubMed) jMeta.push("PubMed-indexed");
-          if (selectedJObj.apcNote) jMeta.push(selectedJObj.apcNote);
-          if (selectedJObj.wordLimits && selectedJObj.wordLimits.main) jMeta.push("Main limit: " + selectedJObj.wordLimits.main + " words");
+          if (selectedJObj.noFee === true) jMeta.push("No publication fee");
+          else if (selectedJObj.apcNote) jMeta.push(selectedJObj.apcNote);
+          if (mainLim) jMeta.push("Main limit: " + mainLim + " words");
+          if (absLim) jMeta.push("Abstract limit: " + absLim + " words");
           if (selectedJObj.referenceStyle) jMeta.push("Refs: " + selectedJObj.referenceStyle);
           if (jMeta.length) h += '<p class="rmd-muted" style="margin:4px 0 0;font-size:12px;">' + esc(jMeta.join(" · ")) + '</p>';
         }
