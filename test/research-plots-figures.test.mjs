@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import PLOTS from "../research-plots.js";
 import ENGINE from "../research-engine.js";
 import STATS from "../research-stats.js";
+import ROC_VIEW from "../research-roc-view.js";
 
 function assertWellFormedSvg(svgStr) {
   assert.ok(typeof svgStr === "string" && svgStr.length > 0);
@@ -452,4 +453,68 @@ test("linear regression stores complete-case predictor values aligned with the r
   for (let i = 0; i < res.n; i++) {
     assert.ok(Math.abs(res.fitted[i] + res.residuals[i] - res.response[i]) < 1e-12);
   }
+});
+
+test("forestSvg and ROC svg honour custom title, axis labels, palette, fontSize, decimals, width, and height", () => {
+  const run = ENGINE.run({
+    measure: "MD",
+    model: "random_dl",
+    test: "wald",
+    level: 0.95,
+    studies: [
+      { id: "s1", verified: true, yi: -1.2, se: 0.3 },
+      { id: "s2", verified: true, yi: -0.4, se: 0.25 }
+    ]
+  });
+  const fSvg = PLOTS.forestSvg(run, {
+    title: "Custom Meta Title",
+    xLabel: "Mean difference (mmHg)",
+    palette: "colourblind",
+    fontSize: 14,
+    decimals: 3,
+    width: 780,
+    height: 360
+  });
+  assertWellFormedSvg(fSvg);
+  assert.match(fSvg, /Custom Meta Title/);
+  assert.match(fSvg, /Mean difference \(mmHg\)/);
+  assert.match(fSvg, /#0072B2/);
+  assert.match(fSvg, /font-size: 14px/);
+  assert.match(fSvg, /-1\.200/);
+  assert.match(fSvg, /viewBox="0 0 780 360"/);
+
+  const rocRes = {
+    truth: "dx",
+    positiveLevel: "case",
+    negativeLevel: "control",
+    tests: [{
+      name: "biomarker",
+      auc: 0.842,
+      sensitivities: [0, 0.7, 1],
+      specificities: [1, 0.85, 0],
+      best: { sensitivity: 0.7, specificity: 0.85, threshold: 4.5, positiveWhen: "above" }
+    }]
+  };
+  const defRoc = ROC_VIEW.svg(rocRes);
+  assertWellFormedSvg(defRoc);
+  assert.match(defRoc, /viewBox="0 0 520 330"/);
+  const custRoc = ROC_VIEW.svg(rocRes, {
+    figOpts: {
+      title: "Diagnostic ROC",
+      xLabel: "False positive rate",
+      yLabel: "True positive rate",
+      palette: "greyscale",
+      fontSize: 13,
+      decimals: 3,
+      width: 600,
+      height: 380
+    }
+  });
+  assertWellFormedSvg(custRoc);
+  assert.match(custRoc, /Diagnostic ROC/);
+  assert.match(custRoc, /False positive rate/);
+  assert.match(custRoc, /True positive rate/);
+  assert.match(custRoc, /#111111/);
+  assert.match(custRoc, /AUC 0\.842/);
+  assert.match(custRoc, /viewBox="0 0 600 380"/);
 });

@@ -375,22 +375,24 @@
     }
 
     // SVG Coordinate layout
-    var totalWidth = opts.width || 960;
+    var totalWidth = Math.max(640, Number(opts.width) || 960);
     var rowHeight = opts.rowHeight || 28;
     var topPadding = opts.topPadding || 65;
+    var hasXLabel = !!(opts.xLabel);
     var hasPI = predLo != null && predHi != null;
     var hasHet = !!(run.heterogeneity);
     var hasBetween = !!betweenTest;
-    var bottomPadding = 90 + (hasPI ? 24 : 0) + (hasHet ? 24 : 0) + (hasBetween ? 22 : 0);
+    var bottomPadding = 90 + (hasXLabel ? 18 : 0) + (hasPI ? 24 : 0) + (hasHet ? 24 : 0) + (hasBetween ? 22 : 0);
     var totalHeight = opts.height || (topPadding + (items.length * rowHeight) + bottomPadding);
 
+    var compact = totalWidth < 820;
     var colStudyX = 15;
-    var colDataX = 215;
-    var colEffectX = 365;
+    var colDataX = compact ? 165 : 215;
+    var colEffectX = compact ? 285 : 365;
     var colWeightX = totalWidth - 18;
     var plotRight = colWeightX - 68;
-    var plotLeft = 510;
-    var plotWidth = plotRight - plotLeft;
+    var plotLeft = compact ? 420 : 510;
+    var plotWidth = Math.max(60, plotRight - plotLeft);
 
     function xCoord(val) {
       if (val == null || !isFinite(val)) return plotLeft + plotWidth / 2;
@@ -567,7 +569,7 @@
       var tv = ticks[u];
       var tx = xCoord(tv);
       svg.push('  <line x1="' + tx + '" y1="' + axisY + '" x2="' + tx + '" y2="' + (axisY + 4) + '" class="rf-axis-line" />');
-      var tickLabel = isRatio ? (tv >= 1 ? tv.toFixed(0) : (tv >= 0.1 ? tv.toFixed(1) : tv.toFixed(2))) : tv.toFixed(1);
+      var tickLabel = isRatio ? (tv >= 1 ? tv.toFixed(0) : (tv >= 0.1 ? tv.toFixed(1) : tv.toFixed(2))) : tv.toFixed(opts.decimals != null ? decimals : 1);
       svg.push('  <text x="' + tx + '" y="' + (axisY + 16) + '" class="rf-text rf-mono" text-anchor="middle" font-size="' + (fontSize - 1.5) + '">' + esc(tickLabel) + '</text>');
     }
 
@@ -576,11 +578,15 @@
     var favorsRight = (opts.labels && opts.labels.favorsRight) || opts.favorsRight || "Favors Control";
     svg.push('  <text x="' + (plotLeft + 10) + '" y="' + (axisY + 34) + '" class="rf-text" font-size="10.5" fill="' + colors.muted + '">&larr; ' + esc(favorsLeft) + '</text>');
     svg.push('  <text x="' + (plotRight - 10) + '" y="' + (axisY + 34) + '" class="rf-text" font-size="10.5" fill="' + colors.muted + '" text-anchor="end">' + esc(favorsRight) + ' &rarr;</text>');
+    if (hasXLabel) {
+      svg.push('  <text x="' + (plotLeft + plotWidth / 2) + '" y="' + (axisY + 50) + '" class="rf-text rf-bold" font-size="' + fontSize + '" text-anchor="middle">' + esc(opts.xLabel) + '</text>');
+    }
 
     // Heterogeneity details
+    var hetOffset = hasXLabel ? 18 : 0;
     if (hasHet) {
       var het = run.heterogeneity;
-      var hetY = axisY + 48;
+      var hetY = axisY + 48 + hetOffset;
       var hetParts = [];
       if (het.tau2 != null) hetParts.push("Tau2 = " + fmtNum(het.tau2, 3));
       if (het.q != null) hetParts.push("Q = " + fmtNum(het.q, 2) + " (p = " + fmtNum(het.p, 3) + ")");
@@ -590,7 +596,7 @@
     }
     if (hasBetween) {
       var bt = betweenTest;
-      var btY = axisY + 48 + (hasHet ? 18 : 0);
+      var btY = axisY + 48 + hetOffset + (hasHet ? 18 : 0);
       var btStr = "Test for subgroup differences: Q = " + fmtNum(bt.q, 2) + " (df = " + bt.df + ", p = " + fmtNum(bt.p, 3) + ")";
       svg.push('  <text x="' + colStudyX + '" y="' + btY + '" class="rf-text" font-size="' + (fontSize - 1) + '" fill="' + colors.muted + '">' + esc(btStr) + '</text>');
     }

@@ -593,6 +593,50 @@ try {
   ok(baujatExports.png300 && baujatExports.png600 && baujatExports.svg && baujatExports.tiff && baujatExports.pdf,
     'Baujat plot exports cleanly to PNG (300/600 dpi), SVG, TIFF, and PDF');
 
+  // 9b. Figure customisation controls (title, axis labels, palette, font size, decimals, width/height)
+  const customRunCheck = await ev(`(()=>{
+    const det = document.querySelector('[data-rmd="run-fig-custom"]');
+    if (!det) return { ok: false, reason: 'missing' };
+    det.open = true;
+    const set = (attr, val, evName) => {
+      const el = det.querySelector('[data-rmd="' + attr + '"]');
+      if (!el) return false;
+      el.value = val;
+      el.dispatchEvent(new Event(evName || 'input', { bubbles: true }));
+      return true;
+    };
+    const r = det.querySelector('.rmd-fig-custom-toggle').getBoundingClientRect();
+    const okSet = set('fig-opt-title', 'BCG Trial Summary') &&
+      set('fig-opt-xlabel', 'Relative Risk (log)') &&
+      set('fig-opt-palette', 'colourblind', 'change') &&
+      set('fig-opt-fontsize', '14', 'change') &&
+      set('fig-opt-decimals', '3', 'change') &&
+      set('fig-opt-width', '1100') &&
+      set('fig-opt-height', '680');
+    const fSvg = document.querySelector('svg.rmd-forest-svg');
+    const bSvg = document.querySelector('svg.rmd-baujat-svg');
+    const fTxt = fSvg ? fSvg.outerHTML : '';
+    const bTxt = bSvg ? bSvg.outerHTML : '';
+    const applied = okSet &&
+      fTxt.indexOf('BCG Trial Summary') >= 0 &&
+      fTxt.indexOf('Relative Risk (log)') >= 0 &&
+      fTxt.indexOf('#0072B2') >= 0 &&
+      fTxt.indexOf('font-size: 14px') >= 0 &&
+      fTxt.indexOf('width="1100"') >= 0 &&
+      fTxt.indexOf('height="680"') >= 0 &&
+      bTxt.indexOf('#0072B2') >= 0;
+    const resetBtn = det.querySelector('[data-rmd="fig-opt-reset"]');
+    if (resetBtn) resetBtn.click();
+    const afterReset = (document.querySelector('svg.rmd-forest-svg') || {}).outerHTML || '';
+    det.open = false;
+    return {
+      ok: applied && r.height >= 44 && afterReset.indexOf('BCG Trial Summary') < 0,
+      toggleH: r.height,
+      applied
+    };
+  })()`);
+  ok(customRunCheck.ok, 'Run screen figure customisation updates Forest and Baujat SVGs live and resets cleanly (' + JSON.stringify(customRunCheck) + ')');
+
   const shareCancelQuiet = await ev(`(async()=>{
     window.Capacitor = {
       isNativePlatform: function () { return true; },

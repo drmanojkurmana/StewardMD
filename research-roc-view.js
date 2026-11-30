@@ -96,26 +96,53 @@
     return pts;
   }
 
+  var ROC_PALETTES = {
+    default: COLORS,
+    greyscale: ["#111111", "#525252", "#737373", "#a3a3a3"],
+    colourblind: ["#0072B2", "#E69F00", "#009E73", "#CC79A7"]
+  };
+
+  function rocPalette(name) {
+    var n = String(name || "default").toLowerCase();
+    if (n === "colorblind" || n === "color-blind" || n === "colourblind-safe") n = "colourblind";
+    if (n === "grey" || n === "grayscale" || n === "greyscale") n = "greyscale";
+    return ROC_PALETTES[n] || COLORS;
+  }
+
   function svg(result, h) {
     var H = helpers(h);
-    var x0 = 54, x1 = 330, y0 = 14, y1 = 290;
+    var opts = (h && h.figOpts) || {};
+    var width = Number(opts.width) >= 360 ? Math.round(Number(opts.width)) : 520;
+    var height = Number(opts.height) >= 240 ? Math.round(Number(opts.height)) : 330;
+    var fontSize = Number(opts.fontSize) >= 8 && Number(opts.fontSize) <= 20 ? Number(opts.fontSize) : 11;
+    var tickSize = Math.max(8, fontSize - 1);
+    var decimals = opts.decimals != null && isFinite(Number(opts.decimals)) ? Math.max(0, Math.min(6, Number(opts.decimals))) : 2;
+    var pal = rocPalette(opts.palette);
+    var titleTxt = opts.title ? String(opts.title) : "";
+    var xLabel = opts.xLabel ? String(opts.xLabel) : "1 - specificity (false positive rate)";
+    var yLabel = opts.yLabel ? String(opts.yLabel) : "Sensitivity";
+    var y0 = titleTxt ? 32 : 14;
+    var x0 = 54, x1 = Math.max(200, width - 190), y1 = Math.max(120, height - 40);
     var w = x1 - x0, hgt = y1 - y0;
-    var out = '<svg class="rmd-mc-roc" viewBox="0 0 520 330" role="img" aria-label="ROC curve: sensitivity against 1 minus specificity">';
+    var out = '<svg class="rmd-mc-roc" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" role="img" aria-label="ROC curve: sensitivity against 1 minus specificity">';
+    if (titleTxt) {
+      out += '<text x="' + x0 + '" y="20" font-size="' + (fontSize + 2) + '" font-weight="600" fill="var(--rmd-ink, currentColor)">' + H.esc(titleTxt) + '</text>';
+    }
     var i, k, g;
     for (i = 0; i <= 4; i++) {
       var gx = x0 + (i / 4) * w, gy = y1 - (i / 4) * hgt;
       out += '<line x1="' + gx.toFixed(1) + '" y1="' + y0 + '" x2="' + gx.toFixed(1) + '" y2="' + y1 + '" stroke="var(--rmd-line)" stroke-width="0.5" opacity="0.5"/>';
       out += '<line x1="' + x0 + '" y1="' + gy.toFixed(1) + '" x2="' + x1 + '" y2="' + gy.toFixed(1) + '" stroke="var(--rmd-line)" stroke-width="0.5" opacity="0.5"/>';
-      out += '<text x="' + gx.toFixed(1) + '" y="' + (y1 + 14) + '" font-size="10" text-anchor="middle" fill="var(--rmd-mut)">' + H.fmt(i / 4, 2) + '</text>';
-      out += '<text x="' + (x0 - 6) + '" y="' + (gy + 3).toFixed(1) + '" font-size="10" text-anchor="end" fill="var(--rmd-mut)">' + H.fmt(i / 4, 2) + '</text>';
+      out += '<text x="' + gx.toFixed(1) + '" y="' + (y1 + 14) + '" font-size="' + tickSize + '" text-anchor="middle" fill="var(--rmd-mut)">' + H.fmt(i / 4, decimals) + '</text>';
+      out += '<text x="' + (x0 - 6) + '" y="' + (gy + 3).toFixed(1) + '" font-size="' + tickSize + '" text-anchor="end" fill="var(--rmd-mut)">' + H.fmt(i / 4, decimals) + '</text>';
     }
     out += '<line x1="' + x0 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="var(--rmd-mut)" stroke-width="1" stroke-dasharray="4 4"/>';
     out += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + hgt + '" fill="none" stroke="var(--rmd-line)" stroke-width="1"/>';
-    out += '<text x="' + ((x0 + x1) / 2) + '" y="' + (y1 + 30) + '" font-size="11" text-anchor="middle" fill="var(--rmd-mut)">1 - specificity (false positive rate)</text>';
-    out += '<text x="14" y="' + ((y0 + y1) / 2) + '" font-size="11" text-anchor="middle" fill="var(--rmd-mut)" transform="rotate(-90 14 ' + ((y0 + y1) / 2) + ')">Sensitivity</text>';
+    out += '<text x="' + ((x0 + x1) / 2) + '" y="' + (y1 + 30) + '" font-size="' + fontSize + '" text-anchor="middle" fill="var(--rmd-mut)">' + H.esc(xLabel) + '</text>';
+    out += '<text x="14" y="' + ((y0 + y1) / 2) + '" font-size="' + fontSize + '" text-anchor="middle" fill="var(--rmd-mut)" transform="rotate(-90 14 ' + ((y0 + y1) / 2) + ')">' + H.esc(yLabel) + '</text>';
     for (g = 0; g < result.tests.length; g++) {
       var t = result.tests[g];
-      var color = COLORS[g % COLORS.length];
+      var color = pal[g % pal.length];
       var pts = curvePoints(t), d = "";
       for (k = 0; k < pts.length; k++) {
         d += (k ? "L" : "M") + (x0 + pts[k][0] * w).toFixed(1) + " " + (y1 - pts[k][1] * hgt).toFixed(1);
@@ -126,15 +153,17 @@
         out += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="4.5" fill="' + color + '" stroke="var(--rmd-panel)" stroke-width="1.5"/>';
       }
       var ly = y0 + 10 + g * 34;
-      out += '<line x1="346" y1="' + ly + '" x2="366" y2="' + ly + '" stroke="' + color + '" stroke-width="3"/>';
-      out += '<text x="372" y="' + (ly + 4) + '" font-size="11" fill="var(--rmd-ink, currentColor)">' + H.esc(shorten(H.colLabel(t.name), 20)) + '</text>';
-      out += '<text x="372" y="' + (ly + 18) + '" font-size="10" fill="var(--rmd-mut)">AUC ' + H.fmt(t.auc, 2) + '</text>';
+      var legX = x1 + 16;
+      out += '<line x1="' + legX + '" y1="' + ly + '" x2="' + (legX + 20) + '" y2="' + ly + '" stroke="' + color + '" stroke-width="3"/>';
+      out += '<text x="' + (legX + 26) + '" y="' + (ly + 4) + '" font-size="' + fontSize + '" fill="var(--rmd-ink, currentColor)">' + H.esc(shorten(H.colLabel(t.name), 20)) + '</text>';
+      out += '<text x="' + (legX + 26) + '" y="' + (ly + 18) + '" font-size="' + tickSize + '" fill="var(--rmd-mut)">AUC ' + H.fmt(t.auc, decimals) + '</text>';
     }
     var ny = y0 + 10 + result.tests.length * 34;
-    out += '<line x1="346" y1="' + ny + '" x2="366" y2="' + ny + '" stroke="var(--rmd-mut)" stroke-width="1" stroke-dasharray="4 4"/>';
-    out += '<text x="372" y="' + (ny + 4) + '" font-size="10" fill="var(--rmd-mut)">Chance (AUC 0.50)</text>';
-    out += '<circle cx="356" cy="' + (ny + 22) + '" r="4.5" fill="var(--rmd-mut)"/>';
-    out += '<text x="372" y="' + (ny + 26) + '" font-size="10" fill="var(--rmd-mut)">Best cut-off</text>';
+    var legX0 = x1 + 16;
+    out += '<line x1="' + legX0 + '" y1="' + ny + '" x2="' + (legX0 + 20) + '" y2="' + ny + '" stroke="var(--rmd-mut)" stroke-width="1" stroke-dasharray="4 4"/>';
+    out += '<text x="' + (legX0 + 26) + '" y="' + (ny + 4) + '" font-size="' + tickSize + '" fill="var(--rmd-mut)">Chance (AUC 0.50)</text>';
+    out += '<circle cx="' + (legX0 + 10) + '" cy="' + (ny + 22) + '" r="4.5" fill="var(--rmd-mut)"/>';
+    out += '<text x="' + (legX0 + 26) + '" y="' + (ny + 26) + '" font-size="' + tickSize + '" fill="var(--rmd-mut)">Best cut-off</text>';
     out += "</svg>";
     return out;
   }
