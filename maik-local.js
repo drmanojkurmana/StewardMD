@@ -1212,6 +1212,33 @@
     var s = String(t || ""), refs = (s.match(/\b\d{3,4}[tf]?\b(?!\s*(?:mg|mcg|µg|g|ml|l|mmol|meq|iu|units?|%|kg|cells|\/|mm|cm|mosm))/gi) || []).length;
     return refs >= 6 && refs >= s.length / 120;
   }
+  /* What offline MaiK is doing, for the answer bubble (owner 2026-11-30: "confirm the user it is using the book or its memory").
+   * home.js listens for "maik:local-status": {stage: "searching"} then {stage: "grounded", passages: n, guide: bool}. */
+  function localStatus(d) {
+    try { if (typeof window !== "undefined" && window.dispatchEvent && typeof CustomEvent === "function") window.dispatchEvent(new CustomEvent("maik:local-status", { detail: d })); } catch (e) {}
+  }
+  /* Offline MaiK first (owner 2026-11-30): while an on-device answer runs, pause decorative CSS animations and playing videos so the
+   * phone's GPU, memory and battery go to the model. The answer's own orb keeps moving. Restored when the answer settles. */
+  var _busyN = 0, _pausedVideos = [];
+  function localBusy(on) {
+    try {
+      var d = document, b = d && d.body;
+      if (!b) return;
+      if (!d.getElementById("maik-local-busy-css")) {
+        var st = d.createElement("style"); st.id = "maik-local-busy-css";
+        st.textContent = "body.maik-local-busy *:not(.maik-buffer):not(.maik-buffer *){animation-play-state:paused!important}";
+        d.head.appendChild(st);
+      }
+      _busyN = Math.max(0, _busyN + (on ? 1 : -1));
+      b.classList.toggle("maik-local-busy", _busyN > 0);
+      if (_busyN > 0 && on) {
+        Array.prototype.forEach.call(d.querySelectorAll("video"), function (v) { if (!v.paused) { try { v.pause(); _pausedVideos.push(v); } catch (e) {} } });
+      } else if (_busyN === 0) {
+        _pausedVideos.splice(0).forEach(function (v) { try { if (v.isConnected) v.play().catch(function () {}); } catch (e) {} });
+      }
+    } catch (e) {}
+  }
+
   /* Background book warm-up (owner 2026-11-30): parse + index the offline book (and load its meaning vectors) once, at app
    * start or when an on-device pack is picked, so the first question does not pay the build. Only when MaiK answers on this
    * phone with a pack that reads the book; cloud users never hold the book in memory. Never rejects. */
@@ -1688,6 +1715,8 @@
     // terms were lost, and a null result showed the regenerated answer unchecked; the blank-answer
     // retry skipped retrieval altogether. opts._grounding carries the first attempt's passages
     // (null = deliberately ungrounded, the no-coverage retry).
+    var _willSearch = !(opts && opts._grounding !== undefined) && !images.length && !(opts && opts._ungrounded) && !isGreeting(pkg && pkg.question);
+    if (_willSearch && ragEligible(packId)) localStatus({ stage: "searching" });
     var groundingP = (opts && opts._grounding !== undefined) ? Promise.resolve(opts._grounding)
       : (images.length || (opts && opts._ungrounded) || isGreeting(pkg && pkg.question)) ? Promise.resolve(null)
       // pkg goes in so expansionTerms() can mine RAG #1's own vocabulary. It is read HERE, before
@@ -1696,6 +1725,10 @@
           .then(function (r) { return withCurated(r[0], pkg, packId, r[1], r[2], r[3]); });
 
     return groundingP.then(function (grounding) {
+    if (_willSearch && ragEligible(packId)) {
+      var _n = (grounding && grounding.passages && grounding.passages.length) || 0, _K = (typeof window !== "undefined") && window.SMD_MAIK_KB_STORE;
+      localStatus({ stage: "grounded", passages: _n, guide: !!(_K && _K.GUIDE) });
+    }
     /** The claim-check options, shared by the live stream view and the final check. */
     function groundOpts(nerDrugs) {
       return {
@@ -3320,5 +3353,15 @@
   };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   API.warmBook = warmBook;
+  if (typeof API.answer === "function") {
+    var _answer = API.answer;
+    API.answer = function () {
+      localBusy(true);
+      var p;
+      try { p = _answer.apply(this, arguments); } catch (e) { localBusy(false); throw e; }
+      Promise.resolve(p).then(function () { localBusy(false); }, function () { localBusy(false); });
+      return p;
+    };
+  }
   if (typeof window !== "undefined") window.SMD_MAIK_LOCAL = API;
 })();

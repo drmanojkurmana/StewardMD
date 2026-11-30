@@ -287,6 +287,21 @@
 
   var _book = null;
   var _loading = null;
+  var _err = null;   // last load failure, shown on the pack card so a failed book is never silent (owner 2026-11-30)
+  /* Read the whole book. The 155 MB guideline book through Filesystem.readFile crosses the native bridge as one string; reading
+   * the file through the WebView's own file URL (the same convertFileSrc + fetch KardiQ X uses) avoids that copy. readFile stays
+   * the fallback. encoding "utf8" is REQUIRED there: readFile defaults to base64 (found live 2026-09-03). */
+  function readBookText(F) {
+    var c = cap();
+    var viaUrl = (c && c.convertFileSrc && F && F.getUri)
+      ? F.getUri({ path: relPath(), directory: DIR }).then(function (u) {
+          return fetch(c.convertFileSrc(u.uri)).then(function (r) { if (!r.ok) throw new Error("file " + r.status); return r.text(); });
+        })
+      : Promise.reject(new Error("no file url"));
+    return viaUrl.then(function (t) { if (!t) throw new Error("empty"); return t; }).catch(function () {
+      return F.readFile({ path: relPath(), directory: DIR, encoding: "utf8" }).then(function (r) { return r.data; });
+    });
+  }
   /** Load (downloading first if needed) and build the BM25 index ONCE per app session.
    *
    * History, all live on the owner's iPhone, 2026-09-03: the first version cached the Book
@@ -307,12 +322,11 @@
     if (_book) return Promise.resolve(_book);
     if (_loading) return _loading;
     setTimeout(emit, 0);   // listeners (the pack card's "Preparing the offline book") see loading() flip on
+    _err = null;
     _loading = ensure(onProgress).then(function () {
-      // encoding REQUIRED: readFile defaults to base64 (as used deliberately in ensure()'s sha
-      // check above), so without this every line failed JSON.parse silently and the book built
-      // with zero rows - found live, 2026-09-03, the same night as the base64-chunking crash.
-      return F.readFile({ path: relPath(), directory: DIR, encoding: "utf8" });
-    }).then(function (r) {
+      return readBookText(F);
+    }).then(function (text) {
+      var r = { data: text };
       var lines = r.data.split("\n"), rows = [];
       for (var i = 0; i < lines.length; i++) {
         if (!lines[i]) continue;
@@ -351,7 +365,7 @@
       _book = book; _loading = null; emit();
       return _book;
     }, function (e) {
-      _loading = null; emit();
+      _loading = null; _err = String((e && e.message) || e).slice(0, 120); emit();
       throw e;
     });
     return _loading;
@@ -365,8 +379,9 @@
   }
   function ready() { return !!_book; }
   function loading() { return !!_loading; }
+  function lastError() { return _err; }
 
   return { installedCached: installedCached, installed: installed, ensure: ensure, state: state,
-           subscribe: subscribe, loadBook: loadBook, warm: warm, ready: ready, loading: loading, BYTES: BYTES, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL,
+           subscribe: subscribe, loadBook: loadBook, warm: warm, ready: ready, loading: loading, lastError: lastError, BYTES: BYTES, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL,
            GUIDE: BOOK === BOOKS.guide1, GUIDE_NAME: BOOKS.guide1.name, FLAG_GUIDE: FLAG_GUIDE };
 });

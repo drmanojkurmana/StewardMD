@@ -8420,6 +8420,19 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           try { think.innerHTML = maikBufferHTML(s[1], "maik-thinking"); scroll(); } catch (e) {}
         }, s[0]));
       });
+      // Offline MaiK says whether it is reading the book or answering from memory (owner 2026-11-30).
+      var _bookStatus = function (ev) {
+        var d = (ev && ev.detail) || {};
+        if (_maikDone || _streamStarted) { window.removeEventListener("maik:local-status", _bookStatus); return; }
+        var t = d.stage === "searching" ? "MaiK is going through your offline book"
+          : d.stage === "grounded" ? (d.passages ? "Found " + d.passages + " passage" + (d.passages === 1 ? "" : "s") + " in your " + (d.guide ? "guidelines and textbooks" : "offline book") + ". Writing the answer"
+            : "Nothing on this in your offline book. MaiK is answering from its own knowledge") : "";
+        if (!t) return;
+        _clearStages();   // the book status replaces the timed reassurance lines
+        try { think.innerHTML = maikBufferHTML(t, "maik-thinking"); scroll(); } catch (e) {}
+      };
+      window.addEventListener("maik:local-status", _bookStatus);
+      setTimeout(function () { window.removeEventListener("maik:local-status", _bookStatus); }, 180000);
       _armTO();
       // Native only (web is already fast). Resumed in the cleanup below + a 25s safety timer, so
       // Firestore is never left offline even if the chain dies. buildPackage uses the on-device KB
