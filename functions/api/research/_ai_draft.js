@@ -122,7 +122,7 @@ const MAX_OUT = {
   consent_form: 2000,
   ctri_fields: 2000,
   publication_consent: 2000,
-  case_report_draft: 3600,
+  case_report_draft: 4500,
   manuscript_draft: 4000,
   manuscript_expand: 4000,
 };
@@ -1375,7 +1375,7 @@ function caseReportDraft(parsed) {
   const title = cleanCaseSecText(sec.title, 500);
   const abstract = cleanCaseSecText(sec.abstract, 4000);
   const introduction = cleanCaseSecText(sec.introduction, 4000);
-  const casePresentation = cleanCaseSecText(sec.casePresentation || sec.presentation || sec.case_presentation, 8000);
+  const casePresentation = cleanCaseSecText(sec.casePresentation || sec.presentation || sec.case_presentation || sec.caseSeries || sec.case_series || sec.cases, 10000);
   const timeline = cleanCaseSecText(sec.timeline, 4000);
   const discussion = cleanCaseSecText(sec.discussion, 8000);
   const conclusion = cleanCaseSecText(sec.conclusion, 4000);
@@ -2986,13 +2986,22 @@ export async function aiDraft(ctx, projectId, body) {
       "\nIncludes images: " + includesImages;
   } else if (task === "case_report_draft") {
     const caseText = typeof input.caseText === "string" ? input.caseText : "";
+    const isCaseSeries = /case[\s_-]?series/i.test(String(project.study_type || "")) ||
+      /case[\s_-]?series/i.test(String(input.articleType || "")) ||
+      (/\bPatient\s+1\b/i.test(caseText) && /\bPatient\s+2\b/i.test(caseText));
     caseReportDraftOpt = await resolveAiDraftOption(db, input);
     const crDir = DRAFT_OPTIONS && typeof DRAFT_OPTIONS.buildAskMaikDirectives === "function"
       ? DRAFT_OPTIONS.buildAskMaikDirectives(caseReportDraftOpt, { isCaseReport: true })
       : { lengthRule: "", journalRule: "" };
-    system = "You draft a clinical case report manuscript from de-identified case notes following CARE guidelines. " +
-      "Return ONLY JSON {sections:{title, keywords, abstract, introduction, casePresentation, timeline, discussion, conclusion, patientPerspective, learningPoints}}. " +
-      "keywords must be an array of 3 to 6 short medical terms including 'Case Report'. " +
+    system = (isCaseSeries
+      ? ("You draft a clinical case series manuscript from de-identified multi-patient case notes following CARE/case-series reporting standards. " +
+        "Return ONLY JSON {sections:{title, keywords, abstract, introduction, casePresentation, timeline, discussion, conclusion, patientPerspective, learningPoints}}. " +
+        "title must identify the series as a Case Series. keywords must be an array of 3 to 6 short medical terms including 'Case Series'. " +
+        "casePresentation must present every patient in the series clearly (individual patient summaries plus a concise markdown summary table comparing demographics, key investigations, treatment, and outcomes across all patients) as well as any series-level summary counts. " +
+        "timeline must summarize chronological Day N events across the patients in the series. ")
+      : ("You draft a clinical case report manuscript from de-identified case notes following CARE guidelines. " +
+        "Return ONLY JSON {sections:{title, keywords, abstract, introduction, casePresentation, timeline, discussion, conclusion, patientPerspective, learningPoints}}. " +
+        "keywords must be an array of 3 to 6 short medical terms including 'Case Report'. ")) +
       "learningPoints must be an array of strings. patientPerspective is a string or empty string ''. " +
       "Include all clinical findings, investigation values, dates/Day N timeline events, and follow-up details present in the case notes. " +
       "Do not invent facts, numbers, dates, patient names, hospital numbers, citations, authors, DOIs, or PMIDs, and never emit placeholder tokens such as [@key]. " +
@@ -3000,6 +3009,7 @@ export async function aiDraft(ctx, projectId, body) {
       (crDir.lengthRule ? " " + crDir.lengthRule : "") +
       (crDir.journalRule ? " " + crDir.journalRule : "");
     prompt = "Project title: " + (project.title || "") +
+      (isCaseSeries ? "\nStudy design: Case Series" : "") +
       (caseReportDraftOpt.journalSpec ? "\nTarget journal: " + (caseReportDraftOpt.journalSpec.name || caseReportDraftOpt.journalId) +
         (caseReportDraftOpt.articleType ? " (" + caseReportDraftOpt.articleType + ")" : "") : "") +
       "\nCase notes:\n" + caseText;

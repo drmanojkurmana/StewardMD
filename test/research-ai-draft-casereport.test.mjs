@@ -313,4 +313,39 @@ describe("case report AI drafts and consent", { concurrency: false, skip: SKIP }
     assert.equal(res.error.code, "phi_blocked");
     assert.equal(llm.calls.length, 0, "LLM was not called");
   });
+
+  test("case_report_draft uses Case Series CARE prompt when studyType is case_series or multi-patient notes", async () => {
+    const env = freshEnv();
+    fundWallet(env, "alice@example.com", 50);
+    const proj = await makeProject(env, "case_series");
+    await call(env, "POST", "v1/projects/" + proj.id + "/publication-consent", "tok-alice", {
+      writtenConsentObtained: true, manuscriptSeen: true, confirmedDate: "2026-10-25"
+    });
+    resetLlm(async () => JSON.stringify({
+      sections: {
+        title: "Scrub Typhus Presenting with Acute Pancreatitis: A Five-Patient Case Series",
+        keywords: ["Scrub typhus", "Acute pancreatitis", "Case Series"],
+        abstract: "Background: Scrub typhus rarely causes acute pancreatitis.",
+        introduction: "Introduction text.",
+        casePresentation: "Patient 1 through Patient 5 presented with fever and epigastric pain.",
+        timeline: "Day 0 admission through Day 21 follow-up.",
+        discussion: "Early doxycycline led to rapid recovery.",
+        conclusion: "Consider scrub typhus in endemic acute pancreatitis.",
+        patientPerspective: "Patients reported relief with conservative therapy.",
+        learningPoints: ["Examine for eschar in febrile pancreatitis."]
+      }
+    }));
+    const res = await call(env, "POST", "v1/projects/" + proj.id + "/ai-draft", "tok-alice", {
+      task: "case_report_draft",
+      input: {
+        articleType: "Case Series",
+        caseText: "Patient 1:\nAge: 28 Sex: Male\n\nPatient 2:\nAge: 35 Sex: Female"
+      }
+    });
+    assert.equal(res.http, 200, JSON.stringify(res));
+    assert.ok(llm.calls.length === 1);
+    assert.match(llm.calls[0].parts[0].text, /case series/i);
+    assert.match(llm.calls[0].parts[0].text, /Patient 2/);
+    assert.ok(res.draft.sections.keywords.includes("Case Series"));
+  });
 });

@@ -422,3 +422,37 @@ test("PRISMA RoB deduplicates identical assessor rows and STROBE Discussion alia
   assert.equal(byNum(discFilled, "19").status, "auto");
   assert.equal(byNum(discFilled, "22").status, "partial", "Funding should not be falsely marked auto from Discussion");
 });
+
+test("CARE checklist matches section aliases and honors snapshot.manual entries for non-manual items", function () {
+  const careReal = JSON.parse(readFileSync(new URL("../data/research-checklists/care.json", import.meta.url), "utf8"));
+  const snap = {
+    manuscript: {
+      title: "Acute acalculous cholecystitis in dengue: a case report",
+      sections: [
+        { heading: "Abstract", text: "Background: Dengue can mimic surgical abdomen." },
+        { heading: "Keywords", text: "Dengue fever; Acute acalculous cholecystitis; Case Report" },
+        { heading: "Introduction", text: "Dengue rarely causes concurrent cholecystitis and pancreatitis." },
+        { heading: "Case Presentation", text: "A 22-year-old man presented with fever and pain." },
+        { heading: "Timeline", text: "Day 0 admission; Day 7 discharge." },
+        { heading: "Discussion", text: "Conservative care avoided surgery." }
+      ]
+    },
+    checklistManual: {
+      care: {
+        "4a": "22-year-old male student, de-identified.",
+        "7b": "No diagnostic difficulties occurred.",
+        "11": "Patient reported relief after recovery.",
+        "12a": "Written consent obtained.",
+        "12b": "Consent signed 2026-10-26 and retained."
+      }
+    }
+  };
+  const filled = CHECK.fill(careReal, snap);
+  assert.equal(byNum(filled, "1b").status, "auto");
+  assert.equal(byNum(filled, "3a").status, "auto");
+  assert.equal(byNum(filled, "10c").pointer.section, "Discussion");
+  assert.equal(byNum(filled, "7b").status, "manual");
+  assert.equal(byNum(filled, "7b").filled, "No diagnostic difficulties occurred.");
+  assert.equal(filled.counts.partial, 0, JSON.stringify(filled.items.filter((x) => x.status === "partial")));
+  assert.equal(filled.counts.missing, 0);
+});
