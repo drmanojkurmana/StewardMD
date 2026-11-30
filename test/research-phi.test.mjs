@@ -142,4 +142,27 @@ describe("research-phi de-identification engine", () => {
     assert.ok(!missing.includes("5.30"), "does not flag 5.30 because 5.3 is in source");
     assert.ok(!missing.includes("1"), "does not flag 1 because 1 is in source");
   });
+
+  test("prepareCaseText preserves followup, presentingDate, and Day N milestones", () => {
+    const cf = {
+      age: 22,
+      sex: "Male",
+      presentingDate: "2026-10-05",
+      presentingComplaint: "Fever and abdominal pain.",
+      diagnosisDate: "2026-10-06",
+      diagnosis: "Dengue pancreatitis.",
+      treatmentDate: "2026-10-06",
+      treatment: "Supportive fluids.",
+      outcomeDate: "2026-10-12",
+      outcome: "Discharged well.",
+      followupDate: "2026-10-26",
+      followup: "Asymptomatic at 2-week visit."
+    };
+    const res = RMDPhi.prepareCaseText(cf);
+    assert.equal(res.blocked, false);
+    assert.ok(res.text.includes("Follow-up (Day 21): Asymptomatic at 2-week visit."), "followup included with Day N");
+    assert.ok(res.text.includes("Day 0: Presentation"), "presentingDate mapped to Day 0");
+    assert.ok(res.text.includes("Day 7: Outcome"), "outcomeDate mapped to Day 7");
+    assert.ok(res.text.includes("Day 21: Follow-up"), "followupDate mapped to Day 21");
+  });
 });

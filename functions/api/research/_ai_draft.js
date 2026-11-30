@@ -122,7 +122,7 @@ const MAX_OUT = {
   consent_form: 2000,
   ctri_fields: 2000,
   publication_consent: 2000,
-  case_report_draft: 2500,
+  case_report_draft: 3600,
   manuscript_draft: 4000,
   manuscript_expand: 4000,
 };
@@ -1365,20 +1365,31 @@ function publicationConsentDraft(parsed, requestedLang) {
   };
 }
 
+function cleanCaseSecText(s, maxLen) {
+  return noEmDash(asText(s, maxLen)).replace(/\s*\[@[A-Za-z0-9_:-]+\]/g, "").trim();
+}
+
 function caseReportDraft(parsed) {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
   const sec = parsed.sections && typeof parsed.sections === "object" && !Array.isArray(parsed.sections) ? parsed.sections : parsed;
-  const title = noEmDash(asText(sec.title, 500));
-  const abstract = noEmDash(asText(sec.abstract, 4000));
-  const introduction = noEmDash(asText(sec.introduction, 4000));
-  const casePresentation = noEmDash(asText(sec.casePresentation || sec.presentation || sec.case_presentation, 8000));
-  const timeline = noEmDash(asText(sec.timeline, 4000));
-  const discussion = noEmDash(asText(sec.discussion, 8000));
-  const conclusion = noEmDash(asText(sec.conclusion, 4000));
-  const patientPerspective = noEmDash(asText(sec.patientPerspective || sec.perspective || "", 2000));
+  const title = cleanCaseSecText(sec.title, 500);
+  const abstract = cleanCaseSecText(sec.abstract, 4000);
+  const introduction = cleanCaseSecText(sec.introduction, 4000);
+  const casePresentation = cleanCaseSecText(sec.casePresentation || sec.presentation || sec.case_presentation, 8000);
+  const timeline = cleanCaseSecText(sec.timeline, 4000);
+  const discussion = cleanCaseSecText(sec.discussion, 8000);
+  const conclusion = cleanCaseSecText(sec.conclusion, 4000);
+  const patientPerspective = cleanCaseSecText(sec.patientPerspective || sec.perspective || "", 2000);
+  let keywords = [];
+  const rawKw = sec.keywords || parsed.keywords;
+  if (Array.isArray(rawKw)) {
+    keywords = rawKw.map((k) => cleanCaseSecText(k, 80)).filter(Boolean).slice(0, 6);
+  } else if (typeof rawKw === "string" && rawKw.trim()) {
+    keywords = rawKw.split(/[;,]/).map((k) => cleanCaseSecText(k, 80)).filter(Boolean).slice(0, 6);
+  }
   let learningPoints = [];
   if (Array.isArray(sec.learningPoints || sec.learning_points)) {
-    learningPoints = (sec.learningPoints || sec.learning_points).map((lp) => noEmDash(asText(lp, 500))).filter(Boolean);
+    learningPoints = (sec.learningPoints || sec.learning_points).map((lp) => cleanCaseSecText(lp, 500)).filter(Boolean);
   }
   if (!title || !abstract || !introduction || !casePresentation || !discussion || !conclusion) {
     return null;
@@ -1386,6 +1397,7 @@ function caseReportDraft(parsed) {
   return {
     sections: {
       title,
+      keywords,
       abstract,
       introduction,
       casePresentation,
@@ -2976,13 +2988,15 @@ export async function aiDraft(ctx, projectId, body) {
     const caseText = typeof input.caseText === "string" ? input.caseText : "";
     caseReportDraftOpt = await resolveAiDraftOption(db, input);
     const crDir = DRAFT_OPTIONS && typeof DRAFT_OPTIONS.buildAskMaikDirectives === "function"
-      ? DRAFT_OPTIONS.buildAskMaikDirectives(caseReportDraftOpt, {})
+      ? DRAFT_OPTIONS.buildAskMaikDirectives(caseReportDraftOpt, { isCaseReport: true })
       : { lengthRule: "", journalRule: "" };
     system = "You draft a clinical case report manuscript from de-identified case notes following CARE guidelines. " +
-      "Return ONLY JSON {sections:{title, abstract, introduction, casePresentation, timeline, discussion, conclusion, patientPerspective, learningPoints}}. " +
+      "Return ONLY JSON {sections:{title, keywords, abstract, introduction, casePresentation, timeline, discussion, conclusion, patientPerspective, learningPoints}}. " +
+      "keywords must be an array of 3 to 6 short medical terms including 'Case Report'. " +
       "learningPoints must be an array of strings. patientPerspective is a string or empty string ''. " +
-      "Do not invent facts, numbers, dates, patient names, or hospital numbers. " +
-      "All facts and numbers must come directly from the case text." +
+      "Include all clinical findings, investigation values, dates/Day N timeline events, and follow-up details present in the case notes. " +
+      "Do not invent facts, numbers, dates, patient names, hospital numbers, citations, authors, DOIs, or PMIDs, and never emit placeholder tokens such as [@key]. " +
+      "All clinical facts and numbers must come directly from the case text." +
       (crDir.lengthRule ? " " + crDir.lengthRule : "") +
       (crDir.journalRule ? " " + crDir.journalRule : "");
     prompt = "Project title: " + (project.title || "") +
