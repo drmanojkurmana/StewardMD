@@ -209,7 +209,7 @@ try {
     await click(`#smdPrep [data-act=answer][data-k="0"]`);
     ok(await until(`return !!document.querySelector(".pmp-cine video");`, 6000), "10 in a row: a celebration again");
     const film10 = await ev(`return PREP_MASCOT_PACK._pure.pickFilm(JSON.parse(localStorage.getItem("smd_mascot_${ID}")).films, 10).file;`);
-    ok(film10 !== film5, "and at 10 it is the bigger one (" + film10 + ", not " + film5 + ")");
+    ok(film10 !== film5, "and at 10 it is the next film (" + film10 + ", not " + film5 + ")");
     ok(await until(`return !document.querySelector(".pmp-cine");`, 14000), "it ends by itself");
     // gates: buddy Off, or reduced motion -> false (the caller shows its confetti)
     ok(await ev(`localStorage.setItem("smd_prep_buddy","0"); var r = PREP_MASCOT_PACK.celebrate(5); localStorage.removeItem("smd_prep_buddy"); return r;`) === false, "buddy Off: no celebration (confetti instead)");

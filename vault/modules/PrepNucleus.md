@@ -221,8 +221,8 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   correctness), lessons (`prep-lessons.js` score) and PrepReels (`prep-medigram.js`, `S.run`); the buddy's own power cue
   goes through it too and a second call while one plays is a no-op (one streak, one film). Plays only the SELECTED
   buddy's films, only when the buddy is on, never with reduced motion, only from the phone's copy (never fetched
-  mid-set); false = the caller's confetti. Manifest `cinemas: [{tier 5|10, ms, beats, webm, mp4}]`; `pickFilm` gives 5s
-  the tier-5 film(s) and rotates the tier-10 ones at 10, 20, 30. A haptic on arrival, then on `beats` read off the
+  mid-set); false = the caller's confetti. Manifest `cinemas: [{tier 5|10, ms, beats, webm, mp4}]`; `pickFilm`: every 5
+  the next film in manifest order, round and round (owner: "all four alternately"; tiers are ignored). A haptic on arrival, then on `beats` read off the
   video's own play position. Installing a new version reuses same-named cached files and deletes the old version's.
   Zenitsu v4: dash (tier 5) + three dragons (tier 10).
   **Celebrations (2026-11-29, owner: "power move when 5 are correct", "remove green screen, play on the MCQ screen"):**
