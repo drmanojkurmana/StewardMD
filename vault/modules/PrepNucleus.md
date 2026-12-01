@@ -215,6 +215,10 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   the size and the same Download and use / Use button. Settings > Study buddy has a Character row that opens the same
   sheet (`p-char`). Android back leaves the preview first. A new pack needs `preview.py` then
   `upload.mjs <dir> --only preview.webp` (or a full upload: it includes preview.webp when present).
+  **Sideways screens and Gojo's film (2026-12-01):** a fixed film can have versions of different shapes; `pickFilm(films,
+  n, wide)` gives a sideways screen (an iPad in landscape, `innerWidth > innerHeight`) the landscape one. Zenitsu v7
+  adds `fiveL` (landscape 5-streak, with sound). Gojo v4 has one film (Hollow Purple, landscape), so it plays at every
+  5 in a row (owner: "every 5, any streak, same video").
   **The 5-streak film (2026-12-01, owner: "only for first 5 correct, or five correct after breaking streak; with sound
   and high vibration"):** a manifest film with `at: 5` plays at exactly 5 in a row, every time (a broken streak counts
   from 0 again); the other films take turns at 10, 15, 20... (`pickFilm`). `sound: true` plays its own AAC track

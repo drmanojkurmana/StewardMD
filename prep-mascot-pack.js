@@ -17,9 +17,9 @@
 
   /* ================= pure ================= */
   var PACKS = {
-    gojo: { id: "gojo", name: "Gojo", sub: "Reacts to every answer. Hollow Purple on a perfect set.", version: 3, approxBytes: 20398854 },
+    gojo: { id: "gojo", name: "Gojo", sub: "Reacts to every answer. Hollow Purple, full screen, every 5 in a row.", version: 4, approxBytes: 20398854, filmBytes: 5656128 },
     tanjiro: { id: "tanjiro", name: "Tanjiro", sub: "Reacts to every answer. Water Breathing on a perfect set.", version: 2, approxBytes: 5190772 },
-    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "A new full-screen celebration every 5 in a row: Thunderclap and three thunder dragons.", version: 6, approxBytes: 31286756, filmBytes: 35379337 },
+    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "A new full-screen celebration every 5 in a row: Thunderclap and three thunder dragons.", version: 7, approxBytes: 31286756, filmBytes: 41292037 },
     inosuke: { id: "inosuke", name: "Inosuke", sub: "Reacts to every answer. Beast Breathing on a perfect set.", version: 2, approxBytes: 31451314 },
     giyu: { id: "giyu", name: "Giyu", sub: "Reacts to every answer. Water Dragon on a perfect set.", version: 2, approxBytes: 31888066 },
     rengoku: { id: "rengoku", name: "Rengoku", sub: "Reacts to every answer. Flame Breathing on a perfect set.", version: 2, approxBytes: 38498946 },
@@ -81,11 +81,14 @@
   /* pickFilm(films, n): which one plays at n in a row. A film with "at" plays at exactly that count, every time (owner
      2026-12-01: the "5 CORRECT STREAK" film at the first 5, and again at 5 after a broken streak). The others take
      turns at the other fives (owner: "all four alternately"): 10 the first, 15 the second, 20 the third... */
-  function pickFilm(films, n) {
+  // wide: the screen is sideways (an iPad in landscape): of a fixed film's versions, the one shaped like the screen
+  function pickFilm(films, n, wide) {
     if (!films || !films.length) return null;
-    for (var i = 0; i < films.length; i++) if (films[i].at && films[i].at === n) return films[i];
+    var fixed = films.filter(function (f) { return f.at && f.at === n; });
+    if (fixed.length) return fixed.filter(function (f) { return (f.w > f.h) === !!wide; })[0] || fixed[0];
     var rest = films.filter(function (f) { return !f.at; }); if (!rest.length) return null;
-    var skip = films.filter(function (f) { return f.at && f.at < n && f.at % 5 === 0; }).length;   // fives a fixed film took
+    var took = {}; films.forEach(function (f) { if (f.at && f.at < n && f.at % 5 === 0) took[f.at] = 1; });
+    var skip = Object.keys(took).length;   // fives a fixed film took (its versions count once)
     var k = Math.max(0, Math.round(n / 5) - 1 - skip);
     return rest[k % rest.length];
   }
@@ -207,7 +210,7 @@
     if (CEL || otherCele()) return true;   // true: the caller adds nothing either
     if (reduce || reducedMotion() || lsGet("smd_prep_buddy") === "0" || !canStore()) return false;
     var id = current(), r = PACKS[id] && rec(id);
-    var fm = r && r.films && pickFilm(r.films, n || 5);
+    var fm = r && r.films && pickFilm(r.films, n || 5, (G.innerWidth || 0) > (G.innerHeight || 0));
     // an older install's alpha video never plays on Apple (it drew a white wall on the iPad, owner 2026-12-01)
     if (!fm || (!fm.stacked && appleWV()) || (fm.stacked && !glOK())) return false;
     var url = packBase(id) + fm.file, me = CEL = { t: [] };

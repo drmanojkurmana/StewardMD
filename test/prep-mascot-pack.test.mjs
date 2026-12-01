@@ -81,6 +81,12 @@ test("which celebration plays at n in a row: the 5-streak film at every 5, the o
   // without a fixed film: all in turn from 5
   assert.deepEqual([5, 10, 15, 20, 25].map((n) => P.pickFilm(F.slice(0, 4), n).file), ["dash", "L", "A", "B", "dash"]);
   assert.equal(P.pickFilm([], 5), null);
+  // an iPad held sideways gets the landscape version of the 5-streak film; upright, the portrait one; the rotation is unchanged
+  const W = F.map((f) => Object.assign({ w: 720, h: 1280 }, f)).concat([{ file: "fiveL", at: 5, w: 1280, h: 720 }]);
+  assert.equal(P.pickFilm(W, 5, true).file, "fiveL"); assert.equal(P.pickFilm(W, 5, false).file, "five");
+  assert.deepEqual([10, 15, 20, 25, 30].map((n) => P.pickFilm(W, n, true).file), ["dash", "L", "A", "B", "dash"]);
+  // one film (Gojo): every 5, the same one
+  assert.deepEqual([5, 10, 15, 35].map((n) => P.pickFilm([{ file: "gojo" }], n).file), ["gojo", "gojo", "gojo", "gojo"]);
 });
 
 test("never two celebrations at once; 'You are the boss' only in a boss fight (owner 2026-12-01)", () => {
