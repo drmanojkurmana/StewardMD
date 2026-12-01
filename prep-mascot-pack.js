@@ -19,7 +19,7 @@
   var PACKS = {
     gojo: { id: "gojo", name: "Gojo", sub: "Reacts to every answer. Hollow Purple on a perfect set.", version: 3, approxBytes: 20398854 },
     tanjiro: { id: "tanjiro", name: "Tanjiro", sub: "Reacts to every answer. Water Breathing on a perfect set.", version: 2, approxBytes: 5190772 },
-    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "Reacts to every answer. Thunderclap and Flash, full screen, on 5 in a row.", version: 3, approxBytes: 38100000 },
+    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "Full-screen Thunderclap every 5 in a row, a thunder dragon every 10.", version: 4, approxBytes: 31286756, filmBytes: { webm: 50060583, mp4: 92669580 } },
     inosuke: { id: "inosuke", name: "Inosuke", sub: "Reacts to every answer. Beast Breathing on a perfect set.", version: 2, approxBytes: 31451314 },
     giyu: { id: "giyu", name: "Giyu", sub: "Reacts to every answer. Water Dragon on a perfect set.", version: 2, approxBytes: 31888066 },
     rengoku: { id: "rengoku", name: "Rengoku", sub: "Reacts to every answer. Flame Breathing on a perfect set.", version: 2, approxBytes: 38498946 },
@@ -34,7 +34,7 @@
   function cueAction(kind, n) {
     switch (kind) {
       case "right": case "back": case "pep": return "right";
-      // 5 in a row (and every streak milestone after): the power move, as a celebration (owner 2026-11-29)
+      // 5 in a row and every 5 after (10, 15, ...): the power move, as a celebration (owner 2026-11-29, 2026-12-01)
       case "streak": return n >= 5 ? "power" : "streak";
       case "redeem": return "streak";
       case "wrong": return "wrong";
@@ -57,7 +57,7 @@
   }
   // The frame (0-based) where an action's haptic lands: the manifest's beat, else the first held frame, else frame 1.
   function beatFrame(meta) { return ((meta && (meta.beat || (meta.hold && meta.hold[0]))) || 1) - 1; }
-  var PURE = { fmtMB: fmtMB, cueAction: cueAction, frameRect: frameRect, beatFrame: beatFrame, PACKS: PACKS };
+  var PURE = { fmtMB: fmtMB, cueAction: cueAction, frameRect: frameRect, beatFrame: beatFrame, pickFilm: pickFilm, PACKS: PACKS };
   if (typeof document === "undefined") { G.PREP_MASCOT_PACK = { _pure: PURE }; return; }
 
   /* ================= storage ================= */
@@ -66,10 +66,21 @@
   function packBase(id) { var p = PACKS[id]; return mediaBase() + "mascots/" + id + "/" + p.version + "/"; }
   // a pack's full-screen celebration (manifest "cinema"): HEVC + alpha on Apple's WebView, VP9 + alpha elsewhere; the
   // phone downloads only the one it plays
-  function cinemaOf(m) {
-    var c = m && m.cinema; if (!c) return null;
+  /* filmsOf(m): the pack's full-screen celebrations (manifest "cinemas": [{ tier: 5 | 10, ms, beats, webm, mp4 }]), each as
+     the one file this phone plays: HEVC + alpha on Apple's WebView, VP9 + alpha elsewhere. Only those are downloaded. */
+  function filmsOf(m) {
     var ua = (G.navigator && G.navigator.userAgent) || "", apple = /iPhone|iPad|iPod|Macintosh/.test(ua) && !/Android|Chrome|CriOS/.test(ua);
-    return apple ? c.mp4 : c.webm;
+    return ((m && m.cinemas) || []).map(function (c) { var f = apple ? c.mp4 : c.webm; return f ? { tier: c.tier, file: f.file, bytes: f.bytes, ms: c.ms, beats: c.beats } : null; }).filter(Boolean);
+  }
+  /* pickFilm(films, n): which one plays at n in a row (owner 2026-12-01: "for every 5 one video, for every 10 one
+     video"): 10, 20, 30... take the tier-10 films in turn, 5, 15, 25... the tier-5 ones in turn; a missing tier
+     borrows the other. */
+  function pickFilm(films, n) {
+    var t10 = films.filter(function (f) { return f.tier === 10; }), t5 = films.filter(function (f) { return f.tier !== 10; });
+    var ten = n >= 10 && n % 10 === 0, list = ten ? (t10.length ? t10 : t5) : (t5.length ? t5 : t10);
+    if (!list.length) return null;
+    var k = ten ? n / 10 - 1 : Math.floor(n / 10);
+    return list[((k % list.length) + list.length) % list.length];
   }
   function lsGet(k) { try { return G.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { if (v == null) G.localStorage.removeItem(k); else G.localStorage.setItem(k, v); } catch (e) {} }
@@ -86,10 +97,16 @@
     if (!PACKS[id]) return G.Promise.reject(new Error("unknown pack"));
     if (jobs[id] && !jobs[id].err && !jobs[id].done) { if (onProgress) jobs[id].ls.push(onProgress); return jobs[id].pr; }
     var j = jobs[id] = { p: 0, err: null, done: false, cancelled: false, ls: onProgress ? [onProgress] : [] };
-    var base = packBase(id), cache, man, got = 0, total = 1;
-    j.pr = G.caches.open(CACHE).then(function (c) { cache = c; return getJSON(base + "manifest.json"); }).then(function (m) {
+    var base = packBase(id), cache, man, got = 0, total = 1, older = {}, pre = mediaBase() + "mascots/" + id + "/";
+    j.pr = G.caches.open(CACHE).then(function (c) {
+      cache = c;
+      // a new version of a pack keeps most files (they are content-addressed): take those from the copy already on the
+      // phone instead of downloading them again
+      return c.keys().then(function (ks) { ks.forEach(function (rq) { if (rq.url.indexOf(pre) === 0 && rq.url.indexOf(base) !== 0) older[rq.url.split("/").pop()] = rq; }); }, function () {});
+    }).then(function () { return getJSON(base + "manifest.json"); }).then(function (m) {
       if (!m || m.id !== id || !m.actions || !m.actions.idle) throw new Error("bad manifest");
-      man = m; var cin = cinemaOf(m); total = (m.bytes || 1) + (cin ? cin.bytes : 0);
+      man = m; var cins = filmsOf(m); total = m.bytes || 1;
+      cins.forEach(function (c) { total += c.bytes; });
       var names = Object.keys(m.actions), k = 0;
       function one() {
         if (j.cancelled) return G.Promise.reject(new Error("cancelled"));
@@ -97,9 +114,12 @@
         var a = m.actions[names[k++]], url = base + a.file;
         return cache.match(url).then(function (hit) {
           if (hit) { got += a.bytes; j.p = got / total; emit(id); return one(); }
-          return G.fetch(url).then(function (r) {
+          var old = older[a.file];
+          return (old ? cache.match(old).then(function (r) { return r ? r.blob() : null; }, function () { return null; }) : G.Promise.resolve(null)).then(function (ob) {
+            return ob && ob.size === a.bytes ? ob : G.fetch(url).then(function (r) {
             if (!r.ok) throw new Error("http " + r.status);
             return r.blob();
+          });
           }).then(function (b) {
             if (b.size !== a.bytes || !/webp/.test(b.type || "image/webp")) throw new Error("size");
             if (j.cancelled) throw new Error("cancelled");
@@ -107,17 +127,25 @@
           }).then(function () { got += a.bytes; j.p = got / total; emit(id); return one(); });
         });
       }
-      return G.Promise.all([one(), one()]).then(function () {
+      function film(cin) {
         if (!cin || j.cancelled) return;
         var url = base + cin.file, type = /\.mp4$/.test(cin.file) ? "video/mp4" : "video/webm";
         return cache.match(url).then(function (hit) {
           if (hit) return;
+          var old = older[cin.file];
+          if (old) return cache.match(old).then(function (r) { return r && r.blob(); }).then(function (b) {
+            if (!b || b.size !== cin.bytes) throw new Error("size");
+            return cache.put(url, new G.Response(b, { headers: { "Content-Type": type } }));
+          });
           return G.fetch(url).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.blob(); }).then(function (b) {
             if (b.size !== cin.bytes) throw new Error("size");
             if (j.cancelled) throw new Error("cancelled");
             return cache.put(url, new G.Response(b, { headers: { "Content-Type": type } }));
           });
         }).then(function () { got += cin.bytes; j.p = got / total; emit(id); });
+      }
+      return G.Promise.all([one(), one()]).then(function () {
+        return cins.reduce(function (p, c) { return p.then(function () { return film(c); }); }, G.Promise.resolve());
       });
     }).then(function () {
       // the picker's thumbnail too, so after this one download nothing of the pack is ever fetched again
@@ -127,7 +155,10 @@
     }).then(function () {
       // ask the phone to keep the cache under storage pressure (best effort; refused or absent is fine)
       try { if (G.navigator.storage && G.navigator.storage.persist) G.navigator.storage.persist().then(null, function () {}); } catch (e) {}
-      lsSet("smd_mascot_" + id, JSON.stringify({ v: PACKS[id].version, bytes: man.bytes, at: Date.now() }));
+      var films = filmsOf(man).map(function (f) { return { tier: f.tier, file: f.file, ms: f.ms, beats: f.beats }; });
+      lsSet("smd_mascot_" + id, JSON.stringify({ v: PACKS[id].version, bytes: man.bytes, at: Date.now(), films: films }));
+      // the older versions' copies are not needed any more
+      cache.keys().then(function (ks) { ks.forEach(function (rq) { if (rq.url.indexOf(pre) === 0 && rq.url.indexOf(base) !== 0) cache.delete(rq); }); }, function () {});
       j.done = true; j.p = 1; emit(id); delete jobs[id];
       return man;
     }, function (e) {
@@ -149,6 +180,60 @@
       return c.keys().then(function (ks) { return G.Promise.all(ks.filter(function (rq) { return rq.url.indexOf(pre) === 0; }).map(function (rq) { return c.delete(rq); })); });
     });
   }
+
+  /* ================= celebration =================
+     celebrate(n, reduce) -> true when the selected buddy's full-screen celebration plays (owner 2026-11-29: "power move
+     when 5 are correct, remove green screen, play on the MCQ screen"; 2026-12-01: "with all 5 achievements, in every
+     module"). Called by every MCQ screen on 5, 10, 15... in a row (prep.js, prep-lessons.js, prep-medigram.js) and by the
+     corner buddy's power cue; false means the caller shows its own confetti. Only the selected buddy, only when the
+     buddy is on, never with reduced motion, and only from the phone's copy: nothing is fetched mid-set. While one plays
+     another call is a no-op that returns true, so one streak never plays twice. A tap skips it. */
+  var CEL = null;
+  function reducedMotion() { try { return !!(G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
+  function celebrate(n, reduce) {
+    if (CEL) return true;
+    if (reduce || reducedMotion() || lsGet("smd_prep_buddy") === "0" || !canStore()) return false;
+    var id = current(), r = PACKS[id] && rec(id);
+    var fm = r && r.films && pickFilm(r.films, n || 5);
+    if (!fm) return false;
+    var url = packBase(id) + fm.file, me = CEL = { t: [] };
+    // he arrives: buzz now, in the same moment as the answer (owner 2026-12-01: "haptics should vibrate when he arrives")
+    buzz();
+    function fail() { if (CEL === me) CEL = null; try { if (G.SMD_CELEBRATE && G.SMD_CELEBRATE.confetti) G.SMD_CELEBRATE.confetti({ count: 140, haptic: true }); } catch (e) {} }
+    G.caches.open(CACHE).then(function (k) { return k.match(url); }).then(function (res) { return res ? res.blob() : null; }).then(function (b) {
+      if (CEL !== me) return;
+      if (!b) return fail();
+      css();
+      var u = G.URL.createObjectURL(b), w = D.createElement("div"), v = D.createElement("video"), ended = false, beats = [];
+      w.className = "pmp-cine"; w.setAttribute("aria-hidden", "true");
+      v.muted = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.playsInline = true;
+      v.preload = "auto"; v.src = u; w.appendChild(v); D.body.appendChild(w); D.documentElement.classList.add("pmp-cine-on");
+      function end(bad) {
+        if (ended) return; ended = true;
+        me.t.forEach(G.clearTimeout); try { v.pause(); } catch (e) {}
+        if (w.parentNode) w.parentNode.removeChild(w); G.URL.revokeObjectURL(u);
+        D.documentElement.classList.remove("pmp-cine-on"); if (CEL === me) CEL = null;
+        if (bad) fail();
+      }
+      me.end = end;
+      v.addEventListener("ended", function () { end(false); });
+      v.addEventListener("error", function () { end(true); });
+      w.addEventListener("click", function () { end(false); });
+      // the strikes buzz on the video's own clock (its play position), so they land on the frame even when the phone
+      // starts it late; a timer ends it if the video never reports its end
+      beats = (fm.beats || []).slice(); me.t.push(G.setTimeout(function () { end(false); }, (fm.ms || 10000) + 4000));
+      function poll() {
+        if (ended) return;
+        var t = (v.currentTime || 0) * 1000;
+        while (beats.length && t >= beats[0]) { beats.shift(); buzz(); }
+        G.requestAnimationFrame ? G.requestAnimationFrame(poll) : G.setTimeout(poll, 33);
+      }
+      poll();
+      var p = v.play(); if (p && p.then) p.then(null, function () { end(true); });
+    }, fail);
+    return true;
+  }
+  function buzz() { if (D.hidden) return; try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.celebrate) G.SMD_HAPTICS.celebrate(); } catch (e) {} }
 
   /* ================= player ================= */
   var seq = 0, DECODE_PX = 24e6;   // ~96 MB of decoded atlases at most, besides idle
@@ -207,7 +292,7 @@
     /* Motion (owner 2026-11-29: "transitioning is so fake, looks sluggish"): the generator's frames are far apart, so each
        frame dissolves into the next on screen (fadeMs, at the display's rate) instead of cutting, a new action eases in
        over a longer fade, and each beat gives a small squash-and-stretch pop from his feet. */
-    var cur = null, prev = null, raf = 0, popT0 = -1e9, POP_MS = 420, cine = null;
+    var cur = null, prev = null, raf = 0, popT0 = -1e9, POP_MS = 420;
     function now() { return G.performance && G.performance.now ? G.performance.now() : Date.now(); }
     function draw(name, i, fadeMs) {
       return image(name).then(function (im) {
@@ -282,43 +367,12 @@
       play = { name: "sleep", i: from, beat: from, wake: true }; restart();   // the sheet's wake-up frames, then idle
       return true;
     }
-    /* The full-screen celebration: the pack's cinematic, keyed transparent, over the question screen itself. He steps out
-       of his corner while it plays; a tap skips it; haptics on its strikes. Without one (or with reduced motion) his
-       power atlas plays instead. */
-    function cinema() {
-      var c = cinemaOf(man); if (!c || reduce || cine) return false;
-      var url = base + c.file, me = cine = { t: [] };
-      G.caches.open(CACHE).then(function (k) { return k.match(url); }).then(function (r) { return r ? r.blob() : null; }).then(function (b) {
-        if (cine !== me || dead) return;
-        if (!b) { cine = null; start("power"); return; }
-        var u = G.URL.createObjectURL(b), w = D.createElement("div"), v = D.createElement("video");
-        w.className = "pmp-cine"; w.setAttribute("aria-hidden", "true");
-        v.muted = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.playsInline = true;
-        v.preload = "auto"; v.src = u; w.appendChild(v); D.body.appendChild(w); el.classList.add("cine");
-        var ended = false;
-        function end(fallback) {
-          if (ended) return; ended = true;
-          me.t.forEach(G.clearTimeout); try { v.pause(); } catch (e) {}
-          if (w.parentNode) w.parentNode.removeChild(w); G.URL.revokeObjectURL(u);
-          el.classList.remove("cine"); if (cine === me) cine = null;
-          if (!dead) { if (fallback) start("power"); else { play = null; loopI = 0; restart(); } }
-        }
-        me.end = end;
-        v.addEventListener("ended", function () { end(false); });
-        v.addEventListener("error", function () { end(true); });
-        w.addEventListener("click", function () { end(false); });
-        v.addEventListener("playing", function () {
-          if (me.t.length) return;
-          (man.cinema.beats || []).forEach(function (ms) { me.t.push(G.setTimeout(function () { if (!ended) beat("power"); }, ms)); });
-          me.t.push(G.setTimeout(function () { end(false); }, (man.cinema.ms || 10000) + 1500));   // never stuck on screen
-        });
-        var p = v.play(); if (p && p.then) p.then(null, function () { end(true); });
-      }, function () { if (cine === me) { cine = null; start("power"); } });
-      return true;
-    }
+    // The full-screen celebration is celebrate() below (one overlay for the whole app); he steps out of his corner by
+    // CSS while it plays. Without one (or with reduced motion) his power atlas plays instead.
+    function cinema() { return celebrate(0, reduce); }
     function onQuiz(kind, n) {
       if (!man) return;
-      if (cine) return;   // the celebration is never cut short
+      if (CEL) return;   // the celebration is never cut short
       if (wake() && kind !== "tense") return;
       if (kind === "tense") { n = n | 0; if (n === tens) return; tens = n; if (n) { play = null; loopI = 0; restart(); beat(n === 2 ? "panic" : "tense"); } return; }
       if (kind === "timeout") tens = 0;
@@ -369,14 +423,13 @@
       el: el,
       cue: function (kind, data) { try { if (kind === "quiz") onQuiz(data && data.kind, data && data.n); } catch (e) {} },
       state: function () {
-        return { style: id, face: cine ? "power" : play ? play.name : loopName(), cinema: !!cine, gesture: play ? play.name : "rest", mood: 0, hidden: hidden, reduce: reduce, tension: tens, sleepy: asleep ? 2 : 0, ready: !!man };
+        return { style: id, face: CEL ? "power" : play ? play.name : loopName(), cinema: !!CEL, gesture: play ? play.name : "rest", mood: 0, hidden: hidden, reduce: reduce, tension: tens, sleepy: asleep ? 2 : 0, ready: !!man };
       },
       setHidden: function (h) { setHidden(h, true); },
       beats: true,   // calls opts.onBeat on each action's beat frame (prep-buddy.js haptics)
       hold: function () {},
       leftAlone: function (ms) { lastInput = Date.now() - ms; },
       destroy: function () {
-        if (cine && cine.end) cine.end(false); cine = null;
         dead = true; if (timer) G.clearTimeout(timer); if (raf && G.cancelAnimationFrame) G.cancelAnimationFrame(raf);
         D.removeEventListener("pointerdown", onDocDown, true); G.removeEventListener("resize", onResize);
         Object.keys(imgs).forEach(drop);
@@ -387,9 +440,9 @@
 
   /* ================= picker (Menu > Study buddy) ================= */
   var CSS = ".pmp{position:absolute;inset:0;pointer-events:none}" +
-    ".pmp.cine .pmp-cv{opacity:0;transition:opacity 160ms ease}" +
+    ".pmp-cine-on .pmp .pmp-cv{opacity:0;transition:opacity 160ms ease}" +
     ".pmp-cine{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:transparent}" +
-    ".pmp-cine video{width:min(100vw,calc(100vh * 540 / 960));height:auto;max-height:100vh;background:transparent;pointer-events:none}" +
+    ".pmp-cine video{width:100vw;height:100vh;object-fit:contain;background:transparent;pointer-events:none}" +
     ".pmp-cv{position:absolute;pointer-events:none}" +
     ".pmp-hit{position:absolute;inset:-4px;pointer-events:auto;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
     ".pmp-tab{display:none;position:absolute;right:0;bottom:8px;width:22px;height:40px;border:1px solid var(--pn-edge,#d5dde6);border-right:0;border-radius:10px 0 0 10px;background:var(--pn-card,#fff);color:var(--pn-mut,#556079);font:700 15px/1 system-ui,sans-serif;pointer-events:auto;padding:0}" +
@@ -456,7 +509,9 @@
       var p = PACKS[id], r = rec(id);
       name = p.name; sub = p.sub;
       th = ready(id) ? '<img alt="" decoding="async">' : '<img alt="" src="' + esc(packBase(id) + "thumb.webp") + '" decoding="async" onerror="this.style.visibility=\'hidden\'">';
-      size = fmtMB(r ? r.bytes : p.approxBytes);
+      // before the download: the atlases plus the celebration films in the format this phone takes
+      var fb = p.filmBytes ? (filmsOf({ cinemas: [{ webm: { file: "w", bytes: p.filmBytes.webm }, mp4: { file: "m", bytes: p.filmBytes.mp4 } }] })[0] || {}).bytes || 0 : 0;
+      size = fmtMB(r ? r.bytes + (r.films ? fb : 0) : p.approxBytes + fb);
       if (j && !j.err) { st = Math.round(j.p * 100) + "%"; bar = '<span class="pmp-bar" role="progressbar" aria-label="Downloading ' + esc(name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(j.p * 100) + '"><i style="width:' + (j.p * 100).toFixed(1) + '%"></i></span>'; }
       else if (ready(id)) st = on ? "Selected" : "Downloaded";
       else st = "Download " + size;
@@ -530,6 +585,7 @@
 
   G.PREP_MASCOT_PACK = {
     _pure: PURE, PACKS: PACKS, ready: ready, install: install, cancel: cancel, remove: remove, mount: mount,
-    openPicker: openPicker, back: closePicker, current: current, label: label
+    openPicker: openPicker, back: closePicker, current: current, label: label, celebrate: celebrate,
+    celebrating: function () { return !!CEL; }
   };
 })(typeof window !== "undefined" ? window : this);

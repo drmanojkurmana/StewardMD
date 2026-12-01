@@ -16,7 +16,7 @@ const man = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"))
 if (!/^[a-z0-9-]{2,30}$/.test(man.id) || !(man.version > 0)) { console.error("manifest needs id and version"); process.exit(2); }
 const prefix = `mascots/${man.id}/${man.version}/`;
 const files = ["manifest.json", "thumb.webp", ...Object.values(man.actions).map((a) => a.file),
-  ...(man.cinema ? [man.cinema.webm.file, man.cinema.mp4.file] : [])];   // the full-screen celebration (tools/mascot/cinema.py)
+  ...(man.cinemas || []).flatMap((c) => [c.webm.file, c.mp4.file])];   // the full-screen celebrations (tools/mascot/cinema.py)
 for (const f of files) if (!fs.existsSync(path.join(dir, f))) { console.error("missing " + f); process.exit(2); }
 
 const wcfg = os.homedir() + "/Library/Preferences/.wrangler/config/default.toml";

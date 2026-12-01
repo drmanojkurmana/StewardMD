@@ -56,7 +56,7 @@
   function fill(s, o) { return String(s).replace(/\{(\w)\}/g, function (m, k) { return o && o[k] != null ? o[k] : ""; }); }
   function pick(list, rnd) { return list[Math.min(list.length - 1, Math.floor((rnd == null ? Math.random() : rnd) * list.length))]; }
   function modOf(it) { return it ? String((it._s || "") + "|" + (it._m || it.t || "")) : ""; }
-  function isMs(n) { return n === 3 || n === 5 || (n >= 10 && n % 10 === 0); }
+  function isMs(n) { return n === 3 || (n >= 5 && n % 5 === 0); }   // 3, then every 5 (owner 2026-12-01)
   /* decide(r, i, o) -> { kind, n, say, revise } or null, for the answer just given at index i.
      r: { items, ans, buddy? } (buddy is this set's memory: said count, revised topics). o: { rnd, ms, topic }. */
   function decide(r, i, o) {

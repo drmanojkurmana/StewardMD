@@ -102,8 +102,8 @@ try {
   const files = Object.values(MAN.actions).map((a) => a.file);
   ok(files.every((f) => reqs.some((u) => u.endsWith("/" + f))), "every atlas in the manifest was fetched (" + files.length + ")");
   const cached = await evA(`(async function(){ var c=await caches.open("smd-mascot-v1"); return (await c.keys()).length; })()`);
-  const hasCine = !!JSON.parse(fs.readFileSync(join(PACK, "manifest.json"), "utf8")).cinema;
-  ok(cached === files.length + 2 + (hasCine ? 1 : 0), "Cache Storage holds the manifest, the thumbnail, every atlas" + (hasCine ? " and the one celebration video this phone plays" : "") + " (" + cached + ")");
+  const nFilms = (JSON.parse(fs.readFileSync(join(PACK, "manifest.json"), "utf8")).cinemas || []).length;
+  ok(cached === files.length + 2 + nFilms, "Cache Storage holds the manifest, the thumbnail, every atlas" + (nFilms ? " and each celebration film in the one format this phone plays" : "") + " (" + cached + ")");
   ok(/Remove download/.test(await text(`.pmp-wrap .pmp-sub`)), "a Remove download button is offered");
   await shot("picker-done");
   await click(`.pmp-wrap .pn-btn[data-pmp=close]`);
@@ -160,7 +160,7 @@ try {
   ok((await st()).tension === 0, "and the clock tension is over");
   ok(await idle(8000), "time up: back to idle"); await sleep(200);
   ok(await hp() === "warning", "time up: a warning haptic at the shock");
-  const CINE = !!JSON.parse(fs.readFileSync(join(PACK, "manifest.json"), "utf8")).cinema;
+  const CINE = !!(JSON.parse(fs.readFileSync(join(PACK, "manifest.json"), "utf8")).cinemas || []).length;
   if (!CINE) {
     await act("streak", 5, "power", "celebrate", "5 in a row: the power move");
     await act("perfect", 0, "power", "celebrate", "a perfect set: the power move");
@@ -169,22 +169,41 @@ try {
     ok((await st()).face === "power", "the power move is never cut short");
     await idle(10000); await hp();
   } else {
-    // the full-screen celebration: transparent video over the question screen, haptics on its strikes, tap skips
+    // the full-screen celebration: transparent video over the question screen, through REAL answers (prep.js
+    // streakCele -> PREP_MASCOT_PACK.celebrate), haptics on its strikes, the buddy's own power cue does not double it,
+    // a tap skips it, 10 in a row plays it again
+    const right1 = async () => { await click(`#smdPrep [data-act=answer][data-k="0"]`); await sleep(220); await click(`#smdPrep [data-act=next]`); await sleep(260); };
     await idle(); await hp();
-    await cue("streak", 5);
-    ok(await until(`var v=document.querySelector(".pmp-cine video"); return !!(v && v.currentTime > 0.4 && PREP_BUDDY._s().mk.state().cinema);`, 8000), "5 in a row: the full-screen power move plays over the question");
+    const mediaBefore = reqs.filter((u) => /cinema\./.test(u)).length;
+    for (let k = 0; k < 4; k++) await right1();
+    ok(await ev(`return !document.querySelector(".pmp-cine");`) === true, "4 in a row: no celebration yet");
+    await hp();
+    await click(`#smdPrep [data-act=answer][data-k="0"]`);
+    await sleep(120); const arrive = await hp();
+    ok(/celebrate/.test(arrive), "he arrives with a buzz at once (" + arrive + ")");
+    ok(await until(`var v=document.querySelector(".pmp-cine video"); return !!(v && v.currentTime > 0.4 && PREP_BUDDY._s().mk.state().cinema);`, 8000), "5 right in a row: the full-screen power move plays over the question");
+    const film5 = await ev(`return document.querySelector(".pmp-cine video").src ? PREP_MASCOT_PACK._pure.pickFilm(JSON.parse(localStorage.getItem("smd_mascot_${ID}")).films, 5).file : "";`);
+    ok(await ev(`return document.querySelectorAll(".pmp-cine").length;`) === 1, "once (the buddy's own power cue does not play it twice)");
+    ok(reqs.filter((u) => /cinema\./.test(u)).length === mediaBefore, "played from the phone's copy: nothing fetched");
     ok(await ev(`return getComputedStyle(document.querySelector("#pnBuddy .pmp-cv")).opacity === "0";`) === true, "he steps out of his corner while it plays");
     await sleep(2400); await shot("set-cinema");
-    const h1 = await hp(); ok(/^celebrate(,celebrate)*$/.test(h1), "its strikes buzz (" + h1 + ")");
+    const h1 = await hp(); ok((h1.match(/celebrate/g) || []).length >= 1 && !/medium/.test(h1), "its strikes buzz, on the video's clock (" + h1 + ")");
     await cue("wrong"); await sleep(200);
     ok((await st()).cinema === true, "the celebration is never cut short by a cue");
     await click(".pmp-cine");
     ok(await until(`return !document.querySelector(".pmp-cine") && !PREP_BUDDY._s().mk.state().cinema;`, 2000), "a tap skips it");
     ok(await idle(4000), "and he is back in his corner, idle");
     ok(await ev(`return getComputedStyle(document.querySelector("#pnBuddy .pmp-cv")).opacity === "1";`) === true, "visible again");
-    await cue("perfect");
-    ok(await until(`return !!document.querySelector(".pmp-cine video");`, 4000), "a perfect set: the celebration too");
+    await click(`#smdPrep [data-act=next]`); await sleep(260);
+    for (let k = 0; k < 4; k++) await right1();
+    await click(`#smdPrep [data-act=answer][data-k="0"]`);
+    ok(await until(`return !!document.querySelector(".pmp-cine video");`, 6000), "10 in a row: a celebration again");
+    const film10 = await ev(`return PREP_MASCOT_PACK._pure.pickFilm(JSON.parse(localStorage.getItem("smd_mascot_${ID}")).films, 10).file;`);
+    ok(film10 !== film5, "and at 10 it is the bigger one (" + film10 + ", not " + film5 + ")");
     ok(await until(`return !document.querySelector(".pmp-cine");`, 14000), "it ends by itself");
+    // gates: buddy Off, or reduced motion -> false (the caller shows its confetti)
+    ok(await ev(`localStorage.setItem("smd_prep_buddy","0"); var r = PREP_MASCOT_PACK.celebrate(5); localStorage.removeItem("smd_prep_buddy"); return r;`) === false, "buddy Off: no celebration (confetti instead)");
+    ok(await ev(`return PREP_MASCOT_PACK.celebrate(5, true);`) === false, "reduced motion: no celebration");
     await idle(4000); await hp();
   }
 

@@ -209,6 +209,16 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   beat, right/wrong decoded ahead, an action waits for its atlas. No repack. The real fix is a per-action VIDEO source
   (coherent 24 fps): prompts at `~/Desktop/Mascot-Video-Prompts.md`. Review motion with `FILM=<dir>` on
   `test/run-prep-mascot-pack-ui.mjs` (canvas every 33 ms).
+  **Celebrations, every MCQ screen (2026-12-01, owner: "with all 5 achievements, in every module", "for every 5 one
+  video, for every 10 one video", "haptics when he arrives"):** `PREP_MASCOT_PACK.celebrate(n)` is the one entry point,
+  called at 5, 10, 15... in a row by practice sets (`prep.js` streakCele, study mode only: a test never shows
+  correctness), lessons (`prep-lessons.js` score) and PrepReels (`prep-medigram.js`, `S.run`); the buddy's own power cue
+  goes through it too and a second call while one plays is a no-op (one streak, one film). Plays only the SELECTED
+  buddy's films, only when the buddy is on, never with reduced motion, only from the phone's copy (never fetched
+  mid-set); false = the caller's confetti. Manifest `cinemas: [{tier 5|10, ms, beats, webm, mp4}]`; `pickFilm` gives 5s
+  the tier-5 film(s) and rotates the tier-10 ones at 10, 20, 30. A haptic on arrival, then on `beats` read off the
+  video's own play position. Installing a new version reuses same-named cached files and deletes the old version's.
+  Zenitsu v4: dash (tier 5) + three dragons (tier 10).
   **Celebrations (2026-11-29, owner: "power move when 5 are correct", "remove green screen, play on the MCQ screen"):**
   5 in a row (every streak milestone from 5) and a perfect set play the power move. A pack with `manifest.cinema`
   (Zenitsu v3, `tools/mascot/cinema.py`) plays it as a full-screen transparent video over the question (`.pmp-cine`,

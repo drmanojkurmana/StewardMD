@@ -2769,12 +2769,14 @@
   }
   /* Owner 2026-11-11: right answers in a row earn a confetti burst with the celebration buzz, at 3, 5, 10 and every 10
      after. Practice only (runStreak is 0 in a mock or test, which shows no answers). A milestone fires once per run. */
-  function streakMilestone(n) { return n === 3 || n === 5 || (n >= 10 && n % 10 === 0); }
+  function streakMilestone(n) { return n === 3 || (n >= 5 && n % 5 === 0); }   // 3, then every 5 (owner 2026-12-01)
   function streakCele(r) {
     try {
       if (r.mode !== "study" || r.ans[r.i] !== r.items[r.i].a) return;
       var n = runStreak(r); if (!streakMilestone(n)) return;
       r.celeAt = r.celeAt || {}; if (r.celeAt[r.i]) return; r.celeAt[r.i] = 1;
+      // 5, 10, 15...: the selected buddy's full-screen celebration when it has one on the phone, else the confetti
+      if (n >= 5 && G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.celebrate && G.PREP_MASCOT_PACK.celebrate(n)) return;
       if (G.SMD_CELEBRATE && G.SMD_CELEBRATE.confetti) G.SMD_CELEBRATE.confetti({ count: n >= 10 ? 170 : 110, haptic: true });
     } catch (e) {}
   }
