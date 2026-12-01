@@ -2328,3 +2328,4 @@ Owner (Revenge screenshot, "No explanation is stored for this question yet"): "I
 
 - 2026-12-01 (owner: "All videos play at 2x speed, half their time"): the celebration films, the PrepNucleus intro and the boss clip play at playbackRate 2 (defaultPlaybackRate too, so an orientation src swap keeps it). Haptic beats follow the video clock, so they stay on the hits; the boss hero fallback timer is halved.
 - 2026-12-01 (owner: "1.5x please and PrepNucleus also"): every video (celebration films, PrepNucleus intro, boss clip) now plays at 1.5x instead of 2x.
+- 2026-12-02 (owner): the PrepNucleus intro is back at 1x (films and boss clip stay 1.5x). Strong haptics: a heavy thump at the start, a double pulse on each hit, a success tap as the logo settles. The first intro ever is unskippable; after that a small liquid-glass skip button sits bottom right (localStorage smd_prep_startup_seen).
