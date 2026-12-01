@@ -1983,7 +1983,7 @@
       "#researchMD .rmd-step-text { flex: 1 1 180px; min-width: 0; line-height: 1.35; }",
       "#researchMD .rmd-step-text strong { color: var(--rmd-acc); font-weight: 700; }",
       "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }",
-      "#researchMD .rmd-step-next { border: 0; background: var(--rmd-acc); color: #fff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; }",
+      "#researchMD .rmd-step-next { border: 0; background: var(--rmd-acc-grad); color: #fff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; }",
       "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12.5px var(--rmd-f); cursor: pointer; padding: 6px 6px; min-height: 44px; text-decoration: underline; touch-action: manipulation; }",
       "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
       "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",

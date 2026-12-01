@@ -353,3 +353,12 @@ test("caseControl mode uses 'cases vs controls had higher odds of <exposure>' in
   assert.ok(ccSig.indexOf("cases vs controls had higher odds of Current tobacco smoking") !== -1, ccSig);
   assert.equal(ccSig.indexOf("people who got"), -1, ccSig);
 });
+
+test("observational Cohort studyType uses 'those with <group>' instead of 'people who got <group>'", () => {
+  const coh = EXPLAIN.effect({
+    measure: "RR", estimate: 0.47, ciLower: 0.34, ciUpper: 0.65, p: 0.0001,
+    group: "Adequate (>=20%)", studyType: "Cohort study", outcome: "Septic shock"
+  });
+  assert.ok(coh.indexOf("those with Adequate (>=20%) had about half the risk") !== -1, coh);
+  assert.equal(coh.indexOf("people who got"), -1, coh);
+});

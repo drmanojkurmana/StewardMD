@@ -2141,6 +2141,8 @@
     if (!sgroup || rawGroupName === "All") return rawGroupName;
     var mapped = levelLabel(sgroup, rawGroupName);
     if (mapped !== String(rawGroupName)) return mapped;
+    var trimmed = String(rawGroupName == null ? "" : rawGroupName).trim();
+    if (trimmed.length >= 3 && !/^(0|1|yes|no|true|false|y|n)$/i.test(trimmed)) return trimmed;
     return (baseColumnLabel(sgroup) || sgroup) + " " + rawGroupName;
   }
 

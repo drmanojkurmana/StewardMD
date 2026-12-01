@@ -78,9 +78,12 @@
     var harmful = (opts.harmful === undefined) ? true : Boolean(opts.harmful);
     var group = (typeof opts.group === "string" && opts.group.trim()) ? opts.group.trim() : "treatment";
     var riskFactor = Boolean(opts.riskFactor);
+    var isObservational = /\b(cohort|observational|cross[-_\s]?sectional|survey|master\s*chart|retrospective|prospective|case\s*series)\b/i.test(String(opts.studyType || ""));
     var whoGot = riskFactor
       ? ((opts.numeric ? "higher " : "") + group)
-      : ("people who got " + (group === "treatment" ? "the treatment" : group));
+      : (isObservational
+        ? ("those with " + (group === "treatment" ? "the exposure" : group))
+        : ("people who got " + (group === "treatment" ? "the treatment" : group)));
     var verb = riskFactor ? " was linked to " : " had ";
     var units = (typeof opts.units === "string" && opts.units.trim()) ? opts.units.trim() : "";
 
