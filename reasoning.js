@@ -4437,18 +4437,34 @@
     var f = o.querySelector(".ppv-frame"), stage = o.querySelector(".ppv-stage"), fitBtn = o.querySelector(".ppv-fit"), natural = false, ro = null;
     function layout() {
       var W = stage.clientWidth, H = stage.clientHeight, s = 1;
-      f.style.width = W + "px"; f.style.height = H + "px"; f.style.transform = "";
-      if (natural) return;
+      f.style.width = W + "px"; f.style.height = H + "px"; f.style.transform = ""; f.style.marginBottom = ""; f.style.marginLeft = ""; stage.style.overflow = "hidden";
+      if (natural) { stage.style.overflow = "auto"; return; }
+      // Fit = the whole page on screen, top to bottom (owner 2026-12-01, iPad): scale by width AND height, re-measured
+      // whenever the page grows (a different option shows its result/Rx below the tree).
       try {
-        var d = f.contentDocument, sw = Math.max(d.documentElement.scrollWidth, d.body ? d.body.scrollWidth : 0);
-        if (sw > W + 2) { s = W / sw; f.style.width = sw + "px"; f.style.height = (H / s) + "px"; f.style.transform = "scale(" + s + ")"; }
+        // The tree grows with its width, so a few layout widths are tried and the one that scales up largest wins.
+        var d = f.contentDocument, de = d.documentElement, sw = Math.max(de.scrollWidth, d.body ? d.body.scrollWidth : 0), i, c, h, bs = 0, bw = W, bh = H, cand = [Math.max(W, sw), 1100, 900, 780, 680, 600, 540];
+        for (i = 0; i < cand.length; i++) {
+          c = cand[i]; if (i && (c > W || c < 520)) continue;
+          f.style.width = c + "px"; f.style.height = "300px";
+          h = Math.max(de.scrollHeight, d.body ? d.body.scrollHeight : 0, 1);
+          s = Math.min(1, W / c, H / h);
+          if (s > bs + 0.001) { bs = s; bw = c; bh = h; }
+        }
+        s = Math.max(bs, 0.2);
+        f.style.width = bw + "px"; f.style.height = Math.max(bh, H / s) + "px";
+        if (s < 0.999) {
+          f.style.transform = "scale(" + s + ")"; f.style.marginLeft = Math.max(0, (W - bw * s) / 2) + "px";
+          f.style.marginBottom = (-Math.max(bh, H / s) * (1 - s)) + "px";
+          if (bh * s > H + 2) stage.style.overflow = "hidden auto";
+        }
       } catch (_) {}
     }
     function close() { if (ro) ro.disconnect(); window.removeEventListener("resize", layout); document.removeEventListener("keydown", key); if (o.parentNode) o.parentNode.removeChild(o); document.documentElement.classList.remove("ppv-open"); }
     function key(e) { if (e.key === "Escape") close(); }
     f.addEventListener("load", function () {
       layout();
-      try { if (window.ResizeObserver) { ro = new ResizeObserver(layout); ro.observe(f.contentDocument.documentElement); } } catch (_) {}
+      try { if (window.ResizeObserver) { ro = new ResizeObserver(layout); ro.observe(f.contentDocument.documentElement); if (f.contentDocument.body) ro.observe(f.contentDocument.body); } } catch (_) {}
     });
     fitBtn.addEventListener("click", function () { natural = !natural; fitBtn.setAttribute("aria-pressed", natural ? "true" : "false"); fitBtn.textContent = natural ? "Fit" : "Zoom"; layout(); });
     o.querySelector(".ppv-back").addEventListener("click", close);
