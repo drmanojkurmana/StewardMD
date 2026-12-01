@@ -17,6 +17,11 @@ if (!/^[a-z0-9-]{2,30}$/.test(man.id) || !(man.version > 0)) { console.error("ma
 const prefix = `mascots/${man.id}/${man.version}/`;
 const files = ["manifest.json", "thumb.webp", ...Object.values(man.actions).map((a) => a.file),
   ...(man.cinemas || []).flatMap((c) => [c.webm.file, c.mp4.file])];   // the full-screen celebrations (tools/mascot/cinema.py)
+// the Study buddy sheet's preview (tools/mascot/preview.py): optional, in the pack folder next to the atlases
+if (fs.existsSync(path.join(dir, "preview.webp"))) files.push("preview.webp");
+// --only <file>: add one file to an already published version (a new preview), nothing else touched
+const only = process.argv.indexOf("--only") > 0 ? process.argv[process.argv.indexOf("--only") + 1] : null;
+if (only) files.splice(0, files.length, only);
 for (const f of files) if (!fs.existsSync(path.join(dir, f))) { console.error("missing " + f); process.exit(2); }
 
 const wcfg = os.homedir() + "/Library/Preferences/.wrangler/config/default.toml";

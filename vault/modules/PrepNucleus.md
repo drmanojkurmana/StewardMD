@@ -209,6 +209,12 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   beat, right/wrong decoded ahead, an action waits for its atlas. No repack. The real fix is a per-action VIDEO source
   (coherent 24 fps): prompts at `~/Desktop/Mascot-Video-Prompts.md`. Review motion with `FILM=<dir>` on
   `test/run-prep-mascot-pack-ui.mjs` (canvas every 33 ms).
+  **Preview (2026-12-01, owner: "preview at study buddy to see and select each model in settings"):** every character
+  row in the Study buddy sheet has Preview: his idle, a right answer and his power move (`preview.webp` in the pack's
+  version folder, `tools/mascot/preview.py`, 0.4 to 1 MB, fetched only when opened; reduced motion: `thumb.webp`), with
+  the size and the same Download and use / Use button. Settings > Study buddy has a Character row that opens the same
+  sheet (`p-char`). Android back leaves the preview first. A new pack needs `preview.py` then
+  `upload.mjs <dir> --only preview.webp` (or a full upload: it includes preview.webp when present).
   **Celebrations, every MCQ screen (2026-12-01, owner: "with all 5 achievements, in every module", "for every 5 one
   video, for every 10 one video", "haptics when he arrives"):** `PREP_MASCOT_PACK.celebrate(n)` is the one entry point,
   called at 5, 10, 15... in a row by practice sets (`prep.js` streakCele, study mode only: a test never shows

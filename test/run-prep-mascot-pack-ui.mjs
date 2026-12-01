@@ -93,6 +93,16 @@ try {
   const offer = await text(`.pmp-opt[data-id=${ID}] .pmp-st`);
   ok(/^Download \d+\.\d MB$/.test(offer), NAME + " shows his download size (" + offer + ")");
   ok(await until(`var i=document.querySelector(".pmp-opt[data-id=${ID}] img"); return !!(i && i.complete && i.naturalWidth > 20);`, 4000), "his thumbnail shows before the download");
+  // Preview before the download (owner 2026-12-01): his moves, the size, the same Download button; back to the list
+  if (fs.existsSync(join(PACK, "preview.webp"))) {
+    await click(`.pmp-wrap [data-pmp=preview][data-id=${ID}]`);
+    ok(await until(`var i=document.querySelector(".pmp-stage img"); return !!(i && i.complete && i.naturalWidth > 100 && /preview\.webp$/.test(i.src));`, 5000), "Preview: his animated preview plays before any download");
+    ok(/Download and use \(\d+\.\d MB\)/.test(await text(`.pmp-pvact`)) && /One download of/.test(await text(`.pmp-pvsize`)), "the preview offers the download with its size");
+    ok(!reqs.some((u) => /\.mascot-test\/.*\/(idle|right|power)\.[0-9a-f]+\.webp$/.test(u)), "and nothing of the pack itself is fetched");
+    await sleep(800); await shot("picker-preview");
+    await click(`.pmp-wrap [data-pmp=list]`);
+    ok(await until(`return !document.querySelector(".pmp-pv") && !!document.querySelector(".pmp-opt[data-id=${ID}]") && document.activeElement && document.activeElement.getAttribute("data-pmp") === "preview";`, 2000), "All buddies goes back to the list, focus on his Preview");
+  }
   await shot("picker");
 
   // Download
@@ -243,6 +253,12 @@ try {
   const left = await evA(`(async function(){ var c=await caches.open("smd-mascot-v1"); return (await c.keys()).length; })()`);
   ok(left === 0, "the cache is empty again (" + left + ")");
 
+  // Settings: a Character row opens this same sheet
+  ok(/data-act="p-char"/.test(await ev(`return PREP_BUDDY.settingsHtml();`)), "Settings has a Character row");
+  await ev(`PREP_MASCOT_PACK.back(); PREP_BUDDY.settingsAct("p-char"); return 1;`);
+  ok(await until(`return !!document.querySelector(".pmp-wrap .pmp-opt[data-id=${ID}]");`, 2000), "Settings > Character opens the Study buddy sheet with every character");
+  await ev(`PREP_MASCOT_PACK.back(); return 1;`);
+  await click(`#smdPrep [data-act=buddy]`); await until(`return !!document.querySelector(".pmp-opt[data-id=off]");`, 3000);
   // Off: no buddy in a set; the menu row and Settings agree; picking a buddy turns him back on
   await click(`.pmp-opt[data-id=off]`);
   ok(await until(`return localStorage.getItem("smd_prep_buddy") === "0" && document.querySelector(".pmp-opt[data-id=off]").getAttribute("aria-checked") === "true" && document.querySelector(".pmp-opt[data-id=nucleo]").getAttribute("aria-checked") === "false";`, 2000), "Off turns the study buddy off");
