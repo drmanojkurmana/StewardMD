@@ -1793,7 +1793,7 @@ export async function onRequest(context) {
      * but never consume or get blocked by the question cap. For /explain the count is DEFERRED and
      * committed only when an answer is actually generated (_countQuestion), so a cache hit or a failed
      * generation never uses up one of the doctor's questions. */
-    const _skipCap = seg === "refine" || seg === "route" || seg === "verify" || (seg === "explain" && !!(body && body.tier === 2 && body.priorLead));
+    const _skipCap = seg === "refine" || seg === "route" || seg === "verify" || (seg === "explain" && !!(body && body.tier === 2 && body.priorLead)) || (seg === "research" && !!(body && body.snippetsOnly));
     const _capped = _mod && !_isEvidReview && !_skipCap && seg !== "prep-generate" && seg !== "prep-teach" && seg !== "prep-qgen";
     const _whoP = _capped ? identify(request, env) : null;
     // Owner check runs alongside the others so the exemption costs no extra wall time. checkQuota
@@ -2523,38 +2523,61 @@ export async function onRequest(context) {
       // NO Gemini call and burns no AI-usage quota; it is a plain search proxy. Gemini stays the
       // writer only when MaiK Cloud is the selected engine (the ordinary branch below).
       if (body.snippetsOnly) {
+        const history = Array.isArray(body.history) ? body.history.slice(-4) : [];
+        const cleanHistory = history.map(function (t) {
+          return { q: stripIdentifiers((t && (t.q || t.question)) || "") };
+        });
+        const snippetQ = body.topic
+          ? searchQ
+          : stripIdentifiers(researchTopic(searchQ, cleanHistory));
         let raw = [];
-        try { raw = searchQ ? await tinyfishSearch(env, searchQ) : []; } catch (e) { raw = []; }
+        try { raw = snippetQ ? await tinyfishSearch(env, snippetQ) : []; } catch (e) { raw = []; }
         const sources = raw.map(function (r) {
           const item = { title: r.title, url: r.url, site: r.site, snippet: r.snippet };
           if (!isTrustedUrl(r.url)) item.untrusted = true;
           return item;
         });
         if (!body.fetchTop) return json({ sources: sources });
-        const topItem = raw.find(function (r) { return r && r.url && isTrustedUrl(r.url); }) || null;
-        let top = null;
-        if (topItem) {
-          let fetchedText = "";
-          let fetchedTitle = "";
+        const wantMultiArray = typeof body.fetchTop === "number" && body.fetchTop > 1;
+        const topCount = wantMultiArray
+          ? Math.min(3, Math.floor(body.fetchTop))
+          : (Number(body.topCount) > 1 ? Math.min(3, Math.floor(Number(body.topCount))) : 1);
+        const charCap = topCount > 1 ? 900 : 2000;
+        const trustedItems = raw.filter(function (r) { return r && r.url && isTrustedUrl(r.url); }).slice(0, topCount);
+        const tops = [];
+        if (trustedItems.length) {
+          const hitByUrl = new Map();
           try {
-            const fetched = await tinyfishFetch(env, [topItem.url], { timeoutMs: 12000, perUrlTimeoutMs: 10000 });
-            const hit = fetched && Array.isArray(fetched.results) && fetched.results[0];
-            if (hit && (!hit.final_url || isTrustedUrl(hit.final_url))) {
-              fetchedText = cleanWebText(hit.text, 2000);
-              fetchedTitle = String(hit.title || "").slice(0, 200);
+            const fetched = await tinyfishFetch(env, trustedItems.map(function (r) { return r.url; }), { timeoutMs: 12000, perUrlTimeoutMs: 10000 });
+            const resList = fetched && Array.isArray(fetched.results) ? fetched.results : [];
+            for (let i = 0; i < resList.length; i++) {
+              const h = resList[i];
+              if (h && h.url) hitByUrl.set(String(h.url), h);
             }
           } catch (e) {}
-          const text = fetchedText || cleanWebText(topItem.snippet || "", 2000);
-          if (text) {
-            top = {
-              url: topItem.url,
-              title: topItem.title || fetchedTitle,
-              site: topItem.site,
-              text: text
-            };
+          for (let i = 0; i < trustedItems.length; i++) {
+            const item = trustedItems[i];
+            const hit = hitByUrl.get(String(item.url)) || null;
+            let fetchedText = "";
+            let fetchedTitle = "";
+            if (hit && (!hit.final_url || isTrustedUrl(hit.final_url))) {
+              fetchedText = cleanWebText(hit.text, charCap);
+              fetchedTitle = String(hit.title || "").slice(0, 200);
+            }
+            const text = fetchedText || cleanWebText(item.snippet || "", charCap);
+            if (text) {
+              tops.push({
+                url: item.url,
+                title: item.title || fetchedTitle,
+                site: item.site,
+                text: text
+              });
+            }
           }
         }
-        return json({ sources: sources, top: top });
+        if (wantMultiArray) return json({ sources: sources, top: tops });
+        if (topCount > 1) return json({ sources: sources, top: tops[0] || null, tops: tops });
+        return json({ sources: sources, top: tops[0] || null });
       }
 
       const gate = await checkQuota(env, request, "general");

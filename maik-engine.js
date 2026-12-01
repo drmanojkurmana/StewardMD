@@ -54,6 +54,9 @@
    * so in the sheet header so the answer is never labelled with sources it did not read.
    */
   var KEY_RAG_LINK = "smd_maik_rag_linked";
+  var KEY_NEOPULSE = "smd_maik_neopulse";
+  var NEOPULSE_LABEL = "NeoPulse";
+  var NEOPULSE_SUB = "Searches trusted medical sites, then MaiK writes the answer on this phone. Needs internet.";
   // Offline book extras (2026-11-21). Read once by kb/ai/maik-lite-kb-store.js and
   // kb/ai/maik-book-vec.js when the app starts, so a change applies on the next app start.
   var KEY_KB_ONCO = "smd_maik_kb_onco";      // "1" = book with the cancer notes (45 MB download)
@@ -87,6 +90,16 @@
     if (on) lrem(KEY_RAG_LINK); else lset(KEY_RAG_LINK, "0");
     try { syncDisc(); } catch (e) {}   // the header disclaimer changes meaning with this switch
     return ragLinked();
+  }
+
+  // ── NeoPulse (live trusted web search + on-device polish) ──
+  /** Is NeoPulse enabled for local models? Absent key = OFF. */
+  function neopulseOn() { return lget(KEY_NEOPULSE) === "1"; }
+  /** Turn NeoPulse on (true) or off (false) without touching the saved KB setting. */
+  function setNeopulse(on) {
+    if (on) lset(KEY_NEOPULSE, "1"); else lrem(KEY_NEOPULSE);
+    try { syncChip(); } catch (e) {}
+    return neopulseOn();
   }
 
   // ── preference ──
@@ -445,14 +458,25 @@
     if (!Lw || (!Lw.webPolish && !Lw.webAnswer) || !Aw || typeof Aw.researchSnippets !== "function") return Promise.resolve(capabilityError("research", REQ.research, { reason: "runtime" }));
     var nav = (typeof navigator !== "undefined") ? navigator : null;
     if (nav && nav.onLine === false) return Promise.resolve({ error: "offline", message: "Web search needs a network connection." });
-    return Promise.resolve(Aw.researchSnippets(args[0], args[2], { fetchTop: true })).then(function (snip) {
+    var reqOpts = (args && args[3] && typeof args[3] === "object") ? args[3] : {};
+    var npMode = !!(reqOpts.neopulse || (o && o.neopulse) || neopulseOn());
+    var snipOpts = npMode ? { fetchTop: true, topCount: 3 } : { fetchTop: true };
+    var polishOpts = {};
+    for (var k in (o || {})) if (Object.prototype.hasOwnProperty.call(o, k)) polishOpts[k] = o[k];
+    if (reqOpts.depth) polishOpts.depth = reqOpts.depth;
+    if (npMode) polishOpts.neopulse = true;
+    return Promise.resolve(Aw.researchSnippets(args[0], args[2], snipOpts)).then(function (snip) {
       if (!snip || snip.error) return { error: (snip && snip.error) || "no-results" };
       if (snip.blocked) return snip;
-      if (snip.top && (snip.top.text || snip.top.snippet) && Lw.webPolish) {
-        return Lw.webPolish(args[0], snip.top, o);
+      var topInput = (Array.isArray(snip.tops) && snip.tops.length) ? snip.tops : snip.top;
+      if (topInput && ((Array.isArray(topInput) && topInput.length) || topInput.text || topInput.snippet) && Lw.webPolish) {
+        return Lw.webPolish(args[0], topInput, polishOpts);
       }
       var srcs = Array.isArray(snip.sources) ? snip.sources : [];
       var trusted = srcs.filter(function (s) { return s && !s.untrusted; });
+      if (npMode && !trusted.length) {
+        return { error: "no-results", reason: "no-trusted" };
+      }
       if (!trusted.length && srcs.length) {
         var listText = srcs.map(function (s, i) {
           return (i + 1) + ". " + String((s && (s.title || s.site || s.url)) || "Source").trim() + (s && s.url ? "\n" + String(s.url) : "");
@@ -464,6 +488,9 @@
           mode: "web-local",
           polished: false
         };
+      }
+      if (npMode && trusted.length && Lw.webPolish) {
+        return Lw.webPolish(args[0], trusted.slice(0, 3), polishOpts);
       }
       if (!Lw.webAnswer) return capabilityError("research", REQ.research, { reason: "runtime" });
       return Lw.webAnswer(args[0], trusted, o);
@@ -1773,6 +1800,9 @@
       if (st && st.downloading) return base + " (" + (st.frac * 100).toFixed(0) + "%)";
       return base + " (not ready)";
     }
+    if (getPref() === "local" && localReady() && neopulseOn()) {
+      return base + " \u00b7 " + NEOPULSE_LABEL;
+    }
     return base;
   }
 
@@ -1798,6 +1828,7 @@
     // ungrounded by design; saying it while the pack IS reading the book understates the answer just
     // as badly as claiming sources it never read would overstate it.
     if (e === "local") {
+      if (neopulseOn()) return "On-device \u00b7 " + NEOPULSE_LABEL + " (web-sourced), verify independently";
       return ragLinked()
         ? "On-device \u00b7 StewardMD knowledge base, verify independently"
         : "On-device \u00b7 AI-generated, no sources, verify independently";
@@ -1814,7 +1845,7 @@
    *  same terms as the footer (discLabel): only a grounded engine is promised citations. */
   function knowSub() {
     var e = effective();
-    if (e === "local") return ragLinked() ? "Answers from the StewardMD knowledge base" : "Quick answers on this phone, not cited";
+    if (e === "local") return neopulseOn() ? "Searches trusted medical sites, written on this phone" : (ragLinked() ? "Answers from the StewardMD knowledge base" : "Quick answers on this phone, not cited");
     if (e === "rag") return "Answers from the StewardMD knowledge base";
     return "Cited, page-level answers";
   }
@@ -2007,27 +2038,62 @@
      * hidden: disappearing controls teach a clinician that the app is inconsistent, a stated "always
      * on" teaches them the rule.
      */
+    if (typeof document !== "undefined" && document.head && !document.getElementById("maik-picker-css")) {
+      var st = document.createElement("style");
+      st.id = "maik-picker-css";
+      st.textContent =
+        "#maikModelPicker button[role=\"switch\"]:focus-visible," +
+        "#maikModelPicker [data-mk-close]:focus-visible," +
+        "#maikModelPicker [data-mk-pick]:focus-visible{outline:2px solid var(--mk-teal,#0e6e63);outline-offset:2px}" +
+        "#maikModelPicker button[role=\"switch\"],#maikModelPicker [data-mk-close],#maikModelPicker [data-mk-pick]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}" +
+        "@media (prefers-reduced-motion:reduce){#maikModelPicker *{transition:none!important;animation:none!important}}";
+      document.head.appendChild(st);
+    }
+
+    function neoPulseRowHTML() {
+      var localSel = String(cur || "").indexOf("local:") === 0;
+      var on = localSel ? neopulseOn() : false;
+      var sub = localSel ? NEOPULSE_SUB : "Local models only";
+      return '<div style="display:flex;align-items:center;gap:12px;padding:10px 16px">' +
+          '<span style="flex:1;min-width:0">' +
+            '<span style="display:block;font:600 14px/1.25 var(--sans,system-ui);color:var(--mk-ink,#14202b)">' + esc(NEOPULSE_LABEL) + '</span>' +
+            '<span data-mk-npsub style="display:block;font:500 12px/1.4 var(--sans,system-ui);color:var(--mk-mut,#5a7184);margin-top:3px">' + esc(sub) + '</span>' +
+          '</span>' +
+          pickerSwitchHTML('data-mk-np="1"', on, !localSel, "Enable " + NEOPULSE_LABEL + " live web answers for local models") +
+        '</div>' +
+        '<div style="height:1px;background:var(--mk-bd,#e2e8f0)"></div>';
+    }
+
     function kbRowHTML() {
       var localSel = String(cur || "").indexOf("local:") === 0;
-      var on = localSel ? ragLinked() : true;
+      var npPaused = localSel && neopulseOn();
+      var kbDisabled = !localSel || npPaused;
+      var on = npPaused ? false : (localSel ? ragLinked() : true);
       var sub = !localSel
         ? "Always on for this engine - it answers from the Knowledge Base."
-        : on ? "Reads the StewardMD Knowledge Base, then checks every claim against it."
-             : "Off - the model answers from its own training. Faster, nothing checked, no sources.";
+        : npPaused
+          ? "Paused while " + NEOPULSE_LABEL + " is on."
+          : on ? "Reads the StewardMD Knowledge Base, then checks every claim against it."
+               : "Off - the model answers from its own training. Faster, nothing checked, no sources.";
       return '<div style="height:1px;background:var(--mk-bd,#e2e8f0);margin:6px 0 0"></div>' +
         '<div style="display:flex;align-items:center;gap:12px;padding:13px 16px 4px">' +
           '<span style="flex:1;min-width:0">' +
             '<span style="display:block;font:600 14px/1.25 var(--sans,system-ui);color:var(--mk-ink,#14202b)">Knowledge Base</span>' +
             '<span data-mk-kbsub style="display:block;font:500 12px/1.4 var(--sans,system-ui);color:var(--mk-mut,#5a7184);margin-top:3px">' + esc(sub) + '</span>' +
           '</span>' +
-          '<button type="button" data-mk-kb="1" role="switch" aria-checked="' + on + '"' +
-            (localSel ? "" : ' disabled aria-disabled="true"') +
-            ' aria-label="Connect the Knowledge Base to the on-device model"' +
-            ' style="flex:0 0 auto;position:relative;width:40px;height:23px;border:none;border-radius:999px;cursor:' + (localSel ? "pointer" : "default") + ';' +
-            'background:' + (on ? "var(--mk-teal,#0e6e63)" : "var(--mk-bd,#d7dee3)") + ';opacity:' + (localSel ? "1" : ".55") + ';transition:background .15s">' +
-            '<span style="position:absolute;top:3px;left:' + (on ? "20px" : "3px") + ';width:17px;height:17px;border-radius:50%;background:#fff;transition:left .15s"></span>' +
-          '</button>' +
+          pickerSwitchHTML('data-mk-kb="1"', on, kbDisabled, "Connect the Knowledge Base to the on-device model") +
         '</div>';
+    }
+
+    function pickerSwitchHTML(dataAttr, on, disabled, ariaLabel) {
+      return '<button type="button" ' + dataAttr + ' role="switch" aria-checked="' + (on ? "true" : "false") + '"' +
+        (disabled ? ' disabled aria-disabled="true"' : '') +
+        ' aria-label="' + esc(ariaLabel) + '"' +
+        ' style="flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:none;background:transparent;cursor:' + (disabled ? "default" : "pointer") + ';opacity:' + (disabled ? ".55" : "1") + '">' +
+          '<span aria-hidden="true" style="position:relative;display:block;width:40px;height:23px;border-radius:999px;background:' + (on ? "var(--mk-teal,#0e6e63)" : "var(--mk-bd,#d7dee3)") + ';transition:background .15s">' +
+            '<span style="position:absolute;top:3px;left:' + (on ? "20px" : "3px") + ';width:17px;height:17px;border-radius:50%;background:#fff;transition:left .15s"></span>' +
+          '</span>' +
+        '</button>';
     }
 
     // Owner screenshot 2026-09-21: twelve rows overflowed the screen with no scroll and no way back.
@@ -2039,6 +2105,7 @@
         '<span style="flex:1;font:700 17px/1.2 var(--sans,system-ui);color:var(--mk-ink,#14202b)">Answer with</span>' +
         '<button type="button" data-mk-close="1" aria-label="Close" style="width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mk-mut,#5a7184);font:400 22px/1 var(--sans,system-ui);cursor:pointer;-webkit-tap-highlight-color:transparent">\u00d7</button>' +
       '</div>' +
+      '<div id="maikNeoPulseRow" style="flex:0 0 auto">' + neoPulseRowHTML() + '</div>' +
       '<div id="maikModelRows" role="listbox" style="flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain">' + rowsHTML() + '</div>' +
       '<div id="maikKbRow" style="flex:0 0 auto">' + kbRowHTML() + '</div>' +
       '</div>';
@@ -2059,19 +2126,20 @@
       }
     } catch (e) {}
 
-    function repaintKb() {
-      var host = ov.querySelector("#maikKbRow");
-      if (host) host.innerHTML = kbRowHTML();
+    function repaintToggles() {
+      var npHost = ov.querySelector("#maikNeoPulseRow");
+      if (npHost) npHost.innerHTML = neoPulseRowHTML();
+      var kbHost = ov.querySelector("#maikKbRow");
+      if (kbHost) kbHost.innerHTML = kbRowHTML();
     }
 
     ov.addEventListener("click", function (e) {
-      // Knowledge Base switch. Does NOT close the sheet: the clinician is comparing engines, and
-      // the sub-label under the switch is the feedback that the flip registered.
-      var kb = e.target && e.target.closest ? e.target.closest("[data-mk-kb]") : null;
-      if (kb) {
-        if (kb.disabled) return;                 // cloud / KB-only are always grounded
-        setRagLinked(!ragLinked());
-        repaintKb();
+      var swBtn = e.target && e.target.closest ? e.target.closest("[data-mk-np],[data-mk-kb]") : null;
+      if (swBtn) {
+        if (swBtn.disabled) return;              // cloud / KB-only / NeoPulse-paused
+        if (swBtn.hasAttribute("data-mk-np")) setNeopulse(!neopulseOn());
+        else setRagLinked(!ragLinked());
+        repaintToggles();
         try { if (window.SMD_HAPTICS && SMD_HAPTICS.selection) SMD_HAPTICS.selection(); } catch (e2) {}
         return;
       }
@@ -2091,7 +2159,7 @@
         cur = currentOptionId();
         var rows = ov.querySelector("#maikModelRows");
         if (rows) rows.innerHTML = rowsHTML();
-        repaintKb();   // the selection just became on-device: the switch stops being locked-on
+        repaintToggles();
         return;   // keep the sheet open so the clinician sees the download start
       }
       closePicker();
@@ -2120,6 +2188,7 @@
     discLabel: discLabel, syncDisc: syncDisc, knowSub: knowSub,
     // RAG link: maik-local.js reads ragLinked() in ragEligible() to decide whether to retrieve.
     KEY_RAG_LINK: KEY_RAG_LINK, ragLinked: ragLinked, setRagLinked: setRagLinked, ragLinkHTML: ragLinkHTML,
+    KEY_NEOPULSE: KEY_NEOPULSE, NEOPULSE_LABEL: NEOPULSE_LABEL, neopulseOn: neopulseOn, setNeopulse: setNeopulse,
     KEY_KB_ONCO: KEY_KB_ONCO, KEY_BOOK_VEC: KEY_BOOK_VEC, oncoBookOn: oncoBookOn, setOncoBook: setOncoBook,
     bookVecOn: bookVecOn, setBookVec: setBookVec, bookExtrasHTML: bookExtrasHTML,
     warmIfLocal: warmIfLocal,
