@@ -37,6 +37,7 @@
     }
     if (t.indexOf("case-control") >= 0 || t.indexOf("case control") >= 0) return true;
     if (t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0) return true;
+    if (t.indexOf("diagnostic") >= 0) return true;
     if (t.indexOf("cohort") >= 0) return true;
     if (t.indexOf("observational") >= 0) return true;
     return false;
@@ -46,6 +47,7 @@
     var t = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
     if (t.indexOf("case-control") >= 0 || t.indexOf("case control") >= 0) return "case-control";
     if (t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0) return "cross-sectional";
+    if (t.indexOf("diagnostic") >= 0 && t.indexOf("review") < 0 && t.indexOf("synthesis") < 0) return "diagnostic";
     if (t.indexOf("cohort") >= 0) return "cohort";
     return "observational";
   }
@@ -53,6 +55,7 @@
   function designLabel(design) {
     if (design === "case-control") return "Case-control study";
     if (design === "cross-sectional") return "Cross-sectional study";
+    if (design === "diagnostic") return "Diagnostic accuracy study";
     if (design === "cohort") return "Cohort study";
     return "Observational study";
   }
@@ -378,9 +381,10 @@
     var yAna = Math.max(yComp + boxH + gapY, yComp + lostBoxH + 18);
     var totalH = yAna + boxH + 24;
 
+    var flowTitle = d.studyDesign === "diagnostic" ? "STARD participant flow diagram" : "STROBE participant flow diagram";
     var s = [];
-    s.push('<svg class="rmd-strobe-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 ' + totalH + '" width="100%" role="img" aria-label="STROBE participant flow diagram" style="background:' + bgCol + ';">');
-    s.push('<title>STROBE participant flow diagram</title>');
+    s.push('<svg class="rmd-strobe-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 ' + totalH + '" width="100%" role="img" aria-label="' + flowTitle + '" style="background:' + bgCol + ';">');
+    s.push('<title>' + flowTitle + '</title>');
     s.push('<defs><marker id="rmdStrobeArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="' + mutCol + '"/></marker></defs>');
     s.push('<style>');
     s.push('.rs-title { font: 600 12.5px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; fill: ' + inkCol + '; }');
@@ -720,7 +724,7 @@
     h.push('<div class="rmd-card">');
 
     h.push('<div class="rmd-step-banner" role="status">');
-    h.push('<div class="rmd-step-line"><span class="rmd-step-text"><strong>STROBE flow diagram</strong> for ' + esc(designLabel(d.studyDesign)) + ' (Item 13)</span></div>');
+    h.push('<div class="rmd-step-line"><span class="rmd-step-text"><strong>' + (d.studyDesign === "diagnostic" ? "STARD flow diagram" : "STROBE flow diagram") + '</strong> for ' + esc(designLabel(d.studyDesign)) + ' (' + (d.studyDesign === "diagnostic" ? "Item 19" : "Item 13") + ')</span></div>');
     h.push('</div>');
 
     h.push('<div id="rmd-strobe-banner" class="rmd-strobe-banner" style="' + banner.style + '" role="status">' + banner.html + '</div>');

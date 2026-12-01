@@ -65,6 +65,17 @@
     return "95% CI " + H.fmt(ci[0] * 100, 1) + " to " + H.fmt(ci[1] * 100, 1) + "%";
   }
 
+  function lrMetrics(bt) {
+    if (!bt) return { accuracy: null, lrPos: null, lrNeg: null };
+    var total = (Number(bt.tp) || 0) + (Number(bt.fp) || 0) + (Number(bt.fn) || 0) + (Number(bt.tn) || 0);
+    var acc = total > 0 ? ((Number(bt.tp) || 0) + (Number(bt.tn) || 0)) / total : null;
+    var sens = bt.sensitivity;
+    var spec = bt.specificity;
+    var lrPos = (sens != null && spec != null && spec < 1) ? (sens / (1 - spec)) : null;
+    var lrNeg = (sens != null && spec != null && spec > 0) ? ((1 - sens) / spec) : null;
+    return { accuracy: acc, lrPos: lrPos, lrNeg: lrNeg };
+  }
+
   /* Cut-off shown with enough decimals to tell neighbouring values apart. */
   function cutStr(x, H) {
     if (x === Infinity || x === -Infinity || x == null) return "";
@@ -198,8 +209,14 @@
       h += '<tr><td>Test negative</td><td>' + bt.fn + '</td><td>' + bt.tn + '</td></tr>';
       h += '</tbody></table></div>';
       if (bt.ppv != null || bt.npv != null) {
+        var lrm = lrMetrics(bt);
+        var lrTxt = "";
+        if (lrm.lrPos != null && isFinite(lrm.lrPos)) lrTxt += " LR+ " + H.fmt(lrm.lrPos, 2);
+        if (lrm.lrNeg != null && isFinite(lrm.lrNeg)) lrTxt += (lrTxt ? "," : "") + " LR- " + H.fmt(lrm.lrNeg, 2);
+        if (lrm.accuracy != null && isFinite(lrm.accuracy)) lrTxt += (lrTxt ? "," : "") + " overall accuracy " + pct(lrm.accuracy, H);
         h += '<p class="rmd-mc-gloss">In this sample, PPV ' + H.esc(bt.ppv == null ? "not available" : pct(bt.ppv, H)) + ' and NPV ' +
-          H.esc(bt.npv == null ? "not available" : pct(bt.npv, H)) + '. These change with how common ' + H.esc(r.positiveLevel) + ' is, so they may not carry over to another hospital.</p>';
+          H.esc(bt.npv == null ? "not available" : pct(bt.npv, H)) + (lrTxt ? (" (" + H.esc(lrTxt.trim()) + ")") : "") +
+          '. PPV and NPV change with how common ' + H.esc(r.positiveLevel) + ' is, so they may not carry over to another hospital.</p>';
       }
       if (bt.ties && bt.ties.length > 1) {
         var others = [];
@@ -246,9 +263,16 @@
   function bestSentence(t, r, H) {
     var bt = t.best;
     if (!bt || !isFinite(bt.threshold)) return "";
+    var lrm = lrMetrics(bt);
+    var extra = [];
+    if (bt.ppv != null) extra.push("PPV " + pct(bt.ppv, H));
+    if (bt.npv != null) extra.push("NPV " + pct(bt.npv, H));
+    if (lrm.lrPos != null && isFinite(lrm.lrPos)) extra.push("LR+ " + H.fmt(lrm.lrPos, 2));
+    if (lrm.lrNeg != null && isFinite(lrm.lrNeg)) extra.push("LR- " + H.fmt(lrm.lrNeg, 2));
     return "At the Youden cut-off of " + cutStr(bt.threshold, H) + " (values " + (bt.positiveWhen === "below" ? "below" : "above") +
       " it positive), sensitivity was " + pct(bt.sensitivity, H) + " (" + ciPct(bt.sensitivityCi, H) + ") and specificity " +
-      pct(bt.specificity, H) + " (" + ciPct(bt.specificityCi, H) + ").";
+      pct(bt.specificity, H) + " (" + ciPct(bt.specificityCi, H) + ")" +
+      (extra.length ? (", with " + extra.join(", ")) : "") + ".";
   }
 
   function paragraph(result, h) {
@@ -300,15 +324,19 @@
   function csvRows(result, h) {
     var H = helpers(h);
     var rows = [["Test", "n", "With " + result.positiveLevel, "Without", "Positive when", "AUC", "CI lower", "CI upper", "SE",
-      "Cut-off", "Sensitivity", "Sens CI lower", "Sens CI upper", "Specificity", "Spec CI lower", "Spec CI upper", "PPV", "NPV", "Rows dropped"]];
+      "Cut-off", "Sensitivity", "Sens CI lower", "Sens CI upper", "Specificity", "Spec CI lower", "Spec CI upper", "PPV", "NPV", "LR+", "LR-", "Accuracy", "Rows dropped"]];
     var i, k;
     for (i = 0; i < result.tests.length; i++) {
-      var t = result.tests[i], bt = t.best || {};
+      var t = result.tests[i], bt = t.best || {}, lrm = lrMetrics(bt);
       rows.push([t.name, t.n, t.nCases, t.nControls, t.direction === ">" ? "lower" : "higher",
         H.fmt(t.auc, 4), H.fmt(t.ciLower, 4), H.fmt(t.ciUpper, 4), H.fmt(t.se, 4),
         cutStr(bt.threshold, H), H.fmt(bt.sensitivity, 4), H.fmt(bt.sensitivityCi && bt.sensitivityCi[0], 4), H.fmt(bt.sensitivityCi && bt.sensitivityCi[1], 4),
         H.fmt(bt.specificity, 4), H.fmt(bt.specificityCi && bt.specificityCi[0], 4), H.fmt(bt.specificityCi && bt.specificityCi[1], 4),
-        H.fmt(bt.ppv, 4), H.fmt(bt.npv, 4), t.dropped || 0]);
+        H.fmt(bt.ppv, 4), H.fmt(bt.npv, 4),
+        lrm.lrPos != null && isFinite(lrm.lrPos) ? H.fmt(lrm.lrPos, 3) : "",
+        lrm.lrNeg != null && isFinite(lrm.lrNeg) ? H.fmt(lrm.lrNeg, 3) : "",
+        lrm.accuracy != null && isFinite(lrm.accuracy) ? H.fmt(lrm.accuracy, 4) : "",
+        t.dropped || 0]);
     }
     var cs = result.comparisons || [];
     if (cs.length) {
@@ -338,6 +366,7 @@
     paragraph: paragraph,
     manuscriptText: manuscriptText,
     csvRows: csvRows,
+    lrMetrics: lrMetrics,
     cutStr: function (x) { return cutStr(x, helpers()); }
   };
 

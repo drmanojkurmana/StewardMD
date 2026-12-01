@@ -96,6 +96,7 @@
       t.indexOf("master") >= 0 || t.indexOf("observational") >= 0 ||
       t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0 ||
       t.indexOf("survey") >= 0 ||
+      (t.indexOf("diagnostic") >= 0 && t.indexOf("review") < 0 && t.indexOf("synthesis") < 0) ||
       t.indexOf("thesis") >= 0;
   }
 
@@ -2935,6 +2936,9 @@
       }
       if (plan.aim === "time_to_event") {
         return ss.logRankEvents({ hr: Number(inp.hr), alpha: Number(inp.alpha) || 0.05, power: Number(inp.power) || 0.80, allocation: Number(inp.allocation) || 0.5, probEvent: Number(inp.probEvent), dropout: Number(inp.dropout) || 0 });
+      }
+      if (plan.aim === "diagnostic" && typeof ss.diagnosticAccuracy === "function") {
+        return ss.diagnosticAccuracy({ sensitivity: Number(inp.sensitivity), specificity: Number(inp.specificity), prevalence: Number(inp.prevalence), precision: Number(inp.precision) || 0.05, alpha: Number(inp.alpha) || 0.05, dropout: Number(inp.dropout) || 0 });
       }
     } catch (e) {}
     return null;
@@ -6285,10 +6289,13 @@
       }
       if (isObs && strobeScreen && typeof strobeScreen.hasData === "function" &&
           typeof strobeScreen.generateSvg === "function" && strobeScreen.hasData(strobeRec)) {
+        var isDiagFlow = !!(proj && /\bdiagnostic\b/i.test(String(proj.studyType || proj.study_type || "")) && !/\breview\b|\bsynthesis\b/i.test(String(proj.studyType || proj.study_type || "")));
         flowFigs.push({
-          id: "strobe",
+          id: isDiagFlow ? "stard" : "strobe",
           svg: strobeScreen.generateSvg(strobeRec, { theme: "light" }),
-          caption: "STROBE participant flow diagram showing eligibility screening, inclusion, follow-up, and analysis."
+          caption: isDiagFlow
+            ? "STARD participant flow diagram showing eligibility screening, testing against the reference standard, exclusions or indeterminate results, and analysis."
+            : "STROBE participant flow diagram showing eligibility screening, inclusion, follow-up, and analysis."
         });
       }
       var hasMc = !!(mcAnalyses && typeof mcAnalyses === "object" && Object.keys(mcAnalyses).length > 0);
