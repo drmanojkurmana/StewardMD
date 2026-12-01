@@ -18,8 +18,9 @@
   var D = G.document;
 
   var CLIPS = {
-    v: { src: "/prep/startup/prep-startup-v.mp4", start: "/prep/startup/prep-startup-v-start.webp", end: "/prep/startup/prep-startup-v-end.webp", ratio: 9 / 16, dur: 6 },
-    h: { src: "/prep/startup/prep-startup-h.mp4", start: "/prep/startup/prep-startup-h-start.webp", end: "/prep/startup/prep-startup-h-end.webp", ratio: 4 / 3, dur: 6 }
+    // beats: the clip's hits in ms (tools/mascot/beats.py), a strong haptic on each (haptics.js follow)
+    v: { src: "/prep/startup/prep-startup-v.mp4", start: "/prep/startup/prep-startup-v-start.webp", end: "/prep/startup/prep-startup-v-end.webp", ratio: 9 / 16, dur: 6, beats: [667, 1233, 1767, 2433, 2967, 3933, 4967] },
+    h: { src: "/prep/startup/prep-startup-h.mp4", start: "/prep/startup/prep-startup-h-start.webp", end: "/prep/startup/prep-startup-h-end.webp", ratio: 4 / 3, dur: 6, beats: [600, 1100, 1733, 2267, 3167, 3933, 5000] }
   };
   var V = "5";
 
@@ -214,6 +215,7 @@
       var p = v.play();
       if (p && p.catch) p.catch(function (err) { if (err && err.name === "AbortError") return; onError(); });
     } catch (e) { onError(); }
+    try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.follow) G.SMD_HAPTICS.follow(v, CLIPS[rec.key].beats); } catch (e) {}
 
     // Safety net if "ended" never fires (stalled decode): longest clip plus slack.
     rec.endT = G.setTimeout(function () { requestFinish(false); }, 11000);
