@@ -4437,18 +4437,34 @@
     var f = o.querySelector(".ppv-frame"), stage = o.querySelector(".ppv-stage"), fitBtn = o.querySelector(".ppv-fit"), natural = false, ro = null;
     function layout() {
       var W = stage.clientWidth, H = stage.clientHeight, s = 1;
-      f.style.width = W + "px"; f.style.height = H + "px"; f.style.transform = "";
-      if (natural) return;
+      f.style.width = W + "px"; f.style.height = H + "px"; f.style.transform = ""; f.style.marginBottom = ""; f.style.marginLeft = ""; stage.style.overflow = "hidden";
+      if (natural) { stage.style.overflow = "auto"; return; }
+      // Fit = the whole page on screen, top to bottom (owner 2026-12-01, iPad): scale by width AND height, re-measured
+      // whenever the page grows (a different option shows its result/Rx below the tree).
       try {
-        var d = f.contentDocument, sw = Math.max(d.documentElement.scrollWidth, d.body ? d.body.scrollWidth : 0);
-        if (sw > W + 2) { s = W / sw; f.style.width = sw + "px"; f.style.height = (H / s) + "px"; f.style.transform = "scale(" + s + ")"; }
+        // The tree grows with its width, so a few layout widths are tried and the one that scales up largest wins.
+        var d = f.contentDocument, de = d.documentElement, sw = Math.max(de.scrollWidth, d.body ? d.body.scrollWidth : 0), i, c, h, bs = 0, bw = W, bh = H, cand = [Math.max(W, sw), 1100, 900, 780, 680, 600, 540];
+        for (i = 0; i < cand.length; i++) {
+          c = cand[i]; if (i && (c > W || c < 520)) continue;
+          f.style.width = c + "px"; f.style.height = "300px";
+          h = Math.max(de.scrollHeight, d.body ? d.body.scrollHeight : 0, 1);
+          s = Math.min(1, W / c, H / h);
+          if (s > bs + 0.001) { bs = s; bw = c; bh = h; }
+        }
+        s = Math.max(bs, 0.2);
+        f.style.width = bw + "px"; f.style.height = Math.max(bh, H / s) + "px";
+        if (s < 0.999) {
+          f.style.transform = "scale(" + s + ")"; f.style.marginLeft = Math.max(0, (W - bw * s) / 2) + "px";
+          f.style.marginBottom = (-Math.max(bh, H / s) * (1 - s)) + "px";
+          if (bh * s > H + 2) stage.style.overflow = "hidden auto";
+        }
       } catch (_) {}
     }
     function close() { if (ro) ro.disconnect(); window.removeEventListener("resize", layout); document.removeEventListener("keydown", key); if (o.parentNode) o.parentNode.removeChild(o); document.documentElement.classList.remove("ppv-open"); }
     function key(e) { if (e.key === "Escape") close(); }
     f.addEventListener("load", function () {
       layout();
-      try { if (window.ResizeObserver) { ro = new ResizeObserver(layout); ro.observe(f.contentDocument.documentElement); } } catch (_) {}
+      try { if (window.ResizeObserver) { ro = new ResizeObserver(layout); ro.observe(f.contentDocument.documentElement); if (f.contentDocument.body) ro.observe(f.contentDocument.body); } } catch (_) {}
     });
     fitBtn.addEventListener("click", function () { natural = !natural; fitBtn.setAttribute("aria-pressed", natural ? "true" : "false"); fitBtn.textContent = natural ? "Fit" : "Zoom"; layout(); });
     o.querySelector(".ppv-back").addEventListener("click", close);
@@ -4809,7 +4825,7 @@
     var rd = kbReaderBodyHTML(id, H, { name: name, reason: reason, syn: syn, causes: synCauses, mgmt: rdMgmt, confirm: rdConfirm, keyIx: rdKeyIx });
 
     el.innerHTML = '<div class="dx-mgmt-top"><button class="dx-back" id="dxMgmtBack" type="button">' + backLabel + '</button>' +
-        '<div class="dx-reader-brand dx-reader-brand-kb"><img class="dx-reader-logo" src="/logo.png" alt="" width="28" height="28" decoding="async"><div class="dx-reader-brandtx"><strong>StewardMD</strong><span>Knowledge Base</span></div></div><span class="dx-reader-spacer dx-reader-topacts"></span></div>' +
+        '<div class="dx-reader-brand dx-reader-brand-kb"><img class="dx-reader-logo" src="/logo.png" alt="" width="28" height="28" decoding="async"><div class="dx-reader-brandtx"><strong>Steward<b class="smd-md">MD</b></strong><span>Knowledge Base</span></div></div><span class="dx-reader-spacer dx-reader-topacts"></span></div>' +
       '<div class="kbr-sheet" aria-hidden="true"></div>' +
       '<div class="dx-mgmt-body"><div class="kbr-read" data-hl-key="' + esc("kb:" + id) + '">' +
         '<section class="dx-reader-hero">' +
@@ -5719,7 +5735,7 @@
     }
   }
   // Universal search: the KB index and opener are closure-private; expose read-only handles.
-  try { window.SMD_KB = { search: kbSearch, open: kbOpen }; } catch (e) {}
+  try { window.SMD_KB = { search: kbSearch, open: kbOpen, branch: kbBranch }; } catch (e) {}
   function kbReadList(kind) { try { var list = JSON.parse(localStorage.getItem("smd_library_" + kind) || "[]"); return Array.isArray(list) ? list.filter(function (x) { return typeof x === "string"; }) : []; } catch (e) { return []; } }
   function kbSaveList(kind, list) { try { localStorage.setItem("smd_library_" + kind, JSON.stringify(list)); return true; } catch (e) { return false; } }
   /* Your library (owner mock 2026-11-11): two list rows (icon, label, count, chevron) split by a hairline, each opens
@@ -5859,7 +5875,7 @@
   }
   // One banner for every Knowledge Library page: the logo mark beside the name (owner: keep the banner with logo).
   function kbBannerHTML() {
-    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34" decoding="async"><div class="smd-kb-brand"><strong>StewardMD</strong><span>Knowledge Base</span></div></div>';
+    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34" decoding="async"><div class="smd-kb-brand"><strong>Steward<b class="smd-md">MD</b></strong><span>Knowledge Base</span></div></div>';
   }
   window.SMD_KB_BANNER = kbBannerHTML;
   // A search field with a drawn magnifier; the input keeps its own id/class so existing handlers still bind.
@@ -5926,7 +5942,7 @@
     var live = o.querySelector(".kblib-discover");
     if (!vv || !vv.height || !live) { o.style.top = o.style.bottom = o.style.height = ""; return; }
     var ih = window.innerHeight || vv.height, kb = ih - vv.height - (vv.offsetTop || 0);
-    if ((vv.offsetTop || 0) > 1 || kb > 80) { o.style.top = Math.round(vv.offsetTop || 0) + "px"; o.style.bottom = "auto"; o.style.height = Math.round(vv.height) + "px"; }
+    if ((vv.offsetTop || 0) > 1 || kb > 80) { var top = Math.round(vv.offsetTop || 0); o.style.top = top + "px"; o.style.bottom = "auto"; o.style.height = Math.max(Math.round(vv.height), ih - top) + "px"; }   // never shorter than the layout viewport: the keyboard covers the spare part, the app behind never shows
     else { o.style.top = o.style.bottom = o.style.height = ""; }
   }
   function kbBindViewport() {
@@ -5952,7 +5968,7 @@
     var top = o.querySelector(".sbref-top");
     if (top && !top.querySelector(".kbh-brand")) {
       var b = document.createElement("div"); b.className = "kbh-brand"; b.setAttribute("aria-hidden", "true");
-      b.innerHTML = '<img src="/logo.png" alt="" width="28" height="28" decoding="async"><i class="kbh-div"></i><span><strong>StewardMD</strong><small>Knowledge Base</small></span>';
+      b.innerHTML = '<img src="/logo.png" alt="" width="28" height="28" decoding="async"><i class="kbh-div"></i><span><strong>Steward<b class="smd-md">MD</b></strong><small>Knowledge Base</small></span>';
       top.insertBefore(b, top.firstChild);
     }
     // the freshly rendered field is the one in the page; an older one may still sit in the bar (c)
@@ -6001,7 +6017,7 @@
       kbPersonalHTML(entries) +
       ((window.SMD_IMGLIB && window.SMD_IMGLIB.enabled()) ? '<button type="button" class="kblib-imglib" id="kblibImgLib"><span class="kblib-imglib-t">Image Library</span><small>Every captioned image in the app, by system</small></button>' : '') +
       '<div class="kblib-discovery" id="kblibDiscovery">' +
-      '<div class="kblib-section-heading"><h2>Explore a branch</h2><span>' + branches.length + ' branches</span></div><div class="kblib-tiles">' + featured.map(tile).join("") + '</div>' +
+      '<div class="kblib-section-heading"><h2>Specialties</h2><span>' + branches.length + ' branches</span></div><div class="kblib-tiles">' + featured.map(tile).join("") + '</div>' +
       '<details class="kblib-all-branches"><summary>See all medical branches</summary><div class="kblib-tiles">' + branches.filter(function (b) { return featured.indexOf(b) < 0; }).map(tile).join("") + '</div></details></div>' +
       '<div class="kblib-section-heading"><h2 id="kblibResultsTitle">Disease index</h2><button type="button" id="kblibClear" class="kblib-clear">Clear filters</button></div>' +
       '<details class="kblib-refine"><summary>Refine by type, source or branch</summary><div class="kblib-filters">' +
@@ -7235,13 +7251,14 @@
     // has the ON-DEVICE model write the answer for free instead of paying for a cloud summary.
     // Resolves { sources:[{title,url,site,snippet}] } | { error }. Not decorated/rerouted itself -
     // called directly by maik-engine.js's route(), which is what decides cloud vs on-device.
-    researchSnippets: function (question, history) {
+    researchSnippets: function (question, history, opts) {
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       var q = String(question || "").slice(0, 500); if (!q) return Promise.resolve({ error: "no-question" });
       var payload = { question: q, snippetsOnly: true };
+      if (opts && opts.fetchTop) payload.fetchTop = true;
       if (Array.isArray(history) && history.length) payload.history = history.slice(-4).map(function (t) { return { q: String((t && t.q) || "").slice(0, 300), a: String((t && t.a) || "").slice(0, 300) }; });
       var p = aiHeaders().then(function (h) { return fetch(b + "/research", { method: "POST", headers: h, body: JSON.stringify(payload) }); }).then(function (r) { return r.json(); }).catch(function (e) { return { error: String(e && e.message || e) }; });
-      return raceTimeout(p, 20000, { error: "timeout" });
+      return raceTimeout(p, (opts && opts.fetchTop) ? 25000 : 20000, { error: "timeout" });
     },
     // Cloud extraction from OCR TEXT ONLY (never an image). POSTs the scrubbed text to
     // /api/ai/vision → { kind, fields }. 429/offline/off are surfaced as { error }.

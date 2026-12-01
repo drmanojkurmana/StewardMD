@@ -106,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cannabis use disorder."
+    },
+    {
+      "id": "cannabis_use_disorder-cannabis-use-disorder-cud-total-management-asam-apa-nice-ips-india",
+      "title": "Cannabis Use Disorder (CUD) Total Management (ASAM / APA / NICE / IPS India)",
+      "page": "/kb/pathways/cannabis-use-disorder-cud-total-management-asam-apa-nice-ips-india.html"
     }
   ],
   "tables": [
@@ -161,14 +166,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic elements in cannabis use disorder",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Pattern of use and impairment", "cells": [{"text": "Problematic use with clinically significant impairment or distress; graded by severity"}], "cite": "c1"},
-        {"parameter": "Intoxication features", "cells": [{"text": "Conjunctival injection, increased appetite, dry mouth, tachycardia, impaired coordination and short-term memory"}], "cite": "c1"},
-        {"parameter": "Withdrawal features", "cells": [{"text": "Irritability, anxiety, sleep disturbance, vivid dreams, reduced appetite and restlessness"}], "cite": "c1"},
-        {"parameter": "Substance history including potency and route", "cells": [{"text": "High-potency products and concentrates"}], "cite": "c1"},
-        {"parameter": "Urine toxicology for cannabinoids", "cells": [{"text": "Confirms recent use"}], "cite": "c1"},
-        {"parameter": "Screening for comorbid psychiatric disorders", "cells": [{"text": "Psychosis risk, depression and suicidal ideation"}], "cite": "c1"}
+        {
+          "parameter": "Pattern of use and impairment",
+          "cells": [
+            {
+              "text": "Problematic use with clinically significant impairment or distress; graded by severity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intoxication features",
+          "cells": [
+            {
+              "text": "Conjunctival injection, increased appetite, dry mouth, tachycardia, impaired coordination and short-term memory"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Withdrawal features",
+          "cells": [
+            {
+              "text": "Irritability, anxiety, sleep disturbance, vivid dreams, reduced appetite and restlessness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Substance history including potency and route",
+          "cells": [
+            {
+              "text": "High-potency products and concentrates"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine toxicology for cannabinoids",
+          "cells": [
+            {
+              "text": "Confirms recent use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screening for comorbid psychiatric disorders",
+          "cells": [
+            {
+              "text": "Psychosis risk, depression and suicidal ideation"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -176,13 +231,71 @@
       "kind": "treatment",
       "title": "Management options in cannabis use disorder",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Psychosocial treatment", "cells": [{"text": "Motivational interviewing, cognitive behavioural therapy and contingency management"}, {"text": "First-line; no firmly established specific pharmacotherapy"}], "cite": "c1"},
-        {"parameter": "Withdrawal management", "cells": [{"text": "Supportive care for irritability, anxiety, sleep disturbance and restlessness"}, {"text": "Withdrawal can drive continued use"}], "cite": "c1"},
-        {"parameter": "Comorbidity and psychosis risk", "cells": [{"text": "Screen for and treat comorbid psychiatric disorders; assess psychosis risk, especially with early-onset heavy use"}, {"text": "Self-medication is common"}], "cite": "c1"},
-        {"parameter": "Harm reduction", "cells": [{"text": "Reduce use of high-potency products and concentrates"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Cannabinoid hyperemesis", "cells": [{"text": "Consider in cyclical vomiting; manage by cessation"}, {"text": "Heavy chronic use"}], "cite": "c1"}
+        {
+          "parameter": "Psychosocial treatment",
+          "cells": [
+            {
+              "text": "Motivational interviewing, cognitive behavioural therapy and contingency management"
+            },
+            {
+              "text": "First-line; no firmly established specific pharmacotherapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Withdrawal management",
+          "cells": [
+            {
+              "text": "Supportive care for irritability, anxiety, sleep disturbance and restlessness"
+            },
+            {
+              "text": "Withdrawal can drive continued use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Comorbidity and psychosis risk",
+          "cells": [
+            {
+              "text": "Screen for and treat comorbid psychiatric disorders; assess psychosis risk, especially with early-onset heavy use"
+            },
+            {
+              "text": "Self-medication is common"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Harm reduction",
+          "cells": [
+            {
+              "text": "Reduce use of high-potency products and concentrates"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cannabinoid hyperemesis",
+          "cells": [
+            {
+              "text": "Consider in cyclical vomiting; manage by cessation"
+            },
+            {
+              "text": "Heavy chronic use"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -192,24 +305,96 @@
       "title": "Assessment and management of cannabis use disorder",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Problematic cannabis use with impairment, craving or continued use despite harm", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: emerging psychotic symptoms, suicidal ideation, or severe dehydration from vomiting?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent psychiatric review; safety assessment; treat dehydration", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Substance history including potency; urine cannabinoid screen; screen for comorbidity", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Use disorder confirmed with impairment?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Psychosocial treatment: motivational interviewing, CBT, contingency management; manage withdrawal", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Reassess the symptoms; consider primary anxiety, mood or psychotic disorder", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Many reduce or stop use with psychosocial treatment; early-onset heavy use worsens prognosis", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Problematic cannabis use with impairment, craving or continued use despite harm",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: emerging psychotic symptoms, suicidal ideation, or severe dehydration from vomiting?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent psychiatric review; safety assessment; treat dehydration",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Substance history including potency; urine cannabinoid screen; screen for comorbidity",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Use disorder confirmed with impairment?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Psychosocial treatment: motivational interviewing, CBT, contingency management; manage withdrawal",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Reassess the symptoms; consider primary anxiety, mood or psychotic disorder",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Many reduce or stop use with psychosocial treatment; early-onset heavy use worsens prognosis",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

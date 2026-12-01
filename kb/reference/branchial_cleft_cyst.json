@@ -108,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of branchial cleft cyst."
+    },
+    {
+      "id": "branchial_cleft_cyst-branchial-cleft-cyst-1st-2nd-3rd-4th-arch-anomalies-total-management-aao-hns-nccn-neck-mass-ent",
+      "title": "Branchial Cleft Cyst (1st, 2nd, 3rd & 4th Arch Anomalies) Total Management (AAO-HNS / NCCN Neck Mass / ENT)",
+      "page": "/kb/pathways/branchial-cleft-cyst-1st-2nd-3rd-4th-arch-anomalies-total-management-aao-hns-nccn-neck-mass-ent.html"
     }
   ],
   "tables": [
@@ -163,13 +168,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in branchial cleft cyst",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Neck ultrasound", "cells": [{"text": "Characterises the cystic lesion"}], "cite": "c1"},
-        {"parameter": "Contrast-enhanced CT or MRI", "cells": [{"text": "Extent of the lesion and relationship to the carotid sheath"}], "cite": "c1"},
-        {"parameter": "Fine-needle aspiration cytology", "cells": [{"text": "Cytology, interpreted with care given overlap with cystic metastasis"}], "cite": "c1"},
-        {"parameter": "Panendoscopy and oropharyngeal examination", "cells": [{"text": "Occult primary tumour in adults"}], "cite": "c1"},
-        {"parameter": "HPV or p16 testing", "cells": [{"text": "Used when malignancy is a concern"}], "cite": "c1"}
+        {
+          "parameter": "Neck ultrasound",
+          "cells": [
+            {
+              "text": "Characterises the cystic lesion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Contrast-enhanced CT or MRI",
+          "cells": [
+            {
+              "text": "Extent of the lesion and relationship to the carotid sheath"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fine-needle aspiration cytology",
+          "cells": [
+            {
+              "text": "Cytology, interpreted with care given overlap with cystic metastasis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Panendoscopy and oropharyngeal examination",
+          "cells": [
+            {
+              "text": "Occult primary tumour in adults"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HPV or p16 testing",
+          "cells": [
+            {
+              "text": "Used when malignancy is a concern"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -177,10 +224,28 @@
       "kind": "ddx",
       "title": "Look-alike lateral and midline neck masses",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Cystic metastatic squamous cell carcinoma", "cells": [{"text": "A new cystic lateral neck mass in an adult over about forty; HPV-related oropharyngeal primary"}], "cite": "c1"},
-        {"parameter": "Thyroglossal duct cyst", "cells": [{"text": "Lies close to the midline rather than the anterior border of the sternocleidomastoid"}], "cite": "c1"}
+        {
+          "parameter": "Cystic metastatic squamous cell carcinoma",
+          "cells": [
+            {
+              "text": "A new cystic lateral neck mass in an adult over about forty; HPV-related oropharyngeal primary"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroglossal duct cyst",
+          "cells": [
+            {
+              "text": "Lies close to the midline rather than the anterior border of the sternocleidomastoid"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -188,15 +253,95 @@
       "kind": "treatment",
       "title": "Management options in branchial cleft cyst",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Control of active infection", "cells": [{"text": "Antibiotics and drainage before elective excision"}, {"text": "Infected cyst"}], "cite": "c1"},
-        {"parameter": "Imaging for surgical planning", "cells": [{"text": "Cross-sectional imaging of the tract and its relationship to the carotid sheath"}, {"text": "Before surgery"}], "cite": "c1"},
-        {"parameter": "Exclusion of cystic nodal metastasis", "cells": [{"text": "Panendoscopy and HPV or p16 testing in adults before assuming a benign lesion"}, {"text": "Adults"}], "cite": "c1"},
-        {"parameter": "Complete surgical excision", "cells": [{"text": "Excise the cyst with any sinus or fistulous tract"}, {"text": "Definitive cure"}], "cite": "c1"},
-        {"parameter": "Meticulous tract removal", "cells": [{"text": "Complete removal of the tract to minimise recurrence"}, {"text": "Reduces recurrence"}], "cite": "c1"},
-        {"parameter": "Referral", "cells": [{"text": "Otolaryngology or head and neck surgery"}, {"text": "Specialist surgery"}], "cite": "c1"},
-        {"parameter": "Postoperative surveillance", "cells": [{"text": "Monitor for recurrence"}, {"text": "Ongoing"}], "cite": "c1"}
+        {
+          "parameter": "Control of active infection",
+          "cells": [
+            {
+              "text": "Antibiotics and drainage before elective excision"
+            },
+            {
+              "text": "Infected cyst"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Imaging for surgical planning",
+          "cells": [
+            {
+              "text": "Cross-sectional imaging of the tract and its relationship to the carotid sheath"
+            },
+            {
+              "text": "Before surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Exclusion of cystic nodal metastasis",
+          "cells": [
+            {
+              "text": "Panendoscopy and HPV or p16 testing in adults before assuming a benign lesion"
+            },
+            {
+              "text": "Adults"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Complete surgical excision",
+          "cells": [
+            {
+              "text": "Excise the cyst with any sinus or fistulous tract"
+            },
+            {
+              "text": "Definitive cure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Meticulous tract removal",
+          "cells": [
+            {
+              "text": "Complete removal of the tract to minimise recurrence"
+            },
+            {
+              "text": "Reduces recurrence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Referral",
+          "cells": [
+            {
+              "text": "Otolaryngology or head and neck surgery"
+            },
+            {
+              "text": "Specialist surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Postoperative surveillance",
+          "cells": [
+            {
+              "text": "Monitor for recurrence"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -206,26 +351,107 @@
       "title": "Diagnosis and management of branchial cleft cyst",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Painless fluctuant swelling along the anterior border of the sternocleidomastoid", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: new cystic lateral mass in an adult over about forty, rapid growth, or fixation?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: panendoscopy, HPV or p16 testing and fine-needle aspiration for cystic metastasis", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Neck ultrasound and contrast-enhanced CT or MRI to define the tract and carotid relationship", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Active infection or abscess present?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Antibiotics and drainage, then elective excision", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Complete surgical excision of the cyst and associated tract", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Malignant cystic metastasis: manage as cancer, not as a branchial cyst", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Complete excision is generally curative; surveillance for recurrence", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Painless fluctuant swelling along the anterior border of the sternocleidomastoid",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: new cystic lateral mass in an adult over about forty, rapid growth, or fixation?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: panendoscopy, HPV or p16 testing and fine-needle aspiration for cystic metastasis",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Neck ultrasound and contrast-enhanced CT or MRI to define the tract and carotid relationship",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Active infection or abscess present?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Antibiotics and drainage, then elective excision",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Complete surgical excision of the cyst and associated tract",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Malignant cystic metastasis: manage as cancer, not as a branchial cyst",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Complete excision is generally curative; surveillance for recurrence",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n8", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n7", "label": "Next"},
-        {"from": "n7", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n7",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]

@@ -209,14 +209,37 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   beat, right/wrong decoded ahead, an action waits for its atlas. No repack. The real fix is a per-action VIDEO source
   (coherent 24 fps): prompts at `~/Desktop/Mascot-Video-Prompts.md`. Review motion with `FILM=<dir>` on
   `test/run-prep-mascot-pack-ui.mjs` (canvas every 33 ms).
+  **Preview (2026-12-01, owner: "preview at study buddy to see and select each model in settings"):** every character
+  row in the Study buddy sheet has Preview: his idle, a right answer and his power move (`preview.webp` in the pack's
+  version folder, `tools/mascot/preview.py`, 0.4 to 1 MB, fetched only when opened; reduced motion: `thumb.webp`), with
+  the size and the same Download and use / Use button. Settings > Study buddy has a Character row that opens the same
+  sheet (`p-char`). Android back leaves the preview first. A new pack needs `preview.py` then
+  `upload.mjs <dir> --only preview.webp` (or a full upload: it includes preview.webp when present).
+  **Sideways screens and Gojo's film (2026-12-01):** a fixed film can have versions of different shapes; `pickFilm(films,
+  n, wide)` gives a sideways screen (an iPad in landscape, `innerWidth > innerHeight`) the landscape one. Zenitsu v7
+  adds `fiveL` (landscape 5-streak, with sound). Gojo v4 has one film (Hollow Purple, landscape), so it plays at every
+  5 in a row (owner: "every 5, any streak, same video").
+  **The 5-streak film (2026-12-01, owner: "only for first 5 correct, or five correct after breaking streak; with sound
+  and high vibration"):** a manifest film with `at: 5` plays at exactly 5 in a row, every time (a broken streak counts
+  from 0 again); the other films take turns at 10, 15, 20... (`pickFilm`). `sound: true` plays its own AAC track
+  (`cinema.py --audio`; Capacitor sets no user-gesture rule for media on iOS or Android; refused -> silent replay), and
+  its hits are three heavy pulses (`thud`). Zenitsu v6. Never with another celebration (`otherCele`); a 100% set gets
+  the card, the boss clip only after a boss fight.
+  **Films are stacked H.264 (2026-12-01):** the VP9/HEVC-with-alpha films drew an opaque white wall with blocky edges
+  over the question on the owner's iPad (HEVC alpha in WKWebView). Now each film is ONE plain H.264 MP4 twice the
+  height, premultiplied colour on top and alpha as grey below (`tools/mascot/cinema.py`), recombined by WebGL in
+  `stackGL` (hidden `<video>` -> texture -> canvas). Same file on every phone, 5.8 to 8.9 MB each (was 11 to 33 MB),
+  SSIM 0.986 to 0.990. Checked in real WebKit with `node test/webkit-stack-check.mjs <film> [w=1280&h=720]` (opens
+  Safari, reads the pixels back: corners alpha 0, no white). Older installs' alpha films never play on Apple; no WebGL:
+  confetti. Zenitsu v5.
   **Celebrations, every MCQ screen (2026-12-01, owner: "with all 5 achievements, in every module", "for every 5 one
   video, for every 10 one video", "haptics when he arrives"):** `PREP_MASCOT_PACK.celebrate(n)` is the one entry point,
   called at 5, 10, 15... in a row by practice sets (`prep.js` streakCele, study mode only: a test never shows
   correctness), lessons (`prep-lessons.js` score) and PrepReels (`prep-medigram.js`, `S.run`); the buddy's own power cue
   goes through it too and a second call while one plays is a no-op (one streak, one film). Plays only the SELECTED
   buddy's films, only when the buddy is on, never with reduced motion, only from the phone's copy (never fetched
-  mid-set); false = the caller's confetti. Manifest `cinemas: [{tier 5|10, ms, beats, webm, mp4}]`; `pickFilm` gives 5s
-  the tier-5 film(s) and rotates the tier-10 ones at 10, 20, 30. A haptic on arrival, then on `beats` read off the
+  mid-set); false = the caller's confetti. Manifest `cinemas: [{tier 5|10, ms, beats, webm, mp4}]`; `pickFilm`: every 5
+  the next film in manifest order, round and round (owner: "all four alternately"; tiers are ignored). A haptic on arrival, then on `beats` read off the
   video's own play position. Installing a new version reuses same-named cached files and deletes the old version's.
   Zenitsu v4: dash (tier 5) + three dragons (tier 10).
   **Celebrations (2026-11-29, owner: "power move when 5 are correct", "remove green screen, play on the MCQ screen"):**

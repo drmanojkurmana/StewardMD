@@ -193,7 +193,7 @@
   }
   function buildPage1(plan, opts) {
     return '<div class="page page-break"><div class="hdr">' +
-      '<div class="hdr-txt"><div class="brand">StewardMD</div><div class="tag">Oncology Treatment Plan</div></div>' +
+      '<div class="hdr-txt"><div class="brand">Steward<span style="color:#0f9d8a">MD</span></div><div class="tag">Oncology Treatment Plan</div></div>' +
       '<div class="hdr-right"><div class="hr-l">PROTOCOL SHEET</div><div class="hr-s">Page 1 of 2</div></div></div>' +
       '<div class="rule"></div>' +
       buildHeaderMeta(plan, opts) +
@@ -305,7 +305,7 @@
 
   function buildPage2(plan, cycle) {
     return '<div class="page"><div class="hdr">' +
-      '<div class="hdr-txt"><div class="brand">StewardMD</div><div class="tag">Oncology Treatment Plan</div></div>' +
+      '<div class="hdr-txt"><div class="brand">Steward<span style="color:#0f9d8a">MD</span></div><div class="tag">Oncology Treatment Plan</div></div>' +
       '<div class="hdr-right"><div class="hr-l">PROTOCOL SHEET</div><div class="hr-s">Page 2 of 2</div></div></div>' +
       '<div class="rule"></div>' +
       "<h2>Cycle detail</h2>" +

@@ -106,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of canalicular adenoma."
+    },
+    {
+      "id": "canalicular_adenoma-canalicular-adenoma-minor-salivary-gland-total-management-who-head-neck-5th-ed-asco-nccn",
+      "title": "Canalicular Adenoma (Minor Salivary Gland) Total Management (WHO Head & Neck 5th Ed / ASCO / NCCN)",
+      "page": "/kb/pathways/canalicular-adenoma-minor-salivary-gland-total-management-who-head-neck-5th-ed-asco-nccn.html"
     }
   ],
   "tables": [
@@ -161,14 +166,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in canalicular adenoma",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Excisional or incisional biopsy", "cells": [{"text": "Definitive histology: branching cords with bead-like canaliculi"}], "cite": "c1"},
-        {"parameter": "Immunohistochemistry (S100, bcl-2)", "cells": [{"text": "Tumour cells S100 positive and often bcl-2 positive; no myoepithelial component"}], "cite": "c1"},
-        {"parameter": "Fine-needle aspiration cytology", "cells": [{"text": "Limited value in the lip"}], "cite": "c1"},
-        {"parameter": "Ultrasound of lip or cheek", "cells": [{"text": "Where useful"}], "cite": "c1"},
-        {"parameter": "MRI", "cells": [{"text": "Larger or deeper lesions to assess extent"}], "cite": "c1"},
-        {"parameter": "Examination of other minor gland sites", "cells": [{"text": "Multifocal nodules"}], "cite": "c1"}
+        {
+          "parameter": "Excisional or incisional biopsy",
+          "cells": [
+            {
+              "text": "Definitive histology: branching cords with bead-like canaliculi"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immunohistochemistry (S100, bcl-2)",
+          "cells": [
+            {
+              "text": "Tumour cells S100 positive and often bcl-2 positive; no myoepithelial component"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fine-needle aspiration cytology",
+          "cells": [
+            {
+              "text": "Limited value in the lip"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound of lip or cheek",
+          "cells": [
+            {
+              "text": "Where useful"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Larger or deeper lesions to assess extent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examination of other minor gland sites",
+          "cells": [
+            {
+              "text": "Multifocal nodules"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -176,11 +231,37 @@
       "kind": "ddx",
       "title": "Look-alike lip and minor salivary lesions",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Adenoid cystic carcinoma", "cells": [{"text": "Cords and canaliculi can resemble it on small biopsies; infiltrative growth and ill-defined margins on histology favour carcinoma"}], "cite": "c1"},
-        {"parameter": "Mucocele of the upper lip", "cells": [{"text": "Clinical mimic; solid nature at excision distinguishes canalicular adenoma"}], "cite": "c1"},
-        {"parameter": "Basal cell adenoma", "cells": [{"text": "Loose, hypocellular, richly vascular stroma of canalicular adenoma differs from the basal cell adenoma stroma"}], "cite": "c1"}
+        {
+          "parameter": "Adenoid cystic carcinoma",
+          "cells": [
+            {
+              "text": "Cords and canaliculi can resemble it on small biopsies; infiltrative growth and ill-defined margins on histology favour carcinoma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mucocele of the upper lip",
+          "cells": [
+            {
+              "text": "Clinical mimic; solid nature at excision distinguishes canalicular adenoma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Basal cell adenoma",
+          "cells": [
+            {
+              "text": "Loose, hypocellular, richly vascular stroma of canalicular adenoma differs from the basal cell adenoma stroma"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -188,13 +269,71 @@
       "kind": "treatment",
       "title": "Management options in canalicular adenoma",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Histological confirmation", "cells": [{"text": "Distinguish from basal cell and pleomorphic adenoma"}, {"text": "Before management"}], "cite": "c1"},
-        {"parameter": "Complete conservative local excision", "cells": [{"text": "Curative for this benign tumour"}, {"text": "Definitive"}], "cite": "c1"},
-        {"parameter": "Multifocal nodules", "cells": [{"text": "Inspect the upper lip and excise coexisting lesions at the same time"}, {"text": "Multifocality"}], "cite": "c1"},
-        {"parameter": "Margins", "cells": [{"text": "Minimal margins; avoid overtreatment of a benign lesion"}, {"text": "Benign"}], "cite": "c1"},
-        {"parameter": "Follow-up", "cells": [{"text": "Clinical review; a new nodule usually represents separate multifocal disease"}, {"text": "Ongoing"}], "cite": "c1"}
+        {
+          "parameter": "Histological confirmation",
+          "cells": [
+            {
+              "text": "Distinguish from basal cell and pleomorphic adenoma"
+            },
+            {
+              "text": "Before management"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Complete conservative local excision",
+          "cells": [
+            {
+              "text": "Curative for this benign tumour"
+            },
+            {
+              "text": "Definitive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Multifocal nodules",
+          "cells": [
+            {
+              "text": "Inspect the upper lip and excise coexisting lesions at the same time"
+            },
+            {
+              "text": "Multifocality"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Margins",
+          "cells": [
+            {
+              "text": "Minimal margins; avoid overtreatment of a benign lesion"
+            },
+            {
+              "text": "Benign"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "Clinical review; a new nodule usually represents separate multifocal disease"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -204,24 +343,96 @@
       "title": "Diagnosis and management of canalicular adenoma",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Slow-growing painless submucosal nodule of the upper lip in an older adult", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: infiltrative growth, ulceration, fixation, or new numbness?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: biopsy for malignant mimic such as adenoid cystic carcinoma; head and neck referral", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Excisional or incisional biopsy with S100 and bcl-2 immunohistochemistry", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Histology consistent with canalicular adenoma?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Complete conservative local excision; examine lip for multifocal nodules", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Reconsider the diagnosis, such as basal cell or pleomorphic adenoma or carcinoma", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Benign with excellent prognosis after excision; new nodules are usually separate lesions", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Slow-growing painless submucosal nodule of the upper lip in an older adult",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: infiltrative growth, ulceration, fixation, or new numbness?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: biopsy for malignant mimic such as adenoid cystic carcinoma; head and neck referral",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Excisional or incisional biopsy with S100 and bcl-2 immunohistochemistry",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Histology consistent with canalicular adenoma?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Complete conservative local excision; examine lip for multifocal nodules",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Reconsider the diagnosis, such as basal cell or pleomorphic adenoma or carcinoma",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Benign with excellent prognosis after excision; new nodules are usually separate lesions",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

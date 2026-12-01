@@ -146,7 +146,7 @@ import { answerCacheKey, getCachedAnswer, putCachedAnswer, getRuntimeCfg as getM
 import { finishAnalysis, betterAttempt, dropRepeatedLead, looksCutOff } from "../../_maik_finish.js";   // why an answer stopped; a Know more that restates the lead (2026-10-10)
 import { scrubMetaTalk, metaTalkStream } from "../../_maik_metatalk.js";   // no "the passage you sent" talk (2026-09-26)
 import { applyConnectContext, maikWiringOn } from "../../_connect/maik-bridge/hook.js"; // Connect Track D (smd_connect_maik, default OFF)
-import { tinyfishSearch } from "../../_search.js";
+import { tinyfishSearch, tinyfishFetch, isTrustedUrl, cleanWebText } from "../../_search.js";
 import { findFigures } from "../../_figures.js";
 import { stripIdentifiers } from "../../_deid.js";
 import { assessmentExtractPrompt, sanitizeAssessmentFields } from "./_assessment-extract.js";
@@ -2525,7 +2525,36 @@ export async function onRequest(context) {
       if (body.snippetsOnly) {
         let raw = [];
         try { raw = searchQ ? await tinyfishSearch(env, searchQ) : []; } catch (e) { raw = []; }
-        return json({ sources: raw.map(function (r) { return { title: r.title, url: r.url, site: r.site, snippet: r.snippet }; }) });
+        const sources = raw.map(function (r) {
+          const item = { title: r.title, url: r.url, site: r.site, snippet: r.snippet };
+          if (!isTrustedUrl(r.url)) item.untrusted = true;
+          return item;
+        });
+        if (!body.fetchTop) return json({ sources: sources });
+        const topItem = raw.find(function (r) { return r && r.url && isTrustedUrl(r.url); }) || null;
+        let top = null;
+        if (topItem) {
+          let fetchedText = "";
+          let fetchedTitle = "";
+          try {
+            const fetched = await tinyfishFetch(env, [topItem.url], { timeoutMs: 12000, perUrlTimeoutMs: 10000 });
+            const hit = fetched && Array.isArray(fetched.results) && fetched.results[0];
+            if (hit && (!hit.final_url || isTrustedUrl(hit.final_url))) {
+              fetchedText = cleanWebText(hit.text, 2000);
+              fetchedTitle = String(hit.title || "").slice(0, 200);
+            }
+          } catch (e) {}
+          const text = fetchedText || cleanWebText(topItem.snippet || "", 2000);
+          if (text) {
+            top = {
+              url: topItem.url,
+              title: topItem.title || fetchedTitle,
+              site: topItem.site,
+              text: text
+            };
+          }
+        }
+        return json({ sources: sources, top: top });
       }
 
       const gate = await checkQuota(env, request, "general");

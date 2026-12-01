@@ -105,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of carbon tetrachloride toxicity."
+    },
+    {
+      "id": "carbon_tetrachloride_toxicity-carbon-tetrachloride-ccl4-toxicity-total-management-goldfrank-s-aact-aasld-alf",
+      "title": "Carbon Tetrachloride (CCl4) Toxicity Total Management (Goldfrank's / AACT / AASLD ALF)",
+      "page": "/kb/pathways/carbon-tetrachloride-ccl4-toxicity-total-management-goldfrank-s-aact-aasld-alf.html"
     }
   ],
   "tables": [
@@ -160,13 +165,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in carbon tetrachloride toxicity",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Liver function tests and coagulation profile", "cells": [{"text": "Centrilobular hepatic necrosis and hepatic failure"}], "cite": "c1"},
-        {"parameter": "Renal function and urinalysis", "cells": [{"text": "Acute tubular necrosis"}], "cite": "c1"},
-        {"parameter": "Exposure history", "cells": [{"text": "Occupational exposure, solvent misuse and alcohol co-use"}], "cite": "c1"},
-        {"parameter": "Assessment for central nervous system depression", "cells": [{"text": "Acute high-dose exposure"}], "cite": "c1"},
-        {"parameter": "Exclusion of other hepatotoxins", "cells": [{"text": "Including paracetamol"}], "cite": "c1"}
+        {
+          "parameter": "Liver function tests and coagulation profile",
+          "cells": [
+            {
+              "text": "Centrilobular hepatic necrosis and hepatic failure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal function and urinalysis",
+          "cells": [
+            {
+              "text": "Acute tubular necrosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Exposure history",
+          "cells": [
+            {
+              "text": "Occupational exposure, solvent misuse and alcohol co-use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Assessment for central nervous system depression",
+          "cells": [
+            {
+              "text": "Acute high-dose exposure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Exclusion of other hepatotoxins",
+          "cells": [
+            {
+              "text": "Including paracetamol"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -174,16 +221,107 @@
       "kind": "treatment",
       "title": "Management options in carbon tetrachloride toxicity",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Removal from exposure", "cells": [{"text": "Decontamination of skin and clothing; staff personal protection"}, {"text": "Immediate"}], "cite": "c1"},
-        {"parameter": "Supportive care", "cells": [{"text": "Mainstay; no specific antidote"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "N-acetylcysteine", "cells": [{"text": "Used by some as an antioxidant to limit oxidative hepatic injury"}, {"text": "Adjunct"}], "cite": "c1"},
-        {"parameter": "Alcohol avoidance", "cells": [{"text": "Alcohol and other hepatotoxins potentiate liver injury"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Hepatic failure", "cells": [{"text": "Monitoring and support; correction of coagulopathy"}, {"text": "Acute"}], "cite": "c1"},
-        {"parameter": "Renal support", "cells": [{"text": "Monitoring; renal replacement therapy for acute tubular necrosis where needed"}, {"text": "As indicated"}], "cite": "c1"},
-        {"parameter": "Specialist referral", "cells": [{"text": "Specialist liver unit; transplantation assessment in fulminant hepatic failure"}, {"text": "Severe disease"}], "cite": "c1"},
-        {"parameter": "Occupational follow-up", "cells": [{"text": "Occupational health review and surveillance given carcinogenic potential"}, {"text": "Chronic exposure"}], "cite": "c1"}
+        {
+          "parameter": "Removal from exposure",
+          "cells": [
+            {
+              "text": "Decontamination of skin and clothing; staff personal protection"
+            },
+            {
+              "text": "Immediate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "Mainstay; no specific antidote"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "N-acetylcysteine",
+          "cells": [
+            {
+              "text": "Used by some as an antioxidant to limit oxidative hepatic injury"
+            },
+            {
+              "text": "Adjunct"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Alcohol avoidance",
+          "cells": [
+            {
+              "text": "Alcohol and other hepatotoxins potentiate liver injury"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hepatic failure",
+          "cells": [
+            {
+              "text": "Monitoring and support; correction of coagulopathy"
+            },
+            {
+              "text": "Acute"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal support",
+          "cells": [
+            {
+              "text": "Monitoring; renal replacement therapy for acute tubular necrosis where needed"
+            },
+            {
+              "text": "As indicated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specialist referral",
+          "cells": [
+            {
+              "text": "Specialist liver unit; transplantation assessment in fulminant hepatic failure"
+            },
+            {
+              "text": "Severe disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Occupational follow-up",
+          "cells": [
+            {
+              "text": "Occupational health review and surveillance given carcinogenic potential"
+            },
+            {
+              "text": "Chronic exposure"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -193,24 +331,96 @@
       "title": "Diagnosis and management of carbon tetrachloride toxicity",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Solvent exposure with central nervous system depression, then delayed hepatic or renal dysfunction", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: progressive hepatic failure, encephalopathy, oliguria, or reduced consciousness?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: specialist liver and renal review; transplant assessment; renal replacement if needed", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Liver function, coagulation, renal function and urinalysis; exposure history", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Organ injury present with compatible exposure, and other hepatotoxins excluded?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Remove from exposure; supportive care; avoid alcohol; consider N-acetylcysteine", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Evaluate paracetamol, viral hepatitis or other causes", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Outcome depends on dose and speed of supportive care; severe failure carries significant mortality", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Solvent exposure with central nervous system depression, then delayed hepatic or renal dysfunction",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: progressive hepatic failure, encephalopathy, oliguria, or reduced consciousness?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: specialist liver and renal review; transplant assessment; renal replacement if needed",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Liver function, coagulation, renal function and urinalysis; exposure history",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Organ injury present with compatible exposure, and other hepatotoxins excluded?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Remove from exposure; supportive care; avoid alcohol; consider N-acetylcysteine",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Evaluate paracetamol, viral hepatitis or other causes",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Outcome depends on dose and speed of supportive care; severe failure carries significant mortality",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

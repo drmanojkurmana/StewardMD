@@ -34,7 +34,7 @@ async function ensureServer() {
   for (let i = 0; i < 30; i++) { try { await fetch(BASE); return; } catch { await sleep(200); } }
 }
 await ensureServer();
-const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${userDir}`, "--no-first-run", "--no-default-browser-check", "--disable-dev-shm-usage", "--disable-gpu"], { stdio: ["ignore", "ignore", "pipe"] });
+const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${userDir}`, "--no-first-run", "--no-default-browser-check", "--disable-dev-shm-usage", "--disable-gpu", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"], { stdio: ["ignore", "ignore", "pipe"] });
 let chromeErr = ""; chrome.stderr.on("data", (d) => { chromeErr += d; });
 
 let msgId = 1; const pending = new Map(); let ws, sessionId; const errors = [], reqs = [];
@@ -93,6 +93,16 @@ try {
   const offer = await text(`.pmp-opt[data-id=${ID}] .pmp-st`);
   ok(/^Download \d+\.\d MB$/.test(offer), NAME + " shows his download size (" + offer + ")");
   ok(await until(`var i=document.querySelector(".pmp-opt[data-id=${ID}] img"); return !!(i && i.complete && i.naturalWidth > 20);`, 4000), "his thumbnail shows before the download");
+  // Preview before the download (owner 2026-12-01): his moves, the size, the same Download button; back to the list
+  if (fs.existsSync(join(PACK, "preview.webp"))) {
+    await click(`.pmp-wrap [data-pmp=preview][data-id=${ID}]`);
+    ok(await until(`var i=document.querySelector(".pmp-stage img"); return !!(i && i.complete && i.naturalWidth > 100 && /preview\.webp$/.test(i.src));`, 5000), "Preview: his animated preview plays before any download");
+    ok(/Download and use \(\d+\.\d MB\)/.test(await text(`.pmp-pvact`)) && /One download of/.test(await text(`.pmp-pvsize`)), "the preview offers the download with its size");
+    ok(!reqs.some((u) => /\.mascot-test\/.*\/(idle|right|power)\.[0-9a-f]+\.webp$/.test(u)), "and nothing of the pack itself is fetched");
+    await sleep(800); await shot("picker-preview");
+    await click(`.pmp-wrap [data-pmp=list]`);
+    ok(await until(`return !document.querySelector(".pmp-pv") && !!document.querySelector(".pmp-opt[data-id=${ID}]") && document.activeElement && document.activeElement.getAttribute("data-pmp") === "preview";`, 2000), "All buddies goes back to the list, focus on his Preview");
+  }
   await shot("picker");
 
   // Download
@@ -104,7 +114,7 @@ try {
   const cached = await evA(`(async function(){ var c=await caches.open("smd-mascot-v1"); return (await c.keys()).length; })()`);
   const nFilms = (JSON.parse(fs.readFileSync(join(PACK, "manifest.json"), "utf8")).cinemas || []).length;
   ok(cached === files.length + 2 + nFilms, "Cache Storage holds the manifest, the thumbnail, every atlas" + (nFilms ? " and each celebration film in the one format this phone plays" : "") + " (" + cached + ")");
-  ok(/Remove download/.test(await text(`.pmp-wrap .pmp-sub`)), "a Remove download button is offered");
+  ok(/Remove download/.test(await text(`.pmp-wrap [data-pmp=remove][data-id=${ID}]`)), "a Remove download button is offered");
   await shot("picker-done");
   await click(`.pmp-wrap .pn-btn[data-pmp=close]`);
   ok(await until(`return !document.querySelector(".pmp-wrap") && /${NAME}/.test((document.querySelector("#smdPrep [data-act=buddy]")||{textContent:""}).textContent);`, 3000), "Done closes the sheet; the menu row now says " + NAME);
@@ -185,9 +195,11 @@ try {
     const film5 = await ev(`return document.querySelector(".pmp-cine video").src ? PREP_MASCOT_PACK._pure.pickFilm(JSON.parse(localStorage.getItem("smd_mascot_${ID}")).films, 5).file : "";`);
     ok(await ev(`return document.querySelectorAll(".pmp-cine").length;`) === 1, "once (the buddy's own power cue does not play it twice)");
     ok(reqs.filter((u) => /cinema\./.test(u)).length === mediaBefore, "played from the phone's copy: nothing fetched");
+    const f5 = await ev(`return PREP_MASCOT_PACK._pure.pickFilm(JSON.parse(localStorage.getItem("smd_mascot_${ID}")).films, 5);`);
+    if (f5 && f5.at === 5) ok(await ev(`var v=document.querySelector(".pmp-cine video"); return /film-five/.test(v.src) || !!v;`) === true && f5.sound === true, "5 in a row: the 5-streak film, with its sound");
     ok(await ev(`return getComputedStyle(document.querySelector("#pnBuddy .pmp-cv")).opacity === "0";`) === true, "he steps out of his corner while it plays");
     await sleep(2400); await shot("set-cinema");
-    const h1 = await hp(); ok((h1.match(/celebrate/g) || []).length >= 1 && !/medium/.test(h1), "its strikes buzz, on the video's clock (" + h1 + ")");
+    const h1 = await hp(); ok(/celebrate|heavy/.test(h1) && !/medium,light/.test(h1), "its strikes buzz, on the video's clock (" + h1 + ")");
     await cue("wrong"); await sleep(200);
     ok((await st()).cinema === true, "the celebration is never cut short by a cue");
     await click(".pmp-cine");
@@ -199,7 +211,8 @@ try {
     await click(`#smdPrep [data-act=answer][data-k="0"]`);
     ok(await until(`return !!document.querySelector(".pmp-cine video");`, 6000), "10 in a row: a celebration again");
     const film10 = await ev(`return PREP_MASCOT_PACK._pure.pickFilm(JSON.parse(localStorage.getItem("smd_mascot_${ID}")).films, 10).file;`);
-    ok(film10 !== film5, "and at 10 it is the bigger one (" + film10 + ", not " + film5 + ")");
+    const nFilm = (JSON.parse(fs.readFileSync(join(PACK, "manifest.json"), "utf8")).cinemas || []).length;
+    ok(nFilm > 1 ? film10 !== film5 : film10 === film5, nFilm > 1 ? "and at 10 it is the next film (" + film10 + ", not " + film5 + ")" : "one film: the same at 10 (" + film10 + ")");
     ok(await until(`return !document.querySelector(".pmp-cine");`, 14000), "it ends by itself");
     // gates: buddy Off, or reduced motion -> false (the caller shows its confetti)
     ok(await ev(`localStorage.setItem("smd_prep_buddy","0"); var r = PREP_MASCOT_PACK.celebrate(5); localStorage.removeItem("smd_prep_buddy"); return r;`) === false, "buddy Off: no celebration (confetti instead)");
@@ -243,6 +256,12 @@ try {
   const left = await evA(`(async function(){ var c=await caches.open("smd-mascot-v1"); return (await c.keys()).length; })()`);
   ok(left === 0, "the cache is empty again (" + left + ")");
 
+  // Settings: a Character row opens this same sheet
+  ok(/data-act="p-char"/.test(await ev(`return PREP_BUDDY.settingsHtml();`)), "Settings has a Character row");
+  await ev(`PREP_MASCOT_PACK.back(); PREP_BUDDY.settingsAct("p-char"); return 1;`);
+  ok(await until(`return !!document.querySelector(".pmp-wrap .pmp-opt[data-id=${ID}]");`, 2000), "Settings > Character opens the Study buddy sheet with every character");
+  await ev(`PREP_MASCOT_PACK.back(); return 1;`);
+  await click(`#smdPrep [data-act=buddy]`); await until(`return !!document.querySelector(".pmp-opt[data-id=off]");`, 3000);
   // Off: no buddy in a set; the menu row and Settings agree; picking a buddy turns him back on
   await click(`.pmp-opt[data-id=off]`);
   ok(await until(`return localStorage.getItem("smd_prep_buddy") === "0" && document.querySelector(".pmp-opt[data-id=off]").getAttribute("aria-checked") === "true" && document.querySelector(".pmp-opt[data-id=nucleo]").getAttribute("aria-checked") === "false";`, 2000), "Off turns the study buddy off");

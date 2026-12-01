@@ -187,7 +187,7 @@
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<title>StewardMD - SknX educational skin report</title><style>' + BRAND_CSS + '</style></head><body>' +
       '<div class="sknx-pdf-page">' +
-        '<div class="sknx-pdf-hdr"><div class="sknx-pdf-brand">StewardMD</div><div class="sknx-pdf-tag">SknX AI - Educational Skin Report</div></div>' +
+        '<div class="sknx-pdf-hdr"><div class="sknx-pdf-brand">Steward<span style="color:#0f9d8a">MD</span></div><div class="sknx-pdf-tag">SknX AI - Educational Skin Report</div></div>' +
         '<div class="sknx-pdf-rule"></div>' +
         html(reportPayload) +
       '</div></body></html>';

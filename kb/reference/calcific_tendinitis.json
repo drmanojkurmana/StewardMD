@@ -107,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of calcific tendinitis."
+    },
+    {
+      "id": "calcific_tendinitis-calcific-tendinitis-rotator-cuff-total-management-aaos-essr-bess",
+      "title": "Calcific Tendinitis (Rotator Cuff) Total Management (AAOS / ESSR / BESS)",
+      "page": "/kb/pathways/calcific-tendinitis-rotator-cuff-total-management-aaos-essr-bess.html"
     }
   ],
   "tables": [
@@ -162,13 +167,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in calcific tendinitis",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Plain radiographs", "cells": [{"text": "Location, size and character of the calcific deposit"}], "cite": "c1"},
-        {"parameter": "Ultrasound", "cells": [{"text": "Confirms the deposit and its consistency; guides intervention"}], "cite": "c1"},
-        {"parameter": "MRI", "cells": [{"text": "Where a cuff tear or other pathology is suspected"}], "cite": "c1"},
-        {"parameter": "Symptom pattern", "cells": [{"text": "Clinical assessment of the disease phase"}], "cite": "c1"},
-        {"parameter": "Inflammatory markers", "cells": [{"text": "If septic arthritis or bursitis is a consideration"}], "cite": "c1"}
+        {
+          "parameter": "Plain radiographs",
+          "cells": [
+            {
+              "text": "Location, size and character of the calcific deposit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Confirms the deposit and its consistency; guides intervention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Where a cuff tear or other pathology is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Symptom pattern",
+          "cells": [
+            {
+              "text": "Clinical assessment of the disease phase"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inflammatory markers",
+          "cells": [
+            {
+              "text": "If septic arthritis or bursitis is a consideration"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -176,10 +223,28 @@
       "kind": "ddx",
       "title": "Look-alike shoulder pain syndromes",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Septic arthritis or septic bursitis of the shoulder", "cells": [{"text": "Fever with a hot, swollen joint rather than a resorptive flare"}], "cite": "c1"},
-        {"parameter": "Rotator cuff tear", "cells": [{"text": "Failure to improve prompts MRI to look for a tear"}], "cite": "c1"}
+        {
+          "parameter": "Septic arthritis or septic bursitis of the shoulder",
+          "cells": [
+            {
+              "text": "Fever with a hot, swollen joint rather than a resorptive flare"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rotator cuff tear",
+          "cells": [
+            {
+              "text": "Failure to improve prompts MRI to look for a tear"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -187,14 +252,83 @@
       "kind": "treatment",
       "title": "Management options in calcific tendinitis",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Conservative care", "cells": [{"text": "Analgesia, anti-inflammatory medication, activity modification and physiotherapy"}, {"text": "First-line; many deposits resorb spontaneously"}], "cite": "c1"},
-        {"parameter": "Subacromial corticosteroid injection", "cells": [{"text": "Pain control, particularly in the resorptive phase"}, {"text": "Acutely painful flare"}], "cite": "c1"},
-        {"parameter": "Ultrasound-guided barbotage", "cells": [{"text": "Needling and lavage of the calcium for symptomatic deposits resistant to conservative care"}, {"text": "Persistent symptoms"}], "cite": "c1"},
-        {"parameter": "Extracorporeal shockwave therapy", "cells": [{"text": "Persistent formative-phase deposits; can promote resorption"}, {"text": "Resistant cases"}], "cite": "c1"},
-        {"parameter": "Arthroscopic removal", "cells": [{"text": "Deposits refractory to all other measures"}, {"text": "Last resort"}], "cite": "c1"},
-        {"parameter": "Serial imaging", "cells": [{"text": "Track the deposit and its evolution with radiographs or ultrasound"}, {"text": "Guides escalation"}], "cite": "c1"}
+        {
+          "parameter": "Conservative care",
+          "cells": [
+            {
+              "text": "Analgesia, anti-inflammatory medication, activity modification and physiotherapy"
+            },
+            {
+              "text": "First-line; many deposits resorb spontaneously"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Subacromial corticosteroid injection",
+          "cells": [
+            {
+              "text": "Pain control, particularly in the resorptive phase"
+            },
+            {
+              "text": "Acutely painful flare"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound-guided barbotage",
+          "cells": [
+            {
+              "text": "Needling and lavage of the calcium for symptomatic deposits resistant to conservative care"
+            },
+            {
+              "text": "Persistent symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Extracorporeal shockwave therapy",
+          "cells": [
+            {
+              "text": "Persistent formative-phase deposits; can promote resorption"
+            },
+            {
+              "text": "Resistant cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Arthroscopic removal",
+          "cells": [
+            {
+              "text": "Deposits refractory to all other measures"
+            },
+            {
+              "text": "Last resort"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serial imaging",
+          "cells": [
+            {
+              "text": "Track the deposit and its evolution with radiographs or ultrasound"
+            },
+            {
+              "text": "Guides escalation"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -204,26 +338,107 @@
       "title": "Diagnosis and management of calcific tendinitis",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Shoulder pain, often acutely severe, with a calcific deposit on imaging", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: fever with a hot swollen joint, systemic upset, or neurovascular compromise?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: exclude septic arthritis urgently; inflammatory markers; orthopaedic review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Radiographs and ultrasound to characterise the deposit; MRI if tear suspected", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Symptoms persist despite conservative treatment?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Analgesia, anti-inflammatories, physiotherapy; subacromial steroid for flare", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Ultrasound-guided barbotage or shockwave therapy", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Most settle with conservative care as the deposit resorbs", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Persistent deposits respond to barbotage or shockwave; surgery rarely needed", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Shoulder pain, often acutely severe, with a calcific deposit on imaging",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: fever with a hot swollen joint, systemic upset, or neurovascular compromise?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: exclude septic arthritis urgently; inflammatory markers; orthopaedic review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Radiographs and ultrasound to characterise the deposit; MRI if tear suspected",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Symptoms persist despite conservative treatment?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Analgesia, anti-inflammatories, physiotherapy; subacromial steroid for flare",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Ultrasound-guided barbotage or shockwave therapy",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Most settle with conservative care as the deposit resorbs",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Persistent deposits respond to barbotage or shockwave; surgery rarely needed",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "No"},
-        {"from": "n5", "to": "n7", "label": "Yes"},
-        {"from": "n6", "to": "n8", "label": "Next"},
-        {"from": "n7", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "No"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "Yes"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]

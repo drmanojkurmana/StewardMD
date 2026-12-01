@@ -71,11 +71,30 @@ test("every MCQ screen asks for the celebration on 5, 10, 15... in a row (owner 
   assert.match(src("prep-buddy.js"), /function isMs\(n\) \{ return n === 3 \|\| \(n >= 5 && n % 5 === 0\); \}/);
 });
 
-test("which celebration plays at n in a row: 5s take the 5-tier film, 10s rotate the 10-tier films", () => {
-  const F = [{ tier: 5, file: "dash" }, { tier: 10, file: "L" }, { tier: 10, file: "A" }, { tier: 10, file: "B" }];
+test("which celebration plays at n in a row: the 5-streak film at every 5, the other four in turn after (owner 2026-12-01)", () => {
+  const F = [{ file: "dash" }, { file: "L" }, { file: "A" }, { file: "B" }, { file: "five", at: 5 }];
   const at = (n) => P.pickFilm(F, n).file;
   // a 50-question module, all right: one film every 5
-  assert.deepEqual([5, 10, 15, 20, 25, 30, 35, 40, 45, 50].map(at), ["dash", "L", "dash", "A", "dash", "B", "dash", "L", "dash", "A"]);
-  assert.equal(P.pickFilm([{ tier: 5, file: "dash" }], 10).file, "dash");   // no 10-tier: the 5 one
+  assert.deepEqual([5, 10, 15, 20, 25, 30, 35, 40, 45, 50].map(at), ["five", "dash", "L", "A", "B", "dash", "L", "A", "B", "dash"]);
+  // a broken streak: the count starts again, so the next 5 is the 5-streak film again
+  assert.equal(at(5), "five");
+  // without a fixed film: all in turn from 5
+  assert.deepEqual([5, 10, 15, 20, 25].map((n) => P.pickFilm(F.slice(0, 4), n).file), ["dash", "L", "A", "B", "dash"]);
   assert.equal(P.pickFilm([], 5), null);
+  // an iPad held sideways gets the landscape version of the 5-streak film; upright, the portrait one; the rotation is unchanged
+  const W = F.map((f) => Object.assign({ w: 720, h: 1280 }, f)).concat([{ file: "fiveL", at: 5, w: 1280, h: 720 }]);
+  assert.equal(P.pickFilm(W, 5, true).file, "fiveL"); assert.equal(P.pickFilm(W, 5, false).file, "five");
+  assert.deepEqual([10, 15, 20, 25, 30].map((n) => P.pickFilm(W, n, true).file), ["dash", "L", "A", "B", "dash"]);
+  // one film (Gojo): every 5, the same one
+  assert.deepEqual([5, 10, 15, 35].map((n) => P.pickFilm([{ file: "gojo" }], n).file), ["gojo", "gojo", "gojo", "gojo"]);
+});
+
+test("never two celebrations at once; 'You are the boss' only in a boss fight (owner 2026-12-01)", () => {
+  const src = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
+  const prep = src("prep.js"), pack = src("prep-mascot-pack.js");
+  const pc = prep.slice(prep.indexOf("function perfectCele"), prep.indexOf("function tstatHtml"));
+  assert.doesNotMatch(pc, /SMD_BOSS_CELE/, "a set never plays the boss celebration");
+  assert.match(pc, /if \(r\.bossSid\) return;/, "a boss fight keeps its own win celebration only");
+  assert.match(pc, /PREP_MASCOT_PACK\.celebrating\(\)\) return setTimeout\(go, 400\)/, "the card waits for the buddy's film");
+  assert.match(pack, /if \(CEL \|\| otherCele\(\)\) return true;/, "the film never starts over another celebration");
 });
