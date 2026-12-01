@@ -133,7 +133,8 @@
     var xLabel = opts.xLabel ? String(opts.xLabel) : "1 - specificity (false positive rate)";
     var yLabel = opts.yLabel ? String(opts.yLabel) : "Sensitivity";
     var y0 = titleTxt ? 32 : 14;
-    var x0 = 54, x1 = Math.max(200, width - 190), y1 = Math.max(120, height - 40);
+    var legCol = width >= 520 ? 225 : 190;
+    var x0 = 54, x1 = Math.max(200, width - legCol), y1 = Math.max(120, height - 40);
     var w = x1 - x0, hgt = y1 - y0;
     var out = '<svg class="rmd-mc-roc" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" role="img" aria-label="ROC curve: sensitivity against 1 minus specificity">';
     if (titleTxt) {
@@ -166,7 +167,7 @@
       var ly = y0 + 10 + g * 34;
       var legX = x1 + 16;
       out += '<line x1="' + legX + '" y1="' + ly + '" x2="' + (legX + 20) + '" y2="' + ly + '" stroke="' + color + '" stroke-width="3"/>';
-      out += '<text x="' + (legX + 26) + '" y="' + (ly + 4) + '" font-size="' + fontSize + '" fill="var(--rmd-ink, currentColor)">' + H.esc(shorten(H.colLabel(t.name), 20)) + '</text>';
+      out += '<text x="' + (legX + 26) + '" y="' + (ly + 4) + '" font-size="' + fontSize + '" fill="var(--rmd-ink, currentColor)">' + H.esc(shorten(H.colLabel(t.name), 30)) + '</text>';
       out += '<text x="' + (legX + 26) + '" y="' + (ly + 18) + '" font-size="' + tickSize + '" fill="var(--rmd-mut)">AUC ' + H.fmt(t.auc, decimals) + '</text>';
     }
     var ny = y0 + 10 + result.tests.length * 34;
