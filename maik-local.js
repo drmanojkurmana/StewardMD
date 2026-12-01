@@ -2639,6 +2639,169 @@
       }, function () { return { text: digest(), sources: srcOut, engine: "local", mode: "web-local" }; });
     });
   }
+  var WEB_POLISH_SYS =
+    "Rewrite the SOURCE TEXT below as a clear, short clinical answer to the QUESTION. " +
+    "Use ONLY the text given; add no outside facts, drugs, doses, or claims. " +
+    "Keep every number, dose, range, and unit exactly as written in the SOURCE TEXT. " +
+    "Write in plain prose; use short bullets ('- ') only for real lists. " +
+    "No links, no code, no HTML, no JSON, and no markup noise. " +
+    "Do NOT mention a knowledge base, book, or reference check.";
+  var WEB_BOILERPLATE_RE = /^(?:skip to (?:main )?content|skip navigation|menu|search|sign in|log ?in|register|subscribe|newsletter|advertisement|sponsored|related articles?|share(?: this)?|print|feedback|back to top|table of contents|on this page|jump to|breadcrumb|home|previous|next|copyright\b|all rights reserved|privacy policy|terms (?:of use|and conditions)|cookie (?:policy|settings|notice)|accept(?: all)? cookies|manage (?:preferences|cookies)|we use cookies|this website uses cookies|read more|continue reading)\b/i;
+  var WEB_COOKIE_RE = /\b(?:we use cookies|accept all cookies|cookie preferences|manage your cookie|by continuing to browse|consent to (?:our )?cookies|gdpr)\b/i;
+  function decodeWebEntities(s) {
+    var named = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", ndash: "-", mdash: " - ", hellip: "..." };
+    return String(s || "").replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, function (_, tok) {
+      var low = tok.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(named, low)) return named[low];
+      if (low.charAt(0) === "#") {
+        var code = low.charAt(1) === "x" ? parseInt(low.slice(2), 16) : parseInt(low.slice(1), 10);
+        if (code >= 32 && code <= 0x10ffff && typeof String.fromCodePoint === "function") return String.fromCodePoint(code);
+        if (code >= 32 && code <= 0xffff) return String.fromCharCode(code);
+      }
+      return " ";
+    });
+  }
+  function cleanWebText(raw, maxChars) {
+    var limit = Number(maxChars) > 0 ? Number(maxChars) : 2000;
+    var s = String(raw == null ? "" : raw).trim();
+    if (!s) return "";
+    if (/^[\[{]/.test(s)) {
+      try { JSON.parse(s); return ""; } catch (e) {}
+    }
+    s = s
+      .replace(/```[\s\S]*?```/g, "\n")
+      .replace(/~~~[\s\S]*?~~~/g, "\n")
+      .replace(/<script\b[\s\S]*?<\/script>/gi, "\n")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, "\n")
+      .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, "\n")
+      .replace(/<nav\b[\s\S]*?<\/nav>/gi, "\n")
+      .replace(/<header\b[\s\S]*?<\/header>/gi, "\n")
+      .replace(/<footer\b[\s\S]*?<\/footer>/gi, "\n")
+      .replace(/<!--[\s\S]*?-->/g, " ")
+      .replace(/<\s*br\s*\/?>/gi, "\n")
+      .replace(/<\/(?:p|div|li|tr|h[1-6]|section|article|blockquote|table)\b[^>]*>/gi, "\n")
+      .replace(/<[^>]+>/g, " ");
+    s = decodeWebEntities(s).replace(/\u00a0/g, " ").replace(/\u2014/g, " - ");
+    s = s
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
+      .replace(/^\s*\[[^\]]+\]:\s*\S+.*$/gm, "")
+      .replace(/https?:\/\/[^\s)>\]]+/gi, " ")
+      .replace(/^\s*#{1,6}\s+/gm, "")
+      .replace(/^\s*>\s*/gm, "")
+      .replace(/^\s*[-*_]{3,}\s*$/gm, "")
+      .replace(/^\s*\|?(?:\s*:?-+:?\s*\|)+\s*$/gm, "")
+      .replace(/`([^`]*)`/g, "$1")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/__([^_]+)__/g, "$1")
+      .replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,;:])/g, "$1$2")
+      .replace(/(^|\s)_([^_\n]+)_(?=\s|$|[.,;:])/g, "$1$2");
+    var lines = s.split(/\r?\n/), kept = [], i;
+    for (i = 0; i < lines.length; i++) {
+      var line = lines[i].replace(/\|/g, " ").replace(/[ \t]{2,}/g, " ").trim();
+      if (!line) continue;
+      line = line.replace(/^[-*\u2022]\s+/, "- ");
+      var plain = line.replace(/^-\s+/, "").trim();
+      if (!plain) continue;
+      if (plain.length < 140 && WEB_BOILERPLATE_RE.test(plain)) continue;
+      if (WEB_COOKIE_RE.test(plain)) continue;
+      kept.push(line);
+    }
+    s = kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    s = s.replace(/(?:\s*(?:\[\s*(?:\.\.\.|\u2026)\s*\]|\.\.\.|\u2026|read more|continue reading))+\s*$/i, "").trim();
+    if (!s) return "";
+    if (s.length <= limit) return s;
+    var sub = s.slice(0, limit), cut = -1, re = /[.!?](?=\s|$)/g, m;
+    while ((m = re.exec(sub)) !== null) cut = m.index + 1;
+    if (cut >= Math.floor(limit * 0.4)) return sub.slice(0, cut).trim();
+    var ws = sub.lastIndexOf(" ");
+    return (ws > Math.floor(limit * 0.5) ? sub.slice(0, ws) : sub).trim();
+  }
+  function hostOfUrl(u) {
+    var m = String(u || "").match(/^https?:\/\/([^\/:?#]+)/i);
+    return m ? m[1].replace(/^www\./i, "").toLowerCase() : "";
+  }
+  function polishNumbersIn(text) {
+    var out = [], m, s = String(text || "");
+    var re = /\b\d+(?:[.,]\d+)*(?=\b|(?:st|nd|rd|th|mg|mcg|ug|g|kg|ml|l|dl|iu|mmol|meq|hr|hrs|wks|x)\b)/gi;
+    while ((m = re.exec(s)) !== null) out.push(m[0].replace(/,/g, ""));
+    return out;
+  }
+  function webPolishCheck(output, cleanedSource) {
+    var out = String(output || "").trim();
+    if (!out) return { ok: false, reason: "empty" };
+    if (/^[\[{]/.test(out)) {
+      try { JSON.parse(out); return { ok: false, reason: "raw-json" }; } catch (e) {}
+    }
+    if (/```|~~~/.test(out)) return { ok: false, reason: "code-fence" };
+    if (/<\s*\/?(?:html|head|body|div|span|p|script|style|a|ul|ol|li|table|tr|td|th|h[1-6]|br|img|nav|header|footer)\b/i.test(out)) {
+      return { ok: false, reason: "html-noise" };
+    }
+    if (/https?:\/\/|\[[^\]]+\]\([^)]+\)/i.test(out)) return { ok: false, reason: "links" };
+    if (/\b(?:stewardmd\s+knowledge\s+base|offline\s+book|checked\s+against\s+the\s+(?:book|knowledge\s+base))\b/i.test(out)) {
+      return { ok: false, reason: "kb-claim" };
+    }
+    var pool = numberPool(cleanedSource);
+    var nums = polishNumbersIn(out), i;
+    for (i = 0; i < nums.length; i++) {
+      if (!pool[canonNum(nums[i])]) return { ok: false, reason: "number", value: nums[i] };
+    }
+    var srcLow = String(cleanedSource || "").toLowerCase(), dm;
+    DRUG_FALLBACK_RE.lastIndex = 0;
+    while ((dm = DRUG_FALLBACK_RE.exec(out)) !== null) {
+      var dw = dm[0].toLowerCase();
+      if (srcLow.indexOf(dw) < 0) return { ok: false, reason: "drug", value: dw };
+    }
+    return { ok: true };
+  }
+  /** Polish the single top trusted web result on device, using ONLY generateText (no book/RAG/NER).
+   * Resolves to the cleaned source text on timeout, error, empty output, or number/drug mismatch. */
+  function webPolish(question, top, opts) {
+    var q = String(question || "").slice(0, 500).trim();
+    if (!q) return Promise.resolve({ error: "no-question" });
+    var raw = (top && (top.text || top.snippet)) || "";
+    var cleaned = cleanWebText(raw, 2000);
+    if (!cleaned) return Promise.resolve({ error: "no-results" });
+    var site = String((top && top.site) || hostOfUrl(top && top.url) || "").trim();
+    var title = String((top && top.title) || site || "Source").trim();
+    var url = String((top && top.url) || "").trim();
+    var sources = [{ title: title, url: url, site: site }];
+    function withAttr(body) {
+      var b = String(body || "").replace(/\u2014/g, " - ").trim();
+      return site ? (b + "\n\nFrom " + site + ".") : b;
+    }
+    function fallback() {
+      return { text: withAttr(cleaned), sources: sources, engine: "local", mode: "web-polish", polished: false };
+    }
+    var o = opts || {};
+    var tMs = Number(o.timeoutMs) > 0 ? Number(o.timeoutMs) : 75000;
+    var temp = (typeof o.temperature === "number") ? o.temperature : 0.15;
+    var genOpts = { pack: o.pack, temperature: temp, background: !!o.background };
+    var prompt = "QUESTION: " + q + "\n\nSOURCE TEXT:\n" + cleaned;
+    var settled = false, timer = null;
+    return new Promise(function (resolve) {
+      function finish(res) {
+        if (settled) return;
+        settled = true;
+        if (timer) { clearTimeout(timer); timer = null; }
+        resolve(res);
+      }
+      timer = setTimeout(function () {
+        try { var L = llama(); if (L && L.cancel) L.cancel(); } catch (e) {}
+        finish(fallback());
+      }, tMs);
+      if (timer && typeof timer.unref === "function") timer.unref();
+      generateText(prompt, WEB_POLISH_SYS, 350, genOpts).then(function (out) {
+        if (settled) return;
+        var trimmed = String(out || "").replace(/(?:\n|\s)*From\s+[^\n.!?]+\.?\s*$/i, "").trim();
+        if (!webPolishCheck(trimmed, cleaned).ok) { finish(fallback()); return; }
+        finish({ text: withAttr(emphasize(trimmed)), sources: sources, engine: "local", mode: "web-polish", polished: true });
+      }, function () {
+        finish(fallback());
+      });
+    });
+  }
   function generateJSON(prompt, system, nPredict, opts) {
     var L = llama();
     if (!L) return Promise.reject(new Error("on-device inference needs the native app"));
@@ -3526,7 +3689,7 @@
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
     sheetOpened: sheetOpened, sheetClosed: sheetClosed, setIdleMs: setIdleMs,
     vivaJudge: tracked(vivaJudge), opdSuggest: tracked(opdSuggest), parseJsonLoose: parseJsonLoose,
-    VIVA_SYS: VIVA_SYS, OPD_SYS: OPD_SYS, webAnswer: tracked(webAnswer), WEB_SYS: WEB_SYS, SCRIBE_SYS: SCRIBE_SYS,
+    VIVA_SYS: VIVA_SYS, OPD_SYS: OPD_SYS, webAnswer: tracked(webAnswer), webPolish: tracked(webPolish), cleanWebText: cleanWebText, webPolishCheck: webPolishCheck, WEB_SYS: WEB_SYS, WEB_POLISH_SYS: WEB_POLISH_SYS, SCRIBE_SYS: SCRIBE_SYS,
     // Which native engine holds the model ("llama" | "mlx") and which one a pack would get (2026-09-28).
     engine: function () { return _engine; }, engineFor: engineFor,
     lastDiag: lastDiag, formatDiag: formatDiag
