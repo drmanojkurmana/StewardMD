@@ -76,6 +76,9 @@ try {
     window.__searchFail = false;
     window.__noTrusted = false;
     window.__badNumReply = false;
+    window.__streamReply = null;
+    window.__searchDelayMs = 0;
+    window.__tokenListeners = [];
     var M = window.SMD_MAIK_MODELS;
     var liteBytes = M.PACKS["maik-lite"].files[0].bytes;
     localStorage.setItem("smd_maik_pack_maik-lite", "1");
@@ -104,7 +107,18 @@ try {
           load: async function(){ return { loaded: true }; },
           generate: async function(o){
             window.__llamaCalls.push(o);
-            if (String(o.system || "").indexOf("SOURCE TEXT") >= 0) {
+            if (window.__streamReply && String(o.system || "").indexOf("SOURCES") >= 0) {
+              var cfg = window.__streamReply;
+              window.__streamCancelled = false;
+              var i;
+              for (i = 0; i < cfg.chunks.length; i++) {
+                await new Promise(function(r){ setTimeout(r, cfg.delayMs || 80); });
+                if (window.__streamCancelled) return { error: "cancelled" };
+                window.__tokenListeners.slice().forEach(function(fn){ try { fn({ text: cfg.chunks[i] }); } catch (e) {} });
+              }
+              return { text: cfg.chunks.join(""), ms: 20 };
+            }
+            if (String(o.system || "").indexOf("SOURCE TEXT") >= 0 || String(o.system || "").indexOf("SOURCES") >= 0) {
               if (window.__badNumReply) return { text: "Give amoxicillin 999 mg.", ms: 15 };
               return { text: "**Amoxicillin 500 mg** three times daily for 5 days is first-line.\\n\\n### Allergy option\\n- **Doxycycline 100 mg** twice daily for 7 days.", ms: 15 };
             }
@@ -114,9 +128,12 @@ try {
             window.__llamaCalls.push(o);
             return { text: "On-device image answer: monitor chest radiograph findings.", ms: 15 };
           },
-          cancel: async function(){ return {}; },
+          cancel: async function(){ window.__streamCancelled = true; return {}; },
           release: async function(){ return { released: true }; },
-          addListener: function(){ return { remove: function(){} }; }
+          addListener: function(ev, fn){
+            if (ev === "llamaToken" && typeof fn === "function") window.__tokenListeners.push(fn);
+            return { remove: function(){ var idx = window.__tokenListeners.indexOf(fn); if (idx >= 0) window.__tokenListeners.splice(idx, 1); } };
+          }
         }
       }
     };
@@ -136,6 +153,7 @@ try {
           }), { status: 200, headers: { "Content-Type": "application/json" } });
         }
         if (u.indexOf("/api/ai/research") >= 0 && b && b.snippetsOnly) {
+          if (window.__searchDelayMs > 0) await new Promise(function(r){ setTimeout(r, window.__searchDelayMs); });
           return new Response(JSON.stringify({
             sources: [
               { title: "CDC CAP Guidance", url: "https://www.cdc.gov/pneumonia/cap", site: "CDC", snippet: "Amoxicillin 500 mg TID 5 days." },
@@ -281,8 +299,8 @@ try {
   ok(ansState.disc === "On-device \u00b7 NeoPulse (web-sourced), verify independently", "Footer shows web-sourced after web answer (got: " + ansState.disc + ")");
   ok(ansState.linksCount === 2, "Clickable source links rendered in .maik-src (count=" + ansState.linksCount + ")");
   ok(!/<script|\{"results"|StewardMD Knowledge Base/i.test(ansState.txt), "No raw HTML/JSON/KB claim");
-  ok(ansState.netCalls.length === 1 && ansState.netCalls[0].body.snippetsOnly === true && ansState.netCalls[0].body.fetchTop === true && ansState.netCalls[0].body.topCount === 3, "1 researchSnippets call (snippetsOnly+fetchTop+topCount:3)");
-  ok(ansState.llamaCalls.length === 1 && ansState.llamaCalls[0].nPredict === 500, "1 generate call with Balanced nPredict=500");
+  ok(ansState.netCalls.length === 1 && ansState.netCalls[0].body.snippetsOnly === true && ansState.netCalls[0].body.fetchTop === true && ansState.netCalls[0].body.topCount === 2, "1 researchSnippets call (snippetsOnly+fetchTop+topCount:2)");
+  ok(ansState.llamaCalls.length === 1 && ansState.llamaCalls[0].nPredict === 350, "1 generate call with Balanced nPredict=350");
   ok(ansState.bookCalls === 0, "ZERO loadBook calls");
 
   // 4b. Cleaned-source fallback (when polish check fails) STILL comes from web sources -> footer keeps web-sourced
@@ -324,7 +342,7 @@ try {
   const fuHist = JSON.parse(await ev(`return JSON.stringify(window.__netCalls[0] && window.__netCalls[0].body && window.__netCalls[0].body.history || []);`));
   ok(Array.isArray(fuHist) && fuHist.some((t) => /ESBL/i.test(t.q || "")), "Follow-up sends history containing ESBL turn (got: " + JSON.stringify(fuHist) + ")");
 
-  // 5. Depth chip Short -> nPredict 250
+  // 5. Depth chip Short -> nPredict 150
   await ev(`
     window.__llamaCalls = [];
     document.getElementById("maikLen").click(); // Balanced -> Detailed
@@ -337,7 +355,7 @@ try {
   `);
   await sleep(700);
   const shortPredict = await ev(`return window.__llamaCalls[0] && window.__llamaCalls[0].nPredict;`);
-  ok(shortPredict === 250, "Short depth sets nPredict=250 (got: " + shortPredict + ")");
+  ok(shortPredict === 150, "Short depth sets nPredict=150 (got: " + shortPredict + ")");
 
   async function waitSettled() {
     for (let i = 0; i < 40; i++) {
@@ -345,7 +363,8 @@ try {
       const busy = await ev(`
         var b = document.querySelectorAll("#maikBody .maik-b.ai");
         var last = b[b.length - 1];
-        return !!(last && last.querySelector(".maik-thinking, .maik-webbusy"));
+        var sb = document.getElementById("maikSend");
+        return !!(last && last.querySelector(".maik-thinking, .maik-webbusy, .maik-streaming")) || !!(sb && sb.classList.contains("stopping"));
       `);
       if (!busy) return;
     }
@@ -535,6 +554,139 @@ try {
   `));
   ok(offState.netLen === 0 && offState.llamaLen === 0 && offState.hasBtn && /No internet/i.test(offState.txt), "Offline shows 'No internet' card with zero fetch and zero auto Llama calls (got: " + offState.txt + ")");
   ok(offState.disc === "On-device \u00b7 NeoPulse found no web source", "Offline footer says 'On-device · NeoPulse found no web source'");
+
+  // 10. Task 7: Non-medical questions refused locally BEFORE web/Llama call
+  for (const nonMed of ["Who is cm of Tamil Nadu", "Did delimitation bill pass", "best biryani in Hyderabad"]) {
+    await ev(`
+      window.__netCalls = [];
+      window.__llamaCalls = [];
+      var q = document.getElementById("maikQ");
+      q.value = ${JSON.stringify(nonMed)};
+      q.dispatchEvent(new Event("input", { bubbles: true }));
+      document.getElementById("maikSend").click();
+      return 1;
+    `);
+    await sleep(150);
+    const nm = JSON.parse(await ev(`
+      var bubbles = document.querySelectorAll("#maikBody .maik-b.ai");
+      var last = bubbles[bubbles.length - 1];
+      return JSON.stringify({
+        txt: last ? last.textContent : "",
+        hasBtn: !!(last && last.querySelector("[data-maik-np-fallback]")),
+        netLen: window.__netCalls.length,
+        llamaLen: window.__llamaCalls.length
+      });
+    `));
+    ok(nm.txt === "NeoPulse answers medical questions only." && !nm.hasBtn && nm.netLen === 0 && nm.llamaLen === 0,
+      `Non-medical refused locally with zero web/model calls: "${nonMed}" (got: ${nm.txt})`);
+  }
+
+  // 11. Task 8: Stage order ("Searching the web" -> "Thinking" -> "Writing"), incremental DOM streaming, mid-stream screenshot, Stop mid-stream, and check-failure replacement
+  await ev(`
+    window.__stageLog = [];
+    window.__streamSnapshots = [];
+    var mb = document.getElementById("maikBody");
+    window.__streamObs = new MutationObserver(function(){
+      var b = mb.querySelectorAll(".maik-b.ai");
+      var last = b[b.length - 1];
+      if (!last) return;
+      var wb = last.querySelector(".maik-webbusy");
+      if (wb) {
+        var lbl = wb.textContent.trim();
+        if (window.__stageLog[window.__stageLog.length - 1] !== lbl) window.__stageLog.push(lbl);
+      }
+      var st = last.querySelector(".maik-streaming");
+      if (st) {
+        var t = st.textContent.trim();
+        if (t && window.__streamSnapshots[window.__streamSnapshots.length - 1] !== t) window.__streamSnapshots.push(t);
+      }
+    });
+    window.__streamObs.observe(mb, { childList: true, subtree: true, characterData: true });
+    window.addEventListener("maik:local-status", function __cap(ev){
+      if (ev && ev.detail && ev.detail.stage === "writing" && window.__stageLog.indexOf("Writing") < 0) window.__stageLog.push("Writing");
+    });
+    window.__searchDelayMs = 180;
+    window.__streamReply = { chunks: ["Amoxicillin ", "500 mg ", "three times ", "daily for ", "5 days."], delayMs: 140 };
+    window.__netCalls = [];
+    window.__llamaCalls = [];
+    var q = document.getElementById("maikQ");
+    q.value = "outpatient CAP streaming check";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("maikSend").click();
+    return 1;
+  `);
+  // Capture mid-stream screenshot once .maik-streaming has partial text
+  for (let i = 0; i < 30; i++) {
+    await sleep(60);
+    const hasStream = await ev(`var b=document.querySelectorAll("#maikBody .maik-b.ai"); var l=b[b.length-1]; var s=l&&l.querySelector(".maik-streaming"); return !!(s && s.textContent.trim().length > 5);`);
+    if (hasStream) {
+      const midShot = await call("Page.captureScreenshot", { format: "png" });
+      if (midShot?.result?.data) writeFileSync(join(OUT_DIR, "neopulse-streaming.png"), Buffer.from(midShot.result.data, "base64"));
+      break;
+    }
+  }
+  await waitSettled();
+  const streamRes = JSON.parse(await ev(`
+    window.__searchDelayMs = 0;
+    window.__streamReply = null;
+    if (window.__streamObs) window.__streamObs.disconnect();
+    var b = document.querySelectorAll("#maikBody .maik-b.ai");
+    var last = b[b.length - 1];
+    return JSON.stringify({ stages: window.__stageLog, snaps: window.__streamSnapshots, txt: last ? last.textContent : "" });
+  `));
+  const sIdx = streamRes.stages.findIndex((s) => /Searching the web/i.test(s));
+  const tIdx = streamRes.stages.findIndex((s) => /Thinking/i.test(s));
+  const wIdx = streamRes.stages.findIndex((s) => /Writing/i.test(s));
+  ok(sIdx >= 0 && tIdx > sIdx && wIdx > tIdx, "Stages arrive in order Searching the web -> Thinking -> Writing (got: " + JSON.stringify(streamRes.stages) + ")");
+  ok(streamRes.snaps.length >= 2, "Streaming updated DOM incrementally before completion (" + streamRes.snaps.length + " snapshots)");
+  ok(/Amoxicillin 500 mg/i.test(streamRes.txt), "Final streamed answer rendered cleanly");
+
+  // 11b. Stop mid-stream freezes partial answer + shows Stopped
+  await ev(`
+    window.__streamReply = { chunks: ["Amoxicillin ", "500 mg ", "three times ", "daily ", "for 5 days."], delayMs: 180 };
+    var q = document.getElementById("maikQ");
+    q.value = "CAP stop midstream";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("maikSend").click();
+    return 1;
+  `);
+  for (let i = 0; i < 30; i++) {
+    await sleep(60);
+    const hasPartial = await ev(`var b=document.querySelectorAll("#maikBody .maik-b.ai"); var l=b[b.length-1]; var s=l&&l.querySelector(".maik-streaming"); return !!(s && s.textContent.trim().length > 3);`);
+    if (hasPartial) break;
+  }
+  await ev(`document.getElementById("maikSend").click(); return 1;`); // click Stop button
+  await sleep(300);
+  const stopRes = JSON.parse(await ev(`
+    window.__streamReply = null;
+    var b = document.querySelectorAll("#maikBody .maik-b.ai");
+    var last = b[b.length - 1];
+    return JSON.stringify({
+      hasPartial: !!(last && last.querySelector(".maik-stopped-answer")),
+      hasStopped: !!(last && last.querySelector(".maik-stopped")),
+      busy: document.getElementById("maikSend").classList.contains("stopping")
+    });
+  `));
+  ok(stopRes.hasPartial && stopRes.hasStopped && !stopRes.busy, "Stop mid-stream preserves partial answer, adds Stopped badge, frees send button");
+
+  // 11c. Check failure after streaming replaces streamed text with cleaned source + exact-numbers note
+  await ev(`
+    window.__streamReply = { chunks: ["Give ", "amoxicillin ", "875 mg."], delayMs: 60 };
+    var q = document.getElementById("maikQ");
+    q.value = "CAP check replacement";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("maikSend").click();
+    return 1;
+  `);
+  await waitSettled();
+  const repRes = JSON.parse(await ev(`
+    window.__streamReply = null;
+    var b = document.querySelectorAll("#maikBody .maik-b.ai");
+    var last = b[b.length - 1];
+    return JSON.stringify({ txt: last ? last.textContent : "" });
+  `));
+  ok(!repRes.txt.includes("875") && /500 mg/.test(repRes.txt) && /Shown from the source text to keep numbers exact\./.test(repRes.txt),
+    "Check failure replaces streamed text with cleaned source + exact-numbers line (got: " + repRes.txt.slice(0, 220) + ")");
 
   console.log(fails === 0 ? "\nALL GREEN: NeoPulse UI harness passed" : `\n${fails} FAILED`);
 } catch (e) {

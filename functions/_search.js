@@ -14,12 +14,17 @@ import { fetchWithTimeout } from "./_fetch.js";
  * crawler, the admin publish box), so the restriction is applied here once rather than per caller.
  * TinyFish's `include_domains` param (comma-separated) hard-restricts results server-side — this is
  * an allow-list, not a ranking hint, so nothing outside it is ever returned as a "web result".
- * Health authorities, major journals, guideline bodies, and PubMed/PMC; no general news or forums. */
+ * Health authorities, regulators, major journals, guideline bodies, PubMed/PMC, and (broadened from
+ * the 2026-09-04 "no general news" rule on the owner's request 2026-12-02) MEDICAL news / daily
+ * infectious disease & regulatory press release outlets ONLY - still no general news or forums. */
 export const TRUSTED_MEDICAL_DOMAINS = [
   // Health authorities, regulators, libraries
   "ncbi.nlm.nih.gov", "pubmed.ncbi.nlm.nih.gov", "nih.gov", "who.int", "cdc.gov", "fda.gov",
   "ema.europa.eu", "nice.org.uk", "sign.ac.uk", "cochranelibrary.com", "medlineplus.gov", "clinicaltrials.gov",
-  "icmr.gov.in", "mohfw.gov.in",
+  "icmr.gov.in", "mohfw.gov.in", "cdsco.gov.in", "pib.gov.in", "ncdc.gov.in", "nmc.org.in",
+  "ecdc.europa.eu", "mhra.gov.uk", "tga.gov.au",
+  // Daily medical / infectious disease news (owner 2026-12-02: medical news only, never general news)
+  "cidrap.umn.edu", "statnews.com", "medpagetoday.com", "healio.com",
   // Reference works and teaching sites clinicians already use
   "mayoclinic.org", "uptodate.com", "medscape.com", "drugs.com", "msdmanuals.com", "radiopaedia.org",
   "litfl.com", "aafp.org", "acponline.org",
@@ -53,10 +58,25 @@ export function isTrustedUrl(url) {
   return TRUSTED_MEDICAL_DOMAINS.some((d) => host === d || host.endsWith("." + d)) || /\.edu$/.test(host) || /\.ac\.[a-z]{2}$/.test(host);
 }
 
-async function tinyfishRaw(env, query, restrict) {
+const RECENCY_TODAY_RE = /\b(?:today|this\s+week|breaking)\b/i;
+const RECENCY_FRESH_RE = /\b(?:latest|new|recent(?:ly)?|news|update[sd]?|approved|approval|recall(?:ed|s)?|alert|outbreak|2026)\b/i;
+
+/* TinySearch `recency_minutes` (docs.tinyfish.ai/tinysearch/api/search.md): integer 1..5256000.
+ * Returns minutes when the question asks for fresh/recent/2026 updates, else 0. */
+export function detectRecencyMinutes(question) {
+  const q = String(question || "");
+  if (!q) return 0;
+  if (RECENCY_TODAY_RE.test(q)) return 10080;    // 7 days (safe window across timezones / same-day press releases)
+  if (RECENCY_FRESH_RE.test(q)) return 129600;   // 90 days (covers recent approvals/recalls/2026 updates)
+  return 0;
+}
+
+async function tinyfishRaw(env, query, restrict, opts) {
   const key = env && env.TINYFISH_API_KEY;
+  const rec = opts && Number(opts.recencyMinutes) > 0 ? Math.min(5256000, Math.floor(Number(opts.recencyMinutes))) : 0;
   const url = "https://api.search.tinyfish.ai?query=" + encodeURIComponent(String(query).slice(0, 300)) +
-    (restrict ? "&include_domains=" + encodeURIComponent(TRUSTED_MEDICAL_DOMAINS.join(",")) : "");
+    (restrict ? "&include_domains=" + encodeURIComponent(TRUSTED_MEDICAL_DOMAINS.join(",")) : "") +
+    (rec ? "&recency_minutes=" + rec : "");
   const r = await fetchWithTimeout(url, { headers: { "X-API-Key": key }, redirect: "follow" });
   if (!r.ok) return [];
   const j = await r.json();
@@ -65,6 +85,7 @@ async function tinyfishRaw(env, query, restrict) {
     snippet: String(x.snippet || "").slice(0, 400),
     url: String(x.url || "").slice(0, 500),
     site: String(x.site_name || "").slice(0, 120),
+    date: String(x.date || "").slice(0, 60),
   })).filter((x) => x.title || x.snippet);
 }
 
@@ -74,14 +95,20 @@ async function tinyfishRaw(env, query, restrict) {
  * check found every restricted query returning nothing (include_domains is undocumented upstream
  * and the 87-domain list may exceed what it honours); the fallback costs one extra call only on a
  * miss, and TinyFish search does not consume API credits. */
-export async function tinyfishSearch(env, query) {
+export async function tinyfishSearch(env, query, opts) {
   const key = env && env.TINYFISH_API_KEY;
   if (!key || !query) return [];
   try {
-    const first = (await tinyfishRaw(env, query, true)).filter((x) => isTrustedUrl(x.url));
+    const first = (await tinyfishRaw(env, query, true, opts)).filter((x) => isTrustedUrl(x.url));
     if (first.length) return first.slice(0, 8);
-    const second = await tinyfishRaw(env, query, false);
-    return second.filter((x) => isTrustedUrl(x.url)).slice(0, 8);
+    const second = await tinyfishRaw(env, query, false, opts);
+    const trusted = second.filter((x) => isTrustedUrl(x.url));
+    if (trusted.length) return trusted.slice(0, 8);
+    if (opts && opts.recencyMinutes) {
+      const wider = await tinyfishRaw(env, query, false, null);
+      return wider.filter((x) => isTrustedUrl(x.url)).slice(0, 8);
+    }
+    return [];
   } catch (e) { return []; }
 }
 
@@ -211,6 +238,100 @@ function trimWebBoundary(s, limit) {
   return (ws > Math.floor(limit * 0.5) ? sub.slice(0, ws) : sub).trim();
 }
 
+const JUNK_INTERSTITIAL_RE = /\b(?:checking\s+your\s+browser|just\s+a\s+moment|enable\s+javascript|javascript\s+(?:is\s+)?(?:disabled|required)|access\s+denied|not\s+automatically\s+redirected|click\s+here\s+if\s+you\s+are\s+not|403\s+forbidden|404\s+not\s+found|502\s+bad\s+gateway|503\s+service\s+unavailable|error\s+403|cookies\s+are\s+disabled|please\s+enable\s+cookies|verify\s+you\s+are\s+human|are\s+you\s+a\s+robot|re?captcha|hcaptcha|turnstile|attention\s+required!\s*\|\s*cloudflare|you\s+don'?t\s+have\s+permission\s+to\s+access)\b/i;
+
+export function isJunkWebPage(raw) {
+  const txt = String(raw == null ? "" : raw)
+    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+    .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!txt) return true;
+  if (JUNK_INTERSTITIAL_RE.test(txt) && txt.length < 2500) return true;
+  if (/\b(?:checking\s+your\s+browser|not\s+automatically\s+redirected|attention\s+required!\s*\|\s*cloudflare)\b/i.test(txt)) return true;
+  return false;
+}
+
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export function formatWebDate(raw) {
+  const s = String(raw == null ? "" : raw).trim();
+  if (!s) return "";
+  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s]|$)/);
+  if (iso) {
+    const y = Number(iso[1]), m = Number(iso[2]), d = Number(iso[3]);
+    if (m >= 1 && m <= 12 && d >= 1 && d <= 31) return d + " " + MONTHS_SHORT[m - 1] + " " + y;
+  }
+  const dt = new Date(s);
+  if (!isNaN(dt.getTime()) && /\d{4}/.test(s)) {
+    return dt.getUTCDate() + " " + MONTHS_SHORT[dt.getUTCMonth()] + " " + dt.getUTCFullYear();
+  }
+  return s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 32);
+}
+
+const ADULT_POP_RE = /\b(?:adults?|elderly|geriatric|older\s+adults?|men|women|male|female)\b/i;
+const PED_POP_RE = /\b(?:p[ae]diatric|child(?:ren)?|kids?|infants?|neonat(?:e|es|al)|newborns?|toddlers?|adolescents?)\b/i;
+const PREG_POP_RE = /\b(?:pregnan(?:t|cy)|gestation(?:al)?|trimester|maternal|antenatal|perinatal|obstetric|lactat(?:ing|ion)|breastfeeding)\b/i;
+
+/* Population match + question-overlap ranking for trusted results (Task 10). */
+export function rankTrustedResults(results, question) {
+  const list = Array.isArray(results) ? results.filter((r) => r && r.url) : [];
+  if (!list.length) return [];
+  const q = String(question || "");
+  const qAdult = ADULT_POP_RE.test(q);
+  const qPed = PED_POP_RE.test(q);
+  const qPreg = PREG_POP_RE.test(q);
+
+  const filtered = list.filter((r) => {
+    const tu = String(r.title || "") + " " + String(r.url || "");
+    if (qAdult && !qPed && PED_POP_RE.test(tu) && !/\badults?\b/i.test(tu)) return false;
+    if (qPed && !qAdult && ADULT_POP_RE.test(tu) && !PED_POP_RE.test(tu)) return false;
+    if (!qPreg && PREG_POP_RE.test(tu)) return false;
+    if (qPreg && PED_POP_RE.test(tu) && !PREG_POP_RE.test(tu)) return false;
+    return true;
+  });
+
+  const qStems = webContentStems(q);
+  return filtered.map((r, idx) => {
+    const tu = String(r.title || "") + " " + String(r.url || "");
+    const bodyStems = new Set(webContentStems(tu + " " + String(r.snippet || "")));
+    const titleStems = new Set(webContentStems(r.title || ""));
+    let score = (filtered.length - idx) * 6;
+    for (let i = 0; i < qStems.length; i++) {
+      if (titleStems.has(qStems[i])) score += 8;
+      else if (bodyStems.has(qStems[i])) score += 4;
+    }
+    if (qAdult && ADULT_POP_RE.test(tu + " " + (r.snippet || ""))) score += 15;
+    if (qPed && PED_POP_RE.test(tu + " " + (r.snippet || ""))) score += 15;
+    if (qPreg && PREG_POP_RE.test(tu + " " + (r.snippet || ""))) score += 15;
+    return { r, idx, score };
+  }).sort((a, b) => (b.score - a.score) || (a.idx - b.idx)).map((x) => x.r);
+}
+
+const TREAT_INTENT_RE = /\b(?:treat(?:ment|ing)?|manage(?:ment)?|first[-\s]?line|second[-\s]?line|empiric|therapy|regimen|dose|dosing|dosage|antidote|how\s+to\s+(?:treat|manage))\b/i;
+const WEB_DOSE_UNIT_RE = /\b\d+(?:[.,]\d+)?\s*(?:mg|g|mcg|µg|ug|ml|l|dl|iu|units?|mmol|meq|\/kg|\/h|\/hr|\/day|q\d+h|tid|bid|qid|tablets?|capsules?|times\s+(?:a|per)\s+day)\b/i;
+const WEB_DRUG_RE = /\b(?:[a-z]{4,}(?:cillin|mycin|micin|cycline|azole|oxacin|floxacin|pril|sartan|statin|olol|dipine|parin|prazole|triptan|mab|nib|tinib|ciclovir|vir|navir|cept|gliptin|glitazone|barbital|azepam|zolam|caine|tidine|semide|thiazide)|atropine|pralidoxime|paracetamol|acetaminophen|insulin|warfarin|heparin|enoxaparin|aspirin|clopidogrel|metformin|ibuprofen|naproxen|diclofenac|naloxone|flumazenil|acetylcysteine|epinephrine|adrenaline|norepinephrine|noradrenaline|dopamine|dobutamine|amiodarone|digoxin|furosemide|frusemide|spironolactone|salbutamol|albuterol|ipratropium|budesonide|dexamethasone|hydrocortisone|prednisolone|prednisone|methylprednisolone|morphine|fentanyl|tramadol|ondansetron|metoclopramide|lidocaine|propofol|ketamine|midazolam|diazepam|lorazepam|phenytoin|levetiracetam|valproate|carbamazepine|lithium|haloperidol|olanzapine|risperidone|sertraline|fluoxetine|levothyroxine|methimazole|propylthiouracil|allopurinol|colchicine|semaglutide|tirzepatide|liraglutide|orlistat|crystalloid|normal\s+saline|lactated\s+ringer|macrolide|carbapenem|fluoroquinolone|cephalosporin)\b/i;
+const POINTER_INTRO_RE = /\b(?:table\s+below\s+outlines|following\s+table|below\s+outlines|click\s+here\s+(?:for|to)|see\s+table\s+\d)\b/i;
+
+/* Shape the TinyFish search query for treatment/dose/population intent (Task 10). */
+export function shapeWebSearchQuery(baseQuery, rawQuestion) {
+  let q = String(baseQuery || "").trim();
+  const raw = String(rawQuestion || "");
+  if (!q) return q;
+  if (ADULT_POP_RE.test(raw) && !/\b(?:adult|adults|men|women)\b/i.test(q)) q += " adult";
+  else if (PED_POP_RE.test(raw) && !PED_POP_RE.test(q)) q += " pediatric";
+  if (PREG_POP_RE.test(raw) && !PREG_POP_RE.test(q)) q += " pregnancy";
+  if (/\b(?:dose|dosing|dosage)\b/i.test(raw) && !/\b(?:dose|dosing|dosage)\b/i.test(q)) {
+    q += " dose";
+  } else if (TREAT_INTENT_RE.test(raw)) {
+    if (/\bantidote\b|\bpoisoning\b/i.test(raw) && !/\b(?:antidote|treatment)\b/i.test(q)) q += " antidote treatment";
+    else if (/\bfirst[-\s]?line\b/i.test(raw) && !/\b(?:first[-\s]?line|regimen)\b/i.test(q)) q += " first-line regimen";
+    else if (!/\b(?:treatment|regimen|therapy|management|dosing|dose|antibiotic|antidote)\b/i.test(q)) q += " treatment regimen";
+  }
+  return q.slice(0, 200).trim();
+}
+
 /* Strip HTML/markdown leftovers, entities, nav/cookie/boilerplate, code blocks, raw JSON, and
  * trailing "..." from a fetched web page or snippet, then either select the most question-relevant
  * non-bibliography sentences (when `question` is given) or trim cleanly at a sentence boundary. */
@@ -221,6 +342,7 @@ export function cleanWebText(raw, maxChars, question) {
   if (/^[\[{]/.test(s)) {
     try { JSON.parse(s); return ""; } catch (e) {}
   }
+  if (isJunkWebPage(s)) return "";
   s = s
     .replace(/```[\s\S]*?```/g, "\n")
     .replace(/~~~[\s\S]*?~~~/g, "\n")
@@ -233,6 +355,7 @@ export function cleanWebText(raw, maxChars, question) {
     .replace(/<footer\b[\s\S]*?<\/footer>/gi, "\n")
     .replace(/<sup\b[^>]*class\s*=\s*["'][^"']*reference[^"']*["'][^>]*>[\s\S]*?<\/sup>/gi, " ")
     .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<td\b[^>]*>([\s\S]*?)<\/td>/gi, (_, inner) => " " + inner.replace(/<\/?(?:p|div|br)\b[^>]*>/gi, " ") + " ")
     .replace(/<\s*br\s*\/?>/gi, "\n")
     .replace(/<\/(?:p|div|li|tr|h[1-6]|section|article|blockquote|table)\b[^>]*>/gi, "\n")
     .replace(/<[^>]+>/g, " ");
@@ -267,7 +390,7 @@ export function cleanWebText(raw, maxChars, question) {
   }
   s = kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
   s = s.replace(/(?:\s*(?:\[\s*(?:\.\.\.|…)\s*\]|\.\.\.|…|read more|continue reading))+\s*$/i, "").trim();
-  if (!s) return "";
+  if (!s || isJunkWebPage(s)) return "";
 
   const qStr = String(question || "").trim();
   if (!qStr) return trimWebBoundary(s, limit);
@@ -275,9 +398,15 @@ export function cleanWebText(raw, maxChars, question) {
   const sents = splitWebSentences(s);
   const nonBib = sents.join(" ").trim();
   const qStems = webContentStems(qStr);
+  if (qStems.includes("men") && !qStems.includes("male")) qStems.push("male");
+  if (qStems.includes("women") && !qStems.includes("female")) qStems.push("female");
   if (!sents.length || !qStems.length) return trimWebBoundary(nonBib || s, limit);
 
+  const treatMode = TREAT_INTENT_RE.test(qStr);
+  const qAdultOnly = ADULT_POP_RE.test(qStr) && !PED_POP_RE.test(qStr);
+  const qPedOnly = PED_POP_RE.test(qStr) && !ADULT_POP_RE.test(qStr);
   const scored = [];
+  let anyStemHit = false;
   for (let i = 0; i < sents.length; i++) {
     const st = sents[i];
     const stems = new Set(webContentStems(st));
@@ -285,21 +414,50 @@ export function cleanWebText(raw, maxChars, question) {
     for (let j = 0; j < qStems.length; j++) {
       if (stems.has(qStems[j])) hits++;
     }
-    if (hits > 0) {
-      scored.push({ idx: i, score: hits * 10 + (st.length >= 40 ? 2 : 0), text: st });
+    if (hits > 0) anyStemHit = true;
+    const hasDrug = treatMode && WEB_DRUG_RE.test(st);
+    const hasDose = treatMode && WEB_DOSE_UNIT_RE.test(st);
+    const hasNum = /\d/.test(st);
+    if (hits > 0 || (hasDrug && hasDose)) {
+      let sc = hits * 10 + (st.length >= 40 ? 2 : 0);
+      if (hasDrug) sc += 18;
+      if (hasDose) sc += 16;
+      if (hasDrug && hasDose) sc += 12;
+      if (hasNum && /\b(?:inr|range|target|dose|rate|bolus|infusion|tablets?)\b/i.test(qStr) && /\b(?:inr|range|target|dose|rate|bolus|infusion|tablets?|g\/dl|mg|units?)\b/i.test(st)) sc += 12;
+      if (qAdultOnly && (PED_POP_RE.test(st) || /\b\d+\s+months?\s+to\s+\d+\s+(?:months?|years?)\b/i.test(st)) && !ADULT_POP_RE.test(st)) sc -= 20;
+      if (qPedOnly && ADULT_POP_RE.test(st) && !PED_POP_RE.test(st)) sc -= 20;
+      if (POINTER_INTRO_RE.test(st) && !hasDrug && !hasDose) sc -= 15;
+      if (treatMode && !hasDrug && !hasDose && /\b(?:first-line oral antibiotic|first-line antibiotic|antibiotics for treating)\b/i.test(st)) sc -= 10;
+      if (sc > 0) scored.push({ idx: i, hits: hits, score: sc, text: st });
     }
   }
-  if (!scored.length) return trimWebBoundary(nonBib || s, limit);
+  if (!scored.length || (treatMode && !anyStemHit)) return trimWebBoundary(nonBib || s, limit);
 
   scored.sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
   const picked = [];
+  const pickedIdx = new Set();
   let used = 0;
   for (let i = 0; i < scored.length; i++) {
     const item = scored[i];
+    if (pickedIdx.has(item.idx)) continue;
     const add = (used ? 1 : 0) + item.text.length;
     if (used + add <= limit) {
       picked.push(item);
+      pickedIdx.add(item.idx);
       used += add;
+      if (/:\s*$/.test(item.text)) {
+        for (let k = item.idx + 1; k <= item.idx + 3 && k < sents.length; k++) {
+          if (pickedIdx.has(k)) continue;
+          const nextSt = sents[k];
+          if (!nextSt || nextSt.length > 220) break;
+          if (/:\s*$/.test(nextSt) && !/\d/.test(nextSt)) break;
+          const nAdd = (used ? 1 : 0) + nextSt.length;
+          if (used + nAdd > limit) break;
+          picked.push({ idx: k, text: nextSt });
+          pickedIdx.add(k);
+          used += nAdd;
+        }
+      }
     } else if (!picked.length) {
       picked.push({ idx: item.idx, text: trimWebBoundary(item.text, limit) });
       break;

@@ -8,6 +8,7 @@ const ENGINE_SRC = readFileSync(new URL("../maik-engine.js", import.meta.url), "
 const MODELS_SRC = readFileSync(new URL("../maik-models.js", import.meta.url), "utf8");
 const REASONING_SRC = readFileSync(new URL("../reasoning.js", import.meta.url), "utf8");
 const HOME_SRC = readFileSync(new URL("../home.js", import.meta.url), "utf8");
+const SCOPE_SRC = readFileSync(new URL("../kb/ai/maik-scope.js", import.meta.url), "utf8");
 
 function makeLS() {
   const m = new Map();
@@ -21,6 +22,7 @@ function makeLS() {
 
 function loadLocal(opts = {}) {
   const calls = { generate: [], load: 0, cancel: 0, bookLoad: 0, ner: 0, embed: 0, statuses: [] };
+  let tokenListener = null;
   const Llama = {
     available: async () => ({ available: true, loaded: !opts.loadDelayMs }),
     load: async () => {
@@ -31,6 +33,13 @@ function loadLocal(opts = {}) {
     generate: async (o) => {
       calls.generate.push(o);
       if (opts.hang) return new Promise(() => {});
+      if (opts.streamChunks && tokenListener) {
+        for (const ch of opts.streamChunks) {
+          await new Promise((r) => setTimeout(r, opts.chunkDelayMs || 10));
+          tokenListener({ text: ch });
+        }
+        return { text: opts.streamChunks.join(""), ms: 15 };
+      }
       if (opts.genDelayMs) await new Promise((r) => setTimeout(r, opts.genDelayMs));
       if (opts.rejectWith) throw new Error(opts.rejectWith);
       if (opts.errorReply) return { error: opts.errorReply };
@@ -39,7 +48,7 @@ function loadLocal(opts = {}) {
     embed: async () => { calls.embed++; throw new Error("embed must not be called"); },
     cancel: async () => { calls.cancel++; return {}; },
     release: async () => ({ released: true }),
-    addListener: () => ({ remove: () => {} })
+    addListener: (_ev, fn) => { tokenListener = fn; return { remove: () => { tokenListener = null; } }; }
   };
   const ls = makeLS();
   const win = {
@@ -143,6 +152,7 @@ function loadEngineEnv(opts = {}) {
     "};"
   )((u, i) => win.fetch(u, i));
   new Function("window", "localStorage", "navigator", MODELS_SRC)(win, ls, win.navigator);
+  new Function("window", "localStorage", "navigator", SCOPE_SRC)(win, ls, win.navigator);
   new Function("window", "localStorage", "navigator", LOCAL_SRC)(win, ls, win.navigator);
   const origRet = win.SMD_MAIK_LOCAL.retrieveGrounding;
   win.SMD_MAIK_LOCAL.retrieveGrounding = (...a) => { calls.retrieve.push(a); return origRet.apply(null, a); };
@@ -224,11 +234,17 @@ test("webPolish multi-source checks numbers and drugs across ALL sources, allows
   }
 });
 
-test("webPolish depth caps follow Short ~250, Balanced ~500, Detailed ~800", async () => {
+test("webPolish depth caps: legacy (250/500/800) and NeoPulse (Short 150, Balanced 350, Detailed 700)", async () => {
   for (const [depth, expected] of [["brief", 250], ["concise", 500], ["detailed", 800]]) {
     const { L, calls } = loadLocal({ reply: "Amoxicillin 500 mg for 5 days." });
     await L.webPolish("CAP?", { url: "https://cdc.gov/x", site: "CDC", text: "Amoxicillin 500 mg for 5 days." }, { pack: "maik-lite", depth });
-    assert.equal(calls.generate[0].nPredict, expected, `depth=${depth} -> nPredict=${expected}`);
+    assert.equal(calls.generate[0].nPredict, expected, `legacy depth=${depth} -> nPredict=${expected}`);
+  }
+  for (const [depth, expected] of [["brief", 150], ["concise", 350], ["detailed", 700]]) {
+    const { L, calls } = loadLocal({ reply: "Amoxicillin 500 mg for 5 days." });
+    await L.webPolish("CAP?", { url: "https://cdc.gov/x", site: "CDC", text: "Amoxicillin 500 mg for 5 days." }, { pack: "maik-lite", depth, neopulse: true });
+    assert.equal(calls.generate[0].nPredict, expected, `neopulse depth=${depth} -> nPredict=${expected}`);
+    assert.match(calls.generate[0].system, /You are given the user's QUESTION and up to two web SOURCES/);
   }
 });
 
@@ -244,7 +260,7 @@ test("webPolish timeout starts AFTER ensureLoaded finishes (slow cold load does 
   assert.equal(slowLoad.calls.generate.length, 1);
   assert.equal(slowLoad.calls.cancel, 0);
   assert.equal(res.polished, true, "slow cold load must not eat the post-load generation timeout");
-  assert.deepEqual(slowLoad.calls.statuses.map((s) => s.stage), ["loading", "writing"]);
+  assert.deepEqual(slowLoad.calls.statuses.map((s) => s.stage), ["thinking", "writing"]);
 
   // Hanging generation after load STILL times out and cancels cleanly
   const hangGen = loadLocal({ loadDelayMs: 20, hang: true });
@@ -254,7 +270,7 @@ test("webPolish timeout starts AFTER ensureLoaded finishes (slow cold load does 
   assert.equal(rHang.polished, false);
 });
 
-test("routing with NeoPulse ON makes 1 researchSnippets (fetchTop+topCount:3), 1 generate, ZERO Gemini/retrieveGrounding/loadBook/queryVec/NER", async () => {
+test("routing with NeoPulse ON makes 1 researchSnippets (fetchTop+topCount:2), 1 generate, ZERO Gemini/retrieveGrounding/loadBook/queryVec/NER", async () => {
   const { win, E, calls } = loadEngineEnv();
   E.setNeopulse(true);
 
@@ -267,9 +283,9 @@ test("routing with NeoPulse ON makes 1 researchSnippets (fetchTop+topCount:3), 1
   assert.equal(calls.fetch.length, 1);
   assert.equal(calls.fetch[0].body.snippetsOnly, true);
   assert.equal(calls.fetch[0].body.fetchTop, true);
-  assert.equal(calls.fetch[0].body.topCount, 3);
+  assert.equal(calls.fetch[0].body.topCount, 2);
   assert.equal(calls.generate.length, 1);
-  assert.equal(calls.generate[0].nPredict, 500);
+  assert.equal(calls.generate[0].nPredict, 350);
   assert.equal(calls.cloud.length, 0);
   assert.equal(calls.retrieve.length, 0);
   assert.equal(calls.loadBook, 0);
@@ -363,12 +379,108 @@ test("home.js routes normal questions through NeoPulse when active, shows no-gue
   assert.match(HOME_SRC, /active \|\| _hasImg/);
   assert.match(HOME_SRC, /maikRunResearch\([^)]*neopulse:\s*true/);
   assert.match(HOME_SRC, /"Searching the web"/);
-  assert.match(HOME_SRC, /"Loading MaiK"/);
+  assert.match(HOME_SRC, /"Thinking"/);
   assert.match(HOME_SRC, /"Writing"/);
+  assert.match(HOME_SRC, /NeoPulse answers medical questions only\./);
   assert.match(HOME_SRC, /maik-np-notice/);
   assert.match(HOME_SRC, /No trusted web source found, so I did not guess\./);
   assert.match(HOME_SRC, /Answer from MaiK\\?'s own knowledge/);
   assert.match(HOME_SRC, /data-maik-np-fallback/);
   assert.match(HOME_SRC, /syncDisc\("none"\)/);
   assert.match(HOME_SRC, /syncDisc\([^)]*"web"/);
+});
+
+test("Task 7: NeoPulse medical-only gate refuses non-medical locally with ZERO web/Llama calls and allows medical/news/follow-up", async () => {
+  const { win, E, calls } = loadEngineEnv();
+  E.setNeopulse(true);
+
+  for (const bad of ["Who is cm of Tamil Nadu", "Did delimitation bill pass", "best biryani in Hyderabad"]) {
+    calls.fetch.length = 0;
+    calls.generate.length = 0;
+    const r = await win.SMD_AI.research(bad, undefined, [], { neopulse: true });
+    assert.equal(r.blocked, true, "must block: " + bad);
+    assert.equal(r.error, "non-medical");
+    assert.equal(r.message, "NeoPulse answers medical questions only.");
+    assert.equal(calls.fetch.length, 0, "no web call for: " + bad);
+    assert.equal(calls.generate.length, 0, "no model call for: " + bad);
+  }
+
+  for (const good of [
+    ["latest FDA drug safety communication", []],
+    ["recent CDSCO recall", []],
+    ["first-line antibiotic for CAP", []],
+    ["When did that happen", [{ q: "What is ESBL?", a: "Extended-spectrum beta-lactamases." }]]
+  ]) {
+    assert.equal(E.isNeoPulseMedical(good[0], good[1]), true, "must allow: " + good[0]);
+  }
+});
+
+test("Task 6 & Task 8: streaming emits Thinking -> Writing, delivers multiple deltas, replaces on check failure, and formats page date", async () => {
+  const deltas = [];
+  const { L, calls } = loadLocal({
+    streamChunks: ["First ", "line ", "amoxicillin 500 mg ", "for 5 days."],
+    chunkDelayMs: 75
+  });
+  const res = await L.webPolish(
+    "CAP dose?",
+    { url: "https://www.cidrap.umn.edu/cap", site: "cidrap.umn.edu", date: "2026-12-02", text: "Give amoxicillin 500 mg for 5 days." },
+    { pack: "maik-lite", neopulse: true },
+    (acc) => deltas.push(acc)
+  );
+  assert.equal(res.polished, true);
+  assert.equal(calls.generate[0].stream, true);
+  assert.deepEqual(calls.statuses.map((s) => s.stage), ["thinking", "writing"]);
+  assert.ok(deltas.length >= 2, "expected multiple streaming deltas, got " + deltas.length);
+  assert.match(res.text, /From cidrap\.umn\.edu, 2 Dec 2026\.$/);
+
+  // Check failure after streaming -> fallback includes "Shown from the source text to keep numbers exact."
+  const badStream = loadLocal({
+    streamChunks: ["Give ", "amoxicillin ", "875 mg."],
+    chunkDelayMs: 75
+  });
+  const badRes = await badStream.L.webPolish(
+    "CAP dose?",
+    { url: "https://cdc.gov/cap", site: "CDC", text: "Give amoxicillin 500 mg orally for 5 days." },
+    { pack: "maik-lite", neopulse: true },
+    () => {}
+  );
+  assert.equal(badRes.polished, false);
+  assert.equal(badRes.checkFailed, true);
+  assert.match(badRes.text, /500 mg/);
+  assert.match(badRes.text, /Shown from the source text to keep numbers exact\./);
+  assert.ok(!badRes.text.includes("875"));
+});
+
+test("Task 9 & Task 11: client rejects PMC interstitial and guards incomplete treatment answers (CAP & organophosphate)", async () => {
+  const { L } = loadLocal();
+  const pmc = "Checking your browser before accessing pmc.ncbi.nlm.nih.gov ... Click here if you are not automatically redirected after 5 seconds";
+  assert.equal(L.isJunkWebPage(pmc), true);
+  assert.equal(L.cleanWebText(pmc, 1200, "paracetamol adult dose"), "");
+
+  // CAP treatment question where CDC source only had table intro (no antibiotics/doses)
+  const capNoTx = loadLocal({
+    reply: "The table below outlines the most recent guidance for outpatient community-acquired pneumonia."
+  });
+  const rCap = await capNoTx.L.webPolish(
+    "first-line antibiotic for CAP in adults treated as outpatients",
+    { url: "https://www.cdc.gov/cap", title: "CDC CAP", site: "CDC", text: "The table below outlines the most recent guidance for outpatient community-acquired pneumonia." },
+    { pack: "maik-lite", neopulse: true }
+  );
+  assert.equal(rCap.incomplete, true);
+  assert.equal(rCap.polished, false);
+  assert.equal(rCap.text, "The sources I found did not include the treatment details.");
+  assert.equal(rCap.sources.length, 1);
+
+  // Organophosphate poisoning treatment question where source only had 0.5% hypochlorite decontamination (no atropine/pralidoxime)
+  const opNoAntidote = loadLocal({
+    reply: "Remove contaminated clothing and wash skin with soap and 0.5% hypochlorite solution."
+  });
+  const rOp = await opNoAntidote.L.webPolish(
+    "How to treat organophosphate poisoning",
+    { url: "https://www.who.int/op", title: "WHO OP", site: "WHO", text: "Remove contaminated clothing and wash skin with soap and 0.5% hypochlorite solution." },
+    { pack: "maik-lite", neopulse: true }
+  );
+  assert.equal(rOp.incomplete, true);
+  assert.equal(rOp.text, "The sources I found did not include the treatment details.");
+  assert.equal(rOp.sources[0].url, "https://www.who.int/op");
 });

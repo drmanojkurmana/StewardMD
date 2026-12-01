@@ -7257,10 +7257,10 @@
       var payload = { question: q, snippetsOnly: true };
       if (opts && opts.fetchTop) {
         payload.fetchTop = (typeof opts.fetchTop === "number" && opts.fetchTop > 1)
-          ? Math.min(3, Math.floor(opts.fetchTop))
+          ? Math.min(2, Math.floor(opts.fetchTop))
           : true;
       }
-      if (opts && Number(opts.topCount) > 1) payload.topCount = Math.min(3, Math.floor(Number(opts.topCount)));
+      if (opts && Number(opts.topCount) >= 1) payload.topCount = Math.min(2, Math.floor(Number(opts.topCount)));
       if (opts && opts.topic) payload.topic = String(opts.topic).slice(0, 200);
       if (Array.isArray(history) && history.length) payload.history = history.slice(-4).map(function (t) { return { q: String((t && (t.q || t.question)) || "").slice(0, 300), a: String((t && (t.a || t.answer)) || "").slice(0, 300) }; });
       var p = aiHeaders().then(function (h) { return fetch(b + "/research", { method: "POST", headers: h, body: JSON.stringify(payload) }); }).then(function (r) { return r.json(); }).catch(function (e) { return { error: String(e && e.message || e) }; });

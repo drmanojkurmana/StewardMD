@@ -48,7 +48,7 @@ const RESEARCH_STOP = new Set((
   "our your my his her they them we us i you he she as also more most least much many any some each " +
   "best better worse worst superior inferior same equal give given single answer please tell think about " +
   "compare comparison between difference good bad prefer preferred choice choose better-or-worse " +
-  "use used using role effect effects efficacy safety patient patients adult adults case cases per over " +
+  "use used using role effect effects efficacy safety patient patients case cases per over " +
   "just also only even still yet now here there really actually simply kindly want need get " +
   "happen happened happens happening occur occurred occurs occurring start started starts starting " +
   "begin began begun beginning exist existed exists mean means meant explain elaborate detail details " +
