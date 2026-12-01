@@ -1338,6 +1338,7 @@
       var W = window, KB = W.SMD_MAIK_KB_STORE, RAG = W.SMD_MAIK_RAG, BV = W.SMD_MAIK_BOOK_VEC, E = W.SMD_MAIK_ENGINE;
       if (!KB || !KB.warm || !RAG) return Promise.resolve(null);
       if (!E || !E.effective || E.effective() !== "local") return Promise.resolve(null);   // only confirmed on-device use
+      if (E.neopulseOn && E.neopulseOn()) return Promise.resolve(null);
       if (!ragEligible(currentPack())) return Promise.resolve(null);
       return KB.warm(RAG).then(function (b) {
         if (b && BV && BV.available && BV.available() && BV.load) BV.load().catch(function () {});
@@ -2640,10 +2641,10 @@
     });
   }
   var WEB_POLISH_SYS =
-    "Rewrite the SOURCE TEXT below as a clear, short clinical answer to the QUESTION. " +
+    "Rewrite the SOURCE TEXT below as a clear, well-structured clinical answer to the QUESTION. " +
     "Use ONLY the text given; add no outside facts, drugs, doses, or claims. " +
     "Keep every number, dose, range, and unit exactly as written in the SOURCE TEXT. " +
-    "Write in plain prose; use short bullets ('- ') only for real lists. " +
+    "Format cleanly: start with a **bold direct first sentence** answering the question, use short markdown headings (### Heading) only when helpful, and use concise bullets ('- ') for steps, options, or doses. " +
     "No links, no code, no HTML, no JSON, and no markup noise. " +
     "Do NOT mention a knowledge base, book, or reference check.";
   var WEB_BOILERPLATE_RE = /^(?:skip to (?:main )?content|skip navigation|menu|search|sign in|log ?in|register|subscribe|newsletter|advertisement|sponsored|related articles?|share(?: this)?|print|feedback|back to top|table of contents|on this page|jump to|breadcrumb|home|previous|next|copyright\b|all rights reserved|privacy policy|terms (?:of use|and conditions)|cookie (?:policy|settings|notice)|accept(?: all)? cookies|manage (?:preferences|cookies)|we use cookies|this website uses cookies|read more|continue reading)\b/i;
@@ -2755,30 +2756,64 @@
     }
     return { ok: true };
   }
-  /** Polish the single top trusted web result on device, using ONLY generateText (no book/RAG/NER).
-   * Resolves to the cleaned source text on timeout, error, empty output, or number/drug mismatch. */
+  function polishTokens(o) {
+    if (Number(o && o.nPredict) > 0) return Number(o.nPredict);
+    var d = String((o && o.depth) || "").toLowerCase();
+    if (d === "brief" || d === "short") return 250;
+    if (d === "detailed" || d === "long") return 800;
+    if (d === "concise" || d === "balanced" || d === "medium") return 500;
+    return 350;
+  }
+  /** Polish one or more trusted web results on device, using ONLY ensureLoaded + L.generate (no book/RAG/NER).
+   * Timer starts AFTER the model finishes loading so cold 2.5 GB loads never trigger premature fallback. */
   function webPolish(question, top, opts) {
     var q = String(question || "").slice(0, 500).trim();
     if (!q) return Promise.resolve({ error: "no-question" });
-    var raw = (top && (top.text || top.snippet)) || "";
-    var cleaned = cleanWebText(raw, 2000);
-    if (!cleaned) return Promise.resolve({ error: "no-results" });
-    var site = String((top && top.site) || hostOfUrl(top && top.url) || "").trim();
-    var title = String((top && top.title) || site || "Source").trim();
-    var url = String((top && top.url) || "").trim();
-    var sources = [{ title: title, url: url, site: site }];
+    var rawList = Array.isArray(top) ? top : (top ? [top] : []);
+    var perCap = rawList.length > 1 ? 1000 : 2000;
+    var kept = [], i;
+    for (i = 0; i < rawList.length; i++) {
+      var item = rawList[i];
+      if (!item) continue;
+      var c = cleanWebText(item.text || item.snippet || "", perCap);
+      if (!c) continue;
+      var site = String(item.site || hostOfUrl(item.url) || "").trim();
+      var title = String(item.title || site || "Source").trim();
+      var url = String(item.url || "").trim();
+      kept.push({ url: url, title: title, site: site, cleaned: c });
+    }
+    if (!kept.length) return Promise.resolve({ error: "no-results" });
+    var sources = kept.map(function (k) { return { title: k.title, url: k.url, site: k.site }; });
+    var sites = [], seenSites = {};
+    for (i = 0; i < kept.length; i++) {
+      if (kept[i].site && !seenSites[kept[i].site]) {
+        seenSites[kept[i].site] = 1;
+        sites.push(kept[i].site);
+      }
+    }
+    var combinedClean = kept.map(function (k) { return k.cleaned; }).join("\n\n");
     function withAttr(body) {
       var b = String(body || "").replace(/\u2014/g, " - ").trim();
-      return site ? (b + "\n\nFrom " + site + ".") : b;
+      return sites.length ? (b + "\n\nFrom " + sites.join(", ") + ".") : b;
     }
     function fallback() {
-      return { text: withAttr(cleaned), sources: sources, engine: "local", mode: "web-polish", polished: false };
+      var fbBody = kept.length === 1
+        ? kept[0].cleaned
+        : kept.map(function (k) { return (k.site ? "**" + k.site + "**\n" : "") + k.cleaned; }).join("\n\n");
+      return { text: withAttr(fbBody), sources: sources, engine: "local", mode: "web-polish", polished: false };
     }
+    var L = llama();
+    if (!L) return Promise.resolve(fallback());
     var o = opts || {};
+    var packId = o.pack || currentPack();
     var tMs = Number(o.timeoutMs) > 0 ? Number(o.timeoutMs) : 75000;
     var temp = (typeof o.temperature === "number") ? o.temperature : 0.15;
-    var genOpts = { pack: o.pack, temperature: temp, background: !!o.background };
-    var prompt = "QUESTION: " + q + "\n\nSOURCE TEXT:\n" + cleaned;
+    var nPred = polishTokens(o);
+    var prompt = kept.length === 1
+      ? ("QUESTION: " + q + "\n\nSOURCE TEXT:\n" + kept[0].cleaned)
+      : ("QUESTION: " + q + "\n\nSOURCE TEXTS:\n" + kept.map(function (k, idx) {
+          return "[" + (idx + 1) + "] " + (k.site || k.title) + "\n" + k.cleaned;
+        }).join("\n\n"));
     var settled = false, timer = null;
     return new Promise(function (resolve) {
       function finish(res) {
@@ -2787,15 +2822,32 @@
         if (timer) { clearTimeout(timer); timer = null; }
         resolve(res);
       }
-      timer = setTimeout(function () {
-        try { var L = llama(); if (L && L.cancel) L.cancel(); } catch (e) {}
-        finish(fallback());
-      }, tMs);
-      if (timer && typeof timer.unref === "function") timer.unref();
-      generateText(prompt, WEB_POLISH_SYS, 350, genOpts).then(function (out) {
+      serial(function () {
+        localStatus({ stage: "loading" });
+        return ensureLoaded(packId).then(function () {
+          if (settled) return null;
+          localStatus({ stage: "writing" });
+          timer = setTimeout(function () {
+            try { if (L && L.cancel) L.cancel(); } catch (e) {}
+            finish(fallback());
+          }, tMs);
+          if (timer && typeof timer.unref === "function") timer.unref();
+          var pk = (models() && models().PACKS[packId]) || {};
+          return L.generate({
+            prompt: prompt,
+            system: WEB_POLISH_SYS,
+            nPredict: nPred > 0 ? nPred : openBudget(pk, WEB_POLISH_SYS, prompt),
+            temperature: temp,
+            stream: false,
+            prefillEmptyThink: noThinkPack(packId)
+          });
+        });
+      }, { background: !!o.background }).then(function (r) {
         if (settled) return;
-        var trimmed = String(out || "").replace(/(?:\n|\s)*From\s+[^\n.!?]+\.?\s*$/i, "").trim();
-        if (!webPolishCheck(trimmed, cleaned).ok) { finish(fallback()); return; }
+        if (!r || r.error) { finish(fallback()); return; }
+        var out = stripReasoning((r && r.text) || "");
+        var trimmed = String(out || "").replace(/(?:^|\n+)\s*From\s+[^\n!?]+\.?\s*$/i, "").trim();
+        if (!webPolishCheck(trimmed, combinedClean).ok) { finish(fallback()); return; }
         finish({ text: withAttr(emphasize(trimmed)), sources: sources, engine: "local", mode: "web-polish", polished: true });
       }, function () {
         finish(fallback());

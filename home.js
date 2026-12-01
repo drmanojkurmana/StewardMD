@@ -7333,8 +7333,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function maikLLMFirst() { try { var q = new URLSearchParams(location.search || "").get("llm"); if (q === "1") return true; if (q === "0") return false; return localStorage.getItem("smd_maik_llm_first") !== "0"; } catch (e) { return true; } }
     // ── Web-research helper (extracted so the KB-miss branch AND the assume-tier refine chip
     //    share one implementation). Opt-in, one call, clearly labelled non-StewardMD.
+    var _maikTurnNotice = "";
     function maikEffEngine() {
       try { return (window.SMD_MAIK_ENGINE && window.SMD_MAIK_ENGINE.effective) ? window.SMD_MAIK_ENGINE.effective() : null; } catch (e) { return null; }
+    }
+    function maikNeopulseActive() {
+      try {
+        var E = window.SMD_MAIK_ENGINE;
+        return !!(E && E.effective && E.effective() === "local" && E.neopulseOn && E.neopulseOn());
+      } catch (e) { return false; }
     }
     function maikWebSourcesHTML(sources, openAttr, unit) {
       if (!sources || !sources.length) return "";
@@ -7428,27 +7435,48 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // ── Research Mode (Evidence Review) — trusted medical-literature synthesis (PubMed / guidelines).
     //    Reuses the web-sourced renderer's look (answer + numbered Sources list) with an evidence
     //    attribution + a "used of 2 today" counter. Server enforces the 2/day cap + 7-day cache.
-    function maikRunResearch(q) {
+    function _npListen(think, isStopped) {
+      var fn = function (ev) {
+        if (isStopped()) return;
+        var d = (ev && ev.detail) || {}, lbl = d.stage === "loading" ? "Loading MaiK" : (d.stage === "writing" ? "Writing" : "");
+        if (lbl) try { think.innerHTML = maikBufferHTML(lbl, "maik-webbusy"); scroll(); } catch (e) {}
+      };
+      try { window.addEventListener("maik:local-status", fn); } catch (e) {}
+      return function () { try { window.removeEventListener("maik:local-status", fn); } catch (e) {} };
+    }
+    function maikRunResearch(q, npOpts) {
       if (_maikBusy) return;
+      npOpts = npOpts || {};
+      var _np = !!npOpts.neopulse, _eff = maikEffEngine(), _localRes = !!(_eff && _eff !== "cloud");
+      var _depth = maikApplyLen(MAIK_DETAIL_ASK.test(maikNorm(q)) ? "detailed" : "concise");
+      if (_np && typeof navigator !== "undefined" && navigator.onLine === false) {
+        _maikTurnNotice = "Offline; answered on this device.";
+        runClinical(q, q, _depth, maikActiveCase(), maikV2() ? maikCanonTopic(q) : q);
+        return;
+      }
       _maikBusy = true; maikSetSendMode(true);
-      var _eff = maikEffEngine();
-      var _localRes = !!(_eff && _eff !== "cloud");
-      // NATIVE: pause Firestore during the evidence-review round-trip (same thread-starvation fix as
-      // maikRunWeb / the clinical answer #568), so a signed-in session's Firestore sync can't stall it.
       var _fsR2 = false, _fsResumeR = function () { if (_fsR2) return; _fsR2 = true; try { if (window.SMD_DB && SMD_DB.enableNetwork) SMD_DB.enableNetwork(); } catch (e) {} };
       try { if (window.SMD_IS_NATIVE && window.SMD_DB && SMD_DB.disableNetwork) { SMD_DB.disableNetwork(); setTimeout(_fsResumeR, 60000); } } catch (e) {}
-      var think = bubble("ai", maikBufferHTML(_localRes ? "Researching the web" : "Reviewing the evidence", "maik-webbusy"));
-      // Stop ends the turn (see maikRunWeb): the bubble says so, the composer is free, a late result is
-      // dropped. The server may still count the review against the daily cap; it cannot be recalled.
+      var think = bubble("ai", maikBufferHTML(_np ? "Searching the web" : (_localRes ? "Researching the web" : "Reviewing the evidence"), "maik-webbusy"));
       var _stopped = false;
+      var _npCleanup = _np ? _npListen(think, function () { return _stopped; }) : function () {};
       _maikStop = function () {
-        if (_stopped) return; _stopped = true; _fsResumeR();
+        if (_stopped) return; _stopped = true; _fsResumeR(); _npCleanup();
         try { think.innerHTML = '<div class="maik-welcome">Stopped.</div>'; _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
         _maikBusy = false; maikSetSendMode(false);
       };
-      window.SMD_AI.research(q, _localRes ? undefined : "evidence-review", _maikTurns.slice(-4)).then(function (r) {
+      var _resCall = _localRes
+        ? window.SMD_AI.research(q, undefined, _maikTurns.slice(-4), { depth: _depth, neopulse: _np })
+        : window.SMD_AI.research(q, "evidence-review", _maikTurns.slice(-4));
+      Promise.resolve(_resCall).then(function (r) {
         if (_stopped) return;
+        _npCleanup();
         _fsResumeR(); _maikBusy = false; maikSetSendMode(false);
+        if (r && r.blocked) {
+          _maikRefuse(think);
+          try { scroll(); _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
+          return;
+        }
         // Over the 2/day cap -> a clear message, NOT an error.
         if (r && r.over) {
           think.innerHTML = '<div class="maik-welcome">' + maikEscH(r.message || "You've used your 2 evidence reviews today. Resets at midnight.") + '</div>';
@@ -7460,8 +7488,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           var _isWebLocal = (r.engine === "local" || r.mode === "web-polish" || r.mode === "web-local" || r.engine === "rag");
           var srcHTML = maikWebSourcesHTML(r.sources, true, _isWebLocal ? "web source" : "source");
           if (_isWebLocal) {
-            var sub = (r.engine === "rag") ? "· KB-only mode" : "· web-sourced, verify independently";
-            think.innerHTML = '<div class="maik-attr" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK</span><span style="opacity:.7">' + sub + '</span></div>' + bd + srcHTML;
+            var npLbl = (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.NEOPULSE_LABEL) || "NeoPulse";
+            var sub = (r.engine === "rag") ? "· KB-only mode" : (_np ? ("· " + npLbl + ", verify independently") : "· web-sourced, verify independently");
+            think.innerHTML = '<div class="maik-attr" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK</span><span style="opacity:.7">' + maikEscH(sub) + '</span></div>' + bd + srcHTML;
           } else {
             var meta = '';
             try { if (r.usage && r.usage.limit) localStorage.setItem("smd_maik_research_use", JSON.stringify({ d: new Date().toDateString(), used: r.usage.used || 0, limit: r.usage.limit })); } catch (e) {}
@@ -7469,7 +7498,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             else if (r.cached) { meta = ' <span style="opacity:.7">· cached</span>'; }
             think.innerHTML = '<div class="maik-attr" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK Evidence Review</span><span style="opacity:.7">· trusted literature, verify independently</span>' + meta + '</div>' + bd + srcHTML;
           }
-          try { maikRememberTurn(q, r.text); } catch (e) {}
+          try { if (maikV2()) _maikTopic = { topic: maikCanonTopic(q), question: q, depth: _depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; maikRememberTurn(q, r.text); } catch (e) {}
+        } else if (_np) {
+          try { if (think && think.parentNode) think.parentNode.removeChild(think); } catch (e) {}
+          _maikTurnNotice = (r && r.error === "offline") ? "Offline; answered on this device." : (r && r.reason === "no-trusted") ? "No trusted web results; answered on this device." : "Web search unavailable; answered on this device.";
+          runClinical(q, q, _depth, maikActiveCase(), maikV2() ? maikCanonTopic(q) : q);
+          return;
         } else if (r && (r.error === "offline" || r.blocked || r.error === "LOCAL_CAPABILITY_REQUIRED") && r.message) {
           think.innerHTML = '<div class="maik-welcome">' + maikEscH(r.message) + '</div>';
         } else {
@@ -7479,8 +7513,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         try { scroll(); } catch (e) {}
         try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
       }).catch(function () {
+        _npCleanup();
         if (_stopped) return;
-        _maikBusy = false; maikSetSendMode(false);
+        _fsResumeR(); _maikBusy = false; maikSetSendMode(false);
+        if (_np) {
+          try { if (think && think.parentNode) think.parentNode.removeChild(think); } catch (e) {}
+          _maikTurnNotice = "Web search unavailable; answered on this device.";
+          runClinical(q, q, _depth, maikActiveCase(), maikV2() ? maikCanonTopic(q) : q);
+          return;
+        }
         try { think.innerHTML = '<div class="maik-welcome">' + (_localRes ? "Web research" : "Evidence review") + ' is unavailable right now. Please verify against a reference source.</div>'; scroll(); _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
       });
     }
@@ -8040,20 +8081,22 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // true for the WHOLE animation, so the follow-up chips were visible but taps silently no-op'd
       // until the next turn cleared it ("tapped First-line treatment, nothing; sent Hi, then it worked").
       _maikBusy = false; maikSetSendMode(false);
+      var _npNote = _maikTurnNotice; _maikTurnNotice = "";
+      var npNoteHTML = _npNote ? ('<div class="maik-np-notice" style="font:500 11.5px/1.35 var(--sans,system-ui);color:var(--mk-mut,#5a7184);margin:0 0 8px">' + maikEscH(_npNote) + '</div>') : "";
       /* Quota: say WHICH limit (owner, 2026-10-10, an owner account saw the bare "usage limit reached"
        * and nobody could tell which of ~10 limits fired). The server's own message when it sent one,
        * and the limit's code underneath in small type. */
       if (r && r.error === "quota") {
         var _qm = r.reason === "rate" ? "One moment, you’re asking questions quickly. Please try again in a few seconds."
           : (r.message ? String(r.message) : "MaiK usage limit reached for now. Clinical reasoning, calculators, and reference tools remain available.");
-        think.innerHTML = '<div class="maik-welcome">' + maikEscH(_qm) +
+        think.innerHTML = npNoteHTML + '<div class="maik-welcome">' + maikEscH(_qm) +
           (r.reason && r.reason !== "rate" ? '<br><br><span style="opacity:.7;font-size:12.5px">Limit: ' + maikEscH(r.reason) + "</span>" : "") + '</div>';
         return;
       }
       if (r && r.error === "LOCAL_CAPABILITY_REQUIRED") {
         // Explicit cloud alternative (owner, 2026-09-11): the chip CHANGES the engine, it does not
         // sneak one question past the clinician's choice.
-        think.innerHTML = '<div class="maik-welcome">' + maikErrorNotice(r) + '</div>';
+        think.innerHTML = npNoteHTML + '<div class="maik-welcome">' + maikErrorNotice(r) + '</div>';
         if (!r.offline) {   // offline: they already chose Cloud; the chip would re-send into the same refusal
           var cloudBtn = document.createElement("button"); cloudBtn.className = "maik-chip"; cloudBtn.style.marginTop = "8px"; cloudBtn.textContent = "Switch to MaiK Cloud and ask again";
           cloudBtn.addEventListener("click", function () {
@@ -8141,7 +8184,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var attrHTML = '<div class="maik-attr">' + MK.spark + '<span>MaiK</span>' + ((r && r.kb) ? '<span class="maik-kbbadge" title="Answered instantly from the StewardMD Knowledge Base, no external AI call">&#9889; Instant &middot; StewardMD KB</span>' : '') + '</div>';
       if (assume && !maikIsAssumeRelevant(assume, question, (r && r.text))) assume = null;
       var assumeHTML = assume ? ('<div class="maik-assume">Assuming you mean <b>' + maikEscH(assume.name) + '</b> · not quite? Tap a topic below or search the web.</div>') : "";
-      var eduHTML = assumeHTML + (active ? "" : '<div class="maik-edu">Educational clinical reference. Verify with local protocol.</div>');
+      var eduHTML = assumeHTML + (active ? "" : '<div class="maik-edu">Educational clinical reference. Verify with local protocol.</div>') + npNoteHTML;
       var full = attrHTML + eduHTML + rendered + srcHTML;
       if (maikLazyOn() && depth !== "detailed") {
         // Lazy: only the bottom line was fetched (tier 1). The tier-2 detail is fetched on demand when
@@ -8774,7 +8817,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               var acts = document.createElement("span"); acts.className = "maik-acts";
               acts.appendChild(act("Copy", function () {
                 var txt = "";
-                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
+                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
                 var okMsg = function () { try { toast("Copied"); } catch (e) {} };
                 try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(okMsg, okMsg); else okMsg(); } catch (e) { okMsg(); }
               }));
@@ -9095,9 +9138,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // Not on exam MCQs or long / pasted messages: there a drug is an option or a detail, never the
       // thing asked about, and the card only got in the way (owner transcripts 2026-10-01: Tamoxifen
       // as an MCQ option, "Propofol" read out of a pasted TCHP answer).
+      _maikTurnNotice = "";
       var _qWords = q.split(/\s+/).length;
       var _mcqQ = /(^|[\s)])\(?[aA][).]\s[\s\S]*?(^|[\s)])\(?[bB][).]\s/.test(q);
-      if (!_researchMode && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
+      var _npSkipDrug = maikNeopulseActive() && !maikActiveCase() && !_sentThumb;
+      if (!_researchMode && !_npSkipDrug && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
         var _drugs = [];
         try { if (window.SMD_DRUGLINK && SMD_DRUGLINK.askEnabled()) _drugs = SMD_DRUGLINK.drugsIn(q, { fuzzy: true }); } catch (e) { _drugs = []; }
         if (_drugs.length) { maikDrugAskCard(_drugs, q); return; }
@@ -9138,6 +9183,23 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         return;
       }
       var active = maikActiveCase();
+      if (maikNeopulseActive()) {
+        var _hasImg = !!(window.__MAIK_IMAGES && window.__MAIK_IMAGES.attached && window.__MAIK_IMAGES.attached().length);
+        if (active || _hasImg) {
+          var _npLbl = (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.NEOPULSE_LABEL) || "NeoPulse";
+          _maikTurnNotice = _npLbl + " skipped for attached " + (_hasImg ? "image" : "patient case") + "; answered on this device.";
+        } else {
+          var _scopeNp = window.MaiKScope ? MaiKScope.classify(q) : null;
+          if (_scopeNp && _scopeNp.medical === false && _scopeNp.certain === true) {
+            var _refB = bubble("ai", "");
+            _maikRefuse(_refB);
+            return;
+          }
+          var _rpNp = maikPinScope(q);
+          maikRunResearch(_rpNp ? _rpNp.question : q, { neopulse: true });
+          return;
+        }
+      }
       // A long paste with the ask at the END ("...This is answer 2. Who answered better? Just tell me 1
       // or 2 why", owner transcript 2026-10-01) got answered about the pasted topic: the router, the
       // retrieval and the prompt clip all keep the HEAD of the text. Put the ask first. A new topic,
@@ -9240,7 +9302,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * Yes / No / Create prescription did nothing. Rebuild both from what is on screen. Chips that
      * resend a question and figure cards are delegated (see the body click listener) instead. */
     function maikAnswerText(host) {
-      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
+      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
     }
     // "Save" on an answer: an inline topic field (existing topics offered through a native datalist),
     // then the answer is stored without its buttons and chips (sources and figures stay).
@@ -9263,7 +9325,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       function save() {
         var t = inp.value.replace(/\s+/g, " ").trim() || "Saved";
         var cl = host.cloneNode(true);
-        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-save-row,button"), function (x) { x.remove(); });
+        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-save-row,button"), function (x) { x.remove(); });
         var list = maikSavedLoad();
         list.unshift({ id: "s" + Date.now().toString(36), topic: t, q: String(q || "").slice(0, 500), html: cl.innerHTML, ts: Date.now() });
         if (!maikSavedStore(list)) { try { toast("Couldn’t save: this device’s storage is full."); } catch (e) {} return; }
@@ -9399,7 +9461,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         // Export carries the clinical text only: chips, buttons, feedback, perf line, figure strip,
         // sources and the per-bubble disclaimer are UI (owner PDF export, 2026-09-19, read
         // "Know more →℞ Create prescription ... CopyRegenerateEditYesNo⏱ first token 7.2s").
-        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
+        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-np-notice,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
         var t = maikBubbleText(el);
         if (!t) return;
         out.push(who + ": " + t);

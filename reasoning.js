@@ -7255,7 +7255,13 @@
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       var q = String(question || "").slice(0, 500); if (!q) return Promise.resolve({ error: "no-question" });
       var payload = { question: q, snippetsOnly: true };
-      if (opts && opts.fetchTop) payload.fetchTop = true;
+      if (opts && opts.fetchTop) {
+        payload.fetchTop = (typeof opts.fetchTop === "number" && opts.fetchTop > 1)
+          ? Math.min(3, Math.floor(opts.fetchTop))
+          : true;
+      }
+      if (opts && Number(opts.topCount) > 1) payload.topCount = Math.min(3, Math.floor(Number(opts.topCount)));
+      if (opts && opts.topic) payload.topic = String(opts.topic).slice(0, 200);
       if (Array.isArray(history) && history.length) payload.history = history.slice(-4).map(function (t) { return { q: String((t && t.q) || "").slice(0, 300), a: String((t && t.a) || "").slice(0, 300) }; });
       var p = aiHeaders().then(function (h) { return fetch(b + "/research", { method: "POST", headers: h, body: JSON.stringify(payload) }); }).then(function (r) { return r.json(); }).catch(function (e) { return { error: String(e && e.message || e) }; });
       return raceTimeout(p, (opts && opts.fetchTop) ? 25000 : 20000, { error: "timeout" });
