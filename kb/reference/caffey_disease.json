@@ -107,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of caffey disease (infantile cortical hyperostosis, col1a1)."
+    },
+    {
+      "id": "caffey_disease-caffey-disease-infantile-cortical-hyperostosis-col1a1-total-management-rare-disease-paeds-ortho",
+      "title": "Caffey Disease (Infantile Cortical Hyperostosis, COL1A1) Total Management (Rare Disease / Paeds Ortho)",
+      "page": "/kb/pathways/caffey-disease-infantile-cortical-hyperostosis-col1a1-total-management-rare-disease-paeds-ortho.html"
     }
   ],
   "tables": [
@@ -162,14 +167,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in Caffey disease",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Plain radiographs", "cells": [{"text": "Subperiosteal cortical hyperostosis, most often of the mandible and clavicle"}], "cite": "c1"},
-        {"parameter": "Inflammatory markers", "cells": [{"text": "Raised during acute episodes; helps distinguish from infection"}], "cite": "c1"},
-        {"parameter": "Full blood count and sepsis or malignancy screen", "cells": [{"text": "Where clinically indicated"}], "cite": "c1"},
-        {"parameter": "Skeletal survey", "cells": [{"text": "Distribution of lesions; features of non-accidental injury"}], "cite": "c1"},
-        {"parameter": "COL1A1 molecular genetic testing", "cells": [{"text": "Familial or recurrent cases"}], "cite": "c1"},
-        {"parameter": "Serial imaging", "cells": [{"text": "Confirms expected spontaneous regression"}], "cite": "c1"}
+        {
+          "parameter": "Plain radiographs",
+          "cells": [
+            {
+              "text": "Subperiosteal cortical hyperostosis, most often of the mandible and clavicle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inflammatory markers",
+          "cells": [
+            {
+              "text": "Raised during acute episodes; helps distinguish from infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count and sepsis or malignancy screen",
+          "cells": [
+            {
+              "text": "Where clinically indicated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skeletal survey",
+          "cells": [
+            {
+              "text": "Distribution of lesions; features of non-accidental injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "COL1A1 molecular genetic testing",
+          "cells": [
+            {
+              "text": "Familial or recurrent cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serial imaging",
+          "cells": [
+            {
+              "text": "Confirms expected spontaneous regression"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -177,10 +232,28 @@
       "kind": "ddx",
       "title": "Look-alike causes of infant bone swelling",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Osteomyelitis", "cells": [{"text": "Localised warmth, systemic toxicity or a discharging sinus; raised markers with a self-limiting course favour Caffey disease"}], "cite": "c1"},
-        {"parameter": "Non-accidental injury with periosteal reaction", "cells": [{"text": "Skeletal survey shows the distribution; the self-limiting course of Caffey disease is characteristic"}], "cite": "c1"}
+        {
+          "parameter": "Osteomyelitis",
+          "cells": [
+            {
+              "text": "Localised warmth, systemic toxicity or a discharging sinus; raised markers with a self-limiting course favour Caffey disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Non-accidental injury with periosteal reaction",
+          "cells": [
+            {
+              "text": "Skeletal survey shows the distribution; the self-limiting course of Caffey disease is characteristic"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -188,14 +261,83 @@
       "kind": "treatment",
       "title": "Management options in Caffey disease",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Analgesia and anti-inflammatory therapy", "cells": [{"text": "Simple analgesia and anti-inflammatory medication for pain and irritability"}, {"text": "Acute episodes"}], "cite": "c1"},
-        {"parameter": "Reassurance", "cells": [{"text": "Hyperostosis is self-limiting and typically regresses over weeks to months"}, {"text": "Principal management"}], "cite": "c1"},
-        {"parameter": "Serial radiographs", "cells": [{"text": "Confirm regression and remodelling; avoid unnecessary intervention"}, {"text": "Surveillance"}], "cite": "c1"},
-        {"parameter": "Exclusion of mimics", "cells": [{"text": "Infection, malignancy and non-accidental injury excluded first"}, {"text": "Before diagnosis"}], "cite": "c1"},
-        {"parameter": "Genetic counselling", "cells": [{"text": "COL1A1 testing for autosomal dominant familial form"}, {"text": "Familial form"}], "cite": "c1"},
-        {"parameter": "Follow-up", "cells": [{"text": "Recurrence or residual deformity"}, {"text": "Uncommon"}], "cite": "c1"}
+        {
+          "parameter": "Analgesia and anti-inflammatory therapy",
+          "cells": [
+            {
+              "text": "Simple analgesia and anti-inflammatory medication for pain and irritability"
+            },
+            {
+              "text": "Acute episodes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Reassurance",
+          "cells": [
+            {
+              "text": "Hyperostosis is self-limiting and typically regresses over weeks to months"
+            },
+            {
+              "text": "Principal management"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serial radiographs",
+          "cells": [
+            {
+              "text": "Confirm regression and remodelling; avoid unnecessary intervention"
+            },
+            {
+              "text": "Surveillance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Exclusion of mimics",
+          "cells": [
+            {
+              "text": "Infection, malignancy and non-accidental injury excluded first"
+            },
+            {
+              "text": "Before diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "COL1A1 testing for autosomal dominant familial form"
+            },
+            {
+              "text": "Familial form"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "Recurrence or residual deformity"
+            },
+            {
+              "text": "Uncommon"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -205,24 +347,96 @@
       "title": "Diagnosis and management of Caffey disease",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Infant under about six months with irritability, fever and firm tender swelling over bone, often the mandible", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: osteomyelitis features, non-accidental injury concern, or persistent progressive swelling?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent infection and child-protection review; malignancy screen as indicated", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Plain radiographs for subperiosteal cortical hyperostosis; inflammatory markers; skeletal survey", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Typical distribution with self-limiting course and no alternative cause?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Supportive analgesia; reassurance; serial radiographs; COL1A1 testing if familial", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Investigate alternative diagnosis as indicated", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Spontaneous resolution over weeks to months with bony remodelling", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Infant under about six months with irritability, fever and firm tender swelling over bone, often the mandible",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: osteomyelitis features, non-accidental injury concern, or persistent progressive swelling?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent infection and child-protection review; malignancy screen as indicated",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Plain radiographs for subperiosteal cortical hyperostosis; inflammatory markers; skeletal survey",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Typical distribution with self-limiting course and no alternative cause?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Supportive analgesia; reassurance; serial radiographs; COL1A1 testing if familial",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Investigate alternative diagnosis as indicated",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Spontaneous resolution over weeks to months with bony remodelling",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

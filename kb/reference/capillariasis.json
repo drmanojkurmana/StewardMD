@@ -107,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of intestinal capillariasis."
+    },
+    {
+      "id": "capillariasis-intestinal-capillariasis-capillaria-philippinensis-total-management-cdc-who-tropical-gi",
+      "title": "Intestinal Capillariasis (Capillaria philippinensis) Total Management (CDC / WHO / Tropical GI)",
+      "page": "/kb/pathways/intestinal-capillariasis-capillaria-philippinensis-total-management-cdc-who-tropical-gi.html"
     }
   ],
   "tables": [
@@ -162,14 +167,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in intestinal capillariasis",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Stool microscopy", "cells": [{"text": "Characteristic peanut-shaped eggs, larvae or adult worms"}], "cite": "c1"},
-        {"parameter": "Repeated stool examination", "cells": [{"text": "Intermittent and sometimes scanty shedding"}], "cite": "c1"},
-        {"parameter": "Serum albumin and total protein", "cells": [{"text": "Protein loss"}], "cite": "c1"},
-        {"parameter": "Electrolytes", "cells": [{"text": "Depletion"}], "cite": "c1"},
-        {"parameter": "Full blood count and nutritional status", "cells": [{"text": "Anaemia and malnutrition"}], "cite": "c1"},
-        {"parameter": "Small-bowel biopsy", "cells": [{"text": "When stool examination is repeatedly negative"}], "cite": "c1"}
+        {
+          "parameter": "Stool microscopy",
+          "cells": [
+            {
+              "text": "Characteristic peanut-shaped eggs, larvae or adult worms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeated stool examination",
+          "cells": [
+            {
+              "text": "Intermittent and sometimes scanty shedding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serum albumin and total protein",
+          "cells": [
+            {
+              "text": "Protein loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Electrolytes",
+          "cells": [
+            {
+              "text": "Depletion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count and nutritional status",
+          "cells": [
+            {
+              "text": "Anaemia and malnutrition"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Small-bowel biopsy",
+          "cells": [
+            {
+              "text": "When stool examination is repeatedly negative"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -177,15 +232,95 @@
       "kind": "treatment",
       "title": "Management options in intestinal capillariasis",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Prolonged anthelmintic therapy", "cells": [{"text": "Albendazole or mebendazole extended well beyond symptom resolution"}, {"text": "Overcomes internal autoinfection; single dose insufficient"}], "cite": "c1"},
-        {"parameter": "Protein, fluid and electrolyte correction", "cells": [{"text": "Corrects deficits from the protein-losing enteropathy"}, {"text": "Severe disease"}], "cite": "c1"},
-        {"parameter": "Nutritional support", "cells": [{"text": "Reverses wasting and malabsorption"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Monitoring", "cells": [{"text": "Serum albumin, total protein and electrolytes alongside clinical response"}, {"text": "During and after treatment"}], "cite": "c1"},
-        {"parameter": "Clearance check", "cells": [{"text": "Repeat stool examination; extend therapy if worms persist"}, {"text": "Detects relapse"}], "cite": "c1"},
-        {"parameter": "Prevention", "cells": [{"text": "Avoid raw or undercooked freshwater and brackish-water fish"}, {"text": "Prevents reinfection"}], "cite": "c1"},
-        {"parameter": "Inpatient escalation", "cells": [{"text": "Severe hypoproteinaemia, oedema or electrolyte disturbance"}, {"text": "Severe disease"}], "cite": "c1"}
+        {
+          "parameter": "Prolonged anthelmintic therapy",
+          "cells": [
+            {
+              "text": "Albendazole or mebendazole extended well beyond symptom resolution"
+            },
+            {
+              "text": "Overcomes internal autoinfection; single dose insufficient"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Protein, fluid and electrolyte correction",
+          "cells": [
+            {
+              "text": "Corrects deficits from the protein-losing enteropathy"
+            },
+            {
+              "text": "Severe disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nutritional support",
+          "cells": [
+            {
+              "text": "Reverses wasting and malabsorption"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Monitoring",
+          "cells": [
+            {
+              "text": "Serum albumin, total protein and electrolytes alongside clinical response"
+            },
+            {
+              "text": "During and after treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clearance check",
+          "cells": [
+            {
+              "text": "Repeat stool examination; extend therapy if worms persist"
+            },
+            {
+              "text": "Detects relapse"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Avoid raw or undercooked freshwater and brackish-water fish"
+            },
+            {
+              "text": "Prevents reinfection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inpatient escalation",
+          "cells": [
+            {
+              "text": "Severe hypoproteinaemia, oedema or electrolyte disturbance"
+            },
+            {
+              "text": "Severe disease"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -195,24 +330,96 @@
       "title": "Diagnosis and management of intestinal capillariasis",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Chronic watery diarrhoea, weight loss and abdominal pain after eating raw freshwater fish in an endemic area", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: severe hypoproteinaemia with oedema, profound electrolyte disturbance, or cachexia?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: inpatient care; correct protein, fluid and electrolyte deficits", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Repeated stool microscopy; serum albumin and electrolytes; small-bowel biopsy if stool negative", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Capillaria eggs, larvae or worms identified?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Prolonged albendazole or mebendazole course with nutritional support", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Consider other malabsorptive causes such as giardiasis, coeliac disease or inflammatory bowel disease", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Good outlook with prolonged treatment; relapse if course too short", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Chronic watery diarrhoea, weight loss and abdominal pain after eating raw freshwater fish in an endemic area",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: severe hypoproteinaemia with oedema, profound electrolyte disturbance, or cachexia?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: inpatient care; correct protein, fluid and electrolyte deficits",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Repeated stool microscopy; serum albumin and electrolytes; small-bowel biopsy if stool negative",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Capillaria eggs, larvae or worms identified?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Prolonged albendazole or mebendazole course with nutritional support",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Consider other malabsorptive causes such as giardiasis, coeliac disease or inflammatory bowel disease",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Good outlook with prolonged treatment; relapse if course too short",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ],
