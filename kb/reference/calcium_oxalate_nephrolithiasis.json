@@ -110,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of calcium oxalate nephrolithiasis."
+    },
+    {
+      "id": "calcium_oxalate_nephrolithiasis-calcium-oxalate-nephrolithiasis-total-management-aua-eau-2024",
+      "title": "Calcium Oxalate Nephrolithiasis Total Management (AUA / EAU 2024)",
+      "page": "/kb/pathways/calcium-oxalate-nephrolithiasis-total-management-aua-eau-2024.html"
     }
   ],
   "tables": [
@@ -165,14 +170,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in calcium oxalate nephrolithiasis",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Non-contrast CT of kidneys, ureters and bladder", "cells": [{"text": "Confirms and localises the stone; diagnostic standard"}], "cite": "c1"},
-        {"parameter": "Stone analysis by infrared spectroscopy or X-ray diffraction", "cells": [{"text": "Composition of a retrieved stone"}], "cite": "c1"},
-        {"parameter": "Two 24-hour urine collections", "cells": [{"text": "Volume, calcium, oxalate, citrate, uric acid, sodium and pH"}], "cite": "c1"},
-        {"parameter": "Serum calcium, phosphate and parathyroid hormone", "cells": [{"text": "Excludes primary hyperparathyroidism"}], "cite": "c1"},
-        {"parameter": "Urine microscopy and dipstick", "cells": [{"text": "Bipyramidal calcium oxalate crystals; haematuria"}], "cite": "c1"},
-        {"parameter": "Urea, electrolytes and creatinine", "cells": [{"text": "Renal function"}], "cite": "c1"}
+        {
+          "parameter": "Non-contrast CT of kidneys, ureters and bladder",
+          "cells": [
+            {
+              "text": "Confirms and localises the stone; diagnostic standard"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stone analysis by infrared spectroscopy or X-ray diffraction",
+          "cells": [
+            {
+              "text": "Composition of a retrieved stone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Two 24-hour urine collections",
+          "cells": [
+            {
+              "text": "Volume, calcium, oxalate, citrate, uric acid, sodium and pH"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serum calcium, phosphate and parathyroid hormone",
+          "cells": [
+            {
+              "text": "Excludes primary hyperparathyroidism"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine microscopy and dipstick",
+          "cells": [
+            {
+              "text": "Bipyramidal calcium oxalate crystals; haematuria"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urea, electrolytes and creatinine",
+          "cells": [
+            {
+              "text": "Renal function"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -180,11 +235,37 @@
       "kind": "ddx",
       "title": "Look-alike causes of renal colic and stone types",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Uric acid stones", "cells": [{"text": "Radiolucent; not visible on plain imaging"}], "cite": "c1"},
-        {"parameter": "Acute pyelonephritis", "cells": [{"text": "Fever or systemic sepsis with an obstructing stone is an emergency"}], "cite": "c1"},
-        {"parameter": "Renal or ureteric urothelial tumour", "cells": [{"text": "Causes haematuria; stone and tumour separated on CT"}], "cite": "c1"}
+        {
+          "parameter": "Uric acid stones",
+          "cells": [
+            {
+              "text": "Radiolucent; not visible on plain imaging"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Acute pyelonephritis",
+          "cells": [
+            {
+              "text": "Fever or systemic sepsis with an obstructing stone is an emergency"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal or ureteric urothelial tumour",
+          "cells": [
+            {
+              "text": "Causes haematuria; stone and tumour separated on CT"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -192,15 +273,95 @@
       "kind": "treatment",
       "title": "Management options in calcium oxalate nephrolithiasis",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Acute renal colic", "cells": [{"text": "NSAID analgesia; antiemetic and opioid where pain is severe"}, {"text": "Acute"}], "cite": "c1"},
-        {"parameter": "Medical expulsive therapy", "cells": [{"text": "Alpha-blocker to aid passage of a distal ureteric stone"}, {"text": "Distal ureteric stone"}], "cite": "c1"},
-        {"parameter": "Urological stone removal", "cells": [{"text": "Ureteroscopy, shockwave lithotripsy or percutaneous nephrolithotomy when large, obstructing or not passing"}, {"text": "Selected cases"}], "cite": "c1"},
-        {"parameter": "Fluid and diet", "cells": [{"text": "Generous fluid intake; moderate sodium and animal protein; keep normal dietary calcium"}, {"text": "Prevention"}], "cite": "c1"},
-        {"parameter": "Metabolic targeting", "cells": [{"text": "Thiazide for hypercalciuria; potassium citrate for hypocitraturia; reduced oxalate intake for hyperoxaluria"}, {"text": "Guided by 24-hour urine"}], "cite": "c1"},
-        {"parameter": "Monitoring", "cells": [{"text": "Repeat 24-hour urine, renal function and imaging for recurrent or residual stones"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Urgent decompression", "cells": [{"text": "Ureteric stent or nephrostomy when obstruction is infected or renal function deteriorates"}, {"text": "Emergency"}], "cite": "c1"}
+        {
+          "parameter": "Acute renal colic",
+          "cells": [
+            {
+              "text": "NSAID analgesia; antiemetic and opioid where pain is severe"
+            },
+            {
+              "text": "Acute"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medical expulsive therapy",
+          "cells": [
+            {
+              "text": "Alpha-blocker to aid passage of a distal ureteric stone"
+            },
+            {
+              "text": "Distal ureteric stone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urological stone removal",
+          "cells": [
+            {
+              "text": "Ureteroscopy, shockwave lithotripsy or percutaneous nephrolithotomy when large, obstructing or not passing"
+            },
+            {
+              "text": "Selected cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluid and diet",
+          "cells": [
+            {
+              "text": "Generous fluid intake; moderate sodium and animal protein; keep normal dietary calcium"
+            },
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Metabolic targeting",
+          "cells": [
+            {
+              "text": "Thiazide for hypercalciuria; potassium citrate for hypocitraturia; reduced oxalate intake for hyperoxaluria"
+            },
+            {
+              "text": "Guided by 24-hour urine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Monitoring",
+          "cells": [
+            {
+              "text": "Repeat 24-hour urine, renal function and imaging for recurrent or residual stones"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent decompression",
+          "cells": [
+            {
+              "text": "Ureteric stent or nephrostomy when obstruction is infected or renal function deteriorates"
+            },
+            {
+              "text": "Emergency"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -210,27 +371,112 @@
       "title": "Diagnosis and management of calcium oxalate nephrolithiasis",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Acute loin-to-groin colic with haematuria and nausea", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: fever or sepsis with obstruction, acute kidney injury, or solitary or transplanted kidney?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent urology review; decompression by stent or nephrostomy", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Analgesia; non-contrast CT; urine dipstick and microscopy; renal function", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Stone large, obstructing, or not passing?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Urological stone removal by ureteroscopy, lithotripsy or nephrolithotomy", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Medical expulsive therapy; then 24-hour urine metabolic evaluation for recurrence", "cite": "c1"},
-        {"id": "n8", "type": "action", "text": "Hydration, dietary modification and metabolic targeted therapy", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Recurrence falls substantially with fluids and targeted treatment", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Acute loin-to-groin colic with haematuria and nausea",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: fever or sepsis with obstruction, acute kidney injury, or solitary or transplanted kidney?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent urology review; decompression by stent or nephrostomy",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Analgesia; non-contrast CT; urine dipstick and microscopy; renal function",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Stone large, obstructing, or not passing?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Urological stone removal by ureteroscopy, lithotripsy or nephrolithotomy",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Medical expulsive therapy; then 24-hour urine metabolic evaluation for recurrence",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "action",
+          "text": "Hydration, dietary modification and metabolic targeted therapy",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Recurrence falls substantially with fluids and targeted treatment",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"},
-        {"from": "n7", "to": "n8", "label": "Next"},
-        {"from": "n8", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n8",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ],

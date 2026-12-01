@@ -106,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of borderline personality disorder."
+    },
+    {
+      "id": "borderline_personality_disorder-borderline-personality-disorder-bpd-total-management-apa-2024-nice-cg78",
+      "title": "Borderline Personality Disorder (BPD) Total Management (APA 2024 / NICE CG78)",
+      "page": "/kb/pathways/borderline-personality-disorder-bpd-total-management-apa-2024-nice-cg78.html"
     }
   ],
   "tables": [
@@ -161,13 +166,55 @@
       "kind": "diagnostic",
       "title": "Assessment elements in borderline personality disorder",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Longitudinal history and collateral information", "cells": [{"text": "Enduring pattern beginning by early adulthood and evident across contexts"}], "cite": "c1"},
-        {"parameter": "Suicide and self-harm risk assessment", "cells": [{"text": "Recurrent self-harm and suicidal behaviour; agreed crisis plan"}], "cite": "c1"},
-        {"parameter": "Screening for comorbid disorders", "cells": [{"text": "Mood, anxiety, eating and substance use disorders"}], "cite": "c1"},
-        {"parameter": "Trauma history", "cells": [{"text": "Taken sensitively; developmental adversity is common"}], "cite": "c1"},
-        {"parameter": "Standardised personality assessment", "cells": [{"text": "Where appropriate"}], "cite": "c1"}
+        {
+          "parameter": "Longitudinal history and collateral information",
+          "cells": [
+            {
+              "text": "Enduring pattern beginning by early adulthood and evident across contexts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Suicide and self-harm risk assessment",
+          "cells": [
+            {
+              "text": "Recurrent self-harm and suicidal behaviour; agreed crisis plan"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screening for comorbid disorders",
+          "cells": [
+            {
+              "text": "Mood, anxiety, eating and substance use disorders"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Trauma history",
+          "cells": [
+            {
+              "text": "Taken sensitively; developmental adversity is common"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Standardised personality assessment",
+          "cells": [
+            {
+              "text": "Where appropriate"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -175,11 +222,37 @@
       "kind": "ddx",
       "title": "Look-alike psychiatric conditions",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Bipolar disorder", "cells": [{"text": "A longitudinal history is needed to separate the pattern of instability from bipolar episodes"}], "cite": "c1"},
-        {"parameter": "Post-traumatic stress disorder or complex trauma", "cells": [{"text": "A sensitive trauma history separates complex trauma presentations"}], "cite": "c1"},
-        {"parameter": "Substance use disorders", "cells": [{"text": "Substance use screening identifies a causal or aggravating disorder"}], "cite": "c1"}
+        {
+          "parameter": "Bipolar disorder",
+          "cells": [
+            {
+              "text": "A longitudinal history is needed to separate the pattern of instability from bipolar episodes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Post-traumatic stress disorder or complex trauma",
+          "cells": [
+            {
+              "text": "A sensitive trauma history separates complex trauma presentations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Substance use disorders",
+          "cells": [
+            {
+              "text": "Substance use screening identifies a causal or aggravating disorder"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -187,14 +260,83 @@
       "kind": "treatment",
       "title": "Management options in borderline personality disorder",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Structured psychotherapy", "cells": [{"text": "Dialectical behaviour therapy, mentalisation-based, schema-focused or transference-focused therapy"}, {"text": "Mainstay of care"}], "cite": "c1"},
-        {"parameter": "Risk assessment and crisis plan", "cells": [{"text": "Ongoing suicide and self-harm risk assessment with an agreed crisis plan"}, {"text": "Self-harm and suicide attempts are frequent"}], "cite": "c1"},
-        {"parameter": "Adjunctive medication", "cells": [{"text": "Medication only for specific symptoms or comorbidities"}, {"text": "Avoid polypharmacy"}], "cite": "c1"},
-        {"parameter": "Comorbid disorders", "cells": [{"text": "Identify and treat comorbid mood, anxiety, eating and substance use disorders"}, {"text": "Common"}], "cite": "c1"},
-        {"parameter": "Therapeutic alliance", "cells": [{"text": "Consistent, validating and boundaried stance with psychoeducation and family or carer involvement"}, {"text": "Reduces crises and splitting"}], "cite": "c1"},
-        {"parameter": "Crisis intervention", "cells": [{"text": "Brief, focused crisis intervention"}, {"text": "Avoids prolonged admission during acute deterioration"}], "cite": "c1"}
+        {
+          "parameter": "Structured psychotherapy",
+          "cells": [
+            {
+              "text": "Dialectical behaviour therapy, mentalisation-based, schema-focused or transference-focused therapy"
+            },
+            {
+              "text": "Mainstay of care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Risk assessment and crisis plan",
+          "cells": [
+            {
+              "text": "Ongoing suicide and self-harm risk assessment with an agreed crisis plan"
+            },
+            {
+              "text": "Self-harm and suicide attempts are frequent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adjunctive medication",
+          "cells": [
+            {
+              "text": "Medication only for specific symptoms or comorbidities"
+            },
+            {
+              "text": "Avoid polypharmacy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Comorbid disorders",
+          "cells": [
+            {
+              "text": "Identify and treat comorbid mood, anxiety, eating and substance use disorders"
+            },
+            {
+              "text": "Common"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Therapeutic alliance",
+          "cells": [
+            {
+              "text": "Consistent, validating and boundaried stance with psychoeducation and family or carer involvement"
+            },
+            {
+              "text": "Reduces crises and splitting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Crisis intervention",
+          "cells": [
+            {
+              "text": "Brief, focused crisis intervention"
+            },
+            {
+              "text": "Avoids prolonged admission during acute deterioration"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -204,26 +346,107 @@
       "title": "Diagnosis and management of borderline personality disorder",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Pervasive instability in relationships, self-image and mood with impulsivity from early adulthood", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: acute suicidal ideation, escalating self-harm, or psychotic-level symptoms?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent risk assessment; crisis plan; brief focused crisis care", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Longitudinal and collateral history; screen comorbidities; sensitive trauma history", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Enduring pattern across contexts, not explained by bipolar or another single disorder?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Structured psychotherapy such as DBT or mentalisation-based treatment as mainstay", "cite": "c1"},
-        {"id": "n7", "type": "outcome", "text": "No: consider bipolar disorder, depression, PTSD or substance-induced disorder", "cite": "c1"},
-        {"id": "n8", "type": "action", "text": "Medication only for specific symptoms; treat comorbidities; consistent team approach", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Many improve over time with structured psychotherapy and stable support", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Pervasive instability in relationships, self-image and mood with impulsivity from early adulthood",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: acute suicidal ideation, escalating self-harm, or psychotic-level symptoms?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent risk assessment; crisis plan; brief focused crisis care",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Longitudinal and collateral history; screen comorbidities; sensitive trauma history",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Enduring pattern across contexts, not explained by bipolar or another single disorder?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Structured psychotherapy such as DBT or mentalisation-based treatment as mainstay",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "outcome",
+          "text": "No: consider bipolar disorder, depression, PTSD or substance-induced disorder",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "action",
+          "text": "Medication only for specific symptoms; treat comorbidities; consistent team approach",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Many improve over time with structured psychotherapy and stable support",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n5", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"},
-        {"from": "n8", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n8",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]
