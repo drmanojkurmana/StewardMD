@@ -110,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of caroli disease."
+    },
+    {
+      "id": "caroli_disease-caroli-disease-caroli-syndrome-pkhd1-total-management-easl-2022-cystic-liver-aasld-acg",
+      "title": "Caroli Disease & Caroli Syndrome (PKHD1) Total Management (EASL 2022 Cystic Liver / AASLD / ACG)",
+      "page": "/kb/pathways/caroli-disease-caroli-syndrome-pkhd1-total-management-easl-2022-cystic-liver-aasld-acg.html"
     }
   ],
   "tables": [
@@ -165,14 +170,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in Caroli disease",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Ultrasound and cross-sectional imaging", "cells": [{"text": "Intrahepatic ductal dilatation; central dot sign"}], "cite": "c1"},
-        {"parameter": "MR cholangiopancreatography", "cells": [{"text": "Maps the biliary tree"}], "cite": "c1"},
-        {"parameter": "Assessment for intraductal calculi", "cells": [{"text": "Stones and complications"}], "cite": "c1"},
-        {"parameter": "Renal imaging and function tests", "cells": [{"text": "Associated cystic kidney disease"}], "cite": "c1"},
-        {"parameter": "Liver biopsy", "cells": [{"text": "Congenital hepatic fibrosis (Caroli syndrome)"}], "cite": "c1"},
-        {"parameter": "Tumour markers and targeted imaging", "cells": [{"text": "Cholangiocarcinoma concern"}], "cite": "c1"}
+        {
+          "parameter": "Ultrasound and cross-sectional imaging",
+          "cells": [
+            {
+              "text": "Intrahepatic ductal dilatation; central dot sign"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MR cholangiopancreatography",
+          "cells": [
+            {
+              "text": "Maps the biliary tree"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Assessment for intraductal calculi",
+          "cells": [
+            {
+              "text": "Stones and complications"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal imaging and function tests",
+          "cells": [
+            {
+              "text": "Associated cystic kidney disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver biopsy",
+          "cells": [
+            {
+              "text": "Congenital hepatic fibrosis (Caroli syndrome)"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tumour markers and targeted imaging",
+          "cells": [
+            {
+              "text": "Cholangiocarcinoma concern"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -180,16 +235,107 @@
       "kind": "treatment",
       "title": "Management options in Caroli disease",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Acute cholangitis", "cells": [{"text": "Prompt antibiotics and biliary drainage"}, {"text": "Acute"}], "cite": "c1"},
-        {"parameter": "Intraductal stones", "cells": [{"text": "Endoscopic or percutaneous clearance; ursodeoxycholic acid to reduce stone formation"}, {"text": "Recurrent stones"}], "cite": "c1"},
-        {"parameter": "Segmental resection", "cells": [{"text": "Localised disease to one lobe or segment; can be curative"}, {"text": "Selected cases"}], "cite": "c1"},
-        {"parameter": "Portal hypertension", "cells": [{"text": "Management in Caroli syndrome with congenital hepatic fibrosis"}, {"text": "Associated"}], "cite": "c1"},
-        {"parameter": "Cholangiocarcinoma surveillance", "cells": [{"text": "Elevated long-term risk"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Renal cystic disease", "cells": [{"text": "Assess and manage, including autosomal recessive polycystic kidney disease"}, {"text": "Associated"}], "cite": "c1"},
-        {"parameter": "Liver transplantation", "cells": [{"text": "Diffuse or advanced disease with recurrent cholangitis"}, {"text": "Definitive for diffuse disease"}], "cite": "c1"},
-        {"parameter": "Genetic counselling", "cells": [{"text": "PKHD1-related fibrocystic disease; screen relatives where indicated"}, {"text": "Family"}], "cite": "c1"}
+        {
+          "parameter": "Acute cholangitis",
+          "cells": [
+            {
+              "text": "Prompt antibiotics and biliary drainage"
+            },
+            {
+              "text": "Acute"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intraductal stones",
+          "cells": [
+            {
+              "text": "Endoscopic or percutaneous clearance; ursodeoxycholic acid to reduce stone formation"
+            },
+            {
+              "text": "Recurrent stones"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Segmental resection",
+          "cells": [
+            {
+              "text": "Localised disease to one lobe or segment; can be curative"
+            },
+            {
+              "text": "Selected cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Portal hypertension",
+          "cells": [
+            {
+              "text": "Management in Caroli syndrome with congenital hepatic fibrosis"
+            },
+            {
+              "text": "Associated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cholangiocarcinoma surveillance",
+          "cells": [
+            {
+              "text": "Elevated long-term risk"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal cystic disease",
+          "cells": [
+            {
+              "text": "Assess and manage, including autosomal recessive polycystic kidney disease"
+            },
+            {
+              "text": "Associated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver transplantation",
+          "cells": [
+            {
+              "text": "Diffuse or advanced disease with recurrent cholangitis"
+            },
+            {
+              "text": "Definitive for diffuse disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "PKHD1-related fibrocystic disease; screen relatives where indicated"
+            },
+            {
+              "text": "Family"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -199,24 +345,96 @@
       "title": "Diagnosis and management of Caroli disease",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Recurrent cholangitis or jaundice with saccular intrahepatic bile duct dilatation", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: fever with jaundice and sepsis, or progressive weight loss with dominant stricture?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent antibiotics and biliary drainage; cholangiocarcinoma assessment", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Ultrasound and cross-sectional imaging for central dot sign; MR cholangiopancreatography", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Localised to one lobe or segment?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Segmental resection; stone clearance; ursodeoxycholic acid", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Stone clearance and cholangitis treatment; transplant assessment for diffuse disease", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Lifelong cholangiocarcinoma and renal surveillance; transplant for diffuse disease", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Recurrent cholangitis or jaundice with saccular intrahepatic bile duct dilatation",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: fever with jaundice and sepsis, or progressive weight loss with dominant stricture?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent antibiotics and biliary drainage; cholangiocarcinoma assessment",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Ultrasound and cross-sectional imaging for central dot sign; MR cholangiopancreatography",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Localised to one lobe or segment?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Segmental resection; stone clearance; ursodeoxycholic acid",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Stone clearance and cholangitis treatment; transplant assessment for diffuse disease",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Lifelong cholangiocarcinoma and renal surveillance; transplant for diffuse disease",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ],

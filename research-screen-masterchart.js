@@ -83,7 +83,7 @@
       dataSource: defaultDataSource(), editingSource: false, dictLoaded: false,
       analysis: "", showMean: false, matched: false, matchedToggled: false, running: false,
       ctri: null, iecStatus: null, journey: [],
-      isSeries: false, isRct: false, isStudy: false, isCohort: false, isCaseControl: false,
+      isSeries: false, isRct: false, isStudy: false, isCohort: false, isCaseControl: false, isDiagnostic: false,
       figCustom: defaultFigCustom(),
       form: {
         group: "", outcomes: [], variables: [], outcome: "", predictors: [], robustHc3: false, a: "", b: "",
@@ -144,12 +144,14 @@
     mc.isRct = !mc.isCaseControl && (mc.journey.indexOf("ctri") >= 0 || mc.journey.indexOf("randomise") >= 0 || /\brct\b|randomi[sz]ed|clinical.?trial/.test(t));
     mc.isStudy = mc.journey.indexOf("plan") >= 0;
     mc.isCohort = /cohort|survival|time to event/.test(t);
+    mc.isDiagnostic = /diagnostic/.test(t) && !/review|synthesis/.test(t);
   }
 
   function currentStudyDesign() {
     updateFlags();
     if (mc.isCaseControl) return "case-control";
     if (mc.isRct) return "rct";
+    if (mc.isDiagnostic) return "diagnostic";
     if (mc.isCohort) return "cohort";
     return "";
   }
@@ -2883,6 +2885,9 @@
       h += drawDataSourceCard();
     }
     h += '<div class="rmd-mc-choices">';
+    if (mc.isDiagnostic && rocEnabled()) {
+      h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="roc">How good is a test? (ROC curve and AUC)<span>How well does a lab value or score pick out the reference diagnosis? Best Youden cut-off, 2x2 cross-tabulation, sensitivity, specificity, PPV, NPV, and LR+/LR-. Compare up to 4 tests.</span></button>';
+    }
     h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="compare">Compare groups<span>Does HbA1c at 12 weeks differ between Drug A and Drug B? Pick a group column and one or more outcomes.</span></button>';
     h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="table1">Table 1 (baseline characteristics)<span>Age, sex and BMI by group, with p values. The first table of most papers.</span></button>';
     if (mc.isCohort) {
@@ -2892,20 +2897,28 @@
     if (onDeviceV2Enabled()) {
       h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="linear">Linear regression (numeric outcome)<span>How much does a number outcome like HbA1c change for each factor? Up to 6 factors.</span></button>';
     }
-    if (rocEnabled()) {
+    if (!mc.isDiagnostic && rocEnabled()) {
       h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="roc">How good is a test? (ROC curve and AUC)<span>How well does a lab value or score, like troponin or a CURB-65 score, pick out a yes-no diagnosis? Best cut-off with sensitivity and specificity. Compare up to 4 tests.</span></button>';
     }
     h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="related">Is it related?<span>Is BMI related to HbA1c? Correlation between two number columns.</span></button>';
     if (mc.isSeries) {
       h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="describe">Describe the series<span>List every value for a small series, or median (IQR) and range. Counts as n (%). No hypothesis test unless you ask.</span></button>';
     }
-    if (mc.matched) {
+    if (!mc.isRct && !mc.isDiagnostic && mc.matched) {
       h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="matched">Matched case-control (odds ratio)<span>Conditional odds ratio from matched pairs (pairs that differ in exposure).</span></button>';
     }
     h += '</div>';
-    h += '<label class="rmd-mc-toggle"><input type="checkbox" id="rmdMcMatched"' + (mc.matched ? ' checked' : '') + '> My controls were matched</label>';
+    if (!mc.isRct && !mc.isDiagnostic) {
+      h += '<label class="rmd-mc-toggle"><input type="checkbox" id="rmdMcMatched"' + (mc.matched ? ' checked' : '') + '> My controls were matched</label>';
+    }
     h += '<div class="rmd-mc-actions">';
     h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="to-columns">Edit columns &amp; labels</button>';
+    if (mc.isRct) {
+      h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-consort">CONSORT flow</button>';
+    }
+    if (mc.isDiagnostic) {
+      h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-strobe">STARD flow</button>';
+    }
     h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="back-upload">Upload a different chart</button>';
     h += '</div>';
     return h;
@@ -3693,7 +3706,50 @@
     if (map.roc && map.roc.roc && rocView() && typeof rocView().svg === "function") {
       (function (rroc) {
         withDictFor(rroc, function () {
-          var rocSvgStr = rocView().svg(rroc.roc, rocHelpers());
+          var rr = rroc.roc;
+          var rv = rocView();
+          if (rr.tests && rr.tests.length) {
+            var rocRows = [];
+            for (var rti = 0; rti < rr.tests.length; rti++) {
+              var rt = rr.tests[rti];
+              var bt = rt.best || {};
+              var lrm = (typeof rv.lrMetrics === "function") ? rv.lrMetrics(bt) : { lrPos: null, lrNeg: null };
+              var cutTxt = (bt.threshold != null && isFinite(bt.threshold))
+                ? ((bt.positiveWhen === "below" ? "< " : ">= ") + (typeof rv.cutStr === "function" ? rv.cutStr(bt.threshold) : fmt(bt.threshold, 2)))
+                : "-";
+              var aucTxt = fmt(rt.auc, 3) + (rt.ciLower != null ? (" (" + fmt(rt.ciLower, 3) + " to " + fmt(rt.ciUpper, 3) + ")") : "");
+              var sensTxt = bt.sensitivity != null
+                ? (fmt(bt.sensitivity * 100, 1) + "%" + (bt.sensitivityCi ? (" (" + fmt(bt.sensitivityCi[0] * 100, 1) + " to " + fmt(bt.sensitivityCi[1] * 100, 1) + "%)") : ""))
+                : "-";
+              var specTxt = bt.specificity != null
+                ? (fmt(bt.specificity * 100, 1) + "%" + (bt.specificityCi ? (" (" + fmt(bt.specificityCi[0] * 100, 1) + " to " + fmt(bt.specificityCi[1] * 100, 1) + "%)") : ""))
+                : "-";
+              var pvTxt = (bt.ppv != null ? (fmt(bt.ppv * 100, 1) + "%") : "-") + " / " + (bt.npv != null ? (fmt(bt.npv * 100, 1) + "%") : "-");
+              var lrTxt = (lrm.lrPos != null && isFinite(lrm.lrPos) ? fmt(lrm.lrPos, 2) : "-") + " / " + (lrm.lrNeg != null && isFinite(lrm.lrNeg) ? fmt(lrm.lrNeg, 2) : "-");
+              var crossTxt = (bt.tp != null) ? (bt.tp + " / " + bt.fp + " / " + bt.fn + " / " + bt.tn) : "-";
+              rocRows.push([humanColumnLabel(rt.name), aucTxt, cutTxt, crossTxt, sensTxt, specTxt, pvTxt, lrTxt]);
+            }
+            var rocNotes = [
+              "AUC 95% confidence intervals use the DeLong method; sensitivity and specificity 95% CIs use the exact Clopper-Pearson method. TP = true positive, FP = false positive, FN = false negative, TN = true negative, PPV = positive predictive value, NPV = negative predictive value, LR+ = positive likelihood ratio, LR- = negative likelihood ratio."
+            ];
+            if (rr.comparisons && rr.comparisons.length) {
+              for (var rci = 0; rci < rr.comparisons.length; rci++) {
+                var rc = rr.comparisons[rci];
+                if (!rc.error && rc.p != null) {
+                  rocNotes.push("Paired DeLong comparison (" + humanColumnLabel(rc.a) + " vs " + humanColumnLabel(rc.b) + "): AUC difference = " + fmt(rc.diff, 3) +
+                    (rc.ciLower != null ? (" (95% CI " + fmt(rc.ciLower, 3) + " to " + fmt(rc.ciUpper, 3) + ")") : "") + ", " + pStr(rc.p) + ".");
+                }
+              }
+            }
+            tables.push({
+              id: "roc",
+              caption: "Diagnostic accuracy and 2x2 cross-tabulation against " + humanColumnLabel(rroc.outcome || rr.truth || "reference standard") + " (positive = " + (rr.positiveLevel || "positive") + ").",
+              headers: ["Index test", "AUC (95% CI)", "Youden cut-off", "TP / FP / FN / TN", "Sensitivity (95% CI)", "Specificity (95% CI)", "PPV / NPV", "LR+ / LR-"],
+              rows: rocRows,
+              footnotes: rocNotes
+            });
+          }
+          var rocSvgStr = rv.svg(rr, rocHelpers());
           figureSvgs.push({
             id: "roc",
             svg: rocSvgStr,
@@ -3974,6 +4030,8 @@
     h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="export-csv">Download results (CSV)</button>';
     if (r.kind === "table1") h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="export-docx">Download Table 1 (DOCX)</button>';
     h += '  <button type="button" class="rmd-btn rmd-btn-primary" data-rmd-mc="use-manuscript">Use in my manuscript</button>';
+    if (mc.isDiagnostic) h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-strobe">STARD flow</button>';
+    if (mc.isRct) h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-consort">CONSORT flow</button>';
     h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="open-manuscript">Open manuscript</button>';
     h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="ask-another">Ask another question</button>';
     h += '</div>';
@@ -4251,6 +4309,10 @@
       mc.stage = "columns";
       mc.error = "";
       draw();
+    } else if (act === "open-consort") {
+      if (typeof SMD.navigate === "function") SMD.navigate("consort", {});
+    } else if (act === "open-strobe") {
+      if (typeof SMD.navigate === "function") SMD.navigate("strobe", {});
     } else if (act === "back-upload") {
       ++runSeq;
       var pid = mc.pid;

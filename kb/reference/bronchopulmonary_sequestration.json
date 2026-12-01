@@ -109,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of bronchopulmonary sequestration."
+    },
+    {
+      "id": "bronchopulmonary_sequestration-bronchopulmonary-sequestration-intralobar-extralobar-total-management-apsa-sts-ests-bts",
+      "title": "Bronchopulmonary Sequestration (Intralobar & Extralobar) Total Management (APSA / STS / ESTS / BTS)",
+      "page": "/kb/pathways/bronchopulmonary-sequestration-intralobar-extralobar-total-management-apsa-sts-ests-bts.html"
     }
   ],
   "tables": [
@@ -164,14 +169,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in bronchopulmonary sequestration",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Antenatal ultrasound with Doppler", "cells": [{"text": "Solid, well-defined echogenic lung lesion; systemic feeding vessel"}], "cite": "c1"},
-        {"parameter": "Fetal MRI", "cells": [{"text": "Lesion characterisation when needed"}], "cite": "c1"},
-        {"parameter": "Contrast-enhanced CT angiography of the chest", "cells": [{"text": "Aberrant systemic artery and venous drainage"}], "cite": "c1"},
-        {"parameter": "Chest radiograph", "cells": [{"text": "May be subtle or show a persistent basal opacity"}], "cite": "c1"},
-        {"parameter": "MRI or CT", "cells": [{"text": "Distinguishes from other posterior thoracic masses"}], "cite": "c1"},
-        {"parameter": "Histology of resected specimen", "cells": [{"text": "Confirmation and hybrid features"}], "cite": "c1"}
+        {
+          "parameter": "Antenatal ultrasound with Doppler",
+          "cells": [
+            {
+              "text": "Solid, well-defined echogenic lung lesion; systemic feeding vessel"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fetal MRI",
+          "cells": [
+            {
+              "text": "Lesion characterisation when needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Contrast-enhanced CT angiography of the chest",
+          "cells": [
+            {
+              "text": "Aberrant systemic artery and venous drainage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest radiograph",
+          "cells": [
+            {
+              "text": "May be subtle or show a persistent basal opacity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI or CT",
+          "cells": [
+            {
+              "text": "Distinguishes from other posterior thoracic masses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Histology of resected specimen",
+          "cells": [
+            {
+              "text": "Confirmation and hybrid features"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -179,10 +234,28 @@
       "kind": "ddx",
       "title": "Look-alike lung and mediastinal lesions",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Congenital pulmonary airway malformation", "cells": [{"text": "Sequestration has an anomalous systemic feeding artery, which must be sought"}], "cite": "c1"},
-        {"parameter": "Posterior mediastinal mass (for example neuroblastoma)", "cells": [{"text": "Definitive imaging demonstrates the systemic feeding artery in sequestration"}], "cite": "c1"}
+        {
+          "parameter": "Congenital pulmonary airway malformation",
+          "cells": [
+            {
+              "text": "Sequestration has an anomalous systemic feeding artery, which must be sought"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Posterior mediastinal mass (for example neuroblastoma)",
+          "cells": [
+            {
+              "text": "Definitive imaging demonstrates the systemic feeding artery in sequestration"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -190,14 +263,83 @@
       "kind": "treatment",
       "title": "Management options in bronchopulmonary sequestration",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Surgical resection", "cells": [{"text": "Resection with careful control of the anomalous systemic feeding artery"}, {"text": "Curative; prevents recurrent infection and shunt complications"}], "cite": "c1"},
-        {"parameter": "Preoperative vascular mapping", "cells": [{"text": "CT angiography to define the aberrant artery and venous drainage"}, {"text": "Plans safe surgery"}], "cite": "c1"},
-        {"parameter": "Superimposed infection", "cells": [{"text": "Antibiotics before elective resection"}, {"text": "Before surgery"}], "cite": "c1"},
-        {"parameter": "Antenatal monitoring", "cells": [{"text": "Monitor large lesions; hydrops carries a poorer outlook"}, {"text": "Large lesions"}], "cite": "c1"},
-        {"parameter": "Associated anomalies", "cells": [{"text": "Assess for diaphragmatic hernia, particularly with extralobar lesions"}, {"text": "Extralobar"}], "cite": "c1"},
-        {"parameter": "Referral", "cells": [{"text": "Paediatric surgery within a multidisciplinary team"}, {"text": "Specialist"}], "cite": "c1"}
+        {
+          "parameter": "Surgical resection",
+          "cells": [
+            {
+              "text": "Resection with careful control of the anomalous systemic feeding artery"
+            },
+            {
+              "text": "Curative; prevents recurrent infection and shunt complications"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Preoperative vascular mapping",
+          "cells": [
+            {
+              "text": "CT angiography to define the aberrant artery and venous drainage"
+            },
+            {
+              "text": "Plans safe surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Superimposed infection",
+          "cells": [
+            {
+              "text": "Antibiotics before elective resection"
+            },
+            {
+              "text": "Before surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antenatal monitoring",
+          "cells": [
+            {
+              "text": "Monitor large lesions; hydrops carries a poorer outlook"
+            },
+            {
+              "text": "Large lesions"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Associated anomalies",
+          "cells": [
+            {
+              "text": "Assess for diaphragmatic hernia, particularly with extralobar lesions"
+            },
+            {
+              "text": "Extralobar"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Referral",
+          "cells": [
+            {
+              "text": "Paediatric surgery within a multidisciplinary team"
+            },
+            {
+              "text": "Specialist"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -207,26 +349,107 @@
       "title": "Diagnosis and management of bronchopulmonary sequestration",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Non-functioning lung mass, antenatal echogenic lesion or recurrent infection in one lung region", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: hydrops, high-output cardiac failure, neonatal respiratory distress, or recurrent severe infection?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent paediatric surgical and fetal or neonatal review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Contrast-enhanced CT angiography to define the systemic feeding artery and venous drainage", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Systemic feeding artery identified?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Treat any infection with antibiotics; plan resection with vessel control", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Resection with careful control of the anomalous systemic artery", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "No: consider congenital pulmonary airway malformation, cyst or other mediastinal mass", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Complete resection is curative with an excellent prognosis", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Non-functioning lung mass, antenatal echogenic lesion or recurrent infection in one lung region",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: hydrops, high-output cardiac failure, neonatal respiratory distress, or recurrent severe infection?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent paediatric surgical and fetal or neonatal review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Contrast-enhanced CT angiography to define the systemic feeding artery and venous drainage",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Systemic feeding artery identified?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Treat any infection with antibiotics; plan resection with vessel control",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Resection with careful control of the anomalous systemic artery",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "No: consider congenital pulmonary airway malformation, cyst or other mediastinal mass",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Complete resection is curative with an excellent prognosis",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n8", "label": "No"},
-        {"from": "n6", "to": "n7", "label": "Next"},
-        {"from": "n7", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n8",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n7",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]

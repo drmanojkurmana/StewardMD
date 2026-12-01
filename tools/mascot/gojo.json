@@ -1,7 +1,7 @@
 {
  "id": "gojo",
  "name": "Gojo",
- "version": 3,
+ "version": 4,
  "_sources": "Owner's Gemini video 2026-11-29 (gemini_generated_video_07170254.mp4, 720x1280, 24 fps, 20 s, green screen), kept outside the repo. tools/mascot/video-sheets.py cuts it; frames are 1-based video frames.",
  "video": {
   "crop": [
@@ -171,5 +171,6 @@
    "hold": "auto",
    "key": "green"
   }
- }
+ },
+ "cinema": "v4 = v3 + manifest.cinemas: gojo film = gemini_generated_video_68273D60 (landscape, watermark box 1130,570,1190,630), plays every 5 in a row."
 }

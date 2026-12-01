@@ -108,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of branchio-oculo-facial syndrome (tfap2a)."
+    },
+    {
+      "id": "branchio_oculo_facial_syndrome-branchio-oculo-facial-syndrome-bofs-tfap2a-total-management-genereviews-craniofacial-ent-consensus",
+      "title": "Branchio-Oculo-Facial Syndrome (BOFS — TFAP2A) Total Management (GeneReviews / Craniofacial & ENT Consensus)",
+      "page": "/kb/pathways/branchio-oculo-facial-syndrome-bofs-tfap2a-total-management-genereviews-craniofacial-ent-consensus.html"
     }
   ],
   "tables": [
@@ -163,13 +168,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in branchio-oculo-facial syndrome",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "TFAP2A molecular testing", "cells": [{"text": "Heterozygous variant confirms the diagnosis"}], "cite": "c1"},
-        {"parameter": "Ophthalmological examination", "cells": [{"text": "Microphthalmia, coloboma and lacrimal duct obstruction"}], "cite": "c1"},
-        {"parameter": "Audiological assessment", "cells": [{"text": "Hearing loss"}], "cite": "c1"},
-        {"parameter": "Renal ultrasound", "cells": [{"text": "Urinary tract anomalies"}], "cite": "c1"},
-        {"parameter": "Examination of branchial skin defects", "cells": [{"text": "Erythematous, atrophic or haemangioma-like lesions; any sinuses"}], "cite": "c1"}
+        {
+          "parameter": "TFAP2A molecular testing",
+          "cells": [
+            {
+              "text": "Heterozygous variant confirms the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ophthalmological examination",
+          "cells": [
+            {
+              "text": "Microphthalmia, coloboma and lacrimal duct obstruction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Audiological assessment",
+          "cells": [
+            {
+              "text": "Hearing loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal ultrasound",
+          "cells": [
+            {
+              "text": "Urinary tract anomalies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examination of branchial skin defects",
+          "cells": [
+            {
+              "text": "Erythematous, atrophic or haemangioma-like lesions; any sinuses"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -177,14 +224,83 @@
       "kind": "treatment",
       "title": "Management options in branchio-oculo-facial syndrome",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Surgical reconstruction", "cells": [{"text": "Branchial neck skin defects and upper lip pseudocleft"}, {"text": "Reconstructive needs"}], "cite": "c1"},
-        {"parameter": "Ophthalmological management", "cells": [{"text": "Management of microphthalmia and coloboma; probing or surgery for lacrimal duct obstruction"}, {"text": "Ocular involvement"}], "cite": "c1"},
-        {"parameter": "Audiological rehabilitation", "cells": [{"text": "Hearing aids for hearing loss"}, {"text": "Hearing loss"}], "cite": "c1"},
-        {"parameter": "Renal assessment", "cells": [{"text": "Assessment and management of associated urinary tract anomalies"}, {"text": "Renal involvement"}], "cite": "c1"},
-        {"parameter": "Multidisciplinary follow-up", "cells": [{"text": "Clinical genetics, ophthalmology, ENT and plastic surgery"}, {"text": "Coordinated care"}], "cite": "c1"},
-        {"parameter": "Genetic counselling", "cells": [{"text": "Autosomal dominant inheritance with variable expressivity; many cases arise de novo"}, {"text": "Recurrence risk"}], "cite": "c1"}
+        {
+          "parameter": "Surgical reconstruction",
+          "cells": [
+            {
+              "text": "Branchial neck skin defects and upper lip pseudocleft"
+            },
+            {
+              "text": "Reconstructive needs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ophthalmological management",
+          "cells": [
+            {
+              "text": "Management of microphthalmia and coloboma; probing or surgery for lacrimal duct obstruction"
+            },
+            {
+              "text": "Ocular involvement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Audiological rehabilitation",
+          "cells": [
+            {
+              "text": "Hearing aids for hearing loss"
+            },
+            {
+              "text": "Hearing loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal assessment",
+          "cells": [
+            {
+              "text": "Assessment and management of associated urinary tract anomalies"
+            },
+            {
+              "text": "Renal involvement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Multidisciplinary follow-up",
+          "cells": [
+            {
+              "text": "Clinical genetics, ophthalmology, ENT and plastic surgery"
+            },
+            {
+              "text": "Coordinated care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Autosomal dominant inheritance with variable expressivity; many cases arise de novo"
+            },
+            {
+              "text": "Recurrence risk"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -194,26 +310,107 @@
       "title": "Diagnosis and management of branchio-oculo-facial syndrome",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Branchial neck skin defects with ocular anomaly or distinctive facial features", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: threatened vision, renal impairment, or infected branchial sinus?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent ophthalmology, renal and surgical review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Examine for lip pseudocleft, ocular anomalies and branchial lesions; audiology and renal ultrasound", "cite": "c1"},
-        {"id": "n5", "type": "action", "text": "TFAP2A molecular testing", "cite": "c1"},
-        {"id": "n6", "type": "decision", "text": "Heterozygous TFAP2A variant identified?", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Genetic counselling; multidisciplinary follow-up; surgical and ophthalmic management", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "No: consider branchio-oto-renal syndrome, CHARGE or Goldenhar spectrum", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Life expectancy generally normal; morbidity follows ocular, renal and hearing involvement", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Branchial neck skin defects with ocular anomaly or distinctive facial features",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: threatened vision, renal impairment, or infected branchial sinus?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent ophthalmology, renal and surgical review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Examine for lip pseudocleft, ocular anomalies and branchial lesions; audiology and renal ultrasound",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "action",
+          "text": "TFAP2A molecular testing",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "decision",
+          "text": "Heterozygous TFAP2A variant identified?",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Genetic counselling; multidisciplinary follow-up; surgical and ophthalmic management",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "No: consider branchio-oto-renal syndrome, CHARGE or Goldenhar spectrum",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Life expectancy generally normal; morbidity follows ocular, renal and hearing involvement",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Next"},
-        {"from": "n6", "to": "n7", "label": "Yes"},
-        {"from": "n6", "to": "n8", "label": "No"},
-        {"from": "n7", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Next"
+        },
+        {
+          "from": "n6",
+          "to": "n7",
+          "label": "Yes"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "No"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]

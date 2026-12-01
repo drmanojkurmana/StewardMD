@@ -29,7 +29,8 @@
     { id: "single_mean", label: "estimate an average" },
     { id: "correlation", label: "check if two measurements are related" },
     { id: "case_control", label: "Case-control (expected odds ratio)" },
-    { id: "time_to_event", label: "Time to event (from a hazard ratio)" }
+    { id: "time_to_event", label: "Time to event (from a hazard ratio)" },
+    { id: "diagnostic", label: "Diagnostic accuracy (sensitivity and specificity)" }
   ];
 
   var CONSENT_LANGUAGES = [
@@ -302,7 +303,10 @@
         or: 2,
         hr: 0.70,
         allocation: 0.50,
-        probEvent: 0.70
+        probEvent: 0.70,
+        sensitivity: 0.85,
+        specificity: 0.85,
+        prevalence: 0.30
       },
       ssResult: null,
       topicNote: "",
@@ -456,6 +460,15 @@
           power: Number(inp.power) || 0.80,
           allocation: Number(inp.allocation) || 0.5,
           probEvent: Number(inp.probEvent),
+          dropout: Number(inp.dropout) || 0
+        });
+      } else if (st.aim === "diagnostic" && typeof ss.diagnosticAccuracy === "function") {
+        return ss.diagnosticAccuracy({
+          sensitivity: Number(inp.sensitivity),
+          specificity: Number(inp.specificity),
+          prevalence: Number(inp.prevalence),
+          precision: Number(inp.precision) || 0.05,
+          alpha: Number(inp.alpha) || 0.05,
           dropout: Number(inp.dropout) || 0
         });
       }
@@ -647,9 +660,15 @@
     return t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0 || t.indexOf("survey") >= 0;
   }
 
+  function isDiagnosticProject(proj) {
+    var t = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
+    return t.indexOf("diagnostic") >= 0 && t.indexOf("review") < 0 && t.indexOf("synthesis") < 0;
+  }
+
   function defaultAimForProject(proj) {
     var t = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
     if (isCaseControlProject(proj)) return "case_control";
+    if (isDiagnosticProject(proj)) return "diagnostic";
     if (isSurveyProject(proj)) return "single_proportion";
     if (t.indexOf("cohort") >= 0 && t.indexOf("synthesis") < 0) return "two_proportions";
     return "two_proportions";
@@ -801,6 +820,23 @@
       h.push('        <label for="rmd_ss_alloc">Share in group 1 (allocation) (e.g. 0.50 for equal groups)</label>');
       h.push('        <input type="number" id="rmd_ss_alloc" step="0.05" min="0.05" max="0.95" value="' + esc(inp.allocation) + '">');
       h.push('      </div>');
+    } else if (st.aim === "diagnostic") {
+      h.push('      <div class="rmd-field">');
+      h.push('        <label for="rmd_ss_sens">Expected sensitivity (true positive rate, e.g. 0.85)</label>');
+      h.push('        <input type="number" id="rmd_ss_sens" step="0.01" min="0.01" max="0.99" value="' + esc(inp.sensitivity) + '">');
+      h.push('      </div>');
+      h.push('      <div class="rmd-field">');
+      h.push('        <label for="rmd_ss_spec">Expected specificity (true negative rate, e.g. 0.85)</label>');
+      h.push('        <input type="number" id="rmd_ss_spec" step="0.01" min="0.01" max="0.99" value="' + esc(inp.specificity) + '">');
+      h.push('      </div>');
+      h.push('      <div class="rmd-field">');
+      h.push('        <label for="rmd_ss_prev">Expected disease prevalence (e.g. 0.30 for 30%)</label>');
+      h.push('        <input type="number" id="rmd_ss_prev" step="0.01" min="0.01" max="0.99" value="' + esc(inp.prevalence) + '">');
+      h.push('      </div>');
+      h.push('      <div class="rmd-field">');
+      h.push('        <label for="rmd_ss_prec">Absolute precision (margin of error, e.g. 0.05)</label>');
+      h.push('        <input type="number" id="rmd_ss_prec" step="0.01" min="0.01" max="0.49" value="' + esc(inp.precision) + '">');
+      h.push('      </div>');
     }
     h.push('    </div>');
 
@@ -855,6 +891,9 @@
         }
       }
       h.push('      </div>');
+      if (r.nSens != null && r.nSpec != null) {
+        h.push('      <div style="font-size:12.5px;color:var(--rmd-mut);margin-top:4px;">Sensitivity sample: ' + r.nSens + ' | Specificity sample: ' + r.nSpec + '</div>');
+      }
       if (r.method) {
         h.push('      <div style="font-size:12.5px;color:var(--rmd-mut);margin-top:4px;">Method: ' + esc(r.method) + '</div>');
       }
@@ -912,6 +951,21 @@
       h.push('    <div style="display:flex;justify-content:flex-end;margin-top:10px;">');
       h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="survey-csv-template">Download survey CSV template</button>');
       h.push('    </div>');
+      h.push('  </div>');
+    }
+
+    // CARD 1d: Diagnostic accuracy study design (STARD, 0 MaiK tokens)
+    if (isDiagnosticProject(proj) || st.aim === "diagnostic") {
+      h.push('  <div class="rmd-card" id="rmdCardDiagnostic">');
+      h.push('    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
+      h.push('      <h3 class="rmd-card-heading">Diagnostic accuracy design (STARD 2015)</h3>');
+      h.push('      <span class="rmd-badge rmd-badge-pill" style="font-weight:600;">0 MaiK tokens</span>');
+      h.push('    </div>');
+      h.push('    <ul class="rmd-list" style="margin:8px 0 0;">');
+      h.push('      <li>Index test (the new or rapid test) and reference standard (the best accepted gold-standard test) must both be done on the same suspected patients, ideally consecutively to avoid spectrum bias (testing only extreme cases).</li>');
+      h.push('      <li>Blind test readers: the person reading the index test should not know the reference standard result, and vice versa.</li>');
+      h.push('      <li>State pre-specified cut-offs in advance, or note when a Youden cut-off is exploratory, and record indeterminate or missing test results.</li>');
+      h.push('    </ul>');
       h.push('  </div>');
     }
 
@@ -1296,7 +1350,10 @@
       { id: "rmd_ss_ratio", k: "ratio" },
       { id: "rmd_ss_hr", k: "hr" },
       { id: "rmd_ss_probev", k: "probEvent" },
-      { id: "rmd_ss_alloc", k: "allocation" }
+      { id: "rmd_ss_alloc", k: "allocation" },
+      { id: "rmd_ss_sens", k: "sensitivity" },
+      { id: "rmd_ss_spec", k: "specificity" },
+      { id: "rmd_ss_prev", k: "prevalence" }
     ];
     for (var i = 0; i < ssFields.length; i++) {
       (function (item) {

@@ -1,7 +1,7 @@
 {
  "id": "zenitsu",
  "name": "Zenitsu",
- "version": 5,
+ "version": 7,
  "_sources": "Owner's image-generator sheets (2026-11-29, Gemini share, 6x6 of 512 px cells, background #0B1520, no borders or numbers, 12 fps), kept outside the repo: ~/Desktop/Zenitsu-Mascot-Assets/source/. No sleep sheet. Peaks (hold, beat) found from the frames (hold: auto).",
  "actions": {
   "idle": {
@@ -137,5 +137,5 @@
    "hold": "auto"
   }
  },
- "cinema": "Full-screen celebrations (tools/mascot/cinema.py, scale 1, --crf 24 --q 70; beats from tools/mascot/beats.py), owner's Gemini videos 2026-11-29/12-01, kept outside the repo: tier 5 (5, 15, 25...): dash = gemini_generated_video_AD6AD108 (Thunderclap and Flash); tier 10 (10, 20, 30... in turn): dragonL = D0EBE5BF (landscape, watermark box 1130,570,1190,630), dragonA = DFD39C3E, dragonB = FCC4DAD9 (golden lightning dragon). v5 = the v2 atlases + manifest.cinemas, each one stacked H.264 (colour over alpha, cinema.py), the same file on every phone; v4's VP9/HEVC-alpha files drew a white wall on the iPad."
+ "cinema": "Full-screen celebrations (tools/mascot/cinema.py, scale 1, --crf 24 --q 70; beats from tools/mascot/beats.py), owner's Gemini videos 2026-11-29/12-01, kept outside the repo: tier 5 (5, 15, 25...): dash = gemini_generated_video_AD6AD108 (Thunderclap and Flash); tier 10 (10, 20, 30... in turn): dragonL = D0EBE5BF (landscape, watermark box 1130,570,1190,630), dragonA = DFD39C3E, dragonB = FCC4DAD9 (golden lightning dragon). v5 = the v2 atlases + manifest.cinemas, each one stacked H.264 (colour over alpha, cinema.py), the same file on every phone; v4's VP9/HEVC-alpha files drew a white wall on the iPad. v6 adds 'five' = gemini_generated_video_4F27E58E (the '5 CORRECT STREAK' film, with its sound): cinema.py --audio --beats-gap 600 --beats-most 9; manifest at: 5, sound: true. v7 adds 'fiveL' = gemini_generated_video_D7CC1966 (landscape 5-streak, with sound, no watermark: --wm 0,0,1,1): at 5 on a sideways screen."
 }

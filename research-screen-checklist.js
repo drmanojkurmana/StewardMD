@@ -297,6 +297,11 @@
       var mcSnap = readLocalMasterChartSnapshot(st.projectId, apiPid);
       if (mcSnap) snap.masterchart = mcSnap;
     }
+    if (!snap.ctri && st._ctriRec) snap.ctri = st._ctriRec;
+    if (!snap.randomise && (st._randFp || st._blindingRec)) {
+      snap.randomise = { fingerprint: st._randFp || null, blinding: st._blindingRec || null };
+    }
+    if (!snap.consort && st._consortRec) snap.consort = st._consortRec;
     if (!snap.grade || !snap.grade.length) {
       var lg = readLocalGradeFallback(st.projectId, apiPid);
       if (lg.length) snap.grade = lg;
@@ -628,17 +633,32 @@
     var mcPromise = (mcScreen && typeof mcScreen._readSavedAnalyses === "function")
       ? Promise.resolve(mcScreen._readSavedAnalyses(pid, apiPid)).catch(function () { return null; })
       : Promise.resolve(null);
+    var storeGet = function (kind, key) {
+      if (!G.RMDStore || typeof G.RMDStore.get !== "function") return Promise.resolve(null);
+      return Promise.resolve(G.RMDStore.get(pid, kind, key)).then(function (r) {
+        if (r || !apiPid || apiPid === pid) return r || null;
+        return G.RMDStore.get(apiPid, kind, key);
+      }).catch(function () { return null; });
+    };
     return Promise.all([
       api("GET", "/v1/checklists/" + encodeURIComponent(gid)),
       api("GET", base + "/checklist-snapshot"),
       api("GET", base + "/checklist-manual/" + encodeURIComponent(gid)),
-      mcPromise
+      mcPromise,
+      storeGet("ctri", "registration"),
+      storeGet("randomfingerprint", "main"),
+      storeGet("blinding", "blinding"),
+      storeGet("consort", "flow")
     ]).then(function (parts) {
       if (seq !== st.seq) return null;
       st.checklist = unwrapChecklist(parts[0]);
       st.snapshot = unwrapSnapshot(parts[1]);
       st.manual = (parts[2] && parts[2].entries) ? parts[2].entries : {};
       st._mcAnalyses = parts[3] || null;
+      st._ctriRec = parts[4] || null;
+      st._randFp = parts[5] || null;
+      st._blindingRec = parts[6] || null;
+      st._consortRec = parts[7] || null;
       st.approved = !!approvalRecord(st.manual);
       st.approveError = "";
       /* A project with no manuscript yet is a normal state, not an error.

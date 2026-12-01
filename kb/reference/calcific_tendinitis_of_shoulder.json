@@ -109,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of calcific tendinitis of shoulder."
+    },
+    {
+      "id": "calcific_tendinitis_of_shoulder-calcific-tendinitis-of-the-shoulder-total-management-aaos-isakos-essr-consensus",
+      "title": "Calcific Tendinitis of the Shoulder Total Management (AAOS / ISAKOS / ESSR Consensus)",
+      "page": "/kb/pathways/calcific-tendinitis-of-the-shoulder-total-management-aaos-isakos-essr-consensus.html"
     }
   ],
   "tables": [
@@ -164,14 +169,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in calcific tendinitis of the shoulder",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Plain radiographs, including internal and external rotation views", "cells": [{"text": "Localises and characterises the deposit"}], "cite": "c1"},
-        {"parameter": "Ultrasound", "cells": [{"text": "Consistency, size, and bursal or intraosseous migration"}], "cite": "c1"},
-        {"parameter": "MRI", "cells": [{"text": "Surrounding oedema and a coexisting cuff tear"}], "cite": "c1"},
-        {"parameter": "Inflammatory markers", "cells": [{"text": "Helps exclude infection when appearances are atypical"}], "cite": "c1"},
-        {"parameter": "Thyroid function and glycaemic status", "cells": [{"text": "Metabolic associations"}], "cite": "c1"},
-        {"parameter": "Ultrasound-guided diagnostic aspiration", "cells": [{"text": "Where phase or nature of the deposit is uncertain"}], "cite": "c1"}
+        {
+          "parameter": "Plain radiographs, including internal and external rotation views",
+          "cells": [
+            {
+              "text": "Localises and characterises the deposit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Consistency, size, and bursal or intraosseous migration"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Surrounding oedema and a coexisting cuff tear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inflammatory markers",
+          "cells": [
+            {
+              "text": "Helps exclude infection when appearances are atypical"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid function and glycaemic status",
+          "cells": [
+            {
+              "text": "Metabolic associations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound-guided diagnostic aspiration",
+          "cells": [
+            {
+              "text": "Where phase or nature of the deposit is uncertain"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -179,11 +234,37 @@
       "kind": "ddx",
       "title": "Look-alike shoulder conditions",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Septic arthritis or subacromial bursal infection", "cells": [{"text": "Fever, systemic upset or markedly raised inflammatory markers"}], "cite": "c1"},
-        {"parameter": "Rotator cuff tear", "cells": [{"text": "Persistent weakness; MRI shows a coexisting significant tear"}], "cite": "c1"},
-        {"parameter": "Neoplastic bone lesion of the proximal humerus", "cells": [{"text": "Rapidly enlarging bony or soft-tissue mass, or aggressive destructive bone change"}], "cite": "c1"}
+        {
+          "parameter": "Septic arthritis or subacromial bursal infection",
+          "cells": [
+            {
+              "text": "Fever, systemic upset or markedly raised inflammatory markers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rotator cuff tear",
+          "cells": [
+            {
+              "text": "Persistent weakness; MRI shows a coexisting significant tear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neoplastic bone lesion of the proximal humerus",
+          "cells": [
+            {
+              "text": "Rapidly enlarging bony or soft-tissue mass, or aggressive destructive bone change"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -191,15 +272,95 @@
       "kind": "treatment",
       "title": "Management options in calcific tendinitis of the shoulder",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Conservative care", "cells": [{"text": "Analgesia, anti-inflammatory medication, activity modification and rotator-cuff physiotherapy"}, {"text": "Most cases"}], "cite": "c1"},
-        {"parameter": "Subacromial corticosteroid injection", "cells": [{"text": "Severe pain, especially in the acute resorptive phase"}, {"text": "Symptom control"}], "cite": "c1"},
-        {"parameter": "Ultrasound-guided barbotage", "cells": [{"text": "Needling and lavage, with or without corticosteroid, for symptomatic deposits resistant to conservative care"}, {"text": "Effective option"}], "cite": "c1"},
-        {"parameter": "Extracorporeal shockwave therapy", "cells": [{"text": "Large, persistent formative-phase deposits; promotes fragmentation and resorption"}, {"text": "Chronic cases"}], "cite": "c1"},
-        {"parameter": "Arthroscopic removal", "cells": [{"text": "Deposits symptomatic despite other treatments"}, {"text": "Rarely required"}], "cite": "c1"},
-        {"parameter": "Metabolic optimisation", "cells": [{"text": "Thyroid dysfunction and glycaemic control"}, {"text": "Associated disease"}], "cite": "c1"},
-        {"parameter": "Monitoring", "cells": [{"text": "Radiographs or ultrasound to time intervention"}, {"text": "Ongoing"}], "cite": "c1"}
+        {
+          "parameter": "Conservative care",
+          "cells": [
+            {
+              "text": "Analgesia, anti-inflammatory medication, activity modification and rotator-cuff physiotherapy"
+            },
+            {
+              "text": "Most cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Subacromial corticosteroid injection",
+          "cells": [
+            {
+              "text": "Severe pain, especially in the acute resorptive phase"
+            },
+            {
+              "text": "Symptom control"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound-guided barbotage",
+          "cells": [
+            {
+              "text": "Needling and lavage, with or without corticosteroid, for symptomatic deposits resistant to conservative care"
+            },
+            {
+              "text": "Effective option"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Extracorporeal shockwave therapy",
+          "cells": [
+            {
+              "text": "Large, persistent formative-phase deposits; promotes fragmentation and resorption"
+            },
+            {
+              "text": "Chronic cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Arthroscopic removal",
+          "cells": [
+            {
+              "text": "Deposits symptomatic despite other treatments"
+            },
+            {
+              "text": "Rarely required"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Metabolic optimisation",
+          "cells": [
+            {
+              "text": "Thyroid dysfunction and glycaemic control"
+            },
+            {
+              "text": "Associated disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Monitoring",
+          "cells": [
+            {
+              "text": "Radiographs or ultrasound to time intervention"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -209,26 +370,107 @@
       "title": "Diagnosis and management of calcific tendinitis of the shoulder",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Shoulder pain, often acutely severe, with a calcific deposit on radiographs or ultrasound", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: fever, systemic upset, raised inflammatory markers, or enlarging mass or destructive bone change?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: exclude infection or malignancy; aspiration and orthopaedic review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Radiographs and ultrasound for phase and consistency; MRI if weakness suggests a cuff tear", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Symptoms persist despite conservative care?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Analgesia, anti-inflammatories, physiotherapy; subacromial steroid for severe pain", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Ultrasound-guided barbotage or extracorporeal shockwave therapy", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Most resolve spontaneously as the deposit is resorbed", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Persistent deposits respond to barbotage or shockwave; arthroscopic removal rarely needed", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Shoulder pain, often acutely severe, with a calcific deposit on radiographs or ultrasound",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: fever, systemic upset, raised inflammatory markers, or enlarging mass or destructive bone change?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: exclude infection or malignancy; aspiration and orthopaedic review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Radiographs and ultrasound for phase and consistency; MRI if weakness suggests a cuff tear",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Symptoms persist despite conservative care?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Analgesia, anti-inflammatories, physiotherapy; subacromial steroid for severe pain",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Ultrasound-guided barbotage or extracorporeal shockwave therapy",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Most resolve spontaneously as the deposit is resorbed",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Persistent deposits respond to barbotage or shockwave; arthroscopic removal rarely needed",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "No"},
-        {"from": "n5", "to": "n7", "label": "Yes"},
-        {"from": "n6", "to": "n8", "label": "Next"},
-        {"from": "n7", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "No"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "Yes"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]

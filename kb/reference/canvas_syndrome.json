@@ -114,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cerebellar ataxia, neuropathy and vestibular areflexia syndrome."
+    },
+    {
+      "id": "canvas_syndrome-canvas-cerebellar-ataxia-neuropathy-vestibular-areflexia-syndrome-rfc1-total-management-ean-barany-society-rare-disease",
+      "title": "CANVAS (Cerebellar Ataxia, Neuropathy & Vestibular Areflexia Syndrome, RFC1) Total Management (EAN / Barany Society / Rare Disease)",
+      "page": "/kb/pathways/canvas-cerebellar-ataxia-neuropathy-vestibular-areflexia-syndrome-rfc1-total-management-ean-barany-society-rare-disease.html"
     }
   ],
   "tables": [
@@ -169,14 +174,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in CANVAS",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Nerve conduction studies", "cells": [{"text": "Non-length-dependent sensory neuronopathy"}], "cite": "c1"},
-        {"parameter": "Video head impulse and caloric testing", "cells": [{"text": "Bilateral vestibular hypofunction"}], "cite": "c1"},
-        {"parameter": "Brain and spinal MRI", "cells": [{"text": "Cerebellar atrophy and dorsal column change"}], "cite": "c1"},
-        {"parameter": "RFC1 repeat-expansion testing", "cells": [{"text": "Flanking and repeat-primed PCR; Southern blot where needed"}], "cite": "c1"},
-        {"parameter": "Screen for acquired ganglionopathy", "cells": [{"text": "Autoimmune, paraneoplastic and Sjogren workup"}], "cite": "c1"},
-        {"parameter": "Autonomic function testing", "cells": [{"text": "Where dysautonomia is suspected"}], "cite": "c1"}
+        {
+          "parameter": "Nerve conduction studies",
+          "cells": [
+            {
+              "text": "Non-length-dependent sensory neuronopathy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Video head impulse and caloric testing",
+          "cells": [
+            {
+              "text": "Bilateral vestibular hypofunction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain and spinal MRI",
+          "cells": [
+            {
+              "text": "Cerebellar atrophy and dorsal column change"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "RFC1 repeat-expansion testing",
+          "cells": [
+            {
+              "text": "Flanking and repeat-primed PCR; Southern blot where needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for acquired ganglionopathy",
+          "cells": [
+            {
+              "text": "Autoimmune, paraneoplastic and Sjogren workup"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Autonomic function testing",
+          "cells": [
+            {
+              "text": "Where dysautonomia is suspected"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -184,15 +239,95 @@
       "kind": "treatment",
       "title": "Management options in CANVAS",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Supportive care", "cells": [{"text": "No disease-specific therapy for RFC1-related degeneration"}, {"text": "Mainstay"}], "cite": "c1"},
-        {"parameter": "Vestibular rehabilitation", "cells": [{"text": "Compensation for bilateral vestibular failure"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Physiotherapy and falls prevention", "cells": [{"text": "Gait training, falls-prevention measures and mobility aids for combined sensory and cerebellar ataxia"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Cough and sensory symptoms", "cells": [{"text": "Treat the chronic cough; occupational therapy with visual cueing for the sensory neuronopathy"}, {"text": "Symptomatic"}], "cite": "c1"},
-        {"parameter": "Dysautonomia", "cells": [{"text": "Conservative measures; fludrocortisone or midodrine for orthostatic symptoms"}, {"text": "Symptomatic"}], "cite": "c1"},
-        {"parameter": "Acquired causes", "cells": [{"text": "Exclude and treat autoimmune, paraneoplastic and Sjogren-related ganglionopathy"}, {"text": "Before attributing to RFC1"}], "cite": "c1"},
-        {"parameter": "Genetic counselling", "cells": [{"text": "Autosomal recessive RFC1 repeat expansion"}, {"text": "Family"}], "cite": "c1"}
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "No disease-specific therapy for RFC1-related degeneration"
+            },
+            {
+              "text": "Mainstay"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vestibular rehabilitation",
+          "cells": [
+            {
+              "text": "Compensation for bilateral vestibular failure"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Physiotherapy and falls prevention",
+          "cells": [
+            {
+              "text": "Gait training, falls-prevention measures and mobility aids for combined sensory and cerebellar ataxia"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cough and sensory symptoms",
+          "cells": [
+            {
+              "text": "Treat the chronic cough; occupational therapy with visual cueing for the sensory neuronopathy"
+            },
+            {
+              "text": "Symptomatic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dysautonomia",
+          "cells": [
+            {
+              "text": "Conservative measures; fludrocortisone or midodrine for orthostatic symptoms"
+            },
+            {
+              "text": "Symptomatic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Acquired causes",
+          "cells": [
+            {
+              "text": "Exclude and treat autoimmune, paraneoplastic and Sjogren-related ganglionopathy"
+            },
+            {
+              "text": "Before attributing to RFC1"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Autosomal recessive RFC1 repeat expansion"
+            },
+            {
+              "text": "Family"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -202,24 +337,96 @@
       "title": "Diagnosis and management of CANVAS",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Adult-onset chronic cough with later sensory neuronopathy, cerebellar ataxia and bilateral vestibular loss", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: rapidly progressive sensory loss, aspiration, or severe orthostatic syncope?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent neurology review; screen for paraneoplastic and autoimmune causes", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Nerve conduction studies; vestibular testing; MRI; autonomic assessment", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Biallelic RFC1 repeat expansion confirmed?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Supportive care: vestibular rehabilitation, physiotherapy, falls prevention, dysautonomia treatment", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Test for acquired ganglionopathy or other hereditary ataxias", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Slow progression over decades; falls and immobility drive morbidity", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Adult-onset chronic cough with later sensory neuronopathy, cerebellar ataxia and bilateral vestibular loss",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: rapidly progressive sensory loss, aspiration, or severe orthostatic syncope?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent neurology review; screen for paraneoplastic and autoimmune causes",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Nerve conduction studies; vestibular testing; MRI; autonomic assessment",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Biallelic RFC1 repeat expansion confirmed?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Supportive care: vestibular rehabilitation, physiotherapy, falls prevention, dysautonomia treatment",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Test for acquired ganglionopathy or other hereditary ataxias",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Slow progression over decades; falls and immobility drive morbidity",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ],

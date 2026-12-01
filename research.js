@@ -1988,9 +1988,9 @@
       "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
       "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-step-banner { padding: 6px 10px; font-size: 12.5px; }",
+      "  #researchMD .rmd-step-banner { padding: 6px 10px; font-size: 12px; }",
       "  #researchMD .rmd-step-line { flex-wrap: nowrap; gap: 6px; }",
-      "  #researchMD .rmd-step-text { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+      "  #researchMD .rmd-step-text { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
       "  #researchMD .rmd-step-next { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; font-size: 12px; min-height: 44px; }",
       "  #researchMD .rmd-step-how { font-size: 12px; min-height: 44px; padding: 6px 6px; }",
       "  #researchMD .rmd-step-dismiss { min-height: 44px; min-width: 44px; }",
@@ -2509,6 +2509,7 @@
       h.push('</nav>');
       if (moreOpen) {
         var moreTabs = [];
+        if (studyKey(proj) === "rct") moreTabs.push("consort");
         if (isObservationalDesign(proj)) moreTabs.push("strobe");
         if (journey.indexOf("iec") < 0 && (isObservationalDesign(proj) || String((proj && proj.studyType) || "").toLowerCase().indexOf("master chart") >= 0)) {
           moreTabs.push("iec");
@@ -2518,8 +2519,12 @@
         for (var mt = 0; mt < moreTabs.length; mt++) {
           var aName = moreTabs[mt];
           var aActive = currentScreen === aName;
-          var aPill = PILL_LABELS[aName] || TAB_LABELS[aName] || aName;
-          var aFull = TAB_LABELS[aName] || aName;
+          var aPill = (aName === "strobe" && proj && String(proj.studyType || proj.study_type || "").toLowerCase().indexOf("diagnostic") >= 0)
+            ? "STARD flow"
+            : (PILL_LABELS[aName] || TAB_LABELS[aName] || aName);
+          var aFull = (aName === "strobe" && proj && String(proj.studyType || proj.study_type || "").toLowerCase().indexOf("diagnostic") >= 0)
+            ? "STARD flow"
+            : (TAB_LABELS[aName] || aName);
           var aAttr = aPill !== aFull ? ' aria-label="' + esc(aFull) + '"' : '';
           h.push('<button type="button" class="rmd-tab' + (aActive ? ' rmd-tab-active' : '') + '" data-rmd-tab="' + aName + '"' + (aActive ? ' aria-current="page"' : '') + aAttr + '>' + esc(aPill) + '</button>');
         }
@@ -3052,6 +3057,7 @@
     }
     if (t.indexOf("case-control") >= 0 || t.indexOf("case control") >= 0) return true;
     if (t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0) return true;
+    if (t.indexOf("diagnostic") >= 0) return true;
     if (t.indexOf("cohort") >= 0) return true;
     if (t.indexOf("observational") >= 0) return true;
     return false;
@@ -3076,6 +3082,9 @@
     var t;
     if (steps) return copySteps(steps);
     t = ((project && project.studyType) || "").toLowerCase();
+    if (t.indexOf("diagnostic") >= 0 && t.indexOf("review") < 0 && t.indexOf("synthesis") < 0) {
+      return ["plan", "protocol", "iec", "masterchart", "manuscript", "checklist", "ready"];
+    }
     if (t.indexOf("survey") >= 0 && t.indexOf("synthesis") < 0) {
       return ["plan", "protocol", "iec", "masterchart", "manuscript", "checklist", "ready"];
     }
@@ -3107,7 +3116,8 @@
     t = ((project && project.studyType) || "").toLowerCase();
     if (step === "protocol") return "none";
     if (t.indexOf("thesis") >= 0) return preferredChecklist(project && (project.serverId || project.id)) || "strobe";
-    if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0 || t.indexOf("diagnostic") >= 0) return "strobe";
+    if (t.indexOf("diagnostic") >= 0) return "stard";
+    if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0) return "strobe";
     return "prisma2020";
   }
 
