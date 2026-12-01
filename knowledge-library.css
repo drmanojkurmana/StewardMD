@@ -1018,3 +1018,21 @@ body.dark .ipf-chip.on small, html[data-appearance="dark"] .ipf-chip.on small { 
 @media (min-width:700px) { .ipf-chips { flex-wrap:wrap; overflow:visible; margin:0; padding:2px 0; } }
 @media (hover:hover) and (pointer:fine) { .ipf-chip:not(.on):hover { background:color-mix(in srgb,var(--kl-accent,#5956a5) 8%,var(--panel,#fff)); } }
 @media (prefers-reduced-motion:reduce) { .ipf-chip { transition:none; } }
+/* iPathway search (owner 2026-12-02): the search field and a one-line Filters bar are pinned under the tab strip while the
+   results scroll beneath; the chip panel folds behind "Filters"; while the field has focus (keyboard up) the intro and the
+   panel step aside so the results get the visible space. */
+.ip-sticky { position:sticky; top:0; z-index:4; margin:0 -20px; padding:8px 20px 6px; background:var(--kl-sticky,var(--paper,#f5f5f7)); border-bottom:1px solid transparent; }
+html[data-appearance] .ip-sticky { background:var(--panel,#fff); }
+.ip-sticky .kblib-searchbox { position:static; margin:0; padding:0; background:none; }
+.ip-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; }
+.ip-bar .kblib-tool-count { margin:0; font-size:13px; font-variant-numeric:tabular-nums; color:var(--slate-soft,#646b77); text-align:right; }
+.ip-ftoggle { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px 0 12px; border:1px solid var(--line,#d7dee3); border-radius:999px; background:var(--panel,#fff); color:var(--ink,#1d1d1f); font:500 14px/1 var(--sans,-apple-system,BlinkMacSystemFont,system-ui,sans-serif); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ip-ftoggle svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.ip-ftoggle[aria-expanded="true"] { border-color:var(--kl-accent,#5956a5); background:color-mix(in srgb,var(--kl-accent,#5956a5) 10%,var(--panel,#fff)); }
+.ip-badge { min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:var(--kl-accent,#5956a5); color:#fff; font-size:12px; line-height:20px; text-align:center; font-variant-numeric:tabular-nums; }
+.ip-badge[hidden] { display:none; }
+.ip-panel { margin:4px 0 6px; }
+.ip-panel[hidden] { display:none; }
+.ip-panel .ipf { margin-top:6px; }
+#sbrefBody.kblib-tool-ipathway:has(#ipSearch:focus) :is(.sbref-tabs, .ip-intro, .ip-panel, .ipf-actrow) { display:none; }
+body.dark .ip-badge, html[data-appearance="dark"] .ip-badge { color:#1a1a2e; background:#bebaff; }
