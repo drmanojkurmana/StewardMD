@@ -2662,7 +2662,101 @@
       return " ";
     });
   }
-  function cleanWebText(raw, maxChars) {
+  var WEB_SELECT_STOP = {
+    a:1,an:1,the:1,and:1,or:1,nor:1,not:1,of:1,to:1,in:1,into:1,on:1,at:1,by:1,for:1,from:1,with:1,without:1,as:1,
+    is:1,are:1,was:1,were:1,be:1,been:1,being:1,do:1,does:1,did:1,done:1,have:1,has:1,had:1,can:1,could:1,may:1,might:1,must:1,shall:1,should:1,will:1,would:1,
+    who:1,whom:1,whose:1,what:1,which:1,when:1,where:1,why:1,how:1,whether:1,that:1,this:1,these:1,those:1,it:1,its:1,they:1,them:1,their:1,
+    we:1,our:1,you:1,your:1,he:1,she:1,his:1,her:1,me:1,my:1,i:1,us:1,there:1,here:1,then:1,than:1,so:1,if:1,but:1,about:1,
+    tell:1,give:1,show:1,explain:1,please:1,state:1,happen:1,happened:1,happens:1,happening:1,occur:1,occurred:1
+  };
+  var BIB_PHRASE_RE = /\b(?:translated(?:\s+and\s+edited)?\s+by|printed\s+(?:for|by)|edited\s+by|published\s+(?:by|in)|reprinted\s+(?:by|in)|university\s+press|sydenham\s+society|loeb\s+classical)\b/i;
+  var BIB_PRESS_YEAR_RE = /\bPress,\s*(?:1[4-9]\d{2}|20\d{2}|[A-Z][a-z]+)|\b(?:Press|Publishers?|Publishing|Society|Edition|Vol\.?|pp\.?)\b[^.\n]{0,45}\b(?:1[4-9]\d{2}|20\d{2})\b/i;
+  var BIB_CITY_YEAR_RE = /(?:^|[\s.;(])[A-Z][a-zA-Z]{2,20},\s*(?:1[4-9]\d{2}|20\d{2})\b\.?$/;
+  var BIB_ID_RE = /\b(?:ISBN|ISSN|DOI)\s*[:#]?\s*[0-9a-zA-Z./-]{4,}|10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/i;
+  var BIB_FOOTNOTE_RE = /^\s*(?:\^|\u2191|\[\s*\d+\s*\]|\d+\s*:\s*")|\b(?:Archived from the original|Retrieved\s+(?:on\s+)?(?:[A-Z][a-z]+\s+\d{1,2},?\s+\d{4}|\d{1,2}\s+[A-Z][a-z]+\s+\d{4}))\b/i;
+  var BIB_CITY_PUB_RE = /\(\s*(?:1[4-9]\d{2}|20\d{2})\s*\)\s*,.*,\s*[A-Z][a-zA-Z\s]{1,20}:\s*[A-Z]/;
+  var TITLE_CONNECTORS = { of:1,the:1,and:1,in:1,on:1,for:1,to:1,a:1,an:1,by:1,de:1,et:1,von:1,van:1,with:1,from:1,at:1 };
+  function isBibCitation(s) {
+    var txt = String(s || "").trim();
+    if (!txt) return false;
+    if (BIB_PHRASE_RE.test(txt) || /\bTranslated\b/.test(txt)) return true;
+    if (BIB_PRESS_YEAR_RE.test(txt) || BIB_CITY_YEAR_RE.test(txt)) return true;
+    if (BIB_ID_RE.test(txt) || BIB_FOOTNOTE_RE.test(txt) || BIB_CITY_PUB_RE.test(txt)) return true;
+    var etAls = txt.match(/\bet\s+al\./gi);
+    if (etAls && (etAls.length >= 2 || /,\s*[A-Z][a-z]+(?:\s+[A-Z]{1,3})?,\s*et\s+al\.|\b[A-Z][a-z]+\s+[A-Z]{1,3},\s*et\s+al\.|\bet\s+al\.\s*(?:\(\d{4}\)|,?\s*\d{4}|;\s*\d+)/i.test(txt))) {
+      return true;
+    }
+    var yr = txt.match(/^(.*?)[\s,(]+(?:1[4-9]\d{2}|20\d{2})\)?\.?$/);
+    if (yr && yr[1]) {
+      var words = yr[1].replace(/[.,;:()\[\]"']/g, " ").trim().split(/\s+/).filter(Boolean);
+      var content = 0, titled = 0, i;
+      for (i = 0; i < words.length; i++) {
+        var w = words[i];
+        if (TITLE_CONNECTORS[w.toLowerCase()]) continue;
+        content++;
+        if (/^[A-Z]/.test(w)) titled++;
+      }
+      if (content >= 3 && titled / content >= 0.65) return true;
+    }
+    return false;
+  }
+  function webStem(w) {
+    w = String(w || "").toLowerCase();
+    if (w.length <= 3) return w;
+    if (/ies$/.test(w) && w.length > 4) return w.slice(0, -3) + "y";
+    if (/ing$/.test(w) && w.length > 5) return w.slice(0, -3);
+    if (/ed$/.test(w) && w.length > 4) return w.slice(0, -2);
+    if (/ly$/.test(w) && w.length > 4) return w.slice(0, -2);
+    if (/(?:sh|ch|ss|x|z)es$/.test(w) && w.length > 4) return w.slice(0, -2);
+    if (/s$/.test(w) && w.length > 3 && !/(?:ss|us|is)$/.test(w)) return w.slice(0, -1);
+    return w;
+  }
+  function webContentStems(text) {
+    var out = [], seen = {}, toks = String(text || "").toLowerCase().split(/[^a-z0-9]+/), i;
+    for (i = 0; i < toks.length; i++) {
+      var t = toks[i];
+      if (t.length < 2 || WEB_SELECT_STOP[t]) continue;
+      var st = webStem(t);
+      if (st.length >= 2 && !seen[st]) { seen[st] = 1; out.push(st); }
+    }
+    return out;
+  }
+  function splitWebSentences(text) {
+    var lines = String(text || "").split(/\r?\n+/), out = [], i;
+    var ABBR = /\b(?:dr|mr|mrs|ms|prof|st|vs|approx|c|ca|eg|ie|e\.g|i\.e|fig|no|vol|pp|ed|eds|al|inc|ltd|co|dept|gov|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.$/i;
+    for (i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) continue;
+      if (line.length <= 320 && isBibCitation(line)) continue;
+      var cur = "", k = 0;
+      while (k < line.length) {
+        var ch = line.charAt(k);
+        cur += ch;
+        if ((ch === "." || ch === "!" || ch === "?") && (k + 1 === line.length || /\s/.test(line.charAt(k + 1)))) {
+          var trimmed = cur.trim();
+          if (!ABBR.test(trimmed) && !/\b[A-Z]\.$/.test(trimmed)) {
+            if (trimmed && !isBibCitation(trimmed)) out.push(trimmed);
+            cur = "";
+            while (k + 1 < line.length && /\s/.test(line.charAt(k + 1))) k++;
+          }
+        }
+        k++;
+      }
+      var rem = cur.trim();
+      if (rem && !isBibCitation(rem)) out.push(rem);
+    }
+    return out;
+  }
+  function trimWebBoundary(s, limit) {
+    if (!s) return "";
+    if (s.length <= limit) return s;
+    var sub = s.slice(0, limit), cut = -1, re = /[.!?](?=\s|$)/g, m;
+    while ((m = re.exec(sub)) !== null) cut = m.index + 1;
+    if (cut >= Math.floor(limit * 0.4)) return sub.slice(0, cut).trim();
+    var ws = sub.lastIndexOf(" ");
+    return (ws > Math.floor(limit * 0.5) ? sub.slice(0, ws) : sub).trim();
+  }
+  function cleanWebText(raw, maxChars, question) {
     var limit = Number(maxChars) > 0 ? Number(maxChars) : 2000;
     var s = String(raw == null ? "" : raw).trim();
     if (!s) return "";
@@ -2672,12 +2766,14 @@
     s = s
       .replace(/```[\s\S]*?```/g, "\n")
       .replace(/~~~[\s\S]*?~~~/g, "\n")
+      .replace(/<head\b[\s\S]*?<\/head>/gi, "\n")
       .replace(/<script\b[\s\S]*?<\/script>/gi, "\n")
       .replace(/<style\b[\s\S]*?<\/style>/gi, "\n")
       .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, "\n")
       .replace(/<nav\b[\s\S]*?<\/nav>/gi, "\n")
       .replace(/<header\b[\s\S]*?<\/header>/gi, "\n")
       .replace(/<footer\b[\s\S]*?<\/footer>/gi, "\n")
+      .replace(/<sup\b[^>]*class\s*=\s*["'][^"']*reference[^"']*["'][^>]*>[\s\S]*?<\/sup>/gi, " ")
       .replace(/<!--[\s\S]*?-->/g, " ")
       .replace(/<\s*br\s*\/?>/gi, "\n")
       .replace(/<\/(?:p|div|li|tr|h[1-6]|section|article|blockquote|table)\b[^>]*>/gi, "\n")
@@ -2689,6 +2785,7 @@
       .replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
       .replace(/^\s*\[[^\]]+\]:\s*\S+.*$/gm, "")
       .replace(/https?:\/\/[^\s)>\]]+/gi, " ")
+      .replace(/\[\s*edit\s*\]/gi, " ")
       .replace(/^\s*#{1,6}\s+/gm, "")
       .replace(/^\s*>\s*/gm, "")
       .replace(/^\s*[-*_]{3,}\s*$/gm, "")
@@ -2712,12 +2809,37 @@
     s = kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
     s = s.replace(/(?:\s*(?:\[\s*(?:\.\.\.|\u2026)\s*\]|\.\.\.|\u2026|read more|continue reading))+\s*$/i, "").trim();
     if (!s) return "";
-    if (s.length <= limit) return s;
-    var sub = s.slice(0, limit), cut = -1, re = /[.!?](?=\s|$)/g, m;
-    while ((m = re.exec(sub)) !== null) cut = m.index + 1;
-    if (cut >= Math.floor(limit * 0.4)) return sub.slice(0, cut).trim();
-    var ws = sub.lastIndexOf(" ");
-    return (ws > Math.floor(limit * 0.5) ? sub.slice(0, ws) : sub).trim();
+    var qStr = String(question || "").trim();
+    if (!qStr) return trimWebBoundary(s, limit);
+    var sents = splitWebSentences(s);
+    var nonBib = sents.join(" ").trim();
+    var qStems = webContentStems(qStr);
+    if (!sents.length || !qStems.length) return trimWebBoundary(nonBib || s, limit);
+    var scored = [], j;
+    for (i = 0; i < sents.length; i++) {
+      var st = sents[i];
+      var sStems = webContentStems(st), stemMap = {}, hits = 0;
+      for (j = 0; j < sStems.length; j++) stemMap[sStems[j]] = 1;
+      for (j = 0; j < qStems.length; j++) if (stemMap[qStems[j]]) hits++;
+      if (hits > 0) scored.push({ idx: i, score: hits * 10 + (st.length >= 40 ? 2 : 0), text: st });
+    }
+    if (!scored.length) return trimWebBoundary(nonBib || s, limit);
+    scored.sort(function (a, b) { return (b.score - a.score) || (a.idx - b.idx); });
+    var picked = [], used = 0;
+    for (i = 0; i < scored.length; i++) {
+      var item = scored[i];
+      var add = (used ? 1 : 0) + item.text.length;
+      if (used + add <= limit) {
+        picked.push(item);
+        used += add;
+      } else if (!picked.length) {
+        picked.push({ idx: item.idx, text: trimWebBoundary(item.text, limit) });
+        break;
+      }
+    }
+    picked.sort(function (a, b) { return a.idx - b.idx; });
+    var out = picked.map(function (x) { return x.text; }).join(" ").trim();
+    return out || trimWebBoundary(nonBib || s, limit);
   }
   function hostOfUrl(u) {
     var m = String(u || "").match(/^https?:\/\/([^\/:?#]+)/i);
@@ -2769,13 +2891,22 @@
   function webPolish(question, top, opts) {
     var q = String(question || "").slice(0, 500).trim();
     if (!q) return Promise.resolve({ error: "no-question" });
+    var o = opts || {};
+    var qSelect = q;
+    if (o.query) qSelect += " " + String(o.query).slice(0, 200);
+    if (!webContentStems(qSelect).length && Array.isArray(o.history)) {
+      for (var hi = o.history.length - 1; hi >= 0; hi--) {
+        var hq = (o.history[hi] && (o.history[hi].q || o.history[hi].question)) || "";
+        if (webContentStems(hq).length) { qSelect += " " + hq; break; }
+      }
+    }
     var rawList = Array.isArray(top) ? top : (top ? [top] : []);
-    var perCap = rawList.length > 1 ? 1000 : 2000;
+    var perCap = rawList.length > 1 ? 900 : 2000;
     var kept = [], i;
     for (i = 0; i < rawList.length; i++) {
       var item = rawList[i];
       if (!item) continue;
-      var c = cleanWebText(item.text || item.snippet || "", perCap);
+      var c = cleanWebText(item.text || item.snippet || "", perCap, qSelect);
       if (!c) continue;
       var site = String(item.site || hostOfUrl(item.url) || "").trim();
       var title = String(item.title || site || "Source").trim();
@@ -2804,7 +2935,6 @@
     }
     var L = llama();
     if (!L) return Promise.resolve(fallback());
-    var o = opts || {};
     var packId = o.pack || currentPack();
     var tMs = Number(o.timeoutMs) > 0 ? Number(o.timeoutMs) : 75000;
     var temp = (typeof o.temperature === "number") ? o.temperature : 0.15;

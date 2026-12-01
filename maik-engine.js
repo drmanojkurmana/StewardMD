@@ -93,10 +93,12 @@
   }
 
   // ── NeoPulse (live trusted web search + on-device polish) ──
+  var _npFooter = null;
   /** Is NeoPulse enabled for local models? Absent key = OFF. */
   function neopulseOn() { return lget(KEY_NEOPULSE) === "1"; }
   /** Turn NeoPulse on (true) or off (false) without touching the saved KB setting. */
   function setNeopulse(on) {
+    _npFooter = null;
     if (on) lset(KEY_NEOPULSE, "1"); else lrem(KEY_NEOPULSE);
     try { syncChip(); } catch (e) {}
     return neopulseOn();
@@ -105,6 +107,7 @@
   // ── preference ──
   function getPref() { var v = lget(KEY_ENGINE); return ENGINES[v] ? v : "cloud"; }
   function setPref(v) {
+    _npFooter = null;
     v = ENGINES[v] ? v : "cloud";
     lset(KEY_ENGINE, v);
     // KB-first is forced ON for "rag" ONLY. That engine has no model to write an answer, so it needs
@@ -465,9 +468,11 @@
     for (var k in (o || {})) if (Object.prototype.hasOwnProperty.call(o, k)) polishOpts[k] = o[k];
     if (reqOpts.depth) polishOpts.depth = reqOpts.depth;
     if (npMode) polishOpts.neopulse = true;
+    if (Array.isArray(args && args[2]) && args[2].length) polishOpts.history = args[2].slice(-4);
     return Promise.resolve(Aw.researchSnippets(args[0], args[2], snipOpts)).then(function (snip) {
       if (!snip || snip.error) return { error: (snip && snip.error) || "no-results" };
       if (snip.blocked) return snip;
+      if (snip.query) polishOpts.query = snip.query;
       var topInput = (Array.isArray(snip.tops) && snip.tops.length) ? snip.tops : snip.top;
       if (topInput && ((Array.isArray(topInput) && topInput.length) || topInput.text || topInput.snippet) && Lw.webPolish) {
         return Lw.webPolish(args[0], topInput, polishOpts);
@@ -1822,13 +1827,23 @@
   }
 
   /** Header disclaimer text for the engine that will actually answer. */
-  function discLabel() {
+  function discLabel(override) {
     var e = effective();
     // On-device splits by the RAG link. The "no sources" wording was written when on-device was
     // ungrounded by design; saying it while the pack IS reading the book understates the answer just
     // as badly as claiming sources it never read would overstate it.
     if (e === "local") {
-      if (neopulseOn()) return "On-device \u00b7 " + NEOPULSE_LABEL + " (web-sourced), verify independently";
+      if (neopulseOn()) {
+        var st = (arguments.length > 0) ? override : _npFooter;
+        if (st === "web") return "On-device \u00b7 " + NEOPULSE_LABEL + " (web-sourced), verify independently";
+        if (st === "none") return "On-device \u00b7 " + NEOPULSE_LABEL + " found no web source";
+        if (st === "local") {
+          return ragLinked()
+            ? "On-device \u00b7 StewardMD knowledge base, verify independently"
+            : "On-device \u00b7 AI-generated, no sources, verify independently";
+        }
+        return "On-device \u00b7 " + NEOPULSE_LABEL + ", verify independently";
+      }
       return ragLinked()
         ? "On-device \u00b7 StewardMD knowledge base, verify independently"
         : "On-device \u00b7 AI-generated, no sources, verify independently";
@@ -1850,7 +1865,8 @@
     return "Cited, page-level answers";
   }
 
-  function syncDisc() {
+  function syncDisc(npState) {
+    if (arguments.length > 0) _npFooter = npState || null;
     try {
       var el = document.querySelector("#maikSheet .maik-disc span");
       if (el) el.textContent = discLabel();

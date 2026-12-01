@@ -101,9 +101,120 @@ function decodeEntities(s) {
   });
 }
 
+const WEB_SELECT_STOP = new Set((
+  "a an the and or nor not of to in into on at by for from with without as " +
+  "is are was were be been being do does did done have has had can could may might must shall should will would " +
+  "who whom whose what which when where why how whether that this these those it its they them their " +
+  "we our you your he she his her me my i us there here then than so if but about " +
+  "tell give show explain please state happen happened happens occurring occur occurred"
+).split(/\s+/));
+
+const BIB_PHRASE_RE = /\b(?:translated(?:\s+and\s+edited)?\s+by|printed\s+(?:for|by)|edited\s+by|published\s+(?:by|in)|reprinted\s+(?:by|in)|university\s+press|sydenham\s+society|loeb\s+classical)\b/i;
+const BIB_PRESS_YEAR_RE = /\bPress,\s*(?:1[4-9]\d{2}|20\d{2}|[A-Z][a-z]+)|\b(?:Press|Publishers?|Publishing|Society|Edition|Vol\.?|pp\.?)\b[^.\n]{0,45}\b(?:1[4-9]\d{2}|20\d{2})\b/i;
+const BIB_CITY_YEAR_RE = /(?:^|[\s.;(])[A-Z][a-zA-Z]{2,20},\s*(?:1[4-9]\d{2}|20\d{2})\b\.?$/;
+const BIB_ID_RE = /\b(?:ISBN|ISSN|DOI)\s*[:#]?\s*[0-9a-zA-Z./-]{4,}|10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/i;
+const BIB_FOOTNOTE_RE = /^\s*(?:\^|\u2191|\[\s*\d+\s*\]|\d+\s*:\s*")|\b(?:Archived from the original|Retrieved\s+(?:on\s+)?(?:[A-Z][a-z]+\s+\d{1,2},?\s+\d{4}|\d{1,2}\s+[A-Z][a-z]+\s+\d{4}))\b/i;
+const BIB_CITY_PUB_RE = /\(\s*(?:1[4-9]\d{2}|20\d{2})\s*\)\s*,.*,\s*[A-Z][a-zA-Z\s]{1,20}:\s*[A-Z]/;
+const TITLE_CONNECTORS = new Set("of the and in on for to a an by de et von van with from at".split(" "));
+
+function isBibCitation(s) {
+  const txt = String(s || "").trim();
+  if (!txt) return false;
+  if (BIB_PHRASE_RE.test(txt) || /\bTranslated\b/.test(txt)) return true;
+  if (BIB_PRESS_YEAR_RE.test(txt) || BIB_CITY_YEAR_RE.test(txt)) return true;
+  if (BIB_ID_RE.test(txt) || BIB_FOOTNOTE_RE.test(txt) || BIB_CITY_PUB_RE.test(txt)) return true;
+  const etAls = txt.match(/\bet\s+al\./gi);
+  if (etAls && (etAls.length >= 2 || /,\s*[A-Z][a-z]+(?:\s+[A-Z]{1,3})?,\s*et\s+al\.|\b[A-Z][a-z]+\s+[A-Z]{1,3},\s*et\s+al\.|\bet\s+al\.\s*(?:\(\d{4}\)|,?\s*\d{4}|;\s*\d+)/i.test(txt))) {
+    return true;
+  }
+  const yr = txt.match(/^(.*?)[\s,(]+(?:1[4-9]\d{2}|20\d{2})\)?\.?$/);
+  if (yr && yr[1]) {
+    const words = yr[1].replace(/[.,;:()\[\]"']/g, " ").trim().split(/\s+/).filter(Boolean);
+    let content = 0, titled = 0;
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (TITLE_CONNECTORS.has(w.toLowerCase())) continue;
+      content++;
+      if (/^[A-Z]/.test(w)) titled++;
+    }
+    if (content >= 3 && titled / content >= 0.65) return true;
+  }
+  return false;
+}
+
+function webStem(w) {
+  w = String(w || "").toLowerCase();
+  if (w.length <= 3) return w;
+  if (/ies$/.test(w) && w.length > 4) return w.slice(0, -3) + "y";
+  if (/ing$/.test(w) && w.length > 5) return w.slice(0, -3);
+  if (/ed$/.test(w) && w.length > 4) return w.slice(0, -2);
+  if (/ly$/.test(w) && w.length > 4) return w.slice(0, -2);
+  if (/(?:sh|ch|ss|x|z)es$/.test(w) && w.length > 4) return w.slice(0, -2);
+  if (/s$/.test(w) && w.length > 3 && !/(?:ss|us|is)$/.test(w)) return w.slice(0, -1);
+  return w;
+}
+
+function webContentStems(text) {
+  const out = [];
+  const seen = new Set();
+  const toks = String(text || "").toLowerCase().split(/[^a-z0-9]+/);
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i];
+    if (t.length < 2 || WEB_SELECT_STOP.has(t)) continue;
+    const st = webStem(t);
+    if (st.length >= 2 && !seen.has(st)) {
+      seen.add(st);
+      out.push(st);
+    }
+  }
+  return out;
+}
+
+function splitWebSentences(text) {
+  const lines = String(text || "").split(/\r?\n+/);
+  const out = [];
+  const ABBR = /\b(?:dr|mr|mrs|ms|prof|st|vs|approx|c|ca|eg|ie|e\.g|i\.e|fig|no|vol|pp|ed|eds|al|inc|ltd|co|dept|gov|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.$/i;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    if (line.length <= 320 && isBibCitation(line)) continue;
+    let cur = "", k = 0;
+    while (k < line.length) {
+      const ch = line.charAt(k);
+      cur += ch;
+      if ((ch === "." || ch === "!" || ch === "?") && (k + 1 === line.length || /\s/.test(line.charAt(k + 1)))) {
+        const trimmed = cur.trim();
+        if (!ABBR.test(trimmed) && !/\b[A-Z]\.$/.test(trimmed)) {
+          if (trimmed && !isBibCitation(trimmed)) out.push(trimmed);
+          cur = "";
+          while (k + 1 < line.length && /\s/.test(line.charAt(k + 1))) k++;
+        }
+      }
+      k++;
+    }
+    const rem = cur.trim();
+    if (rem && !isBibCitation(rem)) out.push(rem);
+  }
+  return out;
+}
+
+function trimWebBoundary(s, limit) {
+  if (!s) return "";
+  if (s.length <= limit) return s;
+  const sub = s.slice(0, limit);
+  let cut = -1;
+  const re = /[.!?](?=\s|$)/g;
+  let m;
+  while ((m = re.exec(sub)) !== null) cut = m.index + 1;
+  if (cut >= Math.floor(limit * 0.4)) return sub.slice(0, cut).trim();
+  const ws = sub.lastIndexOf(" ");
+  return (ws > Math.floor(limit * 0.5) ? sub.slice(0, ws) : sub).trim();
+}
+
 /* Strip HTML/markdown leftovers, entities, nav/cookie/boilerplate, code blocks, raw JSON, and
- * trailing "..." from a fetched web page or snippet, then trim cleanly at a sentence boundary. */
-export function cleanWebText(raw, maxChars) {
+ * trailing "..." from a fetched web page or snippet, then either select the most question-relevant
+ * non-bibliography sentences (when `question` is given) or trim cleanly at a sentence boundary. */
+export function cleanWebText(raw, maxChars, question) {
   const limit = Number(maxChars) > 0 ? Number(maxChars) : 2000;
   let s = String(raw == null ? "" : raw).trim();
   if (!s) return "";
@@ -113,12 +224,14 @@ export function cleanWebText(raw, maxChars) {
   s = s
     .replace(/```[\s\S]*?```/g, "\n")
     .replace(/~~~[\s\S]*?~~~/g, "\n")
+    .replace(/<head\b[\s\S]*?<\/head>/gi, "\n")
     .replace(/<script\b[\s\S]*?<\/script>/gi, "\n")
     .replace(/<style\b[\s\S]*?<\/style>/gi, "\n")
     .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, "\n")
     .replace(/<nav\b[\s\S]*?<\/nav>/gi, "\n")
     .replace(/<header\b[\s\S]*?<\/header>/gi, "\n")
     .replace(/<footer\b[\s\S]*?<\/footer>/gi, "\n")
+    .replace(/<sup\b[^>]*class\s*=\s*["'][^"']*reference[^"']*["'][^>]*>[\s\S]*?<\/sup>/gi, " ")
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<\s*br\s*\/?>/gi, "\n")
     .replace(/<\/(?:p|div|li|tr|h[1-6]|section|article|blockquote|table)\b[^>]*>/gi, "\n")
@@ -130,6 +243,7 @@ export function cleanWebText(raw, maxChars) {
     .replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
     .replace(/^\s*\[[^\]]+\]:\s*\S+.*$/gm, "")
     .replace(/https?:\/\/[^\s)>\]]+/gi, " ")
+    .replace(/\[\s*edit\s*\]/gi, " ")
     .replace(/^\s*#{1,6}\s+/gm, "")
     .replace(/^\s*>\s*/gm, "")
     .replace(/^\s*[-*_]{3,}\s*$/gm, "")
@@ -154,16 +268,46 @@ export function cleanWebText(raw, maxChars) {
   s = kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
   s = s.replace(/(?:\s*(?:\[\s*(?:\.\.\.|…)\s*\]|\.\.\.|…|read more|continue reading))+\s*$/i, "").trim();
   if (!s) return "";
-  if (s.length <= limit) return s;
 
-  const sub = s.slice(0, limit);
-  let cut = -1;
-  const re = /[.!?](?=\s|$)/g;
-  let m;
-  while ((m = re.exec(sub)) !== null) cut = m.index + 1;
-  if (cut >= Math.floor(limit * 0.4)) return sub.slice(0, cut).trim();
-  const ws = sub.lastIndexOf(" ");
-  return (ws > Math.floor(limit * 0.5) ? sub.slice(0, ws) : sub).trim();
+  const qStr = String(question || "").trim();
+  if (!qStr) return trimWebBoundary(s, limit);
+
+  const sents = splitWebSentences(s);
+  const nonBib = sents.join(" ").trim();
+  const qStems = webContentStems(qStr);
+  if (!sents.length || !qStems.length) return trimWebBoundary(nonBib || s, limit);
+
+  const scored = [];
+  for (let i = 0; i < sents.length; i++) {
+    const st = sents[i];
+    const stems = new Set(webContentStems(st));
+    let hits = 0;
+    for (let j = 0; j < qStems.length; j++) {
+      if (stems.has(qStems[j])) hits++;
+    }
+    if (hits > 0) {
+      scored.push({ idx: i, score: hits * 10 + (st.length >= 40 ? 2 : 0), text: st });
+    }
+  }
+  if (!scored.length) return trimWebBoundary(nonBib || s, limit);
+
+  scored.sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+  const picked = [];
+  let used = 0;
+  for (let i = 0; i < scored.length; i++) {
+    const item = scored[i];
+    const add = (used ? 1 : 0) + item.text.length;
+    if (used + add <= limit) {
+      picked.push(item);
+      used += add;
+    } else if (!picked.length) {
+      picked.push({ idx: item.idx, text: trimWebBoundary(item.text, limit) });
+      break;
+    }
+  }
+  picked.sort((a, b) => a.idx - b.idx);
+  const out = picked.map((x) => x.text).join(" ").trim();
+  return out || trimWebBoundary(nonBib || s, limit);
 }
 
 /* TinyFish FETCH (free, like search; 150 URLs a minute on the free tier; docs.tinyfish.ai/fetch-api/reference):

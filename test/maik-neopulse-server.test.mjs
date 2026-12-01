@@ -179,3 +179,72 @@ test("guests are allowed on snippetsOnly and do not burn daily maik AI quota", a
   const modKeys = [...kv._m.keys()].filter((k) => k.indexOf("aiu:mod:") >= 0);
   assert.equal(modKeys.length, 0, "snippetsOnly must not consume maik daily module quota");
 });
+
+test("snippetsOnly follow-up 'When did that happen' after ESBL turn produces search topic containing ESBL", async () => {
+  const seen = [];
+  const { status, json } = await callResearch(
+    {
+      question: "When did that happen",
+      history: [
+        { q: "What is ESBL?", a: "Extended-spectrum beta-lactamases are enzymes conferring resistance to penicillins and cephalosporins." }
+      ],
+      snippetsOnly: true,
+      fetchTop: true,
+      topCount: 3
+    },
+    async (url, init) => {
+      const u = String(url);
+      if (u.startsWith("https://api.search.tinyfish.ai")) {
+        seen.push(decodeURIComponent(new URL(u).searchParams.get("query")));
+        return new Response(JSON.stringify({
+          results: [{ title: "CDC ESBL", snippet: "ESBL enzymes were first described in the 1980s.", url: "https://www.cdc.gov/esbl", site_name: "CDC" }]
+        }), { status: 200 });
+      }
+      if (u === "https://api.fetch.tinyfish.ai") {
+        return new Response(JSON.stringify({
+          results: [{ url: "https://www.cdc.gov/esbl", text: "Extended-spectrum beta-lactamase (ESBL) producing Enterobacterales were first identified in Europe in 1983." }]
+        }), { status: 200 });
+      }
+      return new Response("{}", { status: 200 });
+    }
+  );
+  assert.equal(status, 200);
+  assert.ok(seen.length >= 1, "TinyFish search called");
+  assert.match(seen[0], /\besbl\b/i, "search query must contain ESBL (got: " + seen[0] + ")");
+  assert.match(json.query || "", /\besbl\b/i);
+  assert.ok(json.tops.length === 1);
+});
+
+test("snippetsOnly server cleanWebText drops Hippocrates bibliography and selects father-of-medicine sentence", async () => {
+  const bibBlob = [
+    "Aphorismorum Hippocrates sectiones septem. Translated and edited by Francois Rabelais. Lyon, 1543.",
+    "Printed for the Sydenham Society, London, 1849. ".repeat(15),
+    "Hippocrates of Kos is traditionally known as the father of medicine in clinical history."
+  ].join("\n");
+  const { status, json } = await callResearch(
+    { question: "Who is father of medicine?", snippetsOnly: true, fetchTop: true, topCount: 3 },
+    async (url) => {
+      const u = String(url);
+      if (u.startsWith("https://api.search.tinyfish.ai")) {
+        return new Response(JSON.stringify({
+          results: [
+            { title: "NIH Hippocrates", snippet: "Hippocrates biography", url: "https://www.nih.gov/hippocrates", site_name: "NIH" },
+            { title: "WHO History", snippet: "Ancient medicine", url: "https://www.who.int/history", site_name: "WHO" }
+          ]
+        }), { status: 200 });
+      }
+      if (u === "https://api.fetch.tinyfish.ai") {
+        return new Response(JSON.stringify({
+          results: [
+            { url: "https://www.nih.gov/hippocrates", text: bibBlob },
+            { url: "https://www.who.int/history", text: "Ancient Greek medicine evolved over centuries." }
+          ]
+        }), { status: 200 });
+      }
+      return new Response("{}", { status: 200 });
+    }
+  );
+  assert.equal(status, 200);
+  assert.match(json.tops[0].text, /father of medicine/i);
+  assert.ok(!/Sydenham|Rabelais|1543|1849/i.test(json.tops[0].text), "bibliography excluded from server top text");
+});

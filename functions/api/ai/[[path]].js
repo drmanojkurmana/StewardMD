@@ -2525,11 +2525,15 @@ export async function onRequest(context) {
       if (body.snippetsOnly) {
         const history = Array.isArray(body.history) ? body.history.slice(-4) : [];
         const cleanHistory = history.map(function (t) {
-          return { q: stripIdentifiers((t && (t.q || t.question)) || "") };
+          return {
+            q: stripIdentifiers((t && (t.q || t.question)) || ""),
+            a: stripIdentifiers((t && (t.a || t.answer)) || "")
+          };
         });
         const snippetQ = body.topic
           ? searchQ
           : stripIdentifiers(researchTopic(searchQ, cleanHistory));
+        const selectQ = snippetQ && snippetQ !== searchQ ? (searchQ + " " + snippetQ) : (snippetQ || searchQ);
         let raw = [];
         try { raw = snippetQ ? await tinyfishSearch(env, snippetQ) : []; } catch (e) { raw = []; }
         const sources = raw.map(function (r) {
@@ -2537,7 +2541,7 @@ export async function onRequest(context) {
           if (!isTrustedUrl(r.url)) item.untrusted = true;
           return item;
         });
-        if (!body.fetchTop) return json({ sources: sources });
+        if (!body.fetchTop) return json({ sources: sources, query: snippetQ });
         const wantMultiArray = typeof body.fetchTop === "number" && body.fetchTop > 1;
         const topCount = wantMultiArray
           ? Math.min(3, Math.floor(body.fetchTop))
@@ -2561,10 +2565,10 @@ export async function onRequest(context) {
             let fetchedText = "";
             let fetchedTitle = "";
             if (hit && (!hit.final_url || isTrustedUrl(hit.final_url))) {
-              fetchedText = cleanWebText(hit.text, charCap);
+              fetchedText = cleanWebText(hit.text, charCap, selectQ);
               fetchedTitle = String(hit.title || "").slice(0, 200);
             }
-            const text = fetchedText || cleanWebText(item.snippet || "", charCap);
+            const text = fetchedText || cleanWebText(item.snippet || "", charCap, selectQ);
             if (text) {
               tops.push({
                 url: item.url,
@@ -2575,9 +2579,9 @@ export async function onRequest(context) {
             }
           }
         }
-        if (wantMultiArray) return json({ sources: sources, top: tops });
-        if (topCount > 1) return json({ sources: sources, top: tops[0] || null, tops: tops });
-        return json({ sources: sources, top: tops[0] || null });
+        if (wantMultiArray) return json({ sources: sources, top: tops, query: snippetQ });
+        if (topCount > 1) return json({ sources: sources, top: tops[0] || null, tops: tops, query: snippetQ });
+        return json({ sources: sources, top: tops[0] || null, query: snippetQ });
       }
 
       const gate = await checkQuota(env, request, "general");

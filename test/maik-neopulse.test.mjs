@@ -298,7 +298,66 @@ test("NeoPulse untrusted-only or offline returns fallback error for home.js to a
   assert.equal(offline.calls.fetch.length, 0);
 });
 
-test("home.js routes normal questions through NeoPulse when active, skips web for case/image/offline with notice", () => {
+test("NeoPulse footer discLabel says web-sourced only when web answer shown, and says found no web source on none", () => {
+  const { E } = loadEngineEnv();
+  E.setNeopulse(true);
+  assert.ok(!/web-sourced/i.test(E.discLabel()), "idle NeoPulse does not claim web-sourced before an answer: " + E.discLabel());
+
+  E.syncDisc("web");
+  assert.equal(E.discLabel(), "On-device \u00b7 NeoPulse (web-sourced), verify independently");
+
+  E.syncDisc("none");
+  assert.equal(E.discLabel(), "On-device \u00b7 NeoPulse found no web source");
+
+  E.syncDisc("local");
+  assert.ok(!/web-sourced/i.test(E.discLabel()), "bypassed local turn does not claim web-sourced: " + E.discLabel());
+
+  E.syncDisc(null);
+  assert.ok(!/web-sourced/i.test(E.discLabel()), "reset clears web-sourced");
+});
+
+test("cleanWebText + webPolish drops bibliography/citation lines and selects question-relevant sentences", async () => {
+  const { L } = loadLocal({
+    reply: "**Hippocrates of Kos** is known as the father of medicine for establishing medicine as a rational profession."
+  });
+  const bibPage = [
+    "Aphorismorum Hippocrates sectiones septem. Translated and edited by Francois Rabelais. Lyon, 1543.",
+    "Printed for the Sydenham Society, London, 1849.",
+    "The Genuine Works of Hippocrates, 1849.",
+    "Smith J, Jones K, Brown L, et al. Classical Medical Texts. Oxford University Press, 1995.",
+    "Hippocratic Corpus Studies. ISBN 978-0-19-814000-0.",
+    "1. Adams F. Works of Hippocrates. doi:10.1000/hippocrates.1849.",
+    "Historical reception across medieval Europe spanned several centuries of commentary and translation.",
+    "Manuscripts were copied in monasteries throughout the Mediterranean basin and preserved in libraries.",
+    "Hippocrates of Kos is widely regarded as the father of medicine because he separated medicine from superstition and established it as a clinical discipline.",
+    "His clinical observations emphasized careful bedside examination of symptoms and prognosis."
+  ].join("\n");
+
+  const selected = L.cleanWebText(bibPage, 900, "Who is the father of medicine?");
+  assert.ok(!/Translated|Printed for|Sydenham Society|Oxford University Press|ISBN|doi:|et al\.|1543|1849|1995/i.test(selected), "bibliography dropped: " + selected);
+  assert.match(selected, /father of medicine/i);
+
+  const res = await L.webPolish("Who is the father of medicine?", [
+    { url: "https://nih.gov/hippocrates", site: "NIH", text: bibPage },
+    { url: "https://who.int/history", site: "WHO", text: "Public health history spans ancient Greece and modern epidemiology." }
+  ], { pack: "maik-lite" });
+  assert.equal(res.polished, true);
+  assert.match(res.text, /father of medicine/i);
+  assert.ok(!/Sydenham|Rabelais|1543/i.test(res.text));
+
+  // Normal clinical page: dosing buried after 1500 chars of epidemiology is selected for dosing question
+  const intro = "Community-acquired pneumonia remains a leading cause of hospitalization worldwide across seasonal peaks. ".repeat(16);
+  const clinicalPage = intro + "\nFirst-line outpatient antibiotic therapy in healthy adults is amoxicillin 500 mg orally three times daily for 5 days.\nFor penicillin-allergic adults, doxycycline 100 mg twice daily is an effective alternative.";
+  const clinSel = L.cleanWebText(clinicalPage, 900, "First-line antibiotic dose for adult community acquired pneumonia");
+  assert.match(clinSel, /amoxicillin 500 mg/i);
+  assert.ok(clinSel.length <= 900);
+
+  // When nothing scores, falls back to cleaned text as today
+  const fb = L.cleanWebText("Amoxicillin 500 mg orally three times daily for 5 days.", 900, "completely unrelated zebra query");
+  assert.equal(fb, "Amoxicillin 500 mg orally three times daily for 5 days.");
+});
+
+test("home.js routes normal questions through NeoPulse when active, shows no-guess card on no-result/offline, and bypasses once on click", () => {
   assert.match(HOME_SRC, /function maikNeopulseActive\(\)/);
   assert.match(HOME_SRC, /if \(maikNeopulseActive\(\)\)/);
   assert.match(HOME_SRC, /active \|\| _hasImg/);
@@ -307,4 +366,9 @@ test("home.js routes normal questions through NeoPulse when active, skips web fo
   assert.match(HOME_SRC, /"Loading MaiK"/);
   assert.match(HOME_SRC, /"Writing"/);
   assert.match(HOME_SRC, /maik-np-notice/);
+  assert.match(HOME_SRC, /No trusted web source found, so I did not guess\./);
+  assert.match(HOME_SRC, /Answer from MaiK\\?'s own knowledge/);
+  assert.match(HOME_SRC, /data-maik-np-fallback/);
+  assert.match(HOME_SRC, /syncDisc\("none"\)/);
+  assert.match(HOME_SRC, /syncDisc\([^)]*"web"/);
 });

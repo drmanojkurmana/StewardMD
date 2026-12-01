@@ -6668,6 +6668,14 @@ body.mkchat #maikSheet .maik-sk{display:none}
 .maik-fb-b.maik-act{border-color:transparent;padding:5px 8px}
 body.mkchat #maikSheet .maik-fb-b.maik-act{color:var(--mk-faint)}
 body.mkchat #maikSheet .maik-fb-b.maik-act:hover{color:var(--mk-teal);background:transparent;border-color:transparent}
+/* NeoPulse no-result card: sits cleanly inside the AI bubble without nested borders */
+#maikSheet .maik-np-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#maikSheet .maik-np-card .maik-np-notice{font:500 13.5px/1.45 'Inter',var(--sans,system-ui);color:var(--mk-ink);margin:0}
+body #maikSheet .maik-np-card .maik-np-fallback-btn{min-height:48px;height:auto;padding:12px 16px;border-radius:12px;border:1px solid var(--mk-bd);background:var(--mk-soft);color:var(--mk-teal);font:600 13px/1.25 'Inter',system-ui;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:left;box-shadow:none;transition:transform 120ms cubic-bezier(0.23,1,0.32,1),border-color 150ms ease,background-color 150ms ease}
+body #maikSheet .maik-np-card .maik-np-fallback-btn:hover{border-color:var(--mk-teal);background:var(--mk-tsoft)}
+body #maikSheet .maik-np-card .maik-np-fallback-btn:active{transform:scale(.97)}
+body #maikSheet .maik-np-card .maik-np-fallback-btn:focus-visible{outline:2px solid var(--mk-teal)!important;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){body #maikSheet .maik-np-card .maik-np-fallback-btn{transition:none}}
 
 /* ══ MaiK UI 2 · instrument-grade skin (flag: body.mk2 · ?mkui=1) ══════════════
    Presentation-only. Re-points the --mk-* tokens to one restrained clinical
@@ -7444,14 +7452,25 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       try { window.addEventListener("maik:local-status", fn); } catch (e) {}
       return function () { try { window.removeEventListener("maik:local-status", fn); } catch (e) {} };
     }
+    function maikRenderNeopulseNoResult(bub, q, depth, isOffline) {
+      try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.syncDisc) SMD_MAIK_ENGINE.syncDisc("none"); } catch (e) {}
+      var msg = isOffline
+        ? "No internet, so no web source was checked and I did not guess."
+        : "No trusted web source found, so I did not guess.";
+      bub.innerHTML =
+        '<div class="maik-np-card">' +
+          '<div class="maik-np-notice">' + maikEscH(msg) + '</div>' +
+          '<button type="button" class="maik-fu maik-np-fallback-btn" data-maik-np-fallback="' + maikEscH(q) + '" data-maik-np-depth="' + maikEscH(depth || "concise") + '">Answer from MaiK\'s own knowledge</button>' +
+        '</div>';
+      try { scroll(); _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
+    }
     function maikRunResearch(q, npOpts) {
       if (_maikBusy) return;
       npOpts = npOpts || {};
       var _np = !!npOpts.neopulse, _eff = maikEffEngine(), _localRes = !!(_eff && _eff !== "cloud");
       var _depth = maikApplyLen(MAIK_DETAIL_ASK.test(maikNorm(q)) ? "detailed" : "concise");
       if (_np && typeof navigator !== "undefined" && navigator.onLine === false) {
-        _maikTurnNotice = "Offline; answered on this device.";
-        runClinical(q, q, _depth, maikActiveCase(), maikV2() ? maikCanonTopic(q) : q);
+        maikRenderNeopulseNoResult(bubble("ai", ""), q, _depth, true);
         return;
       }
       _maikBusy = true; maikSetSendMode(true);
@@ -7489,8 +7508,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           var srcHTML = maikWebSourcesHTML(r.sources, true, _isWebLocal ? "web source" : "source");
           if (_isWebLocal) {
             var npLbl = (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.NEOPULSE_LABEL) || "NeoPulse";
-            var sub = (r.engine === "rag") ? "· KB-only mode" : (_np ? ("· " + npLbl + ", verify independently") : "· web-sourced, verify independently");
+            var sub = (r.engine === "rag") ? "· KB-only mode" : (_np ? ("· " + npLbl + " (web-sourced), verify independently") : "· web-sourced, verify independently");
             think.innerHTML = '<div class="maik-attr" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK</span><span style="opacity:.7">' + maikEscH(sub) + '</span></div>' + bd + srcHTML;
+            if (_np) { try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.syncDisc) SMD_MAIK_ENGINE.syncDisc(r.engine === "rag" ? "local" : "web"); } catch (e) {} }
           } else {
             var meta = '';
             try { if (r.usage && r.usage.limit) localStorage.setItem("smd_maik_research_use", JSON.stringify({ d: new Date().toDateString(), used: r.usage.used || 0, limit: r.usage.limit })); } catch (e) {}
@@ -7500,9 +7520,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           }
           try { if (maikV2()) _maikTopic = { topic: maikCanonTopic(q), question: q, depth: _depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; maikRememberTurn(q, r.text); } catch (e) {}
         } else if (_np) {
-          try { if (think && think.parentNode) think.parentNode.removeChild(think); } catch (e) {}
-          _maikTurnNotice = (r && r.error === "offline") ? "Offline; answered on this device." : (r && r.reason === "no-trusted") ? "No trusted web results; answered on this device." : "Web search unavailable; answered on this device.";
-          runClinical(q, q, _depth, maikActiveCase(), maikV2() ? maikCanonTopic(q) : q);
+          maikRenderNeopulseNoResult(think, q, _depth, !!(r && r.error === "offline"));
           return;
         } else if (r && (r.error === "offline" || r.blocked || r.error === "LOCAL_CAPABILITY_REQUIRED") && r.message) {
           think.innerHTML = '<div class="maik-welcome">' + maikEscH(r.message) + '</div>';
@@ -7517,9 +7535,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (_stopped) return;
         _fsResumeR(); _maikBusy = false; maikSetSendMode(false);
         if (_np) {
-          try { if (think && think.parentNode) think.parentNode.removeChild(think); } catch (e) {}
-          _maikTurnNotice = "Web search unavailable; answered on this device.";
-          runClinical(q, q, _depth, maikActiveCase(), maikV2() ? maikCanonTopic(q) : q);
+          maikRenderNeopulseNoResult(think, q, _depth, false);
           return;
         }
         try { think.innerHTML = '<div class="maik-welcome">' + (_localRes ? "Web research" : "Evidence review") + ' is unavailable right now. Please verify against a reference source.</div>'; scroll(); _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
@@ -9188,6 +9204,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (active || _hasImg) {
           var _npLbl = (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.NEOPULSE_LABEL) || "NeoPulse";
           _maikTurnNotice = _npLbl + " skipped for attached " + (_hasImg ? "image" : "patient case") + "; answered on this device.";
+          try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.syncDisc) SMD_MAIK_ENGINE.syncDisc("local"); } catch (e) {}
         } else {
           var _scopeNp = window.MaiKScope ? MaiKScope.classify(q) : null;
           if (_scopeNp && _scopeNp.medical === false && _scopeNp.certain === true) {
@@ -9429,7 +9446,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // instead of asking what it is about (audit T22).
       try { if (lastQ && maikV2()) _maikTopic = { topic: maikCanonTopic(lastQ), question: lastQ, depth: "concise", lastDrug: null, ts: Date.now() }; } catch (e) {}
     }
-    function maikNewThread() { maikSetActive(maikNewConvId()); _maikBodyHTML = ""; _maikTurns = []; _maikRefined = {}; _maikTopic = null; _maikPin = null; try { maikPaintTopic(); } catch (e) {} _maikCache = {}; _maikHist = []; try { localStorage.setItem(maikThreadKey(), ""); } catch (e) {} if (body) body.innerHTML = ""; emptyState(); try { maikCloseSide(); } catch (e) {} if (qEl) { qEl.value = ""; qEl.placeholder = "Ask MaiK…"; qEl.focus(); } }
+    function maikNewThread() { maikSetActive(maikNewConvId()); _maikBodyHTML = ""; _maikTurns = []; _maikRefined = {}; _maikTopic = null; _maikPin = null; try { maikPaintTopic(); } catch (e) {} _maikCache = {}; _maikHist = []; try { localStorage.setItem(maikThreadKey(), ""); } catch (e) {} try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.syncDisc) SMD_MAIK_ENGINE.syncDisc(null); } catch (e) {} if (body) body.innerHTML = ""; emptyState(); try { maikCloseSide(); } catch (e) {} if (qEl) { qEl.value = ""; qEl.placeholder = "Ask MaiK…"; qEl.focus(); } }
     sheet.querySelector("#maikClose").addEventListener("click", close);
     var _newBtn = sheet.querySelector("#maikNew"); if (_newBtn) _newBtn.addEventListener("click", maikNewThread);
     try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.wireChip) SMD_MAIK_ENGINE.wireChip(sheet); } catch (e) {}
@@ -10127,6 +10144,19 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (noask) { try { localStorage.setItem("smd_druglink_ask", "0"); toast("MaiK will not ask about drug monographs again. Drug names stay highlighted."); } catch (e) {} }
         var dcard = dcont.closest(".maik-dosecard"); if (dcard) { var da = dcard.querySelector(".maik-dose-acts"); if (da) da.remove(); }
         maikSendRest(cq, true);
+        return;
+      }
+      var npFb = ev.target && ev.target.closest ? ev.target.closest("[data-maik-np-fallback]") : null;
+      if (npFb) {
+        ev.preventDefault();
+        if (_maikBusy) return;
+        var npQ = npFb.getAttribute("data-maik-np-fallback") || "";
+        var npD = npFb.getAttribute("data-maik-np-depth") || "concise";
+        var npBub = npFb.closest(".maik-b.ai");
+        if (npBub) { try { npBub.remove(); } catch (e) {} }
+        try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.syncDisc) SMD_MAIK_ENGINE.syncDisc("local"); } catch (e) {}
+        _maikTurnNotice = "Answered on this device (NeoPulse bypassed for this turn).";
+        runClinical(npQ, npQ, npD, maikActiveCase(), maikV2() ? maikCanonTopic(npQ) : npQ);
         return;
       }
       var anyway = ev.target && ev.target.closest ? ev.target.closest("[data-maik-anyway]") : null;
