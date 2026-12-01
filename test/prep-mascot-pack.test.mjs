@@ -71,11 +71,11 @@ test("every MCQ screen asks for the celebration on 5, 10, 15... in a row (owner 
   assert.match(src("prep-buddy.js"), /function isMs\(n\) \{ return n === 3 \|\| \(n >= 5 && n % 5 === 0\); \}/);
 });
 
-test("which celebration plays at n in a row: 5s take the 5-tier film, 10s rotate the 10-tier films", () => {
+test("which celebration plays at n in a row: every 5 the next film, round and round (owner 2026-12-01)", () => {
   const F = [{ tier: 5, file: "dash" }, { tier: 10, file: "L" }, { tier: 10, file: "A" }, { tier: 10, file: "B" }];
   const at = (n) => P.pickFilm(F, n).file;
-  // a 50-question module, all right: one film every 5
-  assert.deepEqual([5, 10, 15, 20, 25, 30, 35, 40, 45, 50].map(at), ["dash", "L", "dash", "A", "dash", "B", "dash", "L", "dash", "A"]);
-  assert.equal(P.pickFilm([{ tier: 5, file: "dash" }], 10).file, "dash");   // no 10-tier: the 5 one
+  // a 50-question module, all right: one film every 5, all four in turn
+  assert.deepEqual([5, 10, 15, 20, 25, 30, 35, 40, 45, 50].map(at), ["dash", "L", "A", "B", "dash", "L", "A", "B", "dash", "L"]);
+  assert.equal(P.pickFilm([{ file: "only" }], 15).file, "only");
   assert.equal(P.pickFilm([], 5), null);
 });

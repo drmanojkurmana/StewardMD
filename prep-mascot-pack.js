@@ -19,7 +19,7 @@
   var PACKS = {
     gojo: { id: "gojo", name: "Gojo", sub: "Reacts to every answer. Hollow Purple on a perfect set.", version: 3, approxBytes: 20398854 },
     tanjiro: { id: "tanjiro", name: "Tanjiro", sub: "Reacts to every answer. Water Breathing on a perfect set.", version: 2, approxBytes: 5190772 },
-    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "Full-screen Thunderclap every 5 in a row, a thunder dragon every 10.", version: 4, approxBytes: 31286756, filmBytes: { webm: 50060583, mp4: 92669580 } },
+    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "A new full-screen celebration every 5 in a row: Thunderclap and three thunder dragons.", version: 4, approxBytes: 31286756, filmBytes: { webm: 50060583, mp4: 92669580 } },
     inosuke: { id: "inosuke", name: "Inosuke", sub: "Reacts to every answer. Beast Breathing on a perfect set.", version: 2, approxBytes: 31451314 },
     giyu: { id: "giyu", name: "Giyu", sub: "Reacts to every answer. Water Dragon on a perfect set.", version: 2, approxBytes: 31888066 },
     rengoku: { id: "rengoku", name: "Rengoku", sub: "Reacts to every answer. Flame Breathing on a perfect set.", version: 2, approxBytes: 38498946 },
@@ -72,15 +72,13 @@
     var ua = (G.navigator && G.navigator.userAgent) || "", apple = /iPhone|iPad|iPod|Macintosh/.test(ua) && !/Android|Chrome|CriOS/.test(ua);
     return ((m && m.cinemas) || []).map(function (c) { var f = apple ? c.mp4 : c.webm; return f ? { tier: c.tier, file: f.file, bytes: f.bytes, ms: c.ms, beats: c.beats } : null; }).filter(Boolean);
   }
-  /* pickFilm(films, n): which one plays at n in a row (owner 2026-12-01: "for every 5 one video, for every 10 one
-     video"): 10, 20, 30... take the tier-10 films in turn, 5, 15, 25... the tier-5 ones in turn; a missing tier
-     borrows the other. */
+  /* pickFilm(films, n): which one plays at n in a row (owner 2026-12-01: "all four videos must come alternatively:
+     first 5 one video, next 5 one, next 5 one"): every 5 the next film in the manifest's order, round and round
+     (5 the first, 10 the second, 15 the third, 20 the fourth, 25 the first again). */
   function pickFilm(films, n) {
-    var t10 = films.filter(function (f) { return f.tier === 10; }), t5 = films.filter(function (f) { return f.tier !== 10; });
-    var ten = n >= 10 && n % 10 === 0, list = ten ? (t10.length ? t10 : t5) : (t5.length ? t5 : t10);
-    if (!list.length) return null;
-    var k = ten ? n / 10 - 1 : Math.floor(n / 10);
-    return list[((k % list.length) + list.length) % list.length];
+    if (!films || !films.length) return null;
+    var k = Math.max(0, Math.round(n / 5) - 1);
+    return films[k % films.length];
   }
   function lsGet(k) { try { return G.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { if (v == null) G.localStorage.removeItem(k); else G.localStorage.setItem(k, v); } catch (e) {} }
