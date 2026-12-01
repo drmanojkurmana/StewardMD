@@ -106,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of breast fibroadenoma."
+    },
+    {
+      "id": "breast_fibroadenoma-breast-fibroadenoma-simple-complex-giant-juvenile-total-management-nccn-2026-asbrs-acr-bi-rads",
+      "title": "Breast Fibroadenoma (Simple, Complex, Giant & Juvenile) Total Management (NCCN 2026 / ASBrS / ACR BI-RADS)",
+      "page": "/kb/pathways/breast-fibroadenoma-simple-complex-giant-juvenile-total-management-nccn-2026-asbrs-acr-bi-rads.html"
     }
   ],
   "tables": [
@@ -161,12 +166,46 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in breast fibroadenoma",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Breast ultrasound", "cells": [{"text": "Well-circumscribed, hypoechoic, oval lesion; first-line in younger women"}], "cite": "c1"},
-        {"parameter": "Mammography", "cells": [{"text": "Added in older patients or where imaging is indeterminate"}], "cite": "c1"},
-        {"parameter": "Core needle biopsy", "cells": [{"text": "Histological confirmation; distinguishes fibroadenoma from phyllodes tumour"}], "cite": "c1"},
-        {"parameter": "Fine-needle aspiration cytology", "cells": [{"text": "Selected settings, as part of triple assessment"}], "cite": "c1"}
+        {
+          "parameter": "Breast ultrasound",
+          "cells": [
+            {
+              "text": "Well-circumscribed, hypoechoic, oval lesion; first-line in younger women"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mammography",
+          "cells": [
+            {
+              "text": "Added in older patients or where imaging is indeterminate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Core needle biopsy",
+          "cells": [
+            {
+              "text": "Histological confirmation; distinguishes fibroadenoma from phyllodes tumour"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fine-needle aspiration cytology",
+          "cells": [
+            {
+              "text": "Selected settings, as part of triple assessment"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -174,10 +213,28 @@
       "kind": "ddx",
       "title": "Look-alike solid breast masses",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Phyllodes tumour", "cells": [{"text": "Rapid growth or giant size; greater stromal cellularity on biopsy"}], "cite": "c1"},
-        {"parameter": "Breast carcinoma", "cells": [{"text": "New solid mass in an older woman; irregular, hard or fixed features"}], "cite": "c1"}
+        {
+          "parameter": "Phyllodes tumour",
+          "cells": [
+            {
+              "text": "Rapid growth or giant size; greater stromal cellularity on biopsy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breast carcinoma",
+          "cells": [
+            {
+              "text": "New solid mass in an older woman; irregular, hard or fixed features"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -185,13 +242,71 @@
       "kind": "treatment",
       "title": "Management options in breast fibroadenoma",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Triple assessment with core biopsy", "cells": [{"text": "Ultrasound and core biopsy; specifically exclude phyllodes tumour"}, {"text": "Confirms diagnosis"}], "cite": "c1"},
-        {"parameter": "Observation", "cells": [{"text": "Small, biopsy-proven, asymptomatic lesions; many remain stable or regress"}, {"text": "Conservative"}], "cite": "c1"},
-        {"parameter": "Excision", "cells": [{"text": "Surgical or vacuum-assisted excision for large, enlarging, symptomatic or uncertain lesions, or on patient preference"}, {"text": "Definitive"}], "cite": "c1"},
-        {"parameter": "Interval follow-up", "cells": [{"text": "Clinical and ultrasound follow-up for lesions managed conservatively"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Re-biopsy or excision for rapid growth", "cells": [{"text": "Exclude phyllodes tumour"}, {"text": "Referral to breast clinic"}], "cite": "c1"}
+        {
+          "parameter": "Triple assessment with core biopsy",
+          "cells": [
+            {
+              "text": "Ultrasound and core biopsy; specifically exclude phyllodes tumour"
+            },
+            {
+              "text": "Confirms diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Observation",
+          "cells": [
+            {
+              "text": "Small, biopsy-proven, asymptomatic lesions; many remain stable or regress"
+            },
+            {
+              "text": "Conservative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Excision",
+          "cells": [
+            {
+              "text": "Surgical or vacuum-assisted excision for large, enlarging, symptomatic or uncertain lesions, or on patient preference"
+            },
+            {
+              "text": "Definitive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Interval follow-up",
+          "cells": [
+            {
+              "text": "Clinical and ultrasound follow-up for lesions managed conservatively"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Re-biopsy or excision for rapid growth",
+          "cells": [
+            {
+              "text": "Exclude phyllodes tumour"
+            },
+            {
+              "text": "Referral to breast clinic"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -201,26 +316,107 @@
       "title": "Diagnosis and management of breast fibroadenoma",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Smooth, firm, mobile, painless breast mass, usually in a young woman", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: rapid growth or giant lesion, irregular or fixed features, or a new solid mass in an older woman?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: core biopsy to exclude phyllodes tumour or carcinoma; breast clinic referral", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Triple assessment: clinical examination, ultrasound (mammography if older) and core biopsy", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Biopsy-proven fibroadenoma, small and asymptomatic?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Observe with interval clinical and ultrasound follow-up", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Surgical or vacuum-assisted excision", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Many regress or stay stable; excellent prognosis", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Excision removes the lesion; recurrence uncommon, new lesions possible elsewhere", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Smooth, firm, mobile, painless breast mass, usually in a young woman",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: rapid growth or giant lesion, irregular or fixed features, or a new solid mass in an older woman?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: core biopsy to exclude phyllodes tumour or carcinoma; breast clinic referral",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Triple assessment: clinical examination, ultrasound (mammography if older) and core biopsy",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Biopsy-proven fibroadenoma, small and asymptomatic?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Observe with interval clinical and ultrasound follow-up",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Surgical or vacuum-assisted excision",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Many regress or stay stable; excellent prognosis",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Excision removes the lesion; recurrence uncommon, new lesions possible elsewhere",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"},
-        {"from": "n7", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]

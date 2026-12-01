@@ -108,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of carney complex."
+    },
+    {
+      "id": "carney_complex-carney-complex-prkar1a-multiple-neoplasia-total-management-stratakis-endocrine-society-rare-disease",
+      "title": "Carney Complex (PRKAR1A Multiple Neoplasia) Total Management (Stratakis / Endocrine Society / Rare Disease)",
+      "page": "/kb/pathways/carney-complex-prkar1a-multiple-neoplasia-total-management-stratakis-endocrine-society-rare-disease.html"
     }
   ],
   "tables": [
@@ -163,14 +168,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in Carney complex",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "PRKAR1A germline testing with deletion and duplication analysis", "cells": [{"text": "Confirms the diagnosis"}], "cite": "c1"},
-        {"parameter": "Transthoracic echocardiography", "cells": [{"text": "Cardiac myxomas; repeated on surveillance"}], "cite": "c1"},
-        {"parameter": "Cortisol dynamics and growth hormone or IGF-1", "cells": [{"text": "Cushing syndrome; acromegaly"}], "cite": "c1"},
-        {"parameter": "Adrenal and pituitary imaging", "cells": [{"text": "When endocrine hyperfunction is detected"}], "cite": "c1"},
-        {"parameter": "Thyroid and testicular ultrasound", "cells": [{"text": "Characteristic tumours"}], "cite": "c1"},
-        {"parameter": "Dermatological examination", "cells": [{"text": "Lentigines and blue naevi"}], "cite": "c1"}
+        {
+          "parameter": "PRKAR1A germline testing with deletion and duplication analysis",
+          "cells": [
+            {
+              "text": "Confirms the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Transthoracic echocardiography",
+          "cells": [
+            {
+              "text": "Cardiac myxomas; repeated on surveillance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cortisol dynamics and growth hormone or IGF-1",
+          "cells": [
+            {
+              "text": "Cushing syndrome; acromegaly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adrenal and pituitary imaging",
+          "cells": [
+            {
+              "text": "When endocrine hyperfunction is detected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid and testicular ultrasound",
+          "cells": [
+            {
+              "text": "Characteristic tumours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dermatological examination",
+          "cells": [
+            {
+              "text": "Lentigines and blue naevi"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -178,16 +233,107 @@
       "kind": "treatment",
       "title": "Management options in Carney complex",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Cardiac myxoma excision", "cells": [{"text": "Surgical excision; may be multiple, arise in any chamber and recur"}, {"text": "Surveillance needed"}], "cite": "c1"},
-        {"parameter": "Primary pigmented nodular adrenocortical disease", "cells": [{"text": "Usually bilateral adrenalectomy for ACTH-independent Cushing syndrome"}, {"text": "Surgical"}], "cite": "c1"},
-        {"parameter": "Growth-hormone-secreting pituitary tumour", "cells": [{"text": "Surgery with somatostatin analogues"}, {"text": "Acromegaly"}], "cite": "c1"},
-        {"parameter": "Testicular and thyroid tumours", "cells": [{"text": "Surgical management of large-cell calcifying Sertoli cell tumours and thyroid tumours as indicated"}, {"text": "As indicated"}], "cite": "c1"},
-        {"parameter": "Cardiac surveillance", "cells": [{"text": "Lifelong regular echocardiography for embolic and obstructive risk"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Endocrine surveillance", "cells": [{"text": "Biochemical and imaging surveillance for endocrine tumours"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Multidisciplinary care", "cells": [{"text": "Cardiac, endocrine and dermatological teams"}, {"text": "Coordinated"}], "cite": "c1"},
-        {"parameter": "Genetic counselling", "cells": [{"text": "PRKAR1A testing, counselling and cascade screening; autosomal dominant"}, {"text": "Family"}], "cite": "c1"}
+        {
+          "parameter": "Cardiac myxoma excision",
+          "cells": [
+            {
+              "text": "Surgical excision; may be multiple, arise in any chamber and recur"
+            },
+            {
+              "text": "Surveillance needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Primary pigmented nodular adrenocortical disease",
+          "cells": [
+            {
+              "text": "Usually bilateral adrenalectomy for ACTH-independent Cushing syndrome"
+            },
+            {
+              "text": "Surgical"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Growth-hormone-secreting pituitary tumour",
+          "cells": [
+            {
+              "text": "Surgery with somatostatin analogues"
+            },
+            {
+              "text": "Acromegaly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Testicular and thyroid tumours",
+          "cells": [
+            {
+              "text": "Surgical management of large-cell calcifying Sertoli cell tumours and thyroid tumours as indicated"
+            },
+            {
+              "text": "As indicated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cardiac surveillance",
+          "cells": [
+            {
+              "text": "Lifelong regular echocardiography for embolic and obstructive risk"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endocrine surveillance",
+          "cells": [
+            {
+              "text": "Biochemical and imaging surveillance for endocrine tumours"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Multidisciplinary care",
+          "cells": [
+            {
+              "text": "Cardiac, endocrine and dermatological teams"
+            },
+            {
+              "text": "Coordinated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "PRKAR1A testing, counselling and cascade screening; autosomal dominant"
+            },
+            {
+              "text": "Family"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -197,24 +343,96 @@
       "title": "Diagnosis and management of Carney complex",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Cardiac myxoma, lentigines or Cushing syndrome in a young patient", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: embolism, syncope, heart failure, or signs of Cushing syndrome?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent cardiac and endocrine review; myxoma excision if present", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Echocardiography; cortisol and GH or IGF-1 testing; skin examination; PRKAR1A testing", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Pathogenic PRKAR1A variant confirmed?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Lifelong cardiac and endocrine surveillance; treat endocrine tumours; family screening", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Consider sporadic myxoma, McCune-Albright, Peutz-Jeghers or other lentiginosis syndromes", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Multisystem tumour predisposition requiring lifelong surveillance", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Cardiac myxoma, lentigines or Cushing syndrome in a young patient",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: embolism, syncope, heart failure, or signs of Cushing syndrome?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent cardiac and endocrine review; myxoma excision if present",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Echocardiography; cortisol and GH or IGF-1 testing; skin examination; PRKAR1A testing",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Pathogenic PRKAR1A variant confirmed?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Lifelong cardiac and endocrine surveillance; treat endocrine tumours; family screening",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Consider sporadic myxoma, McCune-Albright, Peutz-Jeghers or other lentiginosis syndromes",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Multisystem tumour predisposition requiring lifelong surveillance",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

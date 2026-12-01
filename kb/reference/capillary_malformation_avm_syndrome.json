@@ -110,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of capillary malformation-avm syndrome."
+    },
+    {
+      "id": "capillary_malformation_avm_syndrome-capillary-malformation-avm-syndrome-rasa1-ephb4-internal-medicine-multidisciplinary-total-management-genereviews-issva",
+      "title": "Capillary Malformation-AVM Syndrome (RASA1 / EPHB4) Internal Medicine & Multidisciplinary Total Management (GeneReviews / ISSVA)",
+      "page": "/kb/pathways/capillary-malformation-avm-syndrome-rasa1-ephb4-internal-medicine-multidisciplinary-total-management-genereviews-issva.html"
     }
   ],
   "tables": [
@@ -165,14 +170,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in capillary malformation-AVM syndrome",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "RASA1 and EPHB4 molecular testing", "cells": [{"text": "Loss-of-function variant (CM-AVM1 or CM-AVM2)"}], "cite": "c1"},
-        {"parameter": "Doppler ultrasound of cutaneous lesions", "cells": [{"text": "Fast flow within lesions"}], "cite": "c1"},
-        {"parameter": "MRI or MRA", "cells": [{"text": "Localises arteriovenous malformations"}], "cite": "c1"},
-        {"parameter": "Brain and spine imaging", "cells": [{"text": "Central nervous system arteriovenous malformations, which may be clinically silent"}], "cite": "c1"},
-        {"parameter": "Echocardiography", "cells": [{"text": "High-output cardiac effects from large shunts"}], "cite": "c1"},
-        {"parameter": "Family history and cascade screening", "cells": [{"text": "Autosomal dominant inheritance"}], "cite": "c1"}
+        {
+          "parameter": "RASA1 and EPHB4 molecular testing",
+          "cells": [
+            {
+              "text": "Loss-of-function variant (CM-AVM1 or CM-AVM2)"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Doppler ultrasound of cutaneous lesions",
+          "cells": [
+            {
+              "text": "Fast flow within lesions"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI or MRA",
+          "cells": [
+            {
+              "text": "Localises arteriovenous malformations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain and spine imaging",
+          "cells": [
+            {
+              "text": "Central nervous system arteriovenous malformations, which may be clinically silent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiography",
+          "cells": [
+            {
+              "text": "High-output cardiac effects from large shunts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family history and cascade screening",
+          "cells": [
+            {
+              "text": "Autosomal dominant inheritance"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -180,10 +235,28 @@
       "kind": "ddx",
       "title": "Look-alike vascular syndromes",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Sturge-Weber syndrome", "cells": [{"text": "A single large segmental port-wine stain rather than multiple small capillary stains"}], "cite": "c1"},
-        {"parameter": "Sporadic isolated arteriovenous malformation", "cells": [{"text": "Lacks the multifocal small capillary malformations and family history of the syndrome"}], "cite": "c1"}
+        {
+          "parameter": "Sturge-Weber syndrome",
+          "cells": [
+            {
+              "text": "A single large segmental port-wine stain rather than multiple small capillary stains"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sporadic isolated arteriovenous malformation",
+          "cells": [
+            {
+              "text": "Lacks the multifocal small capillary malformations and family history of the syndrome"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -191,15 +264,95 @@
       "kind": "treatment",
       "title": "Management options in capillary malformation-AVM syndrome",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Genetic confirmation", "cells": [{"text": "RASA1 and EPHB4 testing"}, {"text": "Establishes the diagnosis"}], "cite": "c1"},
-        {"parameter": "Central nervous system screening", "cells": [{"text": "Brain and spine imaging for arteriovenous malformations given haemorrhage risk"}, {"text": "Screening"}], "cite": "c1"},
-        {"parameter": "Fast-flow localisation", "cells": [{"text": "Doppler ultrasound and MRI or MRA"}, {"text": "Diagnostic"}], "cite": "c1"},
-        {"parameter": "Symptomatic high-flow lesions", "cells": [{"text": "Embolisation or surgical resection by a vascular anomalies team"}, {"text": "Selected cases"}], "cite": "c1"},
-        {"parameter": "Pulsed dye laser", "cells": [{"text": "Cosmetically significant capillary stains"}, {"text": "Optional"}], "cite": "c1"},
-        {"parameter": "Cardiac review", "cells": [{"text": "Echocardiography if high-output effects from large shunts are suspected"}, {"text": "As indicated"}], "cite": "c1"},
-        {"parameter": "Family counselling", "cells": [{"text": "Cascade screening of at-risk relatives"}, {"text": "Autosomal dominant"}], "cite": "c1"}
+        {
+          "parameter": "Genetic confirmation",
+          "cells": [
+            {
+              "text": "RASA1 and EPHB4 testing"
+            },
+            {
+              "text": "Establishes the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Central nervous system screening",
+          "cells": [
+            {
+              "text": "Brain and spine imaging for arteriovenous malformations given haemorrhage risk"
+            },
+            {
+              "text": "Screening"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fast-flow localisation",
+          "cells": [
+            {
+              "text": "Doppler ultrasound and MRI or MRA"
+            },
+            {
+              "text": "Diagnostic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Symptomatic high-flow lesions",
+          "cells": [
+            {
+              "text": "Embolisation or surgical resection by a vascular anomalies team"
+            },
+            {
+              "text": "Selected cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pulsed dye laser",
+          "cells": [
+            {
+              "text": "Cosmetically significant capillary stains"
+            },
+            {
+              "text": "Optional"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cardiac review",
+          "cells": [
+            {
+              "text": "Echocardiography if high-output effects from large shunts are suspected"
+            },
+            {
+              "text": "As indicated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family counselling",
+          "cells": [
+            {
+              "text": "Cascade screening of at-risk relatives"
+            },
+            {
+              "text": "Autosomal dominant"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -209,24 +362,96 @@
       "title": "Diagnosis and management of capillary malformation-AVM syndrome",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Multiple small capillary stains with pale halos, sometimes with a family history", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: neurological symptoms, high-output cardiac failure, bleeding, or new bruit or thrill?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent brain and spine imaging; vascular anomalies team; cardiac review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "RASA1 and EPHB4 testing; Doppler and MRI or MRA for fast-flow lesions", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Pathogenic RASA1 or EPHB4 variant confirmed?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Surveillance including central nervous system screening; treat symptomatic AVMs; family screening", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Consider Sturge-Weber syndrome, sporadic AVM or hereditary haemorrhagic telangiectasia", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Good prognosis with cutaneous lesions only; intracranial AVMs carry serious risk", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Multiple small capillary stains with pale halos, sometimes with a family history",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: neurological symptoms, high-output cardiac failure, bleeding, or new bruit or thrill?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent brain and spine imaging; vascular anomalies team; cardiac review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "RASA1 and EPHB4 testing; Doppler and MRI or MRA for fast-flow lesions",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Pathogenic RASA1 or EPHB4 variant confirmed?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Surveillance including central nervous system screening; treat symptomatic AVMs; family screening",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Consider Sturge-Weber syndrome, sporadic AVM or hereditary haemorrhagic telangiectasia",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Good prognosis with cutaneous lesions only; intracranial AVMs carry serious risk",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

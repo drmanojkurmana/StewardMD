@@ -107,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of boutonniere deformity."
+    },
+    {
+      "id": "boutonniere_deformity-boutonnie-re-deformity-central-slip-disruption-total-management-assh-bssh-eular-ra-hand",
+      "title": "Boutonnière Deformity (Central Slip Disruption) Total Management (ASSH / BSSH / EULAR RA Hand)",
+      "page": "/kb/pathways/boutonnie-re-deformity-central-slip-disruption-total-management-assh-bssh-eular-ra-hand.html"
     }
   ],
   "tables": [
@@ -162,13 +167,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic findings in boutonniere deformity",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Elson test", "cells": [{"text": "Weak PIP extension and a rigid DIP when the PIP is flexed over an edge; acute central slip injury"}], "cite": "c1"},
-        {"parameter": "Plain radiographs", "cells": [{"text": "Dorsal avulsion fragment and the joint"}], "cite": "c1"},
-        {"parameter": "Serial clinical assessment", "cells": [{"text": "An evolving deformity over the days after injury"}], "cite": "c1"},
-        {"parameter": "Ultrasound or MRI of the central slip", "cells": [{"text": "Used when the diagnosis is unclear"}], "cite": "c1"},
-        {"parameter": "Inflammatory arthropathy screen", "cells": [{"text": "When the deformity is atraumatic"}], "cite": "c1"}
+        {
+          "parameter": "Elson test",
+          "cells": [
+            {
+              "text": "Weak PIP extension and a rigid DIP when the PIP is flexed over an edge; acute central slip injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plain radiographs",
+          "cells": [
+            {
+              "text": "Dorsal avulsion fragment and the joint"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serial clinical assessment",
+          "cells": [
+            {
+              "text": "An evolving deformity over the days after injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound or MRI of the central slip",
+          "cells": [
+            {
+              "text": "Used when the diagnosis is unclear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inflammatory arthropathy screen",
+          "cells": [
+            {
+              "text": "When the deformity is atraumatic"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -176,10 +223,28 @@
       "kind": "ddx",
       "title": "Look-alike finger deformities",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Pseudo-boutonniere (volar plate injury)", "cells": [{"text": "PIP flexion contracture without DIP hyperextension"}], "cite": "c1"},
-        {"parameter": "Rheumatoid or other inflammatory arthropathy", "cells": [{"text": "Synovitis causes attritional extensor rupture; screen for inflammatory disease"}], "cite": "c1"}
+        {
+          "parameter": "Pseudo-boutonniere (volar plate injury)",
+          "cells": [
+            {
+              "text": "PIP flexion contracture without DIP hyperextension"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rheumatoid or other inflammatory arthropathy",
+          "cells": [
+            {
+              "text": "Synovitis causes attritional extensor rupture; screen for inflammatory disease"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -187,15 +252,95 @@
       "kind": "treatment",
       "title": "Management options in boutonniere deformity",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "PIP extension splinting", "cells": [{"text": "PIP splinted in full extension, DIP left free"}, {"text": "For acute closed central slip injuries"}], "cite": "c1"},
-        {"parameter": "Hand therapy", "cells": [{"text": "Active and passive exercises to preserve DIP and PIP mobility"}, {"text": "Prevents contracture"}], "cite": "c1"},
-        {"parameter": "Operative repair", "cells": [{"text": "Central slip repair or reinsertion"}, {"text": "For open injuries or a displaced dorsal avulsion"}], "cite": "c1"},
-        {"parameter": "Disease-modifying therapy", "cells": [{"text": "Disease-modifying antirheumatic therapy to control synovitis"}, {"text": "When the deformity is attritional in rheumatoid arthritis"}], "cite": "c1"},
-        {"parameter": "Serial review", "cells": [{"text": "Serial review with the Elson test"}, {"text": "Detects an evolving deformity before it fixes"}], "cite": "c1"},
-        {"parameter": "Reconstruction", "cells": [{"text": "Lateral band relocation or tendon reconstruction"}, {"text": "For an established fixed deformity"}], "cite": "c1"},
-        {"parameter": "Hand surgery referral", "cells": [{"text": "Chronic, complex or rotationally significant injuries"}, {"text": "Specialist review"}], "cite": "c1"}
+        {
+          "parameter": "PIP extension splinting",
+          "cells": [
+            {
+              "text": "PIP splinted in full extension, DIP left free"
+            },
+            {
+              "text": "For acute closed central slip injuries"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand therapy",
+          "cells": [
+            {
+              "text": "Active and passive exercises to preserve DIP and PIP mobility"
+            },
+            {
+              "text": "Prevents contracture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Operative repair",
+          "cells": [
+            {
+              "text": "Central slip repair or reinsertion"
+            },
+            {
+              "text": "For open injuries or a displaced dorsal avulsion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Disease-modifying therapy",
+          "cells": [
+            {
+              "text": "Disease-modifying antirheumatic therapy to control synovitis"
+            },
+            {
+              "text": "When the deformity is attritional in rheumatoid arthritis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serial review",
+          "cells": [
+            {
+              "text": "Serial review with the Elson test"
+            },
+            {
+              "text": "Detects an evolving deformity before it fixes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Reconstruction",
+          "cells": [
+            {
+              "text": "Lateral band relocation or tendon reconstruction"
+            },
+            {
+              "text": "For an established fixed deformity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand surgery referral",
+          "cells": [
+            {
+              "text": "Chronic, complex or rotationally significant injuries"
+            },
+            {
+              "text": "Specialist review"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -205,26 +350,107 @@
       "title": "Diagnosis and management of boutonniere deformity",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Flexion injury at the PIP with pain; PIP extension weakens and DIP hyperextends over days", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: open laceration over the joint, displaced avulsion, or septic arthritis?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent hand surgery review; washout and central slip repair", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Elson test; radiographs for a dorsal avulsion fragment", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Elson test positive, with weak PIP extension and rigid DIP?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Splint the PIP in full extension with the DIP free; hand therapy", "cite": "c1"},
-        {"id": "n7", "type": "outcome", "text": "No: consider pseudo-boutonniere or an inflammatory arthropathy", "cite": "c1"},
-        {"id": "n8", "type": "action", "text": "Serial review for an evolving deformity", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Good results when treated early; a fixed deformity is harder to correct", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Flexion injury at the PIP with pain; PIP extension weakens and DIP hyperextends over days",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: open laceration over the joint, displaced avulsion, or septic arthritis?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent hand surgery review; washout and central slip repair",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Elson test; radiographs for a dorsal avulsion fragment",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Elson test positive, with weak PIP extension and rigid DIP?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Splint the PIP in full extension with the DIP free; hand therapy",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "outcome",
+          "text": "No: consider pseudo-boutonniere or an inflammatory arthropathy",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "action",
+          "text": "Serial review for an evolving deformity",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Good results when treated early; a fixed deformity is harder to correct",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n5", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"},
-        {"from": "n8", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n8",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]

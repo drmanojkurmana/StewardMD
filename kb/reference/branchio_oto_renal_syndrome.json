@@ -108,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of branchio-oto-renal syndrome."
+    },
+    {
+      "id": "branchio_oto_renal_syndrome-branchio-oto-renal-bor-syndrome-eya1-six1-six5-total-management-kdigo-genereviews-ent",
+      "title": "Branchio-Oto-Renal (BOR) Syndrome (EYA1 / SIX1 / SIX5) Total Management (KDIGO / GeneReviews / ENT)",
+      "page": "/kb/pathways/branchio-oto-renal-bor-syndrome-eya1-six1-six5-total-management-kdigo-genereviews-ent.html"
     }
   ],
   "tables": [
@@ -163,13 +168,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in branchio-oto-renal syndrome",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Audiometry", "cells": [{"text": "Type and severity of hearing loss: sensorineural, conductive or mixed"}], "cite": "c1"},
-        {"parameter": "Renal ultrasound and further renal imaging", "cells": [{"text": "Dysplasia, agenesis or collecting-system anomalies"}], "cite": "c1"},
-        {"parameter": "High-resolution CT or MRI of the temporal bones", "cells": [{"text": "Inner-ear malformation, such as cochlear hypoplasia"}], "cite": "c1"},
-        {"parameter": "Clinical examination", "cells": [{"text": "Branchial fistulae, sinuses, cysts and preauricular pits"}], "cite": "c1"},
-        {"parameter": "EYA1 and related gene testing", "cells": [{"text": "Molecular confirmation; family screening"}], "cite": "c1"}
+        {
+          "parameter": "Audiometry",
+          "cells": [
+            {
+              "text": "Type and severity of hearing loss: sensorineural, conductive or mixed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal ultrasound and further renal imaging",
+          "cells": [
+            {
+              "text": "Dysplasia, agenesis or collecting-system anomalies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High-resolution CT or MRI of the temporal bones",
+          "cells": [
+            {
+              "text": "Inner-ear malformation, such as cochlear hypoplasia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Branchial fistulae, sinuses, cysts and preauricular pits"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EYA1 and related gene testing",
+          "cells": [
+            {
+              "text": "Molecular confirmation; family screening"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -177,15 +224,95 @@
       "kind": "treatment",
       "title": "Management options in branchio-oto-renal syndrome",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Hearing rehabilitation", "cells": [{"text": "Amplification or cochlear implantation; surgery for any conductive component"}, {"text": "Hearing loss"}], "cite": "c1"},
-        {"parameter": "Surgical excision", "cells": [{"text": "Symptomatic branchial fistulae, sinuses and cysts"}, {"text": "When symptomatic"}], "cite": "c1"},
-        {"parameter": "Renal surveillance", "cells": [{"text": "Monitor renal function and imaging; renal replacement therapy or transplantation for progressive failure"}, {"text": "Prognosis driver"}], "cite": "c1"},
-        {"parameter": "Temporal-bone monitoring", "cells": [{"text": "Monitor inner-ear malformations such as cochlear hypoplasia"}, {"text": "Informs rehabilitation"}], "cite": "c1"},
-        {"parameter": "Speech and educational support", "cells": [{"text": "Speech, language and educational support for children with hearing loss"}, {"text": "Children"}], "cite": "c1"},
-        {"parameter": "Multidisciplinary follow-up", "cells": [{"text": "Otology, nephrology and clinical genetics"}, {"text": "Coordinated care"}], "cite": "c1"},
-        {"parameter": "Genetic counselling", "cells": [{"text": "Autosomal dominant inheritance; family screening for EYA1 and related genes"}, {"text": "Family screening"}], "cite": "c1"}
+        {
+          "parameter": "Hearing rehabilitation",
+          "cells": [
+            {
+              "text": "Amplification or cochlear implantation; surgery for any conductive component"
+            },
+            {
+              "text": "Hearing loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical excision",
+          "cells": [
+            {
+              "text": "Symptomatic branchial fistulae, sinuses and cysts"
+            },
+            {
+              "text": "When symptomatic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal surveillance",
+          "cells": [
+            {
+              "text": "Monitor renal function and imaging; renal replacement therapy or transplantation for progressive failure"
+            },
+            {
+              "text": "Prognosis driver"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Temporal-bone monitoring",
+          "cells": [
+            {
+              "text": "Monitor inner-ear malformations such as cochlear hypoplasia"
+            },
+            {
+              "text": "Informs rehabilitation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Speech and educational support",
+          "cells": [
+            {
+              "text": "Speech, language and educational support for children with hearing loss"
+            },
+            {
+              "text": "Children"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Multidisciplinary follow-up",
+          "cells": [
+            {
+              "text": "Otology, nephrology and clinical genetics"
+            },
+            {
+              "text": "Coordinated care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Autosomal dominant inheritance; family screening for EYA1 and related genes"
+            },
+            {
+              "text": "Family screening"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -195,26 +322,107 @@
       "title": "Diagnosis and management of branchio-oto-renal syndrome",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Preauricular pit, branchial fistula or hearing loss with ear or renal anomaly", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: renal impairment, solitary kidney, progressive hearing loss in a child, or recurrent branchial infection?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: nephrology input and urgent audiology; treat infected branchial tract", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Audiometry; renal ultrasound; temporal-bone CT or MRI; clinical review of branchial lesions", "cite": "c1"},
-        {"id": "n5", "type": "action", "text": "EYA1 and related gene testing with family screening", "cite": "c1"},
-        {"id": "n6", "type": "decision", "text": "Pathogenic variant identified?", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Hearing rehabilitation, renal surveillance, excision of symptomatic tracts, genetic counselling", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "No: consider isolated branchial or preauricular anomaly, CHARGE, or other syndromic hearing loss", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Prognosis set mainly by renal involvement, from clinically silent to end-stage failure", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Preauricular pit, branchial fistula or hearing loss with ear or renal anomaly",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: renal impairment, solitary kidney, progressive hearing loss in a child, or recurrent branchial infection?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: nephrology input and urgent audiology; treat infected branchial tract",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Audiometry; renal ultrasound; temporal-bone CT or MRI; clinical review of branchial lesions",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "action",
+          "text": "EYA1 and related gene testing with family screening",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "decision",
+          "text": "Pathogenic variant identified?",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Hearing rehabilitation, renal surveillance, excision of symptomatic tracts, genetic counselling",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "No: consider isolated branchial or preauricular anomaly, CHARGE, or other syndromic hearing loss",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Prognosis set mainly by renal involvement, from clinically silent to end-stage failure",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Next"},
-        {"from": "n6", "to": "n7", "label": "Yes"},
-        {"from": "n6", "to": "n8", "label": "No"},
-        {"from": "n7", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Next"
+        },
+        {
+          "from": "n6",
+          "to": "n7",
+          "label": "Yes"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "No"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]
