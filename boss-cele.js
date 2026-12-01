@@ -138,6 +138,7 @@
     if (still) { hero(); ended(); return true; }
 
     var v = el.querySelector("video");
+    try { v.defaultPlaybackRate = v.playbackRate = 2; } catch (e) {}   // owner 2026-12-01: every video at 2x (hero and beats are on the video clock)
     el.querySelector(".bc-skip").addEventListener("click", close);
     el.querySelector(".bc-snd").addEventListener("click", function () { v.muted = false; el.classList.remove("muted"); try { v.play(); } catch (e) {} });
     var failed = false;
@@ -152,7 +153,7 @@
     // a strong haptic on each hit of the clip (haptics.js follow; beats from tools/mascot/beats.py), the burst at the hero pose
     try { if (window.SMD_HAPTICS && window.SMD_HAPTICS.follow) window.SMD_HAPTICS.follow(v, clip.beats); } catch (e) {}
     // Belt and braces: the words and the burst land even if timeupdate is slow, and a stalled clip still ends.
-    rec.heroT = setTimeout(hero, (clip.hero + 0.8) * 1000);
+    rec.heroT = setTimeout(hero, (clip.hero / 2 + 0.8) * 1000);
     rec.endT = setTimeout(ended, 14000);
     return true;
   }

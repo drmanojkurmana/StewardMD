@@ -225,7 +225,7 @@
       w.className = "pmp-cine"; w.setAttribute("aria-hidden", "true");
       // a film with its own sound plays it (the WebViews allow it: Capacitor sets no user-gesture rule for media)
       v.muted = !fm.sound; if (!fm.sound) v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.playsInline = true;
-      v.preload = "auto"; v.src = u; w.appendChild(v);
+      v.preload = "auto"; v.src = u; v.defaultPlaybackRate = v.playbackRate = 2; w.appendChild(v);   // owner 2026-12-01: every video at 2x
       var gl = null, draw = null;
       if (fm.stacked) { v.className = "pmp-src"; var cv = D.createElement("canvas"); w.appendChild(cv); gl = stackGL(cv, fm); if (!gl) { G.URL.revokeObjectURL(u); return fail(); } draw = gl.draw; }
       D.body.appendChild(w); D.documentElement.classList.add("pmp-cine-on");
