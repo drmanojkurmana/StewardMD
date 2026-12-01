@@ -7321,6 +7321,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // Diagnostics: when smd_maik_perf="1" (Settings › Interface › "AI response timing"), MaiK prints
     // first-token + full-answer time under each answer so real-device / native TTFT is readable.
     function maikPerfOn() { try { return localStorage.getItem("smd_maik_perf") === "1"; } catch (e) { return false; } }
+    function maikDiagOn() { try { return localStorage.getItem("smd_maik_diag") === "1"; } catch (e) { return false; } }
     function maikNow() { try { return (window.performance && performance.now) ? performance.now() : Date.now(); } catch (e) { return Date.now(); } }
     // MaiK V2 — retrieval-first KB brain. Default ON; ?kb=0 (or smd_maik_kb=0) forces the legacy
     // Gemini-first path. Independent of account/sign-in — the KB answer is composed locally.
@@ -8420,6 +8421,20 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           try { think.innerHTML = maikBufferHTML(s[1], "maik-thinking"); scroll(); } catch (e) {}
         }, s[0]));
       });
+      // Offline MaiK says whether it is reading the book or answering from memory (owner 2026-11-30).
+      var _bookStatus = function (ev) {
+        var d = (ev && ev.detail) || {};
+        if (_maikDone || _streamStarted) { window.removeEventListener("maik:local-status", _bookStatus); return; }
+        var t = d.stage === "searching" ? "MaiK is going through your offline book"
+          : d.stage === "grounded" ? (d.passages ? "Found " + d.passages + " passage" + (d.passages === 1 ? "" : "s") + " in your " + (d.guide ? "guidelines and textbooks" : "offline book") + ". Writing the answer"
+            : "Nothing on this in your offline book. MaiK is answering from its own knowledge")
+          : d.stage === "memory" ? (d.off ? "Book is off in Settings. MaiK is answering from its own knowledge" : "This model does not read the book. Answering from its own knowledge") : "";
+        if (!t) return;
+        _clearStages();   // the book status replaces the timed reassurance lines
+        try { think.innerHTML = maikBufferHTML(t, "maik-thinking"); scroll(); } catch (e) {}
+      };
+      window.addEventListener("maik:local-status", _bookStatus);
+      setTimeout(function () { window.removeEventListener("maik:local-status", _bookStatus); }, 180000);
       _armTO();
       // Native only (web is already fast). Resumed in the cleanup below + a 25s safety timer, so
       // Firestore is never left offline even if the chain dies. buildPackage uses the on-device KB
@@ -8749,7 +8764,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               var acts = document.createElement("span"); acts.className = "maik-acts";
               acts.appendChild(act("Copy", function () {
                 var txt = "";
-                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
+                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
                 var okMsg = function () { try { toast("Copied"); } catch (e) {} };
                 try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(okMsg, okMsg); else okMsg(); } catch (e) { okMsg(); }
               }));
@@ -8846,6 +8861,20 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
                     ((r && r.grounding && r.grounding.removed && r.grounding.removed.length) ? " · " + r.grounding.removed.length + " unsupported statement" + (r.grounding.removed.length === 1 ? "" : "s") + " left out" : "");
                   _h.appendChild(el);
                   try { console.debug("[MaiK TTFT]", { ttft_s: ttft, total_s: total, mode: r && r.mode }); } catch (e) {}
+                }
+              } catch (e) {}
+              try {
+                if (maikDiagOn() && r && !r.error && r.engine === "local") {
+                  var _dg = r.diag || (window.SMD_MAIK_LOCAL && SMD_MAIK_LOCAL.lastDiag && SMD_MAIK_LOCAL.lastDiag());
+                  var _ds = (_dg && window.SMD_MAIK_LOCAL && SMD_MAIK_LOCAL.formatDiag) ? SMD_MAIK_LOCAL.formatDiag(_dg) : "";
+                  if (_ds) {
+                    var _de = document.createElement("div");
+                    _de.className = "maik-diag";
+                    _de.style.cssText = "margin-top:6px;font:500 11px/1.4 var(--sans,system-ui);color:var(--mk-mut,var(--slate-soft,#5a7184));opacity:.85";
+                    _de.textContent = _ds;
+                    _h.appendChild(_de);
+                    try { scroll(); } catch (e) {}
+                  }
                 }
               } catch (e) {}
             }).catch(function (eGen) {
@@ -9204,7 +9233,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * Yes / No / Create prescription did nothing. Rebuild both from what is on screen. Chips that
      * resend a question and figure cards are delegated (see the body click listener) instead. */
     function maikAnswerText(host) {
-      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-figs,.maik-fus"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
+      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
     }
     // "Save" on an answer: an inline topic field (existing topics offered through a native datalist),
     // then the answer is stored without its buttons and chips (sources and figures stay).
@@ -9227,7 +9256,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       function save() {
         var t = inp.value.replace(/\s+/g, " ").trim() || "Saved";
         var cl = host.cloneNode(true);
-        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-attr,.maik-save-row,button"), function (x) { x.remove(); });
+        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-save-row,button"), function (x) { x.remove(); });
         var list = maikSavedLoad();
         list.unshift({ id: "s" + Date.now().toString(36), topic: t, q: String(q || "").slice(0, 500), html: cl.innerHTML, ts: Date.now() });
         if (!maikSavedStore(list)) { try { toast("Couldn’t save: this device’s storage is full."); } catch (e) {} return; }
@@ -9363,7 +9392,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         // Export carries the clinical text only: chips, buttons, feedback, perf line, figure strip,
         // sources and the per-bubble disclaimer are UI (owner PDF export, 2026-09-19, read
         // "Know more →℞ Create prescription ... CopyRegenerateEditYesNo⏱ first token 7.2s").
-        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-know,.maik-more,.maik-perf,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
+        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
         var t = maikBubbleText(el);
         if (!t) return;
         out.push(who + ": " + t);

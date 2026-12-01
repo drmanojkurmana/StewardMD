@@ -63,7 +63,8 @@ function walk(o, ref, dataKeys) {
   const out = {};
   for (const k of Object.keys(o)) {
     const v = o[k];
-    if (dataKeys && PAGE_KEY.test(k) && !isPathwayChapters(k, v) && !(v && typeof v === "object" && !Array.isArray(v))) {
+    // a pathway row's `page` is the in-app diagram path (/kb/pathways/x.html), not a textbook page number
+    if (dataKeys && PAGE_KEY.test(k) && !isPathwayChapters(k, v) && !(k === "page" && typeof v === "string" && /^\/kb\/pathways\/[\w.-]+\.html$/.test(v)) &&!(v && typeof v === "object" && !Array.isArray(v))) {
       out[k] = typeof v === "number" ? null : Array.isArray(v) ? [] : typeof v === "string" ? "" : v;
       continue;
     }

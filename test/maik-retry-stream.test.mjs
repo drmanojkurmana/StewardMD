@@ -64,16 +64,13 @@ test("T57: a no-coverage retry detaches the first attempt; its text never reappe
   assert.equal(r.grounded, false, "the no-coverage retry is deliberately ungrounded");
 });
 
-test("T57: the regenerate reuses the first attempt's passages (no second retrieval) and is claim-checked", async () => {
+test("one answer (owner 2026-11-30): an answer the book does not support is NOT regenerated; it is shown once, labelled", async () => {
   const e = engine([["- Warfarin is the drug of choice.", "\n", "Verify against local protocol."], GOOD]);
   const r = await e.L.answer(Q, { pack: "maik-lite" }, () => {});
-  assert.equal(e.calls.generate.length, 2, "one regenerate");
-  assert.equal(e.calls.search, 1, "retrieval ran once; the regenerate did not search a stripped package");
-  assert.match(e.calls.generate[1].prompt, /Reference material from the StewardMD Knowledge Base:\n\[1\]/);
-  assert.match(e.calls.generate[1].prompt, /State only the drugs, doses and figures that appear in the reference material/);
-  assert.equal(r.checked, true);
-  assert.match(r.text, /\[1\]/);
-  assert.match(r.text, /Source: StewardMD Knowledge Base/);
+  assert.equal(e.calls.generate.length, 1, "never a second answer");
+  assert.equal(e.calls.search, 1);
+  assert.match(r.text, /^From MaiK's own knowledge \(not in your offline book\):/);
+  assert.match(r.text.replace(/\*\*/g, ""), /Warfarin is the drug of choice/);
 });
 
 test("T57: the blank-answer retry is grounded and checked, not a bare ungrounded answer", async () => {
@@ -94,7 +91,9 @@ test("T56: a completed line the check removes is never painted as settled; a sup
   await e.L.answer(Q, { pack: "maik-lite" }, (t) => seen.push(t));
   const afterWarfarinLine = seen.findIndex((t) => /Verify against/.test(t));
   assert.ok(afterWarfarinLine > 0);
-  assert.ok(seen.slice(afterWarfarinLine).every((t) => !/Warfarin/.test(t)), "once its line is complete, the unsupported line is gone: " + JSON.stringify(seen));
+  // Once its line is complete, the unsupported line moves under the own-knowledge heading (owner 2026-11-30): never in the
+  // book-backed part of what is on screen.
+  assert.ok(seen.slice(afterWarfarinLine).every((t) => !/Warfarin/.test(t.split("From MaiK's own knowledge")[0])), "unsupported line outside its heading: " + JSON.stringify(seen));
   assert.ok(seen.some((t) => /^Amlodipine 5 to 10 mg once daily is first line for hypertension\. \[1\]/.test(t)), "a complete supported line is shown in its checked form");
   assert.ok(seen.some((t) => /- Warfarin$/.test(t)), "the line being written is shown raw at the end, where the caret is");
 });

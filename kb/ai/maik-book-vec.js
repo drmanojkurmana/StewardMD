@@ -23,8 +23,14 @@
   "use strict";
 
   var FLAG = "smd_maik_book_vec";
-  var BASE = "https://models.stewardmd.in/maik/maik-lite-kb-onco1.vec-q8";
-  var META_SHA = "25a4558667efe3a8";      // first 16 hex of the uploaded .i8 sha256 (staleness key)
+  /* One vector file per book (2026-11-30: guide1 added). Picked from the KB store's active book at call time. */
+  var VEC = {
+    onco1: { base: "https://models.stewardmd.in/maik/maik-lite-kb-onco1.vec-q8", sha: "25a4558667efe3a8" },
+    guide1: { base: "https://models.stewardmd.in/maik/maik-kb-guide1.vec-q8", sha: "12e012f9a9d21af2" }
+  };
+  function kbStore() { return g().SMD_MAIK_KB_STORE || null; }
+  function guideBook() { var K = kbStore(); return !!(K && K.GUIDE); }
+  function cfg() { return guideBook() ? VEC.guide1 : VEC.onco1; }
   var DIMS = 768;
   var POOL = 30;                          // dense candidates fused with the keyword pool
   var RRF_K = 60;
@@ -33,7 +39,8 @@
 
   function g() { return (typeof window !== "undefined") ? window : (typeof self !== "undefined" ? self : {}); }
   function lget(k) { try { return g().localStorage.getItem(k); } catch (e) { return null; } }
-  function flagOn() { return lget(FLAG) === "1"; }
+  // The guideline book is built to be searched by meaning, so it needs no separate switch.
+  function flagOn() { return guideBook() || lget(FLAG) === "1"; }
   function embedder() { var E = g().SMD_EMBED_LOCAL; return (E && E.packReady && E.packReady() && E.embedAvailable && E.embedAvailable()) ? E : null; }
 
   var _meta = null, _vec = null, _p = null;
@@ -44,7 +51,7 @@
   function emit() { _subs.slice().forEach(function (fn) { try { fn(_st); } catch (e) {} }); }
   function subscribe(fn) { _subs.push(fn); return function () { _subs = _subs.filter(function (f) { return f !== fn; }); }; }
   function state() { return _st; }
-  function downloaded() { return lget(MARK) === META_SHA; }
+  function downloaded() { return lget(MARK) === cfg().sha; }
   function readWithProgress(r, total) {
     if (!r.body || !r.body.getReader || !total) return r.arrayBuffer();
     var reader = r.body.getReader(), buf = new Uint8Array(total), got = 0;
@@ -87,6 +94,7 @@
     var fx = (opt && opt.fetch) || g().fetch;
     if (typeof fx !== "function") return Promise.reject(new Error("no fetch"));
     var kbSha = (opt && opt.bookSha) || (g().SMD_MAIK_KB_STORE && g().SMD_MAIK_KB_STORE.SHA256);
+    var C = cfg(), BASE = C.base, META_SHA = C.sha;
     _p = fx(BASE + ".json").then(function (r) { if (!r.ok) throw new Error("meta " + r.status); return r.json(); })
       .then(function (m) {
         if (!m || m.dims !== DIMS || !(m.scale > 0) || !m.rows) throw new Error("bad meta");
@@ -126,7 +134,8 @@
       s[i] = acc / meta.scale;
     }
     var idx = [];
-    for (i = 0; i < n; i++) if (!rows || (rows[i] && String(rows[i].text || "").length >= MIN_ROW_CHARS)) idx.push(i);
+    // rows: the JS book's rows, or the native book's rowOk(i) (no rows in memory there)
+    for (i = 0; i < n; i++) if (!rows || (typeof rows === "function" ? rows(i) : (rows[i] && String(rows[i].text || "").length >= MIN_ROW_CHARS))) idx.push(i);
     idx.sort(function (a, b) { return s[b] - s[a]; });
     var out = [];
     for (i = 0; i < Math.min(k, idx.length); i++) out.push([s[idx[i]], idx[i]]);
@@ -145,6 +154,13 @@
         return topRowsFor(qv, x.vec, x.meta, k || POOL, rows);
       });
     }).catch(function () { return null; });
+  }
+
+  /** The question's embedding only (the native book searches the vectors itself, kb/ai/maik-book-native.js). */
+  function queryVec(question, opt) {
+    if (!available() && !(opt && opt.force)) return Promise.resolve(null);
+    var E = (opt && opt.embedder) || embedder();
+    return E.embedText(String(question || "")).then(function (qv) { return (qv && qv.length === DIMS) ? qv : null; }, function () { return null; });
   }
 
   /** Reciprocal-rank fusion of the keyword pool and the dense pool, in Book.search's [score, row]
@@ -166,5 +182,5 @@
 
   return { FLAG: FLAG, DIMS: DIMS, POOL: POOL, BYTES: 55385 * DIMS, available: available, load: load, topRows: topRows,
            state: state, subscribe: subscribe, downloaded: downloaded,
-           topRowsFor: topRowsFor, fuse: fuse, reset: reset };
+           topRowsFor: topRowsFor, queryVec: queryVec, fuse: fuse, reset: reset };
 });

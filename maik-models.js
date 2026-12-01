@@ -190,11 +190,20 @@
    * URLs are pinned to a Hugging Face COMMIT, not "main", so a file can never change under its hash.
    * Weights sha256 = the HF lfs oid; every small file was downloaded at that commit and hashed
    * (2026-09-28). tokenizer.json's own hash matched its lfs oid, which checks the method.
-   * Only MAiK Prime has an MLX build: the 8.62 GB MAiK Max 2 one was dropped by the owner. */
+   * MAiK Prime, MAiK Clinical and MAiK Clinical Compact have MLX builds; the 8.62 GB MAiK Max 2 one was dropped by the owner. */
   var MLX_TB8 = HF + "/prism-ml/Ternary-Bonsai-8B-mlx-2bit/resolve/9260b24298e4211e804663e9f519962cf59f34be/";
+  var MLX_CLINICAL = R2 + "/clinical-mlx-4bit/";
   function mlxF(base, prefix, file, bytes, sha) {
     return { file: file, name: prefix + "--" + file, url: base + file + "?download=true", bytes: bytes, sha256: sha };
   }
+  var MLX_CLINICAL_FILES = [
+    mlxF(MLX_CLINICAL, "clinical-mlx", "config.json", 12059, "097334177be47b904d8435158c0177ef6132c199812d58fb550540009307e4ff"),
+    mlxF(MLX_CLINICAL, "clinical-mlx", "tokenizer.json", 33384567, "daab2354f8a74e70d70b4d1f804939b68a8c9624dd06cb7858e52dd8970e9726"),
+    mlxF(MLX_CLINICAL, "clinical-mlx", "tokenizer_config.json", 753, "7061e5e809451014f0d11647e8d3c5d5e526f763a02228a2476abf6e66e56f8f"),
+    mlxF(MLX_CLINICAL, "clinical-mlx", "chat_template.jinja", 1638, "42245274a9e05c6a52192104f7ef21575c5bf2f60e8506af3874cbed669dd150"),
+    mlxF(MLX_CLINICAL, "clinical-mlx", "model.safetensors.index.json", 65938, "2238c19de63910f2f9d9bb8ca874bc57a686e9f0da392597dbfd43a4d32dba6b"),
+    mlxF(MLX_CLINICAL, "clinical-mlx", "model.safetensors", 2641460867, "5620b4d172163c7caeb3034c7c1afb607a906763a0b5a3b2014e216752d3e105")
+  ];
   var PACKS = {
     /* FLAGSHIP: StewardMD's OWN model (weights replaced 2026-08-31; the pack previously pointed at
      * the upstream MedPsy 1.7B base). This is our LoRA fine-tune of that base, trained on the
@@ -278,6 +287,72 @@
         bytes: 851252224,    // exact, HuggingFace paths-info
         sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
       }
+    },
+    /* MAiK Clinical (2026-11-30): StewardMD's own fine-tune of MedGemma 1.5 4B (plan v2.4 stage 5, checkpoint 544 of run full2,
+     * LoRA merged into the base, GGUF with a medical importance matrix). Clean benchmark 63.8% vs base 62.2% (p=0.001), no
+     * significant loss on any test; ruler lookup-off 57.0 vs base 56.0. Like every 4B model it still makes confident closed-book
+     * slips (2026-11-30 smoke test: wrong malaria first-line, wrong mitral INR range), so answers stay grounded and checked against
+     * the Knowledge Base exactly as for MxCore. Weights are ours, so they live on OUR R2 bucket (models.stewardmd.in), never HF.
+     * Vision: the fine-tune never touched the vision tower, so the base MedGemma projector is reused unchanged.
+     * A Q4_K_M build for 6 GB phones is already on R2 (maik/maik-medgemma-ck544-Q4_K_M.gguf, 2489894048 bytes, sha256
+     * 8d0513aebfa2901d2241ae17dc6b2737bd6819d11a3e651c0368711d1cfd153b) and is offered TEXT-ONLY as maik-clinical-compact: with a projector, being 928 bytes smaller than
+     * MxCore it would silently become every user's "smallest pack that can see" (test/maik-policy.test.mjs). */
+    "maik-clinical": {
+      label: "MAiK Clinical",
+      actual: "MaiK Clinical 4B (StewardMD fine-tune of MedGemma 1.5 4B, Q5_K_M)",
+      draft: DRAFT_GEMMA3,
+      tier: 1,
+      own: true,
+      note: "StewardMD's own fine-tune of MedGemma 1.5 4B. Higher exam accuracy than MxCore, answers checked against the Knowledge Base. Testing build.",
+      guide: {
+        speed: 2, medical: 3, general: 1,
+        bestFor: "Clinical and exam questions when you want the most accurate 4B pack.",
+        why: "MedGemma 1.5 4B tuned by StewardMD on exam reasoning and guideline passages, held at higher precision.",
+        pick: "Testing build: compare it with MxCore on your own questions. Expect 30 to 50 seconds per answer. Check figures against the Knowledge Base."
+      },
+      nCtx: 4096,
+      nPredict: 512,
+      files: [{
+        name: "maik-medgemma-ck544-Q5_K_M.gguf",
+        url: R2 + "/maik-medgemma-ck544-Q5_K_M.gguf",
+        bytes: 2829698208,   // exact
+        sha256: "d972947ac9fa887065a4fa8a40a900655d12b49f773d052f8951caa7ab053753"   // VERIFIED against the complete file before upload
+      }],
+      vision: {
+        name: "mmproj-medgemma-1.5-4b-F16.gguf",
+        url: HF + "/unsloth/medgemma-1.5-4b-it-GGUF/resolve/main/mmproj-F16.gguf?download=true",
+        bytes: 851252224,
+        sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
+      },
+      /* MLX build for iPhone (flag smd_maik_mlx): same ck544 weights, MLX mixed_4_6 + 8-bit embeddings,
+       * text-only (vision questions stay on llama.cpp). Hosted on our R2 bucket (models.stewardmd.in). */
+      mlx: MLX_CLINICAL_FILES
+    },
+    /* MAiK Clinical Compact: the same fine-tune at Q4_K_M, TEXT-ONLY on purpose. With a projector it would be 928 bytes smaller
+     * than MxCore and silently become every user's "smallest pack that can see" (test/maik-policy.test.mjs). Faster option. */
+    "maik-clinical-compact": {
+      label: "MAiK Clinical Compact",
+      actual: "MaiK Clinical 4B (StewardMD fine-tune of MedGemma 1.5 4B, Q4_K_M)",
+      draft: DRAFT_GEMMA3,
+      tier: 1,
+      own: true,
+      note: "MAiK Clinical at Q4: smaller and faster, slightly more numeric slips, text only. Checked against the Knowledge Base. Testing build.",
+      guide: {
+        speed: 3, medical: 3, general: 1,
+        bestFor: "MAiK Clinical when you want quicker answers or have less memory.",
+        why: "The same StewardMD fine-tune stored at Q4, so it loads and answers faster.",
+        pick: "Testing build: choose this for speed. Text only; use MAiK Clinical or MxCore to read photos."
+      },
+      nCtx: 4096,
+      nPredict: 512,
+      files: [{
+        name: "maik-medgemma-ck544-Q4_K_M.gguf",
+        url: R2 + "/maik-medgemma-ck544-Q4_K_M.gguf",
+        bytes: 2489894048,   // exact
+        sha256: "8d0513aebfa2901d2241ae17dc6b2737bd6819d11a3e651c0368711d1cfd153b"   // VERIFIED against the public download
+      }],
+      /* Same ck544 weights as MAiK Clinical: shares MLX_CLINICAL_FILES and Clinical's sub-pack IDs so one download serves both. */
+      mlx: MLX_CLINICAL_FILES
     },
     "maik-neural": {
       // LABS (audit T27, 2026-09-25): still downloadable, shown under the picker's collapsed "Labs"
@@ -564,6 +639,8 @@
   var CAPS = {
     "maik-lite":         { medical: true,  kb: true,  json: 2, reasoning: 1, ramGB: 6,  kvGBat4k: 0.47, lang: [] },
     "maik-mxcore":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
+    "maik-clinical":     { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
+    "maik-clinical-compact": { medical: true, kb: true, json: 2, reasoning: 2, ramGB: 6, kvGBat4k: 0.55, lang: [] },
     "maik-neural":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-horizon":      { medical: false, kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [],
                            warn8: "On an 8 GB phone this pack needs the increased-memory entitlement and is unloaded whenever you switch apps." },
@@ -790,13 +867,23 @@
   }
   /** The Labs switch. Off leaves any downloaded MLX files in place (Remove deletes them). */
   function setMlxEnabled(on) { if (on) lset(MLX_FLAG, "1"); else lrem(MLX_FLAG); return mlxEnabled(); }
+  /** Canonical pack id whose MLX sub-packs ("<owner>#mlx:<file>") hold install/download state.
+   *  Packs sharing the same MLX file array (Clinical and Clinical Compact) resolve to the first pack
+   *  so one download is shared on disk and in localStorage without pulling 2.6 GB twice. */
+  function mlxOwnerId(id) {
+    var base = baseIdOf(id), p = PACKS[base];
+    if (!p || !p.mlx) return base;
+    var ks = Object.keys(PACKS);
+    for (var i = 0; i < ks.length; i++) if (PACKS[ks[i]].mlx === p.mlx) return ks[i];
+    return base;
+  }
   function mlxFiles(id) { var p = PACKS[baseIdOf(id)]; return (p && p.mlx) || []; }
   function hasMlx(id) { return mlxFiles(id).length > 0; }
   /** One sub-pack id per MLX file, weights LAST so the small files are in place before the long one. */
   function mlxIdsOf(id) {
-    var base = baseIdOf(id);
-    return mlxFiles(base).slice().sort(function (a, b) { return (a.bytes || 0) - (b.bytes || 0); })
-      .map(function (f) { return base + MLX_MARK + f.file; });
+    var owner = mlxOwnerId(id);
+    return mlxFiles(owner).slice().sort(function (a, b) { return (a.bytes || 0) - (b.bytes || 0); })
+      .map(function (f) { return owner + MLX_MARK + f.file; });
   }
   /** The weights sub-pack: the one that takes the time, so the UI shows its progress. */
   function mlxMainIdOf(id) { var ids = mlxIdsOf(id); return ids.length ? ids[ids.length - 1] : ""; }
@@ -808,18 +895,18 @@
   /** MLX answers for this pack only when the flag is on, on iOS, and every file is verified on disk. */
   function mlxReady(id) { return mlxEnabled() && hasMlx(id) && mlxInstalledCached(id); }
   /** Download every missing MLX file, one after another through the ordinary queue. */
-  var _mlxBusy = {};   // base id -> true while ensureMlx() is walking its files
+  var _mlxBusy = {};   // owner id -> true while ensureMlx() is walking its files
   function ensureMlx(id) {
-    var base = baseIdOf(id);
-    if (!hasMlx(base)) return Promise.reject(new Error("no MLX build for: " + id));
-    if (_mlxBusy[base]) return Promise.reject(new Error("already downloading"));
-    _mlxBusy[base] = true;
-    var done = function () { delete _mlxBusy[base]; emit(mlxMainIdOf(base)); };
-    return mlxIdsOf(base).reduce(function (chain, sid) {
+    var owner = mlxOwnerId(id);
+    if (!hasMlx(owner)) return Promise.reject(new Error("no MLX build for: " + id));
+    if (_mlxBusy[owner]) return Promise.reject(new Error("already downloading"));
+    _mlxBusy[owner] = true;
+    var done = function () { delete _mlxBusy[owner]; emit(mlxMainIdOf(owner)); };
+    return mlxIdsOf(owner).reduce(function (chain, sid) {
       return chain.then(function () { return installedCached(sid) ? null : ensure(sid, null); });
     }, Promise.resolve()).then(function () { done(); return { installed: true }; }, function (e) { done(); throw e; });
   }
-  function mlxBusy(id) { return !!_mlxBusy[baseIdOf(id)]; }
+  function mlxBusy(id) { return !!_mlxBusy[mlxOwnerId(id)]; }
   function removeMlx(id) {
     return mlxIdsOf(id).reduce(function (chain, sid) {
       return chain.then(function () { return remove(sid).catch(function () {}); });
@@ -827,10 +914,10 @@
   }
   /** { files: { "config.json": "/abs/path", ... } } for the capacitor-mlx plugin's load(). */
   function mlxPaths(id) {
-    var base = baseIdOf(id), out = {};
-    return mlxFiles(base).reduce(function (chain, f) {
+    var owner = mlxOwnerId(id), out = {};
+    return mlxFiles(owner).reduce(function (chain, f) {
       return chain.then(function () {
-        return pathFor(base + MLX_MARK + f.file).then(function (p) {
+        return pathFor(owner + MLX_MARK + f.file).then(function (p) {
           if (!p) throw new Error("MLX file missing: " + f.file);
           out[f.file] = p;
         });
@@ -917,7 +1004,9 @@
     Object.keys(PACKS).forEach(function (b) { if (PACKS[b].vision) ids.push(b + VISION_SUFFIX); });
     ids.push(EMBED_ID);   // the 210 MB search pack resumes the same way a chat pack does
     // MLX files too, but only where MLX is on: with the flag off nothing ever started one.
-    if (mlxEnabled()) Object.keys(PACKS).forEach(function (b) { ids = ids.concat(mlxIdsOf(b)); });
+    if (mlxEnabled()) Object.keys(PACKS).forEach(function (b) {
+      mlxIdsOf(b).forEach(function (sid) { if (ids.indexOf(sid) < 0) ids.push(sid); });
+    });
     return ids.reduce(function (chain, id) {
       return chain.then(function (found) {
         if (_state[id] && _state[id].downloading) return found;

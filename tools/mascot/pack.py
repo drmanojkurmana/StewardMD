@@ -236,6 +236,7 @@ def main():
         tp = os.path.join(tmp, "thumb.png"); t.save(tp); encode(tp, os.path.join(a.out, "thumb.webp"), enc)
     json.dump(man, open(os.path.join(a.out, "manifest.json"), "w"), indent=1)
     print("total %.1f KB" % (total / 1024))
+    shutil.rmtree(tmp, ignore_errors=True)
     assert man["actions"], "no actions built"
 
 

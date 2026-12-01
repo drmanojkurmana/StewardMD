@@ -75,6 +75,7 @@ public class LlamaPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "generateWithImage", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "cancel", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "release", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "releaseEmbed", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "excludeFromBackup", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "downloadStart", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "downloadStatus", returnType: CAPPluginReturnPromise),
@@ -535,6 +536,13 @@ public class LlamaPlugin: CAPPlugin, CAPBridgedPlugin {
         engine.cancel()
         // Resolved once the model is actually freed, after any in-flight generation returned (T12).
         engine.release { call.resolve(["released": true]) }
+    }
+
+    /// Free the embedding model only (owner 2026-11-30: "only one run at a time"). JS calls it once the book search is
+    /// done, so the chat model answers with the meaning-search model out of memory. The next embed() reloads it (mmap,
+    /// a few ms). Queued on the same serial queue as generation, so it never frees under an in-flight embed.
+    @objc func releaseEmbed(_ call: CAPPluginCall) {
+        engine.releaseEmbed { call.resolve(["released": true]) }
     }
 
     // MARK: - Background model download (background URLSession)

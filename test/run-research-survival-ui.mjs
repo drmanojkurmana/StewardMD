@@ -328,7 +328,7 @@ try {
   await viewport(390, 844, true);
   await sleep(200);
   ok(await ev(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`), 'no horizontal overflow at 390px');
-  ok(await ev(`(()=>{const t=document.querySelector('#researchMD').innerText||'';return /Next:/.test(t)})()`), 'a plain Next line is shown');
+  ok(await ev(`(()=>{const t=((document.querySelector('#rmdStepBanner')||{}).innerText||'')+' '+((document.querySelector('.rmd-mc-screen')||{}).innerText||'');return /Next:/.test(t)})()`), 'a plain Next line is shown');
   const dashes = await ev(`(()=>{const t=document.querySelector('#researchMD').innerText||'';return (t.match(/[\\u2013\\u2014]/g)||[]).length})()`);
   ok(dashes === 0, 'no em or en dashes in ResearchMD visible text');
   const leaky = allBodies.filter((r) => /Patient 0/.test(r.body) || /\b98\d{8}\b/.test(r.body));

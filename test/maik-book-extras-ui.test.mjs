@@ -19,21 +19,34 @@ function load(keys = {}, pack = false) {
 }
 const sw = (html, key) => html.match(new RegExp('<button[^>]*data-me-book="' + key + '"[^>]*>'))[0];
 
-test("both off by default; same switch control as the Knowledge Base row", () => {
+const lv = (html, v) => html.match(new RegExp('<button[^>]*data-me-booklevel="' + v + '"[^>]*>'))[0];
+
+test("one choice, three levels (2026-11-30): Standard by default, nothing removed", () => {
   const { E } = load();
   const h = E.bookExtrasHTML();
-  assert.match(sw(h, "smd_maik_kb_onco"), /class="smd-nav-sw"[^>]*role="switch" aria-checked="false"/);
-  assert.match(sw(h, "smd_maik_book_vec"), /aria-checked="false"[^>]*disabled/);
-  assert.match(h, /Turn on cancer knowledge first\./);
+  assert.match(h, /role="group" aria-label="Book on this phone"/);
+  // real switches: settings-ui.css restyles every [role=radio] as a transparent row (no track, no green), owner 2026-11-30
+  assert.doesNotMatch(h, /data-me-booklevel="[a-z]+" role="radio"/);
+  assert.match(lv(h, "std"), /class="smd-nav-sw on"[^>]*role="switch" aria-checked="true"/);
+  assert.match(lv(h, "onco"), /aria-checked="false"/);
+  assert.match(lv(h, "guide"), /aria-checked="false"/);
+  assert.doesNotMatch(h, /data-me-book="smd_maik_book_vec"/, "meaning search shows under the cancer level only");
   assert.doesNotMatch(h, /—/, "no em-dash in app text");
 });
 
-test("meaning search waits for the search pack, then can be turned on", () => {
+test("cancer level keeps its meaning-search switch: waits for the search pack, then can be turned on", () => {
   assert.match(load({ smd_maik_kb_onco: "1" }, false).E.bookExtrasHTML(), /Needs the On-phone search pack/);
   const on = load({ smd_maik_kb_onco: "1", smd_maik_book_vec: "1" }, true).E.bookExtrasHTML();
-  assert.match(sw(on, "smd_maik_kb_onco"), /smd-nav-sw on/);
+  assert.match(lv(on, "onco"), /smd-nav-sw on/);
   assert.match(sw(on, "smd_maik_book_vec"), /smd-nav-sw on/);
   assert.doesNotMatch(sw(on, "smd_maik_book_vec"), /disabled/);
+});
+
+test("guideline level: chosen automatically with MAiK Clinical; an explicit Standard choice wins", () => {
+  const auto = load({ "stewardmd.maikPack": "maik-clinical" }, true).E.bookExtrasHTML();
+  assert.match(lv(auto, "guide"), /aria-checked="true"/);
+  const off = load({ "stewardmd.maikPack": "maik-clinical", smd_maik_kb_guide1: "0" }, true).E.bookExtrasHTML();
+  assert.match(lv(off, "std"), /aria-checked="true"/);
 });
 
 test("setters write the exact keys the book store and vector module read", () => {

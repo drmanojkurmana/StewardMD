@@ -460,7 +460,7 @@
   function tickBreak() { if (!S || !S.brk || S.mode !== "break") return stopBreakTimer(); if (DATA.breakState(S.brk, Date.now()).expired) stopBreakTimer(); renderBreak(); }
   function stopBreakTimer() { if (S && S.timer) { G.clearInterval(S.timer); S.timer = 0; } }
   function stopMedia() { if (S && S.fs) setFull(S.fs, false); if (MEDIA) MEDIA.release(); if (S) { G.clearTimeout(S.vt); G.clearTimeout(S.ct); lesStop(); } }
-  function setMode(mode) { stopMedia(); stopBreakTimer(); S.brk = null; S.mode = mode; S.cards = []; S.seen = {}; S.top = 0; S.done = S.right = 0; if (mode === "break") return renderBreak(); load(); }
+  function setMode(mode) { stopMedia(); stopBreakTimer(); S.brk = null; S.mode = mode; S.cards = []; S.seen = {}; S.top = 0; S.done = S.right = S.run = 0; if (mode === "break") return renderBreak(); load(); }
 
   function start(host, mode) {
     if (G.PrepPro && G.PrepPro.can && !G.PrepPro.can("questions", { items: [] })) { G.PrepPro.openLimit("questions"); return; }
@@ -526,6 +526,9 @@
       if (!c || c.kind !== "q" || c.ans != null) return;
       var k = Number(el.getAttribute("data-k")), ok = k === c.it.a;
       c.ans = k; S.done++; if (ok) S.right++;
+      // 5, 10, 15... right in a row in the reel: the study buddy's full-screen celebration (prep-mascot-pack.js)
+      S.run = ok ? (S.run || 0) + 1 : 0;
+      if (ok && S.run % 5 === 0) { try { if (G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.celebrate) G.PREP_MASCOT_PACK.celebrate(S.run); } catch (e) {} }
       try { host.record(c.it, k, { ms: 0 }); } catch (e) {}   // FSRS + stats, exactly as the runner and Play feed do
       emit("mcq_answered", { correct: ok });
       try { if (G.SMD_HAPTICS) G.SMD_HAPTICS[ok ? "success" : "warning"](); } catch (e) {}

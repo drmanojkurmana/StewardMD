@@ -113,7 +113,7 @@ function loadLocal({ replies, kb = true }) {
   return { L: win.SMD_MAIK_LOCAL, calls };
 }
 
-test("answer(): a non-Lite pack with CAPS.kb is grounded, its paraphrase is kept, the unsupported drug is left out, source line appended", async () => {
+test("answer(): a non-Lite pack with CAPS.kb is grounded, its paraphrase is kept, the drug the book lacks is shown only under the own-knowledge heading, source line appended", async () => {
   // A real paraphrase of the passage (tid == three times daily, "a week" for 7 days) plus one drug the
   // passage never mentions. NOTE a reply saying "1 g bd" here would be a CONTRADICTION of the 500 mg
   // passage and rightly end in the reference-passage fallback; that is the next test, not this one.
@@ -123,21 +123,31 @@ test("answer(): a non-Lite pack with CAPS.kb is grounded, its paraphrase is kept
   assert.equal(r.grounded, true);
   assert.equal(r.grounding.verdict, "partial");
   assert.match(r.text, /amoxicillin.*500 mg.*tid/i);
-  assert.doesNotMatch(r.text, /azithromycin/);
+  // One answer (owner 2026-11-30): what the book does not cover stays, labelled, instead of being dropped or rewritten.
+  const [book, own] = r.text.split("From MaiK's own knowledge (not in your offline book):");
+  assert.doesNotMatch(book, /azithromycin/, "never in the book-backed part");
+  assert.match(own || "", /azithromycin/, "shown under the own-knowledge heading");
   assert.doesNotMatch(r.text, /Left out:/, "the verdict no longer sits inside the clinical text (owner audit 2026-09-19)");
-  assert.equal(r.grounding.removed.length, 1);
+  assert.equal(calls.generate.length, 1, "one answer, never a rewrite");
   assert.match(r.text, /Source: StewardMD Knowledge Base - based on standard medical resources\.$/);
   assert.doesNotMatch(r.text, /p\.\d/, "never a page number");
 });
 
-test("answer(): nothing supported -> ONE constrained regeneration, then the reference passage, never the unsupported text", async () => {
+test("answer(): nothing in the book -> ONE answer, MaiK's own, under the own-knowledge heading; no rewrite, no passage swap", async () => {
   const { L, calls } = loadLocal({ replies: ["Ceftriaxone 2 g IV daily plus vancomycin.", "Add linezolid 600 mg bd."] });
   const r = await L.answer({ question: "Treatment of pneumonia?" }, { pack: "maik-lite" }, null);
-  assert.equal(calls.generate.length, 2, "exactly one regeneration");
-  assert.match(calls.generate[1].prompt, /State only the drugs, doses and figures that appear in the reference material/);
-  assert.match(r.text, /could not be verified against the StewardMD Knowledge Base/);
-  assert.match(r.text, /amoxicillin 500 mg/i, "the passage itself is shown");
-  assert.doesNotMatch(r.text, /linezolid|vancomycin/);
+  assert.equal(calls.generate.length, 1, "one answer (owner 2026-11-30: never two or three)");
+  assert.match(calls.generate[0].prompt, /Where it does not, answer from your own medical knowledge/);
+  assert.match(r.text, /^From MaiK's own knowledge \(not in your offline book\):/);
+  assert.match(r.text.replace(/\*\*/g, ""), /Ceftriaxone 2 g IV daily/);
+  assert.doesNotMatch(r.text, /linezolid|could not be verified/);
+});
+
+test("answer(): a line the book CONTRADICTS (a different dose for the same drug) is still removed", async () => {
+  const { L, calls } = loadLocal({ replies: ["Amoxicillin 1 g PO bd for 5 days.\n- Ceftriaxone 2 g IV daily for severe cases."] });
+  const r = await L.answer({ question: "Treatment of pneumonia?" }, { pack: "maik-lite" }, null);
+  assert.equal(calls.generate.length, 1);
+  assert.doesNotMatch(r.text, /Amoxicillin 1 g/, "the contradicted dose never shows");
 });
 
 test("answer(): a pack without the kb capability is not grounded at all (no retrieval, no source line)", async () => {

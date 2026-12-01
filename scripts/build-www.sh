@@ -188,6 +188,8 @@ for f in kb/dist/kb.core.js kb/dist/kb.clinical.js kb/dist/kb.enrichment.js \
   [ -f "$f" ] && cp "$f" "$WWW/kb/dist/"
 done
 [ -d kb/ai ] && cp -R kb/ai/. "$WWW/kb/ai/"
+# Interactive pathway pages the KB reader opens in a frame (algorithms[].page)
+[ -d kb/pathways ] && mkdir -p "$WWW/kb/pathways" && cp kb/pathways/*.html kb/pathways/pathway-theme.css kb/pathways/pathway-fit.js "$WWW/kb/pathways/"
 # Schema v2 disease tables and flowcharts: 64 on-demand buckets (kb/tools/build-kb-v2.mjs), read by kb-v2-loader.js.
 [ -d kb/dist/v2 ] && mkdir -p "$WWW/kb/dist/v2" && cp kb/dist/v2/*.json "$WWW/kb/dist/v2/"
 # Image Library index (tools/build-image-library.mjs): one small JSON per system, lazy loaded by image-library.js.

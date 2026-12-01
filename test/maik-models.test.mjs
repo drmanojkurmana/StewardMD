@@ -90,8 +90,17 @@ function fakeModel(n) {
   ok("third tier is MAiK Horizon", M.PACKS["maik-horizon"].label === "MAiK Horizon");
   ok("MAiK Cortex (MedMO-4B) was removed from the offline list", !M.PACKS["medmo-4b"] && !M.caps("medmo-4b"));
   // maik-lite (MedPsy 1.7B) is tier 0: the entry pack, smallest download, offered first.
-  ok("tiers come back in recommended order", M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b");
+  ok("tiers come back in recommended order", M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-clinical,maik-clinical-compact,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b");
   ok("MAiK Neural (Q5) present with the exact size", M.totalBytes("maik-neural") === 2829699136);
+  // MAiK Clinical (2026-11-30): StewardMD fine-tune of MedGemma 1.5 4B, weights on OUR R2 bucket with verified hashes.
+  ok("MAiK Clinical (Q5) on R2 with the exact size and a real sha256",
+     M.totalBytes("maik-clinical") === 2829698208 && /^https:\/\/models\.stewardmd\.in\/maik\//.test(M.PACKS["maik-clinical"].files[0].url) &&
+     /^[0-9a-f]{64}$/.test(M.PACKS["maik-clinical"].files[0].sha256));
+  ok("MAiK Clinical Compact (Q4) on R2, exact size, real sha256, TEXT-ONLY (never the smallest seeing pack)",
+     M.totalBytes("maik-clinical-compact") === 2489894048 && /^[0-9a-f]{64}$/.test(M.PACKS["maik-clinical-compact"].files[0].sha256) &&
+     !M.hasVision("maik-clinical-compact"));
+  ok("MAiK Clinical packs reuse the MedGemma projector and draft", M.hasVision("maik-clinical") && M.hasDraft("maik-clinical") &&
+     M.visionFile("maik-clinical").sha256 === M.visionFile("maik-mxcore").sha256);
   ok("Neural still fits the 8 GB iPhone budget", M.totalBytes("maik-neural") < 3.0e9);
   ok("Neural sha256 is explicitly null (unverified), not a guess", M.PACKS["maik-neural"].files[0].sha256 === null);
   ok("Horizon exact byte count", M.totalBytes("maik-horizon") === 3106738272);
@@ -523,7 +532,7 @@ function loadNative({ script = [], onDisk = 0, freeBytes = 50e9, existingId = nu
   const p = M.PACKS["maik-apex"];
   ok("Apex exists as a fourth tier", !!p && p.tier === 4);
   ok("Apex sits after the MedGemma tiers, before only the 27B Bonsai",
-     M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b");
+     M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-clinical,maik-clinical-compact,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b");
   ok("Apex byte count is the exact verified value", M.totalBytes("maik-apex") === 3156921120);
   ok("Apex carries a real sha256, not null",
      /^[0-9a-f]{64}$/.test(p.files[0].sha256 || "") &&
@@ -785,6 +794,45 @@ async function hashRun(shas) {
   let told = 0; r1.M.subscribe((id) => { if (id === "maik-mxcore") told++; });
   await r1.M.remove("maik-mxcore");
   ok("SMD-03 remove() notifies the UI", told >= 1 && r1.M.installedCached("maik-mxcore") === false);
+}
+
+// ── MAiK Clinical MLX build ──
+{
+  const { M } = loadNative();
+  ok("MAiK Clinical has an MLX build", M.hasMlx("maik-clinical") === true);
+  const files = M.mlxFiles("maik-clinical");
+  const expected = {
+    "config.json": [12059, "097334177be47b904d8435158c0177ef6132c199812d58fb550540009307e4ff"],
+    "tokenizer.json": [33384567, "daab2354f8a74e70d70b4d1f804939b68a8c9624dd06cb7858e52dd8970e9726"],
+    "tokenizer_config.json": [753, "7061e5e809451014f0d11647e8d3c5d5e526f763a02228a2476abf6e66e56f8f"],
+    "chat_template.jinja": [1638, "42245274a9e05c6a52192104f7ef21575c5bf2f60e8506af3874cbed669dd150"],
+    "model.safetensors.index.json": [65938, "2238c19de63910f2f9d9bb8ca874bc57a686e9f0da392597dbfd43a4d32dba6b"],
+    "model.safetensors": [2641460867, "5620b4d172163c7caeb3034c7c1afb607a906763a0b5a3b2014e216752d3e105"]
+  };
+  ok("MAiK Clinical lists all 6 MLX files with exact bytes, sha256, prefix, and R2 URL",
+     files.length === 6 && files.every((f) => {
+       const e = expected[f.file];
+       return e && f.bytes === e[0] && f.sha256 === e[1] &&
+         f.name === "clinical-mlx--" + f.file &&
+         f.url.startsWith("https://models.stewardmd.in/maik/clinical-mlx-4bit/" + f.file);
+     }));
+  ok("MAiK Clinical MLX total bytes is exact", M.mlxBytes("maik-clinical") === 2674925822);
+
+  // MAiK Clinical Compact shares the exact same MLX files and installed state as MAiK Clinical.
+  ok("MAiK Clinical Compact has an MLX build", M.hasMlx("maik-clinical-compact") === true);
+  const compactFiles = M.mlxFiles("maik-clinical-compact");
+  ok("MAiK Clinical Compact shares Clinical's exact MLX files (name, bytes, sha256, url)",
+     compactFiles.length === files.length && compactFiles.every((f, i) =>
+       f.file === files[i].file && f.name === files[i].name && f.bytes === files[i].bytes &&
+       f.sha256 === files[i].sha256 && f.url === files[i].url));
+  ok("MAiK Clinical Compact MLX total bytes matches Clinical", M.mlxBytes("maik-clinical-compact") === M.mlxBytes("maik-clinical"));
+  const { M: M2, ls: ls2 } = loadNative();
+  for (const sid of M2.mlxIdsOf("maik-clinical")) {
+    const f = M2.mlxFiles("maik-clinical").find((x) => sid.endsWith(":" + x.file));
+    ls2.setItem("smd_maik_pack_" + sid, "1");
+    ls2.setItem("smd_maik_packsha_" + sid, f.sha256);
+  }
+  ok("Marking Clinical MLX installed marks Compact mlxInstalledCached true", M2.mlxInstalledCached("maik-clinical-compact") === true);
 }
 
 process.exit(fail ? 1 : 0);

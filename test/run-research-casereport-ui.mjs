@@ -118,7 +118,7 @@ try {
   await click('[data-rmd="start-create"]');
   ok("case file step opens (report mode)", await until("!!document.querySelector('.rmd-casefile-screen')", 12000));
   ok("report mode is not a series", !(await ev("!!document.querySelector('[data-rmd-cf=\"addpatient\"]')")));
-  ok("Next line on case file", /Next:/.test(await text(".rmd-casefile-screen")));
+  ok("Next line on case file", /Next:/.test((await text("#rmdStepBanner")) + " " + (await text(".rmd-casefile-screen"))));
 
   /* load the synthetic zinc phosphide MI example */
   ok("example button present", await click('[data-rmd-cf="example"]'));
@@ -173,7 +173,7 @@ try {
   ok("case report permission line", /Ask your ethics committee or HOD whether they need to review it/.test(await text(".rmd-iec-screen")));
   ok("no ICMR study line for a case report", !/ICMR 2017/.test(await text(".rmd-iec-screen")));
   ok("case report never blocks (no warn banner)", !(await ev("!!document.querySelector('.rmd-iec-screen .rmd-banner-warn')")));
-  ok("Next line on IEC", /Next:/.test(await text(".rmd-iec-screen")));
+  ok("Next line on IEC", /Next:/.test((await text("#rmdStepBanner")) + " " + (await text(".rmd-iec-screen"))));
   await setSelect("#rmdIecStatus", "approved");
   await tick();
   ok("RMDIec.status reads approved", await ev("window.RMDIec.status('" + PID + "').then(function(s){return s==='approved';})"));

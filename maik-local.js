@@ -190,6 +190,8 @@
     var out = String(t == null ? "" : t);
     // A verbatim echo of our own system prompt has no answer worth recovering from it - see SYSTEM_LEAK.
     if (SYSTEM_LEAK.test(out)) return "";
+    // MedGemma 1.5 encloses internal reasoning in <unused94>thought...<unused95> before GEMMA_CTRL strips the tags.
+    out = out.replace(/<unused94>\s*(?:thought|thinking)?[\s\S]*?<unused95>/gi, "").replace(/<unused94>\s*(?:thought|thinking)?[\s\S]*$/i, "");
     out = out.replace(THINK_TAG, "").replace(GEMMA_CTRL, "").replace(CITE_MARK, "");
     // An unterminated <think> means the budget ran out mid-reasoning: there is no answer after it,
     // so keep whatever came BEFORE rather than shipping raw reasoning.
@@ -527,6 +529,62 @@
   var _engine = "llama";          // "llama" | "mlx": the engine that holds, or is about to hold, the model
   var _mlxOff = {};               // packId -> true: MLX failed to load it this session, stay on llama.cpp
   var _adapter = null;
+  var _lastDiag = null;
+  function diagOn() {
+    try {
+      var ls = (typeof window !== "undefined" && window.localStorage) || (typeof localStorage !== "undefined" ? localStorage : null);
+      return !!(ls && ls.getItem && ls.getItem("smd_maik_diag") === "1");
+    } catch (e) { return false; }
+  }
+  function readAvailMem(L) {
+    if (!L || typeof L.available !== "function") return Promise.resolve(null);
+    try {
+      return Promise.resolve(L.available()).then(function (a) {
+        var v = a && Number(a.availableMemory);
+        return (v > 0 && isFinite(v)) ? v : null;
+      }, function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function formatDiag(d) {
+    if (!d || typeof d !== "object") return "";
+    var parts = [];
+    if (d.engine) parts.push("Engine " + d.engine + (d.mlxFallback ? " (mlx fallback)" : ""));
+    if (d.pack) parts.push(String(d.pack));
+    if (typeof d.loadMs === "number" && isFinite(d.loadMs) && d.loadMs >= 0) {
+      parts.push("load " + (d.loadMs === 0 ? "0" : (d.loadMs / 1000).toFixed(1)) + " s");
+    }
+    if (typeof d.prefillMs === "number" && isFinite(d.prefillMs) && d.prefillMs >= 0) {
+      parts.push("prefill " + (d.prefillMs / 1000).toFixed(1) + " s");
+    }
+    if (typeof d.firstWordMs === "number" && isFinite(d.firstWordMs) && d.firstWordMs >= 0) {
+      parts.push("first word " + (d.firstWordMs / 1000).toFixed(1) + " s");
+    }
+    if (typeof d.tokPerSec === "number" && isFinite(d.tokPerSec) && d.tokPerSec > 0) {
+      parts.push(d.tokPerSec.toFixed(1) + " tok/s");
+    }
+    if (typeof d.tokens === "number" && isFinite(d.tokens) && d.tokens > 0) {
+      parts.push(Math.round(d.tokens) + " tokens");
+    }
+    var mb = (typeof d.memBefore === "number" && isFinite(d.memBefore) && d.memBefore > 0) ? d.memBefore : 0;
+    var ma = (typeof d.memAfter === "number" && isFinite(d.memAfter) && d.memAfter > 0) ? d.memAfter : 0;
+    if (mb && ma) {
+      parts.push("memory " + (mb / 1e9).toFixed(1) + " to " + (ma / 1e9).toFixed(1) + " GB free");
+    } else if (mb) {
+      parts.push("memory " + (mb / 1e9).toFixed(1) + " GB free before");
+    } else if (ma) {
+      parts.push("memory " + (ma / 1e9).toFixed(1) + " GB free after");
+    }
+    if (typeof d.bookMs === "number" && isFinite(d.bookMs) && d.bookMs >= 0) {
+      parts.push("book " + (d.bookMs / 1000).toFixed(1) + " s");
+    }
+    return parts.join(" | ");
+  }
+  function lastDiag() {
+    if (!diagOn() || !_lastDiag) return null;
+    var copy = {};
+    for (var k in _lastDiag) if (Object.prototype.hasOwnProperty.call(_lastDiag, k)) copy[k] = _lastDiag[k];
+    return copy;
+  }
   function plugins() { var c = cap(); return (c && c.Plugins) || null; }
   function activePlugin() {
     var P = plugins(); if (!P) return null;
@@ -720,12 +778,19 @@
   function buildPrompt(pkg, packId) { var p = buildPromptParts(pkg, packId); return p ? p.history + p.question : ""; }
 
   /** Does this pack's base model need its thinking mode switched off? Registry-driven, not hardcoded. */
-  /* OpenMed drug tagger (openmed-ner.js, flag smd_openmed_pharma, DEFAULT OFF, fails closed until the
-   * checkpoint licence and sha256s are pinned). Tags drug names in the answer and the retrieved passages
-   * so claim grounding also checks drugs its suffix rule cannot see (paracetamol, aspirin, warfarin...).
-   * Stricter checking only; any failure, timeout or an off flag leaves `r` exactly as it was. */
+  /* OpenMed drug tagger (openmed-ner.js, flag smd_openmed_pharma) is OFF on the offline answer
+   * path unless localStorage smd_maik_local_ner === "1". Owner 2026-12-01 reported the app crashed
+   * right after the last token when the 133 MB int8 ONNX drug tagger ran inside the WebView while
+   * the chat model was still resident (one run at a time). When opted in, tags drug names in the
+   * answer and retrieved passages; claim check works without NER drugs (nerDrugs = null). */
   var NER_TIMEOUT_MS = 8000;
   function withNerDrugs(r, grounding) {
+    var nerOn = false;
+    try {
+      var ls = (typeof window !== "undefined" && window.localStorage) || (typeof localStorage !== "undefined" ? localStorage : null);
+      nerOn = !!(ls && ls.getItem && ls.getItem("smd_maik_local_ner") === "1");
+    } catch (e) {}
+    if (!nerOn) return r;
     var N = (typeof window !== "undefined") && window.SMD_OPENMED_NER;
     if (!r || r.error || !grounding || !N || !N.status || !N.status("pharma").ok) return r;
     var src = String(r.text || "") + "\n" + (grounding.passages || []).map(function (p) { return p && p.text || ""; }).join("\n");
@@ -771,7 +836,7 @@
     if (_loadedPack === packId) {
       // The plugin drops the model on app pause, so confirm it is still resident before answering.
       return L.available().then(function (a) {
-        if (a && a.loaded) return null;
+        if (a && a.loaded) { if (loadOpts && loadOpts._diag) loadOpts._diag.loadMs = 0; return null; }
         _loadedPack = null;
         return ensureLoaded(packId, loadOpts);
       });
@@ -853,7 +918,7 @@
       // A bigger window the device then refuses falls back to the proven size rather than failing.
       var base = pk.nCtx || 4096, want = wantCtx(packId, pk, _mem);
       return want > base ? loadAt(want).catch(function () { return loadAt(base); }) : loadAt(base);
-    }).then(function () { _loadedPack = packId; if (_engine !== "mlx") fetchDraftOnce(packId); return null; }, function (err) {
+    }).then(function () { _loadedPack = packId; if (loadOpts && loadOpts._diag) loadOpts._diag.loadMs = Math.max(0, Date.now() - loadOpts._diag.t0); if (_engine !== "mlx") fetchDraftOnce(packId); return null; }, function (err) {
       /* MLX NEVER COSTS AN ANSWER. Any MLX load failure (too little memory, a runtime that rejects the
        * files) switches this pack back to llama.cpp for the session and loads the GGUF instead. The
        * MLX files are NOT deleted here: a failure is not proof they are corrupt, and the GGUF must
@@ -861,6 +926,7 @@
       if (_engine === "mlx") {
         _mlxOff[packId] = true;
         _loadedPack = null;
+        if (loadOpts && loadOpts._diag) loadOpts._diag.mlxFallback = true;
         return ensureLoaded(packId, loadOpts);
       }
       /* A CORRUPT MODEL IS A DEAD END UNLESS WE CLEAR IT.
@@ -940,7 +1006,18 @@
   // claims are left out unless the owner turns this on, and then they appear under their own heading,
   // never mixed into the Knowledge-Base-backed text.
   function generalKnowledgeAllowed() { try { return localStorage.getItem("smd_maik_general_knowledge") === "1"; } catch (e) { return false; } }
-  var GENERAL_HEAD = "Not in the StewardMD Knowledge Base (general model knowledge, unverified):";
+  var GENERAL_HEAD = "From MaiK's own knowledge (not in your offline book):";
+  var ABOUT_MATERIAL = /\b(reference material|provided (text|material|passages?|excerpts?|context)|the (evidence|passages?|excerpts?|context|retrieved \w+))\b/i;
+  /** An answer the book does not cover, as the model wrote it, minus any line the book contradicts. */
+  function ownAnswer(text, g) {
+    var clash = (g && g.claims || []).filter(function (c) { return c.status === "contradicted"; });
+    return String(text || "").split("\n").filter(function (ln) {
+      var l1 = ln.replace(/\s+/g, " ");
+      return !clash.some(function (c) { return l1.indexOf(c.text) !== -1; });
+    }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  // generalKnowledgeAllowed() (smd_maik_general_knowledge) is no longer read by the answer path: since the single-answer
+  // change the book-less part of an answer is always shown under GENERAL_HEAD.
   var NOT_CHECKED = "Not checked against the StewardMD Knowledge Base.";
   // The doctor never sees the reference material, so the answer never talks about it (owner, 2026-09-26:
   // "why is agent tell the passage yu sent is irrelavant?"). A gap is stated about the medicine.
@@ -1212,6 +1289,83 @@
     var s = String(t || ""), refs = (s.match(/\b\d{3,4}[tf]?\b(?!\s*(?:mg|mcg|µg|g|ml|l|mmol|meq|iu|units?|%|kg|cells|\/|mm|cm|mosm))/gi) || []).length;
     return refs >= 6 && refs >= s.length / 120;
   }
+  /* Shut the search down before the model writes (owner 2026-11-30: "MaiK runs after search and rag run is done ... it should
+   * shutdown and then maik model takes over"). Closes the Rust book maps (kb store) and frees the EmbeddingGemma model
+   * (Llama.releaseEmbed, app 2.1 (68)+; older builds reject, which is ignored). Never waits more than 1.5 s. */
+  function releaseSearch() {
+    var ps = [];
+    try { var K = window.SMD_MAIK_KB_STORE; if (K && K.releaseSearch) ps.push(K.releaseSearch()); } catch (e) {}
+    try {
+      var L = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Llama;
+      if (L && typeof L.releaseEmbed === "function") ps.push(Promise.resolve(L.releaseEmbed()).catch(function () {}));
+    } catch (e) {}
+    if (!ps.length) return Promise.resolve();
+    return Promise.race([Promise.all(ps).catch(function () {}), new Promise(function (r) { setTimeout(r, 1500); })]);
+  }
+
+  /* What offline MaiK is doing, for the answer bubble (owner 2026-11-30: "confirm the user it is using the book or its memory").
+   * home.js listens for "maik:local-status": {stage: "searching"} then {stage: "grounded", passages: n, guide: bool}. */
+  function localStatus(d) {
+    try { if (typeof window !== "undefined" && window.dispatchEvent && typeof CustomEvent === "function") window.dispatchEvent(new CustomEvent("maik:local-status", { detail: d })); } catch (e) {}
+  }
+  /* Offline MaiK first (owner 2026-11-30): while an on-device answer runs, pause decorative CSS animations and playing videos so the
+   * phone's GPU, memory and battery go to the model. The answer's own orb keeps moving. Restored when the answer settles. */
+  var _busyN = 0, _pausedVideos = [];
+  function localBusy(on) {
+    try {
+      var d = document, b = d && d.body;
+      if (!b) return;
+      if (!d.getElementById("maik-local-busy-css")) {
+        var st = d.createElement("style"); st.id = "maik-local-busy-css";
+        st.textContent = "body.maik-local-busy *:not(.maik-buffer):not(.maik-buffer *){animation-play-state:paused!important}";
+        d.head.appendChild(st);
+      }
+      _busyN = Math.max(0, _busyN + (on ? 1 : -1));
+      b.classList.toggle("maik-local-busy", _busyN > 0);
+      if (_busyN > 0 && on) {
+        Array.prototype.forEach.call(d.querySelectorAll("video"), function (v) { if (!v.paused) { try { v.pause(); _pausedVideos.push(v); } catch (e) {} } });
+      } else if (_busyN === 0) {
+        _pausedVideos.splice(0).forEach(function (v) { try { if (v.isConnected) v.play().catch(function () {}); } catch (e) {} });
+      }
+    } catch (e) {}
+  }
+
+  /* Background book warm-up (owner 2026-11-30): parse + index the offline book (and load its meaning vectors) once, at app
+   * start or when an on-device pack is picked, so the first question does not pay the build. Only when MaiK answers on this
+   * phone with a pack that reads the book; cloud users never hold the book in memory. Never rejects. */
+  function warmBook() {
+    try {
+      var W = window, KB = W.SMD_MAIK_KB_STORE, RAG = W.SMD_MAIK_RAG, BV = W.SMD_MAIK_BOOK_VEC, E = W.SMD_MAIK_ENGINE;
+      if (!KB || !KB.warm || !RAG) return Promise.resolve(null);
+      if (!E || !E.effective || E.effective() !== "local") return Promise.resolve(null);   // only confirmed on-device use
+      if (!ragEligible(currentPack())) return Promise.resolve(null);
+      return KB.warm(RAG).then(function (b) {
+        if (b && BV && BV.available && BV.available() && BV.load) BV.load().catch(function () {});
+        return b;
+      });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  if (typeof window !== "undefined" && typeof setTimeout === "function") setTimeout(warmBook, 4000);
+
+  /* Keep the sentences of a passage that share the most words with the question, in their original order, up to cap
+   * chars (guideline book only: its chunks are ~1,700 chars, so the first 700 often missed the answer). */
+  function trimToQuestion(text, query, cap) {
+    text = String(text || "");
+    if (text.length <= cap) return text;
+    var qw = {}, sents = text.match(/[^.!?\n]+[.!?]*\s*/g) || [text];
+    String(query || "").toLowerCase().split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) qw[w] = 1; });
+    var scored = sents.map(function (st, i) {
+      var n = 0; st.toLowerCase().split(/[^a-z0-9]+/).forEach(function (w) { if (qw[w]) n++; });
+      return { i: i, n: n, s: st };
+    });
+    var pick = {}, used = 0;
+    scored.slice().sort(function (a, b) { return b.n - a.n || a.i - b.i; }).forEach(function (x) {
+      if (used + x.s.length <= cap) { pick[x.i] = 1; used += x.s.length; }
+    });
+    var out = scored.filter(function (x) { return pick[x.i]; }).map(function (x) { return x.s.trim(); }).join(" ");
+    return out || text.slice(0, cap);
+  }
+
   function retrieveGrounding(packId, question, topic, pkg) {
     if (!ragEligible(packId) || !question) return Promise.resolve(null);
     var RAG = (typeof window !== "undefined") && window.SMD_MAIK_RAG;
@@ -1222,10 +1376,20 @@
      * the router named no disease: measured, it lifts router-miss key points 49.0% -> 54.5% and
      * does nothing useful when the router matched. Any missing piece yields null = keyword only. */
     var BV = (typeof window !== "undefined") && window.SMD_MAIK_BOOK_VEC;
-    var useVec = !rt.length && !!(BV && BV.available());
+    // Guideline book (KB.GUIDE, 2026-11-30): built for hybrid search, so meaning search always joins and more, shorter
+    // passages fill the evidence (5 x <=600 chars, each trimmed to its most relevant sentences: ~800 tokens).
+    var GUIDE = !!KB.GUIDE, TK = GUIDE ? 5 : RAG.TOPK;   // owner 'make them faster': 5 x 600 chars (~800 tokens)
+    var useVec = (GUIDE || !rt.length) && !!(BV && BV.available());
     return KB.loadBook(RAG).then(function (bk) {
       if (!useVec) return [bk, null];
-      return BV.topRows(question, BV.POOL, bk.rows).then(function (d) { return [bk, d]; }, function () { return [bk, null]; });
+      // Native book (iOS guideline book): Rust searches the memory-mapped vectors; only the question is embedded here.
+      // vecTopP resolves null on an app build without native vectors, and the JS vectors take over.
+      var dense = bk.vecTopP
+        ? BV.queryVec(question).then(function (qv) {
+            return qv ? bk.vecTopP(qv, BV.POOL).then(function (d) { return d || BV.topRows(question, BV.POOL, bk.rowOk || bk.rows); }) : null;
+          })
+        : BV.topRows(question, BV.POOL, bk.rowOk || bk.rows);
+      return dense.then(function (d) { return [bk, d]; }, function () { return [bk, null]; });
     }).then(function (pair) {
       var bk = pair[0], dense = pair[1];
       var A = anchorsFor(bk, RAG, question);
@@ -1250,28 +1414,41 @@
       if (expansion.length) q += " " + expansion.slice(0, 4).join(" ");
       // Search wider than we keep: the relevant passages are often ranks 2-8 behind a glossary
       // chapter that matches every word. The rerank below is what picks from this pool.
-      var hits = dense ? BV.fuse(bk.search(q, BV.POOL), dense, RAG.TOPK * 4, RAG.MIN_SCORE)
-                       : bk.search(q, RAG.TOPK * 4);
-      if (!hits.length || hits[0][0] < RAG.MIN_SCORE) return null;
-      // A value question also searches its own words: the expansion ("valve") pushed the passage with
-      // "target INR of 2.5-3.5" out of the pool. Value questions only, so other answers are unchanged.
+      // searchP/loadRows: the native book (iOS guideline book) searches in Rust and fetches passages on demand; the JS book
+      // answers the same calls synchronously wrapped in promises.
       var isValue = VALUE_Q.test(question);
-      if (isValue && q !== question) {
-        var have = {};
-        hits.forEach(function (h) { have[h[1]] = 1; });
-        bk.search(question, RAG.TOPK * 4).forEach(function (h) { if (!have[h[1]]) hits.push(h); });
-      }
+      function searchP(qq, k) { return bk.searchP ? bk.searchP(qq, k) : Promise.resolve(bk.search(qq, k)); }
+      return searchP(q, dense ? BV.POOL : TK * 4).then(function (h0) {
+        var hits = dense ? BV.fuse(h0, dense, TK * 4, RAG.MIN_SCORE) : h0;
+        if (!hits.length || hits[0][0] < RAG.MIN_SCORE) return null;
+        // A value question also searches its own words: the expansion ("valve") pushed the passage with
+        // "target INR of 2.5-3.5" out of the pool. Value questions only, so other answers are unchanged.
+        var more = (isValue && q !== question) ? searchP(question, TK * 4) : Promise.resolve(null);
+        return more.then(function (extra) {
+          if (extra) {
+            var have = {};
+            hits.forEach(function (h) { have[h[1]] = 1; });
+            extra.forEach(function (h) { if (!have[h[1]]) hits.push(h); });
+          }
+          return (bk.loadRows ? bk.loadRows(hits.map(function (h) { return h[1]; })) : Promise.resolve()).then(function () { return hits; });
+        });
+      }).then(function (hits) {
+      if (!hits) return null;
       var cited = hits.map(function (h) {
         var p = bk.cite(h[1]);
         return { score: h[0], p: p, hay: ((p.heading || "") + " " + (p.text || "")).toLowerCase() };
       }).filter(function (c) { return !isIndexPage(c.p.text); });
       var kept = rerankPassages(cited, {
         anchors: anchors, expansion: expansion, mods: A.mods,
-        treat: TREAT_Q.test(question), value: isValue, topk: RAG.TOPK
+        treat: TREAT_Q.test(question), value: isValue, topk: TK
       });
       // Every candidate failed the floor: supported by neither an anchor nor RAG #1's vocabulary.
       if (!kept.length) return null;
-      var passages = kept.map(function (c) { c.p.text = cleanPassage(c.p.text); return c.p; });
+      var passages = kept.map(function (c) {
+        c.p.text = cleanPassage(c.p.text);
+        if (GUIDE) c.p.text = trimToQuestion(c.p.text, question + " " + anchors.join(" "), 600);
+        return c.p;
+      });
       /* SOURCE METADATA IN THE EVIDENCE (requirement 6). The heading travels with each passage so
        * the model can say which chapter a statement came from, and so maik-grounding.js can attach
        * a real citation to a surviving claim. Page numbers stay in the passage objects and out of
@@ -1283,7 +1460,8 @@
         // 700 chars INCLUDING the heading: the cap is a prefill budget, not a text length.
         return "[" + (n + 1) + "]" + headPart + " " + p.text.slice(0, Math.max(400, 700 - headPart.length - 1));
       }).join("\n\n");
-      return { evidenceText: evidenceText, passages: passages, RAG: RAG, anchors: anchors, expansion: expansion };
+      return { evidenceText: evidenceText, passages: passages, RAG: RAG, anchors: anchors, expansion: expansion, topk: TK };
+      });
     }).catch(function () { return null; });
   }
 
@@ -1612,7 +1790,7 @@
     if (!cur.length && !refPs.length) return g;
     var RAG = (g && g.RAG) || ((typeof window !== "undefined") && window.SMD_MAIK_RAG);
     if (!RAG) return g;
-    var cap = RAG.TOPK || 3, book = (g && g.passages) || [];
+    var cap = (g && g.topk) || RAG.TOPK || 3, book = (g && g.passages) || [];   // guideline book: its own wider cap
     // A treatment question with a curated regimen keeps BOTH curated passages (regimen + management
     // notes) and the best book passage: the book's second hit was usually an index page or an
     // unrelated chapter, while the notes carry fluids / vasopressors / monitoring (bench 2026-10-02).
@@ -1637,7 +1815,11 @@
     var t0 = Date.now();
     var acc = "";
     var sub = null;
+    var _diag = diagOn();
+    if (!_diag) _lastDiag = null;
+    var _diagBookMs = (opts && opts._diagBookMs !== undefined) ? opts._diagBookMs : null;
 
+    function runAnswer(memBefore) {
     // A greeting is not a question: no retrieval, so no "Source:" line on a hello (owner
     // screenshot, 2026-09-04).
     // RETRIES REUSE THE FIRST ATTEMPT'S EVIDENCE (audit T57, 2026-09-25). A retry used to retrieve
@@ -1645,18 +1827,40 @@
     // terms were lost, and a null result showed the regenerated answer unchecked; the blank-answer
     // retry skipped retrieval altogether. opts._grounding carries the first attempt's passages
     // (null = deliberately ungrounded, the no-coverage retry).
-    var groundingP = (opts && opts._grounding !== undefined) ? Promise.resolve(opts._grounding)
-      : (images.length || (opts && opts._ungrounded) || isGreeting(pkg && pkg.question)) ? Promise.resolve(null)
+    var _willSearch = !(opts && opts._grounding !== undefined) && !images.length && !(opts && opts._ungrounded) && !isGreeting(pkg && pkg.question);
+    if (_willSearch && ragEligible(packId)) localStatus({ stage: "searching" });
+    else if (_willSearch) localStatus({ stage: "memory", off: !ragLinkedPref() });
+    var groundingP;
+    if (opts && opts._grounding !== undefined) {
+      groundingP = Promise.resolve(opts._grounding);
+    } else if (images.length || (opts && opts._ungrounded) || isGreeting(pkg && pkg.question)) {
+      groundingP = Promise.resolve(null);
+    } else {
+      var _rgQ = ragQuestion(pkg);
+      var _measureBook = _diag && ragEligible(packId) && !!_rgQ && !!(typeof window !== "undefined" && window.SMD_MAIK_RAG && window.SMD_MAIK_KB_STORE);
+      var _bookT0 = _measureBook ? Date.now() : 0;
+      var _rgP = retrieveGrounding(packId, _rgQ, routerTopic(pkg), pkg);
+      if (_measureBook) _rgP = _rgP.then(function (g) { _diagBookMs = Math.max(0, Date.now() - _bookT0); return g; }, function (e) { _diagBookMs = Math.max(0, Date.now() - _bookT0); throw e; });
       // pkg goes in so expansionTerms() can mine RAG #1's own vocabulary. It is read HERE, before
       // the citation-bearing fields are stripped off the package further down.
-      : Promise.all([retrieveGrounding(packId, ragQuestion(pkg), routerTopic(pkg), pkg), loadProtocols(), drugEvidence(pkg), refEvidence(pkg)])
-          .then(function (r) { return withCurated(r[0], pkg, packId, r[1], r[2], r[3]); });
+      groundingP = Promise.all([_rgP, loadProtocols(), drugEvidence(pkg), refEvidence(pkg)])
+        .then(function (r) { return withCurated(r[0], pkg, packId, r[1], r[2], r[3]); });
+    }
 
+    // One thing at a time (owner 2026-11-30): the search is finished here, so its tools leave memory before MaiK writes.
     return groundingP.then(function (grounding) {
+      return (_willSearch ? releaseSearch() : Promise.resolve()).then(function () { return grounding; });
+    }).then(function (grounding) {
+    if (_willSearch && ragEligible(packId)) {
+      var _n = (grounding && grounding.passages && grounding.passages.length) || 0, _K = (typeof window !== "undefined") && window.SMD_MAIK_KB_STORE;
+      localStatus({ stage: "grounded", passages: _n, guide: !!(_K && _K.GUIDE) });
+    }
     /** The claim-check options, shared by the live stream view and the final check. */
     function groundOpts(nerDrugs) {
       return {
-        allowGeneral: generalKnowledgeAllowed(), inlineRefs: true,
+        // ONE ANSWER (owner 2026-11-30: "just give passages which are closely related; if correct it will use that, or
+        // generate from its memory"): what the book does not cover stays, under its own heading, instead of forcing a rewrite.
+        allowGeneral: true, inlineRefs: true,
         drugs: nerDrugs,
         // The app's drug lexicon (drug-lexicon.js), so drugs the suffix rule cannot see (warfarin,
         // aspirin, hydralazine...) are checked too, and a bare "- Warfarin" bullet is a claim (T02).
@@ -1667,7 +1871,10 @@
     // Queued like every other local generation, and NOT background: the clinician is watching this
     // one, so it goes ahead of any queued Scribe drafting (it cannot interrupt one already running).
     return serial(function () {
-    return ensureLoaded(packId, { vision: images.length > 0 }).then(function () {
+    var _tSend = _diag ? Date.now() : 0;
+    var _diagLoad = _diag ? { t0: _tSend, loadMs: 0, mlxFallback: false } : null;
+    var _tFirstTok = 0, _tLastTok = 0, _streamTokens = 0, _firstTokCount = 0;
+    return ensureLoaded(packId, { vision: images.length > 0, _diag: _diagLoad }).then(function () {
       var prompt = buildPrompt(pkg, packId);
       if (!prompt) return { error: "no-package" };
       if (grounding) {
@@ -1675,7 +1882,7 @@
         // tokens on every turn of a thread, so the engine can keep its KV and prefill only the rest.
         var parts = buildPromptParts(pkg, packId) || { history: "", question: prompt };
         prompt = parts.history + "Reference material from the StewardMD Knowledge Base:\n" + grounding.evidenceText +
-          "\n\nUsing the reference material above where it applies, answer:\n" + parts.question;
+          "\n\nUse the reference material above where it answers the question. Where it does not, answer from your own medical knowledge. Answer:\n" + parts.question;
       }
       // Retry-after-blank: nudge the model out of the deliberation attractor it fell into.
       if (opts && opts.nudge) prompt += "\nGive the final answer directly, no deliberation.";
@@ -1706,7 +1913,9 @@
           _doneSrc = done;
           try {
             var gs = _Gs.groundAnswer(done, grounding.passages, pkg && pkg.question, groundOpts(null));
-            _doneShown = gs.text + (gs.general ? "\n\n" + GENERAL_HEAD + "\n" + gs.general : "");
+            // Same shape as the final answer, so the screen never switches form at the end (one answer, owner 2026-11-30).
+            _doneShown = gs.verdict === "ungrounded" ? (ownAnswer(done, gs) ? GENERAL_HEAD + "\n\n" + ownAnswer(done, gs) : "")
+              : gs.text + (gs.general ? "\n\n" + GENERAL_HEAD + "\n" + gs.general : "");
           } catch (e) { _doneShown = ""; }
         }
         return _doneShown + (part ? (_doneShown ? "\n" : "") + part : "");
@@ -1749,6 +1958,13 @@
       var attach = (typeof onDelta === "function" && L.addListener)
         ? Promise.resolve(L.addListener("llamaToken", function (ev) {
             if (_detached || _loopStop) return;
+            if (_diag) {
+              var _tokNow = Date.now();
+              var _tokN = (ev && typeof ev.count === "number" && ev.count > 0) ? ev.count : 1;
+              if (!_tFirstTok) { _tFirstTok = _tokNow; _firstTokCount = _tokN; }
+              _tLastTok = _tokNow;
+              _streamTokens += _tokN;
+            }
             acc += (ev && ev.text) || "";
             // A model stuck repeating one list line is stopped now, not after the whole token budget.
             if (isLooping(acc)) { _loopStop = true; try { cancel(); } catch (e) {} }
@@ -1871,7 +2087,8 @@
         // Text path only: an image answer costs a full vision prefill and is not think-prone.
         if (!text && !images.length && !(opts && opts._retried)) {
           // Same evidence as this attempt, so the retry is checked like any answer (T57).
-          return retry({ _retried: true, temperature: 0.35, nudge: true, pack: packId, _grounding: grounding });
+          return retry({ _retried: true, temperature: 0.35, nudge: true, pack: packId, _grounding: grounding,
+                         _diagBookMs: _diagBookMs, _diagMemBefore: memBefore, _diagMlxFallback: _diagLoad && _diagLoad.mlxFallback });
         }
         if (!text) return { error: EMPTY_ANSWER };
         // NO-COVERAGE FALLBACK (owner, 2026-09-04, from a live screenshot). Retrieval can miss: a
@@ -1881,14 +2098,21 @@
         // retrieval, not an answer, so re-ask ONCE with no reference material: the model answers
         // from its own weights, marked ungrounded, no gate, no source line (the banner already says
         // "AI-generated, no sources").
-        if (grounding && !images.length && !(opts && opts._ungrounded) && NO_COVERAGE.test(text)) {
-          return retry({ _ungrounded: true, pack: packId, _grounding: null });
-        }
+        // No re-ask any more (owner 2026-11-30: one answer, never two): the prompt already tells the model to answer from its
+        // own knowledge where the book is silent. A "not covered" sentence is talk about the material and is scrubbed below.
         // No talk about the reference material (see METATALK). An answer that was ONLY that talk ("the
         // retrieved passages discuss a different condition") is the same retrieval miss as above.
         var clean = METATALK.scrub(text);
-        if (!clean.replace(/\s+/g, "")) {
-          if (grounding && !images.length && !(opts && opts._ungrounded)) return retry({ _ungrounded: true, pack: packId, _grounding: null });
+        // A "not covered in the material" sentence is a verdict on the search, not medicine: it counts as nothing.
+        // So is a sentence about the material itself ("the evidence covers diverticular disease"). First, grounded try only.
+        var substance = (grounding && !(opts && opts._ungrounded))
+          ? (clean.match(/[^.!?\n]+[.!?]*/g) || []).filter(function (st) { return !NO_COVERAGE.test(st) && !ABOUT_MATERIAL.test(st); }).join(" ")
+          : clean;
+        // The one re-ask left: the first try produced NOTHING usable (only talk about the material), so the doctor would
+        // otherwise get an error. Never when the first try had real content: that is one answer, kept.
+        if (!substance.replace(/\s+/g, "")) {
+          if (grounding && !images.length && !(opts && opts._ungrounded)) return retry({ _ungrounded: true, pack: packId, _grounding: null,
+            _diagBookMs: _diagBookMs, _diagMemBefore: memBefore, _diagMlxFallback: _diagLoad && _diagLoad.mlxFallback });
           return { error: EMPTY_ANSWER };
         }
         text = clean;
@@ -1925,15 +2149,11 @@
             }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
             if (!text) return { error: EMPTY_ANSWER };
           } else if (g.verdict === "ungrounded") {
-            if (!(opts && opts._regen)) {
-              // Constrained to the SAME passages, so the regenerated answer is claim-checked too (T57).
-              return retry({ _regen: true, temperature: 0.2, pack: packId, _grounding: grounding });
-            }
-            var pass0 = grounding.passages[0]; quotedPassage = true;
-            var shown0 = cleanPassage(pass0.text);
-            if (shown0.length > 700) shown0 = shown0.slice(0, 700).replace(/\s+\S*$/, "") + "…";
-            text = "The on-device model's answer could not be verified against the StewardMD Knowledge Base " +
-              "(none of its statements were supported there). Here is the reference passage on this topic instead:\n\n" + shown0;
+            // Nothing in the answer is in the book: it is MaiK's own answer. Shown once, as written, under the own-knowledge
+            // heading, minus any line the book CONTRADICTS (a different dose for that drug). No rewrite, no passage swap.
+            var own = ownAnswer(text, g);
+            if (!own) return { error: EMPTY_ANSWER };
+            text = GENERAL_HEAD + "\n\n" + own;
           } else {
             text = g.text;
             if (g.general) text += "\n\n" + GENERAL_HEAD + "\n" + g.general;
@@ -1970,7 +2190,7 @@
         else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) &&
                  ((opts && opts._ungrounded) || VALUE_Q.test(String((pkg && pkg.question) || "")))) text += "\n\n" + NOT_CHECKED;
         if (!quotedPassage) text = emphasize(text);
-        return {
+        var out = {
           text: text,
           checked: !!groundingOut,   // the claim check ran on this text
           truncated: !!(cut && cut.truncated),   // hit the output budget; finished at the last full sentence
@@ -1988,6 +2208,36 @@
           // perf plan #8: what the native engine measured (prefill, reuse, tok/s, thermal, draft).
           perf: (r && r.perf) || null
         };
+        if (!_diag) return out;
+        var _tokCount = (r && r.perf && typeof r.perf.tokens === "number" && r.perf.tokens > 0)
+          ? Math.round(r.perf.tokens)
+          : (_streamTokens > 0 ? _streamTokens : null);
+        var _firstWordMs = _tFirstTok ? Math.max(0, _tFirstTok - _tSend) : null;
+        var _loadMs = (_diagLoad && typeof _diagLoad.loadMs === "number") ? _diagLoad.loadMs : 0;
+        var _prefillMs = (_firstWordMs !== null) ? Math.max(0, _firstWordMs - _loadMs) : null;
+        var _tokPerSec = (_tFirstTok && _tLastTok > _tFirstTok && _streamTokens > _firstTokCount)
+          ? ((_streamTokens - _firstTokCount) * 1000) / (_tLastTok - _tFirstTok)
+          : (r && r.perf && typeof r.perf.tokPerSec === "number" && r.perf.tokPerSec > 0 ? Number(r.perf.tokPerSec) : null);
+        var _mlxFallback = !!(opts && opts._diagMlxFallback) || !!(_diagLoad && _diagLoad.mlxFallback);
+        var _eng = _engine;
+        return readAvailMem(L).then(function (memAfter) {
+          var diag = {
+            engine: _eng,
+            mlxFallback: _mlxFallback,
+            pack: packId,
+            bookMs: _diagBookMs,
+            loadMs: _loadMs,
+            prefillMs: _prefillMs,
+            firstWordMs: _firstWordMs,
+            tokPerSec: (_tokPerSec !== null && isFinite(_tokPerSec)) ? Math.round(_tokPerSec * 10) / 10 : null,
+            tokens: _tokCount,
+            memBefore: memBefore,
+            memAfter: memAfter
+          };
+          _lastDiag = diag;
+          out.diag = diag;
+          return out;
+        });
       });
     }).catch(function (e) {
       var msg = String((e && e.message) || "");
@@ -2006,6 +2256,11 @@
     });
     }, { reentrant: !!(opts && (opts._retried || opts._ungrounded || opts._regen)) });
     });
+    }
+    if (_diag && !(opts && opts._diagMemBefore !== undefined)) {
+      return readAvailMem(L).then(runAnswer);
+    }
+    return runAnswer((opts && opts._diagMemBefore !== undefined) ? opts._diagMemBefore : null);
   }
 
   /**
@@ -3273,8 +3528,20 @@
     vivaJudge: tracked(vivaJudge), opdSuggest: tracked(opdSuggest), parseJsonLoose: parseJsonLoose,
     VIVA_SYS: VIVA_SYS, OPD_SYS: OPD_SYS, webAnswer: tracked(webAnswer), WEB_SYS: WEB_SYS, SCRIBE_SYS: SCRIBE_SYS,
     // Which native engine holds the model ("llama" | "mlx") and which one a pack would get (2026-09-28).
-    engine: function () { return _engine; }, engineFor: engineFor
+    engine: function () { return _engine; }, engineFor: engineFor,
+    lastDiag: lastDiag, formatDiag: formatDiag
   };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
+  API.warmBook = warmBook;
+  if (typeof API.answer === "function") {
+    var _answer = API.answer;
+    API.answer = function () {
+      localBusy(true);
+      var p;
+      try { p = _answer.apply(this, arguments); } catch (e) { localBusy(false); throw e; }
+      Promise.resolve(p).then(function () { localBusy(false); }, function () { localBusy(false); });
+      return p;
+    };
+  }
   if (typeof window !== "undefined") window.SMD_MAIK_LOCAL = API;
 })();
