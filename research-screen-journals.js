@@ -760,16 +760,57 @@
     return "systematic_review";
   }
 
+  function extractDomainKeywordsFromText(text, limit) {
+    var stop = {
+      a: 1, an: 1, the: 1, and: 1, or: 1, for: 1, of: 1, in: 1, on: 1, at: 1, to: 1, with: 1,
+      from: 1, by: 1, as: 1, is: 1, are: 1, was: 1, were: 1, be: 1, vs: 1, versus: 1,
+      study: 1, studies: 1, trial: 1, trials: 1, randomized: 1, randomised: 1, controlled: 1,
+      systematic: 1, review: 1, meta: 1, analysis: 1, metaanalysis: 1, prisma: 1,
+      outcomes: 1, outcome: 1, effect: 1, effects: 1, efficacy: 1, safety: 1, patients: 1, adult: 1, adults: 1,
+      adjunctive: 1, severe: 1, mild: 1, moderate: 1, acute: 1, chronic: 1, using: 1, based: 1,
+      among: 1, during: 1, after: 1, before: 1, evaluating: 1, comparing: 1, impact: 1, role: 1
+    };
+    var tokens = String(text || "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/);
+    var out = [];
+    var seen = {};
+    for (var i = 0; i < tokens.length; i++) {
+      var tok = tokens[i].replace(/^-+|-+$/g, "");
+      if (tok.length < 4 || stop[tok] || seen[tok]) continue;
+      seen[tok] = true;
+      out.push(tok);
+      if (out.length >= (limit || 4)) break;
+    }
+    return out;
+  }
+
   function defaultKeywordsFor(project) {
+    var i, kws;
+    if (project && project.id) {
+      try {
+        var manApi = G.SMD && G.SMD.screens && G.SMD.screens.manuscript;
+        if (manApi && typeof manApi._getState === "function") {
+          var liveMan = manApi._getState();
+          var liveSecs = liveMan && liveMan.projectId === project.id && Array.isArray(liveMan.sections) ? liveMan.sections : null;
+          if (liveSecs) {
+            for (i = 0; i < liveSecs.length; i++) {
+              if (liveSecs[i] && String(liveSecs[i].id || "").toLowerCase() === "keywords" && liveSecs[i].text) {
+                kws = String(liveSecs[i].text).split(/[;,]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
+                if (kws.length) return kws.slice(0, 6).join(", ");
+              }
+            }
+          }
+        }
+      } catch (e) {}
+    }
     if (project && project.id && G.localStorage && typeof G.localStorage.getItem === "function") {
       try {
         var rawMan = G.localStorage.getItem("smd_rmd_manuscript_local_v1");
         var manMap = rawMan ? JSON.parse(rawMan) : null;
         var m = manMap && (manMap[project.id] || (project.serverId && manMap[project.serverId]));
         var secs = (m && Array.isArray(m.sections)) ? m.sections : [];
-        for (var i = 0; i < secs.length; i++) {
+        for (i = 0; i < secs.length; i++) {
           if (secs[i] && String(secs[i].id || "").toLowerCase() === "keywords" && secs[i].text) {
-            var kws = String(secs[i].text).split(/[;,]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
+            kws = String(secs[i].text).split(/[;,]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
             if (kws.length) return kws.slice(0, 6).join(", ");
           }
         }
@@ -777,13 +818,17 @@
     }
     var parts = [];
     if (project && project.specialty) parts.push(String(project.specialty).trim().toLowerCase());
+    var titleKws = project ? extractDomainKeywordsFromText(project.title || project.researchQuestion || "", 4) : [];
+    for (i = 0; i < titleKws.length; i++) {
+      if (parts.indexOf(titleKws[i]) < 0) parts.push(titleKws[i]);
+    }
     var des = defaultDesignFor(project);
     if (des === "observational") parts.push("observational studies", "public health");
     else if (des === "cohort") parts.push("cohort studies");
     else if (des === "rct") parts.push("clinical trials");
-    else parts.push("general medicine");
+    else if (parts.length < 2) parts.push("general medicine");
     if (!parts.length) return "clinical trials, general medicine, systematic review";
-    return parts.join(", ");
+    return parts.slice(0, 6).join(", ");
   }
 
   function injectCss() {

@@ -420,14 +420,23 @@
     var decl = s.declarations || {};
     var manual = {};
     var bag, key, nested;
+    var lastTop = null, lvl;
     if (isArr(ms)) rawSections = ms;
     else rawSections = (ms && (ms.sections || ms.headings)) || [];
     for (i = 0; i < rawSections.length; i++) {
       sec = rawSections[i] || {};
       heading = firstText(sec.heading, sec.title, sec.name) || ("Section " + (i + 1));
       paras = paragraphsOf(sec);
-      if (paras.length) sections.push({ heading: heading, paragraphs: paras });
+      lvl = Number(sec.level);
+      if (!isFinite(lvl) || lvl <= 1 || !lastTop) {
+        lastTop = { heading: heading, paragraphs: paras.slice() };
+        sections.push(lastTop);
+      } else if (paras.length) {
+        for (var pi = 0; pi < paras.length; pi++) lastTop.paragraphs.push(paras[pi]);
+        sections.push({ heading: heading, paragraphs: paras });
+      }
     }
+    sections = sections.filter(function (itemSec) { return itemSec.paragraphs.length > 0; });
     if (s.manual && typeof s.manual === "object") {
       for (key in s.manual) if (own(s.manual, key) && textOf(s.manual[key])) manual[key] = textOf(s.manual[key]);
     }
