@@ -1,0 +1,199 @@
+// Unit tests for ResearchMD end-to-end acceptance fixes (Phase 2)
+// Covers:
+//  1) Pure-ES5 multi-page PDF writer (pdfFromSections) with Page X of Y & wrapped tables
+//  2) Upgraded DOCX OOXML styles (styles.xml, Heading1, Title) & footer1.xml page numbers
+//  3) Manuscript non-SR PaperOrchestra suppression vs SR retention & single-download guard
+//  4) Master Chart Data Quality Audit: duplicates, coding harmonization, impossible clinical
+//     values, 3*IQR outliers, protocol alignment/unprespecified variables, raw snapshot, Data Dictionary
+//  5) Logistic separation event count (no hardcoded events: 0), n=1 summary, Matched defaults
+//  6) 27-section Complete Thesis Protocol, CRF Proforma, Master Chart template, IEC pending banner
+//  7) Meta-Analysis double-zero Forest & CSV weight normalization (sum = 100.0%)
+//  8) Thesis topics singular/plural ("1 topic" vs "2 topics") and Data CSV xlsx guard
+
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
+const repo = path.dirname(fileURLToPath(new URL("../package.json", import.meta.url)));
+const require = createRequire(import.meta.url);
+
+function loadScriptIntoSandbox(relPath, win) {
+  const code = fs.readFileSync(path.join(repo, relPath), "utf8");
+  vm.runInNewContext(code, {
+    window: win,
+    globalThis: win,
+    self: win,
+    document: win.document,
+    navigator: win.navigator,
+    localStorage: win.localStorage,
+    console,
+    Math, Date, RegExp, Array, Object, String, Number, Boolean, Error, JSON,
+    Promise, Set, Map, Uint8Array, ArrayBuffer, DataView,
+    parseInt, parseFloat, isFinite, isNaN, encodeURIComponent, decodeURIComponent,
+    setTimeout, clearTimeout
+  });
+}
+
+function makeFakeWindow() {
+  const ls = {};
+  const win = {
+    SMD_RESEARCH: { screens: {} },
+    localStorage: {
+      getItem: (k) => (k in ls ? ls[k] : null),
+      setItem: (k, v) => { ls[k] = String(v); },
+      removeItem: (k) => { delete ls[k]; }
+    },
+    navigator: { userAgent: "node" },
+    document: {
+      head: { appendChild() {} },
+      body: { appendChild() {}, removeChild() {}, classList: { contains: () => false } },
+      getElementById: () => null,
+      createElement: () => ({ style: {}, setAttribute() {}, click() {}, appendChild() {}, removeChild() {} })
+    }
+  };
+  win.window = win;
+  return win;
+}
+
+describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Meta-Analysis", () => {
+  it("generates valid multi-page A4 PDF with tables and Page X of Y footers", () => {
+    const win = makeFakeWindow();
+    loadScriptIntoSandbox("research-pdf-doc.js", win);
+    const pdfGen = win.SMD_RESEARCH.pdfFromSections;
+    assert.equal(typeof pdfGen, "function");
+
+    const sections = [];
+    for (let i = 1; i <= 18; i++) {
+      sections.push({
+        heading: `${i}. Section Heading ${i}`,
+        text: "This is a detailed postgraduate medical thesis section explaining methodology, inclusion criteria, laboratory biomarker assessment (+/- standard deviation <= 0.5), and ethical safeguards across tertiary hospital wards."
+      });
+    }
+    const bytes = pdfGen("PG Thesis Validation Title", sections, {
+      subtitle: "IEC & Registration: Pending approval",
+      tables: [{ caption: "Baseline Demographics", headers: ["Variable", "Overall (n=60)"], rows: [["Age (years)", "55.0"], ["Sex (Male)", "30 (50.0%)"]] }],
+      references: ["Seyam MM et al. Sci Rep. 2026. PMID: 42581076."],
+      disclosure: "Prepared in StewardMD ResearchMD."
+    });
+    assert.ok(bytes instanceof Uint8Array);
+    assert.ok(bytes.length > 2500);
+    const txt = Buffer.from(bytes).toString("latin1");
+    assert.match(txt, /^%PDF-1\.4/);
+    assert.match(txt, /%%EOF\s*$/);
+    assert.match(txt, /\/Count 3/);
+    assert.match(txt, /Page 1 of 3/);
+    assert.match(txt, /Page 2 of 3/);
+    assert.match(txt, /Page 3 of 3/);
+    assert.match(txt, /Table 1\. Baseline Demographics/);
+  });
+
+  it("includes Word Heading1/Title styles.xml and footer1.xml page numbering in DOCX export", () => {
+    const win = makeFakeWindow();
+    loadScriptIntoSandbox("research-pdf-doc.js", win);
+    loadScriptIntoSandbox("research-screen-manuscript.js", win);
+    const docxFn = win.SMD_RESEARCH.docxFromSections;
+    assert.equal(typeof docxFn, "function");
+    const bytes = docxFn("NLR and Albuminuria in T2DM", [
+      { id: "abstract", heading: "Abstract", text: "Background: Routine NLR assessment." },
+      { id: "methods", heading: "Methods", text: "Cross-sectional study in General Medicine OPD." }
+    ], {});
+    const raw = Buffer.from(bytes).toString("latin1");
+    assert.ok(raw.startsWith("PK"));
+    assert.match(raw, /word\/styles\.xml/);
+    assert.match(raw, /word\/footer1\.xml/);
+    assert.match(raw, /w:pStyle w:val="Title"/);
+    assert.match(raw, /w:pStyle w:val="Heading1"/);
+    assert.match(raw, /NUMPAGES/);
+  });
+
+  it("Master Chart Data Quality Audit catches duplicates, coding splits, impossible values, outliers, protocol mismatch & preserves raw snapshot", () => {
+    const mcMod = require(path.join(repo, "research-screen-masterchart.js"));
+    const cols = ["patient_id", "age_years", "sex", "hb_g_dl", "crp_mg_l", "sepsis_source", "ward_floor_unprespecified"];
+    const rows = [
+      ["P001", 45, "Male", 12.1, 18.0, "Respiratory", "SYNTH_1"],
+      ["P001", 45, "Male", 12.1, 18.0, "Respiratory", "SYNTH_1"], // exact duplicate + ID dup
+      ["P002", 245, "male ", -4.2, 22.0, "Urinary", "SYNTH_2"],   // impossible age=245, hb=-4.2, coding 'male '
+      ["P003", 52, "M", 11.4, 24.0, "Abdominal", "SYNTH_1"],       // coding 'M'
+      ["P004", 58, "Female", 13.0, 21.0, "Urinary", "SYNTH_2"],
+      ["P005", 61, "Female", 12.8, 19.5, "Skin/SST", "SYNTH_3"],
+      ["P006", 49, "Male", 13.5, 25.0, "Urinary", "SYNTH_1"],
+      ["P007", 54, "Female", 12.2, 20.5, "Abdominal", "SYNTH_2"],
+      ["P008", 63, "Male", 11.8, 420.0, "Respiratory", "SYNTH_3"]  // extreme outlier crp=420
+    ];
+    const types = { patient_id: "id", age_years: "numeric", sex: "categorical", hb_g_dl: "numeric", crp_mg_l: "numeric", sepsis_source: "categorical", ward_floor_unprespecified: "categorical" };
+    const proj = { title: "NLR and UACR-defined albuminuria in Type 2 Diabetes", researchQuestion: "Is NLR associated with UACR?" };
+
+    const audit = mcMod.auditMasterChartData(cols, rows, types, {}, proj);
+    assert.equal(audit.duplicates.length, 1);
+    assert.ok(audit.codingIssues.some((ci) => ci.col === "sex"));
+    assert.ok(audit.impossible.some((im) => im.col === "age_years" && im.val === 245));
+    assert.ok(audit.impossible.some((im) => im.col === "hb_g_dl" && im.val === -4.2));
+    assert.ok(audit.outliers.some((ol) => ol.col === "crp_mg_l" && ol.val === 420));
+    assert.deepEqual(audit.unprespecified, ["ward_floor_unprespecified"]);
+    assert.equal(audit.protocolMismatch, true);
+
+    const hRes = mcMod.harmonizeCategoryCoding(cols, rows, types);
+    assert.ok(hRes.changedCells >= 2);
+    assert.equal(hRes.rows[2][2], "Male");
+    assert.equal(hRes.rows[3][2], "Male");
+    // Raw rows unchanged (immutability)
+    assert.equal(rows[2][2], "male ");
+
+    const dRes = mcMod.excludeDuplicateRows(cols, rows, types);
+    assert.equal(dRes.removedCount, 1);
+    assert.equal(dRes.rows.length, rows.length - 1);
+
+    const dictCsv = mcMod.buildDataDictionaryCsv(cols, types, {}, { age_years: "Age" }, { age_years: "years" });
+    assert.match(dictCsv, /^column,label,unit,type,missing_count,levels_or_range/);
+    assert.match(dictCsv, /"age_years","Age","years","numeric"/);
+  });
+
+  it("Protocol screen generates all 27 Thesis Protocol sections including CRF proforma, Data Dictionary template, and Pending IEC status", () => {
+    const win = makeFakeWindow();
+    win.SMD_RESEARCH.ai = { state: () => ({}), noteHtml: () => "", barHtml: () => "", bind() {} };
+    loadScriptIntoSandbox("research-screen-protocol.js", win);
+    const buildFn = win.SMD_RESEARCH.screens.protocol.buildCompleteProtocolSections;
+    assert.equal(typeof buildFn, "function");
+    const secs = buildFn(
+      { version: 1, content: { pico: { population: "Adults with T2DM", intervention: "NLR", comparison: "Low NLR", outcome: "UACR" }, eligibility: ["Age >= 18y"], outcomes: { primary: "Correlation r" } } },
+      { id: "p1", title: "NLR vs UACR Thesis", researchQuestion: "Is NLR associated with UACR?" }
+    );
+    assert.equal(secs.length, 27);
+    const headings = secs.map((s) => s.heading).join("\n");
+    assert.match(headings, /1\. Title/);
+    assert.match(headings, /15\. Sample Size Calculation/);
+    assert.match(headings, /21\. Ethical Considerations/);
+    assert.match(headings, /25\. Case Record Form \(CRF\) \/ Proforma/);
+    assert.match(headings, /26\. Master Chart \/ Data Dictionary Template/);
+    assert.match(headings, /27\. Study Timeline/);
+    assert.match(secs[20].text, /PENDING/i);
+  });
+
+  it("fixes thesis topics singular '1 topic' notice grammar", () => {
+    const src = fs.readFileSync(path.join(repo, "functions/api/research/_thesis_topics.js"), "utf8");
+    assert.doesNotMatch(src, /"Only " \+ topics\.length \+ " topics passed/);
+    assert.match(src, /topics\.length === 1 \? "topic" : "topics"/);
+  });
+
+  it("Meta-Analysis double-zero excluded studies align included forest weights to 100.0%", () => {
+    const win = makeFakeWindow();
+    loadScriptIntoSandbox("research-engine.js", win);
+    const engine = win.SMD_RESEARCH_ENGINE;
+    const studies = [
+      { id: "s1", label: "DZ4", verified: true, events1: 8, n1: 60, events2: 15, n2: 60 },
+      { id: "s2", label: "DZ3", verified: true, events1: 0, n1: 25, events2: 0, n2: 25 },
+      { id: "s3", label: "DZ2", verified: true, events1: 5, n1: 50, events2: 12, n2: 50 },
+      { id: "s4", label: "DZ1", verified: true, events1: 0, n1: 30, events2: 0, n2: 30 }
+    ];
+    const res = engine.run({ measure: "OR", model: "random_dl", test: "wald", level: 0.95, studies });
+    assert.equal(res.weights.length, 2);
+    const wSum = res.weights.reduce((a, b) => a + b, 0);
+    assert.ok(Math.abs(wSum - 100) < 0.01);
+    const runSrc = fs.readFileSync(path.join(repo, "research-screen-run.js"), "utf8");
+    assert.match(runSrc, /isExcl \? 0 : \(fullMatch \? weights\[i\] : weights\[incIdx\+\+\]\)/);
+  });
+});

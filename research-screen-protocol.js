@@ -465,8 +465,14 @@
 
     if (st.viewedVersion == null) {
       h.push('<div class="rmd-card-actions">');
-      if (!primaryProj) {
+      if (primaryProj) {
+        h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-docx">Download Protocol (DOCX)</button>');
+        h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-pdf">Download Protocol (PDF)</button>');
+        h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-csv-template">Master Chart Template (.csv)</button>');
+      } else {
         h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-prospero">Export PROSPERO Fields</button>');
+        h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-docx">Download Protocol (DOCX)</button>');
+        h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-pdf">Download Protocol (PDF)</button>');
       }
       if (!locked && canEdit) {
         h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-edit">Edit &amp; Save New Version</button>');
@@ -483,7 +489,97 @@
       }
     }
     h.push('</div>');
+    var fullSecs = buildCompleteProtocolSections(proto, project);
+    h.push('<div class="rmd-card" data-rmd-proto-complete="1">');
+    h.push('<h3 class="rmd-card-heading">Complete Thesis Protocol &amp; Synopsis (' + fullSecs.length + ' sections)</h3>');
+    h.push('<div class="rmd-banner rmd-banner-info" role="status"><strong>Ethics &amp; Registration Status:</strong> Institutional Ethics Committee (IEC) approval and prospective CTRI registration are required before recruiting the first patient.</div>');
+    h.push('<details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:600;">Preview all ' + fullSecs.length + ' protocol sections (including CRF proforma, data dictionary template &amp; timeline)</summary>');
+    for (var fsi = 0; fsi < fullSecs.length; fsi++) {
+      h.push('<div style="margin-top:10px;"><strong>' + esc(fullSecs[fsi].heading) + '</strong><p style="margin:3px 0;white-space:pre-line;">' + esc(fullSecs[fsi].text) + '</p></div>');
+    }
+    h.push('</details></div>');
     return h.join("\n");
+  }
+
+  function buildCompleteProtocolSections(proto, project) {
+    var c = (proto && proto.content) || {};
+    var pico = c.pico || {};
+    var out = c.outcomes || {};
+    var saved = savedTopicFor(project && project.id);
+    var top = (saved && saved.topic) || {};
+    var intake = (saved && saved.intake) || {};
+    var title = ((c.prospero && c.prospero.reviewTitle) || (project && project.title) || "Thesis Protocol").trim();
+    var pop = pico.population || top.population || "Eligible adult patients presenting to the study department";
+    var exp = pico.intervention || top.exposure || "Primary exposure or intervention variable";
+    var cmp = pico.comparison || top.comparator || "Appropriate comparator or unexposed group";
+    var outc = pico.outcome || top.outcome || "Primary clinical or laboratory outcome";
+    var elig = (Array.isArray(c.eligibility) && c.eligibility.length) ? c.eligibility : ["Adults meeting diagnostic inclusion criteria and providing written informed consent", "Exclude acute confounding illness or incomplete baseline records"];
+    var prim = out.primary || outc;
+    var secOut = (Array.isArray(out.secondary) && out.secondary.length) ? out.secondary.join("; ") : "Secondary clinical severity, lab correlates, and subgroup comparisons";
+    var setting = (intake.setting ? String(intake.setting) : "Tertiary teaching hospital outpatient department and inpatient medical wards");
+    var duration = (intake.months ? (intake.months + " months") : (top.durationMonths ? (top.durationMonths + " months") : "18 months"));
+    var design = (project && (project.studyType || project.design)) || top.design || "Observational study";
+    var ssPara = top.sampleSizeExplanation || top.sampleSizeNote || "Sample size estimated at two-sided alpha = 0.05 and 80% power, inflated by 10% for incomplete records or attrition.";
+    var dataFields = (Array.isArray(top.dataToCollect) && top.dataToCollect.length) ? top.dataToCollect : ["Patient ID (anonymised)", "Age (years)", "Sex", "Clinical duration / comorbidities", exp, outc];
+    var crfLines = ["Case Record Form (CRF) / Study Proforma Fields:"];
+    var dictLines = ["column,type,unit,operational_definition"];
+    for (var di = 0; di < dataFields.length; di++) {
+      crfLines.push("  " + (di + 1) + ". " + dataFields[di] + ": __________________________");
+      var slug = String(dataFields[di]).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || ("var_" + (di + 1));
+      dictLines.push('"' + slug + '","text","","Collected per standardized protocol for ' + String(dataFields[di]).replace(/"/g, '""') + '"');
+    }
+    var refs = [];
+    if (top && Array.isArray(top.readingList)) {
+      for (var ri = 0; ri < top.readingList.length; ri++) {
+        var rp = top.readingList[ri];
+        if (rp && (rp.pmid || rp.title)) {
+          refs.push((rp.authors ? rp.authors + ". " : "") + (rp.title || "") + (rp.journal ? " " + rp.journal + "." : "") + (rp.year ? " " + rp.year + "." : "") + (rp.pmid ? " PMID: " + rp.pmid + "." : ""));
+        }
+      }
+    }
+    if (!refs.length) refs.push("Verify and insert PubMed / Europe PMC references saved in the Literature Search tab before final submission.");
+
+    return [
+      { heading: "1. Title", text: title },
+      { heading: "2. Background", text: "Clinical context: investigating " + exp + " in relation to " + outc + " among " + pop + " addresses a practical bedside diagnostic or prognostic need using accessible clinical investigations." },
+      { heading: "3. Introduction", text: (top.rationale || top.summary || "Routinely available clinical and laboratory markers may aid risk stratification when integrated with standardized outcome definitions.") },
+      { heading: "4. Literature Review", text: (top.evidenceSummary || "Published literature was queried via PubMed and Europe PMC. Verified key citations are listed in Section 24; full critical appraisal should be cross-checked in the Search and Screening workspace.") },
+      { heading: "5. Rationale", text: (top.whyMatters || "Evaluating " + exp + " using standardized hospital workflows provides locally relevant evidence to guide clinical evaluation and follow-up.") },
+      { heading: "6. Research Gap", text: (top.gap || "Local quantitative validation establishing the magnitude, cutoff utility, and confounder adjustment of " + exp + " vs " + outc + " remains limited.") },
+      { heading: "7. Research Question", text: (project && project.researchQuestion) || title },
+      { heading: "8. Aim and Objectives", text: "Primary Objective: To evaluate " + prim + " comparing " + exp + " vs " + cmp + ".\nSecondary Objectives: To assess " + secOut + "." },
+      { heading: "9. Hypothesis", text: "Null Hypothesis (H0): There is no statistically significant association between " + exp + " and " + prim + ".\nAlternate Hypothesis (H1): A clinically and statistically meaningful association exists between " + exp + " and " + prim + "." },
+      { heading: "10. Study Design", text: design + " (" + ((c.prospero && c.prospero.framework === "PECO") ? "PECO observational framework" : "PICO framework") + ")." },
+      { heading: "11. Study Setting", text: setting },
+      { heading: "12. Study Duration", text: duration + " (including synopsis approval, IEC clearance, recruitment, data cleaning, analysis, and thesis submission)." },
+      { heading: "13. Study Population", text: pop },
+      { heading: "14. Inclusion and Exclusion Criteria", text: elig.map(function (e, idx) { return (idx + 1) + ". " + e; }).join("\n") },
+      { heading: "15. Sample Size Calculation and Assumptions", text: ssPara + "\nNote: Key effect-size, prevalence/variance, and attrition assumptions must be reviewed and approved by the thesis supervisor and institutional biostatistician prior to initiation." },
+      { heading: "16. Sampling Technique", text: "Consecutive eligible consenting patients meeting inclusion criteria during the recruitment window (" + ((intake.patientsPerMonth ? intake.patientsPerMonth + " expected eligible patients/month" : "all eligible attendees")).toString() + ")." },
+      { heading: "17. Methodology", text: "Following written informed consent and IEC approval, baseline demographics, clinical history, physical parameters, and standardized laboratory investigations will be recorded on a structured Case Record Form." },
+      { heading: "18. Study Variables and Operational Definitions", text: "Exposure / Predictor: " + exp + "\nComparator: " + cmp + "\nPrimary Outcome: " + prim + "\nSecondary Outcomes: " + secOut + "\nConfounders: " + (top.risks || "Age, sex, disease duration, comorbidities, acute intercurrent illness, concomitant medications.") },
+      { heading: "19. Data Collection Procedure", text: "Standardized clinical and laboratory measurements will be entered into a de-identified master chart (patient names, phone numbers, and MRNs excluded from analysis files) under versioned audit control." },
+      { heading: "20. Statistical Analysis Plan", text: "Normality assessed via Shapiro-Wilk / skewness; continuous variables summarized as mean +/- SD or median (IQR). Group comparisons via Student t / Mann-Whitney U or ANOVA / Kruskal-Wallis; categorical variables via chi-square or Fisher exact test; multivariable regression adjusted for prespecified confounders; two-sided p < 0.05 significant." },
+      { heading: "21. Ethical Considerations", text: "Status: Institutional Ethics Committee (IEC) approval PENDING (must be obtained in writing prior to enrolling any participant). Prospective CTRI registration required for interventional trials and recommended for thesis transparency." },
+      { heading: "22. Informed Consent Requirements", text: "Written informed consent in a language understood by the participant (Patient Information Sheet + signed Consent Form) will be obtained after explaining purpose, procedures, confidentiality, and voluntary withdrawal rights." },
+      { heading: "23. Patient Confidentiality", text: "Each participant is assigned a coded study ID. Direct identifiers remain solely in a locked linkage log with the investigator; analysis master charts remain de-identified." },
+      { heading: "24. References", text: refs.join("\n") },
+      { heading: "25. Case Record Form (CRF) / Proforma", text: crfLines.join("\n") },
+      { heading: "26. Master Chart / Data Dictionary Template", text: "Recommended spreadsheet header schema (one row per participant, no PHI):\n" + dictLines.join("\n") },
+      { heading: "27. Study Timeline", text: "Months 1-2: Synopsis & Protocol Review -> Months 2-4: IEC Clearance & Pre-testing -> Months 4-13: Participant Enrolment & Data Collection -> Months 13-15: Data Cleaning & Statistical Analysis -> Months 15-18: Thesis Writing, Plagiarism/Checklist Audit & Submission." }
+    ];
+  }
+
+  function protocolCsvTemplate(proto, project) {
+    var saved = savedTopicFor(project && project.id);
+    var top = (saved && saved.topic) || {};
+    var cols = ["study_id", "age_years", "sex"];
+    var extra = Array.isArray(top.dataToCollect) ? top.dataToCollect : ["exposure_value", "primary_outcome"];
+    for (var i = 0; i < extra.length; i++) {
+      var slug = String(extra[i]).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      if (slug && cols.indexOf(slug) < 0 && !/age|sex|id/.test(slug)) cols.push(slug);
+    }
+    return cols.join(",") + "\nSTUDY_001,,,\n";
   }
 
   function renderVersions(proto) {
@@ -585,7 +681,9 @@
       st.startingNew = false;
       st.draft = null;
       st.announce = "Saved protocol version " + (data.protocol.version || 1) + " as a draft.";
-      st.loaded = false;
+      st.versions = [data.protocol].concat((st.versions || []).filter(function (v) { return v && v.version !== data.protocol.version; }));
+      st.loaded = true;
+      st.loading = false;
       render(container);
     }).catch(function (err) {
       if (mySeq !== seq) return;
@@ -672,6 +770,42 @@
     on('[data-rmd="proto-prospero"]', function () {
       var proto = st.viewedProtocol || st.protocol;
       if (proto) exportProspero(proto, project);
+    });
+    on('[data-rmd="proto-docx"]', function () {
+      var proto = st.viewedProtocol || st.protocol;
+      if (!proto) return;
+      var secs = buildCompleteProtocolSections(proto, project);
+      var docxSecs = secs.map(function (s, idx) { return { id: "sec_" + (idx + 1), heading: s.heading, text: s.text }; });
+      if (typeof SMD.docxFromSections !== "function") {
+        p2().flashNotice(G.document.getElementById("rmdScreenBody"), "Word exporter is loading. Try again.", "error");
+        return;
+      }
+      var title = (project && project.title) || "Thesis Protocol";
+      var bytes = SMD.docxFromSections(title, docxSecs, {});
+      var slug = p2().fileSlug(title, "protocol") + "-protocol-v" + (proto.version || 1) + ".docx";
+      p2().downloadBytes(slug, bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", title);
+    });
+    on('[data-rmd="proto-pdf"]', function () {
+      var proto = st.viewedProtocol || st.protocol;
+      if (!proto) return;
+      var pdfGen = SMD.pdfFromSections || (typeof require === "function" ? require("./research-pdf-doc.js").pdfFromSections : null);
+      if (typeof pdfGen !== "function") {
+        p2().flashNotice(G.document.getElementById("rmdScreenBody"), "PDF exporter unavailable.", "error");
+        return;
+      }
+      var title = (project && project.title) || "Thesis Protocol";
+      var secs = buildCompleteProtocolSections(proto, project);
+      var bytes = pdfGen(title + " (Thesis Protocol v" + (proto.version || 1) + ")", secs, {
+        subtitle: "IEC & Registration: Pending approval before recruitment"
+      });
+      var slug = p2().fileSlug(title, "protocol") + "-protocol-v" + (proto.version || 1) + ".pdf";
+      p2().downloadBytes(slug, bytes, "application/pdf", title);
+    });
+    on('[data-rmd="proto-csv-template"]', function () {
+      var proto = st.viewedProtocol || st.protocol;
+      var csv = protocolCsvTemplate(proto, project);
+      var slug = p2().fileSlug((project && project.title) || "masterchart", "masterchart") + "-template.csv";
+      p2().downloadText(slug, csv, "text/csv");
     });
     on('[data-rmd="proto-back-latest"]', function () {
       st.viewedVersion = null;
@@ -797,7 +931,8 @@
 
   SMD.screens.protocol = {
     render: render,
-    exportProspero: exportProspero
+    exportProspero: exportProspero,
+    buildCompleteProtocolSections: buildCompleteProtocolSections
   };
 
 })(typeof window !== "undefined" ? window : globalThis);

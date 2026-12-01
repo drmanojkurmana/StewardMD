@@ -2876,7 +2876,20 @@
     return false;
   }
 
+  function isSrProjectForPo(proj) {
+    if (!proj) return true;
+    var stLow = String(proj.studyType || proj.study_type || proj.design || "").toLowerCase();
+    if (!stLow) return true;
+    if (/systematic|meta[-_\s]?anal|review|synthes/i.test(stLow)) return true;
+    if (SMD.journeyFor && typeof SMD.journeyFor === "function") {
+      var j = SMD.journeyFor(proj);
+      if (Array.isArray(j) && j.indexOf("prisma") >= 0) return true;
+    }
+    return false;
+  }
+
   function renderDraftCard(man, proj, isCaseReport, hasDraft) {
+    var srForPo = isSrProjectForPo(proj);
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
     var poBusyOrReview = !!(st.poConfirm || isPoActive || st.poResumeCheckpoint || st.poStatus === "failed" || st.poStatus === "paused" || st.poStatus === "cancelled" || st.poError || (st.ai && (st.ai.busy || st.ai.error)));
     var caseStillEmpty = isCaseReport && !hasSectionText(man, "casePresentation") && !hasSectionText(man, "abstract");
@@ -2921,7 +2934,8 @@
     }
     h.push('  <div class="rmd-man-draft-options">');
     if (!isCaseReport) {
-      if (isPoEnabled()) {
+      var showPoCard = isPoEnabled() && srForPo;
+      if (showPoCard) {
         h.push('    <div class="rmd-draft-opt">');
         h.push('      <div class="rmd-draft-opt-label">' + (draftOpt.sectionId ? 'Section draft (PaperOrchestra)' : 'Full paper (PaperOrchestra)') + '</div>');
         h.push('      <div class="rmd-draft-opt-desc">Drafts IMRaD (all manuscript sections) from your protocol, verified studies and saved analysis on this phone.</div>');
@@ -2940,7 +2954,7 @@
         draftOption: draftOpt,
         askLabel: askLbl,
         manualLabel: "Write it myself",
-        askBtnClass: isPoEnabled() ? "rmd-btn-subtle" : "rmd-btn-primary"
+        askBtnClass: showPoCard ? "rmd-btn-subtle" : "rmd-btn-primary"
       }));
       h.push('    </div>');
     } else {
@@ -4957,14 +4971,15 @@
 
   var INLINE_BOLD_LABEL_G_RE = /(^|[.!?]\s+)((?:Background|Objectives?|Methods|Results|Conclusions?|Protocol\s+and\s+eligibility|Protocol\s+and\s+registration|Information\s+sources\s+and\s+selection|Data\s+and\s+appraisal|Data\s+collection\s+and\s+appraisal|Synthesis|Synthesis\s+methods|Effect\s+measures\s+and\s+synthesis|Sensitivity\s+and\s+reporting\s+bias|Certainty\s+assessment|Sensitivity\s+and\s+certainty|Robustness,\s+reporting\s+bias,\s+certainty|Selection\s+and\s+(?:study\s+characteristics|included\s+evidence)|Study\s+selection\s+and\s+characteristics|Risk\s+of\s+bias\s+and\s+primary\s+outcome|Sensitivity,\s+reporting\s+bias,\s+and\s+certainty|Design,\s+setting,\s+and\s+participants|Variables\s+and\s+outcomes|Bias\s+and\s+sample\s+size|Statistical\s+analysis|Participants\s+and\s+follow-up|Regression\s+results|Participants|Ethics(?:\s+approval\s+and\s+consent\s+to\s+participate)?|Funding|Competing\s+interests|Data\s+availability|Availability\s+of\s+data\s+and\s+materials|Author\s+contributions|Authors'\s+contributions|Authors\s+and\s+affiliations):)/g;
 
-  function docxParagraph(text, bold, size) {
+  function docxParagraph(text, bold, size, styleId) {
     if (!text) return "<w:p/>";
-    if (!bold && !size && /^Appendix\s+[A-Z]\.\s+\S/.test(String(text).trim())) {
-      return docxParagraph(String(text).trim(), true, 0);
+    if (!bold && !size && !styleId && /^Appendix\s+[A-Z]\.\s+\S/.test(String(text).trim())) {
+      return docxParagraph(String(text).trim(), true, 0, "Heading2");
     }
+    var ppr = styleId ? '<w:pPr><w:pStyle w:val="' + styleId + '"/>' + (styleId === "Heading1" || styleId === "Heading2" ? '<w:keepNext/>' : '') + '</w:pPr>' : '';
     var szXml = size ? '<w:sz w:val="' + size + '"/><w:szCs w:val="' + size + '"/>' : "";
-    if (bold) {
-      return "<w:p><w:r><w:rPr><w:b/>" + szXml + '</w:rPr><w:t xml:space="preserve">' + xmlEsc(text) + "</w:t></w:r></w:p>";
+    if (bold || styleId === "Title" || styleId === "Heading1" || styleId === "Heading2") {
+      return "<w:p>" + ppr + "<w:r><w:rPr><w:b/>" + szXml + '</w:rPr><w:t xml:space="preserve">' + xmlEsc(text) + "</w:t></w:r></w:p>";
     }
     if (text.indexOf("**") !== -1) {
       var runs = [];
@@ -5342,7 +5357,7 @@
         break;
       }
     }
-    parts.push(docxParagraph(titleFromSec || man.title || "Manuscript", true, 32));
+    parts.push(docxParagraph(titleFromSec || man.title || "Manuscript", true, 32, "Title"));
     if (man.authors && man.authors.length) {
       /* F-10: an AI tool name is rejected from the byline. */
       var humanAuthors = [];
@@ -5372,7 +5387,7 @@
       var isRefsSec = (sid === "references" || /(?:^|-)references$/.test(sid));
       if (isRefsSec && hasRefsArr) {
         hasPopulatedRefsSection = true;
-        parts.push(docxParagraph(sec.heading || "References", true, 28));
+        parts.push(docxParagraph(sec.heading || "References", true, 28, "Heading1"));
         for (var rdi = 0; rdi < man.references.length; rdi++) {
           var rObj = man.references[rdi];
           var rFmt = formatReferenceLine(rObj);
@@ -5384,7 +5399,7 @@
       if (isRefsSec && String(sec.text || "").trim()) {
         hasPopulatedRefsSection = true;
       }
-      parts.push(docxParagraph(sec.heading || sec.id, true, 28));
+      parts.push(docxParagraph(sec.heading || sec.id, true, 28, "Heading1"));
       var secPlain = plainText(sec.text, man);
       bodyTextForRefs += secPlain + "\n";
       appendSectionBodyBlocks(parts, secPlain, sec.heading || sec.id, tableCounter);
@@ -5403,7 +5418,7 @@
       }
     }
     if (!hasPopulatedRefsSection && hasRefsArr) {
-      parts.push(docxParagraph("References", true, 28));
+      parts.push(docxParagraph("References", true, 28, "Heading1"));
       for (var ri = 0; ri < man.references.length; ri++) {
         var refItem = man.references[ri];
         var refFmt = formatReferenceLine(refItem);
@@ -5412,7 +5427,7 @@
       }
     }
     if (tables.length) {
-      parts.push(docxParagraph("Tables", true, 28));
+      parts.push(docxParagraph("Tables", true, 28, "Heading1"));
       for (var ti = 0; ti < tables.length; ti++) {
         var tblXml = docxTableXml(tables[ti], tableCounter.n++);
         if (tblXml) parts.push(tblXml);
@@ -5421,7 +5436,7 @@
     var docRels = [];
     var mediaFiles = [];
     if (validFigures.length) {
-      parts.push(docxParagraph("Figures", true, 28));
+      parts.push(docxParagraph("Figures", true, 28, "Heading1"));
       for (var fgi = 0; fgi < validFigures.length; fgi++) {
         var figObj = validFigures[fgi];
         var figNum = fgi + 1;
@@ -5434,13 +5449,32 @@
     }
     for (var ai = 0; ai < appendixSections.length; ai++) {
       var aSec = appendixSections[ai];
-      parts.push(docxParagraph(aSec.heading || aSec.id, true, 28));
+      parts.push(docxParagraph(aSec.heading || aSec.id, true, 28, "Heading1"));
       var aLines = plainText(aSec.text, man).split("\n");
       for (var aj = 0; aj < aLines.length; aj++) {
         parts.push(docxParagraph(aLines[aj], false, 0));
       }
     }
     parts.push(docxParagraph(aiDisclosureText(man.ai), false, 0));
+    var stylesRelId = "rId" + (docRels.length + 1);
+    var footerRelId = "rId" + (docRels.length + 2);
+    docRels.push('<Relationship Id="' + stylesRelId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>');
+    docRels.push('<Relationship Id="' + footerRelId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>');
+    var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>' +
+      '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:style>' +
+      '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="80"/></w:pPr><w:rPr><w:b/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr></w:style>' +
+      '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="160" w:after="60"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>' +
+      '</w:styles>';
+    var footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:p><w:pPr><w:jc w:val="right"/></w:pPr>' +
+      '<w:r><w:rPr><w:sz w:val="18"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve">Page </w:t></w:r>' +
+      '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>' +
+      '<w:r><w:rPr><w:sz w:val="18"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve"> of </w:t></w:r>' +
+      '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> NUMPAGES </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>' +
+      '</w:p></w:ftr>';
     var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"' +
       ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"' +
@@ -5448,7 +5482,7 @@
       ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"' +
       ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>' +
       parts.join("") +
-      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
+      '<w:sectPr><w:footerReference w:type="default" r:id="' + footerRelId + '"/><w:pgSz w:w="11906" w:h="16838"/>' +
       '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr>' +
       "</w:body></w:document>";
     var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -5457,6 +5491,8 @@
       '<Default Extension="xml" ContentType="application/xml"/>' +
       (validFigures.length ? '<Default Extension="png" ContentType="image/png"/>' : "") +
       '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+      '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>' +
       "</Types>";
     var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
@@ -5465,16 +5501,16 @@
     var zipEntries = [
       { name: "[Content_Types].xml", data: utf8Bytes(contentTypes) },
       { name: "_rels/.rels", data: utf8Bytes(rels) },
-      { name: "word/document.xml", data: utf8Bytes(doc) }
+      { name: "word/document.xml", data: utf8Bytes(doc) },
+      { name: "word/styles.xml", data: utf8Bytes(stylesXml) },
+      { name: "word/footer1.xml", data: utf8Bytes(footerXml) }
     ];
-    if (docRels.length) {
-      var docRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-        docRels.join("") +
-        "</Relationships>";
-      zipEntries.push({ name: "word/_rels/document.xml.rels", data: utf8Bytes(docRelsXml) });
-      for (var mi = 0; mi < mediaFiles.length; mi++) zipEntries.push(mediaFiles[mi]);
-    }
+    var docRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      docRels.join("") +
+      "</Relationships>";
+    zipEntries.push({ name: "word/_rels/document.xml.rels", data: utf8Bytes(docRelsXml) });
+    for (var mi = 0; mi < mediaFiles.length; mi++) zipEntries.push(mediaFiles[mi]);
     return zipStore(zipEntries);
   }
 
@@ -6523,20 +6559,57 @@
     }).catch(function () { return { tables: [], figures: [] }; });
   }
 
-  function exportDocx(container) {
+  function buildPdfBytesFromManuscript(man, extras) {
+    extras = extras || {};
+    var pdfGen = SMD.pdfFromSections || (typeof require === "function" ? require("./research-pdf-doc.js").pdfFromSections : null);
+    if (typeof pdfGen !== "function") throw new Error("PDF generator unavailable.");
+    var orderedSections = sortSections((man && man.sections) || []);
+    var secList = [];
+    var refsOut = [];
+    var hasRefsArr = Array.isArray(man && man.references) && man.references.length > 0;
+    for (var i = 0; i < orderedSections.length; i++) {
+      var sItem = orderedSections[i];
+      if (!sItem) continue;
+      var sId = String(sItem.id || "").toLowerCase();
+      if (sId === "title") continue;
+      if ((sId === "references" || /(?:^|-)references$/.test(sId)) && hasRefsArr) continue;
+      secList.push({ heading: sItem.heading || sItem.id, text: plainText(sItem.text, man) });
+    }
+    if (hasRefsArr) {
+      for (var ri = 0; ri < man.references.length; ri++) {
+        var rLine = formatReferenceLine(man.references[ri]);
+        if (rLine) refsOut.push(rLine.replace(/^\d+\.\s+/, ""));
+      }
+    }
+    var subParts = [];
+    if (man && man.authors && man.authors.length) {
+      var hum = man.authors.filter(function (a) { return !isAiAuthorName(a); });
+      if (hum.length) subParts.push(hum.join(", "));
+    }
+    if (man && man.affiliations) subParts.push(man.affiliations);
+    return pdfGen(effectiveManTitle(man) || (man && man.title) || "Manuscript", secList, {
+      subtitle: subParts.join(" | "),
+      tables: extras.tables || [],
+      figures: extras.figures || [],
+      references: refsOut,
+      disclosure: aiDisclosureText(man && man.ai)
+    });
+  }
+
+  function exportDocx(container, wantPdf) {
     if (st.exporting) return;
 
     var store = SMD.store;
     var proj = store ? store.getProject(st.projectId) : null;
     if (proj && !proj.serverId) {
-      st.exportNotice = "This project is saved on this phone only. Save it to your account to download the Word file.";
+      st.exportNotice = "This project is saved on this phone only. Save it to your account to download the file.";
       st.exportNoticeKind = "warn";
       render(container);
       return;
     }
 
     st.exporting = true;
-    st.exportNotice = "Checking the paper before download...";
+    st.exportNotice = wantPdf ? "Generating PDF document..." : "Checking the paper before download...";
     st.exportNoticeKind = "info";
     st.gateFailures = [];
     st.consentBlocked = false;
@@ -6563,8 +6636,12 @@
         showGates(unresolved);
         return Promise.resolve(false);
       }
-      var name = SMD.p2.fileSlug(man.title, "manuscript") + "-draft.docx";
+      var slug = SMD.p2.fileSlug(man.title, "manuscript");
       return collectDocxExtras(man, proj).then(function (extras) {
+        if (wantPdf) {
+          var pdfBytes = buildPdfBytesFromManuscript(man, extras);
+          return SMD.p2.downloadBytes(slug + "-draft.pdf", pdfBytes, "application/pdf", man.title);
+        }
         var bytes = buildDocxBytes(man, extras);
         var decoded = "";
         if (typeof G.TextDecoder === "function" && bytes && bytes.length) {
@@ -6578,7 +6655,7 @@
           }]);
           return false;
         }
-        return SMD.p2.downloadBytes(name, bytes,
+        return SMD.p2.downloadBytes(slug + "-draft.docx", bytes,
           "application/vnd.openxmlformats-officedocument.wordprocessingml.document", man.title);
       }).then(function (ok) {
         if (ok === false) return;
@@ -7086,6 +7163,7 @@
     h.push('  <div class="rmd-man-actions">');
     if (hasDraft) {
       h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-export">Download Word file</button>');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-pdf">Download PDF</button>');
       if (allApproved && !isApproved) {
         h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-approve">Mark as final</button>');
       } else if (isApproved && !isLocked) {
@@ -7852,7 +7930,13 @@
     var btnExport = container.querySelector('[data-rmd="manuscript-export"]');
     if (btnExport) {
       btnExport.onclick = function () {
-        exportDocx(container);
+        exportDocx(container, false);
+      };
+    }
+    var btnExportPdf = container.querySelector('[data-rmd="manuscript-export-pdf"]');
+    if (btnExportPdf) {
+      btnExportPdf.onclick = function () {
+        exportDocx(container, true);
       };
     }
 
@@ -8542,7 +8626,9 @@
     _findUnresolvedTokens: findUnresolvedTokens,
     _manuscriptWordCounts: manuscriptWordCounts,
     _buildDocxBytes: buildDocxBytes,
-    _exportDocx: exportDocx,
+    _buildPdfBytes: buildPdfBytesFromManuscript,
+    _exportDocx: function (c) { return exportDocx(c, false); },
+    _exportPdf: function (c) { return exportDocx(c, true); },
     _buildSrDocxSpec: buildSrDocxSpec,
     _svgToPngBytes: svgToPngBytes,
     _collectDocxExtras: collectDocxExtras,
