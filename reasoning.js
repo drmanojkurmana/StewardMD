@@ -4426,23 +4426,51 @@
       (t.caption ? '<p class="kbr-note">' + esc(t.caption) + '</p>' : '') + '</figure>';
   }
   // A step pathway is long: it folds shut under its title and opens on a tap (owner 2026-11-05: "make this pathway collapsable").
-  // A pathway page frame grows to its content (same-origin), and keeps tracking it as the page switches views.
-  document.addEventListener("load", function (ev) {
-    var f = ev.target;
-    if (!f || f.tagName !== "IFRAME" || !/(^|\s)kbr-page(\s|$)/.test(f.className)) return;
-    try {
-      var root = f.contentDocument.documentElement;
-      var fit = function () { f.style.height = root.scrollHeight + "px"; };
-      fit();
-      if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
-    } catch (_) {}
-  }, true);
+  // A pathway page opens in its own full-screen view (owner 2026-12-01: it did not fit inline). The page is
+  // same-origin, so it is measured and scaled down to the screen width; "Zoom" switches to 1:1 with scrolling.
+  function pathView(url, title) {
+    var old = document.getElementById("smdPathView"); if (old) old.parentNode.removeChild(old);
+    var o = document.createElement("div"); o.id = "smdPathView"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", title || "Pathway");
+    o.innerHTML = '<div class="ppv-bar"><button type="button" class="ppv-back">&#8249; Back</button><span class="ppv-title">' + esc(title || "Pathway") + '</span><button type="button" class="ppv-fit" aria-pressed="false">Zoom</button></div>' +
+      '<div class="ppv-stage"><iframe class="ppv-frame" src="' + esc(url) + '" title="' + esc(title || "Pathway") + '"></iframe></div>';
+    document.body.appendChild(o);
+    var f = o.querySelector(".ppv-frame"), stage = o.querySelector(".ppv-stage"), fitBtn = o.querySelector(".ppv-fit"), natural = false, ro = null;
+    function layout() {
+      var W = stage.clientWidth, H = stage.clientHeight, s = 1;
+      f.style.width = W + "px"; f.style.height = H + "px"; f.style.transform = "";
+      if (natural) return;
+      try {
+        var d = f.contentDocument, sw = Math.max(d.documentElement.scrollWidth, d.body ? d.body.scrollWidth : 0);
+        if (sw > W + 2) { s = W / sw; f.style.width = sw + "px"; f.style.height = (H / s) + "px"; f.style.transform = "scale(" + s + ")"; }
+      } catch (_) {}
+    }
+    function close() { if (ro) ro.disconnect(); window.removeEventListener("resize", layout); document.removeEventListener("keydown", key); if (o.parentNode) o.parentNode.removeChild(o); document.documentElement.classList.remove("ppv-open"); }
+    function key(e) { if (e.key === "Escape") close(); }
+    f.addEventListener("load", function () {
+      layout();
+      try { if (window.ResizeObserver) { ro = new ResizeObserver(layout); ro.observe(f.contentDocument.documentElement); } } catch (_) {}
+    });
+    fitBtn.addEventListener("click", function () { natural = !natural; fitBtn.setAttribute("aria-pressed", natural ? "true" : "false"); fitBtn.textContent = natural ? "Fit" : "Zoom"; layout(); });
+    o.querySelector(".ppv-back").addEventListener("click", close);
+    window.addEventListener("resize", layout); document.addEventListener("keydown", key);
+    document.documentElement.classList.add("ppv-open");
+    layout();
+  }
+  window.SMD_PATHVIEW = { open: pathView };
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-pv]"); if (!b) return;
+    e.preventDefault(); pathView(b.getAttribute("data-pv"), b.getAttribute("data-pv-title"));
+  });
+  function kbrPathBtn(a, label) {
+    return '<button type="button" class="kbr-fold-sum kbr-pathbtn" data-pv="' + esc(a.page) + '" data-pv-title="' + esc(a.title || "Pathway") + '" aria-label="Open ' + esc(a.title || "pathway") + ' full screen"><span>' + esc(label || a.title || "Pathway") + '</span>' + DX_CHEV + '</button>';
+  }
   function kbrAlgo(a) {
+    if (a.page) return '<div class="kbr-fold kbr-fold--page">' + kbrPathBtn(a) + '</div>';
     return '<details class="kbr-fold"><summary class="kbr-fold-sum"><span>' + esc(a.title || "Pathway") + '</span>' + DX_CHEV + '</summary>' + kbrAlgoBody(a) + '</details>';
   }
   function kbrAlgoBody(a) {
     // An owner-supplied interactive pathway page (kb/pathways/*.html) is shown as-is, never re-drawn as steps.
-    if (a.page) return '<iframe class="kbr-page" src="' + esc(a.page) + '" title="' + esc(a.title || "Pathway") + '" loading="lazy"></iframe>';
+    if (a.page) return kbrPathBtn(a, "Open full screen");
     return '<figure class="kbr-fig"><ol class="kbr-steps">' +
       (a.steps || []).map(function (st) {
         return '<li class="kbr-step' + (st.critical ? " kbr-step--crit" : "") + '"><b>' + esc(st.step) + '</b>' +
