@@ -109,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of capnocytophaga canimorsus infection."
+    },
+    {
+      "id": "capnocytophaga_infection-capnocytophaga-infection-c-canimorsus-oral-species-total-management-idsa-cdc",
+      "title": "Capnocytophaga Infection (C. canimorsus & Oral Species) Total Management (IDSA / CDC)",
+      "page": "/kb/pathways/capnocytophaga-infection-c-canimorsus-oral-species-total-management-idsa-cdc.html"
     }
   ],
   "tables": [
@@ -164,14 +169,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in Capnocytophaga canimorsus infection",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Blood cultures with prolonged incubation", "cells": [{"text": "Slow-growing, CO2-dependent organism; laboratory alerted to animal exposure"}], "cite": "c1"},
-        {"parameter": "Peripheral blood film", "cells": [{"text": "Gram-negative bacilli within neutrophils in fulminant sepsis"}], "cite": "c1"},
-        {"parameter": "Full blood count and coagulation studies", "cells": [{"text": "Disseminated intravascular coagulation"}], "cite": "c1"},
-        {"parameter": "Renal and liver function and lactate", "cells": [{"text": "Organ perfusion"}], "cite": "c1"},
-        {"parameter": "Lumbar puncture and culture", "cells": [{"text": "If meningitis is suspected"}], "cite": "c1"},
-        {"parameter": "Splenic status and immune function", "cells": [{"text": "Asplenia, hyposplenism or immunosuppression"}], "cite": "c1"}
+        {
+          "parameter": "Blood cultures with prolonged incubation",
+          "cells": [
+            {
+              "text": "Slow-growing, CO2-dependent organism; laboratory alerted to animal exposure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Peripheral blood film",
+          "cells": [
+            {
+              "text": "Gram-negative bacilli within neutrophils in fulminant sepsis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count and coagulation studies",
+          "cells": [
+            {
+              "text": "Disseminated intravascular coagulation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal and liver function and lactate",
+          "cells": [
+            {
+              "text": "Organ perfusion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lumbar puncture and culture",
+          "cells": [
+            {
+              "text": "If meningitis is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Splenic status and immune function",
+          "cells": [
+            {
+              "text": "Asplenia, hyposplenism or immunosuppression"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -179,15 +234,95 @@
       "kind": "treatment",
       "title": "Management options in Capnocytophaga canimorsus infection",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Empirical broad-spectrum antibiotics", "cells": [{"text": "Beta-lactam/beta-lactamase inhibitor such as co-amoxiclav or piperacillin-tazobactam once suspected"}, {"text": "Early treatment"}], "cite": "c1"},
-        {"parameter": "Sepsis resuscitation", "cells": [{"text": "Fluids, vasopressors and organ support for septic shock and multi-organ failure"}, {"text": "Critical care"}], "cite": "c1"},
-        {"parameter": "Disseminated intravascular coagulation and purpura fulminans", "cells": [{"text": "Managed within critical care"}, {"text": "Fulminant disease"}], "cite": "c1"},
-        {"parameter": "Acral gangrene", "cells": [{"text": "Surgical debridement or amputation where tissue is non-viable"}, {"text": "Late"}], "cite": "c1"},
-        {"parameter": "Bite prophylaxis", "cells": [{"text": "Early wound care and antibiotic prophylaxis after animal bites in asplenic or immunocompromised patients"}, {"text": "High-risk hosts"}], "cite": "c1"},
-        {"parameter": "Splenic and immune assessment", "cells": [{"text": "Vaccination and counselling for asplenic patients"}, {"text": "Prevention"}], "cite": "c1"},
-        {"parameter": "Escalation", "cells": [{"text": "Early intensive care referral given rapid deterioration"}, {"text": "Time-critical"}], "cite": "c1"}
+        {
+          "parameter": "Empirical broad-spectrum antibiotics",
+          "cells": [
+            {
+              "text": "Beta-lactam/beta-lactamase inhibitor such as co-amoxiclav or piperacillin-tazobactam once suspected"
+            },
+            {
+              "text": "Early treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sepsis resuscitation",
+          "cells": [
+            {
+              "text": "Fluids, vasopressors and organ support for septic shock and multi-organ failure"
+            },
+            {
+              "text": "Critical care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Disseminated intravascular coagulation and purpura fulminans",
+          "cells": [
+            {
+              "text": "Managed within critical care"
+            },
+            {
+              "text": "Fulminant disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Acral gangrene",
+          "cells": [
+            {
+              "text": "Surgical debridement or amputation where tissue is non-viable"
+            },
+            {
+              "text": "Late"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bite prophylaxis",
+          "cells": [
+            {
+              "text": "Early wound care and antibiotic prophylaxis after animal bites in asplenic or immunocompromised patients"
+            },
+            {
+              "text": "High-risk hosts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Splenic and immune assessment",
+          "cells": [
+            {
+              "text": "Vaccination and counselling for asplenic patients"
+            },
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Escalation",
+          "cells": [
+            {
+              "text": "Early intensive care referral given rapid deterioration"
+            },
+            {
+              "text": "Time-critical"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -197,24 +332,96 @@
       "title": "Diagnosis and management of Capnocytophaga canimorsus infection",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Sepsis within days of a dog or cat bite, scratch or licking of broken skin", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: septic shock, purpura fulminans, acral gangrene, or known asplenia or immunosuppression?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: immediate intensive care; empirical beta-lactam/beta-lactamase inhibitor; resuscitation", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Blood cultures with prolonged incubation and animal history to laboratory; blood film; coagulation studies", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Gram-negative bacilli or organism isolated from cultures?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Targeted antibiotic course; organ support; debridement of non-viable tissue", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Consider meningococcaemia, pneumococcal or Pasteurella infection", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Fulminant disease carries high mortality; survivors may lose limbs to gangrene", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Sepsis within days of a dog or cat bite, scratch or licking of broken skin",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: septic shock, purpura fulminans, acral gangrene, or known asplenia or immunosuppression?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: immediate intensive care; empirical beta-lactam/beta-lactamase inhibitor; resuscitation",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Blood cultures with prolonged incubation and animal history to laboratory; blood film; coagulation studies",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Gram-negative bacilli or organism isolated from cultures?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Targeted antibiotic course; organ support; debridement of non-viable tissue",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Consider meningococcaemia, pneumococcal or Pasteurella infection",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Fulminant disease carries high mortality; survivors may lose limbs to gangrene",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ],

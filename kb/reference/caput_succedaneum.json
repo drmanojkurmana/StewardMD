@@ -99,6 +99,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of caput succedaneum."
+    },
+    {
+      "id": "caput_succedaneum-caput-succedaneum-cephalohaematoma-total-management-aap-nnf-india-nice",
+      "title": "Caput Succedaneum & Cephalohaematoma Total Management (AAP / NNF India / NICE)",
+      "page": "/kb/pathways/caput-succedaneum-cephalohaematoma-total-management-aap-nnf-india-nice.html"
     }
   ],
   "tables": [
@@ -154,12 +159,46 @@
       "kind": "diagnostic",
       "title": "Diagnostic elements in caput succedaneum",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Clinical examination", "cells": [{"text": "Diffuse boggy scalp swelling that crosses suture lines"}], "cite": "c1"},
-        {"parameter": "Overlying bruising or petechiae", "cells": [{"text": "Associated with vacuum delivery or pressure"}], "cite": "c1"},
-        {"parameter": "Distinction from subgaleal haemorrhage", "cells": [{"text": "Subgaleal haemorrhage is more diffuse and fluctuant"}], "cite": "c1"},
-        {"parameter": "Jaundice assessment", "cells": [{"text": "Resorption of associated bruising"}], "cite": "c1"}
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Diffuse boggy scalp swelling that crosses suture lines"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Overlying bruising or petechiae",
+          "cells": [
+            {
+              "text": "Associated with vacuum delivery or pressure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Distinction from subgaleal haemorrhage",
+          "cells": [
+            {
+              "text": "Subgaleal haemorrhage is more diffuse and fluctuant"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Jaundice assessment",
+          "cells": [
+            {
+              "text": "Resorption of associated bruising"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -167,10 +206,28 @@
       "kind": "ddx",
       "title": "Look-alike neonatal scalp swellings",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Cephalohaematoma", "cells": [{"text": "Confined by suture lines, whereas caput crosses them"}], "cite": "c1"},
-        {"parameter": "Subgaleal haemorrhage", "cells": [{"text": "More diffuse and fluctuant, with significant blood loss; caput does not cause this"}], "cite": "c1"}
+        {
+          "parameter": "Cephalohaematoma",
+          "cells": [
+            {
+              "text": "Confined by suture lines, whereas caput crosses them"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Subgaleal haemorrhage",
+          "cells": [
+            {
+              "text": "More diffuse and fluctuant, with significant blood loss; caput does not cause this"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -178,12 +235,59 @@
       "kind": "treatment",
       "title": "Management options in caput succedaneum",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Expectant management", "cells": [{"text": "Scalp oedema reabsorbs spontaneously over a few days"}, {"text": "Principal management"}], "cite": "c1"},
-        {"parameter": "Parental reassurance", "cells": [{"text": "Benign, self-limiting nature explained"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Jaundice monitoring", "cells": [{"text": "Neonatal jaundice from resorption of associated bruising"}, {"text": "Where bruising present"}], "cite": "c1"},
-        {"parameter": "Escalation", "cells": [{"text": "Fluctuant, enlarging swelling or haemodynamic instability suggesting subgaleal haemorrhage"}, {"text": "Urgent"}], "cite": "c1"}
+        {
+          "parameter": "Expectant management",
+          "cells": [
+            {
+              "text": "Scalp oedema reabsorbs spontaneously over a few days"
+            },
+            {
+              "text": "Principal management"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Parental reassurance",
+          "cells": [
+            {
+              "text": "Benign, self-limiting nature explained"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Jaundice monitoring",
+          "cells": [
+            {
+              "text": "Neonatal jaundice from resorption of associated bruising"
+            },
+            {
+              "text": "Where bruising present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Escalation",
+          "cells": [
+            {
+              "text": "Fluctuant, enlarging swelling or haemodynamic instability suggesting subgaleal haemorrhage"
+            },
+            {
+              "text": "Urgent"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -193,24 +297,96 @@
       "title": "Diagnosis and management of caput succedaneum",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Diffuse boggy scalp swelling present at birth that crosses suture lines", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: rapidly enlarging fluctuant swelling, or signs of blood loss or shock?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: assess for subgaleal haemorrhage; resuscitation and paediatric review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Clinical examination; check for bruising and monitor for jaundice", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Swelling crosses sutures and is soft, without fluctuance?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Expectant management and parental reassurance", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Consider cephalohaematoma or subgaleal haemorrhage and reassess", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Resolves spontaneously within days without sequelae", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Diffuse boggy scalp swelling present at birth that crosses suture lines",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: rapidly enlarging fluctuant swelling, or signs of blood loss or shock?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: assess for subgaleal haemorrhage; resuscitation and paediatric review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Clinical examination; check for bruising and monitor for jaundice",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Swelling crosses sutures and is soft, without fluctuance?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Expectant management and parental reassurance",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Consider cephalohaematoma or subgaleal haemorrhage and reassess",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Resolves spontaneously within days without sequelae",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

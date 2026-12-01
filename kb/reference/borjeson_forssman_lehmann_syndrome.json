@@ -105,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of borjeson-forssman-lehmann syndrome (phf6)."
+    },
+    {
+      "id": "borjeson_forssman_lehmann_syndrome-bo-rjeson-forssman-lehmann-syndrome-phf6-x-linked-total-management-genereviews-endocrine-neurogenetics",
+      "title": "Börjeson-Forssman-Lehmann Syndrome (PHF6 X-Linked) Total Management (GeneReviews / Endocrine & Neurogenetics)",
+      "page": "/kb/pathways/bo-rjeson-forssman-lehmann-syndrome-phf6-x-linked-total-management-genereviews-endocrine-neurogenetics.html"
     }
   ],
   "tables": [
@@ -160,13 +165,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in Borjeson-Forssman-Lehmann syndrome",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Endocrine evaluation of the hypothalamic-pituitary-gonadal axis", "cells": [{"text": "Hypogonadism and pubertal status"}], "cite": "c1"},
-        {"parameter": "Assessment of obesity and metabolic complications", "cells": [{"text": "Obesity and its complications"}], "cite": "c1"},
-        {"parameter": "Hand and foot radiographs", "cells": [{"text": "Shortened or tapered digits and metacarpals or metatarsals"}], "cite": "c1"},
-        {"parameter": "Brain MRI and developmental assessment", "cells": [{"text": "Intellectual disability and any structural change"}], "cite": "c1"},
-        {"parameter": "PHF6 sequencing, X-linked gene panel or exome sequencing", "cells": [{"text": "Confirms a PHF6 variant"}], "cite": "c1"}
+        {
+          "parameter": "Endocrine evaluation of the hypothalamic-pituitary-gonadal axis",
+          "cells": [
+            {
+              "text": "Hypogonadism and pubertal status"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Assessment of obesity and metabolic complications",
+          "cells": [
+            {
+              "text": "Obesity and its complications"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand and foot radiographs",
+          "cells": [
+            {
+              "text": "Shortened or tapered digits and metacarpals or metatarsals"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain MRI and developmental assessment",
+          "cells": [
+            {
+              "text": "Intellectual disability and any structural change"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PHF6 sequencing, X-linked gene panel or exome sequencing",
+          "cells": [
+            {
+              "text": "Confirms a PHF6 variant"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -174,10 +221,28 @@
       "kind": "ddx",
       "title": "Look-alike obesity and intellectual disability syndromes",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Prader-Willi syndrome", "cells": [{"text": "Separated by genetic confirmation of a PHF6 variant"}], "cite": "c1"},
-        {"parameter": "Other X-linked intellectual disability syndromes", "cells": [{"text": "PHF6 testing identifies the specific cause"}], "cite": "c1"}
+        {
+          "parameter": "Prader-Willi syndrome",
+          "cells": [
+            {
+              "text": "Separated by genetic confirmation of a PHF6 variant"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Other X-linked intellectual disability syndromes",
+          "cells": [
+            {
+              "text": "PHF6 testing identifies the specific cause"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -185,14 +250,83 @@
       "kind": "treatment",
       "title": "Management options in Borjeson-Forssman-Lehmann syndrome",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Supportive care", "cells": [{"text": "Supportive multidisciplinary care"}, {"text": "No disease-specific therapy"}], "cite": "c1"},
-        {"parameter": "Endocrine management", "cells": [{"text": "Testosterone or hormone replacement and induction of puberty in affected males"}, {"text": "For hypogonadism"}], "cite": "c1"},
-        {"parameter": "Weight and metabolic care", "cells": [{"text": "Weight management and treatment of obesity-related metabolic complications"}, {"text": "Obesity"}], "cite": "c1"},
-        {"parameter": "Developmental support", "cells": [{"text": "Developmental and educational support"}, {"text": "For intellectual disability"}], "cite": "c1"},
-        {"parameter": "Monitoring", "cells": [{"text": "Endocrine, metabolic and skeletal monitoring"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Genetic counselling", "cells": [{"text": "X-linked counselling with carrier assessment of female relatives"}, {"text": "X-linked inheritance"}], "cite": "c1"}
+        {
+          "parameter": "Supportive care",
+          "cells": [
+            {
+              "text": "Supportive multidisciplinary care"
+            },
+            {
+              "text": "No disease-specific therapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endocrine management",
+          "cells": [
+            {
+              "text": "Testosterone or hormone replacement and induction of puberty in affected males"
+            },
+            {
+              "text": "For hypogonadism"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Weight and metabolic care",
+          "cells": [
+            {
+              "text": "Weight management and treatment of obesity-related metabolic complications"
+            },
+            {
+              "text": "Obesity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Developmental support",
+          "cells": [
+            {
+              "text": "Developmental and educational support"
+            },
+            {
+              "text": "For intellectual disability"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Monitoring",
+          "cells": [
+            {
+              "text": "Endocrine, metabolic and skeletal monitoring"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "X-linked counselling with carrier assessment of female relatives"
+            },
+            {
+              "text": "X-linked inheritance"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -202,28 +336,118 @@
       "title": "Diagnosis and management of Borjeson-Forssman-Lehmann syndrome",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Intellectual disability in a male with truncal obesity, hypogonadism and tapered fingers", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: obstructive sleep apnoea, absent or arrested puberty, or seizures?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: sleep and endocrine management; neurology review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Endocrine evaluation of puberty; hand and foot radiographs; brain MRI", "cite": "c1"},
-        {"id": "n5", "type": "action", "text": "PHF6 sequencing, X-linked gene panel or exome sequencing", "cite": "c1"},
-        {"id": "n6", "type": "decision", "text": "PHF6 variant confirmed?", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Testosterone or puberty induction; weight and metabolic management; developmental support", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "No: consider Prader-Willi, Bardet-Biedl or another X-linked intellectual disability syndrome", "cite": "c1"},
-        {"id": "n9", "type": "action", "text": "X-linked genetic counselling; carrier assessment of female relatives", "cite": "c1"},
-        {"id": "n10", "type": "outcome", "text": "Lifelong intellectual disability; carrier females are usually more mildly affected", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Intellectual disability in a male with truncal obesity, hypogonadism and tapered fingers",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: obstructive sleep apnoea, absent or arrested puberty, or seizures?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: sleep and endocrine management; neurology review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Endocrine evaluation of puberty; hand and foot radiographs; brain MRI",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "action",
+          "text": "PHF6 sequencing, X-linked gene panel or exome sequencing",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "decision",
+          "text": "PHF6 variant confirmed?",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Testosterone or puberty induction; weight and metabolic management; developmental support",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "No: consider Prader-Willi, Bardet-Biedl or another X-linked intellectual disability syndrome",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "action",
+          "text": "X-linked genetic counselling; carrier assessment of female relatives",
+          "cite": "c1"
+        },
+        {
+          "id": "n10",
+          "type": "outcome",
+          "text": "Lifelong intellectual disability; carrier females are usually more mildly affected",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n5", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Next"},
-        {"from": "n6", "to": "n7", "label": "Yes"},
-        {"from": "n6", "to": "n8", "label": "No"},
-        {"from": "n7", "to": "n9", "label": "Next"},
-        {"from": "n9", "to": "n10", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Next"
+        },
+        {
+          "from": "n6",
+          "to": "n7",
+          "label": "Yes"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "No"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        },
+        {
+          "from": "n9",
+          "to": "n10",
+          "label": "Next"
+        }
       ]
     }
   ]

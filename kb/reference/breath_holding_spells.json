@@ -108,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of breath-holding spells."
+    },
+    {
+      "id": "breath_holding_spells-breath-holding-spells-total-management-aap-aan-iap-cochrane",
+      "title": "Breath-Holding Spells Total Management (AAP / AAN / IAP / Cochrane)",
+      "page": "/kb/pathways/breath-holding-spells-total-management-aap-aan-iap-cochrane.html"
     }
   ],
   "tables": [
@@ -163,13 +168,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in breath-holding spells",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Eyewitness account", "cells": [{"text": "Provoking trigger, crying, breath held in expiration, colour change and limpness"}], "cite": "c1"},
-        {"parameter": "Full blood count, ferritin and iron studies", "cells": [{"text": "Iron deficiency, with or without anaemia"}], "cite": "c1"},
-        {"parameter": "ECG", "cells": [{"text": "Long QT syndrome or arrhythmia in atypical, pallid or severe cases"}], "cite": "c1"},
-        {"parameter": "EEG", "cells": [{"text": "Only if the diagnosis is uncertain or seizures are strongly suspected"}], "cite": "c1"},
-        {"parameter": "Echocardiography or cardiology referral", "cells": [{"text": "Suspected cardiac cause"}], "cite": "c1"}
+        {
+          "parameter": "Eyewitness account",
+          "cells": [
+            {
+              "text": "Provoking trigger, crying, breath held in expiration, colour change and limpness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full blood count, ferritin and iron studies",
+          "cells": [
+            {
+              "text": "Iron deficiency, with or without anaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Long QT syndrome or arrhythmia in atypical, pallid or severe cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Only if the diagnosis is uncertain or seizures are strongly suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiography or cardiology referral",
+          "cells": [
+            {
+              "text": "Suspected cardiac cause"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -177,10 +224,28 @@
       "kind": "ddx",
       "title": "Look-alike paroxysmal events",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Epileptic seizures", "cells": [{"text": "Prolonged postictal confusion; spells recover rapidly and spontaneously without it"}], "cite": "c1"},
-        {"parameter": "Long QT syndrome", "cells": [{"text": "Syncope on exertion or startle, or family history of sudden cardiac death; ECG"}], "cite": "c1"}
+        {
+          "parameter": "Epileptic seizures",
+          "cells": [
+            {
+              "text": "Prolonged postictal confusion; spells recover rapidly and spontaneously without it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long QT syndrome",
+          "cells": [
+            {
+              "text": "Syncope on exertion or startle, or family history of sudden cardiac death; ECG"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -188,14 +253,83 @@
       "kind": "treatment",
       "title": "Management options in breath-holding spells",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Parental reassurance and education", "cells": [{"text": "Spells are benign, non-epileptic and self-limiting, resolving by school age"}, {"text": "Core management"}], "cite": "c1"},
-        {"parameter": "Oral iron", "cells": [{"text": "Given when iron deficiency is present, even without anaemia"}, {"text": "Reduces spell frequency"}], "cite": "c1"},
-        {"parameter": "First aid during a spell", "cells": [{"text": "Lay the child flat, protect from injury, avoid shaking or unnecessary resuscitation"}, {"text": "Acute"}], "cite": "c1"},
-        {"parameter": "Behavioural management", "cells": [{"text": "Calm, consistent handling of triggering tantrums without reinforcing episodes"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "ECG and cardiology referral", "cells": [{"text": "Exclude long QT syndrome in atypical, severe or pallid spells"}, {"text": "Atypical cases"}], "cite": "c1"},
-        {"parameter": "Further evaluation and pacing", "cells": [{"text": "Frequent, severe pallid spells with prolonged asystole; cardiac pacing is rarely needed"}, {"text": "Specialist review"}], "cite": "c1"}
+        {
+          "parameter": "Parental reassurance and education",
+          "cells": [
+            {
+              "text": "Spells are benign, non-epileptic and self-limiting, resolving by school age"
+            },
+            {
+              "text": "Core management"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral iron",
+          "cells": [
+            {
+              "text": "Given when iron deficiency is present, even without anaemia"
+            },
+            {
+              "text": "Reduces spell frequency"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "First aid during a spell",
+          "cells": [
+            {
+              "text": "Lay the child flat, protect from injury, avoid shaking or unnecessary resuscitation"
+            },
+            {
+              "text": "Acute"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Behavioural management",
+          "cells": [
+            {
+              "text": "Calm, consistent handling of triggering tantrums without reinforcing episodes"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG and cardiology referral",
+          "cells": [
+            {
+              "text": "Exclude long QT syndrome in atypical, severe or pallid spells"
+            },
+            {
+              "text": "Atypical cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Further evaluation and pacing",
+          "cells": [
+            {
+              "text": "Frequent, severe pallid spells with prolonged asystole; cardiac pacing is rarely needed"
+            },
+            {
+              "text": "Specialist review"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -205,26 +339,107 @@
       "title": "Diagnosis and management of breath-holding spells",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Paroxysmal event in an infant or toddler after a provoking stimulus", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: no clear trigger, sleep onset, prolonged unconsciousness, exertional syncope, or family history of sudden death?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: ECG for long QT or arrhythmia; neurology or cardiology review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Eyewitness account; full blood count, ferritin and iron studies", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Typical trigger-and-sequence pattern with rapid spontaneous recovery?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Reassure parents; oral iron if deficient; calm behavioural management", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "ECG and cardiology referral; EEG if seizure suspected", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Spontaneous resolution by school age with no neurological sequelae", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Non-benign cause sought; manage according to the identified diagnosis", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Paroxysmal event in an infant or toddler after a provoking stimulus",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: no clear trigger, sleep onset, prolonged unconsciousness, exertional syncope, or family history of sudden death?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: ECG for long QT or arrhythmia; neurology or cardiology review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Eyewitness account; full blood count, ferritin and iron studies",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Typical trigger-and-sequence pattern with rapid spontaneous recovery?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Reassure parents; oral iron if deficient; calm behavioural management",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "ECG and cardiology referral; EEG if seizure suspected",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Spontaneous resolution by school age with no neurological sequelae",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Non-benign cause sought; manage according to the identified diagnosis",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"},
-        {"from": "n7", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]

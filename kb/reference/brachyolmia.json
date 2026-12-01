@@ -111,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of brachyolmia."
+    },
+    {
+      "id": "brachyolmia-brachyolmia-papss2-trpv4-short-trunk-skeletal-dysplasia-total-management-skeletal-dysplasia-consortium-genereviews",
+      "title": "Brachyolmia (PAPSS2 / TRPV4 Short-Trunk Skeletal Dysplasia) Total Management (Skeletal Dysplasia Consortium / GeneReviews)",
+      "page": "/kb/pathways/brachyolmia-papss2-trpv4-short-trunk-skeletal-dysplasia-total-management-skeletal-dysplasia-consortium-genereviews.html"
     }
   ],
   "tables": [
@@ -166,14 +171,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in brachyolmia",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Lateral spine radiographs", "cells": [{"text": "Platyspondyly and irregular vertebral end-plates"}], "cite": "c1"},
-        {"parameter": "Full skeletal survey", "cells": [{"text": "Relative sparing of limbs, metaphyses and epiphyses"}], "cite": "c1"},
-        {"parameter": "TRPV4 and PAPSS2 molecular testing, or skeletal dysplasia gene panel", "cells": [{"text": "Molecular diagnosis guiding inheritance"}], "cite": "c1"},
-        {"parameter": "Standing spine radiographs", "cells": [{"text": "Progression of scoliosis or kyphosis"}], "cite": "c1"},
-        {"parameter": "Steroid and androgen profiling", "cells": [{"text": "Androgen and steroid sulphation abnormalities in PAPSS2-related disease"}], "cite": "c1"},
-        {"parameter": "Ophthalmology assessment", "cells": [{"text": "Corneal opacities in the Toledo type"}], "cite": "c1"}
+        {
+          "parameter": "Lateral spine radiographs",
+          "cells": [
+            {
+              "text": "Platyspondyly and irregular vertebral end-plates"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full skeletal survey",
+          "cells": [
+            {
+              "text": "Relative sparing of limbs, metaphyses and epiphyses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TRPV4 and PAPSS2 molecular testing, or skeletal dysplasia gene panel",
+          "cells": [
+            {
+              "text": "Molecular diagnosis guiding inheritance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Standing spine radiographs",
+          "cells": [
+            {
+              "text": "Progression of scoliosis or kyphosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid and androgen profiling",
+          "cells": [
+            {
+              "text": "Androgen and steroid sulphation abnormalities in PAPSS2-related disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ophthalmology assessment",
+          "cells": [
+            {
+              "text": "Corneal opacities in the Toledo type"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -181,11 +236,37 @@
       "kind": "ddx",
       "title": "Look-alike spinal dysplasias",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Spondylometaphyseal dysplasia, Kozlowski type", "cells": [{"text": "Metaphyseal involvement; brachyolmia spares the limbs and metaphyses"}], "cite": "c1"},
-        {"parameter": "Spondyloepiphyseal dysplasia tarda", "cells": [{"text": "Epiphyses are spared in brachyolmia"}], "cite": "c1"},
-        {"parameter": "Scheuermann disease or idiopathic scoliosis", "cells": [{"text": "Platyspondyly with end-plate irregularity and a short trunk; molecular testing separates them"}], "cite": "c1"}
+        {
+          "parameter": "Spondylometaphyseal dysplasia, Kozlowski type",
+          "cells": [
+            {
+              "text": "Metaphyseal involvement; brachyolmia spares the limbs and metaphyses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spondyloepiphyseal dysplasia tarda",
+          "cells": [
+            {
+              "text": "Epiphyses are spared in brachyolmia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Scheuermann disease or idiopathic scoliosis",
+          "cells": [
+            {
+              "text": "Platyspondyly with end-plate irregularity and a short trunk; molecular testing separates them"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -193,15 +274,95 @@
       "kind": "treatment",
       "title": "Management options in brachyolmia",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Orthopaedic surveillance", "cells": [{"text": "Bracing or corrective surgery for progressive scoliosis and kyphosis"}, {"text": "For progressive deformity"}], "cite": "c1"},
-        {"parameter": "Physiotherapy and analgesia", "cells": [{"text": "For back and limb pain"}, {"text": "Symptom control"}], "cite": "c1"},
-        {"parameter": "Serial spine radiographs", "cells": [{"text": "Standing spine radiographs to monitor alignment and progression"}, {"text": "Surveillance"}], "cite": "c1"},
-        {"parameter": "Endocrine management", "cells": [{"text": "Assessment of androgen and steroid sulphation abnormalities in PAPSS2-related disease"}, {"text": "Premature pubarche and hyperandrogenism"}], "cite": "c1"},
-        {"parameter": "Ophthalmology review", "cells": [{"text": "Review for corneal opacities in the Toledo type"}, {"text": "Toledo type only"}], "cite": "c1"},
-        {"parameter": "Multidisciplinary follow-up", "cells": [{"text": "Clinical genetics, orthopaedics and physiotherapy"}, {"text": "Coordinated care"}], "cite": "c1"},
-        {"parameter": "Genetic counselling", "cells": [{"text": "Counselling for autosomal dominant TRPV4 or autosomal recessive PAPSS2 inheritance"}, {"text": "Genetically heterogeneous group"}], "cite": "c1"}
+        {
+          "parameter": "Orthopaedic surveillance",
+          "cells": [
+            {
+              "text": "Bracing or corrective surgery for progressive scoliosis and kyphosis"
+            },
+            {
+              "text": "For progressive deformity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Physiotherapy and analgesia",
+          "cells": [
+            {
+              "text": "For back and limb pain"
+            },
+            {
+              "text": "Symptom control"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serial spine radiographs",
+          "cells": [
+            {
+              "text": "Standing spine radiographs to monitor alignment and progression"
+            },
+            {
+              "text": "Surveillance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endocrine management",
+          "cells": [
+            {
+              "text": "Assessment of androgen and steroid sulphation abnormalities in PAPSS2-related disease"
+            },
+            {
+              "text": "Premature pubarche and hyperandrogenism"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ophthalmology review",
+          "cells": [
+            {
+              "text": "Review for corneal opacities in the Toledo type"
+            },
+            {
+              "text": "Toledo type only"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Multidisciplinary follow-up",
+          "cells": [
+            {
+              "text": "Clinical genetics, orthopaedics and physiotherapy"
+            },
+            {
+              "text": "Coordinated care"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Counselling for autosomal dominant TRPV4 or autosomal recessive PAPSS2 inheritance"
+            },
+            {
+              "text": "Genetically heterogeneous group"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -211,26 +372,107 @@
       "title": "Diagnosis and management of brachyolmia",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Short trunk with platyspondyly, scoliosis or kyphosis in childhood, with normal intelligence", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: progressive scoliosis or kyphosis, cord compression signs, or androgen excess?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: spinal surgical review; endocrine assessment for androgen excess", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Lateral spine radiographs and skeletal survey for limb sparing", "cite": "c1"},
-        {"id": "n5", "type": "action", "text": "TRPV4 and PAPSS2 testing or a skeletal dysplasia gene panel", "cite": "c1"},
-        {"id": "n6", "type": "decision", "text": "TRPV4 or PAPSS2 variant identified?", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Tailored counselling; endocrine review if PAPSS2; ophthalmology if Toledo type", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "No: consider Kozlowski dysplasia, SED tarda, Scheuermann disease or Morquio syndrome", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Normal intelligence and lifespan; morbidity from short stature, deformity and back pain", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Short trunk with platyspondyly, scoliosis or kyphosis in childhood, with normal intelligence",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: progressive scoliosis or kyphosis, cord compression signs, or androgen excess?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: spinal surgical review; endocrine assessment for androgen excess",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Lateral spine radiographs and skeletal survey for limb sparing",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "action",
+          "text": "TRPV4 and PAPSS2 testing or a skeletal dysplasia gene panel",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "decision",
+          "text": "TRPV4 or PAPSS2 variant identified?",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Tailored counselling; endocrine review if PAPSS2; ophthalmology if Toledo type",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "No: consider Kozlowski dysplasia, SED tarda, Scheuermann disease or Morquio syndrome",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Normal intelligence and lifespan; morbidity from short stature, deformity and back pain",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n5", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Next"},
-        {"from": "n6", "to": "n7", "label": "Yes"},
-        {"from": "n6", "to": "n8", "label": "No"},
-        {"from": "n7", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Next"
+        },
+        {
+          "from": "n6",
+          "to": "n7",
+          "label": "Yes"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "No"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]

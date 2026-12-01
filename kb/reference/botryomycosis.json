@@ -107,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of botryomycosis."
+    },
+    {
+      "id": "botryomycosis-botryomycosis-bacterial-pseudomycosis-total-management-idsa-iadvl-dermatology-consensus",
+      "title": "Botryomycosis (Bacterial Pseudomycosis) Total Management (IDSA / IADVL / Dermatology Consensus)",
+      "page": "/kb/pathways/botryomycosis-bacterial-pseudomycosis-total-management-idsa-iadvl-dermatology-consensus.html"
     }
   ],
   "tables": [
@@ -162,14 +167,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic tests in botryomycosis",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Biopsy histology", "cells": [{"text": "Bacterial grains with the Splendore-Hoeppli phenomenon"}], "cite": "c1"},
-        {"parameter": "Gram stain and culture of grains and tissue", "cells": [{"text": "Causative bacterium, usually Staphylococcus aureus; Pseudomonas aeruginosa also implicated"}], "cite": "c1"},
-        {"parameter": "Special stains", "cells": [{"text": "Separates bacterial grains from fungal and actinomycotic grains"}], "cite": "c1"},
-        {"parameter": "Imaging", "cells": [{"text": "Deep tissue, bone or visceral involvement"}], "cite": "c1"},
-        {"parameter": "Antimicrobial susceptibility testing", "cells": [{"text": "Directs prolonged therapy"}], "cite": "c1"},
-        {"parameter": "Immune status and search for a retained foreign body", "cells": [{"text": "Predisposing factors"}], "cite": "c1"}
+        {
+          "parameter": "Biopsy histology",
+          "cells": [
+            {
+              "text": "Bacterial grains with the Splendore-Hoeppli phenomenon"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gram stain and culture of grains and tissue",
+          "cells": [
+            {
+              "text": "Causative bacterium, usually Staphylococcus aureus; Pseudomonas aeruginosa also implicated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Special stains",
+          "cells": [
+            {
+              "text": "Separates bacterial grains from fungal and actinomycotic grains"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Imaging",
+          "cells": [
+            {
+              "text": "Deep tissue, bone or visceral involvement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antimicrobial susceptibility testing",
+          "cells": [
+            {
+              "text": "Directs prolonged therapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immune status and search for a retained foreign body",
+          "cells": [
+            {
+              "text": "Predisposing factors"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -177,10 +232,28 @@
       "kind": "ddx",
       "title": "Look-alike grain-forming infections",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Fungal mycetoma (eumycetoma)", "cells": [{"text": "Special stains and culture show fungal rather than bacterial grains"}], "cite": "c1"},
-        {"parameter": "Actinomycetoma and actinomycosis", "cells": [{"text": "Special stains distinguish actinomycotic grains from bacterial grains"}], "cite": "c1"}
+        {
+          "parameter": "Fungal mycetoma (eumycetoma)",
+          "cells": [
+            {
+              "text": "Special stains and culture show fungal rather than bacterial grains"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Actinomycetoma and actinomycosis",
+          "cells": [
+            {
+              "text": "Special stains distinguish actinomycotic grains from bacterial grains"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -188,15 +261,95 @@
       "kind": "treatment",
       "title": "Management options in botryomycosis",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Culture-directed antibacterials", "cells": [{"text": "Prolonged antistaphylococcal therapy; antipseudomonal cover when Pseudomonas is implicated"}, {"text": "Directed by culture and susceptibility"}], "cite": "c1"},
-        {"parameter": "Surgical debridement or excision", "cells": [{"text": "Nodules, abscesses and discharging sinus tracts"}, {"text": "Removes the protective grain matrix"}], "cite": "c1"},
-        {"parameter": "Foreign body removal", "cells": [{"text": "Remove any retained foreign body sustaining the infection"}, {"text": "Source control"}], "cite": "c1"},
-        {"parameter": "Duration of therapy", "cells": [{"text": "Extended course until clinical and radiological resolution"}, {"text": "Grain-encased organisms are hard to eradicate"}], "cite": "c1"},
-        {"parameter": "Host immune status", "cells": [{"text": "Assess and optimise immune status and debilitation"}, {"text": "Important in visceral disease"}], "cite": "c1"},
-        {"parameter": "Imaging surveillance", "cells": [{"text": "Deep soft-tissue, bony or pulmonary extension"}, {"text": "Monitors spread"}], "cite": "c1"},
-        {"parameter": "Combined input", "cells": [{"text": "Infectious diseases and surgical input for antimicrobial choice and source control"}, {"text": "Multidisciplinary"}], "cite": "c1"}
+        {
+          "parameter": "Culture-directed antibacterials",
+          "cells": [
+            {
+              "text": "Prolonged antistaphylococcal therapy; antipseudomonal cover when Pseudomonas is implicated"
+            },
+            {
+              "text": "Directed by culture and susceptibility"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical debridement or excision",
+          "cells": [
+            {
+              "text": "Nodules, abscesses and discharging sinus tracts"
+            },
+            {
+              "text": "Removes the protective grain matrix"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Foreign body removal",
+          "cells": [
+            {
+              "text": "Remove any retained foreign body sustaining the infection"
+            },
+            {
+              "text": "Source control"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Duration of therapy",
+          "cells": [
+            {
+              "text": "Extended course until clinical and radiological resolution"
+            },
+            {
+              "text": "Grain-encased organisms are hard to eradicate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Host immune status",
+          "cells": [
+            {
+              "text": "Assess and optimise immune status and debilitation"
+            },
+            {
+              "text": "Important in visceral disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Imaging surveillance",
+          "cells": [
+            {
+              "text": "Deep soft-tissue, bony or pulmonary extension"
+            },
+            {
+              "text": "Monitors spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Combined input",
+          "cells": [
+            {
+              "text": "Infectious diseases and surgical input for antimicrobial choice and source control"
+            },
+            {
+              "text": "Multidisciplinary"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -206,26 +359,107 @@
       "title": "Diagnosis and management of botryomycosis",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Chronic nodules, abscesses or discharging sinuses after trauma or a foreign body, with granules", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: visceral or pulmonary involvement, bone extension, or sinuses not healing on antibiotics?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: imaging for deep spread; infectious diseases and surgical review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Biopsy for histology with Splendore-Hoeppli phenomenon; Gram stain and culture", "cite": "c1"},
-        {"id": "n5", "type": "action", "text": "Special stains to separate from fungal mycetoma and actinomycetoma; susceptibility testing", "cite": "c1"},
-        {"id": "n6", "type": "decision", "text": "Bacterial grains confirmed on histology and culture?", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Culture-directed antibacterials with surgical excision and removal of any foreign body", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "No: consider fungal mycetoma, actinomycetoma or nocardiosis", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Localised cutaneous disease responds well; visceral disease in compromised hosts does worse", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Chronic nodules, abscesses or discharging sinuses after trauma or a foreign body, with granules",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: visceral or pulmonary involvement, bone extension, or sinuses not healing on antibiotics?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: imaging for deep spread; infectious diseases and surgical review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Biopsy for histology with Splendore-Hoeppli phenomenon; Gram stain and culture",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "action",
+          "text": "Special stains to separate from fungal mycetoma and actinomycetoma; susceptibility testing",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "decision",
+          "text": "Bacterial grains confirmed on histology and culture?",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Culture-directed antibacterials with surgical excision and removal of any foreign body",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "No: consider fungal mycetoma, actinomycetoma or nocardiosis",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Localised cutaneous disease responds well; visceral disease in compromised hosts does worse",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n5", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Next"},
-        {"from": "n6", "to": "n7", "label": "Yes"},
-        {"from": "n6", "to": "n8", "label": "No"},
-        {"from": "n7", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Next"
+        },
+        {
+          "from": "n6",
+          "to": "n7",
+          "label": "Yes"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "No"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ],
