@@ -4825,7 +4825,7 @@
     var rd = kbReaderBodyHTML(id, H, { name: name, reason: reason, syn: syn, causes: synCauses, mgmt: rdMgmt, confirm: rdConfirm, keyIx: rdKeyIx });
 
     el.innerHTML = '<div class="dx-mgmt-top"><button class="dx-back" id="dxMgmtBack" type="button">' + backLabel + '</button>' +
-        '<div class="dx-reader-brand dx-reader-brand-kb"><img class="dx-reader-logo" src="/logo.png" alt="" width="28" height="28" decoding="async"><div class="dx-reader-brandtx"><strong>StewardMD</strong><span>Knowledge Base</span></div></div><span class="dx-reader-spacer dx-reader-topacts"></span></div>' +
+        '<div class="dx-reader-brand dx-reader-brand-kb"><img class="dx-reader-logo" src="/logo.png" alt="" width="28" height="28" decoding="async"><div class="dx-reader-brandtx"><strong>Steward<b class="smd-md">MD</b></strong><span>Knowledge Base</span></div></div><span class="dx-reader-spacer dx-reader-topacts"></span></div>' +
       '<div class="kbr-sheet" aria-hidden="true"></div>' +
       '<div class="dx-mgmt-body"><div class="kbr-read" data-hl-key="' + esc("kb:" + id) + '">' +
         '<section class="dx-reader-hero">' +
@@ -5875,7 +5875,7 @@
   }
   // One banner for every Knowledge Library page: the logo mark beside the name (owner: keep the banner with logo).
   function kbBannerHTML() {
-    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34" decoding="async"><div class="smd-kb-brand"><strong>StewardMD</strong><span>Knowledge Base</span></div></div>';
+    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34" decoding="async"><div class="smd-kb-brand"><strong>Steward<b class="smd-md">MD</b></strong><span>Knowledge Base</span></div></div>';
   }
   window.SMD_KB_BANNER = kbBannerHTML;
   // A search field with a drawn magnifier; the input keeps its own id/class so existing handlers still bind.
@@ -5942,7 +5942,7 @@
     var live = o.querySelector(".kblib-discover");
     if (!vv || !vv.height || !live) { o.style.top = o.style.bottom = o.style.height = ""; return; }
     var ih = window.innerHeight || vv.height, kb = ih - vv.height - (vv.offsetTop || 0);
-    if ((vv.offsetTop || 0) > 1 || kb > 80) { o.style.top = Math.round(vv.offsetTop || 0) + "px"; o.style.bottom = "auto"; o.style.height = Math.round(vv.height) + "px"; }
+    if ((vv.offsetTop || 0) > 1 || kb > 80) { var top = Math.round(vv.offsetTop || 0); o.style.top = top + "px"; o.style.bottom = "auto"; o.style.height = Math.max(Math.round(vv.height), ih - top) + "px"; }   // never shorter than the layout viewport: the keyboard covers the spare part, the app behind never shows
     else { o.style.top = o.style.bottom = o.style.height = ""; }
   }
   function kbBindViewport() {
@@ -5968,7 +5968,7 @@
     var top = o.querySelector(".sbref-top");
     if (top && !top.querySelector(".kbh-brand")) {
       var b = document.createElement("div"); b.className = "kbh-brand"; b.setAttribute("aria-hidden", "true");
-      b.innerHTML = '<img src="/logo.png" alt="" width="28" height="28" decoding="async"><i class="kbh-div"></i><span><strong>StewardMD</strong><small>Knowledge Base</small></span>';
+      b.innerHTML = '<img src="/logo.png" alt="" width="28" height="28" decoding="async"><i class="kbh-div"></i><span><strong>Steward<b class="smd-md">MD</b></strong><small>Knowledge Base</small></span>';
       top.insertBefore(b, top.firstChild);
     }
     // the freshly rendered field is the one in the page; an older one may still sit in the bar (c)
@@ -6017,7 +6017,7 @@
       kbPersonalHTML(entries) +
       ((window.SMD_IMGLIB && window.SMD_IMGLIB.enabled()) ? '<button type="button" class="kblib-imglib" id="kblibImgLib"><span class="kblib-imglib-t">Image Library</span><small>Every captioned image in the app, by system</small></button>' : '') +
       '<div class="kblib-discovery" id="kblibDiscovery">' +
-      '<div class="kblib-section-heading"><h2>Explore a branch</h2><span>' + branches.length + ' branches</span></div><div class="kblib-tiles">' + featured.map(tile).join("") + '</div>' +
+      '<div class="kblib-section-heading"><h2>Specialties</h2><span>' + branches.length + ' branches</span></div><div class="kblib-tiles">' + featured.map(tile).join("") + '</div>' +
       '<details class="kblib-all-branches"><summary>See all medical branches</summary><div class="kblib-tiles">' + branches.filter(function (b) { return featured.indexOf(b) < 0; }).map(tile).join("") + '</div></details></div>' +
       '<div class="kblib-section-heading"><h2 id="kblibResultsTitle">Disease index</h2><button type="button" id="kblibClear" class="kblib-clear">Clear filters</button></div>' +
       '<details class="kblib-refine"><summary>Refine by type, source or branch</summary><div class="kblib-filters">' +

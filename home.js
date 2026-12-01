@@ -1179,7 +1179,7 @@
       // OPD Queue is PUBLIC-RELEASE-GATE def:false; gate the hub tile too (fail-closed) so it is not a dead tile for reviewers.
       var queueOn = false; try { var qq = (location.search.match(/[?&]q=([^&]+)/) || [])[1]; if (qq != null) queueOn = (qq === "1" || qq === "on" || qq === "true"); else if (window.SMD_QUEUE_FLAGS && SMD_QUEUE_FLAGS.on) queueOn = SMD_QUEUE_FLAGS.on(); else queueOn = (localStorage.getItem("smd_opd_queue") === "1"); } catch (e) {}
       openSheet('<div class="rds-hospital">' +
-        '<header class="rds-hospital-head"><div><div class="rds-hospital-brand">StewardMD</div>' +
+        '<header class="rds-hospital-head"><div><div class="rds-hospital-brand">Steward<b class="smd-md">MD</b></div>' +
         '<h2 class="hv-sh-t" id="rdsHospitalTitle">Hospital</h2>' +
         '<p class="rds-hospital-sub">Your clinical workspace</p></div>' +
         '<button type="button" class="rds-hospital-close" aria-label="Close Hospital">' + svg("close") + '</button></header>' +
