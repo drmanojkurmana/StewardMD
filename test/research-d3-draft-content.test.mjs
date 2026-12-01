@@ -993,3 +993,46 @@ test("Case-Control Study: manuscript_draft omits Cox/Schoenfeld, references Figu
   const declSec = manRes.draft.sections.find((s) => s.id === "declarations");
   assert.ok(declSec && declSec.text.includes("October 2026"), "Declarations preserves October 2026: " + (declSec && declSec.text));
 });
+
+test("Prospective Cohort: manuscript_draft serializes STROBE flow, omits spurious logistic demand when only Cox ran, and instructs Figure 3 KM callout", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const cr = await api(env, "POST", "v1/projects", {
+    title: "Six-hour serum lactate clearance and 28-day mortality in sepsis",
+    studyType: "Cohort study",
+    researchQuestion: "Does low 6-hour lactate clearance predict 28-day mortality?"
+  });
+  assert.equal(cr.http, 201);
+  const pid = cr.project.id;
+
+  llmResponder = async () => JSON.stringify({
+    title: "Six-hour serum lactate clearance and 28-day mortality in sepsis",
+    keywords: ["Sepsis", "Lactate", "Cohort Studies", "Mortality"],
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "**Background:** Sepsis. **Methods:** Prospective cohort (n = 240). **Results:** 67 deaths; low clearance aHR 3.79 (95% CI 1.99 to 7.21, p < 0.001). **Conclusions:** Associated with mortality." },
+      { id: "introduction", heading: "Introduction", text: "Sepsis carries high early mortality." },
+      { id: "methods", heading: "Methods", text: "Prospective cohort using multivariable Cox proportional-hazards regression." },
+      { id: "results", heading: "Results", text: "Figure 1 shows STROBE flow (284 eligible, 44 excluded, 240 analysed). Figure 2 shows adjusted HRs. Figure 3 shows Kaplan-Meier curves (log-rank p < 0.001)." },
+      { id: "discussion", heading: "Discussion", text: "Low clearance associated with mortality." },
+      { id: "declarations", heading: "Declarations", text: "IEC approved (IEC-2026-MED-219)." }
+    ]
+  });
+  const manRes = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: {
+      title: "Six-hour serum lactate clearance and 28-day mortality in sepsis",
+      studyType: "Cohort study",
+      iec: { status: "approved", reference: "IEC-2026-MED-219", approvalDate: "August 2026" },
+      strobe: { potentiallyEligible: "284", examinedForEligibility: "284", excludedTotal: "44", confirmedEligible: "240", includedInStudy: "240", completedFollowUp: "240", lostToFollowUp: "0", analysed: "240" },
+      masterchart: { rowCount: 240, columnCount: 16, excludedIdColumns: 1, followUpRange: { label: "Follow-up (days)", min: 1, max: 28, median: 28 }, variables: [{ name: "age", label: "Age", unit: "years", type: "numeric", missing: 0 }] },
+      resultsText: "Time to event (survival analysis) grouped by Lactate clearance group: Kaplan-Meier log-rank p < 0.001. Cox model EPV 11.2. Lactate clearance group: Low (<20%) adjusted HR 3.79 (95% CI 1.99 to 7.21), p < 0.001."
+    }
+  });
+  assert.equal(manRes.http, 200, JSON.stringify(manRes));
+  const sys = llmCalls[0].opts.system;
+  const userText = llmCalls[0].parts.map((p) => p.text || "").join("\n");
+  assert.ok(userText.includes("STROBE participant flow:") && userText.includes('"potentiallyEligible":"284"'), "Prompt includes STROBE participant flow JSON");
+  assert.ok(userText.includes("16 recorded variables (1 identifier column(s) excluded from analysis)"), "Masterchart summary explains excluded ID columns without 17 vs 16 discrepancy");
+  assert.ok(!sys.includes("why logistic and Cox share the same adjustment set"), "Cox-only survival prompt does not demand missing logistic regression");
+  assert.ok(sys.includes("Figure 3 (Kaplan-Meier survival curve"), "Cohort survival prompt instructs Figure 3 KM callout");
+});

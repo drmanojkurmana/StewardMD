@@ -2586,7 +2586,10 @@ function buildFallbackDeclarations(isMeta, isTrial, datasetSourceLine, iecJson) 
 function formatMasterchartContext(mc) {
   if (!mc || typeof mc !== "object") return "";
   const lines = [];
-  if (mc.rowCount) lines.push("Cohort sample size: n = " + mc.rowCount + " participants across " + (mc.columnCount || (Array.isArray(mc.variables) ? mc.variables.length : 0)) + " recorded variables.");
+  if (mc.rowCount) {
+    var exTxt = (mc.excludedIdColumns > 0) ? (" (" + mc.excludedIdColumns + " identifier column(s) excluded from analysis)") : "";
+    lines.push("Cohort sample size: n = " + mc.rowCount + " participants across " + (mc.columnCount || (Array.isArray(mc.variables) ? mc.variables.length : 0)) + " recorded variables" + exTxt + ".");
+  }
   if (mc.followUpRange && typeof mc.followUpRange === "object") {
     const fu = mc.followUpRange;
     const unit = fu.unit ? (" " + fu.unit) : "";
@@ -3108,6 +3111,7 @@ export async function aiDraft(ctx, projectId, body) {
       : cleanPromptObj(protoObj, 2500);
     const randJson = cleanPromptObj(input.randomise, 1500);
     const consortJson = cleanPromptObj(input.consort, 1500);
+    const strobeJson = cleanPromptObj(input.strobe, 1500);
     const iecJson = cleanPromptObj(input.iec, 1000);
     const ctriJson = cleanPromptObj(input.ctri, 1500);
     const datasetSource = (input.datasetSource && typeof input.datasetSource === "object") ? input.datasetSource : null;
@@ -3185,8 +3189,12 @@ export async function aiDraft(ctx, projectId, body) {
           .map((s) => "[" + (s.heading || s.id) + "]: " + String(s.text).slice(0, 600))
           .join("\n")
       : "";
+    const hasLogisticInResults = /\blogistic regression\b|\bodds ratio\b|\bOR\s+\d/i.test(savedResults || "");
+    const hasKaplanMeierInResults = /\b(?:kaplan[- ]meier|log-rank)\b/i.test(savedResults || "");
+    const hasCoxInResults = /\bcox\b/i.test(savedResults || "");
+    const hasForestPlotInResults = /\blogistic regression\b|\bcox\b/i.test(savedResults || "");
     const statMethodsGuidance = hasSurvivalAnalysis
-      ? "statistical methods (explicitly naming Mann-Whitney U or t-test for continuous variables and chi-square or Fisher's exact test for categorical variables rather than vague phrasing like 'tests underlying Table 1', multivariable logistic and Cox regression with Efron approximation for ties, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set, Schoenfeld proportional-hazards check using Kaplan-Meier time transformation, and software name ResearchMD without internal version codenames like 'rod2')"
+      ? "statistical methods (explicitly naming Mann-Whitney U or t-test for continuous variables and chi-square or Fisher's exact test for categorical variables rather than vague phrasing like 'tests underlying Table 1', " + (hasLogisticInResults ? "multivariable logistic and Cox regression with Efron approximation for ties, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set" : "multivariable Cox proportional-hazards regression with Efron approximation for ties, explicitly explaining why the adjustment covariates were selected") + ", Schoenfeld proportional-hazards check using Kaplan-Meier time transformation, and software name ResearchMD without internal version codenames like 'rod2')"
       : "statistical methods (explicitly naming the exact tests used in the saved analyses such as Mann-Whitney U or t-test, chi-square or Fisher's exact test, multivariable logistic regression, linear regression, or Spearman/Pearson correlation, explaining why adjustment covariates were selected, and software name ResearchMD without internal version codenames like 'rod2'; do NOT mention or apologise for missing Cox regression, survival analysis, or Schoenfeld checks)";
     const declObsGuidance = datasetSourceLine
       ? "Include a Declarations section with an explicit public de-identified dataset ethics statement (plus [Author: confirm institutional ethics exemption if required]), funding, competing interests, data availability, and author contributions ([Author: ...] placeholders). "
@@ -3202,7 +3210,7 @@ export async function aiDraft(ctx, projectId, body) {
         : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing, and do NOT include PROSPERO registration, unless provided below. " +
           "Use all supplied details from Plan, Sample Size, Protocol, Master Chart Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
           "In Methods, cover STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), and " + statMethodsGuidance + ". " +
-          "In Results, cover: participants" + (hasSurvivalAnalysis ? " and follow-up duration" : "") + ", descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values, " + (hasSurvivalAnalysis ? "proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the saved analysis results without omitting rows or covariates. " : "and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, and EPV from the saved analysis results without omitting rows or covariates. ") + (input.strobe ? "Reference Figure 1 (STROBE participant flow diagram) in Results. " : "") + (/\blogistic regression\b|\bcox\b/i.test(savedResults || "") ? "Reference Figure 2 (Forest plot of adjusted effect estimates) in Results. " : "") +
+          "In Results, cover: participants" + (hasSurvivalAnalysis ? " and follow-up duration" : "") + ", descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values" + (hasCoxInResults ? " (Table 2)" : "") + ", " + (hasSurvivalAnalysis ? "proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the saved analysis results without omitting rows or covariates. " : "and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, and EPV from the saved analysis results without omitting rows or covariates. ") + (input.strobe ? "Reference Figure 1 (STROBE participant flow diagram) in Results. " : "") + (hasForestPlotInResults ? ("Reference Figure " + (input.strobe ? "2" : "1") + " (Forest plot of adjusted effect estimates) in Results. ") : "") + (hasKaplanMeierInResults ? ("Reference Figure " + ((input.strobe ? 1 : 0) + (hasForestPlotInResults ? 1 : 0) + 1) + " (Kaplan-Meier survival curve with numbers at risk) in Results. ") : "") +
           "In Discussion, cover: key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
           declObsGuidance + "Do NOT include PROSPERO registration or clinical trial registration in Declarations. ");
     system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion, Declarations). " +
@@ -3228,6 +3236,7 @@ export async function aiDraft(ctx, projectId, body) {
       (mergedProto && mergedProto !== "{}" ? "\nProtocol: " + mergedProto : "") +
       (randJson ? "\nRandomisation & blinding: " + randJson : "") +
       (consortJson ? "\nCONSORT participant flow: " + consortJson : "") +
+      (strobeJson ? "\nSTROBE participant flow: " + strobeJson : "") +
       (iecJson ? "\nEthics approval (IEC): " + iecJson : "") +
       (ctriJson ? "\nTrial registration (CTRI): " + ctriJson : "") +
       (searchSummary ? "\nDatabase searches: " + searchSummary : "") +

@@ -761,6 +761,20 @@
   }
 
   function defaultKeywordsFor(project) {
+    if (project && project.id && G.localStorage && typeof G.localStorage.getItem === "function") {
+      try {
+        var rawMan = G.localStorage.getItem("smd_rmd_manuscript_local_v1");
+        var manMap = rawMan ? JSON.parse(rawMan) : null;
+        var m = manMap && (manMap[project.id] || (project.serverId && manMap[project.serverId]));
+        var secs = (m && Array.isArray(m.sections)) ? m.sections : [];
+        for (var i = 0; i < secs.length; i++) {
+          if (secs[i] && String(secs[i].id || "").toLowerCase() === "keywords" && secs[i].text) {
+            var kws = String(secs[i].text).split(/[;,]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
+            if (kws.length) return kws.slice(0, 6).join(", ");
+          }
+        }
+      } catch (e) {}
+    }
     var parts = [];
     if (project && project.specialty) parts.push(String(project.specialty).trim().toLowerCase());
     var des = defaultDesignFor(project);

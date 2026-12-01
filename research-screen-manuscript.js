@@ -1512,6 +1512,7 @@
     st.error = null;
     st.saveNotice = null;
     loadError = null;
+    render(container);
 
     var mpid = apiProjectId();
     var base = "/v1/projects/" + encodeURIComponent(mpid);
@@ -3046,13 +3047,16 @@
       }
     }
     var statsVer = (G.SMD_RESEARCH_STATS && G.SMD_RESEARCH_STATS.version) || "rod2";
-    return {
+    var excludedCols = cols.length - variables.length;
+    var out = {
       rowCount: rows.length,
-      columnCount: cols.length,
+      columnCount: variables.length,
       followUpRange: followUpRange,
       variables: variables,
       software: "StewardMD ResearchMD statistical engine (" + statsVer + ")"
     };
+    if (excludedCols > 0) out.excludedIdColumns = excludedCols;
+    return out;
   }
 
   /* Ask MaiK to draft a manuscript for review / primary projects via the
@@ -3162,6 +3166,10 @@
     } catch (e) {}
 
     var rawPlan = readLocalPlan(localPid, pid, proj);
+    var mcScreen = SMD.screens && SMD.screens.masterchart;
+    var readMcAnalysesP = (mcScreen && typeof mcScreen._readSavedAnalyses === "function")
+      ? mcScreen._readSavedAnalyses(localPid, pid).catch(function () { return {}; })
+      : Promise.resolve({});
     return Promise.all([
       readStoreRec(localPid, pid, "iec", "iec"),
       readStoreRec(localPid, pid, "ctri", "registration"),
@@ -3169,7 +3177,8 @@
       readStoreRec(localPid, pid, "blinding", "blinding"),
       readStoreRec(localPid, pid, "consort", "flow"),
       readStoreRec(localPid, pid, "masterchart", "chart"),
-      readStoreRec(localPid, pid, "strobe", "flow")
+      readStoreRec(localPid, pid, "strobe", "flow"),
+      readMcAnalysesP
     ]).then(function (recs) {
       var iecRec = recs[0];
       var ctriRec = recs[1];
@@ -3178,6 +3187,19 @@
       var consortRec = recs[4];
       var mcRec = recs[5];
       var strobeRec = recs[6];
+      var mcAnalyses = recs[7] || {};
+      if (!isMetaDraft && !isCaseProject(proj) && mcScreen && typeof mcScreen._manuscriptTextFor === "function") {
+        var extraMcParts = [];
+        if (mcAnalyses.table1 && !/\bBaseline characteristics\b/i.test(input.resultsText || "")) {
+          try {
+            var t1Txt = mcScreen._manuscriptTextFor(mcAnalyses.table1, mcAnalyses.table1.varLabels, mcAnalyses.table1.varUnits, mcAnalyses.table1.valueLabels);
+            if (t1Txt && t1Txt.trim()) extraMcParts.push(t1Txt.trim());
+          } catch (eT1) {}
+        }
+        if (extraMcParts.length) {
+          input.resultsText = (extraMcParts.join("\n\n") + (input.resultsText ? "\n\n" + input.resultsText : "")).slice(0, 12000);
+        }
+      }
       if (!input.datasetSource && mcRec && mcRec.dataSource && mcRec.dataSource.mode === "published" && (mcRec.dataSource.doi || mcRec.dataSource.pmid)) {
         input.datasetSource = mcRec.dataSource;
       }
@@ -3311,7 +3333,7 @@
         if (stParts.length) noteLines.push("STROBE flow: " + stParts.join(", ") + ".");
       }
 
-      if (noteLines.length) input.notes = noteLines.join("\n").slice(0, 2000);
+      if (noteLines.length) input.notes = noteLines.join("\n").slice(0, 3500);
 
       return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
         task: "manuscript_draft",
@@ -3609,6 +3631,7 @@
     }
     st.draftWarnings = warns;
     recordAiProvenance(res && res.model, draftedHeadings, draftedIds);
+    st.redraftOpen = false;
     saveLocalManuscript(st.projectId, st.manuscript);
     clearLocalChecklistDoc(st.projectId);
     syncDraftSectionsToServer(list, st.manuscript.references);
@@ -6693,7 +6716,7 @@
     var parts = raw.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [];
     var out = [];
     var claimRe = /\b(?:reduc\w*|decreas\w*|increas\w*|improv\w*|worsen\w*|significant\w*|associat\w*|predict\w*|risk|mortality|morbidity|prevalence|incidence|burden|leading cause|effective\w*|guidelines?|prior (?:stud\w*|trial\w*|meta|review\w*)|previous (?:stud\w*|trial\w*|meta|review\w*)|reported|demonstrated|shown to|accounts? for)\b|%/i;
-    var ownStudyRe = /\b(?:this|our|the present)\s+(?:study|review|analysis|meta-analysis|cohort|paper)\b|\bwhether\b|\b(?:aim(?:s|ed)?|objective|purpose|limitation(?:s)?|strength(?:s)?|we sought|we aimed|data (?:are|were) from)\b/i;
+    var ownStudyRe = /\b(?:this|our|the present)\s+(?:[a-z-]+\s+){0,3}(?:study|review|analysis|meta-analysis|cohort|trial|paper|report|survey)\b|\bwhether\b|\b(?:aim(?:s|ed)?|objective|purpose|limitation(?:s)?|strength(?:s)?|we sought|we aimed|data (?:are|were) from)\b/i;
     var citedRe = /\[@[A-Za-z0-9_:-]+|\\cite\{[^}]+\}|\[\d+(?:\s*,\s*\d+)*\]|\{\{run:/;
     for (var i = 0; i < parts.length; i++) {
       var s = parts[i].replace(/\s+/g, " ").trim();
@@ -8399,6 +8422,7 @@
     _buildSrDocxSpec: buildSrDocxSpec,
     _svgToPngBytes: svgToPngBytes,
     _collectDocxExtras: collectDocxExtras,
+    _summarizeMasterChartMeta: summarizeMasterChartMeta,
     _findUncitedClaims: findUncitedClaims,
     _applyCitationToManuscript: applyCitationToManuscript,
     _applyManuscriptDraft: applyManuscriptDraft,

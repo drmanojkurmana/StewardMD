@@ -194,4 +194,6 @@ test("Master Chart Table 1 uses levelLabel for categorical rows and survival man
   const manSrc = readFileSync(repo + "research-screen-manuscript.js", "utf8");
   assert.ok(manSrc.includes("mergeManuscriptTokens(putRes.tokens)"), "syncDraftSectionsToServer merges tokens instead of overwriting");
   assert.ok(manSrc.includes("clearLocalChecklistDoc(st.projectId)"), "redraft/new version clears stale checklist doc editor cache");
+  assert.ok(src.includes("rmd-mc-table-compact"), "narrow tables wrap on mobile instead of clipping values");
+  assert.ok(src.includes("formatCoxTermLabel(co, cox.coefficients)"), "survivalParagraph uses categorical term level label");
 });

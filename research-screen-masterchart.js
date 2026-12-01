@@ -1702,8 +1702,10 @@
       if (co.estimable === false || co.hr == null || !isFinite(co.hr)) continue;
       var colName = co.predictor || co.term;
       var isNum = mc.types[colName] === "numeric";
-      var gLabel = baseColumnLabel(colName) || termLabel(co.term, co.predictor, co.level);
-      var unitStr = columnUnit(colName);
+      var gLabel = isNum
+        ? (baseColumnLabel(colName) || termLabel(co.term, co.predictor, co.level))
+        : (formatCoxTermLabel(co, cox.coefficients) || baseColumnLabel(colName) || termLabel(co.term, co.predictor, co.level));
+      var unitStr = isNum ? columnUnit(colName) : "";
       try {
         var line = EX.effect({
           measure: "HR",
@@ -2554,7 +2556,9 @@
       "#researchMD .rmd-mc-tablewrap { overflow-x: auto; margin: 8px 0; }",
       "#researchMD .rmd-mc-table { width: 100%; border-collapse: collapse; font: 400 13px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-mc-table th, #researchMD .rmd-mc-table td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--rmd-line); white-space: nowrap; }",
-      "@media (max-width: 420px) { #researchMD .rmd-mc-table { font-size: 12px; } #researchMD .rmd-mc-table th, #researchMD .rmd-mc-table td { padding: 6px 6px; } }",
+      "@media (max-width: 480px) { #researchMD .rmd-mc-table { font-size: 12px; } #researchMD .rmd-mc-table th, #researchMD .rmd-mc-table td { padding: 6px 6px; } #researchMD .rmd-mc-table-compact td { white-space: normal; overflow-wrap: break-word; } }",
+      "#researchMD .rmd-mc-scroll-hint { font-size: 12px; margin: 2px 0 8px; }",
+      "@media (min-width: 600px) { #researchMD .rmd-mc-scroll-hint { display: none; } }",
       "#researchMD .rmd-mc-table th { font-weight: 600; background: var(--rmd-fill); }",
       "#researchMD .rmd-mc-checklist { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }",
       "#researchMD .rmd-mc-check { display: flex; align-items: center; gap: 8px; font: 400 14px var(--rmd-f); color: var(--rmd-ink); min-height: 32px; }",
@@ -3015,7 +3019,7 @@
     var pg = pGloss(r.p);
     if (pg) h += '<p class="rmd-mc-gloss">' + esc(pg) + '</p>';
     if (r.byGroup && r.byGroup.length) {
-      h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Group</th><th>n</th><th>Summary</th></tr></thead><tbody>';
+      h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table rmd-mc-table-compact"><thead><tr><th>Group</th><th>n</th><th>Summary</th></tr></thead><tbody>';
       for (var i = 0; i < r.byGroup.length; i++) {
         var bg = r.byGroup[i];
         var d = bg.describe || {};
@@ -3222,7 +3226,7 @@
     var km = r.km;
     if (km && km.groups && km.groups.length) {
       h += kmSvg(km, r.sgroup);
-      h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table"><thead><tr><th>Group</th><th>n</th><th>Events</th><th>Median survival (95% CI)</th></tr></thead><tbody>';
+      h += '<div class="rmd-mc-tablewrap"><table class="rmd-mc-table rmd-mc-table-compact"><thead><tr><th>Group</th><th>n</th><th>Events</th><th>Median survival (95% CI)</th></tr></thead><tbody>';
       for (var i = 0; i < km.groups.length; i++) {
         var g = km.groups[i];
         var med = g.median || {};
@@ -3822,6 +3826,7 @@
         h += '<td>' + esc(pStr(row.p)) + '</td></tr>';
       }
       h += '</tbody></table></div>';
+      h += '<p class="rmd-mc-gloss rmd-mc-scroll-hint">Swipe table sideways to see all columns.</p>';
     } else if (r.kind === "linear") {
       var ln = r.lin;
       var statLine = "n = " + ln.n + ", R2 = " + fmt(ln.r2, 3) + ", adj R2 = " + fmt(ln.adjR2, 3) + ", AIC = " + fmt(ln.aic, 2);

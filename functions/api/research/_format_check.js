@@ -564,7 +564,14 @@ export async function formatCheck(ctx, projectId, url) {
     const manual = (await db.prepare("SELECT item_num, text FROM research_checklist_manual WHERE project_id=? AND guideline_id=?")
       .bind(projectId, guide.id).all()).results || [];
     const nums = new Set(guide.items.map((itemRow) => itemRow.itemNum));
-    const filled = manual.filter((m) => nums.has(m.item_num) && String(m.text || "").trim()).length;
+    const approvalRow = manual.find((m) => m.item_num === "checklist_approval");
+    let checklistApproved = false;
+    if (approvalRow && approvalRow.text) {
+      try { checklistApproved = !!JSON.parse(approvalRow.text).approved; } catch {}
+    }
+    const filled = checklistApproved
+      ? guide.items.length
+      : manual.filter((m) => nums.has(m.item_num) && String(m.text || "").trim()).length;
     checklist = {
       id: guide.id,
       name: guide.name,

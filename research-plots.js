@@ -1931,20 +1931,35 @@
       }
     }
 
-    // Legend inside top-right (or bottom-left if curves stay high, top-right with white backing box)
+    // Place legend in bottom-left when all curves remain high (>= 0.42), otherwise top-right
     if (groups.length) {
-      var legX = marginLeft + plotWidth - 210;
-      var legY = marginTop + 10;
-      var legH = groups.length * 18 + 10;
-      svg.push('  <rect x="' + legX + '" y="' + legY + '" width="204" height="' + legH + '" rx="4" fill="' + (isDark ? "#0f172a" : "#ffffff") + '" fill-opacity="0.9" stroke="' + colors.grid + '" stroke-width="1" />');
+      var minSurv = 1;
+      for (var ms = 0; ms < groups.length; ms++) {
+        var msSteps = groups[ms].steps || [];
+        for (var msi = 0; msi < msSteps.length; msi++) {
+          if (msSteps[msi].survival < minSurv) minSurv = msSteps[msi].survival;
+        }
+      }
+      var legLines = [];
+      var maxLegLen = 0;
       for (var lg = 0; lg < groups.length; lg++) {
-        var lCol = colors.series[lg % colors.series.length];
-        var ly = legY + 15 + lg * 18;
         var lName = groupDisplayName(groups[lg], lg);
         var lText = lName + " (n=" + (groups[lg].n || 0) + ", " + (groups[lg].nEvents || 0) + " ev)";
-        if (lText.length > 30) lText = lText.slice(0, 27) + "...";
+        if (lText.length > 44) lText = lText.slice(0, 41) + "...";
+        if (lText.length > maxLegLen) maxLegLen = lText.length;
+        legLines.push(lText);
+      }
+      var legW = Math.min(plotWidth - 16, Math.max(204, Math.round(46 + maxLegLen * 6.2)));
+      var legH = groups.length * 18 + 10;
+      var placeBottomLeft = minSurv >= 0.42 && (plotHeight - legH - 20) > 40;
+      var legX = placeBottomLeft ? (marginLeft + 12) : (marginLeft + plotWidth - legW - 6);
+      var legY = placeBottomLeft ? (plotBottom - legH - 10) : (marginTop + 10);
+      svg.push('  <rect x="' + legX + '" y="' + legY + '" width="' + legW + '" height="' + legH + '" rx="4" fill="' + (isDark ? "#0f172a" : "#ffffff") + '" fill-opacity="0.92" stroke="' + colors.grid + '" stroke-width="1" />');
+      for (var lg2 = 0; lg2 < groups.length; lg2++) {
+        var lCol = colors.series[lg2 % colors.series.length];
+        var ly = legY + 15 + lg2 * 18;
         svg.push('  <line x1="' + (legX + 10) + '" y1="' + (ly - 4) + '" x2="' + (legX + 28) + '" y2="' + (ly - 4) + '" stroke="' + lCol + '" stroke-width="2.4" />');
-        svg.push('  <text x="' + (legX + 34) + '" y="' + ly + '" class="km-text" font-size="10.5">' + esc(lText) + '</text>');
+        svg.push('  <text x="' + (legX + 34) + '" y="' + ly + '" class="km-text" font-size="10.5">' + esc(legLines[lg2]) + '</text>');
       }
     }
 
