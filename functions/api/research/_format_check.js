@@ -39,6 +39,8 @@ const TYPE_CHECKLIST = {
   case_control: "strobe",
   case_control_study: "strobe",
   diagnostic_accuracy: "stard",
+  diagnostic_accuracy_study: "stard",
+  diagnostic_accuracy_review: "stard",
   diagnostic: "stard",
   prognostic: "tripod",
   systematic_review: "prisma",
@@ -53,6 +55,7 @@ function guideIdForStudyType(studyType) {
   if (TYPE_CHECKLIST[k]) return TYPE_CHECKLIST[k];
   if (k.indexOf("case_series") >= 0 || k.indexOf("case_report") >= 0) return "care";
   if (k.indexOf("systematic_review") >= 0 || k.indexOf("meta_analysis") >= 0) return "prisma";
+  if (k.indexOf("diagnostic") >= 0) return "stard";
   if (k.indexOf("cross_sectional") >= 0 || k.indexOf("observational") >= 0 || k.indexOf("survey") >= 0 || k.indexOf("case_control") >= 0 || k.indexOf("cohort") >= 0) return "strobe";
   if (k.indexOf("randomized") >= 0 || k.indexOf("randomised") >= 0 || k.indexOf("rct") >= 0) return "consort";
   return "";

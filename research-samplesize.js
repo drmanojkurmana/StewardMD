@@ -478,6 +478,54 @@
     }
   }
 
+  /* 8. diagnosticAccuracy({ sensitivity, specificity, prevalence, precision=0.05, alpha=0.05, dropout=0 })
+   * Buderer (1996) precision-based sample size for sensitivity and specificity. */
+  function diagnosticAccuracy(opts) {
+    try {
+      var se, sp, prev, prec, alpha, dropout, zA, nSens, nSpec, n, withDrop, para;
+      if (!opts || typeof opts !== "object") return ssFail([]);
+      se = opts.sensitivity;
+      sp = opts.specificity;
+      prev = opts.prevalence;
+      prec = opts.precision == null ? 0.05 : opts.precision;
+      alpha = opts.alpha == null ? 0.05 : opts.alpha;
+      dropout = opts.dropout == null ? 0 : opts.dropout;
+      if (!isFin(se) || se <= 0 || se >= 1) return ssFail(["Expected sensitivity must be between 0 and 1 (e.g. 0.85)."]);
+      if (!isFin(sp) || sp <= 0 || sp >= 1) return ssFail(["Expected specificity must be between 0 and 1 (e.g. 0.85)."]);
+      if (!isFin(prev) || prev <= 0 || prev >= 1) return ssFail(["Expected disease prevalence must be between 0 and 1 (e.g. 0.30)."]);
+      if (!isFin(prec) || prec <= 0 || prec >= 0.5) return ssFail(["Absolute precision (margin of error) must be between 0 and 0.5 (e.g. 0.05)."]);
+      if (!isFin(alpha) || alpha <= 0 || alpha >= 1) return ssFail(["Significance (alpha) must be between 0 and 1."]);
+      if (!isFin(dropout) || dropout < 0 || dropout >= 1) return ssFail(["Dropout / indeterminate rate must be between 0 and 1."]);
+      zA = probit(1 - alpha / 2);
+      if (!isFin(zA)) return ssFail([]);
+      nSens = ceilEps((zA * zA * se * (1 - se)) / (prec * prec * prev));
+      nSpec = ceilEps((zA * zA * sp * (1 - sp)) / (prec * prec * (1 - prev)));
+      if (nSens == null || nSpec == null) return ssFail([]);
+      n = Math.max(nSens, nSpec);
+      withDrop = ceilEps(n / (1 - dropout));
+      if (withDrop == null) return ssFail([]);
+      para = "Assuming an expected sensitivity of " + pctStr(se) + ", specificity of " + pctStr(sp) +
+        ", target condition prevalence of " + pctStr(prev) + ", " + pctStr(prec) + " absolute precision (margin of error), and " +
+        pctStr(alpha) + " significance (alpha) using Buderer's formula, " + nSens + " participants are needed for sensitivity and " +
+        nSpec + " for specificity, giving a minimum required sample size of " + n + " participants" +
+        (dropout > 0 ? ("; allowing for " + pctStr(dropout) + " indeterminate or missing results, " + withDrop + " participants will be enrolled.") : ".");
+      return {
+        ok: true,
+        warnings: [],
+        method: "Buderer (1996) precision-based diagnostic accuracy",
+        nSens: nSens,
+        nSpec: nSpec,
+        n: n,
+        total: n,
+        withDropout: withDrop,
+        totalWithDropout: withDrop,
+        paragraph: para
+      };
+    } catch (errDiag) {
+      return ssFail([]);
+    }
+  }
+
   var SAMPLESIZE = {
     name: NAME,
     version: VERSION,
@@ -488,7 +536,8 @@
     correlation: correlation,
     probit: probit,
     caseControl: caseControl,
-    logRankEvents: logRankEvents
+    logRankEvents: logRankEvents,
+    diagnosticAccuracy: diagnosticAccuracy
   };
 
   if (typeof module !== "undefined" && module.exports) { module.exports = SAMPLESIZE; }
