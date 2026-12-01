@@ -181,7 +181,7 @@
     }
 
     var v = el.querySelector("video");
-    try { v.disablePictureInPicture = true; v.muted = true; v.defaultPlaybackRate = v.playbackRate = 2; } catch (e) {}   // owner 2026-12-01: every video at 2x
+    try { v.disablePictureInPicture = true; v.muted = true; v.defaultPlaybackRate = v.playbackRate = 1.5; } catch (e) {}   // owner 2026-12-01: every video at 1.5x
 
     rec.onResize = function () {
       if (rec.done) return;
