@@ -959,3 +959,26 @@ body.dark #dxOverlay #dxMgmt.dx-reader .kbr-fold-sum { color: #f4f5f7; }
 #smdPathView .ppv-frame { display:block; border:0; transform-origin:0 0; background:transparent; }
 html.ppv-open, html.ppv-open body { overflow:hidden; }
 .kbr-pathbtn { width:100%; background:none; border:0; text-align:left; -webkit-appearance:none; appearance:none; }
+/* Phone Discover (owner 2026-12-01 "fix mobile too"): the order is search, Try, Find any disease, Your library, Image Library,
+   Specialties, and only then the 5,000-entry index (it used to bury the last two under it). Tablets override this with their grid. */
+@media (max-width:699px) {
+  .sbref-sec.kblib-discover { display:flex; flex-direction:column; }
+  .kblib-discover > * { order:20; }
+  .kblib-discover > .kblib-search-label { order:1; margin-top:2px; }
+  .kblib-discover > .kblib-searchbox { order:2; }
+  .kblib-discover > .kblib-try { order:3; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:10px -20px 0; padding:0 20px 2px; }
+  .kblib-discover > .kblib-try button { flex:none; }
+  .kblib-discover > .kblib-intro { order:4; }
+  .kblib-discover > .kblib-intro p { margin-bottom:6px; }
+  .kblib-discover > .kblib-personal { order:5; margin:12px 0; }
+  .kblib-discover > .kblib-personal .kbl-empty { display:none; }
+  .kblib-discover > .kblib-imglib { order:6; margin:0 0 6px; min-height:64px; border-radius:16px; }
+  .kblib-discover > .kblib-discovery { order:7; }
+  .kblib-discover > .kblib-discovery > .kblib-section-heading { margin-top:18px; }
+  .kblib-discover > .kblib-discovery .kblib-tiles .kblib-f { min-height:84px; padding:13px 14px; }
+  .kblib-discover > .kblib-section-heading { order:8; margin-top:26px; }
+  .kblib-discover > .kblib-refine { order:9; }
+  .kblib-discover > .kblib-count { order:10; }
+  .kblib-discover > .kblib-grid { order:11; }
+  .kblib-discover > .kblib-more { order:12; align-self:center; }
+}
