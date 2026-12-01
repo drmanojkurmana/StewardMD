@@ -7235,13 +7235,14 @@
     // has the ON-DEVICE model write the answer for free instead of paying for a cloud summary.
     // Resolves { sources:[{title,url,site,snippet}] } | { error }. Not decorated/rerouted itself -
     // called directly by maik-engine.js's route(), which is what decides cloud vs on-device.
-    researchSnippets: function (question, history) {
+    researchSnippets: function (question, history, opts) {
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       var q = String(question || "").slice(0, 500); if (!q) return Promise.resolve({ error: "no-question" });
       var payload = { question: q, snippetsOnly: true };
+      if (opts && opts.fetchTop) payload.fetchTop = true;
       if (Array.isArray(history) && history.length) payload.history = history.slice(-4).map(function (t) { return { q: String((t && t.q) || "").slice(0, 300), a: String((t && t.a) || "").slice(0, 300) }; });
       var p = aiHeaders().then(function (h) { return fetch(b + "/research", { method: "POST", headers: h, body: JSON.stringify(payload) }); }).then(function (r) { return r.json(); }).catch(function (e) { return { error: String(e && e.message || e) }; });
-      return raceTimeout(p, 20000, { error: "timeout" });
+      return raceTimeout(p, (opts && opts.fetchTop) ? 25000 : 20000, { error: "timeout" });
     },
     // Cloud extraction from OCR TEXT ONLY (never an image). POSTs the scrubbed text to
     // /api/ai/vision → { kind, fields }. 429/offline/off are surfaced as { error }.
