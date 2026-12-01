@@ -130,13 +130,24 @@ function sectionBlob(section) {
   return (String(section && section.id || "") + " " + String(section && section.heading || "")).toLowerCase();
 }
 function findSection(sections, re) {
-  return (sections || []).find((s) => {
+  const list = sections || [];
+  for (let i = 0; i < list.length; i++) {
+    const s = list[i];
     const txt = String((s && s.text) || "").trim();
-    if (!txt) return false;
     const blob = sectionBlob(s);
-    if (re.test(blob)) return true;
-    return /declaration/.test(blob) && re.test(txt.toLowerCase());
-  });
+    if (txt && re.test(blob)) return s;
+    if (txt && /declaration/.test(blob) && re.test(txt.toLowerCase())) return s;
+    const lvl = Number(s && s.level);
+    if (!txt && (!Number.isFinite(lvl) || lvl <= 1) && re.test(blob)) {
+      for (let j = i + 1; j < list.length; j++) {
+        const sub = list[j];
+        const subLvl = Number(sub && sub.level);
+        if (!Number.isFinite(subLvl) || subLvl <= 1) break;
+        if (String((sub && sub.text) || "").trim()) return sub;
+      }
+    }
+  }
+  return undefined;
 }
 function maskTokens(text) {
   return String(text || "").replace(new RegExp(TOKEN_RE.source, "g"), " ");

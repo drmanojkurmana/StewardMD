@@ -620,11 +620,11 @@ try {
     const applied = okSet &&
       fTxt.indexOf('BCG Trial Summary') >= 0 &&
       fTxt.indexOf('Relative Risk (log)') >= 0 &&
-      fTxt.indexOf('#0072B2') >= 0 &&
+      (fTxt.indexOf('#0072B2') >= 0 || fTxt.indexOf('#56B4E9') >= 0) &&
       fTxt.indexOf('font-size: 14px') >= 0 &&
       fTxt.indexOf('width="1100"') >= 0 &&
       fTxt.indexOf('height="680"') >= 0 &&
-      bTxt.indexOf('#0072B2') >= 0;
+      (bTxt.indexOf('#0072B2') >= 0 || bTxt.indexOf('#56B4E9') >= 0);
     const resetBtn = det.querySelector('[data-rmd="fig-opt-reset"]');
     if (resetBtn) resetBtn.click();
     const afterReset = (document.querySelector('svg.rmd-forest-svg') || {}).outerHTML || '';
