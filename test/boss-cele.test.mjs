@@ -41,7 +41,7 @@ test("blend and landscape: feathered edges, own motion, split layout on a landsc
   assert.match(BC, /#smdBoss \.bc-top\{left:56%/);
 });
 
-test("PrepNucleus: a boss win and 100% on 5+ questions play the clip", () => {
+test("PrepNucleus: only a boss win plays the clip; 100% on 5+ questions gets the card (owner 2026-12-01)", () => {
   assert.match(R("prep-play.js"), /SMD_BOSS_CELE\.play\(\{ eyebrow: subjName\(sid\) \+ " boss beaten", title: "You are the boss"/);
   const P = R("prep.js");
   assert.match(P, /renderResult\(\);\n    perfectCele\(r\);/);
