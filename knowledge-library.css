@@ -982,3 +982,6 @@ html.ppv-open, html.ppv-open body { overflow:hidden; }
   .kblib-discover > .kblib-grid { order:11; }
   .kblib-discover > .kblib-more { order:12; align-self:center; }
 }
+/* The library panel must never let the app behind show through (owner 2026-12-01: home screen visible under the search results
+   while the keyboard was up): paint the panel colour around and below it as well. */
+#sbrefOverlay.open:has(.kblib-discover), #sbrefOverlay.open:has(.kblib-tool-page) { box-shadow:0 0 0 100vmax var(--paper,#f5f5f7); }

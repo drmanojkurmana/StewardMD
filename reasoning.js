@@ -5926,7 +5926,7 @@
     var live = o.querySelector(".kblib-discover");
     if (!vv || !vv.height || !live) { o.style.top = o.style.bottom = o.style.height = ""; return; }
     var ih = window.innerHeight || vv.height, kb = ih - vv.height - (vv.offsetTop || 0);
-    if ((vv.offsetTop || 0) > 1 || kb > 80) { o.style.top = Math.round(vv.offsetTop || 0) + "px"; o.style.bottom = "auto"; o.style.height = Math.round(vv.height) + "px"; }
+    if ((vv.offsetTop || 0) > 1 || kb > 80) { var top = Math.round(vv.offsetTop || 0); o.style.top = top + "px"; o.style.bottom = "auto"; o.style.height = Math.max(Math.round(vv.height), ih - top) + "px"; }   // never shorter than the layout viewport: the keyboard covers the spare part, the app behind never shows
     else { o.style.top = o.style.bottom = o.style.height = ""; }
   }
   function kbBindViewport() {
