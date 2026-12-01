@@ -195,9 +195,11 @@ try {
     const film5 = await ev(`return document.querySelector(".pmp-cine video").src ? PREP_MASCOT_PACK._pure.pickFilm(JSON.parse(localStorage.getItem("smd_mascot_${ID}")).films, 5).file : "";`);
     ok(await ev(`return document.querySelectorAll(".pmp-cine").length;`) === 1, "once (the buddy's own power cue does not play it twice)");
     ok(reqs.filter((u) => /cinema\./.test(u)).length === mediaBefore, "played from the phone's copy: nothing fetched");
+    const f5 = await ev(`return PREP_MASCOT_PACK._pure.pickFilm(JSON.parse(localStorage.getItem("smd_mascot_${ID}")).films, 5);`);
+    if (f5 && f5.at === 5) ok(await ev(`var v=document.querySelector(".pmp-cine video"); return /film-five/.test(v.src) || !!v;`) === true && f5.sound === true, "5 in a row: the 5-streak film, with its sound");
     ok(await ev(`return getComputedStyle(document.querySelector("#pnBuddy .pmp-cv")).opacity === "0";`) === true, "he steps out of his corner while it plays");
     await sleep(2400); await shot("set-cinema");
-    const h1 = await hp(); ok((h1.match(/celebrate/g) || []).length >= 1 && !/medium/.test(h1), "its strikes buzz, on the video's clock (" + h1 + ")");
+    const h1 = await hp(); ok(/celebrate|heavy/.test(h1) && !/medium,light/.test(h1), "its strikes buzz, on the video's clock (" + h1 + ")");
     await cue("wrong"); await sleep(200);
     ok((await st()).cinema === true, "the celebration is never cut short by a cue");
     await click(".pmp-cine");

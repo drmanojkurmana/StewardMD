@@ -19,7 +19,7 @@
   var PACKS = {
     gojo: { id: "gojo", name: "Gojo", sub: "Reacts to every answer. Hollow Purple on a perfect set.", version: 3, approxBytes: 20398854 },
     tanjiro: { id: "tanjiro", name: "Tanjiro", sub: "Reacts to every answer. Water Breathing on a perfect set.", version: 2, approxBytes: 5190772 },
-    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "A new full-screen celebration every 5 in a row: Thunderclap and three thunder dragons.", version: 5, approxBytes: 31286756, filmBytes: 29951306 },
+    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "A new full-screen celebration every 5 in a row: Thunderclap and three thunder dragons.", version: 6, approxBytes: 31286756, filmBytes: 35379337 },
     inosuke: { id: "inosuke", name: "Inosuke", sub: "Reacts to every answer. Beast Breathing on a perfect set.", version: 2, approxBytes: 31451314 },
     giyu: { id: "giyu", name: "Giyu", sub: "Reacts to every answer. Water Dragon on a perfect set.", version: 2, approxBytes: 31888066 },
     rengoku: { id: "rengoku", name: "Rengoku", sub: "Reacts to every answer. Flame Breathing on a perfect set.", version: 2, approxBytes: 38498946 },
@@ -75,16 +75,19 @@
     // per-platform files (VP9 / HEVC with alpha) only where they worked: never on Apple (a white wall on the iPad).
     return ((m && m.cinemas) || []).map(function (c) {
       var f = c.stack || (apple ? null : c.webm);
-      return f ? { tier: c.tier, file: f.file, bytes: f.bytes, ms: c.ms, beats: c.beats, w: c.w, h: c.h, stacked: !!c.stack } : null;
+      return f ? { tier: c.tier, file: f.file, bytes: f.bytes, ms: c.ms, beats: c.beats, w: c.w, h: c.h, stacked: !!c.stack, at: c.at, sound: !!c.sound } : null;
     }).filter(Boolean);
   }
-  /* pickFilm(films, n): which one plays at n in a row (owner 2026-12-01: "all four videos must come alternatively:
-     first 5 one video, next 5 one, next 5 one"): every 5 the next film in the manifest's order, round and round
-     (5 the first, 10 the second, 15 the third, 20 the fourth, 25 the first again). */
+  /* pickFilm(films, n): which one plays at n in a row. A film with "at" plays at exactly that count, every time (owner
+     2026-12-01: the "5 CORRECT STREAK" film at the first 5, and again at 5 after a broken streak). The others take
+     turns at the other fives (owner: "all four alternately"): 10 the first, 15 the second, 20 the third... */
   function pickFilm(films, n) {
     if (!films || !films.length) return null;
-    var k = Math.max(0, Math.round(n / 5) - 1);
-    return films[k % films.length];
+    for (var i = 0; i < films.length; i++) if (films[i].at && films[i].at === n) return films[i];
+    var rest = films.filter(function (f) { return !f.at; }); if (!rest.length) return null;
+    var skip = films.filter(function (f) { return f.at && f.at < n && f.at % 5 === 0; }).length;   // fives a fixed film took
+    var k = Math.max(0, Math.round(n / 5) - 1 - skip);
+    return rest[k % rest.length];
   }
   function lsGet(k) { try { return G.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { if (v == null) G.localStorage.removeItem(k); else G.localStorage.setItem(k, v); } catch (e) {} }
@@ -159,7 +162,7 @@
     }).then(function () {
       // ask the phone to keep the cache under storage pressure (best effort; refused or absent is fine)
       try { if (G.navigator.storage && G.navigator.storage.persist) G.navigator.storage.persist().then(null, function () {}); } catch (e) {}
-      var films = filmsOf(man).map(function (f) { return { tier: f.tier, file: f.file, ms: f.ms, beats: f.beats, w: f.w, h: f.h, stacked: f.stacked }; });
+      var films = filmsOf(man).map(function (f) { return { tier: f.tier, file: f.file, ms: f.ms, beats: f.beats, w: f.w, h: f.h, stacked: f.stacked, at: f.at, sound: f.sound }; });
       lsSet("smd_mascot_" + id, JSON.stringify({ v: PACKS[id].version, bytes: man.bytes, at: Date.now(), films: films }));
       // the older versions' copies are not needed any more
       cache.keys().then(function (ks) { ks.forEach(function (rq) { if (rq.url.indexOf(pre) === 0 && rq.url.indexOf(base) !== 0) cache.delete(rq); }); }, function () {});
@@ -217,7 +220,8 @@
       css();
       var u = G.URL.createObjectURL(b), w = D.createElement("div"), v = D.createElement("video"), ended = false, beats = [];
       w.className = "pmp-cine"; w.setAttribute("aria-hidden", "true");
-      v.muted = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.playsInline = true;
+      // a film with its own sound plays it (the WebViews allow it: Capacitor sets no user-gesture rule for media)
+      v.muted = !fm.sound; if (!fm.sound) v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.playsInline = true;
       v.preload = "auto"; v.src = u; w.appendChild(v);
       var gl = null, draw = null;
       if (fm.stacked) { v.className = "pmp-src"; var cv = D.createElement("canvas"); w.appendChild(cv); gl = stackGL(cv, fm); if (!gl) { G.URL.revokeObjectURL(u); return fail(); } draw = gl.draw; }
@@ -239,12 +243,13 @@
       function poll() {
         if (ended) return;
         var t = (v.currentTime || 0) * 1000;
-        while (beats.length && t >= beats[0]) { beats.shift(); buzz(); }
+        while (beats.length && t >= beats[0]) { beats.shift(); if (fm.sound) thud(); else buzz(); }
         if (draw && v.readyState >= 2) { try { draw(v); } catch (e) { return end(true); } }
         G.requestAnimationFrame ? G.requestAnimationFrame(poll) : G.setTimeout(poll, 33);
       }
       poll();
-      var p = v.play(); if (p && p.then) p.then(null, function () { end(true); });
+      // refused with sound (a phone's own rule): the same film, silent; refused again: the confetti
+      var p = v.play(); if (p && p.then) p.then(null, function () { if (ended) return; v.muted = true; var q = v.play(); if (q && q.then) q.then(null, function () { end(true); }); });
     }, fail);
     return true;
   }
@@ -283,6 +288,8 @@
       free: function () { try { gl.deleteTexture(tx); gl.deleteBuffer(b); gl.deleteProgram(pr); var ext = gl.getExtension("WEBGL_lose_context"); if (ext) ext.loseContext(); } catch (e) {} }
     };
   }
+  // the hits of a film with sound (owner: "haptics high vibration according to the video"): three heavy pulses
+  function thud() { if (D.hidden) return; var H = G.SMD_HAPTICS; if (!H || !H.heavy) return buzz(); try { H.heavy(); } catch (e) {} G.setTimeout(function () { try { H.heavy(); } catch (e) {} }, 70); G.setTimeout(function () { try { H.heavy(); } catch (e) {} }, 140); }
   function buzz() { if (D.hidden) return; try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.celebrate) G.SMD_HAPTICS.celebrate(); } catch (e) {} }
 
   /* ================= player ================= */

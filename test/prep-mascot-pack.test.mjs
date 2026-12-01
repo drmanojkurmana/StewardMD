@@ -71,12 +71,15 @@ test("every MCQ screen asks for the celebration on 5, 10, 15... in a row (owner 
   assert.match(src("prep-buddy.js"), /function isMs\(n\) \{ return n === 3 \|\| \(n >= 5 && n % 5 === 0\); \}/);
 });
 
-test("which celebration plays at n in a row: every 5 the next film, round and round (owner 2026-12-01)", () => {
-  const F = [{ tier: 5, file: "dash" }, { tier: 10, file: "L" }, { tier: 10, file: "A" }, { tier: 10, file: "B" }];
+test("which celebration plays at n in a row: the 5-streak film at every 5, the other four in turn after (owner 2026-12-01)", () => {
+  const F = [{ file: "dash" }, { file: "L" }, { file: "A" }, { file: "B" }, { file: "five", at: 5 }];
   const at = (n) => P.pickFilm(F, n).file;
-  // a 50-question module, all right: one film every 5, all four in turn
-  assert.deepEqual([5, 10, 15, 20, 25, 30, 35, 40, 45, 50].map(at), ["dash", "L", "A", "B", "dash", "L", "A", "B", "dash", "L"]);
-  assert.equal(P.pickFilm([{ file: "only" }], 15).file, "only");
+  // a 50-question module, all right: one film every 5
+  assert.deepEqual([5, 10, 15, 20, 25, 30, 35, 40, 45, 50].map(at), ["five", "dash", "L", "A", "B", "dash", "L", "A", "B", "dash"]);
+  // a broken streak: the count starts again, so the next 5 is the 5-streak film again
+  assert.equal(at(5), "five");
+  // without a fixed film: all in turn from 5
+  assert.deepEqual([5, 10, 15, 20, 25].map((n) => P.pickFilm(F.slice(0, 4), n).file), ["dash", "L", "A", "B", "dash"]);
   assert.equal(P.pickFilm([], 5), null);
 });
 
