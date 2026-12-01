@@ -78,11 +78,92 @@ export async function tinyfishSearch(env, query) {
   const key = env && env.TINYFISH_API_KEY;
   if (!key || !query) return [];
   try {
-    const first = await tinyfishRaw(env, query, true);
+    const first = (await tinyfishRaw(env, query, true)).filter((x) => isTrustedUrl(x.url));
     if (first.length) return first.slice(0, 8);
     const second = await tinyfishRaw(env, query, false);
     return second.filter((x) => isTrustedUrl(x.url)).slice(0, 8);
   } catch (e) { return []; }
+}
+
+const BOILERPLATE_LINE_RE = /^(?:skip to (?:main )?content|skip navigation|menu|search|sign in|log ?in|register|subscribe|newsletter|advertisement|sponsored|related articles?|share(?: this)?|print|feedback|back to top|table of contents|on this page|jump to|breadcrumb|home|previous|next|copyright\b|all rights reserved|privacy policy|terms (?:of use|and conditions)|cookie (?:policy|settings|notice)|accept(?: all)? cookies|manage (?:preferences|cookies)|we use cookies|this website uses cookies|read more|continue reading)\b/i;
+const COOKIE_SENTENCE_RE = /\b(?:we use cookies|accept all cookies|cookie preferences|manage your cookie|by continuing to browse|consent to (?:our )?cookies|gdpr)\b/i;
+
+function decodeEntities(s) {
+  const named = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", ndash: "-", mdash: " - ", hellip: "..." };
+  return String(s || "").replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (_, tok) => {
+    const low = tok.toLowerCase();
+    if (low in named) return named[low];
+    if (low[0] === "#") {
+      const code = low[1] === "x" ? parseInt(low.slice(2), 16) : parseInt(low.slice(1), 10);
+      if (code >= 32 && code <= 0x10ffff) return String.fromCodePoint(code);
+    }
+    return " ";
+  });
+}
+
+/* Strip HTML/markdown leftovers, entities, nav/cookie/boilerplate, code blocks, raw JSON, and
+ * trailing "..." from a fetched web page or snippet, then trim cleanly at a sentence boundary. */
+export function cleanWebText(raw, maxChars) {
+  const limit = Number(maxChars) > 0 ? Number(maxChars) : 2000;
+  let s = String(raw == null ? "" : raw).trim();
+  if (!s) return "";
+  if (/^[\[{]/.test(s)) {
+    try { JSON.parse(s); return ""; } catch (e) {}
+  }
+  s = s
+    .replace(/```[\s\S]*?```/g, "\n")
+    .replace(/~~~[\s\S]*?~~~/g, "\n")
+    .replace(/<script\b[\s\S]*?<\/script>/gi, "\n")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, "\n")
+    .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, "\n")
+    .replace(/<nav\b[\s\S]*?<\/nav>/gi, "\n")
+    .replace(/<header\b[\s\S]*?<\/header>/gi, "\n")
+    .replace(/<footer\b[\s\S]*?<\/footer>/gi, "\n")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<\s*br\s*\/?>/gi, "\n")
+    .replace(/<\/(?:p|div|li|tr|h[1-6]|section|article|blockquote|table)\b[^>]*>/gi, "\n")
+    .replace(/<[^>]+>/g, " ");
+  s = decodeEntities(s).replace(/\u00a0/g, " ").replace(/\u2014/g, " - ");
+  s = s
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
+    .replace(/^\s*\[[^\]]+\]:\s*\S+.*$/gm, "")
+    .replace(/https?:\/\/[^\s)>\]]+/gi, " ")
+    .replace(/^\s*#{1,6}\s+/gm, "")
+    .replace(/^\s*>\s*/gm, "")
+    .replace(/^\s*[-*_]{3,}\s*$/gm, "")
+    .replace(/^\s*\|?(?:\s*:?-+:?\s*\|)+\s*$/gm, "")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,;:])/g, "$1$2")
+    .replace(/(^|\s)_([^_\n]+)_(?=\s|$|[.,;:])/g, "$1$2");
+
+  const kept = [];
+  for (const rawLine of s.split(/\r?\n/)) {
+    let line = rawLine.replace(/\|/g, " ").replace(/[ \t]{2,}/g, " ").trim();
+    if (!line) continue;
+    line = line.replace(/^[-*•]\s+/, "- ");
+    const plain = line.replace(/^-\s+/, "").trim();
+    if (!plain) continue;
+    if (plain.length < 140 && BOILERPLATE_LINE_RE.test(plain)) continue;
+    if (COOKIE_SENTENCE_RE.test(plain)) continue;
+    kept.push(line);
+  }
+  s = kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  s = s.replace(/(?:\s*(?:\[\s*(?:\.\.\.|…)\s*\]|\.\.\.|…|read more|continue reading))+\s*$/i, "").trim();
+  if (!s) return "";
+  if (s.length <= limit) return s;
+
+  const sub = s.slice(0, limit);
+  let cut = -1;
+  const re = /[.!?](?=\s|$)/g;
+  let m;
+  while ((m = re.exec(sub)) !== null) cut = m.index + 1;
+  if (cut >= Math.floor(limit * 0.4)) return sub.slice(0, cut).trim();
+  const ws = sub.lastIndexOf(" ");
+  return (ws > Math.floor(limit * 0.5) ? sub.slice(0, ws) : sub).trim();
 }
 
 /* TinyFish FETCH (free, like search; 150 URLs a minute on the free tier; docs.tinyfish.ai/fetch-api/reference):

@@ -106,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of capillary malformation-arteriovenous malformation syndrome."
+    },
+    {
+      "id": "capillary_malformation_arteriovenous_malformation-capillary-malformation-arteriovenous-malformation-cm-avm-syndrome-total-management-issva-aha-rare-disease",
+      "title": "Capillary Malformation-Arteriovenous Malformation (CM-AVM) Syndrome Total Management (ISSVA / AHA / Rare Disease)",
+      "page": "/kb/pathways/capillary-malformation-arteriovenous-malformation-cm-avm-syndrome-total-management-issva-aha-rare-disease.html"
     }
   ],
   "tables": [
@@ -161,13 +166,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in capillary malformation-arteriovenous malformation syndrome",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Skin examination", "cells": [{"text": "Multifocal small pinkish-red capillary malformations, often with a pale halo"}], "cite": "c1"},
-        {"parameter": "RASA1 and EPHB4 genetic testing", "cells": [{"text": "CM-AVM type 1 (RASA1) or type 2 (EPHB4)"}], "cite": "c1"},
-        {"parameter": "MRI or MRA of a suspected fast-flow malformation", "cells": [{"text": "Arteriovenous malformation or fistula"}], "cite": "c1"},
-        {"parameter": "Brain and spine imaging", "cells": [{"text": "Intracranial or spinal arteriovenous lesions"}], "cite": "c1"},
-        {"parameter": "Assessment of affected relatives", "cells": [{"text": "Autosomal dominant inheritance with variable expression"}], "cite": "c1"}
+        {
+          "parameter": "Skin examination",
+          "cells": [
+            {
+              "text": "Multifocal small pinkish-red capillary malformations, often with a pale halo"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "RASA1 and EPHB4 genetic testing",
+          "cells": [
+            {
+              "text": "CM-AVM type 1 (RASA1) or type 2 (EPHB4)"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI or MRA of a suspected fast-flow malformation",
+          "cells": [
+            {
+              "text": "Arteriovenous malformation or fistula"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brain and spine imaging",
+          "cells": [
+            {
+              "text": "Intracranial or spinal arteriovenous lesions"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Assessment of affected relatives",
+          "cells": [
+            {
+              "text": "Autosomal dominant inheritance with variable expression"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -175,15 +222,95 @@
       "kind": "treatment",
       "title": "Management options in capillary malformation-arteriovenous malformation syndrome",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Genetic confirmation", "cells": [{"text": "RASA1 and EPHB4 testing to guide surveillance"}, {"text": "Diagnostic"}], "cite": "c1"},
-        {"parameter": "Central nervous system screening", "cells": [{"text": "Brain and spine MRI or MRA for arteriovenous lesions given haemorrhage risk"}, {"text": "Screening"}], "cite": "c1"},
-        {"parameter": "Fast-flow cutaneous lesions", "cells": [{"text": "Doppler ultrasound and MRA to identify and characterise"}, {"text": "Diagnostic"}], "cite": "c1"},
-        {"parameter": "Symptomatic high-flow malformations", "cells": [{"text": "Embolisation or surgical treatment by an interventional and vascular team"}, {"text": "Selected cases"}], "cite": "c1"},
-        {"parameter": "Pulsed dye laser", "cells": [{"text": "Cosmetically troublesome capillary malformations"}, {"text": "Optional"}], "cite": "c1"},
-        {"parameter": "Referral", "cells": [{"text": "Vascular anomalies multidisciplinary team, particularly with central nervous system lesions"}, {"text": "Specialist"}], "cite": "c1"},
-        {"parameter": "Genetic counselling", "cells": [{"text": "Cascade screening of relatives; autosomal dominant with variable expressivity"}, {"text": "Family"}], "cite": "c1"}
+        {
+          "parameter": "Genetic confirmation",
+          "cells": [
+            {
+              "text": "RASA1 and EPHB4 testing to guide surveillance"
+            },
+            {
+              "text": "Diagnostic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Central nervous system screening",
+          "cells": [
+            {
+              "text": "Brain and spine MRI or MRA for arteriovenous lesions given haemorrhage risk"
+            },
+            {
+              "text": "Screening"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fast-flow cutaneous lesions",
+          "cells": [
+            {
+              "text": "Doppler ultrasound and MRA to identify and characterise"
+            },
+            {
+              "text": "Diagnostic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Symptomatic high-flow malformations",
+          "cells": [
+            {
+              "text": "Embolisation or surgical treatment by an interventional and vascular team"
+            },
+            {
+              "text": "Selected cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pulsed dye laser",
+          "cells": [
+            {
+              "text": "Cosmetically troublesome capillary malformations"
+            },
+            {
+              "text": "Optional"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Referral",
+          "cells": [
+            {
+              "text": "Vascular anomalies multidisciplinary team, particularly with central nervous system lesions"
+            },
+            {
+              "text": "Specialist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Cascade screening of relatives; autosomal dominant with variable expressivity"
+            },
+            {
+              "text": "Family"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -193,24 +320,96 @@
       "title": "Diagnosis and management of capillary malformation-arteriovenous malformation syndrome",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Multiple small pinkish-red capillary malformations with or without a family history", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: neurological symptoms, warm pulsatile lesion, haemorrhage, or limb overgrowth?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent neuroimaging for intracranial or spinal arteriovenous malformation; vascular team", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "RASA1 and EPHB4 testing; MRI or MRA brain and spine; fast-flow lesion imaging", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "RASA1 or EPHB4 variant confirmed?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Surveillance; embolisation of symptomatic fast-flow lesions; laser for cosmetic lesions; family screening", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Consider solitary port-wine stain, Sturge-Weber or hereditary haemorrhagic telangiectasia", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Excellent prognosis with cutaneous lesions only; intracranial high-flow lesions worsen outcome", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Multiple small pinkish-red capillary malformations with or without a family history",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: neurological symptoms, warm pulsatile lesion, haemorrhage, or limb overgrowth?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent neuroimaging for intracranial or spinal arteriovenous malformation; vascular team",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "RASA1 and EPHB4 testing; MRI or MRA brain and spine; fast-flow lesion imaging",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "RASA1 or EPHB4 variant confirmed?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Surveillance; embolisation of symptomatic fast-flow lesions; laser for cosmetic lesions; family screening",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Consider solitary port-wine stain, Sturge-Weber or hereditary haemorrhagic telangiectasia",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Excellent prognosis with cutaneous lesions only; intracranial high-flow lesions worsen outcome",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

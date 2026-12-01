@@ -1179,7 +1179,7 @@
       // OPD Queue is PUBLIC-RELEASE-GATE def:false; gate the hub tile too (fail-closed) so it is not a dead tile for reviewers.
       var queueOn = false; try { var qq = (location.search.match(/[?&]q=([^&]+)/) || [])[1]; if (qq != null) queueOn = (qq === "1" || qq === "on" || qq === "true"); else if (window.SMD_QUEUE_FLAGS && SMD_QUEUE_FLAGS.on) queueOn = SMD_QUEUE_FLAGS.on(); else queueOn = (localStorage.getItem("smd_opd_queue") === "1"); } catch (e) {}
       openSheet('<div class="rds-hospital">' +
-        '<header class="rds-hospital-head"><div><div class="rds-hospital-brand">StewardMD</div>' +
+        '<header class="rds-hospital-head"><div><div class="rds-hospital-brand">Steward<b class="smd-md">MD</b></div>' +
         '<h2 class="hv-sh-t" id="rdsHospitalTitle">Hospital</h2>' +
         '<p class="rds-hospital-sub">Your clinical workspace</p></div>' +
         '<button type="button" class="rds-hospital-close" aria-label="Close Hospital">' + svg("close") + '</button></header>' +
@@ -7333,6 +7333,20 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function maikLLMFirst() { try { var q = new URLSearchParams(location.search || "").get("llm"); if (q === "1") return true; if (q === "0") return false; return localStorage.getItem("smd_maik_llm_first") !== "0"; } catch (e) { return true; } }
     // ── Web-research helper (extracted so the KB-miss branch AND the assume-tier refine chip
     //    share one implementation). Opt-in, one call, clearly labelled non-StewardMD.
+    function maikEffEngine() {
+      try { return (window.SMD_MAIK_ENGINE && window.SMD_MAIK_ENGINE.effective) ? window.SMD_MAIK_ENGINE.effective() : null; } catch (e) { return null; }
+    }
+    function maikWebSourcesHTML(sources, openAttr, unit) {
+      if (!sources || !sources.length) return "";
+      var lblUnit = unit || "web source";
+      var items = sources.map(function (s) {
+        var t = maikEscH((s && (s.title || s.site || s.url)) || "source");
+        var safeU = (s && s.url && /^https?:\/\//i.test(s.url)) ? maikEscH(s.url) : "";
+        var siteTag = (s && s.site) ? ' <span style="color:var(--slate-soft,#94a3b8)">· ' + maikEscH(s.site) + '</span>' : '';
+        return '<li>' + (safeU ? '<a href="' + safeU + '" target="_blank" rel="noopener noreferrer" style="color:#0e6e63">' + t + '</a>' : t) + siteTag + '</li>';
+      }).join("");
+      return '<details class="maik-src" style="margin-top:6px"' + (openAttr ? ' open' : '') + '><summary>' + MK.book + sources.length + ' ' + lblUnit + (sources.length > 1 ? 's' : '') + '</summary><ol>' + items + '</ol></details>';
+    }
     function maikRunWeb(container, q, srcEl) {
       if (srcEl) srcEl.disabled = true;
       // NATIVE: pause Firestore for the web-research round-trip. A signed-in session's Firestore sync
@@ -7389,16 +7403,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           // Clickable source links — the TinyFish fast path returns r.sources = [{title,url,site}]
           // (numbered to match the [n] citations in the answer); the Gemini-grounding fallback
           // returns none. URLs are scheme-validated (http/https only) + escaped to stay XSS-safe.
-          var srcHTML = "";
-          if (r.sources && r.sources.length) {
-            var items = r.sources.map(function (s) {
-              var t = maikEscH((s && (s.title || s.site || s.url)) || "source");
-              var safeU = (s && s.url && /^https?:\/\//i.test(s.url)) ? maikEscH(s.url) : "";
-              var siteTag = (s && s.site) ? ' <span style="color:var(--slate-soft,#94a3b8)">· ' + maikEscH(s.site) + '</span>' : '';
-              return '<li>' + (safeU ? '<a href="' + safeU + '" target="_blank" rel="noopener noreferrer" style="color:#0e6e63">' + t + '</a>' : t) + siteTag + '</li>';
-            }).join("");
-            srcHTML = '<details class="maik-src" style="margin-top:6px"><summary>' + MK.book + r.sources.length + ' web source' + (r.sources.length > 1 ? 's' : '') + '</summary><ol>' + items + '</ol></details>';
-          }
+          var srcHTML = maikWebSourcesHTML(r.sources, r.mode === "web-polish", "web source");
           container.insertAdjacentHTML("beforeend", '<div class="maik-b ai" style="margin-top:8px"><div class="maik-attr" style="display:flex;align-items:center;gap:6px;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK</span><span style="opacity:.7">· web-sourced, verify independently</span></div>' + bd + srcHTML + '</div>');
           // Remember the topic after a web answer too, so a follow-up ("what medicines?", "dose?") stays in
           // context instead of being resolved cold. (KB answers already set _maikTopic via maikRenderAnswer.)
@@ -7406,6 +7411,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           try { scroll(); } catch (e) {} _persistWeb();
         } else if (r && r.reason === "quota") {
           container.insertAdjacentHTML("beforeend", '<div class="maik-welcome" style="margin-top:8px">Web research is unavailable right now (usage limit reached). Please verify against a reference source.</div>');
+          try { scroll(); } catch (e) {} _persistWeb();
+        } else if (r && (r.error === "offline" || r.blocked || r.error === "LOCAL_CAPABILITY_REQUIRED") && r.message) {
+          container.insertAdjacentHTML("beforeend", '<div class="maik-welcome" style="margin-top:8px">' + maikEscH(r.message) + '</div>');
           try { scroll(); } catch (e) {} _persistWeb();
         } else {
           _webFail();   // timeout / network error / empty result → clear spinner + one-tap retry
@@ -7423,11 +7431,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function maikRunResearch(q) {
       if (_maikBusy) return;
       _maikBusy = true; maikSetSendMode(true);
+      var _eff = maikEffEngine();
+      var _localRes = !!(_eff && _eff !== "cloud");
       // NATIVE: pause Firestore during the evidence-review round-trip (same thread-starvation fix as
       // maikRunWeb / the clinical answer #568), so a signed-in session's Firestore sync can't stall it.
       var _fsR2 = false, _fsResumeR = function () { if (_fsR2) return; _fsR2 = true; try { if (window.SMD_DB && SMD_DB.enableNetwork) SMD_DB.enableNetwork(); } catch (e) {} };
       try { if (window.SMD_IS_NATIVE && window.SMD_DB && SMD_DB.disableNetwork) { SMD_DB.disableNetwork(); setTimeout(_fsResumeR, 60000); } } catch (e) {}
-      var think = bubble("ai", maikBufferHTML("Reviewing the evidence", "maik-webbusy"));
+      var think = bubble("ai", maikBufferHTML(_localRes ? "Researching the web" : "Reviewing the evidence", "maik-webbusy"));
       // Stop ends the turn (see maikRunWeb): the bubble says so, the composer is free, a late result is
       // dropped. The server may still count the review against the daily cap; it cannot be recalled.
       var _stopped = false;
@@ -7436,7 +7446,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         try { think.innerHTML = '<div class="maik-welcome">Stopped.</div>'; _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
         _maikBusy = false; maikSetSendMode(false);
       };
-      window.SMD_AI.research(q, "evidence-review", _maikTurns.slice(-4)).then(function (r) {
+      window.SMD_AI.research(q, _localRes ? undefined : "evidence-review", _maikTurns.slice(-4)).then(function (r) {
         if (_stopped) return;
         _fsResumeR(); _maikBusy = false; maikSetSendMode(false);
         // Over the 2/day cap -> a clear message, NOT an error.
@@ -7447,31 +7457,31 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         }
         if (r && r.text) {
           var bd = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(String(r.text)) : maikEscH(String(r.text));
-          var srcHTML = "";
-          if (r.sources && r.sources.length) {
-            var items = r.sources.map(function (s) {
-              var lbl = maikEscH((s && (s.title || s.site || s.url)) || "source");
-              var safeU = (s && s.url && /^https?:\/\//i.test(s.url)) ? maikEscH(s.url) : "";
-              var siteTag = (s && s.site) ? ' <span style="color:var(--slate-soft,#94a3b8)">· ' + maikEscH(s.site) + '</span>' : '';
-              return '<li>' + (safeU ? '<a href="' + safeU + '" target="_blank" rel="noopener noreferrer" style="color:#0e6e63">' + lbl + '</a>' : lbl) + siteTag + '</li>';
-            }).join("");
-            srcHTML = '<details class="maik-src" style="margin-top:6px" open><summary>' + MK.book + r.sources.length + ' source' + (r.sources.length > 1 ? 's' : '') + '</summary><ol>' + items + '</ol></details>';
+          var _isWebLocal = (r.engine === "local" || r.mode === "web-polish" || r.mode === "web-local" || r.engine === "rag");
+          var srcHTML = maikWebSourcesHTML(r.sources, true, _isWebLocal ? "web source" : "source");
+          if (_isWebLocal) {
+            var sub = (r.engine === "rag") ? "· KB-only mode" : "· web-sourced, verify independently";
+            think.innerHTML = '<div class="maik-attr" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK</span><span style="opacity:.7">' + sub + '</span></div>' + bd + srcHTML;
+          } else {
+            var meta = '';
+            try { if (r.usage && r.usage.limit) localStorage.setItem("smd_maik_research_use", JSON.stringify({ d: new Date().toDateString(), used: r.usage.used || 0, limit: r.usage.limit })); } catch (e) {}
+            if (r.usage && r.usage.limit) { meta = ' <span style="opacity:.7">· ' + (r.usage.used || 0) + ' of ' + r.usage.limit + ' today' + (r.cached ? ', cached' : '') + '</span>'; }
+            else if (r.cached) { meta = ' <span style="opacity:.7">· cached</span>'; }
+            think.innerHTML = '<div class="maik-attr" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK Evidence Review</span><span style="opacity:.7">· trusted literature, verify independently</span>' + meta + '</div>' + bd + srcHTML;
           }
-          var meta = '';
-          try { if (r.usage && r.usage.limit) localStorage.setItem("smd_maik_research_use", JSON.stringify({ d: new Date().toDateString(), used: r.usage.used || 0, limit: r.usage.limit })); } catch (e) {}
-          if (r.usage && r.usage.limit) { meta = ' <span style="opacity:.7">· ' + (r.usage.used || 0) + ' of ' + r.usage.limit + ' today' + (r.cached ? ', cached' : '') + '</span>'; }
-          else if (r.cached) { meta = ' <span style="opacity:.7">· cached</span>'; }
-          think.innerHTML = '<div class="maik-attr" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK Evidence Review</span><span style="opacity:.7">· trusted literature, verify independently</span>' + meta + '</div>' + bd + srcHTML;
           try { maikRememberTurn(q, r.text); } catch (e) {}
+        } else if (r && (r.error === "offline" || r.blocked || r.error === "LOCAL_CAPABILITY_REQUIRED") && r.message) {
+          think.innerHTML = '<div class="maik-welcome">' + maikEscH(r.message) + '</div>';
         } else {
-          think.innerHTML = '<div class="maik-welcome">' + ((r && r.error === "LOCAL_CAPABILITY_REQUIRED" && r.message) ? maikEscH(r.message) : 'Evidence review is unavailable right now') + ((r && r.reason === "quota") ? ' (usage limit reached)' : '') + '. Please verify against a reference source.</div>';
+          var _errLbl = _localRes ? "Web research is unavailable right now" : "Evidence review is unavailable right now";
+          think.innerHTML = '<div class="maik-welcome">' + _errLbl + ((r && r.reason === "quota") ? ' (usage limit reached)' : '') + '. Please verify against a reference source.</div>';
         }
         try { scroll(); } catch (e) {}
         try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
       }).catch(function () {
         if (_stopped) return;
         _maikBusy = false; maikSetSendMode(false);
-        try { think.innerHTML = '<div class="maik-welcome">Evidence review is unavailable right now. Please verify against a reference source.</div>'; scroll(); _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
+        try { think.innerHTML = '<div class="maik-welcome">' + (_localRes ? "Web research" : "Evidence review") + ' is unavailable right now. Please verify against a reference source.</div>'; scroll(); _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
       });
     }
     // ── Deterministic follow-up chips (ZERO extra AI tokens): derived purely from the grounded
@@ -9121,14 +9131,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       return { question: n.indexOf(base) >= 0 ? q : p.name + ": " + q, retrieval: p.name + " " + q, topic: p.name };
     }
     function maikSendRest(q, fromDrugAsk) {
-      // Research Mode (Evidence Review): clinician literature review, not the KB/answer pipeline.
+      // Research Mode (Evidence Review on Cloud; trusted web search + on-device polish on Local).
       if (_researchMode) {
-        // Evidence Review is a cloud feature. With an on-device engine selected the old path refused
-        // ("Evidence Review is a MaiK Cloud feature") and answered nothing; owner transcript 2026-09-21,
-        // "Which is better in Esophageal Varices". Answer it on-device instead, and say why once.
-        var _eff = null; try { _eff = window.SMD_MAIK_ENGINE && window.SMD_MAIK_ENGINE.effective ? window.SMD_MAIK_ENGINE.effective() : null; } catch (e) {}
-        if (!_eff || _eff === "cloud") { var _rp = maikPinScope(q); maikRunResearch(_rp ? _rp.question : q); return; }
-        try { toast("Evidence Review needs MaiK Cloud. Answering on-device."); } catch (e) {}
+        var _rp = maikPinScope(q);
+        maikRunResearch(_rp ? _rp.question : q);
+        return;
       }
       var active = maikActiveCase();
       // A long paste with the ask at the END ("...This is answer 2. Who answered better? Just tell me 1
@@ -10167,7 +10174,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       try { maikPaintTopic(); } catch (e) {}
       try { maikResearchLabel(); } catch (e) {}
       if (researchBtn) { researchBtn.classList.toggle("on", _researchMode); researchBtn.setAttribute("aria-pressed", _researchMode ? "true" : "false"); }
-      try { if (qEl) qEl.placeholder = _researchMode ? "Review the evidence on…" : ((body && body.querySelector(".maik-b")) ? "Ask a follow-up…" : "Ask MaiK…"); } catch (e) {}
+      var _effR = maikEffEngine();
+      var _phR = (_effR && _effR !== "cloud") ? "Search trusted medical sources…" : "Review the evidence on…";
+      try { if (qEl) qEl.placeholder = _researchMode ? _phR : ((body && body.querySelector(".maik-b")) ? "Ask a follow-up…" : "Ask MaiK…"); } catch (e) {}
     }
     (function () {
       var off = sheet.querySelector("#maikOffline");
@@ -10177,7 +10186,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     })();
     if (researchBtn) researchBtn.addEventListener("click", function () {
       setResearchMode(!_researchMode);
-      if (_researchMode) { var _left = maikResearchLabel(); try { toast("Research mode on. MaiK reviews trusted medical literature" + (_left == null ? " (2 per day)." : (_left ? ". " + _left + " left today." : ". None left today; resets at midnight."))); } catch (e) {} }
+      if (_researchMode) {
+        var _effT = maikEffEngine();
+        if (_effT && _effT !== "cloud") {
+          try { toast("Research mode on. MaiK searches trusted medical sources."); } catch (e) {}
+        } else {
+          var _left = maikResearchLabel();
+          try { toast("Research mode on. MaiK reviews trusted medical literature" + (_left == null ? " (2 per day)." : (_left ? ". " + _left + " left today." : ". None left today; resets at midnight."))); } catch (e) {}
+        }
+      }
     });
     /* ---- Offline image reading (on-device engines only) ----------------------------------------
      *

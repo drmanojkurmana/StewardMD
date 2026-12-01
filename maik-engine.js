@@ -439,13 +439,36 @@
     }
   }
   /* Web research on the local engine (owner, 2026-09-04): the search itself (TinyFish) costs nothing
-   * server-side and is retrieval, not inference; the on-device model writes the answer. */
+   * server-side and is retrieval, not inference; the on-device model polishes the top trusted result. */
   function localWeb(args, o) {
     var Lw = window.SMD_MAIK_LOCAL, Aw = window.SMD_AI;
-    if (!Lw || !Lw.webAnswer || !Aw || typeof Aw.researchSnippets !== "function") return Promise.resolve(capabilityError("research", REQ.research, { reason: "runtime" }));
-    return Aw.researchSnippets(args[0], args[2]).then(function (snip) {
+    if (!Lw || (!Lw.webPolish && !Lw.webAnswer) || !Aw || typeof Aw.researchSnippets !== "function") return Promise.resolve(capabilityError("research", REQ.research, { reason: "runtime" }));
+    var nav = (typeof navigator !== "undefined") ? navigator : null;
+    if (nav && nav.onLine === false) return Promise.resolve({ error: "offline", message: "Web search needs a network connection." });
+    return Promise.resolve(Aw.researchSnippets(args[0], args[2], { fetchTop: true })).then(function (snip) {
       if (!snip || snip.error) return { error: (snip && snip.error) || "no-results" };
-      return Lw.webAnswer(args[0], snip.sources || [], o);
+      if (snip.blocked) return snip;
+      if (snip.top && (snip.top.text || snip.top.snippet) && Lw.webPolish) {
+        return Lw.webPolish(args[0], snip.top, o);
+      }
+      var srcs = Array.isArray(snip.sources) ? snip.sources : [];
+      var trusted = srcs.filter(function (s) { return s && !s.untrusted; });
+      if (!trusted.length && srcs.length) {
+        var listText = srcs.map(function (s, i) {
+          return (i + 1) + ". " + String((s && (s.title || s.site || s.url)) || "Source").trim() + (s && s.url ? "\n" + String(s.url) : "");
+        }).join("\n\n");
+        return {
+          text: listText,
+          sources: srcs.map(function (s) { return { title: s.title, url: s.url, site: s.site }; }),
+          engine: "local",
+          mode: "web-local",
+          polished: false
+        };
+      }
+      if (!Lw.webAnswer) return capabilityError("research", REQ.research, { reason: "runtime" });
+      return Lw.webAnswer(args[0], trusted, o);
+    }, function (err) {
+      return { error: String((err && err.message) || err || "no-results") };
     });
   }
   /* The MaiK answer on the local engine: opts/onDelta pass straight through so home.js's replay()

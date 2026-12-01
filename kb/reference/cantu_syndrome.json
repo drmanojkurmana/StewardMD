@@ -112,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cantú syndrome."
+    },
+    {
+      "id": "cantu_syndrome-cantu-syndrome-abcc9-kcnj8-katp-channelopathy-total-management-rare-disease-cardiology-consensus",
+      "title": "Cantú Syndrome (ABCC9 / KCNJ8 KATP Channelopathy) Total Management (Rare Disease / Cardiology Consensus)",
+      "page": "/kb/pathways/cantu-syndrome-abcc9-kcnj8-katp-channelopathy-total-management-rare-disease-cardiology-consensus.html"
     }
   ],
   "tables": [
@@ -167,14 +172,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in Cantú syndrome",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "ABCC9 and KCNJ8 molecular testing", "cells": [{"text": "Gain-of-function variant confirms the diagnosis"}], "cite": "c1"},
-        {"parameter": "Echocardiography", "cells": [{"text": "Cardiomegaly, patent ductus arteriosus, pericardial effusion and pulmonary artery pressure"}], "cite": "c1"},
-        {"parameter": "Electrocardiography", "cells": [{"text": "Cardiac assessment"}], "cite": "c1"},
-        {"parameter": "Skeletal survey", "cells": [{"text": "Narrow thorax, broad ribs, platyspondyly, widened metaphyses and Erlenmeyer-flask femora"}], "cite": "c1"},
-        {"parameter": "Cardiac MRI", "cells": [{"text": "Where echocardiographic windows are limited"}], "cite": "c1"},
-        {"parameter": "Cranial and vascular imaging", "cells": [{"text": "Ventriculomegaly; tortuous or aneurysmal vessels"}], "cite": "c1"}
+        {
+          "parameter": "ABCC9 and KCNJ8 molecular testing",
+          "cells": [
+            {
+              "text": "Gain-of-function variant confirms the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiography",
+          "cells": [
+            {
+              "text": "Cardiomegaly, patent ductus arteriosus, pericardial effusion and pulmonary artery pressure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Electrocardiography",
+          "cells": [
+            {
+              "text": "Cardiac assessment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skeletal survey",
+          "cells": [
+            {
+              "text": "Narrow thorax, broad ribs, platyspondyly, widened metaphyses and Erlenmeyer-flask femora"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cardiac MRI",
+          "cells": [
+            {
+              "text": "Where echocardiographic windows are limited"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cranial and vascular imaging",
+          "cells": [
+            {
+              "text": "Ventriculomegaly; tortuous or aneurysmal vessels"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -182,10 +237,28 @@
       "kind": "ddx",
       "title": "Look-alike coarse facies and hypertrichosis syndromes",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Mucopolysaccharidoses and lysosomal storage disorders", "cells": [{"text": "Coarse facies with hypertrichosis mimic the syndrome; genetic testing of ABCC9 and KCNJ8 avoids unnecessary enzyme assays"}], "cite": "c1"},
-        {"parameter": "Zimmermann-Laband syndrome", "cells": [{"text": "Hypertrichosis with gingival overgrowth; caused by other ion-channel genes"}], "cite": "c1"}
+        {
+          "parameter": "Mucopolysaccharidoses and lysosomal storage disorders",
+          "cells": [
+            {
+              "text": "Coarse facies with hypertrichosis mimic the syndrome; genetic testing of ABCC9 and KCNJ8 avoids unnecessary enzyme assays"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Zimmermann-Laband syndrome",
+          "cells": [
+            {
+              "text": "Hypertrichosis with gingival overgrowth; caused by other ion-channel genes"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -193,15 +266,95 @@
       "kind": "treatment",
       "title": "Management options in Cantú syndrome",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Organ-directed care", "cells": [{"text": "No curative therapy for this KATP-channel gain-of-function disorder"}, {"text": "Supportive"}], "cite": "c1"},
-        {"parameter": "Cardiovascular surveillance", "cells": [{"text": "Serial echocardiography for cardiomegaly, pericardial effusion, patent ductus arteriosus and pulmonary hypertension"}, {"text": "Lifelong"}], "cite": "c1"},
-        {"parameter": "Pericardial effusion", "cells": [{"text": "Drainage of a haemodynamically significant effusion; manage tamponade"}, {"text": "As indicated"}], "cite": "c1"},
-        {"parameter": "Patent ductus arteriosus and pulmonary hypertension", "cells": [{"text": "Closure of persistent PDA; treatment of pulmonary hypertension with cardiology input"}, {"text": "Specialist"}], "cite": "c1"},
-        {"parameter": "Targeted therapy", "cells": [{"text": "Glibenclamide, a KATP-channel-blocking sulfonylurea, as an emerging therapy"}, {"text": "Under investigation"}], "cite": "c1"},
-        {"parameter": "Skeletal care", "cells": [{"text": "Orthopaedic management of the osteochondrodysplasia"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Genetic counselling", "cells": [{"text": "Autosomal dominant; most cases de novo"}, {"text": "Family"}], "cite": "c1"}
+        {
+          "parameter": "Organ-directed care",
+          "cells": [
+            {
+              "text": "No curative therapy for this KATP-channel gain-of-function disorder"
+            },
+            {
+              "text": "Supportive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cardiovascular surveillance",
+          "cells": [
+            {
+              "text": "Serial echocardiography for cardiomegaly, pericardial effusion, patent ductus arteriosus and pulmonary hypertension"
+            },
+            {
+              "text": "Lifelong"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pericardial effusion",
+          "cells": [
+            {
+              "text": "Drainage of a haemodynamically significant effusion; manage tamponade"
+            },
+            {
+              "text": "As indicated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Patent ductus arteriosus and pulmonary hypertension",
+          "cells": [
+            {
+              "text": "Closure of persistent PDA; treatment of pulmonary hypertension with cardiology input"
+            },
+            {
+              "text": "Specialist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Targeted therapy",
+          "cells": [
+            {
+              "text": "Glibenclamide, a KATP-channel-blocking sulfonylurea, as an emerging therapy"
+            },
+            {
+              "text": "Under investigation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skeletal care",
+          "cells": [
+            {
+              "text": "Orthopaedic management of the osteochondrodysplasia"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Autosomal dominant; most cases de novo"
+            },
+            {
+              "text": "Family"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -211,24 +364,96 @@
       "title": "Diagnosis and management of Cantú syndrome",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Congenital generalised hypertrichosis, coarse facial features and cardiomegaly", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: high-output heart failure, large pericardial effusion, or pulmonary hypertension?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent cardiology review; drainage of effusion if significant", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Echocardiography, ECG, skeletal survey; ABCC9 and KCNJ8 testing", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "KATP-channel gain-of-function variant confirmed?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Organ-directed care; serial cardiovascular surveillance; genetic counselling", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Consider mucopolysaccharidosis, Zimmermann-Laband or other hypertrichosis syndromes", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Intellect usually preserved; cardiovascular complications drive morbidity", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Congenital generalised hypertrichosis, coarse facial features and cardiomegaly",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: high-output heart failure, large pericardial effusion, or pulmonary hypertension?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent cardiology review; drainage of effusion if significant",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Echocardiography, ECG, skeletal survey; ABCC9 and KCNJ8 testing",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "KATP-channel gain-of-function variant confirmed?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Organ-directed care; serial cardiovascular surveillance; genetic counselling",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Consider mucopolysaccharidosis, Zimmermann-Laband or other hypertrichosis syndromes",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Intellect usually preserved; cardiovascular complications drive morbidity",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

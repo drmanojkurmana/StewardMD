@@ -108,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of brittle nail syndrome."
+    },
+    {
+      "id": "brittle_nail_syndrome-brittle-nail-syndrome-onychoschizia-onychorrhexis-total-management-aad-eadv-iadvl",
+      "title": "Brittle Nail Syndrome (Onychoschizia & Onychorrhexis) Total Management (AAD / EADV / IADVL)",
+      "page": "/kb/pathways/brittle-nail-syndrome-onychoschizia-onychorrhexis-total-management-aad-eadv-iadvl.html"
     }
   ],
   "tables": [
@@ -163,14 +168,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in brittle nail syndrome",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Full blood count and ferritin", "cells": [{"text": "Iron deficiency"}], "cite": "c1"},
-        {"parameter": "Thyroid function tests", "cells": [{"text": "Thyroid dysfunction affecting the nails"}], "cite": "c1"},
-        {"parameter": "Nail clipping for mycology", "cells": [{"text": "Onychomycosis as the true cause of fragility"}], "cite": "c1"},
-        {"parameter": "Dermoscopy of the nail plate and folds", "cells": [{"text": "Nail plate and fold morphology"}], "cite": "c1"},
-        {"parameter": "Examination for lichen planus or psoriasis elsewhere", "cells": [{"text": "Associated dermatoses"}], "cite": "c1"},
-        {"parameter": "Occupational and cosmetic exposure history", "cells": [{"text": "Wet work, detergents, solvents and nail cosmetics"}], "cite": "c1"}
+        {
+          "parameter": "Full blood count and ferritin",
+          "cells": [
+            {
+              "text": "Iron deficiency"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid function tests",
+          "cells": [
+            {
+              "text": "Thyroid dysfunction affecting the nails"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nail clipping for mycology",
+          "cells": [
+            {
+              "text": "Onychomycosis as the true cause of fragility"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dermoscopy of the nail plate and folds",
+          "cells": [
+            {
+              "text": "Nail plate and fold morphology"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examination for lichen planus or psoriasis elsewhere",
+          "cells": [
+            {
+              "text": "Associated dermatoses"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Occupational and cosmetic exposure history",
+          "cells": [
+            {
+              "text": "Wet work, detergents, solvents and nail cosmetics"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -178,11 +233,37 @@
       "kind": "ddx",
       "title": "Look-alike nail disorders",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Onychomycosis", "cells": [{"text": "Fungal cause confirmed on nail clipping for mycology"}], "cite": "c1"},
-        {"parameter": "Nail lichen planus", "cells": [{"text": "Nail dystrophy with scarring and signs of lichen planus elsewhere"}], "cite": "c1"},
-        {"parameter": "Nail psoriasis", "cells": [{"text": "Signs of psoriasis elsewhere on the body"}], "cite": "c1"}
+        {
+          "parameter": "Onychomycosis",
+          "cells": [
+            {
+              "text": "Fungal cause confirmed on nail clipping for mycology"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nail lichen planus",
+          "cells": [
+            {
+              "text": "Nail dystrophy with scarring and signs of lichen planus elsewhere"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nail psoriasis",
+          "cells": [
+            {
+              "text": "Signs of psoriasis elsewhere on the body"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -190,15 +271,95 @@
       "kind": "treatment",
       "title": "Management options in brittle nail syndrome",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Protect the nails", "cells": [{"text": "Minimise wet work and exposure to detergents, solvents and nail cosmetics; wear gloves"}, {"text": "Core measure"}], "cite": "c1"},
-        {"parameter": "Emollients and nail hydrating agents", "cells": [{"text": "Apply regularly, ideally after soaking"}, {"text": "Restores water and lipid content"}], "cite": "c1"},
-        {"parameter": "Nail care", "cells": [{"text": "Keep nails short and file the free edge rather than cut it"}, {"text": "Reduces delamination and splitting"}], "cite": "c1"},
-        {"parameter": "Correct demonstrated deficiency", "cells": [{"text": "Iron for iron deficiency; treat thyroid dysfunction"}, {"text": "Only when demonstrated"}], "cite": "c1"},
-        {"parameter": "Oral biotin trial", "cells": [{"text": "May improve nail plate strength in some patients"}, {"text": "Interferes with laboratory immunoassays"}], "cite": "c1"},
-        {"parameter": "Treat associated dermatoses", "cells": [{"text": "Lichen planus or psoriasis where identified"}, {"text": "Where present"}], "cite": "c1"},
-        {"parameter": "Counselling", "cells": [{"text": "Improvement is gradual over months because nails grow slowly"}, {"text": "Sets expectations"}], "cite": "c1"}
+        {
+          "parameter": "Protect the nails",
+          "cells": [
+            {
+              "text": "Minimise wet work and exposure to detergents, solvents and nail cosmetics; wear gloves"
+            },
+            {
+              "text": "Core measure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Emollients and nail hydrating agents",
+          "cells": [
+            {
+              "text": "Apply regularly, ideally after soaking"
+            },
+            {
+              "text": "Restores water and lipid content"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nail care",
+          "cells": [
+            {
+              "text": "Keep nails short and file the free edge rather than cut it"
+            },
+            {
+              "text": "Reduces delamination and splitting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Correct demonstrated deficiency",
+          "cells": [
+            {
+              "text": "Iron for iron deficiency; treat thyroid dysfunction"
+            },
+            {
+              "text": "Only when demonstrated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral biotin trial",
+          "cells": [
+            {
+              "text": "May improve nail plate strength in some patients"
+            },
+            {
+              "text": "Interferes with laboratory immunoassays"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat associated dermatoses",
+          "cells": [
+            {
+              "text": "Lichen planus or psoriasis where identified"
+            },
+            {
+              "text": "Where present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Counselling",
+          "cells": [
+            {
+              "text": "Improvement is gradual over months because nails grow slowly"
+            },
+            {
+              "text": "Sets expectations"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -208,27 +369,112 @@
       "title": "Diagnosis and management of brittle nail syndrome",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Nails that split, flake, crumble or break easily", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: single-nail brittleness with subungual mass, scarring dystrophy, or rapid dystrophy of all nails?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: nail clipping for mycology; biopsy or dermatology review for tumour or scarring disease", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "History of wet work and exposures; examine for lichen planus or psoriasis; nail clipping for mycology", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Fungal, lichenoid or psoriatic cause identified?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Treat the specific cause (antifungal, or treatment of lichen planus or psoriasis)", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Full blood count, ferritin and thyroid tests; correct iron deficiency or thyroid dysfunction", "cite": "c1"},
-        {"id": "n8", "type": "action", "text": "Protection from wet work, regular emollients, nails kept short and filed", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Benign but often chronic; improvement over several months as nails grow", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Nails that split, flake, crumble or break easily",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: single-nail brittleness with subungual mass, scarring dystrophy, or rapid dystrophy of all nails?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: nail clipping for mycology; biopsy or dermatology review for tumour or scarring disease",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "History of wet work and exposures; examine for lichen planus or psoriasis; nail clipping for mycology",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Fungal, lichenoid or psoriatic cause identified?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Treat the specific cause (antifungal, or treatment of lichen planus or psoriasis)",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Full blood count, ferritin and thyroid tests; correct iron deficiency or thyroid dysfunction",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "action",
+          "text": "Protection from wet work, regular emollients, nails kept short and filed",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Benign but often chronic; improvement over several months as nails grow",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"},
-        {"from": "n7", "to": "n8", "label": "Next"},
-        {"from": "n8", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n8",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]

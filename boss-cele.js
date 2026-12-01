@@ -20,8 +20,8 @@
   };
 
   var CLIP = {
-    male: { src: "/assets/celebrate/boss-male.mp4", end: "/assets/celebrate/boss-male-end.webp", start: "/assets/celebrate/boss-male-start.webp", hero: 4.4 },
-    female: { src: "/assets/celebrate/boss-female.mp4", end: "/assets/celebrate/boss-female-end.webp", start: "/assets/celebrate/boss-female-start.webp", hero: 5.4 }
+    male: { src: "/assets/celebrate/boss-male.mp4", end: "/assets/celebrate/boss-male-end.webp", start: "/assets/celebrate/boss-male-start.webp", hero: 4.4, beats: [1000, 2000, 3042, 3750, 5917, 6583, 7750] },
+    female: { src: "/assets/celebrate/boss-female.mp4", end: "/assets/celebrate/boss-female-end.webp", start: "/assets/celebrate/boss-female-start.webp", hero: 5.4, beats: [208, 708, 1833, 2667, 5000, 6500, 8083] }
   };
   var V = "1";
   var SEEN = "smd_celebrated";
@@ -149,6 +149,8 @@
     var p;
     try { v.muted = false; p = v.play(); } catch (e) { p = null; }
     if (p && p.catch) p.catch(function () { v.muted = true; el.classList.add("muted"); var q = v.play(); if (q && q.catch) q.catch(fail); });
+    // a strong haptic on each hit of the clip (haptics.js follow; beats from tools/mascot/beats.py), the burst at the hero pose
+    try { if (window.SMD_HAPTICS && window.SMD_HAPTICS.follow) window.SMD_HAPTICS.follow(v, clip.beats); } catch (e) {}
     // Belt and braces: the words and the burst land even if timeupdate is slow, and a stalled clip still ends.
     rec.heroT = setTimeout(hero, (clip.hero + 0.8) * 1000);
     rec.endT = setTimeout(ended, 14000);

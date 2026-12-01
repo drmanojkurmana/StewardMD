@@ -907,6 +907,16 @@
     // The animated web splash becomes visible NOW: its motion and three-second total start here.
     try { window.__smdSplashShownAt = Date.now(); } catch (e) { /* no-op */ }
     try { var S = document.getElementById("smdBootSplash"); if (S) S.classList.add("sbs-visible"); } catch (e) { /* no-op */ }
+    // The logo intro's haptics (owner 2026-12-01: "StewardMD startup logo matching the content, strong, premium"):
+    // a tick as each of the three strokes starts (index.html sbsLogoTrace delays 0 / .468 / .936 s), a heavy thud as
+    // the mark fills (sbsLogoFill ends at 1.19 s) and a success as the trace completes (1.56 s). Not on the fast
+    // path (sbs-fast: no logo motion). haptics.js loads deferred, so each beat looks it up when it fires.
+    try {
+      var SB = document.getElementById("smdBootSplash");
+      if (SB && !SB.classList.contains("sbs-fast")) [[0, "light"], [468, "light"], [936, "medium"], [1190, "heavy"], [1260, "heavy"], [1560, "success"]].forEach(function (b) {
+        setTimeout(function () { try { var H = window.SMD_HAPTICS; if (H && H[b[1]] && !document.hidden) H[b[1]](); } catch (e) { /* no-op */ } }, b[0]);
+      });
+    } catch (e) { /* no-op */ }
     try {
       var P = window.Capacitor && window.Capacitor.Plugins;
       if (P && P.SplashScreen) P.SplashScreen.hide();

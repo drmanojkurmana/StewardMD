@@ -106,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of bouveret syndrome."
+    },
+    {
+      "id": "bouveret_syndrome-bouveret-syndrome-gallstone-gastric-outlet-obstruction-total-management-asge-wses-esge",
+      "title": "Bouveret Syndrome (Gallstone Gastric Outlet Obstruction) Total Management (ASGE / WSES / ESGE)",
+      "page": "/kb/pathways/bouveret-syndrome-gallstone-gastric-outlet-obstruction-total-management-asge-wses-esge.html"
     }
   ],
   "tables": [
@@ -161,13 +166,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in Bouveret syndrome",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Contrast-enhanced CT of the abdomen", "cells": [{"text": "Stone, biliary-enteric fistula and pneumobilia; gallbladder assessment"}], "cite": "c1"},
-        {"parameter": "Abdominal radiograph", "cells": [{"text": "Rigler triad: pneumobilia, bowel obstruction and an ectopic gallstone"}], "cite": "c1"},
-        {"parameter": "Upper gastrointestinal endoscopy", "cells": [{"text": "Confirms the diagnosis; allows stone retrieval or fragmentation for suitable stones"}], "cite": "c1"},
-        {"parameter": "Electrolytes and blood tests", "cells": [{"text": "Dehydration from vomiting"}], "cite": "c1"},
-        {"parameter": "Ultrasound of the gallbladder and biliary tree", "cells": [{"text": "Gallbladder and biliary tree"}], "cite": "c1"}
+        {
+          "parameter": "Contrast-enhanced CT of the abdomen",
+          "cells": [
+            {
+              "text": "Stone, biliary-enteric fistula and pneumobilia; gallbladder assessment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Abdominal radiograph",
+          "cells": [
+            {
+              "text": "Rigler triad: pneumobilia, bowel obstruction and an ectopic gallstone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Upper gastrointestinal endoscopy",
+          "cells": [
+            {
+              "text": "Confirms the diagnosis; allows stone retrieval or fragmentation for suitable stones"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Electrolytes and blood tests",
+          "cells": [
+            {
+              "text": "Dehydration from vomiting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound of the gallbladder and biliary tree",
+          "cells": [
+            {
+              "text": "Gallbladder and biliary tree"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -175,10 +222,28 @@
       "kind": "ddx",
       "title": "Look-alike causes of gastric outlet obstruction",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Gallstone ileus with distal small bowel impaction", "cells": [{"text": "The stone lodges proximally at the pylorus or duodenum, not at the ileocaecal valve"}], "cite": "c1"},
-        {"parameter": "Malignant or peptic gastric outlet obstruction", "cells": [{"text": "Pneumobilia and an ectopic gallstone on imaging point to Bouveret syndrome"}], "cite": "c1"}
+        {
+          "parameter": "Gallstone ileus with distal small bowel impaction",
+          "cells": [
+            {
+              "text": "The stone lodges proximally at the pylorus or duodenum, not at the ileocaecal valve"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Malignant or peptic gastric outlet obstruction",
+          "cells": [
+            {
+              "text": "Pneumobilia and an ectopic gallstone on imaging point to Bouveret syndrome"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -186,15 +251,95 @@
       "kind": "treatment",
       "title": "Management options in Bouveret syndrome",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Resuscitation", "cells": [{"text": "Intravenous fluids and correction of electrolyte disturbance"}, {"text": "Caused by vomiting"}], "cite": "c1"},
-        {"parameter": "Nasogastric decompression", "cells": [{"text": "Decompression of the obstructed, distended stomach"}, {"text": "Immediate supportive measure"}], "cite": "c1"},
-        {"parameter": "Endoscopic retrieval", "cells": [{"text": "Mechanical or laser lithotripsy to retrieve or fragment the stone"}, {"text": "First-line for accessible stones"}], "cite": "c1"},
-        {"parameter": "Surgical enterolithotomy", "cells": [{"text": "Extraction of the impacted gallstone"}, {"text": "When endoscopic clearance fails"}], "cite": "c1"},
-        {"parameter": "Staged strategy", "cells": [{"text": "Relieve the obstruction first; delay or omit cholecystectomy and fistula repair"}, {"text": "Typically elderly, comorbid patients"}], "cite": "c1"},
-        {"parameter": "Perioperative optimisation", "cells": [{"text": "Optimise comorbidities with combined surgical and gastroenterology input"}, {"text": "Multidisciplinary"}], "cite": "c1"},
-        {"parameter": "Follow-up", "cells": [{"text": "Monitor for recurrent impaction and biliary complications"}, {"text": "After treatment"}], "cite": "c1"}
+        {
+          "parameter": "Resuscitation",
+          "cells": [
+            {
+              "text": "Intravenous fluids and correction of electrolyte disturbance"
+            },
+            {
+              "text": "Caused by vomiting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nasogastric decompression",
+          "cells": [
+            {
+              "text": "Decompression of the obstructed, distended stomach"
+            },
+            {
+              "text": "Immediate supportive measure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopic retrieval",
+          "cells": [
+            {
+              "text": "Mechanical or laser lithotripsy to retrieve or fragment the stone"
+            },
+            {
+              "text": "First-line for accessible stones"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical enterolithotomy",
+          "cells": [
+            {
+              "text": "Extraction of the impacted gallstone"
+            },
+            {
+              "text": "When endoscopic clearance fails"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Staged strategy",
+          "cells": [
+            {
+              "text": "Relieve the obstruction first; delay or omit cholecystectomy and fistula repair"
+            },
+            {
+              "text": "Typically elderly, comorbid patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Perioperative optimisation",
+          "cells": [
+            {
+              "text": "Optimise comorbidities with combined surgical and gastroenterology input"
+            },
+            {
+              "text": "Multidisciplinary"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "Monitor for recurrent impaction and biliary complications"
+            },
+            {
+              "text": "After treatment"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -204,27 +349,112 @@
       "title": "Diagnosis and management of Bouveret syndrome",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Vomiting, epigastric pain and early satiety in an older patient with prior gallstone disease", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: dehydration or electrolyte disturbance, perforation or peritonitis, or bleeding?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: resuscitation, electrolyte correction and urgent surgical review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "CT abdomen for stone, fistula and pneumobilia; radiograph for Rigler triad", "cite": "c1"},
-        {"id": "n5", "type": "action", "text": "Upper GI endoscopy for diagnosis; nasogastric decompression", "cite": "c1"},
-        {"id": "n6", "type": "decision", "text": "Endoscopic retrieval or fragmentation successful?", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Relieve the obstruction; staged decision on gallbladder and fistula", "cite": "c1"},
-        {"id": "n8", "type": "action", "text": "Surgical enterolithotomy to remove the impacted stone", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Good outcome once obstruction is relieved; mortality is not negligible in frail patients", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Vomiting, epigastric pain and early satiety in an older patient with prior gallstone disease",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: dehydration or electrolyte disturbance, perforation or peritonitis, or bleeding?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: resuscitation, electrolyte correction and urgent surgical review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "CT abdomen for stone, fistula and pneumobilia; radiograph for Rigler triad",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "action",
+          "text": "Upper GI endoscopy for diagnosis; nasogastric decompression",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "decision",
+          "text": "Endoscopic retrieval or fragmentation successful?",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Relieve the obstruction; staged decision on gallbladder and fistula",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "action",
+          "text": "Surgical enterolithotomy to remove the impacted stone",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Good outcome once obstruction is relieved; mortality is not negligible in frail patients",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n5", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Next"},
-        {"from": "n6", "to": "n7", "label": "Yes"},
-        {"from": "n6", "to": "n8", "label": "No"},
-        {"from": "n7", "to": "n9", "label": "Next"},
-        {"from": "n8", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Next"
+        },
+        {
+          "from": "n6",
+          "to": "n7",
+          "label": "Yes"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "No"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        },
+        {
+          "from": "n8",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ],

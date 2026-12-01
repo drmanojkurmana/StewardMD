@@ -111,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of breast hamartoma."
+    },
+    {
+      "id": "breast_hamartoma-breast-hamartoma-fibroadenolipoma-total-management-acr-bi-rads-nccn-cowden-pten-genetics",
+      "title": "Breast Hamartoma (Fibroadenolipoma) Total Management (ACR BI-RADS / NCCN / Cowden PTEN Genetics)",
+      "page": "/kb/pathways/breast-hamartoma-fibroadenolipoma-total-management-acr-bi-rads-nccn-cowden-pten-genetics.html"
     }
   ],
   "tables": [
@@ -166,14 +171,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in breast hamartoma",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Mammography", "cells": [{"text": "Encapsulated lesion with mixed fat and soft-tissue density; breast within a breast"}], "cite": "c1"},
-        {"parameter": "Breast ultrasound", "cells": [{"text": "Heterogeneous, circumscribed mass"}], "cite": "c1"},
-        {"parameter": "Core needle biopsy", "cells": [{"text": "Normal-appearing tissue; needs radiological-pathological correlation"}], "cite": "c1"},
-        {"parameter": "Breast MRI", "cells": [{"text": "Large or atypical lesions"}], "cite": "c1"},
-        {"parameter": "Excisional biopsy", "cells": [{"text": "Uncertain diagnosis"}], "cite": "c1"},
-        {"parameter": "Assessment for Cowden syndrome features", "cells": [{"text": "Multiple lesions with mucocutaneous stigmata"}], "cite": "c1"}
+        {
+          "parameter": "Mammography",
+          "cells": [
+            {
+              "text": "Encapsulated lesion with mixed fat and soft-tissue density; breast within a breast"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breast ultrasound",
+          "cells": [
+            {
+              "text": "Heterogeneous, circumscribed mass"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Core needle biopsy",
+          "cells": [
+            {
+              "text": "Normal-appearing tissue; needs radiological-pathological correlation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breast MRI",
+          "cells": [
+            {
+              "text": "Large or atypical lesions"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Excisional biopsy",
+          "cells": [
+            {
+              "text": "Uncertain diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Assessment for Cowden syndrome features",
+          "cells": [
+            {
+              "text": "Multiple lesions with mucocutaneous stigmata"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -181,10 +236,28 @@
       "kind": "ddx",
       "title": "Look-alike breast masses",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Lipoma", "cells": [{"text": "Fat only; a hamartoma also contains glandular and fibrous elements, seen as mixed density"}], "cite": "c1"},
-        {"parameter": "Well-circumscribed carcinoma", "cells": [{"text": "Suspicious microcalcification or an intralesional solid nodule"}], "cite": "c1"}
+        {
+          "parameter": "Lipoma",
+          "cells": [
+            {
+              "text": "Fat only; a hamartoma also contains glandular and fibrous elements, seen as mixed density"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Well-circumscribed carcinoma",
+          "cells": [
+            {
+              "text": "Suspicious microcalcification or an intralesional solid nodule"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -192,12 +265,59 @@
       "kind": "treatment",
       "title": "Management options in breast hamartoma",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Reassurance", "cells": [{"text": "Typical asymptomatic lesions"}, {"text": "Conservative"}], "cite": "c1"},
-        {"parameter": "Surgical excision", "cells": [{"text": "Large, symptomatic, enlarging or diagnostically uncertain masses"}, {"text": "Curative"}], "cite": "c1"},
-        {"parameter": "Interval imaging", "cells": [{"text": "Surveillance of conservatively managed lesions"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Cowden syndrome assessment", "cells": [{"text": "Genetic referral when hamartomas are multiple or syndromic features are present"}, {"text": "Multiple lesions"}], "cite": "c1"}
+        {
+          "parameter": "Reassurance",
+          "cells": [
+            {
+              "text": "Typical asymptomatic lesions"
+            },
+            {
+              "text": "Conservative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical excision",
+          "cells": [
+            {
+              "text": "Large, symptomatic, enlarging or diagnostically uncertain masses"
+            },
+            {
+              "text": "Curative"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Interval imaging",
+          "cells": [
+            {
+              "text": "Surveillance of conservatively managed lesions"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cowden syndrome assessment",
+          "cells": [
+            {
+              "text": "Genetic referral when hamartomas are multiple or syndromic features are present"
+            },
+            {
+              "text": "Multiple lesions"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -207,27 +327,112 @@
       "title": "Diagnosis and management of breast hamartoma",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Soft, mobile, painless breast mass or incidental screening finding", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: rapid or asymmetric enlargement, suspicious microcalcification, skin tethering, or discordant biopsy?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: image-guided biopsy with radiological-pathological correlation; excision if uncertain", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Mammography for encapsulated mixed fat and soft-tissue lesion; breast ultrasound", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Radiologically typical and asymptomatic?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Reassure and arrange interval imaging", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Core biopsy or excision for uncertain, large or symptomatic lesion", "cite": "c1"},
-        {"id": "n8", "type": "action", "text": "Assess for Cowden syndrome if multiple lesions; genetic referral", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Benign with excellent prognosis; excision is curative", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Soft, mobile, painless breast mass or incidental screening finding",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: rapid or asymmetric enlargement, suspicious microcalcification, skin tethering, or discordant biopsy?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: image-guided biopsy with radiological-pathological correlation; excision if uncertain",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Mammography for encapsulated mixed fat and soft-tissue lesion; breast ultrasound",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Radiologically typical and asymptomatic?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Reassure and arrange interval imaging",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Core biopsy or excision for uncertain, large or symptomatic lesion",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "action",
+          "text": "Assess for Cowden syndrome if multiple lesions; genetic referral",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Benign with excellent prognosis; excision is curative",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"},
-        {"from": "n7", "to": "n9", "label": "Next"},
-        {"from": "n8", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        },
+        {
+          "from": "n8",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
     }
   ]

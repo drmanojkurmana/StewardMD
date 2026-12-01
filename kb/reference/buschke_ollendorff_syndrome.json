@@ -108,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of buschke-ollendorff syndrome (lemd3)."
+    },
+    {
+      "id": "buschke_ollendorff_syndrome-buschke-ollendorff-syndrome-lemd3-connective-tissue-nevi-osteopoikilosis-total-management-bad-ssr-genereviews",
+      "title": "Buschke-Ollendorff Syndrome (LEMD3 — Connective Tissue Nevi + Osteopoikilosis) Total Management (BAD / SSR / GeneReviews)",
+      "page": "/kb/pathways/buschke-ollendorff-syndrome-lemd3-connective-tissue-nevi-osteopoikilosis-total-management-bad-ssr-genereviews.html"
     }
   ],
   "tables": [
@@ -163,13 +168,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in Buschke-Ollendorff syndrome",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Skin examination and biopsy of a papule", "cells": [{"text": "Disorganised or increased dermal elastin and collagen"}], "cite": "c1"},
-        {"parameter": "Plain radiographs or skeletal survey", "cells": [{"text": "Osteopoikilosis-type sclerotic foci"}], "cite": "c1"},
-        {"parameter": "Bone scintigraphy", "cells": [{"text": "No increased uptake in the benign foci; used where malignancy must be excluded"}], "cite": "c1"},
-        {"parameter": "LEMD3 molecular genetic testing", "cells": [{"text": "Confirms the diagnosis"}], "cite": "c1"},
-        {"parameter": "Family assessment", "cells": [{"text": "Skin examination and targeted imaging of relatives"}], "cite": "c1"}
+        {
+          "parameter": "Skin examination and biopsy of a papule",
+          "cells": [
+            {
+              "text": "Disorganised or increased dermal elastin and collagen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plain radiographs or skeletal survey",
+          "cells": [
+            {
+              "text": "Osteopoikilosis-type sclerotic foci"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone scintigraphy",
+          "cells": [
+            {
+              "text": "No increased uptake in the benign foci; used where malignancy must be excluded"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "LEMD3 molecular genetic testing",
+          "cells": [
+            {
+              "text": "Confirms the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Family assessment",
+          "cells": [
+            {
+              "text": "Skin examination and targeted imaging of relatives"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -177,14 +224,83 @@
       "kind": "treatment",
       "title": "Management options in Buschke-Ollendorff syndrome",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Reassurance", "cells": [{"text": "Avoid unnecessary intervention; the bone foci are benign"}, {"text": "Principal management"}], "cite": "c1"},
-        {"parameter": "Asymptomatic bone lesions", "cells": [{"text": "Conservative; no specific treatment required"}, {"text": "Benign"}], "cite": "c1"},
-        {"parameter": "Confirmation", "cells": [{"text": "Skin biopsy, radiographs and LEMD3 testing to distinguish from malignancy"}, {"text": "Diagnostic"}], "cite": "c1"},
-        {"parameter": "Excision of naevi", "cells": [{"text": "Only where symptomatic or cosmetically troublesome"}, {"text": "Not medically necessary"}], "cite": "c1"},
-        {"parameter": "Lesion monitoring", "cells": [{"text": "Document and monitor cutaneous lesions, including clinical photography"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Genetic counselling", "cells": [{"text": "Family assessment given autosomal dominant inheritance with variable expression"}, {"text": "Relatives"}], "cite": "c1"}
+        {
+          "parameter": "Reassurance",
+          "cells": [
+            {
+              "text": "Avoid unnecessary intervention; the bone foci are benign"
+            },
+            {
+              "text": "Principal management"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Asymptomatic bone lesions",
+          "cells": [
+            {
+              "text": "Conservative; no specific treatment required"
+            },
+            {
+              "text": "Benign"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Confirmation",
+          "cells": [
+            {
+              "text": "Skin biopsy, radiographs and LEMD3 testing to distinguish from malignancy"
+            },
+            {
+              "text": "Diagnostic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Excision of naevi",
+          "cells": [
+            {
+              "text": "Only where symptomatic or cosmetically troublesome"
+            },
+            {
+              "text": "Not medically necessary"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lesion monitoring",
+          "cells": [
+            {
+              "text": "Document and monitor cutaneous lesions, including clinical photography"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Family assessment given autosomal dominant inheritance with variable expression"
+            },
+            {
+              "text": "Relatives"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -194,26 +310,107 @@
       "title": "Diagnosis and management of Buschke-Ollendorff syndrome",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Firm skin-coloured or yellowish papules with incidental sclerotic bone foci on imaging", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: new focal bone pain, cortical destruction or increased uptake, or atypical ulcerating skin lesion?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: exclude metastatic disease; biopsy of atypical skin lesion", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Skin biopsy for elastin and collagen; radiographs; LEMD3 testing", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Benign pattern with LEMD3 variant or characteristic histology?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Reassurance; conservative management of bone foci; excision only if cosmetically troublesome", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Family assessment and genetic counselling", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Benign with normal life expectancy; main risk is unnecessary intervention", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Pattern not typical: consider other causes such as tuberous sclerosis or metastatic disease", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Firm skin-coloured or yellowish papules with incidental sclerotic bone foci on imaging",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: new focal bone pain, cortical destruction or increased uptake, or atypical ulcerating skin lesion?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: exclude metastatic disease; biopsy of atypical skin lesion",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Skin biopsy for elastin and collagen; radiographs; LEMD3 testing",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Benign pattern with LEMD3 variant or characteristic histology?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Reassurance; conservative management of bone foci; excision only if cosmetically troublesome",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Family assessment and genetic counselling",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Benign with normal life expectancy; main risk is unnecessary intervention",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Pattern not typical: consider other causes such as tuberous sclerosis or metastatic disease",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n9", "label": "No"},
-        {"from": "n6", "to": "n7", "label": "Next"},
-        {"from": "n7", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n9",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n7",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

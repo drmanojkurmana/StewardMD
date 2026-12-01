@@ -106,6 +106,22 @@
       setTimeout(function () { impact(IMPACT.medium, "medium"); }, 250);
       setTimeout(function () { impact(IMPACT.light, "light"); }, 350);
     },
+    /* follow(video, beats): a strong double pulse on each hit of a video (beats: ms into it, from
+       tools/mascot/beats.py), read off the video's own play position so a late start stays in step.
+       Stops when the video ends or leaves the page. Owner 2026-12-01: "haptics for every video ... strong,
+       premium". Settings > Appearance turns all haptics off (enabled()). Returns a stop function. */
+    follow: function (video, beats) {
+      var left = (beats || []).slice().sort(function (a, b) { return a - b; }), stop = false;
+      var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 33); };
+      function tick() {
+        if (stop || !video || !left.length || video.ended || !document.documentElement.contains(video)) return;
+        var t = (video.currentTime || 0) * 1000;
+        while (left.length && t >= left[0]) { left.shift(); impact(IMPACT.heavy, "heavy"); setTimeout(function () { impact(IMPACT.heavy, "heavy"); }, 70); }
+        raf(tick);
+      }
+      raf(tick);
+      return function () { stop = true; };
+    },
     enabled: enabled,
     setEnabled: function (on) { try { localStorage.setItem("smd_haptics", on ? "1" : "0"); } catch (e) {} },
     supported: function () { return !!(plugin() || androidPlugin()); }   // true only on iOS / Android native with its plugin
