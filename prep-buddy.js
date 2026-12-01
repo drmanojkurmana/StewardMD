@@ -140,7 +140,10 @@
   function styleOf() { var v = ""; try { v = G.localStorage.getItem("smd_maik_doc_style") || ""; } catch (e) {} return v === "oncall" || v === "bot" ? v : "attending"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   // --pnb-lift: the height of the sticky Next bar when it is on screen (place()), so he stands on it, never over it.
-  var CSS = "#pnBuddy{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--pnb-lift,0px) + 8px + var(--pnb-safe,env(safe-area-inset-bottom,0px)));width:150px;height:36px;z-index:886;pointer-events:none;transition:bottom .22s cubic-bezier(.23,1,.32,1)}" +
+  var CSS = ".pnb-char{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;width:100%;min-height:52px;margin:10px 0 4px;padding:8px 14px;border:1px solid var(--pn-edge,#e3e1da);border-radius:var(--pn-r-md,12px);background:var(--pn-card,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+    ".pnb-char:active{transform:scale(.985)}.pnb-char:focus-visible{outline:2px solid var(--pn-pri,#0f3460);outline-offset:2px}" +
+    ".pnb-char span:first-child{color:var(--pn-mut,#556079);font-size:14px}.pnb-charv{font-weight:650}.pnb-chev{color:var(--pn-pri,#0f3460);font-size:14px;font-weight:600}" +
+    "#pnBuddy{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--pnb-lift,0px) + 8px + var(--pnb-safe,env(safe-area-inset-bottom,0px)));width:150px;height:36px;z-index:886;pointer-events:none;transition:bottom .22s cubic-bezier(.23,1,.32,1)}" +
     "#pnBuddy .mkc{top:0}" +
     "#pnBuddy.pnb-nuc{width:64px;height:76px}" +
     "body.pnb-nucleo .pn-root.pnb-on > .pn-body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}" +
@@ -413,6 +416,9 @@
     var chip = function (act, v, on, label) { return '<button type="button" class="pn-chip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="' + act + '" data-v="' + v + '">' + label + "</button>"; };
     return '<section class="pl-grp pl-g-buddy"><h3 class="pl-sh"><span class="pl-sic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M9 12h.01M15 12h.01M9.5 15.5q2.5 2 5 0M8 5.5 12 3l4 2.5"/></svg></span>Study buddy</h3>' +
       '<div class="pn-wrap">' + chip("p-buddy", "1", onNow, "On") + chip("p-buddy", "0", !onNow, "Off") + "</div>" +
+      // every character, with its preview, in the Study buddy sheet (prep-mascot-pack.js; owner 2026-12-01: "preview at
+      // study buddy to see and select each model in settings")
+      (onNow && G.PREP_MASCOT_PACK ? '<button type="button" class="pnb-char" data-act="p-char"><span>Character</span><b class="pnb-charv">' + esc(G.PREP_MASCOT_PACK.label()) + '</b><span class="pnb-chev" aria-hidden="true">Preview and choose &#8250;</span></button>' : "") +
       (onNow ? '<div class="pnb-looks pnb-looks-set" role="radiogroup" aria-label="Look">' + G.PREP_MASCOT.looks.map(function (l) {
         var o = l.id === cur;
         return '<button type="button" role="radio" aria-checked="' + o + '" class="' + (o ? "on" : "") + '" data-act="p-pal" data-v="' + l.id + '" aria-label="' + esc(l.name + ", " + l.what) + '">' + G.PREP_MASCOT.thumb(l.id) + "<span>" + esc(l.name) + "</span></button>";
@@ -426,6 +432,11 @@
     if (a === "p-pal") { setLook(v); return true; }
     if (a === "p-en") { setEnergy(+v); return true; }
     if (a === "p-buddy") { setOn(v === "1"); return true; }
+    if (a === "p-char") {
+      var MP = G.PREP_MASCOT_PACK, rt = D.getElementById("smdPrep") || D.body;
+      if (MP) MP.openPicker(rt, { onClose: function () { var v2 = D.querySelector(".pnb-charv"); if (v2) v2.textContent = MP.label(); } });
+      return true;
+    }
     return false;
   }
   /* answered(r): after an answer in practice. */

@@ -470,6 +470,16 @@
     ".pmp-sub button{min-height:40px;padding:0 12px;border:0;border-radius:var(--pn-r-md,12px);background:none;color:var(--pn-mut,#556079);font-family:inherit;font-weight:550;font-size:14px;line-height:1;cursor:pointer}" +
     ".pmp-sub button:active{background:var(--pn-s1,#ebe9e3)}" +
     ".pmp-note{color:var(--pn-mut,#556079);font-size:13px;margin:12px 2px 0}" +
+    ".pmp-pv{display:grid;gap:6px;text-align:center}" +
+    ".pmp-back{justify-self:start;min-height:44px;padding:0 10px;border:0;border-radius:var(--pn-r-md,12px);background:none;color:var(--pn-pri,#0f3460);font:inherit;font-weight:600;font-size:15px}" +
+    ".pmp-back:active{background:var(--pn-s1,#ebe9e3)}" +
+    ".pmp-stage{display:grid;place-items:center;height:min(46vh,340px);border-radius:var(--pn-r-lg,16px);background:var(--pn-s1,#ebe9e3);overflow:hidden}" +
+    ".pmp-stage img{height:100%;width:auto;max-width:100%;object-fit:contain}" +
+    ".pmp-pv h3{margin:8px 0 0;font-size:20px;font-weight:700}" +
+    ".pmp-pvsub{margin:0;color:var(--pn-mut,#556079);font-size:14px}" +
+    ".pmp-pvsize{margin:2px 0 6px;color:var(--pn-mut,#556079);font-size:13px}" +
+    ".pmp-pv .pmp-bar{position:relative;display:block;height:4px;margin:4px 0}" +
+    ".pmp-pvact{display:grid;margin-top:4px}.pmp-pvact .pn-btn{min-height:48px;width:100%}" +
     "@media (prefers-reduced-motion: reduce){.pmp-opt,.pmp-bar i{transition:none}}";
   function css() { if (D.getElementById("pmp-css")) return; var s = D.createElement("style"); s.id = "pmp-css"; s.textContent = CSS; (D.head || D.documentElement).appendChild(s); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -509,9 +519,8 @@
       var p = PACKS[id], r = rec(id);
       name = p.name; sub = p.sub;
       th = ready(id) ? '<img alt="" decoding="async">' : '<img alt="" src="' + esc(packBase(id) + "thumb.webp") + '" decoding="async" onerror="this.style.visibility=\'hidden\'">';
-      // before the download: the atlases plus the celebration films in the format this phone takes
-      var fb = p.filmBytes ? (filmsOf({ cinemas: [{ webm: { file: "w", bytes: p.filmBytes.webm }, mp4: { file: "m", bytes: p.filmBytes.mp4 } }] })[0] || {}).bytes || 0 : 0;
-      size = fmtMB(r ? r.bytes + (r.films ? fb : 0) : p.approxBytes + fb);
+      // before the download: the atlases plus the celebration films in the format this phone takes (sizeOf)
+      size = sizeOf(id);
       if (j && !j.err) { st = Math.round(j.p * 100) + "%"; bar = '<span class="pmp-bar" role="progressbar" aria-label="Downloading ' + esc(name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(j.p * 100) + '"><i style="width:' + (j.p * 100).toFixed(1) + '%"></i></span>'; }
       else if (ready(id)) st = on ? "Selected" : "Downloaded";
       else st = "Download " + size;
@@ -520,11 +529,48 @@
     return '<button type="button" class="pmp-opt" role="radio" aria-checked="' + on + '" data-pmp="pick" data-id="' + id + '">' +
       '<span class="pmp-th" aria-hidden="true">' + th + '</span><span class="pmp-tx"><b>' + esc(name) + "</b><small>" + esc(sub) + "</small></span>" +
       '<span class="pmp-st' + (on ? " on" : "") + '">' + esc(st) + "</span>" + bar + err + "</button>" +
-      (id !== "nucleo" && id !== "off" && (ready(id) || (j && !j.err)) ? '<div class="pmp-sub">' + (j && !j.err ? '<button type="button" data-pmp="cancel" data-id="' + id + '">Cancel download</button>' : '<button type="button" data-pmp="remove" data-id="' + id + '">Remove download (' + esc(size) + ")</button>") + "</div>" : "");
+      (PACKS[id] ? '<div class="pmp-sub"><button type="button" data-pmp="preview" data-id="' + id + '" aria-label="Preview ' + esc(name) + '">Preview</button>' +
+        (j && !j.err ? '<button type="button" data-pmp="cancel" data-id="' + id + '">Cancel download</button>' : ready(id) ? '<button type="button" data-pmp="remove" data-id="' + id + '">Remove download (' + esc(size) + ")</button>" : "") + "</div>" : "");
+  }
+  function sizeOf(id) {
+    var p = PACKS[id], r = rec(id);
+    var fb = p.filmBytes ? (filmsOf({ cinemas: [{ webm: { file: "w", bytes: p.filmBytes.webm }, mp4: { file: "m", bytes: p.filmBytes.mp4 } }] })[0] || {}).bytes || 0 : 0;
+    return fmtMB(r ? r.bytes + (r.films ? fb : 0) : p.approxBytes + fb);
+  }
+  /* The preview (owner 2026-12-01: "preview at study buddy to see and select each model"): his idle, a right answer and
+     his power move (preview.webp, tools/mascot/preview.py, ~0.4 to 1 MB, fetched only when opened), then the same
+     Download / Use button as his row. Reduced motion: his still picture. */
+  function previewHtml(id) {
+    var p = PACKS[id], j = jobs[id], on = !isOff() && current() === id, size = sizeOf(id), act, bar = "", err = "";
+    if (j && !j.err) {
+      act = '<button type="button" class="pn-btn" data-pmp="cancel" data-id="' + id + '">Cancel download</button>';
+      bar = '<span class="pmp-bar" role="progressbar" aria-label="Downloading ' + esc(p.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(j.p * 100) + '"><i style="width:' + (j.p * 100).toFixed(1) + '%"></i></span>';
+    } else if (on) act = '<button type="button" class="pn-btn pri" disabled>Selected</button>';
+    else act = '<button type="button" class="pn-btn pri" data-pmp="pick" data-id="' + id + '">' + (ready(id) ? "Use " + esc(p.name) : "Download and use (" + esc(size) + ")") + "</button>";
+    if (pick && pick.err[id]) err = '<p class="pmp-err" role="alert">' + esc(pick.err[id]) + "</p>";
+    var src = packBase(id) + (reducedMotion() ? "thumb.webp" : "preview.webp");
+    return '<div class="pmp-pv"><button type="button" class="pmp-back" data-pmp="list">&#8249; All buddies</button>' +
+      '<div class="pmp-stage"><img src="' + esc(src) + '" alt="' + esc(p.name) + ': standing, a right answer and his power move" decoding="async" onerror="this.src=\'' + esc(packBase(id) + "thumb.webp") + '\'"></div>' +
+      "<h3>" + esc(p.name) + '</h3><p class="pmp-pvsub">' + esc(p.sub) + "</p>" +
+      '<p class="pmp-pvsize">' + (ready(id) ? "On this phone (" + esc(size) + "). Works offline." : "One download of " + esc(size) + ", then it stays on this phone.") + "</p>" +
+      bar + err + '<div class="pmp-pvact">' + act + "</div></div>";
   }
   function paintPicker() {
     if (!pick) return;
     var list = pick.wrap.querySelector(".pmp-list"), f = D.activeElement, fid = f && f.getAttribute && f.getAttribute("data-id"), fk = f && f.getAttribute && f.getAttribute("data-pmp");
+    var note = pick.wrap.querySelector(".pmp-note"), foot = pick.wrap.querySelector(".pn-sheet-act");
+    if (foot) foot.hidden = !!pick.view;   // the preview has its own button; one primary action at a time
+    if (pick.view) {
+      // keep the playing preview image when only the button or the progress changes
+      var img = list.querySelector(".pmp-stage img"), keep = img && list.getAttribute("data-view") === pick.view ? img : null;
+      list.setAttribute("data-view", pick.view); list.removeAttribute("role");
+      list.innerHTML = previewHtml(pick.view);
+      if (keep) { var ni = list.querySelector(".pmp-stage img"); ni.parentNode.replaceChild(keep, ni); }
+      if (note) note.hidden = true;
+      if (fk) { var fb2 = list.querySelector('[data-pmp="' + fk + '"]'); if (fb2) fb2.focus(); }
+      return;
+    }
+    list.removeAttribute("data-view"); list.setAttribute("role", "radiogroup"); if (note) note.hidden = false;
     list.innerHTML = ["off", "nucleo"].concat(Object.keys(PACKS)).map(optHtml).join("");
     // a downloaded character's thumbnail comes from the phone's copy, never from R2 again
     Object.keys(PACKS).forEach(function (id) {
@@ -573,6 +619,8 @@
       var k = b.getAttribute("data-pmp"), id = b.getAttribute("data-id");
       e.stopPropagation();
       if (k === "close") closePicker();
+      else if (k === "preview") { pick.view = id; paintPicker(); var bk = pick.wrap.querySelector(".pmp-back"); if (bk) bk.focus(); try { pick.wrap.querySelector(".pn-sheet-b").scrollTop = 0; } catch (x) {} }
+      else if (k === "list") { var was = pick.view; pick.view = null; paintPicker(); var pb = pick.wrap.querySelector('[data-pmp="preview"][data-id="' + was + '"]'); if (pb) pb.focus(); }
       else if (k === "pick") choose(id);
       else if (k === "cancel") cancel(id);
       else if (k === "remove") remove(id).then(paintPicker, paintPicker);
@@ -585,7 +633,7 @@
 
   G.PREP_MASCOT_PACK = {
     _pure: PURE, PACKS: PACKS, ready: ready, install: install, cancel: cancel, remove: remove, mount: mount,
-    openPicker: openPicker, back: closePicker, current: current, label: label, celebrate: celebrate,
+    openPicker: openPicker, back: function () { if (pick && pick.view) { pick.view = null; paintPicker(); return true; } return closePicker(); }, current: current, label: label, celebrate: celebrate,
     celebrating: function () { return !!CEL; }
   };
 })(typeof window !== "undefined" ? window : this);
