@@ -954,7 +954,7 @@
   function plotStudiesFor(studies, result, measure, level) {
     var engine = G.SMD_RESEARCH_ENGINE;
     var weights = result.weights || [];
-    var out = [], i, s, eff;
+    var out = [], i, s, eff, incIdx = 0, fullMatch = (weights.length === studies.length);
     for (i = 0; i < studies.length; i++) {
       s = studies[i];
       eff = null;
@@ -969,12 +969,14 @@
       } catch (e) {
         eff = null;
       }
+      var isExcl = !!(eff && eff.excluded);
+      var wVal = isExcl ? 0 : (fullMatch ? weights[i] : weights[incIdx++]);
       out.push({
         id: s.id,
         label: s.label || ("Study " + (i + 1)),
         inputs: s.inputs,
         calc: eff,
-        weight: weights[i] != null ? weights[i] : (100 / Math.max(1, studies.length))
+        weight: wVal != null ? wVal : 0
       });
     }
     return out;
@@ -1014,6 +1016,7 @@
     var csvRows = [];
     csvRows.push(["Study", "Measure", "Events1", "N1", "Events2", "N2", "Effect", "CI_Lower", "CI_Upper", "Weight_Percent", "Citation", "Page"].join(","));
 
+    var incCsvIdx = 0, fullCsvMatch = !!(result.weights && result.weights.length === studies.length);
     for (var i = 0; i < studies.length; i++) {
       var s = studies[i];
       var eff = null;
@@ -1029,7 +1032,8 @@
         eff = null;
       }
 
-      var weight = result.weights && result.weights[i] != null ? result.weights[i].toFixed(2) : "0.00";
+      var rawW = (eff && eff.excluded) ? 0 : (result.weights ? (fullCsvMatch ? result.weights[i] : result.weights[incCsvIdx++]) : null);
+      var weight = rawW != null ? Number(rawW).toFixed(2) : "0.00";
       var effPtVal = eff && !eff.excluded
         ? ((eff.effect != null && isFinite(eff.effect)) ? eff.effect : (isRatio ? Math.exp(eff.yi) : eff.yi))
         : null;

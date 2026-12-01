@@ -265,9 +265,27 @@
     var fileInput = container.querySelector("#rmdDataFile");
     if (fileInput) fileInput.onchange = function () {
       var f = this.files && this.files[0];
-      st.file = f || null; st.preview = null;
-      if (f) { previewFile(f).then(function (pv) { st.preview = pv; render(container); }); }
-      else render(container);
+      st.file = f || null; st.preview = null; st.actionError = null;
+      if (f) {
+        var nm = String(f.name || "").toLowerCase();
+        if (/\.(xlsx?|xls|sav|dta)$/i.test(nm)) {
+          st.file = null;
+          st.actionError = "Study Data accepts CSV (.csv) study-level tables only (1 row per study). For Excel spreadsheets (.xlsx), open Master Chart instead or export as CSV.";
+          render(container);
+          return;
+        }
+        previewFile(f).then(function (pv) {
+          if (pv && pv.columns && pv.columns.length && /^PK\x03\x04|^PK/.test(String(pv.columns[0] || ""))) {
+            st.file = null;
+            st.preview = null;
+            st.actionError = "This looks like an Excel (.xlsx) binary file rather than plain CSV. Export a study-level .csv or use Master Chart.";
+            render(container);
+            return;
+          }
+          st.preview = pv;
+          render(container);
+        });
+      } else render(container);
     };
     on('[data-rmd="data-import"]', function () { uploadAndImport(container); });
     on('[data-rmd="data-freeze"]', function () { if (st.currentImport) freezeImport(container, st.currentImport.id); });

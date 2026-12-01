@@ -106,11 +106,15 @@ test("blending, motion opt-outs, PiP opt-out, and loader/home/prep hooks are wir
   assert.match(PS, /disablepictureinpicture/);
   assert.match(PS, /playsinline webkit-playsinline/);
   assert.match(PS, /object-fit:cover/);
-  assert.doesNotMatch(PS, /radial-gradient|blur\(/, "no glow or blur layers");
+  assert.doesNotMatch(PS, /radial-gradient/, "no glow layers");
+  assert.equal((PS.match(/backdrop-filter/g) || []).length, 2, "blur only on the skip button (owner 2026-12-02: liquid glass)");
   assert.match(R("prep-loader.js"), /p\.opened \? p\.opened\(\)/, "app opens under the clip");
   assert.match(R("prep.js"), /opened: function \(\) \{ return st\.openP/);
   assert.match(PS, /<video muted /);
-  assert.doesNotMatch(PS, /psv-skip|psv-snd/);
+  assert.doesNotMatch(PS, /psv-snd/);
+  assert.match(PS, /var locked = !seen\(\)/, "the first intro is unskippable");
+  assert.match(PS, /psv-skip/); assert.match(PS, /active\.locked\) return false/);
+  assert.doesNotMatch(PS, /playbackRate/, "the intro plays at 1x");
   assert.doesNotMatch(PS, /[–—]/);
   assert.match(R("prep-loader.js"), /PREP_STARTUP\.play/);
   assert.match(R("home.js"), /PREP_STARTUP\.willPlay/);

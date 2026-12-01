@@ -42,6 +42,7 @@ done
 [ -f research-roc-view.js ] && cp research-roc-view.js "$WWW/"
 [ -f research-statfile.js ] && cp research-statfile.js "$WWW/"
 [ -f research-screen-strobe.js ] && cp research-screen-strobe.js "$WWW/"
+[ -f research-pdf-doc.js ] && cp research-pdf-doc.js "$WWW/"
 
 # ── 2a. Root ES modules. prescription.js dynamic-imports /rx-build.mjs at runtime, so the native
 # bundle needs it too; the *.js loop above never matched .mjs, which left that import unresolvable

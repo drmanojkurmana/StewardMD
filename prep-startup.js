@@ -25,6 +25,7 @@
   var V = "5";
 
   var KEY_LAST = "smd_prep_startup_last";
+  var KEY_SEEN = "smd_prep_startup_seen";   // set once the first intro has played; from then on it can be skipped
   var THREE_HOURS_MS = 3 * 60 * 60 * 1000;
 
   function qParam() {
@@ -76,6 +77,9 @@
       if (G.localStorage) G.localStorage.setItem(KEY_LAST, String(t));
     } catch (e) {}
   }
+  function seen() { try { return !!(G.localStorage && G.localStorage.getItem(KEY_SEEN)); } catch (e) { return false; } }
+  function noteSeen() { try { if (G.localStorage) G.localStorage.setItem(KEY_SEEN, "1"); } catch (e) {} }
+  function H() { return G.SMD_HAPTICS || null; }
   function willPlay(opts) {
     if (!enabled() || isDeepLink(opts)) return false;
     if (isForced()) return true;
@@ -100,6 +104,10 @@
       "#smdPrepStartup video,#smdPrepStartup .psv-still{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:#071318 center/cover no-repeat;transform:scale(1.015);transition:transform .9s cubic-bezier(.2,.8,.2,1)}",
       "#smdPrepStartup.psv-on video,#smdPrepStartup.psv-on .psv-still{transform:none}",
       "#smdPrepStartup.psv-out video,#smdPrepStartup.psv-out .psv-still{transform:scale(1.04);transition:transform .5s cubic-bezier(.4,0,.2,1)}",
+      "#smdPrepStartup .psv-skip{position:absolute;z-index:2;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.26);border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.92);background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform .12s ease,background .18s ease}",
+      "#smdPrepStartup .psv-skip:active{transform:scale(.92);background:rgba(255,255,255,.2)}",
+      "#smdPrepStartup .psv-skip:focus-visible{outline:2px solid #42CDB5;outline-offset:2px}",
+      "#smdPrepStartup .psv-skip svg{width:18px;height:18px;display:block}",
       "@media (prefers-reduced-motion:reduce){#smdPrepStartup,#smdPrepStartup *{transition:none!important;transform:none!important}}"
     ].join("\n");
     (D.head || D.documentElement).appendChild(s);
@@ -145,9 +153,12 @@
     el.innerHTML = still
       ? '<img class="psv-still" alt="PrepNucleus" src="' + url(clip.end) + '">'
       : '<video muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true" poster="' + url(clip.start) + '" style="background-image:url(' + url(clip.start) + ')" src="' + url(clip.src) + '"></video>';
+    // the very first intro cannot be skipped; every later one has a small glass skip button, bottom right
+    var locked = !seen();
+    if (!still && !locked) el.insertAdjacentHTML("beforeend", '<button type="button" class="psv-skip" aria-label="Skip intro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5l9 7-9 7z" fill="currentColor"/><path d="M19 5v14"/></svg></button>');
     D.body.appendChild(el);
 
-    var rec = active = { el: el, key: key, done: false, pending: !!o.pending, holdT: 0, endT: 0, onResize: null, onKey: null, finish: null };
+    var rec = active = { locked: locked, el: el, key: key, done: false, pending: !!o.pending, holdT: 0, endT: 0, onResize: null, onKey: null, finish: null };
     var raf = G.requestAnimationFrame || function (fn) { return G.setTimeout(fn, 16); };
     raf(function () { raf(function () { if (!rec.done) el.classList.add("psv-on"); }); });
 
@@ -172,7 +183,7 @@
       teardown(false);
     }
     rec.finish = requestFinish;
-    rec.onKey = function (e) { if (e.key === "Escape") { e.preventDefault(); requestFinish(true); } };
+    rec.onKey = function (e) { if (e.key === "Escape" && !rec.locked) { e.preventDefault(); requestFinish(true); } };
     D.addEventListener("keydown", rec.onKey, true);
 
     if (still) {
@@ -180,8 +191,10 @@
       return true;
     }
 
+    var sk = el.querySelector(".psv-skip");
+    if (sk) sk.addEventListener("click", function () { requestFinish(true); });
     var v = el.querySelector("video");
-    try { v.disablePictureInPicture = true; v.muted = true; v.defaultPlaybackRate = v.playbackRate = 1.5; } catch (e) {}   // owner 2026-12-01: every video at 1.5x
+    try { v.disablePictureInPicture = true; v.muted = true; } catch (e) {}   // owner 2026-12-02: the intro plays at 1x (the other videos 1.5x)
 
     rec.onResize = function () {
       if (rec.done) return;
@@ -209,13 +222,14 @@
     v.addEventListener("error", onError);
     // The last frame (settled logo) stays on screen after "ended" until PrepNucleus is ready.
     v.addEventListener("ended", function () {
+      noteSeen(); try { if (H() && H().success) H().success(); } catch (e) {}   // the logo settles: a success tap
       rec.holdT = G.setTimeout(function () { requestFinish(false); }, 280);
     });
     try {
       var p = v.play();
       if (p && p.catch) p.catch(function (err) { if (err && err.name === "AbortError") return; onError(); });
     } catch (e) { onError(); }
-    try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.follow) G.SMD_HAPTICS.follow(v, CLIPS[rec.key].beats); } catch (e) {}
+    try { if (H() && H().heavy) H().heavy(); if (H() && H().follow) H().follow(v, CLIPS[rec.key].beats); } catch (e) {}   // a heavy thump as it starts, then a double pulse on every hit
 
     // Safety net if "ended" never fires (stalled decode): longest clip plus slack.
     rec.endT = G.setTimeout(function () { requestFinish(false); }, 11000);
@@ -228,7 +242,7 @@
     if (active.wantClose && active.finish) active.finish(false);
   }
   function skip() {
-    if (!active || active.done) return false;
+    if (!active || active.done || active.locked) return false;
     if (active.finish) active.finish(true);
     return true;
   }

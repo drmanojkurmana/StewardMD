@@ -2731,6 +2731,7 @@
 
   function defaultMoreTabsFor(proj, journey) {
     var moreTabs = [];
+    if (journey.indexOf("search") < 0) moreTabs.push("search");
     if (studyKey(proj) === "rct") moreTabs.push("consort");
     if (isObservationalDesign(proj)) moreTabs.push("strobe");
     if (journey.indexOf("iec") < 0 && (isObservationalDesign(proj) || String((proj && proj.studyType) || "").toLowerCase().indexOf("master chart") >= 0)) {
@@ -4062,6 +4063,7 @@
       h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="sp-cover-dl">Download Cover Letter (.txt)</button>';
       h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-title-dl">Download Title Page &amp; COI (.txt)</button>';
       h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-man">Word file (.docx)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-pdf">PDF file (.pdf)</button>';
       h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-chk">Checklist (.csv)</button>';
       h += '  </div>';
       h += '  <div id="rmdSpPreview" class="rmd-muted" style="margin-top:8px;font-size:12.5px;"></div>';
@@ -4231,6 +4233,18 @@
       }
       var spGoMan = container.querySelector('[data-rmd="sp-go-man"]');
       if (spGoMan) spGoMan.onclick = function () { navigate("manuscript", {}); };
+      var spGoPdf = container.querySelector('[data-rmd="sp-go-pdf"]');
+      if (spGoPdf) spGoPdf.onclick = function () {
+        if (SMD.screens && SMD.screens.manuscript && typeof SMD.screens.manuscript._exportPdf === "function") {
+          navigate("manuscript", {});
+          setTimeout(function () {
+            var body = D.getElementById("rmdScreenBody");
+            if (body) SMD.screens.manuscript._exportPdf(body);
+          }, 500);
+        } else {
+          navigate("manuscript", {});
+        }
+      };
       var spGoChk = container.querySelector('[data-rmd="sp-go-chk"]');
       if (spGoChk) spGoChk.onclick = function () { navigate("checklist", {}); };
 
