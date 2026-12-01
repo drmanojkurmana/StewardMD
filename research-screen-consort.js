@@ -127,7 +127,30 @@
     };
   }
 
-  function generateConsortSvg(d) {
+  function hasConsortData(d) {
+    if (!d || typeof d !== "object") return false;
+    return (parseInt(d.assessed, 10) > 0) || (parseInt(d.randomised, 10) > 0) ||
+      (parseInt(d.allocatedA, 10) > 0) || (parseInt(d.allocatedB, 10) > 0);
+  }
+
+  function isLightMode(opts) {
+    if (opts && opts.theme === "light") return true;
+    if (opts && opts.theme === "dark") return false;
+    if (typeof document !== "undefined" && document.body && document.body.classList) {
+      return !document.body.classList.contains("v3-dark") && !document.body.classList.contains("dark");
+    }
+    return false;
+  }
+
+  function generateConsortSvg(d, opts) {
+    d = d || {};
+    var light = isLightMode(opts);
+    var bg = light ? "#ffffff" : "#071318";
+    var boxFill = light ? "#f8fafc" : "#0D1D23";
+    var boxStroke = light ? "#cbd5e1" : "#1f363d";
+    var ink = light ? "#0f172a" : "#ffffff";
+    var mut = light ? "#475569" : "#8ea3a6";
+    var acc = light ? "#1b41bf" : "#42CDB5";
     var assessed = parseInt(d.assessed, 10) || 0;
     var excluded = parseInt(d.excluded, 10) || 0;
     var notMeeting = parseInt(d.notMeeting, 10) || 0;
@@ -157,83 +180,83 @@
     /* height is omitted on purpose: viewBox plus width="100%" keeps the aspect
      * ratio, and a literal height="auto" logs an SVG attribute error (live
      * BUG-10). */
-    svg.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 560" width="100%" style="background:#071318; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;">');
+    svg.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 560" width="100%" style="background:' + bg + '; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;">');
     svg.push('<defs>');
     svg.push('<marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">');
-    svg.push('<path d="M 0 1 L 10 5 L 0 9 z" fill="#42CDB5" />');
+    svg.push('<path d="M 0 1 L 10 5 L 0 9 z" fill="' + acc + '" />');
     svg.push('</marker>');
     svg.push('</defs>');
 
     // Box 1: Assessed
-    svg.push('<rect x="220" y="20" width="220" height="50" rx="4" fill="#0D1D23" stroke="#1f363d" stroke-width="1.5" />');
-    svg.push('<text x="330" y="42" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">Assessed for eligibility</text>');
-    svg.push('<text x="330" y="58" fill="#42CDB5" font-size="12" text-anchor="middle">(n = ' + assessed + ')</text>');
+    svg.push('<rect x="220" y="20" width="220" height="50" rx="4" fill="' + boxFill + '" stroke="' + boxStroke + '" stroke-width="1.5" />');
+    svg.push('<text x="330" y="42" fill="' + ink + '" font-size="13" font-weight="600" text-anchor="middle">Assessed for eligibility</text>');
+    svg.push('<text x="330" y="58" fill="' + acc + '" font-size="12" text-anchor="middle">(n = ' + assessed + ')</text>');
 
     // Arrow Assessed -> Excluded
-    svg.push('<line x1="440" y1="45" x2="520" y2="45" stroke="#42CDB5" stroke-width="1.5" marker-end="url(#arrow)" />');
+    svg.push('<line x1="440" y1="45" x2="520" y2="45" stroke="' + acc + '" stroke-width="1.5" marker-end="url(#arrow)" />');
 
     // Box 2: Excluded
-    svg.push('<rect x="520" y="10" width="200" height="70" rx="4" fill="#0D1D23" stroke="#1f363d" stroke-width="1.5" />');
-    svg.push('<text x="530" y="28" fill="#fff" font-size="12" font-weight="600">Excluded (n = ' + excluded + ')</text>');
-    svg.push('<text x="535" y="44" fill="#8ea3a6" font-size="11">Not meeting criteria: ' + notMeeting + '</text>');
-    svg.push('<text x="535" y="58" fill="#8ea3a6" font-size="11">Declined to participate: ' + declined + '</text>');
-    svg.push('<text x="535" y="72" fill="#8ea3a6" font-size="11">Other reasons: ' + otherExcl + '</text>');
+    svg.push('<rect x="520" y="10" width="200" height="70" rx="4" fill="' + boxFill + '" stroke="' + boxStroke + '" stroke-width="1.5" />');
+    svg.push('<text x="530" y="28" fill="' + ink + '" font-size="12" font-weight="600">Excluded (n = ' + excluded + ')</text>');
+    svg.push('<text x="535" y="44" fill="' + mut + '" font-size="11">Not meeting criteria: ' + notMeeting + '</text>');
+    svg.push('<text x="535" y="58" fill="' + mut + '" font-size="11">Declined to participate: ' + declined + '</text>');
+    svg.push('<text x="535" y="72" fill="' + mut + '" font-size="11">Other reasons: ' + otherExcl + '</text>');
 
     // Arrow Assessed -> Randomised
-    svg.push('<line x1="330" y1="70" x2="330" y2="120" stroke="#42CDB5" stroke-width="1.5" marker-end="url(#arrow)" />');
+    svg.push('<line x1="330" y1="70" x2="330" y2="120" stroke="' + acc + '" stroke-width="1.5" marker-end="url(#arrow)" />');
 
     // Box 3: Randomised
-    svg.push('<rect x="220" y="120" width="220" height="50" rx="4" fill="#0D1D23" stroke="#1f363d" stroke-width="1.5" />');
-    svg.push('<text x="330" y="142" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">Randomised</text>');
-    svg.push('<text x="330" y="158" fill="#42CDB5" font-size="12" text-anchor="middle">(n = ' + randomised + ')</text>');
+    svg.push('<rect x="220" y="120" width="220" height="50" rx="4" fill="' + boxFill + '" stroke="' + boxStroke + '" stroke-width="1.5" />');
+    svg.push('<text x="330" y="142" fill="' + ink + '" font-size="13" font-weight="600" text-anchor="middle">Randomised</text>');
+    svg.push('<text x="330" y="158" fill="' + acc + '" font-size="12" text-anchor="middle">(n = ' + randomised + ')</text>');
 
     // Branches
-    svg.push('<line x1="330" y1="170" x2="330" y2="195" stroke="#42CDB5" stroke-width="1.5" />');
-    svg.push('<line x1="160" y1="195" x2="500" y2="195" stroke="#42CDB5" stroke-width="1.5" />');
-    svg.push('<line x1="160" y1="195" x2="160" y2="220" stroke="#42CDB5" stroke-width="1.5" marker-end="url(#arrow)" />');
-    svg.push('<line x1="500" y1="195" x2="500" y2="220" stroke="#42CDB5" stroke-width="1.5" marker-end="url(#arrow)" />');
+    svg.push('<line x1="330" y1="170" x2="330" y2="195" stroke="' + acc + '" stroke-width="1.5" />');
+    svg.push('<line x1="160" y1="195" x2="500" y2="195" stroke="' + acc + '" stroke-width="1.5" />');
+    svg.push('<line x1="160" y1="195" x2="160" y2="220" stroke="' + acc + '" stroke-width="1.5" marker-end="url(#arrow)" />');
+    svg.push('<line x1="500" y1="195" x2="500" y2="220" stroke="' + acc + '" stroke-width="1.5" marker-end="url(#arrow)" />');
 
     // Group A - Allocation
-    svg.push('<rect x="50" y="220" width="220" height="70" rx="4" fill="#0D1D23" stroke="#1f363d" stroke-width="1.5" />');
-    svg.push('<text x="60" y="240" fill="#fff" font-size="12" font-weight="600">Allocated to ' + esc(nameA) + '</text>');
-    svg.push('<text x="60" y="256" fill="#42CDB5" font-size="11">(n = ' + allocA + ')</text>');
-    svg.push('<text x="65" y="270" fill="#8ea3a6" font-size="11">Received intervention: ' + recA + '</text>');
-    svg.push('<text x="65" y="284" fill="#8ea3a6" font-size="11">Did not receive: ' + notRecA + '</text>');
+    svg.push('<rect x="50" y="220" width="220" height="70" rx="4" fill="' + boxFill + '" stroke="' + boxStroke + '" stroke-width="1.5" />');
+    svg.push('<text x="60" y="240" fill="' + ink + '" font-size="12" font-weight="600">Allocated to ' + esc(nameA) + '</text>');
+    svg.push('<text x="60" y="256" fill="' + acc + '" font-size="11">(n = ' + allocA + ')</text>');
+    svg.push('<text x="65" y="270" fill="' + mut + '" font-size="11">Received intervention: ' + recA + '</text>');
+    svg.push('<text x="65" y="284" fill="' + mut + '" font-size="11">Did not receive: ' + notRecA + '</text>');
 
     // Group B - Allocation
-    svg.push('<rect x="390" y="220" width="220" height="70" rx="4" fill="#0D1D23" stroke="#1f363d" stroke-width="1.5" />');
-    svg.push('<text x="400" y="240" fill="#fff" font-size="12" font-weight="600">Allocated to ' + esc(nameB) + '</text>');
-    svg.push('<text x="400" y="256" fill="#42CDB5" font-size="11">(n = ' + allocB + ')</text>');
-    svg.push('<text x="405" y="270" fill="#8ea3a6" font-size="11">Received intervention: ' + recB + '</text>');
-    svg.push('<text x="405" y="284" fill="#8ea3a6" font-size="11">Did not receive: ' + notRecB + '</text>');
+    svg.push('<rect x="390" y="220" width="220" height="70" rx="4" fill="' + boxFill + '" stroke="' + boxStroke + '" stroke-width="1.5" />');
+    svg.push('<text x="400" y="240" fill="' + ink + '" font-size="12" font-weight="600">Allocated to ' + esc(nameB) + '</text>');
+    svg.push('<text x="400" y="256" fill="' + acc + '" font-size="11">(n = ' + allocB + ')</text>');
+    svg.push('<text x="405" y="270" fill="' + mut + '" font-size="11">Received intervention: ' + recB + '</text>');
+    svg.push('<text x="405" y="284" fill="' + mut + '" font-size="11">Did not receive: ' + notRecB + '</text>');
 
     // Group A - Follow-up
-    svg.push('<line x1="160" y1="290" x2="160" y2="330" stroke="#42CDB5" stroke-width="1.5" marker-end="url(#arrow)" />');
-    svg.push('<rect x="50" y="330" width="220" height="60" rx="4" fill="#0D1D23" stroke="#1f363d" stroke-width="1.5" />');
-    svg.push('<text x="60" y="350" fill="#fff" font-size="12" font-weight="600">Follow-Up</text>');
-    svg.push('<text x="65" y="366" fill="#8ea3a6" font-size="11">Lost to follow-up: ' + lostA + '</text>');
-    svg.push('<text x="65" y="380" fill="#8ea3a6" font-size="11">Discontinued intervention: ' + discA + '</text>');
+    svg.push('<line x1="160" y1="290" x2="160" y2="330" stroke="' + acc + '" stroke-width="1.5" marker-end="url(#arrow)" />');
+    svg.push('<rect x="50" y="330" width="220" height="60" rx="4" fill="' + boxFill + '" stroke="' + boxStroke + '" stroke-width="1.5" />');
+    svg.push('<text x="60" y="350" fill="' + ink + '" font-size="12" font-weight="600">Follow-Up</text>');
+    svg.push('<text x="65" y="366" fill="' + mut + '" font-size="11">Lost to follow-up: ' + lostA + '</text>');
+    svg.push('<text x="65" y="380" fill="' + mut + '" font-size="11">Discontinued intervention: ' + discA + '</text>');
 
     // Group B - Follow-up
-    svg.push('<line x1="500" y1="290" x2="500" y2="330" stroke="#42CDB5" stroke-width="1.5" marker-end="url(#arrow)" />');
-    svg.push('<rect x="390" y="330" width="220" height="60" rx="4" fill="#0D1D23" stroke="#1f363d" stroke-width="1.5" />');
-    svg.push('<text x="400" y="350" fill="#fff" font-size="12" font-weight="600">Follow-Up</text>');
-    svg.push('<text x="405" y="366" fill="#8ea3a6" font-size="11">Lost to follow-up: ' + lostB + '</text>');
-    svg.push('<text x="405" y="380" fill="#8ea3a6" font-size="11">Discontinued intervention: ' + discB + '</text>');
+    svg.push('<line x1="500" y1="290" x2="500" y2="330" stroke="' + acc + '" stroke-width="1.5" marker-end="url(#arrow)" />');
+    svg.push('<rect x="390" y="330" width="220" height="60" rx="4" fill="' + boxFill + '" stroke="' + boxStroke + '" stroke-width="1.5" />');
+    svg.push('<text x="400" y="350" fill="' + ink + '" font-size="12" font-weight="600">Follow-Up</text>');
+    svg.push('<text x="405" y="366" fill="' + mut + '" font-size="11">Lost to follow-up: ' + lostB + '</text>');
+    svg.push('<text x="405" y="380" fill="' + mut + '" font-size="11">Discontinued intervention: ' + discB + '</text>');
 
     // Group A - Analysis
-    svg.push('<line x1="160" y1="390" x2="160" y2="430" stroke="#42CDB5" stroke-width="1.5" marker-end="url(#arrow)" />');
-    svg.push('<rect x="50" y="430" width="220" height="60" rx="4" fill="#0D1D23" stroke="#1f363d" stroke-width="1.5" />');
-    svg.push('<text x="60" y="450" fill="#fff" font-size="12" font-weight="600">Analysis</text>');
-    svg.push('<text x="65" y="466" fill="#42CDB5" font-size="11">Analysed for primary outcome: ' + anaA + '</text>');
-    svg.push('<text x="65" y="480" fill="#8ea3a6" font-size="11">Excluded from analysis: ' + exclAnaA + '</text>');
+    svg.push('<line x1="160" y1="390" x2="160" y2="430" stroke="' + acc + '" stroke-width="1.5" marker-end="url(#arrow)" />');
+    svg.push('<rect x="50" y="430" width="220" height="60" rx="4" fill="' + boxFill + '" stroke="' + boxStroke + '" stroke-width="1.5" />');
+    svg.push('<text x="60" y="450" fill="' + ink + '" font-size="12" font-weight="600">Analysis</text>');
+    svg.push('<text x="65" y="466" fill="' + acc + '" font-size="11">Analysed for primary outcome: ' + anaA + '</text>');
+    svg.push('<text x="65" y="480" fill="' + mut + '" font-size="11">Excluded from analysis: ' + exclAnaA + '</text>');
 
     // Group B - Analysis
-    svg.push('<line x1="500" y1="390" x2="500" y2="430" stroke="#42CDB5" stroke-width="1.5" marker-end="url(#arrow)" />');
-    svg.push('<rect x="390" y="430" width="220" height="60" rx="4" fill="#0D1D23" stroke="#1f363d" stroke-width="1.5" />');
-    svg.push('<text x="400" y="450" fill="#fff" font-size="12" font-weight="600">Analysis</text>');
-    svg.push('<text x="405" y="466" fill="#42CDB5" font-size="11">Analysed for primary outcome: ' + anaB + '</text>');
-    svg.push('<text x="405" y="480" fill="#8ea3a6" font-size="11">Excluded from analysis: ' + exclAnaB + '</text>');
+    svg.push('<line x1="500" y1="390" x2="500" y2="430" stroke="' + acc + '" stroke-width="1.5" marker-end="url(#arrow)" />');
+    svg.push('<rect x="390" y="430" width="220" height="60" rx="4" fill="' + boxFill + '" stroke="' + boxStroke + '" stroke-width="1.5" />');
+    svg.push('<text x="400" y="450" fill="' + ink + '" font-size="12" font-weight="600">Analysis</text>');
+    svg.push('<text x="405" y="466" fill="' + acc + '" font-size="11">Analysed for primary outcome: ' + anaB + '</text>');
+    svg.push('<text x="405" y="480" fill="' + mut + '" font-size="11">Excluded from analysis: ' + exclAnaB + '</text>');
 
     svg.push('</svg>');
     return svg.join("");
@@ -524,12 +547,13 @@
   var API = {
     checkArithmetic: checkConsortArithmetic,
     generateSvg: generateConsortSvg,
+    hasData: hasConsortData,
     render: render
   };
 
   if (G) {
     G.SMD_RESEARCH_CONSORT = API;
-    SMD.screens[KEY] = { render: render };
+    SMD.screens[KEY] = { render: render, generateSvg: generateConsortSvg, hasData: hasConsortData };
   }
   if (typeof module !== "undefined" && module.exports) {
     module.exports = API;

@@ -2899,13 +2899,18 @@
     if (mc.isSeries) {
       h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="describe">Describe the series<span>List every value for a small series, or median (IQR) and range. Counts as n (%). No hypothesis test unless you ask.</span></button>';
     }
-    if (mc.matched) {
+    if (!mc.isRct && mc.matched) {
       h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="matched">Matched case-control (odds ratio)<span>Conditional odds ratio from matched pairs (pairs that differ in exposure).</span></button>';
     }
     h += '</div>';
-    h += '<label class="rmd-mc-toggle"><input type="checkbox" id="rmdMcMatched"' + (mc.matched ? ' checked' : '') + '> My controls were matched</label>';
+    if (!mc.isRct) {
+      h += '<label class="rmd-mc-toggle"><input type="checkbox" id="rmdMcMatched"' + (mc.matched ? ' checked' : '') + '> My controls were matched</label>';
+    }
     h += '<div class="rmd-mc-actions">';
     h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="to-columns">Edit columns &amp; labels</button>';
+    if (mc.isRct) {
+      h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="open-consort">CONSORT flow</button>';
+    }
     h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="back-upload">Upload a different chart</button>';
     h += '</div>';
     return h;
@@ -4251,6 +4256,8 @@
       mc.stage = "columns";
       mc.error = "";
       draw();
+    } else if (act === "open-consort") {
+      if (typeof SMD.navigate === "function") SMD.navigate("consort", {});
     } else if (act === "back-upload") {
       ++runSeq;
       var pid = mc.pid;

@@ -175,14 +175,14 @@
 
     // CTRI banner until registered
     if (!isCtriReg) {
-      h.push('<div class="rmd-ctri-unregistered-banner" style="margin: 12px 0; padding: 12px; background: rgba(255, 107, 107, 0.1); border: 1px solid #ff6b6b; border-radius: 6px; color: #ff8787;">');
+      h.push('<div class="rmd-ctri-unregistered-banner" style="margin: 12px 0; padding: 12px; background: var(--rmd-bad-soft); border: 1px solid var(--rmd-bad); border-radius: 8px; color: var(--rmd-bad); font-size: 13px;">');
       h.push('<strong>CTRI Notice:</strong> Register on CTRI before you enrol the first patient.');
       h.push('</div>');
     }
 
     // Allocation concealment guidance box
-    h.push('<div class="rmd-concealment-guidance" style="margin: 12px 0; padding: 14px; background: rgba(66,205,181,0.06); border: 1px solid #1f363d; border-radius: 6px; font-size:13px; line-height:1.5;">');
-    h.push('<strong style="color:#42CDB5;">Allocation Concealment Guidance:</strong>');
+    h.push('<div class="rmd-concealment-guidance" style="margin: 12px 0; padding: 14px; background: var(--rmd-acc-soft); border: 1px solid var(--rmd-line); border-radius: 8px; font-size:13px; line-height:1.5; color: var(--rmd-ink);">');
+    h.push('<strong style="color: var(--rmd-acc);">Allocation Concealment Guidance (hiding the next group assignment):</strong>');
     h.push('<ul style="margin:6px 0 0 18px; padding:0;">');
     h.push('<li><strong>Keep assignments hidden:</strong> Ensure the next treatment allocation remains completely concealed from investigators and patients until after formal enrolment and consent.</li>');
     h.push('<li><strong>Sequentially numbered opaque sealed envelopes:</strong> Prepare identical opaque envelopes containing allocation slips, sealed and opened strictly in numeric order only when a participant enters the trial.</li>');
@@ -191,50 +191,51 @@
     h.push('</div>');
 
     // 1. List keeper question first
-    h.push('<div class="rmd-keeper-card" style="border:1px solid #1f363d; padding:16px; border-radius:6px; margin-bottom:16px; background:#071318;">');
-    h.push('<h4 style="margin:0 0 10px 0;">Who is making this list?</h4>');
-    h.push('<div style="display:grid; gap:8px;">');
-    h.push('<label style="display:flex; align-items:flex-start; gap:8px; font-size:13px; cursor:pointer;">');
+    h.push('<div class="rmd-keeper-card" style="border:1px solid var(--rmd-line); padding:16px; border-radius:8px; margin-bottom:16px; background: var(--rmd-panel); color: var(--rmd-ink);">');
+    h.push('<h4 style="margin:0 0 10px 0; color: var(--rmd-ink);">Who is making this list?</h4>');
+    h.push('<div style="display:grid; gap:10px;">');
+    h.push('<label style="display:flex; align-items:center; gap:10px; font-size:13.5px; cursor:pointer; min-height:44px; color: var(--rmd-ink);">');
     h.push('<input type="radio" name="rmd-list-keeper" id="rmd-keeper-yes" value="keeper" checked />');
     h.push('<span><strong>I am the list keeper</strong> (I do not recruit or assess patients)</span>');
     h.push('</label>');
-    h.push('<label style="display:flex; align-items:flex-start; gap:8px; font-size:13px; cursor:pointer;">');
+    h.push('<label style="display:flex; align-items:center; gap:10px; font-size:13.5px; cursor:pointer; min-height:44px; color: var(--rmd-ink);">');
     h.push('<input type="radio" name="rmd-list-keeper" id="rmd-keeper-no" value="recruiter" />');
     h.push('<span>I recruit, treat, or assess trial patients</span>');
     h.push('</label>');
     h.push('</div>');
-    h.push('<div id="rmd-keeper-warning" role="alert" style="display:none; margin-top:12px; padding:10px; background:rgba(255,107,107,0.1); border:1px solid #ff6b6b; border-radius:4px; font-size:13px; color:#ff8787;">');
+    h.push('<div id="rmd-keeper-warning" role="alert" style="display:none; margin-top:12px; padding:10px; background: var(--rmd-bad-soft); border:1px solid var(--rmd-bad); border-radius:6px; font-size:13px; color: var(--rmd-bad);">');
     h.push('Recruiters cannot view or make the allocation list. Ask your guide or statistician (the list keeper) to make it.');
     h.push('</div>');
     h.push('</div>');
 
     // 2. Generation Panel
-    h.push('<div id="rmd-randomise-panel" style="border:1px solid #1f363d; padding:16px; border-radius:6px; margin-bottom:16px;">');
-    h.push('<h4 style="margin-top:0;">Randomisation parameters</h4>');
+    var inputStyle = 'width:100%; max-width:340px; min-height:44px; box-sizing:border-box; padding:8px 10px; background: var(--rmd-fill); border:1px solid var(--rmd-line); color: var(--rmd-ink); border-radius:8px; font-size:14px;';
+    h.push('<div id="rmd-randomise-panel" style="border:1px solid var(--rmd-line); padding:16px; border-radius:8px; margin-bottom:16px; background: var(--rmd-panel); color: var(--rmd-ink);">');
+    h.push('<h4 style="margin-top:0; color: var(--rmd-ink);">Randomisation parameters</h4>');
 
     h.push('<div style="display:grid; gap:12px; margin-bottom:14px;">');
-    h.push('<div><label style="display:block; font-size:13px; margin-bottom:4px;">Trial arms (comma-separated):</label>');
-    h.push('<input type="text" id="rmd-rand-arms" class="rmd-input" value="Intervention, Control" style="width:100%; max-width:320px; padding:6px; background:#071318; border:1px solid #1f363d; color:#fff; border-radius:4px;" /></div>');
+    h.push('<div><label for="rmd-rand-arms" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Trial arms (treatment groups, comma-separated):</label>');
+    h.push('<input type="text" id="rmd-rand-arms" class="rmd-input" value="Intervention, Control" style="' + inputStyle + '" /></div>');
 
-    h.push('<div><label style="display:block; font-size:13px; margin-bottom:4px;">Allocation ratio (e.g. 1:1 or 2:1):</label>');
-    h.push('<input type="text" id="rmd-rand-ratio" class="rmd-input" value="1:1" style="width:100%; max-width:180px; padding:6px; background:#071318; border:1px solid #1f363d; color:#fff; border-radius:4px;" /></div>');
+    h.push('<div><label for="rmd-rand-ratio" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Allocation ratio (split between arms, e.g. 1:1 or 2:1):</label>');
+    h.push('<input type="text" id="rmd-rand-ratio" class="rmd-input" value="1:1" style="' + inputStyle + ' max-width:180px;" /></div>');
 
-    h.push('<div><label style="display:block; font-size:13px; margin-bottom:4px;">Sample size per stratum:</label>');
-    h.push('<input type="number" id="rmd-rand-n" class="rmd-input" value="' + plannedN + '" min="4" style="width:100%; max-width:180px; padding:6px; background:#071318; border:1px solid #1f363d; color:#fff; border-radius:4px;" /></div>');
+    h.push('<div><label for="rmd-rand-n" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Sample size per stratum (total participants if no strata):</label>');
+    h.push('<input type="number" id="rmd-rand-n" class="rmd-input" value="' + plannedN + '" min="4" style="' + inputStyle + ' max-width:180px;" /></div>');
 
-    h.push('<div><label style="display:block; font-size:13px; margin-bottom:4px;">Block sizes (comma-separated, multiples of ratio sum):</label>');
-    h.push('<input type="text" id="rmd-rand-blocks" class="rmd-input" value="4, 6" style="width:100%; max-width:240px; padding:6px; background:#071318; border:1px solid #1f363d; color:#fff; border-radius:4px;" /></div>');
+    h.push('<div><label for="rmd-rand-blocks" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Block sizes (small groups like 4, 6 to keep arms balanced; multiples of ratio sum):</label>');
+    h.push('<input type="text" id="rmd-rand-blocks" class="rmd-input" value="4, 6" style="' + inputStyle + ' max-width:240px;" /></div>');
 
-    h.push('<div><label style="display:block; font-size:13px; margin-bottom:4px;">Strata (optional, comma-separated e.g. Centre 1, Centre 2):</label>');
-    h.push('<input type="text" id="rmd-rand-strata" class="rmd-input" placeholder="e.g. Centre A, Centre B" style="width:100%; max-width:320px; padding:6px; background:#071318; border:1px solid #1f363d; color:#fff; border-radius:4px;" /></div>');
+    h.push('<div><label for="rmd-rand-strata" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Strata (subgroups to balance separately, e.g. Centre A, Centre B; optional):</label>');
+    h.push('<input type="text" id="rmd-rand-strata" class="rmd-input" placeholder="e.g. Centre A, Centre B" style="' + inputStyle + '" /></div>');
 
-    h.push('<div><label style="display:block; font-size:13px; margin-bottom:4px;">Seed (optional text for reproducibility):</label>');
-    h.push('<input type="text" id="rmd-rand-seed" class="rmd-input" placeholder="e.g. trial-seed-2026" style="width:100%; max-width:240px; padding:6px; background:#071318; border:1px solid #1f363d; color:#fff; border-radius:4px;" /></div>');
+    h.push('<div><label for="rmd-rand-seed" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Seed (optional keyword so the exact list can be re-created for audit):</label>');
+    h.push('<input type="text" id="rmd-rand-seed" class="rmd-input" placeholder="e.g. trial-seed-2026" style="' + inputStyle + ' max-width:240px;" /></div>');
 
     // Default ticked checkbox: Remove the list from this phone
-    h.push('<div><label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">');
+    h.push('<div><label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; min-height:44px;">');
     h.push('<input type="checkbox" id="rmd-rand-remove-phone" checked />');
-    h.push('<strong>Remove the list from this phone</strong> (only the cryptographic fingerprint stays)');
+    h.push('<span><strong>Remove the list from this phone</strong> (only the cryptographic SHA-256 fingerprint stays)</span>');
     h.push('</label></div>');
 
     h.push('</div>');
@@ -243,27 +244,27 @@
     h.push('<div id="rmd-rand-status" style="margin-top:10px; font-size:13px;"></div>');
 
     // Output and exports section
-    h.push('<div id="rmd-rand-results" style="display:none; margin-top:16px; padding-top:14px; border-top:1px solid #1f363d;">');
+    h.push('<div id="rmd-rand-results" style="display:none; margin-top:16px; padding-top:14px; border-top:1px solid var(--rmd-line);">');
     h.push('<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">');
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="export-rand-csv">Export CSV</button>');
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="export-envelope-docx">Envelope Labels (DOCX)</button>');
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="export-keeper-docx">Keeper Sheet (DOCX)</button>');
     h.push('</div>');
-    h.push('<div id="rmd-fingerprint-box" style="background:#071318; border:1px solid #42CDB5; border-radius:4px; padding:10px; font-size:12px; font-family:monospace; word-break:break-all;"></div>');
+    h.push('<div id="rmd-fingerprint-box" style="background: var(--rmd-acc-soft); border:1px solid var(--rmd-acc); color: var(--rmd-ink); border-radius:6px; padding:10px; font-size:12px; font-family:monospace; word-break:break-all;"></div>');
     h.push('</div>');
 
     if (savedFp && savedFp.fingerprint) {
-      h.push('<div class="rmd-saved-fp-card" style="margin-top:14px; padding:10px; background:rgba(66,205,181,0.06); border:1px solid #42CDB5; border-radius:4px; font-size:12px;">');
-      h.push('<strong>Stored List Fingerprint (SHA-256):</strong><br/><span style="font-family:monospace; word-break:break-all;">' + esc(savedFp.fingerprint) + '</span>');
+      h.push('<div class="rmd-saved-fp-card" style="margin-top:14px; padding:10px; background: var(--rmd-acc-soft); border:1px solid var(--rmd-acc); color: var(--rmd-ink); border-radius:6px; font-size:12px;">');
+      h.push('<strong>Stored List Fingerprint (SHA-256 tamper-proof seal):</strong><br/><span style="font-family:monospace; word-break:break-all;">' + esc(savedFp.fingerprint) + '</span>');
       h.push('</div>');
     }
 
     h.push('</div>');
 
     // 3. Blinding Card on the same screen
-    h.push('<div class="rmd-blinding-card" style="border:1px solid #1f363d; padding:16px; border-radius:6px; margin-bottom:16px;">');
-    h.push('<h4 style="margin:0 0 10px 0;">Blinding (Masking) Specification</h4>');
-    h.push('<p style="font-size:12px; color:#8ea3a6; margin-bottom:12px;">CONSORT requires naming exactly which groups were blinded and how. Do not use ambiguous terms like single, double or triple blind.</p>');
+    h.push('<div class="rmd-blinding-card" style="border:1px solid var(--rmd-line); padding:16px; border-radius:8px; margin-bottom:16px; background: var(--rmd-panel); color: var(--rmd-ink);">');
+    h.push('<h4 style="margin:0 0 10px 0; color: var(--rmd-ink);">Blinding (Masking) Specification</h4>');
+    h.push('<p style="font-size:12.5px; color: var(--rmd-mut); margin-bottom:12px;">CONSORT requires naming exactly which groups were blinded and how. Do not use ambiguous terms like single, double or triple blind.</p>');
 
     var isUnblinded = savedBlinding ? !!savedBlinding.unblinded : false;
     var unblindReason = (savedBlinding && savedBlinding.reason) || "";
@@ -271,24 +272,24 @@
     var howBlinded = (savedBlinding && savedBlinding.how) || "identical tablets";
 
     h.push('<div style="margin-bottom:12px;">');
-    h.push('<label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; margin-bottom:8px;">');
+    h.push('<label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; min-height:44px; margin-bottom:6px;">');
     h.push('<input type="checkbox" id="rmd-blinding-none"' + (isUnblinded ? ' checked' : '') + ' />');
     h.push('Nobody was blinded, because...');
     h.push('</label>');
-    h.push('<input type="text" id="rmd-blinding-none-reason" class="rmd-input" placeholder="e.g. surgical vs medical treatment could not be masked" value="' + esc(unblindReason) + '" style="width:100%; max-width:480px; padding:6px; background:#071318; border:1px solid #1f363d; color:#fff; border-radius:4px;' + (isUnblinded ? '' : ' display:none;') + '" />');
+    h.push('<input type="text" id="rmd-blinding-none-reason" class="rmd-input" placeholder="e.g. surgical vs medical treatment could not be masked" value="' + esc(unblindReason) + '" style="' + inputStyle + ' max-width:480px;' + (isUnblinded ? '' : ' display:none;') + '" />');
     h.push('</div>');
 
     h.push('<div id="rmd-blinding-groups-block"' + (isUnblinded ? ' style="display:none;"' : '') + '>');
     h.push('<p style="font-size:13px; font-weight:600; margin:8px 0 6px 0;">Groups blinded:</p>');
     h.push('<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px; margin-bottom:12px;">');
-    h.push('<label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;"><input type="checkbox" class="rmd-blind-group" value="participants"' + (blindedGroups.indexOf("participants") >= 0 ? ' checked' : '') + ' /> Participants</label>');
-    h.push('<label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;"><input type="checkbox" class="rmd-blind-group" value="care_providers"' + (blindedGroups.indexOf("care_providers") >= 0 ? ' checked' : '') + ' /> Care providers</label>');
-    h.push('<label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;"><input type="checkbox" class="rmd-blind-group" value="outcome_assessors"' + (blindedGroups.indexOf("outcome_assessors") >= 0 ? ' checked' : '') + ' /> Outcome assessors</label>');
-    h.push('<label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;"><input type="checkbox" class="rmd-blind-group" value="data_analysts"' + (blindedGroups.indexOf("data_analysts") >= 0 ? ' checked' : '') + ' /> Data analysts</label>');
+    h.push('<label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; min-height:44px;"><input type="checkbox" class="rmd-blind-group" value="participants"' + (blindedGroups.indexOf("participants") >= 0 ? ' checked' : '') + ' /> Participants</label>');
+    h.push('<label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; min-height:44px;"><input type="checkbox" class="rmd-blind-group" value="care_providers"' + (blindedGroups.indexOf("care_providers") >= 0 ? ' checked' : '') + ' /> Care providers</label>');
+    h.push('<label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; min-height:44px;"><input type="checkbox" class="rmd-blind-group" value="outcome_assessors"' + (blindedGroups.indexOf("outcome_assessors") >= 0 ? ' checked' : '') + ' /> Outcome assessors</label>');
+    h.push('<label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; min-height:44px;"><input type="checkbox" class="rmd-blind-group" value="data_analysts"' + (blindedGroups.indexOf("data_analysts") >= 0 ? ' checked' : '') + ' /> Data analysts</label>');
     h.push('</div>');
 
-    h.push('<div><label style="display:block; font-size:13px; margin-bottom:4px; font-weight:600;">How blinding was achieved:</label>');
-    h.push('<select id="rmd-blind-how" class="rmd-select" style="width:100%; max-width:340px; padding:6px; background:#071318; border:1px solid #1f363d; color:#fff; border-radius:4px;">');
+    h.push('<div><label for="rmd-blind-how" style="display:block; font-size:13px; margin-bottom:4px; font-weight:600;">How blinding was achieved:</label>');
+    h.push('<select id="rmd-blind-how" class="rmd-select" style="' + inputStyle + '">');
     h.push('<option value="identical tablets"' + (howBlinded === "identical tablets" ? ' selected' : '') + '>Identical tablets / matched placebo</option>');
     h.push('<option value="sham procedure"' + (howBlinded === "sham procedure" ? ' selected' : '') + '>Sham procedure / matched intervention</option>');
     h.push('<option value="coded samples"' + (howBlinded === "coded samples" ? ' selected' : '') + '>Coded samples / vials</option>');
@@ -296,8 +297,9 @@
     h.push('</select></div>');
     h.push('</div>');
 
-    h.push('<div style="margin-top:14px;">');
+    h.push('<div style="margin-top:14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">');
     h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="save-blinding">Save blinding paragraph</button>');
+    h.push('<span id="rmd-blinding-status" role="status" style="font-size:13px; color: var(--rmd-acc); font-weight:600;"></span>');
     h.push('</div>');
 
     var currentParagraph = savedBlinding && savedBlinding.paragraph ? savedBlinding.paragraph : generateBlindingParagraph({
@@ -307,14 +309,20 @@
       how: howBlinded
     });
 
-    h.push('<div id="rmd-blinding-result-box" style="margin-top:14px; background:#071318; border:1px solid #1f363d; padding:12px; border-radius:4px;">');
-    h.push('<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">');
-    h.push('<strong style="font-size:13px; color:#42CDB5;">Methods Section Paragraph:</strong>');
+    h.push('<div id="rmd-blinding-result-box" style="margin-top:14px; background: var(--rmd-fill); border:1px solid var(--rmd-line); color: var(--rmd-ink); padding:12px; border-radius:6px;">');
+    h.push('<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px;">');
+    h.push('<strong style="font-size:13px; color: var(--rmd-acc);">Methods Section Paragraph:</strong>');
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="copy-blinding-para">Copy</button>');
     h.push('</div>');
-    h.push('<p id="rmd-blinding-text" style="font-size:13px; margin:0; line-height:1.4;">' + esc(currentParagraph) + '</p>');
+    h.push('<p id="rmd-blinding-text" style="font-size:13px; margin:0; line-height:1.45; color: var(--rmd-ink);">' + esc(currentParagraph) + '</p>');
     h.push('</div>');
 
+    h.push('</div>');
+
+    // 4. CONSORT flow quick link
+    h.push('<div style="border:1px solid var(--rmd-line); padding:14px; border-radius:8px; background: var(--rmd-panel); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">');
+    h.push('<span style="font-size:13px; color: var(--rmd-ink);"><strong>CONSORT flow</strong> (participant numbers diagram for your paper)</span>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="open-consort">Open CONSORT flow</button>');
     h.push('</div>');
 
     h.push('</div></div>');
@@ -395,6 +403,15 @@
         if (G.RMDStore && G.RMDStore.put) {
           G.RMDStore.put(pid, "blinding", "blinding", rec);
         }
+        var blindStatusEl = container.querySelector("#rmd-blinding-status");
+        if (blindStatusEl) blindStatusEl.textContent = "Saved blinding paragraph.";
+      });
+    }
+
+    var openConsortBtn = container.querySelector('[data-rmd="open-consort"]');
+    if (openConsortBtn && typeof SMD.navigate === "function") {
+      openConsortBtn.addEventListener("click", function () {
+        SMD.navigate("consort", {});
       });
     }
 
@@ -421,10 +438,10 @@
         var fpBox = container.querySelector("#rmd-fingerprint-box");
         var removeCheck = container.querySelector("#rmd-rand-remove-phone");
 
-        if (isRecruiter()) {
+          if (isRecruiter()) {
           lastGenerated = null;
           if (resultsEl) resultsEl.style.display = "none";
-          if (statusEl) statusEl.innerHTML = '<span style="color:#ff8787;">Recruiters cannot view or make the allocation list. Ask your guide or statistician (the list keeper) to make it.</span>';
+          if (statusEl) statusEl.innerHTML = '<span style="color: var(--rmd-bad); font-weight:600;">Recruiters cannot view or make the allocation list. Ask your guide or statistician (the list keeper) to make it.</span>';
           return;
         }
 
@@ -457,24 +474,24 @@
           var warnMsg = (res && res.warnings && res.warnings.length) ? res.warnings.join(" ") : "The randomisation engine is not ready on this phone. No list was made.";
           lastGenerated = null;
           if (resultsEl) resultsEl.style.display = "none";
-          if (statusEl) statusEl.innerHTML = '<span style="color:#ff8787;">' + esc(warnMsg) + '</span>';
+          if (statusEl) statusEl.innerHTML = '<span style="color: var(--rmd-bad); font-weight:600;">' + esc(warnMsg) + '</span>';
           return;
         }
-        if (statusEl) statusEl.innerHTML = '<span style="color:#42CDB5;">Randomisation list generated successfully.</span>';
+        if (statusEl) statusEl.innerHTML = '<span style="color: var(--rmd-acc); font-weight:600;">Randomisation list generated successfully.</span>';
 
         lastGenerated = res;
         sha256Fingerprint(res.csv).then(function (fp) {
           if (!fp) {
             lastGenerated = null;
             if (resultsEl) resultsEl.style.display = "none";
-            if (statusEl) statusEl.innerHTML = '<span style="color:#ff8787;">Fingerprint unavailable on this phone. Nothing was stored. Ask your list keeper to make the list on a phone that can compute SHA-256.</span>';
+            if (statusEl) statusEl.innerHTML = '<span style="color: var(--rmd-bad); font-weight:600;">Fingerprint unavailable on this phone. Nothing was stored. Ask your list keeper to make the list on a phone that can compute SHA-256.</span>';
             return;
           }
           lastGenerated.fingerprint = fp;
           if (resultsEl) resultsEl.style.display = "block";
           if (fpBox) {
             fpBox.innerHTML = '<strong>SHA-256 Fingerprint:</strong><br/>' + esc(fp) +
-              '<br/><span style="color:#8ea3a6; font-size:11px;">Envelopes: ' + res.rows.length + '</span>';
+              '<br/><span style="color: var(--rmd-mut); font-size:11px;">Envelopes: ' + res.rows.length + '</span>';
           }
 
           var fpRec = {

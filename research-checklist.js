@@ -53,7 +53,8 @@
   var NAME = "research-checklist";
   var FIELDS = {
     protocol: 1, search: 1, screening: 1, prisma: 1, extraction: 1,
-    rob: 1, analysis: 1, grade: 1, manuscript: 1, manual: 1
+    rob: 1, analysis: 1, grade: 1, manuscript: 1, manual: 1,
+    ctri: 1, randomise: 1, consort: 1, masterchart: 1
   };
   var STOP = {
     the: 1, and: 1, for: 1, with: 1, that: 1, this: 1, from: 1, into: 1,
@@ -482,6 +483,9 @@
       runs: [],
       grade: [],
       masterchart: s.masterchart && typeof s.masterchart === "object" ? s.masterchart : null,
+      ctri: s.ctri && typeof s.ctri === "object" ? s.ctri : null,
+      randomise: s.randomise && typeof s.randomise === "object" ? s.randomise : null,
+      consort: s.consort && typeof s.consort === "object" ? s.consort : null,
       dataDictionary: asArray(s.dataDictionary),
       declarations: {
         funding: textOf(decl.funding || decl.support),
@@ -1456,6 +1460,72 @@
     return pack("partial", "", ["GRADE rows are missing an outcome or a certainty."]);
   }
 
+  function genericCtri(view) {
+    var c = view.ctri;
+    var num = c && firstText(c.ctriNumber, c.number);
+    var st = c && low(c.status);
+    if (num && st === "registered") {
+      return pack("auto", "Trial registered prospectively with CTRI (" + num + (c.date ? ", " + c.date : "") + ").", ["CTRI registration is stored."]);
+    }
+    if (num || st === "submitted") {
+      return pack("partial", num ? ("CTRI submission pending (" + num + ").") : "CTRI submission recorded without final registration number.", ["CTRI registration is pending."]);
+    }
+    return pack("missing", "", ["No CTRI registration is stored."]);
+  }
+
+  function genericRandomise(view, item) {
+    var r = view.randomise || {};
+    var fp = r.fingerprint || r.fp || null;
+    var bl = r.blinding || null;
+    var tk = low(item && item.topic);
+    var num = String((item && item.num) || "");
+    if (num === "21" || tk.indexOf("blinding") !== -1) {
+      if (bl && bl.paragraph) return pack("auto", bl.paragraph, ["Blinding specification is stored."]);
+      return pack("missing", "", ["No blinding specification is stored."]);
+    }
+    if (fp && fp.fingerprint) {
+      if (num === "19" || tk.indexOf("concealment") !== -1) {
+        return pack("auto", "Allocation concealed via sequentially numbered opaque sealed envelopes; SHA-256 fingerprint (" + String(fp.fingerprint).slice(0, 12) + "...) stored.", ["Allocation concealment and SHA-256 fingerprint stored."]);
+      }
+      if (num === "20" || tk.indexOf("implementation") !== -1) {
+        return pack("auto", "An independent list keeper generated the sequence; clinicians enrolling and assessing participants had no access to the allocation list.", ["List-keeper separation recorded on Randomise."]);
+      }
+      var desc = "Permuted block randomisation";
+      if (fp.arms && fp.arms.length) desc += " (" + fp.arms.join(" vs ") + ")";
+      if (fp.ratio) desc += ", ratio " + fp.ratio;
+      if (fp.blockSizes) desc += ", block sizes " + fp.blockSizes;
+      if (fp.strata) desc += ", stratified by " + fp.strata;
+      if (fp.n) desc += ", n = " + fp.n;
+      return pack("auto", desc + ".", ["Randomisation parameters and SHA-256 fingerprint stored."]);
+    }
+    if (bl && bl.paragraph && (num === "18" || num === "19" || num === "20")) {
+      return pack("partial", bl.paragraph, ["Blinding is saved, but no randomisation list fingerprint is stored."]);
+    }
+    return pack("missing", "", ["No randomisation record is stored."]);
+  }
+
+  function genericConsort(view) {
+    var cf = view.consort;
+    if (!cf || typeof cf !== "object") return pack("missing", "", ["No CONSORT participant flow counts are stored."]);
+    var assessed = Number(cf.assessed) || 0;
+    var rand = Number(cf.randomised) || 0;
+    if (assessed > 0 || rand > 0) {
+      return pack("auto", "CONSORT flow: " + assessed + " assessed, " + (Number(cf.excluded) || 0) + " excluded, " + rand + " randomised (" + (cf.nameA || "Group A") + ": " + (cf.allocatedA || 0) + " allocated, " + (cf.analysedA || 0) + " analysed; " + (cf.nameB || "Group B") + ": " + (cf.allocatedB || 0) + " allocated, " + (cf.analysedB || 0) + " analysed).", ["CONSORT flow counts are stored."]);
+    }
+    return pack("missing", "", ["No CONSORT participant flow counts are stored."]);
+  }
+
+  function genericMasterchart(view) {
+    var mc = view.masterchart;
+    if (mc && (isNum(mc.rowCount) || (mc.analyses && (mc.analyses.table1 || mc.analyses.logistic || mc.analyses.survival)))) {
+      var msg = "Master Chart dataset";
+      if (isNum(mc.rowCount)) msg += " (n = " + numText(mc.rowCount) + " participants)";
+      if (mc.analyses && mc.analyses.table1) msg += " with baseline characteristics (Table 1)";
+      return pack("auto", msg + " analysed.", ["Master Chart data and analyses stored."]);
+    }
+    return pack("missing", "", ["No Master Chart dataset or baseline analysis is stored."]);
+  }
+
   function isStrobeChecklist(checklist) {
     return low(checklist && checklist.id) === "strobe";
   }
@@ -1854,11 +1924,14 @@
     if (tk.indexOf("funding") !== -1) {
       return ["funding", "support", "acknowledg"];
     }
+    if (tk.indexOf("data sharing") !== -1 || tk.indexOf("data availability") !== -1) {
+      return ["data availability", "data sharing", "declarations"];
+    }
     return [];
   }
 
   function genericManuscript(view, item) {
-    var pointer, text, found, titleText, needles;
+    var pointer, text, found, titleText, needles, tkLow, declHit;
     if (isTitleTopic(item)) {
       found = findHeading(view, ["title page", "title and abstract", "title and keywords", "title"]);
       if (found && found.section.paragraphs.length) {
@@ -1867,6 +1940,14 @@
       titleText = view.manuscriptTitle || (view.manuscript.length ? view.projectTitle : "");
       if (titleText) {
         return pack("auto", titleText, ["Title is recorded on the manuscript."], null);
+      }
+    }
+    tkLow = low(item && item.topic);
+    if (tkLow.indexOf("data sharing") !== -1 || tkLow.indexOf("data availability") !== -1) {
+      declHit = findSectionPara(view, ["declarations", "data availability", "data sharing"], ["data availability", "data sharing", "de-identified", "reasonable request", "repository"]);
+      if (declHit) return pack("auto", declHit.text, ["Data availability statement recorded in Declarations."], declHit.pointer);
+      if (view.declarations && view.declarations.dataAvailability) {
+        return pack("auto", view.declarations.dataAvailability, ["Data availability statement recorded in project declarations."], null);
       }
     }
     pointer = scorePointer(view, item, pack("missing", "", []));
@@ -1894,7 +1975,11 @@
     rob: genericRob,
     analysis: genericAnalysis,
     grade: genericGrade,
-    manuscript: genericManuscript
+    manuscript: genericManuscript,
+    ctri: genericCtri,
+    randomise: genericRandomise,
+    consort: genericConsort,
+    masterchart: genericMasterchart
   };
 
   function eachItem(checklist, fn) {
@@ -1954,7 +2039,7 @@
     if (isPrismaChecklist(checklist) && PRISMA[item.num]) packed = PRISMA[item.num](view, item);
     else if (item.projectField === "manuscript") packed = genericManuscript(view, item);
     else {
-      packed = GENERIC[item.projectField](view);
+      packed = GENERIC[item.projectField](view, item);
       if (packed.status === "missing" && view.manuscript.length) {
         var msItem = {
           num: item.num,
