@@ -216,3 +216,28 @@ body{font-family:var(--ff-sans);font-variant-numeric:tabular-nums lining-nums;-w
 .control-field > label,.control-label-row > .lumi-body-s,.meta-label,.warning-label,.verdict-pill,.compare-table th{font-variant-caps:normal;text-transform:none;letter-spacing:0;font-weight:600;font-size:14px}
 .verdict-pill{border:0;padding:3px 8px}
 .pw-legend{background:transparent;border:0;border-radius:0;padding:2px 12px 0;color:var(--a-ink2)}
+
+/* ---------- tactile controls (owner 2026-12-01): rounder corners, Apple-style continuous curves where the
+   engine supports corner-shape (plain radius elsewhere), and a mild raised 3D surface; selected = pressed in ---------- */
+:root{
+  --pw-r-btn:14px; --pw-r-card:22px;
+  --pw-raise:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(13,29,35,.05),0 1px 1px rgba(13,29,35,.06),0 3px 8px -2px rgba(13,29,35,.12);
+  --pw-press:inset 0 1px 3px rgba(13,29,35,.14);
+}
+.control-deck,.summary-card,.compare-panel,.diagram-panel{border-radius:var(--pw-r-card)}
+.control-deck,.summary-card{box-shadow:0 1px 2px rgba(13,29,35,.05),0 6px 18px -8px rgba(13,29,35,.14)}
+.lumi-segmented-group{border-radius:calc(var(--pw-r-btn) + 4px);box-shadow:var(--pw-press)}
+.lumi-segmented-btn{border-radius:var(--pw-r-btn)}
+.lumi-segmented-btn.is-active,.lumi-segmented-btn[aria-selected="true"]{box-shadow:inset 0 0 0 1.5px var(--a-teal),var(--pw-raise)}
+#compare-toggle,.stage-select,.biomarker-strip .lumi-chip{border-radius:var(--pw-r-btn);box-shadow:var(--pw-raise)}
+#compare-toggle[aria-pressed="true"],.biomarker-strip .lumi-chip.is-active,.biomarker-strip .lumi-chip[aria-checked="true"]{box-shadow:inset 0 0 0 1px var(--a-teal),var(--pw-press)}
+.verdict-pill{border-radius:10px}
+.lumi-segmented-btn,#compare-toggle,.biomarker-strip .lumi-chip{transition:transform 120ms cubic-bezier(.23,1,.32,1),box-shadow 120ms cubic-bezier(.23,1,.32,1)}
+.lumi-segmented-btn:active,#compare-toggle:active,.biomarker-strip .lumi-chip:active{transform:translateY(1px) scale(.985);box-shadow:var(--pw-press)}
+@supports (corner-shape:squircle){
+  .control-deck,.summary-card,.compare-panel,.diagram-panel{corner-shape:squircle;border-radius:calc(var(--pw-r-card) * 1.6)}
+  .lumi-segmented-group,.lumi-segmented-btn,#compare-toggle,.stage-select,.biomarker-strip .lumi-chip,.verdict-pill{corner-shape:squircle;border-radius:calc(var(--pw-r-btn) * 1.6)}
+}
+@media (prefers-reduced-motion:reduce){.lumi-segmented-btn:active,#compare-toggle:active,.biomarker-strip .lumi-chip:active{transform:none}}
+#sum-warning-box{border-radius:var(--pw-r-btn)}
+@supports (corner-shape:squircle){#sum-warning-box{corner-shape:squircle;border-radius:calc(var(--pw-r-btn) * 1.6)}}
