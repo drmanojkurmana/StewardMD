@@ -178,8 +178,10 @@
       h.push('<div style="display:flex;align-items:center;gap:10px;width:100%">');
       h.push('<input type="radio" name="rmdPack" value="' + esc(pack.pack) + '"' + (isSel ? " checked" : "") + '>');
       h.push('<div style="flex:1">');
-      h.push('<div class="rmd-row-title">' + esc(pack.label || (pack.tokens + " tokens")) + '</div>');
-      h.push('<div class="rmd-row-meta">₹' + pack.inr + ' INR · ' + pack.tokens.toLocaleString() + ' tokens</div>');
+      var packTok = Number(pack.tokens || 0);
+      var packInr = Number(pack.inr != null ? pack.inr : (pack.priceInr || 0));
+      h.push('<div class="rmd-row-title">' + esc(pack.label || (packTok + " tokens")) + '</div>');
+      h.push('<div class="rmd-row-meta">₹' + packInr + ' INR · ' + packTok.toLocaleString() + ' tokens</div>');
       h.push('</div></div></label>');
     }
     h.push('</div>');

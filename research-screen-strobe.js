@@ -448,10 +448,15 @@
     s.push(mainBox(yIncl, "Included in study", "(enrolled participants)", d.includedInStudy, "includedInStudy", false));
     s.push(arrow(cx, yIncl + boxH, cx, yComp - 2));
 
-    // 5. Completed follow-up -> Lost to follow-up side box
-    s.push(mainBox(yComp, "Completed follow-up", "(retained to study end)", d.completedFollowUp, "completedFollowUp", false));
+    // 5. Completed follow-up / Index+Reference -> Lost / Inconclusive side box
+    var isDiag = d.studyDesign === "diagnostic";
+    var compLbl = isDiag ? "Index & reference done" : "Completed follow-up";
+    var compSub = isDiag ? "(conclusive test results)" : "(retained to study end)";
+    var lostLbl = isDiag ? "No reference / inconclusive" : "Lost to follow-up";
+    var lostSub = isDiag ? "(missing reference or untraced)" : "(dropped out or untraced)";
+    s.push(mainBox(yComp, compLbl, compSub, d.completedFollowUp, "completedFollowUp", false));
     s.push(arrow(mainX + mainW, yComp + boxH / 2, sideX - 2, yComp + boxH / 2));
-    s.push(sideBox(yComp, lostBoxH, "Lost to follow-up", "(dropped out or untraced)", d.lostToFollowUpTotal, "lostToFollowUpTotal", lostLines));
+    s.push(sideBox(yComp, lostBoxH, lostLbl, lostSub, d.lostToFollowUpTotal, "lostToFollowUpTotal", lostLines));
     s.push(arrow(cx, yComp + boxH, cx, yAna - 2));
 
     // 6. Analysed
@@ -756,8 +761,9 @@
     h.push('<div class="rmd-strobe-group">');
     h.push('<h4>2. Inclusion, follow-up, and analysis</h4>');
     h.push('<div class="rmd-strobe-field"><label for="rmd-sf-included">Included in study (people enrolled in the study)</label><input type="number" min="0" step="1" id="rmd-sf-included" class="rmd-strobe-input" value="' + esc(d.includedInStudy) + '" placeholder="Enter count" /></div>');
-    h.push('<div class="rmd-strobe-field"><label for="rmd-sf-completed">Completed follow-up (participants with complete follow-up data)</label><input type="number" min="0" step="1" id="rmd-sf-completed" class="rmd-strobe-input" value="' + esc(d.completedFollowUp) + '" placeholder="Enter count" /></div>');
-    h.push('<div class="rmd-strobe-field"><label for="rmd-sf-lost">Lost to follow-up (participants who dropped out or could not be traced)</label><input type="number" min="0" step="1" id="rmd-sf-lost" class="rmd-strobe-input" value="' + esc(d.lostToFollowUpTotal) + '" placeholder="Enter count" /></div>');
+    var isDiagForm = d.studyDesign === "diagnostic";
+    h.push('<div class="rmd-strobe-field"><label for="rmd-sf-completed">' + (isDiagForm ? "Index &amp; reference done (conclusive test results)" : "Completed follow-up (participants with complete follow-up data)") + '</label><input type="number" min="0" step="1" id="rmd-sf-completed" class="rmd-strobe-input" value="' + esc(d.completedFollowUp) + '" placeholder="Enter count" /></div>');
+    h.push('<div class="rmd-strobe-field"><label for="rmd-sf-lost">' + (isDiagForm ? "No reference / inconclusive (missing reference standard or untraced)" : "Lost to follow-up (participants who dropped out or could not be traced)") + '</label><input type="number" min="0" step="1" id="rmd-sf-lost" class="rmd-strobe-input" value="' + esc(d.lostToFollowUpTotal) + '" placeholder="Enter count" /></div>');
     h.push(renderReasonsHtml("lost", d.lostToFollowUpReasons));
     h.push('<div class="rmd-strobe-field"><label for="rmd-sf-analysed">Analysed (participants included in the final analysis)</label><input type="number" min="0" step="1" id="rmd-sf-analysed" class="rmd-strobe-input" value="' + esc(d.analysed) + '" placeholder="Enter count" /></div>');
     h.push('</div>');
