@@ -1,26 +1,24 @@
 """tools/mascot/cinema.py: a character's full-screen celebration (a cinematic video on a green screen: camera moves,
-effects fill the frame) -> transparent videos the app overlays on a 5-in-a-row streak and a perfect set.
+effects fill the frame) -> one video the app overlays on the question at 5, 10, 15... in a row.
 Owner 2026-11-29: "Add to Zenitsu power move when 5 bits are correct. Celebrations".
 
-  uv run --with pillow python -I tools/mascot/cinema.py <video.mp4> <out dir> [--scale 0.75] [--wm x0,y0,x1,y1]
+  uv run --with pillow python -I tools/mascot/cinema.py <video.mp4> <out dir> [--scale 1] [--wm x0,y0,x1,y1] [--report]
 
 Keys every frame on greenness (g - max(r, b): clear above 70, solid below 25), unmixes the screen out of soft pixels
-(glows, lightning), despills, paints the generator's watermark box clear, then encodes two files the WebViews play with
-transparency: cinema.webm (VP9 + alpha: Android) and cinema.mp4 (HEVC + alpha, hvc1: iOS). Needs ffmpeg with libvpx-vp9
-and hevc_videotoolbox (macOS)."""
+(glows, lightning), despills, paints the generator's watermark box clear, then writes cinema.mp4: a plain H.264 video
+twice the height, the PREMULTIPLIED colour on top and the alpha as grey below. The app recombines the halves in WebGL
+(prep-mascot-pack.js). Why not a video with its own alpha: HEVC-with-alpha drew an opaque white wall over the question
+on the owner's iPad (2026-12-01); a plain H.264 plays the same on every WebView. Needs ffmpeg with libx264."""
 import argparse, glob, json, os, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageChops, ImageMath
 
 ap = argparse.ArgumentParser()
 ap.add_argument("video"); ap.add_argument("out")
-# owner 2026-12-01 "increase quality": the video's own pixels (scale 1) and a high-quality encode by default
 ap.add_argument("--scale", type=float, default=1.0); ap.add_argument("--wm", default="570,1130,630,1190")
-# the generator's own video is ~5 Mbps: more than its bitrate adds size, not detail (owner: quality, size kept low)
-# chosen 2026-12-01 by eye on the lightning edges: 6 Mbps went blocky round the glows; 9 Mbps holds them
-ap.add_argument("--crf", default="27"); ap.add_argument("--kbps", default="9000"); ap.add_argument("--q", default="58"); ap.add_argument("--report", action="store_true")
+ap.add_argument("--crf", default="20"); ap.add_argument("--report", action="store_true")
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
-tmp = tempfile.mkdtemp(); src, key = os.path.join(tmp, "s"), os.path.join(tmp, "k"); os.makedirs(src); os.makedirs(key)
+tmp = tempfile.mkdtemp(); src, key, stk = os.path.join(tmp, "s"), os.path.join(tmp, "k"), os.path.join(tmp, "st"); os.makedirs(src); os.makedirs(key); os.makedirs(stk)
 subprocess.run(["ffmpeg", "-v", "error", "-i", a.video, "-an", os.path.join(src, "%04d.png")], check=True)
 wm = [int(v) for v in a.wm.split(",")]
 fs = sorted(glob.glob(os.path.join(src, "*.png")))
@@ -42,25 +40,31 @@ for f in fs:
     o = Image.merge("RGBA", (R2, G2, B2, A))
     if a.scale != 1: o = o.resize((round(o.width * a.scale / 2) * 2, round(o.height * a.scale / 2) * 2), Image.LANCZOS)
     o.save(os.path.join(key, os.path.basename(f)))
+    # the stacked frame: premultiplied colour (clear = black, so edges never fringe) over the alpha as grey
+    pm = Image.merge("RGB", [ImageChops.multiply(ch, o.getchannel("A")) for ch in o.convert("RGB").split()])
+    st = Image.new("RGB", (o.width, o.height * 2)); st.paste(pm, (0, 0)); st.paste(o.getchannel("A").convert("RGB"), (0, o.height))
+    st.save(os.path.join(stk, os.path.basename(f)))
 first = Image.open(os.path.join(key, os.path.basename(fs[0])))
-pat = os.path.join(key, "%04d.png")
-webm, mp4 = os.path.join(a.out, "cinema.webm"), os.path.join(a.out, "cinema.mp4")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-i", pat, "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p",
-                "-crf", a.crf, "-b:v", a.kbps + "k", "-row-mt", "1", "-auto-alt-ref", "0", webm], check=True)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-i", pat, "-c:v", "hevc_videotoolbox", "-alpha_quality", "0.9",
-                "-q:v", a.q, "-allow_sw", "1", "-tag:v", "hvc1", "-pix_fmt", "bgra", "-movflags", "+faststart", mp4], check=True)
-meta = {"w": first.width, "h": first.height, "frames": len(fs), "fps": 24, "webm": os.path.getsize(webm), "mp4": os.path.getsize(mp4)}
+mp4 = os.path.join(a.out, "cinema.mp4")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-i", os.path.join(stk, "%04d.png"), "-c:v", "libx264", "-preset", "slow",
+                "-crf", a.crf, "-pix_fmt", "yuv420p", "-profile:v", "high", "-tune", "film", "-movflags", "+faststart", mp4], check=True)
+meta = {"w": first.width, "h": first.height, "frames": len(fs), "fps": 24, "stacked": True, "bytes": os.path.getsize(mp4)}
 if a.report:
-    # SSIM of the decoded VP9 (alpha too) against the keyed frames, both laid on the app background, as pack.py does
+    # SSIM of what the app shows (decoded halves recombined, on the app background) against the keyed frames
     dec = os.path.join(tmp, "d"); os.makedirs(dec)
-    subprocess.run(["ffmpeg", "-v", "error", "-c:v", "libvpx-vp9", "-i", webm, os.path.join(dec, "%04d.png")], check=True)
-    def flat(src, dst):
-        for f in sorted(glob.glob(os.path.join(src, "*.png"))):
-            im = Image.open(f).convert("RGBA"); bg = Image.new("RGBA", im.size, (7, 19, 24, 255)); bg.alpha_composite(im); bg.convert("RGB").save(os.path.join(dst, os.path.basename(f)))
-    fa, fb = os.path.join(tmp, "fa"), os.path.join(tmp, "fb"); os.makedirs(fa); os.makedirs(fb); flat(key, fa); flat(dec, fb)
+    subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, os.path.join(dec, "%04d.png")], check=True)
+    fa, fb = os.path.join(tmp, "fa"), os.path.join(tmp, "fb"); os.makedirs(fa); os.makedirs(fb)
+    for f in sorted(glob.glob(os.path.join(key, "*.png"))):
+        n = os.path.basename(f); im = Image.open(f).convert("RGBA"); bg = Image.new("RGBA", im.size, (7, 19, 24, 255)); bg.alpha_composite(im); bg.convert("RGB").save(os.path.join(fa, n))
+        d = Image.open(os.path.join(dec, n)).convert("RGB"); w, h = d.width, d.height // 2
+        col, al = d.crop((0, 0, w, h)), d.crop((0, h, w, 2 * h)).convert("L")
+        # premultiplied over the background: C = P + (1 - a) * B
+        inv = al.point(lambda v: 255 - v); bgc = Image.new("RGB", (w, h), (7, 19, 24))
+        out = ImageChops.add(col, Image.merge("RGB", [ImageChops.multiply(c, inv) for c in bgc.split()]))
+        out.save(os.path.join(fb, n))
     r = subprocess.run(["ffmpeg", "-v", "info", "-framerate", "24", "-i", os.path.join(fa, "%04d.png"), "-framerate", "24", "-i", os.path.join(fb, "%04d.png"),
                         "-lavfi", "[0][1]ssim", "-f", "null", "-"], capture_output=True, text=True).stderr
-    meta["ssim_webm"] = float([l for l in r.splitlines() if "SSIM" in l][-1].split("All:")[1].split()[0])
+    meta["ssim"] = float([l for l in r.splitlines() if "SSIM" in l][-1].split("All:")[1].split()[0])
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from beats import beats as find_beats
 meta["beats"] = find_beats(a.video)   # the strikes, for the haptics (tools/mascot/beats.py)
