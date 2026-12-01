@@ -79,3 +79,13 @@ test("which celebration plays at n in a row: every 5 the next film, round and ro
   assert.equal(P.pickFilm([{ file: "only" }], 15).file, "only");
   assert.equal(P.pickFilm([], 5), null);
 });
+
+test("never two celebrations at once; 'You are the boss' only in a boss fight (owner 2026-12-01)", () => {
+  const src = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
+  const prep = src("prep.js"), pack = src("prep-mascot-pack.js");
+  const pc = prep.slice(prep.indexOf("function perfectCele"), prep.indexOf("function tstatHtml"));
+  assert.doesNotMatch(pc, /SMD_BOSS_CELE/, "a set never plays the boss celebration");
+  assert.match(pc, /if \(r\.bossSid\) return;/, "a boss fight keeps its own win celebration only");
+  assert.match(pc, /PREP_MASCOT_PACK\.celebrating\(\)\) return setTimeout\(go, 400\)/, "the card waits for the buddy's film");
+  assert.match(pack, /if \(CEL \|\| otherCele\(\)\) return true;/, "the film never starts over another celebration");
+});

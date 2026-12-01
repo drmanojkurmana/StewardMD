@@ -194,8 +194,14 @@
      another call is a no-op that returns true, so one streak never plays twice. A tap skips it. */
   var CEL = null;
   function reducedMotion() { try { return !!(G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
+  // another full-screen celebration on screen (the boss win, a milestone card): never two at once (owner 2026-12-01)
+  function otherCele() {
+    try { if (G.SMD_BOSS_CELE && G.SMD_BOSS_CELE._active && G.SMD_BOSS_CELE._active()) return true; } catch (e) {}
+    try { var st = G.SMD_CELEBRATE && G.SMD_CELEBRATE._state && G.SMD_CELEBRATE._state(); if (st && st.showing) return true; } catch (e) {}
+    return false;
+  }
   function celebrate(n, reduce) {
-    if (CEL) return true;
+    if (CEL || otherCele()) return true;   // true: the caller adds nothing either
     if (reduce || reducedMotion() || lsGet("smd_prep_buddy") === "0" || !canStore()) return false;
     var id = current(), r = PACKS[id] && rec(id);
     var fm = r && r.films && pickFilm(r.films, n || 5);

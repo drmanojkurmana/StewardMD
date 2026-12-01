@@ -3416,8 +3416,15 @@
       var n = r.items.length; if (n < 5 || r.perfectDone) return;
       for (var i = 0; i < n; i++) if (r.ans[i] !== r.items[i].a) return;
       r.perfectDone = true;
-      var o = { eyebrow: "100% correct", title: "You are the boss", detail: n + " of " + n + " right" + (r.title ? " · " + String(r.title).replace(/<[^>]*>/g, "") : ""), key: "prepperfect:" + (r.t0 || Date.now()) };
-      setTimeout(function () { if (G.SMD_BOSS_CELE) G.SMD_BOSS_CELE.play(o); else if (G.SMD_CELEBRATE) G.SMD_CELEBRATE.show({ title: "100% correct", detail: o.detail, key: o.key, big: true }); }, 350);
+      var detail = n + " of " + n + " right" + (r.title ? " · " + String(r.title).replace(/<[^>]*>/g, "") : ""), key = "prepperfect:" + (r.t0 || Date.now());
+      // "You are the boss" only in a boss fight, which has its own win celebration (prep-play.js); a set gets the card.
+      // Never two at once (owner 2026-12-01): it waits for the study buddy's film to finish.
+      if (r.bossSid) return;
+      var go = function () {
+        if (G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.celebrating && G.PREP_MASCOT_PACK.celebrating()) return setTimeout(go, 400);
+        if (G.SMD_CELEBRATE) G.SMD_CELEBRATE.show({ title: "100% correct", detail: detail, key: key, big: true });
+      };
+      setTimeout(go, 350);
     } catch (e) {}
   }
   // Timer box (2026-10-10): the time a question took on average and how many ran out, when the set had a clock per question.

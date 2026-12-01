@@ -1,9 +1,9 @@
-/* node test/webkit-stack-check.mjs <film.mp4> [--browser Safari]: serves test/webkit-stack-check.html with the film,
+/* node test/webkit-stack-check.mjs <film.mp4> [w=720&h=1280] [--browser Safari | --sim]: serves test/webkit-stack-check.html with the film,
  * opens it in Safari (WebKit, the iPad's engine) and prints what the page measured: how much of the film is clear
  * (alpha 0), solid, and opaque white (the iPad bug was a white wall). Exit 1 if it is not transparent. */
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { execFile } from "node:child_process";
 const film = process.argv[2], root = path.dirname(new URL(import.meta.url).pathname) + "/..";
-const browser = process.argv.includes("--browser") ? process.argv[process.argv.indexOf("--browser") + 1] : "Safari";
+const browser = process.argv.includes("--sim") ? "iOS Simulator Safari" : process.argv.includes("--browser") ? process.argv[process.argv.indexOf("--browser") + 1] : "Safari";
 const types = { ".html": "text/html", ".js": "text/javascript", ".mp4": "video/mp4" };
 const srv = http.createServer((q, r) => {
   if (q.method === "POST" && q.url === "/result") { let b = ""; q.on("data", (d) => (b += d)); q.on("end", () => { r.end("ok"); done(JSON.parse(b)); }); return; }
@@ -26,6 +26,7 @@ function done(o) {
 }
 srv.listen(0, () => {
   const url = `http://localhost:${srv.address().port}/?` + (process.argv.find((x) => /^w=\d+&h=\d+$/.test(x)) || "w=720&h=1280");
-  execFile("open", ["-a", browser, url]);
+  // --sim: the booted iOS Simulator's Safari (iOS WebKit, as on the iPad), else the Mac's Safari
+  if (process.argv.includes("--sim")) execFile("xcrun", ["simctl", "openurl", "booted", url]); else execFile("open", ["-a", browser, url]);
   timer = setTimeout(() => { console.log("FAIL no result from " + browser + " in 40 s"); process.exit(1); }, 40000);
 });
