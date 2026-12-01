@@ -2000,7 +2000,19 @@
       "#researchMD .rmd-tab-done { color: var(--rmd-acc); opacity: 1; }",
       "#researchMD .rmd-tab-later { color: var(--rmd-mut); opacity: 1; }",
       "#researchMD .rmd-tab-more { font-weight: 600; }",
+      "#researchMD .rmd-tab-stepback { color: var(--rmd-acc); font-weight: 600; }",
       "#researchMD .rmd-shell-tabs-more { padding-top: 0; }",
+      "#researchMD .rmd-more-search { padding: 0 14px 6px; display: flex; align-items: center; gap: 8px; }",
+      "#researchMD .rmd-more-search-input { width: 100%; max-width: 420px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 400 13.5px var(--rmd-f); box-sizing: border-box; }",
+      "#researchMD .rmd-proj-progress { padding: 0 14px 8px; display: flex; flex-direction: column; gap: 5px; }",
+      "#researchMD .rmd-proj-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
+      "#researchMD .rmd-proj-progress-txt { font: 500 12px var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-proj-progress-txt strong { color: var(--rmd-ink); font-weight: 600; }",
+      "#researchMD .rmd-proj-next { border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-acc); font: 600 12.5px var(--rmd-f); border-radius: 999px; padding: 0 12px; min-height: 44px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; touch-action: manipulation; white-space: nowrap; }",
+      "#researchMD .rmd-proj-next:hover { border-color: var(--rmd-acc); }",
+      "#researchMD .rmd-proj-bar { width: 100%; height: 4px; border-radius: 999px; background: var(--rmd-line); overflow: hidden; }",
+      "#researchMD .rmd-proj-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--rmd-acc); transition: width 180ms ease; }",
+      "@media (min-width: 768px) { #researchMD .rmd-more-search, #researchMD .rmd-proj-progress { padding-left: 24px; padding-right: 24px; } }",
       "#researchMD #rmdHelpWrap { padding: 0 16px; }",
       "#researchMD #rmdHelpWrap:empty { padding: 0; }",
       "#researchMD .rmd-help-card { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 8px 12px; margin: 8px 0; font: 400 13px var(--rmd-f); color: var(--rmd-ink); }",
@@ -2496,6 +2508,9 @@
         if (journey[ji] === currentScreen) curIdx = ji;
       }
       h.push('<nav class="rmd-shell-tabs" aria-label="Research screens">');
+      if (navStack.length > 0) {
+        h.push('<button type="button" class="rmd-tab rmd-tab-stepback" data-rmd-action="step-back" aria-label="Go back to previous step">&lt; Back</button>');
+      }
       for (var t = 0; t < journey.length; t++) {
         var name = journey[t];
         var active = currentScreen === name;
@@ -2508,24 +2523,28 @@
       h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-expanded="' + (moreOpen ? "true" : "false") + '">More</button>');
       h.push('</nav>');
       if (moreOpen) {
-        var moreTabs = [];
-        if (studyKey(proj) === "rct") moreTabs.push("consort");
-        if (isObservationalDesign(proj)) moreTabs.push("strobe");
-        if (journey.indexOf("iec") < 0 && (isObservationalDesign(proj) || String((proj && proj.studyType) || "").toLowerCase().indexOf("master chart") >= 0)) {
-          moreTabs.push("iec");
-        }
-        for (var a = 0; a < ADVANCED_TABS.length; a++) moreTabs.push(ADVANCED_TABS[a]);
-        h.push('<nav class="rmd-shell-tabs rmd-shell-tabs-more" aria-label="More tools">');
-        for (var mt = 0; mt < moreTabs.length; mt++) {
-          var aName = moreTabs[mt];
-          var aActive = currentScreen === aName;
-          var aPill = PILL_LABELS[aName] || TAB_LABELS[aName] || aName;
-          var aFull = TAB_LABELS[aName] || aName;
-          var aAttr = aPill !== aFull ? ' aria-label="' + esc(aFull) + '"' : '';
-          h.push('<button type="button" class="rmd-tab' + (aActive ? ' rmd-tab-active' : '') + '" data-rmd-tab="' + aName + '"' + (aActive ? ' aria-current="page"' : '') + aAttr + '>' + esc(aPill) + '</button>');
-        }
+        h.push('<div class="rmd-more-search"><input type="search" class="rmd-more-search-input" data-rmd="feature-search" value="' + esc(featureQuery || "") + '" placeholder="Find any screen or tool (e.g. bias, journal, consort)" aria-label="Search ResearchMD screens and tools" autocomplete="off" /></div>');
+        h.push('<nav class="rmd-shell-tabs rmd-shell-tabs-more" data-rmd="more-results" aria-label="More tools">');
+        h.push(renderMoreTabButtons(proj, journey, featureQuery));
         h.push('</nav>');
       }
+      var pct = journey.length ? Math.round(((curIdx >= 0 ? curIdx + 1 : 0) / journey.length) * 100) : 0;
+      var curLabel = TAB_LABELS[currentScreen] || currentScreen;
+      var nextScreen = (curIdx >= 0 && curIdx + 1 < journey.length) ? journey[curIdx + 1] : "";
+      var nextLabel = nextScreen ? (TAB_LABELS[nextScreen] || nextScreen) : "";
+      h.push('<div class="rmd-proj-progress" data-rmd="proj-progress">');
+      h.push('  <div class="rmd-proj-progress-row">');
+      if (curIdx >= 0) {
+        h.push('    <span class="rmd-proj-progress-txt">Step <strong>' + (curIdx + 1) + '</strong> of <strong>' + journey.length + '</strong>: ' + esc(curLabel) + ' (' + pct + '%)</span>');
+      } else {
+        h.push('    <span class="rmd-proj-progress-txt">Tool: <strong>' + esc(curLabel) + '</strong></span>');
+      }
+      if (nextLabel) {
+        h.push('    <button type="button" class="rmd-proj-next" data-rmd-action="next-step">Next: ' + esc(nextLabel) + ' &gt;</button>');
+      }
+      h.push('  </div>');
+      h.push('  <div class="rmd-proj-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>');
+      h.push('</div>');
     }
 
     h.push('<div id="rmdHelpWrap"></div>');
@@ -2572,13 +2591,30 @@
       };
     }
 
-    var tabBtns = root.querySelectorAll("[data-rmd-tab]");
-    for (var i = 0; i < tabBtns.length; i++) {
-      tabBtns[i].onclick = function () {
-        var name = this.getAttribute("data-rmd-tab");
-        if (name && name !== currentScreen) {
-          moreOpen = false;
-          navigate(name, {});
+    function bindTabButtons(scopeEl) {
+      var btns = (scopeEl || root).querySelectorAll("[data-rmd-tab]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].onclick = function () {
+          var name = this.getAttribute("data-rmd-tab");
+          if (name && name !== currentScreen) {
+            moreOpen = false;
+            featureQuery = "";
+            navigate(name, {});
+          }
+        };
+      }
+    }
+    bindTabButtons(root);
+
+    var searchInp = root.querySelector('[data-rmd="feature-search"]');
+    if (searchInp) {
+      searchInp.oninput = function () {
+        featureQuery = String(this.value || "");
+        var resultsNav = root.querySelector('[data-rmd="more-results"]');
+        if (resultsNav) {
+          var proj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+          resultsNav.innerHTML = renderMoreTabButtons(proj, journeyFor(proj), featureQuery);
+          bindTabButtons(resultsNav);
         }
       };
     }
@@ -2641,6 +2677,125 @@
     thesis: 1, "thesis-auto": 1, "thesis-type": 1, "thesis-journal": 1, "thesis-draft": 1, "thesis-tables": 1, "thesis-refs": 1
   };
   var moreOpen = false;
+  var featureQuery = "";
+  var RESUME_KEY = "smd_rmd_last_screen_v1";
+  var FEATURE_KEYWORDS = {
+    topic: "topic finder idea thesis title picos pubmed",
+    timeline: "timeline schedule months synopsis ethics",
+    plan: "plan sample size power ctri consent ethics",
+    studies: "studies included papers add import",
+    protocol: "protocol prospero lock version pico",
+    search: "search pubmed europe pmc trials literature",
+    screening: "screen title abstract vote",
+    conflicts: "conflicts resolve disagreement",
+    prisma: "prisma flow diagram excluded",
+    pdf: "pdf full text upload extract",
+    extract: "extract table numbers quotes",
+    rob: "risk of bias rob2 robins quality",
+    data: "data table dictionary variables",
+    run: "run meta analysis forest baujat funnel heterogeneity",
+    grade: "grade certainty evidence summary of findings",
+    manuscript: "draft manuscript paper write humanize short balanced detailed journal",
+    checklist: "checklist reporting consort strobe stard prisma care srqr",
+    ready: "submit package export docx word cover letter",
+    masterchart: "master chart csv excel table 1 roc survival chi square",
+    casefile: "case file patient timeline history lab",
+    novelty: "novelty prior reports literature check",
+    iec: "ethics committee iec consent pis icf",
+    images: "images figures anonymize consent",
+    consort: "consort 2025 participant flow trial",
+    strobe: "strobe stard participant flow diagram",
+    journals: "journals match predictor impact factor",
+    templates: "templates study design guide",
+    credits: "credits wallet balance top up",
+    institution: "institution seat invoice",
+    sources: "data sources databases",
+    ipd: "ipd individual patient data",
+    thesis: "thesis to journal paper",
+    "read-study": "read study doi pmid paper card"
+  };
+
+  function isScreenAllowedForSearch(name, proj) {
+    if (!name || name === "projects" || name === "start" || name === "pubconsent") return false;
+    if (name === "strobe" && studyKey(proj) === "rct") return false;
+    return true;
+  }
+
+  function defaultMoreTabsFor(proj, journey) {
+    var moreTabs = [];
+    if (studyKey(proj) === "rct") moreTabs.push("consort");
+    if (isObservationalDesign(proj)) moreTabs.push("strobe");
+    if (journey.indexOf("iec") < 0 && (isObservationalDesign(proj) || String((proj && proj.studyType) || "").toLowerCase().indexOf("master chart") >= 0)) {
+      moreTabs.push("iec");
+    }
+    for (var a = 0; a < ADVANCED_TABS.length; a++) moreTabs.push(ADVANCED_TABS[a]);
+    return moreTabs;
+  }
+
+  function renderMoreTabButtons(proj, journey, query) {
+    var q = String(query || "").trim().toLowerCase();
+    var list = [];
+    var seen = {};
+    if (!q) {
+      list = defaultMoreTabsFor(proj, journey);
+    } else {
+      var pool = [].concat(journey || [], defaultMoreTabsFor(proj, journey), Object.keys(TAB_LABELS));
+      for (var p = 0; p < pool.length; p++) {
+        var nm = pool[p];
+        if (seen[nm] || !isScreenAllowedForSearch(nm, proj)) continue;
+        seen[nm] = 1;
+        var hay = (nm + " " + (TAB_LABELS[nm] || "") + " " + (PILL_LABELS[nm] || "") + " " + (FEATURE_KEYWORDS[nm] || "")).toLowerCase();
+        if (hay.indexOf(q) >= 0) list.push(nm);
+      }
+    }
+    if (!list.length) {
+      return '<span class="rmd-muted" style="padding:10px 6px;font-size:13px">No matching screen found</span>';
+    }
+    var out = [];
+    for (var mt = 0; mt < list.length; mt++) {
+      var aName = list[mt];
+      var aActive = currentScreen === aName;
+      var aPill = PILL_LABELS[aName] || TAB_LABELS[aName] || aName;
+      var aFull = TAB_LABELS[aName] || aName;
+      var aAttr = aPill !== aFull ? ' aria-label="' + esc(aFull) + '"' : '';
+      out.push('<button type="button" class="rmd-tab' + (aActive ? ' rmd-tab-active' : '') + '" data-rmd-tab="' + aName + '"' + (aActive ? ' aria-current="page"' : '') + aAttr + '>' + esc(aPill) + '</button>');
+    }
+    return out.join("\n");
+  }
+
+  function readResumeMap() {
+    try {
+      if (!G.localStorage) return {};
+      var raw = G.localStorage.getItem(RESUME_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveResumeScreen(projectId, screenName) {
+    if (!projectId || !screenName) return;
+    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent") return;
+    try {
+      if (!G.localStorage) return;
+      var map = readResumeMap();
+      map[String(projectId)] = String(screenName);
+      G.localStorage.setItem(RESUME_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function getResumeScreen(proj) {
+    if (!proj) return "";
+    var pid = proj.id || proj.serverId;
+    if (!pid) return "";
+    var map = readResumeMap();
+    var saved = map[String(pid)] || (proj.serverId ? map[String(proj.serverId)] : "");
+    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent") return "";
+    if (saved === "strobe" && studyKey(proj) === "rct") return "";
+    if (SMD.screens && !SMD.screens[saved]) return "";
+    return saved;
+  }
+
   var accountSaveNotice = "";
 
   var PILL_LABELS = {
@@ -3515,7 +3670,32 @@
       navigate(currentScreen, {}, true);
     } else if (act === "toggle-more") {
       moreOpen = !moreOpen;
+      if (!moreOpen) featureQuery = "";
       navigate(currentScreen, {}, true);
+    } else if (act === "step-back") {
+      var prevStep = null;
+      while (navStack.length > 0) {
+        var cand = navStack.pop();
+        if (cand && cand.screen && cand.screen !== currentScreen) {
+          prevStep = cand;
+          break;
+        }
+      }
+      moreOpen = false;
+      featureQuery = "";
+      if (prevStep) navigate(prevStep.screen, prevStep.params || {}, true);
+      else navigate("projects", {}, true);
+    } else if (act === "next-step") {
+      var curProjNext = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
+      var jNext = journeyFor(curProjNext);
+      for (var ni = 0; ni < jNext.length; ni++) {
+        if (jNext[ni] === currentScreen && ni + 1 < jNext.length) {
+          moreOpen = false;
+          featureQuery = "";
+          navigate(jNext[ni + 1], {});
+          break;
+        }
+      }
     } else if (act === "help-next") {
       var sel = el.getAttribute("data-help-sel");
       var fb = el.getAttribute("data-help-fallback");
@@ -4125,11 +4305,13 @@
     if (screenName === "projects" || screenName === "start") {
       if (screenName === "projects") navStack = [];
       moreOpen = false;
+      featureQuery = "";
     } else if (!isBack && currentScreen && currentScreen !== screenName) {
       navStack.push({ screen: currentScreen, params: {} });
     }
     currentScreen = screenName;
     var activeForNav = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+    if (activeForNav && activeForNav.id) saveResumeScreen(activeForNav.id, screenName);
     if (ADVANCED_SCREENS[screenName] || (screenName === "strobe" && isObservationalDesign(activeForNav))) moreOpen = true;
     renderShell();
 
@@ -4297,14 +4479,15 @@
     if (opts && opts.projectId && SMD.store) {
       SMD.store.setActiveProject(opts.projectId);
       var actProj = SMD.store.getActiveProject ? SMD.store.getActiveProject() : SMD.store.getProject(opts.projectId);
-      currentScreen = journeyFor(actProj)[0] || "studies";
+      currentScreen = (!opts.resetToFirst && getResumeScreen(actProj)) || journeyFor(actProj)[0] || "studies";
     } else if (opts && opts.screen) {
       currentScreen = opts.screen;
     } else {
       var curProj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
-      currentScreen = curProj ? (journeyFor(curProj)[0] || "studies") : "projects";
+      currentScreen = curProj ? (getResumeScreen(curProj) || journeyFor(curProj)[0] || "studies") : "projects";
     }
     navStack = [];
+    featureQuery = "";
 
     renderShell();
     if (root) {
@@ -4368,7 +4551,8 @@
     closeSyncSheet: closeSyncSheet,
     getSyncBadgeHtml: getSyncBadgeHtml,
     updateSyncBadge: updateSyncBadge,
-    isObservationalDesign: isObservationalDesign
+    isObservationalDesign: isObservationalDesign,
+    getResumeScreen: getResumeScreen
   };
 
   for (var k in SHELL) {

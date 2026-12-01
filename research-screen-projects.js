@@ -600,7 +600,8 @@
         if (pid) {
           store.setActiveProject(pid);
           var openProj = store.getProject ? store.getProject(pid) : null;
-          var firstScreen = (SMD.journeyFor ? SMD.journeyFor(openProj)[0] : "studies") || "studies";
+          var resumeScreen = SMD.getResumeScreen ? SMD.getResumeScreen(openProj) : "";
+          var firstScreen = resumeScreen || (SMD.journeyFor ? SMD.journeyFor(openProj)[0] : "studies") || "studies";
           if (SMD.navigate) SMD.navigate(firstScreen, { projectId: pid });
         }
       };

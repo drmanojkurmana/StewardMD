@@ -37,8 +37,11 @@ const ALIASES = {
 };
 
 export function resolveChecklistId(id) {
-  if (BY_ID[id]) return id;
-  const alias = ALIASES[id];
+  const raw = String(id || "").trim();
+  const norm = raw.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (BY_ID[raw]) return raw;
+  if (BY_ID[norm]) return norm;
+  const alias = ALIASES[raw] || ALIASES[norm];
   return alias && BY_ID[alias] ? alias : null;
 }
 
