@@ -1988,9 +1988,9 @@
       "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
       "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-step-banner { padding: 6px 10px; font-size: 12.5px; }",
+      "  #researchMD .rmd-step-banner { padding: 6px 10px; font-size: 12px; }",
       "  #researchMD .rmd-step-line { flex-wrap: nowrap; gap: 6px; }",
-      "  #researchMD .rmd-step-text { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+      "  #researchMD .rmd-step-text { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
       "  #researchMD .rmd-step-next { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; font-size: 12px; min-height: 44px; }",
       "  #researchMD .rmd-step-how { font-size: 12px; min-height: 44px; padding: 6px 6px; }",
       "  #researchMD .rmd-step-dismiss { min-height: 44px; min-width: 44px; }",
@@ -2509,6 +2509,7 @@
       h.push('</nav>');
       if (moreOpen) {
         var moreTabs = [];
+        if (studyKey(proj) === "rct") moreTabs.push("consort");
         if (isObservationalDesign(proj)) moreTabs.push("strobe");
         if (journey.indexOf("iec") < 0 && (isObservationalDesign(proj) || String((proj && proj.studyType) || "").toLowerCase().indexOf("master chart") >= 0)) {
           moreTabs.push("iec");

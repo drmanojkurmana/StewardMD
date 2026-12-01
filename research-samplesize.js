@@ -136,7 +136,7 @@
     var totalWithDropoutCc = nWithDropoutCc + n2WithDropoutCc;
 
     /* Synopsis paragraph */
-    var outcomeLabel = opts.outcome || "a complication rate";
+    var outcomeLabel = opts.outcome || "an outcome rate";
     var g1Label = opts.group1 ? "with " + opts.group1 : "in Group 1";
     var g2Label = opts.group2 ? "with " + opts.group2 : "in Group 2";
     if (opts.group1 && !opts.group2) g2Label = "with Control";
