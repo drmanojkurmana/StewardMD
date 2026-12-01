@@ -377,7 +377,16 @@ describe("format check route", { concurrency: false, skip: SKIP }, () => {
       const xsCheck = await call(env, "GET", "v1/projects/" + xsPid + "/format-check?journal=bmj_open", "tok-alice");
       assert.equal(xsCheck.http, 200, JSON.stringify(xsCheck));
       assert.equal(byId(xsCheck.checks, "required_sections").status, "pass", st + ": " + JSON.stringify(xsCheck.checks));
-      assert.match(byId(xsCheck.checks, "reporting_checklist").detail, /STROBE/);
+      assert.match(byId(crCheck.checks, "reporting_checklist").detail, /CARE/);
+
+      // Approving an auto-filled checklist writes checklist_approval; formatCheck must count it as 100% complete
+      if (st === "Cross-Sectional Survey") {
+        sql(env).prepare("INSERT INTO research_checklist_manual (project_id,guideline_id,item_num,text,updated_by,updated_ts) VALUES (?,'strobe','checklist_approval',?,'u-alice',?)")
+          .run(xsPid, JSON.stringify({ approved: true, at: "2026-12-01T00:00:00Z" }), now);
+        const xsApproved = await call(env, "GET", "v1/projects/" + xsPid + "/format-check?journal=bmj_open", "tok-alice");
+        assert.equal(byId(xsApproved.checks, "reporting_checklist").status, "pass", "Approved STROBE checklist passes format check");
+        assert.match(byId(xsApproved.checks, "reporting_checklist").detail, /100% complete/);
+      }
     }
   });
 });

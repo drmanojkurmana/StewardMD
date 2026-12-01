@@ -384,3 +384,36 @@ test("characteristicsTable: returns columns, rows, and RFC 4180 toCsv() with pro
   // 4. Clean field without special chars: "Cohort" should not require extra escaping
   assert.match(csv, /Cohort/);
 });
+
+test("kmSvg widens legend without truncating clinical group labels and avoids high curves", () => {
+  const svg = PLOTS.kmSvg({
+    groups: [
+      {
+        name: "Adequate (>=20%)",
+        n: 144,
+        nEvents: 20,
+        steps: [
+          { t: 0, survival: 1.0, atRisk: 144, censored: 0 },
+          { t: 28, survival: 0.86, atRisk: 118, censored: 5 }
+        ]
+      },
+      {
+        name: "Low (<20%)",
+        n: 96,
+        nEvents: 47,
+        steps: [
+          { t: 0, survival: 1.0, atRisk: 96, censored: 0 },
+          { t: 28, survival: 0.51, atRisk: 46, censored: 3 }
+        ]
+      }
+    ]
+  }, { timeLabel: "Follow-up (days)" });
+  assert.match(svg, /Adequate \(&gt;=20%\) \(n=144, 20 ev\)/, "Full clinical label should fit in KM legend");
+  assert.doesNotMatch(svg, /Adequate \(&gt;=20%\) \(n=144, 20\.\.\./, "Legend label must not truncate at 30 chars");
+  // Curves remain >= 0.51 so legend should be placed in bottom-left (x=152, below mid-y)
+  const rect = svg.match(/<rect x="(\d+)" y="(\d+)" width="(\d+)"/);
+  assert.ok(rect, "Legend rect present");
+  assert.equal(rect[1], "152", "Legend moves to bottom-left when all survival curves remain >= 0.42");
+  assert.ok(Number(rect[3]) > 220, "Legend box widens dynamically to accommodate label");
+});
+

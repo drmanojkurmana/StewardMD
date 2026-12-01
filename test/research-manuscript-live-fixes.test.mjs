@@ -84,3 +84,28 @@ describe("BUG-12: phone manuscript action bar wraps instead of scrolling away", 
     assert.match(src, /\.rmd-man-actions \.rmd-btn \{[^}]*max-width: 100%/, "buttons stay inside the viewport");
   });
 });
+
+describe("Phase 7 cohort fixes: uncited claims, masterchart meta count, and instant loading", () => {
+  let env;
+  beforeEach(() => { env = boot(); });
+
+  test("findUncitedClaims ignores own-study sentences with multi-word design adjectives", () => {
+    const claims = env.screens.manuscript._findUncitedClaims(
+      "The present prospective cohort study examined the association between six-hour serum lactate clearance and 28-day mortality among adults with sepsis. Previous cohorts reported higher mortality in sepsis.",
+      "introduction"
+    );
+    assert.equal(claims.length, 1, "only prior-literature claim flagged");
+    assert.match(claims[0].sentence, /Previous cohorts/);
+  });
+
+  test("summarizeMasterChartMeta counts analysed variables excluding id/date columns", () => {
+    const meta = env.screens.manuscript._summarizeMasterChartMeta({
+      columns: ["Study ID", "Age", "Outcome"],
+      rows: [["S1", 50, 1], ["S2", 60, 0]],
+      types: { "Study ID": "id", Age: "numeric", Outcome: "binary" }
+    });
+    assert.equal(meta.columnCount, 2);
+    assert.equal(meta.excludedIdColumns, 1);
+    assert.equal(meta.variables.length, 2);
+  });
+});
