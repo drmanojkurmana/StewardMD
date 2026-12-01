@@ -111,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of breast cyst."
+    },
+    {
+      "id": "breast_cyst-fibrocystic-breast-change-breast-cyst-total-management-nccn-acog-abs-uk-2024",
+      "title": "Fibrocystic Breast Change & Breast Cyst Total Management (NCCN / ACOG / ABS UK 2024)",
+      "page": "/kb/pathways/fibrocystic-breast-change-breast-cyst-total-management-nccn-acog-abs-uk-2024.html"
     }
   ],
   "tables": [
@@ -166,14 +171,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in breast cyst",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Breast ultrasound", "cells": [{"text": "Simple, complicated or complex classification; guides management"}], "cite": "c1"},
-        {"parameter": "Mammography", "cells": [{"text": "Triple assessment in the appropriate age group"}], "cite": "c1"},
-        {"parameter": "Needle aspiration", "cells": [{"text": "Diagnostic and therapeutic for tense or symptomatic cysts"}], "cite": "c1"},
-        {"parameter": "Cytology of aspirate", "cells": [{"text": "Only when blood-stained"}], "cite": "c1"},
-        {"parameter": "Image-guided core biopsy", "cells": [{"text": "Any solid or complex component"}], "cite": "c1"},
-        {"parameter": "Post-aspiration ultrasound", "cells": [{"text": "Confirms resolution"}], "cite": "c1"}
+        {
+          "parameter": "Breast ultrasound",
+          "cells": [
+            {
+              "text": "Simple, complicated or complex classification; guides management"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mammography",
+          "cells": [
+            {
+              "text": "Triple assessment in the appropriate age group"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Needle aspiration",
+          "cells": [
+            {
+              "text": "Diagnostic and therapeutic for tense or symptomatic cysts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cytology of aspirate",
+          "cells": [
+            {
+              "text": "Only when blood-stained"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Image-guided core biopsy",
+          "cells": [
+            {
+              "text": "Any solid or complex component"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Post-aspiration ultrasound",
+          "cells": [
+            {
+              "text": "Confirms resolution"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -181,11 +236,37 @@
       "kind": "ddx",
       "title": "Look-alike breast lumps",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Galactocoele", "cells": [{"text": "Occurs in a lactating woman"}], "cite": "c1"},
-        {"parameter": "Intracystic papilloma", "cells": [{"text": "Blood-stained aspirate or a residual mass after aspiration"}], "cite": "c1"},
-        {"parameter": "Intracystic carcinoma", "cells": [{"text": "Mural nodule, thick irregular septa or solid component on ultrasound"}], "cite": "c1"}
+        {
+          "parameter": "Galactocoele",
+          "cells": [
+            {
+              "text": "Occurs in a lactating woman"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intracystic papilloma",
+          "cells": [
+            {
+              "text": "Blood-stained aspirate or a residual mass after aspiration"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intracystic carcinoma",
+          "cells": [
+            {
+              "text": "Mural nodule, thick irregular septa or solid component on ultrasound"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -193,15 +274,95 @@
       "kind": "treatment",
       "title": "Management options in breast cyst",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Reassurance and observation", "cells": [{"text": "Simple anechoic cysts need no intervention unless symptomatic"}, {"text": "Benign"}], "cite": "c1"},
-        {"parameter": "Therapeutic needle aspiration", "cells": [{"text": "Tense or painful cysts; discard clear or green-brown fluid without cytology"}, {"text": "Symptomatic"}], "cite": "c1"},
-        {"parameter": "Cytology", "cells": [{"text": "Send aspirate only when blood-stained"}, {"text": "Selective"}], "cite": "c1"},
-        {"parameter": "Core biopsy", "cells": [{"text": "Image-guided biopsy of any solid or complex component"}, {"text": "Excludes malignancy"}], "cite": "c1"},
-        {"parameter": "Triple assessment", "cells": [{"text": "Ultrasound characterisation with mammography in the appropriate age group"}, {"text": "Standard"}], "cite": "c1"},
-        {"parameter": "Post-aspiration review", "cells": [{"text": "Ultrasound to confirm resolution; re-aspiration or biopsy for rapid refill or residual mass"}, {"text": "Recurrence common"}], "cite": "c1"},
-        {"parameter": "Specialist referral", "cells": [{"text": "Complex cysts or intracystic solid lesions"}, {"text": "Exclude malignancy"}], "cite": "c1"}
+        {
+          "parameter": "Reassurance and observation",
+          "cells": [
+            {
+              "text": "Simple anechoic cysts need no intervention unless symptomatic"
+            },
+            {
+              "text": "Benign"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Therapeutic needle aspiration",
+          "cells": [
+            {
+              "text": "Tense or painful cysts; discard clear or green-brown fluid without cytology"
+            },
+            {
+              "text": "Symptomatic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cytology",
+          "cells": [
+            {
+              "text": "Send aspirate only when blood-stained"
+            },
+            {
+              "text": "Selective"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Core biopsy",
+          "cells": [
+            {
+              "text": "Image-guided biopsy of any solid or complex component"
+            },
+            {
+              "text": "Excludes malignancy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Triple assessment",
+          "cells": [
+            {
+              "text": "Ultrasound characterisation with mammography in the appropriate age group"
+            },
+            {
+              "text": "Standard"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Post-aspiration review",
+          "cells": [
+            {
+              "text": "Ultrasound to confirm resolution; re-aspiration or biopsy for rapid refill or residual mass"
+            },
+            {
+              "text": "Recurrence common"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Specialist referral",
+          "cells": [
+            {
+              "text": "Complex cysts or intracystic solid lesions"
+            },
+            {
+              "text": "Exclude malignancy"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -211,29 +372,123 @@
       "title": "Diagnosis and management of breast cyst",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Discrete smooth, mobile breast lump, often in perimenopausal women", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: blood-stained aspirate, mural nodule, thick septa, or skin tethering or nipple change?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: image-guided core biopsy; breast specialist referral", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Breast ultrasound to classify the cyst as simple, complicated or complex; mammography in the appropriate age group", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Simple anechoic cyst?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Reassure and observe unless symptomatic", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Therapeutic needle aspiration of tense or painful cyst", "cite": "c1"},
-        {"id": "n8", "type": "decision", "text": "Residual mass or rapid refilling after aspiration?", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Resolved: reassurance; excellent prognosis", "cite": "c1"},
-        {"id": "n10", "type": "outcome", "text": "Persisting or complex lesion: imaging and biopsy to exclude intracystic carcinoma or papilloma", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Discrete smooth, mobile breast lump, often in perimenopausal women",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: blood-stained aspirate, mural nodule, thick septa, or skin tethering or nipple change?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: image-guided core biopsy; breast specialist referral",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Breast ultrasound to classify the cyst as simple, complicated or complex; mammography in the appropriate age group",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Simple anechoic cyst?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Reassure and observe unless symptomatic",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Therapeutic needle aspiration of tense or painful cyst",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "decision",
+          "text": "Residual mass or rapid refilling after aspiration?",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Resolved: reassurance; excellent prognosis",
+          "cite": "c1"
+        },
+        {
+          "id": "n10",
+          "type": "outcome",
+          "text": "Persisting or complex lesion: imaging and biopsy to exclude intracystic carcinoma or papilloma",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n10", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n9", "label": "Next"},
-        {"from": "n7", "to": "n8", "label": "Next"},
-        {"from": "n8", "to": "n10", "label": "Yes"},
-        {"from": "n8", "to": "n9", "label": "No"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n10",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n9",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n8",
+          "to": "n10",
+          "label": "Yes"
+        },
+        {
+          "from": "n8",
+          "to": "n9",
+          "label": "No"
+        }
       ]
     }
   ]
