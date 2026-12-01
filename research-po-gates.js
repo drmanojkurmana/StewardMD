@@ -529,6 +529,14 @@
       if (year == null && loc.year != null) year = loc.year;
       if (!venue && typeof loc.venue === "string" && loc.venue.trim()) venue = loc.venue.trim();
     }
+    if (!pmid && citation) {
+      var pmMatch = citation.match(/\bPMID\s*[:#]?\s*(\d{4,10})\b/i);
+      if (pmMatch) pmid = pmMatch[1];
+    }
+    if (!doi && citation) {
+      var doiMatch = citation.match(/\b(?:DOI\s*[:#]?\s*)?(10\.\d{4,9}\/[^\s,;)\]]+)/i);
+      if (doiMatch) doi = doiMatch[1].replace(/[.\s]+$/, "");
+    }
     return {
       citation: citation,
       doi: doi,
@@ -1317,7 +1325,7 @@
     var doi = e.doi || ext.DOI || "";
     var pmid = e.pmid || ext.PMID || "";
     if (!e.title && e.citation) {
-      var citStr = String(e.citation).replace(/\.+$/, "");
+      var citStr = String(e.citation).replace(/^\d+\.\s+/, "").replace(/\.+$/, "");
       var outParts = [number + ". " + citStr + "."];
       if (doi && citStr.indexOf(String(doi)) < 0) outParts.push(" doi:" + doi + ".");
       if (pmid && citStr.indexOf(String(pmid)) < 0) outParts.push(" PMID:" + pmid + ".");

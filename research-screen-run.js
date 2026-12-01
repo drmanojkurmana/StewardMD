@@ -911,6 +911,7 @@
     h.push('    <div class="rmd-svg-scroll-container">');
     h.push(generateForestPlotSvg(result, manifest, verifiedStudies));
     h.push('    </div>');
+    h.push('    <p class="rmd-run-scroll-hint">Swipe sideways to view the full forest plot.</p>');
 
     // One-time plain caption, shown the first time a forest plot appears.
     var explainCap = G.SMD_RESEARCH_EXPLAIN;

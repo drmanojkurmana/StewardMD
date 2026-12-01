@@ -850,6 +850,75 @@
     }
   }
 
+  function deriveKeywordsFromTitle(title, studyType) {
+    var stop = {
+      a: 1, an: 1, and: 1, are: 1, as: 1, at: 1, by: 1, for: 1, from: 1, in: 1, into: 1,
+      is: 1, of: 1, on: 1, or: 1, the: 1, to: 1, versus: 1, vs: 1, with: 1, without: 1,
+      among: 1, between: 1, during: 1, study: 1, trial: 1, review: 1, analysis: 1,
+      systematic: 1, meta: 1, adjunctive: 1, effect: 1, effects: 1, impact: 1
+    };
+    var clean = String(title || "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ");
+    var tokens = clean.split(/\s+/);
+    var out = [], seen = {};
+    for (var i = 0; i < tokens.length; i++) {
+      var w = tokens[i].replace(/^-+|-+$/g, "");
+      if (!w || w.length < 3 || stop[w] || /^\d+$/.test(w) || seen[w]) continue;
+      seen[w] = 1;
+      out.push(w);
+      if (out.length >= 4) break;
+    }
+    var tLow = String(studyType || "").toLowerCase();
+    if ((tLow.indexOf("systematic") >= 0 || tLow.indexOf("meta") >= 0) && !seen["meta-analysis"]) {
+      out.push("meta-analysis");
+    }
+    if (out.length < 3 && !seen["systematic-review"] && tLow.indexOf("systematic") >= 0) {
+      out.push("systematic review");
+    }
+    return out.slice(0, 6);
+  }
+
+  function ensureMetaSectionsForPoDraft(man, proj) {
+    if (!man || !Array.isArray(man.sections) || man.sectionId || man.status === "locked") return false;
+    var hasKw = false, hasDecl = false, i;
+    for (i = 0; i < man.sections.length; i++) {
+      var s = man.sections[i];
+      if (!s) continue;
+      var blob = (String(s.id || "") + " " + String(s.heading || "")).toLowerCase();
+      if (/keyword/.test(blob) && String(s.text || "").trim()) hasKw = true;
+      if (/declaration/.test(blob) && String(s.text || "").trim()) hasDecl = true;
+    }
+    if (hasKw && hasDecl) return false;
+    var added = [];
+    if (!hasKw) {
+      var kws = deriveKeywordsFromTitle(man.title || (proj && proj.title) || "", proj && (proj.studyType || proj.study_type));
+      if (kws.length >= 3) {
+        var kwSec = { id: "keywords", heading: "Keywords", level: 1, text: kws.join("; ") };
+        man.sections.push(kwSec);
+        added.push(kwSec);
+      }
+    }
+    if (!hasDecl) {
+      var lockHash = man.provenance && man.provenance.protocolHash ? String(man.provenance.protocolHash).slice(0, 12) : "";
+      var dLines = [
+        "Ethics approval and protocol: This review synthesises aggregate data from published studies; no new human participant data were collected" + (lockHash ? " (locked protocol hash " + lockHash + ")." : "."),
+        "Funding: [Author: insert funding source or state no external funding received.]",
+        "Competing interests: [Author: declare any competing interests or state none declared.]",
+        "Data availability: All extracted study data, risk-of-bias judgments, and statistical synthesis files are stored in the project record.",
+        "Authors' contributions: [Author: insert CRediT author contributions after listing author names and affiliations.]",
+        "Use of AI: StewardMD ResearchMD (MaiK) assisted in manuscript structuring and drafting from verified project data; all content was reviewed and approved by the authors."
+      ];
+      var declSec = { id: "declarations", heading: "Declarations", level: 1, text: dLines.join("\n\n") };
+      man.sections.push(declSec);
+      added.push(declSec);
+    }
+    if (!added.length) return false;
+    man.sections = sortSections(man.sections);
+    var pidKey = activeProjectId() || (proj && proj.id) || apiProjectId();
+    if (pidKey) saveLocalManuscript(pidKey, man);
+    syncDraftSectionsToServer(added);
+    return true;
+  }
+
   function reloadVersions(container) {
     var base = "/v1/projects/" + encodeURIComponent(apiProjectId());
     var pMan = SMD.api ? SMD.api.request("GET", base + "/manuscript") : Promise.resolve(null);
@@ -859,6 +928,9 @@
       if (res[0] && res[0].manuscript) {
         st.manuscript = res[0].manuscript;
         manuscriptMissing[apiProjectId()] = false;
+        if (st.poStatus === "succeeded") {
+          ensureMetaSectionsForPoDraft(st.manuscript, SMD.store ? SMD.store.getActiveProject() : null);
+        }
       }
       if (res[1] && res[1].versions) {
         st.versions = res[1].versions;
@@ -4020,6 +4092,8 @@
     out = out.replace(/(\d+(?:\.\d+)?)%{2,}/g, "$1%");
     out = out.replace(/\b(random-effects|fixed-effect)\s+(estimate|result|analysis|model)\s+(was|of)\s+(random-effects\s*\([^)]+\)|fixed-effect)/gi, "$4 $2 $3");
     out = out.replace(/\b([pP])\s*=\s*([<>]\s*\.\d+)/g, "$1 $2");
+    out = out.replace(/\b([pP])\s+(\.\d+)\b/g, "$1 = $2");
+    out = out.replace(/\bI\^2\s*=\s*/g, "I2 = ");
     return out;
   }
 
@@ -5129,19 +5203,37 @@
 
   function shortFigureLabel(caption) {
     var s = String(caption || "").replace(/\s+/g, " ").trim();
-    var depth = 0, cut = -1, i, ch;
+    var depth = 0, cut = -1, colonCut = -1, i, ch;
     for (i = 0; i < s.length; i++) {
       ch = s.charAt(i);
       if (ch === "(") depth++;
       else if (ch === ")" && depth > 0) depth--;
-      else if (depth === 0 && (ch === "." || ch === ";")) {
+      else if (depth === 0 && ch === ":" && i >= 10 && colonCut < 0) {
+        colonCut = i;
+      } else if (depth === 0 && (ch === "." || ch === ";")) {
         if (ch === "." && i + 1 < s.length && !/\s/.test(s.charAt(i + 1))) continue;
         cut = i;
         break;
       }
     }
-    if (cut > 0) s = s.slice(0, cut);
+    if (colonCut > 0 && (cut < 0 || colonCut < cut) && colonCut <= 80) s = s.slice(0, colonCut);
+    else if (cut > 0) s = s.slice(0, cut);
     if (s.length > 125) {
+      var trimmed = s;
+      var lastOuterParen = -1, pDepth = 0;
+      for (i = 0; i < trimmed.length; i++) {
+        ch = trimmed.charAt(i);
+        if (ch === "(") {
+          if (pDepth === 0) lastOuterParen = i;
+          pDepth++;
+        } else if (ch === ")" && pDepth > 0) {
+          pDepth--;
+        }
+      }
+      if (lastOuterParen >= 25) {
+        var before = trimmed.slice(0, lastOuterParen).replace(/[\s.,;:]+$/, "");
+        if (before.length <= 125) return before;
+      }
       s = s.slice(0, 122).replace(/\s+\S*$/, "");
       var stack = [];
       for (i = 0; i < s.length; i++) {
@@ -5149,7 +5241,7 @@
         else if (s.charAt(i) === ")" && stack.length) stack.pop();
       }
       if (stack.length) s = s.slice(0, stack[0]);
-      return s.replace(/[\s.,;:]+$/, "") + "...";
+      return s.replace(/[\s.,;:]+$/, "");
     }
     return s.replace(/[.,;:]+$/, "");
   }
@@ -5170,30 +5262,35 @@
     return "The results are illustrated in " + list + ".";
   }
 
-  function splitMdPipeRow(line) {
+  function splitMdPipeRow(line, allowUnbounded) {
     var trimmed = String(line || "").trim();
-    if (!trimmed || trimmed.charAt(0) !== "|" || trimmed.charAt(trimmed.length - 1) !== "|") return null;
-    var raw = trimmed.slice(1, -1).split("|");
+    if (!trimmed) return null;
+    var hasOuter = trimmed.charAt(0) === "|" && trimmed.charAt(trimmed.length - 1) === "|";
+    if (!hasOuter && (!allowUnbounded || trimmed.indexOf("|") < 0)) return null;
+    var body = hasOuter ? trimmed.slice(1, -1) : trimmed;
+    var raw = body.split("|");
     var out = [];
     for (var i = 0; i < raw.length; i++) out.push(raw[i].trim());
-    return out.length >= 2 ? out : null;
+    return out.length >= (hasOuter ? 2 : 3) ? out : null;
   }
 
   function isMdSepRow(line) {
     var trimmed = String(line || "").trim();
-    return /^\|\s*[:-]+[-:\s|]*\|$/.test(trimmed);
+    return /^\|?\s*[:-]+[-:\s|]*\|?$/.test(trimmed) && trimmed.indexOf("-") >= 0 && trimmed.indexOf("|") >= 0;
   }
 
   function appendSectionBodyBlocks(parts, secPlain, secHeading, tableCounter) {
     var lines = String(secPlain || "").split("\n");
     var i = 0;
     while (i < lines.length) {
-      var headers = splitMdPipeRow(lines[i]);
-      if (headers && i + 1 < lines.length && isMdSepRow(lines[i + 1])) {
+      var headers = splitMdPipeRow(lines[i], true);
+      var hasSep = !!(headers && i + 1 < lines.length && isMdSepRow(lines[i + 1]));
+      var nextRow = (!hasSep && headers && i + 1 < lines.length) ? splitMdPipeRow(lines[i + 1], true) : null;
+      if (headers && (hasSep || (nextRow && nextRow.length === headers.length))) {
         var rows = [];
-        var j = i + 2;
+        var j = hasSep ? (i + 2) : (i + 1);
         while (j < lines.length) {
-          var row = splitMdPipeRow(lines[j]);
+          var row = splitMdPipeRow(lines[j], !hasSep);
           if (!row) break;
           while (row.length < headers.length) row.push("");
           if (row.length > headers.length) row = row.slice(0, headers.length);
@@ -5279,7 +5376,7 @@
         for (var rdi = 0; rdi < man.references.length; rdi++) {
           var rObj = man.references[rdi];
           var rFmt = formatReferenceLine(rObj);
-          var rLine = typeof rObj === "string" ? rFmt : (rFmt ? ((rdi + 1) + ". " + rFmt) : "");
+          var rLine = typeof rObj === "string" ? rFmt : (rFmt ? ((rdi + 1) + ". " + rFmt.replace(/^\d+\.\s+/, "")) : "");
           if (rLine) parts.push(docxParagraph(rLine, false, 0));
         }
         continue;
@@ -5310,7 +5407,7 @@
       for (var ri = 0; ri < man.references.length; ri++) {
         var refItem = man.references[ri];
         var refFmt = formatReferenceLine(refItem);
-        var refText = typeof refItem === "string" ? refFmt : (refFmt ? ((ri + 1) + ". " + refFmt) : "");
+        var refText = typeof refItem === "string" ? refFmt : (refFmt ? ((ri + 1) + ". " + refFmt.replace(/^\d+\.\s+/, "")) : "");
         if (refText) parts.push(docxParagraph(refText, false, 0));
       }
     }
@@ -6254,8 +6351,8 @@
   }
 
   function collectDocxExtras(man, proj) {
-    var localPid = activeProjectId();
-    var mpid = apiProjectId();
+    var localPid = activeProjectId() || (proj && proj.id) || "";
+    var mpid = apiProjectId() || (proj && (proj.serverId || proj.id)) || "";
     var mcScreen = SMD.screens && SMD.screens.masterchart;
     var strobeScreen = SMD.screens && SMD.screens.strobe;
     var consortApi = (SMD.screens && SMD.screens.consort) || G.SMD_RESEARCH_CONSORT || null;

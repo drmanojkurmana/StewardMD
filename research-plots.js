@@ -244,7 +244,8 @@
       }
 
       weightVal = weights[i] != null ? weights[i] : (s.weight != null ? s.weight : (100 / Math.max(1, rawStudies.length)));
-      if (labelStr.length > 28) labelStr = labelStr.slice(0, 25) + "...";
+      var maxLbl = (Number(opts.width) || 960) >= 820 ? 32 : 28;
+      if (labelStr.length > maxLbl) labelStr = labelStr.slice(0, maxLbl - 3) + "...";
       if (dataStr.length > 22) dataStr = dataStr.slice(0, 19) + "...";
 
       rows.push({
@@ -1441,7 +1442,7 @@
     var numCols = toolDef.domains.length + 1; // domains + overall
     var totalWidth = opts.width || Math.max(590, colStudyWidth + (numCols * colDomainWidth) + 30);
 
-    var legendHeight = 110 + (toolDef.domains.length * 16);
+    var legendHeight = 118 + (toolDef.domains.length * 16);
     var gridHeight = headerHeight + (studies.length * rowHeight);
     var totalHeight = opts.height || (gridHeight + legendHeight + 25);
 
@@ -1513,8 +1514,8 @@
     }
 
     // Legend
-    var legY = gridHeight + 20;
-    svg.push('  <line x1="15" y1="' + (legY - 8) + '" x2="' + (totalWidth - 15) + '" y2="' + (legY - 8) + '" class="rt-line" stroke-width="1.2" />');
+    var legY = gridHeight + 28;
+    svg.push('  <line x1="15" y1="' + (legY - 14) + '" x2="' + (totalWidth - 15) + '" y2="' + (legY - 14) + '" class="rt-line" stroke-width="1.2" />');
     svg.push('  <text x="25" y="' + legY + '" class="rt-text rt-bold">Domains:</text>');
 
     var domY = legY + 16;

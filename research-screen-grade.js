@@ -111,9 +111,10 @@
   function defaultReviewer() {
     try {
       var u = G.SMD_AUTH && G.SMD_AUTH.currentUser;
-      if (u && u.uid) return String(u.uid);
+      if (u && u.displayName) return String(u.displayName);
+      if (u && u.email) return String(u.email);
     } catch (e) {}
-    return "clinician";
+    return "Clinician";
   }
 
   function defaultAssessment(run) {
@@ -399,9 +400,9 @@
     s.id = "rmdGradeCss";
     s.textContent = [
       "#researchMD .rmd-grade-screen { display: flex; flex-direction: column; flex: 1; min-height: 0; }",
-      "#researchMD .rmd-grade-topbar-title { margin: 0; font: 600 16px var(--rmd-f); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
-      "#researchMD .rmd-grade-views { display: flex; gap: 6px; }",
-      "#researchMD .rmd-grade-views .rmd-chip { min-height: 34px; touch-action: manipulation; }",
+      "#researchMD .rmd-grade-topbar-title { margin: 0; font: 600 16px var(--rmd-f); }",
+      "#researchMD .rmd-grade-views { display: flex; gap: 6px; flex-wrap: wrap; }",
+      "#researchMD .rmd-grade-views .rmd-chip { min-height: 44px; touch-action: manipulation; }",
       "#researchMD .rmd-grade-layout { display: grid; grid-template-columns: 300px 1fr; gap: 18px; padding: 18px 22px 40px; max-width: 1280px; margin: 0 auto; width: 100%; flex: 1; min-height: 0; }",
       "#researchMD .rmd-grade-list { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; overflow-y: auto; align-self: start; max-height: calc(100vh - 220px); }",
       "#researchMD .rmd-grade-list-head { padding: 12px 16px; border-bottom: 1px solid var(--rmd-line); font: 600 12px var(--rmd-f); text-transform: uppercase; letter-spacing: 0.05em; color: var(--rmd-mut); }",
@@ -432,9 +433,10 @@
       "#researchMD .rmd-grade-upgrade-row:first-of-type { border-top: 0; padding-top: 0; }",
       "#researchMD .rmd-grade-sof { padding: 16px 22px 48px; max-width: 1280px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 14px; }",
       "#researchMD .rmd-grade-sof-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }",
+      "#researchMD .rmd-grade-sof-title { margin: 0; font: 600 14.5px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-grade-scroll-hint { display: none; margin: 0; font: 500 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-grade-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; }",
       "#researchMD .rmd-grade-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 860px; }",
-      "#researchMD .rmd-grade-table caption { text-align: left; padding: 12px 14px 0; font: 600 14px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-grade-table th { text-align: left; font: 600 12px var(--rmd-f); text-transform: uppercase; letter-spacing: 0.04em; color: var(--rmd-mut); padding: 10px 12px; border-bottom: 1px solid var(--rmd-line); white-space: nowrap; }",
       "#researchMD .rmd-grade-table td { padding: 10px 12px; border-bottom: 1px solid var(--rmd-line); vertical-align: top; color: var(--rmd-ink); }",
       "#researchMD .rmd-grade-table tr:last-child td { border-bottom: 0; }",
@@ -451,6 +453,7 @@
       "  #researchMD .rmd-grade-list { max-height: none; overflow-y: visible; }",
       "  #researchMD .rmd-grade-row2 { grid-template-columns: 1fr; }",
       "  #researchMD .rmd-grade-sof { padding: 12px 14px 40px; }",
+      "  #researchMD .rmd-grade-scroll-hint { display: block; }",
       "  #researchMD .rmd-grade-domain select { max-width: none; }",
       "}",
       "@media (prefers-reduced-motion: reduce) {",
@@ -462,18 +465,18 @@
 
   /* ---- shared fragments -------------------------------------------------- */
 
-  function topBarHtml(project, view, phone) {
+  function topBarHtml(project, view) {
     var h = [];
     h.push('<div class="rmd-studies-topbar">');
     h.push('  <div class="rmd-topbar-left">');
-    h.push('    <h2 class="rmd-grade-topbar-title">GRADE &amp; Summary of Findings</h2>');
-    h.push('    <span class="rmd-badge rmd-badge-pill">' + esc(project.title) + '</span>');
+    h.push('    <div class="rmd-topbar-proj-info">');
+    h.push('      <h2 class="rmd-grade-topbar-title">GRADE &amp; Summary of Findings</h2>');
+    h.push('      <span class="rmd-badge rmd-badge-pill">' + esc(project.title) + '</span>');
+    h.push('    </div>');
     h.push('  </div>');
     h.push('  <div class="rmd-topbar-actions rmd-grade-views" role="group" aria-label="GRADE views">');
-    if (!phone) {
-      h.push('    <button type="button" class="rmd-chip' + (view === "assess" ? " rmd-chip-active" : "") + '" data-rmd-grade-view="assess"' + (view === "assess" ? ' aria-current="true"' : '') + '>Assess</button>');
-    }
-    h.push('    <button type="button" class="rmd-chip' + (view === "sof" || phone ? " rmd-chip-active" : "") + '" data-rmd-grade-view="sof"' + (view === "sof" || phone ? ' aria-current="true"' : '') + '>Summary of Findings</button>');
+    h.push('    <button type="button" class="rmd-chip' + (view === "assess" ? " rmd-chip-active" : "") + '" data-rmd-grade-view="assess"' + (view === "assess" ? ' aria-current="true"' : '') + '>Assess</button>');
+    h.push('    <button type="button" class="rmd-chip' + (view === "sof" ? " rmd-chip-active" : "") + '" data-rmd-grade-view="sof"' + (view === "sof" ? ' aria-current="true"' : '') + '>Summary of Findings</button>');
     h.push('  </div>');
     h.push('</div>');
     return h.join("\n");
@@ -920,21 +923,18 @@
     return '<span class="rmd-muted">Not applicable</span>';
   }
 
-  function renderSof(container, project, runs, phone) {
+  function renderSof(container, project, runs) {
     var built = buildSofTable(project.id, runs);
     var table = built.table;
     var h = [];
     h.push('<div class="rmd-grade-screen">');
-    h.push(topBarHtml(project, "sof", phone));
+    h.push(topBarHtml(project, "sof"));
     h.push('<div class="rmd-grade-sof">');
-    if (phone) {
-      h.push('  <p class="rmd-grade-phone-note">Read-only on phone. GRADE assessment is a tablet task.</p>');
-    }
     h.push('  <div class="rmd-grade-sof-head">');
     h.push('    <p class="rmd-grade-note">' + table.rows.length + ' graded outcome' + (table.rows.length === 1 ? "" : "s") +
       (built.ungraded > 0 ? ", " + built.ungraded + " not graded yet (not in the table)." : ".") + '</p>');
     h.push('    <div class="rmd-topbar-actions">');
-    if (!phone && built.ungraded > 0) {
+    if (built.ungraded > 0) {
       h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-grade-view="assess">Assess outcomes</button>');
     }
     if (table.rows.length > 0) {
@@ -947,17 +947,14 @@
     if (table.rows.length === 0) {
       h.push('  <div class="rmd-empty-state rmd-card">');
       h.push('    <h3>No graded outcomes yet</h3>');
-      if (phone) {
-        h.push('    <p>Assess outcomes on a tablet; the Summary of Findings builds itself from completed GRADE judgments.</p>');
-      } else {
-        h.push('    <p>Complete the five GRADE domains for an outcome and it appears here with its certainty and effects.</p>');
-        h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-grade-view="assess">Assess an outcome</button>');
-      }
+      h.push('    <p>Complete the five GRADE domains for an outcome and it appears here with its certainty and effects.</p>');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-grade-view="assess">Assess an outcome</button>');
       h.push('  </div>');
     } else {
+      h.push('  <h3 class="rmd-grade-sof-title">Summary of Findings: ' + esc(project.title) + '</h3>');
+      h.push('  <p class="rmd-grade-scroll-hint">Swipe sideways on the table to see all columns.</p>');
       h.push('  <div class="rmd-grade-table-wrap">');
       h.push('    <table class="rmd-grade-table">');
-      h.push('      <caption>Summary of Findings: ' + esc(project.title) + '</caption>');
       h.push('      <thead><tr>');
       for (var c = 0; c < table.columns.length; c++) {
         h.push('        <th scope="col">' + esc(table.columns[c].label) + '</th>');
@@ -1087,10 +1084,8 @@
       return;
     }
     loadServerGrades(container, project, runs);
-    if (isPhone()) {
-      renderSof(container, project, runs, true);
-    } else if (st.view === "sof") {
-      renderSof(container, project, runs, false);
+    if (st.view === "sof") {
+      renderSof(container, project, runs);
     } else {
       renderAssess(container, project, runs);
     }

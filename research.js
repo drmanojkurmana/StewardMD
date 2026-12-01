@@ -708,6 +708,9 @@
     if (code === "invalid_multipart" || code === "missing_file" || code === "file_type") {
       return { message: e.message || "The uploaded file could not be processed. Try a selectable-text PDF or Word (.docx) file.", action: "retry", actionLabel: "Try again" };
     }
+    if (code === "invalid_protocol" || code === "invalid_study" || code === "invalid_extraction") {
+      return { message: e.message || "Check the required fields and try again.", action: "retry", actionLabel: "Try again" };
+    }
     var isTimeout = code === "timeout" || code === "timed_out" || code === "SocketTimeoutException" ||
       code === "http_504" || code === "http_524" || code === "http_408" ||
       status === 504 || status === 524 || status === 408 ||
@@ -1711,6 +1714,11 @@
       "#researchMD .rmd-leg-box { width: 10px; height: 10px; background: var(--rmd-acc); border-radius: 1px; display: inline-block; }",
       "#researchMD .rmd-leg-diamond { width: 10px; height: 10px; background: var(--rmd-acc); transform: rotate(45deg); display: inline-block; }",
       "#researchMD .rmd-svg-scroll-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }",
+      "#researchMD .rmd-run-scroll-hint { display: none; margin: 6px 0 0; font: 400 11.5px/1.4 var(--rmd-f); color: var(--rmd-mut); }",
+      "@media (max-width: 640px) {",
+      "  #researchMD .rmd-run-scroll-hint { display: block; }",
+      "  #researchMD .rmd-svg-scroll-container svg.rmd-baujat-svg, #researchMD .rmd-svg-scroll-container svg.rmd-galbraith-svg, #researchMD .rmd-svg-scroll-container svg.rmd-funnel-svg { max-width: 100%; height: auto; }",
+      "}",
       "#researchMD .rmd-plain-chooser { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }",
       "#researchMD .rmd-plain-q { margin: 0 0 8px; font: 600 13px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-plain-opts { display: flex; flex-wrap: wrap; gap: 6px; }",

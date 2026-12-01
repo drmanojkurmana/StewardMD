@@ -2325,3 +2325,5 @@ Owner (Revenge screenshot, "No explanation is stored for this question yet"): "I
 - Ask MaiK on iPad with a hardware keyboard: WebKit panned the page for the small shortcut bar; `onVV` in `prep-ask.js` undoes the pan when the gap is under 160 px. Not yet checked on the iPad.
 - `son-fn-infections` step 5 now lists all seven MASCC criteria (max 26). Phones that cached the lesson (remote media builds keep it in IndexedDB) need the R2 copy at `app/prep/lessons/v1/` re-uploaded or a Review Desk lesson fix.
 
+
+- 2026-12-01 (owner: "All videos play at 2x speed, half their time"): the celebration films, the PrepNucleus intro and the boss clip play at playbackRate 2 (defaultPlaybackRate too, so an orientation src swap keeps it). Haptic beats follow the video clock, so they stay on the hits; the boss hero fallback timer is halved.
