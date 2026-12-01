@@ -871,25 +871,60 @@
           var n1 = studyForm.querySelector("#rmd_st_n1");
           var ev2 = studyForm.querySelector("#rmd_st_events2");
           var n2 = studyForm.querySelector("#rmd_st_n2");
-          inputs.events1 = parseInt(ev1 ? ev1.value : "0", 10) || 0;
-          inputs.n1 = parseInt(n1 ? n1.value : "1", 10) || 1;
-          inputs.events2 = parseInt(ev2 ? ev2.value : "0", 10) || 0;
-          inputs.n2 = parseInt(n2 ? n2.value : "1", 10) || 1;
+          var vEv1 = parseInt(ev1 ? ev1.value : "", 10);
+          var vN1 = parseInt(n1 ? n1.value : "", 10);
+          var vEv2 = parseInt(ev2 ? ev2.value : "", 10);
+          var vN2 = parseInt(n2 ? n2.value : "", 10);
+          if (!isFinite(vEv1) || !isFinite(vN1) || !isFinite(vEv2) || !isFinite(vN2) || vEv1 < 0 || vEv2 < 0 || vN1 < 1 || vN2 < 1 || vEv1 > vN1 || vEv2 > vN2) {
+            formError = { message: "Enter valid non-negative 2x2 counts (events cannot exceed group total N)." };
+            renderStudies(container);
+            return false;
+          }
+          inputs.events1 = vEv1;
+          inputs.n1 = vN1;
+          inputs.events2 = vEv2;
+          inputs.n2 = vN2;
         } else if (inType === "rawMeans") {
-          inputs.mean1 = parseFloat(studyForm.querySelector("#rmd_st_mean1").value) || 0;
-          inputs.sd1 = parseFloat(studyForm.querySelector("#rmd_st_sd1").value) || 1;
-          inputs.n1 = parseInt(studyForm.querySelector("#rmd_st_n1_m").value, 10) || 1;
-          inputs.mean2 = parseFloat(studyForm.querySelector("#rmd_st_mean2").value) || 0;
-          inputs.sd2 = parseFloat(studyForm.querySelector("#rmd_st_sd2").value) || 1;
-          inputs.n2 = parseInt(studyForm.querySelector("#rmd_st_n2_m").value, 10) || 1;
+          var vM1 = parseFloat(studyForm.querySelector("#rmd_st_mean1").value);
+          var vSd1 = parseFloat(studyForm.querySelector("#rmd_st_sd1").value);
+          var vNm1 = parseInt(studyForm.querySelector("#rmd_st_n1_m").value, 10);
+          var vM2 = parseFloat(studyForm.querySelector("#rmd_st_mean2").value);
+          var vSd2 = parseFloat(studyForm.querySelector("#rmd_st_sd2").value);
+          var vNm2 = parseInt(studyForm.querySelector("#rmd_st_n2_m").value, 10);
+          if (!isFinite(vM1) || !isFinite(vM2) || !isFinite(vSd1) || !isFinite(vSd2) || !(vSd1 > 0) || !(vSd2 > 0) || !isFinite(vNm1) || !isFinite(vNm2) || vNm1 < 2 || vNm2 < 2) {
+            formError = { message: "Enter valid Mean, positive SD (> 0), and sample size (N >= 2) for both groups. Do not leave SD blank (convert from SE = SD / sqrt(N) or 95% CI first)." };
+            renderStudies(container);
+            return false;
+          }
+          inputs.mean1 = vM1;
+          inputs.sd1 = vSd1;
+          inputs.n1 = vNm1;
+          inputs.mean2 = vM2;
+          inputs.sd2 = vSd2;
+          inputs.n2 = vNm2;
         } else if (inType === "reported") {
-          inputs.effect = parseFloat(studyForm.querySelector("#rmd_st_effect").value) || 1;
-          inputs.ciLower = parseFloat(studyForm.querySelector("#rmd_st_cilower").value) || 0.1;
-          inputs.ciUpper = parseFloat(studyForm.querySelector("#rmd_st_ciupper").value) || 2;
+          var vEff = parseFloat(studyForm.querySelector("#rmd_st_effect").value);
+          var vLo = parseFloat(studyForm.querySelector("#rmd_st_cilower").value);
+          var vHi = parseFloat(studyForm.querySelector("#rmd_st_ciupper").value);
+          if (!isFinite(vEff) || !isFinite(vLo) || !isFinite(vHi) || !(vLo <= vEff && vEff <= vHi) || vLo === vHi) {
+            formError = { message: "Enter a valid reported effect estimate and strictly ordered 95% CI bounds (Lower <= Effect <= Upper)." };
+            renderStudies(container);
+            return false;
+          }
+          inputs.effect = vEff;
+          inputs.ciLower = vLo;
+          inputs.ciUpper = vHi;
           inputs.ciLevel = 0.95;
         } else if (inType === "generic") {
-          inputs.yi = parseFloat(studyForm.querySelector("#rmd_st_yi").value) || 0;
-          inputs.se = parseFloat(studyForm.querySelector("#rmd_st_se").value) || 0.1;
+          var vYi = parseFloat(studyForm.querySelector("#rmd_st_yi").value);
+          var vSe = parseFloat(studyForm.querySelector("#rmd_st_se").value);
+          if (!isFinite(vYi) || !isFinite(vSe) || !(vSe > 0)) {
+            formError = { message: "Enter finite yi (effect on log/mean scale) and positive standard error (SE > 0)." };
+            renderStudies(container);
+            return false;
+          }
+          inputs.yi = vYi;
+          inputs.se = vSe;
         }
 
         var studyData = {

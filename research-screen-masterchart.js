@@ -79,7 +79,8 @@
   function freshState(pid) {
     return {
       pid: pid, stage: "upload", fileName: "", sample: false, fromCasefiles: false,
-      columns: [], rows: [], types: {}, infer: {}, phiCols: [], varLabels: {}, varUnits: {}, valueLabels: {},
+      columns: [], rows: [], rawColumns: [], rawRows: [], auditLog: [],
+      types: {}, infer: {}, phiCols: [], varLabels: {}, varUnits: {}, valueLabels: {},
       dataSource: defaultDataSource(), editingSource: false, dictLoaded: false,
       analysis: "", showMean: false, matched: false, matchedToggled: false, running: false,
       ctri: null, iecStatus: null, journey: [],
@@ -608,6 +609,230 @@
     });
   }
 
+  /* ---------- Data Quality Audit, Reversible Cleaning & Protocol Alignment ---------- */
+
+  function isIdColumnName(name) {
+    return /^(?:patient_?id|subject_?id|study_?id|case_?id|record_?id|mrn|uhid|op_?no|ip_?no|id)$/i.test(String(name || "").replace(/^\s+|\s+$/g, ""));
+  }
+
+  function clinicalBoundsFor(colName) {
+    var s = String(colName || "").toLowerCase();
+    if (/age/.test(s) && !/stage|page/.test(s)) return { min: 0, max: 120, label: "age" };
+    if (/^(?:hb|hgb|haemoglobin|hemoglobin)(?:_|$)/.test(s) || /_hb_|^hb_/.test(s)) return { min: 1.5, max: 25, label: "haemoglobin" };
+    if (/hba1c|a1c/.test(s)) return { min: 2.5, max: 25, label: "HbA1c" };
+    if (/spo2|o2_sat|sat/.test(s)) return { min: 20, max: 100, label: "SpO2" };
+    if (/creat|lactate|crp|nlr|uacr|albumin|bmi|sbp|dbp|wbc|platelet|glucose|sugar|sofa|apache/.test(s)) return { min: 0, max: null, label: s };
+    return null;
+  }
+
+  function auditMasterChartData(columns, rows, types, infer, proj) {
+    var cols = Array.isArray(columns) ? columns : [];
+    var data = Array.isArray(rows) ? rows : [];
+    var tmap = types || {};
+    var cmap = infer || {};
+    var duplicates = [];
+    var idColIdx = -1;
+    var c, r, v, key;
+    for (c = 0; c < cols.length; c++) {
+      if (tmap[cols[c]] === "id" || isIdColumnName(cols[c])) { idColIdx = c; break; }
+    }
+    var seenFull = {};
+    var seenId = {};
+    for (r = 0; r < data.length; r++) {
+      var row = data[r] || [];
+      var normRow = [];
+      for (c = 0; c < cols.length; c++) normRow.push(String(row[c] == null ? "" : row[c]).replace(/^\s+|\s+$/g, ""));
+      key = normRow.join("\u001F");
+      if (seenFull[key] != null) {
+        duplicates.push({ row: r + 1, firstRow: seenFull[key] + 1, kind: "exact", id: idColIdx >= 0 ? normRow[idColIdx] : "" });
+      } else {
+        seenFull[key] = r;
+        if (idColIdx >= 0 && normRow[idColIdx]) {
+          if (seenId[normRow[idColIdx]] != null) {
+            duplicates.push({ row: r + 1, firstRow: seenId[normRow[idColIdx]] + 1, kind: "id", id: normRow[idColIdx] });
+          } else seenId[normRow[idColIdx]] = r;
+        }
+      }
+    }
+    var codingIssues = [];
+    var SEX_NORM = { m: "Male", male: "Male", f: "Female", female: "Female" };
+    var YN_NORM = { y: "Yes", yes: "Yes", "true": "Yes", n: "No", no: "No", "false": "No" };
+    for (c = 0; c < cols.length; c++) {
+      var cname = cols[c];
+      var ct = tmap[cname] || (cmap[cname] && cmap[cname].type);
+      if (ct !== "binary" && ct !== "categorical" && ct !== "text") continue;
+      var rawVals = {};
+      var wsCount = 0;
+      for (r = 0; r < data.length; r++) {
+        var rawV = data[r] && data[r][c] != null ? String(data[r][c]) : "";
+        if (!rawV) continue;
+        if (rawV !== rawV.replace(/^\s+|\s+$/g, "")) wsCount++;
+        var trimV = rawV.replace(/^\s+|\s+$/g, "");
+        if (trimV) rawVals[trimV] = (rawVals[trimV] || 0) + 1;
+      }
+      var uniq = Object.keys(rawVals);
+      var canonGroups = {};
+      for (var u = 0; u < uniq.length; u++) {
+        var low = uniq[u].toLowerCase();
+        var mapped = SEX_NORM[low] || YN_NORM[low] || low;
+        if (!canonGroups[mapped]) canonGroups[mapped] = [];
+        canonGroups[mapped].push(uniq[u]);
+      }
+      var coll = [];
+      for (var ck in canonGroups) {
+        if (Object.prototype.hasOwnProperty.call(canonGroups, ck) && canonGroups[ck].length > 1) coll.push(canonGroups[ck].join(" / "));
+      }
+      if (wsCount > 0 || coll.length) {
+        codingIssues.push({ col: cname, levels: uniq, collisions: coll, whitespaceRows: wsCount });
+      }
+    }
+    var impossible = [];
+    var outliers = [];
+    var missingCols = [];
+    for (c = 0; c < cols.length; c++) {
+      var colN = cols[c];
+      var colT = tmap[colN] || (cmap[colN] && cmap[colN].type);
+      var bounds = clinicalBoundsFor(colN);
+      var nums = [];
+      var missN = 0;
+      for (r = 0; r < data.length; r++) {
+        v = data[r] ? data[r][c] : "";
+        if (v == null || String(v).replace(/^\s+|\s+$/g, "") === "") { missN++; continue; }
+        var num = Number(v);
+        if (colT === "numeric" && isFinite(num)) {
+          nums.push({ row: r + 1, val: num });
+          if (bounds && ((bounds.min != null && num < bounds.min) || (bounds.max != null && num > bounds.max))) {
+            impossible.push({ row: r + 1, col: colN, val: num, rule: bounds.label + " out of plausible range" });
+          }
+        }
+      }
+      if (missN > 0) missingCols.push({ col: colN, missing: missN });
+      if (colT === "numeric" && nums.length >= 8) {
+        var sorted = nums.map(function (x) { return x.val; }).sort(function (a, b) { return a - b; });
+        var q1 = sorted[Math.floor((sorted.length - 1) * 0.25)];
+        var q3 = sorted[Math.floor((sorted.length - 1) * 0.75)];
+        var iqr = q3 - q1;
+        if (iqr > 0) {
+          var loF = q1 - 3 * iqr, hiF = q3 + 3 * iqr;
+          for (var ni = 0; ni < nums.length; ni++) {
+            var alreadyImp = impossible.some(function (im) { return im.row === nums[ni].row && im.col === colN; });
+            if (!alreadyImp && (nums[ni].val < loF || nums[ni].val > hiF)) {
+              outliers.push({ row: nums[ni].row, col: colN, val: nums[ni].val, fence: fmt(loF, 1) + " to " + fmt(hiF, 1) });
+            }
+          }
+        }
+      }
+    }
+    var unprespecified = [];
+    var protocolMatched = [];
+    var protocolMismatch = false;
+    var protoText = "";
+    if (proj) {
+      protoText = [proj.title || "", proj.researchQuestion || "", proj.question || "",
+        (proj.topicIntake && JSON.stringify(proj.topicIntake)) || "",
+        (proj.protocol && JSON.stringify(proj.protocol)) || ""].join(" ").toLowerCase();
+    }
+    for (c = 0; c < cols.length; c++) {
+      var cn = cols[c];
+      if (tmap[cn] === "id" || isIdColumnName(cn)) continue;
+      if (/unprespec|adhoc|extra_|unused_/i.test(cn)) {
+        unprespecified.push(cn);
+        continue;
+      }
+      var toks = String(cn).toLowerCase().split(/[_\s-]+/).filter(function (w) { return w.length >= 3 && !/years?|mmol|days?|score|ratio|pct|level|value/.test(w); });
+      var hit = toks.some(function (w) { return protoText.indexOf(w) >= 0; });
+      if (hit) protocolMatched.push(cn);
+    }
+    if (protoText.trim().length > 20 && eligibleColumnsCount(cols, tmap) >= 4 && protocolMatched.length === 0) {
+      protocolMismatch = true;
+    }
+    return {
+      duplicates: duplicates, codingIssues: codingIssues, impossible: impossible,
+      outliers: outliers, missingCols: missingCols, unprespecified: unprespecified,
+      protocolMatched: protocolMatched, protocolMismatch: protocolMismatch
+    };
+  }
+
+  function eligibleColumnsCount(cols, tmap) {
+    var n = 0;
+    for (var i = 0; i < cols.length; i++) if (tmap[cols[i]] !== "id" && !isIdColumnName(cols[i])) n++;
+    return n;
+  }
+
+  function harmonizeCategoryCoding(columns, rows, types) {
+    var cols = Array.isArray(columns) ? columns : [];
+    var data = cloneJsonSafe(rows) || [];
+    var tmap = types || {};
+    var changed = 0;
+    var SEX_MAP = { m: "Male", male: "Male", f: "Female", female: "Female" };
+    var YN_MAP = { y: "Yes", yes: "Yes", "true": "Yes", n: "No", no: "No", "false": "No" };
+    for (var c = 0; c < cols.length; c++) {
+      var ct = tmap[cols[c]];
+      if (ct !== "binary" && ct !== "categorical" && ct !== "text") continue;
+      var hasSex = false, hasYn = false;
+      for (var r0 = 0; r0 < data.length; r0++) {
+        var low0 = String(data[r0][c] == null ? "" : data[r0][c]).replace(/^\s+|\s+$/g, "").toLowerCase();
+        if (SEX_MAP[low0]) hasSex = true;
+        if (YN_MAP[low0]) hasYn = true;
+      }
+      for (var r = 0; r < data.length; r++) {
+        var raw = data[r][c];
+        if (raw == null) continue;
+        var s = String(raw).replace(/^\s+|\s+$/g, "");
+        var low = s.toLowerCase();
+        var next = s;
+        if (hasSex && SEX_MAP[low]) next = SEX_MAP[low];
+        else if (hasYn && YN_MAP[low]) next = YN_MAP[low];
+        if (next !== String(raw)) {
+          data[r][c] = next;
+          changed++;
+        }
+      }
+    }
+    return { rows: data, changedCells: changed };
+  }
+
+  function excludeDuplicateRows(columns, rows, types) {
+    var cols = Array.isArray(columns) ? columns : [];
+    var data = Array.isArray(rows) ? rows : [];
+    var tmap = types || {};
+    var idColIdx = -1;
+    for (var c = 0; c < cols.length; c++) if (tmap[cols[c]] === "id" || isIdColumnName(cols[c])) { idColIdx = c; break; }
+    var kept = [], removed = 0, seenFull = {}, seenId = {};
+    for (var r = 0; r < data.length; r++) {
+      var row = data[r] || [];
+      var normRow = [];
+      for (var c2 = 0; c2 < cols.length; c2++) normRow.push(String(row[c2] == null ? "" : row[c2]).replace(/^\s+|\s+$/g, ""));
+      var key = normRow.join("\u001F");
+      var idVal = idColIdx >= 0 ? normRow[idColIdx] : "";
+      if (seenFull[key] || (idVal && seenId[idVal])) {
+        removed++;
+      } else {
+        seenFull[key] = 1;
+        if (idVal) seenId[idVal] = 1;
+        kept.push(row);
+      }
+    }
+    return { rows: kept, removedCount: removed };
+  }
+
+  function buildDataDictionaryCsv(columns, types, infer, varLabels, varUnits) {
+    var lines = ["column,label,unit,type,missing_count,levels_or_range"];
+    var cols = columns || [];
+    for (var i = 0; i < cols.length; i++) {
+      var c = cols[i];
+      var inf = (infer && infer[c]) || {};
+      var t = (types && types[c]) || inf.type || "";
+      var lbl = (varLabels && varLabels[c]) || c;
+      var unit = (varUnits && varUnits[c]) || "";
+      var detail = "";
+      if (inf.levels && inf.levels.length) detail = inf.levels.join(" | ");
+      else if (inf.min != null && inf.max != null) detail = inf.min + " to " + inf.max;
+      lines.push(['"' + String(c).replace(/"/g, '""') + '"', '"' + String(lbl).replace(/"/g, '""') + '"', '"' + String(unit).replace(/"/g, '""') + '"', '"' + t + '"', inf.missing || 0, '"' + String(detail).replace(/"/g, '""') + '"'].join(","));
+    }
+    return lines.join("\n") + "\n";
+  }
+
   /* ---------- Table adoption ---------- */
 
   function adoptTable(table, fileName, sample) {
@@ -623,11 +848,17 @@
     mc.valueLabels = table.valueLabels || {};
     mc.columns = table.columns.slice();
     mc.rows = table.rows;
+    mc.rawColumns = table.columns.slice();
+    mc.rawRows = cloneJsonSafe(table.rows) || table.rows.slice();
+    mc.auditLog = [{ ts: Date.now(), action: "upload", detail: "Uploaded " + fileName + " (" + table.rows.length + " rows, " + table.columns.length + " columns). Original raw snapshot preserved." }];
     mc.types = {};
     mc.results = null;
     mc.analysis = "";
     mc.error = "";
     inferAll();
+    for (var idi = 0; idi < mc.columns.length; idi++) {
+      if (isIdColumnName(mc.columns[idi])) mc.types[mc.columns[idi]] = "id";
+    }
     applyColumnDictDefaults();
     mc.stage = "identifiers";
     draw();
@@ -1238,8 +1469,18 @@
       mc.running = false;
       mc.retryText = "";
       if (err && err.code === "logistic_not_converged") {
+        var evCount = 0;
+        try {
+          var oVals = colValues(spec.outcome);
+          var oLevels = (mc.infer[spec.outcome] && mc.infer[spec.outcome].levels) || [];
+          var posLv = (stats() && typeof stats().defaultPositiveLevel === "function") ? stats().defaultPositiveLevel(oLevels) : (oLevels[oLevels.length - 1] || "");
+          for (var ei = 0; ei < oVals.length; ei++) {
+            var ov = String(oVals[ei] == null ? "" : oVals[ei]).replace(/^\s+|\s+$/g, "");
+            if (ov && posLv && ov === String(posLv)) evCount++;
+          }
+        } catch (eEv) { evCount = 0; }
         var lgFail = {
-          n: mc.rows.length, events: 0, converged: false,
+          n: mc.rows.length, events: evCount, converged: false,
           warning: "The model could not settle on stable numbers (a factor perfectly predicts the outcome). Try fewer factors.",
           coefficients: []
         };
@@ -1737,10 +1978,11 @@
     var f = mc.form;
     mc.error = "";
     if (!f.time || !f.event) { mc.error = "Choose a time column and an event column."; draw(); return; }
+    var coxCovs = (f.cox && f.cox.length) ? f.cox.slice() : (f.sgroup ? [f.sgroup] : []);
     if (onDeviceV2Enabled()) {
       var OD = onDeviceStats();
-      var svSpec = (f.cox && f.cox.length)
-        ? { family: "cox", time: f.time, event: f.event, covariates: f.cox.slice(), types: typesMap() }
+      var svSpec = coxCovs.length
+        ? { family: "cox", time: f.time, event: f.event, covariates: coxCovs.slice(), types: typesMap() }
         : { family: "km", time: f.time, event: f.event, group: f.sgroup || null };
       function catchDataOnly(err) {
         var JR = jobsRunner();
@@ -1751,7 +1993,7 @@
       var kmCols = f.sgroup ? [f.time, f.event, f.sgroup] : [f.time, f.event];
       var kmRows = subTable(kmCols);
       var lrRows = f.sgroup ? subTable([f.time, f.event, f.sgroup]) : null;
-      var coxRows = (f.cox && f.cox.length) ? subTable([f.time, f.event].concat(f.cox)) : null;
+      var coxRows = coxCovs.length ? subTable([f.time, f.event].concat(coxCovs)) : null;
 
       runWithDeviceFallback("survival:" + f.time + ":" + f.event, svSpec, function (resumeCtx) {
         var sig = resumeCtx && resumeCtx.signal;
@@ -1766,7 +2008,7 @@
             )
           : Promise.resolve(null);
         var coxP = coxRows
-          ? OD.run({ family: "cox", time: f.time, event: f.event, covariates: f.cox.slice(), types: typesMap() }, coxRows, { signal: sig }).then(
+          ? OD.run({ family: "cox", time: f.time, event: f.event, covariates: coxCovs.slice(), types: typesMap() }, coxRows, { signal: sig }).then(
               function (res) {
                 var coefs = [];
                 for (var j = 0; j < res.coefficients.length; j++) {
@@ -1798,7 +2040,7 @@
         var paragraph = survivalParagraph(cox, f.event);
         mc.results = {
           kind: "survival", ok: ok, km: km, lr: lr, cox: cox, event: f.event, sgroup: f.sgroup || "",
-          unadjusted: computeUnadjustedCox(f.time, f.event, f.cox),
+          unadjusted: computeUnadjustedCox(f.time, f.event, coxCovs),
           followUp: computeFollowUpSummary(f.time),
           totalRows: mc.rows.length, warnings: warnings, paragraph: paragraph, onDevice: true
         };
@@ -1818,14 +2060,14 @@
       try { lr = S.logRank(times, events, groups); } catch (e) { lr = { ok: false, warnings: [calm(e && e.message)] }; }
       if (lr && lr.warnings) warnings = warnings.concat(lr.warnings);
     }
-    if (f.cox && f.cox.length) {
+    if (coxCovs.length) {
       var rows = [];
       for (var i = 0; i < mc.rows.length; i++) {
         var row = { time: times[i], event: events[i] };
-        for (var p = 0; p < f.cox.length; p++) row[f.cox[p]] = colValues(f.cox[p])[i];
+        for (var p = 0; p < coxCovs.length; p++) row[coxCovs[p]] = colValues(coxCovs[p])[i];
         rows.push(row);
       }
-      var predictors = f.cox.map(function (name) {
+      var predictors = coxCovs.map(function (name) {
         return { name: name, type: mc.types[name] === "numeric" ? "numeric" : "categorical" };
       });
       try { cox = S.cox(rows, { time: "time", event: "event", predictors: predictors }); } catch (e) { cox = { ok: false, warnings: [calm(e && e.message)] }; }
@@ -1835,7 +2077,7 @@
     var paragraph = survivalParagraph(cox, f.event);
     mc.results = {
       kind: "survival", ok: ok, km: km, lr: lr, cox: cox, event: f.event, sgroup: f.sgroup || "",
-      unadjusted: computeUnadjustedCox(f.time, f.event, f.cox),
+      unadjusted: computeUnadjustedCox(f.time, f.event, coxCovs),
       followUp: computeFollowUpSummary(f.time),
       totalRows: mc.rows.length, warnings: warnings, paragraph: paragraph
     };
@@ -1954,10 +2196,14 @@
       f.tests = [];
     }
     if (key === "matched") {
-      f.mgroup = f.mgroup || groups[0] || "";
-      f.exposure = f.exposure || binaryOptions()[0] || "";
+      var mbins = binaryOptions();
+      f.mgroup = f.mgroup || groups.find(function (c) { return /case|status|outcome|disease/i.test(c); }) || groups[0] || "";
+      if (!f.exposure || f.exposure === f.mgroup) {
+        f.exposure = mbins.find(function (c) { return c !== f.mgroup; }) || mbins[0] || "";
+      }
       f.matchSet = f.matchSet || "";
-      f.caseLevel = f.caseLevel || (mc.infer[f.mgroup] && mc.infer[f.mgroup].levels && mc.infer[f.mgroup].levels[0]) || "";
+      var mlv = (mc.infer[f.mgroup] && mc.infer[f.mgroup].levels) || [];
+      f.caseLevel = f.caseLevel || (stats() && typeof stats().defaultPositiveLevel === "function" ? stats().defaultPositiveLevel(mlv) : "") || mlv[mlv.length - 1] || mlv[0] || "";
     }
     mc.stage = "form";
     draw();
@@ -2012,8 +2258,9 @@
   function describeSummary(d) {
     if (!d) return "";
     if (d.mean != null && isFinite(d.mean)) {
-      var s = fmt(d.mean) + " ± " + fmt(d.sd);
-      if (d.median != null && isFinite(d.median)) s += " (median " + fmt(d.median) + ")";
+      var hasSd = d.sd != null && isFinite(d.sd) && (!d.n || d.n > 1);
+      var s = hasSd ? (fmt(d.mean) + " ± " + fmt(d.sd)) : (fmt(d.mean) + " (n=" + (d.n || 1) + ")");
+      if (hasSd && d.median != null && isFinite(d.median)) s += " (median " + fmt(d.median) + ")";
       return s;
     }
     if (d.counts && d.counts.length) {
@@ -2860,6 +3107,53 @@
         }
       }
       h += '</div>';
+    }
+    h += '</div>';
+    var audit = auditMasterChartData(mc.columns, mc.rows, mc.types, mc.infer, project());
+    var hasAuditIssues = audit.duplicates.length || audit.codingIssues.length || audit.impossible.length || audit.outliers.length || audit.unprespecified.length || audit.protocolMismatch;
+    h += '<div class="rmd-card rmd-mc-quality-card" data-rmd-mc-quality="1" style="margin:12px 0;">';
+    h += '  <h3 style="margin:0 0 6px;">Data Quality, Cleaning &amp; Protocol Alignment</h3>';
+    if (!hasAuditIssues && !audit.missingCols.length) {
+      h += '  <div class="rmd-banner rmd-banner-info" role="status">No duplicates, coding splits, impossible values, or protocol deviations detected. Raw upload is preserved.</div>';
+    } else {
+      if (audit.protocolMismatch) {
+        h += '  <div class="rmd-banner rmd-banner-warn" role="alert"><strong>Protocol mismatch warning:</strong> uploaded dataset columns do not match key terms in your project title or protocol. Check that you uploaded the right chart.</div>';
+      }
+      if (audit.unprespecified.length) {
+        h += '  <p class="rmd-mc-gloss"><strong>Unprespecified variable(s) (protocol deviation check):</strong> ' + esc(audit.unprespecified.join(", ")) + '</p>';
+      }
+      if (audit.duplicates.length) {
+        h += '  <p class="rmd-mc-gloss"><strong>Duplicate records detected (' + audit.duplicates.length + '):</strong> row ' + audit.duplicates.map(function (d) { return d.row + (d.id ? " (" + esc(d.id) + ")" : ""); }).join(", ") + '.</p>';
+      }
+      if (audit.codingIssues.length) {
+        h += '  <p class="rmd-mc-gloss"><strong>Category coding inconsistency:</strong> ' + audit.codingIssues.map(function (ci) { return esc(ci.col) + " [" + esc(ci.collisions.join("; ") || (ci.whitespaceRows + " whitespace")) + "]"; }).join("; ") + '.</p>';
+      }
+      if (audit.impossible.length) {
+        h += '  <p class="rmd-mc-gloss"><strong>Clinically impossible value(s) flagged (not auto-deleted):</strong> ' + audit.impossible.slice(0, 6).map(function (im) { return esc(im.col) + " row " + im.row + " = " + esc(im.val) + " (" + esc(im.rule) + ")"; }).join("; ") + '.</p>';
+      }
+      if (audit.outliers.length) {
+        h += '  <p class="rmd-mc-gloss"><strong>Extreme statistical outlier(s) (&gt; 3 x IQR, kept unless excluded):</strong> ' + audit.outliers.slice(0, 6).map(function (ol) { return esc(ol.col) + " row " + ol.row + " = " + esc(ol.val); }).join("; ") + '.</p>';
+      }
+    }
+    h += '  <div class="rmd-mc-actions" style="margin-top:8px;">';
+    if (audit.codingIssues.length) {
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="mc-harmonize-coding">Harmonize category codes</button>';
+    }
+    if (audit.duplicates.length) {
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="mc-dedup-rows">Exclude duplicate rows (' + audit.duplicates.length + ')</button>';
+    }
+    if (mc.rawRows && mc.rawRows.length && mc.auditLog && mc.auditLog.length > 1) {
+      h += '    <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-mc="mc-revert-raw">Revert to raw upload (' + mc.rawRows.length + ' rows)</button>';
+    }
+    h += '    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="mc-export-dict">Download Data Dictionary (.csv)</button>';
+    h += '  </div>';
+    if (mc.auditLog && mc.auditLog.length) {
+      h += '  <details style="margin-top:8px;"><summary style="font-size:12.5px;cursor:pointer;">Data Version &amp; Audit Trail (' + mc.auditLog.length + ')</summary><ul style="font-size:12px;margin:6px 0 0 18px;">';
+      for (var al = 0; al < mc.auditLog.length; al++) {
+        var entry = mc.auditLog[al];
+        h += '<li>' + esc(new Date(entry.ts).toISOString().slice(11, 19) + " UTC · " + entry.action + ": " + entry.detail) + '</li>';
+      }
+      h += '  </ul></details>';
     }
     h += '</div>';
     h += '<div class="rmd-mc-actions">';
@@ -4129,7 +4423,11 @@
     if (selMgroup) selMgroup.onchange = function () {
       mc.form.mgroup = selMgroup.value;
       var lv = (mc.infer[selMgroup.value] && mc.infer[selMgroup.value].levels) || [];
-      mc.form.caseLevel = lv[0] || "";
+      mc.form.caseLevel = (stats() && typeof stats().defaultPositiveLevel === "function" ? stats().defaultPositiveLevel(lv) : "") || lv[lv.length - 1] || lv[0] || "";
+      if (mc.form.exposure === mc.form.mgroup) {
+        var mb = binaryOptions();
+        mc.form.exposure = mb.find(function (c) { return c !== mc.form.mgroup; }) || mb[0] || "";
+      }
       draw();
     };
     var selCaseLevel = view.querySelector("#rmdMcCaseLevel");
@@ -4350,6 +4648,45 @@
       useInManuscript();
     } else if (act === "open-manuscript") {
       if (SMD.navigate) SMD.navigate("manuscript", { projectId: mc.pid });
+    } else if (act === "mc-harmonize-coding") {
+      var hRes = harmonizeCategoryCoding(mc.columns, mc.rows, mc.types);
+      mc.rows = hRes.rows;
+      mc.types = {};
+      inferAll();
+      for (var hi = 0; hi < mc.columns.length; hi++) if (isIdColumnName(mc.columns[hi])) mc.types[mc.columns[hi]] = "id";
+      mc.auditLog = mc.auditLog || [];
+      mc.auditLog.push({ ts: Date.now(), action: "harmonize_coding", detail: "Standardized " + hRes.changedCells + " category cell(s) across working copy (raw snapshot preserved)." });
+      mc.notice = "Standardized " + hRes.changedCells + " category cell(s). Raw upload remains unchanged.";
+      draw();
+    } else if (act === "mc-dedup-rows") {
+      var dRes = excludeDuplicateRows(mc.columns, mc.rows, mc.types);
+      mc.rows = dRes.rows;
+      inferAll();
+      for (var di = 0; di < mc.columns.length; di++) if (isIdColumnName(mc.columns[di])) mc.types[mc.columns[di]] = "id";
+      mc.auditLog = mc.auditLog || [];
+      mc.auditLog.push({ ts: Date.now(), action: "exclude_duplicates", detail: "Excluded " + dRes.removedCount + " duplicate row(s); " + mc.rows.length + " rows remain." });
+      mc.notice = "Excluded " + dRes.removedCount + " duplicate row(s). Original upload can be restored anytime.";
+      draw();
+    } else if (act === "mc-revert-raw") {
+      if (mc.rawRows && mc.rawRows.length) {
+        mc.rows = cloneJsonSafe(mc.rawRows) || mc.rawRows.slice();
+        if (mc.rawColumns && mc.rawColumns.length) mc.columns = mc.rawColumns.slice();
+        mc.types = {};
+        inferAll();
+        for (var ri = 0; ri < mc.columns.length; ri++) if (isIdColumnName(mc.columns[ri])) mc.types[mc.columns[ri]] = "id";
+        mc.auditLog = mc.auditLog || [];
+        mc.auditLog.push({ ts: Date.now(), action: "revert_raw", detail: "Reverted working sheet to original upload (" + mc.rows.length + " rows)." });
+        mc.notice = "Reverted working chart to the original upload (" + mc.rows.length + " rows).";
+        draw();
+      }
+    } else if (act === "mc-export-dict") {
+      var ddCsv = buildDataDictionaryCsv(mc.columns, mc.types, mc.infer, mc.varLabels, mc.varUnits);
+      var slug = (SMD.p2 && SMD.p2.fileSlug) ? SMD.p2.fileSlug(mc.fileName || "masterchart", "data-dictionary") : "masterchart";
+      if (SMD.p2 && SMD.p2.downloadText) {
+        SMD.p2.downloadText(slug + "-data-dictionary.csv", ddCsv, "text/csv");
+        mc.notice = "Data dictionary CSV downloaded.";
+        draw();
+      }
     }
   }
 
@@ -4438,6 +4775,10 @@
     _saveAggregateAnalysis: saveAggregateAnalysis,
     _buildDocxTablesAndFigures: buildDocxTablesAndFigures,
     _exportMcFigure: exportMcFigure,
+    _auditMasterChartData: auditMasterChartData,
+    _harmonizeCategoryCoding: harmonizeCategoryCoding,
+    _excludeDuplicateRows: excludeDuplicateRows,
+    _buildDataDictionaryCsv: buildDataDictionaryCsv,
     _manuscriptTextFor: function (resultsObj, varLabels, varUnits, valueLabels) {
       var prevR = mc.results;
       var prevVL = mc.varLabels;
@@ -4460,7 +4801,11 @@
       buildKmPath: buildKmPath, riskAtTime: riskAtTime, buildMatchedPairs: buildMatchedPairs,
       checkMcEthicsApproval: checkMcEthicsApproval, runMcCloudFallback: runMcCloudFallback,
       isIpdComplianceSatisfied: isIpdComplianceSatisfied,
-      humanColumnLabel: humanColumnLabel
+      humanColumnLabel: humanColumnLabel,
+      auditMasterChartData: auditMasterChartData,
+      harmonizeCategoryCoding: harmonizeCategoryCoding,
+      excludeDuplicateRows: excludeDuplicateRows,
+      buildDataDictionaryCsv: buildDataDictionaryCsv
     };
   }
 

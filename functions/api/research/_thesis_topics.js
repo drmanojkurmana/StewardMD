@@ -825,7 +825,7 @@ export async function thesisTopics(ctx, body) {
     costMt: gen.costMt,
     model: gen.model,
     notice: topics.length < MIN_TOPICS
-      ? "Only " + topics.length + " topics passed the published-paper check, even after a second try. Widen the intake to see more."
+      ? "Only " + topics.length + " " + (topics.length === 1 ? "topic" : "topics") + " passed the published-paper check, even after a second try. Widen the intake to see more."
       : "",
     requestId,
   }, 200, { "x-request-id": requestId });
