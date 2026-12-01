@@ -16,6 +16,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("video"); ap.add_argument("out")
 ap.add_argument("--scale", type=float, default=1.0); ap.add_argument("--wm", default="570,1130,630,1190")
 ap.add_argument("--crf", default="20"); ap.add_argument("--report", action="store_true")
+# --audio: keep the video's own sound (AAC); --beats-gap/--beats-most: denser haptics for a film that hits often
+ap.add_argument("--audio", action="store_true"); ap.add_argument("--beats-gap", type=int, default=1200); ap.add_argument("--beats-most", type=int, default=5)
 a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 tmp = tempfile.mkdtemp(); src, key, stk = os.path.join(tmp, "s"), os.path.join(tmp, "k"), os.path.join(tmp, "st"); os.makedirs(src); os.makedirs(key); os.makedirs(stk)
@@ -46,7 +48,8 @@ for f in fs:
     st.save(os.path.join(stk, os.path.basename(f)))
 first = Image.open(os.path.join(key, os.path.basename(fs[0])))
 mp4 = os.path.join(a.out, "cinema.mp4")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-i", os.path.join(stk, "%04d.png"), "-c:v", "libx264", "-preset", "slow",
+snd = ["-i", a.video, "-map", "0:v", "-map", "1:a?", "-c:a", "aac", "-b:a", "128k", "-shortest"] if a.audio else ["-an"]
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-i", os.path.join(stk, "%04d.png")] + snd + ["-c:v", "libx264", "-preset", "slow",
                 "-crf", a.crf, "-pix_fmt", "yuv420p", "-profile:v", "high", "-tune", "film", "-movflags", "+faststart", mp4], check=True)
 meta = {"w": first.width, "h": first.height, "frames": len(fs), "fps": 24, "stacked": True, "bytes": os.path.getsize(mp4)}
 if a.report:
@@ -67,7 +70,8 @@ if a.report:
     meta["ssim"] = float([l for l in r.splitlines() if "SSIM" in l][-1].split("All:")[1].split()[0])
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from beats import beats as find_beats
-meta["beats"] = find_beats(a.video)   # the strikes, for the haptics (tools/mascot/beats.py)
+meta["beats"] = find_beats(a.video, gap_ms=a.beats_gap, most=a.beats_most)
+if a.audio: meta["sound"] = True   # the strikes, for the haptics (tools/mascot/beats.py)
 meta["ms"] = round(len(fs) * 1000 / 24)
 json.dump(meta, open(os.path.join(a.out, "cinema.json"), "w"))
 shutil.rmtree(tmp, ignore_errors=True)   # thousands of full-size frames: never leave them behind
