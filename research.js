@@ -2755,8 +2755,9 @@
     for (var mt = 0; mt < list.length; mt++) {
       var aName = list[mt];
       var aActive = currentScreen === aName;
-      var aPill = PILL_LABELS[aName] || TAB_LABELS[aName] || aName;
-      var aFull = TAB_LABELS[aName] || aName;
+      var isDiagStrobe = aName === "strobe" && proj && String(proj.studyType || proj.study_type || "").toLowerCase().indexOf("diagnostic") >= 0;
+      var aPill = isDiagStrobe ? "STARD flow" : (PILL_LABELS[aName] || TAB_LABELS[aName] || aName);
+      var aFull = isDiagStrobe ? "STARD flow" : (TAB_LABELS[aName] || aName);
       var aAttr = aPill !== aFull ? ' aria-label="' + esc(aFull) + '"' : '';
       out.push('<button type="button" class="rmd-tab' + (aActive ? ' rmd-tab-active' : '') + '" data-rmd-tab="' + aName + '"' + (aActive ? ' aria-current="page"' : '') + aAttr + '>' + esc(aPill) + '</button>');
     }
@@ -3208,6 +3209,7 @@
     }
     if (t.indexOf("case-control") >= 0 || t.indexOf("case control") >= 0) return true;
     if (t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0) return true;
+    if (t.indexOf("diagnostic") >= 0) return true;
     if (t.indexOf("cohort") >= 0) return true;
     if (t.indexOf("observational") >= 0) return true;
     return false;
@@ -3232,6 +3234,9 @@
     var t;
     if (steps) return copySteps(steps);
     t = ((project && project.studyType) || "").toLowerCase();
+    if (t.indexOf("diagnostic") >= 0 && t.indexOf("review") < 0 && t.indexOf("synthesis") < 0) {
+      return ["plan", "protocol", "iec", "masterchart", "manuscript", "checklist", "ready"];
+    }
     if (t.indexOf("survey") >= 0 && t.indexOf("synthesis") < 0) {
       return ["plan", "protocol", "iec", "masterchart", "manuscript", "checklist", "ready"];
     }
@@ -3263,7 +3268,8 @@
     t = ((project && project.studyType) || "").toLowerCase();
     if (step === "protocol") return "none";
     if (t.indexOf("thesis") >= 0) return preferredChecklist(project && (project.serverId || project.id)) || "strobe";
-    if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0 || t.indexOf("diagnostic") >= 0) return "strobe";
+    if (t.indexOf("diagnostic") >= 0) return "stard";
+    if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0) return "strobe";
     return "prisma2020";
   }
 

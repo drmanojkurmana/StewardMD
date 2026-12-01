@@ -1526,6 +1526,125 @@
     return pack("missing", "", ["No Master Chart dataset or baseline analysis is stored."]);
   }
 
+  function isStardChecklist(checklist) {
+    var id = low(checklist && checklist.id);
+    return id === "stard" || id === "stard2015";
+  }
+
+  function fillStardItem(view, item) {
+    var num = item.num;
+    var entered = manualText(view, num);
+    var m, found, hit, terms;
+    if (entered) return pack("manual", entered, ["Researcher entry."]);
+
+    terms = ["diagnostic", "accuracy", "sensitivity", "specificity", "roc", "auc", "stard"];
+    if (num === "1") {
+      found = findHeading(view, ["title page", "title and abstract", "title and keywords", "title"]);
+      if (found && found.section.paragraphs.length) {
+        hit = findPara(found.section, terms);
+        if (hit >= 0) return pack("auto", found.section.paragraphs[hit], ["Title identifies diagnostic accuracy study."], ptr(found, hit));
+      }
+      if (view.manuscriptTitle && findPara({ paragraphs: [view.manuscriptTitle] }, terms) >= 0) {
+        return pack("auto", view.manuscriptTitle, ["Title identifies diagnostic accuracy study."], { section: "Title", paragraph: 0 });
+      }
+      m = strobeMatchSection(view, ["abstract"], terms, false, "Abstract identifies diagnostic accuracy metrics.");
+      if (m) return m;
+      return genericManuscript(view, item);
+    }
+    if (num === "2") return fillAbstract(view);
+    if (num === "3") return fillRationale(view);
+    if (num === "4") {
+      if (view.question || view.objectives || view.projectQuestion) {
+        return pack("auto", joinParts([view.question || view.projectQuestion, view.objectives]), ["Diagnostic accuracy objectives stored."]);
+      }
+      return strobeMatchSection(view, ["introduction", "background", "abstract"], ["objective", "aim", "evaluate", "diagnostic accuracy", "sensitivity"], true, "Objectives reported in Introduction.");
+    }
+    if (num === "5") {
+      return strobeMatchSection(view, ["methods"], ["prospective", "retrospective", "cross-sectional", "consecutive", "planned"], true, "Data collection timing reported in Methods.") || genericProtocol(view);
+    }
+    if (num === "6" || num === "7" || num === "8" || num === "9") {
+      var pNeedles = num === "6" ? ["inclusion", "exclusion", "eligib"] :
+        (num === "7" ? ["symptom", "suspected", "presenting", "prior", "identified"] :
+        (num === "8" ? ["setting", "hospital", "unit", "department", "location", "between", "202"] :
+        ["consecutive", "random", "convenience", "enrolled"]));
+      m = strobeMatchSection(view, ["methods"], pNeedles, false, "Participant selection reported in Methods.", item);
+      if (m) return m;
+      return genericProtocol(view);
+    }
+    if (num === "10a" || num === "10b" || num === "11" || num === "12a" || num === "12b" || num === "13a" || num === "13b") {
+      var tNeedles = num === "10a" ? ["index test", "procalcitonin", "assay", "measured", "method"] :
+        (num === "10b" ? ["reference standard", "gold standard", "culture", "biopsy", "confirmed"] :
+        (num === "11" ? ["rationale", "gold standard", "reference standard", "accepted"] :
+        (num === "12a" ? ["cut-off", "cutoff", "threshold", "youden", "pre-specified", "exploratory"] :
+        (num === "12b" ? ["reference", "positive", "negative", "definition", "criteria"] :
+        ["blind", "masked", "unaware", "independent"]))));
+      m = strobeMatchSection(view, ["methods"], tNeedles, false, "Test methods reported in Methods.", item);
+      if (m) return m;
+      return genericProtocol(view);
+    }
+    if (num === "14" || num === "15" || num === "16" || num === "17") {
+      var aNeedles = num === "14" ? ["roc", "auc", "delong", "clopper-pearson", "sensitivity", "specificity", "statistical"] :
+        (num === "15" ? ["indeterminate", "inconclusive", "equivocal"] :
+        (num === "16" ? ["missing", "complete-case", "complete case", "excluded"] :
+        ["subgroup", "variability", "exploratory", "pre-specified", "paired delong"]));
+      m = strobeMatchSection(view, ["methods", "results"], aNeedles, false, "Diagnostic statistical methods reported.", item);
+      if (m) return m;
+      return genericAnalysis(view);
+    }
+    if (num === "18") {
+      m = strobeMatchSection(view, ["methods"], ["sample size", "buderer", "precision", "power", "participants were required", "calculated"], false, "Sample size determination reported in Methods.");
+      if (m) return m;
+      return genericProtocol(view);
+    }
+    if (num === "19") {
+      if (view.strobe && typeof view.strobe === "object") {
+        var st = view.strobe;
+        var flowParts = [];
+        if (st.potentiallyEligible) flowParts.push(st.potentiallyEligible + " potentially eligible");
+        if (st.excludedTotal) flowParts.push(st.excludedTotal + " excluded");
+        if (st.includedInStudy) flowParts.push(st.includedInStudy + " included");
+        if (st.analysed) flowParts.push(st.analysed + " analysed");
+        if (flowParts.length) return pack("auto", "Participant flow: " + flowParts.join(", ") + " (Figure 1).", ["Participant flow counts are stored."]);
+      }
+      return strobeMatchSection(view, ["results"], ["figure 1", "flow", "eligible", "excluded", "analysed"], true, "Participant flow reported in Results.");
+    }
+    if (num === "20" || num === "21a" || num === "21b" || num === "22" || num === "25") {
+      var rNeedles = num === "20" ? ["table 1", "baseline", "demographic", "age", "characteristics"] :
+        (num === "21a" ? ["severity", "with", "target condition", "positive", "cases"] :
+        (num === "21b" ? ["alternative", "without", "negative", "diagnosis", "controls"] :
+        (num === "22" ? ["interval", "hours", "simultaneous", "prior to", "before"] :
+        ["adverse", "harm", "complication", "no adverse"])));
+      m = strobeMatchSection(view, ["results", "methods"], rNeedles, false, "Participant and clinical results reported.", item);
+      if (m) return m;
+      if (num === "20") return genericMasterchart(view);
+    }
+    if (num === "23" || num === "24") {
+      var mNeedles = num === "23" ? ["table 2", "cross-tabulation", "true positive", "false positive", "tp", "fp", "fn", "tn"] :
+        ["sensitivity", "specificity", "95% ci", "auc", "youden", "ppv", "npv", "lr+"];
+      m = strobeMatchSection(view, ["results"], mNeedles, true, "Diagnostic accuracy estimates reported in Results.", item);
+      if (m) return m;
+      return genericAnalysis(view);
+    }
+    if (num === "26" || num === "27") {
+      var dNeedles = num === "26" ? ["limitation", "bias", "spectrum", "optimism", "generaliz", "generalis"] :
+        ["clinical practice", "clinical utility", "intended", "triage", "rule-out", "rule-in", "implication"];
+      m = strobeMatchSection(view, ["discussion", "conclusion"], dNeedles, true, "Discussion addresses STARD item.", item);
+      if (m) return m;
+    }
+    if (num === "28" || num === "29") {
+      var oNeedles = num === "28" ? ["regist", "ctri", "not registered", "iec", "ethics"] : ["protocol", "access", "available", "supplementary"];
+      m = strobeMatchSection(view, ["methods", "declarations"], oNeedles, false, "Protocol or registration statement reported.");
+      if (m) return m;
+      if (num === "29" && (view.protocol || view.question)) {
+        return pack("auto", "Full study protocol locked and stored in ResearchMD project records.", ["Study protocol is stored."]);
+      }
+    }
+    if (num === "30") {
+      return fillDeclare(view, "funding", ["funding", "support", "declarations"], "Funding", ["funding", "support", "grant", "sponsor"]);
+    }
+    return genericManuscript(view, item);
+  }
+
   function isStrobeChecklist(checklist) {
     return low(checklist && checklist.id) === "strobe";
   }
@@ -2026,6 +2145,10 @@
       packed = fillStrobeItem(view, item);
       if (packed) return finish(view, item, packed);
     }
+    if (isStardChecklist(checklist)) {
+      packed = fillStardItem(view, item);
+      if (packed) return finish(view, item, packed);
+    }
     entered = manualText(view, item.num);
     if (entered) {
       return finish(view, item, pack("manual", entered, ["Researcher entry."]));
@@ -2122,7 +2245,8 @@
     if (t.indexOf("case-report") !== -1 || t.indexOf("case report") !== -1) return "care";
     if (t.indexOf("rct") !== -1 || t.indexOf("randomized") !== -1 || t.indexOf("randomised") !== -1 || t.indexOf("trial") !== -1) return "consort";
     if (t.indexOf("cohort") !== -1 && t.indexOf("synthesis") === -1) return "strobe";
-    if (t.indexOf("observational") !== -1 || t.indexOf("survey") !== -1 || t.indexOf("diagnostic") !== -1 || t.indexOf("thesis") !== -1 ||
+    if (t.indexOf("diagnostic") !== -1) return "stard";
+    if (t.indexOf("observational") !== -1 || t.indexOf("survey") !== -1 || t.indexOf("thesis") !== -1 ||
         t.indexOf("master chart") !== -1 || t.indexOf("masterchart") !== -1 || t.indexOf("original study") !== -1 ||
         t.indexOf("cross-sectional") !== -1 || t.indexOf("cross sectional") !== -1) {
       return "strobe";

@@ -107,6 +107,14 @@
       firstScreen: "plan"
     },
     {
+      key: "diagnostic",
+      title: "Check how good a test is",
+      eg: "A diagnostic accuracy study (STARD). Example: serum procalcitonin vs blood culture for neonatal sepsis.",
+      studyType: "Diagnostic Accuracy Study",
+      defaultTitle: "My diagnostic accuracy study",
+      firstScreen: "plan"
+    },
+    {
       key: "obs",
       title: "Study patient records or a survey",
       eg: "An observational study. Example: outcomes after a new clinic pathway.",
@@ -394,6 +402,7 @@
       h.push('            <option value="Case-Control study">Case-Control Study (STROBE)</option>');
       h.push('            <option value="Randomized Controlled Trial">Randomized Controlled Trial (CONSORT)</option>');
       h.push('            <option value="Cross-Sectional Survey">Cross-Sectional Survey (STROBE)</option>');
+      h.push('            <option value="Diagnostic Accuracy Study">Diagnostic Accuracy Study (STARD)</option>');
       h.push('            <option value="Cross-Sectional / Master Chart Study">Original Study / Master Chart (STROBE)</option>');
       h.push('            <option value="Thesis to Journal Article">Thesis to Journal Article</option>');
       h.push('            <option value="Randomized Controlled Trials">Randomized Controlled Trials Review</option>');

@@ -48,7 +48,8 @@
     }
     return t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0 || t.indexOf("survey") >= 0 ||
       t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("case-control") >= 0 || t.indexOf("case control") >= 0 ||
-      t.indexOf("master chart") >= 0;
+      t.indexOf("master chart") >= 0 ||
+      (t.indexOf("diagnostic") >= 0 && t.indexOf("review") < 0 && t.indexOf("synthesis") < 0);
   }
 
   function isPrimaryStudy(project) {
