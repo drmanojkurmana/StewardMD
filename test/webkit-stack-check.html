@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>stacked film check</title>
+<!-- Plays a stacked film (tools/mascot/cinema.py) through prep-mascot-pack.js's WebGL over text, then reports whether
+     the clear parts really are clear. Open in Safari (WebKit, as on the iPad): node test/webkit-stack-check.mjs -->
+<style>body{margin:0;background:#f5f3ee;font:20px system-ui}p{margin:16px}#cv{position:fixed;left:0;top:0}</style>
+<p>Question text under the film. If you can read this through the clear parts, the film is transparent.</p>
+<p>Option A. Option B. Option C. Option D.</p>
+<video id="v" muted playsinline webkit-playsinline src="film.mp4" style="position:absolute;width:2px;height:2px;opacity:.01"></video>
+<canvas id="cv"></canvas>
+<script src="prep-mascot-pack.js"></script>
+<script>
+var v = document.getElementById("v"), cv = document.getElementById("cv"), out = {};
+var g = PREP_MASCOT_PACK._stackGL(cv, { w: +(location.search.match(/w=(\d+)/) || [0, 720])[1], h: +(location.search.match(/h=(\d+)/) || [0, 1280])[1] });
+out.gl = !!g;
+v.play().then(function () { out.played = true; }, function (e) { out.playErr = String(e); });
+function frame() {
+  if (v.readyState >= 2 && g) {
+    g.draw(v);
+    if (v.currentTime > 3 && !out.done) {
+      var gl = cv.getContext("webgl") || cv.getContext("experimental-webgl"), W = cv.width, H = cv.height, px = new Uint8Array(W * H * 4);
+      gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      var clear = 0, solid = 0, n = 0, white = 0;
+      for (var i = 0; i < px.length; i += 4 * 97) { n++; var a = px[i + 3]; if (a === 0) clear++; if (a === 255) solid++; if (a > 200 && px[i] > 240 && px[i + 1] > 240 && px[i + 2] > 240) white++; }
+      out.size = [W, H]; out.clear = +(clear / n).toFixed(3); out.solid = +(solid / n).toFixed(3); out.white = +(white / n).toFixed(3);
+      out.corner = Array.prototype.slice.call(px, 0, 4); out.done = true; out.ua = navigator.userAgent;
+      fetch("/result", { method: "POST", body: JSON.stringify(out) });
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+setTimeout(function () { if (!out.done) fetch("/result", { method: "POST", body: JSON.stringify(out) }); }, 9000);
+</script>

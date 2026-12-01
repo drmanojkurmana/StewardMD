@@ -34,7 +34,7 @@ async function ensureServer() {
   for (let i = 0; i < 30; i++) { try { await fetch(BASE); return; } catch { await sleep(200); } }
 }
 await ensureServer();
-const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${userDir}`, "--no-first-run", "--no-default-browser-check", "--disable-dev-shm-usage", "--disable-gpu"], { stdio: ["ignore", "ignore", "pipe"] });
+const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${userDir}`, "--no-first-run", "--no-default-browser-check", "--disable-dev-shm-usage", "--disable-gpu", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"], { stdio: ["ignore", "ignore", "pipe"] });
 let chromeErr = ""; chrome.stderr.on("data", (d) => { chromeErr += d; });
 
 let msgId = 1; const pending = new Map(); let ws, sessionId; const errors = [], reqs = [];
@@ -114,7 +114,7 @@ try {
   const cached = await evA(`(async function(){ var c=await caches.open("smd-mascot-v1"); return (await c.keys()).length; })()`);
   const nFilms = (JSON.parse(fs.readFileSync(join(PACK, "manifest.json"), "utf8")).cinemas || []).length;
   ok(cached === files.length + 2 + nFilms, "Cache Storage holds the manifest, the thumbnail, every atlas" + (nFilms ? " and each celebration film in the one format this phone plays" : "") + " (" + cached + ")");
-  ok(/Remove download/.test(await text(`.pmp-wrap .pmp-sub`)), "a Remove download button is offered");
+  ok(/Remove download/.test(await text(`.pmp-wrap [data-pmp=remove][data-id=${ID}]`)), "a Remove download button is offered");
   await shot("picker-done");
   await click(`.pmp-wrap .pn-btn[data-pmp=close]`);
   ok(await until(`return !document.querySelector(".pmp-wrap") && /${NAME}/.test((document.querySelector("#smdPrep [data-act=buddy]")||{textContent:""}).textContent);`, 3000), "Done closes the sheet; the menu row now says " + NAME);

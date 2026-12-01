@@ -19,7 +19,7 @@
   var PACKS = {
     gojo: { id: "gojo", name: "Gojo", sub: "Reacts to every answer. Hollow Purple on a perfect set.", version: 3, approxBytes: 20398854 },
     tanjiro: { id: "tanjiro", name: "Tanjiro", sub: "Reacts to every answer. Water Breathing on a perfect set.", version: 2, approxBytes: 5190772 },
-    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "A new full-screen celebration every 5 in a row: Thunderclap and three thunder dragons.", version: 4, approxBytes: 31286756, filmBytes: { webm: 50060583, mp4: 92669580 } },
+    zenitsu: { id: "zenitsu", name: "Zenitsu", sub: "A new full-screen celebration every 5 in a row: Thunderclap and three thunder dragons.", version: 5, approxBytes: 31286756, filmBytes: 29951306 },
     inosuke: { id: "inosuke", name: "Inosuke", sub: "Reacts to every answer. Beast Breathing on a perfect set.", version: 2, approxBytes: 31451314 },
     giyu: { id: "giyu", name: "Giyu", sub: "Reacts to every answer. Water Dragon on a perfect set.", version: 2, approxBytes: 31888066 },
     rengoku: { id: "rengoku", name: "Rengoku", sub: "Reacts to every answer. Flame Breathing on a perfect set.", version: 2, approxBytes: 38498946 },
@@ -71,7 +71,12 @@
   function appleWV() { var ua = (G.navigator && G.navigator.userAgent) || ""; return /iPhone|iPad|iPod|Macintosh/.test(ua) && !/Android|Chrome|CriOS/.test(ua); }
   function filmsOf(m) {
     var apple = appleWV();
-    return ((m && m.cinemas) || []).map(function (c) { var f = apple ? c.mp4 : c.webm; return f ? { tier: c.tier, file: f.file, bytes: f.bytes, ms: c.ms, beats: c.beats } : null; }).filter(Boolean);
+    // "stack": one plain H.264 for every phone, colour over alpha, recombined in WebGL (tools/mascot/cinema.py). The older
+    // per-platform files (VP9 / HEVC with alpha) only where they worked: never on Apple (a white wall on the iPad).
+    return ((m && m.cinemas) || []).map(function (c) {
+      var f = c.stack || (apple ? null : c.webm);
+      return f ? { tier: c.tier, file: f.file, bytes: f.bytes, ms: c.ms, beats: c.beats, w: c.w, h: c.h, stacked: !!c.stack } : null;
+    }).filter(Boolean);
   }
   /* pickFilm(films, n): which one plays at n in a row (owner 2026-12-01: "all four videos must come alternatively:
      first 5 one video, next 5 one, next 5 one"): every 5 the next film in the manifest's order, round and round
@@ -154,7 +159,7 @@
     }).then(function () {
       // ask the phone to keep the cache under storage pressure (best effort; refused or absent is fine)
       try { if (G.navigator.storage && G.navigator.storage.persist) G.navigator.storage.persist().then(null, function () {}); } catch (e) {}
-      var films = filmsOf(man).map(function (f) { return { tier: f.tier, file: f.file, ms: f.ms, beats: f.beats }; });
+      var films = filmsOf(man).map(function (f) { return { tier: f.tier, file: f.file, ms: f.ms, beats: f.beats, w: f.w, h: f.h, stacked: f.stacked }; });
       lsSet("smd_mascot_" + id, JSON.stringify({ v: PACKS[id].version, bytes: man.bytes, at: Date.now(), films: films }));
       // the older versions' copies are not needed any more
       cache.keys().then(function (ks) { ks.forEach(function (rq) { if (rq.url.indexOf(pre) === 0 && rq.url.indexOf(base) !== 0) cache.delete(rq); }); }, function () {});
@@ -192,12 +197,10 @@
   function celebrate(n, reduce) {
     if (CEL) return true;
     if (reduce || reducedMotion() || lsGet("smd_prep_buddy") === "0" || !canStore()) return false;
-    // shortcut: HEVC-with-alpha drew a white wall over the question on iPad (owner 2026-12-01); Apple gets the confetti
-    // until the films are re-encoded in a format WebKit composites correctly
-    if (appleWV()) return false;
     var id = current(), r = PACKS[id] && rec(id);
     var fm = r && r.films && pickFilm(r.films, n || 5);
-    if (!fm) return false;
+    // an older install's alpha video never plays on Apple (it drew a white wall on the iPad, owner 2026-12-01)
+    if (!fm || (!fm.stacked && appleWV()) || (fm.stacked && !glOK())) return false;
     var url = packBase(id) + fm.file, me = CEL = { t: [] };
     // he arrives: buzz now, in the same moment as the answer (owner 2026-12-01: "haptics should vibrate when he arrives")
     buzz();
@@ -209,11 +212,14 @@
       var u = G.URL.createObjectURL(b), w = D.createElement("div"), v = D.createElement("video"), ended = false, beats = [];
       w.className = "pmp-cine"; w.setAttribute("aria-hidden", "true");
       v.muted = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.playsInline = true;
-      v.preload = "auto"; v.src = u; w.appendChild(v); D.body.appendChild(w); D.documentElement.classList.add("pmp-cine-on");
+      v.preload = "auto"; v.src = u; w.appendChild(v);
+      var gl = null, draw = null;
+      if (fm.stacked) { v.className = "pmp-src"; var cv = D.createElement("canvas"); w.appendChild(cv); gl = stackGL(cv, fm); if (!gl) { G.URL.revokeObjectURL(u); return fail(); } draw = gl.draw; }
+      D.body.appendChild(w); D.documentElement.classList.add("pmp-cine-on");
       function end(bad) {
         if (ended) return; ended = true;
         me.t.forEach(G.clearTimeout); try { v.pause(); } catch (e) {}
-        if (w.parentNode) w.parentNode.removeChild(w); G.URL.revokeObjectURL(u);
+        if (gl) gl.free(); if (w.parentNode) w.parentNode.removeChild(w); G.URL.revokeObjectURL(u);
         D.documentElement.classList.remove("pmp-cine-on"); if (CEL === me) CEL = null;
         if (bad) fail();
       }
@@ -228,12 +234,48 @@
         if (ended) return;
         var t = (v.currentTime || 0) * 1000;
         while (beats.length && t >= beats[0]) { beats.shift(); buzz(); }
+        if (draw && v.readyState >= 2) { try { draw(v); } catch (e) { return end(true); } }
         G.requestAnimationFrame ? G.requestAnimationFrame(poll) : G.setTimeout(poll, 33);
       }
       poll();
       var p = v.play(); if (p && p.then) p.then(null, function () { end(true); });
     }, fail);
     return true;
+  }
+  /* stackGL(canvas, film): WebGL that draws a stacked film (premultiplied colour in the top half, alpha as grey in the
+     bottom half) as a transparent picture, sized to fit the screen. null when WebGL is not there (the caller falls back
+     to the confetti). */
+  var glTried = null;
+  function glOK() { if (glTried === null) { try { var c = D.createElement("canvas"); glTried = !!(c.getContext("webgl") || c.getContext("experimental-webgl")); } catch (e) { glTried = false; } } return glTried; }
+  function stackGL(cv, fm) {
+    var o = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false };
+    var gl = cv.getContext("webgl", o) || cv.getContext("experimental-webgl", o); if (!gl) return null;
+    function sh(type, src) { var x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}"));
+    // colour from the top half, alpha from the bottom half; min() keeps the premultiplied colour within its alpha
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, "precision mediump float;uniform sampler2D t;varying vec2 v;void main(){vec3 c=texture2D(t,vec2(v.x,v.y*.5)).rgb;float a=texture2D(t,vec2(v.x,.5+v.y*.5)).r;gl_FragColor=vec4(min(c,vec3(a)),a);}"));
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    // fit the film (w x h, one half) inside the screen; never more pixels than the film has
+    var fw = fm.w || 720, fh = fm.h || 1280, vw = G.innerWidth || 390, vh = G.innerHeight || 844, s = Math.min(vw / fw, vh / fh);
+    var dpr = Math.min(G.devicePixelRatio || 1, 3), cw = Math.round(fw * s), chh = Math.round(fh * s);
+    cv.style.width = cw + "px"; cv.style.height = chh + "px";
+    cv.width = Math.min(fw, Math.round(cw * dpr)); cv.height = Math.min(fh, Math.round(chh * dpr));
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    return {
+      draw: function (video) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      },
+      free: function () { try { gl.deleteTexture(tx); gl.deleteBuffer(b); gl.deleteProgram(pr); var ext = gl.getExtension("WEBGL_lose_context"); if (ext) ext.loseContext(); } catch (e) {} }
+    };
   }
   function buzz() { if (D.hidden) return; try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.celebrate) G.SMD_HAPTICS.celebrate(); } catch (e) {} }
 
@@ -445,6 +487,8 @@
     ".pmp-cine-on .pmp .pmp-cv{opacity:0;transition:opacity 160ms ease}" +
     ".pmp-cine{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:transparent}" +
     ".pmp-cine video{width:100vw;height:100vh;object-fit:contain;background:transparent;pointer-events:none}" +
+    ".pmp-cine video.pmp-src{position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01}" +
+    ".pmp-cine canvas{display:block;pointer-events:none;background:transparent}" +
     ".pmp-cv{position:absolute;pointer-events:none}" +
     ".pmp-hit{position:absolute;inset:-4px;pointer-events:auto;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
     ".pmp-tab{display:none;position:absolute;right:0;bottom:8px;width:22px;height:40px;border:1px solid var(--pn-edge,#d5dde6);border-right:0;border-radius:10px 0 0 10px;background:var(--pn-card,#fff);color:var(--pn-mut,#556079);font:700 15px/1 system-ui,sans-serif;pointer-events:auto;padding:0}" +
@@ -536,7 +580,7 @@
   }
   function sizeOf(id) {
     var p = PACKS[id], r = rec(id);
-    var fb = p.filmBytes ? (filmsOf({ cinemas: [{ webm: { file: "w", bytes: p.filmBytes.webm }, mp4: { file: "m", bytes: p.filmBytes.mp4 } }] })[0] || {}).bytes || 0 : 0;
+    var fb = p.filmBytes || 0;   // the celebration films: one set for every phone
     return fmtMB(r ? r.bytes + (r.films ? fb : 0) : p.approxBytes + fb);
   }
   /* The preview (owner 2026-12-01: "preview at study buddy to see and select each model"): his idle, a right answer and
@@ -636,6 +680,6 @@
   G.PREP_MASCOT_PACK = {
     _pure: PURE, PACKS: PACKS, ready: ready, install: install, cancel: cancel, remove: remove, mount: mount,
     openPicker: openPicker, back: function () { if (pick && pick.view) { pick.view = null; paintPicker(); return true; } return closePicker(); }, current: current, label: label, celebrate: celebrate,
-    celebrating: function () { return !!CEL; }
+    celebrating: function () { return !!CEL; }, _stackGL: stackGL   // for the WebKit check (test/webkit-stack-check.html)
   };
 })(typeof window !== "undefined" ? window : this);

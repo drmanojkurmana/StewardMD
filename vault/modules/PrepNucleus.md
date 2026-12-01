@@ -215,6 +215,13 @@ more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
   the size and the same Download and use / Use button. Settings > Study buddy has a Character row that opens the same
   sheet (`p-char`). Android back leaves the preview first. A new pack needs `preview.py` then
   `upload.mjs <dir> --only preview.webp` (or a full upload: it includes preview.webp when present).
+  **Films are stacked H.264 (2026-12-01):** the VP9/HEVC-with-alpha films drew an opaque white wall with blocky edges
+  over the question on the owner's iPad (HEVC alpha in WKWebView). Now each film is ONE plain H.264 MP4 twice the
+  height, premultiplied colour on top and alpha as grey below (`tools/mascot/cinema.py`), recombined by WebGL in
+  `stackGL` (hidden `<video>` -> texture -> canvas). Same file on every phone, 5.8 to 8.9 MB each (was 11 to 33 MB),
+  SSIM 0.986 to 0.990. Checked in real WebKit with `node test/webkit-stack-check.mjs <film> [w=1280&h=720]` (opens
+  Safari, reads the pixels back: corners alpha 0, no white). Older installs' alpha films never play on Apple; no WebGL:
+  confetti. Zenitsu v5.
   **Celebrations, every MCQ screen (2026-12-01, owner: "with all 5 achievements, in every module", "for every 5 one
   video, for every 10 one video", "haptics when he arrives"):** `PREP_MASCOT_PACK.celebrate(n)` is the one entry point,
   called at 5, 10, 15... in a row by practice sets (`prep.js` streakCele, study mode only: a test never shows
