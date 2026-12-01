@@ -4809,7 +4809,7 @@
     var rd = kbReaderBodyHTML(id, H, { name: name, reason: reason, syn: syn, causes: synCauses, mgmt: rdMgmt, confirm: rdConfirm, keyIx: rdKeyIx });
 
     el.innerHTML = '<div class="dx-mgmt-top"><button class="dx-back" id="dxMgmtBack" type="button">' + backLabel + '</button>' +
-        '<div class="dx-reader-brand dx-reader-brand-kb"><img class="dx-reader-logo" src="/logo.png" alt="" width="28" height="28" decoding="async"><div class="dx-reader-brandtx"><strong>StewardMD</strong><span>Knowledge Base</span></div></div><span class="dx-reader-spacer dx-reader-topacts"></span></div>' +
+        '<div class="dx-reader-brand dx-reader-brand-kb"><img class="dx-reader-logo" src="/logo.png" alt="" width="28" height="28" decoding="async"><div class="dx-reader-brandtx"><strong>Steward<b class="smd-md">MD</b></strong><span>Knowledge Base</span></div></div><span class="dx-reader-spacer dx-reader-topacts"></span></div>' +
       '<div class="kbr-sheet" aria-hidden="true"></div>' +
       '<div class="dx-mgmt-body"><div class="kbr-read" data-hl-key="' + esc("kb:" + id) + '">' +
         '<section class="dx-reader-hero">' +
@@ -5859,7 +5859,7 @@
   }
   // One banner for every Knowledge Library page: the logo mark beside the name (owner: keep the banner with logo).
   function kbBannerHTML() {
-    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34" decoding="async"><div class="smd-kb-brand"><strong>StewardMD</strong><span>Knowledge Base</span></div></div>';
+    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34" decoding="async"><div class="smd-kb-brand"><strong>Steward<b class="smd-md">MD</b></strong><span>Knowledge Base</span></div></div>';
   }
   window.SMD_KB_BANNER = kbBannerHTML;
   // A search field with a drawn magnifier; the input keeps its own id/class so existing handlers still bind.
@@ -5952,7 +5952,7 @@
     var top = o.querySelector(".sbref-top");
     if (top && !top.querySelector(".kbh-brand")) {
       var b = document.createElement("div"); b.className = "kbh-brand"; b.setAttribute("aria-hidden", "true");
-      b.innerHTML = '<img src="/logo.png" alt="" width="28" height="28" decoding="async"><i class="kbh-div"></i><span><strong>StewardMD</strong><small>Knowledge Base</small></span>';
+      b.innerHTML = '<img src="/logo.png" alt="" width="28" height="28" decoding="async"><i class="kbh-div"></i><span><strong>Steward<b class="smd-md">MD</b></strong><small>Knowledge Base</small></span>';
       top.insertBefore(b, top.firstChild);
     }
     // the freshly rendered field is the one in the page; an older one may still sit in the bar (c)

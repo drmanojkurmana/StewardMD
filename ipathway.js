@@ -34,7 +34,7 @@
 
   function brand() {
     if (typeof G.SMD_KB_BANNER === "function") return G.SMD_KB_BANNER();
-    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34"><div class="smd-kb-brand"><strong>StewardMD</strong><span>Knowledge Base</span></div></div>';
+    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34"><div class="smd-kb-brand"><strong>Steward<b class="smd-md">MD</b></strong><span>Knowledge Base</span></div></div>';
   }
   function tabsHTML() {
     var T = [["syndromes", "Syndromes"], ["ipathway", "iPathway"], ["ilearn", "iLearn"], ["aware", "AWaRe"], ["guidelines", "Guidelines"]]; // Protocols is added by kb-protocols.js
