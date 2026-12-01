@@ -68,8 +68,9 @@
   // phone downloads only the one it plays
   /* filmsOf(m): the pack's full-screen celebrations (manifest "cinemas": [{ tier: 5 | 10, ms, beats, webm, mp4 }]), each as
      the one file this phone plays: HEVC + alpha on Apple's WebView, VP9 + alpha elsewhere. Only those are downloaded. */
+  function appleWV() { var ua = (G.navigator && G.navigator.userAgent) || ""; return /iPhone|iPad|iPod|Macintosh/.test(ua) && !/Android|Chrome|CriOS/.test(ua); }
   function filmsOf(m) {
-    var ua = (G.navigator && G.navigator.userAgent) || "", apple = /iPhone|iPad|iPod|Macintosh/.test(ua) && !/Android|Chrome|CriOS/.test(ua);
+    var apple = appleWV();
     return ((m && m.cinemas) || []).map(function (c) { var f = apple ? c.mp4 : c.webm; return f ? { tier: c.tier, file: f.file, bytes: f.bytes, ms: c.ms, beats: c.beats } : null; }).filter(Boolean);
   }
   /* pickFilm(films, n): which one plays at n in a row (owner 2026-12-01: "all four videos must come alternatively:
@@ -191,6 +192,9 @@
   function celebrate(n, reduce) {
     if (CEL) return true;
     if (reduce || reducedMotion() || lsGet("smd_prep_buddy") === "0" || !canStore()) return false;
+    // shortcut: HEVC-with-alpha drew a white wall over the question on iPad (owner 2026-12-01); Apple gets the confetti
+    // until the films are re-encoded in a format WebKit composites correctly
+    if (appleWV()) return false;
     var id = current(), r = PACKS[id] && rec(id);
     var fm = r && r.films && pickFilm(r.films, n || 5);
     if (!fm) return false;
