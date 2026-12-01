@@ -93,10 +93,12 @@
   }
 
   // ── NeoPulse (live trusted web search + on-device polish) ──
+  var _npFooter = null;
   /** Is NeoPulse enabled for local models? Absent key = OFF. */
   function neopulseOn() { return lget(KEY_NEOPULSE) === "1"; }
   /** Turn NeoPulse on (true) or off (false) without touching the saved KB setting. */
   function setNeopulse(on) {
+    _npFooter = null;
     if (on) lset(KEY_NEOPULSE, "1"); else lrem(KEY_NEOPULSE);
     try { syncChip(); } catch (e) {}
     return neopulseOn();
@@ -105,6 +107,7 @@
   // ── preference ──
   function getPref() { var v = lget(KEY_ENGINE); return ENGINES[v] ? v : "cloud"; }
   function setPref(v) {
+    _npFooter = null;
     v = ENGINES[v] ? v : "cloud";
     lset(KEY_ENGINE, v);
     // KB-first is forced ON for "rag" ONLY. That engine has no model to write an answer, so it needs
@@ -451,26 +454,85 @@
       default: return Promise.resolve(capabilityError(feature, REQ[feature], {}));
     }
   }
+  var NP_FALLBACK_MED_RE = /\b(?:patient|pt|dose|dosing|dosage|mg|mcg|ug|ml|iu|drug|medication|medicine|antibiotic|abx|treat|treatment|therapy|manage|management|regimen|guideline|protocol|diagnos|symptom|fever|pain|infection|disease|disorder|syndrome|cancer|diabet|hypertens|pneumon|asthma|copd|ckd|aki|cap|dka|uti|dvt|acs|stemi|afib|esbl|mrsa|inr|ecg|ekg|cbc|hb|hemoglobin|haemoglobin|fda|cdsco|mhra|ncdc|icmr|tga|who|cdc|ema|cidrap|recall|outbreak|vaccine|poison|antidote|insulin|paracetamol|acetaminophen|amoxicillin|atropine|pralidoxime|warfarin|metformin|obesity|mitral|valve|bacteremia|sepsis|septic|shock|fluid)\b/i;
+  var NP_NONMED_HINT_RE = /\b(?:cm|pm|chief\s+minister|prime\s+minister|minister|president|parliament|delimitation|bill|election|biryani|recipe|restaurant|hotel|movie|netflix|cricket|football|ipl|stock|bitcoin|crypto|capital\s+of|weather)\b/i;
+  var NP_FOLLOWUP_RE = /\b(?:it|its|that|this|these|those|they|them|their|he|she|his|her|there|then|same|more|else|again|instead|alternative|next|which\s+is\s+better|which\s+one|what\s+about|how\s+long|how\s+much|how\s+often|how\s+many|when\s+did|when\s+was|where\s+was)\b/i;
+  function npSingleMedical(q) {
+    var s = String(q || "").trim();
+    if (!s) return false;
+    var W = (typeof window !== "undefined") ? window : null;
+    try {
+      if (W && W.MaiKScope && typeof W.MaiKScope.classify === "function") {
+        var c = W.MaiKScope.classify(s);
+        if (c && c.medical === true) return true;
+        if (c && c.certain === true) return false;
+        return false;
+      }
+    } catch (e) {}
+    if (NP_NONMED_HINT_RE.test(s)) return false;
+    if (NP_FALLBACK_MED_RE.test(s)) return true;
+    try {
+      if (W && W.MaiKKB && typeof W.MaiKKB.isKnownConcept === "function" && W.MaiKKB.isKnownConcept(s)) return true;
+      if (W && W.MEDDRUGS && typeof W.MEDDRUGS.isKnownGeneric === "function" && W.MEDDRUGS.isKnownGeneric(s)) return true;
+    } catch (e) {}
+    return false;
+  }
+  function isNeoPulseMedical(q, history) {
+    var s = String(q || "").trim();
+    if (!s) return false;
+    var W = (typeof window !== "undefined") ? window : null;
+    try {
+      if (W && W.MaiKScope && typeof W.MaiKScope.classify === "function") {
+        var c = W.MaiKScope.classify(s);
+        if (c && c.medical === true) return true;
+        if (c && c.certain === true) return false;
+      } else if (npSingleMedical(s)) {
+        return true;
+      } else if (NP_NONMED_HINT_RE.test(s)) {
+        return false;
+      }
+    } catch (e) {}
+    if (!NP_NONMED_HINT_RE.test(s) && Array.isArray(history) && history.length) {
+      var hasMedHist = false, hi;
+      for (hi = history.length - 1; hi >= 0; hi--) {
+        var hq = (history[hi] && (history[hi].q || history[hi].question)) || "";
+        if (hq && npSingleMedical(hq)) { hasMedHist = true; break; }
+      }
+      if (hasMedHist && (NP_FOLLOWUP_RE.test(s) || (s.split(/\s+/).length <= 5 && /^(?:when|where|why|how|what|which)\b/i.test(s)))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   /* Web research on the local engine (owner, 2026-09-04): the search itself (TinyFish) costs nothing
    * server-side and is retrieval, not inference; the on-device model polishes the top trusted result. */
   function localWeb(args, o) {
     var Lw = window.SMD_MAIK_LOCAL, Aw = window.SMD_AI;
     if (!Lw || (!Lw.webPolish && !Lw.webAnswer) || !Aw || typeof Aw.researchSnippets !== "function") return Promise.resolve(capabilityError("research", REQ.research, { reason: "runtime" }));
-    var nav = (typeof navigator !== "undefined") ? navigator : null;
-    if (nav && nav.onLine === false) return Promise.resolve({ error: "offline", message: "Web search needs a network connection." });
     var reqOpts = (args && args[3] && typeof args[3] === "object") ? args[3] : {};
     var npMode = !!(reqOpts.neopulse || (o && o.neopulse) || neopulseOn());
-    var snipOpts = npMode ? { fetchTop: true, topCount: 3 } : { fetchTop: true };
+    if (npMode && !isNeoPulseMedical(args && args[0], args && args[2])) {
+      return Promise.resolve({ error: "non-medical", blocked: true, outOfScope: true, message: "NeoPulse answers medical questions only." });
+    }
+    var nav = (typeof navigator !== "undefined") ? navigator : null;
+    if (nav && nav.onLine === false) return Promise.resolve({ error: "offline", message: "Web search needs a network connection." });
+    var snipOpts = { fetchTop: true, topCount: 2 };
     var polishOpts = {};
     for (var k in (o || {})) if (Object.prototype.hasOwnProperty.call(o, k)) polishOpts[k] = o[k];
     if (reqOpts.depth) polishOpts.depth = reqOpts.depth;
     if (npMode) polishOpts.neopulse = true;
+    var onDelta = (typeof reqOpts.onDelta === "function") ? reqOpts.onDelta : (o && typeof o.onDelta === "function" ? o.onDelta : null);
+    if (typeof reqOpts.isCancelled === "function") polishOpts.isCancelled = reqOpts.isCancelled;
+    if (Array.isArray(args && args[2]) && args[2].length) polishOpts.history = args[2].slice(-4);
     return Promise.resolve(Aw.researchSnippets(args[0], args[2], snipOpts)).then(function (snip) {
+      if (reqOpts.isCancelled && reqOpts.isCancelled()) return { error: "cancelled" };
       if (!snip || snip.error) return { error: (snip && snip.error) || "no-results" };
       if (snip.blocked) return snip;
+      if (snip.query) polishOpts.query = snip.query;
       var topInput = (Array.isArray(snip.tops) && snip.tops.length) ? snip.tops : snip.top;
       if (topInput && ((Array.isArray(topInput) && topInput.length) || topInput.text || topInput.snippet) && Lw.webPolish) {
-        return Lw.webPolish(args[0], topInput, polishOpts);
+        return Lw.webPolish(args[0], topInput, polishOpts, onDelta);
       }
       var srcs = Array.isArray(snip.sources) ? snip.sources : [];
       var trusted = srcs.filter(function (s) { return s && !s.untrusted; });
@@ -490,7 +552,7 @@
         };
       }
       if (npMode && trusted.length && Lw.webPolish) {
-        return Lw.webPolish(args[0], trusted.slice(0, 3), polishOpts);
+        return Lw.webPolish(args[0], trusted.slice(0, 2), polishOpts, onDelta);
       }
       if (!Lw.webAnswer) return capabilityError("research", REQ.research, { reason: "runtime" });
       return Lw.webAnswer(args[0], trusted, o);
@@ -1822,13 +1884,23 @@
   }
 
   /** Header disclaimer text for the engine that will actually answer. */
-  function discLabel() {
+  function discLabel(override) {
     var e = effective();
     // On-device splits by the RAG link. The "no sources" wording was written when on-device was
     // ungrounded by design; saying it while the pack IS reading the book understates the answer just
     // as badly as claiming sources it never read would overstate it.
     if (e === "local") {
-      if (neopulseOn()) return "On-device \u00b7 " + NEOPULSE_LABEL + " (web-sourced), verify independently";
+      if (neopulseOn()) {
+        var st = (arguments.length > 0) ? override : _npFooter;
+        if (st === "web") return "On-device \u00b7 " + NEOPULSE_LABEL + " (web-sourced), verify independently";
+        if (st === "none") return "On-device \u00b7 " + NEOPULSE_LABEL + " found no web source";
+        if (st === "local") {
+          return ragLinked()
+            ? "On-device \u00b7 StewardMD knowledge base, verify independently"
+            : "On-device \u00b7 AI-generated, no sources, verify independently";
+        }
+        return "On-device \u00b7 " + NEOPULSE_LABEL + ", verify independently";
+      }
       return ragLinked()
         ? "On-device \u00b7 StewardMD knowledge base, verify independently"
         : "On-device \u00b7 AI-generated, no sources, verify independently";
@@ -1850,7 +1922,8 @@
     return "Cited, page-level answers";
   }
 
-  function syncDisc() {
+  function syncDisc(npState) {
+    if (arguments.length > 0) _npFooter = npState || null;
     try {
       var el = document.querySelector("#maikSheet .maik-disc span");
       if (el) el.textContent = discLabel();
@@ -2188,7 +2261,7 @@
     discLabel: discLabel, syncDisc: syncDisc, knowSub: knowSub,
     // RAG link: maik-local.js reads ragLinked() in ragEligible() to decide whether to retrieve.
     KEY_RAG_LINK: KEY_RAG_LINK, ragLinked: ragLinked, setRagLinked: setRagLinked, ragLinkHTML: ragLinkHTML,
-    KEY_NEOPULSE: KEY_NEOPULSE, NEOPULSE_LABEL: NEOPULSE_LABEL, neopulseOn: neopulseOn, setNeopulse: setNeopulse,
+    KEY_NEOPULSE: KEY_NEOPULSE, NEOPULSE_LABEL: NEOPULSE_LABEL, neopulseOn: neopulseOn, setNeopulse: setNeopulse, isNeoPulseMedical: isNeoPulseMedical,
     KEY_KB_ONCO: KEY_KB_ONCO, KEY_BOOK_VEC: KEY_BOOK_VEC, oncoBookOn: oncoBookOn, setOncoBook: setOncoBook,
     bookVecOn: bookVecOn, setBookVec: setBookVec, bookExtrasHTML: bookExtrasHTML,
     warmIfLocal: warmIfLocal,

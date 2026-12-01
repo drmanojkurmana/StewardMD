@@ -48,8 +48,11 @@ const RESEARCH_STOP = new Set((
   "our your my his her they them we us i you he she as also more most least much many any some each " +
   "best better worse worst superior inferior same equal give given single answer please tell think about " +
   "compare comparison between difference good bad prefer preferred choice choose better-or-worse " +
-  "use used using role effect effects efficacy safety patient patients adult adults case cases per over " +
+  "use used using role effect effects efficacy safety patient patients case cases per over " +
   "just also only even still yet now here there really actually simply kindly want need get " +
+  "happen happened happens happening occur occurred occurs occurring start started starts starting " +
+  "begin began begun beginning exist existed exists mean means meant explain elaborate detail details " +
+  "reason reasons something anything everything nothing thing things way ways time times year years date dates " +
   "one two three four five six seven eight nine ten so them"
 ).split(/\s+/));
 
@@ -88,11 +91,29 @@ export function sourceOnTopic(title, keywords) {
 // that HAS a topic, so the search stays on what's under discussion. `history` is [{q, a}, ...] (recent
 // last). A question that names ANY topic term of its own (even a short one like "DKA") uses itself.
 export function researchTopic(q, history) {
-  if (researchKeywords(q).length) return researchTermFor(q);
+  const qRaw = String(q == null ? "" : q).trim();
+  const qKw = researchKeywords(qRaw);
   const h = Array.isArray(history) ? history : [];
-  for (var i = h.length - 1; i >= 0; i--) {
-    var pq = (h[i] && (h[i].q || h[i].question)) || "";
-    if (pq && researchKeywords(pq).length) return researchTermFor(pq + " " + q) || researchTermFor(pq);
+  // Short anaphoric follow-up with a standalone pronoun ("When was it first reported?", "What is the dose of that?")
+  // keeps its own keywords AND inherits the prior turn's topic when the prior topic is not already named.
+  const wordCount = qRaw ? qRaw.split(/\s+/).length : 0;
+  const hasPronoun = /\b(?:it|its|that|they|them|those)\b/i.test(qRaw) ||
+    (/^(?:when|where|who|why|how|what)\b/i.test(qRaw) && /\b(?:this|these)\b/i.test(qRaw) && !/\bthis\s+[a-z]{3,}/i.test(qRaw));
+  if (!qKw.length || (wordCount <= 10 && hasPronoun && h.length)) {
+    for (var i = h.length - 1; i >= 0; i--) {
+      var pq = (h[i] && (h[i].q || h[i].question)) || "";
+      var pa = (h[i] && (h[i].a || h[i].answer)) || "";
+      var pk = researchKeywords(pq);
+      if (pk.length) {
+        if (!qKw.length) return researchTermFor(pq + " " + qRaw) || researchTermFor(pq);
+        var already = pk.some(function (w) { return qKw.indexOf(w) >= 0; });
+        if (!already) return researchTermFor(pq + " " + qRaw) || researchTermFor(qRaw);
+        break;
+      }
+      if (!qKw.length && pa && researchKeywords(pa).length) {
+        return researchTermFor(pa);
+      }
+    }
   }
-  return researchTermFor(q);
+  return researchTermFor(qRaw);
 }

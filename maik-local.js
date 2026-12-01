@@ -2647,6 +2647,44 @@
     "Format cleanly: start with a **bold direct first sentence** answering the question, use short markdown headings (### Heading) only when helpful, and use concise bullets ('- ') for steps, options, or doses. " +
     "No links, no code, no HTML, no JSON, and no markup noise. " +
     "Do NOT mention a knowledge base, book, or reference check.";
+  var NEOPULSE_SYS =
+    "You are given the user's QUESTION and up to two web SOURCES. Read them and answer the QUESTION directly, in the format the user asked for (a short answer, a list, a comparison, a dose, steps). " +
+    "Use ONLY the sources. Lead with the direct answer. Keep numbers, doses and units exactly. " +
+    "If the sources do not contain the answer, say so in one line, do not guess. " +
+    "No links, no HTML, no JSON, and no code blocks.";
+  var JUNK_INTERSTITIAL_RE = /\b(?:checking\s+your\s+browser|just\s+a\s+moment|enable\s+javascript|javascript\s+(?:is\s+)?(?:disabled|required)|access\s+denied|not\s+automatically\s+redirected|click\s+here\s+if\s+you\s+are\s+not|403\s+forbidden|404\s+not\s+found|502\s+bad\s+gateway|503\s+service\s+unavailable|error\s+403|cookies\s+are\s+disabled|please\s+enable\s+cookies|verify\s+you\s+are\s+human|are\s+you\s+a\s+robot|re?captcha|hcaptcha|turnstile|attention\s+required!\s*\|\s*cloudflare|you\s+don'?t\s+have\s+permission\s+to\s+access)\b/i;
+  function isJunkWebPage(raw) {
+    var txt = String(raw == null ? "" : raw)
+      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+      .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!txt) return true;
+    if (JUNK_INTERSTITIAL_RE.test(txt) && txt.length < 2500) return true;
+    if (/\b(?:checking\s+your\s+browser|not\s+automatically\s+redirected|attention\s+required!\s*\|\s*cloudflare)\b/i.test(txt)) return true;
+    return false;
+  }
+  var MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function formatWebDate(raw) {
+    var s = String(raw == null ? "" : raw).trim();
+    if (!s) return "";
+    var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s]|$)/);
+    if (iso) {
+      var y = Number(iso[1]), m = Number(iso[2]), d = Number(iso[3]);
+      if (m >= 1 && m <= 12 && d >= 1 && d <= 31) return d + " " + MONTHS_SHORT[m - 1] + " " + y;
+    }
+    var dt = new Date(s);
+    if (!isNaN(dt.getTime()) && /\d{4}/.test(s)) {
+      return dt.getUTCDate() + " " + MONTHS_SHORT[dt.getUTCMonth()] + " " + dt.getUTCFullYear();
+    }
+    return s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 32);
+  }
+  var TREAT_INTENT_RE = /\b(?:treat(?:ment|ing)?|manage(?:ment)?|first[-\s]?line|second[-\s]?line|empiric|therapy|regimen|dose|dosing|dosage|antidote|how\s+to\s+(?:treat|manage))\b/i;
+  var WEB_DOSE_UNIT_RE = /\b\d+(?:[.,]\d+)?\s*(?:mg|g|mcg|µg|ug|ml|l|dl|iu|units?|mmol|meq|\/kg|\/h|\/hr|\/day|q\d+h|tid|bid|qid|tablets?|capsules?|times\s+(?:a|per)\s+day)\b/i;
+  var WEB_DRUG_RE = /\b(?:[a-z]{4,}(?:cillin|mycin|micin|cycline|azole|oxacin|floxacin|pril|sartan|statin|olol|dipine|parin|prazole|triptan|mab|nib|tinib|ciclovir|vir|navir|cept|gliptin|glitazone|barbital|azepam|zolam|caine|tidine|semide|thiazide)|atropine|pralidoxime|paracetamol|acetaminophen|insulin|warfarin|heparin|enoxaparin|aspirin|clopidogrel|metformin|ibuprofen|naproxen|diclofenac|naloxone|flumazenil|acetylcysteine|epinephrine|adrenaline|norepinephrine|noradrenaline|dopamine|dobutamine|amiodarone|digoxin|furosemide|frusemide|spironolactone|salbutamol|albuterol|ipratropium|budesonide|dexamethasone|hydrocortisone|prednisolone|prednisone|methylprednisolone|morphine|fentanyl|tramadol|ondansetron|metoclopramide|lidocaine|propofol|ketamine|midazolam|diazepam|lorazepam|phenytoin|levetiracetam|valproate|carbamazepine|lithium|haloperidol|olanzapine|risperidone|sertraline|fluoxetine|levothyroxine|methimazole|propylthiouracil|allopurinol|colchicine|semaglutide|tirzepatide|liraglutide|orlistat|crystalloid|normal\s+saline|lactated\s+ringer|macrolide|carbapenem|fluoroquinolone|cephalosporin)\b/i;
+  var POINTER_INTRO_RE = /\b(?:table\s+below\s+outlines|following\s+table|below\s+outlines|click\s+here\s+(?:for|to)|see\s+table\s+\d)\b/i;
   var WEB_BOILERPLATE_RE = /^(?:skip to (?:main )?content|skip navigation|menu|search|sign in|log ?in|register|subscribe|newsletter|advertisement|sponsored|related articles?|share(?: this)?|print|feedback|back to top|table of contents|on this page|jump to|breadcrumb|home|previous|next|copyright\b|all rights reserved|privacy policy|terms (?:of use|and conditions)|cookie (?:policy|settings|notice)|accept(?: all)? cookies|manage (?:preferences|cookies)|we use cookies|this website uses cookies|read more|continue reading)\b/i;
   var WEB_COOKIE_RE = /\b(?:we use cookies|accept all cookies|cookie preferences|manage your cookie|by continuing to browse|consent to (?:our )?cookies|gdpr)\b/i;
   function decodeWebEntities(s) {
@@ -2662,23 +2700,121 @@
       return " ";
     });
   }
-  function cleanWebText(raw, maxChars) {
+  var WEB_SELECT_STOP = {
+    a:1,an:1,the:1,and:1,or:1,nor:1,not:1,of:1,to:1,in:1,into:1,on:1,at:1,by:1,for:1,from:1,with:1,without:1,as:1,
+    is:1,are:1,was:1,were:1,be:1,been:1,being:1,do:1,does:1,did:1,done:1,have:1,has:1,had:1,can:1,could:1,may:1,might:1,must:1,shall:1,should:1,will:1,would:1,
+    who:1,whom:1,whose:1,what:1,which:1,when:1,where:1,why:1,how:1,whether:1,that:1,this:1,these:1,those:1,it:1,its:1,they:1,them:1,their:1,
+    we:1,our:1,you:1,your:1,he:1,she:1,his:1,her:1,me:1,my:1,i:1,us:1,there:1,here:1,then:1,than:1,so:1,if:1,but:1,about:1,
+    tell:1,give:1,show:1,explain:1,please:1,state:1,happen:1,happened:1,happens:1,happening:1,occur:1,occurred:1
+  };
+  var BIB_PHRASE_RE = /\b(?:translated(?:\s+and\s+edited)?\s+by|printed\s+(?:for|by)|edited\s+by|published\s+(?:by|in)|reprinted\s+(?:by|in)|university\s+press|sydenham\s+society|loeb\s+classical)\b/i;
+  var BIB_PRESS_YEAR_RE = /\bPress,\s*(?:1[4-9]\d{2}|20\d{2}|[A-Z][a-z]+)|\b(?:Press|Publishers?|Publishing|Society|Edition|Vol\.?|pp\.?)\b[^.\n]{0,45}\b(?:1[4-9]\d{2}|20\d{2})\b/i;
+  var BIB_CITY_YEAR_RE = /(?:^|[\s.;(])[A-Z][a-zA-Z]{2,20},\s*(?:1[4-9]\d{2}|20\d{2})\b\.?$/;
+  var BIB_ID_RE = /\b(?:ISBN|ISSN|DOI)\s*[:#]?\s*[0-9a-zA-Z./-]{4,}|10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/i;
+  var BIB_FOOTNOTE_RE = /^\s*(?:\^|\u2191|\[\s*\d+\s*\]|\d+\s*:\s*")|\b(?:Archived from the original|Retrieved\s+(?:on\s+)?(?:[A-Z][a-z]+\s+\d{1,2},?\s+\d{4}|\d{1,2}\s+[A-Z][a-z]+\s+\d{4}))\b/i;
+  var BIB_CITY_PUB_RE = /\(\s*(?:1[4-9]\d{2}|20\d{2})\s*\)\s*,.*,\s*[A-Z][a-zA-Z\s]{1,20}:\s*[A-Z]/;
+  var TITLE_CONNECTORS = { of:1,the:1,and:1,in:1,on:1,for:1,to:1,a:1,an:1,by:1,de:1,et:1,von:1,van:1,with:1,from:1,at:1 };
+  function isBibCitation(s) {
+    var txt = String(s || "").trim();
+    if (!txt) return false;
+    if (BIB_PHRASE_RE.test(txt) || /\bTranslated\b/.test(txt)) return true;
+    if (BIB_PRESS_YEAR_RE.test(txt) || BIB_CITY_YEAR_RE.test(txt)) return true;
+    if (BIB_ID_RE.test(txt) || BIB_FOOTNOTE_RE.test(txt) || BIB_CITY_PUB_RE.test(txt)) return true;
+    var etAls = txt.match(/\bet\s+al\./gi);
+    if (etAls && (etAls.length >= 2 || /,\s*[A-Z][a-z]+(?:\s+[A-Z]{1,3})?,\s*et\s+al\.|\b[A-Z][a-z]+\s+[A-Z]{1,3},\s*et\s+al\.|\bet\s+al\.\s*(?:\(\d{4}\)|,?\s*\d{4}|;\s*\d+)/i.test(txt))) {
+      return true;
+    }
+    var yr = txt.match(/^(.*?)[\s,(]+(?:1[4-9]\d{2}|20\d{2})\)?\.?$/);
+    if (yr && yr[1]) {
+      var words = yr[1].replace(/[.,;:()\[\]"']/g, " ").trim().split(/\s+/).filter(Boolean);
+      var content = 0, titled = 0, i;
+      for (i = 0; i < words.length; i++) {
+        var w = words[i];
+        if (TITLE_CONNECTORS[w.toLowerCase()]) continue;
+        content++;
+        if (/^[A-Z]/.test(w)) titled++;
+      }
+      if (content >= 3 && titled / content >= 0.65) return true;
+    }
+    return false;
+  }
+  function webStem(w) {
+    w = String(w || "").toLowerCase();
+    if (w.length <= 3) return w;
+    if (/ies$/.test(w) && w.length > 4) return w.slice(0, -3) + "y";
+    if (/ing$/.test(w) && w.length > 5) return w.slice(0, -3);
+    if (/ed$/.test(w) && w.length > 4) return w.slice(0, -2);
+    if (/ly$/.test(w) && w.length > 4) return w.slice(0, -2);
+    if (/(?:sh|ch|ss|x|z)es$/.test(w) && w.length > 4) return w.slice(0, -2);
+    if (/s$/.test(w) && w.length > 3 && !/(?:ss|us|is)$/.test(w)) return w.slice(0, -1);
+    return w;
+  }
+  function webContentStems(text) {
+    var out = [], seen = {}, toks = String(text || "").toLowerCase().split(/[^a-z0-9]+/), i;
+    for (i = 0; i < toks.length; i++) {
+      var t = toks[i];
+      if (t.length < 2 || WEB_SELECT_STOP[t]) continue;
+      var st = webStem(t);
+      if (st.length >= 2 && !seen[st]) { seen[st] = 1; out.push(st); }
+    }
+    return out;
+  }
+  function splitWebSentences(text) {
+    var lines = String(text || "").split(/\r?\n+/), out = [], i;
+    var ABBR = /\b(?:dr|mr|mrs|ms|prof|st|vs|approx|c|ca|eg|ie|e\.g|i\.e|fig|no|vol|pp|ed|eds|al|inc|ltd|co|dept|gov|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.$/i;
+    for (i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) continue;
+      if (line.length <= 320 && isBibCitation(line)) continue;
+      var cur = "", k = 0;
+      while (k < line.length) {
+        var ch = line.charAt(k);
+        cur += ch;
+        if ((ch === "." || ch === "!" || ch === "?") && (k + 1 === line.length || /\s/.test(line.charAt(k + 1)))) {
+          var trimmed = cur.trim();
+          if (!ABBR.test(trimmed) && !/\b[A-Z]\.$/.test(trimmed)) {
+            if (trimmed && !isBibCitation(trimmed)) out.push(trimmed);
+            cur = "";
+            while (k + 1 < line.length && /\s/.test(line.charAt(k + 1))) k++;
+          }
+        }
+        k++;
+      }
+      var rem = cur.trim();
+      if (rem && !isBibCitation(rem)) out.push(rem);
+    }
+    return out;
+  }
+  function trimWebBoundary(s, limit) {
+    if (!s) return "";
+    if (s.length <= limit) return s;
+    var sub = s.slice(0, limit), cut = -1, re = /[.!?](?=\s|$)/g, m;
+    while ((m = re.exec(sub)) !== null) cut = m.index + 1;
+    if (cut >= Math.floor(limit * 0.4)) return sub.slice(0, cut).trim();
+    var ws = sub.lastIndexOf(" ");
+    return (ws > Math.floor(limit * 0.5) ? sub.slice(0, ws) : sub).trim();
+  }
+  function cleanWebText(raw, maxChars, question) {
     var limit = Number(maxChars) > 0 ? Number(maxChars) : 2000;
     var s = String(raw == null ? "" : raw).trim();
     if (!s) return "";
     if (/^[\[{]/.test(s)) {
       try { JSON.parse(s); return ""; } catch (e) {}
     }
+    if (isJunkWebPage(s)) return "";
     s = s
       .replace(/```[\s\S]*?```/g, "\n")
       .replace(/~~~[\s\S]*?~~~/g, "\n")
+      .replace(/<head\b[\s\S]*?<\/head>/gi, "\n")
       .replace(/<script\b[\s\S]*?<\/script>/gi, "\n")
       .replace(/<style\b[\s\S]*?<\/style>/gi, "\n")
       .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, "\n")
       .replace(/<nav\b[\s\S]*?<\/nav>/gi, "\n")
       .replace(/<header\b[\s\S]*?<\/header>/gi, "\n")
       .replace(/<footer\b[\s\S]*?<\/footer>/gi, "\n")
+      .replace(/<sup\b[^>]*class\s*=\s*["'][^"']*reference[^"']*["'][^>]*>[\s\S]*?<\/sup>/gi, " ")
       .replace(/<!--[\s\S]*?-->/g, " ")
+      .replace(/<td\b[^>]*>([\s\S]*?)<\/td>/gi, function (_, inner) { return " " + inner.replace(/<\/?(?:p|div|br)\b[^>]*>/gi, " ") + " "; })
       .replace(/<\s*br\s*\/?>/gi, "\n")
       .replace(/<\/(?:p|div|li|tr|h[1-6]|section|article|blockquote|table)\b[^>]*>/gi, "\n")
       .replace(/<[^>]+>/g, " ");
@@ -2689,6 +2825,7 @@
       .replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
       .replace(/^\s*\[[^\]]+\]:\s*\S+.*$/gm, "")
       .replace(/https?:\/\/[^\s)>\]]+/gi, " ")
+      .replace(/\[\s*edit\s*\]/gi, " ")
       .replace(/^\s*#{1,6}\s+/gm, "")
       .replace(/^\s*>\s*/gm, "")
       .replace(/^\s*[-*_]{3,}\s*$/gm, "")
@@ -2711,13 +2848,75 @@
     }
     s = kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
     s = s.replace(/(?:\s*(?:\[\s*(?:\.\.\.|\u2026)\s*\]|\.\.\.|\u2026|read more|continue reading))+\s*$/i, "").trim();
-    if (!s) return "";
-    if (s.length <= limit) return s;
-    var sub = s.slice(0, limit), cut = -1, re = /[.!?](?=\s|$)/g, m;
-    while ((m = re.exec(sub)) !== null) cut = m.index + 1;
-    if (cut >= Math.floor(limit * 0.4)) return sub.slice(0, cut).trim();
-    var ws = sub.lastIndexOf(" ");
-    return (ws > Math.floor(limit * 0.5) ? sub.slice(0, ws) : sub).trim();
+    if (!s || isJunkWebPage(s)) return "";
+    var qStr = String(question || "").trim();
+    if (!qStr) return trimWebBoundary(s, limit);
+    var sents = splitWebSentences(s);
+    var nonBib = sents.join(" ").trim();
+    var qStems = webContentStems(qStr);
+    if (qStems.indexOf("men") >= 0 && qStems.indexOf("male") < 0) qStems.push("male");
+    if (qStems.indexOf("women") >= 0 && qStems.indexOf("female") < 0) qStems.push("female");
+    if (!sents.length || !qStems.length) return trimWebBoundary(nonBib || s, limit);
+    var treatMode = TREAT_INTENT_RE.test(qStr);
+    var adultPopRe = /\b(?:adults?|elderly|geriatric|older\s+adults?|men|women|male|female)\b/i;
+    var pedPopRe = /\b(?:p[ae]diatric|child(?:ren)?|kids?|infants?|neonat(?:e|es|al)|newborns?|toddlers?|adolescents?)\b/i;
+    var qAdultOnly = adultPopRe.test(qStr) && !pedPopRe.test(qStr);
+    var qPedOnly = pedPopRe.test(qStr) && !adultPopRe.test(qStr);
+    var scored = [], j, anyStemHit = false;
+    for (i = 0; i < sents.length; i++) {
+      var st = sents[i];
+      var sStems = webContentStems(st), stemMap = {}, hits = 0;
+      for (j = 0; j < sStems.length; j++) stemMap[sStems[j]] = 1;
+      for (j = 0; j < qStems.length; j++) if (stemMap[qStems[j]]) hits++;
+      if (hits > 0) anyStemHit = true;
+      var hasDrug = treatMode && WEB_DRUG_RE.test(st);
+      var hasDose = treatMode && WEB_DOSE_UNIT_RE.test(st);
+      var hasNum = /\d/.test(st);
+      if (hits > 0 || (hasDrug && hasDose)) {
+        var sc = hits * 10 + (st.length >= 40 ? 2 : 0);
+        if (hasDrug) sc += 18;
+        if (hasDose) sc += 16;
+        if (hasDrug && hasDose) sc += 12;
+        if (hasNum && /\b(?:inr|range|target|dose|rate|bolus|infusion|tablets?)\b/i.test(qStr) && /\b(?:inr|range|target|dose|rate|bolus|infusion|tablets?|g\/dl|mg|units?)\b/i.test(st)) sc += 12;
+        if (qAdultOnly && (pedPopRe.test(st) || /\b\d+\s+months?\s+to\s+\d+\s+(?:months?|years?)\b/i.test(st)) && !adultPopRe.test(st)) sc -= 20;
+        if (qPedOnly && adultPopRe.test(st) && !pedPopRe.test(st)) sc -= 20;
+        if (POINTER_INTRO_RE.test(st) && !hasDrug && !hasDose) sc -= 15;
+        if (treatMode && !hasDrug && !hasDose && /\b(?:first-line oral antibiotic|first-line antibiotic|antibiotics for treating)\b/i.test(st)) sc -= 10;
+        if (sc > 0) scored.push({ idx: i, hits: hits, score: sc, text: st });
+      }
+    }
+    if (!scored.length || (treatMode && !anyStemHit)) return trimWebBoundary(nonBib || s, limit);
+    scored.sort(function (a, b) { return (b.score - a.score) || (a.idx - b.idx); });
+    var picked = [], pickedIdx = {}, used = 0, k;
+    for (i = 0; i < scored.length; i++) {
+      var item = scored[i];
+      if (pickedIdx[item.idx]) continue;
+      var add = (used ? 1 : 0) + item.text.length;
+      if (used + add <= limit) {
+        picked.push(item);
+        pickedIdx[item.idx] = 1;
+        used += add;
+        if (/:\s*$/.test(item.text)) {
+          for (k = item.idx + 1; k <= item.idx + 3 && k < sents.length; k++) {
+            if (pickedIdx[k]) continue;
+            var nextSt = sents[k];
+            if (!nextSt || nextSt.length > 220) break;
+            if (/:\s*$/.test(nextSt) && !/\d/.test(nextSt)) break;
+            var nAdd = (used ? 1 : 0) + nextSt.length;
+            if (used + nAdd > limit) break;
+            picked.push({ idx: k, text: nextSt });
+            pickedIdx[k] = 1;
+            used += nAdd;
+          }
+        }
+      } else if (!picked.length) {
+        picked.push({ idx: item.idx, text: trimWebBoundary(item.text, limit) });
+        break;
+      }
+    }
+    picked.sort(function (a, b) { return a.idx - b.idx; });
+    var out = picked.map(function (x) { return x.text; }).join(" ").trim();
+    return out || trimWebBoundary(nonBib || s, limit);
   }
   function hostOfUrl(u) {
     var m = String(u || "").match(/^https?:\/\/([^\/:?#]+)/i);
@@ -2756,9 +2955,30 @@
     }
     return { ok: true };
   }
+  function isTreatmentQuestion(q) {
+    return TREAT_INTENT_RE.test(String(q || ""));
+  }
+  function hasTreatmentDetail(text) {
+    var t = String(text || "");
+    if (!t) return false;
+    try {
+      var RAG = (typeof window !== "undefined") && window.SMD_MAIK_RAG;
+      if (RAG && RAG.drugsOf && RAG.drugsOf(t).size > 0) return true;
+    } catch (e) {}
+    DRUG_FALLBACK_RE.lastIndex = 0;
+    if (DRUG_FALLBACK_RE.test(t)) return true;
+    if (WEB_DRUG_RE.test(t)) return true;
+    if (WEB_DOSE_UNIT_RE.test(t)) return true;
+    return false;
+  }
   function polishTokens(o) {
     if (Number(o && o.nPredict) > 0) return Number(o.nPredict);
     var d = String((o && o.depth) || "").toLowerCase();
+    if (o && o.neopulse) {
+      if (d === "brief" || d === "short") return 150;
+      if (d === "detailed" || d === "long") return 700;
+      return 350;
+    }
     if (d === "brief" || d === "short") return 250;
     if (d === "detailed" || d === "long") return 800;
     if (d === "concise" || d === "balanced" || d === "medium") return 500;
@@ -2766,90 +2986,191 @@
   }
   /** Polish one or more trusted web results on device, using ONLY ensureLoaded + L.generate (no book/RAG/NER).
    * Timer starts AFTER the model finishes loading so cold 2.5 GB loads never trigger premature fallback. */
-  function webPolish(question, top, opts) {
+  function webPolish(question, top, opts, onDelta) {
     var q = String(question || "").slice(0, 500).trim();
     if (!q) return Promise.resolve({ error: "no-question" });
+    var o = opts || {};
+    var cb = (typeof onDelta === "function") ? onDelta : ((o && typeof o.onDelta === "function") ? o.onDelta : null);
+    var isCancelled = (typeof o.isCancelled === "function") ? o.isCancelled : null;
+    if (isCancelled && isCancelled()) return Promise.resolve({ error: "cancelled" });
+    var qSelect = q;
+    if (o.query) qSelect += " " + String(o.query).slice(0, 200);
+    if (!webContentStems(qSelect).length && Array.isArray(o.history)) {
+      for (var hi = o.history.length - 1; hi >= 0; hi--) {
+        var hq = (o.history[hi] && (o.history[hi].q || o.history[hi].question)) || "";
+        if (webContentStems(hq).length) { qSelect += " " + hq; break; }
+      }
+    }
     var rawList = Array.isArray(top) ? top : (top ? [top] : []);
-    var perCap = rawList.length > 1 ? 1000 : 2000;
+    var perCap = rawList.length > 1 ? 1200 : 2000;
     var kept = [], i;
     for (i = 0; i < rawList.length; i++) {
       var item = rawList[i];
       if (!item) continue;
-      var c = cleanWebText(item.text || item.snippet || "", perCap);
+      var c = cleanWebText(item.text || item.snippet || "", perCap, qSelect);
       if (!c) continue;
       var site = String(item.site || hostOfUrl(item.url) || "").trim();
       var title = String(item.title || site || "Source").trim();
       var url = String(item.url || "").trim();
-      kept.push({ url: url, title: title, site: site, cleaned: c });
+      var dt = formatWebDate(item.date || item.published_date || "");
+      kept.push({ url: url, title: title, site: site, date: dt, cleaned: c });
     }
     if (!kept.length) return Promise.resolve({ error: "no-results" });
-    var sources = kept.map(function (k) { return { title: k.title, url: k.url, site: k.site }; });
-    var sites = [], seenSites = {};
+    var sources = kept.map(function (k) {
+      var src = { title: k.title, url: k.url, site: k.site };
+      if (k.date) src.date = k.date;
+      return src;
+    });
+    var siteList = [], siteDate = {}, seenSites = {};
     for (i = 0; i < kept.length; i++) {
-      if (kept[i].site && !seenSites[kept[i].site]) {
-        seenSites[kept[i].site] = 1;
-        sites.push(kept[i].site);
+      var ks = kept[i].site;
+      if (ks && !seenSites[ks]) {
+        seenSites[ks] = 1;
+        siteList.push(ks);
+        if (kept[i].date) siteDate[ks] = kept[i].date;
+      } else if (ks && kept[i].date && !siteDate[ks]) {
+        siteDate[ks] = kept[i].date;
       }
     }
     var combinedClean = kept.map(function (k) { return k.cleaned; }).join("\n\n");
     function withAttr(body) {
       var b = String(body || "").replace(/\u2014/g, " - ").trim();
-      return sites.length ? (b + "\n\nFrom " + sites.join(", ") + ".") : b;
+      if (!siteList.length) return b;
+      if (siteList.length === 1) {
+        var d0 = siteDate[siteList[0]];
+        return b + "\n\nFrom " + siteList[0] + (d0 ? ", " + d0 : "") + ".";
+      }
+      var parts = siteList.map(function (s) { return siteDate[s] ? (s + " (" + siteDate[s] + ")") : s; });
+      return b + "\n\nFrom " + parts.join(", ") + ".";
     }
-    function fallback() {
+    function fallback(note) {
       var fbBody = kept.length === 1
         ? kept[0].cleaned
         : kept.map(function (k) { return (k.site ? "**" + k.site + "**\n" : "") + k.cleaned; }).join("\n\n");
-      return { text: withAttr(fbBody), sources: sources, engine: "local", mode: "web-polish", polished: false };
+      if (note) fbBody += "\n\n" + note;
+      var res = { text: withAttr(fbBody), sources: sources, engine: "local", mode: "web-polish", polished: false };
+      if (note) res.checkFailed = true;
+      return res;
+    }
+    function incompleteTx() {
+      return { text: "The sources I found did not include the treatment details.", sources: sources, engine: "local", mode: "web-polish", polished: false, incomplete: true };
     }
     var L = llama();
     if (!L) return Promise.resolve(fallback());
-    var o = opts || {};
     var packId = o.pack || currentPack();
     var tMs = Number(o.timeoutMs) > 0 ? Number(o.timeoutMs) : 75000;
     var temp = (typeof o.temperature === "number") ? o.temperature : 0.15;
     var nPred = polishTokens(o);
-    var prompt = kept.length === 1
-      ? ("QUESTION: " + q + "\n\nSOURCE TEXT:\n" + kept[0].cleaned)
-      : ("QUESTION: " + q + "\n\nSOURCE TEXTS:\n" + kept.map(function (k, idx) {
-          return "[" + (idx + 1) + "] " + (k.site || k.title) + "\n" + k.cleaned;
-        }).join("\n\n"));
-    var settled = false, timer = null;
+    var npMode = !!o.neopulse;
+    var depthLow = String(o.depth || "").toLowerCase();
+    var sysPrompt = npMode
+      ? (NEOPULSE_SYS + ((depthLow === "brief" || depthLow === "short") ? "\nKeep your answer short (4 to 6 lines max)." : ""))
+      : WEB_POLISH_SYS;
+    var prompt = npMode
+      ? ("QUESTION: " + q + "\n\nSOURCES:\n" + kept.map(function (k, idx) {
+          return "[" + (idx + 1) + "] " + (k.site || k.title) + (k.date ? " (" + k.date + ")" : "") + "\n" + k.cleaned;
+        }).join("\n\n"))
+      : (kept.length === 1
+          ? ("QUESTION: " + q + "\n\nSOURCE TEXT:\n" + kept[0].cleaned)
+          : ("QUESTION: " + q + "\n\nSOURCE TEXTS:\n" + kept.map(function (k, idx) {
+              return "[" + (idx + 1) + "] " + (k.site || k.title) + "\n" + k.cleaned;
+            }).join("\n\n")));
+    var settled = false, timer = null, sub = null, acc = "", _loopStop = false, _writingEmitted = false;
+    var _paintT = null, _paintLast = 0, _paintDirty = false, _detached = false;
+    function paintNow() {
+      _paintT = null; _paintDirty = false; _paintLast = Date.now();
+      if (_detached || settled || !cb) return;
+      try { cb(stripReasoning(acc)); } catch (e) {}
+    }
+    function paint() {
+      _paintDirty = true;
+      if (_paintT) return;
+      var wait = PAINT_MS - (Date.now() - _paintLast);
+      if (wait <= 0) { paintNow(); return; }
+      _paintT = setTimeout(paintNow, wait);
+      try { if (_paintT && typeof _paintT.unref === "function") _paintT.unref(); } catch (e) {}
+    }
+    function detach() {
+      _detached = true;
+      if (_paintT) { clearTimeout(_paintT); _paintT = null; }
+      if (sub && sub.remove) { try { sub.remove(); } catch (e) {} }
+      sub = null;
+    }
     return new Promise(function (resolve) {
       function finish(res) {
         if (settled) return;
         settled = true;
+        detach();
         if (timer) { clearTimeout(timer); timer = null; }
         resolve(res);
       }
       serial(function () {
-        localStatus({ stage: "loading" });
+        if (isCancelled && isCancelled()) { finish({ error: "cancelled" }); return null; }
+        localStatus({ stage: "thinking" });
         return ensureLoaded(packId).then(function () {
-          if (settled) return null;
-          localStatus({ stage: "writing" });
-          timer = setTimeout(function () {
-            try { if (L && L.cancel) L.cancel(); } catch (e) {}
-            finish(fallback());
-          }, tMs);
-          if (timer && typeof timer.unref === "function") timer.unref();
-          var pk = (models() && models().PACKS[packId]) || {};
-          return L.generate({
-            prompt: prompt,
-            system: WEB_POLISH_SYS,
-            nPredict: nPred > 0 ? nPred : openBudget(pk, WEB_POLISH_SYS, prompt),
-            temperature: temp,
-            stream: false,
-            prefillEmptyThink: noThinkPack(packId)
+          if (settled || (isCancelled && isCancelled())) { finish({ error: "cancelled" }); return null; }
+          var attach = (cb && L.addListener)
+            ? Promise.resolve(L.addListener("llamaToken", function (ev) {
+                if (_detached || _loopStop || settled) return;
+                if (isCancelled && isCancelled()) {
+                  _loopStop = true;
+                  try { if (L && L.cancel) L.cancel(); } catch (e) {}
+                  finish({ error: "cancelled" });
+                  return;
+                }
+                if (!_writingEmitted) { _writingEmitted = true; localStatus({ stage: "writing" }); }
+                acc += (ev && ev.text) || "";
+                if (isLooping(acc)) { _loopStop = true; try { if (L && L.cancel) L.cancel(); } catch (e) {} }
+                paint();
+              }))
+            : Promise.resolve(null);
+          return attach.then(function (handle) {
+            sub = handle;
+            if (settled || (isCancelled && isCancelled())) { finish({ error: "cancelled" }); return null; }
+            if (!cb) { _writingEmitted = true; localStatus({ stage: "writing" }); }
+            timer = setTimeout(function () {
+              try { if (L && L.cancel) L.cancel(); } catch (e) {}
+              if (npMode && isTreatmentQuestion(q) && !hasTreatmentDetail(combinedClean)) { finish(incompleteTx()); return; }
+              finish(fallback());
+            }, tMs);
+            if (timer && typeof timer.unref === "function") timer.unref();
+            var pk = (models() && models().PACKS[packId]) || {};
+            return L.generate({
+              prompt: prompt,
+              system: sysPrompt,
+              nPredict: nPred > 0 ? nPred : openBudget(pk, sysPrompt, prompt),
+              temperature: temp,
+              stream: !!cb,
+              prefillEmptyThink: noThinkPack(packId)
+            });
           });
         });
       }, { background: !!o.background }).then(function (r) {
         if (settled) return;
-        if (!r || r.error) { finish(fallback()); return; }
+        if (isCancelled && isCancelled()) { finish({ error: "cancelled" }); return; }
+        if (_loopStop && r && r.error) r = { text: acc };
+        if (!r || r.error) {
+          if (npMode && isTreatmentQuestion(q) && !hasTreatmentDetail(combinedClean)) { finish(incompleteTx()); return; }
+          finish(fallback());
+          return;
+        }
+        if (!_writingEmitted) { _writingEmitted = true; localStatus({ stage: "writing" }); }
         var out = stripReasoning((r && r.text) || "");
         var trimmed = String(out || "").replace(/(?:^|\n+)\s*From\s+[^\n!?]+\.?\s*$/i, "").trim();
-        if (!webPolishCheck(trimmed, combinedClean).ok) { finish(fallback()); return; }
+        var chk = webPolishCheck(trimmed, combinedClean);
+        if (!chk.ok) {
+          if (npMode && isTreatmentQuestion(q) && !hasTreatmentDetail(combinedClean)) { finish(incompleteTx()); return; }
+          finish(fallback(npMode ? "Shown from the source text to keep numbers exact." : ""));
+          return;
+        }
+        if (npMode && isTreatmentQuestion(q) && !hasTreatmentDetail(trimmed)) {
+          finish(incompleteTx());
+          return;
+        }
         finish({ text: withAttr(emphasize(trimmed)), sources: sources, engine: "local", mode: "web-polish", polished: true });
       }, function () {
+        if (isCancelled && isCancelled()) { finish({ error: "cancelled" }); return; }
+        if (npMode && isTreatmentQuestion(q) && !hasTreatmentDetail(combinedClean)) { finish(incompleteTx()); return; }
         finish(fallback());
       });
     });
@@ -3741,7 +4062,7 @@
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
     sheetOpened: sheetOpened, sheetClosed: sheetClosed, setIdleMs: setIdleMs,
     vivaJudge: tracked(vivaJudge), opdSuggest: tracked(opdSuggest), parseJsonLoose: parseJsonLoose,
-    VIVA_SYS: VIVA_SYS, OPD_SYS: OPD_SYS, webAnswer: tracked(webAnswer), webPolish: tracked(webPolish), cleanWebText: cleanWebText, webPolishCheck: webPolishCheck, WEB_SYS: WEB_SYS, WEB_POLISH_SYS: WEB_POLISH_SYS, SCRIBE_SYS: SCRIBE_SYS,
+    VIVA_SYS: VIVA_SYS, OPD_SYS: OPD_SYS, webAnswer: tracked(webAnswer), webPolish: tracked(webPolish), cleanWebText: cleanWebText, webPolishCheck: webPolishCheck, isJunkWebPage: isJunkWebPage, isTreatmentQuestion: isTreatmentQuestion, hasTreatmentDetail: hasTreatmentDetail, WEB_SYS: WEB_SYS, WEB_POLISH_SYS: WEB_POLISH_SYS, NEOPULSE_SYS: NEOPULSE_SYS, SCRIBE_SYS: SCRIBE_SYS,
     // Which native engine holds the model ("llama" | "mlx") and which one a pack would get (2026-09-28).
     engine: function () { return _engine; }, engineFor: engineFor,
     lastDiag: lastDiag, formatDiag: formatDiag

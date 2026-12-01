@@ -76,12 +76,12 @@ test("snippetsOnly + fetchTop fetches top trusted URL, cleans HTML/markdown/boil
   assert.equal(status, 200);
   assert.equal(calls.gemini.length, 0, "no Gemini call");
   assert.equal(calls.fetch.length, 1);
-  assert.deepEqual(calls.fetch[0].urls, ["https://www.idsociety.org/cap-guide"]);
+  assert.deepEqual(calls.fetch[0].urls, ["https://www.idsociety.org/cap-guide", "https://www.cdc.gov/cap"]);
   assert.ok(!calls.search[0].includes("4481123") && !calls.search[0].includes("Kumar"), "identifiers stripped before TinyFish");
   assert.equal(json.sources.length, 2);
   assert.ok(json.top && json.top.url === "https://www.idsociety.org/cap-guide");
   assert.equal(json.top.site, "idsociety.org");
-  assert.ok(json.top.text.length <= 2000 && json.top.text.length >= 1500, "trimmed to ~2000 chars: " + json.top.text.length);
+  assert.ok(json.top.text.length <= 1200 && json.top.text.length >= 600, "trimmed to ~1200 chars: " + json.top.text.length);
   assert.ok(json.top.text.endsWith("."), "ended on sentence boundary");
   assert.ok(!/<script|Accept all cookies|Skip to main content|&amp;|##/.test(json.top.text));
 });

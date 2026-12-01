@@ -89,7 +89,8 @@
     "hypercal", "hypocal", "acidosis", "alkalosis", "poison", "overdose", "\\btoxic", "envenom",
     "snake bite", "anaphyla", "shock", "\\bhf\\b.*(heart|cardiac)", "heart failure", "renal failure",
     "liver failure", "respiratory failure", "pneumothorax", "\\bpneumo", "epilep", "status epilepticus",
-    "code status", "\\bdnr\\b", "sliding scale", "ketoacidosis", "\\bpe\\b.*(pulmonary|emboli)"
+    "code status", "\\bdnr\\b", "sliding scale", "ketoacidosis", "\\bpe\\b.*(pulmonary|emboli)",
+    "obesity", "mitral", "aortic", "tricuspid", "\\bvalve\\b", "bacter[ae]mia", "\\besbl\\b", "\\bmrsa\\b"
   ];
 
   // Investigations, labs, scores, imaging.
@@ -101,7 +102,8 @@
     "\\burea\\b", "\\bbun\\b", "electrolyte", "sodium", "potassium", "calcium", "magnesium",
     "phosphate", "bicarbonate", "lactate", "\\bglucose\\b", "hba1c", "\\binr\\b", "\\baptt\\b",
     "d-?dimer", "ferritin", "bilirubin", "albumin", "ammonia", "culture", "sensitivity",
-    "gram stain", "blood gas", "urinalysis", "\\bhb\\b", "platelet", "\\bwbc\\b", "\\btlc\\b",
+    "gram stain", "blood gas", "urinalysis", "\\bhb\\b", "h[ae]moglobin", "h[ae]matocrit",
+    "reticulocyte", "\\bmcv\\b", "\\bmchc?\\b", "\\brbc\\b", "platelet", "\\bwbc\\b", "\\btlc\\b",
     // scores
     "\\bgcs\\b", "\\btimi\\b", "heart score", "grace score", "cha2ds2", "\\bchads", "wells score",
     "\\bqsofa\\b", "\\bsofa\\b", "apache", "\\bmeld\\b", "child-?pugh", "curb-?65", "\\bnihss\\b",
@@ -179,7 +181,8 @@
     "fentanyl", "propofol", "dopamine", "dobutamine", "vancomycin", "meropenem", "piperacillin",
     "tazobactam", "metronidazole", "gentamicin", "clindamycin", "hydrocortisone", "dexamethasone",
     "prednisolone", "amoxicillin", "azithromycin", "ceftriaxone", "ciprofloxacin", "\\bivig\\b",
-    "\\bkcl\\b", "\\bnac\\b", "naloxone", "flumazenil", "labetalol", "nitroglycerin", "nitrate"
+    "\\bkcl\\b", "\\bnac\\b", "naloxone", "flumazenil", "labetalol", "nitroglycerin", "nitrate",
+    "pralidoxime", "acetylcysteine", "semaglutide", "tirzepatide", "liraglutide", "orlistat"
   ];
 
   // Common diseases whose names carry NO morphology giveaway (…itis/…osis already covered). Heavy on
@@ -210,7 +213,18 @@
     "antibiogram", "resistance pattern", "\\bicd\\b", "\\bcalculators?\\b", "drug index", "formulary"
   ];
 
-  var MEDICAL_GROUPS = [MORPH, SYMPTOM, CONDITION, INVESTIGATION, SYSTEM, CLINICAL_ACTION, DRUG_COMMON, DRUG_CLASS, ABBREV_COMMON, COMMON_DISEASE, VITALS_FLUIDS, APP_TOOL];
+  // Medical regulators, public health agencies, recalls, outbreaks, drug safety updates.
+  var REGULATORY_PH = [
+    "\\bfda\\b", "\\bcdsco\\b", "\\bmhra\\b", "\\bncdc\\b", "\\bicmr\\b", "\\btga\\b",
+    "\\bcidrap\\b", "\\becdc\\b", "\\bcdc\\b", "world health organization",
+    "\\bwho\\b[\\s\\S]{0,24}\\b(?:guideline|outbreak|alert|warning|health|disease|vaccine|report|update)",
+    "\\bema\\b\\s+(?:approv|recall|safety|drug|alert|guideline)",
+    "\\boutbreak\\b", "\\brecall\\b", "\\bepidemic\\b", "\\bpandemic\\b",
+    "\\bpharmacovigilance\\b", "black box warning", "safety (?:alert|communication|warning)",
+    "\\bapproved\\b[\\s\\S]{0,24}\\b(?:drug|therapy|medication|vaccine|obesity|cancer|diabetes)"
+  ];
+
+  var MEDICAL_GROUPS = [MORPH, SYMPTOM, CONDITION, INVESTIGATION, SYSTEM, CLINICAL_ACTION, DRUG_COMMON, DRUG_CLASS, ABBREV_COMMON, COMMON_DISEASE, VITALS_FLUIDS, APP_TOOL, REGULATORY_PH];
   var MEDICAL = rx([].concat.apply([], MEDICAL_GROUPS));
 
   // ── Explicit NON-medical categories (only used to LABEL the block; the allow-list already rejects

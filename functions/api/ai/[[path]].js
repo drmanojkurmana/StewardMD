@@ -146,7 +146,7 @@ import { answerCacheKey, getCachedAnswer, putCachedAnswer, getRuntimeCfg as getM
 import { finishAnalysis, betterAttempt, dropRepeatedLead, looksCutOff } from "../../_maik_finish.js";   // why an answer stopped; a Know more that restates the lead (2026-10-10)
 import { scrubMetaTalk, metaTalkStream } from "../../_maik_metatalk.js";   // no "the passage you sent" talk (2026-09-26)
 import { applyConnectContext, maikWiringOn } from "../../_connect/maik-bridge/hook.js"; // Connect Track D (smd_connect_maik, default OFF)
-import { tinyfishSearch, tinyfishFetch, isTrustedUrl, cleanWebText } from "../../_search.js";
+import { tinyfishSearch, tinyfishFetch, isTrustedUrl, cleanWebText, detectRecencyMinutes, isJunkWebPage, formatWebDate, rankTrustedResults, shapeWebSearchQuery } from "../../_search.js";
 import { findFigures } from "../../_figures.js";
 import { stripIdentifiers } from "../../_deid.js";
 import { assessmentExtractPrompt, sanitizeAssessmentFields } from "./_assessment-extract.js";
@@ -2525,59 +2525,83 @@ export async function onRequest(context) {
       if (body.snippetsOnly) {
         const history = Array.isArray(body.history) ? body.history.slice(-4) : [];
         const cleanHistory = history.map(function (t) {
-          return { q: stripIdentifiers((t && (t.q || t.question)) || "") };
+          return {
+            q: stripIdentifiers((t && (t.q || t.question)) || ""),
+            a: stripIdentifiers((t && (t.a || t.answer)) || "")
+          };
         });
         const snippetQ = body.topic
           ? searchQ
           : stripIdentifiers(researchTopic(searchQ, cleanHistory));
+        const recencyMinutes = detectRecencyMinutes(qRaw);
+        const shapedQ = snippetQ ? shapeWebSearchQuery(snippetQ, qRaw) : "";
+        const selectQ = shapedQ && shapedQ !== searchQ ? (searchQ + " " + shapedQ) : (shapedQ || snippetQ || searchQ);
         let raw = [];
-        try { raw = snippetQ ? await tinyfishSearch(env, snippetQ) : []; } catch (e) { raw = []; }
+        try { raw = shapedQ ? await tinyfishSearch(env, shapedQ, { recencyMinutes }) : []; } catch (e) { raw = []; }
         const sources = raw.map(function (r) {
           const item = { title: r.title, url: r.url, site: r.site, snippet: r.snippet };
+          const dt = formatWebDate(r.date);
+          if (dt) item.date = dt;
           if (!isTrustedUrl(r.url)) item.untrusted = true;
           return item;
         });
-        if (!body.fetchTop) return json({ sources: sources });
+        if (!body.fetchTop) return json({ sources: sources, query: shapedQ || snippetQ });
         const wantMultiArray = typeof body.fetchTop === "number" && body.fetchTop > 1;
         const topCount = wantMultiArray
-          ? Math.min(3, Math.floor(body.fetchTop))
-          : (Number(body.topCount) > 1 ? Math.min(3, Math.floor(Number(body.topCount))) : 1);
-        const charCap = topCount > 1 ? 900 : 2000;
-        const trustedItems = raw.filter(function (r) { return r && r.url && isTrustedUrl(r.url); }).slice(0, topCount);
+          ? Math.min(2, Math.floor(body.fetchTop))
+          : (Number(body.topCount) > 1 ? Math.min(2, Math.floor(Number(body.topCount))) : 2);
+        const charCap = topCount > 1 ? 1200 : 2000;
+        const trustedRanked = rankTrustedResults(raw.filter(function (r) { return r && r.url && isTrustedUrl(r.url); }), selectQ);
         const tops = [];
-        if (trustedItems.length) {
+        async function fetchBatch(items) {
+          if (!items.length) return;
           const hitByUrl = new Map();
           try {
-            const fetched = await tinyfishFetch(env, trustedItems.map(function (r) { return r.url; }), { timeoutMs: 12000, perUrlTimeoutMs: 10000 });
+            const fetched = await tinyfishFetch(env, items.map(function (r) { return r.url; }), { timeoutMs: 12000, perUrlTimeoutMs: 10000 });
             const resList = fetched && Array.isArray(fetched.results) ? fetched.results : [];
             for (let i = 0; i < resList.length; i++) {
               const h = resList[i];
               if (h && h.url) hitByUrl.set(String(h.url), h);
             }
           } catch (e) {}
-          for (let i = 0; i < trustedItems.length; i++) {
-            const item = trustedItems[i];
+          for (let i = 0; i < items.length && tops.length < topCount; i++) {
+            const item = items[i];
             const hit = hitByUrl.get(String(item.url)) || null;
             let fetchedText = "";
             let fetchedTitle = "";
-            if (hit && (!hit.final_url || isTrustedUrl(hit.final_url))) {
-              fetchedText = cleanWebText(hit.text, charCap);
-              fetchedTitle = String(hit.title || "").slice(0, 200);
+            if (hit && (!hit.final_url || isTrustedUrl(hit.final_url)) && !isJunkWebPage(hit.text)) {
+              const cleaned = cleanWebText(hit.text, charCap, selectQ);
+              if (cleaned && cleaned.length >= 15 && !isJunkWebPage(cleaned)) {
+                fetchedText = cleaned;
+                fetchedTitle = String(hit.title || "").slice(0, 200);
+              }
             }
-            const text = fetchedText || cleanWebText(item.snippet || "", charCap);
+            let snippetText = "";
+            if (!fetchedText && item.snippet && !isJunkWebPage(item.snippet)) {
+              const cleanedSnip = cleanWebText(item.snippet, charCap, selectQ);
+              if (cleanedSnip && !isJunkWebPage(cleanedSnip)) snippetText = cleanedSnip;
+            }
+            const text = fetchedText || snippetText;
             if (text) {
-              tops.push({
+              const entry = {
                 url: item.url,
                 title: item.title || fetchedTitle,
                 site: item.site,
                 text: text
-              });
+              };
+              const dt = formatWebDate((hit && hit.published_date) || item.date || "");
+              if (dt) entry.date = dt;
+              tops.push(entry);
             }
           }
         }
-        if (wantMultiArray) return json({ sources: sources, top: tops });
-        if (topCount > 1) return json({ sources: sources, top: tops[0] || null, tops: tops });
-        return json({ sources: sources, top: tops[0] || null });
+        await fetchBatch(trustedRanked.slice(0, topCount));
+        if (tops.length < topCount && trustedRanked.length > topCount) {
+          await fetchBatch(trustedRanked.slice(topCount, topCount + (topCount - tops.length) + 1));
+        }
+        if (wantMultiArray) return json({ sources: sources, top: tops, query: shapedQ || snippetQ });
+        if (topCount > 1) return json({ sources: sources, top: tops[0] || null, tops: tops, query: shapedQ || snippetQ });
+        return json({ sources: sources, top: tops[0] || null, query: shapedQ || snippetQ });
       }
 
       const gate = await checkQuota(env, request, "general");

@@ -5,10 +5,11 @@
  *   2. On Local model: enabling NeoPulse pauses KB row ("Paused while NeoPulse is on.") and disables KB switch without overwriting saved KB setting; turning NeoPulse off restores KB row.
  *   3. Screenshots of "Answer with" sheet in light & dark mode at 390px mobile width.
  *   4. Composer chip displays "<model> · NeoPulse" when on.
- *   5. Normal question with NeoPulse on: ZERO Gemini calls, ZERO loadBook/retrieveGrounding/queryVec/NER, 1 researchSnippets call (snippetsOnly + fetchTop + topCount:3), 1 generate; renders formatted answer + "From CDC, NICE." + clickable source links, no raw HTML/JSON.
+ *   5. Normal question with NeoPulse on: ZERO Gemini calls, ZERO loadBook/retrieveGrounding/queryVec/NER, 1 researchSnippets call (snippetsOnly + fetchTop + topCount:3), 1 generate; renders formatted answer + "From CDC, NICE." + clickable source links, no raw HTML/JSON, footer says "On-device · NeoPulse (web-sourced), verify independently" (and stays web-sourced on cleaned-source fallback).
  *   6. Depth chip (Short -> 250, Detailed -> 800) controls webPolish nPredict.
- *   7. Attached case & attached image skip web calls and render normal local answer + one-line notice.
- *   8. Search error / offline falls back to normal local answer + short notice (no error bubble, no hang).
+ *   7. Follow-up after ESBL turn sends history containing ESBL to researchSnippets.
+ *   8. Attached case & attached image skip web calls and render normal local answer + one-line notice.
+ *   9. Search error / no-trusted / offline show plain card ("No trusted web source found, so I did not guess." / "No internet..."), 44px "Answer from MaiK's own knowledge" button, ZERO auto Llama calls, footer "On-device · NeoPulse found no web source"; clicking the button bypasses NeoPulse once without turning off the switch.
  *
  * USAGE: node test/run-maik-neopulse-ui.mjs
  */
@@ -73,6 +74,11 @@ try {
     window.__llamaCalls = [];
     window.__bookCalls = 0;
     window.__searchFail = false;
+    window.__noTrusted = false;
+    window.__badNumReply = false;
+    window.__streamReply = null;
+    window.__searchDelayMs = 0;
+    window.__tokenListeners = [];
     var M = window.SMD_MAIK_MODELS;
     var liteBytes = M.PACKS["maik-lite"].files[0].bytes;
     localStorage.setItem("smd_maik_pack_maik-lite", "1");
@@ -101,7 +107,19 @@ try {
           load: async function(){ return { loaded: true }; },
           generate: async function(o){
             window.__llamaCalls.push(o);
-            if (String(o.system || "").indexOf("SOURCE TEXT") >= 0) {
+            if (window.__streamReply && String(o.system || "").indexOf("SOURCES") >= 0) {
+              var cfg = window.__streamReply;
+              window.__streamCancelled = false;
+              var i;
+              for (i = 0; i < cfg.chunks.length; i++) {
+                await new Promise(function(r){ setTimeout(r, cfg.delayMs || 80); });
+                if (window.__streamCancelled) return { error: "cancelled" };
+                window.__tokenListeners.slice().forEach(function(fn){ try { fn({ text: cfg.chunks[i] }); } catch (e) {} });
+              }
+              return { text: cfg.chunks.join(""), ms: 20 };
+            }
+            if (String(o.system || "").indexOf("SOURCE TEXT") >= 0 || String(o.system || "").indexOf("SOURCES") >= 0) {
+              if (window.__badNumReply) return { text: "Give amoxicillin 999 mg.", ms: 15 };
               return { text: "**Amoxicillin 500 mg** three times daily for 5 days is first-line.\\n\\n### Allergy option\\n- **Doxycycline 100 mg** twice daily for 7 days.", ms: 15 };
             }
             return { text: "On-device fallback clinical answer: monitor vitals and manage per local protocol.", ms: 15 };
@@ -110,9 +128,12 @@ try {
             window.__llamaCalls.push(o);
             return { text: "On-device image answer: monitor chest radiograph findings.", ms: 15 };
           },
-          cancel: async function(){ return {}; },
+          cancel: async function(){ window.__streamCancelled = true; return {}; },
           release: async function(){ return { released: true }; },
-          addListener: function(){ return { remove: function(){} }; }
+          addListener: function(ev, fn){
+            if (ev === "llamaToken" && typeof fn === "function") window.__tokenListeners.push(fn);
+            return { remove: function(){ var idx = window.__tokenListeners.indexOf(fn); if (idx >= 0) window.__tokenListeners.splice(idx, 1); } };
+          }
         }
       }
     };
@@ -124,7 +145,15 @@ try {
         var b = init && init.body ? JSON.parse(init.body) : null;
         window.__netCalls.push({ url: u, body: b });
         if (window.__searchFail) return new Response(JSON.stringify({ error: "search-down" }), { status: 500 });
+        if (window.__noTrusted) {
+          return new Response(JSON.stringify({
+            sources: [{ title: "Blog", url: "https://example.com/a", site: "example.com", snippet: "x", untrusted: true }],
+            top: null,
+            tops: []
+          }), { status: 200, headers: { "Content-Type": "application/json" } });
+        }
         if (u.indexOf("/api/ai/research") >= 0 && b && b.snippetsOnly) {
+          if (window.__searchDelayMs > 0) await new Promise(function(r){ setTimeout(r, window.__searchDelayMs); });
           return new Response(JSON.stringify({
             sources: [
               { title: "CDC CAP Guidance", url: "https://www.cdc.gov/pneumonia/cap", site: "CDC", snippet: "Amoxicillin 500 mg TID 5 days." },
@@ -259,6 +288,7 @@ try {
       hasHead: !!(last && last.querySelector(".maik-h")),
       hasBullets: !!(last && last.querySelector("ul li")),
       linksCount: last ? last.querySelectorAll(".maik-src a[href]").length : 0,
+      disc: document.querySelector("#maikSheet .maik-disc span") ? document.querySelector("#maikSheet .maik-disc span").textContent : "",
       netCalls: window.__netCalls,
       llamaCalls: window.__llamaCalls,
       bookCalls: window.__bookCalls
@@ -266,13 +296,53 @@ try {
   `));
   ok(ansState.hasBold && ansState.hasHead && ansState.hasBullets, "Formatted answer (bold, heading, bullets) rendered");
   ok(/From CDC, NICE\./.test(ansState.txt), "Attribution 'From CDC, NICE.' rendered");
+  ok(ansState.disc === "On-device \u00b7 NeoPulse (web-sourced), verify independently", "Footer shows web-sourced after web answer (got: " + ansState.disc + ")");
   ok(ansState.linksCount === 2, "Clickable source links rendered in .maik-src (count=" + ansState.linksCount + ")");
   ok(!/<script|\{"results"|StewardMD Knowledge Base/i.test(ansState.txt), "No raw HTML/JSON/KB claim");
-  ok(ansState.netCalls.length === 1 && ansState.netCalls[0].body.snippetsOnly === true && ansState.netCalls[0].body.fetchTop === true && ansState.netCalls[0].body.topCount === 3, "1 researchSnippets call (snippetsOnly+fetchTop+topCount:3)");
-  ok(ansState.llamaCalls.length === 1 && ansState.llamaCalls[0].nPredict === 500, "1 generate call with Balanced nPredict=500");
+  ok(ansState.netCalls.length === 1 && ansState.netCalls[0].body.snippetsOnly === true && ansState.netCalls[0].body.fetchTop === true && ansState.netCalls[0].body.topCount === 2, "1 researchSnippets call (snippetsOnly+fetchTop+topCount:2)");
+  ok(ansState.llamaCalls.length === 1 && ansState.llamaCalls[0].nPredict === 350, "1 generate call with Balanced nPredict=350");
   ok(ansState.bookCalls === 0, "ZERO loadBook calls");
 
-  // 5. Depth chip Short -> nPredict 250
+  // 4b. Cleaned-source fallback (when polish check fails) STILL comes from web sources -> footer keeps web-sourced
+  await ev(`
+    window.__badNumReply = true;
+    var q = document.getElementById("maikQ");
+    q.value = "outpatient CAP fallback";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("maikSend").click();
+    return 1;
+  `);
+  await sleep(700);
+  const fbDisc = await ev(`
+    window.__badNumReply = false;
+    var d = document.querySelector("#maikSheet .maik-disc span");
+    return d ? d.textContent : "";
+  `);
+  ok(fbDisc === "On-device \u00b7 NeoPulse (web-sourced), verify independently", "Footer keeps web-sourced for cleaned-source fallback (got: " + fbDisc + ")");
+
+  // 4c. Follow-up context: ESBL turn followed by "When did that happen" sends history with ESBL
+  await ev(`
+    window.__netCalls = [];
+    var q = document.getElementById("maikQ");
+    q.value = "What is ESBL?";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("maikSend").click();
+    return 1;
+  `);
+  await sleep(700);
+  await ev(`
+    window.__netCalls = [];
+    var q = document.getElementById("maikQ");
+    q.value = "When did that happen";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("maikSend").click();
+    return 1;
+  `);
+  await sleep(700);
+  const fuHist = JSON.parse(await ev(`return JSON.stringify(window.__netCalls[0] && window.__netCalls[0].body && window.__netCalls[0].body.history || []);`));
+  ok(Array.isArray(fuHist) && fuHist.some((t) => /ESBL/i.test(t.q || "")), "Follow-up sends history containing ESBL turn (got: " + JSON.stringify(fuHist) + ")");
+
+  // 5. Depth chip Short -> nPredict 150
   await ev(`
     window.__llamaCalls = [];
     document.getElementById("maikLen").click(); // Balanced -> Detailed
@@ -285,7 +355,7 @@ try {
   `);
   await sleep(700);
   const shortPredict = await ev(`return window.__llamaCalls[0] && window.__llamaCalls[0].nPredict;`);
-  ok(shortPredict === 250, "Short depth sets nPredict=250 (got: " + shortPredict + ")");
+  ok(shortPredict === 150, "Short depth sets nPredict=150 (got: " + shortPredict + ")");
 
   async function waitSettled() {
     for (let i = 0; i < 40; i++) {
@@ -293,7 +363,8 @@ try {
       const busy = await ev(`
         var b = document.querySelectorAll("#maikBody .maik-b.ai");
         var last = b[b.length - 1];
-        return !!(last && last.querySelector(".maik-thinking, .maik-webbusy"));
+        var sb = document.getElementById("maikSend");
+        return !!(last && last.querySelector(".maik-thinking, .maik-webbusy, .maik-streaming")) || !!(sb && sb.classList.contains("stopping"));
       `);
       if (!busy) return;
     }
@@ -323,7 +394,81 @@ try {
   ok(caseState.netLen === 0, "Attached case makes ZERO web calls");
   ok(/NeoPulse skipped for attached patient case/i.test(caseState.notice), "Attached case shows one-line notice (got: " + caseState.notice + " | txt: " + caseState.txt.slice(0, 260) + ")");
 
-  // 7. Search error falls back to normal local answer + short notice (no error bubble)
+  // 7. No trusted web source -> plain no-guess card + 44px button + ZERO auto Llama calls + footer "found no web source"
+  await ev(`
+    window.__netCalls = [];
+    window.__llamaCalls = [];
+    window.__noTrusted = true;
+    var q = document.getElementById("maikQ");
+    q.value = "Who is health minister of Tamil nadu state?";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("maikSend").click();
+    return 1;
+  `);
+  await waitSettled();
+  const noTrustState = JSON.parse(await ev(`
+    window.__noTrusted = false;
+    var bubbles = document.querySelectorAll("#maikBody .maik-b.ai");
+    var last = bubbles[bubbles.length - 1];
+    var card = last ? last.querySelector(".maik-np-card") : null;
+    var btn = last ? last.querySelector("[data-maik-np-fallback]") : null;
+    var r = btn ? btn.getBoundingClientRect() : null;
+    var disc = document.querySelector("#maikSheet .maik-disc span");
+    return JSON.stringify({
+      txt: last ? last.textContent : "",
+      hasCard: !!card,
+      btnText: btn ? btn.textContent : "",
+      btnH: r ? Math.round(r.height) : 0,
+      btnW: r ? Math.round(r.width) : 0,
+      disc: disc ? disc.textContent : "",
+      llamaLen: window.__llamaCalls.length,
+      netLen: window.__netCalls.length
+    });
+  `));
+  ok(noTrustState.hasCard && /No trusted web source found, so I did not guess\./.test(noTrustState.txt), "No-trusted shows plain no-guess card (got: " + noTrustState.txt + ")");
+  ok(noTrustState.llamaLen === 0, "No-trusted makes ZERO Llama.generate calls (no guessing)");
+  ok(noTrustState.btnText === "Answer from MaiK's own knowledge", "Button has exact label (got: " + noTrustState.btnText + ")");
+  ok(noTrustState.btnH >= 44 && noTrustState.btnW >= 44, `Fallback button >=44px target (${noTrustState.btnW}x${noTrustState.btnH})`);
+  ok(noTrustState.disc === "On-device \u00b7 NeoPulse found no web source", "Footer says 'On-device · NeoPulse found no web source' (got: " + noTrustState.disc + ")");
+
+  // Screenshot of no-result card in light & dark mode at 390px
+  const shotCardLight = await call("Page.captureScreenshot", { format: "png" });
+  if (shotCardLight?.result?.data) writeFileSync(join(OUT_DIR, "neopulse-nocard-light.png"), Buffer.from(shotCardLight.result.data, "base64"));
+  await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
+  await ev(`document.documentElement.classList.add("dark"); document.body.classList.add("dark","v3-dark"); return 1;`);
+  await sleep(150);
+  const shotCardDark = await call("Page.captureScreenshot", { format: "png" });
+  if (shotCardDark?.result?.data) writeFileSync(join(OUT_DIR, "neopulse-nocard-dark.png"), Buffer.from(shotCardDark.result.data, "base64"));
+  await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] });
+  await ev(`document.documentElement.classList.remove("dark","v3-dark"); document.body.classList.remove("dark","v3-dark"); return 1;`);
+
+  // 7b. Tapping "Answer from MaiK's own knowledge" bypasses NeoPulse for THIS turn only; switch stays ON
+  await ev(`
+    window.__netCalls = [];
+    window.__llamaCalls = [];
+    var btns = document.querySelectorAll("#maikBody [data-maik-np-fallback]");
+    btns[btns.length - 1].click();
+    return 1;
+  `);
+  await waitSettled();
+  const bypassState = JSON.parse(await ev(`
+    var bubbles = document.querySelectorAll("#maikBody .maik-b.ai");
+    var last = bubbles[bubbles.length - 1];
+    var disc = document.querySelector("#maikSheet .maik-disc span");
+    return JSON.stringify({
+      txt: last ? last.textContent : "",
+      disc: disc ? disc.textContent : "",
+      llamaLen: window.__llamaCalls.length,
+      netLen: window.__netCalls.length,
+      npSaved: localStorage.getItem("smd_maik_neopulse")
+    });
+  `));
+  ok(bypassState.llamaLen >= 1 && /fallback clinical answer/i.test(bypassState.txt), "Clicking button runs normal on-device answer (llama=" + bypassState.llamaLen + ")");
+  ok(bypassState.netLen === 0, "Bypass turn makes ZERO web calls");
+  ok(!/web-sourced/i.test(bypassState.disc), "Bypassed turn footer does not claim web-sourced (got: " + bypassState.disc + ")");
+  ok(bypassState.npSaved === "1", "Saved NeoPulse switch stays ON (smd_maik_neopulse=" + bypassState.npSaved + ")");
+
+  // 7c. Search error (HTTP 500) -> same no-guess card + ZERO Llama calls + footer "found no web source"
   await ev(`
     window.__netCalls = [];
     window.__llamaCalls = [];
@@ -335,20 +480,20 @@ try {
     return 1;
   `);
   await waitSettled();
-  const errFallback = JSON.parse(await ev(`
+  const errCard = JSON.parse(await ev(`
+    window.__searchFail = false;
     var bubbles = document.querySelectorAll("#maikBody .maik-b.ai");
     var last = bubbles[bubbles.length - 1];
-    var notice = last ? last.querySelector(".maik-np-notice") : null;
+    var disc = document.querySelector("#maikSheet .maik-disc span");
     return JSON.stringify({
       txt: last ? last.textContent : "",
-      notice: notice ? notice.textContent : "",
-      llamaLen: window.__llamaCalls.length,
-      netLen: window.__netCalls.length
+      hasBtn: !!(last && last.querySelector("[data-maik-np-fallback]")),
+      disc: disc ? disc.textContent : "",
+      llamaLen: window.__llamaCalls.length
     });
   `));
-  ok(errFallback.llamaLen >= 1 && /fallback clinical answer/i.test(errFallback.txt), "Search error falls back to normal on-device answer (llama=" + errFallback.llamaLen + ", net=" + errFallback.netLen + ", txt=" + errFallback.txt.slice(0, 260) + ")");
-  ok(/Web search unavailable/i.test(errFallback.notice), "Search error fallback shows short notice (got: " + errFallback.notice + ")");
-  ok(!/unavailable right now|Tap to retry/i.test(errFallback.txt), "No error bubble shown on fallback");
+  ok(errCard.llamaLen === 0 && errCard.hasBtn && /No trusted web source found, so I did not guess\./.test(errCard.txt), "Search error shows no-guess card with zero auto Llama calls");
+  ok(errCard.disc === "On-device \u00b7 NeoPulse found no web source", "Search error footer says 'On-device · NeoPulse found no web source'");
 
   // 8. Attached image skips web + shows one-line notice
   await ev(`
@@ -382,7 +527,7 @@ try {
   ok(imgState.netLen === 0, "Attached image makes ZERO web calls (attLen=" + imgState.attLen + ", net=" + imgState.netLen + ")");
   ok(/NeoPulse skipped for attached image/i.test(imgState.notice), "Attached image shows one-line notice (got: " + imgState.notice + " | txt: " + imgState.txt.slice(0, 260) + ")");
 
-  // 9. Offline device skips web cleanly + falls back with short notice
+  // 9. Offline device skips web cleanly + shows "No internet" card with zero auto Llama calls
   await ev(`
     window.__netCalls = [];
     window.__llamaCalls = [];
@@ -398,11 +543,150 @@ try {
     Object.defineProperty(navigator, "onLine", { configurable: true, get: function(){ return true; } });
     var bubbles = document.querySelectorAll("#maikBody .maik-b.ai");
     var last = bubbles[bubbles.length - 1];
-    var notice = last ? last.querySelector(".maik-np-notice") : null;
-    return JSON.stringify({ netLen: window.__netCalls.length, llamaLen: window.__llamaCalls.length, notice: notice ? notice.textContent : "", txt: last ? last.textContent : "" });
+    var disc = document.querySelector("#maikSheet .maik-disc span");
+    return JSON.stringify({
+      netLen: window.__netCalls.length,
+      llamaLen: window.__llamaCalls.length,
+      hasBtn: !!(last && last.querySelector("[data-maik-np-fallback]")),
+      disc: disc ? disc.textContent : "",
+      txt: last ? last.textContent : ""
+    });
   `));
-  ok(offState.netLen === 0 && offState.llamaLen >= 1 && /fallback clinical answer/i.test(offState.txt), "Offline device skips web and falls back to on-device answer (llama=" + offState.llamaLen + ", net=" + offState.netLen + ", txt=" + offState.txt.slice(0, 260) + ")");
-  ok(/Offline; answered on this device/i.test(offState.notice), "Offline fallback shows short notice (got: " + offState.notice + ")");
+  ok(offState.netLen === 0 && offState.llamaLen === 0 && offState.hasBtn && /No internet/i.test(offState.txt), "Offline shows 'No internet' card with zero fetch and zero auto Llama calls (got: " + offState.txt + ")");
+  ok(offState.disc === "On-device \u00b7 NeoPulse found no web source", "Offline footer says 'On-device · NeoPulse found no web source'");
+
+  // 10. Task 7: Non-medical questions refused locally BEFORE web/Llama call
+  for (const nonMed of ["Who is cm of Tamil Nadu", "Did delimitation bill pass", "best biryani in Hyderabad"]) {
+    await ev(`
+      window.__netCalls = [];
+      window.__llamaCalls = [];
+      var q = document.getElementById("maikQ");
+      q.value = ${JSON.stringify(nonMed)};
+      q.dispatchEvent(new Event("input", { bubbles: true }));
+      document.getElementById("maikSend").click();
+      return 1;
+    `);
+    await sleep(150);
+    const nm = JSON.parse(await ev(`
+      var bubbles = document.querySelectorAll("#maikBody .maik-b.ai");
+      var last = bubbles[bubbles.length - 1];
+      return JSON.stringify({
+        txt: last ? last.textContent : "",
+        hasBtn: !!(last && last.querySelector("[data-maik-np-fallback]")),
+        netLen: window.__netCalls.length,
+        llamaLen: window.__llamaCalls.length
+      });
+    `));
+    ok(nm.txt === "NeoPulse answers medical questions only." && !nm.hasBtn && nm.netLen === 0 && nm.llamaLen === 0,
+      `Non-medical refused locally with zero web/model calls: "${nonMed}" (got: ${nm.txt})`);
+  }
+
+  // 11. Task 8: Stage order ("Searching the web" -> "Thinking" -> "Writing"), incremental DOM streaming, mid-stream screenshot, Stop mid-stream, and check-failure replacement
+  await ev(`
+    window.__stageLog = [];
+    window.__streamSnapshots = [];
+    var mb = document.getElementById("maikBody");
+    window.__streamObs = new MutationObserver(function(){
+      var b = mb.querySelectorAll(".maik-b.ai");
+      var last = b[b.length - 1];
+      if (!last) return;
+      var wb = last.querySelector(".maik-webbusy");
+      if (wb) {
+        var lbl = wb.textContent.trim();
+        if (window.__stageLog[window.__stageLog.length - 1] !== lbl) window.__stageLog.push(lbl);
+      }
+      var st = last.querySelector(".maik-streaming");
+      if (st) {
+        var t = st.textContent.trim();
+        if (t && window.__streamSnapshots[window.__streamSnapshots.length - 1] !== t) window.__streamSnapshots.push(t);
+      }
+    });
+    window.__streamObs.observe(mb, { childList: true, subtree: true, characterData: true });
+    window.addEventListener("maik:local-status", function __cap(ev){
+      if (ev && ev.detail && ev.detail.stage === "writing" && window.__stageLog.indexOf("Writing") < 0) window.__stageLog.push("Writing");
+    });
+    window.__searchDelayMs = 180;
+    window.__streamReply = { chunks: ["Amoxicillin ", "500 mg ", "three times ", "daily for ", "5 days."], delayMs: 140 };
+    window.__netCalls = [];
+    window.__llamaCalls = [];
+    var q = document.getElementById("maikQ");
+    q.value = "outpatient CAP streaming check";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("maikSend").click();
+    return 1;
+  `);
+  // Capture mid-stream screenshot once .maik-streaming has partial text
+  for (let i = 0; i < 30; i++) {
+    await sleep(60);
+    const hasStream = await ev(`var b=document.querySelectorAll("#maikBody .maik-b.ai"); var l=b[b.length-1]; var s=l&&l.querySelector(".maik-streaming"); return !!(s && s.textContent.trim().length > 5);`);
+    if (hasStream) {
+      const midShot = await call("Page.captureScreenshot", { format: "png" });
+      if (midShot?.result?.data) writeFileSync(join(OUT_DIR, "neopulse-streaming.png"), Buffer.from(midShot.result.data, "base64"));
+      break;
+    }
+  }
+  await waitSettled();
+  const streamRes = JSON.parse(await ev(`
+    window.__searchDelayMs = 0;
+    window.__streamReply = null;
+    if (window.__streamObs) window.__streamObs.disconnect();
+    var b = document.querySelectorAll("#maikBody .maik-b.ai");
+    var last = b[b.length - 1];
+    return JSON.stringify({ stages: window.__stageLog, snaps: window.__streamSnapshots, txt: last ? last.textContent : "" });
+  `));
+  const sIdx = streamRes.stages.findIndex((s) => /Searching the web/i.test(s));
+  const tIdx = streamRes.stages.findIndex((s) => /Thinking/i.test(s));
+  const wIdx = streamRes.stages.findIndex((s) => /Writing/i.test(s));
+  ok(sIdx >= 0 && tIdx > sIdx && wIdx > tIdx, "Stages arrive in order Searching the web -> Thinking -> Writing (got: " + JSON.stringify(streamRes.stages) + ")");
+  ok(streamRes.snaps.length >= 2, "Streaming updated DOM incrementally before completion (" + streamRes.snaps.length + " snapshots)");
+  ok(/Amoxicillin 500 mg/i.test(streamRes.txt), "Final streamed answer rendered cleanly");
+
+  // 11b. Stop mid-stream freezes partial answer + shows Stopped
+  await ev(`
+    window.__streamReply = { chunks: ["Amoxicillin ", "500 mg ", "three times ", "daily ", "for 5 days."], delayMs: 180 };
+    var q = document.getElementById("maikQ");
+    q.value = "CAP stop midstream";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("maikSend").click();
+    return 1;
+  `);
+  for (let i = 0; i < 30; i++) {
+    await sleep(60);
+    const hasPartial = await ev(`var b=document.querySelectorAll("#maikBody .maik-b.ai"); var l=b[b.length-1]; var s=l&&l.querySelector(".maik-streaming"); return !!(s && s.textContent.trim().length > 3);`);
+    if (hasPartial) break;
+  }
+  await ev(`document.getElementById("maikSend").click(); return 1;`); // click Stop button
+  await sleep(300);
+  const stopRes = JSON.parse(await ev(`
+    window.__streamReply = null;
+    var b = document.querySelectorAll("#maikBody .maik-b.ai");
+    var last = b[b.length - 1];
+    return JSON.stringify({
+      hasPartial: !!(last && last.querySelector(".maik-stopped-answer")),
+      hasStopped: !!(last && last.querySelector(".maik-stopped")),
+      busy: document.getElementById("maikSend").classList.contains("stopping")
+    });
+  `));
+  ok(stopRes.hasPartial && stopRes.hasStopped && !stopRes.busy, "Stop mid-stream preserves partial answer, adds Stopped badge, frees send button");
+
+  // 11c. Check failure after streaming replaces streamed text with cleaned source + exact-numbers note
+  await ev(`
+    window.__streamReply = { chunks: ["Give ", "amoxicillin ", "875 mg."], delayMs: 60 };
+    var q = document.getElementById("maikQ");
+    q.value = "CAP check replacement";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+    document.getElementById("maikSend").click();
+    return 1;
+  `);
+  await waitSettled();
+  const repRes = JSON.parse(await ev(`
+    window.__streamReply = null;
+    var b = document.querySelectorAll("#maikBody .maik-b.ai");
+    var last = b[b.length - 1];
+    return JSON.stringify({ txt: last ? last.textContent : "" });
+  `));
+  ok(!repRes.txt.includes("875") && /500 mg/.test(repRes.txt) && /Shown from the source text to keep numbers exact\./.test(repRes.txt),
+    "Check failure replaces streamed text with cleaned source + exact-numbers line (got: " + repRes.txt.slice(0, 220) + ")");
 
   console.log(fails === 0 ? "\nALL GREEN: NeoPulse UI harness passed" : `\n${fails} FAILED`);
 } catch (e) {
