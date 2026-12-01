@@ -4443,15 +4443,15 @@
       // whenever the page grows (a different option shows its result/Rx below the tree).
       try {
         // The tree grows with its width, so a few layout widths are tried and the one that scales up largest wins.
-        var d = f.contentDocument, de = d.documentElement, sw = Math.max(de.scrollWidth, d.body ? d.body.scrollWidth : 0), i, c, h, bs = 0, bw = W, bh = H, cand = [Math.max(W, sw), 1100, 900, 780, 680];
+        var d = f.contentDocument, de = d.documentElement, sw = Math.max(de.scrollWidth, d.body ? d.body.scrollWidth : 0), i, c, h, bs = 0, bw = W, bh = H, cand = [Math.max(W, sw), 1100, 900, 780, 680, 600, 540];
         for (i = 0; i < cand.length; i++) {
-          c = cand[i]; if (i && (c > W || c < 640)) continue;
+          c = cand[i]; if (i && (c > W || c < 520)) continue;
           f.style.width = c + "px"; f.style.height = "300px";
           h = Math.max(de.scrollHeight, d.body ? d.body.scrollHeight : 0, 1);
           s = Math.min(1, W / c, H / h);
           if (s > bs + 0.001) { bs = s; bw = c; bh = h; }
         }
-        s = Math.max(bs, 0.45);
+        s = Math.max(bs, 0.2);
         f.style.width = bw + "px"; f.style.height = Math.max(bh, H / s) + "px";
         if (s < 0.999) {
           f.style.transform = "scale(" + s + ")"; f.style.marginLeft = Math.max(0, (W - bw * s) / 2) + "px";
