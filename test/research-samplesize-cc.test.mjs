@@ -91,3 +91,13 @@ test("invalid sample-size inputs do not throw", function () {
   assert.deepEqual(SS.logRankEvents({ hr: 0.7, probEvent: 1.2 }).warnings, []);
   assert.deepEqual(SS.logRankEvents({ hr: 0.7, dropout: 1 }).warnings, []);
 });
+
+test("logRankEvents includes a Schoenfeld synopsis paragraph when valid", function () {
+  const fit = SS.logRankEvents({ hr: 2.4, probEvent: 0.2, allocation: 0.45, power: 0.8, dropout: 0.05 });
+  assert.equal(fit.ok, true);
+  assert.equal(fit.events, 42);
+  assert.equal(fit.total, 222);
+  assert.match(fit.paragraph, /Schoenfeld/);
+  assert.match(fit.paragraph, /42 events/);
+  assert.match(fit.paragraph, /222 patients/);
+});

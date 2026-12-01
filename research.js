@@ -106,8 +106,11 @@
       G.RMDPhi && typeof G.RMDPhi.scan === "function";
   }
 
-  function scrubPhiInput(val, state) {
+  function scrubPhiInput(val, state, keyName) {
     if (typeof val === "string") {
+      if ((keyName === "approvalDate" || keyName === "registrationDate") && /^[A-Za-z]+ (?:19|20)\d{2}$/.test(val.replace(/^\s+|\s+$/g, ""))) {
+        return val;
+      }
       var raw = val;
       var s = G.SMD_redactPHI(val);
       s = G.SMD_PHI_INDIA.apply(s);
@@ -155,7 +158,7 @@
     if (Array.isArray(val)) {
       var arr = new Array(val.length);
       for (var i = 0; i < val.length; i++) {
-        arr[i] = scrubPhiInput(val[i], state);
+        arr[i] = scrubPhiInput(val[i], state, "");
       }
       return arr;
     }
@@ -164,7 +167,7 @@
       var keys = Object.keys(val);
       for (var j = 0; j < keys.length; j++) {
         var k = keys[j];
-        out[k] = scrubPhiInput(val[k], state);
+        out[k] = scrubPhiInput(val[k], state, k);
       }
       return out;
     }
@@ -1596,9 +1599,10 @@
       "#researchMD .rmd-req { color: var(--rmd-bad); }",
       "#researchMD .rmd-field-hint { font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD input[type=text], #researchMD input[type=email], #researchMD input[type=number], #researchMD select, #researchMD textarea {",
-      "  width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f);",
+      "  width: 100%; min-height: 44px; box-sizing: border-box; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f);",
       "  color: var(--rmd-ink); background: var(--rmd-panel); outline: none;",
       "}",
+      "#researchMD select { padding-right: 34px; text-overflow: ellipsis; }",
       "#researchMD input:focus, #researchMD select:focus, #researchMD textarea:focus { border-color: var(--rmd-acc); box-shadow: 0 0 0 2px var(--rmd-acc-soft); }",
       "#researchMD .rmd-icon-btn { border: 0; background: none; color: var(--rmd-mut); cursor: pointer; padding: 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }",
       "#researchMD .rmd-icon-btn:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
@@ -1979,7 +1983,7 @@
       "#researchMD .rmd-step-text { flex: 1 1 180px; min-width: 0; line-height: 1.35; }",
       "#researchMD .rmd-step-text strong { color: var(--rmd-acc); font-weight: 700; }",
       "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }",
-      "#researchMD .rmd-step-next { border: 0; background: var(--rmd-acc); color: #fff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; }",
+      "#researchMD .rmd-step-next { border: 0; background: var(--rmd-acc-grad); color: #fff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; }",
       "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12.5px var(--rmd-f); cursor: pointer; padding: 6px 6px; min-height: 44px; text-decoration: underline; touch-action: manipulation; }",
       "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
       "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",
@@ -2055,7 +2059,9 @@
       "#researchMD .rmd-tut-how-tip p { margin: 3px 0; }",
       "@media (max-width: 600px) {",
       "  #researchMD .rmd-tut-bar { margin: 6px 10px 0; padding: 8px 10px; border-radius: 10px; }",
-      "  #researchMD .rmd-tut-compact { gap: 6px; }",
+      "  #researchMD .rmd-tut-compact { flex-wrap: wrap; gap: 6px; }",
+      "  #researchMD .rmd-tut-compact-main { flex: 1 1 100%; }",
+      "  #researchMD .rmd-tut-short { white-space: normal; }",
       "  #researchMD .rmd-tut-compact-btns .rmd-btn { padding: 6px 10px; font-size: 12.5px; }",
       "  #researchMD .rmd-tut-def { margin-left: 0; }",
       "}",
@@ -3645,6 +3651,27 @@
       for (jidKey in mergedById) {
         if (Object.prototype.hasOwnProperty.call(mergedById, jidKey)) mergedList.push(mergedById[jidKey]);
       }
+      var dedupByName = {};
+      var dedupedList = [];
+      for (jmi = 0; jmi < mergedList.length; jmi++) {
+        jmo = mergedList[jmi];
+        var jNameKey = String((jmo && (jmo.name || jmo.shortName || jmo.id)) || "").trim().toLowerCase().replace(/^the\s+/, "");
+        if (!jNameKey) { dedupedList.push(jmo); continue; }
+        if (!dedupByName[jNameKey]) {
+          dedupByName[jNameKey] = jmo;
+          dedupedList.push(jmo);
+        } else {
+          var prevJ = dedupByName[jNameKey];
+          var curScore = (jmo.wordLimit != null ? 1 : 0) + (jmo.abstractLimit != null ? 1 : 0) + (jmo.openAccess != null ? 1 : 0) + (jmo.indexed ? 1 : 0);
+          var prevScore = (prevJ.wordLimit != null ? 1 : 0) + (prevJ.abstractLimit != null ? 1 : 0) + (prevJ.openAccess != null ? 1 : 0) + (prevJ.indexed ? 1 : 0);
+          if (curScore > prevScore) {
+            var repIdx = dedupedList.indexOf(prevJ);
+            if (repIdx >= 0) dedupedList[repIdx] = jmo;
+            dedupByName[jNameKey] = jmo;
+          }
+        }
+      }
+      mergedList = dedupedList;
       mergedList.sort(function (a, b) {
         var an = String(a.name || a.id || ""), bn = String(b.name || b.id || "");
         return an < bn ? -1 : (an > bn ? 1 : 0);
@@ -3656,10 +3683,18 @@
         try { counts = G.SMD_RESEARCH_CHECKLIST.fill(checklist, snap).counts; } catch (e) { counts = null; }
       }
       /* One source of truth: the persisted checklist approval wins; otherwise
-       * the snapshot fill counts decide. A snapshot with no computable counts
-       * is NOT a pass (that fallback showed contradictory states). */
+       * the snapshot fill counts decide, unless format-check reports 0%
+       * persisted checklist items on the server. */
       var checklistApproved = !!snapshotChecklistApproval(snap, gid);
-      var checklistDone = checklistApproved || (counts ? (counts.missing === 0 && counts.partial === 0) : false);
+      var fcList = (formatCheck && Array.isArray(formatCheck.checks)) ? formatCheck.checks : [];
+      var fcChecklistFail = false;
+      for (var fci = 0; fci < fcList.length; fci++) {
+        if (fcList[fci] && fcList[fci].check === "reporting_checklist" && fcList[fci].status === "fail") {
+          fcChecklistFail = true;
+          break;
+        }
+      }
+      var checklistDone = checklistApproved || (!fcChecklistFail && counts ? (counts.missing === 0 && counts.partial === 0) : false);
       var typeKey = studyKey(proj);
       var isReview = t.indexOf("thesis") >= 0
         ? gid === "prisma2020"

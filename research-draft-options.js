@@ -102,7 +102,7 @@
         totalMain: { min: 2150, max: 3450 }
       },
       needsExpand: true,
-      quoteMultiplier: 1.0,
+      quoteMultiplier: 1.75,
       sectionQuoteMultiplier: 0.55,
       poCallBudget: 64,
       poExpectedMultiplier: 1.0,
@@ -123,7 +123,7 @@
         totalMain: { min: 3100, max: 5000 }
       },
       needsExpand: true,
-      quoteMultiplier: 1.65,
+      quoteMultiplier: 2.25,
       sectionQuoteMultiplier: 0.78,
       poCallBudget: 64,
       poExpectedMultiplier: 1.35,
@@ -144,7 +144,7 @@
         totalMain: { min: 2150, max: 3650 }
       },
       needsExpand: true,
-      quoteMultiplier: 1.15,
+      quoteMultiplier: 1.85,
       sectionQuoteMultiplier: 0.6,
       poCallBudget: 64,
       poExpectedMultiplier: 1.1,
@@ -582,7 +582,7 @@
         "Discussion " + fmtWordNum(t.discussion.min) + " to " + fmtWordNum(t.discussion.max) + " words (" + t.discussion.paragraphs + " paragraphs; expanded in the dedicated second step). " +
         "In this first pass, keep Introduction (60-100 words outline citing [@key]) and Discussion (80-120 words outline citing [@key]) brief so the call finishes reliably under server limits, while writing complete " +
         "Abstract (" + t.abstract.min + "-" + t.abstract.max + " words), Methods (320-480 words in pass 1, or up to " + t.methods.max + " when concise), " +
-        ((!isMeta && !isTrial && fl.hasMcSavedResults) ? "Results (concise prose preserving all Table 1 rows, regression covariates, unadjusted/adjusted estimates, EPV, and Schoenfeld PH checks without repeating identical covariates twice), " : "Results (280-480 words), ") +
+        ((!isMeta && !isTrial && fl.hasMcSavedResults) ? ("Results (concise prose preserving all Table 1 rows, regression covariates, unadjusted/adjusted estimates, " + (fl.hasSurvival ? "EPV, and Schoenfeld PH checks" : "and EPV") + " without repeating identical covariates twice), ") : "Results (280-480 words), ") +
         "and Declarations (80-120 words) so the entire JSON object stays compact. " + citeTail;
     }
 

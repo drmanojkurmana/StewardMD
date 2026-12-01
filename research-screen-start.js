@@ -28,7 +28,7 @@
     { id: "single_proportion", label: "estimate how common something is" },
     { id: "single_mean", label: "estimate an average" },
     { id: "correlation", label: "check if two measurements are related" },
-    { id: "case_control", label: "Case-control (from an expected odds ratio)" },
+    { id: "case_control", label: "Case-control (expected odds ratio)" },
     { id: "time_to_event", label: "Time to event (from a hazard ratio)" }
   ];
 
@@ -281,107 +281,111 @@
     document.body.removeChild(ta);
   }
 
-  var st = {
-    projectId: null,
-    aim: "two_proportions",
-    ssInputs: {
-      p1: 0.30,
-      p2: 0.15,
-      diff: 5,
-      sd: 10,
-      p: 0.50,
-      precision: 0.05,
-      r: 0.30,
-      alpha: 0.05,
-      power: 0.80,
-      ratio: 1,
-      dropout: 0.10,
-      population: "",
-      p0: 0.40,
-      or: 2,
-      hr: 0.70,
-      allocation: 0.50,
-      probEvent: 0.70
-    },
-    ssResult: null,
-    topicNote: "",
-    topicAppliedStamp: "",
-    planSavedFromDisk: false,
+  function defaultPlanState() {
+    return {
+      projectId: null,
+      aim: "two_proportions",
+      ssInputs: {
+        p1: 0.30,
+        p2: 0.15,
+        diff: 5,
+        sd: 10,
+        p: 0.50,
+        precision: 0.05,
+        r: 0.30,
+        alpha: 0.05,
+        power: 0.80,
+        ratio: 1,
+        dropout: 0.10,
+        population: "",
+        p0: 0.40,
+        or: 2,
+        hr: 0.70,
+        allocation: 0.50,
+        probEvent: 0.70
+      },
+      ssResult: null,
+      topicNote: "",
+      topicAppliedStamp: "",
+      planSavedFromDisk: false,
 
-    /* IEC form state */
-    iecOpen: false,
-    iecAi: null,
-    iecDrafted: {},
-    iecData: {
-      title: "",
-      investigators: "",
-      background: "",
-      objectives: "",
-      design: "",
-      setting: "",
-      duration: "",
-      sampleSize: "",
-      inclusion: "",
-      exclusion: "",
-      methodology: "",
-      statisticalAnalysis: "",
-      risks: "",
-      benefits: "",
-      confidentiality: "",
-      compensation: "",
-      conflictOfInterest: "",
-      funding: "",
-      consentProcess: "",
-      vulnerablePopulations: ""
-    },
+      /* IEC form state */
+      iecOpen: false,
+      iecAi: null,
+      iecDrafted: {},
+      iecData: {
+        title: "",
+        investigators: "",
+        background: "",
+        objectives: "",
+        design: "",
+        setting: "",
+        duration: "",
+        sampleSize: "",
+        inclusion: "",
+        exclusion: "",
+        methodology: "",
+        statisticalAnalysis: "",
+        risks: "",
+        benefits: "",
+        confidentiality: "",
+        compensation: "",
+        conflictOfInterest: "",
+        funding: "",
+        consentProcess: "",
+        vulnerablePopulations: ""
+      },
 
-    /* Consent form state */
-    consentOpen: false,
-    consentAi: null,
-    consentDrafted: {},
-    consentLang: "English",
-    consentData: {
-      title: "",
-      purpose: "",
-      procedures: "",
-      duration: "",
-      risks: "",
-      benefits: "",
-      alternatives: "",
-      confidentiality: "",
-      voluntary: "",
-      contact: "",
-      statements: "",
-      signatureBlock: ""
-    },
-    consentTransData: null,
+      /* Consent form state */
+      consentOpen: false,
+      consentAi: null,
+      consentDrafted: {},
+      consentLang: "English",
+      consentData: {
+        title: "",
+        purpose: "",
+        procedures: "",
+        duration: "",
+        risks: "",
+        benefits: "",
+        alternatives: "",
+        confidentiality: "",
+        voluntary: "",
+        contact: "",
+        statements: "",
+        signatureBlock: ""
+      },
+      consentTransData: null,
 
-    /* CTRI form state */
-    ctriOpen: false,
-    ctriAi: null,
-    ctriDrafted: {},
-    ctriData: {
-      publicTitle: "",
-      scientificTitle: "",
-      studyType: "",
-      phase: "",
-      condition: "",
-      intervention: "",
-      comparator: "",
-      inclusion: "",
-      exclusion: "",
-      primaryOutcomeName: "",
-      primaryOutcomeTime: "",
-      secondaryOutcomes: "",
-      targetSampleSize: "",
-      sites: "",
-      recruitmentStatus: "Not Yet Recruiting",
-      ethicsCommittee: "",
-      regulatoryClearance: "",
-      fundingSource: "",
-      briefSummary: ""
-    }
-  };
+      /* CTRI form state */
+      ctriOpen: false,
+      ctriAi: null,
+      ctriDrafted: {},
+      ctriData: {
+        publicTitle: "",
+        scientificTitle: "",
+        studyType: "",
+        phase: "",
+        condition: "",
+        intervention: "",
+        comparator: "",
+        inclusion: "",
+        exclusion: "",
+        primaryOutcomeName: "",
+        primaryOutcomeTime: "",
+        secondaryOutcomes: "",
+        targetSampleSize: "",
+        sites: "",
+        recruitmentStatus: "Not Yet Recruiting",
+        ethicsCommittee: "",
+        regulatoryClearance: "",
+        fundingSource: "",
+        briefSummary: ""
+      }
+    };
+  }
+
+  var st = defaultPlanState();
 
   function controlsParagraph() {
     var k = Number(st.ssInputs.ratio) || 1;
@@ -671,9 +675,8 @@
     }
 
     if (st.projectId !== proj.id) {
+      st = defaultPlanState();
       st.projectId = proj.id;
-      st.topicNote = "";
-      st.topicAppliedStamp = "";
       st.planSavedFromDisk = loadSaved(proj.id);
       if (!st.planSavedFromDisk) st.aim = defaultAimForProject(proj);
       maybeApplyTopicPrefill(proj.id);

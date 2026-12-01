@@ -424,3 +424,44 @@ test("SMD_redactPHI preserves valid DOIs and PMIDs while still redacting phone n
   assert.ok(out.includes("10.1016/j.ejogrb.2010.05.008"), "trailing period excluded cleanly: " + out);
   assert.ok(!out.includes("9876543210"), "phone number still redacted: " + out);
 });
+
+test("applyManuscriptDraft resolves [@key] tokens to numbered citations and orders References by first appearance", async () => {
+  const ctx = { console, setTimeout, clearTimeout, setInterval, clearInterval };
+  ctx.window = ctx; ctx.globalThis = ctx;
+  ctx.SMD = {
+    store: {
+      getState: () => ({ runs: {} }),
+      getActiveProject: () => ({ id: "p_draft_cites", serverId: "p_draft_cites", title: "CAP NLR", studyType: "Retrospective Cohort Study" }),
+      getProject: () => ({ id: "p_draft_cites", serverId: "p_draft_cites", title: "CAP NLR", studyType: "Retrospective Cohort Study" }),
+    },
+    api: { request: () => Promise.resolve({ version: 1, tokens: {} }) },
+    p2: {},
+    ai: { state: () => ({}) },
+  };
+  ctx.SMD_RESEARCH = ctx.SMD;
+  ctx.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+  ctx.document = { querySelector: () => null, getElementById: () => null, addEventListener() {}, removeEventListener() {} };
+  createContext(ctx);
+  runInContext(readFileSync(new URL("../research-screen-manuscript.js", import.meta.url), "utf8"), ctx);
+  const m = ctx.SMD.screens.manuscript;
+  m._getState().projectId = "p_draft_cites";
+  m._getState().manuscript = { id: "m1", projectId: "p_draft_cites", version: 1, title: "CAP NLR", sections: [], references: [] };
+  m._applyManuscriptDraft(null, {
+    title: "CAP NLR",
+    sections: [
+      { id: "introduction", heading: "Introduction", text: "NLR predicts CAP mortality [@pmid31115235]." },
+      { id: "discussion", heading: "Discussion", text: "Consistent with prior work [@pmid34911288] [@pmid31115235]." },
+    ],
+    references: [
+      { key: "pmid34911288", pmid: "34911288", citation: "Alzoubi O, Khanfar A. Monaldi Arch Chest Dis. 2021. PMID 34911288." },
+      { key: "pmid31115235", pmid: "31115235", citation: "Ge YL, Zhang HF. Clin Lab. 2019. PMID 31115235." },
+    ],
+  }, { model: "gemini-2.5-flash" });
+  const intro = m._getState().manuscript.sections.find((s) => s.id === "introduction");
+  const disc = m._getState().manuscript.sections.find((s) => s.id === "discussion");
+  const refs = m._getState().manuscript.sections.find((s) => s.id === "references");
+  assert.ok(intro && intro.text.includes("[1]") && !intro.text.includes("[@pmid"), "Introduction converts [@pmid31115235] to [1]");
+  assert.ok(disc && disc.text.includes("[2]") && disc.text.includes("[1]") && !disc.text.includes("[@pmid"), "Discussion resolves keys in first-appearance order");
+  assert.ok(refs && /^1\.\s+Ge YL/.test(refs.text), "References ordered by first appearance");
+  if (m._getState().draftSyncPromise) await m._getState().draftSyncPromise;
+});

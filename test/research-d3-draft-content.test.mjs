@@ -945,3 +945,51 @@ test("Cross-Sectional Survey: protocol uses participant criteria; manuscript_dra
   assert.ok(declSec && !declSec.text.includes("public de-identified clinical dataset"), "Own-data survey must not claim public dataset: " + (declSec && declSec.text));
   assert.ok(declSec && declSec.text.includes("IEC-2026-CM-042"), "Declarations cites IEC approval number: " + (declSec && declSec.text));
 });
+
+test("Case-Control Study: manuscript_draft omits Cox/Schoenfeld, references Figure 1/2 when strobe & logistic present, and stripBareNumbers leaves no dangling p <", { skip: SKIP }, async () => {
+  llmCalls.length = 0;
+  const env = makeEnv();
+  const cr = await api(env, "POST", "v1/projects", {
+    title: "Risk factors for premature acute myocardial infarction",
+    studyType: "Case-Control study",
+    researchQuestion: "Smoking and AMI in young adults"
+  });
+  assert.equal(cr.http, 201);
+  const pid = cr.project.id;
+
+  llmResponder = async () => JSON.stringify({
+    title: "Risk factors for premature acute myocardial infarction",
+    keywords: ["Myocardial Infarction", "Case-Control Studies", "Smoking"],
+    sections: [
+      { id: "abstract", heading: "Abstract", text: "**Background:** Premature AMI. **Methods:** Matched case-control of 240 adults. **Results:** Groups differed (all p < 0.005); smoking OR 4.00 (95% CI 2.08 to 7.69; p < 0.001). **Conclusions:** Associations observed." },
+      { id: "introduction", heading: "Introduction", text: "Premature AMI poses substantial burden." },
+      { id: "methods", heading: "Methods", text: "Hospital-based matched case-control study of 120 cases and 120 controls." },
+      { id: "results", heading: "Results", text: "Figure 1 shows STROBE flow and Figure 2 shows adjusted odds ratios from logistic regression (n = 240, EPV = 24.0, p < 0.001)." },
+      { id: "discussion", heading: "Discussion", text: "Smoking showed strong adjusted association in young adults." },
+      { id: "declarations", heading: "Declarations", text: "IEC approved (IEC-2026-CARD-118, October 2026)." },
+    ],
+  });
+  const manRes = await api(env, "POST", "v1/projects/" + pid + "/ai-draft", {
+    task: "manuscript_draft",
+    input: {
+      title: "Risk factors for premature acute myocardial infarction",
+      studyType: "Case-Control study",
+      iec: { status: "approved", reference: "IEC-2026-CARD-118", approvalDate: "October 2026" },
+      strobe: { potentiallyEligible: "280", examinedForEligibility: "280", excludedTotal: "40", confirmedEligible: "240", includedInStudy: "240", analysed: "240" },
+      savedResults: [
+        { type: "logistic", title: "Risk factors for Study group", text: "Logistic regression n = 240, events = 120, EPV = 24.0. Current tobacco smoking: OR 4.00 (95% CI 2.08 to 7.69), p < 0.001." },
+      ],
+      resultsText: "Logistic regression for Study group (n = 240, events = 120, EPV = 24.0). OR 4.00 (95% CI 2.08 to 7.69), p < 0.001.",
+    },
+  });
+  assert.equal(manRes.http, 200, JSON.stringify(manRes));
+  const sys = llmCalls[0].opts.system;
+  assert.ok(sys.includes("do NOT mention or apologise for missing Cox regression"), "Case-control prompt must forbid Cox/Schoenfeld apologies");
+  assert.ok(!/Schoenfeld PH checks/i.test(sys), "Non-survival case-control directives must not request Schoenfeld PH checks");
+  assert.ok(sys.includes("Figure 1 (STROBE participant flow diagram)") && sys.includes("Figure 2 (Forest plot"), "Observational prompt instructs Figure 1 and Figure 2 callouts");
+  const absSec = manRes.draft.sections.find((s) => s.id === "abstract");
+  assert.ok(absSec && !/p\s*<\s*\)/.test(absSec.text) && !/p\s*<\s*[.,;]/.test(absSec.text), "stripBareNumbers must not leave dangling 'p < )': " + (absSec && absSec.text));
+  assert.ok(absSec && absSec.text.includes("p < 0.001"), "Grounded p < 0.001 preserved: " + absSec.text);
+  const declSec = manRes.draft.sections.find((s) => s.id === "declarations");
+  assert.ok(declSec && declSec.text.includes("October 2026"), "Declarations preserves October 2026: " + (declSec && declSec.text));
+});

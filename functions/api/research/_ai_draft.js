@@ -471,7 +471,10 @@ function stripBareNumbers(text, allowedNumbers) {
   let i = 0;
   return stripped
     .replace(/\u0000/g, () => tokens[i++] || "")
+    .replace(/\(\s*(?:all\s+)?p\s*(?:<|<=|>|>=|=)\s*\)/gi, "")
+    .replace(/\b(?:all\s+)?p\s*(?:<|<=|>|>=|=)\s*(?=[),.;]|$)/gi, "")
     .replace(/\(\s*\)/g, "")
+    .replace(/\s+([,.;:)])/g, "$1")
     .replace(/[^\S\n]{2,}/g, " ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
@@ -3165,10 +3168,13 @@ export async function aiDraft(ctx, projectId, body) {
       : "";
     const boilerplateRule = "NEVER write negative boilerplate or defensive disclaimers such as 'No additional protocol, sample-size, randomisation or blinding, study-flow, ethics, or trial-registration details are asserted here' or 'The supplied study inputs did not include...'. " +
       "For metadata only the author can supply that is absent below (author names, affiliations, PROSPERO registration number, ethics approval number, funding, competing interests), use a clearly marked fill-in placeholder such as [Author: insert PROSPERO registration number] rather than inventing values. ";
+    const hasSurvivalAnalysis = /\b(?:cox|kaplan[- ]meier|log-rank|schoenfeld|hazard ratio|time[- ]to[- ]event)\b/i.test(savedResults || "") ||
+      !!(input.masterchart && input.masterchart.followUpRange && !/\bcross[- ]sectional\b|\bsurvey\b/i.test(studyType));
     const directives = DRAFT_OPTIONS.buildAskMaikDirectives(draftOpt, {
       isMeta,
       isTrial,
       hasMcSavedResults: !!(!isMeta && !isTrial && mcContext && savedResults),
+      hasSurvival: hasSurvivalAnalysis,
     });
     const lengthRule = directives.lengthRule;
     const existingSecsContext = draftOpt.sectionId
@@ -3179,8 +3185,6 @@ export async function aiDraft(ctx, projectId, body) {
           .map((s) => "[" + (s.heading || s.id) + "]: " + String(s.text).slice(0, 600))
           .join("\n")
       : "";
-    const hasSurvivalAnalysis = /\b(?:cox|kaplan[- ]meier|log-rank|schoenfeld|hazard ratio|time[- ]to[- ]event)\b/i.test(savedResults || "") ||
-      !!(input.masterchart && input.masterchart.followUpRange && !/\bcross[- ]sectional\b|\bsurvey\b/i.test(studyType));
     const statMethodsGuidance = hasSurvivalAnalysis
       ? "statistical methods (explicitly naming Mann-Whitney U or t-test for continuous variables and chi-square or Fisher's exact test for categorical variables rather than vague phrasing like 'tests underlying Table 1', multivariable logistic and Cox regression with Efron approximation for ties, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set, Schoenfeld proportional-hazards check using Kaplan-Meier time transformation, and software name ResearchMD without internal version codenames like 'rod2')"
       : "statistical methods (explicitly naming the exact tests used in the saved analyses such as Mann-Whitney U or t-test, chi-square or Fisher's exact test, multivariable logistic regression, linear regression, or Spearman/Pearson correlation, explaining why adjustment covariates were selected, and software name ResearchMD without internal version codenames like 'rod2'; do NOT mention or apologise for missing Cox regression, survival analysis, or Schoenfeld checks)";
@@ -3198,7 +3202,7 @@ export async function aiDraft(ctx, projectId, body) {
         : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing, and do NOT include PROSPERO registration, unless provided below. " +
           "Use all supplied details from Plan, Sample Size, Protocol, Master Chart Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
           "In Methods, cover STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), and " + statMethodsGuidance + ". " +
-          "In Results, cover: participants" + (hasSurvivalAnalysis ? " and follow-up duration" : "") + ", descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values, " + (hasSurvivalAnalysis ? "proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the saved analysis results without omitting rows or covariates. " : "and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, and EPV from the saved analysis results without omitting rows or covariates. ") +
+          "In Results, cover: participants" + (hasSurvivalAnalysis ? " and follow-up duration" : "") + ", descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values, " + (hasSurvivalAnalysis ? "proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the saved analysis results without omitting rows or covariates. " : "and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, and EPV from the saved analysis results without omitting rows or covariates. ") + (input.strobe ? "Reference Figure 1 (STROBE participant flow diagram) in Results. " : "") + (/\blogistic regression\b|\bcox\b/i.test(savedResults || "") ? "Reference Figure 2 (Forest plot of adjusted effect estimates) in Results. " : "") +
           "In Discussion, cover: key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
           declObsGuidance + "Do NOT include PROSPERO registration or clinical trial registration in Declarations. ");
     system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion, Declarations). " +

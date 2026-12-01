@@ -344,3 +344,21 @@ test("riskFactor mode avoids 'people who got' and preserves numeric direction", 
   assert.ok(nonSig.indexOf("no statistically significant association with mortality in this model") !== -1, nonSig);
   assert.equal(nonSig.indexOf("these studies"), -1, nonSig);
 });
+
+test("caseControl mode uses 'cases vs controls had higher odds of <exposure>' instead of 'people who got the treatment'", () => {
+  const ccSig = EXPLAIN.effect({
+    measure: "OR", estimate: 4.89, ciLower: 2.36, ciUpper: 11.39, p: 0.0001,
+    caseControl: true, studyType: "Case-control study", outcome: "Current tobacco smoking"
+  });
+  assert.ok(ccSig.indexOf("cases vs controls had higher odds of Current tobacco smoking") !== -1, ccSig);
+  assert.equal(ccSig.indexOf("people who got"), -1, ccSig);
+});
+
+test("observational Cohort studyType uses 'those with <group>' instead of 'people who got <group>'", () => {
+  const coh = EXPLAIN.effect({
+    measure: "RR", estimate: 0.47, ciLower: 0.34, ciUpper: 0.65, p: 0.0001,
+    group: "Adequate (>=20%)", studyType: "Cohort study", outcome: "Septic shock"
+  });
+  assert.ok(coh.indexOf("those with Adequate (>=20%) had about half the risk") !== -1, coh);
+  assert.equal(coh.indexOf("people who got"), -1, coh);
+});
