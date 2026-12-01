@@ -808,6 +808,8 @@
   function score(ok) {
     L.sc.n++;
     if (ok) { L.sc.ok++; L.sc.run++; if (L.sc.run > L.sc.best) L.sc.best = L.sc.run; } else L.sc.run = 0;
+    // 5, 10, 15... in a row: the study buddy's full-screen celebration, when the selected one has it (prep-mascot-pack.js)
+    if (ok && L.sc.run >= 5 && L.sc.run % 5 === 0) { try { if (G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.celebrate) G.PREP_MASCOT_PACK.celebrate(L.sc.run); } catch (e) {} }
     try { if (G.PREP_MOTION && G.PREP_MOTION.haptic) G.PREP_MOTION.haptic(ok ? "success" : "error"); } catch (e) {}
   }
 

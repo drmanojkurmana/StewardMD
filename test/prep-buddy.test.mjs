@@ -22,6 +22,9 @@ test("three right in a row is a streak; 5 and 10 too", () => {
   assert.equal(o[4].kind, "streak"); assert.equal(o[4].n, 5);
   assert.equal(o[9].kind, "streak"); assert.equal(o[9].n, 10); assert.match(o[9].say, /10/);
   assert.equal(o[0].kind, "right"); assert.equal(o[3].kind, "right");
+  // every 5 (owner 2026-12-01: "with all 5 achievements"): 15 too, and nothing between
+  const p = play("yyyyyyyyyyyyyyy");
+  assert.equal(p[14].kind, "streak"); assert.equal(p[14].n, 15); assert.equal(p[11].kind, "right");
 });
 
 test("a plain right answer does not speak every time, never stays silent three times running", () => {

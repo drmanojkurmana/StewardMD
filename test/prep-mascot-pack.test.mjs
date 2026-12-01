@@ -60,3 +60,22 @@ test("a video pack's loop plays forward then back (manifest order)", () => {
   assert.equal(P.frameRect(meta, 4, 0, 0, 4).sx, 20);   // step 4 is frame 2
   assert.equal(P.frameRect(meta, 6, 0, 0, 4).sx, 0);    // wraps to frame 0
 });
+
+test("every MCQ screen asks for the celebration on 5, 10, 15... in a row (owner 2026-12-01)", () => {
+  const src = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
+  // practice sets (study mode only: a test never shows correctness), lessons, PrepReels
+  assert.match(src("prep.js"), /function streakMilestone\(n\) \{ return n === 3 \|\| \(n >= 5 && n % 5 === 0\); \}/);
+  assert.match(src("prep.js"), /if \(r\.mode !== "study" \|\| r\.ans\[r\.i\] !== r\.items\[r\.i\]\.a\) return;[\s\S]{0,400}PREP_MASCOT_PACK\.celebrate\(n\)\) return;/);
+  assert.match(src("prep-lessons.js"), /L\.sc\.run >= 5 && L\.sc\.run % 5 === 0\)[^\n]*PREP_MASCOT_PACK\.celebrate\(L\.sc\.run\)/);
+  assert.match(src("prep-medigram.js"), /S\.run % 5 === 0\)[^\n]*PREP_MASCOT_PACK\.celebrate\(S\.run\)/);
+  assert.match(src("prep-buddy.js"), /function isMs\(n\) \{ return n === 3 \|\| \(n >= 5 && n % 5 === 0\); \}/);
+});
+
+test("which celebration plays at n in a row: 5s take the 5-tier film, 10s rotate the 10-tier films", () => {
+  const F = [{ tier: 5, file: "dash" }, { tier: 10, file: "L" }, { tier: 10, file: "A" }, { tier: 10, file: "B" }];
+  const at = (n) => P.pickFilm(F, n).file;
+  // a 50-question module, all right: one film every 5
+  assert.deepEqual([5, 10, 15, 20, 25, 30, 35, 40, 45, 50].map(at), ["dash", "L", "dash", "A", "dash", "B", "dash", "L", "dash", "A"]);
+  assert.equal(P.pickFilm([{ tier: 5, file: "dash" }], 10).file, "dash");   // no 10-tier: the 5 one
+  assert.equal(P.pickFilm([], 5), null);
+});
