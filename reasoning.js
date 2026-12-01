@@ -5735,7 +5735,7 @@
     }
   }
   // Universal search: the KB index and opener are closure-private; expose read-only handles.
-  try { window.SMD_KB = { search: kbSearch, open: kbOpen }; } catch (e) {}
+  try { window.SMD_KB = { search: kbSearch, open: kbOpen, branch: kbBranch }; } catch (e) {}
   function kbReadList(kind) { try { var list = JSON.parse(localStorage.getItem("smd_library_" + kind) || "[]"); return Array.isArray(list) ? list.filter(function (x) { return typeof x === "string"; }) : []; } catch (e) { return []; } }
   function kbSaveList(kind, list) { try { localStorage.setItem("smd_library_" + kind, JSON.stringify(list)); return true; } catch (e) { return false; } }
   /* Your library (owner mock 2026-11-11): two list rows (icon, label, count, chevron) split by a hairline, each opens
