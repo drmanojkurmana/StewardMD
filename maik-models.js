@@ -354,10 +354,8 @@
       }],
       /* Same ck544 weights as MAiK Clinical: shares MLX_CLINICAL_FILES and Clinical's sub-pack IDs so one download serves both. */
       mlx: MLX_CLINICAL_FILES,
-      mlxSlower: true,   // measured slower than llama.cpp on iPhone 15 Pro (see maik-clinical)
-      // A/B 2026-12-02: q8 KV + flash attention measured 5.0 tok/s decode on iPhone 15 Pro; trying f16 KV.
-      // Revert if the phone diag line does not show a faster "engine tok/s". Costs ~0.3 GB more KV at 4096.
-      kvQ8: false
+      mlxSlower: true   // measured slower than llama.cpp on iPhone 15 Pro (see maik-clinical)
+      // f16 KV tried 2026-12-02 (A/B v875): 2.3 tok/s decode vs 5.0 on q8 KV, so q8 (the default) stays.
     },
     "maik-neural": {
       // LABS (audit T27, 2026-09-25): still downloadable, shown under the picker's collapsed "Labs"
