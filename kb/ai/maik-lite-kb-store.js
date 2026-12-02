@@ -417,6 +417,25 @@
    * a second call rides the first call's promise instead of starting over; a failed attempt clears
    * it so the NEXT call retries instead of being stuck replaying the same rejection forever.
    */
+  /* Parse the JSONL book line by line (never split(): that held a second full copy, 310 MB for guide1),
+   * yielding to the event loop every PARSE_SLICE rows. iPhone 2026-12-02: the 55,385-row cancer book parsed in
+   * one synchronous loop froze typing after a restart and the first answer spent 74 s in "book". */
+  var PARSE_SLICE = 2500;
+  function parseRowsAsync(text) {
+    var rows = [], a = 0;
+    return new Promise(function (resolve) {
+      function slice() {
+        var n = 0;
+        while (a < text.length && n < PARSE_SLICE) {
+          var b = text.indexOf("\n", a); if (b < 0) b = text.length;
+          if (b > a) { try { rows.push(JSON.parse(text.slice(a, b))); } catch (e) {} n++; }
+          a = b + 1;
+        }
+        if (a >= text.length) resolve(rows); else setTimeout(slice, 0);
+      }
+      slice();
+    });
+  }
   function loadBook(RAG, onProgress) {
     var F = fs();
     if (_book) return Promise.resolve(_book);
@@ -435,13 +454,10 @@
       if (BOOK === BOOKS.guide1) lset(INFLIGHT, BOOK.name);
       return readBookText(F);
     }).then(function (text) {
+      return parseRowsAsync(text).then(function (rows) { return { text: text, rows: rows }; });
+    }).then(function (pr) {
+      var text = pr.text, rows = pr.rows; pr = null;
       var r = { data: text };
-      var rows = [];
-      // Walk the text line by line instead of split(): split() held a second full copy of the book (310 MB for guide1).
-      for (var a = 0, b; a < text.length; a = b + 1) {
-        b = text.indexOf("\n", a); if (b < 0) b = text.length;
-        if (b > a) { try { rows.push(JSON.parse(text.slice(a, b))); } catch (e) {} }
-      }
       // The content check that replaced the on-device hash: every line parsed AND the exact row
       // count. Anything short means a truncated or corrupt file - wipe it and the markers so the
       // next ask re-downloads instead of searching a partial book forever.

@@ -240,6 +240,9 @@ try {
   // (d) a persisted record that IS keyed/tagged with the current SHA256 but whose payload is a
   // structurally incompatible/corrupt index must not crash the app - Book construction throws,
   // is caught, and a fresh build replaces it.
+  // Let session 3's deferred index write land first (book parsing now yields to the event loop, so
+  // that write could otherwise arrive after the seed below and overwrite it).
+  await new Promise((r) => setTimeout(r, 50));
   fakeIDB._seed("smd-maik-kb", "kb-index", { sha: GOOD_SHA, idx: { bogus: true } });
   const KB4 = makeKbStore(fakeIDB);
   const workerCountBefore4 = workerCount;
