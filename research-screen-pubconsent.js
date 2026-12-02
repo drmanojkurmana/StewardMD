@@ -1879,7 +1879,7 @@
             }
             if (statusEl) {
               var pcChg = (SMD.pricing && SMD.pricing.chargeMtFromResponse) ? SMD.pricing.chargeMtFromResponse(resp.data) : null;
-              var pcChgStr = (pcChg != null && SMD.pricing && SMD.pricing.formatMt) ? (" Charged: " + SMD.pricing.formatMt(pcChg) + ".") : "";
+              var pcChgStr = (pcChg != null && SMD.pricing && SMD.pricing.formatMt) ? (" Charged: " + SMD.pricing.formatMt(pcChg) + (pcChg === 0 ? " (cached)." : "* (*Conditions apply).")) : "";
               statusEl.innerHTML = '<span class="rmd-pc-status-info">Draft loaded below. Review or format it, then tap Save consent.' + esc(pcChgStr) + '</span>';
             }
           } else {

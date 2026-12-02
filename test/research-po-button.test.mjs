@@ -686,7 +686,9 @@ describe("PaperOrchestra UI integration", () => {
       "No job is created before the clinician confirms");
     const quoteCall = apiCalls.find((x) => x.method === "GET" && x.path.includes("/jobs/quote"));
     assert.ok(quoteCall, "Server quote requested while confirming");
-    assert.match(c.innerHTML, /Server quote: \$0\.03/, "Server quote shown in the confirmation");
+    assert.match(c.innerHTML, /Server quote: 6,144 MaiK Tokens\*/, "Server quote shown in MaiK Tokens* in confirmation");
+    assert.match(c.innerHTML, /\*Conditions apply/, "Server quote includes *Conditions apply");
+    assert.doesNotMatch(c.innerHTML, /\$0\.03/, "Confirmation omits USD currency");
 
     c.querySelector('[data-rmd="po-start"]').onclick();
     await new Promise((r) => setTimeout(r, 30));
@@ -694,7 +696,7 @@ describe("PaperOrchestra UI integration", () => {
     assert.ok(post, "Job created after confirmation");
     assert.equal(post.path, "/v1/projects/prj_srv_1/jobs", "Job uses the server project id");
     assert.match(c.innerHTML, /Queued/, "Job enters Queued");
-    assert.match(c.innerHTML, /Server quote: \$0\.03/, "Job ceiling quote is shown in the status area");
+    assert.match(c.innerHTML, /Server quote: 6,144 MaiK Tokens\*/, "Job ceiling quote is shown in MaiK Tokens* in the status area");
   });
 
   test("Task 3: loadCasePromise returns the .value record, fixing items[i].data bug", async () => {

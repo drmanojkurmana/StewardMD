@@ -532,6 +532,22 @@
         render();
       })
       .catch(function (err) {
+        var stCode = Number(err && err.status) || 0;
+        if (stCode !== 401 && stCode !== 402 && stCode !== 403 && typeof SMD.queryEuropePmcDirect === "function") {
+          return SMD.queryEuropePmcDirect(q, 20).then(function (fb) {
+            state.results = (fb && fb.results) || [];
+            state.retrievedAt = Date.now();
+            state.selected = {};
+            state.searched = true;
+            state.searching = false;
+            state.searchError = null;
+            render();
+          }).catch(function () {
+            state.searching = false;
+            state.searchError = (SMD.p2 && SMD.p2.friendlyError) ? SMD.p2.friendlyError(err).message : "Search failed. Try again.";
+            render();
+          });
+        }
         state.searching = false;
         state.searchError = (SMD.p2 && SMD.p2.friendlyError) ? SMD.p2.friendlyError(err).message : "Search failed. Try again.";
         render();

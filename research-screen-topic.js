@@ -925,7 +925,7 @@
     h.push('<div class="rmd-topic-actions">');
     h.push('<button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-topic="restart">Change my answers</button>');
     h.push('</div>');
-    h.push('<p class="rmd-topic-cost">' + esc(st.lastCostMt != null ? ("Charged: " + st.lastCostMt + " MaiK Tokens") : "") + '</p>');
+    h.push('<p class="rmd-topic-cost">' + esc(st.lastCostMt != null ? ("Charged: " + st.lastCostMt + " MaiK Tokens" + (st.lastCostMt === 0 ? " (cached or free)" : "* (*Conditions apply)")) : "") + '</p>');
     h.push('</div>');
     if (st.compare.length === 1) {
       h.push('<div class="rmd-card"><p class="rmd-topic-small">One topic is ready to compare. Tap Compare on a second topic to see them side by side.</p></div>');

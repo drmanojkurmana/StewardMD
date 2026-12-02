@@ -294,7 +294,7 @@
       h.push('  <div class="rmd-pico-line"><strong>Conclusion:</strong> <span>' + esc(ai.conclusion) + '</span></div>');
     }
     if (costMt != null && SMD.pricing && SMD.pricing.formatMt) {
-      h.push('  <div class="rmd-ai-charged" role="status">Charged: ' + esc(SMD.pricing.formatMt(costMt)) + (costMt === 0 ? " (cached)" : "") + '</div>');
+      h.push('  <div class="rmd-ai-charged" role="status">Charged: ' + esc(SMD.pricing.formatMt(costMt)) + (costMt === 0 ? " (cached)" : "* (*Conditions apply)") + '</div>');
     }
     h.push('</div>');
     return h.join("\n");
