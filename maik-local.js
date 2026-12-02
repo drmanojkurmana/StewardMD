@@ -577,6 +577,17 @@
     if (typeof d.bookMs === "number" && isFinite(d.bookMs) && d.bookMs >= 0) {
       parts.push("book " + (d.bookMs / 1000).toFixed(1) + " s");
     }
+    // What the native engine itself measured (iPhone 2026-12-02: JS showed 22 s to the first word and
+    // ~3 tok/s on BOTH engines; these say whether that is prompt size, engine speed or heat).
+    var n = d.native;
+    if (n && typeof n === "object") {
+      if (n.promptTokens > 0) parts.push("prompt " + Math.round(n.promptTokens) + " tok" + (n.reusedTokens > 0 ? " (" + Math.round(n.reusedTokens) + " reused)" : ""));
+      if (n.prefillMs > 0) parts.push("engine prefill " + (n.prefillMs / 1000).toFixed(1) + " s");
+      if (n.tokPerSec > 0) parts.push("engine " + Number(n.tokPerSec).toFixed(1) + " tok/s");
+      if (n.thermalStart || n.thermalEnd) parts.push("heat " + (n.thermalStart || "?") + " to " + (n.thermalEnd || "?") + (n.stoppedHot ? " (stopped hot)" : ""));
+      if (n.draftProposed > 0) parts.push("draft " + Math.round(n.draftAccepted || 0) + "/" + Math.round(n.draftProposed));
+    }
+    if (d.generations > 1) parts.push(d.generations + " generations");
     return parts.join(" | ");
   }
   function lastDiag() {
@@ -2277,7 +2288,8 @@
             tokPerSec: (_tokPerSec !== null && isFinite(_tokPerSec)) ? Math.round(_tokPerSec * 10) / 10 : null,
             tokens: _tokCount,
             memBefore: memBefore,
-            memAfter: memAfter
+            memAfter: memAfter,
+            native: (r && r.perf && typeof r.perf === "object") ? r.perf : null
           };
           _lastDiag = diag;
           out.diag = diag;
