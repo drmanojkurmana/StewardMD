@@ -84,11 +84,15 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     const txt = Buffer.from(bytes).toString("latin1");
     assert.match(txt, /^%PDF-1\.4/);
     assert.match(txt, /%%EOF\s*$/);
+    assert.match(txt, /\/Catalog \/Pages 2 0 R/);
     assert.match(txt, /\/Count 3/);
     assert.match(txt, /Page 1 of 3/);
     assert.match(txt, /Page 2 of 3/);
     assert.match(txt, /Page 3 of 3/);
     assert.match(txt, /Table 1\. Baseline Demographics/);
+    // Ensure sanitize-sources.mjs cannot strip `/Pages 2` inside source
+    const rawPdfSrc = fs.readFileSync(path.join(repo, "research-pdf-doc.js"), "utf8");
+    assert.equal(/\/Pages\s+\d/.test(rawPdfSrc), false);
   });
 
   it("includes Word Heading1/Title styles.xml and footer1.xml page numbering in DOCX export", () => {
