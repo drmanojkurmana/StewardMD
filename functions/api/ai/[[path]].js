@@ -2553,7 +2553,17 @@ export async function onRequest(context) {
           ? Math.min(2, Math.floor(body.fetchTop))
           : (Number(body.topCount) > 1 ? Math.min(2, Math.floor(Number(body.topCount))) : 2);
         const charCap = topCount > 1 ? 1200 : 2000;
-        const trustedRanked = rankTrustedResults(raw.filter(function (r) { return r && r.url && isTrustedUrl(r.url); }), selectQ);
+        // One page counts once (iPhone 2026-12-02: cdc.gov and www.cdc.gov "Clinical Care of Dengue" took
+        // both slots, so no fluid-management page ever reached the model).
+        const _seenPage = new Set();
+        const trustedRanked = rankTrustedResults(raw.filter(function (r) { return r && r.url && isTrustedUrl(r.url); }), selectQ).filter(function (r) {
+          const u = String(r.url).toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
+          const t = String(r.title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+          const kU = "u:" + u, kT = t.length > 12 ? "t:" + t : "";
+          if (_seenPage.has(kU) || (kT && _seenPage.has(kT))) return false;
+          _seenPage.add(kU); if (kT) _seenPage.add(kT);
+          return true;
+        });
         const tops = [];
         async function fetchBatch(items) {
           if (!items.length) return;
