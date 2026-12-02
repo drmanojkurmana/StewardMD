@@ -1060,7 +1060,9 @@
   var MODIFIER_Q = /^(pregnancy|pregnant|lactation|lactating|breastfeeding|renal|hepatic|liver|kidney|paediatric|pediatric|child|children|neonate|neonatal|elderly|geriatric|dialysis|ckd|impairment|failure|obese|obesity)$/;
   var INTRO_HEAD = /definition|glossary|introduction|epidemiolog|etiolog|pathogenesis|classification|history|overview/i;
   // "how to slow progression of CKD" and "Rx?" are treatment questions too (bench 2026-10-02).
-  var TREAT_Q = /\b(treat|treatment|therapy|manage|management|dose|dosing|regimen|first.?line|drug|antibiotic|prescri|rx\b|slow|prevent|progression|approach|control)/i;
+  // Doctor shorthand counts ("dka mx fluids and insulin rate" got no curated management passage, so
+  // the answer had no insulin rate; iPhone 2026-12-02).
+  var TREAT_Q = /\b(treat|treatment|therapy|manage|management|mx\b|tx\b|mgmt|dose|dosing|regimen|first.?line|drug|antibiotic|abx\b|prescri|rx\b|infusion|fluids?\b|antidote|slow|prevent|progression|approach|control)/i;
   // A treatment question prefers passages that talk treatment (scripts/bench-maik-lite-retrieval.mjs,
   // 2026-09-26: the anchored pool often holds the right chapter's intro and its management passage;
   // the intro used to win on BM25). GENERIC_Q gained the scaffolding words that were becoming
@@ -1376,8 +1378,28 @@
     return out || text.slice(0, cap);
   }
 
+  /* What the book is SEARCHED with (never what is shown). Doctors type lab shorthand: "k 7.2 with ecg
+   * changes emergency mx" found no hyperkalaemia passage, and the answer lost every treatment line
+   * (iPhone 2026-12-02). A potassium or sodium value adds the condition it implies; mx/tx/abx and the
+   * KB's own abbreviations (dka, cap, ...) are spelled out. */
+  function searchQuestion(q) {
+    var s = String(q || "");
+    s = s.replace(/\b(k\+?|potassium)\s*(?:of|is|=|:)?\s*(\d(?:\.\d+)?)\b/i, function (m, a, v, off, all) {
+      if (/vit(?:amin)?\.?\s*$/i.test(all.slice(Math.max(0, off - 9), off))) return m;   // vitamin K, not potassium
+      var x = parseFloat(v);
+      return m + (x >= 5.5 ? " hyperkalaemia hyperkalemia" : x < 3.5 ? " hypokalaemia hypokalemia" : "") + " potassium";
+    });
+    s = s.replace(/\b(na\+?|sodium)\s*(?:of|is|=|:)?\s*(\d{2,3})\b/i, function (m, a, v) {
+      var x = +v;
+      return m + (x < 135 ? " hyponatraemia hyponatremia" : x > 145 ? " hypernatraemia hypernatremia" : "") + " sodium";
+    });
+    s = s.replace(/\bmx\b/gi, "management").replace(/\btx\b/gi, "treatment").replace(/\babx\b/gi, "antibiotics");
+    try { var K = (typeof window !== "undefined") && window.MaiKKB; if (K && K.expandAbbrev) s = K.expandAbbrev(s); } catch (e) {}
+    return s;
+  }
   function retrieveGrounding(packId, question, topic, pkg) {
     if (!ragEligible(packId) || !question) return Promise.resolve(null);
+    question = searchQuestion(question);
     var RAG = (typeof window !== "undefined") && window.SMD_MAIK_RAG;
     var KB = (typeof window !== "undefined") && window.SMD_MAIK_KB_STORE;
     if (!RAG || !KB) return Promise.resolve(null);
@@ -2166,6 +2188,8 @@
             var own = ownAnswer(text, g);
             if (!own) return { error: EMPTY_ANSWER };
             text = GENERAL_HEAD + "\n\n" + own;
+            // Lines removed as contradicted are often the treatment itself; never let what is left read as complete.
+            if ((g.claims || []).some(function (c) { return c.status === "contradicted"; })) text += "\n\n" + DOSE_LEFT_OUT;
           } else {
             text = g.text;
             if (g.general) text += "\n\n" + GENERAL_HEAD + "\n" + dropAttribution(g.general);
@@ -4063,7 +4087,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),
