@@ -91,3 +91,24 @@ test("a non-decision question keeps relevance order (no guideline boost)", async
   ], "Who is father of medicine?");
   assert.match(r[0].url, /nih\.gov/);
 });
+
+// The same page twice (cdc.gov and www.cdc.gov) must not fill both slots (iPhone 2026-12-02, dengue).
+test("duplicate pages are fetched once, so the second slot goes to a different page", async () => {
+  let fetched = [];
+  const r = await callResearch({ question: "dengue warning signs and fluid mx", snippetsOnly: true, fetchTop: 2 }, async (url, init) => {
+    const u = String(url);
+    if (u.startsWith("https://api.search.tinyfish.ai")) return new Response(JSON.stringify({ results: [
+      { title: "Clinical Care of Dengue", snippet: "dengue warning signs", url: "https://www.cdc.gov/dengue/hcp/clinical-signs/index.html", site_name: "cdc.gov" },
+      { title: "Clinical Care of Dengue", snippet: "dengue warning signs", url: "https://cdc.gov/dengue/hcp/clinical-signs/index.html", site_name: "cdc.gov" },
+      { title: "Dengue fluids in adults", snippet: "dengue crystalloid fluids", url: "https://www.ncbi.nlm.nih.gov/books/dengue-fluids", site_name: "ncbi" }
+    ] }), { status: 200 });
+    if (u === "https://api.fetch.tinyfish.ai") {
+      const b = JSON.parse(init.body); fetched = fetched.concat(b.urls);
+      return new Response(JSON.stringify({ results: b.urls.map((x) => ({ url: x, final_url: x, title: "Dengue", text: "Dengue warning signs need crystalloid fluids at 5 to 7 mL/kg/h for dengue with warning signs. ".repeat(5) })), errors: [] }), { status: 200 });
+    }
+    return new Response("{}", { status: 200 });
+  });
+  assert.equal(r.status, 200);
+  assert.equal(fetched.filter((x) => /cdc\.gov\/dengue/.test(x)).length, 1, "the CDC page is fetched once");
+  assert.ok(fetched.some((x) => /ncbi\.nlm\.nih\.gov/.test(x)), "the second slot goes to a different page");
+});
