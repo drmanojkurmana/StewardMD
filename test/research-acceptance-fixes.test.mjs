@@ -443,4 +443,56 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(fdSrc, /rmdFindSnakeSlot/);
     assert.match(exSrc, /rmdExtractSnakeSlot/);
   });
+
+  it("renders real Protocol Master Chart preview table, builds valid .xlsx Excel workbook, wires Find extract/add buttons, Studies welcome card, and OA full-text/PDF reading", () => {
+    const win = makeFakeWindow();
+    win.SMD_RESEARCH.ai = { state: () => ({}), noteHtml: () => "", barHtml: () => "", bind() {} };
+    loadScriptIntoSandbox("research-screen-protocol.js", win);
+
+    const protoApi = win.SMD_RESEARCH.screens.protocol;
+    assert.equal(typeof protoApi.buildMasterChartSchema, "function");
+    assert.equal(typeof protoApi.buildProtocolXlsxBytes, "function");
+
+    const schema = protoApi.buildMasterChartSchema(
+      { version: 1, content: { pico: { population: "Surgical inpatients", intervention: "Prophylactic antibiotic", comparison: "Standard care", outcome: "Surgical site infection" }, outcomes: { primary: "Wound infection within 30 days" } } },
+      { id: "p_mc_1", title: "SSI Master Chart" }
+    );
+    const keys = schema.map((c) => c.key);
+    assert.ok(keys.includes("study_id"));
+    assert.ok(keys.includes("age_years"));
+    assert.ok(keys.includes("sex"));
+
+    const xlsx = protoApi.buildProtocolXlsxBytes(
+      { version: 1, content: { pico: { intervention: "Early mobilization", outcome: "Length of stay" }, outcomes: { primary: "Length of stay" } } },
+      { id: "p_mc_1", title: "Recovery Protocol" }
+    );
+    assert.equal(xlsx[0], 0x50);
+    assert.equal(xlsx[1], 0x4b);
+    const xlsxStr = Buffer.from(xlsx).toString("latin1");
+    assert.match(xlsxStr, /xl\/workbook\.xml/);
+    assert.match(xlsxStr, /xl\/worksheets\/sheet1\.xml/);
+    assert.match(xlsxStr, /xl\/worksheets\/sheet2\.xml/);
+    assert.match(xlsxStr, /Master Chart/);
+    assert.match(xlsxStr, /Data Dictionary/);
+
+    const pSrc = fs.readFileSync(path.join(repo, "research-screen-protocol.js"), "utf8");
+    assert.match(pSrc, /rmd-mc-proto-table/);
+    assert.match(pSrc, /data-rmd="proto-xlsx-template"/);
+
+    const fdSrc = fs.readFileSync(path.join(repo, "research-screen-find.js"), "utf8");
+    assert.match(fdSrc, /rmd-orb-loader rmd-orb-sm/);
+    assert.match(fdSrc, /data-find-extract-pdf/);
+    assert.match(fdSrc, /data-find-open-extract/);
+    assert.match(fdSrc, /data-find-add-manual/);
+    assert.match(fdSrc, /tryAutoFetchOaPdf/);
+
+    const stSrc = fs.readFileSync(path.join(repo, "research-screen-studies.js"), "utf8");
+    assert.match(stSrc, /rmd-studies-welcome-card/);
+    assert.match(stSrc, /openNewStudy:\s*openNewStudy/);
+
+    const autoSrc = fs.readFileSync(path.join(repo, "functions/api/research/_auto_studies.js"), "utf8");
+    assert.match(autoSrc, /openAlexLookup/);
+    assert.match(autoSrc, /clientPdfText/);
+    assert.match(autoSrc, /oaPdfUrl/);
+  });
 });
