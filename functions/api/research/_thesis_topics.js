@@ -534,14 +534,14 @@ export async function checkLiterature(topic, env, state = {}, io = {}) {
       total = head.totalCount;
       records = relevantRecords(topic.searchQuery, head.records);
       if (records.length >= MIN_PAPERS) {
-        try {
-          last5 = (await epmc(topic.searchQuery, { dateFrom: recentFrom }, epmcOpts(env), 1)).totalCount;
-        } catch (e) { last5 = null; }
-        try {
-          india = (await epmc(topic.searchQuery + ' AND AFF:"India"', {}, epmcOpts(env), 1)).totalCount;
-        } catch (e) { india = null; }
         const papers = takePapers(records);
-        const pubmed = await checkPubmed(papers, env, pmFetch);
+        const [last5Res, indiaRes, pubmed] = await Promise.all([
+          epmc(topic.searchQuery, { dateFrom: recentFrom }, epmcOpts(env), 1).catch(() => null),
+          epmc(topic.searchQuery + ' AND AFF:"India"', {}, epmcOpts(env), 1).catch(() => null),
+          checkPubmed(papers, env, pmFetch),
+        ]);
+        last5 = last5Res ? last5Res.totalCount : null;
+        india = indiaRes ? indiaRes.totalCount : null;
         return {
           total, last5, india,
           papers: pubmed.papers,
@@ -564,12 +564,12 @@ export async function checkLiterature(topic, env, state = {}, io = {}) {
     const pmPapers = takePapers(pmRecords);
     if (pmPapers.length >= MIN_PAPERS || epmcFailed) {
       total = pmHead.totalCount;
-      try {
-        last5 = (await pm(topic.searchQuery, { dateFrom: recentFrom }, pmOpts(env), 0)).totalCount;
-      } catch (e) { last5 = null; }
-      try {
-        india = (await pm(topic.searchQuery + " AND India[Affiliation]", {}, pmOpts(env), 0)).totalCount;
-      } catch (e) { india = null; }
+      const [last5Res, indiaRes] = await Promise.all([
+        pm(topic.searchQuery, { dateFrom: recentFrom }, pmOpts(env), 0).catch(() => null),
+        pm(topic.searchQuery + " AND India[Affiliation]", {}, pmOpts(env), 0).catch(() => null),
+      ]);
+      last5 = last5Res ? last5Res.totalCount : null;
+      india = indiaRes ? indiaRes.totalCount : null;
       const checked = verifyPapersAgainstPubmed(pmPapers, pmRecords);
       return {
         total, last5, india,
@@ -645,12 +645,33 @@ function needsResource(items, pattern) {
   return (items || []).some((x) => pattern.test(String(x || "")));
 }
 
+async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  async function worker() {
+    while (next < items.length) {
+      const idx = next++;
+      out[idx] = await fn(items[idx], idx);
+    }
+  }
+  const n = Math.min(Math.max(1, limit), items.length);
+  const workers = [];
+  for (let i = 0; i < n; i++) workers.push(worker());
+  await Promise.all(workers);
+  return out;
+}
+
 async function gradeCandidates(candidates, intake, check, litState) {
   const topics = [];
   const dropped = [];
   const state = litState || {};
-  for (const topic of candidates) {
+  const checkedList = await mapLimit(candidates, 3, async (topic) => {
     const evidence = await check(topic, state);
+    return { topic, evidence };
+  });
+  for (const item of checkedList) {
+    const topic = item.topic;
+    const evidence = item.evidence;
     if (!evidence || evidence.papers.length < MIN_PAPERS) {
       dropped.push({ title: topic.title, reason: "Fewer than two verified PMIDs matched the search." });
       continue;

@@ -765,7 +765,7 @@
     draw();
     var proj = SMD.store && SMD.store.getProject ? SMD.store.getProject(st.pid) : null;
     var apiPid = (proj && proj.serverId) || st.pid;
-    SMD.api.request("POST", "/v1/thesis-topics", { projectId: apiPid, intake: st.intake })
+    SMD.api.request("POST", "/v1/thesis-topics", { projectId: apiPid, intake: st.intake }, { timeout: 120000 })
       .then(function (res) {
         st.busy = false;
         st.topics = (res && res.topics) || [];
@@ -877,7 +877,7 @@
     var apiPid = (proj && proj.serverId) || st.pid;
     SMD.api.request("POST", "/v1/thesis-topics/refine", {
       projectId: apiPid, intake: st.intake, topic: topic, mode: mode, newOutcome: outcome
-    }).then(function (res) {
+    }, { timeout: 120000 }).then(function (res) {
       var refined = (res && res.topics) || [];
       if (!refined.length) {
         st.refine.busy = false;
