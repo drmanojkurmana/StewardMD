@@ -238,6 +238,31 @@
     if (typeof G.setInterval === "function") {
       waitTimer = G.setInterval(updateWaitClock, 1000);
     }
+    var D = G.document;
+    var tBtn = D ? D.querySelector("[data-rmd-topic-snake-toggle]") : null;
+    if (tBtn) {
+      tBtn.onclick = function () {
+        var slot = D.getElementById("rmdTopicSnakeSlot");
+        var isOpen = tBtn.getAttribute("aria-expanded") !== "false";
+        if (isOpen) {
+          if (snakeHandle && snakeHandle.stop) {
+            try { snakeHandle.stop(); } catch (e) {}
+          }
+          snakeHandle = null;
+          if (slot) {
+            slot.innerHTML = "";
+            slot.setAttribute("hidden", "true");
+          }
+          tBtn.setAttribute("aria-expanded", "false");
+          tBtn.textContent = "Play Snake";
+        } else {
+          if (slot) slot.removeAttribute("hidden");
+          tBtn.setAttribute("aria-expanded", "true");
+          tBtn.textContent = "Hide Snake";
+          mountSnakeInWaitSlot();
+        }
+      };
+    }
     mountSnakeInWaitSlot();
   }
 
@@ -262,6 +287,10 @@
     }
     h.push('<div class="rmd-topic-wait-clock" id="rmdTopicWaitClock" role="status" aria-live="polite">Elapsed: 0s - ' + esc(waitPhaseText(0)) + '</div>');
     h.push('<div class="rmd-topic-snake-box">');
+    h.push('<div class="rmd-snake-offer-bar" style="margin-bottom:8px;">');
+    h.push('<span class="rmd-snake-offer-copy">Loading may take time. Wanna play Snake game meanwhile?</span>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-topic-snake-toggle="1" aria-expanded="true">Hide Snake</button>');
+    h.push('</div>');
     h.push('<div id="rmdTopicSnakeSlot"></div>');
     h.push('</div>');
     h.push('</div>');

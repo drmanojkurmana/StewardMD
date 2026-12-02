@@ -839,15 +839,22 @@
       if (isJobActive) {
         if (!st.poStartedAt) st.poStartedAt = Date.now();
         var poSec = Math.max(0, Math.floor((Date.now() - st.poStartedAt) / 1000));
-        inner += '<div style="margin-top:10px;display:grid;gap:10px;">';
+        inner += '<div style="margin-top:10px;display:grid;gap:10px;width:100%;">';
         if (typeof SMD.orbHtml === "function") {
-          inner += SMD.orbHtml("Drafting publication-grade manuscript", statusText || "Orchestrating structured sections and verified citations");
+          inner += SMD.orbHtml("Ask MaiK Pro is drafting your manuscript", statusText || "Planning sections, verifying numbers, and cross-checking citations");
         }
         inner += '  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">';
         inner += '    <span class="rmd-elapsed-pill" data-rmd-elapsed-start="' + st.poStartedAt + '">Elapsed: ' + poSec + 's</span>';
         if (st.poJobId) inner += ' <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="po-cancel">Cancel</button>';
         inner += '  </div>';
-        inner += '  <div id="rmdPoSnakeSlot" class="rmd-po-snake-slot"></div>';
+        if (typeof SMD.snakeOfferHtml === "function") {
+          inner += SMD.snakeOfferHtml("rmdPoSnakeSlot", {
+            title: "Manuscript Wait Snake",
+            subtitle: "Play while Ask MaiK Pro drafts your manuscript"
+          });
+        } else {
+          inner += '  <div id="rmdPoSnakeSlot" class="rmd-po-snake-slot"></div>';
+        }
         inner += '</div>';
       } else {
         st.poStartedAt = 0;
@@ -1096,7 +1103,7 @@
         : "Cost shown before the draft starts in MaiK Tokens* (" + esc(poOptionSummary(opt)) + ", up to " + calls + " model calls; *Conditions apply). The server quotes the exact cost when the job is created, and you can cancel while it is queued.");
     var h = [];
     h.push('<div class="rmd-po-confirm" role="group" aria-label="Confirm the full draft">');
-    h.push('  <p><strong>' + (opt.sectionId ? 'Draft this section?' : 'Start a full draft?') + '</strong> Option: ' + esc(poOptionSummary(opt)) + '. PaperOrchestra writes from your locked protocol, verified studies and saved analysis. You review and approve the result.</p>');
+    h.push('  <p><strong>' + (opt.sectionId ? 'Draft this section?' : 'Start a full draft?') + '</strong> Option: ' + esc(poOptionSummary(opt)) + '. Ask MaiK Pro writes from your locked protocol, verified studies and saved analysis across multiple verification passes. You review and approve the result.</p>');
     h.push('  <p class="rmd-po-cost-note" data-rmd-po-quote>' + sentence + '</p>');
     h.push('  <div class="rmd-po-confirm-actions">');
     h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="po-start">Start draft</button>');
@@ -1118,7 +1125,7 @@
     if (!isPoEnabled()) return "";
     var opt = getActiveDraftOption();
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
-    var btnLabel = opt && opt.sectionId ? "Draft section (PaperOrchestra)" : "Full draft (PaperOrchestra)";
+    var btnLabel = opt && opt.sectionId ? "Draft section (Ask MaiK Pro)" : "Full draft (Ask MaiK Pro)";
     var h = [];
     h.push('<div class="rmd-po-block">');
     h.push('  <button type="button" class="rmd-btn rmd-btn-primary rmd-po-btn" data-rmd="full-draft-po"' + (isPoActive ? ' disabled="disabled"' : '') + '>' + esc(btnLabel) + '</button>');
@@ -2945,6 +2952,39 @@
     return false;
   }
 
+  function renderMaikComparisonHtml() {
+    var h = [];
+    h.push('<div class="rmd-maik-compare" data-rmd="maik-compare">');
+    h.push('  <div class="rmd-maik-compare-head">Ask MaiK vs Ask MaiK Pro: Time, Cost and Quality</div>');
+    h.push('  <div class="rmd-maik-compare-grid">');
+    h.push('    <div class="rmd-maik-compare-col">');
+    h.push('      <div class="rmd-maik-compare-title">Ask MaiK <span class="rmd-badge rmd-badge-soft">Fast draft</span></div>');
+    h.push('      <ul class="rmd-maik-compare-list smd-books-keep">');
+    h.push('        <li><strong>Processing:</strong> 1 to 2 AI passes. Writes your chosen section or full paper directly from your study summary.</li>');
+    h.push('        <li><strong>Time:</strong> 15 to 30 seconds.</li>');
+    h.push('        <li><strong>Cost:</strong> Lower MaiK Tokens* (1 to 2 calls; *Conditions apply).</li>');
+    h.push('        <li><strong>Quality:</strong> Clean, readable first draft for fast outlines, quick section edits, or manual polishing.</li>');
+    h.push('      </ul>');
+    h.push('    </div>');
+    h.push('    <div class="rmd-maik-compare-col rmd-maik-compare-col-pro">');
+    h.push('      <div class="rmd-maik-compare-title">Ask MaiK Pro <span class="rmd-badge rmd-badge-pill">Multi-pass</span></div>');
+    h.push('      <ul class="rmd-maik-compare-list smd-books-keep">');
+    h.push('        <li><strong>Processing:</strong> Up to 16 passes (single section) or 64 passes (full paper). Plans outline, writes section by section, critiques prose, and runs number and citation checks (resumable).</li>');
+    h.push('        <li><strong>Time:</strong> 1 to 4 minutes.</li>');
+    h.push('        <li><strong>Cost:</strong> Higher MaiK Tokens* (quoted upfront before confirmation; *Conditions apply).</li>');
+    h.push('        <li><strong>Quality:</strong> Submission-grade synthesis where every pooled effect, CI, study count, RoB rating, and citation is checked against your locked analysis, rewriting any sentence that drifts.</li>');
+    h.push('      </ul>');
+    h.push('    </div>');
+    h.push('  </div>');
+    h.push('  <div class="rmd-maik-compare-example" data-rmd="maik-compare-example">');
+    h.push('    <div class="rmd-maik-compare-ex-title">Example: 12-trial SGLT2 inhibitor meta-analysis (pooled RR 0.72, 95% CI 0.61 to 0.85, I2 = 18%)</div>');
+    h.push('    <p><strong>Ask MaiK (15 to 30s):</strong> Writes a 4-section draft stating the pooled RR 0.72 (95% CI 0.61 to 0.85) and key background findings in one pass; you manually cross-check individual trial event counts, subgroups, and certainty wording.</p>');
+    h.push('    <p><strong>Ask MaiK Pro (1 to 4 min):</strong> Allocates section word budgets, drafts from your verified extraction table, checks every 2x2 study count, sensitivity range, RoB 2 domain, and GRADE rating against your saved run, and automatically rewrites any unverified claim before finishing.</p>');
+    h.push('  </div>');
+    h.push('</div>');
+    return h.join("\n");
+  }
+
   function renderDraftCard(man, proj, isCaseReport, hasDraft) {
     var srForPo = isSrProjectForPo(proj);
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
@@ -2994,16 +3034,16 @@
       var showPoCard = isPoEnabled() && srForPo;
       if (showPoCard) {
         h.push('    <div class="rmd-draft-opt">');
-        h.push('      <div class="rmd-draft-opt-label">' + (draftOpt.sectionId ? 'Section draft (PaperOrchestra)' : 'Full paper (PaperOrchestra)') + '</div>');
-        h.push('      <div class="rmd-draft-opt-desc">Drafts IMRaD (all manuscript sections) from your protocol, verified studies and saved analysis on this phone.</div>');
+        h.push('      <div class="rmd-draft-opt-label">' + (draftOpt.sectionId ? 'Ask MaiK Pro (Deep multi-pass section)' : 'Ask MaiK Pro (Deep multi-pass paper)') + '</div>');
+        h.push('      <div class="rmd-draft-opt-desc">Plans, writes, critiques, and cross-checks every pooled statistic and citation against your locked protocol, verified studies, and saved analysis on this phone.</div>');
         h.push(poBlockHtml());
         h.push('    </div>');
       }
       if (!st.ai) st.ai = SMD.ai.state();
       var askLbl = draftOpt.sectionId ? "Draft section (Ask MaiK)" : "Quick draft (Ask MaiK)";
       h.push('    <div class="rmd-draft-opt">');
-      h.push('      <div class="rmd-draft-opt-label">Quick draft or write it yourself</div>');
-      h.push('      <div class="rmd-draft-opt-desc">Draft quickly from your study summary with MaiK, or type sections manually.</div>');
+      h.push('      <div class="rmd-draft-opt-label">' + (draftOpt.sectionId ? 'Ask MaiK (Fast section) or write it yourself' : 'Ask MaiK (Fast draft) or write it yourself') + '</div>');
+      h.push('      <div class="rmd-draft-opt-desc">Writes a structured first draft quickly in 1 to 2 passes from your study summary, or type sections manually.</div>');
       h.push(SMD.ai.barHtml(st.ai, {
         task: "manuscript_draft",
         label: "manuscript draft",
@@ -3014,6 +3054,9 @@
         askBtnClass: showPoCard ? "rmd-btn-subtle" : "rmd-btn-primary"
       }));
       h.push('    </div>');
+      if (showPoCard) {
+        h.push(renderMaikComparisonHtml());
+      }
     } else {
       var isSeriesCard = isCaseSeriesProject(proj);
       h.push('    <div class="rmd-draft-opt">');
@@ -7106,6 +7149,18 @@
       "#researchMD .rmd-po-confirm .rmd-po-cost-note { color: var(--rmd-mut); }",
       "#researchMD .rmd-po-confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; }",
       "#researchMD .rmd-po-confirm-actions .rmd-btn { min-height: 44px; }",
+      "#researchMD .rmd-maik-compare { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }",
+      "#researchMD .rmd-maik-compare-head { font: 700 14.5px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-maik-compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }",
+      "#researchMD .rmd-maik-compare-col { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }",
+      "#researchMD .rmd-maik-compare-col-pro { border-color: var(--rmd-acc); }",
+      "#researchMD .rmd-maik-compare-title { font: 700 14px/1.3 var(--rmd-f); color: var(--rmd-ink); display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }",
+      "#researchMD .rmd-maik-compare-list { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 5px; font: 400 13px/1.45 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-maik-compare-list strong { color: var(--rmd-ink); }",
+      "#researchMD .rmd-maik-compare-example { background: var(--rmd-panel); border: 1px dashed var(--rmd-line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }",
+      "#researchMD .rmd-maik-compare-ex-title { font: 700 13px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-maik-compare-example p { margin: 0; font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-maik-compare-example strong { color: var(--rmd-ink); }",
       "#researchMD .rmd-man-phone-bar { display: none; flex-shrink: 0; background: var(--rmd-panel); padding: 4px; border-bottom: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-man-phone-btn { flex: 1; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px; border-radius: 6px; cursor: pointer; }",
       "#researchMD .rmd-man-phone-btn.rmd-seg-active { background: var(--rmd-panel); color: var(--rmd-ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }",
@@ -7378,6 +7433,9 @@
         h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-cite-find="' + i + '"' + (sug && sug.loading ? ' disabled' : '') + '>' + (sug && sug.loading ? 'Searching PubMed...' : 'Find PubMed citations') + '</button>');
         h.push('    </div>');
         h.push('    <p class="rmd-cite-claim">' + esc(c.sentence) + '</p>');
+        if (sug && sug.loading) {
+          h.push(SMD.orbHtml ? SMD.orbHtml("Searching PubMed for citations", "Matching clinical keywords and journal references.") : '<div class="rmd-banner rmd-banner-info" role="status"><span>Searching PubMed&#8230;</span></div>');
+        }
         if (sug && sug.error) {
           h.push('    <div class="rmd-banner rmd-banner-warn" role="alert">' + esc(sug.error) + '</div>');
         }
@@ -7399,6 +7457,9 @@
     h.push('    <input type="text" id="rmdCiteCustomQuery" aria-label="Search PubMed for a citation" placeholder="Search PubMed (e.g. heart failure epidemiology)" value="' + esc(st.citeCustomQuery) + '">');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-cite-custom="1"' + (customSug && customSug.loading ? ' disabled' : '') + '>' + (customSug && customSug.loading ? 'Searching...' : 'Search PubMed') + '</button>');
     h.push('  </div>');
+    if (customSug && customSug.loading) {
+      h.push(SMD.orbHtml ? SMD.orbHtml("Searching PubMed for citations", "Matching your query against PubMed articles.") : '<div class="rmd-banner rmd-banner-info" role="status"><span>Searching PubMed&#8230;</span></div>');
+    }
     if (customSug && customSug.error) {
       h.push('  <div class="rmd-banner rmd-banner-warn" role="alert">' + esc(customSug.error) + '</div>');
     }
@@ -7427,7 +7488,9 @@
     injectCss();
 
     if (st.loading) {
-      container.innerHTML = '<div class="rmd-loading" aria-live="polite">Loading manuscript...</div>';
+      container.innerHTML = (SMD.p2 && typeof SMD.p2.loadingHtml === "function")
+        ? SMD.p2.loadingHtml("Loading manuscript", "Fetching sections, citations, and version history.")
+        : '<div class="rmd-loading" aria-live="polite">Loading manuscript&#8230;</div>';
       return;
     }
 
@@ -7595,7 +7658,8 @@
 
     /* Save/export notice */
     if (st.saveNotice) {
-      h.push('<div class="rmd-banner rmd-banner-info" role="status"><span>' + esc(st.saveNotice) + '</span></div>');
+      var saveSpin = /^Saving/i.test(st.saveNotice) ? '<span class="rmd-orb-loader rmd-orb-sm" aria-hidden="true"><span></span></span> ' : '';
+      h.push('<div class="rmd-banner rmd-banner-info" role="status" style="display:flex;align-items:center;gap:10px;">' + saveSpin + '<span>' + esc(st.saveNotice) + '</span></div>');
     }
     if (st.draftWarnings && st.draftWarnings.length) {
       h.push('<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-draft-warnings="1"><strong>Journal limit warnings:</strong>');
@@ -7607,7 +7671,8 @@
     if (st.exportNotice) {
       var noticeClass = st.exportNoticeKind === "info" ? "rmd-banner-info" :
         (st.exportNoticeKind === "error" ? "rmd-banner-error" : "rmd-banner-warn");
-      h.push('<div class="rmd-banner ' + noticeClass + '" role="' + (st.exportNoticeKind === "info" ? "status" : "alert") + '"><span>' + esc(st.exportNotice) + '</span></div>');
+      var spinHtml = st.exporting ? '<span class="rmd-orb-loader rmd-orb-sm" aria-hidden="true"><span></span></span> ' : '';
+      h.push('<div class="rmd-banner ' + noticeClass + '" role="' + (st.exportNoticeKind === "info" ? "status" : "alert") + '" style="display:flex;align-items:center;gap:10px;">' + spinHtml + '<span>' + esc(st.exportNotice) + '</span></div>');
     }
     if (st.consentBlocked) {
       h.push('<div style="margin: 0 0 12px;">');
@@ -8012,15 +8077,18 @@
     bindEvents(container);
     var poSlot = container.querySelector("#rmdPoSnakeSlot");
     if (poSlot && (st.poCreating || st.poStatus === "queued" || st.poStatus === "running")) {
-      if (typeof SMD.mountWaitSnake === "function") {
+      if (typeof SMD.reconcileWaitSnakes === "function") {
+        SMD.reconcileWaitSnakes(container);
+      } else if (typeof SMD.mountWaitSnake === "function") {
         SMD.mountWaitSnake(poSlot, {
           theme: "research",
           title: "Manuscript Wait Snake",
-          subtitle: "Play while PaperOrchestra drafts your manuscript"
+          subtitle: "Play while Ask MaiK Pro drafts your manuscript"
         });
       }
-    } else if (poSlot && typeof SMD.stopWaitSnake === "function") {
-      SMD.stopWaitSnake(poSlot);
+    } else {
+      if (typeof SMD.closeWaitSnakeSlot === "function") SMD.closeWaitSnakeSlot("rmdPoSnakeSlot");
+      if (poSlot && typeof SMD.stopWaitSnake === "function") SMD.stopWaitSnake(poSlot);
     }
   }
 

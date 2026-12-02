@@ -412,4 +412,35 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(terms, /Conditions apply/);
     assert.match(idxHtml, /10x to 100x higher/);
   });
+
+  it("exposes Snake wait-game offer outside the canvas slot, uses Ask MaiK Pro comparison with concrete example, and animates Manuscript loading", () => {
+    const win = makeFakeWindow();
+    loadScriptIntoSandbox("research.js", win);
+    const offerHtml = win.SMD_RESEARCH.snakeOfferHtml("rmdTestSnakeSlot", {
+      title: "Wait Snake",
+      subtitle: "Play while loading"
+    });
+    assert.match(offerHtml, /Loading may take time\. Wanna play Snake game meanwhile\?/);
+    assert.match(offerHtml, /data-rmd-snake-toggle="rmdTestSnakeSlot"/);
+    assert.match(offerHtml, /<div id="rmdTestSnakeSlot"[^>]*><\/div>/);
+
+    const tSrc = fs.readFileSync(path.join(repo, "research-screen-topic.js"), "utf8");
+    assert.match(tSrc, /Loading may take time\. Wanna play Snake game meanwhile\?/);
+    assert.match(tSrc, /<div id="rmdTopicSnakeSlot"><\/div>/);
+
+    const mSrc = fs.readFileSync(path.join(repo, "research-screen-manuscript.js"), "utf8");
+    assert.doesNotMatch(mSrc.replace(/\/\*[\s\S]*?\*\//g, ""), /PaperOrchestra|Google/i);
+    assert.match(mSrc, /Ask MaiK vs Ask MaiK Pro/);
+    assert.match(mSrc, /SGLT2 inhibitor meta-analysis/);
+    assert.match(mSrc, /loadingHtml\("Loading manuscript"/);
+
+    const thSrc = fs.readFileSync(path.join(repo, "research-screen-thesis.js"), "utf8");
+    const srSrc = fs.readFileSync(path.join(repo, "research-screen-search.js"), "utf8");
+    const fdSrc = fs.readFileSync(path.join(repo, "research-screen-find.js"), "utf8");
+    const exSrc = fs.readFileSync(path.join(repo, "research-screen-extract.js"), "utf8");
+    assert.match(thSrc, /rmdThesisAutoSnakeSlot/);
+    assert.match(srSrc, /rmdSearchSnakeSlot/);
+    assert.match(fdSrc, /rmdFindSnakeSlot/);
+    assert.match(exSrc, /rmdExtractSnakeSlot/);
+  });
 });

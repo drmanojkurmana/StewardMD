@@ -2534,7 +2534,9 @@
       setMsg(container, '<div class="rmd-banner rmd-banner-warn">This scanned PDF has no selectable text and exceeds the 25 MB server OCR limit. Export a selectable-text PDF, upload a .docx file, or split this PDF under 25 MB.</div>');
       return Promise.resolve(null);
     }
-    setMsg(container, SMD.p2.loadingHtml("Uploading your thesis"));
+    setMsg(container, SMD.p2.loadingHtml("Reading scanned thesis PDF", "Uploading and extracting scanned pages on server OCR.") +
+      (SMD.snakeOfferHtml ? SMD.snakeOfferHtml("rmdThesisOcrSnakeSlot", { title: "Thesis OCR Wait Snake", subtitle: "Play while ResearchMD reads your scanned thesis" }) : ""));
+    if (SMD.reconcileWaitSnakes) SMD.reconcileWaitSnakes(container);
     var form = new FormData();
     form.append("file", file);
     if (fallbackMeta) {
@@ -2547,6 +2549,7 @@
       pollJob(art.jobId, 0, container);
       return art;
     }).catch(function (err) {
+      if (SMD.closeWaitSnakeSlot) SMD.closeWaitSnakeSlot("rmdThesisOcrSnakeSlot");
       var msg;
       if (err && (err.code === "ceiling_bytes" || err.status === 413)) {
         msg = "The server reads scanned PDFs up to 25 MB. Export a selectable-text PDF, upload a .docx file, or upload a smaller PDF.";
@@ -2817,15 +2820,25 @@
   }
 
   function pollJob(jobId, tries, container) {
-    if (!jobId) { loadResult(container); return; }
+    if (!jobId) {
+      if (SMD.closeWaitSnakeSlot) SMD.closeWaitSnakeSlot("rmdThesisOcrSnakeSlot");
+      loadResult(container);
+      return;
+    }
     if (tries > POLL_TRIES) {
+      if (SMD.closeWaitSnakeSlot) SMD.closeWaitSnakeSlot("rmdThesisOcrSnakeSlot");
       setMsg(container, '<div class="rmd-banner rmd-banner-warn">Reading is taking longer than usual. Go back and try again.</div>');
       return;
     }
     SMD.api.request("GET", "/v1/jobs/" + jobId).then(function (job) {
       job = job || {};
-      if (job.status === "succeeded") { loadResult(container); return; }
+      if (job.status === "succeeded") {
+        if (SMD.closeWaitSnakeSlot) SMD.closeWaitSnakeSlot("rmdThesisOcrSnakeSlot");
+        loadResult(container);
+        return;
+      }
       if (job.status === "failed" || job.status === "cancelled") {
+        if (SMD.closeWaitSnakeSlot) SMD.closeWaitSnakeSlot("rmdThesisOcrSnakeSlot");
         if (job.errorCode === "phi_blocked" || job.errorCode === "consent_needed") {
           var pages = job.errorPages || job.phiPages || (job.error && job.error.pages) || [];
           var maskedCount = Number(job.maskedCount || (job.error && job.error.maskedCount) || 0);
@@ -5242,7 +5255,19 @@
     h.push('<div><span class="rmd-auto-stat-k">Quoted estimate</span><span class="rmd-auto-stat-v">' + esc(formatEstimateRange(est)) + ' (' + (est.aiCalls || 0) + ' AI)</span></div>');
     h.push('<div><span class="rmd-auto-stat-k">Charged so far (succeeded only)</span><span class="rmd-auto-stat-v">' + fmtInt(a.actualMaikTokens || 0) + ' MaiK Tokens* (' + (a.actualAiCalls || 0) + ' AI calls; *Conditions apply)</span></div>');
     h.push('<div><span class="rmd-auto-stat-k">Elapsed time</span><span class="rmd-auto-stat-v">' + (Math.round(secElapsed / 100) / 10) + 's</span></div>');
-    h.push('</div></div>');
+    h.push('</div>');
+    if (isRunning) {
+      if (SMD.orbHtml) {
+        h.push('<div style="margin-top:10px;">' + SMD.orbHtml("Converting your thesis into a journal manuscript", "Running step " + Math.min(order.length, doneCount + 1) + " of " + order.length + ". Drafting and verifying sections against your thesis tables.") + '</div>');
+      }
+      if (SMD.snakeOfferHtml) {
+        h.push(SMD.snakeOfferHtml("rmdThesisAutoSnakeSlot", {
+          title: "Thesis-to-Paper Wait Snake",
+          subtitle: "Play while MaiK converts your thesis into a journal manuscript"
+        }));
+      }
+    }
+    h.push('</div>');
 
     /* 12-Step list (auto-expanded while running/paused/failed; collapsible once in Review so approval checklist fits cleanly) */
     var stepsOpen = !isReview;
@@ -5913,6 +5938,11 @@
     if (!container) return;
     container.innerHTML = renderAutoScreenHtml(a, proj);
     bindAutoScreenEvents(container);
+    if (a && a.status === "running") {
+      if (SMD.reconcileWaitSnakes) SMD.reconcileWaitSnakes(container);
+    } else if (SMD.closeWaitSnakeSlot) {
+      SMD.closeWaitSnakeSlot("rmdThesisAutoSnakeSlot");
+    }
   }
 
   function syncInlineFieldsToAuto(container, a) {
