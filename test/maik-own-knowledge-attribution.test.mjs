@@ -27,3 +27,14 @@ test("text that only starts with the letters 'Per' is untouched", () => {
   const L = loadLocal();
   assert.equal(L.dropAttribution("Persistent fever needs a workup."), "Persistent fever needs a workup.");
 });
+
+// Lab shorthand must reach the book search as the condition it implies (iPhone 2026-12-02:
+// "k 7.2 with ecg changes emergency mx" found no hyperkalaemia passage).
+test("searchQuestion spells out potassium/sodium values and mx/abx, but not vitamin K", () => {
+  const L = loadLocal();
+  assert.match(L.searchQuestion("k 7.2 with ecg changes emergency mx"), /hyperkalaemia.*potassium.*management/);
+  assert.match(L.searchQuestion("K+ 2.8 replacement"), /hypokalaemia/);
+  assert.match(L.searchQuestion("na 118 confused"), /hyponatraemia/);
+  assert.equal(L.searchQuestion("vitamin k 10 mg for INR 9"), "vitamin k 10 mg for INR 9");
+  assert.match(L.searchQuestion("first line abx"), /antibiotics/);
+});

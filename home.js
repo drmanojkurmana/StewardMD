@@ -9239,7 +9239,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _npSkipDrug = maikNeopulseActive() && !maikActiveCase() && !_sentThumb;
       // A management question names a drug as part of the plan ("dka mx fluids and insulin rate"):
       // the monograph card only got in the way there (iPhone 2026-12-02). Answer straight away.
-      var _mgmtQ = /\b(mx|tx|mgmt|manag\w*|treat\w*|protocol|approach|algorithm|work ?up|infusion|fluids?|regimen|bundle)\b/i.test(q);
+      // A dose question too: it is answered from the Drugs Database at once ("dose of pcm"), so asking
+      // first only cost a tap in an emergency ("anaphylaxis adult adrenaline dose and route").
+      var _mgmtQ = /\b(mx|tx|mgmt|manag\w*|treat\w*|protocol|approach|algorithm|work ?up|infusion|fluids?|regimen|bundle|dose|dosing|doses|route|how much)\b/i.test(q);
       if (!_researchMode && !_npSkipDrug && !_mgmtQ && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
         var _drugs = [];
         try { if (window.SMD_DRUGLINK && SMD_DRUGLINK.askEnabled()) _drugs = SMD_DRUGLINK.drugsIn(q, { fuzzy: true }); } catch (e) { _drugs = []; }
