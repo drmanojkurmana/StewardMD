@@ -3055,6 +3055,8 @@
     if (WEB_DOSE_UNIT_RE.test(t)) return true;
     return false;
   }
+  // Two asks joined by and / plus / & ("warning signs and fluid mx"), not "signs and symptoms".
+  var TWO_PART_Q = /\b(?!symptoms\b)\w{3,}\s+(?:and|plus|&|\+)\s+(?!symptoms\b)\w{3,}.*\b(dose|doses|dosing|mx|management|treat\w*|abx|antibiotics?|steroids?|fluids?|regimen|signs|criteria|workup|investigations?)\b/i;
   function polishTokens(o) {
     if (Number(o && o.nPredict) > 0) return Number(o.nPredict);
     var d = String((o && o.depth) || "").toLowerCase();
@@ -3145,6 +3147,9 @@
     var tMs = Number(o.timeoutMs) > 0 ? Number(o.timeoutMs) : 75000;
     var temp = (typeof o.temperature === "number") ? o.temperature : 0.15;
     var nPred = polishTokens(o);
+    // A question that asks for two things ("abx and steroid dose", "warning signs and fluid mx") got
+    // only the first under Short (iPhone 2026-12-02): give it at least the Balanced budget.
+    if (!(Number(o.nPredict) > 0) && TWO_PART_Q.test(q)) nPred = Math.max(nPred, o.neopulse ? 350 : 500);
     var npMode = !!o.neopulse;
     var depthLow = String(o.depth || "").toLowerCase();
     var sysPrompt = npMode
