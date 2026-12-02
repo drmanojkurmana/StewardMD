@@ -99,6 +99,14 @@
     success: function () { notify(NOTIF.success, "success"); },
     warning: function () { notify(NOTIF.warning, "warning"); },
     error: function () { notify(NOTIF.error, "error"); },
+    action: function (kind) {
+      var k = String(kind || "").toLowerCase();
+      if (k === "save" || k === "verify" || k === "approve" || k === "lock" || k === "copy") return notify(NOTIF.success, "success");
+      if (k === "delete" || k === "discard") return notify(NOTIF.warning, "warning");
+      if (k === "toggle" || k === "tab" || k === "selection") return selection();
+      if (k === "send" || k === "submit" || k === "download" || k === "export" || k === "upload" || k === "ai" || k === "run") return impact(IMPACT.medium, "medium");
+      return impact(IMPACT.light, "light");
+    },
     // Confetti: a success note then three quick pops that feel like the burst (owner 2026-11-11).
     celebrate: function () {
       notify(NOTIF.success, "success");
@@ -132,16 +140,33 @@
   // element's own classes/attributes to choose intensity.
   var INTERACTIVE = 'button,a[href],[role="button"],[role="tab"],[role="switch"],' +
     'input[type="checkbox"],input[type="radio"],select,[onclick],[data-act],[data-mi],[data-acct],[data-tgl],[data-t],[data-d],[data-p],[data-th],[data-f],[data-h],[data-cs],[data-m],[data-rid],[data-icu-act],' +
-    '.v3-tile,.v4-tile,.rnav-tile,.v3-tab,.rnav-tab,.v3-qc,.v4-qc,.rnav-qc,.rnav-qa-btn,.hv-mi,.sb-main-link,.sb-subitem,.chip,.hv-tg,.smd-nav-sw,.hv-seg button,.hv-th,.hv-fn,.icu-btn,.smdt-b';
+    '.v3-tile,.v4-tile,.rnav-tile,.v3-tab,.rnav-tab,.v3-qc,.v4-qc,.rnav-qc,.rnav-qa-btn,.hv-mi,.sb-main-link,.sb-subitem,.chip,.hv-tg,.smd-nav-sw,.hv-seg button,.hv-th,.hv-fn,.icu-btn,.smdt-b,.rmd-btn,.rmd-chip,.rmd-seg-btn,.rmd-section-item';
 
-  var SELECTION = 'input[type="checkbox"],input[type="radio"],[role="switch"],[role="tab"],[data-tgl],.smd-nav-sw,.hv-tg,.hv-seg button,select';
-  var PRIMARY = '.v3-primary,.v4-action.primary,.rnav-qa-btn,.smdt-b.pri,.hv-acct-btn,.ku-signin,[data-act="startcase"],[data-act="signin"],[data-acct="signin"]';
+  var SELECTION = 'input[type="checkbox"],input[type="radio"],[role="switch"],[role="tab"],[data-tgl],.smd-nav-sw,.hv-tg,.hv-seg button,select,.rmd-chip,.rmd-seg-btn,.rmd-tab-pill,.rmd-man-phone-btn,.rmd-dopt-seg button';
+  var DESTRUCTIVE = '.rmd-btn-bad,.rmd-icon-danger,.btn-danger,[data-rmd-delete],[data-rmd-sync-action="confirm-discard"],[data-rmd-sync-action="discard"]';
+  var PRIMARY = '.v3-primary,.v4-action.primary,.rnav-qa-btn,.smdt-b.pri,.hv-acct-btn,.ku-signin,[data-act="startcase"],[data-act="signin"],[data-acct="signin"],.rmd-btn-primary,.rmd-po-btn,[data-rmd-ai="ask"],[type="submit"],.btn-primary';
+
+  function semanticIntensity(el) {
+    var fx = el.getAttribute ? el.getAttribute("data-smd-fx") : "";
+    if (fx === "delete") return "heavy";
+    if (fx === "send" || fx === "save" || fx === "verify" || fx === "download" || fx === "upload" || fx === "ai") return "medium";
+    var lbl = ((el.getAttribute && el.getAttribute("aria-label")) || el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!lbl || lbl.length > 60) return "";
+    if (/\b(delete|discard|remove|erase)\b/i.test(lbl)) return "heavy";
+    if (/\b(send|submit|save|lock|verify|numbers match|approve|publish|download|export|upload|attach|ask maik|draft|extract|confirm)\b/i.test(lbl)) return "medium";
+    return "";
+  }
 
   function fireFor(el) {
     if (!el || !el.matches) return;
+    if (el.disabled || (el.getAttribute && el.getAttribute("aria-disabled") === "true")) return;
     try {
       if (el.matches(SELECTION)) return selection();
+      if (el.matches(DESTRUCTIVE)) return impact(IMPACT.heavy, "heavy");
       if (el.matches(PRIMARY)) return impact(IMPACT.medium, "medium");
+      var sem = semanticIntensity(el);
+      if (sem === "heavy") return impact(IMPACT.heavy, "heavy");
+      if (sem === "medium") return impact(IMPACT.medium, "medium");
       impact(IMPACT.light, "light");
     } catch (e) { impact(IMPACT.light, "light"); }
   }
