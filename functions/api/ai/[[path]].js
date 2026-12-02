@@ -146,7 +146,7 @@ import { answerCacheKey, getCachedAnswer, putCachedAnswer, getRuntimeCfg as getM
 import { finishAnalysis, betterAttempt, dropRepeatedLead, looksCutOff } from "../../_maik_finish.js";   // why an answer stopped; a Know more that restates the lead (2026-10-10)
 import { scrubMetaTalk, metaTalkStream } from "../../_maik_metatalk.js";   // no "the passage you sent" talk (2026-09-26)
 import { applyConnectContext, maikWiringOn } from "../../_connect/maik-bridge/hook.js"; // Connect Track D (smd_connect_maik, default OFF)
-import { tinyfishSearch, tinyfishFetch, isTrustedUrl, cleanWebText, detectRecencyMinutes, isJunkWebPage, formatWebDate, rankTrustedResults, shapeWebSearchQuery } from "../../_search.js";
+import { tinyfishSearch, tinyfishFetch, isTrustedUrl, cleanWebText, detectRecencyMinutes, isJunkWebPage, formatWebDate, rankTrustedResults, shapeWebSearchQuery, expandClinicalAbbr, pageOnTopic } from "../../_search.js";
 import { findFigures } from "../../_figures.js";
 import { stripIdentifiers } from "../../_deid.js";
 import { assessmentExtractPrompt, sanitizeAssessmentFields } from "./_assessment-extract.js";
@@ -2530,11 +2530,13 @@ export async function onRequest(context) {
             a: stripIdentifiers((t && (t.a || t.answer)) || "")
           };
         });
-        const snippetQ = body.topic
+        const snippetQ = expandClinicalAbbr(body.topic
           ? searchQ
-          : stripIdentifiers(researchTopic(searchQ, cleanHistory));
+          : stripIdentifiers(researchTopic(searchQ, cleanHistory)));
         const recencyMinutes = detectRecencyMinutes(qRaw);
         const shapedQ = snippetQ ? shapeWebSearchQuery(snippetQ, qRaw) : "";
+        // What the fetched pages must be ABOUT: the question's condition words, abbreviations spelled out.
+        const topicQ = expandClinicalAbbr(snippetQ + " " + qRaw);
         const selectQ = shapedQ && shapedQ !== searchQ ? (searchQ + " " + shapedQ) : (shapedQ || snippetQ || searchQ);
         let raw = [];
         try { raw = shapedQ ? await tinyfishSearch(env, shapedQ, { recencyMinutes }) : []; } catch (e) { raw = []; }
@@ -2582,7 +2584,8 @@ export async function onRequest(context) {
               if (cleanedSnip && !isJunkWebPage(cleanedSnip)) snippetText = cleanedSnip;
             }
             const text = fetchedText || snippetText;
-            if (text) {
+            // A trusted page about a different condition is not a source for this one (CAP -> UTI pages).
+            if (text && pageOnTopic(topicQ, (item.title || fetchedTitle) + " " + String(item.url || "").replace(/[\/._-]+/g, " ") + " " + (item.snippet || ""), text)) {
               const entry = {
                 url: item.url,
                 title: item.title || fetchedTitle,

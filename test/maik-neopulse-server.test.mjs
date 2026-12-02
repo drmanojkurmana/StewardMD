@@ -166,7 +166,8 @@ test("guests are allowed on snippetsOnly and do not burn daily maik AI quota", a
         }), { status: 200 });
       }
       if (u === "https://api.fetch.tinyfish.ai") {
-        return new Response(JSON.stringify({ results: [{ url: "https://www.sccm.org/ssc", text: "Give 30 mL/kg crystalloid within 3 hours." }] }), { status: 200 });
+        // A real Surviving Sepsis Campaign page names sepsis; the topic guard (2026-12-02) requires it.
+        return new Response(JSON.stringify({ results: [{ url: "https://www.sccm.org/ssc", text: "For sepsis-induced hypoperfusion, give 30 mL/kg crystalloid within 3 hours." }] }), { status: 200 });
       }
       return new Response("{}", { status: 200 });
     },
