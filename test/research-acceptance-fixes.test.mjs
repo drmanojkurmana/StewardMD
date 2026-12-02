@@ -177,10 +177,15 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(secs[20].text, /PENDING/i);
   });
 
-  it("fixes thesis topics singular '1 topic' notice grammar", () => {
+  it("fixes thesis topics singular '1 topic' notice grammar, parallel lit checks, and native 120s timeout", () => {
     const src = fs.readFileSync(path.join(repo, "functions/api/research/_thesis_topics.js"), "utf8");
     assert.doesNotMatch(src, /"Only " \+ topics\.length \+ " topics passed/);
     assert.match(src, /topics\.length === 1 \? "topic" : "topics"/);
+    assert.match(src, /mapLimit\(candidates,\s*3/);
+    assert.match(src, /Promise\.all\(\[\s*epmc\(/);
+    const rSrc = fs.readFileSync(path.join(repo, "research.js"), "utf8");
+    assert.match(rSrc, /thesis-topics\(\?:\\\/refine\)\?/);
+    assert.match(rSrc, /isLongAiRoute \? 120000 : 30000/);
   });
 
   it("Meta-Analysis double-zero excluded studies align included forest weights to 100.0%", () => {
