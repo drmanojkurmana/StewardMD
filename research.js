@@ -410,7 +410,7 @@
       opts.body = JSON.stringify(body);
     }
     var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
-    var timeoutMs = (options && options.timeout) || (isLongAiRoute ? 120000 : 30000);
+    var timeoutMs = (options && options.timeout) || (isLongAiRoute ? 90000 : 30000);
     opts.timeout = timeoutMs;
     opts.readTimeout = timeoutMs;
 
