@@ -91,7 +91,7 @@
       id: "balanced",
       label: "Balanced (standard article)",
       shortLabel: "Balanced",
-      description: "Typical original article (~2,100 to 3,300 words, calibrated to published cohorts and reviews).",
+      description: "Typical original article (~2,150 to 3,450 words, calibrated to published cohorts and reviews).",
       targets: {
         abstract: { min: 220, max: 300, paragraphs: "4 (structured)" },
         introduction: { min: 300, max: 500, paragraphs: "2 to 4" },
@@ -549,6 +549,10 @@
     var lengthRule = "";
     var expandIntroMin = t.introduction.min;
     var expandIntroMax = t.introduction.max;
+    var expandMethodsMin = t.methods.min;
+    var expandMethodsMax = t.methods.max;
+    var expandResultsMin = t.results.min;
+    var expandResultsMax = t.results.max;
     var expandDiscMin = t.discussion.min;
     var expandDiscMax = t.discussion.max;
     var depthRule = "";
@@ -567,9 +571,9 @@
         "Methods " + t.methods.min + " to " + t.methods.max + " words (" + t.methods.paragraphs + " paragraphs), " +
         "Results " + t.results.min + " to " + t.results.max + " words (" + t.results.paragraphs + " paragraphs), " +
         "Discussion " + t.discussion.min + " to " + t.discussion.max + " words (" + t.discussion.paragraphs + " paragraphs). " +
-        "In this first pass, keep Introduction (80-120 words outline citing [@key]) and Discussion (100-150 words outline citing [@key]) concise so the second expansion pass can write the full " +
-        t.introduction.min + "-" + t.introduction.max + " word Introduction and " + t.discussion.min + "-" + t.discussion.max + " word Discussion, while writing comprehensive " +
-        "Abstract (" + t.abstract.min + "-" + t.abstract.max + " words), thorough Methods, complete Results preserving every study/covariate/sensitivity check, and full Declarations. " + citeTail;
+        "In this first pass, keep Introduction (100-140 words outline citing [@key]) and Discussion (120-160 words outline citing [@key]) concise so the second expansion pass can write the full " +
+        t.introduction.min + "-" + t.introduction.max + " word Introduction and " + t.discussion.min + "-" + t.discussion.max + " word Discussion, while writing thorough " +
+        "Abstract (" + t.abstract.min + "-" + t.abstract.max + " words), comprehensive Methods (" + Math.max(550, Math.round(t.methods.min * 0.65)) + "-" + t.methods.max + " words across multiple structured paragraphs), complete Results preserving every study/covariate/sensitivity check (" + Math.max(480, Math.round(t.results.min * 0.65)) + "-" + t.results.max + " words), and full Declarations. " + citeTail;
       depthRule = "Cover EVERY applicable reporting-guideline item (" +
         (isMeta ? "all PRISMA 2020 items: eligibility, information sources, search strategy reference, selection process, data items, RoB 2 domains, effect measures, synthesis methods, heterogeneity, sensitivity, reporting bias, and GRADE certainty" :
           (isTrial ? "all CONSORT items: trial design, participants, interventions, outcomes, sample size, sequence generation, allocation concealment, blinding, statistical methods, participant flow, recruitment, baseline data, outcomes, harms, limitations, generalisability, registration, protocol, funding" :
@@ -578,11 +582,13 @@
     } else {
       var fmtWordNum = function (n) { return n >= 1000 ? Number(n).toLocaleString("en-US") : String(n); };
       lengthRule = "Target final manuscript lengths (" + o.label + "): " +
-        "Introduction " + fmtWordNum(t.introduction.min) + " to " + fmtWordNum(t.introduction.max) + " words (" + t.introduction.paragraphs + " paragraphs) and " +
+        "Introduction " + fmtWordNum(t.introduction.min) + " to " + fmtWordNum(t.introduction.max) + " words (" + t.introduction.paragraphs + " paragraphs), " +
+        "Methods " + fmtWordNum(t.methods.min) + " to " + fmtWordNum(t.methods.max) + " words (" + t.methods.paragraphs + " paragraphs), " +
+        "Results " + fmtWordNum(t.results.min) + " to " + fmtWordNum(t.results.max) + " words (" + t.results.paragraphs + " paragraphs), and " +
         "Discussion " + fmtWordNum(t.discussion.min) + " to " + fmtWordNum(t.discussion.max) + " words (" + t.discussion.paragraphs + " paragraphs; expanded in the dedicated second step). " +
         "In this first pass, keep Introduction (60-100 words outline citing [@key]) and Discussion (80-120 words outline citing [@key]) brief so the call finishes reliably under server limits, while writing complete " +
-        "Abstract (" + t.abstract.min + "-" + t.abstract.max + " words), Methods (320-480 words in pass 1, or up to " + t.methods.max + " when concise), " +
-        ((!isMeta && !isTrial && fl.hasMcSavedResults) ? ("Results (concise prose preserving all Table 1 rows, regression covariates, unadjusted/adjusted estimates, " + (fl.hasSurvival ? "EPV, and Schoenfeld PH checks" : "and EPV") + " without repeating identical covariates twice), ") : "Results (280-480 words), ") +
+        "Abstract (" + t.abstract.min + "-" + t.abstract.max + " words), structured Methods (420-" + t.methods.max + " words across 4-6 subsections covering design, setting, eligibility, variables, sample size, and statistical tests), " +
+        ((!isMeta && !isTrial && fl.hasMcSavedResults) ? ("Results (400-" + t.results.max + " words preserving all Table 1 rows, regression covariates, unadjusted/adjusted estimates, " + (fl.hasSurvival ? "EPV, and Schoenfeld PH checks" : "and EPV") + " without repeating identical covariates twice), ") : "Results (380-" + t.results.max + " words across 4-6 structured paragraphs), ") +
         "and Declarations (80-120 words) so the entire JSON object stays compact. " + citeTail;
     }
 
@@ -601,9 +607,15 @@
       sectionFocusRule: sectionFocusRule,
       expandIntroMin: expandIntroMin,
       expandIntroMax: expandIntroMax,
+      expandMethodsMin: expandMethodsMin,
+      expandMethodsMax: expandMethodsMax,
+      expandResultsMin: expandResultsMin,
+      expandResultsMax: expandResultsMax,
       expandDiscMin: expandDiscMin,
       expandDiscMax: expandDiscMax,
       expandIntroTrigger: Math.max(100, expandIntroMin),
+      expandMethodsTrigger: Math.max(200, Math.round(expandMethodsMin * 0.72)),
+      expandResultsTrigger: Math.max(200, Math.round(expandResultsMin * 0.72)),
       expandDiscTrigger: Math.max(300, expandDiscMin)
     };
   }

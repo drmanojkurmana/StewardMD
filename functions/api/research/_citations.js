@@ -21,14 +21,36 @@ const CLAIM_STOPWORDS = new Set([
   "reduced", "higher", "lower", "remains", "important", "common", "risk",
   "outcome", "outcomes", "clinical", "rate", "rates", "effect",
   "effects", "reported", "shown", "demonstrated", "evidence", "data",
+  "amongst", "adult", "adults", "opd", "ward", "wards", "attending", "outpatient",
+  "inpatient", "hospital", "tertiary", "centre", "center", "clinic", "clinics",
+  "department", "medicine", "defined", "association", "correlation", "relationship",
+  "whether", "evaluate", "evaluating", "assess", "assessing", "determine", "compare",
+  "comparing", "versus", "predictors", "predictor", "role", "using", "based", "type",
 ]);
+
+const QUERY_EXPANSIONS = {
+  nlr: "neutrophil lymphocyte ratio",
+  uacr: "albuminuria",
+  t2dm: "type 2 diabetes",
+  t2d: "type 2 diabetes",
+  dm: "diabetes",
+  aki: "acute kidney injury",
+  ckd: "chronic kidney disease",
+  hf: "heart failure",
+  ami: "myocardial infarction",
+  cad: "coronary artery disease",
+  copd: "chronic obstructive pulmonary disease",
+  crp: "C-reactive protein",
+  esr: "erythrocyte sedimentation rate",
+  hba1c: "HbA1c",
+};
 
 function cleanStr(v, max) {
   const s = String(v == null ? "" : v).replace(/[\u2013\u2014]/g, "-").replace(/\s+/g, " ").trim();
   return max ? s.slice(0, max) : s;
 }
 
-export function extractPubmedQueryFromClaim(claim, fallbackTopic) {
+function collectQueryTerms(claim, fallbackTopic, limitTerms) {
   const src = cleanStr(claim, 600).replace(/\{\{run:[^}]+\}\}|\[@[^\]]+\]|\\cite\{[^}]+\}/g, " ");
   const words = src
     .replace(/[^A-Za-z0-9\s-]/g, " ")
@@ -42,17 +64,41 @@ export function extractPubmedQueryFromClaim(claim, fallbackTopic) {
     if (seen.has(low)) continue;
     seen.add(low);
     picked.push(w);
-    if (picked.length >= 6) break;
+    if (picked.length >= (limitTerms || 4)) break;
   }
   const topicWords = cleanStr(fallbackTopic, 200)
     .replace(/[^A-Za-z0-9\s-]/g, " ")
     .split(/\s+/)
-    .filter((w) => w.length >= 3 && !CLAIM_STOPWORDS.has(w.toLowerCase()) && !seen.has(w.toLowerCase()));
+    .filter((w) => w.length >= 3 && !/^\d+$/.test(w) && !CLAIM_STOPWORDS.has(w.toLowerCase()) && !seen.has(w.toLowerCase()));
   for (const w of topicWords) {
-    if (picked.length >= 7) break;
+    if (picked.length >= (limitTerms || 4) + 1) break;
+    seen.add(w.toLowerCase());
     picked.push(w);
   }
-  return picked.join(" ").trim();
+  return picked;
+}
+
+export function extractPubmedQueryFromClaim(claim, fallbackTopic) {
+  return collectQueryTerms(claim, fallbackTopic, 4).join(" ").trim();
+}
+
+export function buildPubmedQueryFallbacks(claim, fallbackTopic) {
+  const terms = collectQueryTerms(claim, fallbackTopic, 5);
+  if (!terms.length) return [];
+  const expanded = terms.map((w) => QUERY_EXPANSIONS[w.toLowerCase()] || w);
+  const queries = [];
+  const seenQ = new Set();
+  const addQ = (q) => {
+    const cleanQ = String(q || "").replace(/\s+/g, " ").trim();
+    if (cleanQ && !seenQ.has(cleanQ.toLowerCase())) {
+      seenQ.add(cleanQ.toLowerCase());
+      queries.push(cleanQ);
+    }
+  };
+  addQ(terms.slice(0, 4).join(" "));
+  addQ(expanded.slice(0, 3).join(" "));
+  if (terms.length >= 3) addQ([expanded[0], expanded[expanded.length - 1]].join(" "));
+  return queries;
 }
 
 export function formatCrossRefAuthor(a) {

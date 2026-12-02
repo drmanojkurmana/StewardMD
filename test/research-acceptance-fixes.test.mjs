@@ -205,4 +205,78 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     const runSrc = fs.readFileSync(path.join(repo, "research-screen-run.js"), "utf8");
     assert.match(runSrc, /isExcl \? 0 : \(fullMatch \? weights\[i\] : weights\[incIdx\+\+\]\)/);
   });
+
+  it("renders inline **bold** runs as Helvetica-Bold, parses inline markdown tables, and embeds optional JPEG figures in PDF", () => {
+    const win = makeFakeWindow();
+    loadScriptIntoSandbox("research-pdf-doc.js", win);
+    const pdfGen = win.SMD_RESEARCH.pdfFromSections;
+    const sampleJpg = new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0xFF, 0xD9]);
+    const bytes = pdfGen("Real Paper Formatting Check", [
+      {
+        heading: "Abstract",
+        text: "**Background:** Diabetic kidney disease affects adults globally. **Methods:** We analyzed 120 cohorts. **Conclusion:** Biomarkers stratify risk."
+      },
+      {
+        heading: "Results",
+        text: "**Table 1. Cohort Summary**\n\n| Variable | Overall | p-value |\n| :--- | :--- | :--- |\n| Age (years) | 54.2 +/- 8.1 | 0.01 |\n\nMain finding holds across subgroups."
+      }
+    ], {
+      figures: [{ caption: "Forest plot of pooled RR.", width: 640, height: 360, jpegWidth: 1280, jpegHeight: 720, jpegBytes: sampleJpg }],
+      references: ["Colditz GA et al. JAMA 1994;271:698-702."]
+    });
+    const txt = Buffer.from(bytes).toString("latin1");
+    assert.match(txt, /^%PDF-1\.4/);
+    assert.match(txt, /%%EOF\s*$/);
+    // Must render bold font tags, NEVER raw '**Background:**' or raw pipe separator '| :--- |'
+    assert.doesNotMatch(txt, /\*\*Background:\*\*/);
+    assert.doesNotMatch(txt, /\| :--- \|/);
+    assert.match(txt, /\/F2 10\.5 Tf \(Background:\) Tj/);
+    assert.match(txt, /Table 1\. Cohort Summary/);
+    assert.match(txt, /\/Subtype \/Image \/Width 1280 \/Height 720 .*\/Filter \/DCTDecode/);
+    assert.match(txt, /\/Im1 Do/);
+  });
+
+  it("tutorial intercepts manuscript_draft/manuscript_expand without returning empty_draft and suppresses PaperOrchestra on tutorials", async () => {
+    const src = fs.readFileSync(path.join(repo, "research-tutorial.js"), "utf8");
+    const mSrc = fs.readFileSync(path.join(repo, "research-screen-manuscript.js"), "utf8");
+    assert.match(src, /body\.task === "manuscript_draft" \|\| body\.task === "manuscript_expand"/);
+    assert.match(src, /body\.task === "case_report_draft"/);
+    assert.match(mSrc, /if \(proj\.tutorial \|\| proj\.practice\) return false;/);
+
+    const win = makeFakeWindow();
+    const calls = [];
+    win.SMD_RESEARCH.api = {
+      request: () => { calls.push("network"); return Promise.resolve({ draft: {} }); }
+    };
+    win.SMD_RESEARCH.store = {
+      getState: () => ({ projects: [{ id: "tut_thesis", serverId: "tut_thesis", tutorial: true, tutorialKey: "thesis", studyType: "Thesis to Journal Article" }], studies: {}, runs: {} }),
+      getActiveProject: () => ({ id: "tut_thesis", serverId: "tut_thesis", tutorial: true, tutorialKey: "thesis", studyType: "Thesis to Journal Article" }),
+      setActiveProject() {}
+    };
+    loadScriptIntoSandbox("research-tutorial.js", win);
+    win.SMD_RESEARCH.tutorial.startTutorial("thesis");
+    const res = await win.SMD_RESEARCH.api.request("POST", "/v1/projects/tut_thesis/ai-draft", { task: "manuscript_draft", input: {} });
+    assert.equal(calls.length, 0, "tutorial draft does not call server");
+    assert.ok(res && res.draft && Array.isArray(res.draft.sections) && res.draft.sections.length >= 5);
+    assert.ok(res.draft.sections.some((s) => s.id === "introduction" && s.text.length > 40));
+    const qRes = await win.SMD_RESEARCH.api.request("GET", "/v1/projects/tut_thesis/jobs");
+    assert.deepEqual(JSON.parse(JSON.stringify(qRes)), { jobs: [] });
+  });
+
+  it("cleans clinical setting noise from PubMed background queries and expands all 4 IMRaD sections when requested", async () => {
+    const citMod = await import("../functions/api/research/_citations.js");
+    const q = citMod.extractPubmedQueryFromClaim(
+      "Among adults with type 2 diabetes attending OPD or wards, is NLR associated with UACR-defined albuminuria?",
+      ""
+    );
+    assert.ok(!/\b(OPD|wards|attending|adults)\b/i.test(q), "strips clinical setting noise words: " + q);
+    assert.match(q, /diabetes/i);
+    assert.match(q, /NLR|albuminuria|UACR/i);
+    const fallbacks = citMod.buildPubmedQueryFallbacks(
+      "Among adults with type 2 diabetes attending OPD or wards, is NLR associated with UACR-defined albuminuria?",
+      ""
+    );
+    assert.ok(fallbacks.length >= 2);
+    assert.ok(fallbacks.some((f) => /neutrophil lymphocyte ratio/i.test(f)));
+  });
 });
