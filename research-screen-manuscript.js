@@ -2878,6 +2878,7 @@
 
   function isSrProjectForPo(proj) {
     if (!proj) return true;
+    if (proj.tutorial || proj.practice) return false;
     var stLow = String(proj.studyType || proj.study_type || proj.design || "").toLowerCase();
     if (!stLow) return true;
     if (/systematic|meta[-_\s]?anal|review|synthes/i.test(stLow)) return true;
@@ -3454,25 +3455,36 @@
         };
         if (input.journalId) expInput.journalId = input.journalId;
         if (input.articleType) expInput.articleType = input.articleType;
+        if (input.notes) expInput.notes = input.notes;
+        if (input.plan) expInput.plan = input.plan;
+        if (input.protocol) expInput.protocol = input.protocol;
+        if (input.iec) expInput.iec = input.iec;
+        if (input.ctri) expInput.ctri = input.ctri;
+        if (input.randomise) expInput.randomise = input.randomise;
+        if (input.consort) expInput.consort = input.consort;
+        if (input.strobe) expInput.strobe = input.strobe;
+        if (d.expandTargets) expInput.expandTargets = d.expandTargets;
         if (input.datasetSource) expInput.datasetSource = input.datasetSource;
         if (input.masterchart) expInput.masterchart = input.masterchart;
         if (input.grade) expInput.grade = input.grade;
         if (Array.isArray(d.backgroundRefs) && d.backgroundRefs.length) expInput.backgroundRefs = d.backgroundRefs;
+        else expInput.fetchBackgroundRefs = true;
         return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
           task: "manuscript_expand",
           input: expInput
         }).then(function (expRes) {
           var ed = expRes && (expRes.draft || expRes);
           var eSecs = (ed && Array.isArray(ed.sections)) ? ed.sections : [];
+          var HMAP = { introduction: "Introduction", methods: "Methods", results: "Results", discussion: "Discussion" };
           for (var ei = 0; ei < eSecs.length; ei++) {
             var es = eSecs[ei];
             if (!es || !es.id || typeof es.text !== "string") continue;
             var eid = String(es.id).toLowerCase();
-            if (eid !== "introduction" && eid !== "discussion") continue;
+            if (eid !== "introduction" && eid !== "methods" && eid !== "results" && eid !== "discussion") continue;
             if (secMap[eid]) {
               if (wordCount(es.text) > wordCount(secMap[eid].text)) secMap[eid].text = es.text;
             } else {
-              secs.push({ id: eid, heading: es.heading || (eid === "introduction" ? "Introduction" : "Discussion"), text: es.text });
+              secs.push({ id: eid, heading: es.heading || HMAP[eid] || "Discussion", text: es.text });
             }
           }
           var curRefs = Array.isArray(d.references) ? d.references.slice() : [];
@@ -5514,15 +5526,45 @@
     return zipStore(zipEntries);
   }
 
+  function canvasJpegPayload(canvas) {
+    try {
+      if (!canvas || !D || typeof canvas.toDataURL !== "function" || typeof G.atob !== "function") return null;
+      var jc = D.createElement("canvas");
+      jc.width = canvas.width;
+      jc.height = canvas.height;
+      var jctx = jc && jc.getContext ? jc.getContext("2d") : null;
+      if (!jctx) return null;
+      jctx.fillStyle = "#ffffff";
+      jctx.fillRect(0, 0, jc.width, jc.height);
+      jctx.drawImage(canvas, 0, 0);
+      var url = jc.toDataURL("image/jpeg", 0.9);
+      if (!/^data:image\/jpeg;base64,/i.test(url)) return null;
+      var b64 = url.split(",")[1] || "";
+      var bin = G.atob(b64), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr.length ? { jpegBytes: arr, jpegWidth: jc.width, jpegHeight: jc.height } : null;
+    } catch (e) { return null; }
+  }
+
   function canvasToPngBytes(canvas, w, h, resolve, reject) {
+    var jpg = canvasJpegPayload(canvas);
+    function finish(bytes) {
+      var out = { bytes: bytes, width: w, height: h };
+      if (jpg) {
+        out.jpegBytes = jpg.jpegBytes;
+        out.jpegWidth = jpg.jpegWidth;
+        out.jpegHeight = jpg.jpegHeight;
+      }
+      resolve(out);
+    }
     if (canvas.toBlob) {
       canvas.toBlob(function (blob) {
         if (!blob) { reject(new Error("PNG blob empty")); return; }
         if (blob.arrayBuffer) {
-          blob.arrayBuffer().then(function (ab) { resolve({ bytes: new Uint8Array(ab), width: w, height: h }); }, reject);
+          blob.arrayBuffer().then(function (ab) { finish(new Uint8Array(ab)); }, reject);
         } else if (typeof G.FileReader === "function") {
           var fr = new G.FileReader();
-          fr.onload = function () { resolve({ bytes: new Uint8Array(fr.result), width: w, height: h }); };
+          fr.onload = function () { finish(new Uint8Array(fr.result)); };
           fr.onerror = function () { reject(fr.error || new Error("PNG read failed")); };
           fr.readAsArrayBuffer(blob);
         } else {
@@ -5534,7 +5576,7 @@
         var b64 = String(canvas.toDataURL("image/png")).split(",")[1] || "";
         var bin = G.atob(b64), arr = new Uint8Array(bin.length);
         for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        resolve({ bytes: arr, width: w, height: h });
+        finish(arr);
       } catch (e) { reject(e); }
     }
   }
@@ -6339,6 +6381,9 @@
               bytes: png.bytes,
               width: png.width,
               height: png.height,
+              jpegBytes: png.jpegBytes || null,
+              jpegWidth: png.jpegWidth || 0,
+              jpegHeight: png.jpegHeight || 0,
               caption: item.caption || ""
             };
           })
@@ -6373,7 +6418,16 @@
           jobs.push(
             withTimeout(dataUrlToPngBytes(val.dataUrl, val.width, val.height), 4000, null).then(function (png) {
               if (!png || !png.bytes || !png.bytes.length) return null;
-              return { id: (rec && rec.id) || ("img_" + (idx + 1)), bytes: png.bytes, width: png.width, height: png.height, caption: cap };
+              return {
+                id: (rec && rec.id) || ("img_" + (idx + 1)),
+                bytes: png.bytes,
+                width: png.width,
+                height: png.height,
+                jpegBytes: png.jpegBytes || null,
+                jpegWidth: png.jpegWidth || 0,
+                jpegHeight: png.jpegHeight || 0,
+                caption: cap
+              };
             })
           );
         })(list[i], i);
@@ -6581,6 +6635,22 @@
         if (rLine) refsOut.push(rLine.replace(/^\d+\.\s+/, ""));
       }
     }
+    var inlineTableCaps = [];
+    for (var sci = 0; sci < secList.length; sci++) {
+      var stxt = String((secList[sci] && secList[sci].text) || "");
+      if (/\n\|[^\n]+\|\n\s*\|[:\s-]+\|/.test("\n" + stxt)) {
+        var cm = stxt.match(/Table\s+1\b[^\n]*/i);
+        inlineTableCaps.push(cm ? cm[0].toLowerCase() : "baseline characteristics");
+      }
+    }
+    var filteredExtrasTables = [];
+    var rawExtraTbls = extras.tables || [];
+    for (var eti = 0; eti < rawExtraTbls.length; eti++) {
+      var et = rawExtraTbls[eti];
+      var etCap = String((et && et.caption) || "").toLowerCase();
+      var isDupInlineT1 = inlineTableCaps.length > 0 && eti === 0 && (/baseline characteristics/.test(etCap) || /table\s*1\b/.test(etCap) || !etCap);
+      if (!isDupInlineT1) filteredExtrasTables.push(et);
+    }
     var subParts = [];
     if (man && man.authors && man.authors.length) {
       var hum = man.authors.filter(function (a) { return !isAiAuthorName(a); });
@@ -6589,7 +6659,7 @@
     if (man && man.affiliations) subParts.push(man.affiliations);
     return pdfGen(effectiveManTitle(man) || (man && man.title) || "Manuscript", secList, {
       subtitle: subParts.join(" | "),
-      tables: extras.tables || [],
+      tables: filteredExtrasTables,
       figures: extras.figures || [],
       references: refsOut,
       disclosure: aiDisclosureText(man && man.ai)

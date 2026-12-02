@@ -387,12 +387,12 @@
       exampleBlurb: "Convert a full 80-page MD/MS thesis into a crisp 3,000-word journal article with verified tables & citations.",
       firstScreen: "thesis",
       manuscriptSections: [
-        { id: "abstract", heading: "Abstract", level: 1, text: "Background: Converting thesis dissertations into concise peer-reviewed manuscripts amplifies clinical impact. Methods: We conducted an observational cross-sectional evaluation of 120 adults with type 2 diabetes. Results: Retinopathy prevalence was 31.7% (38/120), driven by diabetes duration (OR 1.42) and elevated HbA1c (8.4%). Conclusion: Early fundus screening catches preventable vision loss." },
-        { id: "introduction", heading: "Introduction", level: 1, text: "Diabetic retinopathy remains a leading preventable cause of adult blindness, yet thesis findings rarely reach indexed journals promptly." },
-        { id: "methods", heading: "Methods", level: 1, text: "We condensed our cross-sectional university thesis of 120 adults with type 2 diabetes into IMRaD sections while verifying every table statistic." },
-        { id: "results", heading: "Results", level: 1, text: "Mean age was 54.2 years across 120 participants; retinopathy prevalence was 31.7% (38/120), mean HbA1c 8.4%, and diabetes duration OR 1.42 in Table 7." },
-        { id: "discussion", heading: "Discussion", level: 1, text: "Routine annual retinal photography should prioritize patients exceeding 5 years of diabetes duration." },
-        { id: "conclusion", heading: "Conclusion", level: 1, text: "Structured annual retinal screening in patients with diabetes duration exceeding 5 years helps identify sight-threatening disease early." }
+        { id: "abstract", heading: "Abstract", level: 1, text: "**Background:** Converting postgraduate thesis dissertations into concise peer-reviewed manuscripts amplifies clinical impact and prevents loss of completed institutional evidence. **Methods:** We conducted a hospital-based cross-sectional evaluation of 120 adults with type 2 diabetes mellitus undergoing dilated fundus examination and standardized clinical-biochemical profiling. **Results:** Overall diabetic retinopathy prevalence was 31.7% (38/120). On multivariable logistic regression, longer diabetes duration (OR 1.42 per year) and elevated HbA1c (mean 8.4%) independently predicted sight-threatening retinopathy (Table 7). **Conclusion:** Early structured retinal screening should prioritize patients exceeding 5 years of diabetes duration or suboptimal glycemic control." },
+        { id: "introduction", heading: "Introduction", level: 1, text: "Diabetic retinopathy remains a leading preventable cause of visual impairment among working-age adults worldwide, yet a substantial proportion of postgraduate MD and MS theses remain unpublished in university repositories after graduation.\n\nReformatting a comprehensive 80-page dissertation for a peer-reviewed journal such as the Indian Journal of Medical Research requires preserving protocol rigor, tightening background rationale, removing redundant university literature tables, and auditing every reported proportion and regression estimate against source tables [@colditz1994]." },
+        { id: "methods", heading: "Methods", level: 1, text: "**Study design and setting.** We condensed an observational cross-sectional postgraduate thesis of 120 consecutive adults with type 2 diabetes evaluated in the Ophthalmology and Medicine clinics following STROBE reporting standards.\n\n**Variables and statistical analysis.** Demographic characteristics, diabetes duration, blood pressure, fasting plasma glucose, and HbA1c were abstracted from verified case records. Binary retinopathy status was compared across groups and modeled using multivariable logistic regression, reporting odds ratios with 95% confidence intervals as verified in Table 7." },
+        { id: "results", heading: "Results", level: 1, text: "**Participant characteristics.** Across 120 enrolled adults with type 2 diabetes, mean age was 54.2 years.\n\n**Primary outcome and predictors.** Overall diabetic retinopathy prevalence was 31.7% (38/120), with mean HbA1c 8.4% among affected participants and diabetes duration independently associated with retinopathy (OR 1.42 in Table 7)." },
+        { id: "discussion", heading: "Discussion", level: 1, text: "**Key findings and clinical relevance.** Nearly one in three evaluated adults demonstrated diabetic retinopathy, underscoring the yield of targeted retinal screening in routine medicine and diabetes outpatient clinics.\n\n**Implications and limitations.** Routine annual retinal photography should prioritize patients exceeding 5 years of diabetes duration or elevated HbA1c [@colditz1994]. Single-center cross-sectional ascertainment limits causal inference and warrants longitudinal validation." },
+        { id: "conclusion", heading: "Conclusion", level: 1, text: "Structured annual retinal screening in patients with diabetes duration exceeding 5 years helps identify sight-threatening disease early while demonstrating how postgraduate thesis data can transition cleanly into journal-ready IMRaD reporting." }
       ]
     }
   ];
@@ -1002,7 +1002,115 @@
             costInr: 0
           });
         }
+        if (body && (body.task === "manuscript_draft" || body.task === "manuscript_expand")) {
+          var mInp = (body && body.input) || {};
+          var secFilter = mInp.sectionId ? String(mInp.sectionId).toLowerCase() : "";
+          var baseSecs = ex.manuscriptSections ? JSON.parse(JSON.stringify(ex.manuscriptSections)) : [];
+          var outSecs = [];
+          for (var msi = 0; msi < baseSecs.length; msi++) {
+            var bs = baseSecs[msi];
+            if (!bs || !bs.id) continue;
+            if (body.task === "manuscript_expand" && bs.id !== "introduction" && bs.id !== "discussion" && bs.id !== "methods" && bs.id !== "results") continue;
+            if (secFilter && String(bs.id).toLowerCase() !== secFilter) continue;
+            outSecs.push(bs);
+          }
+          if (!outSecs.length && secFilter) {
+            outSecs.push({
+              id: secFilter,
+              heading: secFilter.charAt(0).toUpperCase() + secFilter.slice(1),
+              level: 1,
+              text: "Practice tutorial draft for the " + secFilter + " section of " + (ex.fullTitle || ex.shortTitle) + ". In a real project, Ask MaiK expands this section using your protocol, master chart, and verified PubMed citations."
+            });
+          }
+          var tutRefs = (sb.manuscript && Array.isArray(sb.manuscript.references) && sb.manuscript.references.length)
+            ? JSON.parse(JSON.stringify(sb.manuscript.references))
+            : [{ key: "colditz1994", title: "Colditz GA et al. JAMA 1994", citation: "Colditz GA et al. Efficacy of BCG / Observational Methods. JAMA. 1994;271(9):698-702.", doi: "10.1001/jama.1994.03510370074034", pmid: "8309034" }];
+          if (sb.manuscript && Array.isArray(sb.manuscript.sections)) {
+            for (var osi = 0; osi < outSecs.length; osi++) {
+              var foundMs = false;
+              for (var emi = 0; emi < sb.manuscript.sections.length; emi++) {
+                if (sb.manuscript.sections[emi] && sb.manuscript.sections[emi].id === outSecs[osi].id) {
+                  sb.manuscript.sections[emi].text = outSecs[osi].text;
+                  foundMs = true;
+                  break;
+                }
+              }
+              if (!foundMs) sb.manuscript.sections.push(outSecs[osi]);
+            }
+            sb.manuscript.references = tutRefs;
+            saveSandbox(pid, sb);
+          }
+          return Promise.resolve({
+            draft: {
+              title: ex.fullTitle || ex.shortTitle,
+              paperType: ex.key,
+              checklist: ex.checklistId || "strobe",
+              sections: outSecs,
+              keywords: [ex.specialty || "Clinical Medicine", ex.label || "Clinical Study", ex.checklistLabel || "STROBE"],
+              references: tutRefs
+            },
+            model: "tutorial-demo",
+            costInr: 0
+          });
+        }
+        if (body && body.task === "case_report_draft") {
+          var crSecs = {
+            title: ex.fullTitle || ex.shortTitle,
+            keywords: [ex.specialty || "General Medicine", ex.label || "Case Report", "CARE Guideline"],
+            abstract: "",
+            introduction: "",
+            casePresentation: "",
+            timeline: "",
+            discussion: "",
+            conclusion: "",
+            patientPerspective: "",
+            learningPoints: [
+              "Tutorial practice draft follows CARE reporting sequence from clinical presentation to follow-up.",
+              "Start a real project to draft directly from your de-identified patient case notes."
+            ]
+          };
+          var crList = ex.manuscriptSections || [];
+          for (var cri = 0; cri < crList.length; cri++) {
+            var cs = crList[cri];
+            if (cs && cs.id && typeof cs.text === "string" && Object.prototype.hasOwnProperty.call(crSecs, cs.id)) {
+              crSecs[cs.id] = cs.text;
+            }
+          }
+          return Promise.resolve({
+            draft: { sections: crSecs },
+            model: "tutorial-demo",
+            costInr: 0
+          });
+        }
+        if (body && body.task === "polish") {
+          var pIn = (body && body.input) || {};
+          var rawTxt = String(pIn.text || "").trim();
+          return Promise.resolve({
+            draft: { polished: rawTxt, summary: "Tutorial wording check completed." },
+            polished: rawTxt,
+            model: "tutorial-demo",
+            costInr: 0
+          });
+        }
+        if (body && body.task === "humanize") {
+          var hIn = (body && body.input) || {};
+          var hTxt = String(hIn.text || "").trim();
+          return Promise.resolve({
+            draft: { text: hTxt, paragraphs: [{ original: hTxt, humanized: hTxt, changed: false }] },
+            model: "tutorial-demo",
+            costInr: 0
+          });
+        }
         return Promise.resolve({ draft: {}, model: "tutorial-demo", costInr: 0 });
+      }
+
+      /* Background Jobs (keep tutorials clean and never stuck in Queued state) */
+      if (sub.indexOf("/jobs/quote") === 0) {
+        return Promise.resolve({ quoteMt: 0, quoteInr: 0, expectedMinMt: 0, expectedMaxMt: 0 });
+      }
+      if (sub === "/jobs" || sub.indexOf("/jobs?") === 0) {
+        if (meth === "GET") return Promise.resolve({ jobs: [] });
+        return Promise.reject({ code: "tutorial_demo", message: "Use Quick draft (Ask MaiK) for practice in tutorial mode." });
       }
 
       /* Manuscript */
@@ -1531,7 +1639,7 @@
             paperType: "obs",
             journal: { id: "ijmr", name: "Indian Journal of Medical Research", wordLimit: 3500, abstractFormat: "Structured abstract", referenceStyle: "vancouver" },
             pages: [
-              { n: 1, text: "Chapter 1 Introduction. Prevalence of diabetic retinopathy was assessed across 120 adults with type 2 diabetes. Mean age was 54.2 years. Patients exceeding 5 years of diabetes duration were evaluated.", words: [{ t: "Prevalence", x: 20, y: 20 }, { t: "120", x: 80, y: 20 }, { t: "54.2", x: 120, y: 20 }, { t: "5", x: 160, y: 20 }] },
+              { n: 1, text: "Introduction. Prevalence of diabetic retinopathy was assessed across 120 adults with type 2 diabetes. Mean age was 54.2 years. Patients exceeding 5 years of diabetes duration were evaluated.", words: [{ t: "Prevalence", x: 20, y: 20 }, { t: "120", x: 80, y: 20 }, { t: "54.2", x: 120, y: 20 }, { t: "5", x: 160, y: 20 }] },
               { n: 2, text: "Table 7. Logistic regression predictors: retinopathy prevalence 31.7% (38/120), mean HbA1c 8.4%, diabetes duration OR 1.42.", words: [{ t: "Table 7", x: 20, y: 20 }, { t: "31.7%", x: 80, y: 20 }, { t: "38/120", x: 100, y: 20 }, { t: "8.4%", x: 120, y: 20 }, { t: "1.42", x: 160, y: 20 }] }
             ],
             tables: [
