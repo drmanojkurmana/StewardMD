@@ -307,29 +307,43 @@
     curOps.push("0.75 w 0.80 0.84 0.88 RG " + marginL + " " + y.toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + y.toFixed(2) + " l S");
     y -= 18;
 
-    function addHeading(heading, sizePt) {
-      var sz = sizePt || 12;
-      var hLines = wrapLines(heading, contentW, sz, true);
-      ensureSpace(hLines.length * (sz + 4) + 26);
-      y -= 4;
-      for (var i = 0; i < hLines.length; i++) {
-        drawText(marginL, y, hLines[i], "F2", sz, 0.07, 0.11, 0.27);
-        y -= (sz + 4);
+    function addHeading(heading, sizePt, isSubheading) {
+      var sz = sizePt || (isSubheading ? 11.5 : 13.8);
+      var hLines = wrapLines(heading, contentW - (isSubheading ? 0 : 8), sz, true);
+      ensureSpace(hLines.length * (sz + 5) + (isSubheading ? 22 : 30));
+      y -= (isSubheading ? 6 : 10);
+      if (!isSubheading) {
+        var barH = hLines.length * (sz + 4) + 2;
+        curOps.push("0.118 0.251 0.686 rg " + marginL.toFixed(2) + " " + (y - barH + sz + 1).toFixed(2) + " 2.50 " + barH.toFixed(2) + " re f");
       }
-      y -= 2;
+      var tx = isSubheading ? marginL : (marginL + 8);
+      for (var i = 0; i < hLines.length; i++) {
+        if (isSubheading) {
+          drawText(tx, y, hLines[i], "F2", sz, 0.118, 0.251, 0.686);
+        } else {
+          drawText(tx, y, hLines[i], "F2", sz, 0.067, 0.110, 0.267);
+        }
+        y -= (sz + 4.5);
+      }
+      if (!isSubheading) {
+        curOps.push("0.40 w 0.89 0.86 0.80 RG " + marginL + " " + (y + 1).toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + (y + 1).toFixed(2) + " l S");
+        y -= 6;
+      } else {
+        y -= 2;
+      }
     }
 
     function addStyledParagraph(text, indentPt) {
       var ix = indentPt || 0;
       var raw = String(text || "").replace(/\s+/g, " ").trim();
       if (!raw) return;
-      var lines = wrapStyledLine(raw, contentW - ix, 10.5);
+      var lines = wrapStyledLine(raw, contentW - ix, 11);
       for (var i = 0; i < lines.length; i++) {
-        ensureSpace(15);
-        drawStyledLine(marginL + ix, y, lines[i], 10.5, 0.12, 0.16, 0.23);
-        y -= 14.5;
+        ensureSpace(16.5);
+        drawStyledLine(marginL + ix, y, lines[i], 11, 0.10, 0.14, 0.22);
+        y -= 15.8;
       }
-      y -= 5;
+      y -= 7;
     }
 
     var tblCounter = 1;
@@ -426,7 +440,7 @@
         var hm = ln.match(/^#{2,4}\s+(.+)$/);
         if (hm) {
           flushPara();
-          addHeading(hm[1], 10.8);
+          addHeading(hm[1], 11.5, true);
           i++;
           continue;
         }

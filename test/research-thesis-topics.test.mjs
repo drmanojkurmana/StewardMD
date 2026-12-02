@@ -416,3 +416,54 @@ test("checkLiterature falls back to PubMed esearch + esummary when Europe PMC fa
   assert.equal(epmcCalls, 1, "Europe PMC is skipped once marked down in the request");
   assert.equal(ev2.pubmedHits, 2);
 });
+
+test("generateVerifiedTopics preserves relaxed verified topics and skips top-up when deadline is tight", async () => {
+  const calls = [];
+  const strictIntake = sanitizeIntake({
+    course: "MD/MS/DNB resident",
+    speciality: "Neurosurgery",
+    subInterest: "Post Craniotomy",
+    monthlyCases: 30,
+    monthsLeft: 12,
+    resources: { lab: false, imaging: false, followUp: false, statistician: false, funding: "none" },
+  });
+  const candidate = {
+    title: "Serum biomarkers after post craniotomy decompression",
+    searchQuery: "post craniotomy neurosurgery biomarker",
+    gap: "Local neurosurgical outcomes remain poorly quantified.",
+    design: "prospective cohort",
+    population: "Post craniotomy patients",
+    exposure: "Serum CRP level and blood test timing",
+    comparator: "Uncomplicated recovery",
+    outcome: "30-day infection",
+    dataToCollect: ["Serum CRP level", "Blood test timing"],
+    monthsNeeded: 10,
+    sample: { kind: "singleProportion", p: 0.2, precision: 0.08 },
+  };
+  const evOk = {
+    total: 42,
+    last5: 15,
+    india: 2,
+    pmidCheck: "pubmed",
+    pubmedChecked: true,
+    pubmedHits: 2,
+    papers: [
+      { pmid: "39111111", title: "Post craniotomy cohort study" },
+      { pmid: "39222222", title: "Outcomes in neurosurgery decompression" },
+    ],
+  };
+  const tight = await generateVerifiedTopics(strictIntake, {
+    deadlineAt: Date.now() + 2000,
+    uuid: (p) => p + "t",
+    runAi: async (prompt) => {
+      calls.push(prompt);
+      return { text: JSON.stringify({ topics: [candidate] }), model: "m1", costInr: 1, costMt: 10 };
+    },
+    check: async () => evOk,
+  });
+  assert.equal(calls.length, 1, "Pass 2 top-up is skipped when deadline leaves < 6s");
+  assert.equal(tight.passes, 1);
+  assert.equal(tight.topics.length, 0);
+  assert.equal(tight.relaxed.length, 1, "Verified candidate blocked only by optional lab/imaging toggle is preserved in relaxed");
+  assert.equal(tight.relaxed[0].title, candidate.title);
+});

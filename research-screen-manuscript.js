@@ -2649,7 +2649,10 @@
     sendBtn.onclick = function () {
       if (currentBlocked || !tickBox.checked) return;
       sendBtn.disabled = true;
-      if (statusMsg) statusMsg.innerHTML = '<span style="color:var(--rmd-acc);">' + (isSeries ? 'Drafting case series sections with MaiK...' : 'Drafting case report sections with MaiK...') + '</span>';
+      if (statusMsg) {
+        statusMsg.innerHTML = (SMD.orbHtml && SMD.orbHtml(isSeries ? "Drafting Case Series" : "Drafting Case Report", "Verifying PubMed background citations and structuring CARE sections.")) ||
+          ('<span style="color:var(--rmd-acc);">' + (isSeries ? 'Drafting case series sections with MaiK...' : 'Drafting case report sections with MaiK...') + '</span>');
+      }
 
       var body = {
         task: "case_report_draft",
@@ -4241,6 +4244,12 @@
       ' aria-label="' + esc(label + ": " + text) + '">' + esc(text) + '</span>';
   }
 
+  function formatEditorTextSegment(escapedText) {
+    return String(escapedText || "")
+      .replace(/(^|\n)(#{2,4}\s+[^\n]+)/g, '$1<span class="rmd-ed-subhead">$2</span>')
+      .replace(/(^|\n)(\*\*[^*\n]+\*\*|(?:Background|Objective|Objectives|Methods|Results|Conclusions?|Statistical [Aa]nalys[ie]s|Ethics approval(?: and consent[^:]*)?|Funding|Competing interests|Availability of data[^:]*|Authors(?:&#39;|') contributions):)/g, '$1<span class="rmd-ed-lead">$2</span>');
+  }
+
   /* Newlines stay literal text nodes (white-space: pre-wrap) so the
    * serialiser can reproduce the source text byte for byte. */
   function buildEditorHtml(rawText) {
@@ -4251,11 +4260,11 @@
     var parts = [];
     var m;
     while ((m = re.exec(rawText)) !== null) {
-      if (m.index > last) parts.push(esc(rawText.substring(last, m.index)));
+      if (m.index > last) parts.push(formatEditorTextSegment(esc(rawText.substring(last, m.index))));
       parts.push(numSpanHtml(m[0], m[1], m[2]));
       last = re.lastIndex;
     }
-    if (last < rawText.length) parts.push(esc(rawText.substring(last)));
+    if (last < rawText.length) parts.push(formatEditorTextSegment(esc(rawText.substring(last))));
     return parts.join("");
   }
 
@@ -6863,9 +6872,9 @@
       "#researchMD .rmd-manuscript-screen { display: flex; flex-direction: column; flex: 1; height: 100%; min-height: 0; }",
       "#researchMD .rmd-man-topbar { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; flex-shrink: 0; gap: 12px 16px; padding: 16px 20px; border-bottom: 1px solid var(--rmd-line); background: var(--rmd-panel); min-width: 0; }",
       "#researchMD .rmd-man-topbar-info { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex: 1 1 280px; min-width: 0; }",
-      "#researchMD .rmd-man-title { margin: 0; font: 700 17px/1.3 var(--rmd-f); color: var(--rmd-ink); min-width: 0; width: 100%; display: block; overflow: visible; white-space: normal; word-break: break-word; }",
-      "#researchMD .rmd-man-meta { margin: 0; font: 500 13px/1.4 var(--rmd-f); color: var(--rmd-mut); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }",
-      "#researchMD .rmd-man-wordcounts { margin: 0; font: 500 12px/1.35 var(--rmd-f); color: var(--rmd-mut); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }",
+      "#researchMD .rmd-man-title { margin: 0; font: 800 20px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.015em; min-width: 0; width: 100%; display: block; overflow: visible; white-space: normal; word-break: break-word; }",
+      "#researchMD .rmd-man-meta { margin: 0; font: 500 13.5px/1.4 var(--rmd-f); color: var(--rmd-mut); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }",
+      "#researchMD .rmd-man-wordcounts { margin: 0; font: 500 12.5px/1.4 var(--rmd-f); color: var(--rmd-mut); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }",
       "#researchMD .rmd-man-actions { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; flex-wrap: wrap; min-width: 0; max-width: 100%; position: relative; }",
       "#researchMD .rmd-man-actions .rmd-btn { white-space: nowrap; flex-shrink: 0; min-height: 44px; max-width: 100%; }",
       "#researchMD .rmd-man-more-wrap { position: relative; display: inline-flex; }",
@@ -6891,10 +6900,10 @@
       "#researchMD .rmd-man-redraft-note { font: 500 13px/1.4 var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-phone-notice { display: none; font: 400 13px/1.4 var(--rmd-f); color: var(--rmd-mut); padding: 8px 16px; background: var(--rmd-fill); border-bottom: 1px solid var(--rmd-line); margin: 0; }",
       "#researchMD .rmd-approve-list { display: flex; flex-direction: column; gap: 12px; }",
-      "#researchMD .rmd-approve-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }",
+      "#researchMD .rmd-approve-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }",
       "#researchMD .rmd-approve-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
-      "#researchMD .rmd-approve-card-title { margin: 0; font: 600 15px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-approve-card-preview { margin: 0; font: 400 13.5px/1.5 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-approve-card-title { margin: 0; font: 700 17px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-approve-card-preview { margin: 0; font: 400 15px/1.65 var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-approve-card-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }",
       "#researchMD .rmd-approve-card-actions .rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-drafted-by-maik { display: inline-flex; align-items: center; align-self: flex-start; }",
@@ -6919,21 +6928,23 @@
       "#researchMD .rmd-man-left { flex: 0 0 340px; border-right: 1px solid var(--rmd-line); display: flex; flex-direction: column; overflow-y: auto; background: var(--rmd-panel); }",
       "#researchMD .rmd-man-right { flex: 1; overflow-y: auto; padding: 18px 22px 40px; background: var(--rmd-bg); display: flex; flex-direction: column; gap: 16px; }",
       "#researchMD .rmd-section-list { display: flex; flex-direction: column; }",
-      "#researchMD .rmd-section-item { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-bottom: 1px solid var(--rmd-line); cursor: pointer; background: var(--rmd-panel); text-align: left; width: 100%; border-right: 0; border-top: 0; border-left: 0; font: 400 14px var(--rmd-f); color: var(--rmd-ink); touch-action: manipulation; }",
+      "#researchMD .rmd-section-item { display: flex; flex-direction: column; gap: 5px; padding: 14px 18px; border-bottom: 1px solid var(--rmd-line); cursor: pointer; background: var(--rmd-panel); text-align: left; width: 100%; border-right: 0; border-top: 0; border-left: 0; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); touch-action: manipulation; }",
       "#researchMD .rmd-section-item:hover { background: var(--rmd-acc-soft); }",
       "#researchMD .rmd-section-item-active { background: var(--rmd-acc-soft); outline: 2px solid var(--rmd-acc); outline-offset: -2px; }",
       "#researchMD .rmd-section-item-head { display: flex; align-items: center; justify-content: space-between; width: 100%; }",
-      "#researchMD .rmd-section-item-label { font-weight: 600; font-size: 14.5px; }",
-      "#researchMD .rmd-section-item-meta { font-size: 11.5px; color: var(--rmd-mut); display: flex; align-items: center; gap: 6px; }",
-      "#researchMD .rmd-section-item-desc { font-size: 12px; color: var(--rmd-mut); line-height: 1.35; }",
-      "#researchMD .rmd-editor-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }",
-      "#researchMD .rmd-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }",
-      "#researchMD .rmd-editor-title { margin: 0; font: 600 17px var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-editor-sub { font-size: 12px; color: var(--rmd-mut); }",
+      "#researchMD .rmd-section-item-label { font-weight: 700; font-size: 15.5px; color: var(--rmd-ink); }",
+      "#researchMD .rmd-section-item-meta { font-size: 12px; font-weight: 600; color: var(--rmd-mut); display: flex; align-items: center; gap: 6px; }",
+      "#researchMD .rmd-section-item-desc { font-size: 13px; color: var(--rmd-mut); line-height: 1.45; }",
+      "#researchMD .rmd-editor-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-top: 3px solid var(--rmd-acc); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 3px rgba(17, 28, 68, 0.05); }",
+      "#researchMD .rmd-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-editor-title { margin: 0; font: 800 21px/1.3 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.015em; }",
+      "#researchMD .rmd-editor-sub { font-size: 13px; color: var(--rmd-mut); }",
       "#researchMD .rmd-editor-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }",
-      "#researchMD .rmd-man-editor { width: 100%; min-height: 180px; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 12px; font: 400 14px/1.65 var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); white-space: pre-wrap; overflow-wrap: anywhere; outline: none; }",
+      "#researchMD .rmd-man-editor { width: 100%; max-width: 76ch; min-height: 220px; border: 1px solid var(--rmd-line); border-radius: 10px; padding: 18px 20px; font: 400 16px/1.75 var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); white-space: pre-wrap; overflow-wrap: anywhere; outline: none; letter-spacing: -0.003em; }",
       "#researchMD .rmd-man-editor:focus { border-color: var(--rmd-acc); }",
       "#researchMD .rmd-man-editor[contenteditable=\"false\"] { background: var(--rmd-fill); cursor: default; }",
+      "#researchMD .rmd-ed-subhead { display: inline-block; margin-top: 8px; padding-bottom: 2px; border-bottom: 1px solid var(--rmd-acc-soft); font: 700 17.5px/1.4 var(--rmd-f); color: var(--rmd-acc); }",
+      "#researchMD .rmd-ed-lead { font-weight: 700; color: var(--rmd-ink); }",
       "#researchMD .rmd-num { border-bottom: 2px dotted var(--rmd-acc); font-weight: 600; cursor: pointer; padding: 0 1px; border-radius: 2px; }",
       "#researchMD .rmd-num:hover, #researchMD .rmd-num:focus { background: var(--rmd-acc-soft); outline: none; }",
       "#researchMD .rmd-num-pending { color: var(--rmd-warn); border-bottom-color: var(--rmd-warn); font-weight: 500; }",
@@ -7625,7 +7636,7 @@
       }
 
       if (st.polishBusy) {
-        h.push('  <div class="rmd-banner rmd-banner-info" role="status"><span>MaiK is polishing the wording...</span></div>');
+        h.push(SMD.orbHtml ? SMD.orbHtml("Polishing academic prose", "Reviewing clarity while preserving verified numbers and citations.") : '<div class="rmd-banner rmd-banner-info" role="status"><span>MaiK is polishing the wording...</span></div>');
       }
       if (st.polishError) {
         h.push('  ' + p2().errHtml(st.polishError, "polish-retry"));
@@ -7717,7 +7728,7 @@
         h.push('    </div>');
 
         if (st.humanizeBusy) {
-          h.push('    <div class="rmd-banner rmd-banner-info" role="status"><span>Locking numbers, drugs, citations, and result tokens, then removing AI tells...</span></div>');
+          h.push(SMD.orbHtml ? SMD.orbHtml("Humanizing manuscript prose", "Locking numbers, drugs, citations, and result tokens while smoothing phrasing.") : '<div class="rmd-banner rmd-banner-info" role="status"><span>Locking numbers, drugs, citations, and result tokens, then removing AI tells...</span></div>');
         }
         if (st.humanizeError) {
           h.push('    ' + p2().errHtml(st.humanizeError, "humanize-retry"));

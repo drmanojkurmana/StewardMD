@@ -177,12 +177,13 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(secs[20].text, /PENDING/i);
   });
 
-  it("fixes thesis topics singular '1 topic' notice grammar, parallel lit checks, and native 120s timeout", () => {
+  it("fixes thesis topics singular '1 topic' notice grammar, parallel lit checks, and client timeout budget", () => {
     const src = fs.readFileSync(path.join(repo, "functions/api/research/_thesis_topics.js"), "utf8");
     assert.doesNotMatch(src, /"Only " \+ topics\.length \+ " topics passed/);
     assert.match(src, /topics\.length === 1 \? "topic" : "topics"/);
-    assert.match(src, /mapLimit\(candidates,\s*3/);
+    assert.match(src, /mapLimit\(candidates,\s*5/);
     assert.match(src, /Promise\.all\(\[\s*epmc\(/);
+    assert.match(src, /const deadlineAt = Date\.now\(\) \+ 21500/);
     const rSrc = fs.readFileSync(path.join(repo, "research.js"), "utf8");
     assert.match(rSrc, /thesis-topics\(\?:\\\/refine\)\?/);
     assert.match(rSrc, /isLongAiRoute \? 90000 : 30000/);
@@ -230,7 +231,7 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     // Must render bold font tags, NEVER raw '**Background:**' or raw pipe separator '| :--- |'
     assert.doesNotMatch(txt, /\*\*Background:\*\*/);
     assert.doesNotMatch(txt, /\| :--- \|/);
-    assert.match(txt, /\/F2 10\.5 Tf \(Background:\) Tj/);
+    assert.match(txt, /\/F2 11 Tf \(Background:\) Tj/);
     assert.match(txt, /Table 1\. Cohort Summary/);
     assert.match(txt, /\/Subtype \/Image \/Width 1280 \/Height 720 .*\/Filter \/DCTDecode/);
     assert.match(txt, /\/Im1 Do/);
@@ -326,5 +327,36 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(manSrc, /software:\s*"ResearchMD \(MaiKnowledge LLP, India\)"/);
     assert.match(manSrc, /fetchBackgroundRefs:\s*true/);
     assert.doesNotMatch(manSrc.slice(manSrc.indexOf("function buildPdfBytesFromManuscript"), manSrc.indexOf("function exportDocx")), /disclosure:\s*aiDisclosureText/);
+  });
+
+  it("provides animated orbital waiting indicators and readable heading/study hierarchy across ResearchMD screens", () => {
+    const rSrc = fs.readFileSync(path.join(repo, "research.js"), "utf8");
+    const tSrc = fs.readFileSync(path.join(repo, "research-screen-topic.js"), "utf8");
+    const fSrc = fs.readFileSync(path.join(repo, "research-screen-find.js"), "utf8");
+    const sSrc = fs.readFileSync(path.join(repo, "research-screen-search.js"), "utf8");
+    const pSrc = fs.readFileSync(path.join(repo, "research-screen-protocol.js"), "utf8");
+    const mSrc = fs.readFileSync(path.join(repo, "research-screen-manuscript.js"), "utf8");
+    assert.match(rSrc, /function orbHtml\(label, sublabel, steps\)/);
+    assert.match(rSrc, /rmd-orb-loader/);
+    assert.match(rSrc, /rmd-shimmer-track/);
+    assert.match(rSrc, /font:\s*15\.5px\/1\.6 var\(--rmd-f\)/);
+    assert.match(tSrc, /Researching & finding the best topics for you/);
+    assert.match(tSrc, /rmdTopicSnakeSlot/);
+    assert.match(tSrc, /fetchEuropePmcFallback/);
+    assert.match(tSrc, /connect-agent-snake\.js/);
+    assert.match(fSrc, /Searching PubMed and Europe PMC/);
+    assert.match(sSrc, /Searching " \+ db\.label/);
+    assert.match(pSrc, /rmd-proto-sec-card/);
+    assert.match(mSrc, /formatEditorTextSegment/);
+  });
+
+  it("supports ResearchMD blue-cream theme and tapered animated Snake rendering in connect-agent-snake.js", () => {
+    const snakeSrc = fs.readFileSync(path.join(repo, "connect-agent-snake.js"), "utf8");
+    assert.doesNotMatch(snakeSrc, /[\u2014\u2013]/);
+    assert.doesNotMatch(snakeSrc, /\b(const|let)\s+[A-Za-z_$]/);
+    assert.doesNotMatch(snakeSrc, /=>/);
+    assert.match(snakeSrc, /research:\s*\{/);
+    assert.match(snakeSrc, /requestAnimationFrame/);
+    assert.match(snakeSrc, /window\.SMD_SNAKE\s*=/);
   });
 });

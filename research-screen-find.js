@@ -238,6 +238,11 @@
     if (state.searchError) {
       h.push('  <div class="rmd-banner rmd-banner-error" role="alert"><strong>' + esc(state.searchError) + '</strong></div>');
     }
+    if (state.searching) {
+      var waitHtml = (SMD.orbHtml && SMD.orbHtml("Searching PubMed and Europe PMC", "Matching titles, PMIDs, DOIs, and full-text availability.")) ||
+        ((SMD.p2 && SMD.p2.loadingHtml) ? SMD.p2.loadingHtml("Searching PubMed and Europe PMC") : '<div class="rmd-loading">Searching&#8230;</div>');
+      h.push(waitHtml);
+    }
     if (state.searched && !state.results.length && !state.searching) {
       h.push('  <div class="rmd-find-empty">No papers found. Try different words, or add the study manually.</div>');
     }
