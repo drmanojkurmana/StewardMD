@@ -298,7 +298,10 @@
       // sentence boundaries: terminator + space + capital/digit/quote; abbreviations like "e.g." stay whole
       var parts = [], start = 0;
       for (var i = 1; i < body.length - 1; i++) {
-        if (/[.!?]/.test(body[i]) && /\s/.test(body[i + 1]) && i + 2 < body.length && /[A-Z0-9"(]/.test(body[i + 2]) &&
+        // "2. 5-3. 5" is a decimal a small model spaced out, not two sentences (phone 2026-12-02:
+        // the INR 2.5-3.5 range was shown as "target INR is 2." plus "5-3." and "5.").
+        var decimalGap = body[i] === "." && /\d/.test(body[i - 1]) && body[i + 1] === " " && /\d/.test(body[i + 2] || "");
+        if (/[.!?]/.test(body[i]) && /\s/.test(body[i + 1]) && i + 2 < body.length && /[A-Z0-9"(]/.test(body[i + 2]) && !decimalGap &&
             !/\b(?:e\.g|i\.e|vs|etc|approx|dr|mr|mrs|no|ca)$/i.test(body.slice(Math.max(0, i - 6), i))) {
           parts.push(body.slice(start, i + 1)); start = i + 1;
         }
