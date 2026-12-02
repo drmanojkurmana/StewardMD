@@ -155,6 +155,7 @@
   var filterStatus = "all"; // "all", "verified", "unverified"
   var currentInputType = "rawCounts"; // "rawCounts", "rawMeans", "reported", "generic"
   var formError = null;
+  var pendingPrefill = null;
 
   function detectInputType(measure, inputs) {
     if (!inputs) return "rawCounts";
@@ -286,10 +287,12 @@
     h.push('      </div>');
 
     if (!studies.length) {
-      h.push('      <div class="rmd-empty-pane">');
-      h.push('        <p>No studies match the selected filter.</p>');
-      h.push('        <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="find-studies">Find and add studies</button>');
-      h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="add-study">Add manually</button>');
+      h.push('      <div class="rmd-empty-pane rmd-empty-pane-left">');
+      h.push('        <p>' + (allStudies.length ? 'No studies match the selected filter.' : 'No studies added to this review yet.') + '</p>');
+      h.push('        <div class="rmd-empty-pane-actions">');
+      h.push('          <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="find-studies">Find and add studies</button>');
+      h.push('          <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="add-study">Add manually</button>');
+      h.push('        </div>');
       h.push('      </div>');
     } else {
       h.push('      <div class="rmd-studies-list" role="list">');
@@ -334,8 +337,22 @@
       h.push(renderStudyForm(viewMode === "edit" ? activeStudy : null));
     } else if (activeStudy) {
       h.push(renderStudyDetail(activeStudy));
+    } else if (!allStudies.length) {
+      h.push('      <div class="rmd-studies-welcome-card">');
+      h.push('        <h3>Build your included studies table</h3>');
+      h.push('        <p>Add each paper with quantitative outcomes so ResearchMD can run meta-analysis, forest plots, and verified manuscript tables.</p>');
+      h.push('        <ol class="rmd-studies-welcome-steps">');
+      h.push('          <li><strong>Find and add studies:</strong> Search PubMed and Europe PMC or paste a study link or DOI.</li>');
+      h.push('          <li><strong>Read open-access or local PDFs:</strong> Extract 2x2 counts, means/SD, or HRs directly on this device.</li>');
+      h.push('          <li><strong>Verify at least 2 studies:</strong> Confirm numbers match the source quote to unlock Run Meta-Analysis.</li>');
+      h.push('        </ol>');
+      h.push('        <div class="rmd-studies-welcome-actions">');
+      h.push('          <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="find-studies">Find and add studies</button>');
+      h.push('          <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="add-study">Add study manually</button>');
+      h.push('        </div>');
+      h.push('      </div>');
     } else {
-      h.push('      <div class="rmd-empty-pane"><p>Select a study to view details, or add a new study.</p></div>');
+      h.push('      <div class="rmd-empty-pane"><p>Select a study from the list to inspect its numbers, source quote, and verification status.</p></div>');
     }
     h.push('    </div>');
 
@@ -459,9 +476,12 @@
 
   function renderStudyForm(study) {
     var isEdit = !!study;
-    var measure = study ? study.measure : "RR";
-    var inputs = study ? study.inputs : {};
-    var locator = study ? (study.locator || {}) : {};
+    var pf = (!isEdit && pendingPrefill) ? pendingPrefill : null;
+    if (pf) pendingPrefill = null;
+    var seed = study || pf || null;
+    var measure = (seed && seed.measure) ? seed.measure : "RR";
+    var inputs = (seed && seed.inputs) ? seed.inputs : {};
+    var locator = seed ? (seed.locator || {}) : {};
     var inType = detectInputType(measure, inputs);
     currentInputType = inType;
 
@@ -483,7 +503,7 @@
 
     h.push('    <div class="rmd-field">');
     h.push('      <label for="rmd_st_label">Study label (first author and year) <span class="rmd-req">*</span></label>');
-    h.push('      <input type="text" id="rmd_st_label" required placeholder="e.g. Aronson 1948" value="' + esc(study ? study.label : '') + '">');
+    h.push('      <input type="text" id="rmd_st_label" required placeholder="e.g. Aronson 1948" value="' + esc(seed ? (seed.label || '') : '') + '">');
     h.push('    </div>');
 
     h.push('    <div class="rmd-form-row">');
@@ -534,7 +554,7 @@
 
     h.push('      <div class="rmd-field">');
     h.push('        <label for="rmd_st_quote">Exact quote (the sentence from the paper with the numbers)</label>');
-    h.push('        <textarea id="rmd_st_quote" rows="2" placeholder="e.g. At 10 years, 4 cases occurred in the vaccinated group (n=123)...">' + esc(study ? (study.quote || locator.quote) : '') + '</textarea>');
+    h.push('        <textarea id="rmd_st_quote" rows="2" placeholder="e.g. At 10 years, 4 cases occurred in the vaccinated group (n=123)...">' + esc(seed ? (seed.quote || locator.quote || '') : '') + '</textarea>');
     h.push('        <span class="rmd-field-hint">Quote the exact sentence or table cell to allow source auditing.</span>');
     h.push('      </div>');
     h.push('    </div>');
@@ -1004,9 +1024,19 @@
     if (SMD.navigate) SMD.navigate("studies");
   }
 
+  function openNewStudy(prefill) {
+    if (SMD.find && SMD.find.close) SMD.find.close();
+    pendingPrefill = prefill || null;
+    editingStudyId = null;
+    viewMode = "new";
+    formError = null;
+    if (SMD.navigate) SMD.navigate("studies");
+  }
+
   SMD.screens.studies = {
     render: renderStudies,
     editStudy: editStudy,
+    openNewStudy: openNewStudy,
     hydrateRetractions: hydrateStudyRetractions
   };
 

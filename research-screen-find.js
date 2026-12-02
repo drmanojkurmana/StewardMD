@@ -344,21 +344,47 @@
 
   function renderProgressRow(p, i, done) {
     var h = [];
+    var isReading = p.status === "reading" || p.extracting;
     h.push('<div class="rmd-find-progress">');
-    h.push('  <span class="rmd-find-dot ' + esc(p.status) + '"></span>');
+    if (isReading) {
+      h.push('  <span class="rmd-orb-loader rmd-orb-sm" aria-hidden="true"><span></span></span>');
+    } else {
+      h.push('  <span class="rmd-find-dot ' + esc(p.status) + '"></span>');
+    }
     h.push('  <div class="rmd-find-ptext">');
     h.push('    <div class="rmd-find-ptitle">' + escSrc(p.item.title || "Untitled paper") + '</div>');
     h.push('    <div class="rmd-find-pstatus">' + esc(p.text) + '</div>');
+    if (done && p.status === "pdf_sent") {
+      h.push('    <div class="rmd-find-btnrow">');
+      if (p.pdfText) {
+        h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-find-extract-pdf="' + i + '"' + (p.extracting ? ' disabled' : '') + '>' + (p.extracting ? 'Extracting numbers...' : 'Extract numbers') + '</button>');
+      }
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-find-open-extract="' + i + '">Open Extract</button>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-find-add-manual="' + i + '">Add to studies</button>');
+      h.push('    </div>');
+    }
     if (done && p.status === "needs_pdf") {
       var privLine = onDeviceOcrOn() ? ((G && G.SMD_RMD_JOBS && G.SMD_RMD_JOBS.DEVICE_PRIVACY_LINE) || "Runs on this device. Your PDFs and patient data are read here and never uploaded. Works offline.") : "";
       h.push('    <div class="rmd-find-btnrow">');
       h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-find-upload="' + i + '">Upload PDF</button>');
+      if (p.oaPdfUrl) {
+        h.push('      <a class="rmd-btn rmd-btn-subtle rmd-btn-sm" href="' + esc(p.oaPdfUrl) + '" target="_blank" rel="noopener">Open free PDF</a>');
+      }
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-find-add-manual="' + i + '">Add to studies</button>');
       h.push('      <input type="file" accept="application/pdf" class="rmd-find-file" data-find-file="' + i + '" />');
       h.push('    </div>');
       if (privLine) h.push('    <div class="rmd-find-privacy" style="font-size:11px;opacity:0.8;margin-top:4px;">' + esc(privLine) + '</div>');
     }
     if (done && p.status === "failed") {
-      h.push('    <div class="rmd-find-btnrow"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-find-retry="' + i + '">Try again</button></div>');
+      h.push('    <div class="rmd-find-btnrow">');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-find-retry="' + i + '">Try again</button>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-find-upload="' + i + '">Upload PDF</button>');
+      if (p.oaPdfUrl) {
+        h.push('      <a class="rmd-btn rmd-btn-subtle rmd-btn-sm" href="' + esc(p.oaPdfUrl) + '" target="_blank" rel="noopener">Open free PDF</a>');
+      }
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-find-add-manual="' + i + '">Add to studies</button>');
+      h.push('      <input type="file" accept="application/pdf" class="rmd-find-file" data-find-file="' + i + '" />');
+      h.push('    </div>');
     }
     h.push('  </div>');
     h.push('</div>');
@@ -497,6 +523,27 @@
         retryItem(idx);
       };
     }
+    var extPdfs = el.querySelectorAll('[data-find-extract-pdf]');
+    for (var ep = 0; ep < extPdfs.length; ep++) {
+      extPdfs[ep].onclick = function () {
+        var idx = parseInt(this.getAttribute("data-find-extract-pdf"), 10);
+        extractFromPdfRow(idx);
+      };
+    }
+    var openExts = el.querySelectorAll('[data-find-open-extract]');
+    for (var oe = 0; oe < openExts.length; oe++) {
+      openExts[oe].onclick = function () {
+        close();
+        if (SMD.navigate) SMD.navigate("extract");
+      };
+    }
+    var addMans = el.querySelectorAll('[data-find-add-manual]');
+    for (var am = 0; am < addMans.length; am++) {
+      addMans[am].onclick = function () {
+        var idx = parseInt(this.getAttribute("data-find-add-manual"), 10);
+        openManualAddForRow(idx);
+      };
+    }
   }
 
   function refreshFooter() {
@@ -589,17 +636,152 @@
     runSequential(0, outcome);
   }
 
+  function suggestedStudyPrefill(p) {
+    var it = (p && p.item) || {};
+    var authors = Array.isArray(it.authors) ? it.authors : [];
+    var first = authors[0] ? String(authors[0]).split(/[\s,]+/)[0] : "";
+    var label = (first && it.year) ? (first + " " + it.year) : (it.pmid ? ("PMID " + it.pmid) : (it.title ? String(it.title).slice(0, 60) : "Study"));
+    var citParts = [];
+    if (it.title) citParts.push(String(it.title));
+    if (it.journal) citParts.push(String(it.journal) + (it.year ? " (" + it.year + ")" : ""));
+    if (it.pmid) citParts.push("PMID: " + it.pmid);
+    if (it.doi) citParts.push("DOI: " + it.doi);
+    return {
+      label: label,
+      locator: {
+        citation: citParts.join(". ").slice(0, 480),
+        section: "Results"
+      },
+      quote: it.abstract ? String(it.abstract).slice(0, 600) : ""
+    };
+  }
+
+  function openManualAddForRow(idx) {
+    var p = state.progress[idx];
+    if (!p) return;
+    if (SMD.screens && SMD.screens.studies && typeof SMD.screens.studies.openNewStudy === "function") {
+      SMD.screens.studies.openNewStudy(suggestedStudyPrefill(p));
+      return;
+    }
+    close();
+    if (SMD.navigate) SMD.navigate("studies");
+  }
+
+  function pdfTextFromExtract(result) {
+    var pages = (result && Array.isArray(result.pages)) ? result.pages : [];
+    var parts = [];
+    var total = 0;
+    for (var i = 0; i < pages.length; i++) {
+      var t = String((pages[i] && pages[i].text) || "").replace(/\s+/g, " ").trim();
+      if (!t) continue;
+      if (total + t.length > 22000) {
+        parts.push(t.slice(0, Math.max(0, 22000 - total)));
+        break;
+      }
+      parts.push(t);
+      total += t.length;
+    }
+    return parts.join("\n").trim();
+  }
+
+  function extractFromPdfRow(idx) {
+    var p = state.progress[idx];
+    if (!p || !p.pdfText || p.extracting) return;
+    var outcome = String(state.outcome || "").trim() || "primary outcome";
+    p.extracting = true;
+    p.text = "Extracting numbers from the read PDF...";
+    render();
+    var reqItem = pickId(p.item);
+    reqItem.title = String((p.item && p.item.title) || "").slice(0, 300);
+    reqItem.pdfText = p.pdfText;
+    SMD.api.request("POST", "/v1/projects/" + state.pid + "/studies/auto-add", { items: [reqItem], outcome: outcome })
+      .then(function (data) {
+        p.extracting = false;
+        var res = (data && data.results && data.results[0]) || {};
+        if (res.status === "filled" && res.study) {
+          applyResult(p, res);
+        } else {
+          p.status = "pdf_sent";
+          p.text = "PDF read on your phone, but no 2x2 counts or 95% CI matched \"" + outcome + "\". Tap Add to studies or Open Extract.";
+        }
+        render();
+      })
+      .catch(function (err) {
+        p.extracting = false;
+        if (err && (err.code === "insufficient_credits" || err.status === 402)) {
+          p.text = "You need more MaiK Tokens* for AI extraction (*Conditions apply). Tap Add to studies or Open Extract (0 tokens).";
+        } else {
+          p.text = "Could not extract automatically. Tap Add to studies or Open Extract to enter numbers directly.";
+        }
+        render();
+      });
+  }
+
+  function tryAutoFetchOaPdf(idx, p, outcome) {
+    var url = p && p.oaPdfUrl;
+    var OD = G && G.SMD_RMD_ONDEVICE_PDF;
+    if (!url || !onDeviceOcrOn() || !OD || typeof OD.extract !== "function" || typeof G.fetch !== "function") {
+      return Promise.resolve(false);
+    }
+    p.text = "Reading open-access full-text PDF on your device...";
+    render();
+    var ctrl = typeof G.AbortController === "function" ? new G.AbortController() : null;
+    var tid = ctrl && typeof setTimeout === "function" ? setTimeout(function () {
+      try { ctrl.abort(); } catch (e) {}
+    }, 7000) : null;
+    return G.fetch(url, ctrl ? { signal: ctrl.signal } : {})
+      .then(function (resp) {
+        if (tid != null && typeof clearTimeout === "function") clearTimeout(tid);
+        if (!resp || !resp.ok) throw new Error("http_" + (resp ? resp.status : 0));
+        return resp.arrayBuffer();
+      })
+      .then(function (ab) {
+        var u8 = new Uint8Array(ab);
+        if (u8.byteLength < 64 || u8[0] !== 37 || u8[1] !== 80 || u8[2] !== 68 || u8[3] !== 70) {
+          throw new Error("not_pdf");
+        }
+        return OD.extract(u8, { maxPages: 30 }).then(function (resPdf) {
+          var txt = pdfTextFromExtract(resPdf);
+          if (!txt || txt.length < 40) throw new Error("empty_pdf_text");
+          p.pdfText = txt;
+          var reqItem = pickId(p.item);
+          reqItem.title = String((p.item && p.item.title) || "").slice(0, 300);
+          reqItem.pdfText = txt;
+          return SMD.api.request("POST", "/v1/projects/" + state.pid + "/studies/auto-add", { items: [reqItem], outcome: outcome })
+            .then(function (data2) {
+              var res2 = (data2 && data2.results && data2.results[0]) || {};
+              if (res2.status === "filled" && res2.study) {
+                applyResult(p, res2);
+                return true;
+              }
+              return false;
+            });
+        });
+      })
+      .catch(function () {
+        if (tid != null && typeof clearTimeout === "function") clearTimeout(tid);
+        return false;
+      });
+  }
+
   function runSequential(idx, outcome) {
     if (idx >= state.progress.length) { state.phase = "done"; render(); return; }
     var p = state.progress[idx];
     p.status = "reading";
-    p.text = "Reading abstract";
+    p.text = "Reading abstract & open-access sources...";
     render();
     var body = { items: [pickId(p.item)], outcome: outcome };
     SMD.api.request("POST", "/v1/projects/" + state.pid + "/studies/auto-add", body)
       .then(function (data) {
         var res = (data && data.results && data.results[0]) || {};
         applyResult(p, res);
+        if (res.status === "needs_pdf" && p.oaPdfUrl && !state._oaPdfTried) {
+          return tryAutoFetchOaPdf(idx, p, outcome).then(function (okOa) {
+            if (!okOa) applyResult(p, res);
+            render();
+            runSequential(idx + 1, outcome);
+          });
+        }
         render();
         runSequential(idx + 1, outcome);
       })
@@ -631,6 +813,10 @@
     p.quote = res.quote || "";
     p.fields = res.fields || null;
     p.method = res.method || null;
+    if (res.oaPdfUrl) p.oaPdfUrl = res.oaPdfUrl;
+    else if (p.item && p.item.oaPdfUrl && !p.oaPdfUrl) p.oaPdfUrl = p.item.oaPdfUrl;
+    if (res.pmcid) p.pmcid = res.pmcid;
+    else if (p.item && p.item.pmcid && !p.pmcid) p.pmcid = p.item.pmcid;
     if (res.status === "filled" && res.study) {
       p.status = "filled";
       p.study = res.study;
@@ -638,7 +824,7 @@
       if (SMD.store && SMD.store.adoptServerStudy) SMD.store.adoptServerStudy(state.project.id, res.study);
     } else if (res.status === "needs_pdf") {
       p.status = "needs_pdf";
-      p.text = "Need the PDF to find the numbers";
+      p.text = p.oaPdfUrl ? "Open-access PDF available. Open or upload PDF to extract." : "Need the PDF to find the numbers";
     } else {
       p.status = "failed";
       p.text = "Could not read this paper";
@@ -745,9 +931,10 @@
     }).then(function () {
       if (CP && clearKey) CP.remove(clearKey).catch(function () {});
       p.status = "pdf_sent";
+      p.pdfText = pdfTextFromExtract(result);
       p.text = result.ocr
-        ? "PDF read on your phone (some pages used OCR). Open Extract to verify values."
-        : "PDF read on your phone. Open Extract to review pages.";
+        ? "PDF read on your phone (some pages used OCR). Tap Extract numbers or Open Extract."
+        : "PDF read on your phone. Tap Extract numbers to add to Studies, or Open Extract.";
       render();
       if (SMD.p2 && SMD.p2.flashNotice) SMD.p2.flashNotice(sheetEl(), "PDF read on your phone.", "info");
     });

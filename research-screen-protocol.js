@@ -68,7 +68,16 @@
     s.textContent = [
       "#researchMD .rmd-proto-screen .rmd-chip { min-height: 44px; padding: 8px 14px; display: inline-flex; align-items: center; }",
       "#researchMD .rmd-proto-screen .rmd-btn-close, #researchMD .rmd-proto-screen .rmd-icon-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }",
-      "#researchMD .rmd-proto-screen input[type=text], #researchMD .rmd-proto-screen textarea { min-height: 44px; }"
+      "#researchMD .rmd-proto-screen input[type=text], #researchMD .rmd-proto-screen textarea { min-height: 44px; }",
+      "#researchMD .rmd-mc-proto-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }",
+      "#researchMD .rmd-mc-proto-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }",
+      "#researchMD .rmd-mc-proto-actions .rmd-btn { min-height: 44px; }",
+      "#researchMD .rmd-mc-proto-scroll { overflow-x: auto; border: 1px solid var(--rmd-line); border-radius: 10px; background: var(--rmd-panel); -webkit-overflow-scrolling: touch; }",
+      "#researchMD .rmd-mc-proto-table { width: 100%; border-collapse: collapse; font: 400 13px/1.4 var(--rmd-f); color: var(--rmd-ink); min-width: 520px; }",
+      "#researchMD .rmd-mc-proto-table th { background: var(--rmd-acc-soft); color: var(--rmd-ink); font: 700 12.5px/1.35 var(--rmd-f); text-align: left; padding: 9px 11px; border-bottom: 1.5px solid var(--rmd-line); white-space: nowrap; }",
+      "#researchMD .rmd-mc-proto-table td { padding: 8px 11px; border-bottom: 1px solid var(--rmd-line); vertical-align: top; color: var(--rmd-mut); white-space: nowrap; }",
+      "#researchMD .rmd-mc-proto-table td.rmd-mc-id { font-family: var(--rmd-mono); font-weight: 600; color: var(--rmd-ink); }",
+      "#researchMD .rmd-mc-proto-subhead { margin: 4px 0 0; font: 700 13px/1.35 var(--rmd-f); color: var(--rmd-ink); }"
     ].join("\n");
     D.head.appendChild(s);
   }
@@ -466,10 +475,12 @@
     if (st.viewedVersion == null) {
       h.push('<div class="rmd-card-actions">');
       if (primaryProj) {
+        h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="proto-xlsx-template">Download Excel (.xlsx)</button>');
         h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-docx">Download Protocol (DOCX)</button>');
         h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-pdf">Download Protocol (PDF)</button>');
         h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-csv-template">Master Chart Template (.csv)</button>');
       } else {
+        h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="proto-xlsx-template">Download Excel (.xlsx)</button>');
         h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-prospero">Export PROSPERO Fields</button>');
         h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-docx">Download Protocol (DOCX)</button>');
         h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-pdf">Download Protocol (PDF)</button>');
@@ -495,7 +506,11 @@
     h.push('<div class="rmd-banner rmd-banner-info" role="status"><strong>Ethics &amp; Registration Status:</strong> Institutional Ethics Committee (IEC) approval and prospective CTRI registration are required before recruiting the first patient.</div>');
     h.push('<details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:600;">Preview all ' + fullSecs.length + ' protocol sections (including CRF proforma, data dictionary template &amp; timeline)</summary>');
     for (var fsi = 0; fsi < fullSecs.length; fsi++) {
-      h.push('<div class="rmd-proto-sec-card"><strong class="rmd-proto-sec-head">' + esc(fullSecs[fsi].heading) + '</strong><p class="rmd-proto-sec-body">' + esc(fullSecs[fsi].text) + '</p></div>');
+      if (String(fullSecs[fsi].heading || "").indexOf("26.") === 0) {
+        h.push(renderMasterChartSectionCard(proto, project, fullSecs[fsi].heading));
+      } else {
+        h.push('<div class="rmd-proto-sec-card"><strong class="rmd-proto-sec-head">' + esc(fullSecs[fsi].heading) + '</strong><p class="rmd-proto-sec-body">' + esc(fullSecs[fsi].text) + '</p></div>');
+      }
     }
     h.push('</details></div>');
     return h.join("\n");
@@ -522,11 +537,18 @@
     var ssPara = top.sampleSizeExplanation || top.sampleSizeNote || "Sample size estimated at two-sided alpha = 0.05 and 80% power, inflated by 10% for incomplete records or attrition.";
     var dataFields = (Array.isArray(top.dataToCollect) && top.dataToCollect.length) ? top.dataToCollect : ["Patient ID (anonymised)", "Age (years)", "Sex", "Clinical duration / comorbidities", exp, outc];
     var crfLines = ["Case Record Form (CRF) / Study Proforma Fields:"];
-    var dictLines = ["column,type,unit,operational_definition"];
     for (var di = 0; di < dataFields.length; di++) {
       crfLines.push("  " + (di + 1) + ". " + dataFields[di] + ": __________________________");
-      var slug = String(dataFields[di]).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || ("var_" + (di + 1));
-      dictLines.push('"' + slug + '","text","","Collected per standardized protocol for ' + String(dataFields[di]).replace(/"/g, '""') + '"');
+    }
+    var schema = buildMasterChartSchema(proto, project);
+    var dictTable = [
+      "De-identified Master Chart Schema (one row per participant, no PHI):",
+      "| Column | Type | Unit | Coding / Operational Definition |",
+      "|---|---|---|---|"
+    ];
+    for (var si = 0; si < schema.length; si++) {
+      var col = schema[si];
+      dictTable.push("| " + col.key + " | " + col.type + " | " + (col.unit || "-") + " | " + col.definition + " |");
     }
     var refs = [];
     if (top && Array.isArray(top.readingList)) {
@@ -565,21 +587,299 @@
       { heading: "23. Patient Confidentiality", text: "Each participant is assigned a coded study ID. Direct identifiers remain solely in a locked linkage log with the investigator; analysis master charts remain de-identified." },
       { heading: "24. References", text: refs.join("\n") },
       { heading: "25. Case Record Form (CRF) / Proforma", text: crfLines.join("\n") },
-      { heading: "26. Master Chart / Data Dictionary Template", text: "Recommended spreadsheet header schema (one row per participant, no PHI):\n" + dictLines.join("\n") },
+      { heading: "26. Master Chart / Data Dictionary Template", text: dictTable.join("\n") },
       { heading: "27. Study Timeline", text: "Months 1-2: Synopsis & Protocol Review -> Months 2-4: IEC Clearance & Pre-testing -> Months 4-13: Participant Enrolment & Data Collection -> Months 13-15: Data Cleaning & Statistical Analysis -> Months 15-18: Thesis Writing, Plagiarism/Checklist Audit & Submission." }
     ];
   }
 
-  function protocolCsvTemplate(proto, project) {
+  function pushSchemaCol(list, seen, col) {
+    var k = String((col && col.key) || "").toLowerCase().replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "");
+    if (!k || seen[k]) return;
+    seen[k] = 1;
+    list.push({
+      key: k,
+      label: col.label || k,
+      type: col.type || "text",
+      unit: col.unit || "",
+      coding: col.coding || "",
+      definition: col.definition || "",
+      sample: col.sample != null ? String(col.sample) : ""
+    });
+  }
+
+  function buildMasterChartSchema(proto, project) {
+    var c = (proto && proto.content) || {};
+    var pico = c.pico || {};
+    var out = c.outcomes || {};
     var saved = savedTopicFor(project && project.id);
     var top = (saved && saved.topic) || {};
-    var cols = ["study_id", "age_years", "sex"];
-    var extra = Array.isArray(top.dataToCollect) ? top.dataToCollect : ["exposure_value", "primary_outcome"];
-    for (var i = 0; i < extra.length; i++) {
-      var slug = String(extra[i]).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
-      if (slug && cols.indexOf(slug) < 0 && !/age|sex|id/.test(slug)) cols.push(slug);
+    var cols = [];
+    var seen = {};
+    pushSchemaCol(cols, seen, {
+      key: "study_id",
+      label: "De-identified Participant ID",
+      type: "text",
+      unit: "-",
+      coding: "Unique code (PT_001..PT_N); never enter name, phone, or MRN",
+      definition: "Coded participant identifier linked only in the offline key log",
+      sample: "PT_001"
+    });
+    var rawFields = Array.isArray(top.dataToCollect) && top.dataToCollect.length
+      ? top.dataToCollect
+      : ["Age (years)", "Sex", "Comorbidities / baseline severity", (pico.intervention || "Exposure group"), (out.primary || pico.outcome || "Primary outcome")];
+    for (var i = 0; i < rawFields.length; i++) {
+      var rf = String(rawFields[i] || "").trim();
+      var low = rf.toLowerCase();
+      if (!rf || (/patient\s*id|study\s*id|anonym/i.test(low) && !/age|sex|duration|stay|infection/.test(low))) continue;
+      if (/\bage\b/.test(low) && /\bsex\b|\bgender\b/.test(low)) {
+        pushSchemaCol(cols, seen, { key: "age_years", label: "Age", type: "number", unit: "years", coding: "Numeric integer (years)", definition: "Completed age at enrolment", sample: "54" });
+        pushSchemaCol(cols, seen, { key: "sex", label: "Sex", type: "categorical", unit: "-", coding: "1=Male, 2=Female, 3=Other", definition: "Biological sex recorded at baseline", sample: "Male" });
+        continue;
+      }
+      if (/comorbid/.test(low) && /smok/.test(low)) {
+        pushSchemaCol(cols, seen, { key: "comorbidities", label: "Comorbidities", type: "text", unit: "-", coding: "None / DM / HTN / CKD / CAD / Other", definition: "Baseline chronic comorbidities verified from clinical record", sample: "DM, HTN" });
+        pushSchemaCol(cols, seen, { key: "smoking_status", label: "Smoking status", type: "categorical", unit: "-", coding: "0=Never, 1=Former, 2=Current", definition: "Self-reported or charted tobacco smoking history", sample: "Never" });
+        continue;
+      }
+      if (/procedure/.test(low) && /duration/.test(low)) {
+        pushSchemaCol(cols, seen, { key: "procedure_type", label: "Procedure type", type: "text", unit: "-", coding: "Standardized operative / clinical category", definition: "Primary index procedure performed", sample: "Elective" });
+        pushSchemaCol(cols, seen, { key: "procedure_duration_min", label: "Procedure duration", type: "number", unit: "min", coding: "Continuous (minutes)", definition: "Skin-to-skin or total procedure duration", sample: "85" });
+        continue;
+      }
+      if (/infection/.test(low) && /\bdate\b/.test(low)) {
+        pushSchemaCol(cols, seen, { key: "wound_infection", label: "Infection documented", type: "categorical", unit: "-", coding: "0=No, 1=Yes", definition: "Outcome occurrence per protocol diagnostic criteria", sample: "No" });
+        pushSchemaCol(cols, seen, { key: "wound_infection_date", label: "Infection onset date", type: "date", unit: "YYYY-MM-DD", coding: "ISO date or NA", definition: "Calendar date outcome criteria were first met (leave NA if 0)", sample: "NA" });
+        continue;
+      }
+      if (/length of stay|\blos\b|hospital stay/.test(low)) {
+        pushSchemaCol(cols, seen, { key: "length_of_stay_days", label: "Length of stay", type: "number", unit: "days", coding: "Continuous (>= 0 days)", definition: "Total inpatient days from admission to discharge", sample: "5" });
+        continue;
+      }
+      if (/\bage\b/.test(low)) {
+        pushSchemaCol(cols, seen, { key: "age_years", label: "Age", type: "number", unit: "years", coding: "Numeric integer", definition: rf, sample: "54" });
+        continue;
+      }
+      if (/\bsex\b|\bgender\b/.test(low)) {
+        pushSchemaCol(cols, seen, { key: "sex", label: "Sex", type: "categorical", unit: "-", coding: "1=Male, 2=Female, 3=Other", definition: rf, sample: "Male" });
+        continue;
+      }
+      var slug = low.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || ("var_" + (i + 1));
+      var guessedType = /\b(score|level|ratio|rate|duration|count|days|months|hours|mg|mmol|age|bmi)\b/.test(low) ? "number"
+        : (/\bdate\b/.test(low) ? "date"
+        : (/\b(status|group|arm|grade|stage|yes|no|mortality|survival|outcome)\b/.test(low) ? "categorical" : "text"));
+      pushSchemaCol(cols, seen, {
+        key: slug.slice(0, 36),
+        label: rf,
+        type: guessedType,
+        unit: guessedType === "number" ? "unit" : "-",
+        coding: guessedType === "categorical" ? "Code categories consistently (e.g. 0/1)" : (guessedType === "date" ? "YYYY-MM-DD" : "Standardized value"),
+        definition: "Collected per protocol for " + rf,
+        sample: guessedType === "number" ? "1.0" : (guessedType === "categorical" ? "0" : "Recorded")
+      });
     }
-    return cols.join(",") + "\nSTUDY_001,,,\n";
+    if (pico.intervention && !seen["exposure_group"] && cols.length < 14) {
+      pushSchemaCol(cols, seen, { key: "exposure_group", label: "Exposure / Intervention arm", type: "categorical", unit: "-", coding: "Exposed vs Comparator", definition: pico.intervention, sample: "Exposed" });
+    }
+    if ((out.primary || pico.outcome) && cols.length < 14) {
+      pushSchemaCol(cols, seen, { key: "primary_outcome_status", label: "Primary outcome", type: "categorical", unit: "-", coding: "0=Absent, 1=Present", definition: out.primary || pico.outcome, sample: "0" });
+    }
+    if (Array.isArray(c.timePoints) && c.timePoints.length && !seen["follow_up_point"] && cols.length < 14) {
+      pushSchemaCol(cols, seen, { key: "follow_up_point", label: "Assessment time point", type: "categorical", unit: "-", coding: c.timePoints.slice(0, 4).join(" / "), definition: "Protocol scheduled follow-up window", sample: c.timePoints[0] });
+    }
+    return cols;
+  }
+
+  function utf8BytesProto(str) {
+    if (typeof TextEncoder === "function") return new TextEncoder().encode(String(str || ""));
+    var s = String(str || ""), out = [];
+    for (var i = 0; i < s.length; i++) {
+      var code = s.charCodeAt(i);
+      if (code < 128) out.push(code);
+      else out.push(63);
+    }
+    return new Uint8Array(out);
+  }
+
+  function protoCrc32(bytes) {
+    var table = protoCrc32.t;
+    if (!table) {
+      table = protoCrc32.t = new Uint32Array(256);
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        table[n] = c >>> 0;
+      }
+    }
+    var crc = 0xffffffff;
+    for (var i = 0; i < bytes.length; i++) crc = table[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function protoZipStore(files) {
+    if (typeof SMD.zipStore === "function") return SMD.zipStore(files);
+    var localChunks = [], centralChunks = [], offset = 0;
+    function wU16(a, p, v) { a[p] = v & 0xff; a[p + 1] = (v >>> 8) & 0xff; }
+    function wU32(a, p, v) { a[p] = v & 0xff; a[p + 1] = (v >>> 8) & 0xff; a[p + 2] = (v >>> 16) & 0xff; a[p + 3] = (v >>> 24) & 0xff; }
+    for (var i = 0; i < files.length; i++) {
+      var nameBytes = utf8BytesProto(files[i].name);
+      var data = files[i].data instanceof Uint8Array ? files[i].data : utf8BytesProto(files[i].data);
+      var crc = protoCrc32(data);
+      var lh = new Uint8Array(30 + nameBytes.length);
+      wU32(lh, 0, 0x04034b50); wU16(lh, 4, 20); wU16(lh, 8, 0);
+      wU32(lh, 14, crc); wU32(lh, 18, data.length); wU32(lh, 22, data.length);
+      wU16(lh, 26, nameBytes.length); lh.set(nameBytes, 30);
+      localChunks.push(lh); localChunks.push(data);
+      var ch = new Uint8Array(46 + nameBytes.length);
+      wU32(ch, 0, 0x02014b50); wU16(ch, 4, 20); wU16(ch, 6, 20);
+      wU32(ch, 16, crc); wU32(ch, 20, data.length); wU32(ch, 24, data.length);
+      wU16(ch, 28, nameBytes.length); wU32(ch, 42, offset); ch.set(nameBytes, 46);
+      centralChunks.push(ch);
+      offset += lh.length + data.length;
+    }
+    var cdSize = 0;
+    for (var j = 0; j < centralChunks.length; j++) cdSize += centralChunks[j].length;
+    var eocd = new Uint8Array(22);
+    wU32(eocd, 0, 0x06054b50); wU16(eocd, 8, files.length); wU16(eocd, 10, files.length);
+    wU32(eocd, 12, cdSize); wU32(eocd, 16, offset);
+    var total = offset + cdSize + eocd.length, out = new Uint8Array(total), pos = 0;
+    for (var m = 0; m < localChunks.length; m++) { out.set(localChunks[m], pos); pos += localChunks[m].length; }
+    for (var c2 = 0; c2 < centralChunks.length; c2++) { out.set(centralChunks[c2], pos); pos += centralChunks[c2].length; }
+    out.set(eocd, pos);
+    return out;
+  }
+
+  function xmlEscCell(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function excelColRef(idx) {
+    var n = idx + 1, s = "";
+    while (n > 0) {
+      var rem = (n - 1) % 26;
+      s = String.fromCharCode(65 + rem) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+
+  function buildXlsxSheetXml(rows, colWidths) {
+    var x = [];
+    x.push('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>');
+    x.push('<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">');
+    if (colWidths && colWidths.length) {
+      x.push('<cols>');
+      for (var ci = 0; ci < colWidths.length; ci++) {
+        x.push('<col min="' + (ci + 1) + '" max="' + (ci + 1) + '" width="' + colWidths[ci] + '" customWidth="1"/>');
+      }
+      x.push('</cols>');
+    }
+    x.push('<sheetData>');
+    for (var ri = 0; ri < rows.length; ri++) {
+      var row = rows[ri];
+      var styleId = ri === 0 ? 1 : 2;
+      x.push('<row r="' + (ri + 1) + '"' + (ri === 0 ? ' ht="24" customHeight="1"' : '') + '>');
+      for (var cj = 0; cj < row.length; cj++) {
+        var val = String(row[cj] == null ? "" : row[cj]);
+        var ref = excelColRef(cj) + (ri + 1);
+        x.push('<c r="' + ref + '" s="' + styleId + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEscCell(val) + '</t></is></c>');
+      }
+      x.push('</row>');
+    }
+    x.push('</sheetData></worksheet>');
+    return x.join("");
+  }
+
+  function buildProtocolXlsxBytes(proto, project) {
+    var schema = buildMasterChartSchema(proto, project);
+    var hdr = [], sampleRow = [], sheet1Rows = [], sheet2Rows = [], widths1 = [];
+    for (var i = 0; i < schema.length; i++) {
+      hdr.push(schema[i].key);
+      sampleRow.push(schema[i].sample);
+      widths1.push(Math.max(14, Math.min(28, schema[i].key.length + 5)));
+    }
+    sheet1Rows.push(hdr);
+    sheet1Rows.push(sampleRow);
+    for (var r = 2; r <= 10; r++) {
+      var blankRow = ["PT_" + (r < 10 ? ("00" + r) : ("0" + r))];
+      for (var b = 1; b < schema.length; b++) blankRow.push("");
+      sheet1Rows.push(blankRow);
+    }
+    sheet2Rows.push(["column", "field_label", "type", "unit", "allowed_values_coding", "operational_definition"]);
+    for (var s = 0; s < schema.length; s++) {
+      var c = schema[s];
+      sheet2Rows.push([c.key, c.label, c.type, c.unit || "-", c.coding, c.definition]);
+    }
+    var widths2 = [22, 26, 14, 14, 34, 46];
+    var stylesXml = [
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">',
+      '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF111C44"/><name val="Calibri"/></font></fonts>',
+      '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE4E9F8"/></patternFill></fill></fills>',
+      '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD5DCEB"/></left><right style="thin"><color rgb="FFD5DCEB"/></right><top style="thin"><color rgb="FFD5DCEB"/></top><bottom style="thin"><color rgb="FF9BB0DF"/></bottom></border></borders>',
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>',
+      '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>',
+      '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center" wrapText="1"/></xf>',
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment vertical="top" wrapText="1"/></xf>',
+      '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+    ].join("");
+    var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>';
+    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    var wbXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Master Chart" sheetId="1" r:id="rId1"/><sheet name="Data Dictionary" sheetId="2" r:id="rId2"/></sheets></workbook>';
+    var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+    return protoZipStore([
+      { name: "[Content_Types].xml", data: contentTypes },
+      { name: "_rels/.rels", data: rootRels },
+      { name: "xl/workbook.xml", data: wbXml },
+      { name: "xl/_rels/workbook.xml.rels", data: wbRels },
+      { name: "xl/styles.xml", data: stylesXml },
+      { name: "xl/worksheets/sheet1.xml", data: buildXlsxSheetXml(sheet1Rows, widths1) },
+      { name: "xl/worksheets/sheet2.xml", data: buildXlsxSheetXml(sheet2Rows, widths2) }
+    ]);
+  }
+
+  function renderMasterChartSectionCard(proto, project, heading) {
+    var schema = buildMasterChartSchema(proto, project);
+    var h = [];
+    h.push('<div class="rmd-proto-sec-card" data-rmd-proto-mc-card="1">');
+    h.push('  <strong class="rmd-proto-sec-head">' + esc(heading) + '</strong>');
+    h.push('  <p class="rmd-muted" style="margin:6px 0 0;">Ready-to-collect spreadsheet matched to your protocol variables (one row per participant, strictly de-identified, zero PHI). Includes both Master Chart and Data Dictionary sheets.</p>');
+    h.push('  <div class="rmd-mc-proto-wrap">');
+    h.push('    <div class="rmd-mc-proto-actions">');
+    h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="proto-xlsx-template">Download Excel Master Chart (.xlsx)</button>');
+    h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="proto-csv-template">Download CSV (.csv)</button>');
+    h.push('    </div>');
+    h.push('    <div class="rmd-mc-proto-subhead">Spreadsheet Preview (' + schema.length + ' columns)</div>');
+    h.push('    <div class="rmd-mc-proto-scroll"><table class="rmd-mc-proto-table" aria-label="Master chart template preview"><thead><tr>');
+    for (var i = 0; i < schema.length; i++) {
+      h.push('<th scope="col">' + esc(schema[i].key) + '</th>');
+    }
+    h.push('</tr></thead><tbody><tr>');
+    for (var j = 0; j < schema.length; j++) {
+      h.push('<td' + (j === 0 ? ' class="rmd-mc-id"' : '') + '>' + esc(schema[j].sample || "[enter]") + '</td>');
+    }
+    h.push('</tr><tr><td class="rmd-mc-id">PT_002</td>');
+    for (var k = 1; k < schema.length; k++) h.push('<td></td>');
+    h.push('</tr></tbody></table></div>');
+    h.push('    <div class="rmd-mc-proto-subhead">Data Dictionary</div>');
+    h.push('    <div class="rmd-mc-proto-scroll"><table class="rmd-mc-proto-table" aria-label="Protocol data dictionary"><thead><tr><th>Column</th><th>Type</th><th>Unit</th><th>Coding &amp; Operational Definition</th></tr></thead><tbody>');
+    for (var s = 0; s < schema.length; s++) {
+      var c = schema[s];
+      h.push('<tr><td class="rmd-mc-id">' + esc(c.key) + '</td><td>' + esc(c.type) + '</td><td>' + esc(c.unit || "-") + '</td><td style="white-space:normal;">' + esc((c.coding ? c.coding + " - " : "") + c.definition) + '</td></tr>');
+    }
+    h.push('</tbody></table></div>');
+    h.push('  </div>');
+    h.push('</div>');
+    return h.join("\n");
+  }
+
+  function protocolCsvTemplate(proto, project) {
+    var schema = buildMasterChartSchema(proto, project);
+    var cols = [], row1 = [];
+    for (var i = 0; i < schema.length; i++) {
+      cols.push(schema[i].key);
+      row1.push('"' + String(schema[i].sample || "").replace(/"/g, '""') + '"');
+    }
+    return cols.join(",") + "\n" + row1.join(",") + "\n";
   }
 
   function renderVersions(proto) {
@@ -801,6 +1101,13 @@
       var slug = p2().fileSlug(title, "protocol") + "-protocol-v" + (proto.version || 1) + ".pdf";
       p2().downloadBytes(slug, bytes, "application/pdf", title);
     });
+    on('[data-rmd="proto-xlsx-template"]', function () {
+      var proto = st.viewedProtocol || st.protocol;
+      var bytes = buildProtocolXlsxBytes(proto, project);
+      var title = (project && project.title) || "Master Chart";
+      var slug = p2().fileSlug(title, "masterchart") + "-master-chart.xlsx";
+      p2().downloadBytes(slug, bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", title + " Master Chart");
+    });
     on('[data-rmd="proto-csv-template"]', function () {
       var proto = st.viewedProtocol || st.protocol;
       var csv = protocolCsvTemplate(proto, project);
@@ -932,7 +1239,9 @@
   SMD.screens.protocol = {
     render: render,
     exportProspero: exportProspero,
-    buildCompleteProtocolSections: buildCompleteProtocolSections
+    buildCompleteProtocolSections: buildCompleteProtocolSections,
+    buildMasterChartSchema: buildMasterChartSchema,
+    buildProtocolXlsxBytes: buildProtocolXlsxBytes
   };
 
 })(typeof window !== "undefined" ? window : globalThis);

@@ -148,18 +148,36 @@ function pubmedResult(rec, raw, abstracts) {
     createdTs: 0,
   };
 }
+function epmcPdfUrl(raw) {
+  if (!raw || !epmcFree(raw)) return "";
+  const pmcid = String(raw.pmcid || "").trim();
+  if (/^PMC\d+$/.test(pmcid)) {
+    return "https://europepmc.org/backend/ptpmcrender.fcgi?accid=" + pmcid + "&blobtype=pdf";
+  }
+  const urls = raw.fullTextUrlList && Array.isArray(raw.fullTextUrlList.fullTextUrl) ? raw.fullTextUrlList.fullTextUrl : [];
+  for (const u of urls) {
+    if (u && u.url && String(u.documentStyle || "").toLowerCase() === "pdf" && String(u.availabilityCode || "").toUpperCase() === "OA") {
+      return String(u.url);
+    }
+  }
+  return "";
+}
 function epmcResult(rec, raw) {
+  const pmcid = String((raw && raw.pmcid) || "").trim();
+  const oaPdfUrl = epmcPdfUrl(raw);
   return {
     id: "ep_" + rec.externalId,
     source: "europe_pmc",
     pmid: String((raw && raw.pmid) || ""),
     doi: normaliseDoi(rec.doi) || "",
+    pmcid: /^PMC\d+$/.test(pmcid) ? pmcid : "",
+    oaPdfUrl,
     title: rec.title || "",
     authors: rec.authors || [],
     year: rec.year,
     journal: epmcJournal(raw),
     abstract: capAbstract(stripTags(raw && raw.abstractText)),
-    freeFullText: !!epmcFree(raw),
+    freeFullText: !!(epmcFree(raw) || oaPdfUrl),
     createdTs: 1,
   };
 }
@@ -183,6 +201,8 @@ function publicResult(r) {
   return {
     pmid: r.pmid || "",
     doi: r.doi || "",
+    pmcid: r.pmcid || "",
+    oaPdfUrl: r.oaPdfUrl || "",
     title: r.title || "",
     authors: Array.isArray(r.authors) ? r.authors.slice(0, 30) : [],
     year: r.year == null ? null : r.year,
@@ -217,6 +237,8 @@ function mergeDedup(records) {
       if (!merged.pmid && m.pmid) merged.pmid = m.pmid;
       if (!merged.journal && m.journal) merged.journal = m.journal;
       if (!merged.title && m.title) merged.title = m.title;
+      if (!merged.pmcid && m.pmcid) merged.pmcid = m.pmcid;
+      if (!merged.oaPdfUrl && m.oaPdfUrl) merged.oaPdfUrl = m.oaPdfUrl;
     }
     out.push(merged);
   }
@@ -657,14 +679,24 @@ export function parseFindings(text) {
   return out;
 }
 
-function emptyItem(status, message) {
-  return { status, study: null, fields: null, quote: "", location: "", method: "", message: message || "" };
+function emptyItem(status, message, meta) {
+  return {
+    status,
+    study: null,
+    fields: null,
+    quote: "",
+    location: "",
+    method: "",
+    message: message || "",
+    oaPdfUrl: (meta && meta.oaPdfUrl) || "",
+    pmcid: (meta && meta.pmcid) || "",
+  };
 }
-function needsPdf() {
-  return emptyItem("needs_pdf", "The abstract did not contain a complete result. Upload the PDF (the full paper) so the numbers can be read from a table.");
+function needsPdf(meta) {
+  return emptyItem("needs_pdf", "The abstract did not contain a complete result. Upload the PDF (the full paper) so the numbers can be read from a table.", meta);
 }
-function failedItem(message) {
-  return emptyItem("failed", message || "This record could not be read. Check the PMID (PubMed identifier) or DOI (digital object identifier).");
+function failedItem(message, meta) {
+  return emptyItem("failed", message || "This record could not be read. Check the PMID (PubMed identifier) or DOI (digital object identifier).", meta);
 }
 function fieldsOf(row) {
   if (!row) return null;
@@ -717,6 +749,7 @@ function hasResultNumber(text) {
 }
 function snippetsFromXml(xml, words) {
   const out = [];
+  const fallback = [];
   const tables = String(xml || "").split(/<table\b/i).slice(1);
   for (const table of tables) {
     const cap = stripTags((table.match(/<caption[\s\S]*?<\/caption>/i) || table.match(/<title[\s\S]*?<\/title>/i) || [""])[0]);
@@ -726,27 +759,86 @@ function snippetsFromXml(xml, words) {
     const headerPrefix = theadText || (rows[0] && /<th\b/i.test(rows[0]) ? stripTags(rows[0]) : "");
     for (const row of rows) {
       const text = stripTags(row);
-      if (!text || !hasResultNumber(text) || !sentenceMatches(text, words)) continue;
+      if (!text || !hasResultNumber(text)) continue;
       const combined = (headerPrefix && text.indexOf(headerPrefix) < 0)
         ? ("Header: " + headerPrefix + " | " + text)
         : text;
-      out.push({ text: combined.slice(0, 1000), location: tableName || "table" });
+      const entry = { text: combined.slice(0, 1000), location: tableName || "table" };
+      if (sentenceMatches(text, words)) out.push(entry);
+      else if (fallback.length < 30) fallback.push(entry);
     }
   }
   const paras = String(xml || "").match(/<p[\s\S]*?<\/p>/gi) || [];
   for (const para of paras) {
     const text = stripTags(para);
     for (const sentence of sentencesOf(text)) {
-      if (!hasResultNumber(sentence) || !sentenceMatches(sentence, words)) continue;
-      out.push({ text: sentence.slice(0, 1000), location: "full text" });
+      if (!hasResultNumber(sentence)) continue;
+      const entry = { text: sentence.slice(0, 1000), location: "full text" };
+      if (sentenceMatches(sentence, words)) out.push(entry);
+      else if (fallback.length < 40) fallback.push(entry);
+    }
+  }
+  if (out.length < 3 && fallback.length) {
+    for (const fb of fallback) {
+      out.push(fb);
+      if (out.length >= 40) break;
     }
   }
   return out;
 }
+function reconstructOpenAlexAbstract(inv) {
+  if (!inv || typeof inv !== "object" || Array.isArray(inv)) return "";
+  const pairs = [];
+  for (const word of Object.keys(inv)) {
+    const idxs = inv[word];
+    if (!Array.isArray(idxs)) continue;
+    for (const pos of idxs) {
+      if (typeof pos === "number" && Number.isFinite(pos)) pairs.push([pos, word]);
+    }
+  }
+  if (!pairs.length) return "";
+  pairs.sort((a, b) => a[0] - b[0]);
+  return pairs.map((p) => p[1]).join(" ").replace(/\s+/g, " ").trim();
+}
+function extractPmcId(s) {
+  const m = String(s || "").match(/(PMC\d+)/i);
+  return m ? m[1].toUpperCase() : "";
+}
+async function openAlexLookup(pmid, doi, config) {
+  const email = config && config.contactEmail ? config.contactEmail : "";
+  let pathId = "";
+  if (doi && doi.indexOf("10.") === 0) pathId = "https://doi.org/" + doi;
+  else if (pmid && /^\d+$/.test(pmid)) pathId = "pmid:" + pmid;
+  else return null;
+  const p = new URLSearchParams();
+  if (email) p.set("mailto", email);
+  const url = "https://api.openalex.org/works/" + encodeURIComponent(pathId) + (p.toString() ? ("?" + p.toString()) : "");
+  const headers = email ? { "User-Agent": politeUserAgent(email), "Accept": "application/json" } : { "Accept": "application/json" };
+  const body = await readJson(await fetchWithRetry(url, transport(config, headers)));
+  if (!body || typeof body !== "object" || !body.id) return null;
+  const bestOa = body.best_oa_location || {};
+  const primaryLoc = body.primary_location || {};
+  const oa = body.open_access || {};
+  const pmcid = extractPmcId(body.ids && body.ids.pmcid);
+  const license = String(bestOa.license || primaryLoc.license || "").trim();
+  const rawPdf = bestOa.pdf_url || primaryLoc.pdf_url || ((oa.oa_url && /\.pdf(?:$|\?)/i.test(oa.oa_url)) ? oa.oa_url : "");
+  const oaPdfUrl = rawPdf
+    ? String(rawPdf)
+    : ((pmcid && oa.is_oa) ? ("https://europepmc.org/backend/ptpmcrender.fcgi?accid=" + pmcid + "&blobtype=pdf") : "");
+  return {
+    title: body.title ? String(body.title) : "",
+    year: typeof body.publication_year === "number" ? body.publication_year : null,
+    pmcid,
+    isOpenAccess: !!(oa && oa.is_oa),
+    license,
+    oaPdfUrl,
+    abstract: reconstructOpenAlexAbstract(body.abstract_inverted_index),
+  };
+}
 async function epmcLookup(pmid, doi, config) {
   const parts = [];
   if (pmid) parts.push("(EXT_ID:" + pmid + " AND SRC:MED)");
-  if (doi) parts.push("DOI:" + doi);
+  if (doi) parts.push('DOI:"' + String(doi).replace(/"/g, "") + '"');
   if (!parts.length) return null;
   const email = requireContactEmail(config);
   const p = new URLSearchParams();
@@ -883,7 +975,7 @@ async function loadRecord(item, config) {
   const doi = normaliseDoi(item.doi) || (typeof item.doi === "string" ? item.doi.trim() : "");
   if (pmid && !/^\d{1,12}$/.test(pmid)) return { error: "bad_id" };
   let abstract = "";
-  let title = "";
+  let title = typeof item.title === "string" ? item.title.trim() : "";
   let authors = [];
   let year = null;
   let resolvedDoi = doi && doi.indexOf("10.") === 0 ? doi : "";
@@ -896,7 +988,7 @@ async function loadRecord(item, config) {
       const raws = await pubmed.fetchRecords([resolvedPmid], config);
       if (raws[0]) {
         const rec = pubmed.normalise(raws[0]);
-        title = rec.title || "";
+        title = rec.title || title;
         authors = rec.authors || [];
         year = rec.year;
         if (!resolvedDoi) resolvedDoi = normaliseDoi(rec.doi) || "";
@@ -915,7 +1007,32 @@ async function loadRecord(item, config) {
       if (Number.isFinite(y)) year = y;
     }
   }
-  return { pmid: resolvedPmid, doi: resolvedDoi, abstract, title, authors, year, epmc };
+  let oaPdfUrl = epmc ? epmcPdfUrl(epmc) : "";
+  let pmcid = extractPmcId(epmc && epmc.pmcid);
+  const needOaEnrich = (resolvedDoi || resolvedPmid) && (!abstract || !pmcid || !oaPdfUrl || !(epmc && (epmc.license || epmc.licence)));
+  if (needOaEnrich) {
+    let oaRec = null;
+    try { oaRec = await openAlexLookup(resolvedPmid, resolvedDoi, config); } catch (e) { oaRec = null; }
+    if (oaRec) {
+      if (!abstract && oaRec.abstract) abstract = oaRec.abstract;
+      if (!title && oaRec.title) title = oaRec.title;
+      if (year == null && oaRec.year != null) year = oaRec.year;
+      if (!pmcid && oaRec.pmcid) pmcid = oaRec.pmcid;
+      if (!oaPdfUrl && oaRec.oaPdfUrl) oaPdfUrl = oaRec.oaPdfUrl;
+      if (!epmc) {
+        epmc = {
+          pmcid: oaRec.pmcid || "",
+          isOpenAccess: oaRec.isOpenAccess ? "Y" : "N",
+          license: oaRec.license || "",
+        };
+      } else {
+        if (!epmc.pmcid && oaRec.pmcid) epmc.pmcid = oaRec.pmcid;
+        if (!epmc.isOpenAccess && oaRec.isOpenAccess) epmc.isOpenAccess = "Y";
+        if (!epmc.license && !epmc.licence && oaRec.license) epmc.license = oaRec.license;
+      }
+    }
+  }
+  return { pmid: resolvedPmid, doi: resolvedDoi, pmcid, oaPdfUrl, abstract, title, authors, year, epmc };
 }
 
 export async function autoAddStudies(ctx, projectId, body) {
@@ -941,13 +1058,24 @@ export async function autoAddStudies(ctx, projectId, body) {
     }
     const pmidIn = typeof item.pmid === "string" ? item.pmid.trim() : "";
     const doiIn = normaliseDoi(item.doi) || "";
-    if (!pmidIn && !doiIn) {
+    const clientPdfText = typeof item.pdfText === "string" ? item.pdfText.replace(/\s+/g, " ").trim().slice(0, KEPT_CAP) : "";
+    const clientTitle = typeof item.title === "string" ? item.title.trim().slice(0, 400) : "";
+    if (!pmidIn && !doiIn && !(clientPdfText && clientTitle)) {
       results.push(failedItem("Each item needs a PMID (PubMed identifier) or a DOI (digital object identifier)."));
       continue;
     }
+    if (clientPdfText) {
+      const pdfScan = scan(clientPdfText);
+      if (pdfScan.blocked) {
+        const categories = phiCategories(pdfScan.hits);
+        await api.audit(db, projectId, uid, "ai_phi_blocked", api.uuid("aut_"), { categories, purpose: "study_auto_add_pdf" });
+        return json({ error: { code: "phi_blocked", message: "Patient identifiers detected in uploaded text; the AI call was blocked.", requestId },
+          categories }, 422, { "x-request-id": requestId });
+      }
+    }
     const requestPmid = /^\d+$/.test(pmidIn) ? pmidIn : "";
-    const key = await cacheKey(api, requestPmid, doiIn, outcome, measure);
-    const cached = await readCache(db, key);
+    const key = (requestPmid || doiIn) ? await cacheKey(api, requestPmid, doiIn, outcome, measure) : "";
+    const cached = (!clientPdfText && key) ? await readCache(db, key) : null;
     if (cached && cached.measure === measure && numbersInQuote(cached, cached.quote)) {
       if (COUNT_MEASURES[measure] && cached.format === "estimate") {
         const upgradedCounts = parseCounts(cached.quote || "");
@@ -969,23 +1097,42 @@ export async function autoAddStudies(ctx, projectId, body) {
     if (!env.RESEARCH_CONTACT_EMAIL)
       return err(503, "search_unconfigured", "Research database contact is not configured", requestId);
     let loaded;
-    try { loaded = await loadRecord(item, configOf(env)); }
-    catch (e) {
-      const code = e instanceof ConnectorError ? e.code : "";
-      results.push(failedItem(code === "invalid_search"
-        ? "This record could not be read. Check the PMID (PubMed identifier) or DOI (digital object identifier)."
-        : "The literature databases could not be reached. Try again."));
-      continue;
+    if (clientPdfText && !requestPmid && !doiIn) {
+      loaded = { pmid: "", doi: "", pmcid: "", oaPdfUrl: "", abstract: "", title: clientTitle, authors: [], year: null, epmc: null };
+    } else {
+      try { loaded = await loadRecord(item, configOf(env)); }
+      catch (e) {
+        const code = e instanceof ConnectorError ? e.code : "";
+        results.push(failedItem(code === "invalid_search"
+          ? "This record could not be read. Check the PMID (PubMed identifier) or DOI (digital object identifier)."
+          : "The literature databases could not be reached. Try again."));
+        continue;
+      }
     }
     if (loaded.error) {
       results.push(failedItem());
       continue;
     }
+    if (!loaded.title && clientTitle) loaded.title = clientTitle;
     let extra = [];
-    try { extra = await oaSnippets(loaded.epmc, words, configOf(env)); }
-    catch (e) { extra = []; }
+    if (!clientPdfText) {
+      try { extra = await oaSnippets(loaded.epmc, words, configOf(env)); }
+      catch (e) { extra = []; }
+    }
     let kept = String(loaded.abstract || "").trim();
-    const pieces = [{ text: kept, location: "abstract" }];
+    const pieces = kept ? [{ text: kept, location: "abstract" }] : [];
+    if (clientPdfText) {
+      const pdfBudget = Math.max(0, KEPT_CAP - kept.length - 1);
+      const pdfClip = clientPdfText.slice(0, pdfBudget);
+      if (pdfClip) {
+        kept = kept ? kept + "\n" + pdfClip : pdfClip;
+        const pdfSents = sentencesOf(pdfClip);
+        for (const ps of pdfSents) {
+          if (hasResultNumber(ps)) pieces.push({ text: ps.slice(0, 1000), location: "pdf" });
+        }
+        if (!pieces.length) pieces.push({ text: pdfClip.slice(0, 4000), location: "pdf" });
+      }
+    }
     for (const snip of extra) {
       if ((kept.length + snip.text.length) > KEPT_CAP) break;
       kept = kept ? kept + "\n" + snip.text : snip.text;
@@ -993,7 +1140,7 @@ export async function autoAddStudies(ctx, projectId, body) {
     }
     kept = kept.slice(0, KEPT_CAP);
     if (!kept) {
-      results.push(needsPdf());
+      results.push(needsPdf(loaded));
       continue;
     }
     let parsed = null;
@@ -1040,7 +1187,7 @@ export async function autoAddStudies(ctx, projectId, body) {
       totalCostInr += Number(out.costInr) || 0;
       totalCostMt += Number(out.costMt) || 0;
       if (!parsed) {
-        results.push(needsPdf());
+        results.push(needsPdf(loaded));
         continue;
       }
     }
@@ -1052,11 +1199,13 @@ export async function autoAddStudies(ctx, projectId, body) {
       countsChecked: true,
     });
     const filled = await insertStudy(db, api, uid, projectId, measure, packed, method);
-    const cacheValue = Object.assign({}, packed, { method });
-    await writeCache(db, api, uid, projectId, key, requestPmid, doiIn, outcome, measure, cacheValue);
-    const loadedKey = await cacheKey(api, loaded.pmid, loaded.doi, outcome, measure);
-    if (loadedKey !== key)
-      await writeCache(db, api, uid, projectId, loadedKey, loaded.pmid, loaded.doi, outcome, measure, cacheValue);
+    if (!clientPdfText) {
+      const cacheValue = Object.assign({}, packed, { method });
+      if (key) await writeCache(db, api, uid, projectId, key, requestPmid, doiIn, outcome, measure, cacheValue);
+      const loadedKey = (loaded.pmid || loaded.doi) ? await cacheKey(api, loaded.pmid, loaded.doi, outcome, measure) : "";
+      if (loadedKey && loadedKey !== key)
+        await writeCache(db, api, uid, projectId, loadedKey, loaded.pmid, loaded.doi, outcome, measure, cacheValue);
+    }
     results.push(filled);
   }
   return json({ results, costInr: Math.round(totalCostInr * 100) / 100, costMt: Math.round(totalCostMt) }, 200, { "x-request-id": requestId });
