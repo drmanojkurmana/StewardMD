@@ -653,7 +653,7 @@
       version: 2,
       title: "BCG vaccination against tuberculosis: systematic review and meta-analysis",
       authors: ["A. Clinician", "B. Statistician"],
-      affiliations: "StewardMD Clinical Research Collaborative",
+      affiliations: "Department of Community Medicine",
       status: "draft",
       sections: [
         {
@@ -903,9 +903,8 @@
         "Ethics approval and protocol: This review synthesises aggregate data from published studies; no new human participant data were collected" + (lockHash ? " (locked protocol hash " + lockHash + ")." : "."),
         "Funding: [Author: insert funding source or state no external funding received.]",
         "Competing interests: [Author: declare any competing interests or state none declared.]",
-        "Data availability: All extracted study data, risk-of-bias judgments, and statistical synthesis files are stored in the project record.",
-        "Authors' contributions: [Author: insert CRediT author contributions after listing author names and affiliations.]",
-        "Use of AI: StewardMD ResearchMD (MaiK) assisted in manuscript structuring and drafting from verified project data; all content was reviewed and approved by the authors."
+        "Data availability: All extracted study data, risk-of-bias judgments, and statistical synthesis files are stored in the study repository.",
+        "Authors' contributions: [Author: insert CRediT author contributions after listing author names and affiliations.]"
       ];
       var declSec = { id: "declarations", heading: "Declarations", level: 1, text: dLines.join("\n\n") };
       man.sections.push(declSec);
@@ -2465,7 +2464,7 @@
         var safeMcSummary = resSec.text.trim().replace(/^Patient\s*:\s*([\d,\s]+)$/gim, "Case numbers: $1");
         var resPrep = G.RMDPhi.prepareCaseText(safeMcSummary, {});
         if (resPrep.blocked) anyBlocked = true;
-        chunks.push("Series Summary (Master Chart):\n" + resPrep.text);
+        chunks.push("Series Summary:\n" + resPrep.text);
       }
       showDraftPreviewModal(container, apiPid, chunks.join("\n\n"), allFindings, anyBlocked, pid, { isCaseSeries: true });
     }).catch(function () {
@@ -2656,6 +2655,7 @@
         task: "case_report_draft",
         input: {
           caseText: currentText,
+          fetchBackgroundRefs: true,
           lengthMode: crDraftOpt.lengthMode || "balanced",
           journalId: crDraftOpt.journalId || "",
           articleType: crDraftOpt.articleType || "",
@@ -2730,7 +2730,43 @@
             }
           }
 
-          /* Auto-build Case Report Declarations from recorded IEC + Consent + AI disclosure if absent */
+          if (Array.isArray(resp.data.draft.references) && resp.data.draft.references.length) {
+            var existingCrRefs = Array.isArray(st.manuscript.references) ? st.manuscript.references.slice() : [];
+            var seenCrKeys = {};
+            for (var cri = 0; cri < existingCrRefs.length; cri++) {
+              if (existingCrRefs[cri] && existingCrRefs[cri].key) seenCrKeys[existingCrRefs[cri].key] = true;
+            }
+            for (var ncri = 0; ncri < resp.data.draft.references.length; ncri++) {
+              var ncr = resp.data.draft.references[ncri];
+              if (ncr && ncr.key && !seenCrKeys[ncr.key]) {
+                seenCrKeys[ncr.key] = true;
+                existingCrRefs.push(ncr);
+              }
+            }
+            st.manuscript.references = orderedReferences({ sections: st.manuscript.sections, references: existingCrRefs });
+            for (var rsIdx = 0; rsIdx < st.manuscript.sections.length; rsIdx++) {
+              var rsSec = st.manuscript.sections[rsIdx];
+              if (rsSec && String(rsSec.id || "").toLowerCase() !== "references" && typeof rsSec.text === "string") {
+                rsSec.text = resolveCitations(rsSec.text, st.manuscript.references);
+              }
+            }
+            var crRefLines = [];
+            for (var rli = 0; rli < st.manuscript.references.length; rli++) {
+              var crTxt = formatReferenceLine(st.manuscript.references[rli]);
+              if (crTxt) crRefLines.push((rli + 1) + ". " + crTxt);
+            }
+            if (crRefLines.length) {
+              var existingRefsSec = findSectionById("references");
+              if (existingRefsSec) {
+                existingRefsSec.text = crRefLines.join("\n");
+              } else {
+                st.manuscript.sections.push({ id: "references", heading: "References", text: crRefLines.join("\n") });
+              }
+              draftedIds.push("references");
+            }
+          }
+
+          /* Auto-build Case Report Declarations from recorded IEC + Consent if absent */
           if (!findSectionById("declarations")) {
             var storeRef = G.RMDStore;
             var declPromise = Promise.resolve({});
@@ -2764,7 +2800,6 @@
               dLines.push("Competing interests: The authors declare no competing interests.");
               dLines.push("Data availability: All de-identified clinical data supporting this " + noun + " are included within the article.");
               dLines.push("Authors' contributions: [Author: insert CRediT author contributions after listing author names and affiliations.]");
-              dLines.push("Use of AI: StewardMD ResearchMD (MaiK) assisted in drafting the initial manuscript structure from de-identified case notes; all clinical details were verified and approved by the authors.");
               var declText = dLines.join("\n\n");
               st.manuscript.sections.push({ id: "declarations", heading: "Declarations", text: declText });
               st.manuscript.sections = sortSections(st.manuscript.sections);
@@ -3138,14 +3173,13 @@
         }
       }
     }
-    var statsVer = (G.SMD_RESEARCH_STATS && G.SMD_RESEARCH_STATS.version) || "rod2";
     var excludedCols = cols.length - variables.length;
     var out = {
       rowCount: rows.length,
       columnCount: variables.length,
       followUpRange: followUpRange,
       variables: variables,
-      software: "StewardMD ResearchMD statistical engine (" + statsVer + ")"
+      software: "ResearchMD (MaiKnowledge LLP, India)"
     };
     if (excludedCols > 0) out.excludedIdColumns = excludedCols;
     return out;
@@ -5335,6 +5369,12 @@
           continue;
         }
       }
+      var subHm = String(lines[i] || "").trim().match(/^#{2,4}\s+(.+)$/);
+      if (subHm) {
+        parts.push(docxParagraph(subHm[1], true, 24, "Heading2"));
+        i++;
+        continue;
+      }
       parts.push(docxParagraph(lines[i], false, 0));
       i++;
     }
@@ -5481,10 +5521,15 @@
       '</w:styles>';
     var footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
-      '<w:p><w:pPr><w:jc w:val="right"/></w:pPr>' +
-      '<w:r><w:rPr><w:sz w:val="18"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve">Page </w:t></w:r>' +
+      '<w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="9026"/></w:tabs><w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="CBD5E1"/></w:pBdr></w:pPr>' +
+      '<w:r><w:rPr><w:sz w:val="16"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve">Created using </w:t></w:r>' +
+      '<w:r><w:rPr><w:b/><w:sz w:val="16"/><w:color w:val="1E40AF"/></w:rPr><w:t>ResearchMD</w:t></w:r>' +
+      '<w:r><w:rPr><w:sz w:val="16"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve">  |  Powered by </w:t></w:r>' +
+      '<w:r><w:rPr><w:b/><w:sz w:val="16"/><w:color w:val="045B43"/></w:rPr><w:t>StewardMD</w:t></w:r>' +
+      '<w:r><w:tab/></w:r>' +
+      '<w:r><w:rPr><w:sz w:val="16"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve">Page </w:t></w:r>' +
       '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>' +
-      '<w:r><w:rPr><w:sz w:val="18"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve"> of </w:t></w:r>' +
+      '<w:r><w:rPr><w:sz w:val="16"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve"> of </w:t></w:r>' +
       '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> NUMPAGES </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>' +
       '</w:p></w:ftr>';
     var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -6661,8 +6706,7 @@
       subtitle: subParts.join(" | "),
       tables: filteredExtrasTables,
       figures: extras.figures || [],
-      references: refsOut,
-      disclosure: aiDisclosureText(man && man.ai)
+      references: refsOut
     });
   }
 

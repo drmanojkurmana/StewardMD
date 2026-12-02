@@ -279,4 +279,52 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.ok(fallbacks.length >= 2);
     assert.ok(fallbacks.some((f) => /neutrophil lymphocyte ratio/i.test(f)));
   });
+
+  it("renders ResearchMD + StewardMD branded logo footer on every PDF & DOCX page without leaking AI disclosure in PDF manuscripts", () => {
+    const win = makeFakeWindow();
+    loadScriptIntoSandbox("research-pdf-doc.js", win);
+    loadScriptIntoSandbox("research-screen-manuscript.js", win);
+    const pdfGen = win.SMD_RESEARCH.pdfFromSections;
+    const docxGen = win.SMD_RESEARCH.docxFromSections;
+    const longSec = Array.from({ length: 18 }, (_, i) => ({
+      heading: `Section ${i + 1}`,
+      text: "Detailed clinical cohort investigation evaluating biomarkers and mortality outcomes across tertiary academic hospitals."
+    }));
+    const pdfBytes = pdfGen("Clinical Biomarker Cohort Study", longSec, {
+      subtitle: "Department of Medicine",
+      references: ["Author A. BMJ. 2024;385:q100. PMID: 38123456."]
+    });
+    const pdfTxt = Buffer.from(pdfBytes).toString("latin1");
+    assert.match(pdfTxt, /\(Created using\) Tj/);
+    assert.match(pdfTxt, /\(ResearchMD\) Tj/);
+    assert.match(pdfTxt, /\(\|  Powered by\) Tj/);
+    assert.match(pdfTxt, /\(StewardMD\) Tj/);
+    assert.match(pdfTxt, /0\.118 0\.251 0\.686 rg/);
+    assert.match(pdfTxt, /0\.016 0\.357 0\.263 rg/);
+    const createdMatches = pdfTxt.match(/\(Created using\) Tj/g) || [];
+    assert.ok(createdMatches.length >= 2, "Branded logo footer appears on every PDF page");
+    assert.doesNotMatch(pdfTxt, /AI Use Disclosure/);
+
+    const docxBytes = docxGen("Clinical Biomarker Cohort Study", [
+      { id: "methods", heading: "Methods", text: "### Study design and setting\nProspective cohort study.\n\n### Statistical analysis\nStatistical analyses were performed using ResearchMD (MaiKnowledge LLP, India)." }
+    ], {});
+    const docxRaw = Buffer.from(docxBytes).toString("latin1");
+    assert.match(docxRaw, /Created using/);
+    assert.match(docxRaw, /Powered by/);
+    assert.match(docxRaw, /Heading2/);
+  });
+
+  it("enforces single-location ResearchMD statistical attribution, multi-ref PubMed budget, and verified Case Report citations in _ai_draft.js", () => {
+    const aiSrc = fs.readFileSync(path.join(repo, "functions/api/research/_ai_draft.js"), "utf8");
+    const manSrc = fs.readFileSync(path.join(repo, "research-screen-manuscript.js"), "utf8");
+    assert.match(aiSrc, /Statistical analyses were performed using ResearchMD \(MaiKnowledge LLP, India\)\./);
+    assert.match(aiSrc, /REAL_PAPER_BRAND_HYGIENE_RULE/);
+    assert.match(aiSrc, /NEVER mention 'ResearchMD', 'StewardMD', 'MaiK', or 'Master Chart'/i);
+    assert.match(aiSrc, /const targetCount = Math\.max\(6, Math\.min\(24, Number\(o\.targetCount\) \|\| 18\)\)/);
+    assert.ok(!/if\s*\(\s*out\.length\s*>=\s*6\s*\)\s*break/.test(aiSrc), "must not cut off PubMed background refs early at 6");
+    assert.match(aiSrc, /caseReportDraft\(parsed, caseReportRefsContext\)/);
+    assert.match(manSrc, /software:\s*"ResearchMD \(MaiKnowledge LLP, India\)"/);
+    assert.match(manSrc, /fetchBackgroundRefs:\s*true/);
+    assert.doesNotMatch(manSrc.slice(manSrc.indexOf("function buildPdfBytesFromManuscript"), manSrc.indexOf("function exportDocx")), /disclosure:\s*aiDisclosureText/);
+  });
 });
