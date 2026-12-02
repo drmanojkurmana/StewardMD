@@ -1011,10 +1011,18 @@
   /** An answer the book does not cover, as the model wrote it, minus any line the book contradicts. */
   function ownAnswer(text, g) {
     var clash = (g && g.claims || []).filter(function (c) { return c.status === "contradicted"; });
-    return String(text || "").split("\n").filter(function (ln) {
+    return dropAttribution(String(text || "").split("\n").filter(function (ln) {
       var l1 = ln.replace(/\s+/g, " ");
       return !clash.some(function (c) { return l1.indexOf(c.text) !== -1; });
-    }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    }).join("\n").replace(/\n{3,}/g, "\n\n").trim());
+  }
+  /* The fine-tune opens with "Per MoHFW Standard Treatment Guideline," or "Per standard international
+   * guidelines,". Under the own-knowledge heading the book did NOT confirm it, so that attribution is
+   * invented (iPhone 2026-12-02, eclampsia). Drop it there; checked text keeps its wording. */
+  function dropAttribution(s) {
+    return String(s || "").replace(/(^|\n)(\s*(?:[-*•]\s+)?)Per [^,\n]{3,90},\s*([a-z]?)/g, function (m, a, b, c) {
+      return a + b + (c ? c.toUpperCase() : "");
+    });
   }
   // generalKnowledgeAllowed() (smd_maik_general_knowledge) is no longer read by the answer path: since the single-answer
   // change the book-less part of an answer is always shown under GENERAL_HEAD.
@@ -2160,7 +2168,7 @@
             text = GENERAL_HEAD + "\n\n" + own;
           } else {
             text = g.text;
-            if (g.general) text += "\n\n" + GENERAL_HEAD + "\n" + g.general;
+            if (g.general) text += "\n\n" + GENERAL_HEAD + "\n" + dropAttribution(g.general);
             // A dose the book did not confirm is removed; say so, or a doctor reads a DKA plan with no
             // insulin rate as if it were complete (iPhone 2026-12-02).
             var droppedFig = (g.claims || []).some(function (c) {
@@ -4055,7 +4063,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),
