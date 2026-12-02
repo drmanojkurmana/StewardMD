@@ -445,22 +445,24 @@ function cleanTopic(raw) {
   };
 }
 
-function epmcOpts(env) {
+function epmcOpts(env, maxWaitMs) {
+  const cap = Number.isFinite(maxWaitMs) ? Math.max(1200, maxWaitMs) : 4500;
   return {
     contactEmail: env.RESEARCH_CONTACT_EMAIL,
-    timeoutMs: 6000,
-    maxRetries: 1,
-    deadline: Date.now() + 12000,
+    timeoutMs: Math.min(3500, cap),
+    maxRetries: 0,
+    deadline: Date.now() + cap,
   };
 }
 
-function pmOpts(env) {
+function pmOpts(env, maxWaitMs) {
+  const cap = Number.isFinite(maxWaitMs) ? Math.max(1500, maxWaitMs) : 5500;
   return {
     env,
     contactEmail: env.RESEARCH_CONTACT_EMAIL,
-    timeoutMs: 10000,
-    maxRetries: 1,
-    deadline: Date.now() + 20000,
+    timeoutMs: Math.min(4200, cap),
+    maxRetries: 0,
+    deadline: Date.now() + cap,
   };
 }
 
@@ -528,7 +530,7 @@ export async function checkLiterature(topic, env, state = {}, io = {}) {
   let records = [];
 
   if (!epmcFailed) {
-    const opts = epmcOpts(env);
+    const opts = epmcOpts(env, 4500);
     try {
       const head = await epmc(topic.searchQuery, {}, opts, 10);
       total = head.totalCount;
@@ -536,8 +538,8 @@ export async function checkLiterature(topic, env, state = {}, io = {}) {
       if (records.length >= MIN_PAPERS) {
         const papers = takePapers(records);
         const [last5Res, indiaRes, pubmed] = await Promise.all([
-          epmc(topic.searchQuery, { dateFrom: recentFrom }, epmcOpts(env), 1).catch(() => null),
-          epmc(topic.searchQuery + ' AND AFF:"India"', {}, epmcOpts(env), 1).catch(() => null),
+          epmc(topic.searchQuery, { dateFrom: recentFrom }, epmcOpts(env, 3200), 1).catch(() => null),
+          epmc(topic.searchQuery + ' AND AFF:"India"', {}, epmcOpts(env, 3200), 1).catch(() => null),
           checkPubmed(papers, env, pmFetch),
         ]);
         last5 = last5Res ? last5Res.totalCount : null;
@@ -559,14 +561,14 @@ export async function checkLiterature(topic, env, state = {}, io = {}) {
   /* Fallback to PubMed esearch + esummary when Europe PMC is unreachable or
    * its top-10 ranking lacked enough title-matching papers. */
   try {
-    const pmHead = await pm(topic.searchQuery, {}, pmOpts(env), 10);
+    const pmHead = await pm(topic.searchQuery, {}, pmOpts(env, 5000), 10);
     const pmRecords = relevantRecords(topic.searchQuery, pmHead.records);
     const pmPapers = takePapers(pmRecords);
     if (pmPapers.length >= MIN_PAPERS || epmcFailed) {
       total = pmHead.totalCount;
       const [last5Res, indiaRes] = await Promise.all([
-        pm(topic.searchQuery, { dateFrom: recentFrom }, pmOpts(env), 0).catch(() => null),
-        pm(topic.searchQuery + " AND India[Affiliation]", {}, pmOpts(env), 0).catch(() => null),
+        pm(topic.searchQuery, { dateFrom: recentFrom }, pmOpts(env, 3500), 0).catch(() => null),
+        pm(topic.searchQuery + " AND India[Affiliation]", {}, pmOpts(env, 3500), 0).catch(() => null),
       ]);
       last5 = last5Res ? last5Res.totalCount : null;
       india = indiaRes ? indiaRes.totalCount : null;
@@ -664,8 +666,9 @@ async function mapLimit(items, limit, fn) {
 async function gradeCandidates(candidates, intake, check, litState) {
   const topics = [];
   const dropped = [];
+  const relaxed = [];
   const state = litState || {};
-  const checkedList = await mapLimit(candidates, 3, async (topic) => {
+  const checkedList = await mapLimit(candidates, 5, async (topic) => {
     const evidence = await check(topic, state);
     return { topic, evidence };
   });
@@ -681,10 +684,16 @@ async function gradeCandidates(candidates, intake, check, litState) {
       continue;
     }
     const scored = scoreTopic(topic, evidence, intake);
+    const enriched = Object.assign({}, topic, {
+      studyType: studyTypeFor(topic.design),
+      evidence,
+      scores: scored.scores,
+      sampleSize: scored.sampleSize,
+      journals: scored.journals,
+    });
     /* Two guide-level rejections happen here, before the card is shown: a
      * topic with no usable sample size, and one that needs more patients than
-     * this person can see before submission. The all-time patient count is a
-     * ceiling, so it is safe to stop these topics outright. */
+     * this person can see before submission. */
     if (!scored.sampleSize || !scored.sampleSize.needed) {
       dropped.push({ title: topic.title, reason: "No usable sample size could be calculated from the assumptions." });
       continue;
@@ -694,25 +703,22 @@ async function gradeCandidates(candidates, intake, check, litState) {
         title: topic.title,
         reason: "Needs " + scored.sampleSize.needed + " patients but only " + scored.sampleSize.capacity + " are likely in the time left.",
       });
+      relaxed.push(enriched);
       continue;
     }
     if (!intake.resources.lab && needsResource(topic.dataToCollect, LAB_TEST)) {
       dropped.push({ title: topic.title, reason: "Needs a lab test that you said is not available." });
+      relaxed.push(enriched);
       continue;
     }
     if (!intake.resources.imaging && needsResource(topic.dataToCollect, IMAGING)) {
       dropped.push({ title: topic.title, reason: "Needs imaging that you said is not available." });
+      relaxed.push(enriched);
       continue;
     }
-    topics.push(Object.assign({}, topic, {
-      studyType: studyTypeFor(topic.design),
-      evidence,
-      scores: scored.scores,
-      sampleSize: scored.sampleSize,
-      journals: scored.journals,
-    }));
+    topics.push(enriched);
   }
-  return { topics, dropped };
+  return { topics, dropped, relaxed };
 }
 
 function topicsFromText(text) {
@@ -750,6 +756,7 @@ export async function generateVerifiedTopics(intake, deps) {
   const graded = await gradeCandidates(cleaned, intake, deps.check, litState);
   let topics = graded.topics;
   let dropped = graded.dropped;
+  let relaxed = graded.relaxed || [];
   let passes = 1;
   let proposed = cleaned.length;
   let costInr = first.costInr || 0;
@@ -757,9 +764,10 @@ export async function generateVerifiedTopics(intake, deps) {
   let model = first.model || "";
 
   /* The extra call is covered by the task's two-call quote and its cost is
-   * added to the response, never hidden. If it fails (credits, provider), the
-   * verified topics already earned are still returned. */
-  if (topics.length < MIN_TOPICS) {
+   * added to the response, never hidden. Skip top-up if request deadline budget
+   * leaves < 6s so Cloudflare Pages never times out at ~30s. */
+  const hasTimeForTopUp = !deps.deadlineAt || (Date.now() + 6000 < deps.deadlineAt);
+  if (topics.length < MIN_TOPICS && hasTimeForTopUp) {
     const need = Math.min(3, MIN_TOPICS - topics.length + 1);
     const retryPrompt = buildTopUpPrompt(
       intake,
@@ -767,7 +775,7 @@ export async function generateVerifiedTopics(intake, deps) {
       dropped.map((d) => d.title),
       need
     );
-    const again = await deps.runAi(retryPrompt, deps.uuid("tpc_"));
+    const again = await deps.runAi(retryPrompt, deps.uuid("tpc_"), { pass: 2 });
     if (!again.error) {
       passes = 2;
       costInr += again.costInr || 0;
@@ -781,9 +789,10 @@ export async function generateVerifiedTopics(intake, deps) {
       const graded2 = await gradeCandidates(more, intake, deps.check, litState);
       topics = topics.concat(graded2.topics).slice(0, MAX_TOPICS);
       dropped = dropped.concat(graded2.dropped);
+      relaxed = relaxed.concat(graded2.relaxed || []);
     }
   }
-  return { topics, dropped, passes, proposed, costInr, costMt, model };
+  return { topics, dropped, relaxed, passes, proposed, costInr, costMt, model };
 }
 
 export async function thesisTopics(ctx, body) {
@@ -812,7 +821,8 @@ export async function thesisTopics(ctx, body) {
     projectId = owned.id;
   }
 
-  const aiOpts = {
+  const deadlineAt = Date.now() + 21500;
+  const baseAiOpts = {
     phiMode: "user",
     temperature: 0.35,
     maxOutputTokens: 1900,
@@ -820,14 +830,26 @@ export async function thesisTopics(ctx, body) {
   };
   const refId = api.uuid("tpc_");
   const gen = await generateVerifiedTopics(intake, {
+    deadlineAt,
     uuid: api.uuid,
-    runAi: (prompt, callRef) =>
-      runUserAi(ctx, projectId, "thesis_topics", AI_SYSTEM, prompt, callRef, aiOpts),
+    runAi: (prompt, callRef, meta) => {
+      const rem = Math.max(5000, deadlineAt - Date.now() - 4000);
+      const passCap = meta && meta.pass === 2 ? Math.min(8000, rem) : Math.min(12500, rem);
+      return runUserAi(ctx, projectId, "thesis_topics", AI_SYSTEM, prompt, callRef,
+        Object.assign({}, baseAiOpts, { deadlineMs: passCap }));
+    },
     check: (topic, litState) => checkLiterature(topic, env, litState),
   });
   if (gen.fatal) return gen.fatal;
 
-  const topics = gen.topics;
+  let topics = gen.topics;
+  let notice = topics.length < MIN_TOPICS
+    ? "Only " + topics.length + " " + (topics.length === 1 ? "topic" : "topics") + " passed every strict check. Widen the intake or resources to see more."
+    : "";
+  if (!topics.length && gen.relaxed && gen.relaxed.length) {
+    topics = gen.relaxed.slice(0, MAX_TOPICS);
+    notice = "Showing literature-verified topics that exceed your strict patient/resource filter (confirm feasibility, lab/imaging access, or sample size with your guide).";
+  }
   if (!topics.length) {
     return err(422, "no_verified_topics",
       "We could not verify enough published papers for any proposed topic. Widen your sub-interest or try again.",
@@ -845,9 +867,7 @@ export async function thesisTopics(ctx, body) {
     costInr: gen.costInr,
     costMt: gen.costMt,
     model: gen.model,
-    notice: topics.length < MIN_TOPICS
-      ? "Only " + topics.length + " " + (topics.length === 1 ? "topic" : "topics") + " passed the published-paper check, even after a second try. Widen the intake to see more."
-      : "",
+    notice,
     requestId,
   }, 200, { "x-request-id": requestId });
 }

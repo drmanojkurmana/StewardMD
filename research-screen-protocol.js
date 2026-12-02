@@ -495,7 +495,7 @@
     h.push('<div class="rmd-banner rmd-banner-info" role="status"><strong>Ethics &amp; Registration Status:</strong> Institutional Ethics Committee (IEC) approval and prospective CTRI registration are required before recruiting the first patient.</div>');
     h.push('<details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:600;">Preview all ' + fullSecs.length + ' protocol sections (including CRF proforma, data dictionary template &amp; timeline)</summary>');
     for (var fsi = 0; fsi < fullSecs.length; fsi++) {
-      h.push('<div style="margin-top:10px;"><strong>' + esc(fullSecs[fsi].heading) + '</strong><p style="margin:3px 0;white-space:pre-line;">' + esc(fullSecs[fsi].text) + '</p></div>');
+      h.push('<div class="rmd-proto-sec-card"><strong class="rmd-proto-sec-head">' + esc(fullSecs[fsi].heading) + '</strong><p class="rmd-proto-sec-body">' + esc(fullSecs[fsi].text) + '</p></div>');
     }
     h.push('</details></div>');
     return h.join("\n");

@@ -1385,31 +1385,35 @@ function publicationConsentDraft(parsed, requestedLang) {
   };
 }
 
-function cleanCaseSecText(s, maxLen) {
-  return noEmDash(asText(s, maxLen)).replace(/\s*\[@[A-Za-z0-9_:-]+\]/g, "").trim();
+function cleanCaseSecText(s, maxLen, refsContext) {
+  const base = noEmDash(asText(s, maxLen));
+  if (refsContext && refsContext.byKey && refsContext.byKey.size > 0) {
+    return sanitizeDraftCitations(base, refsContext.byKey);
+  }
+  return base.replace(/\s*\[@[A-Za-z0-9_:-]+\]/g, "").trim();
 }
 
-function caseReportDraft(parsed) {
+function caseReportDraft(parsed, refsContext) {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
   const sec = parsed.sections && typeof parsed.sections === "object" && !Array.isArray(parsed.sections) ? parsed.sections : parsed;
-  const title = cleanCaseSecText(sec.title, 500);
-  const abstract = cleanCaseSecText(sec.abstract, 4000);
-  const introduction = cleanCaseSecText(sec.introduction, 4000);
-  const casePresentation = cleanCaseSecText(sec.casePresentation || sec.presentation || sec.case_presentation || sec.caseSeries || sec.case_series || sec.cases, 10000);
-  const timeline = cleanCaseSecText(sec.timeline, 4000);
-  const discussion = cleanCaseSecText(sec.discussion, 8000);
-  const conclusion = cleanCaseSecText(sec.conclusion, 4000);
-  const patientPerspective = cleanCaseSecText(sec.patientPerspective || sec.perspective || "", 2000);
+  const title = cleanCaseSecText(sec.title, 500, null);
+  const abstract = cleanCaseSecText(sec.abstract, 4000, null);
+  const introduction = cleanCaseSecText(sec.introduction, 5000, refsContext);
+  const casePresentation = cleanCaseSecText(sec.casePresentation || sec.presentation || sec.case_presentation || sec.caseSeries || sec.case_series || sec.cases, 12000, refsContext);
+  const timeline = cleanCaseSecText(sec.timeline, 4000, refsContext);
+  const discussion = cleanCaseSecText(sec.discussion, 10000, refsContext);
+  const conclusion = cleanCaseSecText(sec.conclusion, 4000, refsContext);
+  const patientPerspective = cleanCaseSecText(sec.patientPerspective || sec.perspective || "", 2000, null);
   let keywords = [];
   const rawKw = sec.keywords || parsed.keywords;
   if (Array.isArray(rawKw)) {
-    keywords = rawKw.map((k) => cleanCaseSecText(k, 80)).filter(Boolean).slice(0, 6);
+    keywords = rawKw.map((k) => cleanCaseSecText(k, 80, null)).filter(Boolean).slice(0, 6);
   } else if (typeof rawKw === "string" && rawKw.trim()) {
-    keywords = rawKw.split(/[;,]/).map((k) => cleanCaseSecText(k, 80)).filter(Boolean).slice(0, 6);
+    keywords = rawKw.split(/[;,]/).map((k) => cleanCaseSecText(k, 80, null)).filter(Boolean).slice(0, 6);
   }
   let learningPoints = [];
   if (Array.isArray(sec.learningPoints || sec.learning_points)) {
-    learningPoints = (sec.learningPoints || sec.learning_points).map((lp) => cleanCaseSecText(lp, 500)).filter(Boolean);
+    learningPoints = (sec.learningPoints || sec.learning_points).map((lp) => cleanCaseSecText(lp, 500, null)).filter(Boolean);
   }
   if (!title || !abstract || !introduction || !casePresentation || !discussion || !conclusion) {
     return null;
@@ -2701,6 +2705,11 @@ async function resolveAiDraftOption(db, input) {
   });
 }
 
+const REAL_PAPER_BRAND_HYGIENE_RULE =
+  "Publication authenticity rules: state 'Statistical analyses were performed using ResearchMD (MaiKnowledge LLP, India).' ONCE inside Methods -> Statistical analysis (never repeat internal version codenames like 'rod2'). " +
+  "Do NOT mention 'ResearchMD', 'StewardMD', 'MaiK', 'supplied dataset', 'supplied study inputs', 'supplied materials', 'saved analysis', or 'master chart' anywhere in the Title, Abstract, Introduction, Results, Discussion, or Declarations. " +
+  "Use standard peer-reviewed journal phrasing ('clinical dataset', 'study cohort', 'data collection sheet', 'primary analysis', 'prespecified variables'). ";
+
 function manuscriptExpandSys(isMeta, directives, expFlags) {
   const citeScope = isMeta
     ? "Use {{run:...}} tokens where referencing pooled meta-analysis estimates. In Discussion, ensure every sentence stating or discussing a clinical effect, direction, or association (including any form of reduce, reduction, decrease, increase, improve, worsen, significant, associated, superior, inferior, benefit) includes a [@key] citation or {{run:...}} token (unless stating an objective with 'whether' or 'aimed to'). "
@@ -2729,21 +2738,25 @@ function manuscriptExpandSys(isMeta, directives, expFlags) {
     ...(wantRes ? ["{id:'results',heading:'Results',text:'...'}"] : []),
     "{id:'discussion',heading:'Discussion',text:'...'}",
   ].join(",");
-  return "You expand sections of an academic medical manuscript into full publication-grade IMRaD depth. " +
+  return "You expand sections of an academic medical manuscript into full publication-grade IMRaD depth comparable to leading peer-reviewed journals (The BMJ, PLOS Medicine, JAMA, Lancet). " +
     "Return ONLY JSON {sections:[" + secSchema + "]}. " +
-    "Introduction MUST be " + introMin + " to " + introMax + " words (aim for ~" + introAim + " words), structured into " + introParas + " clear paragraphs separated by blank lines (\\n\\n) with clear citations using [@key]. " +
-    (wantMeth ? ("Methods MUST be expanded to " + methMin + " to " + methMax + " words (" + methParas + " clear paragraphs separated by blank lines (\\n\\n)) detailing study design, setting, eligibility criteria, exposures/outcomes, laboratory or measurement assays, bias/confounding control, sample-size calculation, and statistical tests using ONLY protocol/study details in context. ") : "") +
-    (wantRes ? ("Results MUST be expanded to " + resMin + " to " + resMax + " words (" + resParas + " clear paragraphs separated by blank lines (\\n\\n)) reporting participant flow, baseline characteristics (referencing Table 1), primary outcomes, subgroup comparisons, and multivariable regression/survival estimates using ONLY exact numbers or {{run:...}} tokens already present in the context. ") : "") +
-    "Discussion MUST be " + discMin + " to " + discMax + " words (aim for ~" + discAim + " words), structured into " + discParas + " clear paragraphs separated by blank lines (\\n\\n) covering main findings, comparison with prior published studies citing [@key], mechanistic plausibility, strengths/limitations, and clinical/research implications. " +
+    "Introduction MUST be " + introMin + " to " + introMax + " words (aim for ~" + introAim + " words), structured into " + introParas + " clear paragraphs separated by blank lines (\\n\\n) citing 8 to 15 relevant PubMed studies using [@key]. " +
+    (wantMeth ? ("Methods MUST be expanded to " + methMin + " to " + methMax + " words (" + methParas + " well-structured paragraphs separated by blank lines (\\n\\n)) organised with markdown subheadings (`### Study design and setting`, `### Participants and eligibility criteria`, `### Variables, exposures, and outcomes`, `### Sample size`, `### Statistical analysis`) detailing all protocol/study methods and stating 'Statistical analyses were performed using ResearchMD (MaiKnowledge LLP, India).' once under Statistical analysis. ") : "") +
+    (wantRes ? ("Results MUST be expanded to " + resMin + " to " + resMax + " words (" + resParas + " clear paragraphs separated by blank lines (\\n\\n)) organised with markdown subheadings (`### Participant flow and baseline characteristics`, `### Primary outcome`, `### Secondary and multivariable analyses`) reporting participant flow, Table 1 baseline characteristics, outcome counts, subgroup comparisons, and multivariable estimates using ONLY exact numbers or {{run:...}} tokens already present in the context. ") : "") +
+    "Discussion MUST be " + discMin + " to " + discMax + " words (aim for ~" + discAim + " words), structured into " + discParas + " clear paragraphs separated by blank lines (\\n\\n) under markdown subheadings (`### Principal findings`, `### Comparison with prior studies`, `### Strengths and limitations`, `### Clinical implications and conclusion`), integrating verified [@key] literature citations throughout. " +
     (d.depthRule || "") +
     (d.journalRule || "") +
+    REAL_PAPER_BRAND_HYGIENE_RULE +
     "Cite studies, dataset sources, and background references ONLY using the listed [@key] tokens. " +
     citeScope +
     "Never invent citations, numbers, p-values, sample sizes, or claims. Never write negative boilerplate.";
 }
 
-async function fetchBackgroundRefsForTopic(titleSeed, questionSeed, env) {
+async function fetchBackgroundRefsForTopic(titleSeed, questionSeed, env, opts) {
   if (!env || !env.RESEARCH_CONTACT_EMAIL) return [];
+  const o = opts && typeof opts === "object" ? opts : {};
+  const targetCount = Math.max(6, Math.min(24, Number(o.targetCount) || 18));
+  const perQueryLimit = Math.max(10, Math.min(25, Number(o.limit) || 20));
   const queries = buildPubmedQueryFallbacks(titleSeed || questionSeed, questionSeed || titleSeed);
   if (!queries.length) {
     const fallback = extractPubmedQueryFromClaim(titleSeed || questionSeed, questionSeed || titleSeed);
@@ -2752,13 +2765,14 @@ async function fetchBackgroundRefsForTopic(titleSeed, questionSeed, env) {
   const out = [];
   const seenPmid = new Set();
   const start = Date.now();
+  const budgetMs = Number(o.budgetMs) || 6500;
   for (const q of queries) {
-    if (out.length >= 10 || Date.now() - start > 4500) break;
+    if (out.length >= targetCount || Date.now() - start > budgetMs) break;
     try {
       const hits = await searchPubmedReferences(q, {
         contactEmail: env.RESEARCH_CONTACT_EMAIL,
         env,
-        limit: 12,
+        limit: perQueryLimit,
         deadline: Date.now() + 3800,
         timeoutMs: 3000,
         maxRetries: 1,
@@ -2767,9 +2781,8 @@ async function fetchBackgroundRefsForTopic(titleSeed, questionSeed, env) {
         if (!h || !h.pmid || seenPmid.has(h.pmid)) continue;
         seenPmid.add(h.pmid);
         out.push(h);
-        if (out.length >= 12) break;
+        if (out.length >= targetCount) break;
       }
-      if (out.length >= 6) break;
     } catch (e) {}
   }
   return out;
@@ -2852,7 +2865,7 @@ function buildManuscriptExpandPrompt(ctx) {
     (ctx.robSummary ? "\nRisk of bias: " + ctx.robSummary : "") +
     (ctx.gradeSummary ? "\nGRADE certainty: " + ctx.gradeSummary : "") +
     (ctx.sensSummary ? "\nSensitivity & reporting bias:\n" + ctx.sensSummary : "") +
-    (ctx.mcContext ? "\nMaster Chart dataset summary:\n" + ctx.mcContext : "") +
+    (ctx.mcContext ? "\nCohort dataset variable summary:\n" + ctx.mcContext : "") +
     (ctx.tokens && ctx.tokens.length ? "\nAllowed result tokens: " + ctx.tokens.join(", ") : "") +
     (ctx.datasetSourceLine ? "\nDataset source: " + ctx.datasetSourceLine : "") +
     (ctx.studyList ? "\nIncluded studies:\n" + String(ctx.studyList).slice(0, 8000) : "") +
@@ -2994,6 +3007,7 @@ export async function aiDraft(ctx, projectId, body) {
   let manuscriptRefsContext = null;
   let manuscriptDraftCtx = null;
   let caseReportDraftOpt = null;
+  let caseReportRefsContext = null;
   let expandIsMeta = false;
   const draftStartMs = Date.now();
   if (task === "protocol") {
@@ -3157,29 +3171,47 @@ export async function aiDraft(ctx, projectId, body) {
       /case[\s_-]?series/i.test(String(input.articleType || "")) ||
       (/\bPatient\s+1\b/i.test(caseText) && /\bPatient\s+2\b/i.test(caseText));
     caseReportDraftOpt = await resolveAiDraftOption(db, input);
+    const crTitleSeed = asText(input.title || project.title, 300) || caseText.split(/[.!?\n]/)[0].slice(0, 180);
+    let crBgRefs = Array.isArray(input.backgroundRefs) ? input.backgroundRefs : [];
+    if (!crBgRefs.length && input.fetchBackgroundRefs === true && env.RESEARCH_CONTACT_EMAIL && crTitleSeed) {
+      crBgRefs = await fetchBackgroundRefsForTopic(crTitleSeed, asText(project.research_question, 500), env, { targetCount: 10, limit: 12, budgetMs: 4200 });
+    }
+    caseReportRefsContext = (crBgRefs.length || (bits.includedRecords && bits.includedRecords.length) || (bits.studies && bits.studies.length))
+      ? buildProjectReferences(bits, { backgroundRefs: crBgRefs })
+      : null;
+    const crRefsPrompt = caseReportRefsContext && caseReportRefsContext.bgList && caseReportRefsContext.bgList.length
+      ? ("\nVerified PubMed references for Introduction and Discussion (cite relevant ones inline using exact [@key] tokens):\n" +
+          caseReportRefsContext.bgList.map((r) => "[@" + r.key + "] " + r.citation.slice(0, 260)).join("\n"))
+      : "";
+    const crHasRefs = !!(caseReportRefsContext && caseReportRefsContext.byKey && caseReportRefsContext.byKey.size > 0);
     const crDir = DRAFT_OPTIONS && typeof DRAFT_OPTIONS.buildAskMaikDirectives === "function"
       ? DRAFT_OPTIONS.buildAskMaikDirectives(caseReportDraftOpt, { isCaseReport: true })
       : { lengthRule: "", journalRule: "" };
     system = (isCaseSeries
-      ? ("You draft a clinical case series manuscript from de-identified multi-patient case notes following CARE/case-series reporting standards. " +
+      ? ("You draft a clinical case series manuscript from de-identified multi-patient case notes following CARE and peer-reviewed case-series reporting standards (comparable to Cureus or Oxford Medical Case Reports). " +
         "Return ONLY JSON {sections:{title, keywords, abstract, introduction, casePresentation, timeline, discussion, conclusion, patientPerspective, learningPoints}}. " +
         "title must identify the series as a Case Series. keywords must be an array of 3 to 6 short medical terms including 'Case Series'. " +
-        "casePresentation must present every patient in the series clearly (individual patient summaries plus a concise markdown summary table comparing demographics, key investigations, treatment, and outcomes across all patients) as well as any series-level summary counts. " +
+        "casePresentation must present every patient clearly (`### Case 1`, `### Case 2`, ..., each covering presentation, investigations, treatment, and outcome) PLUS a concise markdown summary table comparing demographics, key investigations, treatment, and outcomes across all patients as well as series-level summary counts. " +
         "timeline must summarize chronological Day N events across the patients in the series. ")
-      : ("You draft a clinical case report manuscript from de-identified case notes following CARE guidelines. " +
+      : ("You draft a clinical case report manuscript from de-identified case notes following CARE guidelines and peer-reviewed clinical case report standards (comparable to Cureus or Oxford Medical Case Reports). " +
         "Return ONLY JSON {sections:{title, keywords, abstract, introduction, casePresentation, timeline, discussion, conclusion, patientPerspective, learningPoints}}. " +
-        "keywords must be an array of 3 to 6 short medical terms including 'Case Report'. ")) +
-      "learningPoints must be an array of strings. patientPerspective is a string or empty string ''. " +
+        "keywords must be an array of 3 to 6 short medical terms including 'Case Report'. " +
+        "Organize casePresentation with clear markdown subheadings (`### Initial presentation`, `### Investigations and differential diagnosis`, `### Treatment and follow-up`). ")) +
+      "Organize discussion with clear clinical subheadings (`### Diagnostic reasoning and clinical significance`, `### Comparison with published cases`, `### Strengths, limitations, and clinical takeaway`). " +
+      "learningPoints must be an array of 3 to 5 concise clinical takeaway strings. patientPerspective is a string or empty string ''. " +
       "Include all clinical findings, investigation values, dates/Day N timeline events, and follow-up details present in the case notes. " +
-      "Do not invent facts, numbers, dates, patient names, hospital numbers, citations, authors, DOIs, or PMIDs, and never emit placeholder tokens such as [@key]. " +
-      "All clinical facts and numbers must come directly from the case text." +
+      (crHasRefs
+        ? "Cite 5 to 10 verified PubMed references from the list below in Introduction and Discussion using exact [@key] tokens. Never invent any citation key not listed below, and never fabricate PMIDs or DOIs. "
+        : "Do not invent facts, numbers, dates, patient names, hospital numbers, citations, authors, DOIs, or PMIDs, and never emit placeholder tokens such as [@key]. ") +
+      "All clinical facts and numbers must come directly from the case text. NEVER mention 'ResearchMD', 'StewardMD', 'MaiK', or 'Master Chart' in any section. " +
       (crDir.lengthRule ? " " + crDir.lengthRule : "") +
       (crDir.journalRule ? " " + crDir.journalRule : "");
     prompt = "Project title: " + (project.title || "") +
       (isCaseSeries ? "\nStudy design: Case Series" : "") +
       (caseReportDraftOpt.journalSpec ? "\nTarget journal: " + (caseReportDraftOpt.journalSpec.name || caseReportDraftOpt.journalId) +
         (caseReportDraftOpt.articleType ? " (" + caseReportDraftOpt.articleType + ")" : "") : "") +
-      "\nCase notes:\n" + caseText;
+      "\nCase notes:\n" + caseText +
+      crRefsPrompt;
   } else if (task === "manuscript_expand") {
     const datasetSource = (input.datasetSource && typeof input.datasetSource === "object") ? input.datasetSource : null;
     const titleSeedExp = asText(input.title || project.title, 300);
@@ -3318,48 +3350,49 @@ export async function aiDraft(ctx, projectId, body) {
     const hasCoxInResults = /\bcox\b/i.test(savedResults || "");
     const hasForestPlotInResults = /\blogistic regression\b|\bcox\b/i.test(savedResults || "");
     const statMethodsGuidance = hasSurvivalAnalysis
-      ? "statistical methods (explicitly naming Mann-Whitney U or t-test for continuous variables and chi-square or Fisher's exact test for categorical variables rather than vague phrasing like 'tests underlying Table 1', " + (hasLogisticInResults ? "multivariable logistic and Cox regression with Efron approximation for ties, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set" : "multivariable Cox proportional-hazards regression with Efron approximation for ties, explicitly explaining why the adjustment covariates were selected") + ", Schoenfeld proportional-hazards check using Kaplan-Meier time transformation, and software name ResearchMD without internal version codenames like 'rod2')"
-      : "statistical methods (explicitly naming the exact tests used in the saved analyses such as Mann-Whitney U or t-test, chi-square or Fisher's exact test, multivariable logistic regression, linear regression, or Spearman/Pearson correlation, explaining why adjustment covariates were selected, and software name ResearchMD without internal version codenames like 'rod2'; do NOT mention or apologise for missing Cox regression, survival analysis, or Schoenfeld checks)";
+      ? "statistical methods under `### Statistical analysis` (explicitly naming Mann-Whitney U or t-test for continuous variables and chi-square or Fisher's exact test for categorical variables rather than vague phrasing like 'tests underlying Table 1', " + (hasLogisticInResults ? "multivariable logistic and Cox regression with Efron approximation for ties, explicitly explaining why the adjustment covariates were selected and why logistic and Cox share the same adjustment set" : "multivariable Cox proportional-hazards regression with Efron approximation for ties, explicitly explaining why the adjustment covariates were selected") + ", Schoenfeld proportional-hazards check using Kaplan-Meier time transformation, and ending with the exact single sentence 'Statistical analyses were performed using ResearchMD (MaiKnowledge LLP, India).' — never write internal version codenames like 'rod2' or StewardMD/MaiK)"
+      : "statistical methods under `### Statistical analysis` (explicitly naming the exact tests used in the primary analysis such as Mann-Whitney U or t-test, chi-square or Fisher's exact test, multivariable logistic regression, linear regression, or Spearman/Pearson correlation, explaining why adjustment covariates were selected, and ending with the exact single sentence 'Statistical analyses were performed using ResearchMD (MaiKnowledge LLP, India).' — never write internal version codenames like 'rod2' or StewardMD/MaiK; do NOT mention or apologise for missing Cox regression, survival analysis, or Schoenfeld checks)";
     const declObsGuidance = datasetSourceLine
       ? "Include a Declarations section with an explicit public de-identified dataset ethics statement (plus [Author: confirm institutional ethics exemption if required]), funding, competing interests, data availability, and author contributions ([Author: ...] placeholders). "
       : "Include a Declarations section covering institutional ethics committee approval and participant informed consent (using the supplied IEC details or [Author: insert IEC approval number]), funding, competing interests, data availability, and author contributions ([Author: ...] placeholders); do NOT claim the data came from a public dataset. ";
     const designGuidance = isTrial
       ? "Follow CONSORT 2025 reporting for randomised controlled trials using all study details provided in Plan, Sample Size, Protocol, Randomisation & Blinding, CONSORT flow, Ethics (IEC), Trial Registration (CTRI), and Notes. " +
         "In the Abstract (structured: Background, Methods, Results, Conclusions), state trial design, randomisation/blinding, intervention vs comparator, primary outcome, exact numbers randomised and analysed per arm, primary and key secondary outcomes with effect estimates/CIs/p-values, and trial registration number if supplied. " +
-        "In Methods, explicitly cover: (1) trial design and allocation ratio; (2) setting, locations, and participant eligibility criteria (or [Author: insert setting and recruitment dates] if not supplied); (3) intervention and comparator dosing, schedule, and co-interventions; (4) prespecified primary and secondary outcomes with timepoints; (5) sample size determination using the supplied inputs; (6) random sequence generation (method, block sizes, allocation ratio, and strata from Randomisation); (7) allocation concealment mechanism (sequentially numbered opaque sealed envelopes or central concealment from Randomisation); (8) randomisation implementation (independent list keeper generating sequence vs clinicians enrolling and assigning participants); (9) exact groups blinded and masking method (never vague labels alone); and (10) " + statMethodsGuidance + ", plus analysis population (intention-to-treat vs per-protocol) and harms assessment. " +
-        "In Results, cover: CONSORT participant flow with exact screened, excluded, randomised, allocated, lost/discontinued, and analysed counts" + (consortJson ? " (referencing Figure 1)" : "") + ", baseline demographic and clinical balance by arm (Table 1), primary and secondary outcomes reporting counts, medians/means, effect measures (RR/OR/mean or median difference) with 95% CIs and p-values, adjusted regression results" + (hasForestPlotInResults ? " (Table 2 and Figure " + (consortJson ? "2" : "1") + ")" : "") + ", and adverse events/harms (or state that systematic adverse-event data were not captured in the dataset). " +
-        "In Discussion, interpret findings in context of prior trials (citing [@key]), limitations, and generalisability. " +
+        "In Methods, organize with markdown subheadings (`### Trial design and setting`, `### Participants and eligibility criteria`, `### Intervention and outcomes`, `### Sample size`, `### Randomisation and blinding`, `### Statistical analysis`) covering: (1) trial design and allocation ratio; (2) setting, locations, and participant eligibility criteria (or [Author: insert setting and recruitment dates] if not supplied); (3) intervention and comparator dosing, schedule, and co-interventions; (4) prespecified primary and secondary outcomes with timepoints; (5) sample size determination using the supplied inputs; (6) random sequence generation (method, block sizes, allocation ratio, and strata from Randomisation); (7) allocation concealment mechanism (sequentially numbered opaque sealed envelopes or central concealment from Randomisation); (8) randomisation implementation (independent list keeper generating sequence vs clinicians enrolling and assigning participants); (9) exact groups blinded and masking method (never vague labels alone); and (10) " + statMethodsGuidance + ", plus analysis population (intention-to-treat vs per-protocol) and harms assessment. " +
+        "In Results, organize with markdown subheadings (`### Participant flow`, `### Baseline characteristics`, `### Primary and secondary outcomes`, `### Harms and adverse events`) covering: CONSORT participant flow with exact screened, excluded, randomised, allocated, lost/discontinued, and analysed counts" + (consortJson ? " (referencing Figure 1)" : "") + ", baseline demographic and clinical balance by arm (Table 1), primary and secondary outcomes reporting counts, medians/means, effect measures (RR/OR/mean or median difference) with 95% CIs and p-values, adjusted regression results" + (hasForestPlotInResults ? " (Table 2 and Figure " + (consortJson ? "2" : "1") + ")" : "") + ", and adverse events/harms (or state that systematic adverse-event data were not captured in the clinical dataset). " +
+        "In Discussion, organize with markdown subheadings (`### Principal findings`, `### Comparison with prior trials`, `### Strengths, limitations, and generalisability`, `### Clinical implications`) interpreting findings in context of prior trials (citing [@key]), limitations, and generalisability. " +
         "Include a Declarations section with Ethics approval (IEC), Trial registration (CTRI), Informed consent, Funding, Competing interests, Data availability (de-identified participant data availability statement; never omit Data availability), Authors and affiliations, and Author contributions (using [Author: ...] placeholders only for unsupplied metadata). "
       : (isMeta
         ? "Follow PRISMA 2020 reporting for systematic reviews and meta-analyses. Do NOT report missing randomisation, blinding, CONSORT flow, or CTRI trial registration unless supplied. Use all study details provided in Protocol, Searches, PRISMA Flow, Studies, Risk of Bias, GRADE certainty, Sensitivity/Reporting Bias, Ethics, and Notes. " +
           "In the Abstract (structured: Background, Objectives, Methods, Results, Conclusion), ALWAYS include both the database search month AND four-digit year (e.g. November 2026), number of pooled trials (e.g. 'four trials', WITHOUT putting ({{run:id.k}}) in parentheses after it) and total included studies, total pooled participants ({{run:id.n}} when available; if participant totals were not reported for all trials, state 'participant totals were not reported for all trials' and give the known total for those that reported them, without claiming the pooled estimate is missing), pooled estimate with 95% CI using the exact {{run:...}} tokens (do not repeat 'random-effects' before {{run:id.model}}), heterogeneity, GRADE certainty, and NO [@key] citations. " +
-          "In Methods, cover: (1) protocol & registration (cite protocol status/PROSPERO ID or [Author: insert PROSPERO registration number]); (2) PICO eligibility criteria; (3) information sources with search dates (month/year) and note that full search strings are in the Appendix; (4) selection process (deduplication, screening workflow); (5) data collection & data items; (6) RoB 2 assessment across 5 domains; (7) effect measures and synthesis (REML + Knapp-Hartung, Cochran's Q, and exact Higgins-Thompson I^2 = tau^2 / (tau^2 + s^2) vs Q-based fixed-effect I^2 = max(0, (Q - df)/Q); state when trial-level CIs or directional standardisations are computed from extracted 2x2 counts via Wald log-RR or reciprocal RR); (8) sensitivity analyses (leave-one-out, fixed-effect comparison); (9) reporting bias assessment (Egger/funnel threshold k >= 10); and (10) GRADE certainty assessment across 5 domains. " +
+          "In Methods, organize with markdown subheadings (`### Protocol and eligibility criteria`, `### Information sources and search strategy`, `### Selection and data collection`, `### Risk of bias and certainty assessment`, `### Statistical synthesis`) covering: (1) protocol & registration (cite protocol status/PROSPERO ID or [Author: insert PROSPERO registration number]); (2) PICO eligibility criteria; (3) information sources with search dates (month/year) and note that full search strings are in the Appendix; (4) selection process (deduplication, screening workflow); (5) data collection & data items; (6) RoB 2 assessment across 5 domains; (7) effect measures and synthesis (REML + Knapp-Hartung, Cochran's Q, and exact Higgins-Thompson I^2 = tau^2 / (tau^2 + s^2) vs Q-based fixed-effect I^2 = max(0, (Q - df)/Q); state when trial-level CIs or directional standardisations are computed from extracted 2x2 counts via Wald log-RR or reciprocal RR, and cite software ONCE as 'Statistical analyses were performed using ResearchMD (MaiKnowledge LLP, India).'); (8) sensitivity analyses (leave-one-out, fixed-effect comparison); (9) reporting bias assessment (Egger/funnel threshold k >= 10); and (10) GRADE certainty assessment across 5 domains. " +
           "In Results, cover: PRISMA selection flow, study characteristics summary (referencing Appendix and explicitly stating why non-pooled included studies were summarised qualitatively rather than pooled, e.g. missing extractable dichotomous primary-outcome data), RoB 2 domain and overall results, individual trial and pooled outcome results (using the exact {{run:...}} tokens; never say the primary pooled estimate is unavailable when a saved run is present; if a trial quote includes event counts or percentages without arm denominators, include those quoted event counts/percentages consistently in Results; when a trial's pooled/Table-1 effect (e.g. RR 0.266, 95% CI 0.09 to 0.788) is the directional standardisation of a paper-printed opposite-direction RR (e.g. 3.76) or uses exact Wald 2x2 CIs, explicitly state BOTH the direction-standardised pooled value and the paper-printed value so Results never contradict Table 1 or Figure 4), leave-one-out and fixed-effect sensitivity results, reporting bias (or why omitted when k < 10), and GRADE Summary of Findings prose. " +
           "Include a Declarations section covering ethics (aggregate published data), funding, competing interests, data availability, authors and affiliations, and author contributions (with [Author: ...] fill-in placeholders where needed). "
         : (isDiagnostic
           ? "This is a primary diagnostic accuracy study (" + (studyType || "Diagnostic Accuracy Study") + ") following STARD 2015 reporting principles. Do NOT expect or mention randomisation, blinding of treatment allocation, CONSORT flow, or PROSPERO registration unless provided below. " +
             "Use all supplied details from Plan, Sample Size, Protocol, Master Chart Variable Summary, Ethics (IEC), and Notes. " +
             "In Abstract (structured: Background, Methods, Results, Conclusion), identify the report as a diagnostic accuracy study, name the index test(s) and reference standard, state total sample size and reference-positive count, and report AUC (95% CI), Youden cut-offs, sensitivity, and specificity. " +
-            "In Methods, cover STARD Items 5-18: prospective vs retrospective design, consecutive/random sampling, setting and enrolment dates, eligibility criteria, technical details of index test(s) and reference standard (plus rationale for the reference standard), whether index and reference readers were blinded to each other's results, pre-specified vs exploratory Youden cut-offs, handling of indeterminate/missing results, sample size calculation (Buderer formula), and statistical methods (ROC curves with DeLong 95% CIs, paired DeLong comparison if multiple tests, Clopper-Pearson exact 95% CIs for sensitivity/specificity, PPV/NPV, likelihood ratios LR+/LR-, and Table 1 group comparisons in ResearchMD). " +
-            "In Results, cover STARD Items 19-25: participant flow" + (input.strobe ? " (referencing Figure 1, STARD participant flow diagram)" : "") + ", baseline demographic and clinical characteristics (Table 1), disease severity and alternative diagnoses, time interval between index test and reference standard, 2x2 cross-tabulation (TP, FP, FN, TN) and diagnostic accuracy estimates with 95% CIs (Table 2), ROC curve (Figure " + (input.strobe ? "2" : "1") + "), and any adverse events (or state that none occurred). Preserve ALL exact counts, AUCs, cut-offs, CIs, sensitivities, specificities, PPV/NPV, LR+/LR-, and DeLong p-values from the saved analyses. " +
-            "In Discussion, cover limitations (spectrum bias, exploratory Youden cut-off optimism, single-centre setting), comparison with prior studies (using [@key]), and clinical utility (triage/rule-in/rule-out role). " +
+            "In Methods, organize with markdown subheadings (`### Study design and setting`, `### Participants and eligibility criteria`, `### Index test and reference standard`, `### Sample size`, `### Statistical analysis`) covering STARD Items 5-18: prospective vs retrospective design, consecutive/random sampling, setting and enrolment dates, eligibility criteria, technical details of index test(s) and reference standard (plus rationale for the reference standard), whether index and reference readers were blinded to each other's results, pre-specified vs exploratory Youden cut-offs, handling of indeterminate/missing results, sample size calculation (Buderer formula), and statistical methods (ROC curves with DeLong 95% CIs, paired DeLong comparison if multiple tests, Clopper-Pearson exact 95% CIs for sensitivity/specificity, PPV/NPV, likelihood ratios LR+/LR-, and ending with 'Statistical analyses were performed using ResearchMD (MaiKnowledge LLP, India).'). " +
+            "In Results, cover STARD Items 19-25: participant flow" + (input.strobe ? " (referencing Figure 1, STARD participant flow diagram)" : "") + ", baseline demographic and clinical characteristics (Table 1), disease severity and alternative diagnoses, time interval between index test and reference standard, 2x2 cross-tabulation (TP, FP, FN, TN) and diagnostic accuracy estimates with 95% CIs (Table 2), ROC curve (Figure " + (input.strobe ? "2" : "1") + "), and any adverse events (or state that none occurred). Preserve ALL exact counts, AUCs, cut-offs, CIs, sensitivities, specificities, PPV/NPV, LR+/LR-, and DeLong p-values from the primary analyses. " +
+            "In Discussion, organize with subheadings (`### Principal findings`, `### Comparison with prior studies`, `### Strengths and limitations`, `### Clinical utility`) covering spectrum bias, exploratory Youden cut-off optimism, single-centre setting, comparison with prior studies (using [@key]), and triage/rule-in/rule-out utility. " +
             declObsGuidance + "Include protocol access and registration details (or note non-registration). "
           : "This is an observational study (" + (studyType || "observational") + ") following STROBE reporting principles. Do NOT expect or mention randomisation, blinding, CONSORT flow, or CTRI trial registration as missing, and do NOT include PROSPERO registration, unless provided below. " +
-            "Use all supplied details from Plan, Sample Size, Protocol, Master Chart Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
-            "In Methods, cover STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), and " + statMethodsGuidance + ". " +
-            "In Results, cover: participants" + (hasSurvivalAnalysis ? " and follow-up duration" : "") + ", descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values" + (hasCoxInResults ? " (Table 2)" : "") + ", " + (hasSurvivalAnalysis ? "proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the saved analysis results without omitting rows or covariates. " : "and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, and EPV from the saved analysis results without omitting rows or covariates. ") + (input.strobe ? "Reference Figure 1 (STROBE participant flow diagram) in Results. " : "") + (hasForestPlotInResults ? ("Reference Figure " + (input.strobe ? "2" : "1") + " (Forest plot of adjusted effect estimates) in Results. ") : "") + (hasKaplanMeierInResults ? ("Reference Figure " + ((input.strobe ? 1 : 0) + (hasForestPlotInResults ? 1 : 0) + 1) + " (Kaplan-Meier survival curve with numbers at risk) in Results. ") : "") +
-            "In Discussion, cover: key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
+            "Use all study details from Plan, Sample Size, Protocol, Cohort Variable Summary, Dataset Source, Ethics (IEC), and Notes. " +
+            "In Methods, organize with markdown subheadings (`### Study design and setting`, `### Participants and eligibility criteria`, `### Variables, data sources, and outcomes`, `### Sample size`, `### Statistical analysis`) covering STROBE items: setting and dates/follow-up (or [Author: insert setting and enrolment dates] if not supplied), eligibility criteria, data source (cite [@dataset_source] when present), exact variable definitions with units (never raw snake_case), sources of bias, sample size and events per variable (EPV), missing-data handling (exact missing counts), and " + statMethodsGuidance + ". " +
+            "In Results, organize with markdown subheadings (`### Participant flow and baseline characteristics`, `### Primary and multivariable analyses`" + (hasSurvivalAnalysis ? ", `### Survival and sensitivity analyses`" : "") + ") covering: participants" + (hasSurvivalAnalysis ? " and follow-up duration" : "") + ", descriptive baseline characteristics (Table 1), outcome counts, main results reporting BOTH unadjusted (bivariable/crude) and adjusted estimates with 95% CIs and p-values" + (hasCoxInResults ? " (Table 2)" : "") + ", " + (hasSurvivalAnalysis ? "proportional hazards check, and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, EPV, and Schoenfeld results from the primary analysis results without omitting rows or covariates. " : "and sensitivity/other analyses. Preserve ALL variables, counts, unadjusted and adjusted estimates, confidence intervals, p-values, and EPV from the primary analysis results without omitting rows or covariates. ") + (input.strobe ? "Reference Figure 1 (STROBE participant flow diagram) in Results. " : "") + (hasForestPlotInResults ? ("Reference Figure " + (input.strobe ? "2" : "1") + " (Forest plot of adjusted effect estimates) in Results. ") : "") + (hasKaplanMeierInResults ? ("Reference Figure " + ((input.strobe ? 1 : 0) + (hasForestPlotInResults ? 1 : 0) + 1) + " (Kaplan-Meier survival curve with numbers at risk) in Results. ") : "") +
+            "In Discussion, organize with markdown subheadings (`### Principal findings`, `### Comparison with prior studies`, `### Strengths and limitations`, `### Clinical implications`) covering key results, comparison with prior studies (using [@key]), limitations, cautious non-causal interpretation, and generalisability. " +
             declObsGuidance + "Do NOT include PROSPERO registration or clinical trial registration in Declarations. "));
-    system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion, Declarations). " +
+    system = "You draft an IMRaD medical research manuscript (Abstract, Introduction, Methods, Results, Discussion, Declarations) formatted to top-tier peer-reviewed journal standards (The BMJ, PLOS Medicine, JAMA). " +
       "Return ONLY JSON {title, keywords, sections:[{id, heading, text}]} where keywords is an array of 3 to 6 short MeSH-style terms and id is one of abstract, introduction, methods, results, discussion, declarations. " +
       designGuidance +
+      REAL_PAPER_BRAND_HYGIENE_RULE +
       directives.depthRule +
       directives.journalRule +
       directives.sectionFocusRule +
       lengthRule +
       boilerplateRule +
       citationRule +
-      "Never write that details were not provided when those fields are supplied below. " +
+      "Cite 10 to 20 verified PubMed references in Introduction and Discussion when provided below. Never write that details were not provided when those fields are supplied below. " +
       numberRule +
       "Do not invent citations, patient identifiers, or unverified claims.";
     prompt = "Title: " + titleText +
@@ -3384,11 +3417,11 @@ export async function aiDraft(ctx, projectId, body) {
       (runN != null ? "\nTotal pooled participants across analysed trials: " + runN : "") +
       (heterogeneityNote ? "\n" + heterogeneityNote : "") +
       (sensCtx.summaryText ? "\n" + sensCtx.summaryText : "") +
-      (mcContext ? "\nMaster Chart dataset summary:\n" + mcContext : "") +
+      (mcContext ? "\nCohort variable summary:\n" + mcContext : "") +
       (datasetSourceLine ? "\nDataset source (cite using its [@key]):\n" + datasetSourceLine : "") +
       (notes ? "\nAdditional study notes: " + notes : "") +
       "\nAllowed result tokens (use these exact strings, do not invent numbers): " + (tokens.join(", ") || "(none saved yet)") +
-      (savedResults && !(isMeta && tokens.length && !input.savedResults) ? "\nSaved study analysis results:\n" + savedResults : "") +
+      (savedResults && !(isMeta && tokens.length && !input.savedResults) ? "\nPrimary statistical analysis outputs:\n" + savedResults : "") +
       (studyList ? "\nExtracted included studies (cite by [@key]):\n" + studyList : "") +
       (otherIncludedList ? "\nAdditional included records in review (cite by [@key]):\n" + otherIncludedList : "") +
       (backgroundList ? "\nVerified PubMed background references for Introduction/Discussion (cite by [@key]):\n" + backgroundList : "");
@@ -3456,7 +3489,18 @@ export async function aiDraft(ctx, projectId, body) {
   }
   else if (task === "publication_consent") draft = publicationConsentDraft(parsed, input.language);
   else if (task === "case_report_draft") {
-    draft = caseReportDraft(parsed);
+    draft = caseReportDraft(parsed, caseReportRefsContext);
+    if (draft && caseReportRefsContext && caseReportRefsContext.bgList && caseReportRefsContext.bgList.length) {
+      const crCited = new Set();
+      for (const k of ["introduction", "casePresentation", "timeline", "discussion", "conclusion"]) {
+        for (const cid of citeIds(draft.sections[k] || "")) crCited.add(cid);
+      }
+      const crRefsOut = [];
+      for (const bg of caseReportRefsContext.bgList) {
+        if (crCited.has(bg.key) || crCited.has("k:" + bg.key)) crRefsOut.push(bg);
+      }
+      if (crRefsOut.length) draft.references = crRefsOut;
+    }
     if (draft && caseReportDraftOpt) {
       draft.draftOption = {
         lengthMode: caseReportDraftOpt.lengthMode,
@@ -3473,7 +3517,7 @@ export async function aiDraft(ctx, projectId, body) {
             { id: "discussion", text: draft.sections.discussion || "" },
             { id: "conclusion", text: draft.sections.conclusion || "" },
           ],
-          references: [],
+          references: Array.isArray(draft.references) ? draft.references : [],
         }, caseReportDraftOpt.journalSpec, caseReportDraftOpt.articleType);
         if (crLim && crLim.warnings && crLim.warnings.length) {
           draft.warnings = crLim.warnings;

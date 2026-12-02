@@ -307,29 +307,43 @@
     curOps.push("0.75 w 0.80 0.84 0.88 RG " + marginL + " " + y.toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + y.toFixed(2) + " l S");
     y -= 18;
 
-    function addHeading(heading, sizePt) {
-      var sz = sizePt || 12;
-      var hLines = wrapLines(heading, contentW, sz, true);
-      ensureSpace(hLines.length * (sz + 4) + 26);
-      y -= 4;
-      for (var i = 0; i < hLines.length; i++) {
-        drawText(marginL, y, hLines[i], "F2", sz, 0.07, 0.11, 0.27);
-        y -= (sz + 4);
+    function addHeading(heading, sizePt, isSubheading) {
+      var sz = sizePt || (isSubheading ? 11.5 : 13.8);
+      var hLines = wrapLines(heading, contentW - (isSubheading ? 0 : 8), sz, true);
+      ensureSpace(hLines.length * (sz + 5) + (isSubheading ? 22 : 30));
+      y -= (isSubheading ? 6 : 10);
+      if (!isSubheading) {
+        var barH = hLines.length * (sz + 4) + 2;
+        curOps.push("0.118 0.251 0.686 rg " + marginL.toFixed(2) + " " + (y - barH + sz + 1).toFixed(2) + " 2.50 " + barH.toFixed(2) + " re f");
       }
-      y -= 2;
+      var tx = isSubheading ? marginL : (marginL + 8);
+      for (var i = 0; i < hLines.length; i++) {
+        if (isSubheading) {
+          drawText(tx, y, hLines[i], "F2", sz, 0.118, 0.251, 0.686);
+        } else {
+          drawText(tx, y, hLines[i], "F2", sz, 0.067, 0.110, 0.267);
+        }
+        y -= (sz + 4.5);
+      }
+      if (!isSubheading) {
+        curOps.push("0.40 w 0.89 0.86 0.80 RG " + marginL + " " + (y + 1).toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + (y + 1).toFixed(2) + " l S");
+        y -= 6;
+      } else {
+        y -= 2;
+      }
     }
 
     function addStyledParagraph(text, indentPt) {
       var ix = indentPt || 0;
       var raw = String(text || "").replace(/\s+/g, " ").trim();
       if (!raw) return;
-      var lines = wrapStyledLine(raw, contentW - ix, 10.5);
+      var lines = wrapStyledLine(raw, contentW - ix, 11);
       for (var i = 0; i < lines.length; i++) {
-        ensureSpace(15);
-        drawStyledLine(marginL + ix, y, lines[i], 10.5, 0.12, 0.16, 0.23);
-        y -= 14.5;
+        ensureSpace(16.5);
+        drawStyledLine(marginL + ix, y, lines[i], 11, 0.10, 0.14, 0.22);
+        y -= 15.8;
       }
-      y -= 5;
+      y -= 7;
     }
 
     var tblCounter = 1;
@@ -426,7 +440,7 @@
         var hm = ln.match(/^#{2,4}\s+(.+)$/);
         if (hm) {
           flushPara();
-          addHeading(hm[1], 10.8);
+          addHeading(hm[1], 11.5, true);
           i++;
           continue;
         }
@@ -522,7 +536,88 @@
       pageImgRefs.push({});
     }
 
-    // Running header (p>=2) and "Page X of Y" footer on EVERY page
+    /* Brand vector logos for every-page footer (matches research.js RMD_MARK_PATHS and index.html sbs-logo-trace). */
+    function drawResearchMdLogo(ops, x0, y0, hPt) {
+      var s = hPt / 589;
+      var k = 0.55228475;
+      function px(x) { return (x0 + x * s).toFixed(2); }
+      function py(y) { return (y0 + (589 - y) * s).toFixed(2); }
+      ops.push("q 0.118 0.251 0.686 rg");
+      ops.push(px(0) + " " + py(589) + " " + (110 * s).toFixed(2) + " " + (589 * s).toFixed(2) + " re f");
+      ops.push(
+        px(135) + " " + py(0) + " m " +
+        px(257) + " " + py(0) + " l " +
+        px(257 + k * 175) + " " + py(0) + " " + px(432) + " " + py(175 - k * 175) + " " + px(432) + " " + py(175) + " c " +
+        px(432) + " " + py(175 + k * 175) + " " + px(257 + k * 175) + " " + py(350) + " " + px(257) + " " + py(350) + " c " +
+        px(135) + " " + py(350) + " l " +
+        px(135) + " " + py(265) + " l " +
+        px(257) + " " + py(265) + " l " +
+        px(257 + k * 90) + " " + py(265) + " " + px(347) + " " + py(175 + k * 90) + " " + px(347) + " " + py(175) + " c " +
+        px(347) + " " + py(175 - k * 90) + " " + px(257 + k * 90) + " " + py(85) + " " + px(257) + " " + py(85) + " c " +
+        px(135) + " " + py(85) + " l h f"
+      );
+      ops.push(px(135) + " " + py(372) + " m " + px(195) + " " + py(372) + " l " + px(335) + " " + py(589) + " l " + px(275) + " " + py(589) + " l h f");
+      ops.push(px(250) + " " + py(372) + " m " + px(330) + " " + py(372) + " l " + px(470) + " " + py(589) + " l " + px(390) + " " + py(589) + " l h f");
+      ops.push("Q");
+      return 470 * s;
+    }
+
+    var STEWARD_PATHS = [
+      "M143 53 Q143 53 145.4 53.45 L156.6 55.55 Q159 56 161.25 57.05 L171.75 61.95 Q174 63 179.4 68.25 L204.6 92.75 Q210 98 210 98.45 L210 100.55 Q210 101 208.05 102.5 L198.95 109.5 Q197 111 196.4 111 L193.6 111 Q193 111 188.95 106.8 L170.05 87.2 Q166 83 163.45 81.8 L151.55 76.2 Q149 75 145.85 75 L131.15 75 Q128 75 125.6 76.05 L114.4 80.95 Q112 82 110.2 83.8 L101.8 92.2 Q100 94 99.25 95.5 L95.75 102.5 Q95 104 94.7 104.9 L93.3 109.1 Q93 110 93 113.15 L93 127.85 Q93 131 94.5 133.85 L101.5 147.15 Q103 150 107.05 153.9 L125.95 172.1 Q130 176 127.75 177.95 L117.25 187.05 Q115 189 109.9 183.9 L86.1 160.1 Q81 155 79.65 151.1 L73.35 132.9 Q72 129 72.15 125.55 L72.85 109.45 Q73 106 74.2 103 L79.8 89 Q81 86 83.7 83 L96.3 69 Q99 66 102.45 64.35 L118.55 56.65 Q122 55 125.15 54.7 L139.85 53.3 Q143 53 143 53 Z",
+      "M186 171 Q186 171 176.85 178.95 L134.15 216.05 Q125 224 122.75 225.35 L112.25 231.65 Q110 233 108.05 233.45 L98.95 235.55 Q97 236 95.05 235.85 L85.95 235.15 Q84 235 82.5 234.55 L75.5 232.45 Q74 232 72.2 230.8 L63.8 225.2 Q62 224 62 223.7 L62 222.3 Q62 222 64.25 220.35 L74.75 212.65 Q77 211 78.35 211.6 L84.65 214.4 Q86 215 89 214.7 L103 213.3 Q106 213 122.05 199.65 L196.95 137.35 Q213 124 216.3 123.1 L231.7 118.9 Q235 118 238.15 118.3 L252.85 119.7 Q256 120 258.7 121.35 L271.3 127.65 Q274 129 275.5 130.35 L282.5 136.65 Q284 138 284 138.45 L284 140.55 Q284 141 282.05 142.5 L272.95 149.5 Q271 151 270.55 151 L268.45 151 Q268 151 266.65 149.8 L260.35 144.2 Q259 143 257.5 142.4 L250.5 139.6 Q249 139 246.15 139 L232.85 139 Q230 139 227.9 140.05 L218.1 144.95 Q216 146 211.5 149.75 L190.5 167.25 Q186 171 186 171 Z",
+      "M180 201 Q180 201 180.75 200.4 L184.25 197.6 Q185 197 185.6 197 L188.4 197 Q189 197 190.65 198.95 L198.35 208.05 Q200 210 194.75 214.35 L170.25 234.65 Q165 239 164.85 239.45 L164.15 241.55 Q164 242 169.1 247.1 L192.9 270.9 Q198 276 199.05 276.75 L203.95 280.25 Q205 281 207.25 281.6 L217.75 284.4 Q220 285 223 284.55 L237 282.45 Q240 282 242.25 280.2 L252.75 271.8 Q255 270 256.2 267.75 L261.8 257.25 Q263 255 263.15 252.6 L263.85 241.4 Q264 239 262.8 236 L257.2 222 Q256 219 249.4 212.4 L218.6 181.6 Q212 175 213.95 173.2 L223.05 164.8 Q225 163 225.45 163 L227.55 163 Q228 163 234.6 169.45 L265.4 199.55 Q272 206 273.05 207.65 L277.95 215.35 Q279 217 279.75 219.25 L283.25 229.75 Q284 232 284 235.45 L284 251.55 Q284 255 282.8 258.15 L277.2 272.85 Q276 276 274.2 278.25 L265.8 288.75 Q264 291 262.2 292.2 L253.8 297.8 Q252 299 249.6 299.9 L238.4 304.1 Q236 305 233.9 305.15 L224.1 305.85 Q222 306 219 305.4 L205 302.6 Q202 302 199.45 300.5 L187.55 293.5 Q185 292 177.5 284.5 L142.5 249.5 Q135 242 135.15 241.55 L135.85 239.45 Q136 239 137.05 238.4 L141.95 235.6 Q143 235 148.55 229.9 L174.45 206.1 Q180 201 180 201 Z"
+    ];
+
+    function drawStewardMdLogo(ops, x0, y0, hPt) {
+      var minX = 62, minY = 53, spanW = 222, spanH = 253;
+      var s = hPt / spanH;
+      function sx(x) { return x0 + (x - minX) * s; }
+      function sy(y) { return y0 + (spanH - (y - minY)) * s; }
+      ops.push("q 0.016 0.357 0.263 rg");
+      for (var pi = 0; pi < STEWARD_PATHS.length; pi++) {
+        var toks = STEWARD_PATHS[pi].match(/[MQLZ]|-?\d+(?:\.\d+)?/g) || [];
+        var segs = [];
+        var cx = 0, cy = 0;
+        var ti = 0;
+        while (ti < toks.length) {
+          var cmd = toks[ti++];
+          if (cmd === "M") {
+            cx = parseFloat(toks[ti++]);
+            cy = parseFloat(toks[ti++]);
+            segs.push(sx(cx).toFixed(2) + " " + sy(cy).toFixed(2) + " m");
+          } else if (cmd === "L") {
+            cx = parseFloat(toks[ti++]);
+            cy = parseFloat(toks[ti++]);
+            segs.push(sx(cx).toFixed(2) + " " + sy(cy).toFixed(2) + " l");
+          } else if (cmd === "Q") {
+            var qx = parseFloat(toks[ti++]), qy = parseFloat(toks[ti++]);
+            var ex = parseFloat(toks[ti++]), ey = parseFloat(toks[ti++]);
+            var c1x = cx + (2 / 3) * (qx - cx), c1y = cy + (2 / 3) * (qy - cy);
+            var c2x = ex + (2 / 3) * (qx - ex), c2y = ey + (2 / 3) * (qy - ey);
+            segs.push(
+              sx(c1x).toFixed(2) + " " + sy(c1y).toFixed(2) + " " +
+              sx(c2x).toFixed(2) + " " + sy(c2y).toFixed(2) + " " +
+              sx(ex).toFixed(2) + " " + sy(ey).toFixed(2) + " c"
+            );
+            cx = ex; cy = ey;
+          } else if (cmd === "Z") {
+            segs.push("h");
+          }
+        }
+        ops.push(segs.join(" ") + " f");
+      }
+      ops.push("Q");
+      return spanW * s;
+    }
+
+    function drawFooterText(ops, x, y, text, size, bold, r, g, b) {
+      ops.push("BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " +
+        r.toFixed(3) + " " + g.toFixed(3) + " " + b.toFixed(3) + " rg " +
+        x.toFixed(2) + " " + y.toFixed(2) + " Td (" + pdfEsc(text) + ") Tj ET");
+      return estWidthPt(text, size, bold);
+    }
+
+    // Running header (p>=2) and branded footer + "Page X of Y" on EVERY page
     var totalPages = pages.length;
     var shortHdr = titleText.length > 68 ? titleText.slice(0, 65) + "..." : titleText;
     for (var pIdx = 0; pIdx < totalPages; pIdx++) {
@@ -530,8 +625,21 @@
       if (pIdx > 0) {
         pOps.push("BT /F1 8.5 Tf 0.45 0.50 0.58 rg " + marginL + " 812 Td (" + pdfEsc(shortHdr) + ") Tj ET");
       }
+      pOps.push("q 0.85 0.88 0.92 RG 0.45 w " + marginL + " 44 m " + (pageW - marginR).toFixed(2) + " 44 l S Q");
+      var fxCur = marginL;
+      var fSize = 8.0;
+      var fyBase = 29.5;
+      var rmdW = drawResearchMdLogo(pOps, fxCur, 28.0, 9.8);
+      fxCur += rmdW + 4.0;
+      fxCur += drawFooterText(pOps, fxCur, fyBase, "Created using", fSize, false, 0.40, 0.45, 0.53) + 3.2;
+      fxCur += drawFooterText(pOps, fxCur, fyBase, "ResearchMD", fSize, true, 0.118, 0.251, 0.686) + 4.5;
+      fxCur += drawFooterText(pOps, fxCur, fyBase, "|  Powered by", fSize, false, 0.40, 0.45, 0.53) + 4.0;
+      var smdW = drawStewardMdLogo(pOps, fxCur, 27.6, 10.5);
+      fxCur += smdW + 3.5;
+      drawFooterText(pOps, fxCur, fyBase, "StewardMD", fSize, true, 0.016, 0.357, 0.263);
       var ftr = "Page " + (pIdx + 1) + " of " + totalPages;
-      pOps.push("BT /F1 8.5 Tf 0.45 0.50 0.58 rg " + (pageW - marginR - 60).toFixed(2) + " 34 Td (" + pdfEsc(ftr) + ") Tj ET");
+      var ftrW = estWidthPt(ftr, 8.2, false);
+      drawFooterText(pOps, pageW - marginR - ftrW, fyBase, ftr, 8.2, false, 0.40, 0.45, 0.53);
     }
 
     // Assemble PDF 1.4 objects (binary-safe chunks for optional JPEG XObjects)

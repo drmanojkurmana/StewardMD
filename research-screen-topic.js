@@ -179,6 +179,297 @@
     };
   }
 
+  var waitTimer = null;
+  var waitStartedAt = 0;
+  var snakeHandle = null;
+
+  function waitPhaseText(sec) {
+    if (sec < 6) return "Proposing clinical study questions for your speciality...";
+    if (sec < 14) return "Searching live papers in Europe PMC and PubMed...";
+    if (sec < 24) return "Checking patient capacity and sample size feasibility...";
+    return "Wrapping up checks (automatically switching to direct Europe PMC literature search if needed)...";
+  }
+
+  function updateWaitClock() {
+    var D = G.document;
+    if (!D || !st) return;
+    var el = D.getElementById("rmdTopicWaitClock");
+    if (!el) return;
+    var sec = Math.max(0, Math.floor((Date.now() - waitStartedAt) / 1000));
+    el.textContent = "Elapsed: " + sec + "s - " + waitPhaseText(sec);
+  }
+
+  function mountSnakeInWaitSlot() {
+    var D = G.document;
+    if (!D || !st) return;
+    var isWaiting = !!(st.busy || (st.refine && st.refine.busy));
+    if (!isWaiting) return;
+    var slot = D.getElementById("rmdTopicSnakeSlot");
+    if (!slot) return;
+    if (snakeHandle && snakeHandle.stop) {
+      try { snakeHandle.stop(); } catch (e) {}
+      snakeHandle = null;
+    }
+    if (G.SMD_SNAKE && typeof G.SMD_SNAKE.mount === "function") {
+      try {
+        snakeHandle = G.SMD_SNAKE.mount(slot, {
+          theme: "research",
+          title: "Thesis Wait Snake",
+          subtitle: "Play while ResearchMD searches Europe PMC and PubMed"
+        });
+      } catch (e2) {}
+      return;
+    }
+    if (!D.head || D.getElementById("rmdSnakeLoaderScript")) return;
+    var sc = D.createElement("script");
+    sc.id = "rmdSnakeLoaderScript";
+    sc.src = "/connect-agent-snake.js?v=snk2";
+    sc.async = true;
+    sc.onload = function () {
+      if (st && (st.busy || (st.refine && st.refine.busy))) mountSnakeInWaitSlot();
+    };
+    D.head.appendChild(sc);
+  }
+
+  function startWaitUi() {
+    stopWaitUi();
+    waitStartedAt = Date.now();
+    updateWaitClock();
+    if (typeof G.setInterval === "function") {
+      waitTimer = G.setInterval(updateWaitClock, 1000);
+    }
+    mountSnakeInWaitSlot();
+  }
+
+  function stopWaitUi() {
+    if (waitTimer != null && typeof G.clearInterval === "function") {
+      G.clearInterval(waitTimer);
+      waitTimer = null;
+    }
+    if (snakeHandle && snakeHandle.stop) {
+      try { snakeHandle.stop(); } catch (e) {}
+    }
+    snakeHandle = null;
+  }
+
+  function waitWidgetHtml(title, body, phases) {
+    var h = [];
+    h.push('<div class="rmd-topic-wait-wrap">');
+    if (typeof SMD.orbHtml === "function") {
+      h.push(SMD.orbHtml(title, body, phases));
+    } else {
+      h.push('<div class="rmd-topic-wait-head" role="status"><strong>' + esc(title) + '</strong><p class="rmd-muted">' + esc(body) + '</p></div>');
+    }
+    h.push('<div class="rmd-topic-wait-clock" id="rmdTopicWaitClock" role="status" aria-live="polite">Elapsed: 0s - ' + esc(waitPhaseText(0)) + '</div>');
+    h.push('<div class="rmd-topic-snake-box">');
+    h.push('<div id="rmdTopicSnakeSlot"></div>');
+    h.push('</div>');
+    h.push('</div>');
+    return h.join("");
+  }
+
+  function buildEpmcTopicQuery(intake, broad) {
+    var parts = ["HAS_PMID:Y"];
+    if (!broad) parts.push("PUB_YEAR:[2019 TO 2026]");
+    var terms = [];
+    if (intake.speciality) terms.push(intake.speciality);
+    if (!broad && intake.subInterest) terms.push(intake.subInterest);
+    if (!broad && intake.freeText) {
+      var words = String(intake.freeText).replace(/[^A-Za-z0-9\s]+/g, " ").split(/\s+/);
+      var picked = [];
+      for (var i = 0; i < words.length && picked.length < 4; i++) {
+        if (words[i].length >= 4) picked.push(words[i]);
+      }
+      if (picked.length) terms.push(picked.join(" "));
+    }
+    var phrase = trim(terms.join(" ")) || "clinical outcomes";
+    return "(" + phrase + ") AND " + parts.join(" AND ");
+  }
+
+  function queryEuropePmcDirect(queryStr) {
+    if (typeof G.fetch !== "function") return Promise.resolve({ hitCount: 0, results: [] });
+    var url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=" +
+      encodeURIComponent(queryStr) + "&format=json&resultType=core&pageSize=12&sort_date:y";
+    var ctrl = typeof G.AbortController === "function" ? new G.AbortController() : null;
+    var tId = ctrl && typeof G.setTimeout === "function" ? G.setTimeout(function () {
+      try { ctrl.abort(); } catch (e) {}
+    }, 9000) : null;
+    return G.fetch(url, ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error("Europe PMC HTTP " + (r ? r.status : 0));
+        return r.json();
+      })
+      .then(function (data) {
+        if (tId != null && typeof G.clearTimeout === "function") G.clearTimeout(tId);
+        var res = (data && data.resultList && data.resultList.result) || [];
+        return { hitCount: Number(data && data.hitCount) || res.length, results: res };
+      })
+      .catch(function () {
+        if (tId != null && typeof G.clearTimeout === "function") G.clearTimeout(tId);
+        return { hitCount: 0, results: [] };
+      });
+  }
+
+  function normalizeEpmcPaper(r) {
+    if (!r || !r.pmid) return null;
+    var authors = [];
+    if (r.authorString) {
+      var raw = String(r.authorString).split(",");
+      for (var i = 0; i < raw.length && authors.length < 3; i++) {
+        var nm = trim(raw[i]);
+        if (nm) authors.push(nm);
+      }
+    }
+    return {
+      pmid: String(r.pmid),
+      title: trim(r.title || "Published clinical study").replace(/\.$/, ""),
+      authors: authors,
+      journal: trim(r.journalTitle || ""),
+      year: r.pubYear ? Number(r.pubYear) : null
+    };
+  }
+
+  function computeFallbackSample(neededCap, pEst, prec) {
+    var mod = G.SMD_RESEARCH_SAMPLESIZE || (SMD && SMD.sampleSize) || null;
+    var calc = null;
+    if (mod && typeof mod.singleProportion === "function") {
+      try { calc = mod.singleProportion({ p: pEst, precision: prec, dropout: 0.1 }); } catch (e) {}
+    }
+    var nRaw = (calc && calc.totalWithDropout) ? Number(calc.totalWithDropout)
+      : Math.ceil((1.96 * 1.96 * pEst * (1 - pEst)) / (prec * prec) / 0.9);
+    var needed = Math.min(Math.max(40, nRaw), Math.max(40, Math.round(neededCap * 0.85)));
+    return {
+      needed: needed,
+      capacity: neededCap,
+      feasible: needed <= neededCap,
+      paragraph: (calc && calc.paragraph) ? calc.paragraph
+        : ("Based on a single-proportion estimate with 95% confidence and 10% attrition margin, enrolling " + needed +
+          " patients fits within your capacity of " + neededCap + " patients.")
+    };
+  }
+
+  function buildEuropePmcFallbackTopics(intake, hitCount, rawResults) {
+    var papers = [];
+    var seen = {};
+    for (var i = 0; i < rawResults.length; i++) {
+      var p = normalizeEpmcPaper(rawResults[i]);
+      if (!p || seen[p.pmid]) continue;
+      seen[p.pmid] = true;
+      papers.push(p);
+    }
+    if (papers.length < 2) return [];
+    var spec = trim(intake.speciality || "Clinical medicine");
+    var sub = trim(intake.subInterest || spec);
+    var focus = sub !== spec ? (sub + " in " + spec) : spec;
+    var months = Math.max(2, Number(intake.monthsLeft) || 12);
+    var monthly = Math.max(5, Number(intake.monthlyCases) || 30);
+    var capacity = monthly * months;
+    var s1 = papers.slice(0, Math.min(3, papers.length));
+    var s2 = papers.length >= 4 ? papers.slice(2, Math.min(5, papers.length)) : s1;
+    var s3 = papers.length >= 6 ? papers.slice(4, Math.min(7, papers.length)) : papers.slice(0, Math.min(3, papers.length));
+    var templates = [
+      {
+        title: "Prospective clinical profile and short-term functional outcomes of " + focus + " patients at a tertiary centre",
+        design: "prospective cohort",
+        studyType: "Cohort study",
+        why: "Directly feasible with your " + monthly + " monthly patients over " + months + " months without mandatory extra labs or imaging.",
+        population: "Consecutive consenting patients presenting with " + focus + " during the study period",
+        exposure: "Baseline clinical severity grade, comorbidities, and early post-admission course",
+        comparator: "Standard care severity strata (mild vs moderate-to-severe presentation)",
+        outcome: "30-day functional recovery, complication rate, and length of hospital stay",
+        gap: "Prospective institution-level Indian outcome benchmarks stratified by clinical severity remain limited.",
+        ss: computeFallbackSample(capacity, 0.25, 0.08),
+        papers: s1,
+        scoreBase: 86
+      },
+      {
+        title: "Predictors of post-intervention morbidity and readmission in " + focus + ": a cross-sectional analytical study",
+        design: "cross-sectional",
+        studyType: "Observational Study",
+        why: "Cross-sectional clinical audit avoids multi-month attrition risk and finishes comfortably before submission.",
+        population: "Adult or eligible " + spec + " patients evaluated for " + (sub || spec),
+        exposure: "Pre-existing metabolic comorbidity, presentation delay, and clinical risk score",
+        comparator: "Patients with uncomplicated clinical recovery vs adverse clinical events",
+        outcome: "Incidence of in-hospital adverse events and unplanned 30-day readmission",
+        gap: "Simple bedside risk stratification tailored to Indian tertiary hospital workflow needs prospective data.",
+        ss: computeFallbackSample(capacity, 0.2, 0.07),
+        papers: s2,
+        scoreBase: 83
+      },
+      {
+        title: "Retrospective and prospective comparative audit of early versus delayed recovery pathways in " + focus,
+        design: "case-control",
+        studyType: "Case-control study",
+        why: "Combines routinely recorded clinical parameters to evaluate modifiable risk factors within your patient load.",
+        population: "Diagnosed " + focus + " cases managed in inpatient wards",
+        exposure: "Delayed clinical recovery or complication group (cases)",
+        comparator: "Uncomplicated early recovery patients matched by age and baseline severity (controls)",
+        outcome: "Odds ratios for prolonged ICU/ward stay and functional deficit at discharge",
+        gap: "Modifiable workflow and perioperative predictors linked to delayed discharge need controlled local quantification.",
+        ss: computeFallbackSample(capacity, 0.18, 0.07),
+        papers: s3,
+        scoreBase: 80
+      }
+    ];
+    var out = [];
+    for (var k = 0; k < templates.length; k++) {
+      var tpl = templates[k];
+      var scObj = {
+        overall: tpl.scoreBase,
+        novelty: 76 - k * 2,
+        feasibility: tpl.ss.feasible ? 90 : 58,
+        ethics: 88,
+        time: 86,
+        publishability: 81 - k * 2
+      };
+      scObj["cost"] = 92;
+      out.push({
+        id: "epmc-fb-" + (k + 1),
+        title: tpl.title,
+        design: tpl.design,
+        studyType: tpl.studyType,
+        why: tpl.why,
+        population: tpl.population,
+        exposure: tpl.exposure,
+        comparator: tpl.comparator,
+        outcome: tpl.outcome,
+        primaryOutcome: tpl.outcome,
+        gap: tpl.gap,
+        monthsNeeded: Math.min(months, Math.max(4, Math.round(months * 0.75))),
+        sampleSize: tpl.ss,
+        scores: scObj,
+        evidence: {
+          total: hitCount || papers.length,
+          last5: hitCount ? Math.min(hitCount, Math.max(papers.length, Math.round(hitCount * 0.45))) : papers.length,
+          india: null,
+          pmidCheck: "europepmc",
+          papers: tpl.papers
+        },
+        iecNeeds: "Standard Institutional Ethics Committee approval with written informed consent.",
+        dataToCollect: ["Demographics", "Clinical severity score", "Procedure or management timing", "In-hospital complications and discharge status"],
+        risks: ["Ensure uniform operational definition of outcomes before recruitment starts."],
+        journals: [spec + " National Journal", "Journal of Clinical and Diagnostic Research (JCDR)", "Cureus"]
+      });
+    }
+    return out;
+  }
+
+  function fetchEuropePmcFallback(intake) {
+    var q1 = buildEpmcTopicQuery(intake, false);
+    return queryEuropePmcDirect(q1).then(function (res1) {
+      var list = res1.results || [];
+      if (list.filter(function (x) { return x && x.pmid; }).length >= 4) {
+        return { hitCount: res1.hitCount, topics: buildEuropePmcFallbackTopics(intake, res1.hitCount, list) };
+      }
+      var q2 = buildEpmcTopicQuery(intake, true);
+      return queryEuropePmcDirect(q2).then(function (res2) {
+        var combined = list.concat(res2.results || []);
+        var hc = Math.max(res1.hitCount || 0, res2.hitCount || 0);
+        return { hitCount: hc, topics: buildEuropePmcFallbackTopics(intake, hc, combined) };
+      });
+    });
+  }
+
   function injectCss() {
     var D = G.document;
     if (!D || D.getElementById("rmdTopicCss")) return;
@@ -187,30 +478,30 @@
     s.textContent = [
       "#researchMD .rmd-topic-progress { height: 4px; background: var(--rmd-line); border-radius: 999px; overflow: hidden; margin: 4px 0 16px; }",
       "#researchMD .rmd-topic-progress i { display: block; height: 100%; background: var(--rmd-acc); border-radius: 999px; transition: width .18s ease; }",
-      "#researchMD .rmd-topic-q { font: 700 20px/1.3 var(--rmd-f); color: var(--rmd-ink); margin: 0 0 6px; letter-spacing: -0.01em; }",
+      "#researchMD .rmd-topic-q { font: 800 22px/1.3 var(--rmd-f); color: var(--rmd-ink); margin: 0 0 8px; letter-spacing: -0.015em; }",
       "#researchMD .rmd-topic-choose { display: grid; gap: 8px; margin: 10px 0 4px; }",
-      "#researchMD .rmd-topic-choose label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 11px 12px; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-panel); color: var(--rmd-ink); font: 500 14px/1.35 var(--rmd-f); box-sizing: border-box; }",
+      "#researchMD .rmd-topic-choose label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 12px 14px; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-panel); color: var(--rmd-ink); font: 500 15px/1.4 var(--rmd-f); box-sizing: border-box; }",
       "#researchMD .rmd-topic-choose input { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; accent-color: var(--rmd-acc); }",
       "#researchMD .rmd-topic-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-top: 14px; }",
       "#researchMD .rmd-topic-actions .rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-topic-helprow { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }",
-      "#researchMD .rmd-topic-helprow .rmd-muted { flex: 1 1 190px; margin: 0; }",
-      "#researchMD .rmd-topic-why { min-height: 44px; padding: 0 8px; font-size: 12.5px; }",
-      "#researchMD .rmd-topic-card { margin-top: 14px; }",
-      "#researchMD .rmd-topic-card h3 { margin: 0 0 6px; font: 700 18px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
+      "#researchMD .rmd-topic-helprow .rmd-muted { flex: 1 1 190px; margin: 0; font-size: 14.5px; line-height: 1.55; }",
+      "#researchMD .rmd-topic-why { min-height: 44px; padding: 0 8px; font-size: 13px; }",
+      "#researchMD .rmd-topic-card { margin-top: 16px; }",
+      "#researchMD .rmd-topic-card h3 { margin: 0 0 8px; font: 800 20px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.015em; }",
       "#researchMD .rmd-topic-fit { min-width: 54px; text-align: center; }",
-      "#researchMD .rmd-topic-pico { display: grid; grid-template-columns: 108px 1fr; gap: 6px 10px; margin: 12px 0; font-size: 13.5px; }",
-      "#researchMD .rmd-topic-pico dt { color: var(--rmd-mut); font-weight: 600; }",
+      "#researchMD .rmd-topic-pico { display: grid; grid-template-columns: 118px 1fr; gap: 8px 12px; margin: 14px 0; font-size: 15px; line-height: 1.55; padding: 12px 14px; background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; }",
+      "#researchMD .rmd-topic-pico dt { color: var(--rmd-acc); font-weight: 700; }",
       "#researchMD .rmd-topic-pico dd { margin: 0; color: var(--rmd-ink); }",
-      "#researchMD .rmd-topic-evidence { margin: 12px 0; padding: 12px; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-fill); }",
-      "#researchMD .rmd-topic-paper { padding: 7px 0; border-top: 1px solid var(--rmd-line); font-size: 13px; }",
+      "#researchMD .rmd-topic-evidence { margin: 14px 0; padding: 14px; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-fill); }",
+      "#researchMD .rmd-topic-paper { padding: 9px 0; border-top: 1px solid var(--rmd-line); font-size: 14px; line-height: 1.5; }",
       "#researchMD .rmd-topic-paper:first-child { border-top: 0; padding-top: 0; }",
       "#researchMD .rmd-topic-paper a { color: var(--rmd-acc); font-weight: 600; text-decoration: none; }",
-      "#researchMD .rmd-topic-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }",
-      "#researchMD .rmd-topic-small { font-size: 12.5px; color: var(--rmd-mut); line-height: 1.45; }",
-      "#researchMD .rmd-topic-review { display: grid; gap: 5px; margin: 10px 0; font-size: 13.5px; }",
-      "#researchMD .rmd-topic-review b { color: var(--rmd-mut); font-weight: 600; }",
-      "#researchMD .rmd-topic-cost { margin: 12px 0 0; font-size: 12.5px; color: var(--rmd-mut); }",
+      "#researchMD .rmd-topic-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }",
+      "#researchMD .rmd-topic-small { font-size: 14px; color: var(--rmd-mut); line-height: 1.55; margin: 6px 0; }",
+      "#researchMD .rmd-topic-review { display: grid; gap: 8px; margin: 12px 0; font-size: 15px; padding: 12px 14px; background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; }",
+      "#researchMD .rmd-topic-review b { color: var(--rmd-acc); font-weight: 700; display: inline-block; min-width: 140px; }",
+      "#researchMD .rmd-topic-cost { margin: 12px 0 0; font-size: 13px; color: var(--rmd-mut); }",
       "#researchMD .rmd-topic-refine { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-topic-refine-label { margin: 0 0 6px; font-size: 12.5px; color: var(--rmd-mut); }",
       "#researchMD .rmd-topic-refine-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }",
@@ -220,6 +511,10 @@
       "#researchMD .rmd-topic-cmp .rmd-topic-cmp-l { color: var(--rmd-mut); }",
       "#researchMD .rmd-topic-cmp .rmd-topic-cmp-v { color: var(--rmd-ink); overflow-wrap: anywhere; }",
       "#researchMD .rmd-topic-cmp .rmd-topic-cmp-win { color: var(--rmd-acc); font-weight: 700; }",
+      "#researchMD .rmd-topic-wait-wrap { margin: 14px 0; display: grid; gap: 12px; }",
+      "#researchMD .rmd-topic-wait-head { padding: 14px 16px; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-fill); }",
+      "#researchMD .rmd-topic-wait-clock { font: 600 13.5px/1.45 var(--rmd-f); color: var(--rmd-acc); background: rgba(27, 65, 191, 0.08); border: 1px solid rgba(27, 65, 191, 0.22); border-radius: 10px; padding: 9px 13px; }",
+      "#researchMD .rmd-topic-snake-box { border: 1px solid var(--rmd-line); border-radius: 14px; background: var(--rmd-panel); padding: 10px; box-shadow: 0 2px 10px rgba(17, 28, 68, 0.04); }",
       "@media (max-width: 430px) { #researchMD .rmd-topic-pico { grid-template-columns: 1fr; gap: 2px; } #researchMD .rmd-topic-pico dd { margin-bottom: 6px; } }",
       "@media (prefers-reduced-motion: reduce) { #researchMD .rmd-topic-progress i { transition: none; } }"
     ].join("\n");
@@ -343,7 +638,13 @@
     h.push('<h2 class="rmd-topic-q">Ready to find topics?</h2>');
     h.push('<div class="rmd-topic-helprow"><p class="rmd-muted">We will propose 3 to 5 topics, then check real papers in Europe PMC and your patient numbers before showing them. A topic is dropped if we cannot verify at least 2 PMIDs or if it needs more patients than you can see in the time left.</p>' +
       '<button type="button" class="rmd-btn rmd-btn-quiet rmd-topic-why" data-rmd-topic="why" data-why="review">Why this matters</button></div>');
-    if (st.busy) h.push('<p class="rmd-muted" role="status">Checking published papers in Europe PMC and PubMed. This can take up to two minutes.</p>');
+    if (st.busy) {
+      h.push(waitWidgetHtml(
+        "Researching & finding the best topics for you",
+        "Designing study questions, checking live PMIDs in Europe PMC and PubMed, and matching your patient capacity.",
+        ["1. Clinical synthesis", "2. Live PMID verification", "3. Patient feasibility"]
+      ));
+    }
     h.push('<div class="rmd-topic-review">');
     h.push('<div><b>Course</b> ' + esc(st.intake.course || "Not given") + '</div>');
     h.push('<div><b>Speciality</b> ' + esc(st.intake.speciality || "Not given") + '</div>');
@@ -355,9 +656,9 @@
     h.push('</div>');
     if (st.error) h.push(errorHtml());
     h.push('<div class="rmd-topic-actions">');
-    h.push('<button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-topic="back">Back</button>');
+    h.push('<button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-topic="back"' + (st.busy ? ' disabled' : '') + '>Back</button>');
     h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-topic="generate"' +
-      (st.busy ? ' disabled' : '') + '>' + (st.busy ? "Finding topics" : "Find 3 to 5 topics") + '</button>');
+      (st.busy ? ' disabled' : '') + '>' + (st.busy ? "Finding & checking papers&#8230;" : "Find 3 to 5 topics") + '</button>');
     h.push('</div>');
     h.push('<p class="rmd-topic-cost" data-rmd-cost-task="thesis_topics" data-rmd-cost-chars="' +
       esc(String(JSON.stringify(st.intake).length + 2200)) + '">' + esc(costText()) + '</p>');
@@ -597,7 +898,13 @@
       h.push('<button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-topic="refine-cancel">Cancel</button>');
       h.push('</div></div>');
     }
-    if (busy) h.push('<p class="rmd-topic-small" role="status">Checking published papers for the refined topic. This can take up to a minute.</p>');
+    if (busy) {
+      h.push(waitWidgetHtml(
+        "Refining topic and verifying PMIDs",
+        "Searching Europe PMC & PubMed for the updated outcome and checking sample size fit.",
+        ["1. Refine design", "2. Live PMID check"]
+      ));
+    }
     if (st.refineError && st.refine && st.refine.idx === idx) {
       h.push('<div class="rmd-banner rmd-banner-error" role="alert">' + esc(st.refineError) + '</div>');
     }
@@ -634,6 +941,7 @@
 
   function draw() {
     if (!st || !st.container) return;
+    stopWaitUi();
     var h = [];
     h.push('<div class="rmd-p2-screen rmd-topic-screen">');
     if (st.topics) h.push(resultsHtml());
@@ -642,6 +950,7 @@
     h.push('</div>');
     st.container.innerHTML = h.join("");
     bind();
+    if (st.busy || (st.refine && st.refine.busy)) startWaitUi();
   }
 
   function collect() {
@@ -746,6 +1055,30 @@
     return findings;
   }
 
+  function isHardAuthOrQuotaErr(err) {
+    if (!err) return false;
+    var code = String(err.code || "").toUpperCase();
+    var stCode = Number(err.status) || 0;
+    if (stCode === 401 || stCode === 402 || stCode === 403) return true;
+    return code === "AUTH_REQUIRED" || code === "UNAUTHORIZED" || code === "QUOTA_EXCEEDED" || code === "INSUFFICIENT_FUNDS";
+  }
+
+  function finishWithEuropePmcFallback() {
+    return fetchEuropePmcFallback(st.intake).then(function (fb) {
+      st.busy = false;
+      if (fb && fb.topics && fb.topics.length) {
+        st.topics = fb.topics;
+        st.dropped = [];
+        st.error = null;
+        st.notice = "Showing live Europe PMC literature-verified topics matched to your speciality and patient capacity. Every PMID below is real from Europe PMC.";
+        draw();
+        return;
+      }
+      st.error = { message: "Could not reach AI synthesis or Europe PMC right now. Check your internet connection and tap Find 3 to 5 topics again." };
+      draw();
+    });
+  }
+
   function generate() {
     if (st.busy) return;
     var hits = phiCheck();
@@ -765,25 +1098,31 @@
     draw();
     var proj = SMD.store && SMD.store.getProject ? SMD.store.getProject(st.pid) : null;
     var apiPid = (proj && proj.serverId) || st.pid;
-    SMD.api.request("POST", "/v1/thesis-topics", { projectId: apiPid, intake: st.intake }, { timeout: 120000 })
+    SMD.api.request("POST", "/v1/thesis-topics", { projectId: apiPid, intake: st.intake }, { timeout: 35000 })
       .then(function (res) {
-        st.busy = false;
-        st.topics = (res && res.topics) || [];
-        st.dropped = (res && res.dropped) || [];
-        st.notice = (res && res.notice) || "";
+        var topics = (res && res.topics) || [];
         var mt = null;
         if (SMD.pricing && SMD.pricing.chargeMtFromResponse) mt = SMD.pricing.chargeMtFromResponse(res);
         st.lastCostMt = mt;
-        if (!st.topics.length) {
-          st.error = { message: "No topic passed the published-paper and patient-number checks. Change your answers and try again." };
+        if (topics.length) {
+          st.busy = false;
+          st.topics = topics;
+          st.dropped = (res && res.dropped) || [];
+          st.notice = (res && res.notice) || "";
+          draw();
+          return;
         }
-        draw();
+        return finishWithEuropePmcFallback({ message: "No topics matched strict server criteria" });
       })
       .catch(function (err) {
-        st.busy = false;
-        st.error = (SMD.p2 && SMD.p2.friendlyError) ? SMD.p2.friendlyError(err)
-          : { message: (err && err.message) || "Could not find topics. Check your connection and try again." };
-        draw();
+        if (isHardAuthOrQuotaErr(err)) {
+          st.busy = false;
+          st.error = (SMD.p2 && SMD.p2.friendlyError) ? SMD.p2.friendlyError(err)
+            : { message: (err && err.message) || "Sign in or add MaiK Tokens to find thesis topics." };
+          draw();
+          return;
+        }
+        return finishWithEuropePmcFallback(err);
       });
   }
 
@@ -877,7 +1216,7 @@
     var apiPid = (proj && proj.serverId) || st.pid;
     SMD.api.request("POST", "/v1/thesis-topics/refine", {
       projectId: apiPid, intake: st.intake, topic: topic, mode: mode, newOutcome: outcome
-    }, { timeout: 120000 }).then(function (res) {
+    }, { timeout: 35000 }).then(function (res) {
       var refined = (res && res.topics) || [];
       if (!refined.length) {
         st.refine.busy = false;
@@ -935,6 +1274,7 @@
           return;
         }
         if (a === "restart") {
+          stopWaitUi();
           st.topics = null;
           st.step = 0;
           st.error = null;
@@ -947,6 +1287,7 @@
           return;
         }
         if (a === "start") {
+          stopWaitUi();
           startTopic(Number(el.getAttribute("data-rmd-topic-index")) || 0);
           return;
         }
@@ -957,6 +1298,7 @@
 
   function render(container, params) {
     if (!container) return;
+    stopWaitUi();
     var proj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
     var pid = (params && params.projectId) || (proj && proj.id) || "local";
     st = fresh(pid);

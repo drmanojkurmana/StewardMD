@@ -177,12 +177,13 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(secs[20].text, /PENDING/i);
   });
 
-  it("fixes thesis topics singular '1 topic' notice grammar, parallel lit checks, and native 120s timeout", () => {
+  it("fixes thesis topics singular '1 topic' notice grammar, parallel lit checks, and client timeout budget", () => {
     const src = fs.readFileSync(path.join(repo, "functions/api/research/_thesis_topics.js"), "utf8");
     assert.doesNotMatch(src, /"Only " \+ topics\.length \+ " topics passed/);
     assert.match(src, /topics\.length === 1 \? "topic" : "topics"/);
-    assert.match(src, /mapLimit\(candidates,\s*3/);
+    assert.match(src, /mapLimit\(candidates,\s*5/);
     assert.match(src, /Promise\.all\(\[\s*epmc\(/);
+    assert.match(src, /const deadlineAt = Date\.now\(\) \+ 21500/);
     const rSrc = fs.readFileSync(path.join(repo, "research.js"), "utf8");
     assert.match(rSrc, /thesis-topics\(\?:\\\/refine\)\?/);
     assert.match(rSrc, /isLongAiRoute \? 90000 : 30000/);
@@ -230,7 +231,7 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     // Must render bold font tags, NEVER raw '**Background:**' or raw pipe separator '| :--- |'
     assert.doesNotMatch(txt, /\*\*Background:\*\*/);
     assert.doesNotMatch(txt, /\| :--- \|/);
-    assert.match(txt, /\/F2 10\.5 Tf \(Background:\) Tj/);
+    assert.match(txt, /\/F2 11 Tf \(Background:\) Tj/);
     assert.match(txt, /Table 1\. Cohort Summary/);
     assert.match(txt, /\/Subtype \/Image \/Width 1280 \/Height 720 .*\/Filter \/DCTDecode/);
     assert.match(txt, /\/Im1 Do/);
@@ -278,5 +279,84 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     );
     assert.ok(fallbacks.length >= 2);
     assert.ok(fallbacks.some((f) => /neutrophil lymphocyte ratio/i.test(f)));
+  });
+
+  it("renders ResearchMD + StewardMD branded logo footer on every PDF & DOCX page without leaking AI disclosure in PDF manuscripts", () => {
+    const win = makeFakeWindow();
+    loadScriptIntoSandbox("research-pdf-doc.js", win);
+    loadScriptIntoSandbox("research-screen-manuscript.js", win);
+    const pdfGen = win.SMD_RESEARCH.pdfFromSections;
+    const docxGen = win.SMD_RESEARCH.docxFromSections;
+    const longSec = Array.from({ length: 18 }, (_, i) => ({
+      heading: `Section ${i + 1}`,
+      text: "Detailed clinical cohort investigation evaluating biomarkers and mortality outcomes across tertiary academic hospitals."
+    }));
+    const pdfBytes = pdfGen("Clinical Biomarker Cohort Study", longSec, {
+      subtitle: "Department of Medicine",
+      references: ["Author A. BMJ. 2024;385:q100. PMID: 38123456."]
+    });
+    const pdfTxt = Buffer.from(pdfBytes).toString("latin1");
+    assert.match(pdfTxt, /\(Created using\) Tj/);
+    assert.match(pdfTxt, /\(ResearchMD\) Tj/);
+    assert.match(pdfTxt, /\(\|  Powered by\) Tj/);
+    assert.match(pdfTxt, /\(StewardMD\) Tj/);
+    assert.match(pdfTxt, /0\.118 0\.251 0\.686 rg/);
+    assert.match(pdfTxt, /0\.016 0\.357 0\.263 rg/);
+    const createdMatches = pdfTxt.match(/\(Created using\) Tj/g) || [];
+    assert.ok(createdMatches.length >= 2, "Branded logo footer appears on every PDF page");
+    assert.doesNotMatch(pdfTxt, /AI Use Disclosure/);
+
+    const docxBytes = docxGen("Clinical Biomarker Cohort Study", [
+      { id: "methods", heading: "Methods", text: "### Study design and setting\nProspective cohort study.\n\n### Statistical analysis\nStatistical analyses were performed using ResearchMD (MaiKnowledge LLP, India)." }
+    ], {});
+    const docxRaw = Buffer.from(docxBytes).toString("latin1");
+    assert.match(docxRaw, /Created using/);
+    assert.match(docxRaw, /Powered by/);
+    assert.match(docxRaw, /Heading2/);
+  });
+
+  it("enforces single-location ResearchMD statistical attribution, multi-ref PubMed budget, and verified Case Report citations in _ai_draft.js", () => {
+    const aiSrc = fs.readFileSync(path.join(repo, "functions/api/research/_ai_draft.js"), "utf8");
+    const manSrc = fs.readFileSync(path.join(repo, "research-screen-manuscript.js"), "utf8");
+    assert.match(aiSrc, /Statistical analyses were performed using ResearchMD \(MaiKnowledge LLP, India\)\./);
+    assert.match(aiSrc, /REAL_PAPER_BRAND_HYGIENE_RULE/);
+    assert.match(aiSrc, /NEVER mention 'ResearchMD', 'StewardMD', 'MaiK', or 'Master Chart'/i);
+    assert.match(aiSrc, /const targetCount = Math\.max\(6, Math\.min\(24, Number\(o\.targetCount\) \|\| 18\)\)/);
+    assert.ok(!/if\s*\(\s*out\.length\s*>=\s*6\s*\)\s*break/.test(aiSrc), "must not cut off PubMed background refs early at 6");
+    assert.match(aiSrc, /caseReportDraft\(parsed, caseReportRefsContext\)/);
+    assert.match(manSrc, /software:\s*"ResearchMD \(MaiKnowledge LLP, India\)"/);
+    assert.match(manSrc, /fetchBackgroundRefs:\s*true/);
+    assert.doesNotMatch(manSrc.slice(manSrc.indexOf("function buildPdfBytesFromManuscript"), manSrc.indexOf("function exportDocx")), /disclosure:\s*aiDisclosureText/);
+  });
+
+  it("provides animated orbital waiting indicators and readable heading/study hierarchy across ResearchMD screens", () => {
+    const rSrc = fs.readFileSync(path.join(repo, "research.js"), "utf8");
+    const tSrc = fs.readFileSync(path.join(repo, "research-screen-topic.js"), "utf8");
+    const fSrc = fs.readFileSync(path.join(repo, "research-screen-find.js"), "utf8");
+    const sSrc = fs.readFileSync(path.join(repo, "research-screen-search.js"), "utf8");
+    const pSrc = fs.readFileSync(path.join(repo, "research-screen-protocol.js"), "utf8");
+    const mSrc = fs.readFileSync(path.join(repo, "research-screen-manuscript.js"), "utf8");
+    assert.match(rSrc, /function orbHtml\(label, sublabel, steps\)/);
+    assert.match(rSrc, /rmd-orb-loader/);
+    assert.match(rSrc, /rmd-shimmer-track/);
+    assert.match(rSrc, /font:\s*15\.5px\/1\.6 var\(--rmd-f\)/);
+    assert.match(tSrc, /Researching & finding the best topics for you/);
+    assert.match(tSrc, /rmdTopicSnakeSlot/);
+    assert.match(tSrc, /fetchEuropePmcFallback/);
+    assert.match(tSrc, /connect-agent-snake\.js/);
+    assert.match(fSrc, /Searching PubMed and Europe PMC/);
+    assert.match(sSrc, /Searching " \+ db\.label/);
+    assert.match(pSrc, /rmd-proto-sec-card/);
+    assert.match(mSrc, /formatEditorTextSegment/);
+  });
+
+  it("supports ResearchMD blue-cream theme and tapered animated Snake rendering in connect-agent-snake.js", () => {
+    const snakeSrc = fs.readFileSync(path.join(repo, "connect-agent-snake.js"), "utf8");
+    assert.doesNotMatch(snakeSrc, /[\u2014\u2013]/);
+    assert.doesNotMatch(snakeSrc, /\b(const|let)\s+[A-Za-z_$]/);
+    assert.doesNotMatch(snakeSrc, /=>/);
+    assert.match(snakeSrc, /research:\s*\{/);
+    assert.match(snakeSrc, /requestAnimationFrame/);
+    assert.match(snakeSrc, /window\.SMD_SNAKE\s*=/);
   });
 });

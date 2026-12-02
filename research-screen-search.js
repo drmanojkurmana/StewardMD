@@ -488,7 +488,9 @@
         var sDisabled = st.busy || st.database === "semantic_scholar";
         h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-block" data-rmd="search-run"' + (sDisabled ? " disabled" : "") + '>' + (st.busy ? "Searching " + esc(db.label) + "…" : "Search " + esc(db.label)) + '</button>');
         h.push('<span class="rmd-field-hint">Tip: Narrow broad queries (e.g. add trial or a date range) if PubMed exceeds daytime limits, or search Europe PMC.</span>');
-        if (st.busy) h.push('<p class="rmd-muted" aria-live="polite">The connector pages through every result. Large searches can take several minutes.</p>');
+        if (st.busy) {
+          h.push(p2().loadingHtml("Searching " + db.label, "Paging through matched records and verifying PMIDs/DOIs. Large searches can take several minutes."));
+        }
         /* Live BUG-12: render the run error directly under the button that
          * triggered it. At 390px the old position above the query textarea was
          * off-screen, so the doctor never saw why the search failed. */
