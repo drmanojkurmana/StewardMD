@@ -628,6 +628,10 @@
     if (loadOpts && loadOpts.vision) return "llama";
     if (_mlxOff[packId]) return "llama";
     var P = plugins(), M = models();
+    // Measured on an iPhone 15 Pro (2026-12-02, warm, heat nominal): MAiK Clinical Compact on MLX
+    // read the prompt at ~40 tok/s and wrote 2.7 tok/s; llama.cpp did ~114 and 5.0. A pack marked
+    // mlxSlower stays on llama.cpp even with the Labs switch on and the MLX files downloaded.
+    try { var _pk = M && M.PACKS && M.PACKS[packId]; if (_pk && _pk.mlxSlower) return "llama"; } catch (e) {}
     if (!P || !P.Mlx || !M || !M.mlxReady) return "llama";
     try { return M.mlxReady(packId) ? "mlx" : "llama"; } catch (e) { return "llama"; }
   }
@@ -1030,6 +1034,26 @@
   /* The fine-tune opens with "Per MoHFW Standard Treatment Guideline," or "Per standard international
    * guidelines,". Under the own-knowledge heading the book did NOT confirm it, so that attribution is
    * invented (iPhone 2026-12-02, eclampsia). Drop it there; checked text keeps its wording. */
+  /* A dose stated in text the book did NOT confirm is MARKED, sentence by sentence (iPhone 2026-12-02:
+   * "rasburicase 10-20 mg IV every 12 hours" under the own-knowledge heading; usual dose ~0.2 mg/kg daily).
+   * Marked, not removed: showing MaiK's own knowledge under its heading is an owner decision. `dropped`
+   * stays false; targets and ranges without a unit (INR 2.5-3.5) are untouched. */
+  var DOSE_UNCHECKED = " (dose not checked against your book)";
+  var DOSE_IN_TEXT = /\b\d+(?:[.,]\d+)?\s*(?:[-–to]+\s*\d+(?:[.,]\d+)?\s*)?(?:mg|mcg|µg|ug|g|grams?|units?|iu|ml|mL|mmol|meq|mEq)(?:\s*\/\s*(?:kg|m2|h|hr|hour|day|min|dose))?\b/i;
+  function stripDoseLines(s) {
+    var dropped = false;
+    var out = String(s || "").split("\n").map(function (ln) {
+      if (!DOSE_IN_TEXT.test(ln)) return ln;
+      var m = /^(\s*(?:[-*•]|\d+[.)])\s+)/.exec(ln), pre = m ? m[1] : "";
+      var kept = ln.slice(pre.length).replace(/([.!?])\s+(?=[A-Z(])/g, "$1\u0001").split("\u0001").map(function (sen) {
+        if (!DOSE_IN_TEXT.test(sen) || sen.indexOf(DOSE_UNCHECKED) >= 0) return sen;
+        var mm = /([.!?]*)\s*$/.exec(sen);
+        return sen.slice(0, sen.length - mm[0].length) + DOSE_UNCHECKED + (mm[1] || ".");
+      }).join(" ").trim();
+      return kept ? pre + kept : null;
+    }).filter(function (ln) { return ln !== null; }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    return { text: out, dropped: dropped };
+  }
   function dropAttribution(s) {
     return String(s || "").replace(/(^|\n)(\s*(?:[-*•]\s+)?)Per [^,\n]{3,90},\s*([a-z]?)/g, function (m, a, b, c) {
       return a + b + (c ? c.toUpperCase() : "");
@@ -2197,16 +2221,20 @@
             // Nothing in the answer is in the book: it is MaiK's own answer. Shown once, as written, under the own-knowledge
             // heading, minus any line the book CONTRADICTS (a different dose for that drug). No rewrite, no passage swap.
             var own = ownAnswer(text, g);
+            var _own = stripDoseLines(own);
             if (!own) return { error: EMPTY_ANSWER };
-            text = GENERAL_HEAD + "\n\n" + own;
+            text = GENERAL_HEAD + "\n\n" + (_own.text || "");
             // Lines removed as contradicted are often the treatment itself; never let what is left read as complete.
-            if ((g.claims || []).some(function (c) { return c.status === "contradicted"; })) text += "\n\n" + DOSE_LEFT_OUT;
+            if (_own.dropped || (g.claims || []).some(function (c) { return c.status === "contradicted"; })) text += "\n\n" + DOSE_LEFT_OUT;
           } else {
             text = g.text;
-            if (g.general) text += "\n\n" + GENERAL_HEAD + "\n" + dropAttribution(g.general);
+            // Unchecked text never carries a dose (iPhone 2026-12-02: "rasburicase 10-20 mg IV every 12 hours"
+            // under the own-knowledge heading; the usual dose is about 0.2 mg/kg once daily).
+            var _gen = g.general ? stripDoseLines(dropAttribution(g.general)) : { text: "", dropped: false };
+            if (_gen.text) text += "\n\n" + GENERAL_HEAD + "\n" + _gen.text;
             // A dose the book did not confirm is removed; say so, or a doctor reads a DKA plan with no
             // insulin rate as if it were complete (iPhone 2026-12-02).
-            var droppedFig = (g.claims || []).some(function (c) {
+            var droppedFig = _gen.dropped || (g.claims || []).some(function (c) {
               return (c.status === "contradicted" || c.status === "unsupported") && /\d/.test(String(c.text || "")) &&
                 String(g.general || "").indexOf(String(c.text || "")) === -1;
             });
@@ -4099,7 +4127,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, searchQuestion: searchQuestion,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),
