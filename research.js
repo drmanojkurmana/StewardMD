@@ -1089,6 +1089,15 @@
     return /cancel/i.test(String(err.message || err));
   }
 
+  function haptic(kind) {
+    try {
+      var H = G && G.SMD_HAPTICS;
+      if (!H) return;
+      if (typeof H[kind] === "function") H[kind]();
+      else if (typeof H.action === "function") H.action(kind);
+    } catch (e) {}
+  }
+
   function saveFile(filename, blob, title) {
     return new Promise(function (resolve, reject) {
       if (isNativeApp() && window.Capacitor.Plugins &&
@@ -1104,12 +1113,14 @@
             dialogTitle: "Save or send your file"
           });
         }).then(function (res) {
+          if (!res || !res.cancelled) haptic("success");
           resolve(res || {});
         }, function (err) {
           if (isShareCancel(err)) {
             resolve({ cancelled: true });
             return;
           }
+          haptic("error");
           reject(err);
         });
         return;
@@ -1122,6 +1133,7 @@
       a.click();
       D.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      haptic("success");
       resolve({});
     });
   }
@@ -1147,6 +1159,7 @@
   /* Brief in-screen confirmation/error banner for exports (auto-clears info). */
   function flashNotice(container, message, kind) {
     if (!container) return;
+    haptic(kind === "error" ? "error" : (kind === "warn" ? "warning" : "success"));
     var old = container.querySelector(".rmd-flash-notice");
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var el = D.createElement("div");
@@ -1666,10 +1679,12 @@
           var keys = (o.apply ? o.apply(draft, res) : []) || [];
           if (!keys.length && !(draft && draft._alreadyFilled)) {
             st.error = { code: "empty_draft", message: o.emptyMessage || "MaiK returned an empty draft. Check your connection and try again." };
+            haptic("warning");
             if (o.render) o.render();
             return;
           }
           for (var i = 0; i < keys.length; i++) st.drafted[keys[i]] = 1;
+          haptic("success");
           if (o.render) o.render();
         }).catch(function (err) {
           st.busy = false;
@@ -1682,6 +1697,7 @@
             return;
           }
           st.error = err || { message: "MaiK could not draft this step." };
+          haptic("error");
           if (o.render) o.render();
         });
       };
@@ -1874,7 +1890,7 @@
       "#researchMD .rmd-btn {",
       "  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;",
       "  border: 0; border-radius: 8px; padding: 8px 14px; font: 600 14px var(--rmd-f); cursor: pointer;",
-      "  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.15s ease, background 0.15s ease; touch-action: manipulation;",
+      "  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), filter 140ms ease, background 140ms ease; touch-action: manipulation;",
       "}",
       "#researchMD .rmd-btn:active { transform: scale(0.97); }",
       "#researchMD .rmd-btn:disabled { opacity: 0.45; cursor: default; transform: none; }",
@@ -4929,6 +4945,7 @@
     refreshScreen: function () { navigate(currentScreen, {}, true); },
     esc: esc,
     orbHtml: orbHtml,
+    haptic: haptic,
     snakeOfferHtml: snakeOfferHtml,
     reconcileWaitSnakes: reconcileWaitSnakes,
     closeWaitSnakeSlot: closeWaitSnakeSlot,
