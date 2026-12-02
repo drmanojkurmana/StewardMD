@@ -10332,6 +10332,22 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var wq = el.getAttribute("data-maik-web");
       if (wq) { if (_maikBusy) return; el.disabled = true; maikRunWeb(el.closest(".maik-b.ai") || el.parentNode || body, wq, el); }
     });
+    /* Speed details (smd_maik_diag) had no switch a TestFlight phone could reach: a long press on the
+     * "On-device ..." line under the composer turns the per-answer engine/speed/memory line on or off. */
+    (function () {
+      var disc = sheet.querySelector(".maik-disc"); if (!disc) return;
+      var t = null;
+      function stop() { if (t) { clearTimeout(t); t = null; } }
+      disc.addEventListener("touchstart", function () {
+        stop();
+        t = setTimeout(function () {
+          t = null;
+          var on = false; try { on = localStorage.getItem("smd_maik_diag") === "1"; if (on) localStorage.removeItem("smd_maik_diag"); else localStorage.setItem("smd_maik_diag", "1"); } catch (e) {}
+          try { toast(on ? "Speed details off" : "Speed details on: shown under each on-device answer"); } catch (e) {}
+        }, 900);
+      }, { passive: true });
+      disc.addEventListener("touchend", stop); disc.addEventListener("touchmove", stop); disc.addEventListener("touchcancel", stop);
+    })();
     // ---- MaiK Research Mode toggle (flag smd_maik_research; button only present when enabled) ----
     var researchBtn = sheet.querySelector("#maikResearch");
     var _researchMode = false;
