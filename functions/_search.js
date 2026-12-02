@@ -271,6 +271,8 @@ export function formatWebDate(raw) {
 }
 
 const ADULT_POP_RE = /\b(?:adults?|elderly|geriatric|older\s+adults?|men|women|male|female)\b/i;
+// Bodies that publish guidelines (and the guideline-grade references clinicians use). Used for ranking only.
+const GUIDELINE_HOST_RE = /^https?:\/\/(?:[a-z0-9-]+\.)*(?:idsociety\.org|nice\.org\.uk|who\.int|cdc\.gov|nih\.gov\/.*guideline|mohfw\.gov\.in|icmr\.gov\.in|ncdc\.gov\.in|sign\.ac\.uk|escardio\.org|acc\.org|heart\.org|thoracic\.org|ginasthma\.org|goldcopd\.org|kdigo\.org|diabetes\.org|aasld\.org|acog\.org|rcog\.org\.uk|aap\.org|nccn\.org|esmo\.org|escmid\.org|sccm\.org|resus\.org\.uk|ilcor\.org|uptodate\.com|msdmanuals\.com)\//i;
 const PED_POP_RE = /\b(?:p[ae]diatric|child(?:ren)?|kids?|infants?|neonat(?:e|es|al)|newborns?|toddlers?|adolescents?)\b/i;
 const PREG_POP_RE = /\b(?:pregnan(?:t|cy)|gestation(?:al)?|trimester|maternal|antenatal|perinatal|obstetric|lactat(?:ing|ion)|breastfeeding)\b/i;
 
@@ -293,6 +295,7 @@ export function rankTrustedResults(results, question) {
   });
 
   const qStems = webContentStems(q);
+  const qDecision = /\b(vs|versus|or|better|preferred|choice|treat\w*|manage\w*|mx|tx|therapy|regimen|first[- ]?line|empiric\w*|dose|dosing|antibiotic\w*|abx|drug of choice)\b/i.test(q);
   return filtered.map((r, idx) => {
     const tu = String(r.title || "") + " " + String(r.url || "");
     const bodyStems = new Set(webContentStems(tu + " " + String(r.snippet || "")));
@@ -305,6 +308,17 @@ export function rankTrustedResults(results, question) {
     if (qAdult && ADULT_POP_RE.test(tu + " " + (r.snippet || ""))) score += 15;
     if (qPed && PED_POP_RE.test(tu + " " + (r.snippet || ""))) score += 15;
     if (qPreg && PREG_POP_RE.test(tu + " " + (r.snippet || ""))) score += 15;
+    // Evidence level (iPhone 2026-12-02): "esbl bacteremia meropenem vs pip taz" was answered "similar
+    // outcomes" from a numbered conference abstract, against MERINO and IDSA. Guideline bodies and
+    // guideline/review pages lead; abstracts, posters and single observational studies drop.
+    // Only for treatment / comparison questions: for "who is the father of medicine" a guideline host is
+    // no more relevant than any other page, and boosting it pushed an off-topic page first.
+    if (qDecision) {
+      if (GUIDELINE_HOST_RE.test(String(r.url || "")) || /\b(guideline|guidance|recommendation|consensus|practice guideline|protocol)\b/i.test(r.title || "")) score += 30;
+      else if (/\b(review|overview|management of|treatment of)\b/i.test(r.title || "")) score += 10;
+      if (/^\s*\d{1,4}\.\s|\b(abstract|poster|conference|meeting|supplement)\b/i.test(r.title || "")) score -= 40;
+      else if (/\b(retrospective|observational|cohort|case report|single[- ]cent(?:er|re))\b/i.test(r.title || "")) score -= 15;
+    }
     return { r, idx, score };
   }).sort((a, b) => (b.score - a.score) || (a.idx - b.idx)).map((x) => x.r);
 }

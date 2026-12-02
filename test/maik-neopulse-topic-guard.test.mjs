@@ -71,3 +71,23 @@ test("when every page is about another condition, nothing is passed to the model
 test("a question with no condition word keeps its sources (no false drop)", () => {
   assert.equal(pageOnTopic("latest FDA approval", "FDA news", "anything"), true);
 });
+
+// Evidence level for decisions (iPhone 2026-12-02): "esbl bacteremia meropenem vs pip taz" was answered
+// "similar outcomes" from a numbered conference abstract, against MERINO and IDSA.
+test("for a treatment comparison, a guideline body outranks a numbered conference abstract", async () => {
+  const { rankTrustedResults } = await import(new URL("../functions/_search.js", import.meta.url));
+  const r = rankTrustedResults([
+    { title: "182. Piperacillin/tazobactam (P/T) versus meropenem (Mero) for treatment of ESBL bacteremia - PMC", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1/" },
+    { title: "IDSA Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections", url: "https://www.idsociety.org/practice-guideline/amr-guidance/" }
+  ], "esbl bacteremia meropenem vs pip taz");
+  assert.match(r[0].url, /idsociety\.org/);
+});
+
+test("a non-decision question keeps relevance order (no guideline boost)", async () => {
+  const { rankTrustedResults } = await import(new URL("../functions/_search.js", import.meta.url));
+  const r = rankTrustedResults([
+    { title: "Hippocrates", url: "https://www.nih.gov/hippocrates", snippet: "father of medicine" },
+    { title: "WHO History", url: "https://www.who.int/history", snippet: "ancient medicine" }
+  ], "Who is father of medicine?");
+  assert.match(r[0].url, /nih\.gov/);
+});
