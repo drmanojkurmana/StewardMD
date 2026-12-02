@@ -1045,7 +1045,8 @@
    * the patcher never swaps them for single-file ones. */
   function mlxPackNames(M) {
     if (!M || !M.hasMlx || !M.PACKS) return "";
-    var ids = (M.packIds ? M.packIds() : Object.keys(M.PACKS)).filter(function (pid) { return M.hasMlx(pid); });
+    // A pack measured slower on MLX (mlxSlower) is not advertised as having a faster engine.
+    var ids = (M.packIds ? M.packIds() : Object.keys(M.PACKS)).filter(function (pid) { return M.hasMlx(pid) && !(M.PACKS[pid] && M.PACKS[pid].mlxSlower); });
     var names = ids.map(function (pid) { return (M.PACKS[pid] && M.PACKS[pid].label) || pid; });
     if (!names.length) return "";
     if (names.length === 1) return names[0];
@@ -1077,6 +1078,14 @@
         'Not available for the selected model.' + (names ? ' Select ' + esc(names) + ' to try it.' : '') + '</div></div>';
     }
     var main = M.mlxMainIdOf(id), st = M.state(main) || {}, ready = M.mlxInstalledCached(id);
+    // Measured slower than the standard engine on iPhone (pack.mlxSlower): never offer the download; a
+    // phone that already has the files gets the space back with one tap.
+    if (M.PACKS[id] && M.PACKS[id].mlxSlower) {
+      return head + '<div style="font:500 12px/1.5 var(--sans,system-ui);color:var(--slate,#2d4356);margin-top:3px">' +
+        'Not used for this model: on iPhone the standard engine measured faster.' + (st.frac > 0 || ready ? ' You can remove the ' + esc(M.fmtGB(M.mlxBytes(id))) + ' download.' : '') + '</div>' +
+        ((st.frac > 0 || ready) ? '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="smd-nav-btn" data-me-mlx="remove" data-me-id="' + esc(id) + '" style="margin:0;flex:1">Remove faster engine</button></div>' : '') +
+        '</div>';
+    }
     var size = M.fmtGB(M.mlxBytes(id));
     var busy = !!(st.downloading || st.queued || (M.mlxBusy && M.mlxBusy(id)));
     var status = ready ? "Ready. Answers on this phone use the faster engine. If it cannot start, the standard engine answers."

@@ -326,7 +326,8 @@
       },
       /* MLX build for iPhone (flag smd_maik_mlx): same ck544 weights, MLX mixed_4_6 + 8-bit embeddings,
        * text-only (vision questions stay on llama.cpp). Hosted on our R2 bucket (models.stewardmd.in). */
-      mlx: MLX_CLINICAL_FILES
+      mlx: MLX_CLINICAL_FILES,
+      mlxSlower: true   // iPhone 15 Pro 2026-12-02: MLX 40 tok/s prefill + 2.7 tok/s vs llama.cpp 114 + 5.0; stays on llama.cpp
     },
     /* MAiK Clinical Compact: the same fine-tune at Q4_K_M, TEXT-ONLY on purpose. With a projector it would be 928 bytes smaller
      * than MxCore and silently become every user's "smallest pack that can see" (test/maik-policy.test.mjs). Faster option. */
@@ -352,7 +353,8 @@
         sha256: "8d0513aebfa2901d2241ae17dc6b2737bd6819d11a3e651c0368711d1cfd153b"   // VERIFIED against the public download
       }],
       /* Same ck544 weights as MAiK Clinical: shares MLX_CLINICAL_FILES and Clinical's sub-pack IDs so one download serves both. */
-      mlx: MLX_CLINICAL_FILES
+      mlx: MLX_CLINICAL_FILES,
+      mlxSlower: true   // measured slower than llama.cpp on iPhone 15 Pro (see maik-clinical)
     },
     "maik-neural": {
       // LABS (audit T27, 2026-09-25): still downloadable, shown under the picker's collapsed "Labs"

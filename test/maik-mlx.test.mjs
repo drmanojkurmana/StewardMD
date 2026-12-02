@@ -369,12 +369,13 @@ test("maik-engine.js mlxRowHTML lists every MLX-capable pack from the registry",
   }
 
   const offHtml = renderSettings({ flag: null, active: "maik-lite" });
-  assert.ok(offHtml.includes("Try a faster engine built for iPhone with MAiK Prime, MAiK Clinical or MAiK Clinical Compact. Experimental, off by default."), offHtml);
+  // MAiK Clinical and Compact are mlxSlower (measured on iPhone 15 Pro 2026-12-02), so only MAiK Prime is advertised.
+  assert.ok(offHtml.includes("Try a faster engine built for iPhone with MAiK Prime. Experimental, off by default."), offHtml);
   assert.ok(!offHtml.includes("\u2014"), "no em-dash in settingsHTML");
 
   const unavailableHtml = renderSettings({ flag: "1", active: "maik-lite" });
-  assert.ok(unavailableHtml.includes("Not available for the selected model. Select MAiK Prime, MAiK Clinical or MAiK Clinical Compact to try it."), unavailableHtml);
+  assert.ok(unavailableHtml.includes("Not available for the selected model. Select MAiK Prime to try it."), unavailableHtml);
 
   const compactHtml = renderSettings({ flag: "1", active: "maik-clinical-compact" });
-  assert.ok(compactHtml.includes('data-me-mlx="get"') && compactHtml.includes("2.67 GB"), "Compact offers MLX download");
+  assert.ok(!compactHtml.includes('data-me-mlx="get"') && compactHtml.includes("standard engine measured faster"), "Compact no longer offers the slower MLX download");
 });
