@@ -185,7 +185,7 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(src, /Promise\.all\(\[\s*epmc\(/);
     const rSrc = fs.readFileSync(path.join(repo, "research.js"), "utf8");
     assert.match(rSrc, /thesis-topics\(\?:\\\/refine\)\?/);
-    assert.match(rSrc, /isLongAiRoute \? 120000 : 30000/);
+    assert.match(rSrc, /isLongAiRoute \? 90000 : 30000/);
   });
 
   it("Meta-Analysis double-zero excluded studies align included forest weights to 100.0%", () => {
