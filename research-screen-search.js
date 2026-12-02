@@ -372,6 +372,22 @@
     h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="topic-search"' + (st.topicBusy ? " disabled" : "") + '>' + (st.topicBusy ? "Searching…" : "Search All Sources") + '</button>');
     h.push('</div>');
     h.push('<p class="rmd-field-hint" style="margin:6px 0 0;">Search words go to PubMed, Europe PMC, Crossref, ClinicalTrials.gov and OpenAlex (mostly US-hosted). Do not type patient information.</p>');
+    if (st.topicBusy) {
+      if (!st._topicStartedAt) st._topicStartedAt = Date.now();
+      h.push('<div style="margin-top:10px;display:grid;gap:8px;">');
+      h.push(p2().loadingHtml("Searching PubMed, Europe PMC, and Crossref", "Matching titles, abstracts, and PMIDs."));
+      h.push('  <div><span class="rmd-elapsed-pill" data-rmd-elapsed-start="' + st._topicStartedAt + '">Elapsed: ' + Math.max(0, Math.floor((Date.now() - st._topicStartedAt) / 1000)) + 's</span></div>');
+      if (SMD.snakeOfferHtml) {
+        h.push(SMD.snakeOfferHtml("rmdTopicSearchSnakeSlot", {
+          hiddenUntilSlow: true,
+          title: "Literature Search Snake",
+          subtitle: "Play while ResearchMD searches online databases"
+        }));
+      }
+      h.push('</div>');
+    } else {
+      st._topicStartedAt = 0;
+    }
     if (st.topicError) h.push('<div style="margin-top:10px;">' + p2().errHtml(st.topicError, "topic-search") + '</div>');
     if (st.topicNotice) h.push('<div class="rmd-banner rmd-banner-warn" role="status" style="margin-top:10px;">' + esc(st.topicNotice) + '</div>');
     if (st.topicSearched && !st.topicBusy && !st.topicResults.length && !st.topicError) {
@@ -489,7 +505,19 @@
         h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-block" data-rmd="search-run"' + (sDisabled ? " disabled" : "") + '>' + (st.busy ? "Searching " + esc(db.label) + "…" : "Search " + esc(db.label)) + '</button>');
         h.push('<span class="rmd-field-hint">Tip: Narrow broad queries (e.g. add trial or a date range) if PubMed exceeds daytime limits, or search Europe PMC.</span>');
         if (st.busy) {
+          if (!st._searchStartedAt) st._searchStartedAt = Date.now();
+          h.push('<div style="margin-top:10px;display:grid;gap:8px;">');
           h.push(p2().loadingHtml("Searching " + db.label, "Paging through matched records and verifying PMIDs/DOIs. Large searches can take several minutes."));
+          h.push('  <div><span class="rmd-elapsed-pill" data-rmd-elapsed-start="' + st._searchStartedAt + '">Elapsed: ' + Math.max(0, Math.floor((Date.now() - st._searchStartedAt) / 1000)) + 's</span></div>');
+          if (SMD.snakeOfferHtml) {
+            h.push(SMD.snakeOfferHtml("rmdSearchSnakeSlot", {
+              title: "Literature Search Snake",
+              subtitle: "Play while ResearchMD searches " + db.label
+            }));
+          }
+          h.push('</div>');
+        } else {
+          st._searchStartedAt = 0;
         }
         /* Live BUG-12: render the run error directly under the button that
          * triggered it. At 390px the old position above the query textarea was
@@ -581,6 +609,9 @@
     }
     if (canRun) {
       h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="dedup-run"' + (st.dedupBusy ? " disabled" : "") + '>' + (st.dedupBusy ? "Deduplicating…" : "Run Deduplication") + '</button>');
+      if (st.dedupBusy) {
+        h.push('<div style="margin-top:10px;">' + p2().loadingHtml("Removing duplicate studies", "Comparing DOIs, PMIDs, and normalised titles.") + '</div>');
+      }
     }
     h.push('</div>');
 
@@ -588,6 +619,11 @@
     h.push('</div>');
     container.innerHTML = h.join("\n");
     bindEvents(container, project);
+    if (st.busy || st.topicBusy) {
+      if (typeof SMD.reconcileWaitSnakes === "function") SMD.reconcileWaitSnakes(container);
+    }
+    if (!st.busy && typeof SMD.closeWaitSnakeSlot === "function") SMD.closeWaitSnakeSlot("rmdSearchSnakeSlot");
+    if (!st.topicBusy && typeof SMD.closeWaitSnakeSlot === "function") SMD.closeWaitSnakeSlot("rmdTopicSearchSnakeSlot");
   }
 
   function runTopicSearch(container, project) {

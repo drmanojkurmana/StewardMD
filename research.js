@@ -779,19 +779,171 @@
   }
 
   var elapsedClockTimer = null;
+  var waitSnakeRegistry = {};
+  var aiSnakeSeq = 0;
+
+  function findAncestorWithAttr(el, attrName) {
+    var cur = el;
+    while (cur && cur.nodeType === 1) {
+      if (cur.getAttribute && cur.getAttribute(attrName) != null) return cur;
+      cur = cur.parentNode;
+    }
+    return null;
+  }
+
+  function closeWaitSnakeSlot(slotId) {
+    if (!slotId || !waitSnakeRegistry[slotId]) return;
+    var reg = waitSnakeRegistry[slotId];
+    if (reg.hostWrap) stopWaitSnake(reg.hostWrap);
+    delete waitSnakeRegistry[slotId];
+  }
+
+  function ensureWaitSnakeHostMounted(reg, slot) {
+    if (!D || !reg || !slot) return;
+    if (reg.hostWrap && reg.hostWrap.querySelector && reg.hostWrap.querySelector("canvas")) {
+      if (reg.hostWrap.parentNode !== slot) {
+        slot.innerHTML = "";
+        slot.appendChild(reg.hostWrap);
+      }
+      return;
+    }
+    slot.innerHTML = "";
+    var hostWrap = D.createElement("div");
+    slot.appendChild(hostWrap);
+    reg.hostWrap = hostWrap;
+    reg.handle = mountWaitSnake(hostWrap, {
+      theme: "research",
+      title: reg.title || "ResearchMD Wait Snake",
+      subtitle: reg.subtitle || "Play while ResearchMD completes your request"
+    });
+  }
+
+  function reconcileWaitSnakes(rootEl) {
+    if (!D || !D.querySelectorAll) return;
+    var scope = (rootEl && rootEl.querySelectorAll) ? rootEl : D;
+    var wraps = scope.querySelectorAll("[data-rmd-snake-offer-wrap]");
+    var i;
+    for (i = 0; i < wraps.length; i++) {
+      var wrap = wraps[i];
+      var slotId = wrap.getAttribute("data-rmd-snake-offer-wrap");
+      if (!slotId) continue;
+      var reg = waitSnakeRegistry[slotId];
+      if (!reg || !reg.open) continue;
+      var slot = D.getElementById ? D.getElementById(slotId) : null;
+      if (!slot) continue;
+      if (wrap.hasAttribute("hidden")) wrap.removeAttribute("hidden");
+      if (slot.hasAttribute("hidden")) slot.removeAttribute("hidden");
+      ensureWaitSnakeHostMounted(reg, slot);
+      var btn = wrap.querySelector('[data-rmd-snake-toggle="' + slotId + '"]');
+      if (btn) {
+        btn.setAttribute("aria-expanded", "true");
+        if (btn.textContent !== "Hide Snake") btn.textContent = "Hide Snake";
+      }
+    }
+    if (D.body && D.getElementById) {
+      for (var k in waitSnakeRegistry) {
+        if (!Object.prototype.hasOwnProperty.call(waitSnakeRegistry, k)) continue;
+        var liveSlot = D.getElementById(k);
+        if (!liveSlot || !D.body.contains(liveSlot)) {
+          closeWaitSnakeSlot(k);
+        }
+      }
+    }
+  }
+
+  function bindWaitSnakeDelegation() {
+    if (!D || !D.addEventListener || G.__rmdSnakeDelegated) return;
+    G.__rmdSnakeDelegated = true;
+    D.addEventListener("click", function (ev) {
+      var tgt = ev && ev.target;
+      var btn = findAncestorWithAttr(tgt, "data-rmd-snake-toggle");
+      if (!btn) return;
+      var slotId = btn.getAttribute("data-rmd-snake-toggle");
+      if (!slotId) return;
+      var titleAttr = btn.getAttribute("data-rmd-snake-title") || "ResearchMD Wait Snake";
+      var subAttr = btn.getAttribute("data-rmd-snake-sub") || "Play while ResearchMD completes your request";
+      var reg = waitSnakeRegistry[slotId];
+      if (!reg) {
+        reg = { open: false, hostWrap: null, handle: null, title: titleAttr, subtitle: subAttr };
+        waitSnakeRegistry[slotId] = reg;
+      } else {
+        reg.title = titleAttr;
+        reg.subtitle = subAttr;
+      }
+      reg.open = !reg.open;
+      var slot = D.getElementById ? D.getElementById(slotId) : null;
+      var wrap = findAncestorWithAttr(btn, "data-rmd-snake-offer-wrap");
+      btn.setAttribute("aria-expanded", reg.open ? "true" : "false");
+      btn.textContent = reg.open ? "Hide Snake" : "Play Snake";
+      if (reg.open) {
+        if (wrap && wrap.hasAttribute("hidden")) wrap.removeAttribute("hidden");
+        if (slot) {
+          slot.removeAttribute("hidden");
+          ensureWaitSnakeHostMounted(reg, slot);
+        }
+      } else {
+        if (reg.hostWrap) stopWaitSnake(reg.hostWrap);
+        reg.hostWrap = null;
+        reg.handle = null;
+        if (slot) {
+          slot.innerHTML = "";
+          slot.setAttribute("hidden", "true");
+        }
+      }
+    });
+  }
+
+  function snakeOfferHtml(slotId, opts) {
+    if (!slotId) return "";
+    bindWaitSnakeDelegation();
+    var o = opts || {};
+    var title = o.title || "ResearchMD Wait Snake";
+    var subtitle = o.subtitle || "Play while ResearchMD completes your request";
+    var reg = waitSnakeRegistry[slotId];
+    if (!reg && o.autoOpen) {
+      reg = { open: true, hostWrap: null, handle: null, title: title, subtitle: subtitle };
+      waitSnakeRegistry[slotId] = reg;
+    } else if (reg) {
+      reg.title = title;
+      reg.subtitle = subtitle;
+    }
+    var isOpen = !!(reg && reg.open);
+    var wrapHidden = !!(o.hiddenUntilSlow && !isOpen);
+    var promptCopy = o.prompt || "Loading may take time. Wanna play Snake game meanwhile?";
+    var h = [];
+    h.push('<div class="rmd-snake-offer" data-rmd-snake-offer-wrap="' + esc(slotId) + '"' + (wrapHidden ? ' hidden="hidden"' : '') + '>');
+    h.push('  <div class="rmd-snake-offer-bar">');
+    h.push('    <span class="rmd-snake-offer-copy">' + esc(promptCopy) + '</span>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-snake-toggle="' + esc(slotId) + '" data-rmd-snake-title="' + esc(title) + '" data-rmd-snake-sub="' + esc(subtitle) + '" aria-expanded="' + (isOpen ? "true" : "false") + '">' + (isOpen ? "Hide Snake" : "Play Snake") + '</button>');
+    h.push('  </div>');
+    h.push('  <div id="' + esc(slotId) + '" class="rmd-po-snake-slot"' + (isOpen ? '' : ' hidden="hidden"') + '></div>');
+    h.push('</div>');
+    return h.join("");
+  }
 
   function syncElapsedClocks() {
     if (!D || !D.querySelectorAll) return;
     var els = D.querySelectorAll("[data-rmd-elapsed-start]");
-    if (!els || !els.length) return;
     var now = Date.now();
-    for (var i = 0; i < els.length; i++) {
-      var startTs = Number(els[i].getAttribute("data-rmd-elapsed-start") || 0) || now;
-      var sec = Math.max(0, Math.floor((now - startTs) / 1000));
-      var prefix = els[i].getAttribute("data-rmd-elapsed-prefix") || "Elapsed: ";
-      var nextTxt = prefix + sec + "s";
-      if (els[i].textContent !== nextTxt) els[i].textContent = nextTxt;
+    if (els && els.length) {
+      for (var i = 0; i < els.length; i++) {
+        var startTs = Number(els[i].getAttribute("data-rmd-elapsed-start") || 0) || now;
+        var sec = Math.max(0, Math.floor((now - startTs) / 1000));
+        var prefix = els[i].getAttribute("data-rmd-elapsed-prefix") || "Elapsed: ";
+        var nextTxt = prefix + sec + "s";
+        if (els[i].textContent !== nextTxt) els[i].textContent = nextTxt;
+        if (sec >= 20) {
+          var box = findAncestorWithAttr(els[i], "role") || els[i].parentNode;
+          if (box && box.querySelectorAll) {
+            var hiddenOffers = box.querySelectorAll("[data-rmd-snake-offer-wrap][hidden]");
+            for (var hi = 0; hi < hiddenOffers.length; hi++) {
+              hiddenOffers[hi].removeAttribute("hidden");
+            }
+          }
+        }
+      }
     }
+    reconcileWaitSnakes(D);
   }
 
   function ensureElapsedClockTimer() {
@@ -818,7 +970,6 @@
     if (!D || !slotEl) return null;
     opts = opts || {};
     ensureElapsedClockTimer();
-    syncElapsedClocks();
     if (slotEl.__smdWaitSnake && slotEl.querySelector && slotEl.querySelector("canvas")) {
       return slotEl.__smdWaitSnake;
     }
@@ -1434,6 +1585,8 @@
       if (!st._busyStartTs) st._busyStartTs = Date.now();
       ensureElapsedClockTimer();
       var busyLabel = st.progressText || ("MaiK is drafting your " + (o.label || "draft"));
+      var anticipateLong = !!(o.longWait || (o.task === "manuscript_draft" && (!dOpt || !dOpt.sectionId)) || o.task === "humanize");
+      var slotId = st._snakeSlotId || (st._snakeSlotId = "rmdAiSnake_" + (++aiSnakeSeq));
       h += '<div class="rmd-ai-busy-box" role="status" aria-live="polite">';
       h += '  <div class="rmd-orb-head" style="justify-content:space-between;flex-wrap:wrap;">';
       h += '    <div style="display:flex;align-items:center;gap:10px;min-width:0;">';
@@ -1447,9 +1600,15 @@
       } else {
         h += '  <div class="rmd-shimmer-track" aria-hidden="true"><span></span></div>';
       }
+      h += snakeOfferHtml(slotId, {
+        hiddenUntilSlow: !anticipateLong,
+        title: "ResearchMD Wait Snake",
+        subtitle: "Play while MaiK completes your " + (o.label || "draft")
+      });
       h += '</div>';
     } else if (st) {
       st._busyStartTs = 0;
+      if (st._snakeSlotId) closeWaitSnakeSlot(st._snakeSlotId);
     }
     if (st.error) h += errHtml(st.error, o.retryAttr || "ai-retry");
     h += '</div>';
@@ -1458,6 +1617,7 @@
 
   function aiBind(container, st, opts) {
     var o = opts || {};
+    if (st && st.busy) reconcileWaitSnakes(container);
     var manual = container.querySelector('[data-rmd-ai="manual"]');
     if (manual) {
       manual.onclick = function () {
@@ -1759,6 +1919,11 @@
       "#researchMD .rmd-orb-loader.rmd-orb-sm > span { width: 7px; height: 7px; }",
       "#researchMD .rmd-elapsed-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font: 600 12px/1.3 var(--rmd-f); color: var(--rmd-acc); background: rgba(27, 65, 191, 0.08); border: 1px solid rgba(27, 65, 191, 0.22); white-space: nowrap; }",
       "#researchMD .rmd-po-snake-slot { margin-top: 10px; border: 1px solid var(--rmd-line); border-radius: 14px; background: var(--rmd-panel); padding: 10px; box-shadow: 0 2px 10px rgba(17, 28, 68, 0.04); }",
+      "#researchMD .rmd-po-snake-slot[hidden], #researchMD .rmd-snake-offer[hidden] { display: none !important; }",
+      "#researchMD .rmd-snake-offer { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }",
+      "#researchMD .rmd-snake-offer-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 10px; background: var(--rmd-acc-soft); border: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-snake-offer-copy { font: 600 13.5px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-snake-offer-bar button { min-height: 44px; min-width: 96px; flex: 0 0 auto; }",
       "#researchMD .rmd-orb-steps { display: flex; flex-wrap: wrap; gap: 6px; }",
       "#researchMD .rmd-orb-step { font: 600 12px/1.3 var(--rmd-f); color: var(--rmd-acc); background: var(--rmd-acc-soft); padding: 4px 10px; border-radius: 999px; }",
       "#researchMD .rmd-shimmer-track { width: 100%; height: 5px; border-radius: 999px; background: var(--rmd-acc-soft); overflow: hidden; position: relative; }",
@@ -4752,6 +4917,9 @@
     refreshScreen: function () { navigate(currentScreen, {}, true); },
     esc: esc,
     orbHtml: orbHtml,
+    snakeOfferHtml: snakeOfferHtml,
+    reconcileWaitSnakes: reconcileWaitSnakes,
+    closeWaitSnakeSlot: closeWaitSnakeSlot,
     mountWaitSnake: mountWaitSnake,
     stopWaitSnake: stopWaitSnake,
     queryEuropePmcDirect: queryEuropePmcDirect,

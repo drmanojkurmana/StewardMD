@@ -1248,21 +1248,29 @@
       if (canEdit) {
         h.push('<input type="file" id="rmdExtractPdfFile" accept="application/pdf,.pdf" aria-label="Choose study PDF" style="max-width:280px">');
         h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="extract-upload-pdf" style="min-height:44px"' + (st.pdfUploading ? " disabled" : "") + '>' + (st.pdfUploading ? "Attaching PDF..." : "Attach study PDF") + '</button>');
-        if (st.pdfUploading && st.pdfProgressText) {
-          h.push('<p class="rmd-muted" id="rmdExtractPdfProgress" role="status" aria-live="polite">' + esc(st.pdfProgressText) + '</p>');
+        if (st.pdfUploading) {
+          h.push(p2().loadingHtml(st.pdfProgressText || "Attaching and reading study PDF", "Checking pages on this device."));
         }
         h.push(devicePrivacyHtml());
       }
       h.push('</div>');
     } else if (st.pdfJobStatus === "queued" || st.pdfJobStatus === "running") {
-      h.push('<div class="rmd-empty-state"><h3>MaiK is reading the paper</h3><p role="status" aria-live="polite">Extracting pages and text from the study PDF. This page updates automatically when reading finishes.</p><progress aria-label="MaiK is reading the paper" style="width:220px;max-width:100%"></progress></div>');
+      h.push('<div class="rmd-empty-state" style="text-align:left;align-items:stretch;">');
+      h.push(p2().loadingHtml("MaiK is reading the paper", "Extracting pages and text from the study PDF. This page updates automatically when reading finishes."));
+      if (SMD.snakeOfferHtml) {
+        h.push(SMD.snakeOfferHtml("rmdExtractSnakeSlot", {
+          title: "PDF Reader Snake",
+          subtitle: "Play while MaiK extracts pages from the study PDF"
+        }));
+      }
+      h.push('</div>');
     } else if (st.pdfJobStatus === "failed" || st.pdfJobStatus === "cancelled") {
       h.push('<div class="rmd-empty-state"><h3>PDF reading did not finish</h3><p>Attach the study PDF again to extract its text and page locators.</p>');
       if (canEdit) {
         h.push('<input type="file" id="rmdExtractPdfFile" accept="application/pdf,.pdf" aria-label="Choose study PDF" style="max-width:280px">');
         h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="extract-upload-pdf" style="min-height:44px"' + (st.pdfUploading ? " disabled" : "") + '>' + (st.pdfUploading ? "Attaching PDF..." : "Attach study PDF") + '</button>');
-        if (st.pdfUploading && st.pdfProgressText) {
-          h.push('<p class="rmd-muted" id="rmdExtractPdfProgress" role="status" aria-live="polite">' + esc(st.pdfProgressText) + '</p>');
+        if (st.pdfUploading) {
+          h.push(p2().loadingHtml(st.pdfProgressText || "Attaching and reading study PDF", "Checking pages on this device."));
         }
         h.push(devicePrivacyHtml());
       }
@@ -1341,6 +1349,11 @@
     container.innerHTML = h.join("\n");
     if (st.artifactId && SMD.pricing && SMD.pricing.ensureLoaded) SMD.pricing.ensureLoaded();
     bind(container, canEdit);
+    if (st.pdfJobStatus === "queued" || st.pdfJobStatus === "running") {
+      if (typeof SMD.reconcileWaitSnakes === "function") SMD.reconcileWaitSnakes(container);
+    } else if (typeof SMD.closeWaitSnakeSlot === "function") {
+      SMD.closeWaitSnakeSlot("rmdExtractSnakeSlot");
+    }
   }
 
   function bind(container, canEdit) {

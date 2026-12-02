@@ -216,6 +216,11 @@
     }
     el.innerHTML = h.join("\n");
     bind();
+    if (state.phase === "adding") {
+      if (typeof SMD.reconcileWaitSnakes === "function") SMD.reconcileWaitSnakes(el);
+    } else if (typeof SMD.closeWaitSnakeSlot === "function") {
+      SMD.closeWaitSnakeSlot("rmdFindSnakeSlot");
+    }
   }
 
   function renderSearch() {
@@ -308,6 +313,15 @@
     } else {
       h.push('  <div class="rmd-find-summary">Filling in the numbers</div>');
       h.push('  <div class="rmd-find-subsummary">Reading each paper and pulling out the result. This stays on your screen.</div>');
+      if (SMD.orbHtml) {
+        h.push(SMD.orbHtml("Reading selected papers and extracting numbers", "Checking abstracts and full text one study at a time."));
+      }
+      if (SMD.snakeOfferHtml) {
+        h.push(SMD.snakeOfferHtml("rmdFindSnakeSlot", {
+          title: "Study Reader Snake",
+          subtitle: "Play while ResearchMD reads your selected studies"
+        }));
+      }
     }
     for (var i = 0; i < state.progress.length; i++) {
       var p = state.progress[i];

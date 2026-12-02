@@ -197,10 +197,15 @@ describe("PaperOrchestra UI integration", () => {
     globalThis.SMD_RESEARCH.screens.manuscript.render(c);
     await new Promise((r) => setTimeout(r, 20));
     const btn = c.querySelector('[data-rmd="full-draft-po"]');
-    assert.ok(btn, "Full draft (PaperOrchestra) button rendered when flag is '1'");
+    assert.ok(btn, "Full draft (Ask MaiK Pro) button rendered when flag is '1'");
     assert.equal(btn.tagName, "BUTTON", "Rendered as a real <button>");
-    assert.equal(btn.textContent, "Full draft (PaperOrchestra)");
+    assert.equal(btn.textContent, "Full draft (Ask MaiK Pro)");
     assert.match(c.innerHTML, /aria-live="polite"/, "Status row carries aria-live polite");
+    assert.match(c.innerHTML, /Ask MaiK vs Ask MaiK Pro/);
+    assert.match(c.innerHTML, /15 to 30 seconds/);
+    assert.match(c.innerHTML, /1 to 4 minutes/);
+    assert.match(c.innerHTML, /Example:/);
+    assert.doesNotMatch(c.innerHTML, /PaperOrchestra|Google/i, "No PaperOrchestra or Google naming in Manuscript UI");
   });
 
   test("Requirement 1: PO button rendered only for non case-report projects; hidden for case-report projects", async () => {
