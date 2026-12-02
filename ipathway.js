@@ -10,7 +10,7 @@
 (function (G) {
   "use strict";
   var D = G.document; if (!D) return;
-  var st = { q: "", br: [], cls: "", recent: false, sort: "az" }, cat = null, RKEY = "smd_ip_recent";
+  var st = { q: "", br: [], cls: "", recent: false, sort: "az", open: false }, cat = null, RKEY = "smd_ip_recent";
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function bodyEl() { return D.getElementById("sbrefBody"); }
   function norm(s) { var K = G.SMD_KBSEARCH; return K && K.norm ? K.norm(s) : String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -126,6 +126,8 @@
     if (host) host.innerHTML = cardsHTML(cur);
     if (cnt) cnt.textContent = (active() ? cur.length + " of " + l.length : l.length) + (l.length === 1 ? " pathway" : " pathways");
     if (act) { act.innerHTML = activeHTML(); act.hidden = !active(); }
+    var bd = body.querySelector("#ipBadge"), nf0 = st.br.length + (st.cls ? 1 : 0) + (st.recent ? 1 : 0);   // filters set behind the fold (the search text is visible in the field)
+    if (bd) { bd.textContent = nf0; bd.hidden = !nf0; }
     if (fl) {
       var sl = [].map.call(fl.querySelectorAll(".ipf-chips"), function (c) { return c.scrollLeft; });   // keep each chip row where the thumb left it
       var tmp = D.createElement("div"); tmp.innerHTML = filtersHTML(l); var nf = tmp.firstChild; fl.parentNode.replaceChild(nf, fl);
@@ -146,12 +148,17 @@
     body.className = "sbref-body kblib-tool-page kblib-tool-ipathway";
     body.scrollTop = 0;
     var title = D.getElementById("sbrefTitle"); if (title) title.textContent = "Knowledge Library";
-    body.innerHTML = tabsHTML() + '<div class="kblib-tool-intro il-intro">' + brand() + "<h1>iPathway</h1>" +
-      "<p>Every pathway diagram in one place. Filter by specialty, pick one and read the plan. Tap a pathway to open it full screen.</p>" +
-      '<label class="kblib-search-label" for="ipSearch">Search pathways</label><div class="kblib-searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
+    // Search + a one-line Filters bar are pinned (sticky) so they stay on screen while the results scroll under them; the chip
+    // panel is folded behind "Filters" (it filled the whole screen above the keyboard), and the intro and panel are hidden
+    // while the search field has focus so the results get the room (owner 2026-12-02, Android keyboard screenshot).
+    body.innerHTML = tabsHTML() + '<div class="kblib-tool-intro il-intro ip-intro">' + brand() + "<h1>iPathway</h1>" +
+      "<p>Every pathway diagram in one place. Filter by specialty, pick one and read the plan. Tap a pathway to open it full screen.</p></div>" +
+      '<div class="ip-sticky"><label class="sr-only" for="ipSearch">Search pathways</label><div class="kblib-searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
       '<input id="ipSearch" class="kblib-tool-search" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search pathways or diseases" value="' + esc(st.q) + '"></div>' +
-      '<div id="ipFilters"></div><div class="ipf-actrow"><div id="ipActive" class="ipf-actives" hidden></div></div>' +
-      '<div id="ipCount" class="kblib-tool-count" role="status" aria-live="polite"></div></div>' +
+      '<div class="ip-bar"><button type="button" class="ip-ftoggle" id="ipToggle" data-ip-toggle aria-expanded="' + (st.open ? "true" : "false") + '" aria-controls="ipPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filters <span class="ip-badge" id="ipBadge" hidden></span></button>' +
+      '<div id="ipCount" class="kblib-tool-count" role="status" aria-live="polite"></div></div></div>' +
+      '<div id="ipPanel" class="ip-panel"' + (st.open ? "" : " hidden") + '><div id="ipFilters"></div></div>' +
+      '<div class="ipf-actrow"><div id="ipActive" class="ipf-actives" hidden></div></div>' +
       (l ? '<div id="ipList"></div>' : '<div id="ipList"><p class="il-empty" aria-busy="true">Loading pathways…</p></div>');
     fitTabs(body.querySelector(".sbref-tabs"));
     if (l) paint(body); else setTimeout(function () { cat = null; if (list()) { var b = bodyEl(); if (b && b.classList.contains("kblib-tool-ipathway")) paint(b); } }, 800);
@@ -208,6 +215,13 @@
     if (go) { if (G.SB && G.SB.openRef) G.SB.openRef(go.getAttribute("data-ip-go")); return; }
     var card = t.closest(".ip-card");
     if (card) { var q = cur[+card.getAttribute("data-ip-i")]; if (q && G.SMD_PATHVIEW) { pushRecent(q.page); G.SMD_PATHVIEW.open(q.page, q.title); } return; }
+    if (t.closest("[data-ip-toggle]")) {
+      st.open = !st.open;
+      var pn = D.getElementById("ipPanel"), tg = D.getElementById("ipToggle");
+      if (pn) pn.hidden = !st.open;
+      if (tg) tg.setAttribute("aria-expanded", st.open ? "true" : "false");
+      return;
+    }
     var br = t.closest("[data-ip-br]");
     if (br) { var v = br.getAttribute("data-ip-br"), k; if (!v) st.br = []; else { k = st.br.indexOf(v); if (k >= 0) st.br.splice(k, 1); else st.br.push(v); } repaint(); return; }
     var cl = t.closest("[data-ip-cls]");
@@ -229,6 +243,11 @@
   D.addEventListener("input", function (e) {
     var t = e.target; if (!t || t.id !== "ipSearch") return;
     var body = bodyEl(); st.q = t.value || ""; if (body) paint(body);
+  });
+  // the keyboard's search/enter key closes the keyboard so the results are fully visible
+  D.addEventListener("keydown", function (e) {
+    var t = e.target; if (!t || t.id !== "ipSearch" || (e.key !== "Enter" && e.keyCode !== 13)) return;
+    e.preventDefault(); t.blur();
   });
   G.SMD_IPATHWAY = { open: open, render: render };
 })(typeof window !== "undefined" ? window : this);
