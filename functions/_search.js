@@ -314,6 +314,55 @@ const WEB_DOSE_UNIT_RE = /\b\d+(?:[.,]\d+)?\s*(?:mg|g|mcg|µg|ug|ml|l|dl|iu|unit
 const WEB_DRUG_RE = /\b(?:[a-z]{4,}(?:cillin|mycin|micin|cycline|azole|oxacin|floxacin|pril|sartan|statin|olol|dipine|parin|prazole|triptan|mab|nib|tinib|ciclovir|vir|navir|cept|gliptin|glitazone|barbital|azepam|zolam|caine|tidine|semide|thiazide)|atropine|pralidoxime|paracetamol|acetaminophen|insulin|warfarin|heparin|enoxaparin|aspirin|clopidogrel|metformin|ibuprofen|naproxen|diclofenac|naloxone|flumazenil|acetylcysteine|epinephrine|adrenaline|norepinephrine|noradrenaline|dopamine|dobutamine|amiodarone|digoxin|furosemide|frusemide|spironolactone|salbutamol|albuterol|ipratropium|budesonide|dexamethasone|hydrocortisone|prednisolone|prednisone|methylprednisolone|morphine|fentanyl|tramadol|ondansetron|metoclopramide|lidocaine|propofol|ketamine|midazolam|diazepam|lorazepam|phenytoin|levetiracetam|valproate|carbamazepine|lithium|haloperidol|olanzapine|risperidone|sertraline|fluoxetine|levothyroxine|methimazole|propylthiouracil|allopurinol|colchicine|semaglutide|tirzepatide|liraglutide|orlistat|crystalloid|normal\s+saline|lactated\s+ringer|macrolide|carbapenem|fluoroquinolone|cephalosporin)\b/i;
 const POINTER_INTRO_RE = /\b(?:table\s+below\s+outlines|following\s+table|below\s+outlines|click\s+here\s+(?:for|to)|see\s+table\s+\d)\b/i;
 
+/* Clinical abbreviations spelled out BEFORE the web search. "first line antibiotic for outpatient CAP
+ * in adults" searched the bare letters "CAP" and the top trusted pages were about cystitis, so the
+ * phone answered a pneumonia question with nitrofurantoin (iPhone 2026-12-02). */
+const WEB_ABBR = {
+  cap: "community acquired pneumonia", hap: "hospital acquired pneumonia", vap: "ventilator associated pneumonia",
+  uti: "urinary tract infection", copd: "chronic obstructive pulmonary disease", dka: "diabetic ketoacidosis",
+  hhs: "hyperosmolar hyperglycemic state", aki: "acute kidney injury", ckd: "chronic kidney disease",
+  ami: "acute myocardial infarction", stemi: "ST elevation myocardial infarction", nstemi: "non ST elevation myocardial infarction",
+  acs: "acute coronary syndrome", af: "atrial fibrillation", afib: "atrial fibrillation", chf: "heart failure", hf: "heart failure",
+  pe: "pulmonary embolism", dvt: "deep vein thrombosis", vte: "venous thromboembolism", ards: "acute respiratory distress syndrome",
+  tb: "tuberculosis", gerd: "gastroesophageal reflux disease", ibd: "inflammatory bowel disease", sle: "systemic lupus erythematosus",
+  htn: "hypertension", dm: "diabetes mellitus", t2dm: "type 2 diabetes", t1dm: "type 1 diabetes", ugib: "upper gastrointestinal bleeding",
+  sbp: "spontaneous bacterial peritonitis", pid: "pelvic inflammatory disease", ttp: "thrombotic thrombocytopenic purpura",
+  esbl: "extended spectrum beta lactamase", mrsa: "methicillin resistant staphylococcus aureus", hit: "heparin induced thrombocytopenia",
+  abx: "antibiotics", mx: "management", tx: "treatment", op: "organophosphate", asv: "anti snake venom"
+};
+export function expandClinicalAbbr(q) {
+  // The abbreviation stays (pages and follow-up topics use it) and its spelled-out form is added.
+  return String(q || "").replace(/\b[A-Za-z][A-Za-z0-9]{1,5}\b/g, function (w) {
+    const e = WEB_ABBR[w.toLowerCase()];
+    return e ? (w + " " + e) : w;
+  });
+}
+
+/* Words that never identify the condition asked about: a page that shares only these with the question
+ * ("adults", "outpatient", "antibiotic") is not about it. */
+const NOT_A_TOPIC = new Set(("adult adults child children paediatric pediatric outpatient outpatients inpatient patients patient " +
+  "first line second treatment treat treating management manage therapy regimen dose dosing doses drug drugs antibiotic antibiotics " +
+  "empiric acute chronic severe mild moderate emergency latest recent new guideline guidelines recommended recommendation " +
+  "community hospital acquired associated disease syndrome infection infections " +
+  "approval approved approvals recall recalls alert alerts update updates news warning warnings safety communication label " +
+  "today week month year outbreak outbreaks").split(" "));
+/* The condition words of a question (after expansion). Empty = nothing to guard on, keep every source. */
+export function topicTerms(q) {
+  const out = [];
+  String(expandClinicalAbbr(q) || "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).forEach(function (w) {
+    if (w.length >= 4 && !NOT_A_TOPIC.has(w) && out.indexOf(w) < 0 && !/^(what|which|when|where|with|without|from|about|that|this|does|should|first|best|give|tell|need|used|using|given)$/.test(w)) out.push(w);
+  });
+  return out;
+}
+/* A fetched page is on topic only if its title or selected text names a condition word of the question.
+ * Word stems, so "pneumonia" matches "pneumonias" and "poisoning" matches "poisoned". */
+export function pageOnTopic(question, title, text) {
+  const terms = topicTerms(question);
+  if (!terms.length) return true;
+  const hay = expandClinicalAbbr(String(title || "") + " " + String(text || "")).toLowerCase();   // a page that says "CAP" is about pneumonia
+  return terms.some(function (t) { return hay.indexOf(t.length > 6 ? t.slice(0, t.length - 2) : t) >= 0; });
+}
+
 /* Shape the TinyFish search query for treatment/dose/population intent (Task 10). */
 export function shapeWebSearchQuery(baseQuery, rawQuestion) {
   let q = String(baseQuery || "").trim();
