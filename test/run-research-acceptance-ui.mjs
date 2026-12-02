@@ -186,6 +186,71 @@ try {
   const sdBlocked = await ev(`/Enter valid Mean, positive SD/i.test((document.getElementById('researchMD')||{}).innerText || '')`);
   ok(sdBlocked, 'Add Extracted Study blocks missing SD instead of fabricating SD=1');
 
+  // 5) Manuscript Pre-Submission Peer-Review Gate fixes p = 0.000 -> p < 0.001 with 0 tokens
+  await ev(`(function(){
+    SMD_RESEARCH.store.setActiveProject(window.__pObsId);
+    localStorage.setItem('smd_rmd_manuscript_' + window.__pObsId, JSON.stringify({
+      version: 1,
+      status: 'draft',
+      title: 'NLR and UACR',
+      sections: [
+        { id: 'abstract', heading: 'Abstract', text: 'Background: Test.' },
+        { id: 'methods', heading: 'Methods', text: 'Statistical analyses were performed using ResearchMD (MaiKnowledge LLP, India).' },
+        { id: 'results', heading: 'Results', text: 'Effect size was OR 2.45 (95% CI 1.30 to 4.62, p = 0.000).' }
+      ],
+      references: []
+    }));
+    SMD_RESEARCH.navigate('manuscript', {});
+    return 1;
+  })()`);
+  await until(`!!document.querySelector('#researchMD [data-rmd="preflight-fix-pvals"]')`, 8000);
+  await ev(`document.querySelector('#researchMD [data-rmd="preflight-fix-pvals"]').click(); 1`);
+  await until(`!document.querySelector('#researchMD [data-rmd="preflight-fix-pvals"]') && /p < 0\.001/.test((document.getElementById('researchMD')||{}).innerText || '')`, 5000);
+  ok(true, 'Manuscript Pre-Submission Peer-Review Gate converts p = 0.000 to p < 0.001 cleanly');
+
+  // 6) Topic Finder quotes use MaiK Tokens* (*Conditions apply) with zero Rs and mounts >=44px Snake on wait
+  await ev(`(function(){
+    localStorage.setItem('smd_rmd_topic_intake_v1_' + window.__pObsId, JSON.stringify({
+      course: 'MD/MS/DNB resident', speciality: 'Neurosurgery', subInterest: 'Post Craniotomy',
+      monthlyCases: 30, monthsLeft: 12, resources: { lab: false, imaging: false, followUp: false, statistician: false, funding: 'none' }
+    }));
+    SMD_RESEARCH.navigate('topic', {});
+    return 1;
+  })()`);
+  await until(`!!document.querySelector('#researchMD [data-rmd-topic="next"]')`, 6000);
+  await ev(`(function(){
+    for (var i = 0; i < 8; i++) {
+      var nb = document.querySelector('#researchMD [data-rmd-topic="next"]');
+      if (nb) nb.click();
+    }
+    return 1;
+  })()`);
+  await until(`!!document.querySelector('#researchMD [data-rmd-topic="generate"]')`, 6000);
+  const topicQuoteClean = await ev(`(function(){
+    var el = document.querySelector('#researchMD .rmd-topic-cost');
+    var t = el ? el.textContent : '';
+    return !/\\bRs\\b|₹|\\bINR\\b/i.test(t);
+  })()`);
+  ok(topicQuoteClean, 'Topic review step shows zero Rs/INR currency');
+
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await ev(`(function(){
+    SMD_RESEARCH.api.request = function(m, p) {
+      if (p === '/v1/thesis-topics') return new Promise(function(){});
+      return Promise.resolve({});
+    };
+    document.querySelector('#researchMD [data-rmd-topic="generate"]').click();
+    return 1;
+  })()`);
+  await until(`!!document.querySelector('#rmdTopicSnakeSlot canvas.smd-snk-cv')`, 8000);
+  const snakeMetrics = await ev(`(function(){
+    var cv = document.querySelector('#rmdTopicSnakeSlot canvas.smd-snk-cv');
+    var btns = Array.prototype.slice.call(document.querySelectorAll('#rmdTopicSnakeSlot button'));
+    var minH = btns.reduce(function(m, b){ var r = b.getBoundingClientRect(); return Math.min(m, r.height); }, 999);
+    return { w: cv ? cv.width : 0, btnCount: btns.length, minBtnH: minH };
+  })()`);
+  ok(snakeMetrics.w > 200 && snakeMetrics.btnCount === 4 && snakeMetrics.minBtnH >= 44, '390px wait screen renders Snake canvas + 4 D-pad buttons >=44px');
+
   ok(runtimeErrors.length === 0, 'Zero runtime exceptions across acceptance checks (errs=' + runtimeErrors.length + ')');
 } finally {
   if (ws) try { ws.close(); } catch {}

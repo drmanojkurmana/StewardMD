@@ -359,4 +359,57 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(snakeSrc, /requestAnimationFrame/);
     assert.match(snakeSrc, /window\.SMD_SNAKE\s*=/);
   });
+
+  it("transliterates accented authors and units, renders booktabs rules, hanging references, frontMatter, orbHtml ellipsis guard, T&C 10x-100x clause, and zero-token preflight gate", () => {
+    const win = makeFakeWindow();
+    loadScriptIntoSandbox("research-pdf-doc.js", win);
+    loadScriptIntoSandbox("research.js", win);
+    loadScriptIntoSandbox("research-screen-manuscript.js", win);
+
+    const pdfBytes = win.SMD_RESEARCH.pdfFromSections("Effect of SGLT2i by Müller et al.", [
+      {
+        id: "results",
+        heading: "Results",
+        text: "Temperature was 38.5°C and dose was 10 µg/mL with p < 0.001.\n\nTable 1. Baseline\n| Variable | Group A | Group B |\n|---|---|---|\n| Age (y) | 52.1 | 53.4 |"
+      }
+    ], {
+      frontMatter: {
+        articleType: "Cohort study",
+        runningHead: "SGLT2i outcomes",
+        wordCountSummary: "Main text 2400 words | References 1",
+        keywords: "SGLT2i; cohort; outcomes"
+      },
+      references: ["1. Müller K, José L. Diabetologia. 2024;67:10-20. PMID: 38000001."]
+    });
+    const pdfTxt = Buffer.from(pdfBytes).toString("latin1");
+    assert.match(pdfTxt, /Muller/);
+    assert.match(pdfTxt, /Jose/);
+    assert.match(pdfTxt, /38\.5 degC/);
+    assert.match(pdfTxt, /10 ug\/mL/);
+    assert.match(pdfTxt, /Article type:/);
+    assert.match(pdfTxt, /Running head:/);
+    assert.match(pdfTxt, /\(1\.\) Tj/);
+
+    const orb = win.SMD_RESEARCH.orbHtml("Researching topics...", "Sublabel");
+    assert.doesNotMatch(orb, /\.\.\.&#8230;/);
+
+    const pf = win.SMD_RESEARCH.screens.manuscript._computePreflight({
+      sections: [
+        { id: "results", heading: "Results", text: "OR 2.1 (p = 0.000) [5]." },
+        { id: "discussion", heading: "Discussion", text: new Array(420).join("word ") }
+      ],
+      references: [{ key: "r1" }]
+    });
+    assert.equal(pf.ready, false);
+    assert.equal(pf.zeroPvalCount, 1);
+    assert.ok(pf.issues.some((i) => i.kind === "zero_pval"));
+    assert.ok(pf.issues.some((i) => i.kind === "disc_subheads"));
+    assert.ok(pf.issues.some((i) => i.kind === "citation_mismatch"));
+
+    const terms = fs.readFileSync(path.join(repo, "terms.html"), "utf8");
+    const idxHtml = fs.readFileSync(path.join(repo, "index.html"), "utf8");
+    assert.match(terms, /10x to 100x higher/);
+    assert.match(terms, /Conditions apply/);
+    assert.match(idxHtml, /10x to 100x higher/);
+  });
 });

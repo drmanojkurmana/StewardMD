@@ -834,10 +834,23 @@
       }
       inner = '<span class="rmd-po-status-text' + stateClass + '">' + esc(statusText) + '</span>';
       if (st.poActualMt != null && (st.poStatus === "succeeded" || st.poStatus === "failed" || st.poStatus === "cancelled")) {
-        inner += ' <span class="rmd-ai-charged" role="status">Charged: ' + esc(poMtText(st.poActualMt)) + ' MaiK Tokens' + (st.poActualInr != null ? ' (Rs ' + esc(Math.round(Number(st.poActualInr) * 100) / 100) + ')' : '') + '</span>';
+        inner += ' <span class="rmd-ai-charged" role="status">Charged: ' + esc(poMtText(st.poActualMt)) + ' MaiK Tokens* (*Conditions apply)</span>';
       }
-      if (isJobActive && st.poJobId) {
-        inner += ' <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="po-cancel">Cancel</button>';
+      if (isJobActive) {
+        if (!st.poStartedAt) st.poStartedAt = Date.now();
+        var poSec = Math.max(0, Math.floor((Date.now() - st.poStartedAt) / 1000));
+        inner += '<div style="margin-top:10px;display:grid;gap:10px;">';
+        if (typeof SMD.orbHtml === "function") {
+          inner += SMD.orbHtml("Drafting publication-grade manuscript", statusText || "Orchestrating structured sections and verified citations");
+        }
+        inner += '  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">';
+        inner += '    <span class="rmd-elapsed-pill" data-rmd-elapsed-start="' + st.poStartedAt + '">Elapsed: ' + poSec + 's</span>';
+        if (st.poJobId) inner += ' <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="po-cancel">Cancel</button>';
+        inner += '  </div>';
+        inner += '  <div id="rmdPoSnakeSlot" class="rmd-po-snake-slot"></div>';
+        inner += '</div>';
+      } else {
+        st.poStartedAt = 0;
       }
     }
     return '<div class="rmd-po-status" aria-live="polite">' + inner + '</div>';
@@ -1011,9 +1024,13 @@
   }
 
   function quoteUsdText(micro) {
-    var usd = Number(micro) / 1000000;
-    if (!isFinite(usd) || usd <= 0) return "";
-    return "$" + (usd >= 0.01 ? usd.toFixed(2) : usd.toFixed(4));
+    var m = Number(micro);
+    if (!isFinite(m) || m <= 0) return "";
+    var mt = (SMD.pricing && typeof SMD.pricing.microUsdToMt === "function")
+      ? SMD.pricing.microUsdToMt(m)
+      : Math.max(1, Math.round((m / 1000000) * 96 * 2000));
+    if (mt == null) mt = Math.max(1, Math.round((m / 1000000) * 96 * 2000));
+    return poMtText(mt) + " MaiK Tokens*";
   }
 
   function poMtText(n) {
@@ -1058,13 +1075,12 @@
     var calls = poCallBudgetFor(opt);
     var tokText = poQuoteTokensText(opt);
     if (tokText) {
-      var inr = st.poQuoteInr != null ? (" (Rs " + (Math.round(Number(st.poQuoteInr) * 100) / 100) + " ceiling)") : "";
-      return "Server quote: " + tokText + inr + " (" + poOptionSummary(opt) + ", up to " + calls + " model calls).";
+      return "Server quote: " + tokText + "* (" + poOptionSummary(opt) + ", up to " + calls + " model calls; *Conditions apply).";
     }
     if (st.poQuoteMicroUsd != null) {
-      return "Server quote: " + quoteUsdText(st.poQuoteMicroUsd) + " (" + poOptionSummary(opt) + ", up to " + calls + " model calls).";
+      return "Server quote: " + quoteUsdText(st.poQuoteMicroUsd) + " (" + poOptionSummary(opt) + ", up to " + calls + " model calls; *Conditions apply).";
     }
-    return "Cost shown before the draft starts (" + poOptionSummary(opt) + ", up to " + calls + " model calls). The server quotes this job separately from Ask MaiK.";
+    return "Cost shown before the draft starts in MaiK Tokens* (" + poOptionSummary(opt) + ", up to " + calls + " model calls; *Conditions apply). The server quotes this job separately from Ask MaiK.";
   }
 
   function poConfirmHtml() {
@@ -1074,10 +1090,10 @@
     var q = st.poConfirm.quote;
     var tokText = poQuoteTokensText(opt);
     var sentence = tokText
-      ? "The server quotes " + esc(tokText) + (st.poQuoteInr != null ? (" (Rs " + esc(Math.round(Number(st.poQuoteInr) * 100) / 100) + " ceiling)") : "") + " for up to " + calls + " model calls."
+      ? "The server quotes " + esc(tokText) + "* for up to " + calls + " model calls (*Conditions apply)."
       : (q != null
-        ? "The server quotes " + esc(quoteUsdText(q)) + " for up to " + calls + " model calls."
-        : "Cost shown before the draft starts (" + esc(poOptionSummary(opt)) + ", up to " + calls + " model calls). The server quotes the exact cost when the job is created, and you can cancel while it is queued.");
+        ? "The server quotes " + esc(quoteUsdText(q)) + " for up to " + calls + " model calls (*Conditions apply)."
+        : "Cost shown before the draft starts in MaiK Tokens* (" + esc(poOptionSummary(opt)) + ", up to " + calls + " model calls; *Conditions apply). The server quotes the exact cost when the job is created, and you can cancel while it is queued.");
     var h = [];
     h.push('<div class="rmd-po-confirm" role="group" aria-label="Confirm the full draft">');
     h.push('  <p><strong>' + (opt.sectionId ? 'Draft this section?' : 'Start a full draft?') + '</strong> Option: ' + esc(poOptionSummary(opt)) + '. PaperOrchestra writes from your locked protocol, verified studies and saved analysis. You review and approve the result.</p>');
@@ -1370,6 +1386,7 @@
     if (st.poCreating || st.poStatus === "queued" || st.poStatus === "running") return;
 
     st.poCreating = true;
+    st.poStartedAt = Date.now();
     st.poStatus = "running";
     st.poProgress = "Drafting on this device: resuming";
     st.poJobId = cp.jobId;
@@ -1427,6 +1444,7 @@
     }
     clearPoPoll();
     st.poCreating = true;
+    st.poStartedAt = Date.now();
     st.poStatus = "queued";
     st.poProgress = null;
     st.poCancelled = false;
@@ -2829,7 +2847,7 @@
           syncDraftSectionsToServer(syncedList);
           if (findSectionById("casePresentation")) st.selectedSectionId = "casePresentation";
           var crMt = (SMD.pricing && SMD.pricing.chargeMtFromResponse) ? SMD.pricing.chargeMtFromResponse(resp.data) : null;
-          st.saveNotice = "Drafted by MaiK. Review and verify every clinical detail before approving." + (crMt != null ? (" Charged: " + (SMD.pricing && SMD.pricing.formatMt ? SMD.pricing.formatMt(crMt) : (crMt + " MaiK Tokens")) + ".") : "");
+          st.saveNotice = "Drafted by MaiK. Review and verify every clinical detail before approving." + (crMt != null ? (" Charged: " + (SMD.pricing && SMD.pricing.formatMt ? SMD.pricing.formatMt(crMt) : (crMt + " MaiK Tokens")) + (crMt === 0 ? " (cached or free)." : "* (*Conditions apply).")) : "");
           closeModal();
           render(container);
         } else {
@@ -6711,8 +6729,29 @@
       if (hum.length) subParts.push(hum.join(", "));
     }
     if (man && man.affiliations) subParts.push(man.affiliations);
-    return pdfGen(effectiveManTitle(man) || (man && man.title) || "Manuscript", secList, {
+    var fullTitle = effectiveManTitle(man) || (man && man.title) || "Manuscript";
+    var kwSec = null;
+    for (var kwi = 0; kwi < orderedSections.length; kwi++) {
+      if (orderedSections[kwi] && String(orderedSections[kwi].id || "").toLowerCase() === "keywords") {
+        kwSec = orderedSections[kwi];
+        break;
+      }
+    }
+    var wcPdf = manuscriptWordCounts(man);
+    var activeProj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+    var activeOpt = getActiveDraftOption();
+    var artType = (activeOpt && activeOpt.articleType) || (activeProj && activeProj.studyType) || "";
+    var runHead = String(fullTitle || "").replace(/\s+/g, " ").trim();
+    if (runHead.length > 52) runHead = runHead.slice(0, 49).replace(/\s+\S*$/, "") + "...";
+    var fmObj = {
+      articleType: artType,
+      runningHead: runHead,
+      wordCountSummary: wcPdf.body > 0 ? ("Main text " + wcPdf.body + " words" + (refsOut.length ? (" | References " + refsOut.length) : "")) : "",
+      keywords: kwSec ? String(plainText(kwSec.text, man) || "").replace(/\s+/g, " ").trim() : ""
+    };
+    return pdfGen(fullTitle, secList, {
       subtitle: subParts.join(" | "),
+      frontMatter: fmObj,
       tables: filteredExtrasTables,
       figures: extras.figures || [],
       references: refsOut
@@ -6848,6 +6887,146 @@
     }
   }
 
+  function computeManuscriptPreflight(man) {
+    var issues = [];
+    if (!man || !Array.isArray(man.sections)) {
+      return { ready: true, zeroPvalCount: 0, issues: issues };
+    }
+    var secs = man.sections;
+    var refs = Array.isArray(man.references) ? man.references : [];
+    var zeroPvalTotal = 0;
+    var maxCite = 0;
+    var maxCiteSec = "";
+    for (var i = 0; i < secs.length; i++) {
+      var s = secs[i];
+      if (!s || !s.text) continue;
+      var txt = plainText(s.text, man);
+      var sid = String(s.id || "");
+      var lbl = s.heading || sid || "Section";
+      var ph = txt.match(/\[(?:INSERT|TODO|TBD)[^\]]*\]|\bTBD\b|\bXXX\b/i);
+      if (ph && !/declarations/i.test(sid)) {
+        issues.push({
+          kind: "placeholder",
+          sectionId: sid,
+          label: lbl,
+          detail: "Placeholder left in " + lbl + ": " + ph[0].slice(0, 48)
+        });
+      }
+      var zpMatches = txt.match(/\bp\s*=\s*0\.000+\b/gi);
+      if (zpMatches && zpMatches.length) {
+        zeroPvalTotal += zpMatches.length;
+        issues.push({
+          kind: "zero_pval",
+          sectionId: sid,
+          label: lbl,
+          fixablePval: true,
+          detail: lbl + " contains " + zpMatches.length + " occurrence(s) of 'p = 0.000' (journals require 'p < 0.001')."
+        });
+      }
+      if (String(sid).toLowerCase() === "discussion") {
+        var discWords = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+        if (discWords >= 400 && !/^#{2,4}\s+\S+/m.test(txt)) {
+          issues.push({
+            kind: "disc_subheads",
+            sectionId: sid,
+            label: lbl,
+            detail: "Long Discussion (" + discWords + " words) has no subheadings (### Principal findings, etc.)."
+          });
+        }
+      }
+      if (!/references/i.test(sid)) {
+        var reC = /\[(\d+(?:\s*[-,]\s*\d+)*)\]/g;
+        var cm;
+        while ((cm = reC.exec(txt)) !== null) {
+          var nums = cm[1].match(/\d+/g) || [];
+          for (var ni = 0; ni < nums.length; ni++) {
+            var nVal = parseInt(nums[ni], 10);
+            if (isFinite(nVal) && nVal < 500 && nVal > maxCite) {
+              maxCite = nVal;
+              maxCiteSec = sid;
+            }
+          }
+        }
+      }
+    }
+    if (maxCite > refs.length) {
+      issues.push({
+        kind: "citation_mismatch",
+        sectionId: maxCiteSec || "results",
+        label: "References",
+        detail: "In-text citation [" + maxCite + "] exceeds the References list (" + refs.length + " entries)."
+      });
+    }
+    var dOpt = getActiveDraftOption();
+    var jLimit = (dOpt && dOpt.journalSpec && Number(dOpt.journalSpec.wordLimit)) ? Number(dOpt.journalSpec.wordLimit) : 0;
+    if (jLimit > 0) {
+      var wc = manuscriptWordCounts(man);
+      if (wc.body > jLimit) {
+        issues.push({
+          kind: "word_limit",
+          sectionId: "discussion",
+          label: dOpt.journalSpec.shortName || dOpt.journalSpec.name || "Journal",
+          detail: "Main IMRaD body (" + wc.body + " words) exceeds the " + jLimit + "-word limit for " + (dOpt.journalSpec.shortName || dOpt.journalSpec.name) + "."
+        });
+      }
+    }
+    return { ready: issues.length === 0, zeroPvalCount: zeroPvalTotal, issues: issues };
+  }
+
+  function fixPreflightZeroPvals(container) {
+    if (!st.manuscript || !Array.isArray(st.manuscript.sections)) return 0;
+    var fixed = 0;
+    var touched = [];
+    for (var i = 0; i < st.manuscript.sections.length; i++) {
+      var sec = st.manuscript.sections[i];
+      if (!sec || typeof sec.text !== "string") continue;
+      var updated = sec.text.replace(/\bp\s*=\s*0\.000+\b/gi, function () {
+        fixed++;
+        return "p < 0.001";
+      });
+      if (updated !== sec.text) {
+        sec.text = updated;
+        touched.push({ id: sec.id, heading: sec.heading, text: sec.text });
+      }
+    }
+    if (!fixed) return 0;
+    saveLocalManuscript(activeProjectId() || st.projectId, st.manuscript);
+    syncDraftSectionsToServer(touched);
+    st.saveNotice = "Updated " + fixed + " 'p = 0.000' value(s) to 'p < 0.001'.";
+    if (container) render(container);
+    return fixed;
+  }
+
+  function renderPreflightGateHtml(man, isLocked) {
+    var pf = computeManuscriptPreflight(man);
+    var h = [];
+    h.push('<div class="rmd-preflight-wrap ' + (pf.ready ? 'is-ready' : 'is-warn') + '" data-rmd-preflight="1">');
+    h.push('  <div class="rmd-preflight-head">');
+    h.push('    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">');
+    h.push('      <span class="rmd-badge ' + (pf.ready ? 'rmd-badge-pill' : 'rmd-badge-soft') + '">' +
+      (pf.ready ? 'Pre-submission check: Ready (0 MaiK tokens)' : ('Pre-submission check: ' + pf.issues.length + ' item' + (pf.issues.length === 1 ? '' : 's') + ' to review (0 MaiK tokens)')) + '</span>');
+    h.push('    </div>');
+    if (pf.zeroPvalCount > 0 && !isLocked) {
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="preflight-fix-pvals">Fix p = 0.000 to p &lt; 0.001 (' + pf.zeroPvalCount + ')</button>');
+    }
+    h.push('  </div>');
+    if (!pf.ready) {
+      h.push('  <details>');
+      h.push('    <summary style="cursor:pointer;font:600 13px/1.4 var(--rmd-f);color:var(--rmd-acc);">Show pre-submission audit details</summary>');
+      h.push('    <ul class="rmd-preflight-list">');
+      for (var ii = 0; ii < pf.issues.length; ii++) {
+        var iss = pf.issues[ii];
+        h.push('      <li class="rmd-preflight-item"><span>' + esc(iss.detail) + '</span>' +
+          (iss.sectionId ? ('<button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-preflight-jump="' + esc(iss.sectionId) + '">Review ' + esc(iss.label) + '</button>') : '') +
+          '</li>');
+      }
+      h.push('    </ul>');
+      h.push('  </details>');
+    }
+    h.push('</div>');
+    return h.join("\n");
+  }
+
   function jumpToSection(container, secId) {
     st.selectedSectionId = secId;
     st.viewMode = "editor";
@@ -6883,6 +7062,12 @@
       "#researchMD .rmd-man-menu-item { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; background: transparent; color: var(--rmd-ink); font: 500 14px/1.3 var(--rmd-f); text-align: left; border-radius: 8px; cursor: pointer; }",
       "#researchMD .rmd-man-menu-item:hover, #researchMD .rmd-man-menu-item:focus-visible { background: var(--rmd-acc-soft); color: var(--rmd-ink); }",
       "#researchMD .rmd-man-ai-wrap { margin: 12px 20px 0; flex-shrink: 0; }",
+      "#researchMD .rmd-preflight-wrap { margin: 10px 20px 0; border: 1px solid var(--rmd-line); border-radius: 12px; padding: 10px 14px; background: var(--rmd-panel); display: flex; flex-direction: column; gap: 8px; }",
+      "#researchMD .rmd-preflight-wrap.is-ready { border-color: rgba(14, 159, 110, 0.35); background: rgba(14, 159, 110, 0.06); }",
+      "#researchMD .rmd-preflight-wrap.is-warn { border-color: rgba(180, 83, 9, 0.32); background: var(--rmd-fill); }",
+      "#researchMD .rmd-preflight-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
+      "#researchMD .rmd-preflight-list { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; color: var(--rmd-ink); }",
+      "#researchMD .rmd-preflight-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
       "#researchMD .rmd-man-draft-card { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }",
       "#researchMD .rmd-man-draft-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }",
       "#researchMD .rmd-man-draft-title { margin: 0; font: 700 16px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
@@ -7337,6 +7522,10 @@
       }
     }
 
+    if (hasDraft) {
+      h.push(renderPreflightGateHtml(man, isLocked));
+    }
+
     /* Main split layout */
     h.push('<div class="rmd-man-split">');
 
@@ -7754,7 +7943,7 @@
           h.push('        <h5 class="rmd-card-heading" style="margin:0;">Before and after review</h5>');
           h.push('        <span class="rmd-muted">' + (hChangedList.length ? (hChangedList.length + ' paragraph' + (hChangedList.length === 1 ? '' : 's') + ' with phrasing edits (' + hPending + ' pending, ' + hAccepted + ' accepted)') : 'No AI-phrasing tells found.') + '</span>');
           if (hDraft.costMt != null) {
-            h.push('        <div class="rmd-muted">Charged: ' + esc(SMD.pricing && SMD.pricing.formatMt ? SMD.pricing.formatMt(hDraft.costMt) : (hDraft.costMt + ' MT')) + '</div>');
+            h.push('        <div class="rmd-muted">Charged: ' + esc(SMD.pricing && SMD.pricing.formatMt ? SMD.pricing.formatMt(hDraft.costMt) : (hDraft.costMt + ' MaiK Tokens')) + (hDraft.costMt === 0 ? ' (cached or free)' : '* (*Conditions apply)') + '</div>');
           }
           h.push('      </div>');
           h.push('      <div class="rmd-polish-head-actions" style="flex-wrap:wrap;">');
@@ -7821,6 +8010,18 @@
 
     container.innerHTML = h.join("\n");
     bindEvents(container);
+    var poSlot = container.querySelector("#rmdPoSnakeSlot");
+    if (poSlot && (st.poCreating || st.poStatus === "queued" || st.poStatus === "running")) {
+      if (typeof SMD.mountWaitSnake === "function") {
+        SMD.mountWaitSnake(poSlot, {
+          theme: "research",
+          title: "Manuscript Wait Snake",
+          subtitle: "Play while PaperOrchestra drafts your manuscript"
+        });
+      }
+    } else if (poSlot && typeof SMD.stopWaitSnake === "function") {
+      SMD.stopWaitSnake(poSlot);
+    }
   }
 
   /* Bind user interactions */
@@ -8104,6 +8305,21 @@
     if (btnFormatCheck) {
       btnFormatCheck.onclick = function () {
         SMD.navigate("ready", {});
+      };
+    }
+
+    var btnFixPvals = container.querySelector('[data-rmd="preflight-fix-pvals"]');
+    if (btnFixPvals) {
+      btnFixPvals.onclick = function () {
+        fixPreflightZeroPvals(container);
+      };
+    }
+
+    var pfJumpBtns = container.querySelectorAll("[data-rmd-preflight-jump]");
+    for (var pji = 0; pji < pfJumpBtns.length; pji++) {
+      pfJumpBtns[pji].onclick = function () {
+        var sid = this.getAttribute("data-rmd-preflight-jump");
+        if (sid) jumpToSection(container, sid);
       };
     }
 
@@ -8742,6 +8958,7 @@
     _defaultManuscript: defaultManuscript,
     _defaultVersions: defaultVersions,
     _isDemoProject: isDemoProject,
+    _computePreflight: computeManuscriptPreflight,
     _openPoConfirm: openPoConfirm,
     _sortSections: sortSections,
     _resolveToken: resolveToken,

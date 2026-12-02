@@ -757,11 +757,12 @@
   }
 
   function orbHtml(label, sublabel, steps) {
+    var cleanLbl = String(label || "Working").replace(/(?:\.\.\.|\u2026|&#8230;)+\s*$/, "") || "Working";
     var h = '<div class="rmd-orb-card" role="status" aria-live="polite">';
     h += '<div class="rmd-orb-head">';
     h += '  <div class="rmd-orb-loader" aria-hidden="true"><span></span></div>';
     h += '  <div class="rmd-orb-copy">';
-    h += '    <strong class="rmd-loading-title">' + esc(label || "Working") + '&#8230;</strong>';
+    h += '    <strong class="rmd-loading-title">' + esc(cleanLbl) + '&#8230;</strong>';
     if (sublabel) h += '    <span class="rmd-loading-sub">' + esc(sublabel) + '</span>';
     h += '  </div>';
     h += '</div>';
@@ -775,6 +776,129 @@
     h += '<div class="rmd-shimmer-track" aria-hidden="true"><span></span></div>';
     h += '</div>';
     return h;
+  }
+
+  var elapsedClockTimer = null;
+
+  function syncElapsedClocks() {
+    if (!D || !D.querySelectorAll) return;
+    var els = D.querySelectorAll("[data-rmd-elapsed-start]");
+    if (!els || !els.length) return;
+    var now = Date.now();
+    for (var i = 0; i < els.length; i++) {
+      var startTs = Number(els[i].getAttribute("data-rmd-elapsed-start") || 0) || now;
+      var sec = Math.max(0, Math.floor((now - startTs) / 1000));
+      var prefix = els[i].getAttribute("data-rmd-elapsed-prefix") || "Elapsed: ";
+      var nextTxt = prefix + sec + "s";
+      if (els[i].textContent !== nextTxt) els[i].textContent = nextTxt;
+    }
+  }
+
+  function ensureElapsedClockTimer() {
+    if (elapsedClockTimer != null || typeof setInterval !== "function") return;
+    elapsedClockTimer = setInterval(syncElapsedClocks, 1000);
+  }
+
+  function stopElapsedClockTimer() {
+    if (elapsedClockTimer != null && typeof clearInterval === "function") {
+      clearInterval(elapsedClockTimer);
+      elapsedClockTimer = null;
+    }
+  }
+
+  function stopWaitSnake(slotEl) {
+    if (!slotEl || !slotEl.__smdWaitSnake) return;
+    try {
+      if (typeof slotEl.__smdWaitSnake.stop === "function") slotEl.__smdWaitSnake.stop();
+    } catch (e) {}
+    slotEl.__smdWaitSnake = null;
+  }
+
+  function mountWaitSnake(slotEl, opts) {
+    if (!D || !slotEl) return null;
+    opts = opts || {};
+    ensureElapsedClockTimer();
+    syncElapsedClocks();
+    if (slotEl.__smdWaitSnake && slotEl.querySelector && slotEl.querySelector("canvas")) {
+      return slotEl.__smdWaitSnake;
+    }
+    var mountOpts = {
+      theme: opts.theme || "research",
+      title: opts.title || "Wait Snake",
+      subtitle: opts.subtitle || "Play while ResearchMD completes your request"
+    };
+    if (G.SMD_SNAKE && typeof G.SMD_SNAKE.mount === "function") {
+      try {
+        slotEl.__smdWaitSnake = G.SMD_SNAKE.mount(slotEl, mountOpts);
+      } catch (e) {}
+      return slotEl.__smdWaitSnake || null;
+    }
+    if (!D.head || D.getElementById("rmdSnakeLoaderScript")) return null;
+    var sc = D.createElement("script");
+    sc.id = "rmdSnakeLoaderScript";
+    sc.src = "/connect-agent-snake.js?v=snk2";
+    sc.async = true;
+    sc.onload = function () {
+      if (D.body && D.body.contains(slotEl) && G.SMD_SNAKE && typeof G.SMD_SNAKE.mount === "function") {
+        try {
+          slotEl.__smdWaitSnake = G.SMD_SNAKE.mount(slotEl, mountOpts);
+        } catch (e2) {}
+      }
+    };
+    D.head.appendChild(sc);
+    return null;
+  }
+
+  function queryEuropePmcDirect(queryStr, pageSize) {
+    var q = String(queryStr || "").replace(/^\s+|\s+$/g, "");
+    if (!q || typeof G.fetch !== "function") return Promise.resolve({ hitCount: 0, results: [] });
+    var n = Math.max(5, Math.min(30, Number(pageSize) || 20));
+    var url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=" +
+      encodeURIComponent("(" + q + ") AND HAS_PMID:Y") +
+      "&format=json&resultType=core&pageSize=" + n;
+    var ctrl = typeof G.AbortController === "function" ? new G.AbortController() : null;
+    var tid = ctrl && typeof setTimeout === "function" ? setTimeout(function () {
+      try { ctrl.abort(); } catch (e) {}
+    }, 9000) : null;
+    return G.fetch(url, ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error("Europe PMC HTTP " + (r ? r.status : 0));
+        return r.json();
+      })
+      .then(function (data) {
+        if (tid != null && typeof clearTimeout === "function") clearTimeout(tid);
+        var raw = (data && data.resultList && data.resultList.result) || [];
+        var out = [];
+        for (var i = 0; i < raw.length; i++) {
+          var row = raw[i];
+          if (!row) continue;
+          var auths = [];
+          if (row.authorString) {
+            var sp = String(row.authorString).split(",");
+            for (var ai = 0; ai < sp.length && auths.length < 5; ai++) {
+              var nm = sp[ai].replace(/^\s+|\s+$/g, "");
+              if (nm) auths.push(nm);
+            }
+          }
+          out.push({
+            source: "europe_pmc",
+            sources: ["europe_pmc"],
+            pmid: row.pmid ? String(row.pmid) : "",
+            doi: row.doi ? String(row.doi) : "",
+            title: String(row.title || "Untitled study").replace(/\.$/, ""),
+            authors: auths,
+            journal: String(row.journalTitle || ""),
+            year: row.pubYear ? Number(row.pubYear) : null,
+            abstract: String(row.abstractText || ""),
+            freeFullText: row.isOpenAccess === "Y" || !!row.pmcid
+          });
+        }
+        return { hitCount: Number(data && data.hitCount) || out.length, results: out };
+      })
+      .catch(function (err) {
+        if (tid != null && typeof clearTimeout === "function") clearTimeout(tid);
+        throw err;
+      });
   }
 
   function loadingHtml(label, sublabel) {
@@ -1163,15 +1287,8 @@
     if (!q || q.minMt == null || q.maxMt == null) return "";
     var minMt = Math.max(0, Math.round(Number(q.minMt) || 0));
     var maxMt = Math.max(minMt, Math.round(Number(q.maxMt) || 0));
-    var minInr = q.minInr != null ? Number(q.minInr) : (pricingCache.mtPerInr > 0 ? minMt / pricingCache.mtPerInr : null);
-    var maxInr = q.maxInr != null ? Number(q.maxInr) : (pricingCache.mtPerInr > 0 ? maxMt / pricingCache.mtPerInr : null);
-    var tokText = minMt === maxMt ? formatMt(minMt) : (formatMtRange(minMt, maxMt));
-    if (minInr != null && maxInr != null && isFinite(minInr) && isFinite(maxInr)) {
-      tokText += minInr === maxInr
-        ? (" (about Rs " + formatInr(minInr) + ")")
-        : (" (about Rs " + formatInr(minInr) + " to Rs " + formatInr(maxInr) + ")");
-    }
-    return "Estimated " + tokText;
+    var tokText = minMt === maxMt ? formatMt(minMt) : formatMtRange(minMt, maxMt);
+    return "Estimated " + tokText + "* (*Conditions apply)";
   }
 
   function quoteTextFor(task, opts) {
@@ -1248,7 +1365,8 @@
 
   function chargedHtml(st) {
     if (!st || st.lastCostMt == null) return "";
-    return '<p class="rmd-ai-charged" role="status">Charged: ' + esc(formatMt(st.lastCostMt)) + (st.lastCostMt === 0 ? " (cached or free)" : "") + '</p>';
+    var suffix = st.lastCostMt === 0 ? " (cached or free)" : "* (*Conditions apply)";
+    return '<p class="rmd-ai-charged" role="status">Charged: ' + esc(formatMt(st.lastCostMt)) + suffix + '</p>';
   }
 
   function microUsdToMt(microUsd) {
@@ -1313,11 +1431,16 @@
     if (st && st.lastCostMt != null) h += chargedHtml(st);
     if (st.notice) h += st.notice;
     if (st.busy) {
+      if (!st._busyStartTs) st._busyStartTs = Date.now();
+      ensureElapsedClockTimer();
       var busyLabel = st.progressText || ("MaiK is drafting your " + (o.label || "draft"));
       h += '<div class="rmd-ai-busy-box" role="status" aria-live="polite">';
-      h += '  <div class="rmd-orb-head">';
-      h += '    <div class="rmd-orb-loader rmd-orb-sm" aria-hidden="true"><span></span></div>';
-      h += '    <p class="rmd-ai-progress smd-books-keep" style="margin:0;">' + esc(busyLabel) + (st.progressText ? "" : "&#8230;") + '</p>';
+      h += '  <div class="rmd-orb-head" style="justify-content:space-between;flex-wrap:wrap;">';
+      h += '    <div style="display:flex;align-items:center;gap:10px;min-width:0;">';
+      h += '      <div class="rmd-orb-loader rmd-orb-sm" aria-hidden="true"><span></span></div>';
+      h += '      <p class="rmd-ai-progress smd-books-keep" style="margin:0;">' + esc(busyLabel) + (st.progressText ? "" : "&#8230;") + '</p>';
+      h += '    </div>';
+      h += '    <span class="rmd-elapsed-pill" data-rmd-elapsed-start="' + st._busyStartTs + '">Elapsed: ' + Math.max(0, Math.floor((Date.now() - st._busyStartTs) / 1000)) + 's</span>';
       h += '  </div>';
       if (typeof st.progressPct === "number" && st.progressPct > 0) {
         h += '  <div class="rmd-ai-pbar" aria-hidden="true"><span style="width:' + Math.max(4, Math.min(100, Math.round(st.progressPct))) + '%"></span></div>';
@@ -1325,6 +1448,8 @@
         h += '  <div class="rmd-shimmer-track" aria-hidden="true"><span></span></div>';
       }
       h += '</div>';
+    } else if (st) {
+      st._busyStartTs = 0;
     }
     if (st.error) h += errHtml(st.error, o.retryAttr || "ai-retry");
     h += '</div>';
@@ -1632,6 +1757,8 @@
       "#researchMD .rmd-orb-loader.rmd-orb-sm { width: 22px; height: 22px; border-width: 2px; }",
       "#researchMD .rmd-orb-loader > span { width: 9px; height: 9px; border-radius: 50%; background: var(--rmd-acc); animation: rmdOrbPulse 1.3s ease-in-out infinite; }",
       "#researchMD .rmd-orb-loader.rmd-orb-sm > span { width: 7px; height: 7px; }",
+      "#researchMD .rmd-elapsed-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font: 600 12px/1.3 var(--rmd-f); color: var(--rmd-acc); background: rgba(27, 65, 191, 0.08); border: 1px solid rgba(27, 65, 191, 0.22); white-space: nowrap; }",
+      "#researchMD .rmd-po-snake-slot { margin-top: 10px; border: 1px solid var(--rmd-line); border-radius: 14px; background: var(--rmd-panel); padding: 10px; box-shadow: 0 2px 10px rgba(17, 28, 68, 0.04); }",
       "#researchMD .rmd-orb-steps { display: flex; flex-wrap: wrap; gap: 6px; }",
       "#researchMD .rmd-orb-step { font: 600 12px/1.3 var(--rmd-f); color: var(--rmd-acc); background: var(--rmd-acc-soft); padding: 4px 10px; border-radius: 999px; }",
       "#researchMD .rmd-shimmer-track { width: 100%; height: 5px; border-radius: 999px; background: var(--rmd-acc-soft); overflow: hidden; position: relative; }",
@@ -4606,6 +4733,7 @@
   }
 
   function close() {
+    stopElapsedClockTimer();
     if (root) {
       root.setAttribute("hidden", "true");
     }
@@ -4624,6 +4752,9 @@
     refreshScreen: function () { navigate(currentScreen, {}, true); },
     esc: esc,
     orbHtml: orbHtml,
+    mountWaitSnake: mountWaitSnake,
+    stopWaitSnake: stopWaitSnake,
+    queryEuropePmcDirect: queryEuropePmcDirect,
     HELP: HELP,
     STEP_TIPS: STEP_TIPS,
     TAB_LABELS: TAB_LABELS,

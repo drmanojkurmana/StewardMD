@@ -623,6 +623,25 @@
       st.topicRetrievedAt = Date.now();
       render(container);
     }).catch(function (err) {
+      var stCode = Number(err && err.status) || 0;
+      if (stCode !== 401 && stCode !== 402 && stCode !== 403 && typeof SMD.queryEuropePmcDirect === "function") {
+        SMD.queryEuropePmcDirect(q, 25).then(function (fb) {
+          if (mySeq !== seq) return;
+          st.topicBusy = false;
+          st.topicResults = (fb && fb.results) || [];
+          st.topicNotice = "Showing live Europe PMC literature results directly from your browser.";
+          st.topicError = null;
+          st.topicRetrievedAt = Date.now();
+          render(container);
+        }).catch(function () {
+          if (mySeq !== seq) return;
+          st.topicBusy = false;
+          st.topicNotice = "";
+          st.topicError = err;
+          render(container);
+        });
+        return;
+      }
       if (mySeq !== seq) return;
       st.topicBusy = false;
       st.topicNotice = "";

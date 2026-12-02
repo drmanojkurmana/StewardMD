@@ -96,13 +96,32 @@ test("client pricing keeps multi-call task range and still fetches live /v1/ai-q
     await SMD.pricing.ensureLoaded();
     const initial = SMD.pricing.quoteText("thesis_topics", { inputLength: 2647 });
     assert.match(initial, /283 to 1,248 MaiK Tokens/, "sync fallback does not shrink multi-call range: " + initial);
+    assert.match(initial, /\*\s*\(\*Conditions apply\)/, "quotes include *Conditions apply footnote marker");
+    assert.doesNotMatch(initial, /(\bRs\b|₹|\bINR\b|\$)/, "client quote omits currency: " + initial);
     await new Promise((r) => setTimeout(r, 20));
     assert.ok(seenUrls.some((u) => /\/v1\/ai-quote\?task=thesis_topics&inputChars=2647/.test(u)), "live server quote fetched: " + seenUrls.join(", "));
     const after = SMD.pricing.quoteText("thesis_topics", { inputLength: 2647 });
     const serverQ = quoteTaskPricing({}, "thesis_topics", 2700);
     assert.ok(after.indexOf(String(serverQ.minMt)) >= 0, "updated quote uses server range: " + after);
+    assert.doesNotMatch(after, /(\bRs\b|₹|\bINR\b|\$)/, "updated client quote omits currency: " + after);
   } finally {
     SMD.pricing._resetForTest();
     SMD.api = origApi;
   }
+});
+
+test("no ResearchMD UI file renders Rs, INR, rupee symbol, or USD currency amounts", () => {
+  const leaks = [];
+  for (const f of CLIENT_FILES) {
+    const src = fs.readFileSync(path.join(root, f), "utf8");
+    const lines = src.split("\n");
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      if (/^\s*\/\//.test(ln) || /^\s*\*/.test(ln)) continue;
+      if (/about Rs\b|\(Rs\s*["'+]|,\s*Rs\s*["'+]|approx ₹|₹['"]\s*\+|micro-USD<\/span>/.test(ln)) {
+        leaks.push(f + ":" + (i + 1) + " " + ln.trim());
+      }
+    }
+  }
+  assert.deepEqual(leaks, []);
 });

@@ -2956,13 +2956,12 @@
     };
   }
 
-  function formatEstimateRange(est) {    var minMt = Number(est && est.minMaikTokens);
+  function formatEstimateRange(est) {
+    var minMt = Number(est && est.minMaikTokens);
     var maxMt = Number(est && est.maxMaikTokens);
-    if (!(minMt > 0) || !(maxMt > 0)) return "about " + fmtInt((est && est.estimatedMaikTokens) || 0) + " MaiK Tokens";
-    var minInr = est && est.minCostInr != null ? est.minCostInr : (minMt / ((est && est.mtPerInr) || 2000));
-    var maxInr = est && est.maxCostInr != null ? est.maxCostInr : (maxMt / ((est && est.mtPerInr) || 2000));
-    if (minMt === maxMt) return fmtInt(minMt) + " MaiK Tokens (about Rs " + fmtInr(minInr) + ")";
-    return fmtInt(minMt) + " to " + fmtInt(maxMt) + " MaiK Tokens (about Rs " + fmtInr(minInr) + " to Rs " + fmtInr(maxInr) + ")";
+    if (!(minMt > 0) || !(maxMt > 0)) return "Estimated " + fmtInt((est && est.estimatedMaikTokens) || 0) + " MaiK Tokens* (*Conditions apply)";
+    if (minMt === maxMt) return fmtInt(minMt) + " MaiK Tokens* (*Conditions apply)";
+    return fmtInt(minMt) + " to " + fmtInt(maxMt) + " MaiK Tokens* (*Conditions apply)";
   }
 
   function safeHttpUrl(u) {
@@ -5218,9 +5217,9 @@
     if (a.quoteExceeded) {
       var qx = a.quoteExceeded;
       h.push('<div class="rmd-banner rmd-banner-warn" id="rmdAutoQuoteBanner" role="status">');
-      h.push('The draft reached the quoted upper estimate (' + esc(fmtInt(qx.capMt || 0)) + ' MaiK Tokens, Rs ' + esc(fmtInr(qx.capInr || 0)) + '). ');
+      h.push('The draft reached the quoted upper estimate (' + esc(fmtInt(qx.capMt || 0)) + ' MaiK Tokens*). ');
       h.push('Nothing more is charged until you choose. ');
-      h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" id="rmdAutoQuoteContinue">Continue up to ' + esc(fmtInt(qx.nextCapMt || 0)) + ' MaiK Tokens (Rs ' + esc(fmtInr(qx.nextCapInr || 0)) + ')</button>');
+      h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" id="rmdAutoQuoteContinue">Continue up to ' + esc(fmtInt(qx.nextCapMt || 0)) + ' MaiK Tokens* (*Conditions apply)</button>');
       h.push('</div>');
     }
 
@@ -5241,7 +5240,7 @@
     h.push('<div class="rmd-auto-bar-fill" style="width:' + pct + '%;"></div></div>');
     h.push('<div class="rmd-auto-cost" id="rmdAutoCostSummary">');
     h.push('<div><span class="rmd-auto-stat-k">Quoted estimate</span><span class="rmd-auto-stat-v">' + esc(formatEstimateRange(est)) + ' (' + (est.aiCalls || 0) + ' AI)</span></div>');
-    h.push('<div><span class="rmd-auto-stat-k">Charged so far (succeeded only)</span><span class="rmd-auto-stat-v">' + fmtInt(a.actualMaikTokens || 0) + ' MT (Rs ' + fmtInr(a.actualCostInr || 0) + ', ' + (a.actualAiCalls || 0) + ' AI)</span></div>');
+    h.push('<div><span class="rmd-auto-stat-k">Charged so far (succeeded only)</span><span class="rmd-auto-stat-v">' + fmtInt(a.actualMaikTokens || 0) + ' MaiK Tokens* (' + (a.actualAiCalls || 0) + ' AI calls; *Conditions apply)</span></div>');
     h.push('<div><span class="rmd-auto-stat-k">Elapsed time</span><span class="rmd-auto-stat-v">' + (Math.round(secElapsed / 100) / 10) + 's</span></div>');
     h.push('</div></div>');
 

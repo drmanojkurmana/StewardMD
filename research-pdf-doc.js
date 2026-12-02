@@ -11,23 +11,48 @@
   var SMD = G.SMD_RESEARCH = G.SMD_RESEARCH || {};
 
   function asciiSafe(s) {
-    return String(s == null ? "" : s)
+    var txt = String(s == null ? "" : s)
       .replace(/\r\n?/g, "\n")
-      .replace(/[\u2014\u2013]/g, "-")
+      .replace(/[\u2014\u2013\u2212]/g, "-")
       .replace(/[\u2018\u2019]/g, "'")
       .replace(/[\u201C\u201D]/g, '"')
+      .replace(/[\u2022\u00B7]/g, "-")
       .replace(/\u2026/g, "...")
       .replace(/\u00B1/g, "+/-")
       .replace(/\u2264/g, "<=")
       .replace(/\u2265/g, ">=")
+      .replace(/\u2260/g, "!=")
+      .replace(/\u2248/g, "~")
+      .replace(/\u2192/g, "->")
+      .replace(/\u2190/g, "<-")
       .replace(/\u00D7/g, "x")
       .replace(/\u00B2/g, "^2")
+      .replace(/\u00B3/g, "^3")
+      .replace(/[\u00B5\u03BC]/g, "u")
+      .replace(/\u00B0/g, " deg")
+      .replace(/\u2030/g, " per mille")
       .replace(/\u03B1/g, "alpha")
       .replace(/\u03B2/g, "beta")
+      .replace(/\u03B3/g, "gamma")
+      .replace(/\u03B4/g, "delta")
+      .replace(/\u03BB/g, "lambda")
+      .replace(/\u03BA/g, "kappa")
+      .replace(/\u03C3/g, "sigma")
+      .replace(/\u0394/g, "Delta")
       .replace(/\u03C4/g, "tau")
       .replace(/\u03C1/g, "rho")
       .replace(/\u03C7/g, "chi")
-      .replace(/[^\x20-\x7E\n]/g, " ");
+      .replace(/\u00DF/g, "ss")
+      .replace(/\u00E6/g, "ae")
+      .replace(/\u00C6/g, "AE")
+      .replace(/\u00F8/g, "o")
+      .replace(/\u00D8/g, "O")
+      .replace(/\u0142/g, "l")
+      .replace(/\u0141/g, "L");
+    if (typeof txt.normalize === "function") {
+      txt = txt.normalize("NFKD").replace(/[\u0300-\u036F]/g, "");
+    }
+    return txt.replace(/[^\x20-\x7E\n]/g, " ");
   }
 
   function stripMdBold(s) {
@@ -302,6 +327,25 @@
         y -= 14;
       }
     }
+    if (extras.frontMatter && typeof extras.frontMatter === "object") {
+      var fm = extras.frontMatter;
+      var fmItems = [];
+      if (fm.articleType) fmItems.push("**Article type:** " + String(fm.articleType));
+      if (fm.runningHead) fmItems.push("**Running head:** " + String(fm.runningHead));
+      if (fm.wordCountSummary) fmItems.push("**Word count:** " + String(fm.wordCountSummary));
+      if (fm.keywords) fmItems.push("**Keywords:** " + String(fm.keywords));
+      if (fmItems.length) {
+        y -= 4;
+        for (var fmi = 0; fmi < fmItems.length; fmi++) {
+          var fmLines = wrapStyledLine(fmItems[fmi], contentW, 9.5);
+          for (var fml = 0; fml < fmLines.length; fml++) {
+            ensureSpace(14);
+            drawStyledLine(marginL, y, fmLines[fml], 9.5, 0.22, 0.27, 0.36);
+            y -= 13;
+          }
+        }
+      }
+    }
     // Thin rule under title
     y -= 2;
     curOps.push("0.75 w 0.80 0.84 0.88 RG " + marginL + " " + y.toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + y.toFixed(2) + " l S");
@@ -372,9 +416,14 @@
         }
         return { wrappedCols: wrappedCols, rowH: Math.max(16, maxL * 10.5 + 6) };
       }
-      function drawMeasuredRow(mRow, isHdr) {
+      function drawBooktabsRule(yLine, weightPt, rgbStr) {
+        curOps.push(weightPt.toFixed(2) + " w " + rgbStr + " RG " + marginL.toFixed(2) + " " + yLine.toFixed(2) + " m " + (marginL + contentW).toFixed(2) + " " + yLine.toFixed(2) + " l S");
+      }
+      function drawMeasuredRow(mRow, isHdr, rowIndex) {
         var boxY = y - mRow.rowH + 10;
-        drawRect(marginL, boxY, contentW, mRow.rowH, isHdr ? "0.94 0.96 0.98" : null, "0.80 0.84 0.88");
+        var fillCol = isHdr ? "0.95 0.96 0.99" : ((rowIndex % 2 === 1) ? "0.985 0.987 0.994" : null);
+        if (fillCol) drawRect(marginL, boxY, contentW, mRow.rowH, fillCol, null);
+        if (isHdr) drawBooktabsRule(y + 10, 1.1, "0.07 0.11 0.27");
         var cx = marginL;
         for (var c2 = 0; c2 < cols; c2++) {
           var lines = mRow.wrappedCols[c2];
@@ -384,22 +433,29 @@
           cx += colWidths[c2];
         }
         y -= mRow.rowH;
+        if (isHdr) drawBooktabsRule(y + 10, 0.65, "0.45 0.50 0.60");
       }
       var hdrMeasured = headers.length ? measureRow(headers, true) : null;
       if (hdrMeasured) {
         ensureSpace(hdrMeasured.rowH + 22);
-        drawMeasuredRow(hdrMeasured, true);
+        drawMeasuredRow(hdrMeasured, true, 0);
+      } else {
+        drawBooktabsRule(y + 10, 1.1, "0.07 0.11 0.27");
       }
       for (var r = 0; r < rows.length; r++) {
         var rm = measureRow(rows[r] || [], false);
         if (y - (rm.rowH + 4) < bottomY) {
+          drawBooktabsRule(y + 10, 1.0, "0.07 0.11 0.27");
           newPage();
           if (hdrMeasured) {
-            drawMeasuredRow(hdrMeasured, true);
+            drawMeasuredRow(hdrMeasured, true, 0);
+          } else {
+            drawBooktabsRule(y + 10, 1.1, "0.07 0.11 0.27");
           }
         }
-        drawMeasuredRow(rm, false);
+        drawMeasuredRow(rm, false, r);
       }
+      drawBooktabsRule(y + 10, 1.0, "0.07 0.11 0.27");
       y -= 10;
     }
 
@@ -517,8 +573,19 @@
 
     if (Array.isArray(extras.references) && extras.references.length) {
       addHeading("References");
+      var refIndent = 24;
       for (var ri = 0; ri < extras.references.length; ri++) {
-        addStyledParagraph((ri + 1) + ". " + String(extras.references[ri] || ""), 0);
+        var refBody = String(extras.references[ri] || "").replace(/^\s*\d+\.\s*/, "").trim();
+        var refLines = wrapStyledLine(refBody, contentW - refIndent, 10.2);
+        if (!refLines.length) refLines = [[{ text: "", bold: false }]];
+        ensureSpace(16);
+        drawText(marginL, y, (ri + 1) + ".", "F2", 10.2, 0.118, 0.251, 0.686);
+        for (var rl = 0; rl < refLines.length; rl++) {
+          if (rl > 0) ensureSpace(15);
+          drawStyledLine(marginL + refIndent, y, refLines[rl], 10.2, 0.10, 0.14, 0.22);
+          y -= 14.5;
+        }
+        y -= 4;
       }
     }
 
