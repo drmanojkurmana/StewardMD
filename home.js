@@ -8347,7 +8347,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _isMcq = /(^|[\s)])\(?[aA][).]\s[\s\S]*?(^|[\s)])\(?[bB][).]\s/.test(String(question || "")) || /\b(exam|mcq|neet|inicet|ini-?ss|fmge|usmle)\b/i.test(String(question || ""));
       try {
         if (window.SMD_RX && !_isMcq) {
-          var _isTx = (pkg && pkg.treatment && pkg.treatment.default) || /\b(treat|treatment|treating|manage|management|therapy|regimen|prescri|\brx\b|antibiotic|antibiotics|first[- ]?line|dose|dosing)\b/.test(maikNorm(question || ""));
+          var _isTx = (pkg && pkg.treatment && pkg.treatment.default) || /\b(treat|treatment|treating|manage|management|mx|tx|mgmt|therapy|regimen|prescri|\brx\b|antibiotic|antibiotics|abx|first[- ]?line|dose|dosing|antidote|asv)\b/.test(maikNorm(question || ""));
+          // Owner, 2026-12-02 (screenshot: footer "eating space"): the prescription chip only where a
+          // prescription follows from the answer, not under "type 1 vs type 2 DM".
+          if (!_isTx) throw 0;
           var _rxc = document.createElement("button");
           _rxc.className = "maik-chip maik-rx";
           // Owner, 2026-11-14: the footer under an answer was overwhelming. Prescription and Research
@@ -8798,10 +8801,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
                 box.appendChild(row); host.appendChild(box);
               }
               // launchable StewardMD tools
-              var tools = MaiKCopilot.orchestrate(res);
+              // Owner screenshot 2026-12-02 ("space eating, unaligned"): no second "Open in ..." group, no
+              // "Prescription builder" row under the ℞ chip, no tool that is already a chip above, two at most.
+              var _have = {}; try { Array.prototype.forEach.call(host.querySelectorAll("button"), function (x) { _have[String(x.textContent || "").trim().toLowerCase()] = 1; }); } catch (e) {}
+              var tools = MaiKCopilot.orchestrate(res).filter(function (t) {
+                return t && t.kind !== "rx" && !_have[String(t.label || "").trim().toLowerCase()];
+              }).slice(0, 2);
               if (tools.length) {
-                var tb = document.createElement("div"); tb.className = "maik-tools";
-                var tl = document.createElement("div"); tl.className = "maik-tools-lbl"; tl.textContent = "Open in StewardMD"; tb.appendChild(tl);
+                var _tbOld = host.querySelector(".maik-tools");
+                var tb = _tbOld || document.createElement("div"); tb.className = "maik-tools";
+                if (!_tbOld) { var tl = document.createElement("div"); tl.className = "maik-tools-lbl"; tl.textContent = "Open in StewardMD"; tb.appendChild(tl); }
                 /* CLOSE MaiK FIRST. #maikSheet is z-index 999 while .db-overlay (Drugs Database) is
                  * 880 and .mc-overlay (Calculators) is 870, so opening a module with the sheet still
                  * up put it BEHIND MaiK: fully working, completely invisible, which is exactly what
@@ -9228,7 +9237,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _qWords = q.split(/\s+/).length;
       var _mcqQ = /(^|[\s)])\(?[aA][).]\s[\s\S]*?(^|[\s)])\(?[bB][).]\s/.test(q);
       var _npSkipDrug = maikNeopulseActive() && !maikActiveCase() && !_sentThumb;
-      if (!_researchMode && !_npSkipDrug && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
+      // A management question names a drug as part of the plan ("dka mx fluids and insulin rate"):
+      // the monograph card only got in the way there (iPhone 2026-12-02). Answer straight away.
+      var _mgmtQ = /\b(mx|tx|mgmt|manag\w*|treat\w*|protocol|approach|algorithm|work ?up|infusion|fluids?|regimen|bundle)\b/i.test(q);
+      if (!_researchMode && !_npSkipDrug && !_mgmtQ && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
         var _drugs = [];
         try { if (window.SMD_DRUGLINK && SMD_DRUGLINK.askEnabled()) _drugs = SMD_DRUGLINK.drugsIn(q, { fuzzy: true }); } catch (e) { _drugs = []; }
         if (_drugs.length) { maikDrugAskCard(_drugs, q); return; }

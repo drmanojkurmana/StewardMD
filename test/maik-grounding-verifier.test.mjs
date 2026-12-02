@@ -129,7 +129,8 @@ test("answer(): a non-Lite pack with CAPS.kb is grounded, its paraphrase is kept
   assert.match(own || "", /azithromycin/, "shown under the own-knowledge heading");
   assert.doesNotMatch(r.text, /Left out:/, "the verdict no longer sits inside the clinical text (owner audit 2026-09-19)");
   assert.equal(calls.generate.length, 1, "one answer, never a rewrite");
-  assert.match(r.text, /Source: StewardMD Knowledge Base - based on standard medical resources\.$/);
+  // With an own-knowledge part the source line names only the checked part (iPhone 2026-12-02).
+  assert.match(r.text, /Source for the checked part: StewardMD Knowledge Base\.$/);
   assert.doesNotMatch(r.text, /p\.\d/, "never a page number");
 });
 

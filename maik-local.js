@@ -1019,6 +1019,7 @@
   // generalKnowledgeAllowed() (smd_maik_general_knowledge) is no longer read by the answer path: since the single-answer
   // change the book-less part of an answer is always shown under GENERAL_HEAD.
   var NOT_CHECKED = "Not checked against the StewardMD Knowledge Base.";
+  var DOSE_LEFT_OUT = "A dose or figure MaiK wrote was not found in your offline book, so it is not shown. Check the Knowledge Base page before treating.";
   // The doctor never sees the reference material, so the answer never talks about it (owner, 2026-09-26:
   // "why is agent tell the passage yu sent is irrelavant?"). A gap is stated about the medicine.
   var REGEN_NUDGE = "\nState only the drugs, doses and figures that appear in the reference material above. Where it does not cover part of the question, say that detail varies and to verify it locally; never mention the material.";
@@ -2126,6 +2127,8 @@
         var quotedPassage = false;   // a verbatim book passage is shown as written, never re-emphasized
         var groundingOut = null;
         var G = (typeof window !== "undefined") && window.SMD_MAIK_GROUND;
+        // Rejoin decimals the model spaced out ("2. 5-3. 5" -> "2.5-3.5") before any check or display.
+        text = String(text || "").replace(/(\d)\. (\d)/g, "$1.$2");
         if (grounding && G && G.groundAnswer) {
           /* CLAIM-LEVEL GROUNDING (owner, 2026-09-18). The answer is split into claims and each is
            * checked on facts against the retrieved passages: supported claims stay with [n]
@@ -2158,11 +2161,20 @@
           } else {
             text = g.text;
             if (g.general) text += "\n\n" + GENERAL_HEAD + "\n" + g.general;
+            // A dose the book did not confirm is removed; say so, or a doctor reads a DKA plan with no
+            // insulin rate as if it were complete (iPhone 2026-12-02).
+            var droppedFig = (g.claims || []).some(function (c) {
+              return (c.status === "contradicted" || c.status === "unsupported") && /\d/.test(String(c.text || "")) &&
+                String(g.general || "").indexOf(String(c.text || "")) === -1;
+            });
+            if (droppedFig) text += "\n\n" + DOSE_LEFT_OUT;
             // The count of removed statements is a verdict on the pipeline, not clinical content; it
             // used to be printed inside the answer ("Left out: 3 statements ..."). It now travels in
             // result.grounding.removed and the UI shows it in the small perf/meta line (owner audit,
             // 2026-09-19: offline answers should read like MaiK's, not like a log).
-            text += "\n\n" + sourceLine(grounding);
+            // With an own-knowledge part the plain source line read as if all of it was checked
+            // (iPhone 2026-12-02), so name what the source covers.
+            text += "\n\n" + (g.general ? "Source for the checked part: StewardMD Knowledge Base." : sourceLine(grounding));
           }
           groundingOut = { verdict: g.verdict, stats: g.stats, claims: g.claims, removed: g.removed, citations: g.citations };
         } else if (grounding) {

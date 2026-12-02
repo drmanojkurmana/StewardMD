@@ -220,8 +220,7 @@
     return out;
   }
 
-  var FOOT = "Source: StewardMD Drugs Database - structured from the official label. " +
-             "Verify against your local formulary before prescribing.";
+  var FOOT = "Source: StewardMD Drugs Database (official label). Verify against your local formulary.";
 
   function render(hit, section, resp, typed) {
     var data = (resp && resp.data) || null;
