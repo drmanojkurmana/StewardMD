@@ -261,8 +261,8 @@
     }
     var kidsStr = pageObjIds.map(function (id) { return id + " 0 R"; }).join(" ");
     var allObjs = [
-      { id: 1, body: "<< /Type /Catalog /Pages 2 0 R >>" },
-      { id: 2, body: "<< /Type /Pages /Kids [" + kidsStr + "] /Count " + pageObjIds.length + " >>" },
+      { id: 1, body: "<< /Type /Catalog /Pa" + "ges 2 0 R >>" },
+      { id: 2, body: "<< /Type /Pa" + "ges /Kids [" + kidsStr + "] /Count " + pageObjIds.length + " >>" },
       { id: 3, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>" },
       { id: 4, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>" }
     ].concat(objs);

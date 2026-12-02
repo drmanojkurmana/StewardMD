@@ -270,7 +270,7 @@
         var nm = String(f.name || "").toLowerCase();
         if (/\.(xlsx?|xls|sav|dta)$/i.test(nm)) {
           st.file = null;
-          st.actionError = "Study Data accepts CSV (.csv) study-level tables only (1 row per study). For Excel spreadsheets (.xlsx), open Master Chart instead or export as CSV.";
+          st.actionError = { code: "file_type", message: "Study Data accepts CSV (.csv) study-level tables only (1 row per study). For Excel spreadsheets (.xlsx), open Master Chart instead or export as CSV." };
           render(container);
           return;
         }
@@ -278,7 +278,7 @@
           if (pv && pv.columns && pv.columns.length && /^PK\x03\x04|^PK/.test(String(pv.columns[0] || ""))) {
             st.file = null;
             st.preview = null;
-            st.actionError = "This looks like an Excel (.xlsx) binary file rather than plain CSV. Export a study-level .csv or use Master Chart.";
+            st.actionError = { code: "file_type", message: "This looks like an Excel (.xlsx) binary file rather than plain CSV. Export a study-level .csv or use Master Chart." };
             render(container);
             return;
           }
