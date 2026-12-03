@@ -48,3 +48,17 @@ test("stripDoseLines marks unchecked dose sentences, keeps unit-less targets and
   assert.match(r.text, /Target INR is 2\.5-3\.5\.$/m);
   assert.doesNotMatch(r.text, /INR is 2\.5-3\.5 \(dose not checked/);
 });
+
+// Heat memory (iPhone 2026-12-04: serious then critical within two answers).
+test("heatLevel: serious -> lighter answers; critical -> pause; cool after it clears", () => {
+  const L = loadLocal();
+  assert.equal(L.heatLevel(), 0);
+  L.noteHeat({ thermalEnd: "serious" });
+  assert.equal(L.heatLevel(), 1);
+  L.noteHeat({ thermalEnd: "critical" });
+  assert.equal(L.heatLevel(), 2);
+  L.noteHeat({ thermalEnd: "nominal" });
+  assert.equal(L.heatLevel(), 0);
+  L.noteHeat(null);   // no perf: state unchanged
+  assert.equal(L.heatLevel(), 0);
+});

@@ -43,7 +43,7 @@ enum ThermalGovernor {
     static func yieldUs(produced: Int32) -> UInt32 {
         switch ProcessInfo.processInfo.thermalState {
         case .nominal:  return 0
-        case .fair:     return produced > 512 ? 3_000 : 0
+        case .fair:     return 3_000   // from the first token: answers are 150-500 tokens, so waiting for 512 never yielded (iPhone 2026-12-04: fair -> critical in two answers)
         case .serious:  return 12_000     // ~12 ms: roughly halves duty cycle at ~4 tok/s
         case .critical: return 40_000
         @unknown default: return 0

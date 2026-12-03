@@ -1446,7 +1446,7 @@
     // Guideline book (KB.GUIDE, 2026-11-30): built for hybrid search, so meaning search always joins and more, shorter
     // passages fill the evidence (5 x <=600 chars, each trimmed to its most relevant sentences: ~800 tokens).
     var GUIDE = !!KB.GUIDE, TK = GUIDE ? 5 : RAG.TOPK;   // owner 'make them faster': 5 x 600 chars (~800 tokens)
-    var useVec = (GUIDE || !rt.length) && !!(BV && BV.available());
+    var useVec = (GUIDE || (!rt.length && heatLevel() === 0)) && !!(BV && BV.available());   // hot: the add-on meaning search is skipped (the guideline book keeps it, it is built for it)
     return KB.loadBook(RAG).then(function (bk) {
       if (!useVec) return [bk, null];
       // Native book (iOS guideline book): Rust searches the memory-mapped vectors; only the question is embedded here.
@@ -1870,9 +1870,23 @@
     return { evidenceText: evidenceOf(merged), passages: merged, RAG: RAG, anchors: (g && g.anchors) || [], expansion: (g && g.expansion) || [], curated: true };
   }
 
+  /* HEAT (iPhone 2026-12-02/04: the phone reached "serious" then "critical" within two answers and the
+   * engine stopped at 0.9 tok/s). The native engine reports its thermal state after each answer; for a
+   * few minutes after a hot one the next answer is lighter (Short length, no meaning search), and while
+   * it is critical MaiK pauses instead of starting work the OS would throttle to nothing. */
+  var _heat = { state: "", at: 0 };
+  function noteHeat(perf) { var st = perf && (perf.thermalEnd || perf.thermalStart); if (st) _heat = { state: String(st), at: Date.now() }; }
+  function heatLevel() {
+    var age = Date.now() - _heat.at;
+    if (_heat.state === "critical" && age < 180000) return 2;
+    if ((_heat.state === "serious" || _heat.state === "critical") && age < 300000) return 1;
+    return 0;
+  }
+  var TOO_HOT = "Your phone is too hot for MaiK to answer on the phone right now. Give it a few minutes away from the charger, or use MaiK Edge meanwhile.";
   function answer(pkg, opts, onDelta) {
     var L = llama();
     if (!L) return Promise.resolve({ error: "on-device inference needs the native app" });
+    if (heatLevel() === 2) return Promise.resolve({ error: TOO_HOT });
     var packId = (opts && opts.pack) || currentPack();
     // opts.images = local file paths. Empty for the ordinary text path.
     var images = (opts && opts.images && opts.images.length) ? opts.images.slice(0, MAX_IMAGES) : [];
@@ -2104,6 +2118,7 @@
         // their own prompts untouched.
         if (!images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && !isGreeting(pkg && pkg.question)) {
           var depth = opts && opts.depth;
+          if (heatLevel() >= 1) depth = "brief";   // hot phone: fewer tokens is the only lever JS has
           // About me: the doctor's saved preferences (home.js maikMeLine). Stable across a thread, so it
           // comes FIRST after the stable system prompt, inside the reused KV prefix (T24).
           if (pkg && pkg.doctor) { var _me = "\nABOUT THE CLINICIAN (their saved preferences; tailor to them, never mention this): " + String(pkg.doctor).slice(0, 400); common.system += _me; common.nPredict = Math.max(256, common.nPredict - estTokens(_me)); }
@@ -2292,6 +2307,7 @@
           // perf plan #8: what the native engine measured (prefill, reuse, tok/s, thermal, draft).
           perf: (r && r.perf) || null
         };
+        noteHeat(r && r.perf);
         if (!_diag) return out;
         var _tokCount = (r && r.perf && typeof r.perf.tokens === "number" && r.perf.tokens > 0)
           ? Math.round(r.perf.tokens)
@@ -2735,6 +2751,8 @@
     "You are given the user's QUESTION and up to two web SOURCES. Read them and answer the QUESTION directly, in the format the user asked for (a short answer, a list, a comparison, a dose, steps). " +
     "Use ONLY the sources. Lead with the direct answer. Keep numbers, doses and units exactly. " +
     "If the sources do not contain the answer, say so in one line, do not guess. " +
+    // iPhone 2026-12-02: "dengue warning signs and fluid mx" listed the signs and never gave the fluid plan.
+    "If the QUESTION asks for more than one thing (for example signs and management), answer every part; for management give the drug or fluid with its dose or rate when the sources state it. " +
     "No links, no HTML, no JSON, and no code blocks.";
   var JUNK_INTERSTITIAL_RE = /\b(?:checking\s+your\s+browser|just\s+a\s+moment|enable\s+javascript|javascript\s+(?:is\s+)?(?:disabled|required)|access\s+denied|not\s+automatically\s+redirected|click\s+here\s+if\s+you\s+are\s+not|403\s+forbidden|404\s+not\s+found|502\s+bad\s+gateway|503\s+service\s+unavailable|error\s+403|cookies\s+are\s+disabled|please\s+enable\s+cookies|verify\s+you\s+are\s+human|are\s+you\s+a\s+robot|re?captcha|hcaptcha|turnstile|attention\s+required!\s*\|\s*cloudflare|you\s+don'?t\s+have\s+permission\s+to\s+access)\b/i;
   function isJunkWebPage(raw) {
@@ -4136,7 +4154,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),
