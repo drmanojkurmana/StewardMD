@@ -327,9 +327,14 @@
 
         handles.push(plugin.addListener("strokes", function (ev) {
           if (!ev || ev.docId !== id || sessionState.closed) return;
+          // A failed IndexedDB write is retried once, then the user is told: ink must never vanish silently.
           sessionState.writeChain = sessionState.writeChain.then(function () {
             return applyStrokeDelta(sessionState, ev, S.put);
-          }).catch(function () {});
+          }).catch(function () {
+            return applyStrokeDelta(sessionState, ev, S.put);
+          }).catch(function () {
+            try { var hh = S._host && S._host(); if (hh && hh.toast) hh.toast("Some ink could not be saved. Close and reopen this page."); } catch (e) {}
+          });
         }));
 
         handles.push(plugin.addListener("closed", function (ev) {
