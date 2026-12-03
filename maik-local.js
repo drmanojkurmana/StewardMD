@@ -3130,9 +3130,11 @@
       return b + "\n\nFrom " + parts.join(", ") + ".";
     }
     function fallback(note) {
+      // Short answers keep the fallback short too: each source cut at a sentence end near 450 chars.
+      function fit(t) { t = String(t || ""); if (!(nPred > 0 && nPred <= 150) || t.length <= 450) return t; var c = t.slice(0, 450), e = Math.max(c.lastIndexOf(". "), c.lastIndexOf(".\n")); return e > 120 ? c.slice(0, e + 1) : c.replace(/\s+\S*$/, "") + "\u2026"; }
       var fbBody = kept.length === 1
-        ? kept[0].cleaned
-        : kept.map(function (k) { return (k.site ? "**" + k.site + "**\n" : "") + k.cleaned; }).join("\n\n");
+        ? fit(kept[0].cleaned)
+        : kept.map(function (k) { return (k.site ? "**" + k.site + "**\n" : "") + fit(k.cleaned); }).join("\n\n");
       if (note) fbBody += "\n\n" + note;
       var res = { text: withAttr(fbBody), sources: sources, engine: "local", mode: "web-polish", polished: false };
       if (note) res.checkFailed = true;
@@ -3256,7 +3258,9 @@
           finish(incompleteTx());
           return;
         }
-        finish({ text: withAttr(emphasize(trimmed)), sources: sources, engine: "local", mode: "web-polish", polished: true });
+        // The fine-tune opens with "Per standard international guidelines," even when the sources are two web pages;
+        // the From line already names them (iPhone 2026-12-02: CAP, COPD, ESBL answers).
+        finish({ text: withAttr(emphasize(dropAttribution(trimmed))), sources: sources, engine: "local", mode: "web-polish", polished: true });
       }, function () {
         if (isCancelled && isCancelled()) { finish({ error: "cancelled" }); return; }
         if (npMode && isTreatmentQuestion(q) && !hasTreatmentDetail(combinedClean)) { finish(incompleteTx()); return; }

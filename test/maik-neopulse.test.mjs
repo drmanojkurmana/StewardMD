@@ -484,3 +484,20 @@ test("Task 9 & Task 11: client rejects PMC interstitial and guards incomplete tr
   assert.equal(rOp.text, "The sources I found did not include the treatment details.");
   assert.equal(rOp.sources[0].url, "https://www.who.int/op");
 });
+
+// iPhone 2026-12-02: web answers opened with "Per standard international guidelines," although the
+// sources were two web pages; and a Short fallback printed whole page text.
+test("NeoPulse: no invented guideline attribution; Short fallback stays short", async () => {
+  const src = [{ url: "https://www.cdc.gov/cap", title: "CDC CAP", site: "CDC", text: "First-line outpatient therapy is amoxicillin 500 mg three times daily for 5 days." }];
+  const { L } = loadLocal({ reply: "Per standard international guidelines, amoxicillin 500 mg three times daily for 5 days is first-line." });
+  const res = await L.webPolish("CAP treatment?", src, { pack: "maik-lite", depth: "concise", neopulse: true });
+  assert.equal(res.polished, true);
+  assert.doesNotMatch(res.text, /^Per standard/);
+  assert.match(res.text, /^\*?\*?Amoxicillin/i);
+
+  const long = "Amoxicillin 500 mg three times daily for 5 days is first-line therapy for outpatients. ".repeat(20);
+  const bad = loadLocal({ reply: "Give amoxicillin 875 mg twice daily." });
+  const rb = await bad.L.webPolish("CAP?", [{ url: "https://www.cdc.gov/cap", title: "CDC CAP", site: "CDC", text: long }], { pack: "maik-lite", depth: "brief", neopulse: true });
+  assert.equal(rb.polished, false);
+  assert.ok(rb.text.length < 700, "Short fallback trimmed, got " + rb.text.length);
+});
