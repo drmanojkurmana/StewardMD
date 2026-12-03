@@ -1335,6 +1335,12 @@
     V = null;
   }
   var carry = null;
+  function openViewerOrNative(h, id, goto, opts) {
+    if (!(opts && opts.classic) && G.STUDY_NATIVE && typeof G.STUDY_NATIVE.isAvailable === "function" && G.STUDY_NATIVE.isAvailable()) {
+      return G.STUDY_NATIVE.open(id, goto, opts);
+    }
+    return h.push(function () { renderViewer(id, goto); });
+  }
   function renderViewer(id, goto) {
     var h = host;
     get("docs", id).then(function (d) {
@@ -2447,7 +2453,7 @@
     if (a === "st-scancel") return closeSheet();
     if (a === "st-src") {
       var sd = el.getAttribute("data-doc"), sp = parseInt(el.getAttribute("data-p"), 10) || 1;
-      return get("docs", sd).then(function (d) { if (!d) return h.toast("That document is not in your NoteBook any more."); h.push(function () { renderViewer(sd, sp); }); });
+      return get("docs", sd).then(function (d) { if (!d) return h.toast("That document is not in your NoteBook any more."); openViewerOrNative(h, sd, sp); });
     }
     if (a === "st-scan") return doScan();
     if (a === "st-filter") { lib.filter = el.getAttribute("data-v"); return fillLib(); }
@@ -2458,9 +2464,9 @@
       return all("docs").then(function (ds) { return Promise.all(ds.filter(function (d) { return d.folderId === fid; }).map(function (d) { d.folderId = null; return put("docs", d); })); }).then(function () { return del("folders", fid); }).then(function () { lib.filter = "all"; fillLib(); });
     }
     if (a === "st-newnb") { var nf = h.root().querySelector("#stNew"); nf.hidden = !nf.hidden; return; }
-    if (a === "st-mknb") { var rt = h.root(); return makeNotebook(rt.querySelector("#stNbT").value, rt.querySelector("#stNbS").value, rt.querySelector("#stNbZ").value).then(function (m) { return h.push(function () { renderViewer(m.id); }); }); }
-    if (a === "st-hit") { var hid = docIdOf(el), hp = parseInt(el.getAttribute("data-page"), 10) || 1; return h.push(function () { renderViewer(hid, hp); }); }
-    if (a === "st-open") { var id = docIdOf(el); return h.push(function () { renderViewer(id); }); }
+    if (a === "st-mknb") { var rt = h.root(); return makeNotebook(rt.querySelector("#stNbT").value, rt.querySelector("#stNbS").value, rt.querySelector("#stNbZ").value).then(function (m) { return openViewerOrNative(h, m.id); }); }
+    if (a === "st-hit") { var hid = docIdOf(el), hp = parseInt(el.getAttribute("data-page"), 10) || 1; return openViewerOrNative(h, hid, hp); }
+    if (a === "st-open") { var id = docIdOf(el); return openViewerOrNative(h, id); }
     if (a === "st-fav") { closeDocMenu(); return get("docs", docIdOf(el)).then(function (d) { d.favourite = !d.favourite; return put("docs", d); }).then(fillLib); }
     if (a === "st-rename") { closeDocMenu(); return get("docs", docIdOf(el)).then(function (d) { var t = G.prompt("Rename", d.title); if (t && t.trim()) { d.title = t.trim().slice(0, 120); return put("docs", d).then(fillLib); } }); }
     if (a === "st-delete") { closeDocMenu(); if (G.confirm("Delete this PDF and your pen strokes on it? This cannot be undone.")) removeDoc(docIdOf(el)).then(fillLib); return; }
@@ -2678,6 +2684,7 @@
     _doScan: doScan, _pickPhotos: pickPhotos, _pickPdf: pickPdf, _importPhotos: importPhotos,
     _inkDblTap: inkDblTap, _pencilDoubleTap: pencilDoubleTap, _showPageSheet: showPageSheet, _toggleZoomWindow: toggleZoomWindow, _zwAdvance: zwAdvance,
     _inkApi: function () { return V ? inkApi(V.cur || 1, null) : null; },
-    pencilDoubleTap: pencilDoubleTap, pencilSwitchPrevious: pencilSwitchPrevious, openPenSettings: openPenSettings
+    pencilDoubleTap: pencilDoubleTap, pencilSwitchPrevious: pencilSwitchPrevious, openPenSettings: openPenSettings,
+    _openClassic: function (id, goto) { var h = host; if (!h) return; return openViewerOrNative(h, id, goto, { classic: true }); }
   };
 })(typeof window !== "undefined" ? window : this);
