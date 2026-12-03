@@ -487,7 +487,7 @@ ok(true, "Issue 6: Back button exits cleanly to #stLib even while Zoom Window is
 
 // 3. Test document tab switching and back button
 // Create a second document in library so we have multiple tabs
-await page.setInputFiles("#stFile", { name: "Cardiology-iPad-2.pdf", mimeType: "application/pdf", buffer: PDF });
+await page.setInputFiles("#stFile", { name: "Cardiology-iPad-2.pdf", mimeType: "application/pdf", buffer: Buffer.concat([PDF, Buffer.from("\n%second\n")]) });
 await page.waitForFunction(() => document.querySelectorAll(".st-doc, .st5a-card.st-doc").length >= 2, null, { timeout: 20000 });
 // Open second document
 await page.locator(".st-open, [data-act='st-open'], [data-act='st5a-open']").first().click();
