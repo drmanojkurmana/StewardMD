@@ -61,7 +61,14 @@
   function needsCoverRegen(doc) { return !!(doc && (!doc.thumb || doc._thumbDirty)); }
   // Bounded tab-restore retry (pure): at most 25 polls of 120ms (~3s); the old code polled forever.
   function shouldRetryTabRestore(tries) { var t = +tries; if (!(t >= 0)) t = 0; return t < 25; }
-  var PURE = { isTrashed: isTrashed, daysOld: daysOld, shouldPurge: shouldPurge, sortDocs: sortDocs, dupTitle: dupTitle, fmtWhen: fmtWhen, loadPref: loadPref, savePref: savePref, parseTabs: parseTabs, needsCoverRegen: needsCoverRegen, shouldRetryTabRestore: shouldRetryTabRestore };
+  // Picked file -> "pdf" | "img" | null. Drive/iCloud files can arrive with an empty MIME type, so the extension counts too.
+  function pickKind(name, type) {
+    var n = String(name || "").toLowerCase(), t = String(type || "").toLowerCase();
+    if (t === "application/pdf" || /\.pdf$/.test(n)) return "pdf";
+    if (/^image\//.test(t) || /\.(jpe?g|png|heic|heif|webp|gif)$/.test(n)) return "img";
+    return null;
+  }
+  var PURE = { pickKind: pickKind, isTrashed: isTrashed, daysOld: daysOld, shouldPurge: shouldPurge, sortDocs: sortDocs, dupTitle: dupTitle, fmtWhen: fmtWhen, loadPref: loadPref, savePref: savePref, parseTabs: parseTabs, needsCoverRegen: needsCoverRegen, shouldRetryTabRestore: shouldRetryTabRestore };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
   // Early return when this runs in browser but study.js missing (flag off): nothing to patch.
   // Browser continues below; if G.STUDY is not yet defined we wait for study.js (loader order guarantees it).
@@ -958,7 +965,7 @@
       '<div class="st-doc-menu-items">' +
         '<button type="button" class="st-menu-item" data-act="st5a-new-notebook"><div class="st-menu-ico">' + LIB_ICO.book + '</div><div class="st-menu-txt"><strong>Notebook</strong><small>Blank, ruled, grid</small></div></button>' +
         '<button type="button" class="st-menu-item" data-act="st5a-new-folder"><div class="st-menu-ico">' + LIB_ICO.folder + '</div><div class="st-menu-txt"><strong>Folder</strong><small>Create, nest, colour</small></div></button>' +
-        '<button type="button" class="st-menu-item" data-act="st5a-new-import"><div class="st-menu-ico">' + LIB_ICO.pdf + '</div><div class="st-menu-txt"><strong>Import PDF</strong></div></button>' +
+        '<button type="button" class="st-menu-item" data-act="st5a-new-import"><div class="st-menu-ico">' + LIB_ICO.pdf + '</div><div class="st-menu-txt"><strong>Import from Files or Drive</strong><small>PDFs or photos. Pick many at once; ones already here are skipped.</small></div></button>' +
         '<button type="button" class="st-menu-item" data-act="st5a-scan"><div class="st-menu-ico">' + LIB_ICO.pdf + '</div><div class="st-menu-txt"><strong>Scan</strong><small>Scan pages to PDF</small></div></button>' +
         '<button type="button" class="st-menu-item" data-act="st5a-new-photos"><div class="st-menu-ico">' + LIB_ICO.cover + '</div><div class="st-menu-txt"><strong>Photos to PDF</strong></div></button>' +
       '</div>');
@@ -1321,7 +1328,7 @@
     h.paint(barHtml(h) + segHtml() +
       '<div class="pn-body st-lib st5a-lib smd-books-keep smd-emo-keep" id="stLib">' +
         libHtml() +
-        '<input type="file" id="stFile" accept="application/pdf" hidden>' +
+        '<input type="file" id="stFile" accept="application/pdf,image/*" multiple hidden>' +
         '<input type="file" id="stPhotos" accept="image/*" multiple hidden>' +
         '<input type="file" id="stRestoreF" accept=".zip,application/zip" hidden>' +
 
@@ -1334,13 +1341,8 @@
     var root = hRoot(); if (!root) return;
     var f = root.querySelector("#stFile");
     if (f && !f._w5a) { f._w5a = true; f.addEventListener("change", function () {
-      var file = f.files && f.files[0]; if (!file) return;
-      try { getHost().toast("Importing..."); } catch (e) {}
-      file.arrayBuffer().then(function (ab) { f.value = ""; return importBytes(new Uint8Array(ab), file.name); }).then(function () {
-        try { getHost().toast("PDF added."); } catch (e) {}
-        try { if (G.STUDY && G.STUDY.kick) G.STUDY.kick(); } catch (e) {}
-        renderLibBody();
-      }).then(null, function () { try { getHost().toast("That file could not be added."); } catch (e) {} });
+      var fl = Array.prototype.slice.call(f.files || []); f.value = "";
+      if (fl.length) importPicked5a(fl);
     }); }
     var ph = root.querySelector("#stPhotos");
     if (ph && !ph._w5a) { ph._w5a = true; ph.addEventListener("change", function () {
@@ -1355,6 +1357,38 @@
     // collapsible title on scroll (decorative < 120px shrink; keeps title in layout)
     var sc = root.querySelector(".st5a-wrap");
     if (sc && !sc._w5a) { sc._w5a = true; }
+  }
+  /* Multi-file import (Files / Google Drive / iCloud via the system picker). PDFs already in the library
+   * (same sha256, not in Trash) are skipped, so re-picking a whole Drive folder adds only the new ones.
+   * shortcut: photos are not de-duplicated (they are merged into one new PDF); hash the raw images if that matters. */
+  function importPicked5a(files) {
+    var h = getHost(), have = {}, added = 0, skipped = 0, failed = 0, imgs = [];
+    var pdfs = files.filter(function (x) { var k = PURE.pickKind(x.name, x.type); if (k === "img") imgs.push(x); return k === "pdf"; });
+    failed = files.length - pdfs.length - imgs.length;
+    try { h.toast("Importing " + files.length + (files.length === 1 ? " file..." : " files...")); } catch (e) {}
+    return idbAll("docs").then(function (docs) {
+      docs.forEach(function (d) { if (d.sha256 && !isTrashed(d)) have[d.sha256] = 1; });
+      return pdfs.reduce(function (p, file) {
+        return p.then(function () { return file.arrayBuffer(); }).then(function (ab) {
+          var bytes = new Uint8Array(ab);
+          return sha256Hex(bytes).then(function (hh) {
+            if (have[hh]) { skipped++; return; }
+            have[hh] = 1;
+            return importBytes(bytes, file.name).then(function () { added++; renderLibBody(); });
+          });
+        }).then(null, function () { failed++; });
+      }, Promise.resolve());
+    }).then(function () {
+      return imgs.length ? Promise.all(imgs.map(readUrl)).then(importPhotos5a).then(function () { added++; }, function () { failed += imgs.length; }) : null;
+    }).then(function () {
+      var m = [];
+      if (added) m.push("Added " + added + (added === 1 ? " document" : " documents"));
+      if (skipped) m.push(skipped + " already in your library");
+      if (failed) m.push(failed + " could not be added");
+      try { h.toast((m.join(". ") || "Nothing was added") + "."); } catch (e) {}
+      try { if (G.STUDY && G.STUDY.kick) G.STUDY.kick(); } catch (e) {}
+      return renderLibBody();
+    });
   }
   function renderLib() { renderLibPaint(); }
   /* self-delegation: prep.js only forwards data-act starting "st-"; st5a- needs its own listener */

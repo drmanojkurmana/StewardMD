@@ -10,6 +10,15 @@ import { fileURLToPath } from "node:url";
 const L = createRequire(import.meta.url)("../study-library.js");
 const HERE = dirname(fileURLToPath(import.meta.url));
 
+test("pickKind: PDFs and photos from Files/Drive, even with an empty MIME type", () => {
+  assert.equal(L.pickKind("Notes.PDF", ""), "pdf");
+  assert.equal(L.pickKind("x", "application/pdf"), "pdf");
+  assert.equal(L.pickKind("scan.heic", ""), "img");
+  assert.equal(L.pickKind("a", "image/png"), "img");
+  assert.equal(L.pickKind("notes.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"), null);
+  assert.equal(L.pickKind("", ""), null);
+});
+
 test("isTrashed + shouldPurge: 30-day boundary", () => {
   assert.equal(L.isTrashed({ trashedAt: 1 }), true);
   assert.equal(L.isTrashed({}), false);
