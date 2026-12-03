@@ -4848,10 +4848,9 @@
         var f = String(s).split("/").pop();
         return !!f && [].some.call(el.querySelectorAll("img"), function (i) { return String(i.getAttribute("src") || "").indexOf(f) >= 0; });
       };
-      // Owner 2026-12-03: bank pictures also sit in the text, after the paragraph naming their topic; the strip then
-      // carries only what is not already on the page. Differentials, protocols, references and related topics are left alone.
-      var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { skipTopics: [name],
-        exclude: "#kbr-ddx, #kbr-protocols, #kbr-refs, #kbr-related", skip: function (s, e) { return e.ka === id || kbShown(s); } }) : Promise.resolve(0);
+      // Owner 2026-12-03: bank pictures also sit in the text, after the paragraph they illustrate (placed by meaning,
+      // offline: image-library.js inline); the strip then carries only what is not already on the page.
+      var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { screen: "kb", id: id, skip: kbShown }) : Promise.resolve(0);
       if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: kbShown }); });
     } catch (e) {}
     if (!el.__kbProtoWired) {

@@ -1073,20 +1073,13 @@
       if (fb) G.SMD_IMGLIB.strip(fb, [L.les.title], { skip: function (s) { return own.indexOf(String(s).split("/").pop()) >= 0; } });
     }
   }
-  /* Owner 2026-12-03: a step with no picture of its own gets the bank pictures its text names, under the text.
-     Each picture stays on the first step that showed it, so paging back and forth does not repeat it. */
+  /* Owner 2026-12-03: a step with no picture of its own gets the bank pictures that illustrate it, under the text.
+     Chosen offline by meaning for the whole lesson (image-library.js inline), each picture on one step only. */
   function inlinePictures(r) {
     var pg = pages(L.les), p = pg[L.i], step = typeof p === "number" ? L.les.steps[p] : null;
     var art = r.querySelector(".pn-lsn-step");
     if (!step || step.vis || !art || !G.SMD_IMGLIB || !G.SMD_IMGLIB.inline) return;
-    if (L.inlKey !== L.key) { L.inlKey = L.key; L.inl = {}; }
-    var own = lessonImages(L.les).map(function (u) { return String(u).split("/").pop(); }), at = L.i, seen = L.inl;
-    G.SMD_IMGLIB.inline(art, { max: 2, skipTopics: [L.les.title], exclude: ".pn-qc, .pn-pearl-head", skip: function (s) {
-      var f = String(s).split("/").pop();
-      if (own.indexOf(f) >= 0 || (f in seen && seen[f] !== at)) return true;
-      seen[f] = at;
-      return false;
-    } });
+    G.SMD_IMGLIB.inline(art, { screen: "les", id: L.key, key: p });
   }
   function bindIx(r) {
     [].forEach.call(r.querySelectorAll("[data-spot]"), function (st) { ON(st, "lsn-spot", "click", function (e) { spotTap(st, e); }); });

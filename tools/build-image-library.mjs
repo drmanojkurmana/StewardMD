@@ -20,7 +20,8 @@ export function slugify(name) {
 }
 export function clean(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
 export function captionOf(o) {
-  return clean(o.caption) || clean(typeof o.alt === "object" ? (o.alt && o.alt.en) : o.alt) ||
+  // specialty media keep captions per language ({en, hi}); String() of that object was "[object Object]"
+  return clean(typeof o.caption === "object" ? (o.caption && o.caption.en) : o.caption) || clean(typeof o.alt === "object" ? (o.alt && o.alt.en) : o.alt) ||
     clean(o.finding) || clean(o.title) || clean(o.dx) || clean(o.name) || "";
 }
 export function kindOf(text, fallback) {

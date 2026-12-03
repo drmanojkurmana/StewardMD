@@ -91,16 +91,31 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
   (`prep-lessons.js draw`, minus the lesson's own), CliniX topic (`clinix-screens.js renderDisease`), SurgX operation
   first section (`surgx-screens.js relatedPictures`). Test: `test/run-imglib-strip-ui.mjs`; topic unit tests in
   `test/image-library.test.mjs`.
-- **Pictures inside the reading text (owner 2026-12-03, "fundus pictures of HTN retinopathy not used"):** the strip
-  only matched the screen title, so a topic named in the body (hypertensive retinopathy inside Hypertensive emergency)
-  never surfaced. `SMD_IMGLIB.inline(host, {skipTopics, exclude, blocks, skip, max})` reads each paragraph or list
-  (`p, li, dd`, or `opts.blocks`), finds the multi-word topics it names (`inlinePlan`; single words are too loose; a
-  small `INLINE_LOOSE` list drops everyday phrases like "drug therapy"), and puts a `figure.igl-inl` right after it.
-  One picture per topic, only pictures whose own title names the topic (`titleNames`; a caption mention is not
-  enough), at most 3 per place and 12 per screen, topics sharing a word with the screen title placed first. Each
-  screen runs inline before its strip, and the strip skips what inline placed. Wired in: KB reader (`reasoning.js
-  openDiseaseRef`, not in differentials, protocols, references or related topics, not the article's own figures),
-  CliniX topic (`renderDisease`, not the rail), SurgX every procedure chapter (`relatedPictures`, `.sgx-item` and
-  step text), PrepNucleus lesson steps that have no picture of their own (`prep-lessons.js inlinePictures`; a picture
-  stays on the first step that showed it). Kill switch: `?imginline=0` or `localStorage.smd_imginline = "0"`.
-  Test: `test/run-imglib-inline-ui.mjs`.
+- **Pictures inside the reading text, placed by meaning (owner 2026-12-03: "dont place just by name, understand
+  content and concept and place them"; trigger was HTN retinopathy fundus pictures not used):** a picture follows the
+  paragraph it illustrates, and one picture may serve any number of screens in any module. A first name-match attempt
+  (n-gram topics) was dropped: it placed pressure-ulcer and coronary pictures in Hypertensive emergency.
+  - Offline, two dev-only steps. `node tools/extract-image-blocks.mjs` renders every KB article (after
+    KB_ENRICHMENT loads), every CliniX skill lesson turn (the topic screen is only a menu) and every SurgX chapter in
+    headless Chromium and reads the blocks through `SMD_IMGLIB._blocks` with `PLACE_PROFILES`, keyed by
+    `blockKey` (FNV-1a of the lowercased letters and digits); PrepNucleus steps without a picture come from the lesson
+    files keyed by step index. Then `tools/place-images.py` (venv with torch + sentence-transformers; models in the HF
+    cache) embeds each picture's own words (credit and licence lines removed) and each block with bge-base-en-v1.5,
+    takes the 40 best pairs per screen, and judges them with the bge-reranker-v2-m3 cross-encoder. Writes
+    `kb/dist/imglib/place/` (index + 108 shards by FNV(screen id), about 0.5 MB); `--write-only --min X` re-cuts
+    the saved scores without the models.
+  - Cut at 0.8, chosen on a hand-checked sample of 200 pairs (2026-12-03): good fit about 70% at 0.4 to 0.6, 79% at
+    0.6 to 0.7, 87% at 0.7 to 0.8, 95% at 0.8 and above. At 0.8: 10,692 placements; screens with pictures KB
+    2,790/5,310, CliniX skills 687/1,440, SurgX 89/140, lessons 755/1,411. At most 3 after one block, 12 per screen.
+  - Phone: `SMD_IMGLIB.inline(host, {screen, id})` fetches the shard and puts a `figure.igl-inl` after each block
+    whose key the map lists. Wired: KB reader (`reasoning.js openDiseaseRef`, before the strip, which then skips
+    them), CliniX lesson turns (`clinix-screens.js renderLesson`, keyed by skill id), SurgX chapters
+    (`surgx-screens.js relatedPictures`), PrepNucleus steps with no picture of their own (`prep-lessons.js
+    inlinePictures`). A changed paragraph simply loses its picture until the next build; rerun both steps after
+    content or bank changes (bank item order must not change between the build and the map). `scripts/build-www.sh`
+    copies `place/`. Kill switch: `?imginline=0` or `localStorage.smd_imginline = "0"`.
+  - The reader shows a shorter article if opened before KB_ENRICHMENT loads; the map is keyed on the full one.
+  - Tests: `test/run-imglib-inline-ui.mjs` (fundus after the funduscopy line, the old wrong pictures absent, no
+    repeats, every module), map coverage and `blockKey` in `test/image-library.test.mjs`.
+  - Fixed on the way: `captionOf` in the builder turned `{en, hi}` captions into "[object Object]" (505 Ophthalmós,
+    Tokós and Narkē pictures).

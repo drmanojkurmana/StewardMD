@@ -1,5 +1,7 @@
-/* Bank pictures inside the reading text (SMD_IMGLIB.inline, owner 2026-12-03): Knowledge Library, CliniX, SurgX,
-   PrepNucleus lessons. Real files in headless Chromium. node test/run-imglib-inline-ui.mjs (SHOTS=dir for screenshots) */
+/* Bank pictures inside the reading text, placed by meaning (SMD_IMGLIB.inline + kb/dist/imglib/place/, owner
+   2026-12-03): Knowledge Library, CliniX lessons, SurgX chapters, PrepNucleus lesson steps. Real files in headless
+   Chromium. The local server does not serve the picture bank (/api/prep/bank), so this checks where pictures are
+   placed and what they are, not that the pixels load. node test/run-imglib-inline-ui.mjs (SHOTS=dir for screenshots) */
 import { spawn, execSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -25,91 +27,81 @@ try {
   const shot = async (n) => { if (SHOTS) await page.screenshot({ path: join(SHOTS, "inline-" + n + ".png") }); };
   const errs = []; page.on("pageerror", (e) => errs.push(String((e && e.message) || e)));
   const clean = () => page.evaluate(() => { ["introPoster", "splash", "accountGate", "introOverlay", "smdBootSplash", "verifyGate"].forEach((k) => { const e = document.getElementById(k); if (e) e.remove(); }); });
-  await page.goto(BASE, { waitUntil: "load" });
-  await page.waitForFunction(() => window.SMD_IMGLIB && window.SMD_IMGLIB.inline && window.DX && DX.openRef, null, { timeout: 40000 });
+  const placed = (sel) => page.evaluate((sel) => [...document.querySelectorAll(sel + " .igl-inl")].map((f) => ({
+    before: (f.previousElementSibling ? f.previousElementSibling.textContent : "").toLowerCase(),
+    titles: [...f.querySelectorAll(".igl-strip-it")].map((b) => b.getAttribute("aria-label")) })), sel);
+  await page.goto(BASE, { waitUntil: "domcontentloaded", timeout: 120000 });
+  await page.waitForFunction(() => window.SMD_IMGLIB && window.SMD_IMGLIB.inline && window.DX && DX.openRef, null, { timeout: 60000 });
   await clean();
   await page.evaluate(() => { try { MEDDB.close && MEDDB.close(); } catch (e) {} });
 
-  /* Knowledge Library: Hypertensive emergency names hypertensive retinopathy in its text */
+  /* Knowledge Library: Hypertensive emergency, once the reference text has loaded (the reader shows a shorter
+     article before that, and the placement map is built from the full one) */
+  await page.evaluate(() => DX.openRef("htn_emergency", { standalone: true }));
+  await page.waitForFunction(() => window.KB_ENRICHMENT && KB_ENRICHMENT.byId && KB_ENRICHMENT.byId.htn_emergency, null, { timeout: 90000 });
   await page.evaluate(() => DX.openRef("htn_emergency", { standalone: true }));
   let got = true; try { await page.waitForSelector("#dxMgmt .dx-reader-content .igl-inl .igl-strip-it", { timeout: 20000 }); } catch { got = false; }
   ok(got, "Knowledge Library: pictures sit inside the article text");
-  await sleep(1500);   // let the strip draw after the inline pass
-  const kb = await page.evaluate(() => {
-    const figs = [...document.querySelectorAll("#dxMgmt .dx-reader-content .igl-inl")];
-    return {
-      n: figs.length,
-      places: figs.map((f) => ({ before: (f.previousElementSibling ? f.previousElementSibling.textContent : "").toLowerCase(), titles: [...f.querySelectorAll(".igl-strip-it")].map((b) => b.getAttribute("aria-label")) })),
-      inDdx: !!document.querySelector("#kbr-ddx .igl-inl, #kbr-refs .igl-inl, #kbr-related .igl-inl"),
-      srcs: [...document.querySelectorAll("#dxMgmt .igl-inl img, #dxMgmt .igl-strip img")].map((i) => i.getAttribute("src"))
-    };
-  });
-  const retino = kb.places.find((p) => p.titles.some((t) => /retinopath|fundus/i.test(t)));
-  ok(!!retino, "Knowledge Library: a hypertensive retinopathy fundus picture is placed " + JSON.stringify(kb.places.map((p) => p.titles)));
-  ok(!!retino && /hypertensive retinopathy/.test(retino.before), "Knowledge Library: it sits right after the text naming hypertensive retinopathy");
-  ok(!kb.inDdx, "Knowledge Library: differentials, references and related topics stay free of pictures");
-  ok(new Set(kb.srcs).size === kb.srcs.length, "Knowledge Library: no picture is shown twice (inline and strip)");
+  await sleep(1500);   // the strip draws after the inline pass
+  const kb = await placed("#dxMgmt .dx-reader-content");
+  const all = kb.flatMap((p) => p.titles).join(" | ");
+  const retino = kb.find((p) => p.titles.some((t) => /retinopath/i.test(t)));
+  ok(!!retino && /fundus|funduscopy|retin/.test(retino.before), "Knowledge Library: the hypertensive retinopathy fundus picture sits after the funduscopy text " + JSON.stringify(kb.map((p) => p.titles)));
+  ok(!/pressure injury|erythropoietin|coronary thrombosis drug therapy|arterial line/i.test(all), "Knowledge Library: none of the wrong pictures the name match placed");
+  const srcs = await page.evaluate(() => [...document.querySelectorAll("#dxMgmt .igl-inl img, #dxMgmt .igl-strip img")].map((i) => (i.getAttribute("data-smd-rm") || i.getAttribute("src"))));
+  const dup = await page.evaluate(() => { const seen = {}, d = []; document.querySelectorAll("#dxMgmt .igl-inl img, #dxMgmt .igl-strip img").forEach((i) => { const s = (i.getAttribute("data-smd-rm") || i.getAttribute("src")); if (seen[s]) d.push(s + " in " + (i.closest(".igl-strip") ? "strip" : "inline") + " and " + seen[s]); else seen[s] = i.closest(".igl-strip") ? "strip" : "inline"; }); return d; });
+  ok(new Set(srcs).size === srcs.length, "Knowledge Library: no picture is shown twice (inline and strip) " + JSON.stringify(dup));
+  ok(!(await page.$("#kbr-ddx .igl-inl, #kbr-refs .igl-inl, #kbr-related .igl-inl")), "Knowledge Library: differentials, references and related topics stay free of pictures");
+  ok(!/\[object Object\]/.test(await page.evaluate(() => document.querySelector("#dxMgmt").textContent)), "Knowledge Library: no broken caption text");
   await page.evaluate(() => { const f = document.querySelector("#dxMgmt .igl-inl"); f && f.scrollIntoView({ block: "center" }); });
   await shot("kb");
   await page.click("#dxMgmt .igl-inl .igl-strip-it");
   ok(await page.evaluate(() => !document.getElementById("smdImgLib").hidden), "Knowledge Library: tapping an in-text picture opens the viewer");
   await page.evaluate(() => SMD_IMGLIB.back());
 
-  /* SurgX operation chapter */
+  /* SurgX: appendicectomy chapters */
   await page.evaluate(() => window.SURGX && SURGX.open());
   await page.waitForFunction(() => window.SMD_SURGX_SCREENS, null, { timeout: 30000 });
-  await page.evaluate(() => SMD_SURGX_SCREENS.go("procedures"));
-  await page.waitForSelector("#surgxRoot .sgx-row", { timeout: 20000 });
-  await page.evaluate(() => { const r = [...document.querySelectorAll("#surgxRoot .sgx-row")].find((x) => /Appendicectomy/.test(x.textContent)); r && r.click(); });
-  await sleep(2500);
-  const sg = await page.evaluate(() => [...document.querySelectorAll("#surgxRoot .igl-inl")].length);
-  console.log("info SurgX appendicectomy in-text picture rows: " + sg);
-  await shot("surgx");
+  await page.evaluate(() => SMD_SURGX_SCREENS.go("procedure/appendicectomy"));
+  await page.waitForSelector("#surgxRoot .sgx-secnav", { timeout: 20000 });
+  const tabs = await page.evaluate(() => [...document.querySelectorAll("#surgxRoot .sgx-secnav [data-sgx=tab]")].map((b) => b.getAttribute("data-id")));
+  let sg = 0;
+  for (const t of tabs) {
+    await page.evaluate((t) => { const x = document.querySelector('#surgxRoot .sgx-secnav [data-sgx=tab][data-id="' + t + '"]'); x && x.click(); }, t);
+    await sleep(600);
+    const n = (await placed("#surgxRoot")).reduce((a, p) => a + p.titles.length, 0);
+    if (n && !sg) await shot("surgx");
+    sg += n;
+  }
+  ok(sg > 0, "SurgX: appendicectomy chapters carry bank pictures in their text (" + sg + ")");
 
-  /* CliniX topic */
+  /* CliniX: the appendicitis case presentation lesson, every turn */
   await page.evaluate(() => { try { SURGX.close && SURGX.close(); } catch (e) {} window.CLINIX && CLINIX.open(); });
   await page.waitForFunction(() => window.SMD_CLINIX_SCREENS, null, { timeout: 30000 });
   await page.evaluate(() => { if (window.SMD_PRO) { SMD_PRO.isProSync = () => true; SMD_PRO.isPro = () => Promise.resolve(true); } });
   await page.evaluate(() => SMD_CLINIX_SCREENS.openDisease("acute-appendicitis"));
-  await sleep(2500);
-  const cx = await page.evaluate(() => ({ inl: document.querySelectorAll("#clinixScroll .igl-inl").length, rail: !!document.querySelector("#clinixScroll .cx-rail .igl-inl"),
-    srcs: [...document.querySelectorAll("#clinixScroll .igl-inl img, #clinixScroll .igl-strip img")].map((i) => i.getAttribute("src")) }));
-  console.log("info CliniX appendicitis in-text picture rows: " + cx.inl);
-  ok(!cx.rail, "CliniX: the pathway rail stays free of pictures");
-  ok(new Set(cx.srcs).size === cx.srcs.length, "CliniX: no picture is shown twice (inline and strip)");
-  await shot("clinix");
-
-  /* PrepNucleus lesson: steps with their own picture get none from the bank */
-  await page.evaluate(() => { localStorage.setItem("smd_prep", "1"); localStorage.removeItem("smd_prep_v1"); });
-  await page.goto(BASE + "?prep=1", { waitUntil: "load" });
-  await page.waitForFunction(() => window.PREP && window.SMD_IMGLIB, null, { timeout: 40000 });
-  await clean();
-  await page.evaluate(() => PREP.open({ subject: "surgery" }));
-  await page.waitForSelector("#smdPrep .pn-mod[data-m=sur-breast-cancer]", { timeout: 20000 });
-  await page.evaluate(() => { const w = document.getElementById("pnSetup"); if (w) w.remove(); document.querySelector("#smdPrep .pn-mod[data-m=sur-breast-cancer]").click(); });
-  await page.waitForSelector("#smdPrep [data-act=l-open]", { timeout: 8000 });
-  await page.evaluate(() => document.querySelector("#smdPrep [data-act=l-open]").click());
-  await page.waitForSelector("#smdPrep .pn-lsn-tx", { timeout: 8000 });
-  let bad = 0, added = 0, seen = [];
-  for (let i = 0; i < 20 && !(await page.$("#smdPrep .pn-lsn-fin")); i++) {
-    await sleep(700);
-    const s = await page.evaluate(() => {
-      const st = document.querySelector("#smdPrep .pn-lsn-step");
-      const inl = st ? [...st.querySelectorAll(".igl-inl img")].map((i) => i.getAttribute("src")) : [];
-      const own = st ? st.querySelectorAll("img:not(.igl-inl img)").length : 0;
-      return { inl, own };
-    });
-    if (s.inl.length && s.own) bad++;
-    added += s.inl.length; seen = seen.concat(s.inl);
-    await page.evaluate(() => { const b = document.querySelector("#smdPrep [data-act=l-next]"); b && b.click(); });
+  await page.waitForSelector("#clinixScroll .cx-rail", { timeout: 20000 });
+  const nTurns = await page.evaluate(() => {
+    const s = SMD_CLINIX_SCREENS._state(); s.skillId = "skill.present.acute.appendicitis";
+    s.turns = SMD_CLINIX_CONTENT.lessonFor(s.built, s.skillId, null); return s.turns.length;
+  });
+  let cx = 0, cxTitles = [], cxSrcs = [];
+  for (let i = 0; i < nTurns; i++) {
+    await page.evaluate((i) => { const s = SMD_CLINIX_SCREENS._state(); s.turnIndex = i; s.answered = {}; s.revealed = {}; SMD_CLINIX_SCREENS.go("lesson"); }, i);
+    await sleep(500);
+    const p = await placed("#clinixScroll .cx-turn");
+    p.forEach((x) => { cx += x.titles.length; cxTitles = cxTitles.concat(x.titles); });
+    cxSrcs = cxSrcs.concat(await page.evaluate(() => [...document.querySelectorAll("#clinixScroll .cx-turn .igl-inl img")].map((i) => (i.getAttribute("data-smd-rm") || i.getAttribute("src")))));
+    if (p.length && cx === p.reduce((a, x) => a + x.titles.length, 0)) await shot("clinix");
+    await page.evaluate(() => { try { SMD_CLINIX_SCREENS.back(); } catch (e) {} });
   }
-  console.log("info PrepNucleus breast cancer lesson in-text pictures: " + added);
-  ok(bad === 0, "PrepNucleus: a step with its own picture gets no bank picture");
-  ok(new Set(seen).size === seen.length, "PrepNucleus: a bank picture shows on one step only");
+  ok(cx > 0, "CliniX: the appendicitis presentation lesson carries bank pictures in its turns " + JSON.stringify(cxTitles.slice(0, 4)));
+  ok(new Set(cxSrcs).size === cxSrcs.length, "CliniX: no picture repeats across the lesson");
 
-  /* PrepNucleus CKD lesson: a step with no picture of its own that names a topic gets one under its text */
-  await page.goto(BASE + "?prep=1", { waitUntil: "load" });
-  await page.waitForFunction(() => window.PREP && window.SMD_IMGLIB, null, { timeout: 40000 });
+  /* PrepNucleus: the CKD lesson's first step (no picture of its own) */
+  await page.evaluate(() => { localStorage.setItem("smd_prep", "1"); localStorage.removeItem("smd_prep_v1"); });
+  await page.goto(BASE + "?prep=1", { waitUntil: "domcontentloaded", timeout: 120000 });
+  await page.waitForFunction(() => window.PREP && window.SMD_IMGLIB, null, { timeout: 60000 });
   await clean();
   await page.evaluate(() => PREP.open({ subject: "medicine" }));
   await page.waitForSelector("#smdPrep .pn-mod[data-m=med-ckd]", { timeout: 20000 });
@@ -117,15 +109,20 @@ try {
   await page.waitForSelector("#smdPrep [data-act=l-open]", { timeout: 8000 });
   await page.evaluate(() => document.querySelector("#smdPrep [data-act=l-open]").click());
   await page.waitForSelector("#smdPrep .pn-lsn-tx", { timeout: 8000 });
-  let ckd = 0;
+  let les = 0, bad = 0;
   for (let i = 0; i < 30 && !(await page.$("#smdPrep .pn-lsn-fin")); i++) {
     await sleep(700);
-    const n = await page.evaluate(() => document.querySelectorAll("#smdPrep .pn-lsn-step .igl-inl .igl-strip-it").length);
-    if (n && !ckd) await shot("prep");
-    ckd += n;
+    const s = await page.evaluate(() => {
+      const st = document.querySelector("#smdPrep .pn-lsn-step");
+      return { inl: st ? st.querySelectorAll(".igl-inl .igl-strip-it").length : 0, own: st ? st.querySelectorAll("img:not(.igl-inl img)").length : 0 };
+    });
+    if (s.inl && s.own) bad++;
+    if (s.inl && !les) await shot("prep");
+    les += s.inl;
     await page.evaluate(() => { const b = document.querySelector("#smdPrep [data-act=l-next]"); b && b.click(); });
   }
-  ok(ckd > 0, "PrepNucleus: the CKD lesson shows bank pictures on steps without their own (" + ckd + ")");
+  ok(les > 0, "PrepNucleus: the CKD lesson shows bank pictures on steps without their own (" + les + ")");
+  ok(bad === 0, "PrepNucleus: a step with its own picture gets no bank picture");
 
   ok(errs.length === 0, "no uncaught error " + JSON.stringify(errs.slice(0, 3)));
 } finally {

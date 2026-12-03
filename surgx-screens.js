@@ -1733,9 +1733,9 @@
   function relatedPictures(r) {
     var box = r === "procedure" && document.getElementById("sgxRelated"), p = state.proc;
     var names = p && p.title ? [p.title].concat(p.aliases || []) : [];
-    // Owner 2026-12-03: every chapter also gets the pictures its lines name, placed after that line.
-    var cards = r === "procedure" && names.length && window.SMD_IMGLIB && window.SMD_IMGLIB.inline && document.querySelector(".sgx-wrap");
-    if (cards) window.SMD_IMGLIB.inline(cards, { blocks: ".sgx-item, .sgx-step .w, .sgx-step .how li", skipTopics: names });
+    // Owner 2026-12-03: every chapter also gets the bank pictures its lines illustrate, placed after that line.
+    var cards = r === "procedure" && p && p.id && window.SMD_IMGLIB && window.SMD_IMGLIB.inline && document.querySelector(".sgx-wrap");
+    if (cards) window.SMD_IMGLIB.inline(cards, { screen: "sgx", id: p.id });
     if (!box || !names.length || !window.SMD_IMGLIB || !window.SMD_IMGLIB.strip) return;
     window.SMD_IMGLIB.strip(box, names);
   }
