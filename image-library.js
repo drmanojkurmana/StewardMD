@@ -62,6 +62,24 @@
     // all: the shorter topics inside them follow, as a top-up ("community acquired pneumonia" then "pneumonia").
     return all ? longest.concat(found.filter(function (k) { return longest.indexOf(k) < 0; })) : longest;
   }
+  /* inlinePlan(texts, has, skip) (owner 2026-12-03: pictures sit in the text where it names their topic) -> one list of
+     topics per text block: the longest multi-word topics it names that no earlier block (or skip) took. A lone word
+     ("pneumonia" in a list of differentials) is too loose to place a picture beside. */
+  // shortcut: hand list of everyday clinical phrases that are also picture topics; grow it as wrong pictures are reported
+  var INLINE_LOOSE = { "drug therapy": 1, "pressure injury": 1, "blood pressure": 1, "risk factor": 1, "side effect": 1 };
+  function inlinePlan(texts, has, skip) {
+    var used = {};
+    for (var lk in INLINE_LOOSE) used[lk] = 1;
+    (skip || []).forEach(function (k) { used[k] = 1; });
+    return (texts || []).map(function (t) {
+      return topicKeys([t], function (k) { return k.indexOf(" ") > 0 && has(k); }).filter(function (k) {
+        if (used[k]) return false;
+        used[k] = 1;
+        return true;
+      });
+    });
+  }
+  function titleNames(title, k) { return (" " + topicWords(title).join(" ") + " ").indexOf(" " + k + " ") >= 0; }
   /* A teaching animation ships as a still poster (media/anim/NAME.webp) plus NAME.av1.mp4 and NAME.mp4 (HEVC).
      animBase(e) -> "…/media/anim/NAME" or null; animSrc picks AV1 when the phone can play it, else HEVC. */
   function animBase(e) {
@@ -119,6 +137,8 @@
     filterItems: filterItems,
     topicWords: topicWords,
     topicKeys: topicKeys,
+    inlinePlan: inlinePlan,
+    titleNames: titleNames,
     animBase: animBase,
     animSrc: animSrc,
     zoomAt: PURE_MATH.zoomAt,
@@ -737,6 +757,80 @@
       return list.length;
     }, function () { return 0; });
   }
+  /* inline(host, opts) (owner 2026-12-03): bank pictures placed in the reading text, right after the paragraph or list
+     that names their topic ("hypertensive retinopathy" in a hypertension article gets its fundus pictures there).
+     opts.skipTopics: phrases whose topics the screen's strip already covers; opts.exclude: a selector of parts to leave
+     alone (differential tables); opts.blocks: the text blocks to read (default p, li, dd); opts.skip(src, entry) leaves out a picture. Each topic and picture once per screen, pictures the screen already shows left out,
+     one picture per topic, at most 3 per place and opts.max (12) per screen. Off with ?imginline=0 or localStorage smd_imginline "0". */
+  function inlineOn() {
+    try {
+      var q = (G.location.search.match(/[?&]imginline=([^&]+)/) || [])[1];
+      if (q != null) return q !== "0" && q !== "off" && q !== "false";
+      return G.localStorage.getItem("smd_imginline") !== "0";
+    } catch (e) { return true; }
+  }
+  function inline(host, opts) {
+    opts = opts || {};
+    if (!host || !enabled() || !inlineOn()) return Promise.resolve(0);
+    return loadTopics().then(function (T) {
+      var has = function (k) { return Object.prototype.hasOwnProperty.call(T.t, k); };
+      [].forEach.call(host.querySelectorAll(".igl-inl"), function (n) { n.parentNode.removeChild(n); });
+      var skipSel = ".igl-strip, figure, button" + (opts.exclude ? ", " + opts.exclude : "");
+      var blocks = [].filter.call(host.querySelectorAll(opts.blocks || "p, li, dd"), function (b) { return !b.closest(skipSel); });
+      var plan = inlinePlan(blocks.map(function (b) { return b.textContent; }), has, topicKeys(opts.skipTopics || [], has, true));
+      var shown = [].map.call(host.querySelectorAll("img"), function (i) { return String(i.getAttribute("src") || "").split("/").pop(); });
+      var places = [], slugs = [];
+      blocks.forEach(function (b, bi) {
+        if (!plan[bi].length) return;
+        var at = b.tagName === "LI" ? (b.closest("ul, ol") || b) : b;   // after the whole list, not inside it
+        var last = places[places.length - 1];
+        if (last && last.at === at) last.keys = last.keys.concat(plan[bi]); else places.push({ at: at, keys: plan[bi] });
+        plan[bi].forEach(function (k) { T.t[k].slice(0, 6).forEach(function (x) { var s = T.sys[x[0]]; if (slugs.indexOf(s) < 0) slugs.push(s); }); });
+      });
+      return Promise.all(slugs.map(loadSystem)).then(function () {
+        var count = 0, seen = {}, max = opts.max || 12, near = {};
+        // topics sharing a word with the screen's title ("hypertensive retinopathy" on Hypertensive emergency) pick first
+        (opts.skipTopics || []).forEach(function (t) { topicWords(t).forEach(function (w) { if (w.length > 3) near[w] = 1; }); });
+        function pass(first) {
+          places.forEach(function (p) {
+            p.list = p.list || [];
+            p.keys.forEach(function (k) {
+              if (!!first !== topicWords(k).some(function (w) { return near[w]; })) return;
+              T.t[k].slice(0, 6).some(function (x) {
+                var e = (cache[T.sys[x[0]]] || [])[x[1]], f = e && String(e.s).split("/").pop();
+                // one picture per topic, and only one whose own title names it: a caption mentioning it in passing is not about it
+                if (!e || p.list.length >= 3 || count >= max || seen[f] || shown.indexOf(f) >= 0 || !titleNames(e.t, k)) return false;
+                if (opts.skip && opts.skip(e.s, e)) return false;
+                seen[f] = 1; count++; p.list.push(e);
+                return true;
+              });
+            });
+          });
+        }
+        pass(true); pass(false);
+        count = 0;
+        places.forEach(function (p) {
+          var list = p.list;
+          if (!list.length || !p.at.isConnected) return;
+          var fig = G.document.createElement("figure");
+          fig.className = "igl-inl" + (list.length === 1 ? " igl-inl-one" : "");
+          fig.innerHTML = '<div class="igl-strip-row">' + list.map(function (e, i) {
+            return '<button type="button" class="igl-strip-it" data-i="' + i + '" aria-label="' + esc(e.t) + '">' +
+              '<img src="' + esc(imgUrl(e.s)) + '" alt="' + esc(e.a || e.t) + '" loading="lazy" decoding="async">' +
+              (e.k === "Animation" ? '<span class="igl-strip-play" aria-hidden="true">&#9654;</span>' : "") +
+              '<span class="igl-strip-t">' + esc(list.length === 1 ? (e.c || e.t) : e.t) + "</span></button>";
+          }).join("") + "</div>";
+          fig.addEventListener("click", function (ev) {
+            var b = ev.target.closest ? ev.target.closest(".igl-strip-it") : null;
+            if (b) openList(list, +b.getAttribute("data-i"));
+          });
+          p.at.parentNode.insertBefore(fig, p.at.nextSibling);
+          count += list.length;
+        });
+        return count;
+      });
+    }).catch(function () { return 0; });
+  }
   function openList(list, i) {
     ensureRoot();
     S = { view: "strip", slug: "", name: "", items: list, shown: list.length, list: list, q: "", from: "", kind: "", origin: "", vi: i || 0, scale: 1 };
@@ -747,5 +841,5 @@
     paintViewer();
   }
 
-  G.SMD_IMGLIB = { enabled: enabled, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, openList: openList, _pure: PURE, _state: viewerState };
+  G.SMD_IMGLIB = { enabled: enabled, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, inline: inline, openList: openList, _pure: PURE, _state: viewerState };
 })(typeof window !== "undefined" ? window : this);

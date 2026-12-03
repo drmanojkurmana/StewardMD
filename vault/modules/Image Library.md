@@ -91,3 +91,16 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
   (`prep-lessons.js draw`, minus the lesson's own), CliniX topic (`clinix-screens.js renderDisease`), SurgX operation
   first section (`surgx-screens.js relatedPictures`). Test: `test/run-imglib-strip-ui.mjs`; topic unit tests in
   `test/image-library.test.mjs`.
+- **Pictures inside the reading text (owner 2026-12-03, "fundus pictures of HTN retinopathy not used"):** the strip
+  only matched the screen title, so a topic named in the body (hypertensive retinopathy inside Hypertensive emergency)
+  never surfaced. `SMD_IMGLIB.inline(host, {skipTopics, exclude, blocks, skip, max})` reads each paragraph or list
+  (`p, li, dd`, or `opts.blocks`), finds the multi-word topics it names (`inlinePlan`; single words are too loose; a
+  small `INLINE_LOOSE` list drops everyday phrases like "drug therapy"), and puts a `figure.igl-inl` right after it.
+  One picture per topic, only pictures whose own title names the topic (`titleNames`; a caption mention is not
+  enough), at most 3 per place and 12 per screen, topics sharing a word with the screen title placed first. Each
+  screen runs inline before its strip, and the strip skips what inline placed. Wired in: KB reader (`reasoning.js
+  openDiseaseRef`, not in differentials, protocols, references or related topics, not the article's own figures),
+  CliniX topic (`renderDisease`, not the rail), SurgX every procedure chapter (`relatedPictures`, `.sgx-item` and
+  step text), PrepNucleus lesson steps that have no picture of their own (`prep-lessons.js inlinePictures`; a picture
+  stays on the first step that showed it). Kill switch: `?imginline=0` or `localStorage.smd_imginline = "0"`.
+  Test: `test/run-imglib-inline-ui.mjs`.

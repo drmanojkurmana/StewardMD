@@ -669,7 +669,11 @@
     // Shared pictures and animations for this topic from the one Image Library bank (owner 2026-11-23).
     try {
       var rail = host.querySelector(".cx-rail");
-      if (window.SMD_IMGLIB && SMD_IMGLIB.strip && rail && rail.parentNode === host) SMD_IMGLIB.strip(host, [d.name], { before: rail });
+      // Owner 2026-12-03: pictures also sit in the text after the line naming their topic; the strip skips those.
+      var cxIn = window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(host, { skipTopics: [d.name], exclude: ".cx-rail" }) : Promise.resolve(0);
+      if (window.SMD_IMGLIB && SMD_IMGLIB.strip && rail && rail.parentNode === host) cxIn.then(function () {
+        SMD_IMGLIB.strip(host, [d.name], { before: rail, skip: function (s) { var f = String(s).split("/").pop(); return !!host.querySelector('.igl-inl img[src$="' + f + '"]'); } });
+      });
     } catch (e) {}
   }
 

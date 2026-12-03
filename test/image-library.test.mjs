@@ -281,3 +281,29 @@ test("client topicKeys: same key rule as the builder, longest topics only", () =
   assert.deepEqual(PURE.topicKeys(["Liver abscess"], has), ["liver abscess"]);
   assert.deepEqual(PURE.topicKeys(["Septic shock (severe)"], has, true), ["septic shock", "shock"]);
 });
+
+test("client inlinePlan: each block gets the multi-word topics it names, once per screen, title topics skipped", () => {
+  const T = new Set(["hypertensive retinopathy", "papilloedema", "hypertension", "hypertensive emergency", "aortic dissection"]);
+  const has = (k) => T.has(k);
+  const plan = PURE.inlinePlan([
+    "Hypertensive emergency damages the eye: hypertensive retinopathy and papilloedema.",
+    "Look for hypertensive retinopathy again, and aortic dissection.",
+    "Plain hypertension text."
+  ], has, ["hypertensive emergency"]);
+  // single words ("papilloedema", "hypertension") never place a picture; the title topic belongs to the strip
+  assert.deepEqual(plan, [["hypertensive retinopathy"], ["aortic dissection"], []]);
+});
+
+test("client titleNames: an in-text picture must be titled with the topic, not only mention it in its caption", () => {
+  assert.equal(PURE.titleNames("Hypertensive Retinopathy Fundus", "hypertensive retinopathy"), true);
+  assert.equal(PURE.titleNames("Erythropoietin", "kidney failure"), false);
+  assert.equal(PURE.titleNames("Cotton wool spots", "cotton wool spot"), true);
+});
+
+test("real topics: hypertensive retinopathy fundus pictures are reachable from article text", () => {
+  const T = JSON.parse(fs.readFileSync(new URL("../kb/dist/imglib/topics.json", import.meta.url)));
+  const has = (k) => Object.prototype.hasOwnProperty.call(T.t, k);
+  const plan = PURE.inlinePlan(["Fundoscopy may show hypertensive retinopathy with flame haemorrhages."], has, ["hypertensive emergency"]);
+  assert.ok(plan[0].includes("hypertensive retinopathy"), JSON.stringify(plan));
+  assert.ok(T.t["hypertensive retinopathy"].length >= 3);
+});
