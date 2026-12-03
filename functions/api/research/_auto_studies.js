@@ -1064,15 +1064,7 @@ export async function autoAddStudies(ctx, projectId, body) {
       results.push(failedItem("Each item needs a PMID (PubMed identifier) or a DOI (digital object identifier)."));
       continue;
     }
-    if (clientPdfText) {
-      const pdfScan = scan(clientPdfText);
-      if (pdfScan.blocked) {
-        const categories = phiCategories(pdfScan.hits);
-        await api.audit(db, projectId, uid, "ai_phi_blocked", api.uuid("aut_"), { categories, purpose: "study_auto_add_pdf" });
-        return json({ error: { code: "phi_blocked", message: "Patient identifiers detected in uploaded text; the AI call was blocked.", requestId },
-          categories }, 422, { "x-request-id": requestId });
-      }
-    }
+    /* Uploaded study PDFs are published papers read on the phone: no PHI gate (owner 2026-12-03). */
     const requestPmid = /^\d+$/.test(pmidIn) ? pmidIn : "";
     const key = (requestPmid || doiIn) ? await cacheKey(api, requestPmid, doiIn, outcome, measure) : "";
     const cached = (!clientPdfText && key) ? await readCache(db, key) : null;
@@ -1144,7 +1136,8 @@ export async function autoAddStudies(ctx, projectId, body) {
       continue;
     }
     let parsed = null;
-    for (const piece of pieces) {
+    /* A read PDF goes straight to MaiK AI; the regex parser is for abstracts only. */
+    for (const piece of (clientPdfText ? [] : pieces)) {
       const hit = parseText(piece.text, measure, words, piece.location);
       if (!hit) continue;
       if (!parsed || (COUNT_MEASURES[measure] && parsed.format !== "counts" && hit.format === "counts")) {

@@ -492,6 +492,28 @@ describe("research auto studies", { concurrency: false, skip: SKIP }, () => {
     assert.equal(studyCount(env, pid), before);
   });
 
+  test("uploaded study PDF with author email and phone goes straight to MaiK AI (no PHI block)", async () => {
+    const env = freshEnv();
+    fundWallet(env, "alice@example.com", 100);
+    const pid = (await makeProject(env)).id;
+    const row = "28-day mortality occurred in 18 of 60 patients with high IL-6 and 9 of 75 with low IL-6.";
+    const pdfText = "Corresponding author: Dr A Kumar, akumar@aiims.edu, +91 9876543210. Results. " + row;
+    resetLlm(async () => JSON.stringify({
+      measure: "RR", format: "counts", events1: 18, total1: 60, events2: 9, total2: 75,
+      quote: row, location: "pdf", confidence: 0.8,
+    }));
+    const r = await call(env, "POST", "v1/projects/" + pid + "/studies/auto-add", "tok-alice", {
+      outcome: "28-day mortality", measure: "RR", items: [{ title: "IL-6 in severe sepsis", pdfText }],
+    });
+    assert.equal(r.http, 200, JSON.stringify(r));
+    assert.equal(r.results[0].status, "filled", JSON.stringify(r.results[0]));
+    assert.equal(r.results[0].method, "ai");
+    assert.equal(r.results[0].fields.events1, 18);
+    assert.equal(r.results[0].study.verified, false);
+    assert.equal(llm.calls.length, 1);
+    assert.ok(JSON.stringify(llm.calls[0]).includes("high IL-6"), "PDF text reached the AI");
+  });
+
   test("open-access table row is parsed with no AI call; protocol measure defaults to OR", async () => {
     resetLlm();
     seedPmid("5001", {
