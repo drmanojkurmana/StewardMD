@@ -3161,6 +3161,8 @@
     function incompleteTx() {
       return { text: "The sources I found did not include the treatment details.", sources: sources, engine: "local", mode: "web-polish", polished: false, incomplete: true };
     }
+    // Critical heat: show the sources as written rather than start the model (no GPU work at all).
+    if (heatLevel() === 2) return Promise.resolve(fallback("Your phone is too hot to write a summary right now, so the source text is shown."));
     var L = llama();
     if (!L) return Promise.resolve(fallback());
     var packId = o.pack || currentPack();
@@ -3255,6 +3257,7 @@
           });
         });
       }, { background: !!o.background }).then(function (r) {
+        noteHeat(r && r.perf);
         if (settled) return;
         if (isCancelled && isCancelled()) { finish({ error: "cancelled" }); return; }
         if (_loopStop && r && r.error) r = { text: acc };
