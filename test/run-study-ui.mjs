@@ -67,6 +67,8 @@ ok(await page.evaluate(() => !window.STUDY && !document.querySelector('script[sr
 await boot("prep=1&study=1");
 await page.waitForSelector('#smdPrep .pnv-tab[data-tab="study"]', { timeout: 20000 });
 ok(true, "flag on: the Study tab shows");
+await page.waitForFunction(() => !!(window.STUDY_CORE && window.STUDY_CORE.ready), null, { timeout: 10000 });
+ok(await page.evaluate(async () => (await window.STUDY_CORE.ready) === true && window.STUDY_CORE.ok === true), "study-core wasm loaded in browser");
 await page.evaluate(() => new Promise((r) => { const q = indexedDB.deleteDatabase("study"); q.onsuccess = q.onerror = q.onblocked = () => r(); }));
 await page.click('#smdPrep .pnv-tab[data-tab="study"]');
 await page.waitForSelector("#stLib");

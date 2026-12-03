@@ -119,6 +119,8 @@ if [ -d assets/kb-real-images ]; then mkdir -p "$WWW/assets/kb-real-images"; cp 
 # kardiox-screens.js rewrites /assets/kardiox-learn/* to the live origin when running natively.
 # (To bundle them for full offline use instead, restore the cp here.)
 
+# Study Studio geometry engine (WebAssembly, loaded by study-core.js).
+[ -f assets/study-core.wasm ] && mkdir -p "$WWW/assets" && cp assets/study-core.wasm "$WWW/assets/"
 # ── 4a-bis. Vendored third-party assets (e.g. FundX AI's local MediaPipe wasm/model
 # under assets/vendor/mediapipe/). Copied recursively so a vendored copy actually ships
 # in the bundle + OTA; without this the "vendor locally" path silently 404s at runtime. ─
