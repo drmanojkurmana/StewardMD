@@ -62,3 +62,12 @@ test("heatLevel: serious -> lighter answers; critical -> pause; cool after it cl
   L.noteHeat(null);   // no perf: state unchanged
   assert.equal(L.heatLevel(), 0);
 });
+
+test("NeoPulse on a critical phone shows the sources without running the model", async () => {
+  const L = loadLocal();
+  L.noteHeat({ thermalEnd: "critical" });
+  const r = await L.webPolish("CAP?", [{ url: "https://www.cdc.gov/cap", title: "CDC", site: "CDC", text: "Amoxicillin 500 mg three times daily for 5 days." }], { pack: "maik-lite", neopulse: true });
+  assert.equal(r.polished, false);
+  assert.match(r.text, /too hot/);
+  L.noteHeat({ thermalEnd: "nominal" });
+});
