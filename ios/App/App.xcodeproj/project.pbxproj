@@ -28,6 +28,11 @@
 		5D3F0A122E9F000100A0B0C1 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3F0A112E9F000100A0B0C1 /* MainViewController.swift */; };
 		5D3F0A142E9F000100A0B0C1 /* NfcPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3F0A132E9F000100A0B0C1 /* NfcPlugin.swift */; };
 		5D3F0A162E9F000100A0B0C1 /* PencilPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3F0A152E9F000100A0B0C1 /* PencilPlugin.swift */; };
+		5D3F0A182E9F000100A0B0C1 /* StudyStrokeCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3F0A172E9F000100A0B0C1 /* StudyStrokeCodec.swift */; };
+		5D3F0A1A2E9F000100A0B0C1 /* StudyPaperDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3F0A192E9F000100A0B0C1 /* StudyPaperDocument.swift */; };
+		5D3F0A1C2E9F000100A0B0C1 /* StudyToolbarViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3F0A1B2E9F000100A0B0C1 /* StudyToolbarViews.swift */; };
+		5D3F0A1E2E9F000100A0B0C1 /* StudyEditorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3F0A1D2E9F000100A0B0C1 /* StudyEditorViewController.swift */; };
+		5D3F0A202E9F000100A0B0C1 /* StudyEditorPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D3F0A1F2E9F000100A0B0C1 /* StudyEditorPlugin.swift */; };
 		504EC30D1FED79650016851F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30B1FED79650016851F /* Main.storyboard */; };
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
@@ -209,6 +214,11 @@
 		5D3F0A112E9F000100A0B0C1 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		5D3F0A132E9F000100A0B0C1 /* NfcPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NfcPlugin.swift; sourceTree = "<group>"; };
 		5D3F0A152E9F000100A0B0C1 /* PencilPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PencilPlugin.swift; sourceTree = "<group>"; };
+		5D3F0A172E9F000100A0B0C1 /* StudyStrokeCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyStrokeCodec.swift; sourceTree = "<group>"; };
+		5D3F0A192E9F000100A0B0C1 /* StudyPaperDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyPaperDocument.swift; sourceTree = "<group>"; };
+		5D3F0A1B2E9F000100A0B0C1 /* StudyToolbarViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyToolbarViews.swift; sourceTree = "<group>"; };
+		5D3F0A1D2E9F000100A0B0C1 /* StudyEditorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyEditorViewController.swift; sourceTree = "<group>"; };
+		5D3F0A1F2E9F000100A0B0C1 /* StudyEditorPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyEditorPlugin.swift; sourceTree = "<group>"; };
 		504EC30C1FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		504EC30E1FED79650016851F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -437,6 +447,11 @@
 				5D3F0A112E9F000100A0B0C1 /* MainViewController.swift */,
 				5D3F0A132E9F000100A0B0C1 /* NfcPlugin.swift */,
 				5D3F0A152E9F000100A0B0C1 /* PencilPlugin.swift */,
+				5D3F0A172E9F000100A0B0C1 /* StudyStrokeCodec.swift */,
+				5D3F0A192E9F000100A0B0C1 /* StudyPaperDocument.swift */,
+				5D3F0A1B2E9F000100A0B0C1 /* StudyToolbarViews.swift */,
+				5D3F0A1D2E9F000100A0B0C1 /* StudyEditorViewController.swift */,
+				5D3F0A1F2E9F000100A0B0C1 /* StudyEditorPlugin.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -928,6 +943,11 @@
 				5D3F0A122E9F000100A0B0C1 /* MainViewController.swift in Sources */,
 				5D3F0A142E9F000100A0B0C1 /* NfcPlugin.swift in Sources */,
 				5D3F0A162E9F000100A0B0C1 /* PencilPlugin.swift in Sources */,
+				5D3F0A182E9F000100A0B0C1 /* StudyStrokeCodec.swift in Sources */,
+				5D3F0A1A2E9F000100A0B0C1 /* StudyPaperDocument.swift in Sources */,
+				5D3F0A1C2E9F000100A0B0C1 /* StudyToolbarViews.swift in Sources */,
+				5D3F0A1E2E9F000100A0B0C1 /* StudyEditorViewController.swift in Sources */,
+				5D3F0A202E9F000100A0B0C1 /* StudyEditorPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

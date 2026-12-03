@@ -459,8 +459,8 @@ for (const dev of DEVICES) {
   }
 }
 
-/* Phase 3: pages and navigation — extra captures to .fleet-reports/study-p3 */
-const P3_DIR = join(HERE, "..", ".fleet-reports", "study-p3");
+/* Phase 3: pages and navigation — capture into OUT_DIR when a phase target is passed */
+const P3_DIR = targetArg.startsWith("study-") ? OUT_DIR : join(HERE, "..", ".fleet-reports", "study-p3");
 mkdirSync(P3_DIR, { recursive: true });
 for (const dev of DEVICES) {
   for (const theme of THEMES) {

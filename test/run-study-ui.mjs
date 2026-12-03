@@ -1197,6 +1197,58 @@ ok(true, "present: next page steps");
 await page.click('[data-act="st-present-exit"]');
 ok(await page.locator("#st5bPresent").count() === 0, "present: exit removes the stage");
 
+/* native iOS editor bridge: intercept open on iOS, persist stroke delta, and More hands off to classic view */
+await page.click('[data-act="st-back"], #stP3Top [data-act="st-p3-back"]');
+await page.waitForSelector("#stLib", { timeout: 5000 });
+await page.waitForSelector(".st-open, [data-act='st5a-open'], [data-act='st-open']", { timeout: 5000 });
+await page.evaluate(() => {
+  window.__nativeOpenPayload = null;
+  window.__nativeListeners = {};
+  window.Capacitor = {
+    getPlatform: () => "ios",
+    Plugins: {
+      StudyEditor: {
+        open: async (payload) => { window.__nativeOpenPayload = payload; return { opened: true, pageCount: payload.pages.length }; },
+        addListener: (name, fn) => {
+          window.__nativeListeners[name] = window.__nativeListeners[name] || [];
+          window.__nativeListeners[name].push(fn);
+          return { remove: () => { window.__nativeListeners[name] = []; } };
+        }
+      }
+    }
+  };
+});
+await page.evaluate(() => {
+  const card = document.querySelector(".st-open, [data-act='st5a-open'], [data-act='st-open']");
+  const withId = card.closest("[data-id]") || card;
+  window.__nativeTargetDocId = withId.getAttribute("data-id");
+});
+await page.click(".st-open, [data-act='st5a-open'], [data-act='st-open']");
+await page.waitForFunction(() => !!window.__nativeOpenPayload, null, { timeout: 5000 });
+ok(await page.evaluate(() => window.__nativeOpenPayload.docId === window.__nativeTargetDocId && !document.querySelector("#stPages")), "native bridge: opens StudyEditor on iOS without pushing classic viewer");
+await page.evaluate(() => {
+  const id = window.__nativeTargetDocId;
+  window.__nativeListeners.strokes.forEach(fn => fn({
+    docId: id,
+    action: "stroke",
+    put: [{ id: "native_ui_s1", doc: id, page: 1, tool: "pen", color: "#c9a227", w: 0.004, pts: [[0.2, 0.2, 0.5], [0.5, 0.5, 0.6]], gone: false, t: Date.now() }],
+    gone: []
+  }));
+});
+await page.waitForTimeout(150);
+ok(await page.evaluate(async () => {
+  const list = await STUDY._strokesOf(window.__nativeTargetDocId);
+  return list.some(s => s.id === "native_ui_s1" && s.color === "#c9a227" && !s.gone);
+}), "native bridge: emitted stroke is immediately stored in IndexedDB");
+await page.evaluate(() => {
+  const id = window.__nativeTargetDocId;
+  window.__nativeListeners.closed.forEach(fn => fn({ docId: id, reason: "more", page: 2, pencilSeen: false }));
+});
+await page.waitForSelector("#stPages", { timeout: 5000 });
+await page.waitForFunction(() => !!STUDY._state() && STUDY._state().id === window.__nativeTargetDocId, null, { timeout: 5000 });
+ok(await page.evaluate(() => !!STUDY._state() && STUDY._state().id === window.__nativeTargetDocId && document.querySelectorAll("#stPages .st-pg").length >= 1), "native bridge: 'more' close hands off to classic editor at target document");
+await page.evaluate(() => { delete window.Capacitor; });
+
 ok(errors.length === 0, "no uncaught page error " + errors.join("|"));
 
 await browser.close(); if (serveProc) serveProc.kill();
