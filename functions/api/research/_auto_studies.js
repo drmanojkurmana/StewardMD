@@ -726,11 +726,12 @@ function labelOf(authors, year, title, pmid) {
   if (pmid) return ("PMID " + pmid).slice(0, 240);
   return String(title || "Study").slice(0, 240);
 }
-function citationOf(pmid, doi) {
+function citationOf(pmid, doi, title) {
   const parts = [];
   if (pmid) parts.push("PMID " + pmid);
   if (doi) parts.push("DOI " + doi);
-  return (parts.join(". ") || "Record").slice(0, 500);
+  /* A PDF-only study has no PMID or DOI: cite its own title, never a bare "Record". */
+  return (parts.join(". ") || String(title || "").trim() || "Untitled study").slice(0, 500);
 }
 function locationString(loc) {
   if (typeof loc === "string") return loc.trim().slice(0, 200);
@@ -863,13 +864,17 @@ async function oaSnippets(raw, words, config) {
   return snippetsFromXml(xml, words);
 }
 
-function aiRowOk(parsed, measure, snippets) {
+const GENERIC_OUTCOME = new Set(["primary", "secondary", "main", "outcome", "outcomes", "endpoint", "endpoints"]);
+function aiRowOk(parsed, measure, snippets, words) {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
   if (parsed.measure !== measure) return null;
   if (parsed.format !== "counts" && parsed.format !== "estimate") return null;
   const quote = typeof parsed.quote === "string" ? parsed.quote.trim() : "";
   if (!quote || quote.length > 2000) return null;
   if (snippets.indexOf(quote) < 0) return null;
+  /* The quote must name the requested outcome, so a baseline or secondary-outcome row is not saved. */
+  const specific = (words || []).filter((w) => !GENERIC_OUTCOME.has(w));
+  if (specific.length && !sentenceMatches(quote, specific)) return null;
   if (parsed.confidence !== undefined) {
     const c = parsed.confidence;
     if (typeof c !== "number" || c < 0 || c > 1) return null;
@@ -930,7 +935,7 @@ async function insertStudy(db, api, uid, projectId, measure, packed, method) {
   const table = /^table\b/i.test(location) ? location.slice(0, 200) : "";
   const locator = {
     kind: "manual",
-    citation: packed.citation || citationOf(packed.pmid, packed.doi),
+    citation: packed.citation || citationOf(packed.pmid, packed.doi, packed.title),
     page: "",
     section: table ? "" : location.slice(0, 200),
     table,
@@ -1175,7 +1180,7 @@ export async function autoAddStudies(ctx, projectId, body) {
         results.push(failedItem("The AI service could not complete this request. Try again."));
         continue;
       }
-      parsed = aiRowOk(extractJson(out.text), measure, kept);
+      parsed = aiRowOk(extractJson(out.text), measure, kept, words);
       method = "ai";
       totalCostInr += Number(out.costInr) || 0;
       totalCostMt += Number(out.costMt) || 0;
@@ -1187,7 +1192,7 @@ export async function autoAddStudies(ctx, projectId, body) {
     const packed = Object.assign({}, parsed, {
       pmid: loaded.pmid, doi: loaded.doi, title: loaded.title,
       label: labelOf(loaded.authors, loaded.year, loaded.title, loaded.pmid),
-      citation: citationOf(loaded.pmid, loaded.doi),
+      citation: citationOf(loaded.pmid, loaded.doi, loaded.title),
       method,
       countsChecked: true,
     });

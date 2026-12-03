@@ -920,7 +920,9 @@
     if (!hasDecl) {
       var lockHash = man.provenance && man.provenance.protocolHash ? String(man.provenance.protocolHash).slice(0, 12) : "";
       var dLines = [
-        "Ethics approval and protocol: This review synthesises aggregate data from published studies; no new human participant data were collected" + (lockHash ? " (locked protocol hash " + lockHash + ")." : "."),
+        isSrProjectForPo(proj)
+          ? "Ethics approval and protocol: This review synthesises aggregate data from published studies; no new human participant data were collected" + (lockHash ? " (locked protocol hash " + lockHash + ")." : ".")
+          : "Ethics approval: [Author: state Institutional Ethics Committee approval or waiver, with reference number and date.]",
         "Funding: [Author: insert funding source or state no external funding received.]",
         "Competing interests: [Author: declare any competing interests or state none declared.]",
         "Data availability: All extracted study data, risk-of-bias judgments, and statistical synthesis files are stored in the study repository.",
@@ -2814,18 +2816,18 @@
               var dLines = [];
               var iec = meta.iec || {};
               var pc = meta.pubconsent || {};
-              var iecStatus = iec.status ? String(iec.status) : "waived";
-              var iecLine = "Ethics approval: Institutional Ethics Committee (" + iecStatus +
-                (iec.reference ? (", reference " + iec.reference) : "") +
-                (iec.date ? (", dated " + iec.date) : "") + ").";
-              dLines.push(iecLine);
+              /* Only state what the author recorded; anything else stays an [Author: ...] prompt. */
+              dLines.push(iec.status
+                ? ("Ethics approval: Institutional Ethics Committee (" + String(iec.status) +
+                  (iec.reference ? (", reference " + iec.reference) : "") +
+                  (iec.date ? (", dated " + iec.date) : "") + ").")
+                : "Ethics approval: [Author: state Institutional Ethics Committee approval or waiver, with reference number and date.]");
               var noun = isSeries ? "case series" : "case report";
-              var pcLine = pc.confirmedDate
+              dLines.push(pc.confirmedDate
                 ? ("Consent for publication: Written informed consent was obtained from the " + (isSeries ? "patients" : "patient") + " for publication of this " + noun + " and any accompanying images (confirmed " + pc.confirmedDate + ").")
-                : ("Consent for publication: Written informed consent was obtained from the " + (isSeries ? "patients" : "patient") + " for publication of this " + noun + " and any accompanying images.");
-              dLines.push(pcLine);
-              dLines.push("Funding: No external funding was received for this work.");
-              dLines.push("Competing interests: The authors declare no competing interests.");
+                : "Consent for publication: [Author: confirm written informed consent for publication was obtained from the " + (isSeries ? "patients" : "patient") + ", and the date.]");
+              dLines.push("Funding: [Author: insert funding source or state no external funding received.]");
+              dLines.push("Competing interests: [Author: declare any competing interests or state none declared.]");
               dLines.push("Data availability: All de-identified clinical data supporting this " + noun + " are included within the article.");
               dLines.push("Authors' contributions: [Author: insert CRediT author contributions after listing author names and affiliations.]");
               var declText = dLines.join("\n\n");

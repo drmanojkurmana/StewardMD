@@ -343,7 +343,7 @@ describe("Bug H route: auto-add studies scans user fields only", () => {
       }
       return JSON.stringify({
         measure: "RR", format: "counts", events1: 15, total1: 100, events2: 30, total2: 100,
-        quote: "Group A had 15 events. Group B had 30 events. Totals were 100 and 100.",
+        quote: "Group A had 15 events. Group B had 30 events. Totals were 100 and 100. Sepsis survival was recorded.",
         location: "abstract", confidence: 0.85,
       });
     };
