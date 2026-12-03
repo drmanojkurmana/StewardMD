@@ -37,18 +37,47 @@
     s.recents = [color].concat((s.recents || []).filter(function (c) { return c.toLowerCase() !== color.toLowerCase(); })).slice(0, 5);
     return s;
   }
+  function hostObj() {
+    if (G && (G.STUDY_CORE || G.document || G.location)) return G;
+    return typeof globalThis !== "undefined" ? globalThis : G;
+  }
+  function forceJsCore() {
+    try {
+      var H = hostObj();
+      if (H && H.location && H.location.search) {
+        var m = String(H.location.search).match(/[?&]studycore=([^&]+)/);
+        if (m != null) return m[1] === "0" || m[1] === "off" || m[1] === "false";
+      }
+    } catch (e) {}
+    return false;
+  }
+  function useCore(fn) {
+    var H = hostObj();
+    return !forceJsCore() && !!(H && H.STUDY_CORE && H.STUDY_CORE.ok && typeof H.STUDY_CORE[fn] === "function");
+  }
+  function callCore(fn) {
+    return hostObj().STUDY_CORE;
+  }
   // 1.4 pressure: sens 0..1. factor 1 at nominal pressure 0.5; at 100% hard press (p=1) doubles, light (p=0) tends to 0.
-  function widthFactor(pressure, sens) {
+  function widthFactorJs(pressure, sens) {
     var p = (pressure == null || typeof pressure !== "number" || isNaN(pressure)) ? 0.5 : clamp(pressure, 0, 1);
     var s = clamp(sens == null ? 0.5 : sens, 0, 1);
     return Math.max(0.08, 1 + s * (p - 0.5) * 2);
   }
-  function effPressure(pressure, sens) {
+  function widthFactor(pressure, sens) {
+    if (useCore("widthFactor")) { try { return callCore().widthFactor(pressure, sens); } catch (e) {} }
+    return widthFactorJs(pressure, sens);
+  }
+  function effPressureJs(pressure, sens) {
     var p = (pressure == null || typeof pressure !== "number" || isNaN(pressure)) ? 0.5 : clamp(pressure, 0, 1);
     return 0.5 + (p - 0.5) * clamp(sens == null ? 0.5 : sens, 0, 1);
   }
+  function effPressure(pressure, sens) {
+    if (useCore("effPressure")) { try { return callCore().effPressure(pressure, sens); } catch (e) {} }
+    return effPressureJs(pressure, sens);
+  }
   // Per-point radius multiplier: fountain = pressure taper at both ends, brush = heavier taper, ball = even.
-  function pointScale(style, ep, t, tip) {
+  function pointScaleJs(style, ep, t, tip) {
     var taper;
     if (style === "ball") return 0.55 + 0.45 * (0.5 + ep * 0.6);
     var end = Math.min(t, 1 - t);
@@ -57,20 +86,28 @@
     taper = clamp(end * (3 + sharp * 9), 0.05 + (1 - sharp) * 0.3, 1);
     return taper * (0.3 + 1.05 * ep);
   }
-  function strokeWidths(pts, opts, W) {
+  function pointScale(style, ep, t, tip) {
+    if (useCore("pointScale")) { try { return callCore().pointScale(style, ep, t, tip); } catch (e) {} }
+    return pointScaleJs(style, ep, t, tip);
+  }
+  function strokeWidthsJs(pts, opts, W) {
     opts = opts || {}; var out = [], i, n = pts.length;
     for (i = 0; i < n; i++) {
       var t = n <= 1 ? 0.5 : i / (n - 1);
-      var ep = effPressure(pts[i][2], opts.sens);
-      var base = (opts.w || 0.0032) * W * widthFactor(pts[i][2], opts.sens);
-      out.push(Math.max(0.15, base * pointScale(opts.style || "ball", ep, t, opts.tip) * 0.5));
+      var ep = effPressureJs(pts[i][2], opts.sens);
+      var base = (opts.w || 0.0032) * W * widthFactorJs(pts[i][2], opts.sens);
+      out.push(Math.max(0.15, base * pointScaleJs(opts.style || "ball", ep, t, opts.tip) * 0.5));
     }
     return out;
+  }
+  function strokeWidths(pts, opts, W) {
+    if (useCore("strokeWidths")) { try { return callCore().strokeWidths(pts, opts, W); } catch (e) {} }
+    return strokeWidthsJs(pts, opts, W);
   }
   // Variable-width outline (perfect-freehand style, written here): left/right offsets along normals, smoothed.
   /* Points no further apart than `step` px (x, y and pressure interpolated). Sparse input (a mouse, a trackpad, a fast
      flick) otherwise loses its corners to the outline smoothing: a zigzag drew as a trapezoid. Capped at 4,000. */
-  function densify(pts, W, H, step) {
+  function densifyJs(pts, W, H, step) {
     if (!pts || pts.length < 2) return pts;
     var i, len = 0;
     for (i = 1; i < pts.length; i++) len += Math.sqrt(Math.pow((pts[i][0] - pts[i - 1][0]) * W, 2) + Math.pow((pts[i][1] - pts[i - 1][1]) * H, 2));
@@ -84,10 +121,14 @@
     }
     return out;
   }
-  function outline(pts, opts, W, H) {
+  function densify(pts, W, H, step) {
+    if (useCore("densify")) { try { return callCore().densify(pts, W, H, step); } catch (e) {} }
+    return densifyJs(pts, W, H, step);
+  }
+  function outlineJs(pts, opts, W, H) {
     if (!pts || !pts.length) return [];
-    pts = densify(pts, W, H, 2);
-    var radii = strokeWidths(pts, opts, W), left = [], right = [], i;
+    pts = densifyJs(pts, W, H, 2);
+    var radii = strokeWidthsJs(pts, opts, W), left = [], right = [], i;
     var px = pts.map(function (p) { return [p[0] * W, p[1] * H]; });
     if (px.length === 1) {
       var r = radii[0], cx = px[0][0], cy = px[0][1], dot = [];
@@ -109,9 +150,61 @@
     };
     return smooth(left).concat(smooth(right).reverse());
   }
+  function outline(pts, opts, W, H) {
+    if (useCore("outline")) { try { return callCore().outline(pts, opts, W, H); } catch (e) {} }
+    return outlineJs(pts, opts, W, H);
+  }
   function distPtSeg(px, py, ax, ay, bx, by) {
     var dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? ((px - ax) * dx + (py - ay) * dy) / l : 0;
     t = clamp(t, 0, 1); var cx = ax + t * dx - px, cy = ay + t * dy - py; return Math.sqrt(cx * cx + cy * cy);
+  }
+  function segCross(a1, a2, b1, b2) {
+    function o(p, q, r) { var v = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); return v > 0 ? 1 : v < 0 ? -1 : 0; }
+    function on(p, q, r) { return q[0] <= Math.max(p[0], r[0]) && q[0] >= Math.min(p[0], r[0]) && q[1] <= Math.max(p[1], r[1]) && q[1] >= Math.min(p[1], r[1]); }
+    var o1 = o(a1, a2, b1), o2 = o(a1, a2, b2), o3 = o(b1, b2, a1), o4 = o(b1, b2, a2);
+    if (o1 !== o2 && o3 !== o4) return true;
+    return (o1 === 0 && on(a1, b1, a2)) || (o2 === 0 && on(a1, b2, a2)) || (o3 === 0 && on(b1, a1, b2)) || (o4 === 0 && on(b1, a2, b2));
+  }
+  function eraseHitsJs(strokes, target, rad, W, H) {
+    if (!strokes || !strokes.length) return [];
+    if (typeof target === "number" && typeof rad === "number") {
+      target = [target, rad]; rad = W; W = H; H = arguments[5];
+    }
+    var isSeg = Array.isArray(target) && Array.isArray(target[0]);
+    var out = [], si, i;
+    for (si = 0; si < strokes.length; si++) {
+      var st = strokes[si];
+      if (!st || st.gone || !st.pts || !st.pts.length) continue;
+      var half = ((st.w || 0) * W) / 2, eff = rad + half, touches = false;
+      if (!isSeg) {
+        var cx = target[0], cy = target[1];
+        for (i = 0; i < st.pts.length; i++) { var dx = (st.pts[i][0] - cx) * W, dy = (st.pts[i][1] - cy) * H; if (dx * dx + dy * dy <= eff * eff) { touches = true; break; } }
+        if (!touches) for (i = 1; i < st.pts.length; i++) { if (distPtSeg(cx * W, cy * H, st.pts[i - 1][0] * W, st.pts[i - 1][1] * H, st.pts[i][0] * W, st.pts[i][1] * H) <= eff) { touches = true; break; } }
+      } else {
+        var A = [target[0][0] * W, target[0][1] * H], B = [target[1][0] * W, target[1][1] * H];
+        for (i = 0; i < st.pts.length; i++) { if (distPtSeg(st.pts[i][0] * W, st.pts[i][1] * H, A[0], A[1], B[0], B[1]) <= eff) { touches = true; break; } }
+        if (!touches) for (i = 1; i < st.pts.length; i++) {
+          var s0 = [st.pts[i - 1][0] * W, st.pts[i - 1][1] * H], s1 = [st.pts[i][0] * W, st.pts[i][1] * H];
+          if (distPtSeg(A[0], A[1], s0[0], s0[1], s1[0], s1[1]) <= eff || distPtSeg(B[0], B[1], s0[0], s0[1], s1[0], s1[1]) <= eff || segCross(A, B, s0, s1)) { touches = true; break; }
+        }
+      }
+      if (touches && st.id != null) out.push(st.id);
+    }
+    return out;
+  }
+  function eraseHits(strokes, target, rad, W, H) {
+    if (useCore("eraseHits")) {
+      try {
+        if (typeof target === "number" && typeof rad === "number") {
+          return callCore().eraseHits(strokes, [target, rad], W, H, arguments[5]);
+        }
+        return callCore().eraseHits(strokes, target, rad, W, H);
+      } catch (e) {}
+    }
+    if (typeof target === "number" && typeof rad === "number") {
+      return eraseHitsJs(strokes, [target, rad], W, H, arguments[5]);
+    }
+    return eraseHitsJs(strokes, target, rad, W, H);
   }
   // Kept sub-polylines after a circular eraser at (cx,cy) radius rad (all in 0..1, distances scaled by W,H).
   function splitPts(pts, cx, cy, rad, W, H) {
@@ -145,7 +238,7 @@
   function isStraightSnap(heldMs) { return heldMs >= 500; }
   /* Hold-to-straighten recogniser (pts in 0..1 page space, W/H page size in px).
      Open stroke -> straight line; closed stroke -> rectangle or ellipse; scribbles -> null (keep freehand). */
-  function recognizeShape(pts, W, H) {
+  function recognizeShapeJs(pts, W, H) {
     if (!pts || pts.length < 3) return null;
     var px = pts.map(function (p) { return [p[0] * W, p[1] * H]; }), i, len = 0;
     for (i = 1; i < px.length; i++) len += Math.sqrt(Math.pow(px[i][0] - px[i - 1][0], 2) + Math.pow(px[i][1] - px[i - 1][1], 2));
@@ -170,6 +263,10 @@
     var el = []; for (i = 0; i <= 48; i++) { var t = i / 48 * Math.PI * 2; el.push(toRel(cx + Math.cos(t) * rx, cy + Math.sin(t) * ry)); }
     return { kind: "ellipse", pts: el };
   }
+  function recognizeShape(pts, W, H) {
+    if (useCore("recognizeShape")) { try { return callCore().recognizeShape(pts, W, H); } catch (e) {} }
+    return recognizeShapeJs(pts, W, H);
+  }
   // Palm rejection / finger policy. Returns "draw" | "pan" | "ignore".
   function pointerAction(e, st, isPenActive) {
     if (!e || e.isPrimary === false) return "ignore";
@@ -184,7 +281,7 @@
   }
   function toolSettings(s, tool) { return tool === "hl" ? s.hl : s.pen; }
   function activeWidth(s, tool) { var t = toolSettings(s, tool); return t.widths[t.wi] || t.widths[1]; }
-  var PURE = { PEN_COLORS: PEN_COLORS, HL_COLORS: HL_COLORS, ERASER_RADII: ERASER_RADII, defaults: defaults, mergeSettings: mergeSettings, loadSettings: loadSettings, saveSettings: saveSettings, validHex: validHex, addRecent: addRecent, widthFactor: widthFactor, effPressure: effPressure, pointScale: pointScale, strokeWidths: strokeWidths, densify: densify, outline: outline, splitPts: splitPts, snapStraight: snapStraight, isStraightSnap: isStraightSnap, recognizeShape: recognizeShape, pointerAction: pointerAction, activeWidth: activeWidth, distPtSeg: distPtSeg, clamp: clamp };
+  var PURE = { PEN_COLORS: PEN_COLORS, HL_COLORS: HL_COLORS, ERASER_RADII: ERASER_RADII, defaults: defaults, mergeSettings: mergeSettings, loadSettings: loadSettings, saveSettings: saveSettings, validHex: validHex, addRecent: addRecent, widthFactor: widthFactor, effPressure: effPressure, pointScale: pointScale, strokeWidths: strokeWidths, densify: densify, outline: outline, splitPts: splitPts, snapStraight: snapStraight, isStraightSnap: isStraightSnap, recognizeShape: recognizeShape, eraseHits: eraseHits, pointerAction: pointerAction, activeWidth: activeWidth, distPtSeg: distPtSeg, clamp: clamp };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
   G.STUDY_INK_PURE = PURE;
 
@@ -441,12 +538,11 @@
       var targets = V.strokes.filter(function (st) { return st.page === api.pid(n) && !st.gone && eraseOrig.indexOf(st.id) === -1 && erasedWhole.indexOf(st.id) === -1 && erasePieces.indexOf(st) === -1 && (!s.eraser.hlOnly || st.tool === "hl"); });
       // include already-split pieces created in this gesture
       targets = targets.concat(erasePieces.filter(function (st) { return !st.gone; }));
+      var hitIds = eraseHits(targets, a, rad, W, H), hitMap = {};
+      for (var hi = 0; hi < hitIds.length; hi++) hitMap[hitIds[hi]] = 1;
       targets.forEach(function (st) {
+        if (!hitMap[st.id]) return;
         var half = (st.w * W) / 2, eff = rad + half;
-        var touches = false, i;
-        for (i = 0; i < st.pts.length; i++) { var dx = (st.pts[i][0] - a[0]) * W, dy = (st.pts[i][1] - a[1]) * H; if (dx * dx + dy * dy <= eff * eff) { touches = true; break; } }
-        if (!touches) for (i = 1; i < st.pts.length; i++) { if (distPtSeg(a[0] * W, a[1] * H, st.pts[i - 1][0] * W, st.pts[i - 1][1] * H, st.pts[i][0] * W, st.pts[i][1] * H) <= eff) { touches = true; break; } }
-        if (!touches) return;
         changed = true; eraseTouched = true;
         if (s.eraser.mode === "stroke") {
           st.gone = true; if (erasePieces.indexOf(st) !== -1) { /* piece removed whole */ } else erasedWhole.push(st.id); api.putStroke(st); return;
