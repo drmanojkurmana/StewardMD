@@ -146,7 +146,7 @@ import { answerCacheKey, getCachedAnswer, putCachedAnswer, getRuntimeCfg as getM
 import { finishAnalysis, betterAttempt, dropRepeatedLead, looksCutOff } from "../../_maik_finish.js";   // why an answer stopped; a Know more that restates the lead (2026-10-10)
 import { scrubMetaTalk, metaTalkStream } from "../../_maik_metatalk.js";   // no "the passage you sent" talk (2026-09-26)
 import { applyConnectContext, maikWiringOn } from "../../_connect/maik-bridge/hook.js"; // Connect Track D (smd_connect_maik, default OFF)
-import { tinyfishSearch, tinyfishFetch, isTrustedUrl, cleanWebText, detectRecencyMinutes, isJunkWebPage, formatWebDate, rankTrustedResults, shapeWebSearchQuery, expandClinicalAbbr, pageOnTopic } from "../../_search.js";
+import { tinyfishSearch, tinyfishFetch, isTrustedUrl, cleanWebText, detectRecencyMinutes, isJunkWebPage, formatWebDate, rankTrustedResults, shapeWebSearchQuery, expandClinicalAbbr, pageOnTopic, caseQuestionFirst } from "../../_search.js";
 import { findFigures } from "../../_figures.js";
 import { stripIdentifiers } from "../../_deid.js";
 import { assessmentExtractPrompt, sanitizeAssessmentFields } from "./_assessment-extract.js";
@@ -2530,14 +2530,16 @@ export async function onRequest(context) {
             a: stripIdentifiers((t && (t.a || t.answer)) || "")
           };
         });
+        // A long case question leads with its markers and its ask, not the age and history (see caseQuestionFirst).
+        const askQ = body.topic ? searchQ : caseQuestionFirst(searchQ);
         const snippetQ = expandClinicalAbbr(body.topic
           ? searchQ
-          : stripIdentifiers(researchTopic(searchQ, cleanHistory)));
+          : stripIdentifiers(researchTopic(askQ, cleanHistory)));
         const recencyMinutes = detectRecencyMinutes(qRaw);
         const shapedQ = snippetQ ? shapeWebSearchQuery(snippetQ, qRaw) : "";
         // What the fetched pages must be ABOUT: the question's condition words, abbreviations spelled out.
         const topicQ = expandClinicalAbbr(snippetQ + " " + qRaw);
-        const selectQ = shapedQ && shapedQ !== searchQ ? (searchQ + " " + shapedQ) : (shapedQ || snippetQ || searchQ);
+        const selectQ = shapedQ && shapedQ !== askQ ? (askQ + " " + shapedQ) : (shapedQ || snippetQ || askQ);
         let raw = [];
         try { raw = shapedQ ? await tinyfishSearch(env, shapedQ, { recencyMinutes }) : []; } catch (e) { raw = []; }
         const sources = raw.map(function (r) {
