@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>onboard-v2 story fixture</title>
+<style>body{margin:0;font-family:sans-serif}</style>
+<script>
+/* Test fixture for test/run-onboard-v2-ui.mjs: the real onboard-v2.js and pro-paywall.js, with the
+   account, billing, analytics and antibiogram stubbed so every branch can be driven. No network. */
+window.__EV = []; window.__SAVES = []; window.__STATUS = { pro: false, trial: false, reason: "unverified", phoneVerified: true };
+window.__PROOF = { kind: "none" };
+window.SMD_API_BASE = "";
+window.SMD_AUTH = { currentUser: { uid: "u1", getIdToken: function () { return Promise.resolve("tok"); } } };
+window.SMD_PRO = { sync: function () { return Promise.resolve(); } };
+window.SMD_PRO_NOTICE = { reason: function () { return window.__NOTICE_REASON || null; }, show: function (f) { window.__noticeShown = f || 1; } };
+window.SMD_VERIFY = { openPanel: function () { window.__verifyOpened = 1; } };
+window.SMD_enableNativePush = function () { window.__pushAsked = 1; return Promise.resolve(window.__PUSH_GRANT !== false); };
+window.SMD_PROFILE_SETUP = { SPECIALITIES: ["Internal Medicine", "General Surgery", "Paediatrics", "Other"] };
+var src = function (id, state, region, year) { return { id: id, state: state, region: region, year: year }; };
+var row = function (s, set, n, pct) { return { src: s, spec: "urine", set: set, org: "ecoli", n: n, derived: false, cells: { nitrofurantoin: { s: pct, act: "keep", nt: n }, ceftriaxone: { s: Math.max(5, pct - 45), act: "keep", nt: n }, piptazo: { s: pct - 8, act: "keep", nt: n }, meropenem: { s: Math.min(98, pct + 12), act: "keep", nt: n } } }; };
+window.__HAP = []; window.SMD_HAPTICS = { selection: function () { window.__HAP.push("selection"); }, light: function () { window.__HAP.push("light"); }, medium: function () { window.__HAP.push("medium"); }, heavy: function () { window.__HAP.push("heavy"); }, success: function () { window.__HAP.push("success"); }, warning: function () { window.__HAP.push("warning"); } };
+window.SMD_SAFETY = { renalDoseFor: function (k, label, cc) { if (/Piperacillin/.test(label)) return cc < 20 ? { dose: "2.25 g IV every 8 hours", note: "", draft: false } : cc <= 40 ? { dose: "2.25 g IV every 6 hours", note: "", draft: false } : { noChange: true, draft: false }; if (/Meropenem/.test(label)) return { dose: "DRAFT", draft: true }; return null; } };
+window.ABG_STORE = {
+  load: function () { return Promise.resolve(); }, loaded: function () { return true; },
+  scopes: function () { return [{ id: "india" }, { id: "region:south" }, { id: "region:north" }]; },
+  data: function () { return { rows: [row(src("T1", "Telangana", "south", 2023), "all", 1000, 80), row(src("T2", "Telangana", "south", 2024), "opd", 240, 85),
+    row(src("K1", "Kerala", "south", 2022), "all", 900, 70), row(src("D1", "Delhi", "north", 2025), "all", 3000, 60)] }; }
+};
+var PLANS = { plans: { monthly: { months: 1, amount: 59900 }, annual: { months: 12, amount: 499900 }, tiers: {
+  student: { months: 1, amount: 19900, annual: 199900, regular: 39900, label: "Trainee", requiresVerify: true },
+  coresident: { months: 1, amount: 29900, annual: 299900, regular: 99900, seats: 2, label: "Co-Resident" },
+  pro: { months: 1, amount: 59900, annual: 499900, regular: 99900, label: "Pro", popular: true },
+  physician: { months: 1, amount: 149900, annual: 1499900, regular: 349900, label: "Physician" },
+  physicianpro: { months: 1, amount: 249900, annual: 2499900, regular: 499900, label: "Physician Pro", premium: true } },
+  addons: {}, tokens: {}, packs: {} }, allowances: { unit: "MaiK Tokens", free: { month: 5000, needs: "phone" }, pro: { month: 300000, day: 20000 }, physician: { month: 300000, day: 20000 } } };
+window.fetch = function (url, o) {
+  url = String(url); var body = o && o.body ? JSON.parse(o.body) : null, out = {};
+  if (url.indexOf("/api/analytics") > -1) { window.__EV.push([body.event, body.d || {}]); out = { ok: true }; }
+  else if (url.indexOf("/api/onboarding/arm") > -1) out = { arm: "b" };
+  else if (url.indexOf("/api/onboarding/save") > -1) { window.__SAVES.push(body); out = window.__SAVE_FAIL ? null : { ok: true }; }
+  else if (url.indexOf("/api/onboarding/proof") > -1) out = window.__PROOF;
+  else if (url.indexOf("/api/auth/my-profile") > -1) out = { ok: true, profile: window.__PROFILE || {} };
+  else if (url.indexOf("/api/billing/status") > -1) out = window.__STATUS;
+  else if (url.indexOf("/api/billing/plans") > -1) out = PLANS;
+  var status = (url.indexOf("/api/onboarding/save") > -1 && window.__SAVE_FAIL) ? 503 : 200;
+  return new Promise(function (res) { setTimeout(function () { res({ status: status, ok: status === 200, clone: function () { return this; }, json: function () { return Promise.resolve(out); } }); }, 20); });
+};
+</script>
+<script src="/onboard-story.js"></script>
+<script src="/onboard-v2.js"></script>
+<script src="/onboard-case.js"></script>
+<script src="/pro-paywall.js"></script>
+</head><body></body></html>

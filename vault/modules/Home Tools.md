@@ -58,3 +58,7 @@ list; `home.js` `homeToolsSectionMarkup` renders the tabs.
   at the row's end, and **All tools** is a text button beside the "Clinical tools" heading (on iPad directly above the
   selector). The Try card has no eyebrow label: its heading is the action ("Try Insulin", button "Open Insulin").
   The "New" tag is a small square-cornered label. At 390 px the five tabs fit; longer branch names scroll with a fade.
+
+
+## Pinned from onboarding (2026-12-04)
+`window.SMD_HOME_PIN(act)` in `home.js` makes a tool visible and moves it first in `smd_home_tools_order`, then re-renders `#rnavToolsGrid`. Refuses unknown, ineligible or role-locked tools. Onboarding v2 calls it once per account (`smd_ob2_pinned:<uid>`) with the tool for the chosen job (`onboard-v2.js PIN_FOR_JOB`). Test: `test/run-home-pin-ui.mjs`.

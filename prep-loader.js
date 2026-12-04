@@ -8,7 +8,7 @@
    no flag of its own: a module shows its Lesson row only when prep/lessons/v1/index.json lists it. prep-plan.js
    (onboarding, readiness, today's plan) and prep-flash.js (module flashcards) have no flag of their own either.
    prep-sync.js (opt-in encrypted sync), prep-nudges.js (smart study nudges, optional) and prep-native.js (reminder,
-   widget, Live Activity) load with them. prep-pro.js (free tier gates, pricing; flag smd_prep_pro_enforce, default OFF) and prep-social.js are optional: a
+   widget, Live Activity) load with them. prep-pro.js (free tier gates, pricing; flag smd_prep_pro_enforce, default ON) and prep-social.js are optional: a
    404 skips them. prep-motion.js (springs, ring draw, haptics on answers and finishes; vendor/motion/motion.js fetched on
    first open) is optional too: without it every screen shows its final state through prep.css. prep-viewer.js is the one
    full-screen image viewer (pinch, pan, double tap, swipe down); optional so an older build falls back to the in-screen zoom.

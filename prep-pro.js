@@ -1,8 +1,8 @@
 /* PrepNucleus Pro: the free "taste" tier gates, the limit sheet and the pricing screen. window.PrepPro. ES5.
    Decision: vault/decisions/Decisions.md "PrepNucleus pricing, free tier and social" (2026-10-06).
 
-   Flag smd_prep_pro_enforce, default OFF (owner: enforce only after a real payment test). localStorage
-   smd_prep_pro_enforce = "1" or ?prepenforce=1 turns it on, "0" off. Off: can() is always true; the only visible change
+   Flag smd_prep_pro_enforce, default ON (owner 2026-12-04: "turn it on now"; it was OFF pending a real payment
+   test). localStorage smd_prep_pro_enforce = "0" or ?prepenforce=0 turns it off, "1" on. Off: can() is always true; the only visible change
    is the "PrepNucleus Pro" row on the home screen. On and not Pro: CFG below a local day; the daily sprint (Arena runs,
    which never reach the runner's gate) stays free, and the first CFG.open modules of each subject (taxonomy order) are
    fully open. Your own deck questions (_s "deck") are never counted. Pro unlocks all.
@@ -120,7 +120,7 @@
   function ls(k, v) { try { if (v === undefined) return G.localStorage.getItem(k); G.localStorage.setItem(k, v); } catch (e) {} return null; }
   function enforce() {
     try { var q = (G.location.search.match(/[?&]prepenforce=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; } catch (e) {}
-    return ls(FLAG) === "1";
+    return ls(FLAG) !== "0";
   }
   function ent() { if (!P.ent) { try { P.ent = JSON.parse(ls(KEY_ENT) || "null"); } catch (e) { P.ent = null; } } return P.ent || {}; }
   function isPro() { var e = ent(); return !!e.active && (!e.until || e.until > Date.now()); }

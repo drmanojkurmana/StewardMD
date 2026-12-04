@@ -45,6 +45,8 @@
   /* ---------------------------------------------------------------- scope --- */
   function defaultScope() {
     try { var h = window.HOSPITAL && window.HOSPITAL.current && window.HOSPITAL.current(); if (h && h.abgScope) return h.abgScope; } catch (e) {}
+    // The region chosen in first-run setup (onboard-v2.js). ensureState() validates it, else India.
+    try { var d = localStorage.getItem("smd_abg_default_scope"); if (d && /^region:(north|south|east|west)$/.test(d)) return d; } catch (e) {}
     return "india";
   }
   var SPEC_ORDER = ["all", "nonurine", "blood", "urine", "respiratory", "pus", "deep", "sterile", "csf", "other", "stool"];

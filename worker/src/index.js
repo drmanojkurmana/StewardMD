@@ -564,6 +564,7 @@ export default {
       // daily Medical Updates crawl, then send its queued push from a fresh invocation (_updates_pushq.js)
       ctx.waitUntil(post("/api/updates/sync").then(() => post("/api/updates/push-run")));
       ctx.waitUntil(post("/api/lifecycle/run"));           // daily: Pro-upsell email for day-3 non-converters
+      ctx.waitUntil(post("/api/onboarding/jobs-run"));     // daily: onboarding v2 state count (step 4) + 14-day A/B cohort
       return;
     }
     if (event.cron === "30 3 * * *") {                     // FollowCare: daily recovery dispatcher (09:00 IST)

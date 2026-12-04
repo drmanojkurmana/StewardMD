@@ -63,6 +63,17 @@
         { id: "go", lines: ["Let's build your plan."], shape: "logo-prep", pal: "prussian", hap: "bloom", fx: "burst", cta: "Build my plan" }
       ];
     }
+    if (track === "ob2") {
+      // Onboarding v2 opener (owner 2026-12-04): a night call, then the role, then the playable case (onboard-case.js).
+      return [
+        { id: "t0312", lines: ["<em>3:12 AM.</em>", "Your phone lights up."], shape: "phone", pal: "ink", fx: "rain", hap: "scatter", hold: 2600 },
+        { id: "call", lines: ["Ward 4, bed 14.", "Fever 39.2, BP 92/58, pulse 112."], shape: "wave", pal: "ink", hap: "heartbeat", hold: 3200 },
+        { id: "bug", lines: ["Probably the urine.", "Which antibiotic, and how much?"], shape: "bug", pal: "ink", hap: "land", fx: "swirl", hold: 2800 },
+        { id: "who", lines: ["First, who is taking the call?"], shape: "logo-smd", pal: "ink", fx: "burst",
+          ask: { key: "role", opts: [["student", "MBBS student"], ["intern", "Intern"], ["resident", "PG resident"], ["consultant", "Consultant"], ["clinic", "Own clinic or OPD"]] } },
+        { id: "go", lines: ["An example patient, not a real one.", "Four decisions. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", cta: "Take the case" }
+      ];
+    }
     var n = a.patients || 25, d = n * 4;
     return [
       { id: "ward", lines: ["Every shift starts with patients.", "How many do you see on a typical day?"], shape: "ward", wardN: 40, pal: "night", fx: "rain", ask: { key: "patients", opts: [[10, "About 10"], [25, "About 25"], [50, "About 50"], [100, "100 or more"]] } },
@@ -124,7 +135,8 @@
     grey: { bg: "#0f1317", glow: "rgba(120,130,140,.12)", c: ["#7b8794", "#9aa5b1", "#2b333c"] },
     amber: { bg: "#17120a", glow: "rgba(239,192,123,.24)", c: ["#efc07b", "#f6d7a6", "#4a3d2c"] },
     teal: { bg: "#06231f", glow: "rgba(79,209,191,.26)", c: ["#e6f4f1", "#4fd1bf", "#1d4a44"] },
-    prussian: { bg: "#0f2240", glow: "rgba(239,192,123,.20)", c: ["#f5f3ee", "#efc07b", "#2a3d63"] }
+    prussian: { bg: "#0f2240", glow: "rgba(239,192,123,.20)", c: ["#f5f3ee", "#efc07b", "#2a3d63"] },
+    ink: { bg: "#0a0a0a", glow: "rgba(0,0,0,0)", c: ["#f2f2f0", "#42cdb5", "#2a2a2a"] }
   };
 
   var F = "-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif";
@@ -165,6 +177,9 @@
     "@keyframes ss-sheen{0%{left:-60%}45%,100%{left:130%}}" +
     "#smdStory :focus-visible{outline:2px solid #efc07b;outline-offset:2px}#smdStory .ss-l:focus{outline:none}" +
     "#smdStory .ss-hint{margin:0;font-size:12px;color:rgba(245,243,238,.45);pointer-events:none;transition:opacity .6s ease}" +
+    // The onboarding opener: owner palette, no glow, no sheen, no frosted glass; the fifth option spans the row.
+    "#smdStory.ss-ob2 .ss-glow,#smdStory.ss-ob2 .ss-cta::after{display:none}#smdStory.ss-ob2 .ss-opt{-webkit-backdrop-filter:none;backdrop-filter:none;background:#141414;border-color:rgba(255,255,255,.12)}" +
+    "#smdStory.ss-ob2 .ss-opt:last-child:nth-child(odd){grid-column:1/-1}#smdStory.ss-ob2 .ss-opt.on{background:#f2f2f0;color:#0a0a0a}#smdStory.ss-ob2 :focus-visible{outline-color:#42cdb5}" +
     "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
 
   var S = null; // the running story
@@ -406,7 +421,7 @@
     if (a === "skip") return end(true);
     if (a === "done") return end(false);
     if (a === "ans") {
-      var v = Number(b.getAttribute("data-v")); S.answers[S.sc.ask.key] = v;
+      var raw = b.getAttribute("data-v"), v = /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : raw; S.answers[S.sc.ask.key] = v;
       var all = S.el.querySelectorAll(".ss-opt"); for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
       b.classList.add("on"); hap("medium");
       if (S.mascot) try { S.mascot.cue("quiz", { kind: "right", n: 1 }); } catch (x) {}
@@ -469,11 +484,11 @@
   }
 
   function play(track) {
-    track = track === "prep" ? "prep" : "clinician";
+    track = track === "prep" || track === "ob2" ? track : "clinician";
     if (S) return Promise.resolve({ done: false, skipped: true, busy: true, answers: {} });
     return new Promise(function (resolve) {
       if (!D.getElementById("smdStoryCss")) { var st = D.createElement("style"); st.id = "smdStoryCss"; st.textContent = CSS; D.head.appendChild(st); }
-      var el = D.createElement("div"); el.id = "smdStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", track === "prep" ? "PrepNucleus introduction" : "StewardMD introduction");
+      var el = D.createElement("div"); el.id = "smdStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", track === "prep" ? "PrepNucleus introduction" : "StewardMD introduction"); el.className = "ss-" + track;
       el.innerHTML = '<div class="ss-glow" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>' +
         '<div class="ss-top"><div class="ss-bars" aria-hidden="true"></div><div class="ss-row"><p class="ss-hint" aria-hidden="true">Tap to continue. Hold to pause.</p><button type="button" class="ss-skip" data-ss="skip">Skip</button></div></div>' +
         '<div class="ss-text" aria-live="polite"></div><div class="ss-fill"></div><div class="ss-bot"></div>';

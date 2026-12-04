@@ -5,6 +5,12 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-04 · First-run onboarding v2 built behind a server A/B arm, OFF by default
+**Decision.** Six-step first run (`onboard-v2.js`, `/api/onboarding/*`, `functions/_onboard_v2.js`) per [[Onboarding-Conversion-v2]]. The server assigns a sticky arm by SHA-256(salt+uid) to phone-verified accounts first seen after `ONBOARD_V2_START`; `ONBOARD_V2_SPLIT` (default 0) is the share in arm B. Arm B replaces the welcome role picker; the guided tour still follows. Owner choices: registration stays required (purge unchanged, disclosed in Step 3); role-based paywall preselect in arm B only (amends 2026-09-18 only if B wins); exam users are sold PrepNucleus, but only once `smd_prep_pro_enforce` is on, otherwise Step 5 shows the plan and sells nothing; testimonials by initials only; ₹ everywhere; "Restore purchases" on Android (a server re-sync, Android buys through Razorpay, not Play); push copy states no frequency until a server cap exists.
+**Why.** Test conversion without touching anyone not enrolled: split 0 = byte-for-byte today's first run; `smd_onboard_v2="0"` forces off per device, `"1"`/`?ob2=1` forces on for testers.
+**Trade-off.** Two paywall fixes ship to everyone: a free-week user is no longer thanked as a payer ("Pro active ... Thank you!"), and Android shows Restore purchases. Spec items not built (need data or server work first): the free/Pro allowance numbers (no matrix in `/billing/plans`), home tile pinning, specialty guideline-change pushes and the 3-a-week cap, the state-count job (`ob2:statecount` KV) and the 14-day cohort job. The default antibiogram becomes the user's REGION pooled scope (no state scope exists), only when the store lists it.
+**Status.** `test/onboard-v2.test.mjs` 28/28, `test/paywall-onboard.test.mjs` 10/10, `test/run-onboard-v2-ui.mjs` 99/99 in headless Chromium. Recovery tag `pre-onboard-v2-2026-12-04`. Not live until the owner sets `ONBOARD_V2_START` + `ONBOARD_V2_SPLIT` and ships a native build/OTA.
+
 ## 2026-11-27 · ResearchMD: trials, retractions, OpenAlex and PaperOrchestra ON for all
 **Decision.** Owner turned the four research features on for every phone: app flags default ON (`!== "0"`, so "0" is a per-device off switch) and server switches `RESEARCH_TRIALS_ENABLED="1"`, `RESEARCH_PO_ENABLED="1"` in `wrangler.toml` production. The research worker now forwards `RESEARCH_GATEWAY_URL` and `RESEARCH_API_URL` to the container; without them every manuscript_draft job failed `gateway_unconfigured`.
 **Why.** Owner: ship all, AI drafting on. The app reads these flags only from localStorage, so default ON in code is the only way to reach every phone through OTA.
@@ -12689,3 +12695,16 @@ A set (PYQ paper, subject of a paper, module PYQs, NEET-SS paper, plan day) is t
 complete: a test once submitted, practice once every question is answered or timed out. A lesson is ticked when its last
 step is reached. Opening alone never ticks; a ticked set still opens and can be redone (the tick date updates). Stored
 in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mode. See [[modules/PrepNucleus]].
+
+
+## 2026-12-04 - Onboarding v2 second pass: story + case, push cap, prep enforcement ON
+- **Story**: owner chose "Particle opener + case" and "Dark cinematic". Step 0 is a 3:12 AM opener then a playable
+  example case (onboard-case.js). It uses only verified dose rules (`SMD_SAFETY.renalDoseFor`, drafts hidden) and the
+  real antibiogram pool, says "Example patient" on every beat, and grades taps without "correct/wrong answer" wording.
+- **Update pushes capped at 3 a week per device** (`UPDATES_PUSH_WEEKLY_CAP`, clamped 1 to 3), so the step 3 promise
+  "at most 3 a week" is enforced by the server, not just stated.
+- **PrepNucleus enforcement ON by default** (owner: "Turn ON now"), before a real payment test. Risk: a payment path
+  failure would lock free users out of paid content with no way to pay. Kill switch: `smd_prep_pro_enforce = "0"`.
+- **Step 4 stat narrowed** to "doctors registered with the <State> council have verified their registration", because
+  nothing records per-account app opens; the draft's "opened in the last 30 days" could not be backed.
+- **Recovery point**: commit `6df6d431` (onboarding v2 first pass) is the parent; the recovery tag push was refused (403).

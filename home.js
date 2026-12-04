@@ -2336,6 +2336,18 @@
     return out;
   }
   // Universal search reads the same registry the home grid renders, filtered by eligibility.
+  /* Onboarding v2 (owner 2026-12-04): pin the tool for the doctor's chosen job as the FIRST Home tile. It is an ordinary
+   * pin: shown via smd_home_tools, first in smd_home_tools_order, so the user hides it from All tools or drags it away
+   * exactly like any other tile. Skipped when the tool is not eligible or is locked for the role. -> true if pinned. */
+  window.SMD_HOME_PIN = function (act) {
+    var t = homeToolByAct(act); if (!t || !homeToolEligible(t) || roleLocked(t.act)) return false;
+    var p = homeToolPrefsForWrite(); p[t.act] = true;
+    try { localStorage.setItem("smd_home_tools", JSON.stringify(p)); } catch (e) { return false; }
+    var order = orderedHomeTools().map(function (x) { return x.act; }).filter(function (x) { return x !== t.act; });
+    order.unshift(t.act); setToolOrder(order);
+    try { var g = document.getElementById("rnavToolsGrid"); if (g) g.innerHTML = renderHomeToolsGrid(); } catch (e) {}
+    return true;
+  };
   window.SMD_HOME_TOOLS = function () { return HOME_TOOLS.filter(function (t) { return homeToolEligible(t) && !roleLocked(t.act); }).map(function (t) { return { act: t.act, tt: t.tt, sub: t.sub || "", ic: t.ic || "" }; }); };
   // Drops `dragEl` into `container` (list or 2D grid) at whichever slot the pointer is over, on
   // every move, and persists the resulting order on release. Shared by the Customize-tools sheet

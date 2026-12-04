@@ -105,7 +105,9 @@ try {
   };
 
   ok(await openHome(), "PrepNucleus opens with the fixture bank");
-  ok(await ev(`return !!window.PrepPro && PrepPro.status().enforce === false;`) === true, "PrepPro loaded, enforcement OFF by default");
+  ok(await ev(`return !!window.PrepPro && PrepPro.status().enforce === true;`) === true, "PrepPro loaded, enforcement ON by default (owner 2026-12-04)");
+  await ev(`localStorage.setItem("smd_prep_pro_enforce","0"); return 1;`);
+  ok(await ev(`return PrepPro.status().enforce === false;`) === true, "kill switch: smd_prep_pro_enforce=0 turns it off");
   ok(await ev(`return !!document.querySelector("#smdPrep [data-act=pro-open]") && !document.querySelector("#smdPrep .pp-offer");`) === true, "flag off: home shows the PrepNucleus Pro row and nothing else");
   ok(await ev(`return !document.querySelector("#smdPrep [data-act=soc-open]") || typeof PrepSocial === "object";`) === true, "social rows only when prep-social.js loaded");
 
