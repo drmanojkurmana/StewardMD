@@ -50,7 +50,8 @@ await next(); await finish("surgeon");
 
 // eye
 await start("eye"); await shot("eye-1");
-for (const v of ["ma", "h", "nv"]) await tap(`#smdDemo [data-d="eye"][data-v="${v}"]`);
+ok(await p.evaluate(() => new Promise((r) => { const i = new Image(); i.onload = () => r(i.naturalWidth === 1009); i.onerror = () => r(false); i.src = "/ophthalmos/learn/media/photos/dr-fundus-signs.webp"; })), "eye: the real fundus photo loads");
+for (const v of ["red", "nv"]) await tap(`#smdDemo [data-d="eye"][data-v="${v}"]`);
 await tap('#smdDemo [data-d="eyecheck"]');
 ok(await has('#smdDemo .d-chip.miss[data-v="ex"]') && await has('#smdDemo .d-chip.extra[data-v="nv"]'), "eye: missed and extra findings marked");
 await shot("eye-1-graded"); await next();

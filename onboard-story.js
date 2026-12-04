@@ -100,7 +100,7 @@
       p_eye: [
         { id: "fundus", lines: ["A fundus photo from the OPD.", "What do you see?"], shape: "eye", pal: "ink", fx: "rain", hap: "land", hold: 2800 },
         { id: "grade", lines: ["Every lesion has a name.", "Together they make a grade."], shape: "target", pal: "ink", hap: "tap", fx: "swirl", hold: 2800 },
-        { id: "go", lines: ["An example photo, drawn for teaching.", "Two decisions. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Read the fundus" }
+        { id: "go", lines: ["A real photo, published for teaching.", "Two decisions. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Read the fundus" }
       ],
       p_anaes: [
         { id: "icu", lines: ["<em>ICU, bed 3.</em>", "ARDS. Intubated an hour ago."], shape: "lungs", pal: "ink", fx: "rain", hap: "heartbeat", hold: 2800 },

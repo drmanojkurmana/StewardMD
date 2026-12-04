@@ -253,34 +253,23 @@
   };
 
   /* ---------------- eye ---------------- */
-  // A drawn fundus, not a photograph: disc on the right (a right eye), macula centre, lesions placed for teaching.
+  /* A real fundus photograph (left eye, disc on the left) already shipped with Ophthalmos Learn and credited in
+     ophthalmos/learn/media/credits.json: Hao S et al., PLoS One 2022;17(10):e0275983, CC BY 4.0, via Wikimedia
+     Commons. Markers sit only on lesions visible in the photo (pixel coordinates of the 1009 x 857 file). */
+  var PHOTO = { src: "/ophthalmos/learn/media/photos/dr-fundus-signs.webp", w: 1009, h: 857, credit: "Hao et al., PLoS One 2022, CC BY 4.0" };
   var LES = {
-    ma: [[118, 120], [131, 176], [96, 160], [150, 133], [108, 192], [142, 105], [84, 136]],
-    h: [[100, 112, 5], [146, 188, 6], [78, 174, 4.5], [166, 150, 5]],
-    ex: [[124, 140], [128, 145], [121, 147], [133, 141], [112, 168], [117, 171], [109, 172], [136, 160]]
+    red: [[752, 205, 20]],
+    ex: [[618, 205, 62, 48], [836, 126, 30, 36], [640, 300, 34, 44], [750, 282, 24, 36]]
   };
   function fundusSvg(show) {
-    var g = function (pts, fn) { return pts.map(fn).join(""); };
-    var vessels = [
-      "M215 150 C180 120 150 80 100 60", "M215 150 C185 110 170 70 160 30", "M215 150 C180 180 150 225 100 245", "M215 150 C190 190 175 230 165 270",
-      "M215 150 C200 130 230 90 240 60", "M215 150 C200 170 230 210 245 240", "M100 60 C80 70 60 90 45 115", "M100 245 C80 235 60 215 48 190"];
-    return '<svg viewBox="0 0 300 300" role="img" aria-label="Drawn fundus of a right eye, for teaching">' +
-      '<defs><radialGradient id="dFg" cx="45%" cy="50%" r="55%"><stop offset="0" stop-color="#d8562f"/><stop offset=".62" stop-color="#b23c1d"/><stop offset="1" stop-color="#5a1408"/></radialGradient>' +
-      '<radialGradient id="dMac" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#6e1a0b" stop-opacity=".85"/><stop offset="1" stop-color="#6e1a0b" stop-opacity="0"/></radialGradient>' +
-      '<radialGradient id="dDisc" cx="45%" cy="45%" r="55%"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#f3c67a"/><stop offset="1" stop-color="#d98d48"/></radialGradient></defs>' +
-      '<rect width="300" height="300" fill="#000"/><circle cx="150" cy="150" r="142" fill="url(#dFg)"/>' +
-      '<circle cx="122" cy="152" r="30" fill="url(#dMac)"/>' +
-      vessels.map(function (d, i) { return '<path d="' + d + '" fill="none" stroke="' + (i % 2 ? "#7a1a0c" : "#8e2412") + '" stroke-width="' + (i < 6 ? 3.6 : 2.2) + '" stroke-linecap="round" opacity=".9"/>'; }).join("") +
-      '<circle cx="215" cy="150" r="22" fill="url(#dDisc)"/><circle cx="218" cy="148" r="8" fill="#fff6dc" opacity=".8"/>' +
-      g(LES.ex, function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.6" fill="#f7e48a"/>'; }) +
-      g(LES.h, function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="#4a0703"/>'; }) +
-      g(LES.ma, function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.9" fill="#3a0402"/>'; }) +
+    return '<svg viewBox="0 0 ' + PHOTO.w + ' ' + PHOTO.h + '" role="img" aria-label="Fundus photograph of a left eye with diabetic retinopathy">' +
+      '<image href="' + PHOTO.src + '" x="0" y="0" width="' + PHOTO.w + '" height="' + PHOTO.h + '"/>' +
       '<g class="d-ring">' +
-      (show.ma ? g(LES.ma, function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="none" stroke="#42cdb5" stroke-width="1.5"/>'; }) : "") +
-      (show.h ? g(LES.h, function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (p[2] + 5) + '" fill="none" stroke="#f2b45c" stroke-width="1.6"/>'; }) : "") +
-      (show.ex ? '<ellipse cx="124" cy="156" rx="20" ry="22" fill="none" stroke="#f2f2f0" stroke-width="1.6" stroke-dasharray="4 3"/>' : "") + '</g></svg>';
+      (show.red ? LES.red.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="none" stroke="#f2b45c" stroke-width="5"/>'; }).join("") : "") +
+      (show.ex ? LES.ex.map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="' + p[2] + '" ry="' + p[3] + '" fill="none" stroke="#42cdb5" stroke-width="5" stroke-dasharray="14 9"/>'; }).join("") : "") +
+      '</g></svg>';
   }
-  var EYE_SIGNS = [["ma", "Microaneurysms"], ["h", "Dot-blot haemorrhages"], ["ex", "Hard exudates"], ["nv", "New vessels"], ["cws", "Cotton wool spots"], ["vb", "Venous beading"]];
+  var EYE_SIGNS = [["red", "Red dots and haemorrhages"], ["ex", "Hard exudates"], ["nv", "New vessels"], ["vb", "Venous beading"], ["disc", "Swollen optic disc"]];
   DEF.eye = {
     clock: ["OPD, 11:05 AM", "OPD, 11:07 AM"], chaps: ["The lesions", "The grade"],
     beats: [
@@ -290,25 +279,25 @@
           var cls = "d-chip"; if (g) cls += g.hit.indexOf(x[0]) > -1 ? " ok" : g.miss.indexOf(x[0]) > -1 ? " miss" : g.extra.indexOf(x[0]) > -1 ? " extra" : "";
           return '<button type="button" class="' + cls + '" data-d="eye" data-v="' + x[0] + '" aria-pressed="' + (pk.indexOf(x[0]) > -1 ? "true" : "false") + '"' + (g ? " disabled" : "") + '>' + x[1] + '</button>';
         }).join("");
-        return { ex: "Example image, drawn for teaching", h: "Diabetic for 12 years. What is on this fundus?",
-          body: '<div class="d-art' + (g ? " d-show" : "") + '">' + fundusSvg({ ma: 1, h: 1, ex: 1 }) + '<span class="d-cap">Right eye, drawn</span></div>' +
+        return { ex: "Published teaching photo, not our patient", h: "Diabetic for 12 years. What is on this fundus?",
+          body: '<div class="d-art' + (g ? " d-show" : "") + '">' + fundusSvg({ red: 1, ex: 1 }) + '<span class="d-cap">Left eye. ' + esc(PHOTO.credit) + '</span></div>' +
             '<p class="k-p" style="margin-bottom:10px">Tap every finding you can see.</p><div class="d-chips" role="group" aria-label="Findings">' + chips + '</div>' +
-            (g ? said(g.perfect ? "Exactly right." : "Here is what is there.", ["Microaneurysms (teal rings), dot-blot haemorrhages (amber) and hard exudates near the macula (dashed).", "No new vessels, no venous beading, no cotton wool spots."]) : ""),
+            (g ? said(g.perfect ? "Exactly right." : "Here is what is there.", ["Waxy yellow hard exudates above and beside the macula (teal), and small red dots with a blot haemorrhage (amber).", "No new vessels, no venous beading, and the disc is not swollen."]) : ""),
           foot: g ? nextBtn("Next: grade it") : '<button type="button" class="k-btn" data-d="eyecheck"' + (pk.length ? "" : " disabled") + '>Check</button>' };
       },
       function () {
         var a = S.d.dr, right = "mod";
-        return { ex: "Example image, drawn for teaching", h: "So which grade?",
-          body: '<p class="k-p">More than microaneurysms alone. A few haemorrhages, not in every quadrant. No new vessels.</p>' + choice("dr", [
+        return { ex: "Published teaching photo, not our patient", h: "So which grade?",
+          body: '<p class="k-p">Red dots, a blot haemorrhage and hard exudates. Not in every quadrant. No new vessels.</p>' + choice("dr", [
             { id: "mild", t: "Mild non-proliferative", sub: "Microaneurysms only" }, { id: "mod", t: "Moderate non-proliferative" },
             { id: "sev", t: "Severe non-proliferative", sub: "The 4-2-1 rule" }, { id: "pdr", t: "Proliferative" }], right) +
-            (a ? said(a === right ? "Right. Moderate NPDR." : "This is moderate NPDR.", ["More than microaneurysms, but none of the 4-2-1 signs of severe disease: haemorrhages in all 4 quadrants, venous beading in 2, or IRMA in 1. No new vessels, so not proliferative.", "Exudates this close to the centre mean checking for macular oedema next. Ophthalmós teaches every grade on images like this, and FundX AI gives a second read on real fundus photos."], "International Clinical Diabetic Retinopathy scale") : ""),
+            (a ? said(a === right ? "Right. Moderate NPDR." : "On these findings, moderate NPDR.", ["More than microaneurysms, but none of the 4-2-1 signs of severe disease: haemorrhages in all 4 quadrants, venous beading in 2, or IRMA in 1. No new vessels, so not proliferative.", "Exudates this close to the centre mean checking for macular oedema next. Ophthalmós teaches every grade on images like this, and FundX AI gives a second read on real fundus photos."], "International Clinical Diabetic Retinopathy scale. Photo: " + PHOTO.credit) : ""),
           foot: nextBtn("Finish", !!a) };
       }
     ],
     on: function (k, v) {
       if (k === "eye") { var p = S.d.eyePick = S.d.eyePick || [], at = p.indexOf(v); if (at > -1) p.splice(at, 1); else p.push(v); hap("selection"); render(true); return true; }
-      if (k === "eyecheck") { S.d.eyeG = grade(S.d.eyePick, ["ma", "h", "ex"]); hap(S.d.eyeG.perfect ? "success" : "warning"); track("ob2_demo_answer", { demo: "eye", result: S.d.eyeG.perfect ? "right" : "partial" }); render(true); return true; }
+      if (k === "eyecheck") { S.d.eyeG = grade(S.d.eyePick, ["red", "ex"]); hap(S.d.eyeG.perfect ? "success" : "warning"); track("ob2_demo_answer", { demo: "eye", result: S.d.eyeG.perfect ? "right" : "partial" }); render(true); return true; }
     },
     end: { h: "Lesions named. Retinopathy graded.", used: [["Ophthalmós", "Every eye scan and image, taught"], ["FundX AI", "A second read on fundus photos"]] }
   };
