@@ -12721,4 +12721,4 @@ in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mod
 - Copy no longer mentions guest (subtitle, fineprint, the app.js "trial used" branch). A guest session already
   running on a phone still expires normally through `guest-timer.js`.
 - Undo: delete the `#guestBlock,#guestBtn` rule in `#gateNoGuestCss`.
-- Same change: the gate mark is now an app-icon tile (white knot on the teal gradient squircle, 88px) instead of the flat 150px teal glyph.
+- Same change: the gate mark is now an app-icon tile (white knot on a dark teal gradient squircle, 88px; "MD" #1f9a88 on the gate) instead of the flat 150px teal glyph.
