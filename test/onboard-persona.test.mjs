@@ -25,7 +25,7 @@ test("every specialty in the profile list maps to a family with a story and a de
   for (const role of ["resident", "consultant", "clinic"]) for (const s of SPECS) {
     const p = P.personaFor(role, s);
     assert.ok(P.FAMILY[p.family], s);
-    assert.ok(p.story && p.demo && p.tools.length >= 5, role + " " + s);
+    assert.ok((p.family === "desk" || (p.story && p.demo)) && p.tools.length >= 5, role + " " + s);
     assert.equal(new Set(p.tools).size, p.tools.length, "duplicate tool for " + s);
   }
   for (const s of P.TOP_SPECS) assert.ok(SPECS.includes(s), "chip not in the specialty list: " + s);
@@ -55,7 +55,12 @@ test("families and demos per role", () => {
   assert.equal(P.familyOf("resident", "Emergency Medicine"), "icu");
   assert.equal(P.familyOf("consultant", "Paediatric Cardiology"), "paeds");
   assert.equal(P.familyOf("resident"), "medicine");
-  assert.equal(P.personaFor("intern").demo, "case");
+  assert.equal(P.personaFor("intern").demo, "intern", "interns assist and escalate; they do not pick the antibiotic");
+  assert.ok(P.toolsFor("intern").indexOf("antibiogram") === -1);
+  for (const s of ["Radiodiagnosis", "Pathology", "Psychiatry", "Anatomy"]) {
+    const p = P.personaFor("consultant", s); assert.equal(p.family, "desk", s); assert.equal(p.demo, null); }
+  assert.equal(P.toolsFor("resident", "Radiodiagnosis")[0], "atlas");
+  assert.equal(P.toolsFor("consultant", "Radiodiagnosis").indexOf("followcare"), -1);
   assert.equal(P.personaFor("resident", "General Surgery").demo, "surgeon");
   assert.ok(P.needsSpecialty("resident") && P.needsSpecialty("clinic") && !P.needsSpecialty("student"));
 });

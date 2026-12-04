@@ -84,7 +84,12 @@
     ];
     var PT = {
       p_case: P_CASE,
-      p_intern: [{ id: "both", lines: ["NEET-PG by day.", "Night duty by night."], shape: "book", pal: "ink", fx: "rain", hap: "land", hold: 2600 }].concat(P_CASE),
+      p_intern: [
+        { id: "both", lines: ["NEET-PG by day.", "Night duty by night."], shape: "book", pal: "ink", fx: "rain", hap: "land", hold: 2600 },
+        { id: "t0312", lines: ["<em>3:12 AM.</em> Ward 4, bed 14.", "Fever 39.2, BP 92/58."], shape: "wave", pal: "ink", hap: "heartbeat", hold: 2800 },
+        { id: "first", lines: ["Your senior is ten minutes away.", "What you do now matters."], shape: "clipboard", pal: "ink", hap: "land", fx: "swirl", hold: 2800 },
+        { id: "go", lines: ["An example patient, not a real one.", "Spot it, act, hand over. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Take the call" }
+      ],
       p_student: [
         { id: "crowd", lines: ["<em>" + fmtIN(STATS.prepAppeared) + "</em>\u00a0doctors sat NEET-PG 2025."], count: STATS.prepAppeared, shape: "crowd", pal: "ink", hap: "land", fx: "rain", hold: 3200, src: "Source: NBEMS result notice, Aug 2025" },
         { id: "miss", lines: ["The marks are in the questions", "you keep getting wrong."], shape: "target", pal: "ink", hap: "tap", fx: "swirl", hold: 2800 },
@@ -160,8 +165,8 @@
      - Motion: every morph is a spring with a staggered start (a wave from the centre), and some scenes enter with a
        burst, a swirl or a rain of points. Points breathe a little at rest. Numbers count up and land with a pop.
        Words rise in one by one, from a blur to sharp.
-     - Touch: the points flow away from a finger (a light tick as you sweep), tap the right side for next and the left
-       for back, press and hold to pause (stories pattern). Buttons are 44 px or more.
+     - Touch: the points flow away from a finger (a light tick as you sweep), and nothing advances by itself: each scene
+       waits for its Next button (owner, 2026-12-04: "remove auto timer, let the user click"); arrow keys still work. Buttons are 44 px or more.
      - Haptics: one short pattern per scene (PATTERNS), timed to the shape landing; a crescendo of ticks under a count.
        All through SMD_HAPTICS, so the user's haptics setting applies.
      - Budget: device pixel ratio capped at 2; the point count halves when frames run slow; drawing and timers stop
@@ -223,6 +228,8 @@
     "#smdStory .ss-in .ss-opt{opacity:1;transform:none}" +
     "#smdStory .ss-opt:active{transform:scale(.96)}#smdStory .ss-opt.on{background:#f5f3ee;color:#0b1016;border-color:#f5f3ee}" +
     "#smdStory .ss-cta{position:relative;overflow:hidden;min-height:58px;border:0;border-radius:18px;background:#f5f3ee;color:#0b1016;font:700 17px/1 " + F + ";opacity:0;transform:translateY(14px) scale(.98);transition:opacity .5s ease .5s,transform .7s cubic-bezier(.23,1,.32,1) .5s}" +
+    "#smdStory .ss-next{align-self:center;min-width:160px;min-height:54px;padding:0 28px;border:1px solid rgba(255,255,255,.22);border-radius:27px;background:rgba(255,255,255,.08);color:inherit;font:600 16px/1 " + F + ";opacity:0;transform:translateY(10px);transition:opacity .45s ease .35s,transform .6s cubic-bezier(.23,1,.32,1) .35s,background-color .2s ease}" +
+    "#smdStory .ss-in .ss-next{opacity:1;transform:none}#smdStory .ss-next:active{transform:scale(.96);background:rgba(255,255,255,.16)}" +
     "#smdStory .ss-in .ss-cta{opacity:1;transform:none}#smdStory .ss-cta:active{transform:scale(.97)}" +
     "#smdStory .ss-cta::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:ss-sheen 2.8s ease-in-out 1.4s infinite}" +
     "@keyframes ss-sheen{0%{left:-60%}45%,100%{left:130%}}" +
@@ -231,7 +238,7 @@
     // The onboarding opener: owner palette, no glow, no sheen, no frosted glass; the fifth option spans the row.
     "#smdStory.ss-ob2 .ss-glow,#smdStory.ss-ob2 .ss-cta::after{display:none}#smdStory.ss-ob2 .ss-opt{-webkit-backdrop-filter:none;backdrop-filter:none;background:#141414;border-color:rgba(255,255,255,.12)}" +
     "#smdStory.ss-ob2 .ss-opt:last-child:nth-child(odd){grid-column:1/-1}#smdStory.ss-ob2 .ss-opt.on{background:#f2f2f0;color:#0a0a0a}#smdStory.ss-ob2 :focus-visible{outline-color:#42cdb5}" +
-    "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
+    "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-next,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
 
   var S = null; // the running story
 
@@ -444,7 +451,6 @@
   }
 
   /* ---------- scenes ---------- */
-  function holdStart(ms) { G.clearTimeout(S.hold); S.holdLeft = ms; S.holdAt = G.performance.now(); S.hold = G.setTimeout(next, ms); }
   function holdPause() { if (S.hold && S.holdLeft != null) { G.clearTimeout(S.hold); S.hold = 0; S.holdLeft = Math.max(0, S.holdLeft - (G.performance.now() - S.holdAt)); } }
   function holdResume() { if (!S.hold && S.holdLeft != null && S.sc && S.sc.hold) { S.holdAt = G.performance.now(); S.hold = G.setTimeout(next, S.holdLeft); } }
   function show(i) {
@@ -459,8 +465,7 @@
     S.el.style.setProperty("--ss-acc", pal.c[1]); S.el.style.setProperty("--ss-glow", pal.glow);
     // Progress bars: past full, the current one fills over the hold (a question or the last screen waits).
     var bars = S.el.querySelector(".ss-bars");
-    bars.innerHTML = list.map(function (x, j) { return '<i class="' + (j < i ? "past" : j === i ? "now" + (sc.hold ? "" : " wait") : "") + '"><b></b></i>'; }).join("");
-    if (sc.hold) bars.style.setProperty("--ss-d", sc.hold + "ms");
+    bars.innerHTML = list.map(function (x, j) { return '<i class="' + (j <= i ? "past" : "") + '"><b></b></i>'; }).join("");
     // Text.
     var tx = S.el.querySelector(".ss-text");
     tx.classList.remove("ss-in");
@@ -475,6 +480,7 @@
     if (sc.mascot && G.PREP_MASCOT && G.PREP_MASCOT.mount) html += '<div class="ss-mascot" aria-hidden="true"></div>';
     if (sc.ask) html += '<div class="ss-opts" role="group" aria-label="' + sc.lines[sc.lines.length - 1].replace(/<[^>]+>/g, "") + '">' + sc.ask.opts.map(function (o, j) { return '<button type="button" class="ss-opt" style="transition-delay:' + (delay + j * 60) + 'ms" data-ss="ans" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>";
     if (sc.cta) html += '<button type="button" class="ss-cta" data-ss="done">' + sc.cta + "</button>";
+    else if (!sc.ask) html += '<button type="button" class="ss-next" data-ss="next">Next</button>';
     bot.classList.remove("ss-in"); bot.innerHTML = html;
     G.requestAnimationFrame(function () { G.requestAnimationFrame(function () { if (S && S.i === i) bot.classList.add("ss-in"); }); });
     var ms = bot.querySelector(".ss-mascot");
@@ -489,7 +495,6 @@
       if (sc.count) { var em = tx.querySelector("em"); S.count = { to: sc.count, t0: now + 200, ms: S.reduced ? 1 : 1700, el: em }; }
       else if (sc.hap) S.pt.push(G.setTimeout(function () { if (S && S.gen === my) pattern(sc.hap); }, S.reduced ? 0 : 520));
     });
-    if (sc.hold) holdStart(sc.hold);
   }
   function next() { if (S && S.sc && !S.sc.ask && !S.sc.cta) show(S.i + 1); }
   function prev() { if (S && S.i > 0) { hap("light"); show(S.i - 1); } }
@@ -501,6 +506,7 @@
     var a = b.getAttribute("data-ss");
     if (a === "skip") return end(true);
     if (a === "done") return end(false);
+    if (a === "next") { hap("light"); return next(); }
     if (a === "ans") {
       var raw = b.getAttribute("data-v"), v = /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : raw; S.answers[S.sc.ask.key] = v;
       var all = S.el.querySelectorAll(".ss-opt"); for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
@@ -530,7 +536,7 @@
     if (S.paused) { S.paused = false; S.el.classList.remove("paused"); holdResume(); return; }
     if (!d || d.moved > 14 || G.performance.now() - d.t > 600) return;
     if (e.target.closest && e.target.closest("button")) return;
-    if (d.x < S.W * 0.3) prev(); else next();
+    // Owner, 2026-12-04: nothing advances on its own or on a stray tap; the field is for playing with the points.
   }
   function onKey(e) {
     if (!S) return;
@@ -571,7 +577,7 @@
       if (!D.getElementById("smdStoryCss")) { var st = D.createElement("style"); st.id = "smdStoryCss"; st.textContent = CSS; D.head.appendChild(st); }
       var el = D.createElement("div"); el.id = "smdStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", track === "prep" ? "PrepNucleus introduction" : "StewardMD introduction"); el.className = "ss-" + track + (track.indexOf("p_") === 0 ? " ss-ob2" : "");
       el.innerHTML = '<div class="ss-glow" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>' +
-        '<div class="ss-top"><div class="ss-bars" aria-hidden="true"></div><div class="ss-row"><p class="ss-hint" aria-hidden="true">Tap to continue. Hold to pause.</p><button type="button" class="ss-skip" data-ss="skip">Skip</button></div></div>' +
+        '<div class="ss-top"><div class="ss-bars" aria-hidden="true"></div><div class="ss-row"><p class="ss-hint" aria-hidden="true">Tap Next when you are ready.</p><button type="button" class="ss-skip" data-ss="skip">Skip</button></div></div>' +
         '<div class="ss-text" aria-live="polite"></div><div class="ss-fill"></div><div class="ss-bot"></div>';
       D.body.appendChild(el);
       var small = Math.min(G.innerWidth, G.innerHeight) < 360;

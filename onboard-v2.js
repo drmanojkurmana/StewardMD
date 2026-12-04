@@ -441,7 +441,7 @@
     if (S.storyRunning) return;
     var p = persona();
     S.storyRunning = true; _root.style.display = "none";
-    track("ob2_persona", { role: S.role, family: p.family, demo: p.demo });
+    track("ob2_persona", { role: S.role, family: p.family, demo: p.demo || "none" });
     var after = function () {
       if (!S || S.finished) return;
       S.storyRunning = false; _root.style.display = ""; S.step = 11; saveLocal(); render();
@@ -456,7 +456,8 @@
       Promise.resolve(Dm.play(p.demo, { role: S.role, track: track })).then(after, after);
     };
     var ST = G.SMD_STORY;
-    if (!ST || typeof ST.play !== "function") return demo();
+    if (!p.demo) demo = after;   // desk specialties: no ward case, straight to their toolkit
+    if (!p.story || !ST || typeof ST.play !== "function") return demo();
     track("ob2_story_view", {});
     Promise.resolve(ST.play(p.story)).then(function (r) {
       if (!S || S.finished) return;

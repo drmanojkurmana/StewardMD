@@ -38,6 +38,12 @@ test("grading and order helpers", () => {
   assert.equal(P.inOrder([0, 1, 3], [0, 1, 2, 3]), 2);
   assert.equal(P.followDate(14, Date.UTC(2026, 11, 4, 6)), "18 Dec");
 });
+test("intern: the antibiotic is never the intern's task; SBAR has four parts", () => {
+  assert.ok(P.IDS.includes("intern"));
+  const abx = P.INT_TASKS.find((t) => t[0] === "abx"); assert.equal(abx[2], 0);
+  assert.deepEqual(P.INT_RIGHT, ["cx", "line", "fl"]);
+  assert.deepEqual(P.SBAR.map((x) => x[0]), ["S", "B", "A", "R"]);
+});
 test("no em-dash in the demos", () => {
   assert.ok(!/—/.test(readFileSync(new URL("../onboard-demos.js", import.meta.url), "utf8")));
 });

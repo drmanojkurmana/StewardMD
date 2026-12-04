@@ -12765,3 +12765,10 @@ in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mod
 - After sign-in the persona's top 4 tools are pinned first on Home (after the job's tool).
 - Kill switch: `smd_ob2_persona = "0"` brings back the one shared story and case. Tests:
   `test/onboard-persona.test.mjs`, `test/run-onboard-pre-ui.mjs` (8962), `test/run-onboard-demos-ui.mjs` (8963).
+
+## 2026-12-04 - Persona onboarding audit: interns escalate, stories wait for Next
+Owner audit: "intern ... here to assist not decide antibiotics"; "remove auto timer, let the user click"; keep the point graphics.
+- Story scenes no longer auto-advance or advance on a stray tap; each waits for its Next button (Left arrow goes back).
+- Interns get their own demo (`onboard-demos.js` intern): qSOFA, the hour-1 tasks that are theirs (cultures, line and labs, fluids per protocol; never picking the antibiotic), and an SBAR call to the senior. Antibiogram is out of the intern toolkit.
+- Non-bedside specialties (radiology, pathology, pre/para-clinical, community, forensic, admin, nuclear, transfusion, psychiatry, PMR, sports) are the `desk` family: no ward story or demo, straight to their toolkit; consultants there do not get FollowCare.
+- Clinical fixes: lap appendicectomy ports (umbilical, suprapubic, LIF); paeds asks the 60 mg/kg/day limit (IAP/WHO), not a fixed 6-hourly rule; clinic Rx uses telmisartan + metformin, generic names in capitals, registration number and diagnosis on the pad.

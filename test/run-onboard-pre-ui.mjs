@@ -65,7 +65,13 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
   ok(await waitFor(p, "#smdStory.ss-p_surgery"), "the surgeon's story plays");
   ok(await has(p, "#smdOb2Pre button"), "Sign in shown on the story");
   // Through the story to its call to action.
-  for (let i = 0; i < 8 && !(await has(p, "#smdStory .ss-cta")); i++) { await p.keyboard.press("ArrowRight"); await p.waitForTimeout(350); }
+  const lines0 = await p.evaluate(() => document.querySelector("#smdStory .ss-text").textContent);
+  await p.waitForTimeout(4500);
+  ok(await p.evaluate((t) => document.querySelector("#smdStory .ss-text").textContent === t, lines0), "no auto timer: the scene waits");
+  await p.mouse.click(p.viewportSize().width - 30, p.viewportSize().height / 2); await p.waitForTimeout(400);
+  ok(await p.evaluate((t) => document.querySelector("#smdStory .ss-text").textContent === t, lines0), "a stray tap on the dots does not advance");
+  ok(await has(p, "#smdStory .ss-next"), "a Next button on the scene");
+  for (let i = 0; i < 8 && !(await has(p, "#smdStory .ss-cta")); i++) { await p.click("#smdStory .ss-next"); await p.waitForTimeout(450); }
   ok(await waitFor(p, "#smdStory .ss-cta"), "story ends on its call to action");
   await p.waitForTimeout(900); await p.click("#smdStory .ss-cta");
   ok(await waitFor(p, '#smdDemo[data-demo="surgeon"]'), "the surgeon demo follows the story");

@@ -36,6 +36,11 @@
     "Surgical Gastroenterology", "Vascular Surgery", "Endocrine Surgery", "Trauma Surgery", "Dentistry / OMFS"];
   var ICU = ["Critical Care Medicine", "Emergency Medicine", "Respiratory Medicine"];
   var PAEDS = ["Paediatrics", "Neonatology", "Paediatric Cardiology"];
+  /* Not at a ward bedside at 3 AM: a night-call antibiotic case would be the wrong story for them. They skip the
+     story and the demo and go straight to their toolkit (owner audit, 2026-12-04). */
+  var DESK = ["Radiodiagnosis", "Pathology", "Pharmacology", "Physiology", "Anatomy", "Biochemistry", "Forensic Medicine",
+    "Community Medicine", "Hospital Administration", "Nuclear Medicine", "Transfusion Medicine", "Psychiatry",
+    "Physical Medicine & Rehabilitation", "Sports Medicine"];
   function familyOf(role, spec) {
     if (role === "student") return "student";
     if (role === "intern") return "intern";
@@ -47,6 +52,7 @@
     if (PAEDS.indexOf(spec) > -1) return "paeds";
     if (SURGICAL.indexOf(spec) > -1) return "surgery";
     if (ICU.indexOf(spec) > -1) return "icu";
+    if (DESK.indexOf(spec) > -1) return "desk";
     return "medicine";
   }
 
@@ -56,9 +62,9 @@
     student: { story: "p_student", demo: "student", name: "MBBS student",
       tools: ["prep", "clinix", "kxlearn", "atlas", "kardia", "ophthalmos", "tokos", "narke", "askai", "guidelines"],
       line: "Questions for your exams, clinical skills step by step, and the visual subjects learned by doing." },
-    intern: { story: "p_intern", demo: "case", name: "Intern",
-      tools: ["prep", "clinix", "drugmenu", "dosecalc", "antibiogram", "icu", "calculators", "kxlearn", "askai", "guidelines"],
-      line: "Half student, half doctor: NEET-PG practice and CliniX, and the bedside tools for your night duties." },
+    intern: { story: "p_intern", demo: "intern", name: "Intern",
+      tools: ["prep", "calculators", "clinix", "drugmenu", "dosecalc", "kxlearn", "askai", "guidelines"],
+      line: "NEET-PG practice between calls, and the bedside tools for night duty: scores, doses and drug checks." },
     medicine: { story: "p_case", demo: "case", name: "Medicine",
       tools: ["antibiogram", "narke", "retinalscan", "dosecalc", "syndromes", "kxlearn", "thorex", "calculators", "drugmenu", "interactions", "askai", "guidelines"],
       line: "Antibiotics from your local data, kidney-adjusted doses, ventilation, fundus and ECG reads." },
@@ -80,6 +86,9 @@
     paeds: { story: "p_paeds", demo: "paeds", name: "Paediatrics",
       tools: ["neo", "dosecalc", "antibiogram", "calculators", "electrolytes", "kxlearn", "askai", "guidelines"],
       line: "Weight-based doses checked in seconds, newborn and NICU care, and the paediatric protocols." },
+    desk: { story: null, demo: null, name: "Your specialty",
+      tools: ["askai", "guidelines", "drugmenu", "interactions", "calculators", "docs"],
+      line: "The tools for your own specialty first, and MaiK for any question, with its sources." },
     clinic: { story: "p_clinic", demo: "clinic", name: "Clinic and OPD",
       tools: ["queue", "followcare", "interactions", "dictate", "docs", "drugmenu", "antibiogram", "askai"],
       line: "Your OPD on your phone: the queue, prescriptions, FollowCare reminders and documents." }
@@ -109,6 +118,7 @@
     // A clinic doctor runs the clinic first (queue, FollowCare); their specialty's own tool comes right after.
     var own = role === "clinic" ? uniq(fam.tools.slice(0, 2).concat(first, fam.tools)) : uniq(first.concat(fam.tools));
     var add = ROLE_ADD[role] || [];
+    if (familyOf(role, spec) === "desk" && role !== "resident") add = ["docs"];   // no ward patients to follow up
     var list = uniq(own.slice(0, 3).concat(add, own.slice(3), EVERYDAY));
     return list.slice(0, max || 8);
   }
@@ -130,7 +140,7 @@
     medicine: [L.cloud, L.reads, L.scribe], icu: [L.cloud, L.reads, L.sync],
     surgery: [L.scribeOt, L.docs, L.sync], eye: [L.cloud, L.docs, L.sync],
     anaes: [L.cloud, L.sync, L.scribe], obg: [L.cloud, L.docs, L.sync],
-    paeds: [L.cloud, L.sync, L.scribe], clinic: [L.opd, L.fc, L.scribeOpd]
+    paeds: [L.cloud, L.sync, L.scribe], desk: [L.cloud, L.sync, L.docs], clinic: [L.opd, L.fc, L.scribeOpd]
   };
   function proFor(role, spec) {
     var fam = familyOf(role, spec), lines = PRO[fam] || PRO.medicine;
