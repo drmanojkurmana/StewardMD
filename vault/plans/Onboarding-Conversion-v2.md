@@ -401,10 +401,15 @@ then role AND specialty, then role AND setting, then role only. Never across stu
 
 Fallback when no testimonial matches (server-computed, true, floored):
 Headline: **"You are in good company"**
-Card: "**More than 310** verified doctors in Andhra Pradesh opened StewardMD in the last 30 days."
-Rules: counts `verified === true` accounts with an `app_open` in the last 30 days whose profile state matches;
-rounded DOWN to the nearest 10; shown only if the true count is at least 50; never a count of downloads or
-sign-ups. For students: "...verified medical students in <state>..." with the same floor.
+Card (as BUILT 2026-12-04): "**More than 310** doctors registered with the Andhra Pradesh council have verified
+their registration on StewardMD." plus "Counted on 4 Dec 2026."
+Rules: the daily job `functions/_onboard_jobs.js` counts KV `icu:doctor:*` records with `status: "verified"` by the
+STATE of their council (historic names mapped: Travancore-Cochin to Kerala, Bombay to Maharashtra, Orissa to Odisha;
+national councils count nowhere) into `ob2:statecount`; rounded DOWN to the nearest 10; shown only if the true
+count is at least 50; never a count of downloads or sign-ups.
+**Changed from the draft**: the draft said "opened StewardMD in the last 30 days", but no per-account activity
+signal exists to back that, so the claim was narrowed to what is counted. Students: trainee records carry no
+council, so the student figure stays empty and students see no stat (the step is skipped) rather than a guess.
 If neither exists, **the step is skipped** and the progress bar never showed a segment for it (the proof call is
 made in the background during Step 1).
 Error / timeout (over 1.5 s): skip the step silently.
@@ -816,3 +821,21 @@ target; a significant 1.4x with clean guardrails is still a ship, reported as 1.
 - Tests: unit (answer-line table, feature budget, sample fallback and n floor, preselect map, week copy states,
   no rupee without payload, no em-dash), and a headless run of all six screens for each role in light and dark at
   375pt and at the largest Dynamic Type, plus the unverified and pending routes never reaching Step 6.
+
+
+## 13. Built 2026-12-04 (second pass)
+
+- **Story step (step 0)**: `onboard-story.js` track `ob2` (3:12 AM particle opener, asks the role) then
+  `onboard-case.js` (`SMD_CASE`), a playable example case: qSOFA taps, Cockcroft-Gault CrCl, local antibiogram bars
+  for four empiric options, a verified renal dose (never a draft), a self-typing note. "Example patient, not a real
+  person" on every beat; students and interns get the no-dose variant. Skip ends both. Dark cinematic palette.
+- **Step 3 alerts**: specialty push stream; `functions/_updates_pushq.js` caps native update pushes at
+  `UPDATES_PUSH_WEEKLY_CAP` (default 3, max 3) per device per IST week (`updates:pushcap:<week>`).
+- **Step 5**: real allowance numbers from `GET /api/billing/plans` `allowances` (`_aibudget.js allowanceMatrix`).
+- **Finish**: the tool for the chosen job is pinned first on Home (`SMD_HOME_PIN`), once per account.
+- **Jobs**: `POST /api/onboarding/jobs-run` (X-Admin-Token, worker cron 05:30 UTC daily) writes `ob2:statecount`
+  and `ob2:cohort` (per arm: enrolled, matured after 14 days, done, paid, rate). Conversion = entitlements
+  `firstPurchaseAt` (new, stamped by `recordTierPurchase`) within enrolledAt + 14 days. Read with
+  `GET /api/onboarding/cohort` (same token). Purchases before 2026-12-04 carry no stamp, so only new purchases count.
+- Tests: `test/onboard-case.test.mjs`, `test/onboard-jobs.test.mjs`, `test/run-onboard-case-ui.mjs`,
+  `test/run-home-pin-ui.mjs`, `test/run-onboard-v2-ui.mjs` (stat scenario added).

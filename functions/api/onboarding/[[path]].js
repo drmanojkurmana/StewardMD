@@ -4,6 +4,8 @@
  *   POST /api/onboarding/save     -> { ok }   the doctor's onboarding answers into THEIR profile doc (auth)
  *   GET  /api/onboarding/proof?role=&speciality=&practice=&state=
  *                                 -> { kind: "testimonial", items } | { kind: "stat", ... } | { kind: "none" }
+ *   POST /api/onboarding/jobs-run -> daily state count + 14-day cohort (worker cron; X-Admin-Token = UPDATES_ADMIN_TOKEN)
+ *   GET  /api/onboarding/cohort   -> the last cohort rollup (same admin token)
  *
  * No patient data is accepted anywhere: profilePatch() takes enumerations and two capped names only.
  * The arm is decided on the server so a reinstall or a second device cannot re-roll it. */
@@ -14,7 +16,16 @@ import { getEntitlement } from "../../_entitlements.js";
 import { fsCommit, wUpdate } from "../../_fbfirestore.js";
 import { usageKv } from "../../_usage.js";
 import { enrol, markDone, profilePatch, matchTestimonials, stateStat } from "../../_onboard_v2.js";
+import { runStateCount, runCohort } from "../../_onboard_jobs.js";
 
+// Constant-time compare against UPDATES_ADMIN_TOKEN, as functions/api/push does for its cron endpoints.
+function adminOK(request, env) {
+  const want = env.UPDATES_ADMIN_TOKEN || ""; if (!want) return false;
+  const got = request.headers.get("X-Admin-Token") || "";
+  if (got.length !== want.length) return false;
+  let d = 0; for (let i = 0; i < got.length; i++) d |= got.charCodeAt(i) ^ want.charCodeAt(i);
+  return d === 0;
+}
 const json = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
 // The verified ID token's claims (sub = uid, email for the owner check), or null.
@@ -42,6 +53,22 @@ export async function onRequest({ request, env, params }) {
     try { const raw = store && await store.get("ob2:statecount"); counts = raw ? JSON.parse(raw) : null; } catch (e) { counts = null; }
     const st = stateStat(counts, q.state, q.role);
     return json(st ? Object.assign({ kind: "stat" }, st) : { kind: "none" });
+  }
+
+  if (seg === "jobs-run" || seg === "cohort") {
+    if (!adminOK(request, env)) return json({ error: "unauthorised" }, 401);
+    if (method === "GET" && seg === "cohort") {
+      let c = null; try { const raw = store && await store.get("ob2:cohort"); c = raw ? JSON.parse(raw) : null; } catch (e) { c = null; }
+      return json({ ok: true, cohort: c });
+    }
+    if (method === "POST" && seg === "jobs-run") {
+      const deps = { usage: store, docs: env.CASES_KV || env.GHIS_KV || null, getEntitlement: getEntitlement };
+      let sc, co;
+      try { sc = await runStateCount(env, deps); } catch (e) { sc = { ok: false, error: String((e && e.message) || e).slice(0, 120) }; }
+      try { co = await runCohort(env, deps); } catch (e) { co = { ok: false, error: String((e && e.message) || e).slice(0, 120) }; }
+      return json({ ok: !!(sc.ok && co.ok), stateCount: sc, cohort: co }, sc.ok && co.ok ? 200 : 500);
+    }
+    return json({ error: "not-found" }, 404);
   }
 
   const tk = await tokenOf(request, env);

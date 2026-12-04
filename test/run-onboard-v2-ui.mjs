@@ -93,6 +93,8 @@ try {
   ok(!(await p.evaluate(() => window.__pushAsked)), "OS prompt not fired before Allow");
   await tap(p, '.ob2-sheet [data-s="allow"]'); await sleep(100);
   ok(await p.evaluate(() => window.__pushAsked === 1), "Allow fires the OS prompt once");
+  ok(await p.evaluate(() => { const x = JSON.parse(localStorage.getItem("smd_notif_prefs") || "null"); return !!x && x.workspaces.length === 1 && x.workspaces[0] === "internal_medicine"; }), "Allow subscribes this phone to the specialty's updates");
+  ok(/at most 3 a week/.test(await txt(p)), "alerts card states the weekly cap");
   ok(/Alerts on\./.test(await txt(p)) && !(await p.$('#ob2Root [data-a="alerts"]')), "no re-ask button after the answer");
   await layout(p, "resident step 3");
   await tap(p, '#ob2Root [data-a="next"]');
@@ -101,6 +103,7 @@ try {
   await tap(p, '#ob2Root [data-a="next"]');
   t = await txt(p);
   ok(/Your workspace is saved/.test(t) && /Free, always/.test(t) && /Pro adds/.test(t), "step 5 two columns");
+  ok(/5,000 MaiK Tokens a month, with your mobile verified/.test(t) && /3,00,000 MaiK Tokens a month, up to 20,000 a day/.test(t), "step 5 shows the real allowance numbers from the plans API");
   ok(/Your free Pro week ends on Wed 9 Dec at 11:40 pm/.test(t), "week end from the server, in IST, as a date");
   ok(/Continue with free/.test(t), "step 5 Continue with free");
   ok(!/₹/.test(t), "no price before the paywall");
@@ -121,6 +124,19 @@ try {
   const evs = await p.evaluate(() => window.__EV.map((e) => e[0]));
   for (const e of ["ob2_s1_view", "ob2_s1_role", "ob2_s1_done", "ob2_s2_view", "ob2_s2_saved", "ob2_s3_view", "ob2_s3_push_result", "ob2_s4_view", "ob2_s5_view", "ob2_s5_plans", "ob2_s6_view", "ob2_s6_free", "ob2_done"]) ok(evs.includes(e), "event " + e);
   ok(!p.errs.length, "no page errors " + p.errs.join(" | "));
+  await p.context().close();
+
+  /* ---- 1b. State count proof: step 4 says exactly what the daily job counts, and when ---- */
+  p = await page({ setup: () => { window.__PROOF = { kind: "stat", count: 120, state: "Kerala", audience: "doctor", asOf: "2026-12-04" }; } });
+  await step1(p, "consultant", "abx", "check", "Internal Medicine");
+  await step2(p, "consultant", "Kerala");
+  await tap(p, '#ob2Root [data-a="next"]');
+  await p.waitForFunction(() => /Alerts/.test(document.getElementById("ob2Root").innerText));
+  await tap(p, '#ob2Root [data-a="next"]');
+  t = await txt(p);
+  ok(/More than 120/.test(t) && /doctors registered with the Kerala council have verified their registration on StewardMD/.test(t), "step 4 stat names what is counted");
+  ok(/Counted on 4 Dec 2026/.test(t) && !/last 30 days|opened StewardMD/.test(t), "step 4 stat dated, no activity claim");
+  await layout(p, "stat step 4");
   await p.context().close();
 
   /* ---- 2. Consultant, unverified, no proof: purge disclosure, step 4 skipped, verify route, never a price ---- */
@@ -175,8 +191,18 @@ try {
   const prep = await p.evaluate(() => JSON.parse(localStorage.getItem("smd_prep_v1") || "null"));
   ok(prep && prep.v === 1 && prep.pl && prep.pl.exam === "neet-pg" && prep.pl.ob === 1, "exam answers handed to PrepNucleus so it does not ask again");
   await tap(p, '#ob2Root [data-a="next"]');
-  ok(/Your plan is saved/.test(await txt(p)) && !/₹/.test(await txt(p)), "Prep Pro not enforced: plan only, nothing sold");
+  ok(/PrepNucleus Pro adds/.test(await txt(p)) && !/₹/.test(await txt(p)), "Prep Pro enforced by default: free vs PrepNucleus Pro, no price on this screen");
   await layout(p, "student 200% step 5");
+  await p.context().close();
+
+  /* ---- 4b. Prep kill switch (smd_prep_pro_enforce = "0"): plan only, nothing sold ---- */
+  p = await page({ setup: () => { localStorage.setItem("smd_prep_pro_enforce", "0"); window.__STATUS = { pro: false, reason: "verified-week-expired", traineeVerified: true, phoneVerified: true }; } });
+  await step1(p, "student", "exam", "examclose");
+  await step2(p, "student kill switch", "Delhi");
+  await tap(p, chipV("exam", "neetpg"));
+  await tap(p, '#ob2Root [data-a="next"]'); await p.waitForFunction(() => /Lock in/.test(document.getElementById("ob2Root").innerText));
+  await tap(p, '#ob2Root [data-a="next"]');
+  ok(/Your plan is saved/.test(await txt(p)) && !/₹/.test(await txt(p)), "Prep Pro switched off: plan only, nothing sold");
   await p.context().close();
 
   /* ---- 5. Intern, verified, Prep not the job: Trainee paywall ---- */

@@ -28,7 +28,7 @@ var PLANS = { plans: { monthly: { months: 1, amount: 59900 }, annual: { months: 
   pro: { months: 1, amount: 59900, annual: 499900, regular: 99900, label: "Pro", popular: true },
   physician: { months: 1, amount: 149900, annual: 1499900, regular: 349900, label: "Physician" },
   physicianpro: { months: 1, amount: 249900, annual: 2499900, regular: 499900, label: "Physician Pro", premium: true } },
-  addons: {}, tokens: {}, packs: {} } };
+  addons: {}, tokens: {}, packs: {} }, allowances: { unit: "MaiK Tokens", free: { month: 5000, needs: "phone" }, pro: { month: 300000, day: 20000 }, physician: { month: 300000, day: 20000 } } };
 window.fetch = function (url, o) {
   url = String(url); var body = o && o.body ? JSON.parse(o.body) : null, out = {};
   if (url.indexOf("/api/analytics") > -1) { window.__EV.push([body.event, body.d || {}]); out = { ok: true }; }

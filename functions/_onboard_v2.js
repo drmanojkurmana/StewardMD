@@ -161,6 +161,7 @@ export const DIMS = {
   tier: ["student", "coresident", "pro", "physician", "physicianpro", "prep"], cycle: ["annual", "monthly"],
   push: ["granted", "denied", "dismissed", "already", "unavailable"], kind: ["testimonial", "stat", "none"],
   step: ["1", "2", "3", "4", "5", "6"], dur: ["lt60", "60to90", "90to180", "gt180"],
+  drug: ["ceftriaxone", "piptaz", "meropenem", "nitrofurantoin"], result: ["right", "partial"],
 };
 export function dimKeys(event, d) {
   const out = [];

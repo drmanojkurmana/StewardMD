@@ -219,3 +219,47 @@ test("every event the flow sends is allow-listed", () => {
   for (const m of PW.matchAll(/obTrack\("([a-z0-9_]+)"/g)) sent.add(m[1]);
   for (const e of sent) assert.equal(AN.isAllowedEvent(e), true, e);
 });
+
+test("home pin: every job's tool is a real Home tool, and the pin respects eligibility and role locks", () => {
+  const home = readFileSync(new URL("../home.js", import.meta.url), "utf8");
+  for (const [job, act] of Object.entries(OB.PIN_FOR_JOB)) assert.ok(home.includes('act: "' + act + '"'), job + " -> " + act + " is a Home tool");
+  assert.equal(OB.PIN_FOR_JOB.other, undefined, "Something else pins nothing");
+  assert.match(home, /window\.SMD_HOME_PIN = function \(act\) \{\s*var t = homeToolByAct\(act\); if \(!t \|\| !homeToolEligible\(t\) \|\| roleLocked\(t\.act\)\) return false;/);
+  const src = readFileSync(new URL("../onboard-v2.js", import.meta.url), "utf8");
+  assert.match(src, /if \(!skipped\) pinHome\(\);/, "skipping setup pins nothing");
+});
+
+test("allowance lines: real numbers from the server matrix, Indian grouping, nothing when absent", () => {
+  const al = { free: { month: 5000, needs: "phone" }, pro: { month: 300000, day: 20000 }, physician: { month: 300000, day: 20000 } };
+  const l = OB.allowLines(al, "pro");
+  assert.equal(l.free, "5,000 MaiK Tokens a month, with your mobile verified");
+  assert.equal(l.pro, "3,00,000 MaiK Tokens a month, up to 20,000 a day");
+  assert.equal(OB.allowLines(null, "pro"), null);
+  assert.equal(OB.allowLines({ free: { month: 0 }, pro: { month: 300000 } }, "pro").free, "No cloud MaiK Tokens");
+});
+
+test("allowanceMatrix is built from the enforcing functions and follows env", async () => {
+  const B = await import("../functions/_aibudget.js");
+  const m = B.allowanceMatrix({}, 20000);
+  assert.equal(m.free.month, B.roleAllowance({}, false, null, true));
+  assert.equal(m.pro.month, B.roleAllowance({}, true, "doctor", true));
+  assert.equal(m.pro.day, 20000);
+  assert.equal(B.allowanceMatrix({ BUDGET_FREE_TOKENS: "8000" }, 20000).free.month, 8000);
+  assert.equal(B.allowanceMatrix({ AI_BUDGET_ON: "0" }, 0).free.month, 30000, "legacy flat caps when the budget is off");
+});
+
+test("specialty updates: specialty maps to a real push workspace, and the alert row states the weekly cap", () => {
+  const sum = readFileSync(new URL("../functions/_summarize.js", import.meta.url), "utf8");
+  const ws = JSON.parse(sum.match(/const WORKSPACES = (\[[^\]]+\])/)[1]);
+  for (const k of Object.keys(OB.WS_NAME)) assert.ok(ws.includes(k), k + " is a server workspace");
+  assert.equal(OB.specWorkspace("Otorhinolaryngology (ENT)"), "ent");
+  assert.equal(OB.specWorkspace("Obstetrics & Gynaecology"), "obstetrics_gynaecology");
+  assert.equal(OB.specWorkspace("Neonatology"), "paediatrics");
+  assert.equal(OB.specWorkspace("Orthopaedics"), "surgery");
+  assert.equal(OB.specWorkspace("Cardiology"), "internal_medicine");
+  assert.equal(OB.specWorkspace(null), "internal_medicine");
+  const src = readFileSync(new URL("../onboard-v2.js", import.meta.url), "utf8");
+  assert.match(src, /at most 3 a week/);
+  const q = readFileSync(new URL("../functions/_updates_pushq.js", import.meta.url), "utf8");
+  assert.match(q, /Math\.max\(1, Math\.min\(3, n\)\)/, "the server cap can never exceed the 3 the screen promises");
+});

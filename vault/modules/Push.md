@@ -91,3 +91,7 @@ DIFFERENT bundle, and debugging the source against it wastes the session. Read t
 the live WebView (CLAUDE.md has the procedure) before trusting a screenshot.
 
 Deps: [[WardSynQ]] (hospital fan-out), [[OTA Updates]] (how a client fix actually ships).
+
+
+## Weekly cap on update pushes (2026-12-04)
+`functions/_updates_pushq.js` `drain` caps native update pushes at `UPDATES_PUSH_WEEKLY_CAP` (default 3, clamped 1 to 3) per device token per IST week, counted in usageKv `updates:pushcap:<IST Monday>` (TTL 9 days, one read and one write per drain). `sendNativeToAll` takes `opts.filter` for this. Onboarding v2 step 3 promises "at most 3 a week". See [[plans/Onboarding-Conversion-v2]].

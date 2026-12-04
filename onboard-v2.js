@@ -106,6 +106,9 @@
     "NMC PG eLogbook": "Your NMC PG eLogbook",
     "MaiK explanations": "MaiK explanations on every question"
   };
+  // The Home tile pinned first after onboarding, per job (home.js SMD_HOME_PIN). "other" pins nothing.
+  var PIN_FOR_JOB = { abx: "antibiogram", dose: "dosecalc", read: "thorex", notes: "dictate", opd: "queue", docs: "docs",
+    guide: "guidelines", logbook: "pglog", exam: "prep" };
   function budgetFor(job) { return BUDGET[job] || BUDGET.other; }
   function proFeatures(job) { return budgetFor(job).filter(function (b) { return b[1] === "P"; }).map(function (b) { return b[0]; }); }
   function benefitLines(job) { return proFeatures(job).map(function (l) { return PRO_LINE[l] || l; }).slice(0, 3); }
@@ -160,11 +163,12 @@
      One row per source (the "all" setting, else its largest), only cells the rules engine kept, nothing below
      MIN_N isolates. Falls back state -> region -> India and says which. */
   var MIN_N = 30, DRUG = "nitrofurantoin";
-  function poolRows(rows) {
+  function poolRows(rows, drug) {
+    drug = drug || DRUG;
     var bySrc = {};
     (rows || []).forEach(function (r) {
       if (!r || r.derived || r.org !== "ecoli" || r.spec !== "urine" || !r.src) return;
-      var c = r.cells && r.cells[DRUG];
+      var c = r.cells && r.cells[drug];
       if (!c || c.act !== "keep" || typeof c.s !== "number" || !isFinite(c.s)) return;
       var n = +(c.nt || r.n) || 0; if (n <= 0) return;
       var id = r.src.id, cur = bySrc[id];
@@ -183,6 +187,12 @@
     if (region) { var g = poolRows(r.filter(function (x) { return x.src && x.src.region === region; })); if (g) { g.scope = "region"; g.label = REGION_NAME[region] + ", pooled"; return g; } }
     var a = poolRows(r); if (a) { a.scope = "india"; a.label = "All-India, pooled"; return a; }
     return { scope: "none" };
+  }
+  // "2026-12-04" -> "4 Dec 2026"; anything else is shown as given.
+  function asOfText(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ""));
+    if (!m) return String(d || "");
+    return (+m[3]) + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1] + " " + m[1];
   }
   function fmtN(n) {
     n = Math.round(+n || 0); var s = String(n), last = s.slice(-3), rest = s.slice(0, -3);
@@ -207,19 +217,47 @@
     var d = Math.ceil((Date.UTC(+m[1], +m[2] - 1, 1) - (now || Date.now())) / 864e5);
     return d > 0 ? d : null;
   }
+  /* Real allowance numbers from GET /api/billing/plans .allowances (functions/_aibudget.js allowanceMatrix, built from
+     the functions that enforce the caps). tier: the preselected paywall tier. Null when the server sent none. */
+  function allowLines(al, tier) {
+    if (!al || !al.free || !al.pro) return null;
+    var pro = tier === "physician" || tier === "physicianpro" ? (al.physician || al.pro) : al.pro;
+    var fm = +al.free.month || 0, pm = +pro.month || 0, pd = +pro.day || 0;
+    if (!pm) return null;
+    return {
+      free: fm ? fmtN(fm) + " MaiK Tokens a month" + (al.free.needs === "phone" ? ", with your mobile verified" : "") : "No cloud MaiK Tokens",
+      pro: fmtN(pm) + " MaiK Tokens a month" + (pd ? ", up to " + fmtN(pd) + " a day" : "")
+    };
+  }
+  /* Profile specialty -> the Medical Updates push workspace (functions/_summarize.js WORKSPACES). Unmatched and
+     trainees without a specialty get internal_medicine, the app's own default (home.js defaultWorkspace). */
+  var WS_NAME = { internal_medicine: "medicine", surgery: "surgery", ent: "ENT", ophthalmology: "ophthalmology",
+    obstetrics_gynaecology: "obstetrics and gynaecology", urology: "urology", dentistry_omfs: "dentistry and OMFS", paediatrics: "paediatrics" };
+  function specWorkspace(spec) {
+    var x = String(spec || "").toLowerCase();
+    if (/otorhino|\bent\b/.test(x)) return "ent";
+    if (/ophthal/.test(x)) return "ophthalmology";
+    if (/obstet|gynaec/.test(x)) return "obstetrics_gynaecology";
+    if (/urolog/.test(x)) return "urology";
+    if (/dent|maxillofacial|omfs/.test(x)) return "dentistry_omfs";
+    if (/paediatric|pediatric|neonat/.test(x)) return "paediatrics";
+    if (/surg|orthop/.test(x)) return "surgery";
+    return "internal_medicine";
+  }
   function durBucket(ms) { var s = ms / 1000; return s < 60 ? "lt60" : s <= 90 ? "60to90" : s <= 180 ? "90to180" : "gt180"; }
 
   var PURE = {
     ROLES: ROLES, JOBS_BY_ROLE: JOBS_BY_ROLE, PAINS_BY_JOB: PAINS_BY_JOB, JOB_LABEL: JOB_LABEL, PAIN_LABEL: PAIN_LABEL, ANSWER: ANSWER,
-    BUDGET: BUDGET, STATES: STATES, STATE_REGION: STATE_REGION, MIN_N: MIN_N,
+    BUDGET: BUDGET, STATES: STATES, STATE_REGION: STATE_REGION, REGION_NAME: REGION_NAME, MIN_N: MIN_N,
     answerLine: answerLine, jobLabel: jobLabel, budgetFor: budgetFor, proFeatures: proFeatures, benefitLines: benefitLines,
     paywallFor: paywallFor, weekState: weekState, fmtIST: fmtIST, shortDate: shortDate, poolRows: poolRows, sampleFor: sampleFor,
-    fmtN: fmtN, monthOptions: monthOptions, daysTo: daysTo, durBucket: durBucket, EXAMS_BY_ROLE: EXAMS_BY_ROLE
+    PIN_FOR_JOB: PIN_FOR_JOB, allowLines: allowLines, specWorkspace: specWorkspace, WS_NAME: WS_NAME, fmtN: fmtN, monthOptions: monthOptions, daysTo: daysTo, durBucket: durBucket, EXAMS_BY_ROLE: EXAMS_BY_ROLE
   };
   if (NODE) { module.exports = PURE; return; }
 
   /* ================================= browser ================================= */
   var D = G.document, ROOT_ID = "ob2Root", FLAG = "smd_onboard_v2";
+  var _animStep = null;
   var S = null, _decision = null, _arm = "none", _doneHere = false, _resolve = null, _root = null, _t0 = 0;
 
   function flag() {
@@ -279,45 +317,47 @@
     if (D.getElementById("ob2Css")) return;
     var st = D.createElement("style"); st.id = "ob2Css";
     st.textContent =
-      "#ob2Root{--o-bg:#f6f7f5;--o-card:#fff;--o-ink:#14202b;--o-mut:#5a7184;--o-line:#d7dee3;--o-acc:var(--teal,#0e6e63);--o-acc-soft:#e3f1ee;--o-on:#fff;" +
+      // Owner palette, always dark (owner 2026-12-04: dark cinematic): one accent, no glow, no gradient.
+      "#ob2Root{--o-bg:#0a0a0a;--o-card:#141414;--o-card2:#1d1d1d;--o-ink:#f2f2f0;--o-mut:rgba(242,242,240,.66);--o-line:rgba(255,255,255,.11);--o-acc:#42cdb5;--o-acc-soft:#0f2622;--o-on:#04211c;--o-ease:cubic-bezier(.23,1,.32,1);color-scheme:dark;" +
       "position:fixed;inset:0;z-index:2147482000;background:var(--o-bg);color:var(--o-ink);display:flex;flex-direction:column;--o-f:-apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,'Segoe UI',sans-serif;font:400 1rem/1.45 var(--o-f);-webkit-text-size-adjust:100%}" +
-      "body.dark #ob2Root{--o-bg:#0d1417;--o-card:#162026;--o-ink:#e7eef0;--o-mut:#9db0ba;--o-line:#2a3a42;--o-acc-soft:#123631}" +
-      "@media (prefers-color-scheme:dark){body:not(.light) #ob2Root{--o-bg:#0d1417;--o-card:#162026;--o-ink:#e7eef0;--o-mut:#9db0ba;--o-line:#2a3a42;--o-acc-soft:#123631}}" +
       "#ob2Root *{box-sizing:border-box}" +
       ".ob2-top{padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 0;max-width:560px;width:100%;margin:0 auto}" +
-      ".ob2-prog{display:flex;gap:4px}.ob2-prog i{flex:1;height:4px;border-radius:2px;background:var(--o-line)}.ob2-prog i.on{background:var(--o-acc)}" +
+      ".ob2-prog{display:flex;gap:4px}.ob2-prog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}.ob2-prog i:after{content:'';display:block;height:100%;background:var(--o-ink);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--o-ease)}.ob2-prog i.on:after{transform:scaleX(1)}" +
       ".ob2-nav{display:flex;justify-content:space-between;align-items:center;min-height:44px}" +
       ".ob2-tbtn{min-height:44px;min-width:44px;padding:0 6px;border:none;background:none;color:var(--o-mut);font:600 .9375rem/1 var(--o-f);cursor:pointer}" +
       ".ob2-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 24px;max-width:560px;width:100%;margin:0 auto}" +
       ".ob2-over{font:600 .8125rem/1.4 var(--o-f);color:var(--o-mut);margin:4px 0 6px}" +
-      ".ob2-h{font:700 1.625rem/1.2 var(--o-f);letter-spacing:-.01em;margin:0 0 6px}.ob2-sub{color:var(--o-mut);margin:0 0 18px}" +
+      ".ob2-h{font:700 clamp(1.625rem,7vw,2rem)/1.14 var(--o-f);margin:6px 0 8px;text-wrap:balance}.ob2-sub{color:var(--o-mut);margin:0 0 18px;text-wrap:pretty}" +
       ".ob2-q{font:700 1.0625rem/1.3 var(--o-f);margin:22px 0 10px}" +
       ".ob2-chips{display:flex;flex-wrap:wrap;gap:8px}.ob2-chips.col{flex-direction:column}" +
-      ".ob2-chip{min-height:44px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--o-line);background:var(--o-card);color:var(--o-ink);font:600 .9375rem/1.3 var(--o-f);text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px}" +
+      ".ob2-chip{min-height:52px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--o-line);background:var(--o-card);color:var(--o-ink);font:600 .9375rem/1.3 var(--o-f);text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px;-webkit-tap-highlight-color:transparent;transition:transform .14s ease,border-color .18s ease,background-color .18s ease}.ob2-chip:active{transform:scale(.97)}" +
       ".ob2-chips:not(.col) .ob2-chip{flex:1 1 calc(50% - 4px)}" +
       ".ob2-chip[aria-pressed=true]{border-color:var(--o-acc);background:var(--o-acc-soft)}" +
       ".ob2-chip .ck{margin-left:auto;flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--o-line)}" +
-      ".ob2-chip[aria-pressed=true] .ck{background:var(--o-acc);border-color:var(--o-acc);box-shadow:inset 0 0 0 4px var(--o-acc-soft)}" +
-      ".ob2-card{background:var(--o-card);border:1px solid var(--o-line);border-radius:16px;padding:16px;margin-top:14px}" +
-      ".ob2-ans{background:var(--o-acc-soft);border:none;font-weight:600}" +
+      ".ob2-chip .ck{transition:background-color .15s ease,border-color .15s ease}.ob2-chip[aria-pressed=true] .ck{background:var(--o-acc);border-color:var(--o-acc);box-shadow:inset 0 0 0 5px var(--o-acc-soft)}" +
+      ".ob2-card{background:var(--o-card);border:1px solid var(--o-line);border-radius:20px;padding:16px;margin-top:14px}" +
+      ".ob2-ans{background:var(--o-acc-soft);border-color:rgba(66,205,181,.35);font-weight:600;animation:ob2up .45s var(--o-ease) both}" +
       ".ob2-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 0;border-bottom:1px solid var(--o-line);width:100%;background:none;border-left:0;border-right:0;border-top:0;color:var(--o-ink);font:inherit;text-align:left;cursor:pointer}" +
       ".ob2-row:last-child{border-bottom:none}.ob2-row b{font-weight:600}.ob2-row span.v{color:var(--o-mut);text-align:right}" +
       ".ob2-tag{font:700 .6875rem/1 var(--o-f);letter-spacing:.04em;padding:4px 7px;border-radius:6px;background:var(--o-line);color:var(--o-ink)}.ob2-tag.p{background:var(--o-acc);color:var(--o-on)}" +
       ".ob2-mut{color:var(--o-mut);font-size:.875rem}.ob2-big{font:700 1.375rem/1.2 var(--o-f);margin:6px 0}" +
       ".ob2-foot{padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px);max-width:560px;width:100%;margin:0 auto;background:var(--o-bg)}" +
-      ".ob2-btn{width:100%;min-height:52px;border:none;border-radius:14px;background:var(--o-acc);color:var(--o-on);font:600 1.0625rem/1 var(--o-f);cursor:pointer}" +
-      ".ob2-btn[disabled]{opacity:.45;cursor:default}" +
+      ".ob2-btn{width:100%;min-height:56px;border:none;border-radius:18px;background:var(--o-ink);color:var(--o-bg);font:700 1.0625rem/1 var(--o-f);cursor:pointer;transition:transform .14s ease,opacity .2s ease}.ob2-btn:active{transform:scale(.98)}" +
+      ".ob2-btn[disabled]{opacity:.32;cursor:default}.ob2-btn[disabled]:active{transform:none}#ob2Root :focus-visible{outline:2px solid var(--o-acc);outline-offset:2px}.ob2-h:focus{outline:none}" +
       ".ob2-tonal{min-height:44px;padding:0 16px;border:none;border-radius:12px;background:var(--o-acc-soft);color:var(--o-ink);font:600 .9375rem/1 var(--o-f);cursor:pointer;margin-top:12px}" +
       ".ob2-link{display:block;width:100%;min-height:44px;margin-top:4px;border:none;background:none;color:var(--o-ink);font:600 .9375rem/1 var(--o-f);cursor:pointer}" +
       ".ob2-pill{font:700 .75rem/1 var(--o-f);padding:5px 9px;border-radius:999px;background:var(--o-line);color:var(--o-ink);white-space:nowrap}.ob2-pill.ok{background:var(--o-acc);color:var(--o-on)}" +
-      ".ob2-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:374px){.ob2-cols{grid-template-columns:1fr}}" +
+      ".ob2-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:10px}" +
+      ".ob2-allow{margin-top:12px;padding-top:10px;border-top:1px solid var(--o-line);display:flex;flex-direction:column;gap:2px}.ob2-allow b{font-variant-numeric:tabular-nums}" +
       ".ob2-cols .ob2-card{margin-top:0}.ob2-li{display:flex;gap:8px;margin-top:8px;font-weight:600}.ob2-li:before{content:'';flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--o-acc)}" +
-      ".ob2-sheet{position:fixed;inset:0;z-index:2147482100;background:rgba(0,0,0,.4);display:flex;align-items:flex-end}" +
-      ".ob2-sheet>div{background:var(--o-bg);width:100%;max-width:560px;margin:0 auto;max-height:80vh;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column}" +
+      ".ob2-sheet{position:fixed;inset:0;z-index:2147482100;background:rgba(0,0,0,.62);display:flex;align-items:flex-end}.ob2-sheet>div{animation:ob2sheet .32s var(--o-ease) both}@keyframes ob2sheet{from{transform:translateY(24px);opacity:0}}" +
+      ".ob2-sheet>div{background:var(--o-card);border-top:1px solid var(--o-line);width:100%;max-width:560px;margin:0 auto;max-height:80vh;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column}" +
       ".ob2-sheet input{min-height:44px;width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--o-line);background:var(--o-card);color:var(--o-ink);font:inherit;margin:10px 0}" +
       ".ob2-sheet .lst{overflow-y:auto;flex:1}" +
       ".ob2-sel{min-height:44px;width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--o-line);background:var(--o-card);color:var(--o-ink);font:inherit}" +
-      ".ob2-in{animation:ob2in .2s ease}@keyframes ob2in{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.ob2-in{animation:none}}";
+      ".ob2-in>*{animation:ob2up .45s var(--o-ease) both}.ob2-in>*:nth-child(2){animation-delay:50ms}.ob2-in>*:nth-child(3){animation-delay:100ms}.ob2-in>*:nth-child(4){animation-delay:150ms}.ob2-in>*:nth-child(n+5){animation-delay:200ms}" +
+      "@keyframes ob2up{from{opacity:0;transform:translateY(10px)}}" +
+      "@media (prefers-reduced-motion:reduce){#ob2Root *,#ob2Root *:after{animation:none !important;transition:none !important}}";
     D.head.appendChild(st);
   }
 
@@ -336,12 +376,41 @@
       '<div class="ob2-top"><div class="ob2-prog" role="progressbar" aria-label="Setup progress" aria-valuemin="1" aria-valuemax="' + plan.length + '" aria-valuenow="' + (idx + 1) + '">' + prog + '</div>' +
       '<div class="ob2-nav">' + (o.back ? '<button class="ob2-tbtn" data-a="back" aria-label="Back">Back</button>' : "<span></span>") +
       (o.skip ? '<button class="ob2-tbtn" data-a="skipall">Skip setup</button>' : "<span></span>") + '</div></div>' +
-      '<div class="ob2-body ob2-in" id="ob2Body">' + o.body + '</div>' +
+      '<div class="ob2-body' + (_animStep !== S.step ? " ob2-in" : "") + '" id="ob2Body">' + o.body + '</div>' +
       '<div class="ob2-foot">' + o.foot + '</div>';
+    _animStep = S.step;   // enter animation once per step, not on every tap (a re-render replaces the body)
     wire();
   }
   function chip(act, val, label, on) {
     return '<button class="ob2-chip" data-a="' + act + '" data-v="' + esc(val) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + '<span class="ck" aria-hidden="true"></span></button>';
+  }
+
+  /* ----------------------------------- step 0: the story ----------------------------------- */
+  /* The particle opener (onboard-story.js track "ob2", which also asks the role) and the playable example case
+     (onboard-case.js). Not counted in the progress bar. Skipping the opener skips the case too. */
+  function step0() {
+    if (S.storyRunning) return;
+    S.storyRunning = true;
+    _root.style.display = "none";
+    var ST = G.SMD_STORY, C = G.SMD_CASE;
+    var after = function () {
+      if (!S || S.finished) return;
+      S.storyRunning = false; _root.style.display = ""; S.step = 1; saveLocal(); render();
+    };
+    var playCase = function () {
+      if (!C || typeof C.play !== "function") return after();
+      track("ob2_case_view", { role: S.role || undefined });
+      Promise.resolve(C.play({ role: S.role, state: S.state, track: track })).then(after, after);
+    };
+    if (!ST || typeof ST.play !== "function") return playCase();
+    track("ob2_story_view", {});
+    Promise.resolve(ST.play("ob2")).then(function (r) {
+      var role = r && r.answers && r.answers.role;
+      if (role && JOBS_BY_ROLE[role] && S.role !== role) { S.role = role; S.job = null; S.pain = null; track("ob2_s1_role", { role: role }); saveLocal(); }
+      if (r && r.skipped) { track("ob2_story_skip", {}); return after(); }
+      track("ob2_story_done", {});
+      playCase();
+    }, after);
   }
 
   /* ----------------------------------- step 1 ----------------------------------- */
@@ -443,7 +512,7 @@
       '<p style="margin:8px 0 0">' + esc(body) + '</p>' + (btn ? '<button class="ob2-tonal" data-a="verify">' + esc(btn) + '</button>' : "") + '</div>';
   }
   function alertRows() {
-    var rows = ["Clinical Bulletins signed by physicians"];
+    var rows = ["Clinical Bulletins signed by physicians", "Guideline and drug updates in " + WS_NAME[specWorkspace(S.speciality)] + ", at most 3 a week"];
     if (S.job === "exam") rows.push("Your daily study reminder at 7:30 pm");
     return rows;
   }
@@ -473,6 +542,7 @@
       var k = t.getAttribute("data-s"); el.remove();
       if (k === "no") { S.push = "dismissed"; track("ob2_s3_push_result", { push: "dismissed" }); return rerender(3); }
       track("ob2_s3_push_soft_allow", {});
+      subscribeSpecialty();
       var en = G.SMD_enableNativePush;
       if (typeof en !== "function") { S.push = "unavailable"; track("ob2_s3_push_result", { push: "unavailable" }); return rerender(3); }
       Promise.resolve(en()).then(function (ok) {
@@ -481,6 +551,14 @@
         rerender(3);
       }, function () { S.push = "denied"; rerender(3); });
     };
+  }
+  // Subscribe this phone's updates push to the doctor's specialty, unless they already chose workspaces in Settings.
+  function subscribeSpecialty() {
+    try {
+      var cur = JSON.parse(G.localStorage.getItem("smd_notif_prefs") || "null");
+      if (cur && Array.isArray(cur.workspaces) && cur.workspaces.length) return;
+      G.localStorage.setItem("smd_notif_prefs", JSON.stringify({ workspaces: [specWorkspace(S.speciality)], branches: [], push_enabled: true }));
+    } catch (e) {}
   }
   function checkPushAlready() {
     try {
@@ -520,14 +598,17 @@
           '<span><b>' + esc(t.initials) + ', ' + esc(t.designation) + '</b><br><span class="ob2-mut">' + esc(t.city) + (t.state ? ", " + esc(t.state) : "") + ' · Registration verified · Shared with permission' + (t.sharedOn ? ", " + esc(t.sharedOn) : "") + '</span></span></figcaption></figure>';
       }).join("");
     } else {
-      var who = p.audience === "student" ? "verified medical students" : "verified doctors";
-      b = '<h1 class="ob2-h">You are in good company</h1><div class="ob2-card"><div class="ob2-big">More than ' + fmtN(p.count) + '</div><p style="margin:4px 0 0">' + who + ' in ' + esc(p.state) + ' opened StewardMD in the last 30 days.</p></div>';
+      // Exactly what functions/_onboard_jobs.js counts: verified accounts by the state of their council record.
+      var who = p.audience === "student" ? "medical students and interns in " + esc(p.state) + " have verified their ID" : "doctors registered with the " + esc(p.state) + " council have verified their registration";
+      b = '<h1 class="ob2-h">You are in good company</h1><div class="ob2-card"><div class="ob2-big">More than ' + fmtN(p.count) + '</div><p style="margin:4px 0 0">' + who + ' on StewardMD.</p>' +
+        (p.asOf ? '<p class="ob2-mut" style="margin:8px 0 0">Counted on ' + esc(asOfText(p.asOf)) + '.</p>' : "") + '</div>';
     }
     frame({ back: true, skip: false, body: b, foot: '<button class="ob2-btn" data-a="next">Continue</button>' });
   }
 
   /* ----------------------------------- step 5 ----------------------------------- */
-  function prepEnforced() { try { return G.localStorage.getItem("smd_prep_pro_enforce") === "1"; } catch (e) { return false; } }
+  // Mirrors prep-pro.js enforce(): ON unless the kill switch smd_prep_pro_enforce = "0" (owner 2026-12-04).
+  function prepEnforced() { try { return G.localStorage.getItem("smd_prep_pro_enforce") !== "0"; } catch (e) { return true; } }
   function step5() {
     var st = S.status || {}, w = weekState(st), exam = S.job === "exam";
     if (w === "pending") {
@@ -552,9 +633,11 @@
     var pw = paywallFor(S.role), tierName = exam ? "PrepNucleus Pro" : TIER_NAME[pw.preselect];
     var sub = verified ? "It stays on your free account. Here is what " + tierName + " adds for you." : "It stays on your account once your registration is verified. Here is what " + tierName + " adds for you.";
     var banner = w === "in" ? '<div class="ob2-card" role="note">Your free Pro week ends on ' + esc(fmtIST(st.until, true)) + '. After that you move to Free. ' + (verified ? "Nothing you saved is deleted." : "Verify your registration to keep your account.") + '</div>' : "";
-    var free = '<div class="ob2-card"><div style="font-weight:700">Free, always</div><p style="margin:8px 0 0">Your antibiogram default, your workspace' + (exam ? " and your study plan" : "") + '. Plus the library, calculators, drug lookup and on-device MaiK.</p></div>';
+    var al = exam ? null : allowLines(S.allow, pw.preselect);
+    var num = function (t) { return '<div class="ob2-allow"><span class="ob2-mut">Cloud MaiK</span><b>' + esc(t) + '</b></div>'; };
+    var free = '<div class="ob2-card"><div style="font-weight:700">Free, always</div><p style="margin:8px 0 0">Your antibiogram default, your workspace' + (exam ? " and your study plan" : "") + '. Plus the library, calculators, drug lookup and on-device MaiK.</p>' + (al ? num(al.free) : "") + '</div>';
     var pro = '<div class="ob2-card" style="border-color:var(--o-acc)"><div style="font-weight:700">' + esc(tierName) + ' adds</div>' +
-      (exam ? ["The full daily plan", "Questions beyond 50 a day", "MaiK explanations"] : proFeatures(S.job)).map(function (f) { return '<div class="ob2-li">' + esc(f) + '</div>'; }).join("") + '</div>';
+      (exam ? ["The full daily plan", "Questions beyond 50 a day", "MaiK explanations"] : proFeatures(S.job)).map(function (f) { return '<div class="ob2-li">' + esc(f) + '</div>'; }).join("") + (al ? num(al.pro) : "") + '</div>';
     var tie = S.pain === "paper" ? "Scribe drafts the note while you dictate. You edit and sign." :
       S.pain === "check" ? "Cloud answers give a second check on every case, not just the first few each month." :
       S.pain === "slow" ? "Case sync means a case you saved on the ward is on your phone in OPD." :
@@ -723,6 +806,7 @@
   function render() {
     if (!_root) return;
     var n = S.step;
+    if (n === 0) { return step0(); }
     if (n === 1) { step1(); }
     else if (n === 2) { step2(); }
     else if (n === 3) { step3(); checkPushAlready(); }
@@ -738,6 +822,7 @@
     S.finished = true;
     track("ob2_done", { dur: durBucket(Date.now() - _t0) });
     saveWorkspace(true);
+    if (!skipped) pinHome();
     _doneHere = true;
     try { var u = user(); G.localStorage.setItem("smd_ob2_done:" + (u ? u.uid : "anon"), "1"); G.localStorage.removeItem(skey()); } catch (e) {}
     if (_root) { try { _root.remove(); } catch (e) {} _root = null; }
@@ -745,6 +830,23 @@
     var r = _resolve; _resolve = null;
     if (r) r({ done: true, skipped: skipped === true, inPrep: !!S.inPrep });
   }
+
+  // Pin the chosen job's tool first on Home, once per account; home.js may load after this, so retry briefly.
+  function pinHome() {
+    var act = PIN_FOR_JOB[S.job]; if (!act) return;
+    var u = user(), k = "smd_ob2_pinned:" + (u ? u.uid : "anon");
+    try { if (G.localStorage.getItem(k)) return; } catch (e) {}
+    var n = 0, iv = setInterval(function () {
+      n++;
+      if (typeof G.SMD_HOME_PIN === "function") {
+        clearInterval(iv);
+        var ok = false; try { ok = G.SMD_HOME_PIN(act); } catch (e) { ok = false; }
+        if (ok) { try { G.localStorage.setItem(k, act); } catch (e) {} track("ob2_home_pin", { job: S.job }); }
+      } else if (n > 40) clearInterval(iv);
+    }, 250);
+  }
+
+  function loadAllow() { return api("/api/billing/plans").then(function (x) { S.allow = (x && x.s === 200 && x.d && x.d.allowances) || null; }, function () { S.allow = null; }); }
 
   /* Prefill from the profile the account already has (role, specialty, state). */
   function prefill() {
@@ -775,19 +877,20 @@
     if (_root) return Promise.resolve({ done: false });
     css();
     var resumed = loadLocal();
-    S = resumed || { v: 1, step: 1, role: null, job: null, pain: null, speciality: null, practice: [], state: null, exam: null, examMonth: "undecided", push: null, startedAt: Date.now() };
-    S.finished = false; S.saving = false; S.sample = undefined;
+    S = resumed || { v: 1, step: storyReady() ? 0 : 1, role: null, job: null, pain: null, speciality: null, practice: [], state: null, exam: null, examMonth: "undecided", push: null, startedAt: Date.now() };
+    S.finished = false; S.saving = false; S.sample = undefined; S.storyRunning = false;
     if (resumed) track("ob2_resume", { step: String(S.step) });
     _t0 = Date.now();
     _root = D.createElement("div"); _root.id = ROOT_ID; _root.setAttribute("role", "dialog"); _root.setAttribute("aria-modal", "true"); _root.setAttribute("aria-label", "Set up StewardMD");
     D.body.appendChild(_root); D.body.style.overflow = "hidden";
     var p = new Promise(function (res) { _resolve = res; });
-    Promise.all([prefill(), refreshStatus()]).then(function () { if (S.step > 1 && S.step !== 4) loadProof(); render(); });
+    Promise.all([prefill(), refreshStatus(), loadAllow()]).then(function () { if (S.step > 1 && S.step !== 4) loadProof(); render(); });
     render();
     // Testimonial match needs the role; fetch it in the background once Step 1 is answered.
     var iv = setInterval(function () { if (!S || S.finished) return clearInterval(iv); if (S.role && S.proofKind === undefined) { clearInterval(iv); loadProof(); } }, 700);
     return p;
   }
+  function storyReady() { return !!(G.SMD_STORY && typeof G.SMD_STORY.play === "function") || !!(G.SMD_CASE && typeof G.SMD_CASE.play === "function"); }
   function active() { return !!_root; }
   function doneHere() { try { var u = user(); return _doneHere || G.localStorage.getItem("smd_ob2_done:" + (u ? u.uid : "anon")) === "1"; } catch (e) { return _doneHere; } }
 

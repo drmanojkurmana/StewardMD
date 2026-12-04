@@ -12695,3 +12695,16 @@ A set (PYQ paper, subject of a paper, module PYQs, NEET-SS paper, plan day) is t
 complete: a test once submitted, practice once every question is answered or timed out. A lesson is ticked when its last
 step is reached. Opening alone never ticks; a ticked set still opens and can be redone (the tick date updates). Stored
 in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mode. See [[modules/PrepNucleus]].
+
+
+## 2026-12-04 - Onboarding v2 second pass: story + case, push cap, prep enforcement ON
+- **Story**: owner chose "Particle opener + case" and "Dark cinematic". Step 0 is a 3:12 AM opener then a playable
+  example case (onboard-case.js). It uses only verified dose rules (`SMD_SAFETY.renalDoseFor`, drafts hidden) and the
+  real antibiogram pool, says "Example patient" on every beat, and grades taps without "correct/wrong answer" wording.
+- **Update pushes capped at 3 a week per device** (`UPDATES_PUSH_WEEKLY_CAP`, clamped 1 to 3), so the step 3 promise
+  "at most 3 a week" is enforced by the server, not just stated.
+- **PrepNucleus enforcement ON by default** (owner: "Turn ON now"), before a real payment test. Risk: a payment path
+  failure would lock free users out of paid content with no way to pay. Kill switch: `smd_prep_pro_enforce = "0"`.
+- **Step 4 stat narrowed** to "doctors registered with the <State> council have verified their registration", because
+  nothing records per-account app opens; the draft's "opened in the last 30 days" could not be backed.
+- **Recovery point**: commit `6df6d431` (onboarding v2 first pass) is the parent; the recovery tag push was refused (403).
