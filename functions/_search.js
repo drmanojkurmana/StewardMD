@@ -318,6 +318,8 @@ export function rankTrustedResults(results, question) {
       else if (/\b(review|overview|management of|treatment of)\b/i.test(r.title || "")) score += 10;
       if (/^\s*\d{1,4}\.\s|\b(abstract|poster|conference|meeting|supplement)\b/i.test(r.title || "")) score -= 40;
       else if (/\b(retrospective|observational|cohort|case report|single[- ]cent(?:er|re))\b/i.test(r.title || "")) score -= 15;
+      // A single patient's case report ("A 66-Year-Old Man Presenting with...") is not an answer to a treatment question.
+      if (/\b\d{1,3}[\s-]*year[\s-]*old\b|\bcase report\b|\bpresenting with\b/i.test(r.title || "")) score -= 30;
     }
     return { r, idx, score };
   }).sort((a, b) => (b.score - a.score) || (a.idx - b.idx)).map((x) => x.r);
@@ -375,6 +377,29 @@ export function pageOnTopic(question, title, text) {
   if (!terms.length) return true;
   const hay = expandClinicalAbbr(String(title || "") + " " + String(text || "")).toLowerCase();   // a page that says "CAP" is about pneumonia
   return terms.some(function (t) { return hay.indexOf(t.length > 6 ? t.slice(0, t.length - 2) : t) >= 0; });
+}
+
+/* A case-style question ("66-year-old man has metastatic gastric adenocarcinoma... HER2 ... Which targeted agent
+ * is standard ...?") was searched by its first dozen words: age and history, never the marker or the ask, so a case
+ * report about a 66-year-old man ranked first (iPhone 2026-12-04). For a long question that ends in a question
+ * sentence: test markers (HER2, PD-L1, EGFR, BRAF V600E) first, then the question sentence, then the findings with
+ * age, sex and narrative words removed. Short questions are returned unchanged. */
+export function caseQuestionFirst(q) {
+  const s = String(q || "").replace(/\s+/g, " ").trim();
+  if (s.split(" ").length < 25) return s;
+  const sents = s.match(/[^.?!]+[.?!]*/g) || [s];
+  let qi = -1;
+  for (let i = sents.length - 1; i >= 0; i--) {
+    if (/\?\s*$/.test(sents[i]) || /^\s*(?:which|what|how|when|who|is|are|should|does|do|can)\b/i.test(sents[i])) { qi = i; break; }
+  }
+  if (qi < 1) return s;
+  const ask = sents[qi].trim();
+  const rest = sents.filter(function (_, i) { return i !== qi; }).join(" ")
+    .replace(/\b\d{1,3}[\s-]*(?:year|yr|month|day|week)s?[\s-]*old\b/gi, " ")
+    .replace(/\b(?:a|an|the|man|woman|male|female|boy|girl|gentleman|lady|patient|presents?|presented|presenting|with|has|had|have|shows?|showed|reveals?|revealed|history|of|in|most|is|was|are|were)\b/gi, " ");
+  const markers = (s.match(/\b(?:[A-Z]{2,}[0-9][A-Z0-9-]*|[A-Z]{2,}-?[A-Z]?[0-9]+|[A-Z]{3,}(?:\s+V\d{3}[A-Z])?|PD-?L1|MSI-H|dMMR)\b/g) || [])
+    .filter(function (m, i, a) { return a.indexOf(m) === i; });
+  return (markers.join(" ") + " " + ask + " " + rest).replace(/[,;]+/g, " ").replace(/\s+/g, " ").trim();
 }
 
 /* Shape the TinyFish search query for treatment/dose/population intent (Task 10). */
