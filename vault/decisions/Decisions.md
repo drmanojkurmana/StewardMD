@@ -12722,3 +12722,5 @@ in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mod
   running on a phone still expires normally through `guest-timer.js`.
 - Undo: delete the `#guestBlock,#guestBtn` rule in `#gateNoGuestCss`.
 - Same change: the gate mark is now an app-icon tile (white knot on a dark teal gradient squircle, 88px; "MD" #1f9a88 on the gate) instead of the flat 150px teal glyph.
+- Landing CTA "Start Clinical Assessment" (owner: "vibe coded"): solid near-white button with a chevron, no gradient
+  or teal glow, in `#splashCtaCss`, so the landing and the sign-in screen share one primary button style.

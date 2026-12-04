@@ -1179,7 +1179,7 @@ html.smd-splash-v2 #splash .splash-module-pill{
         <button class="demo-dot-btn" data-i="4" aria-label="Show preview case 5"></button>
       </div>
 
-      <button class="demo-cta" id="demoCTABtn">Start Clinical Assessment →</button>
+      <button class="demo-cta" id="demoCTABtn"><span>Start Clinical Assessment</span><svg class="demo-cta-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div style="margin-top:12px;font-size:11px;font-style:italic;color:rgba(246,247,245,0.35);text-align:center;line-height:1.5;padding:0 8px;">
         "Be ready for the day when you are the only thing standing between a patient and the grave."
       </div>
@@ -1317,6 +1317,19 @@ html.smd-splash-v2 #splash .splash-module-pill{
   </div>
 </div>
 
+<style id="splashCtaCss">
+/* Landing CTA (owner, 2026-12-04: "vibe coded"): solid near-white primary like the sign-in buttons.
+   No gradient, no coloured glow; one hairline, a small lift, a press state. */
+html.smd-splash-v2 #splash .demo-cta,#splash .demo-cta{display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:54px;padding:0 20px;margin-top:18px;border:0;border-radius:14px;
+  background:#f5f7f6;color:#0b1c1f;font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.01em;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.35),0 8px 20px -10px rgba(0,0,0,.6);
+  transition:transform .12s ease-out,background-color .12s ease-out}
+html.smd-splash-v2 #splash .demo-cta:active,#splash .demo-cta:active{transform:scale(.98);background:#e6ebe9}
+#splash .demo-cta:focus-visible{outline:2px solid #1f9a88;outline-offset:3px}
+#splash .demo-cta-chev{flex:none;opacity:.55;margin-right:-4px}
+@media (prefers-reduced-motion:reduce){#splash .demo-cta{transition:none}}
+</style>
 <style id="gateNoGuestCss">
 /* Sign-in gate: no guest option (owner, 2026-12-04). !important beats app.js's inline style reset. */
 #guestBlock,#guestBtn{display:none!important}
