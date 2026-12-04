@@ -135,11 +135,17 @@ function kv() { const m = new Map(); return { m, get: async (k) => (m.has(k) ? m
 const START = Date.UTC(2026, 11, 5);
 const ENV = { ONBOARD_V2_SPLIT: "50", ONBOARD_V2_START: String(START), ONBOARD_V2_SALT: "t" };
 const NEW = { phoneVerified: true, trialStart: START + 1000 };
-test("split defaults to 0 (nobody in arm b) and is clamped", () => {
-  assert.equal(SV.splitOf({}), 0); assert.equal(SV.splitOf({ ONBOARD_V2_SPLIT: "150" }), 100); assert.equal(SV.splitOf({ ONBOARD_V2_SPLIT: "-3" }), 0);
+test("on by default: split defaults to 100, start to the switch-on day; \"0\" is the kill switch; clamped", () => {
+  assert.equal(SV.splitOf({}), 100); assert.equal(SV.splitOf({ ONBOARD_V2_SPLIT: "" }), 100);
+  assert.equal(SV.splitOf({ ONBOARD_V2_SPLIT: "0" }), 0);
+  assert.equal(SV.splitOf({ ONBOARD_V2_SPLIT: "150" }), 100); assert.equal(SV.splitOf({ ONBOARD_V2_SPLIT: "-3" }), 0);
+  assert.equal(SV.startOf({}), SV.DEFAULT_START);
+  assert.equal(new Date(SV.DEFAULT_START).toISOString().slice(0, 10), "2026-12-04");
+  assert.equal(SV.ineligible({}, { phoneVerified: true, trialStart: SV.DEFAULT_START - 1 }), "existing-account", "accounts from before the switch-on never see it");
+  assert.equal(SV.ineligible({}, { phoneVerified: true, trialStart: SV.DEFAULT_START + 1 }), "");
 });
 test("eligibility: phone-verified new accounts only; never owners, testers, existing accounts or before start", () => {
-  assert.equal(SV.ineligible({}, NEW), "not-started");
+  assert.equal(SV.ineligible({ ONBOARD_V2_START: "0" }, NEW), "not-started");
   assert.equal(SV.ineligible(ENV, NEW), "");
   assert.equal(SV.ineligible(ENV, NEW, { owner: true }), "owner");
   assert.equal(SV.ineligible(ENV, Object.assign({}, NEW, { tier: "ultimate" })), "tester");

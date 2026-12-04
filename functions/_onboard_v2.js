@@ -2,13 +2,13 @@
  *
  * Pure helpers + KV records for the A/B test of the six-step first run. Nothing here grants access or
  * changes a price: it assigns a test arm, stores the doctor's onboarding answers (never patient data),
- * matches a consented testimonial, and floors a state count. Off unless ONBOARD_V2_SPLIT > 0.
+ * matches a consented testimonial, and floors a state count. ON by default (owner 2026-12-04: "turn on by default").
  *
  * Env:
- *   ONBOARD_V2_SPLIT   0..100, percent of NEW phone-verified accounts put in arm "b" (default 0 = off).
+ *   ONBOARD_V2_SPLIT   0..100, percent of NEW phone-verified accounts put in arm "b" (default 100; "0" is the kill switch).
  *   ONBOARD_V2_SALT    hash salt; changing it reshuffles arms, so set it once (default "ob2-2026-12").
  *   ONBOARD_V2_START   epoch ms; only accounts whose first status check (claims.trialStart) is at or
- *                      after this enrol. Unset = nobody enrols (existing users never see the flow).
+ *                      after this enrol. Unset = DEFAULT_START (2026-12-04), so existing users never see the flow.
  * KV (usageKv):
  *   ob2:<uid>           { arm, enrolledAt, doneAt? }   sticky arm, written once at enrolment
  *   ob2:testimonials    [ { id, consentId, approvedAt, withdrawn?, quote, initials, designation, city,
@@ -28,12 +28,18 @@ export const STAT_FLOOR = 50;          // never show a state count below this
 export const STAT_ROUND = 10;          // and always round it DOWN to a multiple of this
 export const MAX_QUOTE = 240;
 
+export const DEFAULT_SPLIT = 100;
+export const DEFAULT_START = 1796380753836;   // 2026-12-04: accounts created from the day it was turned on
 export function splitOf(env) {
-  const n = parseInt(env && env.ONBOARD_V2_SPLIT, 10);
-  return isFinite(n) ? Math.max(0, Math.min(100, n)) : 0;
+  const raw = env && env.ONBOARD_V2_SPLIT;
+  if (raw == null || String(raw).trim() === "") return DEFAULT_SPLIT;
+  const n = parseInt(raw, 10);
+  return isFinite(n) ? Math.max(0, Math.min(100, n)) : DEFAULT_SPLIT;
 }
 export function startOf(env) {
-  const n = Number(env && env.ONBOARD_V2_START);
+  const raw = env && env.ONBOARD_V2_START;
+  if (raw == null || String(raw).trim() === "") return DEFAULT_START;
+  const n = Number(raw);
   return isFinite(n) && n > 0 ? n : 0;
 }
 function saltOf(env) { return String((env && env.ONBOARD_V2_SALT) || "ob2-2026-12"); }
