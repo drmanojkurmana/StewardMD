@@ -1,8 +1,9 @@
 # First-run onboarding v2: six steps to the paywall (PROPOSAL, 2026-12-03)
 
-Status: design only. Nothing built. Flag `smd_onboard_v2`, default OFF. Not a decision until the owner approves;
-the paywall preselection change in Step 6 amends the 2026-09-18 decision and must be logged in
-[[Decisions]] only once approved.
+Status: design only. Nothing built. Flag `smd_onboard_v2`, default OFF.
+Owner decisions 2026-12-04: purge stays and registration is required (0.1); role-based paywall preselect approved
+for test arm B only (amends 2026-09-18 only if B wins); exam users are sold the separate PrepNucleus price (7.1);
+testimonials use initials until legal review (5).
 
 Goal: 2x free-to-paid conversion within 14 days of install among phone-verified accounts, without breaking
 the guardrails in section 9. This is a target, not a forecast.
@@ -16,7 +17,7 @@ the flow ships.
 
 | # | Brief says | Code says | What this design does |
 |---|---|---|---|
-| 0.1 | "Their data is never deleted." "Skipping is never punished." | `functions/_lifecycle.js` `decidePurge()` spares `verified`, `traineeVerified`, active `provUntil`, paying and `verifiedAt`, but NOT `phoneVerifiedAt`. With `UNVERIFIED_PURGE_ON` + `UNVERIFIED_PURGE_HARD_DELETE` default ON, a phone-verified account that never verifies a registration is warned on day 5 and deleted after the purge window. | **Blocker.** Recommended: make `decidePurge()` skip accounts with `phoneVerifiedAt` (one line, own flag, recovery tag) before arm B starts. Until then every "stays free / saved" line below carries the disclosure variant marked `[PURGE-ON]`. |
+| 0.1 | "Their data is never deleted." "Skipping is never punished." | `functions/_lifecycle.js` `decidePurge()` spares `verified`, `traineeVerified`, active `provUntil`, paying and `verifiedAt`, but NOT `phoneVerifiedAt`. With `UNVERIFIED_PURGE_ON` + `UNVERIFIED_PURGE_HARD_DELETE` default ON, a phone-verified account that never verifies a registration is warned on day 5 and deleted after the purge window. | **Resolved (owner, 2026-12-04):** a verified NMC/SMC registration is the basic requirement to keep using the app; the purge stays as coded. The free week still starts from phone OR registration verification. So the brief's "data is never deleted" holds only for verified accounts, and every "saved / stays free" line below uses the `[PURGE-ON]` wording permanently. |
 | 0.2 | "Verifying an NMC/SMC registration grants the free Pro week." | 2026-09-27 `TRIAL_NEEDS_VERIFY`: the week starts at whichever came FIRST, phone OTP or registration. The target cohort is phone-verified, so many are already inside the week when onboarding opens. | Step 3 and Step 5 read the week state from `/api/billing/status` and never promise a week that is already running, used (`trialDenied` / `reason:"trial-used"`) or unavailable. |
 | 0.3 | Free tier = on-device MaiK; cloud MaiK and imaging reads are paid. | [[Role-Tiers]] section 10: Free (phone-verified) gets 10,000 MaiK Tokens (about 125 cloud answers) and 5 imaging reads a month. | The "Free / Pro" split renders quantities from the server matrix. Where Free has a small allowance it says "125 a month free, about 900 with Pro", never "only with Pro". |
 | 0.4 | Paywall shows tiers; preselect by role. | `pro-paywall.js` line 38 to 43: three cards (Pro / Physician / Physician Pro), Physician preselected, Trainee and Co-Resident behind "I'm a student or resident". | Step 6 adds a `preselect` + `cards` option, used only in arm B. Students never land on a sheet that hides their tier. |
@@ -144,7 +145,7 @@ any accuracy figure.
 
 CTA: **"Continue"**. Secondary (top right): **"Skip setup"**.
 "Skip setup" opens a small bottom sheet: title "Skip setup?", body "You can set this up later from Profile.
-Nothing is lost.", buttons "Skip" / "Keep going". `[PURGE-ON]` body unchanged (skip does not change purge).
+Nothing is lost.", buttons "Skip" / "Keep going". Skip does not change the purge rule; Step 3's disclosure still applies.
 Microcopy under the chips (small): "We use these answers to set up your app. No patient data."
 Error state: none possible offline (all local). If role is "MBBS student" and the server-held verified role is a
 doctor (or the reverse), keep the declared answer for layout and add nothing; role-features.js already prefers the
@@ -307,8 +308,12 @@ Subhead: "Two optional steps. You can do both later from Profile."
 | Intern | Verify your registration | "Use your provisional registration, or your college ID if it has not been issued yet. This is not a payment." | Verify registration |
 
 `[PURGE-ON]` add to the not-verified rows, as a plain last sentence: "Accounts without a verified registration are
-removed after 7 days. We email you on day 5 first." Shown only while 0.1 is unresolved; this is a disclosure of a
-real rule, so it appears in neutral text, never red, never with a timer.
+removed after 7 days. We email you on day 5 first." Always shown (owner decision 0.1: registration is required to
+keep using the app). It is a disclosure of a real rule, so it appears in neutral text, never red, never with a
+timer, and is shown once in the flow, not repeated on later steps. Students and interns: "Accounts without a
+verified registration or college ID are removed after 7 days..." (`traineeVerified` spares them).
+Because skipping verification does have a consequence, "Do these later" stays, but Card A must be the first card
+and the line above must be visible without scrolling at default text size.
 
 Card A button opens the existing `verify.js` flow as a full-screen sheet. On return the card updates its pill; the
 flow resumes on this screen (state is kept in `smd_ob2_state`).
@@ -375,11 +380,11 @@ Card (PLACEHOLDER until real, consented quotes exist; the build must refuse to r
 is missing):
 
 > PLACEHOLDER. Quote about using the antibiogram before an empiric order, in the doctor's own words, max 30 words.
-> **Dr PLACEHOLDER, PG resident, General Medicine** · PLACEHOLDER city, Telangana
+> **Dr P.H. (PLACEHOLDER initials), PG resident, General Medicine** · PLACEHOLDER city, Telangana
 > Registration verified · Shared with permission, PLACEHOLDER month
 
 > PLACEHOLDER. Quote about using the prescription pad and certificates in their OPD, max 30 words.
-> **Dr PLACEHOLDER, General Physician, own clinic** · PLACEHOLDER city, Andhra Pradesh
+> **Dr P.H. (PLACEHOLDER initials), General Physician, own clinic** · PLACEHOLDER city, Andhra Pradesh
 > Registration verified · Shared with permission, PLACEHOLDER month
 
 Matching order (server, `/api/onboarding/proof?role=&specialty=&practice=&state=`): role AND specialty AND setting,
@@ -455,13 +460,14 @@ never the workspace they built.
 ### Copy
 
 Headline: **"Your workspace is saved"**
-Subhead: "It stays on your free account. Here is what Pro adds for <writing discharge summaries>." (job phrase)
-`[PURGE-ON]` subhead: "It stays on your account once your registration is verified. Here is what Pro adds for
-<...>."
+Subhead (registration verified): "It stays on your free account. Here is what Pro adds for <writing discharge
+summaries>." (job phrase)
+Subhead (phone verified only, inside the week): "It stays on your account once your registration is verified.
+Here is what Pro adds for <...>."
 
-Week banner: "Your free Pro week ends on <Tue 9 Dec at 11:40 pm>. After that you move to Free. Nothing you saved
-is deleted." (date and time from `/api/billing/status`, rendered in IST; no countdown, no hours-left counter).
-`[PURGE-ON]` last sentence becomes "Nothing you saved is deleted while your registration is verified."
+Week banner: "Your free Pro week ends on <Tue 9 Dec at 11:40 pm>. After that you move to Free." + (verified)
+"Nothing you saved is deleted." / (registration not verified) "Verify your registration to keep your account."
+(date and time from `/api/billing/status`, rendered in IST; no countdown, no hours-left counter).
 
 Left column title: **"Free, always"**
 Left body: "Your <Telangana> antibiogram default, your pinned tools and your study plan. Plus the library,
@@ -477,7 +483,9 @@ Rows, examples by job (quantities come from the server entitlement matrix for th
 | abx | MaiK cloud answers: about 900 a month (Free: about 125) | | |
 | read | Imaging reads: 50 a month (Free: 5) | MaiK cloud answers: about 900 a month (Free: about 125) | |
 | opd | OPD Queue and EMR | Prescription pad and RxChoice | MaiK Scribe: 200 consults a month |
-| exam | The full daily plan: 40 cards (Free: 10) | MaiK explanations | |
+| exam | The full daily plan: 40 cards (Free: 10) | Questions beyond 50 a day | MaiK explanations |
+
+For exam users the right column is titled **"PrepNucleus Pro adds"** (not a Trainee / Pro tier), per 7.1.
 
 Rows for free features in the budget (e.g. the antibiogram for `abx`) are not repeated in the Pro column; the
 column can have 1 to 3 rows.
@@ -605,6 +613,22 @@ amount largest, "Continue with free" and Close both visible, preselect matches t
 price (students get Trainee, which lowers ARPU on purpose), and the week line tells them waiting costs nothing.
 
 ---
+
+### 7.1 Exam users (job `exam`): the PrepNucleus paywall (owner, 2026-12-04)
+Exam users are sold the separate PrepNucleus subscription, not Trainee / Pro. Step 6 opens the PrepNucleus pricing
+sheet (the one `prep.js` already uses) instead of `pro-paywall.js`, with the same honesty rules:
+- Prices from the server/config: list Rs 5,999/year, first-year price from config (launch Rs 1,499 until
+  `launchPriceEndsAt`). Strike-through only for Rs 5,999 because it is the real renewal price; percentage
+  computed, never typed. Label "Launch price until <date>" only while config says so.
+- One card, annual. Billed amount largest; per-day secondary.
+- Sticky: "Subscribe to PrepNucleus · Rs 1,499 for the first year" / "Then Rs 5,999/year. Cancel anytime." /
+  "Continue with free" / "Restore purchases".
+- Benefit lines (max 3): "The full daily plan for <NEET-PG 2027>" / "Questions beyond 50 a day" /
+  "MaiK explanations on every question" (each only if it is in the paid Prep tier).
+- Student verification discount (20%) and win-back render only when the server returns them; discounts never stack.
+- "See StewardMD plans" link at the bottom for exam users who also want the clinical plans.
+- Open: `smd_prep_pro_enforce` is OFF today. If Prep Pro is not enforced, selling it is selling nothing; arm B shows
+  this paywall to exam users only once enforcement is on (or exam users are excluded from the primary metric).
 
 ## 8. Flow diagram (text)
 
@@ -736,15 +760,14 @@ target; a significant 1.4x with clean guardrails is still a ship, reported as 1.
 
 ## 11. Assumptions the owner must confirm
 
-1. **A1 (blocker, 0.1):** spare phone-verified accounts from the unverified purge, or accept the `[PURGE-ON]`
-   disclosure lines in Steps 3 and 5.
+1. **A1 (RESOLVED 2026-12-04):** purge stays; registration is required to keep using the app; the week starts
+   from phone or registration verification. Disclosure lines in Steps 3 and 5 are permanent.
 2. **A2:** the free Pro week can start from phone OTP (`TRIAL_NEEDS_VERIFY`), so Step 3 cannot promise it for
    everyone; copy reads the state.
 3. **A3:** Free (phone-verified) really has 10,000 MaiK Tokens and 5 imaging reads a month in production, and the
    per-tier numbers in [[Role-Tiers]] section 10 are live, not proposed. The flow will read them from the server
    either way; this confirms the examples.
-4. **A4:** the paywall preselect change (Physician for everyone -> by role) is approved for arm B. If B wins it
-   amends decision 2026-09-18.
+4. **A4 (APPROVED 2026-12-04):** role-based preselect, test arm B only. If B wins it amends decision 2026-09-18.
 5. **A5:** which tier's features the free week grants (Pro or Physician), for the "Keep Pro" vs "Keep going"
    header.
 6. **A6:** buying during the free week starts billing that day (no deferred start, no store intro offer), so the
@@ -755,13 +778,12 @@ target; a significant 1.4x with clean guardrails is still a ship, reported as 1.
 9. **A9:** MaiK can actually prefer specialty sources. If not, drop the "MaiK" row in Step 2.
 10. **A10:** every Step 1 answer line is true of the shipping build for that role (e.g. Scribe "in your format",
     logbook "in under a minute" needs a measurement or rewording).
-11. **A11:** legal review: named clinician testimonials vs NMC professional conduct rules and ASCI endorsement
-    guidelines. Default to initials until cleared.
+11. **A11 (DECIDED 2026-12-04):** initials only ("Dr S.K., PG resident, General Medicine, Warangal") until a legal
+    review of NMC professional conduct rules and ASCI endorsement guidelines clears full names.
 12. **A12:** interpretation of "at most 3 features before the paywall": the 3 job features are named as reasons;
     the one "stays free" sentence names categories and is not counted.
-13. **A13:** which exams PrepNucleus supports for target selection (NEET-PG, INI-CET, FMGE, NEET-SS, INI-SS), and
-    whether the full prep plan is part of Trainee / Pro or the separate PrepNucleus price (Rs 1,499 launch). Step
-    5 and 6 for exam users depend on it.
+13. **A13 (DECIDED 2026-12-04):** exam users are sold the separate PrepNucleus price, not Trainee / Pro (see 7.1).
+    Still open: which exams PrepNucleus supports for target selection (NEET-PG, INI-CET, FMGE, NEET-SS, INI-SS).
 14. **A14:** the privacy policy has (or will get) a section on onboarding data, retention and deletion, to link
     from the Step 2 notice.
 15. **A15:** whether store prices include GST, for the paywall line.
