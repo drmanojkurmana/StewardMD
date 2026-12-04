@@ -357,6 +357,38 @@
       mlxSlower: true   // measured slower than llama.cpp on iPhone 15 Pro (see maik-clinical)
       // f16 KV tried 2026-12-02 (A/B v875): 2.3 tok/s decode vs 5.0 on q8 KV, so q8 (the default) stays.
     },
+    /* MaiK Clinical 2 (owner, 2026-12-04): Google's MedGemma 2 E4B (Gemma 4, released 2026-12-03), NOT a
+     * StewardMD fine-tune, so own:false and no StewardMD badge. Labs: a 5.6 GB opt-in download.
+     * Measured on the shipped llama.cpp b11696 (macOS slice, Q4_K_M, 4096 ctx): loads, 23.6 tok/s on an M-class
+     * Mac (Compact 26.9), phys_footprint peak 415 MB (weights are mmapped, as for Compact). The b11696 chat
+     * template code does not know Gemma 4, so chatFormat "gemma4" makes maik-local.js write the turns itself.
+     * Text only for now: the vision projector (mmproj, 560 MB) is untested on device. */
+    "maik-clinical-2": {
+      label: "MaiK Clinical 2",
+      actual: "Google MedGemma 2 E4B (Gemma 4), Q4_K_M, not fine-tuned by StewardMD",
+      labs: true,
+      tier: 9,   // after every existing pack: a Labs download, never the recommended pick
+      chatFormat: "gemma4",
+      note: "Google's newest open medical model, not yet trained on StewardMD data. Checked against the Knowledge Base. Labs build, text only.",
+      guide: {
+        speed: 2, medical: 3, general: 2,
+        bestFor: "Trying Google's newest medical model on this phone.",
+        why: "Trained by Google to answer from supplied references and cite them, which is how MaiK uses the Knowledge Base.",
+        pick: "Labs: a 5.6 GB download. Text only. MAiK Clinical Compact stays the tested choice."
+      },
+      nCtx: 4096,
+      nPredict: 512,
+      // ponytail: what the memory gate counts instead of the 5.6 GB file (mmapped weights are not in the
+      // jetsam footprint; measured peak 0.42 GB on the Mac). 3 GB is deliberate headroom; retune from the
+      // phone's diagnostics line.
+      loadBytes: 3e9,
+      files: [{
+        name: "medgemma-2-E4B-it-Q4_K_M.gguf",
+        url: HF + "/ggml-org/medgemma-2-E4B-it-GGUF/resolve/d0468cf62617bbcdb51df0e5b82733c3b9d1fe19/medgemma-2-E4B-it-Q4_K_M.gguf",
+        bytes: 5648984352,   // exact (Hugging Face LFS size)
+        sha256: "05504e11c3876b474142ef414604e72b179eb4e826f68887b9be90b7265c470d"   // Hugging Face LFS oid
+      }]
+    },
     "maik-neural": {
       // LABS (audit T27, 2026-09-25): still downloadable, shown under the picker's collapsed "Labs"
       // group rather than beside the recommended packs.
@@ -644,6 +676,7 @@
     "maik-mxcore":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-clinical":     { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-clinical-compact": { medical: true, kb: true, json: 2, reasoning: 2, ramGB: 6, kvGBat4k: 0.55, lang: [] },
+    "maik-clinical-2":   { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.40, lang: [] },
     "maik-neural":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-horizon":      { medical: false, kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [],
                            warn8: "On an 8 GB phone this pack needs the increased-memory entitlement and is unloaded whenever you switch apps." },
