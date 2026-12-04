@@ -270,12 +270,180 @@
   // Region the shape lives in (CSS px): between the text and the buttons.
   function region(W, H) { var top = H * 0.30, bot = H * 0.76, size = Math.min(W * 0.84, bot - top); return { cx: W / 2, cy: (top + bot) / 2, s: size }; }
   function roundRect(x, l, t, w, h, r) { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
+
+  /* More shapes, one or two per specialty and tool story (owner, 2026-12-04: "the surgery knife from dots ... do the
+     same with every story, create a related one"). Each draws white on the offscreen canvas; points sample it. */
+  var PI2 = Math.PI * 2;
+  function poly(x, pts, close) { x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (var k = 1; k < pts.length; k++) x.lineTo(pts[k][0], pts[k][1]); if (close) x.closePath(); }
+  var EXTRA = {
+    flame: function (x, cx, cy, s) {
+      x.beginPath(); x.moveTo(cx, cy - s * .46);
+      x.bezierCurveTo(cx + s * .12, cy - s * .26, cx + s * .36, cy - s * .12, cx + s * .3, cy + s * .16);
+      x.bezierCurveTo(cx + s * .26, cy + s * .38, cx + s * .1, cy + s * .46, cx, cy + s * .46);
+      x.bezierCurveTo(cx - s * .1, cy + s * .46, cx - s * .3, cy + s * .38, cx - s * .32, cy + s * .14);
+      x.bezierCurveTo(cx - s * .34, cy - s * .04, cx - s * .2, cy - s * .12, cx - s * .14, cy - s * .26);
+      x.bezierCurveTo(cx - s * .08, cy - s * .1, cx - s * .04, cy - s * .2, cx, cy - s * .46); x.fill();
+      // the inner tongue, cut out so the flame reads in points
+      x.save(); x.globalCompositeOperation = "destination-out"; x.beginPath(); x.moveTo(cx, cy - s * .02);
+      x.bezierCurveTo(cx + s * .14, cy + s * .1, cx + s * .14, cy + s * .3, cx, cy + s * .34);
+      x.bezierCurveTo(cx - s * .14, cy + s * .3, cx - s * .12, cy + s * .14, cx, cy - s * .02); x.fill(); x.restore();
+    },
+    thermo: function (x, cx, cy, s, dot) {
+      x.lineWidth = 8; roundRect(x, cx - s * .075, cy - s * .44, s * .15, s * .66, s * .075); x.stroke();
+      dot(cx, cy + s * .3, s * .14); x.fillRect(cx - s * .035, cy - s * .12, s * .07, s * .4);
+      x.lineWidth = 5; for (var k = 0; k < 5; k++) { var ty = cy - s * .36 + k * s * .1; x.beginPath(); x.moveTo(cx + s * .12, ty); x.lineTo(cx + s * (k % 2 ? .18 : .22), ty); x.stroke(); }
+    },
+    syringe: function (x, cx, cy, s) {
+      x.save(); x.translate(cx, cy); x.rotate(-0.75); x.lineWidth = 8;
+      roundRect(x, -s * .3, -s * .09, s * .5, s * .18, 10); x.stroke(); x.fillRect(-s * .3, -s * .09, s * .26, s * .18);
+      x.fillRect(-s * .46, -s * .025, s * .17, s * .05); x.fillRect(-s * .48, -s * .11, s * .04, s * .22);
+      x.fillRect(s * .2, -s * .04, s * .06, s * .08); x.lineWidth = 4; x.beginPath(); x.moveTo(s * .26, 0); x.lineTo(s * .48, 0); x.stroke();
+      x.lineWidth = 4; for (var k = 1; k < 5; k++) { x.beginPath(); x.moveTo(-s * .3 + k * s * .1, -s * .09); x.lineTo(-s * .3 + k * s * .1, -s * .02); x.stroke(); }
+      x.restore();
+    },
+    monitor: function (x, cx, cy, s) {
+      x.lineWidth = 8; roundRect(x, cx - s * .44, cy - s * .32, s * .88, s * .56, 22); x.stroke();
+      x.lineWidth = 7; var L = cx - s * .36; poly(x, [[L, cy], [L + s * .18, cy], [L + s * .24, cy - s * .06], [L + s * .3, cy], [L + s * .34, cy + s * .05], [L + s * .4, cy - s * .22], [L + s * .46, cy + s * .14], [L + s * .5, cy], [L + s * .72, cy]]); x.stroke();
+      x.fillRect(cx - s * .04, cy + s * .24, s * .08, s * .1); roundRect(x, cx - s * .2, cy + s * .33, s * .4, s * .06, 8); x.fill();
+    },
+    microscope: function (x, cx, cy, s) {
+      x.lineWidth = 10; roundRect(x, cx - s * .3, cy + s * .34, s * .6, s * .08, 8); x.fill();
+      x.beginPath(); x.arc(cx + s * .06, cy + s * .02, s * .28, -Math.PI * .45, Math.PI * .5); x.stroke();
+      x.save(); x.translate(cx - s * .06, cy - s * .18); x.rotate(-0.5); roundRect(x, -s * .07, -s * .26, s * .14, s * .42, 10); x.fill(); x.restore();
+      x.fillRect(cx - s * .28, cy + s * .08, s * .36, s * .05); x.fillRect(cx + s * .04, cy + s * .26, s * .06, s * .1);
+    },
+    petri: function (x, cx, cy, s, dot) {
+      x.lineWidth = 9; x.beginPath(); x.arc(cx, cy, s * .4, 0, PI2); x.stroke(); x.lineWidth = 4; x.beginPath(); x.arc(cx, cy, s * .34, 0, PI2); x.stroke();
+      var r = rng(29); for (var k = 0; k < 26; k++) { var a = r() * PI2, d = Math.sqrt(r()) * s * .28; dot(cx + Math.cos(a) * d, cy + Math.sin(a) * d, s * (.015 + r() * .035)); }
+    },
+    venn: function (x, cx, cy, s) {
+      x.lineWidth = 9; x.beginPath(); x.arc(cx - s * .14, cy, s * .27, 0, PI2); x.stroke(); x.beginPath(); x.arc(cx + s * .14, cy, s * .27, 0, PI2); x.stroke();
+      x.save(); x.beginPath(); x.arc(cx - s * .14, cy, s * .27, 0, PI2); x.clip(); x.beginPath(); x.arc(cx + s * .14, cy, s * .27, 0, PI2); x.fill(); x.restore();
+    },
+    strip: function (x, cx, cy, s, dot) {
+      x.save(); x.translate(cx, cy); x.rotate(-0.25); x.lineWidth = 8; roundRect(x, -s * .42, -s * .24, s * .84, s * .48, 24); x.stroke();
+      for (var k = 0; k < 8; k++) { var bx = -s * .3 + (k % 4) * s * .2, by = k < 4 ? -s * .1 : s * .1; if (k === 5) { x.lineWidth = 4; x.beginPath(); x.arc(bx, by, s * .065, 0, PI2); x.stroke(); } else dot(bx, by, s * .065); }
+      x.restore();
+    },
+    spine: function (x, cx, cy, s) {
+      for (var k = 0; k < 7; k++) { var t = k / 6, vy = cy - s * .42 + k * s * .135, vx = cx + Math.sin(t * Math.PI * 1.4) * s * .06, w = s * (.16 + t * .1); roundRect(x, vx - w / 2, vy, w, s * .1, 10); x.fill(); x.fillRect(vx - w / 2 - s * .07, vy + s * .035, s * .07, s * .03); x.fillRect(vx + w / 2, vy + s * .035, s * .07, s * .03); }
+    },
+    dna: function (x, cx, cy, s) {
+      x.lineWidth = 8; for (var ph = 0; ph < 2; ph++) { x.beginPath(); for (var k = 0; k <= 60; k++) { var t = k / 60, yy = cy - s * .44 + t * s * .88, xx = cx + Math.sin(t * Math.PI * 3 + ph * Math.PI) * s * .2; if (k) x.lineTo(xx, yy); else x.moveTo(xx, yy); } x.stroke(); }
+      x.lineWidth = 5; for (k = 1; k < 12; k++) { var t2 = k / 12, y2 = cy - s * .44 + t2 * s * .88, a1 = Math.sin(t2 * Math.PI * 3) * s * .2; x.beginPath(); x.moveTo(cx + a1, y2); x.lineTo(cx - a1, y2); x.stroke(); }
+    },
+    scales: function (x, cx, cy, s) {
+      x.lineWidth = 8; x.beginPath(); x.moveTo(cx, cy - s * .38); x.lineTo(cx, cy + s * .34); x.moveTo(cx - s * .38, cy - s * .26); x.lineTo(cx + s * .38, cy - s * .26); x.stroke();
+      roundRect(x, cx - s * .18, cy + s * .32, s * .36, s * .07, 8); x.fill();
+      for (var sd = -1; sd <= 1; sd += 2) { var px = cx + sd * s * .34; x.lineWidth = 4; x.beginPath(); x.moveTo(px, cy - s * .26); x.lineTo(px - s * .11, cy + s * .02); x.moveTo(px, cy - s * .26); x.lineTo(px + s * .11, cy + s * .02); x.stroke(); x.beginPath(); x.arc(px, cy + s * .02, s * .13, 0, Math.PI); x.fill(); }
+      x.beginPath(); x.arc(cx, cy - s * .4, s * .04, 0, PI2); x.fill();
+    },
+    cert: function (x, cx, cy, s, dot) {
+      x.lineWidth = 8; roundRect(x, cx - s * .32, cy - s * .4, s * .64, s * .8, 16); x.stroke();
+      x.lineWidth = 6; for (var k = 0; k < 4; k++) { x.beginPath(); x.moveTo(cx - s * .2, cy - s * .24 + k * s * .1); x.lineTo(cx + s * (k === 3 ? .02 : .2), cy - s * .24 + k * s * .1); x.stroke(); }
+      dot(cx + s * .12, cy + s * .2, s * .1); poly(x, [[cx + s * .06, cy + s * .26], [cx + s * .03, cy + s * .42], [cx + s * .1, cy + s * .37], [cx + s * .12, cy + s * .3]], true); x.fill();
+    },
+    house: function (x, cx, cy, s) {
+      x.lineWidth = 9; poly(x, [[cx - s * .44, cy - s * .02], [cx, cy - s * .4], [cx + s * .44, cy - s * .02]]); x.stroke();
+      x.beginPath(); x.moveTo(cx - s * .32, cy - s * .1); x.lineTo(cx - s * .32, cy + s * .36); x.lineTo(cx + s * .32, cy + s * .36); x.lineTo(cx + s * .32, cy - s * .1); x.stroke();
+      roundRect(x, cx - s * .08, cy + s * .1, s * .16, s * .26, 6); x.fill(); x.fillRect(cx - s * .035, cy - s * .06, s * .07, s * .07 * 3); x.fillRect(cx - s * .1, cy - s * .005 - s * .07, s * .2, s * .07);
+    },
+    hand: function (x, cx, cy, s) {
+      roundRect(x, cx - s * .2, cy - s * .06, s * .4, s * .42, s * .14); x.fill();
+      for (var k = 0; k < 4; k++) { var fx = cx - s * .18 + k * s * .12, fh = s * [.28, .34, .32, .25][k]; roundRect(x, fx - s * .045, cy - s * .06 - fh, s * .09, fh + s * .06, s * .045); x.fill(); }
+      x.save(); x.translate(cx - s * .22, cy + s * .12); x.rotate(-0.8); roundRect(x, -s * .045, -s * .24, s * .09, s * .26, s * .045); x.fill(); x.restore();
+    },
+    ear: function (x, cx, cy, s) {
+      x.lineWidth = s * .07; x.beginPath(); x.moveTo(cx - s * .16, cy - s * .12); x.bezierCurveTo(cx - s * .16, cy - s * .48, cx + s * .3, cy - s * .48, cx + s * .26, cy - s * .08); x.bezierCurveTo(cx + s * .24, cy + s * .14, cx + s * .04, cy + s * .12, cx + s * .02, cy + s * .32); x.bezierCurveTo(cx, cy + s * .44, cx - s * .16, cy + s * .44, cx - s * .18, cy + s * .32); x.stroke();
+      x.lineWidth = s * .045; x.beginPath(); x.moveTo(cx - s * .04, cy - s * .08); x.bezierCurveTo(cx - s * .02, cy - s * .26, cx + s * .16, cy - s * .24, cx + s * .12, cy - s * .06); x.bezierCurveTo(cx + s * .1, cy + s * .04, cx, cy, cx + s * .02, cy + s * .1); x.stroke();
+    },
+    sound: function (x, cx, cy, s, dot) {
+      dot(cx - s * .3, cy, s * .07); x.lineWidth = 8; for (var k = 1; k <= 4; k++) { x.beginPath(); x.arc(cx - s * .3, cy, s * .17 * k, -0.7, 0.7); x.stroke(); }
+    },
+    inhaler: function (x, cx, cy, s) {
+      x.save(); x.translate(cx, cy); x.rotate(0.12); roundRect(x, -s * .11, -s * .44, s * .22, s * .5, 18); x.fill();
+      x.lineWidth = 9; roundRect(x, -s * .16, -s * .06, s * .32, s * .4, 20); x.stroke(); roundRect(x, -s * .38, s * .16, s * .3, s * .18, 12); x.stroke(); x.restore();
+    },
+    hourglass: function (x, cx, cy, s, dot) {
+      x.lineWidth = 8; poly(x, [[cx - s * .26, cy - s * .38], [cx + s * .26, cy - s * .38], [cx + s * .03, cy], [cx + s * .26, cy + s * .38], [cx - s * .26, cy + s * .38], [cx - s * .03, cy]], true); x.stroke();
+      x.fillRect(cx - s * .34, cy - s * .44, s * .68, s * .06); x.fillRect(cx - s * .34, cy + s * .38, s * .68, s * .06);
+      poly(x, [[cx - s * .15, cy - s * .2], [cx + s * .15, cy - s * .2], [cx, cy - s * .03]], true); x.fill(); poly(x, [[cx - s * .22, cy + s * .35], [cx + s * .22, cy + s * .35], [cx, cy + s * .16]], true); x.fill();
+      for (var k = 0; k < 4; k++) dot(cx, cy + s * .02 + k * s * .035, 3);
+    },
+    hospital: function (x, cx, cy, s) {
+      x.lineWidth = 8; x.strokeRect(cx - s * .38, cy - s * .2, s * .76, s * .58); x.strokeRect(cx - s * .16, cy - s * .4, s * .32, s * .2);
+      x.fillRect(cx - s * .03, cy - s * .37, s * .06, s * .15); x.fillRect(cx - s * .075, cy - s * .325, s * .15, s * .06);
+      for (var k = 0; k < 6; k++) x.fillRect(cx - s * .3 + (k % 3) * s * .22, cy - s * .1 + Math.floor(k / 3) * s * .16, s * .14, s * .09);
+      x.fillRect(cx - s * .07, cy + s * .24, s * .14, s * .14);
+    },
+    atom: function (x, cx, cy, s, dot) {
+      x.lineWidth = 6; for (var k = 0; k < 3; k++) { x.beginPath(); x.ellipse(cx, cy, s * .44, s * .16, k * Math.PI / 3, 0, PI2); x.stroke(); }
+      dot(cx, cy, s * .08); for (k = 0; k < 3; k++) { var a = k * Math.PI / 3; dot(cx + Math.cos(a) * s * .44, cy + Math.sin(a) * s * .44, s * .035); }
+    },
+    trefoil: function (x, cx, cy, s, dot) {
+      dot(cx, cy, s * .08); for (var k = 0; k < 3; k++) { var a = -Math.PI / 2 + k * PI2 / 3; x.beginPath(); x.moveTo(cx + Math.cos(a - .5) * s * .13, cy + Math.sin(a - .5) * s * .13); x.arc(cx, cy, s * .42, a - .5, a + .5); x.arc(cx, cy, s * .13, a + .5, a - .5, true); x.fill(); }
+      x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, s * .47, 0, PI2); x.stroke();
+    },
+    bag: function (x, cx, cy, s) {
+      x.lineWidth = 8; roundRect(x, cx - s * .24, cy - s * .38, s * .48, s * .58, 26); x.stroke(); roundRect(x, cx - s * .24, cy - s * .08, s * .48, s * .28, 20); x.fill();
+      x.fillRect(cx - s * .06, cy - s * .44, s * .12, s * .07); x.lineWidth = 6; x.beginPath(); x.moveTo(cx, cy + s * .2); x.quadraticCurveTo(cx, cy + s * .34, cx + s * .2, cy + s * .4); x.stroke();
+    },
+    joint: function (x, cx, cy, s, dot) {
+      roundRect(x, cx - s * .07, cy - s * .46, s * .14, s * .32, 10); x.fill(); dot(cx - s * .08, cy - s * .12, s * .09); dot(cx + s * .08, cy - s * .12, s * .09);
+      roundRect(x, cx - s * .07, cy + s * .12, s * .14, s * .34, 10); x.fill(); roundRect(x, cx - s * .16, cy + s * .04, s * .32, s * .1, 12); x.fill(); dot(cx + s * .16, cy - s * .02, s * .05);
+    },
+    clock: function (x, cx, cy, s, dot) {
+      x.lineWidth = 9; x.beginPath(); x.arc(cx, cy, s * .4, 0, PI2); x.stroke();
+      for (var k = 0; k < 12; k++) { var a = k * Math.PI / 6; dot(cx + Math.cos(a) * s * .32, cy + Math.sin(a) * s * .32, k % 3 ? 3 : 6); }
+      x.lineWidth = 9; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx, cy - s * .24); x.moveTo(cx, cy); x.lineTo(cx + s * .17, cy + s * .08); x.stroke(); dot(cx, cy, s * .035);
+    },
+    colon: function (x, cx, cy, s, dot) {
+      x.lineWidth = s * .1; x.beginPath(); x.moveTo(cx - s * .3, cy + s * .38); x.lineTo(cx - s * .3, cy - s * .28); x.quadraticCurveTo(cx - s * .3, cy - s * .36, cx - s * .2, cy - s * .36); x.lineTo(cx + s * .2, cy - s * .36); x.quadraticCurveTo(cx + s * .3, cy - s * .36, cx + s * .3, cy - s * .28); x.lineTo(cx + s * .3, cy + s * .22); x.quadraticCurveTo(cx + s * .3, cy + s * .36, cx + s * .1, cy + s * .34); x.stroke();
+      x.globalCompositeOperation = "destination-out"; x.lineWidth = 3; for (var k = 0; k < 6; k++) { x.beginPath(); x.moveTo(cx - s * .36, cy - s * .2 + k * s * .1); x.lineTo(cx - s * .24, cy - s * .2 + k * s * .1); x.stroke(); x.beginPath(); x.moveTo(cx - s * .16 + k * s * .07, cy - s * .42); x.lineTo(cx - s * .16 + k * s * .07, cy - s * .3); x.stroke(); } x.globalCompositeOperation = "source-over";
+    },
+    liver: function (x, cx, cy, s) {
+      x.beginPath(); x.moveTo(cx - s * .44, cy - s * .12); x.quadraticCurveTo(cx - s * .3, cy - s * .36, cx + s * .1, cy - s * .3); x.quadraticCurveTo(cx + s * .4, cy - s * .28, cx + s * .44, cy - s * .16); x.quadraticCurveTo(cx + s * .2, cy + s * .02, cx - s * .04, cy + s * .26); x.quadraticCurveTo(cx - s * .3, cy + s * .2, cx - s * .44, cy - s * .12); x.fill();
+      x.globalCompositeOperation = "destination-out"; x.lineWidth = 5; x.beginPath(); x.moveTo(cx - s * .02, cy - s * .3); x.quadraticCurveTo(cx - s * .08, cy - s * .02, cx - s * .06, cy + s * .2); x.stroke(); x.globalCompositeOperation = "source-over";
+    },
+    cell: function (x, cx, cy, s) {
+      var c3 = [[-.16, -.12, .2], [.18, -.04, .17], [-.02, .22, .15]];
+      for (var k = 0; k < 3; k++) { var c = c3[k]; x.lineWidth = s * c[2] * .55; x.beginPath(); x.arc(cx + c[0] * s, cy + c[1] * s, s * c[2] * .72, 0, PI2); x.stroke(); }
+    },
+    shield: function (x, cx, cy, s) {
+      x.lineWidth = 9; x.beginPath(); x.moveTo(cx, cy - s * .42); x.quadraticCurveTo(cx + s * .2, cy - s * .32, cx + s * .36, cy - s * .32); x.quadraticCurveTo(cx + s * .38, cy + s * .2, cx, cy + s * .44); x.quadraticCurveTo(cx - s * .38, cy + s * .2, cx - s * .36, cy - s * .32); x.quadraticCurveTo(cx - s * .2, cy - s * .32, cx, cy - s * .42); x.stroke();
+      x.fillRect(cx - s * .05, cy - s * .18, s * .1, s * .32); x.fillRect(cx - s * .16, cy - s * .07, s * .32, s * .1);
+    },
+    virus: function (x, cx, cy, s, dot) {
+      dot(cx, cy, s * .22); x.lineWidth = 6; for (var k = 0; k < 12; k++) { var a = k * PI2 / 12; x.beginPath(); x.moveTo(cx + Math.cos(a) * s * .22, cy + Math.sin(a) * s * .22); x.lineTo(cx + Math.cos(a) * s * .36, cy + Math.sin(a) * s * .36); x.stroke(); dot(cx + Math.cos(a) * s * .38, cy + Math.sin(a) * s * .38, s * .04); }
+      x.globalCompositeOperation = "destination-out"; dot(cx - s * .07, cy - s * .05, s * .045); dot(cx + s * .08, cy + s * .06, s * .035); x.globalCompositeOperation = "source-over";
+    },
+    foot: function (x, cx, cy, s, dot) {
+      x.save(); x.translate(cx, cy + s * .08); x.rotate(0.15); x.beginPath(); x.ellipse(0, 0, s * .17, s * .3, 0, 0, PI2); x.fill(); x.restore();
+      var t = [[-.13, -.32, .07], [-.02, -.38, .06], [.08, -.37, .05], [.16, -.31, .045], [.22, -.23, .04]]; for (var k = 0; k < 5; k++) dot(cx + t[k][0] * s, cy + t[k][1] * s - s * .02, t[k][2] * s);
+    },
+    butterfly: function (x, cx, cy, s) {
+      for (var sd = -1; sd <= 1; sd += 2) { x.save(); x.translate(cx + sd * s * .17, cy); x.rotate(sd * 0.25); x.beginPath(); x.ellipse(0, 0, s * .13, s * .3, 0, 0, PI2); x.fill(); x.restore(); }
+      roundRect(x, cx - s * .12, cy + s * .04, s * .24, s * .1, 10); x.fill(); x.lineWidth = 7; x.beginPath(); x.moveTo(cx, cy - s * .42); x.lineTo(cx, cy - s * .2); x.stroke();
+    },
+    tooth: function (x, cx, cy, s) {
+      x.beginPath(); x.moveTo(cx - s * .3, cy - s * .2); x.quadraticCurveTo(cx - s * .32, cy - s * .42, cx - s * .14, cy - s * .4); x.quadraticCurveTo(cx, cy - s * .34, cx + s * .14, cy - s * .4); x.quadraticCurveTo(cx + s * .32, cy - s * .42, cx + s * .3, cy - s * .2); x.quadraticCurveTo(cx + s * .28, cy + s * .06, cx + s * .2, cy + s * .14); x.lineTo(cx + s * .14, cy + s * .42); x.quadraticCurveTo(cx + s * .06, cy + s * .44, cx + s * .03, cy + s * .2); x.lineTo(cx - s * .03, cy + s * .2); x.quadraticCurveTo(cx - s * .06, cy + s * .44, cx - s * .14, cy + s * .42); x.lineTo(cx - s * .2, cy + s * .14); x.quadraticCurveTo(cx - s * .28, cy + s * .06, cx - s * .3, cy - s * .2); x.fill();
+    },
+    wheelchair: function (x, cx, cy, s, dot) {
+      x.lineWidth = 9; x.beginPath(); x.arc(cx - s * .04, cy + s * .14, s * .26, 0, PI2); x.stroke(); dot(cx - s * .04, cy + s * .14, s * .04);
+      x.beginPath(); x.moveTo(cx - s * .18, cy - s * .36); x.lineTo(cx - s * .1, cy - s * .02); x.lineTo(cx + s * .22, cy - s * .02); x.lineTo(cx + s * .3, cy + s * .32); x.stroke(); dot(cx + s * .34, cy + s * .34, s * .05); dot(cx - s * .2, cy - s * .42, s * .06);
+    },
+    cross: function (x, cx, cy, s) {
+      roundRect(x, cx - s * .12, cy - s * .38, s * .24, s * .76, 18); x.fill(); roundRect(x, cx - s * .38, cy - s * .12, s * .76, s * .24, 18); x.fill();
+      x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, s * .47, 0, PI2); x.stroke();
+    }
+  };
   function drawShape(name, sc, W, H, img) {
     var c = D.createElement("canvas"); c.width = Math.ceil(W); c.height = Math.ceil(H);
     var x = c.getContext("2d"), R = region(W, H), s = R.s, cx = R.cx, cy = R.cy, i, j;
     x.fillStyle = "#fff"; x.strokeStyle = "#fff"; x.lineCap = "round"; x.lineJoin = "round";
     function dot(px, py, r) { x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill(); }
-    if (name === "ward" || name === "clusters") {
+    if (EXTRA[name]) EXTRA[name](x, cx, cy, s, dot);
+    else if (name === "ward" || name === "clusters") {
       var n = Math.max(1, Math.min(sc.wardN || 25, 100)), cols = Math.ceil(Math.sqrt(n * 1.3)), rows = Math.ceil(n / cols), g = s / Math.max(cols, rows);
       for (i = 0; i < n; i++) {
         var gx = cx - (cols - 1) * g / 2 + (i % cols) * g, gy = cy - (rows - 1) * g / 2 + Math.floor(i / cols) * g;
@@ -397,6 +565,18 @@
         for (i = 0; i < N; i++) col[i] = i % 7 === 0 ? 1 : 0;   // a few accent sparks in the mark
       }
       if (name === "crowd" || name === "seats") { var you = Math.floor(N * 0.11); col[you] = 1; S.you = you; } else S.you = -1;
+      // The mistake (owner, 2026-12-04: "show mistakes first ... then solving it"): the shape cracks along a slanted
+      // line, the halves drift apart and tilt, and a share of points falls away as dim debris. The fix scene that
+      // follows re-forms the same shape whole, with a few accent sparks.
+      if (sc.broken) {
+        var ang = -0.35, ux = Math.cos(ang), uy = Math.sin(ang), rb = rng(7 + sc.id.length), gap = R.s * 0.1;
+        for (i = 0; i < N; i++) {
+          var q = pts[i], dx = q[0] - R.cx, dy = q[1] - R.cy, side = (dx * uy - dy * ux) > 0 ? 1 : -1, rot = side * 0.12;
+          var nx = R.cx + dx * Math.cos(rot) - dy * Math.sin(rot) + side * uy * gap, ny = R.cy + dx * Math.sin(rot) + dy * Math.cos(rot) - side * ux * gap + side * gap * 0.3;
+          if (rb() < 0.16) { nx = q[0] + (rb() - .5) * R.s * 0.5; ny = R.cy + R.s * (0.3 + rb() * 0.22); col[i] = 2; }
+          pts[i] = [nx, ny];
+        }
+      } else if (sc.spark) for (i = 0; i < N; i++) if (i % 9 === 0) col[i] = 1;
       return { pts: pts, col: col, R: R };
     });
   }
@@ -463,7 +643,7 @@
     // Count-up: a crescendo of ticks while the number climbs, a pop and a thud when it lands.
     if (S.count && !S.paused) {
       var c = S.count, fr = Math.min(1, (t - c.t0) / c.ms), v = Math.round(c.to * (1 - Math.pow(1 - fr, 3)));
-      if (c.el) c.el.textContent = fmtIN(v);
+      if (c.el) c.el.textContent = (c.dec ? (c.to * (1 - Math.pow(1 - fr, 3))).toFixed(c.dec) : fmtIN(v)) + (c.unit || "");
       if (fr < 1) { if (t - (S.lastTick || 0) >= tickGap(fr)) { S.lastTick = t; hap("selection"); } }
       else { S.count = null; if (c.el) { c.el.classList.remove("pop"); void c.el.offsetWidth; c.el.classList.add("pop"); } pattern(S.sc && S.sc.hap || "land"); }
     }
@@ -536,7 +716,7 @@
       if (!S || S.gen !== my) return;
       var now = G.performance.now();
       retarget(tg, sc, now);
-      if (sc.count) { var em = tx.querySelector("em"); S.count = { to: sc.count, t0: now + 200, ms: S.reduced ? 1 : 1700, el: em }; }
+      if (sc.count) { var em = tx.querySelector("em"); S.count = { to: sc.count, dec: sc.dec || 0, unit: sc.unit || "", t0: now + 200, ms: S.reduced ? 1 : 1700, el: em }; }
       else if (sc.hap) S.pt.push(G.setTimeout(function () { if (S && S.gen === my) pattern(sc.hap); }, S.reduced ? 0 : 520));
     });
   }

@@ -12781,3 +12781,11 @@ Owner audit: "intern ... here to assist not decide antibiotics"; "remove auto ti
 - Before sign-in: Skip and "Sign up or sign in" under every story scene, the toolkit and Pro; the top Sign in pill hides while that row is shown.
 - Colour: owner rejected gradient variants; kept the monochrome look. Dark background on a dark phone, light (#f6f5f2) on a light phone, from `body.dark` (theme-sync follows the OS).
 - Toolkit ranking now comes from the specialty's tales tool list (SPEC_FIRST no longer ranks); tools the phone cannot open (e.g. KardiQ X without an access code) are left out.
+
+## 2026-12-04 - Stories show the problem first, with a sourced number
+- Owner: "show mistakes first, problems in any story first then solving it with app", "for every story show some statistics", and a related dot shape for every story, like the scalpel.
+- Each specialty story (`onboard-tales.js` `PROB`): the moment, then the mistake, then a published number over the specialty's signature shape cracked apart (`broken`, haptic `scatter`, count-up, "Source: ..." line), then the fix re-forms the same shape whole with accent sparks (`spark`, haptic `bloom`). Then the role scene and the demo or toolkit as before.
+- Tool stories (`FSTAT`): where a published number fits, it goes after the first scene and the tool's answer re-forms its shape. Tools with no fitting number keep their three scenes.
+- 34 new dot shapes in `onboard-story.js` `EXTRA` (thermometer, syringe, monitor, microscope, flame, tooth, and so on). The tales test reads `EXTRA` keys so every shape used is checked.
+- **No 0% hallucination claim for MaiK.** Owner asked for one; declined. MaiK's offline library covers 77% of key points (`vault/modules/MaiK.md`) and `kb/ai/maik-grounding.js` removes or flags unsupported claims, so the true claim is that it checks each claim against the library. The Ask MaiK story shows the cited rates for general chatbots (Chelli, JMIR 2024: GPT-4 28.6%, GPT-3.5 39.6%, Bard 91.4% made-up references) next to that. A unit test fails on any "0%" in the tales.
+- Every number names its study; none is StewardMD's own. Bumped `onboard-tales.js?v=tales2prob1`, `onboard-story.js?v=...-persona5-prob1`, sw.js `-prob1`.

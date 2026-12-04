@@ -150,7 +150,7 @@
     interactions: ["Scan Meds", [["phone", "A bag of strips", "from three different doctors."], ["pill", "Photograph them.", "Scan Meds reads each one."], ["check", "Every pair checked for interactions,", "before you add one more."]]],
     calculators: ["Calculators", [["target", "qSOFA, NEWS2, MELD,", "Wells, CHA2DS2-VASc."], ["clipboard", "The scores you are asked for", "on the round."], ["check", "Each with its inputs", "and what the number means."]]],
     guidelines: ["Guides", [["book", "Which protocol is current?", "Which year?"], ["clipboard", "Treatment protocols to read,", "with the source named."], ["check", "So you can say where the advice", "comes from."]]],
-    askai: ["Ask MaiK", [["bubble", "A question at 2 AM.", "No senior to ask."], ["book", "Ask MaiK, the clinical assistant.", "It answers with its sources."], ["check", "A second opinion.", "You decide."]]],
+    askai: ["Ask MaiK", [["bubble", "A question at 2 AM.", "No senior to ask."], ["book", "MaiK checks each claim against the StewardMD library", "and removes or flags what it cannot support."], ["check", "A second opinion.", "You decide."]]],
     icu: ["ICU and Ward", [["lungs", "ICU, bed 3.", "Ventilator, drips, sedation."], ["wave", "The settings and the drip rates,", "worked out for this patient."], ["check", "Critical care tools,", "on one screen."]]],
     codeblue: ["Code Blue", [["heart", "Cardiac arrest.", "Compressions started."], ["wave", "Shocks, adrenaline, every 3 to 5 minutes.", "Who is keeping time?"], ["check", "Code Blue keeps the time and the log,", "so the team can work."]]],
     ward: ["Ward Sync", [["ward", "Twenty-two inpatients.", "Three of them new tonight."], ["clipboard", "One list for the team,", "updated as you go."], ["check", "The round starts", "where the night left off."]]],
@@ -189,6 +189,132 @@
     review: ["Review content", [["clipboard", "AI-drafted content.", ""], ["check", "A doctor approves it", "before anyone sees it."], ["lock", "That is the rule.", ""]]]
   };
 
+  /* PROBLEM FIRST (owner, 2026-12-04: "show mistakes first, problems in any story first, then solving it with the
+     app", "for every story show some statistics"). Per specialty: the moment's shape, the mistake (a new second
+     scene), then a cited number over the same signature shape cracked apart; the fix scene re-forms it whole.
+     [moment shape, mistake shape, signature shape, mistake line 1, mistake line 2,
+      number, decimals, unit, number line ({n} is the number), line 2, source]
+     Every number is published and named; none is ours. No 0% claims about MaiK: it checks claims, it can still be wrong. */
+  var PROB = {
+    "Internal Medicine": ["thermo", "bug", "clock", "Culture first, antibiotic later.", "Two hours pass on the ward.", 7.6, 1, "%", "{n} lower survival", "for every hour the first antibiotic waits in septic shock.", "Kumar et al., Crit Care Med 2006"],
+    "General Surgery": ["scalpel", "syringe", "clipboard", "The time-out, skipped on a long list.", "The antibiotic, given after the cut.", 1.5, 1, "%", "{n} of patients died before the checklist,", "0.8% after it. Complications fell from 11% to 7%.", "Haynes et al., NEJM 2009"],
+    "Paediatrics": ["baby", "strip", "syringe", "Two syrups, two strengths.", "The wrong bottle doubles the dose.", 34, 0, "%", "{n} of near-miss drug errors in children", "were the wrong dose, at three times the adult rate.", "Kaushal et al., JAMA 2001"],
+    "Obstetrics & Gynaecology": ["ctg", "baby", "drop", "The baby is out. Everyone relaxes.", "Then the bleeding starts.", 47, 0, "%", "{n} of maternal deaths in India", "are from haemorrhage.", "Million Death Study, India, 2001 to 2020"],
+    "Anaesthesiology": ["monitor", "strip", "syringe", "Two syringes, the same size.", "One label, read in a hurry.", 133, 0, "", "One drug error in every {n} anaesthetics:", "the wrong syringe, the wrong dose, the wrong time.", "Webster et al., Anaesth Intensive Care 2001"],
+    "Orthopaedics": ["bone", "clock", "shield", "A busy night. Fixation tomorrow.", "The clot prophylaxis waits.", 60, 0, "%", "Up to {n} of hip fractures", "get a DVT without prophylaxis.", "ACCP guideline, Chest 2008"],
+    "Radiodiagnosis": ["ribs", "clock", "eye", "Film 140 of the day.", "The apex looks normal at a glance.", 5, 0, "%", "Up to {n} of reads carry an error", "on any working day.", "RadioGraphics 2018 review"],
+    "Pathology": ["microscope", "clock", "target", "A rushed look under the scope.", "The margin, called clear.", 2.9, 1, "%", "{n} of frozen sections disagree", "with the final report (1.4% to 12.9% across studies).", "Review of frozen section accuracy, PMC3672438"],
+    "Microbiology": ["petri", "bug", "petri", "Last year's antibiotic,", "against this year's bug.", 45, 0, "%", "Klebsiella that imipenem still treats: {n}", "down from 65% in 2016.", "ICMR AMRSN annual report 2020"],
+    "Pharmacology": ["strip", "pill", "venn", "Nine strips, one new drug.", "Nobody checks every pair.", 52.7, 1, "%", "{n} of older inpatients", "have a possible drug interaction on admission.", "Inpatient audit, Puducherry, India"],
+    "Physiology": ["heart", "crowd", "brain", "Taught in first year.", "Needed in the ICU, years later.", 30, 0, "%", "About {n} of basic science is left", "four years after it is learned.", "Custers, review of knowledge retention, 2010"],
+    "Anatomy": ["spine", "book", "brain", "Learned in the dissection hall,", "met again on a CT, three years later.", 70, 0, "%", "{n} is still there after one year.", "By year four, about 30%.", "Custers, review of knowledge retention, 2010"],
+    "Biochemistry": ["flask", "dna", "drop", "Sodium 118. Saline started.", "Nobody worked out the rate.", 44.9, 1, "%", "{n} of patients on hypertonic saline", "had sodium corrected too fast in 24 hours.", "Endocrine Connections 2022"],
+    "Forensic Medicine": ["scales", "clock", "cert", "The certificate, filled at 3 AM.", "The cause of death, left vague.", 22.5, 1, "%", "Only {n} of deaths in India", "are medically certified with a cause.", "MCCD Report 2020, Registrar General of India"],
+    "Community Medicine": ["crowd", "house", "lungs", "Cough for three weeks.", "Treated as a cold, twice.", 25, 0, "%", "India has {n} of the world's TB.", "Every missed cough keeps it spreading.", "WHO Global TB Report 2025"],
+    "Dermatology, Venereology & Leprosy": ["eye", "book", "hand", "The textbook photos are on fair skin.", "The rash in front of you is not.", 19, 0, "%", "Only 4 to {n} of textbook photos", "show disease on darker skin.", "Adelekun et al., JAAD 2021; Ebede and Papier 2006"],
+    "Psychiatry": ["strip", "bubble", "brain", "A tremor, called anxiety.", "The lithium level, never checked.", 84.5, 1, "%", "{n} of Indians with a mental illness", "get no treatment.", "National Mental Health Survey 2015-16"],
+    "Otorhinolaryngology (ENT)": ["ear", "sound", "clipboard", "Four ops, four consents.", "Four notes, written from memory at night.", 2, 0, "", "Nearly {n} hours of notes and desk work", "for every hour with patients.", "Sinsky et al., Ann Intern Med 2016"],
+    "Ophthalmology": ["eye", "drop", "eye", "Diabetic for ten years.", "First fundus exam, today.", 16.9, 1, "%", "{n} of Indians over 50 with diabetes", "already have retinopathy.", "National Diabetic Retinopathy Survey 2015-19"],
+    "Respiratory Medicine": ["lungs", "ribs", "inhaler", "Two inhalers at home.", "Neither used right.", 31, 0, "%", "Only {n} of patients", "use their inhaler correctly.", "Sanchis et al., Chest 2016"],
+    "Emergency Medicine": ["cross", "ward", "heart", "Compressions start.", "Shallower with every minute.", 37.4, 1, "%", "{n} of compressions were too shallow,", "even from trained hospital teams.", "Abella et al., JAMA 2005"],
+    "Family Medicine": ["house", "bug", "strip", "Cough and cold.", "An antibiotic, just in case.", 412, 0, "", "{n} antibiotic prescriptions", "per 1,000 people a year. Colds lead the list.", "Private-sector audit, PLoS One 2019"],
+    "Geriatric Medicine": ["hourglass", "strip", "pill", "A new drug for each new symptom.", "Nobody stops the old ones.", 6.5, 1, "%", "{n} of hospital admissions", "are caused by a drug reaction.", "Pirmohamed et al., BMJ 2004"],
+    "Hospital Administration": ["hospital", "cert", "shield", "Forms on paper, in five formats.", "The audit finds the gaps.", 134, 0, " million", "{n} adverse events a year", "in hospitals of low and middle income countries.", "WHO, patient safety"],
+    "Nuclear Medicine": ["atom", "syringe", "drop", "The tracer drawn up.", "The injection runs into the tissue.", 15, 0, "%", "About {n} of radiotracer injections", "leak outside the vein.", "Frontiers in Nuclear Medicine 2023"],
+    "Radiation Oncology": ["target", "clipboard", "trefoil", "Staged in a hurry,", "planned on the wrong fields.", 28.5, 1, "%", "Only {n} of cancer patients in India", "get radiotherapy. About 58% need it.", "ICMR, BMC Cancer 2024"],
+    "Transfusion Medicine": ["bag", "clock", "drop", "The red cells keep going up.", "Nobody counts the plasma.", 93, 0, "%", "Blood supply meets {n} of India's need:", "about a million units short a year.", "National blood demand study, 2022"],
+    "Sports Medicine": ["bone", "clock", "joint", "Called a sprain.", "Back on the field in a week.", 14.4, 1, "%", "Only {n} of ACL tears", "are caught at the first visit.", "BMC Musculoskelet Disord 2022"],
+    "Palliative Medicine": ["drop", "pill", "hand", "Morphine feared,", "so the pain stays.", 4, 0, "%", "Under {n} of Indians who need palliative care", "can get it.", "ecancer 2025"],
+    "Cardiology": ["monitor", "clock", "heart", "Pain since 9 PM.", "He reached at 2:40 AM.", 300, 0, "", "A median {n} minutes", "from chest pain to hospital, in India.", "CREATE registry, Lancet 2008"],
+    "Neurology": ["brain", "clock", "brain", "Woke up weak.", "Waited to see if it passes.", 1.9, 1, " million", "{n} neurons lost", "every minute a stroke goes untreated.", "Saver, Stroke 2006"],
+    "Nephrology": ["kidney", "strip", "kidney", "Every drug at the usual dose.", "Her GFR is 18.", 13.2, 1, "%", "{n} of Indian adults", "have chronic kidney disease.", "Meta-analysis of Indian community studies, 2025"],
+    "Gastroenterology": ["colon", "clock", "colon", "A long list, a fast scope.", "A flat polyp, hidden in a fold.", 26, 0, "%", "{n} of adenomas", "are missed at colonoscopy.", "Zhao et al., Gastroenterology 2019"],
+    "Hepatology": ["liver", "drop", "liver", "Told to lose weight.", "No fibrosis score, no follow-up.", 38.6, 1, "%", "{n} of Indian adults", "have fatty liver disease.", "Shalimar et al., J Clin Exp Hepatol 2022"],
+    "Endocrinology": ["drop", "clock", "syringe", "Insulin by sliding scale.", "The sugar swings all night.", 101, 0, " million", "{n} Indians", "live with diabetes.", "ICMR-INDIAB, Lancet Diabetes Endocrinol 2023"],
+    "Medical Oncology": ["cell", "clipboard", "dna", "Chemo started before the workup.", "HER2, never tested.", 1461427, 0, "", "{n} new cancers", "in India in 2022.", "ICMR-NCRP, IJMR 2022"],
+    "Clinical Haematology": ["cell", "pill", "cell", "Iron tablets, no workup.", "Back in six months, the same Hb.", 57, 0, "%", "{n} of Indian women", "are anaemic. 67% of young children.", "NFHS-5, 2019-21"],
+    "Rheumatology": ["hand", "pill", "clock", "Called age.", "Painkillers for a year.", 10, 0, "", "A median {n} months", "from first symptom to diagnosis. The window is 3.", "Indian RA cohort, 2012 to 2021"],
+    "Clinical Immunology": ["shield", "syringe", "syringe", "Hydrocortisone, an antihistamine.", "The adrenaline waits.", 45, 0, "%", "Only about {n} of anaphylaxis patients", "get adrenaline in the emergency department.", "Meta-analysis of emergency departments, 2023"],
+    "Infectious Diseases": ["virus", "petri", "bug", "The usual carbapenem.", "This bug has seen it before.", 214461, 0, "", "{n} deaths in India", "from drug-resistant bacteria, in 2019.", "GRAM study, Lancet 2022"],
+    "Critical Care Medicine": ["monitor", "ribs", "lungs", "Called pneumonia.", "Ventilated at the usual settings.", 40, 0, "%", "About {n} of ARDS", "goes unrecognised by the treating team.", "LUNG SAFE, JAMA 2016"],
+    "Neonatology": ["foot", "syringe", "baby", "A dose written for 3 kg,", "given to a 1.4 kg baby.", 19, 0, "", "{n} of every 1,000 babies in India", "die in their first month.", "Sample Registration System 2021"],
+    "Paediatric Cardiology": ["baby", "bubble", "heart", "Called a feeding problem.", "The murmur, never echoed.", 200000, 0, "", "Over {n} children", "are born with heart disease in India each year.", "Saxena, Indian Pediatrics 2018"],
+    "Cardiothoracic & Vascular Surgery": ["heart", "monitor", "heart", "Called a heart attack.", "It was a dissection.", 33.8, 1, "%", "{n} of aortic dissections", "are first called something else.", "Systematic review, 2022"],
+    "Neurosurgery": ["brain", "clock", "brain", "The scan waits.", "The pupil blows.", 168491, 0, "", "{n} people died on Indian roads", "in 2022.", "MoRTH, Road Accidents in India 2022"],
+    "Urology": ["kidney", "clock", "drop", "A catheter left in,", "three days too long.", 75, 0, "%", "About {n} of hospital urine infections", "come from a catheter.", "CDC"],
+    "Surgical Oncology": ["cell", "scalpel", "cell", "Operated first,", "staged after.", 9, 0, "", "One in {n} Indians", "will get cancer in their lifetime.", "ICMR-NCRP, IJMR 2022"],
+    "Plastic & Reconstructive Surgery": ["flame", "hand", "flame", "Fluids from memory,", "the formula worked out on a glove.", 7, 0, " million", "About {n} burns a year in India,", "1.4 lakh of them fatal.", "Reproductive Health Matters 2016"],
+    "Paediatric Surgery": ["baby", "bag", "bag", "Fluids at the usual rate,", "in the usual hypotonic bag.", 14, 0, "%", "{n} of children on hypotonic fluid", "fell below sodium 130 (1.7% on isotonic).", "Systematic review, Front Pediatr 2016"],
+    "Surgical Gastroenterology": ["colon", "thermo", "scalpel", "A low fever on day four,", "called a chest infection.", 9, 0, "%", "About {n} of low rectal joins leak,", "and the leak shows days later, on the ward.", "Eur J Surg Oncol 2012 meta-analysis"],
+    "Vascular Surgery": ["foot", "clock", "foot", "An ulcer, dressed for months.", "Nobody felt for the pulse.", 20, 0, "", "Every {n} seconds,", "a leg is lost to diabetes somewhere.", "IWGDF 2023"],
+    "Endocrine Surgery": ["butterfly", "clock", "butterfly", "Discharged on day one.", "Calcium, not checked.", 24.9, 1, "%", "{n} of patients", "have low calcium after a total thyroidectomy.", "Meta-analysis, 22,940 patients, 2021"],
+    "Trauma Surgery": ["cross", "clock", "cross", "The scan before the airway.", "The clock keeps running.", 168491, 0, "", "{n} deaths on Indian roads", "in 2022. About 460 a day.", "MoRTH, Road Accidents in India 2022"],
+    "Dentistry / OMFS": ["tooth", "clock", "tooth", "A white patch, told to wait.", "Six months later, an ulcer.", 37, 0, "%", "About {n} of the world's mouth cancers", "are in India.", "GLOBOCAN 2022"],
+    "Physical Medicine & Rehabilitation": ["wheelchair", "house", "wheelchair", "Discharged home,", "with no rehab plan.", 2.41, 2, " billion", "{n} people", "would benefit from rehabilitation.", "Cieza et al., Lancet 2020"],
+    "Other": ["bubble", "book", "book", "A chatbot answer.", "A reference that does not exist.", 28.6, 1, "%", "{n} of references from GPT-4 were made up", "in one test. GPT-3.5: 39.6%. Bard: 91.4%.", "Chelli et al., JMIR 2024"]
+  };
+  /* Scene 1 and the fix rewritten to match the number where the old story told a different case. */
+  var REWRITE = {
+    "Anatomy": { s0: ["The dissection hall.", "Every nerve, named for the exam."] },
+    "Orthopaedics": { s0: ["<em>11 PM.</em> Casualty.", "A fall at home. Fracture neck of femur, age 74."] },
+    "Community Medicine": { s0: ["A PHC with 30,000 people.", "A cough in the queue, again."], fix: ["Guides hold the national programme protocols.", "Scheme Search finds what the family is covered for."] },
+    "Otorhinolaryngology (ENT)": { s0: ["<em>Monday.</em> The OT list.", "Tympanoplasty, septoplasty, two tonsils."] },
+    "Respiratory Medicine": { fix: ["ThoreX AI reads the film with you.", "Drugs shows each inhaler and its dose."] },
+    "Gastroenterology": { s0: ["<em>The endoscopy list.</em>", "Ten scopes before lunch."], fix: ["Guides hold the protocols.", "Calculators hold the scores you are asked for."] },
+    "Hepatology": { s0: ["An OPD ultrasound.", "Fatty liver, grade 2."], fix: ["Calculators hold MELD and the liver scores.", "Guides hold the workup."] },
+    "Clinical Haematology": { s0: ["Hb 6.8.", "A tired 24 year old."], fix: ["Guides hold the anaemia workup.", "MaiK answers with its sources."] },
+    "Clinical Immunology": { s0: ["<em>Lunch hour.</em> Casualty.", "Prawns, then swollen lips, BP 80/50."], fix: ["Guides hold the anaphylaxis protocol:", "adrenaline into the thigh, first."] },
+    "Critical Care Medicine": { s0: ["ICU, bed 3.", "Pneumonia, oxygen falling on the ventilator."], fix: ["Anaesthetica teaches lung-protective ventilation.", "ICU and Ward holds the drips."] },
+    "Cardiothoracic & Vascular Surgery": { s0: ["Tearing chest pain,", "through to the back."] },
+    "Surgical Gastroenterology": { s0: ["Anterior resection, day four.", "A low fever, a fast pulse."], fix: ["SURGx keeps the checklist and the notes.", "Speak the note; MaiK writes it."] },
+    "Urology": { fix: ["SURGx for the procedure note.", "The Antibiogram for the urine bug."] },
+    "Dentistry / OMFS": { s0: ["A white patch on the cheek.", "A tobacco chewer, 45."], fix: ["SURGx keeps the biopsy note.", "Documents drafts the referral."] },
+    "Physical Medicine & Rehabilitation": { s0: ["Stroke, week two.", "Can she walk again?"] },
+    "Other": { fix: ["On the phone, MaiK checks each claim against its library", "and removes what it cannot support. You decide."] }
+  };
+  /* Tool stories: the problem each tool exists for, with a number, after the first scene. [shape, n, dec, unit, line, line 2, source] */
+  var FSTAT = {
+    antibiogram: ["petri", 45, 0, "%", "Klebsiella that imipenem still treats: {n}", "down from 65% in 2016.", "ICMR AMRSN annual report 2020"],
+    syndromes: ["clock", 7.6, 1, "%", "{n} lower survival", "for every hour the first antibiotic waits in septic shock.", "Kumar et al., Crit Care Med 2006"],
+    dosecalc: ["syringe", 34, 0, "%", "{n} of near-miss drug errors in children", "were the wrong dose.", "Kaushal et al., JAMA 2001"],
+    dosing: ["kidney", 13.2, 1, "%", "{n} of Indian adults have kidney disease,", "and every renal dose needs the GFR.", "Meta-analysis of Indian community studies, 2025"],
+    insulin: ["syringe", 16.2, 1, "%", "Insulin: {n} of harmful medication errors,", "more than any other drug.", "MEDMARX, USP 2008"],
+    electrolytes: ["drop", 44.9, 1, "%", "{n} of patients on hypertonic saline", "had sodium corrected too fast in 24 hours.", "Endocrine Connections 2022"],
+    drugmenu: ["strip", 6.5, 1, "%", "{n} of hospital admissions", "are caused by a drug reaction.", "Pirmohamed et al., BMJ 2004"],
+    interactions: ["venn", 52.7, 1, "%", "{n} of older inpatients", "have a possible drug interaction on admission.", "Inpatient audit, Puducherry, India"],
+    askai: ["book", 28.6, 1, "%", "{n} of references from GPT-4 were made up", "in one test. GPT-3.5: 39.6%. Bard: 91.4%.", "Chelli et al., JMIR 2024"],
+    guidelines: ["bubble", 82, 0, "%", "Chatbots repeated a planted false detail", "in 50% to {n} of cases.", "Omar et al., Communications Medicine 2025"],
+    icu: ["lungs", 40, 0, "%", "About {n} of ARDS", "goes unrecognised by the treating team.", "LUNG SAFE, JAMA 2016"],
+    codeblue: ["heart", 37.4, 1, "%", "{n} of compressions were too shallow,", "even from trained hospital teams.", "Abella et al., JAMA 2005"],
+    hospital: ["shield", 134, 0, " million", "{n} adverse events a year", "in hospitals of low and middle income countries.", "WHO, patient safety"],
+    ward: ["shield", 134, 0, " million", "{n} adverse events a year", "in hospitals of low and middle income countries.", "WHO, patient safety"],
+    reasoning: ["heart", 33.8, 1, "%", "{n} of aortic dissections", "are first called something else.", "Systematic review, 2022"],
+    kardia: ["heart", 69, 0, "%", "Practising doctors read ECGs right {n}", "of the time. Students, 42%.", "Cook et al., JAMA Intern Med 2020"],
+    kardiox: ["monitor", 69, 0, "%", "Practising doctors read ECGs right {n}", "of the time. A second read helps.", "Cook et al., JAMA Intern Med 2020"],
+    kxlearn: ["monitor", 42, 0, "%", "Medical students read ECGs right {n}", "of the time. Training closes the gap.", "Cook et al., JAMA Intern Med 2020"],
+    thorex: ["ribs", 90, 0, "%", "{n} of missed peripheral lung cancers", "were visible on the X-ray, looking back.", "Royal College of Radiologists audit"],
+    retinalscan: ["eye", 16.9, 1, "%", "{n} of Indians over 50 with diabetes", "already have retinopathy.", "National Diabetic Retinopathy Survey 2015-19"],
+    ophthalmos: ["eye", 16.9, 1, "%", "{n} of Indians over 50 with diabetes", "already have retinopathy.", "National Diabetic Retinopathy Survey 2015-19"],
+    sknx: ["hand", 19, 0, "%", "Only 4 to {n} of textbook photos", "show disease on darker skin.", "Adelekun et al., JAAD 2021; Ebede and Papier 2006"],
+    tokos: ["drop", 47, 0, "%", "{n} of maternal deaths in India", "are from haemorrhage.", "Million Death Study, India, 2001 to 2020"],
+    narke: ["syringe", 133, 0, "", "One drug error in every {n} anaesthetics.", "Most are caught. Some are not.", "Webster et al., Anaesth Intensive Care 2001"],
+    neo: ["baby", 19, 0, "", "{n} of every 1,000 babies in India", "die in their first month.", "Sample Registration System 2021"],
+    atlas: ["eye", 5, 0, "%", "Up to {n} of imaging reads carry an error", "on any working day.", "RadioGraphics 2018 review"],
+    prep: ["brain", 30, 0, "%", "About {n} of what you learn is left", "four years later, unless you revise it.", "Custers, review of knowledge retention, 2010"],
+    surgx: ["clipboard", 1.5, 1, "%", "{n} of patients died before the checklist,", "0.8% after it.", "Haynes et al., NEJM 2009"],
+    dictate: ["clock", 2, 0, "", "Nearly {n} hours of notes and desk work", "for every hour with patients.", "Sinsky et al., Ann Intern Med 2016"],
+    docs: ["clock", 2, 0, "", "Nearly {n} hours of notes and desk work", "for every hour with patients.", "Sinsky et al., Ann Intern Med 2016"],
+    queue: ["clock", 27, 0, "%", "Doctors spent {n} of the clinic day with patients,", "49% on screens and paperwork.", "Sinsky et al., Ann Intern Med 2016"],
+    followcare: ["pill", 50, 0, "%", "About {n} of patients with a long-term illness", "take their medicines as prescribed. Fewer in India.", "WHO, Adherence to long-term therapies, 2003"],
+    maitri: ["pill", 50, 0, "%", "About {n} of patients with a long-term illness", "take their medicines as prescribed.", "WHO, Adherence to long-term therapies, 2003"],
+    research: ["book", 47, 0, "%", "{n} of the references ChatGPT wrote", "for medical papers did not exist.", "Bhattacharyya et al., Cureus 2023"],
+    staging: ["dna", 1461427, 0, "", "{n} new cancers", "in India in 2022.", "ICMR-NCRP, IJMR 2022"],
+    oncotree: ["cell", 9, 0, "", "One in {n} Indians", "will get cancer in their lifetime.", "ICMR-NCRP, IJMR 2022"],
+    oncohome: ["trefoil", 28.5, 1, "%", "Only {n} of cancer patients in India", "get radiotherapy. About 58% need it.", "ICMR, BMC Cancer 2024"],
+    icdsearch: ["cert", 22.5, 1, "%", "Only {n} of deaths in India", "are medically certified with a cause.", "MCCD Report 2020, Registrar General of India"],
+    pglog: ["clock", 2, 0, "", "Nearly {n} hours of desk work", "for every hour with patients. Logs pile up too.", "Sinsky et al., Ann Intern Med 2016"]
+  };
+
   function slug(name) { return String(name || "").toLowerCase().replace(/[^a-z]/g, ""); }
   var BY_SLUG = {}; for (var k in SPEC) if (SPEC.hasOwnProperty(k)) BY_SLUG[slug(k)] = k;
 
@@ -196,10 +322,26 @@
   function scene(id, a, i) { var o = { id: id, shape: a[0], lines: a[2] ? [a[1], a[2]] : [a[1]], pal: "ink", hap: HAP[i] || "tap", hold: 1 }; if (FX[i]) o.fx = FX[i]; return o; }
   function goScene(lines, cta) { return { id: "go", lines: lines, shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: cta }; }
 
-  /* The story for a specialty and role: the three specialty scenes, the role scene, then go. */
+  // Indian digit grouping, as onboard-story.js shows it while counting.
+  function fmtIN(n) { var t = String(Math.round(n)), last = t.slice(-3), rest = t.slice(0, -3); return (rest ? rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," : "") + last; }
+  /* The number scene: the signature shape cracked apart, the number counting up to land with a scatter. */
+  function statScene(id, shape, n, dec, unit, l1, l2, src) {
+    var shown = (dec ? n.toFixed(dec) : fmtIN(n)) + unit;
+    return { id: id, shape: shape, broken: true, lines: [l1.replace("{n}", "<em>" + shown + "</em>"), l2], count: n, dec: dec, unit: unit, src: "Source: " + src, pal: "ink", hap: "scatter", fx: "burst", hold: 1 };
+  }
+  /* The story for a specialty and role: the moment, the mistake, the number, the fix, the role scene, then go. */
   function specScenes(spec, role) {
-    var S = SPEC[spec]; if (!S) return null;
-    var out = S.s.map(function (a, i) { return scene("s" + i, a, i); });
+    var S = SPEC[spec], P = PROB[spec]; if (!S) return null;
+    var out, rw = REWRITE[spec] || {};
+    if (P) {
+      var m0 = rw.s0 || [S.s[0][1], S.s[0][2]], fx = rw.fix || [S.s[2][1], S.s[2][2]];
+      out = [
+        { id: "s0", shape: P[0], lines: m0[1] ? m0 : [m0[0]], pal: "ink", hap: "land", fx: "rain", hold: 1 },
+        { id: "miss", shape: P[1], lines: [P[3], P[4]], pal: "ink", hap: "warn", hold: 1 },
+        statScene("stat", P[2], P[5], P[6], P[7], P[8], P[9], P[10]),
+        { id: "fix", shape: P[2], spark: true, lines: fx[1] ? fx : [fx[0]], pal: "ink", hap: "bloom", fx: "swirl", hold: 1 }
+      ];
+    } else out = S.s.map(function (a, i) { return scene("s" + i, a, i); });
     if (ROLE[role]) out.push(scene("role", ROLE[role], 3));
     var demo = role === "clinic" ? "clinic" : S.demo;
     out.push(demo ? goScene(["An example patient, not a real one.", "Try it. About a minute."], DEMO_CTA[demo]) : goScene(["Example patients, not real ones.", "Now, your toolkit."], "See your toolkit"));
@@ -208,7 +350,9 @@
   function demoFor(spec, role) { if (role === "clinic") return "clinic"; var S = SPEC[spec]; return S ? S.demo : null; }
   function featureScenes(act) {
     var f = FEATURE[act]; if (!f) return null;
-    var out = f[1].map(function (a, i) { return scene("f" + i, a, i); });
+    var out = f[1].map(function (a, i) { return scene("f" + i, a, i); }), st = FSTAT[act];
+    // The problem the tool exists for goes second, right after the moment; the tool's answer re-forms the shape.
+    if (st) { out.splice(1, 0, statScene("stat", st[0], st[1], st[2], st[3], st[4], st[5], st[6])); out[2].shape = st[0]; out[2].spark = true; out[2].hap = "bloom"; }
     out.push(goScene([f[0] + ".", "One tap from your Home screen."], "Back to your toolkit"));
     return out;
   }
@@ -222,7 +366,7 @@
   }
   function toolsOf(spec) { return SPEC[spec] ? SPEC[spec].tools.slice() : null; }
 
-  var API = { SPEC: SPEC, ROLE: ROLE, FEATURE: FEATURE, slug: slug, specScenes: specScenes, featureScenes: featureScenes, trackFor: trackFor, scenesFor: scenesFor, demoFor: demoFor, toolsOf: toolsOf };
+  var API = { SPEC: SPEC, ROLE: ROLE, FEATURE: FEATURE, PROB: PROB, REWRITE: REWRITE, FSTAT: FSTAT, slug: slug, specScenes: specScenes, featureScenes: featureScenes, trackFor: trackFor, scenesFor: scenesFor, demoFor: demoFor, toolsOf: toolsOf };
   if (NODE) { module.exports = API; return; }
   G.SMD_TALES = API;
 })(typeof window !== "undefined" ? window : this);
