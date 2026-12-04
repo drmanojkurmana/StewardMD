@@ -287,7 +287,7 @@
   function hap() { try { var h = G.SMD_HAPTICS; if (h && h.selection) h.selection(); else if (h && h.light) h.light(); } catch (e) {} }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function skey() { var u = user(); return "smd_ob2_state:" + (u ? u.uid : "anon"); }
-  function saveLocal() { try { if (S) G.localStorage.setItem(skey(), JSON.stringify(S)); } catch (e) {} }
+  function saveLocal() { if (S && S.pre) return savePre(); try { if (S) G.localStorage.setItem(skey(), JSON.stringify(S)); } catch (e) {} }
   function loadLocal() { try { var v = JSON.parse(G.localStorage.getItem(skey()) || "null"); return v && v.v === 1 && (Date.now() - (v.startedAt || 0)) < 7 * 864e5 ? v : null; } catch (e) { return null; } }
 
   /* Decide once per app open, after sign-in: run the flow or not. onboarding.js asks shouldRun()/pending(). */
@@ -363,6 +363,7 @@
 
   /* ----------------------------------- frame ----------------------------------- */
   function stepsPlan() {
+    if (S && S.pre) return [1];
     var list = [1, 2, 3];
     if (S.proofKind && S.proofKind !== "none") list.push(4);
     list.push(5);
@@ -370,6 +371,7 @@
     return list;
   }
   function frame(o) {
+    if (S && S.pre) o.skip = false;
     var plan = stepsPlan(), idx = plan.indexOf(S.step);
     var prog = plan.map(function (s, i) { return '<i class="' + (i <= idx ? "on" : "") + '"></i>'; }).join("");
     _root.innerHTML =
@@ -405,6 +407,7 @@
     if (!ST || typeof ST.play !== "function") return playCase();
     track("ob2_story_view", {});
     Promise.resolve(ST.play("ob2")).then(function (r) {
+      if (!S || S.finished) return;
       var role = r && r.answers && r.answers.role;
       if (role && JOBS_BY_ROLE[role] && S.role !== role) { S.role = role; S.job = null; S.pain = null; track("ob2_s1_role", { role: role }); saveLocal(); }
       if (r && r.skipped) { track("ob2_story_skip", {}); return after(); }
@@ -740,7 +743,7 @@
     if (a === "plans") { track("ob2_s5_plans", {}); return go(6); }
     if (a === "finish") { if (S.step === 5) track("ob2_s5_free", {}); return finish(); }
     if (a === "next") {
-      if (S.step === 1) { if (!(S.role && S.job && S.pain)) return; track("ob2_s1_done", {}); return go(2); }
+      if (S.step === 1) { if (!(S.role && S.job && S.pain)) return; track("ob2_s1_done", {}); if (S.pre) return finishPre("done"); return go(2); }
       if (S.step === 2) return saveWorkspace(false).then(function () { go(3); });
       return go(nextStep());
     }
@@ -824,7 +827,7 @@
     saveWorkspace(true);
     if (!skipped) pinHome();
     _doneHere = true;
-    try { var u = user(); G.localStorage.setItem("smd_ob2_done:" + (u ? u.uid : "anon"), "1"); G.localStorage.removeItem(skey()); } catch (e) {}
+    try { var u = user(); G.localStorage.setItem("smd_ob2_done:" + (u ? u.uid : "anon"), "1"); G.localStorage.removeItem(skey()); G.localStorage.removeItem(PRE_KEY); } catch (e) {}
     if (_root) { try { _root.remove(); } catch (e) {} _root = null; }
     D.body.style.overflow = "";
     var r = _resolve; _resolve = null;
@@ -880,6 +883,7 @@
     S = resumed || { v: 1, step: storyReady() ? 0 : 1, role: null, job: null, pain: null, speciality: null, practice: [], state: null, exam: null, examMonth: "undecided", push: null, startedAt: Date.now() };
     S.finished = false; S.saving = false; S.sample = undefined; S.storyRunning = false;
     if (resumed) track("ob2_resume", { step: String(S.step) });
+    else seedFromPre();
     _t0 = Date.now();
     _root = D.createElement("div"); _root.id = ROOT_ID; _root.setAttribute("role", "dialog"); _root.setAttribute("aria-modal", "true"); _root.setAttribute("aria-label", "Set up StewardMD");
     D.body.appendChild(_root); D.body.style.overflow = "hidden";
@@ -894,15 +898,122 @@
   function active() { return !!_root; }
   function doneHere() { try { var u = user(); return _doneHere || G.localStorage.getItem("smd_ob2_done:" + (u ? u.uid : "anon")) === "1"; } catch (e) { return _doneHere; } }
 
-  G.SMD_OB2 = { decide: decide, pending: pending, shouldRun: shouldRun, run: run, active: active, doneHere: doneHere, _pure: PURE };
+
+  /* ------------------------------- before sign-in ------------------------------- */
+  /* Owner, 2026-12-04: everyone who is not signed in goes through onboarding (fresh install, reinstall,
+     after signing out), right after the brand intro: the story, the example case and the three
+     questions (Step 1). "Sign in" sits at the top right of every one of those screens for people who
+     already have an account. The answers wait on the phone (PRE_KEY) and seed the signed-in flow,
+     which then starts at Step 2. PRE_DONE stops it repeating on every launch; signing out clears it. */
+  var PRE_KEY = "smd_ob2_pre", PRE_DONE = "smd_ob2_pre_done", RETURNING = "smd_ob2_returning", BAR_ID = "smdOb2Pre", _bar = null;
+  function preAnswers() {
+    try { var v = JSON.parse(G.localStorage.getItem(PRE_KEY) || "null"); return v && (Date.now() - (v.at || 0)) < 30 * 864e5 ? v : null; } catch (e) { return null; }
+  }
+  function savePre() {
+    if (!S) return;
+    try { G.localStorage.setItem(PRE_KEY, JSON.stringify({ role: S.role || null, job: S.job || null, pain: S.pain || null, speciality: S.speciality || null, story: S.step > 0, at: Date.now() })); } catch (e) {}
+  }
+  function seedFromPre() {
+    var pa = preAnswers(); if (!pa || !S) return;
+    if (pa.role && JOBS_BY_ROLE[pa.role]) S.role = pa.role;
+    if (S.role && pa.job && (JOBS_BY_ROLE[S.role] || []).indexOf(pa.job) > -1) S.job = pa.job;
+    if (S.job && pa.pain && (PAINS_BY_JOB[S.job] || []).indexOf(pa.pain) > -1) S.pain = pa.pain;
+    if (pa.speciality) S.speciality = pa.speciality;
+    S.step = (S.role && S.job && S.pain) ? 2 : 1;   // the story was seen before sign-in
+    track("ob2_pre_seed", { complete: S.step === 2 ? "1" : "0" });
+  }
+  function accountSignedIn() {
+    if (user()) return true;
+    try { var a = JSON.parse(G.localStorage.getItem("stewardmd_account") || "null"); return !!a && a.type !== "guest" && (a.type === "google" || a.type === "email" || a.type === "apple" || a.type === "tester" || !!a.email); } catch (e) { return false; }
+  }
+  function isShown(id) {
+    var el = D.getElementById(id);
+    if (!el || el.classList.contains("hidden") || el.classList.contains("sbs-hide")) return false;
+    try { var cs = G.getComputedStyle(el); return cs.display !== "none" && cs.visibility !== "hidden"; } catch (e) { return true; }
+  }
+  function preCss() {
+    if (D.getElementById("ob2PreCss")) return;
+    var st = D.createElement("style"); st.id = "ob2PreCss";
+    st.textContent =
+      "#" + BAR_ID + "{position:fixed;top:0;left:0;right:0;z-index:2147482200;display:flex;justify-content:flex-end;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 0;pointer-events:none}" +
+      "#" + BAR_ID + " button{pointer-events:auto;box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:0 18px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:rgba(16,20,22,.72);color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;letter-spacing:-.01em;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+      "#" + BAR_ID + " button:active{transform:scale(.97)}" +
+      "#" + BAR_ID + " button:focus-visible{outline:2px solid #42cdb5;outline-offset:2px}" +
+      "html.smd-ob2pre #smdStory .ss-top,html.smd-ob2pre #smdCase .k-top,html.smd-ob2pre #ob2Root .ob2-top{padding-top:calc(env(safe-area-inset-top,0px) + 60px)}";
+    D.head.appendChild(st);
+  }
+  function preActive() { return !!(S && S.pre && !S.finished); }
+  function runPre() {
+    if (_root || preActive()) return false;
+    css(); preCss();
+    D.documentElement.classList.add("smd-ob2pre");
+    var pa = preAnswers() || {};
+    S = { v: 1, pre: true, step: storyReady() ? 0 : 1, role: pa.role || null, job: pa.job || null, pain: pa.pain || null, speciality: pa.speciality || null,
+      practice: [], state: null, exam: null, examMonth: "undecided", push: null, startedAt: Date.now(), finished: false, storyRunning: false };
+    _t0 = Date.now(); _animStep = null;
+    _root = D.createElement("div"); _root.id = ROOT_ID; _root.setAttribute("role", "dialog"); _root.setAttribute("aria-modal", "true"); _root.setAttribute("aria-label", "Welcome to StewardMD");
+    D.body.appendChild(_root); D.body.style.overflow = "hidden";
+    _bar = D.createElement("div"); _bar.id = BAR_ID;
+    _bar.innerHTML = '<button type="button" aria-label="Sign in, I already have an account">Sign in</button>';
+    _bar.firstChild.onclick = function () { hap(); finishPre("signin"); };
+    D.body.appendChild(_bar);
+    track("ob2_pre_start", {});
+    render();
+    return true;
+  }
+  function finishPre(how) {
+    if (!preActive()) return;
+    var s = S; s.finished = true; savePre();
+    try { if (G.SMD_STORY && G.SMD_STORY.abort) G.SMD_STORY.abort(); } catch (e) {}
+    try { if (G.SMD_CASE && G.SMD_CASE.abort) G.SMD_CASE.abort(); } catch (e) {}
+    track(how === "signin" ? "ob2_pre_signin" : "ob2_pre_done", { dur: durBucket(Date.now() - _t0) });
+    try { G.localStorage.setItem(PRE_DONE, "1"); if (how === "signin") G.localStorage.setItem(RETURNING, "1"); else G.localStorage.removeItem(RETURNING); } catch (e) {}
+    if (_root) { try { _root.remove(); } catch (e) {} _root = null; }
+    if (_bar) { try { _bar.remove(); } catch (e) {} _bar = null; }
+    D.documentElement.classList.remove("smd-ob2pre"); D.body.style.overflow = "";
+    S = null;
+    toSignIn();
+  }
+  // Hand over to sign-in: the landing's disclaimer first when it has not been accepted on this phone,
+  // otherwise the sign-in screen itself.
+  function toSignIn() {
+    if (isShown("splash")) {
+      // Same as the landing's own button: it opens the disclaimer, which leads to sign-in.
+      var cta = D.getElementById("demoCTABtn");
+      if (cta) { try { cta.click(); } catch (e) {} return; }
+    }
+    var g = D.getElementById("accountGate"); if (g) g.classList.remove("hidden");
+  }
+  // Start once the boot splash and the brand intro are gone, only when nobody is signed in.
+  function watchPre() {
+    var n = 0, iv = setInterval(function () {
+      n++;
+      var done = false; try { done = G.localStorage.getItem(PRE_DONE) === "1"; } catch (e) {}
+      if (done || accountSignedIn() || flag() === "0" || n > 600) return clearInterval(iv);
+      if (isShown("smdBootSplash") || isShown("introPoster")) return;
+      // It leads to sign-in: with no sign-in screen in the page (a harness that strips the first-run
+      // screens to test one view) there is nothing to lead to, so it does not start.
+      if (!D.getElementById("accountGate")) return;
+      if (G.SMD_STORY && G.SMD_STORY.playing && G.SMD_STORY.playing()) return;
+      clearInterval(iv); runPre();
+    }, 300);
+  }
+  // Signing out: the next person on this phone goes through onboarding again.
+  ["smd:signout", "smd-signout"].forEach(function (ev) {
+    try { G.addEventListener(ev, function () { try { G.localStorage.removeItem(PRE_DONE); G.localStorage.removeItem(PRE_KEY); G.localStorage.removeItem(RETURNING); } catch (e) {} }); } catch (e) {}
+  });
+
+  G.SMD_OB2 = { runPre: runPre, preActive: preActive, returning: function () { try { return G.localStorage.getItem(RETURNING) === "1"; } catch (e) { return false; } }, decide: decide, pending: pending, shouldRun: shouldRun, run: run, active: active, doneHere: doneHere, _pure: PURE };
 
   // Decide as soon as the session is signed in, so onboarding.js has an answer by the time home is up.
   function boot() {
     var tries = 0, iv = setInterval(function () {
       tries++;
       if (user()) { clearInterval(iv); decide(); return; }
-      if (tries > 120) { clearInterval(iv); _decision = "skip"; }
+      // No give-up: sign-in now comes after the pre-sign-in onboarding and can take minutes. (It used to
+      // stop after 60 s and mark "skip", so a slow sign-in never got onboarding.) A no-op poll until then.
     }, 500);
+    watchPre();
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
 })(typeof window !== "undefined" ? window : this);

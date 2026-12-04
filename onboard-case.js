@@ -419,5 +419,5 @@
     });
   }
 
-  G.SMD_CASE = { play: play, playing: function () { return !!S; }, _pure: PURE, _s: function () { return S; } };
+  G.SMD_CASE = { abort: function () { if (S) end(true); }, play: play, playing: function () { return !!S; }, _pure: PURE, _s: function () { return S; } };
 })(typeof window !== "undefined" ? window : this);
