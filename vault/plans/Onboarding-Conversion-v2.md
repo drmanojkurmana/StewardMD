@@ -5,6 +5,15 @@ Owner decisions 2026-12-04: purge stays and registration is required (0.1); role
 for test arm B only (amends 2026-09-18 only if B wins); exam users are sold the separate PrepNucleus price (7.1);
 testimonials use initials until legal review (5).
 
+**Build (2026-12-04):** built, OFF. Files: `onboard-v2.js`, `functions/_onboard_v2.js`, `functions/api/onboarding/[[path]].js`,
+`pro-paywall.js` (onboarding options), `functions/_analytics.js` (ob2 events + dimensions), hooks in `onboarding.js`,
+`antibiogram-v2.js`, `profile-setup.js`. Turn on: set `ONBOARD_V2_START` (epoch ms) and `ONBOARD_V2_SPLIT` (e.g. 50) on Pages,
+ship the app build. Built differently from this spec, on purpose: no allowance numbers in Step 5 (the server sends none);
+"Start here" features shown in the preview, not pinned to home; default antibiogram is the REGION pooled scope; alerts card
+lists only Clinical Bulletins and the study reminder (no specialty guideline stream exists) and no frequency line; the
+study plan shows days to go and 30 minutes a day (prep-plan.js plans by minutes, not card counts); exam users see a
+plan-only Step 5 until PrepNucleus Pro is enforced. Not built: state-count job, cohort job, push cap. See [[Decisions]].
+
 Goal: 2x free-to-paid conversion within 14 days of install among phone-verified accounts, without breaking
 the guardrails in section 9. This is a target, not a forecast.
 

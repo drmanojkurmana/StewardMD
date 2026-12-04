@@ -918,11 +918,22 @@
     if (_sessionShown || _arming || _welEl && _welEl.style.display === "flex") return;
     if (!shouldAuto()) return;
     if (!homeForeground()) return;
+    // Onboarding v2 (onboard-v2.js): wait for the server's A/B arm, then either run the six-step flow
+    // in place of the welcome role picker, or carry on exactly as before.
+    var OB2 = window.SMD_OB2;
+    if (OB2 && OB2.pending()) return;   // watch() calls back every 500 ms
     _arming = true;
     setTimeout(function () {
       _arming = false;
       if (_sessionShown || !shouldAuto() || !homeForeground()) return;
       _sessionShown = true;
+      var O = window.SMD_OB2;
+      if (O && O.shouldRun()) {
+        O.run().then(function (r) { if (!(r && r.inPrep)) setTimeout(function () { try { startAppTour(); } catch (e) {} }, 400); });
+        return;
+      }
+      // Finished v2 on this device: the role was asked there, so go straight to the tour.
+      if (O && O.doneHere()) { try { startAppTour(); } catch (e) {} return; }
       try { showWelcome(false); } catch (e) {}
     }, 650);
   }
