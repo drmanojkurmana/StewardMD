@@ -5,6 +5,27 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-05 · Pathway viewer: one screen on a tablet, either way up, nothing scrolls in Fit
+**Decision.** The full-screen pathway viewer (`reasoning.js` `pathView`) no longer scales the whole page down (amends the
+2026-12-01 "whole page on screen" fit: on an iPad it drew the page at 0.40, a narrow column of tiny text). On a tablet
+(frame at least 560 x 860, either way up) each `kb/pathways` page fits itself to the screen through `window.__pwLayout`
+(`pathway-fit.js` `solve()`): it tries a few arrangements (landscape: controls and treatment card left, tree right;
+portrait: controls across the top with card and tree side by side, or controls, tree and card stacked) and column splits,
+finds the largest text zoom (CSS `zoom` on the controls and card, binary search) at which everything fits, reads the
+tree's fitted scale, and keeps the arrangement whose weaker of the two against its target (text 0.9, tree 0.75) is best.
+Compare fits its table in the tree's place, with no word split. Zoom draws the tree larger, panned in its panel.
+Phones: one column at the screen width, scrolled. Treatment card: guardrail before the details.
+**Why.** Owner (iPad): "fit well on iPad rather than shrink and unshrink", then "all should fit in one page on horizontal
+or vertical mode with good visibility without compromising anything, without a need to scroll anything, in fit mode".
+**Trade-off.** One screen means the text and tree size follow the amount of content: about 15px text and a 0.72 tree on
+an 11-inch iPad for breast cancer, but a pathway with very long labels (Dravet) drops to about 12px text and a 0.42 tree;
+Zoom is the way in there. If even the smallest text (zoom 0.55) cannot fit, the card scrolls rather than clip. The solve
+costs about 60 ms per change in headless Chromium. The off-template page (`oncology-hyponatremia-clinical-decision-tree`)
+stays one column.
+**Status.** `node test/run-pathway-view-ui.mjs` 100/100 (six tablet sizes both ways up, rotation, subtype/biomarker change,
+Compare, Zoom, phones, four other pathways, the off switch). Off switch per device: `smd_pathview_wide = "0"`.
+Reaches the phone with build-www + native build/OTA.
+
 ## 2026-12-04 · First-run onboarding v2 built behind a server A/B arm, OFF by default
 **Decision.** Six-step first run (`onboard-v2.js`, `/api/onboarding/*`, `functions/_onboard_v2.js`) per [[Onboarding-Conversion-v2]]. The server assigns a sticky arm by SHA-256(salt+uid) to phone-verified accounts first seen after `ONBOARD_V2_START`; `ONBOARD_V2_SPLIT` (default 0) is the share in arm B. Arm B replaces the welcome role picker; the guided tour still follows. Owner choices: registration stays required (purge unchanged, disclosed in Step 3); role-based paywall preselect in arm B only (amends 2026-09-18 only if B wins); exam users are sold PrepNucleus, but only once `smd_prep_pro_enforce` is on, otherwise Step 5 shows the plan and sells nothing; testimonials by initials only; ₹ everywhere; "Restore purchases" on Android (a server re-sync, Android buys through Razorpay, not Play); push copy states no frequency until a server cap exists.
 **Why.** Test conversion without touching anyone not enrolled: split 0 = byte-for-byte today's first run; `smd_onboard_v2="0"` forces off per device, `"1"`/`?ob2=1` forces on for testers.

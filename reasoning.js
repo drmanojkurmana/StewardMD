@@ -4427,38 +4427,39 @@
   }
   // A step pathway is long: it folds shut under its title and opens on a tap (owner 2026-11-05: "make this pathway collapsable").
   // A pathway page opens in its own full-screen view (owner 2026-12-01: it did not fit inline). The page is
-  // same-origin, so it is measured and scaled down to the screen width; "Zoom" switches to 1:1 with scrolling.
+  // same-origin. A StewardMD pathway page (pathway-fit.js) lays itself out for the screen: on a wide screen (iPad
+  // landscape) controls and treatment on the left and the whole tree on the right, at full size. Owner 2026-12-05:
+  // scaling the whole page down to fit the height left it tiny on the iPad, so nothing is shrunk to fit the height
+  // any more; one-column screens scroll top to bottom. "Zoom" draws the tree larger, panned in its own panel.
   function pathView(url, title) {
     var old = document.getElementById("smdPathView"); if (old) old.parentNode.removeChild(old);
     var o = document.createElement("div"); o.id = "smdPathView"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", title || "Pathway");
     o.innerHTML = '<div class="ppv-bar"><button type="button" class="ppv-back">&#8249; Back</button><span class="ppv-title">' + esc(title || "Pathway") + '</span><button type="button" class="ppv-fit" aria-pressed="false">Zoom</button></div>' +
       '<div class="ppv-stage"><iframe class="ppv-frame" src="' + esc(url) + '" title="' + esc(title || "Pathway") + '"></iframe></div>';
     document.body.appendChild(o);
-    var f = o.querySelector(".ppv-frame"), stage = o.querySelector(".ppv-stage"), fitBtn = o.querySelector(".ppv-fit"), natural = false, ro = null;
+    var f = o.querySelector(".ppv-frame"), stage = o.querySelector(".ppv-stage"), fitBtn = o.querySelector(".ppv-fit"), zoom = false, ro = null;
     function layout() {
-      var W = stage.clientWidth, H = stage.clientHeight, s = 1;
-      f.style.width = W + "px"; f.style.height = H + "px"; f.style.transform = ""; f.style.marginBottom = ""; f.style.marginLeft = ""; stage.style.overflow = "hidden";
-      if (natural) { stage.style.overflow = "auto"; return; }
-      // Fit = the whole page on screen, top to bottom (owner 2026-12-01, iPad): scale by width AND height, re-measured
-      // whenever the page grows (a different option shows its result/Rx below the tree).
+      var W = stage.clientWidth, H = stage.clientHeight, s = 1, win = null, d = null, mode = "";
+      f.style.width = W + "px"; f.style.transform = ""; f.style.marginBottom = ""; f.style.marginLeft = "";
+      try { win = f.contentWindow; d = f.contentDocument; } catch (_) {}
+      // off switch per device: smd_pathview_wide = "0" keeps every screen one column
+      var wideOk = true; try { wideOk = localStorage.getItem("smd_pathview_wide") !== "0"; } catch (_) {}
+      if (win && typeof win.__pwLayout === "function") { try { mode = win.__pwLayout({ w: wideOk ? W : 0, h: H, zoom: zoom }); } catch (_) {} }
+      o.setAttribute("data-mode", mode || "page");
+      if (mode === "wide") { f.style.height = H + "px"; stage.style.overflow = "hidden"; stage.scrollTop = 0; return; }
+      // One column: the page at the screen width (scaled down only if it is wider than the screen; Zoom keeps it at
+      // 1:1 and scrolls sideways), its full height, scrolled top to bottom in the stage.
       try {
-        // The tree grows with its width, so a few layout widths are tried and the one that scales up largest wins.
-        var d = f.contentDocument, de = d.documentElement, sw = Math.max(de.scrollWidth, d.body ? d.body.scrollWidth : 0), i, c, h, bs = 0, bw = W, bh = H, cand = [Math.max(W, sw), 1100, 900, 780, 680, 600, 540];
-        for (i = 0; i < cand.length; i++) {
-          c = cand[i]; if (i && (c > W || c < 520)) continue;
-          f.style.width = c + "px"; f.style.height = "300px";
-          h = Math.max(de.scrollHeight, d.body ? d.body.scrollHeight : 0, 1);
-          s = Math.min(1, W / c, H / h);
-          if (s > bs + 0.001) { bs = s; bw = c; bh = h; }
-        }
-        s = Math.max(bs, 0.2);
-        f.style.width = bw + "px"; f.style.height = Math.max(bh, H / s) + "px";
-        if (s < 0.999) {
-          f.style.transform = "scale(" + s + ")"; f.style.marginLeft = Math.max(0, (W - bw * s) / 2) + "px";
-          f.style.marginBottom = (-Math.max(bh, H / s) * (1 - s)) + "px";
-          if (bh * s > H + 2) stage.style.overflow = "hidden auto";
-        }
-      } catch (_) {}
+        var de = d.documentElement, sw, h;
+        f.style.height = "300px";
+        sw = Math.max(W, de.scrollWidth, d.body ? d.body.scrollWidth : 0);
+        s = (zoom && !mode) ? 1 : Math.min(1, W / sw);
+        f.style.width = sw + "px";
+        h = Math.max(de.scrollHeight, d.body ? d.body.scrollHeight : 0, 1);
+        f.style.height = Math.max(h, H / s) + "px";
+        if (s < 0.999) { f.style.transform = "scale(" + s + ")"; f.style.marginBottom = (-Math.max(h, H / s) * (1 - s)) + "px"; }
+        stage.style.overflow = s < 0.999 ? "hidden auto" : "auto";
+      } catch (_) { f.style.height = H + "px"; stage.style.overflow = "auto"; }
     }
     function close() { if (ro) ro.disconnect(); window.removeEventListener("resize", layout); document.removeEventListener("keydown", key); if (o.parentNode) o.parentNode.removeChild(o); document.documentElement.classList.remove("ppv-open"); }
     function key(e) { if (e.key === "Escape") close(); }
@@ -4466,7 +4467,7 @@
       layout();
       try { if (window.ResizeObserver) { ro = new ResizeObserver(layout); ro.observe(f.contentDocument.documentElement); if (f.contentDocument.body) ro.observe(f.contentDocument.body); } } catch (_) {}
     });
-    fitBtn.addEventListener("click", function () { natural = !natural; fitBtn.setAttribute("aria-pressed", natural ? "true" : "false"); fitBtn.textContent = natural ? "Fit" : "Zoom"; layout(); });
+    fitBtn.addEventListener("click", function () { zoom = !zoom; fitBtn.setAttribute("aria-pressed", zoom ? "true" : "false"); fitBtn.textContent = zoom ? "Fit" : "Zoom"; layout(); });
     o.querySelector(".ppv-back").addEventListener("click", close);
     window.addEventListener("resize", layout); document.addEventListener("keydown", key);
     document.documentElement.classList.add("ppv-open");
