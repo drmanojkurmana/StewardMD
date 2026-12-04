@@ -12745,4 +12745,5 @@ in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mod
   clears all three keys, so the next person gets onboarding again.
 - `onboard-v2.js` boot no longer gives up waiting for sign-in after 60 s (it marked "skip", so a slow sign-in
   never got onboarding).
+- Starts only when `#accountGate` is in the page (test harnesses remove it to test one view; on a phone it always exists).
 - Kill switch: `smd_onboard_v2 = "0"` on the phone. Test: `test/run-onboard-pre-ui.mjs` (serve on 8962).

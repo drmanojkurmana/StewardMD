@@ -991,6 +991,9 @@
       var done = false; try { done = G.localStorage.getItem(PRE_DONE) === "1"; } catch (e) {}
       if (done || accountSignedIn() || flag() === "0" || n > 600) return clearInterval(iv);
       if (isShown("smdBootSplash") || isShown("introPoster")) return;
+      // It leads to sign-in: with no sign-in screen in the page (a harness that strips the first-run
+      // screens to test one view) there is nothing to lead to, so it does not start.
+      if (!D.getElementById("accountGate")) return;
       if (G.SMD_STORY && G.SMD_STORY.playing && G.SMD_STORY.playing()) return;
       clearInterval(iv); runPre();
     }, 300);
