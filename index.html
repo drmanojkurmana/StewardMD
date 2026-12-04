@@ -1179,7 +1179,7 @@ html.smd-splash-v2 #splash .splash-module-pill{
         <button class="demo-dot-btn" data-i="4" aria-label="Show preview case 5"></button>
       </div>
 
-      <button class="demo-cta" id="demoCTABtn">Start Clinical Assessment →</button>
+      <button class="demo-cta" id="demoCTABtn"><span>Start Clinical Assessment</span><svg class="demo-cta-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div style="margin-top:12px;font-size:11px;font-style:italic;color:rgba(246,247,245,0.35);text-align:center;line-height:1.5;padding:0 8px;">
         "Be ready for the day when you are the only thing standing between a patient and the grave."
       </div>
@@ -1317,6 +1317,35 @@ html.smd-splash-v2 #splash .splash-module-pill{
   </div>
 </div>
 
+<style id="splashCtaCss">
+/* Landing CTA (owner, 2026-12-04: "vibe coded"): solid near-white primary like the sign-in buttons.
+   No gradient, no coloured glow; one hairline, a small lift, a press state. */
+html.smd-splash-v2 #splash .demo-cta,#splash .demo-cta{display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:54px;padding:0 20px;margin-top:18px;border:0;border-radius:14px;
+  background:#f5f7f6;color:#0b1c1f;font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.01em;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.35),0 8px 20px -10px rgba(0,0,0,.6);
+  transition:transform .12s ease-out,background-color .12s ease-out}
+html.smd-splash-v2 #splash .demo-cta:active,#splash .demo-cta:active{transform:scale(.98);background:#e6ebe9}
+#splash .demo-cta:focus-visible{outline:2px solid #1f9a88;outline-offset:3px}
+#splash .demo-cta-chev{flex:none;opacity:.55;margin-right:-4px}
+@media (prefers-reduced-motion:reduce){#splash .demo-cta{transition:none}}
+</style>
+<style id="gateNoGuestCss">
+/* Sign-in gate: no guest option (owner, 2026-12-04). !important beats app.js's inline style reset. */
+#guestBlock,#guestBtn{display:none!important}
+#accountFineprint,#accountSubtitle{text-wrap:balance}
+#accountGate .splash-name .accent{color:#1f9a88}
+/* Gate mark as an app-icon tile: same StewardMD knot, set in white on the brand gradient squircle,
+   with a hairline edge, top light and a soft lift. Replaces the flat 150px teal glyph. */
+#accountGate .account-inner .splash-mark{margin:0 auto 20px}
+#accountGate .splash-mark-logo{position:relative;width:88px;height:88px;border-radius:22.5%;
+  -webkit-mask:none;mask:none;
+  background:url("/mark-white.png") 50% 49%/140% no-repeat,
+             radial-gradient(120% 90% at 30% 0%,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 55%),
+             linear-gradient(160deg,#16786b 0%,#0d5850 48%,#063530 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.28),
+             0 1px 2px rgba(0,0,0,.35),0 14px 32px -8px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.25)}
+</style>
 <div id="accountGate" class="hidden">
   <button type="button" id="accountGateClose" aria-label="Close" style="display:none;position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.08);color:inherit;font-size:19px;line-height:38px;text-align:center;cursor:pointer">✕</button>
   <div class="account-inner">
@@ -1325,8 +1354,8 @@ html.smd-splash-v2 #splash .splash-module-pill{
     </div>
     <div class="splash-name">Steward<span class="accent">MD</span></div>
     <div class="account-title" id="accountTitle">Sign up or sign in to continue</div>
-    <div class="account-subtitle" id="accountSubtitle">It's free. Use your Google account, or try guest access for 5 minutes.</div>
-    <div class="account-expired-note" id="accountExpiredNote" style="display:none;">Your free 5-minute guest session has ended. Sign up or sign in with Google (it's free) to continue. Any details you entered have been cleared.</div>
+    <div class="account-subtitle" id="accountSubtitle">It's free. Use your Google account or your email.</div>
+    <div class="account-expired-note" id="accountExpiredNote" style="display:none;">Your guest session has ended. Sign in with Google or email (it's free) to continue. Any details you entered have been cleared.</div>
 
     <div class="account-card">
       <div class="google-btn-container" id="googleBtnContainer"></div>
@@ -1335,7 +1364,9 @@ html.smd-splash-v2 #splash .splash-module-pill{
         Continue with Google
       </button>
 
-      <div id="guestBlock">
+      <!-- Guest access removed (owner, 2026-12-04). The block stays in the DOM, hidden by CSS,
+           because app.js binds #guestBtn/#guestBlock at boot and would throw without them. -->
+      <div id="guestBlock" hidden aria-hidden="true">
         <div class="account-or">or</div>
 
         <button class="account-guest-btn" id="guestBtn">
@@ -1355,7 +1386,7 @@ html.smd-splash-v2 #splash .splash-module-pill{
       </div>
     </div>
 
-    <div class="account-fineprint" id="accountFineprint">Guest access is limited to one 5-minute session. Sign up or sign in free with Google for uninterrupted access.</div>
+    <div class="account-fineprint" id="accountFineprint">Your cases, settings and plan stay with your account on any phone.</div>
 
     <div class="splash-foot" style="margin-top:24px;">
       © <span id="accountYear"></span> StewardMD · <strong>MaiKnowledge</strong> · All rights reserved
@@ -2298,7 +2329,7 @@ window.openExternal = function (u) {
 <!-- The ONE brand->generic map (app.js search, medlist.js, rx-validity.js all read it). Must load
      before all three; every tag here is defer, so document order is execution order. -->
 <script src="/brand-generics.js?v=bg1" defer></script>
-<script src="/app.js?v=gold1035-quoteref1-sd1-pm1-il2" defer></script>
+<script src="/app.js?v=gold1035-quoteref1-sd1-pm1-il2-noguest1" defer></script>
 <!-- Firebase App Check bridge: native App Attest/Play Integrity token -> compat JS SDK. Fail-open,
      native-only, no-op unless the plugin + app-check-compat are present. Loads after app.js (which
      calls firebase.initializeApp); it polls until firebase is booted, then activates. -->

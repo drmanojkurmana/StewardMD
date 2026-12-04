@@ -12714,3 +12714,13 @@ in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mod
   `ONBOARD_V2_SPLIT` to 100 and `ONBOARD_V2_START` to 1796380753836 (2026-12-04); accounts from before never enrol.
 - Trade-off: with no arm "a", the 14-day cohort job has no comparison; it still reports arm "b" conversion.
 - Kill switch: Pages env `ONBOARD_V2_SPLIT=0` (server, no app rebuild); per phone `smd_onboard_v2 = "0"`.
+
+## 2026-12-04 - No guest access on the sign-in gate
+- Owner: "Remove guest session option". `#guestBlock`/`#guestBtn` stay in `index.html` but are hidden by
+  `#gateNoGuestCss` (`display:none!important`): app.js binds both at boot and throws if they are missing.
+- Copy no longer mentions guest (subtitle, fineprint, the app.js "trial used" branch). A guest session already
+  running on a phone still expires normally through `guest-timer.js`.
+- Undo: delete the `#guestBlock,#guestBtn` rule in `#gateNoGuestCss`.
+- Same change: the gate mark is now an app-icon tile (white knot on a dark teal gradient squircle, 88px; "MD" #1f9a88 on the gate) instead of the flat 150px teal glyph.
+- Landing CTA "Start Clinical Assessment" (owner: "vibe coded"): solid near-white button with a chevron, no gradient
+  or teal glow, in `#splashCtaCss`, so the landing and the sign-in screen share one primary button style.
