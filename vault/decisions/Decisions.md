@@ -12724,3 +12724,11 @@ in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mod
 - Same change: the gate mark is now an app-icon tile (white knot on a dark teal gradient squircle, 88px; "MD" #1f9a88 on the gate) instead of the flat 150px teal glyph.
 - Landing CTA "Start Clinical Assessment" (owner: "vibe coded"): solid near-white button with a chevron, no gradient
   or teal glow, in `#splashCtaCss`, so the landing and the sign-in screen share one primary button style.
+
+## 2026-12-04 - An account is required; no way past the sign-in gate
+- Owner (screen recording): the gate's X (`#accountGateClose`, shown when the gate was opened from the drawer's
+  "Sign in") closed it and left a signed-out person in the app as "Not signed in / Guest mode".
+- Fix: `#accountGateClose{display:none!important}`, and `account-required.js`, a watchdog (1.5 s, visibility,
+  pageshow, storage, gate class changes): no google/email/apple/tester account (or Firebase user) and no first-run
+  screen up -> the gate is shown again. A leftover guest account is deleted. Never edits app.js.
+- Tests: `test/account-required.test.mjs`, `test/run-account-required-ui.mjs` (needs `node test/serve.mjs . 8961`).

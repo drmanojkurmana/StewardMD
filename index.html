@@ -1333,6 +1333,8 @@ html.smd-splash-v2 #splash .demo-cta:active,#splash .demo-cta:active{transform:s
 <style id="gateNoGuestCss">
 /* Sign-in gate: no guest option (owner, 2026-12-04). !important beats app.js's inline style reset. */
 #guestBlock,#guestBtn{display:none!important}
+/* No way past the gate without an account (owner, 2026-12-04): the X is never shown. See account-required.js. */
+#accountGateClose{display:none!important}
 #accountFineprint,#accountSubtitle{text-wrap:balance}
 #accountGate .splash-name .accent{color:#1f9a88}
 /* Gate mark as an app-icon tile: same StewardMD knot, set in white on the brand gradient squircle,
@@ -2352,6 +2354,8 @@ window.openExternal = function (u) {
      RIGHT button (verify vs subscribe). A silent Pro gate reads as a broken app. -->
 <script src="/pro-notice.js?v=gold1202-signin-used1-roles1-login1" defer></script>
 <script src="/signout-fix.js?v=gold342-bkstatus-wsqfu3" defer></script>
+<!-- An account is required: drops leftover guest sessions and re-shows the sign-in gate if anything hides it with no account. -->
+<script src="/account-required.js?v=acctreq1" defer></script>
 <script src="/welcome-email.js?v=gold342" defer></script>
 <script src="/verify.js?v=gold1026-roles-auth1-resync1-wsqfu3-energy1-once1-trainee1-hub1-pfdraw1-vfx1-three1-nop1" defer></script>
 <!-- Search the Indian Medical Register (window.SMD_NMC), opened from More. Backend: /api/nmc-search. -->
