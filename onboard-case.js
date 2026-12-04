@@ -402,12 +402,14 @@
     s.resolve({ done: !skipped, skipped: !!skipped, drug: s.drug || null, qsofa: s.graded ? s.graded.perfect : null });
   }
 
+  // The case's look (the k- classes) is shared with the persona demos (onboard-demos.js).
+  function ensureCss() { if (!D.getElementById("smdCaseCss")) { var st = D.createElement("style"); st.id = "smdCaseCss"; st.textContent = CSS; D.head.appendChild(st); } }
   /* play({ role, state, track }) -> Promise<{ done, skipped, drug }> */
   function play(o) {
     o = o || {};
     if (S) return Promise.resolve({ done: false, skipped: true, busy: true });
     return new Promise(function (resolve) {
-      if (!D.getElementById("smdCaseCss")) { var st = D.createElement("style"); st.id = "smdCaseCss"; st.textContent = CSS; D.head.appendChild(st); }
+      ensureCss();
       var el = D.createElement("div"); el.id = "smdCase"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Example case");
       D.body.appendChild(el);
       S = { el: el, role: o.role || null, state: o.state || null, track: o.track || null, resolve: resolve, reduced: reduced(), beat: "call", picked: [], graded: null,
@@ -419,5 +421,5 @@
     });
   }
 
-  G.SMD_CASE = { abort: function () { if (S) end(true); }, play: play, playing: function () { return !!S; }, _pure: PURE, _s: function () { return S; } };
+  G.SMD_CASE = { css: ensureCss, abort: function () { if (S) end(true); }, play: play, playing: function () { return !!S; }, _pure: PURE, _s: function () { return S; } };
 })(typeof window !== "undefined" ? window : this);

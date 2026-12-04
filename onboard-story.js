@@ -74,6 +74,56 @@
         { id: "go", lines: ["An example patient, not a real one.", "Four decisions. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", cta: "Take the case" }
       ];
     }
+    // Persona tracks (owner 2026-12-04: "first ask who they are, then onboard accordingly"). The role and specialty are
+    // asked first (onboard-v2.js, onboard-persona.js), so each track is short: the persona's own moment, then its demo.
+    var P_CASE = [
+      { id: "t0312", lines: ["<em>3:12 AM.</em>", "Your phone lights up."], shape: "phone", pal: "ink", fx: "rain", hap: "scatter", hold: 2600 },
+      { id: "call", lines: ["Ward 4, bed 14.", "Fever 39.2, BP 92/58, pulse 112."], shape: "wave", pal: "ink", hap: "heartbeat", hold: 3000 },
+      { id: "bug", lines: ["Probably the urine.", "Which antibiotic, and how much?"], shape: "bug", pal: "ink", hap: "land", fx: "swirl", hold: 2800 },
+      { id: "go", lines: ["An example patient, not a real one.", "Four decisions. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Take the case" }
+    ];
+    var PT = {
+      p_case: P_CASE,
+      p_intern: [{ id: "both", lines: ["NEET-PG by day.", "Night duty by night."], shape: "book", pal: "ink", fx: "rain", hap: "land", hold: 2600 }].concat(P_CASE),
+      p_student: [
+        { id: "crowd", lines: ["<em>" + fmtIN(STATS.prepAppeared) + "</em>\u00a0doctors sat NEET-PG 2025."], count: STATS.prepAppeared, shape: "crowd", pal: "ink", hap: "land", fx: "rain", hold: 3200, src: "Source: NBEMS result notice, Aug 2025" },
+        { id: "miss", lines: ["The marks are in the questions", "you keep getting wrong."], shape: "target", pal: "ink", hap: "tap", fx: "swirl", hold: 2800 },
+        { id: "do", lines: ["Learn it by doing.", "Not by reading it twice."], shape: "cap", pal: "ink", hap: "bloom", hold: 2600 },
+        { id: "go", lines: ["One question and one clinical skill.", "About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Start" }
+      ],
+      p_surgery: [
+        { id: "ot", lines: ["<em>10:40 AM.</em> OT 2.", "Laparoscopic appendicectomy."], shape: "scalpel", pal: "ink", fx: "rain", hap: "land", hold: 2800 },
+        { id: "steps", lines: ["The time-out. The antibiotic.", "The note, after a long list."], shape: "clipboard", pal: "ink", hap: "tap", fx: "swirl", hold: 3000 },
+        { id: "maik", lines: ["SURGx keeps the checklist.", "MaiK writes the note you speak."], shape: "bubble", pal: "ink", hap: "tap", hold: 2800 },
+        { id: "go", lines: ["An example case, not a real one.", "Three steps. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Scrub in" }
+      ],
+      p_eye: [
+        { id: "fundus", lines: ["A fundus photo from the OPD.", "What do you see?"], shape: "eye", pal: "ink", fx: "rain", hap: "land", hold: 2800 },
+        { id: "grade", lines: ["Every lesion has a name.", "Together they make a grade."], shape: "target", pal: "ink", hap: "tap", fx: "swirl", hold: 2800 },
+        { id: "go", lines: ["An example photo, drawn for teaching.", "Two decisions. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Read the fundus" }
+      ],
+      p_anaes: [
+        { id: "icu", lines: ["<em>ICU, bed 3.</em>", "ARDS. Intubated an hour ago."], shape: "lungs", pal: "ink", fx: "rain", hap: "heartbeat", hold: 2800 },
+        { id: "vol", lines: ["Too much volume injures the lung.", "How much is right for him?"], shape: "wave", pal: "ink", hap: "land", fx: "swirl", hold: 3000 },
+        { id: "go", lines: ["An example patient, not a real one.", "Set the ventilator. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Set the ventilator" }
+      ],
+      p_obg: [
+        { id: "lr", lines: ["<em>1:05 AM.</em> Labour room.", "The CTG has changed."], shape: "ctg", pal: "ink", fx: "rain", hap: "heartbeat", hold: 2800 },
+        { id: "baby", lines: ["Is this baby coping?", "The trace has the answer."], shape: "baby", pal: "ink", hap: "tap", fx: "swirl", hold: 2800 },
+        { id: "go", lines: ["An example trace, drawn for teaching.", "Three reads. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Read the CTG" }
+      ],
+      p_paeds: [
+        { id: "kid", lines: ["A 14 kg child with fever.", "Paracetamol, by weight."], shape: "baby", pal: "ink", fx: "rain", hap: "land", hold: 2800 },
+        { id: "two", lines: ["One dose.", "Two syrups on the shelf."], shape: "pill", pal: "ink", hap: "tap", fx: "swirl", hold: 2600 },
+        { id: "go", lines: ["An example child, not a real one.", "Three steps. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Get the dose right" }
+      ],
+      p_clinic: [
+        { id: "opd", lines: ["<em>9:00 AM.</em>", "Forty patients in the waiting room."], shape: "ward", wardN: 40, pal: "ink", fx: "rain", hap: "land", hold: 2800 },
+        { id: "rx", lines: ["Each needs a prescription,", "and a reason to come back."], shape: "clipboard", pal: "ink", hap: "tap", fx: "swirl", hold: 2800 },
+        { id: "go", lines: ["Example patients, not real ones.", "Three steps. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Open the OPD" }
+      ]
+    };
+    if (PT[track]) return PT[track];
     var n = a.patients || 25, d = n * 4;
     return [
       { id: "ward", lines: ["Every shift starts with patients.", "How many do you see on a typical day?"], shape: "ward", wardN: 40, pal: "night", fx: "rain", ask: { key: "patients", opts: [[10, "About 10"], [25, "About 25"], [50, "About 50"], [100, "100 or more"]] } },
@@ -99,7 +149,8 @@
   };
   // The count-up tick interval: slow at first, faster as it nears the number (a crescendo), in ms.
   function tickGap(f) { return Math.round(150 - 100 * Math.max(0, Math.min(1, f))); }
-  var PURE = { PATTERNS: PATTERNS, tickGap: tickGap, fmtIN: fmtIN, monthsFrom: monthsFrom, limiter: limiter, sampleMask: sampleMask, scenes: scenes, STATS: STATS };
+  function isTrack(t) { return t === "prep" || t === "ob2" || t === "clinician" || (/^p_[a-z]+$/.test(t || "") && scenes(t).length > 0 && scenes(t)[0].id !== "ward"); }
+  var PURE = { isTrack: isTrack, PATTERNS: PATTERNS, tickGap: tickGap, fmtIN: fmtIN, monthsFrom: monthsFrom, limiter: limiter, sampleMask: sampleMask, scenes: scenes, STATS: STATS };
   if (NODE) { module.exports = PURE; return; }
 
   /* ================= app ================= */
@@ -239,6 +290,36 @@
       x.globalCompositeOperation = "destination-out"; dot(cx, cy + s * .13, s * .05); x.fillRect(cx - s * .018, cy + s * .14, s * .036, s * .1); x.globalCompositeOperation = "source-over";
     } else if (name === "check") {
       x.lineWidth = 8; x.beginPath(); x.arc(cx, cy, s * .38, 0, Math.PI * 2); x.stroke(); x.lineWidth = 14; x.beginPath(); x.moveTo(cx - s * .17, cy); x.lineTo(cx - s * .04, cy + s * .14); x.lineTo(cx + s * .2, cy - s * .13); x.stroke();
+    } else if (name === "eye") {
+      x.lineWidth = 9; x.beginPath(); x.moveTo(cx - s * .46, cy); x.quadraticCurveTo(cx, cy - s * .5, cx + s * .46, cy); x.quadraticCurveTo(cx, cy + s * .5, cx - s * .46, cy); x.stroke();
+      x.lineWidth = 7; x.beginPath(); x.arc(cx, cy, s * .17, 0, Math.PI * 2); x.stroke(); dot(cx, cy, s * .08);
+      x.globalCompositeOperation = "destination-out"; dot(cx + s * .04, cy - s * .04, s * .025); x.globalCompositeOperation = "source-over";
+    } else if (name === "scalpel") {
+      x.save(); x.translate(cx, cy); x.rotate(-0.7);
+      roundRect(x, -s * .46, -s * .045, s * .5, s * .09, s * .045); x.fill();
+      x.beginPath(); x.moveTo(s * .06, -s * .045); x.lineTo(s * .26, -s * .07); x.quadraticCurveTo(s * .46, -s * .06, s * .48, s * .045); x.lineTo(s * .06, s * .045); x.closePath(); x.fill();
+      x.globalCompositeOperation = "destination-out"; x.fillRect(s * .03, -s * .06, s * .02, s * .12); x.globalCompositeOperation = "source-over"; x.restore();
+    } else if (name === "clipboard") {
+      x.lineWidth = 7; roundRect(x, cx - s * .3, cy - s * .36, s * .6, s * .76, 22); x.stroke();
+      roundRect(x, cx - s * .12, cy - s * .42, s * .24, s * .11, 10); x.fill();
+      for (i = 0; i < 3; i++) { var ly = cy - s * .14 + i * s * .17; x.lineWidth = 7; x.beginPath(); x.moveTo(cx - s * .19, ly); x.lineTo(cx - s * .14, ly + s * .05); x.lineTo(cx - s * .06, ly - s * .04); x.stroke(); x.lineWidth = 6; x.beginPath(); x.moveTo(cx + s * .0, ly); x.lineTo(cx + s * .2, ly); x.stroke(); }
+    } else if (name === "lungs") {
+      x.lineWidth = 9; x.beginPath(); x.moveTo(cx, cy - s * .4); x.lineTo(cx, cy - s * .1); x.moveTo(cx, cy - s * .1); x.lineTo(cx - s * .09, cy - s * .02); x.moveTo(cx, cy - s * .1); x.lineTo(cx + s * .09, cy - s * .02); x.stroke();
+      for (var sd = -1; sd <= 1; sd += 2) { x.beginPath(); x.ellipse(cx + sd * s * .21, cy + s * .08, s * .15, s * .3, sd * 0.12, 0, Math.PI * 2); x.fill(); }
+      x.globalCompositeOperation = "destination-out"; x.lineWidth = 5; for (sd = -1; sd <= 1; sd += 2) { x.beginPath(); x.moveTo(cx + sd * s * .1, cy); x.lineTo(cx + sd * s * .2, cy + s * .12); x.moveTo(cx + sd * s * .15, cy + s * .06); x.lineTo(cx + sd * s * .26, cy + s * .02); x.stroke(); } x.globalCompositeOperation = "source-over";
+    } else if (name === "ctg") {
+      var L0 = cx - s * .48, Wd = s * .96, uy = cy - s * .14, ty = cy + s * .3; x.lineWidth = 6; x.beginPath();
+      for (i = 0; i <= 120; i++) { var fx = i / 120, dip = 0; for (j = 0; j < 3; j++) { var c0 = 0.2 + j * 0.3 + 0.06, dd = (fx - c0) / 0.045; dip += Math.exp(-dd * dd) * s * .14; } var yy = uy + Math.sin(i * 1.7) * s * .012 + dip; if (i) x.lineTo(L0 + fx * Wd, yy); else x.moveTo(L0, yy); } x.stroke();
+      x.lineWidth = 5; x.beginPath();
+      for (i = 0; i <= 120; i++) { var gx2 = i / 120, up = 0; for (j = 0; j < 3; j++) { var c1 = 0.2 + j * 0.3, e2 = (gx2 - c1) / 0.05; up += Math.exp(-e2 * e2) * s * .16; } if (i) x.lineTo(L0 + gx2 * Wd, ty - up); else x.moveTo(L0, ty - up); } x.stroke();
+    } else if (name === "baby") {
+      dot(cx, cy - s * .18, s * .17);
+      x.beginPath(); x.ellipse(cx, cy + s * .2, s * .22, s * .2, 0, 0, Math.PI * 2); x.fill();
+      x.globalCompositeOperation = "destination-out"; dot(cx - s * .06, cy - s * .18, s * .022); dot(cx + s * .06, cy - s * .18, s * .022); x.lineWidth = 6; x.beginPath(); x.arc(cx, cy - s * .13, s * .05, 0.2, Math.PI - 0.2); x.stroke(); x.beginPath(); x.moveTo(cx - s * .22, cy + s * .14); x.quadraticCurveTo(cx, cy + s * .26, cx + s * .22, cy + s * .1); x.stroke(); x.globalCompositeOperation = "source-over";
+    } else if (name === "cap") {
+      x.beginPath(); x.moveTo(cx, cy - s * .26); x.lineTo(cx + s * .46, cy - s * .08); x.lineTo(cx, cy + s * .1); x.lineTo(cx - s * .46, cy - s * .08); x.closePath(); x.fill();
+      x.beginPath(); x.moveTo(cx - s * .26, cy); x.lineTo(cx - s * .26, cy + s * .2); x.quadraticCurveTo(cx, cy + s * .34, cx + s * .26, cy + s * .2); x.lineTo(cx + s * .26, cy); x.lineTo(cx, cy + s * .1); x.closePath(); x.fill();
+      x.lineWidth = 6; x.beginPath(); x.moveTo(cx + s * .38, cy - s * .05); x.lineTo(cx + s * .38, cy + s * .22); x.stroke(); dot(cx + s * .38, cy + s * .25, s * .035);
     } else if (img) {
       var k = s * 0.8; x.drawImage(img, cx - k / 2, cy - k / 2, k, k);
     }
@@ -484,11 +565,11 @@
   }
 
   function play(track) {
-    track = track === "prep" || track === "ob2" ? track : "clinician";
+    track = isTrack(track) ? track : "clinician";
     if (S) return Promise.resolve({ done: false, skipped: true, busy: true, answers: {} });
     return new Promise(function (resolve) {
       if (!D.getElementById("smdStoryCss")) { var st = D.createElement("style"); st.id = "smdStoryCss"; st.textContent = CSS; D.head.appendChild(st); }
-      var el = D.createElement("div"); el.id = "smdStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", track === "prep" ? "PrepNucleus introduction" : "StewardMD introduction"); el.className = "ss-" + track;
+      var el = D.createElement("div"); el.id = "smdStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", track === "prep" ? "PrepNucleus introduction" : "StewardMD introduction"); el.className = "ss-" + track + (track.indexOf("p_") === 0 ? " ss-ob2" : "");
       el.innerHTML = '<div class="ss-glow" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>' +
         '<div class="ss-top"><div class="ss-bars" aria-hidden="true"></div><div class="ss-row"><p class="ss-hint" aria-hidden="true">Tap to continue. Hold to pause.</p><button type="button" class="ss-skip" data-ss="skip">Skip</button></div></div>' +
         '<div class="ss-text" aria-live="polite"></div><div class="ss-fill"></div><div class="ss-bot"></div>';

@@ -14,6 +14,11 @@ lists only Clinical Bulletins and the study reminder (no specialty guideline str
 study plan shows days to go and 30 minutes a day (prep-plan.js plans by minutes, not card counts); exam users see a
 plan-only Step 5 until PrepNucleus Pro is enforced. Not built: state-count job, cohort job, push cap. See [[Decisions]].
 
+**Persona onboarding (2026-12-04):** the first screen now asks who they are (role, then specialty), and the story,
+demo, toolkit and Pro screen follow that persona. Files: `onboard-persona.js` (map), `onboard-demos.js` (7 demos),
+`onboard-story.js` (`p_<family>` tracks, shapes eye, scalpel, clipboard, lungs, ctg, baby, cap), steps 10 to 12 in
+`onboard-v2.js`. Off: `smd_ob2_persona = "0"`. See [[Decisions]] "Persona onboarding".
+
 Goal: 2x free-to-paid conversion within 14 days of install among phone-verified accounts, without breaking
 the guardrails in section 9. This is a target, not a forecast.
 

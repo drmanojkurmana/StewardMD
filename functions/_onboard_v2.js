@@ -168,6 +168,8 @@ export const DIMS = {
   push: ["granted", "denied", "dismissed", "already", "unavailable"], kind: ["testimonial", "stat", "none"],
   step: ["1", "2", "3", "4", "5", "6"], dur: ["lt60", "60to90", "90to180", "gt180"],
   drug: ["ceftriaxone", "piptaz", "meropenem", "nitrofurantoin"], result: ["right", "partial"],
+  family: ["student", "intern", "medicine", "icu", "surgery", "eye", "anaes", "obg", "paeds", "clinic"],
+  demo: ["case", "surgeon", "eye", "anaes", "obg", "paeds", "student", "clinic"],
 };
 export function dimKeys(event, d) {
   const out = [];
