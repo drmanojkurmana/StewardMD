@@ -211,7 +211,7 @@ function pickIdentity(b) {
   if (b.regNo) return { regNo: b.regNo };
   return null;
 }
-async function resolveOr404(env, body, deps) {
+export async function resolveOr404(env, body, deps) {
   const id = pickIdentity(body || {});
   if (!id) return { error: "missing_identity" };
   const resolve = (deps && deps.resolveUid) || resolveUid;
