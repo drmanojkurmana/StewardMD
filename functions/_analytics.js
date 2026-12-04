@@ -16,6 +16,8 @@ export const ALLOWED_EVENTS = [
   // "<event>|<key>=<value>" counters from a closed vocabulary (functions/_onboard_v2.js DIMS).
   "ob2_enrolled", "ob2_resume", "ob2_skip_all", "ob2_done",
   "ob2_story_view", "ob2_story_done", "ob2_story_skip",
+  // Before sign-in (onboard-v2.js runPre): started, finished the questions, tapped "Sign in", answers carried over.
+  "ob2_pre_start", "ob2_pre_done", "ob2_pre_signin", "ob2_pre_seed",
   "ob2_home_pin", "ob2_case_view", "ob2_case_beat", "ob2_case_qsofa", "ob2_case_pick", "ob2_case_skip", "ob2_case_done",
   "ob2_s1_view", "ob2_s1_role", "ob2_s1_job", "ob2_s1_pain", "ob2_s1_done",
   "ob2_s2_view", "ob2_s2_sample", "ob2_s2_sample_tap", "ob2_s2_saved", "ob2_s2_saved_offline",

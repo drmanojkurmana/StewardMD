@@ -12732,3 +12732,17 @@ in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mod
   pageshow, storage, gate class changes): no google/email/apple/tester account (or Firebase user) and no first-run
   screen up -> the gate is shown again. A leftover guest account is deleted. Never edits app.js.
 - Tests: `test/account-required.test.mjs`, `test/run-account-required-ui.mjs` (needs `node test/serve.mjs . 8961`).
+
+## 2026-12-04 - Onboarding before sign-in, for everyone who is not signed in
+- Owner: "all users should go thru onboarding (unless signed in)", with an option for someone who already has an
+  account (reinstall, signed out). Choices: after the brand intro; story + example case + the 3 questions before
+  sign-in; "Sign in" top right on every one of those screens.
+- `onboard-v2.js` pre mode (`runPre`, `finishPre`, `watchPre`): starts once `#smdBootSplash`/`#introPoster` are gone
+  and nobody is signed in. Floating `#smdOb2Pre` "Sign in" (z above story/case). Answers -> `smd_ob2_pre`; done ->
+  `smd_ob2_pre_done`; "Sign in" also sets `smd_ob2_returning` (onboarding.js then skips the welcome + tour).
+  Hand-over: the landing's own button (disclaimer) if the landing is up, else the sign-in gate.
+- After sign-in, `run()` seeds from `smd_ob2_pre` and starts at Step 2 (no story twice). Sign-out (`smd:signout`)
+  clears all three keys, so the next person gets onboarding again.
+- `onboard-v2.js` boot no longer gives up waiting for sign-in after 60 s (it marked "skip", so a slow sign-in
+  never got onboarding).
+- Kill switch: `smd_onboard_v2 = "0"` on the phone. Test: `test/run-onboard-pre-ui.mjs` (serve on 8962).

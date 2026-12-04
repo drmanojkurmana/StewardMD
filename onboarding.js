@@ -881,7 +881,7 @@
 
   // Blocking pre-home gates (kept structurally stable — a harness extracts gateUp()/homeForeground()).
   function gateUp() {
-    var ids = ["accountGate", "introPoster", "verifyGate", "splash", "smdBootSplash"];
+    var ids = ["accountGate", "introPoster", "verifyGate", "splash", "smdBootSplash", "smdOb2Pre"];
     for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && visible(el)) return true; }
     return false;
   }
@@ -930,6 +930,12 @@
       var O = window.SMD_OB2;
       if (O && O.shouldRun()) {
         O.run().then(function (r) { if (!(r && r.inPrep)) setTimeout(function () { try { startAppTour(); } catch (e) {} }, 400); });
+        return;
+      }
+      // Tapped "Sign in" in the pre-sign-in onboarding (an existing account on a reinstalled or signed-out
+      // phone): they know the app, so no welcome and no tour. Marked done for this account.
+      if (O && O.returning && O.returning()) {
+        try { var st = getState(); st.completedVersion = TOUR_VERSION; st.lastCompletedAt = new Date().toISOString(); setState(st); localStorage.removeItem("smd_ob2_returning"); } catch (e) {}
         return;
       }
       // Finished v2 on this device: the role was asked there, so go straight to the tour.

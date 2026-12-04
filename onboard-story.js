@@ -535,5 +535,5 @@
     });
   }
 
-  G.SMD_STORY = { enabled: enabled, seen: seen, play: play, demoDose: demoDose, playing: function () { return !!S; }, _pure: PURE, _s: function () { return S; } };
+  G.SMD_STORY = { abort: function () { if (S) end(true); }, enabled: enabled, seen: seen, play: play, demoDose: demoDose, playing: function () { return !!S; }, _pure: PURE, _s: function () { return S; } };
 })(typeof window !== "undefined" ? window : this);
