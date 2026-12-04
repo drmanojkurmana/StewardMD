@@ -2,6 +2,7 @@
  * POST /api/email-preview { kind, email, name? }   owner-only: send a REAL copy to any address.
  *
  * kinds: welcome, upsell, verified, reminder, failed, pro, otp, reset, temp, alert,
+ *        prep-paid, prep-store, prep-admin, prep-coupon (PrepNucleus Pro confirmation),
  *        promo:<edition> (maik | bedside | imaging | reason | prescribe | practice | annual)
  *
  * Auth: owner Google login OR X-Admin-Token (ownerOK). The GET renders with sendBranded stubbed, so
@@ -41,6 +42,10 @@ export async function buildPreview(env, kind, { email, name, uid }) {
     otp: () => E.emailOtp(rec, Object.assign({ code: "482913", minutes: 10 }, args)),
     reset: () => E.emailResetCode(rec, Object.assign({ code: "719204", minutes: 10 }, args)),
     temp: () => E.emailTempPassword(rec, Object.assign({ password: "Kq7mXw2pRt9v" }, args)),
+    "prep-paid": () => E.emailPrepConfirmation(rec, Object.assign({ how: "paid", plan: "year", amountPaise: 149900, method: "razorpay", ref: "rzp:order_PrEvIeW123", until: Date.now() + 365 * 864e5 }, args)),
+    "prep-store": () => E.emailPrepConfirmation(rec, Object.assign({ how: "paid", plan: "year", method: "iap", platform: "ios", until: Date.now() + 365 * 864e5 }, args)),
+    "prep-admin": () => E.emailPrepConfirmation(rec, Object.assign({ how: "admin", until: Date.now() + 365 * 864e5 }, args)),
+    "prep-coupon": () => E.emailPrepConfirmation(rec, Object.assign({ how: "coupon", code: "GMCPREP26", until: Date.now() + 180 * 864e5 }, args)),
     alert: () => E.emailAlert(rec, Object.assign({ title: "A critical result has landed.", line: "Lab Watch found a new critical value on one of your patients.", cta: "Open Lab Watch" }, args)),
   };
   if (!fns[kind]) return null;

@@ -102,6 +102,20 @@ export function facts(rows) {
     }).join("") + '</tr></table>';
 }
 
+// A receipt: label on the left, value on the right, hairlines between rows, like a store receipt.
+// rows: [[label, value, opts?]]; opts.strong bolds the value. Values are escaped here.
+export function receipt(rows, opts) {
+  opts = opts || {};
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:' + (opts.margin || "28px 0 0") + ';background:' + TILE + ';border-radius:22px">' +
+    (opts.heading ? '<tr><td colspan="2" style="padding:22px 24px 4px;font-family:' + FONT + ';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:' + LIGHT + ';font-weight:700">' + esc(opts.heading) + '</td></tr>' : "") +
+    rows.filter(function (r) { return r && r[1] != null && r[1] !== ""; }).map(function (r, i, all) {
+      var line = i < all.length - 1 ? 'border-bottom:1px solid #e3e3e8;' : "";
+      var top = i === 0 && !opts.heading ? "18px" : "14px", bottom = i === all.length - 1 ? "18px" : "14px";
+      return '<tr><td style="' + line + 'padding:' + top + ' 0 ' + bottom + ' 24px;font-family:' + FONT + ';font-size:15px;line-height:1.4;color:' + GREY + ';text-align:left;vertical-align:top">' + esc(r[0]) + '</td>' +
+        '<td style="' + line + 'padding:' + top + ' 24px ' + bottom + ' 12px;font-family:' + FONT + ';font-size:15px;line-height:1.4;color:' + INK + ';text-align:right;vertical-align:top;font-weight:' + (r[2] && r[2].strong ? 700 : 500) + '">' + esc(r[1]) + '</td></tr>';
+    }).join("") + '</table>';
+}
+
 /* ── the shell ───────────────────────────────────────────────────────────────────────────────── */
 
 function footer(o) {
@@ -284,6 +298,63 @@ export function emailProConfirmation(env, { email, name, until, forever, trial }
       tile({ eyebrow: "Team", title: "Shared units, shared cases.", text: "ICU and ward units with tasks and a live timeline, synced across your devices." }) +
       ctaRow("Open StewardMD", APP),
   });
+}
+
+/* PrepNucleus Pro is on: bought, given by the team, or unlocked with a code (owner, 2026-12-04).
+ *   how: "paid" | "admin" | "coupon";  until: Date ms or null;  forever: no end date
+ *   paid: plan ("year" | "month"), amountPaise (only when the payment says it), method ("razorpay" | "phonepe" | "iap"),
+ *         platform ("ios" | "android"), ref (payment reference shown on the receipt)
+ *   coupon: code
+ * Readers are mostly students, so the greeting is the first name, never "Dr.". Nothing here states a price that
+ * the payment did not carry. */
+export const PREP_APP = APP;
+function fmtDay(ms) { try { return new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }); } catch (e) { return ""; } }
+function rupees(paise) { var n = Math.round((+paise || 0) / 100), s = String(n), out = s.slice(-3), rest = s.slice(0, -3); while (rest.length > 2) { out = rest.slice(-2) + "," + out; rest = rest.slice(0, -2); } return "\u20b9" + (rest ? rest + "," + out : out); }
+export function prepEmailOpts(o) {
+  o = o || {};
+  var how = o.how === "admin" || o.how === "coupon" ? o.how : "paid";
+  var first = String(o.name || "").trim().split(/\s+/)[0];
+  var hi = first ? "Hi " + esc(first) + ", " : "";
+  var until = o.forever ? "" : (o.until ? fmtDay(o.until) : "");
+  var span = o.forever ? "with no end date" : (until ? "until " + until : "");
+  var storeRenews = how === "paid" && o.method === "iap";
+  var methodName = o.method === "iap" ? (o.platform === "ios" ? "App Store" : o.platform === "android" ? "Google Play" : "App store") : o.method === "phonepe" ? "PhonePe" : o.method === "razorpay" ? "Razorpay" : "";
+  var rows = [["Plan", "PrepNucleus Pro" + (how === "paid" ? (o.plan === "month" ? ", monthly" : ", yearly") : "")], ["Access", o.forever ? "No end date" : (until ? "Until " + until : "")]];
+  if (how === "paid") {
+    if (o.amountPaise > 0) rows.push(["Paid", rupees(o.amountPaise), { strong: true }]);
+    rows.push(["Paid with", methodName]);
+    rows.push(["Date", fmtDay(o.now || Date.now())]);
+    if (o.ref) rows.push(["Reference", String(o.ref).replace(/^(rzp|pp|iap):/, "").slice(0, 28)]);
+  } else if (how === "admin") {
+    rows.push(["Given by", "The StewardMD team"]); rows.push(["Cost", "Free", { strong: true }]); rows.push(["Date", fmtDay(o.now || Date.now())]);
+  } else {
+    rows.push(["Code", String(o.code || "").toUpperCase()]); rows.push(["Cost", "Free", { strong: true }]); rows.push(["Date", fmtDay(o.now || Date.now())]);
+  }
+  var subject = how === "paid" ? "Your PrepNucleus Pro receipt" : how === "admin" ? "You have PrepNucleus Pro" : "Your code unlocked PrepNucleus Pro";
+  var title = how === "paid" ? "Welcome to PrepNucleus Pro." : "PrepNucleus Pro is yours.";
+  var subtitle = hi + (how === "paid" ? "thank you. " : how === "admin" ? "the StewardMD team has given you PrepNucleus Pro. " : "your code worked. ") +
+    "Every question, lesson and flashcard is open to you" + (span ? " " + span : "") + ".";
+  if (!hi) subtitle = subtitle.charAt(0).toUpperCase() + subtitle.slice(1);
+  var after = how === "paid"
+    ? (storeRenews ? "Your subscription renews through " + methodName + ". Cancel anytime in your " + methodName + " subscriptions; refunds for store purchases are handled by " + methodName + "."
+      : "This is a one-time payment. Nothing renews on its own. Not for you? Ask within 7 days of paying and you get all of it back.")
+    : "No payment was taken and nothing will be charged.";
+  return {
+    to: o.email, subject: subject, title: title, subtitle: subtitle,
+    preheader: (how === "paid" ? "Receipt and access details. " : "") + "PrepNucleus Pro is active on your account" + (span ? " " + span : "") + ".",
+    bodyHtml:
+      hero({ eyebrow: "PrepNucleus Pro", big: "No daily limit.", size: 44, small: "Questions, lessons and flashcards, in every module of every subject." }) +
+      receipt(rows, { heading: how === "paid" ? "Receipt" : "Your access" }) +
+      ctaRow("Open PrepNucleus", PREP_APP) +
+      note(after + (how === "paid" ? " Keep this email as your receipt." : "")) +
+      tile({ eyebrow: "Practice", title: "Every module is open.", text: "Free accounts get two modules per subject. You now have all of them." }) +
+      tile({ eyebrow: "Learn", title: "Lessons and flashcards, as many as you like.", text: "Pick up where you left off. Your progress stays on your account." }) +
+      note('Questions? Write to <a href="mailto:support@stewardmd.in" style="color:#86868b">support@stewardmd.in</a>.'),
+  };
+}
+export function emailPrepConfirmation(env, o) {
+  if (!o || !o.email) return Promise.resolve({ ok: false, skipped: true });
+  return sendBranded(env, prepEmailOpts(o));
 }
 
 export function emailFailed(env, { email, name, reason }) {

@@ -411,12 +411,12 @@
       .then(function (x) {
         if (btn) { btn.disabled = false; btn.textContent = "Redeem"; }
         if (x.s === 200 && x.d && x.d.ok) {
-          if (msg) { msg.style.color = "var(--teal,#0e6e63)"; msg.textContent = x.d.already ? "Already redeemed on this account." : "Code accepted. Pro unlocked."; }
+          if (msg) { msg.style.color = "var(--teal,#0e6e63)"; msg.textContent = x.d.already ? "Already redeemed on this account." : x.d.type === "prep" ? "Code accepted. PrepNucleus Pro unlocked." : "Code accepted. Pro unlocked."; }
           toast("Pro unlocked"); if (window.SMD_PRO && SMD_PRO.sync) try { SMD_PRO.sync(); } catch (e) {}
           refresh();
         } else {
           var why = (x.d && x.d.reason) || "";
-          var m = why === "revoked" ? "This code has been revoked." : why === "expired" ? "This code has expired." : why === "exhausted" ? "This code has reached its limit." : why === "not-found" ? "Code not recognised." : "Could not redeem this code.";
+          var m = why === "revoked" ? "This code has been revoked." : why === "expired" ? "This code has expired." : why === "exhausted" ? "This code has reached its limit." : why === "not-found" ? "Code not recognised." : why === "students-only" ? "This code is for verified medical students and interns." : "Could not redeem this code.";
           if (msg) { msg.style.color = "var(--danger,#b3261e)"; msg.textContent = m; }
         }
       })
