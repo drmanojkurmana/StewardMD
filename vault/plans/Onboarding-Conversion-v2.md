@@ -45,7 +45,7 @@ no colour carries meaning alone (selected chips also get a check mark).
 **Motion.** 200ms crossfade between steps; Reduced Motion = instant swap. Haptic tick on chip select through
 `SMD_HAPTICS` (already used by `onboard-story.js`).
 
-**Copy rules.** Doctor to doctor, plain. "Rs" with Indian digit grouping (`fmtIN`). No em-dash, no emoji, no hype
+**Copy rules.** Doctor to doctor, plain. "₹" (owner, 2026-12-04) with Indian digit grouping (`fmtIN`). No em-dash, no emoji, no hype
 words. Never "trial" for free features. Never "web". Clinician-only stated on Step 1.
 
 **Feature budget.** At most 3 capabilities are named as reasons to act before the paywall, picked by the job in
@@ -560,7 +560,7 @@ three plans that fit this role).
    "SAVE n%" only when the server sends a higher `regular`, one-line who-it-is-for.
 6. "See all plans" text link.
 7. Legal microcopy (scrolls with content, above the sticky bar).
-8. Sticky bar: primary "Subscribe to <Tier> · Rs <amount>/<period>", "Cancel anytime" under it, then
+8. Sticky bar: primary "Subscribe to <Tier> · ₹<amount>/<period>", "Cancel anytime" under it, then
    "Continue with free" text button, then "Restore purchases" (iOS and Android).
 
 ### Copy
@@ -579,10 +579,10 @@ Benefit lines (examples):
 - Student, exam: "The full daily plan for NEET-PG" / "MaiK explanations on every question"
 
 Card (Physician, annual; all rupees from `/api/billing/plans`):
-"**Physician**" / "**Rs 14,999 / year**" / "Rs 41 a day" / "For consultants and your own practice".
-With server `regular` higher: add "Launch price, regular ~~Rs 17,988~~ (SAVE 17%)" exactly as today.
+"**Physician**" / "**₹14,999 / year**" / "₹41 a day" / "For consultants and your own practice".
+With server `regular` higher: add "Launch price, regular ~~₹17,988~~ (SAVE 17%)" exactly as today.
 
-Sticky: **"Subscribe to Physician · Rs 14,999/year"** / "Cancel anytime" / **"Continue with free"** /
+Sticky: **"Subscribe to Physician · ₹14,999/year"** / "Cancel anytime" / **"Continue with free"** /
 "Restore purchases".
 
 Legal microcopy (iOS): "Payment is charged to your Apple ID when you confirm. The subscription renews automatically
@@ -617,18 +617,20 @@ price (students get Trainee, which lowers ARPU on purpose), and the week line te
 ### 7.1 Exam users (job `exam`): the PrepNucleus paywall (owner, 2026-12-04)
 Exam users are sold the separate PrepNucleus subscription, not Trainee / Pro. Step 6 opens the PrepNucleus pricing
 sheet (the one `prep.js` already uses) instead of `pro-paywall.js`, with the same honesty rules:
-- Prices from the server/config: list Rs 5,999/year, first-year price from config (launch Rs 1,499 until
-  `launchPriceEndsAt`). Strike-through only for Rs 5,999 because it is the real renewal price; percentage
+- Prices from the server/config: list ₹5,999/year, first-year price from config (launch ₹1,499 until
+  `launchPriceEndsAt`). Strike-through only for ₹5,999 because it is the real renewal price; percentage
   computed, never typed. Label "Launch price until <date>" only while config says so.
 - One card, annual. Billed amount largest; per-day secondary.
-- Sticky: "Subscribe to PrepNucleus · Rs 1,499 for the first year" / "Then Rs 5,999/year. Cancel anytime." /
+- Sticky: "Subscribe to PrepNucleus · ₹1,499 for the first year" / "Then ₹5,999/year. Cancel anytime." /
   "Continue with free" / "Restore purchases".
 - Benefit lines (max 3): "The full daily plan for <NEET-PG 2027>" / "Questions beyond 50 a day" /
   "MaiK explanations on every question" (each only if it is in the paid Prep tier).
 - Student verification discount (20%) and win-back render only when the server returns them; discounts never stack.
 - "See StewardMD plans" link at the bottom for exam users who also want the clinical plans.
-- Open: `smd_prep_pro_enforce` is OFF today. If Prep Pro is not enforced, selling it is selling nothing; arm B shows
-  this paywall to exam users only once enforcement is on (or exam users are excluded from the primary metric).
+- Owner 2026-12-04: turn `smd_prep_pro_enforce` ON (after the real payment test the 2026-10-06 decision requires)
+  BEFORE arm B starts. Selling Prep while it is unenforced would sell access free users already have. Enforcing it
+  also changes the free experience for every exam user, in both arms, so it ships first and the baseline is
+  re-measured on the enforced build.
 
 ## 8. Flow diagram (text)
 
@@ -772,9 +774,9 @@ target; a significant 1.4x with clean guardrails is still a ship, reported as 1.
    header.
 6. **A6:** buying during the free week starts billing that day (no deferred start, no store intro offer), so the
    week line in Step 6 is required.
-7. **A7:** add "Restore purchases" on Android (Play) alongside iOS.
-8. **A8:** push supports topic subscriptions (specialty guideline changes, bulletins, study reminder), the real
-   send frequency is about 1 to 3 a week, and no other surface re-asks for push within 14 days.
+7. **A7 (APPROVED 2026-12-04):** add "Restore purchases" on Android (Play `queryPurchasesAsync` re-sync).
+8. **A8 (DECIDED 2026-12-04: 1 to 3 a week):** a server-side cap of 3 a week for onboarding-opted topics, study
+   reminder excluded. Still to confirm: push supports topic subscriptions, and no other surface re-asks within 14 days.
 9. **A9:** MaiK can actually prefer specialty sources. If not, drop the "MaiK" row in Step 2.
 10. **A10:** every Step 1 answer line is true of the shipping build for that role (e.g. Scribe "in your format",
     logbook "in under a minute" needs a measurement or rewording).
@@ -789,7 +791,7 @@ target; a significant 1.4x with clean guardrails is still a ship, reported as 1.
 15. **A15:** whether store prices include GST, for the paywall line.
 16. **A16:** a server endpoint for the Step 4 match and the floored state count (does not exist today), with the
     50-account floor.
-17. **A17:** "Rs" in onboarding copy vs the "₹" the paywall renders today; pick one for both.
+17. **A17 (DECIDED 2026-12-04):** ₹ everywhere, matching the paywall and store sheets.
 18. **A18:** students and interns: does trainee verification (college ID / provisional registration) grant the
     free week, and does it spare the purge (`traineeVerified` does today)?
 19. **A19:** the guided tour (`onboarding.js`) runs after Step 6 in arm B, and `onboard-story.js` stays off in
