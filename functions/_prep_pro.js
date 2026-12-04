@@ -7,13 +7,16 @@
  *   prepReferrer, prepReferralCredited    referee side of a referral (referrer uid; credited once)
  *   prepCheckoutAt                        last PrepNucleus order created while unpaid (win-back "abandon")
  *   prepOfferShownAt, prepOfferEnded      win-back offer: first shown time; ended by dismiss/use
+ *   prepGrantExp, prepGrantForever,       free access given by the owner (admin) or by a PrepNucleus coupon. Kept
+ *   prepGrantSource, prepGrantAt,         APART from the paid prepProExp so removing a grant can never take away
+ *   prepGrantBy, prepGrantNote            time someone paid for. Source: "admin" or "coupon:<CODE>".
  * Every read-modify-write is guarded on the doc's updateTime (or exists:false) and retried, so two
  * webhook deliveries of one payment cannot both extend or both pay the referral.
  * All IO is deps-injectable (fsGet / fsCommit / getUserClaims), same style as _entitlements.js. */
 import * as FS from "./_fbfirestore.js";
 import { getUserClaims } from "./_fbadmin.js";
 import { cfgPrice, cfgFlag } from "./_billingcfg.js";
-import { normalizeSmdId } from "./_entitlements.js";
+import { normalizeSmdId, resolveOr404 } from "./_entitlements.js";
 
 const DAY = 86400000, HOUR = 3600000, MIN = 60000;
 const COLL = "entitlements/";
@@ -62,12 +65,69 @@ export function prepCfg(env) {
  * Store subscriptions auto-renew and are cancelled in the store, so we return its manage link. */
 export function prepProView(rec, now, env) {
   now = now || Date.now();
-  const until = +(rec && rec.prepProExp) || 0;
-  const source = (rec && rec.prepProSource) || null, plat = rec && rec.prepProPlatform;
+  const paidUntil = +(rec && rec.prepProExp) || 0;
+  const paidSource = (rec && rec.prepProSource) || null, plat = rec && rec.prepProPlatform;
+  const g = grantView(rec, now);
   const st = prepCfg(env).store;
-  const manageUrl = source !== "iap" ? null : plat === "ios" ? "https://apps.apple.com/account/subscriptions"
+  const manageUrl = paidSource !== "iap" ? null : plat === "ios" ? "https://apps.apple.com/account/subscriptions"
     : "https://play.google.com/store/account/subscriptions?sku=" + encodeURIComponent(st.productId) + "&package=" + encodeURIComponent(st.androidPackage);
-  return { active: until > now, until: until || null, source, autoRenews: source === "iap", manageUrl };
+  // A live grant that outlasts the paid time is what the user holds now; paid time still renews/cancels as before.
+  const grantWins = g.active && (g.forever || g.until > paidUntil);
+  const active = paidUntil > now || g.active;
+  const v = {
+    active,
+    until: grantWins ? (g.forever ? null : g.until) : (paidUntil || null),
+    source: grantWins ? g.source : paidSource,
+    autoRenews: paidSource === "iap", manageUrl,
+  };
+  if (g.active) v.grant = { until: g.forever ? null : g.until, source: g.source };
+  return v;
+}
+
+// Pure: the free grant on a record (admin or coupon).
+export function grantView(rec, now) {
+  now = now || Date.now();
+  const r = rec || {};
+  const forever = r.prepGrantForever === true;
+  const until = +r.prepGrantExp || 0;
+  const active = forever || until > now;
+  return { active, forever, until: forever ? null : (until || null), source: r.prepGrantSource || null };
+}
+
+/* Give free PrepNucleus Pro (owner action or a coupon). opts: { days | forever, source, by, note, now }.
+ * Days add to an existing live grant (never shorten it); forever replaces it. Paid time is untouched. */
+export async function grantPrep(env, uid, opts, deps) {
+  opts = opts || {};
+  if (!uid) return { ok: false, error: "uid-required" };
+  const now = opts.now || Date.now();
+  const forever = opts.forever === true;
+  const days = forever ? 0 : Math.floor(+opts.days || 0);
+  if (!forever && !(days > 0)) return { ok: false, error: "bad_days" };
+  const source = String(opts.source || "admin").slice(0, 60);
+  return rmw(env, uid, deps, (d, rec) => {
+    const cur = grantView(rec, now);
+    const patch = { prepGrantSource: source, prepGrantAt: now, prepGrantBy: opts.by ? String(opts.by).slice(0, 120) : null, prepGrantNote: String(opts.note || "").slice(0, 200) };
+    if (forever || cur.forever) { patch.prepGrantForever = true; patch.prepGrantExp = 0; }
+    else { patch.prepGrantForever = false; patch.prepGrantExp = Math.max(cur.active ? cur.until : 0, now) + days * DAY; }
+    const next = Object.assign({}, rec, patch);
+    return { writes: [guarded(env, uid, d, patch)], result: { ok: true, uid, grant: grantView(next, now), prepPro: prepProView(next, now, env) } };
+  });
+}
+
+/* Remove a free grant. onlySource: remove only when the grant still came from that source (a coupon revoke
+ * must not remove an owner grant given later). Paid time is never touched. */
+export async function revokePrepGrant(env, uid, opts, deps) {
+  opts = opts || {};
+  if (!uid) return { ok: false, error: "uid-required" };
+  const now = opts.now || Date.now();
+  return rmw(env, uid, deps, (d, rec) => {
+    const cur = grantView(rec, now);
+    if (!cur.active) return { result: { ok: true, uid, removed: false, prepPro: prepProView(rec, now, env) } };
+    if (opts.onlySource && cur.source !== opts.onlySource) return { result: { ok: true, uid, removed: false, reason: "other-source", prepPro: prepProView(rec, now, env) } };
+    const patch = { prepGrantExp: 0, prepGrantForever: false, prepGrantRevokedAt: now, prepGrantRevokedBy: opts.by ? String(opts.by).slice(0, 120) : null };
+    const next = Object.assign({}, rec, patch);
+    return { writes: [guarded(env, uid, d, patch)], result: { ok: true, uid, removed: true, prepPro: prepProView(next, now, env) } };
+  });
 }
 
 // Pure win-back state. eligible = may be shown now; active = shown and inside its window.
@@ -259,4 +319,13 @@ export function prepAddonPlan(env, now) {
     launchUntil: c.launchEndsAt > now ? c.launchEndsAt : null,
     productId: c.store.productId, monthProductId: c.store.monthProductId || null,
   };
+}
+
+// Owner endpoint body (POST /api/entitlements/admin/prep-grant|prep-revoke|prep-status): PrepNucleus access without
+// payment (owner, 2026-12-04), for any account found by uid, StewardMD ID, email or registration number.
+export async function adminPrep(env, seg, body, deps) {
+  const r = await resolveOr404(env, body, deps); if (r.error) return { ok: false, error: r.error };
+  if (seg === "prep-status") return { ok: true, uid: r.uid, prepPro: prepProView(await getPrepRecord(env, r.uid, deps), Date.now(), env) };
+  if (seg === "prep-revoke") return revokePrepGrant(env, r.uid, { by: body && body.updatedBy }, deps);
+  return grantPrep(env, r.uid, { forever: body && body.forever === true, days: body && body.days, source: "admin", by: body && body.updatedBy, note: body && body.note }, deps);
 }

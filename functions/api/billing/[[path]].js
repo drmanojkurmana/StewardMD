@@ -564,7 +564,7 @@ export async function onRequest(context) {
             if (meterEmail(who)) { const kv = usageKv(env); await setUserCostCap(kv, meterEmail(who), foundingDailyCap(env)); await grantFoundingPool(env, kv, usageKeyFor(who)); }
           } catch (e) {}
         }
-        return json(r, r.ok ? 200 : (r.reason === "signin-required" ? 401 : 404));
+        return json(r, r.ok ? 200 : (r.reason === "signin-required" ? 401 : r.reason === "students-only" ? 403 : 404));
       }
       // owner-only management
       if (!(await ownerOK(request, env))) return json({ error: "unauthorised" }, 401);

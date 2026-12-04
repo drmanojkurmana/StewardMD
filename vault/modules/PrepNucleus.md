@@ -2329,3 +2329,21 @@ Owner (Revenge screenshot, "No explanation is stored for this question yet"): "I
 - 2026-12-01 (owner: "All videos play at 2x speed, half their time"): the celebration films, the PrepNucleus intro and the boss clip play at playbackRate 2 (defaultPlaybackRate too, so an orientation src swap keeps it). Haptic beats follow the video clock, so they stay on the hits; the boss hero fallback timer is halved.
 - 2026-12-01 (owner: "1.5x please and PrepNucleus also"): every video (celebration films, PrepNucleus intro, boss clip) now plays at 1.5x instead of 2x.
 - 2026-12-02 (owner): the PrepNucleus intro is back at 1x (films and boss clip stay 1.5x). Strong haptics: a heavy thump at the start, a double pulse on each hit, a success tap as the logo settles. The first intro ever is unskippable; after that a small liquid-glass skip button sits bottom right (localStorage smd_prep_startup_seen).
+
+## Free access: owner grants and PrepNucleus codes (2026-12-04, `?v=prep234`)
+Owner: "give powers of granting access to PrepNucleus to any user in admin section (to students without payment) or
+coupon based access (coupon created in admin)".
+- **Storage**: `entitlements/{uid}` fields `prepGrantExp`, `prepGrantForever`, `prepGrantSource` ("admin" or
+  "coupon:<CODE>"), `prepGrantAt/By/Note`. Kept APART from paid `prepProExp`, so removing a grant never removes paid
+  time, and a grant is never counted as a payment (`prepFirstPaidAt` untouched). `prepProView` returns whichever
+  ends later, plus `grant` when one is live. Code: `functions/_prep_pro.js grantPrep / revokePrepGrant / grantView`.
+- **Admin, User control**: "PrepNucleus Pro" section on any account: 1 month to 1 year or no end date, optional note,
+  Remove free access. Endpoints `POST /api/entitlements/admin/prep-grant|prep-revoke|prep-status`
+  ({uid|smdId|email|regNo, days|forever, note}), owner-gated like the rest of `admin/`.
+- **Admin, Coupons**: "Unlocks: PrepNucleus Pro" makes a `type:"prep"` code (`functions/_coupons.js`), optional
+  "Verified students and interns only" (`studentsOnly`, checked against the `traineeVerified` claim). Revoking a code
+  removes only grants that still came from it; paid time and later owner grants stay.
+- **App**: PrepNucleus Pro screen has "Have a code?" (POST `/api/billing/coupon/redeem`). Hidden on iOS, as the app
+  Pro paywall already does: App Store rule 3.1.1 bars unlocking content with the app's own codes. Owner grants are
+  server-side and work on iOS. Free access shows "Given to you free of charge. Nothing to pay or cancel."
+- Tests: `test/prep-access.test.mjs`, `test/run-userctl-admin-ui.mjs`, `test/run-prep-pro-ui.mjs`.
