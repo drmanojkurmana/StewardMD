@@ -5,7 +5,7 @@ Owner decisions 2026-12-04: purge stays and registration is required (0.1); role
 for test arm B only (amends 2026-09-18 only if B wins); exam users are sold the separate PrepNucleus price (7.1);
 testimonials use initials until legal review (5).
 
-**Build (2026-12-04):** built, OFF. Files: `onboard-v2.js`, `functions/_onboard_v2.js`, `functions/api/onboarding/[[path]].js`,
+**Build (2026-12-04):** built. **ON by default** (owner, 2026-12-04: "turn on by default"): split defaults to 100, start to 2026-12-04, so only accounts created from then see it. Kill switch: Pages env `ONBOARD_V2_SPLIT=0`. Earlier text below says OFF; superseded. Files: `onboard-v2.js`, `functions/_onboard_v2.js`, `functions/api/onboarding/[[path]].js`,
 `pro-paywall.js` (onboarding options), `functions/_analytics.js` (ob2 events + dimensions), hooks in `onboarding.js`,
 `antibiogram-v2.js`, `profile-setup.js`. Turn on: set `ONBOARD_V2_START` (epoch ms) and `ONBOARD_V2_SPLIT` (e.g. 50) on Pages,
 ship the app build. Built differently from this spec, on purpose: no allowance numbers in Step 5 (the server sends none);

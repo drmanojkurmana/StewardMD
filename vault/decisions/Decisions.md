@@ -12708,3 +12708,9 @@ in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mod
 - **Step 4 stat narrowed** to "doctors registered with the <State> council have verified their registration", because
   nothing records per-account app opens; the draft's "opened in the last 30 days" could not be backed.
 - **Recovery point**: commit `6df6d431` (onboarding v2 first pass) is the parent; the recovery tag push was refused (403).
+
+## 2026-12-04 - Onboarding v2 ON by default, 100%, no control group
+- Owner: "Merge now", rollout "100%", then "turn on by default". `functions/_onboard_v2.js` defaults
+  `ONBOARD_V2_SPLIT` to 100 and `ONBOARD_V2_START` to 1796380753836 (2026-12-04); accounts from before never enrol.
+- Trade-off: with no arm "a", the 14-day cohort job has no comparison; it still reports arm "b" conversion.
+- Kill switch: Pages env `ONBOARD_V2_SPLIT=0` (server, no app rebuild); per phone `smd_onboard_v2 = "0"`.

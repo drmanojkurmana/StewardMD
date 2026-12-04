@@ -6,8 +6,8 @@
    you (consented testimonial or a floored true count; skipped when neither exists), 5 What stays free and what Pro adds,
    6 the paywall (pro-paywall.js with role preselection) or, for exam users, the PrepNucleus pricing screen.
 
-   Who sees it: the server arm (GET /api/onboarding/arm) decides; ONBOARD_V2_SPLIT defaults to 0, so nobody does until
-   the owner sets a split. localStorage smd_onboard_v2 = "0" forces off, "1" (or ?ob2=1) forces on for testers.
+   Who sees it: the server arm (GET /api/onboarding/arm) decides; ON by default for new phone-verified accounts
+   (ONBOARD_V2_SPLIT defaults to 100, "0" turns it off). localStorage smd_onboard_v2 = "0" forces off, "1" (or ?ob2=1) forces on for testers.
    Once per account: /api/onboarding/save {done:true} records doneAt server-side, so a second device skips it.
 
    Honesty rules this file must keep (each is tested): no rupee is rendered here; no price claim, no countdown, no
