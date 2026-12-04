@@ -5,6 +5,21 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-05 · Pathway viewer: two panes on the iPad, never shrunk to fit the height
+**Decision.** The full-screen pathway viewer (`reasoning.js` `pathView`) no longer scales the page down to fit the screen
+height (amends the 2026-12-01 "whole page on screen" fit: on an iPad it drew the page at 0.40, a narrow column of tiny text).
+Each `kb/pathways` page lays itself out through `window.__pwLayout({w,h,zoom})` in `pathway-fit.js`: on a landscape screen
+at least 900 x 560 (iPad landscape), controls and treatment card on the left, the whole tree on the right at 1:1; a tree
+too tall to read when fitted (`pw-tall`) fills the column width and scrolls in its panel; Compare puts its table where the
+tree was. Portrait iPad and phones: one column at the screen width, scrolled. Zoom draws the tree larger in its own panel.
+The treatment card shows the guardrail before the details, details as a labelled list from 600px.
+**Why.** Owner (iPad screenshot): "make it fit well on iPad rather than shrink and unshrink ... better visibility and reading,
+treatment well understood". The owner's sketch put the controls and treatment on the left and the tree on the right.
+**Trade-off.** On phones the tree is drawn at the screen width (about 0.55) instead of the old whole-page 0.49 fit, and the
+page scrolls. The one page off the standard template (`oncology-hyponatremia-clinical-decision-tree`) stays one column.
+**Status.** `node test/run-pathway-view-ui.mjs` 82/82 (1180x820, 1133x744, 1366x1024, 820x1180, 1032x1376, 390, 360, four
+other pathways, the off switch). Off switch per device: `smd_pathview_wide = "0"`. Reaches the phone with build-www + native build/OTA.
+
 ## 2026-12-04 · First-run onboarding v2 built behind a server A/B arm, OFF by default
 **Decision.** Six-step first run (`onboard-v2.js`, `/api/onboarding/*`, `functions/_onboard_v2.js`) per [[Onboarding-Conversion-v2]]. The server assigns a sticky arm by SHA-256(salt+uid) to phone-verified accounts first seen after `ONBOARD_V2_START`; `ONBOARD_V2_SPLIT` (default 0) is the share in arm B. Arm B replaces the welcome role picker; the guided tour still follows. Owner choices: registration stays required (purge unchanged, disclosed in Step 3); role-based paywall preselect in arm B only (amends 2026-09-18 only if B wins); exam users are sold PrepNucleus, but only once `smd_prep_pro_enforce` is on, otherwise Step 5 shows the plan and sells nothing; testimonials by initials only; ₹ everywhere; "Restore purchases" on Android (a server re-sync, Android buys through Razorpay, not Play); push copy states no frequency until a server cap exists.
 **Why.** Test conversion without touching anyone not enrolled: split 0 = byte-for-byte today's first run; `smd_onboard_v2="0"` forces off per device, `"1"`/`?ob2=1` forces on for testers.

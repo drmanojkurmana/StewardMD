@@ -14,6 +14,7 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
   var PADX = 16, PADV = 11, LH = 1.22, GAP = 3, HW = 160, HH0 = 48, HHMAX = 420, CORNER = 18.9;
   var layer = null, svg = null, obs = null, busy = false, dirty = false, snap = null;
+  de.classList.add('pw-fit');
 
   function num(v) { v = parseFloat(v); return isNaN(v) ? 0 : v; }
   function norm(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
@@ -265,6 +266,17 @@
     } catch (e) { if (window.console) console.warn('pathway-fit', e); }
     if (obs) obs.observe(layer, { childList: true, characterData: true, subtree: true });
     busy = false;
+    tall();
+  }
+  /* Wide screen: the tree is fitted to its panel's height. A tree with long node text fitted that way would read too
+     small, so it fills the panel's width instead and scrolls inside the panel. */
+  function tall() {
+    if (!svg || !de.classList.contains('pw-wide') || de.classList.contains('pw-zoom')) { setClass('pw-tall', false); return; }
+    var p = svg.parentNode, cs = window.getComputedStyle(p), vb = svg.viewBox.baseVal;
+    var w = p.clientWidth - num(cs.paddingLeft) - num(cs.paddingRight), h = p.clientHeight - num(cs.paddingTop) - num(cs.paddingBottom);
+    if (!vb || !vb.width || !vb.height || w <= 0 || h <= 0) return;
+    var byH = Math.min(w / vb.width, h / vb.height), byW = w / vb.width;
+    setClass('pw-tall', byH < 0.72 && byW > byH * 1.1);
   }
 
   function legend() {
@@ -288,10 +300,37 @@
     host.parentNode.insertBefore(box, host.nextSibling);
   }
 
+  /* The treatment card sits in its own reading pane, so on a wide screen it scrolls on its own beside the tree
+     (owner 2026-12-05, iPad). */
+  function readPane() {
+    var sum = document.getElementById('summary-zone');
+    if (!sum || document.querySelector('.pw-read')) return;
+    var w = document.createElement('div');
+    w.className = 'pw-read';
+    sum.parentNode.insertBefore(w, sum);
+    w.appendChild(sum);
+  }
+  function setClass(c, on) { if (on) de.classList.add(c); else de.classList.remove(c); }
+  /* Called by the app's full-screen viewer with the screen area it has. Wide (iPad landscape and larger):
+     controls and treatment on the left, the whole tree on the right, nothing scaled. Otherwise one column.
+     zoom: the tree drawn larger than its fitted size, panned inside its own panel. */
+  window.__pwLayout = function (o) {
+    o = o || {};
+    // two panes need the standard template (tree + treatment card) and a landscape screen
+    var wide = o.w >= 900 && o.h >= 560 && o.w > o.h && !!document.getElementById('tree-svg') && !!document.getElementById('summary-zone');
+    readPane();
+    setClass('pw-wide', wide);
+    setClass('pw-zoom', !!o.zoom);
+    if (svg) fitAll();
+    tall();
+    return wide ? 'wide' : 'flow';
+  };
+
   function init() {
     svg = document.getElementById('tree-svg');
     layer = document.getElementById('nodes-layer');
     legend();
+    readPane();
     if (!layer || !svg) return;
     if (window.MutationObserver) obs = new MutationObserver(function () { if (!busy) fitAll(); });
     fitAll();

@@ -241,3 +241,56 @@ body{font-family:var(--ff-sans);font-variant-numeric:tabular-nums lining-nums;-w
 @media (prefers-reduced-motion:reduce){.lumi-segmented-btn:active,#compare-toggle:active,.biomarker-strip .lumi-chip:active{transform:none}}
 #sum-warning-box{border-radius:var(--pw-r-btn)}
 @supports (corner-shape:squircle){#sum-warning-box{corner-shape:squircle;border-radius:calc(var(--pw-r-btn) * 1.6)}}
+
+/* ---------- treatment card reads in order (owner 2026-12-05: "treatment well understood"): the plan, then the
+   guardrail, then the details. Visual order only; the DOM keeps the page's order. ---------- */
+.pw-read{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* the page template zeroes the side padding with !important; in the app viewer the cards keep a gutter */
+html.pw-fit .widget-container{padding-inline:10px !important}
+html.pw-fit .diagram-svg{max-width:720px;margin:0 auto}
+.summary-card > .warning-strip{order:1}
+.summary-card > .summary-meta-grid{order:2}
+#sum-sequence{font-size:17px;line-height:26px;color:var(--a-ink)}
+
+/* Details as a labelled list once there is room: label on the left, text on the right, hairlines between. */
+@media (min-width:600px){
+  .summary-meta-grid{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
+  .meta-block{display:grid;grid-template-columns:minmax(120px,30%) minmax(0,1fr);gap:4px 16px;padding:11px 0;border-bottom:1px solid var(--a-rule2)}
+  .meta-block:last-child{border-bottom:0}
+  .meta-block > .meta-label{color:var(--a-ink2);line-height:22px}
+  .meta-block > .lumi-body-s{font-size:16px;line-height:23px}
+}
+
+/* ---------- wide screen (owner 2026-12-05, iPad landscape: "fit well, not shrink"): set by pathway-fit.js
+   window.__pwLayout from the app viewer. Controls and treatment on the left, the whole tree on the right at its
+   readable size, nothing scaled; the reading pane scrolls on its own. ---------- */
+html.pw-wide,html.pw-wide body{height:100%;overflow:hidden !important}
+html.pw-wide .widget-container{display:grid;height:100%;max-width:1500px !important;margin:0 auto;padding:16px 20px 12px;padding-inline:20px !important;gap:14px 22px;overflow:hidden;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"ctl tree" "read tree" "read key"}
+html.pw-wide .control-deck{grid-area:ctl}
+html.pw-wide .diagram-panel{grid-area:tree;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px 6px}
+html.pw-wide .diagram-svg{flex:1 1 auto;width:100%;height:100%;max-width:none;min-height:0;margin:0}
+html.pw-wide .pw-legend{grid-area:key;padding:0 6px;font-size:14px}
+html.pw-wide .pw-read{grid-area:read;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:-4px -6px;padding:4px 6px 16px}
+html.pw-wide .summary-card{flex:none;padding:20px 22px;gap:16px}
+/* Compare all stages hides the tree (the page's own toggle); its table takes the tree's place and scrolls there. */
+html.pw-wide .compare-panel{grid-area:tree;align-self:start;max-height:100%;box-sizing:border-box;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html.pw-wide .diagram-panel.is-hidden ~ .pw-legend{visibility:hidden}
+html.pw-wide #sum-verdict{font-size:24px;line-height:30px}
+html.pw-wide #sum-sequence{font-size:18px;line-height:28px}
+
+/* A pathway with long option labels: its controls stop at about half the screen and scroll, so the treatment
+   card keeps room under them. */
+html.pw-wide .control-deck{max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-sizing:border-box}
+/* A tree with long node text: fills the panel's width and scrolls inside the panel (pathway-fit.js tall()). */
+html.pw-wide.pw-tall .diagram-panel{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html.pw-wide.pw-tall .diagram-svg{height:auto}
+
+/* Zoom: the tree larger than its fitted size, panned inside its own panel. */
+html.pw-zoom .diagram-panel{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html.pw-zoom .diagram-svg{width:max(660px,130%);max-width:none;height:auto}
+html.pw-wide.pw-zoom .diagram-panel{display:block}
+html.pw-wide.pw-zoom .diagram-svg{width:max(100%,880px)}
+.meta-block > .lumi-body-s{font-size:15px;line-height:21px}
+@media (min-width:600px){.meta-block > .lumi-body-s{font-size:16px;line-height:23px}}
