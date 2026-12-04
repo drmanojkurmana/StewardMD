@@ -266,17 +266,83 @@
     } catch (e) { if (window.console) console.warn('pathway-fit', e); }
     if (obs) obs.observe(layer, { childList: true, characterData: true, subtree: true });
     busy = false;
-    tall();
+    schedule();
   }
-  /* Wide screen: the tree is fitted to its panel's height. A tree with long node text fitted that way would read too
-     small, so it fills the panel's width instead and scrolls inside the panel. */
-  function tall() {
-    if (!svg || !de.classList.contains('pw-wide') || de.classList.contains('pw-zoom')) { setClass('pw-tall', false); return; }
-    var p = svg.parentNode, cs = window.getComputedStyle(p), vb = svg.viewBox.baseVal;
-    var w = p.clientWidth - num(cs.paddingLeft) - num(cs.paddingRight), h = p.clientHeight - num(cs.paddingTop) - num(cs.paddingBottom);
-    if (!vb || !vb.width || !vb.height || w <= 0 || h <= 0) return;
-    var byH = Math.min(w / vb.width, h / vb.height), byW = w / vb.width;
-    setClass('pw-tall', byH < 0.72 && byW > byH * 1.1);
+  /* Fit (owner 2026-12-05, iPad: "all should fit in one page, horizontal or vertical, without a need to scroll
+     anything"): on a tablet the controls, the whole tree and the whole treatment card share one screen. The layout
+     solves itself: for each arrangement (controls over the left column, or across the top) and each split of the
+     width, it finds the largest text size at which the controls and card fit (CSS zoom, binary search), reads the
+     tree's fitted scale, and keeps the arrangement whose smaller of the two, against its target, is largest.
+     Compare's table is fitted into the tree's place the same way. Nothing is removed or clipped: if even the
+     smallest text cannot fit, the card scrolls as a last resort. */
+  var TXT_LO = 0.55, TXT_HI = 1.05, TXT_AIM = 0.9, TREE_AIM = 0.75, queued = false;
+  function q(sel) { return document.querySelector(sel); }
+  function zoomEls(list, z) { for (var i = 0; i < list.length; i++) list[i].style.zoom = z === 1 ? '' : String(z); }
+  function kids(el) { var a = [], i; if (!el) return a; for (i = 0; i < el.children.length; i++) a.push(el.children[i]); return a; }
+  function largest(list, ok, steps) { // largest zoom in [TXT_LO, TXT_HI] for which ok() holds (each try is a reflow)
+    var lo = TXT_LO, hi = TXT_HI, m, k;
+    zoomEls(list, hi); if (ok()) return hi;
+    zoomEls(list, lo); if (!ok()) return lo;
+    for (k = 0; k < steps; k++) { m = (lo + hi) / 2; zoomEls(list, m); if (ok()) lo = m; else hi = m; }
+    zoomEls(list, lo); return lo;
+  }
+  function treeScale() {
+    if (!svg) return 1;
+    var p = svg.parentNode, vb = svg.viewBox.baseVal, r = svg.getBoundingClientRect();
+    if (!p || p.classList.contains('is-hidden') || !vb || !vb.width || !r.width) return 1;
+    return Math.min(r.width / vb.width, r.height / vb.height);
+  }
+  function solve() {
+    queued = false;
+    var cont = q('.widget-container'), deck = q('.control-deck'), read = q('.pw-read'), sum = document.getElementById('summary-zone');
+    var cmp = document.getElementById('compare-panel'), left = kids(deck).concat(sum ? [sum] : []), cmpKids = kids(cmp);
+    if (!cont || !deck || !read || !sum) return;
+    if (!de.classList.contains('pw-wide')) {
+      zoomEls(left, 1); zoomEls(cmpKids, 1); cont.style.gridTemplateColumns = ''; cont.style.gridTemplateRows = ''; setClass('pw-span', false); setClass('pw-stack', false); return;
+    }
+    if (obsAll) obsAll.disconnect();
+    var landscape = window.innerWidth > window.innerHeight;
+    var fits = function () {
+      return read.scrollHeight <= read.clientHeight + 1 && read.clientHeight > 40 &&
+        deck.offsetTop + deck.offsetHeight <= cont.clientHeight + 1;
+    };
+    // arrangements: controls over the left column (side), controls across the top (span), or controls, tree and
+    // card stacked full width (stack, sized by the tree's share of the height)
+    // Candidates: landscape, controls over the left column; portrait, controls across the top, or controls, tree
+    // and card stacked full width. A coarse search ranks them, the winner is refined.
+    var H = cont.clientHeight, cands = [], i, t, ts, sc, best = null, c, cmpOn = !!cmp && cmp.classList.contains('is-visible'), cz = 1;
+    var fr = landscape ? [0.44, 0.5, 0.56] : [0.48, 0.56, 0.64];
+    if (cmpOn) fr = fr.concat([0.7]);   // a table needs width more than a tree does
+    for (i = 0; i < fr.length; i++) cands.push({ k: landscape ? '' : 'pw-span', f: fr[i] });
+    if (!landscape && !cmpOn) for (i = 0; i < 3; i++) cands.push({ k: 'pw-stack', g: 0.42 + i * 0.1 });
+    function apply(c) {
+      setClass('pw-span', c.k === 'pw-span'); setClass('pw-stack', c.k === 'pw-stack');
+      cont.style.gridTemplateColumns = c.f ? 'minmax(0,' + (1 - c.f) + 'fr) minmax(0,' + c.f + 'fr)' : '';
+      cont.style.gridTemplateRows = c.g ? 'auto ' + Math.round(H * c.g) + 'px auto minmax(0,1fr)' : '';
+    }
+    var cmpFits = function () { // no vertical scroll, and no word wider than its column (the table would scroll sideways)
+      var w = cmp.querySelector('.compare-table-wrap');
+      return cmp.scrollHeight <= cmp.clientHeight + 1 && (!w || w.scrollWidth <= w.clientWidth + 1);
+    };
+    function rate(c, steps) {
+      apply(c);
+      t = largest(left, fits, steps);
+      // Compare hides the tree and puts its table in the tree's place: the table's text size is what counts there
+      if (cmpOn) { cz = largest(cmpKids, cmpFits, steps); ts = cz * TREE_AIM / TXT_AIM; } else ts = treeScale();
+      c.sc = Math.min(t / TXT_AIM, ts / TREE_AIM) + 0.001 * t; c.t = t; c.cz = cz;
+    }
+    for (i = 0; i < cands.length; i++) { rate(cands[i], 3); if (!best || cands[i].sc > best.sc) best = cands[i]; }
+    rate(best, 6);
+    zoomEls(left, best.t);
+    zoomEls(cmpKids, cmpOn ? best.cz : 1);
+    de.setAttribute('data-pw-fit', best.t.toFixed(3) + ' ' + treeScale().toFixed(3));
+    if (obsAll) obsAll.observe(cont, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
+  var obsAll = null;
+  function schedule() {
+    if (queued || !de.classList.contains('pw-wide')) return;
+    queued = true;
+    (window.requestAnimationFrame || setTimeout)(function () { if (queued) solve(); });
   }
 
   function legend() {
@@ -311,18 +377,18 @@
     w.appendChild(sum);
   }
   function setClass(c, on) { if (on) de.classList.add(c); else de.classList.remove(c); }
-  /* Called by the app's full-screen viewer with the screen area it has. Wide (iPad landscape and larger):
-     controls and treatment on the left, the whole tree on the right, nothing scaled. Otherwise one column.
+  /* Called by the app's full-screen viewer with the screen area it has. Tablet, either way up: everything on one
+     screen, sized by solve(). Otherwise (phones) one column that scrolls.
      zoom: the tree drawn larger than its fitted size, panned inside its own panel. */
   window.__pwLayout = function (o) {
     o = o || {};
-    // two panes need the standard template (tree + treatment card) and a landscape screen
-    var wide = o.w >= 900 && o.h >= 560 && o.w > o.h && !!document.getElementById('tree-svg') && !!document.getElementById('summary-zone');
+    // one-screen fit needs the standard template (tree + treatment card) and a tablet-sized screen, either way up
+    var wide = Math.min(o.w, o.h) >= 560 && Math.max(o.w, o.h) >= 860 && !!document.getElementById('tree-svg') && !!document.getElementById('summary-zone');
     readPane();
     setClass('pw-wide', wide);
     setClass('pw-zoom', !!o.zoom);
     if (svg) fitAll();
-    tall();
+    solve();
     return wide ? 'wide' : 'flow';
   };
 
@@ -331,6 +397,7 @@
     layer = document.getElementById('nodes-layer');
     legend();
     readPane();
+    if (window.MutationObserver && q('.widget-container')) obsAll = new MutationObserver(schedule);
     if (!layer || !svg) return;
     if (window.MutationObserver) obs = new MutationObserver(function () { if (!busy) fitAll(); });
     fitAll();
