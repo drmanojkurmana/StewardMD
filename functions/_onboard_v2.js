@@ -166,9 +166,10 @@ export const DIMS = {
   scope: ["state", "region", "india", "none"], week: ["in", "out", "used", "none", "pending", "paid", "unverified"],
   tier: ["student", "coresident", "pro", "physician", "physicianpro", "prep"], cycle: ["annual", "monthly"],
   push: ["granted", "denied", "dismissed", "already", "unavailable"], kind: ["testimonial", "stat", "none"],
-  step: ["1", "2", "3", "4", "5", "6"], dur: ["lt60", "60to90", "90to180", "gt180"],
+  step: ["1", "2", "3", "4", "5", "6", "10", "11", "12"], dur: ["lt60", "60to90", "90to180", "gt180"],
   drug: ["ceftriaxone", "piptaz", "meropenem", "nitrofurantoin"], result: ["right", "partial"],
   family: ["student", "intern", "medicine", "icu", "surgery", "eye", "anaes", "obg", "paeds", "clinic", "desk", "mo"],
+  tool: ["antibiogram", "syndromes", "dosecalc", "dosing", "insulin", "electrolytes", "drugmenu", "interactions", "calculators", "guidelines", "askai", "icu", "codeblue", "ward", "hospital", "startcase", "reasoning", "kardia", "kardiox", "kxlearn", "thorex", "retinalscan", "sknx", "ophthalmos", "tokos", "narke", "neo", "atlas", "clinix", "prep", "surgx", "dictate", "docs", "followcare", "maitri", "queue", "kxinbox", "pglog", "research", "staging", "oncotree", "oncohome", "speckit", "govschemes", "icdsearch", "agentconnect", "review"],
   demo: ["none", "intern", "case", "surgeon", "eye", "anaes", "obg", "paeds", "student", "clinic"],
 };
 export function dimKeys(event, d) {

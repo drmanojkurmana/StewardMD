@@ -62,7 +62,7 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
   ok(await p.evaluate(() => document.querySelector('#ob2Root [data-a="who"]').disabled), "Continue waits for the specialty");
   await p.click('#ob2Root [data-a="pspec"][data-v="General Surgery"]'); await p.waitForTimeout(200);
   await p.click('#ob2Root [data-a="who"]');
-  ok(await waitFor(p, "#smdStory.ss-p_surgery"), "the surgeon's story plays");
+  ok(await waitFor(p, "#smdStory.ss-s_generalsurgery_resident"), "the general surgery resident story plays");
   ok(await has(p, "#smdOb2Pre button"), "Sign in shown on the story");
   // Through the story to its call to action.
   const lines0 = await p.evaluate(() => document.querySelector("#smdStory .ss-text").textContent);
@@ -82,7 +82,7 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
   // Play it: time-out, prophylaxis, the note.
   for (let i = 0; i < 4; i++) { await p.click(`#smdDemo [data-d="to"][data-v="${i}"]`); await p.waitForTimeout(120); }
   await p.click('#smdDemo [data-d="next"]'); await p.waitForTimeout(500);
-  await p.click('#smdDemo [data-d="pick"][data-v="cefmet"]'); await p.waitForTimeout(300);
+  await p.click('#smdDemo [data-d="pick"][data-v="one"]'); await p.waitForTimeout(300);
   ok(await has(p, "#smdDemo .d-opt.right"), "the right prophylaxis turns teal");
   await p.click('#smdDemo [data-d="next"]'); await p.waitForTimeout(500);
   await p.click('#smdDemo [data-d="mic"]');
@@ -92,6 +92,18 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
   ok(await waitFor(p, "#ob2Root .obp-hero"), "the toolkit follows the demo");
   const hero = await p.evaluate(() => document.querySelector("#ob2Root .obp-hero b").textContent);
   ok(/SURG/i.test(hero), "a surgeon's first tool is SURGx: " + hero);
+  // Every tool row has its own story; Skip and Sign up sit under the toolkit.
+  const rows = await p.evaluate(() => [...document.querySelectorAll('#ob2Root [data-a="ptool"]')].map((b) => [b.dataset.v, !!b.querySelector(".obp-play")]));
+  ok(rows.length >= 5 && rows.every((r) => r[1]), "every toolkit row has a Story button " + JSON.stringify(rows));
+  ok(await has(p, '#ob2Root .ob2-pair [data-a="preskip"]') && await has(p, '#ob2Root .ob2-pair [data-a="presignin"]'), "Skip and Sign up or sign in under the toolkit");
+  ok(!(await p.evaluate(() => { const b = document.getElementById("smdOb2Pre"); return b && getComputedStyle(b).display !== "none"; })), "no second Sign in pill on the toolkit");
+  await p.click('#ob2Root [data-a="ptool"][data-v="pglog"]');
+  ok(await waitFor(p, "#smdStory.ss-f_pglog"), "tapping eLogbook plays its own story");
+  ok(await has(p, "#smdStory .ss-pair [data-ss=\"signin\"]"), "the tool story has Skip and Sign up under it");
+  for (let i = 0; i < 6 && !(await has(p, "#smdStory .ss-cta")); i++) { await p.click("#smdStory .ss-next"); await p.waitForTimeout(450); }
+  ok(/toolkit/i.test(await p.evaluate(() => document.querySelector("#smdStory .ss-cta").textContent)), "the tool story goes back to the toolkit");
+  await p.waitForTimeout(900); await p.click("#smdStory .ss-cta");
+  ok(await waitFor(p, "#ob2Root .obp-hero"), "back on the toolkit after the tool story");
   await p.click('#ob2Root [data-a="tk"]'); await p.waitForTimeout(400);
   ok(await waitFor(p, "#ob2Root .obp-pro"), "Pro for their tools follows the toolkit");
   const pro = await p.evaluate(() => document.querySelector("#ob2Root .obp-pro").textContent);

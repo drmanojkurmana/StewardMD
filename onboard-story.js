@@ -46,8 +46,10 @@
   // The scene list of a track. answers: { patients, hours }. Each scene: { id, lines, shape, pal, hap (a haptic pattern
   // name, see PATTERNS), fx (the transition into it: "wave" default, "burst", "swirl", "rain"), ask?, hold?, cta?, src? }.
   var STATS = { prepAppeared: 230114, prepSeats: 52244, src: "NBEMS result notice (Aug 2025) and NMC seat matrix (Nov 2025)" };
+  function tales() { try { return (G && G.SMD_TALES) || (NODE ? require("./onboard-tales.js") : null); } catch (e) { return null; } }
   function scenes(track, a) {
     a = a || {};
+    if (/^[sf]_/.test(track || "")) { var T = tales(), tl = T && T.scenesFor(track); return tl || []; }
     if (track === "prep") {
       var h = a.hours || 3, mo = monthsFrom(h);
       return [
@@ -95,6 +97,12 @@
         { id: "miss", lines: ["The marks are in the questions", "you keep getting wrong."], shape: "target", pal: "ink", hap: "tap", fx: "swirl", hold: 2800 },
         { id: "do", lines: ["Learn it by doing.", "Not by reading it twice."], shape: "cap", pal: "ink", hap: "bloom", hold: 2600 },
         { id: "go", lines: ["One question and one clinical skill.", "About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Start" }
+      ],
+      p_mo: [
+        { id: "cas", lines: ["<em>Sunday, 11 PM.</em> Casualty.", "Five patients on the triage bench."], shape: "ward", wardN: 5, pal: "ink", fx: "rain", hap: "land", hold: 1 },
+        { id: "mix", lines: ["A road accident. A snakebite.", "A fever with low BP."], shape: "target", pal: "ink", hap: "tap", fx: "swirl", hold: 1 },
+        { id: "do", lines: ["An MLC to write, an antibiotic to choose,", "a referral to make. You are the only doctor."], shape: "clipboard", pal: "ink", hap: "tap", hold: 1 },
+        { id: "go", lines: ["An example patient, not a real one.", "The fever first. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Take the case" }
       ],
       p_surgery: [
         { id: "ot", lines: ["<em>10:40 AM.</em> OT 2.", "Laparoscopic appendicectomy."], shape: "scalpel", pal: "ink", fx: "rain", hap: "land", hold: 2800 },
@@ -154,7 +162,7 @@
   };
   // The count-up tick interval: slow at first, faster as it nears the number (a crescendo), in ms.
   function tickGap(f) { return Math.round(150 - 100 * Math.max(0, Math.min(1, f))); }
-  function isTrack(t) { return t === "prep" || t === "ob2" || t === "clinician" || (/^p_[a-z]+$/.test(t || "") && scenes(t).length > 0 && scenes(t)[0].id !== "ward"); }
+  function isTrack(t) { return t === "prep" || t === "ob2" || t === "clinician" || (/^[sf]_[a-z_]+$/.test(t || "") && scenes(t).length > 0) || (/^p_[a-z]+$/.test(t || "") && scenes(t).length > 0 && scenes(t)[0].id !== "ward"); }
   var PURE = { isTrack: isTrack, PATTERNS: PATTERNS, tickGap: tickGap, fmtIN: fmtIN, monthsFrom: monthsFrom, limiter: limiter, sampleMask: sampleMask, scenes: scenes, STATS: STATS };
   if (NODE) { module.exports = PURE; return; }
 
@@ -192,8 +200,11 @@
     amber: { bg: "#17120a", glow: "rgba(239,192,123,.24)", c: ["#efc07b", "#f6d7a6", "#4a3d2c"] },
     teal: { bg: "#06231f", glow: "rgba(79,209,191,.26)", c: ["#e6f4f1", "#4fd1bf", "#1d4a44"] },
     prussian: { bg: "#0f2240", glow: "rgba(239,192,123,.20)", c: ["#f5f3ee", "#efc07b", "#2a3d63"] },
-    ink: { bg: "#0a0a0a", glow: "rgba(0,0,0,0)", c: ["#f2f2f0", "#42cdb5", "#2a2a2a"] }
+    ink: { bg: "#0a0a0a", glow: "rgba(0,0,0,0)", c: ["#f2f2f0", "#42cdb5", "#2a2a2a"] },
+    // The same look on a light phone (owner, 2026-12-04: "old version without colors but light and dark backgrounds").
+    paper: { bg: "#f6f5f2", glow: "rgba(0,0,0,0)", c: ["#141414", "#0b7a6a", "#d6d3cc"] }
   };
+  function palOf(name) { return (S && S.light && name === "ink") ? PAL.paper : (PAL[name] || PAL.night); }
 
   var F = "-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif";
   var CSS = "#smdStory{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;color:#f5f3ee;background:#0b1016;transition:background-color .9s ease;font-family:" + F + ";-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;overflow:hidden}" +
@@ -238,6 +249,13 @@
     // The onboarding opener: owner palette, no glow, no sheen, no frosted glass; the fifth option spans the row.
     "#smdStory.ss-ob2 .ss-glow,#smdStory.ss-ob2 .ss-cta::after{display:none}#smdStory.ss-ob2 .ss-opt{-webkit-backdrop-filter:none;backdrop-filter:none;background:#141414;border-color:rgba(255,255,255,.12)}" +
     "#smdStory.ss-ob2 .ss-opt:last-child:nth-child(odd){grid-column:1/-1}#smdStory.ss-ob2 .ss-opt.on{background:#f2f2f0;color:#0a0a0a}#smdStory.ss-ob2 :focus-visible{outline-color:#42cdb5}" +
+    "#smdStory .ss-pair{display:flex;gap:10px}#smdStory .ss-pair button{flex:1 1 0;min-height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:600 15px/1.2 " + F + "}" +
+    "#smdStory .ss-pair button:active{transform:scale(.97)}#smdStory.ss-pairmode .ss-skip{display:none}" +
+    // Light phone: the same black-and-white look, inverted.
+    "#smdStory.ss-light{color:#141414}#smdStory.ss-light .ss-bars i{background:rgba(0,0,0,.14)}#smdStory.ss-light .ss-bars b{background:#141414}" +
+    "#smdStory.ss-light .ss-l + .ss-l{color:rgba(20,20,20,.66)}#smdStory.ss-light .ss-l em{color:#0b7a6a}#smdStory.ss-light .ss-src,#smdStory.ss-light .ss-hint{color:rgba(20,20,20,.5)}" +
+    "#smdStory.ss-light .ss-skip{background:rgba(0,0,0,.06)}#smdStory.ss-light .ss-next{border-color:rgba(0,0,0,.18);background:rgba(0,0,0,.04)}#smdStory.ss-light .ss-pair button{border-color:rgba(0,0,0,.16)}" +
+    "#smdStory.ss-light .ss-cta{background:#141414;color:#f6f5f2}#smdStory.ss-light :focus-visible{outline-color:#0b7a6a}" +
     "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-next,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
 
   var S = null; // the running story
@@ -327,6 +345,31 @@
       x.beginPath(); x.moveTo(cx, cy - s * .26); x.lineTo(cx + s * .46, cy - s * .08); x.lineTo(cx, cy + s * .1); x.lineTo(cx - s * .46, cy - s * .08); x.closePath(); x.fill();
       x.beginPath(); x.moveTo(cx - s * .26, cy); x.lineTo(cx - s * .26, cy + s * .2); x.quadraticCurveTo(cx, cy + s * .34, cx + s * .26, cy + s * .2); x.lineTo(cx + s * .26, cy); x.lineTo(cx, cy + s * .1); x.closePath(); x.fill();
       x.lineWidth = 6; x.beginPath(); x.moveTo(cx + s * .38, cy - s * .05); x.lineTo(cx + s * .38, cy + s * .22); x.stroke(); dot(cx + s * .38, cy + s * .25, s * .035);
+    } else if (name === "heart") {
+      x.beginPath(); for (i = 0; i <= 120; i++) { var th = i / 120 * Math.PI * 2, hx = 16 * Math.pow(Math.sin(th), 3), hy = -(13 * Math.cos(th) - 5 * Math.cos(2 * th) - 2 * Math.cos(3 * th) - Math.cos(4 * th)); if (i) x.lineTo(cx + hx * s * .027, cy + hy * s * .027); else x.moveTo(cx + hx * s * .027, cy + hy * s * .027); } x.fill();
+      x.globalCompositeOperation = "destination-out"; x.lineWidth = 7; x.beginPath(); x.moveTo(cx - s * .44, cy); x.lineTo(cx - s * .12, cy); x.lineTo(cx - s * .05, cy - s * .16); x.lineTo(cx + s * .03, cy + s * .14); x.lineTo(cx + s * .09, cy); x.lineTo(cx + s * .44, cy); x.stroke(); x.globalCompositeOperation = "source-over";
+    } else if (name === "brain") {
+      for (var sb = -1; sb <= 1; sb += 2) { x.beginPath(); x.ellipse(cx + sb * s * .17, cy, s * .2, s * .3, 0, 0, Math.PI * 2); x.fill(); }
+      x.globalCompositeOperation = "destination-out"; x.lineWidth = 5; x.beginPath(); x.moveTo(cx, cy - s * .32); x.lineTo(cx, cy + s * .32); x.stroke();
+      for (i = 0; i < 4; i++) for (sb = -1; sb <= 1; sb += 2) { x.beginPath(); x.arc(cx + sb * s * .17, cy - s * .2 + i * s * .13, s * .07, sb > 0 ? Math.PI * .6 : -Math.PI * .4, sb > 0 ? Math.PI * 1.6 : Math.PI * .6); x.stroke(); }
+      x.globalCompositeOperation = "source-over";
+    } else if (name === "bone") {
+      x.save(); x.translate(cx, cy); x.rotate(-0.7); x.fillRect(-s * .32, -s * .055, s * .64, s * .11);
+      for (var e = -1; e <= 1; e += 2) { dot(e * s * .34, -s * .07, s * .085); dot(e * s * .34, s * .07, s * .085); } x.restore();
+    } else if (name === "kidney") {
+      for (var sk = -1; sk <= 1; sk += 2) { x.beginPath(); x.ellipse(cx + sk * s * .2, cy, s * .14, s * .24, sk * -0.15, 0, Math.PI * 2); x.fill(); x.globalCompositeOperation = "destination-out"; dot(cx + sk * s * .08, cy, s * .07); x.globalCompositeOperation = "source-over"; }
+      x.lineWidth = 6; x.beginPath(); x.moveTo(cx - s * .12, cy + s * .04); x.quadraticCurveTo(cx - s * .04, cy + s * .2, cx - s * .03, cy + s * .42); x.moveTo(cx + s * .12, cy + s * .04); x.quadraticCurveTo(cx + s * .04, cy + s * .2, cx + s * .03, cy + s * .42); x.stroke();
+    } else if (name === "drop") {
+      x.beginPath(); x.moveTo(cx, cy - s * .4); x.bezierCurveTo(cx + s * .1, cy - s * .2, cx + s * .3, cy, cx + s * .3, cy + s * .12); x.arc(cx, cy + s * .12, s * .3, 0, Math.PI); x.bezierCurveTo(cx - s * .3, cy, cx - s * .1, cy - s * .2, cx, cy - s * .4); x.fill();
+    } else if (name === "flask") {
+      x.beginPath(); x.moveTo(cx - s * .08, cy - s * .4); x.lineTo(cx + s * .08, cy - s * .4); x.lineTo(cx + s * .08, cy - s * .1); x.lineTo(cx + s * .32, cy + s * .34); x.lineTo(cx - s * .32, cy + s * .34); x.lineTo(cx - s * .08, cy - s * .1); x.closePath(); x.lineWidth = 7; x.stroke();
+      x.beginPath(); x.moveTo(cx - s * .2, cy + s * .12); x.lineTo(cx + s * .2, cy + s * .12); x.lineTo(cx + s * .32, cy + s * .34); x.lineTo(cx - s * .32, cy + s * .34); x.closePath(); x.fill();
+    } else if (name === "ribs") {
+      x.lineWidth = 6; roundRect(x, cx - s * .4, cy - s * .42, s * .8, s * .84, 16); x.stroke(); x.lineWidth = 7; x.beginPath(); x.moveTo(cx, cy - s * .36); x.lineTo(cx, cy + s * .3); x.stroke();
+      for (i = 0; i < 6; i++) for (var sr = -1; sr <= 1; sr += 2) { x.lineWidth = 5; x.beginPath(); x.moveTo(cx, cy - s * .28 + i * s * .1); x.quadraticCurveTo(cx + sr * s * .3, cy - s * .32 + i * s * .1, cx + sr * s * .3, cy - s * .2 + i * s * .1); x.stroke(); }
+    } else if (name === "mic") {
+      roundRect(x, cx - s * .1, cy - s * .38, s * .2, s * .42, s * .1); x.fill(); x.lineWidth = 8; x.beginPath(); x.arc(cx, cy - s * .08, s * .2, 0.1, Math.PI - 0.1); x.stroke();
+      x.beginPath(); x.moveTo(cx, cy + s * .12); x.lineTo(cx, cy + s * .3); x.moveTo(cx - s * .12, cy + s * .3); x.lineTo(cx + s * .12, cy + s * .3); x.stroke();
     } else if (img) {
       var k = s * 0.8; x.drawImage(img, cx - k / 2, cy - k / 2, k, k);
     }
@@ -385,7 +428,7 @@
     var raw = t - (S.lt || t), dt = Math.min(2.5, raw / 16.67); S.lt = t;
     // Adaptive budget: after a second of frames, a slow device draws half the points.
     if (raw > 0 && S.fc < 90) { S.fc++; S.fsum += raw; if (S.fc === 90 && S.fsum / 90 > 24 && S.P.length > 700) { S.P.length = Math.floor(S.P.length / 2); S.lite = true; } }
-    var ctx = S.ctx, W = S.W, H = S.H, P = S.P, pal = PAL[S.pal] || PAL.night, k = 0.055 * dt, damp = Math.pow(0.8, dt), mo = S.reduced, slow = S.paused ? 0.25 : 1;
+    var ctx = S.ctx, W = S.W, H = S.H, P = S.P, pal = palOf(S.pal), k = 0.055 * dt, damp = Math.pow(0.8, dt), mo = S.reduced, slow = S.paused ? 0.25 : 1;
     if (mo) ctx.clearRect(0, 0, W, H);
     else { ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0," + (S.lite ? 0.6 : 0.36) + ")"; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "source-over"; }
     var buckets = [[], [], []], ptr = S.ptr, pr = 76;
@@ -460,7 +503,7 @@
     var list = scenes(S.track, S.answers), sc = list[i];
     if (!sc) return end(false);
     S.i = i; S.sc = sc; S.pal = sc.pal; S.fx = sc.fx || "wave";
-    var pal = PAL[sc.pal] || PAL.night;
+    var pal = palOf(sc.pal);
     S.el.style.backgroundColor = pal.bg;
     S.el.style.setProperty("--ss-acc", pal.c[1]); S.el.style.setProperty("--ss-glow", pal.glow);
     // Progress bars: past full, the current one fills over the hold (a question or the last screen waits).
@@ -481,6 +524,7 @@
     if (sc.ask) html += '<div class="ss-opts" role="group" aria-label="' + sc.lines[sc.lines.length - 1].replace(/<[^>]+>/g, "") + '">' + sc.ask.opts.map(function (o, j) { return '<button type="button" class="ss-opt" style="transition-delay:' + (delay + j * 60) + 'ms" data-ss="ans" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>";
     if (sc.cta) html += '<button type="button" class="ss-cta" data-ss="done">' + sc.cta + "</button>";
     else if (!sc.ask) html += '<button type="button" class="ss-next" data-ss="next">Next</button>';
+    if (S.signin) html += '<div class="ss-pair"><button type="button" data-ss="skip">Skip</button><button type="button" data-ss="signin">Sign up or sign in</button></div>';
     bot.classList.remove("ss-in"); bot.innerHTML = html;
     G.requestAnimationFrame(function () { G.requestAnimationFrame(function () { if (S && S.i === i) bot.classList.add("ss-in"); }); });
     var ms = bot.querySelector(".ss-mascot");
@@ -505,6 +549,7 @@
     if (!b) return;
     var a = b.getAttribute("data-ss");
     if (a === "skip") return end(true);
+    if (a === "signin") { var f = S.signin; hap("light"); end(true); try { f(); } catch (x) {} return; }
     if (a === "done") return end(false);
     if (a === "next") { hap("light"); return next(); }
     if (a === "ans") {
@@ -564,24 +609,30 @@
     if (s.mascot) try { s.mascot.destroy(); } catch (e) {}
     G.removeEventListener("resize", onResize); D.removeEventListener("visibilitychange", onVis); D.removeEventListener("keydown", onKey, true);
     markSeen(s.track);
+    s.el.classList.remove("ss-pairmode"); s.el.style.pointerEvents = "none";
     if (!skipped) hap("success");
     s.el.style.transition = "opacity .5s ease, transform .6s cubic-bezier(.23,1,.32,1)"; s.el.style.opacity = "0"; if (!s.reduced) s.el.style.transform = "scale(1.04)";
     G.setTimeout(function () { if (s.el.parentNode) s.el.parentNode.removeChild(s.el); }, s.reduced ? 0 : 520);
     s.resolve({ done: !skipped, skipped: !!skipped, answers: s.answers, at: s.i });
   }
 
-  function play(track) {
+  /* play(track, { signin }) : signin, before sign-in only, puts Skip and "Sign up or sign in" under every scene. */
+  function play(track, opts) {
+    opts = opts || {};
     track = isTrack(track) ? track : "clinician";
     if (S) return Promise.resolve({ done: false, skipped: true, busy: true, answers: {} });
     return new Promise(function (resolve) {
       if (!D.getElementById("smdStoryCss")) { var st = D.createElement("style"); st.id = "smdStoryCss"; st.textContent = CSS; D.head.appendChild(st); }
-      var el = D.createElement("div"); el.id = "smdStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", track === "prep" ? "PrepNucleus introduction" : "StewardMD introduction"); el.className = "ss-" + track + (track.indexOf("p_") === 0 ? " ss-ob2" : "");
+      var el = D.createElement("div"); el.id = "smdStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", track === "prep" ? "PrepNucleus introduction" : "StewardMD introduction"); el.className = "ss-" + track + (/^[psf]_/.test(track) ? " ss-ob2" : "");
       el.innerHTML = '<div class="ss-glow" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>' +
         '<div class="ss-top"><div class="ss-bars" aria-hidden="true"></div><div class="ss-row"><p class="ss-hint" aria-hidden="true">Tap Next when you are ready.</p><button type="button" class="ss-skip" data-ss="skip">Skip</button></div></div>' +
         '<div class="ss-text" aria-live="polite"></div><div class="ss-fill"></div><div class="ss-bot"></div>';
       D.body.appendChild(el);
       var small = Math.min(G.innerWidth, G.innerHeight) < 360;
-      S = { track: track, el: el, cv: el.querySelector("canvas"), answers: {}, i: 0, gen: 0, N: small ? 1000 : 1600, reduced: reduced(), resolve: resolve, you: -1, pt: [], fc: 0, fsum: 0 };
+      var ob = /^[psf]_/.test(track), bd = D.body && D.body.classList;
+      if (ob && bd && !bd.contains("dark") && !bd.contains("v3-dark")) el.className += " ss-light";
+      if (typeof opts.signin === "function") el.className += " ss-pairmode";
+      S = { signin: typeof opts.signin === "function" ? opts.signin : null, light: el.className.indexOf("ss-light") > -1, track: track, el: el, cv: el.querySelector("canvas"), answers: {}, i: 0, gen: 0, N: small ? 1000 : 1600, reduced: reduced(), resolve: resolve, you: -1, pt: [], fc: 0, fsum: 0 };
       S.ctx = S.cv.getContext("2d");
       size(); S.P = initPoints(S.W, S.H);
       el.addEventListener("click", onClick);
