@@ -1340,6 +1340,10 @@ html.smd-splash-v2 #splash .demo-cta:active,#splash .demo-cta:active{transform:s
 /* Gate mark as an app-icon tile: same StewardMD knot, set in white on the brand gradient squircle,
    with a hairline edge, top light and a soft lift. Replaces the flat 150px teal glyph. */
 #accountGate .account-inner .splash-mark{margin:0 auto 20px}
+/* Clear the status bar / Dynamic Island and sit the block in the middle of the screen (owner, 2026-12-04).
+   margin:auto on the flex child centres it but still lets a short phone scroll from the top. */
+#accountGate{padding:calc(env(safe-area-inset-top,0px) + 28px) 18px calc(env(safe-area-inset-bottom,0px) + 28px)}
+#accountGate .account-inner{margin:auto 0}
 #accountGate .splash-mark-logo{position:relative;width:88px;height:88px;border-radius:22.5%;
   -webkit-mask:none;mask:none;
   background:url("/mark-white.png") 50% 49%/140% no-repeat,
