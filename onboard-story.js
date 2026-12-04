@@ -108,14 +108,14 @@
         { id: "go", lines: ["A real photo, published for teaching.", "Two decisions. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Read the fundus" }
       ],
       p_anaes: [
-        { id: "icu", lines: ["<em>ICU, bed 3.</em>", "ARDS. Intubated an hour ago."], shape: "lungs", pal: "ink", fx: "rain", hap: "heartbeat", hold: 2800 },
-        { id: "vol", lines: ["Too much volume injures the lung.", "How much is right for him?"], shape: "wave", pal: "ink", hap: "land", fx: "swirl", hold: 3000 },
-        { id: "go", lines: ["An example patient, not a real one.", "Set the ventilator. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Set the ventilator" }
+        { id: "ot", lines: ["<em>9:40 AM.</em> OT 3.", "Spinal for an emergency caesarean."], shape: "baby", pal: "ink", fx: "rain", hap: "land", hold: 2800 },
+        { id: "icu", lines: ["<em>2:10 PM.</em> ICU, bed 3.", "ARDS. Intubated an hour ago."], shape: "lungs", pal: "ink", hap: "heartbeat", fx: "swirl", hold: 2800 },
+        { id: "go", lines: ["Example patients, not real ones.", "The OT, then the ventilator. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Start" }
       ],
       p_obg: [
         { id: "lr", lines: ["<em>1:05 AM.</em> Labour room.", "The CTG has changed."], shape: "ctg", pal: "ink", fx: "rain", hap: "heartbeat", hold: 2800 },
         { id: "baby", lines: ["Is this baby coping?", "The trace has the answer."], shape: "baby", pal: "ink", hap: "tap", fx: "swirl", hold: 2800 },
-        { id: "go", lines: ["An example trace, drawn for teaching.", "Three reads. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Read the CTG" }
+        { id: "go", lines: ["An example trace, drawn for teaching.", "Three reads and one bleed. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Read the CTG" }
       ],
       p_paeds: [
         { id: "kid", lines: ["A 14 kg child with fever.", "Paracetamol, by weight."], shape: "baby", pal: "ink", fx: "rain", hap: "land", hold: 2800 },

@@ -10,7 +10,7 @@
      student  one NEET-PG style question, then one clinical skill put in order (CliniX)
      clinic   the OPD queue, a prescription, then a FollowCare reminder
    Honesty: every patient, photo and trace is an EXAMPLE, labelled on every screen. Every fact is standard teaching
-   with its source named where it is a rule (WHO checklist, ASHP/IDSA/SIS/SHEA 2013, ICDR, ARDSNet, FIGO 2015).
+   with its source named where it is a rule (WHO checklist, ICMR 2019, ICDR, ARDSNet, FIGO 2015, IAP, WHO PPH 2017).
    Nothing is saved and nothing leaves the phone. No em-dash in any string. Reduced motion: no transitions, values
    appear at once. Shares the case's look (onboard-case.js k- classes). Pure helpers load under node. */
 (function (G) {
@@ -258,17 +258,17 @@
           foot: nextBtn("Next: the antibiotic", n === 4) };
       },
       function () {
-        var a = S.d.abx, right = "cefmet";
-        return { h: "Uncomplicated appendicitis. Which prophylaxis?",
-          body: '<p class="k-p">Adult, 70 kg, no allergy. One dose, before the knife.</p>' + choice("abx", [
-            { id: "cefmet", t: "Cefazolin 2 g IV plus metronidazole 500 mg IV", sub: "Within 60 minutes before incision" },
-            { id: "mero", t: "Meropenem 1 g IV", sub: "At induction" },
+        var a = S.d.abx, right = "one";
+        return { h: "Uncomplicated appendicitis. How should prophylaxis be given?",
+          body: '<p class="k-p">Adult, 70 kg, no allergy, normal kidneys.</p>' + choice("abx", [
+            { id: "one", t: "One IV dose within 60 minutes before the incision", sub: "Nothing after the wound is closed" },
             { id: "post", t: "Ceftriaxone for 5 days after surgery" },
+            { id: "drain", t: "Continue until the drain comes out" },
             { id: "none", t: "No antibiotic needed" }], right) +
-            (a ? said(a === right ? "Right." : "The guideline choice is cefazolin plus metronidazole.",
-              ["For an uncomplicated appendicectomy: cefoxitin, cefotetan, or cefazolin plus metronidazole, as one dose within 60 minutes before the incision. Cefazolin 3 g if 120 kg or more.",
-                a === "mero" ? "A carbapenem is kept for resistant infection, not routine prophylaxis." : a === "post" ? "Prophylaxis ends when the wound is closed. Longer courses add resistance, not protection." : a === "none" ? "Appendicectomy is a clean-contaminated case, so prophylaxis is advised." : "Follow your hospital's antibiotic policy where it differs; it sits beside this in the app."],
-              "ASHP, IDSA, SIS and SHEA guideline on surgical prophylaxis, 2013") : ""),
+            (a ? said(a === right ? "Right. One dose, before the knife." : "One dose, within 60 minutes before the incision.",
+              [a === "post" ? "Prophylaxis after closure adds resistance and C. difficile, not protection. ICMR: no longer than 24 hours." : a === "drain" ? "A drain is not a reason to continue. ICMR: no longer than 24 hours, and a single dose works as well as many." : a === "none" ? "Appendicectomy is clean-contaminated surgery, so prophylaxis is advised." : "A single dose is as effective as multiple doses, and none is needed after the wound is closed. Re-dose only for long surgery or heavy blood loss.",
+                "The drug: ICMR 2019 lists piperacillin-tazobactam or cefoperazone-sulbactam for appendicectomy; international guidance uses cefazolin plus metronidazole. Follow your hospital's antibiotic policy, which sits beside this in the app."],
+              "ICMR Treatment Guidelines for Antimicrobial Use, 2019, section 10.3 and Table 10.2") : ""),
           foot: nextBtn("Next: the OT note", !!a) };
       },
       function () {
@@ -376,8 +376,17 @@
       '<rect class="d-sweep" x="8" y="6" width="2" height="158" rx="1" fill="#f2f2f0" opacity=".55"/></svg>';
   }
   DEF.anaes = {
-    clock: ["ICU, 2:10 PM", "ICU, 2:14 PM"], chaps: ["The volume", "The lung"],
+    clock: ["OT 3, 9:40 AM", "ICU, 2:10 PM", "ICU, 2:14 PM"], chaps: ["The spinal", "The volume", "The lung"],
     beats: [
+      /* Most anaesthesia in India is in the OT, and the commonest is a spinal for caesarean (owner audit, 2026-12-04). */
+      function () {
+        var a = S.d.spin, right = "phe";
+        return { h: "Spinal for an emergency caesarean. Two minutes later, BP 82/48, pulse 96. First drug?",
+          body: '<div class="d-nums"><div class="d-num"><span>Before</span><b>124/78</b></div><div class="d-num bad"><span>Now</span><b>82/48</b></div><div class="d-num"><span>Pulse</span><b>96</b></div></div>' +
+            choice("spin", [{ id: "phe", t: "Phenylephrine 50 to 100 micrograms IV", sub: "Left uterine tilt, fluids running" }, { id: "eph", t: "Ephedrine 30 mg IV" }, { id: "atr", t: "Atropine 0.6 mg IV" }, { id: "wait", t: "Lay her flat and wait five minutes" }], right) +
+            (a ? said(a === right ? "Right. Phenylephrine." : "Phenylephrine first.", ["With a normal or fast pulse, phenylephrine is the first choice: it restores the BP with less fetal acidosis than ephedrine. Keep the uterus tilted to the left and the fluid co-load running. Treat a systolic below 90, or a fall of more than 20 percent.", a === "atr" ? "Atropine is for a slow pulse, and this pulse is 96." : a === "wait" ? "Every minute of low BP reduces blood flow to the placenta. Treat it now." : "Anaesthetica has the doses and the drips."], "International consensus on hypotension at spinal for caesarean, Anaesthesia 2018") : ""),
+          foot: nextBtn("Next: the ICU", !!a) };
+      },
       function () {
         var w = pbw(VENT.height, true), a = S.d.vt0, right = "420";
         return { h: "Male, 175 cm, 92 kg. ARDS. Set the tidal volume.",
@@ -412,7 +421,7 @@
           } };
       }
     ],
-    end: { h: "Volume from height. Pressures in range.", used: [["Anaesthetica", "Ventilation, drugs and blocks, learned by doing"], ["ICU", "Ventilator settings and drips at the bedside"]] }
+    end: { h: "The spinal, then the ventilator. Both by the numbers.", used: [["Anaesthetica", "Ventilation, drugs and blocks, learned by doing"], ["ICU", "Ventilator settings and drips at the bedside"]] }
   };
 
   /* ---------------- obstetrics ---------------- */
@@ -432,7 +441,7 @@
       '</g><text x="307" y="120" font-size="7" fill="#567" text-anchor="end">10 min</text></svg>';
   }
   DEF.obg = {
-    clock: ["1:05 AM", "1:06 AM", "1:08 AM"], chaps: ["Baseline", "Decelerations", "The category"],
+    clock: ["1:05 AM", "1:06 AM", "1:08 AM", "1:52 AM"], chaps: ["Baseline", "Decelerations", "The category", "After the birth"],
     beats: [
       function () {
         var a = S.d.base;
@@ -453,10 +462,21 @@
         return { ex: "Example trace, drawn for teaching", h: "Reduced variability and recurrent late decelerations for 40 minutes. The CTG is:",
           body: choice("cls", [{ id: "n", t: "Normal" }, { id: "s", t: "Suspicious" }, { id: "p", t: "Pathological" }], "p") +
             (a ? said(a === "p" ? "Right. Pathological." : "This trace is pathological.", ["Repetitive late decelerations for more than 30 minutes with reduced variability. Act now: correct reversible causes, assess the baby further, and expedite delivery if it does not resolve.", "Tokós teaches CTG reading on traces like this one."], "FIGO intrapartum fetal monitoring guideline, 2015") : ""),
+          foot: nextBtn("Next: after the birth", !!a) };
+      },
+      /* PPH is the commonest cause of maternal death in India (owner audit, 2026-12-04). */
+      function () {
+        var a = S.d.pph, right = "oxy";
+        return { h: "Delivered by caesarean. In recovery: 900 mL blood loss, soft uterus, BP 98/60. First drugs?",
+          body: '<p class="k-p">Uterine massage has started. Her BP before labour was normal.</p>' + choice("pph", [
+            { id: "oxy", t: "Oxytocin 10 units, and tranexamic acid 1 g IV", sub: "Tranexamic acid within 3 hours of birth" },
+            { id: "mis", t: "Misoprostol 800 micrograms alone, nothing IV" },
+            { id: "wait", t: "Watch for 30 minutes, then recheck" }], right) +
+            (a ? said(a === right ? "Right." : "Oxytocin first, and tranexamic acid early.", ["Oxytocin is the first uterotonic. Tranexamic acid 1 g IV given within 3 hours of birth reduces death from bleeding, and works less the later it is given. Call for help, two large IV lines, crossmatch, and keep counting the loss.", "Methylergometrine is next if she is not hypertensive; carboprost if asthma is not an issue."], "WHO recommendations on postpartum haemorrhage, 2012, and tranexamic acid, 2017") : ""),
           foot: nextBtn("Finish", !!a) };
       }
     ],
-    end: { h: "Baseline, decelerations, category. Read in a minute.", used: [["Tokós", "CTG and O&G, learned on real patterns"], ["Dose calculator", "The doses you check in the labour room"]] }
+    end: { h: "Read the trace, then stop the bleed.", used: [["Tokós", "CTG and O&G, learned on real patterns"], ["Dose calculator", "The doses you check in the labour room"]] }
   };
 
   /* ---------------- paediatrics ---------------- */

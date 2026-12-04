@@ -21,7 +21,8 @@
   /* ================================= pure ================================= */
   var ROLES = [
     { id: "student", label: "MBBS student" }, { id: "intern", label: "Intern" }, { id: "resident", label: "PG resident" },
-    { id: "consultant", label: "Consultant in a hospital" }, { id: "clinic", label: "My own clinic or OPD" }
+    { id: "consultant", label: "Consultant in a hospital" }, { id: "clinic", label: "My own clinic or OPD" },
+    { id: "mo", label: "Medical officer" }
   ];
   var JOB_LABEL = {
     abx: "Pick the right antibiotic with local resistance data", dose: "Dose safely at the bedside",
@@ -35,7 +36,8 @@
     intern: ["dose", "abx", "exam", "read", "other"],
     resident: ["abx", "dose", "notes", "logbook", "exam", "other"],
     consultant: ["abx", "read", "notes", "guide", "other"],
-    clinic: ["opd", "docs", "abx", "read", "other"]
+    clinic: ["opd", "docs", "abx", "read", "other"],
+    mo: ["abx", "dose", "docs", "guide", "other"]
   };
   var PAIN_LABEL = {
     slow: "Lookups take too long", check: "I want a second check before I act", paper: "Paperwork eats my evenings",
@@ -862,7 +864,7 @@
   }
   function mirrors() {
     try {
-      var roleMap = { student: "student", intern: "intern", resident: "resident", consultant: "doctor", clinic: "doctor" };
+      var roleMap = { student: "student", intern: "intern", resident: "resident", consultant: "doctor", clinic: "doctor", mo: "doctor" };
       if (S.role) G.localStorage.setItem("smd_role", roleMap[S.role]);
       var reg = STATE_REGION[S.state];
       if (reg && regionScopeOk(reg)) G.localStorage.setItem("smd_abg_default_scope", "region:" + reg);

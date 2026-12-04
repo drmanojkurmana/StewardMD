@@ -16,13 +16,13 @@
  *   ob2:statecount      { asOf, states: { "<State>": { doctor: n, student: n } } }   from a counting job
  */
 
-export const ROLES = ["student", "intern", "resident", "consultant", "clinic"];
+export const ROLES = ["student", "intern", "resident", "consultant", "clinic", "mo"];
 export const JOBS = ["abx", "dose", "read", "notes", "opd", "docs", "guide", "logbook", "exam", "other"];
 export const PAINS = ["slow", "check", "paper", "change", "examclose", "other"];
 export const PRACTICE = ["govt", "private", "clinic", "icu", "opd"];
 export const EXAMS = ["neetpg", "inicet", "fmge", "neetss", "iniss"];
 // Profile role vocabulary used everywhere else (profile-setup.js ROLE_OPTS, role-features.js).
-export const PROFILE_ROLE = { student: "student", intern: "intern", resident: "resident", consultant: "doctor", clinic: "doctor" };
+export const PROFILE_ROLE = { student: "student", intern: "intern", resident: "resident", consultant: "doctor", clinic: "doctor", mo: "doctor" };
 
 export const STAT_FLOOR = 50;          // never show a state count below this
 export const STAT_ROUND = 10;          // and always round it DOWN to a multiple of this
@@ -168,7 +168,7 @@ export const DIMS = {
   push: ["granted", "denied", "dismissed", "already", "unavailable"], kind: ["testimonial", "stat", "none"],
   step: ["1", "2", "3", "4", "5", "6"], dur: ["lt60", "60to90", "90to180", "gt180"],
   drug: ["ceftriaxone", "piptaz", "meropenem", "nitrofurantoin"], result: ["right", "partial"],
-  family: ["student", "intern", "medicine", "icu", "surgery", "eye", "anaes", "obg", "paeds", "clinic", "desk"],
+  family: ["student", "intern", "medicine", "icu", "surgery", "eye", "anaes", "obg", "paeds", "clinic", "desk", "mo"],
   demo: ["none", "intern", "case", "surgeon", "eye", "anaes", "obg", "paeds", "student", "clinic"],
 };
 export function dimKeys(event, d) {

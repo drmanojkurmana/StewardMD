@@ -18,6 +18,7 @@
     { id: "intern", label: "Intern", sub: "Wards, night duties, NEET-PG", glyph: "steth" },
     { id: "resident", label: "PG resident", sub: "Your branch, thesis, logbook", glyph: "book" },
     { id: "consultant", label: "Consultant", sub: "Hospital practice", glyph: "badge" },
+    { id: "mo", label: "Medical officer", sub: "Casualty, PHC, CHC, government hospital", glyph: "cross" },
     { id: "clinic", label: "Own clinic or OPD", sub: "Patients, prescriptions, follow-up", glyph: "clinic" }
   ];
   function needsSpecialty(role) { return role === "resident" || role === "consultant" || role === "clinic"; }
@@ -45,6 +46,7 @@
     if (role === "student") return "student";
     if (role === "intern") return "intern";
     if (role === "clinic") return "clinic";
+    if (role === "mo") return "mo";
     if (!spec) return "medicine";
     if (spec === "Ophthalmology") return "eye";
     if (spec === "Anaesthesiology") return "anaes";
@@ -86,6 +88,9 @@
     paeds: { story: "p_paeds", demo: "paeds", name: "Paediatrics",
       tools: ["neo", "dosecalc", "antibiogram", "calculators", "electrolytes", "kxlearn", "askai", "guidelines"],
       line: "Weight-based doses checked in seconds, newborn and NICU care, and the paediatric protocols." },
+    mo: { story: "p_case", demo: "case", name: "Medical officer",
+      tools: ["codeblue", "antibiogram", "dosecalc", "docs", "calculators", "drugmenu", "interactions", "icu", "askai", "guidelines"],
+      line: "Casualty and ward on one phone: Code Blue, antibiotics from local data, doses, and certificates and MLC paperwork." },
     desk: { story: null, demo: null, name: "Your specialty",
       tools: ["askai", "guidelines", "drugmenu", "interactions", "calculators", "docs"],
       line: "The tools for your own specialty first, and MaiK for any question, with its sources." },
@@ -106,7 +111,7 @@
     "Ophthalmology": ["ophthalmos", "retinalscan"], "Anaesthesiology": ["narke"], "Obstetrics & Gynaecology": ["tokos"]
   };
   // What residents and consultants add: the thesis and logbook for residents, the patients after discharge for consultants.
-  var ROLE_ADD = { resident: ["research", "pglog"], consultant: ["followcare", "docs", "dictate"], clinic: [] };
+  var ROLE_ADD = { resident: ["research", "pglog"], consultant: ["followcare", "docs", "dictate"], clinic: [], mo: [] };
 
   function uniq(a) { var o = [], seen = {}; for (var i = 0; i < a.length; i++) if (a[i] && !seen[a[i]]) { seen[a[i]] = 1; o.push(a[i]); } return o; }
   /* The ranked toolkit: specialty modules, the family's own, the role's additions (after the top three), then the
@@ -140,7 +145,7 @@
     medicine: [L.cloud, L.reads, L.scribe], icu: [L.cloud, L.reads, L.sync],
     surgery: [L.scribeOt, L.docs, L.sync], eye: [L.cloud, L.docs, L.sync],
     anaes: [L.cloud, L.sync, L.scribe], obg: [L.cloud, L.docs, L.sync],
-    paeds: [L.cloud, L.sync, L.scribe], desk: [L.cloud, L.sync, L.docs], clinic: [L.opd, L.fc, L.scribeOpd]
+    paeds: [L.cloud, L.sync, L.scribe], desk: [L.cloud, L.sync, L.docs], mo: [L.docs, L.cloud, L.sync], clinic: [L.opd, L.fc, L.scribeOpd]
   };
   function proFor(role, spec) {
     var fam = familyOf(role, spec), lines = PRO[fam] || PRO.medicine;
@@ -165,6 +170,7 @@
   var GLYPH = {
     cap: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.2c1.6 1.3 3.5 1.9 5.5 1.9s3.9-.6 5.5-1.9v-4.2"/><path d="M21.5 9.5v5"/>',
     steth: '<path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v2.5a5 5 0 0 0 10 0V13"/><circle cx="20" cy="11" r="2"/>',
+    cross: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>',
     book: '<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5"/><path d="M12 6.5C14 5 17 4.5 20 5v13c-3-.5-6 0-8 1.5"/><path d="M12 6.5v13"/>',
     badge: '<rect x="4" y="3.5" width="16" height="17" rx="3"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17c.9-2 2.5-3 4.5-3s3.6 1 4.5 3"/>',
     clinic: '<path d="M4 20V9l8-5 8 5v11"/><path d="M9.5 20v-5h5v5"/><path d="M12 8.5v4M10 10.5h4"/>'

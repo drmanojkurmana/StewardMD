@@ -81,6 +81,7 @@
       "68 F, " + PATIENT.bed.toLowerCase() + ". Example patient.",
       "Fever 39.2 °C, BP 92/58, pulse 112, RR 24. Alert.",
       "qSOFA " + qsofa() + ". Urine: nitrites and pus cells. Likely urosepsis.",
+      "Blood cultures x2 and urine culture sent before the first dose. Lactate sent.",
       "Plan: " + (d ? d.label : "empiric antibiotic") + (o.trainee ? "." : " started.") + (o.pct != null ? " Local E. coli susceptibility " + o.pct + "%." : ""),
       cc != null ? "CrCl " + cc + " mL/min (Cockcroft-Gault), " + String(band(cc)).toLowerCase() + "." + (o.dose ? " Dose: " + o.dose + "." : "") : ""
     ];

@@ -61,6 +61,9 @@ test("families and demos per role", () => {
     const p = P.personaFor("consultant", s); assert.equal(p.family, "desk", s); assert.equal(p.demo, null); }
   assert.equal(P.toolsFor("resident", "Radiodiagnosis")[0], "atlas");
   assert.equal(P.toolsFor("consultant", "Radiodiagnosis").indexOf("followcare"), -1);
+  assert.equal(P.familyOf("mo"), "mo"); assert.ok(!P.needsSpecialty("mo"));
+  assert.equal(P.toolsFor("mo")[0], "codeblue"); assert.ok(P.toolsFor("mo").includes("docs"));
+  assert.equal(P.proFor("mo").plan, "physician");
   assert.equal(P.personaFor("resident", "General Surgery").demo, "surgeon");
   assert.ok(P.needsSpecialty("resident") && P.needsSpecialty("clinic") && !P.needsSpecialty("student"));
 });
