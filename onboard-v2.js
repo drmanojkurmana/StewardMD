@@ -363,11 +363,12 @@
 
   /* ----------------------------------- frame ----------------------------------- */
   function stepsPlan() {
-    if (S && S.pre) return [1];
+    if (S && S.pre) return personaOn() ? [10, 11, 12] : [1];
     var list = [1, 2, 3];
     if (S.proofKind && S.proofKind !== "none") list.push(4);
     list.push(5);
-    if (S.showPaywall !== false) list.push(6);
+    if (S.showPaywall !== false || S.wantPro) list.push(6);
+    if (S.step === 10 || S.step === 11) return [10, 11].concat(list);
     return list;
   }
   function frame(o) {
@@ -414,6 +415,73 @@
       track("ob2_story_done", {});
       playCase();
     }, after);
+  }
+
+  /* ------------------------------- persona: who, toolkit, Pro ------------------------------- */
+  /* Owner, 2026-12-04: "first lets ask who they are then start onboarding accordingly". Step 10 asks the role (and
+     the specialty for residents, consultants and clinic doctors); that picks a persona (onboard-persona.js) whose
+     particle story (onboard-story.js "p_<family>") and playable demo (onboard-case.js or onboard-demos.js) run next.
+     Step 11 shows their ranked toolkit, step 12 Pro for their tools (before sign-in only; signed in, Step 6 has the
+     plans). Off with localStorage smd_ob2_persona = "0" (back to the one shared story and case). */
+  function personaOn() {
+    try { if (G.localStorage.getItem("smd_ob2_persona") === "0") return false; } catch (e) {}
+    return !!(G.SMD_PERSONA && G.SMD_PERSONA.personaFor);
+  }
+  function persona() { return G.SMD_PERSONA.personaFor(S.role, S.speciality); }
+  function step10() {
+    var P = G.SMD_PERSONA; P.css();
+    var need = P.needsSpecialty(S.role), ready = !!S.role && (!need || !!S.speciality);
+    var b = '<div class="ob2-over">For doctors and medical students</div>' +
+      '<h1 class="ob2-h">Who is using StewardMD?</h1>' +
+      '<p class="ob2-sub">Your answer sets what you see first. You can change it later in Profile.</p>' + P.rolesHtml(S.role);
+    if (need) b += '<div class="ob2-q" id="ob2qspec">Your specialty</div>' + P.specsHtml(S.speciality);
+    frame({ back: false, skip: !S.pre, body: b, foot: '<button class="ob2-btn" data-a="who"' + (ready ? "" : " disabled") + '>Continue</button>' });
+  }
+  function playPersona() {
+    if (S.storyRunning) return;
+    var p = persona();
+    S.storyRunning = true; _root.style.display = "none";
+    track("ob2_persona", { role: S.role, family: p.family, demo: p.demo });
+    var after = function () {
+      if (!S || S.finished) return;
+      S.storyRunning = false; _root.style.display = ""; S.step = 11; saveLocal(); render();
+    };
+    var demo = function () {
+      if (p.demo === "case") {
+        var C = G.SMD_CASE; if (!C || typeof C.play !== "function") return after();
+        track("ob2_case_view", { role: S.role || undefined });
+        return Promise.resolve(C.play({ role: S.role, state: S.state, track: track })).then(after, after);
+      }
+      var Dm = G.SMD_DEMOS; if (!Dm || typeof Dm.play !== "function") return after();
+      Promise.resolve(Dm.play(p.demo, { role: S.role, track: track })).then(after, after);
+    };
+    var ST = G.SMD_STORY;
+    if (!ST || typeof ST.play !== "function") return demo();
+    track("ob2_story_view", {});
+    Promise.resolve(ST.play(p.story)).then(function (r) {
+      if (!S || S.finished) return;
+      if (r && r.skipped) { track("ob2_story_skip", {}); return after(); }
+      track("ob2_story_done", {});
+      demo();
+    }, after);
+  }
+  function step11() {
+    var P = G.SMD_PERSONA, p = persona(); P.css();
+    var b = '<div class="ob2-over">' + esc(p.name) + '</div>' +
+      '<h1 class="ob2-h">Your StewardMD, in order.</h1>' +
+      '<p class="ob2-sub">' + esc(p.line) + '</p>' + P.toolkitHtml(p) +
+      '<p class="ob2-mut" style="margin-top:14px">' + (S.pre ? "These go first on your Home screen once you sign in." : "These go first on your Home screen.") + ' Everything else is one tap away in All tools.</p>';
+    frame({ back: false, skip: !S.pre, body: b, foot: '<button class="ob2-btn" data-a="tk">Continue</button>' });
+    P.fixIcons(_root);
+    if (!S.viewed11) { S.viewed11 = 1; track("ob2_toolkit_view", { family: p.family }); }
+  }
+  function step12() {
+    var P = G.SMD_PERSONA, p = persona(), tier = p.pro.plan; P.css();
+    var b = '<div class="ob2-over">' + esc(p.name) + '</div>' +
+      '<h1 class="ob2-h">Pro, for the way you work.</h1>' +
+      '<p class="ob2-sub">The tools above are yours to use. Pro adds the parts that save the most time.</p>' + P.proHtml(p, TIER_NAME[tier] || "Pro");
+    frame({ back: true, skip: false, body: b, foot: '<button class="ob2-btn" data-a="profree">Continue free</button><button class="ob2-link" data-a="prowant">Show me Pro after I sign in</button>' });
+    if (!S.viewed12) { S.viewed12 = 1; track("ob2_pro_view", { family: p.family, tier: tier }); }
   }
 
   /* ----------------------------------- step 1 ----------------------------------- */
@@ -724,6 +792,15 @@
   }
   function onAct(e) {
     var el = e.currentTarget, a = el.getAttribute("data-a"), v = el.getAttribute("data-v");
+    if (a === "prole") { hap(); if (S.role !== v) { S.role = v; S.job = null; S.pain = null; S.exam = null; if (!G.SMD_PERSONA.needsSpecialty(v)) S.speciality = null; } track("ob2_who_role", { role: v }); saveLocal(); rerenderKeep(); if (G.SMD_PERSONA.needsSpecialty(v)) scrollTo("ob2qspec"); return; }
+    if (a === "pspec") { hap(); S.speciality = v; saveLocal(); return rerenderKeep(); }
+    if (a === "pspecmore") return pickSheet("Specialty", specialities(), S.speciality, function (x) { S.speciality = x; saveLocal(); rerenderKeep(); });
+    if (a === "who") { if (!S.role) return; hap(); return playPersona(); }
+    if (a === "tk") { hap(); return go(S.pre ? 12 : 1); }
+    if (a === "profree" || a === "prowant") {
+      hap(); track(a === "profree" ? "ob2_pro_free" : "ob2_pro_want", { tier: persona().pro.plan });
+      S.wantPro = a === "prowant"; if (S.pre) return finishPre("done"); return go(1);
+    }
     if (a === "role") { hap(); if (S.role !== v) { S.role = v; S.job = null; S.pain = null; S.exam = null; } track("ob2_s1_role", { role: v }); saveLocal(); render(); return scrollTo("ob2q2"); }
     if (a === "job") { hap(); if (S.job !== v) { S.job = v; S.pain = null; } track("ob2_s1_job", { role: S.role, job: v }); saveLocal(); render(); return scrollTo("ob2q3"); }
     if (a === "pain") { hap(); S.pain = v; track("ob2_s1_pain", { job: S.job, pain: v }); saveLocal(); render(); return scrollTo("ob2ans"); }
@@ -748,6 +825,7 @@
       return go(nextStep());
     }
   }
+  function rerenderKeep() { var y = (D.getElementById("ob2Body") || {}).scrollTop || 0; render(); var b = D.getElementById("ob2Body"); if (b) b.scrollTop = y; }
   function scrollTo(id) { setTimeout(function () { var el = D.getElementById(id); if (el && el.scrollIntoView) try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (x) { el.scrollIntoView(); } }, 30); }
   function nextStep() { var p = stepsPlan(), i = p.indexOf(S.step); return p[i + 1] || 0; }
   function prevStep() { var p = stepsPlan(), i = p.indexOf(S.step); return p[Math.max(0, i - 1)]; }
@@ -810,13 +888,16 @@
     if (!_root) return;
     var n = S.step;
     if (n === 0) { return step0(); }
-    if (n === 1) { step1(); }
+    if (n === 10) { step10(); if (!S.viewed10) { S.viewed10 = 1; track("ob2_who_view", {}); } }
+    else if (n === 11) { step11(); }
+    else if (n === 12) { step12(); }
+    else if (n === 1) { step1(); }
     else if (n === 2) { step2(); }
     else if (n === 3) { step3(); checkPushAlready(); }
     else if (n === 4) { step4(); }
     else if (n === 5) { step5(); }
     else if (n === 6) { step6(); }
-    if (!S["viewed" + n] && n !== 5 && n !== 6) { S["viewed" + n] = 1; track("ob2_s" + n + "_view", n === 3 ? { week: weekState(S.status) } : n === 4 ? { kind: (S.proof && S.proof.kind) || "none" } : {}); }
+    if (!S["viewed" + n] && n !== 5 && n !== 6 && n < 10) { S["viewed" + n] = 1; track("ob2_s" + n + "_view", n === 3 ? { week: weekState(S.status) } : n === 4 ? { kind: (S.proof && S.proof.kind) || "none" } : {}); }
     try { var h = _root.querySelector(".ob2-h"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } } catch (e) {}
   }
 
@@ -836,15 +917,18 @@
 
   // Pin the chosen job's tool first on Home, once per account; home.js may load after this, so retry briefly.
   function pinHome() {
-    var act = PIN_FOR_JOB[S.job]; if (!act) return;
+    var act = PIN_FOR_JOB[S.job], per = personaOn() && S.role ? persona() : null; if (!act && !per) return;
     var u = user(), k = "smd_ob2_pinned:" + (u ? u.uid : "anon");
     try { if (G.localStorage.getItem(k)) return; } catch (e) {}
     var n = 0, iv = setInterval(function () {
       n++;
       if (typeof G.SMD_HOME_PIN === "function") {
         clearInterval(iv);
-        var ok = false; try { ok = G.SMD_HOME_PIN(act); } catch (e) { ok = false; }
-        if (ok) { try { G.localStorage.setItem(k, act); } catch (e) {} track("ob2_home_pin", { job: S.job }); }
+        // The job's tool first, then the persona's top tools on top of it, so Home opens with the toolkit they saw.
+        var ok = false; try { ok = act ? G.SMD_HOME_PIN(act) : false; } catch (e) { ok = false; }
+        if (ok) track("ob2_home_pin", { job: S.job });
+        var pn = 0; if (per) { try { pn = G.SMD_PERSONA.pinTools(per, 4); } catch (e) { pn = 0; } if (pn) track("ob2_persona_pin", { family: per.family }); }
+        if (ok || pn) { try { G.localStorage.setItem(k, (per && per.tools[0]) || act); } catch (e) {} }
       } else if (n > 40) clearInterval(iv);
     }, 250);
   }
@@ -880,7 +964,7 @@
     if (_root) return Promise.resolve({ done: false });
     css();
     var resumed = loadLocal();
-    S = resumed || { v: 1, step: storyReady() ? 0 : 1, role: null, job: null, pain: null, speciality: null, practice: [], state: null, exam: null, examMonth: "undecided", push: null, startedAt: Date.now() };
+    S = resumed || { v: 1, step: personaOn() ? 10 : storyReady() ? 0 : 1, role: null, job: null, pain: null, speciality: null, practice: [], state: null, exam: null, examMonth: "undecided", push: null, startedAt: Date.now() };
     S.finished = false; S.saving = false; S.sample = undefined; S.storyRunning = false;
     if (resumed) track("ob2_resume", { step: String(S.step) });
     else seedFromPre();
@@ -911,7 +995,7 @@
   }
   function savePre() {
     if (!S) return;
-    try { G.localStorage.setItem(PRE_KEY, JSON.stringify({ role: S.role || null, job: S.job || null, pain: S.pain || null, speciality: S.speciality || null, story: S.step > 0, at: Date.now() })); } catch (e) {}
+    try { G.localStorage.setItem(PRE_KEY, JSON.stringify({ role: S.role || null, job: S.job || null, pain: S.pain || null, speciality: S.speciality || null, story: S.step > 0, wantPro: !!S.wantPro, at: Date.now() })); } catch (e) {}
   }
   function seedFromPre() {
     var pa = preAnswers(); if (!pa || !S) return;
@@ -919,6 +1003,7 @@
     if (S.role && pa.job && (JOBS_BY_ROLE[S.role] || []).indexOf(pa.job) > -1) S.job = pa.job;
     if (S.job && pa.pain && (PAINS_BY_JOB[S.job] || []).indexOf(pa.pain) > -1) S.pain = pa.pain;
     if (pa.speciality) S.speciality = pa.speciality;
+    if (pa.wantPro) S.wantPro = true;
     S.step = (S.role && S.job && S.pain) ? 2 : 1;   // the story was seen before sign-in
     track("ob2_pre_seed", { complete: S.step === 2 ? "1" : "0" });
   }
@@ -948,7 +1033,7 @@
     css(); preCss();
     D.documentElement.classList.add("smd-ob2pre");
     var pa = preAnswers() || {};
-    S = { v: 1, pre: true, step: storyReady() ? 0 : 1, role: pa.role || null, job: pa.job || null, pain: pa.pain || null, speciality: pa.speciality || null,
+    S = { v: 1, pre: true, step: personaOn() ? 10 : storyReady() ? 0 : 1, role: pa.role || null, job: pa.job || null, pain: pa.pain || null, speciality: pa.speciality || null,
       practice: [], state: null, exam: null, examMonth: "undecided", push: null, startedAt: Date.now(), finished: false, storyRunning: false };
     _t0 = Date.now(); _animStep = null;
     _root = D.createElement("div"); _root.id = ROOT_ID; _root.setAttribute("role", "dialog"); _root.setAttribute("aria-modal", "true"); _root.setAttribute("aria-label", "Welcome to StewardMD");
@@ -966,6 +1051,7 @@
     var s = S; s.finished = true; savePre();
     try { if (G.SMD_STORY && G.SMD_STORY.abort) G.SMD_STORY.abort(); } catch (e) {}
     try { if (G.SMD_CASE && G.SMD_CASE.abort) G.SMD_CASE.abort(); } catch (e) {}
+    try { if (G.SMD_DEMOS && G.SMD_DEMOS.abort) G.SMD_DEMOS.abort(); } catch (e) {}
     track(how === "signin" ? "ob2_pre_signin" : "ob2_pre_done", { dur: durBucket(Date.now() - _t0) });
     try { G.localStorage.setItem(PRE_DONE, "1"); if (how === "signin") G.localStorage.setItem(RETURNING, "1"); else G.localStorage.removeItem(RETURNING); } catch (e) {}
     if (_root) { try { _root.remove(); } catch (e) {} _root = null; }

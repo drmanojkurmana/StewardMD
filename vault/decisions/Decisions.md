@@ -12747,3 +12747,21 @@ in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mod
   never got onboarding).
 - Starts only when `#accountGate` is in the page (test harnesses remove it to test one view; on a phone it always exists).
 - Kill switch: `smd_onboard_v2 = "0"` on the phone. Test: `test/run-onboard-pre-ui.mjs` (serve on 8962).
+
+## 2026-12-04 - Persona onboarding: ask who they are first
+- Owner: "every one gets same onboarding ... the case is used well by a medicine or icu doctor. What about others.
+  First lets ask who they are then start onboarding accordingly." Choices (AskUserQuestion): a playable demo per
+  family; role first, then a persona story; Pro after the toolkit, persona-specific.
+- Flow (before sign-in): Step 10 "Who is using StewardMD?" (role; specialty chips for resident, consultant, clinic)
+  -> the persona's particle story (`onboard-story.js` tracks `p_<family>`) -> its demo -> Step 11 ranked toolkit
+  -> Step 12 Pro for their tools ("Continue free" / "Show me Pro after I sign in") -> sign-in. Signed in, the flow
+  resumes at Step 1 (job, pain) with the role kept; Step 6 (plans) shows if they asked for Pro.
+- `onboard-persona.js`: role + specialty -> family (student, intern, medicine, icu, surgery, eye, anaes, obg, paeds,
+  clinic), ranked Home tools (specialty module first; clinic keeps Queue + FollowCare first; residents add ResearchMD
+  + eLogbook, consultants FollowCare + Documents + Dictate), Pro lines. Every tool is a real `home.js` act and every
+  Pro line maps to a paid BUDGET feature in `onboard-v2.js` (unit test checks both).
+- `onboard-demos.js`: 7 demos (surgeon, eye, anaes, obg, paeds, student, clinic); medicine, ICU and interns keep the
+  night-call case. All example patients, drawn images, standard teaching with the source named. Nothing saved or sent.
+- After sign-in the persona's top 4 tools are pinned first on Home (after the job's tool).
+- Kill switch: `smd_ob2_persona = "0"` brings back the one shared story and case. Tests:
+  `test/onboard-persona.test.mjs`, `test/run-onboard-pre-ui.mjs` (8962), `test/run-onboard-demos-ui.mjs` (8963).
