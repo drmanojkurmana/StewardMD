@@ -67,6 +67,24 @@ FSRS-6 spaced review through `specialty-core.js`. Students can also turn their o
 - Share IDs: `prep-ids.js` + `prep-ids.css` (optional), `tools/prep-ids.mjs` (fetch, build, verify, publish the
   `v1/ids/` index). See "Share IDs".
 
+## Progress belongs to the account, not the phone (2026-12-04, `prep-acct.js`, loader `prep235`)
+Owner: three accounts on one phone showed the same score (60/100); "link all the progress to the concerned id only,
+wherever they sign in they should show that progress". Cause: one device-wide store `smd_prep_v1`, no owner, and sync
+was opt-in.
+- **Scope:** `prep-acct.js` (first in the loader list, runs before prep.js reads the store). `smd_prep_v1` always holds the
+  ACTIVE account's store; the outgoing one is stashed under `smd_prep_v1:<uid>`; owner in `smd_prep_owner`. The key is the
+  Firebase uid, one-to-one with the StewardMD ID (`steward-id.js` mints it per uid). Sign-out stashes and clears.
+  Auth callback is authoritative (null = sign-out); at load only a resolved user is acted on.
+- **One-time claim:** the pre-existing unowned store goes to the first account that signs in (`smd_prep_claimed`); a copy
+  stays in `smd_prep_v1:legacy`. Later accounts start empty and get their progress from the server.
+- **Sync on by default** for a signed-in account (`PREP_SYNC.auto()`), unless the user switched it off for that uid on this
+  phone (`smd_prep_sync_v1.optout`). Needs the D1 `prep_sync` table (migration 0001) applied on the server.
+- **Flag:** `smd_prep_acct`, default ON, `"0"` = old behaviour (also stops auto sync). Reset: delete `smd_prep_owner`.
+- **Not scoped:** IndexedDB decks (already per uid via /api/prep/decks), device prefs (buddy, flags), Focus/Play data inside
+  the store are scoped because they live in it. `onboard-v2.js` still writes the active store before PrepNucleus opens.
+- **Tests:** `test/prep-acct.test.mjs`, `test/prep-sync-route.test.mjs` (auto sync, second phone, other account, opt-out),
+  `test/run-prep-acct-ui.mjs`. Not seen on a phone yet.
+
 ## Study buddy looks, energy, redeem cheer, daily nudge (2026-11-28, `?v=prep210`)
 Owner (for a friend): "more active and motile, engaging; encouraging when right or when old ones which were wrong are
 now right; 5 more variants, very active, funny; small settings; remind once a day until used, then never".

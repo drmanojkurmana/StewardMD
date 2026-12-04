@@ -12786,3 +12786,10 @@ in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mod
 - After sign-in the persona's top 4 tools are pinned first on Home (after the job's tool).
 - Kill switch: `smd_ob2_persona = "0"` brings back the one shared story and case. Tests:
   `test/onboard-persona.test.mjs`, `test/run-onboard-pre-ui.mjs` (8962), `test/run-onboard-demos-ui.mjs` (8963).
+
+## PrepNucleus progress is per account (2026-12-04)
+Owner: progress must follow the StewardMD ID/account to any phone, never be shared by accounts on one phone.
+Decision: local store scoped by uid (`prep-acct.js`), sync default ON per signed-in account with a per-account opt-out,
+first account on a phone claims the pre-existing unowned store once. Flag `smd_prep_acct` (default ON). Alternative
+rejected: drop the old store (loses a single-account user's real progress).
+
