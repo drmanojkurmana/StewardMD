@@ -1445,6 +1445,7 @@
     h+='<div class="uc-sec"><b>PrepNucleus Pro</b><div id="ucPrepNow" class="hint" style="margin:4px 0 8px">Loading…</div>'+
       '<div class="uc-acts"><select id="ucPrepDur" aria-label="PrepNucleus access length"><option value="30">1 month</option><option value="90">3 months</option><option value="180">6 months</option><option value="365" selected>1 year</option><option value="forever">No end date</option></select>'+
       '<input id="ucPrepNote" maxlength="120" placeholder="Note (optional), e.g. student scholarship" aria-label="Note" style="flex:1;min-width:160px">'+
+      '<label class="hint" style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="ucPrepMail" checked style="width:auto;margin:0"> Email them</label>'+
       '<button class="primary" id="ucPrepGive">Give PrepNucleus Pro</button><button class="ghost uc-danger" id="ucPrepRev" style="display:none">Remove free access</button></div>'+
       '<div class="hint" style="margin-top:6px">No payment. Adds to any free access already given. Removing it never touches time this person paid for.</div></div>';
     // 4. Features
@@ -1486,7 +1487,7 @@
     }; });
     var pb=$("ucPhotoBtn"); if(pb) pb.onclick=function(){ pb.disabled=true; vPhoto(a.uid).then(function(u){ $("ucPhoto").innerHTML=u?'<img class="uc-photo" alt="Uploaded document" src="'+u+'">':'<div class="hint">The document is no longer stored.</div>'; }); };
     ucPrepLoad(a);
-    $("ucPrepGive").onclick=function(){ var dur=$("ucPrepDur").value, body={uid:a.uid,note:$("ucPrepNote").value.trim()}; if(dur==="forever") body.forever=true; else body.days=+dur;
+    $("ucPrepGive").onclick=function(){ var dur=$("ucPrepDur").value, body={uid:a.uid,note:$("ucPrepNote").value.trim()}; if(dur==="forever") body.forever=true; else body.days=+dur; if(!$("ucPrepMail").checked) body.notify=false;
       ucPrepSend("prep-grant", body, "PrepNucleus Pro given.", a); };
     $("ucPrepRev").onclick=function(){ if(!confirm("Remove free PrepNucleus access for "+(a.email||a.uid)+"? Paid time is kept.")) return; ucPrepSend("prep-revoke",{uid:a.uid},"Free PrepNucleus access removed.", a); };
     $("ucGive").onclick=function(){ var dur=$("ucDur").value, body={uid:a.uid,tier:$("ucTier").value}; if(dur==="forever") body.forever=true; else body.days=+dur;
@@ -1524,7 +1525,7 @@
     return api("/api/entitlements/admin/"+seg,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(x){
       if(g) g.disabled=false;
       if(x.s!==200||!x.d||x.d.ok===false){ var dd=x.d||{}; say("ucActMsg","err",x.s===403?"Not an owner.":"Failed: "+(dd.error||("HTTP "+x.s))); return; }
-      say("ucActMsg","ok",okText); ucPrepShow(x.d.prepPro);
+      say("ucActMsg","ok",okText+(seg==="prep-grant"?(x.d.emailed?" Confirmation email sent.":body.notify===false?" No email sent.":" No email sent (no address on the account, or email is not set up)."):"")); ucPrepShow(x.d.prepPro);
     }).catch(function(){ if(g) g.disabled=false; say("ucActMsg","err","Failed."); });
   }
   // One change, then show the account as the server now has it.

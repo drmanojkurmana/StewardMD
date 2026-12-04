@@ -123,3 +123,59 @@ test("revoking a prep code removes only grants that still came from it; paid tim
   const pv = P.prepProView(s.rec("paid"), NOW, ENV);
   assert.equal(pv.active, true); assert.equal(pv.source, "razorpay", "paid time kept");
 });
+
+/* ---- confirmation email (owner, 2026-12-04: "clean Apple-like email once purchased or assigned by admin") ---- */
+import { prepEmailOpts, renderEmail } from "../functions/_email.js";
+import { fulfilPurchase } from "../functions/api/billing/[[path]].js";
+
+test("email: paid receipt states only what the payment carried; students are greeted by first name", () => {
+  const o = prepEmailOpts({ how: "paid", email: "a@b.in", name: "Asha Rao", plan: "year", amountPaise: 149900, method: "razorpay", ref: "rzp:order_ABC123", until: NOW + 365 * DAY, now: NOW });
+  assert.equal(o.subject, "Your PrepNucleus Pro receipt");
+  assert.match(o.subtitle, /^Hi Asha, thank you\./); assert.doesNotMatch(o.subtitle + o.bodyHtml, /Dr\./);
+  assert.match(o.bodyHtml, /₹1,499/); assert.match(o.bodyHtml, /Razorpay/); assert.match(o.bodyHtml, /order_ABC123/);
+  assert.match(o.bodyHtml, /4 Dec 2027/); assert.match(o.bodyHtml, /within 7 days/);
+  const noAmt = prepEmailOpts({ how: "paid", email: "a@b.in", plan: "year", method: "iap", platform: "ios", until: NOW + 365 * DAY });
+  assert.doesNotMatch(noAmt.bodyHtml, /₹/, "no price when the payment did not say one");
+  assert.match(noAmt.bodyHtml, /App Store/); assert.doesNotMatch(noAmt.bodyHtml, /within 7 days/, "store refunds are the store's");
+  assert.match(noAmt.subtitle, /^Thank you\. Every question/, "no name: the sentence still starts with a capital");
+  assert.match(prepEmailOpts({ how: "admin", email: "x@y.in" }).subtitle, /^The StewardMD team has given you/);
+});
+
+test("email: admin grant and coupon say it was free; forever says no end date", () => {
+  const a = prepEmailOpts({ how: "admin", email: "s@b.in", name: "Ravi", forever: true });
+  assert.equal(a.subject, "You have PrepNucleus Pro"); assert.match(a.bodyHtml, /The StewardMD team/); assert.match(a.bodyHtml, /No end date/);
+  assert.match(a.bodyHtml, /No payment was taken/); assert.doesNotMatch(a.bodyHtml, /Receipt|₹/);
+  const c = prepEmailOpts({ how: "coupon", email: "s@b.in", code: "gmcprep26", until: NOW + 180 * DAY });
+  assert.equal(c.subject, "Your code unlocked PrepNucleus Pro"); assert.match(c.bodyHtml, /GMCPREP26/);
+  for (const x of [a, c]) assert.doesNotMatch(JSON.stringify(x), /—/, "no em dash");
+  const html = renderEmail(a);
+  assert.match(html, /<title>PrepNucleus Pro is yours\.<\/title>/); assert.match(html, /Open PrepNucleus/);
+});
+
+test("admin grant emails the account unless the owner unticks Email them", async () => {
+  const s = store(); const sent = [];
+  s.deps.lookupUser = async (env, uid) => ({ uid, email: "student@x.in", name: "Asha Rao" });
+  s.deps.sendPrepEmail = async (env, o) => { sent.push(o); return { ok: true }; };
+  const g = await P.adminPrep(ENV, "prep-grant", { uid: "s1", days: 30 }, s.deps);
+  assert.equal(g.emailed, true); assert.equal(sent.length, 1);
+  assert.equal(sent[0].how, "admin"); assert.equal(sent[0].email, "student@x.in"); assert.ok(sent[0].until > Date.now());
+  const q = await P.adminPrep(ENV, "prep-grant", { uid: "s1", days: 30, notify: false }, s.deps);
+  assert.equal(q.ok, true); assert.equal(sent.length, 1, "no email when unticked");
+  s.deps.sendPrepEmail = async () => { throw new Error("resend down"); };
+  const f = await P.adminPrep(ENV, "prep-grant", { uid: "s1", days: 1 }, s.deps);
+  assert.equal(f.ok, true, "a failed email never fails the grant"); assert.equal(f.emailed, false);
+});
+
+test("a PrepNucleus payment emails the receipt once, even when the webhook fires twice", async () => {
+  const s = store(); const sent = [];
+  s.deps.lookupUser = async (env, uid) => ({ uid, email: "buyer@x.in", name: "Neha K" });
+  s.deps.sendPrepEmail = async (env, o) => { sent.push(o); return { ok: true }; };
+  const d = Object.assign({}, s.deps, { ref: "rzp:order_1", amountPaise: 149900 });
+  const r1 = await fulfilPurchase(ENV, "b1", "prep:year:launch", 0, "razorpay", d);
+  const r2 = await fulfilPurchase(ENV, "b1", "prep:year:launch", 0, "razorpay", d);
+  assert.equal(r1.ok, true); assert.equal(r1.emailed, true); assert.equal(r2.already, true);
+  assert.equal(sent.length, 1);
+  assert.deepEqual([sent[0].how, sent[0].plan, sent[0].amountPaise, sent[0].method, sent[0].ref], ["paid", "year", 149900, "razorpay", "rzp:order_1"]);
+  await fulfilPurchase(ENV, "b2", "prep:year", 0, "iap", Object.assign({}, s.deps, { ref: "iap:x", platform: "ios", days: 365 }));
+  assert.deepEqual([sent[1].method, sent[1].platform, sent[1].amountPaise], ["iap", "ios", 0]);
+});

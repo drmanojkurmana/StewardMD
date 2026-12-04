@@ -14,7 +14,8 @@
  * webhook deliveries of one payment cannot both extend or both pay the referral.
  * All IO is deps-injectable (fsGet / fsCommit / getUserClaims), same style as _entitlements.js. */
 import * as FS from "./_fbfirestore.js";
-import { getUserClaims } from "./_fbadmin.js";
+import { getUserClaims, lookupUserByUid } from "./_fbadmin.js";
+import { emailPrepConfirmation } from "./_email.js";
 import { cfgPrice, cfgFlag } from "./_billingcfg.js";
 import { normalizeSmdId, resolveOr404 } from "./_entitlements.js";
 
@@ -327,5 +328,24 @@ export async function adminPrep(env, seg, body, deps) {
   const r = await resolveOr404(env, body, deps); if (r.error) return { ok: false, error: r.error };
   if (seg === "prep-status") return { ok: true, uid: r.uid, prepPro: prepProView(await getPrepRecord(env, r.uid, deps), Date.now(), env) };
   if (seg === "prep-revoke") return revokePrepGrant(env, r.uid, { by: body && body.updatedBy }, deps);
-  return grantPrep(env, r.uid, { forever: body && body.forever === true, days: body && body.days, source: "admin", by: body && body.updatedBy, note: body && body.note }, deps);
+  const g = await grantPrep(env, r.uid, { forever: body && body.forever === true, days: body && body.days, source: "admin", by: body && body.updatedBy, note: body && body.note }, deps);
+  // The confirmation email goes out unless the owner unticks "Email them" (notify:false).
+  if (g && g.ok && !(body && body.notify === false)) {
+    const n = await notifyPrep(env, r.uid, { how: "admin", until: g.grant && g.grant.until, forever: !!(g.grant && g.grant.forever) }, deps);
+    g.emailed = !!(n && n.ok);
+  }
+  return g;
+}
+
+/* Send the PrepNucleus Pro confirmation (functions/_email.js emailPrepConfirmation) to the account's email.
+ * info: { how: "paid" | "admin" | "coupon", until, forever, plan, amountPaise, method, platform, ref, code }.
+ * Never throws: a failed email must never fail the purchase or the grant. */
+export async function notifyPrep(env, uid, info, deps) {
+  try {
+    const look = (deps && deps.lookupUser) || lookupUserByUid;
+    const u = await look(env, uid);
+    if (!u || !u.email) return { ok: false, reason: "no-email" };
+    const send = (deps && deps.sendPrepEmail) || emailPrepConfirmation;
+    return (await send(env, Object.assign({ email: u.email, name: u.name || "" }, info))) || { ok: false };
+  } catch (e) { return { ok: false }; }
 }

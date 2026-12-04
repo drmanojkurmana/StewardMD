@@ -2347,3 +2347,10 @@ coupon based access (coupon created in admin)".
   Pro paywall already does: App Store rule 3.1.1 bars unlocking content with the app's own codes. Owner grants are
   server-side and work on iOS. Free access shows "Given to you free of charge. Nothing to pay or cancel."
 - Tests: `test/prep-access.test.mjs`, `test/run-userctl-admin-ui.mjs`, `test/run-prep-pro-ui.mjs`.
+- **Confirmation email** (2026-12-04): `functions/_email.js prepEmailOpts / emailPrepConfirmation`, same Apple-style
+  shell as every StewardMD email plus a new `receipt()` rows block. Three versions: paid (receipt: plan, access until,
+  amount only when the payment carried it, method, date, reference), admin ("Given by The StewardMD team", Free),
+  code (the code, Free). Sent by `_prep_pro.js notifyPrep` from: `fulfilPurchase` (once per payment ref; webhook
+  replays send nothing), the admin grant (User control "Email them", ticked by default), the first redeem of a
+  PrepNucleus code. Greets by first name (students), never "Dr.". Store purchases do not promise the 7-day refund.
+  Preview: `/api/email-preview?kind=prep-paid|prep-store|prep-admin|prep-coupon` (owner). Needs `RESEND_API_KEY`.
