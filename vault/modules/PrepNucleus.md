@@ -107,7 +107,7 @@ was opt-in.
 - **One-time claim:** the pre-existing unowned store goes to the first account that signs in (`smd_prep_claimed`); a copy
   stays in `smd_prep_v1:legacy`. Later accounts start empty and get their progress from the server.
 - **Sync on by default** for a signed-in account (`PREP_SYNC.auto()`), unless the user switched it off for that uid on this
-  phone (`smd_prep_sync_v1.optout`). Needs the D1 `prep_sync` table (migration 0001) applied on the server.
+  phone (`smd_prep_sync_v1.optout`). The D1 `prep_sync` table exists on production (checked 2026-12-05).
 - **Flag:** `smd_prep_acct`, default ON, `"0"` = old behaviour (also stops auto sync). Reset: delete `smd_prep_owner`.
 - **Not scoped:** IndexedDB decks (already per uid via /api/prep/decks), device prefs (buddy, flags), Focus/Play data inside
   the store are scoped because they live in it. `onboard-v2.js` still writes the active store before PrepNucleus opens.
@@ -655,7 +655,7 @@ Owner checklist: [[plans/PrepNucleus-Phase4-OwnerChecklist]]. Cache token `prep8
 - **Sync (opt-in, off by default, needs sign-in):** `prep-sync.js` (`window.PREP_SYNC`: `status/enable/disable({wipe})/sync/onChange`),
   route `functions/api/prep/sync/[[path]].js` (GET/PUT/DELETE, base64 body because native `/api/*` goes through
   CapacitorHttp string bodies; 256 KB cap; `If-Match` + salt compare-and-set; DELETE returns 200 `{deleted}`), table
-  `prep_sync` in `PREP_ARENA_DB` (`prep-arena-worker/migrations/0001_prep_sync.sql`, NOT applied). Row key
+  `prep_sync` in `PREP_ARENA_DB` (`prep-arena-worker/migrations/0001_prep_sync.sql`, applied on production, checked 2026-12-05). Row key
   sha256("prep-sync|"+uid); the uid is never stored.
   Crypto: HKDF-SHA256(uid, per-user random server salt) -> AES-GCM-256, gzip (CompressionStream; raw-JSON flag fallback).
   Merge: `specialty-core.js review()` appends `[key, day, g, ts]` to `store.rl` only when the store has `rl` (sync on);
