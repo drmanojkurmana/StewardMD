@@ -1696,7 +1696,8 @@
       else if (G.PREP_PLAN && G.SMD_PREP_ONBOARD !== false && G.PREP_PLAN.needsOnboard(load())) {
         push(function () { G.PREP_PLAN.onboard(HOST); });
         // The particle story (onboard-story.js, flag smd_onboard_story) plays over it once; the plan steps wait underneath.
-        if (G.SMD_STORY && G.SMD_STORY.enabled() && !G.SMD_STORY.seen("prep")) G.SMD_STORY.play("prep");
+        // Not under the v2 first open (prep-ob2.js): its own welcome screen is the opener.
+        if (G.SMD_STORY && G.SMD_STORY.enabled() && !G.SMD_STORY.seen("prep") && !(G.PREP_OB2 && G.PREP_OB2.on())) G.SMD_STORY.play("prep");
       }
       else push(renderHome);
     }, function () { paint(bar("PrepNucleus", "", "close") + '<div class="pn-body"><p class="pn-err" role="alert">PrepNucleus did not load. Check the connection and try again.</p><button type="button" class="pn-btn" data-act="retry">Try again</button></div>'); });
