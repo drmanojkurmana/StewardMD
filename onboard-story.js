@@ -239,8 +239,6 @@
     "#smdStory .ss-in .ss-opt{opacity:1;transform:none}" +
     "#smdStory .ss-opt:active{transform:scale(.96)}#smdStory .ss-opt.on{background:#f5f3ee;color:#0b1016;border-color:#f5f3ee}" +
     "#smdStory .ss-cta{position:relative;overflow:hidden;min-height:58px;border:0;border-radius:18px;background:#f5f3ee;color:#0b1016;font:700 17px/1 " + F + ";opacity:0;transform:translateY(14px) scale(.98);transition:opacity .5s ease .5s,transform .7s cubic-bezier(.23,1,.32,1) .5s}" +
-    "#smdStory .ss-next{align-self:center;min-width:160px;min-height:54px;padding:0 28px;border:1px solid rgba(255,255,255,.22);border-radius:27px;background:rgba(255,255,255,.08);color:inherit;font:600 16px/1 " + F + ";opacity:0;transform:translateY(10px);transition:opacity .45s ease .35s,transform .6s cubic-bezier(.23,1,.32,1) .35s,background-color .2s ease}" +
-    "#smdStory .ss-in .ss-next{opacity:1;transform:none}#smdStory .ss-next:active{transform:scale(.96);background:rgba(255,255,255,.16)}" +
     "#smdStory .ss-in .ss-cta{opacity:1;transform:none}#smdStory .ss-cta:active{transform:scale(.97)}" +
     "#smdStory .ss-cta::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:ss-sheen 2.8s ease-in-out 1.4s infinite}" +
     "@keyframes ss-sheen{0%{left:-60%}45%,100%{left:130%}}" +
@@ -249,14 +247,13 @@
     // The onboarding opener: owner palette, no glow, no sheen, no frosted glass; the fifth option spans the row.
     "#smdStory.ss-ob2 .ss-glow,#smdStory.ss-ob2 .ss-cta::after{display:none}#smdStory.ss-ob2 .ss-opt{-webkit-backdrop-filter:none;backdrop-filter:none;background:#141414;border-color:rgba(255,255,255,.12)}" +
     "#smdStory.ss-ob2 .ss-opt:last-child:nth-child(odd){grid-column:1/-1}#smdStory.ss-ob2 .ss-opt.on{background:#f2f2f0;color:#0a0a0a}#smdStory.ss-ob2 :focus-visible{outline-color:#1f9e8a}" +
-    "#smdStory .ss-pair{display:flex;gap:10px}#smdStory .ss-pair button{flex:1 1 0;min-height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:600 15px/1.2 " + F + "}" +
-    "#smdStory .ss-pair button:active{transform:scale(.97)}#smdStory.ss-pairmode .ss-skip{display:none}" +
+    "#smdStory.ss-pairmode .ss-skip{display:none}" +
     // Light phone: the same black-and-white look, inverted.
     "#smdStory.ss-light{color:#141414}#smdStory.ss-light .ss-bars i{background:rgba(0,0,0,.14)}#smdStory.ss-light .ss-bars b{background:#141414}" +
     "#smdStory.ss-light .ss-l + .ss-l{color:rgba(20,20,20,.66)}#smdStory.ss-light .ss-l em{color:#075c50}#smdStory.ss-light .ss-src,#smdStory.ss-light .ss-hint{color:rgba(20,20,20,.5)}" +
-    "#smdStory.ss-light .ss-skip{background:rgba(0,0,0,.06)}#smdStory.ss-light .ss-next{border-color:rgba(0,0,0,.18);background:rgba(0,0,0,.04)}#smdStory.ss-light .ss-pair button{border-color:rgba(0,0,0,.16)}" +
+    "#smdStory.ss-light .ss-skip{background:rgba(0,0,0,.06)}" +
     "#smdStory.ss-light .ss-cta{background:#141414;color:#f6f5f2}#smdStory.ss-light :focus-visible{outline-color:#075c50}" +
-    "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-next,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
+    "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
 
   var S = null; // the running story
 
@@ -703,8 +700,6 @@
     if (sc.mascot && G.PREP_MASCOT && G.PREP_MASCOT.mount) html += '<div class="ss-mascot" aria-hidden="true"></div>';
     if (sc.ask) html += '<div class="ss-opts" role="group" aria-label="' + sc.lines[sc.lines.length - 1].replace(/<[^>]+>/g, "") + '">' + sc.ask.opts.map(function (o, j) { return '<button type="button" class="ss-opt" style="transition-delay:' + (delay + j * 60) + 'ms" data-ss="ans" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>";
     if (sc.cta) html += '<button type="button" class="ss-cta" data-ss="done">' + sc.cta + "</button>";
-    else if (!sc.ask) html += '<button type="button" class="ss-next" data-ss="next">Next</button>';
-    if (S.signin) html += '<div class="ss-pair"><button type="button" data-ss="skip">Skip</button><button type="button" data-ss="signin">Sign up or sign in</button></div>';
     bot.classList.remove("ss-in"); bot.innerHTML = html;
     G.requestAnimationFrame(function () { G.requestAnimationFrame(function () { if (S && S.i === i) bot.classList.add("ss-in"); }); });
     var ms = bot.querySelector(".ss-mascot");
@@ -761,7 +756,8 @@
     if (S.paused) { S.paused = false; S.el.classList.remove("paused"); holdResume(); return; }
     if (!d || d.moved > 14 || G.performance.now() - d.t > 600) return;
     if (e.target.closest && e.target.closest("button")) return;
-    // Owner, 2026-12-04: nothing advances on its own or on a stray tap; the field is for playing with the points.
+    // Owner, 2026-12-05: no Next button; a tap anywhere moves on (never on its own). Questions wait for an answer.
+    hap("light"); next();
   }
   function onKey(e) {
     if (!S) return;
@@ -791,9 +787,9 @@
     markSeen(s.track);
     s.el.classList.remove("ss-pairmode"); s.el.style.pointerEvents = "none";
     if (!skipped) hap("success");
-    // The story's dots carry on into whatever comes next (onboard-flow.js), so the overlay can go quickly.
+    // The story crumbles to dust (onboard-flow.js) over whatever comes next, so the overlay can go quickly.
     var F = G.SMD_FLOW, carried = false;
-    try { if (F && F.on && F.on() && !s.reduced) { var pc = (s.light && s.pal === "ink") ? PAL.paper : (PAL[s.pal] || PAL.night); F.release(s.P.map(function (p) { return [p.x, p.y, pc.c[p.c === 1 ? 1 : 0]]; }), pc.c[0]); carried = true; } } catch (e) {}
+    try { if (F && F.on && F.on() && !s.reduced) { if (F.releaseEl) F.releaseEl(s.el); var pc = (s.light && s.pal === "ink") ? PAL.paper : (PAL[s.pal] || PAL.night); F.release(s.P.map(function (p) { return [p.x, p.y, pc.c[p.c === 1 ? 1 : 0]]; }), pc.c[0]); carried = true; } } catch (e) {}
     if (carried) { s.el.style.transition = "opacity .18s ease"; s.el.style.opacity = "0"; G.setTimeout(function () { if (s.el.parentNode) s.el.parentNode.removeChild(s.el); }, 200); s.resolve({ done: !skipped, skipped: !!skipped, answers: s.answers, at: s.i }); return; }
     s.el.style.transition = "opacity .5s ease, transform .6s cubic-bezier(.23,1,.32,1)"; s.el.style.opacity = "0"; if (!s.reduced) s.el.style.transform = "scale(1.04)";
     G.setTimeout(function () { if (s.el.parentNode) s.el.parentNode.removeChild(s.el); }, s.reduced ? 0 : 520);
@@ -809,7 +805,7 @@
       if (!D.getElementById("smdStoryCss")) { var st = D.createElement("style"); st.id = "smdStoryCss"; st.textContent = CSS; D.head.appendChild(st); }
       var el = D.createElement("div"); el.id = "smdStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", track === "prep" ? "PrepNucleus introduction" : "StewardMD introduction"); el.className = "ss-" + track + (/^[psf]_/.test(track) ? " ss-ob2" : "");
       el.innerHTML = '<div class="ss-glow" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>' +
-        '<div class="ss-top"><div class="ss-bars" aria-hidden="true"></div><div class="ss-row"><p class="ss-hint" aria-hidden="true">Tap Next when you are ready.</p><button type="button" class="ss-skip" data-ss="skip">Skip</button></div></div>' +
+        '<div class="ss-top"><div class="ss-bars" aria-hidden="true"></div><div class="ss-row"><p class="ss-hint" aria-hidden="true">Tap anywhere to continue</p><button type="button" class="ss-skip" data-ss="skip">Skip</button></div></div>' +
         '<div class="ss-text" aria-live="polite"></div><div class="ss-fill"></div><div class="ss-bot"></div>';
       D.body.appendChild(el);
       var small = Math.min(G.innerWidth, G.innerHeight) < 360;

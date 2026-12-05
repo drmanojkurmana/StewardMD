@@ -1,4 +1,4 @@
-// onboard-flow.js: the dots-morph handover between the splash, poster and onboarding screens.
+// onboard-flow.js: a leaving screen crumbles to dust (owner 2026-12-05: "like half of the world disappears in Endgame").
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -47,11 +47,30 @@ test("the flow can be turned off and respects reduced motion", () => {
   assert.match(SRC, /prefers-reduced-motion/);
 });
 
-test("index.html loads onboard-flow.js and no longer ships the logo or antibiotic-statistics phases", () => {
+test("index.html loads onboard-flow.js and brings back the StewardMD intro logo; no antibiotic-statistics phase", () => {
   assert.match(HTML, /<script src="\/onboard-flow\.js\?v=[^"]+"><\/script>/);
-  assert.doesNotMatch(HTML, /id="ipPhase1"/);
+  assert.match(HTML, /id="ipPhase1"/);
+  assert.match(HTML, /class="ip-appname">Steward<span>MD<\/span>/);
   assert.doesNotMatch(HTML, /id="ipPhase2"/);
   assert.match(HTML, /id="ipPhase3"/);
+  assert.match(HTML, /#ipPhase1::after\{content:none\}/, "no hand-drawn pulse line under the logo");
+});
+
+test("dieAt: the dust goes mostly left to right, in pieces", () => {
+  const r = F.rng(9), cols = 40;
+  let left = 0, right = 0;
+  for (let i = 0; i < 400; i++) { left += F.dieAt(2, cols, r()); right += F.dieAt(37, cols, r()); }
+  assert.ok(left / 400 < 0.3 && right / 400 > 0.65, "left crumbles first");
+  for (let i = 0; i < 50; i++) { const v = F.dieAt(i % cols, cols, r()); assert.ok(v >= 0 && v <= 1); }
+  assert.notEqual(F.dieAt(5, cols, 0.1), F.dieAt(5, cols, 0.9), "same column, different moments");
+});
+
+test("no dot splash, no dots gathering into the next screen, nothing carried into the story", () => {
+  assert.doesNotMatch(SRC, /sbs-dots/);
+  assert.doesNotMatch(SRC, /function splash/);
+  assert.match(SRC, /function land\(\) \{ return false; \}/);
+  assert.match(SRC, /function take\(\) \{ return \[\]; \}/);
+  assert.match(SRC, /smd-dust-ghost/);
 });
 
 test("page-motion skips the flow stage and veil so taps do not ghost into them", () => {
@@ -61,4 +80,10 @@ test("page-motion skips the flow stage and veil so taps do not ghost into them",
 
 test("no em-dash in the flow source", () => {
   assert.doesNotMatch(SRC, /—/);
+});
+
+test("the first onboarding question reads \"Who are you?\" (owner 2026-12-05)", () => {
+  const V2 = fs.readFileSync(new URL("../onboard-v2.js", import.meta.url), "utf8");
+  assert.match(V2, /<h1 class="ob2-h">Who are you\?<\/h1>/);
+  assert.doesNotMatch(V2, /Who is using StewardMD\?/);
 });

@@ -1,16 +1,16 @@
 /* StewardMD onboarding flow (onboard-flow.js). window.SMD_FLOW. ES5, no dependencies.
-   Owner, 2026-12-05: "Doesnt feel like opening app to end of onboarding everything transitioning well. Its like just
-   cutoff from intro to storyboard." Chosen: dots morph between screens; one splash only, in the black story style
-   with the logo made of dots; the antibiotic resistance intro kept as it is.
+   Owner, 2026-12-05 (second pass): "Get back StewardMD loading intro back", "what the hell is that mixing", "It should
+   disappear from screen like half of the world disappears in Avengers Endgame".
+   So: no dot splash (the classic StewardMD splash and the intro logo are back), and no dots mixing into the next
+   screen. A screen that leaves turns to dust: it crumbles left to right in small pieces, each piece blows away up
+   and to the right and fades out. The next screen is already there underneath and is revealed as the dust goes.
 
-   One full-screen canvas above everything (pointer-events none) carries dots across a handover:
-     releaseEl(el)  the screen that is leaving turns into dots where its text and buttons were; they drift
-     land(el)       the dots in flight fly into the next screen's layout, and the screen fades in under them
-     take(n)        the story engine takes the dots in flight as its own particles (they become the first shape)
-     release(pts)   the story hands its particles back when it ends
-   Dots nobody lands fade out by themselves. Off with localStorage smd_ob_flow = "0", and under reduced motion
-   (every screen then simply appears, as before). Signed-in users never see any of this: no splash dots, no
-   onboarding. */
+     releaseEl(el)  the leaving screen dissolves into dust (a ghost copy crumbles while the caller removes the real one)
+     release(pts)   points (the story's particles) blow away as dust, left to right
+     land(el)       kept for callers; nothing gathers any more (no-op)
+     take(n)        kept for callers; nothing is carried into the story any more (returns [])
+   Off with localStorage smd_ob_flow = "0", and under reduced motion (every screen then simply appears, as before).
+   Signed-in users never see any of this. */
 (function (G) {
   "use strict";
   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
@@ -35,10 +35,14 @@
     for (var y = 0; y < h; y += step) for (var x = 0; x < w; x += step) if (data[(y * w + x) * 4 + 3] > 120) out.push([ox + x * sc, oy + y * sc]);
     return out;
   }
-  var PURE = { rng: rng, samplePts: samplePts, maskPts: maskPts };
+  // When a dust cell lets go, as a fraction of the dissolve: mostly left to right, with a random spread so the screen
+  // crumbles in pieces rather than wiping like a curtain.
+  function dieAt(col, cols, r) { return 0.6 * (cols > 1 ? col / (cols - 1) : 0) + 0.4 * r; }
+  var PURE = { rng: rng, samplePts: samplePts, maskPts: maskPts, dieAt: dieAt };
   if (NODE) { module.exports = PURE; return; }
 
   var D = G.document;
+  var DUR = 1150;      // how long a screen takes to crumble
   function reduced() { try { return !!(G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
   function on() {
     try { if (G.localStorage.getItem("smd_ob_flow") === "0") return false; } catch (e) {}
@@ -49,12 +53,19 @@
     if (b && b.className) return false;
     try { return !!(G.matchMedia && G.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; }
   }
+  function solid(c) { return c && c !== "transparent" && !/rgba\([^)]*,\s*0\)$/.test(c); }
   function colorOf(el) {
-    try { var c = G.getComputedStyle(el).color; if (c && c !== "rgba(0, 0, 0, 0)") return c; } catch (e) {}
+    try { var c = G.getComputedStyle(el).color; if (solid(c)) return c; } catch (e) {}
     return darkPhone() ? "#f2f2f0" : "#141414";
   }
+  function bgOf(el) {
+    for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+      try { var c = G.getComputedStyle(n).backgroundColor; if (solid(c)) return c; } catch (e) {}
+    }
+    return null;
+  }
 
-  /* ---------- the veil: one canvas, the dots in flight ---------- */
+  /* ---------- the veil: one canvas over everything, the dust in flight ---------- */
   var V = null;
   function veil() {
     if (V) return V;
@@ -86,27 +97,20 @@
       ctx.clearRect(0, 0, V.W, V.H);
       for (var i = 0; i < P.length; i++) {
         var p = P[i]; if (p.dead) continue;
-        var age = now - p.t0;
-        if (p.m === "drift") {            // leaving: a slow outward drift, upward, fading after a beat
-          p.vx *= Math.pow(0.965, dt); p.vy = p.vy * Math.pow(0.965, dt) - 0.035 * dt;
-          p.a = age < p.life * 0.45 ? 1 : Math.max(0, 1 - (age - p.life * 0.45) / (p.life * 0.55));
-          if (age > p.life) p.dead = true;
-        } else if (p.m === "home" || p.m === "hold") {   // arriving: a spring into the target, staggered
-          if (now >= p.at) { var k = 0.085 * dt, dmp = Math.pow(0.8, dt); p.vx = (p.vx + (p.tx - p.x) * k) * dmp; p.vy = (p.vy + (p.ty - p.y) * k) * dmp; }
-          else { p.vx *= 0.96; p.vy *= 0.96; }
-          if (p.m === "home") {
-            var near = Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) < 3;
-            if (near && !p.arr) p.arr = now;
-            p.a = p.arr ? Math.max(0, 1 - (now - p.arr) / 260) : 1;
-            if ((p.arr && now - p.arr > 260) || age > 1700) p.dead = true;
-          } else p.a = 1;
-        }
+        if (now < p.at) { live++; continue; }          // not yet: the piece is still part of the screen
+        var age = now - p.at;
+        // Dust: carried up and to the right on a wind that grows, with a little swirl; it thins out as it goes.
+        var gust = Math.min(1, age / 500);
+        p.vx += (0.05 + 0.05 * gust) * dt + Math.sin(p.j + age / 260) * 0.03 * dt;
+        p.vy += (-0.035 - 0.03 * gust) * dt + Math.cos(p.j + age / 310) * 0.025 * dt;
+        p.vx *= Math.pow(0.985, dt); p.vy *= Math.pow(0.985, dt);
         p.x += p.vx * dt; p.y += p.vy * dt;
-        if (p.dead || p.a <= 0) continue;
+        var f = age / p.life;
+        if (f >= 1) { p.dead = true; continue; }
         live++;
-        ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
-        var sz = p.s || 2, wob = p.m === "hold" ? 0.6 * Math.sin(t / 900 + p.j) : 0;
-        ctx.fillRect(p.x - sz / 2 + wob, p.y - sz / 2 - wob, sz, sz);
+        ctx.globalAlpha = p.a0 * (1 - f) * (1 - f * 0.3); ctx.fillStyle = p.c;
+        var sz = p.s * (1 - f * 0.55);
+        ctx.fillRect(p.x - sz / 2, p.y - sz / 2, sz, sz);
       }
       ctx.globalAlpha = 1;
       if (!live) { kill(); return; }
@@ -114,141 +118,139 @@
     }
     V.raf = G.requestAnimationFrame(tick);
   }
-  function alive() { if (!V) return []; return V.P.filter(function (p) { return !p.dead; }); }
+  function budget() { return Math.min(G.innerWidth, G.innerHeight) < 360 ? 1400 : Math.min(G.innerWidth, G.innerHeight) >= 700 ? 3200 : 2200; }
+  function grain(p, x, y, c, at, r, big) {
+    p.push({ x: x, y: y, vx: 0.2 + r() * 0.9, vy: -0.15 - r() * 0.7, at: at, life: 900 + r() * 700, c: c, a0: 0.55 + r() * 0.45, s: (big ? 1.6 : 1.1) + r() * (big ? 1.6 : 1.2), j: r() * 6.28 });
+  }
 
-  // Visible boxes of a screen: its headings, text, buttons and pictures (the shape a reader sees).
-  var SEL = "h1,h2,h3,h4,p,li,button,a,img,canvas,svg,input,label,.ob2-chip,.ob2-card,.k-card,.ip-stat-num,.ip-stat-label,.ip-amr-head,.ip-amr-desc,.ip-together";
-  function rectsOf(el) {
+  // Visible boxes of a screen with their ink colour: headings, text, buttons and pictures.
+  var SEL = "h1,h2,h3,h4,p,li,button,a,img,svg,input,label,.ob2-chip,.ob2-card,.k-card,.ip-appname,.ip-tagline-sub,.ip-quote,.ip-stat-num,.ip-stat-label";
+  function inkRects(el) {
     var out = [], W = G.innerWidth, H = G.innerHeight;
-    if (!el || !el.getBoundingClientRect) return out;
+    if (!el || !el.querySelectorAll) return out;
     var list = el.querySelectorAll(SEL);
-    for (var i = 0; i < list.length && out.length < 90; i++) {
-      var b = list[i].getBoundingClientRect();
+    for (var i = 0; i < list.length && out.length < 140; i++) {
+      var n = list[i], b = n.getBoundingClientRect();
       if (b.width < 4 || b.height < 4 || b.bottom < 0 || b.top > H || b.right < 0 || b.left > W) continue;
-      if (list[i].closest && list[i].closest("[hidden],.ip-hidden")) continue;
-      out.push({ x: Math.max(0, b.left), y: Math.max(0, b.top), w: Math.min(W, b.right) - Math.max(0, b.left), h: Math.min(H, b.bottom) - Math.max(0, b.top) });
+      if (n.closest && n.closest("[hidden],.ip-hidden")) continue;
+      var c = colorOf(n), bg = /^(BUTTON|A)$/.test(n.tagName) || /chip|card/.test(n.className || "") ? bgOf(n) : null;
+      out.push({ x: Math.max(0, b.left), y: Math.max(0, b.top), w: Math.min(W, b.right) - Math.max(0, b.left), h: Math.min(H, b.bottom) - Math.max(0, b.top), c: c, bg: bg });
     }
-    if (!out.length) { var r = el.getBoundingClientRect(); if (r.width > 0 && r.height > 0) out.push({ x: r.left + r.width * 0.2, y: r.top + r.height * 0.3, w: r.width * 0.6, h: r.height * 0.4 }); }
     return out;
   }
-  function budget() { return Math.min(G.innerWidth, G.innerHeight) < 360 ? 520 : 820; }
+
+  /* ---------- the ghost: a still copy of the leaving screen that crumbles ---------- */
+  // The copy sits where the screen was, wrapped in bare copies of its ancestors so the screen's own CSS still applies.
+  // Its animations are frozen at their current values (a copy would otherwise replay its entrance).
+  function freeze(src, dst) {
+    var a = [src], b = [dst];
+    if (src.querySelectorAll) { a = a.concat([].slice.call(src.querySelectorAll("*"), 0, 900)); b = b.concat([].slice.call(dst.querySelectorAll("*"), 0, 900)); }
+    for (var i = 0; i < a.length && i < b.length; i++) {
+      try {
+        var cs = G.getComputedStyle(a[i]);
+        b[i].style.setProperty("animation", "none", "important"); b[i].style.setProperty("transition", "none", "important");
+        b[i].style.setProperty("opacity", cs.opacity, "important");
+        if (cs.transform && cs.transform !== "none") b[i].style.setProperty("transform", cs.transform, "important");
+        if (a[i].tagName === "CANVAS" && a[i].width && a[i].height) { try { b[i].getContext("2d").drawImage(a[i], 0, 0); } catch (e) {} }
+      } catch (e) {}
+    }
+  }
+  function ghostOf(el) {
+    var copy = el.cloneNode(true); freeze(el, copy);
+    var top = copy;
+    for (var n = el.parentElement; n && n !== D.body && n !== D.documentElement; n = n.parentElement) {
+      var w = n.cloneNode(false); freeze(n, w); w.appendChild(top); top = w;
+    }
+    var g = D.createElement("div"); g.className = "smd-dust-ghost"; g.setAttribute("aria-hidden", "true"); g.setAttribute("data-no-motion", ""); g.setAttribute("inert", "");
+    g.appendChild(top);
+    return g;
+  }
+  // The ghost's mask: a coarse grid of cells, each cell let go at its own moment (dieAt). Drawn on a small canvas
+  // and set as the mask image a few times a second, so the screen crumbles in pieces.
+  function crumble(g, cells, t0) {
+    var cols = cells.cols, rows = cells.rows, mc = D.createElement("canvas"); mc.width = cols; mc.height = rows;
+    var mx = mc.getContext("2d"), lastN = -1;
+    function paint() {
+      if (!g.parentNode) return;
+      var f = (G.performance.now() - t0) / DUR, n = 0;
+      mx.clearRect(0, 0, cols, rows); mx.fillStyle = "#000";
+      for (var i = 0; i < cells.die.length; i++) if (cells.die[i] > f) { mx.fillRect(i % cols, (i / cols) | 0, 1, 1); n++; }
+      if (n !== lastN) {
+        lastN = n;
+        var u = "url(" + mc.toDataURL() + ")";
+        g.style.webkitMaskImage = u; g.style.maskImage = u;
+      }
+      if (f >= 1 || !n) { if (g.parentNode) g.parentNode.removeChild(g); return; }
+      G.setTimeout(paint, 40);
+    }
+    paint();
+  }
 
   /* ---------- API ---------- */
-  // Dots in flight from given points: [[x, y], ...]; they drift and fade unless something lands them.
+  // Points (the story's particles: [x, y, colour]) blow away as dust, left to right.
   function release(pts, color, o) {
     if (!on() || !pts || !pts.length || !D.body) return;
-    var v = veil(), r = rng(pts.length + 3), now = G.performance.now(), life = (o && o.life) || 1150, c = color || (darkPhone() ? "#f2f2f0" : "#141414");
+    var v = veil(), r = rng(pts.length + 3), now = G.performance.now(), c = color || (darkPhone() ? "#f2f2f0" : "#141414"), W = G.innerWidth || 1;
     var step = Math.max(1, Math.ceil(pts.length / budget()));
     for (var i = 0; i < pts.length; i += step) {
-      var a = r() * 6.283, sp = 0.4 + r() * 1.4;
-      v.P.push({ x: pts[i][0], y: pts[i][1], vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.6, m: "drift", t0: now, life: life * (0.8 + r() * 0.4), c: pts[i][2] || c, a: 1, s: 2, j: r() * 6.28 });
+      var x = pts[i][0], y = pts[i][1];
+      grain(v.P, x, y, pts[i][2] || c, now + DUR * dieAt(Math.max(0, Math.min(1, x / W)) * 100, 101, r()), r, true);
     }
     loop();
   }
-  // The leaving screen, as dots where it was. The caller hides or removes the element.
-  function releaseEl(el, o) {
-    if (!on() || !el) return;
-    var pts = samplePts(rectsOf(el), budget(), 11), c = colorOf(el.querySelector("h1,h2,.ip-amr-head,p") || el);
-    release(pts, c, o);
-  }
-  // The arriving screen: the dots in flight fly into its layout; it fades in under them.
-  function land(el) {
-    if (!on() || !el || !V) return false;
-    var P = alive().filter(function (p) { return p.m === "drift" || p.m === "hold"; });
-    if (!P.length) return false;
-    var tg = samplePts(rectsOf(el), P.length, 23), now = G.performance.now(), r = rng(P.length), c = colorOf(el.querySelector("h1,h2,.ip-amr-head") || el);
-    if (!tg.length) return false;
-    for (var i = 0; i < P.length; i++) {
-      var t = tg[i % tg.length], p = P[i];
-      p.m = "home"; p.tx = t[0]; p.ty = t[1]; p.at = now + r() * 220; p.t0 = now; p.arr = 0; p.c = c;
+  // The leaving screen turns to dust. The caller may hide or remove the real element straight away.
+  function releaseEl(el) {
+    if (!on() || !el || !D.body || !el.getBoundingClientRect) return false;
+    var W = G.innerWidth, H = G.innerHeight;
+    if (!W || !H) return false;
+    var cell = Math.max(10, Math.round(Math.min(W, H) / 40)), cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+    var r = rng(cols * 31 + rows), die = new Array(cols * rows), i;
+    for (i = 0; i < die.length; i++) die[i] = dieAt(i % cols, cols, r());
+    var g;
+    try { g = ghostOf(el); D.body.appendChild(g); } catch (e) { g = null; }
+    var now = G.performance.now(), v = veil(), rects = inkRects(el), bg = bgOf(el), n = budget();
+    // Ink dust: every text, button and picture crumbles in its own colour.
+    var pts = samplePts(rects, Math.round(n * (bg ? 0.75 : 1)), 11);
+    for (i = 0; i < pts.length; i++) {
+      var p = pts[i], k = Math.min(cols - 1, (p[0] / cell) | 0) + Math.min(rows - 1, (p[1] / cell) | 0) * cols, rc = null;
+      for (var j = 0; j < rects.length; j++) { var R = rects[j]; if (p[0] >= R.x && p[0] <= R.x + R.w && p[1] >= R.y && p[1] <= R.y + R.h) { rc = R; if (R.c) break; } }
+      var ink = rc ? (rc.bg && r() < 0.6 ? rc.bg : rc.c) : colorOf(el);
+      grain(v.P, p[0], p[1], ink, now + DUR * die[k], r, true);
     }
-    try {
-      el.style.transition = "none"; el.style.opacity = "0";
-      void el.offsetWidth;
-      el.style.transition = "opacity .45s cubic-bezier(.23,1,.32,1) .3s"; el.style.opacity = "1";
-      G.setTimeout(function () { el.style.transition = ""; el.style.opacity = ""; }, 820);
-    } catch (e) {}
+    // Background dust: a full screen with its own backdrop crumbles too, thinner.
+    if (bg) {
+      var bn = Math.round(n * 0.25);
+      for (i = 0; i < bn; i++) {
+        var x = r() * W, y = r() * H, kk = Math.min(cols - 1, (x / cell) | 0) + Math.min(rows - 1, (y / cell) | 0) * cols;
+        grain(v.P, x, y, bg, now + DUR * die[kk], r, false);
+      }
+    }
+    if (g) crumble(g, { cols: cols, rows: rows, die: die }, now);
     loop();
     return true;
   }
-  // The story takes the dots in flight as its first particles.
-  function take(n) {
-    var P = alive().filter(function (p) { return p.m === "drift"; }), out = [];
-    for (var i = 0; i < P.length && out.length < n; i++) { out.push([P[i].x, P[i].y]); P[i].dead = true; }
-    return out;
-  }
+  // Kept for the screens that call them: nothing gathers into the next screen and nothing is carried into the story.
+  function land() { return false; }
+  function take() { return []; }
 
   /* The stage: one plain backdrop in the story colour behind every onboarding screen, so nothing of the page
      underneath (the landing, Home) shows while one screen hands over to the next. Off fades it out. */
-  function stage(show, from) {
+  function stage(show) {
     var st = D.getElementById("smdFlowStage");
     if (!show) { if (st) { st.classList.remove("on"); G.setTimeout(function () { if (st.parentNode && !st.classList.contains("on")) st.parentNode.removeChild(st); }, 420); } return; }
     if (!D.body) return;
     if (!st) { st = D.createElement("div"); st.id = "smdFlowStage"; st.setAttribute("aria-hidden", "true"); st.setAttribute("data-no-motion", ""); D.body.appendChild(st); void st.offsetWidth; }
     st.classList.toggle("light", !darkPhone());
-    if (from === "teal") {     // opaque at once, in the splash teal, so the hand-off from the splash is seamless
-      st.style.transition = "none"; st.classList.add("teal", "on"); void st.offsetWidth; st.style.transition = "";
-      G.requestAnimationFrame(function () { G.requestAnimationFrame(function () { st.classList.remove("teal"); }); });
-    } else st.classList.add("on");
+    st.classList.add("on");
   }
 
-  /* ---------- the splash: the logo, made of dots (guests only) ---------- */
-  var SPLASH = { pts: null };
-  function splash() {
-    var s = D.getElementById("smdBootSplash");
-    if (!s || !on() || G.__smdBootPersonal) return;
-    try { if (G.localStorage.getItem("stewardmd_account")) return; } catch (e) {}
-    var dark = (function () { try { return !!(G.matchMedia && G.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return true; } })();
-    s.classList.add("sbs-dots");   // the brand's dark teal in both themes (owner, 2026-12-05); it fades into the story colour later
-    var stage = s.querySelector(".sbs-logo-stage"); if (!stage) return;
-    var img = new G.Image();
-    img.onload = function () {
-      if (!s.parentNode || s.classList.contains("sbs-hide")) return;
-      var w = 120, h = Math.round(120 * img.height / img.width) || 120, c = D.createElement("canvas"); c.width = w; c.height = h;
-      var x = c.getContext("2d"); x.drawImage(img, 0, 0, w, h);
-      var data; try { data = x.getImageData(0, 0, w, h).data; } catch (e) { return; }
-      var go = function () {
-        if (!s.parentNode || s.classList.contains("sbs-hide")) return;
-        var b = stage.getBoundingClientRect(), tg = maskPts(data, w, h, b.left + b.width / 2, b.top + b.height / 2, b.width, 2);
-        if (!tg.length) return;
-        var v = veil(), r = rng(5), now = G.performance.now(), ink = "#f2f2f0", acc = "#5fd6c3";
-        var step = Math.max(1, Math.ceil(tg.length / 900));
-        for (var i = 0; i < tg.length; i += step) {
-          v.P.push({ x: r() * v.W, y: r() * v.H, vx: 0, vy: 0, tx: tg[i][0], ty: tg[i][1], m: "hold", at: now + Math.hypot(tg[i][0] - v.W / 2, tg[i][1] - v.H / 2) * 1.2 + r() * 160, t0: now, c: i % 9 === 0 ? acc : ink, a: 1, s: 2, j: r() * 6.28 });
-        }
-        s.classList.add("sbs-dots-on");
-        loop();
-      };
-      // Start when the splash is on screen (the native launch surface hands off with .sbs-visible).
-      var n = 0; (function wait() { if (s.classList.contains("sbs-visible") || ++n > 8) go(); else G.setTimeout(wait, 60); })();
-    };
-    img.src = "/logo.png";
-    // The splash lifts (faded or removed): the logo's dots let go, for the intro to catch.
-    var iv = G.setInterval(function () {
-      if (s.parentNode && !s.classList.contains("sbs-hide")) return;
-      G.clearInterval(iv);
-      alive().forEach(function (p) { if (p.m === "hold") { var a = Math.random() * 6.283, sp = 0.6 + Math.random() * 1.6; p.m = "drift"; p.t0 = G.performance.now(); p.life = 1300; p.vx = Math.cos(a) * sp; p.vy = Math.sin(a) * sp; } });
-    }, 50);
-  }
-  var TEAL = "radial-gradient(125% 90% at 50% 18%,#0d5049 0%,#08302b 55%,#061f1c 100%)";
-  var CSS = "#smdBootSplash.sbs-dots{background:" + TEAL + "!important}" +
-    "#smdBootSplash.sbs-dots::before{display:none!important}" +
-    "#smdBootSplash.sbs-dots .sbs-logo-stage{width:150px;height:150px}" +
-    "#smdBootSplash.sbs-dots .sbs-logo-stage>*{display:none!important}" +
-    "#smdBootSplash.sbs-dots .sbs-bar,#smdBootSplash.sbs-dots .sbs-tag{display:none!important}" +
-    "#smdBootSplash.sbs-dots .sbs-word{color:#f2f2f0;opacity:0;transform:translateY(6px);transition:opacity .5s ease .9s,transform .6s cubic-bezier(.23,1,.32,1) .9s}" +
-    "#smdBootSplash.sbs-dots .sbs-word span{color:#5fd6c3}" +
-    "#smdBootSplash.sbs-dots.sbs-dots-on .sbs-word{opacity:1;transform:none}" +
-    "#smdBootSplash.sbs-dots .sbs-by{color:rgba(242,242,240,.6)}" +
-    "#smdBootSplash.sbs-dots .sbs-maik-light{display:none!important}#smdBootSplash.sbs-dots .sbs-maik-dark{display:block!important}" +
-    "#introPoster.ip-out{pointer-events:none}" +
+  var CSS = "#introPoster.ip-out{pointer-events:none}" +
     "#smdFlowStage{position:fixed;inset:0;z-index:2147481900;background:#0a0a0a;opacity:0;transition:opacity .35s ease;pointer-events:none}" +
     "#smdFlowStage.light{background:#f6f5f2}#smdFlowStage.on{opacity:1;pointer-events:auto}" +
-    // From the splash: the stage starts in the splash teal and fades into the story colour (white or black).
-    "#smdFlowStage::before{content:'';position:absolute;inset:0;background:" + TEAL + ";opacity:0;transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}" +
-    "#smdFlowStage.teal::before{opacity:1;transition:none}";
+    ".smd-dust-ghost{position:fixed;inset:0;z-index:2147483500;pointer-events:none;overflow:hidden;" +
+    "-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}" +
+    ".smd-dust-ghost>*{pointer-events:none!important}";
   if (D && D.head && !D.getElementById("smdFlowCss")) { var st = D.createElement("style"); st.id = "smdFlowCss"; st.textContent = CSS; D.head.appendChild(st); }
-  try { splash(); } catch (e) {}
 
   G.SMD_FLOW = { on: on, stage: stage, release: release, releaseEl: releaseEl, land: land, take: take, _pure: PURE, _veil: function () { return V; } };
 })(typeof window !== "undefined" ? window : this);
