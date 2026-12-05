@@ -195,6 +195,9 @@ done
 [ -d kb/ai ] && cp -R kb/ai/. "$WWW/kb/ai/"
 # Interactive pathway pages the KB reader opens in a frame (algorithms[].page)
 [ -d kb/pathways ] && mkdir -p "$WWW/kb/pathways" && cp kb/pathways/*.html kb/pathways/pathway-theme.css kb/pathways/pathway-fit.js "$WWW/kb/pathways/"
+# Each page repeats the same ~145 KB runtime: move those blocks into kb/pathways/_shared/ (420 -> 87 MB, pages
+# unchanged; test/run-pathways-share-ui.mjs). SMD_PATHWAYS_SHARE=0 ships them inline as before.
+if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node tools/pathways-share.mjs "$WWW/kb/pathways"; fi
 # Schema v2 disease tables and flowcharts: 64 on-demand buckets (kb/tools/build-kb-v2.mjs), read by kb-v2-loader.js.
 [ -d kb/dist/v2 ] && mkdir -p "$WWW/kb/dist/v2" && cp kb/dist/v2/*.json "$WWW/kb/dist/v2/"
 # Image Library index (tools/build-image-library.mjs): one small JSON per system, lazy loaded by image-library.js.
