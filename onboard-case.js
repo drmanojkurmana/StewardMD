@@ -120,7 +120,7 @@
     // Owner 2026-12-05: the dose result is a plain dark block with bold white text; no tinted fill, no accent
     // border, no glow.
     ".k-dose .k-hl{margin:0 -4px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.38)}" +
-    ".k-dose .k-hl .k-say{font-size:1.125rem;color:#fff}.k-dose .k-hl .k-say b{font-weight:800;color:#fff}.k-dose .k-hl .k-mut{color:rgba(255,255,255,.72)}" +
+    ".k-dose .k-hl .k-say{font-size:1.125rem;color:#fff}.k-dose .k-hl .k-say b{font-weight:800;color:#fff}.k-dose .k-hl .k-red{color:#d12f2f}.k-dose .k-hl .k-mut{color:rgba(255,255,255,.72)}" +
     "body:not(.dark):not(.v3-dark) #smdCase .k-dose .k-hl{background:#141414}" +
     ".k-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px 20px;max-width:560px;width:100%;margin:0 auto}" +
     ".k-chap{font:600 .8125rem/1.3 " + F + ";color:var(--k-acc);margin:10px 0 8px}" +
@@ -294,12 +294,17 @@
     } catch (e) { return null; }
   }
   function bandClass(bd) { return { "Normal": "b1", "Mild impairment": "b2", "Moderate impairment": "b3", "Severe impairment": "b4", "Kidney failure / ESRD": "b5" }[bd] || "b1"; }
+  // Owner 2026-12-05: the amount and the interval in dark red, the rest bold white.
+  function redDose(h) {
+    return String(h).replace(/\d+(?:\.\d+)?\s*(?:mg\/kg|mcg|mg|g|units?|IU)\b/g, '<span class="k-red">$&</span>')
+      .replace(/\d+(?:\s*(?:-|to)\s*\d+)?\s*(?:hours?|hrs?|h)\b/g, '<span class="k-red">$&</span>');
+  }
   function doseHtml() {
     var d = drugById(S.drug) || DRUGS[1], cc = crcl(PATIENT.age, PATIENT.wt, S.scr, true);
     if (trainee()) return '<p class="k-say">Most antibiotics clear through the kidney. As CrCl falls, many need a smaller or less frequent dose.</p><p class="k-mut" style="margin:6px 0 0">Dose tools open once you are registered. The calculation is yours to learn now.</p>';
     var r = doseFor(d, cc);
     if (r && r.noChange) return '<div class="k-hl"><p class="k-say">' + esc(d.label) + ': <b>no renal adjustment at this CrCl.</b></p></div><p class="k-mut" style="margin:8px 0 0">From the verified dose table in the app.</p>';
-    if (r && r.dose) return '<div class="k-hl"><p class="k-say">' + esc(d.label) + ': <b>' + esc(r.dose) + '</b></p>' + (r.note ? '<p class="k-mut" style="margin:6px 0 0">' + esc(r.note) + '</p>' : "") + '</div><p class="k-mut" style="margin:8px 0 0">From the verified dose table in the app. Check before you write.</p>';
+    if (r && r.dose) return '<div class="k-hl"><p class="k-say">' + esc(d.label) + ': <b>' + redDose(esc(r.dose)) + '</b></p>' + (r.note ? '<p class="k-mut" style="margin:6px 0 0">' + esc(r.note) + '</p>' : "") + '</div><p class="k-mut" style="margin:8px 0 0">From the verified dose table in the app. Check before you write.</p>';
     return '<div class="k-hl"><p class="k-say">The dose tool shows ' + esc(d.label) + "'s renal guidance for this CrCl, with its source.</p></div>";
   }
   function beatDose() {
