@@ -5,6 +5,24 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-05 · Onboarding, second pass: StewardMD intro back, dust handover, teal everywhere, tap to advance
+**Decision.** Supersedes most of "moves as one piece" below. The classic StewardMD boot splash is back for guests (no
+dot-logo splash) and the intro poster opens with its StewardMD logo phase again (4 s), then the credit card (4 s); the
+hand-drawn pulse line under the logo is gone. Nothing mixes between screens: `SMD_FLOW.releaseEl` lays a frozen copy of
+the leaving screen (`.smd-dust-ghost`, ids kept so its CSS applies) over the next one and crumbles it left to right in
+pieces (`dieAt`), each piece blowing up and right as dust on the veil; `land` and `take` are no-ops. Every onboarding
+screen (who are you, story, demos, case, stage) sits on the intro poster's teal gradient with light ink, light phone or
+dark (`html.smd-ob-teal`, flag `smd_ob_teal`). Story: no Next, no Skip / "Sign up or sign in" pair; a tap anywhere moves
+on (questions wait for an answer); hint "Tap anywhere to continue". Sign in is one liquid-glass pill top right
+(`#smdOb2Pre`) on every pre-sign-in screen, toolkit and Pro included. The first question reads "Who are you?".
+**Why.** Owner: "Get back StewardMD loading intro", "what the hell is that mixing", "disappear like half of the world
+in Avengers Endgame", Skip "bad", Next "remove", Sign in "liquid glass", "Remove that hand written", then "if teal
+background and white not mixing use the same gradient for storyboard too" and "Cool, mixing well, use this".
+**Trade-off.** For about 1.2 s a ghost copy with the same id as the screen exists (inert, aria-hidden); tests that look
+for a screen must skip `.smd-dust-ghost`. Up to 3200 dust grains on iPad.
+**Status.** `smd_ob_flow = "0"` turns the dust off, `smd_ob_teal = "0"` brings back the white / black screens. Branch
+`claude/onboard-snap-*`; reaches phones by OTA when the owner says.
+
 ## 2026-12-05 · PrepNucleus first open is the owner's mobile prototype, in PrepNucleus colours
 **Decision.** New `prep-ob2.js` replaces the four-step plan onboarding on the first PrepNucleus open, built screen for
 screen from the owner's mobile prototype (hook + who are you, specialty, group + SS target, pains, 5/10/20 minutes, plan

@@ -204,7 +204,14 @@
     // The same look on a light phone (owner, 2026-12-04: "old version without colors but light and dark backgrounds").
     paper: { bg: "#f6f5f2", glow: "rgba(0,0,0,0)", c: ["#141414", "#075c50", "#d6d3cc"] }
   };
-  function palOf(name) { return (S && S.light && name === "ink") ? PAL.paper : (PAL[name] || PAL.night); }
+  // Teal onboarding (onboard-flow.js): no light green (owner 2026-12-05); the accent dots and words go white.
+  var GREENS = /^#(4fd1bf|1f9e8a|42cdb5|3fc7b3|5fd6c3)$/i;
+  function palOf(name) {
+    var p = (S && S.light && name === "ink") ? PAL.paper : (PAL[name] || PAL.night);
+    if (D.documentElement.classList.contains("smd-ob-teal") && GREENS.test(p.c[1])) return { bg: p.bg, glow: "rgba(255,255,255,.06)", c: [p.c[0], "#ffffff", p.c[2]] };
+    if (D.documentElement.classList.contains("smd-ob-teal") && /209,191/.test(p.glow)) return { bg: p.bg, glow: "rgba(255,255,255,.06)", c: p.c };
+    return p;
+  }
 
   var F = "-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif";
   var CSS = "#smdStory{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;color:#f5f3ee;background:#0b1016;transition:background-color .9s ease;font-family:" + F + ";-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;overflow:hidden}" +
