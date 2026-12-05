@@ -5,6 +5,31 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-05 · Startup without the white gap; onboarding until sign-in; case top row
+- **Native splash lifts at first paint.** `index.html`'s boot script hides the Capacitor SplashScreen as soon as
+  `#smdBootSplash` has painted (two rAFs), and queues the logo haptics there. Before, only `native-bridge.js` (deferred,
+  runs after the whole page parses) did it, which left about 1.3 s of plain white on the phone. `native-bridge.js`
+  skips when `window.__smdNativeHandoff` is set.
+- **Early teal cover** (`#smdFlowCover`, onboard-flow.js, z 799) while the pre-sign-in onboarding is due, so Home and
+  the sign-in sheet never flash between the splash and "Who are you?". Removed by `SMD_FLOW.uncover()`.
+- **Onboarding shows on every open until someone is signed in** (owner: "Storyboard should show up till sign in was
+  done"). `smd_ob2_pre_done` is now sessionStorage (one run). localStorage `"keep"` is the only lasting opt-out (test
+  harnesses); the old `"1"` from v902 is dropped on load.
+- **Case and demos top row:** "<" chevron at the top left (later beats only), no Skip; Escape still leaves. The row
+  shares the line with the Sign in pill.
+- **Dose result:** a plain dark block, bold white text. No tinted fill, accent border or glow (owner: no "vibe coded"
+  highlighting).
+- **Teal theme fixes:** the main button and "Your pick" tag use real dark ink (they used the transparent bg token and
+  went blank); the specialty sheet is a solid panel.
+- **iPad Knowledge Base:** the Image Library card and Specialties start level with the search.
+- **Every tool story ends in a playable example** (owner: "Every storyboard should have a wow example ... order of
+  storys should be in order of wow factor"; scope chosen: top 12 tools first). Antibiogram plays the 3 AM case;
+  `onboard-demos.js` adds `t_interactions, t_codeblue, t_dictate, t_electrolytes, t_insulin, t_dosecalc, t_calculators,
+  t_drugmenu, t_pglog, t_icdsearch, t_followcare`. The toolkit keeps the persona's tool choice and first tool, then
+  orders the rest by `SMD_PERSONA.WOW` (tools with an example first, labelled "Try it"). Each clinical figure carries a
+  source line. Text must not start with "Loading/Fetching/Syncing/Preparing" or skeletons.js turns it into a placeholder.
+  The other 77 tool stories still end without an example (next batches).
+
 ## 2026-12-05 · Onboarding, second pass: StewardMD intro back, dust handover, teal everywhere, tap to advance
 **Decision.** Supersedes most of "moves as one piece" below. The classic StewardMD boot splash is back for guests (no
 dot-logo splash) and the intro poster opens with its StewardMD logo phase again (4 s), then the credit card (4 s); the

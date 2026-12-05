@@ -270,12 +270,21 @@
     try { if (G.SMD_HOME_TOOLS) { open = {}; G.SMD_HOME_TOOLS().forEach(function (t) { open[t.act] = 1; }); } } catch (e) { open = null; }
     return p.tools.map(toolMeta).filter(function (m) { return m && (!open || open[m.act]); });
   }
+  /* Owner 2026-12-05: "order of storys should be in order of wow factor". The persona still picks which tools show
+     (and the first one); the rest are ordered by how striking their playable example is, then the ones with only a
+     story, in the persona's order. */
+  var WOW = ["antibiogram", "interactions", "codeblue", "dictate", "electrolytes", "insulin", "dosecalc", "calculators", "drugmenu", "pglog", "icdsearch", "followcare"];
+  function hasExample(a) { try { return a === "antibiogram" ? !!(G.SMD_CASE && G.SMD_CASE.play) : !!(G.SMD_DEMOS && G.SMD_DEMOS.has && G.SMD_DEMOS.has("t_" + a)); } catch (e) { return false; } }
+  function wowOrder(list) {
+    return list.map(function (t, i) { var w = hasExample(t.act) ? WOW.indexOf(t.act) : -1; return { t: t, k: w > -1 ? w : 100 + i }; })
+      .sort(function (a, b) { return a.k - b.k; }).map(function (x) { return x.t; });
+  }
   function toolkitHtml(p) {
     var ts = availableTools(p); if (!ts.length) return "";
-    var hero = ts[0], rest = ts.slice(1, 7), T = tales();
+    var hero = ts[0], rest = wowOrder(ts.slice(1, 7)), T = tales();
     // Every tool has its own story (owner, 2026-12-04): a tool with one plays it from here.
     var has = function (a) { return !!(T && T.FEATURE[a]); };
-    var pill = function (a) { return has(a) ? '<span class="obp-play" aria-hidden="true">' + PLAY + 'Story</span>' : ""; };
+    var pill = function (a) { return has(a) ? '<span class="obp-play" aria-hidden="true">' + PLAY + (hasExample(a) ? "Try it" : "Story") + '</span>' : ""; };
     var tag = function (t, cls, inner) { return has(t.act) ? '<button type="button" class="' + cls + '" data-a="ptool" data-v="' + esc(t.act) + '" aria-label="' + esc(t.tt) + ': watch its story">' + inner + '</button>' : '<div class="' + cls + '">' + inner + '</div>'; };
     return '<div class="obp-deal">' +
       tag(hero, "obp-hero", '<div class="rk">Your first tool</div><div class="ic">' + icon(hero.ic) + '</div><b>' + esc(hero.tt) + '</b><span class="s">' + esc(hero.sub) + '</span>' + pill(hero.act)).replace('class="obp-hero"', 'class="obp-hero" style="--i:0"') +
@@ -312,7 +321,7 @@
     };
     try { if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { G.setTimeout(run, 50); }); else G.setTimeout(run, 400); } catch (e) {}
   }
-  G.SMD_PERSONA = { fixIcons: fixIcons, css: css, rolesHtml: rolesHtml, specsHtml: specsHtml, toolkitHtml: toolkitHtml, proHtml: proHtml, availableTools: availableTools,
+  G.SMD_PERSONA = { WOW: WOW, hasExample: hasExample, wowOrder: wowOrder, fixIcons: fixIcons, css: css, rolesHtml: rolesHtml, specsHtml: specsHtml, toolkitHtml: toolkitHtml, proHtml: proHtml, availableTools: availableTools,
     pinTools: pinTools, reduced: reduced, _pure: PURE };
   for (var k in PURE) if (Object.prototype.hasOwnProperty.call(PURE, k)) G.SMD_PERSONA[k] = PURE[k];
 })(typeof window !== "undefined" ? window : this);

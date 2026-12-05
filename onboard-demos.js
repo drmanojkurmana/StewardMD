@@ -85,7 +85,6 @@
     "position:fixed;inset:0;z-index:2147482050;background:var(--k-bg);color:var(--k-ink);display:flex;flex-direction:column;font:400 1rem/1.45 " + F + ";-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
     "#smdDemo *{box-sizing:border-box}#smdDemo button{font-family:inherit;color:var(--k-ink)}#smdDemo :focus-visible{outline:2px solid var(--k-acc);outline-offset:2px}" +
     "#smdDemo .k-btn{color:var(--k-bg)}#smdDemo .k-btn.acc{background:var(--k-acc);color:var(--k-acc-ink)}#smdDemo .k-link{color:var(--k-mut)}" +
-    "html.smd-ob2pre #smdDemo .k-top{padding-top:calc(env(safe-area-inset-top,0px) + 60px)}" +
     // Choices: one tap answers; the right one turns teal, a wrong pick amber, the rest step back.
     ".d-opts{display:flex;flex-direction:column;gap:10px}" +
     ".d-opt{position:relative;min-height:60px;padding:12px 16px 12px 50px;border-radius:18px;border:1.5px solid var(--k-line);background:var(--k-s1);text-align:left;cursor:pointer;font-weight:600;font-size:1rem;line-height:1.3;transition:transform .14s ease,border-color .2s ease,background-color .2s ease,opacity .25s ease}" +
@@ -154,6 +153,14 @@
     ".d-sms{margin-top:14px;align-self:flex-start;max-width:86%;background:#1f3a35;color:#e6f4f1;border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:.9375rem;text-wrap:pretty;animation:d-rv .45s var(--k-ease) both}" +
     ".d-sms small{display:block;font-size:.6875rem;color:rgba(230,244,241,.6);margin-bottom:4px}" +
     ".d-toast{margin-top:12px;font-weight:600;color:var(--k-acc);display:flex;align-items:center;gap:8px;animation:d-rv .4s var(--k-ease) both}" +
+    // Tool demos: a plain dark result block (bold white, figures in dark red), pairs, the code log.
+    ".d-res{margin-top:12px;padding:14px 16px;border-radius:14px;background:#141414;color:#fff}.d-res .k-say{color:#fff;font-weight:700;font-size:1.0625rem}.d-res .s{margin:8px 0 0;color:rgba(255,255,255,.72);font-size:.875rem;text-wrap:pretty}" +
+    "#smdDemo .d-red{color:#d12f2f;font-weight:800}" +
+    ".d-gen{display:block;margin-top:3px;font-size:.8125rem;font-weight:700;color:var(--k-mut);letter-spacing:.01em}" +
+    ".d-pairs{display:flex;flex-direction:column;gap:8px}.d-pair{padding:12px 14px;border-radius:16px;background:var(--k-s1);border:1px solid var(--k-line)}" +
+    ".d-pair b{display:block}.d-pair .lv{display:block;font-size:.8125rem;color:var(--k-mut);margin-top:2px}.d-pair p{margin:8px 0 0;color:rgba(255,255,255,.78);font-size:.875rem;text-wrap:pretty}" +
+    ".d-pair.bad{background:#141414;border-color:#141414}.d-pair.bad .lv{color:#d12f2f;font-weight:800}" +
+    ".d-log{display:flex;flex-direction:column;gap:6px;margin-top:14px}.d-log div{display:flex;gap:12px;padding:10px 12px;border-radius:12px;background:var(--k-s1)}.d-log b{font-variant-numeric:tabular-nums;min-width:48px}.d-log span{color:var(--k-mut)}" +
     // The end: what they just used.
     ".d-used{display:flex;flex-direction:column;gap:8px;margin-top:18px}" +
     ".d-used div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--k-s1);border:1px solid var(--k-line)}" +
@@ -603,16 +610,317 @@
     end: { h: "Queue, prescription, follow-up. One phone.", used: [["OPD Queue", "Tokens and the waiting room screen"], ["Prescription pad", "Generic names in capitals, your registration number, printable"], ["FollowCare", "Reminders that bring patients back"]] }
   };
 
+  /* ================================ tool demos ================================ */
+  /* Owner 2026-12-05: "Every storyboard should have a wow example ... order of storys should be in order of wow
+     factor". Each tool story on the toolkit is followed by a short playable example of that tool, built on the same
+     engine as the persona demos ("t_<tool act>"). Antibiogram plays the 3 AM case itself (onboard-v2.js). Clinical
+     figures are standard guideline values, each with its source line; brands are real Indian brands of the generic. */
+  var TOOL_IDS = ["t_interactions", "t_codeblue", "t_dictate", "t_electrolytes", "t_insulin", "t_dosecalc", "t_calculators", "t_drugmenu", "t_pglog", "t_icdsearch", "t_followcare"];
+  function slider(id, label, val, min, max, step, unit) {
+    var p = ((val - min) / (max - min) * 100).toFixed(1);
+    return '<div class="k-sl"><label for="' + id + '"><span>' + esc(label) + '</span><b>' + val + ' ' + esc(unit) + '</b></label>' +
+      '<input type="range" id="' + id + '" data-d="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" style="--p:' + p + '%">' +
+      '<div class="ends"><span>' + min + '</span><span>' + max + '</span></div></div>';
+  }
+  // A slider moved: refresh the figures, the slider's label and the button in place. A full render would replace
+  // the range input under the finger and end the drag.
+  function patch() {
+    var b = DEF[S.id].beats[S.i](), tmp = D.createElement("div"); tmp.innerHTML = b.body;
+    [".d-res", ".k-sl label"].forEach(function (q) { var a = S.el.querySelector(q), n = tmp.querySelector(q); if (a && n) a.innerHTML = n.innerHTML; });
+    var ni = tmp.querySelector(".k-sl input"), ai = S.el.querySelector(".k-sl input"); if (ni && ai) ai.style.setProperty("--p", ni.style.getPropertyValue("--p"));
+    var f = S.el.querySelector(".k-foot"); if (f && f.innerHTML !== b.foot) f.innerHTML = b.foot;
+  }
+  function res(lines, sub) { return '<div class="d-res" aria-live="polite">' + lines + (sub ? '<p class="s">' + sub + '</p>' : "") + '</div>'; }
+  function red(t) { return '<span class="d-red">' + esc(t) + '</span>'; }
+  function now() { return Date.now(); }
+  function mmss(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return (s < 600 ? "0" : "") + Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
+
+  /* ---- Scan Meds: three strips, every pair checked ---- */
+  var STRIPS = [["w", "Warf 5", "WARFARIN 5 mg"], ["m", "Flagyl 400", "METRONIDAZOLE 400 mg"], ["a", "Amlong 5", "AMLODIPINE 5 mg"]];
+  DEF.t_interactions = {
+    clock: ["OPD, 11:20 AM", "OPD, 11:21 AM"], chaps: ["The strips", "The check"],
+    beats: [
+      function () {
+        var sc = S.d.sc || [];
+        return { ex: "Example patient, not a real person", h: "Three strips from three doctors.",
+          body: '<p class="k-p">62, on warfarin for atrial fibrillation. A new prescription for loose stools. Tap each strip to scan it.</p>' +
+            '<div class="d-list" role="group" aria-label="Strips">' + STRIPS.map(function (s) {
+              var on = sc.indexOf(s[0]) > -1;
+              return '<button type="button" class="d-row" data-d="scan" data-v="' + s[0] + '" aria-pressed="' + on + '"><span class="ck" aria-hidden="true">' + TICK + '</span><span>' + esc(s[1]) + (on ? '<small class="d-gen">' + esc(s[2]) + '</small>' : "") + '</span></button>';
+            }).join("") + '</div>',
+          foot: nextBtn("Check every pair", sc.length === 3) };
+      },
+      function () {
+        return { ex: "Example patient, not a real person", h: "One pair can make her bleed.",
+          body: '<div class="d-pairs">' +
+            '<div class="d-pair bad"><b>Warfarin + Metronidazole</b><span class="lv">Major</span><p>Metronidazole slows warfarin breakdown. The INR rises and bleeding follows within days. Avoid the pair, or reduce warfarin and check the INR in 3 to 5 days.</p></div>' +
+            '<div class="d-pair"><b>Warfarin + Amlodipine</b><span class="lv">No significant interaction</span></div>' +
+            '<div class="d-pair"><b>Metronidazole + Amlodipine</b><span class="lv">No significant interaction</span></div></div>' +
+            '<p class="k-mut" style="margin-top:12px">Example check. In the app every flagged pair shows its source.</p>',
+          foot: nextBtn("Finish") };
+      }
+    ],
+    on: function (k, v) {
+      if (k === "scan") { var sc = S.d.sc = S.d.sc || []; if (sc.indexOf(v) < 0) sc.push(v); hap(sc.length === 3 ? "success" : "medium"); render(true); return true; }
+    },
+    end: { h: "Three strips, one check, the bleed caught first.", used: [["Scan Meds", "Photograph strips, every pair checked"], ["Drugs", "Brands sold in India, mapped to the generic"]] }
+  };
+
+  /* ---- Code Blue: the clock and the drugs, logged as you go ---- */
+  function cbClock() {
+    if (!S || !S.d.t0) return;
+    var el = S.el.querySelector("#dCbClock"); if (el) el.textContent = mmss(now() - S.d.t0);
+    var nx = S.el.querySelector("#dCbNext");
+    if (nx && S.d.adr) { var due = S.d.adr + 180000 - now(); nx.textContent = due > 0 ? "Next adrenaline window opens in " + mmss(due) : "Adrenaline due now (every 3 to 5 minutes)"; }
+    later(cbClock, 500);
+  }
+  DEF.t_codeblue = {
+    clock: ["Ward 6, 2:04 AM", "Ward 6, 2:20 AM"], chaps: ["The arrest", "The record"],
+    beats: [
+      function () {
+        var on = !!S.d.t0, log = S.d.log || [];
+        return { ex: "Example patient, not a real person", h: on ? "CPR running. The app keeps time." : "Bed 9. No pulse. Asystole on the monitor.",
+          body: on ? '<div class="d-big" id="dCbClock" aria-live="off">' + mmss(now() - S.d.t0) + '</div><p class="k-mut" style="margin:0 0 12px">CPR 30:2. Rhythm check every 2 minutes. Non-shockable: adrenaline 1 mg IV as soon as there is access, then every 3 to 5 minutes.</p>' +
+            '<div class="d-chips"><button type="button" class="d-chip" data-d="adr">Adrenaline 1 mg given</button><button type="button" class="d-chip" data-d="rc">Rhythm checked</button></div>' +
+            (S.d.adr ? '<p class="k-mut" id="dCbNext" style="margin:12px 0 0;font-weight:600"></p>' : "") +
+            (log.length ? '<div class="d-log">' + log.map(function (l) { return '<div><b>' + l[0] + '</b><span>' + esc(l[1]) + '</span></div>'; }).join("") + '</div>' : "")
+            : '<p class="k-p">You are first to the bed. Start the clock and the app runs the arrest with you: cycles, drugs, and the record.</p>',
+          foot: on ? nextBtn("Next: the record", !!S.d.adr) : '<button type="button" class="k-btn acc" data-d="cbgo">Start Code Blue</button>',
+          after: on ? function () { later(cbClock, 300); } : null };
+      },
+      function () {
+        var log = S.d.log || [];
+        return { ex: "Example patient, not a real person", h: "The record is already written.",
+          body: '<div class="d-doc" aria-label="Code record">' + [["ARREST", "Asystole, CPR started at 00:00."]].concat(log.map(function (l) { return [l[0], l[1] + "."]; })).map(function (r, i) {
+            return '<div class="rv" style="--i:' + i + '"><h4>' + r[0] + '</h4><p>' + esc(r[1]) + '</p></div>'; }).join("") +
+            '<div class="d-sig rv" style="--i:' + (log.length + 1) + '"><span>Times from the Code Blue clock. Example.</span><span>Sign</span></div></div>' +
+            '<span class="d-src">Resuscitation Council UK and AHA adult advanced life support guidelines</span>',
+          foot: nextBtn("Finish") };
+      }
+    ],
+    on: function (k) {
+      if (k === "cbgo") { S.d.t0 = now(); S.d.log = []; hap("heavy"); render(true); return true; }
+      if (k === "adr" || k === "rc") {
+        var t = mmss(now() - S.d.t0); S.d.log.push([t, k === "adr" ? "Adrenaline 1 mg IV" : "Rhythm check, asystole, CPR resumed"]);
+        if (k === "adr") S.d.adr = now();
+        hap(k === "adr" ? "heavy" : "medium"); render(true); return true;
+      }
+    },
+    end: { h: "Every minute and every dose, on the record.", used: [["Code Blue", "The arrest clock, drug timing and the record"]] }
+  };
+
+  /* ---- Dictate: a ward-round note, spoken, then structured ---- */
+  var HEARD_WR = "day three of pneumonia afebrile since yesterday saturating ninety six on room air eating well crepitations at the right base less than yesterday plan switch to oral antibiotics and discharge tomorrow if stable";
+  DEF.t_dictate = {
+    clock: ["Ward round, 9:15 AM"], chaps: ["The note"],
+    beats: [
+      function () {
+        var st = S.d.dict || 0, bars = ""; for (var i = 0; i < 12; i++) bars += "<i></i>";
+        var b = '<p class="k-p">' + (st === 2 ? "MaiK drafts. You check and sign." : "Bed 7. Speak the note the way you would tell a colleague. Tap the mic.") + '</p>';
+        if (st < 2) b += '<div class="d-mic"><button type="button" class="d-micb' + (st === 1 ? " on" : "") + '" data-d="wrmic" aria-label="' + (st === 1 ? "Listening" : "Start dictating") + '"' + (st === 1 ? " disabled" : "") + '>' + MIC + '</button>' +
+          '<div class="d-bars' + (st === 1 ? " on" : "") + '" aria-hidden="true">' + bars + '</div></div><div class="d-heard" id="dHeard" aria-live="polite"></div>';
+        else b += '<div class="d-doc" aria-label="Structured ward round note">' + [
+          ["SUBJECTIVE", "Day 3 of community-acquired pneumonia. Eating well."],
+          ["OBJECTIVE", "Afebrile since yesterday. SpO2 96% on room air. Right basal crepitations, less than yesterday."],
+          ["ASSESSMENT", "Improving."],
+          ["PLAN", "Switch to oral antibiotics. Discharge tomorrow if stable."]].map(function (r, i) { return '<div class="rv" style="--i:' + i + '"><h4>' + r[0] + '</h4><p>' + esc(r[1]) + '</p></div>'; }).join("") +
+          '<div class="d-sig rv" style="--i:4"><span>Draft by MaiK. Example case.</span><span>Sign</span></div></div>';
+        return { ex: "Example patient, not a real person", h: st === 2 ? "Your note, structured." : "Dictate the ward round note.", body: b, foot: nextBtn("Finish", st === 2) };
+      }
+    ],
+    on: function (k) {
+      if (k !== "wrmic") return;
+      S.d.dict = 1; hap("medium"); render(true);
+      var words = HEARD_WR.split(" "), n = 0;
+      var tick = function () {
+        if (!S || S.d.dict !== 1) return;
+        n += 2; var h = S.el.querySelector("#dHeard"); if (h) h.textContent = words.slice(0, n).join(" ");
+        if (n < words.length) later(tick, 120); else later(function () { S.d.dict = 2; hap("success"); render(true); }, 500);
+      };
+      later(tick, 300); return true;
+    },
+    end: { h: "Spoken in 20 seconds. Written for you.", used: [["Dictate with MaiK", "Speak, get a structured note"]] }
+  };
+
+  /* ---- Electrolytes: the sodium correction limit ---- */
+  function naBand(rise) { return rise <= 8 ? "ok" : rise <= 10 ? "mid" : "bad"; }
+  DEF.t_electrolytes = {
+    clock: ["Medicine ward, 4:10 PM"], chaps: ["The limit"],
+    beats: [
+      function () {
+        var tgt = S.d.na || 124, rise = tgt - 118, b = naBand(rise);
+        return { ex: "Example patient, not a real person", h: "Sodium 118. Confused since morning.",
+          body: '<p class="k-p">71, on a thiazide, low over several days. Set where her sodium should be in 24 hours.</p>' +
+            slider("dNa", "Sodium at 24 hours", tgt, 118, 134, 1, "mmol/L") +
+            res('<p class="k-say">Rise in 24 hours: ' + red(rise + " mmol/L") + '</p>',
+              b === "ok" ? "Within the limit. Recheck sodium every 4 to 6 hours while correcting." :
+              b === "mid" ? "At the upper limit. Keep to 8 if she is high risk: alcohol, malnutrition, low potassium or liver disease." :
+              "Too fast. Risk of osmotic demyelination. Stop the rise, and get senior help to re-lower if needed.") +
+            '<span class="d-src">European clinical practice guideline on hyponatraemia (2014); US expert panel (2013)</span>',
+          foot: nextBtn("Finish", !!S.d.moved) };
+      }
+    ],
+    input: function (k, v) {
+      if (k !== "dNa") return;
+      var before = naBand((S.d.na || 124) - 118);
+      S.d.na = +v; S.d.moved = 1;
+      var after = naBand(S.d.na - 118); if (after !== before) hap(after === "bad" ? "warning" : "selection");
+      patch();
+    },
+    end: { h: "Fast enough to help. Slow enough to be safe.", used: [["Electrolytes", "Correction rates, limits and the next check"]] }
+  };
+
+  /* ---- Insulin: DKA fixed-rate infusion ---- */
+  DEF.t_insulin = {
+    clock: ["Emergency, 11:40 PM", "Emergency, 3:10 AM"], chaps: ["The rate", "The next step"],
+    beats: [
+      function () {
+        var w = S.d.w || 60, u = Math.round(w * 0.1 * 10) / 10;
+        return { ex: "Example patient, not a real person", h: "DKA. Glucose 420 mg/dL, ketones high.",
+          body: '<p class="k-p">19, type 1 diabetes. Set her weight.</p>' + slider("dW", "Weight", w, 35, 110, 1, "kg") +
+            res('<p class="k-say">Insulin ' + red(u + " units/hour") + '</p><p class="k-say" style="margin-top:6px">50 units in 50 mL saline: ' + red(u + " mL/hour") + '</p>',
+              "Fixed rate, 0.1 units/kg/hour. Fluids and potassium run alongside.") +
+            '<span class="d-src">JBDS-IP management of DKA in adults (2023); ADA hyperglycaemic crises consensus (2024)</span>',
+          foot: nextBtn("Next: three hours later") };
+      },
+      function () {
+        var a = S.d.dka, right = "glu";
+        return { ex: "Example patient, not a real person", h: "Glucose now 230 mg/dL. Ketones still high.",
+          body: choice("dka", [
+            { id: "stop", t: "Stop the insulin" },
+            { id: "glu", t: "Add glucose, keep the insulin running" },
+            { id: "sc", t: "Switch to subcutaneous insulin now" }], right) +
+            (a ? said(a === right ? "Right. Insulin clears the ketones." : "Keep the insulin. Add glucose.",
+              ["The sugar is falling faster than the ketones. Glucose keeps the sugar safe while insulin keeps clearing the ketones. Switch to subcutaneous only when DKA has resolved and she is eating."],
+              "JBDS-IP 2023: add 10% glucose below 14 mmol/L (250 mg/dL); ADA 2024: add dextrose below 250 mg/dL") : ""),
+          foot: nextBtn("Finish", !!a) };
+      }
+    ],
+    input: function (k, v) { if (k !== "dW") return; S.d.w = +v; patch(); },
+    end: { h: "The rate in seconds. The next step before you need it.", used: [["Insulin", "Infusion rates and the switch to subcutaneous"]] }
+  };
+
+  /* ---- Dose calculator: vancomycin loading dose ---- */
+  function vancLoad(w) { return Math.min(3000, Math.round(w * 25 / 250) * 250); }
+  DEF.t_dosecalc = {
+    clock: ["ICU, 1:30 PM"], chaps: ["The dose"],
+    beats: [
+      function () {
+        var w = S.d.vw || 70, d = vancLoad(w), hrs = Math.max(1, Math.ceil(d / 1000 * 2) / 2);
+        return { ex: "Example patient, not a real person", h: "MRSA bacteraemia. Vancomycin, first dose.",
+          body: '<p class="k-p">Set the actual body weight.</p>' + slider("dVw", "Weight", w, 40, 140, 1, "kg") +
+            res('<p class="k-say">First dose ' + red(d + " mg") + ' IV, as a loading dose</p><p class="k-say" style="margin-top:6px">Over at least ' + red(hrs + (hrs === 1 ? " hour" : " hours")) + '</p>',
+              "25 mg/kg actual body weight, rounded to 250 mg, no more than 3 g. Maintenance follows levels and kidney function.") +
+            '<span class="d-src">ASHP, IDSA, PIDS and SIDP vancomycin consensus (2020): loading 20 to 35 mg/kg, maximum 3 g</span>',
+          foot: nextBtn("Finish", !!S.d.vmoved) };
+      }
+    ],
+    input: function (k, v) { if (k !== "dVw") return; S.d.vw = +v; S.d.vmoved = 1; patch(); },
+    end: { h: "Weight in, dose out, with the working shown.", used: [["Dose calculator", "Weight and kidney based doses, with the source"]] }
+  };
+
+  /* ---- Calculators: CURB-65 ---- */
+  var CURB = [["c", "Confusion", "Alert, oriented", false], ["u", "Urea", "56 mg/dL", true], ["r", "Resp. rate", "24 /min", false], ["b", "Blood pressure", "96/58 mmHg", true], ["a", "Age", "72 years", true]];
+  DEF.t_calculators = {
+    clock: ["Emergency, 7:50 PM"], chaps: ["The score"],
+    beats: [
+      function () {
+        var on = S.d.cu || [], g = S.d.cug;
+        var right = CURB.filter(function (c) { return c[3]; }).map(function (c) { return c[0]; });
+        return { ex: "Example patient, not a real person", h: "Pneumonia. Admit, or home?",
+          body: '<p class="k-p">Tap each finding that scores a point on CURB-65.</p><div class="k-grid">' + CURB.map(function (c) {
+              var p = on.indexOf(c[0]) > -1, cls = "k-sign" + (g ? (c[3] && p ? " ok" : c[3] ? " miss" : p ? " extra" : "") : "");
+              return '<button type="button" class="' + cls + '" data-d="cu" data-v="' + c[0] + '" aria-pressed="' + p + '"' + (g ? " disabled" : "") + '><span class="l">' + esc(c[1]) + '</span><span class="v" style="font-size:1.25rem">' + esc(c[2]) + '</span><span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#04211c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+            }).join("") + '</div>' +
+            (g ? res('<p class="k-say">CURB-65 ' + red("3 of 5") + ': severe</p>', "Urea over 42 mg/dL (7 mmol/L), diastolic 60 or less, age 65 or more. Admit, and assess for ICU." + (right.every(function (x) { return on.indexOf(x) > -1; }) && on.length === 3 ? " You scored it right." : "")) +
+              '<span class="d-src">British Thoracic Society CAP guideline; Lim et al., Thorax 2003</span>' : ""),
+          foot: g ? nextBtn("Finish") : '<button type="button" class="k-btn" data-d="cugo"' + (on.length ? "" : " disabled") + '>Score it</button>' };
+      }
+    ],
+    on: function (k, v) {
+      if (k === "cu") { var on = S.d.cu = S.d.cu || [], at = on.indexOf(v); if (at > -1) on.splice(at, 1); else on.push(v); hap("selection"); render(true); return true; }
+      if (k === "cugo") { S.d.cug = 1; hap("success"); render(true); return true; }
+    },
+    end: { h: "The score, the reason and the next step.", used: [["Calculators", "Bedside scores with what they mean"]] }
+  };
+
+  /* ---- Drugs: brand to generic ---- */
+  var BRANDS = [["dolo", "Dolo 650", "PARACETAMOL 650 mg"], ["pan", "Pan 40", "PANTOPRAZOLE 40 mg"], ["aug", "Augmentin 625", "AMOXICILLIN 500 mg + CLAVULANIC ACID 125 mg"], ["eco", "Ecosprin 75", "ASPIRIN 75 mg"]];
+  DEF.t_drugmenu = {
+    clock: ["OPD, 10:05 AM"], chaps: ["The brands"],
+    beats: [
+      function () {
+        var on = S.d.br || [];
+        return { ex: "Example prescription", h: "An old prescription, brand names only.",
+          body: '<p class="k-p">Tap each brand to see what is in it.</p><div class="d-list">' + BRANDS.map(function (b) {
+            var p = on.indexOf(b[0]) > -1;
+            return '<button type="button" class="d-row" data-d="br" data-v="' + b[0] + '" aria-pressed="' + p + '"><span class="ck" aria-hidden="true">' + TICK + '</span><span>' + esc(b[1]) + (p ? '<small class="d-gen">' + esc(b[2]) + '</small>' : "") + '</span></button>';
+          }).join("") + '</div>',
+          foot: nextBtn("Finish", on.length === BRANDS.length) };
+      }
+    ],
+    on: function (k, v) { if (k !== "br") return; var on = S.d.br = S.d.br || []; if (on.indexOf(v) < 0) on.push(v); hap(on.length === BRANDS.length ? "success" : "selection"); render(true); return true; },
+    end: { h: "Every brand, back to the generic.", used: [["Drugs", "Brands sold in India, the generic and the dose"]] }
+  };
+
+  /* ---- eLOGBook: log a procedure in two taps ---- */
+  DEF.t_pglog = {
+    clock: ["ICU, 6:20 PM"], chaps: ["The log"],
+    beats: [
+      function () {
+        var pr = S.d.pr, ro = S.d.ro, sv = S.d.sv;
+        return { ex: "Example entry", h: sv ? "Logged. Sent to your guide." : "You just put in a central line.",
+          body: '<p class="k-p">Procedure</p><div class="d-chips">' + [["cvc", "Central line"], ["abg", "Arterial line"], ["ic", "Chest drain"]].map(function (x) { return '<button type="button" class="d-chip" data-d="pr" data-v="' + x[0] + '" aria-pressed="' + (pr === x[0]) + '"' + (sv ? " disabled" : "") + '>' + x[1] + '</button>'; }).join("") + '</div>' +
+            '<p class="k-p" style="margin-top:16px">Your role</p><div class="d-chips">' + [["p", "Performed"], ["s", "Under supervision"], ["a", "Assisted"]].map(function (x) { return '<button type="button" class="d-chip" data-d="ro" data-v="' + x[0] + '" aria-pressed="' + (ro === x[0]) + '"' + (sv ? " disabled" : "") + '>' + x[1] + '</button>'; }).join("") + '</div>' +
+            (sv ? '<div class="d-toast" role="status"><span style="width:22px;height:22px;border-radius:50%;background:var(--k-acc);display:inline-flex;align-items:center;justify-content:center">' + TICK + '</span>Saved with date, place and role. Awaiting sign-off.</div>' : ""),
+          foot: sv ? nextBtn("Finish") : '<button type="button" class="k-btn acc" data-d="pgsave"' + (pr && ro ? "" : " disabled") + '>Save to logbook</button>' };
+      }
+    ],
+    on: function (k, v) {
+      if (k === "pr" || k === "ro") { S.d[k] = v; hap("selection"); render(true); return true; }
+      if (k === "pgsave") { S.d.sv = 1; hap("success"); render(true); return true; }
+    },
+    end: { h: "Logged at the bedside, not from memory months later.", used: [["NMC eLOGBook", "Procedures, cases and sign-off"]] }
+  };
+
+  /* ---- Search ICD: words to codes ---- */
+  var ICD = [["t2", "Type 2 diabetes", "E11", "Type 2 diabetes mellitus"], ["ht", "Essential hypertension", "I10", "Essential (primary) hypertension"], ["cap", "Pneumonia, organism not known", "J18.9", "Pneumonia, unspecified organism"]];
+  DEF.t_icdsearch = {
+    clock: ["Discharge desk, 5:30 PM"], chaps: ["The codes"],
+    beats: [
+      function () {
+        var on = S.d.icd || [];
+        return { ex: "Example discharge", h: "The insurer wants ICD codes.",
+          body: '<p class="k-p">Tap each diagnosis.</p><div class="d-list">' + ICD.map(function (c) {
+            var p = on.indexOf(c[0]) > -1;
+            return '<button type="button" class="d-row" data-d="icd" data-v="' + c[0] + '" aria-pressed="' + p + '"><span class="ck" aria-hidden="true">' + TICK + '</span><span>' + esc(c[1]) + (p ? '<small class="d-gen"><b>' + esc(c[2]) + '</b> ' + esc(c[3]) + '</small>' : "") + '</span></button>';
+          }).join("") + '</div><span class="d-src">WHO ICD-10</span>',
+          foot: nextBtn("Finish", on.length === ICD.length) };
+      }
+    ],
+    on: function (k, v) { if (k !== "icd") return; var on = S.d.icd = S.d.icd || []; if (on.indexOf(v) < 0) on.push(v); hap(on.length === ICD.length ? "success" : "selection"); render(true); return true; },
+    end: { h: "Plain words in, the right code out.", used: [["Search ICD", "ICD-10 codes from plain words"]] }
+  };
+
+  /* ---- FollowCare: the clinic's reminder beat on its own ---- */
+  DEF.t_followcare = {
+    clock: ["OPD, 9:08 AM"], chaps: ["The follow-up"],
+    beats: [function () { return DEF.clinic.beats[2](); }],
+    on: function (k, v, t) { return DEF.clinic.on(k, v, t); },
+    end: { h: "Patients come back on time.", used: [["FollowCare", "Reminders that bring patients back"]] }
+  };
+
   /* ================================= engine ================================= */
   function frame(o) {
     var def = DEF[S.id], n = def.beats.length, idx = S.i, end = idx >= n;
     var bars = ""; for (var i = 0; i < n; i++) bars += '<i class="' + (i <= idx ? "on" : "") + '"><b></b></i>';
     var clock = end ? def.clock[n - 1] : def.clock[idx];
     S.el.innerHTML =
-      '<div class="k-top"><div class="k-bars" aria-hidden="true">' + bars + '</div><div class="k-row">' +
-      '<span class="k-clock"><i aria-hidden="true"></i>' + esc(clock) + '</span>' +
-      '<span>' + (idx > 0 && !end ? '<button type="button" class="k-tbtn" data-d="back" aria-label="Back">Back</button> ' : "") +
-      (!end ? '<button type="button" class="k-tbtn" data-d="skip">Skip</button>' : "") + '</span></div></div>' +
+      // Same top row as the 3 AM case: "<" at the top left, no Skip, the right left to the Sign in pill.
+      '<div class="k-top"><div class="k-row"><span class="k-lead">' +
+      (idx > 0 && !end ? '<button type="button" class="k-tbtn k-chev" data-d="back" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : "") +
+      '<span class="k-clock"><i aria-hidden="true"></i>' + esc(clock) + '</span></span></div>' +
+      '<div class="k-bars" aria-hidden="true">' + bars + '</div></div>' +
       '<div class="k-body' + (S.reduced || o.still ? "" : " k-in") + '" id="dBody">' + o.body + '</div>' +
       '<div class="k-foot">' + o.foot + '</div>';
     var kids = S.el.querySelector("#dBody").children;
@@ -686,6 +994,7 @@
       D.body.appendChild(el);
       S = { id: id, el: el, role: o.role || null, track: o.track || null, resolve: resolve, reduced: reduced(), i: 0, d: {}, gen: 0, tt: [] };
       el.addEventListener("click", onClick);
+      el.addEventListener("input", function (e) { var t = e.target; if (!S || !t || !t.getAttribute) return; var def = DEF[S.id]; if (def.input) def.input(t.getAttribute("data-d"), t.value, t); });
       D.addEventListener("keydown", onKey, true);
       track("ob2_demo_view", { demo: id });
       render();
@@ -693,5 +1002,5 @@
     });
   }
 
-  G.SMD_DEMOS = { play: play, abort: function () { if (S) end(true); }, playing: function () { return !!S; }, ids: IDS.slice(), _pure: PURE, _s: function () { return S; } };
+  G.SMD_DEMOS = { play: play, abort: function () { if (S) end(true); }, playing: function () { return !!S; }, ids: IDS.slice(), tools: TOOL_IDS.slice(), has: function (id) { return !!DEF[id]; }, _pure: PURE, _s: function () { return S; } };
 })(typeof window !== "undefined" ? window : this);
