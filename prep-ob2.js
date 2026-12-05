@@ -1,8 +1,9 @@
 /* PrepNucleus first open, v2 (prep-ob2.js, owner 2026-12-05). window.PREP_OB2. ES5.
    The owner's mobile prototype (prepnucleus-onboarding-mobile.html/.js), screen for screen: its header (back, progress
    track, "n / 9", Skip), copy, choices and order:
-     0 hook + who are you  1 specialty  2 group (+ SS target)  3 what trips you up  4 minutes (5/10/20)  5 plan (18%)
-     6 first question  7 habit time  8 finish (Start Day 1, confetti, Restart).
+     0 hook + who are you  1 specialty  2 group (+ SS target)  3 what trips you up  4 minutes (5/10/20)  5 why PrepNucleus
+     (owner addition: what it offers that other PG / MCQ apps do not)  6 plan (18%)  7 first question  8 habit time
+     9 finish (Start Day 1, confetti, Restart).
    Owner changes on top of it: PrepNucleus theme colours instead of the prototype's green (prep-ob2.css); the PrepNucleus logo with "NEET PG · NEET SS · USMLE · PLAB · MRCP" under it; the first
    question is a real bank question from the subject matching the specialty and grade picked (not one fixed oncology
    question for every PG). The prototype's em-dashes are written as ":" or "·" (house rule: no em-dash in app text).
@@ -14,7 +15,7 @@
   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
 
   /* ================= pure ================= */
-  var N = 9;
+  var N = 10;
   var STREAMS = [
     { id: "mbbs", v: "MBBS Student", ic: "🎓", label: "MBBS Student", sub: "Prof / Final year / Earlier · Building concepts + PG prep", pg: false },
     { id: "intern", v: "Intern", ic: "🏥", label: "Intern", sub: "On duty, short on time · NEET PG / INI-CET focused", pg: false },
@@ -71,6 +72,22 @@
   var PG_PAINS = ["Guidelines keep changing", "I forget what I read", "No time between duties", "PYQs feel random", "No structured plan"];
   var UG_PAINS = ["Concepts don't stick", "I forget what I read", "No time with classes / duty", "PYQs feel random", "No structured plan"];
   var MINS = [5, 10, 20];
+  // The "why PrepNucleus" screen (owner 2026-12-05): only what the app does today (each row names its module).
+  var WHY = [
+    ["\uD83D\uDD2C", "Nucleus360", "One topic, A to Z, as MCQs in chapter order. A coverage meter and a one-page revision list at the end."], // prep-nucleus360.js
+    ["\uD83E\uDDE0", "IQoach", "Tap how sure you were. See what you really know and what you were only guessing."], // prep-coach.js
+    ["\uD83D\uDD12", "Focus timer that locks apps", "Timer or Pomodoro that blocks distracting apps until your session ends."], // prep-focus.js + SmdFocus
+    ["\u2694\uFE0F", "Boss battles", "20 hard questions, 3 lives, one boss for every subject in your plan."], // prep-play.js
+    ["\uD83D\uDD14", "We remind you", "Nudges worked out from your own progress: revision due, weak topics, your streak. Never spam."], // prep-nudges.js
+    ["\uD83D\uDDD3\uFE0F", "ReWise", "A revision timetable that tells you what to read and practise each day, with grand tests."], // prep-timetable.js
+    ["\uD83D\uDCDC", "Previous year papers", "PYQs in your exam's pattern, tagged by topic."], // prep-pyq.js
+    ["\uD83C\uDCCF", "Spaced flashcards", "Cards that come back just before you would forget them."], // prep-cards.js (FSRS)
+    ["\uD83C\uDFA7", "Lessons that read aloud", "Short chapter lessons, one visual, 3 quick questions. Listen offline."], // prep-lessons.js + prep-voice.js
+    ["\uD83D\uDCAC", "Ask MaiK", "\u201CWhy is B wrong?\u201D on every answer, even offline with MaiK on your phone."], // prep-ask.js + prep-teacher.js
+    ["\uD83D\uDCF1", "PrepReels", "Swipe through questions, pearls and images when you have two minutes."], // prep-medigram.js
+    ["\uD83C\uDFC6", "Arena", "Challenge friends, climb your college board, study in groups."], // prep-arena.js + prep-social.js
+    ["\uD83E\uDE7B", "Spot diagnosis of the day", "One image, 10 seconds, the same for everyone."] // prep-play.js
+  ];
   // [reminder HH:MM, label, the time as "See you X tomorrow" says it]
   var TIMES = [["07:00", "🌅 Before rounds · 7 AM", "7 AM"], ["13:00", "☕ After OPD · 1 PM", "1 PM"], ["21:00", "🌙 After dinner · 9 PM", "9 PM"], ["23:00", "🌃 Night owl · 11 PM", "11 PM"]];
 
@@ -105,8 +122,8 @@
     if (step === 1) return !!c.spec;
     if (step === 2) return !!(c.group && (!showTarget(c) || c.target));
     if (step === 3) return !!(c.pain && c.pain.length);
-    if (step === 6) return c.answered != null;
-    if (step === 7) return !!c.time;
+    if (step === 7) return c.answered != null;
+    if (step === 8) return !!c.time;
     return true;
   }
   /* The subjects the first question is drawn from, best first, by specialty and grade. MBBS-level exams: the specialty's
@@ -165,7 +182,7 @@
     if (ex === "ini-ss") { var s = find(SPECS, c.spec) || {}; out.subject = targetId(c) || s.ss || null; }
     return out;
   }
-  var PURE = { N: N, STREAMS: STREAMS, SPECS: SPECS, PG_GROUPS: PG_GROUPS, UG_GROUPS: UG_GROUPS, TARGET_ID: TARGET_ID, MINS: MINS, TIMES: TIMES,
+  var PURE = { N: N, WHY: WHY, STREAMS: STREAMS, SPECS: SPECS, PG_GROUPS: PG_GROUPS, UG_GROUPS: UG_GROUPS, TARGET_ID: TARGET_ID, MINS: MINS, TIMES: TIMES,
     PG_PAINS: PG_PAINS, UG_PAINS: UG_PAINS, ssTargets: ssTargets, isPg: isPg, specsFor: specsFor, groupsFor: groupsFor, painsFor: painsFor,
     showTarget: showTarget, examId: examId, targetId: targetId, ssGroup: ssGroup, canNext: canNext, questionSubjects: questionSubjects,
     pickQuestion: pickQuestion, perDay: perDay, routeLabel: routeLabel, planContent: planContent, planTitle: planTitle, needs: needs, planOf: planOf };
@@ -234,6 +251,10 @@
       '<div class="chips">' + painsFor(c).map(function (p) { return chip("p-o2-pain", p, c.pain.indexOf(p) >= 0, p, true); }).join("") + "</div>" +
       '<div class="note">' + (c.pain.length ? "<b>Heard.</b> Your Week 1 will start with " + esc(c.pain[0].toLowerCase()) + ": fixed first." : "Most learners pick 2–3. It helps us prioritise Week 1.") + "</div>" +
       '<div class="cta" data-key="o2-cta">' + btn("That's me: continue →", canNext(3, c)) + "</div>");
+    if (i === 5) return page('<span class="kicker">Step 6 · Why PrepNucleus</span>' + h2("Not another<br><em>MCQ bank.</em>") +
+      '<p class="sub">Most prep apps hand you questions. PrepNucleus plans your day, coaches how you think, keeps your phone out of the way and brings you back tomorrow.</p>' +
+      '<ul class="o2-why">' + WHY.map(function (w) { return '<li><span class="ic" aria-hidden="true">' + w[0] + "</span><span><b>" + esc(w[1]) + "</b><span>" + esc(w[2]) + "</span></span></li>"; }).join("") + "</ul>" +
+      '<div class="cta" data-key="o2-cta">' + btn("See my plan \u2192", true) + '<p class="micro">All in one app, built for doctors on duty</p></div>');
     if (i === 4) return page('<span class="kicker">Step 5 · Keep it doable</span>' + h2("How much can you<br><em>really do daily?</em>") +
       '<p class="sub">Be honest, not heroic. A plan you finish daily beats a plan you quit on Day 3.</p>' +
       '<div class="timegrid" role="radiogroup" aria-label="Minutes a day">' + MINS.map(function (m) {
@@ -241,16 +262,16 @@
       }).join("") + "</div>" +
       '<p class="note-line">At <b>' + c.mins + " min/day</b> that's about <b>" + perDay(c.mins) + "</b>, and roughly <b>" + (c.mins * 30) + " minutes</b> this month.</p>" +
       '<div class="cta" data-key="o2-cta">' + btn("Lock my " + c.mins + "-minute goal →", true) + '<p class="micro">You can change this anytime in Settings</p></div>');
-    if (i === 5) return page('<span class="kicker">Step 6 · Your plan</span>' + h2(esc(planTitle(c)) + " plan,<br><em>ready.</em>") +
+    if (i === 6) return page('<span class="kicker">Step 7 · Your plan</span>' + h2(esc(planTitle(c)) + " plan,<br><em>ready.</em>") +
       '<p class="sub">' + esc(routeLabel(c)) + " · " + c.mins + " min/day. Built from your stream, specialty and group: not a template.</p>" +
       '<div class="plan"><h4>Week 1: Foundations that score</h4><p>' + (c.pain[0] ? "Starting with: " + esc(c.pain[0]) + " · " : "") + esc(planContent(c)) + '</p><div class="planbar"><i></i></div><p class="plan-done">18% already done: you just built this plan ✓</p></div>' +
       '<div class="week" aria-hidden="true">' + ["M", "T", "W", "T", "F", "S", "S"].map(function (d, k) { return '<div class="day' + (k === 0 ? " today" : "") + '"><i>' + (k === 0 ? "1" : "") + "</i>" + d + "</div>"; }).join("") + "</div>" +
       '<div class="cta" data-key="o2-cta">' + btn("Try my first question →", true) + '<p class="micro">30 seconds · From your group · See how PrepNucleus teaches</p></div>');
-    if (i === 6) return question();
-    if (i === 7) return page('<span class="kicker">Final step · Make it a habit</span>' + h2("When will your<br><em>" + c.mins + " minutes happen?</em>") +
+    if (i === 7) return question();
+    if (i === 8) return page('<span class="kicker">Final step · Make it a habit</span>' + h2("When will your<br><em>" + c.mins + " minutes happen?</em>") +
       '<p class="sub">Anchor it to a moment you already have. We\'ll nudge you only then: never spam.</p>' +
       '<div class="choices" role="radiogroup" aria-label="Reminder time">' + TIMES.map(function (x) { return choice("p-o2-time", x[1], c.time === x[1], "", x[1], ""); }).join("") + "</div>" +
-      '<div class="cta" data-key="o2-cta">' + btn(c.time ? "See my Day 1 →" : "Pick a time to finish", canNext(7, c)) + '<p class="micro">Notification is optional: Skip anytime</p></div>');
+      '<div class="cta" data-key="o2-cta">' + btn(c.time ? "See my Day 1 →" : "Pick a time to finish", canNext(8, c)) + '<p class="micro">Notification is optional: Skip anytime</p></div>');
     var t = timeOf(c);
     return page('<span class="kicker">You\'re in</span>' + h2("Day 1 done.<br><em>See you tomorrow.</em>") +
       '<p class="sub">Your plan, streak and first win are saved.</p>' +
@@ -263,7 +284,7 @@
   /* ---------- the first question: a real one from their specialty and grade ---------- */
   function question() {
     var c = O.c, Q = O.q, g = groupOf(c);
-    var kick = '<span class="kicker">Step 7 · Your first win · ' + esc(g ? g.v : "Your group") + "</span>";
+    var kick = '<span class="kicker">Step 8 · Your first win · ' + esc(g ? g.v : "Your group") + "</span>";
     if (!Q || Q.loading) return page(kick + h2("Finding a question from <em>" + esc((Q && Q.subjName) || "your subjects") + "</em>…", "q-head") + '<p class="sub" role="status">Loading…</p><div class="cta">' + btn("Answer to continue", false) + "</div>");
     if (!Q.it) return page(kick + h2("Your first question <em>needs a connection.</em>", "q-head") + '<p class="sub">It will be waiting in Today\'s plan. Your plan is saved.</p><div class="cta">' + btn("Finish setup →", true) + "</div>");
     var it = Q.it, done = c.answered != null;
@@ -307,7 +328,7 @@
       }, function () { return tryAt(k + 1); }).then(null, function () { return tryAt(k + 1); });
     };
     tryAt(0).then(function (r) {
-      if (!O || O.i !== 6) return;
+      if (!O || O.i !== 7) return;
       O.q = { it: r ? r.it : null, ans: null, subjName: r ? subjName(r.sid) : "" };
       render();
     });
@@ -328,7 +349,7 @@
   }
   function go(n) {
     O.i = n; if (H.nav) H.nav(1);
-    if (n === 6 && !O.q) { save(); return loadQuestion(); }
+    if (n === 7 && !O.q) { save(); return loadQuestion(); }
     render();
   }
   function finish() { O = null; var stk = H.stack(); stk.length = 0; stk.push(H.home); H.home(); }
@@ -378,7 +399,7 @@
   function back() {
     if (!O || O.i === 0) return false;
     if (O.done) return true;
-    O.i--; if (O.i < 6) { O.q = null; O.c.answered = null; } if (H.nav) H.nav(-1); render(); return true;
+    O.i--; if (O.i < 7) { O.q = null; O.c.answered = null; } if (H.nav) H.nav(-1); render(); return true;
   }
   function active() { return !!O; }
   function leave() { O = null; }

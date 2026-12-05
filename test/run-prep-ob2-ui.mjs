@@ -77,7 +77,7 @@ try {
   ok(await ev(`var i=document.querySelector("#smdPrep .app-lockup img"); return !!i && /logo-ob-/.test(i.src);`) === true, "it carries the PrepNucleus logo");
   ok(/PrepNucleus/.test(await text("#smdPrep .app-lockup b")) && /NEET PG · NEET SS · USMLE · PLAB · MRCP/.test(await text("#smdPrep .app-lockup span")), "PrepNucleus and the exam line");
   ok(!/StewardMD/.test(await text("#smdPrep .o2-app")), "no StewardMD branding");
-  ok(await text("#smdPrep .stepcount") === "1 / 9", "1 / 9");
+  ok(await text("#smdPrep .stepcount") === "1 / 10", "1 / 10");
   ok(await ev(`return !!document.querySelector("#smdPrep .mascot") && !!document.querySelector("#smdPrep .social .stars");`) === true, "mascot and the quote");
   ok(await ev(`return document.querySelectorAll("#smdPrep [data-act=p-o2-stream]").length;`) === 4, "four streams on screen 1");
   ok(await ev(`return !document.getElementById("smdStory");`) === true, "the intro storyboard does not play over it");
@@ -123,39 +123,47 @@ try {
   await shot("5-min");
   await next();
 
-  // ---- 6 plan
-  ok(await step(5), "screen 6: the plan");
+  // ---- 6 why PrepNucleus
+  ok(await step(5), "screen 6: why PrepNucleus");
+  ok(await ev(`return document.querySelectorAll("#smdPrep .o2-why li").length;`) === 13, "thirteen features");
+  for (const f of ["Nucleus360", "IQoach", "Focus timer that locks apps", "Boss battles", "We remind you"]) ok((await text("#smdPrep .o2-why")).includes(f), f);
+  await shot("6-why");
+  ok(/See my plan/.test(await text("#smdPrep [data-act=p-o2-next]")), "See my plan");
+  await next();
+
+  // ---- 7 plan
+  ok(await step(6), "screen 7: the plan");
   ok(/NEET SS plan/.test(await text("#smdPrep h2")), "plan title names the group");
   ok(/18% already done/.test(await text("#smdPrep .plan")) && !/NSCLC/.test(await text("#smdPrep .plan")), "18%, and no oncology line for Cardiology");
-  await shot("6-plan");
+  await shot("7-plan");
   await next();
 
   // ---- 7 question from the chosen subject
-  ok(await step(6), "screen 7: the first question");
+  ok(await step(7), "screen 8: the first question");
   ok(await store(`s.pl.ob2===1 && s.pl.exam==="neet-ss" && s.pl.min===20 && s.pl.target==="Cardiology" && s.exam==="neet-ss"`) === true, "the plan is saved before the question: " + await store(`JSON.stringify(s.pl)`));
   ok(await until(`return document.querySelectorAll("#smdPrep .qopt").length===4;`, 10000), "a four-option bank question loads");
   ok(/ss-cardiology/.test(await ev(`var o=PREP_OB2._o(); return o&&o.q&&o.q.it ? o.q.it._s : "";`)), "it comes from Cardiology");
-  await shot("7-question");
+  await shot("8-question");
   const right = await ev(`var o=PREP_OB2._o(); return o&&o.q&&o.q.it ? o.q.it.a : -1;`);
   await click(`#smdPrep [data-act=p-o2-ans][data-v="${right}"]`);
   ok(await until(`return !!document.querySelector("#smdPrep .explain.show") && !!document.querySelector("#smdPrep .qopt.correct") && !!document.querySelector("#smdPrep .streak");`, 3000), "Correct, the explanation and the streak");
   ok(await store(`Object.keys(s.mod||{}).some(function(k){return s.mod[k].t>0})`) === true, "the answer is recorded in the store");
-  await shot("7-answered");
+  await shot("8-answered");
   await next();
 
   // ---- 8 habit time
-  ok(await step(7), "screen 8: habit time");
+  ok(await step(8), "screen 9: habit time");
   ok(/When will your\s*20 minutes happen/.test(await text("#smdPrep h2")), "names the goal");
   ok(await disabled() === true, "waits for a time");
   await click('#smdPrep [data-act=p-o2-time]:nth-child(3)');
-  await shot("8-time");
+  await shot("9-time");
   await next();
 
   // ---- 9 finish
-  ok(await step(8), "screen 9: finish");
+  ok(await step(9), "screen 10: finish");
   ok(/See you 9 PM/.test(await text("#smdPrep .streak")), "Day 1 names the time");
   ok(await ev(`var s=document.querySelector("#smdPrep .skip"); return !!s && getComputedStyle(s).visibility==="hidden";`) === true, "no Skip on the last screen");
-  await shot("9-finish");
+  await shot("10-finish");
   await click("#smdPrep [data-act=p-o2-start]");
   ok(await until(`return !!document.querySelector("#smdPrep .confetti.show i");`, 2000) || await ev(`return matchMedia("(prefers-reduced-motion: reduce)").matches;`) === true, "confetti");
   ok(await store(`s.pl.rem==="21:00"`) === true, "the reminder is saved");
@@ -174,12 +182,12 @@ try {
   ok(await ev(`return document.querySelectorAll("#smdPrep [data-act=p-o2-group]").length;`) === 4, "four MBBS groups");
   await click("#smdPrep [data-act=p-o2-skip]");
   ok(await step(3), "Skip moves on without a group");
-  await click("#smdPrep [data-act=p-o2-skip]"); await click("#smdPrep [data-act=p-o2-skip]"); await click("#smdPrep [data-act=p-o2-skip]");
+  await click("#smdPrep [data-act=p-o2-skip]"); await click("#smdPrep [data-act=p-o2-skip]"); await click("#smdPrep [data-act=p-o2-skip]"); await click("#smdPrep [data-act=p-o2-skip]");
   ok(await until(`return /needs a connection/.test(document.querySelector("#smdPrep .o2-app").textContent);`, 10000), "no Paediatrics file on this phone: says so, no stand-in from another subject");
   ok(await store(`s.pl.exam==="neet-pg" && s.pl.spec==="paediatrics" && s.pl.stream==="mbbs"`) === true, "the MBBS plan is saved: " + await store(`JSON.stringify(s.pl)`));
-  await shot("7-offline");
+  await shot("8-offline");
   await click("#smdPrep [data-act=p-o2-back]");
-  ok(await step(5), "Back returns to the plan");
+  ok(await step(6), "Back returns to the plan");
 
   // ---- flag off: the old onboarding
   await fresh(`localStorage.setItem("smd_prep_ob2","0");`);

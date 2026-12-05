@@ -20,7 +20,8 @@ test("the prototype's streams, specialties, groups, pains, minutes and times", (
   assert.deepEqual(O.UG_GROUPS.map((g) => g.v), ["NEET PG", "INI-CET", "Both: NEET PG + INI-CET", "International"]);
   assert.deepEqual(O.MINS, [5, 10, 20]);
   assert.equal(O.TIMES.length, 4);
-  assert.equal(O.N, 9);
+  assert.equal(O.N, 10);
+  assert.deepEqual(O.WHY.map((w) => w[1]).slice(0, 5), ["Nucleus360", "IQoach", "Focus timer that locks apps", "Boss battles", "We remind you"]);
 });
 
 test("the SS target is asked (and required) only for a PG on an SS group", () => {
@@ -104,7 +105,7 @@ test("needs: first open only", () => {
 
 test("copy: the prototype's lines, no em-dash in app text", () => {
   for (const s of ["Your seat,<br><em>in 10 min a day.</em>", "First: who are you?", "Most popular", "18% already done", "Dr Ananya K., MD", "Day 1 streak started",
-    "Start Day 1: I'm in", "Restart: try another stream", "Skip", "What trips you up", "Lock my ", "Try my first question", "See my Day 1", "NEET PG · NEET SS · USMLE · PLAB · MRCP"]) assert.ok(SRC.includes(s), s);
+    "Start Day 1: I'm in", "Restart: try another stream", "Skip", "Not another<br><em>MCQ bank.</em>", "See my plan", "What trips you up", "Lock my ", "Try my first question", "See my Day 1", "NEET PG · NEET SS · USMLE · PLAB · MRCP"]) assert.ok(SRC.includes(s), s);
   const code = SRC.split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join("\n");
   assert.ok(!/—/.test(code), "no em-dash");
 });

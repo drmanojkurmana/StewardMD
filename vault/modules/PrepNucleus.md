@@ -75,12 +75,14 @@ PrepNucleus for the first time (not the app's intro storyboard).
   1 hook (PrepNucleus logo + "NEET PG · NEET SS · USMLE · PLAB · MRCP", mascot `prep/art/ob-mascot-336.webp`, quote) and
   who are you; 2 specialty (13 chips, Still exploring before PG); 3 group (PG: NEET SS, INI-SS, Both, DrNB/FNB, staying
   updated; UG: NEET PG, INI-CET, Both, International) + SS target chips (required on an SS group); 4 pains; 5 minutes
-  5/10/20 (10 "Most popular"); 6 plan (18% bar); 7 a real bank question; 8 habit time; 9 finish (Start Day 1, confetti,
-  Restart). Skip moves on with the field empty (no group: NEET-SS for PG, NEET-PG otherwise).
+  5/10/20 (10 "Most popular"); 6 why PrepNucleus (owner addition: `WHY`, 13 rows, each a shipped module: Nucleus360,
+  IQoach, Focus timer that locks apps, Boss battles, We remind you (nudges), ReWise, PYQs, spaced cards, lessons read aloud,
+  Ask MaiK, PrepReels, Arena, Spot diagnosis; add a row only for a feature that exists); 7 plan (18% bar); 8 a real bank
+  question; 9 habit time; 10 finish (Start Day 1, confetti, Restart). Skip moves on with the field empty (no group: NEET-SS for PG, NEET-PG otherwise).
 - **Copy** is the prototype's, with its em-dashes as ":" or "·" (house rule). The quote is the prototype's sample.
 - **Colours** (`prep-ob2.css`): the prototype layout on prep.css tokens: `--pn-pri` accents, `--pn-fill` amber buttons,
   prussian plan card with an amber bar; follows light/dark. Avatars and confetti in prussian/amber.
-- **Saved** on 6 -> 7 (before the question) and again at Start Day 1 through `PREP_PLAN.applyPlan` (exam, NEET-SS group
+- **Saved** on 7 -> 8 (before the question) and again at Start Day 1 through `PREP_PLAN.applyPlan` (exam, NEET-SS group
   from the target, INI-SS subject, minutes, reminder) plus `pl.ob2, stream, spec, grp, target, pain`. prep-plan keeps
   5/10/20 (`OB_MINUTES`); Settings lists the current one beside its own scale.
 - **The question** (`questionSubjects`): MBBS-level groups use the specialty's MBBS subject (Still exploring: Medicine);

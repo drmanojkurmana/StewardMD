@@ -8,7 +8,8 @@ Dated architectural calls + why. Newest first. Keep each short: **decision · wh
 ## 2026-12-05 · PrepNucleus first open is the owner's mobile prototype, in PrepNucleus colours
 **Decision.** New `prep-ob2.js` replaces the four-step plan onboarding on the first PrepNucleus open, built screen for
 screen from the owner's mobile prototype (hook + who are you, specialty, group + SS target, pains, 5/10/20 minutes, plan
-with 18%, first question, habit time, finish; Skip on every screen but the last), with the PrepNucleus logo and theme
+with 18%, first question, habit time, finish; Skip on every screen but the last), plus a "Not another MCQ bank" screen
+before the plan listing what PrepNucleus offers (owner addition; only shipped features), with the PrepNucleus logo and theme
 colours. The first question is a real bank question from the subject matching the specialty and grade. Details in
 [[modules/PrepNucleus]].
 **Why.** Owner: "same as the prototype, 100% similar", "not oncology question for all", "rather than green use
