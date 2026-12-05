@@ -199,7 +199,7 @@
     var c = O.c, i = O.i, gs = groups();
     if (i === 0) return page(
       '<div class="o2-hero"><img class="o2-logo o2-lg-l" src="/prep/art/logo-ob-light-240.webp" alt="" width="120" height="120" decoding="async"><img class="o2-logo o2-lg-d" src="/prep/art/logo-ob-dark-240.webp" alt="" width="120" height="120" decoding="async">' +
-      '<p class="o2-brand">PrepNucleus</p><p class="o2-tag">MBBS · Intern · PG</p></div>' +
+      '<p class="o2-brand">PrepNucleus</p><p class="o2-tag">NEET-PG · NEET-SS · USMLE · PLAB · MRCP</p></div>' +
       head("", "Your exam,<br><em>a little every day.</em>", "Tell us who you are first. Then we build the plan for <b>your</b> specialty and <b>your</b> exam, and end with one question from it.") +
       nav("Build my plan", true) + '<p class="o2-micro">About a minute · Tap only · Change anything later in Settings</p>');
     if (i === 1) return page(head("Who are you?", "First, <em>who are you?</em>", "This routes everything after it: no MBBS plan for a PG, no PG plan for an intern.") +

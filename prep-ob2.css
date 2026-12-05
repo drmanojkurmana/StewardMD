@@ -6,7 +6,7 @@
 .pn-root .o2-lg-d, body.dark .pn-root .o2-lg-l { display: none; }
 body.dark .pn-root .o2-lg-d { display: block; }
 .pn-root .o2-brand { margin: 10px 0 0; font-size: 24px; font-weight: 800; letter-spacing: -.01em; color: var(--pn-text); }
-.pn-root .o2-tag { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--pn-mut); }
+.pn-root .o2-tag { margin: 0; max-width: 100%; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-wrap: balance; text-transform: uppercase; color: var(--pn-mut); }
 .pn-root .o2-s0 .pl-q { text-align: center; }
 .pn-root .o2-s0 .pl-q + .pn-mut { text-align: center; text-wrap: pretty; }
 .pn-root .o2-body .pl-q em { font-style: normal; color: var(--pn-pri-ink); }
