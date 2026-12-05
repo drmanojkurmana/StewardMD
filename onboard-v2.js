@@ -1071,7 +1071,7 @@
     D.body.appendChild(_root); D.body.style.overflow = "hidden";
     try { if (G.SMD_FLOW && G.SMD_FLOW.on()) G.SMD_FLOW.stage(true); } catch (e) {}
     _bar = D.createElement("div"); _bar.id = BAR_ID;
-    var bcl = D.body.classList; if (!bcl.contains("dark") && !bcl.contains("v3-dark")) _bar.className = "light";
+    var bcl = D.body.classList; if (!bcl.contains("dark") && !bcl.contains("v3-dark") && !D.documentElement.classList.contains("smd-ob-teal")) _bar.className = "light";
     _bar.innerHTML = '<button type="button" aria-label="Sign in, I already have an account">Sign in</button>';
     _bar.firstChild.onclick = function () { hap(); finishPre("signin"); };
     D.body.appendChild(_bar);

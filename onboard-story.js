@@ -810,7 +810,7 @@
       D.body.appendChild(el);
       var small = Math.min(G.innerWidth, G.innerHeight) < 360;
       var ob = /^[psf]_/.test(track), bd = D.body && D.body.classList;
-      if (ob && bd && !bd.contains("dark") && !bd.contains("v3-dark")) el.className += " ss-light";
+      if (ob && bd && !bd.contains("dark") && !bd.contains("v3-dark") && !D.documentElement.classList.contains("smd-ob-teal")) el.className += " ss-light";   // teal onboarding: always the dark ink
       if (typeof opts.signin === "function") el.className += " ss-pairmode";
       S = { signin: typeof opts.signin === "function" ? opts.signin : null, light: el.className.indexOf("ss-light") > -1, track: track, el: el, cv: el.querySelector("canvas"), answers: {}, i: 0, gen: 0, N: small ? 1000 : 1600, reduced: reduced(), resolve: resolve, you: -1, pt: [], fc: 0, fsum: 0 };
       S.ctx = S.cv.getContext("2d");
