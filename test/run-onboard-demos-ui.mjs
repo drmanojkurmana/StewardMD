@@ -31,7 +31,7 @@ const finish = async (id) => {
   ok(await has("#smdDemo .k-end"), id + ": ends on what you just used");
   await shot(id + "-end");
   await tap('#smdDemo [data-d="done"]'); await p.waitForTimeout(500);
-  const r = await p.evaluate(() => ({ r: window.__dr, gone: !document.getElementById("smdDemo"), ev: window.__ev.map((x) => x[0]) }));
+  const r = await p.evaluate(() => ({ r: window.__dr, gone: ![...document.querySelectorAll("#smdDemo")].some((x) => !x.closest(".smd-dust-ghost")), ev: window.__ev.map((x) => x[0]) }));
   ok(r.r && r.r.done && r.r.demo === id && r.gone, id + ": resolves done and closes");
   ok(r.ev[0] === "ob2_demo_view" && r.ev[r.ev.length - 1] === "ob2_demo_done", id + ": tracks view and done " + r.ev.join(","));
 };
@@ -125,7 +125,7 @@ await shot("clinic-3"); await next(); await finish("clinic");
 
 // skip, and unknown ids
 await start("eye"); await tap('#smdDemo [data-d="skip"]'); await p.waitForTimeout(500);
-ok(await p.evaluate(() => window.__dr && window.__dr.skipped && !document.getElementById("smdDemo")), "skip closes a demo");
+ok(await p.evaluate(() => window.__dr && window.__dr.skipped && ![...document.querySelectorAll("#smdDemo")].some((x) => !x.closest(".smd-dust-ghost"))), "skip closes a demo");
 ok(await p.evaluate(() => window.SMD_DEMOS.play("nope").then((r) => r.unknown)), "an unknown demo resolves at once");
 
 // The who, toolkit and Pro screens for each family (signed-in run, driven to each step).

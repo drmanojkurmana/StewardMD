@@ -109,3 +109,12 @@ test("copy: the prototype's lines, no em-dash in app text", () => {
   const code = SRC.split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join("\n");
   assert.ok(!/—/.test(code), "no em-dash");
 });
+
+test("every why row has a line icon that the app's icon set has (no empty tile on iPad)", () => {
+  const HOME = fs.readFileSync(new URL("../home.js", import.meta.url), "utf8");
+  const block = HOME.slice(HOME.indexOf("var ICON = {"), HOME.indexOf("window.ICONS ="));
+  for (const w of O.WHY) {
+    assert.ok(typeof w[3] === "string" && w[3], w[1] + " has an icon name");
+    assert.ok(new RegExp("[{,\\s]\"?" + w[3] + "\"?\\s*:").test(block), w[1] + " -> " + w[3] + " is in home.js ICON");
+  }
+});

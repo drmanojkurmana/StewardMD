@@ -1,5 +1,5 @@
 /* Headless: onboarding before sign-in (owner, 2026-12-04).
- *   1. Fresh install, after the brand intro: "Who is using StewardMD?" with "Sign in" top right.
+ *   1. Fresh install, after the brand intro: "Who are you?" with "Sign in" top right.
  *   2. "Sign in" closes it at once and hands over to the disclaimer / sign-in; it does not come back on relaunch.
  *   3. Persona path (owner 2026-12-04): role + specialty -> the persona story -> its demo -> the ranked toolkit ->
  *      Pro for their tools -> Continue free -> sign-in; role and specialty saved on the phone.
@@ -21,7 +21,9 @@ async function open(seed, path = "") {
   await p.goto(BASE + path); return p;
 }
 const skipIntro = async (p) => { await p.waitForTimeout(1500); await p.evaluate(() => { const s = document.getElementById("introPosterSkip"); if (s) s.click(); }); };
-const has = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s); return !!(e && e.isConnected && getComputedStyle(e).display !== "none"); }, sel);
+// The dust ghost (onboard-flow.js) is a frozen copy of a leaving screen for about a second: it is not the screen.
+const has = (p, sel) => p.evaluate((s) => { const e = [...document.querySelectorAll(s)].find((x) => !x.closest(".smd-dust-ghost")); return !!(e && e.isConnected && getComputedStyle(e).display !== "none"); }, sel);
+const tapField = (p) => p.mouse.click(p.viewportSize().width / 2, p.viewportSize().height * 0.55);
 const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await has(p, sel)) return true; await p.waitForTimeout(150); } return false; };
 
 // 1 + 2
@@ -68,10 +70,11 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
   const lines0 = await p.evaluate(() => document.querySelector("#smdStory .ss-text").textContent);
   await p.waitForTimeout(4500);
   ok(await p.evaluate((t) => document.querySelector("#smdStory .ss-text").textContent === t, lines0), "no auto timer: the scene waits");
-  await p.mouse.click(p.viewportSize().width - 30, p.viewportSize().height / 2); await p.waitForTimeout(400);
-  ok(await p.evaluate((t) => document.querySelector("#smdStory .ss-text").textContent === t, lines0), "a stray tap on the dots does not advance");
-  ok(await has(p, "#smdStory .ss-next"), "a Next button on the scene");
-  for (let i = 0; i < 8 && !(await has(p, "#smdStory .ss-cta")); i++) { await p.click("#smdStory .ss-next"); await p.waitForTimeout(450); }
+  ok(!(await has(p, "#smdStory .ss-next")) && !(await has(p, "#smdStory .ss-pair")), "no Next button and no Skip / Sign up pair (owner 2026-12-05)");
+  ok(/Tap anywhere/.test(await p.evaluate(() => document.querySelector("#smdStory .ss-hint").textContent)), "the hint says tap anywhere");
+  await tapField(p); await p.waitForTimeout(400);
+  ok(await p.evaluate((t) => document.querySelector("#smdStory .ss-text").textContent !== t, lines0), "a tap anywhere moves to the next scene");
+  for (let i = 0; i < 8 && !(await has(p, "#smdStory .ss-cta")); i++) { await tapField(p); await p.waitForTimeout(450); }
   ok(await waitFor(p, "#smdStory .ss-cta"), "story ends on its call to action");
   await p.waitForTimeout(900); await p.click("#smdStory .ss-cta");
   ok(await waitFor(p, '#smdDemo[data-demo="surgeon"]'), "the surgeon demo follows the story");
@@ -92,15 +95,17 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
   ok(await waitFor(p, "#ob2Root .obp-hero"), "the toolkit follows the demo");
   const hero = await p.evaluate(() => document.querySelector("#ob2Root .obp-hero b").textContent);
   ok(/SURG/i.test(hero), "a surgeon's first tool is SURGx: " + hero);
-  // Every tool row has its own story; Skip and Sign up sit under the toolkit.
+  // Every tool row has its own story; Sign in is the pill at the top right, nothing under the toolkit.
   const rows = await p.evaluate(() => [...document.querySelectorAll('#ob2Root [data-a="ptool"]')].map((b) => [b.dataset.v, !!b.querySelector(".obp-play")]));
   ok(rows.length >= 5 && rows.every((r) => r[1]), "every toolkit row has a Story button " + JSON.stringify(rows));
-  ok(await has(p, '#ob2Root .ob2-pair [data-a="preskip"]') && await has(p, '#ob2Root .ob2-pair [data-a="presignin"]'), "Skip and Sign up or sign in under the toolkit");
-  ok(!(await p.evaluate(() => { const b = document.getElementById("smdOb2Pre"); return b && getComputedStyle(b).display !== "none"; })), "no second Sign in pill on the toolkit");
+  ok(!(await has(p, '#ob2Root .ob2-pair')), "no Skip / Sign up pair under the toolkit");
+  ok(await has(p, "#smdOb2Pre button"), "the Sign in pill shows on the toolkit");
+  const glass = await p.evaluate(() => getComputedStyle(document.querySelector("#smdOb2Pre button")).backdropFilter || getComputedStyle(document.querySelector("#smdOb2Pre button")).webkitBackdropFilter);
+  ok(/blur/.test(glass) && /saturate/.test(glass), "the Sign in pill is liquid glass: " + glass);
   await p.click('#ob2Root [data-a="ptool"][data-v="pglog"]');
   ok(await waitFor(p, "#smdStory.ss-f_pglog"), "tapping eLogbook plays its own story");
-  ok(await has(p, "#smdStory .ss-pair [data-ss=\"signin\"]"), "the tool story has Skip and Sign up under it");
-  for (let i = 0; i < 6 && !(await has(p, "#smdStory .ss-cta")); i++) { await p.click("#smdStory .ss-next"); await p.waitForTimeout(450); }
+  ok(!(await has(p, "#smdStory .ss-pair")) && await has(p, "#smdOb2Pre button"), "the tool story: Sign in at the top right, no pair under it");
+  for (let i = 0; i < 6 && !(await has(p, "#smdStory .ss-cta")); i++) { await tapField(p); await p.waitForTimeout(450); }
   ok(/toolkit/i.test(await p.evaluate(() => document.querySelector("#smdStory .ss-cta").textContent)), "the tool story goes back to the toolkit");
   await p.waitForTimeout(900); await p.click("#smdStory .ss-cta");
   ok(await waitFor(p, "#ob2Root .obp-hero"), "back on the toolkit after the tool story");

@@ -72,21 +72,21 @@
   var PG_PAINS = ["Guidelines keep changing", "I forget what I read", "No time between duties", "PYQs feel random", "No structured plan"];
   var UG_PAINS = ["Concepts don't stick", "I forget what I read", "No time with classes / duty", "PYQs feel random", "No structured plan"];
   var MINS = [5, 10, 20];
-  // The "why PrepNucleus" screen (owner 2026-12-05): only what the app does today (each row names its module).
+  // The "why PrepNucleus" screen (owner 2026-12-05): only what the app does today (each row names its module). [emoji, title, line, icon]
   var WHY = [
-    ["\uD83D\uDD2C", "Nucleus360", "One topic, A to Z, as MCQs in chapter order. A coverage meter and a one-page revision list at the end."], // prep-nucleus360.js
-    ["\uD83E\uDDE0", "IQoach", "Tap how sure you were. See what you really know and what you were only guessing."], // prep-coach.js
-    ["\uD83D\uDD12", "Focus timer that locks apps", "Timer or Pomodoro that blocks distracting apps until your session ends."], // prep-focus.js + SmdFocus
-    ["\u2694\uFE0F", "Boss battles", "20 hard questions, 3 lives, one boss for every subject in your plan."], // prep-play.js
-    ["\uD83D\uDD14", "We remind you", "Nudges worked out from your own progress: revision due, weak topics, your streak. Never spam."], // prep-nudges.js
-    ["\uD83D\uDDD3\uFE0F", "ReWise", "A revision timetable that tells you what to read and practise each day, with grand tests."], // prep-timetable.js
-    ["\uD83D\uDCDC", "Previous year papers", "PYQs in your exam's pattern, tagged by topic."], // prep-pyq.js
-    ["\uD83C\uDCCF", "Spaced flashcards", "Cards that come back just before you would forget them."], // prep-cards.js (FSRS)
-    ["\uD83C\uDFA7", "Lessons that read aloud", "Short chapter lessons, one visual, 3 quick questions. Listen offline."], // prep-lessons.js + prep-voice.js
-    ["\uD83D\uDCAC", "Ask MaiK", "\u201CWhy is B wrong?\u201D on every answer, even offline with MaiK on your phone."], // prep-ask.js + prep-teacher.js
-    ["\uD83D\uDCF1", "PrepReels", "Swipe through questions, pearls and images when you have two minutes."], // prep-medigram.js
-    ["\uD83C\uDFC6", "Arena", "Challenge friends, climb your college board, study in groups."], // prep-arena.js + prep-social.js
-    ["\uD83E\uDE7B", "Spot diagnosis of the day", "One image, 10 seconds, the same for everyone."] // prep-play.js
+    ["\uD83D\uDD2C", "Nucleus360", "One topic, A to Z, as MCQs in chapter order. A coverage meter and a one-page revision list at the end.", "hub"], // prep-nucleus360.js
+    ["\uD83E\uDDE0", "IQoach", "Tap how sure you were. See what you really know and what you were only guessing.", "brain"], // prep-coach.js
+    ["\uD83D\uDD12", "Focus timer that locks apps", "Timer or Pomodoro that blocks distracting apps until your session ends.", "lock"], // prep-focus.js + SmdFocus
+    ["\u2694\uFE0F", "Boss battles", "20 hard questions, 3 lives, one boss for every subject in your plan.", "bolt"], // prep-play.js
+    ["\uD83D\uDD14", "We remind you", "Nudges worked out from your own progress: revision due, weak topics, your streak. Never spam.", "bell"], // prep-nudges.js
+    ["\uD83D\uDDD3\uFE0F", "ReWise", "A revision timetable that tells you what to read and practise each day, with grand tests.", "clock"], // prep-timetable.js
+    ["\uD83D\uDCDC", "Previous year papers", "PYQs in your exam's pattern, tagged by topic.", "note"], // prep-pyq.js
+    ["\uD83C\uDCCF", "Spaced flashcards", "Cards that come back just before you would forget them.", "copy"], // prep-cards.js (FSRS)
+    ["\uD83C\uDFA7", "Lessons that read aloud", "Short chapter lessons, one visual, 3 quick questions. Listen offline.", "play"], // prep-lessons.js + prep-voice.js
+    ["\uD83D\uDCAC", "Ask MaiK", "\u201CWhy is B wrong?\u201D on every answer, even offline with MaiK on your phone.", "ai"], // prep-ask.js + prep-teacher.js
+    ["\uD83D\uDCF1", "PrepReels", "Swipe through questions, pearls and images when you have two minutes.", "device"], // prep-medigram.js
+    ["\uD83C\uDFC6", "Arena", "Challenge friends, climb your college board, study in groups.", "award"], // prep-arena.js + prep-social.js
+    ["\uD83E\uDE7B", "Spot diagnosis of the day", "One image, 10 seconds, the same for everyone.", "xray"] // prep-play.js
   ];
   // [reminder HH:MM, label, the time as "See you X tomorrow" says it]
   var TIMES = [["07:00", "🌅 Before rounds · 7 AM", "7 AM"], ["13:00", "☕ After OPD · 1 PM", "1 PM"], ["21:00", "🌙 After dinner · 9 PM", "9 PM"], ["23:00", "🌃 Night owl · 11 PM", "11 PM"]];
@@ -182,6 +182,8 @@
     if (ex === "ini-ss") { var s = find(SPECS, c.spec) || {}; out.subject = targetId(c) || s.ss || null; }
     return out;
   }
+  // A line icon from the app's set (owner 2026-12-05, iPad: three rows showed an empty tile); the emoji only if the set is missing.
+  function whyIcon(w) { try { var I = typeof window !== "undefined" && window.ICONS; if (I && I.has && I.has(w[3])) return I.get(w[3]); } catch (e) {} return w[0]; }
   var PURE = { N: N, WHY: WHY, STREAMS: STREAMS, SPECS: SPECS, PG_GROUPS: PG_GROUPS, UG_GROUPS: UG_GROUPS, TARGET_ID: TARGET_ID, MINS: MINS, TIMES: TIMES,
     PG_PAINS: PG_PAINS, UG_PAINS: UG_PAINS, ssTargets: ssTargets, isPg: isPg, specsFor: specsFor, groupsFor: groupsFor, painsFor: painsFor,
     showTarget: showTarget, examId: examId, targetId: targetId, ssGroup: ssGroup, canNext: canNext, questionSubjects: questionSubjects,
@@ -253,7 +255,7 @@
       '<div class="cta" data-key="o2-cta">' + btn("That's me: continue →", canNext(3, c)) + "</div>");
     if (i === 5) return page('<span class="kicker">Step 6 · Why PrepNucleus</span>' + h2("Not another<br><em>MCQ bank.</em>") +
       '<p class="sub">Most prep apps hand you questions. PrepNucleus plans your day, coaches how you think, keeps your phone out of the way and brings you back tomorrow.</p>' +
-      '<ul class="o2-why">' + WHY.map(function (w) { return '<li><span class="ic" aria-hidden="true">' + w[0] + "</span><span><b>" + esc(w[1]) + "</b><span>" + esc(w[2]) + "</span></span></li>"; }).join("") + "</ul>" +
+      '<ul class="o2-why">' + WHY.map(function (w) { return '<li><span class="ic" aria-hidden="true">' + whyIcon(w) + "</span><span><b>" + esc(w[1]) + "</b><span>" + esc(w[2]) + "</span></span></li>"; }).join("") + "</ul>" +
       '<div class="cta" data-key="o2-cta">' + btn("See my plan \u2192", true) + '<p class="micro">All in one app, built for doctors on duty</p></div>');
     if (i === 4) return page('<span class="kicker">Step 5 · Keep it doable</span>' + h2("How much can you<br><em>really do daily?</em>") +
       '<p class="sub">Be honest, not heroic. A plan you finish daily beats a plan you quit on Day 3.</p>' +

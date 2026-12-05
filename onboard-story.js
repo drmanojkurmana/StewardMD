@@ -152,13 +152,18 @@
     ];
   }
   // Haptic patterns: [[SMD_HAPTICS kind, ms after the shape lands], ...]. Short, few, never a continuous buzz.
+  var SWARM_HOLD = 140, SWARM_SPREAD = 520;   /* owner: 30-40% slower than the first cut, not slower */   // ms the cloud buzzes before dots start landing; the landing wave's length
   var PATTERNS = {
     tap: [["medium", 0]], land: [["heavy", 0]], warn: [["warning", 0]], done: [["success", 0]],
     lock: [["medium", 0], ["heavy", 120]],
     bloom: [["heavy", 0], ["light", 120], ["success", 300]],
     heartbeat: [["heavy", 0], ["light", 150], ["heavy", 950], ["light", 1100]],
-    scatter: [["light", 0], ["light", 60], ["light", 130], ["light", 210], ["warning", 320]],
-    fall: [["light", 0], ["light", 110], ["light", 240], ["light", 400], ["medium", 600]]
+    scatter: [["medium", 0], ["medium", 60], ["medium", 130], ["heavy", 210], ["warning", 320]],
+    fall: [["medium", 0], ["medium", 110], ["medium", 240], ["heavy", 400], ["heavy", 600]],
+    // The swarm forming (owner 2026-12-05: "strong haptics as per swarm formation"): a buzz that tightens and strengthens
+    // as the dots converge on the shape, ending on a hard lock as it lands. Timed to retarget's centre-out wave.
+    swarm: [["medium", 0], ["medium", 110], ["medium", 210], ["heavy", 300], ["medium", 380], ["heavy", 450], ["heavy", 510], ["heavy", 565],
+      ["heavy", 615], ["heavy", 665], ["heavy", 720], ["heavy", 800], ["heavy", 950]]
   };
   // The count-up tick interval: slow at first, faster as it nears the number (a crescendo), in ms.
   function tickGap(f) { return Math.round(150 - 100 * Math.max(0, Math.min(1, f))); }
@@ -239,8 +244,6 @@
     "#smdStory .ss-in .ss-opt{opacity:1;transform:none}" +
     "#smdStory .ss-opt:active{transform:scale(.96)}#smdStory .ss-opt.on{background:#f5f3ee;color:#0b1016;border-color:#f5f3ee}" +
     "#smdStory .ss-cta{position:relative;overflow:hidden;min-height:58px;border:0;border-radius:18px;background:#f5f3ee;color:#0b1016;font:700 17px/1 " + F + ";opacity:0;transform:translateY(14px) scale(.98);transition:opacity .5s ease .5s,transform .7s cubic-bezier(.23,1,.32,1) .5s}" +
-    "#smdStory .ss-next{align-self:center;min-width:160px;min-height:54px;padding:0 28px;border:1px solid rgba(255,255,255,.22);border-radius:27px;background:rgba(255,255,255,.08);color:inherit;font:600 16px/1 " + F + ";opacity:0;transform:translateY(10px);transition:opacity .45s ease .35s,transform .6s cubic-bezier(.23,1,.32,1) .35s,background-color .2s ease}" +
-    "#smdStory .ss-in .ss-next{opacity:1;transform:none}#smdStory .ss-next:active{transform:scale(.96);background:rgba(255,255,255,.16)}" +
     "#smdStory .ss-in .ss-cta{opacity:1;transform:none}#smdStory .ss-cta:active{transform:scale(.97)}" +
     "#smdStory .ss-cta::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:ss-sheen 2.8s ease-in-out 1.4s infinite}" +
     "@keyframes ss-sheen{0%{left:-60%}45%,100%{left:130%}}" +
@@ -249,14 +252,13 @@
     // The onboarding opener: owner palette, no glow, no sheen, no frosted glass; the fifth option spans the row.
     "#smdStory.ss-ob2 .ss-glow,#smdStory.ss-ob2 .ss-cta::after{display:none}#smdStory.ss-ob2 .ss-opt{-webkit-backdrop-filter:none;backdrop-filter:none;background:#141414;border-color:rgba(255,255,255,.12)}" +
     "#smdStory.ss-ob2 .ss-opt:last-child:nth-child(odd){grid-column:1/-1}#smdStory.ss-ob2 .ss-opt.on{background:#f2f2f0;color:#0a0a0a}#smdStory.ss-ob2 :focus-visible{outline-color:#1f9e8a}" +
-    "#smdStory .ss-pair{display:flex;gap:10px}#smdStory .ss-pair button{flex:1 1 0;min-height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:600 15px/1.2 " + F + "}" +
-    "#smdStory .ss-pair button:active{transform:scale(.97)}#smdStory.ss-pairmode .ss-skip{display:none}" +
+    "#smdStory.ss-pairmode .ss-skip{display:none}" +
     // Light phone: the same black-and-white look, inverted.
     "#smdStory.ss-light{color:#141414}#smdStory.ss-light .ss-bars i{background:rgba(0,0,0,.14)}#smdStory.ss-light .ss-bars b{background:#141414}" +
     "#smdStory.ss-light .ss-l + .ss-l{color:rgba(20,20,20,.66)}#smdStory.ss-light .ss-l em{color:#075c50}#smdStory.ss-light .ss-src,#smdStory.ss-light .ss-hint{color:rgba(20,20,20,.5)}" +
-    "#smdStory.ss-light .ss-skip{background:rgba(0,0,0,.06)}#smdStory.ss-light .ss-next{border-color:rgba(0,0,0,.18);background:rgba(0,0,0,.04)}#smdStory.ss-light .ss-pair button{border-color:rgba(0,0,0,.16)}" +
+    "#smdStory.ss-light .ss-skip{background:rgba(0,0,0,.06)}" +
     "#smdStory.ss-light .ss-cta{background:#141414;color:#f6f5f2}#smdStory.ss-light :focus-visible{outline-color:#075c50}" +
-    "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-next,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
+    "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
 
   var S = null; // the running story
 
@@ -590,16 +592,20 @@
   // The transition into a scene: a staggered wave from the centre, plus an impulse for burst, swirl and rain.
   function retarget(tg, sc, now) {
     var R = tg.R, P = S.P, r = rng(5 + S.i), maxD = R.s * 0.75, fx = sc.fx || "wave";
+    S.R = R; S.swarmT0 = now;
     for (var q = 0; q < P.length; q++) {
       var p = P[q], t = tg.pts[q % tg.pts.length];
-      p.tx = t[0] + (r() - .5) * 1.4; p.ty = t[1] + (r() - .5) * 1.4; p.c = tg.col[q] == null ? 0 : tg.col[q];
+      p.tx = t[0] + (r() - .5) * 3.2; p.ty = t[1] + (r() - .5) * 3.2; p.c = tg.col[q] == null ? 0 : tg.col[q];   /* a swarm, not a stencil: dots crowd around each target */
       if (S.reduced) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; p.at = 0; continue; }
       var dx = p.x - R.cx, dy = p.y - R.cy, dd = Math.sqrt(dx * dx + dy * dy) || 1;
-      p.at = now + Math.min(1, Math.hypot(p.tx - R.cx, p.ty - R.cy) / maxD) * 380 + r() * 60;
+      // Owner 2026-12-05: "before one enjoys the show of the swarm it ends in a second". The dots first mill about as a
+      // buzzing cloud, then peel off into the shape from the centre out over about two seconds.
+      p.at = now + SWARM_HOLD + Math.min(1, Math.hypot(p.tx - R.cx, p.ty - R.cy) / maxD) * SWARM_SPREAD + r() * 100;
       if (fx === "burst") { var k = 6 + r() * 10; p.vx += dx / dd * k; p.vy += dy / dd * k; p.at += 140; }
       else if (fx === "swirl") { var w = 5 + r() * 5; p.vx += -dy / dd * w; p.vy += dx / dd * w; }
-      else if (fx === "rain") { p.y = -10 - r() * S.H * 0.6; p.x = p.tx + (r() - .5) * 40; p.vx = 0; p.vy = 2 + r() * 3; p.at = now + r() * 500; }
+      else if (fx === "rain") { p.y = -10 - r() * S.H * 1.2; p.x = p.tx + (r() - .5) * 60; p.vx = 0; p.vy = 1.5 + r() * 2.5; p.at = now + 120 + r() * 650; }
     }
+    if (!S.reduced) pattern("swarm");
     if (!S.reduced) { var g = S.el.querySelector(".ss-glow"); if (g) { g.classList.add("kick"); G.setTimeout(function () { g.classList.remove("kick"); }, 420); } }
   }
   function frame(t) {
@@ -608,7 +614,7 @@
     var raw = t - (S.lt || t), dt = Math.min(2.5, raw / 16.67); S.lt = t;
     // Adaptive budget: after a second of frames, a slow device draws half the points.
     if (raw > 0 && S.fc < 90) { S.fc++; S.fsum += raw; if (S.fc === 90 && S.fsum / 90 > 24 && S.P.length > 700) { S.P.length = Math.floor(S.P.length / 2); S.lite = true; } }
-    var ctx = S.ctx, W = S.W, H = S.H, P = S.P, pal = palOf(S.pal), k = 0.055 * dt, damp = Math.pow(0.8, dt), mo = S.reduced, slow = S.paused ? 0.25 : 1;
+    var ctx = S.ctx, W = S.W, H = S.H, P = S.P, pal = palOf(S.pal), k = 0.044 * dt, damp = Math.pow(0.82, dt), mo = S.reduced, slow = S.paused ? 0.25 : 1;
     if (mo) ctx.clearRect(0, 0, W, H);
     else { ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0," + (S.lite ? 0.6 : 0.36) + ")"; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "source-over"; }
     var buckets = [[], [], []], ptr = S.ptr, pr = 76;
@@ -616,13 +622,21 @@
       var p = P[i];
       if (!mo) {
         if (t >= p.at) { p.vx = (p.vx + (p.tx - p.x) * k * slow) * damp; p.vy = (p.vy + (p.ty - p.y) * k * slow) * damp; }
-        else { p.vx *= 0.97; p.vy = p.vy * 0.97 + (S.fx === "rain" ? 0.25 * dt : 0); }
+        else if (S.fx === "rain") { p.vx = p.vx * 0.97 + Math.sin(t / 300 + p.j * 5) * 0.03 * dt; p.vy = p.vy * 0.975 + 0.18 * dt; }
+        else if (S.R) {    // the cloud: each dot loops around the swarm's drifting centre, a little off its own way
+          var Rr = S.R, sw = (t - S.swarmT0) / 1000, ccx = Rr.cx + Math.sin(sw * 1.3) * Rr.s * 0.12, ccy = Rr.cy + Math.cos(sw * 1.7) * Rr.s * 0.08;
+          var ox = p.x - ccx, oy = p.y - ccy, od = Math.sqrt(ox * ox + oy * oy) || 1, ring = Rr.s * (0.22 + 0.18 * ((p.j * 7) % 1));
+          var pull = (od - ring) * 0.0016, spin = 0.11 * (p.j > 3.14 ? 1 : -1);
+          p.vx += (-ox / od * pull * 60 - oy / od * spin * 6 + Math.sin(t / 230 + p.j * 5) * 0.35) * dt * 0.1;
+          p.vy += (-oy / od * pull * 60 + ox / od * spin * 6 + Math.cos(t / 260 + p.j * 4) * 0.35) * dt * 0.1;
+          p.vx *= Math.pow(0.96, dt); p.vy *= Math.pow(0.96, dt);
+        } else { p.vx *= 0.97; p.vy *= 0.97; }
         if (ptr && ptr.on) { var ex = p.x - ptr.x, ey = p.y - ptr.y, e2 = ex * ex + ey * ey; if (e2 < pr * pr && e2 > 1) { var ed = Math.sqrt(e2), f = (1 - ed / pr) * 3.2; p.vx += ex / ed * f; p.vy += ey / ed * f; } }
         p.x += p.vx * dt; p.y += p.vy * dt;
       }
       buckets[p.c].push(p);
     }
-    var breathe = mo ? 0 : 0.7;
+    var breathe = mo ? 0 : 1.5;   // every dot hovers in place, like a bee in a swarm
     for (var b = 0; b < 3; b++) {
       var bk = buckets[b], sz = b === 1 ? 2.6 : b === 2 ? 1.8 : 2.1;
       if (b === 1 && !S.lite && !mo) {     // a soft halo on accent points
@@ -631,7 +645,7 @@
         ctx.fill(); ctx.globalAlpha = 1;
       }
       ctx.fillStyle = pal.c[b]; ctx.beginPath();
-      for (var q = 0; q < bk.length; q++) { var o = bk[q], wob = breathe * Math.sin(t / 900 + o.j); ctx.rect(o.x + wob - sz / 2, o.y - wob - sz / 2, sz, sz); }
+      for (var q = 0; q < bk.length; q++) { var o = bk[q], wx = breathe * Math.sin(t / 170 + o.j), wy = breathe * Math.cos(t / 205 + o.j * 1.7); ctx.rect(o.x + wx - sz / 2, o.y + wy - sz / 2, sz, sz); }
       ctx.fill();
     }
     if (S.you >= 0 && P[S.you]) {
@@ -703,8 +717,6 @@
     if (sc.mascot && G.PREP_MASCOT && G.PREP_MASCOT.mount) html += '<div class="ss-mascot" aria-hidden="true"></div>';
     if (sc.ask) html += '<div class="ss-opts" role="group" aria-label="' + sc.lines[sc.lines.length - 1].replace(/<[^>]+>/g, "") + '">' + sc.ask.opts.map(function (o, j) { return '<button type="button" class="ss-opt" style="transition-delay:' + (delay + j * 60) + 'ms" data-ss="ans" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>";
     if (sc.cta) html += '<button type="button" class="ss-cta" data-ss="done">' + sc.cta + "</button>";
-    else if (!sc.ask) html += '<button type="button" class="ss-next" data-ss="next">Next</button>';
-    if (S.signin) html += '<div class="ss-pair"><button type="button" data-ss="skip">Skip</button><button type="button" data-ss="signin">Sign up or sign in</button></div>';
     bot.classList.remove("ss-in"); bot.innerHTML = html;
     G.requestAnimationFrame(function () { G.requestAnimationFrame(function () { if (S && S.i === i) bot.classList.add("ss-in"); }); });
     var ms = bot.querySelector(".ss-mascot");
@@ -717,7 +729,7 @@
       var now = G.performance.now();
       retarget(tg, sc, now);
       if (sc.count) { var em = tx.querySelector("em"); S.count = { to: sc.count, dec: sc.dec || 0, unit: sc.unit || "", t0: now + 200, ms: S.reduced ? 1 : 1700, el: em }; }
-      else if (sc.hap) S.pt.push(G.setTimeout(function () { if (S && S.gen === my) pattern(sc.hap); }, S.reduced ? 0 : 520));
+      else if (sc.hap) S.pt.push(G.setTimeout(function () { if (S && S.gen === my) pattern(sc.hap); }, S.reduced ? 0 : SWARM_HOLD + SWARM_SPREAD + 400));   // the scene's own beat once the swarm has landed
     });
   }
   function next() { if (S && S.sc && !S.sc.ask && !S.sc.cta) show(S.i + 1); }
@@ -761,7 +773,8 @@
     if (S.paused) { S.paused = false; S.el.classList.remove("paused"); holdResume(); return; }
     if (!d || d.moved > 14 || G.performance.now() - d.t > 600) return;
     if (e.target.closest && e.target.closest("button")) return;
-    // Owner, 2026-12-04: nothing advances on its own or on a stray tap; the field is for playing with the points.
+    // Owner, 2026-12-05: no Next button; a tap anywhere moves on (never on its own). Questions wait for an answer.
+    hap("light"); next();
   }
   function onKey(e) {
     if (!S) return;
@@ -791,9 +804,9 @@
     markSeen(s.track);
     s.el.classList.remove("ss-pairmode"); s.el.style.pointerEvents = "none";
     if (!skipped) hap("success");
-    // The story's dots carry on into whatever comes next (onboard-flow.js), so the overlay can go quickly.
+    // The story crumbles to dust (onboard-flow.js) over whatever comes next, so the overlay can go quickly.
     var F = G.SMD_FLOW, carried = false;
-    try { if (F && F.on && F.on() && !s.reduced) { var pc = (s.light && s.pal === "ink") ? PAL.paper : (PAL[s.pal] || PAL.night); F.release(s.P.map(function (p) { return [p.x, p.y, pc.c[p.c === 1 ? 1 : 0]]; }), pc.c[0]); carried = true; } } catch (e) {}
+    try { if (F && F.on && F.on() && !s.reduced) { if (F.releaseEl) F.releaseEl(s.el); var pc = (s.light && s.pal === "ink") ? PAL.paper : (PAL[s.pal] || PAL.night); F.release(s.P.map(function (p) { return [p.x, p.y, pc.c[p.c === 1 ? 1 : 0]]; }), pc.c[0]); carried = true; } } catch (e) {}
     if (carried) { s.el.style.transition = "opacity .18s ease"; s.el.style.opacity = "0"; G.setTimeout(function () { if (s.el.parentNode) s.el.parentNode.removeChild(s.el); }, 200); s.resolve({ done: !skipped, skipped: !!skipped, answers: s.answers, at: s.i }); return; }
     s.el.style.transition = "opacity .5s ease, transform .6s cubic-bezier(.23,1,.32,1)"; s.el.style.opacity = "0"; if (!s.reduced) s.el.style.transform = "scale(1.04)";
     G.setTimeout(function () { if (s.el.parentNode) s.el.parentNode.removeChild(s.el); }, s.reduced ? 0 : 520);
@@ -809,14 +822,14 @@
       if (!D.getElementById("smdStoryCss")) { var st = D.createElement("style"); st.id = "smdStoryCss"; st.textContent = CSS; D.head.appendChild(st); }
       var el = D.createElement("div"); el.id = "smdStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", track === "prep" ? "PrepNucleus introduction" : "StewardMD introduction"); el.className = "ss-" + track + (/^[psf]_/.test(track) ? " ss-ob2" : "");
       el.innerHTML = '<div class="ss-glow" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>' +
-        '<div class="ss-top"><div class="ss-bars" aria-hidden="true"></div><div class="ss-row"><p class="ss-hint" aria-hidden="true">Tap Next when you are ready.</p><button type="button" class="ss-skip" data-ss="skip">Skip</button></div></div>' +
+        '<div class="ss-top"><div class="ss-bars" aria-hidden="true"></div><div class="ss-row"><p class="ss-hint" aria-hidden="true">Tap anywhere to continue</p><button type="button" class="ss-skip" data-ss="skip">Skip</button></div></div>' +
         '<div class="ss-text" aria-live="polite"></div><div class="ss-fill"></div><div class="ss-bot"></div>';
       D.body.appendChild(el);
       var small = Math.min(G.innerWidth, G.innerHeight) < 360;
       var ob = /^[psf]_/.test(track), bd = D.body && D.body.classList;
-      if (ob && bd && !bd.contains("dark") && !bd.contains("v3-dark")) el.className += " ss-light";
+      if (ob && bd && !bd.contains("dark") && !bd.contains("v3-dark") && !D.documentElement.classList.contains("smd-ob-teal")) el.className += " ss-light";   // teal onboarding: always the dark ink
       if (typeof opts.signin === "function") el.className += " ss-pairmode";
-      S = { signin: typeof opts.signin === "function" ? opts.signin : null, light: el.className.indexOf("ss-light") > -1, track: track, el: el, cv: el.querySelector("canvas"), answers: {}, i: 0, gen: 0, N: small ? 1000 : 1600, reduced: reduced(), resolve: resolve, you: -1, pt: [], fc: 0, fsum: 0 };
+      S = { signin: typeof opts.signin === "function" ? opts.signin : null, light: el.className.indexOf("ss-light") > -1, track: track, el: el, cv: el.querySelector("canvas"), answers: {}, i: 0, gen: 0, N: small ? 1800 : Math.min(G.innerWidth, G.innerHeight) >= 700 ? 4800 : 3200, reduced: reduced(), resolve: resolve, you: -1, pt: [], fc: 0, fsum: 0 };
       S.ctx = S.cv.getContext("2d");
       size(); S.P = initPoints(S.W, S.H);
       // The screen before this one left as dots (onboard-flow.js): they become this story's first particles.

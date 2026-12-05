@@ -81,8 +81,8 @@ try {
   // Tap the empty middle (advances a timed scene).
   // A quick tap on the right side (next) or the left side (back), as pointer events.
   const tapAt = (fx) => ev(`var el=document.getElementById("smdStory"), x=innerWidth*${fx}, y=innerHeight*0.55; ["pointerdown","pointerup"].forEach(function(t){ el.dispatchEvent(new PointerEvent(t,{bubbles:true,clientX:x,clientY:y,pointerId:1,pointerType:"touch"})); }); return 1;`);
-  // Owner, 2026-12-04: scenes advance only on Next (no timer, no tap zones); Left arrow goes back.
-  const tapOn = () => ev(`var b=document.querySelector("#smdStory .ss-next"); if (b) b.click(); return !!b;`);
+  // Owner, 2026-12-05: no Next button and no timer; a tap anywhere moves on; Left arrow goes back.
+  const tapOn = () => tapAt(0.5);
   const back = () => ev(`document.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowLeft",bubbles:true})); return 1;`);
   await ev(`localStorage.setItem("smd_onboard_story","1"); ["clinician","prep"].forEach(function(t){localStorage.removeItem("smd_story_seen_"+t);}); return 1;`);
   // Record haptics instead of firing them.
@@ -115,8 +115,8 @@ try {
   ok(/50 patients today/.test(await text("#smdStory .ss-text")), "no timer: still on the same scene after 2.6 s");
   await ev(`var el=document.getElementById("smdStory"); el.dispatchEvent(new PointerEvent("pointerup",{bubbles:true,clientX:300,clientY:innerHeight*0.55,pointerId:3})); return 1;`);
   ok(await ev(`return !document.getElementById("smdStory").classList.contains("paused");`) === true, "release resumes");
-  ok(/50 patients today/.test(await text("#smdStory .ss-text")), "a tap in the field does not advance");
-  ok(await ev(`return !!document.querySelector("#smdStory .ss-next");`) === true, "the scene has a Next button");
+  ok(/50 patients today/.test(await text("#smdStory .ss-text")), "releasing a hold does not advance");
+  ok(await ev(`return !document.querySelector("#smdStory .ss-next");`) === true, "no Next button (tap anywhere instead)");
   await back();
   ok(await until(`return /Every shift/.test(document.querySelector("#smdStory .ss-text").textContent);`, 2000), "Left arrow goes back");
   await click('#smdStory .ss-opt[data-v="50"]');

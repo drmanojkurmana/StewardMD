@@ -440,7 +440,7 @@
     var P = G.SMD_PERSONA; P.css();
     var need = P.needsSpecialty(S.role), ready = !!S.role && (!need || !!S.speciality);
     var b = '<div class="ob2-over">For doctors and medical students</div>' +
-      '<h1 class="ob2-h">Who is using StewardMD?</h1>' +
+      '<h1 class="ob2-h">Who are you?</h1>' +
       '<p class="ob2-sub">Your answer sets what you see first. You can change it later in Profile.</p>' + P.rolesHtml(S.role);
     if (need) b += '<div class="ob2-q" id="ob2qspec">Your specialty</div>' + P.specsHtml(S.speciality);
     frame({ back: false, skip: !S.pre, body: b, foot: '<button class="ob2-btn" data-a="who"' + (ready ? "" : " disabled") + '>Continue</button>' });
@@ -476,7 +476,8 @@
   }
   // Before sign-in, every story carries Skip and "Sign up or sign in" at the bottom (owner, 2026-12-04).
   function storyOpts() { return S && S.pre ? { signin: function () { finishPre("signin"); } } : {}; }
-  function preFoot() { return S.pre ? '<div class="ob2-pair"><button class="ob2-ghost" data-a="preskip">Skip</button><button class="ob2-ghost" data-a="presignin">Sign up or sign in</button></div>' : ""; }
+  // Owner, 2026-12-05: no Skip / "Sign up or sign in" pair under the screens; Sign in is the glass pill at the top right.
+  function preFoot() { return ""; }
   // A tool's own story, from its row on the toolkit; back to the toolkit after.
   function playTool(act) {
     var ST = G.SMD_STORY; if (!ST || S.storyRunning || !ST.play) return;
@@ -1044,10 +1045,16 @@
     var st = D.createElement("style"); st.id = "ob2PreCss";
     st.textContent =
       "#" + BAR_ID + "{position:fixed;top:0;left:0;right:0;z-index:2147482200;display:flex;justify-content:flex-end;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 0;pointer-events:none}" +
-      "#" + BAR_ID + " button{pointer-events:auto;box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:0 18px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:rgba(16,20,22,.72);color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;letter-spacing:-.01em;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer;-webkit-tap-highlight-color:transparent}" +
-      "#" + BAR_ID + " button:active{transform:scale(.97)}" +
+      // Liquid glass (owner, 2026-12-05): clear, blurred and saturated behind, a bright rim on top, a soft drop below.
+      "#" + BAR_ID + " button{pointer-events:auto;box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:0 20px;border-radius:22px;border:1px solid rgba(255,255,255,.34);" +
+      "background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.07) 55%,rgba(255,255,255,.12));color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;letter-spacing:-.01em;" +
+      "-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);" +
+      "box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.12),0 6px 18px rgba(0,0,0,.28);" +
+      "text-shadow:0 1px 1px rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease}" +
+      "#" + BAR_ID + ".light button{color:#141414;border-color:rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.42) 55%,rgba(255,255,255,.6));" +
+      "box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06);text-shadow:none}" +
+      "#" + BAR_ID + " button:active{transform:scale(.96)}" +
       "#" + BAR_ID + " button:focus-visible{outline:2px solid #42cdb5;outline-offset:2px}" +
-      "html.smd-ob2pre:has(#smdStory.ss-pairmode) #" + BAR_ID + ",html.smd-ob2pre:has(#ob2Root .ob2-pair) #" + BAR_ID + "{display:none}" +
       "html.smd-ob2pre #smdStory .ss-top,html.smd-ob2pre #smdCase .k-top,html.smd-ob2pre #ob2Root .ob2-top{padding-top:calc(env(safe-area-inset-top,0px) + 60px)}";
     D.head.appendChild(st);
   }
@@ -1062,9 +1069,9 @@
     _t0 = Date.now(); _animStep = null;
     _root = D.createElement("div"); _root.id = ROOT_ID; _root.setAttribute("role", "dialog"); _root.setAttribute("aria-modal", "true"); _root.setAttribute("aria-label", "Welcome to StewardMD");
     D.body.appendChild(_root); D.body.style.overflow = "hidden";
-    // Straight after the teal splash: the backdrop starts in that teal and fades into the story colour.
-    try { if (G.SMD_FLOW && G.SMD_FLOW.on()) G.SMD_FLOW.stage(true, "teal"); } catch (e) {}
+    try { if (G.SMD_FLOW && G.SMD_FLOW.on()) G.SMD_FLOW.stage(true); } catch (e) {}
     _bar = D.createElement("div"); _bar.id = BAR_ID;
+    var bcl = D.body.classList; if (!bcl.contains("dark") && !bcl.contains("v3-dark") && !D.documentElement.classList.contains("smd-ob-teal")) _bar.className = "light";
     _bar.innerHTML = '<button type="button" aria-label="Sign in, I already have an account">Sign in</button>';
     _bar.firstChild.onclick = function () { hap(); finishPre("signin"); };
     D.body.appendChild(_bar);
