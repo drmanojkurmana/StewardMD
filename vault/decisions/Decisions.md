@@ -5,6 +5,24 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-05 · Onboarding moves as one piece: dots carry between screens, one teal splash
+**Decision.** `onboard-flow.js` (`window.SMD_FLOW`) draws a full-screen dot veil (`#smdFlowVeil`) that carries the
+picture between screens: a screen that leaves turns into dots (`releaseEl`, or the story's own particles via `release`),
+the next screen's text and buttons gather those dots and fade in (`land`), and the story seeds its particles from them
+(`take`). A stage backdrop (`#smdFlowStage`) covers the landing page and Home between screens, from the poster to the
+moment the disclaimer card is on screen. A guest's boot splash draws the logo in dots on the dark teal gradient
+(`.sbs-dots`); the developer credit card follows on the same teal; then the teal fades into the story colour (white
+`#f6f5f2` with a light phone, black `#0a0a0a` with a dark one) while the dots gather into the "who are you" screen. Same
+formula in both modes. The intro poster lost phase 1 (a second logo splash) and phase 2 (antibiotic resistance
+statistics); it is the credit card alone, 4 seconds. `page-motion.js` skips the stage, veil and onboarding roots so a tap
+does not ghost a grey box into them.
+**Why.** Owner: "just cutoff from intro to storyboard"; chose dots morph and one splash; then "remove the starting
+antibiotic statistics, that doesn't mix well" and asked for the teal start to fade into the white or black storyboard.
+**Trade-off.** Signed-in users keep the classic splash (it personalises). Up to 820 dots on a canvas for about a second
+per handover. Off switch per device: `smd_ob_flow = "0"`; reduced motion turns it off too.
+**Status.** `test/onboard-flow.test.mjs`, `test/run-splash-ui.mjs` (4 landing glass failures are pre-existing on main),
+`test/run-onboard-pre-ui.mjs`, `test/run-onboard-demos-ui.mjs`. Reaches the phone with build-www + OTA (held for owner).
+
 ## 2026-12-05 · Pathway viewer: one screen on a tablet, either way up, nothing scrolls in Fit
 **Decision.** The full-screen pathway viewer (`reasoning.js` `pathView`) no longer scales the whole page down (amends the
 2026-12-01 "whole page on screen" fit: on an iPad it drew the page at 0.40, a narrow column of tiny text). On a tablet

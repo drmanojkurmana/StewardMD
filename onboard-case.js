@@ -400,7 +400,9 @@
     G.clearTimeout(s.tt);
     D.removeEventListener("keydown", onKey, true);
     var fin = function () { if (s.el.parentNode) s.el.parentNode.removeChild(s.el); };
-    if (s.reduced) fin(); else { s.el.style.transition = "opacity .3s ease"; s.el.style.opacity = "0"; G.setTimeout(fin, 300); }
+    var F = G.SMD_FLOW, carried = false;
+    try { if (F && F.on && F.on() && !s.reduced) { F.releaseEl(s.el); carried = true; } } catch (e) {}
+    if (s.reduced) fin(); else if (carried) { s.el.style.transition = "opacity .12s ease"; s.el.style.opacity = "0"; G.setTimeout(fin, 130); } else { s.el.style.transition = "opacity .3s ease"; s.el.style.opacity = "0"; G.setTimeout(fin, 300); }
     s.resolve({ done: !skipped, skipped: !!skipped, drug: s.drug || null, qsofa: s.graded ? s.graded.perfect : null });
   }
 
@@ -420,6 +422,7 @@
       D.addEventListener("keydown", onKey, true);
       loadBars();
       render();
+      try { if (G.SMD_FLOW) G.SMD_FLOW.land(el); } catch (e) {}   // the story's dots gather into this screen
     });
   }
 
