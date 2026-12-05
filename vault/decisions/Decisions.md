@@ -12787,6 +12787,30 @@ in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mod
 - Kill switch: `smd_ob2_persona = "0"` brings back the one shared story and case. Tests:
   `test/onboard-persona.test.mjs`, `test/run-onboard-pre-ui.mjs` (8962), `test/run-onboard-demos-ui.mjs` (8963).
 
+## 2026-12-04 - Persona onboarding audit: interns escalate, stories wait for Next
+Owner audit: "intern ... here to assist not decide antibiotics"; "remove auto timer, let the user click"; keep the point graphics.
+- Story scenes no longer auto-advance or advance on a stray tap; each waits for its Next button (Left arrow goes back).
+- Interns get their own demo (`onboard-demos.js` intern): qSOFA, the hour-1 tasks that are theirs (cultures, line and labs, fluids per protocol; never picking the antibiotic), and an SBAR call to the senior. Antibiogram is out of the intern toolkit.
+- Non-bedside specialties (radiology, pathology, pre/para-clinical, community, forensic, admin, nuclear, transfusion, psychiatry, PMR, sports) are the `desk` family: no ward story or demo, straight to their toolkit; consultants there do not get FollowCare.
+- Clinical fixes: lap appendicectomy ports (umbilical, suprapubic, LIF); paeds asks the 60 mg/kg/day limit (IAP/WHO), not a fixed 6-hourly rule; clinic Rx uses telmisartan + metformin, generic names in capitals, registration number and diagnosis on the pad.
+- Follow-up (owner: "Do all"): Medical officer role (`mo`, profile role doctor; casualty/PHC/CHC/govt; Code Blue, antibiogram, doses, certificates/MLC docs first). Surgeon prophylaxis now teaches timing and duration (one dose within 60 min, none after closure) and names ICMR 2019 Table 10.2 (pip-taz or cefoperazone-sulbactam for appendicectomy) beside cefazolin + metronidazole, with hospital policy deciding. Anaesthesia opens in the OT (spinal hypotension at caesarean: phenylephrine first). O&G adds PPH (oxytocin + tranexamic acid within 3 h). The medicine case note records cultures before the first dose.
+
+## 2026-12-04 - One story per specialty and per tool; light and dark follow the phone
+- Owner: the same 3 AM case for everyone was wrong. 171 subgroups (student, intern, MO, 56 specialties x resident / consultant / clinic).
+- `onboard-tales.js` (`SMD_TALES`): each of the 56 profile specialties has its own three-scene case and tool list; a role scene is added (resident: eLogbook + ResearchMD; consultant: same case, then the OPD with FollowCare + MAiTRI; clinic: queue, prescription, FollowCare). Tracks `s_<slug>_<role>`; MO gets `p_mo`. Unit test checks all 171 sequences differ.
+- Every Home tool with a toolkit row has its own story (`f_<act>`); the toolkit rows are buttons with a Story pill, the story returns to the toolkit.
+- Before sign-in: Skip and "Sign up or sign in" under every story scene, the toolkit and Pro; the top Sign in pill hides while that row is shown.
+- Colour: owner rejected gradient variants; kept the monochrome look. Dark background on a dark phone, light (#f6f5f2) on a light phone, from `body.dark` (theme-sync follows the OS).
+- Toolkit ranking now comes from the specialty's tales tool list (SPEC_FIRST no longer ranks); tools the phone cannot open (e.g. KardiQ X without an access code) are left out.
+
+## 2026-12-04 - Stories show the problem first, with a sourced number
+- Owner: "show mistakes first, problems in any story first then solving it with app", "for every story show some statistics", and a related dot shape for every story, like the scalpel.
+- Each specialty story (`onboard-tales.js` `PROB`): the moment, then the mistake, then a published number over the specialty's signature shape cracked apart (`broken`, haptic `scatter`, count-up, "Source: ..." line), then the fix re-forms the same shape whole with accent sparks (`spark`, haptic `bloom`). Then the role scene and the demo or toolkit as before.
+- Tool stories (`FSTAT`): where a published number fits, it goes after the first scene and the tool's answer re-forms its shape. Tools with no fitting number keep their three scenes.
+- 34 new dot shapes in `onboard-story.js` `EXTRA` (thermometer, syringe, monitor, microscope, flame, tooth, and so on). The tales test reads `EXTRA` keys so every shape used is checked.
+- **No 0% hallucination claim for MaiK.** Owner asked for one; declined. MaiK's offline library covers 77% of key points (`vault/modules/MaiK.md`) and `kb/ai/maik-grounding.js` removes or flags unsupported claims, so the true claim is that it checks each claim against the library. The Ask MaiK story shows the cited rates for general chatbots (Chelli, JMIR 2024: GPT-4 28.6%, GPT-3.5 39.6%, Bard 91.4% made-up references) next to that. A unit test fails on any "0%" in the tales.
+- Every number names its study; none is StewardMD's own. Bumped `onboard-tales.js?v=tales2prob1`, `onboard-story.js?v=...-persona5-prob1`, sw.js `-prob1`.
+
 ## PrepNucleus progress is per account (2026-12-04)
 Owner: progress must follow the StewardMD ID/account to any phone, never be shared by accounts on one phone.
 Decision: local store scoped by uid (`prep-acct.js`), sync default ON per signed-in account with a per-account opt-out,

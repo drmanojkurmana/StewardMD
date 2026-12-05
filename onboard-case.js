@@ -81,6 +81,7 @@
       "68 F, " + PATIENT.bed.toLowerCase() + ". Example patient.",
       "Fever 39.2 °C, BP 92/58, pulse 112, RR 24. Alert.",
       "qSOFA " + qsofa() + ". Urine: nitrites and pus cells. Likely urosepsis.",
+      "Blood cultures x2 and urine culture sent before the first dose. Lactate sent.",
       "Plan: " + (d ? d.label : "empiric antibiotic") + (o.trainee ? "." : " started.") + (o.pct != null ? " Local E. coli susceptibility " + o.pct + "%." : ""),
       cc != null ? "CrCl " + cc + " mL/min (Cockcroft-Gault), " + String(band(cc)).toLowerCase() + "." + (o.dose ? " Dose: " + o.dose + "." : "") : ""
     ];
@@ -100,6 +101,7 @@
   var CSS =
     "#smdCase{--k-bg:#0a0a0a;--k-s1:#141414;--k-s2:#1d1d1d;--k-line:rgba(255,255,255,.09);--k-ink:#f2f2f0;--k-mut:rgba(242,242,240,.66);--k-dim:rgba(242,242,240,.46);" +
     "--k-acc:#42cdb5;--k-acc-ink:#04211c;--k-warn:#f2b45c;--k-lo:#ef7d77;--k-ease:cubic-bezier(.23,1,.32,1);" +
+    "body:not(.dark):not(.v3-dark) #smdCase{--k-bg:#f6f5f2;--k-s1:#ffffff;--k-s2:#efeee9;--k-line:rgba(0,0,0,.09);--k-ink:#141414;--k-mut:rgba(20,20,20,.66);--k-dim:rgba(20,20,20,.48);--k-acc:#0b7a6a;--k-acc-ink:#ffffff;--k-warn:#a8650a;--k-lo:#c2413b;color-scheme:light}" +
     "position:fixed;inset:0;z-index:2147482050;background:var(--k-bg);color:var(--k-ink);display:flex;flex-direction:column;font:400 1rem/1.45 " + F + ";-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
     "#smdCase *{box-sizing:border-box}" +
     "#smdCase button{font-family:inherit;color:var(--k-ink)}" +

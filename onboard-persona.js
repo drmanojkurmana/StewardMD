@@ -18,6 +18,7 @@
     { id: "intern", label: "Intern", sub: "Wards, night duties, NEET-PG", glyph: "steth" },
     { id: "resident", label: "PG resident", sub: "Your branch, thesis, logbook", glyph: "book" },
     { id: "consultant", label: "Consultant", sub: "Hospital practice", glyph: "badge" },
+    { id: "mo", label: "Medical officer", sub: "Casualty, PHC, CHC, government hospital", glyph: "cross" },
     { id: "clinic", label: "Own clinic or OPD", sub: "Patients, prescriptions, follow-up", glyph: "clinic" }
   ];
   function needsSpecialty(role) { return role === "resident" || role === "consultant" || role === "clinic"; }
@@ -36,10 +37,16 @@
     "Surgical Gastroenterology", "Vascular Surgery", "Endocrine Surgery", "Trauma Surgery", "Dentistry / OMFS"];
   var ICU = ["Critical Care Medicine", "Emergency Medicine", "Respiratory Medicine"];
   var PAEDS = ["Paediatrics", "Neonatology", "Paediatric Cardiology"];
+  /* Not at a ward bedside at 3 AM: a night-call antibiotic case would be the wrong story for them. They skip the
+     story and the demo and go straight to their toolkit (owner audit, 2026-12-04). */
+  var DESK = ["Radiodiagnosis", "Pathology", "Pharmacology", "Physiology", "Anatomy", "Biochemistry", "Forensic Medicine",
+    "Community Medicine", "Hospital Administration", "Nuclear Medicine", "Transfusion Medicine", "Psychiatry",
+    "Physical Medicine & Rehabilitation", "Sports Medicine"];
   function familyOf(role, spec) {
     if (role === "student") return "student";
     if (role === "intern") return "intern";
     if (role === "clinic") return "clinic";
+    if (role === "mo") return "mo";
     if (!spec) return "medicine";
     if (spec === "Ophthalmology") return "eye";
     if (spec === "Anaesthesiology") return "anaes";
@@ -47,6 +54,7 @@
     if (PAEDS.indexOf(spec) > -1) return "paeds";
     if (SURGICAL.indexOf(spec) > -1) return "surgery";
     if (ICU.indexOf(spec) > -1) return "icu";
+    if (DESK.indexOf(spec) > -1) return "desk";
     return "medicine";
   }
 
@@ -56,9 +64,9 @@
     student: { story: "p_student", demo: "student", name: "MBBS student",
       tools: ["prep", "clinix", "kxlearn", "atlas", "kardia", "ophthalmos", "tokos", "narke", "askai", "guidelines"],
       line: "Questions for your exams, clinical skills step by step, and the visual subjects learned by doing." },
-    intern: { story: "p_intern", demo: "case", name: "Intern",
-      tools: ["prep", "clinix", "drugmenu", "dosecalc", "antibiogram", "icu", "calculators", "kxlearn", "askai", "guidelines"],
-      line: "Half student, half doctor: NEET-PG practice and CliniX, and the bedside tools for your night duties." },
+    intern: { story: "p_intern", demo: "intern", name: "Intern",
+      tools: ["prep", "calculators", "clinix", "drugmenu", "dosecalc", "kxlearn", "askai", "guidelines"],
+      line: "NEET-PG practice between calls, and the bedside tools for night duty: scores, doses and drug checks." },
     medicine: { story: "p_case", demo: "case", name: "Medicine",
       tools: ["antibiogram", "narke", "retinalscan", "dosecalc", "syndromes", "kxlearn", "thorex", "calculators", "drugmenu", "interactions", "askai", "guidelines"],
       line: "Antibiotics from your local data, kidney-adjusted doses, ventilation, fundus and ECG reads." },
@@ -80,6 +88,12 @@
     paeds: { story: "p_paeds", demo: "paeds", name: "Paediatrics",
       tools: ["neo", "dosecalc", "antibiogram", "calculators", "electrolytes", "kxlearn", "askai", "guidelines"],
       line: "Weight-based doses checked in seconds, newborn and NICU care, and the paediatric protocols." },
+    mo: { story: "p_mo", demo: "case", name: "Medical officer",
+      tools: ["codeblue", "antibiogram", "dosecalc", "docs", "calculators", "drugmenu", "interactions", "icu", "askai", "guidelines"],
+      line: "Casualty and ward on one phone: Code Blue, antibiotics from local data, doses, and certificates and MLC paperwork." },
+    desk: { story: null, demo: null, name: "Your specialty",
+      tools: ["askai", "guidelines", "drugmenu", "interactions", "calculators", "docs"],
+      line: "The tools for your own specialty first, and MaiK for any question, with its sources." },
     clinic: { story: "p_clinic", demo: "clinic", name: "Clinic and OPD",
       tools: ["queue", "followcare", "interactions", "dictate", "docs", "drugmenu", "antibiogram", "askai"],
       line: "Your OPD on your phone: the queue, prescriptions, FollowCare reminders and documents." }
@@ -97,18 +111,22 @@
     "Ophthalmology": ["ophthalmos", "retinalscan"], "Anaesthesiology": ["narke"], "Obstetrics & Gynaecology": ["tokos"]
   };
   // What residents and consultants add: the thesis and logbook for residents, the patients after discharge for consultants.
-  var ROLE_ADD = { resident: ["research", "pglog"], consultant: ["followcare", "docs", "dictate"], clinic: [] };
+  var ROLE_ADD = { resident: ["research", "pglog"], consultant: ["followcare", "maitri", "docs"], clinic: [], mo: [] };
+  // The specialty story library (onboard-tales.js): one story and one ranked toolkit per specialty.
+  function tales() { try { return (G && G.SMD_TALES) || (NODE ? require("./onboard-tales.js") : null); } catch (e) { return null; } }
 
   function uniq(a) { var o = [], seen = {}; for (var i = 0; i < a.length; i++) if (a[i] && !seen[a[i]]) { seen[a[i]] = 1; o.push(a[i]); } return o; }
   /* The ranked toolkit: specialty modules, the family's own, the role's additions (after the top three), then the
      everyday tools. max: how many to show (default 8). */
-  var EVERYDAY = ["drugmenu", "askai", "dosecalc", "antibiogram", "interactions", "calculators", "guidelines"];
+  var EVERYDAY = ["drugmenu", "askai", "dosecalc", "interactions", "calculators", "guidelines"];
   function toolsFor(role, spec, max) {
     var fam = FAMILY[familyOf(role, spec)];
-    var first = (role === "student" || role === "intern") ? [] : (SPEC_FIRST[spec] || []);
-    // A clinic doctor runs the clinic first (queue, FollowCare); their specialty's own tool comes right after.
-    var own = role === "clinic" ? uniq(fam.tools.slice(0, 2).concat(first, fam.tools)) : uniq(first.concat(fam.tools));
+    var T = needsSpecialty(role) ? tales() : null, specTools = T && spec ? T.toolsOf(spec) : null;
+    var own = specTools || fam.tools;
+    // A clinic doctor runs the clinic first (queue, FollowCare); their specialty's own tools come right after.
+    if (role === "clinic") own = uniq(["queue", "followcare"].concat(own));
     var add = ROLE_ADD[role] || [];
+    if (familyOf(role, spec) === "desk" && role !== "resident") add = ["docs"];   // no ward patients to follow up
     var list = uniq(own.slice(0, 3).concat(add, own.slice(3), EVERYDAY));
     return list.slice(0, max || 8);
   }
@@ -130,7 +148,7 @@
     medicine: [L.cloud, L.reads, L.scribe], icu: [L.cloud, L.reads, L.sync],
     surgery: [L.scribeOt, L.docs, L.sync], eye: [L.cloud, L.docs, L.sync],
     anaes: [L.cloud, L.sync, L.scribe], obg: [L.cloud, L.docs, L.sync],
-    paeds: [L.cloud, L.sync, L.scribe], clinic: [L.opd, L.fc, L.scribeOpd]
+    paeds: [L.cloud, L.sync, L.scribe], desk: [L.cloud, L.sync, L.docs], mo: [L.docs, L.cloud, L.sync], clinic: [L.opd, L.fc, L.scribeOpd]
   };
   function proFor(role, spec) {
     var fam = familyOf(role, spec), lines = PRO[fam] || PRO.medicine;
@@ -140,6 +158,8 @@
   }
   function personaFor(role, spec) {
     var fam = familyOf(role, spec), f = FAMILY[fam];
+    var T = needsSpecialty(role) ? tales() : null, tr = T && spec ? T.trackFor(spec, role) : null;
+    if (tr) return { family: fam, story: tr, demo: T.demoFor(spec, role), name: shortSpec(spec), line: T.SPEC[spec].s[2][1] + " " + T.SPEC[spec].s[2][2], tools: toolsFor(role, spec), pro: proFor(role, spec) };
     return { family: fam, story: f.story, demo: f.demo, name: f.name, line: f.line, tools: toolsFor(role, spec), pro: proFor(role, spec) };
   }
   var PURE = { ROLES: ROLES, TOP_SPECS: TOP_SPECS, FAMILY: FAMILY, SPEC_FIRST: SPEC_FIRST, ROLE_ADD: ROLE_ADD, EVERYDAY: EVERYDAY, PRO: PRO, PRO_LINES: L, PRO_FEATURE: FEATURE,
@@ -155,6 +175,7 @@
   var GLYPH = {
     cap: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.2c1.6 1.3 3.5 1.9 5.5 1.9s3.9-.6 5.5-1.9v-4.2"/><path d="M21.5 9.5v5"/>',
     steth: '<path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v2.5a5 5 0 0 0 10 0V13"/><circle cx="20" cy="11" r="2"/>',
+    cross: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>',
     book: '<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5"/><path d="M12 6.5C14 5 17 4.5 20 5v13c-3-.5-6 0-8 1.5"/><path d="M12 6.5v13"/>',
     badge: '<rect x="4" y="3.5" width="16" height="17" rx="3"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17c.9-2 2.5-3 4.5-3s3.6 1 4.5 3"/>',
     clinic: '<path d="M4 20V9l8-5 8 5v11"/><path d="M9.5 20v-5h5v5"/><path d="M12 8.5v4M10 10.5h4"/>'
@@ -178,6 +199,7 @@
     ".obp-spec.more{border-style:dashed;color:var(--o-mut)}" +
     // Toolkit: the first tool is the hero card, the rest a ranked list that deals in one by one.
     ".obp-hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;margin-top:6px;background:#0d1f1c;border:1px solid rgba(66,205,181,.28)}" +
+    "body:not(.dark):not(.v3-dark) .obp-hero{background:#e9f4f1;border-color:rgba(11,122,106,.25)}body:not(.dark):not(.v3-dark) .obp-hero:after{display:none}" +
     ".obp-hero .rk{font:700 .75rem/1 var(--o-f);color:var(--o-acc);letter-spacing:.02em}" +
     ".obp-hero .ic{width:56px;height:56px;border-radius:16px;background:var(--o-acc);color:var(--o-on);display:flex;align-items:center;justify-content:center;margin:14px 0 12px}" +
     ".obp-hero .ic .material-symbols-rounded{font-size:30px}" +
@@ -187,6 +209,10 @@
     ".obp-list{margin-top:12px;border-radius:20px;background:var(--o-card);border:1px solid var(--o-line);overflow:hidden}" +
     ".obp-it{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-bottom:1px solid var(--o-line)}" +
     ".obp-it:last-child{border-bottom:0}" +
+    "button.obp-it,button.obp-hero{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button.obp-it{background:transparent;border:0;border-bottom:1px solid var(--o-line)}button.obp-it:last-child{border-bottom:0}" +
+    "button.obp-it:active,button.obp-hero:active{background:var(--o-card2)}" +
+    ".obp-play{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--o-line);font:600 .8125rem/1 var(--o-f);color:var(--o-ink)}" +
+    ".obp-play svg{width:10px;height:10px}.obp-hero .obp-play{position:absolute;top:18px;right:18px}" +
     ".obp-it .n{flex:none;width:20px;font:600 .8125rem/1 var(--o-f);color:var(--o-mut);font-variant-numeric:tabular-nums;text-align:right}" +
     ".obp-it .ic{flex:none;width:36px;height:36px;border-radius:11px;background:var(--o-card2);display:flex;align-items:center;justify-content:center}" +
     ".obp-it .ic .material-symbols-rounded{font-size:20px}" +
@@ -246,13 +272,18 @@
   }
   function toolkitHtml(p) {
     var ts = availableTools(p); if (!ts.length) return "";
-    var hero = ts[0], rest = ts.slice(1, 7);
+    var hero = ts[0], rest = ts.slice(1, 7), T = tales();
+    // Every tool has its own story (owner, 2026-12-04): a tool with one plays it from here.
+    var has = function (a) { return !!(T && T.FEATURE[a]); };
+    var pill = function (a) { return has(a) ? '<span class="obp-play" aria-hidden="true">' + PLAY + 'Story</span>' : ""; };
+    var tag = function (t, cls, inner) { return has(t.act) ? '<button type="button" class="' + cls + '" data-a="ptool" data-v="' + esc(t.act) + '" aria-label="' + esc(t.tt) + ': watch its story">' + inner + '</button>' : '<div class="' + cls + '">' + inner + '</div>'; };
     return '<div class="obp-deal">' +
-      '<div class="obp-hero" style="--i:0"><div class="rk">Your first tool</div><div class="ic">' + icon(hero.ic) + '</div><b>' + esc(hero.tt) + '</b><span class="s">' + esc(hero.sub) + '</span></div>' +
-      '<div class="obp-list" style="--i:1" role="list" aria-label="Your next tools, in order">' + rest.map(function (t, i) {
-        return '<div class="obp-it" role="listitem"><span class="n">' + (i + 2) + '</span><span class="ic">' + icon(t.ic) + '</span><span class="t"><b>' + esc(t.tt) + '</b><span>' + esc(t.sub) + '</span></span></div>';
+      tag(hero, "obp-hero", '<div class="rk">Your first tool</div><div class="ic">' + icon(hero.ic) + '</div><b>' + esc(hero.tt) + '</b><span class="s">' + esc(hero.sub) + '</span>' + pill(hero.act)).replace('class="obp-hero"', 'class="obp-hero" style="--i:0"') +
+      '<div class="obp-list" style="--i:1" aria-label="Your next tools, in order">' + rest.map(function (t, i) {
+        return tag(t, "obp-it", '<span class="n">' + (i + 2) + '</span><span class="ic">' + icon(t.ic) + '</span><span class="t"><b>' + esc(t.tt) + '</b><span>' + esc(t.sub) + '</span></span>' + pill(t.act));
       }).join("") + '</div></div>';
   }
+  var PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2l6 3.8-6 3.8z" fill="currentColor"/></svg>';
   var TICK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#42cdb5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function proHtml(p, planName) {
     return '<div class="obp-pro obp-deal"><span class="tag" style="--i:0">' + esc(planName || "Pro") + '</span><ul>' + p.pro.lines.map(function (l, i) {

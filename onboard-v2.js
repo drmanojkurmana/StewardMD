@@ -21,7 +21,8 @@
   /* ================================= pure ================================= */
   var ROLES = [
     { id: "student", label: "MBBS student" }, { id: "intern", label: "Intern" }, { id: "resident", label: "PG resident" },
-    { id: "consultant", label: "Consultant in a hospital" }, { id: "clinic", label: "My own clinic or OPD" }
+    { id: "consultant", label: "Consultant in a hospital" }, { id: "clinic", label: "My own clinic or OPD" },
+    { id: "mo", label: "Medical officer" }
   ];
   var JOB_LABEL = {
     abx: "Pick the right antibiotic with local resistance data", dose: "Dose safely at the bedside",
@@ -35,7 +36,8 @@
     intern: ["dose", "abx", "exam", "read", "other"],
     resident: ["abx", "dose", "notes", "logbook", "exam", "other"],
     consultant: ["abx", "read", "notes", "guide", "other"],
-    clinic: ["opd", "docs", "abx", "read", "other"]
+    clinic: ["opd", "docs", "abx", "read", "other"],
+    mo: ["abx", "dose", "docs", "guide", "other"]
   };
   var PAIN_LABEL = {
     slow: "Lookups take too long", check: "I want a second check before I act", paper: "Paperwork eats my evenings",
@@ -317,9 +319,11 @@
     if (D.getElementById("ob2Css")) return;
     var st = D.createElement("style"); st.id = "ob2Css";
     st.textContent =
-      // Owner palette, always dark (owner 2026-12-04: dark cinematic): one accent, no glow, no gradient.
+      // Owner palette (2026-12-04): dark on a dark phone, light on a light phone: one accent, no glow, no gradient.
       "#ob2Root{--o-bg:#0a0a0a;--o-card:#141414;--o-card2:#1d1d1d;--o-ink:#f2f2f0;--o-mut:rgba(242,242,240,.66);--o-line:rgba(255,255,255,.11);--o-acc:#42cdb5;--o-acc-soft:#0f2622;--o-on:#04211c;--o-ease:cubic-bezier(.23,1,.32,1);color-scheme:dark;" +
       "position:fixed;inset:0;z-index:2147482000;background:var(--o-bg);color:var(--o-ink);display:flex;flex-direction:column;--o-f:-apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,'Segoe UI',sans-serif;font:400 1rem/1.45 var(--o-f);-webkit-text-size-adjust:100%}" +
+      "body:not(.dark):not(.v3-dark) #ob2Root{--o-bg:#f6f5f2;--o-card:#ffffff;--o-card2:#efeee9;--o-ink:#141414;--o-mut:rgba(20,20,20,.62);--o-line:rgba(0,0,0,.1);--o-acc:#0b7a6a;--o-acc-soft:#e3f2ef;--o-on:#ffffff;color-scheme:light}" +
+      ".ob2-pair{display:flex;gap:10px;margin-top:10px}.ob2-ghost{flex:1 1 0;min-height:48px;border-radius:16px;border:1px solid var(--o-line);background:transparent;color:var(--o-ink);font:600 .9375rem/1.2 var(--o-f);cursor:pointer}.ob2-ghost:active{transform:scale(.97)}" +
       "#ob2Root *{box-sizing:border-box}" +
       ".ob2-top{padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 0;max-width:560px;width:100%;margin:0 auto}" +
       ".ob2-prog{display:flex;gap:4px}.ob2-prog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}.ob2-prog i:after{content:'';display:block;height:100%;background:var(--o-ink);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--o-ease)}.ob2-prog i.on:after{transform:scaleX(1)}" +
@@ -441,7 +445,7 @@
     if (S.storyRunning) return;
     var p = persona();
     S.storyRunning = true; _root.style.display = "none";
-    track("ob2_persona", { role: S.role, family: p.family, demo: p.demo });
+    track("ob2_persona", { role: S.role, family: p.family, demo: p.demo || "none" });
     var after = function () {
       if (!S || S.finished) return;
       S.storyRunning = false; _root.style.display = ""; S.step = 11; saveLocal(); render();
@@ -456,22 +460,33 @@
       Promise.resolve(Dm.play(p.demo, { role: S.role, track: track })).then(after, after);
     };
     var ST = G.SMD_STORY;
-    if (!ST || typeof ST.play !== "function") return demo();
+    if (!p.demo) demo = after;   // desk specialties: no ward case, straight to their toolkit
+    if (!p.story || !ST || typeof ST.play !== "function") return demo();
     track("ob2_story_view", {});
-    Promise.resolve(ST.play(p.story)).then(function (r) {
+    Promise.resolve(ST.play(p.story, storyOpts())).then(function (r) {
       if (!S || S.finished) return;
       if (r && r.skipped) { track("ob2_story_skip", {}); return after(); }
       track("ob2_story_done", {});
       demo();
     }, after);
   }
+  // Before sign-in, every story carries Skip and "Sign up or sign in" at the bottom (owner, 2026-12-04).
+  function storyOpts() { return S && S.pre ? { signin: function () { finishPre("signin"); } } : {}; }
+  function preFoot() { return S.pre ? '<div class="ob2-pair"><button class="ob2-ghost" data-a="preskip">Skip</button><button class="ob2-ghost" data-a="presignin">Sign up or sign in</button></div>' : ""; }
+  // A tool's own story, from its row on the toolkit; back to the toolkit after.
+  function playTool(act) {
+    var ST = G.SMD_STORY; if (!ST || S.storyRunning || !ST.play) return;
+    S.storyRunning = true; _root.style.display = "none"; track("ob2_tool_story", { tool: act });
+    var back = function () { if (!S || S.finished) return; S.storyRunning = false; _root.style.display = ""; render(); };
+    Promise.resolve(ST.play("f_" + act, storyOpts())).then(back, back);
+  }
   function step11() {
     var P = G.SMD_PERSONA, p = persona(); P.css();
     var b = '<div class="ob2-over">' + esc(p.name) + '</div>' +
       '<h1 class="ob2-h">Your StewardMD, in order.</h1>' +
-      '<p class="ob2-sub">' + esc(p.line) + '</p>' + P.toolkitHtml(p) +
+      '<p class="ob2-sub">' + esc(p.line) + ' Tap any tool to watch its story.</p>' + P.toolkitHtml(p) +
       '<p class="ob2-mut" style="margin-top:14px">' + (S.pre ? "These go first on your Home screen once you sign in." : "These go first on your Home screen.") + ' Everything else is one tap away in All tools.</p>';
-    frame({ back: false, skip: !S.pre, body: b, foot: '<button class="ob2-btn" data-a="tk">Continue</button>' });
+    frame({ back: false, skip: !S.pre, body: b, foot: '<button class="ob2-btn" data-a="tk">Continue</button>' + preFoot() });
     P.fixIcons(_root);
     if (!S.viewed11) { S.viewed11 = 1; track("ob2_toolkit_view", { family: p.family }); }
   }
@@ -480,7 +495,7 @@
     var b = '<div class="ob2-over">' + esc(p.name) + '</div>' +
       '<h1 class="ob2-h">Pro, for the way you work.</h1>' +
       '<p class="ob2-sub">The tools above are yours to use. Pro adds the parts that save the most time.</p>' + P.proHtml(p, TIER_NAME[tier] || "Pro");
-    frame({ back: true, skip: false, body: b, foot: '<button class="ob2-btn" data-a="profree">Continue free</button><button class="ob2-link" data-a="prowant">Show me Pro after I sign in</button>' });
+    frame({ back: true, skip: false, body: b, foot: '<button class="ob2-btn" data-a="profree">Continue free</button><button class="ob2-link" data-a="prowant">Show me Pro after I sign in</button>' + preFoot() });
     if (!S.viewed12) { S.viewed12 = 1; track("ob2_pro_view", { family: p.family, tier: tier }); }
   }
 
@@ -797,6 +812,8 @@
     if (a === "pspecmore") return pickSheet("Specialty", specialities(), S.speciality, function (x) { S.speciality = x; saveLocal(); rerenderKeep(); });
     if (a === "who") { if (!S.role) return; hap(); return playPersona(); }
     if (a === "tk") { hap(); return go(S.pre ? 12 : 1); }
+    if (a === "ptool") { hap(); return playTool(v); }
+    if (a === "preskip" || a === "presignin") { hap(); track(a === "preskip" ? "ob2_pre_skip" : "ob2_pre_signin_btn", { step: String(S.step) }); return finishPre(a === "preskip" ? "done" : "signin"); }
     if (a === "profree" || a === "prowant") {
       hap(); track(a === "profree" ? "ob2_pro_free" : "ob2_pro_want", { tier: persona().pro.plan });
       S.wantPro = a === "prowant"; if (S.pre) return finishPre("done"); return go(1);
@@ -861,7 +878,7 @@
   }
   function mirrors() {
     try {
-      var roleMap = { student: "student", intern: "intern", resident: "resident", consultant: "doctor", clinic: "doctor" };
+      var roleMap = { student: "student", intern: "intern", resident: "resident", consultant: "doctor", clinic: "doctor", mo: "doctor" };
       if (S.role) G.localStorage.setItem("smd_role", roleMap[S.role]);
       var reg = STATE_REGION[S.state];
       if (reg && regionScopeOk(reg)) G.localStorage.setItem("smd_abg_default_scope", "region:" + reg);
@@ -1024,6 +1041,7 @@
       "#" + BAR_ID + " button{pointer-events:auto;box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:0 18px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:rgba(16,20,22,.72);color:#fff;font:600 15px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;letter-spacing:-.01em;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer;-webkit-tap-highlight-color:transparent}" +
       "#" + BAR_ID + " button:active{transform:scale(.97)}" +
       "#" + BAR_ID + " button:focus-visible{outline:2px solid #42cdb5;outline-offset:2px}" +
+      "html.smd-ob2pre:has(#smdStory.ss-pairmode) #" + BAR_ID + ",html.smd-ob2pre:has(#ob2Root .ob2-pair) #" + BAR_ID + "{display:none}" +
       "html.smd-ob2pre #smdStory .ss-top,html.smd-ob2pre #smdCase .k-top,html.smd-ob2pre #ob2Root .ob2-top{padding-top:calc(env(safe-area-inset-top,0px) + 60px)}";
     D.head.appendChild(st);
   }

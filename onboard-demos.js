@@ -10,7 +10,7 @@
      student  one NEET-PG style question, then one clinical skill put in order (CliniX)
      clinic   the OPD queue, a prescription, then a FollowCare reminder
    Honesty: every patient, photo and trace is an EXAMPLE, labelled on every screen. Every fact is standard teaching
-   with its source named where it is a rule (WHO checklist, ASHP/IDSA/SIS/SHEA 2013, ICDR, ARDSNet, FIGO 2015).
+   with its source named where it is a rule (WHO checklist, ICMR 2019, ICDR, ARDSNet, FIGO 2015, IAP, WHO PPH 2017).
    Nothing is saved and nothing leaves the phone. No em-dash in any string. Reduced motion: no transitions, values
    appear at once. Shares the case's look (onboard-case.js k- classes). Pure helpers load under node. */
 (function (G) {
@@ -54,8 +54,17 @@
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function followDate(days, now) { var d = new Date((now || Date.now()) + days * 864e5 + 330 * 60000); return d.getUTCDate() + " " + MON[d.getUTCMonth()]; }
 
-  var IDS = ["surgeon", "eye", "anaes", "obg", "paeds", "student", "clinic"];
-  var PURE = { IDS: IDS, pbw: pbw, VENT: VENT, vent: vent, paraDose: paraDose, syrupMl: syrupMl, dayMax: dayMax, CTG: CTG, ctgAt: ctgAt,
+  var IDS = ["intern", "surgeon", "eye", "anaes", "obg", "paeds", "student", "clinic"];
+  /* Intern (owner, 2026-12-04: "intern ... here to assist not decide antibiotics"): spot the sick patient, do the
+     first steps an intern is expected to do, and hand over to the senior in SBAR. The antibiotic is not theirs. */
+  var INT_TASKS = [["cx", "Blood cultures, two sets, before any antibiotic", 1], ["line", "IV line; send lactate, CBC, creatinine", 1],
+    ["abx", "Pick an antibiotic and start it yourself", 0], ["fl", "IV fluids as your unit's sepsis protocol says", 1],
+    ["wait", "Note it and wait for the morning round", 0]];
+  var INT_RIGHT = INT_TASKS.filter(function (t) { return t[2]; }).map(function (t) { return t[0]; });
+  var SBAR = [["S", "Bed 14, 68-year-old woman: BP 92/58, RR 24, qSOFA 2."], ["B", "Day 2, admitted for uncontrolled diabetes. Urine had pus cells."],
+    ["A", "I think this is urosepsis, and she is getting worse."], ["R", "Please see her now. Cultures sent, line in, fluids running."]];
+  var SBAR_SHOW = [2, 0, 3, 1];
+  var PURE = { IDS: IDS, INT_TASKS: INT_TASKS, INT_RIGHT: INT_RIGHT, SBAR: SBAR, pbw: pbw, VENT: VENT, vent: vent, paraDose: paraDose, syrupMl: syrupMl, dayMax: dayMax, CTG: CTG, ctgAt: ctgAt,
     grade: grade, inOrder: inOrder, followDate: followDate };
   if (NODE) { module.exports = PURE; return; }
 
@@ -70,6 +79,9 @@
   var CSS =
     "#smdDemo{--k-bg:#0a0a0a;--k-s1:#141414;--k-s2:#1d1d1d;--k-line:rgba(255,255,255,.09);--k-ink:#f2f2f0;--k-mut:rgba(242,242,240,.66);--k-dim:rgba(242,242,240,.46);" +
     "--k-acc:#42cdb5;--k-acc-ink:#04211c;--k-warn:#f2b45c;--k-lo:#ef7d77;--k-ease:cubic-bezier(.23,1,.32,1);" +
+    // Light phone: the same look, light background (owner, 2026-12-04).
+    "body:not(.dark):not(.v3-dark) #smdDemo{--k-bg:#f6f5f2;--k-s1:#ffffff;--k-s2:#efeee9;--k-line:rgba(0,0,0,.09);--k-ink:#141414;--k-mut:rgba(20,20,20,.66);--k-dim:rgba(20,20,20,.48);--k-acc:#0b7a6a;--k-acc-ink:#ffffff;--k-warn:#a8650a;--k-lo:#c2413b;color-scheme:light}" +
+    "body:not(.dark):not(.v3-dark) #smdDemo .d-row .ck{border-color:rgba(0,0,0,.25)}body:not(.dark):not(.v3-dark) #smdDemo .d-row[aria-pressed=true]{background:#e3f2ef}body:not(.dark):not(.v3-dark) #smdDemo .d-tk.now{background:#e3f2ef}body:not(.dark):not(.v3-dark) #smdDemo .d-meter .bg{stroke:rgba(0,0,0,.1)}body:not(.dark):not(.v3-dark) #smdDemo .d-sms{background:#e3f2ef;color:#0d3b35}body:not(.dark):not(.v3-dark) #smdDemo .d-sms small{color:rgba(13,59,53,.6)}body:not(.dark):not(.v3-dark) #smdDemo .d-doc,body:not(.dark):not(.v3-dark) #smdDemo .d-rx{border:1px solid rgba(0,0,0,.08)}" +
     "position:fixed;inset:0;z-index:2147482050;background:var(--k-bg);color:var(--k-ink);display:flex;flex-direction:column;font:400 1rem/1.45 " + F + ";-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
     "#smdDemo *{box-sizing:border-box}#smdDemo button{font-family:inherit;color:var(--k-ink)}#smdDemo :focus-visible{outline:2px solid var(--k-acc);outline-offset:2px}" +
     "#smdDemo .k-btn{color:var(--k-bg)}#smdDemo .k-btn.acc{background:var(--k-acc);color:var(--k-acc-ink)}#smdDemo .k-link{color:var(--k-mut)}" +
@@ -101,6 +113,8 @@
     ".d-row:active{transform:scale(.98)}.d-row .ck{flex:none;width:26px;height:26px;border-radius:8px;border:1.5px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;transition:background-color .15s ease,border-color .15s ease}" +
     ".d-row .ck svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:opacity .15s ease,transform .25s cubic-bezier(.34,1.56,.64,1)}" +
     ".d-row[aria-pressed=true]{border-color:var(--k-acc);background:#0f2622}.d-row[aria-pressed=true] .ck{background:var(--k-acc);border-color:var(--k-acc)}.d-row[aria-pressed=true] .ck svg{opacity:1;transform:none}" +
+    ".d-row.wrong,.d-row.wrong[aria-pressed=true]{border-color:var(--k-lo);background:rgba(255,107,107,.08)}.d-row.wrong .ck{background:var(--k-lo) !important;border-color:var(--k-lo) !important}" +
+    ".d-row.miss{border-style:dashed;border-color:var(--k-acc)}.d-row:disabled{cursor:default;opacity:1}" +
     ".d-row.bad{animation:d-shake .35s ease}@keyframes d-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}" +
     ".d-row .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--k-acc);color:var(--k-acc-ink);font:700 .8125rem/26px " + F + ";text-align:center}" +
     ".d-meter{display:flex;align-items:center;gap:14px;margin:0 0 14px}" +
@@ -178,6 +192,52 @@
      end {h, p, used: [[name, what]]}. */
   var DEF = {};
 
+  /* ---------------- intern ---------------- */
+  DEF.intern = {
+    clock: ["Ward 4, 3:12 AM", "Ward 4, 3:14 AM", "Ward 4, 3:20 AM"], chaps: ["Spot it", "First steps", "Call your senior"],
+    beats: [
+      function () {
+        var a = S.d.qs, v = [["Temp", "39.2", "°C"], ["Pulse", "112", "/min"], ["BP", "92/58", ""], ["RR", "24", "/min"], ["SpO2", "95", "%"], ["GCS", "15", ""]];
+        return { h: "The nurse calls you to bed 14. What is her qSOFA?",
+          body: '<div class="d-nums">' + v.map(function (x) { var hot = a && (x[0] === "BP" || x[0] === "RR"); return '<div class="d-num' + (hot ? " bad" : "") + '"><span>' + x[0] + '</span><b>' + x[1] + (x[2] ? "<small>" + x[2] + "</small>" : "") + '</b></div>'; }).join("") + '</div>' +
+            choice("qs", [{ id: "0", t: "0" }, { id: "1", t: "1" }, { id: "2", t: "2" }, { id: "3", t: "3" }], "2") +
+            (a ? said(a === "2" ? "Right. qSOFA 2." : "qSOFA is 2.", ["Breathing 22 or faster, and systolic 100 or less. She is alert, so not 3. Two points: she could have sepsis and needs a doctor at the bedside now.", "The calculators in the app score qSOFA and NEWS2 for you."], "Sepsis-3, 2016") : ""),
+          foot: nextBtn("Next: what you do first", !!a) };
+      },
+      function () {
+        var on = S.d.it || [], chk = S.d.itc, g = chk ? grade(on, INT_RIGHT) : null;
+        return { h: "Your senior is on the way. What do you do now?",
+          body: '<p class="k-p">Tap everything an intern should do before the senior arrives.</p><div class="d-list" role="group" aria-label="First steps">' + INT_TASKS.map(function (t) {
+            var p = on.indexOf(t[0]) > -1, cls = "d-row" + (chk && !t[2] && p ? " wrong" : chk && t[2] && !p ? " miss" : "");
+            return '<button type="button" class="' + cls + '" data-d="it" data-v="' + t[0] + '" aria-pressed="' + p + '"' + (chk ? " disabled" : "") + '><span class="ck" aria-hidden="true">' + TICK + '</span>' + esc(t[1]) + '</button>';
+          }).join("") + '</div>' +
+            (chk ? said(g.perfect ? "Exactly what a good intern does." : "Close. Here is the bundle.", ["Cultures before the first dose, a line with lactate and bloods, fluids as the protocol says. Those are yours.", "Which antibiotic, and the dose, is your senior's decision. Waiting till morning is the one thing that harms her."], "Surviving Sepsis Campaign, hour-1 bundle") : ""),
+          foot: chk ? nextBtn("Next: call your senior") : '<button type="button" class="k-btn acc" data-d="itc"' + (on.length ? "" : " disabled") + '>Check</button>' };
+      },
+      function () {
+        var taps = S.d.sb || [], done = taps.length === 4;
+        return { h: "Call your senior. Tap the handover in SBAR order.",
+          body: '<div class="d-list" role="group" aria-label="Handover">' + SBAR_SHOW.map(function (i) {
+            var at = taps.indexOf(i);
+            return '<button type="button" class="d-row" data-d="sb" data-v="' + i + '" aria-pressed="' + (at > -1) + '"' + (at > -1 ? " disabled" : "") + '>' +
+              (at > -1 ? '<span class="n">' + SBAR[i][0] + '</span>' : '<span class="ck" aria-hidden="true"></span>') + esc(SBAR[i][1]) + '</button>';
+          }).join("") + '</div>' +
+            (done ? said("Situation, background, assessment, request.", ["Thirty seconds, and your senior knows what you saw, what you did and what you need. They choose the antibiotic, with your hospital's antibiogram on the same app."]) : ""),
+          foot: nextBtn("Finish", done) };
+      }
+    ],
+    on: function (k, v, el) {
+      if (k === "it") { var on = S.d.it = S.d.it || [], at = on.indexOf(v); if (at > -1) on.splice(at, 1); else on.push(v); hap("selection"); render(true); return true; }
+      if (k === "itc") { S.d.itc = 1; var g = grade(S.d.it || [], INT_RIGHT); hap(g.perfect ? "success" : "warning"); track("ob2_demo_answer", { demo: "intern", result: g.perfect ? "right" : "partial" }); render(true); return true; }
+      if (k === "sb") {
+        var taps = S.d.sb = S.d.sb || [], i = +v;
+        if (i !== taps.length) { hap("warning"); el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); return true; }
+        taps.push(i); hap(taps.length === 4 ? "success" : "selection"); render(true); return true;
+      }
+    },
+    end: { h: "Spot it, start the bundle, call it in clearly.", used: [["Calculators", "qSOFA, NEWS2 and the scores you are asked for"], ["Ward tools", "Doses and drug checks for night duty"], ["PrepNucleus", "NEET-PG practice between calls"]] }
+  };
+
   /* ---------------- surgeon ---------------- */
   var TIMEOUT = [
     "Patient, site and procedure confirmed",
@@ -185,7 +245,7 @@
     "Anticipated critical events reviewed",
     "Essential imaging displayed"
   ];
-  var HEARD = "lap appendix done under GA three ports umbilical and two left iliac fossa inflamed appendix no perforation base healthy two endoloops at the base specimen in a bag ports closed with vicryl skin with staples start orals in six hours";
+  var HEARD = "lap appendix done under GA three ports umbilical suprapubic and left iliac fossa inflamed appendix no perforation base healthy two endoloops at the base specimen in a bag ports closed with vicryl skin with staples start orals in six hours";
   DEF.surgeon = {
     clock: ["10:40 AM", "10:42 AM", "11:35 AM"], chaps: ["Time-out", "Prophylaxis", "The note"],
     beats: [
@@ -201,17 +261,17 @@
           foot: nextBtn("Next: the antibiotic", n === 4) };
       },
       function () {
-        var a = S.d.abx, right = "cefmet";
-        return { h: "Uncomplicated appendicitis. Which prophylaxis?",
-          body: '<p class="k-p">Adult, 70 kg, no allergy. One dose, before the knife.</p>' + choice("abx", [
-            { id: "cefmet", t: "Cefazolin 2 g IV plus metronidazole 500 mg IV", sub: "Within 60 minutes before incision" },
-            { id: "mero", t: "Meropenem 1 g IV", sub: "At induction" },
+        var a = S.d.abx, right = "one";
+        return { h: "Uncomplicated appendicitis. How should prophylaxis be given?",
+          body: '<p class="k-p">Adult, 70 kg, no allergy, normal kidneys.</p>' + choice("abx", [
+            { id: "one", t: "One IV dose within 60 minutes before the incision", sub: "Nothing after the wound is closed" },
             { id: "post", t: "Ceftriaxone for 5 days after surgery" },
+            { id: "drain", t: "Continue until the drain comes out" },
             { id: "none", t: "No antibiotic needed" }], right) +
-            (a ? said(a === right ? "Right." : "The guideline choice is cefazolin plus metronidazole.",
-              ["For an uncomplicated appendicectomy: cefoxitin, cefotetan, or cefazolin plus metronidazole, as one dose within 60 minutes before the incision. Cefazolin 3 g if 120 kg or more.",
-                a === "mero" ? "A carbapenem is kept for resistant infection, not routine prophylaxis." : a === "post" ? "Prophylaxis ends when the wound is closed. Longer courses add resistance, not protection." : a === "none" ? "Appendicectomy is a clean-contaminated case, so prophylaxis is advised." : "Your hospital's antibiogram sits beside this in the app."],
-              "ASHP, IDSA, SIS and SHEA guideline on surgical prophylaxis, 2013") : ""),
+            (a ? said(a === right ? "Right. One dose, before the knife." : "One dose, within 60 minutes before the incision.",
+              [a === "post" ? "Prophylaxis after closure adds resistance and C. difficile, not protection. ICMR: no longer than 24 hours." : a === "drain" ? "A drain is not a reason to continue. ICMR: no longer than 24 hours, and a single dose works as well as many." : a === "none" ? "Appendicectomy is clean-contaminated surgery, so prophylaxis is advised." : "A single dose is as effective as multiple doses, and none is needed after the wound is closed. Re-dose only for long surgery or heavy blood loss.",
+                "The drug: ICMR 2019 lists piperacillin-tazobactam or cefoperazone-sulbactam for appendicectomy; international guidance uses cefazolin plus metronidazole. Follow your hospital's antibiotic policy, which sits beside this in the app."],
+              "ICMR Treatment Guidelines for Antimicrobial Use, 2019, section 10.3 and Table 10.2") : ""),
           foot: nextBtn("Next: the OT note", !!a) };
       },
       function () {
@@ -222,7 +282,7 @@
           '<div class="d-bars' + (st === 1 ? " on" : "") + '" aria-hidden="true">' + bars + '</div></div><div class="d-heard" id="dHeard" aria-live="polite"></div>';
         else b += '<div class="d-doc" aria-label="Structured OT note">' + [
           ["PROCEDURE", "Laparoscopic appendicectomy under general anaesthesia."],
-          ["ACCESS", "Three ports: umbilical, two in the left iliac fossa."],
+          ["ACCESS", "Three ports: umbilical, suprapubic and left iliac fossa."],
           ["FINDINGS", "Inflamed appendix, not perforated. Healthy base."],
           ["STEPS", "Base secured with two endoloops. Specimen retrieved in a bag."],
           ["CLOSURE", "Port sites closed with Vicryl, skin with staples."],
@@ -319,8 +379,17 @@
       '<rect class="d-sweep" x="8" y="6" width="2" height="158" rx="1" fill="#f2f2f0" opacity=".55"/></svg>';
   }
   DEF.anaes = {
-    clock: ["ICU, 2:10 PM", "ICU, 2:14 PM"], chaps: ["The volume", "The lung"],
+    clock: ["OT 3, 9:40 AM", "ICU, 2:10 PM", "ICU, 2:14 PM"], chaps: ["The spinal", "The volume", "The lung"],
     beats: [
+      /* Most anaesthesia in India is in the OT, and the commonest is a spinal for caesarean (owner audit, 2026-12-04). */
+      function () {
+        var a = S.d.spin, right = "phe";
+        return { h: "Spinal for an emergency caesarean. Two minutes later, BP 82/48, pulse 96. First drug?",
+          body: '<div class="d-nums"><div class="d-num"><span>Before</span><b>124/78</b></div><div class="d-num bad"><span>Now</span><b>82/48</b></div><div class="d-num"><span>Pulse</span><b>96</b></div></div>' +
+            choice("spin", [{ id: "phe", t: "Phenylephrine 50 to 100 micrograms IV", sub: "Left uterine tilt, fluids running" }, { id: "eph", t: "Ephedrine 30 mg IV" }, { id: "atr", t: "Atropine 0.6 mg IV" }, { id: "wait", t: "Lay her flat and wait five minutes" }], right) +
+            (a ? said(a === right ? "Right. Phenylephrine." : "Phenylephrine first.", ["With a normal or fast pulse, phenylephrine is the first choice: it restores the BP with less fetal acidosis than ephedrine. Keep the uterus tilted to the left and the fluid co-load running. Treat a systolic below 90, or a fall of more than 20 percent.", a === "atr" ? "Atropine is for a slow pulse, and this pulse is 96." : a === "wait" ? "Every minute of low BP reduces blood flow to the placenta. Treat it now." : "Anaesthetica has the doses and the drips."], "International consensus on hypotension at spinal for caesarean, Anaesthesia 2018") : ""),
+          foot: nextBtn("Next: the ICU", !!a) };
+      },
       function () {
         var w = pbw(VENT.height, true), a = S.d.vt0, right = "420";
         return { h: "Male, 175 cm, 92 kg. ARDS. Set the tidal volume.",
@@ -355,7 +424,7 @@
           } };
       }
     ],
-    end: { h: "Volume from height. Pressures in range.", used: [["Anaesthetica", "Ventilation, drugs and blocks, learned by doing"], ["ICU", "Ventilator settings and drips at the bedside"]] }
+    end: { h: "The spinal, then the ventilator. Both by the numbers.", used: [["Anaesthetica", "Ventilation, drugs and blocks, learned by doing"], ["ICU", "Ventilator settings and drips at the bedside"]] }
   };
 
   /* ---------------- obstetrics ---------------- */
@@ -375,7 +444,7 @@
       '</g><text x="307" y="120" font-size="7" fill="#567" text-anchor="end">10 min</text></svg>';
   }
   DEF.obg = {
-    clock: ["1:05 AM", "1:06 AM", "1:08 AM"], chaps: ["Baseline", "Decelerations", "The category"],
+    clock: ["1:05 AM", "1:06 AM", "1:08 AM", "1:52 AM"], chaps: ["Baseline", "Decelerations", "The category", "After the birth"],
     beats: [
       function () {
         var a = S.d.base;
@@ -396,10 +465,21 @@
         return { ex: "Example trace, drawn for teaching", h: "Reduced variability and recurrent late decelerations for 40 minutes. The CTG is:",
           body: choice("cls", [{ id: "n", t: "Normal" }, { id: "s", t: "Suspicious" }, { id: "p", t: "Pathological" }], "p") +
             (a ? said(a === "p" ? "Right. Pathological." : "This trace is pathological.", ["Repetitive late decelerations for more than 30 minutes with reduced variability. Act now: correct reversible causes, assess the baby further, and expedite delivery if it does not resolve.", "Tokós teaches CTG reading on traces like this one."], "FIGO intrapartum fetal monitoring guideline, 2015") : ""),
+          foot: nextBtn("Next: after the birth", !!a) };
+      },
+      /* PPH is the commonest cause of maternal death in India (owner audit, 2026-12-04). */
+      function () {
+        var a = S.d.pph, right = "oxy";
+        return { h: "Delivered by caesarean. In recovery: 900 mL blood loss, soft uterus, BP 98/60. First drugs?",
+          body: '<p class="k-p">Uterine massage has started. Her BP before labour was normal.</p>' + choice("pph", [
+            { id: "oxy", t: "Oxytocin 10 units, and tranexamic acid 1 g IV", sub: "Tranexamic acid within 3 hours of birth" },
+            { id: "mis", t: "Misoprostol 800 micrograms alone, nothing IV" },
+            { id: "wait", t: "Watch for 30 minutes, then recheck" }], right) +
+            (a ? said(a === right ? "Right." : "Oxytocin first, and tranexamic acid early.", ["Oxytocin is the first uterotonic. Tranexamic acid 1 g IV given within 3 hours of birth reduces death from bleeding, and works less the later it is given. Call for help, two large IV lines, crossmatch, and keep counting the loss.", "Methylergometrine is next if she is not hypertensive; carboprost if asthma is not an issue."], "WHO recommendations on postpartum haemorrhage, 2012, and tranexamic acid, 2017") : ""),
           foot: nextBtn("Finish", !!a) };
       }
     ],
-    end: { h: "Baseline, decelerations, category. Read in a minute.", used: [["Tokós", "CTG and O&G, learned on real patterns"], ["Dose calculator", "The doses you check in the labour room"]] }
+    end: { h: "Read the trace, then stop the bleed.", used: [["Tokós", "CTG and O&G, learned on real patterns"], ["Dose calculator", "The doses you check in the labour room"]] }
   };
 
   /* ---------------- paediatrics ---------------- */
@@ -416,7 +496,7 @@
       '<text x="150" y="82" font-size="11" fill="#f2f2f0" text-anchor="middle" font-weight="700">' + ml + ' mL</text></svg>';
   }
   DEF.paeds = {
-    clock: ["Ward, 7:20 PM", "Ward, 7:22 PM", "Ward, 7:24 PM"], chaps: ["The dose", "The volume", "How often"],
+    clock: ["Ward, 7:20 PM", "Ward, 7:22 PM", "Ward, 7:24 PM"], chaps: ["The dose", "The volume", "The daily limit"],
     beats: [
       function () {
         var mg = paraDose(14);
@@ -435,9 +515,9 @@
       },
       function () {
         var a = S.d.freq;
-        return { h: "How often can it be given?",
-          body: choice("freq", [{ id: "q4", t: "Every 4 hours, whenever there is fever" }, { id: "q6", t: "Every 6 hours, at most 4 doses in 24 hours" }, { id: "q12", t: "Every 12 hours" }], "q6") +
-            (a ? said(a === "q6" ? "Right." : "Every 6 hours, at most 4 doses a day.", ["4 doses of 210 mg is 840 mg, which is the daily limit of 60 mg/kg for 14 kg. A fifth dose crosses it."], "Standard paediatric dosing, as in the BNF for Children") : ""),
+        return { h: "Every 4 to 6 hours if needed. What is the most in 24 hours?",
+          body: choice("freq", [{ id: "q6", t: "840 mg", sub: "4 doses" }, { id: "q4", t: "1260 mg", sub: "6 doses, one every 4 hours" }, { id: "q12", t: "420 mg", sub: "2 doses" }], "q6") +
+            (a ? said(a === "q6" ? "Right. 840 mg." : "840 mg, which is 4 doses.", ["60 mg/kg a day for 14 kg is 840 mg. Every 4 hours round the clock would be 1260 mg, over the limit.", "Treat the child's discomfort, not the number on the thermometer. Tell the parents which syrup and how many mL."], "IAP and WHO paediatric dosing: 15 mg/kg a dose, at most 60 mg/kg a day") : ""),
           foot: nextBtn("Finish", !!a) };
       }
     ],
@@ -484,7 +564,7 @@
   };
 
   /* ---------------- clinic ---------------- */
-  var MEDS = [["aml", "Amlodipine 5 mg", "Once daily, morning"], ["met", "Metformin 500 mg", "Twice daily, after meals"]];
+  var MEDS = [["tel", "TELMISARTAN 40 mg", "Once daily, morning"], ["met", "METFORMIN 500 mg", "Twice daily, after meals"]];
   DEF.clinic = {
     clock: ["OPD, 9:00 AM", "OPD, 9:06 AM", "OPD, 9:08 AM"], chaps: ["The queue", "The prescription", "The follow-up"],
     beats: [
@@ -501,7 +581,7 @@
         var rx = S.d.rx || [];
         return { ex: "Example patient, not a real person", h: "54, hypertension and type 2 diabetes. Add the medicines.",
           body: '<div class="d-chips" role="group" aria-label="Suggested medicines" style="margin-bottom:12px">' + MEDS.map(function (m) { return '<button type="button" class="d-chip" data-d="rx" data-v="' + m[0] + '" aria-pressed="' + (rx.indexOf(m[0]) > -1 ? "true" : "false") + '">+ ' + m[1] + '</button>'; }).join("") + '</div>' +
-            '<div class="d-rx"><div class="h">Rx<span>Example clinic</span></div>' + (rx.length ? MEDS.filter(function (m) { return rx.indexOf(m[0]) > -1; }).map(function (m) { return '<div class="li"><b>' + m[1] + '</b><span>' + m[2] + '</span></div>'; }).join("") : '<div class="em">Tap a medicine to add it.</div>') + '</div>',
+            '<div class="d-rx"><div class="h">Rx<span>Dr Example, Reg. No. on file</span></div><div class="em" style="padding:0 0 6px">Example patient, 54 M. Dx: hypertension, type 2 diabetes. Creatinine and urine albumin noted.</div>' + (rx.length ? MEDS.filter(function (m) { return rx.indexOf(m[0]) > -1; }).map(function (m) { return '<div class="li"><b>' + m[1] + '</b><span>' + m[2] + '</span></div>'; }).join("") : '<div class="em">Tap a medicine to add it.</div>') + '</div>',
           foot: nextBtn("Next: the follow-up", rx.length === 2) };
       },
       function () {
@@ -520,7 +600,7 @@
       if (k === "fu") { S.d.fu = +v; hap("selection"); render(true); return true; }
       if (k === "send") { S.d.sent = 1; hap("success"); render(true); return true; }
     },
-    end: { h: "Queue, prescription, follow-up. One phone.", used: [["OPD Queue", "Tokens and the waiting room screen"], ["Prescription pad", "Your prescriptions, clean and printable"], ["FollowCare", "Reminders that bring patients back"]] }
+    end: { h: "Queue, prescription, follow-up. One phone.", used: [["OPD Queue", "Tokens and the waiting room screen"], ["Prescription pad", "Generic names in capitals, your registration number, printable"], ["FollowCare", "Reminders that bring patients back"]] }
   };
 
   /* ================================= engine ================================= */

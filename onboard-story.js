@@ -46,8 +46,10 @@
   // The scene list of a track. answers: { patients, hours }. Each scene: { id, lines, shape, pal, hap (a haptic pattern
   // name, see PATTERNS), fx (the transition into it: "wave" default, "burst", "swirl", "rain"), ask?, hold?, cta?, src? }.
   var STATS = { prepAppeared: 230114, prepSeats: 52244, src: "NBEMS result notice (Aug 2025) and NMC seat matrix (Nov 2025)" };
+  function tales() { try { return (G && G.SMD_TALES) || (NODE ? require("./onboard-tales.js") : null); } catch (e) { return null; } }
   function scenes(track, a) {
     a = a || {};
+    if (/^[sf]_/.test(track || "")) { var T = tales(), tl = T && T.scenesFor(track); return tl || []; }
     if (track === "prep") {
       var h = a.hours || 3, mo = monthsFrom(h);
       return [
@@ -84,12 +86,23 @@
     ];
     var PT = {
       p_case: P_CASE,
-      p_intern: [{ id: "both", lines: ["NEET-PG by day.", "Night duty by night."], shape: "book", pal: "ink", fx: "rain", hap: "land", hold: 2600 }].concat(P_CASE),
+      p_intern: [
+        { id: "both", lines: ["NEET-PG by day.", "Night duty by night."], shape: "book", pal: "ink", fx: "rain", hap: "land", hold: 2600 },
+        { id: "t0312", lines: ["<em>3:12 AM.</em> Ward 4, bed 14.", "Fever 39.2, BP 92/58."], shape: "wave", pal: "ink", hap: "heartbeat", hold: 2800 },
+        { id: "first", lines: ["Your senior is ten minutes away.", "What you do now matters."], shape: "clipboard", pal: "ink", hap: "land", fx: "swirl", hold: 2800 },
+        { id: "go", lines: ["An example patient, not a real one.", "Spot it, act, hand over. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Take the call" }
+      ],
       p_student: [
         { id: "crowd", lines: ["<em>" + fmtIN(STATS.prepAppeared) + "</em>\u00a0doctors sat NEET-PG 2025."], count: STATS.prepAppeared, shape: "crowd", pal: "ink", hap: "land", fx: "rain", hold: 3200, src: "Source: NBEMS result notice, Aug 2025" },
         { id: "miss", lines: ["The marks are in the questions", "you keep getting wrong."], shape: "target", pal: "ink", hap: "tap", fx: "swirl", hold: 2800 },
         { id: "do", lines: ["Learn it by doing.", "Not by reading it twice."], shape: "cap", pal: "ink", hap: "bloom", hold: 2600 },
         { id: "go", lines: ["One question and one clinical skill.", "About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Start" }
+      ],
+      p_mo: [
+        { id: "cas", lines: ["<em>Sunday, 11 PM.</em> Casualty.", "Five patients on the triage bench."], shape: "ward", wardN: 5, pal: "ink", fx: "rain", hap: "land", hold: 1 },
+        { id: "mix", lines: ["A road accident. A snakebite.", "A fever with low BP."], shape: "target", pal: "ink", hap: "tap", fx: "swirl", hold: 1 },
+        { id: "do", lines: ["An MLC to write, an antibiotic to choose,", "a referral to make. You are the only doctor."], shape: "clipboard", pal: "ink", hap: "tap", hold: 1 },
+        { id: "go", lines: ["An example patient, not a real one.", "The fever first. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Take the case" }
       ],
       p_surgery: [
         { id: "ot", lines: ["<em>10:40 AM.</em> OT 2.", "Laparoscopic appendicectomy."], shape: "scalpel", pal: "ink", fx: "rain", hap: "land", hold: 2800 },
@@ -103,14 +116,14 @@
         { id: "go", lines: ["A real photo, published for teaching.", "Two decisions. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Read the fundus" }
       ],
       p_anaes: [
-        { id: "icu", lines: ["<em>ICU, bed 3.</em>", "ARDS. Intubated an hour ago."], shape: "lungs", pal: "ink", fx: "rain", hap: "heartbeat", hold: 2800 },
-        { id: "vol", lines: ["Too much volume injures the lung.", "How much is right for him?"], shape: "wave", pal: "ink", hap: "land", fx: "swirl", hold: 3000 },
-        { id: "go", lines: ["An example patient, not a real one.", "Set the ventilator. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Set the ventilator" }
+        { id: "ot", lines: ["<em>9:40 AM.</em> OT 3.", "Spinal for an emergency caesarean."], shape: "baby", pal: "ink", fx: "rain", hap: "land", hold: 2800 },
+        { id: "icu", lines: ["<em>2:10 PM.</em> ICU, bed 3.", "ARDS. Intubated an hour ago."], shape: "lungs", pal: "ink", hap: "heartbeat", fx: "swirl", hold: 2800 },
+        { id: "go", lines: ["Example patients, not real ones.", "The OT, then the ventilator. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Start" }
       ],
       p_obg: [
         { id: "lr", lines: ["<em>1:05 AM.</em> Labour room.", "The CTG has changed."], shape: "ctg", pal: "ink", fx: "rain", hap: "heartbeat", hold: 2800 },
         { id: "baby", lines: ["Is this baby coping?", "The trace has the answer."], shape: "baby", pal: "ink", hap: "tap", fx: "swirl", hold: 2800 },
-        { id: "go", lines: ["An example trace, drawn for teaching.", "Three reads. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Read the CTG" }
+        { id: "go", lines: ["An example trace, drawn for teaching.", "Three reads and one bleed. About a minute."], shape: "logo-smd", pal: "ink", hap: "bloom", fx: "burst", cta: "Read the CTG" }
       ],
       p_paeds: [
         { id: "kid", lines: ["A 14 kg child with fever.", "Paracetamol, by weight."], shape: "baby", pal: "ink", fx: "rain", hap: "land", hold: 2800 },
@@ -149,7 +162,7 @@
   };
   // The count-up tick interval: slow at first, faster as it nears the number (a crescendo), in ms.
   function tickGap(f) { return Math.round(150 - 100 * Math.max(0, Math.min(1, f))); }
-  function isTrack(t) { return t === "prep" || t === "ob2" || t === "clinician" || (/^p_[a-z]+$/.test(t || "") && scenes(t).length > 0 && scenes(t)[0].id !== "ward"); }
+  function isTrack(t) { return t === "prep" || t === "ob2" || t === "clinician" || (/^[sf]_[a-z_]+$/.test(t || "") && scenes(t).length > 0) || (/^p_[a-z]+$/.test(t || "") && scenes(t).length > 0 && scenes(t)[0].id !== "ward"); }
   var PURE = { isTrack: isTrack, PATTERNS: PATTERNS, tickGap: tickGap, fmtIN: fmtIN, monthsFrom: monthsFrom, limiter: limiter, sampleMask: sampleMask, scenes: scenes, STATS: STATS };
   if (NODE) { module.exports = PURE; return; }
 
@@ -160,8 +173,8 @@
      - Motion: every morph is a spring with a staggered start (a wave from the centre), and some scenes enter with a
        burst, a swirl or a rain of points. Points breathe a little at rest. Numbers count up and land with a pop.
        Words rise in one by one, from a blur to sharp.
-     - Touch: the points flow away from a finger (a light tick as you sweep), tap the right side for next and the left
-       for back, press and hold to pause (stories pattern). Buttons are 44 px or more.
+     - Touch: the points flow away from a finger (a light tick as you sweep), and nothing advances by itself: each scene
+       waits for its Next button (owner, 2026-12-04: "remove auto timer, let the user click"); arrow keys still work. Buttons are 44 px or more.
      - Haptics: one short pattern per scene (PATTERNS), timed to the shape landing; a crescendo of ticks under a count.
        All through SMD_HAPTICS, so the user's haptics setting applies.
      - Budget: device pixel ratio capped at 2; the point count halves when frames run slow; drawing and timers stop
@@ -187,8 +200,11 @@
     amber: { bg: "#17120a", glow: "rgba(239,192,123,.24)", c: ["#efc07b", "#f6d7a6", "#4a3d2c"] },
     teal: { bg: "#06231f", glow: "rgba(79,209,191,.26)", c: ["#e6f4f1", "#4fd1bf", "#1d4a44"] },
     prussian: { bg: "#0f2240", glow: "rgba(239,192,123,.20)", c: ["#f5f3ee", "#efc07b", "#2a3d63"] },
-    ink: { bg: "#0a0a0a", glow: "rgba(0,0,0,0)", c: ["#f2f2f0", "#42cdb5", "#2a2a2a"] }
+    ink: { bg: "#0a0a0a", glow: "rgba(0,0,0,0)", c: ["#f2f2f0", "#1f9e8a", "#2a2a2a"] },
+    // The same look on a light phone (owner, 2026-12-04: "old version without colors but light and dark backgrounds").
+    paper: { bg: "#f6f5f2", glow: "rgba(0,0,0,0)", c: ["#141414", "#075c50", "#d6d3cc"] }
   };
+  function palOf(name) { return (S && S.light && name === "ink") ? PAL.paper : (PAL[name] || PAL.night); }
 
   var F = "-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif";
   var CSS = "#smdStory{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;color:#f5f3ee;background:#0b1016;transition:background-color .9s ease;font-family:" + F + ";-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;overflow:hidden}" +
@@ -223,6 +239,8 @@
     "#smdStory .ss-in .ss-opt{opacity:1;transform:none}" +
     "#smdStory .ss-opt:active{transform:scale(.96)}#smdStory .ss-opt.on{background:#f5f3ee;color:#0b1016;border-color:#f5f3ee}" +
     "#smdStory .ss-cta{position:relative;overflow:hidden;min-height:58px;border:0;border-radius:18px;background:#f5f3ee;color:#0b1016;font:700 17px/1 " + F + ";opacity:0;transform:translateY(14px) scale(.98);transition:opacity .5s ease .5s,transform .7s cubic-bezier(.23,1,.32,1) .5s}" +
+    "#smdStory .ss-next{align-self:center;min-width:160px;min-height:54px;padding:0 28px;border:1px solid rgba(255,255,255,.22);border-radius:27px;background:rgba(255,255,255,.08);color:inherit;font:600 16px/1 " + F + ";opacity:0;transform:translateY(10px);transition:opacity .45s ease .35s,transform .6s cubic-bezier(.23,1,.32,1) .35s,background-color .2s ease}" +
+    "#smdStory .ss-in .ss-next{opacity:1;transform:none}#smdStory .ss-next:active{transform:scale(.96);background:rgba(255,255,255,.16)}" +
     "#smdStory .ss-in .ss-cta{opacity:1;transform:none}#smdStory .ss-cta:active{transform:scale(.97)}" +
     "#smdStory .ss-cta::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:ss-sheen 2.8s ease-in-out 1.4s infinite}" +
     "@keyframes ss-sheen{0%{left:-60%}45%,100%{left:130%}}" +
@@ -230,8 +248,15 @@
     "#smdStory .ss-hint{margin:0;font-size:12px;color:rgba(245,243,238,.45);pointer-events:none;transition:opacity .6s ease}" +
     // The onboarding opener: owner palette, no glow, no sheen, no frosted glass; the fifth option spans the row.
     "#smdStory.ss-ob2 .ss-glow,#smdStory.ss-ob2 .ss-cta::after{display:none}#smdStory.ss-ob2 .ss-opt{-webkit-backdrop-filter:none;backdrop-filter:none;background:#141414;border-color:rgba(255,255,255,.12)}" +
-    "#smdStory.ss-ob2 .ss-opt:last-child:nth-child(odd){grid-column:1/-1}#smdStory.ss-ob2 .ss-opt.on{background:#f2f2f0;color:#0a0a0a}#smdStory.ss-ob2 :focus-visible{outline-color:#42cdb5}" +
-    "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
+    "#smdStory.ss-ob2 .ss-opt:last-child:nth-child(odd){grid-column:1/-1}#smdStory.ss-ob2 .ss-opt.on{background:#f2f2f0;color:#0a0a0a}#smdStory.ss-ob2 :focus-visible{outline-color:#1f9e8a}" +
+    "#smdStory .ss-pair{display:flex;gap:10px}#smdStory .ss-pair button{flex:1 1 0;min-height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:600 15px/1.2 " + F + "}" +
+    "#smdStory .ss-pair button:active{transform:scale(.97)}#smdStory.ss-pairmode .ss-skip{display:none}" +
+    // Light phone: the same black-and-white look, inverted.
+    "#smdStory.ss-light{color:#141414}#smdStory.ss-light .ss-bars i{background:rgba(0,0,0,.14)}#smdStory.ss-light .ss-bars b{background:#141414}" +
+    "#smdStory.ss-light .ss-l + .ss-l{color:rgba(20,20,20,.66)}#smdStory.ss-light .ss-l em{color:#075c50}#smdStory.ss-light .ss-src,#smdStory.ss-light .ss-hint{color:rgba(20,20,20,.5)}" +
+    "#smdStory.ss-light .ss-skip{background:rgba(0,0,0,.06)}#smdStory.ss-light .ss-next{border-color:rgba(0,0,0,.18);background:rgba(0,0,0,.04)}#smdStory.ss-light .ss-pair button{border-color:rgba(0,0,0,.16)}" +
+    "#smdStory.ss-light .ss-cta{background:#141414;color:#f6f5f2}#smdStory.ss-light :focus-visible{outline-color:#075c50}" +
+    "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-next,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
 
   var S = null; // the running story
 
@@ -245,12 +270,180 @@
   // Region the shape lives in (CSS px): between the text and the buttons.
   function region(W, H) { var top = H * 0.30, bot = H * 0.76, size = Math.min(W * 0.84, bot - top); return { cx: W / 2, cy: (top + bot) / 2, s: size }; }
   function roundRect(x, l, t, w, h, r) { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
+
+  /* More shapes, one or two per specialty and tool story (owner, 2026-12-04: "the surgery knife from dots ... do the
+     same with every story, create a related one"). Each draws white on the offscreen canvas; points sample it. */
+  var PI2 = Math.PI * 2;
+  function poly(x, pts, close) { x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (var k = 1; k < pts.length; k++) x.lineTo(pts[k][0], pts[k][1]); if (close) x.closePath(); }
+  var EXTRA = {
+    flame: function (x, cx, cy, s) {
+      x.beginPath(); x.moveTo(cx, cy - s * .46);
+      x.bezierCurveTo(cx + s * .12, cy - s * .26, cx + s * .36, cy - s * .12, cx + s * .3, cy + s * .16);
+      x.bezierCurveTo(cx + s * .26, cy + s * .38, cx + s * .1, cy + s * .46, cx, cy + s * .46);
+      x.bezierCurveTo(cx - s * .1, cy + s * .46, cx - s * .3, cy + s * .38, cx - s * .32, cy + s * .14);
+      x.bezierCurveTo(cx - s * .34, cy - s * .04, cx - s * .2, cy - s * .12, cx - s * .14, cy - s * .26);
+      x.bezierCurveTo(cx - s * .08, cy - s * .1, cx - s * .04, cy - s * .2, cx, cy - s * .46); x.fill();
+      // the inner tongue, cut out so the flame reads in points
+      x.save(); x.globalCompositeOperation = "destination-out"; x.beginPath(); x.moveTo(cx, cy - s * .02);
+      x.bezierCurveTo(cx + s * .14, cy + s * .1, cx + s * .14, cy + s * .3, cx, cy + s * .34);
+      x.bezierCurveTo(cx - s * .14, cy + s * .3, cx - s * .12, cy + s * .14, cx, cy - s * .02); x.fill(); x.restore();
+    },
+    thermo: function (x, cx, cy, s, dot) {
+      x.lineWidth = 8; roundRect(x, cx - s * .075, cy - s * .44, s * .15, s * .66, s * .075); x.stroke();
+      dot(cx, cy + s * .3, s * .14); x.fillRect(cx - s * .035, cy - s * .12, s * .07, s * .4);
+      x.lineWidth = 5; for (var k = 0; k < 5; k++) { var ty = cy - s * .36 + k * s * .1; x.beginPath(); x.moveTo(cx + s * .12, ty); x.lineTo(cx + s * (k % 2 ? .18 : .22), ty); x.stroke(); }
+    },
+    syringe: function (x, cx, cy, s) {
+      x.save(); x.translate(cx, cy); x.rotate(-0.75); x.lineWidth = 8;
+      roundRect(x, -s * .3, -s * .09, s * .5, s * .18, 10); x.stroke(); x.fillRect(-s * .3, -s * .09, s * .26, s * .18);
+      x.fillRect(-s * .46, -s * .025, s * .17, s * .05); x.fillRect(-s * .48, -s * .11, s * .04, s * .22);
+      x.fillRect(s * .2, -s * .04, s * .06, s * .08); x.lineWidth = 4; x.beginPath(); x.moveTo(s * .26, 0); x.lineTo(s * .48, 0); x.stroke();
+      x.lineWidth = 4; for (var k = 1; k < 5; k++) { x.beginPath(); x.moveTo(-s * .3 + k * s * .1, -s * .09); x.lineTo(-s * .3 + k * s * .1, -s * .02); x.stroke(); }
+      x.restore();
+    },
+    monitor: function (x, cx, cy, s) {
+      x.lineWidth = 8; roundRect(x, cx - s * .44, cy - s * .32, s * .88, s * .56, 22); x.stroke();
+      x.lineWidth = 7; var L = cx - s * .36; poly(x, [[L, cy], [L + s * .18, cy], [L + s * .24, cy - s * .06], [L + s * .3, cy], [L + s * .34, cy + s * .05], [L + s * .4, cy - s * .22], [L + s * .46, cy + s * .14], [L + s * .5, cy], [L + s * .72, cy]]); x.stroke();
+      x.fillRect(cx - s * .04, cy + s * .24, s * .08, s * .1); roundRect(x, cx - s * .2, cy + s * .33, s * .4, s * .06, 8); x.fill();
+    },
+    microscope: function (x, cx, cy, s) {
+      x.lineWidth = 10; roundRect(x, cx - s * .3, cy + s * .34, s * .6, s * .08, 8); x.fill();
+      x.beginPath(); x.arc(cx + s * .06, cy + s * .02, s * .28, -Math.PI * .45, Math.PI * .5); x.stroke();
+      x.save(); x.translate(cx - s * .06, cy - s * .18); x.rotate(-0.5); roundRect(x, -s * .07, -s * .26, s * .14, s * .42, 10); x.fill(); x.restore();
+      x.fillRect(cx - s * .28, cy + s * .08, s * .36, s * .05); x.fillRect(cx + s * .04, cy + s * .26, s * .06, s * .1);
+    },
+    petri: function (x, cx, cy, s, dot) {
+      x.lineWidth = 9; x.beginPath(); x.arc(cx, cy, s * .4, 0, PI2); x.stroke(); x.lineWidth = 4; x.beginPath(); x.arc(cx, cy, s * .34, 0, PI2); x.stroke();
+      var r = rng(29); for (var k = 0; k < 26; k++) { var a = r() * PI2, d = Math.sqrt(r()) * s * .28; dot(cx + Math.cos(a) * d, cy + Math.sin(a) * d, s * (.015 + r() * .035)); }
+    },
+    venn: function (x, cx, cy, s) {
+      x.lineWidth = 9; x.beginPath(); x.arc(cx - s * .14, cy, s * .27, 0, PI2); x.stroke(); x.beginPath(); x.arc(cx + s * .14, cy, s * .27, 0, PI2); x.stroke();
+      x.save(); x.beginPath(); x.arc(cx - s * .14, cy, s * .27, 0, PI2); x.clip(); x.beginPath(); x.arc(cx + s * .14, cy, s * .27, 0, PI2); x.fill(); x.restore();
+    },
+    strip: function (x, cx, cy, s, dot) {
+      x.save(); x.translate(cx, cy); x.rotate(-0.25); x.lineWidth = 8; roundRect(x, -s * .42, -s * .24, s * .84, s * .48, 24); x.stroke();
+      for (var k = 0; k < 8; k++) { var bx = -s * .3 + (k % 4) * s * .2, by = k < 4 ? -s * .1 : s * .1; if (k === 5) { x.lineWidth = 4; x.beginPath(); x.arc(bx, by, s * .065, 0, PI2); x.stroke(); } else dot(bx, by, s * .065); }
+      x.restore();
+    },
+    spine: function (x, cx, cy, s) {
+      for (var k = 0; k < 7; k++) { var t = k / 6, vy = cy - s * .42 + k * s * .135, vx = cx + Math.sin(t * Math.PI * 1.4) * s * .06, w = s * (.16 + t * .1); roundRect(x, vx - w / 2, vy, w, s * .1, 10); x.fill(); x.fillRect(vx - w / 2 - s * .07, vy + s * .035, s * .07, s * .03); x.fillRect(vx + w / 2, vy + s * .035, s * .07, s * .03); }
+    },
+    dna: function (x, cx, cy, s) {
+      x.lineWidth = 8; for (var ph = 0; ph < 2; ph++) { x.beginPath(); for (var k = 0; k <= 60; k++) { var t = k / 60, yy = cy - s * .44 + t * s * .88, xx = cx + Math.sin(t * Math.PI * 3 + ph * Math.PI) * s * .2; if (k) x.lineTo(xx, yy); else x.moveTo(xx, yy); } x.stroke(); }
+      x.lineWidth = 5; for (k = 1; k < 12; k++) { var t2 = k / 12, y2 = cy - s * .44 + t2 * s * .88, a1 = Math.sin(t2 * Math.PI * 3) * s * .2; x.beginPath(); x.moveTo(cx + a1, y2); x.lineTo(cx - a1, y2); x.stroke(); }
+    },
+    scales: function (x, cx, cy, s) {
+      x.lineWidth = 8; x.beginPath(); x.moveTo(cx, cy - s * .38); x.lineTo(cx, cy + s * .34); x.moveTo(cx - s * .38, cy - s * .26); x.lineTo(cx + s * .38, cy - s * .26); x.stroke();
+      roundRect(x, cx - s * .18, cy + s * .32, s * .36, s * .07, 8); x.fill();
+      for (var sd = -1; sd <= 1; sd += 2) { var px = cx + sd * s * .34; x.lineWidth = 4; x.beginPath(); x.moveTo(px, cy - s * .26); x.lineTo(px - s * .11, cy + s * .02); x.moveTo(px, cy - s * .26); x.lineTo(px + s * .11, cy + s * .02); x.stroke(); x.beginPath(); x.arc(px, cy + s * .02, s * .13, 0, Math.PI); x.fill(); }
+      x.beginPath(); x.arc(cx, cy - s * .4, s * .04, 0, PI2); x.fill();
+    },
+    cert: function (x, cx, cy, s, dot) {
+      x.lineWidth = 8; roundRect(x, cx - s * .32, cy - s * .4, s * .64, s * .8, 16); x.stroke();
+      x.lineWidth = 6; for (var k = 0; k < 4; k++) { x.beginPath(); x.moveTo(cx - s * .2, cy - s * .24 + k * s * .1); x.lineTo(cx + s * (k === 3 ? .02 : .2), cy - s * .24 + k * s * .1); x.stroke(); }
+      dot(cx + s * .12, cy + s * .2, s * .1); poly(x, [[cx + s * .06, cy + s * .26], [cx + s * .03, cy + s * .42], [cx + s * .1, cy + s * .37], [cx + s * .12, cy + s * .3]], true); x.fill();
+    },
+    house: function (x, cx, cy, s) {
+      x.lineWidth = 9; poly(x, [[cx - s * .44, cy - s * .02], [cx, cy - s * .4], [cx + s * .44, cy - s * .02]]); x.stroke();
+      x.beginPath(); x.moveTo(cx - s * .32, cy - s * .1); x.lineTo(cx - s * .32, cy + s * .36); x.lineTo(cx + s * .32, cy + s * .36); x.lineTo(cx + s * .32, cy - s * .1); x.stroke();
+      roundRect(x, cx - s * .08, cy + s * .1, s * .16, s * .26, 6); x.fill(); x.fillRect(cx - s * .035, cy - s * .06, s * .07, s * .07 * 3); x.fillRect(cx - s * .1, cy - s * .005 - s * .07, s * .2, s * .07);
+    },
+    hand: function (x, cx, cy, s) {
+      roundRect(x, cx - s * .2, cy - s * .06, s * .4, s * .42, s * .14); x.fill();
+      for (var k = 0; k < 4; k++) { var fx = cx - s * .18 + k * s * .12, fh = s * [.28, .34, .32, .25][k]; roundRect(x, fx - s * .045, cy - s * .06 - fh, s * .09, fh + s * .06, s * .045); x.fill(); }
+      x.save(); x.translate(cx - s * .22, cy + s * .12); x.rotate(-0.8); roundRect(x, -s * .045, -s * .24, s * .09, s * .26, s * .045); x.fill(); x.restore();
+    },
+    ear: function (x, cx, cy, s) {
+      x.lineWidth = s * .07; x.beginPath(); x.moveTo(cx - s * .16, cy - s * .12); x.bezierCurveTo(cx - s * .16, cy - s * .48, cx + s * .3, cy - s * .48, cx + s * .26, cy - s * .08); x.bezierCurveTo(cx + s * .24, cy + s * .14, cx + s * .04, cy + s * .12, cx + s * .02, cy + s * .32); x.bezierCurveTo(cx, cy + s * .44, cx - s * .16, cy + s * .44, cx - s * .18, cy + s * .32); x.stroke();
+      x.lineWidth = s * .045; x.beginPath(); x.moveTo(cx - s * .04, cy - s * .08); x.bezierCurveTo(cx - s * .02, cy - s * .26, cx + s * .16, cy - s * .24, cx + s * .12, cy - s * .06); x.bezierCurveTo(cx + s * .1, cy + s * .04, cx, cy, cx + s * .02, cy + s * .1); x.stroke();
+    },
+    sound: function (x, cx, cy, s, dot) {
+      dot(cx - s * .3, cy, s * .07); x.lineWidth = 8; for (var k = 1; k <= 4; k++) { x.beginPath(); x.arc(cx - s * .3, cy, s * .17 * k, -0.7, 0.7); x.stroke(); }
+    },
+    inhaler: function (x, cx, cy, s) {
+      x.save(); x.translate(cx, cy); x.rotate(0.12); roundRect(x, -s * .11, -s * .44, s * .22, s * .5, 18); x.fill();
+      x.lineWidth = 9; roundRect(x, -s * .16, -s * .06, s * .32, s * .4, 20); x.stroke(); roundRect(x, -s * .38, s * .16, s * .3, s * .18, 12); x.stroke(); x.restore();
+    },
+    hourglass: function (x, cx, cy, s, dot) {
+      x.lineWidth = 8; poly(x, [[cx - s * .26, cy - s * .38], [cx + s * .26, cy - s * .38], [cx + s * .03, cy], [cx + s * .26, cy + s * .38], [cx - s * .26, cy + s * .38], [cx - s * .03, cy]], true); x.stroke();
+      x.fillRect(cx - s * .34, cy - s * .44, s * .68, s * .06); x.fillRect(cx - s * .34, cy + s * .38, s * .68, s * .06);
+      poly(x, [[cx - s * .15, cy - s * .2], [cx + s * .15, cy - s * .2], [cx, cy - s * .03]], true); x.fill(); poly(x, [[cx - s * .22, cy + s * .35], [cx + s * .22, cy + s * .35], [cx, cy + s * .16]], true); x.fill();
+      for (var k = 0; k < 4; k++) dot(cx, cy + s * .02 + k * s * .035, 3);
+    },
+    hospital: function (x, cx, cy, s) {
+      x.lineWidth = 8; x.strokeRect(cx - s * .38, cy - s * .2, s * .76, s * .58); x.strokeRect(cx - s * .16, cy - s * .4, s * .32, s * .2);
+      x.fillRect(cx - s * .03, cy - s * .37, s * .06, s * .15); x.fillRect(cx - s * .075, cy - s * .325, s * .15, s * .06);
+      for (var k = 0; k < 6; k++) x.fillRect(cx - s * .3 + (k % 3) * s * .22, cy - s * .1 + Math.floor(k / 3) * s * .16, s * .14, s * .09);
+      x.fillRect(cx - s * .07, cy + s * .24, s * .14, s * .14);
+    },
+    atom: function (x, cx, cy, s, dot) {
+      x.lineWidth = 6; for (var k = 0; k < 3; k++) { x.beginPath(); x.ellipse(cx, cy, s * .44, s * .16, k * Math.PI / 3, 0, PI2); x.stroke(); }
+      dot(cx, cy, s * .08); for (k = 0; k < 3; k++) { var a = k * Math.PI / 3; dot(cx + Math.cos(a) * s * .44, cy + Math.sin(a) * s * .44, s * .035); }
+    },
+    trefoil: function (x, cx, cy, s, dot) {
+      dot(cx, cy, s * .08); for (var k = 0; k < 3; k++) { var a = -Math.PI / 2 + k * PI2 / 3; x.beginPath(); x.moveTo(cx + Math.cos(a - .5) * s * .13, cy + Math.sin(a - .5) * s * .13); x.arc(cx, cy, s * .42, a - .5, a + .5); x.arc(cx, cy, s * .13, a + .5, a - .5, true); x.fill(); }
+      x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, s * .47, 0, PI2); x.stroke();
+    },
+    bag: function (x, cx, cy, s) {
+      x.lineWidth = 8; roundRect(x, cx - s * .24, cy - s * .38, s * .48, s * .58, 26); x.stroke(); roundRect(x, cx - s * .24, cy - s * .08, s * .48, s * .28, 20); x.fill();
+      x.fillRect(cx - s * .06, cy - s * .44, s * .12, s * .07); x.lineWidth = 6; x.beginPath(); x.moveTo(cx, cy + s * .2); x.quadraticCurveTo(cx, cy + s * .34, cx + s * .2, cy + s * .4); x.stroke();
+    },
+    joint: function (x, cx, cy, s, dot) {
+      roundRect(x, cx - s * .07, cy - s * .46, s * .14, s * .32, 10); x.fill(); dot(cx - s * .08, cy - s * .12, s * .09); dot(cx + s * .08, cy - s * .12, s * .09);
+      roundRect(x, cx - s * .07, cy + s * .12, s * .14, s * .34, 10); x.fill(); roundRect(x, cx - s * .16, cy + s * .04, s * .32, s * .1, 12); x.fill(); dot(cx + s * .16, cy - s * .02, s * .05);
+    },
+    clock: function (x, cx, cy, s, dot) {
+      x.lineWidth = 9; x.beginPath(); x.arc(cx, cy, s * .4, 0, PI2); x.stroke();
+      for (var k = 0; k < 12; k++) { var a = k * Math.PI / 6; dot(cx + Math.cos(a) * s * .32, cy + Math.sin(a) * s * .32, k % 3 ? 3 : 6); }
+      x.lineWidth = 9; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx, cy - s * .24); x.moveTo(cx, cy); x.lineTo(cx + s * .17, cy + s * .08); x.stroke(); dot(cx, cy, s * .035);
+    },
+    colon: function (x, cx, cy, s, dot) {
+      x.lineWidth = s * .1; x.beginPath(); x.moveTo(cx - s * .3, cy + s * .38); x.lineTo(cx - s * .3, cy - s * .28); x.quadraticCurveTo(cx - s * .3, cy - s * .36, cx - s * .2, cy - s * .36); x.lineTo(cx + s * .2, cy - s * .36); x.quadraticCurveTo(cx + s * .3, cy - s * .36, cx + s * .3, cy - s * .28); x.lineTo(cx + s * .3, cy + s * .22); x.quadraticCurveTo(cx + s * .3, cy + s * .36, cx + s * .1, cy + s * .34); x.stroke();
+      x.globalCompositeOperation = "destination-out"; x.lineWidth = 3; for (var k = 0; k < 6; k++) { x.beginPath(); x.moveTo(cx - s * .36, cy - s * .2 + k * s * .1); x.lineTo(cx - s * .24, cy - s * .2 + k * s * .1); x.stroke(); x.beginPath(); x.moveTo(cx - s * .16 + k * s * .07, cy - s * .42); x.lineTo(cx - s * .16 + k * s * .07, cy - s * .3); x.stroke(); } x.globalCompositeOperation = "source-over";
+    },
+    liver: function (x, cx, cy, s) {
+      x.beginPath(); x.moveTo(cx - s * .44, cy - s * .12); x.quadraticCurveTo(cx - s * .3, cy - s * .36, cx + s * .1, cy - s * .3); x.quadraticCurveTo(cx + s * .4, cy - s * .28, cx + s * .44, cy - s * .16); x.quadraticCurveTo(cx + s * .2, cy + s * .02, cx - s * .04, cy + s * .26); x.quadraticCurveTo(cx - s * .3, cy + s * .2, cx - s * .44, cy - s * .12); x.fill();
+      x.globalCompositeOperation = "destination-out"; x.lineWidth = 5; x.beginPath(); x.moveTo(cx - s * .02, cy - s * .3); x.quadraticCurveTo(cx - s * .08, cy - s * .02, cx - s * .06, cy + s * .2); x.stroke(); x.globalCompositeOperation = "source-over";
+    },
+    cell: function (x, cx, cy, s) {
+      var c3 = [[-.16, -.12, .2], [.18, -.04, .17], [-.02, .22, .15]];
+      for (var k = 0; k < 3; k++) { var c = c3[k]; x.lineWidth = s * c[2] * .55; x.beginPath(); x.arc(cx + c[0] * s, cy + c[1] * s, s * c[2] * .72, 0, PI2); x.stroke(); }
+    },
+    shield: function (x, cx, cy, s) {
+      x.lineWidth = 9; x.beginPath(); x.moveTo(cx, cy - s * .42); x.quadraticCurveTo(cx + s * .2, cy - s * .32, cx + s * .36, cy - s * .32); x.quadraticCurveTo(cx + s * .38, cy + s * .2, cx, cy + s * .44); x.quadraticCurveTo(cx - s * .38, cy + s * .2, cx - s * .36, cy - s * .32); x.quadraticCurveTo(cx - s * .2, cy - s * .32, cx, cy - s * .42); x.stroke();
+      x.fillRect(cx - s * .05, cy - s * .18, s * .1, s * .32); x.fillRect(cx - s * .16, cy - s * .07, s * .32, s * .1);
+    },
+    virus: function (x, cx, cy, s, dot) {
+      dot(cx, cy, s * .22); x.lineWidth = 6; for (var k = 0; k < 12; k++) { var a = k * PI2 / 12; x.beginPath(); x.moveTo(cx + Math.cos(a) * s * .22, cy + Math.sin(a) * s * .22); x.lineTo(cx + Math.cos(a) * s * .36, cy + Math.sin(a) * s * .36); x.stroke(); dot(cx + Math.cos(a) * s * .38, cy + Math.sin(a) * s * .38, s * .04); }
+      x.globalCompositeOperation = "destination-out"; dot(cx - s * .07, cy - s * .05, s * .045); dot(cx + s * .08, cy + s * .06, s * .035); x.globalCompositeOperation = "source-over";
+    },
+    foot: function (x, cx, cy, s, dot) {
+      x.save(); x.translate(cx, cy + s * .08); x.rotate(0.15); x.beginPath(); x.ellipse(0, 0, s * .17, s * .3, 0, 0, PI2); x.fill(); x.restore();
+      var t = [[-.13, -.32, .07], [-.02, -.38, .06], [.08, -.37, .05], [.16, -.31, .045], [.22, -.23, .04]]; for (var k = 0; k < 5; k++) dot(cx + t[k][0] * s, cy + t[k][1] * s - s * .02, t[k][2] * s);
+    },
+    butterfly: function (x, cx, cy, s) {
+      for (var sd = -1; sd <= 1; sd += 2) { x.save(); x.translate(cx + sd * s * .17, cy); x.rotate(sd * 0.25); x.beginPath(); x.ellipse(0, 0, s * .13, s * .3, 0, 0, PI2); x.fill(); x.restore(); }
+      roundRect(x, cx - s * .12, cy + s * .04, s * .24, s * .1, 10); x.fill(); x.lineWidth = 7; x.beginPath(); x.moveTo(cx, cy - s * .42); x.lineTo(cx, cy - s * .2); x.stroke();
+    },
+    tooth: function (x, cx, cy, s) {
+      x.beginPath(); x.moveTo(cx - s * .3, cy - s * .2); x.quadraticCurveTo(cx - s * .32, cy - s * .42, cx - s * .14, cy - s * .4); x.quadraticCurveTo(cx, cy - s * .34, cx + s * .14, cy - s * .4); x.quadraticCurveTo(cx + s * .32, cy - s * .42, cx + s * .3, cy - s * .2); x.quadraticCurveTo(cx + s * .28, cy + s * .06, cx + s * .2, cy + s * .14); x.lineTo(cx + s * .14, cy + s * .42); x.quadraticCurveTo(cx + s * .06, cy + s * .44, cx + s * .03, cy + s * .2); x.lineTo(cx - s * .03, cy + s * .2); x.quadraticCurveTo(cx - s * .06, cy + s * .44, cx - s * .14, cy + s * .42); x.lineTo(cx - s * .2, cy + s * .14); x.quadraticCurveTo(cx - s * .28, cy + s * .06, cx - s * .3, cy - s * .2); x.fill();
+    },
+    wheelchair: function (x, cx, cy, s, dot) {
+      x.lineWidth = 9; x.beginPath(); x.arc(cx - s * .04, cy + s * .14, s * .26, 0, PI2); x.stroke(); dot(cx - s * .04, cy + s * .14, s * .04);
+      x.beginPath(); x.moveTo(cx - s * .18, cy - s * .36); x.lineTo(cx - s * .1, cy - s * .02); x.lineTo(cx + s * .22, cy - s * .02); x.lineTo(cx + s * .3, cy + s * .32); x.stroke(); dot(cx + s * .34, cy + s * .34, s * .05); dot(cx - s * .2, cy - s * .42, s * .06);
+    },
+    cross: function (x, cx, cy, s) {
+      roundRect(x, cx - s * .12, cy - s * .38, s * .24, s * .76, 18); x.fill(); roundRect(x, cx - s * .38, cy - s * .12, s * .76, s * .24, 18); x.fill();
+      x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, s * .47, 0, PI2); x.stroke();
+    }
+  };
   function drawShape(name, sc, W, H, img) {
     var c = D.createElement("canvas"); c.width = Math.ceil(W); c.height = Math.ceil(H);
     var x = c.getContext("2d"), R = region(W, H), s = R.s, cx = R.cx, cy = R.cy, i, j;
     x.fillStyle = "#fff"; x.strokeStyle = "#fff"; x.lineCap = "round"; x.lineJoin = "round";
     function dot(px, py, r) { x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill(); }
-    if (name === "ward" || name === "clusters") {
+    if (EXTRA[name]) EXTRA[name](x, cx, cy, s, dot);
+    else if (name === "ward" || name === "clusters") {
       var n = Math.max(1, Math.min(sc.wardN || 25, 100)), cols = Math.ceil(Math.sqrt(n * 1.3)), rows = Math.ceil(n / cols), g = s / Math.max(cols, rows);
       for (i = 0; i < n; i++) {
         var gx = cx - (cols - 1) * g / 2 + (i % cols) * g, gy = cy - (rows - 1) * g / 2 + Math.floor(i / cols) * g;
@@ -320,6 +513,31 @@
       x.beginPath(); x.moveTo(cx, cy - s * .26); x.lineTo(cx + s * .46, cy - s * .08); x.lineTo(cx, cy + s * .1); x.lineTo(cx - s * .46, cy - s * .08); x.closePath(); x.fill();
       x.beginPath(); x.moveTo(cx - s * .26, cy); x.lineTo(cx - s * .26, cy + s * .2); x.quadraticCurveTo(cx, cy + s * .34, cx + s * .26, cy + s * .2); x.lineTo(cx + s * .26, cy); x.lineTo(cx, cy + s * .1); x.closePath(); x.fill();
       x.lineWidth = 6; x.beginPath(); x.moveTo(cx + s * .38, cy - s * .05); x.lineTo(cx + s * .38, cy + s * .22); x.stroke(); dot(cx + s * .38, cy + s * .25, s * .035);
+    } else if (name === "heart") {
+      x.beginPath(); for (i = 0; i <= 120; i++) { var th = i / 120 * Math.PI * 2, hx = 16 * Math.pow(Math.sin(th), 3), hy = -(13 * Math.cos(th) - 5 * Math.cos(2 * th) - 2 * Math.cos(3 * th) - Math.cos(4 * th)); if (i) x.lineTo(cx + hx * s * .027, cy + hy * s * .027); else x.moveTo(cx + hx * s * .027, cy + hy * s * .027); } x.fill();
+      x.globalCompositeOperation = "destination-out"; x.lineWidth = 7; x.beginPath(); x.moveTo(cx - s * .44, cy); x.lineTo(cx - s * .12, cy); x.lineTo(cx - s * .05, cy - s * .16); x.lineTo(cx + s * .03, cy + s * .14); x.lineTo(cx + s * .09, cy); x.lineTo(cx + s * .44, cy); x.stroke(); x.globalCompositeOperation = "source-over";
+    } else if (name === "brain") {
+      for (var sb = -1; sb <= 1; sb += 2) { x.beginPath(); x.ellipse(cx + sb * s * .17, cy, s * .2, s * .3, 0, 0, Math.PI * 2); x.fill(); }
+      x.globalCompositeOperation = "destination-out"; x.lineWidth = 5; x.beginPath(); x.moveTo(cx, cy - s * .32); x.lineTo(cx, cy + s * .32); x.stroke();
+      for (i = 0; i < 4; i++) for (sb = -1; sb <= 1; sb += 2) { x.beginPath(); x.arc(cx + sb * s * .17, cy - s * .2 + i * s * .13, s * .07, sb > 0 ? Math.PI * .6 : -Math.PI * .4, sb > 0 ? Math.PI * 1.6 : Math.PI * .6); x.stroke(); }
+      x.globalCompositeOperation = "source-over";
+    } else if (name === "bone") {
+      x.save(); x.translate(cx, cy); x.rotate(-0.7); x.fillRect(-s * .32, -s * .055, s * .64, s * .11);
+      for (var e = -1; e <= 1; e += 2) { dot(e * s * .34, -s * .07, s * .085); dot(e * s * .34, s * .07, s * .085); } x.restore();
+    } else if (name === "kidney") {
+      for (var sk = -1; sk <= 1; sk += 2) { x.beginPath(); x.ellipse(cx + sk * s * .2, cy, s * .14, s * .24, sk * -0.15, 0, Math.PI * 2); x.fill(); x.globalCompositeOperation = "destination-out"; dot(cx + sk * s * .08, cy, s * .07); x.globalCompositeOperation = "source-over"; }
+      x.lineWidth = 6; x.beginPath(); x.moveTo(cx - s * .12, cy + s * .04); x.quadraticCurveTo(cx - s * .04, cy + s * .2, cx - s * .03, cy + s * .42); x.moveTo(cx + s * .12, cy + s * .04); x.quadraticCurveTo(cx + s * .04, cy + s * .2, cx + s * .03, cy + s * .42); x.stroke();
+    } else if (name === "drop") {
+      x.beginPath(); x.moveTo(cx, cy - s * .4); x.bezierCurveTo(cx + s * .1, cy - s * .2, cx + s * .3, cy, cx + s * .3, cy + s * .12); x.arc(cx, cy + s * .12, s * .3, 0, Math.PI); x.bezierCurveTo(cx - s * .3, cy, cx - s * .1, cy - s * .2, cx, cy - s * .4); x.fill();
+    } else if (name === "flask") {
+      x.beginPath(); x.moveTo(cx - s * .08, cy - s * .4); x.lineTo(cx + s * .08, cy - s * .4); x.lineTo(cx + s * .08, cy - s * .1); x.lineTo(cx + s * .32, cy + s * .34); x.lineTo(cx - s * .32, cy + s * .34); x.lineTo(cx - s * .08, cy - s * .1); x.closePath(); x.lineWidth = 7; x.stroke();
+      x.beginPath(); x.moveTo(cx - s * .2, cy + s * .12); x.lineTo(cx + s * .2, cy + s * .12); x.lineTo(cx + s * .32, cy + s * .34); x.lineTo(cx - s * .32, cy + s * .34); x.closePath(); x.fill();
+    } else if (name === "ribs") {
+      x.lineWidth = 6; roundRect(x, cx - s * .4, cy - s * .42, s * .8, s * .84, 16); x.stroke(); x.lineWidth = 7; x.beginPath(); x.moveTo(cx, cy - s * .36); x.lineTo(cx, cy + s * .3); x.stroke();
+      for (i = 0; i < 6; i++) for (var sr = -1; sr <= 1; sr += 2) { x.lineWidth = 5; x.beginPath(); x.moveTo(cx, cy - s * .28 + i * s * .1); x.quadraticCurveTo(cx + sr * s * .3, cy - s * .32 + i * s * .1, cx + sr * s * .3, cy - s * .2 + i * s * .1); x.stroke(); }
+    } else if (name === "mic") {
+      roundRect(x, cx - s * .1, cy - s * .38, s * .2, s * .42, s * .1); x.fill(); x.lineWidth = 8; x.beginPath(); x.arc(cx, cy - s * .08, s * .2, 0.1, Math.PI - 0.1); x.stroke();
+      x.beginPath(); x.moveTo(cx, cy + s * .12); x.lineTo(cx, cy + s * .3); x.moveTo(cx - s * .12, cy + s * .3); x.lineTo(cx + s * .12, cy + s * .3); x.stroke();
     } else if (img) {
       var k = s * 0.8; x.drawImage(img, cx - k / 2, cy - k / 2, k, k);
     }
@@ -347,6 +565,18 @@
         for (i = 0; i < N; i++) col[i] = i % 7 === 0 ? 1 : 0;   // a few accent sparks in the mark
       }
       if (name === "crowd" || name === "seats") { var you = Math.floor(N * 0.11); col[you] = 1; S.you = you; } else S.you = -1;
+      // The mistake (owner, 2026-12-04: "show mistakes first ... then solving it"): the shape cracks along a slanted
+      // line, the halves drift apart and tilt, and a share of points falls away as dim debris. The fix scene that
+      // follows re-forms the same shape whole, with a few accent sparks.
+      if (sc.broken) {
+        var ang = -0.35, ux = Math.cos(ang), uy = Math.sin(ang), rb = rng(7 + sc.id.length), gap = R.s * 0.1;
+        for (i = 0; i < N; i++) {
+          var q = pts[i], dx = q[0] - R.cx, dy = q[1] - R.cy, side = (dx * uy - dy * ux) > 0 ? 1 : -1, rot = side * 0.12;
+          var nx = R.cx + dx * Math.cos(rot) - dy * Math.sin(rot) + side * uy * gap, ny = R.cy + dx * Math.sin(rot) + dy * Math.cos(rot) - side * ux * gap + side * gap * 0.3;
+          if (rb() < 0.16) { nx = q[0] + (rb() - .5) * R.s * 0.5; ny = R.cy + R.s * (0.3 + rb() * 0.22); col[i] = 2; }
+          pts[i] = [nx, ny];
+        }
+      } else if (sc.spark) for (i = 0; i < N; i++) if (i % 9 === 0) col[i] = 1;
       return { pts: pts, col: col, R: R };
     });
   }
@@ -378,7 +608,7 @@
     var raw = t - (S.lt || t), dt = Math.min(2.5, raw / 16.67); S.lt = t;
     // Adaptive budget: after a second of frames, a slow device draws half the points.
     if (raw > 0 && S.fc < 90) { S.fc++; S.fsum += raw; if (S.fc === 90 && S.fsum / 90 > 24 && S.P.length > 700) { S.P.length = Math.floor(S.P.length / 2); S.lite = true; } }
-    var ctx = S.ctx, W = S.W, H = S.H, P = S.P, pal = PAL[S.pal] || PAL.night, k = 0.055 * dt, damp = Math.pow(0.8, dt), mo = S.reduced, slow = S.paused ? 0.25 : 1;
+    var ctx = S.ctx, W = S.W, H = S.H, P = S.P, pal = palOf(S.pal), k = 0.055 * dt, damp = Math.pow(0.8, dt), mo = S.reduced, slow = S.paused ? 0.25 : 1;
     if (mo) ctx.clearRect(0, 0, W, H);
     else { ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0," + (S.lite ? 0.6 : 0.36) + ")"; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "source-over"; }
     var buckets = [[], [], []], ptr = S.ptr, pr = 76;
@@ -413,7 +643,7 @@
     // Count-up: a crescendo of ticks while the number climbs, a pop and a thud when it lands.
     if (S.count && !S.paused) {
       var c = S.count, fr = Math.min(1, (t - c.t0) / c.ms), v = Math.round(c.to * (1 - Math.pow(1 - fr, 3)));
-      if (c.el) c.el.textContent = fmtIN(v);
+      if (c.el) c.el.textContent = (c.dec ? (c.to * (1 - Math.pow(1 - fr, 3))).toFixed(c.dec) : fmtIN(v)) + (c.unit || "");
       if (fr < 1) { if (t - (S.lastTick || 0) >= tickGap(fr)) { S.lastTick = t; hap("selection"); } }
       else { S.count = null; if (c.el) { c.el.classList.remove("pop"); void c.el.offsetWidth; c.el.classList.add("pop"); } pattern(S.sc && S.sc.hap || "land"); }
     }
@@ -444,7 +674,6 @@
   }
 
   /* ---------- scenes ---------- */
-  function holdStart(ms) { G.clearTimeout(S.hold); S.holdLeft = ms; S.holdAt = G.performance.now(); S.hold = G.setTimeout(next, ms); }
   function holdPause() { if (S.hold && S.holdLeft != null) { G.clearTimeout(S.hold); S.hold = 0; S.holdLeft = Math.max(0, S.holdLeft - (G.performance.now() - S.holdAt)); } }
   function holdResume() { if (!S.hold && S.holdLeft != null && S.sc && S.sc.hold) { S.holdAt = G.performance.now(); S.hold = G.setTimeout(next, S.holdLeft); } }
   function show(i) {
@@ -454,13 +683,12 @@
     var list = scenes(S.track, S.answers), sc = list[i];
     if (!sc) return end(false);
     S.i = i; S.sc = sc; S.pal = sc.pal; S.fx = sc.fx || "wave";
-    var pal = PAL[sc.pal] || PAL.night;
+    var pal = palOf(sc.pal);
     S.el.style.backgroundColor = pal.bg;
     S.el.style.setProperty("--ss-acc", pal.c[1]); S.el.style.setProperty("--ss-glow", pal.glow);
     // Progress bars: past full, the current one fills over the hold (a question or the last screen waits).
     var bars = S.el.querySelector(".ss-bars");
-    bars.innerHTML = list.map(function (x, j) { return '<i class="' + (j < i ? "past" : j === i ? "now" + (sc.hold ? "" : " wait") : "") + '"><b></b></i>'; }).join("");
-    if (sc.hold) bars.style.setProperty("--ss-d", sc.hold + "ms");
+    bars.innerHTML = list.map(function (x, j) { return '<i class="' + (j <= i ? "past" : "") + '"><b></b></i>'; }).join("");
     // Text.
     var tx = S.el.querySelector(".ss-text");
     tx.classList.remove("ss-in");
@@ -475,6 +703,8 @@
     if (sc.mascot && G.PREP_MASCOT && G.PREP_MASCOT.mount) html += '<div class="ss-mascot" aria-hidden="true"></div>';
     if (sc.ask) html += '<div class="ss-opts" role="group" aria-label="' + sc.lines[sc.lines.length - 1].replace(/<[^>]+>/g, "") + '">' + sc.ask.opts.map(function (o, j) { return '<button type="button" class="ss-opt" style="transition-delay:' + (delay + j * 60) + 'ms" data-ss="ans" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>";
     if (sc.cta) html += '<button type="button" class="ss-cta" data-ss="done">' + sc.cta + "</button>";
+    else if (!sc.ask) html += '<button type="button" class="ss-next" data-ss="next">Next</button>';
+    if (S.signin) html += '<div class="ss-pair"><button type="button" data-ss="skip">Skip</button><button type="button" data-ss="signin">Sign up or sign in</button></div>';
     bot.classList.remove("ss-in"); bot.innerHTML = html;
     G.requestAnimationFrame(function () { G.requestAnimationFrame(function () { if (S && S.i === i) bot.classList.add("ss-in"); }); });
     var ms = bot.querySelector(".ss-mascot");
@@ -486,10 +716,9 @@
       if (!S || S.gen !== my) return;
       var now = G.performance.now();
       retarget(tg, sc, now);
-      if (sc.count) { var em = tx.querySelector("em"); S.count = { to: sc.count, t0: now + 200, ms: S.reduced ? 1 : 1700, el: em }; }
+      if (sc.count) { var em = tx.querySelector("em"); S.count = { to: sc.count, dec: sc.dec || 0, unit: sc.unit || "", t0: now + 200, ms: S.reduced ? 1 : 1700, el: em }; }
       else if (sc.hap) S.pt.push(G.setTimeout(function () { if (S && S.gen === my) pattern(sc.hap); }, S.reduced ? 0 : 520));
     });
-    if (sc.hold) holdStart(sc.hold);
   }
   function next() { if (S && S.sc && !S.sc.ask && !S.sc.cta) show(S.i + 1); }
   function prev() { if (S && S.i > 0) { hap("light"); show(S.i - 1); } }
@@ -500,7 +729,9 @@
     if (!b) return;
     var a = b.getAttribute("data-ss");
     if (a === "skip") return end(true);
+    if (a === "signin") { var f = S.signin; hap("light"); end(true); try { f(); } catch (x) {} return; }
     if (a === "done") return end(false);
+    if (a === "next") { hap("light"); return next(); }
     if (a === "ans") {
       var raw = b.getAttribute("data-v"), v = /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : raw; S.answers[S.sc.ask.key] = v;
       var all = S.el.querySelectorAll(".ss-opt"); for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
@@ -530,7 +761,7 @@
     if (S.paused) { S.paused = false; S.el.classList.remove("paused"); holdResume(); return; }
     if (!d || d.moved > 14 || G.performance.now() - d.t > 600) return;
     if (e.target.closest && e.target.closest("button")) return;
-    if (d.x < S.W * 0.3) prev(); else next();
+    // Owner, 2026-12-04: nothing advances on its own or on a stray tap; the field is for playing with the points.
   }
   function onKey(e) {
     if (!S) return;
@@ -558,24 +789,30 @@
     if (s.mascot) try { s.mascot.destroy(); } catch (e) {}
     G.removeEventListener("resize", onResize); D.removeEventListener("visibilitychange", onVis); D.removeEventListener("keydown", onKey, true);
     markSeen(s.track);
+    s.el.classList.remove("ss-pairmode"); s.el.style.pointerEvents = "none";
     if (!skipped) hap("success");
     s.el.style.transition = "opacity .5s ease, transform .6s cubic-bezier(.23,1,.32,1)"; s.el.style.opacity = "0"; if (!s.reduced) s.el.style.transform = "scale(1.04)";
     G.setTimeout(function () { if (s.el.parentNode) s.el.parentNode.removeChild(s.el); }, s.reduced ? 0 : 520);
     s.resolve({ done: !skipped, skipped: !!skipped, answers: s.answers, at: s.i });
   }
 
-  function play(track) {
+  /* play(track, { signin }) : signin, before sign-in only, puts Skip and "Sign up or sign in" under every scene. */
+  function play(track, opts) {
+    opts = opts || {};
     track = isTrack(track) ? track : "clinician";
     if (S) return Promise.resolve({ done: false, skipped: true, busy: true, answers: {} });
     return new Promise(function (resolve) {
       if (!D.getElementById("smdStoryCss")) { var st = D.createElement("style"); st.id = "smdStoryCss"; st.textContent = CSS; D.head.appendChild(st); }
-      var el = D.createElement("div"); el.id = "smdStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", track === "prep" ? "PrepNucleus introduction" : "StewardMD introduction"); el.className = "ss-" + track + (track.indexOf("p_") === 0 ? " ss-ob2" : "");
+      var el = D.createElement("div"); el.id = "smdStory"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", track === "prep" ? "PrepNucleus introduction" : "StewardMD introduction"); el.className = "ss-" + track + (/^[psf]_/.test(track) ? " ss-ob2" : "");
       el.innerHTML = '<div class="ss-glow" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>' +
-        '<div class="ss-top"><div class="ss-bars" aria-hidden="true"></div><div class="ss-row"><p class="ss-hint" aria-hidden="true">Tap to continue. Hold to pause.</p><button type="button" class="ss-skip" data-ss="skip">Skip</button></div></div>' +
+        '<div class="ss-top"><div class="ss-bars" aria-hidden="true"></div><div class="ss-row"><p class="ss-hint" aria-hidden="true">Tap Next when you are ready.</p><button type="button" class="ss-skip" data-ss="skip">Skip</button></div></div>' +
         '<div class="ss-text" aria-live="polite"></div><div class="ss-fill"></div><div class="ss-bot"></div>';
       D.body.appendChild(el);
       var small = Math.min(G.innerWidth, G.innerHeight) < 360;
-      S = { track: track, el: el, cv: el.querySelector("canvas"), answers: {}, i: 0, gen: 0, N: small ? 1000 : 1600, reduced: reduced(), resolve: resolve, you: -1, pt: [], fc: 0, fsum: 0 };
+      var ob = /^[psf]_/.test(track), bd = D.body && D.body.classList;
+      if (ob && bd && !bd.contains("dark") && !bd.contains("v3-dark")) el.className += " ss-light";
+      if (typeof opts.signin === "function") el.className += " ss-pairmode";
+      S = { signin: typeof opts.signin === "function" ? opts.signin : null, light: el.className.indexOf("ss-light") > -1, track: track, el: el, cv: el.querySelector("canvas"), answers: {}, i: 0, gen: 0, N: small ? 1000 : 1600, reduced: reduced(), resolve: resolve, you: -1, pt: [], fc: 0, fsum: 0 };
       S.ctx = S.cv.getContext("2d");
       size(); S.P = initPoints(S.W, S.H);
       el.addEventListener("click", onClick);

@@ -36,13 +36,27 @@ const finish = async (id) => {
   ok(r.ev[0] === "ob2_demo_view" && r.ev[r.ev.length - 1] === "ob2_demo_done", id + ": tracks view and done " + r.ev.join(","));
 };
 
+// intern: spot, act (never the antibiotic), hand over
+await start("intern"); await shot("intern-1");
+await tap('#smdDemo [data-d="pick"][data-v="2"]');
+ok(await has('#smdDemo .d-num.bad'), "intern: qSOFA signs light up");
+await shot("intern-1-done"); await next();
+for (const v of ["cx", "abx"]) await tap(`#smdDemo [data-d="it"][data-v="${v}"]`);
+await tap('#smdDemo [data-d="itc"]');
+ok(await has('#smdDemo .d-row.wrong[data-v="abx"]') && await has('#smdDemo .d-row.miss[data-v="line"]'), "intern: starting an antibiotic yourself is marked wrong, missed steps shown");
+await shot("intern-2"); await next();
+await tap('#smdDemo [data-d="sb"][data-v="1"]');
+ok(!(await p.evaluate(() => (window.SMD_DEMOS._s().d.sb || []).length)), "intern: out-of-order SBAR is refused");
+for (let i = 0; i < 4; i++) await tap(`#smdDemo [data-d="sb"][data-v="${i}"]`);
+await shot("intern-3"); await next(); await finish("intern");
+
 // surgeon
 await start("surgeon"); await shot("surgeon-1");
 ok(await p.evaluate(() => document.querySelector('#smdDemo [data-d="next"]').disabled), "surgeon: next waits for the time-out");
 for (let i = 0; i < 4; i++) await tap(`#smdDemo [data-d="to"][data-v="${i}"]`);
 await shot("surgeon-1-done"); await next();
-await tap('#smdDemo [data-d="pick"][data-v="mero"]');
-ok(await has('#smdDemo .d-opt.wrong[data-v="mero"]') && await has('#smdDemo .d-opt.right[data-v="cefmet"]'), "surgeon: a wrong pick shows the right one");
+await tap('#smdDemo [data-d="pick"][data-v="post"]');
+ok(await has('#smdDemo .d-opt.wrong[data-v="post"]') && await has('#smdDemo .d-opt.right[data-v="one"]'), "surgeon: a 5-day course is wrong; one dose before incision is right");
 await shot("surgeon-2"); await next();
 await tap('#smdDemo [data-d="mic"]'); await p.waitForTimeout(1500); await shot("surgeon-3-listening");
 await p.waitForSelector("#smdDemo .d-doc", { timeout: 12000 }); await p.waitForTimeout(1800); await shot("surgeon-3-note");
@@ -58,7 +72,10 @@ await shot("eye-1-graded"); await next();
 await tap('#smdDemo [data-d="pick"][data-v="mod"]'); await shot("eye-2"); await next(); await finish("eye");
 
 // anaesthesia
-await start("anaes"); await p.waitForTimeout(1000); await shot("anaes-1");
+await start("anaes"); await shot("anaes-0");
+await tap('#smdDemo [data-d="pick"][data-v="eph"]');
+ok(await has('#smdDemo .d-opt.right[data-v="phe"]'), "anaes: phenylephrine first for spinal hypotension");
+await shot("anaes-0-answer"); await next(); await p.waitForTimeout(1000); await shot("anaes-1");
 ok((await p.evaluate(() => document.getElementById("dPbw").textContent)) === "70.6", "anaes: PBW counts up to 70.6");
 await tap('#smdDemo [data-d="pick"][data-v="420"]'); await shot("anaes-1-answer"); await next();
 ok(await p.evaluate(() => document.querySelector('#smdDemo [data-d="next"]').disabled), "anaes: 700 mL is outside the safe zone");
@@ -75,7 +92,10 @@ await tap('#smdDemo [data-d="pick"][data-v="ok"]'); await next();
 await tap('#smdDemo [data-d="pick"][data-v="late"]'); await p.waitForTimeout(2600); await shot("obg-2"); await next();
 await tap('#smdDemo [data-d="pick"][data-v="s"]');
 ok(await has('#smdDemo .d-opt.right[data-v="p"]'), "obg: pathological is the answer");
-await shot("obg-3"); await next(); await finish("obg");
+await shot("obg-3"); await next();
+await tap('#smdDemo [data-d="pick"][data-v="wait"]');
+ok(await has('#smdDemo .d-opt.right[data-v="oxy"]'), "obg: PPH, oxytocin and tranexamic acid first");
+await shot("obg-4"); await next(); await finish("obg");
 
 // paediatrics
 await start("paeds"); await p.waitForTimeout(1100);
@@ -98,7 +118,7 @@ await shot("student-2"); await next(); await finish("student");
 // clinic
 await start("clinic"); await shot("clinic-1");
 await tap('#smdDemo [data-d="call"]'); await p.waitForTimeout(500); await shot("clinic-1-called"); await next();
-await tap('#smdDemo [data-d="rx"][data-v="aml"]'); await tap('#smdDemo [data-d="rx"][data-v="met"]'); await shot("clinic-2"); await next();
+await tap('#smdDemo [data-d="rx"][data-v="tel"]'); await tap('#smdDemo [data-d="rx"][data-v="met"]'); await shot("clinic-2"); await next();
 await tap('#smdDemo [data-d="fu"][data-v="14"]'); await tap('#smdDemo [data-d="send"]');
 ok(await has("#smdDemo .d-sms") && await has("#smdDemo .d-toast"), "clinic: reminder preview and confirmation");
 await shot("clinic-3"); await next(); await finish("clinic");
@@ -110,7 +130,7 @@ ok(await p.evaluate(() => window.SMD_DEMOS.play("nope").then((r) => r.unknown)),
 
 // The who, toolkit and Pro screens for each family (signed-in run, driven to each step).
 const fams = [["student", ""], ["intern", ""], ["resident", "Ophthalmology"], ["resident", "Anaesthesiology"], ["consultant", "Obstetrics & Gynaecology"],
-  ["resident", "Paediatrics"], ["consultant", "Internal Medicine"], ["resident", "Emergency Medicine"], ["clinic", "Dermatology, Venereology & Leprosy"], ["resident", "Orthopaedics"]];
+  ["resident", "Paediatrics"], ["consultant", "Internal Medicine"], ["resident", "Emergency Medicine"], ["clinic", "Dermatology, Venereology & Leprosy"], ["resident", "Orthopaedics"], ["consultant", "Radiodiagnosis"], ["mo", ""]];
 await p.evaluate(() => { window.SMD_AUTH = { currentUser: { uid: "u_demo", getIdToken: () => Promise.resolve("x") } }; });
 for (const [role, spec] of fams) {
   await p.evaluate(([r, s]) => {
