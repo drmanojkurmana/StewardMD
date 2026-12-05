@@ -258,10 +258,10 @@
   if (D && D.documentElement && tealOn()) D.documentElement.classList.add("smd-ob-teal");
   var BG = "background:" + TEAL + " fixed!important;background-color:#0d1b26!important;";
   CSS += "html.smd-ob-teal #smdFlowStage,html.smd-ob-teal #smdFlowStage.light{" + BG + "}" +
-    "html.smd-ob-teal body #ob2Root,html.smd-ob-teal body:not(.dark):not(.v3-dark) #ob2Root{--o-bg:transparent!important;--o-card:rgba(255,255,255,.07)!important;--o-card2:rgba(255,255,255,.11)!important;--o-ink:#f2f2f0!important;--o-mut:rgba(242,242,240,.7)!important;--o-line:rgba(255,255,255,.13)!important;--o-acc:#42cdb5!important;--o-acc-soft:rgba(66,205,181,.16)!important;--o-on:#04211c!important;color-scheme:dark!important;color:#f2f2f0;" + BG + "}" +
+    "html.smd-ob-teal body #ob2Root,html.smd-ob-teal body:not(.dark):not(.v3-dark) #ob2Root{--o-bg:transparent!important;--o-card:rgba(255,255,255,.07)!important;--o-card2:rgba(255,255,255,.11)!important;--o-ink:#f2f2f0!important;--o-mut:rgba(242,242,240,.7)!important;--o-line:rgba(255,255,255,.13)!important;--o-acc:#f2f2f0!important;--o-acc-soft:rgba(255,255,255,.12)!important;--o-on:#0d1b26!important;color-scheme:dark!important;color:#f2f2f0;" + BG + "}" +
     "html.smd-ob-teal #smdStory{" + BG + "color:#f5f3ee}" +
-    // Owner 2026-12-05: a chosen option is white on the dark teal, not light green ("gives a vibe coded look");
-    // everything else keeps the teal accent.
+    // Owner 2026-12-05: a chosen option is white on the dark teal, never light green ("gives a vibe coded look",
+    // "i dont want this type of light green selection or edges"): every accent here is white with dark ink.
     "html.smd-ob-teal #ob2Root [aria-pressed=true]{--o-acc:#f2f2f0;--o-acc-soft:rgba(255,255,255,.12);--o-on:#0d1b26}" +
     // The theme makes --o-bg / --k-bg transparent, so anything that used them as TEXT on a white fill (the main
     // button, the "You" tag) went blank: give those a real dark ink. Sheets get a solid panel so the screen
@@ -270,8 +270,8 @@
     "html.smd-ob-teal #ob2Root .ob2-sheet{background:rgba(4,14,18,.72)}" +
     "html.smd-ob-teal #ob2Root .ob2-sheet>div{background:#0f2b30!important;border-top-color:rgba(255,255,255,.14)!important;box-shadow:0 -12px 40px rgba(0,0,0,.4)}" +
     "html.smd-ob-teal #ob2Root .ob2-sheet input{background:#163a40!important}" +
-    "html.smd-ob-teal #ob2Root .ob2-sheet .ob2-row span.v{color:#42cdb5}" +
-    "html.smd-ob-teal body #smdDemo,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdDemo,html.smd-ob-teal body #smdCase,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdCase{--k-bg:transparent!important;--k-s1:rgba(255,255,255,.07)!important;--k-s2:rgba(255,255,255,.11)!important;--k-line:rgba(255,255,255,.12)!important;--k-ink:#f2f2f0!important;--k-mut:rgba(242,242,240,.7)!important;--k-dim:rgba(242,242,240,.5)!important;--k-acc:#42cdb5!important;--k-acc-ink:#04211c!important;color-scheme:dark!important;color:#f2f2f0;" + BG + "}";
+    "html.smd-ob-teal #ob2Root .ob2-sheet .ob2-row span.v{color:#f2f2f0}" +
+    "html.smd-ob-teal body #smdDemo,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdDemo,html.smd-ob-teal body #smdCase,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdCase{--k-bg:transparent!important;--k-s1:rgba(255,255,255,.07)!important;--k-s2:rgba(255,255,255,.11)!important;--k-line:rgba(255,255,255,.12)!important;--k-ink:#f2f2f0!important;--k-mut:rgba(242,242,240,.7)!important;--k-dim:rgba(242,242,240,.5)!important;--k-acc:#f2f2f0!important;--k-acc-ink:#0d1b26!important;color-scheme:dark!important;color:#f2f2f0;" + BG + "}";
   /* iPad (owner 2026-12-05: "All should fit iPad screens too, optimise for iPads too"): the onboarding is laid out for a
      phone column; on a tablet the same column and its text grow by about a third instead of floating small in the middle. */
   CSS += "@media (min-width:700px) and (min-height:700px){" +

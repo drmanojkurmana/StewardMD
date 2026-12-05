@@ -198,7 +198,7 @@
     ".obp-spec:active{transform:scale(.96)}.obp-spec[aria-pressed=true]{border-color:var(--o-acc);background:var(--o-acc-soft)}" +
     ".obp-spec.more{border-style:dashed;color:var(--o-mut)}" +
     // Toolkit: the first tool is the hero card, the rest a ranked list that deals in one by one.
-    ".obp-hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;margin-top:6px;background:#0d1f1c;border:1px solid rgba(66,205,181,.28)}" +
+    ".obp-hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;margin-top:6px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12)}" +
     "body:not(.dark):not(.v3-dark) .obp-hero{background:#e9f4f1;border-color:rgba(11,122,106,.25)}body:not(.dark):not(.v3-dark) .obp-hero:after{display:none}" +
     ".obp-hero .rk{font:700 .75rem/1 var(--o-f);color:var(--o-acc);letter-spacing:.02em}" +
     ".obp-hero .ic{width:56px;height:56px;border-radius:16px;background:var(--o-acc);color:var(--o-on);display:flex;align-items:center;justify-content:center;margin:14px 0 12px}" +
@@ -293,7 +293,7 @@
       }).join("") + '</div></div>';
   }
   var PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2l6 3.8-6 3.8z" fill="currentColor"/></svg>';
-  var TICK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#42cdb5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var TICK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function proHtml(p, planName) {
     return '<div class="obp-pro obp-deal"><span class="tag" style="--i:0">' + esc(planName || "Pro") + '</span><ul>' + p.pro.lines.map(function (l, i) {
       return '<li style="--i:' + (i + 1) + '"><i>' + TICK + '</i><span>' + esc(l) + '</span></li>';

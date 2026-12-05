@@ -5,6 +5,9 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-05 · No light green in onboarding: chosen is white with dark ink
+- Owner (repeated): "i dont want this type of light green selection or edges". Every accent in the case, the tool examples, ob2Root and the persona screens is now white (#f2f2f0) with dark ink (#0d1b26) on dark, near-black (#141414) with white on light. Selected and right answers fill white; the check circle inside goes dark with a white tick (TICK/CHECK use currentColor). Tokens: --k-acc/--k-acc-ink (onboard-case.js, onboard-demos.js, onboard-flow.js teal override), --o-acc/--o-acc-soft/--o-on (onboard-v2.js, onboard-flow.js). Selected-state text colors are ID-scoped (#smdDemo/#smdCase) because "#smdDemo button{color}" otherwise wins and blanks the label. Amber (wrong) and red (dose, score) stay. Do not reintroduce #42cdb5 / #0f2622 / #e3f2ef as a selection colour.
+
 ## 2026-12-05 · Startup without the white gap; onboarding until sign-in; case top row
 - **Native splash lifts at first paint.** `index.html`'s boot script hides the Capacitor SplashScreen as soon as
   `#smdBootSplash` has painted (two rAFs), and queues the logo haptics there. Before, only `native-bridge.js` (deferred,

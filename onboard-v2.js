@@ -320,9 +320,9 @@
     var st = D.createElement("style"); st.id = "ob2Css";
     st.textContent =
       // Owner palette (2026-12-04): dark on a dark phone, light on a light phone: one accent, no glow, no gradient.
-      "#ob2Root{--o-bg:#0a0a0a;--o-card:#141414;--o-card2:#1d1d1d;--o-ink:#f2f2f0;--o-mut:rgba(242,242,240,.66);--o-line:rgba(255,255,255,.11);--o-acc:#42cdb5;--o-acc-soft:#0f2622;--o-on:#04211c;--o-ease:cubic-bezier(.23,1,.32,1);color-scheme:dark;" +
+      "#ob2Root{--o-bg:#0a0a0a;--o-card:#141414;--o-card2:#1d1d1d;--o-ink:#f2f2f0;--o-mut:rgba(242,242,240,.66);--o-line:rgba(255,255,255,.11);--o-acc:#f2f2f0;--o-acc-soft:rgba(255,255,255,.12);--o-on:#0d1b26;--o-ease:cubic-bezier(.23,1,.32,1);color-scheme:dark;" +
       "position:fixed;inset:0;z-index:2147482000;background:var(--o-bg);color:var(--o-ink);display:flex;flex-direction:column;--o-f:-apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,'Segoe UI',sans-serif;font:400 1rem/1.45 var(--o-f);-webkit-text-size-adjust:100%}" +
-      "body:not(.dark):not(.v3-dark) #ob2Root{--o-bg:#f6f5f2;--o-card:#ffffff;--o-card2:#efeee9;--o-ink:#141414;--o-mut:rgba(20,20,20,.62);--o-line:rgba(0,0,0,.1);--o-acc:#0b7a6a;--o-acc-soft:#e3f2ef;--o-on:#ffffff;color-scheme:light}" +
+      "body:not(.dark):not(.v3-dark) #ob2Root{--o-bg:#f6f5f2;--o-card:#ffffff;--o-card2:#efeee9;--o-ink:#141414;--o-mut:rgba(20,20,20,.62);--o-line:rgba(0,0,0,.1);--o-acc:#141414;--o-acc-soft:#efeee9;--o-on:#ffffff;color-scheme:light}" +
       ".ob2-pair{display:flex;gap:10px;margin-top:10px}.ob2-ghost{flex:1 1 0;min-height:48px;border-radius:16px;border:1px solid var(--o-line);background:transparent;color:var(--o-ink);font:600 .9375rem/1.2 var(--o-f);cursor:pointer}.ob2-ghost:active{transform:scale(.97)}" +
       "#ob2Root *{box-sizing:border-box}" +
       ".ob2-top{padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 0;max-width:560px;width:100%;margin:0 auto}" +
@@ -340,7 +340,7 @@
       ".ob2-chip .ck{margin-left:auto;flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--o-line)}" +
       ".ob2-chip .ck{transition:background-color .15s ease,border-color .15s ease}.ob2-chip[aria-pressed=true] .ck{background:var(--o-acc);border-color:var(--o-acc);box-shadow:inset 0 0 0 5px var(--o-acc-soft)}" +
       ".ob2-card{background:var(--o-card);border:1px solid var(--o-line);border-radius:20px;padding:16px;margin-top:14px}" +
-      ".ob2-ans{background:var(--o-acc-soft);border-color:rgba(66,205,181,.35);font-weight:600;animation:ob2up .45s var(--o-ease) both}" +
+      ".ob2-ans{background:var(--o-acc-soft);border-color:var(--o-line);font-weight:600;animation:ob2up .45s var(--o-ease) both}" +
       ".ob2-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 0;border-bottom:1px solid var(--o-line);width:100%;background:none;border-left:0;border-right:0;border-top:0;color:var(--o-ink);font:inherit;text-align:left;cursor:pointer}" +
       ".ob2-row:last-child{border-bottom:none}.ob2-row b{font-weight:600}.ob2-row span.v{color:var(--o-mut);text-align:right}" +
       ".ob2-tag{font:700 .6875rem/1 var(--o-f);letter-spacing:.04em;padding:4px 7px;border-radius:6px;background:var(--o-line);color:var(--o-ink)}.ob2-tag.p{background:var(--o-acc);color:var(--o-on)}" +
@@ -1074,7 +1074,7 @@
       "#" + BAR_ID + ".light button{color:#141414;border-color:rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.42) 55%,rgba(255,255,255,.6));" +
       "box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06);text-shadow:none}" +
       "#" + BAR_ID + " button:active{transform:scale(.96)}" +
-      "#" + BAR_ID + " button:focus-visible{outline:2px solid #42cdb5;outline-offset:2px}" +
+      "#" + BAR_ID + " button:focus-visible{outline:2px solid #f2f2f0;outline-offset:2px}" +
       "html.smd-ob2pre #smdStory .ss-top,html.smd-ob2pre #smdCase .k-top,html.smd-ob2pre #ob2Root .ob2-top{padding-top:calc(env(safe-area-inset-top,0px) + 60px)}";
     D.head.appendChild(st);
   }
