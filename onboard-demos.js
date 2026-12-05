@@ -85,7 +85,6 @@
     "position:fixed;inset:0;z-index:2147482050;background:var(--k-bg);color:var(--k-ink);display:flex;flex-direction:column;font:400 1rem/1.45 " + F + ";-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
     "#smdDemo *{box-sizing:border-box}#smdDemo button{font-family:inherit;color:var(--k-ink)}#smdDemo :focus-visible{outline:2px solid var(--k-acc);outline-offset:2px}" +
     "#smdDemo .k-btn{color:var(--k-bg)}#smdDemo .k-btn.acc{background:var(--k-acc);color:var(--k-acc-ink)}#smdDemo .k-link{color:var(--k-mut)}" +
-    "html.smd-ob2pre #smdDemo .k-top{padding-top:calc(env(safe-area-inset-top,0px) + 60px)}" +
     // Choices: one tap answers; the right one turns teal, a wrong pick amber, the rest step back.
     ".d-opts{display:flex;flex-direction:column;gap:10px}" +
     ".d-opt{position:relative;min-height:60px;padding:12px 16px 12px 50px;border-radius:18px;border:1.5px solid var(--k-line);background:var(--k-s1);text-align:left;cursor:pointer;font-weight:600;font-size:1rem;line-height:1.3;transition:transform .14s ease,border-color .2s ease,background-color .2s ease,opacity .25s ease}" +
@@ -609,10 +608,11 @@
     var bars = ""; for (var i = 0; i < n; i++) bars += '<i class="' + (i <= idx ? "on" : "") + '"><b></b></i>';
     var clock = end ? def.clock[n - 1] : def.clock[idx];
     S.el.innerHTML =
-      '<div class="k-top"><div class="k-bars" aria-hidden="true">' + bars + '</div><div class="k-row">' +
-      '<span class="k-clock"><i aria-hidden="true"></i>' + esc(clock) + '</span>' +
-      '<span>' + (idx > 0 && !end ? '<button type="button" class="k-tbtn" data-d="back" aria-label="Back">Back</button> ' : "") +
-      (!end ? '<button type="button" class="k-tbtn" data-d="skip">Skip</button>' : "") + '</span></div></div>' +
+      // Same top row as the 3 AM case: "<" at the top left, no Skip, the right left to the Sign in pill.
+      '<div class="k-top"><div class="k-row"><span class="k-lead">' +
+      (idx > 0 && !end ? '<button type="button" class="k-tbtn k-chev" data-d="back" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' : "") +
+      '<span class="k-clock"><i aria-hidden="true"></i>' + esc(clock) + '</span></span></div>' +
+      '<div class="k-bars" aria-hidden="true">' + bars + '</div></div>' +
       '<div class="k-body' + (S.reduced || o.still ? "" : " k-in") + '" id="dBody">' + o.body + '</div>' +
       '<div class="k-foot">' + o.foot + '</div>';
     var kids = S.el.querySelector("#dBody").children;

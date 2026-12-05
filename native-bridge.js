@@ -904,6 +904,9 @@
   function hideNativeSplash() {
     if (_splashHidden) return;
     _splashHidden = true;
+    // index.html's boot script already handed over at first paint (splash shown, haptics queued, native splash
+    // hidden). Hide again as a no-op backstop, but do not restart the clock or the haptics.
+    if (window.__smdNativeHandoff) { try { var P0 = window.Capacitor && window.Capacitor.Plugins; if (P0 && P0.SplashScreen) P0.SplashScreen.hide(); } catch (e) { /* no-op */ } return; }
     // The animated web splash becomes visible NOW: its motion and three-second total start here.
     try { window.__smdSplashShownAt = Date.now(); } catch (e) { /* no-op */ }
     try { var S = document.getElementById("smdBootSplash"); if (S) S.classList.add("sbs-visible"); } catch (e) { /* no-op */ }

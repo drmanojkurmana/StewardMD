@@ -114,6 +114,14 @@
     ".k-clock i{width:6px;height:6px;border-radius:50%;background:var(--k-acc)}" +
     ".k-tbtn{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(255,255,255,.08);font-weight:600;font-size:.9375rem;cursor:pointer}" +
     ".k-tbtn:active{transform:scale(.96)}" +
+    ".k-top .k-row{margin:0 0 8px;padding-right:112px}.k-lead{display:flex;align-items:center;gap:10px;min-height:44px}" +
+    ".k-chev{width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;margin-left:-4px}" +
+    ".k-top{padding-top:calc(env(safe-area-inset-top,0px) + 8px)!important}" +
+    // Owner 2026-12-05: the dose result is a plain dark block with bold white text; no tinted fill, no accent
+    // border, no glow.
+    ".k-dose .k-hl{margin:0 -4px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.38)}" +
+    ".k-dose .k-hl .k-say{font-size:1.125rem;color:#fff}.k-dose .k-hl .k-say b{font-weight:800;color:#fff}.k-dose .k-hl .k-mut{color:rgba(255,255,255,.72)}" +
+    "body:not(.dark):not(.v3-dark) #smdCase .k-dose .k-hl{background:#141414}" +
     ".k-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px 20px;max-width:560px;width:100%;margin:0 auto}" +
     ".k-chap{font:600 .8125rem/1.3 " + F + ";color:var(--k-acc);margin:10px 0 8px}" +
     ".k-h{font:700 clamp(1.625rem,7vw,2rem)/1.14 " + F + ";margin:0 0 10px;text-wrap:balance}" +
@@ -171,6 +179,7 @@
     ".k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
     "@media (prefers-reduced-motion:reduce){#smdCase *,#smdCase *::before{animation:none !important;transition:none !important}}";
 
+  var CHEV = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CHECK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.9" fill="none" stroke="#04211c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var BEATS = ["call", "pick", "dose", "note", "end"];
   var CLOCK = { call: "3:12 AM", pick: "3:16 AM", dose: "3:19 AM", note: "3:24 AM", end: "3:25 AM" };
@@ -183,10 +192,12 @@
     var idx = BEATS.indexOf(beat);
     var bars = BEATS.slice(0, 4).map(function (b, i) { return '<i class="' + (i <= idx ? "on" : "") + '"><b></b></i>'; }).join("");
     S.el.innerHTML =
-      '<div class="k-top"><div class="k-bars" aria-hidden="true">' + bars + '</div><div class="k-row">' +
-      '<span class="k-clock" aria-label="Time in the story, ' + CLOCK[beat] + '"><i aria-hidden="true"></i>' + CLOCK[beat] + '</span>' +
-      '<span>' + (opts.back ? '<button type="button" class="k-tbtn" data-k="back" aria-label="Back">Back</button> ' : "") +
-      (beat !== "end" ? '<button type="button" class="k-tbtn" data-k="skip">Skip case</button>' : "") + '</span></div></div>' +
+      // Owner 2026-12-05: a "<" chevron at the top left instead of "Back", and no "Skip case"; the right of
+      // this row is left to the Sign in pill.
+      '<div class="k-top"><div class="k-row"><span class="k-lead">' +
+      (opts.back ? '<button type="button" class="k-tbtn k-chev" data-k="back" aria-label="Back">' + CHEV + '</button>' : "") +
+      '<span class="k-clock" aria-label="Time in the story, ' + CLOCK[beat] + '"><i aria-hidden="true"></i>' + CLOCK[beat] + '</span></span></div>' +
+      '<div class="k-bars" aria-hidden="true">' + bars + '</div></div>' +
       '<div class="k-body' + (S.reduced ? "" : " k-in") + '" id="kBody">' + body + '</div>' +
       '<div class="k-foot">' + foot + '</div>';
     var kids = S.el.querySelector("#kBody").children;
@@ -287,9 +298,9 @@
     var d = drugById(S.drug) || DRUGS[1], cc = crcl(PATIENT.age, PATIENT.wt, S.scr, true);
     if (trainee()) return '<p class="k-say">Most antibiotics clear through the kidney. As CrCl falls, many need a smaller or less frequent dose.</p><p class="k-mut" style="margin:6px 0 0">Dose tools open once you are registered. The calculation is yours to learn now.</p>';
     var r = doseFor(d, cc);
-    if (r && r.noChange) return '<p class="k-say">' + esc(d.label) + ': no renal adjustment at this CrCl.</p><p class="k-mut" style="margin:6px 0 0">From the verified dose table in the app.</p>';
-    if (r && r.dose) return '<p class="k-say">' + esc(d.label) + ': ' + esc(r.dose) + '</p>' + (r.note ? '<p class="k-mut" style="margin:6px 0 0">' + esc(r.note) + '</p>' : "") + '<p class="k-mut" style="margin:6px 0 0">From the verified dose table in the app. Check before you write.</p>';
-    return '<p class="k-say">The dose tool shows ' + esc(d.label) + "'s renal guidance for this CrCl, with its source.</p>";
+    if (r && r.noChange) return '<div class="k-hl"><p class="k-say">' + esc(d.label) + ': <b>no renal adjustment at this CrCl.</b></p></div><p class="k-mut" style="margin:8px 0 0">From the verified dose table in the app.</p>';
+    if (r && r.dose) return '<div class="k-hl"><p class="k-say">' + esc(d.label) + ': <b>' + esc(r.dose) + '</b></p>' + (r.note ? '<p class="k-mut" style="margin:6px 0 0">' + esc(r.note) + '</p>' : "") + '</div><p class="k-mut" style="margin:8px 0 0">From the verified dose table in the app. Check before you write.</p>';
+    return '<div class="k-hl"><p class="k-say">The dose tool shows ' + esc(d.label) + "'s renal guidance for this CrCl, with its source.</p></div>";
   }
   function beatDose() {
     var cc = crcl(PATIENT.age, PATIENT.wt, S.scr, true), bd = band(cc), pct = Math.round((S.scr - 0.5) / (4.5 - 0.5) * 100);
@@ -392,7 +403,7 @@
       return beatPick();
     }
   }
-  function onKey(e) { if (e.key === "Escape" && S) { e.preventDefault(); end(true); } }
+  function onKey(e) { if (e.key === "Escape" && S) { e.preventDefault(); track("ob2_case_skip", { step: String(BEATS.indexOf(S.beat) + 1) }); end(true); } }
 
   function end(skipped) {
     if (!S) return;

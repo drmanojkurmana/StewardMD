@@ -1,6 +1,6 @@
 /* Headless: onboarding before sign-in (owner, 2026-12-04).
  *   1. Fresh install, after the brand intro: "Who are you?" with "Sign in" top right.
- *   2. "Sign in" closes it at once and hands over to the disclaimer / sign-in; it does not come back on relaunch.
+ *   2. "Sign in" closes it at once and hands over to the disclaimer / sign-in; it comes back on the next open until someone is signed in.
  *   3. Persona path (owner 2026-12-04): role + specialty -> the persona story -> its demo -> the ranked toolkit ->
  *      Pro for their tools -> Continue free -> sign-in; role and specialty saved on the phone.
  *   4. After sign-in the signed-in onboarding starts at Step 1 with the role set and no story again.
@@ -40,13 +40,22 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
   await p.click("#smdOb2Pre button");
   await p.waitForTimeout(900);
   ok(!(await has(p, "#smdStory")) && !(await has(p, "#ob2Root")) && !(await has(p, "#smdOb2Pre")), "Sign in closes the onboarding at once");
-  const ls = await p.evaluate(() => ({ done: localStorage.getItem("smd_ob2_pre_done"), ret: localStorage.getItem("smd_ob2_returning") }));
+  const ls = await p.evaluate(() => ({ done: sessionStorage.getItem("smd_ob2_pre_done"), ret: localStorage.getItem("smd_ob2_returning") }));
   ok(ls.done === "1" && ls.ret === "1", "marked done + returning " + JSON.stringify(ls));
   const disc = await p.evaluate(() => { const c = document.getElementById("splashAckCheckbox"); if (!c) return null; const r = c.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return r.top >= 0 && r.bottom <= innerHeight && !!e; });
   ok(disc === true, "hands over to the disclaimer before sign-in (checkbox on screen)");
   await p.evaluate(() => sessionStorage.setItem("__seeded", "1"));
   await p.reload(); await skipIntro(p); await p.waitForTimeout(2500);
-  ok(!(await has(p, "#smdStory")) && !(await has(p, "#smdOb2Pre")), "does not come back on relaunch");
+  ok(!(await has(p, "#smdStory")) && !(await has(p, "#smdOb2Pre")), "does not restart within the same run");
+  ok((await p.evaluate(() => localStorage.getItem("smd_ob2_pre_done"))) === null, "nothing lasting marks it done before sign-in");
+  // Owner 2026-12-05: until someone is signed in, a new app run (fresh sessionStorage) shows it again.
+  await p.evaluate(() => sessionStorage.removeItem("smd_ob2_pre_done"));
+  await p.reload(); await skipIntro(p); await p.waitForTimeout(2500);
+  ok((await has(p, "#smdOb2Pre")), "comes back on the next open while not signed in");
+  await p.evaluate(() => { localStorage.setItem("stewardmd_account", JSON.stringify({ type: "google", email: "a@x.in", name: "A" })); sessionStorage.removeItem("smd_ob2_pre_done"); });
+  await p.reload(); await skipIntro(p); await p.waitForTimeout(2500);
+  ok(!(await has(p, "#smdOb2Pre")) && !(await has(p, "#smdStory")), "never shown once signed in");
+  await p.evaluate(() => { localStorage.removeItem("stewardmd_account"); sessionStorage.setItem("smd_ob2_pre_done", "1"); });
   ok(p._errs.length === 0, "no page errors " + p._errs.join(" | "));
   await p.context().close();
 }

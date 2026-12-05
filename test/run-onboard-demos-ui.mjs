@@ -13,7 +13,7 @@ const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1 });
 // Signed in, onboarding done: the page stays quiet so the demos are driven directly.
 await ctx.addInitScript(() => {
-  localStorage.setItem("smd_consent", "1"); localStorage.setItem("smd_ob2_pre_done", "1");
+  localStorage.setItem("smd_consent", "1"); localStorage.setItem("smd_ob2_pre_done", "keep");
   localStorage.setItem("stewardmd_account", JSON.stringify({ type: "tester", name: "Tester" }));
 });
 const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(String(e).slice(0, 200)));
@@ -124,8 +124,11 @@ ok(await has("#smdDemo .d-sms") && await has("#smdDemo .d-toast"), "clinic: remi
 await shot("clinic-3"); await next(); await finish("clinic");
 
 // skip, and unknown ids
-await start("eye"); await tap('#smdDemo [data-d="skip"]'); await p.waitForTimeout(500);
-ok(await p.evaluate(() => window.__dr && window.__dr.skipped && ![...document.querySelectorAll("#smdDemo")].some((x) => !x.closest(".smd-dust-ghost"))), "skip closes a demo");
+// Owner 2026-12-05: no Skip button in the top row (a "<" chevron on later beats only); Escape still leaves.
+await start("eye");
+ok(!(await p.$('#smdDemo [data-d="skip"]')) && !(await p.$('#smdDemo .k-chev')), "no Skip, and no chevron on the first beat");
+await p.keyboard.press("Escape"); await p.waitForTimeout(500);
+ok(await p.evaluate(() => window.__dr && window.__dr.skipped && ![...document.querySelectorAll("#smdDemo")].some((x) => !x.closest(".smd-dust-ghost"))), "Escape closes a demo");
 ok(await p.evaluate(() => window.SMD_DEMOS.play("nope").then((r) => r.unknown)), "an unknown demo resolves at once");
 
 // The who, toolkit and Pro screens for each family (signed-in run, driven to each step).

@@ -161,11 +161,12 @@ async function opener(p, role, o) {
   await p.context().close();
 }
 
-/* ---------- 4. Skip case mid-way lands on Step 1 ---------- */
+/* ---------- 4. Leaving the case mid-way (Escape; no Skip button since owner 2026-12-05) lands on Step 1 ---------- */
 {
   const p = await page();
   await opener(p, "consultant");
-  await p.click('#smdCase [data-k="skip"]');
+  ok(!(await p.$('#smdCase [data-k="skip"]')), "no Skip case button");
+  await p.keyboard.press("Escape");
   await p.waitForSelector("#ob2Root .ob2-h"); await sleep(300);
   ok((await p.getAttribute('#ob2Root [data-a="role"][data-v="consultant"]', "aria-pressed")) === "true", "role kept after skipping the case");
   ok((await ev(p)).includes("ob2_case_skip"), "case skip tracked");

@@ -21,7 +21,7 @@ const hideAll = (p) => p.evaluate(() => { for (const id of ["smdBootSplash", "in
 
 // A + B: no account
 {
-  const p = await page({ smd_ob2_pre_done: "1", smd_consent: "1" });
+  const p = await page({ smd_ob2_pre_done: "keep", smd_consent: "1" });
   await hideAll(p);
   await p.evaluate(() => { const g = document.getElementById("accountGate"); g.classList.remove("hidden"); const x = document.getElementById("accountGateClose"); x.style.display = "block"; });
   const xVisible = await p.evaluate(() => getComputedStyle(document.getElementById("accountGateClose")).display !== "none");
@@ -35,7 +35,7 @@ const hideAll = (p) => p.evaluate(() => { for (const id of ["smdBootSplash", "in
 }
 // C: leftover guest session
 {
-  const p = await page({ smd_ob2_pre_done: "1", smd_consent: "1", stewardmd_guest_used: "1", stewardmd_account: JSON.stringify({ type: "guest", expiresAt: Date.now() + 240000 }) });
+  const p = await page({ smd_ob2_pre_done: "keep", smd_consent: "1", stewardmd_guest_used: "1", stewardmd_account: JSON.stringify({ type: "guest", expiresAt: Date.now() + 240000 }) });
   await hideAll(p); await p.evaluate(() => document.getElementById("accountGate").classList.add("hidden"));
   await p.waitForTimeout(2200);
   const acct = await p.evaluate(() => localStorage.getItem("stewardmd_account"));
@@ -45,7 +45,7 @@ const hideAll = (p) => p.evaluate(() => { for (const id of ["smdBootSplash", "in
 }
 // D: signed in
 {
-  const p = await page({ smd_ob2_pre_done: "1", smd_consent: "1", stewardmd_account: JSON.stringify({ type: "google", name: "A", email: "a@x.in" }) });
+  const p = await page({ smd_ob2_pre_done: "keep", smd_consent: "1", stewardmd_account: JSON.stringify({ type: "google", name: "A", email: "a@x.in" }) });
   await p.waitForTimeout(2500);
   ok(!(await gateUp(p)), "signed-in user: gate stays closed");
   await p.context().close();

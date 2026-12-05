@@ -1012,8 +1012,17 @@
      after signing out), right after the brand intro: the story, the example case and the three
      questions (Step 1). "Sign in" sits at the top right of every one of those screens for people who
      already have an account. The answers wait on the phone (PRE_KEY) and seed the signed-in flow,
-     which then starts at Step 2. PRE_DONE stops it repeating on every launch; signing out clears it. */
+     which then starts at Step 2.
+     Owner 2026-12-05: "Storyboard should show up till sign in was done". So it comes back on EVERY open until
+     there is a signed-in account; PRE_DONE now lives in sessionStorage (this run only, so finishing it does not
+     restart it before sign-in), and a localStorage PRE_DONE of "keep" is the only lasting opt-out (test harnesses).
+     The old lasting "1" from v902 is dropped so those phones see it again. */
   var PRE_KEY = "smd_ob2_pre", PRE_DONE = "smd_ob2_pre_done", RETURNING = "smd_ob2_returning", BAR_ID = "smdOb2Pre", _bar = null;
+  try { if (G.localStorage.getItem(PRE_DONE) === "1") G.localStorage.removeItem(PRE_DONE); } catch (e) {}
+  function preDoneNow() {
+    try { if (G.sessionStorage.getItem(PRE_DONE) === "1") return true; } catch (e) {}
+    try { return G.localStorage.getItem(PRE_DONE) === "keep"; } catch (e) { return false; }
+  }
   function preAnswers() {
     try { var v = JSON.parse(G.localStorage.getItem(PRE_KEY) || "null"); return v && (Date.now() - (v.at || 0)) < 30 * 864e5 ? v : null; } catch (e) { return null; }
   }
@@ -1077,6 +1086,7 @@
     D.body.appendChild(_bar);
     track("ob2_pre_start", {});
     render();
+    G.setTimeout(function () { try { if (G.SMD_FLOW && G.SMD_FLOW.uncover) G.SMD_FLOW.uncover(); } catch (e) {} }, 60);   // the onboarding is up: the early cover can go
     return true;
   }
   function finishPre(how) {
@@ -1086,7 +1096,8 @@
     try { if (G.SMD_CASE && G.SMD_CASE.abort) G.SMD_CASE.abort(); } catch (e) {}
     try { if (G.SMD_DEMOS && G.SMD_DEMOS.abort) G.SMD_DEMOS.abort(); } catch (e) {}
     track(how === "signin" ? "ob2_pre_signin" : "ob2_pre_done", { dur: durBucket(Date.now() - _t0) });
-    try { G.localStorage.setItem(PRE_DONE, "1"); if (how === "signin") G.localStorage.setItem(RETURNING, "1"); else G.localStorage.removeItem(RETURNING); } catch (e) {}
+    try { G.sessionStorage.setItem(PRE_DONE, "1"); } catch (e) {}
+    try { if (how === "signin") G.localStorage.setItem(RETURNING, "1"); else G.localStorage.removeItem(RETURNING); } catch (e) {}
     if (_root) { try { if (G.SMD_FLOW) G.SMD_FLOW.releaseEl(_root); } catch (e) {} try { _root.remove(); } catch (e) {} _root = null; }
     if (_bar) { try { _bar.remove(); } catch (e) {} _bar = null; }
     D.documentElement.classList.remove("smd-ob2pre"); D.body.style.overflow = "";
@@ -1120,7 +1131,7 @@
     var n = 0, iv = 0;
     function tick() {
       n++;
-      var done = false; try { done = G.localStorage.getItem(PRE_DONE) === "1"; } catch (e) {}
+      var done = preDoneNow();
       if (done || accountSignedIn() || flag() === "0" || n > 1800) return stop();
       if (isShown("smdBootSplash") || isShown("introPoster")) return;
       // It leads to sign-in: with no sign-in screen in the page (a harness that strips the first-run
@@ -1129,14 +1140,14 @@
       if (G.SMD_STORY && G.SMD_STORY.playing && G.SMD_STORY.playing()) return;
       stop(); runPre();
     }
-    function stop() { clearInterval(iv); try { G.removeEventListener("smd:intro-out", tick); } catch (e) {} }
+    function stop() { clearInterval(iv); try { G.removeEventListener("smd:intro-out", tick); } catch (e) {} try { if (!_root && G.SMD_FLOW && G.SMD_FLOW.uncover) G.SMD_FLOW.uncover(); } catch (e) {} }
     // The intro announces it is leaving, so onboarding starts that moment and covers it (no landing between).
     try { G.addEventListener("smd:intro-out", tick); } catch (e) {}
     iv = setInterval(tick, 100);
   }
   // Signing out: the next person on this phone goes through onboarding again.
   ["smd:signout", "smd-signout"].forEach(function (ev) {
-    try { G.addEventListener(ev, function () { try { G.localStorage.removeItem(PRE_DONE); G.localStorage.removeItem(PRE_KEY); G.localStorage.removeItem(RETURNING); } catch (e) {} }); } catch (e) {}
+    try { G.addEventListener(ev, function () { try { G.localStorage.removeItem(PRE_DONE); G.sessionStorage.removeItem(PRE_DONE); G.localStorage.removeItem(PRE_KEY); G.localStorage.removeItem(RETURNING); } catch (e) {} }); } catch (e) {}
   });
 
   G.SMD_OB2 = { runPre: runPre, preActive: preActive, returning: function () { try { return G.localStorage.getItem(RETURNING) === "1"; } catch (e) { return false; } }, decide: decide, pending: pending, shouldRun: shouldRun, run: run, active: active, doneHere: doneHere, _pure: PURE };

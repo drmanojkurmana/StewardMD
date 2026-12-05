@@ -263,6 +263,14 @@
     // Owner 2026-12-05: a chosen option is white on the dark teal, not light green ("gives a vibe coded look");
     // everything else keeps the teal accent.
     "html.smd-ob-teal #ob2Root [aria-pressed=true]{--o-acc:#f2f2f0;--o-acc-soft:rgba(255,255,255,.12);--o-on:#0d1b26}" +
+    // The theme makes --o-bg / --k-bg transparent, so anything that used them as TEXT on a white fill (the main
+    // button, the "You" tag) went blank: give those a real dark ink. Sheets get a solid panel so the screen
+    // behind does not bleed through.
+    "html.smd-ob-teal #ob2Root .ob2-btn,html.smd-ob-teal #smdCase .k-btn:not(.acc),html.smd-ob-teal #smdDemo .k-btn:not(.acc),html.smd-ob-teal #smdCase .k-opt .you,html.smd-ob-teal #smdDemo .k-opt .you{color:#0d1b26!important}" +
+    "html.smd-ob-teal #ob2Root .ob2-sheet{background:rgba(4,14,18,.72)}" +
+    "html.smd-ob-teal #ob2Root .ob2-sheet>div{background:#0f2b30!important;border-top-color:rgba(255,255,255,.14)!important;box-shadow:0 -12px 40px rgba(0,0,0,.4)}" +
+    "html.smd-ob-teal #ob2Root .ob2-sheet input{background:#163a40!important}" +
+    "html.smd-ob-teal #ob2Root .ob2-sheet .ob2-row span.v{color:#42cdb5}" +
     "html.smd-ob-teal body #smdDemo,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdDemo,html.smd-ob-teal body #smdCase,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdCase{--k-bg:transparent!important;--k-s1:rgba(255,255,255,.07)!important;--k-s2:rgba(255,255,255,.11)!important;--k-line:rgba(255,255,255,.12)!important;--k-ink:#f2f2f0!important;--k-mut:rgba(242,242,240,.7)!important;--k-dim:rgba(242,242,240,.5)!important;--k-acc:#42cdb5!important;--k-acc-ink:#04211c!important;color-scheme:dark!important;color:#f2f2f0;" + BG + "}";
   /* iPad (owner 2026-12-05: "All should fit iPad screens too, optimise for iPads too"): the onboarding is laid out for a
      phone column; on a tablet the same column and its text grow by about a third instead of floating small in the middle. */
@@ -273,7 +281,35 @@
     "#smdOb2Pre{zoom:1.15}" +
     "html.smd-splash-v2 #introPoster .ip-phase{zoom:1.45}" +
     "}";
+  /* The cover (owner 2026-12-05, video: "the transition with app home page in between"): on a later open the boot splash
+     lifts before the onboarding script has started, and Home and the sign-in sheet showed for a moment. When this phone
+     is going to see the pre-sign-in onboarding (nobody signed in, not done yet, not turned off), a teal cover goes up at
+     once, under the boot splash and the intro poster but over everything else, and stays until the onboarding is on
+     screen (onboard-v2.js calls SMD_FLOW.uncover) or, as a safety net, 25 s. */
+  function preDue() {
+    try {
+      var ls = G.localStorage;
+      var ss = null; try { ss = G.sessionStorage; } catch (e) {}
+        if (ls.getItem("smd_ob2_pre_done") === "keep" || (ss && ss.getItem("smd_ob2_pre_done") === "1") || ls.getItem("smd_ob2") === "0" || /[?&]ob2=0/.test(G.location.search || "")) return false;
+      var a = JSON.parse(ls.getItem("stewardmd_account") || "null");
+      return !(a && a.type && a.type !== "guest");
+    } catch (e) { return false; }
+  }
+  function uncover() {
+    var c = D.getElementById("smdFlowCover"); if (!c) return;
+    c.style.opacity = "0"; G.setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 400);
+  }
+  function cover() {
+    if (!D || !D.body || D.getElementById("smdFlowCover") || !preDue()) return;
+    var c = D.createElement("div"); c.id = "smdFlowCover"; c.setAttribute("aria-hidden", "true"); c.setAttribute("data-no-motion", "");
+    D.body.appendChild(c);
+    G.setTimeout(uncover, 25000);
+  }
+  CSS += "#smdFlowCover{position:fixed;inset:0;z-index:799;background:#0a0a0a;transition:opacity .35s ease;pointer-events:none}" +
+    "html.smd-ob-teal #smdFlowCover{" + BG + "}" +
+    "body:not(.dark):not(.v3-dark) #smdFlowCover{background:#f6f5f2}html.smd-ob-teal body #smdFlowCover{" + BG + "}";
   if (D && D.head && !D.getElementById("smdFlowCss")) { var st = D.createElement("style"); st.id = "smdFlowCss"; st.textContent = CSS; D.head.appendChild(st); }
 
-  G.SMD_FLOW = { on: on, stage: stage, release: release, releaseEl: releaseEl, land: land, take: take, _pure: PURE, _veil: function () { return V; } };
+  if (D && D.body) cover(); else if (D) D.addEventListener("DOMContentLoaded", cover);
+  G.SMD_FLOW = { uncover: uncover, on: on, stage: stage, release: release, releaseEl: releaseEl, land: land, take: take, _pure: PURE, _veil: function () { return V; } };
 })(typeof window !== "undefined" ? window : this);
