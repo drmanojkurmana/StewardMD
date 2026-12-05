@@ -192,3 +192,15 @@ library" heading + the search field (original placeholder), the Try chips on ONE
 disease" with the count line, Your library (icon rows), and the whole disease list ("All diseases", refine, 40 at a
 time, Show more) right under it; Image Library and the branch tiles come after the list. `kbHeadApply` moves the nodes
 after each Discover render; search mode still hides everything but the results.
+
+## Pathway viewer on the iPad (2026-12-05)
+`kb/pathways/*.html` pages open full screen in `pathView` (`reasoning.js`). The viewer hands the page its screen size
+through `window.__pwLayout` (`kb/pathways/pathway-fit.js`). On a tablet (either way up) the page fits everything on one
+screen: `solve()` picks the arrangement (`html.pw-wide`, plus `pw-span` or `pw-stack` in portrait), sets the grid columns
+inline and a CSS `zoom` on the control deck's children and the summary card (and Compare's children), re-run on every
+change inside `.widget-container` (MutationObserver, one solve per frame). `data-pw-fit` on `<html>` = "text zoom, tree
+scale". Phones: one column, scrolled. `pw-zoom` = Zoom button. Off switch `smd_pathview_wide = "0"`.
+Gotchas: the app zooms the whole document 1.15x on an iPad, so frame CSS px are bigger on screen (the test multiplies it
+in). `.compare-table-wrap` is a scroll box, so in fit mode Compare's children are `flex:none` or the panel never reports
+overflow. Bump `pathway-fit.js?v=` / `pathway-theme.css?v=` in all 2,280 pages when either changes.
+Test: `node test/run-pathway-view-ui.mjs`.
