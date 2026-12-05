@@ -31,7 +31,11 @@
   var VKEY = "smd_ota_version", AUTOKEY = "smd_ota_auto", LASTCHECK = "smd_ota_lastcheck";
   function myVersion() { try { return parseInt(localStorage.getItem(VKEY) || "0", 10) || 0; } catch (e) { return 0; } }
   function setMyVersion(v) { try { localStorage.setItem(VKEY, String(v)); } catch (e) {} }
-  function isAuto() { try { return localStorage.getItem(AUTOKEY) === "1"; } catch (e) { return false; } }
+  /* Owner 2026-12-05: "ON OTA BY DEFAULT FOR ALL PHONE AND SHOULD START AUTO DOWNLOAD UNLESS STOPPED ONCE OPENED".
+   * Automatic updates are on unless the doctor turns them off in Settings ("0"). Every phone is switched on once
+   * (smd_ota_auto_mig1), so an older "0" does not keep a phone behind; after that the Settings choice is respected. */
+  try { if (!localStorage.getItem("smd_ota_auto_mig1")) { if (localStorage.getItem(AUTOKEY) === "0") localStorage.removeItem(AUTOKEY); localStorage.setItem("smd_ota_auto_mig1", "1"); } } catch (e) {}
+  function isAuto() { try { return localStorage.getItem(AUTOKEY) !== "0"; } catch (e) { return true; } }
   function setAuto(on) { try { localStorage.setItem(AUTOKEY, on ? "1" : "0"); } catch (e) {} }
 
   // Native build number (the store-release version), NOT the OTA bundle version — used only for
@@ -654,18 +658,18 @@
     install(pending, null, false).then(function (res) { if (!res.ok) showBanner(pending); });
   }
 
-  var CHECK_COOLDOWN_MS = 4 * 60 * 60 * 1000;   // background checks: at most once per 4h
+  var CHECK_COOLDOWN_MS = 30 * 60 * 1000;   // checks on returning to the app: at most once per 30 min (every cold open checks)
   function dueForBackgroundCheck() {
     try { var t = parseInt(localStorage.getItem(LASTCHECK) || "0", 10); return !t || (Date.now() - t) > CHECK_COOLDOWN_MS; } catch (e) { return true; }
   }
-  function backgroundCheck() {
-    if (!isNative() || !plugin() || !dueForBackgroundCheck()) return;
+  function backgroundCheck(force) {
+    if (!isNative() || !plugin() || (force !== true && !dueForBackgroundCheck())) return;
     check().then(function (r) { if (r && r.status === "available") maybeAutoApply({ version: r.version, zipUrl: r.zipUrl, zipHash: r.zipHash, zipSize: r.zipSize || 0 }); });
   }
 
   try {
     if (isNative()) {
-      setTimeout(backgroundCheck, 4000);   // clear of the initial boot burst, not competing for the JS thread
+      setTimeout(function () { backgroundCheck(true); }, 4000);   // every open: clear of the boot burst, then check and download
       var A = appPlugin();
       if (A && A.addListener) A.addListener("appStateChange", function (st) { if (st && st.isActive) backgroundCheck(); });
     }

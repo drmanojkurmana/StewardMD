@@ -59,7 +59,10 @@ ok(/Next adrenaline window opens in 0[23]:/.test(await txt("#dCbNext")), "codebl
 ok((await p.evaluate(() => document.querySelectorAll("#smdDemo .d-log > div").length)) === 2, "codeblue: both events logged");
 await shot("codeblue-2"); await next();
 ok(/Adrenaline 1 mg IV/.test(await txt("#smdDemo .d-doc")), "codeblue: the record holds the dose");
-await p.waitForTimeout(1600); await shot("codeblue-3"); await next(); await finish("t_codeblue");
+await p.waitForTimeout(1600); await shot("codeblue-3"); await next();
+ok(await p.evaluate(() => { const v = document.querySelector("#smdDemo .d-vid video"); return !!v && v.muted && v.hasAttribute("playsinline") && /watch-cpr\.mp4$/.test(v.getAttribute("src")); }), "codeblue: the Apple Watch film plays inline, muted");
+ok(await p.evaluate(async () => (await fetch("assets/codeblue/watch-cpr.mp4", { method: "HEAD" })).ok), "codeblue: the film is served");
+await p.waitForTimeout(1200); await shot("codeblue-4"); await next(); await finish("t_codeblue");
 
 // Dictate
 await start("t_dictate"); await shot("dictate-1");
@@ -137,6 +140,7 @@ const order = await p.evaluate(() => {
 });
 ok(JSON.stringify(order) === JSON.stringify(["antibiogram", "interactions", "dosecalc", "followcare", "askai"]), "toolkit: ordered by wow factor " + order.join(","));
 ok(await p.evaluate(() => window.SMD_PERSONA.hasExample("codeblue") && !window.SMD_PERSONA.hasExample("askai")), "toolkit: knows which tools have an example");
+ok(await p.evaluate(() => { const P = window.SMD_PERSONA; return [["student", ""], ["resident", "Ophthalmology"], ["consultant", "Dermatology, Venereology & Leprosy"], ["clinic", ""], ["mo", ""]].every(([r, s]) => P.toolsFor(r, s).indexOf("codeblue") > -1 && P.toolsFor(r, s).indexOf("codeblue") < 7); }), "toolkit: Code Blue is in every toolkit, within the seven shown");
 
 ok(errs.length === 0, "no page errors " + errs.join(" | "));
 await b.close();

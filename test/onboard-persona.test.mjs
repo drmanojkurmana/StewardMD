@@ -82,6 +82,13 @@ test("residents get the thesis and logbook near the top; consultants get FollowC
   assert.ok(P.toolsFor("consultant", "Internal Medicine").indexOf("followcare") < 5);
 });
 
+test("Code Blue is in every toolkit, within the seven the toolkit shows (owner 2026-12-05)", () => {
+  for (const r of P.ROLES.map((x) => x.id)) for (const s of ["", "General Surgery", "Ophthalmology", "Cardiology", "Internal Medicine", "Dermatology, Venereology & Leprosy", "Obstetrics & Gynaecology"]) {
+    const i = P.toolsFor(r, s).indexOf("codeblue");
+    assert.ok(i > -1 && i < 7, r + " / " + s + ": " + P.toolsFor(r, s).join(","));
+  }
+});
+
 test("every Pro line is a feature onboard-v2 already lists as paid; plan by role", () => {
   assert.ok(PAID.size >= 8);
   const keyOf = {}; for (const [k, l] of Object.entries(P.PRO_LINES)) keyOf[l] = k;

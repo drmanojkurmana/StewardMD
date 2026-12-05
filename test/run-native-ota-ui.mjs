@@ -172,7 +172,7 @@ try {
   await J(`
     window.__otaResponses = [{ ota:true, version:7, zipUrl:"https://stewardmd.in/api/ota/file/ghi", zipHash:"ghi" }];
     try { localStorage.removeItem("smd_ota_lastcheck"); } catch(e){}
-    try { localStorage.setItem("smd_ota_auto", "0"); } catch(e){}   // manual mode -> banner, not silent apply
+    try { localStorage.setItem("smd_ota_auto_mig1", "1"); localStorage.setItem("smd_ota_auto", "0"); } catch(e){}   // manual mode -> banner, not silent apply
     window.__fireAppState({ isActive: true });
     return JSON.stringify({ ok: 1 });
   `);
@@ -201,6 +201,18 @@ try {
   const afterTap = await J(`return JSON.stringify({ calls: window.__calls });`);
   ok(afterTap.calls.some(c => c[0] === "download"), `tapping the banner's "Update now" triggers a download`);
   ok(afterTap.calls.some(c => c[0] === "set"), `...and applies it immediately (set()), matching an explicit user tap`);
+
+  // ---- owner 2026-12-05: automatic updates are ON unless the doctor turned them off ----
+  const def = await J(`
+    try { localStorage.removeItem("smd_ota_auto"); } catch(e){}
+    var a = window.SMD_OTA.isAuto();
+    localStorage.setItem("smd_ota_auto", "0"); var b = window.SMD_OTA.isAuto();
+    window.SMD_OTA.setAuto(true); var c = window.SMD_OTA.isAuto();
+    return JSON.stringify({ a: a, b: b, c: c });
+  `);
+  ok(def.a === true && def.b === false && def.c === true, `automatic updates default ON, a Settings "off" sticks (${JSON.stringify(def)})`);
+  const src = await (await fetch(BASE + "native-ota.js")).text();
+  ok(/backgroundCheck\(true\)/.test(src) && /smd_ota_auto_mig1/.test(src), "every open checks and downloads; older phones switched on once");
 
   // ---- auto mode: no banner, silent background apply via next() ----
   const autoOn = await J(`

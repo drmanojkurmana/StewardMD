@@ -109,6 +109,8 @@ mkdir -p "$WWW/assets" && cp assets/maik-logo-*.webp "$WWW/assets/" 2>/dev/null 
 # Home hero (reference look): stethoscope crop cropped from the owner reference, ships offline + OTA.
 [ -f assets/home-hero.webp ] && cp assets/home-hero.webp "$WWW/assets/"
 # "You are the boss" clips + stills (boss-cele.js): boss-male/female .mp4 and their start/end .webp, about 3 MB.
+# Code Blue example film (onboard-demos.js t_codeblue): the Apple Watch compression assist, about 1.5 MB.
+if [ -d assets/codeblue ]; then mkdir -p "$WWW/assets/codeblue"; cp assets/codeblue/* "$WWW/assets/codeblue/" 2>/dev/null || true; fi
 if [ -d assets/celebrate ]; then mkdir -p "$WWW/assets/celebrate"; cp assets/celebrate/* "$WWW/assets/celebrate/" 2>/dev/null || true; fi
 [ -f assets/maik-mark-white.webp ] && cp assets/maik-mark-white.webp "$WWW/assets/"
 # Knowledge Base real clinical images (authentic X-rays, CTs, ECGs, photographs under assets/kb-real-images/)
