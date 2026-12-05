@@ -483,7 +483,18 @@
     var ST = G.SMD_STORY; if (!ST || S.storyRunning || !ST.play) return;
     S.storyRunning = true; leave(); track("ob2_tool_story", { tool: act });
     var back = function () { if (!S || S.finished) return; S.storyRunning = false; _root.style.display = ""; render(); };
-    Promise.resolve(ST.play("f_" + act, storyOpts())).then(back, back);
+    // Owner 2026-12-05: every story is followed by a real, playable example of the tool (the 3 AM case for the
+    // antibiogram; onboard-demos.js "t_<tool>" for the rest). A story that was left early goes straight back.
+    var example = function (r) {
+      if (!S || S.finished) return;
+      if (r && r.skipped) return back();
+      try {
+        if (act === "antibiogram" && G.SMD_CASE && G.SMD_CASE.play) { track("ob2_tool_example", { tool: act }); return Promise.resolve(G.SMD_CASE.play({ role: S.role, state: S.state, track: track })).then(back, back); }
+        var Dm = G.SMD_DEMOS; if (Dm && Dm.has && Dm.has("t_" + act)) { track("ob2_tool_example", { tool: act }); return Promise.resolve(Dm.play("t_" + act, { role: S.role, track: track })).then(back, back); }
+      } catch (e) {}
+      back();
+    };
+    Promise.resolve(ST.play("f_" + act, storyOpts())).then(example, back);
   }
   function step11() {
     var P = G.SMD_PERSONA, p = persona(); P.css();

@@ -117,7 +117,11 @@ const waitFor = async (p, sel, ms = 8000) => { const t = Date.now(); while (Date
   for (let i = 0; i < 6 && !(await has(p, "#smdStory .ss-cta")); i++) { await tapField(p); await p.waitForTimeout(450); }
   ok(/toolkit/i.test(await p.evaluate(() => document.querySelector("#smdStory .ss-cta").textContent)), "the tool story goes back to the toolkit");
   await p.waitForTimeout(900); await p.click("#smdStory .ss-cta");
-  ok(await waitFor(p, "#ob2Root .obp-hero"), "back on the toolkit after the tool story");
+  // Owner 2026-12-05: every tool story is followed by a playable example of the tool.
+  ok(await waitFor(p, '#smdDemo[data-demo="t_pglog"]'), "the eLogbook example follows its story");
+  await p.click('#smdDemo [data-d="pr"][data-v="cvc"]'); await p.click('#smdDemo [data-d="ro"][data-v="s"]'); await p.click('#smdDemo [data-d="pgsave"]');
+  await p.waitForTimeout(300); await p.click('#smdDemo [data-d="next"]'); await p.waitForTimeout(500); await p.click('#smdDemo [data-d="done"]'); await p.waitForTimeout(900);
+  ok(await waitFor(p, "#ob2Root .obp-hero") && await p.evaluate(() => getComputedStyle(document.getElementById("ob2Root")).display !== "none"), "back on the toolkit after the example");
   await p.click('#ob2Root [data-a="tk"]'); await p.waitForTimeout(400);
   ok(await waitFor(p, "#ob2Root .obp-pro"), "Pro for their tools follows the toolkit");
   const pro = await p.evaluate(() => document.querySelector("#ob2Root .obp-pro").textContent);

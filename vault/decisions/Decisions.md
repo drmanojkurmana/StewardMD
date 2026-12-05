@@ -22,6 +22,13 @@ Dated architectural calls + why. Newest first. Keep each short: **decision · wh
 - **Teal theme fixes:** the main button and "Your pick" tag use real dark ink (they used the transparent bg token and
   went blank); the specialty sheet is a solid panel.
 - **iPad Knowledge Base:** the Image Library card and Specialties start level with the search.
+- **Every tool story ends in a playable example** (owner: "Every storyboard should have a wow example ... order of
+  storys should be in order of wow factor"; scope chosen: top 12 tools first). Antibiogram plays the 3 AM case;
+  `onboard-demos.js` adds `t_interactions, t_codeblue, t_dictate, t_electrolytes, t_insulin, t_dosecalc, t_calculators,
+  t_drugmenu, t_pglog, t_icdsearch, t_followcare`. The toolkit keeps the persona's tool choice and first tool, then
+  orders the rest by `SMD_PERSONA.WOW` (tools with an example first, labelled "Try it"). Each clinical figure carries a
+  source line. Text must not start with "Loading/Fetching/Syncing/Preparing" or skeletons.js turns it into a placeholder.
+  The other 77 tool stories still end without an example (next batches).
 
 ## 2026-12-05 · Onboarding, second pass: StewardMD intro back, dust handover, teal everywhere, tap to advance
 **Decision.** Supersedes most of "moves as one piece" below. The classic StewardMD boot splash is back for guests (no
