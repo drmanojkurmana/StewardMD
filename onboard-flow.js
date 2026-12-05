@@ -253,19 +253,17 @@
   /* Teal onboarding (owner 2026-12-05: "If teal background and white not mixing use the same gradient for storyboard
      too"): every onboarding screen sits on the intro poster's teal gradient, light phone or dark, so the intro and the
      first questions read as one piece. Off with localStorage smd_ob_teal = "0" (the white / black screens come back). */
-  // The gradient keeps its deep teal ground; the bright mint glow in the top corner is gone (owner: no light green).
-  var TEAL = "radial-gradient(420px 420px at 100% 0%,rgba(30,90,82,.35) 0%,rgba(30,90,82,0) 70%),radial-gradient(420px 420px at 0% 100%,rgba(240,192,96,.10) 0%,rgba(240,192,96,0) 70%),radial-gradient(120% 90% at 18% 8%,#1a4a42 0%,#0e2e2a 32%,#0d1b26 62%,#0a141c 100%)";
+  var TEAL = "radial-gradient(420px 420px at 100% 0%,rgba(63,199,179,.26) 0%,rgba(63,199,179,0) 70%),radial-gradient(420px 420px at 0% 100%,rgba(240,192,96,.10) 0%,rgba(240,192,96,0) 70%),radial-gradient(120% 90% at 18% 8%,#1a4a42 0%,#0e2e2a 32%,#0d1b26 62%,#0a141c 100%)";
   function tealOn() { try { return G.localStorage.getItem("smd_ob_teal") !== "0"; } catch (e) { return true; } }
   if (D && D.documentElement && tealOn()) D.documentElement.classList.add("smd-ob-teal");
   var BG = "background:" + TEAL + " fixed!important;background-color:#0d1b26!important;";
   CSS += "html.smd-ob-teal #smdFlowStage,html.smd-ob-teal #smdFlowStage.light{" + BG + "}" +
-    "html.smd-ob-teal body #ob2Root,html.smd-ob-teal body:not(.dark):not(.v3-dark) #ob2Root{--o-bg:transparent!important;--o-card:rgba(255,255,255,.07)!important;--o-card2:rgba(255,255,255,.11)!important;--o-ink:#f2f2f0!important;--o-mut:rgba(242,242,240,.7)!important;--o-line:rgba(255,255,255,.13)!important;--o-acc:#f2f2f0!important;--o-acc-soft:rgba(255,255,255,.12)!important;--o-on:#0d1b26!important;color-scheme:dark!important;color:#f2f2f0;" + BG + "}" +
+    "html.smd-ob-teal body #ob2Root,html.smd-ob-teal body:not(.dark):not(.v3-dark) #ob2Root{--o-bg:transparent!important;--o-card:rgba(255,255,255,.07)!important;--o-card2:rgba(255,255,255,.11)!important;--o-ink:#f2f2f0!important;--o-mut:rgba(242,242,240,.7)!important;--o-line:rgba(255,255,255,.13)!important;--o-acc:#42cdb5!important;--o-acc-soft:rgba(66,205,181,.16)!important;--o-on:#04211c!important;color-scheme:dark!important;color:#f2f2f0;" + BG + "}" +
     "html.smd-ob-teal #smdStory{" + BG + "color:#f5f3ee}" +
-    // Owner 2026-12-05: no light green anywhere ("gives a vibe coded look"): a choice is white on the dark teal,
-    // highlighted words are white, and the demo's drawn marks are white.
-    "html.smd-ob-teal #smdDemo [stroke='#42cdb5']{stroke:#f2f2f0}" +
-    "html.smd-ob-teal #ob2Root :focus-visible,html.smd-ob-teal #smdStory :focus-visible,html.smd-ob-teal #smdDemo :focus-visible,html.smd-ob-teal #smdCase :focus-visible{outline-color:#f2f2f0!important}" +
-    "html.smd-ob-teal body #smdDemo,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdDemo,html.smd-ob-teal body #smdCase,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdCase{--k-bg:transparent!important;--k-s1:rgba(255,255,255,.07)!important;--k-s2:rgba(255,255,255,.11)!important;--k-line:rgba(255,255,255,.12)!important;--k-ink:#f2f2f0!important;--k-mut:rgba(242,242,240,.7)!important;--k-dim:rgba(242,242,240,.5)!important;--k-acc:#f2f2f0!important;--k-acc-ink:#0d1b26!important;color-scheme:dark!important;color:#f2f2f0;" + BG + "}";
+    // Owner 2026-12-05: a chosen option is white on the dark teal, not light green ("gives a vibe coded look");
+    // everything else keeps the teal accent.
+    "html.smd-ob-teal #ob2Root [aria-pressed=true]{--o-acc:#f2f2f0;--o-acc-soft:rgba(255,255,255,.12);--o-on:#0d1b26}" +
+    "html.smd-ob-teal body #smdDemo,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdDemo,html.smd-ob-teal body #smdCase,html.smd-ob-teal body:not(.dark):not(.v3-dark) #smdCase{--k-bg:transparent!important;--k-s1:rgba(255,255,255,.07)!important;--k-s2:rgba(255,255,255,.11)!important;--k-line:rgba(255,255,255,.12)!important;--k-ink:#f2f2f0!important;--k-mut:rgba(242,242,240,.7)!important;--k-dim:rgba(242,242,240,.5)!important;--k-acc:#42cdb5!important;--k-acc-ink:#04211c!important;color-scheme:dark!important;color:#f2f2f0;" + BG + "}";
   /* iPad (owner 2026-12-05: "All should fit iPad screens too, optimise for iPads too"): the onboarding is laid out for a
      phone column; on a tablet the same column and its text grow by about a third instead of floating small in the middle. */
   CSS += "@media (min-width:700px) and (min-height:700px){" +

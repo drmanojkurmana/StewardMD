@@ -157,8 +157,11 @@
     lock: [["medium", 0], ["heavy", 120]],
     bloom: [["heavy", 0], ["light", 120], ["success", 300]],
     heartbeat: [["heavy", 0], ["light", 150], ["heavy", 950], ["light", 1100]],
-    scatter: [["light", 0], ["light", 60], ["light", 130], ["light", 210], ["warning", 320]],
-    fall: [["light", 0], ["light", 110], ["light", 240], ["light", 400], ["medium", 600]]
+    scatter: [["medium", 0], ["medium", 60], ["medium", 130], ["heavy", 210], ["warning", 320]],
+    fall: [["medium", 0], ["medium", 110], ["medium", 240], ["heavy", 400], ["heavy", 600]],
+    // The swarm forming (owner 2026-12-05: "strong haptics as per swarm formation"): a buzz that tightens and strengthens
+    // as the dots converge on the shape, ending on a hard lock as it lands. Timed to retarget's centre-out wave.
+    swarm: [["medium", 0], ["medium", 70], ["medium", 135], ["heavy", 195], ["medium", 245], ["heavy", 290], ["heavy", 330], ["heavy", 365], ["heavy", 400], ["heavy", 470]]
   };
   // The count-up tick interval: slow at first, faster as it nears the number (a crescendo), in ms.
   function tickGap(f) { return Math.round(150 - 100 * Math.max(0, Math.min(1, f))); }
@@ -204,14 +207,7 @@
     // The same look on a light phone (owner, 2026-12-04: "old version without colors but light and dark backgrounds").
     paper: { bg: "#f6f5f2", glow: "rgba(0,0,0,0)", c: ["#141414", "#075c50", "#d6d3cc"] }
   };
-  // Teal onboarding (onboard-flow.js): no light green (owner 2026-12-05); the accent dots and words go white.
-  var GREENS = /^#(4fd1bf|1f9e8a|42cdb5|3fc7b3|5fd6c3)$/i;
-  function palOf(name) {
-    var p = (S && S.light && name === "ink") ? PAL.paper : (PAL[name] || PAL.night);
-    if (D.documentElement.classList.contains("smd-ob-teal") && GREENS.test(p.c[1])) return { bg: p.bg, glow: "rgba(255,255,255,.06)", c: [p.c[0], "#ffffff", p.c[2]] };
-    if (D.documentElement.classList.contains("smd-ob-teal") && /209,191/.test(p.glow)) return { bg: p.bg, glow: "rgba(255,255,255,.06)", c: p.c };
-    return p;
-  }
+  function palOf(name) { return (S && S.light && name === "ink") ? PAL.paper : (PAL[name] || PAL.night); }
 
   var F = "-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif";
   var CSS = "#smdStory{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;color:#f5f3ee;background:#0b1016;transition:background-color .9s ease;font-family:" + F + ";-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;overflow:hidden}" +
@@ -596,7 +592,7 @@
     var R = tg.R, P = S.P, r = rng(5 + S.i), maxD = R.s * 0.75, fx = sc.fx || "wave";
     for (var q = 0; q < P.length; q++) {
       var p = P[q], t = tg.pts[q % tg.pts.length];
-      p.tx = t[0] + (r() - .5) * 1.4; p.ty = t[1] + (r() - .5) * 1.4; p.c = tg.col[q] == null ? 0 : tg.col[q];
+      p.tx = t[0] + (r() - .5) * 3.2; p.ty = t[1] + (r() - .5) * 3.2; p.c = tg.col[q] == null ? 0 : tg.col[q];   /* a swarm, not a stencil: dots crowd around each target */
       if (S.reduced) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; p.at = 0; continue; }
       var dx = p.x - R.cx, dy = p.y - R.cy, dd = Math.sqrt(dx * dx + dy * dy) || 1;
       p.at = now + Math.min(1, Math.hypot(p.tx - R.cx, p.ty - R.cy) / maxD) * 380 + r() * 60;
@@ -604,6 +600,7 @@
       else if (fx === "swirl") { var w = 5 + r() * 5; p.vx += -dy / dd * w; p.vy += dx / dd * w; }
       else if (fx === "rain") { p.y = -10 - r() * S.H * 0.6; p.x = p.tx + (r() - .5) * 40; p.vx = 0; p.vy = 2 + r() * 3; p.at = now + r() * 500; }
     }
+    if (!S.reduced) pattern("swarm");
     if (!S.reduced) { var g = S.el.querySelector(".ss-glow"); if (g) { g.classList.add("kick"); G.setTimeout(function () { g.classList.remove("kick"); }, 420); } }
   }
   function frame(t) {
@@ -626,7 +623,7 @@
       }
       buckets[p.c].push(p);
     }
-    var breathe = mo ? 0 : 0.7;
+    var breathe = mo ? 0 : 1.5;   // every dot hovers in place, like a bee in a swarm
     for (var b = 0; b < 3; b++) {
       var bk = buckets[b], sz = b === 1 ? 2.6 : b === 2 ? 1.8 : 2.1;
       if (b === 1 && !S.lite && !mo) {     // a soft halo on accent points
@@ -635,7 +632,7 @@
         ctx.fill(); ctx.globalAlpha = 1;
       }
       ctx.fillStyle = pal.c[b]; ctx.beginPath();
-      for (var q = 0; q < bk.length; q++) { var o = bk[q], wob = breathe * Math.sin(t / 900 + o.j); ctx.rect(o.x + wob - sz / 2, o.y - wob - sz / 2, sz, sz); }
+      for (var q = 0; q < bk.length; q++) { var o = bk[q], wx = breathe * Math.sin(t / 170 + o.j), wy = breathe * Math.cos(t / 205 + o.j * 1.7); ctx.rect(o.x + wx - sz / 2, o.y + wy - sz / 2, sz, sz); }
       ctx.fill();
     }
     if (S.you >= 0 && P[S.you]) {
@@ -819,7 +816,7 @@
       var ob = /^[psf]_/.test(track), bd = D.body && D.body.classList;
       if (ob && bd && !bd.contains("dark") && !bd.contains("v3-dark") && !D.documentElement.classList.contains("smd-ob-teal")) el.className += " ss-light";   // teal onboarding: always the dark ink
       if (typeof opts.signin === "function") el.className += " ss-pairmode";
-      S = { signin: typeof opts.signin === "function" ? opts.signin : null, light: el.className.indexOf("ss-light") > -1, track: track, el: el, cv: el.querySelector("canvas"), answers: {}, i: 0, gen: 0, N: small ? 1000 : 1600, reduced: reduced(), resolve: resolve, you: -1, pt: [], fc: 0, fsum: 0 };
+      S = { signin: typeof opts.signin === "function" ? opts.signin : null, light: el.className.indexOf("ss-light") > -1, track: track, el: el, cv: el.querySelector("canvas"), answers: {}, i: 0, gen: 0, N: small ? 1800 : Math.min(G.innerWidth, G.innerHeight) >= 700 ? 4800 : 3200, reduced: reduced(), resolve: resolve, you: -1, pt: [], fc: 0, fsum: 0 };
       S.ctx = S.cv.getContext("2d");
       size(); S.P = initPoints(S.W, S.H);
       // The screen before this one left as dots (onboard-flow.js): they become this story's first particles.
