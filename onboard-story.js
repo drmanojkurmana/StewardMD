@@ -200,9 +200,9 @@
     amber: { bg: "#17120a", glow: "rgba(239,192,123,.24)", c: ["#efc07b", "#f6d7a6", "#4a3d2c"] },
     teal: { bg: "#06231f", glow: "rgba(79,209,191,.26)", c: ["#e6f4f1", "#4fd1bf", "#1d4a44"] },
     prussian: { bg: "#0f2240", glow: "rgba(239,192,123,.20)", c: ["#f5f3ee", "#efc07b", "#2a3d63"] },
-    ink: { bg: "#0a0a0a", glow: "rgba(0,0,0,0)", c: ["#f2f2f0", "#42cdb5", "#2a2a2a"] },
+    ink: { bg: "#0a0a0a", glow: "rgba(0,0,0,0)", c: ["#f2f2f0", "#1f9e8a", "#2a2a2a"] },
     // The same look on a light phone (owner, 2026-12-04: "old version without colors but light and dark backgrounds").
-    paper: { bg: "#f6f5f2", glow: "rgba(0,0,0,0)", c: ["#141414", "#0b7a6a", "#d6d3cc"] }
+    paper: { bg: "#f6f5f2", glow: "rgba(0,0,0,0)", c: ["#141414", "#075c50", "#d6d3cc"] }
   };
   function palOf(name) { return (S && S.light && name === "ink") ? PAL.paper : (PAL[name] || PAL.night); }
 
@@ -248,14 +248,14 @@
     "#smdStory .ss-hint{margin:0;font-size:12px;color:rgba(245,243,238,.45);pointer-events:none;transition:opacity .6s ease}" +
     // The onboarding opener: owner palette, no glow, no sheen, no frosted glass; the fifth option spans the row.
     "#smdStory.ss-ob2 .ss-glow,#smdStory.ss-ob2 .ss-cta::after{display:none}#smdStory.ss-ob2 .ss-opt{-webkit-backdrop-filter:none;backdrop-filter:none;background:#141414;border-color:rgba(255,255,255,.12)}" +
-    "#smdStory.ss-ob2 .ss-opt:last-child:nth-child(odd){grid-column:1/-1}#smdStory.ss-ob2 .ss-opt.on{background:#f2f2f0;color:#0a0a0a}#smdStory.ss-ob2 :focus-visible{outline-color:#42cdb5}" +
+    "#smdStory.ss-ob2 .ss-opt:last-child:nth-child(odd){grid-column:1/-1}#smdStory.ss-ob2 .ss-opt.on{background:#f2f2f0;color:#0a0a0a}#smdStory.ss-ob2 :focus-visible{outline-color:#1f9e8a}" +
     "#smdStory .ss-pair{display:flex;gap:10px}#smdStory .ss-pair button{flex:1 1 0;min-height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:600 15px/1.2 " + F + "}" +
     "#smdStory .ss-pair button:active{transform:scale(.97)}#smdStory.ss-pairmode .ss-skip{display:none}" +
     // Light phone: the same black-and-white look, inverted.
     "#smdStory.ss-light{color:#141414}#smdStory.ss-light .ss-bars i{background:rgba(0,0,0,.14)}#smdStory.ss-light .ss-bars b{background:#141414}" +
-    "#smdStory.ss-light .ss-l + .ss-l{color:rgba(20,20,20,.66)}#smdStory.ss-light .ss-l em{color:#0b7a6a}#smdStory.ss-light .ss-src,#smdStory.ss-light .ss-hint{color:rgba(20,20,20,.5)}" +
+    "#smdStory.ss-light .ss-l + .ss-l{color:rgba(20,20,20,.66)}#smdStory.ss-light .ss-l em{color:#075c50}#smdStory.ss-light .ss-src,#smdStory.ss-light .ss-hint{color:rgba(20,20,20,.5)}" +
     "#smdStory.ss-light .ss-skip{background:rgba(0,0,0,.06)}#smdStory.ss-light .ss-next{border-color:rgba(0,0,0,.18);background:rgba(0,0,0,.04)}#smdStory.ss-light .ss-pair button{border-color:rgba(0,0,0,.16)}" +
-    "#smdStory.ss-light .ss-cta{background:#141414;color:#f6f5f2}#smdStory.ss-light :focus-visible{outline-color:#0b7a6a}" +
+    "#smdStory.ss-light .ss-cta{background:#141414;color:#f6f5f2}#smdStory.ss-light :focus-visible{outline-color:#075c50}" +
     "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-next,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
 
   var S = null; // the running story
