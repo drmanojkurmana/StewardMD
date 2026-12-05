@@ -61,11 +61,71 @@
     } catch (e) {}
   }
 
+  // FASTUP 1.1 (flag smd_fastup_kb, default OFF; ?fastupkb=1|0 or localStorage smd_fastup_kb=1|0).
+  // The Harrison enrichment (kb.enrichment.js + .2.js, about 43 MB of JS) arrives instead as ~1 MB JSON chunks
+  // (tools/kb-enrich-chunks.mjs, written into www by build-www.sh) and is parsed ONE CHUNK PER TASK, in the
+  // order the two scripts set it. Same object, same key order at the end; the main thread is never blocked
+  // for seconds. Nothing is published until every chunk is parsed, so a missing or bad file falls back to the
+  // two scripts with nothing half-applied. Bump ENRICH_V with the gold token of the two scripts.
+  var ENRICH_V = "gold411", ENRICH_DIR = "/kb/dist/enrich/";
+  function fastOn() {
+    try { var q = (location.search.match(/[?&]fastupkb=([^&]+)/) || [])[1]; if (q === "1" || q === "0") return q === "1"; } catch (e) {}
+    try { var v = localStorage.getItem("smd_fastup_kb"); if (v === "1" || v === "0") return v === "1"; } catch (e2) {}
+    return false;
+  }
+  function isEnrich(u) { return /\/kb\.enrichment\.js/.test(u); }
+  function isEnrich2(u) { return /\/kb\.enrichment\.2\.js/.test(u); }
+  function nextTask(fn) { setTimeout(fn, 0); }
+  // ok() once the whole object is published; fail() (nothing published) on any missing or bad file.
+  function loadChunks(ok, fail) {
+    if (typeof fetch !== "function") return fail();
+    var t0 = Date.now();
+    fetch(ENRICH_DIR + "manifest.json?v=" + ENRICH_V)
+      .then(function (r) { if (!r.ok) throw new Error("manifest " + r.status); return r.json(); })
+      .then(function (m) {
+        if (!m || !m.meta || !m.files || !m.files.length) throw new Error("manifest empty");
+        return Promise.all(m.files.map(function (f) {
+          return fetch(ENRICH_DIR + f).then(function (r) { if (!r.ok) throw new Error("chunk " + r.status); return r.text(); });
+        })).then(function (texts) { return { m: m, texts: texts }; });
+      })
+      .then(function (got) {
+        // Built privately and published in ONE assignment at the end: no reader ever sees (and caches) a
+        // half-loaded byId, which the two scripts allowed between part 1 and part 2.
+        var texts = got.texts, i = 0, byId = null;
+        var step = function () {
+          if (i >= texts.length) {
+            var meta = {}, k; for (k in got.m.meta) if (Object.prototype.hasOwnProperty.call(got.m.meta, k)) meta[k] = got.m.meta[k];
+            window.KB_ENRICHMENT = Object.assign(meta, { byId: byId });
+            try { window.SMD_KB_FAST = { chunks: texts.length, ms: Date.now() - t0 }; } catch (e0) {}
+            return ok();
+          }
+          // As many chunks as fit in a ~12 ms slice (one on a slow phone), then yield to input and paint.
+          var t1 = Date.now();
+          do {
+            var part;
+            try { part = JSON.parse(texts[i]); } catch (e) { return fail(); }
+            texts[i] = null;
+            if (!byId) byId = part; else Object.assign(byId, part);
+            i++;
+          } while (i < texts.length && Date.now() - t1 < 12);
+          nextTask(step);
+        };
+        step();
+      })
+      .catch(function () { fail(); });
+  }
+
   window.SMD_KB_READY = new Promise(function (res) {
     if (!ENC) {
-      // PLAINTEXT (unchanged): sequential script-injection of the plaintext KB.
+      // PLAINTEXT: sequential script-injection of the plaintext KB (enrichment as JSON chunks under FASTUP 1.1).
+      var fast = fastOn();
       var load = function (i) {
         if (i >= KB.length) return done(res);
+        if (fast && isEnrich(KB[i])) {
+          var after = i + 1; while (after < KB.length && isEnrich2(KB[after])) after++;
+          fast = false;                                    // one attempt; a failure continues with the scripts
+          return loadChunks(function () { load(after); }, function () { load(i); });
+        }
         var s = document.createElement("script"); s.src = KB[i];
         s.onload = function () { load(i + 1); }; s.onerror = function () { load(i + 1); };
         document.head.appendChild(s);

@@ -1,6 +1,6 @@
 ---
 tags: [plan, performance, fastup]
-status: proposed 2026-12-05, awaiting owner go-ahead. Nothing built yet.
+status: started 2026-12-05 (owner: "Start biggest immediate gains"). 1.1a built, flag OFF; see Progress.
 ---
 # FASTUP: a lighter, faster app with fewer hangs
 
@@ -156,6 +156,33 @@ Working days for one developer with Claude Code, plus owner phone checks between
   about 11 weeks.
 - Risk to the dates: owner phone checks between flags (each flip needs one), and 1.1/1.2 touching many call
   sites. Slips most likely in 1.2 (525 tags) and 3.4 (seven PDF types).
+
+## Progress
+
+### 2026-12-05 - 1.1a built (flag `smd_fastup_kb`, default OFF)
+The enrichment loads as 42 JSON chunks (~1 MB) parsed in 12 ms slices and published in one assignment
+(`kb-loader.js`, `tools/kb-enrich-chunks.mjs`, build-www). Data is identical by construction and by test.
+Headless Chromium, 4x CPU, two runs each:
+
+| | Flag off | Flag on |
+|---|---|---|
+| Main thread blocked after DOMContentLoaded | 600-825 ms | 450-575 ms |
+| Worst long task after DOMContentLoaded | 281-335 ms | 159-167 ms |
+| Load event (earlier run) | 5.0-5.9 s | 4.0 s |
+| Heap after boot | 159 MB | 141 MB |
+| KB ready, after DOMContentLoaded | 1.6-1.8 s | 2.4-2.8 s |
+
+Smaller than the audit's estimate: desktop Chromium already parses large classic scripts off the main thread,
+so the old two scripts cost less here than they may on a phone. iOS WKWebView must be measured (F0). The
+~150 MB heap only goes with 1.1b (per-disease loading, MaiK and bulk readers awaiting full data), still to do.
+Tests: `test/kb-enrich-chunks.test.mjs` 5/5, `test/kb-loader.test.mjs` 5/5, `run-kb-search-ui` all pass flag
+on and off; `run-kb-reader-mobile-ui`, `run-library-discover-ui`, `run-kb-nav-askmaik-ui`,
+`run-kb-live-search-ui` fail the SAME checks with the flag off as on (failures exist on main).
+Cost while both forms ship: www +43 MB on disk, about +9.6 MB compressed.
+1.3 (antibiogram on open) NOT done: `policy.js:253` and `reasoning.js:3838` silently use the static profiles
+when the store is not loaded, so deferring it changes what the clinician sees until it loads.
+
+Next: owner phone check with `smd_fastup_kb=1`; then 1.2 (modules on demand) and 1.1b.
 
 ## Owner decisions needed
 1. Go-ahead for FASTUP and the phase order.

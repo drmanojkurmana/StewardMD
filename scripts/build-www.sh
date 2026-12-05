@@ -192,6 +192,13 @@ for f in kb/dist/kb.core.js kb/dist/kb.clinical.js kb/dist/kb.enrichment.js \
          kb/dist/kb.enrichment.2.js kb/dist/kb.expanded.js kb/dist/kb.rag.js; do
   [ -f "$f" ] && cp "$f" "$WWW/kb/dist/"
 done
+# FASTUP 1.1: the same enrichment as ~1 MB JSON chunks + manifest (kb-loader.js, flag smd_fastup_kb).
+# Derived from the two files above, so the data cannot drift. The scripts stay as the fallback.
+# Costs about 43 MB on disk / 9.6 MB compressed while both forms ship; once smd_fastup_kb is default ON,
+# drop the two scripts from www. SMD_FASTUP_KB_CHUNKS=0 skips the chunks (the flag then falls back).
+if [ "${SMD_FASTUP_KB_CHUNKS:-1}" = "1" ] && [ -f kb/dist/kb.enrichment.js ] && [ -f kb/dist/kb.enrichment.2.js ]; then
+  node tools/kb-enrich-chunks.mjs "$WWW/kb/dist/enrich" kb/dist
+fi
 [ -d kb/ai ] && cp -R kb/ai/. "$WWW/kb/ai/"
 # Interactive pathway pages the KB reader opens in a frame (algorithms[].page)
 [ -d kb/pathways ] && mkdir -p "$WWW/kb/pathways" && cp kb/pathways/*.html kb/pathways/pathway-theme.css kb/pathways/pathway-fit.js "$WWW/kb/pathways/"
