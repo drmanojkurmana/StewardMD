@@ -152,7 +152,7 @@
     ];
   }
   // Haptic patterns: [[SMD_HAPTICS kind, ms after the shape lands], ...]. Short, few, never a continuous buzz.
-  var SWARM_HOLD = 700, SWARM_SPREAD = 1500;   // ms the cloud buzzes before dots start landing; the landing wave's length
+  var SWARM_HOLD = 140, SWARM_SPREAD = 520;   /* owner: 30-40% slower than the first cut, not slower */   // ms the cloud buzzes before dots start landing; the landing wave's length
   var PATTERNS = {
     tap: [["medium", 0]], land: [["heavy", 0]], warn: [["warning", 0]], done: [["success", 0]],
     lock: [["medium", 0], ["heavy", 120]],
@@ -162,9 +162,8 @@
     fall: [["medium", 0], ["medium", 110], ["medium", 240], ["heavy", 400], ["heavy", 600]],
     // The swarm forming (owner 2026-12-05: "strong haptics as per swarm formation"): a buzz that tightens and strengthens
     // as the dots converge on the shape, ending on a hard lock as it lands. Timed to retarget's centre-out wave.
-    swarm: [["medium", 0], ["medium", 160], ["medium", 300], ["medium", 430], ["medium", 550], ["heavy", 660], ["medium", 770], ["heavy", 870],
-      ["medium", 960], ["heavy", 1050], ["heavy", 1130], ["medium", 1210], ["heavy", 1280], ["heavy", 1350], ["heavy", 1420], ["heavy", 1490],
-      ["heavy", 1560], ["heavy", 1630], ["heavy", 1700], ["heavy", 1770], ["heavy", 1840], ["heavy", 1920], ["heavy", 2050], ["heavy", 2350]]
+    swarm: [["medium", 0], ["medium", 110], ["medium", 210], ["heavy", 300], ["medium", 380], ["heavy", 450], ["heavy", 510], ["heavy", 565],
+      ["heavy", 615], ["heavy", 665], ["heavy", 720], ["heavy", 800], ["heavy", 950]]
   };
   // The count-up tick interval: slow at first, faster as it nears the number (a crescendo), in ms.
   function tickGap(f) { return Math.round(150 - 100 * Math.max(0, Math.min(1, f))); }
@@ -601,10 +600,10 @@
       var dx = p.x - R.cx, dy = p.y - R.cy, dd = Math.sqrt(dx * dx + dy * dy) || 1;
       // Owner 2026-12-05: "before one enjoys the show of the swarm it ends in a second". The dots first mill about as a
       // buzzing cloud, then peel off into the shape from the centre out over about two seconds.
-      p.at = now + SWARM_HOLD + Math.min(1, Math.hypot(p.tx - R.cx, p.ty - R.cy) / maxD) * SWARM_SPREAD + r() * 420;
+      p.at = now + SWARM_HOLD + Math.min(1, Math.hypot(p.tx - R.cx, p.ty - R.cy) / maxD) * SWARM_SPREAD + r() * 100;
       if (fx === "burst") { var k = 6 + r() * 10; p.vx += dx / dd * k; p.vy += dy / dd * k; p.at += 140; }
       else if (fx === "swirl") { var w = 5 + r() * 5; p.vx += -dy / dd * w; p.vy += dx / dd * w; }
-      else if (fx === "rain") { p.y = -10 - r() * S.H * 1.2; p.x = p.tx + (r() - .5) * 60; p.vx = 0; p.vy = 0.6 + r() * 1.6; p.at = now + 500 + r() * 1700; }   /* a slow, long fall */
+      else if (fx === "rain") { p.y = -10 - r() * S.H * 1.2; p.x = p.tx + (r() - .5) * 60; p.vx = 0; p.vy = 1.5 + r() * 2.5; p.at = now + 120 + r() * 650; }
     }
     if (!S.reduced) pattern("swarm");
     if (!S.reduced) { var g = S.el.querySelector(".ss-glow"); if (g) { g.classList.add("kick"); G.setTimeout(function () { g.classList.remove("kick"); }, 420); } }
@@ -615,7 +614,7 @@
     var raw = t - (S.lt || t), dt = Math.min(2.5, raw / 16.67); S.lt = t;
     // Adaptive budget: after a second of frames, a slow device draws half the points.
     if (raw > 0 && S.fc < 90) { S.fc++; S.fsum += raw; if (S.fc === 90 && S.fsum / 90 > 24 && S.P.length > 700) { S.P.length = Math.floor(S.P.length / 2); S.lite = true; } }
-    var ctx = S.ctx, W = S.W, H = S.H, P = S.P, pal = palOf(S.pal), k = 0.032 * dt, damp = Math.pow(0.86, dt), mo = S.reduced, slow = S.paused ? 0.25 : 1;
+    var ctx = S.ctx, W = S.W, H = S.H, P = S.P, pal = palOf(S.pal), k = 0.044 * dt, damp = Math.pow(0.82, dt), mo = S.reduced, slow = S.paused ? 0.25 : 1;
     if (mo) ctx.clearRect(0, 0, W, H);
     else { ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0," + (S.lite ? 0.6 : 0.36) + ")"; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "source-over"; }
     var buckets = [[], [], []], ptr = S.ptr, pr = 76;
@@ -623,7 +622,7 @@
       var p = P[i];
       if (!mo) {
         if (t >= p.at) { p.vx = (p.vx + (p.tx - p.x) * k * slow) * damp; p.vy = (p.vy + (p.ty - p.y) * k * slow) * damp; }
-        else if (S.fx === "rain") { p.vx = p.vx * 0.97 + Math.sin(t / 300 + p.j * 5) * 0.03 * dt; p.vy = p.vy * 0.985 + 0.09 * dt; }
+        else if (S.fx === "rain") { p.vx = p.vx * 0.97 + Math.sin(t / 300 + p.j * 5) * 0.03 * dt; p.vy = p.vy * 0.975 + 0.18 * dt; }
         else if (S.R) {    // the cloud: each dot loops around the swarm's drifting centre, a little off its own way
           var Rr = S.R, sw = (t - S.swarmT0) / 1000, ccx = Rr.cx + Math.sin(sw * 1.3) * Rr.s * 0.12, ccy = Rr.cy + Math.cos(sw * 1.7) * Rr.s * 0.08;
           var ox = p.x - ccx, oy = p.y - ccy, od = Math.sqrt(ox * ox + oy * oy) || 1, ring = Rr.s * (0.22 + 0.18 * ((p.j * 7) % 1));
