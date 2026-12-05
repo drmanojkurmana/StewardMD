@@ -99,6 +99,9 @@
     return c;
   }
   var MINUTES = [15, 30, 60, 90, 120];
+  // The first-open goals (prep-ob2.js: 5, 10, 20 min) are kept too; Settings lists the current one beside MINUTES.
+  var OB_MINUTES = [5, 10, 20];
+  function minsWith(cur) { return MINUTES.indexOf(cur) >= 0 || OB_MINUTES.indexOf(cur) < 0 ? MINUTES : [cur].concat(MINUTES).sort(function (a, b) { return a - b; }); }
   /* Blueprints: marks per subject as published. FMGE: NBEMS FMGE October 2026 information bulletin, section 12.2
      (pre and para clinical 100, clinical 200). Radiotherapy (5) has no subject in the bank and is left out. */
   var BLUEPRINT = {
@@ -670,10 +673,10 @@
     out.date = step ? calBody :
       '<button type="button" class="pl-cell" data-act="p-f-calopen" aria-expanded="' + !!P.calOpen + '" aria-controls="plCalBox"><span class="pn-rb"><b>' + (c.date ? esc(dateLabel(c.date)) : "Not decided yet") + "</b><small>" + (c.date ? (left > 1 ? "In " + left + " days" : left === 1 ? "Tomorrow" : "Today") : "Pick the day to count down to") + '</small></span><span class="pl-chev" aria-hidden="true">' + ic("chev") + "</span></button>" +
       '<div id="plCalBox" class="pl-calbox' + (P.calJust ? " pl-in" : "") + '"' + (P.calOpen ? "" : " hidden") + ">" + calBody + "</div>";
-    out.min = step ? '<div class="pl-opts" role="radiogroup" aria-label="Minutes a day">' + MINUTES.map(function (m) {
+    out.min = step ? '<div class="pl-opts" role="radiogroup" aria-label="Minutes a day">' + minsWith(c.min).map(function (m) {
       var on = c.min === m;
       return '<button type="button" class="pl-opt' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-act="p-f-min" data-v="' + m + '"><span class="pn-rb"><b>' + minLabel(m) + "</b><small>About " + m + " questions, or reviews and a lesson</small></span><span class=\"pl-dot\" aria-hidden=\"true\">" + (on ? ic("check") : "") + "</span></button>";
-    }).join("") + "</div>" : segHtml("p-f-min", "Minutes a day", MINUTES.map(function (m) { return [m, m < 60 ? m + " min" : m === 60 ? "1 h" : m === 90 ? "1 h 30" : "2 h"]; }), c.min) + '<p class="pn-mut pn-small pl-segsub">About ' + c.min + " questions, or reviews and a lesson.</p>";
+    }).join("") + "</div>" : segHtml("p-f-min", "Minutes a day", minsWith(c.min).map(function (m) { return [m, m < 60 ? m + " min" : m === 60 ? "1 h" : m === 90 ? "1 h 30" : "2 h"]; }), c.min) + '<p class="pn-mut pn-small pl-segsub">About ' + c.min + " questions, or reviews and a lesson.</p>";
     var rt = /^(\d{2}):(\d{2})$/.exec(c.rem || "") || [0, "07", "30"];
     out.rem = '<div class="pl-time' + (c.rem ? "" : " off") + '" role="group" aria-label="Reminder time">' + spin("h", +rt[1], 24, "Hour", !c.rem) + '<b class="pl-tsep" aria-hidden="true">:</b>' + spin("m", Math.round(+rt[2] / 5) * 5 % 60, 60, "Minutes", !c.rem) + "</div>" +
       '<div class="pn-wrap">' + chip("p-f-norem", "1", !c.rem, "No reminder") + "</div>" +
@@ -768,7 +771,7 @@
   function apply(c) {
     var s = store(), ch = choiceOf((c || {}).exam);
     c = normalizePlan({ exam: ch ? ch.id : null, group: c.group, subject: c.subject, date: c.date || null,
-      min: MINUTES.indexOf(c.min) >= 0 ? c.min : 30, rem: c.rem || null });
+      min: MINUTES.indexOf(c.min) >= 0 || OB_MINUTES.indexOf(c.min) >= 0 ? c.min : 30, rem: c.rem || null });
     s.pl = { ob: 1, exam: c.exam, date: c.date, min: c.min, rem: c.rem };
     if (c.group) s.pl.group = c.group;
     if (c.subject) s.pl.subject = c.subject;

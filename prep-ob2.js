@@ -1,131 +1,131 @@
-/* PrepNucleus first open, v2 (prep-ob2.js, owner 2026-12-05, from the "StewardMD_Onboarding" prototype). window.PREP_OB2. ES5.
-   Runs the first time anyone opens PrepNucleus inside StewardMD (not the app's intro storyboard). Nine screens, one ask each:
-     0 welcome (PrepNucleus logo)  1 who are you (MBBS student, intern, PG resident, post-PG)  2 specialty (leaning towards, or
-     the PG degree)  3 exam group (NEET-PG, INI-CET, FMGE, international; or NEET-SS, INI-SS, MRCP/MRCS, staying updated) with
-     the super-specialty target for PGs  4 what trips you up (multi)  5 minutes a day  6 your plan (saved here)  7 reminder time
-     8 LAST: one real bank question from the subject that matches the specialty and grade picked, then "Day 1 done".
-   Nothing is invented: the plan lists what PrepNucleus really does for each pain; the question comes from the bank (no image,
-   four options, easy or medium where possible); offline it says so and finishes.
-   Flag smd_prep_ob2: default ON; "0" (or ?prepob2=0) brings back the old four-step plan onboarding in prep-plan.js.
-   Shown while the store has no pl.ob2 and no answers yet (a first open); an older plan's exam is kept as the starting pick.
-   prep-plan.js forwards data-act "p-o2-*" here and asks back() first. Pure helpers under node. */
+/* PrepNucleus first open, v2 (prep-ob2.js, owner 2026-12-05). window.PREP_OB2. ES5.
+   The owner's mobile prototype (prepnucleus-onboarding-mobile.html/.js), screen for screen: its header (back, progress
+   track, "n / 9", Skip), copy, choices and order:
+     0 hook + who are you  1 specialty  2 group (+ SS target)  3 what trips you up  4 minutes (5/10/20)  5 plan (18%)
+     6 first question  7 habit time  8 finish (Start Day 1, confetti, Restart).
+   Owner changes on top of it: PrepNucleus theme colours instead of the prototype's green (prep-ob2.css); the PrepNucleus logo with "NEET PG · NEET SS · USMLE · PLAB · MRCP" under it; the first
+   question is a real bank question from the subject matching the specialty and grade picked (not one fixed oncology
+   question for every PG). The prototype's em-dashes are written as ":" or "·" (house rule: no em-dash in app text).
+   Runs the first time anyone opens PrepNucleus (store without pl.ob2 and with no answers). Flag smd_prep_ob2: default ON;
+   "0" (or ?prepob2=0) brings back the old four-step plan onboarding in prep-plan.js. prep-plan.js forwards data-act
+   "p-o2-*" here and asks back() first. Pure helpers under node. */
 (function (G) {
   "use strict";
   var NODE = typeof module !== "undefined" && module.exports && !(G && G.document);
 
   /* ================= pure ================= */
+  var N = 9;
   var STREAMS = [
-    { id: "mbbs", label: "MBBS student", sub: "Pre-final or final year, building concepts for PG", pg: false },
-    { id: "intern", label: "Intern", sub: "On duty, short on time, aiming for PG", pg: false },
-    { id: "pg", label: "PG resident", sub: "MD, MS or DNB, aiming for a super-specialty", pg: true },
-    { id: "post", label: "Post-PG or practising", sub: "Finished PG: super-specialty, MRCP or staying current", pg: true }
+    { id: "mbbs", v: "MBBS Student", ic: "🎓", label: "MBBS Student", sub: "Prof / Final year / Earlier · Building concepts + PG prep", pg: false },
+    { id: "intern", v: "Intern", ic: "🏥", label: "Intern", sub: "On duty, short on time · NEET PG / INI-CET focused", pg: false },
+    { id: "pg", v: "PG Resident", ic: "🩺", label: "PG Resident: MD / MS / DNB", sub: "In residency · Aiming for SS / FNB next", pg: true },
+    { id: "post", v: "Post-PG / Practising", ic: "👨‍⚕️", label: "Post-PG / Practising Doctor", sub: "Finished PG · SS, fellowship or staying updated", pg: true }
   ];
-  /* Specialty -> the MBBS subject it leans on, and for PGs the NEET-SS group of that degree (prep/ss-groups.json) and the
-     degree's own general SS subject. pgOnly rows are degrees an MBBS student does not lean towards by name. */
+  // The twelve specialties (+ Still exploring before PG). mbbs: the MBBS subject; group: the NEET-SS group of the PG
+  // degree (prep/ss-groups.json); ss: the degree's own general SS subject.
   var SPECS = [
     { id: "medicine", label: "General Medicine", mbbs: "medicine", group: "medical", ss: "ss-general-medicine" },
     { id: "surgery", label: "General Surgery", mbbs: "surgery", group: "surgical", ss: "ss-general-surgery" },
     { id: "paediatrics", label: "Paediatrics", mbbs: "paediatrics", group: "paediatric" },
-    { id: "obg", label: "Obstetrics and Gynaecology", mbbs: "obstetrics-gynaecology", group: "obs-gynae" },
+    { id: "obg", label: "Obstetrics & Gynaecology", mbbs: "obstetrics-gynaecology", group: "obs-gynae" },
     { id: "orthopaedics", label: "Orthopaedics", mbbs: "orthopaedics", group: "orthopaedics" },
     { id: "radiology", label: "Radiology", mbbs: "radiology", group: "radio-diagnosis", ss: "ss-radiology" },
     { id: "anaesthesia", label: "Anaesthesia", mbbs: "anaesthesia", group: "anaesthesiology" },
+    { id: "ophthalmology", label: "Ophthalmology", mbbs: "ophthalmology" },
     { id: "psychiatry", label: "Psychiatry", mbbs: "psychiatry", group: "psychiatry" },
+    { id: "dermatology", label: "Dermatology", mbbs: "dermatology" },
     { id: "ent", label: "ENT", mbbs: "ent", group: "ent" },
-    { id: "respiratory", label: "Respiratory Medicine", mbbs: "medicine", group: "respiratory", pgOnly: true },
-    { id: "pathology", label: "Pathology", mbbs: "pathology", group: "pathology" },
-    { id: "microbiology", label: "Microbiology", mbbs: "microbiology", group: "microbiology" },
-    { id: "pharmacology", label: "Pharmacology", mbbs: "pharmacology", group: "pharmacology" },
-    { id: "ophthalmology", label: "Ophthalmology", mbbs: "ophthalmology", ugOnly: true },
-    { id: "dermatology", label: "Dermatology", mbbs: "dermatology", ugOnly: true },
-    { id: "community", label: "Community Medicine", mbbs: "community-medicine", ugOnly: true },
+    { id: "emergency", label: "Emergency Medicine", mbbs: "medicine", group: "critical-care" },
     { id: "explore", label: "Still exploring", mbbs: null, ugOnly: true }
   ];
-  // Exam groups by stream. id = prep-plan.js EXAM_CHOICES id; intl opens a second row of chips.
-  var UG_EXAMS = [
-    { id: "neet-pg", label: "NEET-PG", sub: "MD, MS and DNB entrance, 19 MBBS subjects" },
-    { id: "ini-cet", label: "INI-CET", sub: "AIIMS, JIPMER, PGIMER and NIMHANS entrance" },
-    { id: "fmge", label: "FMGE", sub: "Screening test for foreign medical graduates" },
-    { id: "intl", label: "International", sub: "USMLE, PLAB, AMC or MCCQE" }
+  // v: the group as the route line and plan title name it. exam: the plan exam (prep-plan.js EXAM_CHOICES id).
+  var PG_GROUPS = [
+    { id: "neet-ss", v: "NEET SS", ic: "🎯", label: "NEET SS", sub: "DM / MCh · PYQ-weighted, your SS group", exam: "neet-ss" },
+    { id: "ini-ss", v: "INI-SS", ic: "🏥", label: "INI-SS", sub: "AIIMS / INI pattern · Concept-heavy", exam: "ini-ss" },
+    { id: "both-ss", v: "Both: NEET SS + INI-SS", ic: "⚖️", label: "Both: NEET SS + INI-SS", sub: "Dual pattern · NEET PYQs + INI concepts", exam: "neet-ss" },
+    { id: "drnb", v: "DrNB / FNB", ic: "📜", label: "DrNB / FNB", sub: "Post-MD super-specialty / fellowship route", exam: "neet-ss" },
+    { id: "upd", v: "Just staying updated", ic: "📚", label: "Just staying updated", sub: "Latest guidelines, no exam pressure", exam: "neet-ss" }
   ];
-  var UG_INTL = [["usmle-step1", "USMLE Step 1"], ["usmle-step2-ck", "USMLE Step 2 CK"], ["plab-1", "PLAB 1"], ["amc-mcq", "AMC MCQ"], ["mccqe-1", "MCCQE Part I"]];
-  var PG_EXAMS = [
-    { id: "neet-ss", label: "NEET-SS", sub: "DM, MCh and DrNB entrance, one group paper" },
-    { id: "ini-ss", label: "INI-SS", sub: "AIIMS, JIPMER and PGIMER, one course" },
-    { id: "intl", label: "MRCP or MRCS", sub: "UK membership exams" },
-    { id: "upd", label: "Staying current", sub: "Your super-specialty subjects, no exam date" }
+  var UG_GROUPS = [
+    { id: "neet-pg", v: "NEET PG", ic: "🎯", label: "NEET PG", sub: "All-India PG entrance · 19 subjects, PYQ-weighted", exam: "neet-pg" },
+    { id: "ini-cet", v: "INI-CET", ic: "🏥", label: "INI-CET", sub: "AIIMS / PGI / JIPMER · Concept & image-heavy", exam: "ini-cet" },
+    { id: "both-pg", v: "Both: NEET PG + INI-CET", ic: "⚖️", label: "Both: NEET PG + INI-CET", sub: "Dual pattern · One plan, both exams", exam: "neet-pg" },
+    { id: "intl", v: "International", ic: "🌍", label: "International: USMLE / PLAB / AMC", sub: "USMLE Step 1 / 2 CK · PLAB · AMC pathways", exam: "usmle-step1" }
   ];
-  var PG_INTL = [["mrcp-part1", "MRCP Part 1"], ["mrcp-part2-written", "MRCP Part 2 Written"], ["mrcs-part-a", "MRCS Part A"]];
-  // What trips you up -> what PrepNucleus already does about it (shown on the plan screen; nothing promised beyond this).
-  var PAINS = [
-    { id: "forget", label: "I forget what I read", fix: "Spaced reviews bring each question back just before you forget it." },
-    { id: "time", label: "No time between duties", fix: "Today's plan fits your minutes: reviews first, then new questions." },
-    { id: "stick", label: "Concepts don't stick", fix: "Every answer explains why, and Learn has short lessons per module." },
-    { id: "pyq", label: "PYQs feel random", fix: "Previous papers sit in Tests, and mocks follow your exam's pattern." },
-    { id: "scope", label: "Too many subjects", fix: "Only the subjects on your paper, weighted to where you are weakest." },
-    { id: "plan", label: "No structured plan", fix: "One plan a day, ticked as you go, with a readiness score out of 100." }
-  ];
-  var MINS = [15, 30, 60];
-  var TIMES = [["07:00", "Before rounds", "7:00 AM"], ["13:30", "After OPD", "1:30 PM"], ["21:00", "After dinner", "9:00 PM"], ["23:00", "Night owl", "11:00 PM"]];
-  var N = 9;
+  // The SS targets per specialty, with the bank subject each maps to (null: no bank subject yet).
+  var TARGET_ID = {
+    "Medical Oncology": "ss-medical-oncology", "Cardiology": "ss-cardiology", "Gastroenterology": "ss-gastroenterology", "Nephrology": "ss-nephrology",
+    "Neurology": "ss-neurology", "Endocrinology": "ss-endocrinology", "Clinical Haematology": "ss-haematology", "Rheumatology": "ss-rheumatology-immunology",
+    "Surgical Oncology": "ss-surgical-oncology", "GI Surgery": null, "Urology": "ss-urology", "Neurosurgery": "ss-neurosurgery",
+    "CTVS": "ss-ctvs", "Plastic Surgery": "ss-plastic-surgery", "Paediatric Surgery": "ss-paediatric-surgery", "Neonatology": "ss-neonatology",
+    "Paediatric Cardiology": "ss-paediatric-cardiology", "Paediatric Neurology": "ss-paediatric-neurology", "Paediatric Critical Care": "ss-paediatric-critical-care",
+    "Gynaecologic Oncology": "ss-gynaecological-oncology", "Reproductive Medicine": "ss-reproductive-medicine", "Fetal Medicine": null
+  };
+  function ssTargets(spec) {
+    if (spec === "medicine") return ["Medical Oncology", "Cardiology", "Gastroenterology", "Nephrology", "Neurology", "Endocrinology", "Clinical Haematology", "Rheumatology"];
+    if (spec === "surgery") return ["Surgical Oncology", "GI Surgery", "Urology", "Neurosurgery", "CTVS", "Plastic Surgery", "Paediatric Surgery"];
+    if (spec === "paediatrics") return ["Neonatology", "Paediatric Cardiology", "Paediatric Neurology", "Paediatric Critical Care"];
+    if (spec === "obg") return ["Gynaecologic Oncology", "Reproductive Medicine", "Fetal Medicine"];
+    return ["Medical Oncology", "Surgical Oncology", "Cardiology", "Neurosurgery", "Urology", "Neonatology"];
+  }
+  var PG_PAINS = ["Guidelines keep changing", "I forget what I read", "No time between duties", "PYQs feel random", "No structured plan"];
+  var UG_PAINS = ["Concepts don't stick", "I forget what I read", "No time with classes / duty", "PYQs feel random", "No structured plan"];
+  var MINS = [5, 10, 20];
+  // [reminder HH:MM, label, the time as "See you X tomorrow" says it]
+  var TIMES = [["07:00", "🌅 Before rounds · 7 AM", "7 AM"], ["13:00", "☕ After OPD · 1 PM", "1 PM"], ["21:00", "🌙 After dinner · 9 PM", "9 PM"], ["23:00", "🌃 Night owl · 11 PM", "11 PM"]];
 
   function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
   function streamOf(id) { return find(STREAMS, id); }
   function isPg(c) { var s = streamOf(c && c.stream); return !!(s && s.pg); }
-  function specsFor(c) { var pg = isPg(c); return SPECS.filter(function (s) { return pg ? !s.ugOnly : !s.pgOnly; }); }
-  function examsFor(c) { return isPg(c) ? PG_EXAMS : UG_EXAMS; }
-  function intlFor(c) { return isPg(c) ? PG_INTL : UG_INTL; }
-  /* The plan exam id the choices resolve to, or null while incomplete. "upd" (staying current) studies the NEET-SS group. */
+  function specsFor(c) { var pg = isPg(c); return SPECS.filter(function (s) { return !(pg && s.ugOnly); }); }
+  function groupsFor(c) { return isPg(c) ? PG_GROUPS : UG_GROUPS; }
+  function groupOf(c) { return find(groupsFor(c), c && c.group); }
+  // The SS target is asked for a PG on a group with "SS" in it (NEET SS, INI-SS, both).
+  function showTarget(c) { var g = groupOf(c); return isPg(c) && !!(g && g.v.indexOf("SS") >= 0); }
+  function painsFor(c) { return isPg(c) ? PG_PAINS : UG_PAINS; }
+  function timeOf(c) { for (var i = 0; i < TIMES.length; i++) if (TIMES[i][1] === (c && c.time)) return TIMES[i]; return null; }
+  // The plan exam id. International: USMLE Step 2 CK for interns, Step 1 otherwise. Skipped: NEET-SS for PGs, NEET-PG.
   function examId(c) {
-    if (!c || !c.group) return null;
-    if (c.group === "intl") return c.intl || null;
-    if (c.group === "upd") return "neet-ss";
-    return c.group;
+    var g = groupOf(c);
+    if (!g) return isPg(c) ? "neet-ss" : "neet-pg";
+    if (g.id === "intl" && c.stream === "intern") return "usmle-step2-ck";
+    return g.exam;
   }
-  // The NEET-SS group of a PG specialty (medical when unknown).
-  function ssGroup(c) { var s = find(SPECS, c && c.spec); return (s && s.group) || "medical"; }
-  /* Super-specialty targets for a PG on NEET-SS or INI-SS: the group's own subjects (Biostatistics and the degree's general
-     subject left out, they are on every paper of the group). groups: prep-ss-groups.js groups. */
-  function targetsFor(c, groups) {
-    var gid = ssGroup(c), g = null, s = find(SPECS, c && c.spec), seen = {}, out = [];
-    (groups || []).forEach(function (x) { if (x.id === gid) g = x; });
-    if (!g) return out;
-    g.subjects.forEach(function (sid) {
-      if (seen[sid] || sid === "ss-biostatistics" || (s && s.ss === sid && g.subjects.length > 2)) return;
-      seen[sid] = 1; out.push(sid);
-    });
-    return out;
+  function targetId(c) { return c && c.target && TARGET_ID.hasOwnProperty(c.target) ? TARGET_ID[c.target] : null; }
+  // The NEET-SS group: the one holding the target's subject, else the specialty's, else medical.
+  function ssGroup(c, groups) {
+    var tid = targetId(c), hit = null;
+    if (tid) (groups || []).forEach(function (g) { if (!hit && (g.subjects || []).indexOf(tid) >= 0) hit = g.id; });
+    if (hit) return hit;
+    var s = find(SPECS, c && c.spec); return (s && s.group) || "medical";
   }
-  // Can the screen's Continue go on?
-  function canNext(step, c, groups) {
-    if (step === 1) return !!c.stream;
-    if (step === 2) return !!c.spec;
-    if (step === 3) {
-      var ex = examId(c); if (!ex) return false;
-      if (ex === "ini-ss") return !!c.target && targetsFor(c, groups).indexOf(c.target) >= 0;
-      return true;
-    }
-    if (step === 4) return !!(c.pain && c.pain.length);
+  // Continue is enabled (Skip always moves on).
+  function canNext(step, c) {
+    if (step === 0) return !!c.stream;
+    if (step === 1) return !!c.spec;
+    if (step === 2) return !!(c.group && (!showTarget(c) || c.target));
+    if (step === 3) return !!(c.pain && c.pain.length);
+    if (step === 6) return c.answered != null;
+    if (step === 7) return !!c.time;
     return true;
   }
-  /* The subjects the LAST question is drawn from, best first: it must match the specialty and the grade (stream + exam).
-     MBBS-level exams: the MBBS subject of the specialty ("Still exploring": Medicine). NEET-SS / INI-SS / staying current:
-     the target, else the degree's general SS subject, else the group's first subject. MRCP: Medicine; MRCS: Surgery. */
+  /* The subjects the first question is drawn from, best first, by specialty and grade. MBBS-level exams: the specialty's
+     MBBS subject, then Medicine. Super-specialty exams: the SS target, the degree's general SS subject, the group's
+     subjects, then the MBBS subject. */
   function questionSubjects(c, groups) {
     var ex = examId(c), s = find(SPECS, c.spec) || {}, out = [];
     var add = function (x) { if (x && out.indexOf(x) < 0) out.push(x); };
     if (ex === "neet-ss" || ex === "ini-ss") {
-      add(c.target); add(s.ss);
-      var g = null; (groups || []).forEach(function (x) { if (x.id === ssGroup(c)) g = x; });
-      if (g) g.subjects.forEach(function (sid) { if (sid !== "ss-biostatistics") add(sid); });
+      add(targetId(c)); add(s.ss);
+      var gid = ssGroup(c, groups);
+      (groups || []).forEach(function (g) { if (g.id === gid) (g.subjects || []).forEach(function (sid) { if (sid !== "ss-biostatistics") add(sid); }); });
+      add(s.mbbs); add("medicine");
       return out;
     }
-    if (ex && ex.indexOf("mrcp") === 0) { add("medicine"); return out; }
-    if (ex === "mrcs-part-a") { add("surgery"); add(s.mbbs); return out; }
     add(s.mbbs); add("medicine");
     return out;
   }
-  // A winnable first question: bank items with an id, 4 options, no figure; easier first (d 1 or 2), stable for a seed.
+  // A winnable first question: id, 4 options, no figure; easier first (d 1 or 2); stable for a seed.
   function pickQuestion(items, seed) {
     var ok = (items || []).filter(function (it) {
       return it && it.id && it.o && it.o.length === 4 && typeof it.a === "number" && !(it.img && it.img.length) && !it._py &&
@@ -137,23 +137,38 @@
     pool.sort(function (a, b) { return a.id < b.id ? -1 : 1; });
     return pool[(seed >>> 0) % pool.length];
   }
-  // Rough day: questions at about a minute each, reviews 30 s.
-  function perDay(min) { return min <= 15 ? "about 12 questions" : min <= 30 ? "about 25 questions" : "about 50 questions or a mini mock"; }
+  function perDay(m) { return m === 5 ? "4 questions + 1 story" : m === 10 ? "8 questions + 1 story" : "16 questions + 2 stories"; }
+  function routeLabel(c) {
+    var s = streamOf(c.stream), sp = find(SPECS, c.spec), g = groupOf(c), out = s ? s.v : "";
+    if (sp) out += " · " + sp.label; if (g) out += " · " + g.v; if (c.target) out += " · " + c.target;
+    return out;
+  }
+  // The Week 1 line. The oncology line only for an oncology target (owner: not oncology for all).
+  function planContent(c) {
+    var sp = find(SPECS, c.spec), tg = c.target ? c.target + " " : "";
+    if (!isPg(c)) return "19-subject foundations in your group's pattern, high-yield PYQs, clinical vignettes and image-based questions: starting with " + (sp && sp.id !== "explore" ? sp.label + "-weighted topics" : "your weakest subjects") + ".";
+    if (c.spec === "surgery") return "Surgical oncology & GI surgery pathways, operative decision-making, " + tg + "SS PYQs and guideline updates: in your group's pattern.";
+    if (/Oncology/.test(c.target || "")) return "Thymoma & NSCLC updates (NCCN v1.2027), " + tg + "story-first revision, high-yield SS PYQs: in your group's pattern.";
+    return (sp ? sp.label + " guideline updates" : "Guideline updates") + ", " + tg + "story-first revision, high-yield SS PYQs: in your group's pattern.";
+  }
+  function planTitle(c) { var g = groupOf(c); return g ? g.v.split(":")[0].split("+")[0].trim() : "Your"; }
   function needs(store) {
     if (!store) return true;
     if (store.pl && store.pl.ob2) return false;
-    var answered = store.mod && Object.keys(store.mod).some(function (k) { return (store.mod[k] && store.mod[k].t) > 0; });
-    return !answered;
+    return !(store.mod && Object.keys(store.mod).some(function (k) { return (store.mod[k] && store.mod[k].t) > 0; }));
   }
-  // Settings for prep-plan.js apply(): exam, NEET-SS group, INI-SS subject, minutes, reminder.
-  function planOf(c) {
-    var ex = examId(c), out = { exam: ex, date: null, min: c.min || 30, rem: c.rem || null };
-    if (ex === "neet-ss") out.group = ssGroup(c);
-    if (ex === "ini-ss") out.subject = c.target;
+  // Settings for prep-plan.js apply().
+  function planOf(c, groups) {
+    var ex = examId(c), t = timeOf(c);
+    var out = { exam: ex, date: null, min: MINS.indexOf(c.mins) >= 0 ? c.mins : 10, rem: t ? t[0] : null };
+    if (ex === "neet-ss") out.group = ssGroup(c, groups);
+    if (ex === "ini-ss") { var s = find(SPECS, c.spec) || {}; out.subject = targetId(c) || s.ss || null; }
     return out;
   }
-  var PURE = { STREAMS: STREAMS, SPECS: SPECS, PAINS: PAINS, MINS: MINS, TIMES: TIMES, isPg: isPg, specsFor: specsFor, examsFor: examsFor, intlFor: intlFor,
-    examId: examId, ssGroup: ssGroup, targetsFor: targetsFor, canNext: canNext, questionSubjects: questionSubjects, pickQuestion: pickQuestion, perDay: perDay, needs: needs, planOf: planOf };
+  var PURE = { N: N, STREAMS: STREAMS, SPECS: SPECS, PG_GROUPS: PG_GROUPS, UG_GROUPS: UG_GROUPS, TARGET_ID: TARGET_ID, MINS: MINS, TIMES: TIMES,
+    PG_PAINS: PG_PAINS, UG_PAINS: UG_PAINS, ssTargets: ssTargets, isPg: isPg, specsFor: specsFor, groupsFor: groupsFor, painsFor: painsFor,
+    showTarget: showTarget, examId: examId, targetId: targetId, ssGroup: ssGroup, canNext: canNext, questionSubjects: questionSubjects,
+    pickQuestion: pickQuestion, perDay: perDay, routeLabel: routeLabel, planContent: planContent, planTitle: planTitle, needs: needs, planOf: planOf };
   if (NODE) { module.exports = PURE; return; }
 
   /* ================= app ================= */
@@ -167,118 +182,124 @@
   var H = null, O = null;
   function groups() { return (G.PREP_SS_GROUPS && G.PREP_SS_GROUPS.groups) || []; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function check() { return '<span class="pl-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'; }
-  function opt(act, v, on, title, sub) {
-    return '<button type="button" class="pl-opt' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-act="' + act + '" data-v="' + esc(v) + '"><span class="pn-rb"><b>' + esc(title) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>" + (on ? check() : '<span class="pl-dot" aria-hidden="true"></span>') + "</button>";
-  }
-  function chip(act, v, on, label, multi) { return '<button type="button" class="pn-chip' + (on ? " on" : "") + '" ' + (multi ? 'aria-pressed="' + on + '"' : 'role="radio" aria-checked="' + on + '"') + ' data-act="' + act + '" data-v="' + esc(v) + '">' + esc(label) + "</button>"; }
   function subjName(sid) { try { var sb = H.subjectById(sid); if (sb) return H.tx(sb.name); } catch (e) {} return sid; }
-  function examLabel(c) {
-    var ex = examId(c); if (!ex) return "";
-    if (c.group === "upd") return "Staying current";
-    var all = UG_EXAMS.concat(PG_EXAMS), x = find(all, ex); if (x) return x.label;
-    var i = UG_INTL.concat(PG_INTL).filter(function (p) { return p[0] === ex; })[0]; return i ? i[1] : ex;
+  function choice(act, v, sel, ic, t, s) {
+    return '<button type="button" class="choice' + (sel ? " sel" : "") + '" role="radio" aria-checked="' + sel + '" data-act="' + act + '" data-v="' + esc(v) + '">' +
+      (ic ? '<span class="ic" aria-hidden="true">' + ic + "</span>" : "") + '<span class="o2-ct"><b' + (ic ? "" : ' class="o2-tb"') + ">" + esc(t) + "</b>" + (s ? '<span class="o2-cs">' + esc(s) + "</span>" : "") +
+      '</span><span class="check" aria-hidden="true">' + (sel ? "✓" : "") + "</span></button>";
   }
-  function route(c) {
-    var s = streamOf(c.stream), sp = find(SPECS, c.spec), parts = [];
-    if (s) parts.push(s.label); if (sp) parts.push(sp.label); if (examId(c)) parts.push(examLabel(c)); if (c.target) parts.push(subjName(c.target));
-    return parts.join(" · ");
-  }
-  function prog() { return '<div class="pn-lsn-prog o2-prog" aria-hidden="true">' + Array.apply(null, Array(N - 1)).map(function (x, i) { return "<i" + (i < O.i ? ' class="on"' : "") + "></i>"; }).join("") + "</div>"; }
-  function nav(label, enabled, act) {
-    return '<div class="pn-navrow pl-obnav o2-nav">' + (O.i > 0 ? '<button type="button" class="pn-btn" data-act="p-o2-back">Back</button>' : "") +
-      '<button type="button" class="pn-btn pri" data-act="' + (act || "p-o2-next") + '"' + (enabled ? "" : " disabled") + ">" + esc(label) + "</button></div>";
-  }
+  function chip(act, v, sel, label, multi) { return '<button type="button" class="chip' + (sel ? " sel" : "") + '" ' + (multi ? 'aria-pressed="' + sel + '"' : 'role="radio" aria-checked="' + sel + '"') + ' data-act="' + act + '" data-v="' + esc(v) + '">' + esc(label) + "</button>"; }
+  function btn(label, enabled, act, id) { return '<button type="button" class="btn"' + (id ? ' id="' + id + '"' : "") + ' data-act="' + (act || "p-o2-next") + '"' + (enabled ? "" : " disabled") + ">" + label + "</button>"; }
   function page(body, focus) {
-    H.paint('<div class="pn-sky" aria-hidden="true"></div>' + H.bar("PrepNucleus", O.i > 0 && O.i < N ? "Step " + O.i + " of " + (N - 1) : "", "close") + (O.i > 0 ? prog() : "") +
-      '<div class="pn-body pl-ob o2-body o2-s' + O.i + '">' + body + "</div>", focus || "#o2Q");
+    var i = O.i;
+    H.paint('<div class="o2-head progress-head"><button type="button" class="back" data-act="p-o2-back" aria-label="Back"' + (i === 0 ? ' style="opacity:.35"' : "") + '>‹</button>' +
+      '<div class="track" role="progressbar" aria-valuemin="1" aria-valuemax="' + N + '" aria-valuenow="' + (i + 1) + '" aria-label="Setup progress"><div class="fill" style="width:' + ((i + 1) / N * 100) + '%"></div></div><div class="stepcount">' + (i + 1) + " / " + N + "</div>" +
+      '<button type="button" class="skip" data-act="p-o2-skip"' + (i === N - 1 ? ' style="visibility:hidden"' : "") + ">Skip</button></div>" +
+      '<div class="pn-body o2-app"><div class="screen-body o2-s' + i + '">' + body + "</div></div>" +
+      '<div class="confetti" id="o2Confetti" aria-hidden="true"></div>', focus || "#o2Q");
   }
-  function head(kick, title, sub) { return (kick ? '<p class="o2-kick">' + esc(kick) + "</p>" : "") + '<h2 class="pl-q" id="o2Q" tabindex="-1">' + title + "</h2>" + (sub ? '<p class="pn-mut">' + sub + "</p>" : ""); }
+  function h2(html, cls) { return '<h2 id="o2Q" tabindex="-1"' + (cls ? ' class="' + cls + '"' : "") + ">" + html + "</h2>"; }
 
   function render() {
-    var c = O.c, i = O.i, gs = groups();
+    var c = O.c, i = O.i, st = streamOf(c.stream);
     if (i === 0) return page(
-      '<div class="o2-hero"><img class="o2-logo o2-lg-l" src="/prep/art/logo-ob-light-240.webp" alt="" width="120" height="120" decoding="async"><img class="o2-logo o2-lg-d" src="/prep/art/logo-ob-dark-240.webp" alt="" width="120" height="120" decoding="async">' +
-      '<p class="o2-brand">PrepNucleus</p><p class="o2-tag">NEET-PG · NEET-SS · USMLE · PLAB · MRCP</p></div>' +
-      head("", "Your exam,<br><em>a little every day.</em>", "Tell us who you are first. Then we build the plan for <b>your</b> specialty and <b>your</b> exam, and end with one question from it.") +
-      nav("Build my plan", true) + '<p class="o2-micro">About a minute · Tap only · Change anything later in Settings</p>');
-    if (i === 1) return page(head("Who are you?", "First, <em>who are you?</em>", "This routes everything after it: no MBBS plan for a PG, no PG plan for an intern.") +
-      '<div class="pl-opts" role="radiogroup" aria-label="Who are you">' + STREAMS.map(function (s) { return opt("p-o2-stream", s.id, c.stream === s.id, s.label, s.sub); }).join("") + "</div>" + nav("Continue", canNext(1, c, gs)));
+      '<div class="app-lockup"><img class="o2-lg o2-lg-l" src="/prep/art/logo-ob-light-240.webp" alt="" width="38" height="38"><img class="o2-lg o2-lg-d" src="/prep/art/logo-ob-dark-240.webp" alt="" width="38" height="38"><div><b>PrepNucleus</b><span>NEET PG · NEET SS · USMLE · PLAB · MRCP</span></div></div>' +
+      h2("Your seat,<br><em>in 10 min a day.</em>") +
+      '<p class="sub">MBBS, Intern or PG: PrepNucleus has a stream for each of you. Tell us who you are first, and we\'ll build the plan for <b>your</b> specialty and <b>your</b> group. Not a generic one.</p>' +
+      '<img class="mascot" src="/prep/art/ob-mascot-336.webp" alt="PrepNucleus mascot: a friendly young doctor waving with a textbook" width="160" height="160">' +
+      '<div class="social"><div class="avatars" aria-hidden="true"><i style="background:#0f3460">AK</i><i style="background:#334155">RS</i><i style="background:#B7791F">PM</i></div>' +
+      '<blockquote><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><br>“First prep app I actually open after a duty day. Ten minutes, then I\'m done.”<br><b>Dr Ananya K., MD · Trivandrum · 47-day streak</b></blockquote></div>' +
+      '<p class="sub" style="margin-top:16px"><b>First: who are you?</b></p>' +
+      '<div class="choices" role="radiogroup" aria-label="Who are you">' + STREAMS.map(function (s) { return choice("p-o2-stream", s.id, c.stream === s.id, s.ic, s.label, s.sub); }).join("") + "</div>" +
+      '<div class="cta" data-key="o2-cta">' + btn("Continue →", canNext(0, c)) + '<p class="micro">' + (st ? "You're in the " + esc(st.v) + " stream. Next: your specialty." : "Pick one: you can change it later") + "</p></div>");
+    if (i === 1) {
+      var early = !isPg(c), sp = find(SPECS, c.spec);
+      return page('<span class="kicker">Step 2 · Your specialty</span>' + h2(early ? "Which specialty are you<br><em>leaning towards?</em>" : "What's your<br><em>PG specialty?</em>") +
+        '<p class="sub">' + (early ? "No commitment: this just weights your subjects and stories. Not sure yet is a valid answer." : "We'll tune every question, story and guideline update to this specialty.") + "</p>" +
+        '<div class="chips" role="radiogroup" aria-label="Specialty">' + specsFor(c).map(function (s) { return chip("p-o2-spec", s.id, c.spec === s.id, s.label); }).join("") + "</div>" +
+        (sp ? '<div class="note"><b>' + esc(sp.label) + ".</b> " + (early ? "Weighted in from Week 1: change it anytime." : "Locked as your stream's specialty. Next: your exam group.") + "</div>" : "") +
+        '<div class="cta" data-key="o2-cta">' + btn("Continue →", canNext(1, c)) + '<p class="micro">One specialty = a sharper plan</p></div>');
+    }
     if (i === 2) {
-      var pg = isPg(c);
-      return page(head("Your specialty", pg ? "Your <em>PG specialty?</em>" : "Which specialty are you <em>leaning towards?</em>",
-        pg ? "Your super-specialty paper and your first question follow it." : "No commitment. It weights your subjects and picks your first question.") +
-        '<div class="pn-wrap o2-chips" role="radiogroup" aria-label="Specialty">' + specsFor(c).map(function (s) { return chip("p-o2-spec", s.id, c.spec === s.id, s.label); }).join("") + "</div>" + nav("Continue", canNext(2, c, gs)));
+      var tg = showTarget(c);
+      return page('<span class="kicker">Step 3 · Your group</span>' + h2("Now,<br><em>which group?</em>") +
+        '<p class="sub">' + (isPg(c) ? "SS, INI-SS, both, FNB: whatever yours is. Pattern changes the plan: INI rewards concepts, NEET rewards PYQs." : "PG, INI-CET, both, or international: whatever yours is. Pattern changes the plan, not just the label.") + "</p>" +
+        '<div class="choices" role="radiogroup" aria-label="Exam group">' + groupsFor(c).map(function (g) { return choice("p-o2-group", g.id, c.group === g.id, g.ic, g.label, g.sub); }).join("") + "</div>" +
+        (tg ? '<p class="sub" style="margin-top:16px"><b>Your SS target?</b> Tap one: this is your DM / MCh aim.</p><div class="chips" style="margin-top:10px" role="radiogroup" aria-label="SS target">' +
+          ssTargets(c.spec).map(function (t) { return chip("p-o2-target", t, c.target === t, t); }).join("") + "</div>" : "") +
+        '<div class="cta" data-key="o2-cta">' + btn("Continue →", canNext(2, c)) + '<p class="micro">' + (c.group ? esc(routeLabel(c)) : "Pick your group: SS, INI, whatever it is") + "</p></div>");
     }
-    if (i === 3) {
-      var ex = examsFor(c), showT = isPg(c) && (c.group === "neet-ss" || c.group === "ini-ss" || c.group === "upd"), ts = showT ? targetsFor(c, gs).filter(function (sid) { try { return !!H.subjectById(sid); } catch (e) { return false; } }) : [];
-      var intl = c.group === "intl" ? '<div class="pn-wrap o2-chips o2-sub" role="radiogroup" aria-label="Which exam">' + intlFor(c).map(function (p) { return chip("p-o2-intl", p[0], c.intl === p[0], p[1]); }).join("") + "</div>" : "";
-      var tgt = showT && ts.length ? '<p class="o2-ask"><b>Your super-specialty?</b> ' + (c.group === "ini-ss" ? "INI-SS is set per course." : "Optional: it picks your first question.") + "</p>" +
-        '<div class="pn-wrap o2-chips o2-sub" role="radiogroup" aria-label="Super-specialty">' + ts.map(function (sid) { return chip("p-o2-target", sid, c.target === sid, subjName(sid)); }).join("") + "</div>" : "";
-      return page(head("Your exam", "Now, <em>which exam?</em>", isPg(c) ? "NEET-SS papers go by your degree's group; INI-SS by the course." : "The pattern changes the plan: subjects, mocks and marking.") +
-        '<div class="pl-opts" role="radiogroup" aria-label="Exam">' + ex.map(function (e) { return opt("p-o2-group", e.id, c.group === e.id, e.label, e.sub); }).join("") + "</div>" + intl + tgt +
-        nav("Continue", canNext(3, c, gs)) + (examId(c) ? '<p class="o2-micro">' + esc(route(c)) + "</p>" : ""));
-    }
-    if (i === 4) {
-      var pk = c.pain || [], first = find(PAINS, pk[0]);
-      return page(head("Honest moment", "What trips you up <em>the most?</em>", "Tap all that apply. Your plan screen shows what PrepNucleus does about each.") +
-        '<div class="pn-wrap o2-chips">' + PAINS.map(function (p) { return chip("p-o2-pain", p.id, pk.indexOf(p.id) >= 0, p.label, true); }).join("") + "</div>" +
-        '<p class="o2-note">' + (first ? "<b>Heard.</b> " + esc(first.fix) : "Most people pick two or three.") + "</p>" + nav("That's me", canNext(4, c, gs)));
-    }
-    if (i === 5) return page(head("Keep it doable", "How much can you <em>really do daily?</em>", "Honest beats heroic. A plan you finish daily beats one you drop by Thursday.") +
-      '<div class="o2-time" role="radiogroup" aria-label="Minutes a day">' + MINS.map(function (m) {
-        var on = c.min === m;
-        return '<button type="button" class="o2-tc' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-act="p-o2-min" data-v="' + m + '"><b>' + m + "</b><span>min a day</span>" + (m === 30 ? '<em class="o2-tag2">Recommended</em>' : "") + "</button>";
-      }).join("") + "</div>" + '<p class="o2-note">At <b>' + c.min + " minutes</b> that is " + perDay(c.min) + " a day.</p>" + nav("Lock " + c.min + " minutes", true));
-    if (i === 6) {
-      var fixes = (c.pain || []).map(function (id) { return find(PAINS, id); }).filter(Boolean);
-      var days = ["M", "T", "W", "T", "F", "S", "S"], wd = (new Date().getDay() + 6) % 7;
-      return page(head("Your plan", esc(examLabel(c)) + " plan, <em>ready.</em>", esc(route(c)) + " · " + c.min + " min a day.") +
-        '<section class="o2-plan"><h3>What happens every day</h3><ul>' + fixes.map(function (f) { return "<li><b>" + esc(f.label) + ".</b> " + esc(f.fix) + "</li>"; }).join("") + "</ul>" +
-        '<div class="o2-week" aria-hidden="true">' + days.map(function (d, k) { return '<span class="' + (k === wd ? "td" : "") + '">' + d + "</span>"; }).join("") + "</div>" +
-        '<p class="o2-pl-f">Day 1 is today. Two steps left: a reminder time, then your first question.</p></section>' + nav("Set my reminder", true));
-    }
-    if (i === 7) return page(head("Make it a habit", "When will your <em>" + c.min + " minutes</em> happen?", "Tie it to a moment you already have. One reminder a day at that time, nothing else.") +
-      '<div class="pl-opts" role="radiogroup" aria-label="Reminder time">' + TIMES.map(function (t) { return opt("p-o2-rem", t[0], c.rem === t[0], t[1], t[2]); }).join("") + opt("p-o2-rem", "none", c.rem === null && O.remPicked, "No reminder", "") + "</div>" +
-      nav("My first question", !!(c.rem || O.remPicked)));
-    if (i === 8) return question();
+    if (i === 3) return page('<span class="kicker">Step 4 · Honest moment</span>' + h2("What trips you up<br><em>the most?</em>") +
+      '<p class="sub">Tap all that apply. Your plan will attack these first: not generic chapters.</p>' +
+      '<div class="chips">' + painsFor(c).map(function (p) { return chip("p-o2-pain", p, c.pain.indexOf(p) >= 0, p, true); }).join("") + "</div>" +
+      '<div class="note">' + (c.pain.length ? "<b>Heard.</b> Your Week 1 will start with " + esc(c.pain[0].toLowerCase()) + ": fixed first." : "Most learners pick 2–3. It helps us prioritise Week 1.") + "</div>" +
+      '<div class="cta" data-key="o2-cta">' + btn("That's me: continue →", canNext(3, c)) + "</div>");
+    if (i === 4) return page('<span class="kicker">Step 5 · Keep it doable</span>' + h2("How much can you<br><em>really do daily?</em>") +
+      '<p class="sub">Be honest, not heroic. A plan you finish daily beats a plan you quit on Day 3.</p>' +
+      '<div class="timegrid" role="radiogroup" aria-label="Minutes a day">' + MINS.map(function (m) {
+        return '<button type="button" class="timecard' + (c.mins === m ? " sel" : "") + '" role="radio" aria-checked="' + (c.mins === m) + '" data-act="p-o2-min" data-v="' + m + '"><b>' + m + "</b><span>min / day</span>" + (m === 10 ? '<span class="tag">Most popular</span>' : "") + "</button>";
+      }).join("") + "</div>" +
+      '<p class="note-line">At <b>' + c.mins + " min/day</b> that's about <b>" + perDay(c.mins) + "</b>, and roughly <b>" + (c.mins * 30) + " minutes</b> this month.</p>" +
+      '<div class="cta" data-key="o2-cta">' + btn("Lock my " + c.mins + "-minute goal →", true) + '<p class="micro">You can change this anytime in Settings</p></div>');
+    if (i === 5) return page('<span class="kicker">Step 6 · Your plan</span>' + h2(esc(planTitle(c)) + " plan,<br><em>ready.</em>") +
+      '<p class="sub">' + esc(routeLabel(c)) + " · " + c.mins + " min/day. Built from your stream, specialty and group: not a template.</p>" +
+      '<div class="plan"><h4>Week 1: Foundations that score</h4><p>' + (c.pain[0] ? "Starting with: " + esc(c.pain[0]) + " · " : "") + esc(planContent(c)) + '</p><div class="planbar"><i></i></div><p class="plan-done">18% already done: you just built this plan ✓</p></div>' +
+      '<div class="week" aria-hidden="true">' + ["M", "T", "W", "T", "F", "S", "S"].map(function (d, k) { return '<div class="day' + (k === 0 ? " today" : "") + '"><i>' + (k === 0 ? "1" : "") + "</i>" + d + "</div>"; }).join("") + "</div>" +
+      '<div class="cta" data-key="o2-cta">' + btn("Try my first question →", true) + '<p class="micro">30 seconds · From your group · See how PrepNucleus teaches</p></div>');
+    if (i === 6) return question();
+    if (i === 7) return page('<span class="kicker">Final step · Make it a habit</span>' + h2("When will your<br><em>" + c.mins + " minutes happen?</em>") +
+      '<p class="sub">Anchor it to a moment you already have. We\'ll nudge you only then: never spam.</p>' +
+      '<div class="choices" role="radiogroup" aria-label="Reminder time">' + TIMES.map(function (x) { return choice("p-o2-time", x[1], c.time === x[1], "", x[1], ""); }).join("") + "</div>" +
+      '<div class="cta" data-key="o2-cta">' + btn(c.time ? "See my Day 1 →" : "Pick a time to finish", canNext(7, c)) + '<p class="micro">Notification is optional: Skip anytime</p></div>');
+    var t = timeOf(c);
+    return page('<span class="kicker">You\'re in</span>' + h2("Day 1 done.<br><em>See you tomorrow.</em>") +
+      '<p class="sub">Your plan, streak and first win are saved.</p>' +
+      '<div class="streak"><b>🔥 1</b><div><b class="o2-sb">Day 1 done. See you ' + (t ? esc(t[2]) : "tomorrow") + '.</b><div class="streak-sub">' + esc(routeLabel(c)) + " · " + c.mins + " min/day" + (c.answered ? " · First question correct ✓" : "") + "</div></div></div>" +
+      '<div class="note"><b>Your plan:</b> ' + esc(planContent(c)) + "</div>" +
+      '<div class="cta" data-key="o2-cta">' + btn(O.done ? "You're in ✓: see you tomorrow" : "Start Day 1: I'm in ✓", !O.done, "p-o2-start", "o2Finish") +
+      '<button type="button" class="btn secondary" data-act="p-o2-restart">↺ Restart: try another stream</button><p class="micro">PrepNucleus · Stream → Specialty → Group</p></div>');
   }
 
-  /* ---------- the last screen: one real question from their specialty and exam ---------- */
+  /* ---------- the first question: a real one from their specialty and grade ---------- */
   function question() {
-    var c = O.c, Q = O.q;
-    if (!Q || Q.loading) return page(head("Your first question", "Finding a question from <em>" + esc(Q && Q.subjName || "your subjects") + "</em>…", "") + '<p class="pn-load" role="status">Loading…</p>' + nav("Loading…", false));
-    if (!Q.it) return page(head("Day 1", "Your plan is <em>saved.</em>", "Your first question needs a connection. It will be waiting in Today's plan.") + nav("Open PrepNucleus", true, "p-o2-done"));
-    var it = Q.it, ans = Q.ans, done = ans != null;
+    var c = O.c, Q = O.q, g = groupOf(c);
+    var kick = '<span class="kicker">Step 7 · Your first win · ' + esc(g ? g.v : "Your group") + "</span>";
+    if (!Q || Q.loading) return page(kick + h2("Finding a question from <em>" + esc((Q && Q.subjName) || "your subjects") + "</em>…", "q-head") + '<p class="sub" role="status">Loading…</p><div class="cta">' + btn("Answer to continue", false) + "</div>");
+    if (!Q.it) return page(kick + h2("Your first question <em>needs a connection.</em>", "q-head") + '<p class="sub">It will be waiting in Today\'s plan. Your plan is saved.</p><div class="cta">' + btn("Finish setup →", true) + "</div>");
+    var it = Q.it, done = c.answered != null;
     var opts = it.o.map(function (o, k) {
-      var cls = done ? (k === it.a ? " ok" : k === ans ? " bad" : "") : "";
-      return '<li><button type="button" class="o2-qo' + cls + '" data-act="p-o2-ans" data-v="' + k + '"' + (done ? ' aria-disabled="true"' : "") + '><span class="o2-ql">' + "ABCD".charAt(k) + "</span><span>" + esc(o) + "</span></button></li>";
+      var ok = done && k === it.a;
+      return '<button type="button" class="qopt' + (ok ? " correct" : "") + '" data-act="p-o2-ans" data-v="' + k + '"' + (done ? ' aria-disabled="true"' : "") + ">" + "ABCD".charAt(k) + ". " + esc(o) + (ok ? " ✓" : "") + "</button>";
     }).join("");
-    var exp = String(it.exp || "").replace(/<[^>]+>/g, " ").replace(/\[\[|\]\]/g, "").replace(/\s+/g, " ").trim();
+    var exp = String(it.exp || "").replace(/<[^>]+>/g, " ").replace(/\[\[|\]\]/g, "").replace(/\u2014/g, ":").replace(/\s+/g, " ").trim();
     if (exp.length > 520) exp = exp.slice(0, 520).replace(/\s+\S*$/, "") + "…";
-    var fb = done ? '<div class="o2-fb ' + (ans === it.a ? "ok" : "no") + '" role="status"><b>' + (ans === it.a ? "Correct." : "Not this time. The answer is " + "ABCD".charAt(it.a) + ".") + "</b> " + esc(exp) + "</div>" +
-      '<div class="o2-day1"><b class="o2-flame" aria-hidden="true">1</b><div><b>Day 1 done.</b><span>' + (c.rem ? "See you at " + esc((find(TIMES.map(function (t) { return { id: t[0], l: t[2] }; }), c.rem) || {}).l || c.rem) + " tomorrow." : "Come back tomorrow to keep it going.") + "</span></div></div>" : "";
-    page('<p class="o2-kick">Your first question · ' + esc(Q.subjName) + " · " + esc(examLabel(c)) + "</p>" +
-      '<h2 class="pl-q o2-qq" id="o2Q" tabindex="-1">' + esc(it.q) + '</h2><ol class="o2-qos" type="A">' + opts + "</ol>" + fb +
-      (done ? nav("Open PrepNucleus", true, "p-o2-done") : '<p class="o2-micro">Pick one. It counts towards your readiness score.</p>'), done ? ".o2-fb" : "#o2Q");
+    page(kick + h2(esc(it.q), "q-head") + '<div class="qopts" data-key="o2-qopts">' + opts + "</div>" +
+      '<div data-key="o2-explain" class="explain' + (done ? " show" : "") + '" role="status">' + (done ? "<b>" + (c.answered ? "🎉 Correct: " : "Not quite: ") + "it's " + "ABCD".charAt(it.a) + ".</b> " + esc(exp) + ' <span class="o2-from">From ' + esc(Q.subjName) + "</span>" : "") + "</div>" +
+      (done ? '<div class="streak" data-key="o2-streak"><b>🔥 1</b><div><b class="o2-sb">Day 1 streak started</b><div class="streak-sub">One question down, from your own group. That feeling? That\'s the whole app.</div></div></div>' : "") +
+      '<div class="cta" data-key="o2-cta">' + btn(done ? "Finish setup →" : "Answer to continue", done) + "</div>", done ? ".explain" : "#o2Q");
   }
   function loadQuestion() {
     var c = O.c, subs = questionSubjects(c, groups()).filter(function (sid) { try { return !!H.subjectById(sid); } catch (e) { return false; } });
-    var ex = examId(c), seed = Math.floor(Math.random() * 1e9), hid = {}; try { hid = H.hidden(); } catch (e) {}
-    try { ex = H.exam().id; } catch (e) {} // the exam tab (neet-pg for INI-CET) is what bank counts and pools go by
-    O.q = { loading: true, subjName: subs[0] ? subjName(subs[0]) : "" };
-    if (!subs.length) { O.q = { it: null, ans: null, subjName: "" }; return render(); }
+    var ex = "", seed = Math.floor(Math.random() * 1e9), hid = {};
+    try { hid = H.hidden(); } catch (e) {}
+    try { ex = H.exam().id; } catch (e) {} // the exam tab: what bank counts and pools go by
+    if (!subs.length) { O.q = { it: null, subjName: "" }; return render(); }
+    O.q = { loading: true, subjName: subjName(subs[0]) };
     render();
     var tryAt = function (k) {
-      if (k >= subs.length || k >= 3) return Promise.resolve(null);
+      if (k >= subs.length || k >= 4) return Promise.resolve(null);
       var sid = subs[k];
       return H.loadIndex(sid).then(function (ix) {
-        var mods = ((ix || {}).topics || []).filter(function (t) { var n = 0; try { n = H.countFor(t, ex); } catch (e) { n = t.count || 0; } return t.group !== "mixed" && n > 0; });
+        var topics = ((ix || {}).topics || []).filter(function (t) { return t.group !== "mixed" && (t.count || 0) > 0; });
+        var mine = topics.filter(function (t) { try { return H.countFor(t, ex) > 0; } catch (e) { return true; } });
+        var mods = mine.length ? mine : topics;
         if (!mods.length) return tryAt(k + 1);
         var m = mods[seed % mods.length];
         return H.loadModule(sid, m.id).then(function (items) {
-          var pool = items || []; try { pool = H.poolFor(pool, ex, hid); } catch (e) {}
-          var it = pickQuestion(pool, seed);
+          var pool = items || [], p2 = pool;
+          try { p2 = H.poolFor(pool, ex, hid); } catch (e) {}
+          if (!p2 || !p2.length) { try { p2 = H.pool(pool); } catch (e) { p2 = pool; } }
+          var it = pickQuestion(p2, seed);
           if (!it) return tryAt(k + 1);
           if (!it._s) it._s = sid; if (!it._m) it._m = m.id;
           return { it: it, sid: sid };
@@ -286,81 +307,78 @@
       }, function () { return tryAt(k + 1); }).then(null, function () { return tryAt(k + 1); });
     };
     tryAt(0).then(function (r) {
-      if (!O || O.i !== 8) return;
+      if (!O || O.i !== 6) return;
       O.q = { it: r ? r.it : null, ans: null, subjName: r ? subjName(r.sid) : "" };
       render();
     });
   }
 
   /* ---------- state, save, events ---------- */
-  function start(h) {
-    H = h;
-    var s = {}; try { s = H.store() || {}; } catch (e) {}
-    var pl = s.pl || {}, c = { stream: null, spec: null, group: null, intl: null, target: null, pain: [], min: 30, rem: null };
-    // An older plan (or the app's own onboarding) already chose an exam: start from it.
-    if (pl.exam) {
-      if (pl.exam === "neet-ss" || pl.exam === "ini-ss") { c.stream = "pg"; c.group = pl.exam; if (pl.subject) c.target = pl.subject; }
-      else if (find(UG_EXAMS, pl.exam)) { c.group = pl.exam; }
-      else if (UG_INTL.some(function (p) { return p[0] === pl.exam; })) { c.group = "intl"; c.intl = pl.exam; }
-      else if (PG_INTL.some(function (p) { return p[0] === pl.exam; })) { c.stream = "pg"; c.group = "intl"; c.intl = pl.exam; }
-      if (MINS.indexOf(pl.min) >= 0) c.min = pl.min;
-      if (pl.rem) c.rem = pl.rem;
-    }
-    O = { i: 0, c: c, q: null, remPicked: !!pl.rem };
-  }
+  function fresh() { return { stream: "", spec: "", group: "", target: "", pain: [], mins: 10, answered: null, time: "" }; }
+  function start(h) { H = h; O = { i: 0, c: fresh(), q: null, done: false }; }
   function open(h) { if (!O) start(h); else H = h; render(); return true; }
   function save() {
     var c = O.c;
-    if (G.PREP_PLAN && G.PREP_PLAN.applyPlan) G.PREP_PLAN.applyPlan(planOf(c));
+    if (G.PREP_PLAN && G.PREP_PLAN.applyPlan) G.PREP_PLAN.applyPlan(planOf(c, groups()));
     var s = H.store(); s.pl = s.pl || {};
-    s.pl.ob = 1; s.pl.ob2 = 1; s.pl.stream = c.stream; s.pl.spec = c.spec; s.pl.pain = (c.pain || []).slice(0, 6);
-    if (c.target) s.pl.target = c.target; else delete s.pl.target;
-    if (c.group === "upd") s.pl.upd = 1; else delete s.pl.upd;
+    s.pl.ob = 1; s.pl.ob2 = 1;
+    ["stream", "spec", "group", "target"].forEach(function (k) { if (c[k]) s.pl[k === "group" ? "grp" : k] = c[k]; else delete s.pl[k === "group" ? "grp" : k]; });
+    s.pl.pain = c.pain.slice(0, 6);
     H.save();
   }
-  function go(n) { O.i = n; if (H.nav) H.nav(1); render(); if (n === 8 && !O.q) loadQuestion(); }
-  function finish() {
-    O = null;
-    var stk = H.stack(); stk.length = 0; stk.push(H.home); H.home();
+  function go(n) {
+    O.i = n; if (H.nav) H.nav(1);
+    if (n === 6 && !O.q) { save(); return loadQuestion(); }
+    render();
+  }
+  function finish() { O = null; var stk = H.stack(); stk.length = 0; stk.push(H.home); H.home(); }
+  function confetti() {
+    var c = H.root && H.root().querySelector("#o2Confetti"); if (!c) return;
+    try { if (G.matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+    var cols = ["#0f3460", "#efc07b", "#f6d7a6", "#29375e", "#e2a957"]; /* PrepNucleus prussian and amber */ c.innerHTML = ""; c.className = "confetti show";
+    for (var i = 0; i < 36; i++) { var s = G.document.createElement("i"); s.style.left = (Math.random() * 100) + "%"; s.style.background = cols[i % cols.length]; s.style.animationDelay = (Math.random() * 0.4) + "s"; c.appendChild(s); }
   }
   function act(a, b, h) {
     H = h || H;
     if (!O) return false;
-    var v = b && b.getAttribute("data-v"), c = O.c, gs = groups();
-    if (a === "p-o2-stream") { if (c.stream !== v) { var wasPg = isPg(c); c.stream = v; if (isPg(c) !== wasPg) { c.spec = null; c.group = null; c.intl = null; c.target = null; } } }
-    else if (a === "p-o2-spec") { if (c.spec !== v) { c.spec = v; c.target = null; } }
-    else if (a === "p-o2-group") { c.group = v; if (v !== "intl") c.intl = null; if (targetsFor(c, gs).indexOf(c.target) < 0) c.target = null; }
-    else if (a === "p-o2-intl") c.intl = v;
-    else if (a === "p-o2-target") c.target = c.target === v && c.group !== "ini-ss" ? null : v;
+    var v = b && b.getAttribute("data-v"), c = O.c;
+    if (a === "p-o2-stream") { c.stream = v; c.group = ""; c.target = ""; if (isPg(c) && c.spec === "explore") c.spec = ""; }
+    else if (a === "p-o2-spec") { c.spec = v; if (ssTargets(v).indexOf(c.target) < 0) c.target = ""; }
+    else if (a === "p-o2-group") { c.group = v; if (!showTarget(c)) c.target = ""; }
+    else if (a === "p-o2-target") c.target = v;
     else if (a === "p-o2-pain") { var k = c.pain.indexOf(v); if (k >= 0) c.pain.splice(k, 1); else c.pain.push(v); }
-    else if (a === "p-o2-min") c.min = Number(v) || 30;
-    else if (a === "p-o2-rem") { c.rem = v === "none" ? null : v; O.remPicked = true; }
-    else if (a === "p-o2-next") {
-      if (!canNext(O.i, c, gs)) return true;
+    else if (a === "p-o2-min") c.mins = Number(v) || 10;
+    else if (a === "p-o2-time") c.time = v;
+    else if (a === "p-o2-next" || a === "p-o2-skip") {
+      if (O.i >= N - 1 || (a === "p-o2-next" && !canNext(O.i, c))) return true;
       try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e) {}
-      if (O.i === 7) { save(); return go(8), true; }
-      return go(O.i + 1), true;
+      go(O.i + 1); return true;
     }
-    else if (a === "p-o2-back") return back(), true;
+    else if (a === "p-o2-back") { if (!back()) { try { G.PREP.close(); } catch (e) {} } return true; }
     else if (a === "p-o2-ans") {
-      var Q = O.q; if (!Q || !Q.it || Q.ans != null) return true;
-      Q.ans = Number(v);
+      var Q = O.q; if (!Q || !Q.it || c.answered != null) return true;
+      Q.ans = Number(v); c.answered = Q.ans === Q.it.a;
       try { H.record(Q.it, Q.ans); H.save(); } catch (e) {}
-      try { if (G.SMD_HAPTICS) (Q.ans === Q.it.a ? G.SMD_HAPTICS.success || G.SMD_HAPTICS.medium : G.SMD_HAPTICS.light)(); } catch (e) {}
+      try { if (G.SMD_HAPTICS) (c.answered ? (G.SMD_HAPTICS.success || G.SMD_HAPTICS.medium) : G.SMD_HAPTICS.light)(); } catch (e) {}
       render(); return true;
     }
-    else if (a === "p-o2-done") { finish(); return true; }
+    else if (a === "p-o2-start") {
+      if (O.done) return true;
+      O.done = true; save(); render(); confetti();
+      try { G.SMD_HAPTICS && (G.SMD_HAPTICS.success || G.SMD_HAPTICS.medium)(); } catch (e) {}
+      G.setTimeout(function () { if (O && O.done) finish(); }, 1600);
+      return true;
+    }
+    else if (a === "p-o2-restart") { O.c = fresh(); O.q = null; O.i = 0; O.done = false; if (H.nav) H.nav(-1); render(); return true; }
     else return false;
-    var y = 0, sc = H.root && H.root(); try { y = sc ? (sc.querySelector(".pn-body") || {}).scrollTop || 0 : 0; } catch (e) {}
-    render();
-    try { var bd = H.root().querySelector(".pn-body"); if (bd) bd.scrollTop = y; var f = H.root().querySelector('[data-act="' + a + '"][data-v="' + v + '"]'); if (f) f.focus(); } catch (e) {}
+    render(); // patched in place: the tapped control stays the same node and keeps focus
     return true;
   }
-  // Back inside the flow; false on the first screen (prep.js then closes PrepNucleus). The question screen goes back to the
-  // reminder; the plan stays saved.
+  // Back inside the flow; false on the first screen (PrepNucleus then closes). Leaving the question drops it.
   function back() {
     if (!O || O.i === 0) return false;
-    O.i--; if (O.i < 8) O.q = null; if (H.nav) H.nav(-1); render(); return true;
+    if (O.done) return true;
+    O.i--; if (O.i < 6) { O.q = null; O.c.answered = null; } if (H.nav) H.nav(-1); render(); return true;
   }
   function active() { return !!O; }
   function leave() { O = null; }

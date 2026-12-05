@@ -5,13 +5,16 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
-## 2026-12-05 · PrepNucleus first open asks who you are first and ends on one question from your own subject
-**Decision.** New `prep-ob2.js` replaces the four-step plan onboarding on the first PrepNucleus open: stream, specialty,
-exam (+ super-specialty), pains, minutes, plan, reminder, then a real bank question from the subject that matches the
-specialty and grade. PrepNucleus logo, not StewardMD's. Details in [[modules/PrepNucleus]].
-**Why.** Owner's prototype and "question at last as per speciality and grade they chose, not oncology question for all".
-**Trade-off.** The prototype's testimonials, "18% done" and "Most popular" are left out (not real). Minutes stay on the
-planner's scale (15/30/60, not 5/10/20). The question needs the subject's bank file; offline it says so.
+## 2026-12-05 · PrepNucleus first open is the owner's mobile prototype, in PrepNucleus colours
+**Decision.** New `prep-ob2.js` replaces the four-step plan onboarding on the first PrepNucleus open, built screen for
+screen from the owner's mobile prototype (hook + who are you, specialty, group + SS target, pains, 5/10/20 minutes, plan
+with 18%, first question, habit time, finish; Skip on every screen but the last), with the PrepNucleus logo and theme
+colours. The first question is a real bank question from the subject matching the specialty and grade. Details in
+[[modules/PrepNucleus]].
+**Why.** Owner: "same as the prototype, 100% similar", "not oncology question for all", "rather than green use
+PrepNucleus theme colors". Do not trim prototype elements (quote, 18%, Most popular) on our own judgement.
+**Trade-off.** Em-dashes in the prototype copy become ":" or "·". The question needs the subject's bank file; offline
+it says so. The quote is the prototype's sample until real, consented quotes replace it.
 **Status.** Flag `smd_prep_ob2` default ON, `"0"` restores the old flow. Unit + headless tests pass. Reaches phones by OTA.
 
 ## 2026-12-05 · Onboarding moves as one piece: dots carry between screens, one teal splash
