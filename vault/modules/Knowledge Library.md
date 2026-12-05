@@ -204,3 +204,14 @@ Gotchas: the app zooms the whole document 1.15x on an iPad, so frame CSS px are 
 in). `.compare-table-wrap` is a scroll box, so in fit mode Compare's children are `flex:none` or the panel never reports
 overflow. Bump `pathway-fit.js?v=` / `pathway-theme.css?v=` in all 2,280 pages when either changes.
 Test: `node test/run-pathway-view-ui.mjs`.
+
+## Pathway pages: shared runtime in the app bundle (2026-12-06)
+Every `kb/pathways/*.html` repeats the same inline runtime (an 88 KB `<style id="lumi-runtime">`, a 40 KB
+`<script id="lumi-a11y-normalizer">` and five smaller blocks): 333 of 420 MB. `scripts/build-www.sh` runs
+`tools/pathways-share.mjs` on the www copy only: any `<style>`/`<script>` block of 1 KB+ that is byte-identical in 3+
+pages goes to `www/kb/pathways/_shared/<sha1-12>.css|js` (UTF-8 BOM) and the page gets a `<link>`/`<script src>` at the
+same spot. App bundle 420 -> 87 MB on the phone, 80 -> 23 MB compressed. Repo pages stay as authored; new imports are
+shared automatically; the hash in the name busts caches when the runtime changes. Off switch `SMD_PATHWAYS_SHARE=0`.
+Skipped: blocks inside `<!-- -->`, module/JSON scripts, anything with `src`.
+Test: `node test/run-pathways-share-ui.mjs` (60 pages, original vs shared: DOM after scripts, pixel screenshot,
+`__pwLayout`, page errors), plus `WWW=1 node test/run-pathway-view-ui.mjs` on the built bundle.
