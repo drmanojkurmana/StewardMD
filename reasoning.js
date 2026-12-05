@@ -4845,10 +4845,14 @@
     // already shows (owner 2026-11-23: one picture bank reused by every module).
     try {
       var kbRead = el.querySelector(".kbr-read"), kbContent = el.querySelector(".dx-reader-content");
-      if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: function (s) {
+      var kbShown = function (s) {
         var f = String(s).split("/").pop();
         return !!f && [].some.call(el.querySelectorAll("img"), function (i) { return String(i.getAttribute("src") || "").indexOf(f) >= 0; });
-      } });
+      };
+      // Owner 2026-12-03: bank pictures also sit in the text, after the paragraph they illustrate (placed by meaning,
+      // offline: image-library.js inline); the strip then carries only what is not already on the page.
+      var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { screen: "kb", id: id, skip: kbShown }) : Promise.resolve(0);
+      if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: kbShown }); });
     } catch (e) {}
     if (!el.__kbProtoWired) {
       el.__kbProtoWired = true;

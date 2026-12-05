@@ -281,3 +281,29 @@ test("client topicKeys: same key rule as the builder, longest topics only", () =
   assert.deepEqual(PURE.topicKeys(["Liver abscess"], has), ["liver abscess"]);
   assert.deepEqual(PURE.topicKeys(["Septic shock (severe)"], has, true), ["septic shock", "shock"]);
 });
+
+test("placement map: shipped, every module covered, hypertensive emergency gets its fundus picture", () => {
+  const D = new URL("../kb/dist/imglib/", import.meta.url);
+  const ix = JSON.parse(fs.readFileSync(new URL("place/index.json", D)));
+  const screens = {}, refs = {};
+  for (const f of fs.readdirSync(new URL("place/", D))) {
+    if (f === "index.json") continue;
+    const m = f.split("-")[0], j = JSON.parse(fs.readFileSync(new URL("place/" + f, D)));
+    screens[m] = (screens[m] || 0) + Object.keys(j).length;
+    for (const b of Object.values(j)) for (const r of Object.values(b)) refs[m] = (refs[m] || 0) + r.length;
+  }
+  // a stale or failed build shows up as a drop here, not as silence on the phone (counts at the 0.8 cut, 2026-12-03)
+  assert.ok(screens.kb > 2000 && screens.cx > 500 && screens.sgx > 60 && screens.les > 500, JSON.stringify(screens));
+  const shard = JSON.parse(fs.readFileSync(new URL("place/kb-" + (parseInt(PURE.blockKey("htn_emergency"), 36) % ix.n.kb) + ".json", D)));
+  const titles = Object.values(shard.htn_emergency).flat().map(([s, i]) => JSON.parse(fs.readFileSync(new URL(ix.sys[s] + ".json", D))).items[i].t);
+  assert.ok(titles.some((t) => /retinopathy/i.test(t)), JSON.stringify(titles));
+  assert.ok(!titles.some((t) => /pressure injury|erythropoietin|drug therapy/i.test(t)), JSON.stringify(titles));
+});
+
+test("client blockKey: FNV-1a over lowercase letters and digits, the key rule tools/place-images.py shards with", () => {
+  assert.equal(PURE.blockKey("a"), (0xe40c292c).toString(36));   // published FNV-1a 32-bit test vector
+  assert.equal(PURE.blockKey("  Hypertensive  RETINOPATHY, grade 4. "), PURE.blockKey("hypertensive retinopathy grade 4"));
+  assert.notEqual(PURE.blockKey("grade 3"), PURE.blockKey("grade 4"));
+  assert.deepEqual(Object.keys(PURE.PLACE_PROFILES).sort(), ["cx", "kb", "les", "sgx"]);
+});
+

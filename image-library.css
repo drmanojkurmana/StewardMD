@@ -93,3 +93,9 @@ body.dark .igl-strip-it{background:#171b20;border-color:#2a2f36}
 .igl-strip-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 8px 8px;font-size:12.5px;line-height:1.3}
 .igl-strip-play{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;background:rgba(0,0,0,.55);color:#fff}
 .igl-strip-it:focus-visible{outline:2px solid #2f7de1;outline-offset:2px}
+/* Bank pictures in the reading text (SMD_IMGLIB.inline, owner 2026-12-03): one picture reads as a figure with its caption. */
+.igl-inl{margin:10px 0 16px;padding:0}
+.igl-inl .igl-strip-it{flex-basis:190px}
+.igl-inl-one .igl-strip-it{flex:1 1 auto;max-width:480px}
+.igl-inl-one .igl-strip-it img{aspect-ratio:auto;max-height:300px;object-fit:contain}
+.igl-inl-one .igl-strip-t{-webkit-line-clamp:3}

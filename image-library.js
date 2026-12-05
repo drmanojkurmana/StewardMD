@@ -62,6 +62,20 @@
     // all: the shorter topics inside them follow, as a top-up ("community acquired pneumonia" then "pneumonia").
     return all ? longest.concat(found.filter(function (k) { return longest.indexOf(k) < 0; })) : longest;
   }
+  /* blockKey(text): the key a rendered paragraph is filed under in the placement map (tools/extract-image-blocks.mjs
+     calls this same function). Lowercase letters and digits only, then FNV-1a, base 36. */
+  function blockKey(text) {
+    var s = String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(), h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0; }
+    return h.toString(36);
+  }
+  /* Which blocks of each module's screen a picture may follow (SMD_IMGLIB.inline and tools/extract-image-blocks.mjs). */
+  var PLACE_PROFILES = {
+    kb: { exclude: "#kbr-ddx, #kbr-protocols, #kbr-refs, #kbr-related" },
+    cx: { exclude: ".cx-rail" },
+    sgx: { blocks: ".sgx-item, .sgx-step .w, .sgx-step .how li" },
+    les: { exclude: ".pn-qc, .pn-pearl-head" }
+  };
   /* A teaching animation ships as a still poster (media/anim/NAME.webp) plus NAME.av1.mp4 and NAME.mp4 (HEVC).
      animBase(e) -> "…/media/anim/NAME" or null; animSrc picks AV1 when the phone can play it, else HEVC. */
   function animBase(e) {
@@ -119,6 +133,8 @@
     filterItems: filterItems,
     topicWords: topicWords,
     topicKeys: topicKeys,
+    blockKey: blockKey,
+    PLACE_PROFILES: PLACE_PROFILES,
     animBase: animBase,
     animSrc: animSrc,
     zoomAt: PURE_MATH.zoomAt,
@@ -737,6 +753,83 @@
       return list.length;
     }, function () { return 0; });
   }
+  /* inline(host, opts) (owner 2026-12-03: "understand content and concept and place them"): bank pictures inside the
+     reading text, after the paragraph or list they illustrate. Which picture goes after which paragraph is decided
+     offline by meaning (tools/extract-image-blocks.mjs + tools/place-images.py: a sentence-embedding model finds
+     candidates, a cross-encoder judges each paragraph and picture together) and shipped as kb/dist/imglib/place/.
+     The phone only looks the paragraph up: opts.screen ("kb", "cx", "sgx", "les") and opts.id name the screen,
+     each paragraph's key is blockKey(its text). opts.key files every block under one key (a lesson step's index).
+     opts.skip(src, entry) leaves a picture out. A picture shows once per screen and never twice beside what the
+     screen already shows. Off with ?imginline=0 or localStorage smd_imginline "0". */
+  function inlineOn() {
+    try {
+      var q = (G.location.search.match(/[?&]imginline=([^&]+)/) || [])[1];
+      if (q != null) return q !== "0" && q !== "off" && q !== "false";
+      return G.localStorage.getItem("smd_imginline") !== "0";
+    } catch (e) { return true; }
+  }
+  /* blocksOf(host, opts): the text blocks pictures may follow; the offline extractor reads the same ones. */
+  function blocksOf(host, opts) {
+    var skipSel = ".igl-strip, .igl-inl, figure, button" + (opts.exclude ? ", " + opts.exclude : "");
+    return [].filter.call(host.querySelectorAll(opts.blocks || "p, li, dd"), function (b) { return !b.closest(skipSel) && b.textContent.trim().length > 20; });
+  }
+  var placeIx = null, placeShards = {};
+  function placeFor(screen, id) {
+    if (!placeIx) placeIx = fetchJSON(BASE + "place/index.json").catch(function (e) { placeIx = null; throw e; });
+    return placeIx.then(function (ix) {
+      var n = ix.n && ix.n[screen];
+      if (!n) return { ix: ix, map: {} };
+      var f = screen + "-" + (parseInt(blockKey(id), 36) % n);
+      if (!placeShards[f]) placeShards[f] = fetchJSON(BASE + "place/" + f + ".json").catch(function () { return {}; });
+      return placeShards[f].then(function (sh) { return { ix: ix, map: sh[id] || {} }; });
+    });
+  }
+  function inline(host, opts) {
+    opts = opts || {};
+    if (!host || !opts.screen || opts.id == null || !enabled() || !inlineOn()) return Promise.resolve(0);
+    return placeFor(opts.screen, String(opts.id)).then(function (P) {
+      [].forEach.call(host.querySelectorAll(".igl-inl"), function (n) { n.parentNode.removeChild(n); });
+      var prof = PLACE_PROFILES[opts.screen] || {}, places = [], slugs = [], done = {};
+      blocksOf(host, { blocks: opts.blocks || prof.blocks, exclude: opts.exclude || prof.exclude }).forEach(function (b) {
+        var k = opts.key != null ? String(opts.key) : blockKey(b.textContent), refs = P.map[k];
+        if (!refs || done[k]) return;
+        done[k] = 1;
+        var at = b.tagName === "LI" ? (b.closest("ul, ol") || b) : b;   // after the whole list, not inside it
+        var last = places[places.length - 1];
+        if (last && last.at === at) last.refs = last.refs.concat(refs); else places.push({ at: at, refs: refs });
+        refs.forEach(function (x) { var s = P.ix.sys[x[0]]; if (slugs.indexOf(s) < 0) slugs.push(s); });
+      });
+      if (!places.length) return 0;
+      var shown = [].map.call(host.querySelectorAll("img"), function (i) { return String(i.getAttribute("src") || "").split("/").pop(); });
+      return Promise.all(slugs.map(loadSystem)).then(function () {
+        var count = 0, seen = {};
+        places.forEach(function (p) {
+          var list = p.refs.map(function (x) { return (cache[P.ix.sys[x[0]]] || [])[x[1]]; }).filter(function (e) {
+            var f = e && String(e.s).split("/").pop();
+            if (!e || seen[f] || shown.indexOf(f) >= 0 || (opts.skip && opts.skip(e.s, e))) return false;
+            seen[f] = 1;
+            return true;
+          });
+          if (!list.length || !p.at.isConnected) return;
+          var fig = G.document.createElement("figure");
+          fig.className = "igl-inl" + (list.length === 1 ? " igl-inl-one" : "");
+          fig.innerHTML = '<div class="igl-strip-row">' + list.map(function (e, i) {
+            return '<button type="button" class="igl-strip-it" data-i="' + i + '" aria-label="' + esc(e.t) + '">' +
+              '<img src="' + esc(imgUrl(e.s)) + '" alt="' + esc(e.a || e.t) + '" loading="lazy" decoding="async">' +
+              (e.k === "Animation" ? '<span class="igl-strip-play" aria-hidden="true">&#9654;</span>' : "") +
+              '<span class="igl-strip-t">' + esc(list.length === 1 ? (e.c || e.t) : e.t) + "</span></button>";
+          }).join("") + "</div>";
+          fig.addEventListener("click", function (ev) {
+            var b = ev.target.closest ? ev.target.closest(".igl-strip-it") : null;
+            if (b) openList(list, +b.getAttribute("data-i"));
+          });
+          p.at.parentNode.insertBefore(fig, p.at.nextSibling);
+          count += list.length;
+        });
+        return count;
+      });
+    }).catch(function () { return 0; });
+  }
   function openList(list, i) {
     ensureRoot();
     S = { view: "strip", slug: "", name: "", items: list, shown: list.length, list: list, q: "", from: "", kind: "", origin: "", vi: i || 0, scale: 1 };
@@ -747,5 +840,5 @@
     paintViewer();
   }
 
-  G.SMD_IMGLIB = { enabled: enabled, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, openList: openList, _pure: PURE, _state: viewerState };
+  G.SMD_IMGLIB = { enabled: enabled, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, inline: inline, openList: openList, _blocks: blocksOf, _pure: PURE, _state: viewerState };
 })(typeof window !== "undefined" ? window : this);

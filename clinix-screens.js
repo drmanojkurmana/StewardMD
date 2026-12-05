@@ -744,6 +744,9 @@
     html += lessonNav(i, t);
     html += sourceLine(sk);
     host.innerHTML = html;
+    // Owner 2026-12-03: bank pictures after the paragraph of this turn they illustrate (placed by meaning, offline).
+    var turn = host.querySelector(".cx-turn");
+    if (turn && window.SMD_IMGLIB && SMD_IMGLIB.inline) SMD_IMGLIB.inline(turn, { screen: "cx", id: state.skillId });
   }
 
   function turnHtml(t, i, sk) {

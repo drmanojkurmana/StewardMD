@@ -1065,13 +1065,21 @@
     var r = host.root && host.root(); if (!r) return;
     host.paint(L.fin ? finishHtml() : readerHtml() + (L.zoom ? zoomHtml() : ""), focus || (L.fin ? ".pn-lsn-fin" : L.zoom ? "[data-act=l-unzoom]" : null));
     L.dir = 0;
-    if (!L.fin) { bindSwipe(r.querySelector("#pnLsn")); bindIx(r); if (!L.playing) primeVoice(); }
+    if (!L.fin) { bindSwipe(r.querySelector("#pnLsn")); bindIx(r); if (!L.playing) primeVoice(); inlinePictures(r); }
     if (L.zoom) bindPinch(r.querySelector(".pn-zoom-sc"));
     // Finished: more pictures and animations on this topic from the shared Image Library bank (owner 2026-11-23).
     if (L.fin && G.SMD_IMGLIB && G.SMD_IMGLIB.strip) {
       var fb = r.querySelector(".pn-body"), own = lessonImages(L.les).map(function (u) { return String(u).split("/").pop(); });
       if (fb) G.SMD_IMGLIB.strip(fb, [L.les.title], { skip: function (s) { return own.indexOf(String(s).split("/").pop()) >= 0; } });
     }
+  }
+  /* Owner 2026-12-03: a step with no picture of its own gets the bank pictures that illustrate it, under the text.
+     Chosen offline by meaning for the whole lesson (image-library.js inline), each picture on one step only. */
+  function inlinePictures(r) {
+    var pg = pages(L.les), p = pg[L.i], step = typeof p === "number" ? L.les.steps[p] : null;
+    var art = r.querySelector(".pn-lsn-step");
+    if (!step || step.vis || !art || !G.SMD_IMGLIB || !G.SMD_IMGLIB.inline) return;
+    G.SMD_IMGLIB.inline(art, { screen: "les", id: L.key, key: p });
   }
   function bindIx(r) {
     [].forEach.call(r.querySelectorAll("[data-spot]"), function (st) { ON(st, "lsn-spot", "click", function (e) { spotTap(st, e); }); });
