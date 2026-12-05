@@ -5,6 +5,15 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-05 · PrepNucleus first open asks who you are first and ends on one question from your own subject
+**Decision.** New `prep-ob2.js` replaces the four-step plan onboarding on the first PrepNucleus open: stream, specialty,
+exam (+ super-specialty), pains, minutes, plan, reminder, then a real bank question from the subject that matches the
+specialty and grade. PrepNucleus logo, not StewardMD's. Details in [[modules/PrepNucleus]].
+**Why.** Owner's prototype and "question at last as per speciality and grade they chose, not oncology question for all".
+**Trade-off.** The prototype's testimonials, "18% done" and "Most popular" are left out (not real). Minutes stay on the
+planner's scale (15/30/60, not 5/10/20). The question needs the subject's bank file; offline it says so.
+**Status.** Flag `smd_prep_ob2` default ON, `"0"` restores the old flow. Unit + headless tests pass. Reaches phones by OTA.
+
 ## 2026-12-05 · Onboarding moves as one piece: dots carry between screens, one teal splash
 **Decision.** `onboard-flow.js` (`window.SMD_FLOW`) draws a full-screen dot veil (`#smdFlowVeil`) that carries the
 picture between screens: a screen that leaves turns into dots (`releaseEl`, or the story's own particles via `release`),

@@ -67,6 +67,31 @@ FSRS-6 spaced review through `specialty-core.js`. Students can also turn their o
 - Share IDs: `prep-ids.js` + `prep-ids.css` (optional), `tools/prep-ids.mjs` (fetch, build, verify, publish the
   `v1/ids/` index). See "Share IDs".
 
+## First open v2: who you are, then the plan, then one question (2026-12-05, `prep-ob2.js`, loader `prep236`)
+Owner, from the "StewardMD_Onboarding" prototype: PrepNucleus logo, "everything as per PrepNucleus", "question at last as per
+speciality and grade they chose", "not oncology question for all", for everyone who opens PrepNucleus for the first time
+(not the app's intro storyboard).
+- **Flow** (`window.PREP_OB2`, one ask per screen): 0 welcome with the PrepNucleus logo (`prep/art/logo-ob-light-240.webp`,
+  `-dark-240`), 1 stream (MBBS student, intern, PG resident, post-PG), 2 specialty (UG: leaning towards, with Still exploring;
+  PG: degrees that have a NEET-SS group), 3 exam (UG: NEET-PG, INI-CET, FMGE, International -> USMLE/PLAB/AMC/MCCQE; PG:
+  NEET-SS, INI-SS (course required), MRCP/MRCS, Staying current = the NEET-SS group) with the super-specialty target,
+  4 what trips you up (each maps to a real feature on the plan screen), 5 minutes 15/30/60, 6 the plan, 7 reminder time,
+  8 LAST: one bank question.
+- **Saved** at step 7 -> 8 through `PREP_PLAN.applyPlan` (exam, NEET-SS group from the specialty, INI-SS subject, minutes,
+  reminder) plus `pl.ob2, stream, spec, pain, target, upd`. Quitting at the question keeps the plan.
+- **The question** (`questionSubjects`): MBBS-level exams use the specialty's MBBS subject (Still exploring: Medicine);
+  NEET-SS / INI-SS the target, else the degree's general SS subject, else the group's first; MRCP Medicine, MRCS Surgery.
+  `pickQuestion`: id, 4 options, no figure, d 1-2 first. Answering goes through `HOST.record` (counts for readiness).
+  No file for that subject (offline): "needs a connection", never a stand-in from another subject.
+- **Shown when** `PREP_OB2.needs(store)`: no `pl.ob2` and nothing answered yet. An older `pl.exam` is the starting pick.
+  The "prep" particle story does not play over it.
+- **Flag** `smd_prep_ob2`, default ON; `"0"` or `?prepob2=0` = the old four-step onboarding (still tested by
+  `test/run-prep-plan-ui.mjs`, which sets it off). Not shipped from the prototype: invented testimonials, "18% done",
+  "Most popular", a fixed oncology question.
+- **Gotcha:** the loading and the final question screen must share the button row, or `paint()`'s in-place patch drops it.
+- **Tests:** `test/prep-ob2.test.mjs`, `test/run-prep-ob2-ui.mjs` (PG Medicine -> NEET-SS -> Cardiology question; MBBS
+  Paediatrics with no file; flag off). Not seen on a phone yet.
+
 ## Progress belongs to the account, not the phone (2026-12-04, `prep-acct.js`, loader `prep235`)
 Owner: three accounts on one phone showed the same score (60/100); "link all the progress to the concerned id only,
 wherever they sign in they should show that progress". Cause: one device-wide store `smd_prep_v1`, no owner, and sync

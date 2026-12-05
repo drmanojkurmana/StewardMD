@@ -110,7 +110,11 @@
 
   function choiceOf(id) { for (var i = 0; i < EXAM_CHOICES.length; i++) if (EXAM_CHOICES[i].id === id) return EXAM_CHOICES[i]; return null; }
   function emptyCfg() { return { ob: 0, exam: null, date: null, min: 30, rem: null }; }
-  function needsOnboard(store) { return !(store && store.pl && store.pl.ob); }
+  // v2 first open (prep-ob2.js, flag smd_prep_ob2 default ON): shown until pl.ob2, while nothing is answered yet.
+  function needsOnboard(store) {
+    if (!NODE && G.PREP_OB2 && G.PREP_OB2.on()) return G.PREP_OB2.needs(store);
+    return !(store && store.pl && store.pl.ob);
+  }
   // "YYYY-MM-DD" -> local day number on the same scale as SPECIALTY_CORE.dayNum; null when not a date.
   function dayOfDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : null; }
   // Days to the exam: null without a date or once it has passed; 0 on the day.
@@ -783,6 +787,7 @@
   ];
   function onboard(h) {
     H = h;
+    if (G.PREP_OB2 && G.PREP_OB2.on()) return G.PREP_OB2.open(h);
     if (!P.ob) { P.ob = { i: 0, sub: null, c: { exam: null, date: null, min: 30, rem: null } }; P.cal = null; }
     var o = P.ob;
     // NEET-SS asks the group on its own pages after the exam step: Step 1 who you are, Step 2 your shortlist.
@@ -860,6 +865,7 @@
   function act(a, b, h) {
     H = h;
     var v = b.getAttribute("data-v");
+    if (a.indexOf("p-o2-") === 0) return G.PREP_OB2 ? G.PREP_OB2.act(a, b, h) : false;
     if (a === "p-why") return whySheet();
     if (a === "p-settings") return settingsSheet();
     // Study buddy (prep-buddy.js): look, energy, show or hide; saved at once, the sheet redraws in place.
@@ -933,6 +939,7 @@
   // PREP.back() asks first: a sheet closes; inside onboarding a step goes back.
   function back() {
     if (P.sheet) { closeSheet(); return true; }
+    if (G.PREP_OB2 && G.PREP_OB2.active() && H && H.stack().length === 1) return G.PREP_OB2.back();
     if (P.ob && H && H.stackTop && H.stack().length === 1 && (P.ob.i > 0 || (P.ob.i === 0 && P.ob.sub))) {
       if (P.ob.i === 0) P.ob.sub = P.ob.sub === "spec" ? "who" : null;
       else P.ob.i--;
@@ -940,7 +947,7 @@
     }
     return false;
   }
-  function leave() { P.sheet = null; P.ob = null; SET = null; if (G.PREP_NATIVE) G.PREP_NATIVE.leave(); }
+  function leave() { P.sheet = null; P.ob = null; SET = null; if (G.PREP_OB2) G.PREP_OB2.leave(); if (G.PREP_NATIVE) G.PREP_NATIVE.leave(); }
 
   /* ensure(h): today's plan made (ReWise's Start buttons use its items). One make at a time. */
   var making = null;
@@ -950,5 +957,5 @@
     if (!making) making = lessonList().then(function (lessons) { making = null; return planValid(store()) ? store().pt : makePlan(lessons); }, function () { making = null; });
     return making;
   }
-  G.PREP_PLAN = { ensure: ensure, needsOnboard: needsOnboard, onboard: onboard, homeHtml: homeHtml, progressHtml: progressHtml, homeMounted: homeMounted, snapshot: snapshot, act: act, back: back, leave: leave, noteAnswer: noteAnswer, _pure: PURE, _p: P };
+  G.PREP_PLAN = { ensure: ensure, needsOnboard: needsOnboard, onboard: onboard, homeHtml: homeHtml, progressHtml: progressHtml, homeMounted: homeMounted, snapshot: snapshot, act: act, back: back, leave: leave, noteAnswer: noteAnswer, applyPlan: apply, _pure: PURE, _p: P };
 })(typeof window !== "undefined" ? window : this);
