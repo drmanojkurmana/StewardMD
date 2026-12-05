@@ -639,10 +639,7 @@ function scanSnapshotPhi(snapshot) {
     const res = scan(text, { mode: "user" });
     if (res.blocked) hits.push(...res.hits);
   }
-  for (const text of texts.literatureTexts) {
-    const res = scan(text);
-    if (res.blocked) hits.push(...res.hits);
-  }
+  /* Literature texts (study values, quotes, RoB quotes) are published papers: not scanned (owner 2026-12-03). */
   return { blocked: hits.length > 0, hits };
 }
 

@@ -544,9 +544,10 @@ try {
     const btn = document.querySelector('[data-rmd="baujat-export-btn"]');
     const sel = document.querySelector('[data-rmd="baujat-export-format"]');
     const bauBtn = document.querySelector('[data-rmd="sens-baujat"]');
-    const bRect = btn ? btn.getBoundingClientRect() : null;
-    const sRect = sel ? sel.getBoundingClientRect() : null;
-    const bauRect = bauBtn ? bauBtn.getBoundingClientRect() : null;
+    /* Layout height, not getBoundingClientRect: the press animation (btn-motion.js) scales a just-tapped button. */
+    const bRect = btn ? { height: btn.offsetHeight } : null;
+    const sRect = sel ? { height: sel.offsetHeight } : null;
+    const bauRect = bauBtn ? { height: bauBtn.offsetHeight } : null;
     return {
       points: svg ? svg.querySelectorAll('circle.bj-point').length : 0,
       helpOk: !!(help && /How to read this:/.test(help.textContent || '')),

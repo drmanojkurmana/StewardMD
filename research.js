@@ -4411,7 +4411,7 @@
 
       /* Submission Pack card: Title page, Cover letter, ICMJE/COI, CRediT, AI-use, Data availability */
       var subPackKey = "smd_rmd_subpack_v1_" + (proj.serverId || proj.id);
-      var subPack = { authors: "", affiliations: "", corresponding: "", funding: "No external funding was received for this work.", conflicts: "The authors declare no competing interests.", credit: "", dataAvailability: "All de-identified clinical data supporting this work are included in the manuscript.", aiUse: "StewardMD ResearchMD (MaiK) assisted with drafting structure from de-identified notes; all clinical details and conclusions were verified by the authors." };
+      var subPack = { authors: "", affiliations: "", corresponding: "", funding: "[Author: insert funding source or state no external funding received.]", conflicts: "[Author: declare any competing interests or state none declared.]", credit: "", dataAvailability: "All de-identified clinical data supporting this work are included in the manuscript.", aiUse: "StewardMD ResearchMD (MaiK) assisted with drafting structure from de-identified notes; all clinical details and conclusions were verified by the authors." };
       try {
         var savedSub = JSON.parse(localStorage.getItem(subPackKey) || "null");
         if (savedSub && typeof savedSub === "object") {

@@ -544,8 +544,10 @@ try {
   ok(await ev(`!!document.querySelector('[data-rmd="ask-maik-case-report"]')`), "Ask MaiK to draft it button is visible for case report project");
 
   // Open draft preview modal
+  await ev(`(()=>{const b=document.getElementById('smdBootSplash');if(b)b.style.display='none';return 1})()`);
   await click('[data-rmd="ask-maik-case-report"]');
   ok(await until(`!!document.getElementById("rmdCaseReportDraftModal")`, 5000), "case report draft preview modal opened");
+  await new Promise((r) => setTimeout(r, 600)); /* let the modal open and button press animations settle */
   const crHit = await ev(`(()=>{
     const shell = document.getElementById("researchMD");
     const modal = document.getElementById("rmdCaseReportDraftModal");
@@ -555,10 +557,10 @@ try {
     const box = modal.querySelector(".rmd-modal-card");
     const r = (box || modal).getBoundingClientRect();
     const topEl = document.elementFromPoint(Math.floor(r.left + r.width / 2), Math.floor(r.top + r.height / 2));
-    return { zOk: modalZ > shellZ, inside: !!(modal && topEl && (modal === topEl || modal.contains(topEl))) };
+    return { zOk: modalZ > shellZ, inside: !!(modal && topEl && (modal === topEl || modal.contains(topEl))), top: topEl ? (topEl.tagName + "#" + topEl.id + "." + String(topEl.className).slice(0, 80)) : null };
   })()`);
   ok(crHit && crHit.zOk, "case report draft preview modal z-index is above #researchMD");
-  ok(crHit && crHit.inside, "document.elementFromPoint at modal centre is inside popup");
+  ok(crHit && crHit.inside, "document.elementFromPoint at modal centre is inside popup" + (crHit && !crHit.inside ? " (top: " + crHit.top + ")" : ""));
 
   // Plant a phone number into preview text -> verify send blocked
   await ev(`(()=>{
