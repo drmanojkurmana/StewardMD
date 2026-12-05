@@ -90,7 +90,7 @@ function fakeModel(n) {
   ok("third tier is MAiK Horizon", M.PACKS["maik-horizon"].label === "MAiK Horizon");
   ok("MAiK Cortex (MedMO-4B) was removed from the offline list", !M.PACKS["medmo-4b"] && !M.caps("medmo-4b"));
   // maik-lite (MedPsy 1.7B) is tier 0: the entry pack, smallest download, offered first.
-  ok("tiers come back in recommended order", M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-clinical,maik-clinical-compact,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b");
+  ok("tiers come back in recommended order", M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-clinical,maik-clinical-compact,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b,maik-clinical-2");
   ok("MAiK Neural (Q5) present with the exact size", M.totalBytes("maik-neural") === 2829699136);
   // MAiK Clinical (2026-11-30): StewardMD fine-tune of MedGemma 1.5 4B, weights on OUR R2 bucket with verified hashes.
   ok("MAiK Clinical (Q5) on R2 with the exact size and a real sha256",
@@ -104,8 +104,12 @@ function fakeModel(n) {
   ok("Neural still fits the 8 GB iPhone budget", M.totalBytes("maik-neural") < 3.0e9);
   ok("Neural sha256 is explicitly null (unverified), not a guess", M.PACKS["maik-neural"].files[0].sha256 === null);
   ok("Horizon exact byte count", M.totalBytes("maik-horizon") === 3106738272);
-  ok("E4B is NOT offered (4.98 GB will not fit the 8 GB floor device)",
-     !Object.values(M.PACKS).some((p) => /E4B/.test(p.actual || "")));
+  // 2026-12-04: the old "E4B is NOT offered" rule went by FILE size. Measured on the shipped llama.cpp
+  // (b11696), E4B's weights are mmapped and the footprint peak is 0.42 GB, so it is offered as a Labs pack
+  // whose memory gate counts loadBytes, never the 5.6 GB file. Any other E4B pack still needs that proof.
+  ok("E4B is offered only as the measured Labs pack (MaiK Clinical 2)",
+     Object.keys(M.PACKS).filter((id) => /E4B/.test(M.PACKS[id].actual || "")).join(",") === "maik-clinical-2" &&
+     M.PACKS["maik-clinical-2"].labs === true && M.PACKS["maik-clinical-2"].loadBytes > 0 && M.PACKS["maik-clinical-2"].own !== true);
   ok("every pack clamps n_ctx to 4096", Object.values(M.PACKS).every((p) => p.nCtx === 4096));
   ok("chunked, not whole-file", M.CHUNK_BYTES > 0 && M.CHUNK_BYTES <= 64 * 1024 * 1024);
   let threw = false; try { M.totalBytes("nope"); } catch (e) { threw = true; }
@@ -532,7 +536,7 @@ function loadNative({ script = [], onDisk = 0, freeBytes = 50e9, existingId = nu
   const p = M.PACKS["maik-apex"];
   ok("Apex exists as a fourth tier", !!p && p.tier === 4);
   ok("Apex sits after the MedGemma tiers, before only the 27B Bonsai",
-     M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-clinical,maik-clinical-compact,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b");
+     M.packIds().join(",") === "maik-lite,bonsai-ternary-8b,bonsai-8b,maik-mxcore,maik-clinical,maik-clinical-compact,maik-neural,maik-horizon,maik-apex,bonsai-27b,mimo-cortex-9b,maik-clinical-2");
   ok("Apex byte count is the exact verified value", M.totalBytes("maik-apex") === 3156921120);
   ok("Apex carries a real sha256, not null",
      /^[0-9a-f]{64}$/.test(p.files[0].sha256 || "") &&
@@ -546,7 +550,7 @@ function loadNative({ script = [], onDisk = 0, freeBytes = 50e9, existingId = nu
   // 8 GB iPhone is past the memory limit and decodes slower, which loses the speed half of the brief.
   ok("Apex stays inside the footprint class already proven on device", M.totalBytes("maik-apex") < 3.3e9);
   ok("Apex is the largest of the medical fine-tunes (only the two 27B Bonsais and Cortex are bigger)",
-     M.packIds().filter((id) => id !== "bonsai-27b" && id !== "mimo-cortex-9b").every((id) => M.totalBytes(id) <= M.totalBytes("maik-apex")));
+     M.packIds().filter((id) => id !== "bonsai-27b" && id !== "mimo-cortex-9b" && id !== "maik-clinical-2").every((id) => M.totalBytes(id) <= M.totalBytes("maik-apex")));
 
   // No upstream model name may reach the UI - `actual` is for logs only.
   ok("Apex label is a MAiK tier name", p.label === "MAiK Apex");

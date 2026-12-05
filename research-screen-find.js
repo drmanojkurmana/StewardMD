@@ -652,7 +652,7 @@
         citation: citParts.join(". ").slice(0, 480),
         section: "Results"
       },
-      quote: it.abstract ? String(it.abstract).slice(0, 600) : ""
+      quote: ""
     };
   }
 
@@ -711,7 +711,7 @@
         if (err && (err.code === "insufficient_credits" || err.status === 402)) {
           p.text = "You need more MaiK Tokens* for AI extraction (*Conditions apply). Tap Add to studies or Open Extract (0 tokens).";
         } else {
-          p.text = "Could not extract automatically. Tap Add to studies or Open Extract to enter numbers directly.";
+          p.text = "Could not extract automatically" + (err && err.message ? " (" + String(err.message).slice(0, 120) + ")" : "") + ". Tap Add to studies or Open Extract to enter numbers directly.";
         }
         render();
       });

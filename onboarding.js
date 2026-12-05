@@ -881,7 +881,7 @@
 
   // Blocking pre-home gates (kept structurally stable — a harness extracts gateUp()/homeForeground()).
   function gateUp() {
-    var ids = ["accountGate", "introPoster", "verifyGate", "splash", "smdBootSplash"];
+    var ids = ["accountGate", "introPoster", "verifyGate", "splash", "smdBootSplash", "smdOb2Pre"];
     for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && visible(el)) return true; }
     return false;
   }
@@ -918,11 +918,28 @@
     if (_sessionShown || _arming || _welEl && _welEl.style.display === "flex") return;
     if (!shouldAuto()) return;
     if (!homeForeground()) return;
+    // Onboarding v2 (onboard-v2.js): wait for the server's A/B arm, then either run the six-step flow
+    // in place of the welcome role picker, or carry on exactly as before.
+    var OB2 = window.SMD_OB2;
+    if (OB2 && OB2.pending()) return;   // watch() calls back every 500 ms
     _arming = true;
     setTimeout(function () {
       _arming = false;
       if (_sessionShown || !shouldAuto() || !homeForeground()) return;
       _sessionShown = true;
+      var O = window.SMD_OB2;
+      if (O && O.shouldRun()) {
+        O.run().then(function (r) { if (!(r && r.inPrep)) setTimeout(function () { try { startAppTour(); } catch (e) {} }, 400); });
+        return;
+      }
+      // Tapped "Sign in" in the pre-sign-in onboarding (an existing account on a reinstalled or signed-out
+      // phone): they know the app, so no welcome and no tour. Marked done for this account.
+      if (O && O.returning && O.returning()) {
+        try { var st = getState(); st.completedVersion = TOUR_VERSION; st.lastCompletedAt = new Date().toISOString(); setState(st); localStorage.removeItem("smd_ob2_returning"); } catch (e) {}
+        return;
+      }
+      // Finished v2 on this device: the role was asked there, so go straight to the tour.
+      if (O && O.doneHere()) { try { startAppTour(); } catch (e) {} return; }
       try { showWelcome(false); } catch (e) {}
     }, 650);
   }

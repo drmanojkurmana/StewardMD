@@ -48,3 +48,30 @@ test("stripDoseLines marks unchecked dose sentences, keeps unit-less targets and
   assert.match(r.text, /Target INR is 2\.5-3\.5\.$/m);
   assert.doesNotMatch(r.text, /INR is 2\.5-3\.5 \(dose not checked/);
 });
+
+// Heat memory (iPhone 2026-12-04: serious then critical within two answers).
+test("heatLevel: serious -> lighter answers; critical -> pause; cool after it clears", () => {
+  const L = loadLocal();
+  assert.equal(L.heatLevel(), 0);
+  L.noteHeat({ thermalEnd: "serious" });
+  assert.equal(L.heatLevel(), 1);
+  L.noteHeat({ thermalEnd: "critical" });
+  assert.equal(L.heatLevel(), 2);
+  L.noteHeat({ thermalEnd: "nominal" });
+  assert.equal(L.heatLevel(), 0);
+  L.noteHeat(null);   // no perf: state unchanged
+  assert.equal(L.heatLevel(), 0);
+});
+
+// MaiK Clinical 2 (Gemma 4): b11696 does not know the template, so JS writes the turns (measured 2026-12-04).
+test("gemma4Turns wraps system and user in Gemma 4 turns only for a chatFormat gemma4 pack", () => {
+  const L = loadLocal();
+  const a = { prompt: "dose of pcm", system: "You are MaiK.", nPredict: 10 };
+  assert.equal(L.gemma4Turns(a), a, "no pack loaded: untouched");
+  assert.equal(L.gemma4Turns(a, { chatFormat: "gemma3" }), a, "other packs untouched");
+  const g = L.gemma4Turns(a, { chatFormat: "gemma4" });
+  assert.equal(g.prompt, "<|turn>system\nYou are MaiK.<turn|>\n<|turn>user\ndose of pcm<turn|>\n<|turn>model\n");
+  assert.equal(g.system, "");
+  assert.equal(g.nPredict, 10);
+  assert.equal(a.system, "You are MaiK.", "the caller's object is not mutated");
+});

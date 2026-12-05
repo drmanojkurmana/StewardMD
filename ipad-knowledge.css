@@ -28,11 +28,13 @@
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > * { grid-column: 1 / -1; min-width: 0; }
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-search-label { grid-column: 1; grid-row: 1; }
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-searchbox { grid-column: 1; grid-row: 2; }
-    html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-try { grid-column: 1 / -1; grid-row: 3; margin-bottom: 0; }
+    /* Owner 2026-12-05 (iPad screenshot, arrow up): the right column starts level with the search, not below the
+       Try chips; Try stays in the left column so nothing pushes the right one down. */
+    html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-try { grid-column: 1; grid-row: 3; margin-bottom: 0; }
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-intro { grid-column: 1; grid-row: 4; }
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-personal { grid-column: 1; grid-row: 5; margin: 0; }
-    html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-imglib { grid-column: 2; grid-row: 4; align-self: end; margin: 0 0 19px; min-height: 84px; border-radius: 18px; }
-    html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-discovery { grid-column: 2; grid-row: 5; align-self: start; }
+    html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-imglib { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin: 0; min-height: 84px; border-radius: 18px; }
+    html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-discovery { grid-column: 2; grid-row: 3 / span 3; align-self: start; margin-top: 4px; }
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-discovery > .kblib-section-heading { margin-top: 0; }
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-discovery .kblib-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     html.smd-tablet #sbrefOverlay #sbrefBody .kblib-discover > .kblib-discovery .kblib-tiles .kblib-f { min-height: 84px; padding: 13px 14px; }

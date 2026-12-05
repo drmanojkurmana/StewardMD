@@ -14,7 +14,7 @@ import { buildPreview } from "../functions/api/email-preview.js";
 const OUT = process.env.OUT || join(process.env.CLAUDE_JOB_DIR || "/tmp", "emails");
 mkdirSync(OUT, { recursive: true });
 const CHROME = process.env.CHROME || process.env.CHROME_BIN || "";
-const kinds = ["welcome", "upsell", "verified", "reminder", "failed", "pro", "otp", "reset", "temp", "alert"].concat(PROMO_EDITIONS.map((e) => "promo:" + e));
+const kinds = ["welcome", "upsell", "verified", "reminder", "failed", "pro", "prep-paid", "prep-store", "prep-admin", "prep-coupon", "otp", "reset", "temp", "alert"].concat(PROMO_EDITIONS.map((e) => "promo:" + e));
 const width = +(process.env.WIDTH || 640);
 
 for (const k of kinds) {

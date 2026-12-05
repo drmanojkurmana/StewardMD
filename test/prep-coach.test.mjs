@@ -325,7 +325,11 @@ test("coach styles: owner palette, no glows, light and dark, reduced motion", ()
   const rawCss = fs.readFileSync(new URL("../prep-coach.css", import.meta.url), "utf8");
   const css = rawCss.replace(/\/\*[\s\S]*?\*\//g, "");
   assert.match(css, /#0a0a0a/); assert.match(css, /#141414/i); assert.match(css, /#42cdb5/i);
-  assert.doesNotMatch(css, /box-shadow|text-shadow|backdrop|linear-gradient|radial-gradient/);
+  // No glows: the only shadows allowed are the shared card elevation token every Prep card uses and a
+  // 1px hairline ring (zero blur, zero spread beyond 1px). No text shadow, blur, or gradient.
+  assert.doesNotMatch(css, /text-shadow|backdrop|linear-gradient|radial-gradient/);
+  const shadows = css.match(/box-shadow\s*:[^;}]*/g) || [];
+  for (const sh of shadows) assert.match(sh, /^box-shadow\s*:\s*(var\(--pn-elev(, none)?\)|none|inset 0 0 0 1px rgba\([^)]*\))\s*$/, "not a glow: " + sh);
   assert.match(css, /body\.dark \.pn-root/);
   assert.match(css, /prefers-reduced-motion/);
   assert.doesNotMatch(css, /percentile|predicted score/i);

@@ -67,6 +67,53 @@ FSRS-6 spaced review through `specialty-core.js`. Students can also turn their o
 - Share IDs: `prep-ids.js` + `prep-ids.css` (optional), `tools/prep-ids.mjs` (fetch, build, verify, publish the
   `v1/ids/` index). See "Share IDs".
 
+## First open v2: the owner's mobile prototype, in PrepNucleus colours (2026-12-05, `prep-ob2.js`, loader `prep236`)
+Owner: the "prepnucleus-onboarding-mobile" prototype "100% similar", PrepNucleus logo, the first question "as per speciality
+and grade they chose", "not oncology question for all", PrepNucleus theme colours "rather than green", for everyone who opens
+PrepNucleus for the first time (not the app's intro storyboard).
+- **Flow** (`window.PREP_OB2`), the prototype screen for screen, header back + track + "n / 9" + Skip:
+  1 hook (PrepNucleus logo + "NEET PG · NEET SS · USMLE · PLAB · MRCP", mascot `prep/art/ob-mascot-336.webp`, quote) and
+  who are you; 2 specialty (13 chips, Still exploring before PG); 3 group (PG: NEET SS, INI-SS, Both, DrNB/FNB, staying
+  updated; UG: NEET PG, INI-CET, Both, International) + SS target chips (required on an SS group); 4 pains; 5 minutes
+  5/10/20 (10 "Most popular"); 6 why PrepNucleus (owner addition: `WHY`, 13 rows, each a shipped module: Nucleus360,
+  IQoach, Focus timer that locks apps, Boss battles, We remind you (nudges), ReWise, PYQs, spaced cards, lessons read aloud,
+  Ask MaiK, PrepReels, Arena, Spot diagnosis; add a row only for a feature that exists); 7 plan (18% bar); 8 a real bank
+  question; 9 habit time; 10 finish (Start Day 1, confetti, Restart). Skip moves on with the field empty (no group: NEET-SS for PG, NEET-PG otherwise).
+- **Copy** is the prototype's, with its em-dashes as ":" or "·" (house rule). The quote is the prototype's sample.
+- **Colours** (`prep-ob2.css`): the prototype layout on prep.css tokens: `--pn-pri` accents, `--pn-fill` amber buttons,
+  prussian plan card with an amber bar; follows light/dark. Avatars and confetti in prussian/amber.
+- **Saved** on 7 -> 8 (before the question) and again at Start Day 1 through `PREP_PLAN.applyPlan` (exam, NEET-SS group
+  from the target, INI-SS subject, minutes, reminder) plus `pl.ob2, stream, spec, grp, target, pain`. prep-plan keeps
+  5/10/20 (`OB_MINUTES`); Settings lists the current one beside its own scale.
+- **The question** (`questionSubjects`): MBBS-level groups use the specialty's MBBS subject (Still exploring: Medicine);
+  SS groups the target's subject (`TARGET_ID`; GI Surgery and Fetal Medicine have none), else the degree's general SS
+  subject, else the group's. The oncology plan line only for an oncology target. Offline: "needs a connection".
+- **Shown when** `PREP_OB2.needs(store)`: no `pl.ob2` and nothing answered. **Flag** `smd_prep_ob2`, default ON; `"0"` or
+  `?prepob2=0` = the old four-step onboarding (tested by `test/run-prep-plan-ui.mjs`).
+- **Gotcha:** `paint()` patches the same screen in place and matches untagged nodes by tag name, so the loading screen
+  turning into the question dropped the options. The question's blocks carry `data-key` (`o2-qopts`, `o2-explain`,
+  `o2-streak`, `o2-cta`).
+- **Tests:** `test/prep-ob2.test.mjs`, `test/run-prep-ob2-ui.mjs` (PG Medicine -> NEET SS -> Cardiology through finish;
+  MBBS Paediatrics with Skip and no file; flag off), light and dark. Not seen on a phone yet.
+
+## Progress belongs to the account, not the phone (2026-12-04, `prep-acct.js`, loader `prep235`)
+Owner: three accounts on one phone showed the same score (60/100); "link all the progress to the concerned id only,
+wherever they sign in they should show that progress". Cause: one device-wide store `smd_prep_v1`, no owner, and sync
+was opt-in.
+- **Scope:** `prep-acct.js` (first in the loader list, runs before prep.js reads the store). `smd_prep_v1` always holds the
+  ACTIVE account's store; the outgoing one is stashed under `smd_prep_v1:<uid>`; owner in `smd_prep_owner`. The key is the
+  Firebase uid, one-to-one with the StewardMD ID (`steward-id.js` mints it per uid). Sign-out stashes and clears.
+  Auth callback is authoritative (null = sign-out); at load only a resolved user is acted on.
+- **One-time claim:** the pre-existing unowned store goes to the first account that signs in (`smd_prep_claimed`); a copy
+  stays in `smd_prep_v1:legacy`. Later accounts start empty and get their progress from the server.
+- **Sync on by default** for a signed-in account (`PREP_SYNC.auto()`), unless the user switched it off for that uid on this
+  phone (`smd_prep_sync_v1.optout`). Needs the D1 `prep_sync` table (migration 0001) applied on the server.
+- **Flag:** `smd_prep_acct`, default ON, `"0"` = old behaviour (also stops auto sync). Reset: delete `smd_prep_owner`.
+- **Not scoped:** IndexedDB decks (already per uid via /api/prep/decks), device prefs (buddy, flags), Focus/Play data inside
+  the store are scoped because they live in it. `onboard-v2.js` still writes the active store before PrepNucleus opens.
+- **Tests:** `test/prep-acct.test.mjs`, `test/prep-sync-route.test.mjs` (auto sync, second phone, other account, opt-out),
+  `test/run-prep-acct-ui.mjs`. Not seen on a phone yet.
+
 ## Study buddy looks, energy, redeem cheer, daily nudge (2026-11-28, `?v=prep210`)
 Owner (for a friend): "more active and motile, engaging; encouraging when right or when old ones which were wrong are
 now right; 5 more variants, very active, funny; small settings; remind once a day until used, then never".
@@ -2329,3 +2376,28 @@ Owner (Revenge screenshot, "No explanation is stored for this question yet"): "I
 - 2026-12-01 (owner: "All videos play at 2x speed, half their time"): the celebration films, the PrepNucleus intro and the boss clip play at playbackRate 2 (defaultPlaybackRate too, so an orientation src swap keeps it). Haptic beats follow the video clock, so they stay on the hits; the boss hero fallback timer is halved.
 - 2026-12-01 (owner: "1.5x please and PrepNucleus also"): every video (celebration films, PrepNucleus intro, boss clip) now plays at 1.5x instead of 2x.
 - 2026-12-02 (owner): the PrepNucleus intro is back at 1x (films and boss clip stay 1.5x). Strong haptics: a heavy thump at the start, a double pulse on each hit, a success tap as the logo settles. The first intro ever is unskippable; after that a small liquid-glass skip button sits bottom right (localStorage smd_prep_startup_seen).
+
+## Free access: owner grants and PrepNucleus codes (2026-12-04, `?v=prep234`)
+Owner: "give powers of granting access to PrepNucleus to any user in admin section (to students without payment) or
+coupon based access (coupon created in admin)".
+- **Storage**: `entitlements/{uid}` fields `prepGrantExp`, `prepGrantForever`, `prepGrantSource` ("admin" or
+  "coupon:<CODE>"), `prepGrantAt/By/Note`. Kept APART from paid `prepProExp`, so removing a grant never removes paid
+  time, and a grant is never counted as a payment (`prepFirstPaidAt` untouched). `prepProView` returns whichever
+  ends later, plus `grant` when one is live. Code: `functions/_prep_pro.js grantPrep / revokePrepGrant / grantView`.
+- **Admin, User control**: "PrepNucleus Pro" section on any account: 1 month to 1 year or no end date, optional note,
+  Remove free access. Endpoints `POST /api/entitlements/admin/prep-grant|prep-revoke|prep-status`
+  ({uid|smdId|email|regNo, days|forever, note}), owner-gated like the rest of `admin/`.
+- **Admin, Coupons**: "Unlocks: PrepNucleus Pro" makes a `type:"prep"` code (`functions/_coupons.js`), optional
+  "Verified students and interns only" (`studentsOnly`, checked against the `traineeVerified` claim). Revoking a code
+  removes only grants that still came from it; paid time and later owner grants stay.
+- **App**: PrepNucleus Pro screen has "Have a code?" (POST `/api/billing/coupon/redeem`). Hidden on iOS, as the app
+  Pro paywall already does: App Store rule 3.1.1 bars unlocking content with the app's own codes. Owner grants are
+  server-side and work on iOS. Free access shows "Given to you free of charge. Nothing to pay or cancel."
+- Tests: `test/prep-access.test.mjs`, `test/run-userctl-admin-ui.mjs`, `test/run-prep-pro-ui.mjs`.
+- **Confirmation email** (2026-12-04): `functions/_email.js prepEmailOpts / emailPrepConfirmation`, same Apple-style
+  shell as every StewardMD email plus a new `receipt()` rows block. Three versions: paid (receipt: plan, access until,
+  amount only when the payment carried it, method, date, reference), admin ("Given by The StewardMD team", Free),
+  code (the code, Free). Sent by `_prep_pro.js notifyPrep` from: `fulfilPurchase` (once per payment ref; webhook
+  replays send nothing), the admin grant (User control "Email them", ticked by default), the first redeem of a
+  PrepNucleus code. Greets by first name (students), never "Dr.". Store purchases do not promise the 7-day refund.
+  Preview: `/api/email-preview?kind=prep-paid|prep-store|prep-admin|prep-coupon` (owner). Needs `RESEND_API_KEY`.

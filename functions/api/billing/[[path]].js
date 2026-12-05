@@ -23,13 +23,14 @@ import { verifyPurchase, daysFromExpiry, iapConfigured } from "../../_iap.js";
 import { lookupUidByEmail, lookupUserByUid, getUserClaims } from "../../_fbadmin.js";
 import { emailProConfirmation } from "../../_email.js";
 import { createCoupon, redeemCoupon, revokeCoupon, listCoupons } from "../../_coupons.js";
-import { identify as usageIdentify, usageKeyFor, usageKv, meterEmail } from "../../_usage.js";
+import { identify as usageIdentify, usageKeyFor, usageKv, meterEmail, usageConfig } from "../../_usage.js";
+import { allowanceMatrix } from "../../_aibudget.js";
 import { getCredits, dailyCostCap, adminSetCredits, addCredits, setUserCostCap, costCapOn, foundingDailyCap, grantFoundingPool, addTokens, inrToMt, MT_PER_INR, tokenPackFor, tokenPacks } from "../../_credits.js";
 import { getEntitlement, writeEntitlement, clinicLimit, deviceLimit, recordTierPurchase, effectiveTierFor, oncoAddonActive } from "../../_entitlements.js";
 import { oncoTrialState } from "../../_features.js";
 import { deviceLockOn } from "../../_devices.js";
 import { cfgPrice, warmBillingCfg, getBillingCfg, setBillingCfg } from "../../_billingcfg.js";
-import { quoteFor, markCheckout, fulfilPrep, prepPlanKeyForProduct, prepProView, prepCfg, prepAddonPlan } from "../../_prep_pro.js";
+import { quoteFor, markCheckout, fulfilPrep, prepPlanKeyForProduct, prepProView, prepCfg, prepAddonPlan, notifyPrep } from "../../_prep_pro.js";
 import { quotaOn, quotaKv, quotaPacks, quotaPackFor, packKeyForProduct, credit as quotaCredit, state as quotaState,
   msgTiers, msgTierFromPlanKey, msgTierKeyForProduct, msgPurchasePatch } from "../../_quota.js";
 
@@ -118,7 +119,17 @@ export async function fulfilPurchase(env, uid, planKey, months, source, deps) {
   const grant = (deps && deps.grantPro) || grantPro;
   /* PrepNucleus Pro buys the prep_pro entitlement only (never StewardMD Pro). Needs a payment ref
    * (deps.ref) so a webhook replay is a no-op and the referral credit is paid once. */
-  if (/^prep:/i.test(String(planKey || ""))) return fulfilPrep(env, uid, planKey, { source, ref: deps && deps.ref, days: deps && deps.days, platform: deps && deps.platform }, deps);
+  if (/^prep:/i.test(String(planKey || ""))) {
+    const pr = await fulfilPrep(env, uid, planKey, { source, ref: deps && deps.ref, days: deps && deps.days, platform: deps && deps.platform }, deps);
+    // Receipt email once per payment: a webhook replay (or payment.captured + order.paid) returns already.
+    if (pr && pr.ok && !pr.already) {
+      const pv = pr.prepPro || {};
+      const n = await notifyPrep(env, uid, { how: "paid", plan: /^prep:month/i.test(String(planKey)) ? "month" : "year", amountPaise: +(deps && deps.amountPaise) || 0,
+        method: /^iap/.test(String(source)) ? "iap" : String(source || ""), platform: deps && deps.platform, ref: deps && deps.ref, until: pv.until, forever: pv.active && !pv.until }, deps);
+      pr.emailed = !!(n && n.ok);
+    }
+    return pr;
+  }
   // Quota packs (patient credits / Scribe consults) — units re-read from the server price table, never
   // from the payment note. Keyed by uid, which is what functions/_quota.js meters.
   /* Clinic Messaging subscription. It buys a MONTHLY ALLOWANCE, not Pro and not a plan tier, so it
@@ -345,7 +356,8 @@ export async function onRequest(context) {
     }
     if (method === "GET" && seg === "plans") {
       // Public, user-identical pricing for the paywall. Safe to cache; changes rarely.
-      return json({ currency: "INR", plans: plans(env), promoUntil: promoUntil(env), mtPerInr: MT_PER_INR }, 200, "public, max-age=600");
+      return json({ currency: "INR", plans: plans(env), promoUntil: promoUntil(env), mtPerInr: MT_PER_INR,
+        allowances: allowanceMatrix(env, usageConfig(env).proDailyTokens) }, 200, "public, max-age=600");
     }
 
     // ---- native IAP: the app POSTs a verified Play/App Store subscription purchase -> we confirm it with
@@ -473,7 +485,7 @@ export async function onRequest(context) {
         const uid = rawUid(String(notes.uid || ""));
         // Ref = the ORDER id: payment.captured and order.paid both fire for one purchase.
         const ref = "rzp:" + (pay.order_id || pay.id || "");
-        if (uid) { try { await fulfilPurchase(env, uid, notes.plan, notes.months, "razorpay", { ref }); } catch (e) {} }
+        if (uid) { try { await fulfilPurchase(env, uid, notes.plan, notes.months, "razorpay", { ref, amountPaise: +pay.amount || 0 }); } catch (e) {} }
       }
       return json({ ok: true });   // always 200 so Razorpay doesn't retry-storm
     }
@@ -526,7 +538,7 @@ export async function onRequest(context) {
           if (sr.ok && String(s.state).toUpperCase() === "COMPLETED") {
             const mi = s.metaInfo || {};
             const uid = rawUid(String(mi.udf1 || ""));
-            if (uid) await fulfilPurchase(env, uid, mi.udf3, mi.udf2, "phonepe", { ref: "pp:" + merchantOrderId });
+            if (uid) await fulfilPurchase(env, uid, mi.udf3, mi.udf2, "phonepe", { ref: "pp:" + merchantOrderId, amountPaise: +s.amount || 0 });
           }
         } catch (e) {}
       }
@@ -555,6 +567,11 @@ export async function onRequest(context) {
         if (!uid) return json({ error: "signin-required" }, 401);
         let body = {}; try { body = (await request.json()) || {}; } catch (e) {}
         const r = await redeemCoupon(env, body.code, uid);
+        // PrepNucleus code: confirmation email on the first redeem only.
+        if (r.ok && r.type === "prep" && !r.already) {
+          const pv = r.prepPro || {};
+          try { const n = await notifyPrep(env, uid, { how: "coupon", code: r.code, until: pv.grant ? pv.grant.until : pv.until, forever: !!(pv.grant && !pv.grant.until) }); r.emailed = !!(n && n.ok); } catch (e) {}
+        }
         // Founding-Doctor SKU: apply the fixed annual AI pool + ~0 daily cap (keyed by email, like the meter).
         if (r.ok && r.founding && !r.already) {
           try {
@@ -562,7 +579,7 @@ export async function onRequest(context) {
             if (meterEmail(who)) { const kv = usageKv(env); await setUserCostCap(kv, meterEmail(who), foundingDailyCap(env)); await grantFoundingPool(env, kv, usageKeyFor(who)); }
           } catch (e) {}
         }
-        return json(r, r.ok ? 200 : (r.reason === "signin-required" ? 401 : 404));
+        return json(r, r.ok ? 200 : (r.reason === "signin-required" ? 401 : r.reason === "students-only" ? 403 : 404));
       }
       // owner-only management
       if (!(await ownerOK(request, env))) return json({ error: "unauthorised" }, 401);

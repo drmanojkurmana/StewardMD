@@ -42,3 +42,9 @@ Test: `test/run-userctl-admin-ui.mjs`, `test/maik-pro-daily-tokens.test.mjs`.
 account lookup minted an `identitytoolkit` token, the Firestore profile read and the budget write reused it and got
 403 "insufficient authentication scopes" (shown as `fs_get 403` / `fs_commit (403)`). It now caches per scope.
 Test: `test/fbadmin-token-scope.test.mjs`.
+
+## PrepNucleus free access (2026-12-04)
+User control gains a "PrepNucleus Pro" section (give for a period or with no end date, remove). The coupon card
+is now "Coupons: Pro and PrepNucleus": choose what a code unlocks, and for PrepNucleus whether only verified
+students and interns may redeem it. Details in [[modules/PrepNucleus]]. Test: `test/run-userctl-admin-ui.mjs`
+(needs `CHROME=<chromium> CHROME_FLAGS=--no-sandbox` on Linux).

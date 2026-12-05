@@ -5,6 +5,107 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-05 · Startup without the white gap; onboarding until sign-in; case top row
+- **Native splash lifts at first paint.** `index.html`'s boot script hides the Capacitor SplashScreen as soon as
+  `#smdBootSplash` has painted (two rAFs), and queues the logo haptics there. Before, only `native-bridge.js` (deferred,
+  runs after the whole page parses) did it, which left about 1.3 s of plain white on the phone. `native-bridge.js`
+  skips when `window.__smdNativeHandoff` is set.
+- **Early teal cover** (`#smdFlowCover`, onboard-flow.js, z 799) while the pre-sign-in onboarding is due, so Home and
+  the sign-in sheet never flash between the splash and "Who are you?". Removed by `SMD_FLOW.uncover()`.
+- **Onboarding shows on every open until someone is signed in** (owner: "Storyboard should show up till sign in was
+  done"). `smd_ob2_pre_done` is now sessionStorage (one run). localStorage `"keep"` is the only lasting opt-out (test
+  harnesses); the old `"1"` from v902 is dropped on load.
+- **Case and demos top row:** "<" chevron at the top left (later beats only), no Skip; Escape still leaves. The row
+  shares the line with the Sign in pill.
+- **Dose result:** a plain dark block, bold white text. No tinted fill, accent border or glow (owner: no "vibe coded"
+  highlighting).
+- **Teal theme fixes:** the main button and "Your pick" tag use real dark ink (they used the transparent bg token and
+  went blank); the specialty sheet is a solid panel.
+- **iPad Knowledge Base:** the Image Library card and Specialties start level with the search.
+- **Every tool story ends in a playable example** (owner: "Every storyboard should have a wow example ... order of
+  storys should be in order of wow factor"; scope chosen: top 12 tools first). Antibiogram plays the 3 AM case;
+  `onboard-demos.js` adds `t_interactions, t_codeblue, t_dictate, t_electrolytes, t_insulin, t_dosecalc, t_calculators,
+  t_drugmenu, t_pglog, t_icdsearch, t_followcare`. The toolkit keeps the persona's tool choice and first tool, then
+  orders the rest by `SMD_PERSONA.WOW` (tools with an example first, labelled "Try it"). Each clinical figure carries a
+  source line. Text must not start with "Loading/Fetching/Syncing/Preparing" or skeletons.js turns it into a placeholder.
+  The other 77 tool stories still end without an example (next batches).
+
+## 2026-12-05 · Onboarding, second pass: StewardMD intro back, dust handover, teal everywhere, tap to advance
+**Decision.** Supersedes most of "moves as one piece" below. The classic StewardMD boot splash is back for guests (no
+dot-logo splash) and the intro poster opens with its StewardMD logo phase again (4 s), then the credit card (4 s); the
+hand-drawn pulse line under the logo is gone. Nothing mixes between screens: `SMD_FLOW.releaseEl` lays a frozen copy of
+the leaving screen (`.smd-dust-ghost`, ids kept so its CSS applies) over the next one and crumbles it left to right in
+pieces (`dieAt`), each piece blowing up and right as dust on the veil; `land` and `take` are no-ops. Every onboarding
+screen (who are you, story, demos, case, stage) sits on the intro poster's teal gradient with light ink, light phone or
+dark (`html.smd-ob-teal`, flag `smd_ob_teal`). Story: no Next, no Skip / "Sign up or sign in" pair; a tap anywhere moves
+on (questions wait for an answer); hint "Tap anywhere to continue". Sign in is one liquid-glass pill top right
+(`#smdOb2Pre`) on every pre-sign-in screen, toolkit and Pro included. The first question reads "Who are you?".
+**Why.** Owner: "Get back StewardMD loading intro", "what the hell is that mixing", "disappear like half of the world
+in Avengers Endgame", Skip "bad", Next "remove", Sign in "liquid glass", "Remove that hand written", then "if teal
+background and white not mixing use the same gradient for storyboard too" and "Cool, mixing well, use this".
+**Trade-off.** For about 1.2 s a ghost copy with the same id as the screen exists (inert, aria-hidden); tests that look
+for a screen must skip `.smd-dust-ghost`. Up to 3200 dust grains on iPad.
+**Status.** `smd_ob_flow = "0"` turns the dust off, `smd_ob_teal = "0"` brings back the white / black screens. Branch
+`claude/onboard-snap-*`; reaches phones by OTA when the owner says.
+
+## 2026-12-05 · PrepNucleus first open is the owner's mobile prototype, in PrepNucleus colours
+**Decision.** New `prep-ob2.js` replaces the four-step plan onboarding on the first PrepNucleus open, built screen for
+screen from the owner's mobile prototype (hook + who are you, specialty, group + SS target, pains, 5/10/20 minutes, plan
+with 18%, first question, habit time, finish; Skip on every screen but the last), plus a "Not another MCQ bank" screen
+before the plan listing what PrepNucleus offers (owner addition; only shipped features), with the PrepNucleus logo and theme
+colours. The first question is a real bank question from the subject matching the specialty and grade. Details in
+[[modules/PrepNucleus]].
+**Why.** Owner: "same as the prototype, 100% similar", "not oncology question for all", "rather than green use
+PrepNucleus theme colors". Do not trim prototype elements (quote, 18%, Most popular) on our own judgement.
+**Trade-off.** Em-dashes in the prototype copy become ":" or "·". The question needs the subject's bank file; offline
+it says so. The quote is the prototype's sample until real, consented quotes replace it.
+**Status.** Flag `smd_prep_ob2` default ON, `"0"` restores the old flow. Unit + headless tests pass. Reaches phones by OTA.
+
+## 2026-12-05 · Onboarding moves as one piece: dots carry between screens, one teal splash
+**Decision.** `onboard-flow.js` (`window.SMD_FLOW`) draws a full-screen dot veil (`#smdFlowVeil`) that carries the
+picture between screens: a screen that leaves turns into dots (`releaseEl`, or the story's own particles via `release`),
+the next screen's text and buttons gather those dots and fade in (`land`), and the story seeds its particles from them
+(`take`). A stage backdrop (`#smdFlowStage`) covers the landing page and Home between screens, from the poster to the
+moment the disclaimer card is on screen. A guest's boot splash draws the logo in dots on the dark teal gradient
+(`.sbs-dots`); the developer credit card follows on the same teal; then the teal fades into the story colour (white
+`#f6f5f2` with a light phone, black `#0a0a0a` with a dark one) while the dots gather into the "who are you" screen. Same
+formula in both modes. The intro poster lost phase 1 (a second logo splash) and phase 2 (antibiotic resistance
+statistics); it is the credit card alone, 4 seconds. `page-motion.js` skips the stage, veil and onboarding roots so a tap
+does not ghost a grey box into them.
+**Why.** Owner: "just cutoff from intro to storyboard"; chose dots morph and one splash; then "remove the starting
+antibiotic statistics, that doesn't mix well" and asked for the teal start to fade into the white or black storyboard.
+**Trade-off.** Signed-in users keep the classic splash (it personalises). Up to 820 dots on a canvas for about a second
+per handover. Off switch per device: `smd_ob_flow = "0"`; reduced motion turns it off too.
+**Status.** `test/onboard-flow.test.mjs`, `test/run-splash-ui.mjs` (4 landing glass failures are pre-existing on main),
+`test/run-onboard-pre-ui.mjs`, `test/run-onboard-demos-ui.mjs`. Reaches the phone with build-www + OTA (held for owner).
+
+## 2026-12-05 · Pathway viewer: one screen on a tablet, either way up, nothing scrolls in Fit
+**Decision.** The full-screen pathway viewer (`reasoning.js` `pathView`) no longer scales the whole page down (amends the
+2026-12-01 "whole page on screen" fit: on an iPad it drew the page at 0.40, a narrow column of tiny text). On a tablet
+(frame at least 560 x 860, either way up) each `kb/pathways` page fits itself to the screen through `window.__pwLayout`
+(`pathway-fit.js` `solve()`): it tries a few arrangements (landscape: controls and treatment card left, tree right;
+portrait: controls across the top with card and tree side by side, or controls, tree and card stacked) and column splits,
+finds the largest text zoom (CSS `zoom` on the controls and card, binary search) at which everything fits, reads the
+tree's fitted scale, and keeps the arrangement whose weaker of the two against its target (text 0.9, tree 0.75) is best.
+Compare fits its table in the tree's place, with no word split. Zoom draws the tree larger, panned in its panel.
+Phones: one column at the screen width, scrolled. Treatment card: guardrail before the details.
+**Why.** Owner (iPad): "fit well on iPad rather than shrink and unshrink", then "all should fit in one page on horizontal
+or vertical mode with good visibility without compromising anything, without a need to scroll anything, in fit mode".
+**Trade-off.** One screen means the text and tree size follow the amount of content: about 15px text and a 0.72 tree on
+an 11-inch iPad for breast cancer, but a pathway with very long labels (Dravet) drops to about 12px text and a 0.42 tree;
+Zoom is the way in there. If even the smallest text (zoom 0.55) cannot fit, the card scrolls rather than clip. The solve
+costs about 60 ms per change in headless Chromium. The off-template page (`oncology-hyponatremia-clinical-decision-tree`)
+stays one column.
+**Status.** `node test/run-pathway-view-ui.mjs` 100/100 (six tablet sizes both ways up, rotation, subtype/biomarker change,
+Compare, Zoom, phones, four other pathways, the off switch). Off switch per device: `smd_pathview_wide = "0"`.
+Reaches the phone with build-www + native build/OTA.
+
+## 2026-12-04 · First-run onboarding v2 built behind a server A/B arm, OFF by default
+**Decision.** Six-step first run (`onboard-v2.js`, `/api/onboarding/*`, `functions/_onboard_v2.js`) per [[Onboarding-Conversion-v2]]. The server assigns a sticky arm by SHA-256(salt+uid) to phone-verified accounts first seen after `ONBOARD_V2_START`; `ONBOARD_V2_SPLIT` (default 0) is the share in arm B. Arm B replaces the welcome role picker; the guided tour still follows. Owner choices: registration stays required (purge unchanged, disclosed in Step 3); role-based paywall preselect in arm B only (amends 2026-09-18 only if B wins); exam users are sold PrepNucleus, but only once `smd_prep_pro_enforce` is on, otherwise Step 5 shows the plan and sells nothing; testimonials by initials only; ₹ everywhere; "Restore purchases" on Android (a server re-sync, Android buys through Razorpay, not Play); push copy states no frequency until a server cap exists.
+**Why.** Test conversion without touching anyone not enrolled: split 0 = byte-for-byte today's first run; `smd_onboard_v2="0"` forces off per device, `"1"`/`?ob2=1` forces on for testers.
+**Trade-off.** Two paywall fixes ship to everyone: a free-week user is no longer thanked as a payer ("Pro active ... Thank you!"), and Android shows Restore purchases. Spec items not built (need data or server work first): the free/Pro allowance numbers (no matrix in `/billing/plans`), home tile pinning, specialty guideline-change pushes and the 3-a-week cap, the state-count job (`ob2:statecount` KV) and the 14-day cohort job. The default antibiogram becomes the user's REGION pooled scope (no state scope exists), only when the store lists it.
+**Status.** `test/onboard-v2.test.mjs` 28/28, `test/paywall-onboard.test.mjs` 10/10, `test/run-onboard-v2-ui.mjs` 99/99 in headless Chromium. Recovery tag `pre-onboard-v2-2026-12-04`. Not live until the owner sets `ONBOARD_V2_START` + `ONBOARD_V2_SPLIT` and ships a native build/OTA.
+
 ## 2026-11-27 · ResearchMD: trials, retractions, OpenAlex and PaperOrchestra ON for all
 **Decision.** Owner turned the four research features on for every phone: app flags default ON (`!== "0"`, so "0" is a per-device off switch) and server switches `RESEARCH_TRIALS_ENABLED="1"`, `RESEARCH_PO_ENABLED="1"` in `wrangler.toml` production. The research worker now forwards `RESEARCH_GATEWAY_URL` and `RESEARCH_API_URL` to the container; without them every manuscript_draft job failed `gateway_unconfigured`.
 **Why.** Owner: ship all, AI drafting on. The app reads these flags only from localStorage, so default ON in code is the only way to reach every phone through OTA.
@@ -12689,3 +12790,104 @@ A set (PYQ paper, subject of a paper, module PYQs, NEET-SS paper, plan day) is t
 complete: a test once submitted, practice once every question is answered or timed out. A lesson is ticked when its last
 step is reached. Opening alone never ticks; a ticked set still opens and can be redone (the tick date updates). Stored
 in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mode. See [[modules/PrepNucleus]].
+
+
+## 2026-12-04 - Onboarding v2 second pass: story + case, push cap, prep enforcement ON
+- **Story**: owner chose "Particle opener + case" and "Dark cinematic". Step 0 is a 3:12 AM opener then a playable
+  example case (onboard-case.js). It uses only verified dose rules (`SMD_SAFETY.renalDoseFor`, drafts hidden) and the
+  real antibiogram pool, says "Example patient" on every beat, and grades taps without "correct/wrong answer" wording.
+- **Update pushes capped at 3 a week per device** (`UPDATES_PUSH_WEEKLY_CAP`, clamped 1 to 3), so the step 3 promise
+  "at most 3 a week" is enforced by the server, not just stated.
+- **PrepNucleus enforcement ON by default** (owner: "Turn ON now"), before a real payment test. Risk: a payment path
+  failure would lock free users out of paid content with no way to pay. Kill switch: `smd_prep_pro_enforce = "0"`.
+- **Step 4 stat narrowed** to "doctors registered with the <State> council have verified their registration", because
+  nothing records per-account app opens; the draft's "opened in the last 30 days" could not be backed.
+- **Recovery point**: commit `6df6d431` (onboarding v2 first pass) is the parent; the recovery tag push was refused (403).
+
+## 2026-12-04 - Onboarding v2 ON by default, 100%, no control group
+- Owner: "Merge now", rollout "100%", then "turn on by default". `functions/_onboard_v2.js` defaults
+  `ONBOARD_V2_SPLIT` to 100 and `ONBOARD_V2_START` to 1796380753836 (2026-12-04); accounts from before never enrol.
+- Trade-off: with no arm "a", the 14-day cohort job has no comparison; it still reports arm "b" conversion.
+- Kill switch: Pages env `ONBOARD_V2_SPLIT=0` (server, no app rebuild); per phone `smd_onboard_v2 = "0"`.
+
+## 2026-12-04 - No guest access on the sign-in gate
+- Owner: "Remove guest session option". `#guestBlock`/`#guestBtn` stay in `index.html` but are hidden by
+  `#gateNoGuestCss` (`display:none!important`): app.js binds both at boot and throws if they are missing.
+- Copy no longer mentions guest (subtitle, fineprint, the app.js "trial used" branch). A guest session already
+  running on a phone still expires normally through `guest-timer.js`.
+- Undo: delete the `#guestBlock,#guestBtn` rule in `#gateNoGuestCss`.
+- Same change: the gate mark is now an app-icon tile (white knot on a dark teal gradient squircle, 88px; "MD" #1f9a88 on the gate) instead of the flat 150px teal glyph.
+- Landing CTA "Start Clinical Assessment" (owner: "vibe coded"): solid near-white button with a chevron, no gradient
+  or teal glow, in `#splashCtaCss`, so the landing and the sign-in screen share one primary button style.
+
+## 2026-12-04 - An account is required; no way past the sign-in gate
+- Owner (screen recording): the gate's X (`#accountGateClose`, shown when the gate was opened from the drawer's
+  "Sign in") closed it and left a signed-out person in the app as "Not signed in / Guest mode".
+- Fix: `#accountGateClose{display:none!important}`, and `account-required.js`, a watchdog (1.5 s, visibility,
+  pageshow, storage, gate class changes): no google/email/apple/tester account (or Firebase user) and no first-run
+  screen up -> the gate is shown again. A leftover guest account is deleted. Never edits app.js.
+- Tests: `test/account-required.test.mjs`, `test/run-account-required-ui.mjs` (needs `node test/serve.mjs . 8961`).
+
+## 2026-12-04 - Onboarding before sign-in, for everyone who is not signed in
+- Owner: "all users should go thru onboarding (unless signed in)", with an option for someone who already has an
+  account (reinstall, signed out). Choices: after the brand intro; story + example case + the 3 questions before
+  sign-in; "Sign in" top right on every one of those screens.
+- `onboard-v2.js` pre mode (`runPre`, `finishPre`, `watchPre`): starts once `#smdBootSplash`/`#introPoster` are gone
+  and nobody is signed in. Floating `#smdOb2Pre` "Sign in" (z above story/case). Answers -> `smd_ob2_pre`; done ->
+  `smd_ob2_pre_done`; "Sign in" also sets `smd_ob2_returning` (onboarding.js then skips the welcome + tour).
+  Hand-over: the landing's own button (disclaimer) if the landing is up, else the sign-in gate.
+- After sign-in, `run()` seeds from `smd_ob2_pre` and starts at Step 2 (no story twice). Sign-out (`smd:signout`)
+  clears all three keys, so the next person gets onboarding again.
+- `onboard-v2.js` boot no longer gives up waiting for sign-in after 60 s (it marked "skip", so a slow sign-in
+  never got onboarding).
+- Starts only when `#accountGate` is in the page (test harnesses remove it to test one view; on a phone it always exists).
+- Kill switch: `smd_onboard_v2 = "0"` on the phone. Test: `test/run-onboard-pre-ui.mjs` (serve on 8962).
+
+## 2026-12-04 - Persona onboarding: ask who they are first
+- Owner: "every one gets same onboarding ... the case is used well by a medicine or icu doctor. What about others.
+  First lets ask who they are then start onboarding accordingly." Choices (AskUserQuestion): a playable demo per
+  family; role first, then a persona story; Pro after the toolkit, persona-specific.
+- Flow (before sign-in): Step 10 "Who is using StewardMD?" (role; specialty chips for resident, consultant, clinic)
+  -> the persona's particle story (`onboard-story.js` tracks `p_<family>`) -> its demo -> Step 11 ranked toolkit
+  -> Step 12 Pro for their tools ("Continue free" / "Show me Pro after I sign in") -> sign-in. Signed in, the flow
+  resumes at Step 1 (job, pain) with the role kept; Step 6 (plans) shows if they asked for Pro.
+- `onboard-persona.js`: role + specialty -> family (student, intern, medicine, icu, surgery, eye, anaes, obg, paeds,
+  clinic), ranked Home tools (specialty module first; clinic keeps Queue + FollowCare first; residents add ResearchMD
+  + eLogbook, consultants FollowCare + Documents + Dictate), Pro lines. Every tool is a real `home.js` act and every
+  Pro line maps to a paid BUDGET feature in `onboard-v2.js` (unit test checks both).
+- `onboard-demos.js`: 7 demos (surgeon, eye, anaes, obg, paeds, student, clinic); medicine, ICU and interns keep the
+  night-call case. All example patients, drawn images, standard teaching with the source named. Nothing saved or sent.
+- After sign-in the persona's top 4 tools are pinned first on Home (after the job's tool).
+- Kill switch: `smd_ob2_persona = "0"` brings back the one shared story and case. Tests:
+  `test/onboard-persona.test.mjs`, `test/run-onboard-pre-ui.mjs` (8962), `test/run-onboard-demos-ui.mjs` (8963).
+
+## 2026-12-04 - Persona onboarding audit: interns escalate, stories wait for Next
+Owner audit: "intern ... here to assist not decide antibiotics"; "remove auto timer, let the user click"; keep the point graphics.
+- Story scenes no longer auto-advance or advance on a stray tap; each waits for its Next button (Left arrow goes back).
+- Interns get their own demo (`onboard-demos.js` intern): qSOFA, the hour-1 tasks that are theirs (cultures, line and labs, fluids per protocol; never picking the antibiotic), and an SBAR call to the senior. Antibiogram is out of the intern toolkit.
+- Non-bedside specialties (radiology, pathology, pre/para-clinical, community, forensic, admin, nuclear, transfusion, psychiatry, PMR, sports) are the `desk` family: no ward story or demo, straight to their toolkit; consultants there do not get FollowCare.
+- Clinical fixes: lap appendicectomy ports (umbilical, suprapubic, LIF); paeds asks the 60 mg/kg/day limit (IAP/WHO), not a fixed 6-hourly rule; clinic Rx uses telmisartan + metformin, generic names in capitals, registration number and diagnosis on the pad.
+- Follow-up (owner: "Do all"): Medical officer role (`mo`, profile role doctor; casualty/PHC/CHC/govt; Code Blue, antibiogram, doses, certificates/MLC docs first). Surgeon prophylaxis now teaches timing and duration (one dose within 60 min, none after closure) and names ICMR 2019 Table 10.2 (pip-taz or cefoperazone-sulbactam for appendicectomy) beside cefazolin + metronidazole, with hospital policy deciding. Anaesthesia opens in the OT (spinal hypotension at caesarean: phenylephrine first). O&G adds PPH (oxytocin + tranexamic acid within 3 h). The medicine case note records cultures before the first dose.
+
+## 2026-12-04 - One story per specialty and per tool; light and dark follow the phone
+- Owner: the same 3 AM case for everyone was wrong. 171 subgroups (student, intern, MO, 56 specialties x resident / consultant / clinic).
+- `onboard-tales.js` (`SMD_TALES`): each of the 56 profile specialties has its own three-scene case and tool list; a role scene is added (resident: eLogbook + ResearchMD; consultant: same case, then the OPD with FollowCare + MAiTRI; clinic: queue, prescription, FollowCare). Tracks `s_<slug>_<role>`; MO gets `p_mo`. Unit test checks all 171 sequences differ.
+- Every Home tool with a toolkit row has its own story (`f_<act>`); the toolkit rows are buttons with a Story pill, the story returns to the toolkit.
+- Before sign-in: Skip and "Sign up or sign in" under every story scene, the toolkit and Pro; the top Sign in pill hides while that row is shown.
+- Colour: owner rejected gradient variants; kept the monochrome look. Dark background on a dark phone, light (#f6f5f2) on a light phone, from `body.dark` (theme-sync follows the OS).
+- Toolkit ranking now comes from the specialty's tales tool list (SPEC_FIRST no longer ranks); tools the phone cannot open (e.g. KardiQ X without an access code) are left out.
+
+## 2026-12-04 - Stories show the problem first, with a sourced number
+- Owner: "show mistakes first, problems in any story first then solving it with app", "for every story show some statistics", and a related dot shape for every story, like the scalpel.
+- Each specialty story (`onboard-tales.js` `PROB`): the moment, then the mistake, then a published number over the specialty's signature shape cracked apart (`broken`, haptic `scatter`, count-up, "Source: ..." line), then the fix re-forms the same shape whole with accent sparks (`spark`, haptic `bloom`). Then the role scene and the demo or toolkit as before.
+- Tool stories (`FSTAT`): where a published number fits, it goes after the first scene and the tool's answer re-forms its shape. Tools with no fitting number keep their three scenes.
+- 34 new dot shapes in `onboard-story.js` `EXTRA` (thermometer, syringe, monitor, microscope, flame, tooth, and so on). The tales test reads `EXTRA` keys so every shape used is checked.
+- **No 0% hallucination claim for MaiK.** Owner asked for one; declined. MaiK's offline library covers 77% of key points (`vault/modules/MaiK.md`) and `kb/ai/maik-grounding.js` removes or flags unsupported claims, so the true claim is that it checks each claim against the library. The Ask MaiK story shows the cited rates for general chatbots (Chelli, JMIR 2024: GPT-4 28.6%, GPT-3.5 39.6%, Bard 91.4% made-up references) next to that. A unit test fails on any "0%" in the tales.
+- Every number names its study; none is StewardMD's own. Bumped `onboard-tales.js?v=tales2prob1`, `onboard-story.js?v=...-persona5-prob1`, sw.js `-prob1`.
+
+## PrepNucleus progress is per account (2026-12-04)
+Owner: progress must follow the StewardMD ID/account to any phone, never be shared by accounts on one phone.
+Decision: local store scoped by uid (`prep-acct.js`), sync default ON per signed-in account with a per-account opt-out,
+first account on a phone claims the pre-existing unowned store once. Flag `smd_prep_acct` (default ON). Alternative
+rejected: drop the old store (loses a single-account user's real progress).
+

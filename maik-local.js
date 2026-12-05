@@ -601,14 +601,42 @@
     var P = plugins(); if (!P) return null;
     return (_engine === "mlx" && P.Mlx) ? P.Mlx : (P.Llama || null);
   }
+  /* MaiK Clinical 2 (MedGemma 2, Gemma 4 architecture): the shipped llama.cpp (b11696) loads the weights
+   * but llama_chat_apply_template does not recognise the Gemma 4 template, so the native engine falls back
+   * to raw "system\n\nuser" text and the model rambles. A pack with chatFormat "gemma4" gets its turns
+   * written here; with system "" the native fallback passes the text through unchanged (it tokenizes with
+   * special tokens on). Measured on the b11696 macOS slice 2026-12-04: correct, terminated answers.
+   * shortcut: assumes the native template stays unrecognised; when a llama.cpp update recognises Gemma 4,
+   * drop chatFormat from the pack (else the turns would be wrapped twice). */
+  function gemma4Turns(a, pkOverride) {
+    if (!a || typeof a !== "object") return a;
+    var M = models(), pk = pkOverride || (M && M.PACKS && _loadedPack && M.PACKS[String(_loadedPack).split("#")[0]]);
+    if (!pk || pk.chatFormat !== "gemma4" || _engine === "mlx") return a;
+    var o = {}; for (var k in a) if (Object.prototype.hasOwnProperty.call(a, k)) o[k] = a[k];
+    var sys = String(a.system || "").trim();
+    o.prompt = (sys ? "<|turn>system\n" + sys + "<turn|>\n" : "") + "<|turn>user\n" + String(a.prompt || "") + "<turn|>\n<|turn>model\n";
+    o.system = "";
+    o.prefillEmptyThink = false;   // Gemma 4 thinks only when asked (enable_thinking off by default)
+    return o;
+  }
   function llama() {
     var P = plugins();
     if (!P || !P.Llama) return null;
-    if (!P.Mlx) return P.Llama;
+    if (!P.Mlx) {
+      // Plain forwarding object (not Object.create: Capacitor plugins are proxies). Every method maik-local calls.
+      if (!_g4) {
+        _g4 = {};
+        ["available", "load", "cancel", "release", "releaseEmbed", "generateWithImage", "addListener"].forEach(function (m) {
+          _g4[m] = function (a, b) { var Q = plugins().Llama; return typeof Q[m] === "function" ? Q[m](a, b) : Promise.resolve(null); };
+        });
+        _g4.generate = function (a) { return plugins().Llama.generate(gemma4Turns(a)); };
+      }
+      return _g4;
+    }
     if (!_adapter) {
       var fwd = function (m) { return function (a) { return activePlugin()[m](a); }; };
       _adapter = {
-        available: fwd("available"), load: fwd("load"), generate: fwd("generate"),
+        available: fwd("available"), load: fwd("load"), generate: function (a) { return activePlugin().generate(gemma4Turns(a)); },
         cancel: fwd("cancel"), release: fwd("release"),
         // Images are llama.cpp only (engineFor() never picks MLX for a vision load).
         generateWithImage: function (a) { return plugins().Llama.generateWithImage(a); },
@@ -825,6 +853,7 @@
 
   // ── model lifecycle ─────────────────────────────────────────────────────
   var _loadedPack = null;
+  var _g4 = null;   // llama() wrapper that applies gemma4Turns (see above)
   // Who loaded the llama plugin last: "maik" (here) or "edge" (edge-router.js llamaAdapter).
   function llamaHeldByOther() { try { var h = window.SMD_LLAMA_HOLDER; return !!h && h !== "maik"; } catch (e) { return false; } }
   function ensureLoaded(packId, loadOpts) {
@@ -889,7 +918,8 @@
         var avail = 0, need = 0;
         try {
           avail = (a && Number(a.availableMemory)) || 0;
-          need = _engine === "mlx" ? (M.mlxBytes(packId) || 0) : (M.totalBytes(packId) || 0) + draftBytes(M, packId);
+          var _pkL = M.PACKS && M.PACKS[String(packId).split("#")[0]];   // loadBytes: measured resident size, see maik-clinical-2
+          need = _engine === "mlx" ? (M.mlxBytes(packId) || 0) : ((_pkL && _pkL.loadBytes) || M.totalBytes(packId) || 0) + draftBytes(M, packId);
           // An image answer also maps the vision projector (0.6 to 1 GB, not mmap'd, freed after the
           // answer): count it when this load is for one (audit T61, 2026-09-25).
           if (loadOpts && loadOpts.vision) { var cv = M.caps ? M.caps(packId) : null; need += (cv && cv.visionBytes) || 0; }
@@ -1446,7 +1476,7 @@
     // Guideline book (KB.GUIDE, 2026-11-30): built for hybrid search, so meaning search always joins and more, shorter
     // passages fill the evidence (5 x <=600 chars, each trimmed to its most relevant sentences: ~800 tokens).
     var GUIDE = !!KB.GUIDE, TK = GUIDE ? 5 : RAG.TOPK;   // owner 'make them faster': 5 x 600 chars (~800 tokens)
-    var useVec = (GUIDE || !rt.length) && !!(BV && BV.available());
+    var useVec = (GUIDE || (!rt.length && heatLevel() === 0)) && !!(BV && BV.available());   // hot: the add-on meaning search is skipped (the guideline book keeps it, it is built for it)
     return KB.loadBook(RAG).then(function (bk) {
       if (!useVec) return [bk, null];
       // Native book (iOS guideline book): Rust searches the memory-mapped vectors; only the question is embedded here.
@@ -1870,9 +1900,23 @@
     return { evidenceText: evidenceOf(merged), passages: merged, RAG: RAG, anchors: (g && g.anchors) || [], expansion: (g && g.expansion) || [], curated: true };
   }
 
+  /* HEAT (iPhone 2026-12-02/04: the phone reached "serious" then "critical" within two answers and the
+   * engine stopped at 0.9 tok/s). The native engine reports its thermal state after each answer; for a
+   * few minutes after a hot one the next answer is lighter (Short length, no meaning search), and while
+   * it is critical MaiK pauses instead of starting work the OS would throttle to nothing. */
+  var _heat = { state: "", at: 0 };
+  function noteHeat(perf) { var st = perf && (perf.thermalEnd || perf.thermalStart); if (st) _heat = { state: String(st), at: Date.now() }; }
+  function heatLevel() {
+    var age = Date.now() - _heat.at;
+    if (_heat.state === "critical" && age < 180000) return 2;
+    if ((_heat.state === "serious" || _heat.state === "critical") && age < 300000) return 1;
+    return 0;
+  }
+  var TOO_HOT = "Your phone is too hot for MaiK to answer on the phone right now. Give it a few minutes away from the charger, or use MaiK Edge meanwhile.";
   function answer(pkg, opts, onDelta) {
     var L = llama();
     if (!L) return Promise.resolve({ error: "on-device inference needs the native app" });
+    if (heatLevel() === 2) return Promise.resolve({ error: TOO_HOT });
     var packId = (opts && opts.pack) || currentPack();
     // opts.images = local file paths. Empty for the ordinary text path.
     var images = (opts && opts.images && opts.images.length) ? opts.images.slice(0, MAX_IMAGES) : [];
@@ -2104,6 +2148,7 @@
         // their own prompts untouched.
         if (!images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && !isGreeting(pkg && pkg.question)) {
           var depth = opts && opts.depth;
+          if (heatLevel() >= 1) depth = "brief";   // hot phone: fewer tokens is the only lever JS has
           // About me: the doctor's saved preferences (home.js maikMeLine). Stable across a thread, so it
           // comes FIRST after the stable system prompt, inside the reused KV prefix (T24).
           if (pkg && pkg.doctor) { var _me = "\nABOUT THE CLINICIAN (their saved preferences; tailor to them, never mention this): " + String(pkg.doctor).slice(0, 400); common.system += _me; common.nPredict = Math.max(256, common.nPredict - estTokens(_me)); }
@@ -2292,6 +2337,7 @@
           // perf plan #8: what the native engine measured (prefill, reuse, tok/s, thermal, draft).
           perf: (r && r.perf) || null
         };
+        noteHeat(r && r.perf);
         if (!_diag) return out;
         var _tokCount = (r && r.perf && typeof r.perf.tokens === "number" && r.perf.tokens > 0)
           ? Math.round(r.perf.tokens)
@@ -2735,6 +2781,8 @@
     "You are given the user's QUESTION and up to two web SOURCES. Read them and answer the QUESTION directly, in the format the user asked for (a short answer, a list, a comparison, a dose, steps). " +
     "Use ONLY the sources. Lead with the direct answer. Keep numbers, doses and units exactly. " +
     "If the sources do not contain the answer, say so in one line, do not guess. " +
+    // iPhone 2026-12-02: "dengue warning signs and fluid mx" listed the signs and never gave the fluid plan.
+    "If the QUESTION asks for more than one thing (for example signs and management), answer every part; for management give the drug or fluid with its dose or rate when the sources state it. " +
     "No links, no HTML, no JSON, and no code blocks.";
   var JUNK_INTERSTITIAL_RE = /\b(?:checking\s+your\s+browser|just\s+a\s+moment|enable\s+javascript|javascript\s+(?:is\s+)?(?:disabled|required)|access\s+denied|not\s+automatically\s+redirected|click\s+here\s+if\s+you\s+are\s+not|403\s+forbidden|404\s+not\s+found|502\s+bad\s+gateway|503\s+service\s+unavailable|error\s+403|cookies\s+are\s+disabled|please\s+enable\s+cookies|verify\s+you\s+are\s+human|are\s+you\s+a\s+robot|re?captcha|hcaptcha|turnstile|attention\s+required!\s*\|\s*cloudflare|you\s+don'?t\s+have\s+permission\s+to\s+access)\b/i;
   function isJunkWebPage(raw) {
@@ -3130,9 +3178,11 @@
       return b + "\n\nFrom " + parts.join(", ") + ".";
     }
     function fallback(note) {
+      // Short answers keep the fallback short too: each source cut at a sentence end near 450 chars.
+      function fit(t) { t = String(t || ""); if (!(nPred > 0 && nPred <= 150) || t.length <= 450) return t; var c = t.slice(0, 450), e = Math.max(c.lastIndexOf(". "), c.lastIndexOf(".\n")); return e > 120 ? c.slice(0, e + 1) : c.replace(/\s+\S*$/, "") + "\u2026"; }
       var fbBody = kept.length === 1
-        ? kept[0].cleaned
-        : kept.map(function (k) { return (k.site ? "**" + k.site + "**\n" : "") + k.cleaned; }).join("\n\n");
+        ? fit(kept[0].cleaned)
+        : kept.map(function (k) { return (k.site ? "**" + k.site + "**\n" : "") + fit(k.cleaned); }).join("\n\n");
       if (note) fbBody += "\n\n" + note;
       var res = { text: withAttr(fbBody), sources: sources, engine: "local", mode: "web-polish", polished: false };
       if (note) res.checkFailed = true;
@@ -3256,7 +3306,9 @@
           finish(incompleteTx());
           return;
         }
-        finish({ text: withAttr(emphasize(trimmed)), sources: sources, engine: "local", mode: "web-polish", polished: true });
+        // The fine-tune opens with "Per standard international guidelines," even when the sources are two web pages;
+        // the From line already names them (iPhone 2026-12-02: CAP, COPD, ESBL answers).
+        finish({ text: withAttr(emphasize(dropAttribution(trimmed))), sources: sources, engine: "local", mode: "web-polish", polished: true });
       }, function () {
         if (isCancelled && isCancelled()) { finish({ error: "cancelled" }); return; }
         if (npMode && isTreatmentQuestion(q) && !hasTreatmentDetail(combinedClean)) { finish(incompleteTx()); return; }
@@ -4132,7 +4184,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),

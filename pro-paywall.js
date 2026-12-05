@@ -39,6 +39,12 @@
    * away behind the "I'm a student or resident" link — self-selection, not a hidden price: every
    * tier stays reachable and buyable, and the link opens automatically if one of them is selected. */
   var _root = null, _tier = "physician", _cycle = "annual", _status = null, _plans = null, _showAll = false, _rollFrom = null;
+  /* Onboarding v2 (vault/plans/Onboarding-Conversion-v2.md, arm B only): openPaywall(feature, fresh, opts)
+   * with opts.onboard = true may preselect a tier by role, narrow the default cards, replace the icon row
+   * with up to 3 benefit lines, set the headline, and add "Continue with free". Everything else (prices
+   * from the server, strike only from `regular`, the verification bounce) is unchanged. null = today's sheet. */
+  var _ob = null, _obUsed = false;
+  function obTrack(name, d) { try { if (_ob && typeof _ob.track === "function") _ob.track(name, d); } catch (e) {} }
   var TIER_ORDER = ["student", "coresident", "pro", "physician", "physicianpro"];
   var TIER_MAIN = ["pro", "physician", "physicianpro"];
   var TIER_QUIET = ["student", "coresident"];
@@ -118,7 +124,10 @@
     return null;
   }
 
-  function close() { if (_root) { try { _root.remove(); } catch (e) {} _root = null; document.body.style.overflow = ""; } }
+  function close() {
+    if (_root) { try { _root.remove(); } catch (e) {} _root = null; document.body.style.overflow = ""; }
+    if (_ob) { var o = _ob; _ob = null; try { if (typeof o.onClose === "function") o.onClose({ pro: !!(_status && _status.pro), source: (_status && _status.source) || null }); } catch (e) {} }
+  }
 
   // SMD-09: plan text uses the Apple system font (--pp-f), and the sheet stops below the status bar
   // and Dynamic Island so the StewardMD Pro title is never cut off.
@@ -181,6 +190,14 @@
   }
   /* One row of icon benefits for the plan being looked at, icons from the app's ICONS registry. */
   function benefitRow() {
+    if (_ob && _ob.benefits && _ob.benefits.length) {
+      return '<div id="ppBenefits" role="list" aria-label="What this plan does for you" style="padding:0 20px">' +
+        _ob.benefits.slice(0, 3).map(function (b) {
+          return '<div role="listitem" style="display:flex;align-items:flex-start;gap:10px;margin-top:8px;font:600 14px/1.45 var(--pp-f);color:var(--ink,#14202b)">' +
+            '<span aria-hidden="true" style="flex:none;color:var(--teal,#0e6e63);margin-top:2px">' + ppIcoPx("check", 16) + '</span><span>' + esc(b) + '</span></div>';
+        }).join("") + '</div>' +
+        '<div style="font:500 12px/1.5 var(--pp-f);color:var(--slate-soft,#5a7184);margin:14px 20px 0">Assistive AI. You review and decide, every time.</div>';
+    }
     return '<div id="ppBenefits" role="list" aria-label="What this plan does for you" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 20px">' +
       heroOf(_tier).ben.map(function (b) {
         return '<div role="listitem" style="display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;min-width:0">' +
@@ -364,7 +381,14 @@
     var line = t ? (after ? "Free until the launch ends, " + after.replace(/\.$/, "") : inr(tierPrice(t)) + tierPer(t) + " \u00b7 " + perDayTxt(t)) + ". Cancel anytime." : "Cancel anytime.";
     return ctaBar('<button data-pp="buy" style="' + BTN + 'background:var(--teal,#0e6e63);color:#fff;cursor:pointer">' + esc(ctaLabel()) + '</button>' +
       '<div style="font:500 12px/1.5 var(--pp-f);color:var(--slate-soft);text-align:center;margin-top:10px">' + esc(line) +  (store ? '<br>Secure payment via ' + store : '') + '</div>' +
-      ((iosNativeIap() && typeof SMD_IAP.restore === "function") ? '<div style="text-align:center"><button data-pp="restore" style="min-height:44px;border:none;background:none;font:600 12.5px var(--pp-f);color:var(--slate,#2d4356);text-decoration:underline;text-underline-offset:3px;cursor:pointer">Restore purchases</button></div>' : ''));
+      (_ob ? '<div style="text-align:center;margin-top:4px"><button data-pp="obfree" style="min-height:44px;padding:0 16px;border:none;background:none;font:600 14.5px var(--pp-f);color:var(--ink,#14202b);cursor:pointer">Continue with free</button></div>' : '') +
+      ((iosNativeIap() && typeof SMD_IAP.restore === "function") ? '<div style="text-align:center"><button data-pp="restore" style="min-height:44px;border:none;background:none;font:600 12.5px var(--pp-f);color:var(--slate,#2d4356);text-decoration:underline;text-underline-offset:3px;cursor:pointer">Restore purchases</button></div>'
+        : plat() === "android" ? '<div style="text-align:center"><button data-pp="resync" style="min-height:44px;border:none;background:none;font:600 12.5px var(--pp-f);color:var(--slate,#2d4356);text-decoration:underline;text-underline-offset:3px;cursor:pointer">Restore purchases</button></div>' : '') +
+      ((_ob && iosNativeIap()) ? '<div style="font:500 11px/1.5 var(--pp-f);color:var(--slate-soft);text-align:center;margin-top:6px">Payment is charged to your Apple ID when you confirm. The subscription renews automatically at the same price and period unless you cancel at least 24 hours before it ends. Manage or cancel in Settings, Apple ID, Subscriptions.</div>' : ''));
+  }
+  /* Onboarding: the default view shows the role's cards; this reveals every plan. */
+  function obAllLink() {
+    return '<div style="padding:12px 20px 0;text-align:center"><button data-pp="oball" style="min-height:44px;padding:0 14px;border:none;background:none;font:600 13.5px var(--pp-f);color:var(--teal,#0e6e63);cursor:pointer">See all plans</button></div>';
   }
 
   // Institution coupon redeem — a doctor whose hospital paid enters the code to unlock Pro.
@@ -387,12 +411,12 @@
       .then(function (x) {
         if (btn) { btn.disabled = false; btn.textContent = "Redeem"; }
         if (x.s === 200 && x.d && x.d.ok) {
-          if (msg) { msg.style.color = "var(--teal,#0e6e63)"; msg.textContent = x.d.already ? "Already redeemed on this account." : "Code accepted. Pro unlocked."; }
+          if (msg) { msg.style.color = "var(--teal,#0e6e63)"; msg.textContent = x.d.already ? "Already redeemed on this account." : x.d.type === "prep" ? "Code accepted. PrepNucleus Pro unlocked." : "Code accepted. Pro unlocked."; }
           toast("Pro unlocked"); if (window.SMD_PRO && SMD_PRO.sync) try { SMD_PRO.sync(); } catch (e) {}
           refresh();
         } else {
           var why = (x.d && x.d.reason) || "";
-          var m = why === "revoked" ? "This code has been revoked." : why === "expired" ? "This code has expired." : why === "exhausted" ? "This code has reached its limit." : why === "not-found" ? "Code not recognised." : "Could not redeem this code.";
+          var m = why === "revoked" ? "This code has been revoked." : why === "expired" ? "This code has expired." : why === "exhausted" ? "This code has reached its limit." : why === "not-found" ? "Code not recognised." : why === "students-only" ? "This code is for verified medical students and interns." : "Could not redeem this code.";
           if (msg) { msg.style.color = "var(--danger,#b3261e)"; msg.textContent = m; }
         }
       })
@@ -401,7 +425,8 @@
 
   function paint() {
     var promoOn = _status && _status.promo;
-    var isPaid = _status && _status.pro && !promoOn;
+    // A free week (trial) is not a paid plan: no "Thank you" for it, the flow's headline states its end date.
+    var isPaid = _status && _status.pro && !promoOn && !_status.trial;
     var banner = "";
     /* FIX 2: the launch banner states the offer in words. The sparkle icon is gone; the
      * outcome preview below shows what Pro produces instead. FIX 5: one accent (teal) here. */
@@ -411,11 +436,11 @@
     var ios = plat() === "ios", body;
     if (_plans && _plans.tiers) {
       if (!tierOf(_tier)) { for (var i = TIER_ORDER.length - 1; i >= 0; i--) if (tierOf(TIER_ORDER[i])) _tier = TIER_ORDER[i]; }
-      if (TIER_QUIET.indexOf(_tier) > -1) _showAll = true;   // a revealed tier never re-hides itself
+      if (TIER_QUIET.indexOf(_tier) > -1 && !obNarrow()) _showAll = true;   // a revealed tier never re-hides itself
       body = '<div style="background:var(--paper,#f6f7f5);border-radius:24px 24px 0 0;margin-top:-22px;position:relative;padding-top:24px">' +
         benefitRow() + banner +
-        '<div role="group" aria-label="Plan" style="display:flex;flex-wrap:wrap;gap:3px;margin:24px 20px 0;padding:3px;border-radius:12px;background:var(--rds-surface-2,#eaeeec)">' + cardsFor(TIER_MAIN) + (_showAll ? cardsFor(TIER_QUIET) : "") + '</div>' +
-        moreTiersLink() + cycleCards() + tierDetail() +
+        '<div role="group" aria-label="Plan" style="display:flex;flex-wrap:wrap;gap:3px;margin:24px 20px 0;padding:3px;border-radius:12px;background:var(--rds-surface-2,#eaeeec)">' + (obNarrow() ? cardsFor(_ob.cards) : cardsFor(TIER_MAIN) + (_showAll ? cardsFor(TIER_QUIET) : "")) + '</div>' +
+        (obNarrow() ? obAllLink() : moreTiersLink()) + cycleCards() + tierDetail() +
         '<div style="height:18px"></div>' + prepAddonRow() + addonRow() + tokenStore() + '</div>';
     } else {
       body = '<div style="padding:20px 20px;text-align:center;color:var(--slate-soft);font:500 13px var(--pp-f)">Loading plans…</div>';
@@ -424,13 +449,14 @@
      * no statistic, no testimonial (see the TIER_BENEFIT rule above). */
     var sub = isPaid ? "You\u2019re a Pro member." : "";
     // The CTA is LAST in the DOM so position:sticky pins it to the bottom of the scrolling sheet.
-    _root.querySelector("#proPay > div").innerHTML = (_plans && _plans.tiers ? hero(sub) : header("")) + body + (ios ? "" : redeemBlock()) + (_plans && _plans.tiers ? ctaBlock() : "");   // coupon hidden on iOS
+    _root.querySelector("#proPay > div").innerHTML = (_plans && _plans.tiers ? hero((_ob && _ob.title) || sub) : header("")) + body + (ios ? "" : redeemBlock()) + (_plans && _plans.tiers ? ctaBlock() : "");   // coupon hidden on iOS
     wire();
   }
 
   /* Price roll-down: when a doctor moves to a CHEAPER plan (the student button, or any cheaper
    * tier), both price cards count down from the old figure to the new one. Ease-out, ~700 ms,
    * fixed-width digits so nothing jumps; never on a price rise; instant with reduced motion. */
+  function obNarrow() { return !!(_ob && _ob.cards && _ob.cards.length && !_ob.all); }
   function rememberPrices() { var t = tierOf(_tier); _rollFrom = t ? { annual: t.annual, monthly: t.amount } : null; }
   function rollPrices() {
     var from = _rollFrom; _rollFrom = null;
@@ -458,11 +484,18 @@
       b.onclick = function () {
         var k = b.getAttribute("data-pp");
         if (k === "close") return close();
-        if (k === "tier") { rememberPrices(); _tier = b.getAttribute("data-tier"); paint(); return rollPrices(); }
-        if (k === "cycle") { _cycle = b.getAttribute("data-cycle"); return paint(); }
+        if (k === "tier") { rememberPrices(); _tier = b.getAttribute("data-tier"); obTrack("ob2_s6_tier", { tier: _tier }); paint(); return rollPrices(); }
+        if (k === "cycle") { _cycle = b.getAttribute("data-cycle"); obTrack("ob2_s6_cycle", { cycle: _cycle }); return paint(); }
+        if (k === "oball") { _ob.all = true; _showAll = true; return paint(); }
+        if (k === "obfree") { obTrack("ob2_s6_free", {}); return close(); }
+        if (k === "resync") {
+          b.disabled = true; obTrack("ob2_s6_restore", {});
+          var sy = (window.SMD_PRO && typeof SMD_PRO.sync === "function") ? Promise.resolve(SMD_PRO.sync()) : Promise.resolve();
+          return sy.then(function () { toast("Checked your account. Your plan is up to date."); refresh(); }, function () { b.disabled = false; toast("Could not reach your account. Try again."); });
+        }
         if (k === "showall") { rememberPrices(); _showAll = true; if (tierOf("student")) _tier = "student"; paint(); return rollPrices(); }
         if (k === "signin") { try { if (window.SMD_signInWithGoogle) SMD_signInWithGoogle(); } catch (e) {} return; }
-        if (k === "buy") return doBuy({ tier: _tier, cycle: _cycle }, b);
+        if (k === "buy") { obTrack("ob2_s6_buy_tap", { tier: _tier, cycle: _cycle }); return doBuy({ tier: _tier, cycle: _cycle }, b); }
         if (k === "buy-addon") return doBuy({ addon: b.getAttribute("data-addon") }, b);
         if (k === "prep") {
           var pa = (_plans && _plans.addons && _plans.addons.prep) || {}, month = b.getAttribute("data-plan") === "month";
@@ -473,7 +506,7 @@
         if (k === "msgtier") return doBuy({ msgTier: b.getAttribute("data-msgtier") }, b);
         if (k === "redeem") return redeem();
         if (k === "restore") {
-          b.disabled = true;
+          b.disabled = true; obTrack("ob2_s6_restore", {});
           return SMD_IAP.restore().then(function () { toast("Purchases restored."); try { if (window.SMD_PRO && SMD_PRO.sync) SMD_PRO.sync(); } catch (e) {} refresh(); },
             function () { b.disabled = false; toast("No purchase to restore on this Apple ID."); });
         }
@@ -582,8 +615,9 @@
   function noticeReason() {
     try { var N = window.SMD_PRO_NOTICE; return (N && N.reason) ? N.reason() : null; } catch (e) { return null; }
   }
-  function openPaywall(feature, fresh) {
+  function openPaywall(feature, fresh, opts) {
     if (_root) return;
+    var ob = (opts && opts.onboard) ? opts : null;
     /* Never sell a subscription to someone whose problem is verification. An unverified doctor who
      * pays here gets nothing they would not have got free by uploading a certificate, so hand them
      * to the explainer instead. SMD_PRO_NOTICE routes them onward and never bounces back here for
@@ -599,12 +633,22 @@
     var r = noticeReason();
     if (r === "unverified" || r === "pending") {
       if (!fresh && window.SMD_PRO && typeof window.SMD_PRO.sync === "function") {
-        var again = function () { openPaywall(feature, true); };
+        var again = function () { openPaywall(feature, true, opts); };
         try { window.SMD_PRO.sync().then(again, again); } catch (e) { again(); }
         return;
       }
       try { window.SMD_PRO_NOTICE.show(feature); } catch (e) {}
+      if (ob && typeof ob.onClose === "function") { try { ob.onClose({ bounced: r }); } catch (e) {} }
       return;
+    }
+    // A later ordinary open must not inherit the onboarding preselection: back to today's default.
+    if (!ob && _obUsed) { _tier = "physician"; _cycle = "annual"; _showAll = false; _obUsed = false; }
+    _ob = ob;
+    if (_ob) {
+      _obUsed = true;
+      _cycle = "annual"; _showAll = false;
+      if (_ob.preselect) _tier = _ob.preselect;
+      if (_ob.cards && _ob.preselect && _ob.cards.indexOf(_ob.preselect) < 0) _ob.cards = [_ob.preselect].concat(_ob.cards);
     }
     var div = document.createElement("div");
     div.innerHTML = shell(header("") + '<div style="padding:40px;text-align:center;color:var(--slate-soft);font:500 13px var(--pp-f)">Loading…</div>');

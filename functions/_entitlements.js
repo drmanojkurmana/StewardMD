@@ -126,8 +126,12 @@ export async function recordTierPurchase(env, uid, planKey, opts, deps) {
   const get = deps.getEntitlement || getEntitlement;
   const write = deps.writeEntitlement || writeEntitlement;
   const rec = (await get(env, uid, deps)) || null;
-  const patch = purchasePatch(rec, planKey, opts, (opts && opts.now) || Date.now());
+  const now = (opts && opts.now) || Date.now();
+  const patch = purchasePatch(rec, planKey, opts, now);
   if (!patch) return null;
+  // Purchase times for the onboarding v2 cohort (functions/_onboard_jobs.js): did the account pay within 14 days?
+  patch.lastPurchaseAt = now;
+  if (!(rec && rec.firstPurchaseAt)) patch.firstPurchaseAt = now;
   await write(env, uid, patch, deps);
   return patch;
 }
@@ -207,7 +211,7 @@ function pickIdentity(b) {
   if (b.regNo) return { regNo: b.regNo };
   return null;
 }
-async function resolveOr404(env, body, deps) {
+export async function resolveOr404(env, body, deps) {
   const id = pickIdentity(body || {});
   if (!id) return { error: "missing_identity" };
   const resolve = (deps && deps.resolveUid) || resolveUid;

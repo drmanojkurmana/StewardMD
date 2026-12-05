@@ -40,6 +40,20 @@ export function roleAllowance(env, isPro, role, phoneVerified) {
     default: return num(env && env.BUDGET_PRO_TOKENS, 300000);
   }
 }
+/* The allowance matrix the paywall and onboarding show (owner 2026-12-04: "real numbers, not feature names"). Built from
+ * the SAME functions that enforce the caps (roleAllowance above, usageConfig in _usage.js via proDailyTokens), so the
+ * screen can never promise more than the server gives. AI_BUDGET_ON=0 -> the legacy flat caps, reported as such.
+ * Per-account overrides (record.aiCapTokens, grants) are not in it: this is the plan, not a person. */
+export function allowanceMatrix(env, proDailyTokens) {
+  const on = aiBudgetOn(env), daily = Number(proDailyTokens) > 0 ? Number(proDailyTokens) : null;
+  const legacyFree = num(env && env.MAIK_FREE_MONTHLY_TOKEN_LIMIT, 30000), legacyPro = num(env && env.MAIK_MONTHLY_TOKEN_LIMIT, 3000000);
+  return {
+    unit: "MaiK Tokens",
+    free: { month: on ? roleAllowance(env, false, null, true) : legacyFree, needs: "phone" },
+    pro: { month: on ? roleAllowance(env, true, "doctor", true) : legacyPro, day: daily },
+    physician: { month: on ? roleAllowance(env, true, "physician", true) : legacyPro, day: daily },
+  };
+}
 export function currentMonthGrant(record, month) {
   if (record && record.aiGrantMonth === month) return Math.max(0, num(record.aiGrantTokens, 0));
   return 0;

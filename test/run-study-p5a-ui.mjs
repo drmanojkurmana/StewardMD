@@ -59,8 +59,19 @@ await openLib();
 ok(await page.locator(".st5a-new").count() >= 1, "5.1: New tile present");
 await page.setInputFiles("#stFile", { name: "alpha.pdf", mimeType: "application/pdf", buffer: PDF });
 await page.waitForSelector(".st5a-card.st-doc", { timeout: 20000 });
-await page.setInputFiles("#stFile", { name: "beta.pdf", mimeType: "application/pdf", buffer: PDF });
+const PDF_B = Buffer.concat([PDF, Buffer.from("\n%beta\n")]); // distinct bytes: identical PDFs are now skipped as duplicates
+await page.setInputFiles("#stFile", { name: "beta.pdf", mimeType: "application/pdf", buffer: PDF_B });
 await page.waitForFunction(() => document.querySelectorAll(".st5a-card.st-doc").length >= 2, null, { timeout: 20000 });
+/* Multi-file import (Files / Google Drive): one pick of [same-as-alpha, new] adds only the new one */
+await page.setInputFiles("#stFile", [
+  { name: "alpha-again.pdf", mimeType: "application/pdf", buffer: PDF },
+  { name: "gamma.pdf", mimeType: "", buffer: Buffer.concat([PDF, Buffer.from("\n%gamma\n")]) },
+]);
+await page.waitForFunction(() => document.querySelectorAll(".st5a-card.st-doc").length >= 3, null, { timeout: 20000 });
+await page.waitForTimeout(400);
+const multi = (await idbAll("docs")).map((d) => d.title).sort();
+ok(multi.length === 3 && multi.includes("gamma") && !multi.includes("alpha-again"), "multi-import: new file added, duplicate skipped (" + multi.join(", ") + ")");
+ok(await page.evaluate(() => document.getElementById("stFile").multiple && /image/.test(document.getElementById("stFile").accept)), "multi-import: picker allows many PDFs and photos");
 const inset = await page.evaluate(() => {
   const cards = [...document.querySelectorAll(".st5a-card")]; const r = cards[0].getBoundingClientRect();
   return { left: r.left, right: window.innerWidth - r.right, vw: window.innerWidth };

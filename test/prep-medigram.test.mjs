@@ -244,7 +244,7 @@ test("one feed and a compact home (owner 2026-11-17): Swipe feed is PrepReels; m
   assert.match(play, /if \(a === "v-feed"\) return feed\(\);/, "the Swipe feed act goes through feed()");
   assert.match(play, /if \(kind === "feed"\) return feed\(\);/, "the widget, watch and notification link too");
   assert.match(play, /function feed\(\) \{ var M = reels\(\); return M \? M\.open\(H, "study"\) : openFeed\(\); \}/, "PrepReels when on, the old feed only as its fallback");
-  assert.match(play, /\(reels\(\) \? "" : H\.row\("v-feed"/, "no Swipe feed row while PrepReels is on");
+  assert.match(play, /\(reels\(\) \? "" : (H\.row|card)\("(feed", ")?v-feed"/, "no Swipe feed row while PrepReels is on");
   assert.match(play, /class="pn-group pn-strip"/);
   assert.doesNotMatch(play.slice(play.indexOf("function homeHtml("), play.indexOf("function freezeTick(")), /v-freeze/, "Streak freezes left the Play strip");
   // Rows that leave home with the tab bar are in the You menu (renderMenu) or the Tests tab (renderMocks).
