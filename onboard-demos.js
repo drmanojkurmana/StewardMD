@@ -81,7 +81,7 @@
     "--k-acc:#f2f2f0;--k-acc-ink:#0d1b26;--k-warn:#f2b45c;--k-lo:#ef7d77;--k-ease:cubic-bezier(.23,1,.32,1);" +
     // Light phone: the same look, light background (owner, 2026-12-04).
     "body:not(.dark):not(.v3-dark) #smdDemo{--k-bg:#f6f5f2;--k-s1:#ffffff;--k-s2:#efeee9;--k-line:rgba(0,0,0,.09);--k-ink:#141414;--k-mut:rgba(20,20,20,.66);--k-dim:rgba(20,20,20,.48);--k-acc:#141414;--k-acc-ink:#ffffff;--k-warn:#a8650a;--k-lo:#c2413b;color-scheme:light}" +
-    "body:not(.dark):not(.v3-dark) #smdDemo .d-row .ck{border-color:rgba(0,0,0,.25)}body:not(.dark):not(.v3-dark) #smdDemo .d-row[aria-pressed=true]{background:var(--k-acc)}body:not(.dark):not(.v3-dark) #smdDemo .d-tk.now{background:var(--k-acc)}body:not(.dark):not(.v3-dark) #smdDemo .d-meter .bg{stroke:rgba(0,0,0,.1)}body:not(.dark):not(.v3-dark) #smdDemo .d-sms{background:#efeee9;color:#141414}body:not(.dark):not(.v3-dark) #smdDemo .d-sms small{color:rgba(20,20,20,.6)}body:not(.dark):not(.v3-dark) #smdDemo .d-doc,body:not(.dark):not(.v3-dark) #smdDemo .d-rx{border:1px solid rgba(0,0,0,.08)}" +
+    "html:not(.smd-ob-teal) body:not(.dark):not(.v3-dark) #smdDemo .d-row .ck{border-color:rgba(0,0,0,.25)}html:not(.smd-ob-teal) body:not(.dark):not(.v3-dark) #smdDemo .d-row[aria-pressed=true]{background:var(--k-acc)}html:not(.smd-ob-teal) body:not(.dark):not(.v3-dark) #smdDemo .d-tk.now{background:var(--k-acc)}html:not(.smd-ob-teal) body:not(.dark):not(.v3-dark) #smdDemo .d-meter .bg{stroke:rgba(0,0,0,.1)}html:not(.smd-ob-teal) body:not(.dark):not(.v3-dark) #smdDemo .d-sms{background:#efeee9;color:#141414}html:not(.smd-ob-teal) body:not(.dark):not(.v3-dark) #smdDemo .d-sms small{color:rgba(20,20,20,.6)}html:not(.smd-ob-teal) body:not(.dark):not(.v3-dark) #smdDemo .d-doc,html:not(.smd-ob-teal) body:not(.dark):not(.v3-dark) #smdDemo .d-rx{border:1px solid rgba(0,0,0,.08)}" +
     "position:fixed;inset:0;z-index:2147482050;background:var(--k-bg);color:var(--k-ink);display:flex;flex-direction:column;font:400 1rem/1.45 " + F + ";-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
     "#smdDemo *{box-sizing:border-box}#smdDemo button{font-family:inherit;color:var(--k-ink)}#smdDemo :focus-visible{outline:2px solid var(--k-acc);outline-offset:2px}" +
     "#smdDemo .k-btn{color:var(--k-bg)}#smdDemo .k-btn.acc{background:var(--k-acc);color:var(--k-acc-ink)}#smdDemo .k-link{color:var(--k-mut)}" +
@@ -143,6 +143,7 @@
     ".d-sig{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.2);font-size:.75rem;color:#555}" +
     // Clinic: the queue and the reminder.
     ".d-q{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}" +
+    ".d-vid{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:52vh;margin:0 auto}.d-vid video{display:block;width:100%;height:100%;object-fit:cover}" +
     ".d-tk{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;border-radius:16px;background:var(--k-s1);border:1px solid var(--k-line);transition:transform .45s var(--k-ease),opacity .35s ease}" +
     ".d-tk b{font:700 1.25rem/1 " + F + ";font-variant-numeric:tabular-nums;width:44px}.d-tk span{color:var(--k-mut);font-size:.875rem}" +
     // Selected and right answers: white with dark ink (owner 2026-12-05, no light green). ID-scoped so they beat "#smdDemo button".
@@ -677,7 +678,7 @@
     later(cbClock, 500);
   }
   DEF.t_codeblue = {
-    clock: ["Ward 6, 2:04 AM", "Ward 6, 2:20 AM"], chaps: ["The arrest", "The record"],
+    clock: ["Ward 6, 2:04 AM", "Ward 6, 2:20 AM", "Ward 6, 2:21 AM"], chaps: ["The arrest", "The record", "The watch"],
     beats: [
       function () {
         var on = !!S.d.t0, log = S.d.log || [];
@@ -697,7 +698,16 @@
             return '<div class="rv" style="--i:' + i + '"><h4>' + r[0] + '</h4><p>' + esc(r[1]) + '</p></div>'; }).join("") +
             '<div class="d-sig rv" style="--i:' + (log.length + 1) + '"><span>Times from the Code Blue clock. Example.</span><span>Sign</span></div></div>' +
             '<span class="d-src">Resuscitation Council UK and AHA adult advanced life support guidelines</span>',
-          foot: nextBtn("Finish") };
+          foot: nextBtn("Next: on your wrist") };
+      },
+      // Owner 2026-12-05: the Apple Watch compression assist, in their own film (assets/codeblue/, about 1.5 MB).
+      function () {
+        return { h: "Your Apple Watch counts the compressions.",
+          body: '<div class="d-vid"><video playsinline webkit-playsinline muted autoplay preload="auto" poster="assets/codeblue/watch-cpr.webp" src="assets/codeblue/watch-cpr.mp4" aria-label="Apple Watch counting chest compressions during CPR"></video></div>' +
+            '<p class="k-mut" style="margin:12px 0 0">Wrist motion becomes a live rate on the watch: faster, slower, on target. The count goes into the same record.</p>' +
+            '<span class="d-src">Motion-based estimate. Not a measure of CPR depth or quality.</span>',
+          foot: nextBtn("Finish"),
+          after: function () { var v = S.el.querySelector(".d-vid video"); if (v) { v.muted = true; try { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} } } };
       }
     ],
     on: function (k) {
@@ -708,7 +718,7 @@
         hap(k === "adr" ? "heavy" : "medium"); render(true); return true;
       }
     },
-    end: { h: "Every minute and every dose, on the record.", used: [["Code Blue", "The arrest clock, drug timing and the record"]] }
+    end: { h: "Every minute and every dose, on the record.", used: [["Code Blue", "The arrest clock, drug timing and the record"], ["Apple Watch", "Compression rate from your wrist"]] }
   };
 
   /* ---- Dictate: a ward-round note, spoken, then structured ---- */

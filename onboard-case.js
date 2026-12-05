@@ -121,7 +121,7 @@
     // border, no glow.
     ".k-dose .k-hl{margin:0 -4px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.38)}" +
     ".k-dose .k-hl .k-say{font-size:1.125rem;color:#fff}.k-dose .k-hl .k-say b{font-weight:800;color:#fff}.k-dose .k-hl .k-red{color:#d12f2f}.k-dose .k-hl .k-mut{color:rgba(255,255,255,.72)}" +
-    "body:not(.dark):not(.v3-dark) #smdCase .k-dose .k-hl{background:#141414}" +
+    "html:not(.smd-ob-teal) body:not(.dark):not(.v3-dark) #smdCase .k-dose .k-hl{background:#141414}" +
     ".k-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px 20px;max-width:560px;width:100%;margin:0 auto}" +
     ".k-chap{font:600 .8125rem/1.3 " + F + ";color:var(--k-mut);margin:10px 0 8px}" +
     ".k-h{font:700 clamp(1.625rem,7vw,2rem)/1.14 " + F + ";margin:0 0 10px;text-wrap:balance}" +

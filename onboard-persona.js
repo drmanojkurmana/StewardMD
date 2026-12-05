@@ -127,7 +127,9 @@
     if (role === "clinic") own = uniq(["queue", "followcare"].concat(own));
     var add = ROLE_ADD[role] || [];
     if (familyOf(role, spec) === "desk" && role !== "resident") add = ["docs"];   // no ward patients to follow up
-    var list = uniq(own.slice(0, 3).concat(add, own.slice(3), EVERYDAY));
+    // Owner 2026-12-05: "add code blue story in all": every toolkit carries Code Blue, at most 7th (the toolkit
+    // shows seven), and wowOrder() lifts it near the top of the list because it has a playable example.
+    var list = uniq(own.slice(0, 3).concat(add, ["codeblue"], own.slice(3), EVERYDAY));
     return list.slice(0, max || 8);
   }
 
@@ -199,7 +201,7 @@
     ".obp-spec.more{border-style:dashed;color:var(--o-mut)}" +
     // Toolkit: the first tool is the hero card, the rest a ranked list that deals in one by one.
     ".obp-hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;margin-top:6px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12)}" +
-    "body:not(.dark):not(.v3-dark) .obp-hero{background:#e9f4f1;border-color:rgba(11,122,106,.25)}body:not(.dark):not(.v3-dark) .obp-hero:after{display:none}" +
+    "html:not(.smd-ob-teal) body:not(.dark):not(.v3-dark) .obp-hero{background:#ffffff;border-color:rgba(0,0,0,.1)}html:not(.smd-ob-teal) body:not(.dark):not(.v3-dark) .obp-hero:after{display:none}" +
     ".obp-hero .rk{font:700 .75rem/1 var(--o-f);color:var(--o-acc);letter-spacing:.02em}" +
     ".obp-hero .ic{width:56px;height:56px;border-radius:16px;background:var(--o-acc);color:var(--o-on);display:flex;align-items:center;justify-content:center;margin:14px 0 12px}" +
     ".obp-hero .ic .material-symbols-rounded{font-size:30px}" +

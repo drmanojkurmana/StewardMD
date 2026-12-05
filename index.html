@@ -284,9 +284,9 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
 <link rel="stylesheet" href="/prescription-mobile.css?v=rxfull1-fr1-ipad1">
 <style>/* Boot splash first paint. Its full styles sit after the markup in <body>, and a device recording
    (2026-10-03) caught ~300ms of the unstyled splash (giant black mark on light) before they parsed. Until
-   then it is only a plain surface in the launch color (#FFFFFF / #08302B, same as the native launch). */
-#smdBootSplash{position:fixed;inset:0;z-index:2147483000;background:#fff}
-@media (prefers-color-scheme:dark){#smdBootSplash{background:#08302b}}
+   then it is only a plain surface in the launch color (#08302B, same as the native launch; owner 2026-12-05: never
+   white at launch, light mode included). */
+#smdBootSplash{position:fixed;inset:0;z-index:2147483000;background:#08302b}
 #smdBootSplash>*{visibility:hidden}</style>
 </head>
 
@@ -339,7 +339,7 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
    700ms so it never looks stuck. localStorage smd_splash_fast="0" restores the old pace.
    Signed-in clinicians are the exception (owner 2026-10-30): the personalised script below turns the
    fast path back off, so they get the logo intro and then the welcome-back screen on every open. */
-(function(){try{var s=document.getElementById("smdBootSplash");if(!s)return;if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)s.classList.add("sbs-dark");var L=window.localStorage,fast=false;try{fast=L.getItem("smd_splash_fast")!=="0"&&!!(L.getItem("smd_boot_seen")||L.getItem("stewardmd_account")||L.getItem("stewardmd_guest_used"));}catch(e){}if(fast){window.__smdBootFast=1;s.classList.add("sbs-fast");}}catch(e){}})();</script>
+(function(){try{var s=document.getElementById("smdBootSplash");if(!s)return;s.classList.add("sbs-dark");var L=window.localStorage,fast=false;try{fast=L.getItem("smd_splash_fast")!=="0"&&!!(L.getItem("smd_boot_seen")||L.getItem("stewardmd_account")||L.getItem("stewardmd_guest_used"));}catch(e){}if(fast){window.__smdBootFast=1;s.classList.add("sbs-fast");}}catch(e){}})();</script>
 <script>/* Personalised boot splash (flag smd-splash-v2). Reads the SAME account record the sidebar and
    profile sheet read — localStorage "stewardmd_account" (.name/.email/.picture, mirrored from the
    Firebase user by account.js) — because Firebase has not booted this early. Signed-in users only;
@@ -2393,7 +2393,7 @@ window.openExternal = function (u) {
      update" row in Settings (home.js) + a proactive banner. Inert (no-op) until the owner adds
      @capgo/capacitor-updater via `npm install && npx cap sync` and rebuilds natively — see
      vault/modules/OTA Updates.md. Must load AFTER native-bridge.js (needs window.SMD_IS_NATIVE). -->
-<script src="/native-ota.js?v=ota9-delta2-calm-otaui1-otazip1-sbtheme1" defer></script>
+<script src="/native-ota.js?v=ota9-delta2-calm-otaui1-otazip1-sbtheme1-auto1" defer></script>
 <!-- Email sign-up/sign-in + Resend OTP verification + doctor profile (hospital/state/city).
      Additive over Firebase Auth; smd-geo.js is the India states/cities + curated hospital list. -->
 <script src="/smd-geo.js?v=gold472" defer></script>
@@ -2660,9 +2660,9 @@ window.openExternal = function (u) {
 <script src="/onboard-tales.js?v=tales2prob1" defer></script>
 <script src="/onboard-story.js?v=story2-ob2-pre1-persona5-prob2-flow2-tap1-teal3-swarm3" defer></script>
 <script src="/onboard-v2.js?v=ob2v3-pre2-persona4-flow2-glass1-teal1-cover1-tryit1-white1" defer></script>
-<script src="/onboard-case.js?v=case1-pre1-persona3-flow1-chev2-white1" defer></script>
-<script src="/onboard-persona.js?v=persona4-wow1-white1" defer></script>
-<script src="/onboard-demos.js?v=demos6-flow1-chev1-tools1-white1" defer></script>
+<script src="/onboard-case.js?v=case1-pre1-persona3-flow1-chev2-white1-lt1" defer></script>
+<script src="/onboard-persona.js?v=persona4-wow1-white1-cb1" defer></script>
+<script src="/onboard-demos.js?v=demos6-flow1-chev1-tools1-white1-cbw1" defer></script>
 <!-- Global haptics (SMD_HAPTICS): tactile feedback on every interactive tap. Additive; uses
      @capacitor/haptics on iOS, SmdDevice system haptics on Android, no-op on web. Pref smd_haptics
      (default ON; ?haptics=0 disables). Loads after native-bridge so Capacitor.Plugins exists. -->
