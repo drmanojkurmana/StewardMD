@@ -1,0 +1,164 @@
+---
+tags: [plan, performance, fastup]
+status: proposed 2026-12-05, awaiting owner go-ahead. Nothing built yet.
+---
+# FASTUP: a lighter, faster app with fewer hangs
+
+Owner ask (2026-12-05): "make our app lightweight, faster, less hangs; what can move to Rust or something better".
+This plan holds every recommendation from that audit, in build order, with an ETA per item.
+
+## Why the app hangs (measured 2026-12-05, main @ 87b69f5ec)
+
+Headless Chromium at phone size, local static serve, outside hosts blocked. "4x" = CPU slowed 4x to stand in
+for a mid-range phone. These are harness numbers; the phone baseline in F0 replaces them.
+
+| Measure | 1x | 4x |
+|---|---|---|
+| DOMContentLoaded | 1.8 s | 5.0 s |
+| Load | 2.7 s | 7.0 s |
+| Long tasks | 2 | 16 (worst 661 ms, about 2.5 s blocked) |
+| JS fetched and parsed at boot | 74 MB | 74 MB |
+| JS heap after boot | 159 MB | 159 MB |
+| Idle: intervals / rAF per s / MutationObservers | 19 / 20 / 51 | |
+
+Root causes, biggest first:
+1. `kb-loader.js:17` loads `kb.enrichment.js` (22 MB) + `kb.enrichment.2.js` (21 MB) every launch:
+   672 ms parse and 147 MB heap in node on desktop. Nearly every consumer reads one disease by id.
+2. `index.html` has 525 script tags (25 MB) and 74 stylesheets (2 MB), all parsed at boot. ResearchMD alone
+   is 71 files, 4 MB. `antibiogram.json` (3 MB) is fetched at boot.
+3. Idle work: 19 intervals (13 at 0.5-1.5 s), an rAF loop at about 20/s with nothing moving, 24
+   MutationObservers watching the whole document.
+4. Search runs on every keystroke with no debounce: index build 213 ms, 30-50 ms per query on desktop.
+5. Android jank: 234 `backdrop-filter`, 40 of 49 scroll listeners not passive, 165 KB inline CSS.
+6. Everything heavy is on the main thread: one Web Worker in the whole app, `html2canvas` in 7 files,
+   412 `localStorage.setItem` and 114 `JSON.parse(localStorage...)`.
+
+## Targets (gate for calling FASTUP done)
+
+| Measure | Now (4x) | Target (4x) |
+|---|---|---|
+| JS at boot | 74 MB | under 3 MB |
+| Heap after boot | 159 MB | under 60 MB |
+| DOMContentLoaded | 5.0 s | under 1.5 s |
+| Worst long task at boot | 661 ms | under 200 ms |
+| Idle intervals under 5 s | 13 | 3 or fewer |
+| Idle rAF per second | 20 | 0 |
+| Search, per keystroke | 30-50 ms (1x) | under 16 ms (4x), off the main thread |
+
+## Rules for every item
+- Behind its own flag, default OFF until the owner checks it on a phone, then default ON, then permanent.
+- Git tag before each phase (`fastup-f1-start` etc.).
+- Unit tests plus a headless-browser test before claiming a fix (CLAUDE.md). `bench/boot/` re-run after each item.
+- Client changes reach the phone only by build-www + OTA or a native rebuild; each item lists which.
+- Clinical behaviour must not change: same search results, same interaction alerts, same PDFs. Parity tests
+  compare old and new output on the full data before a flag flips.
+
+---
+
+## F0. Baseline and harness (0.5 day)
+- Commit the boot, idle and search measurement scripts to `bench/boot/`, with a `npm run bench:boot`.
+- Owner: one phone baseline per platform (cold launch to Home, a search, opening a disease), via the iOS
+  webkit proxy or Android CDP. Store the numbers in this note.
+
+## F1. Startup diet (about 2 weeks) - the main fix for hangs
+
+| # | Item | Flag | ETA | Ships by |
+|---|---|---|---|---|
+| 1.1 | **KB per disease.** `kb/tools/build-kb-enrichment.mjs` emits a small search/index file (names, aliases, system, class: about 300-500 KB) plus per-disease shards in buckets (same pattern as `kb/dist/v2`). `kb-loader.js` loads only the index; `SMD_KB.get(id)` returns a Promise and caches. `KB_ENRICHMENT.byId` stays as the cache of loaded entries so sync readers keep working; the 12 call sites in `reasoning.js` and the others (`bulletins*`, `ipathway`, `onco-home`, `prep-reason`, `kb/ai/*`, `home`) await `get(id)` before reading. Parity test: every id, old vs new, byte-equal. Update `build-www.sh` and `sw.js` precache. | `smd_fastup_kb` | 4-5 days | OTA |
+| 1.2 | **Modules on demand.** A route-to-scripts map; `index.html` keeps only the shell (app, home, auth, nav, toast, native bridge). Each module (research, ward, icu, calculators, kardiox, pglog, codeblue, ophthalmos, surgx, onco, fundx, thorex, sknx, insulin, followcare, wardsynq, prep) loads through `smdLazy()` on first open, behind `smd-loader.js`. Done one module per commit, biggest first. Idle prefetch after Home is drawn. | `smd_fastup_lazy` (+ per-module kill switch) | 6-8 days | OTA |
+| 1.3 | `antibiogram.json` fetched when Antibiogram or the console opens, not at boot. | under 1.2 | 0.5 day | OTA |
+| 1.4 | CSS: split the 74 stylesheets the same way as 1.2; keep only the shell's CSS render-blocking; move the 165 KB inline `<style>` to a cached file. | `smd_fastup_css` | 2 days | OTA |
+
+## F2. Idle and scroll smoothness (about 1.5 weeks)
+
+| # | Item | ETA |
+|---|---|---|
+| 2.1 | **One DOM watcher.** A single `smd-dom` bus: one MutationObserver, batched per frame, plus a `smd:screen` event fired by the router. Move the 24 whole-document observers onto it (`pro-badge`, `skeletons`, `blur-up`, `page-motion`, `view-transitions`, `kardiox*`, `thorex`, `az-scrubber`, `account`, `email-auth`, `verify`, `native-auth`, `offline-db`, `kb-v2-loader`, `rxchoice-autopilot`, `thinking-orbs`, `abx-redesign`, `dialog-motion`). | 3 days |
+| 2.2 | **Timers.** One scheduler; pause all intervals on `visibilitychange` / app background; replace 0.5-1.5 s polls with events where the source can emit one. | 1.5 days |
+| 2.3 | Find and stop the idle rAF loop (about 20/s) when nothing is animating. | 0.5 day |
+| 2.4 | Mark scroll and touch listeners `passive` (40 of 49 are not). | 0.5 day |
+| 2.5 | Blur budget: `backdrop-filter` off on Android, on low-RAM devices, and under Reduce Transparency; solid tinted fallback. Flag `smd_fastup_blur`. | 1 day |
+| 2.6 | Debounce search input (about 120 ms) so typing never waits on rendering. | 0.5 day |
+
+Ships by OTA. Flag `smd_fastup_idle` for 2.1-2.3.
+
+## F3. Heavy work off the main thread, Rust where it pays (about 3.5 weeks)
+
+| # | Item | Now | New | ETA |
+|---|---|---|---|---|
+| 3.1 | KB search in a Worker | `kb-search.js` main thread, index rebuilt each launch | Same code in a Worker, index prebuilt at build time | 1.5 days |
+| 3.2 | KB search in Rust WASM | | Extend `rust/maik-book` (BM25 already ported) with the fuzzy, abbreviation and spelling rules of `kb-search.js`; prebuilt index; runs in the 3.1 Worker. Parity test on a fixed query list | 5 days |
+| 3.3 | Drug interactions | `interaction-rules.js` 885 KB parsed at boot | Build step compiles rules to a compact binary table; Rust WASM checker in a Worker. Parity: every drug pair in the test set gives the same alert and severity | 5 days |
+| 3.4 | PDFs | `html2canvas` + jsPDF in 7 files | Existing `vendor/rust-pdf` WASM (or native print on iOS/Android). One document type per commit; visual diff of each | 6-7 days |
+| 3.5 | ResearchMD statistics | `research-stats.js` | Wire `rust/research-stats` WASM in `research-stats-worker.js`; Python parity tests already exist | 2 days |
+| 3.6 | Images | compress and watermark on main-thread canvas | `OffscreenCanvas` in a Worker; native plugin later if needed | 2 days |
+| 3.7 | Saved data | 412 sync `localStorage` writes | Large blobs (drafts, caches, histories) to IndexedDB via `offline-db.js`; small settings stay. One store per commit with migration | 4-5 days |
+| 3.8 | ECG signal (optional) | `kardiox-signal`, `-digitize` in JS | Rust WASM | 4 days |
+
+Flags: `smd_fastup_search_wasm`, `smd_fastup_ddi_wasm`, `smd_fastup_pdf_wasm`, `smd_fastup_idb`.
+Ships by OTA (WASM is a web asset).
+
+## F4. Rendering (about 2.5 weeks)
+
+| # | Item | ETA |
+|---|---|---|
+| 4.1 | **Virtual lists**: draw only visible rows for long lists (drug index, disease library, ward patients, question bank, OPD queue, Image Library). One ES5 helper, used list by list. | 4 days |
+| 4.2 | **Patch, not replace**, on the 3 heaviest screens (ward, ICU, OPD EMR): a small diffing renderer instead of full `innerHTML` rebuilds. Needs an owner decision first: Preact/lit-html use ES2015+, the repo rule is ES5. Option A: allow ES2015 in these screens (every supported WebView runs it). Option B: an in-house ES5 keyed patcher (about 2 days more). Log the choice in Decisions. | 8-10 days |
+
+Ships by OTA. Flag per screen.
+
+## F5. Server (about 2 weeks, can run alongside F2-F4)
+
+| # | Item | ETA |
+|---|---|---|
+| 5.1 | Move hot read-mostly data off Firestore REST to D1/KV at the edge (entitlements, config, content metadata, drug data). Firestore stays the source of truth; edge copy refreshed on write. | 5 days |
+| 5.2 | Cache identical MaiK/KB AI answers in KV (keyed by normalised question + KB version + model; never anything with PHI). | 2 days |
+| 5.3 | Stream AI answers. First check whether `CapacitorHttp: enabled` in `capacitor.config.json` breaks streaming; if so, use plain fetch for the AI route only. | 2-3 days |
+| 5.4 | Cloudflare Smart Placement for functions that mostly call Google. | 0.5 day |
+
+Server changes are live on push to `main`; 5.3's client part needs OTA.
+
+## F6. ML services (about 3 weeks)
+
+| # | Item | ETA |
+|---|---|---|
+| 6.1 | Export KardiQ X, ThoreX, kardiox-image models to ONNX; serve with ONNX Runtime instead of full PyTorch. Same outputs on the validation sets before switching. | 2-3 days each, about 8 days |
+| 6.2 | Smaller images (no torch at runtime) for faster cold starts; min-instances=1 on the most used service (owner approves the cost). | 2 days |
+| 6.3 | Voice service: a faster inference runtime on the same GPU (CTranslate2 / faster-whisper style or Triton), benchmarked in `voice-benchmark/`. | 4-5 days |
+| 6.4 | Research backend stays Python (offline, not user-facing). Training and retraining stay Python. | 0 |
+
+## F7. Later, only where F0-F6 numbers show a need (not in the main ETA)
+- On-phone models through Core ML (iOS) and TFLite / ONNX Mobile (Android) via a native plugin, for ThoreX,
+  SknX, KardiQ X: about 3-4 weeks, needs native rebuild.
+- Native SwiftUI / Compose screens for Code Blue, ICU monitor, ECG viewer: about 2-3 weeks each, native rebuild.
+- Not planned: a full React Native or Flutter rewrite (months, and it loses OTA).
+
+---
+
+## ETA
+
+Working days for one developer with Claude Code, plus owner phone checks between items.
+
+| Phase | Effort | Calendar | Cumulative |
+|---|---|---|---|
+| F0 Baseline | 0.5 day | week 1 | week 1 |
+| F1 Startup diet | 13-16 days | weeks 1-3 | **week 3: launch hangs gone** |
+| F2 Idle and scroll | 7 days | weeks 3-4 | week 4 |
+| F3 Workers + Rust | 25-30 days (+4 optional) | weeks 4-9 | week 9 |
+| F4 Rendering | 12-14 days | weeks 9-11 | week 11 |
+| F5 Server (in parallel) | 10 days | weeks 2-4 | |
+| F6 ML services | 15 days | weeks 11-14 | **week 14: all done** |
+| F7 Later | 3-10 weeks | after review | |
+
+- **Biggest effect by end of week 3** (F1): boot JS from 74 MB to under 3 MB, heap from 159 MB to under 60 MB.
+- **Feels smooth by end of week 4** (F2).
+- **Everything except F7: about 14 weeks** with one stream of work. With F5 and F6 run as a second stream,
+  about 11 weeks.
+- Risk to the dates: owner phone checks between flags (each flip needs one), and 1.1/1.2 touching many call
+  sites. Slips most likely in 1.2 (525 tags) and 3.4 (seven PDF types).
+
+## Owner decisions needed
+1. Go-ahead for FASTUP and the phase order.
+2. F4.2: allow ES2015 in the three heavy screens, or build an ES5 patcher.
+3. F6.2: cost of one warm Cloud Run instance.
+4. Whether F5/F6 run as a second stream (11 weeks) or after F4 (14 weeks).
