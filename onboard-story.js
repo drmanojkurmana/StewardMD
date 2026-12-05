@@ -791,6 +791,10 @@
     markSeen(s.track);
     s.el.classList.remove("ss-pairmode"); s.el.style.pointerEvents = "none";
     if (!skipped) hap("success");
+    // The story's dots carry on into whatever comes next (onboard-flow.js), so the overlay can go quickly.
+    var F = G.SMD_FLOW, carried = false;
+    try { if (F && F.on && F.on() && !s.reduced) { var pc = (s.light && s.pal === "ink") ? PAL.paper : (PAL[s.pal] || PAL.night); F.release(s.P.map(function (p) { return [p.x, p.y, pc.c[p.c === 1 ? 1 : 0]]; }), pc.c[0]); carried = true; } } catch (e) {}
+    if (carried) { s.el.style.transition = "opacity .18s ease"; s.el.style.opacity = "0"; G.setTimeout(function () { if (s.el.parentNode) s.el.parentNode.removeChild(s.el); }, 200); s.resolve({ done: !skipped, skipped: !!skipped, answers: s.answers, at: s.i }); return; }
     s.el.style.transition = "opacity .5s ease, transform .6s cubic-bezier(.23,1,.32,1)"; s.el.style.opacity = "0"; if (!s.reduced) s.el.style.transform = "scale(1.04)";
     G.setTimeout(function () { if (s.el.parentNode) s.el.parentNode.removeChild(s.el); }, s.reduced ? 0 : 520);
     s.resolve({ done: !skipped, skipped: !!skipped, answers: s.answers, at: s.i });
@@ -815,6 +819,8 @@
       S = { signin: typeof opts.signin === "function" ? opts.signin : null, light: el.className.indexOf("ss-light") > -1, track: track, el: el, cv: el.querySelector("canvas"), answers: {}, i: 0, gen: 0, N: small ? 1000 : 1600, reduced: reduced(), resolve: resolve, you: -1, pt: [], fc: 0, fsum: 0 };
       S.ctx = S.cv.getContext("2d");
       size(); S.P = initPoints(S.W, S.H);
+      // The screen before this one left as dots (onboard-flow.js): they become this story's first particles.
+      try { var seed = G.SMD_FLOW && G.SMD_FLOW.take ? G.SMD_FLOW.take(S.N) : []; for (var q = 0; q < seed.length; q++) { S.P[q].x = seed[q][0]; S.P[q].y = seed[q][1]; } } catch (e) {}
       el.addEventListener("click", onClick);
       el.addEventListener("pointerdown", onDown); el.addEventListener("pointermove", onMove); el.addEventListener("pointerup", onUp); el.addEventListener("pointercancel", onUp);
       G.addEventListener("resize", onResize); D.addEventListener("visibilitychange", onVis); D.addEventListener("keydown", onKey, true);

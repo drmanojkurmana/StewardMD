@@ -347,7 +347,7 @@
       ".ob2-mut{color:var(--o-mut);font-size:.875rem}.ob2-big{font:700 1.375rem/1.2 var(--o-f);margin:6px 0}" +
       ".ob2-foot{padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px);max-width:560px;width:100%;margin:0 auto;background:var(--o-bg)}" +
       ".ob2-btn{width:100%;min-height:56px;border:none;border-radius:18px;background:var(--o-ink);color:var(--o-bg);font:700 1.0625rem/1 var(--o-f);cursor:pointer;transition:transform .14s ease,opacity .2s ease}.ob2-btn:active{transform:scale(.98)}" +
-      ".ob2-btn[disabled]{opacity:.32;cursor:default}.ob2-btn[disabled]:active{transform:none}#ob2Root :focus-visible{outline:2px solid var(--o-acc);outline-offset:2px}.ob2-h:focus{outline:none}" +
+      ".ob2-btn[disabled]{opacity:.32;cursor:default}.ob2-btn[disabled]:active{transform:none}#ob2Root :focus-visible{outline:2px solid var(--o-acc);outline-offset:2px}#ob2Root .ob2-h:focus,#ob2Root .ob2-h:focus-visible{outline:none}.ob2-h:focus{outline:none}" +
       ".ob2-tonal{min-height:44px;padding:0 16px;border:none;border-radius:12px;background:var(--o-acc-soft);color:var(--o-ink);font:600 .9375rem/1 var(--o-f);cursor:pointer;margin-top:12px}" +
       ".ob2-link{display:block;width:100%;min-height:44px;margin-top:4px;border:none;background:none;color:var(--o-ink);font:600 .9375rem/1 var(--o-f);cursor:pointer}" +
       ".ob2-pill{font:700 .75rem/1 var(--o-f);padding:5px 9px;border-radius:999px;background:var(--o-line);color:var(--o-ink);white-space:nowrap}.ob2-pill.ok{background:var(--o-acc);color:var(--o-on)}" +
@@ -375,6 +375,9 @@
     if (S.step === 10 || S.step === 11) return [10, 11].concat(list);
     return list;
   }
+  /* Handovers (onboard-flow.js, owner 2026-12-05 "dots morph"): a screen that leaves turns into dots that the
+     next screen, story or demo picks up; a screen that renders while dots are in flight gathers them. */
+  function leave() { try { if (G.SMD_FLOW) G.SMD_FLOW.releaseEl(_root); } catch (e) {} _root.style.display = "none"; }
   function frame(o) {
     if (S && S.pre) o.skip = false;
     var plan = stepsPlan(), idx = plan.indexOf(S.step);
@@ -387,6 +390,7 @@
       '<div class="ob2-foot">' + o.foot + '</div>';
     _animStep = S.step;   // enter animation once per step, not on every tap (a re-render replaces the body)
     wire();
+    try { if (G.SMD_FLOW) G.SMD_FLOW.land(_root); } catch (e) {}
   }
   function chip(act, val, label, on) {
     return '<button class="ob2-chip" data-a="' + act + '" data-v="' + esc(val) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + '<span class="ck" aria-hidden="true"></span></button>';
@@ -398,7 +402,7 @@
   function step0() {
     if (S.storyRunning) return;
     S.storyRunning = true;
-    _root.style.display = "none";
+    leave();
     var ST = G.SMD_STORY, C = G.SMD_CASE;
     var after = function () {
       if (!S || S.finished) return;
@@ -444,7 +448,7 @@
   function playPersona() {
     if (S.storyRunning) return;
     var p = persona();
-    S.storyRunning = true; _root.style.display = "none";
+    S.storyRunning = true; leave();
     track("ob2_persona", { role: S.role, family: p.family, demo: p.demo || "none" });
     var after = function () {
       if (!S || S.finished) return;
@@ -476,7 +480,7 @@
   // A tool's own story, from its row on the toolkit; back to the toolkit after.
   function playTool(act) {
     var ST = G.SMD_STORY; if (!ST || S.storyRunning || !ST.play) return;
-    S.storyRunning = true; _root.style.display = "none"; track("ob2_tool_story", { tool: act });
+    S.storyRunning = true; leave(); track("ob2_tool_story", { tool: act });
     var back = function () { if (!S || S.finished) return; S.storyRunning = false; _root.style.display = ""; render(); };
     Promise.resolve(ST.play("f_" + act, storyOpts())).then(back, back);
   }
@@ -926,8 +930,9 @@
     if (!skipped) pinHome();
     _doneHere = true;
     try { var u = user(); G.localStorage.setItem("smd_ob2_done:" + (u ? u.uid : "anon"), "1"); G.localStorage.removeItem(skey()); G.localStorage.removeItem(PRE_KEY); } catch (e) {}
-    if (_root) { try { _root.remove(); } catch (e) {} _root = null; }
+    if (_root) { try { if (G.SMD_FLOW) G.SMD_FLOW.releaseEl(_root); } catch (e) {} try { _root.remove(); } catch (e) {} _root = null; }
     D.body.style.overflow = "";
+    try { if (G.SMD_FLOW) G.SMD_FLOW.stage(false); } catch (e) {}   // Home shows through as the dots drift away
     var r = _resolve; _resolve = null;
     if (r) r({ done: true, skipped: skipped === true, inPrep: !!S.inPrep });
   }
@@ -988,6 +993,7 @@
     _t0 = Date.now();
     _root = D.createElement("div"); _root.id = ROOT_ID; _root.setAttribute("role", "dialog"); _root.setAttribute("aria-modal", "true"); _root.setAttribute("aria-label", "Set up StewardMD");
     D.body.appendChild(_root); D.body.style.overflow = "hidden";
+    try { if (G.SMD_FLOW && G.SMD_FLOW.on()) G.SMD_FLOW.stage(true); } catch (e) {}
     var p = new Promise(function (res) { _resolve = res; });
     Promise.all([prefill(), refreshStatus(), loadAllow()]).then(function () { if (S.step > 1 && S.step !== 4) loadProof(); render(); });
     render();
@@ -1030,7 +1036,7 @@
   }
   function isShown(id) {
     var el = D.getElementById(id);
-    if (!el || el.classList.contains("hidden") || el.classList.contains("sbs-hide")) return false;
+    if (!el || el.classList.contains("hidden") || el.classList.contains("sbs-hide") || el.classList.contains("ip-out")) return false;
     try { var cs = G.getComputedStyle(el); return cs.display !== "none" && cs.visibility !== "hidden"; } catch (e) { return true; }
   }
   function preCss() {
@@ -1056,6 +1062,8 @@
     _t0 = Date.now(); _animStep = null;
     _root = D.createElement("div"); _root.id = ROOT_ID; _root.setAttribute("role", "dialog"); _root.setAttribute("aria-modal", "true"); _root.setAttribute("aria-label", "Welcome to StewardMD");
     D.body.appendChild(_root); D.body.style.overflow = "hidden";
+    // Straight after the teal splash: the backdrop starts in that teal and fades into the story colour.
+    try { if (G.SMD_FLOW && G.SMD_FLOW.on()) G.SMD_FLOW.stage(true, "teal"); } catch (e) {}
     _bar = D.createElement("div"); _bar.id = BAR_ID;
     _bar.innerHTML = '<button type="button" aria-label="Sign in, I already have an account">Sign in</button>';
     _bar.firstChild.onclick = function () { hap(); finishPre("signin"); };
@@ -1072,11 +1080,23 @@
     try { if (G.SMD_DEMOS && G.SMD_DEMOS.abort) G.SMD_DEMOS.abort(); } catch (e) {}
     track(how === "signin" ? "ob2_pre_signin" : "ob2_pre_done", { dur: durBucket(Date.now() - _t0) });
     try { G.localStorage.setItem(PRE_DONE, "1"); if (how === "signin") G.localStorage.setItem(RETURNING, "1"); else G.localStorage.removeItem(RETURNING); } catch (e) {}
-    if (_root) { try { _root.remove(); } catch (e) {} _root = null; }
+    if (_root) { try { if (G.SMD_FLOW) G.SMD_FLOW.releaseEl(_root); } catch (e) {} try { _root.remove(); } catch (e) {} _root = null; }
     if (_bar) { try { _bar.remove(); } catch (e) {} _bar = null; }
     D.documentElement.classList.remove("smd-ob2pre"); D.body.style.overflow = "";
     S = null;
     toSignIn();
+    // The backdrop stays until the sign-in screen (or the disclaimer before it) is up, then the dots land on it
+    // and the backdrop fades: Home and the landing never show in between.
+    var F = G.SMD_FLOW, n = 0;
+    if (F) (function wait() {
+      var up = null; ["disclaimerModal", "accountGate", "verifyGate", "splash"].some(function (id) { if (isShown(id)) { up = D.getElementById(id); return true; } return false; });
+      if (!up && ++n < 30) return G.setTimeout(wait, 50);
+      // The landing scrolls (smoothly) to its disclaimer card; land there once it has arrived.
+      var card = up && up.id === "splash" ? D.querySelector(".splash-disclaimer-gate") : null;
+      G.setTimeout(function () {
+        try { if (up) F.land(card || up.querySelector(".modal-content,.modal,.gate-card,[class*=card]") || up); F.stage(false); } catch (e) {}
+      }, card ? 450 : 0);
+    })();
   }
   // Hand over to sign-in: the landing's disclaimer first when it has not been accepted on this phone,
   // otherwise the sign-in screen itself.
@@ -1090,17 +1110,22 @@
   }
   // Start once the boot splash and the brand intro are gone, only when nobody is signed in.
   function watchPre() {
-    var n = 0, iv = setInterval(function () {
+    var n = 0, iv = 0;
+    function tick() {
       n++;
       var done = false; try { done = G.localStorage.getItem(PRE_DONE) === "1"; } catch (e) {}
-      if (done || accountSignedIn() || flag() === "0" || n > 600) return clearInterval(iv);
+      if (done || accountSignedIn() || flag() === "0" || n > 1800) return stop();
       if (isShown("smdBootSplash") || isShown("introPoster")) return;
       // It leads to sign-in: with no sign-in screen in the page (a harness that strips the first-run
       // screens to test one view) there is nothing to lead to, so it does not start.
       if (!D.getElementById("accountGate")) return;
       if (G.SMD_STORY && G.SMD_STORY.playing && G.SMD_STORY.playing()) return;
-      clearInterval(iv); runPre();
-    }, 300);
+      stop(); runPre();
+    }
+    function stop() { clearInterval(iv); try { G.removeEventListener("smd:intro-out", tick); } catch (e) {} }
+    // The intro announces it is leaving, so onboarding starts that moment and covers it (no landing between).
+    try { G.addEventListener("smd:intro-out", tick); } catch (e) {}
+    iv = setInterval(tick, 100);
   }
   // Signing out: the next person on this phone goes through onboarding again.
   ["smd:signout", "smd-signout"].forEach(function (ev) {
