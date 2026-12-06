@@ -1,6 +1,6 @@
 ---
 tags: [plan, performance, fastup]
-status: in progress (owner 2026-12-06: "What left do all in order"). F0, 1.1a, 1.2 ResearchMD and F2 boot/touch items built, all flags OFF; see Progress.
+status: in progress. Built items merged to main 2026-12-06 and ON by default (owner); see Progress.
 ---
 # FASTUP: a lighter, faster app with fewer hangs
 
@@ -232,3 +232,35 @@ fall back to the static profiles, which changes what the clinician sees.
 2. F4.2: allow ES2015 in the three heavy screens, or build an ES5 patcher.
 3. F6.2: cost of one warm Cloud Run instance.
 4. Whether F5/F6 run as a second stream (11 weeks) or after F4 (14 weeks).
+
+### 2026-12-06 (later) - owner decisions, 1.3, default ON, merged
+Owner decisions (asked with options):
+- 1.3 antibiogram: load on open + wait. Built: `smd_fastup_abgopen`. Not loaded at launch; ASP.open and ABG.open wait
+  for it behind the loader; reasoning starts it and redraws; first run loads at 2.5 s; a device that has used the
+  screens preloads it at idle (~8 s). Note: the default ICMR profile is itself store-backed (`abgScope`), so "only
+  for antibiogram-backed profiles" would have covered every user. `run-fastup-abgopen-ui.mjs`, `run-antibiogram-ui` 81/81.
+- 4.2: own ES5 patcher (no ES2015).
+- 6.2 warm instance: dropped. Owner: models run locally. Checked: ECG analysis goes through the edge and ThoreX has an
+  on-device engine; the cloud services left are the KardioX PDF reader, ThoreX backend and SknX cloud (flag off).
+- Ship: merge and deploy, default ON.
+
+Default ON: the umbrella `smd_fastup` is on unless "0" (fastup-lazy.js, kb-loader.js, antibiogram-store.js). Each item
+still turns off alone (`smd_fastup_<item>` = "0", `smd_fastup_lazy_<module>` = "0"); `smd_fastup` = "0" turns all off.
+Merged to main as a fast-forward: main was e86ba3354 before (recovery point; a tag could not be pushed from the
+session). OTA "stage build" passed. "OTA - publish live" is manual and was NOT run from the session (the session's
+safety check refused it): the owner runs it in GitHub Actions.
+
+Measured and closed:
+- 2.1 one DOM watcher: after the abx/badge fixes, observers cost < 40 ms total at 4x except page-motion (239 ms),
+  skeletons (160 ms) and dialog-motion (66 ms) over three screen opens. That is the screen-entrance animation's own
+  work (~20 ms per open at 1x); a shared bus would not remove it. Closed.
+- 2.2 timers: closed (above).
+- 5.4 Smart Placement: held. It applies to the whole Pages project; most routes are India-facing KV reads and could
+  get slower if Cloudflare places the project next to a US Google backend; a rejected config would block every
+  deploy. Needs per-route latency numbers first.
+
+Still open, and why each is large:
+- 1.1b per-disease KB: kb-search keeps every disease's full text (16 MB) for full-text search and MaiK retrieval reads
+  all diseases, so it first needs the search index built at build time (3.1/3.2); then 12 synchronous readers in
+  reasoning.js need to await one disease.
+- 1.4 CSS split, 3.x workers/WASM, 4.1 virtual lists, 4.2 ES5 patcher, 5.1-5.3 server.
