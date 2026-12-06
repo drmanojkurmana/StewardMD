@@ -180,8 +180,22 @@
     runAll();
     // the wizard renders/re-renders dynamically (mode switch, step change) — keep applying.
     try {
+      // FASTUP (smd_fastup / smd_fastup_abx): runAll forces a style and layout pass (offsetParent,
+      // getComputedStyle), so re-run it only for changes inside the classic screen (.shell) or that add a
+      // system picker button, not for every change anywhere in the app.
+      var fast = !!(window.SMD_FASTUP && SMD_FASTUP.on("abx")), shell = null;
+      var relevant = function (m) {
+        if (!fast) return true;
+        if (!shell || !shell.isConnected) shell = document.querySelector(".shell");
+        if (shell && shell.contains(m.target)) return true;
+        for (var j = 0; j < m.addedNodes.length; j++) {
+          var n = m.addedNodes[j];
+          if (n.nodeType === 1 && ((n.classList && n.classList.contains("system-picker-btn")) || (n.querySelector && n.querySelector(".system-picker-btn")))) return true;
+        }
+        return false;
+      };
       var mo = new MutationObserver(function (muts) {
-        for (var i = 0; i < muts.length; i++) if (muts[i].addedNodes && muts[i].addedNodes.length) { schedule(); return; }
+        for (var i = 0; i < muts.length; i++) if (muts[i].addedNodes && muts[i].addedNodes.length && relevant(muts[i])) { schedule(); return; }
       });
       mo.observe(document.body, { childList: true, subtree: true });
     } catch (e) {}

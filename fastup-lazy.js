@@ -99,6 +99,9 @@
     });
   };
 
+  // Shared flag check for every FASTUP item: own flag (?fastup<item>= / smd_fastup_<item>) wins, else the umbrella.
+  G.SMD_FASTUP = { on: function (item) { var v = read("fastup" + item, "smd_fastup_" + item); return v ? v === "1" : read("fastup", "smd_fastup") === "1"; } };
+
   var API = { on: ON, block: block, load: load, isLazy: function (n) { return !!mods[n]; }, loaded: function (n) { return !mods[n] || mods[n].loaded; },
     _stubs: STUBS };
   G.SMD_LAZY = API;
