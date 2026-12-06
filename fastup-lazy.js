@@ -99,6 +99,33 @@
     });
   };
 
+  // Stand-ins for modules whose outside surface is a few globals with open(): open() loads the module, then calls the
+  // real open (each file replaces its global with the real object). isOpen() is false and close() a no-op meanwhile.
+  function openers(mod, globals, label) {
+    globals.forEach(function (g) {
+      if (G[g]) return;
+      var stub = { __lazy: true, isOpen: function () { return false; }, close: function () {} };
+      stub.open = function () {
+        var args = arguments;
+        return shown(load(mod)).then(function () {
+          var real = G[g];
+          if (real && real.open && real !== stub) return real.open.apply(real, args);
+          throw new Error(label + " did not start");
+        }).then(null, function () { toast(label + " could not load. Try again."); });
+      };
+      G[g] = stub;
+    });
+  }
+
+  // Code Blue (11 files). Opened from Home, ICU, KardiA practice and the watch (CodeBlueLive / Trainer / ECG / Sheet
+  // .open). A running code is restored inside open(), not at boot. It is an emergency tool, so once the app is
+  // idle after launch it loads anyway: off the startup path, but ready before anyone taps it.
+  STUBS.codeblue = function () {
+    openers("codeblue", ["CodeBlueLive", "CodeBlueTrainer", "CodeBlueECG", "CodeBlueSheet"], "Code Blue");
+    function warm() { setTimeout(function () { idle(function () { load("codeblue").then(null, function () {}); }, 8000); }, 2500); }
+    if (D.readyState === "complete") warm(); else if (G.addEventListener) G.addEventListener("load", warm);
+  };
+
   // Shared flag check for every FASTUP item: own flag (?fastup<item>= / smd_fastup_<item>) wins, else the umbrella.
   G.SMD_FASTUP = { on: function (item) { var v = read("fastup" + item, "smd_fastup_" + item); return v ? v === "1" : read("fastup", "smd_fastup") === "1"; } };
 
