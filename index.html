@@ -685,7 +685,8 @@ function shownAt(){try{return s.classList.contains("sbs-visible")?(window.__smdS
    SMD_APPLOCK (CAP still bounds it). */
 function lockLoaded(){try{var m=localStorage.getItem("smd_applock_method");return !!window.SMD_APPLOCK||(m!=="pin"&&m!=="biometric");}catch(e){return true;}}
 function tick(){if(done)return;var el=Date.now()-shownAt();
-  if((ready()&&el>=MIN&&lockLoaded())||el>=CAP){finish();return;}setTimeout(tick,120);}
+  /* FASTUP: el>=MIN first, so ready() (getComputedStyle: a forced style pass mid-boot) is not run during the hold */
+  if((el>=MIN&&ready()&&lockLoaded())||el>=CAP){finish();return;}setTimeout(tick,120);}
 tick();})();</script>
 <script>/* anti-flash theme boot — mirrors theme-sync.js resolution so the initial paint matches the OS (no flash) */
 (function(){try{var L=localStorage,os=!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches),stored=L.getItem("stewardmd_theme"),src=L.getItem("stewardmd_theme_source"),on=L.getItem("stewardmd_theme_autosync")!=="0",dark;
