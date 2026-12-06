@@ -12906,6 +12906,11 @@ Owner, asked with options (`vault/plans/FASTUP.md`):
   Reason: a screen that measures its layout in the same turn as its first render could measure it unstyled once.
 - 3.4 PDFs: owner picked "Rust PDF". On inspection `vendor/rust-pdf` only READS PDFs (ResearchMD text extraction); it
   cannot write one, and iOS already makes documents with the phone's print engine (`VisionOcr.htmlToPdf`). Re-asked.
+  Answer: BOTH. A new Rust PDF maker (`rust/smd-pdf`, `smd-pdf.js` = `window.SMD_PDFMAKE`) makes every PDF first; the
+  phone's print engine (`VisionOcr.htmlToPdf`, iOS, and Android newly) is the fallback on both platforms when Rust
+  cannot; html2canvas/jsPDF last. Do not name the engine `SMD_PDF`: native-bridge already owns it. The Rust path
+  refuses rather than guesses (positioned/rotated text, a row taller than a page, a character no font has) so a
+  fallback always makes the document. Switch: `smd_rust_pdf_make = "0"`.
 - 5.1 (Firestore read-mostly data copied to KV/D1 at the edge): skipped.
 - 4.2: the ES5 patcher was chosen earlier but not built: measured, parsing is 28 ms of an ICU tab switch and style recalc
   dominates. Search memo built instead (`smd_fastup_srchmemo`).

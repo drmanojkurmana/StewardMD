@@ -319,3 +319,35 @@ Closed after measuring:
 
 Left: 1.1b per-disease KB, 3.1 search Worker (+3.2 WASM), 3.4 Rust PDFs, 3.6 images in a Worker, 3.7 IndexedDB,
 3.8 ECG (optional), 5.4 (held).
+
+### 2026-12-06 (later still) - 3.4 PDFs built: Rust maker first, phone print engine second
+Owner decision (re-asked with corrected facts): both. The Rust PDF maker is primary; the phone's own print engine
+(`VisionOcr.htmlToPdf`, iOS WKWebView and now Android) is the fallback on both platforms; html2canvas is last.
+- `rust/smd-pdf` (new crate) -> `vendor/smd-pdf/smd_pdf.wasm`, wrapper `smd-pdf.js` (`window.SMD_PDFMAKE`; the name
+  `SMD_PDF` is taken by native-bridge's html2canvas renderer). JSON document in, PDF out: shaped text (rustybuzz),
+  subset fonts with ToUnicode + ActualText (copyable Indic text), tables with repeated headers, images, rules, page
+  breaks, footer page numbers, a `stamp` drawn at the foot of every page. Errors are codes (`missing_glyph`,
+  `too_tall`, ...) so the caller falls back; a row taller than a page is refused, never clipped; a word holding a
+  number is never cut across lines.
+- Fonts: Inter always; Noto Sans for Devanagari, Telugu, Tamil, Kannada, Malayalam, Bengali, Gujarati, Gurmukhi,
+  Odia, and Symbols 2 (subset), each loaded the first time a document uses that script.
+- `smd-pdf-html.js` (`SMD_PDF_HTML`): `toDoc(html)` lays an export document out in a hidden sandboxed frame (print
+  styles on, `@page` margins, the PDF's own fonts so line breaks match) and reads it back as blocks;
+  `fromNode(node, {stamp})` does the same for a node styled by the app's CSS (the prescription). Text positioned
+  over other text, rotated text or CSS columns: it says no. Text-free cell tables (the logbook QR) become an image.
+- Wired: `SMD_NATIVE.sharePdfFromHtml` (protocol sheets, OPD EMR, ICU, antibiogram, logbook reports, SknX, MaiK,
+  Thorex) tries Rust, then `VisionOcr.htmlToPdf`, then html2canvas. Prescription Save as PDF: Rust with the
+  verification block stamped on every page, else the html2canvas path. Code Blue sheet: Rust document with the
+  whole timeline over pages (was cut at "+ N further events"), else jsPDF.
+- Android: `VisionOcr.htmlToPdf` added (offscreen WebView + `android.print.SmdPdfWriter`). NEEDS a native Android
+  rebuild; until then Android falls to html2canvas only when Rust cannot make a document.
+- Switch: `smd_rust_pdf_make = "0"` (or `?rustpdfmake=0`) sends every PDF back to the old paths.
+- Numbers (headless desktop): protocol sheet 0.7-0.9 s for 2 pages with real text; prescription 0.2-0.3 s; the
+  html2canvas prescription was about 13 s on a phone-speed run (prescription.js comment). Owner to check each
+  document type on the phone.
+- Tests: `smd-pdf-wasm.test.mjs` (fonts per script, symbols, Code Blue multi-page), `run-rust-pdf-html-ui.mjs`
+  (protocol sheets in 5 languages, MaiK-style answer, refusal of positioned text, prescription with stamp, logbook QR
+  scanned back from the PDF, the share chain and the switch), `cargo test` in `rust/smd-pdf` (9).
+
+Left: 1.1b per-disease KB, 3.1 search Worker (+3.2 WASM), 3.6 images in a Worker, 3.7 IndexedDB, 3.8 ECG (optional),
+5.4 (held).
