@@ -1,6 +1,6 @@
 ---
 tags: [plan, performance, fastup]
-status: started 2026-12-05 (owner: "Start biggest immediate gains"). 1.1a built, flag OFF; see Progress.
+status: in progress (owner 2026-12-06: "What left do all in order"). F0, 1.1a, 1.2 ResearchMD and F2 boot/touch items built, all flags OFF; see Progress.
 ---
 # FASTUP: a lighter, faster app with fewer hangs
 
@@ -183,6 +183,38 @@ Cost while both forms ship: www +43 MB on disk, about +9.6 MB compressed.
 when the store is not loaded, so deferring it changes what the clinician sees until it loads.
 
 Next: owner phone check with `smd_fastup_kb=1`; then 1.2 (modules on demand) and 1.1b.
+
+### 2026-12-06 - F0 bench, 1.2 ResearchMD, and boot/idle/touch fixes (all default OFF)
+One switch turns every item on: `?fastup=1` or localStorage `smd_fastup = "1"`. Each item's own flag wins
+(`smd_fastup_<item>` = "1" | "0"), so one item can be turned off alone. Shared check: `SMD_FASTUP.on(item)`
+in `fastup-lazy.js`.
+
+| Item | Flag | What changed | Test |
+|---|---|---|---|
+| F0 bench | - | `bench/boot/run.mjs` (`npm run bench:boot`): boot, long tasks, heap, idle intervals/rAF/CPU | - |
+| 1.1a | `kb` | (above) | `kb-enrich-chunks.test.mjs` |
+| 1.2 ResearchMD | `lazy` (kill one: `smd_fastup_lazy_research=0`) | 71 files load on first open, stub stands in | `fastup-lazy.test.mjs`, `run-fastup-lazy-ui.mjs` |
+| antibiogram | `abg` | rows expanded in 8 ms slices, same data | `antibiogram-store-async.test.mjs` |
+| abx enhancer | `abx` | re-runs only for changes in the classic screen | `run-fastup-abx-ui.mjs` |
+| Home icon check | `home` | a burst of animation/transition ends = one check, not one per frame | `run-fastup-home-ui.mjs` |
+| Pro badge | `badge` | re-places only when a wordmark is added or re-rendered | `run-fastup-badge-ui.mjs` |
+| boot splash | none (same expression, operands reordered) | `ready()` not run during the minimum hold | splash reveal time unchanged |
+| touch | `touch` | no app-wide non-passive touchmove at rest (swipe-back, sidebar push, Home reorder) | `run-fastup-touch-ui.mjs` |
+
+Headless, 4x CPU, everything on (`?fastup=1`) against off: worst task after DOMContentLoaded 356 to 165 ms,
+load 6.9 to 5.9 s, blocked 2.9 to 2.6 s, 71 fewer scripts at boot. Desktop Chromium parses scripts off the
+main thread, so the phone gain from 1.2 (parse and compile) is expected to be larger: measure on iOS.
+
+Idle, everything on, after boot: scripted timers cost about 150 ms per 10 s at 4x (about 40 ms at 1x); most
+idle work is the Home icon animations, which are by design and pause when Home is not in front. No timer change
+is worth its risk now; F2.1 (timers) is closed unless a phone trace says otherwise.
+
+Pre-existing UI test failures, the same with flags off and on (not FASTUP): `run-swipe-back-ui` (5),
+`run-swipe-menu` (1 to 5, flaky: the edge swipe can "go back" to the blank start page in the harness),
+`run-home-reorder-touch` (2), and the four KB UI tests listed above.
+
+Next: owner phone check with `smd_fastup=1` (scroll feel, Home, ResearchMD open, swipe back, tile reorder);
+then 1.2 for more modules, 1.1b, F2 search debounce and Android blur budget, F3.
 
 ## Owner decisions needed
 1. Go-ahead for FASTUP and the phase order.
