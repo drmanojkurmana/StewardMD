@@ -78,7 +78,24 @@
   function boot() {
     injectCSS();
     place();
-    try { new MutationObserver(schedulePlace).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    // FASTUP (smd_fastup / smd_fastup_badge): re-place only when an added node is or holds a wordmark target,
+    // not after every DOM addition anywhere in the app (11 frames, ~380 ms at 4x CPU during boot).
+    var quiet = false; try { quiet = !!(window.SMD_FASTUP && SMD_FASTUP.on("badge")); } catch (e) {}
+    var ALL = TARGETS.join(",");
+    function relevant(ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var a = ms[i].addedNodes, t = ms[i].target;
+        if (!a.length) continue;
+        try { if (t.closest && t.closest(ALL)) return true; } catch (e0) { return true; }   // re-rendered wordmark text
+        for (var j = 0; j < a.length; j++) {
+          var n = a[j];
+          if (n.nodeType !== 1 || (n.classList && n.classList.contains("smd-probadge"))) continue;
+          try { if (n.matches(ALL) || n.querySelector(ALL)) return true; } catch (e) { return true; }
+        }
+      }
+      return false;
+    }
+    try { new MutationObserver(function (ms) { if (!quiet || relevant(ms)) schedulePlace(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
     computeReal();
     try { if (window.SMD_AUTH && window.SMD_AUTH.onAuthStateChanged) window.SMD_AUTH.onAuthStateChanged(computeReal); } catch (e) {}
     // Firebase can init after this script; poll a few times, then rely on onAuthStateChanged.
