@@ -2412,15 +2412,23 @@
     var pending=null;
     function clearPress(){clearTimeout(_pressT);_pressT=null;pending=null;}
     root.addEventListener("contextmenu",function(e){if(e.target.closest("#rnavToolsGrid"))e.preventDefault();});
-    root.addEventListener("touchmove",function(e){if(_dragActive&&e.cancelable)e.preventDefault();},{passive:false});
+    /* FASTUP (smd_fastup / smd_fastup_touch): this non-passive touchmove sat on the whole document, so iOS waited on JS
+       before every scroll (vault/modules/Premium Motion.md). With the flag on it is attached at pointerdown on a reorder
+       tile or handle only, and taken off when that touch ends with no drag running. */
+    var _touchLazy=false;try{_touchLazy=!!(window.SMD_FASTUP&&SMD_FASTUP.on("touch"));}catch(e){}
+    var _moveArmed=false;
+    function blockMove(e){if(_dragActive&&e.cancelable)e.preventDefault();}
+    function armMove(on){if(!_touchLazy||on===_moveArmed)return;if(!on&&_dragActive)return;_moveArmed=on;if(on)root.addEventListener("touchmove",blockMove,{passive:false});else root.removeEventListener("touchmove",blockMove,{passive:false});}
+    if(!_touchLazy)root.addEventListener("touchmove",blockMove,{passive:false});
+    else{var _disarm=function(){setTimeout(function(){armMove(false);},0);};root.addEventListener("touchend",_disarm,{passive:true});root.addEventListener("touchcancel",_disarm,{passive:true});}
     root.addEventListener("pointermove",function(e){if(pending&&e.pointerId===pending.id&&Math.hypot(e.clientX-pending.x,e.clientY-pending.y)>9)clearPress();},{passive:true});
     root.addEventListener("pointerup",clearPress);root.addEventListener("pointercancel",clearPress);window.addEventListener("blur",clearPress);
     root.addEventListener("pointerdown",function(e){
       if(e.isPrimary===false){clearPress();if(_dragCancel)_dragCancel();return;}if(e.button>0)return;
       var handle=e.target.closest(".hv-drag"),row=handle&&handle.closest(".hv-tool-tog");
-      if(row){e.preventDefault();return beginDrag(row,row.parentElement,".hv-tool-tog","data-tool",e);}
+      if(row){e.preventDefault();armMove(true);return beginDrag(row,row.parentElement,".hv-tool-tog","data-tool",e);}
       var tile=e.target.closest("#rnavToolsGrid .rnav-tile:not(.addtool):not([data-reorder-ghost])"),grid=tile&&tile.parentElement;
-      if(!grid)return;clearPress();
+      if(!grid)return;clearPress();armMove(true);
       function start(){clearPress();homeEditMode(true);beginDrag(tile,grid,".rnav-tile:not(.addtool):not([data-reorder-ghost])","data-act",e);}
       if(_reorderMode){e.preventDefault();start();return;}
       pending={id:e.pointerId,x:e.clientX,y:e.clientY};_pressT=setTimeout(start,450);

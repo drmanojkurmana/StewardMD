@@ -49,7 +49,7 @@ try {
   await call("Page.addScriptToEvaluateOnNewDocument", { source: `
     (function(){ var mm = window.matchMedia.bind(window);
       window.matchMedia = function(q){ if (/display-mode:\\s*standalone/.test(q)) return { matches:true, media:q, addListener:function(){}, removeListener:function(){}, addEventListener:function(){}, removeEventListener:function(){} }; return mm(q); }; })();` });
-  await call("Page.navigate", { url: BASE });
+  await call("Page.navigate", { url: BASE + (process.env.SMD_QS ? "?" + process.env.SMD_QS : "") });
   let ready = false;
   for (let i = 0; i < 80; i++) { await sleep(400); if (await ev(`return !!(window.SMD_SWIPE_BACK && window.SMD_SWIPE_BACK.openMenuAtHome && window.SB && SB.open)`) === true) { ready = true; break; } }
   if (!ready) throw new Error("swipe-back + SB not loaded");

@@ -367,7 +367,17 @@
       }
       else if (el) { setX(el, 0, true, settleMs(curDx, vx)); setTimeout(function () { try { if (dragEl !== el && el.style.transition !== "none") el.style.transition = ""; } catch (e) {} }, 320); }
     }
+    /* FASTUP (smd_fastup / smd_fastup_touch): a document-wide non-passive touchmove makes iOS WebKit wait on JS
+     * before every scroll in the app (vault/modules/Premium Motion.md). With the flag on it is attached only while
+     * a left-edge touch is being tracked, and taken off when that touch ends. */
+    var lazyMove = false; try { lazyMove = !!(window.SMD_FASTUP && SMD_FASTUP.on("touch")); } catch (e0) {}
+    var moveOn = false;
+    function armMove(on) {
+      if (!lazyMove || on === moveOn) return; moveOn = on;
+      if (on) document.addEventListener("touchmove", onTouchMove, { passive: false }); else document.removeEventListener("touchmove", onTouchMove, { passive: false });
+    }
     document.addEventListener("touchstart", function (e) {
+      armMove(false);
       if (finishing) return;
       dragging = false; dragEl = null; curDx = 0; tracking = false; vx = 0;
       if (e.touches.length !== 1) return;
@@ -382,8 +392,9 @@
       var atHome = !moduleOpen() && homeIsForeground();
       var ctrl = atHome ? null : topBackControl(); dragEl = ctrl ? overlayRootOf(ctrl) : null;
       _heldCtrl = dragEl ? ctrl : null;   // pressed on release even after the screen has slid off (goBack)
+      armMove(true);
     }, { passive: true });
-    document.addEventListener("touchmove", function (e) {
+    function onTouchMove(e) {
       if (!tracking) return;
       var t = e.touches && e.touches[0]; if (!t) return;
       var dx = t.clientX - sx, dy = t.clientY - sy;
@@ -398,16 +409,19 @@
       var nt = Date.now();
       if (nt > lt) { vx = vx * 0.6 + ((t.clientX - lx) / (nt - lt)) * 0.4; lx = t.clientX; lt = nt; }
       if (dragEl) { setX(dragEl, curDx, false); if (e.cancelable) e.preventDefault(); }   // own the horizontal drag
-    }, { passive: false });
+    }
+    if (!lazyMove) document.addEventListener("touchmove", onTouchMove, { passive: false });
     // The SYSTEM can claim a gesture mid-stream — Android's edge back-gesture does exactly this — and
     // then touchend NEVER arrives. Without this the screen stayed frozen mid-slide under the finger
     // and `tracking` stayed true until the next touchstart happened to reset it.
     document.addEventListener("touchcancel", function () {
+      armMove(false);
       if (!tracking && !dragging) return;
       tracking = false;
       if (dragging) endDrag(false);          // slide back, take NO action: the system owns the gesture now
     }, { passive: true });
     document.addEventListener("touchend", function (e) {
+      armMove(false);
       if (!tracking) return; tracking = false;
       var t = e.changedTouches && e.changedTouches[0], dt = Date.now() - t0;
       var dx = t ? (t.clientX - sx) : curDx, dyEnd = t ? Math.abs(t.clientY - sy) : 0;

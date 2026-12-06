@@ -1007,16 +1007,25 @@
         if (done) t.back();
       });
     }
+    // FASTUP (smd_fastup / smd_fastup_touch): the non-passive touchmove is on the window only while an edge
+    // touch is tracked (a window-wide one makes iOS WebKit wait on JS before every scroll; Premium Motion.md).
+    var lazyMove = false; try { lazyMove = !!(window.SMD_FASTUP && SMD_FASTUP.on("touch")); } catch (e0) {}
+    var moveOn = false;
+    function armMove(on) {
+      if (!lazyMove || on === moveOn) return; moveOn = on;
+      if (on) window.addEventListener("touchmove", onMove, { capture: true, passive: false }); else window.removeEventListener("touchmove", onMove, { capture: true, passive: false });
+    }
     window.addEventListener("touchstart", function (e) {
-      g = null;
+      g = null; armMove(false);
       if (e.touches.length !== 1) return;
       var x = e.touches[0].clientX, top = pushedTop();
       if (!top || x > EDGE) return;
       try { if (localStorage.getItem("smd_swipe_back") === "0") return; } catch (x2) {}   // switched off in Preferences
       g = { top: top, x0: x, y0: e.touches[0].clientY, lx: x, lt: Date.now(), vx: 0, on: false };
       e.stopPropagation();
+      armMove(true);
     }, { capture: true, passive: true });
-    window.addEventListener("touchmove", function (e) {
+    function onMove(e) {
       if (!g) return;
       var t = e.touches[0], dx = t.clientX - g.x0, dy = t.clientY - g.y0;
       e.stopPropagation();
@@ -1028,8 +1037,10 @@
       var now = Date.now(); if (now > g.lt) { g.vx = g.vx * 0.6 + ((t.clientX - g.lx) / (now - g.lt)) * 0.4; g.lx = t.clientX; g.lt = now; }
       frame(Math.max(0, Math.min(1, dx / innerWidth)));
       if (e.cancelable) e.preventDefault();
-    }, { capture: true, passive: false });
+    }
+    if (!lazyMove) window.addEventListener("touchmove", onMove, { capture: true, passive: false });
     function end(e, cancelled) {
+      armMove(false);
       if (!g) return;
       e.stopPropagation();
       if (g.on) {
