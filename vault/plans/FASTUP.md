@@ -263,4 +263,22 @@ Still open, and why each is large:
 - 1.1b per-disease KB: kb-search keeps every disease's full text (16 MB) for full-text search and MaiK retrieval reads
   all diseases, so it first needs the search index built at build time (3.1/3.2); then 12 synchronous readers in
   reasoning.js need to await one disease.
-- 1.4 CSS split, 3.x workers/WASM, 4.1 virtual lists, 4.2 ES5 patcher, 5.1-5.3 server.
+- 1.4 CSS split, 3.x workers/WASM, 5.1-5.3 server.
+
+### 2026-12-06 (later) - 4.1 and 4.2 measured; search memo merged (default ON)
+- 4.1 virtual lists: closed. Rendered lists are already short (drug index 174 elements, Image Library 159, ICU 130,
+  ward 21, OPD 17): nothing to virtualise.
+- 4.2 patcher: measured first, with a seeded ICU patient (48 vitals, labs, ABG, ventilator, one infusion), 4x CPU.
+  Ward runs through the same renderer (`ICU.openWard` = `ICU.open(target, true)`). Tab switches took 100-450 ms.
+  Over four switches the trace shows HTML parsing 28 ms, style recalc 338 ms, layout 124 ms, JS 546 ms. A patcher
+  removes parsing and the style work of the parts that did not change (banner, tabs: small); the style cost is the
+  size of the app's CSS (that is 1.4). The ES5 patcher is NOT built: it would not move these numbers. The JS cost was
+  mostly one thing: Care Plan re-ran a full KB search for the working diagnosis on every paint (`dxMgmtFor` ->
+  `SMD_REASON.search`, about 200 ms at 4x).
+  Built: `smd_fastup_srchmemo` (default ON): `SMD_REASON.search` keeps the last 40 answers for the live index (same
+  query, same index = same answer; callers get a copy). Care Plan revisit 231 -> 32 ms (4x); the first visit still
+  searches. Test: `run-fastup-srchmemo-ui.mjs`. OPD EMR measured empty only (17 elements); not seeded.
+- 5.3 AI answer streaming: already live, nothing to build. `explainGroundedStream` (reasoning.js) streams the
+  server's SSE; on the phone it uses `window.CapacitorWebFetch` (the WebView's own fetch, which streams; the
+  CapacitorHttp bridge buffers) against `SMD_API_BASE`, with a first-token watchdog that falls back to the whole
+  answer. Default on; `smd_maik_native_stream = "0"` turns it off. Closed.

@@ -5661,6 +5661,7 @@
    * filters — with NO minified app.js edits. Click routes via DX.openRef / ASP.
    * ---------------------------------------------------------------------- */
   var _kbIdx = null;
+  var _srchMemo = { idx: null, map: {}, keys: [] };   // FASTUP 4.2 SMD_REASON.search memo
   function kbBranch(sys) {
     var s = (sys || "").toLowerCase();
     if (/cardio|cardiac|vascular|heart/.test(s)) return "Cardiology";
@@ -6428,7 +6429,21 @@
     },
     // interface-independent disease search over the KB index (name/synonym/system match) —
     // reused by the ICU "search & select diagnosis". Returns [{id,name,sys,...}].
-    search: function (q, limit) { try { return kbSearch(q, limit || 12); } catch (e) { return []; } },
+    // FASTUP 4.2: the ICU Care Plan asks for the same working diagnosis on every repaint (about 50 ms each on a
+    // phone). Same query on the same index gives the same answer, so keep the last 40 (smd_fastup_srchmemo = "0" off).
+    search: function (q, limit) {
+      try {
+        var memo = window.SMD_FASTUP && SMD_FASTUP.on("srchmemo"), key = (limit || 12) + "|" + q, hit;
+        if (memo && _srchMemo.idx === _kbIdx && _kbIdx && (hit = _srchMemo.map[key])) return hit.slice();
+        var r = kbSearch(q, limit || 12);
+        if (memo && _kbIdx) {
+          if (_srchMemo.idx !== _kbIdx) _srchMemo = { idx: _kbIdx, map: {}, keys: [] };
+          if (!_srchMemo.map[key]) { _srchMemo.keys.push(key); if (_srchMemo.keys.length > 40) delete _srchMemo.map[_srchMemo.keys.shift()]; }
+          _srchMemo.map[key] = r.slice();
+        }
+        return r;
+      } catch (e) { return []; }
+    },
     // clinical-information threshold: ≥3 findings OR ≥1 highly-discriminative OR a matched syndrome.
     thresholdMet: function (findings) {
       var f = findings || S.f, keys = Object.keys(f).filter(function (k) { return f[k]; });
