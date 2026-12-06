@@ -241,8 +241,10 @@ describe("F-20 screen registration", () => {
 
   test("index.html loads the screen script with a cache-bust token, like its neighbours", () => {
     const html = read("index.html");
-    const m = html.match(/<script src="\/research-screen-sources\.js\?v=([^"]+)" defer><\/script>/);
-    assert.ok(m, "defer script tag with ?v= token present");
+    // a static defer tag, or an entry in the FASTUP 1.2 lazy block (written back as the same defer tag when the flag is off)
+    const m = html.match(/<script src="\/research-screen-sources\.js\?v=([^"]+)" defer><\/script>/) ||
+      html.match(/SMD_LAZY\.block:[\s\S]*?\("research",\s*\[[\s\S]*?"\/research-screen-sources\.js\?v=([^"]+)"/);
+    assert.ok(m, "defer script tag (or lazy-block entry) with ?v= token present");
     assert.ok(m && m[1].length > 0, "token is non-empty");
   });
 
