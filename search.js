@@ -270,8 +270,19 @@
       '<div id="usBody" class="us-body" role="listbox" aria-label="Results"></div>';
     document.body.appendChild(backdrop); document.body.appendChild(root);
     input = root.querySelector("#usInput"); body = root.querySelector("#usBody"); chips = root.querySelector("#usChips"); clearBtn = root.querySelector("#usClear");
-    input.addEventListener("input", function () { setQuery(input.value); });
-    input.addEventListener("keydown", onKey);
+    /* FASTUP 2.6 (smd_fastup / smd_fastup_search): rendering the results costs 30-85 ms per keystroke at 4x CPU, so
+     * fast typing queued frames behind it. With the flag on the first key renders at once and a burst of keys renders
+     * once, 90 ms after the last; any other key (Enter, arrows) first renders what is typed. */
+    var fast = false; try { fast = !!(G.SMD_FASTUP && G.SMD_FASTUP.on("search")); } catch (e) {}
+    var typeT = 0, lastKeyAt = 0;
+    function flushType() { if (!typeT) return; clearTimeout(typeT); typeT = 0; setQuery(input.value); }
+    input.addEventListener("input", function () {
+      if (!fast) { setQuery(input.value); return; }
+      var now = Date.now(), burst = now - lastKeyAt < 250; lastKeyAt = now;
+      if (!burst && !typeT) { setQuery(input.value); return; }
+      clearTimeout(typeT); typeT = setTimeout(function () { typeT = 0; setQuery(input.value); }, 90);
+    });
+    input.addEventListener("keydown", function (e) { if (e.key && e.key.length > 1) flushType(); onKey(e); });
     // Hairline under the bar only once the results scroll under it (iOS bar behaviour).
     body.addEventListener("scroll", function () { var on = body.scrollTop > 2; if (root.classList.contains("us-scrolled") !== on) root.classList.toggle("us-scrolled", on); }, { passive: true });
     clearBtn.addEventListener("click", function () { setQuery(""); input.focus(); });

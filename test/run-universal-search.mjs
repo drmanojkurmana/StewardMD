@@ -30,7 +30,7 @@ try {
   const { result: { sessionId } } = await call("Target.attachToTarget", { targetId, flatten: true }); sid = sessionId;
   await call("Runtime.enable", {}); await call("Page.enable", {});
 
-  await boot(BASE + "?cb=" + Date.now());
+  await boot(BASE + "?cb=" + Date.now() + (process.env.SMD_QS ? "&" + process.env.SMD_QS : ""));
   await ev(`document.getElementById("smdSearchBtn").click(); return 1;`); await sleep(400);
   chk("header button opens the universal panel", await ev(`var p=document.getElementById("usPanel");return !!p && !p.hidden && p.classList.contains("on")`) === true);
   chk("legacy panel stays closed", await ev(`var p=document.getElementById("smdSearchPanel");return !p || !p.classList.contains("open")`) === true);
