@@ -121,3 +121,28 @@ fn png_image_with_alpha_and_bad_documents() {
     assert!(smd_pdf::run(r#"{"fonts":{"regular":[9]},"blocks":[]}"#, &fonts()).unwrap_err().starts_with("no_font"));
     assert!(smd_pdf::run(&format!(r#"{{{FONTS},"blocks":[{{"t":"image","data":"AAAA","w":10}}]}}"#), &fonts()).unwrap_err().starts_with("bad_image"));
 }
+
+#[test]
+fn narrow_table_keeps_its_width_and_tall_rows_are_refused() {
+    let doc = format!(r##"{{{FONTS},"blocks":[{{"t":"table","w":120,"align":"center","cols":[1,1],"rows":[{{"cells":[{{"text":"Drug"}},{{"text":"Dose"}}]}}]}}]}}"##);
+    let pdf = smd_pdf::run(&doc, &fonts()).expect("pdf");
+    let p = out("narrow_table", &pdf);
+    if let Some(t) = text(&p) { assert!(t.contains("Drug") && t.contains("Dose"), "{t}"); }
+    let mut tall = String::new();
+    for i in 0..120 { tall.push_str(&format!("line {i}\\n")); }
+    let doc2 = format!(r##"{{{FONTS},"blocks":[{{"t":"table","cols":[1],"rows":[{{"cells":[{{"text":"{tall}"}}]}}]}}]}}"##);
+    let e = smd_pdf::run(&doc2, &fonts()).err().expect("too tall");
+    assert!(e.starts_with("too_tall:"), "{e}");
+}
+
+#[test]
+fn a_number_is_never_cut_across_lines() {
+    let doc = format!(r##"{{{FONTS},"blocks":[{{"t":"table","w":30,"cols":[1],"pad":0,"border":0,"rows":[{{"cells":[{{"text":"72.89 mL/min abcdefghijklmnop"}}]}}]}}]}}"##);
+    let pdf = smd_pdf::run(&doc, &fonts()).expect("pdf");
+    let p = out("number_not_cut", &pdf);
+    if let Some(t) = text(&p) {
+        let lines: Vec<&str> = t.lines().map(|l| l.trim()).filter(|l| !l.is_empty()).collect();
+        assert!(lines.contains(&"72.89"), "{t}");
+        assert!(lines.iter().filter(|l| l.len() < 8).count() >= 3, "a word with no digit is still cut: {t}");
+    }
+}

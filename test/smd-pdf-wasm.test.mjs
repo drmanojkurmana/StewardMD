@@ -14,10 +14,10 @@ function wrapper(ls = {}) {
   const files = {};
   const add = (url, path) => { const b = fs.readFileSync(ROOT + path); files[url] = b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
   add('/vendor/smd-pdf/smd_pdf.wasm', 'vendor/smd-pdf/smd_pdf.wasm');
-  for (const f of ['Inter-400', 'Inter-700', 'NotoSansDevanagari-400', 'NotoSansDevanagari-700', 'NotoSansTelugu-400', 'NotoSansTelugu-700'])
-    add('/vendor/smd-pdf/fonts/' + f + '.ttf', 'vendor/smd-pdf/fonts/' + f + '.ttf');
-  ctx.SMD_PDF._setFiles(files);
-  return ctx.SMD_PDF;
+  for (const f of fs.readdirSync(ROOT + 'vendor/smd-pdf/fonts').filter(n => n.endsWith('.ttf')))
+    add('/vendor/smd-pdf/fonts/' + f, 'vendor/smd-pdf/fonts/' + f);
+  ctx.SMD_PDFMAKE._setFiles(files);
+  return ctx.SMD_PDFMAKE;
 }
 
 test('makes a PDF with English, Hindi and Telugu text and a table', async () => {
@@ -47,4 +47,15 @@ test('switched off: no engine load, the caller falls back', async () => {
 test('the same engine makes many documents in a row (fonts registered once)', async () => {
   const P = wrapper();
   for (let i = 0; i < 5; i++) { const r = await P.make({ blocks: [{ t: 'text', text: 'Document ' + i }] }); assert.equal(r.ok, true); }
+});
+
+test('each Indian script loads its own font only when a document uses it', async () => {
+  const P = wrapper();
+  assert.deepEqual([...P._needed('Plain English')], ['Inter']);
+  assert.deepEqual([...P._needed('Hello తెలుగు')], ['Inter', 'NotoSansTelugu']);
+  const lines = ['हिन्दी', 'తెలుగు', 'தமிழ்', 'ಕನ್ನಡ', 'മലയാളം', 'বাংলা', 'ગુજરાતી', 'ਪੰਜਾਬੀ', 'ଓଡ଼ିଆ'];
+  const r = await P.make({ blocks: lines.map(s => ({ t: 'text', runs: [{ s: s + ' ' }, { s, b: true }] })) });
+  assert.equal(r.ok, true, r.error);
+  // nine scripts in regular and bold, plus Inter regular for the spaces (no bold Latin, so no Inter bold)
+  assert.equal((Buffer.from(r.bytes).toString('latin1').match(/\/FontFile2/g) || []).length, 19);
 });

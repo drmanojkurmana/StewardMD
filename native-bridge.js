@@ -148,6 +148,38 @@
     });
   }
 
+  // FASTUP 3.4: the Rust PDF maker first (smd-pdf-html.js lays the document out, smd-pdf.js writes the PDF).
+  // Resolves the PDF bytes, or null when it is off or cannot make this document (the caller then uses the phone's
+  // print engine, then html2canvas). Switch: localStorage smd_rust_pdf_make = "0".
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function rustPdfFromHtml(html, title) {
+    try { if (localStorage.getItem("smd_rust_pdf_make") === "0") return Promise.resolve(null); } catch (e) {}
+    if (typeof WebAssembly === "undefined") return Promise.resolve(null);
+    var p1 = window.SMD_PDFMAKE ? Promise.resolve() : loadScript("/smd-pdf.js?v=sp1");
+    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph1");
+    return Promise.all([p1, p2]).then(function () {
+      return window.SMD_PDF_HTML.toDoc(html, { title: title });
+    }).then(function (r) {
+      if (!r || !r.ok) { window.SMD_RUST_PDF_LAST = { ok: false, error: r && r.error }; return null; }
+      return window.SMD_PDFMAKE.make(r.doc).then(function (m) {
+        window.SMD_RUST_PDF_LAST = { ok: !!(m && m.ok), error: m && m.error };
+        return m && m.ok ? m.bytes : null;
+      });
+    }).then(null, function (e) { window.SMD_RUST_PDF_LAST = { ok: false, error: String(e && e.message || e) }; return null; });
+  }
+  function b64(bytes) {
+    var s = "", CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  }
+  window.SMD_RUST_PDF_FROM_HTML = rustPdfFromHtml;
+
   function pdfFromHtmlJs(html, name, title) {
     return ensurePdfEngine().then(function (engines) {
       var H = engines.H, JS = engines.JS;
@@ -346,14 +378,28 @@
       var name = (filename || "StewardMD-report").replace(/[^\w.-]+/g, "-");
       // iOS: native VisionOcr -> WKWebView PDF. If the plugin is absent (Android) or fails, fall back to the
       // client-side jsPDF renderer so a real PDF is produced everywhere (was rejecting -> callers shared HTML).
-      if (V && V.htmlToPdf && P.Share && P.Share.share) {
+      function nativeOrJs() {
+        if (V && V.htmlToPdf && P.Share && P.Share.share) return viaNative();
+        return pdfFromHtmlJs(html, name, title);
+      }
+      if (P && P.Filesystem && P.Filesystem.writeFile && P.Filesystem.getUri && P.Share && P.Share.share) {
+        return rustPdfFromHtml(html, title).then(function (bytes) {
+          if (!bytes) return nativeOrJs();
+          var file = name.replace(/\.pdf$/i, "") + ".pdf";
+          return P.Filesystem.writeFile({ path: file, data: b64(bytes), directory: "CACHE" })
+            .then(function () { return P.Filesystem.getUri({ path: file, directory: "CACHE" }); })
+            .then(function (r) { return P.Share.share({ title: title || "StewardMD report", files: [r.uri], dialogTitle: "Save PDF / Print / Share" }); },
+              function () { return nativeOrJs(); });
+        });
+      }
+      return nativeOrJs();
+      function viaNative() {
         return V.htmlToPdf({ html: String(html == null ? "" : html), filename: name }).then(function (res) {
           var uri = res && (res.uri || res.path);
           if (!uri) throw new Error("no-pdf");
           return P.Share.share({ title: title || "StewardMD report", files: [uri], dialogTitle: "Save PDF / Print / Share" });
         }).catch(function () { return pdfFromHtmlJs(html, name, title); });
       }
-      return pdfFromHtmlJs(html, name, title);
     },
     // OS accessibility text scale — iOS Dynamic Type / Android configuration.fontScale — as a multiplier
     // (1 = system default, ~1.35 at the largest standard size, up to ~3.1 at the Larger-Accessibility-Sizes

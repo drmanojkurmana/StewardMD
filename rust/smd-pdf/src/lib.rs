@@ -142,6 +142,11 @@ pub struct TableB {
     pub before: f32,
     #[serde(default)]
     pub after: f32,
+    /// table width in pt (default: the full text width); narrower tables sit left unless `align` says otherwise
+    #[serde(default)]
+    pub w: Option<f32>,
+    #[serde(default)]
+    pub align: Option<String>,
 }
 
 #[derive(Deserialize, Clone)]
@@ -206,12 +211,15 @@ pub enum PdfError {
     NoFont(usize),
     MissingGlyph(char),
     Image(String),
+    /// a table row or image taller than the page body (it cannot be split)
+    TooTall(f32),
 }
 impl PdfError {
     pub fn code(&self) -> String {
         match self {
             PdfError::Json(m) => format!("bad_document: {m}"),
             PdfError::NoFont(i) => format!("no_font: {i}"),
+            PdfError::TooTall(h) => format!("too_tall: {h:.0}"),
             PdfError::MissingGlyph(c) => format!("missing_glyph: U+{:04X}", *c as u32),
             PdfError::Image(m) => format!("bad_image: {m}"),
         }
@@ -319,6 +327,8 @@ struct Shaped {
 struct Piece {
     runs: Vec<Shaped>,
     width: f32,
+    /// holds a digit: never cut between clusters (a dose cut as "72." / "89" reads as two numbers)
+    digit: bool,
     /// width of trailing spaces (not counted at the end of a line)
     trail: f32,
     hard: bool,
@@ -430,7 +440,7 @@ impl<'a> Ctx<'a> {
             let seg = &full[start..end];
             // trailing whitespace (and the newline of a hard break) does not take part in the line width
             let body_len = seg.trim_end().len();
-            let mut piece = Piece { runs: vec![], width: 0.0, trail: 0.0, hard: hard && end < full.len() || seg.ends_with('\n') };
+            let mut piece = Piece { runs: vec![], width: 0.0, trail: 0.0, hard: hard && end < full.len() || seg.ends_with('\n'), digit: seg.chars().any(|c| c.is_numeric()) };
             for part in 0..2 {
                 let (a, b) = if part == 0 { (start, start + body_len) } else { (start + body_len, end) };
                 if a >= b { continue; }
@@ -507,8 +517,9 @@ fn text_atoms(t: &TextB, ctx: &mut Ctx, width: f32, inherit: Option<f32>) -> Res
             pending_trail = 0.0;
             pending_runs.clear();
         }
-        // a piece wider than a whole line: cut it between clusters
-        if cur.is_empty() && p.width > avail {
+        // a piece wider than a whole line: cut it between clusters, unless it holds a number (then it runs past the
+        // edge, as it does in the phone's own rendering)
+        if cur.is_empty() && p.width > avail && !p.digit {
             let mut line: Vec<Shaped> = vec![];
             let mut w = 0.0;
             for r in p.runs.iter() {
@@ -662,7 +673,9 @@ fn stack(atoms: Vec<Atom>) -> (f32, Vec<Op>) {
     (y, ops)
 }
 
-fn table_atoms(t: &TableB, ctx: &mut Ctx, width: f32) -> Result<Vec<Atom>, PdfError> {
+fn table_atoms(t: &TableB, ctx: &mut Ctx, full: f32) -> Result<Vec<Atom>, PdfError> {
+    let width = t.w.map(|w| w.clamp(1.0, full)).unwrap_or(full);
+    let ox = match t.align.as_deref() { Some("center") => (full - width) / 2.0, Some("right") => full - width, _ => 0.0 };
     let total: f32 = t.cols.iter().sum::<f32>().max(0.0001);
     let cw: Vec<f32> = t.cols.iter().map(|c| c / total * width).collect();
     let bc = t.border_color.as_deref().map(parse_color).unwrap_or([0.78, 0.8, 0.83]);
@@ -673,7 +686,7 @@ fn table_atoms(t: &TableB, ctx: &mut Ctx, width: f32) -> Result<Vec<Atom>, PdfEr
         let mut hmax: f32 = 0.0;
         for c in &row.cells {
             let span = c.span.max(1).min(cw.len().saturating_sub(col).max(1));
-            let x = cw[..col.min(cw.len())].iter().sum::<f32>();
+            let x = ox + cw[..col.min(cw.len())].iter().sum::<f32>();
             let w = cw[col.min(cw.len())..(col + span).min(cw.len())].iter().sum::<f32>();
             let inner = (w - 2.0 * t.pad).max(1.0);
             let mut atoms = vec![];
@@ -784,6 +797,8 @@ pub fn make_pdf(json: &str, font_files: &[Vec<u8>]) -> Result<Vec<u8>, PdfError>
     let width = doc.w - ml - mr;
     let mut atoms = vec![];
     for b in &doc.blocks { atoms.extend(block_atoms(b, &mut ctx, width, None)?); }
+    let body = doc.h - mb - mt;
+    if let Some(a) = atoms.iter().find(|a| a.h > body + 0.5) { return Err(PdfError::TooTall(a.h)); }
     let mut pages = paginate(atoms, mt, doc.h - mb, ml);
     if let Some(f) = &doc.footer {
         let n = pages.len();
