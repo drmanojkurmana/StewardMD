@@ -212,7 +212,14 @@
 
   function install() {
     var origOpen = window.ASP.open;
-    window.ASP.open = function (synId) { _syn = synId; var r = origOpen.apply(window.ASP, arguments); enhance(synId); return r; };
+    window.ASP.open = function (synId) {
+      var a = arguments;
+      function go() { _syn = synId; var r = origOpen.apply(window.ASP, a); enhance(synId); return r; }
+      // FASTUP 1.3: with the antibiogram not loaded yet, wait for it (behind the loader) so the advice and the
+      // profile list are the ones the clinician gets with it loaded.
+      var st = S(); if (st && st.whenNeeded && !st.loaded()) { st.whenNeeded(go); return; }
+      return go();
+    };
     if (typeof window.ASP.openSyn === "function") {
       var origSyn = window.ASP.openSyn;
       window.ASP.openSyn = function () { var r = origSyn.apply(window.ASP, arguments); enhance(_syn); return r; };

@@ -993,6 +993,9 @@
   }
 
   function open(opts) {
+    // FASTUP 1.3: the screen reads the antibiogram store; when it is not loaded yet, wait for it behind the loader.
+    var st = window.ABG_STORE;
+    if (st && st.whenNeeded && !st.loaded() && !(opts && opts.__abgWaited)) { st.whenNeeded(function () { open(Object.assign({}, opts || {}, { __abgWaited: true })); }); return; }
     _rotateDismissed = false;
     if (opts && opts.tab) tab = opts.tab;
     if (opts && opts.scope && window.ABG_V2) window.ABG_V2.state.scope = opts.scope;

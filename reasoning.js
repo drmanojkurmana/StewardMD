@@ -3793,6 +3793,8 @@
   // composite + its studies, then Hospitals — mirrors the Antibiogram source dropdown so both
   // views share one profile system (data-driven from HOSPITAL.list).
   function hospOptions(cur) {
+    // FASTUP 1.3: institutions join the list once the antibiogram is loaded; start it if it is not, redraw after.
+    try { var S0 = window.ABG_STORE; if (S0 && S0.whenNeeded && !S0.loaded()) S0.load().then(function () { try { if (window.DX && window.DX._onHospitalChange) window.DX._onHospitalChange(); } catch (e) {} }).catch(function () {}); } catch (e0) {}
     if (window.HOSPITAL && typeof window.HOSPITAL.optionsHTML === "function") return window.HOSPITAL.optionsHTML(cur);
     var list = (window.HOSPITAL && window.HOSPITAL.list) || [];
     function opt(id, label, extra) { return '<option value="' + id + '"' + (id === cur ? " selected" : "") + '>' + esc(label) + (extra || "") + '</option>'; }

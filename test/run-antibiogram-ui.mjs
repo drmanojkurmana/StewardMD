@@ -52,7 +52,7 @@ try {
   const created = await call('Target.createTarget', { url: 'about:blank' });
   sid = (await call('Target.attachToTarget', { targetId: created.result.targetId, flatten: true })).result.sessionId;
   await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-  await call('Page.navigate', { url: `http://localhost:${PORT}/` });
+  await call('Page.navigate', { url: `http://localhost:${PORT}/` + (process.env.SMD_QS ? "?" + process.env.SMD_QS : "") });
   ok(await until('!!(window.ABG&&window.ABG_V2&&window.ABG_STORE&&window.ABG_RULES&&window.HOSPITAL&&window.ASP&&window.DX)', 30000), 'app loaded with the antibiogram modules');
   await ev(`['introPoster','splash','accountGate','introOverlay','smdBootSplash'].forEach(k=>document.getElementById(k)?.remove());document.body.classList.remove('dark');1`);
   await armToasts();

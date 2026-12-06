@@ -21,7 +21,7 @@
  * ======================================================================================== */
 (function () {
   "use strict";
-  var ABG_V = "80050ec3945c";
+  var ABG_V = "2d68c1dde222";
   var R = window.ABG_RULES;
   var ACT = { k: "keep", i: "intrinsic", h: "hide", x: "suppress", c: "caution" };
   var LOCAL_KEY = "smd_abg_local";
@@ -755,11 +755,42 @@
     return lines.join("\n") + "\n";
   }
 
+  /* FASTUP 1.3 (smd_fastup / smd_fastup_abgopen; owner 2026-12-06: "load on open + wait"). With the flag on the
+   * bundle is not loaded at launch. The screens that show it (antibiotic advice ASP.open, the antibiogram ABG.open)
+   * wait for it behind the loader (whenNeeded), so advice never shows the static profiles in its place; reasoning
+   * already starts the load itself and redraws its regional block when it lands. First run (nobody signed in,
+   * onboarding reads it) loads at 2.5 s as before. A device that has opened those screens before loads it once the
+   * app is idle (~8 s), so it is usually ready without being on the startup path. */
+  function openDefer() { try { return !!(window.SMD_FASTUP && window.SMD_FASTUP.on("abgopen")); } catch (e) { return false; } }
+  function bootNeeds() {
+    try {
+      if (!window.localStorage.getItem("stewardmd_account")) return true;
+
+    } catch (e) { return true; }
+    return false;
+  }
+  function whenNeeded(fn) {
+    try { window.localStorage.setItem("smd_abg_used", "1"); } catch (e) {}
+    if (B) { fn(); return; }
+    var p = load(), L = window.SMD_LOADER;
+    try { if (L && L.during) p = L.during(p); } catch (e2) {}
+    Promise.resolve(p).then(function () { fn(); }, function () { fn(); });   // a failed load shows what it showed before
+  }
   // Warm the cache once the app is idle, so reasoning and the console have data early.
-  try { setTimeout(function () { load().catch(function () {}); }, 2500); } catch (e) {}
+  try {
+    setTimeout(function () {
+      if (openDefer() && !bootNeeds()) {
+        var used = false; try { used = window.localStorage.getItem("smd_abg_used") === "1"; } catch (e1) {}
+        if (used) setTimeout(function () { var go = function () { if (!B) load().catch(function () {}); };
+          if (window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 4000 }); else go(); }, 5500);
+        return;
+      }
+      load().catch(function () {});
+    }, 2500);
+  } catch (e) {}
 
   window.ABG_STORE = {
-    load: load, ready: load, onReady: onReady, loaded: function () { return !!B; }, data: function () { return B; },
+    load: load, ready: load, onReady: onReady, whenNeeded: whenNeeded, _bootNeeds: bootNeeds, loaded: function () { return !!B; }, data: function () { return B; },
     scopes: scopes, scopeLabel: scopeLabel, scopeRows: scopeRows, isPooled: isPooled, strata: strata,
     table: table, cell: cell, phenotypes: phenotypes, wisca: wisca, rank: rank, mix: mix, trend: trend,
     susceptibility: susceptibility, drugsFor: drugsFor, legacyAbg: legacyAbg, specimenFor: specimenFor, specimenChain: specimenChain, settingFor: settingFor, synCtx: synCtx, synDrug: synDrug,
