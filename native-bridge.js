@@ -162,7 +162,7 @@
     try { if (localStorage.getItem("smd_rust_pdf_make") === "0") return null; } catch (e) {}
     if (typeof WebAssembly === "undefined") return null;
     var p1 = window.SMD_PDFMAKE ? Promise.resolve() : loadScript("/smd-pdf.js?v=sp2");
-    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph2");
+    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph3");
     return Promise.all([p1, p2]);
   }
   function rustPdfFromHtml(html, title) {

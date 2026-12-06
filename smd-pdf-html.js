@@ -381,8 +381,40 @@
     this.gap(pt(cs.marginBottom));
   };
 
+  // A table with no text, only coloured cells (the logbook's QR code drawn as cells): painted as an image, so
+  // every module keeps its exact size and the code scans.
+  Walker.prototype.cellPicture = function (el) {
+    var tr = el.getBoundingClientRect(), k = 4;
+    if (tr.width < 4 || tr.height < 4) return null;
+    var cv = D.createElement("canvas");
+    cv.width = Math.round(tr.width * k); cv.height = Math.round(tr.height * k);
+    var cx = cv.getContext("2d");
+    cx.fillStyle = hex(this.cs(el).backgroundColor) || "#ffffff"; cx.fillRect(0, 0, cv.width, cv.height);
+    var cells = el.querySelectorAll("td,th"), any = false;
+    for (var i = 0; i < cells.length; i++) {
+      var c = hex(this.cs(cells[i]).backgroundColor) || hex(this.cs(cells[i].parentNode).backgroundColor);
+      if (!c) continue;
+      var r = cells[i].getBoundingClientRect();
+      var x0 = Math.round((r.left - tr.left) * k), y0 = Math.round((r.top - tr.top) * k);
+      var x1 = Math.round((r.right - tr.left) * k), y1 = Math.round((r.bottom - tr.top) * k);
+      cx.fillStyle = c; cx.fillRect(x0, y0, x1 - x0, y1 - y0); any = true;
+    }
+    if (!any) return null;
+    var url = cv.toDataURL("image/png");
+    return { t: "image", data: url.slice(url.indexOf(",") + 1), w: pt(tr.width), h: pt(tr.height) };
+  };
+
   Walker.prototype.table = function (el, cs) {
     var trs = [], i, j;
+    if (!/\S/.test(el.textContent || "") && !el.querySelector("img,canvas,svg") && el.querySelectorAll("td,th").length > 8) {
+      var pic = this.cellPicture(el);
+      if (pic) {
+        var pal = this.cs(el.parentNode).textAlign;
+        if (pal === "center" || pal === "right") pic.align = pal;
+        this.emit(pic);
+        return;
+      }
+    }
     for (i = 0; i < el.rows.length; i++) {
       var tr = el.rows[i], tcs = this.cs(tr);
       if (tcs.display === "none") continue;

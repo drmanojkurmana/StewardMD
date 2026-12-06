@@ -6,7 +6,9 @@
  *   - SMD_NATIVE.sharePdfFromHtml with a fake Filesystem/Share shares a .pdf written by the Rust path, and with
  *     smd_rust_pdf_make = "0" goes to the phone's print engine (VisionOcr.htmlToPdf) instead.
  * Page images for a look by eye: OUT=<dir> node test/run-rust-pdf-html-ui.mjs (Rust and Chromium print side by side).
- * USAGE: node test/run-rust-pdf-html-ui.mjs   (serves the repo itself; needs pdftotext)
+ *   - the prescription (the app's own CSS) with the verification stamp on every page, and the logbook QR (a table
+ *     of coloured cells) still scanning from the PDF (jsQR + pngjs; JSQR= / PNGJS= point at them if not installed).
+ * USAGE: node test/run-rust-pdf-html-ui.mjs   (serves the repo itself; needs pdftotext, pdftoppm)
  */
 import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); const { chromium } = require('playwright');
 import { spawn, execFileSync } from 'node:child_process';
@@ -124,6 +126,24 @@ try {
       ok(t.includes(e), `prescription: text has "${e}"`);
     ok(pages >= 2 && (t.match(/RX-CODE-7Q2/g) || []).length === pages, `prescription: verification stamp on each of ${pages} pages`);
   }
+
+  // the logbook QR is a table of coloured cells: it must still scan from the PDF
+  const qrUrl = 'https://stewardmd.in/v/PGL-TEST-42';
+  const qrHtml = await p.evaluate((u) => window.SMD_PGLOG_QR ? '<!doctype html><html><head><style>' + SMD_PGLOG_QR.tableCss(3) +
+    '</style></head><body><h2>Logbook</h2><div style="text-align:center">' + SMD_PGLOG_QR.toTableHtml(u, { scale: 3 }) + '</div><p>Scan to verify</p></body></html>' : null, qrUrl);
+  if (qrHtml) {
+    const q = await p.evaluate(async (h) => { const b = await window.SMD_RUST_PDF_FROM_HTML(h, 'QR'); return { bytes: b ? Array.from(b) : null, last: window.SMD_RUST_PDF_LAST }; }, qrHtml);
+    ok(!!q.bytes, 'logbook QR: Rust PDF made ' + (q.bytes ? '' : JSON.stringify(q.last)));
+    let jsQR = null, PNG = null;
+    try { jsQR = require(process.env.JSQR || 'jsqr'); PNG = require(process.env.PNGJS || 'pngjs').PNG; } catch (e) {}
+    if (q.bytes && jsQR) {
+      const f = join(OUT, 'qr-rust.pdf'); writeFileSync(f, Buffer.from(q.bytes));
+      execFileSync('pdftoppm', ['-r', '200', '-png', '-singlefile', f, join(OUT, 'qr')]);
+      const img = PNG.sync.read(readFileSync(join(OUT, 'qr.png')));
+      const code = jsQR(new Uint8ClampedArray(img.data), img.width, img.height);
+      ok(code && code.data === qrUrl, 'logbook QR: scans from the PDF (' + (code ? code.data : 'no code') + ')');
+    } else console.log('  (QR scan check skipped: jsqr/pngjs not installed)');
+  } else console.log('  (QR check skipped: pglog-qr.js not loaded)');
 
   // the share chain with fake plugins
   const chain = await p.evaluate(async (h) => {
