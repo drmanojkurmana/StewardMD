@@ -8,7 +8,8 @@
  * Flag ON: nothing loads at boot; the module's stub (below) stands in for its public surface, and the first
  * call injects the scripts in their listed order (async=false) behind the full-screen loader, then forwards.
  *
- * Flag: ?fastuplazy=1|0 or localStorage smd_fastup_lazy = "1"|"0"; DEFAULT OFF until checked on a phone.
+ * Flag: ?fastuplazy=1|0 or localStorage smd_fastup_lazy = "1"|"0"; else the umbrella ?fastup= / smd_fastup.
+ * DEFAULT OFF until checked on a phone.
  * Kill switch per module: localStorage smd_fastup_lazy_<name> = "0" (that module loads at boot again). */
 (function (G) {
   "use strict";
@@ -20,7 +21,8 @@
     try { var v = G.localStorage.getItem(key); if (v === "1" || v === "0") return v; } catch (e2) {}
     return null;
   }
-  var ON = read("fastuplazy", "smd_fastup_lazy") === "1";
+  var own = read("fastuplazy", "smd_fastup_lazy");
+  var ON = own ? own === "1" : read("fastup", "smd_fastup") === "1";   // own flag, else the FASTUP umbrella
   function modOn(name) { return ON && read("fastuplazy_" + name, "smd_fastup_lazy_" + name) !== "0"; }
 
   function writeTags(srcs) {

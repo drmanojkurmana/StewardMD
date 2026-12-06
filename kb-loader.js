@@ -61,7 +61,7 @@
     } catch (e) {}
   }
 
-  // FASTUP 1.1 (flag smd_fastup_kb, default OFF; ?fastupkb=1|0 or localStorage smd_fastup_kb=1|0).
+  // FASTUP 1.1 (flag smd_fastup_kb, default OFF; ?fastupkb=1|0 or localStorage smd_fastup_kb=1|0; else the umbrella smd_fastup).
   // The Harrison enrichment (kb.enrichment.js + .2.js, about 43 MB of JS) arrives instead as ~1 MB JSON chunks
   // (tools/kb-enrich-chunks.mjs, written into www by build-www.sh) and is parsed ONE CHUNK PER TASK, in the
   // order the two scripts set it. Same object, same key order at the end; the main thread is never blocked
@@ -71,6 +71,9 @@
   function fastOn() {
     try { var q = (location.search.match(/[?&]fastupkb=([^&]+)/) || [])[1]; if (q === "1" || q === "0") return q === "1"; } catch (e) {}
     try { var v = localStorage.getItem("smd_fastup_kb"); if (v === "1" || v === "0") return v === "1"; } catch (e2) {}
+    // the umbrella switch for every FASTUP item (?fastup=1 or localStorage smd_fastup = "1")
+    try { var u = (location.search.match(/[?&]fastup=([^&]+)/) || [])[1]; if (u === "1" || u === "0") return u === "1"; } catch (e3) {}
+    try { return localStorage.getItem("smd_fastup") === "1"; } catch (e4) {}
     return false;
   }
   function isEnrich(u) { return /\/kb\.enrichment\.js/.test(u); }

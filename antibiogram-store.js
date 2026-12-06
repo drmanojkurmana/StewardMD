@@ -21,7 +21,7 @@
  * ======================================================================================== */
 (function () {
   "use strict";
-  var ABG_V = "666b82264199";
+  var ABG_V = "80050ec3945c";
   var R = window.ABG_RULES;
   var ACT = { k: "keep", i: "intrinsic", h: "hide", x: "suppress", c: "caution" };
   var LOCAL_KEY = "smd_abg_local";
@@ -33,6 +33,33 @@
 
   /* ---------------------------------------------------------------- load --- */
   function expand(b) {
+    var x = expandBegin(b);
+    for (var i = 0; i < b.rows.length; i++) x.rows.push(x.rowOf(b.rows[i]));
+    return expandEnd(b, x);
+  }
+  // FASTUP: the same expansion, rows in ~8 ms slices so the 6,000-row bundle never freezes the screen in one
+  // task (about 300-480 ms on a phone). Output is identical to expand(); test/antibiogram-store-async.test.mjs.
+  function expandAsync(b, done) {
+    var x = expandBegin(b), i = 0, n = b.rows.length;
+    (function step() {
+      var t0 = Date.now();
+      try { while (i < n) { x.rows.push(x.rowOf(b.rows[i++])); if (Date.now() - t0 >= 8) break; } }
+      catch (e) { done(e); return; }
+      if (i < n) { setTimeout(step, 0); return; }
+      var out; try { out = expandEnd(b, x); } catch (e2) { done(e2); return; }
+      done(null, out);
+    })();
+  }
+  function fastupOn() {
+    var rd = function (q, k) {
+      try { var m = (location.search.match(new RegExp("[?&]" + q + "=([^&]+)")) || [])[1]; if (m === "1" || m === "0") return m; } catch (e) {}
+      try { var v = localStorage.getItem(k); if (v === "1" || v === "0") return v; } catch (e2) {}
+      return null;
+    };
+    var own = rd("fastupabg", "smd_fastup_abg"); if (own) return own === "1";
+    return rd("fastup", "smd_fastup") === "1";
+  }
+  function expandBegin(b) {
     var why = b.why || [];
     // ord: the data period's end as a number (2024.92 = December 2024), so half-yearly editions
     // order correctly; edLabel names an edition ("2024", or "2024 H1" when the year has several).
@@ -46,7 +73,7 @@
     srcs.forEach(function (s) { s.latest = latest[s.inst] === s; });
     // Row extras may be indices into the bundle's string table (schema 3).
     var strs = b.strs || [], str = function (v) { return v == null ? null : typeof v === "number" ? (strs[v] == null ? null : strs[v]) : v; };
-    var rows = b.rows.map(function (r) {
+    var rowOf = function (r) {
       var cells = {}, x = r[9] || {}, fromR = x.m === "R";
       Object.keys(r[6]).forEach(function (d) {
         var c = r[6][d];
@@ -55,9 +82,13 @@
       return { src: srcs[r[0]], spec: r[1], set: r[2], org: r[3], pheno: r[4], n: r[5], cells: cells, flags: r[7] || [], derived: !!r[8],
         as: str(x.as), q: x.q || null, trend: x.t || null, notes: x.no ? notesOf(x.no, str) : null, page: x.p || null, how: str(x.d),
         measure: fromR ? "R" : "S", table: str(x.tb), cohort: x.co || null, note: str(x.nn), spAs: str(x.sp), nFrom: x.nf ? "counts" : null };
-    });
+    };
+    return { srcs: srcs, rows: [], rowOf: rowOf };
+  }
+  function expandEnd(b, x) {
+    var srcs = x.srcs;
     var counts = (b.counts || []).map(function (c) { return { src: srcs[c[0]], spec: c[1], set: c[2], org: c[3], n: c[4] }; });
-    return { version: b.version, sources: srcs, rows: rows, counts: counts, register: b.register || [], census: b.census || null, stats: b.stats || {} };
+    return { version: b.version, sources: srcs, rows: x.rows, counts: counts, register: b.register || [], census: b.census || null, stats: b.stats || {} };
   }
   function notesOf(no, str) { var o = {}; Object.keys(no).forEach(function (d) { o[d] = str(no[d]); }); return o; }
   /* Per-source detail (full notes, how the report was read, second-reader notes, what was left out),
@@ -84,7 +115,11 @@
     loading = (window.SMD_CONTENT && SMD_CONTENT.fetchJSON
       ? SMD_CONTENT.fetchJSON(loadUrl)
       : fetch(loadUrl).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }))
-      .then(function (b) { B = expand(b); clearMemo(); addLocal(); fire(); return B; })
+      .then(function (b) {
+        if (!fastupOn()) return expand(b);
+        return new Promise(function (res, rej) { expandAsync(b, function (e, out) { if (e) rej(e); else res(out); }); });
+      })
+      .then(function (x) { B = x; clearMemo(); addLocal(); fire(); return B; })
       .catch(function (e) { loading = null; throw e; });
     return loading;
   }
@@ -731,7 +766,7 @@
     pickStratum: pickStratum, pickStratumFor: pickStratumFor, orgRows: orgRows, usable: usable,
     sourceById: sourceById, detail: detail, editions: editions, flagged: flagged, csv: csv, exportInfo: exportInfo, sortDrugs: sortDrugs,
     localGet: localGet, localSave: localSave, localClear: localClear,
-    REGION_LABEL: REGION_LABEL, _expand: expand, poolFrom: function () { return (B && B.stats && B.stats.poolFrom) || null; },
+    REGION_LABEL: REGION_LABEL, _expand: expand, _expandAsync: expandAsync, poolFrom: function () { return (B && B.stats && B.stats.poolFrom) || null; },
     _set: function (b) { B = expand(JSON.parse(JSON.stringify(b))); clearMemo(); addLocal(); return B; }
   };
 })();

@@ -91,3 +91,10 @@ test("index.html: fastup-lazy.js loads without defer before the ResearchMD block
   assert.ok(!/<script src="\/research[^"]*" defer>/.test(HTML), "no research defer tag left outside the block");
   assert.ok(list.lastIndexOf('"/research.js?v=') > list.lastIndexOf('"/research-tutorial.js?v='), "research.js stays last");
 });
+
+test("umbrella smd_fastup=1 turns lazy loading on; smd_fastup_lazy=0 still wins", () => {
+  const a = boot({ ls: { smd_fastup: "1" } }); a.win.SMD_LAZY.block("research", LIST);
+  assert.equal(a.written.length, 0);
+  const b = boot({ ls: { smd_fastup: "1", smd_fastup_lazy: "0" } }); b.win.SMD_LAZY.block("research", LIST);
+  assert.equal(b.written.length, 1);
+});
