@@ -20,7 +20,7 @@
 <!-- Fleet crash/error telemetry: registers global error + unhandledrejection handlers FIRST (before the
      app) so silent crashes are reported to /api/clientlog. Metadata only, never PHI. -->
 <script src="/client-errors.js?v=clog2"></script>
-<script src="/fastup-lazy.js?v=fl4"></script><script src="/fastup-blur.js?v=fb2" defer></script>
+<script src="/fastup-lazy.js?v=fl5"></script><script src="/fastup-blur.js?v=fb2" defer></script>
 <!-- Google Identity Services — required for the in-menu Google sign-in button to render. -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
@@ -2993,18 +2993,18 @@ window.openExternal = function (u) {
 <script src="/pglog.js?v=pgl5" defer></script>
 <!-- Insulin dose CDSS · additive, flag-gated smd_insulin (DEFAULT OFF; reveal with ?insulin=1). Pure
      engine + safety load before the UI; when the flag is off, insulin.js is a complete no-op. -->
-<script src="/insulin-flags.js?v=ins17" defer></script>
-<script src="/insulin-engine.js?v=ins17" defer></script>
-<script src="/insulin-safety.js?v=ins15" defer></script>
-<script src="/insulin-db.js?v=ins11" defer></script>
-<script src="/insulin-convert.js?v=ins11" defer></script>
-<script src="/insulin-ask.js?v=ins15" defer></script>
+
+
+
+
+
+
 <script src="/clinical-params.js?v=cparams2" defer></script>
 <script src="/calc-prefill.js?v=cpf1" defer></script>
 <script src="/edge-schemas.js?v=schemas1" defer></script>
 <script src="/edge-runtime.js?v=edge3" defer></script>
 <script src="/edge-router.js?v=edge19-kbnav1-conv5-adultref1-dose1-neg2-mcq1-noedgemodel1" defer></script>
-<script src="/insulin.js?v=ins17-cel1-pf1" defer></script>
+<script>/* FASTUP 1.2: Insulin calculator scripts, at boot or, with smd_fastup_lazy on, on first open (fastup-lazy.js) */(window.SMD_LAZY?SMD_LAZY.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("insulin",["/insulin-flags.js?v=ins17","/insulin-engine.js?v=ins17","/insulin-safety.js?v=ins15","/insulin-db.js?v=ins11","/insulin-convert.js?v=ins11","/insulin-ask.js?v=ins15","/insulin.js?v=ins17-cel1-pf1"]);</script>
 <!-- FollowCare AI · post-discharge recovery follow-up (additive, flag-gated smd_followcare, DEFAULT OFF;
      enable with ?fc=1 or Settings). Doctor module only — patients use the login-free web portal
      (/followcare?t=…), never the app. Engines (pathways/engine/assessment/schedule) also power the

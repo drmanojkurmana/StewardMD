@@ -126,6 +126,9 @@
     if (D.readyState === "complete") warm(); else if (G.addEventListener) G.addEventListener("load", warm);
   };
 
+  // Insulin calculator (7 files). Its only outside use is Home's tile: INSULIN.open().
+  STUBS.insulin = function () { openers("insulin", ["INSULIN"], "The insulin calculator"); };
+
   // Shared flag check for every FASTUP item: own flag (?fastup<item>= / smd_fastup_<item>) wins, else the umbrella.
   G.SMD_FASTUP = { on: function (item) { var v = read("fastup" + item, "smd_fastup_" + item); return v ? v === "1" : read("fastup", "smd_fastup") === "1"; } };
 
