@@ -20,7 +20,7 @@
 <!-- Fleet crash/error telemetry: registers global error + unhandledrejection handlers FIRST (before the
      app) so silent crashes are reported to /api/clientlog. Metadata only, never PHI. -->
 <script src="/client-errors.js?v=clog2"></script>
-<script src="/fastup-lazy.js?v=fl5"></script><script src="/fastup-blur.js?v=fb2" defer></script>
+<script src="/fastup-lazy.js?v=fl6"></script><script src="/fastup-blur.js?v=fb3" defer></script>
 <!-- Google Identity Services — required for the in-menu Google sign-in button to render. -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
@@ -2330,11 +2330,11 @@ window.openExternal = function (u) {
      calls firebase.initializeApp); it polls until firebase is booted, then activates. -->
 <script src="/app-check-init.js?v=appcheck4" defer></script>
 <script src="/content-crypt.js?v=cc1" defer></script>
-<script src="/antibiogram-data.js?v=abgd1.2d68c1dde222" defer></script>
+<script src="/antibiogram-data.js?v=abgd1.cf3668260f3d" defer></script>
 <!-- Antibiogram rules + store (v2): validation rules shared with the build, and the data layer that
      fetches kb/antibiogram/antibiogram.json. Must load before policy.js (profiles) and antibiogram.js. -->
-<script src="/antibiogram-rules.js?v=abgr2.2d68c1dde222" defer></script>
-<script src="/antibiogram-store.js?v=abgs2.2d68c1dde222" defer></script>
+<script src="/antibiogram-rules.js?v=abgr2.cf3668260f3d" defer></script>
+<script src="/antibiogram-store.js?v=abgs2.cf3668260f3d" defer></script>
 <script src="/theme-sync.js?v=gold363" defer></script>
 <script src="/theme-reveal.js?v=gold1721" defer></script>
 <script src="/account.js?v=gold365-pronotice1-thread-vclaim1-proevt1-boot1-wsqfu3-tier1-gate1-energy1-roles1" defer></script>
@@ -2446,7 +2446,7 @@ window.openExternal = function (u) {
      so the branded loading splash appears fast. Reasoning uses closure fallbacks until it's
      ready; StewardRAG awaits window.SMD_KB_READY. -->
 <script>window.SMD_KB_ENC=0;/* native-only license lock (Phase 2b): build-www --encrypt-kb flips this to 1 */</script><script>window.SMD_FIG_ONEFILE=0;/* build-www (scripts/slim-figures.mjs) flips this to 1: one page per figure, theme set by the frame name */</script>
-<script src="/kb-loader.js?v=kbl4-fastup2"></script>
+<script src="/kb-loader.js?v=kbl4-fastup3"></script>
 <script src="/dxmgmt.js?v=gold363" defer></script>
 <script src="/clinical-nlp.js?v=gold363-nlpv2a-kbv2a-nlp2r-allon-r79" defer></script>
 <script src="/id-token.js?v=idtok2-quota1" defer></script>

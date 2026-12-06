@@ -21,7 +21,7 @@
  * ======================================================================================== */
 (function () {
   "use strict";
-  var ABG_V = "2d68c1dde222";
+  var ABG_V = "cf3668260f3d";
   var R = window.ABG_RULES;
   var ACT = { k: "keep", i: "intrinsic", h: "hide", x: "suppress", c: "caution" };
   var LOCAL_KEY = "smd_abg_local";
@@ -57,7 +57,7 @@
       return null;
     };
     var own = rd("fastupabg", "smd_fastup_abg"); if (own) return own === "1";
-    return rd("fastup", "smd_fastup") === "1";
+    return rd("fastup", "smd_fastup") !== "0";   // DEFAULT ON (owner 2026-12-06)
   }
   function expandBegin(b) {
     var why = b.why || [];

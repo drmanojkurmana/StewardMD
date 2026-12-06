@@ -3,13 +3,13 @@
  *
  * index.html lists each lazy module's scripts once, in an inline call:
  *   <script>(window.SMD_LAZY ? SMD_LAZY.block : fallback)("research", ["/research-a.js?v=1", ...])</script>
- * Flag OFF (default), a per-module kill switch, or this file missing: block() document.write()s the very same
+ * Flag OFF (smd_fastup_lazy = "0" or smd_fastup = "0"), a per-module kill switch, or this file missing: block() document.write()s the very same
  * <script defer> tags at the very same place, so the page is what it was before FASTUP.
  * Flag ON: nothing loads at boot; the module's stub (below) stands in for its public surface, and the first
  * call injects the scripts in their listed order (async=false) behind the full-screen loader, then forwards.
  *
  * Flag: ?fastuplazy=1|0 or localStorage smd_fastup_lazy = "1"|"0"; else the umbrella ?fastup= / smd_fastup.
- * DEFAULT OFF until checked on a phone.
+ * DEFAULT ON (owner 2026-12-06: "merge and deploy with default on"); smd_fastup = "0" turns every item off.
  * Kill switch per module: localStorage smd_fastup_lazy_<name> = "0" (that module loads at boot again). */
 (function (G) {
   "use strict";
@@ -22,7 +22,7 @@
     return null;
   }
   var own = read("fastuplazy", "smd_fastup_lazy");
-  var ON = own ? own === "1" : read("fastup", "smd_fastup") === "1";   // own flag, else the FASTUP umbrella
+  var ON = own ? own === "1" : read("fastup", "smd_fastup") !== "0";   // own flag, else the FASTUP umbrella (DEFAULT ON, owner 2026-12-06)
   function modOn(name) { return ON && read("fastuplazy_" + name, "smd_fastup_lazy_" + name) !== "0"; }
 
   function writeTags(srcs) {
@@ -130,7 +130,7 @@
   STUBS.insulin = function () { openers("insulin", ["INSULIN"], "The insulin calculator"); };
 
   // Shared flag check for every FASTUP item: own flag (?fastup<item>= / smd_fastup_<item>) wins, else the umbrella.
-  G.SMD_FASTUP = { on: function (item) { var v = read("fastup" + item, "smd_fastup_" + item); return v ? v === "1" : read("fastup", "smd_fastup") === "1"; } };
+  G.SMD_FASTUP = { on: function (item) { var v = read("fastup" + item, "smd_fastup_" + item); return v ? v === "1" : read("fastup", "smd_fastup") !== "0"; } };
 
   var API = { on: ON, block: block, load: load, isLazy: function (n) { return !!mods[n]; }, loaded: function (n) { return !mods[n] || mods[n].loaded; },
     _stubs: STUBS };

@@ -9,7 +9,7 @@
  * the filter off, and if the rule's own background-color is see-through (alpha < 0.9) the same tint at 0.94, so
  * glass surfaces stay readable as solid tinted ones. Overrides keep the rule's @media / @supports conditions.
  * <html> gets class smd-noblur. Sheets added later to <head> (or directly to <body>) are walked when they land.
- * Not covered: backdrop-filter set in inline styles. DEFAULT OFF until checked on a phone. */
+ * Not covered: backdrop-filter set in inline styles. DEFAULT ON (owner 2026-12-06). */
 (function (G) {
   "use strict";
   var D = G.document;

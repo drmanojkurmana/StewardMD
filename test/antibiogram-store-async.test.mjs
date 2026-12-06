@@ -39,7 +39,7 @@ test("expandAsync === expand on the shipped bundle", { skip: !HAVE }, async () =
 });
 
 test("load(): flag off and smd_fastup=1 publish the same data", { skip: !HAVE }, async () => {
-  const off = ctx(null), on = ctx("1");
+  const off = ctx("0"), on = ctx("1");
   const A = await off.ABG_STORE.load(), B = await on.ABG_STORE.load();
   assert.equal(flat(B), flat(A));
   assert.equal(JSON.stringify(on.ABG_STORE.scopes().map((x) => x.id)), JSON.stringify(off.ABG_STORE.scopes().map((x) => x.id)));

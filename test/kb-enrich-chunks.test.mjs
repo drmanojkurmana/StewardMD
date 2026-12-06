@@ -1,6 +1,6 @@
 // test/kb-enrich-chunks.test.mjs - FASTUP 1.1: the enrichment loaded as JSON chunks (tools/kb-enrich-chunks.mjs +
 // kb-loader.js, flag smd_fastup_kb) is the SAME object as the two scripts give: same ids, key order and values.
-// A missing chunk falls back to the scripts with nothing half-applied; flag off never asks for the chunks.
+// A missing chunk falls back to the scripts with nothing half-applied; flag off never asks for the chunks; on by default.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, mkdtempSync, rmSync, readdirSync, unlinkSync, existsSync } from "node:fs";
@@ -71,6 +71,12 @@ test("chunker writes a manifest and ~1 MB hashed chunks", { skip: !HAVE }, () =>
   assert.equal(m.ids, Object.keys(JSON.parse(legacyJson).byId).length);
 });
 
+test("default (nothing set) is ON since 2026-12-06: chunks are used", { skip: !HAVE }, async () => {
+  const { win, fetched } = boot({ flag: null, chunkDir: dir });
+  assert.equal(await win.SMD_KB_READY, true);
+  assert.ok(fetched.length > 0);
+});
+
 test("flag ON: chunks give the identical KB_ENRICHMENT (ids, order, values, meta)", { skip: !HAVE }, async () => {
   const { win, fetched } = boot({ flag: "1", chunkDir: dir });
   assert.equal(await win.SMD_KB_READY, true);
@@ -92,8 +98,8 @@ test("flag ON + a missing chunk: falls back to the two scripts, same object, not
   } finally { rmSync(d2, { recursive: true, force: true }); }
 });
 
-test("flag OFF (default): the chunks are never requested", { skip: !HAVE }, async () => {
-  const { win, fetched } = boot({ flag: null, chunkDir: dir });
+test("flag OFF (smd_fastup_kb=0): the chunks are never requested", { skip: !HAVE }, async () => {
+  const { win, fetched } = boot({ flag: "0", chunkDir: dir });
   assert.equal(await win.SMD_KB_READY, true);
   assert.equal(fetched.length, 0);
   assert.equal(JSON.stringify(win.KB_ENRICHMENT), legacyJson);

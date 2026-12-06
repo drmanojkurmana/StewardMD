@@ -25,8 +25,8 @@ function boot({ ls = {}, search = "", failSrc = null } = {}) {
 }
 const LIST = ["/research-a.js?v=1", "/research-b.js?v=2", "/research.js?v=3"];
 
-test("flag OFF (default): block() writes the same defer tags, in order, and installs no stub", () => {
-  const { win, written, appended } = boot();
+test("flag OFF (smd_fastup_lazy=0): block() writes the same defer tags, in order, and installs no stub", () => {
+  const { win, written, appended } = boot({ ls: { smd_fastup_lazy: "0" } });
   win.SMD_LAZY.block("research", LIST);
   assert.equal(written.join(""), LIST.map((s) => `<script src="${s}" defer></script>`).join(""));
   assert.equal(appended.length, 0);
@@ -90,6 +90,15 @@ test("index.html: fastup-lazy.js loads without defer before the ResearchMD block
   assert.ok(n >= 60, "research files in the block: " + n);
   assert.ok(!/<script src="\/research[^"]*" defer>/.test(HTML), "no research defer tag left outside the block");
   assert.ok(list.lastIndexOf('"/research.js?v=') > list.lastIndexOf('"/research-tutorial.js?v='), "research.js stays last");
+});
+
+test("default (nothing set) is ON since 2026-12-06; smd_fastup=0 turns it off", () => {
+  const a = boot(); a.win.SMD_LAZY.block("research", LIST);
+  assert.equal(a.written.length, 0);
+  const b = boot({ ls: { smd_fastup: "0" } }); b.win.SMD_LAZY.block("research", LIST);
+  assert.equal(b.written.length, 1);
+  assert.equal(b.win.SMD_FASTUP.on("touch"), false);
+  assert.equal(boot().win.SMD_FASTUP.on("touch"), true);
 });
 
 test("umbrella smd_fastup=1 turns lazy loading on; smd_fastup_lazy=0 still wins", () => {
