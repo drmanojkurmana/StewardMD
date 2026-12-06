@@ -3138,7 +3138,15 @@
       var els = h.querySelectorAll(".ai-anim, .ai-clinix-img, .tx-tile-lungs, .ai-live, .ai-brandmark");
       for (var i = 0; i < els.length; i++) if (!_aiSeen.has(els[i])) { _aiSeen.add(els[i]); _aiIO.observe(els[i]); }
     }
-    function scheduleFab() { if (_fabRaf) return; _fabRaf = requestAnimationFrame(function () { _fabRaf = 0; if (_fabScrolling) return; try { refreshTileAnim(); } catch (e) {} if (fab && fab.isConnected) refreshFab(); }); }
+    /* FASTUP 2.x (smd_fastup / smd_fastup_home): boot fires dozens of transitionend/animationend events; each
+     * used to cost a forced style + layout pass here (getComputedStyle + elementFromPoint). With the flag on a burst
+     * of events collapses into one check 150 ms after the last one. */
+    var _fabQuiet = (function () { try { return !!(window.SMD_FASTUP && SMD_FASTUP.on("home")); } catch (e) { return false; } })(), _fabQT = 0;
+    function scheduleFab(e) {
+      if (_fabQuiet && e && (e.type === "transitionend" || e.type === "animationend")) { clearTimeout(_fabQT); _fabQT = setTimeout(scheduleFabNow, 150); return; }
+      scheduleFabNow();
+    }
+    function scheduleFabNow() { if (_fabRaf) return; _fabRaf = requestAnimationFrame(function () { _fabRaf = 0; if (_fabScrolling) return; try { refreshTileAnim(); } catch (e) {} if (fab && fab.isConnected) refreshFab(); }); }
     ["click", "hashchange", "transitionend", "animationend"].forEach(function (ev) { window.addEventListener(ev, scheduleFab, true); });
     document.addEventListener("visibilitychange", scheduleFab, true);
     // Capture-phase catches scrolls on inner scroll containers too (ICU, Ward Sync, drawers).
