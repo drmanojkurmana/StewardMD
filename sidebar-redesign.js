@@ -728,6 +728,11 @@
         toggle({ id: "oncoprotolib", title: "Oncology Protocol Library (Beta)", sub: "Draft standard protocol library in oncology workbench", def: true, key: "smd_onco_protolib" }) +
       '</div>' +
 
+      '<div class="sbr-sec">Performance</div>' +
+      '<div class="sbr-card">' +
+        toggle({ id: "fastupcss", title: "Lighter styles (Beta)", sub: "Faster screen changes: styles of closed modules are set aside until opened. A screen may look unstyled for a moment the first time it opens · reload to apply", def: false, key: "smd_fastup_css" }) +
+      '</div>' +
+
       '<div class="sbr-sec">Diagnostics</div>' +
       '<div class="sbr-card">' +
         toggle({ id: "maikperf", title: "Show AI response time", sub: "Diagnostics under each MaiK answer", def: false, key: "smd_maik_perf" }) +

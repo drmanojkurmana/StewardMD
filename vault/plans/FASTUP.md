@@ -282,3 +282,40 @@ Still open, and why each is large:
   server's SSE; on the phone it uses `window.CapacitorWebFetch` (the WebView's own fetch, which streams; the
   CapacitorHttp bridge buffers) against `SMD_API_BASE`, with a first-token watchdog that falls back to the whole
   answer. Default on; `smd_maik_native_stream = "0"` turns it off. Closed.
+
+### 2026-12-06 (later) - owner decisions 2; 1.4 built (default OFF); 3.3, 3.5, 5.2 closed; 5.1 skipped
+Owner decisions (asked with options):
+- 1.4 CSS split: build it, default OFF, with a switch in Settings > Experimental ("Lighter styles (Beta)").
+- 3.4 PDFs: owner picked Rust PDF (WASM). Correction found while scoping: `vendor/rust-pdf` only reads PDFs, and iOS
+  already makes documents natively (`VisionOcr.htmlToPdf`); html2canvas is the Android path and the prescription's
+  own pipeline. Re-asked with the corrected facts.
+- 5.1 edge copies of Firestore data: skipped.
+
+1.4 built: `fastup-css.js`, flag `smd_fastup_css` (OFF unless "1"; Experimental switch writes it; `smd_fastup` = "0"
+also keeps it off). Measured first: with the 72 stylesheets unrelated to ICU switched off, ICU tab-switch style
+recalc went 340 -> 160 ms (4x); no single group of sheets carried it, so a per-file split would not do. How it
+works: once idle after launch, every top-level rule of the app's `<link>` sheets whose every selector needs an id
+(or else its rightmost class) is taken out of its sheet while no element carries that id/class, in 8 ms idle
+slices; a MutationObserver (childList + class/id attributes) puts a rule back at its original position as soon
+as an element with its id/class appears, before the next paint. @keyframes, @font-face, unscoped rules (html,
+body, :root, tags, `*`, `:where`) and escaped selectors are never touched. Exports (`native-bridge.js`
+collectCss) call `SMD_FASTUP_CSS.restoreAll()` first.
+Numbers (headless): 11,713 of 12,948 rules set aside; 52 slices, longest 9 ms (one pass would be a 370 ms long
+task); watching costs ~15 ms over a whole session of screens; ICU tab switches 25-40% less style recalc at 4x.
+Computed style is identical on every element, flag off vs on, for Home, ICU patient (Overview, Monitoring, Care
+Plan), Knowledge Library and Insulin. Known limit (why OFF): a screen that measures its own layout in the same
+script turn as its first render, before the observer runs, measures it unstyled on that first open.
+Tests: `fastup-css.test.mjs`, `run-fastup-css-ui.mjs`, `run-experimental-ui.mjs` (still all green).
+
+Closed after measuring:
+- 3.3 drug interactions in WASM: `interaction-rules.js` evaluates in 12 ms (desktop) and a 15-drug check with 62
+  alerts takes 0.8 ms. Nothing for WASM to win. Its readers (medlist vocabulary, prescriptions) are synchronous,
+  so it stays at boot.
+- 3.5 research statistics in WASM: `research-stats.js` already runs in `research-stats-worker.js`, off the main
+  thread. The Rust crate adds models (Cox, Kaplan-Meier with IPD gating), not speed. Not a FASTUP item.
+- 5.2 AI answer cache: already live. `functions/_maik_cache.js`, `MAIK_ANSWER_CACHE = "1"` in wrangler.toml
+  (generic questions only, KB fingerprint in the key, never case/PHI; owner can switch it in the AI Control Center).
+- 5.1: skipped (owner).
+
+Left: 1.1b per-disease KB, 3.1 search Worker (+3.2 WASM), 3.4 Rust PDFs, 3.6 images in a Worker, 3.7 IndexedDB,
+3.8 ECG (optional), 5.4 (held).

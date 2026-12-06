@@ -95,6 +95,7 @@
   // Dump every same-origin stylesheet rule so an exported page looks like the app.
   function collectCss() {
     var css = "";
+    try { if (window.SMD_FASTUP_CSS) SMD_FASTUP_CSS.restoreAll(); } catch (e) {}   // FASTUP 1.4: parked rules back first
     try {
       for (var i = 0; i < document.styleSheets.length; i++) {
         var s = document.styleSheets[i];

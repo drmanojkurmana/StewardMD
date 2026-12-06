@@ -12900,3 +12900,12 @@ Decision: local store scoped by uid (`prep-acct.js`), sync default ON per signed
 first account on a phone claims the pre-existing unowned store once. Flag `smd_prep_acct` (default ON). Alternative
 rejected: drop the old store (loses a single-account user's real progress).
 
+## 2026-12-06 - FASTUP: CSS split off by default, PDFs in Rust, no edge copies
+Owner, asked with options (`vault/plans/FASTUP.md`):
+- 1.4 CSS split ships default OFF with a switch in Settings > Experimental ("Lighter styles (Beta)", `smd_fastup_css`).
+  Reason: a screen that measures its layout in the same turn as its first render could measure it unstyled once.
+- 3.4 PDFs: owner picked "Rust PDF". On inspection `vendor/rust-pdf` only READS PDFs (ResearchMD text extraction); it
+  cannot write one, and iOS already makes documents with the phone's print engine (`VisionOcr.htmlToPdf`). Re-asked.
+- 5.1 (Firestore read-mostly data copied to KV/D1 at the edge): skipped.
+- 4.2: the ES5 patcher was chosen earlier but not built: measured, parsing is 28 ms of an ICU tab switch and style recalc
+  dominates. Search memo built instead (`smd_fastup_srchmemo`).
