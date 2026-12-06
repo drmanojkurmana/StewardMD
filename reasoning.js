@@ -5676,6 +5676,27 @@
     if (/infect|tropical|fever|viral|bacter|fungal|parasit|tubercul|hiv|sepsis|helminth|protozo|mycos|rickett/.test(s)) return "Infectious Disease";
     return "General / Other";
   }
+  /* FASTUP 3.1 (smd_fastup / smd_fastup_kbidx): build the KB search index in small slices once the KB is ready and
+   * the app is idle, so the first Library open or KB search does not block on building it (2.2 s at 4x CPU, about
+   * 0.5 s on a mid-range phone). Same index as kbBuildIndex(); if a screen needs it before this finishes, the
+   * synchronous build still runs and this result is dropped. */
+  (function () {
+    var on = false; try { on = !!(window.SMD_FASTUP && SMD_FASTUP.on("kbidx")); } catch (e) {}
+    if (!on) return;
+    function start() {
+      var KS = window.SMD_KBSEARCH, H = window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId;
+      if (_kbIdx || !KS || !KS.buildIndexAsync || !H) return;
+      var t0 = Date.now();
+      KS.buildIndexAsync(H, { branch: kbBranch }, function (err, arr) {
+        if (err || _kbIdx || !arr || !arr.length) return;
+        _kbIdx = arr; KS.warm(arr);
+        try { window.SMD_KBIDX_MS = Date.now() - t0; } catch (e) {}
+      });
+    }
+    function later() { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 5000 }); else start(); }, 1500); }
+    function hook() { if (window.SMD_KB_READY && window.SMD_KB_READY.then) window.SMD_KB_READY.then(later, function () {}); else later(); }
+    try { if (window.SMD_KB_READY) hook(); else window.addEventListener("load", hook); } catch (e) {}
+  })();
   function kbBuildIndex() {
     if (_kbIdx && _kbIdx.length) return _kbIdx;   // never cache an empty index (KB script may still be loading)
     var H = (window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId) || {};

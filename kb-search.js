@@ -202,10 +202,14 @@
   // H = KB_ENRICHMENT.byId. opts.branch = kbBranch function. Returns an array (sorted by name) with
   // helper maps hung on it. Safe to build once and keep.
   function buildIndex(H, opts) {
-    opts = opts || {};
-    var arr = [], vocab = {}, byLen = {}, byId = {}, id;
-    for (id in H) {
-      var d = H[id]; if (!d) continue;
+    var st = buildBegin(opts);
+    for (var id in H) buildEntry(st, H, id);
+    return buildEnd(st);
+  }
+  function buildBegin(opts) { return { opts: opts || {}, arr: [], vocab: {}, byLen: {}, byId: {} }; }
+  function buildEntry(st, H, id) {
+      var opts = st.opts, vocab = st.vocab, byLen = st.byLen;
+      var d = H[id]; if (!d) return;
       var name = d.name || id, nameN = norm(name), baseN = norm(stripParens(name));
       var idN = norm(id.replace(/_/g, " "));
       var aliasN = [], aliasSet = {}, aliasToks = [], nameToks = tokens(baseN.length ? baseN : nameN), k;
@@ -228,11 +232,28 @@
         cls: d.class === "infective" ? "inf" : "ni", ref: !!d.referenceOnly,
         nameN: nameN, baseN: baseN, nameToks: fullToks, nameBaseToks: nameToks, aliasN: aliasN, aliasSet: aliasSet,
         aliasToks: aliasToks, idToks: idToks, auto: auto, body: body, bn: false };
-      arr.push(e); byId[id] = e;
-    }
+      st.arr.push(e); st.byId[id] = e;
+  }
+  function buildEnd(st) {
+    var arr = st.arr;
     arr.sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; });
-    arr.byId = byId; arr.vocab = vocab; arr.byLen = byLen; arr.fuzzyCache = {}; arr.warmAt = 0;
+    arr.byId = st.byId; arr.vocab = st.vocab; arr.byLen = st.byLen; arr.fuzzyCache = {}; arr.warmAt = 0;
     return arr;
+  }
+  /* FASTUP 3.1: the same index built in ~8 ms slices (setTimeout between slices), so it can be made while the app
+   * is idle instead of in one 0.4 s (phone: more) block on the first Library open or search. Same output as
+   * buildIndex() (test/kb-search-async.test.mjs). done(err, arr). H must not change while it runs. */
+  function buildIndexAsync(H, opts, done) {
+    var st = buildBegin(opts), ids = [], i = 0, id;
+    for (id in H) ids.push(id);
+    (function step() {
+      var t0 = nowMs();
+      try { while (i < ids.length) { buildEntry(st, H, ids[i++]); if (nowMs() - t0 >= 8) break; } }
+      catch (e) { done(e); return; }
+      if (i < ids.length) { setTimeout(step, 0); return; }
+      var out; try { out = buildEnd(st); } catch (e2) { done(e2); return; }
+      done(null, out);
+    })();
   }
   function nowMs() { try { return root.performance && root.performance.now ? root.performance.now() : Date.now(); } catch (e) { return Date.now(); } }
   // Normalise entry bodies for at most `ms` milliseconds. Returns true once every body is done.
@@ -447,7 +468,7 @@
     return picked;
   }
 
-  var API = { norm: norm, stem: stem, tokens: tokens, dist: dist, buildIndex: buildIndex, warm: warm, warmStep: warmStep, search: search, related: related,
+  var API = { norm: norm, stem: stem, tokens: tokens, dist: dist, buildIndex: buildIndex, buildIndexAsync: buildIndexAsync, warm: warm, warmStep: warmStep, search: search, related: related,
     expansions: expansions, ABBR: ABBR, initialism: initialism };
   try { if (typeof module !== "undefined" && module.exports) module.exports = API; } catch (e) {}
   try { root.SMD_KBSEARCH = API; } catch (e2) {}
