@@ -190,6 +190,8 @@
   }
   window.SMD_RUST_PDF_FROM_HTML = rustPdfFromHtml;
   window.SMD_RUST_PDF_FROM_NODE = rustPdfFromNode;
+  // a ready document for the maker (codeblue-sheet.js builds its own)
+  window.SMD_RUST_PDF_FROM_DOC = function (doc) { return rustPdf(function () { return { ok: true, doc: doc }; }); };
   window.SMD_PDF_B64 = b64;
 
   function pdfFromHtmlJs(html, name, title) {

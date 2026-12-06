@@ -283,6 +283,37 @@
     return { bytes: bytes, pages: pages };
   }
 
+  /* FASTUP 3.4: the same sheet as a document for the Rust PDF maker (smd-pdf.js). It runs onto further pages
+   * instead of stopping at "+ N further events". Used first; jsPDF (buildPdfBytes) when it cannot. */
+  function buildDoc(state) {
+    var c = computeCounts(state.events), d = computeDebrief(state), B = [];
+    function t(text, size, bold, after) { B.push({ t: "text", text: String(text), size: size, b: !!bold, after: after == null ? 3 : after }); }
+    t("Code sheet (" + modeLabel(state.mode).toLowerCase() + ")" + (state.training ? " TRAINING" : ""), 16, true, 2);
+    if (state.startedAt) t("Started: " + state.startedAt, 10, false, 0);
+    t("Duration: " + fmtMMSS(state.durationSeconds), 10, false, 2);
+    t("Patient: ________________________________", 11, false, 8);
+    t("Timeline", 12, true, 2);
+    var rows = state.events.length ? state.events : [{ elapsed: 0, label: "No events logged.", edited: false }];
+    B.push({ t: "table", cols: [1, 7], border: 0, pad: 1.5, size: 9.5, after: 6, rows: rows.map(function (r) {
+      return { cells: [{ text: fmtMMSS(r.elapsed) }, { text: r.label + (r.edited ? " (edited)" : "") }] };
+    }) });
+    t("Totals: epinephrine " + c.epi + ", shocks " + c.shocks + ".", 10, true, 0);
+    t("Pauses: " + d.pauses + " (" + d.pauseSeconds + " s). Estimated compression fraction: " +
+      (d.compressionFractionPct === null ? "not available" : d.compressionFractionPct + "%") + ".", 10, false, 0);
+    t("Time to first shock: " + fmtTimeOrDash(d.timeToFirstShock) + ". " +
+      "Time to first epinephrine: " + fmtTimeOrDash(d.timeToFirstEpi) + ". " +
+      "Rhythm check cycles: " + d.rhythmCycles + ".", 10, false, 6);
+    t(CLINICAL_DISCLAIMER, 8.5, false, 0);
+    t(MOTION_DISCLAIMER, 8.5, false, 0);
+    return { title: "Code sheet", margin: [56, 48, 48, 48], footer: { text: "Page {p} of {n}", align: "center", size: 8 }, blocks: B };
+  }
+  // Rust first (bytes or null), else jsPDF; throws only when neither engine exists
+  function pdfBytes(state) {
+    var R = (typeof window !== "undefined") && window.SMD_RUST_PDF_FROM_DOC;
+    var p = R ? R(buildDoc(state)) : Promise.resolve(null);
+    return p.then(function (bytes) { return bytes ? { bytes: bytes } : buildPdfBytes(state); });
+  }
+
   /* Map a native watch event to a payload. v2 JSON travels as ev.payload or
    * ev.json (object or string); anything else yields safe defaults. */
   function fromWatchEvent(ev) {
@@ -349,14 +380,12 @@
   }
 
   function pdfAction(handle) {
-    var nav = (typeof navigator !== "undefined") ? navigator : {};
-    var built;
-    try {
-      built = buildPdfBytes(handle.state);
-    } catch (e) {
+    return pdfBytes(handle.state).then(function (built) { return pdfShare(handle, built); }, function () {
       setStatus(handle, "PDF engine unavailable. Use Share as text.");
-      return Promise.resolve();
-    }
+    });
+  }
+  function pdfShare(handle, built) {
+    var nav = (typeof navigator !== "undefined") ? navigator : {};
     try {
       var blob = new Blob([built.bytes], { type: "application/pdf" });
       var file = null;
@@ -631,6 +660,7 @@
     computeDebrief: computeDebrief,
     renderText: renderText,
     buildPdfBytes: buildPdfBytes,
+    buildDoc: buildDoc,
     fmtMMSS: fmtMMSS,
     CLINICAL_DISCLAIMER: CLINICAL_DISCLAIMER,
     MOTION_DISCLAIMER: MOTION_DISCLAIMER,

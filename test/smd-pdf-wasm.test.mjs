@@ -66,3 +66,24 @@ test('check boxes and heavy ticks use the symbols font (one weight, bold too)', 
   const r = await P.make({ blocks: [{ t: 'text', runs: [{ s: '☐ Patient ID ' }, { s: '✔ done', b: true }] }] });
   assert.equal(r.ok, true, r.error);
 });
+
+test('Code Blue sheet: the whole timeline on as many pages as it needs (no "+ N further events")', async () => {
+  const { createRequire } = await import('node:module');
+  const S = createRequire(import.meta.url)('../codeblue-sheet.js');
+  const events = [];
+  for (let i = 0; i < 140; i++) events.push({ id: 'e' + i, elapsed: i * 10, kind: i % 2 ? 'drug' : 'rhythm', label: 'Event number ' + i });
+  const st = S.parsePayload({ v: 2, mode: 'adult', startedAt: '2026-10-01T10:00:00Z', durationSeconds: 1400, cycles: 2, events });
+  const doc = S.buildDoc(st);
+  const r = await wrapper().make(doc);
+  assert.equal(r.ok, true, r.error);
+  const f = (await import('node:os')).tmpdir() + '/smd-codesheet-' + process.pid + '.pdf';
+  fs.writeFileSync(f, r.bytes);
+  try {
+    const { execFileSync } = await import('node:child_process');
+    let t; try { t = execFileSync('pdftotext', ['-layout', f, '-'], { encoding: 'utf8' }); } catch (e) { return; }
+    assert.ok(t.includes('Event number 0') && t.includes('Event number 139'), 'first and last event');
+    assert.ok(!/further events/.test(t));
+    assert.ok(/Page 2 of \d/.test(t));
+    assert.ok(t.includes('Totals: epinephrine'));
+  } finally { fs.unlinkSync(f); }
+});
