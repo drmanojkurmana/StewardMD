@@ -1,0 +1,33 @@
+[package]
+name = "smd-pdf"
+version = "0.1.0"
+edition = "2021"
+description = "StewardMD PDF maker: a JSON document model (text, tables, images) to a PDF with embedded, shaped, subset fonts (Latin, Devanagari, Telugu). One core for the phone (WASM) and tests (native)."
+license = "UNLICENSED"
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+pdf-writer = "0.15"
+rustybuzz = "0.20"
+ttf-parser = "0.25"
+subsetter = "0.2"
+unicode-linebreak = "0.1"
+miniz_oxide = "0.8"
+png = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dev-dependencies]
+png = "0.17"
+base64 = "0.22"
