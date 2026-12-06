@@ -2987,6 +2987,27 @@
     // it is left OUT of the document and stamped onto every page below.
     var node=rxDoc(topic, regNo, signImg, kind==="pdf" ? null : rxv, opts);
     node.style.cssText="position:fixed;left:-9999px;top:0;width:794px;background:#fff;z-index:-1"; document.body.appendChild(node);
+    // FASTUP 3.4: a PDF is made by the Rust PDF maker first (real text, a few hundred ms), with the
+    // verification block as a stamp at the foot of every page. When it cannot make this prescription,
+    // or is switched off (smd_rust_pdf_make = "0"), the picture-based path below makes it as before.
+    if (kind === "pdf" && window.SMD_RUST_PDF_FROM_NODE && window.SMD_PDF_B64) {
+      var stampNode = null;
+      if (rxv && rxv.code) {
+        stampNode = document.createElement("div");
+        stampNode.style.cssText = "position:fixed;left:-9999px;top:0;width:700px;background:#fff;z-index:-1";
+        stampNode.innerHTML = rxDocQrBlock(rxv, true);
+        document.body.appendChild(stampNode);
+      }
+      return window.SMD_RUST_PDF_FROM_NODE(node, stampNode, "Prescription").then(function (bytes) {
+        if (stampNode) { try { stampNode.remove(); } catch (e) {} }
+        if (!bytes) return viaCanvas();
+        node.remove();
+        rxSaveOrShare("data:application/pdf;base64," + window.SMD_PDF_B64(bytes), "prescription.pdf");
+        rxHaptic("success");
+      });
+    }
+    return viaCanvas();
+    function viaCanvas() {
     // RETURNED so exportRx()'s catch sees a rasterise or PDF failure; unreturned, a failure here
     // was an unhandled rejection and the doctor saw nothing happen.
     return window.html2canvas(node, rxH2cOpts(node)).then(function(canvas){
@@ -3015,6 +3036,7 @@
         rxHaptic("success");
       });
     }).catch(function(){ try{ node.remove(); }catch(e){} rxToast("Couldn’t render the prescription"); rxHaptic("error"); });
+    }
   }
   function signAndExport(topic, regNo){
     function chooser(sig){

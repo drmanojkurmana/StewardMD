@@ -158,14 +158,24 @@
       document.head.appendChild(s);
     });
   }
+  function rustReady() {
+    try { if (localStorage.getItem("smd_rust_pdf_make") === "0") return null; } catch (e) {}
+    if (typeof WebAssembly === "undefined") return null;
+    var p1 = window.SMD_PDFMAKE ? Promise.resolve() : loadScript("/smd-pdf.js?v=sp2");
+    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph2");
+    return Promise.all([p1, p2]);
+  }
   function rustPdfFromHtml(html, title) {
-    try { if (localStorage.getItem("smd_rust_pdf_make") === "0") return Promise.resolve(null); } catch (e) {}
-    if (typeof WebAssembly === "undefined") return Promise.resolve(null);
-    var p1 = window.SMD_PDFMAKE ? Promise.resolve() : loadScript("/smd-pdf.js?v=sp1");
-    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph1");
-    return Promise.all([p1, p2]).then(function () {
-      return window.SMD_PDF_HTML.toDoc(html, { title: title });
-    }).then(function (r) {
+    return rustPdf(function () { return window.SMD_PDF_HTML.toDoc(html, { title: title }); });
+  }
+  // a node laid out in the app (the prescription); stamp: a node drawn at the foot of every page
+  function rustPdfFromNode(node, stamp, title) {
+    return rustPdf(function () { return window.SMD_PDF_HTML.fromNode(node, { stamp: stamp, title: title }); });
+  }
+  function rustPdf(convert) {
+    var ready = rustReady();
+    if (!ready) return Promise.resolve(null);
+    return ready.then(convert).then(function (r) {
       if (!r || !r.ok) { window.SMD_RUST_PDF_LAST = { ok: false, error: r && r.error }; return null; }
       return window.SMD_PDFMAKE.make(r.doc).then(function (m) {
         window.SMD_RUST_PDF_LAST = { ok: !!(m && m.ok), error: m && m.error };
@@ -179,6 +189,8 @@
     return btoa(s);
   }
   window.SMD_RUST_PDF_FROM_HTML = rustPdfFromHtml;
+  window.SMD_RUST_PDF_FROM_NODE = rustPdfFromNode;
+  window.SMD_PDF_B64 = b64;
 
   function pdfFromHtmlJs(html, name, title) {
     return ensurePdfEngine().then(function (engines) {

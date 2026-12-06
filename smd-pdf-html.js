@@ -54,26 +54,28 @@
   // Lay the document out in the fonts the PDF embeds, so line breaks and column widths match. Icon-font text (a
   // ligature like "local_hospital" drawn as a glyph) is marked first and left out.
   var FAMS = ["Inter", "NotoSansDevanagari", "NotoSansTelugu", "NotoSansTamil", "NotoSansKannada", "NotoSansMalayalam",
-    "NotoSansBengali", "NotoSansGujarati", "NotoSansGurmukhi", "NotoSansOriya"];
-  function useFonts(doc, win) {
-    var all = doc.body ? doc.body.getElementsByTagName("*") : [];
+    "NotoSansBengali", "NotoSansGujarati", "NotoSansGurmukhi", "NotoSansOriya", "NotoSansSymbols2"];
+  function useFonts(doc, win, root, scope) {
+    var all = root ? root.getElementsByTagName("*") : [];
     for (var i = 0; i < all.length; i++) {
       var ff = win.getComputedStyle(all[i]).fontFamily || "";
       if (/material|icons?\b|symbols?\b/i.test(ff) || /\bmaterial-(symbols|icons)/.test(all[i].className || "")) all[i].setAttribute("data-smdpdf-skip", "1");
     }
     var css = "", list = [];
     for (var k = 0; k < FAMS.length; k++) {
+      var bold = FAMS[k] === "NotoSansSymbols2" ? "400" : "700";
       css += "@font-face{font-family:smdpdf-" + k + ";font-weight:400;src:url(/vendor/smd-pdf/fonts/" + FAMS[k] + "-400.ttf)}" +
-        "@font-face{font-family:smdpdf-" + k + ";font-weight:700;src:url(/vendor/smd-pdf/fonts/" + FAMS[k] + "-700.ttf)}";
+        "@font-face{font-family:smdpdf-" + k + ";font-weight:700;src:url(/vendor/smd-pdf/fonts/" + FAMS[k] + "-" + bold + ".ttf)}";
       list.push("smdpdf-" + k);
     }
-    css += "body,body *{font-family:" + list.join(",") + "!important;font-style:normal!important;letter-spacing:normal!important}";
-    css += "body *{font-weight:400!important}[data-smdpdf-b]{font-weight:700!important}";
+    css += scope + "," + scope + " *{font-family:" + list.join(",") + "!important;font-style:normal!important;letter-spacing:normal!important}";
+    css += scope + " *{font-weight:400!important}" + scope + " [data-smdpdf-b]{font-weight:700!important}";
     var st = doc.createElement("style"); st.textContent = css; doc.head.appendChild(st);
+    return st;
   }
   // the weight the PDF will use (regular or bold) for every element, read before useFonts() rounds them
-  function markBold(doc, win) {
-    var all = doc.body ? doc.body.getElementsByTagName("*") : [];
+  function markBold(root, win) {
+    var all = root ? root.getElementsByTagName("*") : [];
     for (var i = 0; i < all.length; i++) {
       if ((parseInt(win.getComputedStyle(all[i]).fontWeight, 10) || 400) >= 600) all[i].setAttribute("data-smdpdf-b", "1");
     }
@@ -115,8 +117,8 @@
   }
 
   // Larger inline SVGs (charts) become images first; small ones are icons and are left out like other decoration.
-  function rasterSvgs(doc) {
-    var svgs = doc.querySelectorAll("svg"), jobs = [];
+  function rasterSvgs(doc, root) {
+    var svgs = (root || doc).querySelectorAll("svg"), jobs = [];
     for (var i = 0; i < svgs.length; i++) {
       (function (svg) {
         if (svg.parentNode && svg.parentNode.closest && svg.parentNode.closest("svg")) return;
@@ -130,7 +132,7 @@
           var im = new Image();
           im.onload = function () {
             try {
-              var cv = D.createElement("canvas"), k = 2;
+              var cv = D.createElement("canvas"), k = r.width < 160 ? 4 : 2;   // small ones are often QR codes: keep modules crisp
               cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k);
               var cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
               cx.drawImage(im, 0, 0, cv.width, cv.height);
@@ -194,6 +196,11 @@
     r.size = pt(cs.fontSize);
     var c = hex(cs.color); if (c && c !== "#14202b") r.color = c;
     this.para.runs.push(r);
+  };
+  Walker.prototype.space1 = function (cs) {
+    var p = this.para; if (!p || !p.runs.length) return;
+    var last = p.runs[p.runs.length - 1].s;
+    if (!/[\s\u00a0]$/.test(last)) this.run(" ", cs);
   };
   // the block style a run line takes its alignment from
   Walker.prototype.text = function (node, cs) {
@@ -301,8 +308,12 @@
 
     var disp = cs.display;
     if (INLINE[disp] && tag !== "TABLE") {
-      // inline-block boxes with their own fill (chips) stay inline: their text joins the line
+      // inline-block boxes with their own fill (chips) stay inline: their text joins the line. Space made by
+      // margin or padding becomes a space character, so "Name" + margin + "40 y" does not read "Name40 y".
+      var gl = parseFloat(cs.marginLeft) + parseFloat(cs.paddingLeft), gr = parseFloat(cs.marginRight) + parseFloat(cs.paddingRight);
+      if (gl >= 3) this.space1(cs);
       this.children(el);
+      if (gr >= 3) this.space1(cs);
       return;
     }
 
@@ -453,8 +464,8 @@
           CONTENT_PX = Math.round((PAGE_W - margin[1] - margin[3]) / PX);
           BODY_PX = Math.round((PAGE_H - margin[0] - margin[2]) / PX);
           fr.style.width = CONTENT_PX + "px";
-          markBold(doc, win);
-          useFonts(doc, win);
+          markBold(doc.body, win);
+          useFonts(doc, win, doc.body, "body");
           var fix = doc.createElement("style");
           fix.textContent = "html,body{margin:0!important;padding:0!important;width:" + CONTENT_PX + "px!important;max-width:none!important;min-width:0!important;background:#fff!important}";
           doc.head.appendChild(fix);
@@ -465,6 +476,7 @@
         }
         Promise.all(waits).then(function () { void doc.body.offsetHeight; return doc.fonts && doc.fonts.ready; }).then(function () { return rasterSvgs(doc); }).then(function () {
           clearTimeout(timer);
+          PX = 0.75;
           var w = new Walker(win);
           w.children(doc.body); w.flush();
           if (!w.blocks.length) return finish({ ok: false, error: "empty" });
@@ -481,5 +493,76 @@
     });
   }
 
-  G.SMD_PDF_HTML = { toDoc: toDoc, _hex: hex };
+  /* fromNode(node, { title, stamp }) - the same for a node laid out in the app itself (the prescription, styled by
+   * the app's own CSS), at the node's width: it fills the page width, its outer padding becomes the page margins.
+   * stamp: a second laid-out node drawn at the foot of every page (the verification QR). Both stay where they are;
+   * the caller removes them. */
+  function fromNode(node, opts) {
+    opts = opts || {};
+    var win = G, doc = D, roots = [node].concat(opts.stamp ? [opts.stamp] : []), styles = [];
+    function clean() {
+      for (var i = 0; i < styles.length; i++) { try { styles[i].parentNode.removeChild(styles[i]); } catch (e) {} }
+      for (var r = 0; r < roots.length; r++) {
+        roots[r].removeAttribute("data-smdpdf-root");
+        var marked = roots[r].querySelectorAll("[data-smdpdf-b],[data-smdpdf-skip]");
+        for (var j = 0; j < marked.length; j++) { marked[j].removeAttribute("data-smdpdf-b"); marked[j].removeAttribute("data-smdpdf-skip"); }
+      }
+    }
+    try {
+      var W = node.getBoundingClientRect().width;
+      if (!(W > 100)) return Promise.resolve({ ok: false, error: "layout: node not laid out" });
+      for (var r = 0; r < roots.length; r++) {
+        roots[r].setAttribute("data-smdpdf-root", "1");
+        markBold(roots[r], win);
+      }
+      styles.push(useFonts(doc, win, node, "[data-smdpdf-root]"));
+      if (opts.stamp) useFontsSkipOnly(opts.stamp, win);
+    } catch (e) { clean(); return Promise.resolve({ ok: false, error: "exception: " + (e && e.message || e) }); }
+    void node.offsetHeight;
+    return Promise.resolve(doc.fonts && doc.fonts.ready).then(function () {
+      PX = PAGE_W / W;
+      // the page margins: the padding (and border) of the node and of any single wrapper inside it
+      var ml = 0, mr = 0, mt = 0, el = node;
+      while (el) {
+        var cs = win.getComputedStyle(el);
+        ml += parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth);
+        mr += parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth);
+        mt += parseFloat(cs.paddingTop) + parseFloat(cs.borderTopWidth);
+        var kids = el.children, text = false;
+        for (var c = 0; c < el.childNodes.length; c++) if (el.childNodes[c].nodeType === 3 && /\S/.test(el.childNodes[c].nodeValue)) text = true;
+        if (kids.length === 1 && !text && !/^(TABLE|IMG|CANVAS)$/.test(kids[0].tagName)) { el = kids[0]; } else break;
+      }
+      var inner = el;
+      var margin = [Math.max(20, pt(mt)), Math.max(14, pt(mr)), 28, Math.max(14, pt(ml))];
+      CONTENT_PX = Math.round((PAGE_W - margin[1] - margin[3]) / PX);
+      BODY_PX = Math.round((PAGE_H - margin[0] - margin[2]) / PX);
+      return rasterSvgs(doc, inner).then(function () { return opts.stamp ? rasterSvgs(doc, opts.stamp) : null; }).then(function () {
+        var w = new Walker(win);
+        w.children(inner); w.flush();
+        if (!w.blocks.length) throw new Bail("empty");
+        w.blocks[0].before = 0;
+        var out = { title: String(opts.title || "StewardMD"), size: 10, margin: margin, blocks: w.blocks };
+        if (opts.stamp) {
+          var s = new Walker(win);
+          s.children(opts.stamp); s.flush();
+          if (s.blocks.length) { s.blocks[0].before = 0; out.stamp = s.blocks; }
+        }
+        clean();
+        return { ok: true, doc: out };
+      });
+    }).then(null, function (e) {
+      clean();
+      return { ok: false, error: e instanceof Bail ? e.msg : "exception: " + (e && e.message || e) };
+    });
+  }
+  // the stamp gets the PDF fonts through the shared [data-smdpdf-root] rule; only icon spans need marking
+  function useFontsSkipOnly(root, win) {
+    var all = root.getElementsByTagName("*");
+    for (var i = 0; i < all.length; i++) {
+      var ff = win.getComputedStyle(all[i]).fontFamily || "";
+      if (/material|icons?\b|symbols?\b/i.test(ff) || /\bmaterial-(symbols|icons)/.test(all[i].className || "")) all[i].setAttribute("data-smdpdf-skip", "1");
+    }
+  }
+
+  G.SMD_PDF_HTML = { toDoc: toDoc, fromNode: fromNode, _hex: hex };
 })(window);

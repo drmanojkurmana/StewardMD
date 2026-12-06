@@ -59,3 +59,10 @@ test('each Indian script loads its own font only when a document uses it', async
   // nine scripts in regular and bold, plus Inter regular for the spaces (no bold Latin, so no Inter bold)
   assert.equal((Buffer.from(r.bytes).toString('latin1').match(/\/FontFile2/g) || []).length, 19);
 });
+
+test('check boxes and heavy ticks use the symbols font (one weight, bold too)', async () => {
+  const P = wrapper();
+  assert.deepEqual([...P._needed('☐ Patient ID ✔')], ['Inter', 'NotoSansSymbols2']);
+  const r = await P.make({ blocks: [{ t: 'text', runs: [{ s: '☐ Patient ID ' }, { s: '✔ done', b: true }] }] });
+  assert.equal(r.ok, true, r.error);
+});

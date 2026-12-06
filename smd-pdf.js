@@ -23,8 +23,11 @@
     { f: "NotoSansBengali", re: /[\u0980-\u09FF]/ },
     { f: "NotoSansGujarati", re: /[\u0A80-\u0AFF]/ },
     { f: "NotoSansGurmukhi", re: /[\u0A00-\u0A7F]/ },
-    { f: "NotoSansOriya", re: /[\u0B00-\u0B7F]/ }
+    { f: "NotoSansOriya", re: /[\u0B00-\u0B7F]/ },
+    // symbols Inter lacks (check boxes, heavy ticks, dingbats); one weight, used for bold too
+    { f: "NotoSansSymbols2", one: true, re: /[\u2190-\u21FF\u2300-\u23FF\u2460-\u27BF\u27F0-\u27FF\u2900-\u297F\u2B00-\u2BFF]/ }
   ];
+  var ONE = {}; for (var si = 0; si < SCRIPTS.length; si++) if (SCRIPTS[si].one) ONE[SCRIPTS[si].f] = 1;
   var _ready = null, _inject = null, _ids = {}, _pending = {};
 
   function on() {
@@ -55,8 +58,10 @@
     return Promise.all(fams.map(function (fam) {
       if (_ids[fam]) return _ids[fam];
       if (!_pending[fam]) {
-        _pending[fam] = Promise.all([get(BASE + "fonts/" + fam + "-400.ttf"), get(BASE + "fonts/" + fam + "-700.ttf")]).then(function (two) {
-          var ids = two.map(function (buf) { var u8 = new Uint8Array(buf); return x.pdf_add_font(copyIn(x, u8), u8.length); });
+        var files = ONE[fam] ? [get(BASE + "fonts/" + fam + "-400.ttf")] : [get(BASE + "fonts/" + fam + "-400.ttf"), get(BASE + "fonts/" + fam + "-700.ttf")];
+        _pending[fam] = Promise.all(files).then(function (bufs) {
+          var ids = bufs.map(function (buf) { var u8 = new Uint8Array(buf); return x.pdf_add_font(copyIn(x, u8), u8.length); });
+          if (ids.length === 1) ids.push(ids[0]);
           _ids[fam] = ids;
           return ids;
         }, function (e) { delete _pending[fam]; throw e; });

@@ -146,3 +146,17 @@ fn a_number_is_never_cut_across_lines() {
         assert!(lines.iter().filter(|l| l.len() < 8).count() >= 3, "a word with no digit is still cut: {t}");
     }
 }
+
+#[test]
+fn stamp_is_on_every_page() {
+    let mut blocks = String::new();
+    for i in 0..150 { if i > 0 { blocks.push(','); } blocks.push_str(&format!(r#"{{"t":"text","text":"Line {i}"}}"#)); }
+    let doc = format!(r##"{{{FONTS},"stamp":[{{"t":"text","text":"VERIFY-STAMP"}}],"blocks":[{blocks}]}}"##);
+    let pdf = smd_pdf::run(&doc, &fonts()).expect("pdf");
+    let p = out("stamp", &pdf);
+    if let (Some(t), Some(n)) = (text(&p), pages(&p)) {
+        assert!(n >= 2, "{n}");
+        assert_eq!(t.matches("VERIFY-STAMP").count(), n, "{t}");
+        assert!(t.contains("Line 149"));
+    }
+}

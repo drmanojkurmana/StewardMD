@@ -54,6 +54,9 @@ pub struct Doc {
     #[serde(default = "d_color")]
     pub color: String,
     pub blocks: Vec<Block>,
+    /// drawn at the foot of every page, above the bottom margin (e.g. a verification QR); the body ends above it
+    #[serde(default)]
+    pub stamp: Vec<Block>,
 }
 
 #[derive(Deserialize)]
@@ -797,9 +800,17 @@ pub fn make_pdf(json: &str, font_files: &[Vec<u8>]) -> Result<Vec<u8>, PdfError>
     let width = doc.w - ml - mr;
     let mut atoms = vec![];
     for b in &doc.blocks { atoms.extend(block_atoms(b, &mut ctx, width, None)?); }
-    let body = doc.h - mb - mt;
+    let mut stamp = vec![];
+    for b in &doc.stamp { stamp.extend(block_atoms(b, &mut ctx, width, None)?); }
+    let (sh, sops) = stack(stamp);
+    let bottom = if sh > 0.0 { doc.h - mb - sh - 6.0 } else { doc.h - mb };
+    let body = bottom - mt;
+    if body < 60.0 { return Err(PdfError::TooTall(sh)); }
     if let Some(a) = atoms.iter().find(|a| a.h > body + 0.5) { return Err(PdfError::TooTall(a.h)); }
-    let mut pages = paginate(atoms, mt, doc.h - mb, ml);
+    let mut pages = paginate(atoms, mt, bottom, ml);
+    if sh > 0.0 {
+        for page in pages.iter_mut() { for o in &sops { page.push(o.shifted(ml, doc.h - mb - sh)); } }
+    }
     if let Some(f) = &doc.footer {
         let n = pages.len();
         for (i, page) in pages.iter_mut().enumerate() {

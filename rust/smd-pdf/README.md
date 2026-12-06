@@ -28,7 +28,8 @@ then html2canvas.
     { "t": "image", "data": "<base64 PNG/JPEG>", "w": 80 },
     { "t": "rule" }, { "t": "space", "h": 12 }, { "t": "pagebreak" } ] }
 ```
-`fonts` (registered font ids in fallback order) is filled in by `smd-pdf.js`.
+`fonts` (registered font ids in fallback order) is filled in by `smd-pdf.js`. `stamp` (blocks) is drawn at the foot of
+every page, and the body ends above it (the prescription's verification QR).
 
 ## Build
 

@@ -90,6 +90,41 @@ try {
   const pos = await p.evaluate(async (h) => { const x = await window.SMD_RUST_PDF_FROM_HTML(h, 'T'); return { made: !!x, last: window.SMD_RUST_PDF_LAST }; }, docs.positioned);
   ok(!pos.made && /positioned/.test(pos.last.error || ''), `positioned text: Rust says no (${pos.last.error}), the phone's print engine takes it`);
 
+  // the prescription: laid out by the app's own CSS, verification block stamped on every page
+  await p.evaluate(() => window.SMD_RX || new Promise((res, rej) => { const s = document.createElement('script'); s.src = '/prescription.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }));
+  const rx = await p.evaluate(async () => {
+    // opening the prescription pad puts its stylesheet (rxCss) in the page, as it is when a doctor exports
+    try { window.SMD_RX.open({}); } catch (e) {}
+    await new Promise(r => setTimeout(r, 300));
+    const css = !!document.getElementById('rxCss');
+    const lines = [];
+    for (let i = 0; i < 26; i++) lines.push({ drug: 'Amoxicillin ' + i, brand: 'Mox', dose: '500 mg', freq: 'TDS', duration: '5 days' });
+    lines.push({ advice: true, text: 'खाना खाने के बाद लें. Drink plenty of water.' });
+    const node = window.SMD_RX._rxDoc('Fever', 'REG-12345', null, null, { rxData: { lines, name: 'Test Patient', age: '40 y', dx: 'Acute fever' }, includeSafety: false });
+    node.style.cssText = 'position:fixed;left:-9999px;top:0;width:794px;background:#fff;z-index:-1'; document.body.appendChild(node);
+    const stamp = document.createElement('div');
+    stamp.style.cssText = 'position:fixed;left:-9999px;top:0;width:700px;background:#fff;z-index:-1';
+    stamp.innerHTML = '<table style="width:100%;border-collapse:collapse"><tr><td style="width:78px"><svg width="72" height="72" viewBox="0 0 8 8"><rect x="0" y="0" width="3" height="3"/><rect x="5" y="5" width="3" height="3"/></svg></td>' +
+      '<td><div style="font:700 12.5px monospace">RX-CODE-7Q2</div><div style="font-size:10.5px">Scan to verify · stewardmd.in/verify</div></td></tr></table>';
+    document.body.appendChild(stamp);
+    const t0 = performance.now();
+    const bytes = await window.SMD_RUST_PDF_FROM_NODE(node, stamp, 'Prescription');
+    const ms = Math.round(performance.now() - t0);
+    node.remove(); stamp.remove();
+    return { css, bytes: bytes ? Array.from(bytes) : null, ms, last: window.SMD_RUST_PDF_LAST, left: document.querySelectorAll('[data-smdpdf-root],[data-smdpdf-b]').length };
+  });
+  ok(!!rx.bytes, `prescription: Rust PDF made (${rx.bytes ? rx.bytes.length : 0} bytes, ${rx.ms} ms) ` + (rx.bytes ? '' : JSON.stringify(rx.last)));
+  ok(rx.css, 'prescription: the pad\'s stylesheet is in the page');
+  ok(rx.left === 0, 'prescription: no marks left on the page');
+  if (rx.bytes) {
+    const f = join(OUT, 'rx-rust.pdf'); writeFileSync(f, Buffer.from(rx.bytes));
+    const t = flat(text(f));
+    const pages = +(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [f], { encoding: 'utf8' })) || [])[1];
+    for (const e of ['Test Patient', 'Amoxicillin 0', 'Amoxicillin 25', '500 mg', 'REG-12345', 'खाना खाने के बाद लें'])
+      ok(t.includes(e), `prescription: text has "${e}"`);
+    ok(pages >= 2 && (t.match(/RX-CODE-7Q2/g) || []).length === pages, `prescription: verification stamp on each of ${pages} pages`);
+  }
+
   // the share chain with fake plugins
   const chain = await p.evaluate(async (h) => {
     const calls = [];
