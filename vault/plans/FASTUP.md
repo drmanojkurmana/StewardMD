@@ -200,6 +200,10 @@ in `fastup-lazy.js`.
 | Pro badge | `badge` | re-places only when a wordmark is added or re-rendered | `run-fastup-badge-ui.mjs` |
 | boot splash | none (same expression, operands reordered) | `ready()` not run during the minimum hold | splash reveal time unchanged |
 | touch | `touch` | no app-wide non-passive touchmove at rest (swipe-back, sidebar push, Home reorder) | `run-fastup-touch-ui.mjs` |
+| 2.6 search | `search` | universal search renders once per typing burst (9 keys: 59 ms vs 607 ms in handlers, 4x) | `run-fastup-search-ui.mjs` |
+| 2.5 blur | `blur` (+ device in scope: Android, <= 4 GB, Reduce Transparency; `smd_fastup_blur_all=1` forces) | backdrop-filter off, see-through tints raised to 0.94 | `run-fastup-blur-ui.mjs`, `fastup-blur.test.mjs` |
+| 1.2 Code Blue | `lazy` (kill: `smd_fastup_lazy_codeblue=0`) | 11 files on first open, or by themselves once idle after launch (emergency tool) | `run-fastup-codeblue-ui.mjs` |
+| 1.2 Insulin | `lazy` (kill: `smd_fastup_lazy_insulin=0`) | 7 files on first open | `run-fastup-insulin-ui.mjs` |
 
 Headless, 4x CPU, everything on (`?fastup=1`) against off: worst task after DOMContentLoaded 356 to 165 ms,
 load 6.9 to 5.9 s, blocked 2.9 to 2.6 s, 71 fewer scripts at boot. Desktop Chromium parses scripts off the
@@ -213,8 +217,15 @@ Pre-existing UI test failures, the same with flags off and on (not FASTUP): `run
 `run-swipe-menu` (1 to 5, flaky: the edge swipe can "go back" to the blank start page in the harness),
 `run-home-reorder-touch` (2), and the four KB UI tests listed above.
 
-Next: owner phone check with `smd_fastup=1` (scroll feel, Home, ResearchMD open, swipe back, tile reorder);
-then 1.2 for more modules, 1.1b, F2 search debounce and Android blur budget, F3.
+1.2, modules checked and left at boot (a stub would change behaviour): KardioX (flags read synchronously by 20+
+files), Onco (helpers read synchronously by the OPD record and protocol sheets), NMC Logbook (`verify.js` clears its
+store at sign-out; prescriptions use its QR code), SknX (Home asks `SKNX.isOn()` to decide whether to show the
+tile). Ward, calculators, ICU and WardSynq are read across the app; not candidates without a refactor.
+
+Next: owner phone check with `smd_fastup=1` (scroll feel, Home, ResearchMD / Code Blue / Insulin first open,
+swipe back, tile reorder, search typing; on Android the glass look without blur). Then 1.1b, 2.1 (one DOM
+watcher), F3. 1.3 (antibiogram on open) needs an owner decision first: until it loads, policy and reasoning
+fall back to the static profiles, which changes what the clinician sees.
 
 ## Owner decisions needed
 1. Go-ahead for FASTUP and the phase order.
