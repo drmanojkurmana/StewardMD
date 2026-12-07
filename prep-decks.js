@@ -293,7 +293,7 @@
     var F = fs();
     if (!F || !F.readdir) return Promise.resolve([]);
     return F.readdir({ path: DIR, directory: "DATA" }).then(function (r) {
-      return ((r && r.files) || []).map(function (f) { return typeof f === "string" ? f : f && f.name; }).filter(function (n) { return /^gen_[a-f0-9]{12}\.json$/.test(n || ""); }).map(function (n) { return n.slice(0, -5); });
+      return ((r && r.files) || []).map(function (f) { return typeof f === "string" ? f : f && f.name; }).filter(function (n) { return /^(gen|imp)_[a-f0-9]{12}\.json$/.test(n || ""); }).map(function (n) { return n.slice(0, -5); });
     }, function () { return []; });
   }
   function readFileDeck(id) {
@@ -332,8 +332,23 @@
           return crypto.subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: b64dec(j.salt), info: enc8(INFO) }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
         });
       }
-      return keyP.then(function (key) { return { key: key, decks: j.decks || [] }; });
+      return keyP.then(function (key) { return dropDeleted(j.deleted).then(function () { return { key: key, decks: j.decks || [] }; }); });
     });
+  }
+  /* Delete is everywhere (owner 2026-12-07): a deck deleted on another phone (the list's deleted: [{ id, at }]) is
+     removed here too, unless this copy was made after that delete. Remembered in DEL_KEY with the delete's time. */
+  function dropDeleted(list) {
+    var del = readLS(DEL_KEY, {}), gone = 0;
+    return (list || []).reduce(function (p, d) {
+      if (!d || !d.id) return p;
+      return p.then(function () {
+        return get("prep-decks", d.id).then(function (m) {
+          if (!(del[d.id] >= d.at)) del[d.id] = d.at;
+          if (!m || (m.created || 0) > d.at) return;
+          return deleteLocal(d.id).then(function () { unmirror(d.id); gone++; });
+        });
+      }).then(null, function () {});
+    }, Promise.resolve()).then(function () { writeLS(DEL_KEY, del); if (gone) notify(); return gone; });
   }
   function seal(key, obj) {
     var raw = enc8(JSON.stringify(obj)), gz = typeof CompressionStream === "function", flag = gz ? 1 : 2;
@@ -364,6 +379,9 @@
       mine.st = mine.st || {};
       Object.keys(mine.st).forEach(function (id) { if (mine.st[id] === "acct" && /^imp_/.test(id) && !live[id]) mine.st[id] = "phone"; });
       L.decks.forEach(function (d) { mine.st[d.id] = "acct"; });
+      // A delete made here while offline never reached the account: send it now (unless the deck changed there since).
+      var del = readLS(DEL_KEY, {});
+      L.decks.forEach(function (d) { if (del[d.id] >= d.at) removeRemote(d.id); });
       return (ids ? Promise.resolve(ids) : all("prep-decks").then(function (list) { return list.map(function (m) { return m.id; }); })).then(function (list) {
         var sent = 0, full = false;
         return list.reduce(function (p, id) {
@@ -374,12 +392,14 @@
               if (!b || (mine.at[id] && mine.at[id] >= (b.m.upd || b.m.created || 0))) return;
               var stamp = b.m.upd || b.m.created || Date.now(), n = (b.items || []).length;
               return seal(L.key, backupPayload(b.m, b.items, b.cards, b.facts, b.src && b.src.sents, scrubFn(), b.src && b.src.ground)).then(function (text) {
-                return req(u, "PUT", id, text, imp ? { "X-Prep-Count": String(n), "X-Prep-Created": String(b.m.created || stamp) } : null);
+                var hd = { "X-Prep-Created": String(b.m.created || stamp) };
+                if (imp) hd["X-Prep-Count"] = String(n);
+                return req(u, "PUT", id, text, hd);
               }).then(function (r) {
                 if (r.ok) { mine.at[id] = stamp; mine.st[id] = "acct"; sent++; return; }
                 // An imported deck the account will not hold (pushed out, older than what it holds, too big) stays on
                 // this phone only: stamp it so it is not sent again. Over this month's budget: try again next time.
-                if (imp && (r.status === 410 || r.status === 409 || r.status === 413)) { mine.at[id] = stamp; mine.st[id] = "phone"; }
+                if (r.status === 410 || (imp && (r.status === 409 || r.status === 413))) { mine.at[id] = stamp; mine.st[id] = "phone"; }
                 if (imp && r.status === 429) { full = true; mine.st[id] = "wait"; }
               });
             });
@@ -422,7 +442,7 @@
         return listing(u).then(function (L) {
           var bk = readLS(BK_KEY, {}), mine = bk.uid === u.uid ? bk : { uid: u.uid, at: {} };
           return L.decks.reduce(function (p, d) {
-            if (!d || have[d.id] || del[d.id]) return p;
+            if (!d || have[d.id] || del[d.id] >= d.at) return p;   // deleted, and not made again since
             return p.then(function () {
               return req(u, "GET", d.id).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) { return t ? unseal(L.key, t) : null; }).then(function (pl) {
                 var r = fromPayload(pl);

@@ -234,8 +234,30 @@ test("a deleted deck stays deleted: file and account copies go, restore never br
   assert.deepEqual(J(await A.DK.listDecks()), []);
   assert.equal(A.files.has("prep-decks/" + id + ".json"), false);
   assert.ok(A.calls.includes("DELETE " + id));
-  assert.equal(env.PREP_ARENA_DB.db.prepare("SELECT COUNT(*) AS n FROM prep_decks").get().n, 0);
+  assert.equal(env.PREP_ARENA_DB.db.prepare("SELECT COUNT(*) AS n FROM prep_decks WHERE gone = 0").get().n, 0);
+  assert.equal(env.PREP_ARENA_DB.db.prepare("SELECT length(blob) AS b FROM prep_decks WHERE gone = 2").get().b, 0, "a tombstone, no content");
   assert.deepEqual(J(await A.DK.restore()), { files: 0, account: 0 });
+});
+
+test("delete is everywhere: a deck deleted on one phone leaves the others; one made again later comes back", async () => {
+  const env = { PREP_ARENA_DB: d1() }, id = "gen_" + "6".repeat(12);
+  const A = phone({ env, idb: fakeIndexedDB() });
+  await makeDeck(A.DK, id);
+  await settle(200);
+  const B = phone({ env, idb: fakeIndexedDB(), files: new Map() });
+  assert.equal(J(await B.DK.restore()).account, 1);
+  await new Promise((r) => setTimeout(r, 5));
+  await A.DK.deleteDeck(id);
+  await settle(100);
+  await B.DK.autoSync(true);
+  assert.deepEqual(J(await B.DK.listDecks()), [], "phone B removed its copy");
+  assert.equal((await call(env, "PUT", "tok-a", id, blobOf(60), { "X-Prep-Created": "1" })).status, 410, "an old copy elsewhere is not uploaded again");
+  // The same PDF made again after the delete (same id, newer created): it syncs and comes back on phone B.
+  await new Promise((r) => setTimeout(r, 5));
+  await makeDeck(A.DK, id);
+  await settle(200);
+  assert.equal(env.PREP_ARENA_DB.db.prepare("SELECT gone FROM prep_decks WHERE id = ?").get(id).gone, 0, "revived");
+  assert.equal(J(await B.DK.autoSync(true)).restored.account, 1);
 });
 
 test("a browser without IndexedDB says so (durable false) instead of pretending decks are kept", async () => {

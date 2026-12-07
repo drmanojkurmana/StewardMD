@@ -2426,3 +2426,15 @@ coupon based access (coupon created in admin)".
   `@capacitor/clipboard` when the build has it, else `navigator.clipboard.readText`, else focus + "press and hold") and
   reads the reply at once. `@capacitor/clipboard ^8.0.1` is in package.json: it needs cap sync + a store build; until
   then copy and paste use the WebView paths. Test: `test/prep-decks.test.mjs` "imported module: syncs to a second phone".
+- **Round 3 (owner 2026-12-07):** (a) **Delete is everywhere.** `DELETE /api/prep/decks/<id>` leaves a tombstone
+  (`gone = 2`, empty blob); the list returns `deleted: [{ id, at }]`; `prep-decks.js dropDeleted` (inside `listing`, so
+  every restore/push/autoSync) removes the local copy unless it was made after `at`, and records `DEL_KEY[id] = at`.
+  A PUT of a deleted id is 410 unless `X-Prep-Created > at` (a PDF deck remade from the same file has the same
+  deterministic id), which revives it. An offline delete is re-sent on the next push. Tombstones older than 180 days
+  are dropped. Gone codes: 1 pushed out (imported budget), 2 deleted. File restore now also takes `imp_` files.
+  (b) **Biostatistics in every NEET-SS group**, including the own-paper groups (Medical Oncology, Critical Care):
+  `tools/prep-ss-groups-build.mjs` adds it to all groups; INI-SS `iniSubjects` already added it to every course.
+  (c) **Custom module topics:** each picked subject gets a Topics row (`.pn-cm-th`) that opens to "All topics" + one
+  chip per topic; `cm.tops[sid]` holds picked module ids (none = all); `cmMods` feeds both `startCustom` and
+  `scopeCustom`. Tests: `test/prep-decks.test.mjs` delete-everywhere case, `test/prep-ss-groups.test.mjs`,
+  `test/run-prep-ui.mjs` custom-module topic checks.

@@ -4473,7 +4473,26 @@
   }
 
   /* ---------- custom module ---------- */
-  var cm = { subs: {}, d: 0, n: 25, mode: "study" };
+  var cm = { subs: {}, tops: {}, open: {}, d: 0, n: 25, mode: "study" };
+  /* Topics inside a picked subject (owner 2026-12-07: "select topic too inside subject"). cm.tops[sid] holds the picked
+     module ids; none picked means every topic. cmMods lists the module files a custom set draws from. */
+  function cmTopics(sid, exam) { var ix = st.ix[sid]; return ix ? ix.topics.filter(function (t) { return countFor(t, exam); }) : null; }
+  function cmMods(sids, exam) {
+    var mods = [];
+    sids.forEach(function (sid) { var pick = cm.tops[sid] || {}, any = !Object.keys(pick).length; (cmTopics(sid, exam) || []).forEach(function (t) { if (any || pick[t.id]) mods.push({ s: sid, m: t.id, n: countFor(t, exam) }); }); });
+    return mods;
+  }
+  // A subject index arrived: repaint only while Custom module is the screen on top.
+  function cmRepaint() { var r = G.document && G.document.querySelector(".pn-root .pn-cm"); if (r) rerender(); }
+  function cmTopicHtml(sb, exam, chip) {
+    var sid = sb.id, all = cmTopics(sid, exam), pick = cm.tops[sid] || {}, np = Object.keys(pick).length, open = !!cm.open[sid];
+    var head = '<button type="button" class="pn-cm-th" data-act="cmtopen" data-v="' + esc(sid) + '" aria-expanded="' + open + '"><span><b>' + esc(tx(sb.name)) + "</b><small>" +
+      (all ? (np ? np + " of " + all.length + " topics" : "All " + all.length + " topics") : "All topics") + "</small></span>" + ico("chev") + "</button>";
+    if (!open) return head;
+    if (!all) return head + '<p class="pn-load" role="status">Loading topics…</p>';
+    return head + '<div class="pn-wrap" role="group" aria-label="Topics in ' + esc(tx(sb.name)) + '">' + chip("cmtall", sid, !np, "All topics") +
+      all.map(function (t) { return chip("cmtop", sid + "|" + t.id, !!pick[t.id], esc(tx(t.title))); }).join("") + "</div>";
+  }
   function renderCustom() {
     // The custom module follows the plan like Tests and QBank: the NEET-SS group, the one INI-SS subject.
     var s = load(), subs = planSubjects();
@@ -4484,7 +4503,8 @@
     paint(bar("Custom module", examOf(s.exam).label, "back") + '<div class="pn-body pn-cm">' +
       hband("cm", setupOn() ? String(nsub) : String(cm.n), setupOn() ? (nsub === 1 ? "subject" : "subjects") : "questions", setupOn() ? "Pick the subjects, then the kind of questions and how many." : nsub ? (cm.mode === "exam" ? "A timed test" : "Practice") + (cm.d ? ", " + ["", "easy", "medium", "hard", "very hard"][cm.d] + " questions" : "") + ", from " + nsub + (nsub === 1 ? " subject" : " subjects") + "." : "Pick the subjects, then how hard and how many.") +
       '<section class="pn-panel"><h2 class="pn-sec">Subjects</h2><div class="pn-wrap">' +
-      subs.map(function (sb) { return chip("cmsub", sb.id, !!cm.subs[sb.id], tx(sb.name)); }).join("") + "</div></section>" +
+      subs.map(function (sb) { return chip("cmsub", sb.id, !!cm.subs[sb.id], tx(sb.name)); }).join("") + "</div>" +
+      (nsub ? '<h2 class="pn-sec">Topics</h2><div class="pn-cm-tl">' + subs.filter(function (sb) { return cm.subs[sb.id]; }).map(function (sb) { return '<div class="pn-cm-t">' + cmTopicHtml(sb, s.exam, chip) + "</div>"; }).join("") + "</div>" : "") + "</section>" +
       (setupOn() ? "" : '<section class="pn-panel"><h2 class="pn-sec">Difficulty</h2><div class="pn-wrap pn-seg4">' + [[0, "Any"], [1, "Easy"], [2, "Medium"], [3, "Hard"], [4, "Very hard"]].map(function (x) { return chip("cmd", x[0], cm.d === x[0], x[1]); }).join("") + "</div>" +
       '<h2 class="pn-sec">Questions</h2><div class="pn-wrap pn-seg4">' + [10, 25, 50, 100].map(function (x) { return chip("cmn", x, cm.n === x, String(x)); }).join("") + "</div>" +
       '<h2 class="pn-sec">Mode</h2><div class="pn-wrap pn-seg4">' + chip("cmm", "study", cm.mode === "study", "Practice") + chip("cmm", "exam", cm.mode === "exam", "Timed test") + "</div></section>") +
@@ -4496,8 +4516,7 @@
     paint(bar("Custom module", "", "back") + '<div class="pn-body"><p class="pn-load" role="status">Gathering questions…</p></div>');
     Promise.all(sids.map(loadIndex)).then(function () {
       // Modules weighted by size; at most 10 module files so the draw stays light on a phone.
-      var mods = [];
-      sids.forEach(function (sid) { st.ix[sid].topics.forEach(function (t) { if (countFor(t, s.exam)) mods.push({ s: sid, m: t.id, n: countFor(t, s.exam) }); }); });
+      var mods = cmMods(sids, s.exam);
       shuffle(mods);
       mods = mods.slice(0, 10);
       return Promise.all(mods.map(function (x) { return loadModule(x.s, x.m).then(function (items) { return poolFor(items, s.exam, hidden()); }, function () { return []; }); }));
@@ -4564,9 +4583,7 @@
     return { kind: "custom", id: sids.join(","), title: "Custom module", sub: sids.length + (sids.length === 1 ? " subject" : " subjects"),
       load: function () {
         return Promise.all(sids.map(loadIndex)).then(function () {
-          var mods = [];
-          sids.forEach(function (sid) { st.ix[sid].topics.forEach(function (t) { if (countFor(t, s.exam)) mods.push({ s: sid, m: t.id }); }); });
-          return loadMany(shuffle(mods).slice(0, 10));
+          return loadMany(shuffle(cmMods(sids, s.exam)).slice(0, 10));
         }).then(function (lists) { return lists.map(function (l) { return poolFor(l.items, s.exam, hidden()); }); });
       },
       start: function (list, mode, ro) { runQuestions(list, mode, "Custom module", saveOpt(ro, "custom")); } };
@@ -4880,7 +4897,10 @@
     if (a === "ss-all") return push(renderSsAll);
     // The mixed row: the custom module prefilled with the student's group subjects.
     if (a === "ss-mixed") { var sc = ssScope(); cm.subs = {}; if (sc) sc.subjects.forEach(function (id) { cm.subs[id] = 1; }); return push(renderCustom); }
-    if (a === "cmsub") { if (cm.subs[v]) delete cm.subs[v]; else cm.subs[v] = 1; return rerender(); }
+    if (a === "cmsub") { if (cm.subs[v]) { delete cm.subs[v]; delete cm.tops[v]; delete cm.open[v]; } else { cm.subs[v] = 1; loadIndex(v).then(cmRepaint, function () {}); } return rerender(); }
+    if (a === "cmtopen") { cm.open[v] = !cm.open[v]; if (cm.open[v]) loadIndex(v).then(cmRepaint, function () {}); return rerender(); }
+    if (a === "cmtall") { delete cm.tops[v]; return rerender(); }
+    if (a === "cmtop") { var tp = String(v).split("|"), pk = cm.tops[tp[0]] = cm.tops[tp[0]] || {}; if (pk[tp[1]]) delete pk[tp[1]]; else pk[tp[1]] = 1; if (!Object.keys(pk).length) delete cm.tops[tp[0]]; return rerender(); }
     if (a === "cmd") { cm.d = Number(v); return rerender(); }
     if (a === "cmn") { cm.n = Number(v); return rerender(); }
     if (a === "cmm") { cm.mode = v; return rerender(); }

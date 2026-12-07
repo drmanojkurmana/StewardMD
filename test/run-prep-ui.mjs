@@ -303,6 +303,22 @@ try {
   await ev(`PREP.back(); return 1;`);
   ok(await until(`return !PREP.isOpen() && !document.getElementById("smdPrep");`, 3000), "back() on home closes PrepNucleus");
 
+  // ---- Custom module: topics inside a picked subject (owner 2026-12-07)
+  await ev(`PREP.close(); PREP.open(); return 1;`);
+  await until(`return !!document.querySelector("#smdPrep [data-act=custom]");`, 5000);
+  await click("#smdPrep [data-act=custom]");
+  await until(`return !!document.querySelector("#smdPrep [data-act=cmsub]");`, 5000);
+  await click("#smdPrep [data-act=cmsub]");
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-cm-th");`, 5000), "custom module: a picked subject shows its Topics row");
+  await click("#smdPrep .pn-cm-th");
+  ok(await until(`return document.querySelectorAll("#smdPrep [data-act=cmtop]").length > 0;`, 5000), "custom module: the row opens to the subject's topics");
+  await click("#smdPrep [data-act=cmtop]");
+  const cmT = JSON.parse(await ev(`var th=document.querySelector("#smdPrep .pn-cm-th"); return JSON.stringify({ head: th.textContent, on: document.querySelectorAll("#smdPrep [data-act=cmtop].on").length, all: document.querySelector("#smdPrep [data-act=cmtall]").getAttribute("aria-pressed") });`));
+  ok(/1 of \d+ topics/.test(cmT.head) && cmT.on === 1 && cmT.all === "false", "custom module: one topic picked, All topics off: " + JSON.stringify(cmT));
+  await click("#smdPrep [data-act=cmtall]");
+  ok(await until(`return /All \\d+ topics/.test(document.querySelector("#smdPrep .pn-cm-th").textContent);`, 3000), "custom module: All topics clears the pick");
+  if (process.env.SHOTS) await shot("custom-topics");
+
   // ---- screenshots only: custom module, bookmarks, downloads, My stats
   if (process.env.SHOTS) {
     for (const [act, name] of [["custom", "custom"], ["bookmarks", "bookmarks"], ["downloads", "downloads"], ["a-stats", "stats"]]) {

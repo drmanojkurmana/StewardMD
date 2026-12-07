@@ -16,6 +16,10 @@
  * live within IMP_MAX questions in the account and IMP_MONTH new questions a calendar month (IST): a new one pushes the
  * oldest imported decks out (row kept as gone, so it is not sent again). 429 month-limit, 409 older (it would push out a
  * newer deck), 410 removed (already pushed out), 413 too-many-questions.
+ * Delete is everywhere (owner 2026-12-07): DELETE leaves a tombstone (gone = 2) that the list returns as
+ * deleted: [{ id, at }], so every phone removes its copy. A PUT of a deleted id is 410 unless the deck was made after
+ * the delete (X-Prep-Created > at: a PDF deck remade from the same file has the same id), which revives it.
+ * Tombstones older than 180 days are dropped (a phone offline longer keeps its copy).
  * Base64 text, not octet-stream, for the native CapacitorHttp adapter (see the sync route). Bearer Firebase token
  * (401 otherwise). Binding PREP_ARENA_DB (503 without). Tables: prep-arena-worker/migrations/0004_prep_decks.sql.
  */
@@ -23,7 +27,7 @@ import { verifiedClaimsFor } from "../../../_fbauth.js";
 
 export const DECK_BLOB_MAX = 524288;
 export const DECKS_MAX = 120;
-export const IMP_MAX = 500, IMP_MONTH = 500;
+export const IMP_MAX = 500, IMP_MONTH = 500, TOMB_MS = 180 * 86400000;
 const ID = /^(gen|imp)_[a-f0-9]{12}$/;
 const ym = (now) => new Date(now + 19800000).toISOString().slice(0, 7);   // IST calendar month
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -46,8 +50,10 @@ export async function handle(request, env, path, now = Date.now()) {
   if (method === "GET" && !path) {
     await db.prepare("INSERT OR IGNORE INTO prep_deck_keys (uh, salt) VALUES (?, ?)").bind(uh, crypto.getRandomValues(new Uint8Array(32)).buffer).run();
     const k = await db.prepare("SELECT salt FROM prep_deck_keys WHERE uh = ?").bind(uh).first();
-    const r = await db.prepare("SELECT id, size, updated_at FROM prep_decks WHERE uh = ? AND gone = 0 ORDER BY updated_at DESC").bind(uh).all();
-    return json({ salt: b64(bytes(k.salt)), decks: ((r && r.results) || []).map((x) => ({ id: x.id, size: x.size, at: x.updated_at })) });
+    await db.prepare("DELETE FROM prep_decks WHERE uh = ? AND gone = 2 AND updated_at < ?").bind(uh, now - TOMB_MS).run();
+    const r = ((await db.prepare("SELECT id, size, updated_at, gone FROM prep_decks WHERE uh = ? AND gone != 1 ORDER BY updated_at DESC").bind(uh).all()).results) || [];
+    return json({ salt: b64(bytes(k.salt)), decks: r.filter((x) => !x.gone).map((x) => ({ id: x.id, size: x.size, at: x.updated_at })),
+      deleted: r.filter((x) => x.gone === 2).map((x) => ({ id: x.id, at: x.updated_at })) });
   }
   if (!path) return json({ error: "method-not-allowed" }, 405);
 
@@ -66,8 +72,13 @@ export async function handle(request, env, path, now = Date.now()) {
     if (blob.length > DECK_BLOB_MAX) return json({ error: "too-large" }, 413);
     const k = await db.prepare("SELECT 1 AS k FROM prep_deck_keys WHERE uh = ?").bind(uh).first();
     if (!k) return json({ error: "no-key" }, 409);   // GET the list first: it creates the salt the blob was sealed with
-    const has = await db.prepare("SELECT gone FROM prep_decks WHERE uh = ? AND id = ?").bind(uh, path).first();
-    if (has && has.gone) return json({ error: "removed" }, 410);
+    let has = await db.prepare("SELECT gone, updated_at FROM prep_decks WHERE uh = ? AND id = ?").bind(uh, path).first();
+    if (has && has.gone === 1) return json({ error: "removed" }, 410);
+    if (has && has.gone === 2) {
+      if (!(+request.headers.get("X-Prep-Created") > has.updated_at)) return json({ error: "deleted" }, 410);
+      await db.prepare("DELETE FROM prep_decks WHERE uh = ? AND id = ?").bind(uh, path).run();   // made again after the delete
+      has = null;
+    }
     const imp = path.startsWith("imp_");
     let n = 0, created = 0;
     if (!has) {
@@ -100,7 +111,8 @@ export async function handle(request, env, path, now = Date.now()) {
   }
 
   if (method === "DELETE") {
-    await db.prepare("DELETE FROM prep_decks WHERE uh = ? AND id = ?").bind(uh, path).run();
+    await db.prepare("INSERT INTO prep_decks (uh, id, blob, size, updated_at, gone) VALUES (?, ?, ?, 0, ?, 2) ON CONFLICT(uh, id) DO UPDATE SET blob = excluded.blob, size = 0, n = 0, gone = 2, updated_at = excluded.updated_at")
+      .bind(uh, path, new Uint8Array(0).buffer, now).run();
     return json({ deleted: true });
   }
   return json({ error: "method-not-allowed" }, 405);
