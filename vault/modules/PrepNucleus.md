@@ -2401,3 +2401,46 @@ coupon based access (coupon created in admin)".
   replays send nothing), the admin grant (User control "Email them", ticked by default), the first redeem of a
   PrepNucleus code. Greets by first name (students), never "Dr.". Store purchases do not promise the 7-day refund.
   Preview: `/api/email-preview?kind=prep-paid|prep-store|prep-admin|prep-coupon` (owner). Needs `RESEND_API_KEY`.
+
+## Import MCQs: copy always works, imported modules sync (owner, 2026-12-07)
+- **Copy:** `prep-import.js copy()` copies inside the tap with `execCommand("copy")` on a hidden 16 px textarea first
+  (the iOS WebView refused `navigator.clipboard.writeText`, the "Copy did not work" toast on iPad), then the Clipboard
+  API, then the share sheet (Capacitor Share, else `navigator.share`). No `@capacitor/clipboard` in package.json; adding
+  it would need a store build. Headless check: Clipboard API forced to reject, a real CDP click still copies.
+- **Sync:** imported modules (`imp_<sha12>`) were never backed up: the decks route and `fromPayload` only took `gen_`.
+  Both take `imp_` now. Owner rule: the account holds at most 500 imported questions and takes at most 500 new ones a
+  calendar month (IST); a new import pushes the oldest imported decks out of the account (row kept `gone = 1`, so it is
+  never sent again; 410), never off a phone. Decks on a phone stay forever. The client sends `X-Prep-Count` and
+  `X-Prep-Created` (the blob is encrypted, so the count is declared); 429 month-limit retries next push, 409 older /
+  410 / 413 stay on the phone only. Migration `prep-arena-worker/migrations/0009_prep_decks_imported.sql` (additive)
+  MUST be applied to `prep-arena-db` before the route deploys: the route reads `gone`. Other phones get the module from
+  Your decks (`restore()`). Generated decks are not counted. Tests: `test/prep-decks.test.mjs` imported-budget case.
+- **Round 2 (owner 2026-12-07, items 2/4/5/6):** (2) Fix the answer key on your own copy: under the explanation of any
+  own-deck question (`prep.js` calls `PREP_IMPORT.fixHtml(it, L)` when `own`), "Answer key wrong? Fix it on your copy"
+  opens option chips; `setKey` saves `a` (first original kept in `a0`, shown as "You changed the key from A to B") to
+  IndexedDB, bumps the manifest and `changed()`, so it syncs with the deck. (4) `PREP_DECKS.autoSync(force)`: restore
+  then push, 4 s after PrepNucleus loads, on `PREP_ACCT.onChange` and on coming back to the app (at most every 10 min);
+  Your decks refreshes through `onRestore`. (5) `PREP_DECKS.where(id)` from `smd_prep_deck_bk.st`: "In your account",
+  "On this phone only" (pushed out, or over 500 questions), "Syncs next month" (429) in each Your decks row; the import
+  screen toasts the last two 6 s after saving. (6) "Paste the reply" reads the clipboard in one tap (native
+  `@capacitor/clipboard` when the build has it, else `navigator.clipboard.readText`, else focus + "press and hold") and
+  reads the reply at once. `@capacitor/clipboard ^8.0.1` is in package.json: it needs cap sync + a store build; until
+  then copy and paste use the WebView paths. Test: `test/prep-decks.test.mjs` "imported module: syncs to a second phone".
+- **Round 3 (owner 2026-12-07):** (a) **Delete is everywhere.** `DELETE /api/prep/decks/<id>` leaves a tombstone
+  (`gone = 2`, empty blob); the list returns `deleted: [{ id, at }]`; `prep-decks.js dropDeleted` (inside `listing`, so
+  every restore/push/autoSync) removes the local copy unless it was made after `at`, and records `DEL_KEY[id] = at`.
+  A PUT of a deleted id is 410 unless `X-Prep-Created > at` (a PDF deck remade from the same file has the same
+  deterministic id), which revives it. An offline delete is re-sent on the next push. Tombstones older than 180 days
+  are dropped. Gone codes: 1 pushed out (imported budget), 2 deleted. File restore now also takes `imp_` files.
+  (b) **Biostatistics in every NEET-SS group**, including the own-paper groups (Medical Oncology, Critical Care):
+  `tools/prep-ss-groups-build.mjs` adds it to all groups; INI-SS `iniSubjects` already added it to every course.
+  (c) **Custom module topics:** each picked subject gets a Topics row (`.pn-cm-th`) that opens to "All topics" + one
+  chip per topic; `cm.tops[sid]` holds picked module ids (none = all); `cmMods` feeds both `startCustom` and
+  `scopeCustom`. Tests: `test/prep-decks.test.mjs` delete-everywhere case, `test/prep-ss-groups.test.mjs`,
+  `test/run-prep-ui.mjs` custom-module topic checks.
+- **Voice on any MCQ (owner 2026-12-07):** every study-mode question set shows a mic in the question bar
+  (`PREP_PLAY.micHtml(r)`, added in prep.js next to the bookmark). Tapping it (`v-voicehere` -> `voiceHere`) turns the
+  set on screen into a Voice mode run: `r.onRender` gets `voiceStep` (chained after any existing hook), then
+  `resumeVoice()` unlocks audio inside the tap and reads from the current question; same bar, Repeat, Stop, speed, natural
+  voice download and spoken answers as Voice mode. Not in timed tests. Leaving stops it (`PREP_PLAY.back`). Test:
+  `test/run-prep-ui.mjs` "voice:" checks.

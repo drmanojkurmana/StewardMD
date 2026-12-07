@@ -888,6 +888,26 @@
       fin(V.heard || "");
     }, 10000);
   }
+  /* Voice on any practice set (owner 2026-12-07: "voice mode for all with mic icon, any MCQ"): the mic in the question
+     bar of a study-mode run turns this run into a voice run, from the question on screen, with the same reader and
+     listener as Voice mode. Not in a timed test (no feedback to read) or a run already speaking. */
+  var MIC = '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
+  function micHtml(r) {
+    if (!r || r.done || r.mode === "exam" || !canSpeak()) return "";
+    if ((P.voice && P.voice.r === r) || (P.voiceOff && P.voiceOff.r === r)) return "";   // its voice bar is already there
+    return '<button type="button" class="pn-ib" data-act="v-voicehere" aria-label="Voice: hear the question, say the answer">' + ic(MIC, 20) + "</button>";
+  }
+  function voiceHere() {
+    var r = H && H.run_ && H.run_();
+    if (!r || r.done || r.mode === "exam") return;
+    if (P.voice) stopVoice();
+    var was = r.onRender;
+    if (was !== voiceStep) r.onRender = was ? function (x) { try { was(x); } catch (e) {} voiceStep(x); } : voiceStep;
+    P.voiceOff = { r: r, step: {} };
+    resumeVoice();   // unlocks audio inside this tap, reads the question on screen (or its feedback when answered)
+    var root = H.root && H.root(), b = root && root.querySelector('[data-act="v-voicehere"]');
+    if (b && P.voice) b.parentNode.removeChild(b);   // the voice bar takes over; the next paint leaves it out too
+  }
   function startVoice() {
     // Synchronous inside the row's tap (prep.js forwards the click straight here): iOS only unlocks audio in the gesture.
     var PV0 = phonon();
@@ -1252,6 +1272,7 @@
     if (a === "v-voice") return startVoice();
     if (a === "v-voicestop") return userStopVoice();
     if (a === "v-voicestart") return resumeVoice();
+    if (a === "v-voicehere") return voiceHere();
     if (a === "v-voicerepeat") return repeatVoice();
     if (a === "v-voicespeed") return cycleVoiceSpeed();
     // Focus (prep-focus.js, flag smd_prep_focus) replaces the Focus room when it is on.
@@ -1289,5 +1310,5 @@
   // A focus session that outlives a closed PrepNucleus picks its heartbeat back up on the next open.
   function bind(h) { H = h; if (focusOn() && !P.focusT) P.focusT = G.setInterval(focusTick, 60e3); if (G.PREP_FOCUS) G.PREP_FOCUS.bind(h); }
 
-  G.PREP_PLAY = { act: act, back: back, leave: leave, open: open, bind: bind, homeHtml: function (h) { bind(h); return homeHtml(h); }, homeMounted: homeMounted, freezeRow: freezeRow, mnHtml: mnHtml, noteAnswer: noteAnswer, _pure: PURE, _p: P };
+  G.PREP_PLAY = { act: act, micHtml: micHtml, back: back, leave: leave, open: open, bind: bind, homeHtml: function (h) { bind(h); return homeHtml(h); }, homeMounted: homeMounted, freezeRow: freezeRow, mnHtml: mnHtml, noteAnswer: noteAnswer, _pure: PURE, _p: P };
 })(typeof window !== "undefined" ? window : this);

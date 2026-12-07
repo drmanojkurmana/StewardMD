@@ -303,6 +303,34 @@ try {
   await ev(`PREP.back(); return 1;`);
   ok(await until(`return !PREP.isOpen() && !document.getElementById("smdPrep");`, 3000), "back() on home closes PrepNucleus");
 
+  // ---- Custom module: topics inside a picked subject (owner 2026-12-07)
+  await ev(`PREP.close(); PREP.open(); return 1;`);
+  await until(`return !!document.querySelector("#smdPrep [data-act=custom]");`, 5000);
+  await click("#smdPrep [data-act=custom]");
+  await until(`return !!document.querySelector("#smdPrep [data-act=cmsub]");`, 5000);
+  await click("#smdPrep [data-act=cmsub]");
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-cm-th");`, 5000), "custom module: a picked subject shows its Topics row");
+  await click("#smdPrep .pn-cm-th");
+  ok(await until(`return document.querySelectorAll("#smdPrep [data-act=cmtop]").length > 0;`, 5000), "custom module: the row opens to the subject's topics");
+  await click("#smdPrep [data-act=cmtop]");
+  const cmT = JSON.parse(await ev(`var th=document.querySelector("#smdPrep .pn-cm-th"); return JSON.stringify({ head: th.textContent, on: document.querySelectorAll("#smdPrep [data-act=cmtop].on").length, all: document.querySelector("#smdPrep [data-act=cmtall]").getAttribute("aria-pressed") });`));
+  ok(/1 of \d+ topics/.test(cmT.head) && cmT.on === 1 && cmT.all === "false", "custom module: one topic picked, All topics off: " + JSON.stringify(cmT));
+  await click("#smdPrep [data-act=cmtall]");
+  ok(await until(`return /All \\d+ topics/.test(document.querySelector("#smdPrep .pn-cm-th").textContent);`, 3000), "custom module: All topics clears the pick");
+  if (process.env.SHOTS) await shot("custom-topics");
+
+  // ---- Voice on any practice set (owner 2026-12-07): a mic in the question bar starts Voice mode on this set
+  await ev(`PREP.close(); PREP.open(); return 1;`);
+  await until(`return !!document.querySelector("#smdPrep .pn-home, #smdPrep .pn-body");`, 5000);
+  await ev(`PREP._host.run([{ id: "vt-1", q: "Which nerve supplies the deltoid?", o: ["Axillary", "Radial", "Musculocutaneous", "Ulnar"], a: 0, exp: "The axillary nerve." }, { id: "vt-2", q: "Second?", o: ["a", "b", "c", "d"], a: 1 }], "study", "Voice check"); return 1;`);
+  ok(await until(`return !!document.querySelector("#smdPrep [data-act=v-voicehere]");`, 5000), "voice: every practice question has a mic in its bar");
+  await click("#smdPrep [data-act=v-voicehere]");
+  ok(await until(`return !!document.querySelector("#smdPrep #pvVoice") && !document.querySelector("#smdPrep [data-act=v-voicehere]");`, 5000), "voice: the mic starts Voice mode on this set (voice bar shown, mic gone)");
+  if (process.env.SHOTS) await shot("voice-here");
+  await ev(`PREP._host.run([{ id: "vt-3", q: "Timed?", o: ["a", "b", "c", "d"], a: 0 }], "exam", "Timed check"); return 1;`);
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-q") && !document.querySelector("#smdPrep [data-act=v-voicehere]") && !document.querySelector("#smdPrep #pvVoice");`, 5000), "voice: no mic in a timed test, and the earlier voice session did not follow into it");
+  await ev(`PREP.close(); return 1;`);
+
   // ---- screenshots only: custom module, bookmarks, downloads, My stats
   if (process.env.SHOTS) {
     for (const [act, name] of [["custom", "custom"], ["bookmarks", "bookmarks"], ["downloads", "downloads"], ["a-stats", "stats"]]) {
