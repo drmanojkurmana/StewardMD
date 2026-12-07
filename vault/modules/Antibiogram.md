@@ -345,3 +345,15 @@ beside the exports with a way back, plain drug names, and the redesign flag off)
 Census and extraction log: `vault/handoff/2026-09-26-antibiogram-rebuild.md`. Pending items in
 [[Roadmap]]: remaining institutional PDFs, older ICMR editions at stratum level, regional-centre tables,
 a yearly re-check of the census URLs.
+
+## Drug sheet and Spectrum redesign (2026-12-07, owner)
+- Drug sheet: serif title + class, a coverage dial (`spectrumDial()`, one segment per organism column, family colour on the rim,
+  gaps sit lower), the clinical note in italic serif, the spectrum by family set as text (covered bold, variable amber,
+  gaps struck through; each name opens the organism notes), one "Open X in the drug database" row per real drug
+  ("Penicillin G / V" gives G and V, a lone letter borrows the stem). Done button removed (the X closes it).
+- Spectrum home keeps the same scrollable table: large serif title, text tabs, underline search, family filters as text,
+  printed dot matrix (solid dot reliable, half dot variable, small red cross not active, as the owner asked on 2026-10-16).
+  The duplicate pill button on each row is gone (it opened the same sheet).
+- Blue Smoke theme on the screen only (#101820 #2D3E50 #7C8EA3 #D8E1EA #F7FAFC), light and dark; coverage colours are
+  muted leaf green / amber / brick red (owner rejected the bright mint). The rules are `html #abgOverlay.abg-pro.abg:not(#_)`
+  because appearance.css paints its glass with `html[data-appearance] #abgOverlay:not(#_)`; anything weaker loses.

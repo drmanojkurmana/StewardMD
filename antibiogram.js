@@ -13,6 +13,13 @@
 (function () {
   "use strict";
 
+  // Drawn status marks (one stroke weight) in place of the old text glyphs.
+  var ABG_SVG = {
+    on: '<svg class="abg-mk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    part: '<svg class="abg-mk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 2.8a5.2 5.2 0 0 1 0 10.4z" fill="currentColor"/></svg>',
+    no: '<svg class="abg-mk" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    chev: '<svg class="abg-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
   function abIco(n){ return (window.ICONS && ICONS.get) ? ICONS.get(n) : ""; }
 
   /* ─────────────────────────  COVERAGE DATA  ─────────────────────────
@@ -652,6 +659,22 @@
     }
   }
 
+  function spectrumDial(cov) {
+    var R = 92, r = 72, c0 = 100, gap = 0.07, a = -Math.PI / 2, per = (Math.PI * 2 - gap * GROUPS.length) / COLS.length, out = "", i = 0;
+    function pt(rad, ang) { return (c0 + rad * Math.cos(ang)).toFixed(1) + "," + (c0 + rad * Math.sin(ang)).toFixed(1); }
+    GROUPS.forEach(function (g) {
+      var a0 = a;
+      g.cols.forEach(function (c) {
+        var st = cov[c.id] || 0, k = st === 2 ? "on" : st === 1 ? "part" : "no", ro = st === 0 ? R - 10 : R, a1 = a + per - 0.03;
+        out += '<path class="' + k + '" style="--i:' + (i++) + '" d="M' + pt(ro, a) + " A" + ro + " " + ro + " 0 0 1 " + pt(ro, a1) + " L" + pt(r, a1) + " A" + r + " " + r + " 0 0 0 " + pt(r, a) + 'Z"/>';
+        a += per;
+      });
+      out += '<path class="rim g-' + g.id + '" d="M' + pt(R + 6, a0) + " A" + (R + 6) + " " + (R + 6) + " 0 0 1 " + pt(R + 6, a - 0.03) + '"/>';
+      a += gap;
+    });
+    return '<svg viewBox="0 0 200 200" aria-hidden="true">' + out + "</svg>";
+  }
+
   /* ─────────────── ANTIBIOTIC COVERAGE & DRUG DB MODAL ─────────────── */
   function showDrugModal(drugIndexOrName) {
     if (!root) return;
@@ -674,85 +697,60 @@
     }
     if (!d) return;
 
-    var clean = cleanSingleDrugName(d.agent) || d.agent;
     var raw = String(d.agent).trim();
     var multiParts = [];
     if (raw.indexOf("/") !== -1) {
       multiParts = raw.split("/").map(function (p) { return p.trim(); }).filter(Boolean);
     }
 
-    var keys = Object.keys(d.cov || {});
-    var relOrgs = keys.filter(function (id) { return d.cov[id] === 2; });
-    var partOrgs = keys.filter(function (id) { return d.cov[id] === 1; });
+    // "Penicillin G / V" names two drugs; "V" alone means nothing on a button, so it borrows the stem ("Penicillin V").
+    if (multiParts.length > 1) {
+      var stem = multiParts[0].indexOf(" ") !== -1 ? multiParts[0].replace(/\s+\S+$/, "") : "";
+      multiParts = multiParts.map(function (p) { return (stem && /^[A-Z0-9]{1,2}$/.test(p)) ? stem + " " + p : p; });
+    }
+    var dbNames = multiParts.length > 1 ? multiParts : [d.agent];
+    var cov = d.cov || {}, nRel = 0, nPart = 0;
+    COLS.forEach(function (c) { if (cov[c.id] === 2) nRel++; else if (cov[c.id] === 1) nPart++; });
 
-    var h = '<div class="abg-dossier-card">' +
+    var h = '<div class="abg-dossier-card abg-ds">' +
       '<div class="abg-sheet-grabber"></div>' +
-      '<div class="abg-dossier-head g-drug">' +
-        '<div class="abg-dossier-meta">' +
-          '<span class="abg-dossier-badge">' + esc(d.cls) + '</span>' +
-          '<span class="abg-dossier-gram">Antibiotic</span>' +
-        '</div>' +
-        '<div class="abg-dossier-title">' + esc(d.agent) + '</div>' +
+      '<div class="abg-ds-head">' +
+        '<div class="abg-ds-title">' + esc(d.agent) + '</div>' +
+        '<div class="abg-ds-sub">' + esc(d.cls) + '</div>' +
         '<button class="abg-dossier-close" data-act="dismiss-drug-modal" aria-label="Close">' + abIco("close") + '</button>' +
       '</div>' +
-      '<div class="abg-dossier-body">';
+      '<div class="abg-dossier-body abg-ds-body">';
 
-    // Primary action: open the drug in the drug database
-    h += '<button class="abg-know-more-hero" data-act="open-abx-direct" data-agent="' + esc(clean) + '">' +
-      abIco("pills") + ' <span>Open ' + esc(clean) + ' in the drug database</span>' +
-    '</button>';
+    // Coverage dial: one segment per organism column, families separated by a gap and marked by their colour on the rim
+    h += '<div class="abg-ds-dial" role="img" aria-label="Reliably active against ' + nRel + ' of ' + COLS.length + ' organisms, variable for ' + nPart + '">' +
+      spectrumDial(cov) +
+      '<div class="abg-ds-ctr"><b>' + nRel + '<small>/' + COLS.length + '</small></b><span>reliably covered</span></div>' +
+    '</div>' +
+    '<div class="abg-ds-legend" aria-hidden="true"><span><i class="on"></i>Reliable</span><span><i class="part"></i>Variable' + (nPart ? ' (' + nPart + ')' : '') + '</span><span><i class="no"></i>Gap</span></div>';
 
-    if (multiParts.length > 1) {
-      h += '<div class="abg-multi-molecules">' +
-        '<span class="abg-multi-lbl">Open one drug in the drug database</span>' +
-        '<div class="abg-multi-btns">' +
-        multiParts.map(function (p) {
-          var cp = cleanSingleDrugName(p);
-          return '<button class="abg-multi-btn" data-act="open-abx-direct" data-agent="' + esc(cp || p) + '">' +
-            abIco("pills") + ' ' + esc(p) + '</button>';
-        }).join("") +
-        '</div></div>';
-    }
+    if (d.note) h += '<p class="abg-ds-note">' + esc(d.note) + '</p>';
 
-    if (d.note) {
-      h += '<div class="abg-dossier-section pearls">' +
-        '<div class="abg-dossier-sec-h">' + abIco("info") + ' Note</div>' +
-        '<div class="abg-dossier-sec-p">' + esc(d.note) + '</div>' +
-      '</div>';
-    }
+    // Spectrum by family, set as text: covered in weight, variable in amber, gaps struck through. Each name opens its notes.
+    h += '<div class="abg-ds-fams"><div class="abg-ds-h">Spectrum <span>Tap an organism for its notes</span></div><dl>';
+    GROUPS.forEach(function (g, gi) {
+      h += '<div style="--gi:' + gi + '"><dt class="g-' + g.id + '">' + esc(g.name) + '</dt><dd>' +
+        g.cols.map(function (c) {
+          var st = cov[c.id] || 0, k = st === 2 ? "on" : st === 1 ? "part" : "no";
+          var said = st === 2 ? "reliably active" : st === 1 ? "variable activity" : "not active";
+          return '<button class="abg-ds-o ' + k + '" data-act="dossier-open-org" data-org-id="' + esc(c.id) + '" aria-label="' + esc(c.label) + ', ' + said + '">' + esc(c.label) + '</button>';
+        }).join('<i class="abg-ds-sep" aria-hidden="true">·</i>') + '</dd></div>';
+    });
+    h += '</dl></div>';
 
-    // Organisms Covered Section
-    h += '<div class="abg-dossier-section">' +
-      '<div class="abg-dossier-sec-h">' + abIco("microbe") + ' Organisms covered</div>' +
-      '<div class="abg-dossier-sec-p" style="margin-bottom:8px">Tap an organism for its microbiology notes.</div>';
+    // Drug database: one row per real drug name
+    h += '<div class="abg-ds-db">' + dbNames.map(function (n) {
+      var cn = cleanSingleDrugName(n) || n;
+      return '<button class="abg-ds-row" data-act="open-abx-direct" data-agent="' + esc(cn) + '">' +
+        '<span>Open ' + esc(cn) + ' in the drug database</span>' + ABG_SVG.chev + '</button>';
+    }).join("") + '</div>';
 
-    if (relOrgs.length) {
-      h += '<div class="abg-cov-group-lbl"><b>Reliably active</b></div>' +
-        '<div class="abg-tags" style="margin-bottom:10px">' +
-        relOrgs.map(function (id) {
-          return '<em class="abg-tag-org rel" data-act="dossier-open-org" data-org-id="' + esc(id) + '" title="Microbiology notes">' +
-            '✓ ' + esc(colLabel(id)) + ' <i class="abg-tag-info">' + abIco("microbe") + '</i></em>';
-        }).join("") + '</div>';
-    }
-
-    if (partOrgs.length) {
-      h += '<div class="abg-cov-group-lbl"><b>Variable, inducible or partial activity</b></div>' +
-        '<div class="abg-tags">' +
-        partOrgs.map(function (id) {
-          return '<em class="abg-tag-org part" data-act="dossier-open-org" data-org-id="' + esc(id) + '" title="Microbiology notes">' +
-            '◐ ' + esc(colLabel(id)) + ' <i class="abg-tag-info">' + abIco("microbe") + '</i></em>';
-        }).join("") + '</div>';
-    }
-
-    if (!relOrgs.length && !partOrgs.length) {
-      h += '<span class="abg-note-sm">No coverage is defined for this antibiotic in the reference spectrum.</span>';
-    }
-    h += '</div>';
-
-    // Show it on the grid, or close
     h += '<div class="abg-dossier-actions">' +
       '<button class="abg-dossier-btn-isolate" data-act="isolate-drug-from-modal" data-drug-idx="' + di + '">Show on the grid</button>' +
-      '<button class="abg-dossier-btn-done" data-act="dismiss-drug-modal">Done</button>' +
     '</div>';
 
     h += '</div></div>';
@@ -1067,7 +1065,7 @@
         '<button class="abg-back" data-act="close" aria-label="Back">‹ Back</button>' +
         '<div class="abg-ttl-wrap">' +
           '<div class="abg-ttl">Antibiogram</div>' +
-          '<div class="abg-subttl">' + (pro() ? "Spectrum and susceptibility" : "Spectrum &amp; Susceptibility Guide") + '</div>' +
+          '<div class="abg-subttl">' + (pro() ? "Expected spectrum of activity, for teaching. Tap a drug, organism or cell." : "Spectrum &amp; Susceptibility Guide") + '</div>' +
         '</div>' +
         '<button class="abg-reset-btn" data-act="reset-all" title="Reset selections and filters">Reset</button>' +
       '</div>' +
@@ -1227,9 +1225,6 @@
           '<button class="abg-agent-btn" data-act="open-abx" data-agent="' + esc(d.agent) + '" title="Coverage of this antibiotic">' +
             esc(d.agent) +
           '</button>' +
-          '<button class="abg-drug-link-btn" data-act="open-abx" data-agent="' + esc(d.agent) + '" title="Open in the drug database" aria-label="Open ' + esc(d.agent) + ' in the drug database">' +
-            abIco("pills") + ' <span class="abg-link-arrow">↗</span>' +
-          '</button>' +
         '</div>' +
       '</td>';
       viewCols.forEach(function (c) {
@@ -1238,7 +1233,7 @@
         if (covSelType === "org" && covSel === c.id) hl = " col";
         if ((covSelType === "org" && covSel === c.id) || (covSelType === "drug" && covSel === i)) hl += " hit";
         var cls = st === 2 ? "on" : st === 1 ? "part" : "no";
-        var sym = st === 2 ? abIco("check") : st === 1 ? "◐" : "✕";
+        var sym = ABG_SVG[cls];
         h += '<td class="abg-cell ' + cls + hl + '" data-org-id="' + esc(c.id) + '"><i class="abg-cell-sym">' + sym + '</i></td>';
       });
       h += '</tr>';
@@ -1988,10 +1983,113 @@
       ".abg-pro .abg-cell-banner.part,body.dark .abg-pro .abg-cell-banner.part{background:var(--yellow-bg,#fdf2de);border-color:var(--yellow-line,#f0d49b);color:var(--yellow,#92620a)}",
       ".abg-pro .abg-cell-banner.no,body.dark .abg-pro .abg-cell-banner.no{background:var(--red-bg,#fbe7e9);border-color:var(--red-line,#efa9b1);color:var(--red,#ab1c2c)}",
       ".abg-pro .abg-toast{border-radius:10px;font:600 13px var(--f)}",
+      /* Drug sheet (2026-12-07, owner pick): reference-book type + coverage dial */
+      ".abg-pro .abg-ds{border-radius:20px 20px 0 0}",
+      ".abg-pro .abg-ds-head{position:relative;padding:8px 22px 14px;flex:none}",
+      ".abg-pro .abg-ds-head .abg-dossier-close{top:4px;right:14px;width:30px;height:30px}",
+      ".abg-ds-title{font:600 26px/1.12 'New York',ui-serif,Georgia,serif;letter-spacing:-.015em;color:var(--ink);padding-right:44px;text-wrap:balance}",
+      ".abg-ds-sub{font:500 14px/1.35 var(--f);color:var(--mut);margin-top:4px}",
+      ".abg-pro .abg-ds-body{padding:0 22px calc(20px + env(safe-area-inset-bottom))}",
+      ".abg-ds-dial{position:relative;width:220px;height:220px;margin:6px auto 0}.abg-ds-dial svg{width:100%;height:100%;overflow:visible}",
+      ".abg-ds-dial path{fill:var(--track);transform-origin:100px 100px;animation:abgDsSeg .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 18ms)}",
+      ".abg-ds-dial path.on{fill:var(--on-f,#1c7a4a)}.abg-ds-dial path.part{fill:var(--h3s,#d4a21a)}",
+      ".abg-ds-dial path.rim{fill:none;stroke:var(--gc,var(--line));stroke-width:2.5;stroke-linecap:round;animation:none;opacity:.85}",
+      ".abg-ds-ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}",
+      ".abg-ds-ctr b{font:600 50px/1 'New York',ui-serif,Georgia,serif;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}.abg-ds-ctr b small{font-size:20px;color:var(--mut);font-weight:500;letter-spacing:0}",
+      ".abg-ds-ctr span{font:500 12px var(--f);color:var(--mut);margin-top:6px}",
+      ".abg-ds-legend{display:flex;justify-content:center;gap:16px;font:500 12px var(--f);color:var(--mut);margin:8px 0 4px}",
+      ".abg-ds-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--on-f)}.abg-ds-legend i.part{background:var(--h3s)}.abg-ds-legend i.no{background:var(--track)}",
+      ".abg-ds-note{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);font:italic 400 16.5px/1.5 'New York',ui-serif,Georgia,serif;color:var(--ink);max-width:65ch}",
+      ".abg-ds-fams{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}",
+      ".abg-ds-h{font:600 13px var(--f);color:var(--ink);margin-bottom:4px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}.abg-ds-h span{font:500 12px var(--f);color:var(--mut)}",
+      ".abg-ds-fams dl{margin:0}.abg-ds-fams dl>div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);animation:abgDsIn .45s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--gi) * 45ms + 150ms)}",
+      ".abg-ds-fams dt,.abg-pro .abg-ds-fams dt{font:500 12px/1.35 var(--f);overflow-wrap:anywhere;color:var(--mut);background:none;padding-top:5px;display:flex;gap:7px}",
+      ".abg-ds-fams dt:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gc,var(--line));margin-top:5px;flex:none}",
+      ".abg-ds-fams dd{margin:0;font:400 15.5px/1.5 var(--f)}",
+      ".abg-ds-o{display:inline;border:0;background:none;padding:4px 0;margin:0;font:inherit;color:var(--ink);cursor:pointer;white-space:nowrap;border-radius:4px;-webkit-tap-highlight-color:transparent}",
+      ".abg-ds-o.on{font-weight:600}.abg-ds-o.part{color:var(--h3f,#664705);font-weight:500}.abg-ds-o.part:after{content:' (variable)';font-size:12px;font-weight:400}",
+      ".abg-ds-o.no{color:var(--mut);opacity:.75;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--no-f) 55%,transparent);text-decoration-thickness:1.5px}",
+      ".abg-ds-o:active{background:var(--track)}.abg-ds-sep{font-style:normal;color:var(--line);padding:0 6px}",
+      ".abg-ds-db{margin-top:18px;display:flex;flex-direction:column;gap:8px}",
+      ".abg-ds-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:var(--panel,#fff);font:600 15px var(--f);text-align:left;cursor:pointer;transition:transform .16s cubic-bezier(.16,1,.3,1)}",
+      ".abg-ds-row:active{transform:scale(.98)}.abg-chev{width:16px;height:16px;flex:none;opacity:.7}",
+      ".abg-pro .abg-ds .abg-dossier-actions{margin-top:8px}.abg-pro .abg-ds .abg-dossier-btn-isolate{min-height:50px;border-radius:12px;font:600 15px var(--f)}",
+      "@keyframes abgDsSeg{from{opacity:0;transform:scale(.86) rotate(-8deg)}}",
+      "@keyframes abgDsIn{from{opacity:0;transform:translateY(6px)}}",
+      "@media (prefers-reduced-motion:reduce){.abg-ds-dial path,.abg-ds-fams dl>div{animation:none}.abg-ds-row{transition:none}}",
+      /* Blue Smoke theme (owner 2026-12-07): #101820 #2D3E50 #7C8EA3 #D8E1EA #F7FAFC. Coverage green/amber/red keep their clinical meaning. */
+      "html #abgOverlay.abg-pro.abg:not(#_){--bg:#F7FAFC;--panel:#FFFFFF;--ink:#101820;--ink2:#2D3E50;--mut:#56687D;--line:#D8E1EA;--tl:#2D3E50;--tls:#E4EBF2;--track:#E9EEF3;--teal:#2D3E50;--on-f:#2E7650;--on-b:#E3EFE7;--h3s:#B98A2A;--h3f:#7A5A14;--h3b:#F5ECD7;--no-f:#B4413A;background:#F7FAFC!important;color:#101820}",
+      "html body.dark #abgOverlay.abg-pro.abg:not(#_){--bg:#101820;--panel:#16212C;--ink:#F7FAFC;--ink2:#D8E1EA;--mut:#93A3B6;--line:#2D3E50;--tl:#BCCBDB;--tls:#22303F;--track:#22303F;--teal:#BCCBDB;--on-f:#5E9A73;--on-b:#1C2E25;--h3s:#B8924A;--h3f:#D9B877;--h3b:#2E2618;--no-f:#C96A60;background:#101820!important;color:#F7FAFC;color-scheme:dark}",
+      "#abgOverlay.abg-pro .abg-top,#abgOverlay.abg-pro .abg-tabs,#abgOverlay.abg-pro .abg-search-box,#abgOverlay.abg-pro .abg-filter-pill,#abgOverlay.abg-pro .abg-note{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-top{background:var(--bg)!important;border-color:var(--line)!important;box-shadow:none!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-search-box,html #abgOverlay.abg-pro.abg:not(#_) .abg-filter-pill{background:var(--panel)!important;border-color:var(--line)!important;box-shadow:none!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-tabs{background:var(--track)!important;border-color:transparent!important;box-shadow:none!important}html #abgOverlay.abg-pro.abg:not(#_) .abg-tab.on{background:var(--panel)!important;color:var(--ink)!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-filter-pill.active{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}",
+      "#abgOverlay.abg-pro .abg-modal-sheet{background:rgba(16,24,32,.42)}body.dark #abgOverlay.abg-pro .abg-modal-sheet{background:rgba(0,0,0,.55)}",
+      "body.dark #abgOverlay.abg-pro .abg-dossier-card{box-shadow:0 -1px 0 #2D3E50,0 -16px 40px rgba(0,0,0,.5)}",
+      "#abgOverlay.abg-pro ::selection{background:#D8E1EA;color:#101820}",
+      /* Spectrum grid restyle (2026-12-07): same table and scrolling; no vertical rules, coverage drawn as tiles, serif drug names */
+      "#abgOverlay.abg-pro .abg-scroll{border:0;border-radius:14px;background:var(--panel);box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.12)}",
+      "#abgOverlay.abg-pro .abg-grid td,#abgOverlay.abg-pro .abg-grid th{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}",
+      "#abgOverlay.abg-pro .abg-rowh{border-right:1px solid var(--line);padding:9px 12px 9px 14px}",
+      "#abgOverlay.abg-pro .abg-cls{display:block;font:600 11px/1.3 var(--f);text-transform:none;letter-spacing:0;color:var(--mut);margin-bottom:2px}",
+      "#abgOverlay.abg-pro .abg-agent-btn{font:500 15px/1.25 'New York',ui-serif,Georgia,serif;letter-spacing:-.005em;color:var(--ink);text-align:left}",
+      "#abgOverlay.abg-pro .abg-corner{font:500 12px var(--f);color:var(--mut)}",
+      "#abgOverlay.abg-pro .abg-gh{font:600 11.5px var(--f);color:var(--ink2);border-top:0;box-shadow:inset 0 3px 0 var(--gc,var(--line))}",
+      "#abgOverlay.abg-pro .abg-ch-btn{font:600 10.5px/1.2 var(--f);color:var(--ink2)}",
+      "#abgOverlay.abg-pro .abg-cell,#abgOverlay.abg-pro .abg-cell.on,#abgOverlay.abg-pro .abg-cell.part,#abgOverlay.abg-pro .abg-cell.no{background:transparent;padding:4px 3px;height:40px}",
+      "#abgOverlay.abg-pro .abg-cell .abg-cell-sym{display:grid;place-items:center;width:34px;height:26px;margin:0 auto;border-radius:7px;transition:transform .18s cubic-bezier(.16,1,.3,1)}",
+      "#abgOverlay.abg-pro .abg-cell.on .abg-cell-sym{background:var(--on-f);color:var(--panel,#fff)}#abgOverlay.abg-pro .abg-cell.on .abg-mk{width:13px;height:13px}",
+      "#abgOverlay.abg-pro .abg-cell.part .abg-cell-sym{background:linear-gradient(to top,var(--h3s) 50%,var(--h3b) 50%)}#abgOverlay.abg-pro .abg-cell.part .abg-mk{display:none}",
+      "#abgOverlay.abg-pro .abg-cell.no .abg-cell-sym{color:var(--no-f)}#abgOverlay.abg-pro .abg-cell.no .abg-mk{width:11px;height:11px;opacity:.7}",
+      "#abgOverlay.abg-pro .abg-cell:active .abg-cell-sym{transform:scale(.88)}#abgOverlay.abg-pro .abg-cell:active{opacity:1}",
+      "#abgOverlay.abg-pro .abg-cell.hit .abg-cell-sym{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--tl)}#abgOverlay.abg-pro .abg-cell.hit{box-shadow:none}",
+      "#abgOverlay.abg-pro .abg-drow.sel .abg-rowh{background:color-mix(in srgb,var(--tl) 9%,var(--panel))}",
+      "#abgOverlay.abg-pro .abg-legend .sw{border-radius:3px}#abgOverlay.abg-pro .abg-legend .sw.on{background:var(--on-f)}#abgOverlay.abg-pro .abg-legend .sw.part{background:linear-gradient(to top,var(--h3s) 50%,var(--h3b) 50%)}",
+      "@media (prefers-reduced-motion:reduce){#abgOverlay.abg-pro .abg-cell .abg-cell-sym{transition:none}}",
+      /* Header redesign (2026-12-07): iOS large title in serif, text tabs, underline search, family filters as a text scale */
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:calc(6px + env(safe-area-inset-top)) 14px 4px;border-bottom:0!important}",
+      "#abgOverlay.abg-pro .abg-back,#abgOverlay.abg-pro .abg-reset-btn{font:500 16px var(--f);color:var(--ink2);min-width:0;padding:8px 4px}",
+      "#abgOverlay.abg-pro .abg-ttl-wrap{grid-row:2;grid-column:1/-1;text-align:left;padding:6px 6px 0}",
+      "#abgOverlay.abg-pro .abg-ttl{font:600 34px/1.05 'New York',ui-serif,Georgia,serif;letter-spacing:-.02em;color:var(--ink)}",
+      "#abgOverlay.abg-pro .abg-subttl{font:400 14px/1.4 var(--f);color:var(--mut);margin-top:6px;max-width:34ch}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-tabs{display:flex;justify-content:flex-start;gap:24px;margin:10px 0 0;padding:0 20px;background:var(--bg)!important;border-radius:0;border-bottom:1px solid var(--line)!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-tab,html #abgOverlay.abg-pro.abg:not(#_) .abg-tab.on{flex:none;background:none!important;box-shadow:none!important;border-radius:0;padding:12px 0 11px;min-height:0;font:500 15px var(--f);color:var(--mut)!important;transition:color .2s}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-tab.on{color:var(--ink)!important;font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)!important}",
+      "#abgOverlay.abg-pro .abg-body{padding-top:4px}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-search-box{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0;padding:12px 2px 10px;box-shadow:none!important}",
+      "#abgOverlay.abg-pro .abg-search-box:focus-within{border-bottom-color:var(--ink)!important}#abgOverlay.abg-pro .abg-search-input{font:400 16px var(--f);color:var(--ink)}#abgOverlay.abg-pro .abg-search-input::placeholder{color:var(--mut)}",
+      "#abgOverlay.abg-pro .abg-filter-pills{gap:20px;padding:12px 2px 2px}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-filter-pill,html #abgOverlay.abg-pro.abg:not(#_) .abg-filter-pill.active{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:4px 0 6px;min-height:0;font:500 14px var(--f);color:var(--mut)!important;gap:6px}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-filter-pill.active{color:var(--ink)!important;font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)!important}",
+      "#abgOverlay.abg-pro .abg-filter-pill .abg-dot{width:6px;height:6px}",
+      "#abgOverlay.abg-pro .abg-note{display:none}",
+      /* Grid cells as a printed dot matrix: filled dot = reliable, half dot = variable, small red cross = not active (owner 2026-10-16) */
+      "#abgOverlay.abg-pro .abg-scroll{margin-top:14px;border-radius:0;box-shadow:none;background:none;border-top:1px solid var(--ink)}",
+      "#abgOverlay.abg-pro .abg-grid{background:none}#abgOverlay.abg-pro .abg-rowh,#abgOverlay.abg-pro .abg-ch,#abgOverlay.abg-pro .abg-gh,#abgOverlay.abg-pro .abg-corner{background:var(--bg)!important}",
+      "#abgOverlay.abg-pro .abg-rowh{border-right:0!important}",
+      "#abgOverlay.abg-pro .abg-gh{box-shadow:none;text-align:left;font:600 11px var(--f);color:var(--ink2);padding:10px 8px 4px}",
+      "#abgOverlay.abg-pro .abg-gh:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gc,var(--line));margin-right:6px;vertical-align:1px}",
+      "#abgOverlay.abg-pro .abg-ch{border-bottom:1px solid var(--ink)!important}",
+      "#abgOverlay.abg-pro .abg-cell .abg-cell-sym,#abgOverlay.abg-pro .abg-cell.on .abg-cell-sym{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto;background:none}",
+      "#abgOverlay.abg-pro .abg-cell.on .abg-cell-sym{background:var(--on-f)}#abgOverlay.abg-pro .abg-cell.on .abg-mk{display:none}",
+      "#abgOverlay.abg-pro .abg-cell.part .abg-cell-sym{background:linear-gradient(90deg,var(--h3s) 50%,transparent 50%);box-shadow:inset 0 0 0 1.75px var(--h3s)}",
+      "#abgOverlay.abg-pro .abg-cell.no .abg-cell-sym{width:auto;height:auto;border-radius:0;display:grid;place-items:center}#abgOverlay.abg-pro .abg-cell.no .abg-mk{width:10px;height:10px;opacity:.65}",
+      "#abgOverlay.abg-pro .abg-cell.hit .abg-cell-sym{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--ink)}#abgOverlay.abg-pro .abg-cell.part.hit .abg-cell-sym{box-shadow:inset 0 0 0 1.75px var(--h3s),0 0 0 3px var(--bg),0 0 0 4.5px var(--ink)}",
+      "#abgOverlay.abg-pro .abg-cell{height:44px}#abgOverlay.abg-pro .abg-cell:active .abg-cell-sym{transform:scale(.8)}",
+      "#abgOverlay.abg-pro .abg-legend .sw{border-radius:50%;width:10px;height:10px}#abgOverlay.abg-pro .abg-legend .sw.part{background:linear-gradient(90deg,var(--h3s) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--h3s)}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-ttl-wrap,html #abgOverlay.abg-pro.abg:not(#_) .abg-ttl,html #abgOverlay.abg-pro.abg:not(#_) .abg-subttl{text-align:left!important;justify-self:stretch;align-items:flex-start}",
+      "html #abgOverlay.abg-pro.abg:not(#_){background-image:none!important}html #abgOverlay.abg-pro.abg:not(#_) .abg-top{box-shadow:none!important;background-image:none!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-tab,html #abgOverlay.abg-pro.abg:not(#_) .abg-tab.on{border:0!important;outline:0}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-scroll{border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      "html #abgOverlay.abg-pro.abg:not(#_) .abg-grid td,html #abgOverlay.abg-pro.abg:not(#_) .abg-grid th{background:var(--bg)!important}",
+      /* Grid: drawn marks in the cells */
+      ".abg-pro .abg-corner,.abg.abg-pro .abg-band-h{vertical-align:bottom;padding-bottom:9px}.abg-pro .abg-drow .abg-rowh{transition:background .2s}.abg-pro .abg-agent-btn{text-wrap:pretty}",
+      ".abg-cell-sym .abg-mk{width:15px;height:15px;vertical-align:middle}.abg-pro .abg-cell.no .abg-mk{width:13px;height:13px}",
       /* The app-wide appearance styles (appearance.css, data-appearance) turn every tab into its own glass
          tile. In the redesign the tabs are one segmented control: only the selected segment is raised. */
-      "html[data-appearance] #abgOverlay.abg-pro:not(#_) .abg-tab:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
-      "html[data-appearance] #abgOverlay.abg-pro:not(#_) .abg-note{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}"
+      "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-tab:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
+      "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-note{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}"
     ].join("") + (window.ABG_V2 ? window.ABG_V2.css : "");
     (document.head || document.documentElement).appendChild(s);
   }
