@@ -399,6 +399,7 @@
       "</div>", is.err ? "#imErr" : null);
     var r = host.root(); if (!r) return;
     ON(r.querySelector("#imText"), "input", function () { is.text = r.querySelector("#imText").value; });
+    ON(r.querySelector("#imText"), "paste", function () { G.setTimeout(function () { var ta = r.querySelector("#imText"); if (ta && ta.value.trim()) takeReply(host, ta.value); }, 0); });
     ON(r.querySelector("#imTitle"), "input", function () { is.title = r.querySelector("#imTitle").value; });
     ON(r.querySelector("#imSub"), "input", function () { is.gen.subject = r.querySelector("#imSub").value; });
     ON(r.querySelector("#imTop"), "input", function () { is.gen.topic = r.querySelector("#imTop").value; });
@@ -534,23 +535,25 @@
     }).then(function () { D.changed(it.deckId); host.toast("Answer key changed to " + "ABCDEFGH".charAt(k) + "."); }, function () { host.toast("The change could not be saved on this phone."); });
   }
   /* Paste the reply in one tap (owner 2026-12-07): native clipboard, else the Clipboard API (iOS shows its Paste
-     bubble), else the box gets focus so a long-press pastes. Then the reply is read straight away. */
+     bubble), else the box gets focus. Whatever arrives, by button or by a paste into the box, becomes the module at once. */
+  function takeReply(host, t) {
+    t = String(t || "");
+    if (!t.trim()) return host.toast("The clipboard is empty. Copy the reply in ChatGPT or Gemini first.");
+    var ta = host.root() && host.root().querySelector("#imText");
+    if (ta) ta.value = t;
+    is.text = t; readJson(host);
+    if (is.mode !== "owner" && is.parsed && is.parsed.items.length && !is.err) make(host);
+  }
   function pasteReply(host) {
     var N = capClip(), P = null;
     try { P = N && N.read ? N.read().then(function (r) { return r && r.value; }) : G.navigator.clipboard && G.navigator.clipboard.readText ? G.navigator.clipboard.readText() : null; } catch (e) { P = null; }
     function manual() {
       var ta = host.root() && host.root().querySelector("#imText");
       if (ta) ta.focus();
-      host.toast("Press and hold in the box, then tap Paste.");
+      host.toast("Tap the box and choose Paste. The module is made as soon as the reply lands.");
     }
     if (!P) return manual();
-    P.then(function (t) {
-      t = String(t || "");
-      if (!t.trim()) return host.toast("The clipboard is empty. Copy the reply in ChatGPT or Gemini first.");
-      var ta = host.root() && host.root().querySelector("#imText");
-      if (ta) ta.value = t;
-      is.text = t; readJson(host);
-    }, manual);
+    P.then(function (t) { takeReply(host, t); }, manual);
   }
   function act(a, el, host) {
     if (a === "g-imp") return open(host, "student");

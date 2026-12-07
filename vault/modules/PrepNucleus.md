@@ -2452,3 +2452,7 @@ user's PREP_ARENA_DB rows: `prep_sync` (sha256("prep-sync|"+uid)), `prep_decks`/
 `arena_players`) by `uidHash(uid)`. Before this, a deleted account's PrepNucleus data stayed on the server. Each
 statement runs alone so a missing table does not stop the rest. A new per-user table must be added there too.
 Test: `test/account-purge-prep.test.mjs` (real schema + migrations, another user's rows stay).
+
+### Paste the reply = instant module (2026-12-07)
+- `takeReply` in `prep-import.js`: whatever the Paste button reads (native `@capacitor/clipboard`, else `navigator.clipboard.readText`), or whatever is pasted into the box, is parsed and saved as the module at once (student mode). No "Read" or "Make" tap.
+- The native clipboard plugin is NOT in the store binaries yet (not in `ios/App/CapApp-SPM/Package.swift`). Until a store build with `cap sync`, iOS relies on WebKit's Paste bubble and Android WebView refuses `readText`, so the fallback focuses the box and builds on paste.
