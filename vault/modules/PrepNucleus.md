@@ -2415,3 +2415,14 @@ coupon based access (coupon created in admin)".
   410 / 413 stay on the phone only. Migration `prep-arena-worker/migrations/0009_prep_decks_imported.sql` (additive)
   MUST be applied to `prep-arena-db` before the route deploys: the route reads `gone`. Other phones get the module from
   Your decks (`restore()`). Generated decks are not counted. Tests: `test/prep-decks.test.mjs` imported-budget case.
+- **Round 2 (owner 2026-12-07, items 2/4/5/6):** (2) Fix the answer key on your own copy: under the explanation of any
+  own-deck question (`prep.js` calls `PREP_IMPORT.fixHtml(it, L)` when `own`), "Answer key wrong? Fix it on your copy"
+  opens option chips; `setKey` saves `a` (first original kept in `a0`, shown as "You changed the key from A to B") to
+  IndexedDB, bumps the manifest and `changed()`, so it syncs with the deck. (4) `PREP_DECKS.autoSync(force)`: restore
+  then push, 4 s after PrepNucleus loads, on `PREP_ACCT.onChange` and on coming back to the app (at most every 10 min);
+  Your decks refreshes through `onRestore`. (5) `PREP_DECKS.where(id)` from `smd_prep_deck_bk.st`: "In your account",
+  "On this phone only" (pushed out, or over 500 questions), "Syncs next month" (429) in each Your decks row; the import
+  screen toasts the last two 6 s after saving. (6) "Paste the reply" reads the clipboard in one tap (native
+  `@capacitor/clipboard` when the build has it, else `navigator.clipboard.readText`, else focus + "press and hold") and
+  reads the reply at once. `@capacitor/clipboard ^8.0.1` is in package.json: it needs cap sync + a store build; until
+  then copy and paste use the WebView paths. Test: `test/prep-decks.test.mjs` "imported module: syncs to a second phone".

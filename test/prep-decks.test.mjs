@@ -258,3 +258,29 @@ test("backup keeps a MaiK module grounding text and page range; restore brings t
   assert.equal(p2.ground, undefined);
   assert.equal(DKP.fromPayload(JSON.parse(JSON.stringify(p2))).src, null);
 });
+
+test("imported module: syncs to a second phone with autoSync, a fixed answer key travels, badges say where each deck lives", async () => {
+  const env = { PREP_ARENA_DB: d1() }, id = "imp_" + "7".repeat(12);
+  const A = phone({ env, idb: fakeIndexedDB() });
+  await makeDeck(A.DK, id);
+  await settle(200);
+  assert.ok(A.calls.includes("PUT " + id), "an imported deck is backed up: " + A.calls.join(","));
+  assert.equal(A.DK.where(id), "acct");
+  // The student fixes the key on phone A (prep-import.js setKey): a0 keeps the original.
+  const it = J(await A.DK.items(id)).find((x) => x.id === "q_1");
+  it.a0 = it.a; it.a = 3;
+  await A.DK.putItems([it]); await A.DK.putDeck(J(await A.DK.getDeck(id))); A.DK.changed(id);
+  await settle(200);
+  const B = phone({ env, idb: fakeIndexedDB(), files: new Map() });
+  const r = J(await B.DK.autoSync(true));
+  assert.equal(r.restored.account, 1, "phone B gets it without opening Your decks");
+  const got = J(await B.DK.items(id)).find((x) => x.id === "q_1");
+  assert.deepEqual([got.a, got.a0], [3, 1], "the corrected key came with it");
+  assert.equal(B.DK.where(id), "acct");
+  assert.equal(J(await B.DK.autoSync(false)), null, "at most every 10 minutes unless forced");
+  // Another phone pushes it out of the account: phone A keeps the deck and its badge turns phone-only.
+  env.PREP_ARENA_DB.db.prepare("UPDATE prep_decks SET gone = 1 WHERE id = ?").run(id);
+  await A.DK.backup.push([]);
+  assert.equal(A.DK.where(id), "phone");
+  assert.equal((await A.DK.listDecks()).length, 1, "never off a phone");
+});

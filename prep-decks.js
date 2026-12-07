@@ -359,6 +359,11 @@
     if (!u || !u.getIdToken) return Promise.resolve({ ok: false, err: "signed-out" });
     var bk = readLS(BK_KEY, {}), mine = bk.uid === u.uid ? bk : { uid: u.uid, at: {} };
     return listing(u).then(function (L) {
+      // Where each deck lives (Your decks badge): an imported deck another phone pushed out of the account is now phone-only.
+      var live = {}; L.decks.forEach(function (d) { live[d.id] = 1; });
+      mine.st = mine.st || {};
+      Object.keys(mine.st).forEach(function (id) { if (mine.st[id] === "acct" && /^imp_/.test(id) && !live[id]) mine.st[id] = "phone"; });
+      L.decks.forEach(function (d) { mine.st[d.id] = "acct"; });
       return (ids ? Promise.resolve(ids) : all("prep-decks").then(function (list) { return list.map(function (m) { return m.id; }); })).then(function (list) {
         var sent = 0, full = false;
         return list.reduce(function (p, id) {
@@ -371,15 +376,15 @@
               return seal(L.key, backupPayload(b.m, b.items, b.cards, b.facts, b.src && b.src.sents, scrubFn(), b.src && b.src.ground)).then(function (text) {
                 return req(u, "PUT", id, text, imp ? { "X-Prep-Count": String(n), "X-Prep-Created": String(b.m.created || stamp) } : null);
               }).then(function (r) {
-                if (r.ok) { mine.at[id] = stamp; sent++; return; }
+                if (r.ok) { mine.at[id] = stamp; mine.st[id] = "acct"; sent++; return; }
                 // An imported deck the account will not hold (pushed out, older than what it holds, too big) stays on
                 // this phone only: stamp it so it is not sent again. Over this month's budget: try again next time.
-                if (imp && (r.status === 410 || r.status === 409 || r.status === 413)) mine.at[id] = stamp;
-                if (imp && r.status === 429) full = true;
+                if (imp && (r.status === 410 || r.status === 409 || r.status === 413)) { mine.at[id] = stamp; mine.st[id] = "phone"; }
+                if (imp && r.status === 429) { full = true; mine.st[id] = "wait"; }
               });
             });
           });
-        }, Promise.resolve()).then(function () { writeLS(BK_KEY, mine); return { ok: true, sent: sent, full: full }; });
+        }, Promise.resolve()).then(function () { writeLS(BK_KEY, mine); return { ok: true, sent: sent, full: full, st: mine.st }; });
       });
     }).then(null, function (e) { return { ok: false, err: (e && e.message) || "error" }; });
   }
@@ -438,6 +443,21 @@
     return deleteLocal(id).then(function (r) { unmirror(id); removeRemote(id); return r; });
   }
 
+  /* Where a deck lives for the signed-in user: "acct" (in the account), "phone" (this phone only), "wait" (over this
+     month's imported budget, tries again), or null (signed out, or not backed up yet). */
+  function where(id) { var u = user(), bk = readLS(BK_KEY, {}); return u && bk.uid === u.uid && bk.st ? bk.st[id] || null : null; }
+  /* Sync on app open, sign-in and coming back to the app (at most every 10 minutes): decks from the account come down,
+     decks made here go up. Owner 2026-12-07: a module imported on one phone shows on the others without a visit to
+     Your decks. Quiet: no toast, errors stay in the result. */
+  var autoAt = 0;
+  function autoSync(force) {
+    if (!user() || (!force && Date.now() - autoAt < 600000)) return Promise.resolve(null);
+    autoAt = Date.now();
+    return restore().then(function (r) { return push().then(function (p) { if (r.files + r.account) notify(); return { restored: r, pushed: p }; }); });
+  }
+  var subs = [];
+  function notify() { subs.forEach(function (f) { try { f(); } catch (e) {} }); }
+
   var API = {
     _pure: PURE, sha256: sha256, sha12: sha12, newManifest: newManifest, topicsFor: topicsFor, questionCount: questionCount, LABEL: LABEL,
     getDeck: function (id) { return get("prep-decks", id); },
@@ -454,7 +474,8 @@
     imgs: function (id) { return byDeck("prep-imgs", id); },
     putImgs: function (recs) { return putMany("prep-imgs", recs); },
     delImgs: function (ids) { return delMany("prep-imgs", ids); },
-    deleteDeck: deleteDeck, restore: restore, changed: changed, whole: whole, importDeck: importDeck,
+    deleteDeck: deleteDeck, restore: restore, changed: changed, whole: whole, importDeck: importDeck, where: where, autoSync: autoSync,
+    onRestore: function (fn) { subs.push(fn); },
     backup: { push: push, remove: removeRemote, mirror: mirror },
     // false only where IndexedDB does not exist at all (decks then last until the app closes).
     durable: function () { return !noIdb; },
@@ -462,4 +483,9 @@
     persistent: function () { return open().then(function (db) { return !!db; }, function () { return false; }); }
   };
   G.PREP_DECKS = API;
+  if (G.document && G.document.addEventListener && G.setTimeout) {
+    G.setTimeout(function () { autoSync(true); }, 4000);   // after the first paint, never in its way
+    G.document.addEventListener("visibilitychange", function () { if (G.document.visibilityState === "visible") autoSync(false); });
+    try { if (G.PREP_ACCT && G.PREP_ACCT.onChange) G.PREP_ACCT.onChange(function () { autoSync(true); }); } catch (e) {}
+  }
 })(typeof window !== "undefined" ? window : this);

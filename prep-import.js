@@ -340,7 +340,11 @@
     if (p && p.then) p.then(null, function () {});
     return !!p;
   }
+  // @capacitor/clipboard (native, from the next store build): copy and paste with no WebView rules at all.
+  function capClip() { var C = G.Capacitor; return C && C.Plugins && C.Plugins.Clipboard && C.Plugins.Clipboard.write ? C.Plugins.Clipboard : null; }
   function copy(host, text, what) {
+    var N = capClip();
+    if (N) return N.write({ string: text }).then(function () { host.toast(what + " copied."); }, function () { if (execCopy(text)) host.toast(what + " copied."); else shareText(text, what); });
     if (execCopy(text)) return host.toast(what + " copied.");
     function share() { if (!shareText(text, what)) host.toast("Copy is blocked on this phone. Use Open ChatGPT."); }
     try { if (G.navigator.clipboard && G.navigator.clipboard.writeText) return G.navigator.clipboard.writeText(text).then(function () { host.toast(what + " copied."); }, share); } catch (e) {}
@@ -381,7 +385,8 @@
       '<p class="pn-mut pn-small">Paste the prompt into ChatGPT or Gemini and send. It answers with one code block: tap its copy button, come back here and paste. A downloadable .json file works too.</p>' +
       '<h2 class="pn-sec">2. Bring the reply back</h2>' +
       '<label class="pc-lbl" for="imText">Paste the reply</label><textarea id="imText" name="json" class="pc-in pc-ta" rows="5" placeholder="{ &quot;format&quot;: &quot;' + FORMAT + '&quot; ... }">' + esc(is.text) + "</textarea>" +
-      '<button type="button" class="pn-btn" data-act="g-imp-read"' + (is.busy ? " disabled" : "") + ">Read the pasted reply</button>" +
+      '<div class="pn-wrap"><button type="button" class="pn-btn pri" data-act="g-imp-paste"' + (is.busy ? " disabled" : "") + ">Paste the reply</button>" +
+      '<button type="button" class="pn-btn" data-act="g-imp-read"' + (is.busy ? " disabled" : "") + ">Read what is in the box</button></div>" +
       '<button type="button" class="pc-drop" data-act="g-imp-pick"' + (is.busy ? " disabled" : "") + '><span class="pn-ic sm" style="--h:174" aria-hidden="true">' + host.ico("dl") + "</span><span><b>" + (is.src ? esc(is.src) : "Or choose a file") + "</b><small>The .json or .txt file ChatGPT or Gemini gave you, or a PDF in the INI-SS recall layout</small></span></button>" +
       '<input type="file" id="imFile" accept="application/pdf,.pdf,application/json,.json,.txt,text/plain" hidden aria-hidden="true" tabindex="-1">' +
       '<p class="pn-mut pn-small">Already have the questions in a PDF? <button type="button" class="pn-link" data-act="g-imp-copyp">Copy the convert prompt</button> and give it to ChatGPT or Gemini with the PDF.</p>' +
@@ -478,6 +483,12 @@
     D.putItems(items).then(function () { return D.putDeck(m); }).then(function () {
       D.changed(id); is.busy = ""; is.done = { id: id, n: items.length }; is.parsed = null; is.src = "";
       if (onTop(host)) host.rerender(); host.toast(items.length + " questions saved.");
+      // Say where it ended up once the backup has run (debounced in changed()).
+      if (D.where) G.setTimeout(function () {
+        var w = D.where(id);
+        if (w === "wait") host.toast("Saved on this phone. This month's 500 synced imported questions are used; it syncs next month.");
+        else if (w === "phone") host.toast("Saved on this phone only: over 500 questions is too big for the account.");
+      }, 6000);
     }, function () { fail(host, "The questions could not be saved on this phone."); });
   }
   function addOwner(host) {
@@ -497,9 +508,55 @@
     if (!clean(is.gen.topic) && !clean(is.gen.subject)) { host.toast("Type a subject or a topic first."); return null; }
     return promptFor(is.gen);
   }
+  /* Fix the answer key on your own copy (owner 2026-12-07): ChatGPT and Gemini get keys wrong. Shown under the
+     explanation of a question from your own deck (prep.js runner); the change is saved on this phone and syncs with
+     the deck backup. keyIt is the question on screen (set on every paint). */
+  var keyIt = null, keyOpen = "";
+  function fixHtml(it, L) {
+    if (!it || !it.deckId || !it.o) return "";
+    keyIt = it;
+    var was = it.a0 != null && it.a0 !== it.a ? '<p class="pn-mut pn-small">You changed the key from ' + L[it.a0] + " to " + L[it.a] + ". The explanation was written for " + L[it.a0] + ".</p>" : "";
+    if (keyOpen !== it.id) return was + '<button type="button" class="pn-link" data-act="g-imp-key">Answer key wrong? Fix it on your copy</button>';
+    return was + '<div class="pn-mtag" role="group" aria-label="Choose the right answer"><span class="pn-mut pn-small">The right answer is</span><div class="pn-wrap">' +
+      it.o.map(function (o, k) { return '<button type="button" class="pn-chip' + (k === it.a ? " on" : "") + '" aria-pressed="' + (k === it.a) + '" data-act="g-imp-keyset" data-v="' + k + '">' + L[k] + "</button>"; }).join("") + "</div></div>";
+  }
+  function setKey(host, k) {
+    var it = keyIt, D = DK(); keyOpen = "";
+    if (!it || !D || !(k >= 0 && k < it.o.length) || k === it.a) return host.rerender();
+    if (it.a0 == null) it.a0 = it.a;
+    it.a = k; host.rerender();
+    D.items(it.deckId).then(function (list) {
+      var rec = (list || []).filter(function (x) { return x.id === it.id; })[0];
+      if (!rec) throw new Error("gone");
+      if (rec.a0 == null) rec.a0 = rec.a;
+      rec.a = k;
+      return D.putItems([rec]).then(function () { return D.getDeck(it.deckId); }).then(function (m) { return m && D.putDeck(m); });
+    }).then(function () { D.changed(it.deckId); host.toast("Answer key changed to " + "ABCDEFGH".charAt(k) + "."); }, function () { host.toast("The change could not be saved on this phone."); });
+  }
+  /* Paste the reply in one tap (owner 2026-12-07): native clipboard, else the Clipboard API (iOS shows its Paste
+     bubble), else the box gets focus so a long-press pastes. Then the reply is read straight away. */
+  function pasteReply(host) {
+    var N = capClip(), P = null;
+    try { P = N && N.read ? N.read().then(function (r) { return r && r.value; }) : G.navigator.clipboard && G.navigator.clipboard.readText ? G.navigator.clipboard.readText() : null; } catch (e) { P = null; }
+    function manual() {
+      var ta = host.root() && host.root().querySelector("#imText");
+      if (ta) ta.focus();
+      host.toast("Press and hold in the box, then tap Paste.");
+    }
+    if (!P) return manual();
+    P.then(function (t) {
+      t = String(t || "");
+      if (!t.trim()) return host.toast("The clipboard is empty. Copy the reply in ChatGPT or Gemini first.");
+      var ta = host.root() && host.root().querySelector("#imText");
+      if (ta) ta.value = t;
+      is.text = t; readJson(host);
+    }, manual);
+  }
   function act(a, el, host) {
     if (a === "g-imp") return open(host, "student");
     if (a === "g-imp-owner") return open(host, "owner");
+    if (a === "g-imp-key") { keyOpen = keyIt ? keyIt.id : ""; return host.rerender(); }
+    if (a === "g-imp-keyset") return setKey(host, +(el && el.getAttribute("data-v")));
     if (!is) return;
     var v = el && el.getAttribute("data-v");
     if (a === "g-imp-exam") { is.gen.exam = v; return host.rerender(); }
@@ -511,9 +568,10 @@
     if (a === "g-imp-share") { var t3 = readGen(host); if (!t3) return; return shareText(t3, "Prompt") || copy(host, t3, "Prompt"); }
     if (a === "g-imp-copyp") return copy(host, prompt(), "Prompt");
     if (a === "g-imp-read") return readJson(host);
+    if (a === "g-imp-paste") return pasteReply(host);
     if (a === "g-imp-pick") { var f = host.root() && host.root().querySelector("#imFile"); if (f) { f.value = ""; f.click(); } return; }
     if (a === "g-imp-make") return make(host);
     if (a === "g-imp-add") return addOwner(host);
   }
-  G.PREP_IMPORT = { act: act, open: open, _pure: PURE, _state: function () { return is; } };
+  G.PREP_IMPORT = { act: act, open: open, fixHtml: fixHtml, _pure: PURE, _state: function () { return is; } };
 })(typeof window !== "undefined" ? window : this);
