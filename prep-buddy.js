@@ -236,7 +236,7 @@
   function place() {
     placeRaf = 0;
     if (!S.box) return;
-    var rt = S.host && S.host.root && S.host.root(), bar = rt && rt.querySelector(".pn-qw > .pn-fb + .pn-navrow"), lift = 0;
+    var rt = S.host && S.host.root && S.host.root(), bar = rt && (rt.querySelector("#pvVoice") || rt.querySelector(".pn-qw > .pn-fb + .pn-navrow")), lift = 0;   // Voice mode's dock first
     if (bar) {
       var r = bar.getBoundingClientRect(), z = (rt.offsetWidth ? rt.getBoundingClientRect().width / rt.offsetWidth : 1) || 1;
       if (r.height && r.bottom >= G.innerHeight - 4) lift = Math.max(0, Math.round((G.innerHeight - r.top) / z));
@@ -521,5 +521,5 @@
   D.addEventListener("scroll", placeSoon, true);
   G.addEventListener("resize", placeSoon);
 
-  G.PREP_BUDDY = { sync: sync, answered: answered, finished: finished, leave: leave, quickAsk: quickAsk, settingsHtml: settingsHtml, settingsAct: settingsAct, setLook: setLook, setEnergy: setEnergy, picker: function () { pickerBubble(hello(), false); }, _pure: PURE, _s: function () { return S; }, _beat: BEAT };
+  G.PREP_BUDDY = { sync: sync, place: placeSoon, answered: answered, finished: finished, leave: leave, quickAsk: quickAsk, settingsHtml: settingsHtml, settingsAct: settingsAct, setLook: setLook, setEnergy: setEnergy, picker: function () { pickerBubble(hello(), false); }, _pure: PURE, _s: function () { return S; }, _beat: BEAT };
 })(typeof window !== "undefined" ? window : this);
