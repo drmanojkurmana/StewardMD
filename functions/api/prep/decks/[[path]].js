@@ -100,7 +100,7 @@ export async function handle(request, env, path, now = Date.now()) {
           if (x.created_at > created) return json({ error: "older" }, 409);
           out.push(x.id); total -= x.n;
         }
-        for (const id of out) await db.prepare("UPDATE prep_decks SET blob = ?, size = 0, n = 0, gone = 1, updated_at = ? WHERE uh = ? AND id = ?").bind(new Uint8Array(0).buffer, now, uh, id).run();
+        for (const id of out) await db.prepare("UPDATE prep_decks SET blob = X'', size = 0, n = 0, gone = 1, updated_at = ? WHERE uh = ? AND id = ?").bind(now, uh, id).run();
         await db.prepare("INSERT INTO prep_deck_month (uh, ym, used) VALUES (?, ?, ?) ON CONFLICT(uh, ym) DO UPDATE SET used = used + excluded.used").bind(uh, ym(now), n).run();
       }
     }
@@ -111,8 +111,9 @@ export async function handle(request, env, path, now = Date.now()) {
   }
 
   if (method === "DELETE") {
-    await db.prepare("INSERT INTO prep_decks (uh, id, blob, size, updated_at, gone) VALUES (?, ?, ?, 0, ?, 2) ON CONFLICT(uh, id) DO UPDATE SET blob = excluded.blob, size = 0, n = 0, gone = 2, updated_at = excluded.updated_at")
-      .bind(uh, path, new Uint8Array(0).buffer, now).run();
+    // X'' in SQL: an empty blob bound as a value arrives as NULL on some drivers (NOT NULL column).
+    await db.prepare("INSERT INTO prep_decks (uh, id, blob, size, updated_at, gone) VALUES (?, ?, X'', 0, ?, 2) ON CONFLICT(uh, id) DO UPDATE SET blob = X'', size = 0, n = 0, gone = 2, updated_at = excluded.updated_at")
+      .bind(uh, path, now).run();
     return json({ deleted: true });
   }
   return json({ error: "method-not-allowed" }, 405);
