@@ -55,6 +55,16 @@
 .pn-root .pv-vb:focus-visible { outline: 2px solid var(--pn-ring); outline-offset: 2px; }
 .pn-root .pv-vgo { background: #42cdb5; border-color: #42cdb5; color: #071318; }
 @media (prefers-reduced-motion: reduce) { .pn-root .pv-vb { transition: none; } }
+/* iPad (owner 2026-12-08): a taller sea, a bigger caption and larger buttons; the dock lines up with the content column. */
+@media (min-width: 700px) {
+  .pn-root .pv-vdock { padding: 16px 28px calc(36px + env(safe-area-inset-bottom, 0px)); }
+  .pn-root .pv-vpill { max-width: 880px; min-height: 72px; gap: 14px; }
+  .pn-root .pv-vwave { height: calc(100% + 200px); }
+  .pn-root #pvVoiceT { font-size: 24px; line-height: 1.25; }
+  .pn-root #pvVoiceS { font-size: 15px; }
+  .pn-root .pv-vb { width: 56px; height: 56px; font-size: 15px; }
+}
+@media (min-width: 700px) and (min-height: 1000px) { .pn-root .pv-vwave { height: calc(100% + 280px); } }
 /* Voice on: each choice carries its number too, so "option 2" and "option B" both read off the screen. */
 .pn-root.pv-von .pn-opt .pn-l { width: auto; min-width: 30px; padding: 0 7px; gap: 4px; }
 .pn-root.pv-von .pn-opt .pn-l::after { content: attr(data-n); font-weight: 500; opacity: .7; }

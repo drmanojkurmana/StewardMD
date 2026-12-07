@@ -826,8 +826,9 @@
     V.lv = null; G.clearInterval(lv.tm);
     try { G.SMD_NATIVE.cancelWhisper(); } catch (e) {}
   }
-  // The natural voice plays through the web view, which may take the audio session back: the mic re-opens after reading.
-  function liveFresh(V) { if (V.mode === "live" && V.usePhonon) { liveStop(V); liveStart(V); V.afterMic = true; } }
+  /* The mic is closed while the reader speaks (owner 2026-12-08): an open mic keeps iOS in its call mode, which sends
+     the voice to the earpiece and lets the recogniser hear the reader. It re-opens as soon as reading ends. */
+  function liveFresh(V) { if (V.mode === "live") { liveStop(V); liveStart(V); V.afterMic = true; } }
   function liveHeard(V, t, from) {
     t = String(t || "").replace(/\[[^\]]*\]|\([^)]*\)/g, " ").trim();
     var r = V.r; if (!t || !r || r.done) return;
@@ -929,6 +930,7 @@
       liveFresh(V); dockPaint(); done();
     };
     hush();
+    var micWas = !!V.lv; liveStop(V);
     var segs = Object.prototype.toString.call(text) === "[object Array]" ? text : [text], chunks = [];
     segs.forEach(function (s) { sayChunksOf(s).forEach(function (c) { chunks.push(c); }); });
     chunks = joinOptionChunks(chunks);
@@ -959,8 +961,9 @@
         try { PV.say(part, rate).then(ok, bad); } catch (e) { bad(); }
       })(0);
     }
-    if (V.usePhonon == null && V.readyP) V.readyP.then(function (ok) { if (P.voice !== V || tok !== V.tok) return; if (V.usePhonon == null) V.usePhonon = !!ok; next(); });
-    else next();
+    // A closed mic needs a moment to hand the audio back to the main speaker before the first sentence.
+    function go() { if (V.usePhonon == null && V.readyP) V.readyP.then(function (ok) { if (P.voice !== V || tok !== V.tok) return; if (V.usePhonon == null) V.usePhonon = !!ok; next(); }); else next(); }
+    if (micWas) { V.afterMic = true; G.setTimeout(go, 250); } else go();
   }
   function stopListen(V) { V.listening = false; G.clearTimeout(V.lt); G.clearTimeout(V.gt); G.clearTimeout(V.pt); if (V.stopL) { try { V.stopL(); } catch (e) {} V.stopL = null; } }
   function listen(done) {
@@ -1154,7 +1157,7 @@
     var fresh = V.heardTx && Date.now() - V.heardTxAt < 4000, on = V.mode === "live" && V.lv && V.lv.on;
     // The words being said are the headline: the sentence as it is read, then what was heard; the state sits under it.
     if (fresh) return { t: "\u201C" + V.heardTx + "\u201D", s: "Heard you", st: "heard" };
-    if (V.speaking && V.cap) return { t: V.cap, s: on ? "Reading \u00B7 talk any time" : "Reading", st: "speak" };
+    if (V.speaking && V.cap) return { t: V.cap, s: V.mode === "live" ? "Reading \u00B7 I listen when I pause" : "Reading", st: "speak" };
     return { t: V.title || "Voice mode", s: hint, st: V.speaking ? "speak" : on ? "listen" : vstLast };
   }
   function dockPaint() {
@@ -1332,9 +1335,9 @@
       return;
     }
     if (!V.hello) {
-      V.hello = true; liveStart(V);
+      V.hello = true;
       sayStatus("Voice ready");
-      return speak(V.mode === "live" ? "Voice ready. I am listening. Say option " + optionRange(it.o.length) + ", next, repeat or stop, any time." :
+      return speak(V.mode === "live" ? "Voice ready. I listen whenever I stop reading. Say option " + optionRange(it.o.length) + ", next, repeat or stop." :
         V.mode === "turn" ? "Voice ready. Say option " + optionRange(it.o.length) + " after each question." : "Voice ready. Tap your answers.", function () { voiceStep(r); }, "hello");
     }
     var st = V.step[i] || (V.step[i] = { asked: false, told: false });

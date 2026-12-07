@@ -277,6 +277,7 @@ try {
     N.whisperModelInstalled = function (m) { window.__wh.push("check:" + m); return Promise.resolve({ installed: true }); };
     N.downloadWhisperModel = function () { return Promise.reject(new Error("no")); };
     N.cancelWhisper = function () { window.__wh.push("cancel"); };
+    window.__micWhileSpeaking = 0; window.__spkSampler = setInterval(function () { var V = PREP_PLAY._p.voice; if (!window.__noSample && V && V.speaking && V.lv) window.__micWhileSpeaking++; }, 15);
     N.transcribeWhisper = function (o) { window.__wh.push(o); window.__lo = o; setTimeout(function () { o.onStateChange("listening"); }, 30); return function () {}; };
     N.flushWhisper = function () { var V = PREP_PLAY._p.voice, o = window.__lo, t;
       if (window.__inject) { t = window.__inject; window.__inject = null; }
@@ -284,20 +285,28 @@ try {
       setTimeout(function () { o.onFlush(t); }, 20); };
     return 1;`);
   await click("#smdPrep [data-act=v-voice]");
-  ok(await until(`var r=PREP._st.run; return r && r.title === "Voice mode" && r.ans[0] >= 0;`, 20000) && await ev(`return PREP._st.run.ans[0];`) === 2, "voice (live): the reader's own echo never answered; heard Option C and answered C " + await ev(`var V = PREP_PLAY._p.voice || {}, r = PREP._st.run; return JSON.stringify({ i: r.i, ans: r.ans, mode: V.mode, lv: !!V.lv, on: !!(V.lv && V.lv.on), speaking: V.speaking, title: V.title, q: window.__liveQ, heard: V.heardTx, said: V.said });`));
-  ok(await ev(`return /Voice ready\. I am listening/.test(window.__said.join(" "));`) === true, "voice (live): says Voice ready, I am listening");
+  ok(await until(`var r=PREP._st.run; return r && r.title === "Voice mode" && r.ans[0] >= 0;`, 20000) && await ev(`return PREP._st.run.ans[0];`) === 2, "voice (live): heard Option C and answered C " + await ev(`var V = PREP_PLAY._p.voice || {}, r = PREP._st.run; return JSON.stringify({ i: r.i, ans: r.ans, mode: V.mode, lv: !!V.lv, on: !!(V.lv && V.lv.on), speaking: V.speaking, title: V.title, q: window.__liveQ, heard: V.heardTx, said: V.said });`));
+  ok(await ev(`return /Voice ready\. I listen whenever I stop reading/.test(window.__said.join(" "));`) === true, "voice (live): says Voice ready, I listen whenever I stop reading");
   const whO = JSON.parse(await ev(`var o = window.__wh.filter(function (x) { return typeof x === "object"; })[0] || {}; return JSON.stringify({ check: window.__wh[0], model: o.model, lang: o.language, prompt: o.initialPrompt || "", end: o.silenceEndpointMs, mode: PREP_PLAY._p.voice && PREP_PLAY._p.voice.mode });`));
   ok(whO.check === "check:tiny-q5_1" && whO.model === "tiny-q5_1" && whO.lang === "en" && whO.prompt === "" && whO.end === 0 && whO.mode === "live", "voice (live): tiny model, English, no hint (no made-up answers on silence), mic never stops by itself " + JSON.stringify(whO));
   ok(await until(`return PREP._st.run.i >= 1;`, 15000), "voice (live): moved on to question 2");
   ok(await until(`var d=document.getElementById("pvVoice"); return d && d.getAttribute("data-st") === "listen" && /Listening/.test(document.getElementById("pvVoiceT").textContent) && /option A to D, or next/.test(document.getElementById("pvVoiceS").textContent);`, 15000), "voice (live): dock says Listening with the commands while the mic is open");
   if (SHOTS) {
     await shot("play-voice-live");
-    await ev(`var V = PREP_PLAY._p.voice; V.speaking = true; V.cap = "Option B. C6."; document.querySelector("#pvVoice [data-act=v-voicespeed]").click(); return 1;`); await sleep(1500); await shot("play-voice-reading");
-    await ev(`var V = PREP_PLAY._p.voice; V.speaking = false; V.cap = null; return 1;`);
+    await ev(`window.__noSample = 1; var V = PREP_PLAY._p.voice; V.speaking = true; V.cap = "Option B. C6."; document.querySelector("#pvVoice [data-act=v-voicespeed]").click(); return 1;`); await sleep(1500); await shot("play-voice-reading");
+    await ev(`var V = PREP_PLAY._p.voice; V.speaking = false; V.cap = null; window.__noSample = 0; return 1;`);
+    // iPad, both ways round (owner 2026-12-08): the dock and its waves at tablet widths.
+    for (const [w, h, nm] of [[820, 1180, "play-voice-ipad"], [1180, 820, "play-voice-ipad-land"]]) {
+      await call("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: true }); await sleep(700); await shot(nm);
+    }
+    await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }); await sleep(300);
   }
   await ev(`window.__inject = "Skip."; return 1;`);
-  ok(await until(`return PREP._st.run.ans[1] === -2;`, 6000), "voice (live): Skip said any time skips the question");
-  ok(await ev(`return PREP_PLAY._p.voice.usePhonon === false && window.__wh.filter(function (x) { return x === "cancel"; }).length === 0;`) === true, "voice (live): one mic session (no restarts on the phone voice)");
+  ok(await until(`return PREP._st.run.ans[1] === -2;`, 6000), "voice (live): Skip said while listening skips the question");
+  // Owner 2026-12-08: an open mic sent the reader to the earpiece and the recogniser heard it. The mic is closed for every sentence and re-opened after.
+  const micLog = JSON.parse(await ev(`return JSON.stringify({ during: window.__micWhileSpeaking, cancels: window.__wh.filter(function (x) { return x === "cancel"; }).length, starts: window.__wh.filter(function (x) { return typeof x === "object"; }).length });`));
+  ok(micLog.during === 0 && micLog.cancels >= 2 && micLog.starts >= 3, "voice (live): the mic is never open while the reader speaks, and re-opens after each reading " + JSON.stringify(micLog));
+  await ev(`clearInterval(window.__spkSampler); return 1;`);
   await ev(`var b = document.querySelector("#pvVoice [data-act=v-voicestop]"); if (b) b.click(); return 1;`);
   await ev(`window.Capacitor = window.__capWas; window.SMD_NATIVE = window.__natWas; return 1;`);
 
