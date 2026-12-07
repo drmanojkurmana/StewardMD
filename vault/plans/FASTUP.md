@@ -439,3 +439,25 @@ phone, for 5 days of porting the fuzzy, abbreviation and spelling rules with par
 answer is felt as slow on a real phone.
 
 Left: 3.6 images in a Worker, 3.7 IndexedDB, 3.8 ECG (optional), 5.4 (held).
+
+### 2026-12-07 - 3.6 images in a Worker: merged (default ON)
+Flag `smd_fastup_imgworker` (default ON; `"0"` or `smd_fastup = "0"` off). `img-worker.js` decodes the photo
+(`createImageBitmap`, EXIF orientation applied), draws it scaled on an `OffscreenCanvas` and encodes it; entry point
+`SMD_IMG.fast()` in `img-compress.js`. The five real callers go through it and keep their own canvas code as the
+fallback (worker off, no OffscreenCanvas, an `<img>` element input, or any error): `icu.js compressImage` (ICU
+import), `medlist.js _compressImage` (med scan), `pglog-photos.js normaliseImage`, `sknx-cloudvision.js toDataURL`,
+`study-insert.js compressImage`. Each passes its own limits, white ground, smoothing (an `<img>` drawn on the main
+thread resamples like `imageSmoothingQuality = "medium"`) and, for ICU/med scan, the same byte loop. The
+"watermark" in the plan line is the share card's fixed drawing: small, left as is. `img-compress.js compress()` had no
+caller; unchanged.
+
+Numbers (headless, 4x CPU, a 4032x3024 camera-like JPEG, main-thread long tasks during one image, main path vs worker):
+med scan 101 ms vs none; skin (Blob) 108 ms vs none; skin (data URL) 145 ms vs none; PG log 221 ms vs none; Study
+insert 582 ms vs none; ICU/med byte loop forced (small budget) 823 ms vs none. Unthrottled prototype: the worker
+takes 190-260 ms for the same photo on its own thread; the frame gap on the main thread stays at 17 ms.
+
+Test: `run-fastup-imgworker-ui.mjs` (every caller setting, worker vs main: same size and type, mean pixel difference
+under 2.5/255 (JPEG noise), byte loop ends on the same size and quality, PNG transparency kept, no long task with the
+worker, an undecodable image falls back to the caller's answer).
+
+Left: 3.7 IndexedDB, 3.8 ECG (optional), 5.4 (held).

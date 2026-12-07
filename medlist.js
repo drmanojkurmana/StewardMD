@@ -261,7 +261,18 @@
   // Compress an image File/blob/data-URL to a JPEG data-URL under the byte cap.
   // Canvas re-encode also strips EXIF/metadata. Iterates quality (then downscales)
   // to fit, so a raw multi-MB photo is never what reaches the vision endpoint.
+  // FASTUP 3.6: off the main thread (img-worker.js via SMD_IMG.fast; same steps and byte loop); this thread's code
+  // below runs when the worker path is off or fails.
   function _compressImage(fileOrDataUrl, cb) {
+    var IM = window.SMD_IMG;
+    if (IM && IM.fastOn && IM.fastOn()) {
+      IM.fast(fileOrDataUrl, { maxEdge: 900, quality: 0.6, white: true, smooth: "medium", maxBytes: MAX_UPLOAD_BYTES, fit: "legacy" })
+        .then(function (r) { cb(r.dataUrl, { w: r.w, h: r.h, kb: r.kb }); }, function () { _compressImageMain(fileOrDataUrl, cb); });
+      return;
+    }
+    _compressImageMain(fileOrDataUrl, cb);
+  }
+  function _compressImageMain(fileOrDataUrl, cb) {
     var img = new Image();
     img.onload = function () {
       // Downscale hard: OCR of prescriptions/reports stays reliable at ~1024px long edge

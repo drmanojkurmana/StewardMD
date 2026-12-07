@@ -12945,3 +12945,9 @@ from the 1.1b files, full text loaded there on the first search). The main threa
 `SMD_REASON.search` and `SMD_KB.search` stay synchronous on the main thread for callers that need an answer at once
 (ICU care plans). Flag `smd_fastup_kbworker` (default ON). 3.2 closed with numbers (worker answers in ~25 ms; the main
 thread no longer scores). Do not add a synchronous KB search to a screen that types: use `SMD_KB.searchAsync`.
+
+## 2026-12-07 - FASTUP 3.6: camera photos are downscaled in a Worker
+`SMD_IMG.fast()` (img-compress.js + img-worker.js, flag `smd_fastup_imgworker`, default ON) does the decode, scale and
+re-encode off the main thread for ICU import, med scan, PG log photos, skin vision and Study inserts. Each caller keeps
+its own canvas code as the fallback and passes its own limits, so a tuned constant still lives with its caller.
+New image paths: call `SMD_IMG.fast()` first; do not decode camera photos on the main thread.

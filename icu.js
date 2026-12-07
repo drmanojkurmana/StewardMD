@@ -1964,7 +1964,18 @@
   var _imgHiQ = false;
   // Compress an image File/blob to a JPEG data-URL under the byte target. Canvas
   // re-encode also strips EXIF/metadata. Iterates quality (and downscales) to fit.
+  // FASTUP 3.6: off the main thread (img-worker.js via SMD_IMG.fast; same steps and byte loop); this thread's code
+  // below runs when the worker path is off or fails.
   function compressImage(fileOrDataUrl, cb) {
+    var IM = window.SMD_IMG;
+    if (IM && IM.fastOn && IM.fastOn()) {
+      IM.fast(fileOrDataUrl, { maxEdge: _imgHiQ ? 1500 : 900, quality: _imgHiQ ? 0.72 : 0.6, white: true, smooth: "medium", maxBytes: MAX_UPLOAD_BYTES, fit: "legacy" })
+        .then(function (r) { cb(r.dataUrl, { w: r.w, h: r.h, kb: r.kb }); }, function () { compressImageMain(fileOrDataUrl, cb); });
+      return;
+    }
+    compressImageMain(fileOrDataUrl, cb);
+  }
+  function compressImageMain(fileOrDataUrl, cb) {
     var img = new Image();
     img.onload = function () {
       // Downscale hard by default to cut vision-token cost (monitor/vent/lab screens read
