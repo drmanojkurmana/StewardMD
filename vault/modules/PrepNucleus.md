@@ -2489,3 +2489,12 @@ Deaf mic fix (same day, prep247): owner shouted, nothing heard, mic dot on and d
 the mic around every sentence let a stale "listening" event from the closed session mark the new one open; the first flush hit
 the plugin before capture (silently dropped, no event), so `lv.pend` stayed 1 and no flush was ever sent again. Fix: a flush with
 no answer is given up after 4 s, and the mic re-opens 150 ms after reading (cancelled when the next sentence starts).
+
+## Voice setup, once, like setting up Siri (2026-12-08, prep248)
+The first time Voice mode starts in live mode (iOS, Whisper always listening) and `store().vset` is unset, the dock runs a
+setup before any question: the reader says a sample (volume, main speaker) and asks for "yes", then the user says Option A,
+Option C, Next and Repeat (9 s each, one retry). A word Whisper hears as something else ("often sea" for option C) is
+saved as this user's alias in `vset.al` and matched first in `liveHeard` (`aliasPick`). Never learned: Whisper's silence
+talk ("thank you" etc.), anything over 4 words, anything that already parses as another command, and a hearing given for
+two different words (dropped). Skip saves `vset.skip`; nothing heard at all saves nothing, so it runs again next time.
+Turn mode (Android, older builds) has no setup. There is no re-run button yet.

@@ -270,7 +270,8 @@ try {
   // ---- live voice on Whisper tiny (iOS store build: continuous capture). The stub mic hears the reader's own words while
   // it reads (echo, never an answer), then "Thank you." (Whisper on silence, ignored), then "Option C.", then "Skip.".
   await home();
-  await ev(`window.__capWas = window.Capacitor; window.__wh = []; window.__liveQ = ["Thank you.", "Option C."];
+  await ev(`window.__capWas = window.Capacitor; window.__wh = []; window.__liveQ = ["Thank you.", "Yes.", "Option A.", "Thank you.", "Often sea.", "Next.", "Repeat.", "Thank you.", "Often sea."];
+    window.__setupSeen = {}; window.__setupSampler = setInterval(function () { var T = document.getElementById("pvVoiceT"); if (T) window.__setupSeen[T.textContent] = 1; if (document.querySelector("#pvVoice [data-act=v-vsetskip]")) window.__setupSeen.skipBtn = 1; }, 50);
     window.Capacitor = { getPlatform: function () { return "ios"; }, Plugins: { Whisper: {} } };
     window.__natWas = window.SMD_NATIVE; var N = window.SMD_NATIVE = Object.create(window.SMD_NATIVE || {});
     N.whisperCanFlush = function () { return true; };
@@ -286,8 +287,12 @@ try {
       setTimeout(function () { o.onFlush(t); }, 20); };
     return 1;`);
   await click("#smdPrep [data-act=v-voice]");
-  ok(await until(`var r=PREP._st.run; return r && r.title === "Voice mode" && r.ans[0] >= 0;`, 20000) && await ev(`return PREP._st.run.ans[0];`) === 2, "voice (live): heard Option C and answered C " + await ev(`var V = PREP_PLAY._p.voice || {}, r = PREP._st.run; return JSON.stringify({ i: r.i, ans: r.ans, mode: V.mode, lv: !!V.lv, on: !!(V.lv && V.lv.on), speaking: V.speaking, title: V.title, q: window.__liveQ, heard: V.heardTx, said: V.said });`));
-  ok(await ev(`return /Voice ready\. I listen whenever I stop reading/.test(window.__said.join(" "));`) === true, "voice (live): says Voice ready, I listen whenever I stop reading");
+  ok(await until(`var r=PREP._st.run; return r && r.title === "Voice mode" && r.ans[0] >= 0;`, 20000) && await ev(`return PREP._st.run.ans[0];`) === 2, "voice (live): after setup, the learned \u201Coften sea\u201D answered C " + await ev(`var V = PREP_PLAY._p.voice || {}, r = PREP._st.run; return JSON.stringify({ i: r.i, ans: r.ans, mode: V.mode, lv: !!V.lv, on: !!(V.lv && V.lv.on), speaking: V.speaking, title: V.title, q: window.__liveQ, heard: V.heardTx, said: V.said });`));
+  // One-time setup (owner 2026-12-08, like Siri): a sample, five practice words, odd hearings learned for this user.
+  const vs = JSON.parse(await ev(`clearInterval(window.__setupSampler); var v = PREP._host.store().vset || {}; return JSON.stringify({ got: v.got, of: v.of, al: v.al, seen: window.__setupSeen, said: window.__said.join(" | ") });`));
+  ok(vs.got === 5 && vs.of === 5 && vs.al && vs.al["often sea"] === "k2" && Object.keys(vs.al).length === 1, "voice setup: five words heard, \u201Coften sea\u201D learned as option C, silence-talk never learned " + JSON.stringify(vs.al));
+  ok(vs.seen["Say \u201COption A\u201D"] && vs.seen["Say \u201CRepeat\u201D"] && vs.seen.skipBtn, "voice setup: the dock shows each word to say, with Skip " + JSON.stringify(Object.keys(vs.seen)));
+  ok(/set up your voice/.test(vs.said) && /Say yes if you can hear me/.test(vs.said) && /All set/.test(vs.said) && /I listen whenever I stop reading/.test(vs.said) && vs.said.indexOf("Which root", vs.said.lastIndexOf("set up your voice")) > vs.said.lastIndexOf("All set"), "voice setup: speaks the sample, ends with All set, and only then reads the question " + vs.said.slice(-500));
   const whO = JSON.parse(await ev(`var o = window.__wh.filter(function (x) { return typeof x === "object"; })[0] || {}; return JSON.stringify({ check: window.__wh[0], model: o.model, lang: o.language, prompt: o.initialPrompt || "", end: o.silenceEndpointMs, mode: PREP_PLAY._p.voice && PREP_PLAY._p.voice.mode });`));
   ok(whO.check === "check:tiny-q5_1" && whO.model === "tiny-q5_1" && whO.lang === "en" && whO.prompt === "" && whO.end === 0 && whO.mode === "live", "voice (live): tiny model, English, no hint (no made-up answers on silence), mic never stops by itself " + JSON.stringify(whO));
   ok(await until(`return PREP._st.run.i >= 1;`, 15000), "voice (live): moved on to question 2");
@@ -308,6 +313,15 @@ try {
   const micLog = JSON.parse(await ev(`return JSON.stringify({ during: window.__micWhileSpeaking, cancels: window.__wh.filter(function (x) { return x === "cancel"; }).length, starts: window.__wh.filter(function (x) { return typeof x === "object"; }).length });`));
   ok(micLog.during === 0 && micLog.cancels >= 1 && micLog.starts >= 2, "voice (live): the mic is never open while the reader speaks, and re-opens after each reading " + JSON.stringify(micLog));
   await ev(`clearInterval(window.__spkSampler); return 1;`);
+  await ev(`var b = document.querySelector("#pvVoice [data-act=v-voicestop]"); if (b) b.click(); return 1;`);
+  // Skip: the setup is never forced; skipping keeps going to the questions and does not ask again.
+  await home();
+  await ev(`var s = PREP._host.store(); delete s.vset; window.__liveQ = []; window.__said = []; return 1;`);
+  await click("#smdPrep [data-act=v-voice]");
+  ok(await until(`return !!document.querySelector("#pvVoice [data-act=v-vsetskip]");`, 20000), "voice setup: runs again when it was never finished, with Skip");
+  if (SHOTS) await shot("play-voice-setup");
+  await click("#pvVoice [data-act=v-vsetskip]");
+  ok(await until(`var v = PREP._host.store().vset; return !!(v && v.skip) && /Voice ready/.test(window.__said.join(" ")) && !document.querySelector("#pvVoice [data-act=v-vsetskip]");`, 10000), "voice setup: Skip saves it as done and goes on to Voice ready");
   await ev(`var b = document.querySelector("#pvVoice [data-act=v-voicestop]"); if (b) b.click(); return 1;`);
   await ev(`window.Capacitor = window.__capWas; window.SMD_NATIVE = window.__natWas; return 1;`);
 
