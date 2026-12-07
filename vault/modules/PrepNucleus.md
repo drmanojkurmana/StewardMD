@@ -2474,3 +2474,11 @@ Test: `test/account-purge-prep.test.mjs` (real schema + migrations, another user
 - Dock headline is the live words: the sentence being read, then the words heard; the state sits under it.
 - Your decks: Make a deck and Import MCQs side by side (`.pc-mk2`, `g-imp` routes through prep.js to PREP_IMPORT).
 - Speeds now 0.75 to 2x (`SPEEDS` in prep-lessons.js, shared with lessons).
+
+## Voice mode: mic closed while reading (2026-12-08, prep245)
+Owner: with the live mic open, the recogniser heard the reader, and the reader came out of the earpiece. Cause: an open Whisper
+capture keeps iOS in play-and-record (call) mode, and the web view's audio then routes to the receiver. Fix (JS only, OTA):
+`speak()` closes the live mic (`liveStop`) before the first sentence (250 ms for the route to return to the main speaker), and
+`liveFresh` re-opens it after every reading, for both the natural and the phone voice. Trade-off: no talking over the reader;
+commands are heard in the pauses. Talking over the reader would need native echo cancelling (voice processing on the Whisper
+input node) plus a forced speaker route, which needs a store build. Browser check: "the mic is never open while the reader speaks".
