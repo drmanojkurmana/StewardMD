@@ -12951,3 +12951,9 @@ thread no longer scores). Do not add a synchronous KB search to a screen that ty
 re-encode off the main thread for ICU import, med scan, PG log photos, skin vision and Study inserts. Each caller keeps
 its own canvas code as the fallback and passes its own limits, so a tuned constant still lives with its caller.
 New image paths: call `SMD_IMG.fast()` first; do not decode camera photos on the main thread.
+
+## 2026-12-07 - FASTUP 3.7 closed, 3.8 ECG digitiser in a Worker
+3.7 (localStorage to IndexedDB) closed with numbers: synchronous writes cost 0.8-2.9 ms at 100-300 KB at 4x CPU, the
+first access at launch 0.2 ms; no felt gain for making 114 readers async. MaiK history can hit the ~5 MB localStorage
+quota (silent save failures): a separate data question for the owner, not done. 3.8: the ECG digitiser runs in
+`kardiox-digitize-worker.js` (same code; flag `smd_fastup_ecgworker`, default ON); Rust WASM not done.

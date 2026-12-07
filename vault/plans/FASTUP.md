@@ -461,3 +461,24 @@ under 2.5/255 (JPEG noise), byte loop ends on the same size and quality, PNG tra
 worker, an undecodable image falls back to the caller's answer).
 
 Left: 3.7 IndexedDB, 3.8 ECG (optional), 5.4 (held).
+
+### 2026-12-07 - 3.7 IndexedDB: closed (nothing to gain as speed); 3.8 ECG digitiser in a Worker: merged (default ON)
+3.7, measured (headless Chromium, 4x CPU): a synchronous `localStorage.setItem` costs 0.1 ms at 50 KB, 0.8 ms at
+100 KB, 2.9 ms at 300 KB, 15.7 ms at 1 MB; `getItem` 0.5 ms at 300 KB. The first access at launch with a 2.4 M
+character store: 0.0-0.2 ms. The hottest writer is MaiK while it streams: the whole conversation HTML twice per
+120 ms (`home.js maikSaveThread`), 100-300 KB, so 2-6 ms per 120 ms: not felt. Moving the stores to IndexedDB would
+make every reader async (412 writers, 114 readers) for no measurable speed. Closed as a speed item.
+Separate finding, not speed: MaiK keeps up to 200 conversations' HTML and 300 saved answers in localStorage, whose
+quota is about 5 MB; past it the writes fail silently (caught) and new conversations are not saved. Moving MaiK
+history to IndexedDB is a data change (migration, sign-out wipe) for the owner to decide.
+
+3.8 (flag `smd_fastup_ecgworker`, default ON; `"0"` or `smd_fastup = "0"` off): `SMD_KARDIOX_DIGITIZE.digitize(blob)`
+on the main thread now runs the same `kardiox-digitize.js` inside `kardiox-digitize-worker.js`; the digitiser's own
+errors come back as the same Error (message, code, stage); if the worker cannot run it is done on the main thread
+(`digitizeHere`). `kardiox-signal.js` is scalar interval math: nothing to move. Rust WASM not done: it would shorten
+the work, the worker already takes it off the screen.
+Numbers: a 3000x4680 paper ECG (like a phone photo): pixel work 150-200 ms at 1x in node; in the app at 4x CPU a
+1079 ms main-thread long task with the main path, none with the worker; result byte-identical (12 leads).
+Test: `run-fastup-ecgworker-ui.mjs` (identical result, no long task, same error on a blank page, kill switch).
+
+FASTUP status: every planned item is done or closed with numbers, except 5.4 (held by the owner).
