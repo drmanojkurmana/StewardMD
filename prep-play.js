@@ -818,7 +818,9 @@
     } catch (e) { V.lv = null; V.mode = "none"; dockPaint(); return; }
     lv.tm = G.setInterval(function () {
       if (!alive()) { G.clearInterval(lv.tm); return; }
-      if (lv.on && lv.pend < 1) { var now = Date.now(); lv.q.push([lv.cut || now - LIVE_MS, now]); lv.cut = now; lv.pend++; try { N.flushWhisper(); } catch (e) { lv.pend = 0; lv.q.pop(); } }
+      // A flush the plugin drops (the mic was not open yet) never answers: after 4 s it is given up, so listening never stalls.
+      if (lv.pend >= 1 && Date.now() - (lv.pendAt || 0) > 4000) { lv.pend = 0; lv.q = []; }
+      if (lv.on && lv.pend < 1) { var now = Date.now(); lv.pendAt = now; lv.q.push([lv.cut || now - LIVE_MS, now]); lv.cut = now; lv.pend++; try { N.flushWhisper(); } catch (e) { lv.pend = 0; lv.q.pop(); } }
     }, LIVE_MS);
   }
   function liveStop(V) {
@@ -828,7 +830,9 @@
   }
   /* The mic is closed while the reader speaks (owner 2026-12-08): an open mic keeps iOS in its call mode, which sends
      the voice to the earpiece and lets the recogniser hear the reader. It re-opens as soon as reading ends. */
-  function liveFresh(V) { if (V.mode === "live") { liveStop(V); liveStart(V); V.afterMic = true; } }
+  // The mic opens a moment after reading, so back-to-back sentences never open and close it in between: that churn let a
+  // stale "listening" from the closed session mark the new one open before it was (owner 2026-12-08: shouting, nothing heard).
+  function liveFresh(V) { if (V.mode === "live") { liveStop(V); G.clearTimeout(V.lfT); V.lfT = G.setTimeout(function () { if (P.voice === V && !V.speaking) liveStart(V); }, 150); V.afterMic = true; } }
   function liveHeard(V, t, from) {
     t = String(t || "").replace(/\[[^\]]*\]|\([^)]*\)/g, " ").trim();
     var r = V.r; if (!t || !r || r.done) return;
@@ -930,7 +934,7 @@
       liveFresh(V); dockPaint(); done();
     };
     hush();
-    var micWas = !!V.lv; liveStop(V);
+    G.clearTimeout(V.lfT); var micWas = !!V.lv; liveStop(V);
     var segs = Object.prototype.toString.call(text) === "[object Array]" ? text : [text], chunks = [];
     segs.forEach(function (s) { sayChunksOf(s).forEach(function (c) { chunks.push(c); }); });
     chunks = joinOptionChunks(chunks);
