@@ -21,6 +21,13 @@
   // one entry per distinct pathway page, with the diseases that show it, their specialties and infective/non-infective type
   function build() {
     var by = (G.KB_ENRICHMENT && G.KB_ENRICHMENT.byId) || null; if (!by) return null;
+    // FASTUP 1.1b: every disease's pathways are in its full entry; until they are all loaded show "Loading"
+    // and paint once they arrive
+    var K = G.SMD_KBDATA;
+    if (K && K.allFull && !K.allFull()) {
+      K.full().then(function () { cat = null; if (list()) { var b = bodyEl(); if (b && b.classList.contains("kblib-tool-ipathway")) paint(b); } });
+      return null;
+    }
     var map = {}, out = [];
     Object.keys(by).forEach(function (id) {
       var e = by[id], al = (e && (e.algorithms || (e.harrison && e.harrison.algorithms))) || [];

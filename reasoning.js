@@ -4316,7 +4316,8 @@
   }
 
   // Management / treatment panel for a NON-INFECTIVE working diagnosis.
-  function openMgmt(r) {
+  function openMgmt(r) { kbWhen([r && r.id], function () { openMgmt0(r); }); }
+  function openMgmt0(r) {
     var m = (window.DX_MGMT && window.DX_MGMT[r.id]) || null;
     var H = (window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId && window.KB_ENRICHMENT.byId[r.id]) || null;
     var el = root.querySelector("#dxMgmt");
@@ -4678,7 +4679,9 @@
     try {
       var KS = window.SMD_KBSEARCH, H = window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId;
       if (!KS || !H || !H[id]) return "";
-      var idx = kbBuildIndex(), ids = idx && idx.byId ? KS.related(idx, H, id, 6) : [];
+      var idx = kbBuildIndex(), K = window.SMD_KBDATA;
+      if (idx && idx.lite && K && K.ddx) idx.ddx = K.ddx;   // FASTUP 1.1b: the build-time graph (same as the full one)
+      var ids = idx && idx.byId ? KS.related(idx, H, id, 6) : [];
       if (!ids.length) return "";
       return '<section class="dx-reader-sec kbr-sec kbr-sec--related" id="kbr-related" tabindex="-1"><h3>Related topics</h3><ul class="kbr-related">' +
         ids.map(function (rid) {
@@ -4763,6 +4766,15 @@
     mark();
   }
   function openDiseaseRef(id, opts) {
+    var K = window.SMD_KBDATA, show = function () { openDiseaseRef0(id, opts); try { var m = root && root.querySelector("#dxMgmt"); if (m) m.removeAttribute("aria-busy"); } catch (e) {} };
+    // lite: its full entry and the differential graph ("Related topics") first
+    var now = !K || !K.allFull || K.allFull() || (K.isFull(id) && K.ddx);
+    if (now) { show(); return; }
+    Promise.all([K.get(id), K.loadDdx()]).then(show, show);
+    // its full entry is loading (one local file): do not leave the previous article on screen meanwhile
+    try { var rb = root && root.querySelector("#dxMgmt"); if (rb) { rb.innerHTML = ""; rb.setAttribute("aria-busy", "true"); } } catch (e) {}
+  }
+  function openDiseaseRef0(id, opts) {
     kbSaveList("recent", [id].concat(kbReadList("recent").filter(function (x) { return x !== id; })).slice(0, 12));
     try { if (window.SMD_KU) SMD_KU.emit("read", id); } catch (e) {}   // KU: reading clinical content
     var syn = (window.SYNDROMES || {})[id];
@@ -5661,6 +5673,16 @@
    * filters — with NO minified app.js edits. Click routes via DX.openRef / ASP.
    * ---------------------------------------------------------------------- */
   var _kbIdx = null;
+  /* FASTUP 1.1b (smd_fastup_kbsplit): until a disease's full entry is loaded, KB_ENRICHMENT.byId holds only its
+   * lite fields. A screen that shows one disease's clinical text waits for that disease first (kbWhen); the
+   * search index made from lite entries matches names, aliases and abbreviations, asks for the full text, and is
+   * rebuilt (in slices) when it arrives; the open search screens then run their query again ("smd-kb-index"). */
+  function kbWhen(ids, fn) {
+    var K = window.SMD_KBDATA;
+    if (!K || !K.when) { fn(); return true; }
+    return K.when(ids, fn);
+  }
+  function kbIdxLite() { var K = window.SMD_KBDATA; return !!(K && K.allFull && !K.allFull()); }
   var _srchMemo = { idx: null, map: {}, keys: [] };   // FASTUP 4.2 SMD_REASON.search memo
   function kbBranch(sys) {
     var s = (sys || "").toLowerCase();
@@ -5688,8 +5710,10 @@
       var KS = window.SMD_KBSEARCH, H = window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId;
       if (_kbIdx || !KS || !KS.buildIndexAsync || !H) return;
       var t0 = Date.now();
+      var lite = kbIdxLite();
       KS.buildIndexAsync(H, { branch: kbBranch }, function (err, arr) {
         if (err || _kbIdx || !arr || !arr.length) return;
+        if (lite) arr.lite = true;
         _kbIdx = arr; KS.warm(arr);
         try { window.SMD_KBIDX_MS = Date.now() - t0; } catch (e) {}
       });
@@ -5706,7 +5730,9 @@
     // normalise the long clinical text in idle slices. The loop below is the fallback if it did not load.
     var KS = window.SMD_KBSEARCH;
     if (KS) {
+      var lite = kbIdxLite();
       arr = KS.buildIndex(H, { branch: kbBranch });
+      if (lite) arr.lite = true;
       if (arr.length) { _kbIdx = arr; KS.warm(arr); }
       return arr;
     }
@@ -5722,8 +5748,28 @@
     if (arr.length) _kbIdx = arr;                 // only memoise once the KB is actually present
     return arr;
   }
+  // FASTUP 1.1b: a search over the lite index asks for the full text; once it is here the index is rebuilt in
+  // slices and "smd-kb-index" tells the open search screens to run their query again (text hits are added).
+  function kbNeedFull(idx) {
+    if (!idx || !idx.lite) return;
+    var K = window.SMD_KBDATA; if (K && K.full) K.full();
+  }
+  (function () {
+    try {
+      window.addEventListener("smd-kb-full", function () {
+        var KS = window.SMD_KBSEARCH, H = window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId;
+        if (!_kbIdx || !_kbIdx.lite) return;        // nothing built yet: the next build is the full one
+        if (!KS || !KS.buildIndexAsync || !H) { _kbIdx = null; try { window.dispatchEvent(new Event("smd-kb-index")); } catch (e0) {} return; }
+        KS.buildIndexAsync(H, { branch: kbBranch }, function (err, arr) {
+          if (err || !arr || !arr.length) { _kbIdx = null; } else { _kbIdx = arr; KS.warm(arr); }
+          try { window.dispatchEvent(new Event("smd-kb-index")); } catch (e) {}
+        });
+      });
+    } catch (e) {}
+  })();
   function kbSearch(q, limit) {
     q = (q || "").toLowerCase().trim(); if (q.length < 2) return [];
+    kbNeedFull(kbBuildIndex());
     if (window.SMD_KBSEARCH) return window.SMD_KBSEARCH.search(kbBuildIndex(), q, { limit: limit || 40 }).map(function (x) { return x.d; });
     var out = kbBuildIndex().filter(function (d) { return d.text.indexOf(q) >= 0; });
     out.sort(function (a, b) {
@@ -5861,6 +5907,19 @@
     window.openSearch = function () { var r = orig.apply(this, arguments); try { setTimeout(function () { wireGlobalSearch(); smdRenderRecentChips(); }, 30); } catch (e) {} return r; };
     smdRecentInjectCSS();
   }
+  // FASTUP 1.1b: when the full-text index replaces the lite one, the open search lists run their query again
+  try {
+    window.addEventListener("smd-kb-index", function () {
+      try {
+        var inp = document.getElementById("smdSearchInput"), box = document.getElementById("spResults");
+        if (inp && box && inp.value && document.getElementById("smdKbSec")) kbInjectSearch(inp.value);
+      } catch (e) {}
+      try {
+        var lib = document.getElementById("sbrefOverlay");
+        if (_libState && _libState.q && lib && lib.classList.contains("open") && document.getElementById("kblibQ")) kbPaintLibrary();
+      } catch (e2) {}
+    });
+  } catch (e) {}
   function kbInjectSearch(q) {
     var box = document.getElementById("spResults"); if (!box) return;
     var old = document.getElementById("smdKbSec"); if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -6125,6 +6184,7 @@
       return true;
     };
     // kb-search.js ranks exact name, alias, prefix, name word, then body; it returns best first.
+    if (searching) kbNeedFull(all);   // FASTUP 1.1b: text hits join when the full text arrives ("smd-kb-index")
     if (ksOn) scored = KS.search(all, q, { filter: keep });
     else all.forEach(function (d) {
       if (!keep(d)) return;
@@ -8183,7 +8243,7 @@
     window.renderOutput = function (e, i, a) {
       var ret, isNI = false;
       try {
-        if (i && NI.byId[i]) { isNI = true; renderNIPage(e, NI.byId[i]); }
+        if (i && NI.byId[i]) { isNI = true; var _ni = NI.byId[i]; if (!kbWhen([_ni.id], function () { try { renderNIPage(e, _ni); smdEnhanceOutput(); } catch (_) {} })) return ret; }
         else { ret = origRender(e, i, a); }
       } catch (_) { try { ret = origRender(e, i, a); } catch (__) {} }
       // gold88: turn the long results page into collapsible accordions + move the

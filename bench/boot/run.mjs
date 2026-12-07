@@ -1,6 +1,6 @@
 /* FASTUP bench: app startup, idle cost and KB readiness in headless Chrome at phone size (vault/plans/FASTUP.md).
  *
- *   node bench/boot/run.mjs [--cpu 4] [--runs 2] [--qs "?fastupkb=1"] [--json]
+ *   node bench/boot/run.mjs [--cpu 4] [--runs 2] [--qs "?fastupkb=1"] [--root www] [--json]
  *   CHROME=/path/to/chrome  (default: macOS Google Chrome)
  *
  * --cpu slows the CPU (4 stands in for a mid-range phone). Outside hosts are not served (test/serve.mjs proxies
@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 const repo = fileURLToPath(new URL("../../", import.meta.url));
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const CPU = Number(arg("cpu", 4)), RUNS = Number(arg("runs", 2)), QS = arg("qs", ""), JSON_OUT = process.argv.includes("--json");
+const ROOT = arg("root", "") ? repo + arg("root", "").replace(/\/?$/, "/") : repo;   // --root www: the built bundle (KB chunks live only there)
 const PORT = Number(process.env.PORT || 9061), CDP = Number(process.env.CDP_PORT || 9461);
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
@@ -30,8 +31,8 @@ const PROBE = `(() => {
   const t = si(() => { const E = window.KB_ENRICHMENT; if (E && E.byId && Object.keys(E.byId).length > 5000) { __b.kbAt = performance.now(); ci(t); } }, 25);
 })();`;
 
-const server = spawn("node", [repo + "test/serve.mjs", repo, String(PORT)], { stdio: "ignore" });
-const flags = ["--headless=new", `--remote-debugging-port=${CDP}`, `--user-data-dir=/tmp/fastup-bench-${process.pid}`, "--no-first-run", "--mute-audio", "--disable-gpu"];
+const server = spawn("node", [repo + "test/serve.mjs", ROOT, String(PORT)], { stdio: "ignore" });
+const flags = ["--headless=new", "--enable-precise-memory-info", `--remote-debugging-port=${CDP}`, `--user-data-dir=/tmp/fastup-bench-${process.pid}`, "--no-first-run", "--mute-audio", "--disable-gpu"];
 if (process.getuid && process.getuid() === 0) flags.push("--no-sandbox");
 const chrome = spawn(CHROME, flags, { stdio: "ignore" });
 
@@ -58,6 +59,7 @@ async function oneRun() {
       worstMs: Math.round(Math.max(0, ...lt.map(x => x[1]))), afterDclBlockedMs: Math.round(after.reduce((a, x) => a + x[1], 0)), afterDclWorstMs: Math.round(Math.max(0, ...after.map(x => x[1]))),
       heapMB: Math.round(performance.memory.usedJSHeapSize / 1048576), jsFiles: js.length, jsMB: +(js.reduce((a, x) => a + x.decodedBodySize, 0) / 1048576).toFixed(1),
       domNodes: document.getElementsByTagName('*').length, observers: __b.mo }; })()`);
+  await call("HeapProfiler.collectGarbage", {}, sid); boot.heapGcMB = await ev("Math.round(performance.memory.usedJSHeapSize / 1048576)");
   const a = await metrics(); const raf0 = await ev("__b.raf");
   await sleep(10000);
   const z = await metrics(); const raf1 = await ev("__b.raf");

@@ -88,9 +88,18 @@
       arr.push({ id: id, name: d.name || id, system: d.system || "", text: text });
     }
     arr.sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; });
+    // FASTUP 1.1b: made from lite entries (names, aliases) until the full text arrives; rebuilt then
+    var K = G.SMD_KBDATA; if (K && K.allFull && !K.allFull()) arr.lite = true;
     if (arr.length) _kbIdx = arr;
     return arr;
   }
+  try {
+    G.addEventListener("smd-kb-full", function () {
+      if (!_kbIdx || !_kbIdx.lite) return;
+      _kbIdx = null;
+      try { if (st.q && document.getElementById("ohSearch")) renderResults(); } catch (e) {}
+    });
+  } catch (e) {}
 
   function drugSearch(qLower) { try { return (G.MEDDRUGS && G.MEDDRUGS.searchIndex) ? G.MEDDRUGS.searchIndex(qLower) : []; } catch (e) { return []; } }
 
@@ -138,7 +147,8 @@
       return String(a.title || "").localeCompare(String(b.title || ""));
     }).map(function (c) { return { id: c.id, title: c.title, cat: c.cat, desc: c.desc }; });
 
-    var diseases = kbIndex().filter(function (d) { return hay(d.text, terms); })
+    var _ki = kbIndex(); if (_ki.lite && G.SMD_KBDATA) G.SMD_KBDATA.full();   // text hits join when it arrives
+    var diseases = _ki.filter(function (d) { return hay(d.text, terms); })
       .map(function (d) { return { id: d.id, name: d.name, system: d.system }; });
 
     var drugsOut = [], seenGen = {};

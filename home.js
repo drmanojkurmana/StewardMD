@@ -8645,8 +8645,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var _E = window.SMD_MAIK_ENGINE;
             _ragOff = !!(_E && _E.effective && _E.effective() === "local" && _E.ragLinked && !_E.ragLinked());
           } catch (e) {}
+          // FASTUP 1.1b: the on-device KB answer (MaiKKB.compose, clinicalDialogue) reads every disease's text,
+          // which launch no longer loads: wait for it here too (StewardRAG.ready() waits on the other arm).
+          var _kbFull = (window.SMD_KBDATA && SMD_KBDATA.full) ? SMD_KBDATA.full() : Promise.resolve(true);
           var groundP = _ragOff
-            ? Promise.resolve({ question: question, grounding: [] })
+            ? Promise.resolve({ question: question, grounding: [] }).then(function (x) { return _kbFull.then(function () { return x; }); })
             : window.StewardRAG
             ? Promise.resolve(StewardRAG.ready()).then(function () { return StewardRAG.buildPackage(window.SMD_REASON.assess(findings), { question: retrieval || question }); })
             : Promise.reject(new Error("no-kb"));

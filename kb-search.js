@@ -468,7 +468,7 @@
     return picked;
   }
 
-  var API = { norm: norm, stem: stem, tokens: tokens, dist: dist, buildIndex: buildIndex, buildIndexAsync: buildIndexAsync, warm: warm, warmStep: warmStep, search: search, related: related,
+  var API = { norm: norm, stem: stem, tokens: tokens, dist: dist, buildIndex: buildIndex, buildIndexAsync: buildIndexAsync, warm: warm, warmStep: warmStep, search: search, related: related, ddxGraph: ddxGraph,
     expansions: expansions, ABBR: ABBR, initialism: initialism };
   try { if (typeof module !== "undefined" && module.exports) module.exports = API; } catch (e) {}
   try { root.SMD_KBSEARCH = API; } catch (e2) {}

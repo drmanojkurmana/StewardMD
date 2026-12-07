@@ -12914,3 +12914,10 @@ Owner, asked with options (`vault/plans/FASTUP.md`):
 - 5.1 (Firestore read-mostly data copied to KV/D1 at the edge): skipped.
 - 4.2: the ES5 patcher was chosen earlier but not built: measured, parsing is 28 ms of an ICU tab switch and style recalc
   dominates. Search memo built instead (`smd_fastup_srchmemo`).
+
+## 2026-12-07 - FASTUP 1.1b: KB text loads on first need, search shows names first
+Owner, asked with options (`vault/plans/FASTUP.md`): the Harrison enrichment loads per disease; launch holds only the lite
+fields; the full text loads the first time full-text search or MaiK needs it, then stays (not a Web Worker: total memory
+would not fall and MaiK retrieval would need a port). While it loads, search shows name, alias and abbreviation hits and
+adds the text hits when it arrives. Flag `smd_fastup_kbsplit` (default ON; `"0"` turns it off). Do not read a heavy
+field of `KB_ENRICHMENT.byId[id]` without `SMD_KBDATA.when/get/full`.

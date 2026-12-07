@@ -17,6 +17,13 @@ The KB / RAG brain behind [[MaiK]] + clinical content across the app. The big pr
   files, never committed) parsed in 12 ms slices and published in ONE assignment. Same object as the scripts
   (`test/kb-enrich-chunks.test.mjs`); any missing chunk falls back to the scripts. See [[FASTUP]].
 
+- FASTUP 1.1b (flag `smd_fastup_kbsplit`, default ON; kill `"0"`): launch loads only LITE entries (names, aliases,
+  class, system, source, pages, mimics, crossLinks); a disease's full entry replaces its lite one in place when a
+  reader asks (`SMD_KBDATA.get/when`, 256 buckets), and everything loads on the first search or MaiK question
+  (`SMD_KBDATA.full()`, event `smd-kb-full`). A new reader of clinical text (pearls, management, algorithms, tables...)
+  MUST wait: `SMD_KBDATA.when([id], fn)` for one disease, `SMD_KBDATA.full()` for all. Adding a field to the lite set
+  = `LITE_FIELDS` in `tools/kb-enrich-chunks.mjs`. See [[FASTUP]].
+
 ## Hierarchy (the design)
 **Harrison = disease reference** → **ICMR ▸ guidelines ▸ hospital-overlay** treatment hierarchy. This is a
 linked graph (disease ↔ drug ↔ guideline) — the reason [[Home|Obsidian mirrors the app's model]].
@@ -27,9 +34,9 @@ linked graph (disease ↔ drug ↔ guideline) — the reason [[Home|Obsidian mir
 - Engine renders from `kb/dist` → de-dash that too.
 
 ## Gotchas
-- `KB_ENRICHMENT.byId` is ~43 MB / ~150 MB heap and is read SYNCHRONOUSLY by reasoning.js, MaiK (maik-kb,
-  steward-ai), bulletins, ipathway, onco-home. Loading it per disease (FASTUP 1.1b) needs every bulk reader,
-  MaiK above all, to await the full data first, or answers silently lose content.
+- `KB_ENRICHMENT.byId` is ~44 MB / ~74 MB heap when full. Since 1.1b an entry may be the LITE one: a synchronous reader
+  of a heavy field sees nothing there until `SMD_KBDATA` has loaded it (readers wired 2026-12-07: reasoning reader,
+  management panel, NI page, kb search, MaiK/StewardRAG, onco search, iPathway).
 - Readers that cache an index (reasoning `_kbIdx`, onco `kbIndex`) cache the first non-empty byId they see. The
   two scripts expose a half byId between part 1 and part 2; the chunk path never does.
 - `offline-clinical.json` bundled (21 MB) ≠ the 349 KB served at `/offline-clinical.json` — different files (see [[Roadmap]] on-demand KB).

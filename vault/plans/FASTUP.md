@@ -351,3 +351,55 @@ Owner decision (re-asked with corrected facts): both. The Rust PDF maker is prim
 
 Left: 1.1b per-disease KB, 3.1 search Worker (+3.2 WASM), 3.6 images in a Worker, 3.7 IndexedDB, 3.8 ECG (optional),
 5.4 (held).
+
+### 2026-12-07 - 1.1b per-disease KB built (flag `smd_fastup_kbsplit`, default ON)
+Owner decisions (asked with options): the full text loads on first need (not a Worker); search shows name, alias and
+abbreviation hits at once and the text hits join when the full text arrives, without retyping.
+
+Measured first (headless, 4x CPU, built bundle, main with 1.1a on): the enrichment was 74 MB of a 124 MB heap after GC
+(50 MB with it blocked) and 2.2-3.7 s of main-thread CPU in the first ~20 s (chunk parse 2.6 s sliced, idle search index
+1.2-1.4 s). A lite index (names, aliases, class, system) is 2 MB; one disease 8 KB median, 22 KB max.
+
+How it works:
+- Build (`tools/kb-enrich-chunks.mjs`, run by build-www): beside the 42 full chunks it writes 4 lite parts (2.3 MB: name,
+  system, class, source, pages, aliases, referenceOnly, chapter, infection/non-infectious mimics, crossLinks), 256 disease
+  buckets (`kbBucket(id)`, about 170 KB each) and the differential graph kb-search.js `related()` builds from every
+  disease (`g0.*.json`, 0.56 MB), all named in the same manifest. www grows about 45 MB on disk (the buckets repeat the
+  chunks, which stay for the kill switch).
+- Launch (`kb-loader.js`): only the lite parts, one per task. `KB_ENRICHMENT.byId` has every id in the same order from
+  the start; a full entry REPLACES the lite one in place. `window.SMD_KBDATA`: `isFull(id)`, `get(id)`, `getMany(ids)`,
+  `when(ids, fn)` (runs now if full, else after the buckets), `full()` (every bucket, then `smd-kb-full`), `loadDdx()`.
+  Flag off, 1.1a off, or any lite file missing: the whole KB loads as before and SMD_KBDATA says everything is full.
+- Readers: the disease reader (`openDiseaseRef`, waits for its bucket and the graph so Related topics match), the
+  management panel (`openMgmt`) and the non-infective result page wait for their one disease. MaiK waits for the full KB
+  (`StewardRAG.ready()`, and the on-device path when retrieval is unlinked; the MaiK sheet already warms it on open).
+  Search over a lite index asks for the full text; the index is rebuilt in slices and `smd-kb-index` makes the
+  universal search, the global search and the Knowledge Library run their query again; Onco search repaints on
+  `smd-kb-full`. iPathway shows "Loading pathways" until the full KB is in. Mimics, the directory, bulletins and MaiK
+  name lookups read lite fields only.
+- Kill switches: `smd_fastup_kbsplit = "0"` (or `?fastupkbsplit=0`), or `smd_fastup = "0"`.
+
+Numbers (headless, 4x CPU, built bundle, 3 runs each, split off vs on):
+
+| | Off (1.1a) | On (1.1b) |
+|---|---|---|
+| Heap after boot, after GC | 123-125 MB | 59 MB |
+| Main-thread CPU, first ~20 s | 10.3-10.5 s | 7.3-7.8 s |
+| KB ready (after navigation start) | 6.5-7.2 s | 4.9-5.5 s |
+| Idle CPU, the 10 s after boot settles | 2.8 s | 1.5-1.9 s |
+| DOMContentLoaded / load | 4.2-4.8 / 4.9-5.5 s | 3.9-4.2 / 4.5-4.9 s |
+| Open one disease (pancreatitis) | 905-1125 ms | 724-747 ms |
+| First full-text need (search, MaiK) | 0 (already loaded) | 2.4-3.0 s in the background, worst task 66 ms; index rebuild about 1 s |
+
+Worst task at boot is unchanged (600-700 ms, not the KB). A session that searches disease text or asks MaiK ends up
+holding the full KB as before; one that only opens diseases keeps the ~65 MB saving. Note: an ICU Care Plan resolves
+its diagnosis through `SMD_REASON.search`, so opening one also asks for the full text (by name it resolves at once).
+
+Tests: `kb-enrich-chunks.test.mjs` (13: lite fields and order, one bucket gives the identical entry in place, full() is
+byte-identical to the two scripts, the graph equals kb-search's own, bucket arithmetic agrees, kill switches, missing
+lite file falls back), `run-fastup-kbsplit-ui.mjs` (built bundle: 5 readers same article text and Related topics as with
+the split off, Library search text hits join without retyping, universal search, KB and reasoning search, Onco search,
+iPathway catalogue, MaiK retrieval chunk count; 3 runs, all pass). `bench/boot/run.mjs` gained `--root www` and a heap
+reading after a forced GC.
+
+Left: 3.1 search Worker (+3.2 WASM), 3.6 images in a Worker, 3.7 IndexedDB, 3.8 ECG (optional), 5.4 (held).

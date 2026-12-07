@@ -309,6 +309,13 @@
 
   /* ---------- querying ---------- */
   var asyncTimer = null;
+  // FASTUP 1.1b: the Knowledge Base text has arrived and its search index is rebuilt: run the open query again so
+  // diseases matched only in their text join the list (names, aliases and abbreviations were already shown).
+  try {
+    G.addEventListener("smd-kb-index", function () {
+      if (input && ST.q && document.body.classList.contains("us-open")) setQuery(ST.q);
+    });
+  } catch (e) {}
   function setQuery(q) {
     ST.q = q; ST.sel = -1; if (input && input.value !== q) input.value = q;
     clearBtn.hidden = !q;
