@@ -319,6 +319,18 @@ try {
   ok(await until(`return /All \\d+ topics/.test(document.querySelector("#smdPrep .pn-cm-th").textContent);`, 3000), "custom module: All topics clears the pick");
   if (process.env.SHOTS) await shot("custom-topics");
 
+  // ---- Voice on any practice set (owner 2026-12-07): a mic in the question bar starts Voice mode on this set
+  await ev(`PREP.close(); PREP.open(); return 1;`);
+  await until(`return !!document.querySelector("#smdPrep .pn-home, #smdPrep .pn-body");`, 5000);
+  await ev(`PREP._host.run([{ id: "vt-1", q: "Which nerve supplies the deltoid?", o: ["Axillary", "Radial", "Musculocutaneous", "Ulnar"], a: 0, exp: "The axillary nerve." }, { id: "vt-2", q: "Second?", o: ["a", "b", "c", "d"], a: 1 }], "study", "Voice check"); return 1;`);
+  ok(await until(`return !!document.querySelector("#smdPrep [data-act=v-voicehere]");`, 5000), "voice: every practice question has a mic in its bar");
+  await click("#smdPrep [data-act=v-voicehere]");
+  ok(await until(`return !!document.querySelector("#smdPrep #pvVoice") && !document.querySelector("#smdPrep [data-act=v-voicehere]");`, 5000), "voice: the mic starts Voice mode on this set (voice bar shown, mic gone)");
+  if (process.env.SHOTS) await shot("voice-here");
+  await ev(`PREP._host.run([{ id: "vt-3", q: "Timed?", o: ["a", "b", "c", "d"], a: 0 }], "exam", "Timed check"); return 1;`);
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-q") && !document.querySelector("#smdPrep [data-act=v-voicehere]") && !document.querySelector("#smdPrep #pvVoice");`, 5000), "voice: no mic in a timed test, and the earlier voice session did not follow into it");
+  await ev(`PREP.close(); return 1;`);
+
   // ---- screenshots only: custom module, bookmarks, downloads, My stats
   if (process.env.SHOTS) {
     for (const [act, name] of [["custom", "custom"], ["bookmarks", "bookmarks"], ["downloads", "downloads"], ["a-stats", "stats"]]) {

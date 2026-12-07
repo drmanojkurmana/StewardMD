@@ -2438,3 +2438,9 @@ coupon based access (coupon created in admin)".
   chip per topic; `cm.tops[sid]` holds picked module ids (none = all); `cmMods` feeds both `startCustom` and
   `scopeCustom`. Tests: `test/prep-decks.test.mjs` delete-everywhere case, `test/prep-ss-groups.test.mjs`,
   `test/run-prep-ui.mjs` custom-module topic checks.
+- **Voice on any MCQ (owner 2026-12-07):** every study-mode question set shows a mic in the question bar
+  (`PREP_PLAY.micHtml(r)`, added in prep.js next to the bookmark). Tapping it (`v-voicehere` -> `voiceHere`) turns the
+  set on screen into a Voice mode run: `r.onRender` gets `voiceStep` (chained after any existing hook), then
+  `resumeVoice()` unlocks audio inside the tap and reads from the current question; same bar, Repeat, Stop, speed, natural
+  voice download and spoken answers as Voice mode. Not in timed tests. Leaving stops it (`PREP_PLAY.back`). Test:
+  `test/run-prep-ui.mjs` "voice:" checks.

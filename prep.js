@@ -3003,7 +3003,7 @@
       acts = '<span class="pn-more"><button type="button" class="pn-ib" data-act="actsmenu" aria-haspopup="true" aria-expanded="false" aria-label="More actions">' + ico("dots") + "</button>" +
         '<div class="pn-qmenu" role="group" aria-label="Question actions" hidden>' + acts + "</div></span>";
     }
-    acts = bmBtn + acts;
+    acts = bmBtn + (G.PREP_PLAY && G.PREP_PLAY.micHtml ? G.PREP_PLAY.micHtml(r) : "") + acts;
     var right = r.mode === "exam" ? clk : acts || clk ? '<span class="pn-acts">' + clk + acts + "</span>" : "";
     var fb = "", revealFb = false;
     if (shown) {
