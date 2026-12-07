@@ -2467,3 +2467,10 @@ Test: `test/account-purge-prep.test.mjs` (real schema + migrations, another user
 - With Phonon reading, the mic is re-opened after each reading (`liveFresh`), since web view audio may take the audio session.
 - Dock: `.pv-vdock` dark pill, flowing light (`.pv-vglow i`, state via `data-st` listen/speak/think/idle/off), state line `#pvVoiceT` + heard words / hint `#pvVoiceS`.
 - Settings ▸ Voice models (voice.js): "Downloaded on this phone" (all installed Whisper models + the natural voice, sizes, delete) and "PrepNucleus Voice mode" (tiny listener + natural voice).
+
+### Voice mode liquid waves, Import MCQs on Your decks, 2x speed (2026-12-07, round 3)
+- Dock light is two canvases in `prep-play.js` (`waveDraw`/`waveRun`): a CSS-blurred glow layer (3 colours, additive in dark) and a shaded liquid body with a crest sheen. Height follows the voice: `PREP_VOICE.level()` (real loudness of the natural voice, 20 ms envelope from `envOf`), a speech-like swell for the phone voice, a surge when words are heard. Silence = still river at the floor. rAF runs only while the dock is on screen; reduced motion draws one still frame.
+- The user's own mic loudness is not available to JS (the Whisper plugin does not emit levels), so their waves surge when words are recognised (about 1 s late). True mic level needs a native change + store build.
+- Dock headline is the live words: the sentence being read, then the words heard; the state sits under it.
+- Your decks: Make a deck and Import MCQs side by side (`.pc-mk2`, `g-imp` routes through prep.js to PREP_IMPORT).
+- Speeds now 0.75 to 2x (`SPEEDS` in prep-lessons.js, shared with lessons).

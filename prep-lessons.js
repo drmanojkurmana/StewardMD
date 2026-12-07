@@ -33,7 +33,7 @@
   function ON(el, site, type, fn, opts) { if (G.PREP_DOM && G.PREP_DOM.on) return G.PREP_DOM.on(el, site, type, fn, opts); el.addEventListener(type, fn, opts); }
 
   /* ================= pure ================= */
-  var SPEEDS = [0.75, 1, 1.25, 1.5];
+  var SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];   // up to 2x (owner 2026-12-07)
   var XP_STEP = 10;
   // 12: up to 10 teaching steps plus 2 image steps (owner 2026-11-07: add images, never trim lessons)
   var LIM = { steps: [4, 12], txWords: [40, 90], sayWords: 120, cols: [2, 5], rows: [2, 8], nodes: [3, 8], perLevel: 3, points: [1, 6] };

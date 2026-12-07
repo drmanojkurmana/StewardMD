@@ -110,6 +110,8 @@ body.dark .pn-root .pc-pimg { background: #e9eef0; }
 .pn-root .pc-pulse { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--pn-pri); box-shadow: 0 0 0 0 var(--pn-pri); animation: pc-pulse 1.6s ease-out infinite; }
 @keyframes pc-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pn-pri) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
 .pn-root .pc-capl { text-align: center; }
+.pn-root .pc-mk2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.pn-root .pc-mk2 .pn-btn { width: 100%; }
 .pn-root .pc-skel { height: 76px; border-radius: var(--pn-r-lg); background: linear-gradient(90deg, var(--pn-s1) 0%, var(--pn-s2) 50%, var(--pn-s1) 100%); background-size: 200% 100%; animation: pc-shimmer 1.4s ease-in-out infinite; }
 @keyframes pc-shimmer { to { background-position: -200% 0; } }
 .pn-root .pc-decks .pn-load { padding: 12px; }

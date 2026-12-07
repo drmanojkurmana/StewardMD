@@ -742,7 +742,9 @@
   function renderDecks(host) {
     var esc = host.esc, cl = capsNow();
     host.paint(host.bar("Your decks", "Questions and cards from your PDF or notes", "back") + '<div class="pn-body" id="pcDecksView"><div id="pcHb"></div>' +
-      '<button type="button" class="pn-btn pri" data-act="c-new">' + host.ico("plus") + " Make a deck</button>" +
+      // Two ways in, side by side (owner 2026-12-07): make questions from your PDF or notes, or bring in MCQs you already have.
+      '<div class="pc-mk2"><button type="button" class="pn-btn pri" data-act="c-new">' + host.ico("plus") + " Make a deck</button>" +
+      (G.PREP_IMPORT ? '<button type="button" class="pn-btn" data-act="g-imp">' + host.ico("dl") + " Import MCQs</button>" : "") + "</div>" +
       (cl ? '<p class="pn-mut pn-small pc-capl" id="pcCapLine">' + esc(cl) + "</p>" : "") +
       (job && !jobResult ? '<button type="button" class="pn-mod pc-live" data-act="c-prog"><span class="pc-pulse" aria-hidden="true"></span><span class="pn-mb"><b>Making questions for ' + esc(job.m.title) + "</b><small>" + job.round.accepted + " of " + job.round.target + " ready. Show progress</small></span>" + host.ico("chev") + "</button>" : "") +
       '<div id="pcDecks" class="pc-decks" aria-busy="true"><div class="pc-skel" aria-hidden="true"></div><div class="pc-skel" aria-hidden="true"></div><p class="pn-load" role="status">Loading your decks…</p></div>' +

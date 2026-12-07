@@ -78,8 +78,9 @@ test("boldHtml escapes and bolds; boldTerms lists the terms", () => {
   assert.equal(P.boldHtml("odd ** mark"), "odd ** mark");
   assert.deepEqual(P.boldTerms("**x** and **y z**"), ["x", "y z"]);
 });
-test("speeds cycle 0.75, 1, 1.25, 1.5; swipe needs a clear horizontal move", () => {
-  assert.deepEqual([0.75, 1, 1.25, 1.5].map(P.nextSpeed), [1, 1.25, 1.5, 0.75]);
+test("speeds cycle 0.75, 1, 1.25, 1.5, 1.75, 2; swipe needs a clear horizontal move", () => {
+  assert.deepEqual([0.75, 1, 1.25, 1.5, 1.75, 2].map(P.nextSpeed), [1, 1.25, 1.5, 1.75, 2, 0.75]);
+  assert.equal(P.speedLabel(2), "2x"); assert.equal(P.speedLabel(1.75), "1.75x");
   assert.equal(P.speedLabel(0.75), ".75x");
   assert.equal(P.swipeDir(-80, 10), 1); assert.equal(P.swipeDir(80, 10), -1);
   assert.equal(P.swipeDir(-40, 0), 0); assert.equal(P.swipeDir(-80, 70), 0);
