@@ -2986,7 +2986,7 @@
       // Study tools (prep-tools.js): a crossed-out option dims until the answer shows; its toggle sits beside it.
       var xs = TOOLS ? TOOLS.strikeBtn(r, k, shown, locked) : "";
       if (xs && TOOLS.struck(r, k)) cls += " px-struck";
-      return '<li' + (xs ? ' class="px-ol"' : "") + '><button type="button" class="' + cls + '" data-act="answer" data-k="' + k + '"' + (locked ? " disabled" : shown ? ' aria-disabled="true"' : "") + ' aria-pressed="' + (k === chosen) + '"><span class="pn-l">' + L[k] + "</span><span>" + lfOpt(o) + "</span>" +
+      return '<li' + (xs ? ' class="px-ol"' : "") + '><button type="button" class="' + cls + '" data-act="answer" data-k="' + k + '"' + (locked ? " disabled" : shown ? ' aria-disabled="true"' : "") + ' aria-pressed="' + (k === chosen) + '"><span class="pn-l" data-n="' + (k + 1) + '">' + L[k] + "</span><span>" + lfOpt(o) + "</span>" +
         (shown && k === it.a ? '<span class="pn-mark">' + ico("check") + "</span>" : shown && k === chosen ? '<span class="pn-mark">' + ico("x") + "</span>" : !shown && k === chosen ? '<span class="pn-mark pn-pick" aria-hidden="true">' + ico("check") + "</span>" : "") + "</button>" + xs + "</li>";
     }).join("");
     // Your own deck's questions stay on this phone: no bookmark (bookmarks reload from the bank) and no report.

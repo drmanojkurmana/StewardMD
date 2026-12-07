@@ -2456,3 +2456,7 @@ Test: `test/account-purge-prep.test.mjs` (real schema + migrations, another user
 ### Paste the reply = instant module (2026-12-07)
 - `takeReply` in `prep-import.js`: whatever the Paste button reads (native `@capacitor/clipboard`, else `navigator.clipboard.readText`), or whatever is pasted into the box, is parsed and saved as the module at once (student mode). No "Read" or "Make" tap.
 - The native clipboard plugin is NOT in the store binaries yet (not in `ios/App/CapApp-SPM/Package.swift`). Until a store build with `cap sync`, iOS relies on WebKit's Paste bubble and Android WebView refuses `readText`, so the fallback focuses the box and builds on paste.
+
+### Voice mode on Whisper tiny + dock (2026-12-07)
+- iOS: Voice mode listens with Whisper `tiny-q5_1` (31 MB, downloads on first Voice mode start) through `SMD_NATIVE.transcribeWhisper`, prompt "Option A. Option B. ...", 700 ms end-of-speech stop. Android keeps the system recogniser (its Whisper plugin has no end-of-speech stop). Whisper error falls back to the system recogniser.
+- Voice controls moved from a top bar to a bottom dock (`.pv-vdock`, four dots: speak/listen/think/idle via `data-st`); choices show "A 1" while voice is on (`.pv-von`, `data-n` on `.pn-l`). MaiK buddy stands on the dock (`PREP_BUDDY.place`).
