@@ -12921,3 +12921,20 @@ fields; the full text loads the first time full-text search or MaiK needs it, th
 would not fall and MaiK retrieval would need a port). While it loads, search shows name, alias and abbreviation hits and
 adds the text hits when it arrives. Flag `smd_fastup_kbsplit` (default ON; `"0"` turns it off). Do not read a heavy
 field of `KB_ENRICHMENT.byId[id]` without `SMD_KBDATA.when/get/full`.
+
+## 2026-12-07 - Native launch logo is back (reverses "native launch mark removed", 2026-09-09)
+Owner: "Fix 2 second pause blank screen on opening app ... atleast logo showing up on screen immediately on click".
+The blank was native: with `launchShowDuration: 0` the Capacitor splash never shows, so after the launch screen the
+WebView sat empty in `LaunchBackground` for about 2 s while WebKit/Chromium started (headless first paint is ~400 ms,
+so the web bundle is not the cause). Owner chose, from options, "Native logo, web keeps it":
+- iOS `LaunchScreen.storyboard` and Android's system splash (`launch_logo_splash`, centred, the only place Android allows)
+  show the boot splash's finished logo, 107 pt/dp. iOS puts it 64.8 pt above centre; Android starts centred.
+- A native view (`MainViewController.showLaunchLogo`, `MainActivity.showLaunchLogo`) keeps the same logo over the
+  WebView through the blank gap. Android's glides from centre to 64.8 dp above centre in 320 ms.
+- On the phone the web splash starts from the finished logo (`.sbs-held`, no stroke draw, no stroke haptics), at the same
+  107 px / -64.8 px (it is kept out of the Display zoom while held), and at its painted handoff calls
+  `SmdDevice.launchLogo({up:false})`; the native view is removed with no fade (identical pixels underneath).
+  `setBootSplash({up:false})` and an 8 s timer also remove it.
+- Images come from the web splash itself: `tools/make-launch-logo.mjs` (run after any splash logo change).
+- Kill switch: localStorage `smd_launch_logo = "0"` brings the stroke draw back (the native logo still shows at launch).
+- Needs a native rebuild of both apps; an OTA alone changes only the web half. Test: `test/run-launch-logo-ui.mjs`.

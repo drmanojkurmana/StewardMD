@@ -63,11 +63,25 @@ public class SmdDevicePlugin extends Plugin {
         powerReceiver = null;
     }
 
-    // iOS twin skips its privacy cover while the boot splash is up. Android has no such cover at launch,
-    // so this only acknowledges the call (JS calls one API on both platforms).
+    // iOS twin skips its privacy cover while the boot splash is up. Android has no such cover at launch;
+    // {up: false} (the splash is gone) also takes down the native launch logo if it is somehow still up.
     @PluginMethod
     public void setBootSplash(PluginCall call) {
+        if (!call.getBoolean("up", false)) hideLaunchLogo();
         call.resolve();
+    }
+
+    // The web boot splash has painted the launch logo ({up: false}): remove the native one (MainActivity). No fade:
+    // the web draws the identical logo in the same place underneath.
+    @PluginMethod
+    public void launchLogo(PluginCall call) {
+        if (!call.getBoolean("up", false)) hideLaunchLogo();
+        call.resolve();
+    }
+
+    private void hideLaunchLogo() {
+        Activity a = getActivity();
+        if (a instanceof MainActivity) ((MainActivity) a).hideLaunchLogo();
     }
 
     @PluginMethod

@@ -17,8 +17,8 @@
  *   - phase 2 is the personalised boot splash (84px avatar, status dot), read from the SAME
  *     localStorage "stewardmd_account" record the sidebar/profile use, in both themes, with a
  *     passive "Loading your workspace" pill; both phases fit inside one three-second total,
- *   - the native iOS/Android launch surfaces are unbranded and manual-hide, so the HTML trace is
- *     the first visible logo and begins at the actual native handoff rather than behind it,
+ *   - the native iOS/Android launch surfaces carry the launch logo (owner 2026-12-07, was unbranded) and are
+ *     manual-hide; the web splash takes the finished logo over in place (test/run-launch-logo-ui.mjs),
  *   - guests/first-time users do NOT get it and keep the classic splash for the whole boot,
  *     are never gated, and still auto-hide,
  *   - prefers-reduced-motion still stills every interstitial,
@@ -86,8 +86,8 @@ try {
   const iosLaunch = readFileSync(join(ROOT, "ios/App/App/Base.lproj/LaunchScreen.storyboard"), "utf8");
   const androidTheme = readFileSync(join(ROOT, "android/app/src/main/res/values/styles.xml"), "utf8");
   const capConfig = JSON.parse(readFileSync(join(ROOT, "capacitor.config.json"), "utf8"));
-  ok(!/image="Splash"/.test(iosLaunch), "iOS native launch surface has no standalone logo");
-  ok(/windowSplashScreenAnimatedIcon">@android:color\/transparent</.test(androidTheme), "Android native launch icon is transparent");
+  ok(!/image="Splash"/.test(iosLaunch) && /image="LaunchLogo"/.test(iosLaunch), "iOS native launch surface shows the launch logo, not the old Splash image");
+  ok(/windowSplashScreenAnimatedIcon">@drawable\/launch_logo_splash</.test(androidTheme), "Android native launch icon is the launch logo");
   ok(capConfig.plugins.SplashScreen.launchAutoHide === false, "native splash waits for the painted web handoff");
 
   let ver, t = 0;

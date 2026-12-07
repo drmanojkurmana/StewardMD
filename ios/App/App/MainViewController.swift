@@ -32,6 +32,36 @@ class MainViewController: CAPBridgeViewController {
             webView?.backgroundColor = launchBackground
             webView?.scrollView.backgroundColor = launchBackground
         }
+        MainViewController.showLaunchLogo(on: webView)
+    }
+
+    // Launch logo (owner 2026-12-07: "logo showing up on screen immediately on click"). LaunchScreen.storyboard shows
+    // the logo from the tap; once the launch screen goes, the web view is still blank for about 2 s while WebKit starts.
+    // This view keeps the same logo, same size and spot (107 pt, 64.8 pt above centre), over the web view until the web
+    // boot splash, which draws the identical logo there, has painted and calls SmdDevice.launchLogo({up: false}).
+    // setBootSplash({up: false}) and an 8 s timer also take it down, so it can never stay stuck.
+    static let launchLogoTag = 0x534D_444C   // "SMDL"
+
+    static func showLaunchLogo(on host: UIView?) {
+        guard let host = host, host.viewWithTag(launchLogoTag) == nil,
+              let image = UIImage(named: "LaunchLogo") else { return }
+        let logo = UIImageView(image: image)
+        logo.tag = launchLogoTag
+        logo.contentMode = .scaleAspectFit
+        logo.isUserInteractionEnabled = false
+        logo.translatesAutoresizingMaskIntoConstraints = false
+        host.addSubview(logo)
+        NSLayoutConstraint.activate([
+            logo.widthAnchor.constraint(equalToConstant: 107),
+            logo.heightAnchor.constraint(equalToConstant: 107),
+            logo.centerXAnchor.constraint(equalTo: host.centerXAnchor),
+            logo.centerYAnchor.constraint(equalTo: host.centerYAnchor, constant: -64.8)
+        ])
+        DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak logo] in logo?.removeFromSuperview() }
+    }
+
+    static func hideLaunchLogo(on host: UIView?) {
+        host?.viewWithTag(launchLogoTag)?.removeFromSuperview()
     }
 }
 
@@ -155,7 +185,8 @@ public class SmdDevicePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "getPowerState", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "haptic", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getTextScale", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "setBootSplash", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "setBootSplash", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "launchLogo", returnType: CAPPluginReturnPromise)
     ]
 
     override public func load() {
@@ -190,6 +221,18 @@ public class SmdDevicePlugin: CAPPlugin, CAPBridgedPlugin {
         let up = call.getBool("up") ?? false
         DispatchQueue.main.async {
             SceneDelegate.bootSplashUntil = up ? Date().addingTimeInterval(20) : nil
+            if !up { MainViewController.hideLaunchLogo(on: self.bridge?.webView) }
+            call.resolve()
+        }
+    }
+
+    // The web boot splash has painted the launch logo itself ({up: false}): take the native one down. No fade: the
+    // web draws the identical logo underneath, so the swap is invisible.
+    @objc func launchLogo(_ call: CAPPluginCall) {
+        let up = call.getBool("up") ?? false
+        DispatchQueue.main.async {
+            if up { MainViewController.showLaunchLogo(on: self.bridge?.webView) }
+            else { MainViewController.hideLaunchLogo(on: self.bridge?.webView) }
             call.resolve()
         }
     }

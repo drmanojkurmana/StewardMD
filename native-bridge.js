@@ -977,13 +977,14 @@
     // path (sbs-fast: no logo motion). haptics.js loads deferred, so each beat looks it up when it fires.
     try {
       var SB = document.getElementById("smdBootSplash");
-      if (SB && !SB.classList.contains("sbs-fast")) [[0, "light"], [468, "light"], [936, "medium"], [1190, "heavy"], [1260, "heavy"], [1560, "success"]].forEach(function (b) {
+      if (SB && !SB.classList.contains("sbs-fast") && !SB.classList.contains("sbs-held")) [[0, "light"], [468, "light"], [936, "medium"], [1190, "heavy"], [1260, "heavy"], [1560, "success"]].forEach(function (b) {
         setTimeout(function () { try { var H = window.SMD_HAPTICS; if (H && H[b[1]] && !document.hidden) H[b[1]](); } catch (e) { /* no-op */ } }, b[0]);
       });
     } catch (e) { /* no-op */ }
     try {
       var P = window.Capacitor && window.Capacitor.Plugins;
       if (P && P.SplashScreen) P.SplashScreen.hide();
+      if (P && P.SmdDevice && P.SmdDevice.launchLogo) { var rl = P.SmdDevice.launchLogo({ up: false }); if (rl && rl.catch) rl.catch(function () {}); }
     } catch (e) { /* no-op */ }
   }
   // Hand off from the native splash as soon as #smdBootSplash has painted (double rAF from index.html)
