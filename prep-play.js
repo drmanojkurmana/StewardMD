@@ -189,6 +189,61 @@
     if (rest.length === 1) return rest[0] === "correct" || rest[0] === "right";
     return rest.length === 2 && rest[0] === "is" && (rest[1] === "correct" || rest[1] === "right");
   }
+  /* Live listening (owner 2026-12-07): the always-on mic catches ONLY the programmed words, or a near spelling of
+     them: next, skip, repeat, stop, slower, faster, and "option" with a letter or number. Anything else (the reader's
+     own voice, chatter, Whisper's "Thank you." on silence) is no command. Short utterances only, so a sentence that
+     merely contains "next" never fires. Returns { cmd } or { k } or null. */
+  var LIVE_CMD = { next: "next", nex: "next", necks: "next", nest: "next", nexts: "next", skip: "skip", skips: "skip", skipped: "skip", skep: "skip", pass: "skip",
+    repeat: "repeat", repeats: "repeat", repeated: "repeat", repeal: "repeat", again: "repeat", stop: "stop", stops: "stop", stopp: "stop",
+    slower: "slower", slow: "slower", faster: "faster", fast: "faster" };
+  var LIVE_CUE = { option: 1, options: 1, opshun: 1, opsion: 1, auction: 1, optio: 1, oction: 1, ption: 1, answer: 1, number: 1 };
+  var LIVE_LET = { a: 0, ay: 0, eh: 0, b: 1, be: 1, bee: 1, bi: 1, c: 2, see: 2, sea: 2, si: 2, d: 3, dee: 3, de: 3, di: 3, e: 4, ee: 4,
+    "1": 0, one: 0, won: 0, "2": 1, two: 1, to: 1, too: 1, "3": 2, three: 2, tree: 2, "4": 3, four: 3, for: 3, "5": 4, five: 4 };
+  var LIVE_FILL = { please: 1, um: 1, uh: 1, uhh: 1, hmm: 1, okay: 1, ok: 1, so: 1, the: 1, go: 1, its: 1, it: 1, s: 1, is: 1, i: 1, say: 1, my: 1, and: 1, yes: 1 };
+  function lev1(a, b) {   // true when a and b differ by at most one edit
+    if (a === b) return true;
+    var la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false;
+    var i = 0, j = 0, e = 0;
+    while (i < la && j < lb) {
+      if (a.charAt(i) === b.charAt(j)) { i++; j++; continue; }
+      if (++e > 1) return false;
+      if (la > lb) i++; else if (lb > la) j++; else { i++; j++; }
+    }
+    return e + (la - i) + (lb - j) <= 1;
+  }
+  function liveCmdOf(t) {
+    if (LIVE_CMD[t]) return LIVE_CMD[t];
+    if (t.length < 4) return null;
+    var ks = ["next", "skip", "repeat", "stop", "slower", "faster"];
+    for (var i = 0; i < ks.length; i++) if (lev1(t, ks[i])) return ks[i] === "next" ? "next" : ks[i];
+    return null;
+  }
+  function liveCue(t) { return !!LIVE_CUE[t] || (t.length >= 5 && lev1(t, "option")) || (t.length >= 6 && lev1(t, "options")); }
+  function livePick(text, n) {
+    n = Math.max(1, Math.min(5, n || 4));
+    var w = words(text).reduce(function (o, t) { var m = /^(option|options)([a-e1-5])$/.exec(t); if (m) o.push(m[1], m[2]); else o.push(t); return o; }, []);
+    var c = w.filter(function (t) { return !LIVE_FILL[t]; });
+    if (!c.length || c.length > 4) return null;
+    // "option B", "option two": the cue then a letter or number (the last such pair wins: "option A no option C").
+    var k = null;
+    for (var i = 0; i < c.length - 1; i++) if (liveCue(c[i]) && LIVE_LET[c[i + 1]] != null) k = LIVE_LET[c[i + 1]];
+    if (k != null) return k < n ? { k: k } : null;
+    if (c.length <= 2) {
+      // A lone letter or digit ("B.", "3"): never a word like "to" or "for" on its own.
+      if (c.length === 1 && /^([a-e]|[1-5])$/.test(c[0])) { k = LIVE_LET[c[0]]; return k < n ? { k: k } : null; }
+      for (var j = 0; j < c.length; j++) { var cm = liveCmdOf(c[j]); if (cm) return { cmd: cm }; }
+    }
+    return null;
+  }
+  /* The reader's own voice comes back through the mic (no echo cancelling): a transcript made mostly of the words
+     just read aloud is that echo, and an answer the reader itself just said ("Option B.") is never taken from it. */
+  function echoOf(heard, said) {
+    var h = words(heard); if (!h.length || !said) return false;
+    var set = {}; words(said).forEach(function (t) { set[t] = 1; });
+    var hit = h.filter(function (t) { return set[t]; }).length;
+    return hit / h.length >= 0.6;
+  }
+  function saidOption(said, k) { return new RegExp("\\boption\\s+" + "abcde".charAt(k) + "\\b").test(words(said).join(" ")); }
   function parseVoice(text, options) {
     var n = (options || []).length || 4, w = voiceTokens(text);
     if (!w.length) return null;
@@ -371,7 +426,7 @@
       persona: persona(s.hr), spot: spot, bosses: bosses, focus: (s.fxm && s.fxm[month]) || 0 };
   }
 
-  var PURE = { hashStr: hashStr, shuffled: shuffled, spotPick: spotPick, istDay: istDay, parseVoice: parseVoice, standaloneLetter: standaloneLetter, partialVote: partialVote, pickAlternative: pickAlternative, choicePrompt: choicePrompt, optionRange: optionRange, listenText: listenText, missSay: missSay, missHeard: missHeard, voiceChoice: voiceChoice, sayWatchdogMs: sayWatchdogMs, joinOptionChunks: joinOptionChunks, PARTIAL_MS: PARTIAL_MS, SETTLE_MS: SETTLE_MS, earnFreeze: earnFreeze, applyFreezes: applyFreezes,
+  var PURE = { livePick: livePick, echoOf: echoOf, saidOption: saidOption, hashStr: hashStr, shuffled: shuffled, spotPick: spotPick, istDay: istDay, parseVoice: parseVoice, standaloneLetter: standaloneLetter, partialVote: partialVote, pickAlternative: pickAlternative, choicePrompt: choicePrompt, optionRange: optionRange, listenText: listenText, missSay: missSay, missHeard: missHeard, voiceChoice: voiceChoice, sayWatchdogMs: sayWatchdogMs, joinOptionChunks: joinOptionChunks, PARTIAL_MS: PARTIAL_MS, SETTLE_MS: SETTLE_MS, earnFreeze: earnFreeze, applyFreezes: applyFreezes,
     bossPick: bossPick, livesLeft: livesLeft, firstSentence: firstSentence, feedCards: feedCards, persona: persona, wrapped: wrapped, ym: ym, FREEZE_MAX: FREEZE_MAX, FREEZE_EXTRA: FREEZE_EXTRA, BOSS_N: BOSS_N, BOSS_LIVES: BOSS_LIVES };
   if (NODE) { module.exports = PURE; return; }
 
@@ -723,24 +778,83 @@
   // On-device speech: the native SpeechRecognition plugin through SMD_NATIVE.transcribe (it throws without the plugin),
   // else the Web Speech recognizer where the WebView has one.
   function nativeListen() { try { var C = G.Capacitor; return !!(G.SMD_NATIVE && G.SMD_NATIVE.transcribe && C && C.Plugins && C.Plugins.SpeechRecognition); } catch (e) { return false; } }
-  function canListen() { return !!(whOk() || nativeListen() || G.SpeechRecognition || G.webkitSpeechRecognition); }
-  /* Whisper tiny on the phone for the answer (owner 2026-12-07: the system recogniser kept missing "option B").
-     The Whisper plugin is already in the iOS store build; its end-of-speech stop exists on iOS only, so Android keeps
-     the system recogniser. The 31 MB model downloads quietly the first time Voice mode starts; until then, and
-     whenever it fails, the system recogniser listens as before. */
-  var WH_MODEL = "tiny-q5_1", wh = { ready: false, busy: false };
-  function whPlugin() { try { var C = G.Capacitor; return !!(G.SMD_NATIVE && G.SMD_NATIVE.transcribeWhisper && C && C.getPlatform && C.getPlatform() === "ios" && C.Plugins && C.Plugins.Whisper); } catch (e) { return false; } }
-  function whOk() { return wh.ready && whPlugin(); }
-  function whWarm() {
-    if (wh.ready || wh.busy || !whPlugin()) return;
-    var N = G.SMD_NATIVE; wh.busy = true;
-    N.whisperModelInstalled(WH_MODEL).then(function (r) {
-      if (r && r.installed) return r;
-      return N.downloadWhisperModel(WH_MODEL);
-    }).then(function () { wh.ready = true; wh.busy = false; }, function () { wh.busy = false; });
+  function canListen() { return !!(nativeListen() || G.SpeechRecognition || G.webkitSpeechRecognition); }
+  /* Whisper tiny, always listening (owner 2026-12-07). The Whisper plugin is in the iOS store build with continuous
+     capture (flushTranscribe); Android and older builds use the system recogniser in turns. Each session decides ONCE,
+     after the readiness check, which reader and which listener it uses, and keeps them: no switching mid-session. */
+  var WH_MODEL = "tiny-q5_1", LIVE_MS = 1000;
+  function whPlugin() { try { var C = G.Capacitor; return !!(G.SMD_NATIVE && G.SMD_NATIVE.transcribeWhisper && G.SMD_NATIVE.whisperCanFlush && G.SMD_NATIVE.whisperCanFlush() && C && C.getPlatform && C.getPlatform() === "ios"); } catch (e) { return false; } }
+  // Resolves true when the listening model is on the phone (downloading it first, with progress, if needed).
+  function whReady(V) {
+    if (!whPlugin()) return Promise.resolve(false);
+    var N = G.SMD_NATIVE;
+    return N.whisperModelInstalled(WH_MODEL).then(function (r) {
+      if (r && r.installed) return true;
+      V.whPct = 0; dockPaint();
+      return N.downloadWhisperModel(WH_MODEL, { onProgress: function (p) { if (P.voice === V) { V.whPct = p; dockPaint(); } } }).then(function () { V.whPct = null; return true; });
+    }).then(null, function () { V.whPct = null; return false; });
   }
-  // The hint steers Whisper to the answer words; it lists only the options this question has.
-  function whPrompt(n) { return L.slice(0, Math.max(1, Math.min(L.length, n || 4))).map(function (l) { return "Option " + l + "."; }).join(" "); }
+  function readyAll(V) {
+    V.readyP = prepareVoice(V);
+    V.allP = Promise.all([V.readyP, whReady(V)]).then(function (a) {
+      if (P.voice !== V) return;
+      V.mode = a[1] ? "live" : canListen() ? "turn" : "none";
+      V.ready = true;
+    });
+  }
+  // The live mic: one Whisper session; every second what it caught is transcribed and matched against the programmed words.
+  function liveStart(V) {
+    if (V.mode !== "live" || P.voice !== V || V.lv) return;
+    var N = G.SMD_NATIVE, lv = V.lv = { on: false, pend: 0, prev: "", prevAt: 0, q: [], cut: 0 };
+    function alive() { return P.voice === V && V.lv === lv; }
+    try {
+      N.transcribeWhisper({ model: WH_MODEL, language: "en", silenceEndpointMs: 0,
+        onStateChange: function (st) { if (!alive()) return; if (st === "listening") { lv.on = true; lv.cut = Date.now(); V.lvFails = 0; dockPaint(); } },
+        // Each flush transcribes the audio since the one before: [from, to] says whether the reader was talking in it.
+        onFlush: function (t) { if (!alive()) return; lv.pend = Math.max(0, lv.pend - 1); var w = lv.q.shift() || [0, Date.now()]; liveHeard(V, t, w[0]); },
+        onFinal: function () {},
+        // One restart; a second failure in a row hands the session to the tap (said once, never flipping back and forth).
+        onError: function () { if (!alive()) return; var f = (V.lvFails || 0) + 1; liveStop(V); if (f < 2) { V.lvFails = f; G.setTimeout(function () { liveStart(V); }, 400); } else { V.mode = "none"; dockPaint(); H.toast("The microphone stopped. Tap your answers, or tap Repeat to try again."); } } });
+    } catch (e) { V.lv = null; V.mode = "none"; dockPaint(); return; }
+    lv.tm = G.setInterval(function () {
+      if (!alive()) { G.clearInterval(lv.tm); return; }
+      if (lv.on && lv.pend < 1) { var now = Date.now(); lv.q.push([lv.cut || now - LIVE_MS, now]); lv.cut = now; lv.pend++; try { N.flushWhisper(); } catch (e) { lv.pend = 0; lv.q.pop(); } }
+    }, LIVE_MS);
+  }
+  function liveStop(V) {
+    var lv = V && V.lv; if (!lv) return;
+    V.lv = null; G.clearInterval(lv.tm);
+    try { G.SMD_NATIVE.cancelWhisper(); } catch (e) {}
+  }
+  // The natural voice plays through the web view, which may take the audio session back: the mic re-opens after reading.
+  function liveFresh(V) { if (V.mode === "live" && V.usePhonon) { liveStop(V); liveStart(V); V.afterMic = true; } }
+  function liveHeard(V, t, from) {
+    t = String(t || "").replace(/\[[^\]]*\]|\([^)]*\)/g, " ").trim();
+    var r = V.r; if (!t || !r || r.done) return;
+    var i = r.i, it = r.items[i], lv = V.lv; if (!it || !lv) return;
+    // Echo is possible only in audio that began before the reader fell silent (plus a little output latency). A slice
+    // that only overlaps the last moment of reading can hold at most its last words, so only those count as echo there.
+    var now = Date.now(), end = (V.saidAt || 0) + 300, said = "";
+    if (V.speaking) said = V.said || "";
+    else if ((from || 0) < end) said = end - (from || 0) > 700 ? V.said || "" : words(V.said || "").slice(-2).join(" ");
+    if (said && echoOf(t, said)) { lv.prev = ""; return; }
+    var p = livePick(t, it.o.length);
+    if (!p && lv.prev && now - lv.prevAt < 2200) p = livePick(lv.prev + " " + t, it.o.length);
+    lv.prev = p ? "" : t; lv.prevAt = now;
+    if (!p) return;
+    if (p.k != null && said && saidOption(said, p.k)) return;   // the reader's own "Option B."
+    heardPaint(t);
+    liveAct(V, r, i, p);
+  }
+  function liveAct(V, r, i, p) {
+    var st = V.step[i] || (V.step[i] = { asked: false, told: false }), answered = r.ans[i] >= 0;
+    function goNext() { V.tok++; hush(); var nx = H.root().querySelector("[data-act=next]"); if (nx) nx.click(); else H.finish(); }
+    if (p.cmd === "stop") return userStopVoice();
+    if (p.cmd === "repeat") { V.tok++; hush(); if (answered) st.told = false; else st.asked = false; return voiceStep(r); }
+    if (p.cmd === "next" || p.cmd === "skip") { if (!answered) r.ans[i] = -2; return goNext(); }
+    if (p.cmd === "slower" || p.cmd === "faster") return spokenSpeed(p.cmd, r, i);
+    if (p.k != null && !answered) { V.tok++; hush(); var b = H.root().querySelector('.pn-opt[data-k="' + p.k + '"]'); if (b) b.click(); }
+  }
   function lessonPure() { try { return (G.PREP_LESSONS && G.PREP_LESSONS._pure) || null; } catch (e) { return null; } }
   function sayChunksOf(text) { var P = lessonPure(); try { if (P && P.sayChunks) return P.sayChunks(text); } catch (e) {} return text ? [String(text)] : []; }
   function bestVoiceOf(voices) { var P = lessonPure(); try { if (P && P.bestVoice) return P.bestVoice(voices); } catch (e) {} return -1; }
@@ -759,8 +873,8 @@
   function setVoiceRate(r) { try { var s = store(); if (!s.lsp) s.lsp = { r: 1, au: 0 }; s.lsp.r = r; H.save(); } catch (e) {} }
   // The dock's dots follow what voice is doing: speak, listen, think, idle (owner 2026-12-07: Gemini-like, not a top bar).
   var vstLast = "idle";
-  function vst(st) { vstLast = st; var el = H && H.root && H.root().querySelector("#pvVoice"); if (el) el.setAttribute("data-st", st); }
-  function sayStatus(t) { var el = H && H.root && H.root().querySelector("#pvVoiceT"); if (el) el.textContent = t; }
+  function vst(st) { vstLast = st; dockPaint(); }
+  function sayStatus(t) { if (P.voice) P.voice.title = t; var el = H && H.root && H.root().querySelector("#pvVoiceT"); if (el) el.textContent = t; dockPaint(); }
   function hush() {
     try { var V = phonon(); if (V && V.stop) V.stop(); } catch (e) {}
     try { var T = tts(); if (T && T.stop) T.stop().catch(function () {}); else if (G.speechSynthesis) G.speechSynthesis.cancel(); } catch (e) {}
@@ -782,22 +896,7 @@
       return V.usePhonon;
     }, function () { V.dl = null; voiceDlPaint(); V.usePhonon = false; return false; });
   }
-  function voiceDlHtml() {
-    var V = P.voice;
-    if (!V || V.dl == null) return "";
-    var pc = Math.round(V.dl * 100);
-    return '<div class="pn-vdl pv-vdl" role="status" aria-live="polite"><div class="pn-vdl-row"><span class="pn-vdl-t"><b>Getting the natural voice</b><small>One time, 65 MB. Reading starts when it is ready.</small></span><span class="pn-vdl-pc">' + pc + '%</span></div><div class="pn-vdl-track"><i style="width:' + pc + '%"></i></div></div>';
-  }
-  function voiceDlPaint() {
-    var r = H && H.root && H.root(), el = r && r.querySelector("#pvVoiceDl");
-    if (!el) return;
-    var V = P.voice;
-    if (!V || V.dl == null) { el.innerHTML = ""; return; }
-    if (!el.firstChild) { el.innerHTML = voiceDlHtml(); return; }
-    var pc = Math.round(V.dl * 100), f = el.querySelector(".pn-vdl-track i"), t = el.querySelector(".pn-vdl-pc");
-    if (f) f.style.width = pc + "%";
-    if (t) t.textContent = pc + "%";
-  }
+  function voiceDlPaint() { dockPaint(); }
   // One sentence on the system voice (the lessons' bestVoice choice); done runs on end, on error or on watchdog.
   // alive, when given, is checked again right before speaking: sysVoiceIx resolves async, and a session
   // stopped meanwhile must never start a sentence.
@@ -823,8 +922,12 @@
   function speak(text, done, block) {
     var V = P.voice; if (!V) return;
     var tok = ++V.tok, rate = voiceRate();
-    V.speakingBlock = block || null; vst("speak");
-    var fin = function () { if (P.voice === V && tok === V.tok) { V.speakingBlock = null; done(); } };
+    V.speakingBlock = block || null; V.speaking = true; vst("speak");
+    var fin = function () {
+      if (P.voice !== V || tok !== V.tok) return;
+      V.speakingBlock = null; V.speaking = false; V.saidAt = Date.now();
+      liveFresh(V); dockPaint(); done();
+    };
     hush();
     var segs = Object.prototype.toString.call(text) === "[object Array]" ? text : [text], chunks = [];
     segs.forEach(function (s) { sayChunksOf(s).forEach(function (c) { chunks.push(c); }); });
@@ -835,16 +938,26 @@
       if (P.voice !== V || tok !== V.tok) return;
       if (idx >= chunks.length) { fin(); return; }
       var part = chunks[idx++], settled = false, routed = false;
+      V.said = (chunks[idx - 2] || "") + " " + part; V.saidAt = Date.now();
       function after() { if (settled) return; settled = true; G.setTimeout(next, idx >= chunks.length ? 0 : 120); }
       function sys() { if (routed) return; routed = true; systemSay(part, after, function () { return P.voice === V && tok === V.tok; }, rate); }
       var PV = phonon();
       if (!V.usePhonon || !PV || !(PV.usable && PV.usable())) { sys(); return; }
       try { if (V.afterMic) { V.afterMic = false; PV.unlock(); } } catch (e) {}   // the mic session may have quieted <audio>; re-prime it
       try { if (chunks[idx]) PV.prefetch(chunks[idx], rate); } catch (e) {}
-      var wd = G.setTimeout(function () { try { PV.stop(); } catch (e) {} sys(); }, sayWatchdogMs(part, rate));
-      function ok() { if (routed) return; routed = true; G.clearTimeout(wd); after(); }
-      function bad() { G.clearTimeout(wd); sys(); }
-      try { PV.say(part, rate).then(ok, bad); } catch (e) { bad(); }
+      // One voice per session (owner 2026-12-07: no switching to the phone voice and back). A stalled sentence is tried
+      // once more on the natural voice; only a second failure moves the rest of the session to the phone voice.
+      (function attempt(n) {
+        var over = false, wd = G.setTimeout(function () { try { PV.stop(); } catch (e) {} bad(); }, sayWatchdogMs(part, rate));
+        function ok() { if (over || routed) return; over = true; routed = true; G.clearTimeout(wd); after(); }
+        function bad() {
+          if (over || routed) return; over = true; G.clearTimeout(wd);
+          if (P.voice !== V || tok !== V.tok) return;
+          if (n < 1) return attempt(n + 1);
+          V.usePhonon = false; sys();
+        }
+        try { PV.say(part, rate).then(ok, bad); } catch (e) { bad(); }
+      })(0);
     }
     if (V.usePhonon == null && V.readyP) V.readyP.then(function (ok) { if (P.voice !== V || tok !== V.tok) return; if (V.usePhonon == null) V.usePhonon = !!ok; next(); });
     else next();
@@ -876,18 +989,9 @@
         if (v2.seen) armSettle(Math.max(10, (v2.seen.at + (v2.seen.ms || PARTIAL_MS)) - Date.now()));
       }, ms);
     }
-    V.wh = false;
     V.listening = true; vst("listen");
     try {
-      if (whOk()) {
-        V.wh = true; V.whSt = "";
-        V.stopL = function () { try { G.SMD_NATIVE.cancelWhisper(); } catch (e) {} };
-        G.SMD_NATIVE.transcribeWhisper({ model: WH_MODEL, language: "en", initialPrompt: whPrompt(V.opts.length), silenceEndpointMs: 700,
-          onStateChange: function (s) { V.whSt = s; if (s === "endpoint" || s === "transcribing") { hint("\u2026"); vst("think"); } },
-          onFinal: function (t) { fin(t); },
-          // A broken Whisper turn falls back to the system recogniser for the rest of this session.
-          onError: function () { wh.ready = false; fin("", "error"); } });
-      } else if (nativeListen()) {
+      if (nativeListen()) {
         V.stopL = G.SMD_NATIVE.transcribe({ language: "en-IN", onDevice: "prefer", partialResults: true, maxResults: 5,
           onPartial: function (t) { partial(t); },
           onMatches: function (ms) { if (ms && ms.length) partial(String(ms[0])); },
@@ -913,8 +1017,6 @@
     // About 10 s to think; a word still arriving at the limit buys a little more rather than being cut off.
     V.lt = G.setTimeout(function check() {
       if (got) return;
-      // Whisper: speech already ended and is being read, so wait for it; no speech at all is a plain miss.
-      if (V.wh && (V.whSt === "endpoint" || V.whSt === "transcribing") && !V.extended) { V.extended = true; V.lt = G.setTimeout(function () { fin(""); }, 6000); return; }
       if (V.heard && Date.now() - (V.heardAt || 0) < 1000 && !V.extended) { V.extended = true; V.lt = G.setTimeout(check, 2000); return; }
       fin(V.heard || "");
     }, 10000);
@@ -947,21 +1049,20 @@
     if (!proOk()) return;
     if (P.voice) stopVoice();
     var V = P.voice = { tok: 0, step: {}, listen: canListen(), heard: "", heardAt: 0, opts: [], dl: null, usePhonon: null, readyP: null, listening: false, speakingBlock: null };
-    V.readyP = prepareVoice(V); whWarm();
+    readyAll(V);
     H.loadingScreen("Voice mode", "Picking 10 questions…");
     draw(3, "voice" + Date.now()).then(function (items) {
       if (P.voice !== V) return;   // left while loading or downloading: nothing starts
       items = items.slice(0, 10);
       if (!items.length) { stopVoice(); H.toast("Voice mode needs a connection the first time."); return H.rerender(); }
       H.run(items, "study", "Voice mode", { onRender: voiceStep });
-      if (!V.listen) H.toast("Listening is not available here: tap your answer after each question.");
     }, function () { if (P.voice !== V) return; stopVoice(); H.toast("Voice mode needs a connection the first time."); H.rerender(); });
   }
   // Full clear (leaving or finishing): no voice bar on any later screen or run.
   function stopVoice() {
     var V = P.voice; P.voiceOff = null; vdockOff(); if (!V) return;
     P.voice = null;
-    V.tok++; stopListen(V);
+    V.tok++; stopListen(V); liveStop(V);
     hush();
     try { var PV = phonon(); if (PV && PV.release) PV.release(); } catch (e) {}   // as the lessons do on leaving
   }
@@ -971,7 +1072,7 @@
     var V = P.voice; if (!V) return;
     P.voiceOff = { r: V.r || (H && H.run_ ? H.run_() : null), step: V.step || {} };
     P.voice = null;
-    V.tok++; stopListen(V);
+    V.tok++; stopListen(V); liveStop(V);
     hush();
     try { var PV = phonon(); if (PV && PV.release) PV.release(); } catch (e) {}
     paintVoiceBar();
@@ -987,7 +1088,7 @@
     if (!canSpeak()) return H.toast("Voice mode needs speech on this phone.");
     var V = P.voice = { tok: 0, step: off.step || {}, listen: canListen(), heard: "", heardAt: 0, opts: [], dl: null, usePhonon: null, readyP: null, r: r, listening: false, speakingBlock: null };
     P.voiceOff = null;
-    V.readyP = prepareVoice(V); whWarm();
+    readyAll(V);
     paintVoiceBar();
     var st = V.step[r.i] || (V.step[r.i] = { asked: false, told: false });
     if (r.ans[r.i] < 0) st.asked = false; else st.told = false;   // an unanswered question is read again; an answered one retells its feedback and moves on
@@ -1005,6 +1106,8 @@
     V.lgen = (V.lgen || 0) + 1;   // a final still owed by the stopped recogniser must not answer now
     V.tok++; stopListen(V); hush();
     st.miss = 0;
+    if (V.ready && V.mode === "none" && whPlugin()) V.mode = "live";
+    if (V.ready && V.mode === "live" && !V.lv) { V.lvFails = 0; liveStart(V); }
     if (r.ans[i] < 0) st.asked = false; else st.told = false;
     voiceStep(r);
   }
@@ -1028,17 +1131,48 @@
     paintVoiceBar();
     sayStatus((cmd === "slower" ? "Slower \u00B7 " : "Faster \u00B7 ") + speedLabelOf(ss[n]));
     var V = P.voice; if (!V) return;
+    if (V.mode === "live") return;
     G.clearTimeout(V.gt);
     V.gt = G.setTimeout(function () { doListen(r, i); }, 900);
   }
+  /* The voice dock (owner 2026-12-07, after Gemini Live): one dark pill at the foot of the screen. A light flows along its
+     lower edge and follows the state (bright and quick while listening, gentle while reading, a shimmer while working
+     out what was said, still when off). Inside: the state, then the words just heard. Speed, Repeat and Stop beside. */
+  var VI = { rep: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>' };
+  function dockText() {
+    var V = P.voice;
+    if (!V) return { t: "Voice off", s: "Tap the mic to start again", st: "off" };
+    if (!V.ready) {
+      var bits = [];
+      if (V.dl != null) bits.push("Natural voice " + Math.round(V.dl * 100) + "%");
+      if (V.whPct != null) bits.push("Listening model " + Math.round(V.whPct * 100) + "%");
+      return { t: "Getting voice ready", s: bits.length ? bits.join(" \u00B7 ") : "Checking the voice and the microphone", st: "think" };
+    }
+    var n = V.opts && V.opts.length || 4, hint = V.mode === "live" ? (V.lv && V.lv.on ? "Say option " + optionRange(n) + ", or next" : "Opening the microphone")
+      : V.mode === "turn" ? "Say option " + optionRange(n) + " when asked" : "Tap your answer";
+    var fresh = V.heardTx && Date.now() - V.heardTxAt < 4000;
+    return { t: V.title || "Voice mode", s: fresh ? "\u201C" + V.heardTx + "\u201D" : hint, st: V.speaking ? "speak" : V.mode === "live" && V.lv && V.lv.on ? "listen" : vstLast };
+  }
+  function dockPaint() {
+    var root = H && H.root && H.root(), d = root && root.querySelector("#pvVoice"); if (!d) return;
+    var x = dockText(), t = d.querySelector("#pvVoiceT"), sb = d.querySelector("#pvVoiceS");
+    if (t && t.textContent !== x.t) t.textContent = x.t;
+    if (sb && sb.textContent !== x.s) sb.textContent = x.s;
+    d.setAttribute("data-st", x.st);
+  }
+  function heardPaint(t) { var V = P.voice; if (!V) return; V.heardTx = String(t).replace(/[.!?,]+$/, "").slice(0, 60); V.heardTxAt = Date.now(); dockPaint(); G.setTimeout(dockPaint, 4100); }
   function paintVoiceBar() {
-    var root = H && H.root && H.root(), chip = root && root.querySelector("#pvVoice"); if (!chip) return;
-    var prev = chip.querySelector("#pvVoiceT"), off = !P.voice, keep = !off && prev && prev.textContent !== "Voice off" ? prev.textContent : "", rate = voiceRate();
+    var root = H && H.root && H.root(), d = root && root.querySelector("#pvVoice"); if (!d) return;
+    var off = !P.voice, rate = voiceRate();
     root.classList.toggle("pv-von", !off);
-    if (off) chip.setAttribute("data-st", "off"); else if (chip.getAttribute("data-st") === "off") chip.setAttribute("data-st", "idle");
-    chip.innerHTML = '<span class="pv-orb" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pv-vstat"><span id="pvVoiceT">' + esc(keep || (off ? "Voice off" : "Voice mode")) + '</span></span>' +
-      '<span class="pv-vbtns"><button type="button" class="pn-link pv-vspd" data-act="v-voicespeed" aria-label="Reading speed ' + rate + ' times, change">' + esc(speedLabelOf(rate)) + '</button>' +
-      (off ? '<button type="button" class="pn-link" data-act="v-voicestart">Start voice</button>' : '<button type="button" class="pn-link" data-act="v-voicerepeat">Repeat</button><button type="button" class="pn-link" data-act="v-voicestop">Stop voice</button>') + '</span>';
+    d.innerHTML = '<div class="pv-vpill pv-vbtns"><span class="pv-vglow" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+      '<button type="button" class="pv-vb pv-vspd" data-act="v-voicespeed" aria-label="Reading speed ' + rate + ' times, change">' + esc(speedLabelOf(rate)) + "</button>" +
+      '<span class="pv-vtx" role="status" aria-live="polite"><span id="pvVoiceT"></span><span id="pvVoiceS"></span></span>' +
+      (off ? '<button type="button" class="pv-vb pv-vgo" data-act="v-voicestart" aria-label="Start voice">' + ic(VI.mic, 20) + "</button>"
+        : '<button type="button" class="pv-vb" data-act="v-voicerepeat" aria-label="Repeat">' + ic(VI.rep, 20) + '</button><button type="button" class="pv-vb pv-vx" data-act="v-voicestop" aria-label="Stop voice">' + ic(VI.x, 20) + "</button>") +
+      "</div>";
+    dockPaint();
   }
   function vdockOff() {
     var root = H && H.root && H.root(); if (!root) return;
@@ -1047,14 +1181,12 @@
     try { if (G.PREP_BUDDY && G.PREP_BUDDY.place) G.PREP_BUDDY.place(); } catch (e) {}
   }
   function ensureVoiceBar() {
-    var root = H.root(), bar = root.querySelector(".pn-bar");
-    if (bar && !root.querySelector("#pvVoice")) {
-      bar.insertAdjacentHTML("afterend", '<div id="pvVoiceDl"></div>');
-      root.insertAdjacentHTML("beforeend", '<div class="pv-voicebar pv-vdock" id="pvVoice" role="status" data-st="' + vstLast + '"></div>');
-    }
-    try { if (G.PREP_BUDDY && G.PREP_BUDDY.place) G.PREP_BUDDY.place(); } catch (e) {}   // the MaiK buddy stands on the dock
-    paintVoiceBar();
-    voiceDlPaint();
+    var root = H.root();
+    if (root.querySelector(".pn-bar") && !root.querySelector("#pvVoice")) {
+      root.insertAdjacentHTML("beforeend", '<div class="pv-vdock" id="pvVoice"></div>');
+      paintVoiceBar();
+      try { if (G.PREP_BUDDY && G.PREP_BUDDY.place) G.PREP_BUDDY.place(); } catch (e) {}   // the MaiK buddy stands on the dock
+    } else dockPaint();
   }
   function speakAsk(r, i) {
     var V = P.voice, it = r.items[i]; if (!V || !it) return;
@@ -1062,7 +1194,9 @@
     sayStatus("Reading the question");
     speak([it.q + "."].concat(it.o.map(function (o, k) { return "Option " + L[k] + ". " + o + "."; })), function () {
       if (P.voice !== V || V.r !== r || r.i !== i) return;
-      if (!V.listen || r.ans[i] >= 0) return sayStatus("Tap your answer");
+      if (r.ans[i] >= 0) return;
+      if (V.mode === "live") return sayStatus("Listening");
+      if (V.mode !== "turn") return sayStatus("Tap your answer");
       doListen(r, i);
     }, "ask");
   }
@@ -1122,6 +1256,18 @@
     if (r.done) return stopVoice();
     ensureVoiceBar();
     var i = r.i, it = r.items[i]; if (!it) return;
+    V.opts = it.o;
+    // Nothing is read until the reader and the listener are both ready; then one spoken confirmation.
+    if (!V.ready) {
+      if (!V.waitReady) { V.waitReady = true; V.allP.then(function () { if (P.voice !== V) return; dockPaint(); voiceStep(V.r); }); }
+      return;
+    }
+    if (!V.hello) {
+      V.hello = true; liveStart(V);
+      sayStatus("Voice ready");
+      return speak(V.mode === "live" ? "Voice ready. I am listening. Say option " + optionRange(it.o.length) + ", next, repeat or stop, any time." :
+        V.mode === "turn" ? "Voice ready. Say option " + optionRange(it.o.length) + " after each question." : "Voice ready. Tap your answers.", function () { voiceStep(r); }, "hello");
+    }
     var st = V.step[i] || (V.step[i] = { asked: false, told: false });
     if (r.ans[i] < 0 && !st.asked) { st.asked = true; speakAsk(r, i); }
     else if (r.ans[i] >= 0 && !st.told) { st.told = true; speakFb(r, i); }
@@ -1129,8 +1275,8 @@
   // Backgrounding must never leave audio or the mic running, nor fire a stale callback afterwards.
   if (G.document && G.document.addEventListener) G.document.addEventListener("visibilitychange", function () {
     if (G.document.visibilityState !== "hidden" || !P.voice) return;
-    var V = P.voice; V.tok++; V.muted = true; V.listening = false; V.speakingBlock = null;
-    stopListen(V);
+    var V = P.voice; V.tok++; V.muted = true; V.listening = false; V.speakingBlock = null; V.speaking = false;
+    stopListen(V); liveStop(V);
     hush();
     // Nothing resumes while hidden, so do not leave a stale "Listening…" behind: the tap path is live.
     try { var el = H && H.root && H.root().querySelector("#pvVoiceT"); if (el) el.textContent = "Tap your answer"; } catch (e) {}

@@ -225,8 +225,8 @@ try {
   ok(await until(`var r=PREP._st.run; return !!r && r.title === "Voice mode" && !!document.getElementById("pvVoice");`, 10000), "voice: a set with the voice bar");
   ok(await ev(`var b=[].slice.call(document.querySelectorAll("#pvVoice .pv-vbtns button")); return b.length===3 && b.every(function(x){ return x.getBoundingClientRect().height>=43; }) && b[0].offsetTop===b[1].offsetTop && b[1].offsetTop===b[2].offsetTop;`) === true, "voice bar: speed, Repeat and Stop voice on one row, each 44 px");
   await until(`var d=document.getElementById("pvVoice"), b=document.getElementById("pnBuddy"); return !b || (d && b.getBoundingClientRect().bottom <= d.getBoundingClientRect().top);`, 3000);   // he slides up in 0.22 s
-  const dock = JSON.parse(await ev(`var d=document.getElementById("pvVoice").getBoundingClientRect(), b=document.getElementById("pnBuddy"), bb=b&&b.getBoundingClientRect(), l=document.querySelector("#smdPrep .pn-opt .pn-l"); return JSON.stringify({ bottom: Math.round(innerHeight - d.bottom), dots: document.querySelectorAll("#pvVoice .pv-orb i").length, buddyOver: bb ? Math.round(bb.bottom - d.top) : -99, num: getComputedStyle(l, "::after").content });`));
-  ok(dock.bottom <= 2 && dock.dots === 4 && dock.buddyOver <= 0 && dock.num === '"1"', "voice: dock with four dots at the foot, MaiK buddy above it, choices numbered " + JSON.stringify(dock));
+  const dock = JSON.parse(await ev(`var d=document.getElementById("pvVoice").getBoundingClientRect(), b=document.getElementById("pnBuddy"), bb=b&&b.getBoundingClientRect(), l=document.querySelector("#smdPrep .pn-opt .pn-l"); return JSON.stringify({ bottom: Math.round(innerHeight - d.bottom), dots: document.querySelectorAll("#pvVoice .pv-vglow i").length, buddyOver: bb ? Math.round(bb.bottom - d.top) : -99, num: getComputedStyle(l, "::after").content });`));
+  ok(dock.bottom <= 2 && dock.dots === 4 && dock.buddyOver <= 0 && dock.num === '"1"', "voice: dock with its flowing light at the foot, MaiK buddy above it, choices numbered " + JSON.stringify(dock));
   ok(await until(`var r=PREP._st.run; return r && r.ans[0] === 1;`, 8000), "voice: heard B and answered B");
   ok(await until(`return PREP._st.run.i >= 1;`, 8000), "voice: told the verdict and moved on by itself");
   ok(await ev(`return window.__said.length >= 2 && /Option A\\./.test(window.__said.join(" "));`) === true, "voice: read the question and the options aloud");
@@ -267,20 +267,33 @@ try {
   await click("#smdPrep [data-act=v-voicestop]");
   ok(await until(`return /Voice off/.test(document.getElementById("pvVoice").textContent);`, 3000), "voice: Stop voice again leaves Voice off");
 
-  // ---- voice on Whisper tiny (iOS store build has the plugin): the answer comes from Whisper, steered to the options
+  // ---- live voice on Whisper tiny (iOS store build: continuous capture). The stub mic hears the reader's own words while
+  // it reads (echo, never an answer), then "Thank you." (Whisper on silence, ignored), then "Option C.", then "Skip.".
   await home();
-  await ev(`window.__capWas = window.Capacitor; window.__wh = [];
+  await ev(`window.__capWas = window.Capacitor; window.__wh = []; window.__liveQ = ["Thank you.", "Option C."];
     window.Capacitor = { getPlatform: function () { return "ios"; }, Plugins: { Whisper: {} } };
     window.__natWas = window.SMD_NATIVE; var N = window.SMD_NATIVE = Object.create(window.SMD_NATIVE || {});
+    N.whisperCanFlush = function () { return true; };
     N.whisperModelInstalled = function (m) { window.__wh.push("check:" + m); return Promise.resolve({ installed: true }); };
     N.downloadWhisperModel = function () { return Promise.reject(new Error("no")); };
-    N.cancelWhisper = function () {};
-    N.transcribeWhisper = function (o) { window.__wh.push(o); var n = window.__wh.length; setTimeout(function () { o.onStateChange && o.onStateChange("endpoint"); o.onFinal(n <= 2 ? "Option C." : ""); }, 60); return function () {}; };
+    N.cancelWhisper = function () { window.__wh.push("cancel"); };
+    N.transcribeWhisper = function (o) { window.__wh.push(o); window.__lo = o; setTimeout(function () { o.onStateChange("listening"); }, 30); return function () {}; };
+    N.flushWhisper = function () { var V = PREP_PLAY._p.voice, o = window.__lo, t;
+      if (window.__inject) { t = window.__inject; window.__inject = null; }
+      else if (V && V.speaking) t = V.said; else t = window.__liveQ.shift() || "";
+      setTimeout(function () { o.onFlush(t); }, 20); };
     return 1;`);
   await click("#smdPrep [data-act=v-voice]");
-  ok(await until(`var r=PREP._st.run; return r && r.title === "Voice mode" && r.ans[0] === 2;`, 10000), "voice (Whisper): heard Option C and answered C");
-  const whO = JSON.parse(await ev(`var o = window.__wh.filter(function (x) { return typeof x === "object"; })[0] || {}; return JSON.stringify({ check: window.__wh[0], model: o.model, lang: o.language, prompt: o.initialPrompt, end: o.silenceEndpointMs });`));
-  ok(whO.check === "check:tiny-q5_1" && whO.model === "tiny-q5_1" && whO.lang === "en" && /^Option A\. Option B\. Option C\. Option D\.$/.test(whO.prompt) && whO.end === 700, "voice (Whisper): tiny model, English, options hint, end-of-speech stop " + JSON.stringify(whO));
+  ok(await until(`var r=PREP._st.run; return r && r.title === "Voice mode" && r.ans[0] >= 0;`, 20000) && await ev(`return PREP._st.run.ans[0];`) === 2, "voice (live): the reader's own echo never answered; heard Option C and answered C " + await ev(`var V = PREP_PLAY._p.voice || {}, r = PREP._st.run; return JSON.stringify({ i: r.i, ans: r.ans, mode: V.mode, lv: !!V.lv, on: !!(V.lv && V.lv.on), speaking: V.speaking, title: V.title, q: window.__liveQ, heard: V.heardTx, said: V.said });`));
+  ok(await ev(`return /Voice ready\. I am listening/.test(window.__said.join(" "));`) === true, "voice (live): says Voice ready, I am listening");
+  const whO = JSON.parse(await ev(`var o = window.__wh.filter(function (x) { return typeof x === "object"; })[0] || {}; return JSON.stringify({ check: window.__wh[0], model: o.model, lang: o.language, prompt: o.initialPrompt || "", end: o.silenceEndpointMs, mode: PREP_PLAY._p.voice && PREP_PLAY._p.voice.mode });`));
+  ok(whO.check === "check:tiny-q5_1" && whO.model === "tiny-q5_1" && whO.lang === "en" && whO.prompt === "" && whO.end === 0 && whO.mode === "live", "voice (live): tiny model, English, no hint (no made-up answers on silence), mic never stops by itself " + JSON.stringify(whO));
+  ok(await until(`return PREP._st.run.i >= 1;`, 15000), "voice (live): moved on to question 2");
+  ok(await until(`var d=document.getElementById("pvVoice"); return d && d.getAttribute("data-st") === "listen" && /Listening/.test(document.getElementById("pvVoiceT").textContent) && /option A to D, or next/.test(document.getElementById("pvVoiceS").textContent);`, 15000), "voice (live): dock says Listening with the commands while the mic is open");
+  if (SHOTS) await shot("play-voice-live");
+  await ev(`window.__inject = "Skip."; return 1;`);
+  ok(await until(`return PREP._st.run.ans[1] === -2;`, 6000), "voice (live): Skip said any time skips the question");
+  ok(await ev(`return PREP_PLAY._p.voice.usePhonon === false && window.__wh.filter(function (x) { return x === "cancel"; }).length === 0;`) === true, "voice (live): one mic session (no restarts on the phone voice)");
   await ev(`var b = document.querySelector("#pvVoice [data-act=v-voicestop]"); if (b) b.click(); return 1;`);
   await ev(`window.Capacitor = window.__capWas; window.SMD_NATIVE = window.__natWas; return 1;`);
 

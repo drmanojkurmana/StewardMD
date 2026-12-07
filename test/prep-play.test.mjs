@@ -343,3 +343,18 @@ test("feed rhythm: a pearl after every third question, only from questions alrea
   assert.deepEqual(Object.keys(seen).sort(), ["q1", "q7"]);
   assert.equal(P.feedCards(items.slice(0, 7), [], seen).filter((c) => c.kind !== "q").length, 0, "seen pearls and no images: questions only");
 });
+
+test("live voice: only the programmed words, near spellings included (owner 2026-12-07)", () => {
+  const pick = (t, n = 4) => P.livePick(t, n);
+  for (const [t, k] of [["Option B.", 1], ["option two", 1], ["Option C!", 2], ["auction D", 3], ["Opsion 1", 0], ["B.", 1], ["3", 2], ["Option for.", 3], ["option 4", 3]]) assert.deepEqual(pick(t), { k }, t);
+  for (const [t, cmd] of [["Next.", "next"], ["next question", "next"], ["Necks.", "next"], ["Skip.", "skip"], ["Repeat.", "repeat"], ["reapeat", "repeat"], ["Again.", "repeat"], ["Stop.", "stop"], ["stopp", "stop"], ["Slower.", "slower"], ["faster", "faster"]]) assert.deepEqual(pick(t), { cmd }, t);
+  for (const t of ["Thank you.", "you", "", "to", "for", "The next step in management is surgery", "I think we should stop the drug now", "Option E."]) assert.equal(pick(t), null, t);
+  assert.equal(pick("Option D.", 3), null, "no option D on a three-option question");
+});
+
+test("live voice: the reader's own words are echo, a different answer is not", () => {
+  assert.equal(P.echoOf("Option A. Metformin.", "Option A. Metformin."), true);
+  assert.equal(P.echoOf("option c", "Option A. Metformin."), false);
+  assert.equal(P.saidOption("Option B. Gliclazide.", 1), true);
+  assert.equal(P.saidOption("Option B. Gliclazide.", 2), false);
+});
