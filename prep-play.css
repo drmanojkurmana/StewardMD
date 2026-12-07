@@ -35,16 +35,16 @@
 .pn-root .pv-boss-end.won .pn-big { color: var(--pn-ok); }
 .pn-root .pv-boss-end.lost .pn-big { color: var(--pn-bad); }
 
-/* Voice dock (owner 2026-12-07, after Gemini Live's bar): a dark pill at the foot of the PrepNucleus column (a flex
-   child, so the question scrolls above it and nothing is covered). Light flows along its lower edge and follows the
-   state: bright and quick while listening, gentle while reading, a shimmer while getting ready, gone when off.
-   The pill is dark in both themes, like the reference; teal and blue from the PrepNucleus dark palette. */
-.pn-root .pv-vdock { flex: 0 0 auto; width: 100%; max-width: 720px; margin: 0 auto; padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--pn-bg); }
-.pn-root .pv-vpill { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; gap: 6px; min-height: 64px; padding: 8px;
-  border-radius: 999px; background: #0b1a20; color: #e2f1ee; border: 1px solid rgba(66, 205, 181, .16); box-shadow: 0 10px 30px -12px rgba(7, 19, 24, .55); }
-.pn-root .pv-vglow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.pn-root .pv-vglow i { position: absolute; bottom: -62%; width: 56%; height: 120%; border-radius: 50%; filter: blur(16px); opacity: 0;
-  transition: opacity .5s var(--pn-ease), transform .5s var(--pn-ease); will-change: transform; }
+/* Voice dock (owner 2026-12-07, after Gemini Live: "it should mix into the lower screen rather than separate"). No box:
+   the light rises out of the bottom edge of the screen, full width, and fades up into the page; the state, the words
+   just heard and the round buttons float on it. A flex child at the foot of the PrepNucleus column, so the question
+   scrolls above it; the light reaches a little above it, never taking taps (pointer-events: none). */
+.pn-root .pv-vdock { position: relative; z-index: 1; flex: 0 0 auto; width: 100%; padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px)); background: transparent; }
+.pn-root .pv-vpill { position: static; display: flex; align-items: center; gap: 8px; max-width: 720px; min-height: 56px; margin: 0 auto; color: var(--pn-text); }
+.pn-root .pv-vglow { position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% + 110px); z-index: 0; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent); mask-image: linear-gradient(to top, #000 55%, transparent); }
+.pn-root .pv-vglow i { position: absolute; bottom: -50%; width: 58%; height: 125%; border-radius: 50%; filter: blur(22px); opacity: 0;
+  transition: opacity .5s var(--pn-ease); will-change: transform; }
 .pn-root .pv-vglow i:nth-child(1) { left: -12%; background: radial-gradient(closest-side, rgba(66, 205, 181, .95), rgba(66, 205, 181, 0)); }
 .pn-root .pv-vglow i:nth-child(2) { left: 18%; background: radial-gradient(closest-side, rgba(74, 140, 255, .9), rgba(74, 140, 255, 0)); }
 .pn-root .pv-vglow i:nth-child(3) { left: 46%; background: radial-gradient(closest-side, rgba(120, 230, 210, .9), rgba(120, 230, 210, 0)); }
@@ -57,16 +57,16 @@
 .pn-root .pv-vglow i:nth-child(3) { animation-delay: -1.7s !important; }
 .pn-root .pv-vglow i:nth-child(4) { animation-delay: -.4s !important; animation-direction: alternate-reverse !important; }
 @keyframes pv-flow { 0% { transform: translateX(-14%) scaleY(.85); } 50% { transform: translateX(6%) scaleY(1.15); } 100% { transform: translateX(16%) scaleY(.9); } }
+.pn-root .pv-vtx, .pn-root .pv-vb { position: relative; z-index: 1; }
 .pn-root .pv-vtx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 0 4px; }
-.pn-root #pvVoiceT { font-weight: 650; font-size: 16px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pn-root #pvVoiceS { font-size: 13px; line-height: 1.3; color: #a9c7bf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pn-root .pv-vb { flex: 0 0 auto; width: 46px; height: 46px; border-radius: 999px; border: 0; display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(255, 255, 255, .07); color: #e2f1ee; font: 650 14px/1 var(--pn-num); font-variant-numeric: tabular-nums; cursor: pointer;
-  transition: transform var(--pn-d-press) var(--pn-ease), background-color var(--pn-d-quick) var(--pn-ease); -webkit-tap-highlight-color: transparent; }
-.pn-root .pv-vb:active { transform: scale(.94); background: rgba(255, 255, 255, .14); }
-.pn-root .pv-vb:focus-visible { outline: 2px solid #42cdb5; outline-offset: 2px; }
-.pn-root .pv-vx { background: rgba(255, 255, 255, .12); }
-.pn-root .pv-vgo { background: #42cdb5; color: #071318; }
+.pn-root #pvVoiceT { font-weight: 650; font-size: 17px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pn-root #pvVoiceS { font-size: 13px; line-height: 1.3; color: var(--pn-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pn-root .pv-vb { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--pn-edge); display: inline-flex; align-items: center; justify-content: center;
+  background: var(--pn-card); color: var(--pn-text); box-shadow: var(--pn-shadow); font: 650 14px/1 var(--pn-num); font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: transform var(--pn-d-press) var(--pn-ease); -webkit-tap-highlight-color: transparent; }
+.pn-root .pv-vb:active { transform: scale(.94); }
+.pn-root .pv-vb:focus-visible { outline: 2px solid var(--pn-ring); outline-offset: 2px; }
+.pn-root .pv-vgo { background: #42cdb5; border-color: #42cdb5; color: #071318; }
 @media (prefers-reduced-motion: reduce) { .pn-root .pv-vglow i { animation: none !important; transition: none; } .pn-root .pv-vb { transition: none; } }
 /* Voice on: each choice carries its number too, so "option 2" and "option B" both read off the screen. */
 .pn-root.pv-von .pn-opt .pn-l { width: auto; min-width: 30px; padding: 0 7px; gap: 4px; }
