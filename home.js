@@ -4797,6 +4797,8 @@
       }
       kill.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
     } catch (e) {}
+    // MaiK history lives in IndexedDB (maik-store.js): every account's, after the loop so its wipe marker survives the reload
+    try { if (window.SMD_MKSTORE && SMD_MKSTORE.wipe) SMD_MKSTORE.wipe(["smd_maik_"]); } catch (e) {}
     try { if (window.SMD_RECENT && SMD_RECENT.clear) SMD_RECENT.clear(); } catch (e) {}
   }
   function doDeleteAccount() {
@@ -5187,7 +5189,8 @@
   var _maikHist = [];
   var MAIK_LS = "smd_maik_thread";
   // ── On-device conversation history (account-scoped) — a privacy feature: your MaiK history is
-  //    saved ONLY on this device (localStorage), never uploaded. Keyed per account (or per device
+  //    saved on this device (IndexedDB through maik-store.js since 2026-12-07; localStorage before), never uploaded
+  //    unless the doctor turns on the encrypted backup of the latest 10 in Settings (maik-backup.js). Keyed per account (or per device
   //    when signed out), so each doctor sees only their own conversations on their own phone. ──
   function maikAcctKey() {
     try {
@@ -5201,6 +5204,19 @@
   function maikConvKey() { return "smd_maik_convos_" + maikAcctKey(); }
   function maikThreadKey() { return MAIK_LS + "_" + maikAcctKey(); }   /* per-account active thread (was global smd_maik_thread -> leaked across accounts) */
   function maikActiveKey() { return "smd_maik_active_" + maikAcctKey(); }
+  /* MaiK history storage (owner 2026-12-07): conversations, their html, the open thread and saved answers go through
+   * SMD_MKSTORE (maik-store.js, IndexedDB; smd_maik_idb="0" puts them back in localStorage). This shim is the old
+   * localStorage behaviour, used only if maik-store.js did not load. */
+  var MKS = window.SMD_MKSTORE || {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    getAsync: function (k) { try { return Promise.resolve(localStorage.getItem(k)); } catch (e) { return Promise.resolve(null); } },
+    set: function (k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    remove: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
+    keys: function (p) { var a = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(p) === 0) a.push(k); } } catch (e) {} return a; },
+    whenReady: function (fn) { try { fn(); } catch (e) {} }, ready: true, mode: "ls"
+  };
+  var _mksErrAt = 0;
+  try { window.addEventListener("smd-mkstore-error", function () { var n = Date.now(); if (n - _mksErrAt < 60000) return; _mksErrAt = n; try { toast("Couldn’t save MaiK history: this device’s storage is full."); } catch (e) {} }); } catch (e) {}
   /* ABOUT ME: the doctor's preferences memory (owner, 2026-09-25). What mem0 would give, without its
    * cost: the DOCTOR (speciality, where they work, guidelines, a short note), never the patient, kept
    * on this device per account, and sent with each answer as one line of roughly 50 to 100 tokens.
@@ -5211,8 +5227,8 @@
   /* SAVED ANSWERS (owner ask 2026-10-02): "save this answer as a topic to read later". On this device,
    * per account, like conversations: [{id, topic, q, html, ts}], newest first. */
   function maikSavedKey() { return "smd_maik_saved_" + maikAcctKey(); }
-  function maikSavedLoad() { try { var a = JSON.parse(localStorage.getItem(maikSavedKey()) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function maikSavedStore(a) { try { localStorage.setItem(maikSavedKey(), JSON.stringify((a || []).slice(0, 300))); return true; } catch (e) { return false; } }
+  function maikSavedLoad() { try { var a = JSON.parse(MKS.get(maikSavedKey()) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function maikSavedStore(a) { try { return MKS.set(maikSavedKey(), JSON.stringify((a || []).slice(0, 300))) !== false; } catch (e) { return false; } }
   function maikMeLoad() { try { var m = JSON.parse(localStorage.getItem(maikMeKey()) || "{}"); return (m && typeof m === "object") ? m : {}; } catch (e) { return {}; } }
   function maikMeStore(m) { try { localStorage.setItem(maikMeKey(), JSON.stringify(m || {})); } catch (e) {} }
   // A patient's identity must never ride along: long digit runs (MRN, UHID, phone) and record words are refused.
@@ -5231,29 +5247,40 @@
   function maikConvHtml(rec) {
     if (!rec) return "";
     if (rec.html) return rec.html;   // written before the split index (audit T48)
-    try { return localStorage.getItem(maikConvHtmlKey(rec.id)) || ""; } catch (e) { return ""; }
+    try { return MKS.get(maikConvHtmlKey(rec.id)) || ""; } catch (e) { return ""; }
   }
-  function maikLoadConvos() { try { return JSON.parse(localStorage.getItem(maikConvKey()) || "[]") || []; } catch (e) { return []; } }
+  // The html of a conversation is read from IndexedDB on demand (it is the bulk of the history).
+  function maikConvHtmlAsync(rec) {
+    if (!rec) return Promise.resolve("");
+    if (rec.html) return Promise.resolve(rec.html);
+    return MKS.getAsync(maikConvHtmlKey(rec.id)).then(function (h) { return h || ""; }, function () { return ""; });
+  }
+  function maikLoadConvos() { try { return JSON.parse(MKS.get(maikConvKey()) || "[]") || []; } catch (e) { return []; } }
   function maikStoreConvos(list) {
     list = list || [];
     var keep = list.slice(0, 200), drop = list.slice(200);
     // Move any inline html to its own key, then write a small index (audit T48).
-    keep.forEach(function (r) { if (r && r.html) { try { localStorage.setItem(maikConvHtmlKey(r.id), r.html); } catch (e) {} } });
-    drop.forEach(function (r) { try { if (r) localStorage.removeItem(maikConvHtmlKey(r.id)); } catch (e) {} });
-    try { localStorage.setItem(maikConvKey(), JSON.stringify(keep.map(function (r) { return { id: r.id, title: r.title, ts: r.ts }; }))); } catch (e) {}
+    keep.forEach(function (r) { if (r && r.html) MKS.set(maikConvHtmlKey(r.id), r.html); });
+    drop.forEach(function (r) { if (r) MKS.remove(maikConvHtmlKey(r.id)); });
+    MKS.set(maikConvKey(), JSON.stringify(keep.map(function (r) { return { id: r.id, title: r.title, ts: r.ts }; })));
   }
   function maikDeleteConv(id) {
-    try { localStorage.removeItem(maikConvHtmlKey(id)); } catch (e) {}
-    maikStoreConvos(maikLoadConvos().filter(function (c) { return c.id !== id; }));
+    MKS.whenReady(function () {
+      MKS.remove(maikConvHtmlKey(id));
+      maikStoreConvos(maikLoadConvos().filter(function (c) { return c.id !== id; }));
+      try { if (window.SMD_MAIK_BACKUP) SMD_MAIK_BACKUP.deleted(id); } catch (e) {}
+    });
   }
   /* SIGN-OUT (audit T29): conversations, the active thread, About me and the route cache (which holds
    * question text) belong to the account that is leaving. signout-fix.js dispatches smd:signout before
    * its reload, while the account is still the signed-in one, so the keys below are that account's. */
   function maikWipeAccount() {
     try {
-      var acct = maikAcctKey(), pre = "smd_maik_convh_" + acct + "_", dead = [];
-      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(pre) === 0) dead.push(k); }
-      dead.concat([maikConvKey(), maikThreadKey(), maikActiveKey(), maikMeKey(), maikSavedKey(), "smd_maik_routes"]).forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      var acct = maikAcctKey(), pre = "smd_maik_convh_" + acct + "_";
+      // MKS.keys lists both stores; MKS.remove clears the key from IndexedDB and localStorage.
+      if (MKS.wipe) MKS.wipe([pre, "=" + maikConvKey(), "=" + maikThreadKey(), "=" + maikSavedKey()]);
+      else MKS.keys(pre).concat([maikConvKey(), maikThreadKey(), maikSavedKey()]).forEach(function (k) { MKS.remove(k); });
+      [maikActiveKey(), maikMeKey(), "smd_maik_routes"].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
       _maikTurns = []; _maikTopic = null; _maikBodyHTML = "";
     } catch (e) {}
   }
@@ -5269,13 +5296,20 @@
     try {
       if (!html || !/maik-b you/.test(html)) return;   // only persist a conversation once it has a question
       if (!_maikConvId) maikSetActive(maikNewConvId());
-      var list = maikLoadConvos(), i = -1;
-      for (var k = 0; k < list.length; k++) if (list[k].id === _maikConvId) { i = k; break; }
-      try { localStorage.setItem(maikConvHtmlKey(_maikConvId), html); } catch (e) {}
-      var rec = { id: _maikConvId, title: maikConvTitle(html), ts: Date.now() };
-      if (i >= 0) list[i] = rec; else list.unshift(rec);
-      list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
-      maikStoreConvos(list);
+      var id = _maikConvId, ts = Date.now();
+      // The index is read, changed and written back: wait for the store's first load so it is never rebuilt from nothing.
+      MKS.whenReady(function () {
+        try {
+          var list = maikLoadConvos(), i = -1;
+          for (var k = 0; k < list.length; k++) if (list[k].id === id) { i = k; break; }
+          MKS.set(maikConvHtmlKey(id), html);
+          var rec = { id: id, title: maikConvTitle(html), ts: ts };
+          if (i >= 0) list[i] = rec; else list.unshift(rec);
+          list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+          maikStoreConvos(list);
+          try { if (window.SMD_MAIK_BACKUP) SMD_MAIK_BACKUP.changed(); } catch (e) {}
+        } catch (e) {}
+      });
     } catch (e) {}
   }
   var _maikSaveTimer = null;
@@ -5284,16 +5318,39 @@
     if (_maikSaveTimer) clearTimeout(_maikSaveTimer);
     _maikSaveTimer = setTimeout(function () {
       _maikSaveTimer = null;
-      try { localStorage.setItem(maikThreadKey(), _maikBodyHTML); } catch (e) {}
+      MKS.set(maikThreadKey(), _maikBodyHTML);
       try { maikUpsertConv(_maikBodyHTML); } catch (e) {}
     }, 120);
   }
   function maikFlushThread(h) {
     if (_maikSaveTimer) { clearTimeout(_maikSaveTimer); _maikSaveTimer = null; }
     var target = (h != null) ? h : (_maikBodyHTML || "");
-    try { localStorage.setItem(maikThreadKey(), target); } catch (e) {}
+    MKS.set(maikThreadKey(), target);
     try { maikUpsertConv(target); } catch (e) {}
   }
+  /* The opt-in server backup of the latest 10 (maik-backup.js) reads and restores conversations through these.
+   * apply() writes what it restored from the server and drops what another phone deleted, in one index write. */
+  try {
+    if (window.SMD_MAIK_BACKUP) SMD_MAIK_BACKUP.bind({
+      list: function () { return maikLoadConvos(); },
+      html: function (rec) { return maikConvHtmlAsync(rec); },
+      apply: function (imports, removes) {
+        var gone = {}; (removes || []).forEach(function (id) { gone[id] = 1; MKS.remove(maikConvHtmlKey(id)); });
+        var list = maikLoadConvos().filter(function (c) { return c && !gone[c.id]; });
+        (imports || []).forEach(function (r) {
+          if (!r || !r.id || typeof r.html !== "string") return;
+          MKS.set(maikConvHtmlKey(r.id), r.html);
+          list = list.filter(function (c) { return c.id !== r.id; });
+          list.push({ id: r.id, title: r.title || maikConvTitle(r.html), ts: +r.ts || Date.now() });
+        });
+        list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+        maikStoreConvos(list);
+      },
+      refresh: function () { try { window.dispatchEvent(new CustomEvent("smd-maik-history")); } catch (e) {} }
+    });
+  } catch (e) {}
+  function maikBackupOn() { try { return !!(window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.isOn()); } catch (e) { return false; } }
+  function maikPrivLine() { return maikBackupOn() ? "Saved on this device. Your latest 10 are also backed up, encrypted (Settings)." : "Saved only on this device. Your history never leaves your phone."; }
   function maikAcctLabel() { try { var a = (window.SMD_ACCOUNT && SMD_ACCOUNT.profile && SMD_ACCOUNT.profile()) || null; return (a && a.email) || (window.SMD_AUTH && SMD_AUTH.currentUser && SMD_AUTH.currentUser.email) || ""; } catch (e) { return ""; } }
   function maikAgo(ts) { var s = Math.max(0, (Date.now() - (ts || 0)) / 1000); if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + "m ago"; if (s < 86400) return Math.floor(s / 3600) + "h ago"; if (s < 604800) return Math.floor(s / 86400) + "d ago"; try { return new Date(ts).toLocaleDateString(); } catch (e) { return ""; } }
   // ── V4: Universal Semantic Router — cached, runs on EVERY query so retrieval always keys off ONE
@@ -5327,7 +5384,10 @@
     } catch (e) { return true; }
   }
   // full rendered conversation (questions + answers); persisted device-local so it survives reloads/app relaunch (cleared with the New button). It is the app's own escaped markup, restored the same way the in-session copy already was.
-  var _maikBodyHTML = (function () { try { return localStorage.getItem(maikThreadKey()) || ""; } catch (e) { return ""; } })();
+  var _maikBodyHTML = (function () { try { return MKS.get(maikThreadKey()) || ""; } catch (e) { return ""; } })();
+  // The store loads IndexedDB in the background: once ready, the open thread comes from there (a MaiK sheet opened
+  // before that shows it too, see maikShowSaved).
+  MKS.whenReady(function () { try { if (!_maikBodyHTML) _maikBodyHTML = MKS.get(maikThreadKey()) || ""; } catch (e) {} });
   var _maikBusy = false;          // idempotency guard: one in-flight provider call at a time
   /* STOP BUTTON.
    *
@@ -6081,7 +6141,7 @@
           '<div class="maik-side-srch">' + MK.search + '<input id="maikSideSearch" type="search" placeholder="Search conversations" autocomplete="off" spellcheck="false"></div>' +
           '<div class="maik-side-lbl">Your conversations</div>' +
           '<div class="maik-side-list" id="maikSideList"></div>' +
-          '<div class="maik-side-priv">' + MK.lock + '<span>Saved only on this device. Your history never leaves your phone.</span></div>' +
+          '<div class="maik-side-priv">' + MK.lock + '<span id="maikSidePriv">' + maikPrivLine() + '</span></div>' +
           '<div class="maik-side-acct" id="maikSideAcct"></div>' +
         '</aside>' +
       '</div>' +
@@ -9432,7 +9492,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // test hook (dev/regression harnesses only — closures are otherwise unreachable)
     try { window.__MAIK_TEST = { resolveFollowup: maikResolveFollowup, getTopic: function () { return _maikTopic; }, setTopic: function (t) { _maikTopic = t; }, refineHTML: maikRefineHTML, refineCompose: maikRefineCompose, refineKnown: maikRefineKnown, refineRemember: maikRefineRemember, refineForget: function () { _maikRefined = {}; }, doseLookup: maikDoseLookup, buddyBusy: maikBuddyBusy, botSVG: maikBotSVG, docState: function () { return _mkdState ? { x: _mkdState.x, dir: _mkdState.dir, state: _mkdState.state, parked: !!_mkdState.parked } : null; }, docCue: maikDocCue, docClassify: maikDocClassify, route: maikRoute, calcFor: maikCalcFor, calcHTML: maikCalcHTML, toolChipsHTML: maikToolChipsHTML, webChipEl: maikWebChipEl, turns: function () { return _maikTurns.slice(); }, clearCache: function () { _maikCache = {}; }, companion: function () { return _mkc ? _mkc.state() : null; }, buddySet: function (v) { maikBuddySet(v); }, patchStream: (typeof maikPatchStream === "function" ? maikPatchStream : null) }; } catch (e) {}
     // restore the prior conversation verbatim (questions AND answers) for this session; else empty state
-    if (_maikBodyHTML && /maik-b you/.test(_maikBodyHTML)) { body.innerHTML = _maikBodyHTML; maikRestoreThread(); scroll(); } else { emptyState(); }
+    function maikShowSaved() { if (_maikBodyHTML && /maik-b you/.test(_maikBodyHTML)) { body.innerHTML = _maikBodyHTML; maikRestoreThread(); scroll(); return true; } return false; }
+    if (!maikShowSaved()) {
+      emptyState();
+      // opened before the history store finished loading: show the thread once it has, unless a question was asked meanwhile
+      if (!MKS.ready) MKS.whenReady(function () { try { if (body.isConnected && !body.querySelector(".maik-b.you")) maikShowSaved(); } catch (e) {} });
+    }
     /* A REOPENED CONVERSATION (owner, 2026-09-24): a saved thread comes back as HTML, which carries
      * no memory and no listeners, so MaiK forgot the conversation and Copy / Regenerate / Edit /
      * Yes / No / Create prescription did nothing. Rebuild both from what is on screen. Chips that
@@ -9459,6 +9524,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       try { inp.focus(); inp.select(); } catch (e) {}
       function done() { try { row.remove(); } catch (e) {} }
       function save() {
+        if (!MKS.ready) { MKS.whenReady(save); return; }   // never write the list over a copy still loading
         var t = inp.value.replace(/\s+/g, " ").trim() || "Saved";
         var cl = host.cloneNode(true);
         Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-save-row,button"), function (x) { x.remove(); });
@@ -9658,22 +9724,34 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function maikSideEls() { return { wrap: sheet.querySelector("#maikSideWrap"), list: sheet.querySelector("#maikSideList"), acct: sheet.querySelector("#maikSideAcct"), search: sheet.querySelector("#maikSideSearch") }; }
     function maikRenderSide(filter) {
       var e = maikSideEls(); if (!e.list) return;
+      try { var pv = sheet.querySelector("#maikSidePriv"); if (pv) pv.textContent = maikPrivLine(); } catch (x) {}
       var q = String(filter || "").toLowerCase().trim();
       var convos = maikLoadConvos().filter(function (c) { return c && c.title && (!q || c.title.toLowerCase().indexOf(q) >= 0); });
       e.list.innerHTML = convos.length ? convos.map(function (c) {
         return '<div class="maik-side-item' + (c.id === _maikConvId ? " active" : "") + '"><button class="maik-side-open" type="button" data-conv="' + c.id + '"><span class="maik-side-t">' + maikEscH(c.title) + '</span><span class="maik-side-d">' + maikAgo(c.ts) + '</span></button><button class="maik-side-del" type="button" data-del="' + c.id + '" aria-label="Delete conversation">' + MK.trash + '</button></div>';
       }).join("") : ('<div class="maik-side-empty">' + (q ? "No matching conversations." : "No saved conversations yet. Ask MaiK anything to start.") + '</div>');
-      if (e.acct) { var em = maikAcctLabel(); e.acct.innerHTML = em ? ('<div class="maik-side-av">' + maikEscH(em.slice(0, 2).toUpperCase()) + '</div><div class="maik-side-em"><b>' + maikEscH(em) + '</b><span>Signed in &middot; history on this device</span></div>') : '<div class="maik-side-av">?</div><div class="maik-side-em"><b>Guest</b><span>History saved on this device</span></div>'; }
+      if (e.acct) { var em = maikAcctLabel(); e.acct.innerHTML = em ? ('<div class="maik-side-av">' + maikEscH(em.slice(0, 2).toUpperCase()) + '</div><div class="maik-side-em"><b>' + maikEscH(em) + '</b><span>Signed in &middot; ' + (maikBackupOn() ? "latest 10 backed up" : "history on this device") + '</span></div>') : '<div class="maik-side-av">?</div><div class="maik-side-em"><b>Guest</b><span>History saved on this device</span></div>'; }
     }
     function maikOpenSide() { var e = maikSideEls(); if (!e.wrap) return; try { maikMeShow(false); maikBuddyShow(false); maikBgShow(false); maikSavedShow(false); } catch (e2) {} maikRenderSide(""); if (e.search) e.search.value = ""; e.wrap.hidden = false; requestAnimationFrame(function () { e.wrap.classList.add("open"); }); }
     function maikCloseSide() { var e = maikSideEls(); if (!e.wrap) return; e.wrap.classList.remove("open"); setTimeout(function () { try { e.wrap.hidden = true; } catch (x) {} }, 220); }
     function maikOpenConv(id) {
       var rec = maikLoadConvos().filter(function (c) { return c.id === id; })[0]; if (!rec) return;
-      maikSetActive(id); _maikBodyHTML = maikConvHtml(rec); _maikTurns = []; _maikRefined = {}; _maikTopic = null; _maikCache = {};
-      if (body) { body.innerHTML = _maikBodyHTML; maikRestoreThread(); scroll(); }
-      try { localStorage.setItem(maikThreadKey(), _maikBodyHTML); } catch (e) {}
-      maikCloseSide();
+      // the html is read from IndexedDB on demand (a few ms); a second tap meanwhile wins
+      var tok = (_maikOpenTok = (_maikOpenTok || 0) + 1);
+      return maikConvHtmlAsync(rec).then(function (h) {
+        if (tok !== _maikOpenTok) return;
+        maikSetActive(id); _maikBodyHTML = h; _maikTurns = []; _maikRefined = {}; _maikTopic = null; _maikCache = {};
+        if (body) { body.innerHTML = _maikBodyHTML; maikRestoreThread(); scroll(); }
+        MKS.set(maikThreadKey(), _maikBodyHTML);
+        maikCloseSide();
+      });
     }
+    var _maikOpenTok = 0;
+    // conversations restored from the backup (or deleted on another phone) show in an open list
+    (function () {
+      function onHist() { if (!sheet.isConnected) { window.removeEventListener("smd-maik-history", onHist); return; } var e = maikSideEls(); if (e.wrap && !e.wrap.hidden) maikRenderSide(e.search ? e.search.value : ""); }
+      try { window.addEventListener("smd-maik-history", onHist); } catch (x) {}
+    })();
     var _menuBtn = sheet.querySelector("#maikMenu"); if (_menuBtn) _menuBtn.addEventListener("click", maikOpenSide);
     var _sideClose = sheet.querySelector("#maikSideClose"); if (_sideClose) _sideClose.addEventListener("click", maikCloseSide);
     var _sideOv = sheet.querySelector("#maikSideOv"); if (_sideOv) _sideOv.addEventListener("click", maikCloseSide);
@@ -9726,9 +9804,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var t = ev.target && ev.target.closest ? ev.target.closest("[data-sv-back],[data-sv-del]") : null; if (!t) return;
       if (t.hasAttribute("data-sv-back")) { maikSavedShow(false); return; }
       var id = t.getAttribute("data-sv-del");
-      maikSavedStore(maikSavedLoad().filter(function (r) { return r && r.id !== id; }));
-      maikSavedShow(true);
-      try { toast("Deleted"); } catch (e) {}
+      MKS.whenReady(function () {
+        maikSavedStore(maikSavedLoad().filter(function (r) { return r && r.id !== id; }));
+        maikSavedShow(true);
+        try { toast("Deleted"); } catch (e) {}
+      });
     });
     /* ---- MaiK buddy chooser. Classic stays the default until the owner picks one of the three. ---- */
     var MAIK_BD_SHORT = { attending: "Attending", oncall: "On-Call", bot: "Bot", classic: "Classic", off: "Standing" };

@@ -311,6 +311,15 @@ export async function purgeUserData(env, uid) {
   }
   const mk = lcKv(env);
   if (mk) { try { await mk.delete("maik:budget:v2:" + uid); await mk.delete("maik:budget:" + uid); out.budget = true; } catch (e) {} }
+  // The opt-in MaiK history backup (functions/api/maik/backup): its row is keyed by sha256("maik-backup|" + uid).
+  if (env && env.PREP_ARENA_DB) {
+    try {
+      const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("maik-backup|" + uid)));
+      const uh = Array.from(d, (b) => b.toString(16).padStart(2, "0")).join("");
+      await env.PREP_ARENA_DB.prepare("DELETE FROM maik_backup WHERE uh = ?").bind(uh).run();
+      out.maikBackup = true;
+    } catch (e) {}   // no table yet: nothing was ever backed up
+  }
 
   // Firestore: the private profile, and the directory pointer that makes them findable by ID.
   try {

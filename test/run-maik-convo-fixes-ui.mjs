@@ -93,7 +93,7 @@ try {
   await sleep(200);
   await ev(`var i=document.querySelector("#maikBody .maik-save-in"); i.value="Breast staging"; document.querySelector("#maikBody .maik-save-ok").click(); return 1;`);
   await sleep(200);
-  ok(await ev(`var k=Object.keys(localStorage).filter(function(k){return k.indexOf("smd_maik_saved_")===0})[0]; var a=JSON.parse(localStorage.getItem(k)||"[]"); return a.length===1 && a[0].topic==="Breast staging" && /IIIB/.test(a[0].html) && !/maik-fb/.test(a[0].html);`) === true, "the answer is stored under its topic, without its buttons");
+  ok(await ev(`var S=window.SMD_MKSTORE; var k=(S?S.keys("smd_maik_saved_"):Object.keys(localStorage).filter(function(k){return k.indexOf("smd_maik_saved_")===0}))[0]; var a=JSON.parse((S?S.get(k):localStorage.getItem(k))||"[]"); return a.length===1 && a[0].topic==="Breast staging" && /IIIB/.test(a[0].html) && !/maik-fb/.test(a[0].html);`) === true, "the answer is stored under its topic, without its buttons");
   await shot("saved");
   await ev(`document.getElementById("maikMenu").click(); return 1;`); await sleep(500);
   ok(await ev(`return document.getElementById("maikSideSavedN").textContent;`) === "1", "the sidebar shows 1 saved answer");

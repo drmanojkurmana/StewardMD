@@ -12957,3 +12957,10 @@ New image paths: call `SMD_IMG.fast()` first; do not decode camera photos on the
 first access at launch 0.2 ms; no felt gain for making 114 readers async. MaiK history can hit the ~5 MB localStorage
 quota (silent save failures): a separate data question for the owner, not done. 3.8: the ECG digitiser runs in
 `kardiox-digitize-worker.js` (same code; flag `smd_fastup_ecgworker`, default ON); Rust WASM not done.
+
+## 2026-12-07 - MaiK history moves to IndexedDB; optional encrypted backup of the latest 10
+Owner chose this over closing 3.7: MaiK history (conversations, open thread, saved answers) was silently failing to
+save once localStorage (~5 MB) filled. It now lives in IndexedDB (`maik-store.js`, kill switch `smd_maik_idb="0"`,
+default ON). The server copy of the latest 10 is a Settings option, OFF by default, because MaiK history was promised
+to stay on the phone; on, it is encrypted on the phone before upload (prep-sync model) and turning it off deletes it.
+Do not make the backup on by default or widen it past 10 without asking the owner.

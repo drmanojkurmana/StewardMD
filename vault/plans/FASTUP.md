@@ -482,3 +482,10 @@ Numbers: a 3000x4680 paper ECG (like a phone photo): pixel work 150-200 ms at 1x
 Test: `run-fastup-ecgworker-ui.mjs` (identical result, no long task, same error on a blank page, kill switch).
 
 FASTUP status: every planned item is done or closed with numbers, except 5.4 (held by the owner).
+
+### 2026-12-07 - Follow-up to 3.7: MaiK history to IndexedDB (owner's data decision, not a speed item)
+3.7 stays closed as a speed item. The MaiK history quota problem it found was taken by the owner: history moved to
+IndexedDB (`maik-store.js`, `smd_maik_idb`, default ON) plus an opt-in encrypted backup of the latest 10 (Settings,
+default OFF). Numbers at 4x CPU, 20 conversations / 3.3 MB: localStorage use 3.3 MB -> 0; opening a conversation
+32-94 ms (async) vs under 1 ms; no new main-thread long task at start; 8 MB of history saves (localStorage throws).
+Details: vault/modules/MaiK.md, "History in IndexedDB".

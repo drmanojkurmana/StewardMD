@@ -608,3 +608,33 @@ Tests: `test/maik-figures.test.mjs` (+4), `run-maik-convo-fixes-ui.mjs`, `run-ma
   has not reached the mic in 8 s and no download is under way, cancels it (`SMD_NATIVE.cancelWhisper()`,
   which now bumps the session token so a pending model check cannot start the mic later) and falls back to
   Fast. `recGen` drops late callbacks from the replaced session. UI test: `test/run-maik-mic-reset-ui.mjs`.
+
+## History in IndexedDB + opt-in encrypted backup of the latest 10 (2026-12-07)
+Owner: "Save latest 10 on server too", "Rest indexed as you said", "Give the user option in settings".
+- **Store**: `maik-store.js` (`window.SMD_MKSTORE`, loaded before the home bundle). Conversations (index
+  `smd_maik_convos_<acct>`, html `smd_maik_convh_<acct>_<id>`), the open thread (`smd_maik_thread_<acct>`) and saved
+  answers (`smd_maik_saved_<acct>`) live in IndexedDB `smd_maik`/`kv` under the same key strings. About me, the active
+  id and the route cache stay in localStorage. Small keys are read into memory at start (`get` is synchronous); the
+  html keys are only listed and read with `getAsync` when a conversation is opened (`maikConvHtmlAsync`).
+- **Migration**: every start moves those keys from localStorage to IDB and removes them only after the transaction
+  commits. A key written straight to localStorage later (older code, old tests) is adopted on the next `get`.
+- **Before ready**: reads fall back to localStorage/pending writes; read-modify-write paths (`maikUpsertConv`, saved
+  answers save/delete, conversation delete) wait with `whenReady` so an index is never rebuilt from nothing.
+- **Sign-out**: `maikWipeAccount` calls `SMD_MKSTORE.wipe(rules)`. signout-fix.js reloads right after the event, which
+  can abort an IDB transaction, so the rules are written to localStorage `smd_maik_wipe` first and finished at the
+  next start. Erase all data / account delete (`smdWipeLocalData`) wipes every account's MaiK keys the same way.
+- **Kill switch**: localStorage `smd_maik_idb = "0"`: back to localStorage, and whatever is in IDB is copied back (what
+  fits; the rest stays in IDB). A failed IDB write fires `smd-mkstore-error` and home toasts once a minute.
+- **Backup** (`maik-backup.js`, `window.SMD_MAIK_BACKUP`; server `functions/api/maik/backup/[[path]].js`): OFF by
+  default. Settings > Preferences "Back up MaiK history" (needs sign-in). On: the newest 10 conversations, encrypted
+  on the phone (AES-GCM, HKDF(uid, server salt, "maik-backup-v1"), the prep-sync model and its stated limits), one
+  blob per user in D1 `maik_backup` (PREP_ARENA_DB; the endpoint creates the table; migration 0009 for the record),
+  1 MB cap (the oldest are left out to fit). Sync on turning on, 15 s after a change or delete, once per start.
+  Merge: newer ts wins, server-only conversations are restored (new phone, reinstall), deletions travel as 180-day
+  tombstones. Off: DELETE (retried next start if offline). Account delete purges the row (`purgeUserData`).
+  The MaiK list footer says "never leaves your phone" only while the backup is off.
+- Tests: `test/run-maik-idb-ui.mjs` (32 checks, both phones against a fake server), `test/maik-backup.test.mjs`,
+  `test/maik-backup-route.test.mjs`. Old UI tests that read these keys from localStorage now read `SMD_MKSTORE`.
+- Numbers (Playwright, 4x CPU, 20 conversations / 3.3 MB): localStorage use 3.3 MB -> 0; store ready in the
+  background at 4.1-4.5 s after navigation (app boot dominates; nothing waits on it); opening a conversation 32-94 ms
+  (async IDB read) vs under 1 ms from localStorage; 8 MB of history saves and reloads (localStorage throws at that size).
