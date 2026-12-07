@@ -200,6 +200,11 @@
   var LIVE_LET = { a: 0, ay: 0, eh: 0, b: 1, be: 1, bee: 1, bi: 1, c: 2, see: 2, sea: 2, si: 2, d: 3, dee: 3, de: 3, di: 3, e: 4, ee: 4,
     "1": 0, one: 0, won: 0, "2": 1, two: 1, to: 1, too: 1, "3": 2, three: 2, tree: 2, "4": 3, four: 3, for: 3, "5": 4, five: 4 };
   var LIVE_FILL = { please: 1, um: 1, uh: 1, uhh: 1, hmm: 1, okay: 1, ok: 1, so: 1, the: 1, go: 1, its: 1, it: 1, s: 1, is: 1, i: 1, say: 1, my: 1, and: 1, yes: 1 };
+  var SETUP_PH = [{ say: "yes", label: "Yes", prompt: "Let\u2019s set up your voice. It takes half a minute, once. This is how I will read your questions: turn the volume up if it is too quiet. Say yes if you can hear me." },
+    { say: "option A", label: "Option A", tgt: "k0" }, { say: "option C", label: "Option C", tgt: "k2" },
+    { say: "next", label: "Next", tgt: "next" }, { say: "repeat", label: "Repeat", tgt: "repeat" }];
+  var SETUP_HALL = { "thank you": 1, thanks: 1, you: 1, bye: 1, "thank you for watching": 1, "thanks for watching": 1, "thank you very much": 1 };
+  var SETUP_YES = { yes: 1, yeah: 1, yep: 1, yup: 1, ya: 1, yah: 1, yea: 1, haan: 1, han: 1, ha: 1, ok: 1, okay: 1, sure: 1, i: 1, can: 1, hear: 1 };
   function lev1(a, b) {   // true when a and b differ by at most one edit
     if (a === b) return true;
     var la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false;
@@ -426,7 +431,7 @@
       persona: persona(s.hr), spot: spot, bosses: bosses, focus: (s.fxm && s.fxm[month]) || 0 };
   }
 
-  var PURE = { livePick: livePick, echoOf: echoOf, saidOption: saidOption, hashStr: hashStr, shuffled: shuffled, spotPick: spotPick, istDay: istDay, parseVoice: parseVoice, standaloneLetter: standaloneLetter, partialVote: partialVote, pickAlternative: pickAlternative, choicePrompt: choicePrompt, optionRange: optionRange, listenText: listenText, missSay: missSay, missHeard: missHeard, voiceChoice: voiceChoice, sayWatchdogMs: sayWatchdogMs, joinOptionChunks: joinOptionChunks, PARTIAL_MS: PARTIAL_MS, SETTLE_MS: SETTLE_MS, earnFreeze: earnFreeze, applyFreezes: applyFreezes,
+  var PURE = { aliasKey: aliasKey, setupMatch: setupMatch, setupLearn: setupLearn, aliasPick: aliasPick, SETUP_PH: SETUP_PH, livePick: livePick, echoOf: echoOf, saidOption: saidOption, hashStr: hashStr, shuffled: shuffled, spotPick: spotPick, istDay: istDay, parseVoice: parseVoice, standaloneLetter: standaloneLetter, partialVote: partialVote, pickAlternative: pickAlternative, choicePrompt: choicePrompt, optionRange: optionRange, listenText: listenText, missSay: missSay, missHeard: missHeard, voiceChoice: voiceChoice, sayWatchdogMs: sayWatchdogMs, joinOptionChunks: joinOptionChunks, PARTIAL_MS: PARTIAL_MS, SETTLE_MS: SETTLE_MS, earnFreeze: earnFreeze, applyFreezes: applyFreezes,
     bossPick: bossPick, livesLeft: livesLeft, firstSentence: firstSentence, feedCards: feedCards, persona: persona, wrapped: wrapped, ym: ym, FREEZE_MAX: FREEZE_MAX, FREEZE_EXTRA: FREEZE_EXTRA, BOSS_N: BOSS_N, BOSS_LIVES: BOSS_LIVES };
   if (NODE) { module.exports = PURE; return; }
 
@@ -835,6 +840,7 @@
   function liveFresh(V) { if (V.mode === "live") { liveStop(V); G.clearTimeout(V.lfT); V.lfT = G.setTimeout(function () { if (P.voice === V && !V.speaking) liveStart(V); }, 150); V.afterMic = true; } }
   function liveHeard(V, t, from) {
     t = String(t || "").replace(/\[[^\]]*\]|\([^)]*\)/g, " ").trim();
+    if (V.setup) { if (t) setupHeard(V, t); return; }
     var r = V.r; if (!t || !r || r.done) return;
     var i = r.i, it = r.items[i], lv = V.lv; if (!it || !lv) return;
     // Echo is possible only in audio that began before the reader fell silent (plus a little output latency). A slice
@@ -843,7 +849,7 @@
     if (V.speaking) said = V.said || "";
     else if ((from || 0) < end) said = end - (from || 0) > 700 ? V.said || "" : words(V.said || "").slice(-2).join(" ");
     if (said && echoOf(t, said)) { lv.prev = ""; return; }
-    var p = livePick(t, it.o.length);
+    var p = aliasPick(setupAl(), t, it.o.length) || livePick(t, it.o.length);
     if (!p && lv.prev && now - lv.prevAt < 2200) p = livePick(lv.prev + " " + t, it.o.length);
     lv.prev = p ? "" : t; lv.prevAt = now;
     if (!p) return;
@@ -859,6 +865,70 @@
     if (p.cmd === "next" || p.cmd === "skip") { if (!answered) r.ans[i] = -2; return goNext(); }
     if (p.cmd === "slower" || p.cmd === "faster") return spokenSpeed(p.cmd, r, i);
     if (p.k != null && !answered) { V.tok++; hush(); var b = H.root().querySelector('.pn-opt[data-k="' + p.k + '"]'); if (b) b.click(); }
+  }
+  /* One-time voice setup (owner 2026-12-08, like setting up Siri): the reader says a sample, then the user says five
+     practice words. A word Whisper hears as something else ("often sea" for option C) is learned as this user's way of
+     saying it and accepted from then on. Whisper's words for silence are never learned. */
+  function aliasKey(t) { return words(t).filter(function (w) { return !LIVE_FILL[w]; }).join(" "); }
+  function setupMatch(ph, t) {
+    if (!ph.tgt) return words(t).some(function (w) { return SETUP_YES[w]; });
+    var p = livePick(t, 5); return !!p && (ph.tgt.charAt(0) === "k" ? p.k === +ph.tgt.slice(1) : p.cmd === ph.tgt);
+  }
+  // Learn what was heard as this phrase, if it is short, not silence-talk and not already another command.
+  function setupLearn(al, ph, t) {
+    var key = aliasKey(t); if (!ph.tgt || !key || SETUP_HALL[key] || key.split(" ").length > 4 || livePick(t, 5)) return false;
+    if (al[key] && al[key] !== ph.tgt) { delete al[key]; return false; }   // heard the same for two words: not trusted
+    al[key] = ph.tgt; return true;
+  }
+  function aliasPick(al, t, n) {
+    var v = al && al[aliasKey(t)]; if (!v) return null;
+    if (v.charAt(0) !== "k") return { cmd: v };
+    var k = +v.slice(1); return k < n ? { k: k } : null;
+  }
+  function setupAl() { try { var v = store().vset; return (v && v.al) || null; } catch (e) { return null; } }
+  function setupStart(V, r) {
+    var S = V.setup = { i: 0, got: 0, al: {}, t: "Voice setup", s: "Once, about half a minute" };
+    paintVoiceBar();
+    setupStep(V, r, S, 0, 0);
+  }
+  function setupStep(V, r, S, i, tries) {
+    if (P.voice !== V || V.setup !== S) return;
+    var ph = SETUP_PH[i]; if (!ph) return setupEnd(V, r, S);
+    S.i = i; S.wait = false; S.t = "Say \u201C" + ph.label + "\u201D"; S.s = "Voice setup \u00B7 " + (i + 1) + " of " + SETUP_PH.length; dockPaint();
+    speak(tries ? "I did not catch that. Say " + ph.say + ", a little louder." : ph.prompt || "Say " + ph.say + ".", function () {
+      if (P.voice !== V || V.setup !== S) return;
+      S.wait = true; dockPaint();
+      G.clearTimeout(S.tm);
+      S.tm = G.setTimeout(function () { if (P.voice !== V || V.setup !== S || !S.wait) return; S.wait = false; if (tries < 1) setupStep(V, r, S, i, 1); else setupStep(V, r, S, i + 1, 0); }, 9000);
+    }, "setup");
+  }
+  function setupHeard(V, t) {
+    var S = V.setup, r = V.r; if (!S || !S.wait || V.speaking) return;
+    var raw = words(t).join(" "); if (!raw || SETUP_HALL[raw]) return;   // silence-talk: keep waiting ("yes" is filler elsewhere, so not aliasKey)
+    var ph = SETUP_PH[S.i]; S.wait = false; G.clearTimeout(S.tm);
+    heardPaint(t);
+    if (setupMatch(ph, t) || setupLearn(S.al, ph, t) || !ph.tgt) S.got++;
+    G.setTimeout(function () { setupStep(V, r, S, S.i + 1, 0); }, 700);
+  }
+  function setupSave(S, skipped) {
+    var s = store(), old = (s.vset && s.vset.al) || {}, al = {}, k;
+    for (k in old) al[k] = old[k]; for (k in S.al) al[k] = S.al[k];
+    s.vset = { at: Date.now(), got: S.got, of: SETUP_PH.length, al: al }; if (skipped) s.vset.skip = 1; H.save();
+  }
+  function setupEnd(V, r, S) {
+    if (P.voice !== V || V.setup !== S) return;
+    G.clearTimeout(S.tm); V.setup = null;
+    if (S.got) setupSave(S);   // nothing heard at all: set up again next time
+    paintVoiceBar(); V.hello = true;
+    var n = (r.items[r.i] && r.items[r.i].o.length) || 4;
+    speak(S.got ? "All set. I listen whenever I stop reading. Say option " + optionRange(n) + ", next, repeat or stop." :
+      "I could not hear you. Check that StewardMD may use the microphone. You can tap your answers.", function () { voiceStep(r); }, "hello");
+  }
+  function setupSkip() {
+    var V = P.voice, S = V && V.setup; if (!S) return;
+    G.clearTimeout(S.tm); V.tok++; hush(); V.speaking = false; V.setup = null;
+    setupSave(S, true); paintVoiceBar();
+    if (V.r) voiceStep(V.r);
   }
   function lessonPure() { try { return (G.PREP_LESSONS && G.PREP_LESSONS._pure) || null; } catch (e) { return null; } }
   function sayChunksOf(text) { var P = lessonPure(); try { if (P && P.sayChunks) return P.sayChunks(text); } catch (e) {} return text ? [String(text)] : []; }
@@ -1156,6 +1226,12 @@
       if (V.whPct != null) bits.push("Listening model " + Math.round(V.whPct * 100) + "%");
       return { t: "Getting voice ready", s: bits.length ? bits.join(" \u00B7 ") : "Checking the voice and the microphone", st: "think" };
     }
+    if (V.setup) {
+      var S = V.setup;
+      if (!S.wait && V.heardTx && Date.now() - V.heardTxAt < 1500) return { t: "\u201C" + V.heardTx + "\u201D", s: "Got it", st: "heard" };
+      if (V.speaking && V.cap) return { t: V.cap, s: S.s, st: "speak" };
+      return { t: S.t, s: S.wait ? S.s + " \u00B7 listening" : S.s, st: S.wait && V.lv && V.lv.on ? "listen" : "think" };
+    }
     var n = V.opts && V.opts.length || 4, hint = V.mode === "live" ? (V.lv && V.lv.on ? "Say option " + optionRange(n) + ", or next" : "Opening the microphone")
       : V.mode === "turn" ? "Say option " + optionRange(n) + " when asked" : "Tap your answer";
     var fresh = V.heardTx && Date.now() - V.heardTxAt < 4000, on = V.mode === "live" && V.lv && V.lv.on;
@@ -1246,6 +1322,7 @@
       '<button type="button" class="pv-vb pv-vspd" data-act="v-voicespeed" aria-label="Reading speed ' + rate + ' times, change">' + esc(speedLabelOf(rate)) + "</button>" +
       '<span class="pv-vtx" role="status" aria-live="polite"><span id="pvVoiceT"></span><span id="pvVoiceS"></span></span>' +
       (off ? '<button type="button" class="pv-vb pv-vgo" data-act="v-voicestart" aria-label="Start voice">' + ic(VI.mic, 20) + "</button>"
+        : P.voice.setup ? '<button type="button" class="pv-vb pv-vskip" data-act="v-vsetskip" aria-label="Skip voice setup">Skip</button><button type="button" class="pv-vb pv-vx" data-act="v-voicestop" aria-label="Stop voice">' + ic(VI.x, 20) + "</button>"
         : '<button type="button" class="pv-vb" data-act="v-voicerepeat" aria-label="Repeat">' + ic(VI.rep, 20) + '</button><button type="button" class="pv-vb pv-vx" data-act="v-voicestop" aria-label="Stop voice">' + ic(VI.x, 20) + "</button>") +
       "</div>";
     dockPaint();
@@ -1338,6 +1415,8 @@
       if (!V.waitReady) { V.waitReady = true; V.allP.then(function () { if (P.voice !== V) return; dockPaint(); voiceStep(V.r); }); }
       return;
     }
+    if (V.setup) return;
+    if (!V.hello && V.mode === "live" && !store().vset) return setupStart(V, r);
     if (!V.hello) {
       V.hello = true;
       sayStatus("Voice ready");
@@ -1539,6 +1618,7 @@
     if (a === "v-voicestart") return resumeVoice();
     if (a === "v-voicehere") return voiceHere();
     if (a === "v-voicerepeat") return repeatVoice();
+    if (a === "v-vsetskip") return setupSkip();
     if (a === "v-voicespeed") return cycleVoiceSpeed();
     // Focus (prep-focus.js, flag smd_prep_focus) replaces the Focus room when it is on.
     if (a === "v-focus" && G.PREP_FOCUS) return G.PREP_FOCUS.open(H);

@@ -358,3 +358,24 @@ test("live voice: the reader's own words are echo, a different answer is not", (
   assert.equal(P.saidOption("Option B. Gliclazide.", 1), true);
   assert.equal(P.saidOption("Option B. Gliclazide.", 2), false);
 });
+
+// One-time voice setup (owner 2026-12-08): practice words are matched, odd hearings are learned per user, silence-talk never.
+test("voice setup: matches, learns this user's way of saying a word, and uses it later", () => {
+  const [yes, optA, optC, next] = P.SETUP_PH;
+  assert.equal(P.setupMatch(yes, "Yeah, I can."), true);
+  assert.equal(P.setupMatch(optA, "Option A."), true);
+  assert.equal(P.setupMatch(optC, "Option A."), false);
+  assert.equal(P.setupMatch(next, "Next."), true);
+  const al = {};
+  assert.equal(P.setupLearn(al, optC, "Often sea."), true, "an odd hearing of option C is learned");
+  assert.equal(al["often sea"], "k2");
+  assert.deepEqual(P.aliasPick(al, "often sea", 4), { k: 2 });
+  assert.equal(P.aliasPick(al, "often sea", 2), null, "a learned letter past the options is no answer");
+  assert.equal(P.setupLearn(al, optA, "Thank you."), false, "Whisper's silence-talk is never learned");
+  assert.equal(P.setupLearn(al, optA, "Option B."), false, "a word that already means something else is never learned");
+  assert.equal(P.setupLearn(al, optA, "one two three four five"), false, "long sentences are not learned");
+  assert.equal(P.setupLearn(al, optA, "Often sea."), false, "heard the same for two words: not trusted");
+  assert.equal(al["often sea"], undefined);
+  assert.equal(P.setupLearn(al, next, "Nexed up."), true);
+  assert.deepEqual(P.aliasPick(al, "nexed up", 4), { cmd: "next" });
+});
