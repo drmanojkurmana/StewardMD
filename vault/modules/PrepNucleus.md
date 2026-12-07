@@ -2482,3 +2482,6 @@ capture keeps iOS in play-and-record (call) mode, and the web view's audio then 
 `liveFresh` re-opens it after every reading, for both the natural and the phone voice. Trade-off: no talking over the reader;
 commands are heard in the pauses. Talking over the reader would need native echo cancelling (voice processing on the Whisper
 input node) plus a forced speaker route, which needs a store build. Browser check: "the mic is never open while the reader speaks".
+iPad (same day, prep246): at 700 px and wider the voice dock gets a taller sea (canvas +200 px, +280 px on tall screens), a
+24 px caption, 56 px buttons, an 880 px pill and more bottom room so the subtitle clears the liquid. Browser shots
+`play-voice-ipad` (820x1180) and `play-voice-ipad-land` (1180x820).

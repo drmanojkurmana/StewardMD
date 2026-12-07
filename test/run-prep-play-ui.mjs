@@ -295,6 +295,11 @@ try {
     await shot("play-voice-live");
     await ev(`window.__noSample = 1; var V = PREP_PLAY._p.voice; V.speaking = true; V.cap = "Option B. C6."; document.querySelector("#pvVoice [data-act=v-voicespeed]").click(); return 1;`); await sleep(1500); await shot("play-voice-reading");
     await ev(`var V = PREP_PLAY._p.voice; V.speaking = false; V.cap = null; window.__noSample = 0; return 1;`);
+    // iPad, both ways round (owner 2026-12-08): the dock and its waves at tablet widths.
+    for (const [w, h, nm] of [[820, 1180, "play-voice-ipad"], [1180, 820, "play-voice-ipad-land"]]) {
+      await call("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 2, mobile: true }); await sleep(700); await shot(nm);
+    }
+    await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }); await sleep(300);
   }
   await ev(`window.__inject = "Skip."; return 1;`);
   ok(await until(`return PREP._st.run.ans[1] === -2;`, 6000), "voice (live): Skip said while listening skips the question");
