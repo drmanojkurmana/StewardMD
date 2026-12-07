@@ -866,7 +866,7 @@
   }
   function webVoicePick() { try { var vs = G.speechSynthesis.getVoices ? G.speechSynthesis.getVoices() : [], i = bestVoiceOf(vs); return i >= 0 ? vs[i] : null; } catch (e) { return null; } }
   // The lessons' speed helpers and saved rate (store lsp.r): one speed for lessons and Voice mode.
-  function speedsOf() { var P = lessonPure(); return (P && P.SPEEDS) || [0.75, 1, 1.25, 1.5]; }
+  function speedsOf() { var P = lessonPure(); return (P && P.SPEEDS) || [0.75, 1, 1.25, 1.5, 1.75, 2]; }
   function nextSpeedOf(r) { var P = lessonPure(); if (P && P.nextSpeed) return P.nextSpeed(r); var ss = speedsOf(), i = ss.indexOf(r); return ss[(i + 1) % ss.length]; }
   function speedLabelOf(r) { var P = lessonPure(); if (P && P.speedLabel) return P.speedLabel(r); return String(r).replace(/^0\./, ".") + "x"; }
   function voiceRate() { try { var s = store(); return (s && s.lsp && +s.lsp.r) || 1; } catch (e) { return 1; } }
@@ -938,7 +938,7 @@
       if (P.voice !== V || tok !== V.tok) return;
       if (idx >= chunks.length) { fin(); return; }
       var part = chunks[idx++], settled = false, routed = false;
-      V.said = (chunks[idx - 2] || "") + " " + part; V.saidAt = Date.now();
+      V.said = (chunks[idx - 2] || "") + " " + part; V.saidAt = Date.now(); V.cap = part; dockPaint();
       function after() { if (settled) return; settled = true; G.setTimeout(next, idx >= chunks.length ? 0 : 120); }
       function sys() { if (routed) return; routed = true; systemSay(part, after, function () { return P.voice === V && tok === V.tok; }, rate); }
       var PV = phonon();
@@ -1151,8 +1151,11 @@
     }
     var n = V.opts && V.opts.length || 4, hint = V.mode === "live" ? (V.lv && V.lv.on ? "Say option " + optionRange(n) + ", or next" : "Opening the microphone")
       : V.mode === "turn" ? "Say option " + optionRange(n) + " when asked" : "Tap your answer";
-    var fresh = V.heardTx && Date.now() - V.heardTxAt < 4000;
-    return { t: V.title || "Voice mode", s: fresh ? "\u201C" + V.heardTx + "\u201D" : hint, st: V.speaking ? "speak" : V.mode === "live" && V.lv && V.lv.on ? "listen" : vstLast };
+    var fresh = V.heardTx && Date.now() - V.heardTxAt < 4000, on = V.mode === "live" && V.lv && V.lv.on;
+    // The words being said are the headline: the sentence as it is read, then what was heard; the state sits under it.
+    if (fresh) return { t: "\u201C" + V.heardTx + "\u201D", s: "Heard you", st: "heard" };
+    if (V.speaking && V.cap) return { t: V.cap, s: on ? "Reading \u00B7 talk any time" : "Reading", st: "speak" };
+    return { t: V.title || "Voice mode", s: hint, st: V.speaking ? "speak" : on ? "listen" : vstLast };
   }
   function dockPaint() {
     var root = H && H.root && H.root(), d = root && root.querySelector("#pvVoice"); if (!d) return;
@@ -1160,13 +1163,79 @@
     if (t && t.textContent !== x.t) t.textContent = x.t;
     if (sb && sb.textContent !== x.s) sb.textContent = x.s;
     d.setAttribute("data-st", x.st);
+    waveRun();
+  }
+  /* The sea at the foot (owner 2026-12-07: "moving like sea waves, high as per voice; if silent, a river, no waves").
+     Three layered swells on a canvas behind the dock. Their height follows the voice: the natural voice's real loudness
+     frame by frame (PREP_VOICE.level), a speech-like swell for the phone voice, a surge when your words are heard. The
+     water rises with the voice and settles back to a still river in silence. Runs only while the dock is on screen. */
+  var WV = { raf: 0, a: 0, ph: 0, last: 0 };
+  function waveTarget(now) {
+    var V = P.voice; if (!V) return 0;
+    if (V.speaking) {
+      var PV = phonon(), lv = V.usePhonon && PV && PV.level ? PV.level() : -1, k = now / 1000;
+      return lv >= 0 ? 0.12 + 0.8 * lv : 0.3 + 0.4 * Math.abs(Math.sin(k * 6.3) * Math.sin(k * 2.1 + 1));
+    }
+    if (V.heardTxAt && now - V.heardTxAt < 1600) return 0.85 * Math.exp(-(now - V.heardTxAt) / 650);
+    return V.ready ? 0.04 : 0.12;
+  }
+  // A medium-viscosity liquid: two canvases. The back one is blurred light (three colours blending additively, the glow);
+  // the front one is the liquid itself, shaded deeper towards the floor, with a soft sheen along its crest.
+  var WC = [["66,205,181", "74,140,255", "130,110,255"], ["74,140,255", "66,205,181", "120,230,210"], ["130,110,255", "74,140,255", "66,205,181"]];
+  function waveY(u, q, ph, base, amp) { return base - amp * (0.7 * Math.sin(u * q + ph) + 0.3 * Math.sin(u * q * 1.7 - ph * 0.8 + 1.3)); }
+  function waveShape(x, w, h, q, ph, base, amp) {
+    x.beginPath(); x.moveTo(0, h);
+    for (var px = 0; px <= w + 10; px += 10) x.lineTo(px, waveY(px / w * Math.PI * 2, q, ph, base, amp));
+    x.lineTo(w, h); x.closePath();
+  }
+  function waveDraw(c) {
+    var now = Date.now(), r = G.devicePixelRatio > 1 ? 2 : 1, w = c.clientWidth * r, h = c.clientHeight * r, f = c.nextSibling;
+    if (!w || !h) return;
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    if (f && (f.width !== w || f.height !== h)) { f.width = w; f.height = h; }
+    var dark = G.document.body.classList.contains("dark"), dt = WV.last ? Math.min(64, now - WV.last) : 16, tg = waveTarget(now);
+    WV.last = now;
+    WV.a += (tg - WV.a) * (tg > WV.a ? 0.12 : 0.03);   // thick liquid: swells a little behind the voice, settles slowly
+    WV.ph += dt / 1000 * (0.35 + 1.5 * WV.a);
+    var a = WV.a, base = h * (0.94 - 0.4 * a), amp = h * (0.016 + 0.2 * a), x = c.getContext("2d"), j, k;
+    x.clearRect(0, 0, w, h); x.globalCompositeOperation = dark ? "lighter" : "source-over";
+    for (j = 0; j < 3; j++) {   // the glow: wide, blurred by CSS, colours sliding past each other
+      var gl = x.createLinearGradient(0, 0, w, 0), sh = (WV.ph * 0.06 * (j + 1)) % 1;
+      for (k = 0; k < 3; k++) gl.addColorStop((k / 2 + sh) % 1 || 0, "rgba(" + WC[j][k] + "," + (dark ? 0.36 : 0.4) + ")");
+      x.fillStyle = gl; waveShape(x, w, h, 0.9 + j * 0.45, WV.ph * (0.8 + j * 0.25) + j * 2.1, base - h * 0.06 + j * h * 0.03, amp * 1.25);
+      x.fill();
+    }
+    if (!f) return;
+    var y = f.getContext("2d"), top = base - amp, body = y.createLinearGradient(0, top, 0, h), sheen = y.createLinearGradient(0, 0, w, 0), ph = WV.ph * 0.9;
+    y.clearRect(0, 0, w, h);
+    body.addColorStop(0, dark ? "rgba(90,200,215,.55)" : "rgba(120,215,225,.55)");
+    body.addColorStop(0.5, dark ? "rgba(40,110,190,.5)" : "rgba(95,150,240,.42)");
+    body.addColorStop(1, dark ? "rgba(20,40,90,.65)" : "rgba(70,110,220,.38)");
+    y.fillStyle = body; waveShape(y, w, h, 1.15, ph, base, amp); y.fill();
+    sheen.addColorStop(0, "rgba(255,255,255,0)"); sheen.addColorStop(0.3 + 0.2 * Math.sin(ph * 0.4), "rgba(255,255,255," + (0.35 + 0.4 * a) + ")"); sheen.addColorStop(1, "rgba(255,255,255,0)");
+    y.strokeStyle = sheen; y.lineWidth = 1.5 * r; y.beginPath();
+    for (var px = 0; px <= w + 10; px += 10) { var yy = waveY(px / w * Math.PI * 2, 1.15, ph, base, amp); if (px) y.lineTo(px, yy); else y.moveTo(px, yy); }
+    y.stroke();
+  }
+  function waveRun() {
+    var root0 = H && H.root && H.root(), c0 = root0 && root0.querySelector("#pvVoice .pv-vwave");
+    if (c0 && !WV.raf) waveDraw(c0);   // paint now too, so the water shows even before the next frame
+    if (WV.raf || !G.requestAnimationFrame) return;
+    var still = G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    WV.raf = G.requestAnimationFrame(function step() {
+      var root = H && H.root && H.root(), c = root && root.querySelector("#pvVoice .pv-vwave");
+      if (!c || G.document.hidden) { WV.raf = 0; WV.last = 0; return; }
+      if (still) { WV.a = 0.04; WV.ph = 1; WV.last = 0; waveDraw(c); WV.raf = 0; return; }   // reduced motion: a still river
+      waveDraw(c);
+      WV.raf = G.requestAnimationFrame(step);
+    });
   }
   function heardPaint(t) { var V = P.voice; if (!V) return; V.heardTx = String(t).replace(/[.!?,]+$/, "").slice(0, 60); V.heardTxAt = Date.now(); dockPaint(); G.setTimeout(dockPaint, 4100); }
   function paintVoiceBar() {
     var root = H && H.root && H.root(), d = root && root.querySelector("#pvVoice"); if (!d) return;
     var off = !P.voice, rate = voiceRate();
     root.classList.toggle("pv-von", !off);
-    d.innerHTML = '<div class="pv-vpill pv-vbtns"><span class="pv-vglow" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+    d.innerHTML = '<div class="pv-vpill pv-vbtns"><canvas class="pv-vwave" aria-hidden="true"></canvas><canvas class="pv-vwave pv-vliq" aria-hidden="true"></canvas>' +
       '<button type="button" class="pv-vb pv-vspd" data-act="v-voicespeed" aria-label="Reading speed ' + rate + ' times, change">' + esc(speedLabelOf(rate)) + "</button>" +
       '<span class="pv-vtx" role="status" aria-live="polite"><span id="pvVoiceT"></span><span id="pvVoiceS"></span></span>' +
       (off ? '<button type="button" class="pv-vb pv-vgo" data-act="v-voicestart" aria-label="Start voice">' + ic(VI.mic, 20) + "</button>"

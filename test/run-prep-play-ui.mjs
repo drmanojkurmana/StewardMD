@@ -225,8 +225,8 @@ try {
   ok(await until(`var r=PREP._st.run; return !!r && r.title === "Voice mode" && !!document.getElementById("pvVoice");`, 10000), "voice: a set with the voice bar");
   ok(await ev(`var b=[].slice.call(document.querySelectorAll("#pvVoice .pv-vbtns button")); return b.length===3 && b.every(function(x){ return x.getBoundingClientRect().height>=43; }) && b[0].offsetTop===b[1].offsetTop && b[1].offsetTop===b[2].offsetTop;`) === true, "voice bar: speed, Repeat and Stop voice on one row, each 44 px");
   await until(`var d=document.getElementById("pvVoice"), b=document.getElementById("pnBuddy"); return !b || (d && b.getBoundingClientRect().bottom <= d.getBoundingClientRect().top);`, 3000);   // he slides up in 0.22 s
-  const dock = JSON.parse(await ev(`var d=document.getElementById("pvVoice").getBoundingClientRect(), b=document.getElementById("pnBuddy"), bb=b&&b.getBoundingClientRect(), l=document.querySelector("#smdPrep .pn-opt .pn-l"); return JSON.stringify({ bottom: Math.round(innerHeight - d.bottom), dots: document.querySelectorAll("#pvVoice .pv-vglow i").length, buddyOver: bb ? Math.round(bb.bottom - d.top) : -99, num: getComputedStyle(l, "::after").content });`));
-  ok(dock.bottom <= 2 && dock.dots === 4 && dock.buddyOver <= 0 && dock.num === '"1"', "voice: dock with its flowing light at the foot, MaiK buddy above it, choices numbered " + JSON.stringify(dock));
+  const dock = JSON.parse(await ev(`var d=document.getElementById("pvVoice").getBoundingClientRect(), b=document.getElementById("pnBuddy"), bb=b&&b.getBoundingClientRect(), l=document.querySelector("#smdPrep .pn-opt .pn-l"); return JSON.stringify({ bottom: Math.round(innerHeight - d.bottom), dots: (function(){ var c=document.querySelector("#pvVoice .pv-vwave"); if(!c||!c.width) return 0; var px=c.getContext("2d").getImageData(0,0,c.width,c.height).data, n=0; for(var i=3;i<px.length;i+=4000) if(px[i]>0) n++; return n; })(), buddyOver: bb ? Math.round(bb.bottom - d.top) : -99, num: getComputedStyle(l, "::after").content });`));
+  ok(dock.bottom <= 2 && dock.dots > 20 && dock.buddyOver <= 0 && dock.num === '"1"', "voice: dock with its sea waves drawn at the foot, MaiK buddy above it, choices numbered " + JSON.stringify(dock));
   ok(await until(`var r=PREP._st.run; return r && r.ans[0] === 1;`, 8000), "voice: heard B and answered B");
   ok(await until(`return PREP._st.run.i >= 1;`, 8000), "voice: told the verdict and moved on by itself");
   ok(await ev(`return window.__said.length >= 2 && /Option A\\./.test(window.__said.join(" "));`) === true, "voice: read the question and the options aloud");
@@ -290,7 +290,11 @@ try {
   ok(whO.check === "check:tiny-q5_1" && whO.model === "tiny-q5_1" && whO.lang === "en" && whO.prompt === "" && whO.end === 0 && whO.mode === "live", "voice (live): tiny model, English, no hint (no made-up answers on silence), mic never stops by itself " + JSON.stringify(whO));
   ok(await until(`return PREP._st.run.i >= 1;`, 15000), "voice (live): moved on to question 2");
   ok(await until(`var d=document.getElementById("pvVoice"); return d && d.getAttribute("data-st") === "listen" && /Listening/.test(document.getElementById("pvVoiceT").textContent) && /option A to D, or next/.test(document.getElementById("pvVoiceS").textContent);`, 15000), "voice (live): dock says Listening with the commands while the mic is open");
-  if (SHOTS) await shot("play-voice-live");
+  if (SHOTS) {
+    await shot("play-voice-live");
+    await ev(`var V = PREP_PLAY._p.voice; V.speaking = true; V.cap = "Option B. C6."; document.querySelector("#pvVoice [data-act=v-voicespeed]").click(); return 1;`); await sleep(1500); await shot("play-voice-reading");
+    await ev(`var V = PREP_PLAY._p.voice; V.speaking = false; V.cap = null; return 1;`);
+  }
   await ev(`window.__inject = "Skip."; return 1;`);
   ok(await until(`return PREP._st.run.ans[1] === -2;`, 6000), "voice (live): Skip said any time skips the question");
   ok(await ev(`return PREP_PLAY._p.voice.usePhonon === false && window.__wh.filter(function (x) { return x === "cancel"; }).length === 0;`) === true, "voice (live): one mic session (no restarts on the phone voice)");

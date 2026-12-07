@@ -25,7 +25,14 @@
   }
   // The first few milliseconds fade in, so a clip never starts with a click.
   function fadeIn(a) { var out = new Float32Array(a), lead = Math.min(out.length, 480); for (var i = 0; i < lead; i++) out[i] *= i / lead; return out; }
-  var PURE = { wavBlob: wavBlob, fadeIn: fadeIn, SR: SR, RTF_MAX: RTF_MAX };
+  // Loudness per 20 ms frame, 0..1 (peak = 1), so the voice-mode waves can follow the sentence as it plays.
+  function envOf(f32) {
+    var fr = SR / 50, n = Math.ceil(f32.length / fr), out = new Float32Array(n), mx = 1e-6, i, j;
+    for (i = 0; i < n; i++) { var s2 = 0, a = i * fr, b = Math.min(f32.length, a + fr); for (j = a; j < b; j++) s2 += f32[j] * f32[j]; out[i] = Math.sqrt(s2 / Math.max(1, b - a)); if (out[i] > mx) mx = out[i]; }
+    for (i = 0; i < n; i++) out[i] = Math.sqrt(out[i] / mx);
+    return out;
+  }
+  var PURE = { wavBlob: wavBlob, fadeIn: fadeIn, envOf: envOf, SR: SR, RTF_MAX: RTF_MAX };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
   if (G.PREP_VOICE) return;   // already loaded (smd-speak.js loads it outside PrepNucleus): one model, one state
 
@@ -33,7 +40,7 @@
   // memo[text] = { p: Promise<Float32Array>, c: AbortController|null, done, want }: each render has its own controller, so
   // stop() cancels only the sentence being spoken and a page's pre-rendered first sentence survives the Play tap (owner
   // 2026-11-13: Play waited about 5 s). idleT: the model stays loaded a while after a lesson closes (idle()).
-  var st = { s: "none", p: 0, err: "", rtf: 0 }, lib = null, tts = null, boot = null, cbs = [], memo = {}, keys = [], saying = null, pre = null, idleT = 0, audio = null, cur = null, tok = 0;
+  var st = { s: "none", p: 0, err: "", rtf: 0 }, lib = null, tts = null, boot = null, cbs = [], memo = {}, keys = [], saying = null, pre = null, idleT = 0, audio = null, env = null, cur = null, tok = 0;
   function can() { return G.SMD_PREP_VOICE !== false && !!(G.WebAssembly && G.Worker && G.caches && G.Audio); }
   function tell() { for (var i = 0; i < cbs.length; i++) { try { cbs[i](st.p); } catch (e) {} } }
   function load() {
@@ -138,12 +145,14 @@
         cur = function () { done(); res(); };
         audio.onended = function () { done(); res(); };
         audio.onerror = function () { done(); rej(new Error("audio")); };
-        audio.src = url;
+        audio.src = url; env = envOf(wave);
         audio.playbackRate = rate || 1;   // the speed the lesson asks for; pitch is kept
         var pr = audio.play(); if (pr && pr.catch) pr.catch(function (e) { done(); rej(e); });
       });
     });
   }
+  // How loud the sentence playing now is, 0..1 (0 when nothing plays).
+  function level() { try { if (!audio || audio.paused || !env) return 0; return env[Math.floor(audio.currentTime * 50)] || 0; } catch (e) { return 0; } }
   function release() {
     stop();
     wake();
@@ -159,6 +168,6 @@
     available: can, state: function () { return st.s; }, progress: function () { return st.p; }, error: function () { return st.err; },
     ready: function () { return st.s === "ready"; }, usable: function () { return st.s === "ready" && !(st.rtf > RTF_MAX); }, rtf: function () { return st.rtf || 0; },
     download: download, init: init, saved: saved, unlock: unlock, say: say, prefetch: prefetch,
-    stop: stop, idle: idle, release: release, remove: remove, _pure: PURE
+    stop: stop, level: level, idle: idle, release: release, remove: remove, _pure: PURE
   };
 })(typeof window !== "undefined" ? window : this);

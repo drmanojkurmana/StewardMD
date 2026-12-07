@@ -21,3 +21,12 @@ test("voice: a clip fades in over its first 20 ms and the input is not changed",
 test("voice: a phone slower than 1.3 times real time keeps the system voice", () => {
   assert.equal(V.RTF_MAX, 1.3); assert.equal(V.SR, 24000);
 });
+
+test("voice: loudness per 20 ms frame peaks at 1 and is 0 in silence, for the voice-mode waves", () => {
+  const P = V, fr = P.SR / 50, a = new Float32Array(fr * 3);
+  for (let i = fr; i < fr * 2; i++) a[i] = 0.5 * Math.sin(i / 7);
+  for (let i = fr * 2; i < fr * 3; i++) a[i] = 0.125 * Math.sin(i / 7);
+  const e = P.envOf(a);
+  assert.equal(e.length, 3); assert.equal(e[0], 0); assert.equal(e[1], 1);
+  assert.ok(e[2] > 0.4 && e[2] < 0.6, String(e[2]));
+});
