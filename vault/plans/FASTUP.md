@@ -403,3 +403,39 @@ iPathway catalogue, MaiK retrieval chunk count; 3 runs, all pass). `bench/boot/r
 reading after a forced GC.
 
 Left: 3.1 search Worker (+3.2 WASM), 3.6 images in a Worker, 3.7 IndexedDB, 3.8 ECG (optional), 5.4 (held).
+
+### 2026-12-07 - 3.1 KB search in a Worker: merged (default ON); 3.2 WASM closed
+3.1 (flag `smd_fastup_kbworker`, default ON; `?fastupkbworker=0` or `smd_fastup = "0"` off):
+- `kb-search-worker.js` runs the same `kb-search.js` on its own thread. It reads the 1.1b files itself (the main
+  thread sends only their names): lite index once the app is idle after launch, then the full text and a full,
+  warmed index on the first search (built in slices; queries meanwhile answer from the lite index).
+- The search screens ask it: Knowledge Library (`kbPaintLibrary` keeps the last list until the answer, then repaints on
+  `smd-kb-results`), the search panel (`kbInjectSearch`), universal search (`SMD_KB.searchAsync`, awaited by
+  `search.js`). A new worker index (full text in) fires `smd-kb-index`, so text hits still join without retyping.
+- The main thread keeps only the lite index (the rows it draws) and no longer loads the full text to search.
+  `SMD_REASON.search` (ICU care plans) and `SMD_KB.search` stay synchronous and exact on the main thread.
+- Any worker error falls back to the main-thread search. Only used over the 1.1b files (not the encrypted KB).
+- "Index prebuilt at build time" not done: building it in the worker costs the main thread nothing.
+
+Numbers (headless, 4x CPU, built bundle, Knowledge Library, typing "dry cough", "night sweats", "painless jaundice"
+one key every 180 ms on a fresh launch; 2 runs each, worker off vs on):
+
+| | Off | On |
+|---|---|---|
+| Key to next frame, median | 140-166 ms | 18-19 ms |
+| Key to next frame, p90 | 230-241 ms | 88-92 ms |
+| Long tasks while typing | 5.9-6.4 s | 1.6-1.8 s (list painting) |
+| Main-thread heap after the session, after GC | 125-127 MB | 60-62 MB (main stays lite) |
+| Main-thread time per fresh query | 126 ms | 0.2 ms |
+
+Tests: `run-fastup-kbworker-ui.mjs` (worker ready lite after launch; lite and full answers equal the main thread's
+kb-search over the same KB, 16 queries incl. typos, abbreviations, body-only phrases; Library and universal search rows
+equal the kill-switch run; main thread stays lite; `SMD_REASON.search` unchanged). `run-fastup-kbsplit-ui.mjs` pins the
+worker off (it checks the main-thread 1.1b path).
+
+3.2 (search in Rust WASM): closed. After 3.1 the main thread does not score queries at all; the worker answers in
+25 ms round trip (1x desktop; in-thread scoring 33 ms). WASM could only bring results a few tens of ms sooner on a
+phone, for 5 days of porting the fuzzy, abbreviation and spelling rules with parity risk. Revisit only if the worker's
+answer is felt as slow on a real phone.
+
+Left: 3.6 images in a Worker, 3.7 IndexedDB, 3.8 ECG (optional), 5.4 (held).

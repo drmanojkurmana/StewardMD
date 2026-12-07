@@ -12938,3 +12938,10 @@ so the web bundle is not the cause). Owner chose, from options, "Native logo, we
 - Images come from the web splash itself: `tools/make-launch-logo.mjs` (run after any splash logo change).
 - Kill switch: localStorage `smd_launch_logo = "0"` brings the stroke draw back (the native logo still shows at launch).
 - Needs a native rebuild of both apps; an OTA alone changes only the web half. Test: `test/run-launch-logo-ui.mjs`.
+
+## 2026-12-07 - FASTUP 3.1: KB search in a Worker; 3.2 WASM closed
+Owner ("Do the rest complete all"). Search screens ask `kb-search-worker.js` (same kb-search.js, its own copy of the KB
+from the 1.1b files, full text loaded there on the first search). The main thread keeps the lite index and stays lite;
+`SMD_REASON.search` and `SMD_KB.search` stay synchronous on the main thread for callers that need an answer at once
+(ICU care plans). Flag `smd_fastup_kbworker` (default ON). 3.2 closed with numbers (worker answers in ~25 ms; the main
+thread no longer scores). Do not add a synchronous KB search to a screen that types: use `SMD_KB.searchAsync`.

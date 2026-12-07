@@ -148,6 +148,9 @@
     });
   }
   function kbProvider(q) {
+    // FASTUP 3.1: the KB search worker answers off the main thread (same hits); else the synchronous search
+    var mk = function (hits) { return (hits || []).map(function (d) { return { cat: "kb", id: d.id, title: d.name, sub: d.sys || "", kw: "", open: function () { G.SMD_KB.open(d.id); } }; }); };
+    try { if (G.SMD_KB && G.SMD_KB.searchAsync) return G.SMD_KB.searchAsync(q, 40).then(mk, function () { return []; }); } catch (e0) {}
     return new Promise(function (res) {
       var hits = [];
       try { hits = (G.SMD_KB && G.SMD_KB.search) ? G.SMD_KB.search(q, 40) : []; } catch (e) { hits = []; }

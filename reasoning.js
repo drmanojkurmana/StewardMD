@@ -5684,6 +5684,82 @@
   }
   function kbIdxLite() { var K = window.SMD_KBDATA; return !!(K && K.allFull && !K.allFull()); }
   var _srchMemo = { idx: null, map: {}, keys: [] };   // FASTUP 4.2 SMD_REASON.search memo
+  /* FASTUP 3.1 (flag smd_fastup_kbworker, default ON): the search screens (Knowledge Library, universal search, the
+   * search panel) ask kb-search-worker.js instead of scoring on this thread (85-270 ms per keystroke at 4x CPU).
+   * The worker reads the 1.1b files itself and loads the full text on the first search; this thread keeps only the
+   * lite index (for the rows it draws) and no longer loads the full text just to search. Answers arrive a moment
+   * later: a screen that asked repaints on "smd-kb-results"; a new worker index (full text in) fires "smd-kb-index".
+   * SMD_REASON.search (ICU care plans) stays synchronous and exact on this thread. Any worker failure falls back. */
+  var KBW_V = "kbw1";
+  var KBW = (function () {
+    var w = null, state = "off", gen = 0, lite = true, cache = {}, keys = [], seq = 0, waiting = {}, fullAsked = false;
+    function on() { try { return !!(window.Worker && window.SMD_FASTUP && SMD_FASTUP.on("kbworker")); } catch (e) { return false; } }
+    function ksUrl() {
+      try { var s = document.querySelector('script[src*="/kb-search.js"]'); if (s) return s.getAttribute("src"); } catch (e) {}
+      return "/kb-search.js";
+    }
+    function done(q, ids) {
+      var list = waiting[q]; delete waiting[q];
+      (list || []).forEach(function (fn) { try { fn(ids); } catch (e) {} });
+    }
+    function fail() {
+      state = "failed"; cache = {}; keys = [];
+      try { if (w) w.terminate(); } catch (e) {} w = null;
+      Object.keys(waiting).forEach(function (q) { done(q, null); });
+      try { window.dispatchEvent(new Event("smd-kb-index")); } catch (e2) {}
+    }
+    function onMsg(ev) {
+      var m = ev.data || {};
+      if (m.t === "ready") {
+        state = "ready"; gen = m.gen; lite = !!m.lite; cache = {}; keys = [];
+        try { window.SMD_KBW_STATE = { gen: gen, lite: lite, n: m.n, at: Date.now() }; } catch (e) {}
+        try { window.dispatchEvent(new Event("smd-kb-index")); } catch (e2) {}
+      } else if (m.t === "r") {
+        if (m.gen !== gen) { if (w) w.postMessage({ t: "q", seq: ++seq, q: m.q }); return; }   // from a replaced index: ask again
+        if (!cache[m.q]) { keys.push(m.q); if (keys.length > 60) delete cache[keys.shift()]; }
+        cache[m.q] = m.ids;
+        done(m.q, m.ids);
+        try { window.dispatchEvent(new CustomEvent("smd-kb-results", { detail: { q: m.q } })); } catch (e3) {}
+      } else if (m.t === "fail") fail();
+    }
+    function start() {
+      if (w || state !== "off" || !on()) return false;
+      var K = window.SMD_KBDATA, man = K && K.man;
+      if (!man || !man.lite || !man.buckets || !K.lite) return false;   // only over the 1.1b files, while this thread is lite
+      try { w = new Worker("/kb-search-worker.js?v=" + KBW_V); } catch (e) { state = "failed"; return false; }
+      state = "starting";
+      w.onmessage = onMsg; w.onerror = function () { fail(); };
+      w.postMessage({ t: "init", ks: ksUrl(), dir: "/kb/dist/enrich/", lite: man.lite, buckets: man.buckets });
+      return true;
+    }
+    function wantFull() { if (w && !fullAsked) { fullAsked = true; w.postMessage({ t: "full" }); } }
+    // fn(ids | null): ids of every match, best first (null: the worker gave up)
+    function ask(q, fn) {
+      if (fn && Object.prototype.hasOwnProperty.call(cache, q)) { fn(cache[q]); return; }
+      if (!w) { if (fn) fn(null); return; }
+      wantFull();
+      if (waiting[q]) { if (fn) waiting[q].push(fn); return; }
+      waiting[q] = fn ? [fn] : [];
+      w.postMessage({ t: "q", seq: ++seq, q: q });
+    }
+    return {
+      start: start, ask: ask, wantFull: wantFull,
+      active: function () { return state === "starting" || state === "ready"; },
+      ready: function () { return state === "ready"; },
+      get: function (q) { return Object.prototype.hasOwnProperty.call(cache, q) ? cache[q] : null; },
+      state: function () { return { state: state, gen: gen, lite: lite }; }
+    };
+  })();
+  // Worker answer as this thread's entries: an array; null while the worker is still on q; undefined when the worker
+  // is not in use (the caller searches here as before).
+  function kbSearchW(q, limit) {
+    if (!KBW.ready()) return undefined;
+    var ids = KBW.get(q);
+    if (!ids) { KBW.ask(q, null); return null; }
+    var by = kbBuildIndex().byId || {}, out = [];
+    for (var i = 0; i < ids.length && (!limit || out.length < limit); i++) if (by[ids[i]]) out.push(by[ids[i]]);
+    return out;
+  }
   function kbBranch(sys) {
     var s = (sys || "").toLowerCase();
     if (/cardio|cardiac|vascular|heart/.test(s)) return "Cardiology";
@@ -5722,6 +5798,11 @@
     function hook() { if (window.SMD_KB_READY && window.SMD_KB_READY.then) window.SMD_KB_READY.then(later, function () {}); else later(); }
     try { if (window.SMD_KB_READY) hook(); else window.addEventListener("load", hook); } catch (e) {}
   })();
+  // FASTUP 3.1: the search worker starts with the app idle once the KB is in (lite index only; full text on first search)
+  (function () {
+    function later() { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(function () { KBW.start(); }, { timeout: 5000 }); else KBW.start(); }, 1500); }
+    try { if (window.SMD_KB_READY && window.SMD_KB_READY.then) window.SMD_KB_READY.then(later, function () {}); else window.addEventListener("load", later); } catch (e) {}
+  })();
   function kbBuildIndex() {
     if (_kbIdx && _kbIdx.length) return _kbIdx;   // never cache an empty index (KB script may still be loading)
     var H = (window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId) || {};
@@ -5750,8 +5831,11 @@
   }
   // FASTUP 1.1b: a search over the lite index asks for the full text; once it is here the index is rebuilt in
   // slices and "smd-kb-index" tells the open search screens to run their query again (text hits are added).
-  function kbNeedFull(idx) {
+  // ui: a search screen asking. FASTUP 3.1: those leave the full text to the search worker (started now if it is not
+  // yet); the ICU care plan (SMD_REASON.search, synchronous) still loads it here.
+  function kbNeedFull(idx, ui) {
     if (!idx || !idx.lite) return;
+    if (ui && (KBW.active() || KBW.start())) { KBW.wantFull(); return; }
     var K = window.SMD_KBDATA; if (K && K.full) K.full();
   }
   (function () {
@@ -5767,9 +5851,17 @@
       });
     } catch (e) {}
   })();
-  function kbSearch(q, limit) {
+  // A search screen's KB hits: the worker's answer (null while it works on q: the screen repaints on
+  // "smd-kb-results"), else this thread's search as before.
+  function kbSearchUI(q, limit) {
     q = (q || "").toLowerCase().trim(); if (q.length < 2) return [];
-    kbNeedFull(kbBuildIndex());
+    var w = kbSearchW(q, limit || 40);
+    if (w !== undefined) return w;
+    return kbSearch(q, limit, true);
+  }
+  function kbSearch(q, limit, ui) {
+    q = (q || "").toLowerCase().trim(); if (q.length < 2) return [];
+    kbNeedFull(kbBuildIndex(), ui);
     if (window.SMD_KBSEARCH) return window.SMD_KBSEARCH.search(kbBuildIndex(), q, { limit: limit || 40 }).map(function (x) { return x.d; });
     var out = kbBuildIndex().filter(function (d) { return d.text.indexOf(q) >= 0; });
     out.sort(function (a, b) {
@@ -5810,7 +5902,21 @@
     }
   }
   // Universal search: the KB index and opener are closure-private; expose read-only handles.
-  try { window.SMD_KB = { search: kbSearch, open: kbOpen, branch: kbBranch }; } catch (e) {}
+  // searchAsync (FASTUP 3.1): Promise of the same hits; from the search worker when it runs, else at once from here
+  function kbSearchAsync(q, limit) {
+    q = (q || "").toLowerCase().trim(); if (q.length < 2) return Promise.resolve([]);
+    var w = kbSearchW(q, limit || 40);
+    if (w === undefined) return Promise.resolve(kbSearch(q, limit, true));
+    if (w) return Promise.resolve(w);
+    return new Promise(function (res) {
+      KBW.ask(q, function (ids) {
+        if (!ids) { res(kbSearch(q, limit, true)); return; }
+        res(kbSearchW(q, limit || 40) || []);
+      });
+    });
+  }
+  try { window.SMD_KB = { search: kbSearch, searchAsync: kbSearchAsync, open: kbOpen, branch: kbBranch,
+    _worker: function () { return KBW.state(); } }; } catch (e) {}
   function kbReadList(kind) { try { var list = JSON.parse(localStorage.getItem("smd_library_" + kind) || "[]"); return Array.isArray(list) ? list.filter(function (x) { return typeof x === "string"; }) : []; } catch (e) { return []; } }
   function kbSaveList(kind, list) { try { localStorage.setItem("smd_library_" + kind, JSON.stringify(list)); return true; } catch (e) { return false; } }
   /* Your library (owner mock 2026-11-11): two list rows (icon, label, count, chevron) split by a hairline, each opens
@@ -5907,18 +6013,23 @@
     window.openSearch = function () { var r = orig.apply(this, arguments); try { setTimeout(function () { wireGlobalSearch(); smdRenderRecentChips(); }, 30); } catch (e) {} return r; };
     smdRecentInjectCSS();
   }
-  // FASTUP 1.1b: when the full-text index replaces the lite one, the open search lists run their query again
+  // FASTUP 1.1b: when the full-text index replaces the lite one, the open search lists run their query again.
+  // FASTUP 3.1: also when the search worker answers the query a list is waiting on ("smd-kb-results").
+  function kbRerunOpenSearch(ev) {
+    var wq = ev && ev.type === "smd-kb-results" && ev.detail ? ev.detail.q : null;
+    try {
+      var inp = document.getElementById("smdSearchInput"), box = document.getElementById("spResults");
+      if (inp && box && inp.value && (wq != null ? inp.value.toLowerCase().trim() === wq : document.getElementById("smdKbSec"))) kbInjectSearch(inp.value);
+    } catch (e) {}
+    try {
+      var lib = document.getElementById("sbrefOverlay");
+      if (_libState && _libState.q && lib && lib.classList.contains("open") && document.getElementById("kblibQ") &&
+        (wq == null || _libState.q.toLowerCase().trim() === wq)) kbPaintLibrary();
+    } catch (e2) {}
+  }
   try {
-    window.addEventListener("smd-kb-index", function () {
-      try {
-        var inp = document.getElementById("smdSearchInput"), box = document.getElementById("spResults");
-        if (inp && box && inp.value && document.getElementById("smdKbSec")) kbInjectSearch(inp.value);
-      } catch (e) {}
-      try {
-        var lib = document.getElementById("sbrefOverlay");
-        if (_libState && _libState.q && lib && lib.classList.contains("open") && document.getElementById("kblibQ")) kbPaintLibrary();
-      } catch (e2) {}
-    });
+    window.addEventListener("smd-kb-index", kbRerunOpenSearch);
+    window.addEventListener("smd-kb-results", kbRerunOpenSearch);
   } catch (e) {}
   function kbInjectSearch(q) {
     var box = document.getElementById("spResults"); if (!box) return;
@@ -5926,8 +6037,8 @@
     // Search the FULL Harrison knowledge base — ALL 444 diseases incl. the 51 infective
     // syndromes (malaria, sepsis, CAP…). No longer deduped against the native list, so
     // every disease's Harrison reference is reachable. Clicking opens the evidence viewer.
-    var hits = kbSearch(q, 30);
-    if (!hits.length) return;
+    var hits = kbSearchUI(q, 30);
+    if (!hits || !hits.length) return;   // null: the worker answers in a moment ("smd-kb-results")
     var emp = box.querySelector(".sp-empty"); if (emp) box.innerHTML = "";       // native found nothing
     var html = '<div id="smdKbSec"><div class="sp-section-label">📚 StewardMD Knowledge Base</div>' +
       hits.map(function (d) {
@@ -6184,14 +6295,19 @@
       return true;
     };
     // kb-search.js ranks exact name, alias, prefix, name word, then body; it returns best first.
-    if (searching) kbNeedFull(all);   // FASTUP 1.1b: text hits join when the full text arrives ("smd-kb-index")
-    if (ksOn) scored = KS.search(all, q, { filter: keep });
-    else all.forEach(function (d) {
-      if (!keep(d)) return;
-      var s = 0;
-      if (searching) { s = kbRelevance(d, variants); if (s < 0) return; }
-      scored.push({ d: d, s: s });
-    });
+    var wHits = ksOn ? kbSearchW(q, 0) : undefined;   // FASTUP 3.1: the search worker's answer
+    if (wHits === null) return;                      // it answers in a moment ("smd-kb-results" repaints); keep the last list
+    if (wHits) scored = wHits.filter(keep).map(function (d) { return { d: d, s: 1 }; });
+    else {
+      if (searching) kbNeedFull(all, true);   // FASTUP 1.1b: text hits join when the full text arrives ("smd-kb-index")
+      if (ksOn) scored = KS.search(all, q, { filter: keep });
+      else all.forEach(function (d) {
+        if (!keep(d)) return;
+        var s = 0;
+        if (searching) { s = kbRelevance(d, variants); if (s < 0) return; }
+        scored.push({ d: d, s: s });
+      });
+    }
     // Relevance-rank when searching (title matches first, clinical-detail matches last),
     // tie-broken alphabetically; with no query keep the alphabetical index order.
     if (searching && !ksOn) scored.sort(function (a, b) { return b.s - a.s || (a.d.name < b.d.name ? -1 : a.d.name > b.d.name ? 1 : 0); });

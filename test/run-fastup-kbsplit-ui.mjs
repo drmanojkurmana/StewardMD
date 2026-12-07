@@ -4,6 +4,8 @@
  *   once, then the text hits join without retyping), the Knowledge Library search, iPathway, Onco search, and
  *   MaiK's retrieval (StewardRAG.ready() waits for the full text). Kill switch: smd_fastup_kbsplit=0.
  * Needs the built bundle (chunks live only there): bash scripts/build-www.sh
+ * The search worker (FASTUP 3.1) is pinned off here: this test checks the main-thread 1.1b path; the worker has
+ *   its own test (run-fastup-kbworker-ui.mjs).
  * USAGE: node test/run-fastup-kbsplit-ui.mjs [--root www]
  */
 import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); const { chromium } = require('playwright');
@@ -25,7 +27,7 @@ async function run(split) {
   p.on('pageerror', e => errs.push(e.message));
   p.on('request', r => { const m = /\/kb\/dist\/enrich\/([a-z])\d+\./.exec(r.url()); if (m) got.push(m[1]); });
   await p.route(/^https?:\/\/(?!localhost)/, r => r.abort());
-  await p.goto(`http://localhost:${port}/index.html?fastupkbsplit=${split}`, { waitUntil: 'load', timeout: 300000 });
+  await p.goto(`http://localhost:${port}/index.html?fastupkbsplit=${split}&fastupkbworker=0`, { waitUntil: 'load', timeout: 300000 });
   await p.waitForFunction(() => window.SMD_KB_READY && window.SMD_KBDATA && window.KB_ENRICHMENT && Object.keys(KB_ENRICHMENT.byId || {}).length > 5000, null, { timeout: 120000 });
   await p.evaluate(() => window.SMD_KB_READY);
   await p.waitForFunction(() => window.SMD_KB && window.DX && DX.openRef && window.openSearch && window.SMD_ONCOHOME && window.SMD_IPATHWAY, null, { timeout: 60000 });

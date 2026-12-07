@@ -215,3 +215,6 @@ shared automatically; the hash in the name busts caches when the runtime changes
 Skipped: blocks inside `<!-- -->`, module/JSON scripts, anything with `src`.
 Test: `node test/run-pathways-share-ui.mjs` (60 pages, original vs shared: DOM after scripts, pixel screenshot,
 `__pwLayout`, page errors), plus `WWW=1 node test/run-pathway-view-ui.mjs` on the built bundle.
+
+## FASTUP 3.1 search worker (2026-12-07)
+Typed searches go to `kb-search-worker.js` (flag `smd_fastup_kbworker`, default ON): Library repaints on `smd-kb-results`, universal search awaits `SMD_KB.searchAsync`. The main thread holds only the lite index while searching. Details and numbers: `vault/plans/FASTUP.md` (3.1). Test: `test/run-fastup-kbworker-ui.mjs`.

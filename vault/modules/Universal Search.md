@@ -55,3 +55,6 @@ settings toggles. Category chips filter; an "Ask MaiK about ..." row is always l
 - **Legacy panel shadow:** `#smdSearchPanel` (app.js) is parked above the screen at z 401 with a 24 px shadow that bled
   over the top of this panel and of home. search.js adds `html.us-on`; search.css hides the legacy panel under it
   (the `?usearch=0` fallback never gets the class).
+
+## FASTUP 3.1 search worker (2026-12-07)
+Typed searches go to `kb-search-worker.js` (flag `smd_fastup_kbworker`, default ON): Library repaints on `smd-kb-results`, universal search awaits `SMD_KB.searchAsync`. The main thread holds only the lite index while searching. Details and numbers: `vault/plans/FASTUP.md` (3.1). Test: `test/run-fastup-kbworker-ui.mjs`.
