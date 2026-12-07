@@ -17,9 +17,10 @@
  *   - del holds deletions (tombstones, 180 days): a conversation deleted on one phone is deleted on the others, unless it
  *     was changed after the deletion;
  *   - the upload is the 10 newest of the merged set; if the encrypted doc is over 1,000,000 bytes the oldest are left out.
- * When: on turning it on, 15 s after a conversation changes or is deleted, and once per app start (signed in).
+ * When: on turning it on and once per app start (full sync); changes go up with one PUT when the app goes to the
+ * background or at most every 10 minutes, and only if they differ from the last upload (see COST below).
  *
- * Local state: localStorage smd_maik_bk_<uid> = { on, del, at, n, err, gone } (gone: a DELETE still owed to the server
+ * Local state: localStorage smd_maik_bk_<uid> = { on, del, at, n, err, gone, ver, salt, sent, dirty } (gone: a DELETE still owed to the server
  * after turning it off offline). home.js binds the conversation store with bind({ list, html, apply, refresh }). */
 (function (G) {
   "use strict";
@@ -108,8 +109,35 @@
   function httpErr(r) { var e = new Error("HTTP " + r.status); e.status = r.status; return e; }
   function storeReady() { return new Promise(function (res) { if (G.SMD_MKSTORE && G.SMD_MKSTORE.whenReady) G.SMD_MKSTORE.whenReady(res); else res(); }); }
 
+  /* COST (owner 2026-12-07: nothing may raise the Cloudflare bill). Only for a doctor who turned this on:
+   *   - one GET per app launch (full sync: restore, merge), plus a PUT only if this phone has something the server lacks;
+   *   - changes are uploaded with ONE PUT (If-Match the version from that GET), when the app goes to the background or
+   *     at most every 10 minutes while it stays open, and not at all when the upload is identical to the last one;
+   *   - a 412 (another phone wrote meanwhile) falls back to the full sync.
+   * Off (the default) sends nothing. */
+  var PUSH_MS = 600000;
+  function sortObj(o) { var r = {}; Object.keys(o || {}).sort().forEach(function (k) { r[k] = o[k]; }); return r; }
+  function canon(c, del) { return JSON.stringify({ v: 1, c: (c || []).map(function (x) { return { id: x.id, title: x.title, ts: x.ts, html: x.html }; }), del: sortObj(del) }); }
+  function hashOf(str) { return crypto.subtle.digest("SHA-256", utf8(str)).then(function (d) { return b64enc(new Uint8Array(d)); }); }
+  function htmlsFor(m) { return Promise.all(m.upload.map(function (x) { return x.remote ? x.remote.html : A.html(x); })); }
+  function convsOf(m, htmls) { return m.upload.map(function (x, i) { return { id: x.id, title: x.title, ts: x.ts, html: htmls[i] || "" }; }).filter(function (x) { return x.html; }); }
+  function put(u, key, c, del, ver, salt, h) {
+    return fit(key, c, sortObj(del)).then(function (f) {
+      return req(u, "PUT", b64enc(f.blob), { "If-Match": '"' + ver + '"', "X-Sync-Salt": salt, "Content-Type": "text/plain" }).then(function (p) {
+        if (p.status === 412) return "retry";
+        if (!p.ok) throw httpErr(p);
+        return p.json().then(function (j) {
+          var S = readS(u.uid);
+          if (S.on) { S.del = del; S.ver = String(j.ver); S.salt = salt; S.sent = h; S.dirty = 0; S.at = Date.now(); S.n = f.n; S.err = null; writeS(u.uid, S); }
+          return "done";
+        });
+      });
+    });
+  }
+
+  // Full sync: GET, merge, PUT only when the merged newest 10 differ from what the server holds.
   function once(u) {
-    var ver, salt, key, m;
+    var ver, salt, key, m, remote;
     return req(u, "GET").then(function (r) {
       if (!r.ok) throw httpErr(r);
       ver = (r.headers.get("ETag") || "").replace(/\D/g, ""); salt = r.headers.get("X-Sync-Salt") || "";
@@ -117,49 +145,65 @@
     }).then(function (t) {
       if (!ver || !salt) throw new Error("bad-response");
       return deriveKey(u.uid, b64dec(salt)).then(function (k) { key = k; return t ? decrypt(key, b64dec(t)) : null; });
-    }).then(function (remote) {
+    }).then(function (rd) {
+      remote = rd;
       var S = readS(u.uid);
       if (!S.on) throw new Error("off");
       m = merge(A.list(), S.del, remote, Date.now());
       if (m.imports.length || m.removes.length) { A.apply(m.imports, m.removes); try { A.refresh && A.refresh(); } catch (e) {} }
-      return Promise.all(m.upload.map(function (x) { return x.remote ? x.remote.html : A.html(x); }));
+      return htmlsFor(m);
     }).then(function (htmls) {
-      var c = m.upload.map(function (x, i) { return { id: x.id, title: x.title, ts: x.ts, html: htmls[i] || "" }; }).filter(function (x) { return x.html; });
-      return fit(key, c, m.del);
-    }).then(function (f) {
-      return req(u, "PUT", b64enc(f.blob), { "If-Match": '"' + ver + '"', "X-Sync-Salt": salt, "Content-Type": "text/plain" }).then(function (p) {
-        if (p.status === 412) return "retry";
-        if (!p.ok) throw httpErr(p);
-        var S = readS(u.uid);
-        if (S.on) { S.del = m.del; S.at = Date.now(); S.n = f.n; S.err = null; writeS(u.uid, S); }
-        return "done";
+      var c = convsOf(m, htmls), mine = canon(c, m.del);
+      return hashOf(mine).then(function (h) {
+        if (remote && mine === canon(remote.c, remote.del)) {   // the server already holds exactly this: no PUT
+          var S = readS(u.uid);
+          if (S.on) { S.del = m.del; S.ver = ver; S.salt = salt; S.sent = h; S.dirty = 0; S.at = Date.now(); S.n = c.length; S.err = null; writeS(u.uid, S); }
+          return "done";
+        }
+        return put(u, key, c, m.del, ver, salt, h);
       });
     });
   }
+  // Upload this phone's changes with one PUT on the version from the last sync; nothing when unchanged.
+  function pushOnce(u) {
+    var S = readS(u.uid);
+    if (!S.on) return Promise.reject(new Error("off"));
+    if (!S.ver || !S.salt) return once(u);
+    var m = merge(A.list(), S.del, null, Date.now());
+    return htmlsFor(m).then(function (htmls) {
+      var c = convsOf(m, htmls), mine = canon(c, m.del);
+      return hashOf(mine).then(function (h) {
+        if (h === S.sent) { var S2 = readS(u.uid); S2.dirty = 0; writeS(u.uid, S2); return "done"; }
+        return deriveKey(u.uid, b64dec(S.salt)).then(function (key) { return put(u, key, c, m.del, S.ver, S.salt, h); });
+      });
+    }).then(function (x) { return x === "retry" ? once(u) : x; });
+  }
 
-  function sync() {
+  function run(kind) {
     if (busy) { again = true; return busy; }
     var u = user();
     if (!u || !A) return Promise.resolve({ ok: false, err: u ? "not-ready" : "signed-out" });
     var S = readS(u.uid);
     if (!S.on) return Promise.resolve({ ok: false, err: "off" });
-    function go(n) { return once(u).then(function (x) { if (x === "retry") { if (n >= 2) throw new Error("conflict"); return go(n + 1); } }); }
+    function go(n) { return (kind === "push" && n === 0 ? pushOnce(u) : once(u)).then(function (x) { if (x === "retry") { if (n >= 2) throw new Error("conflict"); return go(n + 1); } }); }
     busy = storeReady().then(function () { return go(0); }).then(function () { return { ok: true, err: null }; }, function (e) {
       var msg = (e && e.message) || "error", S2 = readS(u.uid);
       if (S2.on && msg !== "off") { S2.err = msg; writeS(u.uid, S2); }
       return { ok: false, err: msg };
     }).then(function (res) {
       busy = null; notify();
-      if (again) { again = false; schedule(2000); }
+      if (again) { again = false; schedule(); }
       return res;
     });
     notify();
     return busy;
   }
-  function schedule(ms) {
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(function () { timer = null; sync(); }, ms == null ? 15000 : ms);
-  }
+  function sync() { return run("sync"); }
+  function flush() { if (timer) { clearTimeout(timer); timer = null; } var u = user(); if (!u || !readS(u.uid).dirty) return Promise.resolve({ ok: true, err: null }); return run("push"); }
+  function schedule() { if (!timer) timer = setTimeout(function () { timer = null; flush(); }, PUSH_MS); }
+  function markDirty(u) { var S = readS(u.uid); if (!S.on) return false; S.dirty = 1; writeS(u.uid, S); schedule(); return true; }
+  // the app leaving the screen is the moment to upload (one PUT for the whole session's changes)
+  try { G.document.addEventListener("visibilitychange", function () { if (G.document.visibilityState === "hidden") flush(); }); } catch (e) {}
 
   // DELETE the server copy; on failure remember it and try again at the next start.
   function wipeServer(u) {
@@ -186,20 +230,21 @@
     },
     disable: function () {
       var u = user(); if (!u) return Promise.resolve(false);
-      var S = readS(u.uid); S.on = false; S.del = {}; S.at = 0; S.n = 0; S.err = null; writeS(u.uid, S);
+      var S = readS(u.uid); S.on = false; S.del = {}; S.at = 0; S.n = 0; S.err = null; delete S.ver; delete S.salt; delete S.sent; delete S.dirty; writeS(u.uid, S);
       if (timer) { clearTimeout(timer); timer = null; }
       notify();
       return wipeServer(u).then(function (ok) { notify(); return ok; });
     },
     // a conversation was saved or changed (home.js maikUpsertConv)
-    changed: function () { if (API.isOn()) schedule(); },
+    changed: function () { var u = user(); if (u) markDirty(u); },
     // a conversation was deleted (home.js maikDeleteConv): a tombstone, so the other copies drop it too
     deleted: function (id) {
       var u = user(); if (!u || !id) return;
       var S = readS(u.uid); if (!S.on) return;
-      S.del = S.del || {}; S.del[id] = Date.now(); writeS(u.uid, S); schedule();
+      S.del = S.del || {}; S.del[id] = Date.now(); writeS(u.uid, S); markDirty(u);
     },
     sync: sync,
+    flush: flush,
     subscribe: function (fn) { subs.push(fn); return function () { subs = subs.filter(function (f) { return f !== fn; }); }; },
     _pure: PURE
   };

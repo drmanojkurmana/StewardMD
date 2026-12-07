@@ -192,6 +192,21 @@ try {
   ok(/also backed up, encrypted/.test(await p.evaluate(() => document.getElementById('maikSidePriv').textContent)), 'MaiK list privacy line says the latest 10 are backed up');
   await closeMaik(p);
 
+  // COST: no request per answer; nothing when nothing changed; one PUT for the session's changes when the app goes to the background
+  await p.evaluate(() => SMD_MAIK_BACKUP.flush()); S.log = [];   // closing MaiK can re-save the open thread: settle it first
+  await p.evaluate(() => { SMD_MAIK_BACKUP.changed(); SMD_MAIK_BACKUP.changed(); return SMD_MAIK_BACKUP.flush(); });
+  ok(S.log.length === 0, 'cost: no change since the last upload, no request (' + (S.log.join(',') || 'none') + ')');
+  await p.evaluate(({ H1 }) => {
+    const k = 'smd_maik_convos_u_doc.one@example.org', l = JSON.parse(SMD_MKSTORE.get(k));
+    for (let i = 0; i < 3; i++) { SMD_MKSTORE.set('smd_maik_convh_u_doc.one@example.org_b0', H1.replace('hypertension', 'question 0, follow-up ' + i)); l[0].ts = Date.now() + i; SMD_MKSTORE.set(k, JSON.stringify(l)); SMD_MAIK_BACKUP.changed(); }
+  }, { H1 });
+  await wait(600);
+  ok(S.log.length === 0, 'cost: three answers in a row send nothing yet');
+  await p.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+  await p.waitForFunction(() => !SMD_MAIK_BACKUP.status().busy && !JSON.parse(localStorage.getItem('smd_maik_bk_uid-test-1') || '{}').dirty, null, { timeout: 20000 });
+  await p.evaluate(() => { delete document.visibilityState; });
+  ok(S.log.join(',') === 'PUT', 'cost: going to the background uploads them with one PUT (' + S.log.join(',') + ')');
+
   // second phone, same account, nothing on it
   const B2 = await phone(null), q = B2.p;
   await q.addInitScript(signIn);
@@ -203,6 +218,7 @@ try {
   await q.waitForFunction(() => { const s = SMD_MAIK_BACKUP.status(); return s.at > 0 || s.err; }, null, { timeout: 20000 });
   const got = await q.evaluate(async () => { const l = JSON.parse(SMD_MKSTORE.get('smd_maik_convos_u_doc.one@example.org') || '[]'); return { ids: l.map(x => x.id), h: await SMD_MKSTORE.getAsync('smd_maik_convh_u_doc.one@example.org_b3') }; });
   ok(got.ids.join(',') === 'b0,b1,b2,b3,b4,b5,b6,b7,b8,b9' && /question 3/.test(got.h || ''), 'phone B turns it on and gets the 10 conversations back: ' + got.ids.join(',') + ' ' + String(got.h || '').slice(0, 60));
+  ok(S.log.join(',') === 'GET', 'cost: restoring on phone B is one GET, no PUT (' + S.log.join(',') + ')');
   await q.evaluate(() => { const c = document.querySelector('#sbrSettings [data-sset=close]'); if (c) c.click(); });
   await q.evaluate(() => { ['introPoster', 'splash', 'accountGate', 'introOverlay', 'smdBootSplash', 'smdApplock', 'verifyGate'].forEach(k => { const e = document.getElementById(k); if (e) e.remove(); }); });
   await openMaik(q); await q.click('#maikMenu'); await wait(400);
@@ -210,8 +226,10 @@ try {
   ok(/question 3/.test(await q.evaluate(() => document.getElementById('maikBody').textContent)), 'a restored conversation opens on phone B');
   await q.click('#maikMenu'); await wait(400);
   await q.click('[data-del="b1"]'); await wait(300);
-  await q.evaluate(() => SMD_MAIK_BACKUP.sync());
-  await p.evaluate(() => SMD_MAIK_BACKUP.sync());
+  S.log = [];
+  await q.evaluate(() => SMD_MAIK_BACKUP.flush());
+  ok(S.log.join(',') === 'PUT', 'cost: phone B uploads its changes (a reopened conversation, a deletion) with one PUT (' + S.log.join(',') + ')');
+  await p.evaluate(() => SMD_MAIK_BACKUP.sync());   // phone A's next launch
   ok(!(await p.evaluate(() => SMD_MKSTORE.get('smd_maik_convos_u_doc.one@example.org'))).includes('"b1"') && (await p.evaluate(() => SMD_MKSTORE.get('smd_maik_convos_u_doc.one@example.org'))).includes('"b10"'), 'a conversation deleted on phone B is deleted on phone A (older ones outside the 10 stay)');
   await closeMaik(q);
   await unveil(q); await q.evaluate(() => SMD_openSettings()); await wait(600); await unveil(q);

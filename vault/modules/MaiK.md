@@ -629,7 +629,7 @@ Owner: "Save latest 10 on server too", "Rest indexed as you said", "Give the use
   default. Settings > Preferences "Back up MaiK history" (needs sign-in). On: the newest 10 conversations, encrypted
   on the phone (AES-GCM, HKDF(uid, server salt, "maik-backup-v1"), the prep-sync model and its stated limits), one
   blob per user in D1 `maik_backup` (PREP_ARENA_DB; the endpoint creates the table; migration 0010 for the record),
-  1 MB cap (the oldest are left out to fit). Sync on turning on, 15 s after a change or delete, once per start.
+  1 MB cap (the oldest are left out to fit). Requests (cost): one GET per launch (PUT only if the phone has something new), then one PUT for a session's changes when the app goes to the background or at most every 10 min, none when unchanged; off sends nothing.
   Merge: newer ts wins, server-only conversations are restored (new phone, reinstall), deletions travel as 180-day
   tombstones. Off: DELETE (retried next start if offline). Account delete purges the row (`purgeUserData`).
   The MaiK list footer says "never leaves your phone" only while the backup is off.

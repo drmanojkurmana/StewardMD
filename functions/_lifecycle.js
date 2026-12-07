@@ -314,18 +314,40 @@ export async function purgeUserData(env, uid) {
   const mk = lcKv(env);
   if (mk) { try { await mk.delete("maik:budget:v2:" + uid); await mk.delete("maik:budget:" + uid); out.budget = true; } catch (e) {} }
   // D1 PREP_ARENA_DB: the opt-in MaiK history backup and PrepNucleus (progress sync, own decks, Arena, social, play).
-  // Each statement runs alone: a table this database never created must not stop the rest.
+  // Cost (owner 2026-12-07: nothing may raise the Cloudflare bill): the primary-key deletes go as one batch; the
+  // Arena/social/play set, some of which scans its table (OR conditions, group clean-up), runs only when an indexed
+  // probe finds the user there. Most accounts the unverified sweep removes never opened PrepNucleus, so for them this
+  // is three statements and no table scan. A failed batch (a table this database never created) falls back to
+  // single statements, so one missing table cannot stop the rest.
   const pdb = env && env.PREP_ARENA_DB;
   if (pdb) {
     const hex = async (s) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))), (b) => b.toString(16).padStart(2, "0")).join("");
-    const del = async (stmts) => { let n = 0; for (const st of stmts) { try { await st.run(); n++; } catch (e) {} } return n; };
+    const one = async (st) => { try { await st.run(); return 1; } catch (e) { return 0; } };
+    const many = async (stmts) => {
+      if (typeof pdb.batch === "function") { try { await pdb.batch(stmts); return stmts.length; } catch (e) {} }
+      let n = 0; for (const st of stmts) n += await one(st); return n;
+    };
     const mb = await hex("maik-backup|" + uid), ps = await hex("prep-sync|" + uid), pd = await hex("prep-decks|" + uid), uidh = uidHash(uid);
-    out.maikBackup = (await del([pdb.prepare("DELETE FROM maik_backup WHERE uh = ?").bind(mb)])) === 1;
-    out.prep = await del([
+    out.maikBackup = (await one(pdb.prepare("DELETE FROM maik_backup WHERE uh = ?").bind(mb))) === 1;
+    out.prep = await many([
       pdb.prepare("DELETE FROM prep_sync WHERE uh = ?").bind(ps),
       pdb.prepare("DELETE FROM prep_decks WHERE uh = ?").bind(pd),
       pdb.prepare("DELETE FROM prep_deck_keys WHERE uh = ?").bind(pd),
       pdb.prepare("DELETE FROM prep_deck_month WHERE uh = ?").bind(pd),
+    ]);
+    // Every lookup here is a primary key or an index. A Spot or mnemonic row needs an Arena player row (play route).
+    let used = true;
+    try {
+      const r = await pdb.prepare("SELECT EXISTS(SELECT 1 FROM arena_players WHERE uidh = ?1) OR EXISTS(SELECT 1 FROM social_ids WHERE uidh = ?1)" +
+        " OR EXISTS(SELECT 1 FROM social_progress WHERE uidh = ?1) OR EXISTS(SELECT 1 FROM social_group_members WHERE uidh = ?1)" +
+        " OR EXISTS(SELECT 1 FROM social_college WHERE uidh = ?1) OR EXISTS(SELECT 1 FROM social_push WHERE uidh = ?1)" +
+        " OR EXISTS(SELECT 1 FROM social_friends WHERE a = ?1) OR EXISTS(SELECT 1 FROM social_friends WHERE b = ?1)" +
+        " OR EXISTS(SELECT 1 FROM social_challenges WHERE from_uidh = ?1) OR EXISTS(SELECT 1 FROM social_challenges WHERE to_uidh = ?1)" +
+        " OR EXISTS(SELECT 1 FROM arena_entries WHERE uidh = ?1) OR EXISTS(SELECT 1 FROM play_focus WHERE uidh = ?1)" +
+        " OR EXISTS(SELECT 1 FROM play_mn WHERE uidh = ?1) AS used").bind(uidh).first();
+      used = !!(r && r.used);
+    } catch (e) { used = true; }   // a table missing: do the full delete rather than guess
+    if (used) out.prep += await many([
       // the same rows as Leave Arena (functions/api/prep/arena consent DELETE)
       pdb.prepare("DELETE FROM arena_entries WHERE uidh = ?").bind(uidh),
       pdb.prepare("UPDATE arena_battles SET a = 'gone' WHERE a = ?").bind(uidh),

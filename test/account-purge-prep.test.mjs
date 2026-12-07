@@ -16,13 +16,15 @@ function d1(withSchema = true) {
     db.exec(fs.readFileSync(new URL("schema.sql", dir), "utf8"));
     for (const f of fs.readdirSync(new URL("migrations/", dir)).sort()) db.exec(fs.readFileSync(new URL("migrations/" + f, dir), "utf8"));
   }
-  const stmt = (q, args = []) => ({
+  const log = [];
+  const stmt = (q, args = []) => ({ q,
     bind: (...a) => stmt(q, a),
-    run: async () => { const r = db.prepare(q).run(...args); return { success: true, meta: { changes: Number(r.changes) } }; },
-    first: async () => db.prepare(q).get(...args) || null,
+    run: async () => { log.push(q); const r = db.prepare(q).run(...args); return { success: true, meta: { changes: Number(r.changes) } }; },
+    first: async () => { log.push(q); return db.prepare(q).get(...args) || null; },
     all: async () => ({ results: db.prepare(q).all(...args) }),
   });
-  return { db, prepare: (q) => stmt(q), batch: async (a) => { for (const s of a) await s.run(); } };
+  // D1 batch is one round trip and all-or-nothing: a transaction here
+  return { db, log, prepare: (q) => stmt(q), batch: async (a) => { db.exec("BEGIN"); try { for (const s of a) await s.run(); db.exec("COMMIT"); } catch (e) { db.exec("ROLLBACK"); throw e; } } };
 }
 async function sha(s) { return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))), (b) => b.toString(16).padStart(2, "0")).join(""); }
 
@@ -59,4 +61,17 @@ test("a database without these tables does not fail the purge", async () => {
   const out = await purgeUserData({ PREP_ARENA_DB: d1(false) }, "uid-x");
   assert.ok(!out.maikBackup);
   assert.equal(typeof out.prep, "number");
+});
+
+test("an account that never used PrepNucleus: primary-key deletes and one indexed probe, no table-scanning statements", async () => {
+  const D = d1();
+  await seed(D, "uid-stays-2", 2);
+  const mb = await sha("maik-backup|uid-plain-3");
+  D.db.prepare("INSERT INTO maik_backup (uh, salt, ver, blob, updated_at) VALUES (?, ?, 1, ?, 1)").run(mb, new Uint8Array(32), new Uint8Array(40));
+  D.log.length = 0;
+  const out = await purgeUserData({ PREP_ARENA_DB: D }, "uid-plain-3");
+  assert.equal(count(D, "maik_backup", "uh", mb), 0);
+  assert.equal(out.prep, 4);
+  assert.equal(D.log.length, 6, D.log.join("\n"));   // maik_backup, 4 prep deletes, the probe
+  assert.ok(!D.log.some((q) => / OR (b|to_uidh|mn IN)|social_groups|arena_battles/.test(q)), "no scanning statement ran");
 });

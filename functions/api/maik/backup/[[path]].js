@@ -32,11 +32,17 @@ export async function rowKey(uid) {
   const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("maik-backup|" + uid)));
   return Array.from(d, (b) => b.toString(16).padStart(2, "0")).join("");
 }
-const made = new WeakSet();
-async function ensure(db) {
-  if (made.has(db)) return;
-  await db.prepare(TABLE_SQL).run();
-  made.add(db);
+// The body is read once (a retry after creating the table runs the route again).
+const bodies = new WeakMap();
+function bodyOf(req) { if (!bodies.has(req)) bodies.set(req, req.text()); return bodies.get(req); }
+// The table is created only when a query reports it missing (no extra statement on a normal request).
+async function withTable(db, fn) {
+  try { return await fn(); }
+  catch (e) {
+    if (!/no such table/i.test(String((e && e.message) || e))) throw e;
+    await db.prepare(TABLE_SQL).run();
+    return fn();
+  }
 }
 
 export async function handle(request, env, path, now = Date.now()) {
@@ -45,12 +51,19 @@ export async function handle(request, env, path, now = Date.now()) {
   if (!claims || !claims.sub) return json({ error: "sign-in-required" }, 401);
   const db = env && env.PREP_ARENA_DB;
   if (!db) return json({ error: "not-configured" }, 503);
-  await ensure(db);
   const uh = await rowKey(claims.sub), method = request.method;
+  return withTable(db, () => route(request, db, uh, method, now));
+}
+
+async function route(request, db, uh, method, now) {
 
   if (method === "GET") {
-    await db.prepare("INSERT OR IGNORE INTO maik_backup (uh, salt, ver, updated_at) VALUES (?, ?, 0, ?)").bind(uh, crypto.getRandomValues(new Uint8Array(32)).buffer, now).run();
-    const row = await db.prepare("SELECT salt, ver, blob FROM maik_backup WHERE uh = ?").bind(uh).first();
+    // one read when the row exists; the first GET of a user also creates it with a fresh salt
+    let row = await db.prepare("SELECT salt, ver, blob FROM maik_backup WHERE uh = ?").bind(uh).first();
+    if (!row) {
+      await db.prepare("INSERT OR IGNORE INTO maik_backup (uh, salt, ver, updated_at) VALUES (?, ?, 0, ?)").bind(uh, crypto.getRandomValues(new Uint8Array(32)).buffer, now).run();
+      row = await db.prepare("SELECT salt, ver, blob FROM maik_backup WHERE uh = ?").bind(uh).first();
+    }
     const blob = bytes(row.blob);
     return new Response(blob && blob.length ? b64(blob) : "", { status: 200, headers: { "Content-Type": "text/plain", "Cache-Control": "no-store", "X-Sync-Salt": b64(bytes(row.salt)), ...etag(row.ver) } });
   }
@@ -59,7 +72,7 @@ export async function handle(request, env, path, now = Date.now()) {
     const m = /^(?:W\/)?"(\d+)"$/.exec((request.headers.get("If-Match") || "").trim());
     if (!m) return json({ error: "if-match-required" }, 428);
     if (+request.headers.get("Content-Length") > Math.ceil(MAX / 3) * 4 + 8) return json({ error: "too-large" }, 413);
-    const text = (await request.text()).trim();
+    const text = (await bodyOf(request)).trim();
     if (text.length > Math.ceil(MAX / 3) * 4) return json({ error: "too-large" }, 413);
     const blob = unb64(text), salt = unb64(request.headers.get("X-Sync-Salt") || "");
     if (!blob || blob.length < 29 || !salt || salt.length !== 32) return json({ error: "bad-request" }, 400);

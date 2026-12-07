@@ -12968,3 +12968,13 @@ Do not make the backup on by default or widen it past 10 without asking the owne
 ## 2026-12-07 - Account deletion also purges PrepNucleus and MaiK backup server rows
 Delete account (and the unverified sweep) left PrepNucleus sync, own decks, Arena and social rows in D1. `purgeUserData`
 now removes them with the same statements as Leave Arena. Any new per-user server table must be added to it.
+
+## 2026-12-07 - Cloudflare cost check of the 2026-12-05..07 work (owner: "nothing may raise the bill")
+- FASTUP, the launch logo and the three Workers are client-only: every new fetch is root-relative, so the app reads it
+  from its local bundle (only /api/* goes to stewardmd.in). No new requests.
+- MaiK backup (opt-in, default off; off sends nothing): one GET per launch, one PUT per session of changes (on going to
+  the background or at most every 10 min), none when unchanged; a normal GET is one D1 read (the row and the table are
+  created only when missing). Was: GET+PUT 15 s after every answer, and a CREATE TABLE check per request.
+- Account purge: primary-key deletes in one batch; the Arena/social/play set (some statements scan) only when an indexed
+  probe finds the user there, so the unverified sweep does not scan tables for accounts that never used PrepNucleus.
+Keep it that way: new sync features get a request budget like this before they ship.

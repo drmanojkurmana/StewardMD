@@ -104,3 +104,20 @@ test("account deletion (purgeUserData) removes the backup row, and does not fail
   const left = D.db.prepare("SELECT uh FROM maik_backup").all().map((r) => r.uh);
   assert.deepEqual(left, [await rowKey("uid-beta-456")]);
 });
+
+test("cost: a normal GET is one statement; the table is only created when missing; a PUT before any GET still works", async () => {
+  const D = d1(), log = [], env = { PREP_ARENA_DB: { prepare: (q) => { log.push(q.split(" ").slice(0, 3).join(" ")); return D.prepare(q); } } };
+  const salt0 = (await call(env, "GET", "tok-a")).headers.get("X-Sync-Salt");   // first ever: create table + row
+  assert.ok(log.some((q) => /^CREATE TABLE/.test(q)));
+  log.length = 0;
+  await call(env, "GET", "tok-a");
+  assert.deepEqual(log, ["SELECT salt, ver,"]);
+  log.length = 0;
+  const p = await call(env, "PUT", "tok-a", { body: blobOf(64), headers: { "If-Match": '"0"', "X-Sync-Salt": salt0 } });
+  assert.equal(p.status, 200);
+  assert.deepEqual(log, ["UPDATE maik_backup SET"]);
+  // a database where the table does not exist yet: a PUT (body read once) answers 412, not a crash
+  const E = d1(), env2 = { PREP_ARENA_DB: E };
+  const p2 = await call(env2, "PUT", "tok-b", { body: blobOf(64), headers: { "If-Match": '"0"', "X-Sync-Salt": salt0 } });
+  assert.equal(p2.status, 412);
+});
