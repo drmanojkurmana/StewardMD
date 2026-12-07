@@ -12964,3 +12964,7 @@ save once localStorage (~5 MB) filled. It now lives in IndexedDB (`maik-store.js
 default ON). The server copy of the latest 10 is a Settings option, OFF by default, because MaiK history was promised
 to stay on the phone; on, it is encrypted on the phone before upload (prep-sync model) and turning it off deletes it.
 Do not make the backup on by default or widen it past 10 without asking the owner.
+
+## 2026-12-07 - Account deletion also purges PrepNucleus and MaiK backup server rows
+Delete account (and the unverified sweep) left PrepNucleus sync, own decks, Arena and social rows in D1. `purgeUserData`
+now removes them with the same statements as Leave Arena. Any new per-user server table must be added to it.

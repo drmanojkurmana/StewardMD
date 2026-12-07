@@ -2444,3 +2444,11 @@ coupon based access (coupon created in admin)".
   `resumeVoice()` unlocks audio inside the tap and reads from the current question; same bar, Repeat, Stop, speed, natural
   voice download and spoken answers as Voice mode. Not in timed tests. Leaving stops it (`PREP_PLAY.back`). Test:
   `test/run-prep-ui.mjs` "voice:" checks.
+
+## Account deletion removes the server rows (2026-12-07)
+`purgeUserData` (functions/_lifecycle.js; used by Delete account and the unverified-account sweep) now deletes the
+user's PREP_ARENA_DB rows: `prep_sync` (sha256("prep-sync|"+uid)), `prep_decks`/`prep_deck_keys`/`prep_deck_month`
+(sha256("prep-decks|"+uid)), and the Leave Arena set (arena entries, battles marked 'gone', `socialDeleteStmts`,
+`arena_players`) by `uidHash(uid)`. Before this, a deleted account's PrepNucleus data stayed on the server. Each
+statement runs alone so a missing table does not stop the rest. A new per-user table must be added there too.
+Test: `test/account-purge-prep.test.mjs` (real schema + migrations, another user's rows stay).

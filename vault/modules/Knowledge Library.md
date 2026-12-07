@@ -218,3 +218,10 @@ Test: `node test/run-pathways-share-ui.mjs` (60 pages, original vs shared: DOM a
 
 ## FASTUP 3.1 search worker (2026-12-07)
 Typed searches go to `kb-search-worker.js` (flag `smd_fastup_kbworker`, default ON): Library repaints on `smd-kb-results`, universal search awaits `SMD_KB.searchAsync`. The main thread holds only the lite index while searching. Details and numbers: `vault/plans/FASTUP.md` (3.1). Test: `test/run-fastup-kbworker-ui.mjs`.
+
+## Image Library entry steps aside while searching (2026-12-07)
+On a phone with the keyboard up (390x430) the Image Library button pushed the first Discover result below the fold.
+It now hides while a query is typed (`image-library.css`, `.kblib-searching`), like "Your library". Its base rule is
+`#sbrefBody .kblib-imglib{display:flex}` (an ID), so a hide rule must carry `#sbrefBody` too.
+Test harness note: `run-kb-live-search-ui.mjs` on Linux Chrome needs `--hide-scrollbars` (a classic 15 px scrollbar
+breaks the iPad centring check; phones and iPads use overlay scrollbars).

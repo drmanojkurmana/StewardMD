@@ -16,6 +16,8 @@
  */
 
 import { emailProUpsell } from "./_email.js";
+import { uidHash } from "./_prep-arena.js";
+import { socialDeleteStmts } from "./_prep-social.js";
 import { emailPromo, PROMO_EDITIONS } from "./_promo.js";
 import { promoActive, promoUntil } from "./_entitlement.js";
 import { getUserClaims } from "./_fbadmin.js";
@@ -311,14 +313,27 @@ export async function purgeUserData(env, uid) {
   }
   const mk = lcKv(env);
   if (mk) { try { await mk.delete("maik:budget:v2:" + uid); await mk.delete("maik:budget:" + uid); out.budget = true; } catch (e) {} }
-  // The opt-in MaiK history backup (functions/api/maik/backup): its row is keyed by sha256("maik-backup|" + uid).
-  if (env && env.PREP_ARENA_DB) {
-    try {
-      const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("maik-backup|" + uid)));
-      const uh = Array.from(d, (b) => b.toString(16).padStart(2, "0")).join("");
-      await env.PREP_ARENA_DB.prepare("DELETE FROM maik_backup WHERE uh = ?").bind(uh).run();
-      out.maikBackup = true;
-    } catch (e) {}   // no table yet: nothing was ever backed up
+  // D1 PREP_ARENA_DB: the opt-in MaiK history backup and PrepNucleus (progress sync, own decks, Arena, social, play).
+  // Each statement runs alone: a table this database never created must not stop the rest.
+  const pdb = env && env.PREP_ARENA_DB;
+  if (pdb) {
+    const hex = async (s) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))), (b) => b.toString(16).padStart(2, "0")).join("");
+    const del = async (stmts) => { let n = 0; for (const st of stmts) { try { await st.run(); n++; } catch (e) {} } return n; };
+    const mb = await hex("maik-backup|" + uid), ps = await hex("prep-sync|" + uid), pd = await hex("prep-decks|" + uid), uidh = uidHash(uid);
+    out.maikBackup = (await del([pdb.prepare("DELETE FROM maik_backup WHERE uh = ?").bind(mb)])) === 1;
+    out.prep = await del([
+      pdb.prepare("DELETE FROM prep_sync WHERE uh = ?").bind(ps),
+      pdb.prepare("DELETE FROM prep_decks WHERE uh = ?").bind(pd),
+      pdb.prepare("DELETE FROM prep_deck_keys WHERE uh = ?").bind(pd),
+      pdb.prepare("DELETE FROM prep_deck_month WHERE uh = ?").bind(pd),
+      // the same rows as Leave Arena (functions/api/prep/arena consent DELETE)
+      pdb.prepare("DELETE FROM arena_entries WHERE uidh = ?").bind(uidh),
+      pdb.prepare("UPDATE arena_battles SET a = 'gone' WHERE a = ?").bind(uidh),
+      pdb.prepare("UPDATE arena_battles SET b = 'gone' WHERE b = ?").bind(uidh),
+      pdb.prepare("UPDATE arena_battles SET winner = 'gone' WHERE winner = ?").bind(uidh),
+      ...socialDeleteStmts(pdb, uidh),
+      pdb.prepare("DELETE FROM arena_players WHERE uidh = ?").bind(uidh),
+    ]);
   }
 
   // Firestore: the private profile, and the directory pointer that makes them findable by ID.

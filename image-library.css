@@ -5,6 +5,8 @@ body.dark #sbrefBody .kblib-imglib{background:#171b20;color:#eceff3}
 #sbrefBody .kblib-imglib small{font-size:13px;color:#5a6068}
 body.dark #sbrefBody .kblib-imglib small{color:#a7b0ba}
 #sbrefBody .kblib-imglib:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+/* while a search is typed it steps aside like "Your library", so results sit right under the box with the keyboard up */
+#sbrefBody .kblib-discover.kblib-searching .kblib-imglib{display:none}
 /* Image Library (SMD_IMGLIB). Follows body.dark like the rest of the app.
    Flat surfaces, no glows, no gradients. 44px targets, visible focus. */
 .igl-overlay{position:fixed;inset:0;z-index:1400;display:flex;flex-direction:column;background:#f7f7f5;color:#1c1e22;font-family:inherit}
