@@ -2401,3 +2401,17 @@ coupon based access (coupon created in admin)".
   replays send nothing), the admin grant (User control "Email them", ticked by default), the first redeem of a
   PrepNucleus code. Greets by first name (students), never "Dr.". Store purchases do not promise the 7-day refund.
   Preview: `/api/email-preview?kind=prep-paid|prep-store|prep-admin|prep-coupon` (owner). Needs `RESEND_API_KEY`.
+
+## Import MCQs: copy always works, imported modules sync (owner, 2026-12-07)
+- **Copy:** `prep-import.js copy()` copies inside the tap with `execCommand("copy")` on a hidden 16 px textarea first
+  (the iOS WebView refused `navigator.clipboard.writeText`, the "Copy did not work" toast on iPad), then the Clipboard
+  API, then the share sheet (Capacitor Share, else `navigator.share`). No `@capacitor/clipboard` in package.json; adding
+  it would need a store build. Headless check: Clipboard API forced to reject, a real CDP click still copies.
+- **Sync:** imported modules (`imp_<sha12>`) were never backed up: the decks route and `fromPayload` only took `gen_`.
+  Both take `imp_` now. Owner rule: the account holds at most 500 imported questions and takes at most 500 new ones a
+  calendar month (IST); a new import pushes the oldest imported decks out of the account (row kept `gone = 1`, so it is
+  never sent again; 410), never off a phone. Decks on a phone stay forever. The client sends `X-Prep-Count` and
+  `X-Prep-Created` (the blob is encrypted, so the count is declared); 429 month-limit retries next push, 409 older /
+  410 / 413 stay on the phone only. Migration `prep-arena-worker/migrations/0009_prep_decks_imported.sql` (additive)
+  MUST be applied to `prep-arena-db` before the route deploys: the route reads `gone`. Other phones get the module from
+  Your decks (`restore()`). Generated decks are not counted. Tests: `test/prep-decks.test.mjs` imported-budget case.

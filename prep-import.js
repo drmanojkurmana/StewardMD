@@ -316,13 +316,46 @@
     is = newState(mode === "owner" ? "owner" : "student", host);
     host.push(function () { render(host); });
   }
+  /* Copy inside the tap itself: execCommand on a hidden textarea is synchronous, so the iOS WebView still counts the tap
+     (navigator.clipboard.writeText alone was refused there, owner report 2026-12-07). Then the Clipboard API, then the
+     share sheet, so the prompt always leaves the app. */
+  function execCopy(text) {
+    var D = G.document, a = D.createElement("textarea"), was = D.activeElement, ok = false;
+    a.value = text; a.setAttribute("readonly", ""); a.setAttribute("aria-hidden", "true");
+    a.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0";
+    D.body.appendChild(a);
+    try { a.focus({ preventScroll: true }); } catch (e) { a.focus(); }
+    a.select(); try { a.setSelectionRange(0, text.length); } catch (e) {}
+    try { ok = D.execCommand("copy"); } catch (e) { ok = false; }
+    D.body.removeChild(a);
+    try { if (was && was.focus && was !== D.body) was.focus({ preventScroll: true }); } catch (e) {}
+    return ok;
+  }
+  function capShare() { var C = G.Capacitor; return C && C.Plugins && C.Plugins.Share && C.Plugins.Share.share ? C.Plugins.Share : null; }
+  function canShare() { return !!(capShare() || (G.navigator && G.navigator.share)); }
+  // The native share sheet (Capacitor Share in the app), else navigator.share. False when neither exists.
+  function shareText(text, what) {
+    var P = capShare(), p = null;
+    try { p = P ? P.share({ text: text, dialogTitle: what }) : G.navigator.share ? G.navigator.share({ text: text }) : null; } catch (e) { p = null; }
+    if (p && p.then) p.then(null, function () {});
+    return !!p;
+  }
   function copy(host, text, what) {
-    try { G.navigator.clipboard.writeText(text).then(function () { host.toast(what + " copied."); }, function () { host.toast("Copy did not work. Select the text and copy it."); }); }
-    catch (e) { host.toast("Copy did not work. Select the text and copy it."); }
+    if (execCopy(text)) return host.toast(what + " copied.");
+    function share() { if (!shareText(text, what)) host.toast("Copy is blocked on this phone. Use Open ChatGPT."); }
+    try { if (G.navigator.clipboard && G.navigator.clipboard.writeText) return G.navigator.clipboard.writeText(text).then(function () { host.toast(what + " copied."); }, share); } catch (e) {}
+    share();
   }
   function subjectNames(host) {
     try { return (host.subjectsOf(/^(neet|ini)-ss$/.test(is.gen.exam) ? "neet-ss" : /^usmle/.test(is.gen.exam) ? "usmle" : "neet-pg") || []).map(function (x) { var n = x && x.name; return String(n && typeof n === "object" ? (n.en || "") : n || x.id || ""); }).filter(Boolean).slice(0, 60); }
     catch (e) { return []; }
+  }
+  // What happens to a saved module beyond this phone (prep-decks.js backup, 500 imported questions a month in the account).
+  function syncLine() {
+    var u = null; try { u = G.SMD_AUTH && G.SMD_AUTH.currentUser; } catch (e) {}
+    if (!u) return "Kept on this phone for good. Sign in to have it on your other phones too.";
+    return "Kept on this phone for good, and synced to your account: your other phones get it from Your decks. The account holds " +
+      "up to 500 imported questions a month; a new import moves the oldest imported modules out of the account, never off a phone.";
   }
   function render(host) {
     var esc = host.esc, p = is.parsed, owner = is.mode === "owner", g = is.gen;
@@ -333,7 +366,7 @@
         (p.problems.length ? '<ul class="pn-mut pn-small">' + p.problems.slice(0, 8).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + (p.problems.length > 8 ? "<li>and " + (p.problems.length - 8) + " more</li>" : "") + "</ul>" : "") + "</section>";
     }
     var subs = subjectNames(host);
-    host.paint(host.bar("Import MCQs", owner ? "Owner: goes to Author review" : "Private module on this phone", "back") + '<div class="pn-body" id="imView">' +
+    host.paint(host.bar("Import MCQs", owner ? "Owner: goes to Author review" : "Private module, yours on every phone", "back") + '<div class="pn-body" id="imView">' +
       '<p class="pn-mut">No MaiK Tokens. PrepNucleus writes the prompt, ChatGPT or Gemini writes the questions and explanations, and you bring the reply back here.</p>' +
       '<h2 class="pn-sec">1. Make a prompt</h2>' +
       seg("Exam", "imEL", EXAMS.map(function (x) { return chip("g-imp-exam", x[0], x[1], g.exam === x[0]); }).join("")) +
@@ -344,7 +377,7 @@
       seg("Difficulty", "imDL", DIFFS.map(function (d) { return chip("g-imp-diff", d[0], d[1], g.diff === d[0]); }).join("")) +
       '<button type="button" class="pn-btn pri" data-act="g-imp-copyg">Copy the prompt</button>' +
       '<div class="pn-wrap"><button type="button" class="pn-btn" data-act="g-imp-chatgpt">Open ChatGPT</button><button type="button" class="pn-btn" data-act="g-imp-gemini">Open Gemini</button>' +
-      (G.navigator && G.navigator.share ? '<button type="button" class="pn-btn" data-act="g-imp-share">Share</button>' : "") + "</div>" +
+      (canShare() ? '<button type="button" class="pn-btn" data-act="g-imp-share">Share</button>' : "") + "</div>" +
       '<p class="pn-mut pn-small">Paste the prompt into ChatGPT or Gemini and send. It answers with one code block: tap its copy button, come back here and paste. A downloadable .json file works too.</p>' +
       '<h2 class="pn-sec">2. Bring the reply back</h2>' +
       '<label class="pc-lbl" for="imText">Paste the reply</label><textarea id="imText" name="json" class="pc-in pc-ta" rows="5" placeholder="{ &quot;format&quot;: &quot;' + FORMAT + '&quot; ... }">' + esc(is.text) + "</textarea>" +
@@ -357,7 +390,7 @@
       (p && p.items.length && !owner ? '<label class="pc-lbl" for="imTitle">Module name</label><input id="imTitle" name="title" class="pc-in" maxlength="120" autocomplete="off" value="' + esc(is.title || p.title) + '">' +
         '<button type="button" class="pn-btn pri" data-act="g-imp-make"' + (is.busy ? " disabled" : "") + ">Make the module (" + p.items.length + " questions)</button>" : "") +
       (p && p.items.length && owner ? '<button type="button" class="pn-btn pri" data-act="g-imp-add">Add ' + p.items.length + " to the Author review list</button>" : "") +
-      (is.done ? '<section class="pn-panel" role="status"><p><b>' + is.done.n + " questions saved.</b></p><button type=\"button\" class=\"pn-btn pri\" data-act=\"g-open\" data-d=\"" + esc(is.done.id) + '">Open the module</button></section>' : "") +
+      (is.done ? '<section class="pn-panel" role="status"><p><b>' + is.done.n + ' questions saved.</b></p><p class="pn-mut pn-small">' + esc(syncLine()) + '</p><button type="button" class="pn-btn pri" data-act="g-open" data-d="' + esc(is.done.id) + '">Open the module</button></section>' : "") +
       "</div>", is.err ? "#imErr" : null);
     var r = host.root(); if (!r) return;
     ON(r.querySelector("#imText"), "input", function () { is.text = r.querySelector("#imText").value; });
@@ -475,7 +508,7 @@
     if (a === "g-imp-copyg") { var t0 = readGen(host); return t0 && copy(host, t0, "Prompt"); }
     if (a === "g-imp-chatgpt") { var t1 = readGen(host); if (!t1) return; copy(host, t1, "Prompt"); return openOut(host, "https://chatgpt.com/?q=" + encodeURIComponent(t1)); }
     if (a === "g-imp-gemini") { var t2 = readGen(host); if (!t2) return; copy(host, t2, "Prompt"); return openOut(host, "https://gemini.google.com/app"); }
-    if (a === "g-imp-share") { var t3 = readGen(host); if (!t3) return; try { return G.navigator.share({ text: t3 }); } catch (e) { return copy(host, t3, "Prompt"); } }
+    if (a === "g-imp-share") { var t3 = readGen(host); if (!t3) return; return shareText(t3, "Prompt") || copy(host, t3, "Prompt"); }
     if (a === "g-imp-copyp") return copy(host, prompt(), "Prompt");
     if (a === "g-imp-read") return readJson(host);
     if (a === "g-imp-pick") { var f = host.root() && host.root().querySelector("#imFile"); if (f) { f.value = ""; f.click(); } return; }

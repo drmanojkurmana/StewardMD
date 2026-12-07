@@ -12,6 +12,10 @@
  *   GET    /<id>   -> 200 text/plain: the blob as base64; 404 none
  *   PUT    /<id>   body = base64 blob -> 200 { id, at }; 413 over 512 KB; 409 too-many (over 120 decks); 400 malformed
  *   DELETE /<id>   -> 200 { deleted: true }
+ * Imported modules (imp_<sha12>, prep-import.js) also send X-Prep-Count (questions) and X-Prep-Created (ms) on PUT, and
+ * live within IMP_MAX questions in the account and IMP_MONTH new questions a calendar month (IST): a new one pushes the
+ * oldest imported decks out (row kept as gone, so it is not sent again). 429 month-limit, 409 older (it would push out a
+ * newer deck), 410 removed (already pushed out), 413 too-many-questions.
  * Base64 text, not octet-stream, for the native CapacitorHttp adapter (see the sync route). Bearer Firebase token
  * (401 otherwise). Binding PREP_ARENA_DB (503 without). Tables: prep-arena-worker/migrations/0004_prep_decks.sql.
  */
@@ -19,7 +23,9 @@ import { verifiedClaimsFor } from "../../../_fbauth.js";
 
 export const DECK_BLOB_MAX = 524288;
 export const DECKS_MAX = 120;
-const ID = /^gen_[a-f0-9]{12}$/;
+export const IMP_MAX = 500, IMP_MONTH = 500;
+const ID = /^(gen|imp)_[a-f0-9]{12}$/;
+const ym = (now) => new Date(now + 19800000).toISOString().slice(0, 7);   // IST calendar month
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const b64 = (u) => { let s = ""; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
 const unb64 = (s) => { try { return Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); } catch (e) { return null; } };
@@ -40,13 +46,13 @@ export async function handle(request, env, path, now = Date.now()) {
   if (method === "GET" && !path) {
     await db.prepare("INSERT OR IGNORE INTO prep_deck_keys (uh, salt) VALUES (?, ?)").bind(uh, crypto.getRandomValues(new Uint8Array(32)).buffer).run();
     const k = await db.prepare("SELECT salt FROM prep_deck_keys WHERE uh = ?").bind(uh).first();
-    const r = await db.prepare("SELECT id, size, updated_at FROM prep_decks WHERE uh = ? ORDER BY updated_at DESC").bind(uh).all();
+    const r = await db.prepare("SELECT id, size, updated_at FROM prep_decks WHERE uh = ? AND gone = 0 ORDER BY updated_at DESC").bind(uh).all();
     return json({ salt: b64(bytes(k.salt)), decks: ((r && r.results) || []).map((x) => ({ id: x.id, size: x.size, at: x.updated_at })) });
   }
   if (!path) return json({ error: "method-not-allowed" }, 405);
 
   if (method === "GET") {
-    const row = await db.prepare("SELECT blob FROM prep_decks WHERE uh = ? AND id = ?").bind(uh, path).first();
+    const row = await db.prepare("SELECT blob FROM prep_decks WHERE uh = ? AND id = ? AND gone = 0").bind(uh, path).first();
     if (!row) return json({ error: "not-found" }, 404);
     return new Response(b64(bytes(row.blob)), { status: 200, headers: { "Content-Type": "text/plain", "Cache-Control": "no-store" } });
   }
@@ -60,13 +66,36 @@ export async function handle(request, env, path, now = Date.now()) {
     if (blob.length > DECK_BLOB_MAX) return json({ error: "too-large" }, 413);
     const k = await db.prepare("SELECT 1 AS k FROM prep_deck_keys WHERE uh = ?").bind(uh).first();
     if (!k) return json({ error: "no-key" }, 409);   // GET the list first: it creates the salt the blob was sealed with
-    const has = await db.prepare("SELECT 1 AS k FROM prep_decks WHERE uh = ? AND id = ?").bind(uh, path).first();
+    const has = await db.prepare("SELECT gone FROM prep_decks WHERE uh = ? AND id = ?").bind(uh, path).first();
+    if (has && has.gone) return json({ error: "removed" }, 410);
+    const imp = path.startsWith("imp_");
+    let n = 0, created = 0;
     if (!has) {
-      const c = await db.prepare("SELECT COUNT(*) AS n FROM prep_decks WHERE uh = ?").bind(uh).first();
+      const c = await db.prepare("SELECT COUNT(*) AS n FROM prep_decks WHERE uh = ? AND gone = 0").bind(uh).first();
       if (c && c.n >= DECKS_MAX) return json({ error: "too-many" }, 409);
+      if (imp) {
+        n = Math.floor(+request.headers.get("X-Prep-Count")); created = Math.floor(+request.headers.get("X-Prep-Created")) || now;
+        if (!(n >= 1)) return json({ error: "bad-request" }, 400);
+        if (n > IMP_MAX) return json({ error: "too-many-questions", max: IMP_MAX }, 413);
+        const mo = await db.prepare("SELECT used FROM prep_deck_month WHERE uh = ? AND ym = ?").bind(uh, ym(now)).first();
+        const used = (mo && mo.used) || 0;
+        if (used + n > IMP_MONTH) return json({ error: "month-limit", used, max: IMP_MONTH }, 429);
+        // shortcut: no transaction; two phones importing in the same second can overshoot IMP_MAX once. Use db.batch if that matters.
+        const live = ((await db.prepare("SELECT id, n, created_at FROM prep_decks WHERE uh = ? AND gone = 0 AND id LIKE 'imp_%' ORDER BY created_at ASC").bind(uh).all()).results) || [];
+        let total = live.reduce((t, x) => t + x.n, 0);
+        const out = [];
+        for (const x of live) {
+          if (total + n <= IMP_MAX) break;
+          if (x.created_at > created) return json({ error: "older" }, 409);
+          out.push(x.id); total -= x.n;
+        }
+        for (const id of out) await db.prepare("UPDATE prep_decks SET blob = ?, size = 0, n = 0, gone = 1, updated_at = ? WHERE uh = ? AND id = ?").bind(new Uint8Array(0).buffer, now, uh, id).run();
+        await db.prepare("INSERT INTO prep_deck_month (uh, ym, used) VALUES (?, ?, ?) ON CONFLICT(uh, ym) DO UPDATE SET used = used + excluded.used").bind(uh, ym(now), n).run();
+      }
     }
-    await db.prepare("INSERT INTO prep_decks (uh, id, blob, size, updated_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(uh, id) DO UPDATE SET blob = excluded.blob, size = excluded.size, updated_at = excluded.updated_at")
-      .bind(uh, path, blob.buffer, blob.length, now).run();
+    // An update keeps the count and creation time it was first stored with (imported decks do not grow).
+    await db.prepare("INSERT INTO prep_decks (uh, id, blob, size, updated_at, n, created_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(uh, id) DO UPDATE SET blob = excluded.blob, size = excluded.size, updated_at = excluded.updated_at")
+      .bind(uh, path, blob.buffer, blob.length, now, n, created).run();
     return json({ id: path, at: now });
   }
 

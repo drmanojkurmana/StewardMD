@@ -134,7 +134,7 @@
   /* A payload back to records for IndexedDB, or null when it is not a deck. The source sentences are not part of it,
      so the manifest says so (noSrc): "10 more" uses the saved facts, then asks for the source. */
   function fromPayload(p) {
-    if (!p || p.v !== 1 || !p.m || typeof p.m.id !== "string" || !/^gen_[a-f0-9]{12}$/.test(p.m.id)) return null;
+    if (!p || p.v !== 1 || !p.m || typeof p.m.id !== "string" || !/^(gen|imp)_[a-f0-9]{12}$/.test(p.m.id)) return null;
     var id = p.m.id, m = p.m;
     m.restored = Date.now(); m.noSrc = true; m.run = null;
     var own = function (r) { return r && typeof r === "object" && r.deckId === id; };
@@ -309,9 +309,10 @@
   var INFO = "prepnucleus-decks-v1", keyP = null, keyUid = null;
   function user() { try { return (G.SMD_AUTH && G.SMD_AUTH.currentUser) || null; } catch (e) { return null; } }
   function apiUrl(id) { return (G.SMD_API_BASE || "") + (G.SMD_PREP_DECKS_API || "/api/prep/decks") + (id ? "/" + id : ""); }
-  function req(u, method, id, body) {
+  function req(u, method, id, body, extra) {
     return u.getIdToken().then(function (tok) {
       var h = { Authorization: "Bearer " + tok };
+      for (var k in extra || {}) h[k] = extra[k];
       if (body != null) h["Content-Type"] = "text/plain";
       return G.fetch(apiUrl(id), { method: method, headers: h, body: body, cache: "no-store" });
     });
@@ -359,18 +360,26 @@
     var bk = readLS(BK_KEY, {}), mine = bk.uid === u.uid ? bk : { uid: u.uid, at: {} };
     return listing(u).then(function (L) {
       return (ids ? Promise.resolve(ids) : all("prep-decks").then(function (list) { return list.map(function (m) { return m.id; }); })).then(function (list) {
-        var sent = 0;
+        var sent = 0, full = false;
         return list.reduce(function (p, id) {
           return p.then(function () {
+            var imp = /^imp_/.test(id);
+            if (imp && full) return;
             return whole(id).then(function (b) {
               if (!b || (mine.at[id] && mine.at[id] >= (b.m.upd || b.m.created || 0))) return;
-              var stamp = b.m.upd || b.m.created || Date.now();
+              var stamp = b.m.upd || b.m.created || Date.now(), n = (b.items || []).length;
               return seal(L.key, backupPayload(b.m, b.items, b.cards, b.facts, b.src && b.src.sents, scrubFn(), b.src && b.src.ground)).then(function (text) {
-                return req(u, "PUT", id, text);
-              }).then(function (r) { if (r.ok) { mine.at[id] = stamp; sent++; } });
+                return req(u, "PUT", id, text, imp ? { "X-Prep-Count": String(n), "X-Prep-Created": String(b.m.created || stamp) } : null);
+              }).then(function (r) {
+                if (r.ok) { mine.at[id] = stamp; sent++; return; }
+                // An imported deck the account will not hold (pushed out, older than what it holds, too big) stays on
+                // this phone only: stamp it so it is not sent again. Over this month's budget: try again next time.
+                if (imp && (r.status === 410 || r.status === 409 || r.status === 413)) mine.at[id] = stamp;
+                if (imp && r.status === 429) full = true;
+              });
             });
           });
-        }, Promise.resolve()).then(function () { writeLS(BK_KEY, mine); return { ok: true, sent: sent }; });
+        }, Promise.resolve()).then(function () { writeLS(BK_KEY, mine); return { ok: true, sent: sent, full: full }; });
       });
     }).then(null, function (e) { return { ok: false, err: (e && e.message) || "error" }; });
   }
