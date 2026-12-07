@@ -280,6 +280,7 @@ try {
     window.__micWhileSpeaking = 0; window.__spkSampler = setInterval(function () { var V = PREP_PLAY._p.voice; if (!window.__noSample && V && V.speaking && V.lv) window.__micWhileSpeaking++; }, 15);
     N.transcribeWhisper = function (o) { window.__wh.push(o); window.__lo = o; setTimeout(function () { o.onStateChange("listening"); }, 30); return function () {}; };
     N.flushWhisper = function () { var V = PREP_PLAY._p.voice, o = window.__lo, t;
+      if (window.__dropOne) { window.__dropOne = false; return; }   // the plugin drops a flush and never answers
       if (window.__inject) { t = window.__inject; window.__inject = null; }
       else if (V && V.speaking) t = V.said; else t = window.__liveQ.shift() || "";
       setTimeout(function () { o.onFlush(t); }, 20); };
@@ -301,11 +302,11 @@ try {
     }
     await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }); await sleep(300);
   }
-  await ev(`window.__inject = "Skip."; return 1;`);
-  ok(await until(`return PREP._st.run.ans[1] === -2;`, 6000), "voice (live): Skip said while listening skips the question");
+  await ev(`window.__dropOne = true; window.__inject = "Skip."; return 1;`);
+  ok(await until(`return PREP._st.run.ans[1] === -2;`, 12000), "voice (live): a flush the plugin never answers does not stall listening; Skip still heard");
   // Owner 2026-12-08: an open mic sent the reader to the earpiece and the recogniser heard it. The mic is closed for every sentence and re-opened after.
   const micLog = JSON.parse(await ev(`return JSON.stringify({ during: window.__micWhileSpeaking, cancels: window.__wh.filter(function (x) { return x === "cancel"; }).length, starts: window.__wh.filter(function (x) { return typeof x === "object"; }).length });`));
-  ok(micLog.during === 0 && micLog.cancels >= 2 && micLog.starts >= 3, "voice (live): the mic is never open while the reader speaks, and re-opens after each reading " + JSON.stringify(micLog));
+  ok(micLog.during === 0 && micLog.cancels >= 1 && micLog.starts >= 2, "voice (live): the mic is never open while the reader speaks, and re-opens after each reading " + JSON.stringify(micLog));
   await ev(`clearInterval(window.__spkSampler); return 1;`);
   await ev(`var b = document.querySelector("#pvVoice [data-act=v-voicestop]"); if (b) b.click(); return 1;`);
   await ev(`window.Capacitor = window.__capWas; window.SMD_NATIVE = window.__natWas; return 1;`);

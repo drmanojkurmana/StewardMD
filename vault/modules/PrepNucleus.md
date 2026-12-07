@@ -2485,3 +2485,7 @@ input node) plus a forced speaker route, which needs a store build. Browser chec
 iPad (same day, prep246): at 700 px and wider the voice dock gets a taller sea (canvas +200 px, +280 px on tall screens), a
 24 px caption, 56 px buttons, an 880 px pill and more bottom room so the subtitle clears the liquid. Browser shots
 `play-voice-ipad` (820x1180) and `play-voice-ipad-land` (1180x820).
+Deaf mic fix (same day, prep247): owner shouted, nothing heard, mic dot on and dock "Listening". Cause: closing and re-opening
+the mic around every sentence let a stale "listening" event from the closed session mark the new one open; the first flush hit
+the plugin before capture (silently dropped, no event), so `lv.pend` stayed 1 and no flush was ever sent again. Fix: a flush with
+no answer is given up after 4 s, and the mic re-opens 150 ms after reading (cancelled when the next sentence starts).
