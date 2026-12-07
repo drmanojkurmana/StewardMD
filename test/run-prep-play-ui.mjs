@@ -224,6 +224,7 @@ try {
   await home(); await click("#smdPrep [data-act=v-voice]");
   ok(await until(`var r=PREP._st.run; return !!r && r.title === "Voice mode" && !!document.getElementById("pvVoice");`, 10000), "voice: a set with the voice bar");
   ok(await ev(`var b=[].slice.call(document.querySelectorAll("#pvVoice .pv-vbtns button")); return b.length===3 && b.every(function(x){ return x.getBoundingClientRect().height>=43; }) && b[0].offsetTop===b[1].offsetTop && b[1].offsetTop===b[2].offsetTop;`) === true, "voice bar: speed, Repeat and Stop voice on one row, each 44 px");
+  await until(`var d=document.getElementById("pvVoice"), b=document.getElementById("pnBuddy"); return !b || (d && b.getBoundingClientRect().bottom <= d.getBoundingClientRect().top);`, 3000);   // he slides up in 0.22 s
   const dock = JSON.parse(await ev(`var d=document.getElementById("pvVoice").getBoundingClientRect(), b=document.getElementById("pnBuddy"), bb=b&&b.getBoundingClientRect(), l=document.querySelector("#smdPrep .pn-opt .pn-l"); return JSON.stringify({ bottom: Math.round(innerHeight - d.bottom), dots: document.querySelectorAll("#pvVoice .pv-orb i").length, buddyOver: bb ? Math.round(bb.bottom - d.top) : -99, num: getComputedStyle(l, "::after").content });`));
   ok(dock.bottom <= 2 && dock.dots === 4 && dock.buddyOver <= 0 && dock.num === '"1"', "voice: dock with four dots at the foot, MaiK buddy above it, choices numbered " + JSON.stringify(dock));
   ok(await until(`var r=PREP._st.run; return r && r.ans[0] === 1;`, 8000), "voice: heard B and answered B");
