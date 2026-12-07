@@ -121,7 +121,10 @@
     "large-v3-turbo-q5_0": { label: "StewardVoice · Ultra", tag: "EN · HI, highest accuracy", mb: 547 },
     // Size is the same q8_0 small geometry as the Telugu specialist; confirm against the published
     // file when it lands (see the TODO in native-bridge.js WHISPER_MODELS).
-    "hindi-small-q8_0":    { label: "StewardVoice · Hindi", tag: "हिंदी specialist", mb: 252 }
+    "hindi-small-q8_0":    { label: "StewardVoice · Hindi", tag: "हिंदी specialist", mb: 252 },
+    // PrepNucleus Voice mode's always-on listener (option A to D, next, repeat, stop).
+    "tiny-q5_1":           { label: "Voice mode listener", tag: "PrepNucleus", mb: 31 },
+    "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 }
   };
   // Short branded code for the diagnostic line (still hides the real engine).
   var MODEL_CODE = { "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
@@ -778,6 +781,9 @@
     if (!whisperPluginPresent()) return '<div class="smdv-ms-note">On-device StewardVoice models are available in the iOS app only.</div>';
     var on = tiersFlagOn(), tier = voiceTier();
     return '<div class="smdv-ms" data-smdv-ms>' +
+      // Owner 2026-12-07: "show downloaded models ... under downloaded list and management".
+      '<div class="smdv-ms-sub">Downloaded on this phone</div><div class="smdv-ms-have" data-smdv-ms-have><div class="smdv-ms-note">Checking…</div></div>' +
+      '<div class="smdv-ms-sub">PrepNucleus Voice mode <em>· listens for option A to D, next, repeat</em></div><div data-smdv-ms-prep></div>' +
       '<div class="smdv-ms-sub">Multilingual voice <em>· English · Hindi · Telugu</em></div>' +
       '<div class="smdv-ms-tiers">' +
         ["base", "pro", "ultimate"].map(function (t) {
@@ -812,7 +818,9 @@
       '</div>';
     }
     function refreshStatus(key) {
-      var el = modelsEl.querySelector('.smdv-card[data-key="' + key + '"]'); if (!el) return;
+      [].forEach.call(box.querySelectorAll('.smdv-card[data-key="' + key + '"]'), function (el) { refreshCard(el, key); });
+    }
+    function refreshCard(el, key) {
       var st = el.querySelector("[data-st]"), dl = el.querySelector("[data-dl]"), del = el.querySelector("[data-del]"), prog = el.querySelector("[data-prog]");
       if (!(N && N.whisperModelInstalled)) { st.textContent = "Native app only"; st.className = "smdv-st"; dl.style.display = "none"; return; }
       N.whisperModelInstalled(key).then(function (r) {
@@ -822,6 +830,28 @@
         prog.style.display = "none"; el.classList.toggle("installed", !!ok);
       }).catch(function () { st.textContent = "Status unavailable"; });
     }
+    var haveEl = box.querySelector("[data-smdv-ms-have]"), prepEl = box.querySelector("[data-smdv-ms-prep]");
+    var NV_KEY = "prep_voice_have_phonon";   // set by prep-voice.js once the PrepNucleus natural voice is saved
+    function nvHave() { try { return localStorage.getItem(NV_KEY) === "1"; } catch (e) { return false; } }
+    function nvCard() {
+      var have = nvHave();
+      return '<div class="smdv-card' + (have ? " installed" : "") + '" data-nv="1"><div class="smdv-card-top"><div class="smdv-card-info"><div class="smdv-card-t">Natural reading voice</div>' +
+        '<div class="smdv-card-s"><span class="smdv-card-tag">PrepNucleus</span> · ~65 MB · <b class="smdv-st ' + (have ? "ok" : "off") + '">' + (have ? "Installed" : "Downloads when Voice mode starts") + "</b></div></div>" +
+        (have ? '<button class="smdv-card-btn del" data-delnv aria-label="Delete">' + vcIco("trash") + "</button>" : "") + "</div></div>";
+    }
+    // Every model on the phone, whatever list it belongs to, with its size and a delete button.
+    function renderHave() {
+      if (!haveEl) return;
+      var keys = Object.keys(MODEL_META);
+      Promise.all(keys.map(function (k) { return N && N.whisperModelInstalled ? N.whisperModelInstalled(k).catch(function () { return {}; }) : Promise.resolve({}); })).then(function (rs) {
+        var on = keys.filter(function (k, i) { return rs[i] && rs[i].installed; });
+        var mb = on.reduce(function (t, k) { return t + (MODEL_META[k].mb || 0); }, 0) + (nvHave() ? 65 : 0);
+        haveEl.innerHTML = (on.length || nvHave() ? on.map(card).join("") + (nvHave() ? nvCard() : "") + '<div class="smdv-ms-used">About ' + mb + " MB in all</div>"
+          : '<div class="smdv-ms-note">No voice models downloaded yet.</div>');
+        on.forEach(refreshStatus);
+      });
+    }
+    function renderPrep() { if (prepEl) { prepEl.innerHTML = card("tiny-q5_1") + nvCard(); refreshStatus("tiny-q5_1"); } }
     /* CATEGORISED VOICE MODELS (owner, 2026-09-20: "voice model section make it well organised
      * rather than long page ... categorise and sub categorise ... without deleting any info").
      *
@@ -895,7 +925,7 @@
       blocks.forEach(function (b) { b.keys.forEach(refreshStatus); });
     }
     box.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-smdv-ms-tier],[data-smdv-ms-off],[data-dl],[data-del]"); if (!b) return;
+      var b = e.target.closest("[data-smdv-ms-tier],[data-smdv-ms-off],[data-dl],[data-del],[data-delnv]"); if (!b) return;
       var t = b.getAttribute("data-smdv-ms-tier");
       if (t) {   // picking a tier turns tiers ON and selects it
         try { localStorage.setItem("smd_voice_tiers", "1"); localStorage.setItem("smd_voice_tier", t); } catch (e2) {}
@@ -906,6 +936,12 @@
         try { localStorage.setItem("smd_voice_tiers", "0"); } catch (e2) {}
         [].forEach.call(box.querySelectorAll(".smdv-ms-tier"), function (x) { x.classList.remove("on"); });
         renderModels(); return;
+      }
+      if (b.hasAttribute("data-delnv")) {
+        if (!window.confirm("Delete the natural reading voice? Voice mode downloads it again when needed.")) return;
+        var PV = window.PREP_VOICE;
+        (PV && PV.remove ? PV.remove() : Promise.resolve(localStorage.removeItem(NV_KEY))).then(function () { (window.toast || function () {})("Natural voice removed."); renderHave(); renderPrep(); }, function () { renderHave(); renderPrep(); });
+        return;
       }
       var el = b.closest(".smdv-card"); if (!el) return; var key = el.getAttribute("data-key");
       if (b.hasAttribute("data-dl")) {
@@ -920,17 +956,17 @@
         var prog = el.querySelector("[data-prog]"), pct = el.querySelector("[data-pct]"), fill = el.querySelector("[data-fill]"), st = el.querySelector("[data-st]");
         b.style.display = "none"; prog.style.display = ""; st.textContent = "Downloading…"; st.className = "smdv-st dl";
         N.downloadWhisperModel(key, { onProgress: function (p) { var v = Math.round((p || 0) * 100); pct.textContent = v + "%"; fill.style.width = v + "%"; } })
-          .then(function () { _dlInFlight[key] = false; (window.toast || function () {})("StewardVoice model ready."); refreshStatus(key); })
+          .then(function () { _dlInFlight[key] = false; (window.toast || function () {})("StewardVoice model ready."); refreshStatus(key); renderHave(); })
           .catch(function () { _dlInFlight[key] = false; prog.style.display = "none"; b.style.display = ""; st.textContent = "Download failed. Tap to retry"; st.className = "smdv-st off"; });
         return;
       }
       if (b.hasAttribute("data-del")) {
         if (!window.confirm("Delete this StewardVoice model? It will re-download when needed.")) return;
-        if (N && N.deleteWhisperModel) N.deleteWhisperModel(key).then(function () { refreshStatus(key); (window.toast || function () {})("Model removed."); }).catch(function () {});
+        if (N && N.deleteWhisperModel) N.deleteWhisperModel(key).then(function () { refreshStatus(key); renderHave(); (window.toast || function () {})("Model removed."); }).catch(function () {});
         return;
       }
     });
-    renderModels();
+    renderModels(); renderPrep(); renderHave();
   }
 
   window.SMD_VOICE = { listen: listen, stop: stop, openDialog: openDialog, modelSettingsHTML: modelSettingsHTML, wireModelSettings: wireModelSettings,
