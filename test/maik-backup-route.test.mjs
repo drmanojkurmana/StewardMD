@@ -65,7 +65,7 @@ test("first GET creates the table and an empty row; PUT with If-Match round-trip
 });
 
 test("compare-and-set: stale version 412, missing If-Match 428, wrong salt 412, malformed 400, too large 413", async () => {
-  const env = { PREP_ARENA_DB: d1(fs.readFileSync(new URL("../prep-arena-worker/migrations/0009_maik_backup.sql", import.meta.url), "utf8")) };
+  const env = { PREP_ARENA_DB: d1(fs.readFileSync(new URL("../prep-arena-worker/migrations/0010_maik_backup.sql", import.meta.url), "utf8")) };
   const salt = (await call(env, "GET", "tok-a")).headers.get("X-Sync-Salt");
   assert.equal((await call(env, "PUT", "tok-a", { body: blobOf(100), headers: { "X-Sync-Salt": salt } })).status, 428);
   assert.equal((await call(env, "PUT", "tok-a", { body: blobOf(100), headers: { "If-Match": '"0"', "X-Sync-Salt": salt } })).status, 200);

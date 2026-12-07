@@ -628,7 +628,7 @@ Owner: "Save latest 10 on server too", "Rest indexed as you said", "Give the use
 - **Backup** (`maik-backup.js`, `window.SMD_MAIK_BACKUP`; server `functions/api/maik/backup/[[path]].js`): OFF by
   default. Settings > Preferences "Back up MaiK history" (needs sign-in). On: the newest 10 conversations, encrypted
   on the phone (AES-GCM, HKDF(uid, server salt, "maik-backup-v1"), the prep-sync model and its stated limits), one
-  blob per user in D1 `maik_backup` (PREP_ARENA_DB; the endpoint creates the table; migration 0009 for the record),
+  blob per user in D1 `maik_backup` (PREP_ARENA_DB; the endpoint creates the table; migration 0010 for the record),
   1 MB cap (the oldest are left out to fit). Sync on turning on, 15 s after a change or delete, once per start.
   Merge: newer ts wins, server-only conversations are restored (new phone, reinstall), deletions travel as 180-day
   tombstones. Off: DELETE (retried next start if offline). Account delete purges the row (`purgeUserData`).

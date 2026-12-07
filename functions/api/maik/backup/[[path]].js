@@ -16,7 +16,7 @@
  *
  * Base64 text, not octet-stream, and DELETE answers 200: the native app sends /api/* through CapacitorHttp, which
  * carries strings only. Bearer Firebase token (401 otherwise). Binding PREP_ARENA_DB (503 without).
- * Table: prep-arena-worker/migrations/0009_maik_backup.sql, also created here on first use. Account deletion removes
+ * Table: prep-arena-worker/migrations/0010_maik_backup.sql, also created here on first use. Account deletion removes
  * the row (functions/_lifecycle.js purgeUserData).
  */
 import { verifiedClaimsFor } from "../../../_fbauth.js";
