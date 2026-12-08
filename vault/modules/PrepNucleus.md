@@ -2522,3 +2522,8 @@ chosen first when the Whisper plugin answers `liveAvailable` (native `LiveVoiceE
 - Voice log: five taps on the dock text copy `PREP_PLAY.voiceLog()` (mode, heard, barge-ins, acts, errors); console `[PN-voice]`.
 - Build 72 and Android: `liveAvailable` missing, so the Whisper turn mode (prep249) runs as before.
 Not device-verified at merge.
+
+### prep251: the reader no longer answers itself (2026-12-08)
+Echo leaking past the canceller is checked during reading and for 1.5 s after (`DUP_TAIL`, late finals). While reading,
+a barge-in is judged only on words the reader did not just say. OTA 914/915 had shipped old main because ship.sh had a
+fixed PR number; build 73/74 bundles were newer than the OTA, so auto-update downgraded voice mode until OTA 916.
