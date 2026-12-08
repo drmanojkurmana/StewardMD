@@ -226,6 +226,15 @@ try {
   ok(await overflow() === "", "bank question fits 390 px");
   await shot("ssb-ximg");
   await ev(`PREP.back(); return 1;`);
+  // With prep-setup.js on, the bank opens "How do you want to practise?" (new / incorrect before, count, mode) before a set.
+  await ev(`window.SMD_PREP_SETUP = true; return 1;`);
+  await until(`return !!document.querySelector("#smdPrep [data-act=ys-bstart][data-k=study]");`, 4000);
+  await click(`#smdPrep [data-act=ys-bstart][data-k=study]`);
+  ok(await until(`var h=document.getElementById("suT"); return !!h && /How do you want to practise/.test(h.textContent);`, 4000), "a bank set opens the practice setup sheet");
+  await shot("ssb-setup");
+  await click("#suGo");
+  ok(await until(`return /Synthetic bank stem/.test((document.querySelector("#smdPrep .pn-q")||{}).textContent||"");`, 5000), "Start in the sheet runs the set's questions");
+  await ev(`window.SMD_PREP_SETUP = false; PREP.back(); return 1;`);
 
   // ---- offline copy, network, errors
   ok(await evA(`PREP._host.cacheGet("pyq/index.json").then(function(f){ return !!(f && f.papers && f.papers.length===3); })`) === true, "the PYQ index is kept in IndexedDB");

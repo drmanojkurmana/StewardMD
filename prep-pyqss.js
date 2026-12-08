@@ -150,6 +150,20 @@
       '<button type="button" class="pn-btn pri" data-act="ys-bstart" data-v="' + host.esc(p.id) + '" data-k="study">' + host.ico("play") + " Practice in order</button>" +
       '<button type="button" class="pn-btn" data-act="ys-bstart" data-v="' + host.esc(p.id) + '" data-k="exam">' + host.ico("clock") + " Timed test</button></section></div>");
   }
+  /* The practice setup sheet ("How do you want to practise?": new / incorrect before / due, count, mode, timer), as on
+     the NEET-PG papers (owner 2026-12-08). Without prep-setup.js the set runs straight away. A doneKey only when the
+     whole set runs. */
+  function practise(host, list, kind, title, sc) {
+    if (!(G.PREP_SETUP && G.PREP_SETUP.enabled())) return runList(host, list, kind, title, { doneKey: sc.done });
+    return G.PREP_SETUP.open({ kind: sc.kind, id: sc.id, title: sc.title, sub: sc.sub, hue: 262, mode: kind === "exam" ? "exam" : "study",
+      load: function () { return Promise.resolve([list]); },
+      start: function (sel, mode, ro) {
+        var o = {}, x; for (x in ro || {}) o[x] = ro[x];
+        if (sc.done && sel.length >= list.length) o.doneKey = sc.done;
+        if (mode === "exam") { var m = host.mockOf("neet-ss", "neet-ss") || { plus: 1, minus: 0.25, label: "NEET-SS pattern" }; o.scheme = { plus: m.plus, minus: m.minus, label: m.label }; }
+        host.run(sel, mode === "exam" ? "exam" : "study", title, o);
+      } }, host);
+  }
   function renderPaper(host, pid) {
     var p = null; S.ix.papers.forEach(function (x) { if (x.id === pid) p = x; });
     if (!p) return;
@@ -250,16 +264,16 @@
     if (a === "ys-paper") return need(function () { host.push(function () { renderPaper(host, v); }); });
     if (a === "ys-dom") return need(function () { host.push(function () { renderDomain(host, v); }); });
     if (a === "ys-must") return need(function () { host.push(function () { renderMust(host); }); });
-    if (a === "ys-all") return need(function () { runList(host, S.items, "study", "Medical Oncology PYQs"); });
-    if (a === "ys-start") return need(function () { var p = S.ix.papers.filter(function (x) { return x.id === v; })[0]; runList(host, byIds(S.items, p.items), k, paperTitle(p) + " (recall)", { doneKey: "ys:" + p.id }); });
+    if (a === "ys-all") return need(function () { practise(host, S.items, "study", "Medical Oncology PYQs", { kind: "pyq-ss", id: "all", title: "Medical Oncology PYQs", sub: "All papers" }); });
+    if (a === "ys-start") return need(function () { var p = S.ix.papers.filter(function (x) { return x.id === v; })[0]; practise(host, byIds(S.items, p.items), k, paperTitle(p) + " (recall)", { kind: "pyq-ss", id: p.id, title: paperTitle(p), sub: "Recall paper", done: "ys:" + p.id }); });
     if (a === "ys-pdom") return need(function () { runList(host, inDomain(S.items, v), k, v); });
     if (a === "ys-pmust") return need(function () { runList(host, mustItems(S.items, S.ix.analysis), k, "Must-do topics"); });
     var needB = function (fn) { return loadB(host).then(fn, function () { host.toast((G.PREP_BANK_MSG || String)("The questions did not load. Check the connection and try again.")); }); };
     var setOf = function () { return B.ix.papers.filter(function (x) { return x.id === v; })[0]; };
     if (a === "ys-bhome") return host.push(function () { renderBank(host); });
     if (a === "ys-bset") return needB(function () { var p = setOf(); if (p) host.push(function () { renderSet(host, p); }); });
-    if (a === "ys-bstart") return needB(function () { var p = setOf(); if (p) runList(host, byIds(B.items, p.items), k, "PYQ bank · " + setTitle(p) + " (recall)", { doneKey: "ys:" + p.id }); });
-    if (a === "ys-ball") return needB(function () { runList(host, B.items, k, "Medical Oncology PYQ bank (recall)"); });
+    if (a === "ys-bstart") return needB(function () { var p = setOf(); if (p) practise(host, byIds(B.items, p.items), k, "PYQ bank · " + setTitle(p) + " (recall)", { kind: "pyq-ssb", id: p.id, title: setTitle(p), sub: "Medical Oncology PYQ bank", done: "ys:" + p.id }); });
+    if (a === "ys-ball") return needB(function () { practise(host, B.items, k, "Medical Oncology PYQ bank (recall)", { kind: "pyq-ssb", id: "all", title: "All " + B.items.length + " questions", sub: "Medical Oncology PYQ bank" }); });
     if (a === "ys-plan") return need(function () { host.push(function () { renderPlan(host); }); });
     if (a === "ys-pstart") return need(function () { startPlan(host); renderPlan(host); });
     if (a === "ys-prestart") { if (G.confirm && !G.confirm("Restart the 30-day plan from today? Your ticks will be cleared.")) return; return need(function () { startPlan(host); renderPlan(host); }); }

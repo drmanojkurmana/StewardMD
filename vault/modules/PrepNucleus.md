@@ -2558,5 +2558,8 @@ MEDICAL ONCOLOGY SECTION" (a 433-page PDF export, 302 questions).
 - **Client** `prep-pyqss.js`: row "Medical Oncology PYQ bank" under the subject's Previous year questions; screen with
   the recall note, Set 1-7 (done ticks `ys:<set id>`), All 302 (practice in order) and a timed test of all (NEET-SS
   marking). Actions `ys-bhome`, `ys-bset`, `ys-bstart`, `ys-ball`.
+  prep254 (owner: "options to select new or old like how do you want to practice dialog"): every start in
+  prep-pyqss.js (bank sets, all, the recall papers and all papers) opens the practice setup sheet (`practise()`, scope kinds
+  `pyq-ssb` / `pyq-ss`); without prep-setup.js it runs straight away.
 - **Tests** `test/prep-pyqss.test.mjs` (parser, tidy, figures, sets on made-up text), `test/prep-server.test.mjs`
   (route), `test/run-prep-pyq-ui.mjs` bank section (fixture `test/fixtures/prep/api/v2/pyq-ssb/` + `v5/pyq-ssb/img/`).
