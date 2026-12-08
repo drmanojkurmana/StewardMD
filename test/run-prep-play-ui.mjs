@@ -354,6 +354,10 @@ try {
   // What the canceller leaves of the reader's own sentence never answers or interrupts.
   await ev(`var V = PREP_PLAY._p.voice; window.__lwSay(V.cap, true); return 1;`); await sleep(900);
   ok(await ev(`return PREP._st.run.ans[0] === -1 && !/barge-in/.test(PREP_PLAY.voiceLog()) && PREP_PLAY._p.voice.speaking;`), "duplex: the reader's own words (echo residue) are ignored while it reads");
+  await ev(`var V = PREP_PLAY._p.voice, w = String(V.cap).split(" "); window.__lwSay(w[0] + " " + w[1] + " uh her", false); return 1;`); await sleep(900);
+  ok(await ev(`return PREP._st.run.ans[0] === -1 && !/barge-in/.test(PREP_PLAY.voiceLog()) && PREP_PLAY._p.voice.speaking;`), "duplex: a garbled echo of the reader is not taken as a barge-in or an answer");
+  await ev(`var V = PREP_PLAY._p.voice; V.__sp = V.speaking; V.speaking = false; V.saidAt = Date.now(); V.said = "Option B. Hypertension with a raised pulse"; window.__lwSay("option b hypertension with a raised pulse", true); return 1;`); await sleep(300);
+  ok(await ev(`var V = PREP_PLAY._p.voice, ok = PREP._st.run.ans[0] === -1; V.speaking = V.__sp; return ok;`), "duplex: a late final of the reader's own sentence just after it stops is not an answer");
   // Barge-in: an answer spoken over the reading stops it and answers; the final of the same phrase does not act twice.
   await until(`return PREP_PLAY._p.voice.speaking;`, 5000);
   await ev(`window.__lwSay("I think it's B", false); return 1;`); await sleep(120);

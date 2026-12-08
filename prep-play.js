@@ -909,14 +909,21 @@
   // Words as they stream in. While reading, real talk stops the reading; what the canceller leaves of the reader's own
   // sentence is never taken. A phrase acts when final, or when it has held still for DUP_SETTLE (the final then only
   // confirms it, so the same "next" never moves twice).
+  var DUP_TAIL = 1500;
   function dupHeard(V, raw, fin) {
     var t = String(raw || "").replace(/\[[^\]]*\]|\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
     if (fin) vlog("heard " + JSON.stringify(t));
     if (!t || V.muted) return;
+    // The reader's own words leak past the canceller, during reading and as late finals just after: an echo is
+    // dropped, and a barge-in is judged only on words it did not just say ("next step" read aloud is not "next").
+    var said = (V.said || "") + " " + (V.cap || ""), tail = !V.speaking && Date.now() - (V.saidAt || 0) < DUP_TAIL;
+    if ((V.speaking || tail) && echoOf(t, said)) return;
     if (V.speaking) {
-      if (echoOf(t, (V.said || "") + " " + (V.cap || ""))) return;
+      var own = {}; words(said).forEach(function (w) { own[w] = 1; });
+      var rest = words(t).filter(function (w) { return !own[w]; }).join(" ");
+      if (!rest) return;
       var r0 = V.r, it0 = r0 && r0.items[r0.i];
-      if (!(it0 && talkPick(t, it0)) && contentN(t) < 2) return;
+      if (!(it0 && talkPick(rest, it0)) && contentN(rest) < 2) return;
       vlog("barge-in " + JSON.stringify(t) + " during " + (V.speakingBlock || "speech"));
       V.barged = V.speakingBlock || "speech";
       V.tok++; hush(); V.speaking = false; V.speakingBlock = null; vst("listen");
