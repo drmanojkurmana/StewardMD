@@ -2527,3 +2527,10 @@ Not device-verified at merge.
 Echo leaking past the canceller is checked during reading and for 1.5 s after (`DUP_TAIL`, late finals). While reading,
 a barge-in is judged only on words the reader did not just say. OTA 914/915 had shipped old main because ship.sh had a
 fixed PR number; build 73/74 bundles were newer than the OTA, so auto-update downgraded voice mode until OTA 916.
+
+### prep252: option words, why, staying live (2026-12-08)
+- `textPick`: an option's own words win over its number ("3%" = "Approximately 3%", not option 3); only when the phrase has
+  content beyond a bare letter/number and fits exactly one option; command words never match.
+- "why" just after moving on (within 30 s, `V.lastFb`) explains the last question, then re-asks the current one; before
+  answering it says "Please answer the question first."
+- An audio interruption reopens the live engine after 2.5 s (`dupRevive`); coming back to the app resumes a duplex session.

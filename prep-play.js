@@ -441,7 +441,7 @@
       persona: persona(s.hr), spot: spot, bosses: bosses, focus: (s.fxm && s.fxm[month]) || 0 };
   }
 
-  var PURE = { talkCmd: talkCmd, contentN: contentN, aliasKey: aliasKey, setupMatch: setupMatch, setupLearn: setupLearn, aliasPick: aliasPick, SETUP_PH: SETUP_PH, livePick: livePick, echoOf: echoOf, saidOption: saidOption, hashStr: hashStr, shuffled: shuffled, spotPick: spotPick, istDay: istDay, parseVoice: parseVoice, standaloneLetter: standaloneLetter, partialVote: partialVote, pickAlternative: pickAlternative, choicePrompt: choicePrompt, optionRange: optionRange, listenText: listenText, missSay: missSay, missHeard: missHeard, voiceChoice: voiceChoice, sayWatchdogMs: sayWatchdogMs, joinOptionChunks: joinOptionChunks, PARTIAL_MS: PARTIAL_MS, SETTLE_MS: SETTLE_MS, earnFreeze: earnFreeze, applyFreezes: applyFreezes,
+  var PURE = { textPick: textPick, talkCmd: talkCmd, contentN: contentN, aliasKey: aliasKey, setupMatch: setupMatch, setupLearn: setupLearn, aliasPick: aliasPick, SETUP_PH: SETUP_PH, livePick: livePick, echoOf: echoOf, saidOption: saidOption, hashStr: hashStr, shuffled: shuffled, spotPick: spotPick, istDay: istDay, parseVoice: parseVoice, standaloneLetter: standaloneLetter, partialVote: partialVote, pickAlternative: pickAlternative, choicePrompt: choicePrompt, optionRange: optionRange, listenText: listenText, missSay: missSay, missHeard: missHeard, voiceChoice: voiceChoice, sayWatchdogMs: sayWatchdogMs, joinOptionChunks: joinOptionChunks, PARTIAL_MS: PARTIAL_MS, SETTLE_MS: SETTLE_MS, earnFreeze: earnFreeze, applyFreezes: applyFreezes,
     bossPick: bossPick, livesLeft: livesLeft, firstSentence: firstSentence, feedCards: feedCards, persona: persona, wrapped: wrapped, ym: ym, FREEZE_MAX: FREEZE_MAX, FREEZE_EXTRA: FREEZE_EXTRA, BOSS_N: BOSS_N, BOSS_LIVES: BOSS_LIVES };
   if (NODE) { module.exports = PURE; return; }
 
@@ -880,7 +880,7 @@
       vlog("state " + d.state);
       if (d.state === "listening") { lv.on = true; V.dupFails = 0; V.dupDl = false; if (V.dupOpen) { V.dupOpen(true); V.dupOpen = null; } }
       else if (d.state === "downloading") V.dupDl = true;
-      else if (d.state === "interrupted" || d.state === "idle") lv.on = false;
+      else if (d.state === "interrupted" || d.state === "idle") { lv.on = false; if (d.state === "interrupted") dupRevive(V, D); }
       dockPaint();
     });
     on("liveText", function (d) { dupHeard(V, String(d.text || ""), !!d.final); });
@@ -888,6 +888,15 @@
     on("liveError", function (d) { dupFail(V, d.code || "error", d.message || ""); });
     vlog("live engine start");
     try { W.liveStart({ locale: "en-IN" }).then(null, function (e) { dupFail(V, (e && e.code) || "start", String(e && e.message || "")); }); } catch (e) { dupFail(V, "start", String(e)); }
+  }
+  // An interruption (another app's voice prompt, a call) may never send its end: reopen the engine ourselves.
+  function dupRevive(V, D) {
+    G.clearTimeout(V.dupRv);
+    V.dupRv = G.setTimeout(function () {
+      if (P.voice !== V || V.dup !== D || V.muted || (V.lv && V.lv.on)) return;
+      if (G.document && G.document.visibilityState === "hidden") return;
+      vlog("reopening after an interruption"); dupStop(V); dupStart(V);
+    }, 2500);
   }
   function dupStop(V) {
     var D = V && V.dup; if (!D) return;
@@ -970,10 +979,22 @@
   function talkPick(t, it) {
     var c = talkCmd(t); if (c) return { cmd: c };
     var n = it.o.length, w = talkWords(t).join(" ");
-    return aliasPick(setupAl(), t, n) || (w ? parseVoice(w, it.o) : null) || livePick(t, n);
+    return textPick(t, it.o) || aliasPick(setupAl(), t, n) || (w ? parseVoice(w, it.o) : null) || livePick(t, n);
+  }
+  /* Said the option's own words: "3%" is the option "Approximately 3%", not option 3 (owner 2026-12-08). Only when
+     the words carry content beyond a bare letter or number (a %, a unit, two or more words) and fit exactly one option. */
+  function optWords(x) { return words(String(x || "").replace(/%/g, " percent ")); }
+  function textPick(t, opts) {
+    var h = optWords(t).filter(function (w) { return !LIVE_FILL[w] && !TALK_FILL[w] && w !== "is" && w !== "its" && w !== "it" && w !== "the" && w !== "answer"; });
+    if (!h.length || h.some(function (w) { return liveCue(w) || LIVE_CMD[w]; })) return null;
+    if (h.length === 1 && /^([a-e]|[0-9]+|one|two|three|four|five)$/.test(h[0])) return null;
+    var hit = [];
+    (opts || []).forEach(function (o, k) { var set = {}; optWords(o).forEach(function (w) { set[w] = 1; }); if (h.every(function (w) { return set[w]; })) hit.push(k); });
+    return hit.length === 1 ? { k: hit[0] } : null;
   }
   function voiceNext(V, r) {
     V.tok++; hush();
+    if (r.ans[r.i] !== -1) V.lastFb = { r: r, i: r.i, at: Date.now() };
     // Coming forward to a question read before (after "go back"), it is read again rather than left silent.
     var j = r.i + 1; if (V.step[j] && r.ans[j] < 0) V.step[j].asked = false; var nx = H.root().querySelector("[data-act=next]"); if (nx) return nx.click();
     // Study mode shows no Next button before an answer: move on directly.
@@ -986,7 +1007,18 @@
   }
   function explainVoice(V, r, i) {
     var it = r.items[i];
-    if (r.ans[i] < 0) return speak("Choose an answer first, or say I don\u2019t know, and I will explain.", function () {}, "help");
+    if (r.ans[i] < 0) {
+      // Just moved on from an answered question: "why" means that one.
+      var lf = V.lastFb;
+      if (lf && lf.r === r && lf.i === i - 1 && Date.now() - lf.at < 30000 && r.ans[i - 1] !== -1) {
+        var px = explainText(r.items[i - 1]); V.lastFb = null; V.tok++; hush(); sayStatus("Why");
+        return speak([px ? "On the last question. " + px : "There is no explanation for the last question."], function () {
+          if (P.voice !== V || V.r !== r || r.i !== i) return;
+          var st = V.step[i] || (V.step[i] = {}); st.asked = false; voiceStep(r);
+        }, "fb");
+      }
+      return speak("Please answer the question first.", function () {}, "help");
+    }
     var ex = explainText(it);
     V.tok++; hush();
     sayStatus("Why");
@@ -1557,6 +1589,7 @@
     sayStatus(ok ? "Right" : "The answer is " + L[it.a]);
     speak([(ok ? "Right. " : "Not quite. The answer is " + L[it.a] + ", " + it.o[it.a] + ". "), why], function () {
       if (P.voice !== V || V.r !== r || r.i !== i) return;
+      V.lastFb = { r: r, i: i, at: Date.now() };
       var nx = H.root().querySelector("[data-act=next]"); if (nx) nx.click();
     }, "fb");
   }
@@ -1627,6 +1660,10 @@
   }
   // Backgrounding must never leave audio or the mic running, nor fire a stale callback afterwards.
   if (G.document && G.document.addEventListener) G.document.addEventListener("visibilitychange", function () {
+    // Back in the app: a live conversation picks up where it was instead of waiting for Repeat.
+    if (G.document.visibilityState === "visible" && P.voice && P.voice.mode === "duplex" && P.voice.muted && !P.voice.setup) {
+      var Vv = P.voice; return G.setTimeout(function () { if (P.voice === Vv && Vv.muted) { vlog("resumed on return"); repeatVoice(); } }, 400);
+    }
     if (G.document.visibilityState !== "hidden" || !P.voice) return;
     var V = P.voice; V.tok++; V.muted = true; V.listening = false; V.speakingBlock = null; V.speaking = false;
     stopListen(V); liveStop(V);

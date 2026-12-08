@@ -373,6 +373,11 @@ try {
   await ev(`window.__lwSay("Um, I don't know.", true); return 1;`);
   ok(await until(`return PREP._st.run.ans[1] === -2 && /The answer is/.test(window.__said.join(" "));`, 4000), "duplex: “I don't know” tells the answer");
   ok(await until(`return PREP._st.run.i === 2;`, 15000), "duplex: then the next question");
+  await ev(`window.__said.length = 0; window.__lwSay("Why?", true); return 1;`);
+  ok(await until(`return /On the last question/.test(window.__said.join(" ")) && PREP._st.run.i === 2;`, 4000), "duplex: “why” just after moving on explains the last question");
+  ok(await until(`return PREP_PLAY._p.voice.speakingBlock === "ask" && PREP._st.run.i === 2;`, 15000), "duplex: then it asks the current question again");
+  await ev(`window.__said.length = 0; window.__lwSay("Why?", true); return 1;`);
+  ok(await until(`return /Please answer the question first/.test(window.__said.join(" "));`, 4000), "duplex: “why” before answering says to answer first");
   // "go back" returns to the last question; a "next" that settles early and is then confirmed moves exactly once.
   await ev(`window.__lwSay("Go back", true); return 1;`);
   ok(await until(`return PREP._st.run.i === 1;`, 4000), "duplex: “go back” returns to the last question");
