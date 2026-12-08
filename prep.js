@@ -2850,7 +2850,7 @@
     if (String(it.exp || "").trim()) return true;
     var xo = explainOf(it);
     if (xo.x || (xo.r && String(xo.r[it.a] || "").trim())) return true;
-    return !!(G.PREP_PYQ && it.img && it.imgPlace === "exp");
+    return !!(G.PREP_PYQ && ((it.img && it.imgPlace === "exp") || (it.ximg && it.ximg.length)));
   }
   function axApply(it, x) {
     if (!x || typeof x.key !== "string") return false;

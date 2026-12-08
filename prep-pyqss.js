@@ -4,13 +4,16 @@
    file it names, in the same item shape as prep-pyq.js, so prep.js runs them and PREP_PYQ.chips/prov label them.
    No source (publisher, channel, faculty, video) is named anywhere: papers are "NEET-SS 2025 - Recall set 1".
    Screens: Medical Oncology PYQs (home row) -> paper -> practice / timed test; Analysis -> topic domains by frequency and
-   tier -> one domain's topics; Must-do topics (asked 2+ times, in both years, or repeated). */
+   tier -> one domain's topics; Must-do topics (asked 2+ times, in both years, or repeated).
+   PYQ bank (owner 2026-12-08, tools/pyq-ss-pdf.mjs, R2 v5/pyq-ssb/): a separate module of 302 questions kept as the source
+   has them, in sets of 50, with practice and a timed test; "ys-b*" actions. */
 (function (G) {
   "use strict";
   var SUBJECT = "ss-medical-oncology", TIER = { 1: "Tier 1 · very high yield", 2: "Tier 2 · frequent", 3: "Tier 3 · occasional" };
-  var S = { ix: null, items: null, p: null };
+  var S = { ix: null, items: null, p: null }, B = { ix: null, items: null };
 
   /* ================= pure ================= */
+  function setTitle(p) { return "Set " + p.set; }
   function paperTitle(p) { return "NEET-SS " + p.year + " · Recall set " + String(p.session).replace(/\D/g, ""); }
   function byIds(items, ids) { var m = {}; (ids || []).forEach(function (i) { m[i] = 1; }); return items.filter(function (it) { return m[it.id]; }); }
   function inDomain(items, name) { return items.filter(function (it) { return it.dom === name; }); }
@@ -68,15 +71,17 @@
     for (var i = 0; i < LES_FIX.length; i++) if (LES_FIX[i][0].test(n)) return LES_FIX[i][1];
     return (t && t.les) || "";
   }
-  var PURE = { lesFor: lesFor, paperTitle: paperTitle, byIds: byIds, inDomain: inDomain, mustItems: mustItems, makePlan: makePlan, itemsOfDay: itemsOfDay, noticeOf: noticeOf, dayOf: dayOf, short: short };
+  var PURE = { setTitle: setTitle, lesFor: lesFor, paperTitle: paperTitle, byIds: byIds, inDomain: inDomain, mustItems: mustItems, makePlan: makePlan, itemsOfDay: itemsOfDay, noticeOf: noticeOf, dayOf: dayOf, short: short };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
 
   /* ================= browser ================= */
-  function base(host) { return (host.bankApi || "/api/prep/bank/") + (host.pyqVer ? host.pyqVer() : "v5") + "/pyq-ss/"; }
-  function load(host) {
+  function base(host, dir) { return (host.bankApi || "/api/prep/bank/") + (host.pyqVer ? host.pyqVer() : "v5") + "/" + (dir || "pyq-ss") + "/"; }
+  function load(host) { return loadSet(host, S, "pyq-ss"); }
+  function loadB(host) { return loadSet(host, B, "pyq-ssb"); }
+  function loadSet(host, S, dir) {
     if (S.items) return Promise.resolve();
-    return host.getJSON(base(host) + "index.json").then(function (ix) {
-      S.ix = ix; return host.getJSON(base(host) + ix.file);
+    return host.getJSON(base(host, dir) + "index.json").then(function (ix) {
+      S.ix = ix; return host.getJSON(base(host, dir) + ix.file);
     }).then(function (f) {
       // Drop items whose stem points at a picture they do not carry (prep-assess needsImage); this screen has no flag filter.
       var AS = G.PREP_ASSESS;
@@ -90,7 +95,8 @@
     var ys = host.store().ys, n = dayOf(ys, host.today()), d = ys && ys.days && ys.days[n - 1];
     return host.row("ys-plan", host.ico("clock"), "30-day Medical Oncology plan", d ? "Day " + n + ": " + host.esc(short(d.dom)) : ys && n > DAYS ? "Plan finished. Open to restart" : "Every topic asked, most important first, one day at a time") +
       host.row("ys-home", host.ico("play"), "Medical Oncology PYQs", "NEET-SS recall papers, every question with its explanation") +
-      host.row("ys-an", host.ico("next"), "PYQ analysis", "Topics asked, how often, and which to do first");
+      host.row("ys-an", host.ico("next"), "PYQ analysis", "Topics asked, how often, and which to do first") +
+      host.row("ys-bhome", host.ico("deck"), "Medical Oncology PYQ bank", "Previous-year questions, each with its full explanation");
   }
   function failed(host) {
     var b = host.root() && host.root().querySelector("#pnYs"); if (!b) return;
@@ -124,6 +130,25 @@
       return host.run(host.shuffle(list.slice()), "exam", title, { limit: lim, scheme: { plus: mock.plus, minus: mock.minus, label: mock.label }, doneKey: o.doneKey, onDone: o.onDone });
     }
     host.run(list.slice(), "study", title, { doneKey: o.doneKey, onDone: o.onDone });
+  }
+  function renderBank(host) {
+    var e = host.esc;
+    shell(host, "Medical Oncology PYQ bank", "NEET-SS · recall", '<p class="pn-load" role="status">Loading questions…</p>');
+    loadB(host).then(function () {
+      var b = box(host); if (!b) return;
+      b.innerHTML = '<section class="pn-yq-note"><p><b>Recall questions, not an official paper.</b> NBEMS does not publish NEET-SS papers. These questions were put together from memory after the exams, so wording can differ from the real paper.</p></section>' +
+        '<div class="pn-group">' + B.ix.papers.map(function (p) {
+          var dn = !!(host.doneAt && host.doneAt("ys:" + p.id));
+          return '<button type="button" class="pn-row pn-yq-row' + (dn ? " pn-isdone" : "") + '" data-act="ys-bset" data-v="' + e(p.id) + '"><span class="pn-rb"><b>' + e(setTitle(p)) + "</b><small>Questions " + p.from + " to " + p.to + " · " + host.fmt(p.n) + ' questions</small></span><span class="pn-yq-kind">Recall</span>' + host.ico("chev") + "</button>";
+        }).join("") + "</div>" +
+        '<div class="pn-group"><button type="button" class="pn-row" data-act="ys-ball" data-k="study"><span class="pn-rb"><b>All ' + host.fmt(B.items.length) + ' questions</b><small>Practise in order, explanation after each answer</small></span>' + host.ico("chev") + "</button>" +
+        '<button type="button" class="pn-row" data-act="ys-ball" data-k="exam"><span class="pn-rb"><b>Timed test of all ' + host.fmt(B.items.length) + "</b><small>NEET-SS marking, shuffled</small></span>" + host.ico("chev") + "</button></div>";
+    }, function () { var b = box(host); if (b) b.innerHTML = '<p class="pn-err" role="alert">' + (G.PREP_BANK_MSG || String)("These questions need a connection the first time.") + '</p><button type="button" class="pn-btn" data-act="ys-bhome">Try again</button>'; });
+  }
+  function renderSet(host, p) {
+    host.paint(host.bar(host.esc(setTitle(p)), "PYQ bank · recall", "back") + '<div class="pn-body"><section class="pn-panel pn-modp" style="--h:262"><p class="pn-big">' + host.fmt(p.n) + ' questions</p><p class="pn-mut">Questions ' + p.from + " to " + p.to + ". Each answer comes with its explanation.</p>" +
+      '<button type="button" class="pn-btn pri" data-act="ys-bstart" data-v="' + host.esc(p.id) + '" data-k="study">' + host.ico("play") + " Practice in order</button>" +
+      '<button type="button" class="pn-btn" data-act="ys-bstart" data-v="' + host.esc(p.id) + '" data-k="exam">' + host.ico("clock") + " Timed test</button></section></div>");
   }
   function renderPaper(host, pid) {
     var p = null; S.ix.papers.forEach(function (x) { if (x.id === pid) p = x; });
@@ -229,6 +254,12 @@
     if (a === "ys-start") return need(function () { var p = S.ix.papers.filter(function (x) { return x.id === v; })[0]; runList(host, byIds(S.items, p.items), k, paperTitle(p) + " (recall)", { doneKey: "ys:" + p.id }); });
     if (a === "ys-pdom") return need(function () { runList(host, inDomain(S.items, v), k, v); });
     if (a === "ys-pmust") return need(function () { runList(host, mustItems(S.items, S.ix.analysis), k, "Must-do topics"); });
+    var needB = function (fn) { return loadB(host).then(fn, function () { host.toast((G.PREP_BANK_MSG || String)("The questions did not load. Check the connection and try again.")); }); };
+    var setOf = function () { return B.ix.papers.filter(function (x) { return x.id === v; })[0]; };
+    if (a === "ys-bhome") return host.push(function () { renderBank(host); });
+    if (a === "ys-bset") return needB(function () { var p = setOf(); if (p) host.push(function () { renderSet(host, p); }); });
+    if (a === "ys-bstart") return needB(function () { var p = setOf(); if (p) runList(host, byIds(B.items, p.items), k, "PYQ bank · " + setTitle(p) + " (recall)", { doneKey: "ys:" + p.id }); });
+    if (a === "ys-ball") return needB(function () { runList(host, B.items, k, "Medical Oncology PYQ bank (recall)"); });
     if (a === "ys-plan") return need(function () { host.push(function () { renderPlan(host); }); });
     if (a === "ys-pstart") return need(function () { startPlan(host); renderPlan(host); });
     if (a === "ys-prestart") { if (G.confirm && !G.confirm("Restart the 30-day plan from today? Your ticks will be cleared.")) return; return need(function () { startPlan(host); renderPlan(host); }); }
