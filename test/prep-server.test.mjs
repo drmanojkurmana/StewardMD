@@ -92,6 +92,16 @@ test("bank: PYQ index, hashed items file and webp images (private caching for it
   assert.equal(asked, 0);
 });
 
+test("bank: the oncology PYQ bank (v<n>/pyq-ssb/) serves the same three kinds of file, short-cached index", async () => {
+  const env = { PREP_BANK_R2: r2({ "prep-bank/v5/pyq-ssb/index.json": '{"v":1}', "prep-bank/v5/pyq-ssb/items-0a1b2c3d.json": '{"v":1,"items":[]}', "prep-bank/v5/pyq-ssb/img/pyqssb-80-x1.webp": "RIFF" }) };
+  const ix = await get("v5/pyq-ssb/index.json", env);
+  assert.equal(ix.status, 200);
+  assert.doesNotMatch(ix.headers.get("Cache-Control"), /immutable/);
+  assert.equal((await get("v5/pyq-ssb/items-0a1b2c3d.json", env)).status, 200);
+  assert.equal((await get("v5/pyq-ssb/img/pyqssb-80-x1.webp", env)).status, 200);
+  assert.equal((await get("v5/pyq-ssx/index.json", env)).status, 404);
+});
+
 test("bank: a bank item's images (v<n>/img/<name>.webp, private caching, image/webp); nothing else under img/", async () => {
   const env = { PREP_BANK_R2: r2({ "prep-bank/v5/img/ana-brachial-plexus-1.webp": "RIFF" }) };
   const im = await get("v5/img/ana-brachial-plexus-1.webp", env);

@@ -2534,3 +2534,26 @@ fixed PR number; build 73/74 bundles were newer than the OTA, so auto-update dow
 - "why" just after moving on (within 30 s, `V.lastFb`) explains the last question, then re-asks the current one; before
   answering it says "Please answer the question first."
 - An audio interruption reopens the live engine after 2.5 s (`dupRevive`); coming back to the app resumes a duplex session.
+
+## NEET-SS Medical Oncology PYQ bank (2026-12-08, prep253, branch `prep-onc-pyqbank`)
+Owner: "Convert into MCQS with explanation everything 100% similar into app named as seperate PYQ module in NEET SS
+MEDICAL ONCOLOGY SECTION" (a 433-page PDF export, 302 questions).
+- **Tool** `tools/pyq-ss-pdf.mjs <pdf> [prep/pyq-ssb/out]` ($0, no model): pdftotext -layout + pdftohtml -xml. Format
+  "Question No: / Question ID: / Question: / Answer Options: / (A): / Correct Answer: X / Explanation: / Explanation of
+  other options: / Reference:". Stem, options (source order, no shuffle), key and explanation kept as the source has
+  them; wrapped lines joined (also across page breaks), bullets as "- ", short "Heading:" lines bold, the other-options
+  part appended, references kept as "Reference: ..." lines (prep-expfmt chips). Dropped: platform question IDs, the
+  title page, every link. `assertClean` from `pyq-ss-build.mjs` fails the build on a source name. Figures: placed by
+  page position after the last section label; stem -> `img`, explanation -> `img` + `imgPlace: "exp"`, or `ximg` when
+  the item also has a stem figure (new: `prep-pyq.js figure()` reads `ximg` for "exp"; `prep.js hasExplain` counts it so
+  a figure-only explanation never asks MaiK). Names are bank paths `v5/pyq-ssb/img/pyqssb-<n>-q1|x1.webp`.
+  First run: 302 items, 7 sets of 50, 65 figures, 0.09 % of source words absent (link fragments only), keys A107 B110
+  C55 D30 as in the source. No year per question in the source: `pyq: []`, so no "Asked in" chip; provenance "Recall question."
+- **Data** gitignored `/prep/pyq-ssb/`; R2 `prep-bank/v5/pyq-ssb/` via
+  `node tools/prep-upload-bank.mjs --dir prep/pyq-ssb/out --as v5/pyq-ssb --yes`. Route `PYQ_RE` allows `pyq-ssb`;
+  its index.json is short-cached like the other PYQ indexes (pyq-ss's index now is too).
+- **Client** `prep-pyqss.js`: row "Medical Oncology PYQ bank" under the subject's Previous year questions; screen with
+  the recall note, Set 1-7 (done ticks `ys:<set id>`), All 302 (practice in order) and a timed test of all (NEET-SS
+  marking). Actions `ys-bhome`, `ys-bset`, `ys-bstart`, `ys-ball`.
+- **Tests** `test/prep-pyqss.test.mjs` (parser, tidy, figures, sets on made-up text), `test/prep-server.test.mjs`
+  (route), `test/run-prep-pyq-ui.mjs` bank section (fixture `test/fixtures/prep/api/v2/pyq-ssb/` + `v5/pyq-ssb/img/`).

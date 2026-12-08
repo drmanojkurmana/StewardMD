@@ -199,6 +199,34 @@ try {
   ok(await until(`return /Fixture question/.test((document.querySelector("#smdPrep .pn-q")||{}).textContent||"");`, 5000), "ordinary practice still works");
   ok(await ev(`var q=document.querySelector("#smdPrep .pn-q").textContent; var t=document.querySelector("#smdPrep .pn-yq-tags"); return /question 1 of/.test(q) ? !!t : !t;`) === true, "only the tagged item carries a chip in ordinary practice");
 
+  // ---- NEET-SS Medical Oncology PYQ bank (prep-pyqss.js "ys-b*", fixture v2/pyq-ssb/): its own row, sets, source order, figures
+  ok(/Medical Oncology PYQ bank/.test(await ev(`return PREP_PYQSS.homeRow(PREP._host);`)), "the Medical Oncology section lists the PYQ bank as its own row");
+  await ev(`var b=document.createElement("button"); b.setAttribute("data-act","ys-bhome"); document.querySelector("#smdPrep").appendChild(b); b.click(); return 1;`);
+  ok(await until(`return document.querySelectorAll("#smdPrep [data-act=ys-bset]").length === 1;`, 8000), "the bank screen lists its set");
+  ok(/Set 1/.test(await text("#smdPrep [data-act=ys-bset]")) && /Questions 1 to 2/.test(await text("#smdPrep [data-act=ys-bset]")) && /NBEMS does not publish/.test(await text("#smdPrep .pn-yq-note")), "set row names its range; the recall note shows");
+  ok(/All 2 questions/.test(await text("#smdPrep [data-act=ys-ball][data-k=study]")) && /Timed test of all 2/.test(await text("#smdPrep [data-act=ys-ball][data-k=exam]")), "practise-all and timed-test rows");
+  ok(await overflow() === "", "bank screen fits 390 px");
+  await shot("ssb-home");
+  await click(`#smdPrep [data-act=ys-bset]`);
+  ok(await until(`return !!document.querySelector("#smdPrep [data-act=ys-bstart][data-k=study]");`, 4000), "a set opens its panel");
+  await click(`#smdPrep [data-act=ys-bstart][data-k=study]`);
+  ok(await until(`return /Synthetic bank stem one/.test((document.querySelector("#smdPrep .pn-q")||{}).textContent||"");`, 5000), "practice starts at question 1 of the set");
+  ok(await ev(`return Array.from(document.querySelectorAll("#smdPrep [data-act=answer]")).map(function(b){return b.textContent.replace(/^[A-D]\s*/,"").trim();}).join("|");`) === "Made-up alpha|Made-up beta|3%|Made-up delta", "options stay in source order");
+  await click(`#smdPrep [data-act=answer][data-k="2"]`);
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-fb.ok");`, 3000), "the source key is marked correct");
+  ok(await ev(`var x=document.querySelector("#smdPrep .pn-exp"); return !!x && x.querySelectorAll("li").length===2 && /Key points/.test(x.querySelector("strong").textContent) && /Synthetic Journal/.test(x.textContent);`) === true, "explanation keeps its heading, bullets and reference");
+  ok(await until(`var i=document.querySelector("#smdPrep .pn-xfig img"); if (i) i.scrollIntoView(); return !!(i && i.complete && i.naturalWidth > 0) && !!(document.querySelector("#smdPrep .pn-exp").compareDocumentPosition(i) & 4);`, 6000), "an explanation figure shows after the notes");
+  ok(await ev(`return !document.querySelector("#smdPrep .pn-yq-fig:not(.pn-xfig)");`) === true, "no figure in the stem of an explanation-figure item");
+  await shot("ssb-answer");
+  await click(`#smdPrep [data-act=next]`);
+  ok(await until(`var i=document.querySelector("#smdPrep .pn-yq-fig:not(.pn-xfig) img"); return /Synthetic bank stem two/.test((document.querySelector("#smdPrep .pn-q")||{}).textContent||"") && !!(i && i.complete && i.naturalWidth > 0);`, 6000), "question 2 shows its stem figure");
+  await click(`#smdPrep [data-act=answer][data-k="0"]`);
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-xfig img") && !!document.querySelector("#smdPrep .pn-yq-fig:not(.pn-xfig) img");`, 4000), "an item with a stem figure also shows its explanation figure (ximg)");
+  ok(await ev(`return !document.querySelector("#smdPrep .pn-ax");`) === true, "a figure-only explanation does not ask MaiK to write one");
+  ok(await overflow() === "", "bank question fits 390 px");
+  await shot("ssb-ximg");
+  await ev(`PREP.back(); return 1;`);
+
   // ---- offline copy, network, errors
   ok(await evA(`PREP._host.cacheGet("pyq/index.json").then(function(f){ return !!(f && f.papers && f.papers.length===3); })`) === true, "the PYQ index is kept in IndexedDB");
   ok(await evA(`PREP._host.cacheGet("pyq/items-0f0f0f01.json").then(function(f){ return !!(f && f.items && f.items.length===6); })`) === true, "the PYQ items are kept in IndexedDB");
