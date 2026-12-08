@@ -131,6 +131,10 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
             call.reject("Model not installed", WhisperErr.modelMissing.rawValue); return
         }
         if engine.isRecording { call.reject("Already recording", WhisperErr.recordingFailure.rawValue); return }
+        // The live engine holds the mic with echo cancellation on; two engines on one input abort the app.
+        if #available(iOS 26.0, *), liveBox != nil {
+            if Thread.isMainThread { live.stop() } else { DispatchQueue.main.sync { self.live.stop() } }
+        }
         lastLanguage = call.getString("language") ?? "auto"
         lastPrompt = call.getString("initialPrompt") ?? ""
         engine.start(modelPath: path, silenceEndpointMs: call.getInt("silenceEndpointMs") ?? 0)

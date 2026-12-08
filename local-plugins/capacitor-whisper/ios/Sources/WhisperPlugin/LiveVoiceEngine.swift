@@ -1,5 +1,6 @@
 import Foundation
 import AVFoundation
+import WhisperObjC
 import Speech
 
 /// Live voice (owner 2026-12-08: "like live voice mode on Claude or Gemini, where people converse normally").
@@ -148,7 +149,9 @@ final class LiveVoiceEngine {
               let mono = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: hw.sampleRate, channels: 1, interleaved: false),
               let conv = AVAudioConverter(from: mono, to: target) else { throw LiveError("no-input") }
         monoFormat = mono; converter = conv
-        input.installTap(onBus: 0, bufferSize: 2048, format: hw) { [weak self] buf, _ in self?.ingest(buf) }
+        var err: NSError?
+        guard SMDCatch({ input.installTap(onBus: 0, bufferSize: 2048, format: hw) { [weak self] buf, _ in self?.ingest(buf) } }, &err)
+        else { throw LiveError("tap", err?.localizedDescription ?? "") }
     }
 
     private func ingest(_ buf: AVAudioPCMBuffer) {
