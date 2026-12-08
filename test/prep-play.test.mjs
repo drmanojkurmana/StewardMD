@@ -379,3 +379,14 @@ test("voice setup: matches, learns this user's way of saying a word, and uses it
   assert.equal(P.setupLearn(al, next, "Nexed up."), true);
   assert.deepEqual(P.aliasPick(al, "nexed up", 4), { cmd: "next" });
 });
+
+test("live conversation: natural phrases map to explain, back and reveal; filler is not talk", () => {
+  assert.equal(P.talkCmd("Why is that?"), "explain");
+  assert.equal(P.talkCmd("Okay, tell me more"), "explain");
+  assert.equal(P.talkCmd("Go back."), "back");
+  assert.equal(P.talkCmd("Um, I don't know."), "reveal");
+  assert.equal(P.talkCmd("What's the answer?"), "reveal");
+  assert.equal(P.talkCmd("why does the nerve do that"), null);   // a longer question is not the bare command
+  assert.equal(P.contentN("um okay"), 0);
+  assert.equal(P.contentN("hang on a second"), 4);
+});

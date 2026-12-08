@@ -277,14 +277,20 @@ try {
     N.whisperCanFlush = function () { return true; };
     N.whisperModelInstalled = function (m) { window.__wh.push("check:" + m); return Promise.resolve({ installed: true }); };
     N.downloadWhisperModel = function () { return Promise.reject(new Error("no")); };
-    N.cancelWhisper = function () { window.__wh.push("cancel"); };
+    N.cancelWhisper = function () { window.__wh.push("cancel"); window.__tok = (window.__tok || 0) + 1; };
     window.__micWhileSpeaking = 0; window.__spkSampler = setInterval(function () { var V = PREP_PLAY._p.voice; if (!window.__noSample && V && V.speaking && V.lv) window.__micWhileSpeaking++; }, 15);
-    N.transcribeWhisper = function (o) { window.__wh.push(o); window.__lo = o; setTimeout(function () { o.onStateChange("listening"); }, 30); return function () {}; };
-    N.flushWhisper = function () { var V = PREP_PLAY._p.voice, o = window.__lo, t;
-      if (window.__dropOne) { window.__dropOne = false; return; }   // the plugin drops a flush and never answers
-      if (window.__inject) { t = window.__inject; window.__inject = null; }
-      else if (V && V.speaking) t = V.said; else t = window.__liveQ.shift() || "";
-      setTimeout(function () { o.onFlush(t); }, 20); };
+    // One turn per session, ended by the plugin's end-of-speech detector: the phrase arrives as onFinal ~0.9 s later.
+    function fin(o, tk, t) { if (window.__tok === tk && window.__lo === o) { window.__lo = null; o.onFinal(t); } }
+    N.stopWhisper = function () { var o = window.__lo, tk = window.__tok; if (o) setTimeout(function () { fin(o, tk, ""); }, 20); };
+    N.transcribeWhisper = function (o) { window.__wh.push(o); window.__lo = o; var tk = window.__tok = (window.__tok || 0) + 1;
+      setTimeout(function () { if (window.__tok === tk) o.onStateChange("listening"); }, 30);
+      setTimeout(function () { var V = PREP_PLAY._p.voice, t;
+        if (window.__tok !== tk) return;
+        if (window.__dropOne) { window.__dropOne = false; return; }   // no end of speech: the 8 s cap closes the turn
+        if (window.__inject) { t = window.__inject; window.__inject = null; }
+        else if (V && V.speaking) t = V.said; else t = window.__liveQ.shift() || "";
+        fin(o, tk, t); }, 900);
+      return function () {}; };
     return 1;`);
   await click("#smdPrep [data-act=v-voice]");
   ok(await until(`var r=PREP._st.run; return r && r.title === "Voice mode" && r.ans[0] >= 0;`, 20000) && await ev(`return PREP._st.run.ans[0];`) === 2, "voice (live): after setup, the learned \u201Coften sea\u201D answered C " + await ev(`var V = PREP_PLAY._p.voice || {}, r = PREP._st.run; return JSON.stringify({ i: r.i, ans: r.ans, mode: V.mode, lv: !!V.lv, on: !!(V.lv && V.lv.on), speaking: V.speaking, title: V.title, q: window.__liveQ, heard: V.heardTx, said: V.said });`));
@@ -294,7 +300,7 @@ try {
   ok(vs.seen["Say \u201COption A\u201D"] && vs.seen["Say \u201CRepeat\u201D"] && vs.seen.skipBtn, "voice setup: the dock shows each word to say, with Skip " + JSON.stringify(Object.keys(vs.seen)));
   ok(/set up your voice/.test(vs.said) && /Say yes if you can hear me/.test(vs.said) && /All set/.test(vs.said) && /I listen whenever I stop reading/.test(vs.said) && vs.said.indexOf("Which root", vs.said.lastIndexOf("set up your voice")) > vs.said.lastIndexOf("All set"), "voice setup: speaks the sample, ends with All set, and only then reads the question " + vs.said.slice(-500));
   const whO = JSON.parse(await ev(`var o = window.__wh.filter(function (x) { return typeof x === "object"; })[0] || {}; return JSON.stringify({ check: window.__wh[0], model: o.model, lang: o.language, prompt: o.initialPrompt || "", end: o.silenceEndpointMs, mode: PREP_PLAY._p.voice && PREP_PLAY._p.voice.mode });`));
-  ok(whO.check === "check:tiny-q5_1" && whO.model === "tiny-q5_1" && whO.lang === "en" && whO.prompt === "" && whO.end === 0 && whO.mode === "live", "voice (live): tiny model, English, no hint (no made-up answers on silence), mic never stops by itself " + JSON.stringify(whO));
+  ok(whO.check === "check:tiny-q5_1" && whO.model === "tiny-q5_1" && whO.lang === "en" && whO.prompt === "" && whO.end === 700 && whO.mode === "live", "voice (live): tiny model, English, no hint (no made-up answers on silence), each phrase ends on silence " + JSON.stringify(whO));
   ok(await until(`return PREP._st.run.i >= 1;`, 15000), "voice (live): moved on to question 2");
   ok(await until(`var d=document.getElementById("pvVoice"); return d && d.getAttribute("data-st") === "listen" && /Listening/.test(document.getElementById("pvVoiceT").textContent) && /option A to D, or next/.test(document.getElementById("pvVoiceS").textContent);`, 15000), "voice (live): dock says Listening with the commands while the mic is open");
   if (SHOTS) {
@@ -308,11 +314,15 @@ try {
     await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }); await sleep(300);
   }
   await ev(`window.__dropOne = true; window.__inject = "Skip."; return 1;`);
-  ok(await until(`return PREP._st.run.ans[1] === -2;`, 12000), "voice (live): a flush the plugin never answers does not stall listening; Skip still heard");
+  ok(await until(`return PREP._st.run.ans[1] === -2;`, 12000), "voice (live): a turn that never ends is closed by the 8 s cap; Skip still heard");
   // Owner 2026-12-08: an open mic sent the reader to the earpiece and the recogniser heard it. The mic is closed for every sentence and re-opened after.
   const micLog = JSON.parse(await ev(`return JSON.stringify({ during: window.__micWhileSpeaking, cancels: window.__wh.filter(function (x) { return x === "cancel"; }).length, starts: window.__wh.filter(function (x) { return typeof x === "object"; }).length });`));
   ok(micLog.during === 0 && micLog.cancels >= 1 && micLog.starts >= 2, "voice (live): the mic is never open while the reader speaks, and re-opens after each reading " + JSON.stringify(micLog));
   await ev(`clearInterval(window.__spkSampler); return 1;`);
+  // Owner 2026-12-08: answers matching the reader's last words ("Option D. C8") were thrown away as echo; never again.
+  const at2 = await until(`var r = PREP._st.run, V = PREP_PLAY._p.voice; return r.i === 2 && V && V.lv && V.lv.on;`, 20000);
+  await ev(`window.__inject = "Option D."; return 1;`);
+  ok(at2 && await until(`return PREP._st.run.ans[2] === 3;`, 15000), "voice (live): \u201COption D\u201D, the last option read, is taken as an answer " + await ev(`var r = PREP._st.run; return JSON.stringify({ i: r.i, ans: r.ans });`));
   await ev(`var b = document.querySelector("#pvVoice [data-act=v-voicestop]"); if (b) b.click(); return 1;`);
   // Skip: the setup is never forced; skipping keeps going to the questions and does not ask again.
   await home();
@@ -323,6 +333,57 @@ try {
   await click("#pvVoice [data-act=v-vsetskip]");
   ok(await until(`var v = PREP._host.store().vset; return !!(v && v.skip) && /Voice ready/.test(window.__said.join(" ")) && !document.querySelector("#pvVoice [data-act=v-vsetskip]");`, 10000), "voice setup: Skip saves it as done and goes on to Voice ready");
   await ev(`var b = document.querySelector("#pvVoice [data-act=v-voicestop]"); if (b) b.click(); return 1;`);
+
+  // ---- live conversation (store builds with the live engine, iOS 26+): the mic stays open all session behind echo
+  // cancelling, speech plays through the engine, words stream in. Owner 2026-12-08: "like live voice on Claude or Gemini".
+  await home();
+  await ev(`var s = PREP._host.store(); s.vset = { at: 1, got: 5, of: 5, al: {} }; window.__said = []; window.__lw = { calls: [], subs: {} };
+    var W = { liveAvailable: function () { return Promise.resolve({ available: true }); },
+      addListener: function (ev, fn) { var a = window.__lw.subs[ev] = window.__lw.subs[ev] || []; a.push(fn); return { remove: function () { var i = a.indexOf(fn); if (i >= 0) a.splice(i, 1); } }; },
+      liveStart: function () { window.__lw.calls.push("start"); setTimeout(function () { window.__lwEmit("liveState", { state: "listening" }); }, 60); return Promise.resolve({ ok: true }); },
+      liveStop: function () { window.__lw.calls.push("stop"); return Promise.resolve({}); },
+      liveHush: function () { window.__lw.calls.push("hush"); var p = window.__lwPend; window.__lwPend = null; if (p) p({}); return Promise.resolve({}); },
+      liveSay: function (o) { window.__lw.calls.push("say"); window.__said.push(o.text); return new Promise(function (res) { window.__lwPend = res; setTimeout(function () { if (window.__lwPend === res) { window.__lwPend = null; res({}); } }, 350); }); },
+      livePlay: function () { return Promise.resolve({}); } };
+    window.__lwEmit = function (ev, d) { (window.__lw.subs[ev] || []).slice().forEach(function (f) { f(d); }); };
+    window.__lwSay = function (t, fin) { window.__lwEmit("liveText", { text: t, final: !!fin }); };
+    window.Capacitor = { getPlatform: function () { return "ios"; }, Plugins: { Whisper: W } };
+    return 1;`);
+  await click("#smdPrep [data-act=v-voice]");
+  ok(await until(`var V = PREP_PLAY._p.voice; return V && V.mode === "duplex" && /Talk to me any time/.test(window.__said.join(" ")) && V.speakingBlock === "ask";`, 20000), "duplex: live engine chosen, says you can talk any time, reads the question " + await ev(`var V = PREP_PLAY._p.voice || {}; return JSON.stringify({ mode: V.mode, said: window.__said.slice(-3), calls: window.__lw.calls.slice(0, 5) });`));
+  // What the canceller leaves of the reader's own sentence never answers or interrupts.
+  await ev(`var V = PREP_PLAY._p.voice; window.__lwSay(V.cap, true); return 1;`); await sleep(900);
+  ok(await ev(`return PREP._st.run.ans[0] === -1 && !/barge-in/.test(PREP_PLAY.voiceLog()) && PREP_PLAY._p.voice.speaking;`), "duplex: the reader's own words (echo residue) are ignored while it reads");
+  // Barge-in: an answer spoken over the reading stops it and answers; the final of the same phrase does not act twice.
+  await until(`return PREP_PLAY._p.voice.speaking;`, 5000);
+  await ev(`window.__lwSay("I think it's B", false); return 1;`); await sleep(120);
+  ok(await ev(`return /barge-in/.test(PREP_PLAY.voiceLog()) && PREP_PLAY._p.voice.speakingBlock !== "ask";`), "duplex: talking over the reader stops the reading at once");
+  ok(await until(`return PREP._st.run.ans[0] === 1;`, 3000), "duplex: “I think it's B” answered B after it settled " + await ev(`return JSON.stringify(PREP._st.run.ans.slice(0, 3));`));
+  await ev(`window.__lwSay("I think it's B.", true); return 1;`);
+  // "why" during the feedback explains (and then moves on).
+  await until(`var V = PREP_PLAY._p.voice; return V.speakingBlock === "fb";`, 5000);
+  await ev(`window.__lwSay("Why is that?", true); return 1;`);
+  ok(await until(`return PREP_PLAY._p.voice.title === "Why";`, 3000), "duplex: “why” explains the answer");
+  ok(await until(`return PREP._st.run.i === 1 && PREP_PLAY._p.voice.speakingBlock === "ask";`, 15000), "duplex: after the explanation it moves on to the next question");
+  // "I don't know" tells the answer and moves on.
+  await ev(`window.__lwSay("Um, I don't know.", true); return 1;`);
+  ok(await until(`return PREP._st.run.ans[1] === -2 && /The answer is/.test(window.__said.join(" "));`, 4000), "duplex: “I don't know” tells the answer");
+  ok(await until(`return PREP._st.run.i === 2;`, 15000), "duplex: then the next question");
+  // "go back" returns to the last question; a "next" that settles early and is then confirmed moves exactly once.
+  await ev(`window.__lwSay("Go back", true); return 1;`);
+  ok(await until(`return PREP._st.run.i === 1;`, 4000), "duplex: “go back” returns to the last question");
+  await sleep(400);
+  await ev(`window.__lwSay("next", false); return 1;`); await sleep(1000); await ev(`window.__lwSay("Next.", true); return 1;`); await sleep(1200);
+  ok(await ev(`return PREP._st.run.i;`) === 2, "duplex: one “next” (partial, then final) moves one question, not two " + await ev(`return PREP._st.run.i;`));
+  // Talk that is not a command, over the reader: it stops, says what works.
+  await until(`return PREP_PLAY._p.voice.speaking;`, 5000);
+  await ev(`window.__lwSay("hang on what was that about the nerve", true); return 1;`);
+  ok(await until(`return /Sorry, I did not get that/.test(window.__said.join(" "));`, 4000), "duplex: unclear talk over the reader gets a short what-to-say " + (await ev(`return PREP_PLAY.voiceLog();`)).split("\n").slice(-8).join(" | "));
+  const lwc = JSON.parse(await ev(`return JSON.stringify(window.__lw.calls);`));
+  ok(lwc.filter((x) => x === "start").length === 1 && lwc.indexOf("stop") < 0, "duplex: the mic opened once and never closed during the session " + JSON.stringify(lwc.filter((x) => x !== "say")));
+  ok(/barge-in/.test(await ev(`return PREP_PLAY.voiceLog();`)) && /mode duplex/.test(await ev(`return PREP_PLAY.voiceLog();`)), "duplex: the voice log records the mode and each barge-in");
+  await ev(`var b = document.querySelector("#pvVoice [data-act=v-voicestop]"); if (b) b.click(); return 1;`);
+  ok(await until(`return window.__lw.calls.indexOf("stop") >= 0;`, 3000), "duplex: Stop voice closes the live engine");
   await ev(`window.Capacitor = window.__capWas; window.SMD_NATIVE = window.__natWas; return 1;`);
 
   // ---- focus

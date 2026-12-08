@@ -2498,3 +2498,27 @@ saved as this user's alias in `vset.al` and matched first in `liveHeard` (`alias
 talk ("thank you" etc.), anything over 4 words, anything that already parses as another command, and a hearing given for
 two different words (dropped). Skip saves `vset.skip`; nothing heard at all saves nothing, so it runs again next time.
 Turn mode (Android, older builds) has no setup. There is no re-run button yet.
+
+### Voice mode mic: end-of-speech turns (prep249, 2026-12-08)
+Owner: still nothing heard after OTA 912. The live mic no longer flushes one-second slices to Whisper. Each listen is one
+`transcribeWhisper` turn with `silenceEndpointMs: 700` (the native VAD path MaiK Ask uses), so the whole phrase is
+transcribed at once and arrives as `onFinal`; the mic then reopens. A turn with no end (steady noise) is closed at 8 s
+with `stopWhisper`. Still closed while the reader speaks. Not device-verified (phone on Wi-Fi only, no logs).
+Same PR: the live echo filter is gone (it dropped "option D" because the reader had just said "Option D. C8"; the mic is
+closed while reading, so it is not needed). Spoken "next"/"skip" before an answer now moves on directly: study mode has
+no Next button until answered, and the old fallback called finish, which did nothing.
+
+### Live conversation voice mode (prep250, store build 73+, 2026-12-08)
+Owner: "should feel like live voice mode on Claude or Gemini, where people converse normally". New mode `duplex`,
+chosen first when the Whisper plugin answers `liveAvailable` (native `LiveVoiceEngine.swift`, iOS 26+):
+- One AVAudioEngine, `.playAndRecord` + `.voiceChat`, voice processing on the input (Apple echo cancelling), loud speaker.
+- The reader's speech plays THROUGH that engine (`livePlay` takes Phonon PCM as base64 16-bit, `liveSay` renders the system
+  voice natively), so the canceller removes it. The mic is never closed during a session.
+- Apple `SpeechAnalyzer` + `SpeechTranscriber` (on-device, volatile + fast results) stream words: events `liveText {text, final}`,
+  `liveState`, `liveLevel`, `liveError`.
+- JS (`prep-play.js` dup*): barge-in (talk over the reader stops it; echo residue of the current sentence is ignored), a
+  phrase acts on final or after 650 ms still, de-duplicated by key so one "next" moves once. Natural phrases: `talkPick`
+  = TALK_W (why/explain, go back, I don't know -> tells the answer) + aliases + `parseVoice` + `livePick`.
+- Voice log: five taps on the dock text copy `PREP_PLAY.voiceLog()` (mode, heard, barge-ins, acts, errors); console `[PN-voice]`.
+- Build 72 and Android: `liveAvailable` missing, so the Whisper turn mode (prep249) runs as before.
+Not device-verified at merge.

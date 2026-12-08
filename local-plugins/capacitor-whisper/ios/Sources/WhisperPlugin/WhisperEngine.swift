@@ -1,5 +1,6 @@
 import Foundation
 import AVFoundation
+import WhisperObjC
 import whisper   // whisper.cpp v1.9.1 prebuilt XCFramework (module `whisper`)
 
 /// On-device Whisper capture + inference.
@@ -65,7 +66,7 @@ final class WhisperEngine {
     // reload) frees the context while whisper_full is still running → use-after-free → crash to home.
     private let ctxLock = NSLock()
 
-    private let engine = AVAudioEngine()
+    private var engine = AVAudioEngine()   // rebuilt per capture: a cached input format goes stale after the live engine runs
     private var converter: AVAudioConverter?
     private var recording = false
     private var cancelled = false
@@ -153,6 +154,7 @@ final class WhisperEngine {
             try session.setActive(true, options: [])
         } catch { throw WhisperError(.recordingFailure, "session") }
 
+        engine = AVAudioEngine()                                  // fresh: reads the current hardware format
         let input = engine.inputNode
         let inFormat = input.outputFormat(forBus: 0)             // must tap in the hardware format
         guard inFormat.sampleRate > 0, inFormat.channelCount > 0 else { throw WhisperError(.recordingFailure, "no input") }
@@ -162,7 +164,8 @@ final class WhisperEngine {
 
         sampleLock.lock(); samples.removeAll(keepingCapacity: true); sampleLock.unlock()
 
-        input.installTap(onBus: 0, bufferSize: 4096, format: inFormat) { [weak self] buffer, _ in
+        var tapErr: NSError?
+        let tapped = SMDCatch({ input.installTap(onBus: 0, bufferSize: 4096, format: inFormat) { [weak self] buffer, _ in
             guard let self = self, let conv = self.converter else { return }
             let ratio = target.sampleRate / inFormat.sampleRate
             let cap = AVAudioFrameCount((Double(buffer.frameLength) * ratio).rounded(.up)) + 1024
@@ -179,7 +182,8 @@ final class WhisperEngine {
             self.samples.append(contentsOf: UnsafeBufferPointer(start: ch[0], count: n))
             self.sampleLock.unlock()
             self.checkEndpoint(ch[0], n)
-        }
+        } }, &tapErr)
+        if !tapped { converter = nil; throw WhisperError(.recordingFailure, "tap: \(tapErr?.localizedDescription ?? "")") }
 
         engine.prepare()
         do { try engine.start() } catch { input.removeTap(onBus: 0); throw WhisperError(.recordingFailure, "engine") }

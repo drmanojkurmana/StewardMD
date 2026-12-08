@@ -205,6 +205,16 @@
     { say: "next", label: "Next", tgt: "next" }, { say: "repeat", label: "Repeat", tgt: "repeat" }];
   var SETUP_HALL = { "thank you": 1, thanks: 1, you: 1, bye: 1, "thank you for watching": 1, "thanks for watching": 1, "thank you very much": 1 };
   var SETUP_YES = { yes: 1, yeah: 1, yep: 1, yup: 1, ya: 1, yah: 1, yea: 1, haan: 1, han: 1, ha: 1, ok: 1, okay: 1, sure: 1, i: 1, can: 1, hear: 1 };
+  /* Talking normally (live conversation): whole-utterance phrases beyond the answer words. "I don't know" tells the
+     answer here (in turn mode it skips), "why" explains, "go back" returns to the last question. */
+  var TALK_W = {}, TALK_FILL = { um: 1, uh: 1, uhh: 1, hmm: 1, okay: 1, ok: 1, so: 1, well: 1, please: 1, kindly: 1, hey: 1, alright: 1, right: 1 };
+  ["why", "why is that", "why is it", "why that", "explain", "explain that", "explain it", "explain this", "explain the answer", "tell me more", "tell me why", "more", "how come"].forEach(function (p) { TALK_W[p] = "explain"; });
+  ["back", "go back", "previous", "previous question", "last question", "the last one", "go to the previous question", "go back one"].forEach(function (p) { TALK_W[p] = "back"; });
+  ["i don t know", "don t know", "dont know", "i dont know", "no idea", "not sure", "i m not sure", "im not sure", "tell me the answer", "what is the answer", "what s the answer", "whats the answer", "show the answer", "show me the answer", "give up", "i give up", "reveal", "reveal the answer"].forEach(function (p) { TALK_W[p] = "reveal"; });
+  function talkWords(t) { return voiceTokens(t).filter(function (w) { return !TALK_FILL[w]; }); }
+  function talkCmd(t) { return TALK_W[talkWords(t).join(" ")] || null; }
+  // Content words in an utterance (filler dropped): two or more is someone talking, not a cough or an "um".
+  function contentN(t) { return words(t).filter(function (w) { return !LIVE_FILL[w] && !TALK_FILL[w]; }).length; }
   function lev1(a, b) {   // true when a and b differ by at most one edit
     if (a === b) return true;
     var la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false;
@@ -431,7 +441,7 @@
       persona: persona(s.hr), spot: spot, bosses: bosses, focus: (s.fxm && s.fxm[month]) || 0 };
   }
 
-  var PURE = { aliasKey: aliasKey, setupMatch: setupMatch, setupLearn: setupLearn, aliasPick: aliasPick, SETUP_PH: SETUP_PH, livePick: livePick, echoOf: echoOf, saidOption: saidOption, hashStr: hashStr, shuffled: shuffled, spotPick: spotPick, istDay: istDay, parseVoice: parseVoice, standaloneLetter: standaloneLetter, partialVote: partialVote, pickAlternative: pickAlternative, choicePrompt: choicePrompt, optionRange: optionRange, listenText: listenText, missSay: missSay, missHeard: missHeard, voiceChoice: voiceChoice, sayWatchdogMs: sayWatchdogMs, joinOptionChunks: joinOptionChunks, PARTIAL_MS: PARTIAL_MS, SETTLE_MS: SETTLE_MS, earnFreeze: earnFreeze, applyFreezes: applyFreezes,
+  var PURE = { talkCmd: talkCmd, contentN: contentN, aliasKey: aliasKey, setupMatch: setupMatch, setupLearn: setupLearn, aliasPick: aliasPick, SETUP_PH: SETUP_PH, livePick: livePick, echoOf: echoOf, saidOption: saidOption, hashStr: hashStr, shuffled: shuffled, spotPick: spotPick, istDay: istDay, parseVoice: parseVoice, standaloneLetter: standaloneLetter, partialVote: partialVote, pickAlternative: pickAlternative, choicePrompt: choicePrompt, optionRange: optionRange, listenText: listenText, missSay: missSay, missHeard: missHeard, voiceChoice: voiceChoice, sayWatchdogMs: sayWatchdogMs, joinOptionChunks: joinOptionChunks, PARTIAL_MS: PARTIAL_MS, SETTLE_MS: SETTLE_MS, earnFreeze: earnFreeze, applyFreezes: applyFreezes,
     bossPick: bossPick, livesLeft: livesLeft, firstSentence: firstSentence, feedCards: feedCards, persona: persona, wrapped: wrapped, ym: ym, FREEZE_MAX: FREEZE_MAX, FREEZE_EXTRA: FREEZE_EXTRA, BOSS_N: BOSS_N, BOSS_LIVES: BOSS_LIVES };
   if (NODE) { module.exports = PURE; return; }
 
@@ -787,7 +797,7 @@
   /* Whisper tiny, always listening (owner 2026-12-07). The Whisper plugin is in the iOS store build with continuous
      capture (flushTranscribe); Android and older builds use the system recogniser in turns. Each session decides ONCE,
      after the readiness check, which reader and which listener it uses, and keeps them: no switching mid-session. */
-  var WH_MODEL = "tiny-q5_1", LIVE_MS = 1000;
+  var WH_MODEL = "tiny-q5_1";
   function whPlugin() { try { var C = G.Capacitor; return !!(G.SMD_NATIVE && G.SMD_NATIVE.transcribeWhisper && G.SMD_NATIVE.whisperCanFlush && G.SMD_NATIVE.whisperCanFlush() && C && C.getPlatform && C.getPlatform() === "ios"); } catch (e) { return false; } }
   // Resolves true when the listening model is on the phone (downloading it first, with progress, if needed).
   function whReady(V) {
@@ -801,36 +811,35 @@
   }
   function readyAll(V) {
     V.readyP = prepareVoice(V);
-    V.allP = Promise.all([V.readyP, whReady(V)]).then(function (a) {
+    // Live conversation first (store builds with the live engine), then Whisper turns, then the system recogniser.
+    var lis = dupReady().then(function (d) { return d ? dupOpen(V).then(function (ok) { return ok ? "duplex" : whReady(V).then(function (w) { return w ? "live" : ""; }); }) : whReady(V).then(function (w) { return w ? "live" : ""; }); });
+    V.allP = Promise.all([V.readyP, lis]).then(function (a) {
       if (P.voice !== V) return;
-      V.mode = a[1] ? "live" : canListen() ? "turn" : "none";
+      V.mode = a[1] || (canListen() ? "turn" : "none");
+      vlog("mode " + V.mode + " · voice " + (V.usePhonon ? "natural" : "system"));
       V.ready = true;
     });
   }
-  // The live mic: one Whisper session; every second what it caught is transcribed and matched against the programmed words.
+  /* The live mic (owner 2026-12-08, "shouting, nothing heard"): one Whisper turn at a time, ended by the plugin's own
+     end-of-speech detector (the path MaiK Ask uses on the phone), so a whole "option A" is transcribed at once instead of
+     one-second slices. After each phrase the mic opens again. A turn that never ends (steady noise) is closed at 8 s. */
+  var LIVE_END = 700, LIVE_MAX = 8000;
   function liveStart(V) {
-    if (V.mode !== "live" || P.voice !== V || V.lv) return;
-    var N = G.SMD_NATIVE, lv = V.lv = { on: false, pend: 0, prev: "", prevAt: 0, q: [], cut: 0 };
+    if (V.mode !== "live" || P.voice !== V || V.lv || V.speaking) return;
+    var N = G.SMD_NATIVE, lv = V.lv = { on: false, prev: V.lvPrev || "", prevAt: V.lvPrevAt || 0, cut: Date.now() };
     function alive() { return P.voice === V && V.lv === lv; }
+    function again() { if (V.lv === lv) V.lv = null; G.clearTimeout(lv.max); if (P.voice === V && !V.speaking && V.mode === "live") G.setTimeout(function () { liveStart(V); }, 120); }
     try {
-      N.transcribeWhisper({ model: WH_MODEL, language: "en", silenceEndpointMs: 0,
-        onStateChange: function (st) { if (!alive()) return; if (st === "listening") { lv.on = true; lv.cut = Date.now(); V.lvFails = 0; dockPaint(); } },
-        // Each flush transcribes the audio since the one before: [from, to] says whether the reader was talking in it.
-        onFlush: function (t) { if (!alive()) return; lv.pend = Math.max(0, lv.pend - 1); var w = lv.q.shift() || [0, Date.now()]; liveHeard(V, t, w[0]); },
-        onFinal: function () {},
+      N.transcribeWhisper({ model: WH_MODEL, language: "en", silenceEndpointMs: LIVE_END,
+        onStateChange: function (st) { if (!alive()) return; if (st === "listening") { lv.on = true; lv.cut = Date.now(); V.lvFails = 0; dockPaint(); lv.max = G.setTimeout(function () { if (alive()) { try { N.stopWhisper(); } catch (e) {} } }, LIVE_MAX); } },
+        onFinal: function (t) { if (!alive()) return; V.lvFails = 0; liveHeard(V, t, lv.cut); V.lvPrev = lv.prev; V.lvPrevAt = lv.prevAt; again(); },
         // One restart; a second failure in a row hands the session to the tap (said once, never flipping back and forth).
-        onError: function () { if (!alive()) return; var f = (V.lvFails || 0) + 1; liveStop(V); if (f < 2) { V.lvFails = f; G.setTimeout(function () { liveStart(V); }, 400); } else { V.mode = "none"; dockPaint(); H.toast("The microphone stopped. Tap your answers, or tap Repeat to try again."); } } });
+        onError: function () { if (!alive()) return; G.clearTimeout(lv.max); var f = (V.lvFails || 0) + 1; liveStop(V); if (f < 2) { V.lvFails = f; G.setTimeout(function () { liveStart(V); }, 400); } else { V.mode = "none"; dockPaint(); H.toast("The microphone stopped. Tap your answers, or tap Repeat to try again."); } } });
     } catch (e) { V.lv = null; V.mode = "none"; dockPaint(); return; }
-    lv.tm = G.setInterval(function () {
-      if (!alive()) { G.clearInterval(lv.tm); return; }
-      // A flush the plugin drops (the mic was not open yet) never answers: after 4 s it is given up, so listening never stalls.
-      if (lv.pend >= 1 && Date.now() - (lv.pendAt || 0) > 4000) { lv.pend = 0; lv.q = []; }
-      if (lv.on && lv.pend < 1) { var now = Date.now(); lv.pendAt = now; lv.q.push([lv.cut || now - LIVE_MS, now]); lv.cut = now; lv.pend++; try { N.flushWhisper(); } catch (e) { lv.pend = 0; lv.q.pop(); } }
-    }, LIVE_MS);
   }
   function liveStop(V) {
     var lv = V && V.lv; if (!lv) return;
-    V.lv = null; G.clearInterval(lv.tm);
+    V.lv = null; G.clearTimeout(lv.max);
     try { G.SMD_NATIVE.cancelWhisper(); } catch (e) {}
   }
   /* The mic is closed while the reader speaks (owner 2026-12-08): an open mic keeps iOS in its call mode, which sends
@@ -838,29 +847,205 @@
   // The mic opens a moment after reading, so back-to-back sentences never open and close it in between: that churn let a
   // stale "listening" from the closed session mark the new one open before it was (owner 2026-12-08: shouting, nothing heard).
   function liveFresh(V) { if (V.mode === "live") { liveStop(V); G.clearTimeout(V.lfT); V.lfT = G.setTimeout(function () { if (P.voice === V && !V.speaking) liveStart(V); }, 150); V.afterMic = true; } }
+  /* Live conversation (owner 2026-12-08: "like live voice mode on Claude or Gemini, where people converse normally").
+     Store builds with the live engine (Whisper plugin's LiveVoiceEngine, iOS 26+): the mic stays open for the whole
+     session behind Apple's echo cancelling, the reader's voice plays through that same engine (so it is cancelled, and
+     comes out of the loud speaker), and Apple's on-device recogniser streams words as they are spoken. Talking while it
+     reads stops the reading (barge-in). A phrase is acted on when it settles (final) or holds still for DUP_SETTLE. */
+  var DUP_SETTLE = 650, VLOG = [];
+  function vlog(m) {
+    VLOG.push(new Date().toISOString().slice(11, 23) + " " + m); if (VLOG.length > 400) VLOG.shift();
+    try { if (G.console && G.console.info) G.console.info("[PN-voice] " + m); } catch (e) {}
+  }
+  function lvW() { try { var C = G.Capacitor; return C && C.getPlatform && C.getPlatform() === "ios" && C.Plugins && C.Plugins.Whisper || null; } catch (e) { return null; } }
+  function dupReady() {
+    var W = lvW(); if (!W || typeof W.liveAvailable !== "function") return Promise.resolve(false);
+    try { return W.liveAvailable().then(function (r) { return !!(r && r.available); }, function () { return false; }); } catch (e) { return Promise.resolve(false); }
+  }
+  // Opens the engine; resolves true once it is listening (nothing is read before, or it would be lost), false on failure.
+  function dupOpen(V) {
+    return new Promise(function (res) {
+      var done = false, to = G.setTimeout(function () { fin(false, "timeout"); }, 45000);
+      function fin(ok, why) { if (done) return; done = true; G.clearTimeout(to); if (!ok) { vlog("live engine did not open: " + why); dupStop(V); } res(ok); }
+      V.dupOpen = fin;
+      dupStart(V);
+    });
+  }
+  function dupStart(V) {
+    var W = lvW(); if (!W || V.dup) return;
+    var D = V.dup = { subs: [] }, lv = V.lv = { on: false, prev: "", prevAt: 0, cut: Date.now() };
+    function cur() { return P.voice === V && V.dup === D; }
+    function on(ev, fn) { try { var h = W.addListener(ev, function (d) { if (cur()) fn(d || {}); }); D.subs.push(h); } catch (e) {} }
+    on("liveState", function (d) {
+      vlog("state " + d.state);
+      if (d.state === "listening") { lv.on = true; V.dupFails = 0; V.dupDl = false; if (V.dupOpen) { V.dupOpen(true); V.dupOpen = null; } }
+      else if (d.state === "downloading") V.dupDl = true;
+      else if (d.state === "interrupted" || d.state === "idle") lv.on = false;
+      dockPaint();
+    });
+    on("liveText", function (d) { dupHeard(V, String(d.text || ""), !!d.final); });
+    on("liveLevel", function (d) { V.micLvl = +d.level || 0; V.micAt = Date.now(); });
+    on("liveError", function (d) { dupFail(V, d.code || "error", d.message || ""); });
+    vlog("live engine start");
+    try { W.liveStart({ locale: "en-IN" }).then(null, function (e) { dupFail(V, (e && e.code) || "start", String(e && e.message || "")); }); } catch (e) { dupFail(V, "start", String(e)); }
+  }
+  function dupStop(V) {
+    var D = V && V.dup; if (!D) return;
+    V.dup = null; V.lv = null; G.clearTimeout(V.dupT);
+    D.subs.forEach(function (h) { try { if (h && h.remove) h.remove(); else if (h && h.then) h.then(function (x) { try { x.remove(); } catch (e) {} }); } catch (e) {} });
+    try { lvW().liveStop(); } catch (e) {}
+  }
+  // A failed start or a dead recogniser: two restarts, then the session falls back to the tap (said once).
+  function dupFail(V, code, msg) {
+    vlog("error " + code + (msg ? " " + msg : ""));
+    if (P.voice !== V) return;
+    if (V.dupOpen) { var o = V.dupOpen; V.dupOpen = null; return o(false, code); }
+    dupStop(V);
+    if (code === "mic-permission-denied") { V.mode = "none"; dockPaint(); return H.toast("StewardMD may not use the microphone. Allow it in Settings, or tap your answers."); }
+    var f = (V.dupFails || 0) + 1; V.dupFails = f;
+    if (f < 3) { G.setTimeout(function () { if (P.voice === V && V.mode === "duplex" && !V.muted) dupStart(V); }, 700 * f); return; }
+    V.mode = "none"; dockPaint(); H.toast("The microphone stopped. Tap your answers, or tap Repeat to try again.");
+  }
+  // Words as they stream in. While reading, real talk stops the reading; what the canceller leaves of the reader's own
+  // sentence is never taken. A phrase acts when final, or when it has held still for DUP_SETTLE (the final then only
+  // confirms it, so the same "next" never moves twice).
+  function dupHeard(V, raw, fin) {
+    var t = String(raw || "").replace(/\[[^\]]*\]|\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+    if (fin) vlog("heard " + JSON.stringify(t));
+    if (!t || V.muted) return;
+    if (V.speaking) {
+      if (echoOf(t, (V.said || "") + " " + (V.cap || ""))) return;
+      var r0 = V.r, it0 = r0 && r0.items[r0.i];
+      if (!(it0 && talkPick(t, it0)) && contentN(t) < 2) return;
+      vlog("barge-in " + JSON.stringify(t) + " during " + (V.speakingBlock || "speech"));
+      V.barged = V.speakingBlock || "speech";
+      V.tok++; hush(); V.speaking = false; V.speakingBlock = null; vst("listen");
+    }
+    V.heardTx = t.replace(/[.!?,]+$/, "").slice(-60); V.heardTxAt = Date.now(); V.live = !fin; dockPaint();
+    G.clearTimeout(V.dupT);
+    if (fin) {
+      var k = dupKey(V, t);
+      if (V.dupSkip && Date.now() - V.dupSkip.at < 3000 && V.dupSkip.k === k) { V.dupSkip = null; return; }
+      V.dupSkip = null; dupAct(V, t); return;
+    }
+    V.dupT = G.setTimeout(function () { if (P.voice !== V) return; var k = dupAct(V, t); if (k) V.dupSkip = { at: Date.now(), k: k }; }, DUP_SETTLE);
+  }
+  function dupKey(V, t) {
+    if (V.setup) return "s";
+    var r = V.r, it = r && r.items[r.i], p = it && talkPick(t, it);
+    return p ? (p.cmd || "k" + p.k) : null;
+  }
+  // Acts on one phrase; returns what it did (for the final's de-duplication) or null.
+  function dupAct(V, t) {
+    if (V.setup) { var S = V.setup; if (!S.wait) return null; setupHeard(V, t); return "s"; }
+    var r = V.r; if (!r || r.done) return null;
+    var i = r.i, it = r.items[i]; if (!it) return null;
+    var p = talkPick(t, it);
+    vlog("act " + JSON.stringify(t) + " -> " + (p ? (p.cmd || "option " + L[p.k]) : "nothing"));
+    if (!p) {
+      // Someone spoke over the reader and it was not a command: say what works, then carry on where it was.
+      if (V.barged && contentN(t) >= 2) { var b = V.barged; V.barged = null; dupHelp(V, r, i, b); }
+      return null;
+    }
+    V.barged = null;
+    heardPaint(t);
+    liveAct(V, r, i, p);
+    return p.cmd || "k" + p.k;
+  }
+  function dupHelp(V, r, i, block) {
+    var n = r.items[i].o.length;
+    speak("Sorry, I did not get that. Say option " + optionRange(n) + ", next, why, or repeat.", function () {
+      if (P.voice !== V || V.r !== r || r.i !== i) return;
+      if (block === "fb" && r.ans[i] >= 0) voiceNext(V, r);
+    }, "help");
+  }
+  // Everything a person might say to the question in front of them.
+  function talkPick(t, it) {
+    var c = talkCmd(t); if (c) return { cmd: c };
+    var n = it.o.length, w = talkWords(t).join(" ");
+    return aliasPick(setupAl(), t, n) || (w ? parseVoice(w, it.o) : null) || livePick(t, n);
+  }
+  function voiceNext(V, r) {
+    V.tok++; hush();
+    // Coming forward to a question read before (after "go back"), it is read again rather than left silent.
+    var j = r.i + 1; if (V.step[j] && r.ans[j] < 0) V.step[j].asked = false; var nx = H.root().querySelector("[data-act=next]"); if (nx) return nx.click();
+    // Study mode shows no Next button before an answer: move on directly.
+    if (r.i < r.items.length - 1) { r.i++; H.rerender(); } else H.finish();
+  }
+  function explainText(it) {
+    var ex = String(it.exp || (it.x && it.x.key) || "").replace(/\s+/g, " ").trim();
+    var ss = ex.match(/[^.!?]+[.!?]+/g) || (ex ? [ex] : []);
+    return ss.slice(0, 3).join(" ").trim();
+  }
+  function explainVoice(V, r, i) {
+    var it = r.items[i];
+    if (r.ans[i] < 0) return speak("Choose an answer first, or say I don\u2019t know, and I will explain.", function () {}, "help");
+    var ex = explainText(it);
+    V.tok++; hush();
+    sayStatus("Why");
+    speak(ex ? [ex] : ["There is no explanation for this one."], function () { if (P.voice === V && V.r === r && r.i === i) voiceNext(V, r); }, "fb");
+  }
+  function revealVoice(V, r, i) {
+    var it = r.items[i];
+    if (r.ans[i] >= 0) return explainVoice(V, r, i);
+    r.ans[i] = -2;
+    V.tok++; hush();
+    sayStatus("The answer is " + L[it.a]);
+    var ex = explainText(it);
+    speak(["The answer is " + L[it.a] + ", " + it.o[it.a] + "."].concat(ex ? [ex] : []), function () { if (P.voice === V && V.r === r && r.i === i) voiceNext(V, r); }, "fb");
+  }
+  function backVoice(V, r) {
+    if (r.i <= 0) return speak("This is the first question.", function () {}, "help");
+    V.tok++; hush();
+    r.i--; V.step[r.i] = { asked: false, told: false };
+    H.rerender();
+  }
+  // The reader's sentence through the live engine: Phonon's own rendering when it is the session's voice, else the
+  // system voice rendered natively. Either way it is the engine that plays it, so the canceller can remove it.
+  function dupSay(V, part, rate, after, live, sys) {
+    var W = lvW(), PV = phonon(), over = false;
+    if (!W || !V.lv || !V.lv.on) return sys();   // engine not listening (a call, a restart): say it the old way
+    var wd = G.setTimeout(function () { vlog("say watchdog"); ok(); }, sayWatchdogMs(part, rate) + 5000);
+    function ok() { if (over) return; over = true; G.clearTimeout(wd); V.sayEnv = null; after(); }
+    function native() { try { W.liveSay({ text: part, rate: rate }).then(ok, ok); } catch (e) { ok(); } }
+    if (V.usePhonon && PV && PV.render && PV.usable && PV.usable()) {
+      PV.render(part).then(function (wave) {
+        if (!live()) return ok();
+        var Pu = PV._pure; V.sayEnv = Pu.envOf(wave); V.sayAt = Date.now(); V.sayRate = rate;
+        return W.livePlay({ pcm: Pu.pcmB64(wave), sampleRate: Pu.SR, rate: rate }).then(ok, native);
+      }).then(null, function () { if (!over) native(); });
+    } else native();
+  }
+  // Five quick taps on the dock text copy the voice log (what was heard, when, and what it did) to send for debugging.
+  function copyVoiceLog() {
+    var V = P.voice, head = "StewardMD voice log " + new Date().toISOString() + " · mode " + (V ? V.mode : "off") + " · " + (G.navigator ? G.navigator.userAgent : "");
+    var txt = head + "\n" + VLOG.join("\n");
+    function ok() { H.toast("Voice log copied. Paste it to send it."); }
+    try { G.navigator.clipboard.writeText(txt).then(ok, function () { H.toast("Could not copy the voice log."); }); } catch (e) { H.toast("Could not copy the voice log."); }
+  }
   function liveHeard(V, t, from) {
     t = String(t || "").replace(/\[[^\]]*\]|\([^)]*\)/g, " ").trim();
+    if (t) vlog("heard " + JSON.stringify(t));
     if (V.setup) { if (t) setupHeard(V, t); return; }
     var r = V.r; if (!t || !r || r.done) return;
     var i = r.i, it = r.items[i], lv = V.lv; if (!it || !lv) return;
-    // Echo is possible only in audio that began before the reader fell silent (plus a little output latency). A slice
-    // that only overlaps the last moment of reading can hold at most its last words, so only those count as echo there.
-    var now = Date.now(), end = (V.saidAt || 0) + 300, said = "";
-    if (V.speaking) said = V.said || "";
-    else if ((from || 0) < end) said = end - (from || 0) > 700 ? V.said || "" : words(V.said || "").slice(-2).join(" ");
-    if (said && echoOf(t, said)) { lv.prev = ""; return; }
+    // No echo filter: the mic is closed while the reader speaks, and the filter threw away real answers ("option D"
+    // matched the reader's last words "Option D. C8", owner 2026-12-08: never listens after a question).
+    var now = Date.now();
     var p = aliasPick(setupAl(), t, it.o.length) || livePick(t, it.o.length);
     if (!p && lv.prev && now - lv.prevAt < 2200) p = livePick(lv.prev + " " + t, it.o.length);
     lv.prev = p ? "" : t; lv.prevAt = now;
     if (!p) return;
-    if (p.k != null && said && saidOption(said, p.k)) return;   // the reader's own "Option B."
     heardPaint(t);
     liveAct(V, r, i, p);
   }
   function liveAct(V, r, i, p) {
     var st = V.step[i] || (V.step[i] = { asked: false, told: false }), answered = r.ans[i] >= 0;
-    function goNext() { V.tok++; hush(); var nx = H.root().querySelector("[data-act=next]"); if (nx) nx.click(); else H.finish(); }
+    function goNext() { voiceNext(V, r); }
     if (p.cmd === "stop") return userStopVoice();
+    if (p.cmd === "explain") return explainVoice(V, r, i);
+    if (p.cmd === "reveal") return revealVoice(V, r, i);
+    if (p.cmd === "back") return backVoice(V, r);
     if (p.cmd === "repeat") { V.tok++; hush(); if (answered) st.told = false; else st.asked = false; return voiceStep(r); }
     if (p.cmd === "next" || p.cmd === "skip") { if (!answered) r.ans[i] = -2; return goNext(); }
     if (p.cmd === "slower" || p.cmd === "faster") return spokenSpeed(p.cmd, r, i);
@@ -921,7 +1106,7 @@
     if (S.got) setupSave(S);   // nothing heard at all: set up again next time
     paintVoiceBar(); V.hello = true;
     var n = (r.items[r.i] && r.items[r.i].o.length) || 4;
-    speak(S.got ? "All set. I listen whenever I stop reading. Say option " + optionRange(n) + ", next, repeat or stop." :
+    speak(S.got ? (V.mode === "duplex" ? "All set. Talk to me any time, even while I read. Say an option, next, why, or go back." : "All set. I listen whenever I stop reading. Say option " + optionRange(n) + ", next, repeat or stop.") :
       "I could not hear you. Check that StewardMD may use the microphone. You can tap your answers.", function () { voiceStep(r); }, "hello");
   }
   function setupSkip() {
@@ -951,6 +1136,7 @@
   function vst(st) { vstLast = st; dockPaint(); }
   function sayStatus(t) { if (P.voice) P.voice.title = t; var el = H && H.root && H.root().querySelector("#pvVoiceT"); if (el) el.textContent = t; dockPaint(); }
   function hush() {
+    try { if (P.voice && P.voice.dup) lvW().liveHush(); } catch (e) {}
     try { var V = phonon(); if (V && V.stop) V.stop(); } catch (e) {}
     try { var T = tts(); if (T && T.stop) T.stop().catch(function () {}); else if (G.speechSynthesis) G.speechSynthesis.cancel(); } catch (e) {}
   }
@@ -1004,7 +1190,8 @@
       liveFresh(V); dockPaint(); done();
     };
     hush();
-    G.clearTimeout(V.lfT); var micWas = !!V.lv; liveStop(V);
+    var dup = V.mode === "duplex";
+    G.clearTimeout(V.lfT); var micWas = !dup && !!V.lv; if (!dup) liveStop(V);
     var segs = Object.prototype.toString.call(text) === "[object Array]" ? text : [text], chunks = [];
     segs.forEach(function (s) { sayChunksOf(s).forEach(function (c) { chunks.push(c); }); });
     chunks = joinOptionChunks(chunks);
@@ -1018,6 +1205,7 @@
       function after() { if (settled) return; settled = true; G.setTimeout(next, idx >= chunks.length ? 0 : 120); }
       function sys() { if (routed) return; routed = true; systemSay(part, after, function () { return P.voice === V && tok === V.tok; }, rate); }
       var PV = phonon();
+      if (dup) { try { if (chunks[idx] && V.usePhonon && PV && PV.prefetch) PV.prefetch(chunks[idx], rate); } catch (e) {} routed = true; return dupSay(V, part, rate, after, function () { return P.voice === V && tok === V.tok; }, function () { routed = false; sys(); }); }
       if (!V.usePhonon || !PV || !(PV.usable && PV.usable())) { sys(); return; }
       try { if (V.afterMic) { V.afterMic = false; PV.unlock(); } } catch (e) {}   // the mic session may have quieted <audio>; re-prime it
       try { if (chunks[idx]) PV.prefetch(chunks[idx], rate); } catch (e) {}
@@ -1139,8 +1327,7 @@
   function stopVoice() {
     var V = P.voice; P.voiceOff = null; vdockOff(); if (!V) return;
     P.voice = null;
-    V.tok++; stopListen(V); liveStop(V);
-    hush();
+    V.tok++; stopListen(V); liveStop(V); hush(); dupStop(V);
     try { var PV = phonon(); if (PV && PV.release) PV.release(); } catch (e) {}   // as the lessons do on leaving
   }
   // The Stop voice button / spoken "stop": the session ends (and release()s, like leaving), but the bar
@@ -1149,8 +1336,7 @@
     var V = P.voice; if (!V) return;
     P.voiceOff = { r: V.r || (H && H.run_ ? H.run_() : null), step: V.step || {} };
     P.voice = null;
-    V.tok++; stopListen(V); liveStop(V);
-    hush();
+    V.tok++; stopListen(V); liveStop(V); hush(); dupStop(V);
     try { var PV = phonon(); if (PV && PV.release) PV.release(); } catch (e) {}
     paintVoiceBar();
   }
@@ -1185,6 +1371,7 @@
     st.miss = 0;
     if (V.ready && V.mode === "none" && whPlugin()) V.mode = "live";
     if (V.ready && V.mode === "live" && !V.lv) { V.lvFails = 0; liveStart(V); }
+    if (V.ready && V.mode === "duplex" && !V.dup) { V.dupFails = 0; dupStart(V); }
     if (r.ans[i] < 0) st.asked = false; else st.told = false;
     voiceStep(r);
   }
@@ -1208,7 +1395,7 @@
     paintVoiceBar();
     sayStatus((cmd === "slower" ? "Slower \u00B7 " : "Faster \u00B7 ") + speedLabelOf(ss[n]));
     var V = P.voice; if (!V) return;
-    if (V.mode === "live") return;
+    if (V.mode === "live" || V.mode === "duplex") return;
     G.clearTimeout(V.gt);
     V.gt = G.setTimeout(function () { doListen(r, i); }, 900);
   }
@@ -1224,6 +1411,7 @@
       var bits = [];
       if (V.dl != null) bits.push("Natural voice " + Math.round(V.dl * 100) + "%");
       if (V.whPct != null) bits.push("Listening model " + Math.round(V.whPct * 100) + "%");
+      if (V.dupDl) bits.push("Downloading English speech for listening");
       return { t: "Getting voice ready", s: bits.length ? bits.join(" \u00B7 ") : "Checking the voice and the microphone", st: "think" };
     }
     if (V.setup) {
@@ -1232,12 +1420,13 @@
       if (V.speaking && V.cap) return { t: V.cap, s: S.s, st: "speak" };
       return { t: S.t, s: S.wait ? S.s + " \u00B7 listening" : S.s, st: S.wait && V.lv && V.lv.on ? "listen" : "think" };
     }
-    var n = V.opts && V.opts.length || 4, hint = V.mode === "live" ? (V.lv && V.lv.on ? "Say option " + optionRange(n) + ", or next" : "Opening the microphone")
+    var n = V.opts && V.opts.length || 4, hint = V.mode === "duplex" ? (V.lv && V.lv.on ? "Say an option, next, why, or just talk" : "Opening the microphone")
+      : V.mode === "live" ? (V.lv && V.lv.on ? "Say option " + optionRange(n) + ", or next" : "Opening the microphone")
       : V.mode === "turn" ? "Say option " + optionRange(n) + " when asked" : "Tap your answer";
-    var fresh = V.heardTx && Date.now() - V.heardTxAt < 4000, on = V.mode === "live" && V.lv && V.lv.on;
+    var fresh = V.heardTx && Date.now() - V.heardTxAt < 4000, on = (V.mode === "live" || V.mode === "duplex") && V.lv && V.lv.on;
     // The words being said are the headline: the sentence as it is read, then what was heard; the state sits under it.
-    if (fresh) return { t: "\u201C" + V.heardTx + "\u201D", s: "Heard you", st: "heard" };
-    if (V.speaking && V.cap) return { t: V.cap, s: V.mode === "live" ? "Reading \u00B7 I listen when I pause" : "Reading", st: "speak" };
+    if (fresh && !V.speaking) return { t: "\u201C" + V.heardTx + (V.live ? "\u2026" : "") + "\u201D", s: V.live ? "Listening" : "Heard you", st: V.live ? "listen" : "heard" };
+    if (V.speaking && V.cap) return { t: V.cap, s: V.mode === "duplex" ? "Reading \u00B7 talk any time" : V.mode === "live" ? "Reading \u00B7 I listen when I pause" : "Reading", st: "speak" };
     return { t: V.title || "Voice mode", s: hint, st: V.speaking ? "speak" : on ? "listen" : vstLast };
   }
   function dockPaint() {
@@ -1256,10 +1445,11 @@
   function waveTarget(now) {
     var V = P.voice; if (!V) return 0;
     if (V.speaking) {
-      var PV = phonon(), lv = V.usePhonon && PV && PV.level ? PV.level() : -1, k = now / 1000;
+      var PV = phonon(), lv = V.mode === "duplex" ? (V.sayEnv ? V.sayEnv[Math.floor((now - V.sayAt) * (V.sayRate || 1) / 20)] || 0 : -1) : V.usePhonon && PV && PV.level ? PV.level() : -1, k = now / 1000;
       return lv >= 0 ? 0.12 + 0.8 * lv : 0.3 + 0.4 * Math.abs(Math.sin(k * 6.3) * Math.sin(k * 2.1 + 1));
     }
     if (V.heardTxAt && now - V.heardTxAt < 1600) return 0.85 * Math.exp(-(now - V.heardTxAt) / 650);
+    if (V.mode === "duplex" && V.micAt && now - V.micAt < 400) return Math.min(0.85, 0.06 + V.micLvl * 9);   // the river follows your voice
     return V.ready ? 0.04 : 0.12;
   }
   // A medium-viscosity liquid: two canvases. The back one is blurred light (three colours blending additively, the glow);
@@ -1320,7 +1510,7 @@
     root.classList.toggle("pv-von", !off);
     d.innerHTML = '<div class="pv-vpill pv-vbtns"><canvas class="pv-vwave" aria-hidden="true"></canvas><canvas class="pv-vwave pv-vliq" aria-hidden="true"></canvas>' +
       '<button type="button" class="pv-vb pv-vspd" data-act="v-voicespeed" aria-label="Reading speed ' + rate + ' times, change">' + esc(speedLabelOf(rate)) + "</button>" +
-      '<span class="pv-vtx" role="status" aria-live="polite"><span id="pvVoiceT"></span><span id="pvVoiceS"></span></span>' +
+      '<span class="pv-vtx" role="status" aria-live="polite" data-act="v-vlog"><span id="pvVoiceT"></span><span id="pvVoiceS"></span></span>' +
       (off ? '<button type="button" class="pv-vb pv-vgo" data-act="v-voicestart" aria-label="Start voice">' + ic(VI.mic, 20) + "</button>"
         : P.voice.setup ? '<button type="button" class="pv-vb pv-vskip" data-act="v-vsetskip" aria-label="Skip voice setup">Skip</button><button type="button" class="pv-vb pv-vx" data-act="v-voicestop" aria-label="Stop voice">' + ic(VI.x, 20) + "</button>"
         : '<button type="button" class="pv-vb" data-act="v-voicerepeat" aria-label="Repeat">' + ic(VI.rep, 20) + '</button><button type="button" class="pv-vb pv-vx" data-act="v-voicestop" aria-label="Stop voice">' + ic(VI.x, 20) + "</button>") +
@@ -1348,7 +1538,7 @@
     speak([it.q + "."].concat(it.o.map(function (o, k) { return "Option " + L[k] + ". " + o + "."; })), function () {
       if (P.voice !== V || V.r !== r || r.i !== i) return;
       if (r.ans[i] >= 0) return;
-      if (V.mode === "live") return sayStatus("Listening");
+      if (V.mode === "live" || V.mode === "duplex") return sayStatus("Listening");
       if (V.mode !== "turn") return sayStatus("Tap your answer");
       doListen(r, i);
     }, "ask");
@@ -1416,11 +1606,12 @@
       return;
     }
     if (V.setup) return;
-    if (!V.hello && V.mode === "live" && !store().vset) return setupStart(V, r);
+    if (!V.hello && (V.mode === "live" || V.mode === "duplex") && !store().vset) return setupStart(V, r);
     if (!V.hello) {
       V.hello = true;
       sayStatus("Voice ready");
-      return speak(V.mode === "live" ? "Voice ready. I listen whenever I stop reading. Say option " + optionRange(it.o.length) + ", next, repeat or stop." :
+      return speak(V.mode === "duplex" ? "Voice ready. Talk to me any time, even while I read. Say an option, next, why, or go back." :
+        V.mode === "live" ? "Voice ready. I listen whenever I stop reading. Say option " + optionRange(it.o.length) + ", next, repeat or stop." :
         V.mode === "turn" ? "Voice ready. Say option " + optionRange(it.o.length) + " after each question." : "Voice ready. Tap your answers.", function () { voiceStep(r); }, "hello");
     }
     var st = V.step[i] || (V.step[i] = { asked: false, told: false });
@@ -1432,7 +1623,7 @@
     if (G.document.visibilityState !== "hidden" || !P.voice) return;
     var V = P.voice; V.tok++; V.muted = true; V.listening = false; V.speakingBlock = null; V.speaking = false;
     stopListen(V); liveStop(V);
-    hush();
+    hush(); dupStop(V);
     // Nothing resumes while hidden, so do not leave a stale "Listening…" behind: the tap path is live.
     try { var el = H && H.root && H.root().querySelector("#pvVoiceT"); if (el) el.textContent = "Tap your answer"; } catch (e) {}
   });
@@ -1619,6 +1810,7 @@
     if (a === "v-voicehere") return voiceHere();
     if (a === "v-voicerepeat") return repeatVoice();
     if (a === "v-vsetskip") return setupSkip();
+    if (a === "v-vlog") { var nw = Date.now(); P.vlogTaps = (P.vlogTaps || []).filter(function (x) { return nw - x < 3000; }).concat(nw); if (P.vlogTaps.length >= 5) { P.vlogTaps = []; copyVoiceLog(); } return; }
     if (a === "v-voicespeed") return cycleVoiceSpeed();
     // Focus (prep-focus.js, flag smd_prep_focus) replaces the Focus room when it is on.
     if (a === "v-focus" && G.PREP_FOCUS) return G.PREP_FOCUS.open(H);
@@ -1655,5 +1847,5 @@
   // A focus session that outlives a closed PrepNucleus picks its heartbeat back up on the next open.
   function bind(h) { H = h; if (focusOn() && !P.focusT) P.focusT = G.setInterval(focusTick, 60e3); if (G.PREP_FOCUS) G.PREP_FOCUS.bind(h); }
 
-  G.PREP_PLAY = { act: act, micHtml: micHtml, back: back, leave: leave, open: open, bind: bind, homeHtml: function (h) { bind(h); return homeHtml(h); }, homeMounted: homeMounted, freezeRow: freezeRow, mnHtml: mnHtml, noteAnswer: noteAnswer, _pure: PURE, _p: P };
+  G.PREP_PLAY = { voiceLog: function () { return VLOG.join("\n"); }, act: act, micHtml: micHtml, back: back, leave: leave, open: open, bind: bind, homeHtml: function (h) { bind(h); return homeHtml(h); }, homeMounted: homeMounted, freezeRow: freezeRow, mnHtml: mnHtml, noteAnswer: noteAnswer, _pure: PURE, _p: P };
 })(typeof window !== "undefined" ? window : this);

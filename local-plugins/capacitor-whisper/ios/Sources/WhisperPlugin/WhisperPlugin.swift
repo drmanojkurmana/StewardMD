@@ -36,7 +36,14 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "stopTranscribe", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "cancel", returnType: CAPPluginReturnPromise),
         // APPEND-ONLY: this list is positional. New methods go at the END, never in the middle.
-        CAPPluginMethod(name: "flushTranscribe", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "flushTranscribe", returnType: CAPPluginReturnPromise),
+        // Live voice (LiveVoiceEngine, iOS 26+): full duplex with echo cancelling and streaming recognition.
+        CAPPluginMethod(name: "liveAvailable", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveStart", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveStop", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "livePlay", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveSay", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveHush", returnType: CAPPluginReturnPromise)
     ]
 
     private let engine = WhisperEngine()
@@ -124,6 +131,10 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
             call.reject("Model not installed", WhisperErr.modelMissing.rawValue); return
         }
         if engine.isRecording { call.reject("Already recording", WhisperErr.recordingFailure.rawValue); return }
+        // The live engine holds the mic with echo cancellation on; two engines on one input abort the app.
+        if #available(iOS 26.0, *), liveBox != nil {
+            if Thread.isMainThread { live.stop() } else { DispatchQueue.main.sync { self.live.stop() } }
+        }
         lastLanguage = call.getString("language") ?? "auto"
         lastPrompt = call.getString("initialPrompt") ?? ""
         engine.start(modelPath: path, silenceEndpointMs: call.getInt("silenceEndpointMs") ?? 0)
@@ -148,5 +159,56 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func flushTranscribe(_ call: CAPPluginCall) {
         engine.flushAndTranscribe(language: lastLanguage, initialPrompt: lastPrompt)
         call.resolve(["ok": true])
+    }
+
+    // MARK: - Live voice
+    // Events: liveText {text, final}, liveState {state}, liveLevel {level}, liveError {code, message}.
+    private var liveBox: AnyObject?
+    @available(iOS 26.0, *)
+    private var live: LiveVoiceEngine {
+        if let l = liveBox as? LiveVoiceEngine { return l }
+        let l = LiveVoiceEngine()
+        l.onText = { [weak self] t, f in self?.notifyListeners("liveText", data: ["text": t, "final": f]) }
+        l.onState = { [weak self] s in self?.notifyListeners("liveState", data: ["state": s]) }
+        l.onLevel = { [weak self] v in self?.notifyListeners("liveLevel", data: ["level": v]) }
+        l.onError = { [weak self] c, m in self?.notifyListeners("liveError", data: ["code": c, "message": m]) }
+        liveBox = l
+        return l
+    }
+
+    @objc func liveAvailable(_ call: CAPPluginCall) {
+        if #available(iOS 26.0, *) { call.resolve(["available": LiveVoiceEngine.available]) } else { call.resolve(["available": false]) }
+    }
+
+    @objc func liveStart(_ call: CAPPluginCall) {
+        guard #available(iOS 26.0, *) else { call.reject("Needs iOS 26", "live-unavailable"); return }
+        if engine.isRecording { engine.cancel() }      // one mic owner at a time
+        let loc = call.getString("locale") ?? "en-IN"
+        DispatchQueue.main.async { self.live.start(locale: loc); call.resolve(["ok": true]) }
+    }
+
+    @objc func liveStop(_ call: CAPPluginCall) {
+        guard #available(iOS 26.0, *) else { call.resolve(["ok": true]); return }
+        DispatchQueue.main.async { if self.liveBox != nil { self.live.stop() }; call.resolve(["ok": true]) }
+    }
+
+    /// { pcm: base64 16-bit LE mono, sampleRate, rate } -> resolves when heard (or cut by liveHush).
+    @objc func livePlay(_ call: CAPPluginCall) {
+        guard #available(iOS 26.0, *) else { call.reject("Needs iOS 26", "live-unavailable"); return }
+        guard let b64 = call.getString("pcm"), let data = Data(base64Encoded: b64) else { call.reject("Missing pcm", "bad-arguments"); return }
+        let sr = call.getDouble("sampleRate") ?? 24000, rate = Float(call.getDouble("rate") ?? 1)
+        DispatchQueue.main.async { self.live.play(pcm16: data, sampleRate: sr, rate: rate) { call.resolve(["ok": true]) } }
+    }
+
+    /// { text, lang?, rate? } -> the system voice through the live engine; resolves when heard (or cut).
+    @objc func liveSay(_ call: CAPPluginCall) {
+        guard #available(iOS 26.0, *) else { call.reject("Needs iOS 26", "live-unavailable"); return }
+        let text = call.getString("text") ?? "", lang = call.getString("lang") ?? "en-IN", rate = Float(call.getDouble("rate") ?? 1)
+        DispatchQueue.main.async { self.live.say(text: text, lang: lang, rate: rate) { call.resolve(["ok": true]) } }
+    }
+
+    @objc func liveHush(_ call: CAPPluginCall) {
+        guard #available(iOS 26.0, *) else { call.resolve(["ok": true]); return }
+        DispatchQueue.main.async { if self.liveBox != nil { self.live.hush() }; call.resolve(["ok": true]) }
     }
 }
