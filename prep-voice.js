@@ -9,7 +9,7 @@
  * window.SMD_PREP_VOICE = false switches it off (the UI tests do). Pure helpers load under node for tests.
  * API (window.PREP_VOICE): available(), state() none|downloading|loading|ready|error, progress() 0..1, error(), ready(),
  * usable(), rtf(), saved() (downloaded before), download(onProgress), init() -> Promise<bool ready>, unlock(), say(text, rate) -> Promise
- * (resolves when it has been spoken), prefetch(text), stop(), idle(ms, soft) (release after ms unless used again; soft keeps playing speech), release(), remove(). */
+ * (resolves when it has been spoken), render(text) -> Promise<Float32Array>, prefetch(text), stop(), idle(ms, soft) (release after ms unless used again; soft keeps playing speech), release(), remove(). */
 (function (G) {
   "use strict";
   var SR = 24000, BASE = "/vendor/phonon-tts/", RTF_MAX = 1.3, RTF_KEY = "prep_voice_rtf_phonon", HAVE_KEY = "prep_voice_have_phonon";
@@ -32,7 +32,14 @@
     for (i = 0; i < n; i++) out[i] = Math.sqrt(out[i] / mx);
     return out;
   }
-  var PURE = { wavBlob: wavBlob, fadeIn: fadeIn, envOf: envOf, SR: SR, RTF_MAX: RTF_MAX };
+  // 16-bit little-endian PCM as base64, for the live voice engine (it plays the sentence through the echo canceller).
+  function pcmB64(f32) {
+    var n = f32.length, b = new Uint8Array(n * 2), i, s, bin = "";
+    for (i = 0; i < n; i++) { s = Math.max(-1, Math.min(1, f32[i])); s = s < 0 ? s * 32768 : s * 32767; s = s | 0; b[i * 2] = s & 255; b[i * 2 + 1] = (s >> 8) & 255; }
+    for (i = 0; i < b.length; i += 32768) bin += String.fromCharCode.apply(null, b.subarray(i, i + 32768));
+    return typeof btoa === "function" ? btoa(bin) : Buffer.from(bin, "binary").toString("base64");
+  }
+  var PURE = { wavBlob: wavBlob, fadeIn: fadeIn, envOf: envOf, pcmB64: pcmB64, SR: SR, RTF_MAX: RTF_MAX };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
   if (G.PREP_VOICE) return;   // already loaded (smd-speak.js loads it outside PrepNucleus): one model, one state
 
@@ -151,6 +158,13 @@
       });
     });
   }
+  // The rendered sentence itself (Float32 at SR), for a player outside this file (the live voice engine).
+  function render(text) {
+    if (st.s !== "ready") return Promise.reject(new Error("not ready"));
+    wake();
+    var e = synth(text); e.want = true;
+    return e.p.then(function (w) { if (memo[text] === e) e.want = false; return w; });
+  }
   // How loud the sentence playing now is, 0..1 (0 when nothing plays).
   function level() { try { if (!audio || audio.paused || !env) return 0; return env[Math.floor(audio.currentTime * 50)] || 0; } catch (e) { return 0; } }
   function release() {
@@ -167,7 +181,7 @@
   G.PREP_VOICE = {
     available: can, state: function () { return st.s; }, progress: function () { return st.p; }, error: function () { return st.err; },
     ready: function () { return st.s === "ready"; }, usable: function () { return st.s === "ready" && !(st.rtf > RTF_MAX); }, rtf: function () { return st.rtf || 0; },
-    download: download, init: init, saved: saved, unlock: unlock, say: say, prefetch: prefetch,
+    download: download, init: init, saved: saved, unlock: unlock, say: say, render: render, prefetch: prefetch,
     stop: stop, level: level, idle: idle, release: release, remove: remove, _pure: PURE
   };
 })(typeof window !== "undefined" ? window : this);

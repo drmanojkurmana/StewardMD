@@ -30,3 +30,8 @@ test("voice: loudness per 20 ms frame peaks at 1 and is 0 in silence, for the vo
   assert.equal(e.length, 3); assert.equal(e[0], 0); assert.equal(e[1], 1);
   assert.ok(e[2] > 0.4 && e[2] < 0.6, String(e[2]));
 });
+
+test("pcmB64: 16-bit little-endian, clipped, base64", () => {
+  const b = Buffer.from(V.pcmB64(new Float32Array([0, 1, -1, 2])), "base64");
+  assert.deepEqual([...b], [0, 0, 0xff, 0x7f, 0x00, 0x80, 0xff, 0x7f]);
+});
