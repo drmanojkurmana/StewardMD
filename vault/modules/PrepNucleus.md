@@ -2498,3 +2498,9 @@ saved as this user's alias in `vset.al` and matched first in `liveHeard` (`alias
 talk ("thank you" etc.), anything over 4 words, anything that already parses as another command, and a hearing given for
 two different words (dropped). Skip saves `vset.skip`; nothing heard at all saves nothing, so it runs again next time.
 Turn mode (Android, older builds) has no setup. There is no re-run button yet.
+
+### Voice mode mic: end-of-speech turns (prep249, 2026-12-08)
+Owner: still nothing heard after OTA 912. The live mic no longer flushes one-second slices to Whisper. Each listen is one
+`transcribeWhisper` turn with `silenceEndpointMs: 700` (the native VAD path MaiK Ask uses), so the whole phrase is
+transcribed at once and arrives as `onFinal`; the mic then reopens. A turn with no end (steady noise) is closed at 8 s
+with `stopWhisper`. Still closed while the reader speaks. Not device-verified (phone on Wi-Fi only, no logs).

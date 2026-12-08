@@ -787,7 +787,7 @@
   /* Whisper tiny, always listening (owner 2026-12-07). The Whisper plugin is in the iOS store build with continuous
      capture (flushTranscribe); Android and older builds use the system recogniser in turns. Each session decides ONCE,
      after the readiness check, which reader and which listener it uses, and keeps them: no switching mid-session. */
-  var WH_MODEL = "tiny-q5_1", LIVE_MS = 1000;
+  var WH_MODEL = "tiny-q5_1";
   function whPlugin() { try { var C = G.Capacitor; return !!(G.SMD_NATIVE && G.SMD_NATIVE.transcribeWhisper && G.SMD_NATIVE.whisperCanFlush && G.SMD_NATIVE.whisperCanFlush() && C && C.getPlatform && C.getPlatform() === "ios"); } catch (e) { return false; } }
   // Resolves true when the listening model is on the phone (downloading it first, with progress, if needed).
   function whReady(V) {
@@ -807,30 +807,26 @@
       V.ready = true;
     });
   }
-  // The live mic: one Whisper session; every second what it caught is transcribed and matched against the programmed words.
+  /* The live mic (owner 2026-12-08, "shouting, nothing heard"): one Whisper turn at a time, ended by the plugin's own
+     end-of-speech detector (the path MaiK Ask uses on the phone), so a whole "option A" is transcribed at once instead of
+     one-second slices. After each phrase the mic opens again. A turn that never ends (steady noise) is closed at 8 s. */
+  var LIVE_END = 700, LIVE_MAX = 8000;
   function liveStart(V) {
-    if (V.mode !== "live" || P.voice !== V || V.lv) return;
-    var N = G.SMD_NATIVE, lv = V.lv = { on: false, pend: 0, prev: "", prevAt: 0, q: [], cut: 0 };
+    if (V.mode !== "live" || P.voice !== V || V.lv || V.speaking) return;
+    var N = G.SMD_NATIVE, lv = V.lv = { on: false, prev: V.lvPrev || "", prevAt: V.lvPrevAt || 0, cut: Date.now() };
     function alive() { return P.voice === V && V.lv === lv; }
+    function again() { if (V.lv === lv) V.lv = null; G.clearTimeout(lv.max); if (P.voice === V && !V.speaking && V.mode === "live") G.setTimeout(function () { liveStart(V); }, 120); }
     try {
-      N.transcribeWhisper({ model: WH_MODEL, language: "en", silenceEndpointMs: 0,
-        onStateChange: function (st) { if (!alive()) return; if (st === "listening") { lv.on = true; lv.cut = Date.now(); V.lvFails = 0; dockPaint(); } },
-        // Each flush transcribes the audio since the one before: [from, to] says whether the reader was talking in it.
-        onFlush: function (t) { if (!alive()) return; lv.pend = Math.max(0, lv.pend - 1); var w = lv.q.shift() || [0, Date.now()]; liveHeard(V, t, w[0]); },
-        onFinal: function () {},
+      N.transcribeWhisper({ model: WH_MODEL, language: "en", silenceEndpointMs: LIVE_END,
+        onStateChange: function (st) { if (!alive()) return; if (st === "listening") { lv.on = true; lv.cut = Date.now(); V.lvFails = 0; dockPaint(); lv.max = G.setTimeout(function () { if (alive()) { try { N.stopWhisper(); } catch (e) {} } }, LIVE_MAX); } },
+        onFinal: function (t) { if (!alive()) return; V.lvFails = 0; liveHeard(V, t, lv.cut); V.lvPrev = lv.prev; V.lvPrevAt = lv.prevAt; again(); },
         // One restart; a second failure in a row hands the session to the tap (said once, never flipping back and forth).
-        onError: function () { if (!alive()) return; var f = (V.lvFails || 0) + 1; liveStop(V); if (f < 2) { V.lvFails = f; G.setTimeout(function () { liveStart(V); }, 400); } else { V.mode = "none"; dockPaint(); H.toast("The microphone stopped. Tap your answers, or tap Repeat to try again."); } } });
+        onError: function () { if (!alive()) return; G.clearTimeout(lv.max); var f = (V.lvFails || 0) + 1; liveStop(V); if (f < 2) { V.lvFails = f; G.setTimeout(function () { liveStart(V); }, 400); } else { V.mode = "none"; dockPaint(); H.toast("The microphone stopped. Tap your answers, or tap Repeat to try again."); } } });
     } catch (e) { V.lv = null; V.mode = "none"; dockPaint(); return; }
-    lv.tm = G.setInterval(function () {
-      if (!alive()) { G.clearInterval(lv.tm); return; }
-      // A flush the plugin drops (the mic was not open yet) never answers: after 4 s it is given up, so listening never stalls.
-      if (lv.pend >= 1 && Date.now() - (lv.pendAt || 0) > 4000) { lv.pend = 0; lv.q = []; }
-      if (lv.on && lv.pend < 1) { var now = Date.now(); lv.pendAt = now; lv.q.push([lv.cut || now - LIVE_MS, now]); lv.cut = now; lv.pend++; try { N.flushWhisper(); } catch (e) { lv.pend = 0; lv.q.pop(); } }
-    }, LIVE_MS);
   }
   function liveStop(V) {
     var lv = V && V.lv; if (!lv) return;
-    V.lv = null; G.clearInterval(lv.tm);
+    V.lv = null; G.clearTimeout(lv.max);
     try { G.SMD_NATIVE.cancelWhisper(); } catch (e) {}
   }
   /* The mic is closed while the reader speaks (owner 2026-12-08): an open mic keeps iOS in its call mode, which sends
