@@ -390,3 +390,15 @@ test("live conversation: natural phrases map to explain, back and reveal; filler
   assert.equal(P.contentN("um okay"), 0);
   assert.equal(P.contentN("hang on a second"), 4);
 });
+
+test("textPick: an option's own words beat its number (\"3%\" is Approximately 3%, not option 3)", () => {
+
+  const o = ["Approximately 8%", "Approximately 3%", "Approximately 15%", "Approximately 1%"];
+  assert.deepEqual(P.textPick("3%", o), { k: 1 });
+  assert.deepEqual(P.textPick("3 percent", o), { k: 1 });
+  assert.equal(P.textPick("3", o), null);            // a bare number stays option 3
+  assert.equal(P.textPick("option 3", o), null);
+  assert.equal(P.textPick("approximately", o), null); // fits all four
+  assert.deepEqual(P.textPick("it's hypertension", ["Asthma", "Hypertension", "Gout", "Anaemia"]), { k: 1 });
+  assert.equal(P.textPick("next", ["Next step is CT", "Wait", "Biopsy", "MRI"]), null);
+});
