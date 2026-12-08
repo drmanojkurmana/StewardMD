@@ -839,23 +839,23 @@
     if (V.setup) { if (t) setupHeard(V, t); return; }
     var r = V.r; if (!t || !r || r.done) return;
     var i = r.i, it = r.items[i], lv = V.lv; if (!it || !lv) return;
-    // Echo is possible only in audio that began before the reader fell silent (plus a little output latency). A slice
-    // that only overlaps the last moment of reading can hold at most its last words, so only those count as echo there.
-    var now = Date.now(), end = (V.saidAt || 0) + 300, said = "";
-    if (V.speaking) said = V.said || "";
-    else if ((from || 0) < end) said = end - (from || 0) > 700 ? V.said || "" : words(V.said || "").slice(-2).join(" ");
-    if (said && echoOf(t, said)) { lv.prev = ""; return; }
+    // No echo filter: the mic is closed while the reader speaks, and the filter threw away real answers ("option D"
+    // matched the reader's last words "Option D. C8", owner 2026-12-08: never listens after a question).
+    var now = Date.now();
     var p = aliasPick(setupAl(), t, it.o.length) || livePick(t, it.o.length);
     if (!p && lv.prev && now - lv.prevAt < 2200) p = livePick(lv.prev + " " + t, it.o.length);
     lv.prev = p ? "" : t; lv.prevAt = now;
     if (!p) return;
-    if (p.k != null && said && saidOption(said, p.k)) return;   // the reader's own "Option B."
     heardPaint(t);
     liveAct(V, r, i, p);
   }
   function liveAct(V, r, i, p) {
     var st = V.step[i] || (V.step[i] = { asked: false, told: false }), answered = r.ans[i] >= 0;
-    function goNext() { V.tok++; hush(); var nx = H.root().querySelector("[data-act=next]"); if (nx) nx.click(); else H.finish(); }
+    function goNext() {
+      V.tok++; hush(); var nx = H.root().querySelector("[data-act=next]"); if (nx) return nx.click();
+      // Study mode shows no Next button before an answer: move on directly (it used to call finish, which did nothing).
+      if (r.i < r.items.length - 1) { r.i++; H.rerender(); } else H.finish();
+    }
     if (p.cmd === "stop") return userStopVoice();
     if (p.cmd === "repeat") { V.tok++; hush(); if (answered) st.told = false; else st.asked = false; return voiceStep(r); }
     if (p.cmd === "next" || p.cmd === "skip") { if (!answered) r.ans[i] = -2; return goNext(); }

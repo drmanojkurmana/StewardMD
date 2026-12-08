@@ -2504,3 +2504,6 @@ Owner: still nothing heard after OTA 912. The live mic no longer flushes one-sec
 `transcribeWhisper` turn with `silenceEndpointMs: 700` (the native VAD path MaiK Ask uses), so the whole phrase is
 transcribed at once and arrives as `onFinal`; the mic then reopens. A turn with no end (steady noise) is closed at 8 s
 with `stopWhisper`. Still closed while the reader speaks. Not device-verified (phone on Wi-Fi only, no logs).
+Same PR: the live echo filter is gone (it dropped "option D" because the reader had just said "Option D. C8"; the mic is
+closed while reading, so it is not needed). Spoken "next"/"skip" before an answer now moves on directly: study mode has
+no Next button until answered, and the old fallback called finish, which did nothing.

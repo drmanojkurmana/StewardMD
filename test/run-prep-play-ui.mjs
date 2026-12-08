@@ -319,6 +319,10 @@ try {
   const micLog = JSON.parse(await ev(`return JSON.stringify({ during: window.__micWhileSpeaking, cancels: window.__wh.filter(function (x) { return x === "cancel"; }).length, starts: window.__wh.filter(function (x) { return typeof x === "object"; }).length });`));
   ok(micLog.during === 0 && micLog.cancels >= 1 && micLog.starts >= 2, "voice (live): the mic is never open while the reader speaks, and re-opens after each reading " + JSON.stringify(micLog));
   await ev(`clearInterval(window.__spkSampler); return 1;`);
+  // Owner 2026-12-08: answers matching the reader's last words ("Option D. C8") were thrown away as echo; never again.
+  const at2 = await until(`var r = PREP._st.run, V = PREP_PLAY._p.voice; return r.i === 2 && V && V.lv && V.lv.on;`, 20000);
+  await ev(`window.__inject = "Option D."; return 1;`);
+  ok(at2 && await until(`return PREP._st.run.ans[2] === 3;`, 15000), "voice (live): \u201COption D\u201D, the last option read, is taken as an answer " + await ev(`var r = PREP._st.run; return JSON.stringify({ i: r.i, ans: r.ans });`));
   await ev(`var b = document.querySelector("#pvVoice [data-act=v-voicestop]"); if (b) b.click(); return 1;`);
   // Skip: the setup is never forced; skipping keeps going to the questions and does not ask again.
   await home();
