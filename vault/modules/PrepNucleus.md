@@ -2547,6 +2547,9 @@ MEDICAL ONCOLOGY SECTION" (a 433-page PDF export, 302 questions).
   page position after the last section label; stem -> `img`, explanation -> `img` + `imgPlace: "exp"`, or `ximg` when
   the item also has a stem figure (new: `prep-pyq.js figure()` reads `ximg` for "exp"; `prep.js hasExplain` counts it so
   a figure-only explanation never asks MaiK). Names are bank paths `v5/pyq-ssb/img/pyqssb-<n>-q1|x1.webp`.
+  The 65 figures carry the source platform's semi-transparent logo watermark. Owner decision 2026-12-08: "Ship as they
+  are" (offered: rebuild as our own tables/redrawn diagrams, or leave figures out). An exception to the no-watermark rule
+  for this module only; the multi-image watermark subtraction tried first does not work (the logo moves between figures).
   First run: 302 items, 7 sets of 50, 65 figures, 0.09 % of source words absent (link fragments only), keys A107 B110
   C55 D30 as in the source. No year per question in the source: `pyq: []`, so no "Asked in" chip; provenance "Recall question."
 - **Data** gitignored `/prep/pyq-ssb/`; R2 `prep-bank/v5/pyq-ssb/` via
