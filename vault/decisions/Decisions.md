@@ -12978,3 +12978,11 @@ now removes them with the same statements as Leave Arena. Any new per-user serve
 - Account purge: primary-key deletes in one batch; the Arena/social/play set (some statements scan) only when an indexed
   probe finds the user there, so the unverified sweep does not scan tables for accounts that never used PrepNucleus.
 Keep it that way: new sync features get a request budget like this before they ship.
+
+## 2026-12-09 - RadioAnatome 3D: Z-Anatomy is the default body
+Owner: the BodyParts3D body "doesn't look like a perfect human body". Z-Anatomy (CC BY-SA 4.0, remodelled from BodyParts3D
+in Blender, with liver/lung segments, tendons, fasciae and tissue materials) is added as a fourth source ("atlas") and opens
+by default; BodyParts3D stays as "Reference" because it carries the FMA concepts and most CT/MRI links. Chosen over paid
+model sets (Zygote, CGTrader) because it is free, keeps the BodyParts3D frame (no re-registration) and was proven better in
+side-by-side renders. Share-alike applies to the adapted MODELS only; the credit is on the About screen and in snapshots.
+Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
