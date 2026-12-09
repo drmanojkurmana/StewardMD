@@ -390,6 +390,75 @@
     '</div>';
   }
 
+  function stripFollowups(md) {
+    return String(md == null ? "" : md)
+      .replace(/@@\s*FOLLOWUP:[\s\S]*?@@/gi, "")
+      .replace(/@@\s*FOLLOWUP:[\s\S]*$/i, "")
+      .replace(/\s+$/, "");
+  }
+
+  function cleanFollowupItems(rawList) {
+    var seen = {}, out = [];
+    for (var i = 0; i < rawList.length; i++) {
+      var item = String(rawList[i] == null ? "" : rawList[i])
+        .trim()
+        .replace(/^(?:\d+[.)]\s*|[-*•]\s*)/, "")
+        .replace(/^["'\x60]+|["'\x60]+$/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!item || item.length < 4 || item.length > 140) continue;
+      if (/^(?:none|n\/a|not applicable)$/i.test(item)) continue;
+      var k = item.toLowerCase();
+      if (seen[k]) continue;
+      seen[k] = 1;
+      out.push(item);
+      if (out.length >= 3) break;
+    }
+    return out;
+  }
+
+  function parseFollowups(md, serverFollowups) {
+    var s = String(md == null ? "" : md);
+    var items = [];
+    if (Array.isArray(serverFollowups) && serverFollowups.length) {
+      items = cleanFollowupItems(serverFollowups);
+    }
+    if (!items.length) {
+      var re = /@@\s*FOLLOWUP:\s*([\s\S]*?)(?:@@|$)/gi, m, last = null;
+      while ((m = re.exec(s)) !== null) {
+        if (m[1] && m[1].trim()) last = m[1];
+      }
+      if (last) {
+        items = cleanFollowupItems(last.split(/\r?\n/)[0].split("|"));
+      }
+    }
+    return { text: stripFollowups(s), followups: items };
+  }
+
+  function arrowIconSVG() {
+    return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+  }
+
+  function renderFollowupsHTML(followups, opts) {
+    var list = cleanFollowupItems(Array.isArray(followups) ? followups : []);
+    if (!list.length) return "";
+    var topic = opts && opts.topic ? String(opts.topic).trim() : "";
+    var active = !!(opts && opts.active);
+    var h = '<div class="maik-proof-fu" role="region" aria-label="Follow-up questions">' +
+      '<div class="maik-proof-fu-lbl">Follow-up questions</div>' +
+      '<div class="maik-proof-fu-list">';
+    for (var i = 0; i < list.length; i++) {
+      var q = list[i];
+      h += '<button type="button" class="maik-proof-fu-btn" data-maik-q="' + escH(q) + '" data-maik-proof-fu="1"' +
+        (topic ? ' data-maik-fu-topic="' + escH(topic) + '"' : '') +
+        (active ? ' data-maik-fu-active="1"' : '') + '>' +
+        '<span class="maik-proof-fu-tx">' + escH(q) + '</span>' +
+        '<span class="maik-proof-fu-ic" aria-hidden="true">' + arrowIconSVG() + '</span>' +
+      '</button>';
+    }
+    return h + '</div></div>';
+  }
+
   function classifySectionHeading(rawHeading) {
     var clean = String(rawHeading || "").replace(/^\s*#{1,6}\s+/, "").replace(/\*\*|__|\x60/g, "").replace(/:\s*$/, "").trim();
     if (/^(?:danger\s+signs?|red\s+flags?)$/i.test(clean)) return { kind: "danger", title: "Danger signs" };
@@ -785,6 +854,9 @@
     mergePayloadIntoBubble: mergePayloadIntoBubble,
     computeCoverage: computeCoverage,
     renderCoverageHTML: renderCoverageHTML,
+    stripFollowups: stripFollowups,
+    parseFollowups: parseFollowups,
+    renderFollowupsHTML: renderFollowupsHTML,
     parseClinicalStructure: parseClinicalStructure,
     renderStructuredHTML: renderStructuredHTML,
     updateCoverageBadge: updateCoverageBadge,

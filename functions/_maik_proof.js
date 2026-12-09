@@ -10,6 +10,7 @@ import MaiKGround from "../kb/ai/maik-grounding.js";
 
 const MAIK_NAMED_SRC = /\b(idsa|ats|kdigo|ada|aha|acc|esc|surviving sepsis|gold|gina|who|baveno|aasld|ncs|acr|eular|icmr|amrsn|sanford|aao|heds|nice|uspstf|kdoqi|pocket book|ppp|cdc|ecil|niv|nccn)\b/i;
 const CITE_RE = /\[\s*\d+(?:\s*[,;&]\s*\d+)*\s*\]/g;
+const FOLLOWUP_LINE_RE = /@@\s*FOLLOWUP:\s*([\s\S]*?)(?:@@|$)/gi;
 const DOSE_FAM = { mass: 1, "mg/kg": 1, "mcg/kg": 1, iu: 1, units: 1, unit: 1, u: 1 };
 const EXTRA_DRUG_RE = /\b(?:[a-z]{4,}(?:quine|mab|nib|parin|statin)|artemether|lumefantrine|artesunate|mefloquine|aspirin|warfarin|heparin|insulin|digoxin|lithium|phenytoin|carbamazepine|valproate|metformin|furosemide|spironolactone|mannitol|paracetamol|acetaminophen|ibuprofen|morphine|fentanyl|propofol|ketamine|epinephrine|adrenaline|noradrenaline|norepinephrine|dopamine|dobutamine|atropine|amiodarone|adenosine|naloxone|flumazenil|magnesium|potassium)\b/gi;
 const CLAUSE_SEP_RE = /[,;]|\b(?:and|or|vs|versus|while|whereas)\b/i;
@@ -150,9 +151,46 @@ export function collectSources(pkg) {
     .map((s) => ({ id: s.id, title: s.title, passages: s.passages }));
 }
 
+export function stripFollowups(md) {
+  return String(md == null ? "" : md)
+    .replace(FOLLOWUP_LINE_RE, "")
+    .replace(/\s+$/, "");
+}
+
+export function extractFollowups(md) {
+  const s = String(md == null ? "" : md);
+  let lastMatch = null;
+  let m;
+  FOLLOWUP_LINE_RE.lastIndex = 0;
+  while ((m = FOLLOWUP_LINE_RE.exec(s)) !== null) {
+    if (m[1] && m[1].trim()) lastMatch = m[1];
+  }
+  if (!lastMatch) return [];
+  const raw = lastMatch.split(/\r?\n/)[0].split("|");
+  const seen = new Set();
+  const out = [];
+  for (let i = 0; i < raw.length; i++) {
+    const item = raw[i]
+      .trim()
+      .replace(/^(?:\d+[.)]\s*|[-*•]\s*)/, "")
+      .replace(/^["'`]+|["'`]+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!item || item.length < 4 || item.length > 140) continue;
+    if (/^(?:none|n\/a|not applicable)$/i.test(item)) continue;
+    const key = item.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+    if (out.length >= 3) break;
+  }
+  return out;
+}
+
 export function splitAnswerSentences(md) {
   const cleaned = String(md == null ? "" : md)
     .replace(/\r/g, "")
+    .replace(FOLLOWUP_LINE_RE, "")
     .replace(/@@REFINE:[\s\S]*$/i, "")
     .replace(/@@\s*MORE\s*@@/gi, "\n");
   const lines = cleaned.split("\n");
@@ -329,9 +367,10 @@ export function passageSupportsSentence(sentEntry, passEntry) {
 export function buildSentenceProof(answerText, pkg) {
   const sources = collectSources(pkg);
   const rawSentences = splitAnswerSentences(answerText);
+  const followups = extractFollowups(answerText);
 
   if (!rawSentences.length) {
-    return { sentences: [], sources };
+    return { sentences: [], sources, followups };
   }
 
   const compiledSources = sources.map((s) => ({
@@ -367,5 +406,5 @@ export function buildSentenceProof(answerText, pkg) {
     };
   });
 
-  return { sentences, sources };
+  return { sentences, sources, followups };
 }

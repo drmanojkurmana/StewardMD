@@ -604,3 +604,97 @@ body.v3-dark #maikSheet .maik-proof-grade.is-none{
     transform:none;
   }
 }
+
+/* 6. Phase 3: Model-generated follow-up suggestion chips */
+#maikSheet .maik-proof-fu{
+  margin-top:12px;
+}
+#maikSheet .maik-proof-fu-lbl{
+  margin:0 0 8px;
+  font:600 12px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:var(--mk-mut,#4b5c6e);
+}
+#maikSheet .maik-proof-fu-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+#maikSheet .maik-proof-fu-btn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  min-height:48px;
+  box-sizing:border-box;
+  padding:10px 12px;
+  border:1px solid var(--mk-bd,#e2e8f0);
+  border-radius:12px;
+  background:var(--mk-soft,#f6f8fa);
+  color:var(--mk-ink,#0b1220);
+  font:500 13.5px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  text-align:left;
+  cursor:pointer;
+  transition:transform 120ms cubic-bezier(.23,1,.32,1),background-color 150ms ease,border-color 150ms ease;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+#maikSheet .maik-proof-fu-btn:active{
+  transform:scale(.985);
+}
+#maikSheet .maik-proof-fu-btn:focus-visible{
+  outline:2px solid var(--mk-teal,#0e6e63)!important;
+  outline-offset:2px;
+}
+@media (hover:hover) and (pointer:fine){
+  #maikSheet .maik-proof-fu-btn:hover{
+    border-color:var(--mk-teal,#0e6e63);
+    background:#ffffff;
+  }
+}
+#maikSheet .maik-proof-fu-tx{
+  flex:1;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#maikSheet .maik-proof-fu-ic{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--mk-teal,#0e6e63);
+  opacity:.85;
+}
+body.dark #maikSheet .maik-proof-fu-lbl,
+body.v3-dark #maikSheet .maik-proof-fu-lbl{
+  color:#9bb0bd;
+}
+body.dark #maikSheet .maik-proof-fu-btn,
+body.v3-dark #maikSheet .maik-proof-fu-btn{
+  background:#0D1D23;
+  border-color:rgba(255,255,255,.12);
+  color:#e8f1f2;
+}
+body.dark #maikSheet .maik-proof-fu-btn:focus-visible,
+body.v3-dark #maikSheet .maik-proof-fu-btn:focus-visible{
+  outline-color:#42CDB5!important;
+}
+@media (hover:hover) and (pointer:fine){
+  body.dark #maikSheet .maik-proof-fu-btn:hover,
+  body.v3-dark #maikSheet .maik-proof-fu-btn:hover{
+    border-color:#42CDB5;
+    background:#12272f;
+  }
+}
+body.dark #maikSheet .maik-proof-fu-ic,
+body.v3-dark #maikSheet .maik-proof-fu-ic{
+  color:#42CDB5;
+}
+@media (prefers-reduced-motion:reduce){
+  #maikSheet .maik-proof-fu-btn{
+    transition:background-color 120ms ease,border-color 120ms ease;
+  }
+  #maikSheet .maik-proof-fu-btn:active{
+    transform:none;
+  }
+}

@@ -47,7 +47,19 @@ const ANSWER_MD = [
   "- Obtain a baseline serum magnesium level before discharge.",
   "",
   "### Do not",
-  "- Do not use chloroquine for P. falciparum malaria in Odisha."
+  "- Do not use chloroquine for P. falciparum malaria in Odisha.",
+  "@@FOLLOWUP: What if the patient is pregnant? | When should repeat blood smears be checked? | How does primaquine dosing change in G6PD deficiency?@@"
+].join("\n");
+
+const FOLLOWUP_ANSWER_MD = [
+  "Assumed: first-trimester or second/third-trimester considerations apply",
+  "",
+  "### Answer",
+  "In pregnancy with uncomplicated *P. falciparum* malaria in Odisha, avoid primaquine and treat per trimester guidance [1].",
+  "",
+  "### Do not",
+  "- Do not administer primaquine during pregnancy due to fetal hemolysis risk [2].",
+  "@@FOLLOWUP: What if severe malaria develops in pregnancy? | Safe antipyretics in pregnancy? | Post-partum primaquine timing?@@"
 ].join("\n");
 
 const CHAT_MD = "Good morning! Happy to help whenever you have a clinical question on your shift.";
@@ -87,6 +99,7 @@ const MOCK_PKG = {
   ]
 };
 
+const explainRequests = [];
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://x");
   const p = decodeURIComponent(url.pathname);
@@ -97,11 +110,17 @@ const server = http.createServer((req, res) => {
       let body = {};
       try { body = JSON.parse(rawBody || "{}"); } catch {}
       const pkg = Object.assign({}, MOCK_PKG, body.package || {});
+      explainRequests.push({
+        question: pkg.question || "",
+        history: Array.isArray(pkg.history) ? pkg.history : [],
+        newTopic: !!pkg.newTopic
+      });
       const qLower = String(pkg.question || "").toLowerCase();
       const isChat = /\b(hello|hi|good morning|thanks)\b/.test(qLower);
-      const ansText = isChat ? CHAT_MD : ANSWER_MD;
+      const isPregFu = qLower.includes("pregnant");
+      const ansText = isChat ? CHAT_MD : (isPregFu ? FOLLOWUP_ANSWER_MD : ANSWER_MD);
       const usePkg = isChat ? { sources: [] } : ((pkg.grounding && pkg.grounding.length && pkg.grounding[0].knowledge) ? pkg : MOCK_PKG);
-      const proof = isChat ? { sentences: [], sources: [] } : buildSentenceProof(ansText, usePkg);
+      const proof = isChat ? { sentences: [], sources: [], followups: [] } : buildSentenceProof(ansText, usePkg);
       if (url.searchParams.get("stream") === "1") {
         res.writeHead(200, { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-store" });
         const mid = Math.floor(ansText.length / 2);
@@ -109,11 +128,11 @@ const server = http.createServer((req, res) => {
         await sleep(220);
         res.write("data: " + JSON.stringify({ delta: ansText.slice(mid) }) + "\n\n");
         await sleep(140);
-        res.write("data: " + JSON.stringify({ done: true, sentences: proof.sentences, proofSources: proof.sources }) + "\n\n");
+        res.write("data: " + JSON.stringify({ done: true, sentences: proof.sentences, proofSources: proof.sources, followups: proof.followups }) + "\n\n");
         res.end();
       } else {
         res.writeHead(200, { "content-type": "application/json" });
-        res.end(JSON.stringify({ text: ansText, mode: "grounded", sentences: proof.sentences, proofSources: proof.sources }));
+        res.end(JSON.stringify({ text: ansText, mode: "grounded", sentences: proof.sentences, proofSources: proof.sources, followups: proof.followups }));
       }
     });
     return;
@@ -203,18 +222,26 @@ try {
     const secTitles = Array.from(b.querySelectorAll('.maik-sec-title')).map(x => x.textContent.trim());
     const secClasses = Array.from(b.querySelectorAll('.maik-sec')).map(x => x.className);
     const grade = b.querySelector('.maik-proof-grade');
+    const fuBtns = Array.from(b.querySelectorAll('.maik-proof-fu-btn')).map(x => {
+      const r = x.getBoundingClientRect();
+      return { text: x.textContent.trim(), q: x.getAttribute('data-maik-q'), h: r ? r.height : 0 };
+    });
+    const rawText = b.textContent || '';
     const overflow = document.documentElement.scrollWidth > document.documentElement.clientWidth;
     return {
       cites, unsup, trigText: trig ? trig.textContent : '', trigH: rect ? rect.height : 0, bold, overflow,
       assumedText: assumed ? assumed.textContent.trim() : '',
       secTitles, secClasses,
-      gradeText: grade ? grade.textContent.trim() : ''
+      gradeText: grade ? grade.textContent.trim() : '',
+      fuBtns, hasRawMarker: rawText.includes('@@FOLLOWUP')
     };
   })()`);
   ok(domState.assumedText.startsWith("Assumed:"), `Assumed bar rendered (${domState.assumedText})`);
   ok(domState.secTitles.join(",") === "Danger signs,Answer,Check first,Steps,Do not", `clinical sections rendered as ordered cards (${domState.secTitles.join(", ")})`);
   ok(domState.secClasses.some(c => c.includes("maik-sec--danger")) && domState.secClasses.some(c => c.includes("maik-sec--donot")), "Danger signs and Do not cards carry distinct calm styling");
   ok(/source coverage/i.test(domState.gradeText) && !/correct|accurate|verified/i.test(domState.gradeText), `coverage grade rendered honestly (${domState.gradeText})`);
+  ok(domState.fuBtns.length === 3 && !domState.hasRawMarker, `3 follow-up chips rendered cleanly without marker leak (${domState.fuBtns.length})`);
+  ok(domState.fuBtns.every(f => f.h >= 44 - 0.1), `all 3 follow-up chips meet 44px touch target (${domState.fuBtns.map(f => Math.round(f.h)).join(",")}px)`);
   ok(domState.cites.length >= 1, `supported sentences have superscript numbers (${domState.cites.length})`);
   ok(domState.unsup.length >= 1 && domState.unsup.every(u => u === "not in the cited sources"), `unsupported sentences show quiet marker (${domState.unsup.length})`);
   ok(domState.bold.includes("artemether-lumefantrine"), "markdown bold formatting preserved inside section cards");
@@ -270,6 +297,13 @@ try {
   await call("Emulation.setDeviceMetricsOverride", { width: 375, height: 667, deviceScaleFactor: 2, mobile: true });
   await ev(`localStorage.setItem('smd_theme','dark'); document.body.classList.add('dark'); 1`);
   await sleep(250);
+  const darkFuState = await ev(`(() => {
+    const btn = document.querySelector('#maikBody .maik-proof-fu-btn');
+    const cs = btn ? getComputedStyle(btn) : null;
+    const r = btn ? btn.getBoundingClientRect() : null;
+    return { bg: cs ? cs.backgroundColor : '', color: cs ? cs.color : '', h: r ? r.height : 0, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+  })()`);
+  ok(darkFuState.h >= 44 && !darkFuState.overflow && darkFuState.bg !== "rgb(246, 248, 250)", `dark mode follow-up chips adapt cleanly at 375px (${darkFuState.bg}, ${Math.round(darkFuState.h)}px)`);
   await shot("dark-answer");
   await ev(`document.querySelector('#maikBody .maik-src-trigger').click(); 1`);
   await sleep(350);
@@ -291,14 +325,30 @@ try {
   await shot("dark-sheet");
   await ev(`SMD_MAIK_PROOF.closeSheet(); document.body.classList.remove('dark'); 1`);
 
-  // Copy stripping check (must exclude "not in the cited sources", coverage grade, and embedded JSON)
+  // Copy stripping check (must exclude "not in the cited sources", coverage grade, follow-up chips, and embedded JSON)
   const copyClean = await ev(`(() => {
     const host = document.querySelector('#maikBody .maik-b.ai:last-of-type');
     const cl = host.cloneNode(true);
-    cl.querySelectorAll('.maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-unsup,.maik-proof-data,.maik-proof-grade').forEach(x => x.remove());
+    cl.querySelectorAll('.maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu').forEach(x => x.remove());
     return cl.innerText.trim();
   })()`);
-  ok(!copyClean.includes("not in the cited sources") && !copyClean.includes("proofSources") && !copyClean.includes("source coverage"), "Copy strips unsupported markers, coverage grade, and proof JSON");
+  ok(!copyClean.includes("not in the cited sources") && !copyClean.includes("proofSources") && !copyClean.includes("source coverage") && !copyClean.includes("Follow-up questions"), "Copy strips unsupported markers, coverage grade, follow-up chips, and proof JSON");
+
+  // Tap first follow-up chip -> asks with current case context (pkg.history carries malaria turn, newTopic=false)
+  const reqsBeforeFu = explainRequests.length;
+  await ev(`document.querySelector('#maikBody .maik-proof-fu-btn').click(); 1`);
+  ok(await until(`document.querySelectorAll('#maikBody .maik-b.ai').length >= 2 && document.querySelectorAll('#maikBody .maik-b.ai')[1].querySelectorAll('.maik-proof-fu-btn').length === 3`, 15000), "tapping follow-up chip sends question and renders follow-up answer with fresh chips");
+  const fuState = await ev(`(() => {
+    const yous = Array.from(document.querySelectorAll('#maikBody .maik-b.you')).map(x => x.textContent.trim());
+    const b2 = document.querySelectorAll('#maikBody .maik-b.ai')[1];
+    const fus2 = b2 ? Array.from(b2.querySelectorAll('.maik-proof-fu-btn')).map(x => x.textContent.trim()) : [];
+    return { yous, hasPregText: b2 ? /avoid primaquine/i.test(b2.textContent) : false, fus2, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+  })()`);
+  const fuReq = explainRequests[reqsBeforeFu];
+  ok(fuState.yous.includes("What if the patient is pregnant?") && fuState.hasPregText, "tapped follow-up appears as clinician turn and receives tailored answer");
+  ok(fuReq && fuReq.history.length >= 1 && /malaria/i.test(fuReq.history[0].q) && !fuReq.newTopic, `follow-up request carries case context (history=${fuReq ? fuReq.history.length : 0}, newTopic=${fuReq ? fuReq.newTopic : '?'})`);
+  ok(fuState.fus2.length === 3 && !fuState.overflow, "follow-up answer renders 3 new chips with zero overflow");
+  await shot("light-followup");
 
   // Non-clinical conversational chat stays plain prose (no section cards, no Assumed bar, no coverage grade)
   await ev(`(() => {
@@ -329,8 +379,8 @@ try {
   await until(`!!document.querySelector('#maikSheet #maikQ')`, 10000);
   await ev(`(() => { const q=document.querySelector('#maikQ'); q.value='uncomplicated P. falciparum malaria in Odisha'; q.dispatchEvent(new Event('input',{bubbles:true})); document.querySelector('#maikSend').click(); })()`);
   ok(await until(`!!document.querySelector('#maikBody .maik-b.ai details.maik-src')`, 15000), "with ?maikproof=0, classic <details class='maik-src'> renders instead");
-  const offDom = await ev(`({ proofCites: document.querySelectorAll('.maik-proof-cite').length, unsup: document.querySelectorAll('.maik-unsup').length, triggers: document.querySelectorAll('[data-proof-open]').length, secs: document.querySelectorAll('.maik-sec').length, grades: document.querySelectorAll('.maik-proof-grade').length })`);
-  ok(offDom.proofCites === 0 && offDom.unsup === 0 && offDom.triggers === 0 && offDom.secs === 0 && offDom.grades === 0, "with ?maikproof=0, zero proof UI elements or section cards render");
+  const offDom = await ev(`({ proofCites: document.querySelectorAll('.maik-proof-cite').length, unsup: document.querySelectorAll('.maik-unsup').length, triggers: document.querySelectorAll('[data-proof-open]').length, secs: document.querySelectorAll('.maik-sec').length, grades: document.querySelectorAll('.maik-proof-grade').length, proofFus: document.querySelectorAll('.maik-proof-fu').length, rawLeak: (document.getElementById('maikBody')?.textContent || '').includes('@@FOLLOWUP') })`);
+  ok(offDom.proofCites === 0 && offDom.unsup === 0 && offDom.triggers === 0 && offDom.secs === 0 && offDom.grades === 0 && offDom.proofFus === 0 && !offDom.rawLeak, "with ?maikproof=0, zero proof UI elements, section cards, or Phase 3 chips render (and no @@FOLLOWUP leak)");
 } catch (e) {
   console.log("❌ harness error:", e && e.stack || e);
   failures++;
@@ -339,5 +389,5 @@ try {
   try { chrome.kill("SIGKILL"); } catch {}
   try { server.close(); } catch {}
 }
-console.log(failures ? `\n${failures} FAILED` : "\nALL PASS: MaiK Proof Phase 2 UI verified in light & dark modes");
+console.log(failures ? `\n${failures} FAILED` : "\nALL PASS: MaiK Proof Phase 3 UI verified in light & dark modes");
 process.exit(failures ? 1 : 0);

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const { buildSentenceProof, splitAnswerSentences, collectSources } = await import(new URL("../functions/_maik_proof.js", import.meta.url));
+const { buildSentenceProof, splitAnswerSentences, collectSources, extractFollowups, stripFollowups } = await import(new URL("../functions/_maik_proof.js", import.meta.url));
 const { onRequest } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url));
 const ProofFlags = require("../maik-proof-flags.js");
 const MaiKProof = require("../maik-proof.js");
@@ -350,4 +350,78 @@ test("Phase 2: parseClinicalStructure & renderStructuredHTML render calm cards, 
   const chatHtml = MaiKProof.renderStructuredHTML(chat, fakeMd);
   assert.ok(!chatHtml.includes("maik-sec"));
   assert.ok(!chatHtml.includes("maik-proof-assumed"));
+});
+
+test("Phase 3: extractFollowups, stripFollowups, and splitAnswerSentences handle @@FOLLOWUP cleanly", () => {
+  const md = [
+    "### Answer",
+    "In Odisha, treat uncomplicated P. falciparum malaria with artemether-lumefantrine BD for 3 days [1].",
+    "@@FOLLOWUP: 1. What if the patient is pregnant? | \"When to check a repeat blood smear?\" | What if G6PD deficient? | What if the patient is pregnant? | Fourth ignored@@",
+    "@@REFINE: pregnancy | weight | renal function@@"
+  ].join("\n");
+  const fus = extractFollowups(md);
+  assert.deepEqual(fus, [
+    "What if the patient is pregnant?",
+    "When to check a repeat blood smear?",
+    "What if G6PD deficient?"
+  ]);
+  const sents = splitAnswerSentences(md);
+  assert.equal(sents.length, 1);
+  assert.equal(sents[0], "In Odisha, treat uncomplicated P. falciparum malaria with artemether-lumefantrine BD for 3 days.");
+  assert.ok(!stripFollowups(md).includes("@@FOLLOWUP:"));
+});
+
+test("Phase 3: prompts instruct @@FOLLOWUP without exceeding +10% token budget and forbid it in tutor/tier2", async () => {
+  const { KNOWLEDGE_SYS, RAG_SYS, TUTOR_SYS } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url));
+  assert.ok(KNOWLEDGE_SYS.includes("@@FOLLOWUP:"), "KNOWLEDGE_SYS requests @@FOLLOWUP");
+  assert.ok(RAG_SYS.includes("@@FOLLOWUP:"), "RAG_SYS requests @@FOLLOWUP");
+  assert.ok(TUTOR_SYS.includes("@@FOLLOWUP:"), "TUTOR_SYS forbids @@FOLLOWUP");
+  // Phase 2 baseline for KNOWLEDGE_SYS was 7625 chars; +10% ceiling is 8387 (and Phase 1 was 8373)
+  assert.ok(KNOWLEDGE_SYS.length <= 7625 * 1.10, "KNOWLEDGE_SYS within +10% of Phase 2 (" + KNOWLEDGE_SYS.length + ")");
+  assert.ok(KNOWLEDGE_SYS.length <= 8373, "KNOWLEDGE_SYS <= Phase 1 baseline (" + KNOWLEDGE_SYS.length + ")");
+  const { sentPayload } = await callExplain({}, { package: MALARIA_PKG, tier: 2, priorLead: "Artemether-lumefantrine." });
+  const sys2 = sentPayload.systemInstruction.parts[0].text;
+  assert.match(sys2, /Do NOT write @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@/);
+});
+
+test("Phase 3: /explain JSON & SSE return followups in the same model call and MAIK_PROOF=0 omits them", async () => {
+  const ans = [
+    "In Odisha, give artemether-lumefantrine BD for 3 days [1].",
+    "@@FOLLOWUP: What if the patient is pregnant? | When to repeat blood smear? | Alternative if vomiting?@@"
+  ].join("\n");
+
+  const jRes = await callExplain({}, { package: MALARIA_PKG }, { answer: ans });
+  assert.equal(jRes.genCalls, 1, "no extra model call");
+  const j = JSON.parse(jRes.raw);
+  assert.deepEqual(j.followups, [
+    "What if the patient is pregnant?",
+    "When to repeat blood smear?",
+    "Alternative if vomiting?"
+  ]);
+
+  for (const extraEnv of [{}, { MAIK_LIVE_STREAM: "1" }]) {
+    const sRes = await callExplain(extraEnv, { package: MALARIA_PKG }, { stream: true, answer: ans });
+    assert.equal(sRes.genCalls, 1, "SSE uses single model call");
+    const events = sRes.raw.split("\n").filter((l) => l.startsWith("data:")).map((l) => JSON.parse(l.slice(5)));
+    const done = events.find((e) => e.done === true);
+    assert.deepEqual(done.followups, j.followups);
+  }
+
+  const offRes = await callExplain({ MAIK_PROOF: "0" }, { package: MALARIA_PKG }, { answer: ans });
+  const jOff = JSON.parse(offRes.raw);
+  assert.equal(jOff.followups, undefined);
+});
+
+test("Phase 3: client parseFollowups and renderFollowupsHTML render 3 safe case-aware chips", () => {
+  const md = "Give artemether-lumefantrine.\n@@FOLLOWUP: What if pregnant? | Repeat smear timing? | <script>bad</script> option?@@";
+  const parsed = MaiKProof.parseFollowups(md, null);
+  assert.equal(parsed.text, "Give artemether-lumefantrine.");
+  assert.equal(parsed.followups.length, 3);
+  const html = MaiKProof.renderFollowupsHTML(parsed.followups, { topic: "Plasmodium falciparum malaria", active: true });
+  assert.ok(html.includes('class="maik-proof-fu"'));
+  assert.ok(html.includes('data-maik-proof-fu="1"'));
+  assert.ok(html.includes('data-maik-fu-topic="Plasmodium falciparum malaria"'));
+  assert.ok(html.includes('data-maik-fu-active="1"'));
+  assert.ok(!html.includes("<script>bad</script>"), "escapes HTML in follow-up text");
+  assert.doesNotMatch(html, /[—–]/, "no em-dash or en-dash in follow-up markup");
 });

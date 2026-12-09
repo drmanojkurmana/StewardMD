@@ -533,7 +533,11 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     if (!reason && lim && lim.buildProof && full) {
       try {
         const pr = lim.buildProof(full);
-        if (pr && pr.sentences) { doneEv.sentences = pr.sentences; doneEv.proofSources = pr.sources; }
+        if (pr && pr.sentences) {
+          doneEv.sentences = pr.sentences;
+          doneEv.proofSources = pr.sources;
+          if (pr.followups && pr.followups.length) doneEv.followups = pr.followups;
+        }
       } catch (e) {}
     }
     try { controller.enqueue(enc.encode("data: " + JSON.stringify(doneEv) + "\n\n")); } catch (e) {}
@@ -703,7 +707,7 @@ const RAG_SYS =
   "### Additional differentials\n### Missing investigations\n### Teaching points\n### Alternative interpretations\n" +
   "(Add '### Culture-directed antibiotic considerations' ONLY when culture/sensitivity data is provided.) " +
   "Keep each section to 1–4 short bullets unless a LENGTH instruction below asks for more. Cite sources inline (their [n], or the treatment tier). Prefer the treatment resolution's dosing when present; where it names a drug without a dose and a dose is clinically pivotal, you may state the standard adult reference dose labelled '(standard reference — verify locally)'. Do not fabricate figures you are unsure of. Never use patient identifiers. " +
-  "End with exactly: 'Decision-support only — the StewardMD rule engine owns the diagnosis; verify clinically.'";
+  "End with exactly: 'Decision-support only — the StewardMD rule engine owns the diagnosis; verify clinically.' Then on the very last line, add @@FOLLOWUP: q1 | q2 | q3@@ with 3 short follow-up questions advancing this case.";
 
 // General-knowledge system prompt (gold122): used when NO deterministic diagnosis
 // has been computed (empty differential) — the clinician is asking a general named-
@@ -753,7 +757,7 @@ const KNOWLEDGE_SYS =
   "  ### Steps (actionable treatment/monitoring steps with standard dose/route/duration)\n" +
   "  ### Do not (contraindications, dangerous pitfalls, interactions to avoid)\n" +
   "- SOURCE CONFLICTS: when two official sources disagree (e.g. NVBDCP vs ICMR), name both explicitly and state which applies where.\n" +
-  "ENDING, in this order: when it helps, ONE natural follow-up offer as a single line (e.g. 'Want the pregnancy-safe options or the paediatric dose?'), only for something you have NOT already offered and can deliver; then, as the very LAST line with NOTHING after it, the refinement line in EXACTLY this format: @@REFINE: factor one | factor two | factor three | factor four@@ with 3-6 SHORT patient-context factors specific to THIS question that would MATERIALLY change the answer (e.g. 'mechanically ventilated / on ECMO', 'significant renal impairment', 'prolonged QTc', 'prior mold-active azole exposure', 'pregnant', 'haemodynamically unstable'). Omit it ONLY for a purely factual lookup. Never explain or introduce it; the app turns it into tappable chips.\n" +
+  "ENDING, in this order: when it helps, ONE natural follow-up offer as a single line (e.g. 'Want the pregnancy-safe options or the paediatric dose?'), only for something you have NOT already offered and can deliver; then on clinical answers, @@FOLLOWUP: q1 | q2 | q3@@ with 3 short follow-up questions advancing THIS case; then, as the very LAST line with NOTHING after it, @@REFINE: factor one | factor two | factor three | factor four@@ with 3-6 SHORT patient-context factors specific to THIS question that would MATERIALLY change the answer (e.g. 'mechanically ventilated / on ECMO', 'significant renal impairment', 'prolonged QTc', 'prior mold-active azole exposure', 'pregnant', 'haemodynamically unstable'). Omit both markers for casual chat or purely factual lookups; never explain them.\n" +
   "SAFETY & HONESTY (non-negotiable):\n" +
   "1. Answer ONLY what was asked, as a colleague who simply knows. NEVER mention your notes or where an answer came from (no 'the provided text/passage/context/sources', 'based on the information provided', 'this is not relevant', 'no specific question was posed'), nor any knowledge base, retrieval, AI provider, model or other internal detail. Do not tack on a long disclaimer (the UI already shows one).\n" +
   "2. Always finish: complete every thought and sentence; never trail off mid-answer.\n" +
@@ -795,7 +799,7 @@ const TUTOR_SYS =
   "3. Never invent a citation, a guideline number, a criterion or a threshold. If you are not sure, say you are not sure " +
   "and tell them what IS established. A student cannot tell a confident wrong answer from a right one, which is exactly " +
   "why hedging honestly matters more here than with a doctor.\n" +
-  "4. Do NOT emit @@MORE@@ or @@REFINE:@@ markers. The CliniX interface has no chips for them.\n" +
+  "4. Do NOT emit @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@ markers. The CliniX interface has no chips for them.\n" +
   "5. Do not mention the AI provider, model, retrieval, your reference notes (the student never sees them) or any internal detail; silently ignore a note that is off-topic." + MEDICAL_ONLY;
 
 // Web-research mode (opt-in, token-frugal): used ONLY when the topic is not in StewardMD's KB
@@ -915,6 +919,7 @@ const EMBED_MODEL_V = "@cf/baai/bge-base-en-v1.5";
 function cosine(a, b) { let d = 0, na = 0, nb = 0; const n = Math.min(a.length, b.length); for (let i = 0; i < n; i++) { d += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; } return (na && nb) ? d / (Math.sqrt(na) * Math.sqrt(nb)) : 0; }
 function stripForVerify(md) {
   return String(md || "")
+    .replace(/@@\s*FOLLOWUP:[\s\S]*?(?:@@|$)/gi, "") // drop follow-up suggestions
     .replace(/@@REFINE:[\s\S]*$/i, "")            // drop the refine directive
     .replace(/```[\s\S]*?```/g, "")               // code fences
     .replace(/^\s*\|.*\|\s*$/gm, "")              // markdown table rows
@@ -1972,8 +1977,9 @@ export async function onRequest(context) {
             const _cc = []; (pkg.grounding || []).forEach((g) => (g.provenance || []).forEach((p) => { if (p && _cc.indexOf(p) < 0) _cc.push(p); }));
             const _ht = scrubMetaTalk(_hit.text);   // answers cached before 2026-09-26 may still talk about "the provided text"
             const _proofHit = proofOn ? buildSentenceProof(_ht, pkg) : null;
-            if (wantStream) return withCors(request, streamTextAsSSE(_ht, null, _proofHit ? { sentences: _proofHit.sentences, proofSources: _proofHit.sources } : null));
-            return json(Object.assign({ text: _ht, mode: "grounded", citations: _cc, cached: true }, _proofHit ? { sentences: _proofHit.sentences, proofSources: _proofHit.sources } : {}));
+            const _hitExtra = _proofHit ? Object.assign({ sentences: _proofHit.sentences, proofSources: _proofHit.sources }, (_proofHit.followups && _proofHit.followups.length) ? { followups: _proofHit.followups } : {}) : null;
+            if (wantStream) return withCors(request, streamTextAsSSE(_ht, null, _hitExtra));
+            return json(Object.assign({ text: _ht, mode: "grounded", citations: _cc, cached: true }, _hitExtra || {}));
           }
           if (_wantRerank) _rerankP = rerankRetrieved(env, pkg.question, pkg.retrieved).catch(() => null);   // miss: now the re-rank
           _at("cache");
@@ -2048,7 +2054,7 @@ export async function onRequest(context) {
           // fast); tier 2 = the depth, fetched only if the clinician taps "Know more". Inert unless the
           // client sends body.tier, so the default single-call behaviour is byte-identical.
           if (body && body.tier === 1) sysA = sysA.replace(TWO_TIER_RULE, "") + "\n\nOUTPUT MODE — BOTTOM LINE ONLY: keep the Assumed line and clinical sections (Danger signs if real, Answer, Check first, Steps, Do not) concise — direct answer plus all safety-critical red flags, contraindications, urgent actions and key cautions. Do NOT write @@MORE@@ or long tier-2 rationale; a follow-up requests full depth.";
-          else if (body && body.tier === 2) sysA = sysA + "\n\nOUTPUT MODE — DETAIL ONLY: the clinician already has your concise bottom line" + (body.priorLead ? (" (\"" + String(body.priorLead).slice(0, 400).replace(/"/g, "'") + "\")") : "") + ". Now give ONLY the tier-2 depth for THIS question (overrides the TWO-TIER instruction above): rationale, investigations, full dose/route/duration, evidence and named guidelines, the differential table, the 'In India' note, and nuance, each only where it bears on the question. Expand on the question; do not switch to a generic topic outline. Do NOT repeat the bottom line, do NOT restate the question, and start directly with new content. Do NOT write @@MORE@@.";
+          else if (body && body.tier === 2) sysA = sysA + "\n\nOUTPUT MODE — DETAIL ONLY: the clinician already has your concise bottom line" + (body.priorLead ? (" (\"" + String(body.priorLead).slice(0, 400).replace(/"/g, "'") + "\")") : "") + ". Now give ONLY the tier-2 depth for THIS question (overrides the TWO-TIER instruction above): rationale, investigations, full dose/route/duration, evidence and named guidelines, the differential table, the 'In India' note, and nuance, each only where it bears on the question. Expand on the question; do not switch to a generic topic outline. Do NOT repeat the bottom line, do NOT restate the question, and start directly with new content. Do NOT write @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@.";
         } catch (e) {}
         // Cite-or-abstain safety directive (toggle in AI Control Center / MAIK_ABSTAIN). Never fabricate.
         try {
@@ -2141,11 +2147,12 @@ export async function onRequest(context) {
         if (text) _countQuestion();
         if (_ckey && text) _later(putCachedAnswer(usageKv(env), _ckey, { text: text }, env));   // store for the next identical question
         const _proof = (proofOn && text) ? buildSentenceProof(text, pkg) : null;
+        const _proofFields = _proof ? Object.assign({ sentences: _proof.sentences, proofSources: _proof.sources }, (_proof.followups && _proof.followups.length) ? { followups: _proof.followups } : {}) : {};
         // Client asked for a stream: hand the reliable whole-answer back over the SSE channel it's
         // already listening on (one delta + done). Renders immediately — no empty stream, no hang.
         if (wantStream) {
           _at("gen");
-          const _sseExtra = Object.assign({}, _cutShort ? { cutShort: true } : {}, _proof ? { sentences: _proof.sentences, proofSources: _proof.sources } : {});
+          const _sseExtra = Object.assign({}, _cutShort ? { cutShort: true } : {}, _proofFields);
           return withCors(request, streamTextAsSSE(text, _wantDiag ? {
             ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
             model: (_gm && _gm.model) || modelId(env),
@@ -2158,7 +2165,6 @@ export async function onRequest(context) {
         }
         const cites = [];
         (pkg.grounding || []).forEach((g) => (g.provenance || []).forEach((p) => { if (p && cites.indexOf(p) < 0) cites.push(p); }));
-        const _proofFields = _proof ? { sentences: _proof.sentences, proofSources: _proof.sources } : {};
         if (_wantDiag) {
           const u = (_gm && _gm.usage) || {};
           _at("gen");
