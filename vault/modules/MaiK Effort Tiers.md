@@ -9,7 +9,7 @@ Three effort levels for MaiK Cloud answers, matched to real model cost and subsc
 
 ## Tiers and models
 - Single tier-to-model map in `functions/_maik_tiers.js` (`TIER_MODELS`, one-line change per tier).
-- **Low** (`brief` / `short`): Runware `openai:gpt@6-luna` ($0.10 in / $0.50 out per 1M tokens -> `0.0096` / `0.048` INR per 1k at Rs 96/USD). Falls back to Vertex -> Developer on `gemini-3.1-flash-lite` if Runware fails.
+- **Low** (`brief`): Runware `google:gemma@4-31b` (Gemma 4 31B, $0.102 / $0.297 per 1M). Was Luna until 2026-12-10 (owner).
 - **Medium** (`normal` / `concise`, default): Runware `deepseek:v4@flash` (DeepSeek V4 Flash 0731, $0.076 / $0.153 per 1M), non-thinking, 20 s first-token guard falls back to cheapest Gemini. Owner choice 2026-12-10 after the 30-question model test.
 - **High** (`detailed` / `long`): Runware `deepseek:v4.1@flash-1017` (DeepSeek V4.1 Flash, $0.15 / $0.60 per 1M). Was `gemini-3.8-flash` until 2026-12-10. All three tiers answer from the same retrieved KB package (RAG is built before the tier picks a model).
 

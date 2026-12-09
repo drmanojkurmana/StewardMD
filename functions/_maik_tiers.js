@@ -16,7 +16,6 @@
 import { entitlementState, isOwnerClaims, verifyRequired } from "./_entitlement.js";
 import { effectiveTierFor } from "./_entitlements.js";
 import { cheapestGeminiModel, envModel } from "./_ai_usage.js";
-import { RUNWARE_DEFAULT_MODEL } from "./_runware.js";
 import { istDay } from "./_counters.js";
 
 export const EFFORT_TIERS = ["low", "medium", "high"];
@@ -25,11 +24,12 @@ export const MEDIUM_FIRST_TOKEN_MS_DEFAULT = 20000;
 // Owner 2026-12-10 after the 30-question model test: all three tiers on Runware, all grounded in our KB (RAG).
 export const RUNWARE_MEDIUM_MODEL = "deepseek:v4@flash";          // DeepSeek V4 Flash 0731, $0.076 / $0.153 per 1M
 export const RUNWARE_HIGH_MODEL = "deepseek:v4.1@flash-1017";     // DeepSeek V4.1 Flash 1017, $0.15 / $0.60 per 1M
+export const RUNWARE_LOW_MODEL = "google:gemma@4-31b";            // Gemma 4 31B, $0.102 / $0.297 per 1M (owner 2026-12-10, was Luna)
 
 // Single tier-to-model map: change any tier's default model in one line here.
 // Each value is a model id string or a `(now) => modelId` resolver.
 export const TIER_MODELS = {
-  low: RUNWARE_DEFAULT_MODEL,
+  low: RUNWARE_LOW_MODEL,
   medium: RUNWARE_MEDIUM_MODEL,
   high: RUNWARE_HIGH_MODEL,
 };

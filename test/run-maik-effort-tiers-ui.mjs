@@ -100,7 +100,7 @@ const server = http.createServer((req, res) => {
       const tierInfo = {
         requested: reqEff,
         actual,
-        model: actual === 'low' ? 'openai:gpt@6-luna' : actual === 'high' ? 'deepseek:v4.1@flash-1017' : 'deepseek:v4@flash',
+        model: actual === 'low' ? 'google:gemma@4-31b' : actual === 'high' ? 'deepseek:v4.1@flash-1017' : 'deepseek:v4@flash',
         downgraded,
         reason,
         note,
