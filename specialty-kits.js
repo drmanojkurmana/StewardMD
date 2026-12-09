@@ -23,7 +23,7 @@
 (function (root) {
   "use strict";
   var G = root, D = root.document;
-  var KITS_V = "4bdeadeeb67e";
+  var KITS_V = "6a6f86f0c9ed";
   var GROWTH_V = "3f0c86f21010";
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -356,21 +356,26 @@
   function pad2(n) { return ("0" + n).slice(-2); }
   function nowLocal() { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + "T" + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
 
-  // Local anaesthetic maximum dose: min(mg/kg x weight, ceiling); volume from the % strength (1% = 10 mg/mL).
-  function laDrug(t) { var d = DATA("la-doses"); return d ? (d.drugs.filter(function (x) { return x.label === t.drug; })[0] || null) : null; }
-  // Williams and Walker 2014 (and the BNF) dose on ideal body weight, counting nobody above 70 kg. Without this
-  // cap the preparations that have no mg ceiling (with adrenaline, ropivacaine) would grow without limit.
-  var LA_WEIGHT_CAP = 70;
+  function laShared() { return G.SMD_LA_DOSES || (typeof require === "function" ? require("./la-doses.js") : null); }
+  function laTable() { return DATA("la-doses") || (laShared() && laShared().table) || null; }
+  // Local anaesthetic maximum dose: min(mg/kg x dosing weight, ceiling); volume from % strength (1% = 10 mg/mL).
+  function laDrug(t) { var d = laTable(); return d ? (d.drugs.filter(function (x) { return x.label === t.drug; })[0] || null) : null; }
   function laCalc(t) {
+    var d = laTable(), sh = laShared();
+    if (!d) return null;
+    if (sh && typeof sh.calcForTable === "function") {
+      return sh.calcForTable(d, { drug: t.drug, withAdrenaline: t.adr === "With adrenaline", weight: t.weight, strengthPct: t.strength, strictStrength: true });
+    }
     var drug = laDrug(t), w0 = num(t.weight); if (!drug || w0 == null || w0 <= 0) return null;
     var withA = t.adr === "With adrenaline" && !!drug.withAdrenaline, p = withA ? drug.withAdrenaline : drug.plain; if (!p) return null;
-    var w = Math.min(w0, LA_WEIGHT_CAP), byWt = p.mgPerKg != null ? p.mgPerKg * w : null;
+    var capKg = d.weightRule && d.weightRule.weightCapKg != null ? Number(d.weightRule.weightCapKg) : null;
+    var w = (capKg != null && capKg > 0 && w0 > capKg) ? capKg : w0, byWt = p.mgPerKg != null ? p.mgPerKg * w : null;
     var mg = byWt == null ? p.maxMg : (p.maxMg != null ? Math.min(byWt, p.maxMg) : byWt); if (mg == null) return null;
     var pct = num(String(t.strength || "").replace("%", "")); if (pct != null && (drug.strengths || []).indexOf(pct) < 0) pct = null;
-    return { drug: drug, withA: withA, p: p, w: w, wCapped: w0 > LA_WEIGHT_CAP, mg: Math.round(mg * 10) / 10, capped: byWt != null && p.maxMg != null && byWt > p.maxMg, pct: pct, ml: pct ? Math.round(mg / (pct * 10) * 10) / 10 : null };
+    return { drug: drug, withA: withA, p: p, w: w, wCapped: capKg != null && capKg > 0 && w0 > capKg, weightCapKg: capKg, mg: Math.round(mg * 10) / 10, capped: byWt != null && p.maxMg != null && byWt > p.maxMg, pct: pct, ml: pct ? Math.round(mg / (pct * 10) * 10) / 10 : null };
   }
-  // A drug or preparation from another source than the file's first (e.g. levobupivacaine) names it in "ref".
-  function laSrc(r, d) { return (r.p && r.p.ref) || r.drug.ref || srcName(d); }
+  // A drug or preparation from another source than the file's first names it in "ref".
+  function laSrc(r, d) { return (r && r.source) || (r && r.p && r.p.ref) || (r && r.drug && r.drug.ref) || srcName(d); }
 
   // Burns: Lund and Browder chart (region % by age column) x fraction burnt; Parkland 4 mL x kg x %TBSA.
   var FRAC = { "1/4": 0.25, "1/2": 0.5, "3/4": 0.75, "All": 1 };
@@ -946,25 +951,25 @@
       title: "Local anaesthetic maximum dose", icon: "vaccines", reform: ["drug"],
       kw: "local anaesthetic anesthetic lignocaine lidocaine bupivacaine levobupivacaine ropivacaine prilocaine maximum safe dose toxic LAST lipid emulsion",
       form: function (t) {
-        var d = DATA("la-doses"); if (!d) return '<p class="kit-muted">Reference data not loaded.</p>';
+        var d = laTable(); if (!d) return '<p class="kit-muted">Reference data not loaded.</p>';
         var cur = laDrug(t);
         return '<div class="kit-grid">' +
-          fieldHtml({ id: "weight", label: "Ideal body weight", type: "number", unit: "kg", hint: "Doses count nobody above 70 kg." }, t.weight, "la") +
+          fieldHtml({ id: "weight", label: "Lean (ideal) body weight", type: "number", unit: "kg", hint: "Use lean weight in obesity; capped at absolute mg limit." }, t.weight, "la") +
           fieldHtml({ id: "drug", label: "Drug", type: "select", opts: d.drugs.map(function (x) { return x.label; }) }, t.drug, "la") +
           fieldHtml({ id: "adr", label: "Preparation", type: "select", opts: cur && cur.withAdrenaline ? ["Plain", "With adrenaline"] : ["Plain"] }, t.adr, "la") +
           fieldHtml({ id: "strength", label: "Strength", type: "select", opts: ((cur && cur.strengths) || []).map(function (x) { return x + "%"; }) }, t.strength, "la") + "</div>";
       },
       out: function (t) {
-        var r = laCalc(t), d = DATA("la-doses");
+        var r = laCalc(t), d = laTable();
         if (!r) return '<p class="kit-muted">Enter the weight and choose the drug.</p>';
         var basis = (r.p.mgPerKg != null ? r.p.mgPerKg + " mg/kg" : "") + (r.p.maxMg != null ? (r.p.mgPerKg != null ? ", not more than " : "at most ") + r.p.maxMg + " mg" : "");
         return '<div class="kit-result"><div><span>Maximum dose</span><strong>' + esc(r.mg) + ' mg</strong><small>' + esc(r.drug.label + (r.withA ? " with adrenaline" : ", plain")) + "</small></div>" +
           (r.ml != null ? "<div><span>Volume</span><strong>" + esc(r.ml) + " mL</strong><small>of " + esc(r.pct) + "% (" + esc(r.pct * 10) + " mg/mL)</small></div>" : "") + "</div>" +
-          '<p class="kit-muted">' + esc(basis) + (r.capped ? ": the weight-based dose is above the ceiling, so the ceiling applies" : "") + (r.wCapped ? ". Worked out for 70 kg, the most the source counts" : "") + ". Source: " + esc(laSrc(r, d)) + ".</p>" + notes(d.notes);
+          '<p class="kit-muted">' + esc(basis) + (r.capped ? ": the weight-based dose is above the ceiling, so the ceiling applies" : "") + (r.wCapped && r.weightCapKg ? ". Worked out for " + r.weightCapKg + " kg, the most the source counts" : "") + ". Source: " + esc(laSrc(r, d)) + ".</p>" + notes(d && d.notes);
       },
       text: function (t) {
         var r = laCalc(t); if (!r) return "";
-        return "Local anaesthetic maximum dose (" + laSrc(r, DATA("la-doses")) + "): " + r.drug.label + (r.withA ? " with adrenaline" : " plain") + ", dosing weight " + r.w + " kg" + (r.wCapped ? " (capped at 70)" : "") + ": " + r.mg + " mg" +
+        return "Local anaesthetic maximum dose (" + laSrc(r, laTable()) + "): " + r.drug.label + (r.withA ? " with adrenaline" : " plain") + ", dosing weight " + r.w + " kg" + (r.wCapped && r.weightCapKg ? " (capped at " + r.weightCapKg + ")" : "") + ": " + r.mg + " mg" +
           (r.ml != null ? " = " + r.ml + " mL of " + r.pct + "%" : "") + ".";
       },
       target: "management_plan"
