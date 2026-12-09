@@ -3,7 +3,7 @@
  *
  * kinds: welcome, upsell, verified, reminder, failed, pro, otp, reset, temp, alert,
  *        prep-paid, prep-store, prep-admin, prep-coupon (PrepNucleus Pro confirmation),
- *        promo:<edition> (maik | bedside | imaging | reason | prescribe | practice | annual)
+ *        promo:<edition> (maik | bedside | reason | prescribe | practice | annual)
  *
  * Auth: owner Google login OR X-Admin-Token (ownerOK). The GET renders with sendBranded stubbed, so
  * nothing is sent; the POST goes through Resend. Supersedes /api/email-test for previews.

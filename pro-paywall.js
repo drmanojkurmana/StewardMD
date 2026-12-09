@@ -105,12 +105,11 @@
   };
   var TIER_BLURB = {
     student: "Full MaiK AI · voice dictation · every CliniX system",
-    coresident: "2 accounts · shared AI pool · 4 imaging/day each",
-    pro: "Imaging AI · Patient Summary · Research · Lab Watch · Ultra voice",
+    coresident: "2 accounts · shared AI pool",
+    pro: "Patient Summary · Research · Lab Watch · Ultra voice",
     physician: "Your clinic (own Drive) · FollowCare · MaiK Voice Scribe · unlimited billing",
-    // "in beta" is not marketing softener, it is the honest status: these four models are clinically
-    // unvalidated (docs/fundx/VALIDATION-PROGRAM.md). Do not drop it from this line.
-    physicianpro: "Cloud clinic (we host) · more AI · OncoTree + ONCQIS included · Early access to ThoreX, KardiQ X, SknX and FundX imaging AI, in beta",
+    // Imaging AI modules (ThoreX, KardiQ X AI, SknX, FundX) stay out of plan copy until validated.
+    physicianpro: "Cloud clinic (we host) · more AI · OncoTree + ONCQIS included",
   };
   var TIER_IAP = { student: "trainee", coresident: "coresident", pro: "pro", physician: "physician", physicianpro: "physicianpro" };
   function iosNativeIap() { return plat() === "ios" && window.SMD_IAP && typeof SMD_IAP.purchase === "function"; }
@@ -154,9 +153,9 @@
   var TIER_HERO = {
     student:      { h: "Make residency the easy part.", grid: "YOUR LEARNING STREAK", ben: [["microbe", "Antibiotic<br>decisions"], ["pills", "Learn<br>drugs"], ["antibiogram", "Local<br>antibiogram"]] },
     coresident:   { h: "Make residency the easy part, together.", grid: "YOUR LEARNING STREAK", ben: [["microbe", "Antibiotic<br>decisions"], ["pills", "Learn<br>drugs"], ["antibiogram", "Local<br>antibiogram"]] },
-    pro:          { h: "The right antibiotic, at the bedside.", grid: "BEDSIDE DECISIONS", ben: [["microbe", "Antibiotic<br>decisions"], ["antibiogram", "Local<br>antibiogram"], ["xray", "Imaging<br>AI"]] },
+    pro:          { h: "The right antibiotic, at the bedside.", grid: "BEDSIDE DECISIONS", ben: [["microbe", "Antibiotic<br>decisions"], ["antibiogram", "Local<br>antibiogram"], ["bell", "Lab Watch<br>alerts"]] },
     physician:    { h: "MaiK writes your notes while you see patients.", grid: "NOTES MAIK DRAFTED", ben: [["mic", "Voice<br>scribe"], ["rounds", "Smart OPD<br>queue"], ["bell", "FollowCare<br>recalls"]] },
-    physicianpro: { h: "Your whole clinic, hosted for you.", grid: "CLINIC DAYS, IN THE CLOUD", ben: [["cloud", "Cloud<br>clinic"], ["device", "Every<br>device"], ["xray", "Imaging AI<br>(beta)"]] },
+    physicianpro: { h: "Your whole clinic, hosted for you.", grid: "CLINIC DAYS, IN THE CLOUD", ben: [["cloud", "Cloud<br>clinic"], ["device", "Every<br>device"], ["ribbon", "OncoTree +<br>ONCQIS"]] },
   };
   function heroOf(id) { return TIER_HERO[id] || TIER_HERO.physician; }
   /* The habit, drawn: 20 weeks x 6 days, each square one day of use, brighter = more, getting

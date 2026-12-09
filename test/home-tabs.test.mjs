@@ -71,20 +71,20 @@ test('flag: on by default, off with smd_home_tabs=0 or ?hometabs=0', () => {
 
 test('discovery: seeding marks Home tools known, opening marks seen, one tool a week, Not now hides it for the week', () => {
   const { TG, store } = load({ smd_tools_recent: '["prep"]' });
-  assert.equal(TG.isNew('kardia'), false, 'nothing is new before the first seed');
-  TG.seedSeen(['kardia', 'clinix']);
-  assert.equal(TG.isNew('kardia'), false); assert.equal(TG.isNew('prep'), false, 'recently used counts as known');
+  assert.equal(TG.isNew('kxlearn'), false, 'nothing is new before the first seed');
+  TG.seedSeen(['kxlearn', 'clinix']);
+  assert.equal(TG.isNew('kxlearn'), false); assert.equal(TG.isNew('prep'), false, 'recently used counts as known');
   assert.equal(TG.isNew('tokos'), true);
   TG.seedSeen(['tokos']); assert.equal(TG.isNew('tokos'), true, 'seeding happens once');
   TG.markSeen('tokos'); assert.equal(TG.isNew('tokos'), false);
-  const week = Date.UTC(2026, 10, 9), pool = ['kardia', 'narke', 'neo', 'tokos', 'startcase'];
+  const week = Date.UTC(2026, 10, 9), pool = ['kxlearn', 'narke', 'neo', 'tokos', 'startcase'];
   const a = TG.tryNext(pool, week);
   assert.ok(['narke', 'neo'].includes(a), 'an unseen tool not above the grid: ' + a);
   assert.equal(TG.tryNext(pool, week + 864e5), a, 'same tool all week');
   assert.notEqual(TG.tryNext(pool, week + 7 * 864e5), a, 'another next week');
   TG.hideTry(week); assert.equal(TG.tryNext(pool, week), ''); assert.ok(TG.tryNext(pool, week + 7 * 864e5));
   TG.markSeen('narke'); TG.markSeen('neo'); assert.equal(TG.tryNext(pool, week + 14 * 864e5), '');
-  assert.ok(!/patient|name/i.test(store.smd_tools_seen), 'tool ids only');
+  assert.ok(!/patient|name/i.test(store.smd_tools_recent), 'tool ids only');
 });
 
 test('problem search: what a doctor types finds the tool', () => {

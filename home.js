@@ -1165,13 +1165,15 @@
       modHold("NARKE");
       if (window.NARKE && NARKE.open) NARKE.open(); else toast("Anaesthetica loading…");
     },
-    // Kardia (Echo and ECG learning on the specialty engine), the same quiet no-op as Tokós/Narkē
-    // when its flag is off: the Home tile hides and every entry refuses silently.
+    // Old Kardia entry points redirect into KardiQ X; deep links and explicit tab opens keep working.
     kardia: function (opts) {
-      var t = HOME_TOOLS.filter(function (x) { return x.act === "kardia"; })[0];
-      if (!t || !homeToolEligible(t)) return;
-      modHold("KARDIA");
-      if (window.KARDIA && KARDIA.open) KARDIA.open(opts); else toast("Kardia loading…");
+      if (opts && (opts.deep || opts.tab)) {
+        modHold("KARDIA");
+        if (window.KARDIA && KARDIA.open) KARDIA.open(opts); else toast("KardiQ X loading…");
+        return;
+      }
+      if (expTileOn("smd_kardiox", "kardiox", "KARDIOX")) { ACT.kardiox(); return; }
+      ACT.kxlearn();
     },
     oncohome: function () { if (window.SMD_ONCOHOME && SMD_ONCOHOME.open) SMD_ONCOHOME.open(); else toast("ONCQIS loading…"); },
     oncotree: function () { if (window.SMD_ONCOTREE && SMD_ONCOTREE.open) SMD_ONCOTREE.open(); else toast("OncoTree loading…"); },
@@ -2195,14 +2197,6 @@
       return earlyAccessTier();
     } catch (e) { return false; }
   }
-  // Kardia (kardia.js on the specialty engine): ON for everyone (owner 2026-10-26). kardia-flags.js loads only when
-  // Kardia opens, so this fallback must match its default: on unless ?kardia=0 or localStorage smd_kardia = "0".
-  function kardiaOn() {
-    try {
-      if (window.SMD_KARDIA_FLAGS && SMD_KARDIA_FLAGS.bool) return !!SMD_KARDIA_FLAGS.bool("smd_kardia");
-    } catch (e) {}
-    try { var q = (location.search.match(/[?&]kardia=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); return localStorage.getItem("smd_kardia") !== "0"; } catch (e) { return true; }
-  }
   // ---- Home "Clinical tools" registry (data-driven so users can customise the grid) ----------
   // eligible(): flag/entitlement gate — a locked/off tool never shows and never appears in Customize.
   // defOn: shown by default; users show/hide via the "Add Tool" -> Customize sheet (saved on device,
@@ -2224,21 +2218,18 @@
   var HOME_TOOLS = [
     { act: "retinalscan", ic: "visibility", tt: "FundX AI", sub: "AI reads a retina photo", feat: true, beta: true, anim: "eye",
       eligible: function () { return expTileOn("smd_fundx", "fundx", null); } },
-    // Kardia (WP8) replaces the KardiQ X tile while smd_kardia is on; with the flag off the
-    // KardiQ X tile reads exactly as before (kardiaOn() is false, so this changes nothing).
-    { act: "kardia", ic: "cardiology", tt: "Kardia", sub: "Learn echo and ECG", feat: true,
-      eligible: function () { return kardiaOn(); } },
-    { act: "kardiox", ic: "cardiology", tt: "KardiQ X AI", sub: "AI reads an ECG", feat: true, beta: true, anim: "ecg",
-      eligible: function () { return expTileOn("smd_kardiox", "kardiox", "KARDIOX") && !kardiaOn(); } },
+    // One KardiQ X tile on Home (owner 2026-12-09): Kardia learning (echo lessons, cases, ProbeLab, AngioLAB,
+    // MCQs) lives inside KardiQ X Learn, so there is no separate Kardia Home tile.
+    { act: "kardiox", ic: "cardiology", tt: "KardiQ X", sub: "AI ECG, echo, cases & labs", feat: true, beta: true, anim: "ecg",
+      eligible: function () { return expTileOn("smd_kardiox", "kardiox", "KARDIOX"); } },
     { act: "thorex", ic: "pulmonology", tt: "ThoreX AI", sub: "AI reads a chest X-ray", feat: true, beta: true, anim: "cxr",
       eligible: function () { return expTileOn("smd_thorex", "thorex", "THOREX"); } },
     { act: "sknx", ic: "dermatology", tt: "SknX AI", sub: "AI checks a skin lesion", feat: true, beta: true, anim: "derm",
       eligible: function () { return expTileOn("smd_sknx", "sknx", "SKNX"); } },
-    // Learn ECG (KardiQ X atlas + quiz, no AI). Open to every user without the AI access code (audit
-    // finding 11, owner decision 2026-09-26). eligible() reads the kill switch directly because
-    // home.js loads before kardiox-flags.js: ?kxlearn=0 or localStorage smd_kardiox_learn=0 hides it.
-    { act: "kxlearn", ic: "ecg_heart", tt: "Learn ECG", sub: "Read ECGs, then quiz",
-      eligible: function () { try { var q = (location.search.match(/[?&]kxlearn=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); return localStorage.getItem("smd_kardiox_learn") !== "0"; } catch (e) { return true; } } },
+    // KardiQ X Learn (ECG atlas, echo lessons, cases, ProbeLab/AngioLAB, MCQs; no AI). Open to every user
+    // without the AI access code. Hidden when the AI-enabled KardiQ X tile above is visible.
+    { act: "kxlearn", ic: "cardiology", tt: "KardiQ X", sub: "ECG, echo, cases & labs", feat: true,
+      eligible: function () { if (expTileOn("smd_kardiox", "kardiox", "KARDIOX")) return false; try { var q = (location.search.match(/[?&]kxlearn=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); return localStorage.getItem("smd_kardiox_learn") !== "0"; } catch (e) { return true; } } },
     { act: "clinix", ic: "school", anim: "clinix", tt: "CliniX", sub: "Exam skills, step by step", feat: true,
       eligible: function () { try { if (window.CLINIX && CLINIX.isOn) return CLINIX.isOn(); var q = (location.search.match(/[?&]clinix=([^&]+)/) || [])[1]; return q != null ? (q === "1" || q === "on" || q === "true") : (localStorage.getItem("smd_clinix") !== "0"); } catch (e) { return true; } } },
     // SURGX (SURGˣ) — Surgical Intelligence. eligible() reads localStorage DIRECTLY rather than
