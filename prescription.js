@@ -140,6 +140,7 @@
       ".rx-exp,.rx-sign-sheet{border-radius:20px 20px 0 0}.rx-bp-h{display:flex;align-items:center;justify-content:space-between;font:800 15px var(--hfont);color:var(--hink)}.rx-bp-x{border:0;background:#f1f5f9;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--hmut)}.rx-bp-sub{font:600 10.5px var(--hfont);color:var(--hmut);text-transform:uppercase;letter-spacing:.05em;margin:2px 0 8px}" +
       ".rx-exp-primary-btn{width:100%;padding:13px 18px!important;font-size:14px!important;justify-content:center!important;gap:10px!important;border-radius:12px!important;box-shadow:0 4px 14px rgba(14,110,99,.32)!important}" +
       ".rx-exp-sec-btn{width:100%;padding:11px 16px!important;font-size:13px!important;justify-content:center!important;gap:8px!important;border-radius:12px!important;background:#f8fafc!important;border:1px solid #cbd5e1!important;color:#334155!important}" +
+      "#rxWa,#rxExpWa{min-height:44px}" +
       ".rx-exp-sec-btn:hover{background:#f1f5f9!important;color:#0f172a!important}" +
       ".rx-mono-btn{background:#f0fdf4;border:1px solid #bbf7d0;color:#0e6e63;font:600 9.5px -apple-system,sans-serif;padding:2px 7px;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;gap:3px;transition:all .15s ease}" +
       ".rx-mono-btn:hover{background:#dcfce7;border-color:#86efac;color:#065f46}" +
@@ -2511,6 +2512,7 @@
           '<button class="rx-btn rx-add" id="rxAdd">+ Drug</button>' +
           '<button class="rx-btn rx-mic" id="rxMic" title="Dictate a drug">' + rxIco("mic") + ' Dictate</button>' +
           (rxcOn() ? '<button class="rx-btn rx-rxc" id="rxcOpen" title="Same prescription, smarter price">RxChoice™</button>' : "") +
+          (waShareOn() ? '<button class="rx-btn rx-add" id="rxWa" title="Send on WhatsApp">' + rxIco("share") + ' WhatsApp</button>' : "") +
         '</div>' +
         '<button class="rx-btn rx-print rx-hero-export" id="rxExport" title="Save and export verified prescription">' + rxIco("print") + ' Save &amp; Export PDF</button>' +
       '</div>';
@@ -2536,6 +2538,13 @@
       refreshSafety();
     });
     sheet.querySelector("#rxExport").addEventListener("click", function () { try { signAndExport(topic, regNo); } catch (e) {} });
+    var _waBtn = sheet.querySelector("#rxWa");
+    if (_waBtn) _waBtn.addEventListener("click", function () {
+      var hasRxChoice = !!(sheet && sheet._rxChoice && sheet._rxChoice._allResults && sheet._rxChoice._allResults.length);
+      var existing = getSign();
+      if (existing) openRxWaConfirm(topic, regNo, existing, { includeRxChoice: hasRxChoice, includeSafety: true });
+      else openSignPad(function (sig) { openRxWaConfirm(topic, regNo, sig, { includeRxChoice: hasRxChoice, includeSafety: true }); });
+    });
     var _rxc = sheet.querySelector("#rxcOpen"); if (_rxc) _rxc.addEventListener("click", function () { try { openRxChoice(); } catch (e) {} });
     bindDel();
     // Drug autocomplete (generic + DB dose, local) AND the live brand picker (MEDAPI brands + prices).
@@ -2686,6 +2695,7 @@
 
   function open(ctx) {
     ensureEls();
+    if (sheet) sheet._waPhone = (ctx && (ctx.phone || ctx.patientPhone)) || "";
     try {
       if (typeof smdLazy === "function") {
         smdLazy('/interaction-rules.js?v=ddisync20261002').then(function () {
@@ -2870,10 +2880,14 @@
         '</tr></table>' +
       '</div>' +
       '<div class="rxdoc-foot">' +
-        '<div class="rxdoc-brand">' +
-          '<svg class="rxdoc-smd-icon" viewBox="0 0 24 24"><path d="M4.5 3v5a4.5 4.5 0 0 0 9 0V3M9 12.5v5a3.5 3.5 0 0 0 7 0v-2M16 15.5a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/></svg>' +
-          '<span>Prescription&nbsp;generated&nbsp;using&nbsp;<b style="color:#0e6e63">StewardMD</b></span>' +
-        '</div>' +
+        ((opts && opts.includeFooter === false) ? '' : (
+          '<div class="rxdoc-brand">' +
+            '<svg class="rxdoc-smd-icon" viewBox="0 0 24 24"><path d="M4.5 3v5a4.5 4.5 0 0 0 9 0V3M9 12.5v5a3.5 3.5 0 0 0 7 0v-2M16 15.5a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/></svg>' +
+            (opts && opts.waShare
+              ? '<span>Sent&nbsp;via&nbsp;<b style="color:#0e6e63">StewardMD</b></span>'
+              : '<span>Prescription&nbsp;generated&nbsp;using&nbsp;<b style="color:#0e6e63">StewardMD</b></span>') +
+          '</div>'
+        )) +
         '<div class="rxdoc-resp">Digitally signed &amp; verified by the prescriber named above, who takes complete responsibility for this prescription. Verify every drug, dose, route and interaction against the patient and local protocol before dispensing.</div>' +
       '</div></div>';
     return node;
@@ -2927,11 +2941,11 @@
     var p = kind === "pdf"
       ? v1.then(function () { return (window.jspdf || window.jsPDF) ? Promise.resolve() : rxLazy('/vendor-jspdf.js?v=1'); })
       : v1;
-    p.then(function() {
+    return p.then(function() {
       // The engine must exist before anything else runs: without this the failure surfaced as an
       // unhandled TypeError deep in a nested promise and the doctor saw nothing happen.
       if (!window.html2canvas) throw new Error("html2canvas unavailable");
-      var d=collectRx()||{}, lines=d.lines;
+      var d=(opts && opts.rxData) || collectRx()||{}, lines=d.lines;
       // RETURNED, so a failure inside reaches the catch below instead of vanishing as an
       // unhandled rejection - which is how this stayed silent.
       return rxIssueVerification(lines, d.name).then(function(rxv){
@@ -2941,6 +2955,7 @@
     }).catch(function(e){
       rxToast("Could not build the " + (kind === "pdf" ? "PDF" : "image") + ". Try again, or use Print."); rxHaptic("error");
       try { console.error("[rx] export failed:", e); } catch (_) {}
+      throw e;
     });
   }
   /* html2canvas options for the export. Same picture as before (scale 2, white, CORS), two changes
@@ -2983,6 +2998,11 @@
   function rxHaptic(k){ try { if (window.SMD_HAPTICS && window.SMD_HAPTICS[k]) window.SMD_HAPTICS[k](); } catch (e) {} }
   function exportRxNow(kind, topic, regNo, signImg, rxv){
     var opts = arguments[5] || {};
+    function deliver(dataURL, filename) {
+      if (opts && typeof opts.onDataUrl === "function") return opts.onDataUrl(dataURL, filename);
+      rxSaveOrShare(dataURL, filename);
+      return Promise.resolve();
+    }
     // JPEG is a single image, so the block sits in the document. A PDF can run to several pages, so
     // it is left OUT of the document and stamped onto every page below.
     var node=rxDoc(topic, regNo, signImg, kind==="pdf" ? null : rxv, opts);
@@ -3002,8 +3022,8 @@
         if (stampNode) { try { stampNode.remove(); } catch (e) {} }
         if (!bytes) return viaCanvas();
         node.remove();
-        rxSaveOrShare("data:application/pdf;base64," + window.SMD_PDF_B64(bytes), "prescription.pdf");
         rxHaptic("success");
+        return deliver("data:application/pdf;base64," + window.SMD_PDF_B64(bytes), "prescription.pdf");
       });
     }
     return viaCanvas();
@@ -3012,7 +3032,7 @@
     // was an unhandled rejection and the doctor saw nothing happen.
     return window.html2canvas(node, rxH2cOpts(node)).then(function(canvas){
       node.remove();
-      if(kind==="jpeg"){ rxSaveOrShare(canvas.toDataURL("image/jpeg",0.95), "prescription.jpg"); rxHaptic("success"); return; }
+      if(kind==="jpeg"){ rxHaptic("success"); return deliver(canvas.toDataURL("image/jpeg",0.95), "prescription.jpg"); }
       var JS=(window.jspdf&&window.jspdf.jsPDF)||window.jsPDF; if(!JS){ rxToast("PDF engine unavailable"); return; }
       return rxQrStamp(rxv).then(function(stamp){
         var pdf=new JS({ unit:"pt", format:"a4" }), pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight();
@@ -3032,11 +3052,66 @@
           if(y >= imgH-1) break;
           pdf.addPage();
         }
-        rxSaveOrShare(pdf.output("datauristring"), "prescription.pdf");
         rxHaptic("success");
+        return deliver(pdf.output("datauristring"), "prescription.pdf");
       });
-    }).catch(function(){ try{ node.remove(); }catch(e){} rxToast("Couldn’t render the prescription"); rxHaptic("error"); });
+    }).catch(function(err){ try{ node.remove(); }catch(e){} rxToast("Couldn’t render the prescription"); rxHaptic("error"); throw err; });
     }
+  }
+  function exportRxLocal(kind, topic, regNo, signImg, opts){
+    var v1 = window.html2canvas ? Promise.resolve() : rxLazy('/vendor-html2canvas.js?v=1');
+    var p = kind === "pdf"
+      ? v1.then(function () { return (window.jspdf || window.jsPDF) ? Promise.resolve() : rxLazy('/vendor-jspdf.js?v=1'); })
+      : v1;
+    return p.then(function(){
+      if (!window.html2canvas) throw new Error("html2canvas unavailable");
+      return exportRxNow(kind, topic, regNo, signImg, null, opts);
+    });
+  }
+  function waShareOn(){
+    return !!(window.SMD_WA_SHARE && window.SMD_WA_SHARE.on && window.SMD_WA_SHARE.on());
+  }
+  function openRxWaConfirm(topic, regNo, signImg, expOpts){
+    if (!waShareOn()) return false;
+    var d = collectRx() || {}, c = getClinic() || {};
+    var previewLines = [];
+    if (d.name) previewLines.push("Patient: " + d.name + (d.age ? " (" + d.age + ")" : ""));
+    if (d.dx || topic) previewLines.push("Diagnosis: " + (d.dx || topic));
+    (d.lines || []).forEach(function (L, idx) {
+      if (L.advice) previewLines.push("Advice: " + L.text);
+      else previewLines.push((idx + 1) + ". " + [L.drug, L.brand ? "(" + L.brand + ")" : "", L.dose, L.freq, L.duration].filter(Boolean).join(" "));
+    });
+    return window.SMD_WA_SHARE.openConfirm({
+      docTitle: "Prescription",
+      doctorName: docName() || "",
+      clinicName: c.name || "",
+      patientName: d.name || "",
+      patientPhone: (sheet && sheet._waPhone) || "",
+      canPdf: true,
+      canImage: true,
+      docPreview: previewLines.join("\n"),
+      payload: d,
+      onSendFile: function (ctx) {
+        var sendData = d;
+        if (ctx && ctx.deidentified && window.SMD_WA_SHARE_CORE) {
+          sendData = window.SMD_WA_SHARE_CORE.deidentifyPayload(d, { patientName: d.name || "", redactFn: window.SMD_redactPHI });
+          sendData.name = "";
+        }
+        return exportRxLocal(ctx && ctx.format === "jpeg" ? "jpeg" : "pdf", topic, regNo, signImg, {
+          includeRxChoice: expOpts && expOpts.includeRxChoice,
+          includeSafety: expOpts ? expOpts.includeSafety !== false : true,
+          includeFooter: ctx ? ctx.includeFooter : true,
+          waShare: true,
+          rxData: sendData,
+          onDataUrl: function (dataURL, filename) {
+            return window.SMD_WA_SHARE.shareDataUrl(dataURL, filename, {
+              title: "Prescription",
+              text: (ctx && ctx.text) || ""
+            });
+          }
+        });
+      }
+    });
   }
   function signAndExport(topic, regNo){
     function chooser(sig){
@@ -3062,6 +3137,7 @@
           '<button class="rx-btn rx-add rx-exp-sec-btn" id="rxExpJpg">' +
             '<span>Save as JPEG image</span>' +
           '</button>' +
+          (waShareOn() ? '<button class="rx-btn rx-add rx-exp-sec-btn" id="rxExpWa">' + rxIco("share") + '<span>Send on WhatsApp</span></button>' : '') +
         '</div>' +
         '<div id="rxExpStatus" style="font-size:11.5px;color:#0e6e63;text-align:center;margin-top:10px;display:none;font-weight:600"></div>' +
       '</div>';
@@ -3074,7 +3150,7 @@
         rxToast("Generating prescription PDF…");
         setTimeout(function(){
           ov.remove();
-          exportRx("pdf", topic, regNo, sig, { includeRxChoice: incChoice, includeSafety: incSafety });
+          exportRx("pdf", topic, regNo, sig, { includeRxChoice: incChoice, includeSafety: incSafety }).catch(function(){});
         }, 150);
       });
       ov.querySelector("#rxExpJpg").addEventListener("click", function(){
@@ -3084,8 +3160,15 @@
         rxToast("Generating prescription JPEG…");
         setTimeout(function(){
           ov.remove();
-          exportRx("jpeg", topic, regNo, sig, { includeRxChoice: incChoice, includeSafety: incSafety });
+          exportRx("jpeg", topic, regNo, sig, { includeRxChoice: incChoice, includeSafety: incSafety }).catch(function(){});
         }, 150);
+      });
+      var _expWa = ov.querySelector("#rxExpWa");
+      if (_expWa) _expWa.addEventListener("click", function(){
+        var incChoice = ov.querySelector("#rxExpChoice") ? ov.querySelector("#rxExpChoice").checked : false;
+        var incSafety = ov.querySelector("#rxExpSafety") ? ov.querySelector("#rxExpSafety").checked : true;
+        ov.remove();
+        openRxWaConfirm(topic, regNo, sig, { includeRxChoice: incChoice, includeSafety: incSafety });
       });
     }
     var existing=getSign(); if(existing) chooser(existing); else openSignPad(function(sig){ chooser(sig); });

@@ -140,6 +140,98 @@
   function inviteLink() { return APP_LINK + "add/" + encodeURIComponent(S.me); }
   function inviteText() { return "Add me on StewardMD so we can send each other referrals and handovers. My StewardMD ID is " + S.me + ". Tap to add me: " + inviteLink(); }
   function nudgeText(kind) { return "I have sent you a " + (kind === "referral" ? "referral" : "handover") + " on StewardMD. Open the app to see it: " + APP_LINK; }
+  function waShareOn() { return !!(G.SMD_WA_SHARE && G.SMD_WA_SHARE.on && G.SMD_WA_SHARE.on()); }
+  function waColleagueText(kind, payload) {
+    payload = payload || {};
+    var out = [];
+    if (kind === "referral") {
+      var pt = payload.patient || {};
+      if (pt.name || pt.age || pt.sex) out.push("Patient: " + [pt.name, pt.age, pt.sex].filter(Boolean).join(", "));
+      if (payload.reason) out.push("Reason: " + payload.reason);
+      if (payload.history) out.push("History & findings: " + payload.history);
+      if (payload.investigations) out.push("Investigations: " + payload.investigations);
+      if (payload.treatment) out.push("Treatment: " + payload.treatment);
+      if (payload.question) out.push("Question: " + payload.question);
+      if (payload.kitSummary) out.push("Specialty summary: " + payload.kitSummary);
+    } else {
+      if (payload.unit || payload.shift) out.push([payload.unit, payload.shift].filter(Boolean).join(" | "));
+      (payload.rows || []).forEach(function (r, idx) {
+        r = r || {};
+        out.push((r.bed || ("Patient " + (idx + 1))) + (r.sev ? " [" + r.sev + "]" : "") + ": " + [r.summary, r.actions, r.cont].filter(Boolean).join(" | "));
+      });
+    }
+    return out.join("\n");
+  }
+  function waColleagueHtml(kind, payload, opts) {
+    opts = opts || {};
+    payload = payload || {};
+    var CORE = G.SMD_WA_SHARE_CORE;
+    var ptName = (payload.patient && payload.patient.name) || "";
+    var deid = opts.deidentified !== false;
+    var cleanPayload = (deid && CORE && CORE.deidentifyPayload)
+      ? CORE.deidentifyPayload(payload, { patientName: ptName, redactFn: G.SMD_redactPHI })
+      : payload;
+    var deidTxt = function (v, rowPtName) {
+      if (!v) return "";
+      return (deid && CORE && CORE.deidentifyText) ? CORE.deidentifyText(v, { patientName: rowPtName || ptName, redactFn: G.SMD_redactPHI }) : String(v);
+    };
+    var bedHintName = function (bed) {
+      var s = String(bed || "").replace(/\b(?:bed|ward|icu|room|nicu|picu)\b\.?\s*#?\s*\d*\s*[-,:|\/]?\s*/gi, "").trim();
+      return s.length >= 3 ? s : "";
+    };
+    var row = function (k, v) { return v ? '<p><b>' + esc(k) + ":</b> " + esc(v).replace(/\n/g, "<br>") + "</p>" : ""; };
+    var body = "";
+    if (kind === "referral") {
+      var pt = cleanPayload.patient || {};
+      var ptMeta = [deid ? "Patient (de-identified)" : pt.name, pt.age ? pt.age + (/^\d+$/.test(String(pt.age)) ? " years" : "") : "", pt.sex].filter(Boolean).join(", ");
+      body = row("Patient", ptMeta) + row("Reason", cleanPayload.reason) + row("History & findings", cleanPayload.history) +
+        row("Investigations", cleanPayload.investigations) + row("Treatment", cleanPayload.treatment) +
+        row("Question", cleanPayload.question) + row("Specialty summary", cleanPayload.kitSummary);
+    } else {
+      body = row("Unit", cleanPayload.unit) + row("Shift", cleanPayload.shift) +
+        (cleanPayload.rows || []).map(function (r, idx) {
+          r = r || {};
+          var rOrig = (payload.rows && payload.rows[idx]) || r;
+          var rName = bedHintName(rOrig.bed);
+          return '<div class="sh-wrow"><b>' + esc(deid ? ("Patient " + (idx + 1)) : (r.bed || ("Patient " + (idx + 1)))) + "</b>" +
+            (r.sev ? " (" + esc(r.sev) + ")" : "") +
+            row("Summary", deidTxt(r.summary, rName)) + row("Actions", deidTxt(r.actions, rName)) + row("Contingency", deidTxt(r.cont, rName)) + "</div>";
+        }).join("");
+    }
+    var foot = opts.includeFooter === false ? "" : '<footer class="sh-wfoot">Sent via StewardMD</footer>';
+    return '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(kind === "referral" ? "Referral summary" : "Shift handover") + "</title><style>" +
+      "body{font:14px/1.55 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;color:#14202b;margin:0;padding:24px;max-width:720px}" +
+      "h1{font-size:19px;margin:0 0 12px;color:#0e6e63;border-bottom:2px solid #0e6e63;padding-bottom:8px}" +
+      ".sh-wrow{border:1px solid #dbe3e5;border-radius:8px;padding:10px 12px;margin:8px 0}" +
+      ".sh-wfoot{margin-top:20px;border-top:1px solid #e2e8ec;padding-top:8px;font-size:11px;color:#64748b;text-align:center}" +
+      "</style></head><body><h1>" + esc(kind === "referral" ? "Colleague Referral Summary" : "Shift Handover (I-PASS)") + "</h1>" +
+      (deid ? '<p style="font-size:12px;color:#526270">Patient identifiers removed.</p>' : "") +
+      body + foot + "</body></html>";
+  }
+  function waShareColleague(kind, payload) {
+    if (!waShareOn()) return false;
+    var title = kind === "referral" ? "Referral summary" : "Shift handover";
+    var ptName = (payload && payload.patient && payload.patient.name) || "";
+    return G.SMD_WA_SHARE.openConfirm({
+      defaultMode: "colleague",
+      docTitle: title,
+      patientName: ptName,
+      canPdf: true,
+      canImage: false,
+      docPreview: waColleagueText(kind, payload),
+      payload: payload,
+      onSendFile: function (ctx) {
+        var html = waColleagueHtml(kind, payload, {
+          deidentified: ctx ? !!ctx.deidentified : true,
+          includeFooter: ctx ? ctx.includeFooter : true
+        });
+        return G.SMD_WA_SHARE.shareHtmlPdf(html, "stewardmd-" + kind + "-deid", {
+          title: title,
+          text: (ctx && ctx.text) || ""
+        });
+      }
+    });
+  }
   function waOpen(text) {
     var u = "https://wa.me/?text=" + encodeURIComponent(text);
     try { var w = G.open(u, "_blank", "noopener"); if (w) return; } catch (e) {}
@@ -262,6 +354,7 @@
         : field("sh_note", "Read the plan back (I-PASS synthesis)", "", "textarea", "In your own words: who is sick, what is due, what to do if it changes") + '<div class="kit-row"><button type="button" class="kit-add" data-sh-act="st:acknowledged">' + ms("task_alt") + "Acknowledge handover</button></div>";
     }
     if (!final && m.dir === "out") h += '<div class="kit-row"><button type="button" class="kit-clear" data-sh-act="st:withdrawn">Withdraw</button></div>';
+    if (waShareOn()) h += '<div class="kit-row"><button type="button" class="kit-clear" data-sh-act="wa-msg">' + ms("chat") + "Share de-identified on WhatsApp</button></div>";
     return h;
   }
 
@@ -277,7 +370,9 @@
         ? '<div class="sh-to"><span class="sh-av" aria-hidden="true">' + esc(initials(c.contact.name)) + '</span><div class="sh-pt"><span class="kit-fl">To</span><b>' + esc(c.contact.name || "Colleague") + '</b></div><button type="button" class="kit-link" data-sh-act="tochange">Change</button></div>'
         : field("sh_to", "Colleague's StewardMD ID or email", c.to || "", "text", "SMD-XXXXXX or name@hospital.in") + chipsHtml("topick", null)) +
       (c.kind === "referral" ? '<label class="kit-check"><input type="checkbox" id="sh_consent"' + (c.consent ? " checked" : "") + '><span>The patient agreed to this referral being sent to this doctor.</span></label>' : "") +
-      '<div class="kit-row"><button type="button" class="kit-add" data-sh-act="send"' + (S.busy ? " disabled" : "") + ">" + ms("send") + "Send</button></div>";
+      '<div class="kit-row"><button type="button" class="kit-add" data-sh-act="send"' + (S.busy ? " disabled" : "") + ">" + ms("send") + "Send</button>" +
+      (waShareOn() ? '<button type="button" class="kit-clear" data-sh-act="wa-colleague">' + ms("chat") + "Send de-identified on WhatsApp</button>" : "") +
+      "</div>";
   }
   /** Your contacts as tap targets: act "topick" fills the recipient, "ctog"/"itog" toggle an invite. */
   function chipsHtml(act, sel) {
@@ -391,6 +486,8 @@
     if (cmd === "ctog") { keepCase(); var cc = S.compose = S.compose || {}; cc.inv = cc.inv || {}; if (cc.inv[arg]) delete cc.inv[arg]; else cc.inv[arg] = 1; render(); return; }
     if (cmd === "itog") { var iv = D.getElementById("sh_inv"), keep = iv ? iv.value : ""; S.caseInv = S.caseInv || {}; if (S.caseInv[arg]) delete S.caseInv[arg]; else S.caseInv[arg] = 1; render(); iv = D.getElementById("sh_inv"); if (iv) iv.value = keep; return; }
     if (cmd === "wa-invite") { if (S.me) waOpen(inviteText()); return; }
+    if (cmd === "wa-colleague") { if (S.compose) waShareColleague(S.compose.kind, S.compose.payload || {}); return; }
+    if (cmd === "wa-msg") { if (S.cur && !S.cur.error) waShareColleague(S.cur.kind, S.cur.payload || {}); return; }
     if (cmd === "share-id") { if (S.me) shareText(inviteText()); return; }
     if (cmd === "wa-nudge") { waOpen(nudgeText(S.sentKind)); S.sentKind = null; render(); return; }
     if (cmd === "tab") { S.tab = arg; render(); return; }
@@ -530,8 +627,21 @@
     setTimeout(function () { refreshBadge(true); }, 4000);
   }
 
-  var API = { on: flagOn, openInbox: openInbox, openAdd: openAdd, presetName: presetName, clearPreset: clearPreset, unread: unread, compose: compose, newCase: newCase, unitFor: unitFor, editUnit: editUnit, histAdd: histAdd, histRead: histRead,
-    forgetSession: forgetSession, forgetPatient: forgetPatient, openFromPush: openFromPush, sendReviews: sendReviews, close: close, errText: errText, _state: function () { return S; } };
+  function handoversWaiting() {
+    if (!flagOn()) return Promise.resolve({ ok: false, count: 0, disabled: true });
+    return api("GET", "msg/list").then(function (r) {
+      if (!r || r.status !== 200 || !r.body) return { ok: false, count: 0, status: r ? r.status : 0 };
+      var inbox = Array.isArray(r.body.inbox) ? r.body.inbox : [], n = 0;
+      for (var i = 0; i < inbox.length; i++) {
+        var m = inbox[i];
+        if (m && m.kind === "handover" && (m.status === "sent" || m.status === "seen")) n++;
+      }
+      return { ok: true, count: n };
+    }, function () { return { ok: false, count: 0, status: 0 }; });
+  }
+
+  var API = { on: flagOn, openInbox: openInbox, openAdd: openAdd, presetName: presetName, clearPreset: clearPreset, unread: unread, handoversWaiting: handoversWaiting, compose: compose, newCase: newCase, unitFor: unitFor, editUnit: editUnit, histAdd: histAdd, histRead: histRead,
+    forgetSession: forgetSession, forgetPatient: forgetPatient, openFromPush: openFromPush, sendReviews: sendReviews, close: close, errText: errText, _waColleagueHtml: waColleagueHtml, _state: function () { return S; } };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   G.SMD_SHARE = API;
 })(typeof window !== "undefined" ? window : globalThis);

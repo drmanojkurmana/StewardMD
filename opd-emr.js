@@ -267,7 +267,8 @@
       '<button class="oe-btn primary" data-oe-act="clinic-rx-add">' + ms("add") + "Add to record</button></div>";
     var list = (_localStore && _localStore.listPrescriptions) ? _localStore.listPrescriptions(st.patient.mrn) : [];
     var rows = list.map(function (x) { return '<div class="oe-row"><span class="oe-row-ic">' + ms("medication") + '</span><span class="oe-row-b"><span class="oe-row-t">' + esc([x.drug, x.dose].filter(Boolean).join(" ")) + '</span><span class="oe-row-s">' + esc([x.freq, x.duration, fmtClinicDate(x.ts), x.author].filter(Boolean).join(" · ")) + "</span></span></div>"; }).join("");
-    return form + section("pill", "Medications prescribed", list.length + " on record", rows, "No medications recorded yet.") + rxcButton();
+    var waBtn = waShareOn() ? '<div style="margin-top:10px"><button type="button" class="oe-btn" data-oe-act="rx-share">' + ms("chat") + "Send prescription on WhatsApp</button></div>" : "";
+    return form + section("pill", "Medications prescribed", list.length + " on record", rows, "No medications recorded yet.") + waBtn + rxcButton();
   }
   // ---- Immunisation capture -------------------------------------------------------------------------
   // A vaccination is its own ABDM HI type (ImmunizationRecord), not a prescription, so it gets its own tab
@@ -345,7 +346,8 @@
         action + "</div>";
     }
     var current = section("pill", "Current medications", "", (st.medications || []).map(medRow).join(""), "No current medications on record.");
-    return searchBox("med", st.medQuery, "Search medications…") + '<div class="oe-searchout" id="oe-out-med">' + resultList("med", st.medResults) + searchStatus(st, "med") + "</div>" + draft + current + rxcButton();
+    var waBtn = waShareOn() ? '<div style="margin-top:10px"><button type="button" class="oe-btn" data-oe-act="rx-share">' + ms("chat") + "Send prescription on WhatsApp</button></div>" : "";
+    return searchBox("med", st.medQuery, "Search medications…") + '<div class="oe-searchout" id="oe-out-med">' + resultList("med", st.medResults) + searchStatus(st, "med") + "</div>" + draft + current + waBtn + rxcButton();
   }
   // ---- GHIS Initial Assessment schema (field names VERBATIM from a live CreateinitialAssessmentnew capture,
   // 2026-08-07). `val.*` names keep their prefix; bare names get `assessment.` server-side. kind: text|number|
@@ -551,6 +553,9 @@
     function flush() { if (run.length) { html += '<div class="oe-checks">' + run.map(function (f) { return checkBox(f, assessGet(vals, f)); }).join("") + "</div>"; run = []; } }
     sec.f.forEach(function (f) { if (f.k === "check") { run.push(f); return; } flush(); html += assessField(f, vals); });
     flush();
+    if (sec.t === "Diagnosis & plan" && waShareOn()) {
+      html += '<div style="margin-top:10px"><button type="button" class="oe-btn ghost" data-oe-act="wa-followup">' + ms("chat") + "Send follow-up / diet sheet on WhatsApp</button></div>";
+    }
     var reqN = 0, reqDone = 0, filled = 0;
     sec.f.forEach(function (f) { var v = assessGet(vals, f); var has = v && v !== "" && v !== "N" && v !== "false"; if (has) filled++; if (f.r) { reqN++; if (v) reqDone++; } });
     var badge = reqN ? '<span class="oe-req-badge ' + (reqDone >= reqN ? "done" : "pending") + '">' + reqDone + "/" + reqN + " required</span>"
@@ -1288,6 +1293,7 @@
       '<button class="oe-btn primary" data-oe-act="consult-authorise">' + ms("verified") + "Authorise &amp; sign off</button>" +
       '<div class="oe-swipe" id="oeSwipe" role="button" tabindex="0" aria-label="Close consult — swipe, or press Enter"><div class="oe-swipe-fill"></div><span class="oe-swipe-txt">Swipe to close consult</span><div class="oe-swipe-knob" id="oeSwipeKnob">' + ms("chevron_right") + "</div></div>" +
       '<button class="oe-btn" data-oe-act="rx-share">' + ms("share") + "Share prescription (WhatsApp / print)</button>" +
+      (waShareOn() ? '<button class="oe-btn" data-oe-act="wa-followup">' + ms("chat") + "Send follow-up / diet sheet on WhatsApp</button>" : "") +
       rxcButton() +
       '<button class="oe-btn" data-oe-act="rx-refer">' + ms("forward") + "Refer patient</button>" +
       '<button class="oe-btn" data-oe-act="rx-summary">' + ms("description") + "Visit summary</button>" +
@@ -2226,6 +2232,7 @@
     if (cmd === "rx-share") return shareRx();
     if (cmd === "rx-refer") return shareReferral();
     if (cmd === "rx-summary") return shareSummary();
+    if (cmd === "wa-followup") return shareFollowUp();
     if (cmd === "rx-followup") { if (G.SMD_FOLLOWCARE && G.SMD_FOLLOWCARE.openEnroll) G.SMD_FOLLOWCARE.openEnroll({ name: (st.patient && st.patient.name) || "", phone: st.phone || "", diagnosisText: (st.assessVals && st.assessVals.provisional_diagnosis) || "" }); return; }
     if (cmd === "onco-cell") return oncoCellClick(arg);
     if (cmd === "onco-drawer-close") { st.doseDrawer = null; paint(); return; }
@@ -2834,6 +2841,27 @@
   // ---- One-tap prescription sheet: build a branded Rx from the consult, share to WhatsApp / print / PDF.
   // Reuses oncoExportHtmlDoc (native real-PDF share sheet -> WhatsApp, else share-HTML, else web print). No
   // server, no PHI in logs: the doctor picks WhatsApp in the OS share sheet. ----
+  function waShareOn() {
+    return !!(G.SMD_WA_SHARE && G.SMD_WA_SHARE.on && G.SMD_WA_SHARE.on());
+  }
+  function waDeid(text, ptName) {
+    if (!text) return "";
+    if (G.SMD_WA_SHARE_CORE && G.SMD_WA_SHARE_CORE.deidentifyText) {
+      return G.SMD_WA_SHARE_CORE.deidentifyText(text, { patientName: ptName || "", redactFn: G.SMD_redactPHI });
+    }
+    return String(text);
+  }
+  function clinicMedsList(ps) {
+    if (usesLocal(ps.source) && _localStore && _localStore.listPrescriptions && ps.patient && ps.patient.mrn) {
+      return (_localStore.listPrescriptions(ps.patient.mrn) || []).map(function (x) {
+        return [x.drug, x.dose, x.freq, x.duration].filter(Boolean).join(" ");
+      }).filter(Boolean);
+    }
+    return [];
+  }
+  function clinicMeta() {
+    try { return (G.SMD_RX && G.SMD_RX.getClinic && G.SMD_RX.getClinic()) || {}; } catch (e) { return {}; }
+  }
   function rxLinesFromPlan(v) {
     var plan = String((v && v.management_plan) || ""), rx = [], ix = [], adv = [];
     plan.split(/\n+/).forEach(function (l) {
@@ -2844,15 +2872,35 @@
     });
     return { rx: rx, ix: ix, adv: adv };
   }
-  function rxSheetHtml(st) {
-    var v = st.assessVals || {}, p = st.patient || {};
+  function rxSheetHtml(ps, shareOpts) {
+    shareOpts = shareOpts || {};
+    var deid = !!shareOpts.deidentified;
+    var v = ps.assessVals || {}, p = ps.patient || {}, ptName = p.name || "";
     var e2 = function (s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]; }); };
     var parts = rxLinesFromPlan(v);
-    var meds = parts.rx.length ? parts.rx : (st.medications || []).map(function (m) { return (m.drugText || m.drug || "") + [m.dosage, m.frequency, m.duration].filter(Boolean).map(function (x) { return " " + x; }).join(""); }).filter(Boolean);
-    var doctor = st.author || st.ghisDoctorName || "";
+    var meds = parts.rx.length ? parts.rx : (ps.medications || []).map(function (m) { return (m.drugText || m.drug || "") + [m.dosage, m.frequency, m.duration].filter(Boolean).map(function (x) { return " " + x; }).join(""); }).filter(Boolean);
+    if (!meds.length) meds = clinicMedsList(ps);
+    var ix = parts.ix.slice(), adv = parts.adv.slice();
+    var dx = v.provisional_diagnosis || "", ref = v.refered_management_plan || "";
+    if (deid) {
+      meds = meds.map(function (m) { return waDeid(m, ptName); });
+      ix = ix.map(function (x) { return waDeid(x, ptName); });
+      adv = adv.map(function (x) { return waDeid(x, ptName); });
+      dx = waDeid(dx, ptName);
+      ref = waDeid(ref, ptName);
+    }
+    var doctor = ps.author || ps.ghisDoctorName || "";
     var today = ""; try { today = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }); } catch (e) {}
     var li = function (a) { return a.map(function (x) { return "<li>" + e2(x) + "</li>"; }).join(""); };
     var sec = function (t, arr) { return arr.length ? '<div class="rx-sec"><h3>' + t + "</h3><ul>" + li(arr) + "</ul></div>" : ""; };
+    var ptLine = deid
+      ? '<span><b>Patient (de-identified)</b></span>' + ([p.age ? p.age + "y" : "", p.sex].filter(Boolean).length ? "<span>" + e2([p.age ? p.age + "y" : "", p.sex].filter(Boolean).join(", ")) + "</span>" : "")
+      : '<span><b>' + e2(p.name || "Patient") + "</b></span>" + (p.displayId || p.mrn ? "<span>ID: " + e2(p.displayId || p.mrn) + "</span>" : "");
+    var footHtml = shareOpts.includeFooter === false
+      ? '<div class="rx-foot">Not valid without the prescriber\'s signature</div>'
+      : (shareOpts.waShare
+        ? '<div class="rx-foot">Sent via StewardMD &middot; Not valid without the prescriber\'s signature</div>'
+        : '<div class="rx-foot">Generated with StewardMD &middot; Not valid without the prescriber\'s signature</div>');
     return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prescription</title><style>' +
       'body{font:14px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;color:#14202b;margin:0;padding:24px;max-width:720px}' +
       '.rx-hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0e6e63;padding-bottom:12px;margin-bottom:14px}' +
@@ -2864,16 +2912,115 @@
       '.rx-foot{margin-top:22px;font-size:11px;color:#94a3b8;text-align:center;border-top:1px solid #e2e8ec;padding-top:8px}' +
       '</style></head><body>' +
       '<div class="rx-hd"><div><h1>Prescription</h1>' + (doctor ? '<div style="font-size:13px;color:#5a7184">' + e2(doctor) + "</div>" : "") + '</div><div class="rx-sym">&#8478;</div></div>' +
-      '<div class="rx-pt"><span><b>' + e2(p.name || "Patient") + "</b></span>" + (p.displayId || p.mrn ? "<span>ID: " + e2(p.displayId || p.mrn) + "</span>" : "") + (today ? "<span>Date: " + e2(today) + "</span>" : "") + "</div>" +
-      (v.provisional_diagnosis ? '<div class="rx-dx">Dx: ' + e2(v.provisional_diagnosis) + "</div>" : "") +
-      sec("Medications", meds) + sec("Investigations advised", parts.ix) + sec("Advice", parts.adv) +
-      (v.refered_management_plan ? sec("Referral", [v.refered_management_plan]) : "") +
+      '<div class="rx-pt">' + ptLine + (today ? "<span>Date: " + e2(today) + "</span>" : "") + "</div>" +
+      (dx ? '<div class="rx-dx">Dx: ' + e2(dx) + "</div>" : "") +
+      sec("Medications", meds) + sec("Investigations advised", ix) + sec("Advice", adv) +
+      (ref ? sec("Referral", [ref]) : "") +
       '<div class="rx-sign"><div class="ln">Signature</div></div>' +
-      '<div class="rx-foot">Generated with StewardMD &middot; Not valid without the prescriber\'s signature</div></body></html>';
+      footHtml + '</body></html>';
   }
   function shareRx() {
     if (!st.assessVals) { toast("Open the assessment first."); return; }
+    if (waShareOn()) {
+      var v = st.assessVals || {}, p = st.patient || {}, parts = rxLinesFromPlan(v), c = clinicMeta();
+      var meds = parts.rx.length ? parts.rx : (st.medications || []).map(function (m) { return (m.drugText || m.drug || "") + [m.dosage, m.frequency, m.duration].filter(Boolean).map(function (x) { return " " + x; }).join(""); }).filter(Boolean);
+      if (!meds.length) meds = clinicMedsList(st);
+      var pv = [];
+      if (p.name) pv.push("Patient: " + p.name);
+      if (v.provisional_diagnosis) pv.push("Diagnosis: " + v.provisional_diagnosis);
+      if (meds.length) pv.push("Medications:\n" + meds.map(function (m, i) { return (i + 1) + ". " + m; }).join("\n"));
+      if (parts.ix.length) pv.push("Investigations: " + parts.ix.join(", "));
+      if (parts.adv.length) pv.push("Advice: " + parts.adv.join("; "));
+      G.SMD_WA_SHARE.openConfirm({
+        docTitle: "Prescription",
+        doctorName: st.author || st.ghisDoctorName || "",
+        clinicName: c.name || "",
+        patientName: p.name || "",
+        patientPhone: st.phone || "",
+        canPdf: true,
+        canImage: false,
+        docPreview: pv.join("\n"),
+        onSendFile: function (ctx) {
+          var html = rxSheetHtml(st, { waShare: true, deidentified: !!(ctx && ctx.deidentified), includeFooter: ctx ? ctx.includeFooter : true });
+          return G.SMD_WA_SHARE.shareHtmlPdf(html, "Prescription-" + (ctx && ctx.deidentified ? "deidentified" : ((p.name) || "patient")), {
+            title: "Prescription",
+            text: (ctx && ctx.text) || ""
+          });
+        }
+      });
+      return;
+    }
     oncoExportHtmlDoc(rxSheetHtml(st), "Prescription-" + ((st.patient && st.patient.name) || "patient"), "Prescription");
+  }
+  function followUpSheetHtml(ps, shareOpts) {
+    shareOpts = shareOpts || {};
+    var deid = !!shareOpts.deidentified;
+    var v = ps.assessVals || {}, p = ps.patient || {}, ptName = p.name || "";
+    var c = clinicMeta(), parts = rxLinesFromPlan(v);
+    var e2 = function (s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c2) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c2]; }); };
+    var doctor = ps.author || ps.ghisDoctorName || "";
+    var today = ""; try { today = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }); } catch (e) {}
+    var dx = v.provisional_diagnosis || "";
+    var diet = v.diet_lifestyle_advice || "";
+    var fu = v.follow_up_advice || "";
+    var adv = parts.adv.slice();
+    if (deid) {
+      dx = waDeid(dx, ptName);
+      diet = waDeid(diet, ptName);
+      fu = waDeid(fu, ptName);
+      adv = adv.map(function (x) { return waDeid(x, ptName); });
+    }
+    var ptLine = deid
+      ? '<span><b>Patient (de-identified)</b></span>' + ([p.age ? p.age + "y" : "", p.sex].filter(Boolean).length ? "<span>" + e2([p.age ? p.age + "y" : "", p.sex].filter(Boolean).join(", ")) + "</span>" : "")
+      : '<span><b>' + e2(p.name || "Patient") + "</b></span>" + (p.displayId || p.mrn ? "<span>ID: " + e2(p.displayId || p.mrn) + "</span>" : "");
+    var sec = function (t, txt) { return txt ? '<div class="fu-sec"><h3>' + t + '</h3><p>' + e2(txt).replace(/\n/g, "<br>") + "</p></div>" : ""; };
+    var footHtml = shareOpts.includeFooter === false ? "" : '<div class="fu-foot">Sent via StewardMD</div>';
+    return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Follow-up &amp; lifestyle sheet</title><style>' +
+      'body{font:14px/1.55 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;color:#14202b;margin:0;padding:24px;max-width:720px}' +
+      '.fu-hd{border-bottom:3px solid #0e6e63;padding-bottom:12px;margin-bottom:14px}.fu-hd h1{font-size:20px;margin:0;color:#0e6e63}' +
+      '.fu-sub{font-size:13px;color:#5a7184;margin-top:3px}.fu-pt{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:#333;margin-bottom:14px}' +
+      '.fu-sec{margin:12px 0}.fu-sec h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#5a7184;margin:0 0 6px;border-bottom:1px solid #e2e8ec;padding-bottom:3px}' +
+      '.fu-sec p,.fu-sec ul{margin:0}.fu-sec ul{padding-left:20px}.fu-warn{margin:16px 0;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;font-size:12px;color:#991b1b}' +
+      '.fu-foot{margin-top:22px;font-size:11px;color:#94a3b8;text-align:center;border-top:1px solid #e2e8ec;padding-top:8px}</style></head><body>' +
+      '<div class="fu-hd"><h1>Follow-up &amp; Lifestyle Advice</h1>' +
+        ([doctor, c.name, today].filter(Boolean).length ? '<div class="fu-sub">' + e2([doctor, c.name, today].filter(Boolean).join(" | ")) + "</div>" : "") +
+      "</div>" +
+      '<div class="fu-pt">' + ptLine + "</div>" +
+      sec("Diagnosis / Focus", dx) +
+      sec("Diet & Lifestyle Advice", diet) +
+      (adv.length ? '<div class="fu-sec"><h3>Additional Plan Advice</h3><ul>' + adv.map(function (x) { return "<li>" + e2(x) + "</li>"; }).join("") + "</ul></div>" : "") +
+      sec("Follow-up Instructions", fu) +
+      '<div class="fu-warn"><b>When to return immediately:</b> Return or seek urgent care if symptoms worsen, or if you develop high fever, chest pain, severe breathlessness, confusion, or persistent vomiting.</div>' +
+      footHtml + "</body></html>";
+  }
+  function shareFollowUp() {
+    if (!st.assessVals) { toast("Open the assessment first."); return; }
+    var v = st.assessVals || {}, p = st.patient || {}, parts = rxLinesFromPlan(v), c = clinicMeta();
+    var hasAny = !!(String(v.diet_lifestyle_advice || "").trim() || String(v.follow_up_advice || "").trim() || parts.adv.length || String(v.provisional_diagnosis || "").trim());
+    if (!hasAny) { toast("Add diet, lifestyle, or follow-up instructions first."); return; }
+    var pv = [];
+    if (p.name) pv.push("Patient: " + p.name);
+    if (v.provisional_diagnosis) pv.push("Diagnosis: " + v.provisional_diagnosis);
+    if (v.diet_lifestyle_advice) pv.push("Diet & lifestyle:\n" + v.diet_lifestyle_advice);
+    if (parts.adv.length) pv.push("Advice: " + parts.adv.join("; "));
+    if (v.follow_up_advice) pv.push("Follow-up:\n" + v.follow_up_advice);
+    G.SMD_WA_SHARE.openConfirm({
+      docTitle: "Follow-up & lifestyle sheet",
+      doctorName: st.author || st.ghisDoctorName || "",
+      clinicName: c.name || "",
+      patientName: p.name || "",
+      patientPhone: st.phone || "",
+      canPdf: true,
+      canImage: false,
+      docPreview: pv.join("\n"),
+      onSendFile: function (ctx) {
+        var html = followUpSheetHtml(st, { waShare: true, deidentified: !!(ctx && ctx.deidentified), includeFooter: ctx ? ctx.includeFooter : true });
+        return G.SMD_WA_SHARE.shareHtmlPdf(html, "FollowUp-" + (ctx && ctx.deidentified ? "deidentified" : ((p.name) || "patient")), {
+          title: "Follow-up & lifestyle sheet",
+          text: (ctx && ctx.text) || ""
+        });
+      }
+    });
   }
   // ---- Referral letter: refer this patient to another doctor / department / hospital, with the clinical
   // record attached, shared over WhatsApp / print. Reuses the same export pipeline as the Rx sheet. ----
@@ -2910,13 +3057,17 @@
   }
   // ---- Medico-legal visit / discharge summary: the full consult record as a signed, timestamped document
   // (electronically-generated attribution line = the medico-legal attestation). Shareable / printable. ----
-  function visitSummaryHtml(st) {
-    var v = st.assessVals || {}, p = st.patient || {};
+  function visitSummaryHtml(st, shareOpts) {
+    shareOpts = shareOpts || {};
+    var deid = !!shareOpts.deidentified;
+    var v = st.assessVals || {}, p = st.patient || {}, ptName = p.name || "";
     var e2 = function (s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]; }); };
     var doctor = st.author || st.ghisDoctorName || "";
     var when = ""; try { when = new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) {}
     var parts = rxLinesFromPlan(v);
     var meds = parts.rx.length ? parts.rx : (st.medications || []).map(function (m) { return (m.drugText || m.drug || "") + [m.dosage, m.frequency, m.duration].filter(Boolean).map(function (x) { return " " + x; }).join(""); }).filter(Boolean);
+    if (!meds.length) meds = clinicMedsList(st);
+    var clean = function (val) { return deid ? waDeid(val, ptName) : val; };
     var row = function (t, val) { return val ? '<div class="vs-row"><span class="vs-k">' + t + "</span><div>" + e2(val).replace(/\n/g, "<br>") + "</div></div>" : ""; };
     var list = function (t, arr) { return arr && arr.length ? '<div class="vs-row"><span class="vs-k">' + t + '</span><ul style="margin:0;padding-left:18px">' + arr.map(function (x) { return "<li>" + e2(x) + "</li>"; }).join("") + "</ul></div>" : ""; };
     var vit = [
@@ -2932,6 +3083,14 @@
       v.BMI ? ("BMI: " + v.BMI) : "",
       v.bsa ? ("BSA: " + v.bsa + " m²") : ""
     ].filter(Boolean).join(" · ");
+    var ptRow = deid
+      ? row("Patient", "Patient (de-identified)" + ([p.age ? p.age + "y" : "", p.sex].filter(Boolean).length ? " (" + [p.age ? p.age + "y" : "", p.sex].filter(Boolean).join(", ") + ")" : ""))
+      : row("Patient", (p.name || "Patient") + (p.displayId || p.mrn ? "  (ID: " + (p.displayId || p.mrn) + ")" : ""));
+    var footHtml = shareOpts.includeFooter === false
+      ? '<div class="vs-foot">Electronically generated' + (doctor ? " by " + e2(doctor) : "") + (when ? " on " + e2(when) : "") + "</div>"
+      : (shareOpts.waShare
+        ? '<div class="vs-foot">Electronically generated' + (doctor ? " by " + e2(doctor) : "") + (when ? " on " + e2(when) : "") + " &middot; Sent via StewardMD</div>"
+        : '<div class="vs-foot">Electronically generated' + (doctor ? " by " + e2(doctor) : "") + (when ? " on " + e2(when) : "") + " via StewardMD &middot; a record of this consultation</div>");
     return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visit summary</title><style>' +
       'body{font:14px/1.55 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;color:#14202b;margin:0;padding:24px;max-width:760px}' +
       '.vs-hd{border-bottom:3px solid #0e6e63;padding-bottom:12px;margin-bottom:14px}.vs-hd h1{font-size:20px;margin:0;color:#0e6e63}' +
@@ -2940,29 +3099,60 @@
       '.vs-sign{margin-top:34px;text-align:right;font-size:13px}.vs-sign .ln{border-top:1px solid #999;width:220px;margin-left:auto;padding-top:4px}' +
       '.vs-foot{margin-top:20px;font-size:11px;color:#94a3b8;text-align:center;border-top:1px solid #e2e8ec;padding-top:8px}</style></head><body>' +
       '<div class="vs-hd"><h1>Visit summary</h1>' + (when ? '<div style="font-size:12px;color:#94a3b8">' + e2(when) + "</div>" : "") + "</div>" +
-      row("Patient", (p.name || "Patient") + (p.displayId || p.mrn ? "  (ID: " + (p.displayId || p.mrn) + ")" : "")) +
-      row("Chief complaints", v.Chief_complaints_duration) +
-      row("History", v.History_present_illness) +
-      row("Surgical History", v.surgical_history) +
+      ptRow +
+      row("Chief complaints", clean(v.Chief_complaints_duration)) +
+      row("History", clean(v.History_present_illness)) +
+      row("Surgical History", clean(v.surgical_history)) +
       row("Vitals & Nutrition", vit) +
-      row("Known Allergies", v.Known_allergies_details) +
-      row("Ongoing Medications", v.home_medications || v["val.treatment_received"]) +
-      row("Diagnosis", v.provisional_diagnosis) +
-      row("Differential Diagnosis", v.differential_diagnosis) +
-      list("Investigations", parts.ix) +
-      list("Medications Prescribed", meds) +
-      list("Advice", parts.adv) +
-      row("Referral", v.refered_management_plan) +
+      row("Known Allergies", clean(v.Known_allergies_details)) +
+      row("Ongoing Medications", clean(v.home_medications || v["val.treatment_received"])) +
+      row("Diagnosis", clean(v.provisional_diagnosis)) +
+      row("Differential Diagnosis", clean(v.differential_diagnosis)) +
+      list("Investigations", deid ? parts.ix.map(function (x) { return waDeid(x, ptName); }) : parts.ix) +
+      list("Medications Prescribed", deid ? meds.map(function (x) { return waDeid(x, ptName); }) : meds) +
+      list("Advice", deid ? parts.adv.map(function (x) { return waDeid(x, ptName); }) : parts.adv) +
+      row("Diet & Lifestyle", clean(v.diet_lifestyle_advice)) +
+      row("Follow-up Instructions", clean(v.follow_up_advice)) +
+      row("Referral", clean(v.refered_management_plan)) +
       '<div style="margin:16px 0;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;font-size:12px;color:#991b1b">' +
         '<b>Emergency Warning Signs / అత్యవసర సంకేతాలు:</b><br>' +
         'Return immediately if you develop high fever, severe breathlessness, chest pain, confusion, or persistent vomiting.<br>' +
         'తీవ్రమైన జ్వరం, శ్వాస ఆడకపోవడం, ఛాతీ నొప్పి లేదా వాంతులు వస్తే వెంటనే ఆసుపత్రికి రండి.' +
       '</div>' +
       '<div class="vs-sign"><div class="ln">' + (doctor ? e2(doctor) : "Treating doctor") + "</div></div>" +
-      '<div class="vs-foot">Electronically generated' + (doctor ? " by " + e2(doctor) : "") + (when ? " on " + e2(when) : "") + " via StewardMD &middot; a record of this consultation</div></body></html>";
+      footHtml + "</body></html>";
   }
   function shareSummary() {
     if (!st.assessVals) { toast("Open the assessment first."); return; }
+    if (waShareOn()) {
+      var v = st.assessVals || {}, p = st.patient || {}, parts = rxLinesFromPlan(v), c = clinicMeta();
+      var meds = parts.rx.length ? parts.rx : (st.medications || []).map(function (m) { return (m.drugText || m.drug || "") + [m.dosage, m.frequency, m.duration].filter(Boolean).map(function (x) { return " " + x; }).join(""); }).filter(Boolean);
+      if (!meds.length) meds = clinicMedsList(st);
+      var pv = [];
+      if (p.name) pv.push("Patient: " + p.name);
+      if (v.provisional_diagnosis) pv.push("Diagnosis: " + v.provisional_diagnosis);
+      if (meds.length) pv.push("Medications: " + meds.join("; "));
+      if (v.diet_lifestyle_advice) pv.push("Diet & lifestyle: " + v.diet_lifestyle_advice);
+      if (v.follow_up_advice) pv.push("Follow-up: " + v.follow_up_advice);
+      G.SMD_WA_SHARE.openConfirm({
+        docTitle: "Visit summary",
+        doctorName: st.author || st.ghisDoctorName || "",
+        clinicName: c.name || "",
+        patientName: p.name || "",
+        patientPhone: st.phone || "",
+        canPdf: true,
+        canImage: false,
+        docPreview: pv.join("\n"),
+        onSendFile: function (ctx) {
+          var html = visitSummaryHtml(st, { waShare: true, deidentified: !!(ctx && ctx.deidentified), includeFooter: ctx ? ctx.includeFooter : true });
+          return G.SMD_WA_SHARE.shareHtmlPdf(html, "VisitSummary-" + (ctx && ctx.deidentified ? "deidentified" : ((p.name) || "patient")), {
+            title: "Visit summary",
+            text: (ctx && ctx.text) || ""
+          });
+        }
+      });
+      return;
+    }
     oncoExportHtmlDoc(visitSummaryHtml(st), "VisitSummary-" + ((st.patient && st.patient.name) || "patient"), "Visit summary");
   }
 
@@ -3137,7 +3327,7 @@
         if (st !== forPatient) return;
         var d = res.d;
         if (!res.ok || d.error === "login_required") { st.loading = false; st.error = "Connect Ward Sync (GHIS) first, then reopen the profile."; paint(); return; }
-        st.loading = false; st.labs = d.labs || []; st.radiology = d.radiology || []; st.medications = d.medications || []; st.phone = d.phone || "";
+        st.loading = false; st.labs = d.labs || []; st.radiology = d.radiology || []; st.medications = d.medications || []; st.phone = d.phone || st.phone || "";
         paint();
       })
       .catch(function () { if (st !== forPatient) return; st.loading = false; st.error = "Could not load the patient profile."; paint(); });
@@ -5137,6 +5327,7 @@
     // age/sex are carried ONLY when the caller actually has them (the scribe safety check reads them);
     // nothing infers them, so an absent age stays absent rather than becoming a guessed one.
     st.patient = { name: opts.name || "", mrn: opts.patientId || "", stewardId: opts.stewardId || opts.patientId || "", displayId: opts.displayId || "", age: opts.age != null ? opts.age : "", sex: opts.sex || opts.gender || "" };   // displayId = human hospital id (SMD-XXX-nnn) for no-MRN clinic patients; mrn stays the storage key
+    st.phone = opts.phone || "";
     // Follow-up consult (Wave 3): a NEW encounter linked to the prior one via parentEncounterId,
     // so the new note references history instead of overwriting it.
     st.isFollowUp = !!opts.isFollowUp;
@@ -5381,6 +5572,6 @@
   // support/debug screen) can read or wipe it without reaching into OPDEMR internals.
   G.SMD_SCRIBE_FEEDBACK = { list: scribeFeedbackRead, clear: function () { scribeFeedbackWrite([]); } };
 
-  G.OPDEMR = { openProfile: openProfile, close: close, kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _toggleFieldMic: toggleFieldMic, _endConsult: endConsult, _consultToER: consultToER, _askMaik: askMaik, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _voiceCoerce: voiceCoerce, _inferHistory: _inferHistory, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink };
-  if (typeof module !== "undefined" && module.exports) module.exports = { kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _inferHistory: _inferHistory, _voiceCoerce: voiceCoerce, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink };
+  G.OPDEMR = { openProfile: openProfile, close: close, kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _toggleFieldMic: toggleFieldMic, _endConsult: endConsult, _consultToER: consultToER, _askMaik: askMaik, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _voiceCoerce: voiceCoerce, _inferHistory: _inferHistory, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink };
+  if (typeof module !== "undefined" && module.exports) module.exports = { kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _inferHistory: _inferHistory, _voiceCoerce: voiceCoerce, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink };
 })();

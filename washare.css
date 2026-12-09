@@ -1,0 +1,317 @@
+/* washare.css - WhatsApp confirm sheet (#smdWaShare).
+ * Restrained clinical palette (#071318 / #0D1D23 / #42CDB5 + existing app tokens),
+ * no gradients, no glows, 44px+ tap targets, 16px inputs, light + dark support, 390px safe.
+ */
+#smdWaShare {
+  --wa-bg: var(--panel, #ffffff);
+  --wa-surface: var(--bg, #f4f7f7);
+  --wa-ink: var(--ink, #14202b);
+  --wa-muted: var(--slate, #526270);
+  --wa-line: var(--line, #dbe3e5);
+  --wa-acc: #0a7556;
+  --wa-acc-ink: #ffffff;
+  --wa-acc-soft: #e6f4ef;
+  --wa-warn-bg: #fff8eb;
+  --wa-warn-bd: #f0d7a7;
+  --wa-warn-ink: #7a4b00;
+  --wa-err: #b42318;
+  position: fixed;
+  inset: 0;
+  z-index: 16500;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(7, 19, 24, 0.56);
+  font-family: var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+}
+#smdWaShare.on { display: flex; }
+
+body.dark #smdWaShare,
+body.v3-dark #smdWaShare {
+  --wa-bg: #0D1D23;
+  --wa-surface: #071318;
+  --wa-ink: #f1f5f6;
+  --wa-muted: #9fb2b8;
+  --wa-line: #1e343c;
+  --wa-acc: #42CDB5;
+  --wa-acc-ink: #071318;
+  --wa-acc-soft: #122c33;
+  --wa-warn-bg: #1e1910;
+  --wa-warn-bd: #4c3b1a;
+  --wa-warn-ink: #f6cc7a;
+  --wa-err: #fda29b;
+}
+
+#smdWaShare .wa-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--wa-bg);
+  color: var(--wa-ink);
+  border-radius: 20px 20px 0 0;
+  border-top: 1px solid var(--wa-line);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+@media (min-width: 641px) {
+  #smdWaShare { align-items: center; padding: 20px; }
+  #smdWaShare .wa-card {
+    border-radius: 20px;
+    border: 1px solid var(--wa-line);
+    max-height: 88dvh;
+  }
+}
+
+#smdWaShare .wa-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--wa-line);
+  background: var(--wa-bg);
+  flex: none;
+}
+#smdWaShare .wa-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--wa-ink);
+  flex: 1;
+  min-width: 0;
+}
+#smdWaShare .wa-close {
+  width: 47px;
+  height: 47px;
+  min-width: 47px;
+  min-height: 47px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--wa-line);
+  border-radius: 12px;
+  background: var(--wa-surface);
+  color: var(--wa-ink);
+  cursor: pointer;
+}
+
+#smdWaShare .wa-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#smdWaShare .wa-lbl {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wa-muted);
+  margin-bottom: 6px;
+}
+
+#smdWaShare .wa-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--wa-surface);
+  border: 1px solid var(--wa-line);
+}
+#smdWaShare .wa-seg-btn {
+  min-height: 47px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--wa-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  padding: 8px 10px;
+}
+#smdWaShare .wa-seg-btn.on {
+  background: var(--wa-bg);
+  color: var(--wa-ink);
+  border: 1px solid var(--wa-line);
+}
+
+#smdWaShare .wa-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--wa-warn-bg);
+  border: 1px solid var(--wa-warn-bd);
+  color: var(--wa-warn-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+#smdWaShare .wa-banner .material-symbols-outlined {
+  font-size: 20px;
+  flex: none;
+  margin-top: 1px;
+}
+
+#smdWaShare .wa-inp {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--wa-line);
+  border-radius: 12px;
+  background: var(--wa-surface);
+  color: var(--wa-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+#smdWaShare .wa-hint {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--wa-muted);
+}
+#smdWaShare .wa-err {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--wa-err);
+  font-weight: 600;
+}
+
+#smdWaShare .wa-preview {
+  border: 1px solid var(--wa-line);
+  border-radius: 14px;
+  background: var(--wa-surface);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#smdWaShare .wa-pv-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--wa-muted);
+}
+#smdWaShare .wa-pv-tag {
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--wa-acc-soft);
+  color: var(--wa-acc);
+  font-size: 12px;
+  font-weight: 600;
+}
+#smdWaShare .wa-pv-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--wa-ink);
+}
+#smdWaShare .wa-pv-doc {
+  border-top: 1px solid var(--wa-line);
+  padding-top: 8px;
+  margin-top: 2px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--wa-muted);
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+#smdWaShare .wa-foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--wa-line);
+  background: var(--wa-bg);
+}
+#smdWaShare .wa-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 100ms ease-out, opacity 120ms ease-out;
+}
+#smdWaShare .wa-btn:not([disabled]):active,
+#smdWaShare .wa-seg-btn:active,
+#smdWaShare .wa-close:active {
+  transform: scale(0.985);
+}
+#smdWaShare .wa-btn.pri {
+  background: var(--wa-acc);
+  color: var(--wa-acc-ink);
+}
+#smdWaShare .wa-btn.sec {
+  background: var(--wa-surface);
+  color: var(--wa-ink);
+  border-color: var(--wa-line);
+}
+#smdWaShare .wa-btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+#smdWaShare :is(button, input):focus-visible {
+  outline: 2px solid var(--wa-acc);
+  outline-offset: 2px;
+}
+
+/* Entry-point WhatsApp action buttons meet >= 44px tap targets even under 0.95 Auto fit zoom */
+#smdDocs [data-dl-act="washare"],
+#smdShare [data-sh-act="wa-colleague"],
+#smdShare [data-sh-act="wa-msg"],
+#smdOpdEmr [data-oe-act="wa-followup"],
+#smdOpdEmr [data-oe-act="rx-share"],
+html body #rxSheet #rxWa,
+html body #rxSheet #rxExpWa {
+  min-height: 47px;
+}
+#smdDocs [data-dl-act="washare"],
+#smdShare [data-sh-act="wa-colleague"],
+#smdShare [data-sh-act="wa-msg"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+html body #rxSheet .rx-dock-quick:has(#rxcOpen):has(#rxWa) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #smdWaShare, #smdWaShare * {
+    transition: none !important;
+    transform: none !important;
+  }
+}

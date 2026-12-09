@@ -22,7 +22,7 @@
     { role: "resident", tt: "Residents", sub: "Specialty and training",
       acts: ["pglog", "surgx", "staging", "oncohome", "oncotree", "retinalscan", "kardia", "kardiox", "thorex", "sknx", "ward", "hospital", "kxinbox"] },
     { role: "doctor", tt: "Doctors", sub: "Practice and clinic",
-      acts: ["followcare", "maitri", "queue", "agentconnect", "review", "govschemes"] }
+      acts: ["followcare", "maitri", "queue", "agentconnect", "review", "govschemes", "cme"] }
   ];
   // What each tool does, in one line, for the All tools list. Plain words, no dashes.
   var DESC = {
@@ -57,6 +57,7 @@
     electrolytes: "Correct sodium, potassium and other electrolytes.",
     hospital: "Your hospital's OPD, ICU and ward in one place.",
     govschemes: "Government scheme package codes and rates.",
+    cme: "Log CME and CPD credits for State Medical Council renewal.",
     icdsearch: "Search ICD-10 and ICD-11 diagnosis codes.",
     icu: "Critical care tools for ICU and ward patients.",
     codeblue: "Cardiac arrest timer with spoken cues, plus practice cases.",
@@ -81,8 +82,8 @@
     student: ["clinix", "prep", "kxlearn", "askai", "codeblue", "atlas", "guidelines", "ophthalmos", "tokos", "narke"],
     intern: ["askai", "dosecalc", "icu", "docs", "interactions", "speckit", "dictate", "neo", "icdsearch"],
     resident: ["pglog", "askai", "speckit", "kxinbox", "docs", "dictate", "ward", "dosecalc", "icdsearch"],
-    doctor: ["askai", "speckit", "docs", "followcare", "kxinbox", "dictate", "maitri", "govschemes", "icdsearch"],
-    none: ["askai", "speckit", "clinix", "docs", "interactions", "guidelines", "dosecalc", "kxlearn"]
+    doctor: ["askai", "speckit", "docs", "followcare", "kxinbox", "dictate", "maitri", "cme", "govschemes", "icdsearch"],
+    none: ["askai", "speckit", "clinix", "docs", "interactions", "guidelines", "dosecalc", "cme", "kxlearn"]
   };
   // Specialty starter packs, by specialty-kits.js kit id (smd_my_specialty). They go in front of the role's tools.
   var PACKS = {
@@ -171,7 +172,7 @@
       acts: ["dosecalc", "icu", "neo", "codeblue", "insulin", "electrolytes", "interactions", "speckit", "surgx", "oncohome", "oncotree",
         "staging", "kardiox", "thorex", "sknx", "retinalscan", "docs", "dictate", "icdsearch"] },
     { id: "practice", tt: "Practice", sub: "Your patients, clinic and records",
-      acts: ["queue", "followcare", "maitri", "ward", "kxinbox", "pglog", "govschemes", "agentconnect", "review"] }
+      acts: ["queue", "followcare", "maitri", "ward", "kxinbox", "pglog", "cme", "govschemes", "agentconnect", "review"] }
   ];
   // Branches for the specialty tab. `kits` are specialty-kits.js ids (smd_my_specialty) that open this branch.
   // `acts` are its tools, best first; ineligible ones (flag off, ONCQIS hiding OncoTree) drop out in home.js.
@@ -284,7 +285,8 @@
     govschemes: ["scheme", "pmjay", "ayushman", "arogyasri", "package", "insurance"],
     agentconnect: ["emr", "his", "hospital system"],
     speckit: ["specialty kit", "paeds", "ent", "psychiatry", "dental"],
-    review: ["approve", "review content"]
+    review: ["approve", "review content"],
+    cme: ["cme", "cpd", "credit hours", "medical council", "renewal"]
   };
   function normQ(q) { return " " + String(q || "").toLowerCase().replace(/[^a-z0-9/+-]+/g, " ").replace(/\s+/g, " ").trim() + " "; }
   // Tools that fit a free-text problem, best first: [{act, hits}], most phrase hits first, longer phrases breaking ties.

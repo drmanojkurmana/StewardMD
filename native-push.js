@@ -406,8 +406,8 @@
         try {
           var ex = (a && a.notification && a.notification.extra) || {};
           // PrepNucleus daily reminder (prep-native.js): extra.route opens that screen through home.js's router.
-          // Nudges (prep-nudges.js) carry extra.prep, the PREP.open options for the exact screen.
-          if (ex.route && window.SMD_openRoute) { window.SMD_openRoute(ex.route, ex.prep); return; }
+          // Nudges (prep-nudges.js) carry extra.prep; digest reminders (digest.js) carry extra.slot.
+          if (ex.route && window.SMD_openRoute) { window.SMD_openRoute(ex.route, ex.prep || (ex.slot ? { slot: ex.slot } : undefined)); return; }
           routeUrl(ex.url);
         } catch (x) {}
       });
