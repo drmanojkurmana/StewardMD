@@ -1111,6 +1111,7 @@
         '<div class="sbr-card">' + toggle({ id: "swipeback", key: "smd_swipe_back", def: true, title: "Swipe from the left edge", sub: "Goes back one screen. On the home screen it opens the menu. Off: use the Back buttons." }) + "</div>" +
         // owner 2026-12-07: opt-in encrypted backup of the latest 10 MaiK conversations (maik-backup.js), off by default
         (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.settingsHTML ? '<div class="sbr-card">' + SMD_MAIK_BACKUP.settingsHTML() + "</div>" : "") +
+        (window.SMD_DIGEST_UI && SMD_DIGEST_UI.settingsHTML && SMD_DIGEST_UI.settingsHTML() ? '<div class="sbr-card" data-digest-card>' + SMD_DIGEST_UI.settingsHTML() + "</div>" : "") +
         watchRow() +
         otaSectionHTML() +
         '<div class="sbr-sec">Advanced</div>' +
@@ -1128,6 +1129,7 @@
     try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.wireSettings) SMD_MAIK_ENGINE.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { wireOtaSection(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { if (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.wireSettings) SMD_MAIK_BACKUP.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
+    try { if (window.SMD_DIGEST_UI && SMD_DIGEST_UI.wireSettings) SMD_DIGEST_UI.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     ov.addEventListener("click", function (e) {
       var t = e.target; if (!t || !t.closest) return;
       if (t.closest("[data-sset=close]")) { closeSettingsPage(); return; }

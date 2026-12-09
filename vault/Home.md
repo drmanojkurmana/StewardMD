@@ -79,6 +79,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 - [[Today in Medical History]] - the home Pro banner flips to today's event and back every 5 s; tap for the day's sheet. Flag `smd_today_history` (default on)
 - [[Dynamic Notifications]] — every in-app notification (toast, foreground push, local) as a
   Dynamic Island card. Flag `smd_dyn_notify` (default on).
+- [[Digest]] — twice-daily opt-in morning rounds (07:30) and night-duty (20:00) local reminder and Today Digest sheet (counts only, PHI-free). Flag `smd_digest` (default OFF).
 - [[Widgets]] — iOS home-screen and Lock Screen widgets. Ask MaiK ships three surfaces the
   owner picks in Edit Widget; read the `topCritical` contract gotcha before touching the parser.
 - [[Role-Tiers]] - PROPOSED role-based plans (UG Student to Clinician Pro, WardSynQ): who gets what, devices, audit bugs, owner decisions
