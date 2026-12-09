@@ -52,7 +52,13 @@ test("index.html references bumped ?v= tokens for all Phase 2 client files", () 
     "/personal-clinic.js?v=gold6-pm1-wa1",
     "/shared-clinic-ui.js?v=sc2-pm1-sp1-wa1"
   ]) {
-    assert.ok(html.includes(needle), "index.html missing " + needle);
+    // A later merge may append another feature's marker to the same token (share4-col1-digest1-wa1),
+    // so check the file's token carries every marker of the expected one, in any position.
+    const m = /^(\/[^?]+)\?v=(.*)$/.exec(needle);
+    if (!m) { assert.ok(html.includes(needle), "index.html missing " + needle); continue; }
+    const got = (new RegExp(m[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\?v=([^\"]*)").exec(html) || [])[1];
+    assert.ok(got != null, "index.html missing " + m[1]);
+    for (const mark of m[2].replace(/\.$/, "").split("-")) assert.ok(got.split("-").includes(mark) || got.startsWith(m[2].replace(/\.$/, "")), "index.html " + m[1] + " token " + got + " lacks " + mark);
   }
 });
 
