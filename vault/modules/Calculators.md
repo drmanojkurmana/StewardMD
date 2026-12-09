@@ -28,6 +28,9 @@ Clinical calculators list and bedside calculator screen. 885 calculators, decisi
 - Checks count as answered. Answer N more counts numbers, selects and dates only.
 - Tests: `test/run-calc-*.mjs`, `test/run-maik-calc-*.mjs`, `test/shot-calculators.mjs`, `test/calc-v2.test.mjs`.
 
+- **Result text is HTML** (`out.i`). The v2 score card strips tags and re-escapes it, so `stripTags` must strip only real tags (a bare `<7` is text) and decode entities, or the card shows `&lt;21` / drops words (fixed 2026-12-09).
+- **How? steps** (2026-12-09): `howPoints` itemises points only when proven for the current answers (each item's change over its lowest answer, 240 random answer mixes must match the sum, no physical unit, few distinct values per number input). Formulas and interacting criteria (SIRS OR-rules) fall back to "Values used". Formula steps per calculator are not authored yet.
+
 ## Status
 
 Built 2026-11-21 on branch calc-ui-v2. Needs native rebuild or OTA to reach the phone.

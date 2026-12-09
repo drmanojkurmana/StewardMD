@@ -8543,7 +8543,12 @@
     if(/height/.test(lbl)) return "height";
     return null;
   }
-  function stripTags(s){ return String(s||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim(); }
+  // Result text is HTML: strip only real tags (a bare "<7" is text) and decode entities, since callers esc() it again.
+  function decodeEnt(s){ return String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, function(m, e){
+    var k=e.toLowerCase(), named={lt:"<",gt:">",amp:"&",quot:'"',apos:"'",nbsp:" ",ge:"\u2265",le:"\u2264",minus:"\u2212",times:"\u00d7",middot:"\u00b7"};
+    if(k.charAt(0)==="#"){ var n=k.charAt(1)==="x"?parseInt(k.slice(2),16):parseInt(k.slice(1),10); return n>0&&n<0x10000?String.fromCharCode(n):m; }
+    return named.hasOwnProperty(k)?named[k]:m; }); }
+  function stripTags(s){ return decodeEnt(String(s||"").replace(/<\/?[a-zA-Z][^<>]*>/g," ")).replace(/\s+/g," ").trim(); }
   function scaleFor(c, out){
     if(!out||out.v==null) return null;
     var u=String(out.u||"");
@@ -8572,6 +8577,54 @@
     }
     return null;
   }
+  /* "How?" steps. Points are itemised only when proven for these answers: each answer's points are what it adds over
+     that question's lowest-scoring answer (or the option's own "(+N)" label), and the rows must add up exactly to the
+     total the calculator returned. Anything that fails the proof (formulas, interacting items) shows values used instead. */
+  function numOf(o){ if(!o||o.err||o.html||o.v==null) return null; var n=typeof o.v==="number"?o.v:(/^\s*-?\d+(\.\d+)?\s*$/.test(String(o.v))?parseFloat(o.v):NaN); return isFinite(n)?n:null; }
+  function scoreAt(c, v){ try { return numOf(c.compute(v)); } catch(e){ return null; } }
+  function halfStep(x){ return Math.abs(x*2-Math.round(x*2))<1e-9; }
+  function probesFor(c, f, v){
+    if(f.type==="check") return [true,false];
+    if(f.type==="select") return (f.opts||[]).map(function(o){ return o.v; }).filter(function(x){ return x!==""&&x!=null; });
+    if(!c._lits){ var m=String(c.compute).match(/\d+(\.\d+)?/g)||[], seen={}; c._lits=[]; m.forEach(function(x){ var n=parseFloat(x); if(!seen[n]){ seen[n]=1; c._lits.push(n); } }); }
+    var out=[v[f.id]]; c._lits.forEach(function(L){ [L,L-1,L+1,L-0.01,L+0.01,-L].forEach(function(x){ out.push(x); }); });
+    return out;
+  }
+  function howPoints(c, v, out){
+    var total=numOf(out); if(total==null||!halfStep(total)) return null;
+    if(!/^\s*(\/\s*\d|points?\b|pts?\b|score\b|criteria\b|$)/i.test(String(out.u||""))) return null;   // a unit means a formula
+    var ins=c.inputs, alts=[], rows=[], sum=0, i, j, k;
+    function at(id, x){ var w={}; for(var q in v) w[q]=v[q]; w[id]=x; return w; }
+    for(i=0;i<ins.length;i++){
+      var f=ins[i];
+      if(f.type!=="check"&&f.type!=="select"&&f.type!=="number") return null;
+      var pr=probesFor(c, f, v), lo=null, seenV={}, nV=0, keep=[], d=[];
+      for(j=0;j<pr.length;j++){ var sc=scoreAt(c, at(f.id, pr[j])); if(sc==null) continue; if(!seenV[sc]){ seenV[sc]=1; nV++; } if(lo==null||sc<lo) lo=sc; keep.push(pr[j]); d.push(sc-total); }
+      if(lo==null||nV>8||!halfStep(total-lo)) return null;   // many distinct values = a continuous formula
+      alts.push({ id:f.id, x:keep, d:d });
+      rows.push({ f:f, pts:total-lo }); sum+=total-lo;
+    }
+    // Additivity proof: any mix of answers must score exactly the current total plus each answer's own change.
+    var seed=7;
+    for(k=0;k<240;k++){
+      var w={}, pred=total; for(var q in v) w[q]=v[q];
+      for(i=0;i<alts.length;i++){ seed=(seed*1103515245+12345)%2147483648; var ix=seed%alts[i].x.length; w[alts[i].id]=alts[i].x[ix]; pred+=alts[i].d[ix]; }
+      var got=scoreAt(c, w); if(got!=null&&Math.abs(got-pred)>1e-9) return null;
+    }
+    var floor=total-sum;
+    // Prefer the option's printed points when every labelled answer agrees with the proven total.
+    var labSum=0; rows.forEach(function(r){ var lp=r.f.type==="select"?pointsFor(r.f, v):null; r.lab=lp; labSum+=(lp!=null?lp:r.pts); });
+    if(Math.abs(labSum-total)<1e-9){ rows.forEach(function(r){ if(r.lab!=null) r.pts=r.lab; }); floor=0; }
+    return { rows:rows, floor:floor, total:total };
+  }
+  function answerText(f, val){
+    if(f.type==="check") return val?"Yes":"No";
+    if(f.type==="select"){ if(val===""||val==null) return "Not answered"; var o=f.opts||[]; for(var i=0;i<o.length;i++) if(String(o[i].v)===String(val)) return String(o[i].t).replace(/\s*\(\+?-?\d+(\.\d+)?\)\s*$/,""); return String(val); }
+    if(typeof val==="number"&&!isNaN(val)) return String(val)+(f.unit?" "+f.unit:"");
+    if(f.type==="date"&&val) return String(val);
+    return "Not answered";
+  }
+  function fmtPts(n){ return (n<0?"−":"")+String(Math.abs(n)); }
   function buildMaikQuestion(c){
     var v=readValuesSafe(c);
     var parts=[];
@@ -8853,19 +8906,24 @@
     if(btn){ btn.classList.toggle("on", !!inp.checked); btn.setAttribute("aria-checked", inp.checked?"true":"false"); }
   }
   function breakdownHTML(c, v, out){
-    var rows=c.inputs.map(function(f){
-      var val=v[f.id], disp="";
-      if(f.type==="check") disp=val?"Yes":"No";
-      else if(f.type==="select"){
-        if(val===""||val==null) disp="Not answered";
-        else { disp=String(val); var opts=f.opts||[]; for(var i=0;i<opts.length;i++) if(String(opts[i].v)===String(val)) disp=opts[i].t; }
-      }
-      else if(typeof val==="number"&&!isNaN(val)) disp=String(val)+(f.unit?" "+f.unit:"");
-      else disp="Not answered";
-      var pts=pointsFor(f, v);
-      return '<div class="mc-bd-row"><span>'+esc(cleanLabel(f.label,f.unit))+'</span><span class="mc-bd-val">'+esc(disp)+'</span><span class="mc-bd-pt">'+(pts==null?"":("+"+pts))+'</span></div>';
-    }).join("");
-    return '<div class="mc-bd">'+rows+'</div>';
+    var hp=(c.inputs.length>1)?howPoints(c, v, out):null, h='<div class="mc-how">';
+    if(hp){
+      h+='<div class="mc-how-h">How the score was worked out</div><div class="mc-bd">';
+      var terms=[];
+      hp.rows.forEach(function(r){
+        var val=v[r.f.id];
+        h+='<div class="mc-bd-row'+(r.pts?"":" mc-bd-zero")+'"><span>'+esc(cleanLabel(r.f.label,r.f.unit))+'</span><span class="mc-bd-val">'+esc(answerText(r.f, val))+'</span><span class="mc-bd-pt">'+(r.pts>0?"+":"")+fmtPts(r.pts)+'</span></div>';
+        if(r.pts) terms.push(r.pts);
+      });
+      if(hp.floor){ h+='<div class="mc-bd-row"><span>Lowest possible score</span><span class="mc-bd-val"></span><span class="mc-bd-pt">'+fmtPts(hp.floor)+'</span></div>'; terms.unshift(hp.floor); }
+      var sumTxt=terms.length?terms.map(function(t, ix){ return ix===0?fmtPts(t):(t<0?" − "+Math.abs(t):" + "+t); }).join(""):"0";
+      h+='</div><div class="mc-how-sum">'+esc(sumTxt)+' = <b>'+esc(fmtPts(hp.total))+'</b>'+(out.u&&!/^\s*\//.test(out.u)?" "+esc(out.u):"")+'</div>';
+    } else {
+      h+='<div class="mc-how-h">Values used</div><div class="mc-bd">';
+      c.inputs.forEach(function(f){ h+='<div class="mc-bd-row mc-bd-2"><span>'+esc(cleanLabel(f.label,f.unit))+'</span><span class="mc-bd-val">'+esc(answerText(f, v[f.id]))+'</span></div>'; });
+      h+='</div><div class="mc-how-sum">Result: <b>'+esc(out.v)+'</b>'+(out.u?" "+esc(out.u):"")+'</div>';
+    }
+    return h+'</div>';
   }
   function updateScoreCard(c, out){
     var card=document.getElementById("mcScore_"+c.id); if(!card) return;
@@ -8885,7 +8943,7 @@
     var verdict=stripTags(out.i||"");
     // The band word is the calculator's own bold lead (<b>Admit</b>); otherwise the first sentence.
     var bm=/^\s*<b>([^<]{1,60})<\/b>/.exec(String(out.i||""));
-    var first=bm?bm[1]:(verdict.split(".")[0]||"");
+    var first=bm?decodeEnt(bm[1]):(verdict.split(".")[0]||"");
     var rest=bm?stripTags(String(out.i).slice(bm[0].length)):verdict.slice(first.length).replace(/^\.\s*/,"");
     // Colour only where the calculator's own cut-off says which side the value is on; never guessed.
     var band=(sc&&sc.cuts.length)?(sc.val>sc.cuts[0]?"mc-band-hi":"mc-band-lo"):"";
@@ -8900,6 +8958,7 @@
     rest=rest.replace(/^[\s.:]+/,"");
     var fw=first.replace(/[.\s]+$/,"");
     h+='<div class="mc-score-verdict">'+(/^\(/.test(rest)?'<b>'+esc(fw)+'</b> '+esc(rest):'<b>'+esc(fw)+'.</b>'+(rest?' '+esc(rest):""))+'</div>';
+    h+='<span class="mc-how-pill"><span class="mc-how-show">How?</span><span class="mc-how-hide">Hide steps</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>';
     main.innerHTML=h;
     var v=readValuesSafe(c);
     det.innerHTML=breakdownHTML(c, v, out)+   // the verdict line above already carries the full interpretation
@@ -9473,6 +9532,17 @@
       Q+" .mc-score-verdict b{font-weight:800}",
       Q+" .mc-score-todo{font:700 16px var(--a-font)!important}",
       Q+" .mc-score-detail{padding:0 20px 16px!important}",
+      Q+" .mc-how-pill{display:inline-flex;align-items:center;gap:4px;margin-top:12px;min-height:32px;padding:0 12px;border:1px solid var(--a-line);border-radius:16px;font:600 13px var(--a-font);color:var(--a-mut)}",
+      Q+" .mc-how-pill svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform 200ms cubic-bezier(.23,1,.32,1)}",
+      Q+" .mc-how-hide,"+Q+" .mc-score-open .mc-how-show{display:none}",
+      Q+" .mc-score-open .mc-how-hide{display:inline}",
+      Q+" .mc-score-open .mc-how-pill svg{transform:rotate(180deg)}",
+      Q+" .mc-score-bar:active .mc-how-pill{transform:scale(.97)}",
+      Q+" .mc-how-h{font:600 13px var(--a-font);color:var(--a-mut);margin:4px 0 4px}",
+      Q+" .mc-how .mc-bd{margin-top:0;border-top:1px solid var(--a-line)}",
+      Q+" .mc-bd-row.mc-bd-2{grid-template-columns:1fr auto}",
+      Q+" .mc-bd-zero .mc-bd-pt{opacity:.55}",
+      Q+" .mc-how-sum{margin-top:10px;font:600 15px ui-monospace,'SF Mono',Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--a-ink);overflow-wrap:anywhere}",
       "body.dark "+Q+",body.dark "+Q+" .mc-body,body.dark "+Q+" #mcList,body.v3-dark "+Q+",body.v3-dark "+Q+" .mc-body,body.v3-dark "+Q+" #mcList,"+"body.dark "+Q+" .mc-top,body.dark "+Q+" .mc-pin,body.v3-dark "+Q+" .mc-top,body.v3-dark "+Q+" .mc-pin{background:#071318!important}"
 ,
       /* Ivory and forest (owner 2026-11-21): Newsreader for headings and score figures (licensed stand-in for Tiempos Text,
@@ -9707,5 +9777,5 @@
     if (c.cat && !CAT_ICON[c.cat]) CAT_ICON[c.cat] = "baby";
     return true;
   }
-  window.MEDCALC = { openList: openList, open: open, close: close, openInteractions: openInteractions, _calcs: CALCS, get: calcById, run: calcRun, list: calcList, find: calcFind, register: register, _v2: { on: calcV2On, recent: calcRecent, snapshot: patientSnapshot, maikQuestion: buildMaikQuestion, scaleFor: scaleFor, missingCount: missingCount, fillFromSnapshot: fillFromSnapshot, openCalcView: openCalcView, closeCalcView: closeCalcView } };
+  window.MEDCALC = { openList: openList, open: open, close: close, openInteractions: openInteractions, _calcs: CALCS, get: calcById, run: calcRun, list: calcList, find: calcFind, register: register, _v2: { on: calcV2On, recent: calcRecent, snapshot: patientSnapshot, maikQuestion: buildMaikQuestion, scaleFor: scaleFor, missingCount: missingCount, howPoints: howPoints, stripTags: stripTags, fillFromSnapshot: fillFromSnapshot, openCalcView: openCalcView, closeCalcView: closeCalcView } };
 })();
