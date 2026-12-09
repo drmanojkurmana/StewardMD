@@ -9,65 +9,274 @@
   ],
   "recommendations": [
     {
-      "tier": "guideline",
+      "tier": "icmr",
       "line": "empiric",
+      "regimenLabel": "Uncomplicated P. falciparum (rest of India, excluding North-East) - NCVBDC",
       "drugRefs": [
         {
-          "composition": "artemether-lumefantrine",
-          "regimenLabel": "Artemether-lumefantrine (ACT) — uncomplicated P. falciparum",
-          "dose": "80/480 mg (4 tablets)",
+          "composition": "artesunate + sulfadoxine-pyrimethamine",
+          "regimenLabel": "Artesunate + Sulfadoxine-Pyrimethamine (AS+SP) for 3 days",
+          "dose": "Artesunate 4 mg/kg/day x 3 d (adult >=15 y: 200 mg/day) + Sulfadoxine 25 mg/kg + Pyrimethamine 1.25 mg/kg single dose Day 1 (adult >=15 y: 1500 mg + 75 mg)",
           "route": "Oral",
-          "freq": "twice daily",
+          "freq": "AS once daily x 3 d; SP single dose Day 1",
           "duration": "3 days",
           "coverage": null,
-          "why": "First-line artemisinin-based combination therapy for uncomplicated falciparum malaria; the partner drug protects the artemisinin from resistance (WHO / NVBDCP)."
+          "why": "NCVBDC first-line ACT for uncomplicated P. falciparum outside North-Eastern states. SP is contraindicated in infants <5 months (use alternative ACT). Oral artemisinin monotherapy is banned in India."
         },
         {
           "composition": "primaquine",
-          "regimenLabel": "Primaquine (gametocytocidal / radical cure — G6PD-guided)",
-          "dose": "0.25 mg/kg single dose (falciparum); 0.25-0.5 mg/kg/day x 14 days (vivax radical cure)",
+          "regimenLabel": "Primaquine (single gametocytocidal dose on Day 2)",
+          "dose": "0.75 mg/kg (adult >=15 y: 45 mg)",
           "route": "Oral",
-          "freq": "per indication",
-          "duration": "single dose or 14 days",
+          "freq": "single dose on Day 2",
+          "duration": "1 day (single dose)",
           "coverage": null,
-          "why": "Single low-dose primaquine is gametocytocidal to interrupt falciparum transmission; a 14-day course gives radical cure of P. vivax hypnozoites. Screen G6PD before the 14-day course."
+          "why": "Kills P. falciparum gametocytes to block transmission. Contraindicated in pregnancy, infants <1 year, lactating women (NCVBDC MPHW 2025), and known G6PD deficiency."
         }
       ],
       "evidence": {
-        "source": "StewardMD (WHO / NVBDCP-aligned)",
+        "source": "NCVBDC / NVBDCP MoHFW India",
         "refs": [
-          "WHO Guidelines for Malaria",
-          "NVBDCP National Drug Policy on Malaria"
+          "National Drug Policy on Malaria (NVBDCP / NCVBDC, 2013)",
+          "Guidelines for Diagnosis and Treatment of Malaria in India (NIMR / NVBDCP, 2014)",
+          "Malaria Training Module for MPHW (NCVBDC, 2025)"
         ]
       }
     },
     {
-      "tier": "guideline",
-      "line": "alternative",
+      "tier": "icmr",
+      "line": "empiric",
+      "regimenLabel": "Uncomplicated P. falciparum (North-Eastern states: AS+SP resistance) - NCVBDC",
       "drugRefs": [
         {
-          "composition": "artesunate",
-          "regimenLabel": "IV Artesunate — severe/complicated malaria",
-          "dose": "2.4 mg/kg",
-          "route": "IV",
-          "freq": "at 0, 12, 24 h then once daily",
-          "duration": "until able to switch to a full oral ACT course",
+          "composition": "artemether-lumefantrine",
+          "regimenLabel": "Artemether-Lumefantrine (ACT-AL, 20/120 mg co-formulated) for 3 days",
+          "dose": ">34 kg (>14 y): 80/480 mg (4 tabs); 25-34 kg: 60/360 mg (3 tabs); 15-24 kg: 40/240 mg (2 tabs); 5-14 kg: 20/120 mg (1 tab)",
+          "route": "Oral",
+          "freq": "twice daily (6 total doses: 0 h, 8 h, then q12h Days 2-3)",
+          "duration": "3 days",
           "coverage": null,
-          "why": "IV artesunate is first-line for severe malaria (impaired consciousness, shock, high parasitaemia, organ dysfunction) — superior to quinine (WHO / SEAQUAMAT-AQUAMAT)."
+          "why": "Mandatory NCVBDC ACT across North-Eastern states (Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Tripura) due to SP resistance. Give with food/milk; contraindicated in children <5 kg and in 1st trimester pregnancy per NCVBDC. Pair with single-dose Primaquine 0.75 mg/kg on Day 2."
         }
       ],
       "evidence": {
-        "source": "StewardMD (WHO-aligned)",
+        "source": "NCVBDC / NVBDCP MoHFW India",
         "refs": [
-          "WHO Guidelines for Malaria"
+          "National Drug Policy on Malaria (NVBDCP / NCVBDC, 2013)",
+          "Guidelines for Diagnosis and Treatment of Malaria in India (NIMR / NVBDCP, 2014)",
+          "Malaria Training Module for MPHW (NCVBDC, 2025)"
+        ]
+      }
+    },
+    {
+      "tier": "icmr",
+      "line": "definitive",
+      "regimenLabel": "Uncomplicated P. vivax (and P. ovale) - NCVBDC",
+      "drugRefs": [
+        {
+          "composition": "chloroquine",
+          "regimenLabel": "Chloroquine (25 mg base/kg divided over 3 days)",
+          "dose": "10 mg base/kg Day 1, 10 mg base/kg Day 2, 5 mg base/kg Day 3 (adult >=15 y: 600 mg, 600 mg, 300 mg base; 1 tab = 150 mg base)",
+          "route": "Oral",
+          "freq": "once daily for 3 days",
+          "duration": "3 days",
+          "coverage": null,
+          "why": "NCVBDC first-line blood schizontocide for uncomplicated P. vivax (repeat dose if vomited within 30 minutes)."
+        },
+        {
+          "composition": "primaquine",
+          "regimenLabel": "Primaquine (14-day radical cure for P. vivax hypnozoites)",
+          "dose": "0.25 mg/kg/day (adult >=15 y: 15 mg/day)",
+          "route": "Oral",
+          "freq": "once daily (after food, under supervision)",
+          "duration": "14 days",
+          "coverage": null,
+          "why": "Prevents relapse from dormant liver hypnozoites. Check G6PD before starting where available; strictly contraindicated in G6PD deficiency, pregnancy, infants <1 year, and lactating women (NCVBDC MPHW 2025). Stop urgently if dark/cola urine, yellow sclerae, cyanotic lips, abdominal pain, or breathlessness occur."
+        }
+      ],
+      "evidence": {
+        "source": "NCVBDC / NVBDCP MoHFW India",
+        "refs": [
+          "National Drug Policy on Malaria (NVBDCP / NCVBDC, 2013)",
+          "Guidelines for Diagnosis and Treatment of Malaria in India (NIMR / NVBDCP, 2014)",
+          "Malaria Training Module for MPHW (NCVBDC, 2025)"
+        ]
+      }
+    },
+    {
+      "tier": "icmr",
+      "line": "alternative",
+      "regimenLabel": "Severe malaria (P. falciparum or severe P. vivax) - IV Artesunate + oral ACT",
+      "drugRefs": [
+        {
+          "composition": "artesunate",
+          "regimenLabel": "Artesunate IV (IM if IV access delayed) followed by full oral ACT",
+          "dose": "2.4 mg/kg",
+          "route": "IV (or IM anterior thigh)",
+          "freq": "at 0, 12, and 24 hours, then once daily (minimum 24 hours parenteral)",
+          "duration": "min 24 h parenteral until oral tolerated, then full 3-day oral ACT course",
+          "coverage": "Rapid parasite clearance across all asexual stages; lowers mortality compared with IV quinine in severe malaria.",
+          "why": null
+        },
+        {
+          "composition": "quinine",
+          "regimenLabel": "Quinine IV (if IV artesunate unavailable) or Oral Quinine in 1st trimester Pf",
+          "dose": "IV: 20 mg salt/kg load over 4 h in 5% dextrose (omit load if quinine/mefloquine given in prior 24 h; max 5 mg/kg/h; never bolus), then 10 mg/kg IV q8h (7 mg/kg q8h after 48 h). 1st trimester uncomplicated Pf: 10 mg salt/kg PO",
+          "route": "IV slow infusion (or Oral 10 mg/kg TID x 7 d in 1st trimester Pf)",
+          "freq": "q8h (TID)",
+          "duration": "IV until oral tolerated, complete 7 days oral quinine (+ doxycycline 100 mg/d or clindamycin in pregnancy/<8 y) or full 3-day oral ACT",
+          "coverage": "Alternative for severe malaria when artesunate is unavailable (or IM artemether 3.2 mg/kg then 1.6 mg/kg/day), and NCVBDC regimen for uncomplicated 1st-trimester Pf malaria.",
+          "why": null
+        }
+      ],
+      "evidence": {
+        "source": "NCVBDC / NVBDCP MoHFW India",
+        "refs": [
+          "National Drug Policy on Malaria (NVBDCP / NCVBDC, 2013)",
+          "Guidelines for Diagnosis and Treatment of Malaria in India (NIMR / NVBDCP, 2014)"
         ]
       }
     }
   ],
   "stewardship": {
     "coverageMatrix": null,
-    "deescalation": "Not applicable to antibiotics. Once species is confirmed, ensure species-appropriate antimalarial therapy is given (e.g., artemisinin-based combination therapy for P. falciparum per national guidelines; chloroquine plus primaquine for P. vivax in chloroquine-sensitive regions, with G6PD testing before primaquine).",
-    "regimens": [],
+    "deescalation": "Antibiotics are not indicated for malaria alone. Confirm species by thick/thin peripheral smear or RDT before or alongside antimalarial initiation, reassess clinical severity, and step down IV artesunate (after at least 24 hours and three doses) to a complete 3-day oral area-specific ACT once tolerating oral intake (plus Primaquine where indicated and not contraindicated). Evaluate for bacterial co-infection (e.g., non-typhoidal Salmonella or sepsis) only if shock, focal signs, or persistent fever warrant blood cultures and empiric antibacterial cover.",
+    "regimens": [
+      {
+        "label": "Uncomplicated P. falciparum (rest of India, excluding NE states)",
+        "drugs": [
+          {
+            "drug": "Artesunate + Sulfadoxine-Pyrimethamine (AS+SP)",
+            "dose": "Artesunate 4 mg/kg/day x 3 d (adult >=15 y: 200 mg/day) + Sulfadoxine 25 mg/kg + Pyrimethamine 1.25 mg/kg single dose on Day 1 (adult >=15 y: 1500 mg + 75 mg)",
+            "route": "Oral",
+            "frequency": "AS once daily x 3 d; SP once on Day 1",
+            "duration": "3 days",
+            "why": "NCVBDC first-line ACT outside North-Eastern states. SP is contraindicated in infants <5 months (use alternative ACT). Oral artemisinin monotherapy is banned."
+          },
+          {
+            "drug": "Primaquine (gametocytocidal)",
+            "dose": "0.75 mg/kg (adult >=15 y: 45 mg)",
+            "route": "Oral",
+            "frequency": "single dose on Day 2",
+            "duration": "1 day",
+            "why": "Blocks falciparum transmission. Contraindicated in pregnancy, infants <1 year, lactating women (NCVBDC MPHW 2025), and known G6PD deficiency."
+          }
+        ]
+      },
+      {
+        "label": "Uncomplicated P. falciparum (North-Eastern states: AS+SP resistant)",
+        "drugs": [
+          {
+            "drug": "Artemether-Lumefantrine (ACT-AL, 20/120 mg)",
+            "dose": ">34 kg (>14 y): 80/480 mg (4 tabs); 25-34 kg: 60/360 mg (3 tabs); 15-24 kg: 40/240 mg (2 tabs); 5-14 kg: 20/120 mg (1 tab)",
+            "route": "Oral",
+            "frequency": "twice daily (6 doses: 0 h, 8 h, then q12h Days 2-3; take with food/milk)",
+            "duration": "3 days",
+            "why": "Mandatory NCVBDC ACT in Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, and Tripura. Contraindicated in children <5 kg and 1st trimester of pregnancy per NCVBDC."
+          },
+          {
+            "drug": "Primaquine (gametocytocidal)",
+            "dose": "0.75 mg/kg (adult >=15 y: 45 mg)",
+            "route": "Oral",
+            "frequency": "single dose on Day 2",
+            "duration": "1 day",
+            "why": "Contraindicated in pregnancy, infants <1 year, lactating women (NCVBDC MPHW 2025), and known G6PD deficiency."
+          }
+        ]
+      },
+      {
+        "label": "Uncomplicated P. vivax (and P. ovale)",
+        "drugs": [
+          {
+            "drug": "Chloroquine",
+            "dose": "25 mg base/kg total: 10 mg/kg Day 1, 10 mg/kg Day 2, 5 mg/kg Day 3 (adult >=15 y: 600 mg, 600 mg, 300 mg base; 1 tab = 250 mg salt = 150 mg base)",
+            "route": "Oral",
+            "frequency": "once daily for 3 days",
+            "duration": "3 days",
+            "why": "First-line blood schizontocide for P. vivax under NCVBDC. Repeat dose if vomiting occurs within 30 minutes."
+          },
+          {
+            "drug": "Primaquine (radical cure of hypnozoites)",
+            "dose": "0.25 mg/kg/day (adult >=15 y: 15 mg/day)",
+            "route": "Oral",
+            "frequency": "once daily after food, under clinical supervision",
+            "duration": "14 days",
+            "why": "Prevents relapse. Check G6PD before starting where available; strictly contraindicated in G6PD deficiency, pregnancy, infants <1 year, and lactating women (NCVBDC MPHW 2025). Stop urgently for dark urine, jaundice, cyanosis, or breathlessness."
+          }
+        ]
+      },
+      {
+        "label": "Mixed infection (P. falciparum + P. vivax) & P. malariae",
+        "drugs": [
+          {
+            "drug": "Area-specific ACT (ACT-AL preferred for mixed; AS+SP + CQ if AL unavailable)",
+            "dose": "Full 3-day area-specific ACT regimen (ACT-AL covers both asexual Pf and Pv; SP lacks Pv activity)",
+            "route": "Oral",
+            "frequency": "per ACT schedule",
+            "duration": "3 days",
+            "why": "Treat mixed Pf + Pv with a full course of ACT plus 14-day primaquine. Treat P. malariae as uncomplicated P. falciparum."
+          },
+          {
+            "drug": "Primaquine (for mixed Pf + Pv)",
+            "dose": "0.25 mg/kg/day (adult >=15 y: 15 mg/day)",
+            "route": "Oral",
+            "frequency": "once daily",
+            "duration": "14 days",
+            "why": "Replaces single-dose PQ to eradicate P. vivax hypnozoites, provided no pregnancy, infancy <1 y, lactation, or G6PD deficiency."
+          }
+        ]
+      },
+      {
+        "label": "Severe malaria (P. falciparum or severe P. vivax)",
+        "drugs": [
+          {
+            "drug": "Artesunate (first-line parenteral)",
+            "dose": "2.4 mg/kg",
+            "route": "IV (or IM anterior thigh if IV delayed)",
+            "frequency": "at 0, 12, and 24 hours, then once daily (minimum 24 h parenteral)",
+            "duration": "until oral tolerated (>=24 h), followed by full 3-day oral area-specific ACT + PQ (if eligible)",
+            "why": "Drug of choice for severe malaria in NCVBDC guidelines. Reconstitute with supplied 5% sodium bicarbonate. Avoid mefloquine-containing ACT in cerebral malaria."
+          },
+          {
+            "drug": "Alternatives if IV artesunate unavailable: IV Quinine or IM Artemether",
+            "dose": "Quinine IV: 20 mg salt/kg over 4 h in 5% dextrose (omit load if quinine given in prior 24 h; max 5 mg/kg/h; never bolus) then 10 mg/kg q8h (7 mg/kg after 48 h). OR IM Artemether: 3.2 mg/kg Day 1 then 1.6 mg/kg/day (min 24 h) -> complete full 3-day oral ACT (or 7-day oral quinine + doxycycline/clindamycin)",
+            "route": "IV infusion or IM",
+            "frequency": "q8h (quinine) or once daily (IM artemether)",
+            "duration": "complete full 3-day oral ACT or 7-day quinine course",
+            "coverage": "Also avoid corticosteroids, IV mannitol, heparin, adrenaline, and overhydration in severe malaria."
+          }
+        ]
+      },
+      {
+        "label": "Pregnancy rules (NCVBDC guidelines)",
+        "drugs": [
+          {
+            "drug": "1st trimester uncomplicated P. falciparum: Quinine (oral)",
+            "dose": "10 mg salt/kg (NCVBDC withholds ACT in 1st trimester)",
+            "route": "Oral",
+            "frequency": "three times daily (TID)",
+            "duration": "7 days",
+            "why": "Take with food and monitor blood glucose for hypoglycaemia. Note: 2nd and 3rd trimester uncomplicated Pf is treated with area-specific oral ACT (ACT-AL in NE states, AS+SP in other states)."
+          },
+          {
+            "drug": "2nd & 3rd trimester uncomplicated P. falciparum: Area-specific ACT; P. vivax (any trimester): Chloroquine",
+            "dose": "ACT: 3-day AS+SP (rest of India) or ACT-AL (NE states). P. vivax (all trimesters): Chloroquine 25 mg base/kg over 3 days (10, 10, 5 mg/kg)",
+            "route": "Oral",
+            "frequency": "per ACT or 3-day CQ schedule",
+            "duration": "3 days",
+            "why": "Primaquine is strictly contraindicated throughout all trimesters of pregnancy and during lactation; defer radical cure until postpartum (NCVBDC recommends suppressive weekly CQ 300 mg base/week in pregnant Pv until delivery)."
+          },
+          {
+            "drug": "Severe malaria in pregnancy: IV Artesunate (any trimester)",
+            "dose": "2.4 mg/kg IV at 0, 12, 24 h then once daily, followed by trimester-appropriate oral regimen",
+            "route": "IV (never delay resuscitation)",
+            "frequency": "0, 12, 24 h then once daily",
+            "duration": "min 24 h parenteral, then full oral course",
+            "why": "NCVBDC National Drug Policy (2013) permits parenteral artemisinin derivatives in all trimesters for severe malaria to save maternal life and avoid quinine hypoglycaemia (Diag/Tx 2014 notes IV quinine in 1st trimester if preferred or IV artesunate if unavailable/lifesaving). Doxycycline is contraindicated in pregnancy."
+          }
+        ]
+      }
+    ],
     "toxicityFactors": [
       "fever",
       "hypotension",
@@ -76,25 +285,33 @@
       "jaundice"
     ],
     "framework": [
-      "This is a parasitic, not bacterial, infection — antibiotics provide no benefit and should not be given for malaria itself.",
-      "Confirm species by peripheral smear (gold standard, also allows parasite density quantification) or rapid diagnostic test before starting species-specific antimalarial therapy.",
-      "Watch closely for severity criteria (P. falciparum): impaired consciousness, acidosis, hypoglycemia, severe anemia, renal impairment, pulmonary edema, significant bleeding, shock, or high parasitemia — any of these mandate IV artesunate and higher level of care, not oral therapy."
+      "Malaria is a protozoal infection, not bacterial: antibacterial agents have no antimalarial activity and should not be started for uncomplicated malaria alone.",
+      "Always obtain peripheral blood smear (thick/thin for species and parasitaemia) or bivalent RDT before treatment, and classify clinically as uncomplicated vs severe/complicated.",
+      "Follow India's NCVBDC region-specific Pf policy: AS+SP for 3 days in non-NE states vs ACT-AL (artemether-lumefantrine) for 3 days in the 7 North-Eastern states, plus single-dose primaquine 0.75 mg/kg on Day 2 (unless contraindicated).",
+      "For P. vivax, give Chloroquine 25 mg base/kg over 3 days plus Primaquine 0.25 mg/kg/day for 14 days for radical cure after checking G6PD / excluding pregnancy, infancy <1 year, and lactation.",
+      "Any severity sign (impaired consciousness, shock, hypoglycaemia, acidosis, severe anaemia, renal impairment, jaundice with organ dysfunction, pulmonary oedema, seizures, hyperparasitaemia) mandates immediate IV artesunate 2.4 mg/kg and ICU/inpatient monitoring."
     ]
   },
   "references": [
+    "National Drug Policy on Malaria (NVBDCP / NCVBDC, MoHFW India, 2013)",
+    "Guidelines for Diagnosis and Treatment of Malaria in India (NIMR / NVBDCP, MoHFW India, 2014)",
+    "Malaria Training Module for MPHW (NCVBDC, MoHFW India, 2025)",
     "WHO Guidelines for Malaria",
-    "National Vector Borne Disease Control Programme (NVBDCP) India Guidelines",
     "Harrison's Principles of Internal Medicine"
   ],
   "decision": {
     "status": "orange",
-    "label": "Antimalarial therapy indicated"
+    "label": "Antimalarial therapy indicated (not an antibiotic)"
   },
-  "antibioticRelevant": true,
+  "antibioticRelevant": false,
   "review": {
-    "status": "approved",
+    "status": "pending_owner_review",
     "reviewedBy": null,
-    "reviewedAt": null
+    "reviewedAt": null,
+    "guidelineName": "National Drug Policy on Malaria & Guidelines for Diagnosis and Treatment of Malaria in India (NVBDCP / NCVBDC, MoHFW)",
+    "guidelineYear": 2013,
+    "guidelineUrl": "https://ncvbdc.mohfw.gov.in/WriteReadData/l892s/National-Drug-Policy-2013.pdf",
+    "guidelineNotes": "Aligned with NCVBDC National Drug Policy on Malaria (2013), NIMR/NVBDCP Diagnosis and Treatment Guidelines (2014: https://ncvbdc.mohfw.gov.in/WriteReadData/l892s/20627628441542176662.pdf), and NCVBDC MPHW Training Module (2025: https://ncvbdc.mohfw.gov.in/Doc/Malaria-Training-Module-MPHW-2025.pdf)."
   },
   "version": 1
 }

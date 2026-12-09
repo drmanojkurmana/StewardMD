@@ -1092,28 +1092,38 @@
   // lossless vs the legacy literals -> byte-identical; tamper-provable as KB-driven).
   // Known display fields are assigned; the decision object's known fields are mutated
   // (any other fields preserved) so there is no field-loss risk. Idempotent.
-  var _kbClinicalApplied = false;
+  var _kbClinicalApplied = false, _kbClinicalCoreApplied = false;
   function kbApplyClinical() {
-    if (_kbClinicalApplied) return;
-    if (!(window.KB_CLINICAL && window.KB_CORE && window.SYNDROMES)) return;
-    var clin = window.KB_CLINICAL.syndromes, core = window.KB_CORE.diseases, S = window.SYNDROMES;
+    if (_kbClinicalApplied && _kbClinicalCoreApplied) return;
+    if (!(window.KB_CLINICAL && window.KB_CLINICAL.syndromes && window.SYNDROMES)) return;
+    var clin = window.KB_CLINICAL.syndromes, core = (window.KB_CORE && window.KB_CORE.diseases) || null, S = window.SYNDROMES;
     Object.keys(clin).forEach(function (id) {
-      var c = clin[id], k = core[id], s = S[id]; if (!s) return;
-      s.name = c.name; s.system = c.system;
-      s.toxicityFactors = c.toxicityFactors; s.pathogens = c.pathogens;
-      s.firstLine = c.firstLine; s.alternatives = c.alternatives;
-      s.coverageMatrix = c.coverageMatrix; s.stewardship = c.stewardship;
-      s.investigations = c.investigations; s.deescalation = c.deescalation;
-      s.references = c.references; s.regimens = c.regimens;
-      s.antibioticRelevant = c.antibioticRelevant;
-      if (!s.decision) s.decision = {};
-      s.decision.status = c.decisionStatus; s.decision.label = c.decisionLabel;
-      s.decision.reasoning = (function (kk) { return function (e) { return kbReason(kk, e); }; })(k);
+      var c = clin[id], k = core ? core[id] : null, s = S[id]; if (!s) return;
+      if (!_kbClinicalApplied) {
+        s.name = c.name; s.system = c.system;
+        s.toxicityFactors = c.toxicityFactors; s.pathogens = c.pathogens;
+        s.firstLine = c.firstLine; s.alternatives = c.alternatives;
+        s.coverageMatrix = c.coverageMatrix; s.stewardship = c.stewardship;
+        s.investigations = c.investigations; s.deescalation = c.deescalation;
+        s.references = c.references; s.regimens = c.regimens;
+        s.antibioticRelevant = c.antibioticRelevant;
+        if (!s.decision) s.decision = {};
+        s.decision.status = c.decisionStatus; s.decision.label = c.decisionLabel;
+      }
+      if (k && !_kbClinicalCoreApplied) {
+        s.decision = s.decision || {};
+        s.decision.reasoning = (function (kk) { return function (e) { return kbReason(kk, e); }; })(k);
+      }
     });
-    if (window.KB_CLINICAL.ddxNi && window.KB_CLINICAL.ddxNi.length) DDX_NI = window.KB_CLINICAL.ddxNi;
+    if (!_kbClinicalApplied) mergeKbNiV2();
     _kbClinicalApplied = true;
+    if (core) _kbClinicalCoreApplied = true;
   }
   try { kbApplyClinical(); } catch (e) {}
+  try {
+    if (window.SMD_KB_READY && window.SMD_KB_READY.then) window.SMD_KB_READY.then(function () { try { kbApplyClinical(); } catch (e) {} }, function () {});
+    if (window.addEventListener) window.addEventListener("smd-kb-ready", function () { try { kbApplyClinical(); } catch (e) {} });
+  } catch (e) {}
 
   // Bridge generic presenting symptoms to the infection ontology's specific
   // keys so a generic pick still engages the relevant syndromes (infectious
@@ -1202,6 +1212,7 @@
     _niMergedV2 = true;
   }
   function differential() {
+    kbApplyClinical();
     ensureKbV2();
     ensureKbTests();
     mergeKbNiV2();
@@ -4765,6 +4776,66 @@
     if (row) row.addEventListener("scroll", function () { if (!row.__kbrRaf) row.__kbrRaf = requestAnimationFrame(function () { row.__kbrRaf = 0; coverPartial(); }); }, { passive: true });
     mark();
   }
+  var _txCache = {}, _txPending = {}, _openRefId = "";
+  function kbTxDrug(r) {
+    return {
+      drug: (r && (r.regimenLabel || r.composition || r.drug)) || "",
+      dose: (r && r.dose) || "",
+      route: (r && r.route) || "",
+      frequency: (r && (r.frequency || r.freq)) || "",
+      duration: (r && r.duration) || "",
+      why: (r && r.why) || "",
+      coverage: (r && r.coverage) || ""
+    };
+  }
+  function kbTxToRegimens(tx) {
+    if (!tx) return [];
+    var st = tx.stewardship;
+    if (st && st.regimens && st.regimens.length) {
+      return st.regimens.filter(function (g) { return g && g.drugs && g.drugs.length; });
+    }
+    if (tx.regimens && tx.regimens.length) {
+      return tx.regimens.filter(function (g) { return g && g.drugs && g.drugs.length; });
+    }
+    var recs = tx.recommendations || [], groups = [], byLabel = {};
+    for (var i = 0; i < recs.length; i++) {
+      var rec = recs[i], refs = rec && rec.drugRefs;
+      if (!refs || !refs.length) continue;
+      var line = rec.line || "empiric";
+      var label = rec.regimenLabel || (line === "alternative" ? "Alternative" : (line === "definitive" ? "Definitive" : "First-line"));
+      var mapped = refs.map(kbTxDrug).filter(function (d) { return d.drug; });
+      if (!mapped.length) continue;
+      if (!byLabel[label]) { byLabel[label] = { label: label, drugs: [] }; groups.push(byLabel[label]); }
+      Array.prototype.push.apply(byLabel[label].drugs, mapped);
+    }
+    return groups;
+  }
+  function kbTxCached(id) {
+    if (_txCache[id]) return _txCache[id];
+    var rag = window.KB_RAG && window.KB_RAG.treatments && window.KB_RAG.treatments[id];
+    if (rag) { _txCache[id] = rag; return rag; }
+    return null;
+  }
+  function kbTxFetch(id, cb) {
+    if (!id || _txPending[id] || Object.prototype.hasOwnProperty.call(_txCache, id)) return;
+    var url = "/kb/treatments/" + encodeURIComponent(id) + ".json";
+    var p = null;
+    if (window.SMD_CONTENT && window.SMD_CONTENT.fetchJSON) {
+      p = window.SMD_CONTENT.fetchJSON(url, { optional: true });
+    } else if (typeof fetch === "function") {
+      p = fetch(url).then(function (r) { return r && r.ok ? r.json() : null; }, function () { return null; });
+    }
+    if (!p || !p.then) return;
+    _txPending[id] = p;
+    p.then(function (data) {
+      delete _txPending[id];
+      _txCache[id] = data || false;
+      if (data && cb) cb(data);
+    }, function () {
+      delete _txPending[id];
+      _txCache[id] = false;
+    });
+  }
   function openDiseaseRef(id, opts) {
     var K = window.SMD_KBDATA, show = function () { openDiseaseRef0(id, opts); try { var m = root && root.querySelector("#dxMgmt"); if (m) m.removeAttribute("aria-busy"); } catch (e) {} };
     // lite: its full entry and the differential graph ("Related topics") first
@@ -4775,8 +4846,12 @@
     try { var rb = root && root.querySelector("#dxMgmt"); if (rb) { rb.innerHTML = ""; rb.setAttribute("aria-busy", "true"); } } catch (e) {}
   }
   function openDiseaseRef0(id, opts) {
-    kbSaveList("recent", [id].concat(kbReadList("recent").filter(function (x) { return x !== id; })).slice(0, 12));
-    try { if (window.SMD_KU) SMD_KU.emit("read", id); } catch (e) {}   // KU: reading clinical content
+    _openRefId = id;
+    if (!(opts && opts._txRefresh)) {
+      kbSaveList("recent", [id].concat(kbReadList("recent").filter(function (x) { return x !== id; })).slice(0, 12));
+      try { if (window.SMD_KU) SMD_KU.emit("read", id); } catch (e) {}   // KU: reading clinical content
+    }
+    try { kbApplyClinical(); } catch (e) {}
     var syn = (window.SYNDROMES || {})[id];
     var ni = null; (DDX_NI || []).forEach(function (d) { if (d.id === id) ni = d; });
     var H = (window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId && window.KB_ENRICHMENT.byId[id]) || null;
@@ -4802,17 +4877,46 @@
         var line = [d.dose, d.route, d.frequency, d.duration ? "for " + d.duration : ""].filter(Boolean).join(", ");
         return '<li><b>' + esc(d.drug) + '</b>' + (line ? ': ' + esc(line) : '') + (d.why || d.coverage ? '<div class="dx-mgmt-why">' + medFormat(d.why || d.coverage) + '</div>' : '') + '</li>';
       };
-      var regs = (syn.regimens && syn.regimens.length) ? syn.regimens
-        : [{ label: "First-line", drugs: syn.firstLine || [] }, { label: "Alternative", drugs: syn.alternatives || [] }];
+      var regs = (syn.regimens && syn.regimens.length)
+        ? syn.regimens.filter(function (g) { return g && g.drugs && g.drugs.length; })
+        : [];
+      var txFb = null;
+      if (!regs.length) {
+        txFb = kbTxCached(id);
+        if (txFb) regs = kbTxToRegimens(txFb);
+      }
+      if (!regs.length) {
+        regs = [{ label: "First-line", drugs: syn.firstLine || [] }, { label: "Alternative", drugs: syn.alternatives || [] }]
+          .filter(function (g) { return g && g.drugs && g.drugs.length; });
+      }
+      if (!regs.length && !txFb) {
+        kbTxFetch(id, function (data) {
+          var box = root && root.querySelector("#dxMgmt");
+          if (_openRefId !== id || !box || !box.classList.contains("on")) return;
+          if (!kbTxToRegimens(data).length) return;
+          var rOpts = { _txRefresh: true };
+          if (opts) for (var ok in opts) if (Object.prototype.hasOwnProperty.call(opts, ok)) rOpts[ok] = opts[ok];
+          openDiseaseRef0(id, rOpts);
+        });
+      }
+      var synDec = syn.decision || {};
+      var decLabel = synDec.label || "", decStatus = synDec.status || "";
+      if (txFb && txFb.decision && txFb.decision.label && (!decLabel || decLabel === "Antibiotics NOT indicated")) {
+        decLabel = txFb.decision.label;
+        decStatus = txFb.decision.status || decStatus;
+      }
+      var stList = (syn.stewardship && syn.stewardship.length) ? syn.stewardship
+        : (txFb && txFb.stewardship && txFb.stewardship.framework ? txFb.stewardship.framework : []);
+      var deesc = syn.deescalation || (txFb && txFb.stewardship && txFb.stewardship.deescalation) || "";
       var P = syn.pathogens || {}, orgs = [].concat(P.veryLikely || [], P.likely || []);
       // The likely organisms are the cause of the syndrome: they open the Causes section of the reader.
       synCauses = orgs.length ? '<p><b>Likely organisms:</b> ' + esc(orgs.join(", ")) + '</p>' : '';
-      synMgmt = (syn.decision && syn.decision.label ? '<p class="dx-mgmt-decision ' + esc(syn.decision.status || "") + '"><b>' + esc(syn.decision.label) + '</b></p>' : '') +
-        regs.filter(function (g) { return g.drugs && g.drugs.length; }).map(function (g) {
+      synMgmt = (decLabel ? '<p class="dx-mgmt-decision ' + esc(decStatus) + '"><b>' + esc(decLabel) + '</b></p>' : '') +
+        regs.map(function (g) {
           return '<div class="dx-mgmt-sec">' + esc(g.label || "Regimen") + '</div><ol class="dx-mgmt-tx">' + g.drugs.map(rx).join("") + '</ol>';
         }).join("") +
-        (syn.stewardship && syn.stewardship.length ? '<div class="dx-mgmt-sec">Stewardship</div><ul class="dx-mgmt-ul">' + syn.stewardship.map(function (x) { return '<li>' + medFormat(x) + '</li>'; }).join("") + '</ul>' : '') +
-        (syn.deescalation ? '<div class="dx-mgmt-sec">De-escalation</div><p>' + medFormat(syn.deescalation) + '</p>' : '');
+        (stList && stList.length ? '<div class="dx-mgmt-sec">Stewardship</div><ul class="dx-mgmt-ul">' + stList.map(function (x) { return '<li>' + medFormat(x) + '</li>'; }).join("") + '</ul>' : '') +
+        (deesc ? '<div class="dx-mgmt-sec">De-escalation</div><p>' + medFormat(deesc) + '</p>' : '');
     }
     /* ONE management place per disease page (owner, 2026-10-01). Since 2026-10-09 it is the
      * "Management and treatment" section of the reader body (kbReaderBodyHTML), in textbook order:
@@ -6475,7 +6579,7 @@
     setTimeout(renderImported, 60);
   }
 
-  window.DX = { _nlpCtx: function () { var c = nlpCtx(); return { syn: c.syn, numeric: c.numeric || {}, v2: !!c.v2 }; }, open: open, openWorkspace: openWorkspace, close: close, reset: resetAll, importPatient: importPatient, restore: restore, addFindings: addFindings, findingCatalog: findingCatalog, _state: S, _ni: DDX_NI, _differential: differential,
+  window.DX = { _nlpCtx: function () { var c = nlpCtx(); return { syn: c.syn, numeric: c.numeric || {}, v2: !!c.v2 }; }, open: open, openWorkspace: openWorkspace, close: close, reset: resetAll, importPatient: importPatient, restore: restore, addFindings: addFindings, findingCatalog: findingCatalog, _state: S, _ni: DDX_NI, _differential: differential, _applyKbClinical: kbApplyClinical, _txToRegimens: kbTxToRegimens,
     _nextQuestions: nextQuestions,
     _differentiate: differentiate, _dxAsk: dxAskOn, _openAsk: openAsk, // smd_dx_ask
     caseLog: caseLogRead, caseLogExport: caseLogExport, caseLogClear: function () { try { localStorage.removeItem(CASE_LOG_KEY); } catch (e) {} return true; },   // smd_case_log
