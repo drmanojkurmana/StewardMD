@@ -212,6 +212,21 @@
     return false;
   }
 
+  function openUrlFallback(dataURL, filename) {
+    try {
+      if (D && D.createElement && D.body) {
+        var a = D.createElement("a");
+        a.href = dataURL;
+        a.download = filename;
+        D.body.appendChild(a);
+        a.click();
+        a.remove();
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function shareFileOrText(opts) {
     opts = opts || {};
     var C = G.Capacitor, P = (C && C.Plugins) || {};
@@ -230,6 +245,149 @@
       return G.navigator.share({ title: opts.title || "StewardMD", text: opts.text || "" });
     }
     return Promise.resolve();
+  }
+
+  function shareDataUrl(dataURL, filename, opts) {
+    opts = opts || {};
+    var C = G.Capacitor, P = (C && C.Plugins) || {};
+    var native = false;
+    try { native = !!(C && (C.isNativePlatform ? C.isNativePlatform() : C.isNative)); } catch (e) {}
+    if (native && P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
+      var b64 = String(dataURL || "").split(",")[1] || "";
+      return P.Filesystem.writeFile({ path: filename, data: b64, directory: "CACHE" })
+        .then(function (w) {
+          if (P.Filesystem.getUri) {
+            return P.Filesystem.getUri({ path: filename, directory: "CACHE" }).catch(function () { return w; });
+          }
+          return w;
+        })
+        .then(function (res) {
+          var uri = (res && res.uri) || "";
+          return P.Share.share({
+            title: opts.title || "StewardMD",
+            text: opts.text || "",
+            url: uri || undefined,
+            files: uri ? [uri] : undefined,
+            dialogTitle: opts.dialogTitle || "Send on WhatsApp"
+          });
+        });
+    }
+    openUrlFallback(dataURL, filename);
+    if (G.navigator && G.navigator.share) {
+      return G.navigator.share({ title: opts.title || "StewardMD", text: opts.text || "" }).catch(function () {});
+    }
+    return Promise.resolve();
+  }
+
+  function jsPdfDataUrlFromHtml(html) {
+    if (!(G.SMD_PDF && G.SMD_PDF.ensurePdfEngine && D && D.createElement && D.body)) {
+      return Promise.reject(new Error("pdf-engine-unavailable"));
+    }
+    return G.SMD_PDF.ensurePdfEngine().then(function (engines) {
+      var H = engines.H, JS = engines.JS;
+      var s = String(html == null ? "" : html);
+      var style = (s.match(/<style[\s\S]*?<\/style>/gi) || [""]).join("\n");
+      var bodyInner = (s.match(/<body[^>]*>([\s\S]*?)<\/body>/i) || [null, s])[1];
+      var host = D.createElement("div");
+      host.style.cssText = "position:fixed;left:-9999px;top:0;width:794px;background:#fff;z-index:-1;color:#14202b";
+      host.innerHTML = style + '<div class="smd-pdf-container" style="padding:16px 20px;box-sizing:border-box;width:794px;background:#fff">' + bodyInner + "</div>";
+      D.body.appendChild(host);
+      var container = host.querySelector(".smd-pdf-container") || host;
+      return H(container, { scale: 2, backgroundColor: "#ffffff", useCORS: true }).then(function (canvas) {
+        try { host.remove(); } catch (e) {}
+        var pdf = new JS({ unit: "pt", format: "a4" });
+        var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+        var imgW = pw, imgH = canvas.height * (pw / Math.max(1, canvas.width));
+        var img = canvas.toDataURL("image/jpeg", 0.95);
+        var y = 0, guard = 0;
+        while (guard++ < 40) {
+          if (guard > 1) pdf.addPage();
+          pdf.addImage(img, "JPEG", 0, -y, imgW, imgH);
+          y += ph;
+          if (y >= imgH - 1) break;
+        }
+        return pdf.output("datauristring");
+      }, function (err) {
+        try { host.remove(); } catch (e) {}
+        throw err;
+      });
+    });
+  }
+
+  function shareHtmlPdf(html, filename, opts) {
+    opts = opts || {};
+    var safeName = String(filename || "stewardmd-sheet").replace(/[^\w.-]+/g, "-").replace(/\.pdf$/i, "");
+    var C = G.Capacitor, P = (C && C.Plugins) || {};
+    var native = false;
+    try { native = !!(C && (C.isNativePlatform ? C.isNativePlatform() : C.isNative)); } catch (e) {}
+
+    function fallbackHtmlOrPrint() {
+      if (native && P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
+        var hName = safeName + ".html";
+        return P.Filesystem.writeFile({ path: hName, data: String(html || ""), directory: "CACHE", encoding: "utf8" })
+          .then(function (w) {
+            if (P.Filesystem.getUri) {
+              return P.Filesystem.getUri({ path: hName, directory: "CACHE" }).catch(function () { return w; });
+            }
+            return w;
+          })
+          .then(function (res) {
+            var uri = (res && res.uri) || "";
+            return P.Share.share({
+              title: opts.title || "StewardMD",
+              text: opts.text || "",
+              url: uri || undefined,
+              files: uri ? [uri] : undefined,
+              dialogTitle: opts.dialogTitle || "Send on WhatsApp"
+            });
+          });
+      }
+      try {
+        if (D && D.createElement && D.body) {
+          var f = D.createElement("iframe");
+          f.setAttribute("aria-hidden", "true");
+          f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+          D.body.appendChild(f);
+          var doc = f.contentWindow.document;
+          doc.open(); doc.write(String(html || "")); doc.close();
+          setTimeout(function () {
+            try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {}
+            setTimeout(function () { try { f.remove(); } catch (e) {} }, 1500);
+          }, 300);
+        }
+      } catch (e) {}
+      return shareFileOrText({ title: opts.title, text: opts.text });
+    }
+
+    var rustP = (G.SMD_RUST_PDF_FROM_HTML && G.SMD_PDF_B64)
+      ? G.SMD_RUST_PDF_FROM_HTML(html, opts.title || "StewardMD").catch(function () { return null; })
+      : Promise.resolve(null);
+
+    return rustP.then(function (bytes) {
+      if (bytes && G.SMD_PDF_B64) {
+        return shareDataUrl("data:application/pdf;base64," + G.SMD_PDF_B64(bytes), safeName + ".pdf", opts);
+      }
+      if (native && P.VisionOcr && P.VisionOcr.htmlToPdf && P.Share && P.Share.share) {
+        return P.VisionOcr.htmlToPdf({ html: String(html || ""), filename: safeName }).then(function (res) {
+          var uri = res && (res.uri || res.path);
+          if (!uri) throw new Error("no-pdf");
+          return P.Share.share({
+            title: opts.title || "StewardMD",
+            text: opts.text || "",
+            url: uri,
+            files: [uri],
+            dialogTitle: opts.dialogTitle || "Send on WhatsApp"
+          });
+        }).catch(function () {
+          return jsPdfDataUrlFromHtml(html).then(function (du) {
+            return shareDataUrl(du, safeName + ".pdf", opts);
+          }).catch(fallbackHtmlOrPrint);
+        });
+      }
+      return jsPdfDataUrlFromHtml(html).then(function (du) {
+        return shareDataUrl(du, safeName + ".pdf", opts);
+      }).catch(fallbackHtmlOrPrint);
+    });
   }
 
   function triggerShareSheet() {
@@ -381,6 +539,8 @@
     openConfirm: openConfirm,
     close: close,
     shareFileOrText: shareFileOrText,
+    shareDataUrl: shareDataUrl,
+    shareHtmlPdf: shareHtmlPdf,
     settingsHTML: settingsHTML,
     wireSettings: wireSettings,
     _state: function () { return S; }
