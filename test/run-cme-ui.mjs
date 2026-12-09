@@ -247,7 +247,7 @@ const AUDIT = `(function(){
 async function auditScreen(label) {
   for (const dark of [false, true]) {
     await ev(`document.body.classList.toggle('dark', ${dark});true`);
-    await sleep(120);
+    await sleep(450);   // let the 140ms colour transitions finish before measuring contrast
     const theme = dark ? "dark" : "light";
     const r = await ev(AUDIT);
     ok(r && !r.low.length, `design audit (${label}, ${theme}): WCAG AA text contrast`, r && r.low);
