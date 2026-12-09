@@ -1313,6 +1313,10 @@
       // when off.
       if (window.PGLOG && PGLOG.open) PGLOG.open(); else toast("NMC Logbook loading…");
     },
+    cme: function () {
+      // CME/CPD credit tracker (flag smd_cme, default OFF). CME.open() checks smd_cme itself.
+      if (window.CME && CME.open) CME.open(); else toast("CME tracker loading…");
+    },
     surgx: function () {
       // SURGX (SURGˣ) — Surgical Intelligence. Like SknX/CliniX it is not code-gated via
       // SMD_XACCESS: SURGX.open() checks smd_surgx itself and is a complete no-op when off.
@@ -2225,6 +2229,8 @@
     // does not exist yet at tile-render time. Same fallback pattern as SURGX/ThoreX/CliniX above.
     { act: "pglog", ic: "history_edu", tt: "NMC eLOGBook", sub: "Log cases, get them signed", feat: true,
       eligible: pglogOn },
+    { act: "cme", ic: "verified_user", tt: "CME Credits", sub: "Log CPD hours for renewal", feat: true,
+      eligible: cmeOn },
     { act: "followcare", ic: "health_and_safety", tt: "FollowCare", sub: "Follow up after discharge",
       eligible: function () { try { var q = (location.search.match(/[?&]fc=([^&]+)/) || [])[1]; if (q != null) return (q === "1" || q === "on" || q === "true"); if (window.FollowCare && FollowCare.enabled) return FollowCare.enabled(); if (window.SMD_FOLLOWCARE_FLAGS && SMD_FOLLOWCARE_FLAGS.on) return SMD_FOLLOWCARE_FLAGS.on(); return localStorage.getItem("smd_followcare") !== "0"; } catch (e) { return true; } } },
     { act: "maitri", ic: "support_agent", tt: "MAiTRI", sub: "Recovery help for patients", feat: true, anim: "maitri",
@@ -3329,6 +3335,14 @@
       return localStorage.getItem("smd_pglog") !== "0";
     } catch (e) { return true; }
   }
+  function cmeOn() {
+    try {
+      if (window.SMD_CME_FLAGS && SMD_CME_FLAGS.bool) return SMD_CME_FLAGS.bool("smd_cme");
+      var q = (location.search.match(/[?&]cme=([^&]+)/) || [])[1];
+      if (q != null) return (q === "1" || q === "on" || q === "true");
+      return localStorage.getItem("smd_cme") === "1";
+    } catch (e) { return false; }
+  }
   // One flag check for every Govt Schemes entry point (HOME_TOOLS tile, Hospital hub, More sheet).
   function oncqisOn() { try { if (window.SMD_QUEUE_FLAGS && SMD_QUEUE_FLAGS.bool) return SMD_QUEUE_FLAGS.bool("smd_onco_home"); return localStorage.getItem("smd_onco_home") !== "0"; } catch (e) { return true; } }
   function govschemesOn() { return !!(window.SMD_GOVSCHEMES_FLAGS && SMD_GOVSCHEMES_FLAGS.bool("smd_govt_schemes")); }
@@ -3389,6 +3403,7 @@
       // the flag object does not exist yet when this sheet is built. Flag off = the row is absent,
       // not a row that opens nothing.
       (pglogOn() ? mi("book", "NMC eLOGBook", "Digital Residency Logbook &amp; Competency Portfolio Powered by AI", "pglog") : "") +
+      (cmeOn() ? mi("award", "CME Credits", "Track CPD hours for State Medical Council renewal", "cme") : "") +
       // AgentConnect: unified onboarding hub for doctor EMR login, IT protocol feeds, and WardSynq hospital ID.
       ((window.SMD_CONNECT_AGENT_BOOT && window.SMD_CONNECT_AGENT_BOOT.enabled)
         ? mi("hub", "AgentConnect", "Connect your hospital's EMR", "agentconnect")
@@ -4000,6 +4015,7 @@
         row("Hospital / college", "hospital", { value: "", placeholder: "Loading…", edit: false }) +
         row("Degree", "degree", { value: "", placeholder: "Loading…", edit: false }) +
         row("Speciality", "speciality", { value: "", placeholder: "Loading…", edit: false }) +
+        (cmeOn() ? row("State council", "stateCouncil", { value: "", placeholder: "Loading…", edit: false }) : "") +
         row("Gender", "gender", { value: acctGenderLabel(), placeholder: "Male", editLabel: "Change" }) +
         row("City", "city", { value: "", placeholder: "Loading…", edit: false }) +
         row("Phone", "phone", { value: "", placeholder: "Loading…", edit: false }) +
@@ -4081,6 +4097,7 @@
           row("Hospital", "hospital", { value: "", placeholder: "Loading…", edit: false }) +
           row("Degree", "degree", { value: "", placeholder: "Loading…", edit: false }) +
           row("Speciality", "speciality", { value: "", placeholder: "Loading…", edit: false }) +
+          (cmeOn() ? row("State council", "stateCouncil", { value: "", placeholder: "Loading…", edit: false }) : "") +
           row("Gender", "gender", { value: acctGenderLabel(), placeholder: "Male", editLabel: "Change" }) +
           row("City", "city", { value: "", placeholder: "Loading…", edit: false }) +
         '</div>' +
@@ -4352,6 +4369,7 @@
     }
     function offline(msg, why) {
       ["regno", "hospital", "city", "phone", "degree", "speciality"].forEach(function (k) { setRow(k, "", { placeholder: msg, edit: false }); });
+      if (cmeOn()) setRow("stateCouncil", "", { placeholder: msg, edit: false });
       regFromVerify(function (rn) { setRow("regno", rn, { edit: false }); });
       // The Mobile number row only paints from the profile doc, so without this it said Checking for
       // good. The account's phoneVerified claim is the server's own answer; show that instead.
@@ -4404,7 +4422,10 @@
      * so the server could answer, but a missing Firestore SDK used to end here on "Offline" without
      * asking it. With a uid, boot Firestore in the background AND carry on to the cache + server read. */
     if ((!uid || !fdb) && typeof window.SMD_loadFirebase === "function" && !(uid && acctFillProfessional._bootFailed)) {
-      if (!uid) ["regno", "hospital", "city", "phone", "degree", "speciality"].forEach(function (k) { setRow(k, "", { placeholder: "Loading…", edit: false }); });
+      if (!uid) {
+        ["regno", "hospital", "city", "phone", "degree", "speciality"].forEach(function (k) { setRow(k, "", { placeholder: "Loading…", edit: false }); });
+        if (cmeOn()) setRow("stateCouncil", "", { placeholder: "Loading…", edit: false });
+      }
       var since = acctFillProfessional._bootAt || 0;
       if (since && Date.now() - since < BOOT_MS) { if (!uid) return; }   // a live boot will refill the sheet
       else if (acctFillProfessional._bootFailed) { offline("Offline"); return; }   // Retry clears this
@@ -4545,6 +4566,36 @@
         if (R0) setRow("role", R0.labelOf(R0.current() || d.role), R0.isVerified() ? { edit: false } : { editLabel: (R0.current() || d.role) ? "Change" : "Choose" });
       } catch (e) {}
       setRow("speciality", d.speciality, { editLabel: d.speciality ? "Change" : "Choose" });
+      function paintStateCouncilRow(val) {
+        if (!cmeOn() || !document.body.contains(card)) return;
+        if (!val) { setRow("stateCouncil", "", { editLabel: "Choose" }); return; }
+        if (window.SMD_CME_STORE && SMD_CME_STORE.loadCouncils && window.SMD_CME_MODEL) {
+          SMD_CME_STORE.loadCouncils().then(function (cd) {
+            if (!document.body.contains(card)) return;
+            var c = SMD_CME_MODEL.findCouncil(cd, val);
+            setRow("stateCouncil", c ? c.name : val, { editLabel: "Change" });
+            wire();
+          }).catch(function () {
+            if (!document.body.contains(card)) return;
+            setRow("stateCouncil", val, { editLabel: "Change" });
+            wire();
+          });
+        } else {
+          setRow("stateCouncil", val, { editLabel: "Change" });
+        }
+      }
+      if (cmeOn()) {
+        var scVal = d.stateCouncil || "";
+        if (!scVal && window.SMD_CME_STORE && SMD_CME_STORE.loadState) {
+          try {
+            SMD_CME_STORE.loadState().then(function (sr) {
+              var id = sr && sr.state && sr.state.profile && sr.state.profile.stateCouncilId;
+              if (id) paintStateCouncilRow(id);
+            });
+          } catch (e) {}
+        }
+        paintStateCouncilRow(scVal);
+      }
       if (d.gender === "male" || d.gender === "female") { try { if (window.SMD_GENDER) SMD_GENDER.set(d.gender); else localStorage.setItem("smd_gender", d.gender); } catch (e) {} }
       setRow("gender", acctGenderLabel(), { editLabel: "Change" });
       setRow("city", d.city);
@@ -4616,6 +4667,28 @@
                 try { if (window.SMD_GENDER) SMD_GENDER.set(g); else localStorage.setItem("smd_gender", g); } catch (e) {}
                 save({ gender: g }).then(function () { if (window.toast) toast("Gender updated"); openAccount(); })
                   .catch(function () { if (window.toast) toast("Saved on this device. It will sync when you are online."); openAccount(); });
+              });
+              return;
+            }
+            if (f === "stateCouncil") {
+              var CS = window.SMD_CME_STORE, CM = window.SMD_CME_MODEL;
+              if (!CS || !CS.loadCouncils) { if (window.toast) toast("Still loading, try again in a moment"); return; }
+              CS.loadCouncils().then(function (cd) {
+                var list = (cd && cd.councils) || [];
+                var labels = list.map(function (c) { return c.name; });
+                if (!labels.length) { if (window.toast) toast("Council list unavailable"); return; }
+                openChoicePicker("Choose your State Medical Council", labels, function (pickedName) {
+                  var c = CM ? CM.findCouncil(cd, pickedName) : null;
+                  var cid = c ? c.id : pickedName;
+                  if (CS.setProfile) CS.setProfile({ stateCouncilId: cid });
+                  save({ stateCouncil: cid }).then(function () {
+                    if (window.toast) toast("State council updated");
+                    openAccount();
+                  }).catch(function () {
+                    if (window.toast) toast("Saved on this device");
+                    openAccount();
+                  });
+                });
               });
               return;
             }

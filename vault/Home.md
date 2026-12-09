@@ -56,6 +56,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 - [[NMC Logbook]] — the PG digital logbook required by PGMER-2023 5.2(v)-(vi): weekly e-logbook,
   monthly guide authentication, faculty verification, department oversight. **PG only** — UG/CBME
   deliberately not built. Every regulatory claim traces to `NMC_PG_LOGBOOK_REQUIREMENTS.md`.
+- [[CME]] — CME/CPD credit tracker toward State Medical Council renewal (flag `smd_cme`, default OFF; device-local AES-GCM store, encrypted certificate attachments, council table `ai_drafted` pending clinician review).
 
 ### Interop & compliance
 - [[ABDM]] — national health-data exchange (ABHA, HIP/HIU, consent); read the V3 reconciliation first
