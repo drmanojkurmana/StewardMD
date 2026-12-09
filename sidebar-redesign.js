@@ -58,6 +58,24 @@
     return '<svg viewBox="0 0 24 24" class="sbr-ic"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ICON[name] || "") + "</g></svg>";
   }
   function flag(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : v === "1"; } catch (e) { return def; } }
+  function autopayFlagOn() {
+    try {
+      if (window.SMD_UPI_AUTOPAY_FLAGS && typeof SMD_UPI_AUTOPAY_FLAGS.on === "function") return !!SMD_UPI_AUTOPAY_FLAGS.on();
+      var m = ((location && location.search) || "").match(/[?&]upiautopay=([^&]+)/);
+      if (m) { var q = decodeURIComponent(m[1]).toLowerCase(); return q === "1" || q === "true" || q === "on"; }
+      var v = localStorage.getItem("smd_upi_autopay");
+      return v === "1" || v === "true" || v === "on";
+    } catch (e) { return false; }
+  }
+  function subEsc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function subDate(ms) { try { return ms ? new Date(+ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : ""; } catch (e) { return ""; } }
+  function subApiUrl(p) { return (window.SMD_API_BASE || "") + p; }
+  function subIdToken() {
+    try {
+      var u = (window.SMD_AUTH && SMD_AUTH.currentUser) || (window.firebase && window.firebase.auth && window.firebase.auth().currentUser) || null;
+      return (u && typeof u.getIdToken === "function") ? u.getIdToken(false) : Promise.resolve(null);
+    } catch (e) { return Promise.resolve(null); }
+  }
   function toast(m) { try { if (window.toast) window.toast(m); } catch (e) {} }
   function hubOn() { return true; }   // one Profile, permanent (owner, 2026-09-27); smd_profile_hub retired
   function closeSB() { try { if (window.SB && SB.close) SB.close(); } catch (e) {} }
@@ -348,6 +366,27 @@
       ".sbr-set-ov .sbr-sw>span{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:left var(--smd-dur-routine,.16s) ease-out}",
       ".sbr-set-ov .sbr-sw.on>span{left:19px}",
       ".sbr-set-ov .sbr-note{font:500 11.5px/1.4 var(--sans,system-ui);color:var(--slate-soft,#5a7184);padding:6px 4px}",
+      /* ── UPI AutoPay mandate status card inside Settings ── */
+      ".sbr-sub-card{padding:14px 16px!important}",
+      ".sbr-sub-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}",
+      ".sbr-sub-main{flex:1;min-width:0}",
+      ".sbr-sub-title{font:600 15.5px/1.3 var(--sans,system-ui);color:var(--st-ink,var(--ink,#14202b))}",
+      ".sbr-sub-meta{font:400 13px/1.45 var(--sans,system-ui);color:var(--st-sub,var(--slate-soft,#5a7184));margin-top:3px}",
+      ".sbr-sub-pill{flex:0 0 auto;display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font:600 12px/1.2 var(--sans,system-ui);background:rgba(120,120,128,.14);color:var(--st-sub,var(--slate-soft,#5a7184))}",
+      ".sbr-sub-pill.ok{background:var(--teal-soft,#e3f1ee);color:var(--teal,#0e6e63)}",
+      ".sbr-sub-pill.warn{background:var(--yellow-bg,#fdf2de);color:var(--yellow,#92620a)}",
+      ".sbr-sub-pill.bad{background:var(--red-bg,#fbe7e9);color:var(--red,#ab1c2c)}",
+      ".sbr-sub-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}",
+      ".sbr-sub-btn{min-height:48px;padding:11px 16px;border-radius:10px;font:600 14px/1.2 var(--sans,system-ui);cursor:pointer;touch-action:manipulation;border:1px solid var(--line,#d7dee3);background:transparent;color:var(--st-ink,var(--ink,#14202b));transition:transform .12s ease-out,opacity .15s ease}",
+      ".sbr-sub-btn:active{transform:scale(.97)}",
+      ".sbr-sub-btn:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
+      ".sbr-sub-btn:disabled{opacity:.55;cursor:not-allowed}",
+      ".sbr-sub-btn.pri{border:none;background:#0e6e63;color:#fff}",
+      ".sbr-sub-btn.danger{border:1px solid var(--red-line,#efa9b1);background:var(--red-bg,#fbe7e9);color:var(--red,#ab1c2c)}",
+      ".sbr-sub-btn.sec{border:1px solid var(--st-sep,var(--line,#d7dee3));background:transparent;color:var(--st-ink,var(--ink,#14202b))}",
+      ".sbr-sub-confirm{margin-top:12px;padding-top:12px;border-top:1px solid var(--st-sep,var(--line,#d7dee3))}",
+      ".sbr-sub-confirm-txt{font:500 13px/1.45 var(--sans,system-ui);color:var(--st-ink,var(--ink,#14202b))}",
+      ".sbr-sub-err{margin-top:8px;font:500 12.5px/1.4 var(--sans,system-ui);color:var(--red,#ab1c2c)}",
       /* ── Experimental section & subpage styling ── */
       ".sbr-set-ov.sbr-exp-ov{z-index:100280}",
       "#xaGate{z-index:100300!important}",
@@ -445,6 +484,152 @@
     } catch (e) {}
     html += '<div class="sbr-note">Clinical engine settings for this device.</div>';
     return html;
+  }
+
+  function subSectionHTML() {
+    if (!autopayFlagOn()) return "";
+    return '<div class="sbr-sec" id="sbrSubSec">Subscription</div>' +
+      '<div class="sbr-card sbr-sub-card" id="sbrSubCard" data-search="subscription upi autopay mandate billing cancel">' +
+        '<div class="sbr-sub-top"><div class="sbr-sub-main"><div class="sbr-sub-title">UPI AutoPay mandate</div>' +
+        '<div class="sbr-sub-meta">Checking subscription status\u2026</div></div></div>' +
+      '</div>';
+  }
+  function wireSubSection(ov) {
+    if (!autopayFlagOn() || !ov) return;
+    var card = ov.querySelector("#sbrSubCard");
+    if (!card) return;
+    var grp = card.closest ? card.closest(".settings-group") : null;
+    var st = { confirming: false, busy: false, error: "" };
+    var data = null;
+
+    function hideGroup() {
+      try {
+        if (grp && grp.parentNode) grp.parentNode.removeChild(grp);
+        var navBtn = ov.querySelector('.settings-sidenav [data-section="Subscription"]');
+        if (navBtn) {
+          var wasCurrent = navBtn.getAttribute("aria-current") === "page";
+          if (navBtn.parentNode) navBtn.parentNode.removeChild(navBtn);
+          if (wasCurrent) {
+            var firstBtn = ov.querySelector(".settings-sidenav button");
+            if (firstBtn) firstBtn.click();
+          }
+        }
+      } catch (e) {}
+    }
+
+    function paintSub() {
+      if (!card.isConnected) return;
+      var sub = data && data.subscription;
+      var title = "UPI AutoPay mandate", meta = "", pill = "", pillCls = "", btnHtml = "";
+      if (!data || (!data.signedIn && !sub)) {
+        meta = "Sign in to view or manage your monthly UPI AutoPay mandate.";
+      } else if (!sub) {
+        meta = "No active UPI AutoPay mandate.";
+        if (watchPlat() !== "ios") {
+          btnHtml = '<div class="sbr-sub-actions"><button type="button" class="sbr-sub-btn pri" data-sub-plans="1">View monthly plans</button></div>';
+        }
+      } else {
+        title = sub.planLabel || sub.planKey || "Monthly plan";
+        var endDt = subDate(sub.currentEnd);
+        var nextDt = subDate(sub.chargeAt || sub.currentEnd);
+        var endAtDt = subDate(sub.endedAt || sub.currentEnd);
+        if (sub.cancelAtPeriodEnd) {
+          pill = "Cancelling"; pillCls = "warn";
+          meta = "Auto-renewal stopped. Pro stays active" + (endDt ? " until " + endDt : " until period end") + ".";
+        } else if (sub.status === "active" || sub.status === "authenticated" || sub.status === "pending") {
+          pill = sub.status === "active" ? "Active" : sub.status === "authenticated" ? "Authorised" : "Pending";
+          pillCls = sub.status === "pending" ? "warn" : "ok";
+          meta = sub.status === "pending"
+            ? "UPI AutoPay charge pending."
+            : (nextDt ? "Renews automatically on " + nextDt + "." : "Monthly UPI AutoPay is active.");
+        } else if (sub.status === "halted") {
+          pill = "Halted"; pillCls = "bad";
+          meta = "Automatic renewal failed." + (endDt ? " Current period ends " + endDt + "." : "");
+        } else if (sub.status === "cancelled") {
+          pill = "Cancelled"; pillCls = "";
+          meta = (endAtDt ? "Ended " + endAtDt + "." : "Mandate cancelled.");
+        } else if (sub.status === "completed") {
+          pill = "Completed"; pillCls = "";
+          meta = (endAtDt ? "Completed " + endAtDt + "." : "Subscription completed.");
+        }
+        if (sub.canCancel) {
+          if (st.confirming) {
+            btnHtml = '<div class="sbr-sub-confirm" role="region" aria-label="Confirm cancellation">' +
+              '<div class="sbr-sub-confirm-txt">Auto-renewal will stop. Pro stays active' + (endDt ? " until " + subEsc(endDt) : " until the end of your paid period") + '.</div>' +
+              '<div class="sbr-sub-actions">' +
+                '<button type="button" class="sbr-sub-btn danger" data-sub-confirm="1"' + (st.busy ? " disabled" : "") + '>' + (st.busy ? "Cancelling\u2026" : "Confirm cancel") + '</button>' +
+                '<button type="button" class="sbr-sub-btn sec" data-sub-keep="1"' + (st.busy ? " disabled" : "") + '>Keep mandate</button>' +
+              '</div></div>';
+          } else {
+            btnHtml = '<div class="sbr-sub-actions"><button type="button" class="sbr-sub-btn danger" id="sbrSubCancel" data-sub-cancel="1">Cancel UPI AutoPay</button></div>';
+          }
+        } else if ((sub.status === "halted" || sub.status === "cancelled" || sub.status === "completed") && !sub.cancelAtPeriodEnd && watchPlat() !== "ios") {
+          btnHtml = '<div class="sbr-sub-actions"><button type="button" class="sbr-sub-btn pri" data-sub-plans="1">View monthly plans</button></div>';
+        }
+      }
+      card.innerHTML =
+        '<div class="sbr-sub-top">' +
+          '<div class="sbr-sub-main"><div class="sbr-sub-title">' + subEsc(title) + '</div>' +
+          '<div class="sbr-sub-meta" id="sbrSubMeta">' + subEsc(meta) + '</div></div>' +
+          (pill ? '<span class="sbr-sub-pill' + (pillCls ? " " + pillCls : "") + '" id="sbrSubPill">' + subEsc(pill) + '</span>' : '') +
+        '</div>' + btnHtml +
+        (st.error ? '<div class="sbr-sub-err" role="alert">' + subEsc(st.error) + '</div>' : '');
+    }
+
+    card.addEventListener("click", function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      if (t.closest("[data-sub-plans]")) {
+        closeSettingsPage();
+        setTimeout(function () { try { more("subscription"); } catch (x) {} }, 60);
+        return;
+      }
+      if (t.closest("[data-sub-cancel]")) {
+        st.confirming = true; st.error = ""; paintSub(); return;
+      }
+      if (t.closest("[data-sub-keep]")) {
+        st.confirming = false; st.error = ""; paintSub(); return;
+      }
+      if (t.closest("[data-sub-confirm]")) {
+        var sub = data && data.subscription;
+        if (!sub || st.busy) return;
+        st.busy = true; st.error = ""; paintSub();
+        subIdToken().then(function (tok) {
+          var hdrs = { "Content-Type": "application/json" };
+          if (tok) hdrs["Authorization"] = "Bearer " + tok;
+          return fetch(subApiUrl("/api/billing/razorpay/subscription/cancel"), {
+            method: "POST", headers: hdrs,
+            body: JSON.stringify({ subscriptionId: sub.subscriptionId })
+          }).then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }, function () { return { s: r.status, d: {} }; }); });
+        }).then(function (res) {
+          st.busy = false;
+          if (res.s === 200 && res.d && res.d.ok) {
+            st.confirming = false;
+            if (res.d.subscription) data.subscription = res.d.subscription;
+            paintSub();
+            var dt = data.subscription && subDate(data.subscription.currentEnd);
+            toast(dt ? ("UPI AutoPay cancelled. Pro stays active until " + dt + ".") : "UPI AutoPay cancelled.");
+            try { if (window.SMD_PRO && SMD_PRO.sync) SMD_PRO.sync(); } catch (x) {}
+          } else {
+            st.error = "Could not cancel mandate. Try again.";
+            paintSub();
+          }
+        }).catch(function () {
+          st.busy = false; st.error = "Network error. Try again."; paintSub();
+        });
+      }
+    });
+
+    subIdToken().then(function (tok) {
+      var hdrs = tok ? { "Authorization": "Bearer " + tok } : {};
+      return fetch(subApiUrl("/api/billing/status"), { headers: hdrs }).then(function (r) { return r.json(); });
+    }).then(function (d) {
+      if (!ov.isConnected) return;
+      if (!d || (!d.rzpSubsOn && !d.subscription)) { hideGroup(); return; }
+      data = d; paintSub();
+    }, function () {
+      if (!ov.isConnected) return;
+      hideGroup();
+    });
   }
 
   // Software Update — Apple-style: Automatic-updates toggle + Check + Download & install.
@@ -1099,6 +1284,7 @@
           ? row("profile", "user", "Profile, ID &amp; verification")
           : row("profile", "steth", "Profile &amp; StewardMD ID") +
             '<button class="sbr-row" data-sbr-act="account" data-smd-verify="1">' + svg("shield") + '<span class="sbr-lbl">Account &amp; Verification</span></button>') +
+        subSectionHTML() +
         '<div class="sbr-sec">Preferences</div>' +
         row("notifications", "bell", "Notifications") +
         row("appearance", "sun", "Appearance &amp; Theme") +
@@ -1122,6 +1308,7 @@
     try { if (window.SMD_VOICE && SMD_VOICE.wireModelSettings) SMD_VOICE.wireModelSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.wireSettings) SMD_MAIK_ENGINE.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { wireOtaSection(ov.querySelector(".sbr-set-body")); } catch (e) {}
+    try { wireSubSection(ov); } catch (e) {}
     try { if (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.wireSettings) SMD_MAIK_BACKUP.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     ov.addEventListener("click", function (e) {
       var t = e.target; if (!t || !t.closest) return;

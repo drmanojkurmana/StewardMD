@@ -38,7 +38,7 @@
   /* Default view: ANNUAL, three cards, Physician preselected. Trainee and Co-Resident are one tap
    * away behind the "I'm a student or resident" link — self-selection, not a hidden price: every
    * tier stays reachable and buyable, and the link opens automatically if one of them is selected. */
-  var _root = null, _tier = "physician", _cycle = "annual", _status = null, _plans = null, _showAll = false, _rollFrom = null;
+  var _root = null, _tier = "physician", _cycle = "annual", _status = null, _plans = null, _plansMeta = null, _showAll = false, _rollFrom = null;
   /* Onboarding v2 (vault/plans/Onboarding-Conversion-v2.md, arm B only): openPaywall(feature, fresh, opts)
    * with opts.onboard = true may preselect a tier by role, narrow the default cards, replace the icon row
    * with up to 3 benefit lines, set the headline, and add "Continue with free". Everything else (prices
@@ -231,6 +231,31 @@
   }
   function perDayLine(id, t) { var n = TIER_DAY_NOTE[id]; return perDayTxt(t) + "." + (n ? " " + n : ""); }
   function spendLine(id, t) { var m = TIER_SPEND[isAnnual(t) ? "annual" : _cycle] || TIER_SPEND.monthly; return (m && m[id]) || ""; }
+  function autopayFlagOn() {
+    try {
+      if (window.SMD_UPI_AUTOPAY_FLAGS && typeof SMD_UPI_AUTOPAY_FLAGS.on === "function") return !!SMD_UPI_AUTOPAY_FLAGS.on();
+      var m = ((location && location.search) || "").match(/[?&]upiautopay=([^&]+)/);
+      if (m) { var q = decodeURIComponent(m[1]).toLowerCase(); return q === "1" || q === "true" || q === "on"; }
+      var v = localStorage.getItem("smd_upi_autopay");
+      return v === "1" || v === "true" || v === "on";
+    } catch (e) { return false; }
+  }
+  function serverSubsOn() {
+    return !!((_status && _status.rzpSubsOn) || (_plansMeta && _plansMeta.rzpSubsOn));
+  }
+  function tierMonthlySubConfigured(tierId) {
+    if (!serverSubsOn()) return false;
+    var map = _plansMeta && _plansMeta.rzpSubsPlans;
+    if (map && typeof map === "object") return !!map[tierId + ":monthly"];
+    return true;
+  }
+  function autopayOfferOn(t) {
+    return plat() !== "ios" && autopayFlagOn() && !!t && !isAnnual(t) && tierMonthlySubConfigured(_tier);
+  }
+  function activeMandate() {
+    if (!autopayFlagOn() || !serverSubsOn()) return null;
+    return (_status && _status.subscription) || null;
+  }
   function tierOf(id) { return (_plans && _plans.tiers && _plans.tiers[id]) || null; }
 
   /* FIX 4 (one clear plan). While the launch promo runs, the card states exactly what is
@@ -379,7 +404,15 @@
     var store = plat() === "ios" ? "the App Store" : plat() === "android" ? "Razorpay" : "";   // Android pays through Razorpay, not Google Play (audit 2026-12-09)
     // One honest line under the button: what is charged and when, then how. Never a trial.
     var line = t ? (after ? "Free until the launch ends, " + after.replace(/\.$/, "") : inr(tierPrice(t)) + tierPer(t) + " \u00b7 " + perDayTxt(t)) + ". Cancel anytime." : "Cancel anytime.";
-    return ctaBar('<button data-pp="buy" style="' + BTN + 'background:var(--teal,#0e6e63);color:#fff;cursor:pointer">' + esc(ctaLabel()) + '</button>' +
+    var sub = activeMandate();
+    var hasActiveSub = !!(sub && (sub.status === "active" || sub.status === "authenticated") && !sub.cancelAtPeriodEnd);
+    var autopayBtn = "";
+    if (autopayOfferOn(t)) {
+      autopayBtn = hasActiveSub
+        ? '<button type="button" data-pp="manage-sub" style="margin-top:8px;width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--line,#d7dee3);border-radius:14px;background:var(--panel,#fff);color:var(--ink,#14202b);font:600 14.5px var(--pp-f);cursor:pointer">UPI AutoPay active \u00b7 manage in Settings</button>'
+        : '<button type="button" data-pp="buy-sub" style="margin-top:8px;width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--teal,#0e6e63);border-radius:14px;background:var(--panel,#fff);color:var(--teal,#0e6e63);font:600 14.5px var(--pp-f);cursor:pointer">Pay monthly with UPI AutoPay</button>';
+    }
+    return ctaBar('<button data-pp="buy" style="' + BTN + 'background:var(--teal,#0e6e63);color:#fff;cursor:pointer">' + esc(ctaLabel()) + '</button>' + autopayBtn +
       '<div style="font:500 12px/1.5 var(--pp-f);color:var(--slate-soft);text-align:center;margin-top:10px">' + esc(line) +  (store ? '<br>Secure payment via ' + store : '') + '</div>' +
       (_ob ? '<div style="text-align:center;margin-top:4px"><button data-pp="obfree" style="min-height:44px;padding:0 16px;border:none;background:none;font:600 14.5px var(--pp-f);color:var(--ink,#14202b);cursor:pointer">Continue with free</button></div>' : '') +
       ((iosNativeIap() && typeof SMD_IAP.restore === "function") ? '<div style="text-align:center"><button data-pp="restore" style="min-height:44px;border:none;background:none;font:600 12.5px var(--pp-f);color:var(--slate,#2d4356);text-decoration:underline;text-underline-offset:3px;cursor:pointer">Restore purchases</button></div>'
@@ -433,12 +466,21 @@
     if (promoOn) banner = '<div style="margin:18px 20px 0;padding:12px 14px;border-radius:12px;background:var(--panel,#fff);border:1px solid var(--line,#dfe3dc);font:500 13px/1.5 var(--pp-f);color:var(--ink,#14202b)">Launch period: Pro is <b>free for everyone until ' + esc(fdate(_status.promoUntil || _status.until)) + '</b>. Subscribe anytime to keep it after.</div>';
     else if (isPaid) banner = '<div style="margin:18px 20px 0;padding:12px 14px;border-radius:12px;background:var(--panel,#fff);border:1px solid var(--line,#dfe3dc);font:600 13px var(--pp-f);color:var(--ink,#14202b)">' + ppIcoPx("check", 15) + ' Pro active' + (_status.until ? ' until ' + esc(fdate(_status.until)) : '') + '. Thank you!</div>';
 
+    var sub = activeMandate();
+    var subNote = "";
+    if (sub && (sub.status === "active" || sub.status === "authenticated" || sub.status === "pending" || sub.cancelAtPeriodEnd)) {
+      var subDt = fdate(sub.cancelAtPeriodEnd ? sub.currentEnd : (sub.chargeAt || sub.currentEnd));
+      subNote = sub.cancelAtPeriodEnd
+        ? ('<div id="ppSubNote" style="margin:10px 20px 0;padding:10px 14px;border-radius:12px;background:var(--panel,#fff);border:1px solid var(--line,#dfe3dc);font:500 12.5px/1.45 var(--pp-f);color:var(--slate,#2d4356)">UPI AutoPay cancels' + (subDt ? ' on ' + esc(subDt) : ' at period end') + '. Manage in Settings.</div>')
+        : ('<div id="ppSubNote" style="margin:10px 20px 0;padding:10px 14px;border-radius:12px;background:var(--panel,#fff);border:1px solid var(--line,#dfe3dc);font:500 12.5px/1.45 var(--pp-f);color:var(--slate,#2d4356)">UPI AutoPay active' + (subDt ? ' \u00b7 next renewal ' + esc(subDt) : '') + '. Manage in Settings.</div>');
+    }
+
     var ios = plat() === "ios", body;
     if (_plans && _plans.tiers) {
       if (!tierOf(_tier)) { for (var i = TIER_ORDER.length - 1; i >= 0; i--) if (tierOf(TIER_ORDER[i])) _tier = TIER_ORDER[i]; }
       if (TIER_QUIET.indexOf(_tier) > -1 && !obNarrow()) _showAll = true;   // a revealed tier never re-hides itself
       body = '<div style="background:var(--paper,#f6f7f5);border-radius:24px 24px 0 0;margin-top:-22px;position:relative;padding-top:24px">' +
-        benefitRow() + banner +
+        benefitRow() + banner + subNote +
         '<div role="group" aria-label="Plan" style="display:flex;flex-wrap:wrap;gap:3px;margin:24px 20px 0;padding:3px;border-radius:12px;background:var(--rds-surface-2,#eaeeec)">' + (obNarrow() ? cardsFor(_ob.cards) : cardsFor(TIER_MAIN) + (_showAll ? cardsFor(TIER_QUIET) : "")) + '</div>' +
         (obNarrow() ? obAllLink() : moreTiersLink()) + cycleCards() + tierDetail() +
         '<div style="height:18px"></div>' + prepAddonRow() + addonRow() + tokenStore() + '</div>';
@@ -496,6 +538,8 @@
         if (k === "showall") { rememberPrices(); _showAll = true; if (tierOf("student")) _tier = "student"; paint(); return rollPrices(); }
         if (k === "signin") { try { if (window.SMD_signInWithGoogle) SMD_signInWithGoogle(); } catch (e) {} return; }
         if (k === "buy") { obTrack("ob2_s6_buy_tap", { tier: _tier, cycle: _cycle }); return doBuy({ tier: _tier, cycle: _cycle }, b); }
+        if (k === "buy-sub") { obTrack("ob2_s6_buy_sub_tap", { tier: _tier, cycle: "monthly" }); return doBuySub({ tier: _tier, cycle: "monthly" }, b); }
+        if (k === "manage-sub") { close(); try { if (window.SMD_openSettings) window.SMD_openSettings(); } catch (e) {} return; }
         if (k === "buy-addon") return doBuy({ addon: b.getAttribute("data-addon") }, b);
         if (k === "prep") {
           var pa = (_plans && _plans.addons && _plans.addons.prep) || {}, month = b.getAttribute("data-plan") === "month";
@@ -605,11 +649,56 @@
       .catch(function () { if (btn) btn.disabled = false; toast("Network error. Try again."); });
   }
 
+  function doBuySub(body, btn) {
+    if (!fbUser()) { try { if (window.SMD_signInWithGoogle) SMD_signInWithGoogle(); } catch (e) {} return; }
+    if (plat() === "ios") { toast("Use App Store subscriptions on iOS."); return; }
+    body = body || { tier: _tier, cycle: "monthly" };
+    if (body.tier === "student" && !body._traineeChecked) {
+      traineeReady().then(function (ok) {
+        if (ok) return doBuySub(Object.assign({}, body, { _traineeChecked: true }), btn);
+        toast(TRAINEE_VERIFY_MSG);
+        try { if (window.SMD_VERIFY && SMD_VERIFY.openPanel) { close(); SMD_VERIFY.openPanel(); } } catch (e) {}
+      });
+      return;
+    }
+    var reqBody = { tier: body.tier || _tier, cycle: "monthly" };
+    if (btn) btn.disabled = true;
+    loadRazorpay()
+      .then(function () { return api("/api/billing/razorpay/subscription", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(reqBody) }); })
+      .then(function (x) {
+        if (x.s !== 200 || !x.d || !x.d.subscriptionId) {
+          if (btn) btn.disabled = false;
+          var err = x.d && x.d.error;
+          toast(err === "subscriptions-not-configured" || err === "razorpay-not-configured" ? "UPI AutoPay is not switched on yet."
+            : err === "signin-required" ? "Sign in first."
+            : err === "verify-first" ? TRAINEE_VERIFY_MSG
+            : err === "subscription-already-active" ? "You already have an active UPI AutoPay mandate. Manage it in Settings."
+            : "Couldn\u2019t start UPI AutoPay. Try again.");
+          return;
+        }
+        var o = x.d;
+        var rzp = new Razorpay({
+          key: o.keyId, subscription_id: o.subscriptionId,
+          name: "StewardMD", description: o.label || "StewardMD Pro",
+          theme: { color: "#0e6e63" },
+          handler: function () {
+            toast("UPI AutoPay authorised. Activating\u2026");
+            try { if (window.SMD_PRO && SMD_PRO.sync) SMD_PRO.sync(); } catch (e) {}
+            pollProUntilActive().then(function () { if (btn) btn.disabled = false; });
+          },
+          modal: { ondismiss: function () { if (btn) btn.disabled = false; } },
+        });
+        rzp.on("payment.failed", function () { if (btn) btn.disabled = false; toast("Payment failed. Try again."); });
+        rzp.open();
+      })
+      .catch(function () { if (btn) btn.disabled = false; toast("Network error. Try again."); });
+  }
+
   function loadAndPaint() {
     Promise.all([
       api("/api/billing/status").then(function (x) { return x.d || {}; }, function () { return {}; }),
       fetch(apiUrl("/api/billing/plans")).then(function (r) { return r.json(); }, function () { return {}; }),
-    ]).then(function (res) { _status = res[0]; _plans = (res[1] && res[1].plans) || null; if (_root) paint(); });
+    ]).then(function (res) { _status = res[0]; _plansMeta = res[1] || null; _plans = (_plansMeta && _plansMeta.plans) || null; if (_root) paint(); });
   }
 
   function noticeReason() {
@@ -739,7 +828,7 @@
   // Force a token refresh so isPro() picks up a just-granted `pro` claim, then re-check status.
   function refresh() { return token(true).then(function () { return api("/api/billing/status").then(function (x) { _status = x.d || {}; if (_root) paint(); return _status; }); }); }
 
-  function attach() { if (!window.SMD_PRO) return setTimeout(attach, 300); window.SMD_PRO.openPaywall = openPaywall; window.SMD_PRO.openAiLimit = openAiLimit; window.SMD_PRO.openTopUp = openTopUp; window.SMD_PRO.refresh = refresh; window.SMD_PRO.buy = doBuy; }
+  function attach() { if (!window.SMD_PRO) return setTimeout(attach, 300); window.SMD_PRO.openPaywall = openPaywall; window.SMD_PRO.openAiLimit = openAiLimit; window.SMD_PRO.openTopUp = openTopUp; window.SMD_PRO.refresh = refresh; window.SMD_PRO.buy = doBuy; window.SMD_PRO.buySubscription = doBuySub; }
   attach();
 
   // One central interceptor for the "AI limit hit" sheet: watch AI responses and, on a 429
