@@ -643,3 +643,8 @@ Owner: "Save latest 10 on server too", "Rest indexed as you said", "Give the use
 - Replaced dead `env.AI` reranker and embedding check in `functions/api/ai/[[path]].js` with synchronous `lexicalRank` and pure-JS `freeCheckAnswer` (`kb/ai/maik-freecheck.js` + `kb/ai/maik-freecheck-data.js`, < 5 ms for 2,000 words).
 - `reasoning.js` passes `unsupported` from `/explain` JSON and SSE `done` events (native XHR and ReadableStream). `home.js` (`maikRenderAnswer` and `Know more` detail) and `reasoning.js` (`maikCompose`) show one quiet `.maik-verify.maik-freecheck` line: `Not found in the cited sources: <items>. Check before use.` Never blocks or rewrites the answer.
 - Kill switches: client `smd_maik_freecheck="0"` (`?freecheck=0`), server `MAIK_FREECHECK="0"` / `MAIK_VERIFY="0"`. Tests: `test/maik-freecheck.test.mjs`, `test/run-maik-freecheck-ui.mjs`.
+
+## Answer effort tiers ([[MaiK Effort Tiers]], owner decision 2026-12-09, ships ON)
+- Three-way effort control (`#maikEffortBar`: `Low` / `Medium` / `High`) in `.maik-cmp` (`home.js`, `maik-polish.css`), synced with `#maikLen` / `depth` (`brief` -> Low = Runware `openai:gpt@6-luna`, `normal` -> Medium = `gemini-3.1-flash-lite`, `detailed` -> High = `gemini-3.6-flash`).
+- High is subscriber-only and capped at 2/day in KV; after 2, answers at Medium with one quiet `.maik-tiernote` line (`Daily High limit (2 per day) reached. Answered at Medium.`).
+- Kill switches: client `smd_maik_aitiers="0"` (`?aitiers=0`), server `MAIK_EFFORT_TIERS="0"`. Tests: `test/ai-effort-tiers.test.mjs`, `test/maik-effort-tiers-client.test.mjs`, `test/run-maik-effort-tiers-ui.mjs`.
