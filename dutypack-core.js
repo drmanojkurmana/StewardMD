@@ -649,7 +649,9 @@
         if (isVerified) {
           verAnyCount++;
           pkBytesCached += ist.bytes;
-          if (!isOpt) {
+          if (isOpt) {
+            pkBytesTotal += ist.bytes;
+          } else {
             verReqCount++;
             verifiedItems++;
           }
@@ -668,9 +670,6 @@
         }
       }
 
-      bytesCached += pkBytesCached;
-      bytesTotal += Math.max(pkBytesTotal, pk.estimatedBytes || 0);
-
       var requiredFailed = pkFailed.filter(function (f) { return !f.optional; });
       var pkState;
       if (reqCount > 0 && verReqCount === reqCount && requiredFailed.length === 0 && !st.manifestError) {
@@ -686,6 +685,12 @@
         pkState = "not_ready";
       }
 
+      var resolvedPackTotal = (pkState === "ready")
+        ? pkBytesTotal
+        : Math.max(pkBytesTotal, pk.estimatedBytes || 0);
+      bytesCached += pkBytesCached;
+      bytesTotal += resolvedPackTotal;
+
       for (var fi = 0; fi < pkFailed.length; fi++) allFailedItems.push(pkFailed[fi]);
 
       packResults.push({
@@ -697,7 +702,7 @@
         verifiedCount: verReqCount,
         requiredCount: reqCount,
         bytesCached: pkBytesCached,
-        bytesTotal: Math.max(pkBytesTotal, pk.estimatedBytes || 0),
+        bytesTotal: resolvedPackTotal,
         failedItems: pkFailed,
         missingItems: pkMissing,
         manifestError: st.manifestError || null
