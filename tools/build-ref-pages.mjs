@@ -38,7 +38,7 @@ export function stripDashes(s) {
 
 export function cleanText(s) {
   return stripDashes(String(s == null ? "" : s))
-    .replace(/<[^>]+>/g, " ")
+    .replace(/<\/?[a-zA-Z][^<>]*>/g, " ")   // real tags only: "Albumin <30 g/L ... INR >1.5" must survive
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&")
@@ -134,18 +134,19 @@ function loadCalculators() {
         let expr = cleanText(st.e)
           .replace(/\{([a-z0-9_]+)\}/gi, (_, k) => inputMap[k] || k)
           .replace(/\[([a-z0-9_]+)\]/gi, (_, k) => k);
-        if (st.k === "s" && st.n) {
-          if (expr === st.n) continue;
-          formulaSteps.push(`${st.n} = ${expr}`);
-        } else if (st.k === "c") {
-          formulaSteps.push(`Condition: ${expr}`);
-        }
+        // Only real formulas belong on a public page: drop point increments ("s = s + 1"), constant
+        // seeds, message strings and branch checks, which read as noise out of context.
+        if (st.k !== "s" || !st.n || expr === st.n) continue;
+        if (st.o === "+" || /[“”"]/.test(expr) || /^[-+]?\d+(\.\d+)?$/.test(expr.trim())) continue;
+        if (new RegExp("^" + st.n + "\\s*[+−-]\\s*").test(expr.trim())) continue;
+        if (!/[A-Za-z]/.test(expr.replace(new RegExp("\\b" + st.n + "\\b", "g"), ""))) continue;
+        formulaSteps.push(`${st.n} = ${expr}`);
       }
     }
 
     const conciseFormula = formulaSteps.length
       ? formulaSteps.slice(-4).join("; ")
-      : `Scored across ${inputLabels.length} clinical input${inputLabels.length === 1 ? "" : "s"}: ${inputLabels.slice(0, 8).join(", ")}${inputLabels.length > 8 ? ", and additional criteria" : ""}.`;
+      : `Points score across ${inputLabels.length} clinical input${inputLabels.length === 1 ? "" : "s"}: ${inputLabels.slice(0, 8).join(", ")}${inputLabels.length > 8 ? ", and additional criteria" : ""}.`;
 
     const desc = cleanText(c.desc || "");
     const rem = inputLabels.length - 6;
