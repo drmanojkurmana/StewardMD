@@ -125,7 +125,7 @@ AI_PROVIDER = "vertex"        # Vertex main (VERTEX_API_KEY), Gemini key = fallb
 FOLLOWCARE_RETENTION_DAYS = "7"
 # Admin/owner allowlist (comma-separated Google account emails). The authoritative server gate
 # (functions/_adminauth.js ownerOK) uses this; the in-code defaults are kept in sync as a fallback.
-OWNER_EMAILS = "drmanojkurmana@gmail.com,mkkmanojkumar0@gmail.com,kdiwakar45@gmail.com,stewardmd.in@gmail.com"
+OWNER_EMAILS = "drmanojkurmana@gmail.com,mkkmanojkumar0@gmail.com,kdiwakar45@gmail.com"   # college customer account removed (owner 2026-12-09)
 # AI Control Center abuse watchlist FALLBACK: flag a doctor once their AI requests today reach this
 # count. The per-module daily caps (MaiK 50 + cases 25 + Vision 50 + STT 50 + ECG 10) already
 # hard-block runaway use at ~185/day, so 150 (~80% of the max) surfaces only the heaviest users.
@@ -160,6 +160,11 @@ QUEUE_ONCO_WRITE = "1"
 # Set "0" to revert instantly. (Caps today: MaiK 50, cases 25, Vision 50, STT 50, ECG 10, research 2,
 # + 60 req/day, 200k tok/day, 3M/month, 3s min-interval — tune in _ai_usage.js/_usage.js if too tight.)
 MAIK_ENFORCE_CAPS = "1"
+# Owner 2026-12-09: new features ON. RZP_SUBS_ON stays invisible to users until RZP_PLAN_* ids are set (rzpSubsOffered).
+REFERRAL2_ON = "1"
+PREP_COHORT_ON = "1"
+SEO_PAGES_ON = "1"
+RZP_SUBS_ON = "1"
 # Experimental Access code-gate ENFORCEMENT for the imaging AI cloud-compute endpoints. "1" = the
 # server requires an owner OR a valid access code (X-XA-Token) to hit /api/{sknx,thorex,kardiox}
 # compute. On-device imaging is unaffected; owner accounts always pass (ownerOK). Set "0" to revert.
@@ -226,7 +231,7 @@ AI_PROVIDER = "runware"     # Runware first (secret RUNWARE_API_KEY), Vertex/Gem
 MAIK_AI_TIMEOUT_MS = "22000"   # hard per-request ceiling so MaiK fails fast instead of buffering ~100s through a provider chain
 FOLLOWCARE_RETENTION_DAYS = "7"
 AI_ABUSE_REQ_THRESHOLD = "150"
-OWNER_EMAILS = "drmanojkurmana@gmail.com,mkkmanojkumar0@gmail.com,kdiwakar45@gmail.com,stewardmd.in@gmail.com"
+OWNER_EMAILS = "drmanojkurmana@gmail.com,mkkmanojkumar0@gmail.com,kdiwakar45@gmail.com"   # college customer account removed (owner 2026-12-09)
 QUEUE_ENABLED = "1"   # PUBLIC-RELEASE-GATE: OPD queue backend on for dev/testing; set "0" before release
 QUEUE_EMR_WRITE = "1"   # LIVE GHIS write-back for assessment + investigation orders (prescribe stays blocked). PUBLIC-RELEASE-GATE
 QUEUE_STAFF_ENABLED = "1"   # OPD staff platform on for dev/testing. PUBLIC-RELEASE-GATE: set "0" before release
@@ -235,6 +240,11 @@ MAIK_ANSWER_CACHE = "1"   # semantic answer cache ON (generic Qs only, never cas
 MAIK_ABSTAIN = "1"   # cite-or-abstain prompt directive ON (ground+cite, say 'verify' vs guess)
 QUEUE_ONCO_WRITE = "1"   # onco treatment-plan writes on (cap-gated EMR_TREAT/EMR_VITALS + confirm). PUBLIC-RELEASE-GATE
 MAIK_ENFORCE_CAPS = "1"   # enforce per-user/per-module AI daily+rate caps (owner exempt); set "0" to revert
+# Owner 2026-12-09: new features ON. RZP_SUBS_ON stays invisible to users until RZP_PLAN_* ids are set (rzpSubsOffered).
+REFERRAL2_ON = "1"
+PREP_COHORT_ON = "1"
+SEO_PAGES_ON = "1"
+RZP_SUBS_ON = "1"
 EXPERIMENTAL_ENFORCE_SKNX = "1"   # imaging code-gate enforced server-side (owner + code-holders only); "0" reverts
 EXPERIMENTAL_ENFORCE_THOREX = "1"
 EXPERIMENTAL_ENFORCE_KARDIOX = "1"

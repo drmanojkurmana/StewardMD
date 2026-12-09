@@ -167,7 +167,7 @@ try {
 
     const offHasSub = await ev(`
       ["introPoster","splash","accountGate","introOverlay","smdBootSplash","ghisPanel"].forEach(function(id){ var n=document.getElementById(id); if(n) n.remove(); });
-      localStorage.removeItem("smd_upi_autopay");
+      localStorage.setItem("smd_upi_autopay", "0");   // default is ON (owner 2026-12-09): test OFF explicitly
       SMD_openSettings();
       var has = !!document.querySelector("#sbrSettings #sbrSubCard");
       var cl = document.querySelector("#sbrSettings [data-sset=close]"); if (cl) cl.click();

@@ -175,8 +175,8 @@ try {
   }
 
   // 1. Flag OFF by default: Home pill is absent.
-  await boot('');
-  ok(await ev(`window.SMD_DUTYPACK_FLAGS.on() === false`), 'flag smd_duty_pack defaults OFF');
+  await boot('?dutypack=0');   // default is ON (owner 2026-12-09): test OFF explicitly
+  ok(await ev(`window.SMD_DUTYPACK_FLAGS.on() === false`), 'flag smd_duty_pack OFF with ?dutypack=0');
   ok(await ev(`!document.getElementById('dpHomePill')`), 'no Home pill rendered when flag is OFF');
 
   // 2. Flag ON (?dutypack=1): Home pill renders cleanly in light mode, 44px+ target, no sideways scroll.

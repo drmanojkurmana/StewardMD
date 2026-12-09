@@ -128,7 +128,7 @@ try {
   }
 
   // 1. Flag OFF (default): complete no-op in Settings and openRoute
-  await boot("");
+  await boot("", "?digest=0");   // default is ON (owner 2026-12-09): test OFF explicitly
   await ev(`SMD_openSettings();1`);
   await sleep(300);
   ok(await ev(`!document.querySelector('[data-digest-card]')`), "[flag-off] Settings has no digest card");

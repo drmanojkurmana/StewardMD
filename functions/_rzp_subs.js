@@ -30,6 +30,14 @@ export function rzpSubsOn(env) {
   return String(cfgFlag(env, "RZP_SUBS_ON") || "").trim() === "1";
 }
 
+// Offered to users only when switched on AND at least one monthly plan id is set, so the paywall
+// never shows a UPI AutoPay button that can only answer "not configured".
+export function rzpSubsOffered(env) {
+  if (!rzpSubsOn(env)) return false;
+  const m = configuredMonthlyPlanMap(env);
+  return Object.keys(m).some((k) => m[k]);
+}
+
 // Convert Razorpay epoch (seconds) or ms to ms.
 export function normRzpMs(v) {
   const n = +v;

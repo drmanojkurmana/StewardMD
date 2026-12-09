@@ -609,7 +609,10 @@ export async function onRequest(context) {
   }
   // Test 3: the certificate reading itself. Certificate mode only (a photo ID proves a name, not a
   // registration), and a registration number must have been read, for one account per number.
-  if (!match && docOn && !idMode && effReg && docReadAccepts(conf)) {
+  // Owner 2026-12-09: a doctor becomes a verified prescriber only on a register match. The certificate
+  // reading alone now goes to manual review (owner emailed with the photo) unless VERIFY_DOC_ACCEPT_DOCTOR=1.
+  const docDoctorOn = docOn && String(env.VERIFY_DOC_ACCEPT_DOCTOR || "") === "1";
+  if (!match && docDoctorOn && !idMode && effReg && docReadAccepts(conf)) {
     match = { registrationNo: effReg, firstName: ex.name, smcName: ex.council || "" };
     source = "document"; how = "document";
     doubts.push("Not found on the register by number or name; accepted on the certificate reading alone (confidence " + conf + ").");

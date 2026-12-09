@@ -9,7 +9,7 @@
   var DEFS = {
     smd_upi_autopay: {
       type: "bool",
-      def: false,
+      def: true,
       query: "upiautopay",
       desc: "Offer 'Pay monthly with UPI AutoPay' on monthly plans (web/Android) and show mandate status in Settings when server RZP_SUBS_ON==='1'. Default OFF."
     }
