@@ -32,9 +32,31 @@ export function sseFrameUsage(frame) {
   // OpenAI-format stream (Runware): usage rides the last chunk when stream_options.include_usage is set.
   const u = j && j.usage;
   if (!u) return null;
-  return { promptTokenCount: u.prompt_tokens || 0, candidatesTokenCount: u.completion_tokens || 0,
+  const out = { promptTokenCount: u.prompt_tokens || 0, candidatesTokenCount: u.completion_tokens || 0,
            thoughtsTokenCount: (u.completion_tokens_details && u.completion_tokens_details.reasoning_tokens) || 0,
            totalTokenCount: u.total_tokens || 0 };
+  const cached = u.prompt_tokens_details && u.prompt_tokens_details.cached_tokens;
+  if (cached) out.cachedContentTokenCount = cached;
+  return out;
+}
+
+export function sseFrameFinish(frame) {
+  const j = frameJson(frame);
+  if (!j) return "";
+  if (Array.isArray(j.choices) && j.choices[0] && j.choices[0].finish_reason) return String(j.choices[0].finish_reason);
+  if (Array.isArray(j.candidates) && j.candidates[0] && j.candidates[0].finishReason) return String(j.candidates[0].finishReason);
+  return "";
+}
+
+export function sseFrameError(frame) {
+  const j = frameJson(frame);
+  if (!j || typeof j !== "object") return null;
+  if (j.error) return { message: String(j.error.message || j.error.code || j.error) };
+  if (Array.isArray(j.errors) && j.errors.length) {
+    const e = j.errors[0] || {};
+    return { message: String(e.message || e.code || "runware error") };
+  }
+  return null;
 }
 
 /* Extract the generated text from one Gemini SSE frame. Returns "" for keep-alives, comments,

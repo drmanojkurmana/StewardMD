@@ -35,7 +35,7 @@
 // | "developer"). Model via env.GEMINI_MODEL (default MODEL_HARD_DEFAULT, gemini-3.1-flash-lite; a retiring
 // model named there is ignored, see envModel in _ai_usage.js).
 import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative } from "../../_runware.js";
-import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel } from "../../_maik_tiers.js";
+import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel, mediumFirstTokenMs } from "../../_maik_tiers.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
@@ -127,11 +127,11 @@ function withCors(request, resp) {
  * Developer API. A future provider drops into PROVIDERS.
  * =================================================================== */
 import { checkQuota, proDailyTokensView, allowanceView, recordUsage, adminReport, estTokens, identify, usageKv, sha256hex, usageKeyFor, meterEmail, deviceCheck } from "../../_usage.js";
-import { gateAndCount, checkModuleQuota, doctorUsageSummary, globalUsageReport, getModelOverride, setModelOverride, ALLOWED_MODELS, MODEL_RATES, MODEL_HARD_DEFAULT, ACCURATE_MODEL, MODEL_RETIRES, envModel, overrideModel, allowedModels, limitOverrides, setLimitOverride, resolveLimit, moduleDailyLimit, aiModuleList, getEmergency, setEmergency, getBudget, setBudget, getProDailyTokens, setProDailyTokens, proDailyTokensDefault, getUserProTokens, setUserProTokens, auditRecord, getAudit, CHEAP_MODEL, EMERGENCY_MODES, getAbuseThreshold, setAbuseThreshold, usersReport, getUserLimit, setUserLimit, scribeCaps, checkScribeTime, addScribeTime, scribeChargeSec, isScribeKind, poolKeyFor, capsEnforced, resolveModel, modelRate, rateConfirmed, estCostInr as aiEstCostInr } from "../../_ai_usage.js";
+import { gateAndCount, checkModuleQuota, doctorUsageSummary, globalUsageReport, getModelOverride, setModelOverride, ALLOWED_MODELS, MODEL_RATES, MODEL_HARD_DEFAULT, ACCURATE_MODEL, MODEL_RETIRES, envModel, overrideModel, allowedModels, limitOverrides, setLimitOverride, resolveLimit, moduleDailyLimit, aiModuleList, getEmergency, setEmergency, getBudget, setBudget, getProDailyTokens, setProDailyTokens, proDailyTokensDefault, getUserProTokens, setUserProTokens, auditRecord, getAudit, CHEAP_MODEL, EMERGENCY_MODES, getAbuseThreshold, setAbuseThreshold, usersReport, getUserLimit, setUserLimit, scribeCaps, checkScribeTime, addScribeTime, scribeChargeSec, isScribeKind, poolKeyFor, capsEnforced, resolveModel, modelRate, rateConfirmed, estCostInr as aiEstCostInr, cheapestGeminiModel } from "../../_ai_usage.js";
 import { listRecentSignups, userDetail } from "../../_admin_users.js";
 import { getCredits, dailyCostCap, costCapOn, inrToMt, MT_PER_INR, tokenPackList } from "../../_credits.js";
 import { warmBillingCfg } from "../../_billingcfg.js";
-import { istDay } from "../../_counters.js";
+import { istDay, recordMediumSpeed } from "../../_counters.js";
 import { proFromRequest } from "../../_entitlement.js";
 import { normalizeResearchQuery, researchCacheKey, RESEARCH_PUBTYPE_FILTER, researchTermFor, researchKeywords, sourceOnTopic, researchTopic } from "../../_research.js";
 import { ownerOK, tokenMatch } from "../../_adminauth.js";
@@ -447,9 +447,14 @@ const runwareProvider = {
   available: function (env) { return runwareAvailable(env); },
   generate: async function (env, parts, maxTokens, opts) {
     const o = opts || {};
-    const r = await runwareGenerate(env, parts, Object.assign(runwareOpts(env, maxTokens, o), { timeoutMs: o.timeoutMs || aiTimeoutMs(env) }));
+    const r = await runwareGenerate(env, parts, Object.assign(runwareOpts(env, maxTokens, o), { timeoutMs: o.timeoutMs || aiTimeoutMs(env), firstTokenMs: o.firstTokenMs }));
     const _t = parseCandidates(r.data, r.status, o.meta);
-    if (o.meta) { o.meta.model = r.model; o.meta.provider = "runware"; }
+    if (o.meta) {
+      o.meta.model = r.model;
+      o.meta.provider = "runware";
+      if (typeof r.firstTokMs === "number") o.meta.firstTokMs = r.firstTokMs;
+      if (typeof r.totalMs === "number") o.meta.totalMs = r.totalMs;
+    }
     return _t;
   },
   // Text only (OpenAI SSE; functions/_sse_parse.js reads it). A media request is not streamed here.
@@ -494,14 +499,17 @@ function attemptOptsForProvider(name, opts) {
 async function geminiStreamUpstream(env, parts, maxTokens, opts) {
   const order = providerOrder(env, opts);
   let lastErr = null;
+  let runwareTried = false;
   for (const name of order) {
     const p = PROVIDERS[name];
     if (!p || !p.available(env) || !p.streamFetch) { lastErr = new Error(name + " stream unavailable"); continue; }
+    if (name === "runware") runwareTried = true;
     const po = attemptOptsForProvider(name, opts);
     // Bound how long we wait for the upstream to RESPOND. Without this a provider that never answers
     // blocks the whole request, and the clinician waits on a connection that will never open.
     const ctrl = new AbortController();
-    const t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, streamConnectMs(env));
+    const connMs = (name === "runware" && opts && opts.firstTokenMs > 0) ? Math.min(streamConnectMs(env), opts.firstTokenMs) : streamConnectMs(env);
+    const t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, connMs);
     try {
       const r = await p.streamFetch(env, parts, maxTokens, Object.assign({}, po || {}, { signal: ctrl.signal }));
       if (r && r.ok && r.body) {
@@ -509,6 +517,7 @@ async function geminiStreamUpstream(env, parts, maxTokens, opts) {
         if (po && po.meta) {
           po.meta.provider = name;
           po.meta.model = name === "runware" ? runwareModel(env, po.model, false) : modelFor(env, po);
+          if (runwareTried && name !== "runware" && opts && opts.preferRunware) po.meta.fallbackReason = "provider_error";
         }
         return r;
       }
@@ -524,12 +533,15 @@ async function geminiStreamUpstream(env, parts, maxTokens, opts) {
  * generation and not buffering. Timings only; no PHI. */
 function streamGeminiToSSE(upstream, onText, tStart, lim) {
   const enc = new TextEncoder(), dec = new TextDecoder();
-  const reader = upstream.body.getReader();
+  let reader = upstream.body.getReader();
   const _t0 = typeof tStart === "number" ? tStart : Date.now();
   const IDLE = (lim && lim.idleMs) || 12000;          // max gap BETWEEN chunks
-  const DEADLINE = _t0 + ((lim && lim.totalMs) || 60000);   // max life of the whole stream
+  let DEADLINE = _t0 + ((lim && lim.totalMs) || 60000);   // max life of the whole stream
   let _tHdr = Date.now(), _tFirst = 0;
   let buf = "", full = "", closed = false, usage = null;   // usage: Gemini's usageMetadata, carried by the LAST chunk
+  let activeModel = (lim && lim.model) || "";
+  let fallbackReason = null;
+  let didFtFallback = false;
   // lim.filter ({push, flush}, e.g. metaTalkStream): rewrites the text on its way out; `full` is what was sent.
   const filt = lim && lim.filter;
   function send(controller, t) { if (t) { full += t; controller.enqueue(enc.encode("data: " + JSON.stringify({ delta: t }) + "\n\n")); } }
@@ -539,8 +551,10 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     if (closed) return;
     closed = true;
     if (filt) { try { send(controller, filt.flush()); } catch (e) {} }   // the held-back last line
-    const _tm = { hdrMs: _tHdr - _t0, firstTokMs: _tFirst ? _tFirst - _t0 : null, totalMs: Date.now() - _t0 };
-    if (lim && lim.model) _tm.model = lim.model;   // so a model A/B is verifiable, not assumed
+    const totalMs = Date.now() - _t0;
+    const firstTokMs = _tFirst ? _tFirst - _t0 : null;
+    const _tm = { hdrMs: _tHdr - _t0, firstTokMs: firstTokMs, totalMs: totalMs };
+    if (activeModel) _tm.model = activeModel;   // so a model A/B is verifiable, not assumed
     // Everything WE spend before Gemini is even called (gate, re-rank, prompt render). Without this
     // the client-vs-server gap is unattributable and "network" becomes a dumping ground for our work.
     if (lim && typeof lim.preMs === "number") _tm.preMs = lim.preMs;
@@ -548,14 +562,15 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     if (lim && lim.hm) _tm.hm = lim.hm;
     if (lim && lim.pm) _tm.pm = lim.pm;   // pre-Gemini sub-stages, so the remaining 400ms is attributable too
     if (reason) _tm.endedBy = reason;
+    const sMeta = { model: activeModel, firstTokMs: firstTokMs, totalMs: totalMs, fallbackReason: fallbackReason };
     let _extraDone = null;
     if (!reason && lim && typeof lim.onBeforeDone === "function") {
-      try { _extraDone = lim.onBeforeDone(full); } catch (e) {}
+      try { _extraDone = lim.onBeforeDone(full, sMeta); } catch (e) {}
     }
     const _doneEvt = Object.assign(reason ? { done: true, stalled: true, _t: _tm } : { done: true, _t: _tm }, (_extraDone && typeof _extraDone === "object") ? _extraDone : {});
     try { controller.enqueue(enc.encode("data: " + JSON.stringify(_doneEvt) + "\n\n")); } catch (e) {}
     try { controller.close(); } catch (e) {}
-    try { if (onText) onText(full, usage); } catch (e) {}
+    try { if (onText) onText(full, usage, sMeta); } catch (e) {}
   }
   const rs = new ReadableStream({
     async pull(controller) {
@@ -566,15 +581,35 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
          * holds back an unfinished line (2026-09-26). */
         const sentBefore = full.length;
         while (full.length === sentBefore) {
-          // Race the read against the smaller of (idle budget, remaining total life). Without this a
-          // stalled upstream never resolves and the connection is held open until the phone gives up.
-          const budget = Math.max(1, Math.min(IDLE, DEADLINE - Date.now()));
+          // Race the read against the smaller of (idle budget, remaining total life), or firstTokenMs
+          // before the first token arrives when a MEDIUM speed-guard fallback is configured.
+          const hasFtGuard = !_tFirst && !didFtFallback && lim && lim.firstTokenMs > 0 && typeof lim.onFirstTokenTimeout === "function";
+          const ftDeadline = hasFtGuard ? (_t0 + lim.firstTokenMs) : Infinity;
+          const budget = hasFtGuard
+            ? Math.max(1, Math.min(ftDeadline - Date.now(), DEADLINE - Date.now()))
+            : Math.max(1, Math.min(IDLE, DEADLINE - Date.now()));
           let _tm2 = null;
           const timeout = new Promise(function (res) { _tm2 = setTimeout(function () { res("__STALL__"); }, budget); });
           const raced = await Promise.race([reader.read(), timeout]);
           clearTimeout(_tm2);
           if (raced === "__STALL__") {
             try { reader.cancel(); } catch (e) {}     // settles the abandoned read and frees the socket
+            if (hasFtGuard && Date.now() < DEADLINE) {
+              didFtFallback = true;
+              const waitMs = Date.now() - _t0;
+              try {
+                const fb = await lim.onFirstTokenTimeout(waitMs);
+                if (fb && fb.body) {
+                  reader = fb.body.getReader();
+                  buf = "";
+                  fallbackReason = "first_token_timeout";
+                  if (lim.fallbackModel) activeModel = lim.fallbackModel;
+                  DEADLINE = Math.max(DEADLINE, Date.now() + IDLE + 5000);
+                  try { console.log("[MaiK medium fallback] " + JSON.stringify({ reason: "first_token_timeout", limitMs: lim.firstTokenMs, waitMs: waitMs, from: lim.model || "", to: activeModel })); } catch (_) {}
+                  continue;
+                }
+              } catch (e) {}
+            }
             finish(controller, Date.now() >= DEADLINE ? "total" : "idle");
             return;
           }
@@ -678,9 +713,24 @@ export async function callGemini(env, parts, maxTokens, opts) {
   // the chat deadline for this call and also becomes the per-attempt cap, so a slow provider gets the
   // whole budget instead of being cut off at MAIK_AI_TIMEOUT_MS. Absent/invalid: MaiK's behaviour is unchanged.
   const budgetMs = (opts && Number.isFinite(opts.deadlineMs) && opts.deadlineMs > 0) ? opts.deadlineMs : 0;
-  const deadline = Date.now() + (budgetMs || aiDeadlineMs(env));
+  const tCallStart = Date.now();
+  let deadline = tCallStart + (budgetMs || aiDeadlineMs(env));
   const attemptCap = budgetMs || aiTimeoutMs(env);
   let lastErr = null;
+  let ftFallbackInfo = null;
+  const logFtFallback = function () {
+    if (!ftFallbackInfo) return;
+    try {
+      console.log("[MaiK medium fallback] " + JSON.stringify({
+        reason: ftFallbackInfo.reason,
+        limitMs: ftFallbackInfo.limitMs,
+        waitMs: ftFallbackInfo.waitMs,
+        totalMs: Date.now() - tCallStart,
+        from: ftFallbackInfo.from,
+        to: (opts && opts.meta && opts.meta.model) || (opts && opts.fallbackModel) || "",
+      }));
+    } catch (_) {}
+  };
   for (let i = 0; i < order.length; i++) {
     const name = order[i], p = PROVIDERS[name];
     // An unconfigured provider must not MASK the real failure of the one that ran: a Vertex timeout used to be
@@ -689,14 +739,28 @@ export async function callGemini(env, parts, maxTokens, opts) {
     const attempts = name === "vertex" ? 2 : 1;   // Vertex may retry ONCE, and only for a transient fault
     for (let a = 0; a < attempts; a++) {
       const left = deadline - Date.now();
-      if (left < MIN_ATTEMPT_MS) throw lastErr || new Error("AI deadline exceeded");
+      if (left < MIN_ATTEMPT_MS) { logFtFallback(); throw lastErr || new Error("AI deadline exceeded"); }
       // deadlineMs rides along in opts; genBody/chatBody/nativeTask whitelist the fields they send, so it
       // never reaches a provider's request body.
       const po = attemptOptsForProvider(name, opts);
-      try { const out = await p.generate(env, parts, maxTokens, Object.assign({}, po || {}, { timeoutMs: Math.min(attemptCap, left) })); _lastSuccess[name] = new Date().toISOString(); return out; }
-      catch (e) {
+      try {
+        const out = await p.generate(env, parts, maxTokens, Object.assign({}, po || {}, { timeoutMs: Math.min(attemptCap, left) }));
+        _lastSuccess[name] = new Date().toISOString();
+        logFtFallback();
+        return out;
+      } catch (e) {
         lastErr = e;
-        if (!failoverAllowed(e)) throw e;                   // 400: malformed request, every provider refuses it
+        if (name === "runware" && opts && opts.firstTokenMs > 0) {
+          if (e && e.firstTokenTimeout) {
+            // Give the fallback Gemini model a full attempt budget after aborting slow Runware.
+            deadline = Math.max(deadline, Date.now() + aiTimeoutMs(env));
+            ftFallbackInfo = { reason: "first_token_timeout", limitMs: opts.firstTokenMs, waitMs: e.firstTokenWaitMs || opts.firstTokenMs, from: opts.model || "" };
+            if (opts.meta) { opts.meta.fallbackReason = "first_token_timeout"; opts.meta.firstTokenWaitMs = ftFallbackInfo.waitMs; }
+          } else if (opts.meta && !opts.meta.fallbackReason) {
+            opts.meta.fallbackReason = "provider_error";
+          }
+        }
+        if (!failoverAllowed(e)) { logFtFallback(); throw e; }                   // 400: malformed request, every provider refuses it
         if (!retrySameProvider(e)) break;                   // timeout / 4xx: no second attempt here
       }
     }
@@ -706,6 +770,7 @@ export async function callGemini(env, parts, maxTokens, opts) {
       try { console.log("[MaiK failover] " + JSON.stringify(_lastFailover)); } catch (_) {}  // internal only; no PHI/secrets
     }
   }
+  logFtFallback();
   throw lastErr || new Error("no AI provider configured");
 }
 
@@ -1890,8 +1955,11 @@ export async function onRequest(context) {
         // cached per isolate like the other config (T15; maikCfg).
         const [_mcfg] = await Promise.all([maikCfg(env), _tierP]);
         const _effModel = (_tierRes && _tierRes.model) || null;
-        const _effFallbackModel = (_tierRes && _tierRes.actual === "low") ? tierModel(env, "medium") : undefined;
-        const _effPreferRunware = !!(_tierRes && _tierRes.actual === "low" && String(_effModel || "").indexOf(":") >= 0 && runwareAvailable(env));
+        // All three tiers can be Runware models now (owner 2026-12-10: HIGH = DeepSeek V4.1 Flash).
+        const _isMedOrLow = !!(_tierRes && (_tierRes.actual === "low" || _tierRes.actual === "medium" || _tierRes.actual === "high"));
+        const _effFallbackModel = _isMedOrLow ? cheapestGeminiModel() : undefined;
+        const _effPreferRunware = !!(_isMedOrLow && String(_effModel || "").indexOf(":") >= 0 && runwareAvailable(env));
+        const _medFirstTokLimitMs = (_tierRes && _tierRes.actual === "medium" && !isTutor && _effPreferRunware) ? mediumFirstTokenMs(env) : 0;
         const _buildTierInfo = (usedModel, consumedHigh) => {
           if (!_tierRes) return null;
           const used = consumedHigh ? (_tierRes.highUsed + 1) : _tierRes.highUsed;
@@ -2066,28 +2134,54 @@ export async function onRequest(context) {
           let up = null;
           const _tUp = Date.now();   // when we ISSUE the upstream request — the baseline for firstTokMs
           const _streamReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
-          try { up = await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, { system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true, model: _streamReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, noTier: _effortOn ? true : undefined, meta: _gm }); } catch (e) { up = null; _mark.streamErr = String((e && e.message) || e).slice(0, 120); }
+          try { up = await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, { system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true, model: _streamReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, firstTokenMs: _medFirstTokLimitMs || undefined, noTier: _effortOn ? true : undefined, meta: _gm }); } catch (e) { up = null; _mark.streamErr = String((e && e.message) || e).slice(0, 120); }
           _at("streamOpen"); _mark.liveStream = !!up;
           const _streamUsedModel = (_gm && _gm.model) || _streamReqModel || modelId(env);
           const _isTier2 = !!(body && body.tier === 2 && body.priorLead);
-          if (up) return withCors(request, streamGeminiToSSE(up, function (full, usage) {
+          const _canFtFallback = !!(_medFirstTokLimitMs > 0 && _gm && _gm.provider === "runware" && _effFallbackModel);
+          if (up) return withCors(request, streamGeminiToSSE(up, function (full, usage, sMeta) {
+            const _finalModel = (sMeta && sMeta.model) || _streamUsedModel;
             const _sTok = usageTokens({ usage: usage }, sysA.length + grounded.length, full);
             const _sHigh = !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2);
             if (_sHigh && _acStore && _tierDocKey) { try { context.waitUntil(recordHighUse(_acStore, _tierDocKey).catch(() => {})); } catch (e) {} }
             try {
-              _later(Promise.resolve(recordUsage(gate, { ..._sTok, model: _streamUsedModel, status: full ? "success" : "failed", noCount: _tier === 2 }))
-                .then(() => { if (full) return _countQuestion({ model: _streamUsedModel, provider: _gm && _gm.provider, status: "success", feature: _tierRes ? ("effort:" + _tierRes.actual) : "" }); }));
+              _later(Promise.resolve(recordUsage(gate, { ..._sTok, model: _finalModel, status: full ? "success" : "failed", noCount: _tier === 2 }))
+                .then(() => { if (full) return _countQuestion({ model: _finalModel, provider: _gm && _gm.provider, status: "success", feature: _tierRes ? ("effort:" + _tierRes.actual) : "" }); }));
             } catch (e) {}
+            if (_tierRes && _tierRes.actual === "medium" && !isTutor && full) {
+              _later(recordMediumSpeed(env, _acStore, {
+                firstTokMs: (sMeta && typeof sMeta.firstTokMs === "number") ? sMeta.firstTokMs : null,
+                totalMs: (sMeta && typeof sMeta.totalMs === "number") ? sMeta.totalMs : (Date.now() - _tUp),
+                model: _finalModel,
+                fallbackReason: (sMeta && sMeta.fallbackReason) || (_gm && _gm.fallbackReason) || null,
+              }));
+            }
             // Populate the answer cache from the STREAM path too. waitUntil, because the response has
             // already been handed to the client by the time the last token lands (same pattern as the
             // router cache write below, which is why that one has always worked and this one did not).
             if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: full }, env)); } catch (e) {} }
-          }, _tUp, { filter: metaTalkStream(), idleMs: streamIdleMs(env), totalMs: streamTotalMs(env), model: _streamUsedModel, preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm, pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms }, onBeforeDone: function (full) {
-            const fc = _freeCheckOn ? freeCheckAnswer(full, pkg) : null;
-            const _sTierInfo = _buildTierInfo(_streamUsedModel, !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2));
-            const outDone = Object.assign({}, (fc && fc.checked && fc.unsupported.length) ? { unsupported: fc.unsupported } : {}, _sTierInfo ? { tierInfo: _sTierInfo } : {}, (_sTierInfo && _sTierInfo.note) ? { tierNote: _sTierInfo.note } : {});
-            return Object.keys(outDone).length ? outDone : null;
-          } }));
+          }, _tUp, {
+            filter: metaTalkStream(),
+            idleMs: streamIdleMs(env),
+            totalMs: streamTotalMs(env),
+            model: _streamUsedModel,
+            fallbackModel: _effFallbackModel,
+            firstTokenMs: _canFtFallback ? _medFirstTokLimitMs : 0,
+            onFirstTokenTimeout: _canFtFallback ? async function () {
+              return await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, {
+                system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true,
+                model: _effFallbackModel, providers: ["vertex", "developer"], noTier: true, meta: _gm,
+              });
+            } : null,
+            preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm,
+            pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms },
+            onBeforeDone: function (full, sMeta) {
+              const fc = _freeCheckOn ? freeCheckAnswer(full, pkg) : null;
+              const _sTierInfo = _buildTierInfo((sMeta && sMeta.model) || _streamUsedModel, !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2));
+              const outDone = Object.assign({}, (fc && fc.checked && fc.unsupported.length) ? { unsupported: fc.unsupported } : {}, _sTierInfo ? { tierInfo: _sTierInfo } : {}, (_sTierInfo && _sTierInfo.note) ? { tierNote: _sTierInfo.note } : {});
+              return Object.keys(outDone).length ? outDone : null;
+            },
+          }));
         }
         let text;
         // Non-stream path (native, or a stream that failed to open): use the SAME full system prompt +
@@ -2112,7 +2206,7 @@ export async function onRequest(context) {
         // the model tier, not the output cap, was the real cost; the answer already finished at
         // STOP well under the 2560-token cap). isTutor takes precedence over complex-based tiering.
         const _nsReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
-        const _nsGenOpts = { system: nsSys, temperature: hasDx ? 0.25 : 0.45, maik: true, complex: looksComplex(pkg && pkg.question), model: _nsReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, noTier: _effortOn ? true : undefined };
+        const _nsGenOpts = { system: nsSys, temperature: hasDx ? 0.25 : 0.45, maik: true, complex: looksComplex(pkg && pkg.question), model: _nsReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, firstTokenMs: _medFirstTokLimitMs || undefined, noTier: _effortOn ? true : undefined };
         try { text = await gen([{ text: grounded }], nsCap, _nsGenOpts); }
         catch (e) { _later(recordUsage(gate, { inTok: estTokens(nsSys.length + grounded.length), outTok: 0, model: _nsReqModel || modelId(env), status: "failed" })); throw e; }
         /* WHY THE MODEL STOPPED (owner, 2026-10-10: an answer ended mid table header, twice). Anything but STOP
@@ -2127,7 +2221,10 @@ export async function onRequest(context) {
             const _first = { text: text, finish: _finish };
             try {
               _mark.cutRetry = _finish;
-              const t2 = await gen([{ text: grounded }], _fa.moreTokens ? Math.min(nsCap * 2, 8192) : nsCap, Object.assign({}, _nsGenOpts, { temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) }));
+              const _retryOpts = (_gm && _gm.fallbackReason && _gm.model)
+                ? Object.assign({}, _nsGenOpts, { model: _gm.model, preferRunware: false, firstTokenMs: undefined, temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) })
+                : Object.assign({}, _nsGenOpts, { temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) });
+              const t2 = await gen([{ text: grounded }], _fa.moreTokens ? Math.min(nsCap * 2, 8192) : nsCap, _retryOpts);
               const best = betterAttempt(_first, { text: t2, finish: (_gm && _gm.finishReason) || "" });
               text = best.text; _finish = best.finish;
             } catch (e) { text = _first.text; _finish = _first.finish; }
@@ -2139,12 +2236,23 @@ export async function onRequest(context) {
         if (_tier === 2 && body && body.priorLead) text = dropRepeatedLead(text, String(body.priorLead).slice(0, 4000));
         text = scrubMetaTalk(text);   // never "the passage you sent is irrelevant" (2026-09-26); before the cache write
         const _usedModel = (_gm && _gm.model) || _nsReqModel || modelId(env);
+        const _totalMs = Date.now() - _t0;
+        const _firstTokMs = (_gm && typeof _gm.firstTokMs === "number") ? _gm.firstTokMs : null;
+        const _medFallback = (_tierRes && _tierRes.actual === "medium" && !isTutor && _gm && _gm.fallbackReason) ? _gm.fallbackReason : null;
         const _tok = tokens(nsSys.length + grounded.length, text);
         const _isTier2 = !!(body && body.tier === 2 && body.priorLead);
         const _didConsumeHigh = !!(text && _tierRes && _tierRes.actual === "high" && !_isTier2);
         if (_didConsumeHigh && _acStore && _tierDocKey) _later(recordHighUse(_acStore, _tierDocKey));
         _later(Promise.resolve(recordUsage(gate, { ..._tok, model: _usedModel, status: text ? "success" : "failed", noCount: _tier === 2 }))
-          .then(() => { if (text) return _countQuestion({ model: _usedModel, provider: _gm && _gm.provider, latencyMs: Date.now() - _t0, status: "success", feature: _tierRes ? ("effort:" + _tierRes.actual) : "" }); }));
+          .then(() => { if (text) return _countQuestion({ model: _usedModel, provider: _gm && _gm.provider, latencyMs: _totalMs, status: "success", feature: _tierRes ? ("effort:" + _tierRes.actual) : "" }); }));
+        if (_tierRes && _tierRes.actual === "medium" && !isTutor && text) {
+          _later(recordMediumSpeed(env, _acStore, {
+            firstTokMs: _firstTokMs,
+            totalMs: _totalMs,
+            model: _usedModel,
+            fallbackReason: _medFallback,
+          }));
+        }
         if (_ckey && text) _later(putCachedAnswer(usageKv(env), _ckey, { text: text }, env));   // store for the next identical question
         const _fc = _freeCheckOn ? freeCheckAnswer(text, pkg) : null;
         const _unsupported = (_fc && _fc.checked) ? _fc.unsupported : [];
