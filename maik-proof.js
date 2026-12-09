@@ -267,7 +267,7 @@
 
   function isExcludedBlock(el) {
     if (!el || !el.closest) return false;
-    return !!el.closest(".maik-src,.maik-fb,.maik-refine,.maik-tools,.maik-attr,.maik-edu,.maik-assume,.maik-perf,.maik-diag,.maik-know,.maik-more,.maik-kbmore,.maik-figs,.maik-cutshort,.maik-tblwrap");
+    return !!el.closest(".maik-src,.maik-fb,.maik-refine,.maik-tools,.maik-attr,.maik-edu,.maik-assume,.maik-perf,.maik-diag,.maik-know,.maik-more,.maik-kbmore,.maik-figs,.maik-cutshort,.maik-tblwrap,.maik-proof-assumed,.maik-proof-grade,.maik-sec-hd");
   }
 
   function annotate(rootEl, sentences, startCursor, baseIdx) {
@@ -351,6 +351,196 @@
       }),
       sources: cleanSrcs
     };
+  }
+
+  function computeCoverage(sentences) {
+    if (!Array.isArray(sentences) || !sentences.length) return null;
+    var total = sentences.length, supported = 0;
+    for (var i = 0; i < total; i++) {
+      if (sentences[i] && sentences[i].supported) supported++;
+    }
+    var pct = Math.round((supported / total) * 100);
+    var level, label;
+    if (pct >= 75 && supported >= 1) {
+      level = "high"; label = "High source coverage";
+    } else if (pct >= 40 && supported >= 1) {
+      level = "mid"; label = "Moderate source coverage";
+    } else if (supported > 0) {
+      level = "low"; label = "Limited source coverage";
+    } else {
+      level = "none"; label = "No direct source match";
+    }
+    return {
+      supported: supported,
+      total: total,
+      pct: pct,
+      level: level,
+      label: label,
+      text: label + " · " + supported + "/" + total + " sentence" + (total === 1 ? "" : "s")
+    };
+  }
+
+  function renderCoverageHTML(sentences, hasSources) {
+    if (!hasSources) return "";
+    var cov = computeCoverage(sentences);
+    if (!cov) return "";
+    return '<div class="maik-proof-grade is-' + cov.level + '" role="note" aria-label="' + escH(cov.text + ". Based on source overlap only; verify clinically.") + '" title="Share of answer sentences matched to cited sources; verify clinically">' +
+      '<span class="maik-proof-grade-dot" aria-hidden="true"></span>' +
+      '<span class="maik-proof-grade-tx">' + escH(cov.text) + '</span>' +
+    '</div>';
+  }
+
+  function classifySectionHeading(rawHeading) {
+    var clean = String(rawHeading || "").replace(/^\s*#{1,6}\s+/, "").replace(/\*\*|__|\x60/g, "").replace(/:\s*$/, "").trim();
+    if (/^(?:danger\s+signs?|red\s+flags?)$/i.test(clean)) return { kind: "danger", title: "Danger signs" };
+    if (/^(?:direct\s+)?answer$/i.test(clean)) return { kind: "answer", title: "Answer" };
+    if (/^check\s+first$/i.test(clean)) return { kind: "check", title: "Check first" };
+    if (/^(?:(?:next|management)\s+)?steps$/i.test(clean)) return { kind: "steps", title: "Steps" };
+    if (/^(?:do\s+not(?:\s+do)?|avoid)$/i.test(clean)) return { kind: "donot", title: "Do not" };
+    return { kind: "other", title: clean };
+  }
+
+  function isBlankOrNoneDanger(bodyMd) {
+    var t = String(bodyMd || "").replace(/^[\s\-*•]+/gm, "").replace(/[*_\x60]/g, "").trim().toLowerCase();
+    return !t || /^(?:none(?:\s+(?:identified|reported|present|expected|applicable))?|no\s+(?:immediate\s+)?(?:danger\s+signs|red\s+flags)(?:\s+(?:identified|present))?|n\/a|not\s+applicable)\.?$/.test(t);
+  }
+
+  function parseClinicalStructure(md) {
+    var raw = String(md == null ? "" : md).replace(/\r/g, "");
+    var lines = raw.split("\n");
+    var inFence = false;
+    var assumed = "";
+    var introLines = [];
+    var sections = [];
+    var cur = null;
+
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      var tr = ln.trim();
+      if (/^\x60\x60\x60/.test(tr)) {
+        inFence = !inFence;
+        if (cur) cur.lines.push(ln); else introLines.push(ln);
+        continue;
+      }
+      if (!inFence) {
+        var am = tr.match(/^(?:\*\*|__)?Assumed:(?:\*\*|__)?\s*(.+?)\s*$/i);
+        if (am && am[1]) {
+          var aVal = am[1].replace(/^(?:\*\*|__)+|(?:\*\*|__)+$/g, "").trim();
+          if (aVal && !assumed) assumed = aVal;
+          continue;
+        }
+        var hm = ln.match(/^\s*#{1,6}\s+(.+?)\s*$/);
+        if (hm) {
+          if (cur) sections.push(cur);
+          var cls = classifySectionHeading(hm[1]);
+          cur = { kind: cls.kind, title: cls.title, lines: [] };
+          continue;
+        }
+      }
+      if (cur) cur.lines.push(ln); else introLines.push(ln);
+    }
+    if (cur) sections.push(cur);
+
+    var cleanSections = [];
+    var hasClinical = false;
+    for (var s = 0; s < sections.length; s++) {
+      var sec = sections[s];
+      var bodyMd = sec.lines.join("\n").trim();
+      if (!bodyMd) continue;
+      if (sec.kind === "danger" && isBlankOrNoneDanger(bodyMd)) continue;
+      if (sec.kind === "danger" || sec.kind === "answer" || sec.kind === "check" || sec.kind === "steps" || sec.kind === "donot") {
+        hasClinical = true;
+      }
+      cleanSections.push({ kind: sec.kind, title: sec.title, md: bodyMd });
+    }
+
+    var introMd = introLines.join("\n").trim();
+    return {
+      hasStructure: hasClinical || !!assumed,
+      hasClinicalSections: hasClinical,
+      assumed: assumed,
+      introMd: introMd,
+      sections: cleanSections
+    };
+  }
+
+  function sectionIconSVG(kind) {
+    if (kind === "danger") {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+    }
+    if (kind === "answer") {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+    }
+    if (kind === "check") {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
+    }
+    if (kind === "steps") {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
+    }
+    if (kind === "donot") {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+  }
+
+  function renderStructuredHTML(md, renderMdFn) {
+    var fn = typeof renderMdFn === "function" ? renderMdFn : function (x) { return "<p>" + escH(x) + "</p>"; };
+    var parsed = parseClinicalStructure(md);
+    if (!parsed.hasStructure) return fn(md);
+
+    var out = [];
+    if (parsed.assumed) {
+      out.push(
+        '<div class="maik-proof-assumed">' +
+          '<span class="maik-proof-assumed-k">Assumed:</span> ' +
+          '<span class="maik-proof-assumed-v">' + escH(parsed.assumed) + '</span>' +
+        '</div>'
+      );
+    }
+
+    if (!parsed.hasClinicalSections) {
+      var proseParts = [];
+      if (parsed.introMd) proseParts.push(parsed.introMd);
+      for (var i = 0; i < parsed.sections.length; i++) {
+        proseParts.push("### " + parsed.sections[i].title + "\n" + parsed.sections[i].md);
+      }
+      var restMd = proseParts.join("\n\n");
+      if (restMd) out.push(fn(restMd));
+      return out.join("");
+    }
+
+    if (parsed.introMd) {
+      out.push('<div class="maik-proof-intro">' + fn(parsed.introMd) + '</div>');
+    }
+    out.push('<div class="maik-secs">');
+    for (var j = 0; j < parsed.sections.length; j++) {
+      var sec = parsed.sections[j];
+      out.push(
+        '<section class="maik-sec maik-sec--' + escH(sec.kind) + '">' +
+          '<div class="maik-sec-hd">' +
+            '<span class="maik-sec-ic">' + sectionIconSVG(sec.kind) + '</span>' +
+            '<span class="maik-sec-title">' + escH(sec.title) + '</span>' +
+          '</div>' +
+          '<div class="maik-sec-body">' + fn(sec.md) + '</div>' +
+        '</section>'
+      );
+    }
+    out.push('</div>');
+    return out.join("");
+  }
+
+  function updateCoverageBadge(bubbleEl) {
+    if (!bubbleEl) return;
+    var gradeEl = bubbleEl.querySelector(".maik-proof-grade");
+    if (!gradeEl) return;
+    var payload = readPayloadFromBubble(bubbleEl);
+    if (!payload || !Array.isArray(payload.sentences) || !payload.sentences.length) return;
+    var cov = computeCoverage(payload.sentences);
+    if (!cov) return;
+    gradeEl.className = "maik-proof-grade is-" + cov.level;
+    gradeEl.setAttribute("aria-label", cov.text + ". Based on source overlap only; verify clinically.");
+    var tx = gradeEl.querySelector(".maik-proof-grade-tx");
+    if (tx) tx.textContent = cov.text;
   }
 
   function bookIconSVG() {
@@ -593,6 +783,11 @@
     buildPayload: buildPayload,
     renderSourcesControl: renderSourcesControl,
     mergePayloadIntoBubble: mergePayloadIntoBubble,
+    computeCoverage: computeCoverage,
+    renderCoverageHTML: renderCoverageHTML,
+    parseClinicalStructure: parseClinicalStructure,
+    renderStructuredHTML: renderStructuredHTML,
+    updateCoverageBadge: updateCoverageBadge,
     openSheet: openSheet,
     closeSheet: closeSheet,
     isOpen: isOpen

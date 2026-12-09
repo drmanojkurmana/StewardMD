@@ -162,6 +162,7 @@ export function splitAnswerSentences(md) {
     const trimmed = line.trim();
     if (!trimmed) continue;
     if (/^#{1,6}\s+/.test(trimmed)) continue;           // markdown heading
+    if (/^(?:\*\*|__)?Assumed:(?:\*\*|__)?\s/i.test(trimmed)) continue; // framing assumption line
     if (/^```/.test(trimmed)) continue;                   // code fence
     if (/^\s*\|.*\|\s*$/.test(trimmed)) continue;         // markdown table row / separator
     if (/^[-*_]{3,}$/.test(trimmed)) continue;            // horizontal rule

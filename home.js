@@ -8437,7 +8437,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _proofOn = !!(window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF);
       var _hasProofSents = _proofOn && r && Array.isArray(r.sentences) && r.sentences.length > 0;
       var _mdRender = _hasProofSents ? SMD_MAIK_PROOF.stripInlineCites(md) : md;
-      var rendered = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_mdRender) : maikEscH(_mdRender);
+      var _rmdBase = function (x) { return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(x) : maikEscH(x); };
+      var rendered = _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(_mdRender, _rmdBase) : _rmdBase(_mdRender);
       /* The model stopped before finishing (the server retried once and it was still cut). Say so rather
        * than leave a sentence or a table stopping mid-line (owner, 2026-10-10). */
       if (r && r.cutShort) rendered += '<div class="maik-cutshort" style="margin-top:8px;font-size:12.5px;opacity:.75">This answer was cut short. Tap Regenerate for the full answer.</div>';
@@ -8452,11 +8453,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           : ((window.SMD_MaiK && SMD_MaiK.sourceTitles) ? SMD_MaiK.sourceTitles(pkg.retrieved || []) : []));
       var bookSvg = MK.book;
       var srcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + srcArr.length + ' source' + (srcArr.length > 1 ? 's' : '') + '</summary><ol>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
+      var gradeHTML = "";
       if (_hasProofSents && srcArr.length) {
         try {
           var _proofPayload = SMD_MAIK_PROOF.buildPayload(r, pkg, srcArr);
           var _proofSrcHTML = (_proofPayload && _proofPayload.sources && _proofPayload.sources.length) ? SMD_MAIK_PROOF.renderSourcesControl(_proofPayload) : "";
           if (_proofSrcHTML) srcHTML = _proofSrcHTML;
+          gradeHTML = SMD_MAIK_PROOF.renderCoverageHTML(r.sentences, !!(_proofPayload && _proofPayload.sources && _proofPayload.sources.length));
         } catch (e) {}
       }
       // MaiK attribution row (sparkle + MAIK) atop every answer bubble.
@@ -8464,27 +8467,27 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (assume && !maikIsAssumeRelevant(assume, question, (r && r.text))) assume = null;
       var assumeHTML = assume ? ('<div class="maik-assume">Assuming you mean <b>' + maikEscH(assume.name) + '</b> · not quite? Tap a topic below or search the web.</div>') : "";
       var eduHTML = assumeHTML + (active ? "" : '<div class="maik-edu">Educational clinical reference. Verify with local protocol.</div>') + npNoteHTML;
-      var full = attrHTML + eduHTML + rendered + srcHTML;
+      var full = attrHTML + eduHTML + rendered + gradeHTML + srcHTML;
       if (maikLazyOn() && depth !== "detailed") {
         // Lazy: only the bottom line was fetched (tier 1). The tier-2 detail is fetched on demand when
         // "Know more" is tapped — most reads stop here, so we never spend those output tokens.
         var _lg = "lz" + (++_maikLazySeq); _maikLazyCtx[_lg] = { pkg: pkg, question: question, lead: md };
-        think.innerHTML = attrHTML + eduHTML + rendered + '<div class="maik-detail" hidden></div>' + srcHTML;
+        think.innerHTML = attrHTML + eduHTML + rendered + '<div class="maik-detail" hidden></div>' + gradeHTML + srcHTML;
         var lzb = document.createElement("button"); lzb.className = "maik-know"; lzb.setAttribute("data-lazy-gid", _lg); lzb.textContent = "Know more →";
         think.insertBefore(lzb, think.querySelector(".maik-detail") || null);
       } else if (_concise) {
         // Concise bottom line first + a "Know more →" reveal for the detail (UpToDate-style).
-        var _rmd = function (x) { var sx = _hasProofSents ? SMD_MAIK_PROOF.stripInlineCites(x) : x; return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(sx) : maikEscH(sx); };
-        think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + srcHTML;
+        var _rmd = function (x) { var sx = _hasProofSents ? SMD_MAIK_PROOF.stripInlineCites(x) : x; return _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(sx, _rmdBase) : _rmdBase(sx); };
+        think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + gradeHTML + srcHTML;
         var kmb = document.createElement("button"); kmb.className = "maik-know"; kmb.textContent = "Know more →";
         think.insertBefore(kmb, think.querySelector(".maik-detail") || null);
       } else if (md.length > 700) {
-        think.innerHTML = attrHTML + eduHTML + '<div class="maik-collapsed">' + rendered + '</div>' + srcHTML;
+        think.innerHTML = attrHTML + eduHTML + '<div class="maik-collapsed">' + rendered + '</div>' + gradeHTML + srcHTML;
         var cd = think.querySelector(".maik-collapsed"); cd.style.maxHeight = "260px"; cd.style.overflow = "hidden";
         var mb = document.createElement("button"); mb.className = "maik-more"; mb.textContent = "Show more ▾";
         // Toggle is handled by the delegated body listener (below) so it keeps working after a
         // saved thread is restored via innerHTML, which would otherwise drop a direct listener.
-        think.insertBefore(mb, think.querySelector(".maik-src") || null);
+        think.insertBefore(mb, think.querySelector(".maik-proof-grade,.maik-src") || null);
       } else { think.innerHTML = full; }
       if (_hasProofSents) { try { SMD_MAIK_PROOF.annotate(think, r.sentences); } catch (e) {} }
       // deterministic contextual follow-ups (0 tokens) — appended into the cached HTML; a single
@@ -9109,7 +9112,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               var acts = document.createElement("span"); acts.className = "maik-acts";
               acts.appendChild(act("Copy", function () {
                 var txt = "";
-                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-unsup,.maik-proof-data"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
+                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-unsup,.maik-proof-data,.maik-proof-grade"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
                 var okMsg = function () { try { toast("Copied"); } catch (e) {} };
                 try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(okMsg, okMsg); else okMsg(); } catch (e) { okMsg(); }
               }));
@@ -9609,7 +9612,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * Yes / No / Create prescription did nothing. Rebuild both from what is on screen. Chips that
      * resend a question and figure cards are delegated (see the body click listener) instead. */
     function maikAnswerText(host) {
-      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus,.maik-unsup,.maik-proof-data"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
+      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus,.maik-unsup,.maik-proof-data,.maik-proof-grade"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
     }
     // "Save" on an answer: an inline topic field (existing topics offered through a native datalist),
     // then the answer is stored without its buttons and chips (sources and figures stay).
@@ -9633,7 +9636,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (!MKS.ready) { MKS.whenReady(save); return; }   // never write the list over a copy still loading
         var t = inp.value.replace(/\s+/g, " ").trim() || "Saved";
         var cl = host.cloneNode(true);
-        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-save-row,.maik-unsup,.maik-proof-data,button"), function (x) { x.remove(); });
+        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-save-row,.maik-unsup,.maik-proof-data,.maik-proof-grade,button"), function (x) { x.remove(); });
         var list = maikSavedLoad();
         list.unshift({ id: "s" + Date.now().toString(36), topic: t, q: String(q || "").slice(0, 500), html: cl.innerHTML, ts: Date.now() });
         if (!maikSavedStore(list)) { try { toast("Couldn’t save: this device’s storage is full."); } catch (e) {} return; }
@@ -9769,7 +9772,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         // Export carries the clinical text only: chips, buttons, feedback, perf line, figure strip,
         // sources and the per-bubble disclaimer are UI (owner PDF export, 2026-09-19, read
         // "Know more →℞ Create prescription ... CopyRegenerateEditYesNo⏱ first token 7.2s").
-        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-np-notice,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,.maik-unsup,.maik-proof-data,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
+        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-np-notice,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,.maik-unsup,.maik-proof-data,.maik-proof-grade,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
         var t = maikBubbleText(el);
         if (!t) return;
         out.push(who + ": " + t);
@@ -10411,13 +10414,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var _pOn = !!(window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF);
             var _useS = _pOn && Array.isArray(sents) && sents.length > 0;
             var _sRen = _useS ? SMD_MAIK_PROOF.stripInlineCites(s) : s;
-            kdet.innerHTML = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_sRen) : maikEscH(_sRen);
+            var _kBase = function (x) { return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(x) : maikEscH(x); };
+            kdet.innerHTML = _pOn ? SMD_MAIK_PROOF.renderStructuredHTML(_sRen, _kBase) : _kBase(_sRen);
             if (_useS) {
               try {
                 var _offset = 0, _dEl = kbub && kbub.querySelector(".maik-proof-data");
                 if (_dEl) { var _cur = JSON.parse(_dEl.textContent || "{}"); if (Array.isArray(_cur.sentences)) _offset = _cur.sentences.length; }
                 SMD_MAIK_PROOF.annotate(kdet, sents, 0, _offset);
                 SMD_MAIK_PROOF.mergePayloadIntoBubble(kbub, sents, proofSrcs);
+                SMD_MAIK_PROOF.updateCoverageBadge(kbub);
               } catch (e) {}
             }
             kdet.hidden = false; kdet.removeAttribute("hidden");

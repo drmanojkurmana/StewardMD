@@ -259,3 +259,95 @@ test("no em-dash or en-dash in app-facing proof strings or CSS", () => {
     assert.doesNotMatch(src, /[—–]/, file + " must not contain em-dash or en-dash");
   }
 });
+
+test("Phase 2: splitAnswerSentences skips Assumed framing line and keeps clinical claims aligned", () => {
+  const md = [
+    "Assumed: adult, normal renal function, not pregnant, ~70 kg",
+    "",
+    "### Danger signs",
+    "- Altered sensorium requires IV artesunate [1].",
+    "",
+    "### Answer",
+    "Give artemether-lumefantrine BD for 3 days [1].",
+    "**Assumed:** normal hepatic function"
+  ].join("\n");
+  const sents = splitAnswerSentences(md);
+  assert.equal(sents.length, 2);
+  assert.equal(sents[0], "Altered sensorium requires IV artesunate.");
+  assert.equal(sents[1], "Give artemether-lumefantrine BD for 3 days.");
+});
+
+test("Phase 2: KNOWLEDGE_SYS carries clinical section structure + conflict rule without exceeding Phase 1 prompt budget", async () => {
+  const { KNOWLEDGE_SYS } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url));
+  assert.ok(KNOWLEDGE_SYS.length <= 8373, "prompt must stay <= Phase 1 baseline (8373 chars), got " + KNOWLEDGE_SYS.length);
+  for (const token of ["Assumed:", "### Danger signs", "### Answer", "### Check first", "### Steps", "### Do not", "SOURCE CONFLICTS", "plain prose"]) {
+    assert.ok(KNOWLEDGE_SYS.includes(token), "KNOWLEDGE_SYS missing: " + token);
+  }
+  const { sentPayload } = await callExplain({}, { package: MALARIA_PKG, tier: 1 });
+  const sys = sentPayload.systemInstruction.parts[0].text;
+  assert.match(sys, /OUTPUT MODE — BOTTOM LINE ONLY:.*Danger signs.*Check first.*Steps.*Do not/);
+});
+
+test("Phase 2: computeCoverage computes honest coverage grades and omits when no sources", () => {
+  const high = MaiKProof.computeCoverage([{ supported: true }, { supported: true }, { supported: true }, { supported: false }]);
+  assert.equal(high.level, "high");
+  assert.equal(high.pct, 75);
+  assert.equal(high.text, "High source coverage · 3/4 sentences");
+  assert.doesNotMatch(high.text, /correct|accurate|true|verified/i);
+
+  const mid = MaiKProof.computeCoverage([{ supported: true }, { supported: false }]);
+  assert.equal(mid.level, "mid");
+  assert.equal(mid.pct, 50);
+
+  const low = MaiKProof.computeCoverage([{ supported: true }, { supported: false }, { supported: false }, { supported: false }]);
+  assert.equal(low.level, "low");
+
+  const none = MaiKProof.computeCoverage([{ supported: false }, { supported: false }]);
+  assert.equal(none.level, "none");
+
+  assert.equal(MaiKProof.renderCoverageHTML([{ supported: true }], false), "");
+  assert.ok(MaiKProof.renderCoverageHTML([{ supported: true }], true).includes("High source coverage · 1/1 sentence"));
+});
+
+test("Phase 2: parseClinicalStructure & renderStructuredHTML render calm cards, drop empty Danger signs, and keep chat prose plain", () => {
+  const clinicalMd = [
+    "Assumed: adult, normal renal function, 70 kg, not pregnant <script>alert(1)</script>",
+    "",
+    "### Danger signs",
+    "- Altered consciousness or shock requires IV artesunate.",
+    "",
+    "### Answer",
+    "Give artemether-lumefantrine BD for 3 days.",
+    "",
+    "### Check first",
+    "- Check G6PD status.",
+    "",
+    "### Steps",
+    "1. Start artemether-lumefantrine with fatty food.",
+    "",
+    "### Do not",
+    "- Do not use chloroquine for P. falciparum."
+  ].join("\n");
+
+  const fakeMd = (s) => "<p>" + s.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</p>";
+  const html = MaiKProof.renderStructuredHTML(clinicalMd, fakeMd);
+  assert.ok(html.includes('class="maik-proof-assumed"'));
+  assert.ok(!html.includes("<script>alert(1)</script>"), "escapes Assumed value");
+  for (const cls of ["maik-sec--danger", "maik-sec--answer", "maik-sec--check", "maik-sec--steps", "maik-sec--donot"]) {
+    assert.ok(html.includes(cls), "renders section card " + cls);
+  }
+
+  // Danger signs = "None." must be omitted
+  const noDanger = "Assumed: normal kidneys\n\n### Danger signs\nNone.\n\n### Answer\nOral rehydration.";
+  const noDangerParsed = MaiKProof.parseClinicalStructure(noDanger);
+  assert.equal(noDangerParsed.sections.length, 1);
+  assert.equal(noDangerParsed.sections[0].kind, "answer");
+
+  // Non-clinical chat remains plain prose (no cards, no Assumed bar)
+  const chat = "Good morning! Happy to help whenever you have a clinical question.";
+  const chatParsed = MaiKProof.parseClinicalStructure(chat);
+  assert.equal(chatParsed.hasStructure, false);
+  const chatHtml = MaiKProof.renderStructuredHTML(chat, fakeMd);
+  assert.ok(!chatHtml.includes("maik-sec"));
+  assert.ok(!chatHtml.includes("maik-proof-assumed"));
+});

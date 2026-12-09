@@ -30,12 +30,27 @@ const TYPES = {
 };
 
 const ANSWER_MD = [
-  "For uncomplicated *P. falciparum* malaria in Odisha, give **artemether-lumefantrine** twice daily for 3 days [1].",
-  "Add single-dose primaquine 0.75 mg/kg on day 2 after checking G6PD status [2].",
+  "Assumed: adult, normal renal and hepatic function, not pregnant, weight 70 kg",
   "",
+  "### Danger signs",
+  "- Impaired consciousness, shock, or parasitaemia >2% requires urgent parenteral artesunate.",
+  "",
+  "### Answer",
+  "For uncomplicated *P. falciparum* malaria in Odisha, give **artemether-lumefantrine** twice daily for 3 days [1].",
+  "NVBDCP 2013 recommends single-dose primaquine 0.75 mg/kg on day 2, whereas WHO/ICMR guidance specifies 0.25 mg/kg; follow NVBDCP programme dosing in Odisha after checking G6PD status [2].",
+  "",
+  "### Check first",
+  "- Check G6PD status and pregnancy status before primaquine [2].",
+  "",
+  "### Steps",
   "- Monitor temperature and clinical response closely.",
-  "- Obtain a baseline serum magnesium level before discharge."
+  "- Obtain a baseline serum magnesium level before discharge.",
+  "",
+  "### Do not",
+  "- Do not use chloroquine for P. falciparum malaria in Odisha."
 ].join("\n");
+
+const CHAT_MD = "Good morning! Happy to help whenever you have a clinical question on your shift.";
 
 const MOCK_PKG = {
   grounding: [
@@ -82,20 +97,23 @@ const server = http.createServer((req, res) => {
       let body = {};
       try { body = JSON.parse(rawBody || "{}"); } catch {}
       const pkg = Object.assign({}, MOCK_PKG, body.package || {});
-      const usePkg = (pkg.grounding && pkg.grounding.length && pkg.grounding[0].knowledge) ? pkg : MOCK_PKG;
-      const proof = buildSentenceProof(ANSWER_MD, usePkg);
+      const qLower = String(pkg.question || "").toLowerCase();
+      const isChat = /\b(hello|hi|good morning|thanks)\b/.test(qLower);
+      const ansText = isChat ? CHAT_MD : ANSWER_MD;
+      const usePkg = isChat ? { sources: [] } : ((pkg.grounding && pkg.grounding.length && pkg.grounding[0].knowledge) ? pkg : MOCK_PKG);
+      const proof = isChat ? { sentences: [], sources: [] } : buildSentenceProof(ansText, usePkg);
       if (url.searchParams.get("stream") === "1") {
         res.writeHead(200, { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-store" });
-        const mid = Math.floor(ANSWER_MD.length / 2);
-        res.write("data: " + JSON.stringify({ delta: ANSWER_MD.slice(0, mid) }) + "\n\n");
+        const mid = Math.floor(ansText.length / 2);
+        res.write("data: " + JSON.stringify({ delta: ansText.slice(0, mid) }) + "\n\n");
         await sleep(220);
-        res.write("data: " + JSON.stringify({ delta: ANSWER_MD.slice(mid) }) + "\n\n");
+        res.write("data: " + JSON.stringify({ delta: ansText.slice(mid) }) + "\n\n");
         await sleep(140);
         res.write("data: " + JSON.stringify({ done: true, sentences: proof.sentences, proofSources: proof.sources }) + "\n\n");
         res.end();
       } else {
         res.writeHead(200, { "content-type": "application/json" });
-        res.end(JSON.stringify({ text: ANSWER_MD, mode: "grounded", sentences: proof.sentences, proofSources: proof.sources }));
+        res.end(JSON.stringify({ text: ansText, mode: "grounded", sentences: proof.sentences, proofSources: proof.sources }));
       }
     });
     return;
@@ -181,16 +199,31 @@ try {
     const trig = b.querySelector('.maik-src-trigger');
     const rect = trig ? trig.getBoundingClientRect() : null;
     const bold = Array.from(b.querySelectorAll('b')).map(x => x.textContent);
+    const assumed = b.querySelector('.maik-proof-assumed');
+    const secTitles = Array.from(b.querySelectorAll('.maik-sec-title')).map(x => x.textContent.trim());
+    const secClasses = Array.from(b.querySelectorAll('.maik-sec')).map(x => x.className);
+    const grade = b.querySelector('.maik-proof-grade');
     const overflow = document.documentElement.scrollWidth > document.documentElement.clientWidth;
-    return { cites, unsup, trigText: trig ? trig.textContent : '', trigH: rect ? rect.height : 0, bold, overflow };
+    return {
+      cites, unsup, trigText: trig ? trig.textContent : '', trigH: rect ? rect.height : 0, bold, overflow,
+      assumedText: assumed ? assumed.textContent.trim() : '',
+      secTitles, secClasses,
+      gradeText: grade ? grade.textContent.trim() : ''
+    };
   })()`);
+  ok(domState.assumedText.startsWith("Assumed:"), `Assumed bar rendered (${domState.assumedText})`);
+  ok(domState.secTitles.join(",") === "Danger signs,Answer,Check first,Steps,Do not", `clinical sections rendered as ordered cards (${domState.secTitles.join(", ")})`);
+  ok(domState.secClasses.some(c => c.includes("maik-sec--danger")) && domState.secClasses.some(c => c.includes("maik-sec--donot")), "Danger signs and Do not cards carry distinct calm styling");
+  ok(/source coverage/i.test(domState.gradeText) && !/correct|accurate|verified/i.test(domState.gradeText), `coverage grade rendered honestly (${domState.gradeText})`);
   ok(domState.cites.length >= 1, `supported sentences have superscript numbers (${domState.cites.length})`);
   ok(domState.unsup.length >= 1 && domState.unsup.every(u => u === "not in the cited sources"), `unsupported sentences show quiet marker (${domState.unsup.length})`);
-  ok(domState.bold.includes("artemether-lumefantrine"), "markdown bold formatting preserved around proof annotations");
+  ok(domState.bold.includes("artemether-lumefantrine"), "markdown bold formatting preserved inside section cards");
   ok(domState.trigH >= 44 - 0.1, `sources trigger meets 44px touch target (${domState.trigH}px)`);
   ok(!domState.overflow, "no horizontal overflow at 390px in light mode");
 
   await shot("light-answer");
+  await ev(`(() => { const b = document.querySelector('#maikBody .maik-b.ai:last-of-type'); if (b) b.scrollIntoView({ block: 'start' }); })(); 1`);
+  await shot("light-answer-top");
 
   // Tap first superscript -> source sheet opens focused on that source with highlighted exact matching words
   const firstCiteId = domState.cites[0].n;
@@ -219,7 +252,7 @@ try {
   ok(sheetLight.open && sheetLight.title === "Sources", "tapping superscript opens source sheet");
   ok(sheetLight.bg === "rgb(255, 255, 255)", `light mode sheet uses white background (${sheetLight.bg})`);
   ok(sheetLight.focusSrcId === String(firstCiteId) && sheetLight.focusBarVisible, `source sheet focuses cited source ${firstCiteId} and shows supporting sentence`);
-  ok(sheetLight.marks.some((m) => /falciparum|artemether|lumefantrine|days|twice daily/i.test(m)), "source sheet highlights exact matching words: " + JSON.stringify(sheetLight.marks));
+  ok(sheetLight.marks.some((m) => /artesunate|impaired consciousness|shock|parasit|falciparum|artemether|lumefantrine|days|twice daily/i.test(m)), "source sheet highlights exact matching words: " + JSON.stringify(sheetLight.marks));
   ok(sheetLight.closeW >= 44 && sheetLight.closeH >= 44, `close button meets 44x44px (${sheetLight.closeW}x${sheetLight.closeH})`);
   ok(!sheetLight.sheetOverflow, "source sheet has no horizontal overflow in light mode");
 
@@ -258,14 +291,35 @@ try {
   await shot("dark-sheet");
   await ev(`SMD_MAIK_PROOF.closeSheet(); document.body.classList.remove('dark'); 1`);
 
-  // Copy stripping check (must exclude "not in the cited sources" and embedded JSON)
+  // Copy stripping check (must exclude "not in the cited sources", coverage grade, and embedded JSON)
   const copyClean = await ev(`(() => {
     const host = document.querySelector('#maikBody .maik-b.ai:last-of-type');
     const cl = host.cloneNode(true);
-    cl.querySelectorAll('.maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-unsup,.maik-proof-data').forEach(x => x.remove());
+    cl.querySelectorAll('.maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-unsup,.maik-proof-data,.maik-proof-grade').forEach(x => x.remove());
     return cl.innerText.trim();
   })()`);
-  ok(!copyClean.includes("not in the cited sources") && !copyClean.includes("proofSources"), "Copy strips unsupported markers and proof JSON");
+  ok(!copyClean.includes("not in the cited sources") && !copyClean.includes("proofSources") && !copyClean.includes("source coverage"), "Copy strips unsupported markers, coverage grade, and proof JSON");
+
+  // Non-clinical conversational chat stays plain prose (no section cards, no Assumed bar, no coverage grade)
+  await ev(`(() => {
+    const ok2 = document.querySelector('#maikNew'); if (ok2) ok2.click();
+  })(); 1`);
+  await sleep(250);
+  await ev(`(() => {
+    const p = window.SMD_MAIK_PROOF.renderStructuredHTML(${JSON.stringify(CHAT_MD)}, window.SMD_MaiK.renderMarkdown);
+    const wrap = document.createElement('div'); wrap.className = 'maik-b ai __chat_test'; wrap.innerHTML = p;
+    document.querySelector('#maikBody').appendChild(wrap);
+  })(); 1`);
+  const chatCheck = await ev(`(() => {
+    const w = document.querySelector('#maikBody .__chat_test');
+    return {
+      text: w ? w.textContent.trim() : '',
+      secs: w ? w.querySelectorAll('.maik-sec').length : -1,
+      assumed: w ? w.querySelectorAll('.maik-proof-assumed').length : -1,
+      grade: w ? w.querySelectorAll('.maik-proof-grade').length : -1
+    };
+  })()`);
+  ok(chatCheck.text.includes("Good morning") && chatCheck.secs === 0 && chatCheck.assumed === 0 && chatCheck.grade === 0, "non-clinical chat stays plain prose without section cards");
 
   // Flag OFF (?maikproof=0) check
   await call("Page.navigate", { url: `http://localhost:${PORT}/?maikproof=0` });
@@ -275,8 +329,8 @@ try {
   await until(`!!document.querySelector('#maikSheet #maikQ')`, 10000);
   await ev(`(() => { const q=document.querySelector('#maikQ'); q.value='uncomplicated P. falciparum malaria in Odisha'; q.dispatchEvent(new Event('input',{bubbles:true})); document.querySelector('#maikSend').click(); })()`);
   ok(await until(`!!document.querySelector('#maikBody .maik-b.ai details.maik-src')`, 15000), "with ?maikproof=0, classic <details class='maik-src'> renders instead");
-  const offDom = await ev(`({ proofCites: document.querySelectorAll('.maik-proof-cite').length, unsup: document.querySelectorAll('.maik-unsup').length, triggers: document.querySelectorAll('[data-proof-open]').length })`);
-  ok(offDom.proofCites === 0 && offDom.unsup === 0 && offDom.triggers === 0, "with ?maikproof=0, zero proof UI elements render");
+  const offDom = await ev(`({ proofCites: document.querySelectorAll('.maik-proof-cite').length, unsup: document.querySelectorAll('.maik-unsup').length, triggers: document.querySelectorAll('[data-proof-open]').length, secs: document.querySelectorAll('.maik-sec').length, grades: document.querySelectorAll('.maik-proof-grade').length })`);
+  ok(offDom.proofCites === 0 && offDom.unsup === 0 && offDom.triggers === 0 && offDom.secs === 0 && offDom.grades === 0, "with ?maikproof=0, zero proof UI elements or section cards render");
 } catch (e) {
   console.log("❌ harness error:", e && e.stack || e);
   failures++;
@@ -285,5 +339,5 @@ try {
   try { chrome.kill("SIGKILL"); } catch {}
   try { server.close(); } catch {}
 }
-console.log(failures ? `\n${failures} FAILED` : "\nALL PASS: MaiK Proof Phase 1 UI verified in light & dark modes");
+console.log(failures ? `\n${failures} FAILED` : "\nALL PASS: MaiK Proof Phase 2 UI verified in light & dark modes");
 process.exit(failures ? 1 : 0);
