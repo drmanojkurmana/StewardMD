@@ -4046,6 +4046,13 @@
       P().completeLesson(state.skillId, state.diseaseId);
       P().savePosition({ diseaseId: state.diseaseId, chapterId: state.chapterId, skillId: state.skillId, turnIndex: 0 });
     }
+    try {
+      var dName = (state.built && state.built.disease && state.built.disease.name) || "";
+      var sTitle = (state.skill && state.skill.title) || "";
+      document.dispatchEvent(new CustomEvent("smd:clinix-completed", {
+        detail: { diseaseId: state.diseaseId, diseaseName: dName, skillId: state.skillId, skillTitle: sTitle }
+      }));
+    } catch (e) {}
     if (!celebrate("Lesson completed", (state.built && state.built.disease && state.built.disease.name) || "CliniX", "clinix-lesson:" + state.diseaseId + ":" + state.skillId)) haptic("success");
     back();
   }
