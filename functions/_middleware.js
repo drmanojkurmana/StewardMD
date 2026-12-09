@@ -156,6 +156,25 @@ export async function onRequest(context) {
   const host = url.hostname.toLowerCase();
   const isPreviewHost = /\.stewardmd\.pages\.dev$/.test(host) && host !== "stewardmd.pages.dev";
 
+  // Public reference teaser pages (/ref/calculators/<id>, /ref/drugs/<slug>, /ref/antibiogram/<state>).
+  // Default OFF (404). Enabled only when env.SEO_PAGES_ON === "1", and restricted to the three
+  // narrow item prefixes so no directory listing or app asset can be scraped.
+  if (url.pathname === "/ref" || url.pathname.startsWith("/ref/")) {
+    const seoOn = String((env && env.SEO_PAGES_ON) || "") === "1";
+    const isReadMethod = request.method === "GET" || request.method === "HEAD";
+    const allowedRef = seoOn && isReadMethod && /^\/ref\/(?:calculators|drugs|antibiogram)\/[a-z0-9][a-z0-9_-]*\/?$/.test(url.pathname);
+    if (!allowedRef) {
+      return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+    }
+    const res = await next();
+    if (isPreviewHost && res) {
+      const h = new Headers(res.headers);
+      h.set("x-robots-tag", "noindex, nofollow");
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    }
+    return res;
+  }
+
   const secretPath = ((env && env.SITE_ACCESS_PATH) || DEFAULT_SECRET_PATH).replace(/^\/+|\/+$/g, "");
   const token = await tokenFor(secretPath);
 

@@ -325,7 +325,7 @@
     var p = getPatient(id); if (!p) return;
     close();
     var author = (function () { try { var u = window.SMD_AUTH && SMD_AUTH.currentUser; return (u && (u.displayName || u.email)) || ""; } catch (e) { return ""; } })();
-    if (window.OPDEMR && OPDEMR.openProfile) OPDEMR.openProfile({ source: "local", localStore: localStore, name: p.name, patientId: id, displayId: p.mrn || "", author: author, tab: "assess" });
+    if (window.OPDEMR && OPDEMR.openProfile) OPDEMR.openProfile({ source: "local", localStore: localStore, name: p.name, patientId: id, displayId: p.mrn || "", age: p.age || "", sex: p.sex || "", phone: p.phone || "", author: author, tab: "assess" });
     else toast("EMR module not available.");
   }
 

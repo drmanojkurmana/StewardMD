@@ -29,6 +29,58 @@
     } catch (e) { return true; }
   }
   function toast(m) { try { (G.toast || G.SMD_toast) && (G.toast || G.SMD_toast)(m); } catch (e) {} }
+  function waShareOn() { return !!(G.SMD_WA_SHARE && G.SMD_WA_SHARE.on && G.SMD_WA_SHARE.on()); }
+  function waDeidText(s, ptName) {
+    if (!s) return "";
+    if (G.SMD_WA_SHARE_CORE && G.SMD_WA_SHARE_CORE.deidentifyText) {
+      return G.SMD_WA_SHARE_CORE.deidentifyText(s, { patientName: ptName || "", redactFn: G.SMD_redactPHI });
+    }
+    return String(s);
+  }
+  function waDeidentifyDoc(type, vals, x) {
+    vals = vals || {}; x = x || {};
+    var ptName = vals.name || "";
+    var CORE = G.SMD_WA_SHARE_CORE;
+    var cleanVals = CORE && CORE.deidentifyPayload
+      ? CORE.deidentifyPayload(vals, { patientName: ptName, redactFn: G.SMD_redactPHI })
+      : JSON.parse(JSON.stringify(vals));
+    if (cleanVals) { cleanVals.name = ""; cleanVals.guardian = ""; cleanVals.address = ""; cleanVals.mlcno = ""; cleanVals.broughtBy = ""; }
+    var cleanX = { doc: x.doc, clinic: x.clinic, lang: x.lang, date: x.date, consent: x.consent, advice: x.advice, footer: x.footer };
+    if (type === "handover" && x.handover) {
+      cleanX.handover = x.handover.map(function (r, idx) {
+        r = r || {};
+        var hint = String(r.bed || "").replace(/\b(?:bed|ward|icu|room|nicu|picu)\b\.?\s*#?\s*\d*\s*[-,:|\/]?\s*/gi, "").trim();
+        var rowPt = hint.length >= 3 ? hint : ptName;
+        return {
+          bed: "Patient " + (idx + 1),
+          sev: r.sev || "",
+          summary: waDeidText(r.summary || "", rowPt),
+          actions: waDeidText(r.actions || "", rowPt),
+          cont: waDeidText(r.cont || "", rowPt)
+        };
+      });
+    }
+    return { vals: cleanVals, x: cleanX };
+  }
+  function waDocPreview(type, vals, x) {
+    vals = vals || {}; x = x || {};
+    var lines = [];
+    if (vals.name) lines.push("Patient: " + vals.name);
+    if (type === "handover") {
+      if (vals.unit) lines.push("Ward/unit: " + vals.unit + (vals.shift ? " (" + vals.shift + ")" : ""));
+      (x.handover || []).forEach(function (r, idx) {
+        lines.push((r.bed || ("Patient " + (idx + 1))) + (r.sev ? " [" + r.sev + "]" : "") + ": " + [r.summary, r.actions, r.cont].filter(Boolean).join(" | "));
+      });
+    } else if (type === "handout") {
+      (x.advice || []).forEach(function (a) { lines.push(a.title + ": " + a.text); });
+    } else {
+      Object.keys(vals).forEach(function (k) {
+        if (k === "name" || !vals[k]) return;
+        lines.push(k + ": " + vals[k]);
+      });
+    }
+    return lines.join("\n");
+  }
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function fmtISO(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || "")); return m ? (+m[3]) + " " + MON[+m[2] - 1] + " " + m[1] : String(s || ""); }
   function todayISO() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -246,6 +298,7 @@
         '<div class="kit-grid">' + FORMS[S.type].map(fieldHtml).join("") + "</div>" + extra +
         '<div class="kit-row"><button type="button" class="kit-add" data-dl-act="print">' + ms("ios_share") + "Print or share</button>" +
         '<button type="button" class="kit-clear" data-dl-act="preview">Preview</button>' +
+        (waShareOn() ? '<button type="button" class="kit-clear" data-dl-act="washare">' + ms("chat") + "Send on WhatsApp</button>" : "") +
         ((S.type === "referral" || S.type === "handover") && G.SMD_SHARE && G.SMD_SHARE.on && G.SMD_SHARE.on() ? '<button type="button" class="kit-pill" data-dl-act="kxsend">' + ms("send") + (G.SMD_SHARE.presetName && G.SMD_SHARE.presetName() ? "Send to " + esc(G.SMD_SHARE.presetName()) + " in StewardMD" : S.type === "referral" ? "Send to a colleague in StewardMD" : "Send to the receiving doctor") + "</button>" : "") +
         '</div><div class="dl-preview" hidden></div>';
     }
@@ -325,11 +378,46 @@
       else { if (!S.handover.length) { toast("Add at least one patient."); return; } G.SMD_SHARE.compose({ kind: "handover", payload: { unit: v.unit || "", shift: v.shift || "", rows: S.handover.slice() } }); }
       return;
     }
-    if (cmd === "preview" || cmd === "print") {
+    if (cmd === "preview" || cmd === "print" || cmd === "washare") {
       if (S.type === "consent" && !consentById(S.consentId)) { toast("Choose a consent template first."); return; }
       if (S.type === "handover" && !S.handover.length) { toast("Add at least one patient."); return; }
       if (S.type === "handout" && !adviceAll().some(function (a) { return S.adviceSel[a.key]; })) { toast("Tick at least one advice text."); return; }
-      var html = documentHtml(S.type, S.vals, currentX());
+      var xCur = currentX();
+      if (cmd === "washare" && waShareOn()) {
+        var isCol = (S.type === "referral" || S.type === "handover");
+        var tObj = TYPES.filter(function (t) { return t[0] === S.type; })[0];
+        var dTitle = (S.type === "consent" && xCur.consent && xCur.consent.title && (xCur.consent.title[S.lang] || xCur.consent.title.en)) || (tObj && tObj[1]) || "Clinical document";
+        var ptPhone = (S.ctx && (S.ctx.phone || (S.ctx.patient && S.ctx.patient.phone))) || "";
+        var snapVals = JSON.parse(JSON.stringify(S.vals || {}));
+        var snapType = S.type;
+        G.SMD_WA_SHARE.openConfirm({
+          defaultMode: isCol ? "colleague" : "patient",
+          docTitle: dTitle,
+          doctorName: (xCur.doc && xCur.doc.name) || "",
+          clinicName: (xCur.clinic && xCur.clinic.name) || "",
+          patientName: snapVals.name || "",
+          patientPhone: ptPhone,
+          canPdf: true,
+          canImage: false,
+          docPreview: waDocPreview(snapType, snapVals, xCur),
+          onSendFile: function (ctx) {
+            var prep = (ctx && ctx.deidentified) ? waDeidentifyDoc(snapType, snapVals, xCur) : { vals: snapVals, x: xCur };
+            var sendX = prep.x;
+            if (ctx && ctx.includeFooter === false) {
+              sendX.footer = xCur.footer || "";
+            } else {
+              sendX.footer = xCur.footer ? (xCur.footer + " | Sent via StewardMD") : "Sent via StewardMD";
+            }
+            var waHtml = documentHtml(snapType, prep.vals, sendX);
+            return G.SMD_WA_SHARE.shareHtmlPdf(waHtml, "stewardmd-" + snapType, {
+              title: dTitle,
+              text: (ctx && ctx.text) || ""
+            });
+          }
+        });
+        return;
+      }
+      var html = documentHtml(S.type, S.vals, xCur);
       if (cmd === "print") { output(html, S.type); return; }
       var pv = D.querySelector("#smdDocs .dl-preview");
       if (pv) { pv.hidden = false; pv.setAttribute("data-phi-unmasked", ""); pv.innerHTML = '<iframe title="Document preview" class="dl-frame"></iframe>'; var fr = pv.querySelector("iframe"); fr.srcdoc = html; }
@@ -348,7 +436,7 @@
   }
 
   var API = { open: open, close: close, on: flagOn, load: load, TYPES: TYPES, FORMS: FORMS, DOCS_V: DOCS_V,
-    _bodyHtml: bodyHtml, _documentHtml: documentHtml, _forms: FORMS, _setBundle: function (b) { BUNDLE = b; }, _setKits: function (b) { KITB = b; }, _state: function () { return S; }, _prefill: prefill };
+    _bodyHtml: bodyHtml, _documentHtml: documentHtml, _forms: FORMS, _setBundle: function (b) { BUNDLE = b; }, _setKits: function (b) { KITB = b; }, _state: function () { return S; }, _prefill: prefill, _waDeidentifyDoc: waDeidentifyDoc };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   G.SMD_DOCS = API;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1097,6 +1097,7 @@
     if (!t || !G.OPDEMR || !G.OPDEMR.openProfile) return;
     var o = { name: t.name || "", ticketId: t.id, sessionId: st.session && st.session.id, vitals: t.vitals || null,
       orgId: st.orgId || (st.session && (st.session.orgId || st.session.hospitalId)) || "" };   // MaikOS: triage vitals prefill + unified catalog scope ride into the EMR
+    if (t.phone) o.phone = t.phone;
     if (tab) o.tab = tab;
     // Hospital workplace (GHIS / Connect / WardSynQ) with a real hospital id -> the hospital record.
     if (t.ghisPatientId && !inClinicWorkplace()) {
@@ -1118,6 +1119,7 @@
       var pid = localClinicId(t, store, oc.map);
       var rec = (store.getPatient && store.getPatient(pid)) || {};
       o.source = oc.source; o.localStore = store.localStore; o.patientId = pid; o.displayId = rec.mrn || "";
+      if (!o.phone && rec.phone) o.phone = rec.phone;
       o.author = st.ghisDoctorName || (st.session && st.session.doctorName) || (st.me && st.me.name) || "Doctor";
       G.OPDEMR.openProfile(o);
       return;

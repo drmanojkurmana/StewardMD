@@ -1382,9 +1382,13 @@
       var r = String(route || "").toLowerCase().replace(/^\/+/, "").replace(/[/?#].*$/, "");
       var map = { criticallabs: "icu", patients: "icu", tasks: "icu", ward: "ward",
                   askai: "askai", drugs: "drugs", drugmenu: "drugmenu", calculators: "calculators",
-                  antibiogram: "antibiogram", home: "home",
+                  antibiogram: "antibiogram", home: "home", colleagues: "kxinbox",
                   // PrepNucleus widget, Live Activity and reminder taps; ACT.prep keeps the smd_prep flag.
                   prep: "prep" };
+      if (r === "digest") {
+        try { if (window.SMD_DIGEST_UI && SMD_DIGEST_UI.openSheet) SMD_DIGEST_UI.openSheet(opts); } catch (e) {}
+        return;
+      }
       // The "Before you delete us" Home Screen quick action lands here. It is not an ACT overlay,
       // so it is handled before the ACT lookup. SMD_openFeedback is referenced across the app but
       // defined nowhere, so this mirrors the sidebar's three-step chain (sidebar-redesign.js
@@ -4104,6 +4108,11 @@
           nav("aiusage", "hub-t-indigo", "trend", "AI usage", "MaiK tokens, today’s spend", null) +
         '</div>' +
 
+        (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled() ?
+          '<div class="hv-pf-sec">Invite colleagues</div>' +
+          '<div class="hv-pf-card" id="pfReferralCard"></div>' +
+          '<p class="hv-pf-note">Colleagues who verify their mobile number and medical registration with your code give you both 30 days of Pro.</p>' : "") +
+
         (window.SMD_APPLOCK ?
           '<div class="hv-pf-sec">Security</div>' +
           '<div class="hv-pf-card">' +
@@ -4148,6 +4157,7 @@
     if (!profileHubOn()) acctFillVerified(s);   // the hub shows status in its own row, once
     acctFillProfessional(s);
     if (profileHubOn()) acctWireHub(s);
+    try { if (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled() && SMD_REFERRAL.mountProfileCard) SMD_REFERRAL.mountProfileCard(s); } catch (e) {}
   }
   // The hub's call to action: only when BOTH answers are in and neither is verified.
   function hubCta(root) {
@@ -4248,6 +4258,18 @@
   // Exported so every account surface opens the SAME page: the sidebar identity block, the More
   // sheet, and Settings → Account (sidebar-redesign.js, which lives outside this closure).
   try { window.SMD_openProfile = openAccount; } catch (e) {}
+  function openInviteSheet() {
+    var R = window.SMD_REFERRAL;
+    if (!(R && R.enabled && R.enabled())) return false;
+    openSheet('<div class="hv-sh-t">Invite colleagues</div><div class="hv-pf hub">' +
+      '<div class="hv-pf-card" id="refSheetCard"></div>' +
+      '<p class="hv-pf-note">Share your code with colleagues. Once they sign up and complete both mobile and registration verification, you both receive 30 days of Pro.</p>' +
+    '</div>');
+    var s = sheetEl();
+    if (R.mountProfileCard) R.mountProfileCard(s);
+    return true;
+  }
+  try { window.SMD_openInviteSheet = openInviteSheet; } catch (e) {}
 
   // Re-render the sheet live when auth resolves (sign-in can outlast a fixed timeout).
   function acctWatchAuth() {
