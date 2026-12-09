@@ -69,6 +69,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
   before touching this.
 - [[Bug Reports]] - ONE Help & Support centre: shake to report bugs, questions, feedback; live chat with the team; solved expire in 30 days
 - [[StewardMD ID]] — the universal per-user SMD-XXXXXX handle (units, referrals, entitlements)
+- [[Referral]] — two-sided colleague invites (30 days Pro / PrepNucleus Pro after phone + clinician verification; flag `smd_referral2` default OFF)
 - [[Push]] — APNs/FCM. Read the "one thing to understand" first: the server can see no further
   than Apple, so "sent but nothing arrived" is the normal shape of a DEVICE-side failure.
 - [[Refined Look]] — "Refined clinical" skin for INNER screens only (never the home page). `smd_refined=0` turns it off.
