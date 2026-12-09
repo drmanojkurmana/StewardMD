@@ -26,7 +26,7 @@
   ];
   var JOB_LABEL = {
     abx: "Pick the right antibiotic with local resistance data", dose: "Dose safely at the bedside",
-    read: "Get a second read on ECGs and X-rays", notes: "Write discharge summaries faster", opd: "Run my OPD faster",
+    read: "Learn ECGs and cross-sectional imaging", notes: "Write discharge summaries faster", opd: "Run my OPD faster",
     docs: "Write prescriptions and certificates", guide: "Keep up with guideline changes",
     logbook: "Keep my PG eLogbook up to date", exam: "Prepare for NEET-PG / INI-CET", other: "Something else"
   };
@@ -62,7 +62,7 @@
     "dose.check": "Every dose shows the renal and weight adjustment with the working, so you can check it rather than trust it.",
     "dose.slow": "Search the drug, enter weight and creatinine, and the adjusted dose comes back with its source.",
     "dose": "Doses come with the adjustment and the working shown.",
-    "read": "Upload the image and MaiK gives a structured read with what it is unsure of. Your read decides.",
+    "read": "Use the ECG and anatomy atlases at the bedside, with MaiK cloud answers when you want a second check.",
     "notes.paper": "Dictate on the ward and MaiK Scribe drafts the summary. You edit and sign it.",
     "notes": "MaiK Scribe drafts the note from your dictation. You edit and sign it.",
     "opd.slow": "Queue, notes and prescription stay on one screen, so the next patient is one tap away.",
@@ -86,7 +86,7 @@
   var BUDGET = {
     abx: [["Antibiogram for your region", "F"], ["Bedside protocols", "F"], ["MaiK cloud answers", "P"]],
     dose: [["Dose calculators and drug database", "F"], ["MaiK cloud answers", "P"], ["Case sync on phone and iPad", "P"]],
-    read: [["Imaging reads: ThoreX and KardiQ X", "P"], ["ECG atlas", "F"], ["MaiK cloud answers", "P"]],
+    read: [["ECG atlas", "F"], ["Case sync on phone and iPad", "P"], ["MaiK cloud answers", "P"]],
     notes: [["MaiK Scribe", "P"], ["Clinical Documents", "P"], ["Case sync on phone and iPad", "P"]],
     opd: [["OPD Queue and EMR", "P"], ["Prescription pad and RxChoice", "P"], ["MaiK Scribe for OPD notes", "P"]],
     docs: [["Prescription pad and RxChoice", "P"], ["Clinical Documents", "P"], ["FollowCare", "P"]],
@@ -98,7 +98,6 @@
   var PRO_LINE = {   // what the paid feature does for the stated job; benefit lines in Step 6
     "MaiK cloud answers": "Cloud MaiK answers for a second check on your cases",
     "Case sync on phone and iPad": "Your cases on your phone and iPad",
-    "Imaging reads: ThoreX and KardiQ X": "Imaging reads on chest X-rays and ECGs",
     "MaiK Scribe": "MaiK Scribe drafts your discharge summaries",
     "MaiK Scribe for OPD notes": "MaiK Scribe drafts your OPD notes",
     "Clinical Documents": "Certificates, consent and referral letters ready to sign",
@@ -109,7 +108,7 @@
     "MaiK explanations": "MaiK explanations on every question"
   };
   // The Home tile pinned first after onboarding, per job (home.js SMD_HOME_PIN). "other" pins nothing.
-  var PIN_FOR_JOB = { abx: "antibiogram", dose: "dosecalc", read: "thorex", notes: "dictate", opd: "queue", docs: "docs",
+  var PIN_FOR_JOB = { abx: "antibiogram", dose: "dosecalc", read: "atlas", notes: "dictate", opd: "queue", docs: "docs",
     guide: "guidelines", logbook: "pglog", exam: "prep" };
   function budgetFor(job) { return BUDGET[job] || BUDGET.other; }
   function proFeatures(job) { return budgetFor(job).filter(function (b) { return b[1] === "P"; }).map(function (b) { return b[0]; }); }

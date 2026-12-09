@@ -1226,6 +1226,21 @@
 }
 #kardioxRoot .kx-lib-flame { font-size: 14px; color: #FFB84D; }
 
+/* Kardia integration cards inside Learn */
+#kardioxRoot .kx-krd-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 9px; margin-bottom: 6px; }
+#kardioxRoot .kx-krd-card {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+  min-height: 44px; padding: 12px; cursor: pointer;
+  border: 1px solid var(--kx-hairline); border-radius: 14px; background: var(--kx-card);
+  color: var(--kx-text); font-family: var(--kx-sans);
+}
+#kardioxRoot .kx-krd-card:active { background: var(--kx-surf-2); }
+#kardioxRoot .kx-krd-card:focus-visible { outline: 2px solid var(--kx-primary); outline-offset: 2px; }
+#kardioxRoot .kx-krd-ic { display: inline-flex; color: var(--kx-primary); }
+#kardioxRoot .kx-krd-ic .msr { font-size: 22px; }
+#kardioxRoot .kx-krd-t { margin-top: 6px; font-weight: 700; font-size: 13.5px; line-height: 1.25; color: var(--kx-text); }
+#kardioxRoot .kx-krd-s { margin-top: 2px; font-size: 11px; font-weight: 500; line-height: 1.3; color: var(--kx-text-2); }
+
 /* Search */
 #kardioxRoot .kx-lib-search {
   display: flex; align-items: center; gap: 8px; margin-top: 14px;
