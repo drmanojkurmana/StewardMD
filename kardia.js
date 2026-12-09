@@ -1464,6 +1464,8 @@
 
   function openKardioX() {
     try { G.localStorage.setItem("smd_kardiox", "1"); } catch (e) {}
+    pendingOnClose = null;
+    try { if (host.isOpen()) host.close(); } catch (e) {}
     if (G.KARDIOX && G.KARDIOX.open) G.KARDIOX.open();
     else I.toast("KardiQ X AI loading…");
   }
@@ -1614,14 +1616,24 @@
      not need it, so paint after the load settles (first open) or at once ( later opens, config cached).
      Attached after the engine's own handlers, so the tab paint always wins, with no flash. */
   var baseOpen = host.open;
-  /* opts.deep ({kind, id}) routes one stable link after the engine data loads. */
+  var baseClose = host.close;
+  var pendingOnClose = null;
+  /* opts.deep ({kind, id}) routes one stable link after the engine data loads;
+     opts.tab opens a specific Kardia tab; opts.onClose runs when Kardia closes. */
   host.open = function (opts) {
     if (!on()) return false;
+    pendingOnClose = (opts && typeof opts.onClose === "function") ? opts.onClose : null;
     var r = baseOpen();
-    if (!r) return r;
+    if (!r) { pendingOnClose = null; return r; }
     var L = st.loading;
     if (L && !st.cfg && !st.err) L.then(function () { showReady(opts); }, function () { showReady(opts); });
     else showReady(opts);
+    return r;
+  };
+  host.close = function () {
+    var cb = pendingOnClose; pendingOnClose = null;
+    var r = baseClose.apply(this, arguments);
+    if (cb) { try { cb(); } catch (e) {} }
     return r;
   };
   function showReady(opts) {
@@ -1629,6 +1641,7 @@
     var d = (opts && opts.deep) || (S_PENDING_DEEP.on ? S_PENDING_DEEP : null);
     S_PENDING_DEEP.on = false;
     if (d) { routeDeep(d.kind, d.id); return; }
+    if (opts && opts.tab && TABS.indexOf(opts.tab) >= 0) { showTab(opts.tab); return; }
     showTab(tab());
   }
 

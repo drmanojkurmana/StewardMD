@@ -293,7 +293,7 @@ export function emailProConfirmation(env, { email, name, until, forever, trial }
     subtitle: greet(name) + ", everything is switched on for you " + dur + ".",
     preheader: "Pro is active on your account. Everything is unlocked.",
     bodyHtml:
-      tile({ eyebrow: "MaiK AI", title: "Ask anything about the case.", text: "Deep review, imaging reads, scribe and cited evidence, without the free monthly cap." }) +
+      tile({ eyebrow: "MaiK AI", title: "Ask anything about the case.", text: "Deep review, patient summary, scribe and cited evidence, without the free monthly cap." }) +
       tile({ eyebrow: "Ward Sync and Lab Watch", title: "The ward comes to you.", text: "Your live ward list in one tap, and an alert the moment a critical result lands." }) +
       tile({ eyebrow: "Team", title: "Shared units, shared cases.", text: "ICU and ward units with tasks and a live timeline, synced across your devices." }) +
       ctaRow("Open StewardMD", APP),
@@ -386,7 +386,7 @@ export function emailWelcome(env, { email, name, uid }) {
     bodyHtml:
       hero({ eyebrow: "Step one", big: "Verify.", small: "Upload your registration certificate or enter your registration number with a photo ID. About a minute, checked against the medical register." }) +
       tile({ eyebrow: "Always free", title: "Reason, score, check.", text: "Live differentials, every risk score and calculator, drug interaction checks and antimicrobial stewardship. Offline, on the ward, no signal needed." }) +
-      tile({ eyebrow: "MaiK AI", title: "Ask the case.", text: "Grounded answers with citations, imaging reads from a photo, and a scribe that turns dictation into a structured note." }) +
+      tile({ eyebrow: "MaiK AI", title: "Ask the case.", text: "Grounded answers with citations, patient summaries, and a scribe that turns dictation into a structured note." }) +
       tile({ eyebrow: "Pro", title: "From " + inr(p.pro.day) + " a day.", text: "Less than a roadside chai. Verified doctors get it free for 7 days.", link: "See what Pro unlocks", href: APP + "/?pro=1" }) +
       ctaRow("Verify my registration", APP, "Open StewardMD", APP),
   });
@@ -405,7 +405,7 @@ export function emailProUpsell(env, { email, name, uid, promoActive, promoUntilS
     preheader: "MaiK AI, Ward Sync, Lab Watch 24/7, team collaboration and cross-device sync.",
     bodyHtml:
       hero({ eyebrow: "StewardMD Pro", big: inr(p.pro.day) + "/day", small: inr(p.pro.month) + " a month, or " + inr(p.annual.year) + " a year (" + inr(p.annual.day) + " a day). Cancel any time." }) +
-      tile({ eyebrow: "MaiK AI, unlimited", title: "Deep case review. No cap.", text: "Imaging, scribe and evidence-cited answers without the free monthly limit." }) +
+      tile({ eyebrow: "MaiK AI, unlimited", title: "Deep case review. No cap.", text: "Deep case review, scribe and evidence-cited answers without the free monthly limit." }) +
       tile({ eyebrow: "Ward Sync and Lab Watch 24/7", title: "Know before the phone rings.", text: "Your live ward list in one tap, and a background alert when a critical result lands." }) +
       tile({ eyebrow: "Team and sync", title: "Your patients follow you.", text: "Shared ICU and ward units, tasks, a live timeline, and cases that sync across devices." }) +
       ctaRow(promoActive ? "Keep Pro after launch" : "Upgrade to Pro", APP + "/?pro=1", "Compare plans", APP + "/?pro=1") +
