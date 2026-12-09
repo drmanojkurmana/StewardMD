@@ -62,7 +62,7 @@
      tools: the persona's own modules first, in the order they should meet them. */
   var FAMILY = {
     student: { story: "p_student", demo: "student", name: "MBBS student",
-      tools: ["prep", "clinix", "kxlearn", "atlas", "kardia", "ophthalmos", "tokos", "narke", "askai", "guidelines"],
+      tools: ["prep", "clinix", "kxlearn", "atlas", "ophthalmos", "tokos", "narke", "askai", "guidelines"],
       line: "Questions for your exams, clinical skills step by step, and the visual subjects learned by doing." },
     intern: { story: "p_intern", demo: "intern", name: "Intern",
       tools: ["prep", "calculators", "clinix", "drugmenu", "dosecalc", "kxlearn", "askai", "guidelines"],
@@ -101,7 +101,7 @@
 
   // A specialty's own module goes first (or right after the family's first).
   var SPEC_FIRST = {
-    "Cardiology": ["kardia", "kardiox"], "Paediatric Cardiology": ["kardia"],
+    "Cardiology": ["kxlearn", "kardiox"], "Paediatric Cardiology": ["kxlearn"],
     "Dermatology, Venereology & Leprosy": ["sknx"],
     "Medical Oncology": ["oncohome", "staging", "oncotree"], "Radiation Oncology": ["oncohome", "staging"], "Surgical Oncology": ["surgx", "staging", "oncohome"],
     "Radiodiagnosis": ["atlas", "thorex"], "Respiratory Medicine": ["thorex", "narke"], "Nephrology": ["dosecalc", "electrolytes"],

@@ -34,8 +34,8 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 - [[RxChoice]] — same prescribed therapy, four price choices over the same drug DB
 - [[ICU]] — the ICU flagship workstation
 - [[FollowCare]] — post-discharge recovery intelligence
-- [[KardiQ X]] — ECG interpretation + Learn atlas
-- [[Kardia]] - echo and ECG trainer on the Specialty Engine (Echo Lab, Learn, Practice, Cases, gated KardiQ X tab); flag `smd_kardia` default OFF
+- [[KardiQ X]] — ECG interpretation + unified Learn (ECG atlas, echo lessons, cases, ProbeLab, AngioLAB, MCQs)
+- [[Kardia]] — echo and ECG trainer on the Specialty Engine (opened from KardiQ X Learn and `stewardmd://kardia/*` deep links; separate Home tile merged into KardiQ X on 2026-12-09); flag `smd_kardia` default ON
 - [[RadioAnatome]] — cross-sectional CT/MRI atlas · [[RadioAnatome 3D]] — BodyParts3D 3D layer on the same ontology
 - [[ThoreX]] — chest X-ray support
 - [[FundX]] — smartphone fundus/retinal imaging

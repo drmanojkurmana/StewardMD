@@ -80,13 +80,10 @@ test("the home tile carries a persistent BETA badge on every path", () => {
   assert.ok(!/SMD_XACCESS|tierSync|physicianpro/.test(chip), "BETA chip is entitlement-gated: " + chip);
 });
 
-test("Physician Pro paywall copy still says the imaging AI is in beta", () => {
+test("paywall TIER_BLURB does not sell or advertise unvalidated imaging AI", () => {
   const pw = read("pro-paywall.js");
-  // #1138 rebuilt the sheet, so several maps now carry a physicianpro: key (benefit, spend,
-  // per-day note, blurb). The beta status belongs to the FEATURE blurb - find that map, not the
-  // first physicianpro: line in the file.
-  const blurb = pw.slice(pw.indexOf("var TIER_BLURB"));
-  const line = blurb.split("\n").find((l) => l.trim().startsWith("physicianpro:"));
-  assert.ok(line, "physicianpro paywall blurb not found");
-  assert.match(line, /in beta/i, "paywall sells early access without saying beta: " + line.trim());
+  const start = pw.indexOf("var TIER_BLURB");
+  const blurb = pw.slice(start, pw.indexOf("};", start) + 2).replace(/\/\/.*$/gm, "");
+  assert.ok(start > 0 && blurb.length > 20, "TIER_BLURB block found");
+  assert.ok(!/ThoreX|KardiQ\s*X|SknX|FundX|imaging\s+AI/i.test(blurb), "paywall blurb must not advertise imaging AI: " + blurb);
 });

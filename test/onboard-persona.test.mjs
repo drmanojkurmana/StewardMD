@@ -40,12 +40,12 @@ test("the specialty's own module comes first", () => {
   assert.equal(first("resident", "Anaesthesiology"), "narke");
   assert.equal(first("consultant", "Obstetrics & Gynaecology"), "tokos");
   assert.equal(first("resident", "Neonatology"), "neo");
-  assert.equal(first("consultant", "Cardiology"), "kardia");
+  assert.equal(first("consultant", "Cardiology"), "kxlearn");
   assert.equal(first("resident", "Dermatology, Venereology & Leprosy"), "sknx");
   assert.equal(first("clinic", "Internal Medicine"), "queue");
   assert.deepEqual(P.toolsFor("clinic", "Dermatology, Venereology & Leprosy").slice(0, 3), ["queue", "followcare", "sknx"]);
   assert.deepEqual(P.toolsFor("consultant", "Internal Medicine").slice(0, 3), ["antibiogram", "dosecalc", "syndromes"]);
-  assert.deepEqual(P.toolsFor("resident", "Cardiology").slice(0, 3), ["kardia", "kardiox", "kxlearn"]);
+  assert.deepEqual(P.toolsFor("resident", "Cardiology").slice(0, 3), ["kxlearn", "kardiox", "codeblue"]);
   for (const a of ["antibiogram", "narke"]) assert.equal(P.toolsFor("resident", "Cardiology").indexOf(a), -1, "cardiology does not get " + a);
   assert.ok(P.toolsFor("consultant", "Cardiology").includes("maitri"));
   assert.equal(first("student"), "prep");
