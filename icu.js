@@ -9894,7 +9894,46 @@
     // Phase 3 pure-transform test seams (deterministic, DOM-free): round-note→plan, auto-timeline
     // diff, notification derive + unread-count.
     _grpRoundPlan: grpRoundPlan, _grpDiffEvents: grpDiffEvents, _grpChangeSummary: grpChangeSummary,
-    _grpDeriveNotifs: grpDeriveNotifs, _grpUnreadCount: grpUnreadCount
+    _grpDeriveNotifs: grpDeriveNotifs, _grpUnreadCount: grpUnreadCount,
+    // Read-only counts (no PHI) for the twice-daily digest reminder.
+    digestCounts: function () {
+      try {
+        if (grpActive()) {
+          var pts = Array.isArray(_grpPatients) ? _grpPatients : [], gtasks = 0;
+          for (var i = 0; i < pts.length; i++) {
+            var pid = pts[i] && pts[i].id;
+            if (!pid) continue;
+            if (_grpTaskOpen[pid] != null) gtasks += _grpTaskOpen[pid];
+            else if (pid === _grpPtId && _grpPtVM && _grpPtVM.tasks) gtasks += grpTaskOpenCount(_grpPtVM.tasks);
+          }
+          return { mode: "group", patients: pts.length, tasks: gtasks, ready: _grpPatients !== null };
+        }
+        var roster = loadRoster(), seen = {}, patients = 0, tasks = 0;
+        function countTasks(st) {
+          if (!st || typeof st !== "object") return 0;
+          var n = 0;
+          if (Array.isArray(st.tasks)) {
+            for (var j = 0; j < st.tasks.length; j++) if (st.tasks[j] && st.tasks[j].status !== "done") n++;
+          }
+          if (st.rounds && typeof st.rounds === "object") {
+            var rk = Object.keys(st.rounds);
+            for (var r = 0; r < rk.length; r++) if (st.rounds[rk[r]] && st.rounds[rk[r]].done === false) n++;
+          }
+          return n;
+        }
+        for (var k = 0; k < roster.length; k++) {
+          var e = roster[k]; if (!e) continue;
+          if (e.id) seen[e.id] = 1;
+          patients++;
+          tasks += countTasks(e.state || e);
+        }
+        if (hasData()) {
+          var curId = (_raw.patient && _raw.patient._id) || "cur";
+          if (!seen[curId]) { patients++; tasks += countTasks(_raw); }
+        }
+        return { mode: "solo", patients: patients, tasks: tasks, ready: true };
+      } catch (e) { return { mode: "solo", patients: 0, tasks: 0, ready: false }; }
+    }
   };
   window.ICU = ICU;
 
