@@ -167,13 +167,13 @@ try {
   await call("Page.addScriptToEvaluateOnNewDocument", { source: BOOT_STUB });
 
   // ── 1. Flag OFF (default): zero visible UI, zero network calls ──
-  await call("Page.navigate", { url: BASE });
+  await call("Page.navigate", { url: BASE + "?referral2=0" });   // default is ON (owner 2026-12-09): test OFF explicitly
   await until(`return typeof window.SMD_openProfile === "function" && typeof window.SMD_openSettings === "function" && typeof window.SMD_REFERRAL === "object";`, 30000);
   await sleep(400);
   await ev(CLEAN_AND_SIGNIN);
   await ev(`SMD_openProfile(); return 1;`);
   await sleep(400);
-  ok(await ev(`return SMD_REFERRAL.enabled() === false;`) === true, "flag OFF: smd_referral2 defaults to false");
+  ok(await ev(`return SMD_REFERRAL.enabled() === false;`) === true, "flag OFF (?referral2=0): smd_referral2 is false");
   ok(await ev(`return !document.getElementById("pfReferralCard");`) === true, "flag OFF: Profile has no referral card");
   ok(await ev(`return window.__refCalls.length === 0;`) === true, "flag OFF: zero /api/referral requests made");
   await ev(`document.getElementById("hvScrim") && document.getElementById("hvScrim").click(); SMD_openSettings(); return 1;`);

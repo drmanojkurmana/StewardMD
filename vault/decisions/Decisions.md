@@ -12978,3 +12978,16 @@ now removes them with the same statements as Leave Arena. Any new per-user serve
 - Account purge: primary-key deletes in one batch; the Arena/social/play set (some statements scan) only when an indexed
   probe finds the user there, so the unverified sweep does not scan tables for accounts that never used PrepNucleus.
 Keep it that way: new sync features get a request budget like this before they ship.
+
+## 2026-12-09 Owner decisions after the A-Z audit
+- New features ON for all: two-sided referral, offline duty pack, morning/night digest, WhatsApp send, CME tracker,
+  PrepNucleus batch leaderboards, public /ref pages, UPI AutoPay. UPI AutoPay stays invisible until RZP_PLAN_* ids
+  exist (`rzpSubsOffered`), so no button can only answer "not configured".
+- The college customer account is no longer a platform owner (removed from OWNER_EMAILS in wrangler.toml; the code
+  default had already dropped it).
+- Doctors become verified prescribers only on a register match. A certificate reading alone goes to manual review
+  (owner emailed with the photo) unless VERIFY_DOC_ACCEPT_DOCTOR=1. Students/interns keep the photo route (never prescribe).
+- PREP_BANK_ENFORCE / OTA_ENFORCE stay OFF: ~20% of OTA check-ins (version 0 store installs, signed-out phones) send no
+  credential, so enforcing would strand them on old bundles. Revisit after the app sends App Check on every launch.
+- Left as is by owner: AI-drafted content labels, the 47 PUBLIC-RELEASE-GATE waivers, Play Billing (later),
+  non-commercial image licences (after 11 Dec 2026).

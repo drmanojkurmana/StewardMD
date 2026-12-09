@@ -56,6 +56,9 @@ const server = http.createServer((req, res) => {
   if (p.startsWith("/api/")) {
     // /api/analytics is the app-wide allow-listed event counter (event name only, no PHI:
     // functions/api/analytics.js); it is not a share payload. Anything else under /api/ fails.
+    // GET /api/billing/status is the app-wide plan check (no body; the paywall and the Settings
+    // subscription card poll it); it carries nothing from the share. Answer and do not count it.
+    if (req.method === "GET" && p === "/api/billing/status") { res.writeHead(200, { "Content-Type": "application/json" }); res.end("{}"); return; }
     if (p === "/api/analytics") { let body = ""; req.on("data", (c) => (body += c)); req.on("end", () => { analyticsSeen.push(body.slice(0, 120)); }); res.writeHead(204); res.end(); return; }
     apiHits.push(`${req.method} ${p}`);
     res.writeHead(200, { "content-type": "application/json" });
@@ -201,7 +204,7 @@ try {
   await call("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
 
   /* ── PHASE A: Flag OFF (default) ─────────────────────────────────────────── */
-  await call("Page.navigate", { url: `http://127.0.0.1:${PORT}/?nosw=1` });
+  await call("Page.navigate", { url: `http://127.0.0.1:${PORT}/?nosw=1&washare=0` });   // default is ON (owner 2026-12-09)
   ok(await until("window.SMD_WA_SHARE_FLAGS && window.SMD_WA_SHARE && window.SMD_RX && window.OPDEMR && window.SMD_DOCS && window.SMD_SHARE", 25000),
     "app loaded with washare modules");
   await clearOverlays();

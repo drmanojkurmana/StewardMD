@@ -144,8 +144,8 @@ function runPaywall({ platform = "web", plans, status, search = "", storage = {}
 
 const settle = () => new Promise((r) => setTimeout(r, 40));
 
-test("upi-autopay-flags.js defaults OFF and resolves ?upiautopay -> localStorage -> default", () => {
-  assert.equal(loadFlags().api.on(), false);
+test("upi-autopay-flags.js defaults ON and resolves ?upiautopay -> localStorage -> default", () => {
+  assert.equal(loadFlags().api.on(), true);
   assert.equal(loadFlags({ storage: { smd_upi_autopay: "1" } }).api.on(), true);
   assert.equal(loadFlags({ search: "?upiautopay=1" }).api.on(), true);
   assert.equal(loadFlags({ search: "?upiautopay=0", storage: { smd_upi_autopay: "1" } }).api.on(), false);
@@ -172,6 +172,7 @@ test("UPI AutoPay button gating: flag OFF or server OFF or annual or iOS never o
   // 1. Flag OFF + server ON + monthly -> hidden
   let r = runPaywall({
     platform: "web",
+    search: "?upiautopay=0",
     plans: makePlans({ rzpSubsOn: true }),
     status: { pro: false, rzpSubsOn: true },
   });

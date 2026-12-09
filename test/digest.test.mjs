@@ -23,13 +23,13 @@ function makeStorage(seed = {}) {
   };
 }
 
-test("digest-flags: smd_digest defaults OFF with query alias and zero side effects", () => {
+test("digest-flags: smd_digest defaults ON with query alias and zero side effects", () => {
   assert.deepEqual(Object.keys(FLAGS.DEFS), ["smd_digest"]);
   assert.equal(FLAGS.DEFS.smd_digest.type, "bool");
-  assert.equal(FLAGS.DEFS.smd_digest.def, false);
+  assert.equal(FLAGS.DEFS.smd_digest.def, true);
   assert.equal(FLAGS.DEFS.smd_digest.query, "digest");
-  assert.equal(FLAGS.on(), false);
-  assert.equal(FLAGS.bool("smd_digest"), false);
+  assert.equal(FLAGS.on(), true);
+  assert.equal(FLAGS.bool("smd_digest"), true);
 
   const src = readFileSync(join(ROOT, "digest-flags.js"), "utf8");
   assert.ok(!/addEventListener|setTimeout|setInterval|fetch\(|XMLHttpRequest|document\./.test(src));
@@ -270,7 +270,7 @@ test("digest runtime: flag-off is complete no-op; flag-on schedules LocalNotific
   let permRequests = 0;
 
   function bootSandbox(flagOn) {
-    const ls = makeStorage(flagOn ? { smd_digest: "1" } : {});
+    const ls = makeStorage(flagOn ? { smd_digest: "1" } : { smd_digest: "0" });
     const sandbox = {
       window: null,
       document: {

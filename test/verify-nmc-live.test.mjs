@@ -149,10 +149,17 @@ test("test 2 with namesakes: still verified, and the owner is emailed a Revoke l
   assert.match(mailTo(f), /do=reject/, "one-click revoke");
 });
 
-test("test 3 (the certificate reading alone, confidence above 0.7): verified, owner emailed", async () => {
+test("test 3 off by default (owner 2026-12-09): the certificate reading alone goes to manual review", async () => {
+  CLAIMS.clear();
+  const r = await upload(memKV(), "doc0", router({ byReg: REG_100286, byName: [] }));
+  assert.equal(r.status, "pending_review");
+  assert.notEqual((CLAIMS.get("doc0") || {}).verified, true);
+});
+
+test("test 3 when switched on (VERIFY_DOC_ACCEPT_DOCTOR=1): verified, owner emailed", async () => {
   CLAIMS.clear(); const store = memKV();
   const f = router({ byReg: REG_100286, byName: [] });
-  const r = await upload(store, "doc", f);
+  const r = await upload(store, "doc", f, "doctor", { VERIFY_DOC_ACCEPT_DOCTOR: "1" });
   assert.equal(r.status, "verified"); assert.equal(r.regNo, "100286");
   assert.equal(CLAIMS.get("doc").verified, true);
   assert.match(mailTo(f), /accepted on the certificate reading alone \(confidence 0\.95\)/);
@@ -160,33 +167,34 @@ test("test 3 (the certificate reading alone, confidence above 0.7): verified, ow
 
 test("confidence 0.7 is not above 0.7: manual review", async () => {
   CLAIMS.clear(); const store = memKV();
-  const r = await upload(store, "edge", router({ byReg: REG_100286, byName: [], cert: { ...CERT, confidence: 0.7 } }));
+  const r = await upload(store, "edge", router({ byReg: REG_100286, byName: [], cert: { ...CERT, confidence: 0.7 } }), "doctor", { VERIFY_DOC_ACCEPT_DOCTOR: "1" });
   assert.equal(r.status, "pending_review");
 });
 
-test("register down: the certificate reading still verifies a clear certificate", async () => {
+test("register down: a clear certificate goes to review by default, verifies only with test 3 on", async () => {
   CLAIMS.clear(); const store = memKV();
-  const r = await upload(store, "down", router({ nmcDown: true }));
+  assert.equal((await upload(memKV(), "down0", router({ nmcDown: true }))).status, "pending_review");
+  const r = await upload(store, "down", router({ nmcDown: true }), "doctor", { VERIFY_DOC_ACCEPT_DOCTOR: "1" });
   assert.equal(r.status, "verified");
-  const low = await upload(memKV(), "down2", router({ nmcDown: true, cert: { ...CERT, confidence: 0.6 } }));
+  const low = await upload(memKV(), "down2", router({ nmcDown: true, cert: { ...CERT, confidence: 0.6 } }), "doctor", { VERIFY_DOC_ACCEPT_DOCTOR: "1" });
   assert.equal(low.status, "pending_review", "an unclear one still goes to a person");
 });
 
 test("one account per registration number on every path", async () => {
   CLAIMS.clear(); const store = memKV();
-  assert.equal((await upload(store, "first", router({ byReg: REG_100286, byName: [] }))).status, "verified");
-  const second = await upload(store, "second", router({ byReg: REG_100286, byName: [] }));
+  assert.equal((await upload(store, "first", router({ byReg: REG_100286, byName: [] }), "doctor", { VERIFY_DOC_ACCEPT_DOCTOR: "1" })).status, "verified");
+  const second = await upload(store, "second", router({ byReg: REG_100286, byName: [] }), "doctor", { VERIFY_DOC_ACCEPT_DOCTOR: "1" });
   assert.equal(second.status, "rejected"); assert.equal(second.reason, "registration_already_claimed");
   assert.notEqual((CLAIMS.get("second") || {}).verified, true);
 });
 
 test("revoking a duplicate gives the number back for the real doctor", async () => {
   CLAIMS.clear(); const store = memKV();
-  await upload(store, "fake", router({ byReg: REG_100286, byName: [] }));
+  await upload(store, "fake", router({ byReg: REG_100286, byName: [] }), "doctor", { VERIFY_DOC_ACCEPT_DOCTOR: "1" });
   const { doReject } = await import("../functions/api/verifications/[[path]].js");
   await doReject(store, env(store), "fake");
   assert.equal(CLAIMS.get("fake").verified, false);
-  assert.equal((await upload(store, "real", router({ byReg: REG_100286, byName: [] }))).status, "verified");
+  assert.equal((await upload(store, "real", router({ byReg: REG_100286, byName: [] }), "doctor", { VERIFY_DOC_ACCEPT_DOCTOR: "1" })).status, "verified");
 });
 
 test("a clearly read student ID is accepted as a reviewed trainee, never a prescriber", async () => {

@@ -10,7 +10,7 @@
   var DEFS = {
     smd_referral2: {
       type: "bool",
-      def: false,
+      def: true,
       query: "referral2",
       desc: "Two-sided referral program (30 days StewardMD Pro or PrepNucleus Pro for both referrer and verified referee). DEFAULT OFF."
     }

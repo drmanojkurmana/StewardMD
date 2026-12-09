@@ -24,11 +24,11 @@ function loadFlags(search = "", initialStorage = {}) {
   return { api: ctx.SMD_DUTYPACK_FLAGS, store };
 }
 
-test("dutypack-flags: smd_duty_pack defaults OFF and honors localStorage + ?dutypack= query", () => {
+test("dutypack-flags: smd_duty_pack defaults ON and honors localStorage + ?dutypack= query", () => {
   const f0 = loadFlags();
-  assert.equal(f0.api.on(), false);
-  assert.equal(f0.api.get("smd_duty_pack"), false);
-  assert.equal(f0.api.DEFS.smd_duty_pack.def, false);
+  assert.equal(f0.api.on(), true);
+  assert.equal(f0.api.get("smd_duty_pack"), true);
+  assert.equal(f0.api.DEFS.smd_duty_pack.def, true);
 
   assert.equal(f0.api.set("smd_duty_pack", true), true);
   assert.equal(f0.api.on(), true);
