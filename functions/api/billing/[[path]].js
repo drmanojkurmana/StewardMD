@@ -522,7 +522,8 @@ export async function onRequest(context) {
       let evt = {}; try { evt = JSON.parse(raw); } catch (e) {}
       const event = evt.event || "";
       if (event.indexOf("subscription.") === 0) {
-        try { await handleRzpSubWebhook(env, evt); } catch (e) {}
+        // A failed grant answers 500 so Razorpay retries; the per-payment marker makes the retry safe.
+        try { await handleRzpSubWebhook(env, evt); } catch (e) { return json({ ok: false, error: "sub-webhook-failed" }, 500); }
         return json({ ok: true });
       }
       // Grant on a captured payment (one-time Pro purchase). Subscription payments are handled by
