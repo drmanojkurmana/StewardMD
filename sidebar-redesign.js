@@ -1112,6 +1112,7 @@
         // owner 2026-12-07: opt-in encrypted backup of the latest 10 MaiK conversations (maik-backup.js), off by default
         (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.settingsHTML ? '<div class="sbr-card">' + SMD_MAIK_BACKUP.settingsHTML() + "</div>" : "") +
         (window.SMD_DIGEST_UI && SMD_DIGEST_UI.settingsHTML && SMD_DIGEST_UI.settingsHTML() ? '<div class="sbr-card" data-digest-card>' + SMD_DIGEST_UI.settingsHTML() + "</div>" : "") +
+        (window.SMD_WA_SHARE && SMD_WA_SHARE.settingsHTML && SMD_WA_SHARE.settingsHTML() ? '<div class="sbr-card">' + SMD_WA_SHARE.settingsHTML() + "</div>" : "") +
         watchRow() +
         otaSectionHTML() +
         '<div class="sbr-sec">Advanced</div>' +
@@ -1130,6 +1131,7 @@
     try { wireOtaSection(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { if (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.wireSettings) SMD_MAIK_BACKUP.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { if (window.SMD_DIGEST_UI && SMD_DIGEST_UI.wireSettings) SMD_DIGEST_UI.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
+    try { if (window.SMD_WA_SHARE && SMD_WA_SHARE.wireSettings) SMD_WA_SHARE.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     ov.addEventListener("click", function (e) {
       var t = e.target; if (!t || !t.closest) return;
       if (t.closest("[data-sset=close]")) { closeSettingsPage(); return; }
