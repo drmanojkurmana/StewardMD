@@ -5,6 +5,8 @@
  *   POST /api/billing/grant  {uid,months} -> grant/extend Pro           (OWNER only; comps/testing)
  *   POST /api/billing/revoke {uid}        -> revoke Pro                  (OWNER only)
  *   POST /api/billing/razorpay/order {plan}   -> { orderId, amount, currency, keyId }   (WEB checkout)
+ *   POST /api/billing/razorpay/subscription   -> { subscriptionId, keyId, plan, ... }    (UPI AutoPay)
+ *   POST /api/billing/razorpay/subscription/cancel -> cancel mandate at period end
  *   POST /api/billing/razorpay/webhook        -> verify sig -> grantPro                 (Razorpay -> us)
  *   POST /api/billing/apple/notify            -> App Store Server Notifications v2       (scaffold)
  *   POST /api/billing/google/rtdn             -> Play Real-time Developer Notifications  (scaffold)
@@ -33,6 +35,8 @@ import { cfgPrice, warmBillingCfg, getBillingCfg, setBillingCfg } from "../../_b
 import { quoteFor, markCheckout, fulfilPrep, prepPlanKeyForProduct, prepProView, prepCfg, prepAddonPlan, notifyPrep } from "../../_prep_pro.js";
 import { quotaOn, quotaKv, quotaPacks, quotaPackFor, packKeyForProduct, credit as quotaCredit, state as quotaState,
   msgTiers, msgTierFromPlanKey, msgTierKeyForProduct, msgPurchasePatch } from "../../_quota.js";
+import { rzpSubsOn, configuredMonthlyPlanMap, publicSubView, getUserRzpSubscription, isRzpSubPaymentSeen,
+  createRzpSubscription, cancelRzpSubscription, handleRzpSubWebhook } from "../../_rzp_subs.js";
 
 const json = (obj, status = 200, cache = "no-store") => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json", "Cache-Control": cache },
@@ -318,6 +322,13 @@ export async function onRequest(context) {
           };
         } catch (e) { quota = null; }
       }
+      let subExtra = null;
+      if (rzpSubsOn(env)) {
+        try {
+          const subRec = uid ? await getUserRzpSubscription(env, uid) : null;
+          subExtra = { rzpSubsOn: true, subscription: publicSubView(subRec, Date.now()) };
+        } catch (e) { subExtra = { rzpSubsOn: true, subscription: null }; }
+      }
       return json(Object.assign({
         signedIn: !!uid, promoUntil: promoUntil(env), credits, costCap, costCapOn: costCapOn(env),
         quota: quota, quotaOn: quotaOn(env),
@@ -328,7 +339,7 @@ export async function onRequest(context) {
         tier: effectiveTierFor(ent), tierExp: (ent && ent.tierExp) || null,
         prepPro: prepProView(ent, Date.now(), env),
         oncoAddon: oncoAddonActive(ent), oncoTrialEndsAt: (ent && ent.oncoTrialStart) ? oncoTrialState(ent).endsAt : null,
-      }, state));
+      }, subExtra || {}, state));
     }
     // ---- owner billing overview: provider config (booleans, never secrets) + flags + founding + plans ----
     if (method === "GET" && seg === "admin" && sub === "overview") {
@@ -356,8 +367,14 @@ export async function onRequest(context) {
     }
     if (method === "GET" && seg === "plans") {
       // Public, user-identical pricing for the paywall. Safe to cache; changes rarely.
-      return json({ currency: "INR", plans: plans(env), promoUntil: promoUntil(env), mtPerInr: MT_PER_INR,
-        allowances: allowanceMatrix(env, usageConfig(env).proDailyTokens) }, 200, "public, max-age=600");
+      const P = plans(env);
+      const body = { currency: "INR", plans: P, promoUntil: promoUntil(env), mtPerInr: MT_PER_INR,
+        allowances: allowanceMatrix(env, usageConfig(env).proDailyTokens) };
+      if (rzpSubsOn(env)) {
+        body.rzpSubsOn = true;
+        body.rzpSubsPlans = configuredMonthlyPlanMap(env, P.tiers);
+      }
+      return json(body, 200, "public, max-age=600");
     }
 
     // ---- native IAP: the app POSTs a verified Play/App Store subscription purchase -> we confirm it with
@@ -481,6 +498,20 @@ export async function onRequest(context) {
       if (!r.ok || !o.id) return json({ error: "order-failed", detail: (o && o.error) || null }, 502);
       return json({ orderId: o.id, amount: o.amount, currency: o.currency, keyId: rz.keyId, plan: sel.key, label: sel.label });
     }
+    if (method === "POST" && seg === "razorpay" && sub === "subscription" && !parts[2]) {
+      const uid = rawUid(await identify(request, env));
+      if (!uid) return json({ error: "signin-required" }, 401);
+      let body = {}; try { body = (await request.json()) || {}; } catch (e) {}
+      const r = await createRzpSubscription(env, uid, body, razorpayCfg(env), plans(env), selectAmount, traineeGate);
+      return json(r.body, r.status);
+    }
+    if (method === "POST" && ((seg === "razorpay" && sub === "subscription" && parts[2] === "cancel") || (seg === "subscription" && sub === "cancel"))) {
+      const uid = rawUid(await identify(request, env));
+      if (!uid) return json({ error: "signin-required" }, 401);
+      let body = {}; try { body = (await request.json()) || {}; } catch (e) {}
+      const r = await cancelRzpSubscription(env, uid, body, razorpayCfg(env));
+      return json(r.body, r.status);
+    }
     if (method === "POST" && seg === "razorpay" && sub === "webhook") {
       const raw = await request.text();
       const sig = request.headers.get("X-Razorpay-Signature") || "";
@@ -490,9 +521,18 @@ export async function onRequest(context) {
       if (!timingEqual(expected, sig)) return json({ error: "bad-signature" }, 401);
       let evt = {}; try { evt = JSON.parse(raw); } catch (e) {}
       const event = evt.event || "";
-      // Grant on a captured payment (one-time Pro purchase). Renewals/refunds can extend this later.
+      if (event.indexOf("subscription.") === 0) {
+        try { await handleRzpSubWebhook(env, evt); } catch (e) {}
+        return json({ ok: true });
+      }
+      // Grant on a captured payment (one-time Pro purchase). Subscription payments are handled by
+      // subscription.activated / subscription.charged above so they never double-grant.
       if (event === "payment.captured" || event === "order.paid") {
         const pay = (evt.payload && ((evt.payload.payment && evt.payload.payment.entity) || (evt.payload.order && evt.payload.order.entity))) || {};
+        const payEntity = (evt.payload && evt.payload.payment && evt.payload.payment.entity) || {};
+        if (rzpSubsOn(env) && (pay.subscription_id || payEntity.subscription_id || (pay.id && (await isRzpSubPaymentSeen(env, pay.id))))) {
+          return json({ ok: true });
+        }
         const notes = pay.notes || {};
         const uid = rawUid(String(notes.uid || ""));
         // Ref = the ORDER id: payment.captured and order.paid both fire for one purchase.
