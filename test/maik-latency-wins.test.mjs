@@ -78,20 +78,9 @@ test("the cache key carries the tier, so a bottom line cannot be served as a ful
   assert.match(CACHE, /tier \? \[/, "and only append it when set, so pre-tier entries still hit");
 });
 
-/* ---------------------------------------------------------------- 3. parallelise gate + re-rank */
-/* These are ORDERING invariants, so assert on positions rather than fixed-size slices — a slice
- * window silently stops covering the code when anything above it grows, which is exactly how these
- * four broke when the gate was bounded. */
+/* ---------------------------------------------------------------- 3. zero-cost lexical re-rank (replaces Workers AI) */
 const iGateStart = API.indexOf("const _gateP = checkQuota(");
-const iRerank = API.search(/(const|let) _rerankP =/);   // let since T15: a cache miss may start it later
 const iAwait = API.indexOf("const gate = await");
-
-test("the quota gate and the re-rank are started together, not serially", () => {
-  assert.ok(iGateStart >= 0, "gate started, not awaited");
-  assert.ok(iRerank > iGateStart, "re-rank started alongside it");
-  assert.ok(iAwait > iRerank,
-    "the re-rank must be kicked off BEFORE the gate is awaited, or nothing is saved");
-});
 
 test("SAFETY: the gate's refusal still precedes any answer", () => {
   const blk = API.slice(iAwait, iAwait + 900);
@@ -112,20 +101,11 @@ test("SAFETY: bounding the gate fails OPEN only on timeout, and says so", () => 
   assert.ok(m && Number(m[1]) <= 2000, `gate budget ${m && m[1]}ms must stay small - it is pure dead time`);
 });
 
-test("a failed re-rank degrades to the original order, never to an empty list", () => {
-  const blk = API.slice(iGateStart, API.indexOf('_at("rerank")', iGateStart));   // T15 moved the cache read in between
-  assert.match(blk, /\.catch\(\(\) => null\)/, "a rejected re-rank resolves to null");
-  assert.match(blk, /if \(_r\) pkg\.retrieved = _r;/, "null keeps the retrieved evidence untouched");
-});
-
-test("the tutor path still skips the Workers AI round trip (main's optimisation survives)", () => {
+test("source ranking uses synchronous lexicalRank with no Workers AI round trip", () => {
   const blk = API.slice(iGateStart, API.indexOf('_at("rerank")', iGateStart));
-  assert.match(blk, /!isTutor/, "tutor never starts the cross-encoder");
-  assert.match(blk, /isTutor && pkg\.retrieved && pkg\.retrieved\.length > 1\) pkg\.retrieved = lexicalRank/,
-    "tutor still gets a sensible in-memory order");
-});
-
-test("_didRerank still reports whether the round trip actually happened", () => {
-  assert.match(API, /const _didRerank = !!_rerankP;/,
-    "the latency breakdown must not attribute a round trip that never ran");
+  assert.match(blk, /pkg\.retrieved && pkg\.retrieved\.length > 1\) pkg\.retrieved = lexicalRank/,
+    "uses in-memory lexicalRank for retrieved chunks");
+  assert.doesNotMatch(API, /\benv\.AI\b/, "dead env.AI branches removed");
+  assert.match(API, /const _didRerank = false;/,
+    "latency breakdown reports no external re-rank round trip");
 });
