@@ -11,6 +11,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 ## Modules
 ### AI
 - [[MaiK]] — the clinical AI assistant (3-tier: KB engine → Vertex router → Gemini)
+- [[FreeCheck]] — zero-cost pure-JS lexical reranker and answer grounding check on MaiK (ships ON, `smd_maik_freecheck` / `MAIK_FREECHECK`)
 - [[MaiK Intent Firewall]] — clinician-only scope gate (allow-list)
 - [[AI Control Center]] — usage engine: per-module caps, model switch, admin console
 - [[Medical Knowledge Base]] — the KB / RAG brain + clinical content

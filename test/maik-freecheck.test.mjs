@@ -242,3 +242,109 @@ test("server /verify ships ON by default with zero-cost check and honours MAIK_V
   assert.equal(rOff.checked, false);
   assert.equal(rOff.disabled, true);
 });
+
+/* ── 6. Client wiring (reasoning.js stream passthrough + maikCompose + home.js flag/formatting) ─ */
+
+import { readFileSync } from "node:fs";
+
+const REASONING_SRC = readFileSync(new URL("../reasoning.js", import.meta.url), "utf8");
+const HOME_SRC = readFileSync(new URL("../home.js", import.meta.url), "utf8");
+
+function makeStreamClient({ isNative = false, fetchImpl, xhrCtor } = {}) {
+  const i = REASONING_SRC.indexOf("explainGroundedStream: function (pkg, opts, onDelta) {");
+  assert.ok(i > -1, "explainGroundedStream must exist");
+  const j = REASONING_SRC.indexOf("\n    },\n    // Imaging Assist", i);
+  assert.ok(j > i, "explainGroundedStream end marker found");
+  const src = REASONING_SRC.slice(i, j + 6);
+  const win = {
+    SMD_IS_NATIVE: isNative,
+    CapacitorWebFetch: isNative ? fetchImpl : undefined,
+    CapacitorWebXMLHttpRequest: xhrCtor ? { fullObject: xhrCtor } : undefined,
+    TextDecoder: globalThis.TextDecoder
+  };
+  const factory = new Function("fetch", "ReadableStream", "AbortController", "TextDecoder", "setTimeout", "clearTimeout", "window",
+    "function aiBase(){return '/api/ai';} function aiOn(){return true;}" +
+    "function aiHeaders(){return Promise.resolve({'Content-Type':'application/json'});}" +
+    "return {" + src + ", explainGrounded: function(){ return Promise.resolve({ text: 'fallback' }); }};");
+  return factory(fetchImpl, globalThis.ReadableStream, globalThis.AbortController, globalThis.TextDecoder, setTimeout, clearTimeout, win);
+}
+
+test("client reasoning.js: explainGroundedStream passes unsupported items from Web SSE done event", async () => {
+  const sse = 'data: {"delta":"Give amoxicillin 999 mg."}\n\ndata: {"done":true,"unsupported":["999 mg","inventicillin"]}\n\n';
+  const body = new ReadableStream({
+    start(c) { c.enqueue(new TextEncoder().encode(sse)); c.close(); }
+  });
+  const cli = makeStreamClient({
+    fetchImpl: async () => new Response(body, { status: 200, headers: { "Content-Type": "text/event-stream" } })
+  });
+  const deltas = [];
+  const res = await cli.explainGroundedStream({ question: "q" }, {}, (d) => deltas.push(d));
+  assert.equal(res.text, "Give amoxicillin 999 mg.");
+  assert.deepEqual(res.unsupported, ["999 mg", "inventicillin"]);
+  assert.ok(deltas.length >= 1);
+});
+
+test("client reasoning.js: explainGroundedStream passes unsupported items from Native XHR SSE done event", async () => {
+  class FakeXHR {
+    open() {}
+    setRequestHeader() {}
+    send() {
+      this.responseText = 'data: {"delta":"Give amoxicillin 999 mg."}\n\n';
+      if (this.onprogress) this.onprogress();
+      this.responseText += 'data: {"done":true,"unsupported":["999 mg"]}\n\n';
+      if (this.onload) this.onload();
+    }
+    abort() {}
+  }
+  const cli = makeStreamClient({ isNative: true, fetchImpl: async () => {}, xhrCtor: FakeXHR });
+  const res = await cli.explainGroundedStream({ question: "q" }, {}, () => {});
+  assert.equal(res.text, "Give amoxicillin 999 mg.");
+  assert.deepEqual(res.unsupported, ["999 mg"]);
+});
+
+test("client reasoning.js: maikCompose renders quiet unsupported line and honours smd_maik_freecheck=0", () => {
+  const i = REASONING_SRC.indexOf("function maikEsc(s)");
+  const j = REASONING_SRC.indexOf("// Safe Markdown", i);
+  const slice = REASONING_SRC.slice(i, j);
+  const makeCompose = (lsVal) => {
+    const ls = { getItem: (k) => (k === "smd_maik_freecheck" ? lsVal : null) };
+    return new Function("localStorage", "rIco", slice + "\nreturn maikCompose;")(ls, () => "");
+  };
+  const pkg = { reasoning: { differential: [] } };
+  const htmlOn = makeCompose(null)(pkg, { text: "Give amoxicillin 999 mg.", unsupported: ["999 mg", "inventicillin"] });
+  assert.match(htmlOn, /Not found in the cited sources: 999 mg, inventicillin\. Check before use\./);
+  assert.match(htmlOn, /class="maik-verify maik-freecheck"/);
+
+  const htmlOff = makeCompose("0")(pkg, { text: "Give amoxicillin 999 mg.", unsupported: ["999 mg"] });
+  assert.doesNotMatch(htmlOff, /Not found in the cited sources/);
+});
+
+test("client home.js: freeCheckOn defaults ON, supports ?freecheck=0/1, and maikFreeCheckText formats cleanly", () => {
+  const i = HOME_SRC.indexOf("function freeCheckOn()");
+  const j = HOME_SRC.indexOf("function flagged()", i);
+  assert.ok(i > -1 && j > i, "freeCheckOn and maikFreeCheckText present in home.js");
+  const slice = HOME_SRC.slice(i, j);
+  function runWith(search, initial) {
+    const store = Object.assign({}, initial || {});
+    const ls = {
+      getItem: (k) => (k in store ? store[k] : null),
+      setItem: (k, v) => { store[k] = String(v); },
+      removeItem: (k) => { delete store[k]; }
+    };
+    const fn = new Function("location", "localStorage", slice + "\nreturn { freeCheckOn: freeCheckOn, maikFreeCheckText: maikFreeCheckText };");
+    return { api: fn({ search: search || "" }, ls), store };
+  }
+  assert.equal(runWith("").api.freeCheckOn(), true, "default ON");
+  assert.equal(runWith("?freecheck=0").api.freeCheckOn(), false, "?freecheck=0 disables");
+  assert.equal(runWith("", { smd_maik_freecheck: "0" }).api.freeCheckOn(), false, "localStorage 0 disables");
+  assert.equal(runWith("?freecheck=1", { smd_maik_freecheck: "0" }).api.freeCheckOn(), true, "?freecheck=1 re-enables");
+
+  const { api } = runWith("");
+  assert.equal(api.maikFreeCheckText([]), "");
+  assert.equal(api.maikFreeCheckText(["999 mg", "inventicillin"]), "Not found in the cited sources: 999 mg, inventicillin. Check before use.");
+  assert.equal(
+    api.maikFreeCheckText(["1 mg", "2 mg", "3 mg", "4 mg", "5 mg", "6 mg", "7 mg", "8 mg", "9 mg", "10 mg"]),
+    "Not found in the cited sources: 1 mg, 2 mg, 3 mg, 4 mg, 5 mg, 6 mg, 7 mg, 8 mg (+2 more). Check before use."
+  );
+  assert.doesNotMatch(api.maikFreeCheckText(["999 mg"]), /[\u2013\u2014]/, "no en-dash or em-dash in app-facing text");
+});
