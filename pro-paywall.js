@@ -376,7 +376,7 @@
     if (!fbUser()) return ctaBar('<button data-pp="signin" style="' + BTN + 'background:var(--teal,#0e6e63);color:#fff;cursor:pointer">Sign in to subscribe</button>');
     if (plat() === "ios" && !iosNativeIap()) return ctaBar('<button disabled style="' + BTN + 'background:var(--line,#d7dee3);color:var(--slate,#2d4356)">Subscriptions coming soon on iOS</button>');
     var t = tierOf(_tier), after = t ? promoAfterLine(t) : "";
-    var store = plat() === "ios" ? "the App Store" : plat() === "android" ? "Google Play" : "";
+    var store = plat() === "ios" ? "the App Store" : plat() === "android" ? "Razorpay" : "";   // Android pays through Razorpay, not Google Play (audit 2026-12-09)
     // One honest line under the button: what is charged and when, then how. Never a trial.
     var line = t ? (after ? "Free until the launch ends, " + after.replace(/\.$/, "") : inr(tierPrice(t)) + tierPer(t) + " \u00b7 " + perDayTxt(t)) + ". Cancel anytime." : "Cancel anytime.";
     return ctaBar('<button data-pp="buy" style="' + BTN + 'background:var(--teal,#0e6e63);color:#fff;cursor:pointer">' + esc(ctaLabel()) + '</button>' +
