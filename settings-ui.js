@@ -108,6 +108,7 @@
     var acct = groups.filter(function (g) { return g.getAttribute('data-title') === 'Account'; })[0];
     var sections = groups.filter(function (g) { return g !== acct; }), sideNav = null, detailHead = null;
     var SECTION = {
+      'Subscription': ['#0e6e63', '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>', 'Your Pro plan and UPI AutoPay mandate.'],
       'Preferences': ['#8e8e93', '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', 'Notifications, appearance and your connected devices.'],
       'Software Update': ['#34c759', '<path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/>', 'Keep StewardMD up to date on this device.'],
       'Advanced': ['#636366', '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>', 'Clinical engine settings for this device.'],

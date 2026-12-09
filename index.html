@@ -2350,7 +2350,7 @@ window.openExternal = function (u) {
 <!-- Guest session bar: the 300 s auto-sign-out clock, across the top instead of buried in
      the account chip. Additive, reads app.js's account record; never edits app.js. -->
 <script src="/guest-timer.js?v=gold1200-guestbar2-energy1" defer></script>
-<script src="/iap.js?v=iap3-quota" defer></script><script src="/pro-paywall.js?v=gold1300-billing-roles1-hub1-qa9-prep1-ppsmd5-ob2v1-trial1-prepcode1-rzp1" defer></script>
+<script src="/iap.js?v=iap3-quota" defer></script><script src="/upi-autopay-flags.js?v=upisub1" defer></script><script src="/pro-paywall.js?v=gold1300-billing-roles1-hub1-qa9-prep1-ppsmd5-ob2v1-trial1-prepcode1-rzp1-upisub1" defer></script>
 <script src="/pro-badge.js?v=gold692-fu1" defer></script>
 <!-- "Why is this locked?" - the one place that turns a Pro refusal into a sentence and the
      RIGHT button (verify vs subscribe). A silent Pro gate reads as a broken app. -->
@@ -2664,8 +2664,8 @@ window.openExternal = function (u) {
      SB.open and rebuilds #sbMenu, superseding home.js's legacy reorganizer (which stands down
      via window.SMD_SBR). Must load AFTER home.js. -->
 <link rel="stylesheet" href="/settings-ui.css?v=settings1005-ipad2-ipad3-ios9-inner1-ai1-noedgemodel1">
-<script defer src="/settings-ui.js?v=settings1005-ios3-admin1-ref1"></script>
-<script defer src="/sidebar-redesign.js?v=surgx1-settings1005-dd1-acct1-prog1-otaonly1-push3-ios1-sbtheme1-swg1-drugdraft1-fu1-fc1-mkbk1-ref1-digest2-wa1"></script>
+<script defer src="/settings-ui.js?v=settings1005-ios3-admin1-ref1-upisub1"></script>
+<script defer src="/sidebar-redesign.js?v=surgx1-settings1005-dd1-acct1-prog1-otaonly1-push3-ios1-sbtheme1-swg1-drugdraft1-fu1-fc1-mkbk1-ref1-digest2-wa1-upisub1"></script>
 <!-- Settings ▸ Apple Watch page (SMD_APPLE_WATCH). Additive; the sidebar's Apple Watch row
      opens it. Auto-detects pairing via the WatchBridge plugin; degrades to an info card on web.
      Must load after sidebar-redesign.js so the row's action resolves. -->
