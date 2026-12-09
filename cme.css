@@ -632,6 +632,12 @@ html.cme-lock body {
   line-height: 1.4;
 }
 
+#cmeRoot .cme-input::placeholder,
+#cmeRoot .cme-textarea::placeholder {
+  color: var(--cme-muted);
+  opacity: 1;
+}
+
 #cmeRoot .cme-textarea {
   min-height: 84px;
   resize: vertical;
