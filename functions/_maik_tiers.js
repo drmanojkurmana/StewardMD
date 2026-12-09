@@ -7,7 +7,9 @@
  *              for paying subscribers only, capped at 2 HIGH answers per user per day in KV;
  *              after 2 (or for free users), answers at MEDIUM.
  *   - 2026-12-10 (ships ON):
- *     - MEDIUM = Runware deepseek:v4.1@flash-1017 (non-thinking mode), with a 20 s first-token
+ *   - 2026-12-10 (owner, after the model test): LOW Luna, MEDIUM deepseek:v4@flash, HIGH
+ *     deepseek:v4.1@flash-1017, all on Runware and all answering from the retrieved KB package.
+ *     - MEDIUM (was deepseek:v4.1@flash-1017) non-thinking mode, with a 20 s first-token
  *                speed guard (env MAIK_MEDIUM_FIRST_TOKEN_MS, default 20000) that aborts and
  *                falls back to gemini-3.1-flash-lite charged at Flash-Lite's rate.
  */
@@ -20,14 +22,16 @@ import { istDay } from "./_counters.js";
 export const EFFORT_TIERS = ["low", "medium", "high"];
 export const HIGH_DAILY_LIMIT_DEFAULT = 2;
 export const MEDIUM_FIRST_TOKEN_MS_DEFAULT = 20000;
-export const RUNWARE_MEDIUM_MODEL = "deepseek:v4.1@flash-1017";
+// Owner 2026-12-10 after the 30-question model test: all three tiers on Runware, all grounded in our KB (RAG).
+export const RUNWARE_MEDIUM_MODEL = "deepseek:v4@flash";          // DeepSeek V4 Flash 0731, $0.076 / $0.153 per 1M
+export const RUNWARE_HIGH_MODEL = "deepseek:v4.1@flash-1017";     // DeepSeek V4.1 Flash 1017, $0.15 / $0.60 per 1M
 
 // Single tier-to-model map: change any tier's default model in one line here.
 // Each value is a model id string or a `(now) => modelId` resolver.
 export const TIER_MODELS = {
   low: RUNWARE_DEFAULT_MODEL,
   medium: RUNWARE_MEDIUM_MODEL,
-  high: "gemini-3.8-flash",
+  high: RUNWARE_HIGH_MODEL,
 };
 export const HIGH_DEFAULT_MODEL = TIER_MODELS.high;
 

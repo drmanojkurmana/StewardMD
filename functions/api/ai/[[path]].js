@@ -1955,7 +1955,8 @@ export async function onRequest(context) {
         // cached per isolate like the other config (T15; maikCfg).
         const [_mcfg] = await Promise.all([maikCfg(env), _tierP]);
         const _effModel = (_tierRes && _tierRes.model) || null;
-        const _isMedOrLow = !!(_tierRes && (_tierRes.actual === "low" || _tierRes.actual === "medium"));
+        // All three tiers can be Runware models now (owner 2026-12-10: HIGH = DeepSeek V4.1 Flash).
+        const _isMedOrLow = !!(_tierRes && (_tierRes.actual === "low" || _tierRes.actual === "medium" || _tierRes.actual === "high"));
         const _effFallbackModel = _isMedOrLow ? cheapestGeminiModel() : undefined;
         const _effPreferRunware = !!(_isMedOrLow && String(_effModel || "").indexOf(":") >= 0 && runwareAvailable(env));
         const _medFirstTokLimitMs = (_tierRes && _tierRes.actual === "medium" && !isTutor && _effPreferRunware) ? mediumFirstTokenMs(env) : 0;

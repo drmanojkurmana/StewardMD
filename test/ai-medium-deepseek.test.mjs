@@ -85,11 +85,11 @@ async function callExplain(env, body, opts = {}) {
 }
 
 test("tier map, MODEL_RATES, and Gemini-only console list exclusion for deepseek:v4.1@flash-1017", () => {
-  assert.equal(RUNWARE_MEDIUM_MODEL, "deepseek:v4.1@flash-1017");
+  assert.equal(RUNWARE_MEDIUM_MODEL, "deepseek:v4@flash");
   assert.equal(TIER_MODELS.low, "openai:gpt@6-luna");
-  assert.equal(TIER_MODELS.medium, "deepseek:v4.1@flash-1017");
-  assert.equal(TIER_MODELS.high, "gemini-3.8-flash");
-  assert.equal(tierModel({}, "medium"), "deepseek:v4.1@flash-1017");
+  assert.equal(TIER_MODELS.medium, "deepseek:v4@flash");
+  assert.equal(TIER_MODELS.high, "deepseek:v4.1@flash-1017");
+  assert.equal(tierModel({}, "medium"), "deepseek:v4@flash");
   assert.equal(MEDIUM_FIRST_TOKEN_MS_DEFAULT, 20000);
   assert.equal(mediumFirstTokenMs({}), 20000);
   assert.equal(mediumFirstTokenMs({ MAIK_MEDIUM_FIRST_TOKEN_MS: "15000" }), 15000);
@@ -138,14 +138,14 @@ test("MEDIUM -> DeepSeek on Runware request shape (non-thinking, system prompt, 
     assert.equal(r.status, 200);
     assert.equal(r.json.text, "Give IV furosemide and sublingual nitrates.");
     assert.equal(r.json.tierInfo.actual, "medium");
-    assert.equal(r.json.tierInfo.model, "deepseek:v4.1@flash-1017");
+    assert.equal(r.json.tierInfo.model, "deepseek:v4@flash");
 
     // Request shape
     assert.equal(captured.length, 1);
     assert.equal(captured[0].url, "https://api.runware.ai/v1/chat/completions");
     assert.equal(captured[0].headers.Authorization, "Bearer rk-secret");
     const b = captured[0].body;
-    assert.equal(b.model, "deepseek:v4.1@flash-1017");
+    assert.equal(b.model, "deepseek:v4@flash");
     assert.deepEqual(b.thinking, { type: "disabled" });
     assert.equal(b.reasoning_effort, "none");
     assert.equal(b.stream, true);
@@ -155,10 +155,10 @@ test("MEDIUM -> DeepSeek on Runware request shape (non-thinking, system prompt, 
     assert.equal(b.messages[1].role, "user");
     assert.match(b.messages[1].content, /acute pulmonary oedema/);
 
-    // Metering maths (2000 in + 1000 out at 0.0144 / 0.0576 = 0.0864 INR)
+    // Metering maths (2000 in + 1000 out at V4 Flash 0.0073 / 0.0147 = 0.0293 INR)
     const day = istDay(Date.now());
     const d1Cost = await db.prepare("SELECT n FROM ai_counters WHERE day = ? AND k = 'maik.cost'").bind(day).first();
-    assert.ok(d1Cost && Math.abs(d1Cost.n - 0.0864) < 1e-6, "D1 maik.cost=" + (d1Cost && d1Cost.n));
+    assert.ok(d1Cost && Math.abs(d1Cost.n - 0.0293) < 1e-6, "D1 maik.cost=" + (d1Cost && d1Cost.n));
 
     // Per-answer speed counters in D1 (_counters.js) and surfaced on globalUsageReport
     const speed = await readMediumSpeed(env, kv, day);
@@ -166,10 +166,10 @@ test("MEDIUM -> DeepSeek on Runware request shape (non-thinking, system prompt, 
     assert.equal(speed.firstTokN, 1);
     assert.ok(speed.firstTokMs >= 0 && speed.totalMs >= 0);
     assert.equal(speed.fallback, 0);
-    assert.equal(speed.byModel["deepseek:v4.1@flash-1017"], 1);
+    assert.equal(speed.byModel["deepseek:v4@flash"], 1);
     const rep = await globalUsageReport(env, kv, Date.now());
     assert.equal(rep.mediumSpeed.req, 1);
-    assert.equal(rep.mediumSpeed.byModel["deepseek:v4.1@flash-1017"], 1);
+    assert.equal(rep.mediumSpeed.byModel["deepseek:v4@flash"], 1);
   } finally { globalThis.fetch = real; }
 });
 
@@ -306,11 +306,11 @@ test("20 s speed guard (fake timers): first token at 5 s disarms guard even when
     assert.equal(vertexCalls, 0);
     assert.equal(res.status, 200);
     assert.equal(res.json.text, "First token and finish.");
-    assert.equal(res.json.tierInfo.model, "deepseek:v4.1@flash-1017");
+    assert.equal(res.json.tierInfo.model, "deepseek:v4@flash");
 
     const day = istDay(Date.now());
     const glob = await kv.get("maik:global:" + day, "json");
-    assert.ok(Math.abs(glob.cost - 0.0864) < 1e-6);
+    assert.ok(Math.abs(glob.cost - 0.0293) < 1e-6);
 
     const speed = await readMediumSpeed(env, kv, day);
     assert.equal(speed.req, 1);

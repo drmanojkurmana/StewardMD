@@ -114,6 +114,9 @@ export const MODEL_RATES = {
   // Runware DeepSeek V4.1 Flash: $0.15 in / $0.60 out per 1M tokens at Rs 96/USD (INR/1k = USD/1M * 0.096).
   // Source: runware.ai/models/deepseek-v4-1-flash-1017 (read 2026-12-10).
   "deepseek:v4.1@flash-1017": { in: 0.0144, out: 0.0576 },
+  // Runware DeepSeek V4 Flash 0731: $0.076 in / $0.153 out per 1M tokens at Rs 96/USD.
+  // Source: runware.ai/models/deepseek-v4-flash and runware.ai/baseten-alternative (read 2026-12-10).
+  "deepseek:v4@flash":        { in: 0.0073, out: 0.0147 },
 };
 // Dated price changes (effective YYYY-MM-DD UTC, matching MODEL_RETIRES / today()).
 // Keeps metering real when introductory pricing expires without requiring a manual code update.
