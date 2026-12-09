@@ -275,7 +275,7 @@ try {
   };
 
   // ---- 1. Default flag OFF: prep-cohort not loaded, no Home card, zero cohort requests
-  await load(BASE + "?prep=1");
+  await load(BASE + "?prep=1&cohort=0");   // default is ON (owner 2026-12-09): test OFF explicitly
   await ev(`localStorage.removeItem("smd_prep_cohort"); localStorage.removeItem("smd_prep_v1"); indexedDB.deleteDatabase("prep-bank"); return 1;`);
   await ev(SIGN_IN_ASHA);
   ok(await openPrep(), "PrepNucleus opens with flag OFF");

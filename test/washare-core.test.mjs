@@ -25,9 +25,9 @@ const redactMatch = reasoningSrc.match(/function redactPHI\(text\) \{[\s\S]*?\n 
 assert.ok(redactMatch, "extracted real redactPHI from reasoning.js");
 const realRedactPHI = new Function(redactMatch[0].replace(/window\.SMD_redactPHI = redactPHI;/, "return redactPHI;"))();
 
-test("flags: smd_wa_share defaults OFF and smd_wa_share_footer defaults ON", () => {
-  assert.equal(FLAGS.on(), false);
-  assert.equal(FLAGS.bool("smd_wa_share"), false);
+test("flags: smd_wa_share defaults ON and smd_wa_share_footer defaults ON", () => {
+  assert.equal(FLAGS.on(), true);
+  assert.equal(FLAGS.bool("smd_wa_share"), true);
   assert.equal(FLAGS.footerOn(), true);
   assert.equal(FLAGS.bool("smd_wa_share_footer"), true);
   assert.equal(FLAGS.defs().smd_wa_share.query, "washare");
@@ -184,12 +184,23 @@ test("ES5 compliance & no em-dash/en-dash: washare-flags.js, washare-core.js, wa
 });
 
 test("washare.js inert when smd_wa_share is OFF; Settings footer toggle renders only when ON", () => {
-  const WA = require("../washare.js");
-  assert.equal(WA.on(), false);
-  assert.equal(WA.settingsHTML(), "");
-  assert.equal(WA.openConfirm({ docTitle: "Prescription" }), false);
+  // Default is ON (owner 2026-12-09), so test the OFF path with the user's switch stored as "0".
+  const prevLS0 = globalThis.localStorage;
+  try {
+    globalThis.localStorage = { getItem: (k) => (k === "smd_wa_share" ? "0" : null), setItem() {} };
+    delete require.cache[require.resolve("../washare-flags.js")];
+    delete require.cache[require.resolve("../washare.js")];
+    require("../washare-flags.js");
+    const WA = require("../washare.js");
+    assert.equal(WA.on(), false);
+    assert.equal(WA.settingsHTML(), "");
+    assert.equal(WA.openConfirm({ docTitle: "Prescription" }), false);
+  } finally {
+    globalThis.localStorage = prevLS0;
+    delete require.cache[require.resolve("../washare-flags.js")];
+    delete require.cache[require.resolve("../washare.js")];
+  }
 
-  FLAGS.set("smd_wa_share", true);
   // In Node without localStorage, test query/override via global localStorage shim:
   const mem = { smd_wa_share: "1", smd_wa_share_footer: "1" };
   const prevLS = globalThis.localStorage;

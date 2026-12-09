@@ -1286,10 +1286,12 @@
           ? row("profile", "user", "Profile, ID &amp; verification")
           : row("profile", "steth", "Profile &amp; StewardMD ID") +
             '<button class="sbr-row" data-sbr-act="account" data-smd-verify="1">' + svg("shield") + '<span class="sbr-lbl">Account &amp; Verification</span></button>') +
-        subSectionHTML() +
+        // Referral row BEFORE the Subscription section: wireSubSection's hideGroup() removes the whole group
+        // after the "Subscription" header when no mandate is offered, which took this row with it.
         (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled()
           ? row("invite", "invite", "Invite colleagues")
           : "") +
+        subSectionHTML() +
         '<div class="sbr-sec">Preferences</div>' +
         row("notifications", "bell", "Notifications") +
         row("appearance", "sun", "Appearance &amp; Theme") +

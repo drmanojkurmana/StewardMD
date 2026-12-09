@@ -17,7 +17,7 @@
   var DEFS = {
     smd_wa_share: {
       type: "bool",
-      def: false,
+      def: true,
       query: "washare",
       desc: "Send prescriptions and follow-up / diet / lifestyle sheets to patients or colleagues via WhatsApp (Capacitor Share or wa.me). Default OFF."
     },

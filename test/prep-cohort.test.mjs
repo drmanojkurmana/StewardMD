@@ -144,8 +144,8 @@ test("client flag registry defaults smd_prep_cohort OFF and supports ?cohort=1 o
     return ctx.SMD_PREP_COHORT_FLAGS;
   };
   const def = load();
-  assert.equal(def.get("smd_prep_cohort"), false);
-  assert.equal(def.isOn(), false);
+  assert.equal(def.get("smd_prep_cohort"), true);
+  assert.equal(def.isOn(), true);
   assert.equal(load("?cohort=1").isOn(), true);
   assert.equal(load("?cohort=0", new Map([["smd_prep_cohort", "1"]])).isOn(), false);
   const ls = new Map();

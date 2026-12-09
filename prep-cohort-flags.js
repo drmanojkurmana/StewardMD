@@ -11,7 +11,7 @@
   var DEFS = {
     smd_prep_cohort: {
       type: "bool",
-      def: false,
+      def: true,
       query: "cohort",
       desc: "College cohort weekly leaderboards in PrepNucleus (opt-in, default OFF). " +
         "When off, no Cohort UI renders and no /api/prep/cohort requests are sent."
