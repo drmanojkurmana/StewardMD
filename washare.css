@@ -84,10 +84,10 @@ body.v3-dark #smdWaShare {
   min-width: 0;
 }
 #smdWaShare .wa-close {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
+  width: 47px;
+  height: 47px;
+  min-width: 47px;
+  min-height: 47px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -126,12 +126,15 @@ body.v3-dark #smdWaShare {
   border: 1px solid var(--wa-line);
 }
 #smdWaShare .wa-seg-btn {
-  min-height: 44px;
+  min-height: 47px;
   border: 0;
   border-radius: 10px;
   background: transparent;
   color: var(--wa-muted);
-  font: 600 14px/1.2 inherit;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
   padding: 8px 10px;
 }
@@ -168,7 +171,10 @@ body.v3-dark #smdWaShare {
   border-radius: 12px;
   background: var(--wa-surface);
   color: var(--wa-ink);
-  font: 400 16px/1.35 inherit;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
 }
 #smdWaShare .wa-hint {
   margin-top: 6px;
@@ -214,7 +220,10 @@ body.v3-dark #smdWaShare {
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
-  font: 400 13.5px/1.5 inherit;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.5;
   color: var(--wa-ink);
 }
 #smdWaShare .wa-pv-doc {
@@ -245,12 +254,21 @@ body.v3-dark #smdWaShare {
   border-radius: 14px;
   border: 1px solid transparent;
   padding: 12px 16px;
-  font: 600 15px/1.2 inherit;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   cursor: pointer;
+  transition: transform 100ms ease-out, opacity 120ms ease-out;
+}
+#smdWaShare .wa-btn:not([disabled]):active,
+#smdWaShare .wa-seg-btn:active,
+#smdWaShare .wa-close:active {
+  transform: scale(0.985);
 }
 #smdWaShare .wa-btn.pri {
   background: var(--wa-acc);
@@ -270,8 +288,30 @@ body.v3-dark #smdWaShare {
   outline-offset: 2px;
 }
 
+/* Entry-point WhatsApp action buttons meet >= 44px tap targets even under 0.95 Auto fit zoom */
+#smdDocs [data-dl-act="washare"],
+#smdShare [data-sh-act="wa-colleague"],
+#smdShare [data-sh-act="wa-msg"],
+#smdOpdEmr [data-oe-act="wa-followup"],
+#smdOpdEmr [data-oe-act="rx-share"],
+html body #rxSheet #rxWa,
+html body #rxSheet #rxExpWa {
+  min-height: 47px;
+}
+#smdDocs [data-dl-act="washare"],
+#smdShare [data-sh-act="wa-colleague"],
+#smdShare [data-sh-act="wa-msg"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+html body #rxSheet .rx-dock-quick:has(#rxcOpen):has(#rxWa) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 @media (prefers-reduced-motion: reduce) {
   #smdWaShare, #smdWaShare * {
     transition: none !important;
+    transform: none !important;
   }
 }
