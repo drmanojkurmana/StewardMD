@@ -25,7 +25,7 @@
 
 const FLAG = "smd_medcore";
 const SHADOW_FLAG = "smd_medcore_shadow";
-const PACK_V = "medcore1";
+const PACK_V = "medcore2";
 
 let PACKS = null;
 let loading = null;
