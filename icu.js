@@ -7265,14 +7265,14 @@
   function disAiPrompt(vals) {
     var p = _raw.patient || {};
     var known = [];
-    if (vals.finalDx) known.push("Final diagnosis (clinician-entered): " + vals.finalDx);
-    if (vals.secondaryDx) known.push("Secondary diagnoses: " + vals.secondaryDx);
-    if (vals.complaints) known.push("Reason for admission: " + vals.complaints);
-    if (vals.course) known.push("Recorded course notes: " + vals.course);
-    if (vals.investigations) known.push("Key investigations: " + vals.investigations);
-    if (vals.condition) known.push("Recorded condition at discharge: " + vals.condition);
-    if (vals.procedures) known.push("Procedures: " + vals.procedures);
-    if (vals.allergies) known.push("Allergies: " + vals.allergies);
+    if (vals.finalDx) known.push("Final diagnosis (clinician-entered): " + imgRedact(vals.finalDx));
+    if (vals.secondaryDx) known.push("Secondary diagnoses: " + imgRedact(vals.secondaryDx));
+    if (vals.complaints) known.push("Reason for admission: " + imgRedact(vals.complaints));
+    if (vals.course) known.push("Recorded course notes: " + imgRedact(vals.course));
+    if (vals.investigations) known.push("Key investigations: " + imgRedact(vals.investigations));
+    if (vals.condition) known.push("Recorded condition at discharge: " + imgRedact(vals.condition));
+    if (vals.procedures) known.push("Procedures: " + imgRedact(vals.procedures));
+    if (vals.allergies) known.push("Allergies: " + imgRedact(vals.allergies));
     return "You are drafting the narrative sections of a hospital discharge summary for the " +
       (_wardMode ? "ward" : "ICU") + " patient below, to the standard a receiving GP or physician expects.\n\n" +
       "RULES\n" +
