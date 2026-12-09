@@ -417,7 +417,7 @@ export async function recordUsage(gate, info) {
   // Audio input (Scribe, dictation fallback) is billed at the AUDIO rate, not the text rate: the
   // audio tokens sit inside inTok, so they get the difference on top (usageTokens reports audioTok).
   const audioTok = Math.min(inTok, Math.max(0, info.audioTok | 0));
-  const rate = info.model ? modelRate(gate.env, info.model) : { in: cfg.priceInInrPer1k, out: cfg.priceOutInrPer1k };
+  const rate = info.model ? modelRate(gate.env, info.model, info.now) : { in: cfg.priceInInrPer1k, out: cfg.priceOutInrPer1k };
   const effIn = Math.max(0, inTok - cachedTok * 0.9);
   const cost = (effIn / 1000) * rate.in + (outTok / 1000) * rate.out + (audioTok > 0 ? (audioTok / 1000) * Math.max(0, (cfg.priceAudioInInrPer1k || 0) - rate.in) : 0);
   const u = gate.u, m = gate.m, g = gate.g;

@@ -100,7 +100,7 @@ const server = http.createServer((req, res) => {
       const tierInfo = {
         requested: reqEff,
         actual,
-        model: actual === 'low' ? 'openai:gpt@6-luna' : actual === 'high' ? 'gemini-3.6-flash' : 'gemini-3.1-flash-lite',
+        model: actual === 'low' ? 'openai:gpt@6-luna' : actual === 'high' ? 'gemini-3.8-flash' : 'gemini-3.1-flash-lite',
         downgraded,
         reason,
         note,

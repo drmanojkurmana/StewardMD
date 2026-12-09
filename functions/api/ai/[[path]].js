@@ -1891,7 +1891,7 @@ export async function onRequest(context) {
         const [_mcfg] = await Promise.all([maikCfg(env), _tierP]);
         const _effModel = (_tierRes && _tierRes.model) || null;
         const _effFallbackModel = (_tierRes && _tierRes.actual === "low") ? tierModel(env, "medium") : undefined;
-        const _effPreferRunware = !!(_tierRes && _tierRes.actual === "low" && runwareAvailable(env));
+        const _effPreferRunware = !!(_tierRes && _tierRes.actual === "low" && String(_effModel || "").indexOf(":") >= 0 && runwareAvailable(env));
         const _buildTierInfo = (usedModel, consumedHigh) => {
           if (!_tierRes) return null;
           const used = consumedHigh ? (_tierRes.highUsed + 1) : _tierRes.highUsed;

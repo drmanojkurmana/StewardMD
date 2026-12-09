@@ -2,11 +2,12 @@
  * entitlement gating, 2/day KV cap + fallback, real-cost metering per model, and provider fallback. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MODEL_RATES, ALLOWED_MODELS, modelRate, rateConfirmed, envModel, cheapestGeminiModel, doctorUsageSummary } from "../functions/_ai_usage.js";
+import { MODEL_RATES, MODEL_RATE_CHANGES, ALLOWED_MODELS, modelRate, rateConfirmed, envModel, cheapestGeminiModel, estCostInr, doctorUsageSummary } from "../functions/_ai_usage.js";
+import { recordUsage } from "../functions/_usage.js";
 import { checkCostCap, addTokens, getCredits, inrToMt, ROLE_COST_CAP_DEFAULT } from "../functions/_credits.js";
 import { istDay } from "../functions/_counters.js";
 import {
-  EFFORT_TIERS, effortTiersOn, depthToEffort, tierModel, isPayingSubscriber,
+  EFFORT_TIERS, TIER_MODELS, effortTiersOn, depthToEffort, tierModel, isPayingSubscriber,
   highQuotaKey, getHighUsage, recordHighUse, resolveExplainTier,
 } from "../functions/_maik_tiers.js";
 
@@ -51,8 +52,10 @@ async function callAi(env, seg, body, opts = {}) {
   return { status: res.status, text, json: (() => { try { return JSON.parse(text); } catch { return null; } })() };
 }
 
-test("MODEL_RATES: Luna ($0.10/$0.50), cheapest non-retired Gemini = 3.1-flash-lite, HIGH = 3.6-flash + 3-flash-preview priced", () => {
+test("MODEL_RATES: Luna ($0.10/$0.50), cheapest non-retired Gemini = 3.1-flash-lite, HIGH = gemini-3.8-flash with dated 2027 price step-up", () => {
   assert.deepEqual(EFFORT_TIERS, ["low", "medium", "high"]);
+  assert.equal(TIER_MODELS.low, "openai:gpt@6-luna");
+  assert.equal(TIER_MODELS.high, "gemini-3.8-flash");
   assert.equal(effortTiersOn({}), true);
   assert.equal(effortTiersOn({ MAIK_EFFORT_TIERS: "0" }), false);
 
@@ -70,8 +73,15 @@ test("MODEL_RATES: Luna ($0.10/$0.50), cheapest non-retired Gemini = 3.1-flash-l
   assert.equal(tierModel({}, "low", after25Retire), "openai:gpt@6-luna");
   assert.equal(tierModel({}, "medium", after25Retire), "gemini-3.1-flash-lite");
 
-  // High: Vertex 3.x Flash (default gemini-3.6-flash; gemini-3-flash-preview also priced & confirmed)
-  assert.equal(tierModel({}, "high", after25Retire), "gemini-3.6-flash");
+  // High: Gemini 3.8 Flash (default gemini-3.8-flash; $0.75/$3.75 through 2026-12-31, $1.50/$7.50 starting 2027-01-01)
+  assert.equal(tierModel({}, "high", after25Retire), "gemini-3.8-flash");
+  assert.deepEqual(MODEL_RATES["gemini-3.8-flash"], { in: 0.072, out: 0.360 });
+  assert.equal(rateConfirmed({}, "gemini-3.8-flash"), true);
+  assert.deepEqual(MODEL_RATE_CHANGES["gemini-3.8-flash"], [{ from: "2027-01-01", in: 0.144, out: 0.720 }]);
+  assert.deepEqual(modelRate({}, "gemini-3.8-flash", Date.parse("2026-12-31T23:59:59Z")), { in: 0.072, out: 0.360 });
+  assert.deepEqual(modelRate({}, "gemini-3.8-flash", Date.parse("2027-01-01T00:00:00Z")), { in: 0.144, out: 0.720 });
+  assert.equal(estCostInr({}, "gemini-3.8-flash", 2000, 1000, null, Date.parse("2026-12-31T12:00:00Z")), 0.504);
+  assert.equal(estCostInr({}, "gemini-3.8-flash", 2000, 1000, null, Date.parse("2027-01-01T12:00:00Z")), 1.008);
   assert.deepEqual(MODEL_RATES["gemini-3-flash-preview"], { in: 0.048, out: 0.288 });
   assert.equal(rateConfirmed({}, "gemini-3-flash-preview"), true);
   assert.equal(tierModel({ MAIK_HIGH_MODEL: "gemini-3-flash-preview" }, "high", after25Retire), "gemini-3-flash-preview");
@@ -145,7 +155,7 @@ test("2-per-day HIGH limit in KV + fallback to MEDIUM with short one-line note",
     const r1 = await callAi(env, "explain", Object.assign({}, Q, { depth: "detailed", question: Q.question + " 1" }), { headers: { Authorization: "Bearer " + tok } });
     assert.equal(r1.status, 200);
     assert.equal(r1.json.tierInfo.actual, "high");
-    assert.equal(r1.json.tierInfo.model, "gemini-3.6-flash");
+    assert.equal(r1.json.tierInfo.model, "gemini-3.8-flash");
     assert.equal(r1.json.tierInfo.highUsed, 1);
     assert.equal(r1.json.tierInfo.highRemaining, 1);
     assert.equal(r1.json.tierNote, undefined);
@@ -168,7 +178,7 @@ test("2-per-day HIGH limit in KV + fallback to MEDIUM with short one-line note",
     assert.equal(r3.json.tierNote, "Daily High limit (2 per day) reached. Answered at Medium.");
     assert.equal(r3.json.tierNote.indexOf("\u2014"), -1, "no em-dash");
     assert.equal(r3.json.tierNote.indexOf("\u2013"), -1, "no en-dash");
-    assert.deepEqual(modelsHit, ["gemini-3.6-flash", "gemini-3.6-flash", "gemini-3.1-flash-lite"]);
+    assert.deepEqual(modelsHit, ["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.1-flash-lite"]);
 
     // Usage & billing status reflect 2/2 used, 0 left
     const uRes = await callAi(env, "usage", null, { method: "GET", headers: { Authorization: "Bearer " + tok } });
@@ -254,14 +264,17 @@ test("metering maths per model in ledgers: Luna < Medium Gemini < High Gemini, w
     // 2000 in + 1000 out:
     // Luna:   2*0.0096 + 1*0.048 = 0.0672 INR (~134 MT)
     // Medium: 2*0.024  + 1*0.144 = 0.1920 INR (384 MT)
-    // High:   2*0.072  + 1*0.360 = 0.5040 INR (1008 MT)
+    // High:   2*0.072  + 1*0.360 = 0.5040 INR through 2026-12-31 (1.0080 INR from 2027-01-01)
+    const highRate = modelRate({}, "gemini-3.8-flash");
+    const expectedHighCost = 2 * highRate.in + 1 * highRate.out;
+    assert.ok(expectedHighCost === 0.504 || expectedHighCost === 1.008);
     assert.ok(Math.abs(low.glob.cost - 0.0672) < 1e-6, "global ledger Luna cost: " + low.glob.cost);
     assert.ok(Math.abs(med.glob.cost - 0.1920) < 1e-6, "global ledger Medium cost: " + med.glob.cost);
-    assert.ok(Math.abs(high.glob.cost - 0.5040) < 1e-6, "global ledger High cost: " + high.glob.cost);
+    assert.ok(Math.abs(high.glob.cost - expectedHighCost) < 1e-6, "global ledger High cost: " + high.glob.cost);
 
     assert.equal(low.sum.estCostInr, 0.07);
     assert.equal(med.sum.estCostInr, 0.19);
-    assert.equal(high.sum.estCostInr, 0.50);
+    assert.equal(high.sum.estCostInr, Math.round(expectedHighCost * 100) / 100);
     assert.equal(low.sum.tokens, 3000, "tokens counted once (no double count between aiu:doc and aiu:spend)");
     assert.equal(high.sum.tokens, 3000);
 
@@ -357,4 +370,27 @@ test("live SSE stream respects tiers, emits tierInfo/tierNote in done event, and
     const glob = await kv.get("maik:global:" + istDay(Date.now()), "json");
     assert.ok(Math.abs(glob.cost - 0.0576) < 1e-6);
   } finally { globalThis.fetch = real; }
+});
+
+test("recordUsage applies post-2026 dated price step-up for gemini-3.8-flash", async () => {
+  const kvPre = fakeKv();
+  const kvPost = fakeKv();
+  const makeGate = (store) => ({
+    meter: true,
+    store,
+    id: "fb:u1",
+    costKey: "em:u1@example.com",
+    type: "general",
+    env: {},
+    cfg: { priceInInrPer1k: 0.024, priceOutInrPer1k: 0.144, priceAudioInInrPer1k: 0.096, costAlertInr: 500, costHardStopInr: 1000 },
+    _day: "2026-12-31",
+    _month: "2026-12",
+    u: { general: 0, case: 0, intent: 0, ocr: 0, pdfPages: 0, tokens: 0 },
+    m: { tokens: 0 },
+    g: { cost: 0, req: 0, blocked: 0 },
+  });
+  const preRes = await recordUsage(makeGate(kvPre), { inTok: 2000, outTok: 1000, model: "gemini-3.8-flash", status: "success", now: Date.parse("2026-12-31T18:00:00Z") });
+  const postRes = await recordUsage(makeGate(kvPost), { inTok: 2000, outTok: 1000, model: "gemini-3.8-flash", status: "success", now: Date.parse("2027-01-01T00:00:00Z") });
+  assert.ok(Math.abs(preRes.cost - 0.504) < 1e-6);
+  assert.ok(Math.abs(postRes.cost - 1.008) < 1e-6);
 });

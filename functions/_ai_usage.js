@@ -98,10 +98,13 @@ export const MODEL_RATES = {
   "gemini-3.1-flash-lite":  { in: 0.024, out: 0.144 },    // $0.25 / $1.50 (the default since 2026-10-05)
   // Google's named replacement for 2.5-flash. $0.75 / $3.75 through 2026-12-31, then $1.50 / $7.50 from
   // 2027-01-01 (Gemini API pricing page, read 2026-10-05): update these figures on that date.
-  // Also verified 2026-12-09 on ai.google.dev/gemini-api/docs/pricing and cloud.google.com/vertex-ai/generative-ai/pricing:
-  // Google has no general text model id "gemini-3.1-flash" (3.1 Flash text is gemini-3.1-flash-lite);
-  // Vertex's non-lite 3.x Flash models are gemini-3.6-flash ($0.75/$3.75) and gemini-3-flash-preview ($0.50/$3.00).
   "gemini-3.6-flash":       { in: 0.072, out: 0.360 },
+  // Gemini 3.8 Flash (ai.google.dev/gemini-api/docs/pricing & cloud.google.com/vertex-ai/generative-ai/pricing,
+  // verified 2026-12-09; Vertex model list id "gemini-3.8-flash"):
+  //   - Introductory price through 2026-12-31: $0.75 in / $3.75 out per 1M tokens -> 0.072 / 0.360 INR per 1k (Rs 96/USD).
+  //   - Standard price starting 2027-01-01:     $1.50 in / $7.50 out per 1M tokens -> 0.144 / 0.720 INR per 1k (Rs 96/USD).
+  // Post-2026 increase is enforced automatically via MODEL_RATE_CHANGES below so metering stays real.
+  "gemini-3.8-flash":       { in: 0.072, out: 0.360 },
   // Gemini 3 Flash Preview: $0.50 in / $3.00 out per 1M tokens at Rs 96/USD (INR/1k = USD/1M * 0.096).
   // Source: cloud.google.com/vertex-ai/generative-ai/pricing & ai.google.dev/gemini-api/docs/pricing (2026-12-09).
   "gemini-3-flash-preview": { in: 0.048, out: 0.288 },
@@ -109,11 +112,31 @@ export const MODEL_RATES = {
   // Source: functions/_runware.js header comment & runware.ai pricing (verified 2026-12-09).
   "openai:gpt@6-luna":      { in: 0.0096, out: 0.048 },
 };
+// Dated price changes (effective YYYY-MM-DD UTC, matching MODEL_RETIRES / today()).
+// Keeps metering real when introductory pricing expires without requiring a manual code update.
+export const MODEL_RATE_CHANGES = {
+  "gemini-3.8-flash": [
+    { from: "2027-01-01", in: 0.144, out: 0.720 }, // $1.50 in / $7.50 out per 1M starting 2027-01-01 (Rs 96/USD)
+  ],
+};
 const DEFAULT_RATE = { in: 0.024, out: 0.144 };             // = gemini-3.1-flash-lite (the default model)
-export function modelRate(env, model) {
+export function baseModelRate(model, now) {
+  const base = MODEL_RATES[model];
+  if (!base) return null;
+  let rate = { in: base.in, out: base.out };
+  const changes = MODEL_RATE_CHANGES[model];
+  if (Array.isArray(changes) && changes.length) {
+    const day = today(now);
+    for (const c of changes) {
+      if (c && c.from && day >= c.from) rate = { in: c.in, out: c.out };
+    }
+  }
+  return rate;
+}
+export function modelRate(env, model, now) {
   const up = "AI_RATE_" + String(model || "").toUpperCase().replace(/[^A-Z0-9]/g, "_");
   const rin = env && Number(env[up + "_IN"]), rout = env && Number(env[up + "_OUT"]);
-  const base = MODEL_RATES[model] || DEFAULT_RATE;
+  const base = baseModelRate(model, now) || DEFAULT_RATE;
   return { in: Number.isFinite(rin) && rin >= 0 ? rin : base.in, out: Number.isFinite(rout) && rout >= 0 ? rout : base.out };
 }
 // Is this model's price a real published rate, or our own estimate? A doctor's rate card may only
@@ -129,8 +152,8 @@ export function rateConfirmed(env, model) {
   return Number.isFinite(rin) && rin >= 0 && Number.isFinite(rout) && rout >= 0;
 }
 // extras: { images, audioSeconds } — flat add-ons (image/audio cost, env-overridable).
-export function estCostInr(env, model, inTok, outTok, extras) {
-  const r = modelRate(env, model);
+export function estCostInr(env, model, inTok, outTok, extras, now) {
+  const r = modelRate(env, model, now);
   let cost = (Math.max(0, inTok | 0) / 1000) * r.in + (Math.max(0, outTok | 0) / 1000) * r.out;
   const perImg = (env && Number(env.AI_COST_PER_IMAGE_INR)) || 0.35;
   // Vertex gemini-2.5-flash: 32 audio tokens per second (ai.google.dev/gemini-api/docs/audio) at $1.00
@@ -172,7 +195,7 @@ export const ALLOWED_MODELS = Object.keys(MODEL_RATES).filter((m) => m.indexOf("
 export function cheapestGeminiModel(now) {
   const candidates = Object.keys(MODEL_RATES).filter((m) => m.indexOf("gemini") === 0 && !isRetired(m, now));
   candidates.sort((a, b) => {
-    const ra = MODEL_RATES[a], rb = MODEL_RATES[b];
+    const ra = baseModelRate(a, now) || DEFAULT_RATE, rb = baseModelRate(b, now) || DEFAULT_RATE;
     return (ra.in + ra.out) - (rb.in + rb.out) || ra.out - rb.out || ra.in - rb.in;
   });
   return candidates[0] || MODEL_HARD_DEFAULT;

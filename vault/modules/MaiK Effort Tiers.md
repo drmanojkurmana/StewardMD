@@ -8,9 +8,10 @@ flag: default-on
 Three effort levels for MaiK Cloud answers, matched to real model cost and subscriber entitlement (owner decision 2026-12-09, ships ON).
 
 ## Tiers and models
+- Single tier-to-model map in `functions/_maik_tiers.js` (`TIER_MODELS`, one-line change per tier).
 - **Low** (`brief` / `short`): Runware `openai:gpt@6-luna` ($0.10 in / $0.50 out per 1M tokens -> `0.0096` / `0.048` INR per 1k at Rs 96/USD). Falls back to Vertex -> Developer on `gemini-3.1-flash-lite` if Runware fails.
-- **Medium** (`normal` / `concise`, default): cheapest non-retired Gemini model in `MODEL_RATES` (`functions/_ai_usage.js`: `gemini-3.1-flash-lite`, $0.25 / $1.50 per 1M).
-- **High** (`detailed` / `long`): `gemini-3.6-flash` ($0.75 / $3.75 per 1M through 2026-12-31, already in `MODEL_RATES` and Vertex config; `gemini-3-flash-preview` $0.50 / $3.00 per 1M from `cloud.google.com/vertex-ai/generative-ai/pricing` and `ai.google.dev/gemini-api/docs/pricing` also added and selectable via `MAIK_HIGH_MODEL` / `STRONG_MODEL`). Note: Google has no general text model id `gemini-3.1-flash` (3.1 Flash text is `gemini-3.1-flash-lite`).
+- **Medium** (`normal` / `concise`, default): cheapest non-retired Gemini model in `MODEL_RATES` (`functions/_ai_usage.js`: today `gemini-3.1-flash-lite`, $0.25 / $1.50 per 1M).
+- **High** (`detailed` / `long`): `gemini-3.8-flash` (verified on `ai.google.dev/gemini-api/docs/pricing` and Vertex AI model list; introductory `$0.75 / $3.75` per 1M through `2026-12-31` -> `0.072 / 0.360` INR/1k, standard `$1.50 / $7.50` per 1M starting `2027-01-01` -> `0.144 / 0.720` INR/1k via `MODEL_RATE_CHANGES` in `functions/_ai_usage.js`). Override via `MAIK_HIGH_MODEL` / `STRONG_MODEL`.
 
 ## Entitlement, daily cap, and fallback
 - **Subscribers only:** High is gated by `isPayingSubscriber()` (`functions/_maik_tiers.js`, using `functions/_entitlement.js` + `functions/_entitlements.js`). Free, guest, unverified, launch-promo, and 7-day free-week accounts never get High and fall back to Medium.
@@ -37,4 +38,4 @@ node test/run-maik-close-bg-ui.mjs
 ```
 
 ## Open owner decisions
-- Google has no general text model id `gemini-3.1-flash` (3.1 Flash text is `gemini-3.1-flash-lite`); High defaults to `gemini-3.6-flash` (or `gemini-3-flash-preview` via `MAIK_HIGH_MODEL`). Confirm whether to keep `gemini-3.6-flash` or switch to `gemini-3-flash-preview`.
+- None (Gemini 3.8 Flash `gemini-3.8-flash` confirmed for High; a later model eval may swap Medium via the single `TIER_MODELS` map in `functions/_maik_tiers.js`).

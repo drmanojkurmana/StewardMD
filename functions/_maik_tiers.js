@@ -2,8 +2,8 @@
  *
  * Owner decision (2026-12-09, ships ON):
  *   - LOW    = Runware openai:gpt@6-luna (functions/_runware.js)
- *   - MEDIUM = cheapest non-retired Gemini model in MODEL_RATES (gemini-3.1-flash-lite)
- *   - HIGH   = Vertex 3.x Flash (gemini-3.6-flash by default, or MAIK_HIGH_MODEL / STRONG_MODEL)
+ *   - MEDIUM = cheapest non-retired Gemini model in MODEL_RATES (today gemini-3.1-flash-lite)
+ *   - HIGH   = Gemini 3.8 Flash (gemini-3.8-flash by default, or MAIK_HIGH_MODEL / STRONG_MODEL)
  *              for paying subscribers only, capped at 2 HIGH answers per user per day in KV;
  *              after 2 (or for free users), answers at MEDIUM.
  */
@@ -15,7 +15,15 @@ import { istDay } from "./_counters.js";
 
 export const EFFORT_TIERS = ["low", "medium", "high"];
 export const HIGH_DAILY_LIMIT_DEFAULT = 2;
-export const HIGH_DEFAULT_MODEL = "gemini-3.6-flash";
+
+// Single tier-to-model map: change any tier's default model in one line here.
+// Each value is a model id string or a `(now) => modelId` resolver.
+export const TIER_MODELS = {
+  low: RUNWARE_DEFAULT_MODEL,
+  medium: (now) => cheapestGeminiModel(now),
+  high: "gemini-3.8-flash",
+};
+export const HIGH_DEFAULT_MODEL = TIER_MODELS.high;
 
 // Ships ON by default (owner decision 2026-12-09). MAIK_EFFORT_TIERS="0" disables cleanly.
 export function effortTiersOn(env) {
@@ -47,9 +55,10 @@ export function depthToEffort(depth, explicitEffort) {
 
 export function tierModel(env, tier, now) {
   const t = normalizeEffort(tier) || "medium";
-  if (t === "low") return RUNWARE_DEFAULT_MODEL;
-  if (t === "high") return envModel(env && (env.MAIK_HIGH_MODEL || env.STRONG_MODEL), HIGH_DEFAULT_MODEL);
-  return cheapestGeminiModel(now);
+  const spec = TIER_MODELS[t] || TIER_MODELS.medium;
+  const base = typeof spec === "function" ? spec(now) : spec;
+  if (t === "high") return envModel(env && (env.MAIK_HIGH_MODEL || env.STRONG_MODEL), base);
+  return base;
 }
 
 // Paying subscribers only (never free, guest, unverified, launch-promo, or 7-day verified/phone free-week).
