@@ -38,7 +38,7 @@ export const AI_MODULES = {
 };
 import { costCapOn, dailyCostCap, checkCostCap } from "./_credits.js";
 import { cfgFlag, warmBillingCfg } from "./_billingcfg.js";
-import { bump, readDay, mergeCounters, AIU_GROUPS, istDay, istNextMidnightMs, readSpend, spendKey } from "./_counters.js";   // atomic D1 rollups (T53)
+import { bump, readDay, mergeCounters, AIU_GROUPS, istDay, istNextMidnightMs, readSpend, spendKey, readMediumSpeed } from "./_counters.js";   // atomic D1 rollups (T53)
 export function isAiModule(m) { return Object.prototype.hasOwnProperty.call(AI_MODULES, m); }
 // Are the per-module daily caps actually being ENFORCED right now? (See checkModuleQuota: at launch
 // they are not.) Exported so the doctor's dashboard can stop drawing "27 / 50" bars for a limit that
@@ -111,6 +111,9 @@ export const MODEL_RATES = {
   // Runware GPT-6 Luna: $0.10 in / $0.50 out per 1M tokens at Rs 96/USD (INR/1k = USD/1M * 0.096).
   // Source: functions/_runware.js header comment & runware.ai pricing (verified 2026-12-09).
   "openai:gpt@6-luna":      { in: 0.0096, out: 0.048 },
+  // Runware DeepSeek V4.1 Flash: $0.15 in / $0.60 out per 1M tokens at Rs 96/USD (INR/1k = USD/1M * 0.096).
+  // Source: runware.ai/models/deepseek-v4-1-flash-1017 (read 2026-12-10).
+  "deepseek:v4.1@flash-1017": { in: 0.0144, out: 0.0576 },
 };
 // Dated price changes (effective YYYY-MM-DD UTC, matching MODEL_RETIRES / today()).
 // Keeps metering real when introductory pricing expires without requiring a manual code update.
@@ -668,6 +671,7 @@ export async function globalUsageReport(env, store, now) {
     const abuseThreshold = await getAbuseThreshold(store, env);
     out.watchlist = out.topDoctors.filter((d) => d.req >= abuseThreshold).slice(0, 10);
     out.abuseThreshold = abuseThreshold;
+    out.mediumSpeed = await readMediumSpeed(env, store, day);
   } catch (e) {}
   return out;
 }

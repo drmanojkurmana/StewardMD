@@ -11,7 +11,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 ## Modules
 ### AI
 - [[MaiK]] — the clinical AI assistant (3-tier: KB engine → Vertex router → Gemini)
-- [[MaiK Effort Tiers]] — Low (Runware Luna) / Medium (`gemini-3.1-flash-lite`) / High (`gemini-3.8-flash`, subscribers only, 2/day cap) + real-cost metering (ships ON)
+- [[MaiK Effort Tiers]] — Low (Runware Luna) / Medium (Runware DeepSeek V4.1 Flash, 20 s Flash-Lite guard) / High (`gemini-3.8-flash`, subscribers only, 2/day cap) + real-cost metering (ships ON)
 - [[FreeCheck]] — zero-cost pure-JS lexical reranker and answer grounding check on MaiK (ships ON, `smd_maik_freecheck` / `MAIK_FREECHECK`)
 - [[MaiK Intent Firewall]] — clinician-only scope gate (allow-list)
 - [[AI Control Center]] — usage engine: per-module caps, model switch, admin console

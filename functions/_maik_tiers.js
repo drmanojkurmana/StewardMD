@@ -1,11 +1,15 @@
 /* functions/_maik_tiers.js — MaiK answer effort tiers (LOW / MEDIUM / HIGH).
  *
- * Owner decision (2026-12-09, ships ON):
- *   - LOW    = Runware openai:gpt@6-luna (functions/_runware.js)
- *   - MEDIUM = cheapest non-retired Gemini model in MODEL_RATES (today gemini-3.1-flash-lite)
- *   - HIGH   = Gemini 3.8 Flash (gemini-3.8-flash by default, or MAIK_HIGH_MODEL / STRONG_MODEL)
+ * Owner decisions:
+ *   - 2026-12-09 (ships ON):
+ *     - LOW  = Runware openai:gpt@6-luna (functions/_runware.js)
+ *     - HIGH = Gemini 3.8 Flash (gemini-3.8-flash by default, or MAIK_HIGH_MODEL / STRONG_MODEL)
  *              for paying subscribers only, capped at 2 HIGH answers per user per day in KV;
  *              after 2 (or for free users), answers at MEDIUM.
+ *   - 2026-12-10 (ships ON):
+ *     - MEDIUM = Runware deepseek:v4.1@flash-1017 (non-thinking mode), with a 20 s first-token
+ *                speed guard (env MAIK_MEDIUM_FIRST_TOKEN_MS, default 20000) that aborts and
+ *                falls back to gemini-3.1-flash-lite charged at Flash-Lite's rate.
  */
 import { entitlementState, isOwnerClaims, verifyRequired } from "./_entitlement.js";
 import { effectiveTierFor } from "./_entitlements.js";
@@ -15,15 +19,28 @@ import { istDay } from "./_counters.js";
 
 export const EFFORT_TIERS = ["low", "medium", "high"];
 export const HIGH_DAILY_LIMIT_DEFAULT = 2;
+export const MEDIUM_FIRST_TOKEN_MS_DEFAULT = 20000;
+export const RUNWARE_MEDIUM_MODEL = "deepseek:v4.1@flash-1017";
 
 // Single tier-to-model map: change any tier's default model in one line here.
 // Each value is a model id string or a `(now) => modelId` resolver.
 export const TIER_MODELS = {
   low: RUNWARE_DEFAULT_MODEL,
-  medium: (now) => cheapestGeminiModel(now),
+  medium: RUNWARE_MEDIUM_MODEL,
   high: "gemini-3.8-flash",
 };
 export const HIGH_DEFAULT_MODEL = TIER_MODELS.high;
+
+export function mediumFirstTokenMs(env) {
+  const raw = env && env.MAIK_MEDIUM_FIRST_TOKEN_MS;
+  if (raw == null || raw === "") return MEDIUM_FIRST_TOKEN_MS_DEFAULT;
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : MEDIUM_FIRST_TOKEN_MS_DEFAULT;
+}
+
+export function mediumFallbackModel(now) {
+  return cheapestGeminiModel(now);
+}
 
 // Ships ON by default (owner decision 2026-12-09). MAIK_EFFORT_TIERS="0" disables cleanly.
 export function effortTiersOn(env) {

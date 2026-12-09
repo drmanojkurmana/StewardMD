@@ -14,6 +14,8 @@
  * Replies are returned in Gemini's shape so callers keep one parser. Key: RUNWARE_API_KEY (Cloudflare
  * secret, never in the repo). Nothing here logs content. */
 
+import { sseFrames, sseFrameText, sseFrameUsage, sseFrameFinish, sseFrameError } from "./_sse_parse.js";
+
 export const RUNWARE_CHAT_URL = "https://api.runware.ai/v1/chat/completions";
 export const RUNWARE_TASK_URL = "https://api.runware.ai/v1";
 
@@ -68,6 +70,9 @@ export function chatBody(model, parts, o) {
   // max_completion_tokens: OpenAI models reject max_tokens; Gemini accepts both (live-checked).
   const b = { model: model, messages: messages, temperature: typeof o.temperature === "number" ? o.temperature : 0.2, max_completion_tokens: o.maxTokens || 1024 };
   if (o.reasoning) b.reasoning_effort = o.reasoning;
+  if (o.thinking === false || (o.thinking !== true && String(model || "").indexOf("deepseek:") === 0)) {
+    b.thinking = { type: "disabled" };
+  }
   if (o.json) b.response_format = { type: "json_object" };
   if (o.stream) { b.stream = true; b.stream_options = { include_usage: true }; }
   return b;
@@ -149,25 +154,127 @@ function uuid() {
   return "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); });
 }
 
-/* One call, either surface. o: { model, system, temperature, maxTokens, json, timeoutMs, signal }.
- * Returns { status, data } with data already in Gemini's shape. Throws only on network/abort. */
+/* One call, either surface. o: { model, system, temperature, maxTokens, json, timeoutMs, firstTokenMs, collectStream, signal }.
+ * When firstTokenMs > 0 (or collectStream), requests SSE streaming so firstTokMs is measured and
+ * aborted deterministically if no content token arrives within firstTokenMs.
+ * Returns { status, data, model, firstTokMs?, totalMs? } with data already in Gemini's shape. Throws only on network/abort/timeout. */
 export async function runwareGenerate(env, parts, o, fetchImpl) {
+  o = o || {};
   const f = fetchImpl || fetch;
   const media = needsNative(parts);
   const model = runwareModel(env, o.model, media);
   const url = media ? RUNWARE_TASK_URL : RUNWARE_CHAT_URL;
-  const body = media ? [nativeTask(model, parts, o, uuid())] : chatBody(model, parts, Object.assign({}, o, { reasoning: reasoningEffort(env) }));
-  let ctl = null, tm = null;
-  if (!o.signal && o.timeoutMs) { ctl = new AbortController(); tm = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, o.timeoutMs); }
+  const firstTokenMs = (!media && Number.isFinite(o.firstTokenMs) && o.firstTokenMs > 0) ? Math.floor(o.firstTokenMs) : 0;
+  const useStream = !media && (firstTokenMs > 0 || o.collectStream === true);
+  const body = media
+    ? [nativeTask(model, parts, o, uuid())]
+    : chatBody(model, parts, Object.assign({}, o, { stream: useStream || undefined, reasoning: reasoningEffort(env) }));
+  const t0 = Date.now();
+  const ctl = new AbortController();
+  let tm = null, ftTimer = null, reader = null, onExtAbort = null;
+  let abortReject = null;
+  const abortPromise = new Promise(function (_res, rej) { abortReject = rej; });
+  abortPromise.catch(function () {});
+  if (o.signal) {
+    if (o.signal.aborted) { const ae = new Error("runware aborted"); ae.name = "AbortError"; throw ae; }
+    onExtAbort = function () {
+      try { ctl.abort(); } catch (e) {}
+      const ae = new Error("runware aborted"); ae.name = "AbortError";
+      abortReject(ae);
+    };
+    try { o.signal.addEventListener("abort", onExtAbort, { once: true }); } catch (e) {}
+  } else if (o.timeoutMs) {
+    tm = setTimeout(function () {
+      const te = new Error("runware timeout"); te.timeout = true;
+      try { ctl.abort(); } catch (e) {}
+      abortReject(te);
+    }, o.timeoutMs);
+  }
+  if (firstTokenMs > 0) {
+    ftTimer = setTimeout(function () {
+      const fe = new Error("runware first-token timeout");
+      fe.timeout = true;
+      fe.firstTokenTimeout = true;
+      fe.firstTokenWaitMs = Date.now() - t0;
+      try { ctl.abort(); } catch (e) {}
+      abortReject(fe);
+    }, firstTokenMs);
+  }
   try {
-    const r = await f(url, { method: "POST", headers: { "Authorization": "Bearer " + runwareKey(env), "Content-Type": "application/json" },
-                             body: JSON.stringify(body), signal: o.signal || (ctl && ctl.signal) });
-    let data = null; try { data = await r.json(); } catch (e) { data = null; }
-    return { status: r.status, data: media ? nativeToGemini(data) : runwareToGemini(data), model: model };
+    const r = await Promise.race([
+      f(url, { method: "POST", headers: { "Authorization": "Bearer " + runwareKey(env), "Content-Type": "application/json" },
+               body: JSON.stringify(body), signal: ctl.signal }),
+      abortPromise,
+    ]);
+    const ct = String((r && r.headers && r.headers.get && r.headers.get("content-type")) || "").toLowerCase();
+    if (r && r.ok && r.body && ct.indexOf("text/event-stream") >= 0) {
+      reader = r.body.getReader();
+      const dec = new TextDecoder();
+      let buf = "", fullText = "", finishReason = "", usage = null, tFirst = 0, streamErr = null;
+      const processFrame = function (frame) {
+        const fe = sseFrameError(frame);
+        if (fe) { streamErr = fe; return false; }
+        const txt = sseFrameText(frame);
+        if (txt) {
+          if (!tFirst) {
+            tFirst = Date.now();
+            if (ftTimer) { clearTimeout(ftTimer); ftTimer = null; }
+          }
+          fullText += txt;
+        }
+        const fu = sseFrameUsage(frame); if (fu) usage = fu;
+        const fr = sseFrameFinish(frame); if (fr) finishReason = fr;
+        return true;
+      };
+      while (true) {
+        const raced = await Promise.race([reader.read(), abortPromise]);
+        if (raced.done) break;
+        buf += dec.decode(raced.value, { stream: true });
+        const split = sseFrames(buf); buf = split.rest;
+        for (const frame of split.frames) {
+          if (!processFrame(frame)) break;
+        }
+        if (streamErr) break;
+      }
+      if (!streamErr) {
+        buf += dec.decode();
+        if (buf.trim()) processFrame(buf);
+      }
+      if (streamErr) {
+        try { await reader.cancel(); } catch (e) {}
+        return { status: 502, data: { error: streamErr }, model: model };
+      }
+      return {
+        status: r.status,
+        data: gem(fullText, finish(finishReason), usage),
+        model: model,
+        firstTokMs: tFirst ? (tFirst - t0) : null,
+        totalMs: Date.now() - t0,
+      };
+    }
+    let data = null;
+    try { data = await Promise.race([r.json(), abortPromise]); } catch (e) {
+      if (e && (e.timeout || e.firstTokenTimeout || e.name === "AbortError")) throw e;
+      data = null;
+    }
+    const now = Date.now();
+    return {
+      status: r.status,
+      data: media ? nativeToGemini(data) : runwareToGemini(data),
+      model: model,
+      firstTokMs: (r && r.ok) ? (now - t0) : null,
+      totalMs: now - t0,
+    };
   } catch (e) {
+    if (reader) { try { reader.cancel().catch(function () {}); } catch (e2) {} }
+    if (e && (e.timeout || e.firstTokenTimeout)) throw e;
     if (e && e.name === "AbortError") { const t = new Error("runware timeout"); t.timeout = true; throw t; }
     throw e;
-  } finally { if (tm) clearTimeout(tm); }
+  } finally {
+    if (tm) clearTimeout(tm);
+    if (ftTimer) clearTimeout(ftTimer);
+    if (o.signal && onExtAbort) { try { o.signal.removeEventListener("abort", onExtAbort); } catch (e) {} }
+  }
 }
 
 /* Streaming (text and image): the raw upstream Response, OpenAI SSE. functions/_sse_parse.js reads it. */

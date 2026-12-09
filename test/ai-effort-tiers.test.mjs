@@ -67,11 +67,16 @@ test("MODEL_RATES: Luna ($0.10/$0.50), cheapest non-retired Gemini = 3.1-flash-l
   assert.equal(ALLOWED_MODELS.indexOf("openai:gpt@6-luna"), -1);
   assert.equal(envModel("openai:gpt@6-luna", "fb"), "fb");
 
-  // Medium: cheapest non-retired Gemini model in MODEL_RATES
+  // Medium: Runware DeepSeek V4.1 Flash ($0.15 in / $0.60 out per 1M at Rs 96/USD -> 0.0144 / 0.0576 INR per 1k)
   const after25Retire = Date.parse("2026-12-09T12:00:00Z");
   assert.equal(cheapestGeminiModel(after25Retire), "gemini-3.1-flash-lite");
+  assert.equal(TIER_MODELS.medium, "deepseek:v4.1@flash-1017");
+  assert.deepEqual(MODEL_RATES["deepseek:v4.1@flash-1017"], { in: 0.0144, out: 0.0576 });
+  assert.equal(rateConfirmed({}, "deepseek:v4.1@flash-1017"), true);
+  assert.equal(ALLOWED_MODELS.indexOf("deepseek:v4.1@flash-1017"), -1);
+  assert.equal(envModel("deepseek:v4.1@flash-1017", "fb"), "fb");
   assert.equal(tierModel({}, "low", after25Retire), "openai:gpt@6-luna");
-  assert.equal(tierModel({}, "medium", after25Retire), "gemini-3.1-flash-lite");
+  assert.equal(tierModel({}, "medium", after25Retire), "deepseek:v4.1@flash-1017");
 
   // High: Gemini 3.8 Flash (default gemini-3.8-flash; $0.75/$3.75 through 2026-12-31, $1.50/$7.50 starting 2027-01-01)
   assert.equal(tierModel({}, "high", after25Retire), "gemini-3.8-flash");
@@ -124,7 +129,7 @@ test("entitlement gating: free / trial / free-week / guest NEVER get HIGH; payin
   const freeRes = await resolveExplainTier(env, kv, { doctorKey: "em:u2@example.com", claims: { sub: "u2", verified: true, verifiedAt: now - 1000 }, depth: "detailed", now });
   assert.equal(freeRes.requested, "high");
   assert.equal(freeRes.actual, "medium");
-  assert.equal(freeRes.model, "gemini-3.1-flash-lite");
+  assert.equal(freeRes.model, "deepseek:v4.1@flash-1017");
   assert.equal(freeRes.downgraded, true);
   assert.equal(freeRes.reason, "free-user");
   assert.equal(freeRes.canUseHigh, false);
@@ -262,18 +267,18 @@ test("metering maths per model in ledgers: Luna < Medium Gemini < High Gemini, w
     const high = await measure("m-high", "detailed");
 
     // 2000 in + 1000 out:
-    // Luna:   2*0.0096 + 1*0.048 = 0.0672 INR (~134 MT)
-    // Medium: 2*0.024  + 1*0.144 = 0.1920 INR (384 MT)
-    // High:   2*0.072  + 1*0.360 = 0.5040 INR through 2026-12-31 (1.0080 INR from 2027-01-01)
+    // Luna:   2*0.0096 + 1*0.048  = 0.0672 INR (~134 MT)
+    // Medium: 2*0.0144 + 1*0.0576 = 0.0864 INR (~173 MT)
+    // High:   2*0.072  + 1*0.360  = 0.5040 INR through 2026-12-31 (1.0080 INR from 2027-01-01)
     const highRate = modelRate({}, "gemini-3.8-flash");
     const expectedHighCost = 2 * highRate.in + 1 * highRate.out;
     assert.ok(expectedHighCost === 0.504 || expectedHighCost === 1.008);
     assert.ok(Math.abs(low.glob.cost - 0.0672) < 1e-6, "global ledger Luna cost: " + low.glob.cost);
-    assert.ok(Math.abs(med.glob.cost - 0.1920) < 1e-6, "global ledger Medium cost: " + med.glob.cost);
+    assert.ok(Math.abs(med.glob.cost - 0.0864) < 1e-6, "global ledger Medium cost: " + med.glob.cost);
     assert.ok(Math.abs(high.glob.cost - expectedHighCost) < 1e-6, "global ledger High cost: " + high.glob.cost);
 
     assert.equal(low.sum.estCostInr, 0.07);
-    assert.equal(med.sum.estCostInr, 0.19);
+    assert.equal(med.sum.estCostInr, 0.09);
     assert.equal(high.sum.estCostInr, Math.round(expectedHighCost * 100) / 100);
     assert.equal(low.sum.tokens, 3000, "tokens counted once (no double count between aiu:doc and aiu:spend)");
     assert.equal(high.sum.tokens, 3000);
@@ -318,7 +323,26 @@ test("provider fallback order stays unchanged: LOW uses Runware first & falls ba
     const glob1 = await kv1.get("maik:global:" + istDay(Date.now()), "json");
     assert.ok(Math.abs(glob1.cost - 0.168) < 1e-6, "meters actual fallback Gemini model cost (0.024 + 0.144)");
 
-    // Case 2: MEDIUM with AI_PROVIDER=vertex -> Vertex fails -> Developer fails -> Runware fallback
+    // Case 2: MEDIUM fails on Runware (502) -> falls back to Vertex with gemini-3.1-flash-lite
+    hits = [];
+    globalThis.fetch = async (u, init) => {
+      const s = String(u);
+      if (s.indexOf("securetoken@system") >= 0) return new Response(JSON.stringify({ keys: [jwk] }), { headers: { "Cache-Control": "max-age=3600" } });
+      if (s.indexOf("api.runware.ai") >= 0) { hits.push("runware:" + JSON.parse(init.body).model); return new Response(JSON.stringify({ error: { message: "down" } }), { status: 502 }); }
+      if (s.indexOf("aiplatform") >= 0) { hits.push("vertex:" + /models\/([^:?]+)/.exec(s)[1]); return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: "med fallback ok" }] }, finishReason: "STOP" }], usageMetadata: { promptTokenCount: 1000, candidatesTokenCount: 1000 } })); }
+      hits.push("dev");
+      return new Response("{}");
+    };
+    const kv2 = fakeKv();
+    const env2 = { AI_PROVIDER: "vertex", VERTEX_API_KEY: "vk", GEMINI_API_KEY: "gk", RUNWARE_API_KEY: "rk", MAIK_KV: kv2, MAIK_RATE_LIMIT_SECONDS: "0.001" };
+    const rMedFb = await callAi(env2, "explain", Object.assign({}, Q, { depth: "normal" }), { headers: { Authorization: "Bearer " + tok } });
+    assert.equal(rMedFb.status, 200);
+    assert.deepEqual(hits, ["runware:deepseek:v4.1@flash-1017", "vertex:gemini-3.1-flash-lite"]);
+    assert.equal(rMedFb.json.tierInfo.model, "gemini-3.1-flash-lite", "reports actual fallback Gemini model");
+    const glob2 = await kv2.get("maik:global:" + istDay(Date.now()), "json");
+    assert.ok(Math.abs(glob2.cost - 0.168) < 1e-6, "meters Flash-Lite rate on MEDIUM provider fallback (0.024 + 0.144)");
+
+    // Case 3: HIGH with AI_PROVIDER=vertex -> Vertex fails -> Developer fails -> Runware fallback
     hits = [];
     globalThis.fetch = async (u, init) => {
       const s = String(u);
@@ -328,14 +352,14 @@ test("provider fallback order stays unchanged: LOW uses Runware first & falls ba
       if (s.indexOf("api.runware.ai") >= 0) { hits.push("runware:" + JSON.parse(init.body).model); return new Response(JSON.stringify({ choices: [{ message: { content: "rw fb" }, finish_reason: "stop" }], usage: { prompt_tokens: 1000, completion_tokens: 1000 } })); }
       return new Response("{}");
     };
-    const kv2 = fakeKv();
-    const env2 = { AI_PROVIDER: "vertex", VERTEX_API_KEY: "vk", GEMINI_API_KEY: "gk", RUNWARE_API_KEY: "rk", MAIK_KV: kv2, MAIK_RATE_LIMIT_SECONDS: "0.001" };
-    const rMedFb = await callAi(env2, "explain", Object.assign({}, Q, { depth: "normal" }), { headers: { Authorization: "Bearer " + tok } });
-    assert.equal(rMedFb.status, 200);
+    const kv3 = fakeKv();
+    const env3 = { AI_PROVIDER: "vertex", VERTEX_API_KEY: "vk", GEMINI_API_KEY: "gk", RUNWARE_API_KEY: "rk", MAIK_KV: kv3, MAIK_RATE_LIMIT_SECONDS: "0.001" };
+    const rHighFb = await callAi(env3, "explain", Object.assign({}, Q, { depth: "detailed" }), { headers: { Authorization: "Bearer " + tok } });
+    assert.equal(rHighFb.status, 200);
     assert.deepEqual(hits, ["vertex", "vertex", "developer", "runware:openai:gpt@6-luna"]);
-    assert.equal(rMedFb.json.tierInfo.model, "openai:gpt@6-luna", "Runware fallback actually ran Luna and reports Luna");
-    const glob2 = await kv2.get("maik:global:" + istDay(Date.now()), "json");
-    assert.ok(Math.abs(glob2.cost - 0.0576) < 1e-6, "meters Luna rate when Runware answered fallback (0.0096 + 0.048)");
+    assert.equal(rHighFb.json.tierInfo.model, "openai:gpt@6-luna", "Runware fallback actually ran Luna and reports Luna");
+    const glob3 = await kv3.get("maik:global:" + istDay(Date.now()), "json");
+    assert.ok(Math.abs(glob3.cost - 0.0576) < 1e-6, "meters Luna rate when Runware answered fallback (0.0096 + 0.048)");
   } finally { globalThis.fetch = real; }
 });
 
