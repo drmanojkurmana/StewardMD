@@ -349,6 +349,9 @@
       ".ob2-btn{width:100%;min-height:56px;border:none;border-radius:18px;background:var(--o-ink);color:var(--o-bg);font:700 1.0625rem/1 var(--o-f);cursor:pointer;transition:transform .14s ease,opacity .2s ease}.ob2-btn:active{transform:scale(.98)}" +
       ".ob2-btn[disabled]{opacity:.32;cursor:default}.ob2-btn[disabled]:active{transform:none}#ob2Root :focus-visible{outline:2px solid var(--o-acc);outline-offset:2px}#ob2Root .ob2-h:focus,#ob2Root .ob2-h:focus-visible{outline:none}.ob2-h:focus{outline:none}" +
       ".ob2-tonal{min-height:44px;padding:0 16px;border:none;border-radius:12px;background:var(--o-acc-soft);color:var(--o-ink);font:600 .9375rem/1 var(--o-f);cursor:pointer;margin-top:12px}" +
+      ".ob2-ref-row{display:flex;gap:8px;margin-top:10px;align-items:stretch}" +
+      ".ob2-ref-in{flex:1;min-width:0;min-height:44px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--o-line);background:var(--o-card);color:var(--o-ink);font:600 16px/1.3 var(--o-f);letter-spacing:.06em;text-transform:uppercase}" +
+      ".ob2-ref-row .ob2-tonal{margin-top:0;flex:0 0 auto}" +
       ".ob2-link{display:block;width:100%;min-height:44px;margin-top:4px;border:none;background:none;color:var(--o-ink);font:600 .9375rem/1 var(--o-f);cursor:pointer}" +
       ".ob2-pill{font:700 .75rem/1 var(--o-f);padding:5px 9px;border-radius:999px;background:var(--o-line);color:var(--o-ink);white-space:nowrap}.ob2-pill.ok{background:var(--o-acc);color:var(--o-on)}" +
       ".ob2-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:10px}" +
@@ -627,8 +630,20 @@
     else tail = '<p class="ob2-mut" style="margin:10px 0 0">No patient details on the lock screen.</p><button class="ob2-tonal" data-a="alerts">Turn on alerts</button>';
     return '<div class="ob2-card"><div style="font-weight:700">Alerts you asked for</div>' + rows + tail + '</div>';
   }
+  function cardReferral() {
+    var R = G.SMD_REFERRAL;
+    if (!(R && R.enabled && R.enabled())) return "";
+    var val = S.referralCode || (R.getLocalPending ? R.getLocalPending() : "") || "";
+    var msg = S.referralMsg || "";
+    return '<div class="ob2-card">' +
+      '<label for="ob2RefCode" style="display:block;font-weight:700">Invite code (optional)</label>' +
+      '<p class="ob2-mut" style="margin:6px 0 0">Have an invite code from a colleague? Apply it so both of you get 30 days of Pro once your phone and registration are verified.</p>' +
+      '<div class="ob2-ref-row"><input id="ob2RefCode" class="ob2-ref-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="8-character code" value="' + esc(val) + '">' +
+      '<button class="ob2-tonal" type="button" data-a="refapply">Apply</button></div>' +
+      '<p class="ob2-mut" id="ob2RefMsg" role="status" aria-live="polite" style="margin:8px 0 0">' + esc(msg) + "</p></div>";
+  }
   function step3() {
-    var b = '<h1 class="ob2-h">Lock in your workspace</h1><p class="ob2-sub">Two optional steps. You can do both later from Profile.</p>' + cardA() + cardB();
+    var b = '<h1 class="ob2-h">Lock in your workspace</h1><p class="ob2-sub">Optional steps. You can do them later from Profile.</p>' + cardA() + cardB() + cardReferral();
     frame({ back: true, skip: false, body: b, foot: '<button class="ob2-btn" data-a="next">Continue</button><button class="ob2-link" data-a="later">Do these later</button>' });
   }
   function softPush() {
@@ -820,6 +835,8 @@
     for (var i = 0; i < all.length; i++) all[i].onclick = onAct;
     var mo = D.getElementById("ob2month");
     if (mo) mo.onchange = function () { S.examMonth = mo.value; saveLocal(); rerender(2); };
+    var ri = D.getElementById("ob2RefCode");
+    if (ri) ri.oninput = function () { S.referralCode = ri.value; saveLocal(); };
   }
   function onAct(e) {
     var el = e.currentTarget, a = el.getAttribute("data-a"), v = el.getAttribute("data-v");
@@ -849,6 +866,25 @@
       return openVerify();
     }
     if (a === "alerts") return softPush();
+    if (a === "refapply") {
+      var R = G.SMD_REFERRAL; if (!R || !R.submitCode) return;
+      var inp = D.getElementById("ob2RefCode"), msgEl = D.getElementById("ob2RefMsg");
+      var code = R.normCode ? R.normCode(inp && inp.value) : String((inp && inp.value) || "").trim().toUpperCase();
+      S.referralCode = code;
+      if (!code) { S.referralMsg = R.errorText("code-required"); saveLocal(); if (msgEl) msgEl.textContent = S.referralMsg; return; }
+      el.disabled = true;
+      if (msgEl) msgEl.textContent = "Checking invite code...";
+      return R.submitCode(code).then(function (res) {
+        el.disabled = false;
+        if (res && res.ok) {
+          S.referralMsg = res.pending ? "Code saved. Reward activates once phone and registration are verified." : ("Reward claimed: " + (res.days || 30) + " days of Pro added.");
+        } else {
+          S.referralMsg = R.errorText(res && res.error, res);
+        }
+        saveLocal();
+        if (msgEl) msgEl.textContent = S.referralMsg;
+      });
+    }
     if (a === "later") { track("ob2_s3_later", {}); return go(nextStep()); }
     if (a === "plans") { track("ob2_s5_plans", {}); return go(6); }
     if (a === "finish") { if (S.step === 5) track("ob2_s5_free", {}); return finish(); }
