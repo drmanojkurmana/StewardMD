@@ -369,3 +369,72 @@ test("rate-limit enforces read/write caps via KV", async () => {
   assert.equal(limited.status, 429);
   assert.equal(limited.body.error, "rate-limited");
 });
+
+test("client pure helpers: noteAnswer, daysPayload, cleanCode, fmtWeek, errWord, ES5 & no-dash", async () => {
+  const { createRequire } = await import("node:module");
+  const req = createRequire(import.meta.url);
+  const clientPure = req("../prep-cohort.js");
+
+  assert.equal(clientPure.enabled("", () => null), false);
+  assert.equal(clientPure.enabled("?cohort=1", () => null), true);
+  assert.equal(clientPure.enabled("?cohort=0", () => "1"), false);
+  assert.equal(clientPure.enabled("", (k) => (k === "smd_prep_cohort" ? "1" : null)), true);
+
+  assert.equal(clientPure.istDayStr(T_WED), "2026-12-09");
+  assert.equal(clientPure.fmtWeek("2026-12-07"), "7 Dec");
+  assert.equal(clientPure.cleanCode(" ab-cd 2345 "), "ABCD2345");
+  assert.match(clientPure.errWord(404, "not_found"), /No batch matches/);
+  assert.match(clientPure.errWord(403, "verified_college_required"), /Verify your profile/);
+
+  // noteAnswer + daysPayload: tracks answered/correct in IST, merges store.days, caps at 500, prunes >30d
+  const store = { days: {}, chd: { "2026-10-01": [10, 8] } };
+  clientPure.noteAnswer(store, true, T_WED);
+  clientPure.noteAnswer(store, false, T_WED);
+  clientPure.noteAnswer(store, true, T_WED);
+  assert.deepEqual(store.chd["2026-12-09"], [3, 2]);
+  assert.equal(store.chd["2026-10-01"], undefined, "entries >30d old are pruned");
+
+  const dnWed = clientPure.dayNumOf(T_WED, -330);
+  const dnTue = clientPure.dayNumOf(T_WED - 86400e3, -330);
+  store.days[dnWed] = 10; // larger than chd count (3)
+  store.days[dnTue] = 9999; // capped at 500
+  const payload = clientPure.daysPayload(store, T_WED, -330);
+  assert.deepEqual(payload, [
+    { day: "2026-12-08", answered: 500, correct: 0 },
+    { day: "2026-12-09", answered: 10, correct: 2 },
+  ]);
+
+  // No em-dash / en-dash and no ES6 let/const/arrow/template literals in client files
+  for (const fname of ["../prep-cohort.js", "../prep-cohort-flags.js", "../prep-cohort.css"]) {
+    const txt = fs.readFileSync(new URL(fname, import.meta.url), "utf8");
+    const noComments = txt.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+    assert.ok(!/[\u2013\u2014]/.test(noComments), fname + " must not contain em-dash or en-dash in app-facing text");
+    if (fname.endsWith(".js")) {
+      const codeOnly = noComments.replace(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"/gm, "");
+      assert.ok(!/\b(let|const|class)\b|=>|`/.test(codeOnly), fname + " must stay strict ES5");
+    }
+  }
+
+  // prep-loader.js only includes prep-cohort when smd_prep_cohort is enabled
+  const loaderSrc = fs.readFileSync(new URL("../prep-loader.js", import.meta.url), "utf8");
+  const runLoader = (search, lsVal) => {
+    const appended = [];
+    const ctx = {
+      location: { search },
+      localStorage: { getItem: (k) => (k === "smd_prep_cohort" ? lsVal : null) },
+      document: {
+        head: { appendChild: (el) => { appended.push(el.src || el.href); if (el.onload) el.onload(); } },
+        createElement: (tag) => ({ tag, setAttribute: () => {} }),
+        querySelector: () => null,
+      },
+    };
+    ctx.window = ctx;
+    vm.runInNewContext(loaderSrc, ctx);
+    ctx.PREP_LOADER.load().catch(() => {});
+    return appended;
+  };
+  const offLoaded = runLoader("", null);
+  assert.ok(!offLoaded.some((u) => /prep-cohort/.test(u)), "flag off loads no prep-cohort assets");
+  const onLoaded = runLoader("?cohort=1", null);
+  assert.ok(onLoaded.some((u) => /prep-cohort\.js/.test(u)) && onLoaded.some((u) => /prep-cohort\.css/.test(u)), "flag on lazy-loads prep-cohort.js and .css");
+});
