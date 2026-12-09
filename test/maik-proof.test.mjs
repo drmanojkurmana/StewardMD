@@ -371,26 +371,66 @@ test("Phase 3: extractFollowups, stripFollowups, and splitAnswerSentences handle
   assert.ok(!stripFollowups(md).includes("@@FOLLOWUP:"));
 });
 
-test("Phase 3: prompts instruct @@FOLLOWUP without exceeding +10% token budget and forbid it in tutor/tier2", async () => {
+test("Phase 3 & Lead Review: @@FOLLOWUP prompt gated on body.proof===1, forbidden in CliniX tutor/tier2, and <= +10% token budget", async () => {
   const { KNOWLEDGE_SYS, RAG_SYS, TUTOR_SYS } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url));
-  assert.ok(KNOWLEDGE_SYS.includes("@@FOLLOWUP:"), "KNOWLEDGE_SYS requests @@FOLLOWUP");
-  assert.ok(RAG_SYS.includes("@@FOLLOWUP:"), "RAG_SYS requests @@FOLLOWUP");
-  assert.ok(TUTOR_SYS.includes("@@FOLLOWUP:"), "TUTOR_SYS forbids @@FOLLOWUP");
-  // Phase 2 baseline for KNOWLEDGE_SYS was 7625 chars; +10% ceiling is 8387 (and Phase 1 was 8373)
-  assert.ok(KNOWLEDGE_SYS.length <= 7625 * 1.10, "KNOWLEDGE_SYS within +10% of Phase 2 (" + KNOWLEDGE_SYS.length + ")");
-  assert.ok(KNOWLEDGE_SYS.length <= 8373, "KNOWLEDGE_SYS <= Phase 1 baseline (" + KNOWLEDGE_SYS.length + ")");
-  const { sentPayload } = await callExplain({}, { package: MALARIA_PKG, tier: 2, priorLead: "Artemether-lumefantrine." });
-  const sys2 = sentPayload.systemInstruction.parts[0].text;
-  assert.match(sys2, /Do NOT write @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@/);
-});
+  // Without proof:1, base KNOWLEDGE_SYS and RAG_SYS carry zero FOLLOWUP tokens
+  assert.ok(!KNOWLEDGE_SYS.includes("@@FOLLOWUP"), "KNOWLEDGE_SYS has no @@FOLLOWUP for legacy clients");
+  assert.ok(!RAG_SYS.includes("@@FOLLOWUP"), "RAG_SYS has no @@FOLLOWUP for legacy clients");
+  // CliniX tutor prompt still explicitly forbids @@FOLLOWUP:@@
+  assert.match(TUTOR_SYS, /Do NOT emit @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@/, "CliniX tutor prompt still forbids @@FOLLOWUP");
 
-test("Phase 3: /explain JSON & SSE return followups in the same model call and MAIK_PROOF=0 omits them", async () => {
-  const ans = [
+  const ansWithLeak = [
     "In Odisha, give artemether-lumefantrine BD for 3 days [1].",
     "@@FOLLOWUP: What if the patient is pregnant? | When to repeat blood smear? | Alternative if vomiting?@@"
   ].join("\n");
 
-  const jRes = await callExplain({}, { package: MALARIA_PKG }, { answer: ans });
+  // 1. Without proof:1 (legacy client) -> no FOLLOWUP instruction in prompt, no @@FOLLOWUP in response text
+  for (const pkg of [MALARIA_PKG, Object.assign({}, MALARIA_PKG, { reasoning: { differential: [{ id: "malaria", name: "Malaria", confidence: 0.9 }] } })]) {
+    const noProof = await callExplain({}, { package: pkg }, { answer: ansWithLeak });
+    const sysNo = noProof.sentPayload.systemInstruction.parts[0].text;
+    assert.ok(!sysNo.includes("@@FOLLOWUP"), "without proof:1, system prompt has no FOLLOWUP instruction");
+    const jNo = JSON.parse(noProof.raw);
+    assert.ok(!jNo.text.includes("@@FOLLOWUP"), "without proof:1, JSON response text never contains @@FOLLOWUP");
+    assert.equal(jNo.followups, undefined);
+
+    for (const extraEnv of [{}, { MAIK_LIVE_STREAM: "1" }]) {
+      const sNo = await callExplain(extraEnv, { package: pkg }, { stream: true, answer: ansWithLeak });
+      const events = sNo.raw.split("\n").filter((l) => l.startsWith("data:")).map((l) => JSON.parse(l.slice(5)));
+      const streamedText = events.map((e) => e.delta || "").join("");
+      assert.ok(!streamedText.includes("@@FOLLOWUP"), "without proof:1, SSE streamed text never contains @@FOLLOWUP");
+      const done = events.find((e) => e.done === true);
+      assert.equal(done.followups, undefined);
+    }
+  }
+
+  // 2. With proof:1 -> prompt adds FOLLOWUP instruction (within +10% token budget), CliniX tutor still forbids it
+  const withProof = await callExplain({}, { package: MALARIA_PKG, proof: 1 }, { answer: ansWithLeak });
+  const sysYes = withProof.sentPayload.systemInstruction.parts[0].text;
+  assert.ok(sysYes.includes("@@FOLLOWUP:"), "with proof:1, system prompt carries @@FOLLOWUP instruction");
+  const noProofSys = (await callExplain({}, { package: MALARIA_PKG }, { answer: ansWithLeak })).sentPayload.systemInstruction.parts[0].text;
+  assert.ok(sysYes.length <= noProofSys.length * 1.10, "prompt growth with proof:1 stays <= +10% (" + noProofSys.length + " -> " + sysYes.length + ")");
+  assert.ok(sysYes.length <= 8373, "system prompt stays <= Phase 1 baseline (8373 chars), got " + sysYes.length);
+
+  // CliniX tutor even with proof:1 still forbids @@FOLLOWUP and does not get FOLLOW-UP CHIPS
+  const tutorRes = await callExplain({}, { package: MALARIA_PKG, mode: "clinix-tutor", proof: 1 }, { answer: "Keep it brief." });
+  const tutorSys = tutorRes.sentPayload.systemInstruction.parts[0].text;
+  assert.match(tutorSys, /Do NOT emit @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@/);
+  assert.ok(!tutorSys.includes("FOLLOW-UP CHIPS:"));
+
+  // tier:2 still forbids @@FOLLOWUP even with proof:1
+  const { sentPayload } = await callExplain({}, { package: MALARIA_PKG, tier: 2, priorLead: "Artemether-lumefantrine.", proof: 1 });
+  const sys2 = sentPayload.systemInstruction.parts[0].text;
+  assert.match(sys2, /Do NOT write @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@/);
+  assert.ok(!sys2.includes("FOLLOW-UP CHIPS:"));
+});
+
+test("Phase 3 & Lead Note: /explain with proof:1 returns followups + proof + freecheck unsupported on the SAME done event", async () => {
+  const ans = [
+    "In Odisha, give artemether-lumefantrine 999 mg BD for 3 days [1].",
+    "@@FOLLOWUP: What if the patient is pregnant? | When to repeat blood smear? | Alternative if vomiting?@@"
+  ].join("\n");
+
+  const jRes = await callExplain({}, { package: MALARIA_PKG, proof: 1 }, { answer: ans });
   assert.equal(jRes.genCalls, 1, "no extra model call");
   const j = JSON.parse(jRes.raw);
   assert.deepEqual(j.followups, [
@@ -398,18 +438,47 @@ test("Phase 3: /explain JSON & SSE return followups in the same model call and M
     "When to repeat blood smear?",
     "Alternative if vomiting?"
   ]);
+  assert.ok(Array.isArray(j.sentences) && j.sentences.length === 1);
+  assert.ok(Array.isArray(j.unsupported) && j.unsupported.includes("999 mg"), "JSON includes FreeCheck unsupported items alongside Proof fields");
 
   for (const extraEnv of [{}, { MAIK_LIVE_STREAM: "1" }]) {
-    const sRes = await callExplain(extraEnv, { package: MALARIA_PKG }, { stream: true, answer: ans });
+    const sRes = await callExplain(extraEnv, { package: MALARIA_PKG, proof: 1 }, { stream: true, answer: ans });
     assert.equal(sRes.genCalls, 1, "SSE uses single model call");
     const events = sRes.raw.split("\n").filter((l) => l.startsWith("data:")).map((l) => JSON.parse(l.slice(5)));
     const done = events.find((e) => e.done === true);
-    assert.deepEqual(done.followups, j.followups);
+    assert.deepEqual(done.followups, j.followups, "done event carries followups");
+    assert.ok(Array.isArray(done.sentences) && done.sentences.length === 1, "done event carries proof sentences");
+    assert.ok(Array.isArray(done.proofSources) && done.proofSources.length === 3, "done event carries proofSources");
+    assert.ok(Array.isArray(done.unsupported) && done.unsupported.includes("999 mg"), "same done event carries FreeCheck unsupported");
   }
 
-  const offRes = await callExplain({ MAIK_PROOF: "0" }, { package: MALARIA_PKG }, { answer: ans });
+  const offRes = await callExplain({ MAIK_PROOF: "0" }, { package: MALARIA_PKG, proof: 1 }, { answer: ans });
+  const sysOff = offRes.sentPayload.systemInstruction.parts[0].text;
+  assert.ok(!sysOff.includes("@@FOLLOWUP"), "MAIK_PROOF=0 suppresses FOLLOWUP prompt even when proof:1 sent");
   const jOff = JSON.parse(offRes.raw);
   assert.equal(jOff.followups, undefined);
+  assert.equal(jOff.sentences, undefined);
+});
+
+test("Lead Note: buildSentenceProof reuses FreeCheck synonyms (lignocaine/lidocaine, amoxycillin/amoxicillin) & daily dose math", () => {
+  const pkg = {
+    grounding: [{
+      diseaseId: "syn_test",
+      name: "Synonyms",
+      knowledge: [
+        { section: "dosing", text: "Plain lidocaine maximum adult dose is 300 mg.", source: { ref: "ICMR 2020" } },
+        { section: "dosing", text: "Give amoxicillin 1000 mg/day orally.", source: { ref: "ICMR 2020" } }
+      ]
+    }],
+    sources: [{ n: 1, title: "ICMR 2020" }]
+  };
+  const proof = buildSentenceProof(
+    "Plain lignocaine maximum adult dose is 300 mg. Give amoxycillin 500 mg BD orally.",
+    pkg
+  );
+  assert.equal(proof.sentences.length, 2);
+  assert.equal(proof.sentences[0].supported, true, "lignocaine matches lidocaine via FreeCheck synonym");
+  assert.equal(proof.sentences[1].supported, true, "amoxycillin 500 mg BD matches amoxicillin 1000 mg/day via FreeCheck");
 });
 
 test("Phase 3: client parseFollowups and renderFollowupsHTML render 3 safe case-aware chips", () => {

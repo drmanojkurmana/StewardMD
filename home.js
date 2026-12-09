@@ -106,6 +106,28 @@
     } catch (e) { return true; }
   }
 
+  // Zero-cost answer grounding check (owner decision 2026-12-09, ships ON).
+  // Kill-switch: ?freecheck=0 (persists) or localStorage smd_maik_freecheck="0"; ?freecheck=1 re-enables.
+  function freeCheckOn() {
+    try {
+      var q = location.search || "";
+      if (/[?&]freecheck=0\b/.test(q)) localStorage.setItem("smd_maik_freecheck", "0");
+      else if (/[?&]freecheck=1\b/.test(q)) localStorage.removeItem("smd_maik_freecheck");
+      return localStorage.getItem("smd_maik_freecheck") !== "0";
+    } catch (e) { return true; }
+  }
+  function maikFreeCheckText(items) {
+    if (!items || !items.length) return "";
+    var clean = [];
+    for (var i = 0; i < items.length; i++) {
+      var s = String(items[i] == null ? "" : items[i]).trim();
+      if (s) clean.push(s);
+    }
+    if (!clean.length) return "";
+    var shown = clean.length > 8 ? clean.slice(0, 8).join(", ") + " (+" + (clean.length - 8) + " more)" : clean.join(", ");
+    return "Not found in the cited sources: " + shown + ". Check before use.";
+  }
+
   function flagged() { return true; }  // Classic UI removed — Advanced (by MaiK) is the only UI.
 
   /* WARD SYNC OPENS WARDSYNQ. One decision, for all three places the app offers it: the top
@@ -6567,8 +6589,8 @@ body.dark .maik-conf-lower{color:#f4bcbc;background:rgba(232,90,90,.14)}
 .maik-fb-b:hover{background:var(--mk-teal,#0e6e63);color:#fff;border-color:var(--mk-teal,#0e6e63)}
 .maik-fb-reason{flex-basis:100%;width:100%;font:500 13px/1.4 'Inter';color:var(--mk-ink,#14202b);background:var(--mk-card,#fff);border:1px solid var(--mk-bd);border-radius:10px;padding:8px 10px;resize:vertical;box-sizing:border-box}
 .maik-fb-reasonrow{flex-basis:100%;display:flex;gap:8px}
-.maik-verify{margin-top:10px;font:600 11.5px/1.45 'Inter';color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:9px;padding:8px 11px}
-body.dark .maik-verify{color:#fcd34d;background:rgba(146,64,14,.18);border-color:rgba(252,211,77,.25)}
+.maik-verify{margin-top:8px;font:500 12px/1.45 'Inter',var(--sans,system-ui);color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+body.dark .maik-verify,body.v3-dark .maik-verify{color:#fcd34d;background:rgba(146,64,14,.18);border-color:rgba(252,211,77,.25)}
 
 /* composer (shared) */
 .maik-cmp{padding:6px 14px 15px;flex:0 0 auto}
@@ -8472,27 +8494,29 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (assume && !maikIsAssumeRelevant(assume, question, (r && r.text))) assume = null;
       var assumeHTML = assume ? ('<div class="maik-assume">Assuming you mean <b>' + maikEscH(assume.name) + '</b> · not quite? Tap a topic below or search the web.</div>') : "";
       var eduHTML = assumeHTML + (active ? "" : '<div class="maik-edu">Educational clinical reference. Verify with local protocol.</div>') + npNoteHTML;
-      var full = attrHTML + eduHTML + rendered + gradeHTML + srcHTML;
+      var freeCheckMsg = (freeCheckOn() && r && Array.isArray(r.unsupported) && r.unsupported.length) ? maikFreeCheckText(r.unsupported) : "";
+      var freeCheckHTML = freeCheckMsg ? '<div class="maik-verify maik-freecheck" role="note">' + maikEscH(freeCheckMsg) + '</div>' : "";
+      var full = attrHTML + eduHTML + rendered + gradeHTML + srcHTML + freeCheckHTML;
       if (maikLazyOn() && depth !== "detailed") {
         // Lazy: only the bottom line was fetched (tier 1). The tier-2 detail is fetched on demand when
         // "Know more" is tapped — most reads stop here, so we never spend those output tokens.
         var _lg = "lz" + (++_maikLazySeq); _maikLazyCtx[_lg] = { pkg: pkg, question: question, lead: md };
-        think.innerHTML = attrHTML + eduHTML + rendered + '<div class="maik-detail" hidden></div>' + gradeHTML + srcHTML;
+        think.innerHTML = attrHTML + eduHTML + rendered + '<div class="maik-detail" hidden></div>' + gradeHTML + srcHTML + freeCheckHTML;
         var lzb = document.createElement("button"); lzb.className = "maik-know"; lzb.setAttribute("data-lazy-gid", _lg); lzb.textContent = "Know more →";
         think.insertBefore(lzb, think.querySelector(".maik-detail") || null);
       } else if (_concise) {
         // Concise bottom line first + a "Know more →" reveal for the detail (UpToDate-style).
         var _rmd = function (x) { var sx = _hasProofSents ? SMD_MAIK_PROOF.stripInlineCites(x) : x; return _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(sx, _rmdBase) : _rmdBase(sx); };
-        think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + gradeHTML + srcHTML;
+        think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
         var kmb = document.createElement("button"); kmb.className = "maik-know"; kmb.textContent = "Know more →";
         think.insertBefore(kmb, think.querySelector(".maik-detail") || null);
       } else if (md.length > 700) {
-        think.innerHTML = attrHTML + eduHTML + '<div class="maik-collapsed">' + rendered + '</div>' + gradeHTML + srcHTML;
+        think.innerHTML = attrHTML + eduHTML + '<div class="maik-collapsed">' + rendered + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
         var cd = think.querySelector(".maik-collapsed"); cd.style.maxHeight = "260px"; cd.style.overflow = "hidden";
         var mb = document.createElement("button"); mb.className = "maik-more"; mb.textContent = "Show more ▾";
         // Toggle is handled by the delegated body listener (below) so it keeps working after a
         // saved thread is restored via innerHTML, which would otherwise drop a direct listener.
-        think.insertBefore(mb, think.querySelector(".maik-proof-grade,.maik-src") || null);
+        think.insertBefore(mb, think.querySelector(".maik-proof-grade,.maik-src,.maik-freecheck") || null);
       } else { think.innerHTML = full; }
       if (_hasProofSents) { try { SMD_MAIK_PROOF.annotate(think, r.sentences); } catch (e) {} }
       // deterministic contextual follow-ups (0 tokens) — appended into the cached HTML; a single
@@ -8572,10 +8596,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // opt-in per tap) on every grounded answer, so the clinician can reach current literature the
       // static KB may not carry. Live-only (after cache write), mirrors the Rx chip.
       try { if (!active) _maikNextRow(think).appendChild(maikWebChipEl(question)); } catch (e) {}
-      // Phase 3 (deep) — optional grounding advisory. Fire-and-forget; double-gated (client flag +
-      // server MAIK_VERIFY), so this is a no-op unless deliberately enabled. Never blocks the answer.
+      // Phase 3 (deep) — optional legacy grounding advisory. Skipped when the response already
+      // carries a server freeCheck result, and double-gated (client flag + server MAIK_VERIFY) otherwise.
+      // Never blocks the answer.
       try {
-        if (window.SMD_AI && SMD_AI.verifyGrounding) {
+        if (!(r && Array.isArray(r.unsupported)) && window.SMD_AI && SMD_AI.verifyGrounding) {
           SMD_AI.verifyGrounding(md, pkg).then(function (v) {
             if (!v || !v.checked || !v.flagged || !v.flagged.length || !think || !think.isConnected) return;
             var w = document.createElement("div"); w.className = "maik-verify";
@@ -9123,7 +9148,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               var acts = document.createElement("span"); acts.className = "maik-acts";
               acts.appendChild(act("Copy", function () {
                 var txt = "";
-                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
+                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
                 var okMsg = function () { try { toast("Copied"); } catch (e) {} };
                 try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(okMsg, okMsg); else okMsg(); } catch (e) { okMsg(); }
               }));
@@ -9154,9 +9179,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             try { _brainEnrichPkg(pkg); } catch (e) {}
             var _tier = (maikLazyOn() && depth !== "detailed") ? 1 : undefined;   // lazy: bottom line first, except when the doctor asked for detail (audit T17)
             var _regen = _maikRegen; _maikRegen = false;
+            var _proof = (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on && SMD_MAIK_PROOF_FLAGS.on()) ? 1 : undefined;
             var call = (window.SMD_AI.explainGroundedStream && maikStreamOn())
-              ? window.SMD_AI.explainGroundedStream(pkg, { depth: depth, tier: _tier, regen: _regen }, onDelta)
-              : window.SMD_AI.explainGrounded(pkg, { depth: depth, tier: _tier, regen: _regen });
+              ? window.SMD_AI.explainGroundedStream(pkg, { depth: depth, tier: _tier, proof: _proof, regen: _regen }, onDelta)
+              : window.SMD_AI.explainGrounded(pkg, { depth: depth, tier: _tier, proof: _proof, regen: _regen });
             // server_error three times in a row on one iPad, gone after an app restart (owner, 2026-10-01):
             // the in-memory conversation (history + earlier turns) rode along on every re-ask, and the
             // same oversized request failed the same way. Retry ONCE without the conversation before
@@ -9167,7 +9193,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               // usually already billed: retrying paid twice for nothing (cost audit 2026-10-02).
               if (!r || r.error !== "server_error" || /timeout|unavailable|rate|auth/i.test(String(r.reason || "")) || _maikStopped || _streamStarted || !(pkg.history && pkg.history.length || pkg.earlier)) return r;
               try { delete pkg.history; delete pkg.earlier; pkg.newTopic = true; } catch (e) {}
-              return window.SMD_AI.explainGrounded(pkg, { depth: depth, tier: _tier, regen: _regen }).catch(function () { return r; });
+              return window.SMD_AI.explainGrounded(pkg, { depth: depth, tier: _tier, proof: _proof, regen: _regen }).catch(function () { return r; });
             });
             return call.then(function (r) {
               _streamFinal = true; if (_paintT) { clearTimeout(_paintT); _paintT = null; }
@@ -9623,7 +9649,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * Yes / No / Create prescription did nothing. Rebuild both from what is on screen. Chips that
      * resend a question and figure cards are delegated (see the body click listener) instead. */
     function maikAnswerText(host) {
-      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
+      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
     }
     // "Save" on an answer: an inline topic field (existing topics offered through a native datalist),
     // then the answer is stored without its buttons and chips (sources and figures stay).
@@ -9783,7 +9809,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         // Export carries the clinical text only: chips, buttons, feedback, perf line, figure strip,
         // sources and the per-bubble disclaimer are UI (owner PDF export, 2026-09-19, read
         // "Know more →℞ Create prescription ... CopyRegenerateEditYesNo⏱ first token 7.2s").
-        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-np-notice,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
+        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-np-notice,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
         var t = maikBubbleText(el);
         if (!t) return;
         out.push(who + ": " + t);
@@ -10442,7 +10468,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           // then a second full answer). The whole-answer call waited for up to 6,000 tokens inside a 28 s
           // server deadline; streamed, the detail appears as it is written. A failure keeps THIS button
           // ("Try again") instead of sending the clinician to re-ask, which paid for the answer twice.
-          var _opts = { tier: 2, depth: "detailed", priorLead: _ctx.lead }, _gotAny = false;
+          var _opts = { tier: 2, depth: "detailed", priorLead: _ctx.lead };
+          if (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on && SMD_MAIK_PROOF_FLAGS.on()) _opts.proof = 1;
+          var _gotAny = false;
           var _call = (SMD_AI.explainGroundedStream && maikStreamOn())
             ? SMD_AI.explainGroundedStream(_ctx.pkg, _opts, function (acc) { var s = _md(acc); if (s) { _gotAny = true; _paint(s); } })
             : SMD_AI.explainGrounded(_ctx.pkg, _opts);
@@ -10450,6 +10478,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var _dt = (r && r.text) ? _md(r.text) : "";
             if (!_dt && !_gotAny) { know.textContent = "Couldn't load the detail. Try again"; know.disabled = false; return; }
             if (_dt) _paint(_dt, r && r.sentences, r && r.proofSources);
+            if (freeCheckOn() && r && Array.isArray(r.unsupported) && r.unsupported.length && kdet) {
+              var _fcMsg = maikFreeCheckText(r.unsupported);
+              if (_fcMsg) {
+                var _fw = document.createElement("div"); _fw.className = "maik-verify maik-freecheck"; _fw.setAttribute("role", "note");
+                _fw.textContent = _fcMsg; kdet.appendChild(_fw);
+              }
+            }
             if (kdet) { try { kdet.scrollIntoView({ block: "nearest" }); } catch (e) {} }
             try { delete _maikLazyCtx[_lgid]; } catch (e) {}
             know.remove();

@@ -113,7 +113,8 @@ const server = http.createServer((req, res) => {
       explainRequests.push({
         question: pkg.question || "",
         history: Array.isArray(pkg.history) ? pkg.history : [],
-        newTopic: !!pkg.newTopic
+        newTopic: !!pkg.newTopic,
+        proof: body.proof
       });
       const qLower = String(pkg.question || "").toLowerCase();
       const isChat = /\b(hello|hi|good morning|thanks)\b/.test(qLower);
@@ -207,6 +208,7 @@ try {
   await ev(`(() => { const q=document.querySelector('#maikQ'); q.value='uncomplicated P. falciparum malaria in Odisha'; q.dispatchEvent(new Event('input',{bubbles:true})); document.querySelector('#maikSend').click(); })()`);
 
   ok(await until(`!!document.querySelector('#maikBody .maik-proof-src [data-proof-open]')`, 15000), "streamed answer finished and attached proof sources control");
+  ok(explainRequests[0] && explainRequests[0].proof === 1, "composer request sends proof: 1 when smd_maik_proof is ON");
   await sleep(300);
   const sawStream = await ev(`clearInterval(window.__obs); window.__sawStreaming`);
   ok(sawStream === true, "answer streamed progressively before proof attached");
@@ -381,6 +383,8 @@ try {
   ok(await until(`!!document.querySelector('#maikBody .maik-b.ai details.maik-src')`, 15000), "with ?maikproof=0, classic <details class='maik-src'> renders instead");
   const offDom = await ev(`({ proofCites: document.querySelectorAll('.maik-proof-cite').length, unsup: document.querySelectorAll('.maik-unsup').length, triggers: document.querySelectorAll('[data-proof-open]').length, secs: document.querySelectorAll('.maik-sec').length, grades: document.querySelectorAll('.maik-proof-grade').length, proofFus: document.querySelectorAll('.maik-proof-fu').length, rawLeak: (document.getElementById('maikBody')?.textContent || '').includes('@@FOLLOWUP') })`);
   ok(offDom.proofCites === 0 && offDom.unsup === 0 && offDom.triggers === 0 && offDom.secs === 0 && offDom.grades === 0 && offDom.proofFus === 0 && !offDom.rawLeak, "with ?maikproof=0, zero proof UI elements, section cards, or Phase 3 chips render (and no @@FOLLOWUP leak)");
+  const lastReq = explainRequests[explainRequests.length - 1];
+  ok(lastReq && lastReq.proof === undefined, "with ?maikproof=0, composer request omits proof: 1");
 } catch (e) {
   console.log("❌ harness error:", e && e.stack || e);
   failures++;

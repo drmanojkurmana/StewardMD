@@ -36,7 +36,10 @@
 // model named there is ignored, see envModel in _ai_usage.js).
 import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, needsNative } from "../../_runware.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
-import { buildSentenceProof } from "../../_maik_proof.js";
+import { buildSentenceProof, stripFollowups } from "../../_maik_proof.js";
+import FreeCheck from "../../../kb/ai/maik-freecheck.js";
+import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
+if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
 
 const DEV_HOST = "https://generativelanguage.googleapis.com/v1beta/models";
 const MODEL_DEFAULT = MODEL_HARD_DEFAULT;
@@ -529,18 +532,12 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     if (lim && lim.hm) _tm.hm = lim.hm;
     if (lim && lim.pm) _tm.pm = lim.pm;   // pre-Gemini sub-stages, so the remaining 400ms is attributable too
     if (reason) _tm.endedBy = reason;
-    const doneEv = reason ? { done: true, stalled: true, _t: _tm } : { done: true, _t: _tm };
-    if (!reason && lim && lim.buildProof && full) {
-      try {
-        const pr = lim.buildProof(full);
-        if (pr && pr.sentences) {
-          doneEv.sentences = pr.sentences;
-          doneEv.proofSources = pr.sources;
-          if (pr.followups && pr.followups.length) doneEv.followups = pr.followups;
-        }
-      } catch (e) {}
+    let _extraDone = null;
+    if (!reason && lim && typeof lim.onBeforeDone === "function") {
+      try { _extraDone = lim.onBeforeDone(full); } catch (e) {}
     }
-    try { controller.enqueue(enc.encode("data: " + JSON.stringify(doneEv) + "\n\n")); } catch (e) {}
+    const _doneEvt = Object.assign(reason ? { done: true, stalled: true, _t: _tm } : { done: true, _t: _tm }, (_extraDone && typeof _extraDone === "object") ? _extraDone : {});
+    try { controller.enqueue(enc.encode("data: " + JSON.stringify(_doneEvt) + "\n\n")); } catch (e) {}
     try { controller.close(); } catch (e) {}
     try { if (onText) onText(full, usage); } catch (e) {}
   }
@@ -707,7 +704,7 @@ const RAG_SYS =
   "### Additional differentials\n### Missing investigations\n### Teaching points\n### Alternative interpretations\n" +
   "(Add '### Culture-directed antibiotic considerations' ONLY when culture/sensitivity data is provided.) " +
   "Keep each section to 1–4 short bullets unless a LENGTH instruction below asks for more. Cite sources inline (their [n], or the treatment tier). Prefer the treatment resolution's dosing when present; where it names a drug without a dose and a dose is clinically pivotal, you may state the standard adult reference dose labelled '(standard reference — verify locally)'. Do not fabricate figures you are unsure of. Never use patient identifiers. " +
-  "End with exactly: 'Decision-support only — the StewardMD rule engine owns the diagnosis; verify clinically.' Then on the very last line, add @@FOLLOWUP: q1 | q2 | q3@@ with 3 short follow-up questions advancing this case.";
+  "End with exactly: 'Decision-support only — the StewardMD rule engine owns the diagnosis; verify clinically.'";
 
 // General-knowledge system prompt (gold122): used when NO deterministic diagnosis
 // has been computed (empty differential) — the clinician is asking a general named-
@@ -757,7 +754,7 @@ const KNOWLEDGE_SYS =
   "  ### Steps (actionable treatment/monitoring steps with standard dose/route/duration)\n" +
   "  ### Do not (contraindications, dangerous pitfalls, interactions to avoid)\n" +
   "- SOURCE CONFLICTS: when two official sources disagree (e.g. NVBDCP vs ICMR), name both explicitly and state which applies where.\n" +
-  "ENDING, in this order: when it helps, ONE natural follow-up offer as a single line (e.g. 'Want the pregnancy-safe options or the paediatric dose?'), only for something you have NOT already offered and can deliver; then on clinical answers, @@FOLLOWUP: q1 | q2 | q3@@ with 3 short follow-up questions advancing THIS case; then, as the very LAST line with NOTHING after it, @@REFINE: factor one | factor two | factor three | factor four@@ with 3-6 SHORT patient-context factors specific to THIS question that would MATERIALLY change the answer (e.g. 'mechanically ventilated / on ECMO', 'significant renal impairment', 'prolonged QTc', 'prior mold-active azole exposure', 'pregnant', 'haemodynamically unstable'). Omit both markers for casual chat or purely factual lookups; never explain them.\n" +
+  "ENDING, in this order: when it helps, ONE natural follow-up offer as a single line (e.g. 'Want the pregnancy-safe options or the paediatric dose?'), only for something you have NOT already offered and can deliver; then, as the very LAST line with NOTHING after it, the refinement line in EXACTLY this format: @@REFINE: factor one | factor two | factor three | factor four@@ with 3-6 SHORT patient-context factors specific to THIS question that would MATERIALLY change the answer (e.g. 'mechanically ventilated / on ECMO', 'significant renal impairment', 'prolonged QTc', 'prior mold-active azole exposure', 'pregnant', 'haemodynamically unstable'). Omit it ONLY for a purely factual lookup. Never explain or introduce it; the app turns it into tappable chips.\n" +
   "SAFETY & HONESTY (non-negotiable):\n" +
   "1. Answer ONLY what was asked, as a colleague who simply knows. NEVER mention your notes or where an answer came from (no 'the provided text/passage/context/sources', 'based on the information provided', 'this is not relevant', 'no specific question was posed'), nor any knowledge base, retrieval, AI provider, model or other internal detail. Do not tack on a long disclaimer (the UI already shows one).\n" +
   "2. Always finish: complete every thought and sentence; never trail off mid-answer.\n" +
@@ -877,12 +874,7 @@ export function clipQ(s, n) {
   return s.slice(0, head) + "\n... [question shortened] ...\n" + s.slice(s.length - tail);
 }
 
-// Phase 2 (deep) — cross-encoder re-rank of the retrieved chunks with the Workers AI reranker
-// (@cf/baai/bge-reranker-base). This is a genuine relevance model (not keyword overlap): it scores
-// each chunk against the clinician's question so the most decision-relevant evidence leads the prompt
-// and survives token clipping — the retrieval-quality core of DrOracle-grade answers. FAIL-SAFE: any
-// error, missing binding, or unexpected response shape falls back to the deterministic lexical rank,
-// so a model hiccup can never break or reorder-away a live answer.
+// Deterministic, zero-cost lexical ranker for retrieved chunks (no Workers AI call).
 function lexicalRank(question, arr) {
   const qSet = new Set(String(question || "").toLowerCase().match(/[a-z0-9]{4,}/g) || []);
   return (arr || []).map((c, i) => {
@@ -891,67 +883,19 @@ function lexicalRank(question, arr) {
     return { c, s, i };
   }).sort((a, b) => (b.s - a.s) || (a.i - b.i)).map((x) => x.c);
 }
-async function rerankRetrieved(env, question, chunks) {
-  const arr = chunks || [];
-  if (!env || !env.AI || arr.length < 2 || !question) return lexicalRank(question, arr);
-  try {
-    const contexts = arr.map((c) => ({ text: clip((c.text || "") + " " + (c.diseaseId || ""), 500) }));
-    const r = await env.AI.run("@cf/baai/bge-reranker-base", { query: String(question).slice(0, 500), contexts });
-    const resp = r && (Array.isArray(r) ? r : (r.response || r.result || r.data));
-    if (Array.isArray(resp) && resp.length) {
-      const ordered = resp
-        .filter((x) => x && typeof x.id === "number" && x.id >= 0 && x.id < arr.length)
-        .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
-        .map((x) => arr[x.id]);
-      if (ordered.length) { arr.forEach((c) => { if (ordered.indexOf(c) < 0) ordered.push(c); }); return ordered; }  // append any top_k-dropped chunks
-    }
-  } catch (e) { /* fall through to lexical */ }
-  return lexicalRank(question, arr);
-}
 
-// Phase 3 (deep) — embeddings-based grounding verification. Splits the drafted answer into
-// checkable claim sentences (those carrying a dose/number/threshold/guideline word), embeds them and
-// the retrieved source chunks with Workers AI (bge), and flags any claim whose best cosine similarity
-// to ANY source falls below a threshold — i.e. an assertion the provided evidence doesn't support.
-// Double-gated (env.MAIK_VERIFY + client opt-in) and FAIL-SAFE ({checked:false} on any error), so it
-// is inert in production until deliberately enabled and measured. Never alters the answer text.
-const EMBED_MODEL_V = "@cf/baai/bge-base-en-v1.5";
-function cosine(a, b) { let d = 0, na = 0, nb = 0; const n = Math.min(a.length, b.length); for (let i = 0; i < n; i++) { d += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; } return (na && nb) ? d / (Math.sqrt(na) * Math.sqrt(nb)) : 0; }
-function stripForVerify(md) {
-  return String(md || "")
-    .replace(/@@\s*FOLLOWUP:[\s\S]*?(?:@@|$)/gi, "") // drop follow-up suggestions
-    .replace(/@@REFINE:[\s\S]*$/i, "")            // drop the refine directive
-    .replace(/```[\s\S]*?```/g, "")               // code fences
-    .replace(/^\s*\|.*\|\s*$/gm, "")              // markdown table rows
-    .replace(/^\s*#{1,6}\s+.*$/gm, "")            // headings
-    .replace(/\[[0-9,\s]+\]/g, "")                // [n] citation markers
-    .replace(/[*_>`]/g, "");
-}
-function claimSentences(md) {
-  const clean = stripForVerify(md);
-  const sents = clean.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter((s) => s.length >= 30);
-  // only verify sentences that carry a specific, checkable claim (reduces false flags on generic prose)
-  return sents.filter((s) => /\d|\bmg\b|\bmcg\b|\bml\b|%|first[- ]?line|contraindicat|\bdose|\bunits?\b|mmol|mg\/kg|\bmap\b|lactate/i.test(s)).slice(0, 12);
-}
-async function verifyGrounding(env, text, pkg) {
-  if (!env || !env.AI || !text) return { checked: false };
+// Zero-cost deterministic grounding check (owner decision 2026-12-09). Extracts numbers with units,
+// drug doses, and drug names from the answer and verifies each against the retrieved source text or
+// StewardMD's own drug and dose data. Never blocks or alters the answer text.
+function freeCheckAnswer(text, pkg, opts) {
   try {
-    const sources = [];
-    ((pkg && pkg.grounding) || []).forEach((g) => (g.knowledge || []).forEach((k) => { if (k && k.text) sources.push(clip(k.text, 400)); }));
-    ((pkg && pkg.retrieved) || []).forEach((c) => { if (c && c.text) sources.push(clip(c.text, 400)); });
-    if (pkg && pkg.treatment && pkg.treatment.default) { const d = pkg.treatment.default; if (d.line) sources.push(clip(d.line, 300)); (d.dosing || []).forEach((x) => sources.push(clip((x.drug || "") + " " + (x.dose || "") + " " + (x.route || "") + " " + (x.freq || ""), 140))); }
-    const sents = claimSentences(text);
-    const uniqSrc = Array.from(new Set(sources)).slice(0, 20);
-    if (!sents.length || !uniqSrc.length) return { checked: true, flagged: [], total: sents.length };
-    const emb = await env.AI.run(EMBED_MODEL_V, { text: sents.concat(uniqSrc) });
-    const vecs = emb && emb.data;
-    if (!Array.isArray(vecs) || vecs.length !== sents.length + uniqSrc.length) return { checked: false };
-    const sVecs = vecs.slice(0, sents.length), srcVecs = vecs.slice(sents.length);
-    const TH = Number(env.MAIK_VERIFY_THRESHOLD) || 0.42;
-    const flagged = [];
-    sents.forEach((s, i) => { let best = 0; for (const sv of srcVecs) { const c = cosine(sVecs[i], sv); if (c > best) best = c; } if (best < TH) flagged.push({ text: s.slice(0, 160), score: Math.round(best * 100) / 100 }); });
-    return { checked: true, flagged, total: sents.length, threshold: TH };
-  } catch (e) { return { checked: false }; }
+    if (!text || !FreeCheck || !FreeCheck.checkGrounding) return { checked: false, unsupported: [], flagged: [] };
+    const sources = FreeCheck.extractPackageSources ? FreeCheck.extractPackageSources(pkg) : [];
+    if (!sources.length && !(opts && opts.allowEmptySources)) return { checked: true, unsupported: [], flagged: [] };
+    return FreeCheck.checkGrounding(String(text), sources);
+  } catch (e) {
+    return { checked: false, unsupported: [], flagged: [] };
+  }
 }
 
 /* Sections + budget (T35). The prompt used to be one list head-cut at MAX_IN_CHARS, with history
@@ -1046,8 +990,7 @@ export function renderGroundedPrompt(pkg, maxChars) {
     if (emitted.length) { L.push("• " + g.name + " (" + g.diseaseId + "):"); emitted.forEach((e) => L.push(e)); }
   });
   if ((pkg.retrieved || []).length) {
-    // Chunks arrive already re-ranked by rerankRetrieved() (cross-encoder, lexical fallback) in the
-    // explain handler, so emit in the given order — most decision-relevant evidence first.
+    // Chunks arrive already re-ranked by lexicalRank() in the explain handler, so emit in the given order.
     var _rlines = (pkg.retrieved || []).filter((c) => _fresh(c.text)).slice(0, 5).map((c) => "   [" + c.section + "] " + c.diseaseId + ": " + clip(c.text, 240) + (c.source && c.source.ref ? " (" + c.source.ref + ")" : ""));
     if (_rlines.length) { L.push("\nMore notes (most relevant first):"); _rlines.forEach((e) => L.push(e)); }
   }
@@ -1709,7 +1652,7 @@ export async function onRequest(context) {
     });
   }
   // prep-qgen calls Anthropic, not Gemini: it answers its own "not-configured" (functions/_prep-qgen.js qgenConfig).
-  if (!enabled && seg !== "prep-qgen") return json({ error: "ai-disabled", enabled: false }, 200);  // client falls back to rule-based
+  if (!enabled && seg !== "prep-qgen" && seg !== "verify") return json({ error: "ai-disabled", enabled: false }, 200);  // client falls back to rule-based
 
   // Related figures under a MaiK answer (owner, 2026-09-18): a SEARCH step, not a model call.
   // TinyFish finds trusted pages for the topic, functions/_figures.js picks the figure each page is
@@ -1907,6 +1850,7 @@ export async function onRequest(context) {
         _at("cfg");
         const wantStream = (new URL(request.url).searchParams.get("stream") === "1") && (((request.headers.get("Accept")) || "").indexOf("text/event-stream") >= 0);
         const proofOn = String((env && env.MAIK_PROOF) || "") !== "0";
+        const wantFollowups = proofOn && !isTutor && !!(body && body.proof === 1) && !(body && body.tier === 2);
         const liveStream = ["1", "true", "on", "yes"].indexOf(String(env.MAIK_LIVE_STREAM || "").toLowerCase()) >= 0
           || new URL(request.url).searchParams.get("livestream") === "1";
         // ── Answer cache (flag MAIK_ANSWER_CACHE, default OFF) ──────────────────────────────────────
@@ -1941,15 +1885,20 @@ export async function onRequest(context) {
         let _ckey = null, _hitP = null;
         if (_cacheEligible) {
           try {
-            _ckey = await answerCacheKey(sha256hex, env, { question: pkg.question, depth: body && body.depth, audience: pkg.audience, model: modelId(env), version: _mcfg.cacheVersion, tier: _tier, kb: kbFingerprint(pkg), doctor: pkg.doctor });
+            _ckey = await answerCacheKey(sha256hex, env, { question: pkg.question, depth: body && body.depth, audience: pkg.audience, model: modelId(env), version: _mcfg.cacheVersion, tier: _tier, kb: kbFingerprint(pkg), doctor: pkg.doctor, proof: wantFollowups ? 1 : 0 });
             if (_ckey && !(body && body.regen)) _hitP = getCachedAnswer(usageKv(env), _ckey).catch(() => null);
           } catch (e) { _ckey = null; }
         }
-        /* The answer-cache read runs alongside the gate and BEFORE the re-rank (T15): a hit returns
-         * without ever calling Workers AI. With a cache read pending, the re-rank starts only after a
-         * miss; otherwise it still overlaps the gate as before. */
-        const _wantRerank = !!(pkg.retrieved && pkg.retrieved.length > 1 && !isTutor);
-        let _rerankP = (_wantRerank && !_hitP) ? rerankRetrieved(env, pkg.question, pkg.retrieved).catch(() => null) : null;
+        const _freeCheckOn = String(env.MAIK_FREECHECK || "") !== "0";
+        function buildExplainExtras(ansText) {
+          const fc = _freeCheckOn ? freeCheckAnswer(ansText, pkg) : null;
+          const unsupported = (fc && fc.checked) ? fc.unsupported : [];
+          const pr = (proofOn && ansText) ? buildSentenceProof(ansText, pkg) : null;
+          const proofFields = pr ? Object.assign({ sentences: pr.sentences, proofSources: pr.sources }, (wantFollowups && pr.followups && pr.followups.length) ? { followups: pr.followups } : {}) : {};
+          const sseExtra = Object.assign({}, unsupported.length ? { unsupported } : {}, proofFields);
+          const jsonExtra = Object.assign({ unsupported }, proofFields);
+          return { sseExtra, jsonExtra };
+        }
         /* BOUND THE GATE (2026-08-24). Measured on production: Gemini's first token is 2.0-4.2s, but
          * the clinician waited up to 7.7s — because the quota gate's KV reads have a long tail (p95
          * seen at several seconds, p50 ~400ms). That tail is dead time before Gemini is even called.
@@ -1975,42 +1924,18 @@ export async function onRequest(context) {
           if (_hit && _hit.text) {
             _later(recordUsage(gate, { inTok: 0, outTok: 0, status: "cache" }));   // metered, never counted as a question (T36)
             const _cc = []; (pkg.grounding || []).forEach((g) => (g.provenance || []).forEach((p) => { if (p && _cc.indexOf(p) < 0) _cc.push(p); }));
-            const _ht = scrubMetaTalk(_hit.text);   // answers cached before 2026-09-26 may still talk about "the provided text"
-            const _proofHit = proofOn ? buildSentenceProof(_ht, pkg) : null;
-            const _hitExtra = _proofHit ? Object.assign({ sentences: _proofHit.sentences, proofSources: _proofHit.sources }, (_proofHit.followups && _proofHit.followups.length) ? { followups: _proofHit.followups } : {}) : null;
-            if (wantStream) return withCors(request, streamTextAsSSE(_ht, null, _hitExtra));
-            return json(Object.assign({ text: _ht, mode: "grounded", citations: _cc, cached: true }, _hitExtra || {}));
+            const _htRaw = scrubMetaTalk(_hit.text);   // answers cached before 2026-09-26 may still talk about "the provided text"
+            const _ht = wantFollowups ? _htRaw : stripFollowups(_htRaw);
+            const _hitEx = buildExplainExtras(_ht);
+            if (wantStream) return withCors(request, streamTextAsSSE(_ht, null, Object.keys(_hitEx.sseExtra).length ? _hitEx.sseExtra : null));
+            return json(Object.assign({ text: _ht, mode: "grounded", citations: _cc, cached: true }, _hitEx.jsonExtra));
           }
-          if (_wantRerank) _rerankP = rerankRetrieved(env, pkg.question, pkg.retrieved).catch(() => null);   // miss: now the re-rank
           _at("cache");
         }
-        // Phase 2 (deep) — cross-encoder re-rank the retrieved evidence before building the prompt.
-        // SKIP for the CliniX tutor: rerankRetrieved() is a real extra network round-trip to a
-        // separate Workers AI model (@cf/baai/bge-reranker-base), paid SEQUENTIALLY before the
-        // actual answer generation even starts. Worth it for a clinician's deep multi-source
-        // differential grounding; wasted latency for a 2-5 sentence answer to a student's lesson
-        // question (TUTOR_SYS's own instruction). lexicalRank is the same fallback this function
-        // already uses when Workers AI is unavailable - free, synchronous, in-memory - so tutor
-        // answers still get a sensible (keyword-overlap) evidence order, just without the round trip.
-        // _didRerank records whether the Workers AI ROUND TRIP actually happened, which is the thing
-        // the ?diag=1 latency breakdown needs to attribute - a tutor call skips it.
-        const _didRerank = !!_rerankP;
+        // Deterministic, zero-cost lexical re-rank of retrieved evidence before building the prompt.
+        const _didRerank = false;
         try {
-          if (isTutor && pkg.retrieved && pkg.retrieved.length > 1) pkg.retrieved = lexicalRank(pkg.question, pkg.retrieved);
-          // BOUND THE RE-RANK too (2026-08-24). Same finding as the gate: p95 was ~3.5s of dead time
-          // before Gemini is called. Timing out is already a supported outcome — null simply keeps the
-          // original evidence order, which is what a failed re-rank has always done — so a slow
-          // cross-encoder costs the budget and nothing else. Evidence is never dropped, only unsorted.
-          else if (_rerankP) {
-            const RERANK_MS = 900;
-            let _rt = null;
-            const _r = await Promise.race([
-              _rerankP.then((v) => { if (_rt) clearTimeout(_rt); return v; }),
-              new Promise((res) => { _rt = setTimeout(() => { _mark.rerankSlow = true; res(null); }, RERANK_MS); })
-            ]);
-            if (_rt) clearTimeout(_rt);
-            if (_r) pkg.retrieved = _r;   // null => keep the original order
-          }
+          if (pkg.retrieved && pkg.retrieved.length > 1) pkg.retrieved = lexicalRank(pkg.question, pkg.retrieved);
         } catch (e) {}
         _at("rerank");
         // ── StewardMD Connect Track D (flag smd_connect_maik, default OFF) ─────────────────────────
@@ -2055,6 +1980,7 @@ export async function onRequest(context) {
           // client sends body.tier, so the default single-call behaviour is byte-identical.
           if (body && body.tier === 1) sysA = sysA.replace(TWO_TIER_RULE, "") + "\n\nOUTPUT MODE — BOTTOM LINE ONLY: keep the Assumed line and clinical sections (Danger signs if real, Answer, Check first, Steps, Do not) concise — direct answer plus all safety-critical red flags, contraindications, urgent actions and key cautions. Do NOT write @@MORE@@ or long tier-2 rationale; a follow-up requests full depth.";
           else if (body && body.tier === 2) sysA = sysA + "\n\nOUTPUT MODE — DETAIL ONLY: the clinician already has your concise bottom line" + (body.priorLead ? (" (\"" + String(body.priorLead).slice(0, 400).replace(/"/g, "'") + "\")") : "") + ". Now give ONLY the tier-2 depth for THIS question (overrides the TWO-TIER instruction above): rationale, investigations, full dose/route/duration, evidence and named guidelines, the differential table, the 'In India' note, and nuance, each only where it bears on the question. Expand on the question; do not switch to a generic topic outline. Do NOT repeat the bottom line, do NOT restate the question, and start directly with new content. Do NOT write @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@.";
+          if (wantFollowups) sysA += "\n\nFOLLOW-UP CHIPS: on clinical answers (not casual chat), include @@FOLLOWUP: q1 | q2 | q3@@ before @@REFINE:@@ (or at the very end) with 3 short follow-up questions advancing THIS case.";
         } catch (e) {}
         // Cite-or-abstain safety directive (toggle in AI Control Center / MAIK_ABSTAIN). Never fabricate.
         try {
@@ -2094,7 +2020,10 @@ export async function onRequest(context) {
             // Populate the answer cache from the STREAM path too. waitUntil, because the response has
             // already been handed to the client by the time the last token lands (same pattern as the
             // router cache write below, which is why that one has always worked and this one did not).
-            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: full }, env)); } catch (e) {} } }, _tUp, { filter: metaTalkStream(), idleMs: streamIdleMs(env), totalMs: streamTotalMs(env), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : modelId(env), preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm, pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms }, buildProof: proofOn ? (fullText) => buildSentenceProof(fullText, pkg) : null }));
+            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: wantFollowups ? full : stripFollowups(full) }, env)); } catch (e) {} } }, _tUp, { filter: metaTalkStream({ stripFollowup: !wantFollowups }), idleMs: streamIdleMs(env), totalMs: streamTotalMs(env), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : modelId(env), preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm, pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms }, onBeforeDone: function (full) {
+              const ex = buildExplainExtras(wantFollowups ? full : stripFollowups(full)).sseExtra;
+              return Object.keys(ex).length ? ex : null;
+            } }));
         }
         let text;
         // Non-stream path (native, or a stream that failed to open): use the SAME full system prompt +
@@ -2143,16 +2072,16 @@ export async function onRequest(context) {
         // Know more must not restate the bottom line the clinician has just read.
         if (_tier === 2 && body && body.priorLead) text = dropRepeatedLead(text, String(body.priorLead).slice(0, 4000));
         text = scrubMetaTalk(text);   // never "the passage you sent is irrelevant" (2026-09-26); before the cache write
+        if (!wantFollowups) text = stripFollowups(text);
         _later(recordUsage(gate, { ...tokens(nsSys.length + grounded.length, text), status: text ? "success" : "failed", noCount: _tier === 2 }));
         if (text) _countQuestion();
         if (_ckey && text) _later(putCachedAnswer(usageKv(env), _ckey, { text: text }, env));   // store for the next identical question
-        const _proof = (proofOn && text) ? buildSentenceProof(text, pkg) : null;
-        const _proofFields = _proof ? Object.assign({ sentences: _proof.sentences, proofSources: _proof.sources }, (_proof.followups && _proof.followups.length) ? { followups: _proof.followups } : {}) : {};
+        const _ex = buildExplainExtras(text);
         // Client asked for a stream: hand the reliable whole-answer back over the SSE channel it's
         // already listening on (one delta + done). Renders immediately — no empty stream, no hang.
         if (wantStream) {
           _at("gen");
-          const _sseExtra = Object.assign({}, _cutShort ? { cutShort: true } : {}, _proofFields);
+          const _sseExtra = Object.assign({}, _cutShort ? { cutShort: true } : {}, _ex.sseExtra);
           return withCors(request, streamTextAsSSE(text, _wantDiag ? {
             ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
             model: (_gm && _gm.model) || modelId(env),
@@ -2171,9 +2100,9 @@ export async function onRequest(context) {
           const _diag = { ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
             cap: nsCap, chars: (text || "").length, model: (_gm && _gm.model) || modelId(env), finishReason: (_gm && _gm.finishReason) || "",
             promptTok: u.promptTokenCount || 0, thoughtsTok: u.thoughtsTokenCount || 0, candTok: u.candidatesTokenCount || 0, totalTok: u.totalTokenCount || 0 };
-          return json(Object.assign({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined, _diag: _diag }, _proofFields));
+          return json(Object.assign({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined, _diag: _diag }, _ex.jsonExtra));
         }
-        return json(Object.assign({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined }, _proofFields));
+        return json(Object.assign({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined }, _ex.jsonExtra));
       }
       // Legacy fallback: plain engine summary string (backward compatible).
       const summary = String(body.summary || "").slice(0, MAX_IN_CHARS);
@@ -2186,13 +2115,10 @@ export async function onRequest(context) {
       return json({ text: text, mode: "summary" });
     }
     if (seg === "verify") {
-      // Phase 3 (deep) — embeddings grounding check. Double-gated: server env.MAIK_VERIFY must be on
-      // (client also opt-in). Inert + zero-cost when disabled. Never blocks or alters an answer; the
-      // client calls it after rendering and may surface a subtle advisory on flagged claims.
-      const on = ["1", "true", "on", "yes"].indexOf(String(env.MAIK_VERIFY || "").toLowerCase()) >= 0;
-      if (!on) return json({ checked: false, disabled: true });
+      // Zero-cost pure-JS grounding check (ships ON by default; MAIK_VERIFY="0" or MAIK_FREECHECK="0" disables).
+      if (String(env.MAIK_VERIFY || "") === "0" || String(env.MAIK_FREECHECK || "") === "0") return json({ checked: false, disabled: true });
       const vpkg = body.package || body || {};
-      const v = await verifyGrounding(env, String(body.text || "").slice(0, 8000), vpkg);
+      const v = freeCheckAnswer(String(body.text || "").slice(0, 16000), vpkg, { allowEmptySources: true });
       return json(v);
     }
     if (seg === "refine" || seg === "route") {

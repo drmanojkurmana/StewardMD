@@ -1,20 +1,21 @@
 /* functions/_maik_proof.js — free lexical sentence-level source attribution for MaiK.
  *
- * Reuses kb/ai/maik-grounding.js (facts, normalization, drug+dose pairing) and
- * lexicalRank-style token overlap — zero paid model calls, zero network calls.
+ * Reuses kb/ai/maik-freecheck.js (drug/dose extraction, unit normalization, StewardMD drug lexicon)
+ * and kb/ai/maik-grounding.js (clinical term stemming) — zero paid model calls, zero network calls.
  * Produces:
  *   sentences: [{ text, sources: [id], supported: bool }]
  *   sources:   [{ id, title, passages: [{ text, section, ref, page }] }]
  */
+import FreeCheck from "../kb/ai/maik-freecheck.js";
+import FreeCheckData from "../kb/ai/maik-freecheck-data.js";
 import MaiKGround from "../kb/ai/maik-grounding.js";
+
+if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
+const PROOF_APP_INDEX = (FreeCheck && FreeCheck.buildAppIndex) ? FreeCheck.buildAppIndex(FreeCheckData) : { lex: null };
 
 const MAIK_NAMED_SRC = /\b(idsa|ats|kdigo|ada|aha|acc|esc|surviving sepsis|gold|gina|who|baveno|aasld|ncs|acr|eular|icmr|amrsn|sanford|aao|heds|nice|uspstf|kdoqi|pocket book|ppp|cdc|ecil|niv|nccn)\b/i;
 const CITE_RE = /\[\s*\d+(?:\s*[,;&]\s*\d+)*\s*\]/g;
 const FOLLOWUP_LINE_RE = /@@\s*FOLLOWUP:\s*([\s\S]*?)(?:@@|$)/gi;
-const DOSE_FAM = { mass: 1, "mg/kg": 1, "mcg/kg": 1, iu: 1, units: 1, unit: 1, u: 1 };
-const EXTRA_DRUG_RE = /\b(?:[a-z]{4,}(?:quine|mab|nib|parin|statin)|artemether|lumefantrine|artesunate|mefloquine|aspirin|warfarin|heparin|insulin|digoxin|lithium|phenytoin|carbamazepine|valproate|metformin|furosemide|spironolactone|mannitol|paracetamol|acetaminophen|ibuprofen|morphine|fentanyl|propofol|ketamine|epinephrine|adrenaline|noradrenaline|norepinephrine|dopamine|dobutamine|atropine|amiodarone|adenosine|naloxone|flumazenil|magnesium|potassium)\b/gi;
-const CLAUSE_SEP_RE = /[,;]|\b(?:and|or|vs|versus|while|whereas)\b/i;
-const PAIR_WINDOW = 90;
 
 const LEX_STOP = new Set([
   "about", "above", "after", "again", "against", "also", "among", "another", "before", "being",
@@ -248,88 +249,110 @@ function rawLexTokens(text) {
   return set;
 }
 
-function enrichFacts(text) {
-  const f = MaiKGround.facts(text);
-  const existing = new Set(f.drugs.map((d) => d.pos));
-  let m;
-  EXTRA_DRUG_RE.lastIndex = 0;
-  while ((m = EXTRA_DRUG_RE.exec(f.t)) !== null) {
-    if (!existing.has(m.index)) {
-      f.drugs.push({ name: m[0], pos: m.index, end: m.index + m[0].length });
-      existing.add(m.index);
+function addDrugForms(set, canon) {
+  if (!canon) return;
+  set.add(canon);
+  if (canon.indexOf(" + ") >= 0) {
+    canon.split(" + ").forEach((p) => { if (p) set.add(p); });
+  }
+  if (canon.indexOf("-") >= 0) {
+    canon.split("-").forEach((p) => { if (p.length >= 4) set.add(p); });
+  }
+}
+
+function fcFamMatch(a, b) {
+  if (a === b) return true;
+  return (a === "mass/kg/dose" && b === "mass/kg") || (a === "mass/kg" && b === "mass/kg/dose");
+}
+
+function fcItemMatchesList(item, passItems) {
+  if (!item || !passItems || !passItems.length) return false;
+  for (let i = 0; i < passItems.length; i++) {
+    const p = passItems[i];
+    if (item.kind === "single") {
+      if (p.kind === "single" && fcFamMatch(item.fam, p.fam) && item.v === p.v) return true;
+      if (p.kind === "range" && fcFamMatch(item.fam, p.fam) && item.v >= p.lo && item.v <= p.hi) return true;
+      if (item.daily && p.daily && fcFamMatch(item.daily.fam, p.daily.fam) && item.daily.v === p.daily.v) return true;
+      if (item.daily && p.kind === "single" && fcFamMatch(item.daily.fam, p.fam) && item.daily.v === p.v) return true;
+    } else if (item.kind === "range") {
+      if (p.kind === "range" && fcFamMatch(item.fam, p.fam) && item.lo >= p.lo && item.hi <= p.hi) return true;
+      if (item.daily && p.daily && fcFamMatch(item.daily.fam, p.daily.fam) && item.daily.lo >= p.daily.lo && item.daily.hi <= p.daily.hi) return true;
+    } else if (item.kind === "combo") {
+      if (p.kind === "combo" && fcFamMatch(item.fam, p.fam) && item.c1 === p.c1 && item.c2 === p.c2) return true;
     }
   }
-  return f;
+  return false;
 }
 
-function nearestDrug(F, n) {
-  let best = null, bd = Infinity;
-  const text = F.t || "";
-  for (let i = 0; i < F.drugs.length; i++) {
-    const d = F.drugs[i], dEnd = d.end != null ? d.end : d.pos + d.name.length;
-    let gap = d.pos <= n.pos ? n.pos - dEnd : d.pos - (n.pos + n.raw.length);
-    if (gap < 0) gap = 0;
-    const lo = Math.min(dEnd, n.pos + n.raw.length);
-    const hi = Math.max(d.pos, n.pos);
-    if (hi > lo && CLAUSE_SEP_RE.test(text.slice(lo, hi))) gap += 100;
-    if (gap < bd) { bd = gap; best = d; }
+function compileFactEntry(text) {
+  const fc = FreeCheck.extractFacts(text, PROOF_APP_INDEX.lex);
+  const gf = MaiKGround.facts(text);
+  const drugs = new Set();
+  const byDrug = new Map();
+  const unattached = [];
+  for (let i = 0; i < fc.drugs.length; i++) {
+    addDrugForms(drugs, fc.drugs[i].canon);
   }
-  return best;
-}
-
-function owns(P, d, n) {
-  if (Math.abs(n.pos - d.pos) > PAIR_WINDOW) return false;
-  const near = nearestDrug(P, n);
-  return !!near && near.name === d.name;
-}
-
-function drugDoseCheck(sf, pf) {
-  const sDrugs = new Set(sf.drugs.map((d) => d.name));
-  const pDrugs = new Set(pf.drugs.map((d) => d.name));
-  const matchedDrugs = [];
-  sDrugs.forEach((d) => { if (pDrugs.has(d)) matchedDrugs.push(d); });
-
-  let conflict = false;
-  let hasUnmatchedDrugDose = false;
-  if (sDrugs.size > 0) {
-    for (let j = 0; j < sf.nums.length; j++) {
-      const n = sf.nums[j];
-      if (!DOSE_FAM[n.fam]) continue;
-      const owner = nearestDrug(sf, n);
-      if (!owner || !pDrugs.has(owner.name)) continue;
-      // Check if passage has same drug with matching or conflicting dose
-      let matchedPair = false;
-      let conflictPair = false;
-      for (let i = 0; i < pf.drugs.length; i++) {
-        if (pf.drugs[i].name !== owner.name) continue;
-        for (let k = 0; k < pf.nums.length; k++) {
-          const pn = pf.nums[k];
-          if (!owns(pf, pf.drugs[i], pn)) continue;
-          if (pn.key === n.key) matchedPair = true;
-          else if (pn.fam === n.fam) conflictPair = true;
-        }
-      }
-      if (conflictPair && !matchedPair) conflict = true;
-      else if (!matchedPair) hasUnmatchedDrugDose = true;
+  for (let i = 0; i < fc.items.length; i++) {
+    const it = fc.items[i];
+    if (it.drug) {
+      if (!byDrug.has(it.drug)) byDrug.set(it.drug, []);
+      byDrug.get(it.drug).push(it);
+    } else {
+      unattached.push(it);
     }
   }
-  return { sDrugs, pDrugs, matchedDrugs, conflict, hasUnmatchedDrugDose };
+  return {
+    text,
+    fc,
+    drugs,
+    byDrug,
+    unattached,
+    terms: gf.terms,
+    freq: gf.freq,
+    lex: rawLexTokens(text)
+  };
+}
+
+function passItemsForDrug(passEntry, drugCanon) {
+  const out = [];
+  const direct = passEntry.byDrug.get(drugCanon);
+  if (direct) out.push(...direct);
+  if (drugCanon.indexOf(" + ") >= 0) {
+    drugCanon.split(" + ").forEach((p) => {
+      const sub = passEntry.byDrug.get(p);
+      if (sub) out.push(...sub);
+    });
+  }
+  if (passEntry.unattached.length) out.push(...passEntry.unattached);
+  return out;
 }
 
 export function passageSupportsSentence(sentEntry, passEntry) {
-  const sf = sentEntry.f;
-  const pf = passEntry.f;
-  const dd = drugDoseCheck(sf, pf);
-  if (dd.conflict) return false;
+  const matchedDrugs = [];
+  sentEntry.drugs.forEach((d) => { if (passEntry.drugs.has(d)) matchedDrugs.push(d); });
 
   // If sentence explicitly names drugs, require at least one named drug in the passage,
-  // and do not claim support if the sentence attaches a dose for a matched drug that isn't in the passage.
-  if (dd.sDrugs.size > 0 && (dd.matchedDrugs.length === 0 || dd.hasUnmatchedDrugDose)) {
-    return false;
+  // and reject if any dose attached to a matched drug is missing or conflicts in this passage.
+  if (sentEntry.drugs.size > 0) {
+    if (matchedDrugs.length === 0) return false;
+    const matchedSet = new Set(matchedDrugs);
+    for (let i = 0; i < sentEntry.fc.items.length; i++) {
+      const it = sentEntry.fc.items[i];
+      if (!it.isDose || !it.drug) continue;
+      // Check whether this item's owning drug (or a component of it) is one of the matched drugs
+      let ownerMatched = matchedSet.has(it.drug);
+      if (!ownerMatched && it.drug.indexOf(" + ") >= 0) {
+        ownerMatched = it.drug.split(" + ").some((p) => matchedSet.has(p));
+      }
+      if (!ownerMatched) continue;
+      const pool = passItemsForDrug(passEntry, it.drug);
+      if (!fcItemMatchesList(it, pool)) return false;
+    }
   }
 
-  const sTerms = Object.keys(sf.terms);
-  const pTermSet = pf.terms;
+  const sTerms = Object.keys(sentEntry.terms);
+  const pTermSet = passEntry.terms;
   const matchedTerms = new Set();
   for (let i = 0; i < sTerms.length; i++) {
     if (pTermSet[sTerms[i]]) matchedTerms.add(sTerms[i]);
@@ -340,20 +363,20 @@ export function passageSupportsSentence(sentEntry, passEntry) {
     if (passEntry.lex.has(tok) && !matchedTerms.has(tok)) rawHits++;
   });
 
-  const sNums = new Set(sf.nums.map((n) => n.key));
-  const pNums = new Set(pf.nums.map((n) => n.key));
   let matchedNums = 0;
-  sNums.forEach((k) => { if (pNums.has(k)) matchedNums++; });
+  for (let i = 0; i < sentEntry.fc.items.length; i++) {
+    if (fcItemMatchesList(sentEntry.fc.items[i], passEntry.fc.items)) matchedNums++;
+  }
 
-  const sFreqs = new Set(sf.freq);
-  const pFreqs = new Set(pf.freq);
+  const sFreqs = new Set(sentEntry.freq);
+  const pFreqs = new Set(passEntry.freq);
   let matchedFreqs = 0;
   sFreqs.forEach((k) => { if (pFreqs.has(k)) matchedFreqs++; });
 
-  const totalConcepts = sTerms.length + dd.sDrugs.size + sNums.size + sFreqs.size;
-  const hits = matchedTerms.size + rawHits + dd.matchedDrugs.length + matchedNums + matchedFreqs;
+  const totalConcepts = sTerms.length + sentEntry.drugs.size + sentEntry.fc.items.length + sFreqs.size;
+  const hits = matchedTerms.size + rawHits + matchedDrugs.length + matchedNums + matchedFreqs;
 
-  if (dd.matchedDrugs.length >= 1 && (matchedNums >= 1 || matchedTerms.size >= 1 || rawHits >= 1)) {
+  if (matchedDrugs.length >= 1 && (matchedNums >= 1 || matchedTerms.size >= 1 || rawHits >= 1)) {
     return true;
   }
   if (totalConcepts <= 0) return false;
@@ -375,18 +398,11 @@ export function buildSentenceProof(answerText, pkg) {
 
   const compiledSources = sources.map((s) => ({
     id: s.id,
-    passages: s.passages.map((p) => ({
-      f: enrichFacts(p.text),
-      lex: rawLexTokens(p.text)
-    }))
+    passages: s.passages.map((p) => compileFactEntry(p.text))
   }));
 
   const sentences = rawSentences.map((text) => {
-    const sentEntry = {
-      text,
-      f: enrichFacts(text),
-      lex: rawLexTokens(text)
-    };
+    const sentEntry = compileFactEntry(text);
     const matchedIds = [];
     for (let si = 0; si < compiledSources.length; si++) {
       const src = compiledSources[si];
