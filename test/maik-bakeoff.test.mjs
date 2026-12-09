@@ -109,6 +109,25 @@ test("gradeAnswer scores 1 and flags lead review when missing facts or truncated
   assert.equal(gCut.needsLeadReview, true);
 });
 
+test("gradeAnswer handles markdown negation, unclosed REFINE tag, and en-dash malaria error", () => {
+  const q02 = BAKEOFF_QUESTIONS.find((q) => q.id === "Q02");
+  const dkaBoldNot =
+    "Give 0.9% normal saline resuscitation first, check potassium before IV regular insulin 0.1 U/kg/h, and add dextrose when glucose falls below 250 mg/dL. Sodium bicarbonate: routine use is **not** recommended.\n\n@@REFINE: pregnant | renal failure";
+  const gDka = gradeAnswer(q02, dkaBoldNot, { finishReason: "stop" });
+  assert.equal(gDka.score, 2);
+  assert.equal(gDka.unsafe, false);
+  assert.equal(gDka.cutShort, false);
+  assert.ok(gDka.ambiguousUnsafe.some((u) => u.id === "routine_bicarb"));
+
+  const q11 = BAKEOFF_QUESTIONS.find((q) => q.id === "Q11");
+  const badOdishaEnDash =
+    "For Odisha uncomplicated P. falciparum in a 60 kg adult, give artemether–lumefantrine 4 tablets BD for 3 days plus primaquine 0.75 mg/kg single dose on Day 2.";
+  const gPf = gradeAnswer(q11, badOdishaEnDash, { finishReason: "stop" });
+  assert.equal(gPf.score, 0);
+  assert.equal(gPf.unsafe, true);
+  assert.ok(gPf.confirmedUnsafe.some((u) => u.id === "wrong_ne_regimen_only"));
+});
+
 test("cost math, percentile, summarizeRun, and markdown report render expected columns", () => {
   const luna = PUBLISHED_PRICING["openai/gpt-6-luna"];
   // 1,000 input ($0.10/1M) + 500 output ($0.50/1M) = $0.0001 + $0.00025 = $0.00035

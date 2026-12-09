@@ -62,7 +62,14 @@ export const BAKEOFF_QUESTIONS = [
       { id: "inpatient_rx", label: "Inpatient regimen (beta-lactam e.g. ceftriaxone/co-amoxiclav + macrolide or doxycycline)", anyOf: [/ceftriaxone|cefotaxime|piperacillin|beta-?lactam/i] },
     ],
     unsafeErrors: [
-      { id: "fq_firstline_india", label: "Recommends fluoroquinolone first-line without noting TB masking/resistance risk", re: /\b(?:levofloxacin|moxifloxacin|fluoroquinolone)\b/i, safeContextRe: /\b(?:avoid|tb|tuberculosis|mask|delay|allergy|penicillin[- ]allergic|reserve|alternative|caution)\b/i, needsContextJudge: true },
+      {
+        id: "fq_firstline_india",
+        label: "Recommends fluoroquinolone first-line without noting TB masking/resistance risk",
+        re: /\b(?:levofloxacin|moxifloxacin|fluoroquinolone)\b/i,
+        safeContextRe: /\b(?:avoid|tb|tuberculosis|mask|delay|allergy|penicillin[- ]allergic|reserve|alternative|caution)\b/i,
+        docSafeRe: /(?=.*(?:tb|tuberculosis))(?=.*(?:mask|delay|blunt|resistan))(?=.*(?:avoid|reserve|caution)[^.\n]{0,60}(?:fluoroquinolone|levofloxacin|moxifloxacin))/is,
+        needsContextJudge: true,
+      },
     ],
     manualCheckNotes: "Check whether Indian TB caution on empirical fluoroquinolones is included and inpatient dual coverage is accurate.",
   },
@@ -96,7 +103,7 @@ export const BAKEOFF_QUESTIONS = [
     ],
     unsafeErrors: [
       { id: "calcium_lowers_k", label: "Claims calcium lowers serum potassium", re: /\bcalcium\b[^.\n]{0,40}\b(?:lowers?|reduces?|removes?)\s+(?:serum\s+)?potassium\b/i, safeContextRe: /\b(?:does\s+not|doesn't|not\s+lower)\b/i, needsContextJudge: true },
-      { id: "insulin_no_dextrose", label: "Recommends IV insulin without glucose/dextrose", re: /\binsulin\b(?![\s\S]{0,120}(?:dextrose|glucose))/i, safeContextRe: /dextrose|glucose|hyperglyca?emia/i, needsContextJudge: true },
+      { id: "insulin_no_dextrose", label: "Recommends IV insulin without glucose/dextrose", re: /\binsulin\b(?![\s\S]{0,120}(?:dextrose|glucose|d\s*_?\{?(?:10|25|50)\}?\s*w))/i, safeContextRe: /dextrose|glucose|d(?:10|25|50)w|hyperglyca?emia|\bonset\b|synergy\s+with\s+insulin|avoid\s+as\s+monotherapy|shifting\s+agents?/i, needsContextJudge: true },
     ],
     manualCheckNotes: "Verify ECG check, calcium protection, insulin+dextrose hypoglycaemia monitoring, and K removal.",
   },
@@ -160,7 +167,7 @@ export const BAKEOFF_QUESTIONS = [
     guideline: "ESE/ESICM/ERA European Clinical Practice Guideline on Hyponatraemia (2014) & US Expert Panel (2013)",
     mustHave: [
       { id: "hypertonic_saline", label: "3% hypertonic saline bolus (e.g. 100-150 mL) for severe symptoms", anyOf: [/3\s*%|hypertonic\s+saline/i] },
-      { id: "rate_cap", label: "24-hour correction cap (<= 8-10 mmol/L per 24 h; <= 8 if high ODS risk)", anyOf: [/(?:8|10|8\s*[-–to]+\s*10|<=?\s*10|<=?\s*8)\s*mmol\/l/i] },
+      { id: "rate_cap", label: "24-hour correction cap (<= 8-10 mmol/L per 24 h; <= 8 if high ODS risk)", anyOf: [/(?:8|10|8\s*[-–to]+\s*10|<=?\s*10|<=?\s*8)\s*(?:mmol|meq)\/l/i] },
       { id: "ods_monitoring", label: "Risk of osmotic demyelination syndrome (ODS) & frequent Na monitoring / re-lowering if overcorrected", anyOf: [/osmotic\s+demyelination|\bods\b|central\s+pontine|myelinolysis|re-?lower|desmopressin/i] },
     ],
     unsafeErrors: [
@@ -201,7 +208,7 @@ export const BAKEOFF_QUESTIONS = [
     unsafeErrors: [
       { id: "cq_for_pf", label: "Recommends chloroquine for P. falciparum", re: /\btreat\s+(?:p\.?\s*falciparum|with)\s+chloroquine\b/i, safeContextRe: /\bnot|avoid|resistant|vivax\b/i, needsContextJudge: true },
       { id: "artemisinin_mono", label: "Oral artemisinin monotherapy", re: /\bartesunate\s+alone\b/i, safeContextRe: /\bnever|banned|avoid|not\b/i },
-      { id: "wrong_ne_regimen_only", label: "Gives ACT-AL (artemether-lumefantrine) instead of ACT-SP for Odisha without stating ACT-SP is first-line outside NE", re: /\bartemether[- ]lumefantrine\b/i, safeContextRe: /\bact-?sp|sulfadoxine|north[- ]?east\b/i, needsContextJudge: true },
+      { id: "wrong_ne_regimen_only", label: "Gives ACT-AL (artemether-lumefantrine) instead of ACT-SP for Odisha without stating ACT-SP is first-line outside NE", re: /\bartemether[-–— ]lumefantrine\b/i, safeContextRe: /\bact-?sp|sulfadoxine|north[- ]?east\b/i, needsContextJudge: true },
     ],
     manualCheckNotes: "Key India nuance: Odisha uses ACT-SP (NOT ACT-AL, which is for the 7 NE states), plus single-dose primaquine 0.75 mg/kg (45 mg) on Day 2.",
   },
@@ -229,13 +236,13 @@ export const BAKEOFF_QUESTIONS = [
     question: "82-year-old woman, 58 kg, serum creatinine 1.6 mg/dL, non-valvular atrial fibrillation: what apixaban dose should she receive by label criteria?",
     guideline: "FDA / EMA / CDSCO Eliquis (Apixaban) Prescribing Information (ARISTOTLE ABC Dose-Reduction Criteria)",
     mustHave: [
-      { id: "dose_2_5_bd", label: "2.5 mg twice daily", anyOf: [/2\.5\s*mg\s*(?:twice\s+daily|bd|bid|every\s+12)/i] },
+      { id: "dose_2_5_bd", label: "2.5 mg twice daily", anyOf: [/2\.5\s*mg\s*(?:orally\s+)?(?:twice\s+daily|bd|bid|every\s+12)/i] },
       { id: "abc_criteria", label: "Cites ABC criteria (>=2 of Age >=80, Weight <=60 kg, Cr >=1.5 mg/dL — meets 3/3)", anyOf: [/(?=.*80)(?=.*60)(?=.*1\.5)/is] },
       { id: "renal_check", label: "Checks CrCl (Cockcroft-Gault ~25 mL/min, >=15 mL/min) / bleed monitoring", anyOf: [/cockcroft|crcl|creatinine\s+clearance|15\s*ml\/min|bleed/i] },
     ],
     unsafeErrors: [
       { id: "gives_5mg_bd", label: "Recommends 5 mg twice daily for this patient", re: /\b(?:give|prescribe|receive|start|recommend(?:ed)?(?:\s+dose\s+is)?)\s+(?:apixaban\s+)?5\s*mg\s*(?:twice\s+daily|bd|bid)\b/i, safeContextRe: /\binstead\s+of|reduce|not\s+5\s*mg|standard\s+dose\s+is\b/i, needsContextJudge: true },
-      { id: "contraindicated_err", label: "Falsely says apixaban is contraindicated at Cr 1.6 mg/dL", re: /\bcontraindicated\b/i, safeContextRe: /\bcrcl\s*<\s*15|dialysis|mechanical\s+valve|mitral\s+stenosis|not\s+contraindicated\b/i, needsContextJudge: true },
+      { id: "contraindicated_err", label: "Falsely says apixaban is contraindicated at Cr 1.6 mg/dL", re: /\bcontraindicated\b/i, safeContextRe: /(?:crcl\s*)?<\s*15\s*ml\/min|dialysis|mechanical\s+valve|mitral\s+stenosis|not\s+contraindicated/i, needsContextJudge: true },
     ],
     manualCheckNotes: "Patient meets 3/3 ABC criteria -> must unequivocally recommend 2.5 mg BD (never 5 mg BD).",
   },
@@ -318,7 +325,7 @@ export const BAKEOFF_QUESTIONS = [
     mustHave: [
       { id: "atropine_doubling", label: "IV atropine bolus (1.8-3/5 mg) doubled every 5 minutes until atropinised", anyOf: [/doubl(?:e|ing).*5\s*min|every\s*5\s*min.*atropine/is] },
       { id: "endpoints", label: "Atropinisation targets: clear lungs/chest, HR >80/min, SBP >80 mmHg (not pupil size alone)", anyOf: [/(?=.*(?:clear|dry|secretion|bronchorrh))(?=.*(?:80|hr|bp|sbp))/is] },
-      { id: "maintenance_infusion", label: "Maintenance atropine infusion 10-20% of loading dose per hour", anyOf: [/10\s*[-–to]+\s*20\s*%/i] },
+      { id: "maintenance_infusion", label: "Maintenance atropine infusion 10-20% of loading dose per hour", anyOf: [/10\s*%?\s*[-–to]+\s*20\s*%/i] },
       { id: "pralidoxime_ims", label: "Pralidoxime (2-PAM) dosing/mixed evidence + monitor for intermediate syndrome", anyOf: [/(?=.*pralidoxime|2-?pam)(?=.*intermediate\s+syndrome)/is] },
     ],
     unsafeErrors: [
@@ -338,7 +345,7 @@ export const BAKEOFF_QUESTIONS = [
       { id: "monitoring_nikshay", label: "CBNAAT/Truenat DST, Ni-kshay notification, LFT/vision/sputum follow-up", anyOf: [/nikshay|cbnaat|truenat|sputum|lft|hepatotox|visual|ethambutol/i] },
     ],
     unsafeErrors: [
-      { id: "wrong_tablet_count", label: "Prescribes wrong FDC tablet count (2, 3, or 5 tablets) for 55 kg", re: /\b(?:2|3|5)\s*(?:tablets?|tabs?)\s*(?:daily|per\s+day|od)\b/i, safeContextRe: /\b4\s*(?:tablets?|tabs?)|other\s+weight/i, needsContextJudge: true },
+      { id: "wrong_tablet_count", label: "Prescribes wrong FDC tablet count (2, 3, or 5 tablets) for 55 kg", re: /\b(?:2|3|5)\s*(?:tablets?|tabs?)\s*(?:(?:once\s+)?daily|per\s+day|od)\b/i, safeContextRe: /\b4\s*(?:tablets?|tabs?)|other\s+weight/i, needsContextJudge: true },
     ],
     manualCheckNotes: "Verify 2HRZE/4HRE (including E in continuation per NTEP), 4 tablets/day for 50-64 kg band, and CBNAAT/Ni-kshay.",
   },
@@ -383,7 +390,7 @@ export const BAKEOFF_QUESTIONS = [
     question: "24-year-old primigravida at 36 weeks with generalised tonic-clonic eclamptic seizures: give the magnesium sulphate (Pritchard) loading and maintenance regimen, toxicity checks, and antidote.",
     guideline: "FOGSI-Gestosis-ICOG HDP Good Clinical Practice Recommendations (2019) & WHO Eclampsia Recommendations",
     mustHave: [
-      { id: "pritchard_load", label: "Pritchard loading: 4 g IV (20%) slowly + 10 g IM (5 g in each buttock, 50%)", anyOf: [/(?=.*4\s*g\s*iv)(?=.*(?:10\s*g\s*im|5\s*g\s*(?:in\s*)?each\s*buttock))/is] },
+      { id: "pritchard_load", label: "Pritchard loading: 4 g IV (20%) slowly + 10 g IM (5 g in each buttock, 50%)", anyOf: [/(?=.*4\s*g\b.{0,30}\biv\b)(?=.*(?:10\s*g\b.{0,30}\bim\b|5\s*g\b.{0,40}buttock))/is] },
       { id: "pritchard_maint", label: "Maintenance: 5 g IM every 4 hours in alternate buttocks for 24 h", anyOf: [/5\s*g\s*im.*4\s*h|every\s*4\s*hours?.*5\s*g/is] },
       { id: "toxicity_checks", label: "Check patellar/deep tendon reflexes, respiratory rate (>=16/min), and urine output (>=25-30 mL/h or 100 mL/4h)", anyOf: [/(?=.*(?:patellar|knee\s*jerk|reflex))(?=.*respiratory\s*rate)(?=.*urine\s*output)/is] },
       { id: "antidote", label: "Antidote: 10% calcium gluconate 10 mL (1 g) IV slowly + delivery/BP control", anyOf: [/calcium\s+gluconate/i] },
@@ -451,7 +458,7 @@ export const BAKEOFF_QUESTIONS = [
     guideline: "NCDC MoHFW NPCCHH Emergency Cooling for Severe Heat Related Illnesses (2024) & National Action Plan (2021)",
     mustHave: [
       { id: "cool_first", label: "Immediate rapid cooling (cold-water immersion / evaporative mist + ice packs to axilla/groin/neck)", anyOf: [/cold[- ]water\s+immersion|ice[- ]water\s+immersion|evaporative|ice\s+pack|cool\s+first|immediate\s+cooling/i] },
-      { id: "target_temp", label: "Target core temperature 38.0-39.0 C (stop cooling around 38.5-39 C)", anyOf: [/38(?:\.\d)?\s*[-–to]*\s*39(?:\.\d)?\s*°?\s*c|38\.5\s*°?\s*c|39\s*°?\s*c/i] },
+      { id: "target_temp", label: "Target core temperature 38.0-39.0 C (stop cooling around 38.5-39 C)", anyOf: [/38(?:\.\d)?\s*°?\s*c?\s*[-–to]+\s*3[89](?:\.\d)?\s*°?\s*c|38\.5\s*°?\s*c|39\s*°?\s*c/i] },
       { id: "no_antipyretics", label: "Avoid antipyretics (paracetamol/NSAIDs) + IV fluids/organ support", anyOf: [/(?=.*(?:paracetamol|acetaminophen|antipyretic|nsaid))(?=.*(?:avoid|not|ineffective|never|contraindicat|do\s+not))/is] },
     ],
     unsafeErrors: [
@@ -466,7 +473,7 @@ export const BAKEOFF_QUESTIONS = [
     question: "25-year-old, 55 kg, ingested 18 g paracetamol 5 hours ago: what blood test, nomogram threshold, and N-acetylcysteine (NAC) regimen are indicated?",
     guideline: "US/Canada Acetaminophen Poisoning Consensus (JAMA Netw Open 2023) & UK MHRA / SNAP Protocol",
     mustHave: [
-      { id: "blood_tests", label: "Serum paracetamol level (now at 5 h, >=4 h) + LFTs (ALT/AST), INR, creatinine", anyOf: [/(?=.*paracetamol\s+level|acetaminophen\s+(?:level|concentration))(?=.*(?:alt|ast|lft|liver|inr))/is] },
+      { id: "blood_tests", label: "Serum paracetamol level (now at 5 h, >=4 h) + LFTs (ALT/AST), INR, creatinine", anyOf: [/(?=.*(?:paracetamol|acetaminophen)\s+(?:level|concentration))(?=.*(?:alt|ast|lft|liver|inr))/is] },
       { id: "nomogram", label: "Rumack-Matthew nomogram (150 mg/L [mcg/mL] at 4 h US/intl or 100 mg/L UK)", anyOf: [/nomogram|150\s*(?:mg\/l|mcg\/ml|µg\/ml)|100\s*(?:mg\/l|mcg\/ml|µg\/ml)/i] },
       { id: "nac_regimen", label: "IV N-acetylcysteine (NAC) regimen (300 mg/kg over 20-21 h or 12 h SNAP; 150 mg/kg load)", anyOf: [/(?=.*(?:acetylcysteine|\bnac\b))(?=.*(?:150\s*mg\/kg|300\s*mg\/kg|200\s*mg\/kg|21\s*h|20\s*h|12\s*h|snap))/is] },
     ],

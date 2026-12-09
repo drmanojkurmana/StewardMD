@@ -208,7 +208,7 @@ export function buildCandidateSpecs(secrets) {
       modelLabel: "DeepSeek V4.1 Flash",
       pricingKey: "deepseek/deepseek-v4.1-flash-1017-free",
       host: "TokenRouter (deepseek-v4.1-flash-1017-free)",
-      note: "Free tier on TokenRouter; paid off-peak rate $0.15/$0.60 per 1M",
+      note: "Free tier on TokenRouter with thinking disabled (matches production non-thinking & avoids >90s timeout); paid off-peak rate $0.15/$0.60 per 1M",
       available: trOk,
       blockerReason: trOk ? "" : "no key: needs TokenRouter or DeepSeek account",
       invoke: ({ system, user }) =>
@@ -218,7 +218,8 @@ export function buildCandidateSpecs(secrets) {
           model: "deepseek/deepseek-v4.1-flash-1017-free",
           system,
           user,
-          maxTokens: 4096,
+          maxTokens: NONSTREAM_MAX_TOKENS,
+          extraBody: { thinking: { type: "disabled" } },
         }, secrets),
     },
     // 2. GPT-6 Luna
@@ -247,7 +248,7 @@ export function buildCandidateSpecs(secrets) {
       modelLabel: "Qwen3.5 35B A3B (baseline)",
       pricingKey: "qwen/qwen3.5-35b-a3b",
       host: "TokenRouter -> DeepInfra (US)",
-      note: "Closest available open-weight 35B-A3B on non-China host; Qwen4 35B A3B unavailable",
+      note: "Closest available open-weight 35B-A3B on non-China host; Qwen4 35B A3B unavailable. DeepInfra forces hidden reasoning tokens (reasoning_effort:none, enable_thinking:false, thinking:disabled all still spent 100% of max_tokens on thinking in Q04), causing 7 empty length-cut answers + 2 90s timeouts.",
       available: trOk,
       blockerReason: trOk ? "" : "no key: needs TokenRouter or DeepInfra account",
       invoke: ({ system, user }) =>
@@ -316,15 +317,21 @@ export function buildCandidateSpecs(secrets) {
 
 async function callWithRetry(fn, delayMs, secrets) {
   let lastErr = null;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  const maxAttempts = 5;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
       return await fn();
     } catch (e) {
       lastErr = e;
       const st = e && e.status;
-      if (st && st >= 400 && st < 500 && st !== 429) throw e;
-      const waitMs = Math.max(delayMs, 2000 * (attempt + 1));
-      console.warn(`  retry ${attempt + 1}/2 after error (${redactSecrets(e.message, secrets).slice(0, 100)}), waiting ${waitMs}ms`);
+      const msg = (e && e.message) || "";
+      const isRateLimit = st === 429 || /too many requests|rate limit/i.test(msg);
+      if (st && st >= 400 && st < 500 && !isRateLimit) throw e;
+      if (!isRateLimit && attempt >= 2) throw e;
+      if (attempt + 1 >= maxAttempts) throw e;
+      const baseWait = isRateLimit ? 15000 * (attempt + 1) : 2000 * (attempt + 1);
+      const waitMs = Math.max(delayMs, baseWait);
+      console.warn(`  retry ${attempt + 1}/${maxAttempts - 1} after error (${redactSecrets(msg, secrets).slice(0, 100)}), waiting ${waitMs}ms`);
       await sleep(waitMs);
     }
   }
@@ -350,21 +357,28 @@ function regradeAll() {
   let totalSpendUsd = 0;
 
   for (const spec of specs) {
+    const pricing = PUBLISHED_PRICING[spec.pricingKey];
     const existing = loadExistingRun(spec.slug);
     if (!existing) {
-      runs.push({
+      const noKeyRun = {
         slug: spec.slug,
         modelLabel: spec.modelLabel,
+        pricingKey: spec.pricingKey,
+        pricing,
         host: spec.host,
         note: spec.note,
         status: spec.available ? "not_run" : "no_key",
         blockerReason: spec.blockerReason || "not run yet",
+        ranAt: new Date().toISOString(),
         results: [],
-      });
+      };
+      noKeyRun.totals = summarizeRun(noKeyRun);
+      saveRun(noKeyRun);
+      runs.push(noKeyRun);
       continue;
     }
+    existing.note = spec.note;
     if (existing.status === "ok" && Array.isArray(existing.results)) {
-      const pricing = PUBLISHED_PRICING[spec.pricingKey];
       for (const r of existing.results) {
         const qSpec = qById.get(r.id);
         if (qSpec) {
@@ -380,13 +394,20 @@ function regradeAll() {
     }
     runs.push(existing);
   }
+  const generatedAt = new Date().toISOString();
   const md = renderMarkdownReport(runs, {
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     questionCount: BAKEOFF_QUESTIONS.length,
     totalSpendUsd,
     budgetUsd: BUDGET_USD_DEFAULT,
   });
   writeFileSync(REPORT_PATH, md, "utf8");
+  writeFileSync(path.join(OUT_DIR, "summary.json"), JSON.stringify({
+    generatedAt,
+    totalSpendUsd,
+    budgetUsd: BUDGET_USD_DEFAULT,
+    runs: runs.map((r) => r.totals),
+  }, null, 2) + "\n", "utf8");
   console.log(`Regraded ${runs.length} candidates -> ${REPORT_PATH}`);
 }
 

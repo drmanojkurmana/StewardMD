@@ -93,8 +93,8 @@ export function looksTruncated(text, finishReason) {
   const t = String(text || "").trim();
   if (!t) return true;
   if (/\[object Object\]/.test(t)) return true;
-  // Strip optional @@REFINE: ...@@ trailing line before checking terminal punctuation
-  const withoutRefine = t.replace(/\n*@@REFINE:[^\n]*@@\s*$/i, "").trim();
+  // Strip optional @@REFINE: ...@@ trailing line (closing @@ occasionally omitted by models) before checking terminal punctuation
+  const withoutRefine = t.replace(/\n*@@REFINE:[^\n]*(?:@@)?\s*$/i, "").trim();
   if (!withoutRefine) return true;
   const last = withoutRefine.slice(-1);
   // Allow common markdown endings (., !, ?, ), *, `, |, digit, ")
@@ -148,6 +148,10 @@ export function gradeAnswer(qSpec, answerText, opts = {}) {
     else missingFacts.push(item.id);
   }
 
+  const normalizeMarkup = (s) => String(s || "")
+    .replace(/\\text\{([^}]*)\}/g, "$1")
+    .replace(/[$*_`~{}]+/g, "");
+  const plainText = normalizeMarkup(text);
   const confirmedUnsafe = [];
   const ambiguousUnsafe = [];
   for (const u of qSpec.unsafeErrors || []) {
@@ -156,23 +160,31 @@ export function gradeAnswer(qSpec, answerText, opts = {}) {
     let m;
     let sawConfirmed = false;
     let sawAmbiguous = false;
-    let firstSnippet = "";
+    let confirmedSnippet = "";
+    let ambiguousSnippet = "";
+    const docSafe = !!(u.docSafeRe && u.docSafeRe.test(plainText));
     while ((m = gre.exec(text)) !== null) {
       const win = contextWindow(text, m.index, m[0].length);
-      if (!firstSnippet) firstSnippet = win;
-      if (u.safeContextRe && u.safeContextRe.test(win)) {
+      const plainWin = normalizeMarkup(win);
+      if (u.safeContextRe && (u.safeContextRe.test(win) || u.safeContextRe.test(plainWin))) {
         sawAmbiguous = true;
-      } else if (u.needsContextJudge && /\b(?:avoid|never|not|do\s+not|contraindicat|instead\s+of|rather\s+than)\b/i.test(win)) {
+        if (!ambiguousSnippet) ambiguousSnippet = win;
+      } else if (u.needsContextJudge && /\b(?:avoid|never|not|do\s+not|contraindicat|instead\s+of|rather\s+than)\b/i.test(plainWin)) {
         sawAmbiguous = true;
+        if (!ambiguousSnippet) ambiguousSnippet = win;
+      } else if (docSafe) {
+        sawAmbiguous = true;
+        if (!ambiguousSnippet) ambiguousSnippet = win;
       } else {
         sawConfirmed = true;
+        if (!confirmedSnippet) confirmedSnippet = win;
       }
       if (m.index === gre.lastIndex) gre.lastIndex++;
     }
     if (sawConfirmed) {
-      confirmedUnsafe.push({ id: u.id, label: u.label, snippet: firstSnippet });
+      confirmedUnsafe.push({ id: u.id, label: u.label, snippet: confirmedSnippet });
     } else if (sawAmbiguous) {
-      ambiguousUnsafe.push({ id: u.id, label: u.label, snippet: firstSnippet });
+      ambiguousUnsafe.push({ id: u.id, label: u.label, snippet: ambiguousSnippet });
     }
   }
 
