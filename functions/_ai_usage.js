@@ -98,7 +98,16 @@ export const MODEL_RATES = {
   "gemini-3.1-flash-lite":  { in: 0.024, out: 0.144 },    // $0.25 / $1.50 (the default since 2026-10-05)
   // Google's named replacement for 2.5-flash. $0.75 / $3.75 through 2026-12-31, then $1.50 / $7.50 from
   // 2027-01-01 (Gemini API pricing page, read 2026-10-05): update these figures on that date.
+  // Also verified 2026-12-09 on ai.google.dev/gemini-api/docs/pricing and cloud.google.com/vertex-ai/generative-ai/pricing:
+  // Google has no general text model id "gemini-3.1-flash" (3.1 Flash text is gemini-3.1-flash-lite);
+  // Vertex's non-lite 3.x Flash models are gemini-3.6-flash ($0.75/$3.75) and gemini-3-flash-preview ($0.50/$3.00).
   "gemini-3.6-flash":       { in: 0.072, out: 0.360 },
+  // Gemini 3 Flash Preview: $0.50 in / $3.00 out per 1M tokens at Rs 96/USD (INR/1k = USD/1M * 0.096).
+  // Source: cloud.google.com/vertex-ai/generative-ai/pricing & ai.google.dev/gemini-api/docs/pricing (2026-12-09).
+  "gemini-3-flash-preview": { in: 0.048, out: 0.288 },
+  // Runware GPT-6 Luna: $0.10 in / $0.50 out per 1M tokens at Rs 96/USD (INR/1k = USD/1M * 0.096).
+  // Source: functions/_runware.js header comment & runware.ai pricing (verified 2026-12-09).
+  "openai:gpt@6-luna":      { in: 0.0096, out: 0.048 },
 };
 const DEFAULT_RATE = { in: 0.024, out: 0.144 };             // = gemini-3.1-flash-lite (the default model)
 export function modelRate(env, model) {
@@ -154,9 +163,20 @@ export const MODEL_RETIRES = {
 function today(now) { return new Date(now == null ? Date.now() : now).toISOString().slice(0, 10); }
 export function isRetiring(model) { return Object.prototype.hasOwnProperty.call(MODEL_RETIRES, String(model || "")); }
 export function isRetired(model, now) { return isRetiring(model) && today(now) >= MODEL_RETIRES[model]; }
-// Models the console may select today (priced and not yet shut down).
-export function allowedModels(now) { return Object.keys(MODEL_RATES).filter((m) => !isRetired(m, now)); }
-export const ALLOWED_MODELS = Object.keys(MODEL_RATES).filter((m) => !isRetiring(m));
+// Models the console may select today (priced Gemini models not yet shut down).
+// Non-Gemini AIR ids (e.g. Runware "openai:gpt@6-luna") sit in MODEL_RATES for metering/costing,
+// but stay excluded from Gemini-only envModel() / console override selection.
+export function allowedModels(now) { return Object.keys(MODEL_RATES).filter((m) => m.indexOf(":") < 0 && !isRetired(m, now)); }
+export const ALLOWED_MODELS = Object.keys(MODEL_RATES).filter((m) => m.indexOf(":") < 0 && !isRetiring(m));
+// Cheapest non-retired Gemini model in MODEL_RATES (ranked by output+input cost, output-first).
+export function cheapestGeminiModel(now) {
+  const candidates = Object.keys(MODEL_RATES).filter((m) => m.indexOf("gemini") === 0 && !isRetired(m, now));
+  candidates.sort((a, b) => {
+    const ra = MODEL_RATES[a], rb = MODEL_RATES[b];
+    return (ra.in + ra.out) - (rb.in + rb.out) || ra.out - rb.out || ra.in - rb.in;
+  });
+  return candidates[0] || MODEL_HARD_DEFAULT;
+}
 // One rule for every env model knob (GEMINI_MODEL, MAIK_ROUTER_MODEL, VISION_MODEL, UPDATES_MODEL, ...):
 // a priced, non-retiring model is used as set; anything else (unset, unknown, retiring) gets `fallback`.
 export function envModel(value, fallback) {
