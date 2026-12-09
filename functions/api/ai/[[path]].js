@@ -36,6 +36,9 @@
 // model named there is ignored, see envModel in _ai_usage.js).
 import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, needsNative } from "../../_runware.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
+import FreeCheck from "../../../kb/ai/maik-freecheck.js";
+import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
+if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
 
 const DEV_HOST = "https://generativelanguage.googleapis.com/v1beta/models";
 const MODEL_DEFAULT = MODEL_HARD_DEFAULT;
@@ -528,7 +531,12 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     if (lim && lim.hm) _tm.hm = lim.hm;
     if (lim && lim.pm) _tm.pm = lim.pm;   // pre-Gemini sub-stages, so the remaining 400ms is attributable too
     if (reason) _tm.endedBy = reason;
-    try { controller.enqueue(enc.encode("data: " + JSON.stringify(reason ? { done: true, stalled: true, _t: _tm } : { done: true, _t: _tm }) + "\n\n")); } catch (e) {}
+    let _extraDone = null;
+    if (!reason && lim && typeof lim.onBeforeDone === "function") {
+      try { _extraDone = lim.onBeforeDone(full); } catch (e) {}
+    }
+    const _doneEvt = Object.assign(reason ? { done: true, stalled: true, _t: _tm } : { done: true, _t: _tm }, (_extraDone && typeof _extraDone === "object") ? _extraDone : {});
+    try { controller.enqueue(enc.encode("data: " + JSON.stringify(_doneEvt) + "\n\n")); } catch (e) {}
     try { controller.close(); } catch (e) {}
     try { if (onText) onText(full, usage); } catch (e) {}
   }
@@ -863,12 +871,7 @@ export function clipQ(s, n) {
   return s.slice(0, head) + "\n... [question shortened] ...\n" + s.slice(s.length - tail);
 }
 
-// Phase 2 (deep) — cross-encoder re-rank of the retrieved chunks with the Workers AI reranker
-// (@cf/baai/bge-reranker-base). This is a genuine relevance model (not keyword overlap): it scores
-// each chunk against the clinician's question so the most decision-relevant evidence leads the prompt
-// and survives token clipping — the retrieval-quality core of DrOracle-grade answers. FAIL-SAFE: any
-// error, missing binding, or unexpected response shape falls back to the deterministic lexical rank,
-// so a model hiccup can never break or reorder-away a live answer.
+// Deterministic, zero-cost lexical ranker for retrieved chunks (no Workers AI call).
 function lexicalRank(question, arr) {
   const qSet = new Set(String(question || "").toLowerCase().match(/[a-z0-9]{4,}/g) || []);
   return (arr || []).map((c, i) => {
@@ -877,66 +880,19 @@ function lexicalRank(question, arr) {
     return { c, s, i };
   }).sort((a, b) => (b.s - a.s) || (a.i - b.i)).map((x) => x.c);
 }
-async function rerankRetrieved(env, question, chunks) {
-  const arr = chunks || [];
-  if (!env || !env.AI || arr.length < 2 || !question) return lexicalRank(question, arr);
-  try {
-    const contexts = arr.map((c) => ({ text: clip((c.text || "") + " " + (c.diseaseId || ""), 500) }));
-    const r = await env.AI.run("@cf/baai/bge-reranker-base", { query: String(question).slice(0, 500), contexts });
-    const resp = r && (Array.isArray(r) ? r : (r.response || r.result || r.data));
-    if (Array.isArray(resp) && resp.length) {
-      const ordered = resp
-        .filter((x) => x && typeof x.id === "number" && x.id >= 0 && x.id < arr.length)
-        .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
-        .map((x) => arr[x.id]);
-      if (ordered.length) { arr.forEach((c) => { if (ordered.indexOf(c) < 0) ordered.push(c); }); return ordered; }  // append any top_k-dropped chunks
-    }
-  } catch (e) { /* fall through to lexical */ }
-  return lexicalRank(question, arr);
-}
 
-// Phase 3 (deep) — embeddings-based grounding verification. Splits the drafted answer into
-// checkable claim sentences (those carrying a dose/number/threshold/guideline word), embeds them and
-// the retrieved source chunks with Workers AI (bge), and flags any claim whose best cosine similarity
-// to ANY source falls below a threshold — i.e. an assertion the provided evidence doesn't support.
-// Double-gated (env.MAIK_VERIFY + client opt-in) and FAIL-SAFE ({checked:false} on any error), so it
-// is inert in production until deliberately enabled and measured. Never alters the answer text.
-const EMBED_MODEL_V = "@cf/baai/bge-base-en-v1.5";
-function cosine(a, b) { let d = 0, na = 0, nb = 0; const n = Math.min(a.length, b.length); for (let i = 0; i < n; i++) { d += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; } return (na && nb) ? d / (Math.sqrt(na) * Math.sqrt(nb)) : 0; }
-function stripForVerify(md) {
-  return String(md || "")
-    .replace(/@@REFINE:[\s\S]*$/i, "")            // drop the refine directive
-    .replace(/```[\s\S]*?```/g, "")               // code fences
-    .replace(/^\s*\|.*\|\s*$/gm, "")              // markdown table rows
-    .replace(/^\s*#{1,6}\s+.*$/gm, "")            // headings
-    .replace(/\[[0-9,\s]+\]/g, "")                // [n] citation markers
-    .replace(/[*_>`]/g, "");
-}
-function claimSentences(md) {
-  const clean = stripForVerify(md);
-  const sents = clean.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter((s) => s.length >= 30);
-  // only verify sentences that carry a specific, checkable claim (reduces false flags on generic prose)
-  return sents.filter((s) => /\d|\bmg\b|\bmcg\b|\bml\b|%|first[- ]?line|contraindicat|\bdose|\bunits?\b|mmol|mg\/kg|\bmap\b|lactate/i.test(s)).slice(0, 12);
-}
-async function verifyGrounding(env, text, pkg) {
-  if (!env || !env.AI || !text) return { checked: false };
+// Zero-cost deterministic grounding check (owner decision 2026-12-09). Extracts numbers with units,
+// drug doses, and drug names from the answer and verifies each against the retrieved source text or
+// StewardMD's own drug and dose data. Never blocks or alters the answer text.
+function freeCheckAnswer(text, pkg, opts) {
   try {
-    const sources = [];
-    ((pkg && pkg.grounding) || []).forEach((g) => (g.knowledge || []).forEach((k) => { if (k && k.text) sources.push(clip(k.text, 400)); }));
-    ((pkg && pkg.retrieved) || []).forEach((c) => { if (c && c.text) sources.push(clip(c.text, 400)); });
-    if (pkg && pkg.treatment && pkg.treatment.default) { const d = pkg.treatment.default; if (d.line) sources.push(clip(d.line, 300)); (d.dosing || []).forEach((x) => sources.push(clip((x.drug || "") + " " + (x.dose || "") + " " + (x.route || "") + " " + (x.freq || ""), 140))); }
-    const sents = claimSentences(text);
-    const uniqSrc = Array.from(new Set(sources)).slice(0, 20);
-    if (!sents.length || !uniqSrc.length) return { checked: true, flagged: [], total: sents.length };
-    const emb = await env.AI.run(EMBED_MODEL_V, { text: sents.concat(uniqSrc) });
-    const vecs = emb && emb.data;
-    if (!Array.isArray(vecs) || vecs.length !== sents.length + uniqSrc.length) return { checked: false };
-    const sVecs = vecs.slice(0, sents.length), srcVecs = vecs.slice(sents.length);
-    const TH = Number(env.MAIK_VERIFY_THRESHOLD) || 0.42;
-    const flagged = [];
-    sents.forEach((s, i) => { let best = 0; for (const sv of srcVecs) { const c = cosine(sVecs[i], sv); if (c > best) best = c; } if (best < TH) flagged.push({ text: s.slice(0, 160), score: Math.round(best * 100) / 100 }); });
-    return { checked: true, flagged, total: sents.length, threshold: TH };
-  } catch (e) { return { checked: false }; }
+    if (!text || !FreeCheck || !FreeCheck.checkGrounding) return { checked: false, unsupported: [], flagged: [] };
+    const sources = FreeCheck.extractPackageSources ? FreeCheck.extractPackageSources(pkg) : [];
+    if (!sources.length && !(opts && opts.allowEmptySources)) return { checked: true, unsupported: [], flagged: [] };
+    return FreeCheck.checkGrounding(String(text), sources);
+  } catch (e) {
+    return { checked: false, unsupported: [], flagged: [] };
+  }
 }
 
 /* Sections + budget (T35). The prompt used to be one list head-cut at MAX_IN_CHARS, with history
@@ -1031,8 +987,7 @@ export function renderGroundedPrompt(pkg, maxChars) {
     if (emitted.length) { L.push("• " + g.name + " (" + g.diseaseId + "):"); emitted.forEach((e) => L.push(e)); }
   });
   if ((pkg.retrieved || []).length) {
-    // Chunks arrive already re-ranked by rerankRetrieved() (cross-encoder, lexical fallback) in the
-    // explain handler, so emit in the given order — most decision-relevant evidence first.
+    // Chunks arrive already re-ranked by lexicalRank() in the explain handler, so emit in the given order.
     var _rlines = (pkg.retrieved || []).filter((c) => _fresh(c.text)).slice(0, 5).map((c) => "   [" + c.section + "] " + c.diseaseId + ": " + clip(c.text, 240) + (c.source && c.source.ref ? " (" + c.source.ref + ")" : ""));
     if (_rlines.length) { L.push("\nMore notes (most relevant first):"); _rlines.forEach((e) => L.push(e)); }
   }
@@ -1694,7 +1649,7 @@ export async function onRequest(context) {
     });
   }
   // prep-qgen calls Anthropic, not Gemini: it answers its own "not-configured" (functions/_prep-qgen.js qgenConfig).
-  if (!enabled && seg !== "prep-qgen") return json({ error: "ai-disabled", enabled: false }, 200);  // client falls back to rule-based
+  if (!enabled && seg !== "prep-qgen" && seg !== "verify") return json({ error: "ai-disabled", enabled: false }, 200);  // client falls back to rule-based
 
   // Related figures under a MaiK answer (owner, 2026-09-18): a SEARCH step, not a model call.
   // TinyFish finds trusted pages for the topic, functions/_figures.js picks the figure each page is
@@ -1929,11 +1884,7 @@ export async function onRequest(context) {
             if (_ckey && !(body && body.regen)) _hitP = getCachedAnswer(usageKv(env), _ckey).catch(() => null);
           } catch (e) { _ckey = null; }
         }
-        /* The answer-cache read runs alongside the gate and BEFORE the re-rank (T15): a hit returns
-         * without ever calling Workers AI. With a cache read pending, the re-rank starts only after a
-         * miss; otherwise it still overlaps the gate as before. */
-        const _wantRerank = !!(pkg.retrieved && pkg.retrieved.length > 1 && !isTutor);
-        let _rerankP = (_wantRerank && !_hitP) ? rerankRetrieved(env, pkg.question, pkg.retrieved).catch(() => null) : null;
+        const _freeCheckOn = String(env.MAIK_FREECHECK || "") !== "0";
         /* BOUND THE GATE (2026-08-24). Measured on production: Gemini's first token is 2.0-4.2s, but
          * the clinician waited up to 7.7s — because the quota gate's KV reads have a long tail (p95
          * seen at several seconds, p50 ~400ms). That tail is dead time before Gemini is even called.
@@ -1960,39 +1911,17 @@ export async function onRequest(context) {
             _later(recordUsage(gate, { inTok: 0, outTok: 0, status: "cache" }));   // metered, never counted as a question (T36)
             const _cc = []; (pkg.grounding || []).forEach((g) => (g.provenance || []).forEach((p) => { if (p && _cc.indexOf(p) < 0) _cc.push(p); }));
             const _ht = scrubMetaTalk(_hit.text);   // answers cached before 2026-09-26 may still talk about "the provided text"
-            if (wantStream) return withCors(request, streamTextAsSSE(_ht));
-            return json({ text: _ht, mode: "grounded", citations: _cc, cached: true });
+            const _fcHit = _freeCheckOn ? freeCheckAnswer(_ht, pkg) : null;
+            const _uHit = (_fcHit && _fcHit.checked) ? _fcHit.unsupported : [];
+            if (wantStream) return withCors(request, streamTextAsSSE(_ht, null, _uHit.length ? { unsupported: _uHit } : null));
+            return json({ text: _ht, mode: "grounded", citations: _cc, cached: true, unsupported: _uHit });
           }
-          if (_wantRerank) _rerankP = rerankRetrieved(env, pkg.question, pkg.retrieved).catch(() => null);   // miss: now the re-rank
           _at("cache");
         }
-        // Phase 2 (deep) — cross-encoder re-rank the retrieved evidence before building the prompt.
-        // SKIP for the CliniX tutor: rerankRetrieved() is a real extra network round-trip to a
-        // separate Workers AI model (@cf/baai/bge-reranker-base), paid SEQUENTIALLY before the
-        // actual answer generation even starts. Worth it for a clinician's deep multi-source
-        // differential grounding; wasted latency for a 2-5 sentence answer to a student's lesson
-        // question (TUTOR_SYS's own instruction). lexicalRank is the same fallback this function
-        // already uses when Workers AI is unavailable - free, synchronous, in-memory - so tutor
-        // answers still get a sensible (keyword-overlap) evidence order, just without the round trip.
-        // _didRerank records whether the Workers AI ROUND TRIP actually happened, which is the thing
-        // the ?diag=1 latency breakdown needs to attribute - a tutor call skips it.
-        const _didRerank = !!_rerankP;
+        // Deterministic, zero-cost lexical re-rank of retrieved evidence before building the prompt.
+        const _didRerank = false;
         try {
-          if (isTutor && pkg.retrieved && pkg.retrieved.length > 1) pkg.retrieved = lexicalRank(pkg.question, pkg.retrieved);
-          // BOUND THE RE-RANK too (2026-08-24). Same finding as the gate: p95 was ~3.5s of dead time
-          // before Gemini is called. Timing out is already a supported outcome — null simply keeps the
-          // original evidence order, which is what a failed re-rank has always done — so a slow
-          // cross-encoder costs the budget and nothing else. Evidence is never dropped, only unsorted.
-          else if (_rerankP) {
-            const RERANK_MS = 900;
-            let _rt = null;
-            const _r = await Promise.race([
-              _rerankP.then((v) => { if (_rt) clearTimeout(_rt); return v; }),
-              new Promise((res) => { _rt = setTimeout(() => { _mark.rerankSlow = true; res(null); }, RERANK_MS); })
-            ]);
-            if (_rt) clearTimeout(_rt);
-            if (_r) pkg.retrieved = _r;   // null => keep the original order
-          }
+          if (pkg.retrieved && pkg.retrieved.length > 1) pkg.retrieved = lexicalRank(pkg.question, pkg.retrieved);
         } catch (e) {}
         _at("rerank");
         // ── StewardMD Connect Track D (flag smd_connect_maik, default OFF) ─────────────────────────
@@ -2076,7 +2005,7 @@ export async function onRequest(context) {
             // Populate the answer cache from the STREAM path too. waitUntil, because the response has
             // already been handed to the client by the time the last token lands (same pattern as the
             // router cache write below, which is why that one has always worked and this one did not).
-            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: full }, env)); } catch (e) {} } }, _tUp, { filter: metaTalkStream(), idleMs: streamIdleMs(env), totalMs: streamTotalMs(env), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : modelId(env), preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm, pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms } }));
+            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: full }, env)); } catch (e) {} } }, _tUp, { filter: metaTalkStream(), idleMs: streamIdleMs(env), totalMs: streamTotalMs(env), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : modelId(env), preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm, pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms }, onBeforeDone: function (full) { const fc = _freeCheckOn ? freeCheckAnswer(full, pkg) : null; return (fc && fc.checked && fc.unsupported.length) ? { unsupported: fc.unsupported } : null; } }));
         }
         let text;
         // Non-stream path (native, or a stream that failed to open): use the SAME full system prompt +
@@ -2128,10 +2057,13 @@ export async function onRequest(context) {
         _later(recordUsage(gate, { ...tokens(nsSys.length + grounded.length, text), status: text ? "success" : "failed", noCount: _tier === 2 }));
         if (text) _countQuestion();
         if (_ckey && text) _later(putCachedAnswer(usageKv(env), _ckey, { text: text }, env));   // store for the next identical question
+        const _fc = _freeCheckOn ? freeCheckAnswer(text, pkg) : null;
+        const _unsupported = (_fc && _fc.checked) ? _fc.unsupported : [];
         // Client asked for a stream: hand the reliable whole-answer back over the SSE channel it's
         // already listening on (one delta + done). Renders immediately — no empty stream, no hang.
         if (wantStream) {
           _at("gen");
+          const _sseExtra = Object.assign({}, _cutShort ? { cutShort: true } : {}, _unsupported.length ? { unsupported: _unsupported } : {});
           return withCors(request, streamTextAsSSE(text, _wantDiag ? {
             ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
             model: (_gm && _gm.model) || modelId(env),
@@ -2140,7 +2072,7 @@ export async function onRequest(context) {
             thoughtsTok: ((_gm && _gm.usage) || {}).thoughtsTokenCount || 0,
             candTok: ((_gm && _gm.usage) || {}).candidatesTokenCount || 0,
             chars: (text || "").length
-          } : null, _cutShort ? { cutShort: true } : null));
+          } : null, Object.keys(_sseExtra).length ? _sseExtra : null));
         }
         const cites = [];
         (pkg.grounding || []).forEach((g) => (g.provenance || []).forEach((p) => { if (p && cites.indexOf(p) < 0) cites.push(p); }));
@@ -2150,9 +2082,9 @@ export async function onRequest(context) {
           const _diag = { ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
             cap: nsCap, chars: (text || "").length, model: (_gm && _gm.model) || modelId(env), finishReason: (_gm && _gm.finishReason) || "",
             promptTok: u.promptTokenCount || 0, thoughtsTok: u.thoughtsTokenCount || 0, candTok: u.candidatesTokenCount || 0, totalTok: u.totalTokenCount || 0 };
-          return json({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined, _diag: _diag });
+          return json({ text: text, mode: "grounded", citations: cites, unsupported: _unsupported, cutShort: _cutShort || undefined, _diag: _diag });
         }
-        return json({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined });
+        return json({ text: text, mode: "grounded", citations: cites, unsupported: _unsupported, cutShort: _cutShort || undefined });
       }
       // Legacy fallback: plain engine summary string (backward compatible).
       const summary = String(body.summary || "").slice(0, MAX_IN_CHARS);
@@ -2165,13 +2097,10 @@ export async function onRequest(context) {
       return json({ text: text, mode: "summary" });
     }
     if (seg === "verify") {
-      // Phase 3 (deep) — embeddings grounding check. Double-gated: server env.MAIK_VERIFY must be on
-      // (client also opt-in). Inert + zero-cost when disabled. Never blocks or alters an answer; the
-      // client calls it after rendering and may surface a subtle advisory on flagged claims.
-      const on = ["1", "true", "on", "yes"].indexOf(String(env.MAIK_VERIFY || "").toLowerCase()) >= 0;
-      if (!on) return json({ checked: false, disabled: true });
+      // Zero-cost pure-JS grounding check (ships ON by default; MAIK_VERIFY="0" or MAIK_FREECHECK="0" disables).
+      if (String(env.MAIK_VERIFY || "") === "0" || String(env.MAIK_FREECHECK || "") === "0") return json({ checked: false, disabled: true });
       const vpkg = body.package || body || {};
-      const v = await verifyGrounding(env, String(body.text || "").slice(0, 8000), vpkg);
+      const v = freeCheckAnswer(String(body.text || "").slice(0, 16000), vpkg, { allowEmptySources: true });
       return json(v);
     }
     if (seg === "refine" || seg === "route") {
