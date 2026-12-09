@@ -64,5 +64,25 @@ try {
   const wf = await ev(`['age','hb','sex'].map(function(k){ return document.getElementById('mc_oakland_lgib_'+k).value; }).join('|')`);
   ok(wf === '72|10|M', `the selected Ward Sync patient fills age, haemoglobin and sex (got ${wf})`);
   ok(/Ward Sync/.test(await ev(`document.getElementById('mcAFnote_oakland_lgib').textContent`)), "the fill note names Ward Sync as the source");
+  // Owner 2026-12-09: "(&lt;21)" showed as raw text; every calculator gets a How? button with the steps.
+  await ev(`document.getElementById('mcCvBack') && document.getElementById('mcCvBack').click(); window.MEDCALC.open('mascc'); 1`);
+  await until(`!!document.getElementById('mc_mascc_age')`);
+  await ev(`(function(){ var s=document.getElementById('mc_mascc_burden'); s.value='none'; s.dispatchEvent(new Event('change',{bubbles:true}));
+    ['hypo','copd','tumor','dehyd','inpt'].forEach(function(k){ var b=document.querySelector('[data-switch="mc_mascc_'+k+'"]'); if(b) b.click(); });
+    var a=document.getElementById('mc_mascc_age'); a.value='50'; a.dispatchEvent(new Event('input',{bubbles:true})); })(); 1`); await sleep(300);
+  const mv = await ev(`document.querySelector('#mcScore_mascc .mc-score-verdict').textContent`);
+  ok(/\(<21\)/.test(mv) && !/&lt;|&amp;/.test(mv), `MASCC verdict reads (<21) with no entity text (got ${mv.slice(0, 40)})`);
+  ok(await ev(`!!document.querySelector('#mcScore_mascc .mc-how-pill')`), "score card shows a How? button");
+  await ev(`document.getElementById('mcScoreBar_mascc').click(); 1`); await sleep(200);
+  const how = await ev(`document.querySelector('#mcScore_mascc .mc-score-detail').textContent`);
+  ok(/5 \+ 4 \+ 2 = 11/.test(how), `How? shows the sum 5 + 4 + 2 = 11 (got ${how.slice(0, 80)})`);
+  await ev(`window.__shot=1; 1`);
+  await ev(`window.MEDCALC.open('crcl'); 1`); await until(`!!document.getElementById('mc_crcl_age')`);
+  await ev(`(function(){ [['age','60'],['wt','70'],['scr','1.2']].forEach(function(p){ var e=document.getElementById('mc_crcl_'+p[0]); e.value=p[1]; e.dispatchEvent(new Event('input',{bubbles:true})); });
+    var s=document.getElementById('mc_crcl_sex'); if(s){ s.value='m'; s.dispatchEvent(new Event('change',{bubbles:true})); } })(); 1`); await sleep(300);
+  await ev(`document.getElementById('mcScoreBar_crcl').click(); 1`); await sleep(200);
+  ok(await until(`/Working/.test(document.querySelector('#mcScore_crcl .mc-score-detail').textContent)`, 5000), "a formula calculator's How? shows the working");
+  const cw = await ev(`document.querySelector('#mcScore_crcl .mc-score-detail').textContent`);
+  ok(/\(140 \u2212 60\) \u00d7 70 \u00f7 \(72 \u00d7 1\.2\)/.test(cw), "CrCl working substitutes the entered values");
 } catch (e) { console.log("FAIL", e.message); failures++; } finally { try { ws.close(); } catch {} chrome.kill(); server.close(); }
 console.log(failures ? failures + " failed" : "all passed"); process.exit(failures ? 1 : 0);

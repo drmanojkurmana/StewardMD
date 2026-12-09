@@ -62,3 +62,31 @@ test("IPSS-R sums all five domains and assigns the published risk bands", () => 
   assert.match(score("4", "3", "1.5", "1", "0.5").i, /^Very high risk/);
   assert.equal(score("4", "3", "1.5", "1", "0.5").v, 10);
 });
+
+test("result text keeps a bare < and decodes entities, so esc() never shows &lt;", () => {
+  const st = V2.stripTags;
+  assert.equal(st("<b>High risk</b> (&lt;21) - IV antibiotics &amp; admission."), "High risk (<21) - IV antibiotics & admission.");
+  assert.equal(st("In hyperkalaemia TTKG <7 suggests X (expected >7); valid"), "In hyperkalaemia TTKG <7 suggests X (expected >7); valid");
+});
+
+test("How? itemises MASCC points and they add up to the total", () => {
+  const c = window.MEDCALC._calcs.find((x) => x.id === "mascc");
+  const v = { burden: "none", hypo: true, copd: true, tumor: true, dehyd: true, inpt: true, age: 50 };
+  const out = c.compute(v);
+  assert.equal(out.v, 11);
+  const h = V2.howPoints(c, v, out);
+  assert.ok(h);
+  const pts = Object.fromEntries(h.rows.map((r) => [r.f.id, r.pts]));
+  assert.deepEqual(pts, { burden: 5, hypo: 0, copd: 0, tumor: 4, dehyd: 0, inpt: 0, age: 2 });
+  assert.equal(h.floor, 0);
+});
+
+test("How? never itemises formulas or interacting criteria", () => {
+  const C = window.MEDCALC._calcs;
+  const sirs = C.find((x) => x.id === "sirs");
+  const sv = { temp: 38.5, hr: 80, rr: 25, paco2: 28, wbc: 8, bands: false };
+  assert.equal(V2.howPoints(sirs, sv, sirs.compute(sv)), null);
+  const crcl = C.find((x) => x.id === "crcl");
+  const cv = { age: 60, wt: 70, scr: 1.2, sex: "m" };
+  assert.equal(V2.howPoints(crcl, cv, crcl.compute(cv)), null);
+});
