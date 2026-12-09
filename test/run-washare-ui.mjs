@@ -49,10 +49,14 @@ const TYPES = {
 };
 
 const apiHits = [];
+const analyticsSeen = [];
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
   const p = decodeURIComponent(url.pathname);
   if (p.startsWith("/api/")) {
+    // /api/analytics is the app-wide allow-listed event counter (event name only, no PHI:
+    // functions/api/analytics.js); it is not a share payload. Anything else under /api/ fails.
+    if (p === "/api/analytics") { let body = ""; req.on("data", (c) => (body += c)); req.on("end", () => { analyticsSeen.push(body.slice(0, 120)); }); res.writeHead(204); res.end(); return; }
     apiHits.push(`${req.method} ${p}`);
     res.writeHead(200, { "content-type": "application/json" });
     res.end(JSON.stringify({ ok: true, results: [] }));
@@ -437,6 +441,7 @@ try {
   try { chrome.kill(); } catch {}
   try { server.close(); } catch {}
   try { rmSync(USER_DIR, { recursive: true, force: true }); } catch {}
+  console.log("analytics bodies:", JSON.stringify(analyticsSeen));
   console.log(failures ? `\n${failures} FAILED` : "\nALL PASS");
   process.exit(failures ? 1 : 0);
 }
