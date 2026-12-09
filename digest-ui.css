@@ -1,0 +1,536 @@
+/* digest-ui.css — Twice-daily digest Settings controls & Today Digest sheet.
+ * Restrained clinical palette: dark #071318 / #0D1D23 with #42CDB5 accent;
+ * light paper #F6F7F5 / #FFFFFF with deep-teal #0A5C4F accent (>= 4.5:1).
+ * No glows, gradients, backdrop blurs, or emoji icons. Honors prefers-reduced-motion.
+ */
+
+/* ---- Settings controls inside Preferences (.sbr-card[data-digest-card]) ---- */
+.dg-cfg {
+  padding: 2px 16px 14px;
+  font-variant-numeric: tabular-nums;
+}
+.dg-cfg[hidden] {
+  display: none;
+}
+.dg-times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 0 12px;
+  border-top: .5px solid var(--st-sep, rgba(60, 60, 67, .22));
+}
+.dg-time-fld {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.dg-time-fld label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--st-sub, var(--slate-soft, #526574));
+}
+.dg-time-fld input[type="time"] {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--line, #cbd5da);
+  border-radius: 10px;
+  background: var(--paper, #f6f7f5);
+  color: var(--st-ink, var(--ink, #14202b));
+  font: 600 16px/1.2 var(--sans, system-ui, -apple-system, sans-serif);
+  font-variant-numeric: tabular-nums;
+  -webkit-appearance: none;
+  appearance: none;
+}
+body:is(.dark, .v3-dark) .dg-time-fld input[type="time"] {
+  background: #071318;
+  border-color: #1E333B;
+  color: #EDF5F2;
+  color-scheme: dark;
+}
+.dg-time-fld input[type="time"]:focus-visible {
+  outline: 2px solid var(--settings-primary, #0a5c4f);
+  outline-offset: 2px;
+}
+body:is(.dark, .v3-dark) .dg-time-fld input[type="time"]:focus-visible {
+  outline-color: #42CDB5;
+}
+.dg-sec-hdr {
+  padding: 10px 0 4px;
+  border-top: .5px solid var(--st-sep, rgba(60, 60, 67, .22));
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--st-sub, var(--slate-soft, #526574));
+}
+.dg-sec-list {
+  display: flex;
+  flex-direction: column;
+}
+.dg-sec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 0;
+  border-top: .5px solid var(--st-sep, rgba(60, 60, 67, .14));
+}
+.dg-sec-row:first-child {
+  border-top: 0;
+}
+.dg-sec-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dg-sec-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--st-ink, var(--ink, #14202b));
+}
+.dg-sec-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--st-sub, var(--slate-soft, #526574));
+}
+.dg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: .5px solid var(--st-sep, rgba(60, 60, 67, .22));
+}
+.dg-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line, #cbd5da);
+  border-radius: 10px;
+  background: var(--paper, #f6f7f5);
+  color: var(--settings-primary, #0a5c4f);
+  font: 600 14px/1.2 var(--sans, system-ui, -apple-system, sans-serif);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 120ms cubic-bezier(.23, 1, .32, 1), background-color 150ms ease-out;
+}
+body:is(.dark, .v3-dark) .dg-preview-btn {
+  background: #0D1D23;
+  border-color: #1E333B;
+  color: #42CDB5;
+}
+.dg-preview-btn:active {
+  transform: scale(.97);
+}
+.dg-preview-btn:focus-visible {
+  outline: 2px solid var(--settings-primary, #0a5c4f);
+  outline-offset: 2px;
+}
+body:is(.dark, .v3-dark) .dg-preview-btn:focus-visible {
+  outline-color: #42CDB5;
+}
+.dg-msg {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--st-sub, var(--slate-soft, #526574));
+}
+.dg-msg.err {
+  color: #b42318;
+}
+body:is(.dark, .v3-dark) .dg-msg.err {
+  color: #ff8a80;
+}
+@media (max-width: 360px) {
+  .dg-times {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Today Digest modal sheet ---- */
+.dg-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 100400;
+  background: rgba(7, 19, 24, .56);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+.dg-scrim.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+#dgSheet.dg-sheet {
+  --dg-bg: #f6f7f5;
+  --dg-card: #ffffff;
+  --dg-s2: #eef2f0;
+  --dg-ink: #14202b;
+  --dg-mut: #526574;
+  --dg-line: #d7dee3;
+  --dg-acc: #0a5c4f;
+  --dg-acc-soft: #e3f1ee;
+  --dg-on-acc: #ffffff;
+  --dg-warn-bg: #fdebe1;
+  --dg-warn-ink: #9a3412;
+
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100401;
+  max-height: 88vh;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--dg-bg);
+  color: var(--dg-ink);
+  border-top: 1px solid var(--dg-line);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 32px rgba(7, 19, 24, .22);
+  padding: 0 0 calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateY(104%);
+  visibility: hidden;
+  transition: transform 240ms cubic-bezier(.23, 1, .32, 1), visibility 0s linear 240ms;
+  font-family: var(--sans, system-ui, -apple-system, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+body:is(.dark, .v3-dark) #dgSheet.dg-sheet {
+  --dg-bg: #071318;
+  --dg-card: #0D1D23;
+  --dg-s2: #142A32;
+  --dg-ink: #EDF5F2;
+  --dg-mut: #94B4AB;
+  --dg-line: #1E333B;
+  --dg-acc: #42CDB5;
+  --dg-acc-soft: #123437;
+  --dg-on-acc: #071318;
+  --dg-warn-bg: #2a1814;
+  --dg-warn-ink: #ffb4a2;
+  box-shadow: 0 -12px 36px rgba(0, 0, 0, .55);
+}
+#dgSheet.dg-sheet.on {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform 240ms cubic-bezier(.23, 1, .32, 1), visibility 0s;
+}
+@media (min-width: 640px) {
+  #dgSheet.dg-sheet {
+    left: 50%;
+    right: auto;
+    width: 540px;
+    margin-left: -270px;
+    border-left: 1px solid var(--dg-line);
+    border-right: 1px solid var(--dg-line);
+  }
+}
+.dg-grab {
+  width: 36px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--dg-line);
+  margin: 8px auto 2px;
+  flex: none;
+}
+.dg-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px 10px 20px;
+  flex: none;
+}
+.dg-head-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dg-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  color: var(--dg-ink);
+  outline: none;
+}
+.dg-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--dg-mut);
+}
+.dg-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--dg-card);
+  color: var(--dg-mut);
+  border: 1px solid var(--dg-line);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 120ms cubic-bezier(.23, 1, .32, 1), background-color 150ms ease-out;
+}
+.dg-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dg-close:active {
+  transform: scale(.94);
+}
+.dg-seg {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  margin: 0 20px 12px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--dg-card);
+  border: 1px solid var(--dg-line);
+  flex: none;
+}
+.dg-seg-btn {
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--dg-mut);
+  font: 600 14px/1.2 var(--sans, system-ui, -apple-system, sans-serif);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 150ms ease-out, color 150ms ease-out, transform 120ms cubic-bezier(.23, 1, .32, 1);
+}
+.dg-seg-btn:active {
+  transform: scale(.98);
+}
+.dg-seg-btn[aria-pressed="true"] {
+  background: var(--dg-acc);
+  color: var(--dg-on-acc);
+}
+.dg-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 0 20px 6px;
+}
+.dg-status {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--dg-acc-soft);
+  color: var(--dg-acc);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.dg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dg-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 14px;
+  border: 1px solid var(--dg-line);
+  border-radius: 14px;
+  background: var(--dg-card);
+  color: var(--dg-ink);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 120ms cubic-bezier(.23, 1, .32, 1), background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.dg-row:active {
+  transform: scale(.985);
+}
+.dg-row-ic {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--dg-acc-soft);
+  color: var(--dg-acc);
+}
+.dg-row.is-alert .dg-row-ic {
+  background: var(--dg-warn-bg);
+  color: var(--dg-warn-ink);
+}
+.dg-row-ic svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dg-row-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dg-row-mod {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--dg-ink);
+}
+.dg-row-val {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--dg-mut);
+  overflow-wrap: anywhere;
+}
+.dg-row.is-alert .dg-row-val {
+  color: var(--dg-warn-ink);
+  font-weight: 600;
+}
+.dg-row-chev {
+  flex: none;
+  color: var(--dg-mut);
+  display: inline-flex;
+  align-items: center;
+}
+.dg-row-chev svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dg-pearl {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--dg-line);
+  border-radius: 14px;
+  background: var(--dg-card);
+}
+.dg-pearl-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--dg-acc);
+  margin: 0 0 4px;
+}
+.dg-pearl-txt {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--dg-ink);
+  overflow-wrap: anywhere;
+}
+.dg-empty {
+  padding: 20px 14px;
+  border: 1px solid var(--dg-line);
+  border-radius: 14px;
+  background: var(--dg-card);
+  text-align: left;
+}
+.dg-empty-t {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dg-ink);
+}
+.dg-empty-s {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--dg-mut);
+}
+.dg-skel {
+  height: 60px;
+  border-radius: 14px;
+  border: 1px solid var(--dg-line);
+  background: var(--dg-card);
+  opacity: .6;
+}
+.dg-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 20px 0;
+  flex: none;
+}
+.dg-foot-note {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--dg-mut);
+}
+.dg-settings-btn {
+  flex: none;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--dg-line);
+  border-radius: 10px;
+  background: var(--dg-card);
+  color: var(--dg-acc);
+  font: 600 13.5px/1.2 var(--sans, system-ui, -apple-system, sans-serif);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 120ms cubic-bezier(.23, 1, .32, 1), background-color 150ms ease-out;
+}
+.dg-settings-btn:active {
+  transform: scale(.97);
+}
+#dgSheet :is(button):focus-visible {
+  outline: 2px solid var(--dg-acc);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dg-preview-btn:hover,
+  .dg-settings-btn:hover,
+  .dg-close:hover {
+    background: var(--dg-s2, #eef2f0);
+  }
+  .dg-row:hover {
+    background: var(--dg-s2, #eef2f0);
+    border-color: var(--dg-acc);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-scrim,
+  #dgSheet.dg-sheet,
+  #dgSheet.dg-sheet.on,
+  .dg-preview-btn,
+  .dg-close,
+  .dg-seg-btn,
+  .dg-row,
+  .dg-settings-btn {
+    transition: none !important;
+  }
+}

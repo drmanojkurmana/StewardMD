@@ -37,14 +37,19 @@ test("digest-flags: smd_digest defaults OFF with query alias and zero side effec
 });
 
 test("digest: ES5 syntax check on shipped client files", () => {
-  for (const file of ["digest-flags.js", "digest.js"]) {
+  for (const file of ["digest-flags.js", "digest.js", "digest-ui.js"]) {
     const src = readFileSync(join(ROOT, file), "utf8");
-    // Ensure no ES6+ let/const/arrow/class/template-literal outside comments.
-    const stripped = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-    assert.ok(!/\b(let|const|class)\b/.test(stripped), file + " must stay ES5 (no let/const/class)");
-    assert.ok(!/=>/.test(stripped), file + " must stay ES5 (no arrow functions)");
-    assert.ok(!/`/.test(stripped), file + " must stay ES5 (no template literals)");
+    const noComments = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    assert.ok(!/[\u2013\u2014]/.test(noComments), file + " must have zero em-dash or en-dash in code/UI");
+    assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(noComments), file + " must have zero emojis");
+    // Strip single/double quoted string literals left-to-right before checking JS keywords.
+    const codeOnly = noComments.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
+    assert.ok(!/\b(let|const|class)\b/.test(codeOnly), file + " must stay ES5 (no let/const/class)");
+    assert.ok(!/=>/.test(codeOnly), file + " must stay ES5 (no arrow functions)");
+    assert.ok(!/`/.test(codeOnly), file + " must stay ES5 (no template literals)");
   }
+  const css = readFileSync(join(ROOT, "digest-ui.css"), "utf8");
+  assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(css), "digest-ui.css must have zero emojis");
 });
 
 test("digest scheduling: parseTime validates HH:MM inputs strictly", () => {
@@ -129,7 +134,7 @@ test("digest data readers: ICU solo store counts patients and pending tasks with
   const ls = makeStorage({
     stewardmd_icu_owner: "doc-1",
     "smd_icu_unit:doc-1": JSON.stringify({ unit: { cat: "icu", type: "ICU" } }),
-    "stewardmd_icu_roster:doc-1": JSON.stringify([
+    "stewardmd_icu_patients:doc-1": JSON.stringify([
       {
         id: "p1", name: "Ramesh Kulkarni", dx: "Septic shock", bed: "12A", mrn: "MRN-44120",
         state: {
@@ -348,4 +353,10 @@ test("digest runtime: flag-off is complete no-op; flag-on schedules LocalNotific
   assert.equal(rOff2.ok, true);
   assert.equal(rOff2.enabled, false);
   assert.ok(cancelCalls.some((c) => c.notifications.length === 2));
+
+  // Flag OFF -> SMD_DIGEST_UI is a complete no-op
+  vm.runInNewContext(readFileSync(join(ROOT, "digest-ui.js"), "utf8"), offBox);
+  assert.equal(offBox.SMD_DIGEST_UI.on(), false);
+  assert.equal(offBox.SMD_DIGEST_UI.settingsHTML(), "");
+  assert.equal(offBox.SMD_DIGEST_UI.openSheet(), false);
 });

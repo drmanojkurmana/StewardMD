@@ -245,8 +245,8 @@
     var owner = ownerOverride || ls.getItem("stewardmd_icu_owner") || "anon";
     var pref = safeJson(ls.getItem("smd_icu_unit:" + owner));
     var suffix = icuUnitSuffix(pref);
-    var rosterRaw = ls.getItem("stewardmd_icu_roster:" + owner + suffix);
-    if (!rosterRaw && suffix === "") rosterRaw = ls.getItem("stewardmd_icu_roster");
+    var rosterRaw = ls.getItem("stewardmd_icu_patients:" + owner + suffix);
+    if (!rosterRaw && suffix === "") rosterRaw = ls.getItem("stewardmd_icu_patients");
     var roster = safeJson(rosterRaw);
     if (!Array.isArray(roster)) roster = [];
 
