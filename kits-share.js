@@ -627,7 +627,20 @@
     setTimeout(function () { refreshBadge(true); }, 4000);
   }
 
-  var API = { on: flagOn, openInbox: openInbox, openAdd: openAdd, presetName: presetName, clearPreset: clearPreset, unread: unread, compose: compose, newCase: newCase, unitFor: unitFor, editUnit: editUnit, histAdd: histAdd, histRead: histRead,
+  function handoversWaiting() {
+    if (!flagOn()) return Promise.resolve({ ok: false, count: 0, disabled: true });
+    return api("GET", "msg/list").then(function (r) {
+      if (!r || r.status !== 200 || !r.body) return { ok: false, count: 0, status: r ? r.status : 0 };
+      var inbox = Array.isArray(r.body.inbox) ? r.body.inbox : [], n = 0;
+      for (var i = 0; i < inbox.length; i++) {
+        var m = inbox[i];
+        if (m && m.kind === "handover" && (m.status === "sent" || m.status === "seen")) n++;
+      }
+      return { ok: true, count: n };
+    }, function () { return { ok: false, count: 0, status: 0 }; });
+  }
+
+  var API = { on: flagOn, openInbox: openInbox, openAdd: openAdd, presetName: presetName, clearPreset: clearPreset, unread: unread, handoversWaiting: handoversWaiting, compose: compose, newCase: newCase, unitFor: unitFor, editUnit: editUnit, histAdd: histAdd, histRead: histRead,
     forgetSession: forgetSession, forgetPatient: forgetPatient, openFromPush: openFromPush, sendReviews: sendReviews, close: close, errText: errText, _waColleagueHtml: waColleagueHtml, _state: function () { return S; } };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   G.SMD_SHARE = API;
