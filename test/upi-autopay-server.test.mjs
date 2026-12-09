@@ -283,7 +283,7 @@ test("UPI AutoPay server routes, webhooks, idempotency, non-stacking & cancel", 
     let c1 = claimsByUid.get("u1");
     assert.equal(c1.pro, true);
     assert.equal(c1.source, "razorpay-sub");
-    assert.equal(c1.proExp, p1End * 1000);
+    assert.ok(Math.abs(c1.proExp - p1End * 1000) < 1000, "Pro ends at the paid period end (grantPro reads its own clock, so allow ms drift)");
 
     // Duplicate payment id in subscription.charged -> idempotent no-op (no stacking!)
     const rDup1 = await sendWh({
@@ -294,7 +294,7 @@ test("UPI AutoPay server routes, webhooks, idempotency, non-stacking & cancel", 
       },
     });
     assert.equal(rDup1.status, 200);
-    assert.equal(claimsByUid.get("u1").proExp, p1End * 1000);
+    assert.ok(Math.abs(claimsByUid.get("u1").proExp - p1End * 1000) < 1000, "Pro ends at the paid period end");   // grantPro reads its own clock: allow ms drift
 
     // payment.captured for the same subscription payment -> ignored (no double-grant!)
     const rCap = await sendWh({
@@ -304,7 +304,7 @@ test("UPI AutoPay server routes, webhooks, idempotency, non-stacking & cancel", 
       },
     });
     assert.equal(rCap.status, 200);
-    assert.equal(claimsByUid.get("u1").proExp, p1End * 1000);
+    assert.ok(Math.abs(claimsByUid.get("u1").proExp - p1End * 1000) < 1000, "Pro ends at the paid period end");   // grantPro reads its own clock: allow ms drift
 
     // Different payment id in the SAME paid period -> non-stacking (proExp stays at p1End * 1000)
     const rSamePeriod = await sendWh({
@@ -315,7 +315,7 @@ test("UPI AutoPay server routes, webhooks, idempotency, non-stacking & cancel", 
       },
     });
     assert.equal(rSamePeriod.status, 200);
-    assert.equal(claimsByUid.get("u1").proExp, p1End * 1000);
+    assert.ok(Math.abs(claimsByUid.get("u1").proExp - p1End * 1000) < 1000, "Pro ends at the paid period end");   // grantPro reads its own clock: allow ms drift
 
     // 2. subscription.charged for NEXT cycle -> extends to p2End without stacking
     const p2End = p1End + 30 * 86400;
@@ -327,7 +327,7 @@ test("UPI AutoPay server routes, webhooks, idempotency, non-stacking & cancel", 
       },
     });
     assert.equal(rChg.status, 200);
-    assert.equal(claimsByUid.get("u1").proExp, p2End * 1000);
+    assert.ok(Math.abs(claimsByUid.get("u1").proExp - p2End * 1000) < 1000, "Pro ends at the paid period end");   // grantPro reads its own clock: allow ms drift
 
     // Duplicate subscription creation is blocked while active
     const rDupCreate = await onRequest({ env, request: req("/razorpay/subscription", "POST", { planKey: "pro:monthly" }) });
@@ -480,7 +480,7 @@ test("UPI AutoPay server routes, webhooks, idempotency, non-stacking & cancel", 
         payment: { entity: { id: "pay_stack_1", amount: 59900 } },
       },
     });
-    assert.equal(claimsByUid.get("u_stack").proExp, p45 * 1000, "must not stack beyond existing further expiry");
+    assert.ok(Math.abs(claimsByUid.get("u_stack").proExp - p45 * 1000) < 1000, "must not stack beyond existing further expiry");   // grantPro reads its own clock: allow ms drift
 
     // Case B: user has 10 days left (T+10d); subscription pays until T+30d -> lands at T+30d (not T+40d)
     const p10 = nowSec + 10 * 86400;
@@ -492,7 +492,7 @@ test("UPI AutoPay server routes, webhooks, idempotency, non-stacking & cancel", 
         payment: { entity: { id: "pay_gap_1", amount: 59900 } },
       },
     });
-    assert.equal(claimsByUid.get("u_gap").proExp, p30 * 1000, "extends only to paid period end, not 10d + 30d");
+    assert.ok(Math.abs(claimsByUid.get("u_gap").proExp - p30 * 1000) < 1000, "extends only to paid period end, not 10d + 30d");   // grantPro reads its own clock: allow ms drift
 
     // Case C: halted subscription does not revoke an IAP / owner-comp Pro claim
     claimsByUid.set("u_iap", { pro: true, proExp: p45 * 1000, source: "iap-apple" });
