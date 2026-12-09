@@ -36,6 +36,7 @@
 // model named there is ignored, see envModel in _ai_usage.js).
 import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, needsNative } from "../../_runware.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
+import { buildSentenceProof } from "../../_maik_proof.js";
 
 const DEV_HOST = "https://generativelanguage.googleapis.com/v1beta/models";
 const MODEL_DEFAULT = MODEL_HARD_DEFAULT;
@@ -528,7 +529,14 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     if (lim && lim.hm) _tm.hm = lim.hm;
     if (lim && lim.pm) _tm.pm = lim.pm;   // pre-Gemini sub-stages, so the remaining 400ms is attributable too
     if (reason) _tm.endedBy = reason;
-    try { controller.enqueue(enc.encode("data: " + JSON.stringify(reason ? { done: true, stalled: true, _t: _tm } : { done: true, _t: _tm }) + "\n\n")); } catch (e) {}
+    const doneEv = reason ? { done: true, stalled: true, _t: _tm } : { done: true, _t: _tm };
+    if (!reason && lim && lim.buildProof && full) {
+      try {
+        const pr = lim.buildProof(full);
+        if (pr && pr.sentences) { doneEv.sentences = pr.sentences; doneEv.proofSources = pr.sources; }
+      } catch (e) {}
+    }
+    try { controller.enqueue(enc.encode("data: " + JSON.stringify(doneEv) + "\n\n")); } catch (e) {}
     try { controller.close(); } catch (e) {}
     try { if (onText) onText(full, usage); } catch (e) {}
   }
@@ -1891,6 +1899,7 @@ export async function onRequest(context) {
         const _mcfg = await maikCfg(env);
         _at("cfg");
         const wantStream = (new URL(request.url).searchParams.get("stream") === "1") && (((request.headers.get("Accept")) || "").indexOf("text/event-stream") >= 0);
+        const proofOn = String((env && env.MAIK_PROOF) || "") !== "0";
         const liveStream = ["1", "true", "on", "yes"].indexOf(String(env.MAIK_LIVE_STREAM || "").toLowerCase()) >= 0
           || new URL(request.url).searchParams.get("livestream") === "1";
         // ── Answer cache (flag MAIK_ANSWER_CACHE, default OFF) ──────────────────────────────────────
@@ -1960,8 +1969,9 @@ export async function onRequest(context) {
             _later(recordUsage(gate, { inTok: 0, outTok: 0, status: "cache" }));   // metered, never counted as a question (T36)
             const _cc = []; (pkg.grounding || []).forEach((g) => (g.provenance || []).forEach((p) => { if (p && _cc.indexOf(p) < 0) _cc.push(p); }));
             const _ht = scrubMetaTalk(_hit.text);   // answers cached before 2026-09-26 may still talk about "the provided text"
-            if (wantStream) return withCors(request, streamTextAsSSE(_ht));
-            return json({ text: _ht, mode: "grounded", citations: _cc, cached: true });
+            const _proofHit = proofOn ? buildSentenceProof(_ht, pkg) : null;
+            if (wantStream) return withCors(request, streamTextAsSSE(_ht, null, _proofHit ? { sentences: _proofHit.sentences, proofSources: _proofHit.sources } : null));
+            return json(Object.assign({ text: _ht, mode: "grounded", citations: _cc, cached: true }, _proofHit ? { sentences: _proofHit.sentences, proofSources: _proofHit.sources } : {}));
           }
           if (_wantRerank) _rerankP = rerankRetrieved(env, pkg.question, pkg.retrieved).catch(() => null);   // miss: now the re-rank
           _at("cache");
@@ -2076,7 +2086,7 @@ export async function onRequest(context) {
             // Populate the answer cache from the STREAM path too. waitUntil, because the response has
             // already been handed to the client by the time the last token lands (same pattern as the
             // router cache write below, which is why that one has always worked and this one did not).
-            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: full }, env)); } catch (e) {} } }, _tUp, { filter: metaTalkStream(), idleMs: streamIdleMs(env), totalMs: streamTotalMs(env), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : modelId(env), preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm, pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms } }));
+            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: full }, env)); } catch (e) {} } }, _tUp, { filter: metaTalkStream(), idleMs: streamIdleMs(env), totalMs: streamTotalMs(env), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : modelId(env), preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm, pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms }, buildProof: proofOn ? (fullText) => buildSentenceProof(fullText, pkg) : null }));
         }
         let text;
         // Non-stream path (native, or a stream that failed to open): use the SAME full system prompt +
@@ -2128,10 +2138,12 @@ export async function onRequest(context) {
         _later(recordUsage(gate, { ...tokens(nsSys.length + grounded.length, text), status: text ? "success" : "failed", noCount: _tier === 2 }));
         if (text) _countQuestion();
         if (_ckey && text) _later(putCachedAnswer(usageKv(env), _ckey, { text: text }, env));   // store for the next identical question
+        const _proof = (proofOn && text) ? buildSentenceProof(text, pkg) : null;
         // Client asked for a stream: hand the reliable whole-answer back over the SSE channel it's
         // already listening on (one delta + done). Renders immediately — no empty stream, no hang.
         if (wantStream) {
           _at("gen");
+          const _sseExtra = Object.assign({}, _cutShort ? { cutShort: true } : {}, _proof ? { sentences: _proof.sentences, proofSources: _proof.sources } : {});
           return withCors(request, streamTextAsSSE(text, _wantDiag ? {
             ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
             model: (_gm && _gm.model) || modelId(env),
@@ -2140,19 +2152,20 @@ export async function onRequest(context) {
             thoughtsTok: ((_gm && _gm.usage) || {}).thoughtsTokenCount || 0,
             candTok: ((_gm && _gm.usage) || {}).candidatesTokenCount || 0,
             chars: (text || "").length
-          } : null, _cutShort ? { cutShort: true } : null));
+          } : null, Object.keys(_sseExtra).length ? _sseExtra : null));
         }
         const cites = [];
         (pkg.grounding || []).forEach((g) => (g.provenance || []).forEach((p) => { if (p && cites.indexOf(p) < 0) cites.push(p); }));
+        const _proofFields = _proof ? { sentences: _proof.sentences, proofSources: _proof.sources } : {};
         if (_wantDiag) {
           const u = (_gm && _gm.usage) || {};
           _at("gen");
           const _diag = { ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
             cap: nsCap, chars: (text || "").length, model: (_gm && _gm.model) || modelId(env), finishReason: (_gm && _gm.finishReason) || "",
             promptTok: u.promptTokenCount || 0, thoughtsTok: u.thoughtsTokenCount || 0, candTok: u.candidatesTokenCount || 0, totalTok: u.totalTokenCount || 0 };
-          return json({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined, _diag: _diag });
+          return json(Object.assign({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined, _diag: _diag }, _proofFields));
         }
-        return json({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined });
+        return json(Object.assign({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined }, _proofFields));
       }
       // Legacy fallback: plain engine summary string (backward compatible).
       const summary = String(body.summary || "").slice(0, MAX_IN_CHARS);
