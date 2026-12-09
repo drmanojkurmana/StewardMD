@@ -34,7 +34,8 @@
 // AI transport config. Selection ONLY via env.AI_PROVIDER ("vertex" [primary, default]
 // | "developer"). Model via env.GEMINI_MODEL (default MODEL_HARD_DEFAULT, gemini-3.1-flash-lite; a retiring
 // model named there is ignored, see envModel in _ai_usage.js).
-import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, needsNative } from "../../_runware.js";
+import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative } from "../../_runware.js";
+import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel } from "../../_maik_tiers.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
@@ -325,7 +326,7 @@ const developerProvider = {
     const o = opts || {};
     const jr = await fetchJsonWithTimeout(`${DEV_HOST}/${modelFor(env, o)}:generateContent?key=${env.GEMINI_API_KEY}`,
       { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(genBody(parts, maxTokens, o)) }, o.timeoutMs || aiTimeoutMs(env));
-    { const _t = parseCandidates(jr.data, jr.status, o.meta); if (o.meta) o.meta.model = modelFor(env, o); return _t; }
+    { const _t = parseCandidates(jr.data, jr.status, o.meta); if (o.meta) { o.meta.model = modelFor(env, o); o.meta.provider = "developer"; } return _t; }
   },
   // Phase 2 — SSE streaming transport (returns the raw upstream Response; caller transforms).
   streamFetch: function (env, parts, maxTokens, opts) {
@@ -416,7 +417,7 @@ const vertexProvider = {
       if ((jr.status === 401 || jr.status === 403) && attempt === 0 && !vertexKey(env)) { _vTok = null; continue; }
       break;
     }
-    { const _t = parseCandidates(jr.data, jr.status, o.meta); if (o.meta) o.meta.model = modelFor(env, o); return _t; }
+    { const _t = parseCandidates(jr.data, jr.status, o.meta); if (o.meta) { o.meta.model = modelFor(env, o); o.meta.provider = "vertex"; } return _t; }
   },
   // Phase 2 — SSE streaming transport (returns the raw upstream Response; caller transforms).
   streamFetch: async function (env, parts, maxTokens, opts) {
@@ -448,7 +449,7 @@ const runwareProvider = {
     const o = opts || {};
     const r = await runwareGenerate(env, parts, Object.assign(runwareOpts(env, maxTokens, o), { timeoutMs: o.timeoutMs || aiTimeoutMs(env) }));
     const _t = parseCandidates(r.data, r.status, o.meta);
-    if (o.meta) o.meta.model = r.model;
+    if (o.meta) { o.meta.model = r.model; o.meta.provider = "runware"; }
     return _t;
   },
   // Text only (OpenAI SSE; functions/_sse_parse.js reads it). A media request is not streamed here.
@@ -482,19 +483,35 @@ function streamIdleMs(env) { const v = Number(env.MAIK_STREAM_IDLE_MS); return N
  * text streamed so far — a client-side abort would discard it. */
 function streamTotalMs(env) { const v = Number(env.MAIK_STREAM_TOTAL_MS); return Number.isFinite(v) && v > 0 ? v : 25000; }
 
+function attemptOptsForProvider(name, opts) {
+  if (!opts || name === "runware") return opts;
+  if (opts.fallbackModel && opts.model && String(opts.model).indexOf(":") >= 0) {
+    return Object.assign({}, opts, { model: opts.fallbackModel });
+  }
+  return opts;
+}
+
 async function geminiStreamUpstream(env, parts, maxTokens, opts) {
   const order = providerOrder(env, opts);
   let lastErr = null;
   for (const name of order) {
     const p = PROVIDERS[name];
     if (!p || !p.available(env) || !p.streamFetch) { lastErr = new Error(name + " stream unavailable"); continue; }
+    const po = attemptOptsForProvider(name, opts);
     // Bound how long we wait for the upstream to RESPOND. Without this a provider that never answers
     // blocks the whole request, and the clinician waits on a connection that will never open.
     const ctrl = new AbortController();
     const t = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, streamConnectMs(env));
     try {
-      const r = await p.streamFetch(env, parts, maxTokens, Object.assign({}, opts || {}, { signal: ctrl.signal }));
-      if (r && r.ok && r.body) { clearTimeout(t); return r; }
+      const r = await p.streamFetch(env, parts, maxTokens, Object.assign({}, po || {}, { signal: ctrl.signal }));
+      if (r && r.ok && r.body) {
+        clearTimeout(t);
+        if (po && po.meta) {
+          po.meta.provider = name;
+          po.meta.model = name === "runware" ? runwareModel(env, po.model, false) : modelFor(env, po);
+        }
+        return r;
+      }
       lastErr = new Error(name + " stream HTTP " + (r && r.status));
     } catch (e) { lastErr = e; }
     finally { clearTimeout(t); }
@@ -599,9 +616,13 @@ function providerOrder(env, opts) {
   // AI_PROVIDER=runware -> Runware first, Google after. Otherwise Runware, when its key is set, is the
   // last resort after both Google providers (owner, 2026-11-14).
   const sel = String(env.AI_PROVIDER || "vertex").toLowerCase();
-  if (sel === "runware") return ["runware", "vertex", "developer"];
-  const base = sel === "vertex" ? ["vertex", "developer"] : ["developer", "vertex"];
-  return runwareKey(env) ? base.concat(["runware"]) : base;
+  const order = sel === "runware"
+    ? ["runware", "vertex", "developer"]
+    : (function () { const base = sel === "vertex" ? ["vertex", "developer"] : ["developer", "vertex"]; return runwareKey(env) ? base.concat(["runware"]) : base; })();
+  if (opts && opts.preferRunware && order.indexOf("runware") > 0) {
+    return ["runware"].concat(order.filter(function (n) { return n !== "runware"; }));
+  }
+  return order;
 }
 function aiEnabled(env) { return PROVIDERS.vertex.available(env) || PROVIDERS.developer.available(env) || PROVIDERS.runware.available(env); }
 
@@ -671,7 +692,8 @@ export async function callGemini(env, parts, maxTokens, opts) {
       if (left < MIN_ATTEMPT_MS) throw lastErr || new Error("AI deadline exceeded");
       // deadlineMs rides along in opts; genBody/chatBody/nativeTask whitelist the fields they send, so it
       // never reaches a provider's request body.
-      try { const out = await p.generate(env, parts, maxTokens, Object.assign({}, opts || {}, { timeoutMs: Math.min(attemptCap, left) })); _lastSuccess[name] = new Date().toISOString(); return out; }
+      const po = attemptOptsForProvider(name, opts);
+      try { const out = await p.generate(env, parts, maxTokens, Object.assign({}, po || {}, { timeoutMs: Math.min(attemptCap, left) })); _lastSuccess[name] = new Date().toISOString(); return out; }
       catch (e) {
         lastErr = e;
         if (!failoverAllowed(e)) throw e;                   // 400: malformed request, every provider refuses it
@@ -1618,6 +1640,12 @@ export async function onRequest(context) {
         out.ratesProvisional = true;
       }
     } catch (e) {}
+    try {
+      const _uc = await verifiedClaimsFor(request, env).catch(() => null);
+      const canUseHigh = isPayingSubscriber(env, _uc, null, Date.now());
+      const hq = await getHighUsage(env, store, key, Date.now());
+      out.effortTiers = { enabled: effortTiersOn(env), canUseHigh, highUsed: hq.used, highLimit: hq.limit, highRemaining: canUseHigh ? hq.remaining : 0 };
+    } catch (e) {}
     return json(out);
   }
 
@@ -1690,7 +1718,7 @@ export async function onRequest(context) {
   const _hm = {};   // sub-stage marks inside the "head" region, so its ~1.1s is attributable
   // Deferred per-module question count for /explain (T36): committed once, only for a generated answer.
   let _moduleCommit = null;
-  const _countQuestion = () => { const c = _moduleCommit; _moduleCommit = null; if (c) { try { context.waitUntil(Promise.resolve().then(c).catch(() => {})); } catch (e) {} } };
+  const _countQuestion = (extra) => { const c = _moduleCommit; _moduleCommit = null; if (c) { try { return Promise.resolve().then(() => c(extra)).catch(() => {}); } catch (e) {} } return Promise.resolve(); };
   // Metering writes never delay the answer (T15).
   const _later = (p) => { try { context.waitUntil(Promise.resolve(p).catch(() => {})); } catch (e) {} };
   let body = {};
@@ -1841,9 +1869,46 @@ export async function onRequest(context) {
          * touches no PHI, and a refused request is the rare case. Never reordered the other way -
          * the gate's REFUSAL still happens before any answer is generated. */
         const _gateP = checkQuota(env, request, hasDx ? "case" : "general", { waitUntil: context.waitUntil.bind(context) });
+        const _effortOn = effortTiersOn(env) && !isTutor;
+        let _tierDocKey = null, _tierRes = null;
+        const _tierP = _effortOn ? (async () => {
+          try {
+            const [_tWho, _tClaims] = await Promise.all([
+              identify(request, env).catch(() => null),
+              verifiedClaimsFor(request, env).catch(() => null),
+            ]);
+            const _rawKey = _tWho ? usageKeyFor(_tWho) : null;
+            _tierDocKey = (_acStore && _rawKey) ? await poolKeyFor(_acStore, _rawKey) : _rawKey;
+            _tierRes = await resolveExplainTier(env, _acStore, {
+              doctorKey: _tierDocKey, claims: _tClaims,
+              depth: body && body.depth, effort: body && body.effort,
+              emergencyCheap: _emergency && _emergency.mode === "cheap",
+            });
+          } catch (e) { _tierRes = null; }
+        })() : Promise.resolve();
         // Effective MaiK config = owner runtime overrides (AI Control Center, KV) layered over env,
         // cached per isolate like the other config (T15; maikCfg).
-        const _mcfg = await maikCfg(env);
+        const [_mcfg] = await Promise.all([maikCfg(env), _tierP]);
+        const _effModel = (_tierRes && _tierRes.model) || null;
+        const _effFallbackModel = (_tierRes && _tierRes.actual === "low") ? tierModel(env, "medium") : undefined;
+        const _effPreferRunware = !!(_tierRes && _tierRes.actual === "low" && String(_effModel || "").indexOf(":") >= 0 && runwareAvailable(env));
+        const _buildTierInfo = (usedModel, consumedHigh) => {
+          if (!_tierRes) return null;
+          const used = consumedHigh ? (_tierRes.highUsed + 1) : _tierRes.highUsed;
+          const rem = _tierRes.canUseHigh ? Math.max(0, _tierRes.highLimit - used) : 0;
+          return {
+            requested: _tierRes.requested,
+            actual: _tierRes.actual,
+            model: usedModel || _tierRes.model,
+            downgraded: _tierRes.downgraded,
+            reason: _tierRes.reason,
+            note: _tierRes.note,
+            canUseHigh: _tierRes.canUseHigh,
+            highLimit: _tierRes.highLimit,
+            highUsed: used,
+            highRemaining: rem,
+          };
+        };
         _at("cfg");
         const wantStream = (new URL(request.url).searchParams.get("stream") === "1") && (((request.headers.get("Accept")) || "").indexOf("text/event-stream") >= 0);
         const liveStream = ["1", "true", "on", "yes"].indexOf(String(env.MAIK_LIVE_STREAM || "").toLowerCase()) >= 0
@@ -1880,7 +1945,7 @@ export async function onRequest(context) {
         let _ckey = null, _hitP = null;
         if (_cacheEligible) {
           try {
-            _ckey = await answerCacheKey(sha256hex, env, { question: pkg.question, depth: body && body.depth, audience: pkg.audience, model: modelId(env), version: _mcfg.cacheVersion, tier: _tier, kb: kbFingerprint(pkg), doctor: pkg.doctor });
+            _ckey = await answerCacheKey(sha256hex, env, { question: pkg.question, depth: body && body.depth, audience: pkg.audience, model: _tierRes ? (_tierRes.actual + ":" + _effModel) : modelId(env), version: _mcfg.cacheVersion, tier: _tier, kb: kbFingerprint(pkg), doctor: pkg.doctor });
             if (_ckey && !(body && body.regen)) _hitP = getCachedAnswer(usageKv(env), _ckey).catch(() => null);
           } catch (e) { _ckey = null; }
         }
@@ -1908,13 +1973,15 @@ export async function onRequest(context) {
         if (_hitP) {
           const _hit = await _hitP;
           if (_hit && _hit.text) {
-            _later(recordUsage(gate, { inTok: 0, outTok: 0, status: "cache" }));   // metered, never counted as a question (T36)
+            _later(recordUsage(gate, { inTok: 0, outTok: 0, model: _effModel || modelId(env), status: "cache" }));   // metered, never counted as a question (T36)
             const _cc = []; (pkg.grounding || []).forEach((g) => (g.provenance || []).forEach((p) => { if (p && _cc.indexOf(p) < 0) _cc.push(p); }));
             const _ht = scrubMetaTalk(_hit.text);   // answers cached before 2026-09-26 may still talk about "the provided text"
             const _fcHit = _freeCheckOn ? freeCheckAnswer(_ht, pkg) : null;
             const _uHit = (_fcHit && _fcHit.checked) ? _fcHit.unsupported : [];
-            if (wantStream) return withCors(request, streamTextAsSSE(_ht, null, _uHit.length ? { unsupported: _uHit } : null));
-            return json({ text: _ht, mode: "grounded", citations: _cc, cached: true, unsupported: _uHit });
+            const _hitTierInfo = _buildTierInfo(_effModel || modelId(env), false);
+            const _hitExtra = Object.assign({}, _uHit.length ? { unsupported: _uHit } : {}, _hitTierInfo ? { tierInfo: _hitTierInfo } : {}, (_hitTierInfo && _hitTierInfo.note) ? { tierNote: _hitTierInfo.note } : {});
+            if (wantStream) return withCors(request, streamTextAsSSE(_ht, null, Object.keys(_hitExtra).length ? _hitExtra : null));
+            return json(Object.assign({ text: _ht, mode: "grounded", citations: _cc, cached: true, unsupported: _uHit }, _hitTierInfo ? { tierInfo: _hitTierInfo } : {}, (_hitTierInfo && _hitTierInfo.note) ? { tierNote: _hitTierInfo.note } : {}));
           }
           _at("cache");
         }
@@ -1998,14 +2065,29 @@ export async function onRequest(context) {
         if (wantStream && liveStream) {
           let up = null;
           const _tUp = Date.now();   // when we ISSUE the upstream request — the baseline for firstTokMs
-          try { up = await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, { system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true, model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : undefined }); } catch (e) { up = null; _mark.streamErr = String((e && e.message) || e).slice(0, 120); }
+          const _streamReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
+          try { up = await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, { system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true, model: _streamReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, noTier: _effortOn ? true : undefined, meta: _gm }); } catch (e) { up = null; _mark.streamErr = String((e && e.message) || e).slice(0, 120); }
           _at("streamOpen"); _mark.liveStream = !!up;
-          if (up) return withCors(request, streamGeminiToSSE(up, function (full, usage) { try { _later(recordUsage(gate, { ...usageTokens({ usage: usage }, sysA.length + grounded.length, full), status: full ? "success" : "failed", noCount: _tier === 2 })); } catch (e) {}
-            if (full) _countQuestion();
+          const _streamUsedModel = (_gm && _gm.model) || _streamReqModel || modelId(env);
+          const _isTier2 = !!(body && body.tier === 2 && body.priorLead);
+          if (up) return withCors(request, streamGeminiToSSE(up, function (full, usage) {
+            const _sTok = usageTokens({ usage: usage }, sysA.length + grounded.length, full);
+            const _sHigh = !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2);
+            if (_sHigh && _acStore && _tierDocKey) { try { context.waitUntil(recordHighUse(_acStore, _tierDocKey).catch(() => {})); } catch (e) {} }
+            try {
+              _later(Promise.resolve(recordUsage(gate, { ..._sTok, model: _streamUsedModel, status: full ? "success" : "failed", noCount: _tier === 2 }))
+                .then(() => { if (full) return _countQuestion({ model: _streamUsedModel, provider: _gm && _gm.provider, status: "success", feature: _tierRes ? ("effort:" + _tierRes.actual) : "" }); }));
+            } catch (e) {}
             // Populate the answer cache from the STREAM path too. waitUntil, because the response has
             // already been handed to the client by the time the last token lands (same pattern as the
             // router cache write below, which is why that one has always worked and this one did not).
-            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: full }, env)); } catch (e) {} } }, _tUp, { filter: metaTalkStream(), idleMs: streamIdleMs(env), totalMs: streamTotalMs(env), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : modelId(env), preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm, pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms }, onBeforeDone: function (full) { const fc = _freeCheckOn ? freeCheckAnswer(full, pkg) : null; return (fc && fc.checked && fc.unsupported.length) ? { unsupported: fc.unsupported } : null; } }));
+            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: full }, env)); } catch (e) {} }
+          }, _tUp, { filter: metaTalkStream(), idleMs: streamIdleMs(env), totalMs: streamTotalMs(env), model: _streamUsedModel, preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm, pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms }, onBeforeDone: function (full) {
+            const fc = _freeCheckOn ? freeCheckAnswer(full, pkg) : null;
+            const _sTierInfo = _buildTierInfo(_streamUsedModel, !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2));
+            const outDone = Object.assign({}, (fc && fc.checked && fc.unsupported.length) ? { unsupported: fc.unsupported } : {}, _sTierInfo ? { tierInfo: _sTierInfo } : {}, (_sTierInfo && _sTierInfo.note) ? { tierNote: _sTierInfo.note } : {});
+            return Object.keys(outDone).length ? outDone : null;
+          } }));
         }
         let text;
         // Non-stream path (native, or a stream that failed to open): use the SAME full system prompt +
@@ -2029,8 +2111,10 @@ export async function onRequest(context) {
         // 3.3s of pure generation for a 68-token, "keep it short" answer with a 901-token prompt -
         // the model tier, not the output cap, was the real cost; the answer already finished at
         // STOP well under the 2560-token cap). isTutor takes precedence over complex-based tiering.
-        try { text = await gen([{ text: grounded }], nsCap, { system: nsSys, temperature: hasDx ? 0.25 : 0.45, maik: true, complex: looksComplex(pkg && pkg.question), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : undefined }); }
-        catch (e) { _later(recordUsage(gate, { inTok: estTokens(nsSys.length + grounded.length), outTok: 0, status: "failed" })); throw e; }
+        const _nsReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
+        const _nsGenOpts = { system: nsSys, temperature: hasDx ? 0.25 : 0.45, maik: true, complex: looksComplex(pkg && pkg.question), model: _nsReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, noTier: _effortOn ? true : undefined };
+        try { text = await gen([{ text: grounded }], nsCap, _nsGenOpts); }
+        catch (e) { _later(recordUsage(gate, { inTok: estTokens(nsSys.length + grounded.length), outTok: 0, model: _nsReqModel || modelId(env), status: "failed" })); throw e; }
         /* WHY THE MODEL STOPPED (owner, 2026-10-10: an answer ended mid table header, twice). Anything but STOP
          * is a cut answer that used to be served as if whole. One more attempt, on a different sample (which
          * avoids RECITATION and a filter that tripped once) and, for MAX_TOKENS, with double the budget; the
@@ -2043,7 +2127,7 @@ export async function onRequest(context) {
             const _first = { text: text, finish: _finish };
             try {
               _mark.cutRetry = _finish;
-              const t2 = await gen([{ text: grounded }], _fa.moreTokens ? Math.min(nsCap * 2, 8192) : nsCap, { system: nsSys, temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7), maik: true, complex: looksComplex(pkg && pkg.question), model: isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : undefined });
+              const t2 = await gen([{ text: grounded }], _fa.moreTokens ? Math.min(nsCap * 2, 8192) : nsCap, Object.assign({}, _nsGenOpts, { temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) }));
               const best = betterAttempt(_first, { text: t2, finish: (_gm && _gm.finishReason) || "" });
               text = best.text; _finish = best.finish;
             } catch (e) { text = _first.text; _finish = _first.finish; }
@@ -2054,19 +2138,25 @@ export async function onRequest(context) {
         // Know more must not restate the bottom line the clinician has just read.
         if (_tier === 2 && body && body.priorLead) text = dropRepeatedLead(text, String(body.priorLead).slice(0, 4000));
         text = scrubMetaTalk(text);   // never "the passage you sent is irrelevant" (2026-09-26); before the cache write
-        _later(recordUsage(gate, { ...tokens(nsSys.length + grounded.length, text), status: text ? "success" : "failed", noCount: _tier === 2 }));
-        if (text) _countQuestion();
+        const _usedModel = (_gm && _gm.model) || _nsReqModel || modelId(env);
+        const _tok = tokens(nsSys.length + grounded.length, text);
+        const _isTier2 = !!(body && body.tier === 2 && body.priorLead);
+        const _didConsumeHigh = !!(text && _tierRes && _tierRes.actual === "high" && !_isTier2);
+        if (_didConsumeHigh && _acStore && _tierDocKey) _later(recordHighUse(_acStore, _tierDocKey));
+        _later(Promise.resolve(recordUsage(gate, { ..._tok, model: _usedModel, status: text ? "success" : "failed", noCount: _tier === 2 }))
+          .then(() => { if (text) return _countQuestion({ model: _usedModel, provider: _gm && _gm.provider, latencyMs: Date.now() - _t0, status: "success", feature: _tierRes ? ("effort:" + _tierRes.actual) : "" }); }));
         if (_ckey && text) _later(putCachedAnswer(usageKv(env), _ckey, { text: text }, env));   // store for the next identical question
         const _fc = _freeCheckOn ? freeCheckAnswer(text, pkg) : null;
         const _unsupported = (_fc && _fc.checked) ? _fc.unsupported : [];
+        const _tierOut = _buildTierInfo(_usedModel, _didConsumeHigh);
         // Client asked for a stream: hand the reliable whole-answer back over the SSE channel it's
         // already listening on (one delta + done). Renders immediately — no empty stream, no hang.
         if (wantStream) {
           _at("gen");
-          const _sseExtra = Object.assign({}, _cutShort ? { cutShort: true } : {}, _unsupported.length ? { unsupported: _unsupported } : {});
+          const _sseExtra = Object.assign({}, _cutShort ? { cutShort: true } : {}, _unsupported.length ? { unsupported: _unsupported } : {}, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {});
           return withCors(request, streamTextAsSSE(text, _wantDiag ? {
             ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
-            model: (_gm && _gm.model) || modelId(env),
+            model: _usedModel,
             finishReason: (_gm && _gm.finishReason) || "",
             promptTok: ((_gm && _gm.usage) || {}).promptTokenCount || 0,
             thoughtsTok: ((_gm && _gm.usage) || {}).thoughtsTokenCount || 0,
@@ -2080,11 +2170,11 @@ export async function onRequest(context) {
           const u = (_gm && _gm.usage) || {};
           _at("gen");
           const _diag = { ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
-            cap: nsCap, chars: (text || "").length, model: (_gm && _gm.model) || modelId(env), finishReason: (_gm && _gm.finishReason) || "",
+            cap: nsCap, chars: (text || "").length, model: _usedModel, finishReason: (_gm && _gm.finishReason) || "",
             promptTok: u.promptTokenCount || 0, thoughtsTok: u.thoughtsTokenCount || 0, candTok: u.candidatesTokenCount || 0, totalTok: u.totalTokenCount || 0 };
-          return json({ text: text, mode: "grounded", citations: cites, unsupported: _unsupported, cutShort: _cutShort || undefined, _diag: _diag });
+          return json(Object.assign({ text: text, mode: "grounded", citations: cites, unsupported: _unsupported, cutShort: _cutShort || undefined, _diag: _diag }, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {}));
         }
-        return json({ text: text, mode: "grounded", citations: cites, unsupported: _unsupported, cutShort: _cutShort || undefined });
+        return json(Object.assign({ text: text, mode: "grounded", citations: cites, unsupported: _unsupported, cutShort: _cutShort || undefined }, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {}));
       }
       // Legacy fallback: plain engine summary string (backward compatible).
       const summary = String(body.summary || "").slice(0, MAX_IN_CHARS);
@@ -2093,7 +2183,7 @@ export async function onRequest(context) {
       if (!gate.ok) return json({ error: "quota", reason: gate.reason, needsPro: !!gate.needsPro, message: gate.message }, gate.needsPro ? 402 : 429);
       const prompt = EXPLAIN_SYS + "\n\n--- ENGINE OUTPUT ---\n" + summary + (body.question ? "\n\nClinician question: " + String(body.question).slice(0, 500) : "");
       const text = await gen([{ text: prompt }], MAX_OUT, { maik: true, complex: looksComplex(pkg && pkg.question) });   // MaiK explain (legacy path)
-      await recordUsage(gate, { ...tokens(prompt.length, text), status: "success" });
+      await recordUsage(gate, { ...tokens(prompt.length, text), model: (_gm && _gm.model) || modelId(env), status: "success" });
       return json({ text: text, mode: "summary" });
     }
     if (seg === "verify") {

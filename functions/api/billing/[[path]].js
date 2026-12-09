@@ -16,7 +16,7 @@
  * set the real amounts before launch. iOS/Android use native IAP (StoreKit/Play Billing); those
  * webhooks are scaffolded here and finish once the store products + credentials exist.
  */
-import { identify } from "../../_fbauth.js";
+import { identify, verifiedClaimsFor } from "../../_fbauth.js";
 import { ownerOK } from "../../_adminauth.js";
 import { entitlementFor, grantPro, revokePro, promoUntil, promoActive } from "../../_entitlement.js";
 import { markFirstSeen } from "../../_lifecycle.js";
@@ -28,6 +28,8 @@ import { createCoupon, redeemCoupon, revokeCoupon, listCoupons } from "../../_co
 import { identify as usageIdentify, usageKeyFor, usageKv, meterEmail, usageConfig } from "../../_usage.js";
 import { allowanceMatrix } from "../../_aibudget.js";
 import { getCredits, dailyCostCap, adminSetCredits, addCredits, setUserCostCap, costCapOn, foundingDailyCap, grantFoundingPool, addTokens, inrToMt, MT_PER_INR, tokenPackFor, tokenPacks } from "../../_credits.js";
+import { poolKeyFor } from "../../_ai_usage.js";
+import { effortTiersOn, isPayingSubscriber, getHighUsage } from "../../_maik_tiers.js";
 import { getEntitlement, writeEntitlement, clinicLimit, deviceLimit, recordTierPurchase, effectiveTierFor, oncoAddonActive } from "../../_entitlements.js";
 import { oncoTrialState } from "../../_features.js";
 import { deviceLockOn } from "../../_devices.js";
@@ -329,6 +331,17 @@ export async function onRequest(context) {
           subExtra = { rzpSubsOn: true, subscription: publicSubView(subRec, Date.now()) };
         } catch (e) { subExtra = { rzpSubsOn: true, subscription: null }; }
       }
+      let effortTiers = null;
+      try {
+        const claims = (uid ? await getUserClaims(env, uid).catch(() => null) : null) || (await verifiedClaimsFor(request, env).catch(() => null));
+        const claimsWithEmail = claims && _em && !claims.email ? Object.assign({}, claims, { email: _em }) : claims;
+        const canUseHigh = isPayingSubscriber(env, claimsWithEmail, ent, Date.now());
+        const who = await usageIdentify(request, env).catch(() => null);
+        const kv = usageKv(env);
+        const hqKey = who ? await poolKeyFor(kv, usageKeyFor(who)) : null;
+        const hq = await getHighUsage(env, kv, hqKey, Date.now());
+        effortTiers = { enabled: effortTiersOn(env), canUseHigh, highUsed: hq.used, highLimit: hq.limit, highRemaining: canUseHigh ? hq.remaining : 0 };
+      } catch (e) { effortTiers = null; }
       return json(Object.assign({
         signedIn: !!uid, promoUntil: promoUntil(env), credits, costCap, costCapOn: costCapOn(env),
         quota: quota, quotaOn: quotaOn(env),
@@ -339,7 +352,7 @@ export async function onRequest(context) {
         tier: effectiveTierFor(ent), tierExp: (ent && ent.tierExp) || null,
         prepPro: prepProView(ent, Date.now(), env),
         oncoAddon: oncoAddonActive(ent), oncoTrialEndsAt: (ent && ent.oncoTrialStart) ? oncoTrialState(ent).endsAt : null,
-      }, subExtra || {}, state));
+      }, effortTiers ? { effortTiers } : {}, subExtra || {}, state));
     }
     // ---- owner billing overview: provider config (booleans, never secrets) + flags + founding + plans ----
     if (method === "GET" && seg === "admin" && sub === "overview") {

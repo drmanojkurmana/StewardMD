@@ -263,3 +263,22 @@ html body #maikSheet.maik-polished .maik-cmp-in #maikExtract svg{width:17px;heig
 html body #maikSheet.maik-polished .maik-cmp-in #maikExtract::before{content:"";position:absolute;inset:-4px -2px}
 html body #maikSheet.maik-polished .maik-cmp-in #maikExtract.busy{opacity:.85}
 html body #maikSheet.maik-polished .maik-verify{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;font-weight:500;line-height:1.45;border-radius:10px;padding:8px 12px;margin-top:8px}
+/* Effort tier selector (Low / Medium / High) + daily High remaining indicator. */
+html body #maikSheet.maik-polished .maik-effort{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;margin-top:8px}
+html body #maikSheet.maik-polished .maik-effort[hidden]{display:none}
+html body #maikSheet.maik-polished .maik-effort-seg{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:14px;border:1px solid var(--mk-ctl-bd);background:var(--mk-ctl-bg);max-width:100%}
+html body #maikSheet.maik-polished .maik-effort-opt{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;height:44px;padding:0 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#334155;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:0;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out,transform .12s ease-out}
+html body.dark #maikSheet.maik-polished .maik-effort-opt,html body.v3-dark #maikSheet.maik-polished .maik-effort-opt{color:#cbd5e1}
+html body #maikSheet.maik-polished .maik-effort-opt:active:not(:disabled){transform:scale(.97)}
+html body #maikSheet.maik-polished .maik-effort-opt.on{background:var(--mk-bg);color:var(--mk-teal);border-color:var(--mk-ctl-bd)}
+html body #maikSheet.maik-polished .maik-effort-opt.locked,html body #maikSheet.maik-polished .maik-effort-opt:disabled{opacity:.58;cursor:default}
+html body #maikSheet.maik-polished .maik-effort-lock{display:inline-flex;align-items:center;flex:none}
+html body #maikSheet.maik-polished .maik-effort-lock[hidden]{display:none}
+html body #maikSheet.maik-polished .maik-effort-lock svg{width:11px;height:11px}
+html body #maikSheet.maik-polished .maik-effort-opt:focus-visible{outline:2px solid var(--mk-teal)!important;outline-offset:2px!important}
+html body #maikSheet.maik-polished .maik-effort-meta{font:500 12px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;color:#475569;white-space:nowrap;margin-left:auto;padding-right:2px}
+html body.dark #maikSheet.maik-polished .maik-effort-meta,html body.v3-dark #maikSheet.maik-polished .maik-effort-meta{color:#94a3b8}
+html body #maikSheet.maik-polished .maik-tiernote{margin:0 0 8px;font:500 12px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#475569}
+html body.dark #maikSheet.maik-polished .maik-tiernote,html body.v3-dark #maikSheet.maik-polished .maik-tiernote{color:#94a3b8}
+@media (max-width:350px){html body #maikSheet.maik-polished .maik-effort-opt{padding:0 9px;font-size:12px}html body #maikSheet.maik-polished .maik-effort-meta{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){html body #maikSheet.maik-polished .maik-effort-opt{transition:none}html body #maikSheet.maik-polished .maik-effort-opt:active:not(:disabled){transform:none}}
