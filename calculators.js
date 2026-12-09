@@ -710,7 +710,7 @@
         out="MELD-Na = <b>"+meldna+"</b> (MELD "+meld+").";
         head=meldna; hu="MELD-Na";
       }
-      var mort=meld<=9?"~1.9%":meld<=19?"~6%":meld<=29?"~19.6%":meld<=39?"~52.6%":"~71.3%";
+      var mort=head<=9?"~1.9%":head<=19?"~6%":head<=29?"~19.6%":head<=39?"~52.6%":"~71.3%";
       return { v:head, u:hu, i:out+" 3-month mortality ≈ "+mort+"." };
     } },
 
@@ -9157,7 +9157,7 @@
           else res.innerHTML="";
         }
         updateScoreCard(c, out);
-        if(fromBtn && !_suppressCb && _resultCb && id===_resultCbId && out && !out.err){ try { _resultCb(id, out); } catch(e){} }
+        if(fromBtn && !_suppressCb && _resultCb && id===_resultCbId && out && !out.err && missingCount(c)===0){ try { _resultCb(id, out); } catch(e){} }
         return out;
       }
       return out;

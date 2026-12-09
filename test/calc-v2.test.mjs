@@ -90,3 +90,10 @@ test("How? never itemises formulas or interacting criteria", () => {
   const cv = { age: 60, wt: 70, scr: 1.2, sex: "m" };
   assert.equal(V2.howPoints(crcl, cv, crcl.compute(cv)), null);
 });
+
+test("MELD-Na mortality follows the MELD-Na score, not plain MELD (audit 2026-12-09)", () => {
+  const c = window.MEDCALC._calcs.find((x) => x.id === "meld");
+  const out = c.compute({ bili: 2.0, inr: 1.5, cr: 1.8, na: 130, dial: false });
+  assert.equal(out.v, 24);
+  assert.match(out.i, /~19\.6%/);
+});
