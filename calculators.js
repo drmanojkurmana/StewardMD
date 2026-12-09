@@ -8905,6 +8905,112 @@
     var btn=document.querySelector('[data-switch="'+fid+'"]');
     if(btn){ btn.classList.toggle("on", !!inp.checked); btn.setAttribute("aria-checked", inp.checked?"true":"false"); }
   }
+  /* Formula steps come from calculators-how.js: each calculator's own compute code, instrumented at build time
+     (scripts/gen-calc-how.mjs) to record every intermediate value and decision. Loaded on first use. */
+  var _howQ=null;
+  function loadHow(cb){
+    if(window.MEDCALC_HOW){ cb(); return; }
+    if(_howQ){ _howQ.push(cb); return; }
+    _howQ=[cb];
+    var me=document.querySelector('script[src*="calculators.js"]'), q=me?String(me.getAttribute("src")).split("?")[1]:"";
+    var sc=document.createElement("script"); sc.src="/calculators-how.js"+(q?"?"+q:""); sc.async=true;
+    sc.onload=sc.onerror=function(){ var l=_howQ; _howQ=null; l.forEach(function(f){ try{ f(); }catch(e){} }); };
+    document.head.appendChild(sc);
+  }
+  function howTrace(c, v){
+    var h=window.MEDCALC_HOW&&window.MEDCALC_HOW[c.id]; if(!h) return null;
+    var tr=[], byId={};
+    function add(id, val, refs){
+      if(byId[id]){ byId[id].val=val; byId[id].refs=refs; byId[id].n++; return; }
+      var st={ id:id, t:h.t[id], val:val, refs:refs, n:1 }; byId[id]=st; tr.push(st);
+    }
+    var w={}; for(var k in v) w[k]=v[k];
+    var out;
+    try { out=h.f(window.MEDCALC._h, function(id, val, refs){ add(id, val, refs); }, function(id, refs, x){ add(id, !!x, refs); return x; }, function(id, refs, x){ add(id, x&&x.v, refs); return x; }, [])(w); }
+    catch(e){ return null; }
+    return { steps:tr, out:out };
+  }
+  function fmtN(x){
+    if(typeof x==="boolean") return x?"yes":"no";
+    if(typeof x==="number"){ if(!isFinite(x)) return String(x); var r=Math.round(x*10000)/10000; return (r<0?"−":"")+String(Math.abs(r)); }
+    if(x==null) return "";
+    return "“"+stripTags(String(x))+"”";
+  }
+  var SCORE_NAMES={s:1,sc:1,score:1,tot:1,total:1,pts:1,points:1,sum:1};
+  function varName(c, n){
+    for(var i=0;i<c.inputs.length;i++) if(c.inputs[i].id===n) return cleanLabel(c.inputs[i].label, c.inputs[i].unit);
+    return SCORE_NAMES[n]?"Score":n;
+  }
+  // Fill a template: {id} = input, [name] = variable. Quoted option values read as their option labels.
+  function fillTpl(c, st, v, sub){
+    var t=st.t, refs=t.r||[], optMap={};
+    (t.i||[]).forEach(function(id){ c.inputs.forEach(function(f){ if(f.id===id&&f.type==="select") (f.opts||[]).forEach(function(o){ optMap[String(o.v)]=answerText(f, o.v); }); }); });
+    var e=t.e.replace(/“([^”]*)”/g, function(m, q){ return optMap.hasOwnProperty(q)?"“"+optMap[q]+"”":m; });
+    return e.replace(/\{([^}]+)\}|\[([^\]]+)\]/g, function(m, inp, vr){
+      if(inp!=null){
+        if(!sub){ for(var i=0;i<c.inputs.length;i++) if(c.inputs[i].id===inp) return cleanLabel(c.inputs[i].label, c.inputs[i].unit); return inp; }
+        var f=null; for(var j=0;j<c.inputs.length;j++) if(c.inputs[j].id===inp) f=c.inputs[j];
+        var val=v[inp];
+        if(f&&f.type==="select") return answerText(f, val);
+        if(f&&f.type==="check") return val?"yes":"no";
+        return (typeof val==="number"&&val<0)?"("+fmtN(val)+")":fmtN(val);
+      }
+      if(!sub) return varName(c, vr);
+      var ix=refs.indexOf(vr), rv=ix>=0&&st.refs?st.refs[ix]:undefined;
+      if(rv!==null&&typeof rv==="object") return varName(c, vr);
+      return (typeof rv==="number"&&rv<0)?"("+fmtN(rv)+")":fmtN(rv);
+    });
+  }
+  function stepsHTML(c, v, out, tr){
+    var h="", shown=0;
+    tr.steps.forEach(function(st){
+      if(shown>=30) return;
+      var t=st.t, val=st.val;
+      if(t.k==="c"){
+        if(st.n>3||(t.g&&!val)) return;    // loop tests and untaken early exits are noise
+        if(!t.e){ var by=(t.i||[]).map(function(id){ return varName(c, id); }).concat((t.r||[]).map(function(r){ return varName(c, r); }));
+          h+='<div class="mc-st mc-st-c"><span class="mc-st-k">Check</span><span class="mc-st-x">'+(by.length?esc("Based on "+by.slice(0,4).join(", "))+" ":"")+'→ <b>'+(val?"yes":"no")+'</b></span></div>'; shown++; return; }
+        h+='<div class="mc-st mc-st-c"><span class="mc-st-k">Check</span><span class="mc-st-f">'+esc(fillTpl(c, st, v, false))+'</span><span class="mc-st-x">'+esc(fillTpl(c, st, v, true))+' → <b>'+(val?"yes":"no")+'</b></span></div>';
+        shown++; return;
+      }
+      if(typeof val==="boolean"&&t.e){
+        h+='<div class="mc-st mc-st-c"><span class="mc-st-k">'+esc(varName(c, t.n||""))+'</span><span class="mc-st-f">'+esc(fillTpl(c, st, v, false))+'</span><span class="mc-st-x">'+esc(fillTpl(c, st, v, true))+' → <b>'+(val?"yes":"no")+'</b></span></div>';
+        shown++; return;
+      }
+      if(t.k==="r"){
+        var rv=out&&out.v;
+        var simple=t.e&&/^\[[^\]]+\]$/.test(t.e);
+        if(t.e&&!simple) h+='<div class="mc-st mc-st-r"><span class="mc-st-k">Result</span><span class="mc-st-f">'+esc(fillTpl(c, st, v, false))+'</span><span class="mc-st-x">= '+esc(fillTpl(c, st, v, true))+'</span><span class="mc-st-v">= '+esc(fmtN(rv))+(out.u?" "+esc(out.u):"")+'</span></div>';
+        else {
+          var raw=simple&&st.refs?st.refs[0]:undefined;
+          h+='<div class="mc-st mc-st-r"><span class="mc-st-k">Result</span><span class="mc-st-v">'+esc(typeof rv==="number"||typeof rv==="string"?String(rv):fmtN(rv))+(out.u?" "+esc(out.u):"")+(typeof raw==="number"&&typeof rv==="number"&&raw!==rv?' <small>(from '+esc(fmtN(raw))+', rounded)</small>':"")+'</span></div>';
+        }
+        shown++; return;
+      }
+      if(typeof val==="string"&&(val.length>40||/</.test(val))) return;     // verdict text, already shown above
+      if(val!==null&&typeof val==="object") return;                          // lists and tables the code looks things up in
+      if(val==null||(typeof val==="number"&&!isFinite(val))) return;
+      if(t.e&&/^\{[^}]+\}$/.test(t.e)) return;                              // a plain copy of an input
+      if(t.e&&/^\u2212?[\d.]+$/.test(t.e)) return;                          // a constant start value
+      if(st.n>1&&t.e&&/^\[[^\]]+\] [+\u2212] 1$/.test(t.e)) return;          // a loop counter
+      var name=esc(varName(c, t.n||"")), more=st.n>1?' <small>(after '+st.n+' steps)</small>':"";
+      var oi=(t.r||[]).indexOf(t.n), old=oi>=0&&st.refs?st.refs[oi]:undefined;
+      if(!t.e&&t.o==="+"&&st.n===1&&typeof old==="number"&&typeof val==="number"){   // points added from a lookup table
+        var gain=val-old, src=(t.i||[]).map(function(id){ return varName(c, id); }).concat((t.r||[]).filter(function(r){ return r!==t.n; }).map(function(r){ return varName(c, r); }));
+        h+='<div class="mc-st"><span class="mc-st-k">'+name+'</span><span class="mc-st-x">= '+esc(fmtN(old))+(gain<0?" \u2212 "+esc(fmtN(-gain)):" + "+esc(fmtN(gain)))+'</span><span class="mc-st-v">= '+esc(fmtN(val))+'</span>'+(src.length?'<span class="mc-st-f">Points for '+esc(src.slice(0,4).join(", "))+'</span>':"")+'</div>';
+        shown++; return;
+      }
+      if(!t.e){
+        var from=(t.i||[]).map(function(id){ return varName(c, id); }).concat((t.r||[]).filter(function(r){ return r!==t.n; }).map(function(r){ return varName(c, r); }));
+        h+='<div class="mc-st"><span class="mc-st-k">'+name+'</span><span class="mc-st-v">= '+esc(fmtN(val))+more+'</span>'+(from.length?'<span class="mc-st-f">Looked up from '+esc(from.slice(0,4).join(", "))+'</span>':"")+'</div>';
+      } else {
+        var sym=fillTpl(c, st, v, false), sub=fillTpl(c, st, v, true), vs=fmtN(val);
+        h+='<div class="mc-st"><span class="mc-st-k">'+name+more+'</span><span class="mc-st-f">= '+esc(sym)+'</span>'+(sub!==vs?'<span class="mc-st-x">= '+esc(sub)+'</span>':"")+'<span class="mc-st-v">= '+esc(vs)+'</span></div>';
+      }
+      shown++;
+    });
+    return h;
+  }
   function breakdownHTML(c, v, out){
     var hp=(c.inputs.length>1)?howPoints(c, v, out):null, h='<div class="mc-how">';
     if(hp){
@@ -8921,7 +9027,11 @@
     } else {
       h+='<div class="mc-how-h">Values used</div><div class="mc-bd">';
       c.inputs.forEach(function(f){ h+='<div class="mc-bd-row mc-bd-2"><span>'+esc(cleanLabel(f.label,f.unit))+'</span><span class="mc-bd-val">'+esc(answerText(f, v[f.id]))+'</span></div>'; });
-      h+='</div><div class="mc-how-sum">Result: <b>'+esc(out.v)+'</b>'+(out.u?" "+esc(out.u):"")+'</div>';
+      h+='</div>';
+      var tr=window.MEDCALC_HOW?howTrace(c, v):null, st=tr?stepsHTML(c, v, out, tr):"";
+      if(st) h+='<div class="mc-how-h mc-how-h2">Working</div><div class="mc-steps">'+st+'</div>';
+      else h+='<div class="mc-how-sum">Result: <b>'+esc(out.v)+'</b>'+(out.u?" "+esc(out.u):"")+'</div>';
+      if(!window.MEDCALC_HOW) loadHow(function(){ var o; try { o=c.compute(readValuesSafe(c)); } catch(e){} if(o&&!o.err&&document.getElementById("mcScore_"+c.id)) updateScoreCard(c, o); });
     }
     return h+'</div>';
   }
@@ -9018,6 +9128,7 @@
   function renderPanelV2(id){
     var c=byId(id); if(!c) return;
     var view=root.querySelector("#mcCalcView"); if(!view) return;
+    loadHow(function(){});
     var favOn=isWatchFav(id);
     view.innerHTML=
       '<div class="mc-cv-head"><button type="button" class="mc-cv-back" id="mcCvBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Calculators</button><button type="button" class="mc-cv-star'+(favOn?" on":"")+'" id="mcCvStar" aria-pressed="'+(favOn?"true":"false")+'" aria-label="'+(favOn?"Remove from":"Add to")+(window.SMD_HAS_WATCH?" Apple Watch":" starred")+'">'+mcIco("star","mc-fav"+(favOn?" on":""))+'</button></div>'+
@@ -9542,6 +9653,14 @@
       Q+" .mc-how .mc-bd{margin-top:0;border-top:1px solid var(--a-line)}",
       Q+" .mc-bd-row.mc-bd-2{grid-template-columns:1fr auto}",
       Q+" .mc-bd-zero .mc-bd-pt{opacity:.55}",
+      Q+" .mc-how-h2{margin-top:16px}",
+      Q+" .mc-steps{border-top:1px solid var(--a-line)}",
+      Q+" .mc-st{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid var(--a-line);font:500 13.5px/1.45 var(--a-font);color:var(--a-ink)}",
+      Q+" .mc-st-k{font-weight:700}",
+      Q+" .mc-st-k small,"+Q+" .mc-st-v small{font-weight:500;color:var(--a-mut)}",
+      Q+" .mc-st-f{color:var(--a-mut);overflow-wrap:anywhere}",
+      Q+" .mc-st-x,"+Q+" .mc-st-v{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}",
+      Q+" .mc-st-v{font-weight:700}",
       Q+" .mc-how-sum{margin-top:10px;font:600 15px ui-monospace,'SF Mono',Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--a-ink);overflow-wrap:anywhere}",
       "body.dark "+Q+",body.dark "+Q+" .mc-body,body.dark "+Q+" #mcList,body.v3-dark "+Q+",body.v3-dark "+Q+" .mc-body,body.v3-dark "+Q+" #mcList,"+"body.dark "+Q+" .mc-top,body.dark "+Q+" .mc-pin,body.v3-dark "+Q+" .mc-top,body.v3-dark "+Q+" .mc-pin{background:#071318!important}"
 ,
@@ -9777,5 +9896,5 @@
     if (c.cat && !CAT_ICON[c.cat]) CAT_ICON[c.cat] = "baby";
     return true;
   }
-  window.MEDCALC = { openList: openList, open: open, close: close, openInteractions: openInteractions, _calcs: CALCS, get: calcById, run: calcRun, list: calcList, find: calcFind, register: register, _v2: { on: calcV2On, recent: calcRecent, snapshot: patientSnapshot, maikQuestion: buildMaikQuestion, scaleFor: scaleFor, missingCount: missingCount, howPoints: howPoints, stripTags: stripTags, fillFromSnapshot: fillFromSnapshot, openCalcView: openCalcView, closeCalcView: closeCalcView } };
+  window.MEDCALC = { openList: openList, open: open, close: close, openInteractions: openInteractions, _calcs: CALCS, get: calcById, run: calcRun, list: calcList, find: calcFind, register: register, _h: { ok: ok, ERR: ERR, band: band, r0: r0, r1: r1, ln: ln, possumScores: possumScores }, _v2: { on: calcV2On, recent: calcRecent, snapshot: patientSnapshot, maikQuestion: buildMaikQuestion, scaleFor: scaleFor, missingCount: missingCount, howPoints: howPoints, stripTags: stripTags, howTrace: howTrace, stepsHTML: stepsHTML, fillFromSnapshot: fillFromSnapshot, openCalcView: openCalcView, closeCalcView: closeCalcView } };
 })();

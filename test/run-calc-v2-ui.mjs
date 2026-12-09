@@ -81,6 +81,8 @@ try {
   await ev(`(function(){ [['age','60'],['wt','70'],['scr','1.2']].forEach(function(p){ var e=document.getElementById('mc_crcl_'+p[0]); e.value=p[1]; e.dispatchEvent(new Event('input',{bubbles:true})); });
     var s=document.getElementById('mc_crcl_sex'); if(s){ s.value='m'; s.dispatchEvent(new Event('change',{bubbles:true})); } })(); 1`); await sleep(300);
   await ev(`document.getElementById('mcScoreBar_crcl').click(); 1`); await sleep(200);
-  ok(/Values used/.test(await ev(`document.querySelector('#mcScore_crcl .mc-score-detail').textContent`)), "a formula calculator's How? lists the values used");
+  ok(await until(`/Working/.test(document.querySelector('#mcScore_crcl .mc-score-detail').textContent)`, 5000), "a formula calculator's How? shows the working");
+  const cw = await ev(`document.querySelector('#mcScore_crcl .mc-score-detail').textContent`);
+  ok(/\(140 \u2212 60\) \u00d7 70 \u00f7 \(72 \u00d7 1\.2\)/.test(cw), "CrCl working substitutes the entered values");
 } catch (e) { console.log("FAIL", e.message); failures++; } finally { try { ws.close(); } catch {} chrome.kill(); server.close(); }
 console.log(failures ? failures + " failed" : "all passed"); process.exit(failures ? 1 : 0);
