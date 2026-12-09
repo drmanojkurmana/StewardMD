@@ -250,3 +250,33 @@ test("monthly plan: store product only when configured, and it maps to prep:mont
   assert.equal(P.prepPlanKeyForProduct(env, "in.stewardmd.prep.annual"), "prep:year");
   assert.equal(P.prepCfg({}).monthDays, 30);
 });
+
+test("two-sided PrepNucleus referral (REFERRAL2_ON=1): referee also receives 30 extra days, and personal KV code works", async () => {
+  const kvMap = new Map();
+  kvMap.set("ref:code:ABCD2345", JSON.stringify({ uid: "ref1", createdAt: NOW }));
+  const kv = {
+    get: async (k, t) => { const v = kvMap.get(k); return v == null ? null : (t === "json" ? JSON.parse(v) : v); },
+    put: async (k, v) => { kvMap.set(k, String(v)); },
+  };
+  const envOn = { REFERRAL2_ON: "1", MAIK_KV: kv };
+  const s = fakeStore(dir("SMD-AAA111", "ref1"));
+
+  // Personal invite code resolves when REFERRAL2_ON=1
+  const recRes = await P.recordReferral(envOn, "u1", "abcd2345", Object.assign({ kv }, s.deps));
+  assert.deepEqual(recRes, { ok: true });
+  assert.equal(s.rec("u1").prepReferrer, "ref1");
+
+  // First paid purchase credits BOTH referrer (+30d) and referee (+30d on top of 365d)
+  const f = await P.fulfilPrep(envOn, "u1", "prep:year", { ref: "rzp:o2", now: NOW }, s.deps);
+  assert.deepEqual(f.referralCredit, {
+    referrer: "ref1", days: 30, until: NOW + 30 * DAY,
+    refereeDays: 30, refereeUntil: NOW + 395 * DAY,
+  });
+  assert.equal(s.rec("u1").prepProExp, NOW + 395 * DAY);
+  assert.equal(s.rec("ref1").prepProExp, NOW + 30 * DAY);
+
+  // Renewal does NOT grant referral bonus again
+  const g = await P.fulfilPrep(envOn, "u1", "prep:year:renewal", { ref: "rzp:o3", now: NOW + DAY }, s.deps);
+  assert.equal(g.referralCredit, null);
+  assert.equal(s.rec("u1").prepProExp, NOW + 760 * DAY);
+});
