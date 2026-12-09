@@ -10,7 +10,7 @@
   var DEFS = {
     smd_digest: {
       type: "bool",
-      def: false,
+      def: true,
       query: "digest",
       desc: "Morning rounds (07:30) and night-duty (20:00) twice-daily local digest reminder. Default OFF."
     }

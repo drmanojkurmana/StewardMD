@@ -12,7 +12,7 @@
   var DEFS = {
     smd_cme: {
       type: "bool",
-      def: false,
+      def: true,
       query: "cme",
       desc: "CME/CPD credit tracker (home tile, Profile council row, and module). Default OFF."
     }

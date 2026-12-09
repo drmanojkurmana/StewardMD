@@ -11,10 +11,10 @@ const STORE_MOD = require("../cme-store.js");
 const CRYPTO = require("../clinic-crypto.js");
 const COUNCILS = JSON.parse(readFileSync(new URL("../data/cme/councils.json", import.meta.url), "utf8"));
 
-test("cme-flags: smd_cme defaults OFF and honours query/localStorage", () => {
-  assert.equal(FLAGS.DEFS.smd_cme.def, false);
+test("cme-flags: smd_cme defaults ON and honours query/localStorage", () => {
+  assert.equal(FLAGS.DEFS.smd_cme.def, true);
   assert.equal(FLAGS.DEFS.smd_cme.query, "cme");
-  assert.equal(FLAGS.bool("smd_cme"), false);
+  assert.equal(FLAGS.bool("smd_cme"), true);
 });
 
 test("councils.json: every row has hours, cycle years, https sourceUrl, and ai_drafted review", () => {

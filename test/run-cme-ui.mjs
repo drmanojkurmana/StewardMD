@@ -274,11 +274,11 @@ try {
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 
   /* ── 1. Flag OFF (default) ──────────────────────────────────────────────── */
-  ok(await load(""), "app loads with default flags");
+  ok(await load("?cme=0"), "app loads with CME switched off (default is ON, owner 2026-12-09)");
   await ev(`localStorage.setItem('smd_role','doctor');localStorage.setItem('stewardmd_account',JSON.stringify({uid:'doc_cme_test',email:'priya@example.org',name:'Dr Priya Nair',type:'google'}));window.SMD_AUTH={currentUser:{uid:'doc_cme_test',getIdToken:function(){return Promise.resolve('tok-test');}}};true`);
-  await load("");
+  await load("?cme=0");
   await sleep(500);
-  ok(await ev("CME.isOn()") === false, "flag OFF by default: CME.isOn() === false");
+  ok(await ev("CME.isOn()") === false, "flag OFF (?cme=0): CME.isOn() === false");
   ok(await ev("!document.getElementById('cmeRoot')"), "flag OFF: #cmeRoot not created");
   ok(st.councilsHits === 0, "flag OFF: councils.json not fetched", st.councilsHits);
   ok(await ev("!document.querySelector('[data-act=\"cme\"]')"), "flag OFF: no Home tile rendered");

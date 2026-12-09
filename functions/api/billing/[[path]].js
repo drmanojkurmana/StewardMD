@@ -35,7 +35,7 @@ import { cfgPrice, warmBillingCfg, getBillingCfg, setBillingCfg } from "../../_b
 import { quoteFor, markCheckout, fulfilPrep, prepPlanKeyForProduct, prepProView, prepCfg, prepAddonPlan, notifyPrep } from "../../_prep_pro.js";
 import { quotaOn, quotaKv, quotaPacks, quotaPackFor, packKeyForProduct, credit as quotaCredit, state as quotaState,
   msgTiers, msgTierFromPlanKey, msgTierKeyForProduct, msgPurchasePatch } from "../../_quota.js";
-import { rzpSubsOn, configuredMonthlyPlanMap, publicSubView, getUserRzpSubscription, isRzpSubPaymentSeen,
+import { rzpSubsOn, rzpSubsOffered, configuredMonthlyPlanMap, publicSubView, getUserRzpSubscription, isRzpSubPaymentSeen,
   createRzpSubscription, cancelRzpSubscription, handleRzpSubWebhook } from "../../_rzp_subs.js";
 
 const json = (obj, status = 200, cache = "no-store") => new Response(JSON.stringify(obj), {
@@ -323,7 +323,7 @@ export async function onRequest(context) {
         } catch (e) { quota = null; }
       }
       let subExtra = null;
-      if (rzpSubsOn(env)) {
+      if (rzpSubsOffered(env)) {
         try {
           const subRec = uid ? await getUserRzpSubscription(env, uid) : null;
           subExtra = { rzpSubsOn: true, subscription: publicSubView(subRec, Date.now()) };
@@ -370,7 +370,7 @@ export async function onRequest(context) {
       const P = plans(env);
       const body = { currency: "INR", plans: P, promoUntil: promoUntil(env), mtPerInr: MT_PER_INR,
         allowances: allowanceMatrix(env, usageConfig(env).proDailyTokens) };
-      if (rzpSubsOn(env)) {
+      if (rzpSubsOffered(env)) {
         body.rzpSubsOn = true;
         body.rzpSubsPlans = configuredMonthlyPlanMap(env, P.tiers);
       }

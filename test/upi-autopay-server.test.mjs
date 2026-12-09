@@ -37,14 +37,15 @@ test("UPI AutoPay server routes, webhooks, idempotency, non-stacking & cancel", 
   let lastClaimsSet = null;
   let revokeCalls = 0;
 
+  // namedExports, not exports: CI runs Node 22, where mock.module only understands namedExports.
   mock.module("../functions/_fbauth.js", {
-    exports: Object.assign({}, realAuth, {
+    namedExports: Object.assign({}, realAuth, {
       identify: async () => activeUid,
       verifiedClaimsFor: async () => (activeUid ? { sub: activeUid.replace(/^fb:/, ""), email: "doc@hospital.in", email_verified: true } : null),
     }),
   });
   mock.module("../functions/_fbadmin.js", {
-    exports: Object.assign({}, realAdmin, {
+    namedExports: Object.assign({}, realAdmin, {
       getUserClaims: async (_env, uid) => Object.assign({}, claimsByUid.get(uid) || {}),
       setUserClaims: async (_env, uid, obj) => {
         lastClaimsSet = { uid, obj };

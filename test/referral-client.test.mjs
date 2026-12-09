@@ -18,10 +18,10 @@ function loadFlags(searchStr) {
   return require("../referral-flags.js");
 }
 
-test("referral-flags: smd_referral2 defaults OFF, supports localStorage and ?referral2=1 override", () => {
+test("referral-flags: smd_referral2 defaults ON (owner 2026-12-09), supports localStorage and ?referral2=1 override", () => {
   const F = loadFlags("");
-  assert.equal(F.bool("smd_referral2"), false);
-  assert.equal(F.get("smd_referral2"), false);
+  assert.equal(F.bool("smd_referral2"), true);
+  assert.equal(F.get("smd_referral2"), true);
   assert.equal(F.get("unknown_flag"), null);
 
   F.set("smd_referral2", true);

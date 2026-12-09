@@ -9,7 +9,7 @@
   var DEFS = {
     smd_duty_pack: {
       type: "bool",
-      def: false,
+      def: true,
       query: "dutypack",
       desc: "Offline Duty Pack: Home status pill and one-tap offline bundle preloader and cache verifier. DEFAULT OFF; ?dutypack=1 or localStorage smd_duty_pack='1' enables."
     }
