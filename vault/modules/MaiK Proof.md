@@ -1,6 +1,6 @@
 ---
 tags: [module, ai]
-status: phase-3
+status: phase-4-blocked-data
 flag: smd_maik_proof (default ON)
 ---
 # MaiK Proof
@@ -31,4 +31,4 @@ Sentence-level source attribution, unsupported sentence markers, and passage ins
 - **Phase 1 (complete, 2026-12-09):** Sentence-level sources, unsupported markers, and source sheet with highlighted matching words. Prompt token delta: 0% (no prompt change).
 - **Phase 2 (complete, 2026-12-09):** Clinical answer structure (`Assumed:` bar, `Danger signs` when real, `Answer`, `Check first`, `Steps`, `Do not`), explicit official-source disagreement instruction, plain prose preserved for non-clinical chat, and Phase 1-derived source coverage grade. Prompt size reduced (`KNOWLEDGE_SYS` 8,373 -> 7,625 chars, -8.93%; full grounded prompt -7.93%; `tier: 1` -8.80%).
 - **Phase 3 (complete, 2026-12-09):** 3 case-tailored follow-up suggestions (`@@FOLLOWUP: q1 | q2 | q3@@`) returned in the same model call (no extra request/call), rendered as calm `>= 44px` chips under the answer, and continuing the current case context when tapped. Prompt delta: `KNOWLEDGE_SYS` 7,625 -> 7,658 chars (+0.43%), full grounded prompt 8,846 -> 8,879 chars (+0.37%), `RAG_SYS` 1,828 -> 1,941 chars (+6.18%).
-- **Next:** Phase 4 (Indian brands / NPPA — check repo data & document blocker if NPPA ceiling data is absent).
+- **Phase 4 (blocked: data, 2026-12-09):** Audited repo data for licensed Indian brand / pack MRP / NPPA ceiling price coverage. No NPPA / DPCO Schedule-I ceiling price data exists anywhere in the repo (0 matches across `data/`, `worker/`, `functions/`, `kb/`, and client files); `data/india/janaushadhi.json` is not present (`data/india/` holds `nlem2022.json` only); and the external ~254k-row D1/SQLite brand-MRP dataset (`worker/schema.sql`, `worker/scripts/clean_drugs.py`) is not checked into the repo, documents third-party Kaggle/1mg provenance (`worker/src/index.js:318`), collapses pack variants to one lowest-MRP row per `(brand, composition)`, and carries no NPPA ceiling column. Per brief, no third-party database was scraped. To unblock: (1) official NPPA / DPCO 2013 Schedule-I ceiling price dataset (`nppaindia.nic.in` / Pharma Sahi Daam) keyed by generic formulation + strength + pack unit + GST-excluded ceiling + notification date; (2) a licensed commercial Indian brand/strength/pack/MRP feed (e.g., Pharmarack / AIOCD AWACS / CIMS India / CDSCO Sugam with distribution rights and uncollapsed pack sizes); and optionally (3) running `scripts/india/fetch-janaushadhi.mjs` to commit `data/india/janaushadhi.json` for Jan Aushadhi generic MRPs.
