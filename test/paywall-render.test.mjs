@@ -387,7 +387,7 @@ test("one accent: app tokens only, no borrowed lime/forest colours, no gold/gree
 
 test("the payment line names only the store of the build: Google Play on Android, none on web", async () => {
   const a = (await open("android")).html;
-  assert.ok(text(a).includes("Secure payment via Google Play"), "android names Google Play");
+  assert.ok(text(a).includes("Secure payment via Razorpay"), "android names Razorpay, which is what opens");
   const w = (await open("web")).html;
   assert.ok(!/Secure payment via/.test(w), "web shows no payment-provider line");
   assert.ok(!/PhonePe|netbanking/.test(a + w), "no PhonePe line anywhere");

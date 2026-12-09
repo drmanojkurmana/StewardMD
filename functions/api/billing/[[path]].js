@@ -372,6 +372,18 @@ export async function onRequest(context) {
       const v = await verifyPurchase(env, { platform: platform, productId: body.productId, purchaseToken: tok });
       if (!v.configured) return json({ error: "iap-not-configured", platform: platform, reason: v.reason }, 501);
       if (!v.valid) return json({ ok: false, valid: false, reason: v.reason || "invalid" }, 402);
+      /* One store receipt credits once (audit 2026-12-09): before this, re-posting the same receipt
+       * stacked Pro days and re-credited packs every time. Keyed by token hash + store expiry so a real
+       * subscription renewal (same Play token, new expiry) still counts. Prep has its own ref guard. */
+      const seenKv = usageKv(env);
+      const seenKey = "iap:seen:" + (await sha256Hex(String(tok))).slice(0, 40) + ":" + String(v.expiresAt || "");
+      if (seenKv && !prepPlanKeyForProduct(env, body.productId)) {
+        let seen = null; try { seen = await seenKv.get(seenKey, "json"); } catch (e) {}
+        if (seen) return json({ ok: seen.uid === uid, valid: true, already: true, platform: platform }, seen.uid === uid ? 200 : 409);
+        try { await seenKv.put(seenKey, JSON.stringify({ uid: uid, at: Date.now() }), { expirationTtl: 400 * 86400 }); } catch (e) {}
+      }
+      // A failed credit frees the receipt so the app can retry it.
+      const unsee = async () => { try { if (seenKv) await seenKv.delete(seenKey); } catch (e) {} };
       // Consumable MaiK Token packs (in.stewardmd.tokens.<pack>) are NOT subscriptions: they have no
       // expiry, so the days-from-expiry grant below would have handed out Pro instead of tokens.
       // Consumable quota packs (in.stewardmd.care.N / in.stewardmd.scribe.N) — same non-subscription path.
@@ -379,19 +391,19 @@ export async function onRequest(context) {
       const iapMsg = msgTierKeyForProduct(body.productId);
       if (iapMsg) {
         const f = await fulfilPurchase(env, uid, iapMsg, 1, "iap-" + platform);
-        if (!f || !f.ok) return json({ ok: false, error: (f && f.reason) || "fulfil-failed" }, 500);
+        if (!f || !f.ok) { await unsee(); return json({ ok: false, error: (f && f.reason) || "fulfil-failed" }, 500); }
         return json({ ok: true, valid: true, platform: platform, msgTier: f.msgTier, msgTierExp: f.msgTierExp });
       }
       const iapQuota = packKeyForProduct(body.productId);
       if (iapQuota) {
         const f = await fulfilPurchase(env, uid, iapQuota, 0, "iap-" + platform);
-        if (!f.ok) return json({ ok: false, valid: true, reason: f.reason }, 502);
+        if (!f.ok) { await unsee(); return json({ ok: false, valid: true, reason: f.reason }, 502); }
         return json({ ok: true, valid: true, platform: platform, feature: f.feature, units: f.units, purchasedBalance: f.purchasedBalance });
       }
       const iapPack = /^in\.stewardmd\.tokens\.([a-z]+)$/.exec(String(body.productId || ""));
       if (iapPack) {
         const f = await fulfilPurchase(env, uid, "tokens:" + iapPack[1], 0, "iap-" + platform);
-        if (!f.ok) return json({ ok: false, valid: true, reason: f.reason }, 502);
+        if (!f.ok) { await unsee(); return json({ ok: false, valid: true, reason: f.reason }, 502); }
         return json({ ok: true, valid: true, platform: platform, tokens: f.tokens, balanceMt: inrToMt(f.balanceInr) });
       }
       const iapPrep = prepPlanKeyForProduct(env, body.productId);
