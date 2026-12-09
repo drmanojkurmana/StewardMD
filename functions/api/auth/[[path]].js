@@ -89,7 +89,7 @@ async function handle(context) {
    * WebView (it hangs; the cache fallback then misses). This is the same document through the
    * admin credential, keyed ONLY by the uid in the verified token, and only these fields. */
   if (action === "my-profile") {
-    var MY_FIELDS = ["name", "phone", "state", "city", "hospital", "degree", "speciality", "role", "regNo",
+    var MY_FIELDS = ["name", "phone", "state", "city", "hospital", "degree", "speciality", "role", "stateCouncil", "regNo",
       "regNoPendingCert", "phoneVerifiedAt", "phoneVerifiedNumber", "smdId", "profileComplete", "updatedAt"];
     try {
       var doc = await fsGet(env, "users/" + who.uid + "/profile/self");
@@ -109,7 +109,7 @@ async function handle(context) {
    * fields the form asks for. Never regNo, smdId or any phone-verification field: those are server-owned. */
   if (action === "save-profile") {
     var body = await request.json().catch(function () { return {}; });
-    var SAVE_FIELDS = ["role", "name", "phone", "state", "city", "hospital", "degree", "speciality"];
+    var SAVE_FIELDS = ["role", "name", "phone", "state", "city", "hospital", "degree", "speciality", "stateCouncil"];
     var patch = {};
     SAVE_FIELDS.forEach(function (k) { if (typeof body[k] === "string") patch[k] = body[k].trim().slice(0, 200); });
     // Gender (owner 2026-11-11): picks the male or female doctor in the "You are the boss" celebration. Only these two.

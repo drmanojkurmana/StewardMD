@@ -52,7 +52,8 @@
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 0 1 4.6 1.3c0 1.6-2.1 2-2.1 3.4"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
     lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
-    flask: '<path d="M10 2v5.5L4.4 18.5A2 2 0 0 0 6.1 21h11.8a2 2 0 0 0 1.7-2.5L14 7.5V2h-4Z"/><path d="M8.5 2h7M7 14h10"/>'
+    flask: '<path d="M10 2v5.5L4.4 18.5A2 2 0 0 0 6.1 21h11.8a2 2 0 0 0 1.7-2.5L14 7.5V2h-4Z"/><path d="M8.5 2h7M7 14h10"/>',
+    invite: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>'
   };
   function svg(name) {
     return '<svg viewBox="0 0 24 24" class="sbr-ic"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (ICON[name] || "") + "</g></svg>";
@@ -127,6 +128,7 @@
     // The full profile: StewardMD ID, hospital/college, city, plan. Distinct from "Account &
     // Verification" above, which is the registration-certificate flow.
     profile: function () { if (window.SMD_openProfile) SMD_openProfile(); else toast("Profile loading…"); },
+    invite: function () { if (window.SMD_REFERRAL && SMD_REFERRAL.openSheet) SMD_REFERRAL.openSheet(); else if (window.SMD_openProfile) SMD_openProfile(); else toast("Invite colleagues loading…"); },
     applewatch: function () { if (window.SMD_APPLE_WATCH && SMD_APPLE_WATCH.open) SMD_APPLE_WATCH.open(); else toast("Apple Watch settings loading…"); },
     wearos: function () { if (window.SMD_WEAROS && SMD_WEAROS.open) return SMD_WEAROS.open(); toast("StewardMD runs on your paired Wear OS watch. Open the app on the watch and sign in there. Your ward session syncs from this phone automatically."); },
     clinic: function () { if (window.SMD_CLINIC && SMD_CLINIC.open) SMD_CLINIC.open(); else toast("My Clinic loading…"); },
@@ -1033,7 +1035,7 @@
      somewhere; all settings should be there"). Settings stays open underneath; whatever the row opens is raised
      above it, and the shared sheet (Profile, Appearance, Hospital requests) becomes a full-screen page that slides in
      from the right with "Settings" to go back. Closing it shows Settings exactly where it was. */
-  var PUSH = { profile: 1, account: 1, notifications: 1, appearance: 1, applewatch: 1, wearos: 1, offlinedb: 1, mail: 1, hospadmin: 1, aictl: 1, clinic: 1, workspace: 1 };
+  var PUSH = { profile: 1, invite: 1, account: 1, notifications: 1, appearance: 1, applewatch: 1, wearos: 1, offlinedb: 1, mail: 1, hospadmin: 1, aictl: 1, clinic: 1, workspace: 1 };
   var CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var raised = [], pushWatch = null, sheetObs = null, cleanupT = null;
   function visibleFixed(n) {
@@ -1285,6 +1287,9 @@
           : row("profile", "steth", "Profile &amp; StewardMD ID") +
             '<button class="sbr-row" data-sbr-act="account" data-smd-verify="1">' + svg("shield") + '<span class="sbr-lbl">Account &amp; Verification</span></button>') +
         subSectionHTML() +
+        (window.SMD_REFERRAL && SMD_REFERRAL.enabled && SMD_REFERRAL.enabled()
+          ? row("invite", "invite", "Invite colleagues")
+          : "") +
         '<div class="sbr-sec">Preferences</div>' +
         row("notifications", "bell", "Notifications") +
         row("appearance", "sun", "Appearance &amp; Theme") +
@@ -1292,6 +1297,8 @@
         '<div class="sbr-card">' + toggle({ id: "swipeback", key: "smd_swipe_back", def: true, title: "Swipe from the left edge", sub: "Goes back one screen. On the home screen it opens the menu. Off: use the Back buttons." }) + "</div>" +
         // owner 2026-12-07: opt-in encrypted backup of the latest 10 MaiK conversations (maik-backup.js), off by default
         (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.settingsHTML ? '<div class="sbr-card">' + SMD_MAIK_BACKUP.settingsHTML() + "</div>" : "") +
+        (window.SMD_DIGEST_UI && SMD_DIGEST_UI.settingsHTML && SMD_DIGEST_UI.settingsHTML() ? '<div class="sbr-card" data-digest-card>' + SMD_DIGEST_UI.settingsHTML() + "</div>" : "") +
+        (window.SMD_WA_SHARE && SMD_WA_SHARE.settingsHTML && SMD_WA_SHARE.settingsHTML() ? '<div class="sbr-card">' + SMD_WA_SHARE.settingsHTML() + "</div>" : "") +
         watchRow() +
         otaSectionHTML() +
         '<div class="sbr-sec">Advanced</div>' +
@@ -1310,6 +1317,8 @@
     try { wireOtaSection(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { wireSubSection(ov); } catch (e) {}
     try { if (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.wireSettings) SMD_MAIK_BACKUP.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
+    try { if (window.SMD_DIGEST_UI && SMD_DIGEST_UI.wireSettings) SMD_DIGEST_UI.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
+    try { if (window.SMD_WA_SHARE && SMD_WA_SHARE.wireSettings) SMD_WA_SHARE.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     ov.addEventListener("click", function (e) {
       var t = e.target; if (!t || !t.closest) return;
       if (t.closest("[data-sset=close]")) { closeSettingsPage(); return; }

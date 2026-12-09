@@ -157,6 +157,8 @@ if [ -d data/authored ]; then mkdir -p "$WWW/data/authored"; cp data/authored/*.
 if ls data/india/*.json >/dev/null 2>&1; then mkdir -p "$WWW/data/india"; cp data/india/*.json "$WWW/data/india/"; fi
 # ResearchMD consent templates (research-screen-start.js & research-screen-pubconsent.js).
 [ -f data/research-consent-templates.json ] && mkdir -p "$WWW/data" && cp data/research-consent-templates.json "$WWW/data/"
+# CME/CPD state medical council requirements table (cme-store.js fetches /data/cme/councils.json).
+if ls data/cme/*.json >/dev/null 2>&1; then mkdir -p "$WWW/data/cme"; cp data/cme/*.json "$WWW/data/cme/"; fi
 
 # ── 4c. WardSynQ clinical surface ─────────────────────────────────────────────
 # The EMR surface and the modules it imports. Copied WHOLE rather than cherry-picked:

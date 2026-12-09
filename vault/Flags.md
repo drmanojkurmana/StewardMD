@@ -487,3 +487,10 @@ regulatory claim, `NMC_PG_LOGBOOK_REQUIREMENTS.md`.
 | Flag | Def | Why |
 |---|---|---|
 | `smd_drug_drafts` | OFF | Shows the 126 StewardMD-authored draft drug monographs (`data/authored/`) for catalogue molecules with no US/Canadian/EU label. Owner's clinical call to turn on after review. See [[Scan-Meds and Drug Index]]. |
+
+## WhatsApp Share, added 2026-12-09 (`washare-flags.js`)
+
+| Flag | Def | Why |
+|---|---|---|
+| `smd_wa_share` | OFF | Master switch for WhatsApp send on Rx pad, OPD EMR, Clinical Documents, Colleagues, and Settings (`?washare=1`). Zero StewardMD server traffic; colleague mode de-identifies via `SMD_redactPHI` + `stripIdentifiers`. See [[WhatsApp Share]]. |
+| `smd_wa_share_footer` | **ON** | Appends `'Sent via StewardMD'` in the WhatsApp footer (`?washarefoot=0`, toggleable in Settings when `smd_wa_share` is ON). |

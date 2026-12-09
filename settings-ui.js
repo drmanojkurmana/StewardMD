@@ -60,6 +60,7 @@
     }
     var descriptions = {
       profile: 'Your profile, StewardMD ID and clinician verification',
+      invite: 'Share your invite code and track 30-day rewards',
       notifications: 'App notices and medical updates',
       appearance: 'Text size, fonts, density, accessibility and themes',
       applewatch: 'Manage your paired Apple Watch', wearos: 'Connect with your Wear OS companion',
