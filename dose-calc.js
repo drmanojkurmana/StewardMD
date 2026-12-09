@@ -284,11 +284,28 @@
     for (var i = 0; i < _data.drugs.length; i++) { var n = _data.drugs[i]._q; if (n === base || n.indexOf(base + " ") === 0 || n.indexOf(base + " (") === 0 || n.replace(/\s*\(.*\)\s*$/, "") === base) return _data.drugs[i]; }
     return null;
   }
+  /* US/INN and Indian/BAN spellings of the same drug. A doctor who types "amoxicillin" or
+     "acetaminophen" must still find the row (audit 2026-12-09: both returned nothing). */
+  var ALT_NAMES = [["amoxicillin", "amoxycillin"], ["acetaminophen", "paracetamol"], ["ciclosporin", "cyclosporine"],
+    ["cefalexin", "cephalexin"], ["cefazolin", "cephazolin"], ["epinephrine", "adrenaline"], ["norepinephrine", "noradrenaline"],
+    ["albuterol", "salbutamol"], ["furosemide", "frusemide"], ["glyburide", "glibenclamide"], ["lidocaine", "lignocaine"],
+    ["meperidine", "pethidine"], ["rifampin", "rifampicin"], ["acetylsalicylic acid", "aspirin"], ["levalbuterol", "levosalbutamol"],
+    ["sulfamethoxazole", "sulphamethoxazole"], ["sulfasalazine", "sulphasalazine"], ["phenobarbital", "phenobarbitone"],
+    ["valproic acid", "sodium valproate"], ["isoproterenol", "isoprenaline"], ["dicyclomine", "dicycloverine"]];
+  function altQueries(q) {
+    var out = [q];
+    ALT_NAMES.forEach(function (p) { for (var k = 0; k < 2; k++) { var a = p[k], b = p[1 - k]; if (q.indexOf(a) === 0 && out.indexOf(b) < 0) out.push(b + q.slice(a.length)); else if (a.indexOf(q) === 0 && q.length >= 4 && out.indexOf(b) < 0) out.push(b); } });
+    return out;
+  }
   function search(q, limit) {
     if (!_data) return [];
     q = String(q || "").toLowerCase().trim(); if (!q) return [];
-    var starts = [], has = [];
-    _data.drugs.forEach(function (x) { var i = x._q.indexOf(q); if (i === 0) starts.push(x); else if (i > 0) has.push(x); });
+    var qs = altQueries(q), starts = [], has = [];
+    _data.drugs.forEach(function (x) {
+      var best = -1;
+      for (var j = 0; j < qs.length; j++) { var i = x._q.indexOf(qs[j]); if (i === 0) { best = 0; break; } if (i > 0) best = 1; }
+      if (best === 0) starts.push(x); else if (best === 1) has.push(x);
+    });
     return starts.concat(has).slice(0, limit || 30);
   }
 
