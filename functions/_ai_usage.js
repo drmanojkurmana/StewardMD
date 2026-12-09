@@ -117,8 +117,6 @@ export const MODEL_RATES = {
   // Runware DeepSeek V4 Flash 0731: $0.076 in / $0.153 out per 1M tokens at Rs 96/USD.
   // Source: runware.ai/models/deepseek-v4-flash and runware.ai/baseten-alternative (read 2026-12-10).
   "deepseek:v4@flash":        { in: 0.0073, out: 0.0147 },
-  // Runware Gemma 4 31B: $0.102 in / $0.297 out per 1M at Rs 96/USD (runware.ai/models/google-gemma-4-31b, read 2026-12-10).
-  "google:gemma@4-31b":       { in: 0.0098, out: 0.0285 },
 };
 // Dated price changes (effective YYYY-MM-DD UTC, matching MODEL_RETIRES / today()).
 // Keeps metering real when introductory pricing expires without requiring a manual code update.

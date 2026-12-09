@@ -86,7 +86,7 @@ async function callExplain(env, body, opts = {}) {
 
 test("tier map, MODEL_RATES, and Gemini-only console list exclusion for deepseek:v4.1@flash-1017", () => {
   assert.equal(RUNWARE_MEDIUM_MODEL, "deepseek:v4@flash");
-  assert.equal(TIER_MODELS.low, "google:gemma@4-31b");
+  assert.equal(TIER_MODELS.low, "openai:gpt@6-luna");
   assert.equal(TIER_MODELS.medium, "deepseek:v4@flash");
   assert.equal(TIER_MODELS.high, "deepseek:v4.1@flash-1017");
   assert.equal(tierModel({}, "medium"), "deepseek:v4@flash");

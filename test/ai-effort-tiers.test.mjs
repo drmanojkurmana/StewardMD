@@ -54,8 +54,7 @@ async function callAi(env, seg, body, opts = {}) {
 
 test("MODEL_RATES: Luna ($0.10/$0.50), cheapest non-retired Gemini = 3.1-flash-lite, HIGH = gemini-3.8-flash with dated 2027 price step-up", () => {
   assert.deepEqual(EFFORT_TIERS, ["low", "medium", "high"]);
-  assert.equal(TIER_MODELS.low, "google:gemma@4-31b");   // owner 2026-12-10
-  assert.deepEqual(MODEL_RATES["google:gemma@4-31b"], { in: 0.0098, out: 0.0285 });
+  assert.equal(TIER_MODELS.low, "openai:gpt@6-luna");
   assert.equal(TIER_MODELS.high, "deepseek:v4.1@flash-1017");   // owner 2026-12-10
   assert.equal(effortTiersOn({}), true);
   assert.equal(effortTiersOn({ MAIK_EFFORT_TIERS: "0" }), false);
@@ -77,7 +76,7 @@ test("MODEL_RATES: Luna ($0.10/$0.50), cheapest non-retired Gemini = 3.1-flash-l
   assert.equal(rateConfirmed({}, "deepseek:v4.1@flash-1017"), true);
   assert.equal(ALLOWED_MODELS.indexOf("deepseek:v4.1@flash-1017"), -1);
   assert.equal(envModel("deepseek:v4.1@flash-1017", "fb"), "fb");
-  assert.equal(tierModel({}, "low", after25Retire), "google:gemma@4-31b");
+  assert.equal(tierModel({}, "low", after25Retire), "openai:gpt@6-luna");
   assert.equal(tierModel({}, "medium", after25Retire), "deepseek:v4@flash");
 
   // High: Gemini 3.8 Flash (default gemini-3.8-flash; $0.75/$3.75 through 2026-12-31, $1.50/$7.50 starting 2027-01-01)
@@ -273,17 +272,17 @@ test("metering maths per model in ledgers: Luna < Medium Gemini < High Gemini, w
     const high = await measure("m-high", "detailed");
 
     // 2000 in + 1000 out:
-    // Gemma 4 31B (LOW): 2*0.0098 + 1*0.0285 = 0.0481 INR
+    // Luna:   2*0.0096 + 1*0.048  = 0.0672 INR (~134 MT)
     // Medium (DeepSeek V4 Flash):   2*0.0073 + 1*0.0147 = 0.0293 INR
     // High (DeepSeek V4.1 Flash):   2*0.0144 + 1*0.0576 = 0.0864 INR
     const highRate = modelRate({}, "deepseek:v4.1@flash-1017");
     const expectedHighCost = 2 * highRate.in + 1 * highRate.out;
     assert.ok(Math.abs(expectedHighCost - 0.0864) < 1e-9);
-    assert.ok(Math.abs(low.glob.cost - 0.0481) < 1e-6, "global ledger Gemma cost: " + low.glob.cost);
+    assert.ok(Math.abs(low.glob.cost - 0.0672) < 1e-6, "global ledger Luna cost: " + low.glob.cost);
     assert.ok(Math.abs(med.glob.cost - 0.0293) < 1e-6, "global ledger Medium cost: " + med.glob.cost);
     assert.ok(Math.abs(high.glob.cost - expectedHighCost) < 1e-6, "global ledger High cost: " + high.glob.cost);
 
-    assert.equal(low.sum.estCostInr, 0.05);
+    assert.equal(low.sum.estCostInr, 0.07);
     assert.equal(med.sum.estCostInr, 0.03);
     assert.equal(high.sum.estCostInr, Math.round(expectedHighCost * 100) / 100);
     assert.equal(low.sum.tokens, 3000, "tokens counted once (no double count between aiu:doc and aiu:spend)");
@@ -293,7 +292,7 @@ test("metering maths per model in ledgers: Luna < Medium Gemini < High Gemini, w
     assert.equal(high.docRec.req, 1);
 
     // owner 2026-12-10: per token, DeepSeek V4 (MEDIUM) is cheaper than Luna (LOW); HIGH stays the dearest.
-    assert.ok(med.sum.estCostInr < low.sum.estCostInr && low.sum.estCostInr < high.sum.estCostInr, "Medium < Gemma < High");
+    assert.ok(med.sum.estCostInr < low.sum.estCostInr && low.sum.estCostInr < high.sum.estCostInr, "Medium < Luna < High");
     assert.ok(med.walletLeftMt > low.walletLeftMt && low.walletLeftMt > high.walletLeftMt, "wallet deducts by each tier's real rate");
   } finally { globalThis.fetch = real; }
 });
@@ -325,7 +324,7 @@ test("provider fallback order stays unchanged: LOW uses Runware first & falls ba
     const env1 = { AI_PROVIDER: "vertex", VERTEX_API_KEY: "vk", GEMINI_API_KEY: "gk", RUNWARE_API_KEY: "rk", MAIK_KV: kv1, MAIK_RATE_LIMIT_SECONDS: "0.001" };
     const rLowFb = await callAi(env1, "explain", Object.assign({}, Q, { depth: "brief" }), { headers: { Authorization: "Bearer " + tok } });
     assert.equal(rLowFb.status, 200);
-    assert.deepEqual(hits, ["runware:google:gemma@4-31b", "vertex:gemini-3.1-flash-lite"]);
+    assert.deepEqual(hits, ["runware:openai:gpt@6-luna", "vertex:gemini-3.1-flash-lite"]);
     assert.equal(rLowFb.json.tierInfo.model, "gemini-3.1-flash-lite", "reports actual fallback model");
     const glob1 = await kv1.get("maik:global:" + istDay(Date.now()), "json");
     assert.ok(Math.abs(glob1.cost - 0.168) < 1e-6, "meters actual fallback Gemini model cost (0.024 + 0.144)");
@@ -398,9 +397,9 @@ test("live SSE stream respects tiers, emits tierInfo/tierNote in done event, and
     assert.ok(doneLine, "SSE has done event");
     const doneEvt = JSON.parse(doneLine.replace(/^data:\s*/, ""));
     assert.equal(doneEvt.tierInfo.actual, "low");
-    assert.equal(doneEvt.tierInfo.model, "google:gemma@4-31b");
+    assert.equal(doneEvt.tierInfo.model, "openai:gpt@6-luna");
     const glob = await kv.get("maik:global:" + istDay(Date.now()), "json");
-    assert.ok(Math.abs(glob.cost - 0.0383) < 1e-6, "Gemma rate: 0.0098 + 0.0285");
+    assert.ok(Math.abs(glob.cost - 0.0576) < 1e-6);
   } finally { globalThis.fetch = real; }
 });
 
