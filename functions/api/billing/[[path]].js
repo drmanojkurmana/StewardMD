@@ -335,12 +335,13 @@ export async function onRequest(context) {
       try {
         const claims = (uid ? await getUserClaims(env, uid).catch(() => null) : null) || (await verifiedClaimsFor(request, env).catch(() => null));
         const claimsWithEmail = claims && _em && !claims.email ? Object.assign({}, claims, { email: _em }) : claims;
-        const canUseHigh = isPayingSubscriber(env, claimsWithEmail, ent, Date.now());
+        const pro = isPayingSubscriber(env, claimsWithEmail, ent, Date.now());
         const who = await usageIdentify(request, env).catch(() => null);
         const kv = usageKv(env);
         const hqKey = who ? await poolKeyFor(kv, usageKeyFor(who)) : null;
-        const hq = await getHighUsage(env, kv, hqKey, Date.now());
-        effortTiers = { enabled: effortTiersOn(env), canUseHigh, highUsed: hq.used, highLimit: hq.limit, highRemaining: canUseHigh ? hq.remaining : 0 };
+        const canUseHigh = !!(kv && hqKey);   // owner 2026-12-10: everyone 2/day, Pro 25/day
+        const hq = await getHighUsage(env, kv, hqKey, Date.now(), pro);
+        effortTiers = { enabled: effortTiersOn(env), canUseHigh, pro, highUsed: hq.used, highLimit: hq.limit, highRemaining: canUseHigh ? hq.remaining : 0 };
       } catch (e) { effortTiers = null; }
       return json(Object.assign({
         signedIn: !!uid, promoUntil: promoUntil(env), credits, costCap, costCapOn: costCapOn(env),
