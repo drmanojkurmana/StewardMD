@@ -47,15 +47,14 @@ test('descriptions and section text: plain, no dashes, no ES6 in the file', () =
   assert.ok(!/(^|[^.\w])(let|const) |=>|`/.test(SRC.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')), 'tool-groups.js is ES5');
 });
 
-test('starter: 6 to 8 role and specialty tools plus Kardia on top, never one Home already offers, never a locked one', () => {
+test('starter: 6 to 8 role and specialty tools, never one Home already offers, never a locked one', () => {
   const { TG } = load();
   for (const r of ROLES.concat([''])) {
     for (const kit of [''].concat(Object.keys(TG.PACKS))) {
       const usable = (a) => !r || !LOCKED[r].includes(a);
       const s = TG.starter(r, kit, usable);
-      const own = s.filter((a) => a !== 'kardia');
-      assert.equal(s[0], 'kardia', 'Kardia leads (owner 2026-10-26)');
-      assert.ok(own.length >= 6 && own.length <= 8, `${r || 'none'}/${kit || 'no kit'}: ${own.length} role and specialty tools`);
+      assert.ok(!s.includes('kardia'), 'separate Kardia tile removed');
+      assert.ok(s.length >= 6 && s.length <= 8, `${r || 'none'}/${kit || 'no kit'}: ${s.length} role and specialty tools`);
       assert.equal(new Set(s).size, s.length, 'no duplicates');
       for (const a of s) {
         assert.ok(ACTS.includes(a), `${a} is a Home tool`);
@@ -67,22 +66,21 @@ test('starter: 6 to 8 role and specialty tools plus Kardia on top, never one Hom
   }
 });
 
-test('starter: Kardia on top does not push Tokós out of the student set (regression #1805)', () => {
+test('starter: student set keeps KardiQ X Learn and Tokós within 8 tools', () => {
   const { TG } = load();
   const usable = (a) => !LOCKED.student.includes(a);
   const s = TG.starter('student', '', usable);
-  assert.equal(s[0], 'kardia', 'Kardia leads');
+  assert.ok(s.includes('kxlearn'), 'KardiQ X Learn in student starter');
   assert.ok(s.includes('tokos'), 'Tokós, the 8th student tool, still renders by default: ' + s.join(','));
-  assert.equal(s.filter((a) => a !== 'kardia').length, 8, 'all 8 student tools fit under Kardia');
+  assert.equal(s.length, 8, 'all 8 student tools fit');
 });
 
 test('starter reads the role and the specialty the app stored', () => {
   const { TG } = load({ smd_role: 'student', smd_my_specialty: 'obgyn' });
   assert.equal(TG.role(), 'student');
   const s = TG.starter();
-  assert.equal(s[0], 'kardia', 'Kardia leads every starter (owner 2026-10-26)');
-  assert.equal(s[1], 'tokos', 'then the specialty pack');
-  assert.ok(s.includes('clinix') && s.includes('prep'), 'then the student tools');
+  assert.equal(s[0], 'tokos', 'specialty pack leads');
+  assert.ok(s.includes('clinix') && s.includes('prep') && s.includes('kxlearn'), 'then the student tools');
 });
 
 test('sections: own role first and marked; every tool once; unknown tools in More tools', () => {

@@ -17,7 +17,7 @@
 import { proFromRequest, proMessageFor, isReviewedAccount } from "./_entitlement.js";
 import { aiBudgetOn, monthlyCapFor } from "./_aibudget.js";
 import { ownerOK } from "./_adminauth.js";
-import { addAiSpend, getProDailyTokens, getUserProTokens } from "./_ai_usage.js";   // per-user spend rollup (the cost cap + wallet read it)
+import { addAiSpend, getProDailyTokens, getUserProTokens, modelRate } from "./_ai_usage.js";   // per-user spend rollup + model rates
 import { bump, readDay, mergeCounters, MAIK_GROUPS, istDay } from "./_counters.js";
 import { verifiedClaimsFor, cfAccessEmail, verifiedEmailOf } from "./_fbauth.js";
 
@@ -417,7 +417,9 @@ export async function recordUsage(gate, info) {
   // Audio input (Scribe, dictation fallback) is billed at the AUDIO rate, not the text rate: the
   // audio tokens sit inside inTok, so they get the difference on top (usageTokens reports audioTok).
   const audioTok = Math.min(inTok, Math.max(0, info.audioTok | 0));
-  const cost = estCostInr(cfg, inTok - cachedTok * 0.9, outTok) + (audioTok / 1000) * Math.max(0, (cfg.priceAudioInInrPer1k || 0) - cfg.priceInInrPer1k);
+  const rate = info.model ? modelRate(gate.env, info.model, info.now) : { in: cfg.priceInInrPer1k, out: cfg.priceOutInrPer1k };
+  const effIn = Math.max(0, inTok - cachedTok * 0.9);
+  const cost = (effIn / 1000) * rate.in + (outTok / 1000) * rate.out + (audioTok > 0 ? (audioTok / 1000) * Math.max(0, (cfg.priceAudioInInrPer1k || 0) - rate.in) : 0);
   const u = gate.u, m = gate.m, g = gate.g;
   /* Only a GENERATED result counts against the per-user daily request caps (T36): a cache hit
    * (status "cache"), a failed call, and a continuation the caller marks noCount (MaiK's tier-2
@@ -430,6 +432,8 @@ export async function recordUsage(gate, info) {
     if (gate.type === "pdf") u.pdfPages += (info.pages || 1);
   }
   u.tokens += inTok + outTok; m.tokens += inTok + outTok;
+  u.cost = Math.round(((u.cost || 0) + cost) * 10000) / 10000;
+  m.cost = Math.round(((m.cost || 0) + cost) * 10000) / 10000;
   g.cost += cost; g.req += 1; g.inTok = (g.inTok || 0) + inTok; g.cachedTok = (g.cachedTok || 0) + cachedTok;
   // per-request-type + status tallies for the admin view (no content)
   g.byType = g.byType || {}; g.byType[gate.type] = (g.byType[gate.type] || 0) + 1;

@@ -20,18 +20,17 @@
       acts: ["startcase", "reasoning", "askai", "drugmenu", "calculators", "dosecalc", "dosing", "insulin", "electrolytes",
         "interactions", "syndromes", "antibiogram", "neo", "icu", "speckit", "docs", "dictate", "icdsearch"] },
     { role: "resident", tt: "Residents", sub: "Specialty and training",
-      acts: ["pglog", "surgx", "staging", "oncohome", "oncotree", "retinalscan", "kardia", "kardiox", "thorex", "sknx", "ward", "hospital", "kxinbox"] },
+      acts: ["pglog", "surgx", "staging", "oncohome", "oncotree", "retinalscan", "kardiox", "thorex", "sknx", "ward", "hospital", "kxinbox"] },
     { role: "doctor", tt: "Doctors", sub: "Practice and clinic",
       acts: ["followcare", "maitri", "queue", "agentconnect", "review", "govschemes", "cme"] }
   ];
   // What each tool does, in one line, for the All tools list. Plain words, no dashes.
   var DESC = {
     retinalscan: "AI reading of a retinal photo. Beta, not yet validated.",
-    kardia: "Echo and ECG learning with a simulator, atlas and cases.",
-    kardiox: "AI reading of an ECG. Beta, not yet validated.",
+    kardiox: "AI ECG reading, echo lessons, cases, labs and MCQs.",
     thorex: "AI reading of a chest X-ray. Beta, not yet validated.",
     sknx: "AI look at a skin lesion photo. Beta, not yet validated.",
-    kxlearn: "ECG atlas with worked examples and a quiz.",
+    kxlearn: "ECG atlas, echo lessons, cases, ProbeLab, AngioLAB and MCQs.",
     clinix: "Clinical skills and examination, step by step.",
     surgx: "Surgical protocols, notes and checklists.",
     pglog: "NMC PG logbook: log cases and get them verified.",
@@ -89,7 +88,7 @@
   var PACKS = {
     obgyn: ["tokos"], paediatrics: ["neo"], ophthalmology: ["ophthalmos", "retinalscan"], anaesthesia: ["narke", "electrolytes"],
     emergency: ["icu", "kardiox"], "general-surgery": ["surgx", "staging"], orthopaedics: ["surgx", "atlas"],
-    cardiology: ["kardia", "kardiox", "kxlearn"], pulmonology: ["thorex"], dermatology: ["sknx"], "cancer-screening": ["oncotree", "staging"],
+    cardiology: ["kardiox", "kxlearn"], pulmonology: ["thorex"], dermatology: ["sknx"], "cancer-screening": ["oncotree", "staging"],
     "diabetes-endocrine": ["insulin", "electrolytes"], "nephrology-urology": ["electrolytes", "dosecalc"], neurology: ["atlas"],
     "community-medicine": ["govschemes"]
   };
@@ -133,7 +132,6 @@
   }
   // The starter set for Home: the specialty pack, then the role's list, keeping only tools `usable(act)` allows
   // (eligible and not locked for the role), never one Home already offers above the grid, at most 8 of those.
-  // Kardia is then put on top of that set below, so it never takes one of those 8 slots.
   function starter(r, kit, usable) {
     r = r === undefined ? role() : r; kit = kit === undefined ? specialty() : kit;
     var want = (PACKS[kit] || []).concat(STARTER[r] || STARTER.none), out = [];
@@ -143,9 +141,6 @@
       if (usable && !usable(a)) continue;
       out.push(a);
     }
-    /* Kardia leads every starter set on top of it, never taking a role or specialty tool's slot (owner 2026-10-26: Kardia open for everyone). */
-    if (out.indexOf("kardia") < 0 && ON_HOME_ALREADY.indexOf("kardia") < 0 && (!usable || usable("kardia"))) out.unshift("kardia");
-    else if (out.indexOf("kardia") > 0) { out.splice(out.indexOf("kardia"), 1); out.unshift("kardia"); }
     return out;
   }
   function recent() {
@@ -167,7 +162,7 @@
    * Flag: smd_home_tabs, default ON; "0" (localStorage) or ?hometabs=0 restores the single grid. */
   var TASKS = [
     { id: "learn", tt: "Learn", sub: "Study, practise and prepare for exams",
-      acts: ["prep", "kxlearn", "kardia", "clinix", "atlas", "ophthalmos", "tokos", "narke", "guidelines", "research"] },
+      acts: ["prep", "kxlearn", "clinix", "atlas", "ophthalmos", "tokos", "narke", "guidelines", "research"] },
     { id: "bedside", tt: "Bedside", sub: "For the patient in front of you",
       acts: ["dosecalc", "icu", "neo", "codeblue", "insulin", "electrolytes", "interactions", "speckit", "surgx", "oncohome", "oncotree",
         "staging", "kardiox", "thorex", "sknx", "retinalscan", "docs", "dictate", "icdsearch"] },
@@ -179,14 +174,14 @@
   // Every branch also offers its Specialty Kit (the speckit tile, named after the kit).
   var BRANCHES = [
     { id: "medicine", tt: "Medicine", kits: ["diabetes-endocrine", "nephrology-urology", "gastro-hepatology", "rheumatology", "geriatrics"],
-      acts: ["kardia", "insulin", "electrolytes", "dosecalc", "kxlearn", "guidelines"] },
+      acts: ["insulin", "electrolytes", "dosecalc", "kxlearn", "guidelines"] },
     { id: "surgery", tt: "Surgery", kits: ["general-surgery"], acts: ["surgx", "staging", "atlas", "codeblue"] },
     { id: "oncology", tt: "Oncology", kits: ["cancer-screening"], acts: ["oncohome", "oncotree", "staging", "surgx"] },
     { id: "obgyn", tt: "O&G", kits: ["obgyn"], acts: ["tokos", "neo", "docs"] },
     { id: "paediatrics", tt: "Paediatrics", kits: ["paediatrics"], acts: ["neo", "dosecalc", "codeblue"] },
     { id: "anaesthesia", tt: "Anaesthesia", kits: ["anaesthesia"], acts: ["narke", "icu", "electrolytes", "codeblue"] },
     { id: "emergency", tt: "Emergency", kits: ["emergency"], acts: ["codeblue", "icu", "kardiox", "dosecalc", "electrolytes"] },
-    { id: "cardiology", tt: "Cardiology", kits: ["cardiology"], acts: ["kardia", "kardiox", "kxlearn", "codeblue"] },
+    { id: "cardiology", tt: "Cardiology", kits: ["cardiology"], acts: ["kardiox", "kxlearn", "codeblue"] },
     { id: "respiratory", tt: "Respiratory", kits: ["pulmonology"], acts: ["thorex", "icu"] },
     { id: "ophthalmology", tt: "Eye", kits: ["ophthalmology"], acts: ["ophthalmos", "retinalscan"] },
     { id: "dermatology", tt: "Skin", kits: ["dermatology"], acts: ["sknx"] },
@@ -262,9 +257,8 @@
     icdsearch: ["icd", "diagnosis code", "coding", "claim code"],
     docs: ["certificate", "consent", "fitness", "sick leave", "medical certificate", "mlc", "death certificate", "handout", "mccd"],
     dictate: ["dictate", "voice", "speak", "note", "discharge summary"],
-    kxlearn: ["ecg learn", "ecg quiz", "read ecg", "ecg practice"],
-    kardia: ["echo", "echocardiog", "ecg", "heart sound"],
-    kardiox: ["ecg read", "ecg ai", "ecg report"],
+    kxlearn: ["ecg learn", "ecg quiz", "read ecg", "ecg practice", "echo", "echocardiog", "ecg", "heart sound", "probelab", "angiolab", "kardia"],
+    kardiox: ["ecg read", "ecg ai", "ecg report", "echo", "echocardiog", "heart sound"],
     thorex: ["x-ray", "xray", "cxr", "chest film", "radiograph"],
     sknx: ["skin", "rash", "lesion", "mole", "melanoma", "derm"],
     retinalscan: ["fundus", "retina", "retinopathy", "diabetic eye"],

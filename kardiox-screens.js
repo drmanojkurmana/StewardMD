@@ -118,10 +118,10 @@
     var DEFAULT_TRACE = "0,20 9,20 13,16 17,20 21,23 24,6 27,29 30,20 39,20 45,13 51,20 60,20";
   
     var TILES = [
-      { act: "kardiox-learn",   icon: "school",  ic2: "",                    title: "Learn ECG",      sub: '<span data-hook="learn-total">100</span> core cases' },
+      { act: "kardiox-learn",   icon: "school",  ic2: "",                    title: "Learn",           sub: '<span data-hook="learn-total">100</span> ECGs, echo &amp; cases' },
       { act: "kardiox-daily",   icon: "bolt",    ic2: " kx-tile-ic--cardiac", title: "Daily Challenge", sub: 'Streak · <span data-hook="streak">12</span> days' },
-      { act: "kardiox-history", icon: "history", ic2: "",                    title: "History",        sub: '<span data-hook="history">24</span> ECGs' },
-      { act: "kardiox-quiz",    icon: "quiz",    ic2: "",                    title: "Quiz Mode",      sub: "Test yourself" }
+      { act: "kardiox-history", icon: "history", ic2: "",                    title: "History",         sub: '<span data-hook="history">24</span> ECGs' },
+      { act: "kardiox-quiz",    icon: "quiz",    ic2: "",                    title: "Quiz Mode",       sub: "Test yourself" }
     ];
   
     function esc(s) {
@@ -1721,7 +1721,7 @@
     host.innerHTML =
       '<div class="kx-lib-head">' +
         '<button type="button" class="kx-lib-back" data-act="kxnav:back" aria-label="Back"><span class="msr">arrow_back</span></button>' +
-        '<div class="kx-lib-title">Learn ECG</div>' +
+        '<div class="kx-lib-title">KardiQ X Learn</div>' +
         '<button type="button" class="kx-lib-bm" aria-label="Bookmarks" aria-pressed="false"><span class="msr">bookmark</span></button>' +
       '</div>' +
       '<div class="kx-lib-body"><div class="kx-lib-empty">Loading library…</div></div>';
@@ -1751,10 +1751,46 @@
     var frac = total ? Math.max(0, Math.min(1, mastered / total)) : 0;
     var off = C * (1 - frac);
   
+    var kardiaCards = '' +
+      '<div class="kx-lib-group">Echo, labs &amp; cardiology cases</div>' +
+      '<div class="kx-krd-grid" role="group" aria-label="Echo, labs and cardiology cases">' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="learn">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">menu_book</span></span>' +
+          '<span class="kx-krd-t">Echo &amp; POCUS lessons</span>' +
+          '<span class="kx-krd-s">88 lessons and teach pack</span>' +
+        '</button>' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="cases">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">folder_open</span></span>' +
+          '<span class="kx-krd-t">Patient cases</span>' +
+          '<span class="kx-krd-s">30 whole patient cases</span>' +
+        '</button>' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="echo">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">monitor_heart</span></span>' +
+          '<span class="kx-krd-t">ProbeLab</span>' +
+          '<span class="kx-krd-s">Interactive 3D echo lab</span>' +
+        '</button>' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="angio">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">vital_signs</span></span>' +
+          '<span class="kx-krd-t">AngioLAB</span>' +
+          '<span class="kx-krd-s">Coronary angiography views</span>' +
+        '</button>' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="practice">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">quiz</span></span>' +
+          '<span class="kx-krd-t">MCQs &amp; drills</span>' +
+          '<span class="kx-krd-s">Question bank and drills</span>' +
+        '</button>' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="calc">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">calculate</span></span>' +
+          '<span class="kx-krd-t">Echo calculators</span>' +
+          '<span class="kx-krd-s">74 calculators and pathways</span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="kx-lib-group">ECG atlas &amp; quiz</div>';
+
     host.innerHTML =
       '<div class="kx-lib-head">' +
         '<button type="button" class="kx-lib-back" data-act="kxnav:back" aria-label="Back"><span class="msr">arrow_back</span></button>' +
-        '<div class="kx-lib-title">Learn ECG</div>' +
+        '<div class="kx-lib-title">KardiQ X Learn</div>' +
         '<button type="button" class="kx-lib-bm" aria-label="Bookmarks" aria-pressed="false"><span class="msr">bookmark</span></button>' +
       '</div>' +
       '<div class="kx-lib-body">' +
@@ -1772,6 +1808,7 @@
             '<div class="kx-lib-streak"><span class="msr fill kx-lib-flame">local_fire_department</span>' + streak + '-day streak</div>' +
           '</div>' +
         '</div>' +
+        kardiaCards +
         '<label class="kx-lib-search"><span class="msr">search</span>' +
           '<input type="search" id="kxLibSearch" autocomplete="off" placeholder="Search ' + total + ' ECGs…" aria-label="Search ' + total + ' ECGs"></label>' +
         '<div class="kx-lib-chips" id="kxLibChips" role="group" aria-label="Filter by tier">' +
@@ -2785,7 +2822,24 @@
    * access gate (KARDIOX.unlockAi), so the AI interpretation stays behind its code. */
   var LEARN_SCREENS = { library: 1, lesson: 1, quiz: 1, flashcards: 1, daily: 1, privacy: 1 };
   var LEARN_ACTS = { "kardiox-close": 1, "kardiox-back": 1, "kxnav:back": 1, "kx-back": 1, "back": 1, "kardiox-learn": 1,
-    "kardiox-daily": 1, "kardiox-quiz": 1, "kxnav:quiz": 1, "kardiox-dailyquiz": 1, "kxnav:lesson": 1, "kxnav:privacy": 1 };
+    "kardiox-daily": 1, "kardiox-quiz": 1, "kxnav:quiz": 1, "kardiox-dailyquiz": 1, "kxnav:lesson": 1, "kxnav:privacy": 1,
+    "kx-kardia": 1 };
+  function openKardiaTab(tab) {
+    if (typeof window === "undefined" || !window.KARDIA || !KARDIA.open) { toast("Cardiology learning is unavailable."); return; }
+    var r = document.getElementById("kardioxRoot");
+    if (r) r.classList.remove("kx-open");
+    document.documentElement.classList.remove("kx-lock");
+    var restored = false;
+    function restore() {
+      if (restored) return; restored = true;
+      var r2 = document.getElementById("kardioxRoot");
+      if (r2) r2.classList.add("kx-open");
+      document.documentElement.classList.add("kx-lock");
+    }
+    var ok = false;
+    try { ok = KARDIA.open({ tab: tab || "learn", onClose: restore }); } catch (e) { ok = false; }
+    if (ok === false) restore();
+  }
   function aiLocked() {
     toast("ECG AI interpretation is a beta that needs an access code. Learn ECG stays open to you.");
     try { if (window.KARDIOX && KARDIOX.unlockAi) KARDIOX.unlockAi(); } catch (e) {}
@@ -3002,6 +3056,7 @@
       case "kardiox-back": case "kxnav:back": case "kx-back": case "back": haptic("light"); back(); return;
       case "kardiox-add": haptic("light"); go("source"); return;
       case "kardiox-learn": haptic("light"); go("library"); return;
+      case "kx-kardia": haptic("light"); openKardiaTab(t.getAttribute("data-tab") || "learn"); return;
       case "kardiox-daily": go("daily"); return;
       case "kardiox-quiz": state.quizIntent = "practice"; state.quizLessonId = null; go("quiz"); return;
       case "kxnav:quiz": state.quizIntent = "lesson"; state.quizLessonId = state.lessonId || null; go("quiz"); return;   // the lesson's own "Take the quiz" CTA

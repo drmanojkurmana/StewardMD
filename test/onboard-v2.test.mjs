@@ -269,3 +269,18 @@ test("specialty updates: specialty maps to a real push workspace, and the alert 
   const q = readFileSync(new URL("../functions/_updates_pushq.js", import.meta.url), "utf8");
   assert.match(q, /Math\.max\(1, Math\.min\(3, n\)\)/, "the server cap can never exceed the 3 the screen promises");
 });
+
+test("no imaging-AI names or claims in onboarding plan copy", () => {
+  const IMG_RE = /\b(ThoreX|KardiQ\s*X|SknX|FundX|imaging\s+AI|imaging\s+reads?)\b/i;
+  for (const [job, items] of Object.entries(OB.BUDGET)) {
+    for (const [label] of items) assert.ok(!IMG_RE.test(label), job + ": " + label);
+    for (const line of OB.benefitLines(job)) assert.ok(!IMG_RE.test(line), job + " benefit: " + line);
+  }
+  assert.ok(!IMG_RE.test(OB.JOB_LABEL.read || ""));
+  assert.ok(!IMG_RE.test(OB.ANSWER.read || ""));
+  assert.notEqual(OB.PIN_FOR_JOB.read, "thorex");
+  const P = require("../onboard-persona.js");
+  for (const [fam, lines] of Object.entries(P.PRO)) {
+    for (const line of lines) assert.ok(!IMG_RE.test(line), "persona PRO " + fam + ": " + line);
+  }
+});
