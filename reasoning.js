@@ -7101,7 +7101,7 @@
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       if (!pkg) return Promise.resolve({ error: "no-package" });
       try { if (window.SMD_MaiK && SMD_MaiK.sourceList && !pkg.sources) pkg.sources = SMD_MaiK.sourceList(pkg); } catch (e) {}
-      var body = JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined });
+      var body = JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined });
       // A 429 with reason "rate" is a transient 3s throttle, NOT a usage cap — retry ONCE
       // silently after the window so a fast follow-up never surfaces "usage limit reached".
       /* A refusal of a call that went out WITHOUT the sign-in token is retried once with a fresh one
@@ -7295,7 +7295,7 @@
         var NX_FIRST = 12000, NX_STALL = 14000, NX_TOTAL = 30000;   // server: connect 10s, idle 12s
         return aiHeaders().then(function (h) {
           return new Promise(function (resolve) {
-            var xhr = new XHRc(), idx = 0, acc = "", nbuf = "", sawDone = false, sawStalled = false, sawCut = false, doneSentences = null, doneProofSources = null, doneFollowups = null, sawUnsupported = null, fin = false, nt = null;
+            var xhr = new XHRc(), idx = 0, acc = "", nbuf = "", sawDone = false, sawStalled = false, sawCut = false, doneSentences = null, doneProofSources = null, doneFollowups = null, sawUnsupported = null, sawTierInfo = null, sawTierNote = null, fin = false, nt = null;
             function settle(v) { if (fin) return; fin = true; if (nt) { clearTimeout(nt); nt = null; } resolve(v); }
             // One deterministic ending: abort this request, then take the proven whole-answer fetch.
             // No second request is ever in flight at the same time.
@@ -7312,7 +7312,7 @@
                 if (ev && ev.delta) { acc += ev.delta; armx(NX_STALL); try { if (onDelta) onDelta(acc); } catch (e) {} }
                 // stalled:true means the SERVER hit its idle/total deadline and closed early, so the
                 // text is INCOMPLETE even though a done event arrived. Never surface it as an answer.
-                if (ev && ev.done) { sawDone = true; if (ev.stalled) sawStalled = true; if (ev.cutShort) sawCut = true; if (Array.isArray(ev.sentences)) doneSentences = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources = ev.proofSources; if (Array.isArray(ev.followups)) doneFollowups = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported = ev.unsupported; }
+                if (ev && ev.done) { sawDone = true; if (ev.stalled) sawStalled = true; if (ev.cutShort) sawCut = true; if (Array.isArray(ev.sentences)) doneSentences = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources = ev.proofSources; if (Array.isArray(ev.followups)) doneFollowups = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported = ev.unsupported; if (ev.tierInfo) sawTierInfo = ev.tierInfo; if (ev.tierNote) sawTierNote = ev.tierNote; }
               }
             }
             function drain() { var txt = xhr.responseText || ""; if (txt.length > idx) { feed(txt.slice(idx)); idx = txt.length; } }
@@ -7324,7 +7324,7 @@
               drain();
               // Only a CLEANLY completed stream may surface as the answer — a truncated clinical
               // answer must never look like a whole one. Anything else falls back to the proven fetch.
-              if (acc && sawDone && !sawStalled) { nsBad(false); settle({ text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences || undefined, proofSources: doneProofSources || undefined, followups: doneFollowups || undefined, unsupported: sawUnsupported || undefined, cutShort: sawCut || undefined }); return; }
+              if (acc && sawDone && !sawStalled) { nsBad(false); settle({ text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences || undefined, proofSources: doneProofSources || undefined, followups: doneFollowups || undefined, cutShort: sawCut || undefined, unsupported: sawUnsupported || undefined, tierInfo: sawTierInfo || undefined, tierNote: sawTierNote || undefined }); return; }
               nsBad(true); settle(fallback());
             };
             xhr.onerror = function () { nsBad(true); settle(fallback()); };
@@ -7334,7 +7334,7 @@
             try { xhr.timeout = NX_TOTAL; } catch (e) {}
             armx(NX_FIRST);
             try {
-              xhr.send(JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined }));
+              xhr.send(JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined }));
             } catch (e) { nsBad(true); settle(fallback()); }
           });
         });
@@ -7369,11 +7369,11 @@
       });
       var attempt = aiHeaders().then(function (h) {
         var hh = Object.assign({}, h, { "Accept": "text/event-stream" });
-        return sfetch(sb + "/explain?stream=1", { method: "POST", headers: hh, body: JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined }), signal: ctrl.signal });
+        return sfetch(sb + "/explain?stream=1", { method: "POST", headers: hh, body: JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined }), signal: ctrl.signal });
       }).then(function (r) {
         var ct = (r.headers && r.headers.get("Content-Type")) || "";
         if (!r.ok || !r.body || ct.indexOf("text/event-stream") < 0) { done(); if (isNative) nsBad(true); return fallback(); }
-        var reader = r.body.getReader(), dec = new TextDecoder(), buf = "", acc = "", sawCut2 = false, doneSentences2 = null, doneProofSources2 = null, doneFollowups2 = null, sawUnsupported2 = null;
+        var reader = r.body.getReader(), dec = new TextDecoder(), buf = "", acc = "", sawCut2 = false, doneSentences2 = null, doneProofSources2 = null, doneFollowups2 = null, sawUnsupported2 = null, sawTierInfo2 = null, sawTierNote2 = null;
         function pump() {
           return reader.read().then(function (res) {
             if (res.done) return;
@@ -7384,7 +7384,7 @@
               if (!data) return;
               var ev; try { ev = JSON.parse(data); } catch (e) { return; }
               if (ev && ev.delta) { acc += ev.delta; arm(STALL_MS); try { if (onDelta) onDelta(acc); } catch (e) {} }
-              if (ev && ev.done) { gotDone = true; if (ev.cutShort) sawCut2 = true; if (Array.isArray(ev.sentences)) doneSentences2 = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources2 = ev.proofSources; if (Array.isArray(ev.followups)) doneFollowups2 = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported2 = ev.unsupported; }
+              if (ev && ev.done) { gotDone = true; if (ev.cutShort) sawCut2 = true; if (Array.isArray(ev.sentences)) doneSentences2 = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources2 = ev.proofSources; if (Array.isArray(ev.followups)) doneFollowups2 = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported2 = ev.unsupported; if (ev.tierInfo) sawTierInfo2 = ev.tierInfo; if (ev.tierNote) sawTierNote2 = ev.tierNote; }
             });
             return pump();
           });
@@ -7394,12 +7394,12 @@
         // transient streamed tokens are then replaced by the full answer). Web keeps its lenient behavior.
         return pump().then(function () {
           done();
-          if (acc && (gotDone || !isNative)) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, followups: doneFollowups2 || undefined, unsupported: sawUnsupported2 || undefined, cutShort: sawCut2 || undefined }; }
+          if (acc && (gotDone || !isNative)) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, followups: doneFollowups2 || undefined, cutShort: sawCut2 || undefined, unsupported: sawUnsupported2 || undefined, tierInfo: sawTierInfo2 || undefined, tierNote: sawTierNote2 || undefined }; }
           if (isNative) nsBad(true);
           return fallback();
         }).catch(function () {
           done();
-          if (acc && gotDone) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, followups: doneFollowups2 || undefined, unsupported: sawUnsupported2 || undefined, cutShort: sawCut2 || undefined }; }
+          if (acc && gotDone) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, followups: doneFollowups2 || undefined, cutShort: sawCut2 || undefined, unsupported: sawUnsupported2 || undefined, tierInfo: sawTierInfo2 || undefined, tierNote: sawTierNote2 || undefined }; }
           if (isNative) nsBad(true);
           return fallback();
         });
@@ -7864,7 +7864,11 @@
       : [];
     var fcShown = fcItems.length > 8 ? fcItems.slice(0, 8).join(", ") + " (+" + (fcItems.length - 8) + " more)" : fcItems.join(", ");
     var fcHTML = fcShown ? '<div class="maik-verify maik-freecheck" role="note">Not found in the cited sources: ' + maikEsc(fcShown) + '. Check before use.</div>' : "";
-    var body = (r && r.text) ? (maikCommentaryHTML(r.text, r.citations) + fcHTML)
+    var tierOn = true;
+    try { tierOn = localStorage.getItem("smd_maik_aitiers") !== "0"; } catch (e) {}
+    var tierNote = (tierOn && r && (r.tierNote || (r.tierInfo && r.tierInfo.note))) ? String(r.tierNote || r.tierInfo.note).trim() : "";
+    var tierNoteHTML = tierNote ? '<div class="maik-note maik-tiernote" role="note" style="font-size:12px;opacity:.8;margin-top:6px">' + maikEsc(tierNote) + '</div>' : "";
+    var body = (r && r.text) ? (maikCommentaryHTML(r.text, r.citations) + tierNoteHTML + fcHTML)
       : (r && r.needsPro) ? maikUpgradeHTML(r)
       : '<div class="maik-note">' + ((r && r.error === "ai-off") ? "MaiK is off — enable AI in Settings." : "MaiK unavailable — the StewardMD assessment above stands. (" + maikEsc((r && r.error) || "no response") + ")") + "</div>";
     return maikAssessmentHTML(pkg) + maikDivider() + maikHeaderHTML() + body + maikDisclaimerHTML();
