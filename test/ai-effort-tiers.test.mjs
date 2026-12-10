@@ -185,7 +185,7 @@ test("2-per-day HIGH limit in KV + fallback to MEDIUM with short one-line note",
     assert.equal(r3.json.tierInfo.model, "deepseek:v4@flash");
     assert.equal(r3.json.tierInfo.downgraded, true);
     assert.equal(r3.json.tierInfo.reason, "high-daily-limit");
-    assert.equal(r3.json.tierNote, "Daily High limit (2 per day) reached. Answered at Medium.");
+    assert.equal(r3.json.tierNote, "Daily Detailed limit (2 per day) reached. Answered as Balanced.");
     assert.equal(r3.json.tierNote.indexOf("\u2014"), -1, "no em-dash");
     assert.equal(r3.json.tierNote.indexOf("\u2013"), -1, "no en-dash");
     assert.deepEqual(modelsHit, ["deepseek:v4.1@flash-1017", "deepseek:v4.1@flash-1017", "deepseek:v4@flash"]);
