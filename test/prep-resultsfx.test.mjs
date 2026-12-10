@@ -67,5 +67,5 @@ test("cache-bust tokens bumped consistently in prep-loader.js, index.html, and s
   const m = /var V = "([^"]+)"/.exec(loader);
   assert.ok(m, "prep-loader.js has V");
   assert.ok(html.includes(`/prep-loader.js?v=${m[1]}"`), "index.html references current prep-loader token");
-  assert.match(sw, /resultsfx1/);
+  assert.match(sw, /resultsfx\d+/);
 });

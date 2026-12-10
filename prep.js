@@ -3633,6 +3633,19 @@
       if (pctN) pctN.textContent = String(pct);
     };
     if (ringAnim) { ringAnim.onfinish = snapCounters; ringAnim.oncancel = snapCounters; }
+    var easeCb = function (p) {
+      if (p <= 0) return 0;
+      if (p >= 1) return 1;
+      var t = p, i, fx, df;
+      for (i = 0; i < 4; i++) {
+        fx = ((0.73 * t - 0.42) * t + 0.69) * t - p;
+        df = 0.69 - 0.84 * t + 2.19 * t * t;
+        if (!df) break;
+        t -= fx / df;
+        if (t < 0) t = 0; else if (t > 1) t = 1;
+      }
+      return 1 - Math.pow(1 - t, 3);
+    };
     if ((bigN || pctN) && (ok > 0 || pct > 0)) {
       if (bigN && ok > 0) bigN.textContent = "0";
       if (pctN && pct > 0) pctN.textContent = "0";
@@ -3645,7 +3658,7 @@
         } else {
           p = Math.min(1, (Date.now() - t0) / 900);
         }
-        var e = 1 - Math.pow(1 - p, 3);
+        var e = easeCb(p);
         if (bigN && ok > 0) bigN.textContent = String(Math.round(ok * e));
         if (pctN && pct > 0) pctN.textContent = String(Math.round(pct * e));
         if (p < 1) rafId = G.requestAnimationFrame(tick);
@@ -3664,7 +3677,7 @@
         var count = 14, i, ang, rad, dx, dy, sz, dl, dot;
         for (i = 0; i < count; i++) {
           ang = (i / count) * Math.PI * 2 + (i % 2 ? 0.14 : -0.1);
-          rad = 64 + (i % 3) * 11;
+          rad = 84 + (i % 3) * 14;
           dx = Math.round(Math.cos(ang) * rad);
           dy = Math.round(Math.sin(ang) * rad);
           sz = 5 + (i % 3);
@@ -3756,7 +3769,7 @@
       heroHtml = '<section class="pn-panel pn-score pn-res-hero" data-res-own="1"' + celeAttrs(cele) + ">" + celeChip(cele) +
         '<div class="pn-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52" pathLength="100"/>' +
         (pct > 0 ? '<circle class="rv" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="' + off + '"/>' : "") + '</svg>' +
-        '<p class="pn-big"><span class="pn-big-n">' + ok + "</span> / " + r.items.length + '</p></div>' +
+        '<p class="pn-big"><span><span class="pn-big-n">' + ok + "</span> / " + r.items.length + "</span></p></div>" +
         '<p class="pn-res-verdict">' + esc(resultVerdict(pct)) + "</p>" +
         '<p class="pn-mut pn-res-sub"><span class="pn-pct-n">' + pct + "</span>% right" + (hasTime ? " · " + fmtTime(r.secs) + " taken" : "") + "</p>" +
         '<div class="pn-res-stats" aria-label="Score breakdown">' +

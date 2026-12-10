@@ -1733,8 +1733,8 @@ body.dark .pn-root .pn-res-stat span { color: var(--pn-hero-mut); }
 
 /* CSS-only one-shot particle burst for 90%+ sets (14 dots, <900ms, transform + opacity only). */
 @keyframes pn-res-pop {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(.45); }
-  18% { opacity: 1; }
+  0% { opacity: 0; transform: translate(calc(-50% + var(--dx) * .56), calc(-50% + var(--dy) * .56)) scale(.5); }
+  20% { opacity: 1; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.85); }
 }
 .pn-root .pn-res-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 2; }
@@ -1742,7 +1742,7 @@ body.dark .pn-root .pn-res-stat span { color: var(--pn-hero-mut); }
 
 /* Split bar and self-curve spacing/radius refinement on 4px grid. */
 .pn-root .pn-split { gap: 12px; padding: 16px; }
-.pn-root .pn-split-bar { gap: 4px; height: 10px; }
+.pn-root .pn-split-bar { gap: 4px; height: 10px; border-radius: 5px; background: var(--pn-s1); overflow: hidden; }
 .pn-root .pn-split-bar i { border-radius: 5px; min-width: 6px; transform-origin: 0 50%; }
 .pn-root .pn-split-key { gap: 8px 16px; line-height: 1.35; }
 .pn-root .pn-self { gap: 10px; padding: 16px; }
