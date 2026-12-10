@@ -7252,7 +7252,7 @@
     var MAP = {}; DIS_AI_FIELDS.forEach(function (f) { MAP[f.h] = f.k; });
     MAP["GUIDELINE BASIS"] = "_basis";
     var out = {}, cur = "_rest", buf = [];
-    String(text == null ? "" : text).replace(/@@REFINE:[\s\S]*?@@/gi, "").replace(/@@\s*MORE\s*@@/gi, "")
+    String(text == null ? "" : text).replace(/@@\s*FOLLOWUP:[\s\S]*?(?:@@|$)/gi, "").replace(/@@REFINE:[\s\S]*?@@/gi, "").replace(/@@\s*MORE\s*@@/gi, "")
       .split(/\r?\n/).forEach(function (line) {
         var k = MAP[disAiHeadKey(line)];
         if (k) { if (buf.length) out[cur] = (out[cur] ? out[cur] + "\n" : "") + buf.join("\n").trim(); cur = k; buf = []; return; }
@@ -8399,7 +8399,7 @@
     call.then(function (r) {
       _askBusy = false;
       var txt = r && r.text ? String(r.text) : "";
-      txt = txt.replace(/@@REFINE:[\s\S]*?@@/gi, "").replace(/@@\s*MORE\s*@@/gi, "\n\n").trim();   // strip MaiK's chip/tier markers
+      txt = txt.replace(/@@\s*FOLLOWUP:[\s\S]*?(?:@@|$)/gi, "").replace(/@@REFINE:[\s\S]*?@@/gi, "").replace(/@@\s*MORE\s*@@/gi, "\n\n").trim();   // strip MaiK's chip/tier markers
       if (txt) _askLog[_askLog.length - 1].a = txt;
       else { _askLog.pop(); _askErr = (r && r.error) || "server"; }
       askRender();

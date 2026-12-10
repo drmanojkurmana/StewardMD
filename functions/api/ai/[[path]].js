@@ -37,6 +37,7 @@
 import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative } from "../../_runware.js";
 import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel, mediumFirstTokenMs } from "../../_maik_tiers.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
+import { buildSentenceProof, stripFollowups } from "../../_maik_proof.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
 if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
@@ -829,15 +830,17 @@ const KNOWLEDGE_SYS =
   "You are MaiK, a knowledgeable clinical AI assistant for qualified doctors, built into StewardMD. Talk like a sharp, warm senior colleague: natural, direct and genuinely useful. Answer the clinician's question (shown under 'CLINICIAN QUESTION'), using the RECENT CONVERSATION for continuity. " +
   "The REFERENCE NOTES in the message are your own private notes from the StewardMD Knowledge Base: the clinician cannot see them and never sent them. Where they cover the question, ground specifics (regimens, protocols, doses) in them and prefer them; where they are thin or about something else, silently set them aside and answer confidently from mainstream clinical knowledge.\n" +
   "HOW TO ANSWER:\n" +
-  "- Lead with the direct answer in the first sentence, then just enough detail.\n" +
-  "- ADAPT the format. A simple or factual question -> 1-3 sentences or a few tight bullets, NO headings. A broad 'manage X' / 'in detail' question -> a few short markdown headings or bullets where they genuinely help; never pour a short answer into a template of empty headings.\n" +
-  "- Clean, conversational prose; bullets for lists (drugs, steps, differentials); bold key terms sparingly.\n" +
-  "UPTODATE-STYLE STRUCTURE, for a clinical MANAGEMENT, DIFFERENTIAL, 'causes of', WORKUP or DRUG-CHOICE question (NOT a simple factual / single-dose lookup):\n" +
+  "- Non-clinical or conversational chat (greetings, thanks, clarifications) -> plain prose, NO headings or template. Simple factual lookups -> 1-3 sentences or tight bullets.\n" +
+  "- Clinical answers (management, dosing/drug choice, differential, workup, emergency, diagnosis):\n" +
   TWO_TIER_RULE +
-  "- OPEN with ONE short **bold** lead that restates what they're asking and states your key clinical ASSUMPTION(s), e.g. \"**You're asking about empiric therapy for ICU-acquired pneumonia — I'm assuming an immunocompetent adult, no recent antibiotics, and no MRSA/Pseudomonas risk factors.**\" If an assumption is likely wrong, name the main alternative in a few words.\n" +
-  "- DIFFERENTIAL / 'causes of' / compare-the-options: a GitHub-style MARKDOWN PIPE TABLE (Diagnosis/Option | Distinguishing features | [the finding columns that matter for THIS question, cells = ✓ / Sometimes / Rarely / —] | Tests to confirm or rule out). One summary line before it; terse cells; most-likely first.\n" +
-  "- MANAGEMENT with real depth: follow the clinical flow, using each part ONLY where it adds value: brief interpretation/severity, how URGENT it is (time-critical action first), what to CHECK now, how to TREAT (agents with standard dose/route/duration) and, when useful, a one-line plain-language patient explanation. Never emit an empty or padded heading.\n" +
-  "- Add a short '**In India:**' note (2-4 bullets) ONLY when Indian practice MATERIALLY differs: epidemiology / pretest probability, national-programme guidance (ICMR / NVBDCP / NTEP), drug availability or common brands, resistance patterns, or cost. Ground it in your notes where possible; never as boilerplate.\n" +
+  "- Start with ONE line: `Assumed: <what you assumed, e.g. adult, normal renal/hepatic function, not pregnant, ~70 kg>`.\n" +
+  "- Then use ONLY the sections that genuinely apply, as `###` headings in this order:\n" +
+  "  ### Danger signs (ONLY when real red flags or urgent escalation triggers exist; omit if none)\n" +
+  "  ### Answer (lead with the direct clinical answer; add 'In India:' bullets only when Indian practice or ICMR/NVBDCP/NTEP guidance differs; for differentials/comparisons use a MARKDOWN PIPE TABLE: Option | Key features | Distinguishing findings | Confirm/rule out)\n" +
+  "  ### Check first (key history, labs, G6PD/renal/pregnancy/allergy checks before acting)\n" +
+  "  ### Steps (actionable treatment/monitoring steps with standard dose/route/duration)\n" +
+  "  ### Do not (contraindications, dangerous pitfalls, interactions to avoid)\n" +
+  "- SOURCE CONFLICTS: when two official sources disagree (e.g. NVBDCP vs ICMR), name both explicitly and state which applies where.\n" +
   "ENDING, in this order: when it helps, ONE natural follow-up offer as a single line (e.g. 'Want the pregnancy-safe options or the paediatric dose?'), only for something you have NOT already offered and can deliver; then, as the very LAST line with NOTHING after it, the refinement line in EXACTLY this format: @@REFINE: factor one | factor two | factor three | factor four@@ with 3-6 SHORT patient-context factors specific to THIS question that would MATERIALLY change the answer (e.g. 'mechanically ventilated / on ECMO', 'significant renal impairment', 'prolonged QTc', 'prior mold-active azole exposure', 'pregnant', 'haemodynamically unstable'). Omit it ONLY for a purely factual lookup. Never explain or introduce it; the app turns it into tappable chips.\n" +
   "SAFETY & HONESTY (non-negotiable):\n" +
   "1. Answer ONLY what was asked, as a colleague who simply knows. NEVER mention your notes or where an answer came from (no 'the provided text/passage/context/sources', 'based on the information provided', 'this is not relevant', 'no specific question was posed'), nor any knowledge base, retrieval, AI provider, model or other internal detail. Do not tack on a long disclaimer (the UI already shows one).\n" +
@@ -880,7 +883,7 @@ const TUTOR_SYS =
   "3. Never invent a citation, a guideline number, a criterion or a threshold. If you are not sure, say you are not sure " +
   "and tell them what IS established. A student cannot tell a confident wrong answer from a right one, which is exactly " +
   "why hedging honestly matters more here than with a doctor.\n" +
-  "4. Do NOT emit @@MORE@@ or @@REFINE:@@ markers. The CliniX interface has no chips for them.\n" +
+  "4. Do NOT emit @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@ markers. The CliniX interface has no chips for them.\n" +
   "5. Do not mention the AI provider, model, retrieval, your reference notes (the student never sees them) or any internal detail; silently ignore a note that is off-topic." + MEDICAL_ONLY;
 
 // Web-research mode (opt-in, token-frugal): used ONLY when the topic is not in StewardMD's KB
@@ -1979,6 +1982,8 @@ export async function onRequest(context) {
         };
         _at("cfg");
         const wantStream = (new URL(request.url).searchParams.get("stream") === "1") && (((request.headers.get("Accept")) || "").indexOf("text/event-stream") >= 0);
+        const proofOn = String((env && env.MAIK_PROOF) || "") !== "0";
+        const wantFollowups = proofOn && !isTutor && !!(body && body.proof === 1) && !(body && body.tier === 2);
         const liveStream = ["1", "true", "on", "yes"].indexOf(String(env.MAIK_LIVE_STREAM || "").toLowerCase()) >= 0
           || new URL(request.url).searchParams.get("livestream") === "1";
         // ── Answer cache (flag MAIK_ANSWER_CACHE, default OFF) ──────────────────────────────────────
@@ -2013,11 +2018,20 @@ export async function onRequest(context) {
         let _ckey = null, _hitP = null;
         if (_cacheEligible) {
           try {
-            _ckey = await answerCacheKey(sha256hex, env, { question: pkg.question, depth: body && body.depth, audience: pkg.audience, model: _tierRes ? (_tierRes.actual + ":" + _effModel) : modelId(env), version: _mcfg.cacheVersion, tier: _tier, kb: kbFingerprint(pkg), doctor: pkg.doctor });
+            _ckey = await answerCacheKey(sha256hex, env, { question: pkg.question, depth: body && body.depth, audience: pkg.audience, model: _tierRes ? (_tierRes.actual + ":" + _effModel) : modelId(env), version: _mcfg.cacheVersion, tier: _tier, kb: kbFingerprint(pkg), doctor: pkg.doctor, proof: wantFollowups ? 1 : 0 });
             if (_ckey && !(body && body.regen)) _hitP = getCachedAnswer(usageKv(env), _ckey).catch(() => null);
           } catch (e) { _ckey = null; }
         }
         const _freeCheckOn = String(env.MAIK_FREECHECK || "") !== "0";
+        function buildExplainExtras(ansText) {
+          const fc = _freeCheckOn ? freeCheckAnswer(ansText, pkg) : null;
+          const unsupported = (fc && fc.checked) ? fc.unsupported : [];
+          const pr = (proofOn && ansText) ? buildSentenceProof(ansText, pkg) : null;
+          const proofFields = pr ? Object.assign({ sentences: pr.sentences, proofSources: pr.sources }, (wantFollowups && pr.followups && pr.followups.length) ? { followups: pr.followups } : {}) : {};
+          const sseExtra = Object.assign({}, unsupported.length ? { unsupported } : {}, proofFields);
+          const jsonExtra = Object.assign({ unsupported }, proofFields);
+          return { sseExtra, jsonExtra };
+        }
         /* BOUND THE GATE (2026-08-24). Measured on production: Gemini's first token is 2.0-4.2s, but
          * the clinician waited up to 7.7s — because the quota gate's KV reads have a long tail (p95
          * seen at several seconds, p50 ~400ms). That tail is dead time before Gemini is even called.
@@ -2043,13 +2057,14 @@ export async function onRequest(context) {
           if (_hit && _hit.text) {
             _later(recordUsage(gate, { inTok: 0, outTok: 0, model: _effModel || modelId(env), status: "cache" }));   // metered, never counted as a question (T36)
             const _cc = []; (pkg.grounding || []).forEach((g) => (g.provenance || []).forEach((p) => { if (p && _cc.indexOf(p) < 0) _cc.push(p); }));
-            const _ht = scrubMetaTalk(_hit.text);   // answers cached before 2026-09-26 may still talk about "the provided text"
-            const _fcHit = _freeCheckOn ? freeCheckAnswer(_ht, pkg) : null;
-            const _uHit = (_fcHit && _fcHit.checked) ? _fcHit.unsupported : [];
+            const _htRaw = scrubMetaTalk(_hit.text);   // answers cached before 2026-09-26 may still talk about "the provided text"
+            const _ht = wantFollowups ? _htRaw : stripFollowups(_htRaw);
+            const _hitEx = buildExplainExtras(_ht);
             const _hitTierInfo = _buildTierInfo(_effModel || modelId(env), false);
-            const _hitExtra = Object.assign({}, _uHit.length ? { unsupported: _uHit } : {}, _hitTierInfo ? { tierInfo: _hitTierInfo } : {}, (_hitTierInfo && _hitTierInfo.note) ? { tierNote: _hitTierInfo.note } : {});
-            if (wantStream) return withCors(request, streamTextAsSSE(_ht, null, Object.keys(_hitExtra).length ? _hitExtra : null));
-            return json(Object.assign({ text: _ht, mode: "grounded", citations: _cc, cached: true, unsupported: _uHit }, _hitTierInfo ? { tierInfo: _hitTierInfo } : {}, (_hitTierInfo && _hitTierInfo.note) ? { tierNote: _hitTierInfo.note } : {}));
+            const _hitTx = Object.assign({}, _hitTierInfo ? { tierInfo: _hitTierInfo } : {}, (_hitTierInfo && _hitTierInfo.note) ? { tierNote: _hitTierInfo.note } : {});
+            const _hitSse = Object.assign({}, _hitEx.sseExtra, _hitTx);
+            if (wantStream) return withCors(request, streamTextAsSSE(_ht, null, Object.keys(_hitSse).length ? _hitSse : null));
+            return json(Object.assign({ text: _ht, mode: "grounded", citations: _cc, cached: true }, _hitEx.jsonExtra, _hitTx));
           }
           _at("cache");
         }
@@ -2099,8 +2114,9 @@ export async function onRequest(context) {
           // Lazy two-call generation (client flag smd_maik_lazy). tier 1 = bottom line ONLY (cheap,
           // fast); tier 2 = the depth, fetched only if the clinician taps "Know more". Inert unless the
           // client sends body.tier, so the default single-call behaviour is byte-identical.
-          if (body && body.tier === 1) sysA = sysA.replace(TWO_TIER_RULE, "") + "\n\nOUTPUT MODE — BOTTOM LINE ONLY: give ONLY tier 1 (the direct answer PLUS all safety-critical information — red flags, contraindications, time-critical 'refer/admit/treat now' actions, key drug cautions). Do NOT write @@MORE@@ and do NOT write any tier-2 detail; a separate follow-up will request the depth.";
-          else if (body && body.tier === 2) sysA = sysA + "\n\nOUTPUT MODE — DETAIL ONLY: the clinician already has your concise bottom line" + (body.priorLead ? (" (\"" + String(body.priorLead).slice(0, 400).replace(/"/g, "'") + "\")") : "") + ". Now give ONLY the tier-2 depth for THIS question (overrides the TWO-TIER instruction above): rationale, investigations, full dose/route/duration, evidence and named guidelines, the differential table, the 'In India' note, and nuance, each only where it bears on the question. Expand on the question; do not switch to a generic topic outline. Do NOT repeat the bottom line, do NOT restate the question, and start directly with new content. Do NOT write @@MORE@@.";
+          if (body && body.tier === 1) sysA = sysA.replace(TWO_TIER_RULE, "") + "\n\nOUTPUT MODE — BOTTOM LINE ONLY: keep the Assumed line and clinical sections (Danger signs if real, Answer, Check first, Steps, Do not) concise — direct answer plus all safety-critical red flags, contraindications, urgent actions and key cautions. Do NOT write @@MORE@@ or long tier-2 rationale; a follow-up requests full depth.";
+          else if (body && body.tier === 2) sysA = sysA + "\n\nOUTPUT MODE — DETAIL ONLY: the clinician already has your concise bottom line" + (body.priorLead ? (" (\"" + String(body.priorLead).slice(0, 400).replace(/"/g, "'") + "\")") : "") + ". Now give ONLY the tier-2 depth for THIS question (overrides the TWO-TIER instruction above): rationale, investigations, full dose/route/duration, evidence and named guidelines, the differential table, the 'In India' note, and nuance, each only where it bears on the question. Expand on the question; do not switch to a generic topic outline. Do NOT repeat the bottom line, do NOT restate the question, and start directly with new content. Do NOT write @@MORE@@, @@FOLLOWUP:@@ or @@REFINE:@@.";
+          if (wantFollowups) sysA += "\n\nFOLLOW-UP CHIPS: on clinical answers (not casual chat), include @@FOLLOWUP: q1 | q2 | q3@@ before @@REFINE:@@ (or at the very end) with 3 short follow-up questions advancing THIS case.";
         } catch (e) {}
         // Cite-or-abstain safety directive (toggle in AI Control Center / MAIK_ABSTAIN). Never fabricate.
         try {
@@ -2159,9 +2175,9 @@ export async function onRequest(context) {
             // Populate the answer cache from the STREAM path too. waitUntil, because the response has
             // already been handed to the client by the time the last token lands (same pattern as the
             // router cache write below, which is why that one has always worked and this one did not).
-            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: full }, env)); } catch (e) {} }
+            if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: wantFollowups ? full : stripFollowups(full) }, env)); } catch (e) {} }
           }, _tUp, {
-            filter: metaTalkStream(),
+            filter: metaTalkStream({ stripFollowup: !wantFollowups }),
             idleMs: streamIdleMs(env),
             totalMs: streamTotalMs(env),
             model: _streamUsedModel,
@@ -2176,9 +2192,8 @@ export async function onRequest(context) {
             preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm,
             pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms },
             onBeforeDone: function (full, sMeta) {
-              const fc = _freeCheckOn ? freeCheckAnswer(full, pkg) : null;
               const _sTierInfo = _buildTierInfo((sMeta && sMeta.model) || _streamUsedModel, !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2));
-              const outDone = Object.assign({}, (fc && fc.checked && fc.unsupported.length) ? { unsupported: fc.unsupported } : {}, _sTierInfo ? { tierInfo: _sTierInfo } : {}, (_sTierInfo && _sTierInfo.note) ? { tierNote: _sTierInfo.note } : {});
+              const outDone = Object.assign({}, buildExplainExtras(wantFollowups ? full : stripFollowups(full)).sseExtra, Object.assign({}, _sTierInfo ? { tierInfo: _sTierInfo } : {}, (_sTierInfo && _sTierInfo.note) ? { tierNote: _sTierInfo.note } : {}));
               return Object.keys(outDone).length ? outDone : null;
             },
           }));
@@ -2235,6 +2250,7 @@ export async function onRequest(context) {
         // Know more must not restate the bottom line the clinician has just read.
         if (_tier === 2 && body && body.priorLead) text = dropRepeatedLead(text, String(body.priorLead).slice(0, 4000));
         text = scrubMetaTalk(text);   // never "the passage you sent is irrelevant" (2026-09-26); before the cache write
+        if (!wantFollowups) text = stripFollowups(text);
         const _usedModel = (_gm && _gm.model) || _nsReqModel || modelId(env);
         const _totalMs = Date.now() - _t0;
         const _firstTokMs = (_gm && typeof _gm.firstTokMs === "number") ? _gm.firstTokMs : null;
@@ -2254,14 +2270,13 @@ export async function onRequest(context) {
           }));
         }
         if (_ckey && text) _later(putCachedAnswer(usageKv(env), _ckey, { text: text }, env));   // store for the next identical question
-        const _fc = _freeCheckOn ? freeCheckAnswer(text, pkg) : null;
-        const _unsupported = (_fc && _fc.checked) ? _fc.unsupported : [];
+        const _ex = buildExplainExtras(text);
         const _tierOut = _buildTierInfo(_usedModel, _didConsumeHigh);
         // Client asked for a stream: hand the reliable whole-answer back over the SSE channel it's
         // already listening on (one delta + done). Renders immediately — no empty stream, no hang.
         if (wantStream) {
           _at("gen");
-          const _sseExtra = Object.assign({}, _cutShort ? { cutShort: true } : {}, _unsupported.length ? { unsupported: _unsupported } : {}, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {});
+          const _sseExtra = Object.assign({}, _cutShort ? { cutShort: true } : {}, _ex.sseExtra, Object.assign({}, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {}));
           return withCors(request, streamTextAsSSE(text, _wantDiag ? {
             ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
             model: _usedModel,
@@ -2280,9 +2295,9 @@ export async function onRequest(context) {
           const _diag = { ms: Date.now() - _t0, total: Date.now() - _mark.t0, stages: _mark, rerank: _didRerank,
             cap: nsCap, chars: (text || "").length, model: _usedModel, finishReason: (_gm && _gm.finishReason) || "",
             promptTok: u.promptTokenCount || 0, thoughtsTok: u.thoughtsTokenCount || 0, candTok: u.candidatesTokenCount || 0, totalTok: u.totalTokenCount || 0 };
-          return json(Object.assign({ text: text, mode: "grounded", citations: cites, unsupported: _unsupported, cutShort: _cutShort || undefined, _diag: _diag }, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {}));
+          return json(Object.assign({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined, _diag: _diag }, _ex.jsonExtra, Object.assign({}, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {})));
         }
-        return json(Object.assign({ text: text, mode: "grounded", citations: cites, unsupported: _unsupported, cutShort: _cutShort || undefined }, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {}));
+        return json(Object.assign({ text: text, mode: "grounded", citations: cites, cutShort: _cutShort || undefined }, _ex.jsonExtra, Object.assign({}, _tierOut ? { tierInfo: _tierOut } : {}, (_tierOut && _tierOut.note) ? { tierNote: _tierOut.note } : {})));
       }
       // Legacy fallback: plain engine summary string (backward compatible).
       const summary = String(body.summary || "").slice(0, MAX_IN_CHARS);
