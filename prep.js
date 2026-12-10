@@ -755,7 +755,53 @@
     if (p >= 50) return "Getting there";
     return "Worth a second pass";
   }
-  var PURE = { dayHash: dayHash, selfShare: selfShare, resultVerdict: resultVerdict, buildSearch: buildSearch, searchFile: searchFile, pickLine: pickLine, setSubject: setSubject, mileSnap: mileSnap, milestone: milestone, noteCele: noteCele, levelN: levelN, xpOfStore: xpOfStore, streakMile: streakMile, EXAMS: EXAMS, examOf: examOf, emptyStore: emptyStore, deckKey: deckKey, usable: usable, qualBlocked: qualBlocked, isOutdated: isOutdated, poolFor: poolFor, progressByModule: progressByModule, findQStatus: findQStatus,
+  function xpBand(xp) {
+    var x = Math.max(0, Number(xp) || 0), n = levelN(x), lo = 50 * n * (n - 1), hi = 50 * (n + 1) * n;
+    return { lv: n, rank: rankOf(n), xp: x, lo: lo, hi: hi, p: hi > lo ? Math.max(0, Math.min(1, (x - lo) / (hi - lo))) : 0 };
+  }
+  function resultReward(xp0, xp1, streak) {
+    var hasXp = xp0 != null && xp1 != null && !isNaN(xp0) && !isNaN(xp1);
+    var earned = hasXp ? Math.max(0, Math.round(Number(xp1) - Number(xp0))) : 0;
+    var b0 = hasXp ? xpBand(xp0) : null, b1 = hasXp ? xpBand(xp1) : null;
+    var sk = streak > 0 ? Math.floor(streak) : 0;
+    if (!hasXp && !sk) return null;
+    return { hasXp: hasXp, earned: earned, b0: b0, b1: b1, leveledUp: !!(b0 && b1 && b1.lv > b0.lv), streak: sk };
+  }
+  function ringTiming(n) {
+    var count = Math.max(0, Math.floor(Number(n) || 0));
+    if (!count) return { n: 0, stepMs: 0, segMs: 0, ringMs: 0 };
+    if (count === 1) return { n: 1, stepMs: 0, segMs: 260, ringMs: 260 };
+    var segMs = 160, span = Math.min(70 * (count - 1), 1040);
+    return { n: count, stepMs: span / (count - 1), segMs: segMs, ringMs: Math.round(span + segMs) };
+  }
+  function ringLayout(items, ans) {
+    var list = items || [], n = list.length, t = ringTiming(n);
+    var cx = 90, cy = 90, r = 74, C = 2 * Math.PI * r;
+    var strokeW = n <= 30 ? 10 : n <= 80 ? 9 : 8;
+    var cap = n <= 30 ? "round" : "butt";
+    var segments = [];
+    if (n === 1) {
+      var st0 = !ans || ans[0] < 0 ? "skip" : ans[0] === list[0].a ? "ok" : "no";
+      segments.push({ i: 0, st: st0, d: "M 90 16 A 74 74 0 1 1 89.9 16" });
+    } else if (n >= 2) {
+      var slotAngle = 360 / n, slotLen = C / n, visGap = Math.min(6, slotLen * 0.30);
+      var arcLen = cap === "round" ? Math.max(1.5, slotLen - visGap - strokeW) : Math.max(1.2, slotLen - visGap);
+      var trimDeg = ((slotLen - arcLen) / 2) / C * 360;
+      for (var i = 0; i < n; i++) {
+        var a0 = -90 + i * slotAngle + trimDeg, a1 = -90 + (i + 1) * slotAngle - trimDeg;
+        if (a1 <= a0) { a0 = -90 + i * slotAngle + slotAngle * 0.15; a1 = -90 + (i + 1) * slotAngle - slotAngle * 0.15; }
+        var r0 = a0 * Math.PI / 180, r1 = a1 * Math.PI / 180;
+        var x0 = +(cx + r * Math.cos(r0)).toFixed(2), y0 = +(cy + r * Math.sin(r0)).toFixed(2);
+        var x1 = +(cx + r * Math.cos(r1)).toFixed(2), y1 = +(cy + r * Math.sin(r1)).toFixed(2);
+        var large = (a1 - a0) > 180 ? 1 : 0;
+        var a = ans ? ans[i] : -1;
+        var st1 = a < 0 ? "skip" : a === list[i].a ? "ok" : "no";
+        segments.push({ i: i, st: st1, d: "M " + x0 + " " + y0 + " A " + r + " " + r + " 0 " + large + " 1 " + x1 + " " + y1 });
+      }
+    }
+    return { n: n, cap: cap, strokeW: strokeW, segments: segments, stepMs: t.stepMs, segMs: t.segMs, ringMs: t.ringMs };
+  }
+  var PURE = { dayHash: dayHash, selfShare: selfShare, resultVerdict: resultVerdict, xpBand: xpBand, resultReward: resultReward, ringTiming: ringTiming, ringLayout: ringLayout, buildSearch: buildSearch, searchFile: searchFile, pickLine: pickLine, setSubject: setSubject, mileSnap: mileSnap, milestone: milestone, noteCele: noteCele, levelN: levelN, xpOfStore: xpOfStore, streakMile: streakMile, EXAMS: EXAMS, examOf: examOf, emptyStore: emptyStore, deckKey: deckKey, usable: usable, qualBlocked: qualBlocked, isOutdated: isOutdated, poolFor: poolFor, progressByModule: progressByModule, findQStatus: findQStatus,
     statusOf: statusOf, stars: stars, countFor: countFor, ovFor: ovFor, normStem: normStem, unionItems: unionItems, xgroupsFor: xgroupsFor, xgroupById: xgroupById, xlistRow: xlistRow, solveNext: solveNext, filterModules: filterModules, customDraw: customDraw, oldOverlays: oldOverlays, levelOf: levelOf, markLevels: markLevels, shuffle: shuffle, fmtTime: fmtTime, qcNew: qcNew, qcPause: qcPause, qcShow: qcShow, qcLeft: qcLeft, qcTick: qcTick, qcNext: qcNext, qcStep: qcStep, qcLevel: qcLevel, qcAfter: qcAfter, qcStats: qcStats, QC_GAP: QC_GAP, reviewSplit: reviewSplit, reviewDefault: reviewDefault, doneRun: doneRun, psPack: psPack, psPurge: psPurge, psCap: psCap, psList: psList, psDaysLeft: psDaysLeft, psUnpack: psUnpack, PS_DAYS: PS_DAYS, PS_MAX: PS_MAX,
     targetDifficulty: targetDifficulty, adaptiveNew: adaptiveNew, conceptKeyOf: conceptKeyOf, conceptKeys: conceptKeys, diversePick: diversePick, diverseOrder: diverseOrder,
     weakModules: weakModules, planToday: planToday, MISTAKE_TAGS: MISTAKE_TAGS, mistakeCounts: mistakeCounts,
@@ -2546,7 +2592,7 @@
     opts = opts || {};
     // PrepNucleus Pro (prep-pro.js): the free tier is checked when a set starts, never mid-set. Arena runs (custom) are free.
     if (!opts.custom && G.PrepPro && !G.PrepPro.can("questions", { items: items })) { rerender(); return G.PrepPro.openLimit("questions"); }
-    st.run = { m0: opts.custom ? null : snapNow(), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null };
+    st.run = { m0: opts.custom ? null : snapNow(), xp0: opts.custom || opts.norec ? null : xpOfStore(load()), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null };
     // IQoach capture (prep-coach.js): one confidence chip per question, null until tapped (skippable),
     // plus the confused pair. Shown in every mode; ignoring them changes nothing about the run.
     st.run.conf = items.map(function () { return null; });
@@ -3402,6 +3448,7 @@
     if (r.custom) return r.custom.submit(r);
     if (r.qc) qcPause(r.qc, pnow());
     if (r.mode === "exam") r.items.forEach(function (it, i) { if (it._gone) return; var cf = r.conf && r.conf[i], cp = r.confPair && r.confPair[i], cm = (r.ms || [])[i] || 0; if (r.ans[i] >= 0) record(it, r.ans[i], { conf: cf, pair: cp, ms: cm }); else record(it, -1, cf); });
+    if (r.xp0 != null && !r.norec && !r.custom && !r.saved) r.xp1 = xpOfStore(load());
     // IQoach: each attempted topic's next review, from its current group (fresh topics left alone).
     coachFileReviews(r);
     // Tests 2: the attempt record (prep-assess.js result), daily completion, the saved session cleared.
@@ -3598,112 +3645,327 @@
   function clearResultFx() {
     if (resFxClean) { try { resFxClean(); } catch (e) {} resFxClean = null; }
   }
-  function initResultFx(r, pct, ok) {
+  function odoRowY(row) {
+    return "translateY(-" + (row * 100 / 11).toFixed(4) + "%)";
+  }
+  function odometerHtml(ok) {
+    var digits = String(Math.max(0, Math.floor(Number(ok) || 0)));
+    var cols = "";
+    for (var i = 0; i < digits.length; i++) {
+      var d = Number(digits[i]);
+      var rows = "";
+      for (var k = 0; k <= 10; k++) rows += "<i>" + (k % 10) + "</i>";
+      cols += '<span class="pn-odo-d" data-target="' + d + '"><span class="pn-odo-col" style="transform:' + odoRowY(d) + '">' + rows + "</span></span>";
+    }
+    return '<span class="pn-odo" aria-hidden="true">' + cols + '</span><span class="pn-sr pn-big-n">' + digits + "</span>";
+  }
+  function verdictWordsHtml(text) {
+    return String(text || "").split(" ").map(function (w, i) {
+      return (i ? " " : "") + '<span class="pn-vw">' + esc(w) + "</span>";
+    }).join("");
+  }
+  function rewardHtml(rew) {
+    if (!rew) return "";
+    var xpPart = "";
+    if (rew.hasXp && rew.b1) {
+      var b1 = rew.b1;
+      var pctW = Math.max(0, Math.min(1, b1.p)).toFixed(4);
+      var xpLabel = rew.earned > 0 ? '<span class="pn-rew-xp" data-reward-xp="' + rew.earned + '">+' + rew.earned + " XP</span>" : "";
+      var lvUp = rew.leveledUp ? '<span class="pn-rew-lvlup">Level up</span>' : "";
+      xpPart = '<div class="pn-rew-top"><div class="pn-rew-lv"><span class="pn-rew-title">Level ' + b1.lv + " · " + esc(b1.rank) + "</span>" + lvUp +
+        '<span class="pn-rew-sub">' + fmt(b1.xp - b1.lo) + " / " + fmt(b1.hi - b1.lo) + " XP</span></div>" +
+        '<div class="pn-rew-badges">' + xpLabel +
+        (rew.streak > 0 ? '<span class="pn-rew-streak" data-reward-streak="' + rew.streak + '">' + ico("bolt", true) + rew.streak + (rew.streak === 1 ? " day streak" : " day streak") + "</span>" : "") +
+        "</div></div>" +
+        '<span class="pn-rew-bar" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(b1.p * 100) + '"><i style="transform:scaleX(' + pctW + ')"></i></span>';
+    } else if (rew.streak > 0) {
+      xpPart = '<div class="pn-rew-top"><div class="pn-rew-lv"><span class="pn-rew-title">Study streak</span></div>' +
+        '<div class="pn-rew-badges"><span class="pn-rew-streak" data-reward-streak="' + rew.streak + '">' + ico("bolt", true) + rew.streak + " day streak</span></div></div>";
+    }
+    return '<section class="pn-res-reward" aria-label="Session progress">' + xpPart + "</section>";
+  }
+  function initResultFx(r, pct, ok, fxOpts) {
     clearResultFx();
-    if (!root || reducedMo()) return;
+    if (!root) return;
+    if (reducedMo()) {
+      if (pct >= 90 && G.PREP_MOTION && G.PREP_MOTION.haptic) { try { G.PREP_MOTION.haptic("success"); } catch (e) {} }
+      return;
+    }
     var body = bodyOf(root), hero = root.querySelector(".pn-res-hero");
     if (!body || !hero) return;
-    var alive = true, anims = [], timers = [], rafId = 0, io = null, burstEl = null;
-    if (G.PREP_MOTION && G.PREP_MOTION.haptic) { try { G.PREP_MOTION.haptic("success"); } catch (e) {} }
-
-    var secs = Array.prototype.slice.call(body.children);
-    secs.forEach(function (sec, idx) {
-      if (!sec.animate) return;
-      try {
-        var sa = sec.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0px)" }],
-          { duration: 300, delay: Math.min(idx, 8) * 60, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
-        anims.push(sa);
-      } catch (e) {}
-    });
-
-    var rv = hero.querySelector(".pn-ring .rv");
+    fxOpts = fxOpts || {};
+    var layout = fxOpts.layout || ringLayout(r.items, r.ans);
+    var reward = fxOpts.reward || null;
+    var total = r.items.length;
+    var alive = true, skipped = false, anims = [], timers = [], rafId = 0, io = null, burstEl = null, shimmerEl = null;
+    var ringEl = hero.querySelector(".pn-ring");
+    var segs = Array.prototype.slice.call(hero.querySelectorAll(".pn-rseg"));
+    var odoCols = Array.prototype.slice.call(hero.querySelectorAll(".pn-odo-col"));
+    var odoDigits = Array.prototype.slice.call(hero.querySelectorAll(".pn-odo-d"));
     var bigN = hero.querySelector(".pn-big-n");
     var pctN = hero.querySelector(".pn-pct-n");
-    var toOff = (100 - pct).toFixed(2).replace(/\.?0+$/, "");
-    var ringAnim = null;
-    if (rv && rv.animate && pct > 0) {
-      try {
-        ringAnim = rv.animate([{ strokeDashoffset: "100" }, { strokeDashoffset: String(toOff) }],
-          { duration: 900, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
-        anims.push(ringAnim);
-      } catch (e) {}
-    }
+    var verdictWords = Array.prototype.slice.call(hero.querySelectorAll(".pn-res-verdict .pn-vw"));
+    var encEl = hero.querySelector(".pn-res-enc");
+    var figuresEl = hero.querySelector(".pn-res-stats");
+    var rewEl = body.querySelector(".pn-res-reward");
+    var rewBar = rewEl ? rewEl.querySelector(".pn-rew-bar > i") : null;
+    var rewLvlUp = rewEl ? rewEl.querySelector(".pn-rew-lvlup") : null;
+
+    var odoCur = 0, odoRows = odoCols.map(function () { return 0; });
+    var setOdo = function (val, instant) {
+      var v = Math.max(0, Math.min(ok, Math.floor(val)));
+      var str = String(v), len = odoCols.length;
+      while (str.length < len) str = "0" + str;
+      for (var i = 0; i < len; i++) {
+        var col = odoCols[i], dWrap = odoDigits[i], targetD = Number(str[i]);
+        var prevRow = odoRows[i];
+        var nextRow = targetD;
+        if (dWrap) {
+          var hideLeading = len > 1 && i === 0 && v < 10 && !instant;
+          dWrap.style.opacity = hideLeading ? "0" : "1";
+        }
+        if (instant) {
+          col.style.transition = "none";
+          col.style.transform = odoRowY(targetD);
+          odoRows[i] = targetD;
+        } else if (prevRow !== targetD) {
+          if (prevRow === 9 && targetD === 0) {
+            col.style.transition = "";
+            col.style.transform = odoRowY(10);
+            odoRows[i] = 10;
+          } else {
+            if (prevRow === 10) {
+              col.style.transition = "none";
+              col.style.transform = odoRowY(0);
+              void col.offsetHeight;
+            }
+            col.style.transition = "";
+            col.style.transform = odoRowY(nextRow);
+            odoRows[i] = nextRow;
+          }
+        }
+      }
+      odoCur = v;
+      if (bigN) bigN.textContent = String(v);
+    };
+
     var snapCounters = function () {
-      if (bigN) bigN.textContent = String(ok);
+      setOdo(ok, true);
       if (pctN) pctN.textContent = String(pct);
     };
-    if (ringAnim) { ringAnim.onfinish = snapCounters; ringAnim.oncancel = snapCounters; }
-    var easeCb = function (p) {
-      if (p <= 0) return 0;
-      if (p >= 1) return 1;
-      var t = p, i, fx, df;
-      for (i = 0; i < 4; i++) {
-        fx = ((0.73 * t - 0.42) * t + 0.69) * t - p;
-        df = 0.69 - 0.84 * t + 2.19 * t * t;
-        if (!df) break;
-        t -= fx / df;
-        if (t < 0) t = 0; else if (t > 1) t = 1;
-      }
-      return 1 - Math.pow(1 - t, 3);
-    };
-    if ((bigN || pctN) && (ok > 0 || pct > 0)) {
-      if (bigN && ok > 0) bigN.textContent = "0";
-      if (pctN && pct > 0) pctN.textContent = "0";
-      var t0 = Date.now();
-      (function tick() {
-        if (!alive || !hero.isConnected || !root || !root.isConnected) { snapCounters(); return; }
-        var p = 1;
-        if (ringAnim) {
-          try { p = ringAnim.playState === "finished" ? 1 : Math.min(1, (ringAnim.currentTime || 0) / 900); } catch (e) { p = Math.min(1, (Date.now() - t0) / 900); }
-        } else {
-          p = Math.min(1, (Date.now() - t0) / 900);
-        }
-        var e = easeCb(p);
-        if (bigN && ok > 0) bigN.textContent = String(Math.round(ok * e));
-        if (pctN && pct > 0) pctN.textContent = String(Math.round(pct * e));
-        if (p < 1) rafId = G.requestAnimationFrame(tick);
-        else { rafId = 0; snapCounters(); }
-      })();
-    }
 
-    if (pct >= 90) {
-      var ringEl = hero.querySelector(".pn-ring");
-      if (ringEl) {
-        burstEl = D.createElement("div");
-        burstEl.className = "pn-res-burst";
-        burstEl.setAttribute("aria-hidden", "true");
-        burstEl.__pnKeep = true;
-        var cols = ["var(--pn-c-amber)", "var(--pn-c-amber-hi)", "#f5f3ee", "#7dd3a0"];
-        var count = 14, i, ang, rad, dx, dy, sz, dl, dot;
-        for (i = 0; i < count; i++) {
-          ang = (i / count) * Math.PI * 2 + (i % 2 ? 0.14 : -0.1);
-          rad = 84 + (i % 3) * 14;
-          dx = Math.round(Math.cos(ang) * rad);
-          dy = Math.round(Math.sin(ang) * rad);
-          sz = 5 + (i % 3);
-          dl = (i % 4) * 20;
-          dot = D.createElement("i");
-          dot.className = "pn-res-dot";
-          dot.style.cssText = "--dx:" + dx + "px;--dy:" + dy + "px;--sz:" + sz + "px;--dl:" + dl + "ms;--dc:" + cols[i % cols.length];
-          burstEl.appendChild(dot);
-        }
-        ringEl.appendChild(burstEl);
-        timers.push(G.setTimeout(function () {
-          if (burstEl && burstEl.parentNode) burstEl.parentNode.removeChild(burstEl);
-          burstEl = null;
-        }, 880));
-      }
+    // Start odometer at 0 cleanly before the first segment lights up.
+    if (ok > 0 && odoCols.length) {
+      setOdo(0, true);
+      void hero.offsetWidth;
+      odoCols.forEach(function (c) { c.style.transition = ""; });
     }
+    if (pctN && pct > 0) pctN.textContent = "0";
 
-    var splitSegs = Array.prototype.slice.call(body.querySelectorAll(".pn-split-bar > i"));
-    splitSegs.forEach(function (seg, idx) {
+    // Segment reveal: one by one in question order, ~70 ms apart, capped at 1.2 s total.
+    var ringMs = layout.ringMs || 260, stepMs = layout.stepMs || 0, segMs = layout.segMs || 160;
+    segs.forEach(function (seg, idx) {
       if (!seg.animate) return;
       try {
-        var sa = seg.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-          { duration: 340, delay: 900 + idx * 110, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
+        var sa = seg.animate([
+          { strokeDashoffset: "1", opacity: 0, offset: 0 },
+          { strokeDashoffset: "0.85", opacity: 1, offset: 0.14 },
+          { strokeDashoffset: "0", opacity: 1, offset: 1 }
+        ], { duration: segMs, delay: idx * stepMs, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" });
         anims.push(sa);
       } catch (e) {}
     });
+
+    // Verdict word-by-word spring settle (one overshoot max) right after ring completes.
+    var verdictBase = ringMs + 20;
+    verdictWords.forEach(function (w, idx) {
+      if (!w.animate) return;
+      try {
+        var wa = w.animate([
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(-2px)", offset: 0.72 },
+          { opacity: 1, transform: "translateY(0px)" }
+        ], { duration: 340, delay: verdictBase + idx * 55, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" });
+        anims.push(wa);
+      } catch (e) {}
+    });
+    var verdictEnd = verdictBase + Math.max(0, verdictWords.length - 1) * 55 + 340;
+    var subEl = hero.querySelector(".pn-res-sub");
+    if (subEl && subEl.animate) {
+      try {
+        anims.push(subEl.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 260, delay: ringMs + 80, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+    }
+    if (encEl && encEl.animate) {
+      try {
+        anims.push(encEl.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 280, delay: ringMs + 140, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+    }
+    if (figuresEl && figuresEl.animate) {
+      try {
+        anims.push(figuresEl.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 300, delay: ringMs + 160, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+    }
+
+    // Reward strip slide-up and level bar fill from old to new value.
+    var rewDelay = Math.max(ringMs + 220, verdictEnd - 120);
+    if (rewEl && rewEl.animate) {
+      try {
+        anims.push(rewEl.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 360, delay: rewDelay, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+      if (rewBar && rewBar.animate && reward && reward.hasXp && reward.b0 && reward.b1) {
+        var p0 = Math.max(0, Math.min(1, reward.b0.p)).toFixed(4);
+        var p1 = Math.max(0, Math.min(1, reward.b1.p)).toFixed(4);
+        try {
+          if (reward.leveledUp) {
+            anims.push(rewBar.animate([
+              { transform: "scaleX(" + p0 + ")", offset: 0 },
+              { transform: "scaleX(1)", offset: 0.42 },
+              { transform: "scaleX(0)", offset: 0.43 },
+              { transform: "scaleX(" + p1 + ")", offset: 1 }
+            ], { duration: 760, delay: rewDelay + 140, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+            if (rewLvlUp && rewLvlUp.animate) {
+              anims.push(rewLvlUp.animate([
+                { opacity: 0, transform: "scale(0.9)" },
+                { opacity: 1, transform: "scale(1.04)", offset: 0.7 },
+                { opacity: 1, transform: "scale(1)" }
+              ], { duration: 360, delay: rewDelay + 420, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+            }
+          } else {
+            anims.push(rewBar.animate([
+              { transform: "scaleX(" + p0 + ")" },
+              { transform: "scaleX(" + p1 + ")" }
+            ], { duration: 520, delay: rewDelay + 140, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+          }
+        } catch (e) {}
+      }
+    }
+
+    // Rest of the page staggers in after the reward strip settles (~1.6s to ~2.35s).
+    var staggerStart = rewDelay + (rewEl ? 280 : 120);
+    var secs = Array.prototype.slice.call(body.children);
+    var secIdx = 0;
+    secs.forEach(function (sec) {
+      if (!sec || sec === hero || sec === rewEl || !sec.animate) return;
+      try {
+        var sa = sec.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 320, delay: staggerStart + Math.min(secIdx, 7) * 55, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" });
+        anims.push(sa);
+        secIdx++;
+      } catch (e) {}
+    });
+
+    // Celebration triggers on ring completion: 90%+ particle burst + success haptic; 100% shimmer sweep.
+    var burstFired = false;
+    var fireRingComplete = function () {
+      if (burstFired || !alive || skipped || !hero.isConnected) return;
+      burstFired = true;
+      snapCounters();
+      if (pct >= 90) {
+        if (G.PREP_MOTION && G.PREP_MOTION.haptic) { try { G.PREP_MOTION.haptic("success"); } catch (e) {} }
+        if (ringEl) {
+          burstEl = D.createElement("div");
+          burstEl.className = "pn-res-burst";
+          burstEl.setAttribute("aria-hidden", "true");
+          burstEl.__pnKeep = true;
+          var dark = D.body.classList.contains("dark");
+          var cols = dark ? ["#42CDB5", "#7dd3a0", "#efc07b", "#e2f1ee"] : ["var(--pn-ok)", "var(--pn-pri)", "var(--pn-c-amber)", "#42CDB5"];
+          var count = 30, i, ang, r0, x0, y0, spd, vx, vy, g = 115, dur, dl, dot, kf, ts, t, x, y, sc, op;
+          for (i = 0; i < count; i++) {
+            ang = (i / count) * Math.PI * 2 + ((i % 3) - 1) * 0.11;
+            r0 = 72 + (i % 3) * 6;
+            x0 = Math.cos(ang) * r0;
+            y0 = Math.sin(ang) * r0;
+            spd = 48 + (i % 4) * 18;
+            vx = Math.cos(ang) * spd;
+            vy = Math.sin(ang) * spd - 26;
+            dur = 860 + (i % 4) * 60;
+            dl = (i % 5) * 18;
+            dot = D.createElement("i");
+            dot.className = "pn-res-dot" + (i % 3 === 0 ? " pn-res-tick" : "");
+            dot.style.background = cols[i % cols.length];
+            burstEl.appendChild(dot);
+            if (dot.animate) {
+              ts = [0, 0.16, 0.42, 0.72, 1];
+              kf = [];
+              for (var ti = 0; ti < ts.length; ti++) {
+                t = ts[ti];
+                x = (x0 + vx * t).toFixed(1);
+                y = (y0 + vy * t + 0.5 * g * t * t).toFixed(1);
+                sc = t < 0.2 ? 0.55 + t * 2.5 : 1.05 - t * 0.45;
+                op = t === 0 ? 0 : t <= 0.2 ? 1 : t <= 0.72 ? 0.85 : 0;
+                kf.push({ transform: "translate3d(" + x + "px," + y + "px,0) scale(" + sc.toFixed(2) + ") rotate(" + Math.round(ang * 57 + t * 90) + "deg)", opacity: op, offset: t });
+              }
+              try { anims.push(dot.animate(kf, { duration: dur, delay: dl, easing: "linear", fill: "both" })); } catch (e) {}
+            }
+          }
+          ringEl.appendChild(burstEl);
+          timers.push(G.setTimeout(function () {
+            if (burstEl && burstEl.parentNode) burstEl.parentNode.removeChild(burstEl);
+            burstEl = null;
+          }, 1150));
+        }
+      }
+      if (pct === 100) {
+        var bigEl = hero.querySelector(".pn-ring .pn-big");
+        if (bigEl) {
+          shimmerEl = D.createElement("span");
+          shimmerEl.className = "pn-res-shimmer";
+          shimmerEl.setAttribute("aria-hidden", "true");
+          bigEl.appendChild(shimmerEl);
+          if (shimmerEl.animate) {
+            try {
+              anims.push(shimmerEl.animate([
+                { transform: "translateX(-130%)", opacity: 0 },
+                { transform: "translateX(0%)", opacity: 0.75, offset: 0.45 },
+                { transform: "translateX(130%)", opacity: 0 }
+              ], { duration: 640, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+            } catch (e) {}
+          }
+          timers.push(G.setTimeout(function () {
+            if (shimmerEl && shimmerEl.parentNode) shimmerEl.parentNode.removeChild(shimmerEl);
+            shimmerEl = null;
+          }, 680));
+        }
+      }
+    };
+
+    // Single rAF loop during the ring replay (<= 1.2s): updates odometer + % + throttled light haptic on right answers.
+    var revealedIdx = -1, runningOk = 0, lastBuzz = 0;
+    var t0 = G.performance && G.performance.now ? G.performance.now() : Date.now();
+    var segList = layout.segments || [];
+    (function tick() {
+      if (!alive || skipped || !hero.isConnected || !root || !root.isConnected) { rafId = 0; return; }
+      var now = G.performance && G.performance.now ? G.performance.now() : Date.now();
+      var elapsed = now - t0;
+      var targetIdx = stepMs > 0 ? Math.min(segList.length - 1, Math.floor(elapsed / stepMs)) : (segList.length ? 0 : -1);
+      if (targetIdx > revealedIdx) {
+        var buzzed = false;
+        while (revealedIdx < targetIdx) {
+          revealedIdx++;
+          if (segList[revealedIdx] && segList[revealedIdx].st === "ok") {
+            runningOk++;
+            if (!buzzed && now - lastBuzz >= 140) {
+              buzzed = true;
+              lastBuzz = now;
+              if (G.PREP_MOTION && G.PREP_MOTION.haptic) { try { G.PREP_MOTION.haptic("light"); } catch (e) {} }
+            }
+          }
+        }
+        if (runningOk !== odoCur) setOdo(runningOk, false);
+        if (pctN) pctN.textContent = String(total ? Math.round((runningOk * 100) / total) : 0);
+      }
+      if (elapsed >= ringMs) {
+        rafId = 0;
+        fireRingComplete();
+        return;
+      }
+      rafId = G.requestAnimationFrame(tick);
+    })();
 
     var iqTargets = Array.prototype.slice.call(body.querySelectorAll(".ky-ins .ky-grid, .ky-ins .ky-tb"));
     if (iqTargets.length) {
@@ -3737,8 +3999,47 @@
       }
     }
 
+    var onSkip = null;
+    var unbindSkip = function () {
+      if (onSkip && root) {
+        root.removeEventListener("pointerdown", onSkip, true);
+        root.removeEventListener("click", onSkip, true);
+        onSkip = null;
+      }
+    };
+    var skipToEnd = function () {
+      if (!alive || skipped) return;
+      skipped = true;
+      unbindSkip();
+      if (rafId) { try { G.cancelAnimationFrame(rafId); } catch (e) {} rafId = 0; }
+      timers.forEach(function (id) { try { G.clearTimeout(id); } catch (e) {} });
+      timers.length = 0;
+      anims.forEach(function (a) { try { a.finish(); } catch (e) { try { a.cancel(); } catch (x) {} } });
+      anims.length = 0;
+      if (burstEl && burstEl.parentNode) { try { burstEl.parentNode.removeChild(burstEl); } catch (e) {} burstEl = null; }
+      if (shimmerEl && shimmerEl.parentNode) { try { shimmerEl.parentNode.removeChild(shimmerEl); } catch (e) {} shimmerEl = null; }
+      if (rewBar && reward && reward.b1) {
+        rewBar.style.transform = "scaleX(" + Math.max(0, Math.min(1, reward.b1.p)).toFixed(4) + ")";
+      }
+      snapCounters();
+      body.classList.remove("pn-res-fx");
+      body.classList.add("pn-res-seen");
+    };
+
+    onSkip = function () { skipToEnd(); };
+    root.addEventListener("pointerdown", onSkip, true);
+    root.addEventListener("click", onSkip, true);
+
+    var totalRevealMs = Math.max(staggerStart + Math.min(secIdx, 7) * 55 + 340, ringMs + 1200);
+    timers.push(G.setTimeout(function () {
+      unbindSkip();
+      body.classList.remove("pn-res-fx");
+      body.classList.add("pn-res-seen");
+    }, totalRevealMs));
+
     resFxClean = function () {
       alive = false;
+      unbindSkip();
       if (rafId) { try { G.cancelAnimationFrame(rafId); } catch (e) {} rafId = 0; }
       timers.forEach(function (id) { try { G.clearTimeout(id); } catch (e) {} });
       timers.length = 0;
@@ -3746,6 +4047,7 @@
       anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
       anims.length = 0;
       if (burstEl && burstEl.parentNode) { try { burstEl.parentNode.removeChild(burstEl); } catch (e) {} burstEl = null; }
+      if (shimmerEl && shimmerEl.parentNode) { try { shimmerEl.parentNode.removeChild(shimmerEl); } catch (e) {} shimmerEl = null; }
       snapCounters();
       iqTargets.forEach(function (el) { el.classList.remove("pn-iq-wait"); });
     };
@@ -3763,24 +4065,35 @@
     var t2h = r.t2 && G.PREP_TESTS ? G.PREP_TESTS.resultHtml(r, cele) : "";
     var firstReveal = !t2h && !r.scheme && !r.resSeen;
     var hasTime = (r.mode === "exam" || r.secs > 0) && !r.saved;
-    var heroHtml = "";
+    var heroHtml = "", rew = null, layout = null;
     if (!t2h && !r.scheme) {
-      var off = (100 - pct).toFixed(2).replace(/\.?0+$/, "");
-      heroHtml = '<section class="pn-panel pn-score pn-res-hero" data-res-own="1"' + celeAttrs(cele) + ">" + celeChip(cele) +
-        '<div class="pn-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52" pathLength="100"/>' +
-        (pct > 0 ? '<circle class="rv" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="' + off + '"/>' : "") + '</svg>' +
-        '<p class="pn-big"><span><span class="pn-big-n">' + ok + "</span> / " + r.items.length + "</span></p></div>" +
-        '<p class="pn-res-verdict">' + esc(resultVerdict(pct)) + "</p>" +
+      layout = ringLayout(r.items, r.ans);
+      var sNow = load(), daySk = 0;
+      try { daySk = C.streak ? C.streak(sNow, today()) : 0; } catch (e) {}
+      rew = (!r.saved && !r.norec && !r.custom) ? resultReward(r.xp0, r.xp1, daySk) : resultReward(null, null, daySk);
+      var trackPaths = layout.segments.map(function (sg) {
+        return '<path class="pn-rseg-bg" d="' + sg.d + '" stroke-linecap="' + layout.cap + '" stroke-width="' + layout.strokeW + '"/>';
+      }).join("");
+      var segPaths = layout.segments.map(function (sg) {
+        return '<path class="pn-rseg pn-rseg-' + sg.st + '" data-i="' + sg.i + '" data-st="' + sg.st + '" d="' + sg.d + '" stroke-linecap="' + layout.cap + '" stroke-width="' + layout.strokeW + '" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0"/>';
+      }).join("");
+      heroHtml = '<section class="pn-res-hero" data-res-own="1"' + celeAttrs(cele) + ">" + celeChip(cele) +
+        '<div class="pn-ring" role="img" aria-label="' + ok + " of " + r.items.length + " right, " + pct + '%">' +
+        '<svg viewBox="0 0 180 180" aria-hidden="true">' + trackPaths + segPaths + "</svg>" +
+        '<p class="pn-big"><span>' + odometerHtml(ok) + '<span class="pn-big-sep"> / ' + r.items.length + "</span></span></p></div>" +
+        '<p class="pn-res-verdict">' + verdictWordsHtml(resultVerdict(pct)) + "</p>" +
         '<p class="pn-mut pn-res-sub"><span class="pn-pct-n">' + pct + "</span>% right" + (hasTime ? " · " + fmtTime(r.secs) + " taken" : "") + "</p>" +
+        (pct < 50 ? '<p class="pn-res-enc">Review the misses below and they will come back sooner.</p>' : "") +
+        tstatHtml(r) +
         '<div class="pn-res-stats" aria-label="Score breakdown">' +
           '<div class="pn-res-stat ok"><b>' + ok + '</b><span>Right</span></div>' +
           '<div class="pn-res-stat no"><b>' + no + '</b><span>Wrong</span></div>' +
           '<div class="pn-res-stat sk"><b>' + sk + '</b><span>Not answered</span></div>' +
-        "</div>" + tstatHtml(r) + recapHtml(r) + "</section>";
+        "</div></section>" + rewardHtml(rew);
     }
     paint(bar(r.mode === "exam" ? "Test marked" : "Set finished", esc(r.title), "back") +
-      '<div class="pn-body' + (firstReveal ? " pn-res-fx" : " pn-res-seen") + '">' +
-      (t2h ? t2h : r.scheme ? mockAnalysis(r, cele) : heroHtml + splitHtml(r) + selfCurveHtml(pct, r)) + line +
+      '<div class="pn-body pn-res-body' + (firstReveal ? " pn-res-fx" : " pn-res-seen") + '">' +
+      (t2h ? t2h : r.scheme ? mockAnalysis(r, cele) : heroHtml + selfCurveHtml(pct, r)) + line +
       (t2h ? "" : coachResultHtml(r) + reviewHtml(r)) +
       '<div class="pn-navrow pn-again">' + (missed.length ? '<button type="button" class="pn-btn" data-act="retrymissed">' + (missed.length === r.items.length ? "Practise again" : "Practise the missed (" + missed.length + ")") + "</button>" : "") +
       (missed.length < r.items.length ? '<button type="button" class="pn-btn" data-act="retryall">Practise all again (' + r.items.length + ")</button>" : "") +
@@ -3789,7 +4102,7 @@
       '<p class="pn-mut pn-small">Missed questions come back sooner for review; ones you got right come back just before you would forget them.</p></div>');
     if (firstReveal) {
       r.resSeen = true;
-      initResultFx(r, pct, ok);
+      initResultFx(r, pct, ok, { layout: layout, reward: rew });
     }
     // Tests 2: the knowledge-gap link slots resolve via the links index (cached shards offline), like review.
     if (t2h && G.PREP_REASON && G.PREP_REASON.fill) G.PREP_REASON.fill(HOST);
