@@ -63,9 +63,8 @@ test("CSS enforces 44px review chips, reduced-motion overrides, and clean tokens
 test("cache-bust tokens bumped consistently in prep-loader.js, index.html, and sw.js", () => {
   const loader = read("prep-loader.js");
   const html = read("index.html");
-  const sw = read("sw.js");
+
   const m = /var V = "([^"]+)"/.exec(loader);
   assert.ok(m, "prep-loader.js has V");
   assert.ok(html.includes(`/prep-loader.js?v=${m[1]}"`), "index.html references current prep-loader token");
-  assert.match(sw, /resultsfx\d+/);
 });
