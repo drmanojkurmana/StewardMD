@@ -298,6 +298,41 @@
     });
     return out;
   }
+  /* Lessons whose own module has no question file: their quiz items live in these "subject/module" files (owner 2026-12-10,
+     "This module's questions are not on the server yet" on son-bleomycin-infusion). Each id was checked against R2 that day. */
+  var QUIZ_FROM = {
+    "son-all-mrd-relapse": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-medical-oncology/son-geriatric-aya"],
+    "son-anthracycline-heart": ["ss-haematology/shm-hodgkin-lymphoma", "ss-medical-oncology/son-cardio-oncology"],
+    "son-apml-atra": ["ss-haematology/shm-acute-myeloid-leukaemia"],
+    "son-bleomycin-infusion": ["ss-medical-oncology/son-breast-her2", "ss-medical-oncology/son-nsclc-driver"],
+    "son-breast-advanced-cdk-her2": ["ss-medical-oncology/son-breast-bio", "ss-medical-oncology/son-breast-tnbc"],
+    "son-breast-risk-screening-dcis": ["pathology/pat-cervix-uterus", "surgery/sur-breast-cancer"],
+    "son-chemo-classes": ["ss-haematology/shm-haematopoiesis-lab", "ss-medical-oncology/son-cardio-oncology", "ss-medical-oncology/son-geriatric-aya"],
+    "son-chemo-organ-tox": ["ss-medical-oncology/son-penile-adrenal", "ss-medical-oncology/son-tissue-agnostic"],
+    "son-chronic-leuk": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-haematology/shm-haematopoiesis-lab", "ss-haematology/shm-myelodysplastic-syndromes"],
+    "son-dx-cutaneous-gap": ["ss-medical-oncology/son-melanoma", "ss-medical-oncology/son-nmsc", "ss-medical-oncology/son-penile-adrenal"],
+    "son-gi-gap-facts": ["ss-medical-oncology/son-breast-her2", "ss-medical-oncology/son-penile-adrenal", "ss-medical-oncology/son-staging-response"],
+    "son-gu-rcc-bladder-prostate": ["ss-medical-oncology/son-kidney", "ss-medical-oncology/son-prostate-local"],
+    "son-gu-testis-germ-cell": ["pathology/pat-male-genital"],
+    "son-gynae-cervix-endo": ["ss-haematology/shm-hodgkin-lymphoma", "ss-medical-oncology/son-nhl-aggressive", "ss-medical-oncology/son-penile-adrenal"],
+    "son-heme-dx-standards": ["ss-haematology/shm-haematopoiesis-lab", "ss-haematology/shm-hodgkin-lymphoma", "ss-medical-oncology/son-staging-response"],
+    "son-hereditary-lfs-dicer": ["ss-medical-oncology/son-hereditary", "ss-medical-oncology/son-staging-response"],
+    "son-hereditary-men-nf": ["ss-medical-oncology/son-emergencies", "ss-medical-oncology/son-hereditary"],
+    "son-hn-hpv-npc-salivary": ["ent/ent-nasopharynx"],
+    "son-hn-oral-larynx-cup": ["ss-medical-oncology/son-head-neck", "ss-medical-oncology/son-thyroid"],
+    "son-hodgkin-survivor": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-medical-oncology/son-geriatric-aya"],
+    "son-hpb-irae-essentials": ["ss-hepatology/shp-biliary-tumours-benign-lesions", "ss-hepatology/shp-hepatocellular-carcinoma"],
+    "son-hypercalcemia-lymphoma": ["ss-medical-oncology/son-bone-mets", "ss-medical-oncology/son-emergencies"],
+    "son-myeloma-risk-renal": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-medical-oncology/son-bladder", "ss-medical-oncology/son-geriatric-aya"],
+    "son-neuro-onc-brain-mets-sega": ["anatomy/ana-basal-ganglia-limbic", "ss-critical-care/scc-status-epilepticus", "ss-critical-care/scc-stroke-sah"],
+    "son-ovary-risk-relapse": ["ss-medical-oncology/son-geriatric-aya", "ss-medical-oncology/son-hereditary", "ss-medical-oncology/son-trial-design"],
+    "son-peds-gap": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-medical-oncology/son-breast-her2", "ss-medical-oncology/son-nsclc-driver"],
+    "son-sarcoma-gap": ["ss-haematology/shm-hodgkin-lymphoma", "ss-medical-oncology/son-breast-her2"],
+    "son-svco-mscc": ["ss-medical-oncology/son-emergencies"],
+    "son-thoracic-nsclc-driver-effusion": ["ss-general-medicine/sgm-haemoptysis-mediastinum", "ss-general-medicine/sgm-ild", "ss-general-medicine/sgm-lung-cancer"],
+    "son-thoracic-sclc-pancoast-thymic": ["pathology/pat-lung-tumours"],
+    "son-tls-cairo": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-haematology/shm-myelodysplastic-syndromes", "ss-medical-oncology/son-emergencies"]
+  };
   function pickQuiz(items, ids) { var by = {}; (items || []).forEach(function (it) { by[it.id] = it; }); return (ids || []).map(function (id) { return by[id]; }).filter(Boolean); }
 
   /* Bundled index (pilot files in the app) + bank index (generated, from R2 through /api/prep/bank): the bank copy
@@ -437,7 +472,7 @@
   }
   var PURE = { mergeIx: mergeIx, SPEEDS: SPEEDS, XP_STEP: XP_STEP, LIM: LIM, IMG_RE: IMG_RE, plain: plain, words: words, boldHtml: boldHtml, boldTerms: boldTerms, visText: visText,
     flowLevels: flowLevels, checkVis: checkVis, checkStep: checkStep, checkLesson: checkLesson, nextSpeed: nextSpeed, speedLabel: speedLabel, xpFor: xpFor,
-    swipeDir: swipeDir, pickQuiz: pickQuiz, lessonImages: lessonImages, lessonsFor: lessonsFor, subjectLessons: subjectLessons, groups: groups, moduleOf: moduleOf, isNew: isNew, imgUrl: imgUrl, lessonImgUrl: lessonImgUrl,
+    swipeDir: swipeDir, pickQuiz: pickQuiz, QUIZ_FROM: QUIZ_FROM, lessonImages: lessonImages, lessonsFor: lessonsFor, subjectLessons: subjectLessons, groups: groups, moduleOf: moduleOf, isNew: isNew, imgUrl: imgUrl, lessonImgUrl: lessonImgUrl,
     XP_HIT: XP_HIT, spotOk: spotOk, marksOk: marksOk, pairOk: pairOk, qcOk: qcOk, isTF: isTF, tidyLesson: tidyLesson, hitBox: hitBox, pages: pages, interactions: interactions, sliderPair: sliderPair, startPage: startPage, sayText: sayText, sayChunks: sayChunks, visSay: visSay, stepSay: stepSay, stepSentences: stepSentences, alignSay: alignSay, voiceScore: voiceScore, bestVoice: bestVoice };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
 
@@ -1164,7 +1199,9 @@
   }
   function startQuiz() {
     var les = L.les;
-    host.loadModule(L.sid, L.mid).then(function (items) {
+    var from = QUIZ_FROM[L.key];
+    (from ? Promise.all(from.map(function (sm) { var i = sm.indexOf("/"); return host.loadModule(sm.slice(0, i), sm.slice(i + 1)); }))
+      .then(function (r) { return [].concat.apply([], r); }) : host.loadModule(L.sid, L.mid)).then(function (items) {
       var list = pickQuiz(host.pool(items), les.quiz);
       if (!list.length) return host.toast("These questions are not available right now. Practise the module instead.");
       host.run(list, "study", "Quick questions: " + les.title);
