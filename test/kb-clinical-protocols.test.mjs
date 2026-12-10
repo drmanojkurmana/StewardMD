@@ -64,7 +64,7 @@ test("catalogue: unique ids, known subjects, counts add up, every entry cites a 
 
 test("no protocol claims clinical review without naming a reviewer", () => {
   const { protocols } = loadAll();
-  protocols.filter((p) => p.review.status !== "ai_drafted").forEach((p) => assert.ok(p.review.reviewer, p.id));
+  protocols.filter((p) => p.review.status !== "ai_drafted" && p.review.status !== "pending_owner_review").forEach((p) => assert.ok(p.review.reviewer, p.id));
 });
 
 test("validator accepts a good protocol and clinical comparators", () => {

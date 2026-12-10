@@ -549,7 +549,7 @@
         // FASTUP 1.1b: launch loads only the lite KB; retrieval reads every disease's text, so load it all first
         var K = window.SMD_KBDATA; return K && K.full ? K.full() : true;
       }).then(function () {
-        return !window.KB_RAG ? loadScript("/kb/dist/kb.rag.js?v=gold117") : Promise.resolve();
+        return !window.KB_RAG ? loadScript("/kb/dist/kb.rag.js?v=gold118") : Promise.resolve();
       }).then(function () {
         return import("/kb/ai/interface.mjs?v=gold1035-kbgate");
       }).then(function (mod) {

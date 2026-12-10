@@ -31,7 +31,7 @@ test("SMD_KB_READY is a Promise + test hooks exposed", () => {
 
 test("_encUrl rewrites .js?v -> .js.enc?v (and no-query -> .enc)", () => {
   const w = load();
-  assert.equal(w.SMD_KBL._encUrl("/kb/dist/kb.core.js?v=gold363"), "/kb/dist/kb.core.js.enc?v=gold363");
+  assert.equal(w.SMD_KBL._encUrl("/kb/dist/kb.core.js?v=gold364"), "/kb/dist/kb.core.js.enc?v=gold364");
   assert.equal(w.SMD_KBL._encUrl("/kb/dist/kb.core.js"), "/kb/dist/kb.core.js.enc");
 });
 

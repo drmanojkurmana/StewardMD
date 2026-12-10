@@ -117,20 +117,26 @@
     ]
   },
   "review": {
-    "status": "approved",
+    "status": "pending_owner_review",
     "reviewedBy": null,
-    "reviewedAt": null
+    "reviewedAt": null,
+    "guidelineName": "National Drug Policy on Malaria & Guidelines for Diagnosis and Treatment of Malaria in India (NVBDCP / NCVBDC, MoHFW)",
+    "guidelineYear": 2013,
+    "guidelineUrl": "https://ncvbdc.mohfw.gov.in/WriteReadData/l892s/National-Drug-Policy-2013.pdf",
+    "guidelineNotes": "Aligned with NCVBDC National Drug Policy on Malaria (2013), NIMR/NVBDCP Diagnosis and Treatment Guidelines (2014: https://ncvbdc.mohfw.gov.in/WriteReadData/l892s/20627628441542176662.pdf), and NCVBDC MPHW Training Module (2025: https://ncvbdc.mohfw.gov.in/Doc/Malaria-Training-Module-MPHW-2025.pdf)."
   },
   "version": 1,
   "contentHash": null,
   "references": [
+    "National Drug Policy on Malaria (NVBDCP / NCVBDC, MoHFW India, 2013)",
+    "Guidelines for Diagnosis and Treatment of Malaria in India (NIMR / NVBDCP, MoHFW India, 2014)",
+    "Malaria Training Module for MPHW (NCVBDC, MoHFW India, 2025)",
     "WHO Guidelines for Malaria",
-    "National Vector Borne Disease Control Programme (NVBDCP) India Guidelines",
     "Harrison's Principles of Internal Medicine"
   ],
   "decision": {
-    "status": "green",
-    "label": "Antibiotics NOT indicated"
+    "status": "orange",
+    "label": "Antimalarial therapy indicated (not an antibiotic)"
   },
   "reason": [
     "lit",
