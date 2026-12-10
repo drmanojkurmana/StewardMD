@@ -386,3 +386,12 @@ test("verifyAll recognizes assets already in sw.js cache and clearCache removes 
   // sw.js cache still holds icd, while Duty Pack cache is cleared
   assert.equal(s2.readiness.packs.find((p) => p.id === "antibiogram").state, "not_ready");
 });
+
+test("cacheKey: iOS capacitor origin keys app paths on https, others untouched", () => {
+  const { cacheKey } = ENGINE._internals;
+  assert.equal(cacheKey("/kb/a.json?v=1", "capacitor:"), "https://localhost/kb/a.json?v=1");
+  assert.equal(cacheKey("/kb/a.json", "https:"), "/kb/a.json");
+  assert.equal(cacheKey("/kb/a.json", "http:"), "/kb/a.json");
+  assert.equal(cacheKey("https://stewardmd.in/api/x", "capacitor:"), "https://stewardmd.in/api/x");
+  assert.equal(cacheKey("//cdn.example/x", "capacitor:"), "//cdn.example/x");
+});
