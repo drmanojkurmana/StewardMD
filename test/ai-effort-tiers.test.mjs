@@ -125,16 +125,33 @@ test("entitlement gating: free / trial / free-week / guest NEVER get HIGH; payin
   assert.equal(isPayingSubscriber(env, { sub: "u6" }, { tier: "physician", tierExp: future }, now), true, "entitlement record tier");
   assert.equal(isPayingSubscriber(env, { sub: "u7", email: "owner@example.com" }, null, now), true, "owner");
 
-  // resolveExplainTier downgrades free user requesting HIGH -> MEDIUM
+  // Owner 2026-12-10: everyone signed in gets Detailed (HIGH) 2 a day; Pro subscribers 25 a day.
   const kv = fakeKv();
-  const freeRes = await resolveExplainTier(env, kv, { doctorKey: "em:u2@example.com", claims: { sub: "u2", verified: true, verifiedAt: now - 1000 }, depth: "detailed", now });
+  const freeClaims = { sub: "u2", verified: true, verifiedAt: now - 1000 };
+  const freeRes = await resolveExplainTier(env, kv, { doctorKey: "em:u2@example.com", claims: freeClaims, depth: "detailed", now });
   assert.equal(freeRes.requested, "high");
-  assert.equal(freeRes.actual, "medium");
-  assert.equal(freeRes.model, "deepseek:v4@flash");
-  assert.equal(freeRes.downgraded, true);
-  assert.equal(freeRes.reason, "free-user");
-  assert.equal(freeRes.canUseHigh, false);
-  assert.equal(freeRes.highRemaining, 0);
+  assert.equal(freeRes.actual, "high");
+  assert.equal(freeRes.model, "deepseek:v4.1@flash-1017");
+  assert.equal(freeRes.canUseHigh, true);
+  assert.equal(freeRes.pro, false);
+  assert.equal(freeRes.highLimit, 2);
+  assert.equal(freeRes.highRemaining, 2);
+  await recordHighUse(kv, "em:u2@example.com", now); await recordHighUse(kv, "em:u2@example.com", now);
+  const freeOut = await resolveExplainTier(env, kv, { doctorKey: "em:u2@example.com", claims: freeClaims, depth: "detailed", now });
+  assert.equal(freeOut.actual, "medium", "free user's 3rd Detailed answer falls back to Balanced");
+  assert.equal(freeOut.reason, "high-daily-limit");
+  assert.equal(freeOut.note, "Daily Detailed limit (2 per day) reached. Answered as Balanced.");
+
+  const proRes = await resolveExplainTier(env, kv, { doctorKey: "em:u5@example.com", claims: { sub: "u5", pro: true, proExp: future, source: "razorpay" }, depth: "detailed", now });
+  assert.equal(proRes.actual, "high");
+  assert.equal(proRes.pro, true);
+  assert.equal(proRes.highLimit, 25);
+  assert.equal(proRes.highRemaining, 25);
+
+  // No countable account (no key/store): Detailed cannot be metered, so it answers at Balanced.
+  const anon = await resolveExplainTier(env, kv, { doctorKey: null, claims: null, depth: "detailed", now });
+  assert.equal(anon.actual, "medium");
+  assert.equal(anon.reason, "no-account");
 });
 
 test("2-per-day HIGH limit in KV + fallback to MEDIUM with short one-line note", async () => {
@@ -160,7 +177,8 @@ test("2-per-day HIGH limit in KV + fallback to MEDIUM with short one-line note",
   };
 
   try {
-    const env = { AI_PROVIDER: "vertex", VERTEX_API_KEY: "vk", RUNWARE_API_KEY: "rk", MAIK_KV: kv, MAIK_RATE_LIMIT_SECONDS: "0.001" };
+    // Pro limit pinned to 2 here so the 3-call fallback flow stays short (default Pro limit is 25, tested above).
+    const env = { AI_PROVIDER: "vertex", VERTEX_API_KEY: "vk", RUNWARE_API_KEY: "rk", MAIK_KV: kv, MAIK_RATE_LIMIT_SECONDS: "0.001", MAIK_HIGH_DAILY_LIMIT_PRO: "2" };
     // 1st HIGH
     const r1 = await callAi(env, "explain", Object.assign({}, Q, { depth: "detailed", question: Q.question + " 1" }), { headers: { Authorization: "Bearer " + tok } });
     assert.equal(r1.status, 200);
@@ -192,14 +210,14 @@ test("2-per-day HIGH limit in KV + fallback to MEDIUM with short one-line note",
 
     // Usage & billing status reflect 2/2 used, 0 left
     const uRes = await callAi(env, "usage", null, { method: "GET", headers: { Authorization: "Bearer " + tok } });
-    assert.deepEqual(uRes.json.effortTiers, { enabled: true, canUseHigh: true, highUsed: 2, highLimit: 2, highRemaining: 0 });
+    assert.deepEqual(uRes.json.effortTiers, { enabled: true, canUseHigh: true, pro: true, highUsed: 2, highLimit: 2, highRemaining: 0 });
 
     const bRes = await billingOnRequest({
       request: new Request("https://stewardmd.in/api/billing/status", { headers: { Authorization: "Bearer " + tok } }),
       env,
     });
     const bJson = await bRes.json();
-    assert.deepEqual(bJson.effortTiers, { enabled: true, canUseHigh: true, highUsed: 2, highLimit: 2, highRemaining: 0 });
+    assert.deepEqual(bJson.effortTiers, { enabled: true, canUseHigh: true, pro: true, highUsed: 2, highLimit: 2, highRemaining: 0 });
   } finally { globalThis.fetch = real; }
 });
 

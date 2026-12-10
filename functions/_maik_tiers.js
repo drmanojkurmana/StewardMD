@@ -20,7 +20,9 @@ import { RUNWARE_DEFAULT_MODEL } from "./_runware.js";
 import { istDay } from "./_counters.js";
 
 export const EFFORT_TIERS = ["low", "medium", "high"];
+// Owner 2026-12-10: Detailed (HIGH) for everyone signed in, 2 a day; Pro subscribers 25 a day.
 export const HIGH_DAILY_LIMIT_DEFAULT = 2;
+export const HIGH_DAILY_LIMIT_PRO_DEFAULT = 25;
 export const MEDIUM_FIRST_TOKEN_MS_DEFAULT = 20000;
 // Owner 2026-12-10 after the 30-question model test: all three tiers on Runware, all grounded in our KB (RAG).
 export const RUNWARE_MEDIUM_MODEL = "deepseek:v4@flash";          // DeepSeek V4 Flash 0731, $0.076 / $0.153 per 1M
@@ -51,11 +53,12 @@ export function effortTiersOn(env) {
   return String((env && env.MAIK_EFFORT_TIERS) == null ? "" : env.MAIK_EFFORT_TIERS).trim() !== "0";
 }
 
-export function highDailyLimit(env) {
-  const raw = env && env.MAIK_HIGH_DAILY_LIMIT;
-  if (raw == null || raw === "") return HIGH_DAILY_LIMIT_DEFAULT;
+export function highDailyLimit(env, pro) {
+  const def = pro ? HIGH_DAILY_LIMIT_PRO_DEFAULT : HIGH_DAILY_LIMIT_DEFAULT;
+  const raw = env && (pro ? env.MAIK_HIGH_DAILY_LIMIT_PRO : env.MAIK_HIGH_DAILY_LIMIT);
+  if (raw == null || raw === "") return def;
   const n = Number(raw);
-  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : HIGH_DAILY_LIMIT_DEFAULT;
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : def;
 }
 
 export function normalizeEffort(v) {
@@ -100,8 +103,8 @@ export function highQuotaKey(doctorKey, now) {
   return "aiu:high:" + String(doctorKey || "anon") + ":" + istDay(now || Date.now());
 }
 
-export async function getHighUsage(env, store, doctorKey, now) {
-  const limit = highDailyLimit(env);
+export async function getHighUsage(env, store, doctorKey, now, pro) {
+  const limit = highDailyLimit(env, pro);
   if (!store || !doctorKey) return { used: 0, limit, remaining: limit };
   let used = 0;
   try { used = Math.max(0, Math.floor(Number(await store.get(highQuotaKey(doctorKey, now))) || 0)); } catch (e) { used = 0; }
@@ -127,18 +130,20 @@ export async function resolveExplainTier(env, store, opts) {
   const o = opts || {};
   const now = o.now || Date.now();
   const requested = depthToEffort(o.depth, o.effort);
-  const canUseHigh = isPayingSubscriber(env, o.claims, o.entitlement, now);
-  const limit = highDailyLimit(env);
-  const hq = (canUseHigh && store && o.doctorKey)
-    ? await getHighUsage(env, store, o.doctorKey, now)
-    : { used: 0, limit, remaining: canUseHigh ? limit : 0 };
+  const pro = isPayingSubscriber(env, o.claims, o.entitlement, now);
+  // Everyone with a countable account gets Detailed; without a quota store/key it cannot be counted, so no.
+  const canUseHigh = !!(store && o.doctorKey);
+  const limit = highDailyLimit(env, pro);
+  const hq = canUseHigh
+    ? await getHighUsage(env, store, o.doctorKey, now, pro)
+    : { used: 0, limit, remaining: 0 };
 
   if (o.emergencyCheap) {
     const m = tierModel(env, "medium", now);
     return {
       enabled: true, requested, actual: "medium", model: m,
       downgraded: requested === "high", reason: requested === "high" ? "emergency-cheap" : null, note: null,
-      canUseHigh, highUsed: hq.used, highLimit: limit, highRemaining: canUseHigh ? hq.remaining : 0,
+      canUseHigh, pro, highUsed: hq.used, highLimit: limit, highRemaining: canUseHigh ? hq.remaining : 0,
     };
   }
 
@@ -151,7 +156,7 @@ export async function resolveExplainTier(env, store, opts) {
     if (!canUseHigh) {
       actual = "medium";
       downgraded = true;
-      reason = "free-user";
+      reason = "no-account";
     } else if (hq.used >= limit) {
       actual = "medium";
       downgraded = true;
@@ -169,6 +174,7 @@ export async function resolveExplainTier(env, store, opts) {
     reason,
     note,
     canUseHigh,
+    pro,
     highUsed: hq.used,
     highLimit: limit,
     highRemaining: canUseHigh ? hq.remaining : 0,

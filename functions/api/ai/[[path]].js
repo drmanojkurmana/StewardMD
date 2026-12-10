@@ -1710,9 +1710,10 @@ export async function onRequest(context) {
     } catch (e) {}
     try {
       const _uc = await verifiedClaimsFor(request, env).catch(() => null);
-      const canUseHigh = isPayingSubscriber(env, _uc, null, Date.now());
-      const hq = await getHighUsage(env, store, key, Date.now());
-      out.effortTiers = { enabled: effortTiersOn(env), canUseHigh, highUsed: hq.used, highLimit: hq.limit, highRemaining: canUseHigh ? hq.remaining : 0 };
+      const pro = isPayingSubscriber(env, _uc, null, Date.now());
+      const canUseHigh = !!(store && key);   // owner 2026-12-10: everyone 2/day, Pro 25/day
+      const hq = await getHighUsage(env, store, key, Date.now(), pro);
+      out.effortTiers = { enabled: effortTiersOn(env), canUseHigh, pro, highUsed: hq.used, highLimit: hq.limit, highRemaining: canUseHigh ? hq.remaining : 0 };
     } catch (e) {}
     return json(out);
   }
