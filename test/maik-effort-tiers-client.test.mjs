@@ -44,8 +44,8 @@ test("client reasoning.js: explainGrounded sends effort and returns tierInfo/tie
       return new Response(JSON.stringify({
         text: "Answer at Medium.",
         mode: "grounded",
-        tierInfo: { requested: "high", actual: "medium", highUsed: 2, highLimit: 2, highRemaining: 0, canUseHigh: true, downgraded: true, reason: "high-daily-limit", note: "Daily High limit (2 per day) reached. Answered at Medium." },
-        tierNote: "Daily High limit (2 per day) reached. Answered at Medium.",
+        tierInfo: { requested: "high", actual: "medium", highUsed: 2, highLimit: 2, highRemaining: 0, canUseHigh: true, downgraded: true, reason: "high-daily-limit", note: "Daily Detailed limit (2 per day) reached. Answered as Balanced." },
+        tierNote: "Daily Detailed limit (2 per day) reached. Answered as Balanced.",
       }), { status: 200 });
     },
   });
@@ -53,7 +53,7 @@ test("client reasoning.js: explainGrounded sends effort and returns tierInfo/tie
   assert.equal(sentBody.effort, "high");
   assert.equal(sentBody.depth, "detailed");
   assert.equal(res.tierInfo.actual, "medium");
-  assert.equal(res.tierNote, "Daily High limit (2 per day) reached. Answered at Medium.");
+  assert.equal(res.tierNote, "Daily Detailed limit (2 per day) reached. Answered as Balanced.");
 });
 
 test("client reasoning.js: explainGroundedStream sends effort and passes tierInfo/tierNote from Web SSE done", async () => {
@@ -81,7 +81,7 @@ test("client reasoning.js: explainGroundedStream sends effort and passes tierInf
       sentBody = JSON.parse(b);
       this.responseText = 'data: {"delta":"Med answer."}\n\n';
       if (this.onprogress) this.onprogress();
-      this.responseText += 'data: {"done":true,"tierInfo":{"requested":"high","actual":"medium","canUseHigh":true,"highUsed":2,"highLimit":2,"highRemaining":0},"tierNote":"Daily High limit (2 per day) reached. Answered at Medium."}\n\n';
+      this.responseText += 'data: {"done":true,"tierInfo":{"requested":"high","actual":"medium","canUseHigh":true,"highUsed":2,"highLimit":2,"highRemaining":0},"tierNote":"Daily Detailed limit (2 per day) reached. Answered as Balanced."}\n\n';
       if (this.onload) this.onload();
     }
     abort() {}
@@ -90,7 +90,7 @@ test("client reasoning.js: explainGroundedStream sends effort and passes tierInf
   const res = await cli.explainGroundedStream({ question: "Sepsis?" }, { depth: "detailed", effort: "high" }, () => {});
   assert.equal(sentBody.effort, "high");
   assert.equal(res.tierInfo.actual, "medium");
-  assert.equal(res.tierNote, "Daily High limit (2 per day) reached. Answered at Medium.");
+  assert.equal(res.tierNote, "Daily Detailed limit (2 per day) reached. Answered as Balanced.");
 });
 
 test("client reasoning.js: maikCompose renders tierNote and honours smd_maik_aitiers=0", () => {
@@ -102,10 +102,10 @@ test("client reasoning.js: maikCompose renders tierNote and honours smd_maik_ait
     return new Function("localStorage", "rIco", slice + "\nreturn maikCompose;")(ls, () => "");
   };
   const pkg = { reasoning: { differential: [] } };
-  const htmlOn = makeCompose(null)(pkg, { text: "Manage DKA.", tierNote: "Daily High limit (2 per day) reached. Answered at Medium." });
+  const htmlOn = makeCompose(null)(pkg, { text: "Manage DKA.", tierNote: "Daily Detailed limit (2 per day) reached. Answered as Balanced." });
   assert.match(htmlOn, /class="maik-note maik-tiernote"/);
-  assert.match(htmlOn, /Daily High limit \(2 per day\) reached\. Answered at Medium\./);
-  const htmlOff = makeCompose("0")(pkg, { text: "Manage DKA.", tierNote: "Daily High limit (2 per day) reached. Answered at Medium." });
+  assert.match(htmlOn, /Daily Detailed limit \(2 per day\) reached\. Answered as Balanced\./);
+  const htmlOff = makeCompose("0")(pkg, { text: "Manage DKA.", tierNote: "Daily Detailed limit (2 per day) reached. Answered as Balanced." });
   assert.doesNotMatch(htmlOff, /maik-tiernote/);
 });
 
