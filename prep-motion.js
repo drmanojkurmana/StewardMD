@@ -113,6 +113,7 @@
       }
       if (c.contains("pn-score") || c.contains("pn-lsn-fin") || c.contains("pk-end") || c.contains("pn-lobby")) {
         n.__pnMo = 1;
+        if (n.hasAttribute && n.hasAttribute("data-res-own")) return;
         anim(n, { opacity: [0, 1], transform: ["translateY(6px)", "translateY(0px)"] }, { duration: 0.24, ease: EASE });
         var ring = n.querySelector(".pn-ring");
         if (ring) drawRing(ring, null, "ring:" + Math.random());

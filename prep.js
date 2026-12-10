@@ -748,7 +748,14 @@
   var BM_PAGE = 50, BM_FILES = 12, BM_FRESH_MS = 7 * 864e5;
   var BM_TAGS = [["hy", "High Yield", 168], ["dif", "Difficult", 212], ["rm", "Repeated Mistake", 16], ["mr", "Must Revise", 4]];
   var BM_NOTE_MAX = 500;
-  var PURE = { dayHash: dayHash, selfShare: selfShare, buildSearch: buildSearch, searchFile: searchFile, pickLine: pickLine, setSubject: setSubject, mileSnap: mileSnap, milestone: milestone, noteCele: noteCele, levelN: levelN, xpOfStore: xpOfStore, streakMile: streakMile, EXAMS: EXAMS, examOf: examOf, emptyStore: emptyStore, deckKey: deckKey, usable: usable, qualBlocked: qualBlocked, isOutdated: isOutdated, poolFor: poolFor, progressByModule: progressByModule, findQStatus: findQStatus,
+  function resultVerdict(pct) {
+    var p = Number(pct) || 0;
+    if (p >= 100) return "Perfect set";
+    if (p >= 80) return "Strong set";
+    if (p >= 50) return "Getting there";
+    return "Worth a second pass";
+  }
+  var PURE = { dayHash: dayHash, selfShare: selfShare, resultVerdict: resultVerdict, buildSearch: buildSearch, searchFile: searchFile, pickLine: pickLine, setSubject: setSubject, mileSnap: mileSnap, milestone: milestone, noteCele: noteCele, levelN: levelN, xpOfStore: xpOfStore, streakMile: streakMile, EXAMS: EXAMS, examOf: examOf, emptyStore: emptyStore, deckKey: deckKey, usable: usable, qualBlocked: qualBlocked, isOutdated: isOutdated, poolFor: poolFor, progressByModule: progressByModule, findQStatus: findQStatus,
     statusOf: statusOf, stars: stars, countFor: countFor, ovFor: ovFor, normStem: normStem, unionItems: unionItems, xgroupsFor: xgroupsFor, xgroupById: xgroupById, xlistRow: xlistRow, solveNext: solveNext, filterModules: filterModules, customDraw: customDraw, oldOverlays: oldOverlays, levelOf: levelOf, markLevels: markLevels, shuffle: shuffle, fmtTime: fmtTime, qcNew: qcNew, qcPause: qcPause, qcShow: qcShow, qcLeft: qcLeft, qcTick: qcTick, qcNext: qcNext, qcStep: qcStep, qcLevel: qcLevel, qcAfter: qcAfter, qcStats: qcStats, QC_GAP: QC_GAP, reviewSplit: reviewSplit, reviewDefault: reviewDefault, doneRun: doneRun, psPack: psPack, psPurge: psPurge, psCap: psCap, psList: psList, psDaysLeft: psDaysLeft, psUnpack: psUnpack, PS_DAYS: PS_DAYS, PS_MAX: PS_MAX,
     targetDifficulty: targetDifficulty, adaptiveNew: adaptiveNew, conceptKeyOf: conceptKeyOf, conceptKeys: conceptKeys, diversePick: diversePick, diverseOrder: diverseOrder,
     weakModules: weakModules, planToday: planToday, MISTAKE_TAGS: MISTAKE_TAGS, mistakeCounts: mistakeCounts,
@@ -1482,6 +1489,7 @@
     // The same screen again (an answer, a tag, a filter, a toggle): patch it, so the body and every inner scroller keep
     // their place without being set back, and a pressed control stays the same node. A new screen is built afresh.
     var inPlace = !ghost && old && st.pk && st.pk.key === key && st.pk.fn === top && (!live || live.d === 0), keep = inPlace ? D.activeElement : null;
+    if (!inPlace) clearResultFx();
     if (inPlace) patchHtml(root, html); else root.innerHTML = html;
     var nb = bodyOf(root);
     // Patched: its scroll position never changed (and is not read here: no forced layout). Unless a screen restored by
@@ -1723,6 +1731,7 @@
   function close() {
     try { if (G.PREP_STARTUP && G.PREP_STARTUP.abort) G.PREP_STARTUP.abort(); } catch (e) {}
     stopTimer();
+    clearResultFx();
     try { if (G.PREP_TOOLS) G.PREP_TOOLS.flush(); } catch (e) {}
     try { if (G.PREP_PLAY) G.PREP_PLAY.leave(); } catch (e) {}
     try { if (G.PREP_FOCUS) G.PREP_FOCUS.leave(); } catch (e) {}
@@ -1975,7 +1984,7 @@
       seg += '<i class="ky-g-' + k + '" style="flex-grow:' + n + '"></i>';
       leg += '<li><i class="ky-g-' + k + '"></i><span>' + n + " " + esc(IN.GRID_LABEL[k].toLowerCase()) + "</span></li>";
     });
-    h += '<div class="ky-card ky-pad"><p class="pn-sec">How sure you were</p><span class="ky-grid pn-fills" aria-hidden="true">' + seg + '</span><ul class="ky-legend">' + leg + "</ul>" +
+    h += '<div class="ky-card ky-pad"><p class="pn-sec">How sure you were</p><span class="ky-grid" aria-hidden="true">' + seg + '</span><ul class="ky-legend">' + leg + "</ul>" +
       (an.grid.right + an.grid.wrong === an.answered ? '<p class="ky-note">You did not tap how sure you were. Tag questions to see confident errors and lucky guesses.</p>' : "") + "</div>";
     // 2. Weak by question type, this set with the all-time tick.
     var rows = IN.ASPECTS.filter(function (a) { return an.types[a.id].n; }).map(function (a) { var t = an.types[a.id]; return { a: a, t: t, acc: t.ok / t.n }; });
@@ -2005,7 +2014,7 @@
     // 6. Where to revise first (topic) and the one optional AI button.
     var view = coachView(s, coachExam(s)), first = null;
     view.topics.forEach(function (x) { if (!first && x.group !== "fresh" && x.group !== "ready") first = x; });
-    if (first) h += '<p class="ky-txt">Revise first: <b>' + coachTopicName(first.t) + "</b>" + kyTierChip(first) + " <small>" + esc(first.tierWhy || first.why) + "</small></p>";
+    if (first) h += '<div class="ky-card ky-revise"><p class="ky-txt">Revise first: <b>' + coachTopicName(first.t) + "</b>" + kyTierChip(first) + " <small>" + esc(first.tierWhy || first.why) + "</small></p></div>";
     if (G.PREP_ASK && an.fix.length) h += askBtn("kypattern", "Explain my pattern", "").replace("pa-ask", "pa-ask ky-ask");
     return h + "</section>";
   }
@@ -3585,22 +3594,203 @@
       return row("psopen", ico("clock"), esc(e.t) + " · " + dayMonth(e.c), e.n + (e.n === 1 ? " question" : " questions") + " · " + e.ok + " right · " + psExpiry(e), ' data-id="' + esc(x.id) + '"');
     }).join("") + "</div>";
   }
+  var resFxClean = null;
+  function clearResultFx() {
+    if (resFxClean) { try { resFxClean(); } catch (e) {} resFxClean = null; }
+  }
+  function initResultFx(r, pct, ok) {
+    clearResultFx();
+    if (!root || reducedMo()) return;
+    var body = bodyOf(root), hero = root.querySelector(".pn-res-hero");
+    if (!body || !hero) return;
+    var alive = true, anims = [], timers = [], rafId = 0, io = null, burstEl = null;
+    if (G.PREP_MOTION && G.PREP_MOTION.haptic) { try { G.PREP_MOTION.haptic("success"); } catch (e) {} }
+
+    var secs = Array.prototype.slice.call(body.children);
+    secs.forEach(function (sec, idx) {
+      if (!sec.animate) return;
+      try {
+        var sa = sec.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 300, delay: Math.min(idx, 8) * 60, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
+        anims.push(sa);
+      } catch (e) {}
+    });
+
+    var rv = hero.querySelector(".pn-ring .rv");
+    var bigN = hero.querySelector(".pn-big-n");
+    var pctN = hero.querySelector(".pn-pct-n");
+    var toOff = (100 - pct).toFixed(2).replace(/\.?0+$/, "");
+    var ringAnim = null;
+    if (rv && rv.animate && pct > 0) {
+      try {
+        ringAnim = rv.animate([{ strokeDashoffset: "100" }, { strokeDashoffset: String(toOff) }],
+          { duration: 900, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
+        anims.push(ringAnim);
+      } catch (e) {}
+    }
+    var snapCounters = function () {
+      if (bigN) bigN.textContent = String(ok);
+      if (pctN) pctN.textContent = String(pct);
+    };
+    if (ringAnim) { ringAnim.onfinish = snapCounters; ringAnim.oncancel = snapCounters; }
+    var easeCb = function (p) {
+      if (p <= 0) return 0;
+      if (p >= 1) return 1;
+      var t = p, i, fx, df;
+      for (i = 0; i < 4; i++) {
+        fx = ((0.73 * t - 0.42) * t + 0.69) * t - p;
+        df = 0.69 - 0.84 * t + 2.19 * t * t;
+        if (!df) break;
+        t -= fx / df;
+        if (t < 0) t = 0; else if (t > 1) t = 1;
+      }
+      return 1 - Math.pow(1 - t, 3);
+    };
+    if ((bigN || pctN) && (ok > 0 || pct > 0)) {
+      if (bigN && ok > 0) bigN.textContent = "0";
+      if (pctN && pct > 0) pctN.textContent = "0";
+      var t0 = Date.now();
+      (function tick() {
+        if (!alive || !hero.isConnected || !root || !root.isConnected) { snapCounters(); return; }
+        var p = 1;
+        if (ringAnim) {
+          try { p = ringAnim.playState === "finished" ? 1 : Math.min(1, (ringAnim.currentTime || 0) / 900); } catch (e) { p = Math.min(1, (Date.now() - t0) / 900); }
+        } else {
+          p = Math.min(1, (Date.now() - t0) / 900);
+        }
+        var e = easeCb(p);
+        if (bigN && ok > 0) bigN.textContent = String(Math.round(ok * e));
+        if (pctN && pct > 0) pctN.textContent = String(Math.round(pct * e));
+        if (p < 1) rafId = G.requestAnimationFrame(tick);
+        else { rafId = 0; snapCounters(); }
+      })();
+    }
+
+    if (pct >= 90) {
+      var ringEl = hero.querySelector(".pn-ring");
+      if (ringEl) {
+        burstEl = D.createElement("div");
+        burstEl.className = "pn-res-burst";
+        burstEl.setAttribute("aria-hidden", "true");
+        burstEl.__pnKeep = true;
+        var cols = ["var(--pn-c-amber)", "var(--pn-c-amber-hi)", "#f5f3ee", "#7dd3a0"];
+        var count = 14, i, ang, rad, dx, dy, sz, dl, dot;
+        for (i = 0; i < count; i++) {
+          ang = (i / count) * Math.PI * 2 + (i % 2 ? 0.14 : -0.1);
+          rad = 84 + (i % 3) * 14;
+          dx = Math.round(Math.cos(ang) * rad);
+          dy = Math.round(Math.sin(ang) * rad);
+          sz = 5 + (i % 3);
+          dl = (i % 4) * 20;
+          dot = D.createElement("i");
+          dot.className = "pn-res-dot";
+          dot.style.cssText = "--dx:" + dx + "px;--dy:" + dy + "px;--sz:" + sz + "px;--dl:" + dl + "ms;--dc:" + cols[i % cols.length];
+          burstEl.appendChild(dot);
+        }
+        ringEl.appendChild(burstEl);
+        timers.push(G.setTimeout(function () {
+          if (burstEl && burstEl.parentNode) burstEl.parentNode.removeChild(burstEl);
+          burstEl = null;
+        }, 880));
+      }
+    }
+
+    var splitSegs = Array.prototype.slice.call(body.querySelectorAll(".pn-split-bar > i"));
+    splitSegs.forEach(function (seg, idx) {
+      if (!seg.animate) return;
+      try {
+        var sa = seg.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+          { duration: 340, delay: 900 + idx * 110, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
+        anims.push(sa);
+      } catch (e) {}
+    });
+
+    var iqTargets = Array.prototype.slice.call(body.querySelectorAll(".ky-ins .ky-grid, .ky-ins .ky-tb"));
+    if (iqTargets.length) {
+      var fillIq = function (el) {
+        if (!el || el.__pnIqDone) return;
+        el.__pnIqDone = 1;
+        el.classList.remove("pn-iq-wait");
+        var bars = Array.prototype.slice.call(el.children).filter(function (c) { return c.tagName === "I"; });
+        bars.forEach(function (barEl, idx) {
+          if (!barEl.animate) return;
+          try {
+            var ba = barEl.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+              { duration: 540, delay: idx * 50, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
+            anims.push(ba);
+          } catch (e) {}
+        });
+      };
+      if (G.IntersectionObserver) {
+        iqTargets.forEach(function (el) { el.classList.add("pn-iq-wait"); });
+        io = new G.IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              if (io) io.unobserve(en.target);
+              fillIq(en.target);
+            }
+          });
+        }, { root: body, threshold: 0.15 });
+        iqTargets.forEach(function (el) { io.observe(el); });
+      } else {
+        iqTargets.forEach(fillIq);
+      }
+    }
+
+    resFxClean = function () {
+      alive = false;
+      if (rafId) { try { G.cancelAnimationFrame(rafId); } catch (e) {} rafId = 0; }
+      timers.forEach(function (id) { try { G.clearTimeout(id); } catch (e) {} });
+      timers.length = 0;
+      if (io) { try { io.disconnect(); } catch (e) {} io = null; }
+      anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
+      anims.length = 0;
+      if (burstEl && burstEl.parentNode) { try { burstEl.parentNode.removeChild(burstEl); } catch (e) {} burstEl = null; }
+      snapCounters();
+      iqTargets.forEach(function (el) { el.classList.remove("pn-iq-wait"); });
+    };
+  }
   function renderResult() {
-    var r = st.run, ok = 0, missed = [];
-    r.items.forEach(function (it, i) { if (r.ans[i] === it.a) ok++; else missed.push(i); });
+    var r = st.run, ok = 0, no = 0, sk = 0, missed = [];
+    r.items.forEach(function (it, i) {
+      if (r.ans[i] < 0) { sk++; missed.push(i); }
+      else if (r.ans[i] === it.a) ok++;
+      else { no++; missed.push(i); }
+    });
     var pct = r.items.length ? Math.round(ok * 100 / r.items.length) : 0;
     var cele = r.m0 ? celeFor(r.m0, r) : null, answered = r.ans.filter(function (a) { return a >= 0; }).length;
     var line = !r.scheme && answered >= 5 ? maikLine({ subject: setSubject(r.items, subjectById) }, r) : "";
     var t2h = r.t2 && G.PREP_TESTS ? G.PREP_TESTS.resultHtml(r, cele) : "";
-    paint(bar(r.mode === "exam" ? "Test marked" : "Set finished", esc(r.title), "back") + '<div class="pn-body">' + (t2h ? t2h : r.scheme ? mockAnalysis(r, cele) : '<section class="pn-panel pn-score"' + celeAttrs(cele) + ">" + celeChip(cele) +
-      '<div class="pn-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52" pathLength="100"/>' + (pct > 0 ? '<circle class="rv" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="' + pct + ' 100"/>' : "") + '</svg>' +
-      '<p class="pn-big">' + ok + " / " + r.items.length + '</p></div><p class="pn-mut">' + pct + "% right" + (r.mode === "exam" && !r.saved ? " · " + fmtTime(r.secs) + " taken" : "") + "</p>" + tstatHtml(r) + recapHtml(r) + "</section>" + splitHtml(r) + selfCurveHtml(pct, r)) + line +
+    var firstReveal = !t2h && !r.scheme && !r.resSeen;
+    var hasTime = (r.mode === "exam" || r.secs > 0) && !r.saved;
+    var heroHtml = "";
+    if (!t2h && !r.scheme) {
+      var off = (100 - pct).toFixed(2).replace(/\.?0+$/, "");
+      heroHtml = '<section class="pn-panel pn-score pn-res-hero" data-res-own="1"' + celeAttrs(cele) + ">" + celeChip(cele) +
+        '<div class="pn-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52" pathLength="100"/>' +
+        (pct > 0 ? '<circle class="rv" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="' + off + '"/>' : "") + '</svg>' +
+        '<p class="pn-big"><span><span class="pn-big-n">' + ok + "</span> / " + r.items.length + "</span></p></div>" +
+        '<p class="pn-res-verdict">' + esc(resultVerdict(pct)) + "</p>" +
+        '<p class="pn-mut pn-res-sub"><span class="pn-pct-n">' + pct + "</span>% right" + (hasTime ? " · " + fmtTime(r.secs) + " taken" : "") + "</p>" +
+        '<div class="pn-res-stats" aria-label="Score breakdown">' +
+          '<div class="pn-res-stat ok"><b>' + ok + '</b><span>Right</span></div>' +
+          '<div class="pn-res-stat no"><b>' + no + '</b><span>Wrong</span></div>' +
+          '<div class="pn-res-stat sk"><b>' + sk + '</b><span>Not answered</span></div>' +
+        "</div>" + tstatHtml(r) + recapHtml(r) + "</section>";
+    }
+    paint(bar(r.mode === "exam" ? "Test marked" : "Set finished", esc(r.title), "back") +
+      '<div class="pn-body' + (firstReveal ? " pn-res-fx" : " pn-res-seen") + '">' +
+      (t2h ? t2h : r.scheme ? mockAnalysis(r, cele) : heroHtml + splitHtml(r) + selfCurveHtml(pct, r)) + line +
       (t2h ? "" : coachResultHtml(r) + reviewHtml(r)) +
       '<div class="pn-navrow pn-again">' + (missed.length ? '<button type="button" class="pn-btn" data-act="retrymissed">' + (missed.length === r.items.length ? "Practise again" : "Practise the missed (" + missed.length + ")") + "</button>" : "") +
       (missed.length < r.items.length ? '<button type="button" class="pn-btn" data-act="retryall">Practise all again (' + r.items.length + ")</button>" : "") +
       '<button type="button" class="pn-btn pri" data-act="donerun">Done</button></div>' +
       (r.psId && load().ps[r.psId] ? '<p class="pn-mut pn-small">Saved in Your practice sets. ' + psExpiry(load().ps[r.psId]) + ".</p>" : "") +
       '<p class="pn-mut pn-small">Missed questions come back sooner for review; ones you got right come back just before you would forget them.</p></div>');
+    if (firstReveal) {
+      r.resSeen = true;
+      initResultFx(r, pct, ok);
+    }
     // Tests 2: the knowledge-gap link slots resolve via the links index (cached shards offline), like review.
     if (t2h && G.PREP_REASON && G.PREP_REASON.fill) G.PREP_REASON.fill(HOST);
     if (t2h && G.PREP_RAD) G.PREP_RAD.mount(root);
@@ -3612,7 +3802,7 @@
     r.items.forEach(function (it, i) { if (r.ans[i] < 0) sk++; else if (r.ans[i] === it.a) ok++; else no++; });
     var pc = function (x) { return Math.round(x * 1000 / n) / 10; };
     var seg = function (k, x) { return x ? '<i class="' + k + '" style="flex-grow:' + x + '"></i>' : ""; };
-    return '<section class="pn-split" aria-label="' + ok + " right, " + no + " wrong, " + sk + ' not answered"><span class="pn-split-bar pn-fills" aria-hidden="true">' + seg("ok", ok) + seg("no", no) + seg("sk", sk) + "</span>" +
+    return '<section class="pn-split" aria-label="' + ok + " right, " + no + " wrong, " + sk + ' not answered"><span class="pn-split-bar" aria-hidden="true">' + seg("ok", ok) + seg("no", no) + seg("sk", sk) + "</span>" +
       '<span class="pn-split-key" aria-hidden="true"><span><i class="ok"></i>' + ok + " right (" + pc(ok) + "%)</span><span><i class=\"no\"></i>" + no + " wrong (" + pc(no) + "%)</span><span><i class=\"sk\"></i>" + sk + " not answered (" + pc(sk) + "%)</span></span></section>";
   }
   /* Where this set sits among the student's own modules: the spread of their accuracy across every module answered at

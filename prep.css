@@ -1702,6 +1702,77 @@ body.dark .pn-root .pn-self-c .a0 { fill: rgba(239, 192, 123, .1); } body.dark .
 body.dark .pn-root .pn-self-c .ln { stroke: var(--pn-c-amber); } body.dark .pn-root .pn-self-c .mk { stroke: #fff3df; }
 .pn-root .pn-self-t { font-size: 15px; } .pn-root .pn-self-t b { font-family: var(--pn-disp); font-size: 22px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 
+/* ---- Results screen polish and motion (resultsfx) ---- */
+.pn-root .pn-res-hero { gap: 8px; padding: 24px 20px 20px; box-shadow: var(--pn-sh-hero), inset 0 1px 0 rgba(255, 255, 255, .1); }
+body.dark .pn-root .pn-res-hero { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 12px 28px -18px rgba(0, 0, 0, .65); border: 1px solid rgba(255, 255, 255, .08); }
+.pn-root .pn-res-hero .pn-ring { width: 132px; height: 132px; margin: 4px auto 4px; }
+.pn-root .pn-res-hero .pn-ring circle { stroke-width: 8.5; }
+.pn-root .pn-res-hero .pn-ring .rt { stroke: rgba(255, 255, 255, .14); }
+.pn-root .pn-res-hero .pn-ring .rv { animation: none; stroke: var(--pn-hero-acc); }
+.pn-root .pn-res-hero .pn-ring .pn-big { font-size: 32px; letter-spacing: -.03em; color: var(--pn-hero-ink); }
+.pn-root .pn-res-verdict { font-family: var(--pn-disp); font-size: 20px; font-weight: 700; letter-spacing: -.022em; line-height: 1.25; color: var(--pn-hero-ink); margin-top: 4px; text-wrap: balance; }
+.pn-root .pn-res-sub { font-size: 14px; font-weight: 500; color: #c4cee3; font-variant-numeric: tabular-nums; }
+body.dark .pn-root .pn-res-sub { color: var(--pn-hero-mut); }
+.pn-root .pn-res-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 440px; margin: 12px auto 0; }
+.pn-root .pn-res-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: var(--pn-r-md); background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .11); }
+body.dark .pn-root .pn-res-stat { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .08); }
+.pn-root .pn-res-stat b { font-family: var(--pn-num); font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--pn-hero-ink); }
+.pn-root .pn-res-stat span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: #c4cee3; white-space: nowrap; }
+body.dark .pn-root .pn-res-stat span { color: var(--pn-hero-mut); }
+.pn-root .pn-res-stat span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; }
+.pn-root .pn-res-stat.ok span::before { background: #7dd3a0; }
+.pn-root .pn-res-stat.no span::before { background: #ff8f8f; }
+.pn-root .pn-res-stat.sk span::before { background: rgba(255, 255, 255, .44); }
+.pn-root .pn-res-hero .pn-tstat { margin-top: 6px; }
+.pn-root .pn-res-hero .pn-recap { margin-top: 8px; gap: 4px; }
+.pn-root .pn-res-hero .pn-recap i { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .16); }
+.pn-root .pn-res-hero .pn-recap i.ok { background: #7dd3a0; }
+.pn-root .pn-res-hero .pn-recap i.no { background: #ff8f8f; }
+.pn-root .pn-res-hero .pn-recap i.skip { background: rgba(255, 255, 255, .24); }
+.pn-root .pn-res-hero .pn-mile span { background: rgba(239, 192, 123, .16); color: var(--pn-c-amber-hi); border: 1px solid rgba(239, 192, 123, .28); }
+
+/* CSS-only one-shot particle burst for 90%+ sets (14 dots, <900ms, transform + opacity only). */
+@keyframes pn-res-pop {
+  0% { opacity: 0; transform: translate(calc(-50% + var(--dx) * .56), calc(-50% + var(--dy) * .56)) scale(.5); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.85); }
+}
+.pn-root .pn-res-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.pn-root .pn-res-dot { position: absolute; left: 0; top: 0; width: var(--sz, 6px); height: var(--sz, 6px); border-radius: 50%; background: var(--dc, var(--pn-c-amber)); opacity: 0; will-change: transform, opacity; animation: pn-res-pop 760ms var(--pn-ease) var(--dl, 0ms) both; }
+
+/* Split bar and self-curve spacing/radius refinement on 4px grid. */
+.pn-root .pn-split { gap: 12px; padding: 16px; }
+.pn-root .pn-split-bar { gap: 4px; height: 10px; border-radius: 5px; background: var(--pn-s1); overflow: hidden; }
+.pn-root .pn-split-bar i { border-radius: 5px; min-width: 6px; transform-origin: 0 50%; }
+.pn-root .pn-split-key { gap: 8px 16px; line-height: 1.35; }
+.pn-root .pn-self { gap: 10px; padding: 16px; }
+
+/* Review heading, 44px filter chips with crisp selected state, and list polish. */
+.pn-root #pnRvH { padding-top: 20px; font-family: var(--pn-disp); font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+.pn-root .pn-body .pn-rvf { padding: 4px 2px 12px; gap: 8px; }
+.pn-root .pn-rvf .pn-chip { min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; }
+.pn-root .pn-rvf .pn-chip.on { background: var(--pn-c-prussian); color: #fff; box-shadow: 0 1px 2px rgba(15, 52, 96, .16); }
+body.dark .pn-root .pn-rvf .pn-chip.on { background: var(--pn-c-prussian-hi); color: #f6d7a6; box-shadow: inset 0 0 0 1.5px var(--pn-c-amber); }
+.pn-root .pn-missed .pn-mod { padding: 12px 16px; }
+.pn-root .pn-again { gap: 8px; padding-top: 4px; }
+.pn-root .pn-again .pn-btn { min-height: 50px; }
+
+/* Suppress CSS entrance replay on revisit or when WAAPI stagger owns the entrance. */
+.pn-root .pn-body.pn-res-seen .pn-maikline,
+.pn-root .pn-body.pn-res-fx .pn-maikline { animation: none; }
+.pn-root .pn-iq-wait > i { transform: scaleX(0); }
+
+@media (max-width: 360px) {
+  .pn-root .pn-res-stats { gap: 6px; }
+  .pn-root .pn-res-stat { padding: 8px 4px; }
+  .pn-root .pn-res-stat span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn-root .pn-res-burst { display: none; }
+  .pn-root .pn-res-dot { animation: none; }
+  .pn-root .pn-iq-wait > i { transform: none; }
+}
+
 /* ---- Review list: a status number, the question, the answer ---- */
 .pn-root .pn-rvq { width: 30px; height: 30px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--pn-s1); color: var(--pn-mut); }
 .pn-root .pn-rv-ok .pn-rvq { background: var(--pn-ok-bg); color: var(--pn-ok); box-shadow: inset 0 0 0 1.5px var(--pn-ok); }
