@@ -510,6 +510,8 @@
     interact: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
     // ── ICU-flagship line icons (PART 1). 24×24, currentColor, ~1.75 stroke; consistent with the above.
     heart: '<path d="M12 21s-7-4.5-9.3-8.9A5 5 0 0 1 12 6.2 5 5 0 0 1 21.3 12C19 16.5 12 21 12 21Z"/>',
+    // Code Blue mark (owner's logo, 2026-12-10): cross outline broken by an ECG trace ending in a square lead.
+    codeblue: '<path d="M3 10.5V9h6V3h6v6h6v1.5M21 13.5V15h-6v6H9v-6H3v-1.5"/><path d="M1.5 12H8l1.4-2.2 1.6 3.6L13 4l1.8 13 1.4-5H20"/><rect x="20" y="11" width="2.5" height="2" fill="currentColor"/>',
     pulse: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
     hemo: '<path d="M3 12h3l1.6-3.5L11 16l2-4 1 2h4"/><path d="M12 20.5C9 18.6 4.5 15.3 3.3 11"/><path d="M20.7 11A5 5 0 0 0 12 7.4"/>',
     droplet: '<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/>',
@@ -1222,7 +1224,7 @@
         tile("icu", "ICU &amp; Ward", "Critical care &amp; inpatients", "icu", true) +
         (queueOn ? tile("list", "OPD Queue", "Outpatient visits", "opd") : "") +
         tile("ward", "Ward Sync", "Labs &amp; imaging (GHIS)", "ward") +
-        tile("heart", "Code Blue", "Resuscitation timer and practice", "codeblue") +
+        tile("codeblue", "Code Blue", "Resuscitation timer and practice", "codeblue") +
         tile("heart", "FollowCare", "Post-discharge follow-up", "fc") +
         (wardsynqWorkplace()
           ? tile("receipt_long", "Hospital Billing", "OPD & IPD cashier & bills", "billing")
