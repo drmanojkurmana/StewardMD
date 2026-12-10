@@ -426,3 +426,10 @@ test("buildIndex keys each lesson file and copies module from the file", () => {
   assert.equal(ix.modules["sur-breast-cancer"].r, 2);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("QUIZ_FROM: every lesson routed elsewhere names subject/module pairs", () => {
+  const P = req("../prep-lessons.js");
+  const keys = Object.keys(P.QUIZ_FROM);
+  assert.ok(keys.includes("son-bleomycin-infusion"));
+  for (const k of keys) for (const sm of P.QUIZ_FROM[k]) assert.match(sm, /^[a-z0-9-]+\/[a-z0-9-]+$/, k);
+});
