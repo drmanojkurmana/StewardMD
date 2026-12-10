@@ -588,7 +588,9 @@ try {
   const raf1 = await ev(`return JSON.stringify({ live: window.__rafLiveCount(), calls: window.__rafCalls });`).then(JSON.parse);
   await sleep(350);
   const raf2 = await ev(`window.__rafTrace = false; return JSON.stringify({ live: window.__rafLiveCount(), calls: window.__rafCalls, stacks: window.__rafStacks });`).then(JSON.parse);
-  ok(raf1.live === 0 && raf2.live === 0 && raf2.calls === raf1.calls,
+  // Only frames scheduled from PrepNucleus code count; Home's own FAB scheduler (home.js) may tick once after navigation.
+  const prepStacks = (raf2.stacks || []).filter((st) => /\/prep[\w-]*\.js/.test(st));
+  ok(raf1.live === 0 && raf2.live === 0 && prepStacks.length === 0,
     "no rAF running 3 s after leaving results screen: " + JSON.stringify({ raf1, raf2 }));
 
   const textAudit = await ev(`

@@ -1805,6 +1805,7 @@ body.dark .pn-root .pn-res-shimmer {
 .pn-root .pn-res-reward {
   display: flex; flex-direction: column; gap: 10px; padding: 14px 16px;
   border-radius: var(--pn-r-lg); background: var(--pn-card); border: 1px solid var(--pn-edge);
+  width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; box-sizing: border-box; /* same column as IQoach (.ky-sec) on iPad */
 }
 .pn-root .pn-rew-top { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
 .pn-root .pn-rew-lv { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
