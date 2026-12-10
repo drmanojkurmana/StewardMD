@@ -698,10 +698,11 @@
       var score = gap;
       if (d.pos <= pos) {
         var betweenPre = t.slice(d.end, pos);
-        if (/[.;\n]/.test(betweenPre)) score += 600;
+        if (/\.(?!\d)|[;\n]/.test(betweenPre)) score += 600;
+        else if (/[,)]|\b(?:and|or|plus|versus|vs|while|whereas)\b/.test(betweenPre)) score += 60;
       } else {
         var betweenPost = t.slice(end, d.pos);
-        if (/[.;\n,)]/.test(betweenPost) || /\b(?:and|or|plus|versus|vs)\b/.test(betweenPost)) score += 400;
+        if (/\.(?!\d)|[;\n,)]/.test(betweenPost) || /\b(?:and|or|plus|versus|vs)\b/.test(betweenPost)) score += 400;
         else score += 20; // slight preference for preceding drug ("Drug 500 mg") when unseparated
       }
       if (score < bestScore) { bestScore = score; best = d; }

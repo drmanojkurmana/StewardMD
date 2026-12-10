@@ -24,7 +24,7 @@
     "/clinix-diagrams.js?v=cx13-lazy1-own4-iso1-dash1",
     "/clinix-audio.js?v=cx-stridor3-api1-snd1-lazy1",
     "/clinix-store.js?v=cx12a927-lazy1",
-    "/clinix-tutor.js?v=cx14a927-lazy1",
+    "/clinix-tutor.js?v=cx14a927-lazy1-mkproof3",
     "/clinix-engine.js?v=cx11a927-lex1-lazy1",
     "/clinix-physiology.js?v=cx11a927-sandbox1-lazy1",
     "/clinix-profile.js?v=cx10a927-lazy1",

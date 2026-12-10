@@ -120,7 +120,7 @@ export async function recordHighUse(store, doctorKey, now) {
 
 export function highLimitNote(limit) {
   const n = limit == null ? HIGH_DAILY_LIMIT_DEFAULT : limit;
-  return "Daily High limit (" + n + " per day) reached. Answered at Medium.";
+  return "Daily Detailed limit (" + n + " per day) reached. Answered as Balanced.";
 }
 
 export async function resolveExplainTier(env, store, opts) {

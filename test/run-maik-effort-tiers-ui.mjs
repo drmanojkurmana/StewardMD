@@ -92,7 +92,7 @@ const server = http.createServer((req, res) => {
           actual = 'medium';
           downgraded = true;
           reason = 'high-daily-limit';
-          note = 'Daily High limit (2 per day) reached. Answered at Medium.';
+          note = 'Daily Detailed limit (2 per day) reached. Answered as Balanced.';
         } else {
           highUsed += 1;
         }
@@ -176,7 +176,8 @@ async function openFresh(url) {
   ok(await until('!!(window.SMD_askMaik && window.SMD_AI)', 30000), `app and MaiK loaded (${url})`);
   await ev(`window.AI_PROXY="/api/ai";try{localStorage.setItem("smd_ai","1");localStorage.setItem("smd_maik_llm_first","1");localStorage.removeItem("smd_maik_len");if(SMD_AI.setFlag)SMD_AI.setFlag(true)}catch(e){};try{SMD_MAIK_ENGINE&&SMD_MAIK_ENGINE.setPref&&SMD_MAIK_ENGINE.setPref("cloud")}catch(e){};['introPoster','splash','accountGate','introOverlay','smdBootSplash'].forEach(k=>document.getElementById(k)?.remove());1`);
   await ev(`SMD_askMaik("");1`);
-  ok(await until(`!!document.querySelector('#maikSheet #maikEffortBar')`), 'MaiK sheet + effort bar rendered');
+  ok(await until(`!!document.querySelector('#maikSheet #maikQ')`), 'MaiK sheet rendered');
+  ok(await ev(`!document.getElementById('maikEffortBar')`), 'no separate Low/Medium/High bar (owner 2026-12-10)');
   await sleep(600);
 }
 
@@ -243,93 +244,47 @@ try {
   await call('Runtime.enable', {});
   await setWidth(390);
 
-  // 1. Free user: Low + Medium selectable, High locked ("High: Pro only"), light/dark + 390/320
+  // Tiers follow the Short / Balanced / Detailed length setting; there is no separate effort bar.
+  const setLen = (v) => ev(`localStorage.setItem('smd_maik_len', ${JSON.stringify(v)}); document.getElementById('maikNew')?.click(); 1`);
+
+  // 1. Free user, Short -> effort "low"
   subscriberMode = false;
   highUsed = 0;
   await openFresh(`http://localhost:${PORT}/`);
-  await ev(CONTRAST_HELPERS);
-  await ev(`localStorage.setItem("smd_maik_atmo_cfg", JSON.stringify({ light: { plain: true }, dark: { plain: true } })); 1`);
-  await until(`document.getElementById('maikEffortMeta')?.textContent === 'High: Pro only'`, 5000);
-
-  for (const dark of [false, true]) {
-    await ev(`document.body.classList.toggle("dark", ${dark}); 1`);
-    await sleep(200);
-    for (const w of [390, 320]) {
-      await setWidth(w);
-      await sleep(200);
-      const g = await measureGeometry(`free ${dark ? 'dark' : 'light'} ${w}px`);
-      ok(g.metaText === 'High: Pro only' && g.btns[2].disabled === true && g.btns[1].checked === 'true',
-        `free ${dark ? 'dark' : 'light'} ${w}px: Medium checked, High disabled, meta="${g.metaText}"`);
-      await shot(`free-${dark ? 'dark' : 'light'}-${w}`);
-    }
-  }
-  await ev(`document.body.classList.remove("dark"); 1`);
-  await setWidth(390);
-
-  // Clicking Low updates #maikLen -> Short and sends effort:"low"
-  await ev(`document.querySelector('[data-maik-effort="low"]').click(); 1`);
-  await sleep(100);
-  const lenAfterLow = await ev(`document.getElementById('maikLen').textContent`);
-  ok(lenAfterLow === 'Short', `tapping Low syncs #maikLen to "Short" (got ${lenAfterLow})`);
+  await setLen('short');
   await ask('Management of unusual xyzzy pneumonia low?');
   await until(`document.querySelectorAll('#maikBody .maik-b.ai').length >= 1 && !document.querySelector('#maikBody .maik-thinking')`, 15000);
-  ok(explainBodies[0]?.effort === 'low' && explainBodies[0]?.depth === 'brief', `Low sends effort="low", depth="brief" (got ${JSON.stringify({ e: explainBodies[0]?.effort, d: explainBodies[0]?.depth })})`);
+  ok(explainBodies[0]?.effort === 'low' && explainBodies[0]?.depth === 'brief', `Short sends effort="low", depth="brief" (got ${JSON.stringify({ e: explainBodies[0]?.effort, d: explainBodies[0]?.depth })})`);
 
-  // 2. Paying subscriber: High enabled, 2/day counter decrements live, 3rd falls back to Medium with 1-line notice
+  // 2. Paying subscriber, Detailed -> effort "high" twice, 3rd falls back to Medium with a 1-line notice
   subscriberMode = true;
   highUsed = 0;
   explainBodies.length = 0;
   await openFresh(`http://localhost:${PORT}/`);
-  await ev(CONTRAST_HELPERS);
-  await until(`document.getElementById('maikEffortMeta')?.textContent === '2/2 High left'`, 5000);
-  const gPaid = await measureGeometry('paid light 390px');
-  ok(gPaid.btns[2].disabled === false && gPaid.metaText === '2/2 High left', 'paid user sees High unlocked and "2/2 High left"');
-
-  await ev(`document.querySelector('[data-maik-effort="high"]').click(); 1`);
-  await sleep(100);
-  ok(await ev(`document.getElementById('maikLen').textContent`) === 'Detailed', 'tapping High syncs #maikLen to "Detailed"');
-
-  // 1st High answer -> 1/2 High left
+  await setLen('long');
   await ask('Management of unusual xyzzy sepsis 1?');
-  await until(`document.getElementById('maikEffortMeta')?.textContent === '1/2 High left'`, 15000);
-  ok(explainBodies[0]?.effort === 'high' && explainBodies[0]?.depth === 'detailed', '1st High sends effort="high", depth="detailed"');
-  ok(await ev(`document.getElementById('maikEffortMeta')?.textContent`) === '1/2 High left', '1st High decrements live to "1/2 High left"');
-
-  // 2nd High answer -> 0/2 High left
+  await until(`document.querySelectorAll('#maikBody .maik-b.ai').length >= 1 && !document.querySelector('#maikBody .maik-thinking')`, 15000);
+  ok(explainBodies[0]?.effort === 'high' && explainBodies[0]?.depth === 'detailed', 'Detailed sends effort="high", depth="detailed"');
   await ask('Management of unusual xyzzy sepsis 2?');
-  await until(`document.getElementById('maikEffortMeta')?.textContent === '0/2 High left'`, 15000);
-  ok(await ev(`document.getElementById('maikEffortMeta')?.textContent`) === '0/2 High left', '2nd High decrements live to "0/2 High left"');
-
-  // 3rd High answer -> answered at Medium + quiet one-line notice
+  await until(`document.querySelectorAll('#maikBody .maik-b.ai').length >= 2 && !document.querySelector('#maikBody .maik-thinking')`, 15000);
   await ask('Management of unusual xyzzy sepsis 3?');
   const gotNote = await until(`(() => { const bs = document.querySelectorAll('#maikBody .maik-b.ai'); const b = bs[bs.length - 1]; return !!(b && b.querySelector('.maik-tiernote')); })()`, 15000);
-  ok(gotNote, '3rd High answer renders quiet .maik-tiernote fallback notice');
+  ok(gotNote, '3rd Detailed answer renders quiet .maik-tiernote fallback notice');
   const noteCheck = await ev(`(() => {
     const bs = document.querySelectorAll('#maikBody .maik-b.ai');
     const b = bs[bs.length - 1];
     const n = b.querySelector('.maik-tiernote');
     return { text: n ? n.textContent : '', role: n ? n.getAttribute('role') : null, body: b.innerText };
   })()`);
-  ok(noteCheck.text === 'Daily High limit (2 per day) reached. Answered at Medium.' && noteCheck.role === 'note',
+  ok(noteCheck.text === 'Daily Detailed limit (2 per day) reached. Answered as Balanced.' && noteCheck.role === 'note',
     'exact fallback notice shown: ' + JSON.stringify(noteCheck.text));
   ok(/Management guidance \(medium effort\)/.test(noteCheck.body), 'answer content is present at Medium');
   await shot('paid-fallback-notice');
 
-  // 3. Switching engine to rag (MaiK Edge) hides effort bar; switching back to cloud reveals it
-  await ev(`SMD_MAIK_ENGINE.setPref('rag'); 1`);
-  await sleep(100);
-  ok(await ev(`document.getElementById('maikEffortBar').hidden`) === true, 'effort bar hidden when engine is MaiK Edge (rag)');
-  await ev(`SMD_MAIK_ENGINE.setPref('cloud'); 1`);
-  await sleep(100);
-  ok(await ev(`document.getElementById('maikEffortBar').hidden`) === false, 'effort bar shown again when engine returns to Cloud');
-
-  // 4. ?aitiers=0 kill switch hides effort bar, drops effort param, and suppresses notice
+  // 3. ?aitiers=0 kill switch drops the effort param and suppresses the notice
   explainBodies.length = 0;
   await openFresh(`http://localhost:${PORT}/?aitiers=0`);
-  await ev(`document.getElementById('maikNew')?.click(); 1`);
-  await sleep(150);
-  ok(await ev(`document.getElementById('maikEffortBar').hidden`) === true, '?aitiers=0 hides #maikEffortBar');
-  await ev(`localStorage.setItem('smd_maik_len', 'long'); 1`);
+  await setLen('long');
   await ask('Management of unusual xyzzy sepsis 4?');
   await until(`document.querySelectorAll('#maikBody .maik-b.ai').length >= 1 && !document.querySelector('#maikBody .maik-thinking')`, 15000);
   ok(explainBodies[0]?.effort === undefined, '?aitiers=0 does not send effort param');

@@ -646,5 +646,5 @@ Owner: "Save latest 10 on server too", "Rest indexed as you said", "Give the use
 
 ## Answer effort tiers ([[MaiK Effort Tiers]], owner decision 2026-12-09, ships ON)
 - Three-way effort control (`#maikEffortBar`: `Low` / `Medium` / `High`) in `.maik-cmp` (`home.js`, `maik-polish.css`), synced with `#maikLen` / `depth` (`brief` -> Low = Runware `openai:gpt@6-luna`, `normal` -> Medium = `gemini-3.1-flash-lite`, `detailed` -> High = `gemini-3.8-flash`).
-- High is subscriber-only and capped at 2/day in KV; after 2, answers at Medium with one quiet `.maik-tiernote` line (`Daily High limit (2 per day) reached. Answered at Medium.`).
+- High is subscriber-only and capped at 2/day in KV; after 2, answers at Medium with one quiet `.maik-tiernote` line (`Daily Detailed limit (2 per day) reached. Answered as Balanced.`).
 - Kill switches: client `smd_maik_aitiers="0"` (`?aitiers=0`), server `MAIK_EFFORT_TIERS="0"`. Tests: `test/ai-effort-tiers.test.mjs`, `test/maik-effort-tiers-client.test.mjs`, `test/run-maik-effort-tiers-ui.mjs`.

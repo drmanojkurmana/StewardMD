@@ -1,0 +1,867 @@
+/* StewardMD - MaiK Proof client renderer & source sheet (ES5 IIFE).
+ * Renders sentence-level superscript citations, quiet unsupported markers ("not in the cited sources"),
+ * and a bottom source sheet listing each source with exact matching words highlighted.
+ * Pure helpers are exported via module.exports for Node unit tests.
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.SMD_MAIK_PROOF = api;
+})(typeof window !== "undefined" ? window : globalThis, function () {
+  "use strict";
+
+  var CITE_RE = /\s*\[\s*\d+(?:\s*[,;&]\s*\d+)*\s*\]/g;
+  var STOP = {};
+  ("a an the of for in on to and or is are was were be been being with without that this these those it its as at by " +
+   "from what which who whom how why when where do does did can could may might should would will shall have has had " +
+   "not no nor but if then than so such into onto about also usually often typically generally commonly most more " +
+   "very well both either each all any some other same first second next further given based include includes " +
+   "including consider considered recommended recommend used use using patient patients adult adults").split(" ").forEach(function (w) { STOP[w] = 1; });
+
+  var UK = [[/ae/g, "e"], [/oe/g, "e"], [/our\b/g, "or"], [/sulph/g, "sulf"], [/isation\b/g, "ization"], [/ise\b/g, "ize"]];
+  var SUFFIX = ["ations", "ation", "tion", "ment", "ness", "ing", "ate", "ed", "ly", "es", "s"];
+  var ABBR = {
+    pe: "pulmonary embolism", dvt: "deep venous thrombosis", mi: "myocardial infarction",
+    cap: "community acquired pneumonia", uti: "urinary tract infection", copd: "chronic obstructive pulmonary disease",
+    chf: "heart failure", ckd: "chronic kidney disease", aki: "acute kidney injury",
+    dka: "diabetic ketoacidosis", tb: "tuberculosis", af: "atrial fibrillation", htn: "hypertension",
+    hb: "hemoglobin", hgb: "hemoglobin", bp: "blood pressure", ecg: "electrocardiogram",
+    bd: "twice daily", bid: "twice daily", tds: "three times daily", tid: "three times daily",
+    od: "once daily", qd: "once daily", iv: "intravenous", im: "intramuscular", po: "oral"
+  };
+
+  function escH(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function formatSection(sec) {
+    var s = String(sec || "").trim();
+    if (!s) return "";
+    if (/^harrison\.pearl$/i.test(s) || /^pearl$/i.test(s)) return "Clinical reference";
+    var clean = s.replace(/[._-]+/g, " ").replace(/\s+/g, " ").trim();
+    return clean ? (clean.charAt(0).toUpperCase() + clean.slice(1)) : "";
+  }
+
+  function safeJsonEmbed(obj) {
+    return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+  }
+
+  function stemWord(w) {
+    var x = String(w || "").toLowerCase();
+    for (var u = 0; u < UK.length; u++) x = x.replace(UK[u][0], UK[u][1]);
+    x = x.replace(/ies$/, "y");
+    for (var i = 0; i < SUFFIX.length; i++) {
+      var sf = SUFFIX[i];
+      if (x.length - sf.length >= 4 && x.slice(-sf.length) === sf) return x.slice(0, -sf.length);
+    }
+    return x;
+  }
+
+  function expandText(text) {
+    return String(text || "").toLowerCase().replace(/\b[a-z]{2,4}\b/g, function (w) {
+      return ABBR[w] || w;
+    });
+  }
+
+  function tokenKeys(text) {
+    var exp = expandText(text);
+    var raw = exp.match(/[a-z0-9]+(?:\.[0-9]+)?/g) || [];
+    var out = {};
+    for (var i = 0; i < raw.length; i++) {
+      var t = raw[i];
+      if (/^\d/.test(t)) {
+        out["n:" + t] = 1;
+      } else if (t.length >= 3 && !STOP[t]) {
+        out["w:" + t] = 1;
+        out["s:" + stemWord(t)] = 1;
+      }
+    }
+    return out;
+  }
+
+  function sharedTokenKeys(sentences, passageText) {
+    var pKeys = tokenKeys(passageText);
+    var matched = {};
+    var arr = Array.isArray(sentences) ? sentences : [sentences];
+    for (var i = 0; i < arr.length; i++) {
+      var st = typeof arr[i] === "string" ? arr[i] : (arr[i] && arr[i].text);
+      if (!st) continue;
+      var sKeys = tokenKeys(st);
+      for (var k in sKeys) {
+        if (Object.prototype.hasOwnProperty.call(sKeys, k) && pKeys[k]) matched[k] = 1;
+      }
+    }
+    return matched;
+  }
+
+  function tokenMatchesKeySet(rawTok, keySet) {
+    if (!rawTok) return false;
+    var low = rawTok.toLowerCase();
+    if (/^\d/.test(low)) return !!keySet["n:" + low];
+    if (low.length < 3 || STOP[low]) return false;
+    if (keySet["w:" + low] || keySet["s:" + stemWord(low)]) return true;
+    var exp = ABBR[low];
+    if (exp) {
+      var parts = exp.split(" ");
+      for (var i = 0; i < parts.length; i++) {
+        if (keySet["w:" + parts[i]] || keySet["s:" + stemWord(parts[i])]) return true;
+      }
+    }
+    return false;
+  }
+
+  function highlightPassageHTML(passageText, sentencesOrKeySet) {
+    var text = String(passageText == null ? "" : passageText);
+    if (!text) return "";
+    var keySet = (sentencesOrKeySet && !Array.isArray(sentencesOrKeySet) && typeof sentencesOrKeySet !== "string")
+      ? sentencesOrKeySet
+      : sharedTokenKeys(sentencesOrKeySet || [], text);
+
+    // Split into alternating word/number tokens and separators so no character is lost
+    var parts = text.split(/([A-Za-z0-9]+(?:\.[0-9]+)?)/);
+    var hits = new Array(parts.length);
+    for (var i = 1; i < parts.length; i += 2) {
+      hits[i] = tokenMatchesKeySet(parts[i], keySet);
+    }
+    // Bridge single short separator (space, hyphen, slash) between two matched tokens
+    for (var j = 2; j < parts.length - 1; j += 2) {
+      if (hits[j - 1] && hits[j + 1] && /^[\s\-\/]+$/.test(parts[j]) && parts[j].length <= 3) {
+        hits[j] = true;
+      }
+    }
+    var out = [], open = false;
+    for (var k = 0; k < parts.length; k++) {
+      if (!parts[k]) continue;
+      if (hits[k]) {
+        if (!open) { out.push('<mark class="maik-proof-hl">'); open = true; }
+        out.push(escH(parts[k]));
+      } else {
+        if (open) { out.push("</mark>"); open = false; }
+        out.push(escH(parts[k]));
+      }
+    }
+    if (open) out.push("</mark>");
+    return out.join("");
+  }
+
+  function stripInlineCites(md) {
+    var s = String(md == null ? "" : md);
+    // Preserve code fences verbatim; strip [1] / [1, 2] outside fences
+    var blocks = s.split(/(\x60\x60\x60[\s\S]*?\x60\x60\x60)/g);
+    for (var i = 0; i < blocks.length; i += 2) {
+      blocks[i] = blocks[i].replace(CITE_RE, function (m, idx, full) {
+        var prev = idx > 0 ? full.charAt(idx - 1) : "";
+        var next = full.charAt(idx + m.length) || "";
+        return (prev && !/\s/.test(prev) && next && !/[\s.,;:!?)]/.test(next)) ? " " : "";
+      }).replace(/ +([.,;:!?])/g, "$1");
+    }
+    return blocks.join("");
+  }
+
+  // Split plain text (e.g., <p>.textContent) into { start, end, text } using ES5 boundary rules.
+  function splitTextRanges(body) {
+    var s = String(body || "");
+    if (!s.trim()) return [];
+    var out = [], start = 0;
+    for (var i = 1; i < s.length - 1; i++) {
+      var decimalGap = s.charAt(i) === "." && /\d/.test(s.charAt(i - 1)) && s.charAt(i + 1) === " " && /\d/.test(s.charAt(i + 2) || "");
+      if (/[.!?]/.test(s.charAt(i)) && /\s/.test(s.charAt(i + 1)) && i + 2 < s.length && /[A-Z0-9"(]/.test(s.charAt(i + 2)) && !decimalGap &&
+          !/\b(?:e\.g|i\.e|vs|etc|approx|dr|mr|mrs|no|ca|fig|st|prof|al|sp|spp|dept|ref)$/i.test(s.slice(Math.max(0, i - 8), i))) {
+        var seg = s.slice(start, i + 1).trim();
+        if (seg) out.push({ start: start, end: i + 1, text: seg });
+        start = i + 1;
+      }
+    }
+    var tail = s.slice(start).trim();
+    if (tail) out.push({ start: start, end: s.length, text: tail });
+    return out;
+  }
+
+  function normMatch(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function sentencesMatch(domText, srvText) {
+    var a = normMatch(domText), b = normMatch(srvText);
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (a.length >= 20 && b.indexOf(a.slice(0, 20)) === 0) return true;
+    if (b.length >= 20 && a.indexOf(b.slice(0, 20)) === 0) return true;
+    var ta = a.split(" "), tb = b.split(" "), setB = {}, i, hit = 0;
+    for (i = 0; i < tb.length; i++) setB[tb[i]] = 1;
+    for (i = 0; i < ta.length; i++) if (setB[ta[i]]) hit++;
+    var minLen = Math.min(ta.length, tb.length);
+    return minLen > 0 && (hit / minLen) >= 0.65 && (hit >= 2 || minLen === 1);
+  }
+
+  function findSentenceMatch(domText, sentences, cursor) {
+    var limit = Math.min(sentences.length, cursor + 5);
+    for (var i = cursor; i < limit; i++) {
+      if (sentencesMatch(domText, sentences[i] && sentences[i].text)) return i;
+    }
+    return -1;
+  }
+
+  // Insert an annotation node right after character offset `charEnd` inside `blockEl`,
+  // walking text nodes so <b>, <i>, <code> stay intact.
+  function insertAtCharOffset(blockEl, charEnd, nodesToInsert) {
+    var doc = blockEl.ownerDocument;
+    var walker = doc.createTreeWalker(blockEl, 4 /* NodeFilter.SHOW_TEXT */, null, false);
+    var acc = 0, node, targetNode = null, localOffset = 0;
+    while ((node = walker.nextNode())) {
+      // Skip already-inserted markers
+      if (node.parentNode && node.parentNode.classList &&
+          (node.parentNode.classList.contains("maik-cite") || node.parentNode.classList.contains("maik-unsup"))) {
+        continue;
+      }
+      var len = node.nodeValue.length;
+      if (acc + len >= charEnd) {
+        targetNode = node;
+        localOffset = charEnd - acc;
+        break;
+      }
+      acc += len;
+    }
+    if (!targetNode) return;
+    if (localOffset < targetNode.nodeValue.length) {
+      targetNode.splitText(localOffset);
+    }
+    var parent = targetNode.parentNode;
+    var after = targetNode.nextSibling;
+    // If targetNode is the end of an inline formatting tag (<b>, <i>, <code>), place marker right after that inline tag
+    if (!after && parent !== blockEl && /^(B|STRONG|I|EM|CODE|SPAN)$/.test(parent.tagName)) {
+      after = parent.nextSibling;
+      parent = parent.parentNode;
+    }
+    for (var i = 0; i < nodesToInsert.length; i++) {
+      parent.insertBefore(nodesToInsert[i], after);
+    }
+  }
+
+  function createCiteNodes(doc, sentIdx, sentObj) {
+    var nodes = [];
+    if (sentObj.supported && sentObj.sources && sentObj.sources.length) {
+      for (var i = 0; i < sentObj.sources.length; i++) {
+        var n = sentObj.sources[i];
+        var sup = doc.createElement("sup");
+        sup.className = "maik-cite maik-proof-cite";
+        sup.setAttribute("data-cite", String(n));
+        sup.setAttribute("data-proof-sent", String(sentIdx));
+        sup.setAttribute("role", "button");
+        sup.setAttribute("tabindex", "0");
+        sup.setAttribute("aria-label", "Show source " + n);
+        sup.textContent = String(n);
+        nodes.push(sup);
+      }
+    } else if (!sentObj.supported) {
+      var sp = doc.createElement("span");
+      sp.className = "maik-unsup";
+      sp.setAttribute("data-proof-sent", String(sentIdx));
+      sp.textContent = "not in the cited sources";
+      nodes.push(sp);
+    }
+    return nodes;
+  }
+
+  function isExcludedBlock(el) {
+    if (!el || !el.closest) return false;
+    return !!el.closest(".maik-src,.maik-fb,.maik-refine,.maik-tools,.maik-attr,.maik-edu,.maik-assume,.maik-perf,.maik-diag,.maik-know,.maik-more,.maik-kbmore,.maik-figs,.maik-cutshort,.maik-tblwrap,.maik-proof-assumed,.maik-proof-grade,.maik-sec-hd");
+  }
+
+  function annotate(rootEl, sentences, startCursor, baseIdx) {
+    if (!rootEl || !Array.isArray(sentences) || !sentences.length) return 0;
+    var doc = rootEl.ownerDocument;
+    var blocks = rootEl.querySelectorAll("p, li");
+    var cursor = startCursor || 0;
+    var idxOffset = baseIdx || 0;
+    for (var b = 0; b < blocks.length; b++) {
+      var el = blocks[b];
+      if (isExcludedBlock(el)) continue;
+      if (el.querySelector(".maik-proof-cite, .maik-unsup")) continue;
+      var txt = el.textContent || "";
+      var ranges = splitTextRanges(txt);
+      if (!ranges.length) continue;
+      var ops = [];
+      for (var r = 0; r < ranges.length; r++) {
+        if (!/[a-z0-9]{2,}/i.test(ranges[r].text)) continue;
+        var idx = findSentenceMatch(ranges[r].text, sentences, cursor);
+        if (idx >= 0) {
+          ops.push({ end: ranges[r].end, idx: idx, sent: sentences[idx] });
+          cursor = idx + 1;
+        }
+      }
+      // Insert back-to-front so earlier character offsets remain exact
+      for (var o = ops.length - 1; o >= 0; o--) {
+        // Trim trailing whitespace from end offset so superscript sits snugly against punctuation
+        var endPos = ops[o].end;
+        while (endPos > 0 && /\s/.test(txt.charAt(endPos - 1))) endPos--;
+        var nodes = createCiteNodes(doc, idxOffset + ops[o].idx, ops[o].sent);
+        if (nodes.length) insertAtCharOffset(el, endPos, nodes);
+      }
+    }
+    return cursor;
+  }
+
+  function buildSourcesFromPkg(pkg, fallbackTitles) {
+    var out = [];
+    if (pkg && Array.isArray(pkg.sources) && pkg.sources.length) {
+      for (var i = 0; i < pkg.sources.length; i++) {
+        out.push({ id: Number(pkg.sources[i].n) || (i + 1), title: String(pkg.sources[i].title || "Source"), passages: [] });
+      }
+    } else if (Array.isArray(fallbackTitles) && fallbackTitles.length) {
+      for (var j = 0; j < fallbackTitles.length; j++) {
+        out.push({ id: j + 1, title: String(fallbackTitles[j]), passages: [] });
+      }
+    }
+    return out;
+  }
+
+  function buildPayload(r, pkg, fallbackTitles) {
+    var sents = (r && Array.isArray(r.sentences)) ? r.sentences : [];
+    var srcs = (r && Array.isArray(r.proofSources) && r.proofSources.length)
+      ? r.proofSources
+      : buildSourcesFromPkg(pkg, fallbackTitles);
+    // Keep payload compact for saved thread HTML
+    var cleanSrcs = [];
+    for (var i = 0; i < srcs.length; i++) {
+      var s = srcs[i];
+      if (!s) continue;
+      var ps = [];
+      var rawP = Array.isArray(s.passages) ? s.passages.slice(0, 6) : [];
+      for (var p = 0; p < rawP.length; p++) {
+        if (!rawP[p] || !rawP[p].text) continue;
+        ps.push({
+          text: String(rawP[p].text).slice(0, 500),
+          section: rawP[p].section ? String(rawP[p].section).slice(0, 50) : undefined,
+          ref: rawP[p].ref ? String(rawP[p].ref).slice(0, 120) : undefined,
+          page: rawP[p].page ? String(rawP[p].page).slice(0, 30) : undefined
+        });
+      }
+      cleanSrcs.push({ id: Number(s.id) || (i + 1), title: String(s.title || "Source"), passages: ps });
+    }
+    return {
+      sentences: sents.map(function (x) {
+        return {
+          text: String((x && x.text) || ""),
+          sources: Array.isArray(x && x.sources) ? x.sources.slice() : [],
+          supported: !!(x && x.supported)
+        };
+      }),
+      sources: cleanSrcs
+    };
+  }
+
+  function computeCoverage(sentences) {
+    if (!Array.isArray(sentences) || !sentences.length) return null;
+    var total = sentences.length, supported = 0;
+    for (var i = 0; i < total; i++) {
+      if (sentences[i] && sentences[i].supported) supported++;
+    }
+    var pct = Math.round((supported / total) * 100);
+    var level, label;
+    if (pct >= 75 && supported >= 1) {
+      level = "high"; label = "High source coverage";
+    } else if (pct >= 40 && supported >= 1) {
+      level = "mid"; label = "Moderate source coverage";
+    } else if (supported > 0) {
+      level = "low"; label = "Limited source coverage";
+    } else {
+      level = "none"; label = "No direct source match";
+    }
+    return {
+      supported: supported,
+      total: total,
+      pct: pct,
+      level: level,
+      label: label,
+      text: label + " · " + supported + "/" + total + " sentence" + (total === 1 ? "" : "s")
+    };
+  }
+
+  function renderCoverageHTML(sentences, hasSources) {
+    if (!hasSources) return "";
+    var cov = computeCoverage(sentences);
+    if (!cov) return "";
+    return '<div class="maik-proof-grade is-' + cov.level + '" role="note" aria-label="' + escH(cov.text + ". Based on source overlap only; verify clinically.") + '" title="Share of answer sentences matched to cited sources; verify clinically">' +
+      '<span class="maik-proof-grade-dot" aria-hidden="true"></span>' +
+      '<span class="maik-proof-grade-tx">' + escH(cov.text) + '</span>' +
+    '</div>';
+  }
+
+  function stripFollowups(md) {
+    return String(md == null ? "" : md)
+      .replace(/@@\s*FOLLOWUP:[\s\S]*?@@/gi, "")
+      .replace(/@@\s*FOLLOWUP:[\s\S]*$/i, "")
+      .replace(/\s+$/, "");
+  }
+
+  function cleanFollowupItems(rawList) {
+    var seen = {}, out = [];
+    for (var i = 0; i < rawList.length; i++) {
+      var item = String(rawList[i] == null ? "" : rawList[i])
+        .trim()
+        .replace(/^(?:\d+[.)]\s*|[-*•]\s*)/, "")
+        .replace(/^["'\x60]+|["'\x60]+$/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!item || item.length < 4 || item.length > 140) continue;
+      if (/^(?:none|n\/a|not applicable)$/i.test(item)) continue;
+      var k = item.toLowerCase();
+      if (seen[k]) continue;
+      seen[k] = 1;
+      out.push(item);
+      if (out.length >= 3) break;
+    }
+    return out;
+  }
+
+  function parseFollowups(md, serverFollowups) {
+    var s = String(md == null ? "" : md);
+    var items = [];
+    if (Array.isArray(serverFollowups) && serverFollowups.length) {
+      items = cleanFollowupItems(serverFollowups);
+    }
+    if (!items.length) {
+      var re = /@@\s*FOLLOWUP:\s*([\s\S]*?)(?:@@|$)/gi, m, last = null;
+      while ((m = re.exec(s)) !== null) {
+        if (m[1] && m[1].trim()) last = m[1];
+      }
+      if (last) {
+        items = cleanFollowupItems(last.split(/\r?\n/)[0].split("|"));
+      }
+    }
+    return { text: stripFollowups(s), followups: items };
+  }
+
+  function arrowIconSVG() {
+    return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+  }
+
+  function renderFollowupsHTML(followups, opts) {
+    var list = cleanFollowupItems(Array.isArray(followups) ? followups : []);
+    if (!list.length) return "";
+    var topic = opts && opts.topic ? String(opts.topic).trim() : "";
+    var active = !!(opts && opts.active);
+    var h = '<div class="maik-proof-fu" role="region" aria-label="Follow-up questions">' +
+      '<div class="maik-proof-fu-lbl">Follow-up questions</div>' +
+      '<div class="maik-proof-fu-list">';
+    for (var i = 0; i < list.length; i++) {
+      var q = list[i];
+      h += '<button type="button" class="maik-proof-fu-btn" data-maik-q="' + escH(q) + '" data-maik-proof-fu="1"' +
+        (topic ? ' data-maik-fu-topic="' + escH(topic) + '"' : '') +
+        (active ? ' data-maik-fu-active="1"' : '') + '>' +
+        '<span class="maik-proof-fu-tx">' + escH(q) + '</span>' +
+        '<span class="maik-proof-fu-ic" aria-hidden="true">' + arrowIconSVG() + '</span>' +
+      '</button>';
+    }
+    return h + '</div></div>';
+  }
+
+  function classifySectionHeading(rawHeading) {
+    var clean = String(rawHeading || "").replace(/^\s*#{1,6}\s+/, "").replace(/\*\*|__|\x60/g, "").replace(/:\s*$/, "").trim();
+    if (/^(?:danger\s+signs?|red\s+flags?)$/i.test(clean)) return { kind: "danger", title: "Danger signs" };
+    if (/^(?:direct\s+)?answer$/i.test(clean)) return { kind: "answer", title: "Answer" };
+    if (/^check\s+first$/i.test(clean)) return { kind: "check", title: "Check first" };
+    if (/^(?:(?:next|management)\s+)?steps$/i.test(clean)) return { kind: "steps", title: "Steps" };
+    if (/^(?:do\s+not(?:\s+do)?|avoid)$/i.test(clean)) return { kind: "donot", title: "Do not" };
+    return { kind: "other", title: clean };
+  }
+
+  function isBlankOrNoneDanger(bodyMd) {
+    var t = String(bodyMd || "").replace(/^[\s\-*•]+/gm, "").replace(/[*_\x60]/g, "").trim().toLowerCase();
+    return !t || /^(?:none(?:\s+(?:identified|reported|present|expected|applicable))?|no\s+(?:immediate\s+)?(?:danger\s+signs|red\s+flags)(?:\s+(?:identified|present))?|n\/a|not\s+applicable)\.?$/.test(t);
+  }
+
+  function parseClinicalStructure(md) {
+    var raw = String(md == null ? "" : md).replace(/\r/g, "");
+    var lines = raw.split("\n");
+    var inFence = false;
+    var assumed = "";
+    var introLines = [];
+    var sections = [];
+    var cur = null;
+
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      var tr = ln.trim();
+      if (/^\x60\x60\x60/.test(tr)) {
+        inFence = !inFence;
+        if (cur) cur.lines.push(ln); else introLines.push(ln);
+        continue;
+      }
+      if (!inFence) {
+        var am = tr.match(/^(?:\*\*|__)?Assumed:(?:\*\*|__)?\s*(.+?)\s*$/i);
+        if (am && am[1]) {
+          var aVal = am[1].replace(/^(?:\*\*|__)+|(?:\*\*|__)+$/g, "").trim();
+          if (aVal && !assumed) assumed = aVal;
+          continue;
+        }
+        var hm = ln.match(/^\s*#{1,6}\s+(.+?)\s*$/);
+        if (hm) {
+          if (cur) sections.push(cur);
+          var cls = classifySectionHeading(hm[1]);
+          cur = { kind: cls.kind, title: cls.title, lines: [] };
+          continue;
+        }
+      }
+      if (cur) cur.lines.push(ln); else introLines.push(ln);
+    }
+    if (cur) sections.push(cur);
+
+    var cleanSections = [];
+    var hasClinical = false;
+    for (var s = 0; s < sections.length; s++) {
+      var sec = sections[s];
+      var bodyMd = sec.lines.join("\n").trim();
+      if (!bodyMd) continue;
+      if (sec.kind === "danger" && isBlankOrNoneDanger(bodyMd)) continue;
+      if (sec.kind === "danger" || sec.kind === "answer" || sec.kind === "check" || sec.kind === "steps" || sec.kind === "donot") {
+        hasClinical = true;
+      }
+      cleanSections.push({ kind: sec.kind, title: sec.title, md: bodyMd });
+    }
+
+    var introMd = introLines.join("\n").trim();
+    return {
+      hasStructure: hasClinical || !!assumed,
+      hasClinicalSections: hasClinical,
+      assumed: assumed,
+      introMd: introMd,
+      sections: cleanSections
+    };
+  }
+
+  function sectionIconSVG(kind) {
+    if (kind === "danger") {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+    }
+    if (kind === "answer") {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+    }
+    if (kind === "check") {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
+    }
+    if (kind === "steps") {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>';
+    }
+    if (kind === "donot") {
+      return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+  }
+
+  function renderStructuredHTML(md, renderMdFn) {
+    var fn = typeof renderMdFn === "function" ? renderMdFn : function (x) { return "<p>" + escH(x) + "</p>"; };
+    var parsed = parseClinicalStructure(md);
+    if (!parsed.hasStructure) return fn(md);
+
+    var out = [];
+    if (parsed.assumed) {
+      out.push(
+        '<div class="maik-proof-assumed">' +
+          '<span class="maik-proof-assumed-k">Assumed:</span> ' +
+          '<span class="maik-proof-assumed-v">' + escH(parsed.assumed) + '</span>' +
+        '</div>'
+      );
+    }
+
+    if (!parsed.hasClinicalSections) {
+      var proseParts = [];
+      if (parsed.introMd) proseParts.push(parsed.introMd);
+      for (var i = 0; i < parsed.sections.length; i++) {
+        proseParts.push("### " + parsed.sections[i].title + "\n" + parsed.sections[i].md);
+      }
+      var restMd = proseParts.join("\n\n");
+      if (restMd) out.push(fn(restMd));
+      return out.join("");
+    }
+
+    if (parsed.introMd) {
+      out.push('<div class="maik-proof-intro">' + fn(parsed.introMd) + '</div>');
+    }
+    out.push('<div class="maik-secs">');
+    for (var j = 0; j < parsed.sections.length; j++) {
+      var sec = parsed.sections[j];
+      out.push(
+        '<section class="maik-sec maik-sec--' + escH(sec.kind) + '">' +
+          '<div class="maik-sec-hd">' +
+            '<span class="maik-sec-ic">' + sectionIconSVG(sec.kind) + '</span>' +
+            '<span class="maik-sec-title">' + escH(sec.title) + '</span>' +
+          '</div>' +
+          '<div class="maik-sec-body">' + fn(sec.md) + '</div>' +
+        '</section>'
+      );
+    }
+    out.push('</div>');
+    return out.join("");
+  }
+
+  function updateCoverageBadge(bubbleEl) {
+    if (!bubbleEl) return;
+    var gradeEl = bubbleEl.querySelector(".maik-proof-grade");
+    if (!gradeEl) return;
+    var payload = readPayloadFromBubble(bubbleEl);
+    if (!payload || !Array.isArray(payload.sentences) || !payload.sentences.length) return;
+    var cov = computeCoverage(payload.sentences);
+    if (!cov) return;
+    gradeEl.className = "maik-proof-grade is-" + cov.level;
+    gradeEl.setAttribute("aria-label", cov.text + ". Based on source overlap only; verify clinically.");
+    var tx = gradeEl.querySelector(".maik-proof-grade-tx");
+    if (tx) tx.textContent = cov.text;
+  }
+
+  function bookIconSVG() {
+    return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+  }
+
+  function renderSourcesControl(payload) {
+    if (!payload || !payload.sources || !payload.sources.length) return "";
+    var n = payload.sources.length;
+    var label = n + " source" + (n > 1 ? "s" : "") + " · View passages";
+    return '<div class="maik-src maik-proof-src">' +
+      '<button type="button" class="maik-src-trigger" data-proof-open="1">' +
+        bookIconSVG() +
+        '<span class="maik-src-lbl">' + escH(label) + '</span>' +
+        '<span class="maik-src-chev" aria-hidden="true">&#8250;</span>' +
+      '</button>' +
+      '<script type="application/json" class="maik-proof-data">' + safeJsonEmbed(payload) + '</script>' +
+    '</div>';
+  }
+
+  function mergePayloadIntoBubble(bubbleEl, extraSents, extraSources) {
+    if (!bubbleEl) return;
+    var dataEl = bubbleEl.querySelector(".maik-proof-data");
+    if (!dataEl) return;
+    try {
+      var cur = JSON.parse(dataEl.textContent || "{}");
+      if (Array.isArray(extraSents) && extraSents.length) {
+        cur.sentences = (cur.sentences || []).concat(extraSents);
+      }
+      if (Array.isArray(extraSources) && extraSources.length && (!cur.sources || !cur.sources.length)) {
+        cur.sources = extraSources;
+      }
+      dataEl.textContent = safeJsonEmbed(cur);
+    } catch (e) {}
+  }
+
+  // ── Source Sheet modal/bottom-sheet ──
+  var _prevFocus = null;
+  var _activeBubble = null;
+
+  function sheetEls() {
+    if (typeof document === "undefined") return null;
+    var scrim = document.getElementById("maikProofScrim");
+    var sheet = document.getElementById("maikProofSheet");
+    if (scrim && sheet) return { scrim: scrim, sheet: sheet };
+
+    scrim = document.createElement("div");
+    scrim.id = "maikProofScrim";
+    scrim.className = "maik-proof-scrim";
+    scrim.hidden = true;
+
+    sheet = document.createElement("div");
+    sheet.id = "maikProofSheet";
+    sheet.className = "maik-proof-sheet";
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheet.setAttribute("aria-labelledby", "maikProofTitle");
+    sheet.hidden = true;
+    sheet.innerHTML =
+      '<div class="maik-proof-grab" aria-hidden="true"></div>' +
+      '<div class="maik-proof-hd">' +
+        '<div class="maik-proof-hd-tx">' +
+          '<h2 id="maikProofTitle" class="maik-proof-title">Sources</h2>' +
+          '<div id="maikProofMeta" class="maik-proof-meta"></div>' +
+        '</div>' +
+        '<button type="button" id="maikProofClose" class="maik-proof-close" aria-label="Close sources">' +
+          '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div id="maikProofFocus" class="maik-proof-focus" hidden></div>' +
+      '<div id="maikProofList" class="maik-proof-list"></div>';
+
+    document.body.appendChild(scrim);
+    document.body.appendChild(sheet);
+
+    scrim.addEventListener("click", closeSheet);
+    sheet.querySelector("#maikProofClose").addEventListener("click", closeSheet);
+    sheet.addEventListener("click", function (ev) {
+      var showAll = ev.target && ev.target.closest ? ev.target.closest("[data-proof-all]") : null;
+      if (showAll && _activeBubble) {
+        ev.preventDefault();
+        openSheet(_activeBubble, null, null);
+      }
+    });
+    return { scrim: scrim, sheet: sheet };
+  }
+
+  function isOpen() {
+    if (typeof document === "undefined") return false;
+    var s = document.getElementById("maikProofSheet");
+    return !!(s && !s.hidden && s.classList.contains("on"));
+  }
+
+  function closeSheet() {
+    if (typeof document === "undefined") return;
+    var scrim = document.getElementById("maikProofScrim");
+    var sheet = document.getElementById("maikProofSheet");
+    if (!sheet) return;
+    sheet.classList.remove("on");
+    if (scrim) scrim.classList.remove("on");
+    setTimeout(function () {
+      if (!sheet.classList.contains("on")) {
+        sheet.hidden = true;
+        if (scrim) scrim.hidden = true;
+      }
+    }, 210);
+    if (_prevFocus && _prevFocus.focus) {
+      try { _prevFocus.focus(); } catch (e) {}
+    }
+    _prevFocus = null;
+  }
+
+  function readPayloadFromBubble(bubbleEl) {
+    if (!bubbleEl) return null;
+    var dataEl = bubbleEl.querySelector(".maik-proof-data");
+    if (!dataEl) return null;
+    try { return JSON.parse(dataEl.textContent || "{}"); } catch (e) { return null; }
+  }
+
+  function renderSheetContent(els, payload, focusSourceId, focusSentenceIdx) {
+    var sents = (payload && Array.isArray(payload.sentences)) ? payload.sentences : [];
+    var srcs = (payload && Array.isArray(payload.sources)) ? payload.sources : [];
+    var focusSent = (focusSentenceIdx != null && sents[focusSentenceIdx]) ? sents[focusSentenceIdx] : null;
+
+    var supCount = 0;
+    for (var i = 0; i < sents.length; i++) if (sents[i] && sents[i].supported) supCount++;
+    var metaText = srcs.length + " source" + (srcs.length === 1 ? "" : "s");
+    if (sents.length > 0) metaText += " · " + supCount + " of " + sents.length + " sentences matched";
+    els.sheet.querySelector("#maikProofMeta").textContent = metaText;
+
+    var focusEl = els.sheet.querySelector("#maikProofFocus");
+    if (focusSent) {
+      focusEl.hidden = false;
+      focusEl.innerHTML =
+        '<div class="maik-proof-focus-txt">' + escH(focusSent.text) + '</div>' +
+        '<button type="button" class="maik-proof-all-btn" data-proof-all="1">Show all matches</button>';
+    } else {
+      focusEl.hidden = true;
+      focusEl.innerHTML = "";
+    }
+
+    var supportedSents = [];
+    for (var j = 0; j < sents.length; j++) if (sents[j] && sents[j].supported) supportedSents.push(sents[j]);
+
+    var listEl = els.sheet.querySelector("#maikProofList");
+    if (!srcs.length) {
+      listEl.innerHTML = '<div class="maik-proof-empty">No cited source passages were attached to this answer.</div>';
+      return;
+    }
+
+    var html = [];
+    for (var s = 0; s < srcs.length; s++) {
+      var src = srcs[s];
+      var isFocused = focusSourceId != null && Number(src.id) === Number(focusSourceId);
+      var targetSents = focusSent ? [focusSent] : [];
+      if (!focusSent) {
+        for (var k = 0; k < supportedSents.length; k++) {
+          if (supportedSents[k].sources && supportedSents[k].sources.indexOf(src.id) >= 0) {
+            targetSents.push(supportedSents[k]);
+          }
+        }
+        if (!targetSents.length) targetSents = supportedSents;
+      }
+
+      // Score passages by how many matching words they have so matched passages appear first
+      var passages = (src.passages || []).slice().map(function (p, idx) {
+        var keys = sharedTokenKeys(targetSents, p.text);
+        var count = Object.keys(keys).length;
+        return { p: p, keys: keys, count: count, idx: idx };
+      }).sort(function (a, b) { return (b.count - a.count) || (a.idx - b.idx); });
+
+      var pHtml = [];
+      if (!passages.length) {
+        pHtml.push('<div class="maik-proof-nopass">No direct passage excerpt available for this source.</div>');
+      } else {
+        for (var pi = 0; pi < passages.length; pi++) {
+          var item = passages[pi];
+          var metaBits = [];
+          var secLbl = formatSection(item.p.section);
+          if (secLbl) metaBits.push(secLbl);
+          if (item.p.page) metaBits.push(item.p.page);
+          var hl = highlightPassageHTML(item.p.text, item.keys);
+          pHtml.push(
+            '<div class="maik-proof-pass' + (item.count === 0 ? ' is-dim' : '') + '">' +
+              (metaBits.length ? '<div class="maik-proof-pass-meta">' + escH(metaBits.join(" · ")) + '</div>' : '') +
+              '<p class="maik-proof-pass-txt">' + hl + '</p>' +
+            '</div>'
+          );
+        }
+      }
+
+      html.push(
+        '<section class="maik-proof-card' + (isFocused ? ' is-focus' : '') + '" data-proof-src-id="' + escH(src.id) + '">' +
+          '<header class="maik-proof-card-hd">' +
+            '<span class="maik-proof-num">' + escH(src.id) + '</span>' +
+            '<span class="maik-proof-card-title">' + escH(src.title) + '</span>' +
+          '</header>' +
+          '<div class="maik-proof-passages">' + pHtml.join("") + '</div>' +
+        '</section>'
+      );
+    }
+    listEl.innerHTML = html.join("");
+
+    if (focusSourceId != null) {
+      var targetCard = listEl.querySelector('[data-proof-src-id="' + String(focusSourceId).replace(/[^0-9]/g, "") + '"]');
+      if (targetCard) {
+        setTimeout(function () {
+          try { listEl.scrollTop = Math.max(0, targetCard.offsetTop - listEl.offsetTop - 12); } catch (e) {}
+        }, 40);
+      }
+    } else {
+      listEl.scrollTop = 0;
+    }
+  }
+
+  function openSheet(bubbleEl, focusSourceId, focusSentenceIdx) {
+    if (typeof document === "undefined") return false;
+    var payload = readPayloadFromBubble(bubbleEl);
+    if (!payload) return false;
+    _activeBubble = bubbleEl;
+    if (!isOpen()) _prevFocus = document.activeElement;
+    var els = sheetEls();
+    renderSheetContent(els, payload, focusSourceId, focusSentenceIdx);
+    els.scrim.hidden = false;
+    els.sheet.hidden = false;
+    // Force layout before adding .on so CSS transition runs reliably
+    void els.sheet.offsetHeight;
+    els.scrim.classList.add("on");
+    els.sheet.classList.add("on");
+    try { els.sheet.querySelector("#maikProofClose").focus(); } catch (e) {}
+    return true;
+  }
+
+  return {
+    stripInlineCites: stripInlineCites,
+    splitTextRanges: splitTextRanges,
+    annotate: annotate,
+    sharedTokenKeys: sharedTokenKeys,
+    highlightPassageHTML: highlightPassageHTML,
+    buildPayload: buildPayload,
+    renderSourcesControl: renderSourcesControl,
+    mergePayloadIntoBubble: mergePayloadIntoBubble,
+    computeCoverage: computeCoverage,
+    renderCoverageHTML: renderCoverageHTML,
+    stripFollowups: stripFollowups,
+    parseFollowups: parseFollowups,
+    renderFollowupsHTML: renderFollowupsHTML,
+    parseClinicalStructure: parseClinicalStructure,
+    renderStructuredHTML: renderStructuredHTML,
+    updateCoverageBadge: updateCoverageBadge,
+    openSheet: openSheet,
+    closeSheet: closeSheet,
+    isOpen: isOpen
+  };
+});

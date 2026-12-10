@@ -16,7 +16,7 @@ Three effort levels for MaiK Cloud answers, matched to real model cost and subsc
 ## Entitlement, daily cap, and fallback
 - **Subscribers only:** High is gated by `isPayingSubscriber()` (`functions/_maik_tiers.js`, using `functions/_entitlement.js` + `functions/_entitlements.js`). Free, guest, unverified, launch-promo, and 7-day free-week accounts never get High and fall back to Medium.
 - **2-per-day High cap:** Tracked per user pool (`poolKeyFor`) per IST day in `MAIK_KV` (`aiu:high:<key>:<istDay>`, default limit `2`, override `MAIK_HIGH_DAILY_LIMIT`). Failed High generations and cache hits never burn a High slot.
-- **Fallback notice:** After 2 High answers in a day, `/explain` answers at Medium and returns `tierNote: "Daily High limit (2 per day) reached. Answered at Medium."` plus `tierInfo`. Client renders a quiet one-line `.maik-tiernote` above the answer (excluded from Copy / Saved answers).
+- **Fallback notice:** After 2 High answers in a day, `/explain` answers at Medium and returns `tierNote: "Daily Detailed limit (2 per day) reached. Answered as Balanced."` plus `tierInfo`. Client renders a quiet one-line `.maik-tiernote` above the answer (excluded from Copy / Saved answers).
 - **Provider fallback order:** Unchanged (`vertex` -> `developer` -> `runware`; `AI_PROVIDER=runware` puts Runware first; Low and Medium try Runware first and fall back to Vertex -> Developer on `gemini-3.1-flash-lite`).
 - **Real-cost metering:** `recordUsage()` (`functions/_usage.js`) prices `cost` from `modelRate(gate.env, info.model)` whenever `info.model` is set, feeding `maik:global`, `ai_cost_daily`, `addAiSpend` / `aiu:spend`, wallet debit `checkCostCap`, and `tokensUsedMt` without altering rupee cap limits.
 
