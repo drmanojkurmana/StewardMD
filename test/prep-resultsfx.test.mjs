@@ -51,6 +51,14 @@ test("ringTiming & ringLayout build one segment per question and cap duration at
   const layLong = P.ringLayout(Array.from({ length: 60 }, () => ({ a: 0 })), Array(60).fill(0));
   assert.equal(layLong.segments.length, 60);
   assert.equal(layLong.cap, "butt");
+
+  const layEmpty = P.ringLayout([], []);
+  assert.equal(layEmpty.segments.length, 0);
+  const layOne = P.ringLayout([{ a: 2 }], [2]);
+  assert.equal(layOne.segments.length, 1);
+  assert.equal(layOne.segments[0].st, "ok");
+  assert.equal(P.ringLayout(Array.from({ length: 30 }, () => ({ a: 0 })), Array(30).fill(0)).cap, "round");
+  assert.equal(P.ringLayout(Array.from({ length: 31 }, () => ({ a: 0 })), Array(31).fill(0)).cap, "butt");
 });
 
 test("xpBand and resultReward compute real XP delta, level-up, and streak without inventing data", () => {
@@ -119,8 +127,11 @@ test("CSS enforces full-bleed hero, #071318/#0D1D23/#42CDB5 dark palette, inline
 test("cache-bust tokens bumped consistently in prep-loader.js, index.html, and sw.js", () => {
   const loader = read("prep-loader.js");
   const html = read("index.html");
+  const sw = read("sw.js");
 
   const m = /var V = "([^"]+)"/.exec(loader);
   assert.ok(m, "prep-loader.js has V");
   assert.ok(html.includes(`/prep-loader.js?v=${m[1]}"`), "index.html references current prep-loader token");
+  const swm = /var CACHE = "([^"]+)"/.exec(sw);
+  assert.ok(swm && swm[1].length > 8, "sw.js defines a bumped CACHE name");
 });

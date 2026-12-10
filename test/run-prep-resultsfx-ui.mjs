@@ -1,16 +1,16 @@
-/* PrepNucleus results screen motion and visual polish verification (resultsfx) in the REAL app.
+/* PrepNucleus results screen v2 (resultsfx2) motion and visual polish verification in the REAL app.
  * Headless Chrome over CDP with touch. Checks:
- *  1. 10/10 (100%) set: ring draws from 100 -> 0 stroke-dashoffset, counter counts up 0 -> 10 (and 0% -> 100%),
- *     verdict "Perfect set", 3-tile stats, 14-dot CSS-only burst (<900ms, removed after), settled values accurate.
- *  2. 7/10 (70% mixed: 7 right, 2 wrong, 1 skipped) set with confidence tags + elapsed secs:
- *     ring settles at stroke-dashoffset 30, counter at 7 / 70%, verdict "Getting there",
- *     3-tile stats (7, 2, 1) + time taken, split bar segments settle at scaleX(1),
- *     IQoach bars (.ky-grid, .ky-tb) start waiting (.pn-iq-wait) below fold and animate once when scrolled into view.
- *  3. Opening a reviewed question ([data-act=reviewq]) and returning via PREP.back():
- *     resSeen is true, .pn-res-seen is applied, NO animations replay and NO particle burst fires.
- *  4. prefers-reduced-motion: reduce: final ring, counters, and bars show immediately with 0 animations and 0 particles.
- *  5. Layout & a11y at 390px and 1024px (light & dark): >=44px review chips, no horizontal overflow, no em/en dashes, 0 console/page errors.
- *  6. Saves mid-animation and settled screenshots at 390px and 1024px (light & dark) into SHOTS (default ~/prep-data/add-az/shots-resultsfx/).
+ *  1. Segment count == question count with correct outcome colours (ok / no / skip) and no duplicate split/recap bars.
+ *  2. Odometer rolls and settles on exact right-answer digits and %, with no card wrapper on the full-bleed hero.
+ *  3. Reward strip XP delta, level, rank, level progress bar, level-up badge, and day streak match prep.js storage.
+ *  4. Band celebrations: 90%+ one-shot 30-particle burst (<1.2 s, cleaned up); 100% shimmer sweep; <50% no particles + calm line.
+ *  5. Tap-to-skip mid-reveal jumps immediately to settled final state.
+ *  6. Opening a reviewed question ([data-act=reviewq]) and returning via PREP.back() does NOT replay animations or bursts.
+ *  7. prefers-reduced-motion: reduce shows final state immediately with 0 WAAPI animations and 0 particles.
+ *  8. Leaving the results screen mid-reveal leaves 0 active rAF callbacks and 0 rAF calls 3 s after leaving.
+ *  9. Layout & a11y at 390px and 1024px (light & dark): >=44px review chips, no horizontal overflow, no em/en dashes, 0 console/page errors.
+ * 10. Saves 0.4 s, 1.2 s, and settled screenshots at 390px and 1024px (light & dark) for 100%, 70%, and 30% sets,
+ *     plus a 10-frame 2.4 s reveal sequence at 390px dark 70% into SHOTS (default ~/prep-data/add-az/shots-resultsfx2/).
  *
  * USAGE: CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node test/run-prep-resultsfx-ui.mjs
  */
@@ -25,11 +25,10 @@ import os from "node:os";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const BASE = (process.env.BASE || "http://localhost:" + (process.env.PORT || await freePort()) + "/").replace(/\/?$/, "/");
 const PORT = +(process.env.CHROME_PORT || await freePort());
-const userDir = (process.env.CLAUDE_JOB_DIR || "/tmp") + "/prep-resultsfx-chrome-" + PORT + "-" + Date.now();
+const userDir = (process.env.CLAUDE_JOB_DIR || "/tmp") + "/prep-resultsfx2-chrome-" + PORT + "-" + Date.now();
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const FIX = "/test/fixtures/prep/";
-const SHOTS = process.env.SHOTS || join(os.homedir(), "prep-data", "add-az", "shots-resultsfx");
-const DASH = new RegExp("[" + String.fromCharCode(8211, 8212) + "]");
+const SHOTS = process.env.SHOTS || join(os.homedir(), "prep-data", "add-az", "shots-resultsfx2");
 
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -61,7 +60,7 @@ const ev = async (e) => {
 };
 const until = async (e, ms = 10000) => {
   const t0 = Date.now();
-  while (Date.now() - t0 < ms) { if (await ev(e) === true) return true; await sleep(80); }
+  while (Date.now() - t0 < ms) { if (await ev(e) === true) return true; await sleep(50); }
   return false;
 };
 let fails = 0;
@@ -99,7 +98,7 @@ const ITEMS = STEMS.map((q, i) => ({
   t: "ana-gametogenesis"
 }));
 
-// Plan: answer 0..9. pick: 0 = right, 1 = wrong, -1 = skip. conf: "confident" | "confused" | "guessing" | null
+// Plans: 100%, 70%, 30% (10 questions each). pick: 0 = right, 1 = wrong, -1 = skip.
 const PLAN_100 = ITEMS.map((_, i) => ({ pick: 0, conf: i % 2 ? "confident" : "confused" }));
 const PLAN_70 = [
   { pick: 0, conf: "confident" },
@@ -113,9 +112,25 @@ const PLAN_70 = [
   { pick: 0, conf: "confused" },
   { pick: 0, conf: "confident" }
 ];
+const PLAN_30 = [
+  { pick: 1, conf: "confident" },
+  { pick: 0, conf: "confident" },
+  { pick: 1, conf: "confused" },
+  { pick: -1, conf: null },
+  { pick: 0, conf: "guessing" },
+  { pick: 1, conf: "confident" },
+  { pick: 1, conf: "confused" },
+  { pick: -1, conf: null },
+  { pick: 0, conf: "confident" },
+  { pick: 1, conf: "confused" }
+];
 
-// Starts a run of ITEMS, answers questions 0..8 instantly, pauses on question 9, then completes question 9
-// so we can observe the exact transition at ~260 ms (mid-animation) and after ~1150 ms (settled).
+function expectedStatuses(plan) {
+  return plan.map((p) => (p.pick < 0 ? "skip" : p.pick === 0 ? "ok" : "no"));
+}
+
+// Starts a run of ITEMS, answers questions 0..8, sets elapsed time, finishes question 9,
+// and returns the wall-clock timestamp immediately after result hero mounts.
 async function runToLastAndFinish(plan, title, secsOffset, mode) {
   mode = mode || "study";
   await ev(`
@@ -125,7 +140,6 @@ async function runToLastAndFinish(plan, title, secsOffset, mode) {
     return 1;
   `);
   await until(`return !!document.querySelector("#smdPrep .pn-q");`, 8000);
-  // Fill answers 0..8 directly via UI clicks for realism up to index 9
   for (let i = 0; i < ITEMS.length - 1; i++) {
     const p = plan[i];
     if (p.conf) await click(`#smdPrep [data-act=conf][data-v=${p.conf}]`);
@@ -146,7 +160,191 @@ async function runToLastAndFinish(plan, title, secsOffset, mode) {
     if (mode === "study") await until(`return !!document.querySelector("#smdPrep .pn-fb");`, 3000);
   }
   await click(mode === "exam" ? "#smdPrep [data-act=submit]" : "#smdPrep [data-act=next]");
+  const tStart = Date.now();
   await until(`return !!document.querySelector("#smdPrep .pn-res-hero");`, 4000);
+  return tStart;
+}
+
+async function waitSince(tStart, targetMs) {
+  const rem = targetMs - (Date.now() - tStart);
+  if (rem > 0) await sleep(rem);
+}
+
+async function readSettledState() {
+  const raw = await ev(`
+    var body = document.querySelector("#smdPrep > .pn-body");
+    var h = body.querySelector(".pn-res-hero");
+    var segs = Array.prototype.slice.call(h.querySelectorAll(".pn-rseg"));
+    var bgs = h.querySelectorAll(".pn-rseg-bg");
+    var odoCols = Array.prototype.slice.call(h.querySelectorAll(".pn-odo-col"));
+    var odoDigits = Array.prototype.map.call(h.querySelectorAll(".pn-odo-d"), function (d, idx) {
+      var col = odoCols[idx];
+      return {
+        target: d.getAttribute("data-target"),
+        opacity: getComputedStyle(d).opacity,
+        transform: col ? col.style.transform : ""
+      };
+    });
+    var store = JSON.parse(localStorage.getItem("smd_prep_v1") || "{}");
+    var realXp = PREP._pure.xpOfStore(store);
+    var realBand = PREP._pure.xpBand(realXp);
+    var rew = body.querySelector(".pn-res-reward");
+    var rewBar = rew ? rew.querySelector(".pn-rew-bar > i") : null;
+    var rewXp = rew ? rew.querySelector("[data-reward-xp]") : null;
+    var rewSk = rew ? rew.querySelector("[data-reward-streak]") : null;
+    var rewTitle = rew ? rew.querySelector(".pn-rew-title") : null;
+    var rewSub = rew ? rew.querySelector(".pn-rew-sub") : null;
+    var rewLvlUp = rew ? rew.querySelector(".pn-rew-lvlup") : null;
+    var r = PREP._st.run || {};
+    var csOk = getComputedStyle(h.querySelector(".pn-rseg-ok") || h).stroke;
+    var csNo = getComputedStyle(h.querySelector(".pn-rseg-no") || h).stroke;
+    var csSk = getComputedStyle(h.querySelector(".pn-rseg-skip") || h).stroke;
+    var chips = Array.prototype.map.call(document.querySelectorAll("#smdPrep .pn-rvf .pn-chip"), function (c) {
+      return { t: c.textContent.trim(), h: Math.round(c.getBoundingClientRect().height) };
+    });
+    return JSON.stringify({
+      hasSeen: body.classList.contains("pn-res-seen"),
+      hasFx: body.classList.contains("pn-res-fx"),
+      heroIsPanel: h.classList.contains("pn-panel"),
+      heroWidth: Math.round(h.getBoundingClientRect().width),
+      bodyWidth: Math.round(body.clientWidth),
+      splitCount: body.querySelectorAll(".pn-split").length,
+      recapCount: body.querySelectorAll(".pn-recap").length,
+      bgCount: bgs.length,
+      segCount: segs.length,
+      segStates: segs.map(function (s) { return s.getAttribute("data-st"); }),
+      segOffsets: segs.map(function (s) { return parseFloat(getComputedStyle(s).strokeDashoffset); }),
+      segOpacities: segs.map(function (s) { return parseFloat(getComputedStyle(s).opacity); }),
+      segColors: { ok: csOk, no: csNo, skip: csSk },
+      odoDigits: odoDigits,
+      bigN: h.querySelector(".pn-big-n").textContent,
+      pctN: h.querySelector(".pn-pct-n").textContent,
+      verdict: h.querySelector(".pn-res-verdict").textContent,
+      sub: h.querySelector(".pn-res-sub").textContent,
+      enc: (h.querySelector(".pn-res-enc") || {}).textContent || "",
+      tiles: Array.prototype.map.call(h.querySelectorAll(".pn-res-stat b"), function (b) { return b.textContent; }),
+      burstCount: h.querySelectorAll(".pn-res-burst").length,
+      shimmerCount: h.querySelectorAll(".pn-res-shimmer").length,
+      xp0: r.xp0,
+      xp1: r.xp1,
+      realXp: realXp,
+      realBand: realBand,
+      rewPresent: !!rew,
+      rewTitle: rewTitle ? rewTitle.textContent : "",
+      rewSub: rewSub ? rewSub.textContent : "",
+      rewXpText: rewXp ? rewXp.textContent : "",
+      rewXpVal: rewXp ? Number(rewXp.getAttribute("data-reward-xp")) : null,
+      rewStreakVal: rewSk ? Number(rewSk.getAttribute("data-reward-streak")) : 0,
+      rewLvlUp: !!rewLvlUp,
+      rewBarTransform: rewBar ? getComputedStyle(rewBar).transform : "",
+      daysCount: Object.keys(store.days || {}).length,
+      chips: chips,
+      ovf: body.scrollWidth > body.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1
+    });
+  `);
+  if (typeof raw !== "string" || !raw.startsWith("{")) throw new Error("readSettledState eval failed: " + raw);
+  return JSON.parse(raw);
+}
+
+function assertRewardMatchesStore(s, label) {
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  ok(s.xp1 === s.realXp, `${label}: run xp1 (${s.xp1}) equals prep.js store xpOfStore (${s.realXp})`);
+  ok(s.rewPresent, `${label}: reward strip rendered from real store data`);
+  ok(s.rewTitle === `Level ${s.realBand.lv} · ${s.realBand.rank}`,
+    `${label}: reward level/rank matches store (${s.rewTitle})`);
+  const expSub = `${fmt(s.realBand.xp - s.realBand.lo)} / ${fmt(s.realBand.hi - s.realBand.lo)} XP`;
+  ok(s.rewSub === expSub, `${label}: reward XP progress text matches store (${s.rewSub} === ${expSub})`);
+  const expEarned = Math.max(0, Math.round(s.xp1 - s.xp0));
+  if (expEarned > 0) {
+    ok(s.rewXpVal === expEarned && s.rewXpText === `+${expEarned} XP`,
+      `${label}: earned XP badge matches delta (+${expEarned} XP)`);
+  }
+  if (s.daysCount > 0) {
+    ok(s.rewStreakVal >= 1, `${label}: real day streak displayed (${s.rewStreakVal})`);
+  }
+  const m = /matrix\(([\d.-]+),/.exec(s.rewBarTransform);
+  const actualScaleX = m ? parseFloat(m[1]) : (s.rewBarTransform === "none" ? 1 : NaN);
+  ok(Math.abs(actualScaleX - s.realBand.p) < 0.02,
+    `${label}: reward bar scaleX (${actualScaleX}) matches level progress (${s.realBand.p.toFixed(4)})`);
+}
+
+function assertSegmentsAndOdo(s, plan, expectedOk, expectedPct, label) {
+  const expSt = expectedStatuses(plan);
+  ok(s.segCount === ITEMS.length && s.bgCount === ITEMS.length,
+    `${label}: segment count (${s.segCount}) == question count (${ITEMS.length})`);
+  ok(JSON.stringify(s.segStates) === JSON.stringify(expSt),
+    `${label}: segment outcome sequence matches answers (${s.segStates.join(",")})`);
+  if (s.segStates.includes("ok") && s.segStates.includes("no")) {
+    ok(s.segColors.ok !== s.segColors.no && s.segColors.no !== s.segColors.skip && s.segColors.ok !== s.segColors.skip,
+      `${label}: segment colours distinct (${JSON.stringify(s.segColors)})`);
+  }
+  ok(s.segOffsets.every((o) => Math.abs(o) < 0.01) && s.segOpacities.every((o) => o === 1),
+    `${label}: all segments settled at offset 0 and opacity 1`);
+  const digits = String(expectedOk).split("");
+  ok(s.bigN === String(expectedOk) && s.pctN === String(expectedPct) &&
+     s.odoDigits.map((d) => d.target).join("") === digits.join("") &&
+     s.odoDigits.every((d) => d.opacity === "1"),
+    `${label}: odometer settled on ${expectedOk} (${expectedPct}%)`);
+  ok(!s.heroIsPanel && s.heroWidth >= s.bodyWidth, `${label}: hero is full-bleed with no card wrapper`);
+  ok(s.splitCount === 0 && s.recapCount === 0, `${label}: duplicate split bar and dashed recap removed`);
+  ok(!/[!\u2013\u2014]/.test(s.verdict) && !/[\u{1F300}-\u{1FAFF}]/u.test(s.verdict),
+    `${label}: calm verdict copy (${s.verdict})`);
+  ok(!s.ovf && s.chips.every((c) => c.h >= 44), `${label}: no overflow and >=44px review chips`);
+}
+
+// Captures 0.4s, 1.2s, settled screenshots for a matrix case, optionally verifying mid-flight fx.
+async function captureMatrixCase(w, h, theme, pctTag, plan, title, secs, mode, opts = {}) {
+  await size(w, h);
+  await ev(`document.body.classList.${theme === "dark" ? "add" : "remove"}("dark"); return 1;`);
+  const t0 = await runToLastAndFinish(plan, title, secs, mode);
+
+  await waitSince(t0, 400);
+  if (opts.checkMid400) {
+    const mid400 = JSON.parse(await ev(`
+      var h = document.querySelector("#smdPrep .pn-res-hero");
+      var segs = Array.prototype.slice.call(h.querySelectorAll(".pn-rseg"));
+      return JSON.stringify({
+        bigN: Number(h.querySelector(".pn-big-n").textContent),
+        hiddenOrMoving: segs.filter(function (s) {
+          return parseFloat(getComputedStyle(s).strokeDashoffset) > 0.02 || parseFloat(getComputedStyle(s).opacity) < 0.99;
+        }).length
+      });
+    `));
+    ok(mid400.hiddenOrMoving > 0, `${w} ${theme} ${pctTag}: segments still revealing sequentially at 0.4s (${mid400.hiddenOrMoving} pending)`);
+  }
+  await shotRaw(`result-${w}-${theme}-${pctTag}-0400ms.png`);
+
+  await waitSince(t0, 1200);
+  if (opts.checkBurstAt1200) {
+    const burstSnap = JSON.parse(await ev(`
+      var h = document.querySelector("#smdPrep .pn-res-hero");
+      return JSON.stringify({
+        dots: h.querySelectorAll(".pn-res-burst .pn-res-dot").length,
+        shimmer: h.querySelectorAll(".pn-res-shimmer").length
+      });
+    `));
+    ok(burstSnap.dots >= 24 && burstSnap.dots <= 40,
+      `${w} ${theme} ${pctTag}: 90%+ particle burst active around 1.2s (${burstSnap.dots} dots)`);
+    if (pctTag === "100") {
+      ok(burstSnap.shimmer === 1, `${w} ${theme} ${pctTag}: 100% shimmer sweep active around 1.2s`);
+    }
+  }
+  await shotRaw(`result-${w}-${theme}-${pctTag}-1200ms.png`);
+
+  await waitSince(t0, 2500);
+  await until(`return !document.getElementById("smdConfetti") && !document.querySelector("#smdCeleb .sc-card");`, 4500);
+  await until(`return !document.querySelector("#smdPrep .pn-res-burst") && !document.querySelector("#smdPrep .pn-res-shimmer");`, 2000);
+  const settled = await readSettledState();
+  const expOk = plan.filter((p) => p.pick === 0).length;
+  const expPct = Math.round(expOk * 100 / ITEMS.length);
+  assertSegmentsAndOdo(settled, plan, expOk, expPct, `${w} ${theme} ${pctTag}`);
+  assertRewardMatchesStore(settled, `${w} ${theme} ${pctTag}`);
+  if (pctTag === "30") {
+    ok(settled.burstCount === 0 && /Review the misses below/.test(settled.enc),
+      `${w} ${theme} ${pctTag}: <50% set has no particles and shows calm encouraging line`);
+  }
+  await shotRaw(`result-${w}-${theme}-${pctTag}-settled.png`);
+  return settled;
 }
 
 try {
@@ -191,6 +389,29 @@ try {
         localStorage.setItem("smd_prep_buddy", "0");
         localStorage.removeItem("smd_prep_v1");
       } catch (e) {}
+      (function () {
+        var origRaf = window.requestAnimationFrame.bind(window);
+        var origCancel = window.cancelAnimationFrame.bind(window);
+        var live = {};
+        window.__rafCalls = 0;
+        window.__rafTrace = false;
+        window.__rafStacks = [];
+        window.__rafLiveCount = function () { return Object.keys(live).length; };
+        window.requestAnimationFrame = function (cb) {
+          window.__rafCalls++;
+          if (window.__rafTrace) window.__rafStacks.push(String(new Error().stack || "").split("\\n").slice(1, 4).join(" | "));
+          var id = origRaf(function (ts) {
+            delete live[id];
+            return cb(ts);
+          });
+          live[id] = 1;
+          return id;
+        };
+        window.cancelAnimationFrame = function (id) {
+          delete live[id];
+          return origCancel(id);
+        };
+      })();
     `
   });
 
@@ -198,106 +419,38 @@ try {
   await until(`return !!(window.PREP && window.SMD_showHome);`, 30000);
   await ev(`["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`);
   await ev(`PREP.open(); return 1;`);
-  ok(await until(`return !!document.querySelector("#smdPrep .pn-home");`, 20000), "PrepNucleus opens");
+  const opened = await until(`return !!document.querySelector("#smdPrep .pn-home");`, 20000);
+  ok(opened, "PrepNucleus opens");
+  if (!opened) throw new Error("PrepNucleus did not open");
   await until(`return !document.querySelector(".smd-ld-cover");`, 6000);
 
-  // ---- 1. 390px Light: 100% Perfect set (mid-animation + settled) ----
-  await ev(`document.body.classList.remove("dark"); return 1;`);
-  await runToLastAndFinish(PLAN_100, "Perfect Anatomy Set", 125);
-  await sleep(220);
-  const mid100 = JSON.parse(await ev(`
-    var h = document.querySelector("#smdPrep .pn-res-hero");
-    var rv = h.querySelector(".pn-ring .rv");
-    var bigN = h.querySelector(".pn-big-n").textContent;
-    var pctN = h.querySelector(".pn-pct-n").textContent;
-    var dots = h.querySelectorAll(".pn-res-burst .pn-res-dot").length;
-    var off = parseFloat(getComputedStyle(rv).strokeDashoffset);
-    return JSON.stringify({ bigN: Number(bigN), pctN: Number(pctN), dots: dots, off: off, anims: rv.getAnimations().length });
-  `));
-  ok(mid100.dots === 14, "90%+ set creates 14 CSS particle dots mid-animation: " + mid100.dots);
-  ok(mid100.bigN >= 0 && mid100.bigN <= 10 && mid100.off > 0 && mid100.off < 100 && mid100.anims >= 1,
-    "ring & counter animate mid-flight on 100% set: " + JSON.stringify(mid100));
-  await shotRaw("result-390-light-mid.png");
-
-  await sleep(1000);
-  const set100 = JSON.parse(await ev(`
-    var h = document.querySelector("#smdPrep .pn-res-hero");
-    var rv = h.querySelector(".pn-ring .rv");
-    return JSON.stringify({
-      bigN: h.querySelector(".pn-big-n").textContent,
-      pctN: h.querySelector(".pn-pct-n").textContent,
-      verdict: h.querySelector(".pn-res-verdict").textContent,
-      offAttr: rv.getAttribute("stroke-dashoffset"),
-      offComp: parseFloat(getComputedStyle(rv).strokeDashoffset),
-      dots: h.querySelectorAll(".pn-res-burst").length,
-      tiles: Array.prototype.map.call(h.querySelectorAll(".pn-res-stat b"), function (b) { return b.textContent; }),
-      sub: h.querySelector(".pn-res-sub").textContent
-    });
-  `));
-  ok(set100.bigN === "10" && set100.pctN === "100" && set100.offAttr === "0" && set100.offComp === 0,
-    "100% set settles at 10 / 100% and stroke-dashoffset 0: " + JSON.stringify(set100));
-  ok(set100.verdict === "Perfect set" && set100.dots === 0 && set100.tiles.join(",") === "10,0,0" && /taken/.test(set100.sub),
-    "verdict, burst cleanup, 3-tile stats, and time taken verified: " + JSON.stringify(set100));
-  await until(`return !document.getElementById("smdConfetti") && !document.querySelector("#smdCeleb .sc-card");`, 4500);
-  await shotRaw("result-390-light-settled.png");
-
-  // ---- 2. 390px Dark: 70% mixed set (mid-animation + settled + IQoach scroll-in + review no-replay) ----
+  // ---- 1. 10-frame motion sequence over 2.4 s reveal at 390 dark 70% ----
+  await size(390, 844);
   await ev(`document.body.classList.add("dark"); return 1;`);
-  await runToLastAndFinish(PLAN_70, "Mixed Practice Set", 142, "exam");
-  await sleep(220);
-  const mid70 = JSON.parse(await ev(`
-    var h = document.querySelector("#smdPrep .pn-res-hero");
-    var rv = h.querySelector(".pn-ring .rv");
-    return JSON.stringify({
-      dots: h.querySelectorAll(".pn-res-burst").length,
-      off: parseFloat(getComputedStyle(rv).strokeDashoffset),
-      bigN: Number(h.querySelector(".pn-big-n").textContent)
-    });
-  `));
-  ok(mid70.dots === 0, "70% set (<90%) has no particle burst");
-  ok(mid70.off > 30 && mid70.off < 100, "70% ring mid-animation stroke-dashoffset between 100 and 30: " + mid70.off);
-  await shotRaw("result-390-dark-mid.png");
+  const seqStart = await runToLastAndFinish(PLAN_70, "Reveal Sequence 70%", 138, "exam");
+  const frameTargets = [40, 280, 540, 800, 1060, 1320, 1580, 1840, 2100, 2400];
+  for (let fi = 0; fi < frameTargets.length; fi++) {
+    await waitSince(seqStart, frameTargets[fi]);
+    const fn = `seq-390-dark-70-${String(fi + 1).padStart(2, "0")}.png`;
+    await shotRaw(fn);
+  }
+  const seqSettled = await readSettledState();
+  assertSegmentsAndOdo(seqSettled, PLAN_70, 7, 70, "390 dark sequence");
+  assertRewardMatchesStore(seqSettled, "390 dark sequence");
 
-  await sleep(1150);
-  const set70 = JSON.parse(await ev(`
-    var h = document.querySelector("#smdPrep .pn-res-hero");
-    var rv = h.querySelector(".pn-ring .rv");
-    var split = Array.prototype.map.call(document.querySelectorAll("#smdPrep .pn-split-bar > i"), function (i) {
-      return i.className + ":" + getComputedStyle(i).transform;
-    });
-    var iqWaitBefore = document.querySelectorAll("#smdPrep .ky-ins .pn-iq-wait").length;
-    var chips = Array.prototype.map.call(document.querySelectorAll("#smdPrep .pn-rvf .pn-chip"), function (c) {
-      return { t: c.textContent.trim(), h: Math.round(c.getBoundingClientRect().height), on: c.classList.contains("on") };
-    });
-    var body = document.querySelector("#smdPrep > .pn-body");
-    return JSON.stringify({
-      bigN: h.querySelector(".pn-big-n").textContent,
-      pctN: h.querySelector(".pn-pct-n").textContent,
-      verdict: h.querySelector(".pn-res-verdict").textContent,
-      offAttr: rv.getAttribute("stroke-dashoffset"),
-      offComp: parseFloat(getComputedStyle(rv).strokeDashoffset),
-      tiles: Array.prototype.map.call(h.querySelectorAll(".pn-res-stat b"), function (b) { return b.textContent; }),
-      split: split,
-      iqWaitBefore: iqWaitBefore,
-      chips: chips,
-      ovf: body.scrollWidth > body.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1,
-      dash: ${DASH.source ? "false" : "false"}
-    });
-  `));
-  ok(set70.bigN === "7" && set70.pctN === "70" && set70.verdict === "Getting there" && set70.offAttr === "30" && set70.offComp === 30,
-    "70% set settles at 7 / 70%, verdict Getting there, stroke-dashoffset 30: " + JSON.stringify({ bigN: set70.bigN, pctN: set70.pctN, verdict: set70.verdict, offAttr: set70.offAttr, offComp: set70.offComp }));
-  ok(set70.tiles.join(",") === "7,2,1", "3-tile stats show 7, 2, 1");
-  ok(set70.split.length === 3 && set70.split.every((s) => /none|matrix\(1,\s*0,\s*0,\s*1/.test(s)),
-    "split bar segments settled at scaleX(1): " + JSON.stringify(set70.split));
-  ok(set70.chips.length >= 5 && set70.chips.every((c) => c.h >= 44),
-    "all review filter chips >= 44px tall: " + JSON.stringify(set70.chips));
-  ok(!set70.ovf, "no horizontal overflow at 390px");
-  await shotRaw("result-390-dark-settled.png");
+  // ---- 2. Matrix screenshots: 390 & 1024, light & dark, 100% / 70% / 30% at 0.4s, 1.2s, settled ----
+  await captureMatrixCase(390, 844, "light", "100", PLAN_100, "Perfect Anatomy Set", 125, "study", { checkMid400: true, checkBurstAt1200: true });
+  await captureMatrixCase(390, 844, "light", "70", PLAN_70, "Mixed Anatomy Set", 142, "exam", { checkMid400: true });
+  await captureMatrixCase(390, 844, "light", "30", PLAN_30, "Second Pass Set", 160, "exam", { checkMid400: true });
 
-  // Scroll down to IQoach and verify IntersectionObserver triggers bars once
+  await captureMatrixCase(390, 844, "dark", "100", PLAN_100, "Perfect Dark Set", 112, "study", { checkBurstAt1200: true });
+  await captureMatrixCase(390, 844, "dark", "70", PLAN_70, "Mixed Dark Set", 142, "exam");
+  await captureMatrixCase(390, 844, "dark", "30", PLAN_30, "Second Pass Dark Set", 175, "exam");
+
+  // Scroll IQoach into view on 390 dark 30% to verify IntersectionObserver single-shot bars
   await ev(`document.querySelector("#smdPrep .ky-ins").scrollIntoView({ block: "start" }); return 1;`);
-  await sleep(700);
-  const iqAfter = JSON.parse(await ev(`
+  await sleep(650);
+  const iq390 = JSON.parse(await ev(`
     var targets = Array.prototype.slice.call(document.querySelectorAll("#smdPrep .ky-ins .ky-grid, #smdPrep .ky-ins .ky-tb"));
     return JSON.stringify({
       total: targets.length,
@@ -305,17 +458,35 @@ try {
       doneCount: targets.filter(function (el) { return el.__pnIqDone === 1; }).length
     });
   `));
-  ok(iqAfter.total > 0 && iqAfter.waitLeft === 0 && iqAfter.doneCount === iqAfter.total,
-    "IQoach bars fill once when scrolled into view: " + JSON.stringify(iqAfter));
-  await shotRaw("result-390-dark-iqoach.png");
-
-  // Scroll to Review section in light mode too for visual inspection
-  await ev(`document.body.classList.remove("dark"); document.querySelector("#smdPrep #pnRvH").scrollIntoView({ block: "start" }); return 1;`);
-  await sleep(200);
-  await shotRaw("result-390-light-review.png");
+  ok(iq390.total > 0 && iq390.waitLeft === 0 && iq390.doneCount === iq390.total,
+    "IQoach bars fill once when scrolled into view: " + JSON.stringify(iq390));
   await ev(`document.querySelector("#smdPrep > .pn-body").scrollTop = 0; return 1;`);
 
-  // ---- 3. Open reviewed question and return: NO animation replays ----
+  await captureMatrixCase(1024, 900, "light", "100", PLAN_100, "iPad Light 100%", 95, "study", { checkBurstAt1200: true });
+  await captureMatrixCase(1024, 900, "light", "70", PLAN_70, "iPad Light 70%", 118, "exam");
+  await captureMatrixCase(1024, 900, "light", "30", PLAN_30, "iPad Light 30%", 152, "exam");
+
+  await captureMatrixCase(1024, 900, "dark", "100", PLAN_100, "iPad Dark 100%", 104, "study", { checkBurstAt1200: true });
+  await captureMatrixCase(1024, 900, "dark", "70", PLAN_70, "iPad Dark 70%", 134, "exam");
+  await captureMatrixCase(1024, 900, "dark", "30", PLAN_30, "iPad Dark 30%", 168, "exam");
+
+  // ---- 3. Level-up reward moment (seed store right below 100 XP threshold -> level 1 to level 2) ----
+  await size(390, 844);
+  await ev(`document.body.classList.remove("dark"); return 1;`);
+  await ev(`
+    var s = PREP._host.store();
+    s.mod = { "ana-seed": { t: 50, ok: 42 } };
+    PREP._host.save();
+    return 1;
+  `);
+  const lvStart = await runToLastAndFinish(PLAN_70, "Level Up Set", 90, "exam");
+  await waitSince(lvStart, 2500);
+  const lvSettled = await readSettledState();
+  ok(lvSettled.xp0 === 92 && lvSettled.xp1 === 109 && lvSettled.realBand.lv === 2 && lvSettled.rewLvlUp === true,
+    "level-up crossing 100 XP shows Level 2 + Level up badge: " + JSON.stringify({ xp0: lvSettled.xp0, xp1: lvSettled.xp1, lv: lvSettled.realBand.lv, rewLvlUp: lvSettled.rewLvlUp }));
+  assertRewardMatchesStore(lvSettled, "level-up");
+
+  // ---- 4. Review question open and back: NO replay ----
   await click("#smdPrep [data-act=reviewq]");
   ok(await until(`return !!document.querySelector("#smdPrep #pnRvQ");`, 4000), "review question opens");
   await ev(`PREP.back(); return 1;`);
@@ -324,9 +495,9 @@ try {
   const revisit = JSON.parse(await ev(`
     var b = document.querySelector("#smdPrep > .pn-body");
     var h = b.querySelector(".pn-res-hero");
-    var rv = h.querySelector(".pn-ring .rv");
+    var segs = Array.prototype.slice.call(h.querySelectorAll(".pn-rseg"));
     var animCount = 0;
-    [b, h, rv].concat(Array.prototype.slice.call(b.children)).forEach(function (el) {
+    [b, h].concat(segs).concat(Array.prototype.slice.call(b.children)).forEach(function (el) {
       if (el && el.getAnimations) {
         animCount += el.getAnimations().filter(function (a) { return a.id !== "pn-nav"; }).length;
       }
@@ -339,58 +510,54 @@ try {
       bursts: h.querySelectorAll(".pn-res-burst").length,
       bigN: h.querySelector(".pn-big-n").textContent,
       pctN: h.querySelector(".pn-pct-n").textContent,
-      offComp: parseFloat(getComputedStyle(rv).strokeDashoffset)
+      segOffsets: segs.map(function (s) { return parseFloat(getComputedStyle(s).strokeDashoffset); })
     });
   `));
   ok(revisit.resSeen && revisit.hasSeenClass && !revisit.hasFxClass && revisit.animCount === 0 && revisit.bursts === 0,
     "returning from review does not replay animations: " + JSON.stringify(revisit));
-  ok(revisit.bigN === "7" && revisit.pctN === "70" && revisit.offComp === 30,
-    "returning from review shows exact settled values immediately: " + JSON.stringify(revisit));
+  ok(revisit.bigN === "7" && revisit.pctN === "70" && revisit.segOffsets.every((o) => Math.abs(o) < 0.01),
+    "returning from review keeps exact settled segments and odometer: " + JSON.stringify(revisit));
 
-  // ---- 4. 1024px Light (90% Strong set with burst) & Dark (70% Getting there) ----
-  await size(1024, 900);
-  await ev(`document.body.classList.remove("dark"); return 1;`);
-  const PLAN_90 = ITEMS.map((_, i) => ({ pick: i === 9 ? 1 : 0, conf: i % 2 ? "confident" : "confused" }));
-  await runToLastAndFinish(PLAN_90, "iPad Light 90% Set", 95);
-  await sleep(240);
-  await shotRaw("result-1024-light-mid.png");
-  await sleep(1000);
-  const ipad1024Light = JSON.parse(await ev(`
+  // ---- 5. Tap-to-skip mid-reveal lands on final state immediately ----
+  const skipStart = await runToLastAndFinish(PLAN_70, "Tap To Skip Set", 80, "exam");
+  await waitSince(skipStart, 220);
+  await click("#smdPrep .pn-res-hero");
+  await sleep(30);
+  const afterSkip = JSON.parse(await ev(`
     var b = document.querySelector("#smdPrep > .pn-body");
-    var chips = Array.prototype.map.call(document.querySelectorAll("#smdPrep .pn-rvf .pn-chip"), function (c) { return Math.round(c.getBoundingClientRect().height); });
+    var h = b.querySelector(".pn-res-hero");
+    var segs = Array.prototype.slice.call(h.querySelectorAll(".pn-rseg"));
+    var animCount = 0;
+    [b, h].concat(segs).concat(Array.prototype.slice.call(b.children)).forEach(function (el) {
+      if (el && el.getAnimations) {
+        animCount += el.getAnimations().filter(function (a) { return a.id !== "pn-nav" && a.playState === "running"; }).length;
+      }
+    });
     return JSON.stringify({
-      verdict: document.querySelector("#smdPrep .pn-res-verdict").textContent,
-      ovf: b.scrollWidth > b.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1,
-      minChipH: Math.min.apply(null, chips)
+      hasSeen: b.classList.contains("pn-res-seen"),
+      hasFx: b.classList.contains("pn-res-fx"),
+      bigN: h.querySelector(".pn-big-n").textContent,
+      pctN: h.querySelector(".pn-pct-n").textContent,
+      segOffsets: segs.map(function (s) { return parseFloat(getComputedStyle(s).strokeDashoffset); }),
+      segOpacities: segs.map(function (s) { return parseFloat(getComputedStyle(s).opacity); }),
+      bursts: h.querySelectorAll(".pn-res-burst").length,
+      runningAnims: animCount
     });
   `));
-  ok(ipad1024Light.verdict === "Strong set" && !ipad1024Light.ovf && ipad1024Light.minChipH >= 44,
-    "1024px light 90% Strong set layout clean & >=44px chips: " + JSON.stringify(ipad1024Light));
-  await until(`return !document.getElementById("smdConfetti") && !document.querySelector(".smd-ld-cover");`, 3500);
-  await shotRaw("result-1024-light-settled.png");
+  ok(afterSkip.hasSeen && !afterSkip.hasFx && afterSkip.bigN === "7" && afterSkip.pctN === "70" &&
+     afterSkip.segOffsets.every((o) => Math.abs(o) < 0.01) && afterSkip.segOpacities.every((o) => o === 1) &&
+     afterSkip.bursts === 0 && afterSkip.runningAnims === 0,
+    "tap-to-skip lands immediately on settled final state: " + JSON.stringify(afterSkip));
 
-  await ev(`document.body.classList.add("dark"); return 1;`);
-  await runToLastAndFinish(PLAN_70, "iPad Dark 70% Set", 184, "exam");
-  await sleep(220);
-  await shotRaw("result-1024-dark-mid.png");
-  await sleep(1050);
-  await shotRaw("result-1024-dark-settled.png");
-  await ev(`document.querySelector("#smdPrep .ky-ins").scrollIntoView({ block: "start" }); return 1;`);
-  await sleep(650);
-  await shotRaw("result-1024-dark-iqoach.png");
-
-  // ---- 5. Reduced motion: final values immediately, no counters, no particles ----
-  await size(390, 844);
-  await ev(`document.body.classList.remove("dark"); return 1;`);
+  // ---- 6. Reduced motion: final state at once, no particles, no rolling digits ----
   await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
-  await runToLastAndFinish(PLAN_100, "Reduced Motion 100% Set", 62);
-  // Check immediately (within ~40ms of finish)
+  await runToLastAndFinish(PLAN_100, "Reduced Motion 100% Set", 62, "exam");
   const rm = JSON.parse(await ev(`
     var b = document.querySelector("#smdPrep > .pn-body");
     var h = b.querySelector(".pn-res-hero");
-    var rv = h.querySelector(".pn-ring .rv");
+    var segs = Array.prototype.slice.call(h.querySelectorAll(".pn-rseg"));
     var anims = 0;
-    [b, h, rv].concat(Array.prototype.slice.call(b.children)).forEach(function (el) {
+    [b, h].concat(segs).concat(Array.prototype.slice.call(b.children)).forEach(function (el) {
       if (el && el.getAnimations) {
         anims += el.getAnimations().filter(function (a) { return a.id !== "pn-nav"; }).length;
       }
@@ -398,15 +565,31 @@ try {
     return JSON.stringify({
       bigN: h.querySelector(".pn-big-n").textContent,
       pctN: h.querySelector(".pn-pct-n").textContent,
-      offComp: parseFloat(getComputedStyle(rv).strokeDashoffset),
+      segOffsets: segs.map(function (s) { return parseFloat(getComputedStyle(s).strokeDashoffset); }),
+      segOpacities: segs.map(function (s) { return parseFloat(getComputedStyle(s).opacity); }),
       bursts: h.querySelectorAll(".pn-res-burst").length,
+      shimmer: h.querySelectorAll(".pn-res-shimmer").length,
       anims: anims,
       iqWait: document.querySelectorAll("#smdPrep .pn-iq-wait").length
     });
   `));
-  ok(rm.bigN === "10" && rm.pctN === "100" && rm.offComp === 0 && rm.bursts === 0 && rm.anims === 0 && rm.iqWait === 0,
-    "prefers-reduced-motion shows final state immediately with no counters/particles: " + JSON.stringify(rm));
+  ok(rm.bigN === "10" && rm.pctN === "100" && rm.segOffsets.every((o) => Math.abs(o) < 0.01) &&
+     rm.segOpacities.every((o) => o === 1) && rm.bursts === 0 && rm.shimmer === 0 && rm.anims === 0 && rm.iqWait === 0,
+    "prefers-reduced-motion shows final state immediately with 0 animations/particles: " + JSON.stringify(rm));
   await call("Emulation.setEmulatedMedia", { features: [] });
+
+  // ---- 7. No rAF still running 3 s after leaving the results screen mid-reveal ----
+  const rafStart = await runToLastAndFinish(PLAN_70, "rAF Cleanup Set", 70, "exam");
+  await waitSince(rafStart, 220);
+  await click("#smdPrep [data-act=donerun]");
+  await until(`return !document.querySelector("#smdPrep .pn-res-hero");`, 4000);
+  await sleep(3000);
+  await ev(`window.__rafStacks = []; window.__rafTrace = true; return 1;`);
+  const raf1 = await ev(`return JSON.stringify({ live: window.__rafLiveCount(), calls: window.__rafCalls });`).then(JSON.parse);
+  await sleep(350);
+  const raf2 = await ev(`window.__rafTrace = false; return JSON.stringify({ live: window.__rafLiveCount(), calls: window.__rafCalls, stacks: window.__rafStacks });`).then(JSON.parse);
+  ok(raf1.live === 0 && raf2.live === 0 && raf2.calls === raf1.calls,
+    "no rAF running 3 s after leaving results screen: " + JSON.stringify({ raf1, raf2 }));
 
   const textAudit = await ev(`
     var t = document.getElementById("smdPrep").innerText || "";
