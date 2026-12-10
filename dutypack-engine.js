@@ -19,6 +19,15 @@
   var DEFAULT_CONCURRENCY = 3;
   var SMDE1_MAGIC = [0x53, 0x4d, 0x44, 0x45, 0x31];
 
+  // iOS serves the app from capacitor://localhost and WebKit's Cache API only takes http(s)
+  // request URLs, so every put was refused. Key app-relative paths on https://localhost there.
+  function cacheKey(url, proto) {
+    if (typeof url !== "string" || url.charAt(0) !== "/" || url.charAt(1) === "/") return url;
+    if (proto === undefined) { try { proto = G.location && G.location.protocol; } catch (e) { proto = ""; } }
+    if (!proto || proto === "http:" || proto === "https:") return url;
+    return "https://localhost" + url;
+  }
+
   function resolveCore(deps) {
     if (deps && deps.core) return deps.core;
     if (G && G.SMD_DUTYPACK_CORE) return G.SMD_DUTYPACK_CORE;
@@ -468,14 +477,14 @@
       return hasKeyCheck.then(function (hasOwn) {
         var openP = (hasOwn && typeof cImpl.open === "function")
           ? Promise.resolve(cImpl.open(cacheName)).then(function (c) {
-              return c && typeof c.match === "function" ? c.match(url) : null;
+              return c && typeof c.match === "function" ? c.match(cacheKey(url)) : null;
             }).catch(function () { return null; })
           : Promise.resolve(null);
 
         return openP.then(function (hit) {
           if (hit) return hit;
           if (typeof cImpl.match === "function") {
-            return Promise.resolve(cImpl.match(url)).catch(function () { return null; });
+            return Promise.resolve(cImpl.match(cacheKey(url))).catch(function () { return null; });
           }
           return null;
         });
@@ -549,7 +558,7 @@
         var headers = {};
         if (contentType) headers["Content-Type"] = contentType;
         var resp = new Resp(buf, { status: 200, headers: headers });
-        return Promise.resolve(cache.put(url, resp)).then(function () { return true; });
+        return Promise.resolve(cache.put(cacheKey(url), resp)).then(function () { return true; });
       }).catch(function () { return false; });
     }
 
@@ -1027,7 +1036,8 @@
       validateItemBytes: validateItemBytes,
       isSmde1: isSmde1,
       extractBankPath: extractBankPath,
-      prepIdbKeysForItem: prepIdbKeysForItem
+      prepIdbKeysForItem: prepIdbKeysForItem,
+      cacheKey: cacheKey
     }
   };
 
