@@ -146,7 +146,7 @@ test("MEDIUM -> DeepSeek on Runware request shape (non-thinking, system prompt, 
     assert.equal(captured[0].headers.Authorization, "Bearer rk-secret");
     const b = captured[0].body;
     assert.equal(b.model, "deepseek:v4@flash");
-    assert.deepEqual(b.thinking, { type: "disabled" });
+    assert.equal(b.thinking, undefined, "Runware rejects the thinking parameter");
     assert.equal(b.reasoning_effort, "none");
     assert.equal(b.stream, true);
     assert.deepEqual(b.stream_options, { include_usage: true });
@@ -383,7 +383,7 @@ test("live SSE stream (/explain?stream=1&livestream=1) enforces MAIK_MEDIUM_FIRS
   } finally { globalThis.fetch = realFetch; }
 });
 
-test("runwareGenerate sends thinking disabled for deepseek and leaves Luna untouched", async () => {
+test("runwareGenerate turns deepseek thinking off via reasoning_effort (never the rejected thinking field) and leaves Luna untouched", async () => {
   const bodies = [];
   const fakeFetch = async (_u, init) => {
     bodies.push(JSON.parse(init.body));
@@ -391,7 +391,10 @@ test("runwareGenerate sends thinking disabled for deepseek and leaves Luna untou
   };
   await runwareGenerate({ RUNWARE_API_KEY: "rk" }, [{ text: "q" }], { model: "deepseek:v4.1@flash-1017", system: "SYS" }, fakeFetch);
   await runwareGenerate({ RUNWARE_API_KEY: "rk" }, [{ text: "q" }], { model: "openai:gpt@6-luna", system: "SYS" }, fakeFetch);
-  assert.deepEqual(bodies[0].thinking, { type: "disabled" });
+  await runwareGenerate({ RUNWARE_API_KEY: "rk", RUNWARE_REASONING: "off" }, [{ text: "q" }], { model: "deepseek:v4@flash", system: "SYS" }, fakeFetch);
+  assert.equal(bodies[2].thinking, undefined);
+  assert.equal(bodies[2].reasoning_effort, "none", "RUNWARE_REASONING=off must not let deepseek think");
+  assert.equal(bodies[0].thinking, undefined);
   assert.equal(bodies[0].reasoning_effort, "none");
   assert.equal(bodies[1].thinking, undefined);
   assert.equal(bodies[1].reasoning_effort, "none");
