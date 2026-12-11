@@ -70,8 +70,9 @@ export function chatBody(model, parts, o) {
   // max_completion_tokens: OpenAI models reject max_tokens; Gemini accepts both (live-checked).
   const b = { model: model, messages: messages, temperature: typeof o.temperature === "number" ? o.temperature : 0.2, max_completion_tokens: o.maxTokens || 1024 };
   if (o.reasoning) b.reasoning_effort = o.reasoning;
+  // Runware rejects `thinking` (2026-12-11: "Unsupported parameter 'thinking'; use 'reasoning_effort'"), so thinking off = reasoning_effort none.
   if (o.thinking === false || (o.thinking !== true && String(model || "").indexOf("deepseek:") === 0)) {
-    b.thinking = { type: "disabled" };
+    b.reasoning_effort = "none";
   }
   if (o.json) b.response_format = { type: "json_object" };
   if (o.stream) { b.stream = true; b.stream_options = { include_usage: true }; }
