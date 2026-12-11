@@ -90,8 +90,14 @@ async function gateFileSig(env, hash, url, enforced) {
   return true;
 }
 
+/* FILE HOST (owner, 2026-12-11: "an hour to update, it must take under 30 s"). Measured from India: stewardmd.in is
+ * served from Paris (cdn-cgi/trace colo=CDG) at about 80 KB/s for every file, static or function, while the same Pages
+ * project on stewardmd.pages.dev is served from Delhi (colo=DEL): the 230 MB zip took 15 s there, edge cache HIT.
+ * The signature covers hash + expiry only, so a URL signed here is valid on either host. OTA_FILE_ORIGIN overrides. */
+function fileOrigin(env) { return (env && env.OTA_FILE_ORIGIN) || "https://stewardmd.pages.dev"; }
+
 async function absoluteFileUrl(request, hash, env) {
-  const base = new URL(request.url).origin + "/api/ota/file/" + hash;
+  const base = fileOrigin(env) + "/api/ota/file/" + hash;
   const signed = await OTA.signFileQuery(env && env.OTA_URL_SECRET, hash);
   return signed ? (base + "?" + signed.query) : base;
 }
@@ -124,7 +130,7 @@ export async function onRequest(context) {
     // files[] (every www file with its hash, ~150KB of JSON) is only for the delta install, which asks for it with
     // files=1 at the moment of installing. Every other check (launch, resume) just needs to know "is there an update".
     if (result.ota && url.searchParams.get("files") === "1" && Array.isArray(result.files)) {
-      const origin = new URL(request.url).origin;
+      const origin = fileOrigin(env);
       const secret = env && env.OTA_URL_SECRET;
       result.files = await Promise.all(result.files.map(async (f) => {
         const base = origin + "/api/ota/file/" + f.hash;
