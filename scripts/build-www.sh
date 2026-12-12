@@ -117,6 +117,10 @@ if [ -d assets/celebrate ]; then mkdir -p "$WWW/assets/celebrate"; cp assets/cel
 if [ -d assets/kb-real-images ]; then mkdir -p "$WWW/assets/kb-real-images"; cp assets/kb-real-images/* "$WWW/assets/kb-real-images/" 2>/dev/null || true; fi
 # Learn-ECG legacy atlas images (assets/kardiox-learn/*) are withdrawn and NEVER bundled or served.
 rm -rf "$WWW/assets/kardiox-learn"
+# PTB-XL Learn ECG images (assets/kardiox-learn-v2/*, CC BY 4.0, rendered by tools/ptbxl-build-atlas.mjs),
+# referenced as /assets/kardiox-learn-v2/ptbxl-*.webp by kardiox-content.js and kardiox-content-pack.js.
+# Without this step the strict-remapped atlas images never ship in the native bundle.
+if [ -d assets/kardiox-learn-v2 ]; then mkdir -p "$WWW/assets/kardiox-learn-v2"; cp assets/kardiox-learn-v2/* "$WWW/assets/kardiox-learn-v2/" 2>/dev/null || true; fi
 
 # Study Studio geometry engine (WebAssembly, loaded by study-core.js).
 [ -f assets/study-core.wasm ] && mkdir -p "$WWW/assets" && cp assets/study-core.wasm "$WWW/assets/"

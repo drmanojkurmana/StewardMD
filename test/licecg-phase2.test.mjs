@@ -30,7 +30,7 @@ test("every v2 WebP image in assets/kardiox-learn-v2/ has a valid credits.json e
   const credits = JSON.parse(fs.readFileSync(creditsPath, "utf8"));
   assert.equal(credits.credit, PTBXL_CREDIT);
   assert.equal(credits.licence, PTBXL_LICENCE);
-  assert.ok(Array.isArray(credits.items) && credits.items.length >= 500, "credits.json has hundreds of rendered entries");
+  assert.ok(Array.isArray(credits.items) && credits.items.length >= 400, "credits.json has hundreds of rendered entries");
 
   const filesOnDisk = new Set(fs.readdirSync(V2_DIR).filter((f) => f.endsWith(".webp")));
   const filesInCredits = new Set();
@@ -86,8 +86,10 @@ test("all matched lessons reference valid v2 WebPs with CC BY 4.0 metadata; unma
       pending++;
     }
   }
-  assert.equal(matched, 714);
-  assert.equal(pending, 423);
+  // Strict mapping (licecg follow-up): only lessons whose every finding maps to the
+  // assigned record without contradiction keep an image. See test/licecg-strict.test.mjs.
+  assert.equal(matched, 457);
+  assert.equal(pending, 680);
 });
 
 test("SCP mapper maps a sample of 20+ real lessons to matching PTB-XL SCP codes (and rejects unmatchable ones)", () => {
@@ -103,7 +105,6 @@ test("SCP mapper maps a sample of 20+ real lessons to matching PTB-XL SCP codes 
     ["atrial-fibrillation-01", ["AFIB"]],
     ["avb-first-01", ["1AVB"]],
     ["avb-mobitz1-01", ["2AVB"]],
-    ["avb-complete-01", ["3AVB"]],
     ["rbbb-01", ["CRBBB"]],
     ["lbbb-01", ["CLBBB"]],
     ["svt-avnrt-01", ["PSVT", "SVTAC"]],
@@ -120,7 +121,6 @@ test("SCP mapper maps a sample of 20+ real lessons to matching PTB-XL SCP codes 
     ["rvh-01", ["RVH"]],
     ["lae-01", ["LAO/LAE"]],
     ["rae-01", ["RAO/RAE"]],
-    ["digoxin-effect-01", ["DIG"]],
     ["paced-single-01", ["PACE"]],
   ];
 
@@ -145,14 +145,18 @@ test("SCP mapper maps a sample of 20+ real lessons to matching PTB-XL SCP codes 
     // Also verify recordMatchesRule accepts a synthetic record matching the mapped rule
     const synScp = {};
     for (const c of mapped.required || []) synScp[c] = 100.0;
-    if (mapped.anyOf && mapped.anyOf.length) synScp[mapped.anyOf[0]] = 100.0;
-    if (mapped.requireAcute) synScp[mapped.requireAcute[0]] = 100.0;
+    if (mapped.anyOfGroups && mapped.anyOfGroups.length) {
+      for (const g of mapped.anyOfGroups) if (g.length) synScp[g[0]] = 100.0;
+    } else if (mapped.anyOf && mapped.anyOf.length) synScp[mapped.anyOf[0]] = 100.0;
+    if (mapped.requireAcuteGroups && mapped.requireAcuteGroups.length) {
+      for (const g of mapped.requireAcuteGroups) if (g.length) synScp[g[0]] = 100.0;
+    } else if (mapped.requireAcute) synScp[mapped.requireAcute[0]] = 100.0;
     const synRec = {
       ecg_id: 99999,
       scp: synScp,
-      heart_axis: mapped.axis ? mapped.axis[0] : "",
-      infarction_stadium1: mapped.requireAcute ? "Stadium I" : "",
-      report: mapped.reportMatch ? "wenckebach 2:1 tachykard" : "sinus rhythm",
+      heart_axis: mapped.axisGroups && mapped.axisGroups.length ? mapped.axisGroups[0][0] : (mapped.axis ? mapped.axis[0] : ""),
+      infarction_stadium1: (mapped.requireAcuteGroups && mapped.requireAcuteGroups.length) || mapped.requireAcute ? "Stadium I" : "",
+      report: (mapped.reportMatches && mapped.reportMatches.length) || mapped.reportMatch ? "wenckebach 2:1 tachykard rapid" : "sinus rhythm",
       validated_by_human: true,
     };
     assert.equal(recordMatchesRule(synRec, mapped, null), true, `recordMatchesRule accepts valid record for ${id}`);
@@ -169,6 +173,11 @@ test("SCP mapper maps a sample of 20+ real lessons to matching PTB-XL SCP codes 
     "early-repolarization-01",
     "dextrocardia-01",
     "failure-to-capture-01",
+    // Strict follow-up: criteria assert findings with no PTB-XL SCP equivalent
+    // (junctional escape rhythm; prominent U waves), so these canonical lessons
+    // no longer keep a partial-match image.
+    "avb-complete-01",
+    "digoxin-effect-01",
   ];
   for (const id of expectedUnmatched) {
     const lesson = byId.get(id);

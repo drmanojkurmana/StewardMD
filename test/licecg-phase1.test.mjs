@@ -47,7 +47,8 @@ test("ECG content packs preserve all 1,141 lessons with no legacy images and no 
   const pendingCount = ecgs.filter((e) => e.ecgImagePending === true).length;
   const v2Count = ecgs.filter((e) => /^\/assets\/kardiox-learn-v2\/[a-z0-9-]+\.webp$/.test(String(e.ecgImage || ""))).length;
   assert.equal(pendingCount + v2Count, 1137, "all 1,137 lessons that had legacy images are either v2-rendered or marked ecgImagePending");
-  assert.ok(v2Count >= 700 && pendingCount > 0, `expected v2 + pending split, got v2=${v2Count}, pending=${pendingCount}`);
+  // Strict follow-up: 457 lessons keep a PTB-XL image, 680 are pending redraw.
+  assert.ok(v2Count === 457 && pendingCount === 680, `expected v2 + pending split, got v2=${v2Count}, pending=${pendingCount}`);
   assert.ok(ecgs.every((e) => e.title && e.overview), "lesson text preserved on all 1,141 lessons");
 });
 

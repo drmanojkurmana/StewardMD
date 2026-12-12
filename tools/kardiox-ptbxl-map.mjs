@@ -633,76 +633,425 @@ const MATCH_RULES = [
   },
 ];
 
-// Map one lesson to an SCP rule, or { matched: false, reason } if no clean PTB-XL match exists.
-export function mapLessonToScp(lesson) {
-  const txt = lessonSearchText(lesson);
-  // 1. Check unmatchable conditions against title (always).
-  for (const u of UNMATCHABLE_RULES) {
-    if (u.re.test(txt.title)) {
-      return { matched: false, reason: u.reason, matchSource: "title" };
-    }
-  }
-  const genericTitle = /^(?:Case\s+\d+|ECG\b|Quiz\b|Unknown\b|\*\*)/i.test(txt.title) || txt.title.length < 4;
+// Strict mapping (licecg follow-up): a lesson earns a PTB-XL image only when EVERY finding
+// asserted in its title, diagnostic criteria or finding tags maps to an SCP code, and the
+// chosen record carries no code that contradicts the lesson. Findings are extracted per
+// scope (title, each criteria item, tags) and unioned into one merged rule; a record must
+// satisfy all of them (see strictContradictions and recordMatchesRule).
+const RULE_BY_KEY = new Map(MATCH_RULES.map((r) => [r.key, r]));
 
-  // 2. If title is descriptive and directly matches a MATCH_RULE, accept it without being
-  // tripped by complication words ("torsades", "junctional escape") inside criteria/overview.
-  if (!genericTitle && txt.title) {
-    for (const rule of MATCH_RULES) {
-      if (rule.re.test(txt.title)) {
-        return {
-          matched: true,
-          ruleKey: rule.key,
-          label: rule.label,
-          required: rule.required || [],
-          anyOf: rule.anyOf || [],
-          exclude: rule.exclude || [],
-          axis: rule.axis || null,
-          reportMatch: rule.reportMatch || null,
-          reportExclude: rule.reportExclude || null,
-          requireAcute: rule.requireAcute || null,
-        };
-      }
-    }
-  }
+export const MI_TERRITORY_GROUPS = {
+  inferior: ["IMI", "INJIN", "ISCIN"],
+  anteroseptal: ["ASMI", "INJAS", "ISCAS"],
+  anterior: ["AMI", "ISCAN"],
+  anterolateral: ["ALMI", "INJAL", "ISCAL"],
+  lateral: ["LMI", "INJLA", "ISCLA"],
+  inferolateral: ["ILMI", "INJIL", "ISCIL"],
+  posterior: ["PMI"],
+  inferoposterior: ["IPMI"],
+  inferoposterolateral: ["IPLMI"],
+};
+const CODE_TO_TERRITORY = {};
+for (const [group, codes] of Object.entries(MI_TERRITORY_GROUPS)) {
+  for (const c of codes) CODE_TO_TERRITORY[c] = group;
+}
+// Rhythm codes that cannot coexist with a coded sinus rhythm (SR) in PTB-XL. First-degree
+// AV block is deliberately absent: PTB-XL routinely co-codes SR with 1AVB (sinus rhythm
+// with a prolonged PR interval), while SR never co-occurs with AFIB/AFLT or 2AVB.
+const NONSINUS_CODES = new Set(["AFIB", "AFLT", "PSVT", "SVTAC", "PACE", "2AVB", "3AVB"]);
+const SINUS_CODES = new Set(["SR", "SBRAD", "STACH", "SARRH"]);
+const RHYTHM_CODES_FALLBACK = ["SR", "AFIB", "STACH", "SARRH", "SBRAD", "PACE", "SVARR", "BIGU", "AFLT", "SVTAC", "PSVT", "TRIGU"];
 
-  // 3. Title was generic or mystery-phrased; guard primary/full text against unmatchable findings first.
-  for (const u of UNMATCHABLE_RULES) {
-    if (u.re.test(txt.primary)) {
-      return { matched: false, reason: u.reason, matchSource: "primary-guard" };
-    }
-  }
-  if (genericTitle) {
-    for (const u of UNMATCHABLE_RULES) {
-      if (u.re.test(txt.full)) {
-        return { matched: false, reason: u.reason, matchSource: "body" };
-      }
-    }
-  }
-
-  for (const hay of [txt.primary, txt.full]) {
-    if (!hay) continue;
-    for (const rule of MATCH_RULES) {
-      if (rule.re.test(hay)) {
-        return {
-          matched: true,
-          ruleKey: rule.key,
-          label: rule.label,
-          required: rule.required || [],
-          anyOf: rule.anyOf || [],
-          exclude: rule.exclude || [],
-          axis: rule.axis || null,
-          reportMatch: rule.reportMatch || null,
-          reportExclude: rule.reportExclude || null,
-          requireAcute: rule.requireAcute || null,
-        };
-      }
-    }
-  }
-
-  return { matched: false, reason: "No clean PTB-XL SCP statement match for lesson finding", matchSource: "fallback" };
+function ruleFinding(key) {
+  const r = RULE_BY_KEY.get(key);
+  if (!r) return null;
+  return {
+    key: r.key,
+    label: r.label,
+    fam: key,
+    required: [...(r.required || [])],
+    anyOf: [...(r.anyOf || [])],
+    exclude: [...(r.exclude || [])],
+    axis: r.axis || null,
+    reportMatch: r.reportMatch || null,
+    reportExclude: r.reportExclude || null,
+    requireAcute: r.requireAcute || null,
+  };
 }
 
-function hasScp(rec, code, scpMeta) {
+function ruleRe(key) {
+  const r = RULE_BY_KEY.get(key);
+  return r ? r.re : null;
+}
+
+function isAcuteFor(text, phraseRe) {
+  if (!/\b(?:acute|stemi|st[- ]elevation|evolving)\b/i.test(text)) return false;
+  const m = text.match(phraseRe);
+  if (!m || m.index === undefined) return true;
+  const before = text.slice(Math.max(0, m.index - 40), m.index);
+  return !/\b(?:previous|prior|old)\b/i.test(before);
+}
+
+function extractTerritoryFindings(text, add) {
+  const addT = (fam, key) => {
+    const f = ruleFinding(key);
+    if (f) { f.fam = "terr:" + fam; add(f); }
+  };
+  let coveredInferior = false;
+  let coveredPosterior = false;
+  let coveredLateral = false;
+  let coveredAnterior = false;
+  if (ruleRe("iplmi") && ruleRe("iplmi").test(text)) {
+    addT("inferoposterolateral", "iplmi");
+    coveredInferior = true; coveredPosterior = true; coveredLateral = true;
+  } else {
+    if (ruleRe("ipmi") && ruleRe("ipmi").test(text)) {
+      addT("inferoposterior", "ipmi");
+      coveredInferior = true; coveredPosterior = true;
+    }
+    if (/\binfero[- ]?lateral\b/i.test(text)) {
+      addT("inferolateral", isAcuteFor(text, /\binfero[- ]?lateral\b/i) ? "ilmi-acute" : "ilmi");
+      coveredInferior = true; coveredLateral = true;
+    }
+    if (!coveredPosterior && ruleRe("pmi") && ruleRe("pmi").test(text)) {
+      addT("posterior", "pmi");
+      coveredPosterior = true;
+    }
+    if (!coveredInferior && ruleRe("imi") && ruleRe("imi").test(text)) {
+      addT("inferior", isAcuteFor(text, /\binferior\b/i) ? "imi-acute" : "imi");
+      coveredInferior = true;
+    }
+  }
+  if (/\bantero[- ]?lateral\b/i.test(text)) {
+    addT("anterolateral", isAcuteFor(text, /\bantero[- ]?lateral\b/i) ? "almi-acute" : "almi");
+    coveredAnterior = true; coveredLateral = true;
+  }
+  if (/\bantero[- ]?septal\b/i.test(text)) {
+    addT("anteroseptal", isAcuteFor(text, /\bantero[- ]?septal\b/i) ? "asmi-acute" : "asmi");
+    coveredAnterior = true;
+  } else if (!coveredAnterior && ruleRe("ami") && ruleRe("ami").test(text)) {
+    addT("anterior", isAcuteFor(text, /\banterior\b/i) ? "ami-acute" : "ami");
+    coveredAnterior = true;
+  }
+  if (!coveredLateral && ruleRe("lmi") && ruleRe("lmi").test(text)) {
+    addT("lateral", isAcuteFor(text, /\blateral\b/i) ? "lmi-acute" : "lmi");
+  }
+  if (ruleRe("lv-aneurysm") && ruleRe("lv-aneurysm").test(text)) addT("lv-aneurysm", "lv-aneurysm");
+  if (ruleRe("lmca-avr") && ruleRe("lmca-avr").test(text)) addT("left-main", "lmca-avr");
+}
+
+// Criteria or tag items that do not assert a finding of the shown ECG: exclusion lists,
+// comparisons and differentials, alternative patterns, definitional prose, optional or
+// trigger mentions, and superlative marker statements. Such items are skipped for both
+// finding extraction and the unmatchable scan. Titles are never skipped.
+const ASSERTION_SKIP_RE = /\b(?:no\s+other\s+cause|diagnosis\s+of\s+exclusion|alternatively|differential|distinguish\w*|differentiation|versus|vs\.?|rather\s+than|instead\s+of|marker\s+of|most\s+specific|syndrome\s*=|defined\s+as|may\s+precede|may\s+also|may\s+be\s+present|can\s+also\s+be\s+seen|trigger\w*)/i;
+export function isSkippedAssertion(text) {
+  return !!text && ASSERTION_SKIP_RE.test(String(text));
+}
+
+function extractFindingsFromScope(text, kind) {
+  const out = [];
+  const seen = new Set();
+  const add = (f) => {
+    if (!f || seen.has(f.key)) return;
+    seen.add(f.key);
+    out.push(f);
+  };
+  const addKey = (key) => add(ruleFinding(key));
+  const testRule = (key) => {
+    const re = ruleRe(key);
+    return !!re && re.test(text);
+  };
+  if (!text) return out;
+  extractTerritoryFindings(text, add);
+  // Composite conduction blocks (their required codes already include the components).
+  if (testRule("trifascicular")) addKey("trifascicular");
+  if (testRule("bifascicular")) addKey("bifascicular");
+  if (testRule("crbbb-lpfb")) addKey("crbbb-lpfb");
+  if (/\bbiatrial\b/i.test(text) || (/\bleft\s+atrial\b/i.test(text) && /\bright\s+atrial\b/i.test(text))) addKey("biatrial");
+  if (/\bbiventricular\s+hypertrophy\b/i.test(text)) addKey("biventricular");
+  // AV blocks. First-degree requires an explicit assertion; a bare "PR interval" mention
+  // in criteria is measurement context, not a finding.
+  if (testRule("3avb")) addKey("3avb");
+  if (testRule("2avb-wenckebach")) addKey("2avb-wenckebach");
+  else if (testRule("2avb-fixed")) addKey("2avb-fixed");
+  if (/\b(?:first[- ]degree\s+(?:av|heart)\s+block|1st[- ]degree|prolonged\s+pr)\b/i.test(text)) addKey("1avb");
+  // Bundle branch and fascicular blocks. Simile morphology ("LBBB-like QRS" of a paced
+  // beat) describes a waveform resemblance, not a bundle branch block finding.
+  const bbbText = text
+    .replace(/\b(?:incomplete\s+)?(?:lbbb|rbbb)\s*-like\b/gi, " ")
+    .replace(/\bleft\s*-\s*bundle\s*-\s*branch\s*-\s*block\s*-like\b/gi, " ")
+    .replace(/\bright\s*-\s*bundle\s*-\s*branch\s*-\s*block\s*-like\b/gi, " ")
+    .replace(/-like\b/gi, " ");
+  const testBbb = (key) => {
+    const re = ruleRe(key);
+    return !!re && re.test(bbbText);
+  };
+  if (testRule("wpw")) addKey("wpw");
+  if (/\bincomplete\s+(?:rbbb|right\s+bundle\s+branch\s+block)\b/i.test(bbbText)) addKey("irbbb");
+  else if (testBbb("crbbb")) addKey("crbbb");
+  if (/\bincomplete\s+(?:lbbb|left\s+bundle\s+branch\s+block)\b/i.test(bbbText)) addKey("ilbbb");
+  else if (testBbb("clbbb")) addKey("clbbb");
+  if (testRule("lafb")) addKey("lafb");
+  if (testRule("lpfb")) addKey("lpfb");
+  if (testRule("ivcd")) addKey("ivcd");
+  // Rhythms. A bare "AF" abbreviation only counts in a title; in criteria it is ambiguous.
+  if (testRule("afib-rvr")) { const f = ruleFinding("afib-rvr"); if (f) { f.fam = "rhythm:af"; add(f); } }
+  else if (kind === "title" ? testRule("afib") : /\b(?:atrial\s+fibrillation|\bafib\b)\b/i.test(text)) {
+    const f = ruleFinding("afib"); if (f) { f.fam = "rhythm:af"; add(f); }
+  }
+  if (kind === "title" || kind === "tags" ? /\b(?:atrial\s+)?flutter\b/i.test(text) : testRule("aflt")) addKey("aflt");
+  if (testRule("svt")) addKey("svt");
+  if (testRule("pvc-bigeminy")) addKey("pvc-bigeminy");
+  else if (testRule("pvc-trigeminy")) addKey("pvc-trigeminy");
+  else if (testRule("pvc")) addKey("pvc");
+  if (testRule("pac")) addKey("pac");
+  if (testRule("sarrh")) addKey("sarrh");
+  if (testRule("sbrad")) addKey("sbrad");
+  if (testRule("stach")) addKey("stach");
+  // Hypertrophy, enlargement, voltage and axis.
+  if (testRule("lvh-strain")) addKey("lvh-strain");
+  if (testRule("lvh")) addKey("lvh");
+  if (testRule("rvh")) addKey("rvh");
+  if (testRule("lae")) addKey("lae");
+  if (testRule("rae")) addKey("rae");
+  if (testRule("lvolt")) addKey("lvolt");
+  if (testRule("lad")) addKey("lad");
+  if (testRule("rad")) addKey("rad");
+  // QT, digoxin and pacing. QT requires an explicit prolongation assertion.
+  if (/\b(?:long\s+qt|qt\s+prolongation|prolonged\s+qt)\b/i.test(text)) addKey("lngqt");
+  if (testRule("dig")) addKey("dig");
+  if (testRule("pace")) addKey("pace");
+  if (/\b(?:pathologic(?:al)?\s+q(?:\s+waves?)?|old\s+mi)\b/i.test(text)) addKey("old-mi-qwave");
+  // Ischaemia. Bare ST-T phrases in criteria are often descriptive detail of another
+  // finding (for example LVH strain), so explicit ST depression / T inversion phrases
+  // only assert an ischaemia finding in a title or tag; NSTEMI asserts it anywhere.
+  const sttSubject = kind === "title" || kind === "tags";
+  if (/\bnstemi\b/i.test(text) || /\bsubendocardial\s+isch[ae]mia\b/i.test(text)) addKey("nstemi-ischaemia");
+  else if (sttSubject && (/\bst\s+depression\b/i.test(text) || /\bt[- ]wave\s+inversions?\b/i.test(text) || /\binverted\s+t\b/i.test(text) || /\bmyocardial\s+isch[ae]mia\b/i.test(text) || /\bisch[ae]mic\b/i.test(text))) addKey("nstemi-ischaemia");
+  // Normal findings are tentative here and pruned when any other finding survives.
+  if (/\b(?:normal\s+sinus\s+rhythm|normal\s+12[- ]lead\s+ecg|normal\s+ecg|within\s+(?:the\s+)?normal\s+limits)\b/i.test(text)) addKey("nsr");
+  if (testRule("axis")) addKey("axis");
+  return out;
+}
+
+function mergeStrictFindings(lists) {
+  const byFam = new Map();
+  for (const list of lists) {
+    for (const f of list) {
+      const fam = f.fam || f.key;
+      const prev = byFam.get(fam);
+      if (!prev) { byFam.set(fam, f); continue; }
+      const preferNew = (f.key.endsWith("-acute") && !prev.key.endsWith("-acute")) ||
+        (f.key === "afib-rvr" && prev.key === "afib");
+      if (preferNew) byFam.set(fam, f);
+    }
+  }
+  let findings = [...byFam.values()];
+  const keys = new Set(findings.map((f) => f.key));
+  const hasAbnormal = findings.some((f) => f.key !== "nsr" && f.key !== "axis");
+  if (hasAbnormal) findings = findings.filter((f) => f.key !== "nsr" && f.key !== "axis");
+  // Axis deviation already implied by an asserted fascicular block finding.
+  if (keys.has("lafb") || keys.has("bifascicular") || keys.has("trifascicular")) findings = findings.filter((f) => f.key !== "lad");
+  if (keys.has("lpfb") || keys.has("crbbb-lpfb")) findings = findings.filter((f) => f.key !== "rad");
+  return findings;
+}
+
+export function extractLessonFindings(lesson) {
+  const txt = lessonSearchText(lesson);
+  const criteria = Array.isArray(lesson && lesson.diagnosticCriteria) ? lesson.diagnosticCriteria : [];
+  const tagItems = Array.isArray(lesson && lesson.ecgFindingTags) ? lesson.ecgFindingTags : [];
+  // Tags feed finding extraction but not the unmatchable scan: tags are index terms and
+  // may name associated phenomena or triggers (for example torsades risk in a long QT
+  // lesson) that are not findings of the shown ECG. Criteria items feed both, minus
+  // the non-assertion items filtered by isSkippedAssertion.
+  const scopes = [
+    { text: txt.title, kind: "title", scanUnmatchable: true },
+    ...criteria
+      .map((c) => ({ text: String(c || ""), kind: "criteria", scanUnmatchable: true }))
+      .filter((s) => s.text && !isSkippedAssertion(s.text)),
+    ...tagItems
+      .map((c) => ({ text: String(c || ""), kind: "tags", scanUnmatchable: false }))
+      .filter((s) => s.text && !isSkippedAssertion(s.text)),
+  ];
+  // Tags are a fallback scope only: when title and criteria already assert findings,
+  // tag index terms (associated rhythms, risks, differentials) must not add findings.
+  const primaryScopes = scopes.filter((s) => s.kind !== "tags");
+  const tagScopes = scopes.filter((s) => s.kind === "tags");
+  let findings = mergeStrictFindings(primaryScopes.map((s) => extractFindingsFromScope(s.text, s.kind)));
+  let matchSource = "strict-primary";
+  if (!findings.length && tagScopes.length) {
+    findings = mergeStrictFindings(tagScopes.map((s) => extractFindingsFromScope(s.text, s.kind)));
+    matchSource = "strict-tags";
+  }
+  if (!findings.length && txt.full && txt.full !== txt.primary) {
+    findings = mergeStrictFindings([extractFindingsFromScope(txt.full, "overview")]);
+    matchSource = "strict-full";
+  }
+  return { findings, matchSource, scopes, full: txt.full };
+}
+
+function buildStrictRule(findings, matchSource) {
+  const required = new Set();
+  const anyOfGroups = [];
+  const requireAcuteGroups = [];
+  const axisGroups = [];
+  const reportMatches = [];
+  const reportExcludes = [];
+  const excludeSet = new Set();
+  for (const f of findings) {
+    for (const c of f.required || []) required.add(c);
+    if (f.anyOf && f.anyOf.length) anyOfGroups.push([...f.anyOf]);
+    if (f.requireAcute && f.requireAcute.length) requireAcuteGroups.push([...f.requireAcute]);
+    if (f.axis && f.axis.length) axisGroups.push([...f.axis]);
+    if (f.reportMatch) reportMatches.push(f.reportMatch);
+    if (f.reportExclude) reportExcludes.push(f.reportExclude);
+    for (const c of f.exclude || []) excludeSet.add(c);
+  }
+  const wanted = new Set([
+    ...required,
+    ...anyOfGroups.flat(),
+    ...requireAcuteGroups.flat(),
+  ]);
+  // Lesson territories come only from territory findings. Generic any-of groups
+  // (for example the ischaemia or old-MI-Q-wave rules) list acceptable codes across
+  // territories and must not widen the asserted territory set.
+  const lessonTerritories = new Set();
+  for (const f of findings) {
+    if (!(f.fam || "").startsWith("terr:")) continue;
+    for (const c of [...(f.required || []), ...(f.anyOf || []), ...(f.requireAcute || [])]) {
+      const g = CODE_TO_TERRITORY[c];
+      if (g) lessonTerritories.add(g);
+    }
+  }
+  let lessonRhythmFamily = null;
+  const keys = findings.map((f) => f.key);
+  if (keys.some((k) => k === "afib" || k === "afib-rvr")) lessonRhythmFamily = "AF";
+  else if (keys.includes("aflt")) lessonRhythmFamily = "AFLT";
+  else if (keys.includes("svt")) lessonRhythmFamily = "SVT";
+  else if (keys.includes("pace")) lessonRhythmFamily = "PACE";
+  else if (keys.some((k) => ["sbrad", "stach", "sarrh", "nsr"].includes(k))) lessonRhythmFamily = "SINUS";
+  const abnormal = findings.length > 0 && findings.some((f) => f.key !== "nsr" && f.key !== "axis");
+  return {
+    matched: true,
+    ruleKey: findings.map((f) => f.key).join("+"),
+    label: findings.map((f) => f.label).join(" + "),
+    findings: findings.map((f) => ({ key: f.key, label: f.label, required: [...(f.required || [])], anyOf: [...(f.anyOf || [])] })),
+    required: [...required],
+    anyOf: [...new Set(anyOfGroups.flat())],
+    anyOfGroups,
+    exclude: [...excludeSet].filter((c) => !wanted.has(c)),
+    axis: axisGroups[0] || null,
+    axisGroups,
+    reportMatch: reportMatches[0] || null,
+    reportMatches,
+    reportExclude: reportExcludes[0] || null,
+    reportExcludes,
+    requireAcute: requireAcuteGroups[0] || null,
+    requireAcuteGroups,
+    abnormal,
+    lessonTerritories: [...lessonTerritories],
+    lessonRhythmFamily,
+    matchSource,
+  };
+}
+
+// Map one lesson to an SCP rule, or { matched: false, reason } if no clean PTB-XL match exists.
+export function mapLessonToScp(lesson) {
+  const extracted = extractLessonFindings(lesson);
+  // 1. Any finding with no SCP equivalent (title, criteria or tags) blocks an image.
+  // Differentials, pearls, pitfalls and quiz text are not diagnosis fields and are
+  // deliberately not scanned.
+  for (const scope of extracted.scopes) {
+    if (!scope.scanUnmatchable) continue;
+    for (const u of UNMATCHABLE_RULES) {
+      if (scope.text && u.re.test(scope.text)) {
+        return { matched: false, reason: u.reason, matchSource: "strict-" + scope.kind, findings: [] };
+      }
+    }
+  }
+  if (!extracted.findings.length && extracted.matchSource === "strict-full") {
+    for (const u of UNMATCHABLE_RULES) {
+      if (u.re.test(extracted.full)) {
+        return { matched: false, reason: u.reason, matchSource: "strict-full", findings: [] };
+      }
+    }
+  }
+  if (!extracted.findings.length) {
+    return { matched: false, reason: "No clean PTB-XL SCP statement match for lesson finding", matchSource: "fallback", findings: [] };
+  }
+  return buildStrictRule(extracted.findings, extracted.matchSource);
+}
+
+export function strictContradictions(rec, rule, scpMeta) {
+  const reasons = [];
+  if (!rule || !rule.matched) return ["lesson has no strict PTB-XL rule"];
+  if (rule.abnormal && hasScp(rec, "NORM", scpMeta)) {
+    reasons.push("NORM contradicts an abnormal lesson");
+  }
+  const wanted = new Set([
+    ...(rule.required || []),
+    ...(rule.anyOfGroups || []).flat(),
+    ...(rule.requireAcuteGroups || []).flat(),
+    ...(rule.anyOf || []),
+    ...(rule.requireAcute || []),
+  ]);
+  if ("SR" in rec.scp && [...wanted].some((c) => NONSINUS_CODES.has(c))) {
+    reasons.push("SR contradicts a non-sinus rhythm, AV-block or paced lesson");
+  }
+  if (rule.lessonRhythmFamily) {
+    const rhythmCodes = scpMeta && Object.keys(scpMeta).length
+      ? Object.values(scpMeta).filter((m) => m.rhythm).map((m) => m.code)
+      : RHYTHM_CODES_FALLBACK;
+    for (const rc of rhythmCodes) {
+      if (rc === "SR" || !(rc in rec.scp)) continue;
+      let fam = null;
+      if (SINUS_CODES.has(rc)) fam = "SINUS";
+      else if (rc === "AFIB") fam = "AF";
+      else if (rc === "AFLT") fam = "AFLT";
+      else if (rc === "PSVT" || rc === "SVTAC") fam = "SVT";
+      else if (rc === "PACE") fam = "PACE";
+      if (fam && fam !== rule.lessonRhythmFamily) {
+        reasons.push(rc + " rhythm contradicts the lesson rhythm");
+      }
+    }
+  }
+  if (rule.lessonTerritories && rule.lessonTerritories.length) {
+    for (const code of Object.keys(rec.scp)) {
+      const group = CODE_TO_TERRITORY[code];
+      if (!group || rule.lessonTerritories.includes(group)) continue;
+      if (!hasScp(rec, code, scpMeta)) continue;
+      reasons.push("extra infarct territory " + code + " contradicts the lesson territory");
+    }
+  }
+  return reasons;
+}
+
+export function countExtraCodes(rec, rule, scpMeta) {
+  const wanted = new Set([
+    ...(rule.required || []),
+    ...(rule.anyOfGroups || []).flat(),
+    ...(rule.requireAcuteGroups || []).flat(),
+    ...(rule.anyOf || []),
+    ...(rule.requireAcute || []),
+  ]);
+  let n = 0;
+  for (const code of Object.keys(rec.scp)) {
+    if (wanted.has(code) || code === "SR") continue;
+    const meta = scpMeta && scpMeta[code];
+    let asserted;
+    if (meta) {
+      if (meta.rhythm) asserted = true;
+      else asserted = rec.scp[code] >= 50;
+    } else {
+      asserted = rec.scp[code] >= 50 || RHYTHM_CODES_FALLBACK.includes(code);
+    }
+    if (asserted) n++;
+  }
+  return n;
+}
+
+export function hasScp(rec, code, scpMeta) {
   if (!(code in rec.scp)) return false;
   const val = rec.scp[code];
   const meta = scpMeta && scpMeta[code];
@@ -714,23 +1063,41 @@ function hasScp(rec, code, scpMeta) {
 
 export function recordMatchesRule(rec, rule, scpMeta) {
   if (!rule || !rule.matched) return false;
+  if (strictContradictions(rec, rule, scpMeta).length) return false;
   for (const ex of rule.exclude || []) {
     if (ex in rec.scp) return false;
   }
   for (const req of rule.required || []) {
     if (!hasScp(rec, req, scpMeta)) return false;
   }
-  if (rule.anyOf && rule.anyOf.length) {
+  if (rule.anyOfGroups && rule.anyOfGroups.length) {
+    for (const group of rule.anyOfGroups) {
+      if (!group.some((c) => hasScp(rec, c, scpMeta))) return false;
+    }
+  } else if (rule.anyOf && rule.anyOf.length) {
     if (!rule.anyOf.some((c) => hasScp(rec, c, scpMeta))) return false;
   }
-  if (rule.requireAcute) {
-    const hasAcuteCode = rule.requireAcute.some((c) => hasScp(rec, c, scpMeta));
+  const acuteGroups = rule.requireAcuteGroups && rule.requireAcuteGroups.length
+    ? rule.requireAcuteGroups
+    : (rule.requireAcute ? [rule.requireAcute] : []);
+  for (const group of acuteGroups) {
+    const hasAcuteCode = group.some((c) => hasScp(rec, c, scpMeta));
     const hasAcuteStage = rec.infarction_stadium1 === "Stadium I" || rec.infarction_stadium1 === "Stadium I-II";
     if (!hasAcuteCode && !hasAcuteStage) return false;
   }
-  if (rule.axis && !rule.axis.includes(rec.heart_axis)) return false;
-  if (rule.reportMatch && !rule.reportMatch.test(rec.report)) return false;
-  if (rule.reportExclude && rule.reportExclude.test(rec.report)) return false;
+  if (rule.axisGroups && rule.axisGroups.length) {
+    for (const group of rule.axisGroups) {
+      if (!group.includes(rec.heart_axis)) return false;
+    }
+  } else if (rule.axis && !rule.axis.includes(rec.heart_axis)) return false;
+  const reportMatches = rule.reportMatches && rule.reportMatches.length ? rule.reportMatches : (rule.reportMatch ? [rule.reportMatch] : []);
+  for (const re of reportMatches) {
+    if (!re.test(rec.report || "")) return false;
+  }
+  const reportExcludes = rule.reportExcludes && rule.reportExcludes.length ? rule.reportExcludes : (rule.reportExclude ? [rule.reportExclude] : []);
+  for (const re of reportExcludes) {
+    if (re.test(rec.report || "")) return false;
+  }
   return true;
 }
 
@@ -744,7 +1111,13 @@ export function scoreRecord(rec, rule) {
     if (!rec.burst_noise) s += 10;
     if (!rec.electrodes_problems) s += 20;
   }
-  const wanted = new Set([...(rule.required || []), ...(rule.anyOf || []), ...(rule.requireAcute || [])]);
+  const wanted = new Set([
+    ...(rule.required || []),
+    ...(rule.anyOf || []),
+    ...(rule.anyOfGroups || []).flat(),
+    ...(rule.requireAcute || []),
+    ...(rule.requireAcuteGroups || []).flat(),
+  ]);
   for (const c of wanted) {
     if (rec.scp[c] === 100) s += 15;
     else if (c in rec.scp) s += 8;
@@ -768,6 +1141,10 @@ export function selectPtbxlRecord(rule, records, scpMeta, usageCountMap) {
   const candidates = records.filter((r) => recordMatchesRule(r, rule, scpMeta));
   if (!candidates.length) return null;
   candidates.sort((a, b) => {
+    // Prefer the record with the fewest extra asserted codes beyond the lesson findings.
+    const ea = countExtraCodes(a, rule, scpMeta);
+    const eb = countExtraCodes(b, rule, scpMeta);
+    if (ea !== eb) return ea - eb;
     const sa = scoreRecord(a, rule);
     const sb = scoreRecord(b, rule);
     const ua = (usageCountMap && usageCountMap.get(a.ecg_id)) || 0;

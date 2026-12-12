@@ -6,6 +6,10 @@
  *    tools/render-ptbxl-ecg.py and writes assets/kardiox-learn-v2/credits.json.
  * 4. Updates kardiox-content.js and kardiox-content-pack.js with cleared v2 image paths and attribution,
  *    leaving unmatched lessons as ecgImage: "", ecgImagePending: true.
+ * 5. Writes docs/kardiox-ptbxl-matches.csv, one row per lesson: the asserted findings, the
+ *    assigned PTB-XL record and its SCP codes when the strict rule is satisfied, else the reason.
+ *    Mapping is strict (see tools/kardiox-ptbxl-map.mjs): every asserted finding must map to
+ *    an SCP code in the record and the record must not contradict the lesson.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -18,7 +22,13 @@ import {
   loadPtbxlDatabase,
   mapLessonToScp,
   selectPtbxlRecord,
+  countExtraCodes,
 } from "./kardiox-ptbxl-map.mjs";
+
+function csvField(value) {
+  const s = String(value === undefined || value === null ? "" : value);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
 
 const execFileAsync = promisify(execFile);
 const ROOT = path.join(import.meta.dirname, "..");
@@ -90,6 +100,7 @@ async function main() {
   const renderJobs = new Map(); // filename -> job
   const creditsMap = new Map(); // filename -> credit entry
   const unmatchedList = [];
+  const csvRows = [];
   const uniqueRecords = new Set();
 
   for (const entry of legacy.lessons) {
@@ -109,14 +120,33 @@ async function main() {
       delete lesson.ecgImageCredit;
       delete lesson.ptbxlId;
       delete lesson.ptbxlScp;
+      const reason = mapping.matched
+        ? "No PTB-XL record satisfies every lesson finding without contradiction"
+        : mapping.reason;
       unmatchedList.push({
         id: lesson.id,
         title: lesson.title,
         category: lesson.category,
-        reason: mapping.matched ? "No clean PTB-XL record met rule filters" : mapping.reason,
+        reason,
+      });
+      csvRows.push({
+        lessonId: lesson.id,
+        lessonFindings: mapping.matched ? mapping.label : mapping.reason,
+        record: "",
+        recordScpCodes: "",
+        matched: "no",
+        reason,
       });
       continue;
     }
+    csvRows.push({
+      lessonId: lesson.id,
+      lessonFindings: mapping.label,
+      record: String(rec.ecg_id),
+      recordScpCodes: Object.entries(rec.scp).map(([c, v]) => c + "=" + v).join("; "),
+      matched: "yes",
+      reason: "Strict rule satisfied (" + mapping.ruleKey + "); " + countExtraCodes(rec, mapping, scpMeta) + " extra asserted code(s)",
+    });
 
     const file = `ptbxl-${rec.ecg_id}-${entry.width}x${entry.height}.webp`;
     uniqueRecords.add(rec.filename_lr);
@@ -137,6 +167,9 @@ async function main() {
         record: rec.filename_lr,
         scpCodes: rec.scp,
         scpDescriptions: scpCodes.map((c) => (scpMeta[c] ? scpMeta[c].description : c)),
+        heartAxis: rec.heart_axis || "",
+        infarctionStadium1: rec.infarction_stadium1 || "",
+        report: rec.report || "",
         ruleKey: mapping.ruleKey,
         credit: PTBXL_CREDIT,
         licence: PTBXL_LICENCE,
@@ -154,6 +187,21 @@ async function main() {
     lesson.ecgImageCredit = PTBXL_CREDIT;
     lesson.ptbxlId = rec.ecg_id;
     lesson.ptbxlScp = Object.keys(rec.scp);
+  }
+
+  // Lessons outside the legacy atlas list never had images; report them as unmatched
+  // so the CSV covers every content lesson.
+  const legacyIds = new Set(legacy.lessons.map((e) => e.id));
+  for (const lesson of [...basePack.arr, ...extraPack.arr]) {
+    if (legacyIds.has(lesson.id)) continue;
+    csvRows.push({
+      lessonId: lesson.id,
+      lessonFindings: lesson.title || "",
+      record: "",
+      recordScpCodes: "",
+      matched: "no",
+      reason: "No PTB-XL image assigned (lesson not in legacy atlas)",
+    });
   }
 
   await downloadRecordFiles(uniqueRecords);
@@ -198,6 +246,14 @@ async function main() {
   );
 
   fs.writeFileSync("/tmp/ptbxl_unmatched_summary.json", JSON.stringify(unmatchedList, null, 2));
+
+  const csvHeader = "lessonId,lessonFindings,record,recordScpCodes,matched,reason";
+  const csvBody = csvRows
+    .map((r) => [r.lessonId, r.lessonFindings, r.record, r.recordScpCodes, r.matched, r.reason].map(csvField).join(","))
+    .join("\n");
+  const csvPath = path.join(ROOT, "docs", "kardiox-ptbxl-matches.csv");
+  fs.mkdirSync(path.dirname(csvPath), { recursive: true });
+  fs.writeFileSync(csvPath, csvHeader + "\n" + csvBody + "\n");
 
   console.log(JSON.stringify({
     totalLegacyLessons: legacy.lessons.length,

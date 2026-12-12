@@ -2,7 +2,8 @@
  *   - Matched lessons (e.g. stemi-anterior-01, wpw-01) load real PTB-XL WebPs from /assets/kardiox-learn-v2/
  *     with naturalWidth > 0 and PTB-XL CC BY 4.0 attribution caption on lesson and quiz screens
  *   - Unmatched lessons (e.g. brugada-01) still display "ECG image being redrawn"
- *   - PrepNucleus ECG Atlas renders 714 v2 WebPs + 427 pending notices with zero legacy /assets/kardiox-learn/
+ *   - PrepNucleus ECG Atlas renders 457 v2 WebPs + 684 pending notices with zero legacy /assets/kardiox-learn/
+ *     (strict follow-up counts; the two lead-review partial-match lessons show "being redrawn")
  *   - Image Library Cardiology system loads cleared PTB-XL ECG library items
  *   - Zero network requests to /assets/kardiox-learn/ and zero uncaught JS exceptions
  * USAGE: node test/run-licecg-phase2-ui.mjs */
@@ -109,7 +110,12 @@ try {
   ok(await until(`var s=document.getElementById("kxScroll"); return !!(s && /ECG image being redrawn/.test(s.textContent));`, 10000),
     "unmatched lesson (brugada-01) displays 'ECG image being redrawn'");
 
-  // 4. PrepNucleus ECG Atlas renders 714 v2 WebPs + 427 pending notices
+  // 3b. Strict follow-up: the lead-review partial-match lesson now shows "being redrawn"
+  await ev(`SMD_KARDIOX_ROUTER.openLesson("tb-ecg-ecg-inferior-wall-m-i-with-third-degree-av-block"); return 1;`);
+  ok(await until(`var s=document.getElementById("kxScroll"); return !!(s && /ECG image being redrawn/.test(s.textContent));`, 10000),
+    "strict-dropped lesson (inferior MI with third-degree AV block) displays 'ECG image being redrawn'");
+
+  // 4. PrepNucleus ECG Atlas renders 457 v2 WebPs + 684 pending notices
   await ev(`KARDIOX.close(); return 1;`);
   await sleep(200);
   await ev(`PREP.open({ subject: "ss-cardiology" }); return 1;`);
@@ -125,7 +131,7 @@ try {
     var ptbCaps = [].filter.call(document.querySelectorAll(".pn-il-fig figcaption"), function(c){ return /PTB-XL.*CC BY 4\\.0/.test(c.textContent); }).length;
     return JSON.stringify({ cards: cards, pending: pending, v2Imgs: v2Imgs, ptbCaps: ptbCaps });
   `));
-  ok(pnState.cards === 1141 && pnState.v2Imgs === 714 && pnState.pending === 427 && pnState.ptbCaps === 714,
+  ok(pnState.cards === 1141 && pnState.v2Imgs === 457 && pnState.pending === 684 && pnState.ptbCaps === 457,
     `PrepNucleus ECG atlas shows ${pnState.v2Imgs} v2 WebPs with PTB-XL credit and ${pnState.pending} pending notices`);
 
   // 5. Image Library cardiology loads cleared PTB-XL ECGs
