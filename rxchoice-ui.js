@@ -129,7 +129,12 @@
       ".rxc-ibtn:hover{background:#e5e5ea}" +
       ".rxc-icard.sel .rxc-ibtn{background:#0071e3;color:#fff;font-weight:600;border-color:transparent;box-shadow:0 1px 3px rgba(0,113,227,.25)}" +
       ".rxc-icard.rec:not(.sel) .rxc-ibtn{background:rgba(0,113,227,.08);color:#0071e3;border-color:transparent}" +
-      ".rxc-inote{font:400 11px/1.4 -apple-system,BlinkMacSystemFont,system-ui;color:#636366;background:#f2f2f7;padding:6px 9px;border-radius:8px;margin-top:4px}";
+      ".rxc-inote{font:400 11px/1.4 -apple-system,BlinkMacSystemFont,system-ui;color:#636366;background:#f2f2f7;padding:6px 9px;border-radius:8px;margin-top:4px}" +
+      ".rxc-str-btns{display:flex;flex-direction:column;gap:6px;margin-top:6px}" +
+      ".rxc-str-btn{min-height:44px;border:1px solid rgba(0,113,227,.35);background:#fafcff;color:#1d1d1f;border-radius:10px;padding:8px 12px;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}" +
+      ".rxc-str-btn:focus-visible{outline:2px solid #0071e3;outline-offset:2px}" +
+      ".rxc-str-lab{font:600 12.5px -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui}" +
+      ".rxc-str-sub{font:400 11px -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui;color:#86868b;white-space:nowrap}";
     document.head.appendChild(s);
   }
 
@@ -370,8 +375,12 @@
     }).catch(function () { return []; });
   }
 
-  /* Resolve a single prescription line (drug, brand, dose, freq, duration) into its 4-way choices. */
-  function resolveLine(line) {
+  /* Resolve a single prescription line (drug, brand, dose, freq, duration) into its 4-way choices.
+   * opts.strengthKey is a strength the doctor tapped in the picker for this line (the core returns
+   * needsStrength plus strengthGroups when the prescribed strength is not explicit, and the host
+   * re-resolves with the tapped key). Without it, an unstated strength is never guessed. */
+  function resolveLine(line, opts) {
+    var strengthKey = (opts && opts.strengthKey) || null;
     if (!available()) return Promise.resolve(null);
     var brand = String((line && line.brand) || "").trim();
     var drug = String((line && line.drug) || "").trim();
@@ -401,7 +410,7 @@
           freq: rxLine.freq,
           duration: rxLine.duration
         };
-        return CORE().choose(rx, cands);
+        return CORE().choose(rx, cands, { strengthKey: strengthKey });
       }).catch(function () {
         return {
           prescribed: { category: "prescribed", label: "Original Choice", brand: drug, manufacturer: "Generic Prescribed", composition: drug, courseCost: null, mrp: null },
@@ -440,7 +449,7 @@
               freq: rxLine.freq,
               duration: rxLine.duration
             };
-            return CORE().choose(rx, cands);
+            return CORE().choose(rx, cands, { strengthKey: strengthKey });
           });
         }
         return {
@@ -453,7 +462,7 @@
         var rx = {};
         for (var k in rec) if (Object.prototype.hasOwnProperty.call(rec, k)) rx[k] = rec[k];
         rx.dose = rxLine.dose; rx.freq = rxLine.freq; rx.duration = rxLine.duration;
-        return CORE().choose(rx, cands);
+        return CORE().choose(rx, cands, { strengthKey: strengthKey });
       });
     }).catch(function () {
       return {
@@ -463,8 +472,41 @@
     });
   }
 
+  /* One strength line for a card, provenance kept in the words. A picker-tapped strength says so,
+   * because the doctor, not the record, established it. */
+  function strengthLine(opt) {
+    if (!opt || !opt.strengthKey) return "";
+    var t = "Strength: " + (opt.strengthLabel || opt.strengthKey);
+    if (opt.strengthProvenance === "doctor") t += " · picked by you";
+    return t;
+  }
+
+  /* The strength picker: one 44px button per strength the alternatives establish themselves.
+   * Tapping one re-resolves the line at that strength; nothing is auto-picked and no brand
+   * changes on this tap. With no groups (no product states a strength) there is nothing honest
+   * to offer, so the note says so and the prescription stands. */
+  function strengthPickerHTML(result, tokenFor) {
+    var groups = (result && result.strengthGroups) || [];
+    var brandName = (result && result.prescribed && result.prescribed.brand) || "this brand";
+    var h = '<div class="rxc-inote">The strength of ' + esc(brandName) + " is not stated. " +
+      (groups.length
+        ? "Tap the strength you prescribed to compare products at that strength."
+        : "No product states a strength for this combination in the Drug Database, so no alternatives can be compared. Your prescription is unchanged.") +
+      "</div>";
+    if (!groups.length) return h;
+    h += '<div class="rxc-str-btns" role="group" aria-label="Choose a strength">';
+    groups.forEach(function (g, gi) {
+      var sub = g.count + (g.count === 1 ? " product" : " products");
+      if (F("smd_rxchoice_price") && g.minCourseCost != null) sub += " · from " + inr(g.minCourseCost) + " for this course";
+      h += '<button type="button" class="rxc-str-btn" data-rxc-strength="' + esc(tokenFor(g.key, gi)) + '">' +
+        '<span class="rxc-str-lab">' + esc(g.label) + '</span><span class="rxc-str-sub">' + esc(sub) + "</span></button>";
+    });
+    h += "</div>";
+    return h;
+  }
+
   /* Render the compact 4-way choice tray directly under an .rx-line on the prescription pad. */
-  function renderInlineTray(container, result, currentBrand, onSelect) {
+  function renderInlineTray(container, result, currentBrand, onSelect, onStrengthPick) {
     if (!container) return;
     injectCSS();
     if (!result) { container.innerHTML = ""; return; }
@@ -472,6 +514,21 @@
       container.innerHTML = '<div class="rxc-inline-tray">' +
         '<div class="rxc-itray-header"><span class="rxc-itray-pill">RxChoice™</span><span class="rxc-itray-sub">Same Prescription · Smarter Price</span></div>' +
         '<div class="rxc-inote">Not offered as a price choice. ' + esc(result.reason) + '. Prescribed medicine preserved.</div></div>';
+      return;
+    }
+    if (result.needsStrength) {
+      container.innerHTML = '<div class="rxc-inline-tray">' +
+        '<div class="rxc-itray-header"><span class="rxc-itray-pill">RxChoice™</span><span class="rxc-itray-sub">Strength not stated for this brand</span></div>' +
+        strengthPickerHTML(result, function (key, gi) { return String(gi); }) +
+        '</div>';
+      Array.prototype.forEach.call(container.querySelectorAll("[data-rxc-strength]"), function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          var gi = parseInt(el.getAttribute("data-rxc-strength"), 10);
+          var g = (result.strengthGroups || [])[gi];
+          if (g && typeof onStrengthPick === "function") onStrengthPick(g.key, result);
+        });
+      });
       return;
     }
     if (!result.generic && result.reason === "no_course_quantity") {
@@ -511,6 +568,7 @@
           '<div class="rxc-icomp" title="' + esc(opt.composition || "") + '">' + esc(opt.composition || "") + '</div>' +
           '<div class="rxc-ibrand">' + esc(opt.brand || "-") + '</div>' +
           '<div class="rxc-imfg">' + esc(opt.manufacturer || "") + '</div>' +
+          (strengthLine(opt) ? '<div class="rxc-imfg">' + esc(strengthLine(opt)) + '</div>' : '') +
         '</div>' +
         '<div>' +
           (costTxt ? ('<div class="rxc-iprice">' + costTxt + (sub ? '<small>(' + esc(sub) + ')</small>' : '') + '</div>') : '<div class="rxc-imfg">Price unavailable</div>') +
@@ -552,7 +610,8 @@
     no_validated_alternatives: "No validated alternatives found. Your original prescription has been preserved.",
     no_course_quantity: "Dose, frequency and duration are needed to price a course. Fill them in on the prescription, then reopen RxChoice.",
     not_in_database: "This brand is not in the StewardMD Drug Database, so there is no product to compare it against. Your original prescription has been preserved.",
-    no_brand: "Pick a brand on this line first. RxChoice compares real products against the product you prescribed, so it needs to know which one that is."
+    no_brand: "Pick a brand on this line first. RxChoice compares real products against the product you prescribed, so it needs to know which one that is.",
+    strength_unknown: "The strength of this brand is not stated in the Drug Database. Tap a strength to compare products at that strength, or keep your prescription as written."
   };
 
   function costHTML(o) {
@@ -572,6 +631,7 @@
         (o.sameAs === "generic" ? " · also the lowest cost" : o.sameAs === "premium" ? " · also the top branded option" : "") + "</div>" +
       '<div class="rxc-br">' + esc(o.brand || "-") + "</div>" +
       '<div class="rxc-mf">' + esc(o.manufacturer || "") + "</div>" +
+      (strengthLine(o) ? '<div class="rxc-mf">' + esc(strengthLine(o)) + "</div>" : "") +
       costHTML(o) +
       '<button type="button" class="rxc-btn' + (selected ? " done" : "") + '" data-rxc-pick="' + idx + ":" + key + '">' +
         (selected ? (action === "KEEP" ? "KEPT" : "SELECTED") : action) + "</button>" +
@@ -586,6 +646,12 @@
       (rxTxt ? " · " + esc(rxTxt) : "") + "</div>";
     if (!r) return h + '<div class="rxc-load">Checking the Drug Database…</div></div>';
     var sel = st.selected[i];
+    if (r.needsStrength) {
+      h += '<div class="rxc-empty" style="margin-bottom:8px">Strength not stated for this brand. Picking a strength only narrows the comparison. It does not change your prescription.</div>' +
+        strengthPickerHTML(r, function (key, gi) { return i + ":" + gi; }) +
+        '<div class="rxc-cards" style="margin-top:8px">' + cardHTML(r.prescribed, i, "prescribed", "rxc-card orig", "KEEP", sel === "prescribed" || !sel) + "</div>";
+      return h + "</div>";
+    }
     if (r.blocked || !r.generic) {
       var msg = r.blocked ? ("Not offered as a price choice. " + r.reason + ".") : (REASON_TEXT[r.reason] || REASON_TEXT.no_validated_alternatives);
       h += '<div class="rxc-empty">' + esc(msg) + "</div>" +
@@ -632,6 +698,22 @@
     Array.prototype.forEach.call(sheet.querySelectorAll("[data-rxc-pick]"), function (b) {
       b.addEventListener("click", function () { pick(st, b.getAttribute("data-rxc-pick")); });
     });
+    Array.prototype.forEach.call(sheet.querySelectorAll("[data-rxc-strength]"), function (b) {
+      b.addEventListener("click", function () { pickStrength(st, b.getAttribute("data-rxc-strength")); });
+    });
+  }
+
+  /* The doctor tapped a strength for a line whose brand states none. Re-run the core for that
+   * line at the tapped strength only. No brand is written and no audit entry is made here: the
+   * audit trail records product choices, and the chosen product still has to be tapped. */
+  function pickStrength(st, token) {
+    var parts = String(token).split(":"), i = +parts[0], gi = +parts[1];
+    var r = st.results[i];
+    var g = r && (r.strengthGroups || [])[gi];
+    if (!g || !st._rx || !st._rx[i] || !st._cands || !st._cands[i]) return;
+    st.results[i] = CORE().choose(st._rx[i], st._cands[i], { strengthKey: g.key });
+    st.selected[i] = null;
+    render(st);
   }
 
   /* The ONLY mutation this module performs: the doctor tapped SELECT (or KEEP), so write that
@@ -666,6 +748,7 @@
     }
     var st = {
       lines: lines, results: lines.map(function () { return null; }), selected: lines.map(function () { return null; }),
+      _rx: lines.map(function () { return null; }), _cands: lines.map(function () { return null; }),
       onSelect: ctx && ctx.onSelect, prescriptionId: (ctx && ctx.prescriptionId) || null
     };
     render(st);
@@ -691,6 +774,7 @@
           var rx = {};
           for (var k in rec) if (Object.prototype.hasOwnProperty.call(rec, k)) rx[k] = rec[k];
           rx.dose = rxLine.dose; rx.freq = rxLine.freq; rx.duration = rxLine.duration;
+          st._rx[idx] = rx; st._cands[idx] = cands;
           st.results[idx] = CORE().choose(rx, cands);
           render(st); next();
         });
@@ -712,6 +796,7 @@
     resolvePrescribed: resolvePrescribed,
     resolveLine: resolveLine,
     renderInlineTray: renderInlineTray,
+    strengthLine: strengthLine,
     normalizeBrand: normalizeBrand,
     _version: 3
   };
