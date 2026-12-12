@@ -91,5 +91,5 @@ test("index.html: ?v= cache-bust tokens were bumped for every changed script", (
 
 test("rxchoice-flags.js: the dynamically-loaded rxchoice-autopilot.js ?v= token was bumped", () => {
   const s = src("rxchoice-flags.js");
-  assert.match(s, /rxchoice-autopilot\.js\?v=rxc3-energy1/);
+  assert.match(s, /rxchoice-autopilot\.js\?v=rxc4-p1rx1/);
 });

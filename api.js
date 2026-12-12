@@ -711,17 +711,32 @@
       wireFigButtons(host);
     });
   }
-  function nppaCeilingHTML(cp) {
+  function nppaCeilingInner(cp) {
     if (!cp || cp.price == null || cp.price === "") return "";
     var num = Number(cp.price);
     if (!isFinite(num)) return "";
     var meta = [];
     if (cp.date) meta.push("Notified " + esc(cp.date));
     if (cp.soNo) meta.push("S.O. " + esc(cp.soNo));
-    return '<div class="db-nppa" id="dbNppaCeiling">NPPA ceiling price: <b>' + esc(inr(cp.price)) + '</b>' +
+    return '<b>' + esc(inr(cp.price)) + '</b>' +
       (cp.unit ? ' <span class="db-nppa-u">(' + esc(cp.unit) + ')</span>' : '') +
-      (meta.length ? ' <span class="db-nppa-d">· ' + meta.join(' · ') + '</span>' : '') +
-      '</div>';
+      (meta.length ? ' <span class="db-nppa-d">· ' + meta.join(' · ') + '</span>' : '');
+  }
+  function nppaCeilingHTML(cp) {
+    if (Array.isArray(cp)) {
+      var lines = [];
+      for (var i = 0; i < cp.length; i++) {
+        var inner = nppaCeilingInner(cp[i]);
+        if (!inner) continue;
+        var label = cp[i].form ? '<span class="db-nppa-f">' + esc(String(cp[i].form).charAt(0).toUpperCase() + String(cp[i].form).slice(1)) + ':</span> ' : "";
+        lines.push(label + inner);
+      }
+      if (!lines.length) return "";
+      return '<div class="db-nppa" id="dbNppaCeiling">NPPA ceiling price: ' + lines.join("<br>") + '</div>';
+    }
+    var one = nppaCeilingInner(cp);
+    if (!one) return "";
+    return '<div class="db-nppa" id="dbNppaCeiling">NPPA ceiling price: ' + one + '</div>';
   }
   function renderDetail() {
     var d = st.info, b = detailHost();

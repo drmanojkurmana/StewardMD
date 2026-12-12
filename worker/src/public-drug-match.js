@@ -393,6 +393,53 @@ export function matchNppaCeiling(query, candidates) {
 }
 
 /**
+ * Exact NPPA ceiling match across several candidate forms (one query per form).
+ * A composition request carries no form, so the worker derives every form the
+ * composition's brands actually use and matches per form. Returns the first
+ * matching candidate per form, in query order, with duplicate forms collapsed.
+ * Strength and generic must still match exactly; forms are never guessed.
+ */
+export function matchNppaCeilings(queries, candidates) {
+  const out = [];
+  const seenForms = new Set();
+  for (const query of queries || []) {
+    const q = query && query.normKey ? query : parseStewardComposition(query && query.composition, query && query.form);
+    if (!q.normGeneric || !q.normStrength || !q.normForm) continue;
+    if (seenForms.has(q.normForm)) continue;
+    seenForms.add(q.normForm);
+    const matched = matchNppaCeiling(q, candidates);
+    if (matched) out.push(matched);
+  }
+  return out;
+}
+
+/**
+ * Distinct normalized dosage forms from a composition's brand rows.
+ * Uses the `form` column; when a row has no form, falls back to the pack text
+ * with its leading count stripped (e.g. pack "10 Tablets" -> "tablet"). The
+ * result only narrows which exact NPPA rows may match; it never invents one.
+ * First-seen order is preserved and duplicates collapse after normalization
+ * (e.g. "Tablet" and "Film Coated Tablet" both become "tablet").
+ */
+export function candidateFormsFromBrandRows(rows) {
+  const out = [];
+  const seen = new Set();
+  for (const row of rows || []) {
+    if (!row) continue;
+    // brand `form` often leads with a pack quantity ("10 tablets", "60 ml Oral Suspension"): drop it first
+    let normForm = normalizeDosageForm(String(row.form || "").replace(/^\s*\d+(?:\.\d+)?\s*(?:ml|mg|mcg|gm?|iu|l)?\b\s*/i, ""));
+    if (!normForm && row.pack) {
+      const packPhrase = String(row.pack).replace(/^\s*\d+(?:\.\d+)?\s*/, "").trim();
+      if (packPhrase) normForm = normalizeDosageForm(packPhrase);
+    }
+    if (!normForm || seen.has(normForm)) continue;
+    seen.add(normForm);
+    out.push(normForm);
+  }
+  return out;
+}
+
+/**
  * Exact CDSCO approval match: requires exact match on non-empty generic, strength, AND form.
  * Never guesses on missing strength/form or mismatched strengths/salts/forms.
  */
