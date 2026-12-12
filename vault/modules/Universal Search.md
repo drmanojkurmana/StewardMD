@@ -24,6 +24,10 @@ settings toggles. Category chips filter; an "Ask MaiK about ..." row is always l
   `openSearch/closeSearch/doSearch/clearSearch` globals after DOMContentLoaded.
 - Ranking: exact 100 > prefix 90 > word-prefix 80 > substring 60 > keyword 40 > fuzzy 25; every
   term must hit; ties broken by category weight (tools +5, kb -5, icd -2).
+  Async providers that already query and rank by `q` (`kb`, `proto`, `drugs`, `icd`) set `preRanked: true`
+  so `setQuery` keeps their own order (preserving KB abbreviations, aliases, typos, and body-text hits;
+  `kb-search.js` ranks name typos `360` above alias typos `340`), while `kitsProvider` (unfiltered catalogue)
+  still runs through `rank()`.
 - Local providers are synchronous on every keystroke; async ones (drugs, KB, ICD) debounce 200 ms,
   need 2+ chars, and reserve skeleton rows so nothing jumps.
 - Adding a searchable thing: add a provider in `providers()` returning `{cat,id,title,sub,kw,open}`;
