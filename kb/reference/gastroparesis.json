@@ -56,16 +56,17 @@
       "Missing alternative diagnoses such as rumination or cyclic vomiting that mimic gastroparesis"
     ],
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "Camilleri M et al: ACG clinical guideline: gastroparesis. Am J Gastroenterol 117:1197, 2022"
     ],
     "crossLinks": [],
     "management": [
-      "Dietary modification toward small, frequent, low-fat and low-fibre meals, with liquid or blended nutrition when solids are poorly tolerated",
+      "Dietary modification toward a small-particle diet of small, frequent, low-fat and low-fibre meals, with liquid or blended nutrition when solids are poorly tolerated",
       "Optimise glycaemic control in diabetic gastroparesis, since hyperglycaemia further slows gastric emptying",
-      "Prokinetic therapy such as metoclopramide, domperidone or erythromycin to accelerate emptying, balanced against extrapyramidal and cardiac risks",
+      "Prokinetic therapy such as metoclopramide (the only FDA-approved agent, with a boxed warning for tardive dyskinesia), domperidone where available, or erythromycin for 1 to 4 weeks only because of tachyphylaxis, balanced against extrapyramidal and cardiac risks",
       "Antiemetic therapy for nausea and vomiting, and review and withdrawal of drugs that impair motility, notably opioids and GLP-1 receptor agonists",
       "Correct dehydration, electrolyte disturbance and nutritional deficiency, escalating to enteral jejunal feeding or parenteral support in severe disease",
-      "Consider pyloric-directed intervention (intrapyloric botulinum toxin or gastric per-oral endoscopic myotomy), gastric electrical stimulation or venting gastrostomy in refractory cases",
+      "In refractory cases consider gastric per-oral endoscopic myotomy or other pyloromyotomy, gastric electrical stimulation or venting gastrostomy; intrapyloric botulinum toxin is not recommended, as randomised trials showed no benefit (ACG 2022)",
       "Refer to gastroenterology and a specialist motility or nutrition service for disabling or treatment-resistant symptoms"
     ]
   },
@@ -99,7 +100,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Dietary modification toward small, frequent, low-fat and low-fibre meals, with liquid or blended nutrition when solids are poorly tolerated"
+          "action": "Targeted management: Dietary modification toward a small-particle diet of small, frequent, low-fat and low-fibre meals, with liquid or blended nutrition when solids are poorly tolerated"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -141,7 +142,7 @@
         ],
         [
           "Management Strategy",
-          "Dietary modification toward small, frequent, low-fat and low-fibre meals, with liquid or blended nutrition when solids are poorly",
+          "Dietary modification toward a small-particle diet of small, frequent, low-fat and low-fibre meals, with liquid or blended nutrition when solids are poorly",
           "Core treatment modality"
         ],
         [
@@ -269,7 +270,7 @@
           "parameter": "Dietary modification",
           "cells": [
             {
-              "text": "Small, frequent, low-fat and low-fibre meals; liquid or blended nutrition when solids are poorly tolerated"
+              "text": "Small-particle diet; small, frequent, low-fat and low-fibre meals; liquid or blended nutrition when solids are poorly tolerated"
             }
           ],
           "cite": "c1"
@@ -314,7 +315,7 @@
           "parameter": "Pyloric-directed interventions",
           "cells": [
             {
-              "text": "Intrapyloric botulinum toxin, gastric per-oral endoscopic myotomy or gastric electrical stimulation"
+              "text": "Gastric per-oral endoscopic myotomy or gastric electrical stimulation; intrapyloric botulinum toxin not recommended"
             }
           ],
           "cite": "c1"
@@ -376,7 +377,7 @@
         {
           "id": "n7",
           "type": "action",
-          "text": "Small, frequent, low-fat and low-fibre meals; optimise glycaemic control",
+          "text": "Small-particle diet; small, frequent, low-fat and low-fibre meals; optimise glycaemic control",
           "cite": "c1"
         },
         {
