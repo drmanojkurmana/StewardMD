@@ -2,7 +2,7 @@
 name = "maik-book"
 version = "0.1.0"
 edition = "2021"
-description = "MaiK offline book search for the phone: BM25 over memory-mapped postings, ranked exactly like kb/ai/maik-lite-rag.js Book.search. C ABI for the iOS plugin, CLI for the parity test."
+description = "MaiK offline book search for the phone: BM25 over memory-mapped postings, ranked exactly like kb/ai/maik-lite-rag.js Book.search. C ABI for the iOS plugin, JNI (feature jni) for the Android plugin, CLI for the parity test."
 license = "UNLICENSED"
 publish = false
 
@@ -17,6 +17,11 @@ path = "src/main.rs"
 memmap2 = "0.9"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+jni = { version = "0.21", optional = true, default-features = false }
+
+[features]
+# Android plugin (local-plugins/capacitor-maik-book/android): built as a cdylib by scripts/build-maik-book-android.sh.
+jni = ["dep:jni"]
 
 [profile.release]
 opt-level = 3
