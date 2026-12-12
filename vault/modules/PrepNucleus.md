@@ -4,13 +4,14 @@ Exam question bank for NEET-PG / INI-CET, NEET-SS, USMLE and FMGE (FMGE = the MB
 SS Medicine groups, laid out as exam tabs, a subject grid, sections with numbered modules, practice with
 explanations, timed tests with a question grid, bookmarks, a custom module, subject search and offline downloads.
 FSRS-6 spaced review through `specialty-core.js`. Students can also turn their own PDF or notes into a deck
-(Layer C). Plan: [[plans/PrepNucleus]] (revision 8) and [[plans/PrepNucleus-LayerC]].
+(Layer C). Plan: [[plans/PrepNucleus]] (revision 8) and [[plans/PrepNucleus-LayerC]]. Competitor audit and 10x plan:
+[[plans/prep-competitor-audit-2026-12-12]].
 
 - **Entry points:** Home tile `prep` (flag-gated) · `PREP.open()` · `PREP.open({ subject })`
-- **Flag + default:** `smd_prep`, default **OFF**. `localStorage.smd_prep = "1"` or `?prep=1` turns it on; `"0"`
-  or `?prep=0` off. The same rule lives in `prep-loader.js` (`enabled`) and `home.js` (`eligible`).
-- **Arena flag:** `smd_prep_arena`, default **OFF** (needs `smd_prep` too). `localStorage.smd_prep_arena = "1"` or
-  `?arena=1` shows the Compete section; `"0"` or `?arena=0` hides it. Rule in `prep-arena.js` (`enabled`).
+- **Flag + default:** `smd_prep`, default **ON** (owner 2026-10-06; `prep-loader.js` `enabled`). `"0"` or `?prep=0`
+  turns it off; `?prep=1` on. The same rule lives in `prep-loader.js` (`enabled`) and `home.js` (`eligible`).
+- **Arena flag:** `smd_prep_arena`, default **ON** (needs `smd_prep` too; joining still needs consent,
+  `smd_prep_arena_in`). `?arena=1` shows the Compete section; `"0"` or `?arena=0` hides it. Rule in `prep-arena.js` (`enabled`).
 - **Study Studio flag:** `smd_study`, default **OFF** (needs `smd_prep`), `?study=1`; PDF library, viewer and pen. See [[Study Studio]].
 - **Status (2026-10-06):** bank v1 (147,310 questions, Gemini-mapped, key-screened: about 16.6k disputed keys flagged)
   uploaded to R2 `stewardmd-offline/prep-bank/`; Phase 0 passed (98% seeded-key catch, temperatures set; billing
