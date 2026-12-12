@@ -4969,8 +4969,17 @@
       };
       // Owner 2026-12-03: bank pictures also sit in the text, after the paragraph they illustrate (placed by meaning,
       // offline: image-library.js inline); the strip then carries only what is not already on the page.
-      var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { screen: "kb", id: id, skip: kbShown }) : Promise.resolve(0);
-      if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: kbShown }); });
+      var runImgLib = function () {
+        var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { screen: "kb", id: id, skip: kbShown }) : Promise.resolve(0);
+        if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: kbShown }); });
+      };
+      if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("fig_viewer") && !SMD_LAZY_BOOT.loaded("fig_viewer")) {
+        SMD_LAZY_BOOT.load("fig_viewer").then(function () {
+          if (el.isConnected !== false) runImgLib();
+        }, function () {});
+      } else {
+        runImgLib();
+      }
     } catch (e) {}
     if (!el.__kbProtoWired) {
       el.__kbProtoWired = true;
@@ -5132,7 +5141,7 @@
       var id = b.getAttribute("data-calc");
       // MEDCALC holds every calculator these chips can name; the shell's SB.calc/openCalc only knows its own short list and does nothing for the rest.
       try {
-        if (window.MEDCALC && MEDCALC.get && MEDCALC.get(id)) {
+        if (window.MEDCALC && (MEDCALC.__lazyBoot || (MEDCALC.get && MEDCALC.get(id)))) {
           MEDCALC.open(id);
           // the calculator sheet (z 870) sits under the pinned disease reader (z 900): lift it while it is open
           var mc = document.getElementById("mcOverlay");
@@ -6164,6 +6173,13 @@
     var orig = window.SB.openRef;
     window.SB.__smdKbWrapped = true;
     window.SB.openRef = function (tab) {
+      try {
+        if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
+          ["kb_protocols", "fig_viewer", "bulletins"].forEach(function (m) {
+            if (SMD_LAZY_BOOT.isLazy(m) && !SMD_LAZY_BOOT.loaded(m)) SMD_LAZY_BOOT.load(m).catch(function () {});
+          });
+        }
+      } catch (e) {}
       if (tab === "ilearn") { var ri = orig.call(this, "guidelines"); try { if (window.SMD_ILEARN) SMD_ILEARN.render(); } catch (e) {} return ri; }
       var r = orig.apply(this, arguments);
       if (tab === "syndromes") { try { kbRenderLibrary(); } catch (e) {} }

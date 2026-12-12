@@ -83,7 +83,7 @@ test("index.html: ?v= cache-bust tokens were bumped for every changed script", (
   const html = src("index.html");
   const bumped = ["workspaces.js", "swipe-back.js", "onboarding.js", "guest-timer.js", "verify.js", "email-auth.js", "account.js", "icu-collab.js"];
   for (const f of bumped) {
-    const m = html.match(new RegExp('src="/' + f.replace(".", "\\.") + '\\?v=([^"]+)"'));
+    const m = html.match(new RegExp('(?:src="/|"/)' + f.replace(".", "\\.") + '\\?v=([^"]+)"'));
     assert.ok(m, f + " should still be referenced with a ?v= token");
     assert.match(m[1], /energy1/, f + "'s ?v= token should carry the energy-timers bump");
   }

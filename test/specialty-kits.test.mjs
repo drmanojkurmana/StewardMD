@@ -41,7 +41,7 @@ test("kits.json, KITS_V, GROWTH_V and the index.html token are in sync (build --
   assert.match(js, new RegExp(`var KITS_V = "${BUNDLE.version}";`));
   assert.match(js, new RegExp(`var GROWTH_V = "${B.growthVersion()}";`));
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
-  assert.match(html, /<script src="\/specialty-kits-flags\.js\?v=[^"]+" defer><\/script>\s*<script src="\/specialty-kits\.js\?v=kits\d+\.[0-9a-f]{10}" defer><\/script>/);
+  assert.match(html, /<script src="\/specialty-kits-flags\.js\?v=[^"]+" defer><\/script>[\s\S]*\/specialty-kits\.js\?v=kits\d+\.[0-9a-f]{10}/);
   assert.match(html, /<link rel="stylesheet" href="\/specialty-kits\.css\?v=[^"]+">/);
 });
 

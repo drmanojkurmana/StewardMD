@@ -161,6 +161,9 @@
     try { return (localStorage.getItem("smd_opd_workplace") || "").indexOf("wardsynq:") === 0; } catch (e) { return false; }
   }
   function openWardSync() {
+    if (!wardsynqWorkplace()) {
+      try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("icu") && !SMD_LAZY_BOOT.loaded("icu")) SMD_LAZY_BOOT.load("icu").catch(function () {}); } catch (e) {}
+    }
     /* Every reference goes through `window.`, and the call uses the SAME reference the guard
      * tested. Checking window.WARD and then calling a bare WARD leans on it also being a global:
      * where it is not, the bare name throws, the catch below swallows it, and the button does
@@ -1097,7 +1100,10 @@
     search: function () { if (typeof openSearch === "function") openSearch(); else if (window.MEDDB) MEDDB.openList(); },
     cases: function () { if (typeof openMyCases === "function") openMyCases(); else toast("My Cases unavailable"); },
     calculators: function () { if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else toast("Calculators loading…"); },
-    guidelines: function () { if (window.SB && SB.openRef) SB.openRef("guidelines"); else toast("Guidelines loading…"); },
+    guidelines: function () {
+      try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) { ["kb_protocols", "fig_viewer", "bulletins"].forEach(function (m) { SMD_LAZY_BOOT.load(m).catch(function () {}); }); } } catch (e) {}
+      if (window.SB && SB.openRef) SB.openRef("guidelines"); else toast("Guidelines loading…");
+    },
     drugs: function () { if (window.MEDDB && MEDDB.openList) MEDDB.openList(); else toast("Drugs database loading…"); },
     govschemes: function () { if (window.SMD_GOVSCHEMES) SMD_GOVSCHEMES.open(); },
     docs: function () { if (window.SMD_DOCS && SMD_DOCS.open) SMD_DOCS.open(); else toast("Documents loading…"); },
@@ -1290,7 +1296,10 @@
       if (window.SMD_RX && SMD_RX.openVerify) { try { SMD_RX.openVerify(); } catch (e) { toast("Verification unavailable"); } }
       else toast("Prescription pad loading…");
     },
-    syndromes: function () { if (window.SB && SB.openRef) SB.openRef("syndromes"); else if (window.SB && SB.openSyn) SB.openSyn(); else if (window.ASP && ASP.open) ASP.open(); else toast("Syndromes loading…"); },
+    syndromes: function () {
+      try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) { ["kb_protocols", "fig_viewer", "bulletins"].forEach(function (m) { SMD_LAZY_BOOT.load(m).catch(function () {}); }); } } catch (e) {}
+      if (window.SB && SB.openRef) SB.openRef("syndromes"); else if (window.SB && SB.openSyn) SB.openSyn(); else if (window.ASP && ASP.open) ASP.open(); else toast("Syndromes loading…");
+    },
     askai: function () { openAskAi(); },
     antibiogram: function () { if (window.ABG && ABG.open) ABG.open(); else toast("Antibiogram loading…"); },
     theme: function () { if (window.SB && SB.toggleTheme) SB.toggleTheme(); else document.body.classList.toggle("dark"); },
@@ -4612,7 +4621,19 @@
       }
       if (cmeOn()) {
         var scVal = d.stateCouncil || "";
-        if (!scVal && window.SMD_CME_STORE && SMD_CME_STORE.loadState) {
+        if (!window.SMD_CME_STORE && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) {
+          SMD_LAZY_BOOT.load("cme").then(function () {
+            if (!document.body.contains(card)) return;
+            var cur = d.stateCouncil || "";
+            if (!cur && window.SMD_CME_STORE && SMD_CME_STORE.loadState) {
+              SMD_CME_STORE.loadState().then(function (sr) {
+                var id = sr && sr.state && sr.state.profile && sr.state.profile.stateCouncilId;
+                if (id) paintStateCouncilRow(id);
+              }).catch(function () {});
+            }
+            paintStateCouncilRow(cur);
+          }).catch(function () {});
+        } else if (!scVal && window.SMD_CME_STORE && SMD_CME_STORE.loadState) {
           try {
             SMD_CME_STORE.loadState().then(function (sr) {
               var id = sr && sr.state && sr.state.profile && sr.state.profile.stateCouncilId;
@@ -4697,25 +4718,32 @@
               return;
             }
             if (f === "stateCouncil") {
-              var CS = window.SMD_CME_STORE, CM = window.SMD_CME_MODEL;
-              if (!CS || !CS.loadCouncils) { if (window.toast) toast("Still loading, try again in a moment"); return; }
-              CS.loadCouncils().then(function (cd) {
-                var list = (cd && cd.councils) || [];
-                var labels = list.map(function (c) { return c.name; });
-                if (!labels.length) { if (window.toast) toast("Council list unavailable"); return; }
-                openChoicePicker("Choose your State Medical Council", labels, function (pickedName) {
-                  var c = CM ? CM.findCouncil(cd, pickedName) : null;
-                  var cid = c ? c.id : pickedName;
-                  if (CS.setProfile) CS.setProfile({ stateCouncilId: cid });
-                  save({ stateCouncil: cid }).then(function () {
-                    if (window.toast) toast("State council updated");
-                    openAccount();
-                  }).catch(function () {
-                    if (window.toast) toast("Saved on this device");
-                    openAccount();
+              var openCouncilPicker = function () {
+                var CS = window.SMD_CME_STORE, CM = window.SMD_CME_MODEL;
+                if (!CS || !CS.loadCouncils) { if (window.toast) toast("Still loading, try again in a moment"); return; }
+                CS.loadCouncils().then(function (cd) {
+                  var list = (cd && cd.councils) || [];
+                  var labels = list.map(function (c) { return c.name; });
+                  if (!labels.length) { if (window.toast) toast("Council list unavailable"); return; }
+                  openChoicePicker("Choose your State Medical Council", labels, function (pickedName) {
+                    var c = CM ? CM.findCouncil(cd, pickedName) : null;
+                    var cid = c ? c.id : pickedName;
+                    if (CS.setProfile) CS.setProfile({ stateCouncilId: cid });
+                    save({ stateCouncil: cid }).then(function () {
+                      if (window.toast) toast("State council updated");
+                      openAccount();
+                    }).catch(function () {
+                      if (window.toast) toast("Saved on this device");
+                      openAccount();
+                    });
                   });
                 });
-              });
+              };
+              if (!window.SMD_CME_STORE && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) {
+                SMD_LAZY_BOOT.load("cme").then(openCouncilPicker, function () { if (window.toast) toast("Still loading, try again in a moment"); });
+              } else {
+                openCouncilPicker();
+              }
               return;
             }
             if (f === "degree" || f === "speciality") {
@@ -7169,6 +7197,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     });
     // Warm-up (fire-and-forget, zero tokens): kick off the KB load + wake the backend Worker NOW, while
     // the clinician is still reading/typing, so the FIRST question isn't stuck behind a cold start.
+    try {
+      if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
+        ["calculators", "drugs_ddi", "voice"].forEach(function (m) {
+          if (SMD_LAZY_BOOT.isLazy(m) && !SMD_LAZY_BOOT.loaded(m)) SMD_LAZY_BOOT.load(m).catch(function () {});
+        });
+      }
+    } catch (e) {}
     try { if (window.StewardRAG && StewardRAG.ready) StewardRAG.ready(); } catch (e) {}
     try { fetch("/api/ai/health", { method: "GET" }).catch(function () {}); } catch (e) {}
     var body = sheet.querySelector("#maikBody"), qEl = sheet.querySelector("#maikQ"), sendBtn = sheet.querySelector("#maikSend");
@@ -9712,7 +9747,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       } catch (e) {}
       return { question: n.indexOf(base) >= 0 ? q : p.name + ": " + q, retrieval: p.name + " " + q, topic: p.name };
     }
-    function maikSendRest(q, fromDrugAsk) {
+    function maikSendRest(q, fromDrugAsk, lazyDone) {
+      if (!lazyDone && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
+        var _need = [];
+        if (SMD_LAZY_BOOT.isLazy("calculators") && !SMD_LAZY_BOOT.loaded("calculators")) _need.push(SMD_LAZY_BOOT.load("calculators"));
+        if (SMD_LAZY_BOOT.isLazy("drugs_ddi") && !SMD_LAZY_BOOT.loaded("drugs_ddi")) _need.push(SMD_LAZY_BOOT.load("drugs_ddi"));
+        if (_need.length) {
+          Promise.all(_need).then(function () { maikSendRest(q, fromDrugAsk, true); }, function () { maikSendRest(q, fromDrugAsk, true); });
+          return;
+        }
+      }
       // Research Mode (Evidence Review on Cloud; trusted web search + on-device polish on Local).
       if (_researchMode) {
         var _rp = maikPinScope(q);
@@ -10792,9 +10836,19 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (calcId) {
         // With values: re-parse the question at tap time (pure, deterministic) rather than trusting
         // values stored in restored HTML.
-        var calcQ = el.getAttribute("data-maik-calcq"), calcPf = null;
-        if (calcQ && window.MEDCALC && MEDCALC.get) { var pfr = maikCalcPrefill(MEDCALC.get(calcId), calcQ); calcPf = pfr ? pfr.prefill : null; }
-        close(); setTimeout(function () { try { if (window.MEDCALC && MEDCALC.open) MEDCALC.open(calcId, calcPf || undefined); else if (window.MEDCALC) MEDCALC.openList(); } catch (e) {} }, 180); return;
+        var calcQ = el.getAttribute("data-maik-calcq");
+        close();
+        var goCalc = function () {
+          var calcPf = null;
+          if (calcQ && window.MEDCALC && MEDCALC.get) { var pfr = maikCalcPrefill(MEDCALC.get(calcId), calcQ); calcPf = pfr ? pfr.prefill : null; }
+          try { if (window.MEDCALC && MEDCALC.open) MEDCALC.open(calcId, calcPf || undefined); else if (window.MEDCALC) MEDCALC.openList(); } catch (e) {}
+        };
+        setTimeout(function () {
+          if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("calculators") && !SMD_LAZY_BOOT.loaded("calculators")) {
+            SMD_LAZY_BOOT.open("calculators", goCalc, "Calculators");
+          } else goCalc();
+        }, 180);
+        return;
       }
       // "Ask MaiK anyway" on an Edge or calculator card: re-send the SAME question with Edge (rules and
       // route) and the calculator route bypassed for exactly one send (maikSendRest clears the flag).
@@ -11193,6 +11247,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (!recActive && !recStopping && mine()) { scMicState("idle"); scPh(""); }
     }
     function scTap() {
+      if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("voice") && !SMD_LAZY_BOOT.loaded("voice")) {
+        SMD_LAZY_BOOT.open("voice", scTap, "Voice intake");
+        return;
+      }
       if (!INLINE_MIC) { openScribeDialog(); return; }
       if (recActive || recStopping) { recStopping = true; scMicState("prep"); try { SMD_VOICE.stop(); } catch (e) {} setTimeout(function () { if (recStopping) scEnd(true); }, 8000); return; }
       var eng = scGetEngine();

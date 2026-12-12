@@ -631,6 +631,7 @@
 
   /* ---- composition detail view ---- */
   function openComposition(name, sort, tier) {
+    try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("drugs_ddi") && !SMD_LAZY_BOOT.loaded("drugs_ddi")) SMD_LAZY_BOOT.load("drugs_ddi").catch(function () {}); } catch (e) {}
     ensureRoot();
     if (!root.classList.contains("on")) { root.classList.add("on"); document.body.classList.add("db-lock"); }
     if (st.name !== name) { st.bq = ""; st._variantComp = null; }
@@ -879,6 +880,7 @@
   }
 
   function openList(q) {
+    try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("drugs_ddi") && !SMD_LAZY_BOOT.loaded("drugs_ddi")) SMD_LAZY_BOOT.load("drugs_ddi").catch(function () {}); } catch (e) {}
     ensureRoot();
     if (st.name) st.name = null;
     if (typeof q === "string" && q.trim()) {
