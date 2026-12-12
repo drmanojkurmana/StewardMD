@@ -8,7 +8,7 @@ export const KEY = Buffer.from(new Uint8Array(32).map((_, i) => (i * 37 + 11) & 
 export const ENV = { FOLLOWCARE_PHI_KEY: KEY };
 export const DIR = { "SMD-AAA111": "uA", "SMD-BBB222": "uB", "SMD-CCC333": "uC", "SMD-UNV000": "uU" };
 export const EMAILS = { "asha@city.example": "uA", "bala@city.example": "uB", "chitra@city.example": "uC" };
-export const CLAIMS = { uA: { verified: true, name: "Dr Asha" }, uB: { verified: true, name: "Dr Bala" }, uC: { verified: true, name: "Dr Chitra" }, uU: { verified: false, name: "Unverified" } };
+export const CLAIMS = { uA: { verified: true, name: "Dr Asha", specialty: "Obstetrics", regNo: "REG-A-111" }, uB: { verified: true, name: "Dr Bala", specialty: "Cardiology", regNo: "REG-B-222" }, uC: { verified: true, name: "Dr Chitra", specialty: "Anaesthesia", regNo: "REG-C-333" }, uU: { verified: false, name: "Unverified", regNo: "REG-U-000" } };
 
 export function world() {
   const docs = new Map(), pushes = [], limits = { block: false }; let clock = 0;

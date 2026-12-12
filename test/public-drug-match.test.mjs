@@ -378,3 +378,10 @@ test("load_d1.mjs generates valid idempotent SQL and executes cleanly in SQLite"
   assert.equal(cRow.norm_key, "brexpiprazole|2mg|tablet");
   assert.equal(cRow.approval_year, 2026);
 });
+
+test("brand form text with a leading pack quantity still yields the dosage form (live drugs rows)", () => {
+  assert.deepEqual(
+    candidateFormsFromBrandRows([{ form: "10 tablets" }, { form: "15 tablets" }, { form: "60 ml Oral Suspension" }, { form: "50 ml Injection" }]),
+    ["tablet", "oral suspension", "injection"]
+  );
+});

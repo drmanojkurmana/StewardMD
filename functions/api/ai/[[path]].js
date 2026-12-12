@@ -128,7 +128,7 @@ function withCors(request, resp) {
  * Developer API. A future provider drops into PROVIDERS.
  * =================================================================== */
 import { checkQuota, proDailyTokensView, allowanceView, recordUsage, adminReport, estTokens, identify, usageKv, sha256hex, usageKeyFor, meterEmail, deviceCheck } from "../../_usage.js";
-import { gateAndCount, checkModuleQuota, doctorUsageSummary, globalUsageReport, getModelOverride, setModelOverride, ALLOWED_MODELS, MODEL_RATES, MODEL_HARD_DEFAULT, ACCURATE_MODEL, MODEL_RETIRES, envModel, overrideModel, allowedModels, limitOverrides, setLimitOverride, resolveLimit, moduleDailyLimit, aiModuleList, getEmergency, setEmergency, getBudget, setBudget, getProDailyTokens, setProDailyTokens, proDailyTokensDefault, getUserProTokens, setUserProTokens, auditRecord, getAudit, CHEAP_MODEL, EMERGENCY_MODES, getAbuseThreshold, setAbuseThreshold, usersReport, getUserLimit, setUserLimit, scribeCaps, checkScribeTime, addScribeTime, scribeChargeSec, isScribeKind, poolKeyFor, capsEnforced, resolveModel, modelRate, rateConfirmed, estCostInr as aiEstCostInr, cheapestGeminiModel } from "../../_ai_usage.js";
+import { gateAndCount, checkModuleQuota, doctorUsageSummary, globalUsageReport, getModelOverride, setModelOverride, ALLOWED_MODELS, MODEL_RATES, MODEL_HARD_DEFAULT, ACCURATE_MODEL, MODEL_RETIRES, envModel, overrideModel, allowedModels, limitOverrides, setLimitOverride, resolveLimit, moduleDailyLimit, aiModuleList, getEmergency, setEmergency, getBudget, setBudget, getProDailyTokens, setProDailyTokens, proDailyTokensDefault, getUserProTokens, setUserProTokens, auditRecord, getAudit, CHEAP_MODEL, EMERGENCY_MODES, getAbuseThreshold, setAbuseThreshold, usersReport, getUserLimit, setUserLimit, scribeCaps, checkScribeTime, addScribeTime, scribeChargeSec, isScribeKind, isScribeDailyKind, poolKeyFor, capsEnforced, resolveModel, modelRate, rateConfirmed, estCostInr as aiEstCostInr, cheapestGeminiModel } from "../../_ai_usage.js";
 import { listRecentSignups, userDetail } from "../../_admin_users.js";
 import { getCredits, dailyCostCap, costCapOn, inrToMt, MT_PER_INR, tokenPackList } from "../../_credits.js";
 import { warmBillingCfg } from "../../_billingcfg.js";
@@ -223,7 +223,7 @@ const MODULE_FOR = {
   "prep-qgen": "prep_qgen",
 };
 function moduleLimitMsg(mod, limit) {
-  const label = { maik: "MaiK questions", maik_case: "MaiK patient cases", research: "evidence reviews", ocr: "photo scans", ecg: "ECG uploads", thorex: "chest X-ray uploads", stt: "voice transcriptions", clinix: "CliniX tutor questions", surgx_note: "SURGX note dictations", surgx_case: "SURGX case questions", prep_tutor: "Ask MaiK online questions" }[mod] || "AI requests";
+  const label = { maik: "MaiK questions", maik_case: "MaiK patient cases", research: "evidence reviews", ocr: "photo scans", ecg: "ECG uploads", thorex: "chest X-ray uploads", stt: "voice transcriptions", clinix: "CliniX tutor questions", surgx_note: "SURGX note dictations", surgx_case: "SURGX case questions", prep_tutor: "Ask MaiK online questions", scribe: "MaiK Scribe refines" }[mod] || "AI requests";
   return "Daily limit reached: " + limit + " " + label + " per day. This resets at midnight. (Configurable per hospital.)";
 }
 /* Owner Google login OR the admin token. The token is accepted from the X-Admin-Token HEADER only and
@@ -1818,6 +1818,10 @@ export async function onRequest(context) {
     // Documentation load is a different thing from photo scanning and is metered separately, so a
     // long operating list never exhausts the allowance for scanning a drug chart.
     if (seg === "extract" && body && body.kind === "surgx-note") _mod = "surgx_note";
+    // Scribe refines + MaiK Ask turns likewise meter under "scribe" here (daily 0 in the registry:
+    // the binding daily count cap is the SCRIBE_DAILY counter in _usage.js checkQuota below), so
+    // they neither burn nor are blocked by the shared "ocr" module allowance.
+    if (seg === "extract" && body && isScribeDailyKind(body.kind)) _mod = "scribe";
     // Research Mode (Evidence Review) counts against its OWN 2/day "research" bucket, but that cap is
     // enforced INSIDE the /research handler AFTER the KV cache check — a cached answer must never burn
     // a daily slot — so it opts OUT of this generic pre-count. Normal web-research is remapped back to
@@ -2814,7 +2818,12 @@ export async function onRequest(context) {
       const transcript = String(body.transcript || "").slice(0, MAX_IN_CHARS).trim();
       // maik-ask-next generates a question from ctx (no patient transcript yet); every other kind needs one.
       if (!transcript && body.kind !== "maik-ask-next") return json({ error: "no transcript" }, 400);
-      const gate = await checkQuota(env, request, "ocr");
+      // Quota routing by kind (audit 01-ai P0): Scribe refines and MaiK Ask turns draw on their
+      // own daily counter (type "scribe", env SCRIBE_DAILY: 60 Pro/verified, 15 otherwise);
+      // image/report extraction stays on the 10/day "ocr" counter. One shared counter meant a
+      // single OPD clinic exhausted OCR for the whole day by the 11th refine.
+      const _isScribe = isScribeKind(body.kind);
+      const gate = await checkQuota(env, request, isScribeDailyKind(body.kind) ? "scribe" : "ocr");
       if (!gate.ok) return json({ error: "quota", reason: gate.reason, needsPro: !!gate.needsPro, message: gate.message }, gate.needsPro ? 402 : 429);
       // ---- MaiK Scribe policy: cheaper model (env.SCRIBE_MODEL) always; Pro-only + time caps when env.SCRIBE_CAPS="1".
       // How many dictation seconds ONE call charges now lives in _ai_usage.js scribeChargeSec:
@@ -2823,7 +2832,6 @@ export async function onRequest(context) {
       // flat 120s per call -- a constant calibrated to a refine cadence the client no longer uses,
       // which charged a 10-minute consult ~1680s of the 1800s daily budget and then stopped the
       // recording mid-consultation.
-      const _isScribe = isScribeKind(body.kind);
       const _scribeOpts = (_isScribe && scribeModel(env)) ? { model: scribeModel(env) } : undefined;
       let _scribeStore = null, _scribeUid = null;
       if (_isScribe && String(env && env.SCRIBE_CAPS) === "1") {

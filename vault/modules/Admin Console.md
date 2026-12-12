@@ -37,6 +37,14 @@ model). User control's AI limits section has "MaiK tokens per day (Pro)" for one
 app-wide, with today's use. Endpoints `admin/pro-tokens`, `admin/user-tokens`; details in [[modules/MaiK]].
 Test: `test/run-userctl-admin-ui.mjs`, `test/maik-pro-daily-tokens.test.mjs`.
 
+## Colleague reports (2026-12-12)
+Pane `colreports` in `admin/index.html` ("Colleague reports", under Users): reports doctors sent from
+Colleagues about another doctor, newest first, from the owner-only `GET /api/kits/reports/all`. Reported and
+reporter names, the reported doctor's specialty and the reason render escaped; no registration numbers are
+stored or shown. Reporting does not block anyone; use Block in the app for that. See [[Colleagues]].
+Tests: the owner gate and storage shape in `test/kits-share.test.mjs`; the pane (endpoint call, escaped
+rendering) in `test/run-admin-dashboard-ui.mjs`.
+
 ## Gotcha: one Google token per scope (2026-10-10)
 `functions/_fbadmin.js serviceAccountToken` cached a single token for every scope, so after the User control
 account lookup minted an `identitytoolkit` token, the Firestore profile read and the budget write reused it and got

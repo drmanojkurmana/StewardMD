@@ -188,6 +188,104 @@ test("audit entry keeps the original product as a field of its own", () => {
   assert.ok(a.timestamp);
 });
 
+/* ── Audit 02-clinical-tools P0: no guessed strengths (owner-approved fix, 2026-12-12) ── */
+
+// The 21 combinations the old FDC_REGISTRY stamped with a hardcoded default strength.
+const OLD_FDC_COMBOS = [
+  "levocetirizine+montelukast", "aceclofenac+paracetamol", "ibuprofen+paracetamol",
+  "domperidone+pantoprazole", "domperidone+rabeprazole", "domperidone+omeprazole",
+  "domperidone+esomeprazole", "paracetamol+tramadol", "ciprofloxacin+tinidazole",
+  "ofloxacin+ornidazole", "cefixime+ofloxacin", "ambroxol+guaifenesin",
+  "ambroxol+guaifenesin+levosalbutamol", "ambroxol+guaifenesin+terbutaline",
+  "diclofenac+paracetamol", "glimepiride+metformin", "amlodipine+telmisartan",
+  "hydrochlorothiazide+telmisartan", "hydrochlorothiazide+losartan",
+  "atorvastatin+clopidogrel", "drotaverine+mefenamic acid"
+];
+
+test("no strength is guessed for any of the 21 ex-registry combinations", () => {
+  assert.equal(OLD_FDC_COMBOS.length, 21);
+  for (const key of OLD_FDC_COMBOS) {
+    const comp = key.split("+").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" + ");
+    const bare = tab({ id: 90, brand: "Barecombo Tablet", composition: comp, manufacturer: "X", mrp: 100 });
+    assert.equal(RX.strengthKey(bare), "", key + " must not get a stamped strength");
+    // Even a dose-flavoured Rx line no longer stamps a strength onto a bare combination.
+    assert.equal(RX.strengthKey(Object.assign({}, bare, { dose: "40mg" })), "", key + ": dose fallback must be gone");
+    // And solve: choose() must ask, never auto-pick.
+    const r = RX.choose(rxOf(bare), [tab({ id: 91, brand: "Othercombo Tablet", composition: comp, manufacturer: "Y", mrp: 80 })]);
+    assert.equal(r.needsStrength, true, key + " must need a doctor pick");
+    assert.equal(r.generic, null, key + " must not offer cards at a guessed strength");
+    assert.deepEqual(r.strengthGroups, [], key + ": bare candidates join no group");
+  }
+});
+
+test("unstated strength: alternatives are grouped by their own stated strengths, provenance kept", () => {
+  const panD = rxOf(tab({ id: 40, brand: "Pan-D Tablet", composition: "Domperidone + Pantoprazole", manufacturer: "Alkem", mrp: 150 }), { dose: "1 tab", freq: "OD", duration: "5 days" });
+  // Plain pantoprazole+domperidone is 40mg+10mg: the old registry stamped it 30mg|40mg (3x domperidone).
+  const cands = [
+    tab({ id: 41, brand: "Pandole 10mg/40mg Tablet", composition: "Domperidone + Pantoprazole", manufacturer: "Mankind", mrp: 60 }),
+    tab({ id: 42, brand: "Pantodac DSR 30mg/40mg Tablet", composition: "Pantoprazole (40mg) + Domperidone (30mg)", manufacturer: "Zydus", mrp: 190 }),
+    tab({ id: 43, brand: "Pantocid DSR Tablet", composition: "Domperidone + Pantoprazole", manufacturer: "Sun Pharma", mrp: 170 })
+  ];
+  const r = RX.choose(panD, cands);
+  assert.equal(r.needsStrength, true);
+  assert.equal(r.reason, "strength_unknown");
+  assert.equal(r.generic, null, "nothing is auto-picked");
+  assert.equal(r.strengthGroups.length, 2, "two stated strengths, one group each; the bare brand joins none");
+  const byKey = Object.fromEntries(r.strengthGroups.map((g) => [g.key, g]));
+  assert.equal(byKey["brand:10mg|40mg"].provenance, "brand name");
+  assert.equal(byKey["brand:10mg|40mg"].label, "10mg, 40mg (from brand name)");
+  assert.equal(byKey["brand:10mg|40mg"].count, 1);
+  assert.equal(byKey["brand:10mg|40mg"].minCourseCost, 30, "5 tablets at loose-strip pricing from the 60-rupee pack");
+  assert.equal(byKey["comp:domperidone=30mg|pantoprazole=40mg"].provenance, "composition");
+  assert.match(byKey["comp:domperidone=30mg|pantoprazole=40mg"].label, /from composition/);
+
+  // One tap on a group: matching happens at exactly that strength, provenance says "doctor".
+  const picked = RX.choose(panD, cands, { strengthKey: "brand:10mg|40mg" });
+  assert.equal(picked.reason, "ok");
+  assert.equal(picked.needsStrength, false);
+  assert.equal(picked.generic.brand, "Pandole 10mg/40mg Tablet");
+  assert.equal(picked.strengthKey, "brand:10mg|40mg");
+  assert.equal(picked.strengthProvenance, "doctor");
+  assert.equal(picked.prescribed.strengthProvenance, "doctor", "the prescribed card records who established the strength");
+  assert.match(picked.prescribed.strengthLabel, /from brand name/, "the group's own source is still shown");
+  assert.equal(picked.generic.strengthProvenance, "brand name");
+});
+
+test("explicit strengths still auto-match with no pick needed", () => {
+  // Brand-name numbers (existing behaviour, unchanged).
+  const aug = RX.choose(rxOf(AUG), POOL);
+  assert.equal(aug.reason, "ok");
+  assert.equal(aug.needsStrength, false);
+  assert.equal(aug.strengthProvenance, "brand name");
+  // Composition parentheses: a bare brand name still matches at its stated strength.
+  const bare = tab({ id: 50, brand: "Moxikind CV Tablet", composition: "Amoxycillin (500mg) + Clavulanic Acid (125mg)", manufacturer: "Mankind", mrp: 200 });
+  const r = RX.choose(rxOf(bare), [
+    tab({ id: 51, brand: "Clavam 625 Tablet", composition: "Amoxycillin (500mg) + Clavulanic Acid (125mg)", manufacturer: "Alkem", mrp: 120 })
+  ]);
+  assert.equal(r.reason, "ok", "composition-stated strength auto-matches without a pick");
+  assert.equal(r.strengthProvenance, "composition");
+  assert.equal(r.generic.brand, "Clavam 625 Tablet");
+});
+
+test("strength equality is strict: comp: never matches brand:, numbers never re-pair", () => {
+  assert.equal(RX.strengthsEqual("brand:5mg|10mg", "brand:5mg|10mg"), true);
+  assert.equal(RX.strengthsEqual("comp:montelukast=10mg|levocetirizine=5mg", "brand:5mg|10mg"), false, "provenance is part of identity");
+  assert.equal(RX.strengthsEqual("comp:a=5mg|b=10mg", "comp:a=10mg|b=5mg"), false, "swapped ingredient pairing is a different strength");
+  assert.equal(RX.strengthsEqual("", ""), false);
+  assert.equal(RX.strengthLabel("comp:levocetirizine=5mg|montelukast=10mg"), "levocetirizine 5mg + montelukast 10mg (from composition)");
+  assert.equal(RX.strengthProvenance(""), "unknown");
+});
+
+test("audit entry carries the strength and its provenance for both products", () => {
+  const panD = rxOf(tab({ id: 40, brand: "Pan-D Tablet", composition: "Domperidone + Pantoprazole", manufacturer: "Alkem", mrp: 150 }), { dose: "1 tab", freq: "OD", duration: "5 days" });
+  const r = RX.choose(panD, [tab({ id: 41, brand: "Pandole 10mg/40mg Tablet", composition: "Domperidone + Pantoprazole", manufacturer: "Mankind", mrp: 60 })], { strengthKey: "brand:10mg|40mg" });
+  const a = RX.auditEntry({ prescriptionId: "rx-p1", original: r.prescribed, alternative: r.generic, category: "generic", reasonShown: "Lowest Cost", doctorApproved: true });
+  assert.equal(a.originalProduct.strengthKey, "brand:10mg|40mg");
+  assert.equal(a.originalProduct.strengthProvenance, "doctor");
+  assert.equal(a.alternativeProduct.strengthKey, "brand:10mg|40mg");
+  assert.equal(a.alternativeProduct.strengthProvenance, "brand name");
+});
+
 test("garbage in never throws", () => {
   assert.equal(RX.choose(null, null).prescribed.brand, undefined);
   assert.equal(RX.compositionKey(null), "");
