@@ -25,7 +25,8 @@
       "Most colorectal cancers arise from adenomatous polyps (not hyperplastic, hamartomatous, or serrated polyps); only a minority of adenomas progress, with risk tied to polyp size and histology, and villous adenomas becoming cancer about threefold more often than tubular adenomas (Harrison 22e p.653).",
       "Universal testing of colorectal tumors for MMR defects is recommended, by immunohistochemistry for MMR proteins or microsatellite instability testing; MSI-high tumors are dramatically sensitive to immune checkpoint inhibition and less sensitive to chemotherapy (Harrison 22e p.653-654, 656).",
       "Serum CEA is used for staging workup and follow-up; some authorities measure plasma CEA at 3-month intervals after curative resection because of its sensitivity as a marker for otherwise undetectable recurrence (Harrison 22e p.656-658).",
-      "Liver is the most frequent visceral metastatic site, being the initial site of distant spread in about one-third of recurring cancers and involved in over two-thirds of patients at death; complete resection of metastases isolated to one site (liver, lung, peritoneum) is considered curative (Harrison 22e p.657-658)."
+      "Liver is the most frequent visceral metastatic site, being the initial site of distant spread in about one-third of recurring cancers and involved in over two-thirds of patients at death; complete resection of metastases isolated to one site (liver, lung, peritoneum) is considered curative (Harrison 22e p.657-658).",
+      "Mismatch-repair-deficient (MSI-H) locally advanced rectal cancer can be treated with PD-1 blockade alone: dostarlimab gave sustained clinical complete responses in most patients, allowing organ preservation without chemoradiation or surgery, and received FDA accelerated approval for stage II to III MSI-H or dMMR rectal cancer in October 2026 (AZUR-1; Cercek, NEJM 2025)."
     ],
     "pathophysiology": "The majority of colorectal cancers develop through the adenoma-to-carcinoma sequence, in which adenomatous polyps accumulate sequential genetic and epigenetic events involving tumor suppressor genes and oncogenes. Three major sporadic molecular pathways exist: the chromosomal instability (CIN) pathway (the most common), characterized by early loss of the APC tumor suppressor gene followed by sequential MAP-kinase oncogene mutations such as KRAS and BRAF, with loss of p53 as a common final step; the mismatch repair (MMR) pathway, often caused by hypermethylation of MMR gene promoters, producing a microsatellite-instability-high (MSI-high) phenotype; and the CpG island methylator phenotype (CIMP), with tumors that are often right-sided and associated with MLH1 methylation. These pathways are not mutually exclusive and can overlap in individual cancers (Harrison 22e p.653-654).",
     "additionalDifferentials": [
@@ -74,8 +75,8 @@
       "Surgical resection with regional lymphadenectomy as the curative mainstay for localised colon and rectal cancer",
       "Neoadjuvant chemoradiotherapy for locally advanced rectal cancer to downstage before surgery",
       "Adjuvant oxaliplatin-based chemotherapy such as FOLFOX or CAPOX for node-positive and high-risk node-negative disease",
-      "Systemic therapy for metastatic disease combining cytotoxic chemotherapy with targeted agents - anti-EGFR antibodies in RAS wild-type tumours and the anti-VEGF antibody bevacizumab",
-      "Immune checkpoint inhibition for mismatch-repair-deficient, microsatellite-instability-high tumours, guided by universal MMR and MSI testing",
+      "Systemic therapy for metastatic disease combining cytotoxic chemotherapy with targeted agents - anti-EGFR antibodies in RAS wild-type left-sided tumours and the anti-VEGF antibody bevacizumab; for BRAF V600E-mutated disease, first-line encorafenib with cetuximab and mFOLFOX6 or FOLFIRI (BREAKWATER)",
+      "Immune checkpoint inhibition for mismatch-repair-deficient, microsatellite-instability-high tumours, guided by universal MMR and MSI testing: first-line nivolumab plus ipilimumab or pembrolizumab in metastatic disease, and PD-1 blockade with dostarlimab allowing non-operative management in dMMR locally advanced rectal cancer",
       "Post-treatment surveillance with serial carcinoembryonic antigen, colonoscopy and cross-sectional imaging",
       "Management through a colorectal multidisciplinary team, with genetic counselling and family screening where a hereditary syndrome such as Lynch is identified"
     ]
@@ -444,7 +445,7 @@
               "text": "{{hy:MSI-high or MMR-deficient tumours}}"
             },
             {
-              "text": "MSI-high rectal cancer may be cured without surgery; know MMR status before starting"
+              "text": "First line in metastatic disease: nivolumab plus ipilimumab or pembrolizumab; dMMR rectal cancer may be cured without surgery (dostarlimab); know MMR status before starting"
             }
           ],
           "cite": "c1"
@@ -468,7 +469,7 @@
               "text": "Metastatic disease"
             },
             {
-              "text": "Anti-EGFR only if RAS wild type; bevacizumab anti-VEGF"
+              "text": "Anti-EGFR only if RAS wild type; bevacizumab anti-VEGF; BRAF V600E: encorafenib, cetuximab and FOLFOX or FOLFIRI first line"
             }
           ],
           "cite": "c1"

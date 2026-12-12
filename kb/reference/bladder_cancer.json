@@ -65,7 +65,7 @@
     ],
     "management": [
       "For non-muscle-invasive disease, transurethral resection of bladder tumour followed by intravesical BCG immunotherapy or intravesical chemotherapy to reduce recurrence and progression",
-      "For muscle-invasive disease, neoadjuvant cisplatin-based chemotherapy with radical cystectomy, or bladder-preserving chemoradiotherapy in selected patients",
+      "For muscle-invasive disease, perioperative systemic therapy with radical cystectomy (enfortumab vedotin plus pembrolizumab before and after surgery, or gemcitabine-cisplatin with durvalumab followed by adjuvant durvalumab), or bladder-preserving chemoradiotherapy in selected patients",
       "For advanced or metastatic disease, platinum-based chemotherapy with immune checkpoint inhibitors and targeted options such as FGFR inhibitors or antibody-drug conjugates",
       "Smoking cessation as the key modifiable risk factor influencing recurrence and new tumour formation",
       "Surveillance cystoscopy with urine cytology to detect recurrence, using blue-light or narrow-band imaging for subtle flat lesions",
@@ -424,16 +424,16 @@
               "text": "Recurrence or intolerance"
             },
             {
-              "text": "Intravesical gemcitabine-docetaxel, nadofaragene, IV pembrolizumab, or cystectomy"
+              "text": "Intravesical gemcitabine-docetaxel, gemcitabine intravesical system (TAR-200), nadofaragene, nogapendekin alfa with BCG, IV pembrolizumab, or cystectomy"
             }
           ],
           "cite": "c2"
         },
         {
-          "parameter": "Neoadjuvant cisplatin chemotherapy plus radical cystectomy",
+          "parameter": "Perioperative systemic therapy plus radical cystectomy: enfortumab vedotin with pembrolizumab, or gemcitabine-cisplatin with durvalumab",
           "cells": [
             {
-              "text": "MIBC, cisplatin eligible"
+              "text": "MIBC; EV-pembrolizumab regardless of cisplatin eligibility"
             },
             {
               "text": "Partial cystectomy possible in under 5%"
@@ -584,7 +584,7 @@
         {
           "id": "n12",
           "type": "outcome",
-          "text": "Neoadjuvant cisplatin then cystectomy, or trimodal therapy",
+          "text": "Perioperative EV-pembrolizumab or chemo-durvalumab with cystectomy, or trimodal therapy",
           "cite": "c2"
         },
         {
