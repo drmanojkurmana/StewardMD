@@ -57,12 +57,14 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Middleton's Allergy: Principles and Practice"
+      "Middleton's Allergy: Principles and Practice",
+      "FDA approval of sebetralstat (Ekterly), first oral on-demand treatment for HAE attacks, Jul 2025, age 12 and over",
+      "FDA approvals for HAE prophylaxis in 2025: garadacimab (Andembry, anti-factor XIIa, monthly, Jun 2025) and donidalorsen (Dawnzera, prekallikrein antisense, every 4 or 8 weeks)"
     ],
     "crossLinks": [],
     "management": [
-      "Treat acute attacks on demand with plasma-derived or recombinant C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, or the kallikrein inhibitor ecallantide",
-      "Offer long-term prophylaxis for frequent or severe attacks using C1-inhibitor replacement, the anti-kallikrein antibody lanadelumab, or the oral kallikrein inhibitor berotralstat, with attenuated androgens such as danazol as an alternative",
+      "Treat acute attacks on demand with plasma-derived or recombinant C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, the kallikrein inhibitor ecallantide, or the oral kallikrein inhibitor sebetralstat taken at the first sign of an attack (FDA Jul 2025, age 12 and over)",
+      "Offer long-term prophylaxis for frequent or severe attacks using C1-inhibitor replacement, the anti-kallikrein antibody lanadelumab, the oral kallikrein inhibitor berotralstat, the monthly anti-factor XIIa antibody garadacimab or the prekallikrein antisense drug donidalorsen (both FDA 2025), keeping attenuated androgens such as danazol as a last resort where these are unavailable",
       "Give short-term prophylaxis with C1-inhibitor before dental, surgical or other high-risk procedures",
       "Treat laryngeal attacks as airway emergencies with immediate on-demand therapy and readiness for intubation or surgical airway; equip patients with self-administered rescue medication and a written action plan",
       "Avoid precipitants including ACE inhibitors and oestrogen-containing contraceptives or hormone replacement",
@@ -100,7 +102,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Treat acute attacks on demand with plasma-derived or recombinant C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, or the kallikrein inhibitor ecallantide"
+          "action": "Targeted management: Treat acute attacks on demand with plasma-derived or recombinant C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, the kallikrein inhibitor ecallantide, or the oral kallikrein inhibitor sebetralstat taken at the first sign of an attack (FDA Jul 2025, age 12 and over)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -265,7 +267,7 @@
           "parameter": "On-demand therapy for acute attacks",
           "cells": [
             {
-              "text": "C1-inhibitor concentrate, plasma-derived or recombinant"
+              "text": "C1-inhibitor concentrate, icatibant, or oral sebetralstat at attack onset"
             }
           ],
           "cite": "c1"
@@ -274,7 +276,7 @@
           "parameter": "Long-term prophylaxis",
           "cells": [
             {
-              "text": "For frequent or severe attacks, using C1-inhibitor replacement"
+              "text": "For frequent or severe attacks: C1-inhibitor, lanadelumab, berotralstat, garadacimab or donidalorsen"
             }
           ],
           "cite": "c1"
