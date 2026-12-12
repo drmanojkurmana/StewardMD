@@ -24,7 +24,8 @@
       "Carriers of sickle cell trait (HbAS) outnumber patients with disease ~25 to 1; trait is usually benign with normal life expectancy, but carries a small risk of sudden death from heat-related exertional rhabdomyolysis and complications such as haematuria, papillary necrosis, hyposthenuria, splenic infarction at altitude and increased VTE risk (p.772, 775).",
       "Autosplenectomy from repeated childhood splenic infarction is usual in sickle cell anaemia; a palpable spleen after age 5 suggests a coexisting genotype (e.g. thalassaemia or HbC) (p.769-770 reference and Table 103-2).",
       "Hydroxyurea (acting mainly by inducing HbF) is standard of care for all patients with sickle cell anaemia and HbS-beta0 thalassaemia regardless of symptoms; in adults it roughly halves pain and acute chest syndrome and reduced mortality by 49% over 17.5 years (p.775).",
-      "Cure is possible with HLA-identical related-donor allogeneic stem cell transplant (event-free survival >95%, though only ~15% of patients have a fully matched donor) and with two approved ex vivo autologous gene therapies (lentiviral betaT87Q HbA gene; CRISPR/Cas9 disruption of the BCL11A enhancer) (p.775-776)."
+      "Cure is possible with HLA-identical related-donor allogeneic stem cell transplant (event-free survival >95%, though only ~15% of patients have a fully matched donor) and with two approved ex vivo autologous gene therapies (lentiviral betaT87Q HbA gene; CRISPR/Cas9 disruption of the BCL11A enhancer) (p.775-776).",
+      "Voxelotor is no longer an option: it was withdrawn from the market in September 2024 after later studies showed more pain crises and more deaths than in comparison groups (FDA, Sep 2024)."
     ],
     "pathophysiology": "HbS behaves like HbA except that it polymerises when deoxygenated: contacts between beta6 valine residues of deoxy-HbS and beta/alpha-globin residues form hemoglobin fascicles that injure the sickle erythrocyte, after a delay between initiation of polymerisation and accumulation of damaging polymer. Polymerisation depends on roughly the 30th power of hemoglobin concentration, so small changes in concentration or cell dehydration have large effects. Membrane vesiculation/microparticle release, activation of dehydrating channels (Gardos, K/Cl cotransport, Psickle) which raise mean corpuscular HbS concentration and reduce deformability, translocation of phosphatidylserine to the outer membrane leaflet, and oxidation produce irreversibly sickled cells (ISCs) that remain deformed regardless of oxygenation. Sickle erythrocytes adhere to endothelium and other blood cells, occluding small and large vessels (vaso-occlusion), and survive <20 days (normal ~120), haemolysing intra- and extravascularly. Intravascular haemolysis depletes haptoglobin and hemopexin and liberates heme, arginase and other DAMPs which scavenge nitric oxide, activate platelets and endothelium, reduce antioxidant activity, cause vasoconstriction and drive inflammation (p.772-774).",
     "additionalDifferentials": [],
@@ -60,7 +61,10 @@
     ],
     "severityClassification": "Severity is largely defined by genotype: sickle cell trait (HbAS, usually benign); sickle cell anaemia (HbSS, vaso-occlusion- and haemolysis-related complications, Hb ~7-10 g/dL); HbS-beta0 thalassaemia (complication rate similar to HbSS); HbS-beta+ thalassaemia (~half the rate of HbSS depending on percent HbA); HbSC disease (near-asymptomatic to as severe as HbSS, ~half the complication rate, increased retinopathy risk); HbSE (resembles HbS-beta+ thalassaemia, often Asian/Indian ancestry); and HbSS-alpha thalassaemia (phenocopies HbS-beta0 thalassaemia with fewer strokes/leg ulcers and less pulmonary/renal disease). HbF level (influenced by HbS haplotype) modifies severity (p.772).",
     "references": [
-      "Harrison 22e p.769-776"
+      "Harrison 22e p.769-776",
+      "FDA alert on the market withdrawal of voxelotor, Sep 2024",
+      "EMA recommendation to revoke crizanlizumab after the STAND trial, May 2023",
+      "FDA approval extending exa-cel to age 2 and older, Jul 2026"
     ],
     "crossLinks": [
       "pneumococcal_disease"
@@ -72,7 +76,7 @@
       "Red-cell transfusion or exchange transfusion for acute chest syndrome, stroke and other severe complications, with a chronic transfusion programme for stroke prevention",
       "Transcranial Doppler screening in children to identify those needing transfusion for primary stroke prevention",
       "Surveillance for chronic complications including retinopathy, pulmonary hypertension via tricuspid regurgitant jet velocity, nephropathy with microalbuminuria screening, priapism and leg ulcers",
-      "Allogeneic haematopoietic stem cell transplantation and emerging gene therapy as curative options for severe disease, alongside folic acid supplementation",
+      "Allogeneic haematopoietic stem cell transplantation, or approved gene therapy (exa-cel or lovo-cel), as curative options for severe disease, alongside folic acid supplementation",
       "Genetic counselling with cascade and antenatal screening, and coordinated multidisciplinary specialist care"
     ]
   },
@@ -513,7 +517,7 @@
               "text": "Recurrent pain despite hydroxyurea"
             },
             {
-              "text": "Trial evidence limited and conflicting"
+              "text": "Crizanlizumab failed its confirmatory STAND trial and lost EU approval in 2023; voxelotor was withdrawn in Sep 2024"
             }
           ],
           "cite": "c3"
@@ -534,7 +538,7 @@
           "parameter": "Gene therapy (lovo-cel, exa-cel)",
           "cells": [
             {
-              "text": "Age 12 and older"
+              "text": "Exa-cel from age 2 (Jul 2026); lovo-cel from age 12"
             },
             {
               "text": "Autologous edited or transduced stem cells"

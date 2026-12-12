@@ -22,7 +22,7 @@
       "Because early spread to the liver bed and regional nodes is common, tumour depth of invasion into the gallbladder wall strongly determines the extent of surgery needed",
       "An unexpected malignancy found on histology after a routine cholecystectomy usually requires re-staging and consideration of a more extensive re-resection",
       "Complete surgical resection with adequate margins, often including a wedge of adjacent liver and regional lymphadenectomy, offers the only realistic chance of cure",
-      "For unresectable or metastatic disease, systemic chemotherapy with gemcitabine-based platinum regimens is the standard backbone, and biliary drainage is used to palliate obstructive jaundice",
+      "For unresectable or metastatic disease, gemcitabine-cisplatin with a PD-1 or PD-L1 inhibitor (durvalumab or pembrolizumab) is the standard first-line treatment, and biliary drainage is used to palliate obstructive jaundice",
       "Anatomical association with pancreaticobiliary maljunction and geographic clustering point to both anatomical and environmental contributions to risk"
     ],
     "pathophysiology": "Gallbladder cancer usually arises from the mucosal epithelium, most commonly as adenocarcinoma, through a sequence of chronic inflammation, metaplasia, dysplasia, and invasive carcinoma. Prolonged mechanical and inflammatory irritation from gallstones and chronic cholecystitis is thought to drive this progression. The thin gallbladder wall and its lack of a serosa on the hepatic surface allow early direct extension into the adjacent liver and rapid access to lymphatics and the peritoneum, explaining the tendency for early regional nodal and hepatic spread.",
@@ -56,7 +56,10 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "DeVita's Cancer: Principles & Practice of Oncology"
+      "DeVita's Cancer: Principles & Practice of Oncology",
+      "TOPAZ-1 trial of durvalumab with gemcitabine-cisplatin (FDA approval Sep 2022)",
+      "KEYNOTE-966 trial of pembrolizumab with gemcitabine-cisplatin (FDA approval Oct 2023)",
+      "FDA accelerated approval of zanidatamab for HER2-positive biliary tract cancer (Nov 2024)"
     ],
     "crossLinks": [],
     "management": [
@@ -69,9 +72,9 @@
       "Offer adjuvant systemic therapy, most commonly a fluoropyrimidine-based regimen, after resection given the high relapse risk, recognizing this evidence is extrapolated from biliary tract cancer trials as a group rather than GBC-specific data.",
       "Consider adjuvant radiotherapy or chemoradiotherapy individually with the multidisciplinary team, particularly for positive margins or suspected residual disease, since supporting evidence is retrospective and heterogeneous.",
       "For unresectable disease confined to the liver bed or locoregional area, consider chemoradiation; use external beam radiotherapy for symptom palliation (e.g. jaundice), sometimes with a fluoropyrimidine-based agent, though durable tumor control is uncommon.",
-      "For metastatic or extrahepatic unresectable disease, first-line therapy is a gemcitabine-platinum doublet, the accepted biliary tract cancer backbone; clinical trial enrollment, including genomic-profiling-directed trials, is an appropriate alternative.",
+      "For metastatic or extrahepatic unresectable disease, first-line therapy is gemcitabine-cisplatin plus a PD-1 or PD-L1 inhibitor (durvalumab, TOPAZ-1, or pembrolizumab, KEYNOTE-966), both of which improved overall survival in biliary tract cancer; clinical trial enrollment, including genomic-profiling-directed trials, is an appropriate alternative.",
       "For second-line therapy after progression on gemcitabine-platinum, an oxaliplatin-containing regimen (such as a FOLFOX-type combination) can be considered, though no single standard is established.",
-      "Consider genomic and HER2 testing in advanced disease to identify candidates for targeted therapy or a clinical trial (FGFR2 and IDH1 inhibitors are better established in cholangiocarcinoma generally; HER2-directed therapy shows early signals in GBC), rather than treating these as settled standard of care.",
+      "Consider genomic and HER2 testing in advanced disease to identify candidates for targeted therapy or a clinical trial (FGFR2 and IDH1 inhibitors are better established in cholangiocarcinoma generally; HER2 amplification is relatively common in GBC, and the HER2 bispecific antibody zanidatamab is FDA approved (Nov 2024) for previously treated HER2 IHC 3+ biliary tract cancer), using them after first-line therapy where an alteration is found.",
       "Start palliative care and goals-of-care discussions early in advanced unresectable disease, focusing on relief of biliary obstruction (endoscopic or percutaneous drainage/stenting), prevention of bowel obstruction, and symptom control; surgical bypass or resection of metastatic/distant nodal disease is not generally justified.",
       "After curative-intent resection, follow up with periodic clinical review, cross-sectional imaging, and tumor markers (CA 19-9 and CEA); in advanced disease on chemotherapy, monitor response with periodic imaging and clinical review, and transition to second-line therapy or best supportive care based on progression and performance status."
     ]
@@ -357,7 +360,7 @@
           "parameter": "First-line therapy for metastatic disease",
           "cells": [
             {
-              "text": "Gemcitabine-platinum doublet"
+              "text": "Gemcitabine-cisplatin plus durvalumab or pembrolizumab"
             }
           ],
           "cite": "c1"
@@ -464,7 +467,7 @@
         {
           "id": "n10",
           "type": "action",
-          "text": "Gemcitabine-platinum doublet for metastatic disease; oxaliplatin-based second line",
+          "text": "Gemcitabine-cisplatin plus durvalumab or pembrolizumab for metastatic disease; oxaliplatin-based second line",
           "cite": "c1"
         },
         {
