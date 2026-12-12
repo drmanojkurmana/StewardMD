@@ -1,8 +1,8 @@
 name: Android MaiK book core
 
 # Builds rust/maik-book (feature "jni") into the libmaik_book.so files the Android plugin loads, with the runner's NDK,
-# checks them, compiles the plugin's Java against Capacitor, and (run by hand with commit=true) commits the libraries to
-# the branch it ran on. The libraries are committed so an Android app build needs no Rust, like the iOS xcframework.
+# checks them, compiles the plugin's Java against Capacitor, and commits the libraries to the branch it ran on (a push to a
+# claude/ branch that changes the Rust or the plugin, or a run by hand with commit=true). A pull request only checks. The libraries are committed so an Android app build needs no Rust, like the iOS xcframework.
 on:
   workflow_dispatch:
     inputs:
@@ -10,6 +10,14 @@ on:
         description: "Commit the built libraries to this branch"
         type: boolean
         default: true
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "rust/maik-book/**"
+      - "local-plugins/capacitor-maik-book/android/**"
+      - "!local-plugins/capacitor-maik-book/android/src/main/jniLibs/**"
+      - "scripts/build-maik-book-android.sh"
+      - ".github/workflows/maik-book-android.yml"
   pull_request:
     paths:
       - "rust/maik-book/**"
@@ -47,7 +55,7 @@ jobs:
           name: maik-book-jnilibs
           path: local-plugins/capacitor-maik-book/android/src/main/jniLibs
       - name: Commit the libraries
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.commit }}
+        if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.commit) }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
