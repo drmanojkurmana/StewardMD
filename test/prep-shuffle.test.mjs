@@ -143,3 +143,70 @@ test("flag: default on, smd_prep_shuffle=0 or ?shuffle=0 turns it off", () => {
   delete globalThis.localStorage;
   delete globalThis.location;
 });
+
+test("phase 2: mapIndex is the inverse of unmapIndex (saved answers and server keys)", () => {
+  const c = S.shuffleItem(item(["alpha", "beta", "gamma", "delta"], 1), "att1");
+  for (let stored = 0; stored < 4; stored++) assert.equal(S.unmapIndex(c, S.mapIndex(c, stored)), stored);
+  for (let shown = 0; shown < 4; shown++) assert.equal(S.mapIndex(c, S.unmapIndex(c, shown)), shown);
+  const plain = item(["alpha", "beta", "gamma", "delta"], 1);
+  assert.equal(S.mapIndex(plain, 2), 2);
+  assert.equal(S.mapIndex(c, -1), -1);
+});
+
+test("phase 2: Arena event answers unmap to stored order, the returned key maps back to shown", () => {
+  const AR = req(join(ROOT, "prep-arena.js"));
+  const c = S.shuffleItem(item(["alpha", "beta", "gamma", "delta"], 1), "ev1");
+  const shownPick = c.o.indexOf("alpha"); // stored 0
+  assert.deepEqual(AR.answersOf([c], [shownPick]), { q1: 0 });
+  assert.deepEqual(AR.answersOf([c], [-1]), {});
+  assert.equal(AR.shownOf(c._shuf, c._a0), c.a, "server key (stored) lands on the shown key seat");
+  assert.equal(AR.storedOf(c._shuf, c.a), c._a0);
+});
+
+test("phase 2: a battle round permutes at the paint, picks send stored, the log stays stored", () => {
+  const AR = req(join(ROOT, "prep-arena.js"));
+  globalThis.PREP_SHUFFLE = S;
+  try {
+    const t0 = 1000000, o = ["alpha", "beta", "gamma", "delta"];
+    const open = () => {
+      let b = AR.battleStep(AR.battleNew(), { t: "match", id: "m1", opp: { name: "R", rating: 1200 }, n: 7, secs: 20 }, t0);
+      return AR.battleStep(b, { t: "q", i: 0, q: "Stem?", o: o, deadline: t0 + 15000 }, t0);
+    };
+    const b = open();
+    assert.ok(Array.isArray(b.perm) && b.perm.length === 4);
+    assert.deepEqual(b.perm.slice().sort((x, y) => x - y), [0, 1, 2, 3]);
+    assert.deepEqual(b.o, o, "state keeps stored order");
+    const shownO = b.perm.map((si) => b.o[si]);
+    assert.equal(shownO[AR.shownOf(b.perm, 2)], "gamma", "stored key 2 shows gamma at its shown seat");
+    for (let shown = 0; shown < 4; shown++) assert.equal(AR.storedOf(b.perm, shown), b.perm[shown]);
+    assert.deepEqual(open().perm, b.perm, "a resent question (reconnect) keeps the same order");
+    const r = AR.battleStep(b, { t: "r", i: 0, a: 2, you: { k: 0, pts: 0 }, opp: { k: 2, pts: 20 }, score: [0, 20] }, t0 + 1000);
+    assert.deepEqual(r.log[0].o, o);
+    assert.equal(r.log[0].a, 2);
+    assert.equal(r.log[0].k, 0);
+  } finally { delete globalThis.PREP_SHUFFLE; }
+});
+
+test("phase 2: Tests 2 records send the stored chosen index, not the shown one", () => {
+  const A = req(join(ROOT, "prep-assess.js"));
+  const c = S.shuffleItem(item(["alpha", "beta", "gamma", "delta"], 0, { _s: "s1", _m: "m1" }), "att1");
+  const shownBeta = c.o.indexOf("beta"); // stored 1, wrong pick
+  const rec = A.result({ attempt_id: "a1", test_type: "daily10", started: Date.now(), finished: Date.now(), items: [c], ans: [shownBeta], mark: {}, ms: [100] }, A.profile("neet-pg"), {});
+  assert.equal(rec.items[0].chosen, 1);
+  assert.equal(rec.items[0].correct, false);
+  const right = A.result({ attempt_id: "a1", test_type: "daily10", started: Date.now(), finished: Date.now(), items: [c], ans: [c.a], mark: {}, ms: [100] }, A.profile("neet-pg"), {});
+  assert.equal(right.items[0].chosen, 0);
+  assert.equal(right.items[0].correct, true);
+});
+
+test("phase 2: a saved practice set keeps answers in stored order (psPack unmaps shown picks)", () => {
+  const P = req(join(ROOT, "prep.js"));
+  const c = S.shuffleItem(item(["alpha", "beta", "gamma", "delta"], 0, { _s: "s1", _m: "m1" }), "att1");
+  const shownBeta = c.o.indexOf("beta");
+  const e = P.psPack([c], [shownBeta], null, { title: "T", kind: "custom", mode: "study" }, 1000);
+  assert.equal(e.a[0], 1, "stored pick kept, so openSet can map it into its fresh order");
+  assert.equal(e.ok, 0);
+  const e2 = P.psPack([c], [c.a], null, { title: "T", kind: "custom", mode: "study" }, 1000);
+  assert.equal(e2.a[0], 0);
+  assert.equal(e2.ok, 1);
+});

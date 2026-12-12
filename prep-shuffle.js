@@ -219,10 +219,17 @@
     var old = item._shuf[shown];
     return old == null ? shown : old;
   }
+  /* mapIndex(item, stored): the shown index behind a stored-order index (the inverse of
+     unmapIndex; for saved answers and server keys). The stored index itself when never shuffled. */
+  function mapIndex(item, stored) {
+    if (!item || !item._shuf || stored == null || stored < 0) return stored;
+    var at = item._shuf.indexOf(stored);
+    return at >= 0 ? at : stored;
+  }
 
   var PURE = { enabled: enabled, hashStr: hashStr, isPinnedText: isPinnedText, isOrdinalSet: isOrdinalSet,
     hasLetterCombo: hasLetterCombo, permFor: permFor, remapExp: remapExp, shuffleItem: shuffleItem,
-    shuffleItems: shuffleItems, unmapIndex: unmapIndex };
+    shuffleItems: shuffleItems, unmapIndex: unmapIndex, mapIndex: mapIndex };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
   G.PREP_SHUFFLE = PURE;
 })(typeof window !== "undefined" ? window : this);

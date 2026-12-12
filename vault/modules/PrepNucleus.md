@@ -2587,3 +2587,25 @@ letter-keyed `x.others`/`why_wrong`, `options` notes, and letter references in `
 - **Tests:** `test/prep-shuffle.test.mjs` (distribution over the 312-item real corpus in
   `test/prep-expfmt-corpus.json`: stored A share 47%, shuffled 22%; pinned last; ordinal sets; letter remap;
   flag). No headless UI run yet (phase 2). Not seen on a phone yet.
+
+### Phase 2 (2026-12-12, loader `prep264`, `sw.js` `-shuf2`)
+Every remaining MCQ surface shuffles, and every stored-order boundary unmaps:
+- **Runner custom runs** (`prep.js runQuestions`): the `!opts.custom` guard is gone. Arena events unmap at the seam
+  (`prep-arena.js answersOf` sends stored indices; the returned key maps back to the shown seat in `submitEvent`),
+  Boss battles and Revenge compare shown answers with shown keys.
+- **Arena battle** (`prep-arena.js`): `battleStep` stores `b.perm` (shown -> stored, seeded by battle id + round,
+  so a reconnect resend shows the same order). State, result key, both picks and the Revenge log stay stored;
+  only the paint (`dispO`, mapped key/picks) and the pick send (`storedOf`) convert. `shownOf`/`storedOf` exported.
+- **Own renders:** Play swipe feed cards (`prep-play.js`, one seed per feed session; voice mode already rides the
+  runner; Spot diagnosis already shuffles seeded per day for everyone), onboarding first question (`prep-ob2.js`),
+  MediGram reels and the Saved reel (`prep-medigram.js`, one seed per reel session).
+- **Saved sets:** `psPack` stores answers in stored order; `openSet` shuffles afresh and maps stored answers into
+  the shown order. Sets saved by phase 1 alone (same day) kept shown answers and may highlight the wrong pick.
+- **Statistics in stored order:** `record()` unmaps for the confusion matrix, coach pairs and anonymous practice
+  stats (`prep-tools.js statRow` compares against `_a0`); `peerHtml` walks stored percentages in shown order;
+  Tests 2 `prep-assess.js result()` sends stored `chosen` and stored confused-pair indices.
+- `PREP_SHUFFLE.mapIndex(item, stored)` added (inverse of `unmapIndex`).
+- **Tests:** `test/prep-shuffle.test.mjs` now 15/15 (phase 2: mapIndex inverse, Arena answers/key, battle perm and
+  stored log, Tests 2 stored chosen, psPack stored answers); `prep-assess`, `prep-play`, `prep-tools`,
+  `prep-expfmt`, `sw-activate` and `prep-app` suites pass. Headless UI harnesses could not run in the phase 2
+  sandbox (`listen EPERM`, escalation denied); still not seen on a phone. KardiQ X quiz is phase 3.

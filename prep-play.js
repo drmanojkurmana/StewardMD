@@ -604,13 +604,25 @@
     });
     return out;
   }
+  // Option shuffle for the feed own-render cards (phase 2): one seed per feed session, so a card keeps
+  // its order across re-renders and a new feed reshuffles. Answers record through H.record, which unmaps.
+  function feedSeed() {
+    var own = "";
+    try { own = G.localStorage.getItem("smd_prep_owner") || ""; } catch (e) {}
+    return own + ":feed:" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  }
+  function shufCards(cards, seed) {
+    if (!G.PREP_SHUFFLE || !G.PREP_SHUFFLE.enabled || !G.PREP_SHUFFLE.enabled()) return cards;
+    (cards || []).forEach(function (c) { if (c.kind === "q") c.it = G.PREP_SHUFFLE.shuffleItem(c.it, seed); });
+    return cards;
+  }
   function openFeed() {
     if (!proOk()) return;
-    P.feed = { cards: [], seen: {}, imgs: [], loading: true, done: 0, right: 0 };
+    P.feed = { cards: [], seen: {}, imgs: [], loading: true, done: 0, right: 0, seed: feedSeed() };
     H.push(renderFeed);
     Promise.all([draw(4, "feed"), spotPool()]).then(function (x) {
       var f = P.feed; if (!f) return;
-      f.imgs = x[1] || []; f.cards = feedCards(x[0].slice(0, FEED_BATCH), f.imgs, f.seen); f.loading = false;
+      f.imgs = x[1] || []; f.cards = shufCards(feedCards(x[0].slice(0, FEED_BATCH), f.imgs, f.seen), f.seed); f.loading = false;
       onScreen(renderFeed);
     }, function () { if (P.feed) { P.feed.loading = false; P.feed.err = true; onScreen(renderFeed); } });
   }
@@ -639,7 +651,7 @@
     var f = P.feed; if (!f || f.loading) return;
     f.loading = true;
     draw(4, "feed" + Date.now()).then(function (items) {
-      var box = H.root().querySelector("#pvFeed"), start = f.cards.length, more = feedCards(items.slice(0, FEED_BATCH), f.imgs, f.seen);
+      var box = H.root().querySelector("#pvFeed"), start = f.cards.length, more = shufCards(feedCards(items.slice(0, FEED_BATCH), f.imgs, f.seen), f.seed || (f.seed = feedSeed()));
       f.cards = f.cards.concat(more); f.loading = false;
       if (!box) return onScreen(renderFeed);
       var end = box.querySelector(".vf-end");

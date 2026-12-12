@@ -53,13 +53,14 @@
     return n;
   }
   // One stats row for practice, or null (own deck, no option index the server accepts, a bad id).
+  // chosen is the stored-order index (record unmaps it); the row compares it with the stored key _a0.
   function statRow(it, chosen, ms) {
     if (!it || it.id == null || it._s === "deck" || it.qg) return null;
     var id = String(it.id);
     if (!/^[A-Za-z0-9_.:-]{2,100}$/.test(id)) return null;
     if (chosen > 3 || (it.o && it.o.length > 4)) return null;
     var secs = Math.max(0, Math.min(3600, Math.round((ms || 0) / 1000)));
-    return chosen >= 0 ? [id, chosen === it.a ? 1 : 0, secs, chosen] : [id, null, secs, -1];
+    return chosen >= 0 ? [id, chosen === (it._a0 != null ? it._a0 : it.a) ? 1 : 0, secs, chosen] : [id, null, secs, -1];
   }
   // The stats endpoint knows test profiles and the exam tabs; the two MRCP tabs share "mrcp".
   function statExam(tab) { tab = String(tab || ""); return tab.indexOf("mrcp") === 0 ? "mrcp" : tab; }
@@ -252,7 +253,9 @@
     var n = Math.min(d.o.length, (it.o || []).length);
     var rows = "";
     for (var k = 0; k < n; k++) {
-      var p = Math.max(0, Math.min(100, d.o[k] || 0)), cls = k === it.a ? " ok" : k === chosen ? " me" : "";
+      // Server percentages are stored order; the row is drawn in shown order, so walk shown positions.
+      var sk = it._shuf ? it._shuf[k] : k;
+      var p = Math.max(0, Math.min(100, d.o[sk] || 0)), cls = k === it.a ? " ok" : k === chosen ? " me" : "";
       rows += '<li class="px-pr' + cls + '"><span class="pn-l">' + L[k] + '</span><span class="px-pb" aria-hidden="true"><i style="transform:scaleX(' + (p / 100).toFixed(3) + ')"></i></span><span class="px-pv">' + p + "%</span>" +
         '<span class="pn-sr">Option ' + L[k] + ", " + p + " percent" + (k === it.a ? ", the right answer" : "") + (k === chosen ? ", your pick" : "") + "</span></li>";
     }
