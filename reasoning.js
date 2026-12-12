@@ -3127,7 +3127,7 @@
     var srcName = referenceTitle(e.source);
     var references = (e.references || []).map(referenceTitle).filter(function (name, i, all) { return name && all.indexOf(name) === i; });
     if (!references.length && srcName) references.push(srcName);
-    references = references.slice(0, 3);
+    references = references.slice(0, 8);   // Owner 2026-12-12: every reference behind an update is named at the end of the page
     return {
       _id: id, srcKey: "harrison", icon: rIco("book"),
       sourceName: srcName,
@@ -4354,7 +4354,7 @@
         (ix && ix.length ? sec("Key investigations", '<ul class="dx-mgmt-ul">' + ix.slice(0, 8).map(li).join("") + '</ul>') : '') +
         (m && m.dispo ? sec("Disposition", '<p>' + medFormat(m.dispo) + '</p>') : '') +
         (red && red.length ? sec("Red flags", '<ul class="dx-mgmt-ul">' + red.map(li).join("") + '</ul>', "danger") : '') +
-        (m && m.src ? '<p class="dx-mgmt-src">Source: ' + esc(m.src) + '</p>' : '') +
+        (m && m.src ? '<p class="dx-mgmt-src">Reference: ' + esc(m.src) + '</p>' : '') +
       '</div>';
     el.innerHTML = html;
     el.classList.add("on");
@@ -4929,7 +4929,7 @@
     else {
       if (briefTx && briefTx.length) rdMgmt += '<ol class="dx-mgmt-tx">' + briefTx.map(function (x) { return '<li>' + medFormat(x) + '</li>'; }).join("") + '</ol>';
       if (dm && dm.dispo) rdMgmt += '<p><b>Disposition.</b> ' + medFormat(dm.dispo) + '</p>';
-      if (dm && dm.src) rdMgmt += '<p class="dx-mgmt-src">Source: ' + esc(dm.src) + '</p>';
+      if (dm && dm.src) rdMgmt += '<p class="dx-mgmt-src">Reference: ' + esc(dm.src) + '</p>';
       if (!refInf && dm && dm.dx) rdConfirm = '<p><b>How to confirm.</b> ' + medFormat(dm.dx) + '</p>';
       if (refInf && briefTx && dm && dm.ix && dm.ix.length) rdKeyIx = dm.ix.slice(0, 8);
     }
@@ -6323,10 +6323,10 @@
       '<div class="kblib-section-heading"><h2>Specialties</h2><span>' + branches.length + ' branches</span></div><div class="kblib-tiles">' + featured.map(tile).join("") + '</div>' +
       '<details class="kblib-all-branches"><summary>See all medical branches</summary><div class="kblib-tiles">' + branches.filter(function (b) { return featured.indexOf(b) < 0; }).map(tile).join("") + '</div></details></div>' +
       '<div class="kblib-section-heading"><h2 id="kblibResultsTitle">Disease index</h2><button type="button" id="kblibClear" class="kblib-clear">Clear filters</button></div>' +
-      '<details class="kblib-refine"><summary>Refine by type, source or branch</summary><div class="kblib-filters">' +
+      '<details class="kblib-refine"><summary>Refine by type, collection or branch</summary><div class="kblib-filters">' +
         '<div class="kblib-grp"><span class="kblib-lbl">Type</span>' +
           f(_libState.cls === "all", "cls", "all", "All") + f(_libState.cls === "inf", "cls", "inf", 'Infective') + f(_libState.cls === "ni", "cls", "ni", 'Non-infective') + '</div>' +
-        '<div class="kblib-grp"><span class="kblib-lbl">Source</span>' +
+        '<div class="kblib-grp"><span class="kblib-lbl">Collection</span>' +
           f(_libState.src === "all", "src", "all", "All") + f(_libState.src === "dx", "src", "dx", "Diagnostic") + f(_libState.src === "ref", "src", "ref", "Reference") + '</div></div>' +
       '<div class="kblib-grp" style="margin:8px 0 4px"><span class="kblib-lbl">System</span>' +
         f(_libState.branch === "all", "br", "all", "All") +
@@ -9355,7 +9355,7 @@
     if (reg.interactions) rows.push(["Interactions", reg.interactions.join("; ")]);
     if (reg.aeWatchlist) rows.push(["Adverse-effect watchlist", reg.aeWatchlist.join("; ")]);
     if (reg.escalation) rows.push(["Escalation", reg.escalation]);
-    if (reg.source) rows.push(["Source", reg.source]);
+    if (reg.source) rows.push(["Reference", reg.source]);
     return '<details class="smd-tb-det"><summary>Show details</summary><ul>' + rows.map(function (r) { return '<li><b>' + esc(r[0]) + ':</b> ' + esc(r[1]) + '</li>'; }).join("") + '</ul></details>';
   }
   function smdTbRecalc() {
@@ -9396,7 +9396,7 @@
       }
       // sources
       var srcs = SMD_TB.data().reg;
-      html += '<div class="smd-tb-sec"><b>Sources</b><div class="smd-tb-src">' + esc(srcs.primarySource.label) + (srcs.referenceSources ? " · " + srcs.referenceSources.map(function (s) { return s.label; }).join(" · ") : "") + '</div></div>';
+      html += '<div class="smd-tb-sec"><b>References</b><div class="smd-tb-src">' + esc(srcs.primarySource.label) + (srcs.referenceSources ? " · " + srcs.referenceSources.map(function (s) { return s.label; }).join(" · ") : "") + '</div></div>';
       lines.innerHTML = html;
     } catch (e) { /* never break the page */ }
   }

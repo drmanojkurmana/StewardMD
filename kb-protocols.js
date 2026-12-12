@@ -199,7 +199,7 @@
     var intro = '<header class="kblib-tool-intro">' + brandHTML() +
       '<h1>Protocols</h1>' +
       "<p>" + (idx ? "<strong>" + plural(total, "protocol") + "</strong> across " + plural(nSubj, "subject") + ", " : "Stepwise protocols ") +
-      "compiled from current national and international guidelines. Each protocol cites its sources.</p>" +
+      "compiled from current national and international guidelines. Each protocol lists its references.</p>" +
       '<label for="kbpQ">Search protocols</label><div class="kblib-searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
       '<input id="kbpQ" class="kblib-tool-search" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Condition, drug or abbreviation" value="' + esc(st.q) + '"></div>' +
       '<div id="kbpCount" class="kblib-tool-count" role="status"></div></header>';
@@ -210,7 +210,7 @@
       return;
     }
     var notice = total
-      ? '<div class="kbp-status kbp-status-note" role="note">Each protocol cites the guidelines it follows. Verify doses and thresholds against the source and your local protocol before use.</div>'
+      ? '<div class="kbp-status kbp-status-note" role="note">Each protocol cites the guidelines it follows. Verify doses and thresholds against the referenced guideline and your local protocol before use.</div>'
       : "";
     var chip = function (key, label, count) {
       var on = st.subject === key;
@@ -265,10 +265,10 @@
   }
   function statusHTML(p) {
     var r = p.review || {}, date = fmtDate(r.compiled);
-    if (r.status === "approved") return '<div class="kbp-status kbp-status-approved" role="note"><strong>Approved</strong>' + (r.reviewer ? " by " + esc(r.reviewer) : "") + ". Still verify against the cited source and your local protocol.</div>";
-    if (r.status === "reviewed") return '<div class="kbp-status kbp-status-reviewed" role="note"><strong>Clinically reviewed</strong>' + (r.reviewer ? " by " + esc(r.reviewer) : "") + ". Verify against the cited source and your local protocol.</div>";
+    if (r.status === "approved") return '<div class="kbp-status kbp-status-approved" role="note"><strong>Approved</strong>' + (r.reviewer ? " by " + esc(r.reviewer) : "") + ". Still verify against the referenced guideline and your local protocol.</div>";
+    if (r.status === "reviewed") return '<div class="kbp-status kbp-status-reviewed" role="note"><strong>Clinically reviewed</strong>' + (r.reviewer ? " by " + esc(r.reviewer) : "") + ". Verify against the referenced guideline and your local protocol.</div>";
     return '<div class="kbp-status kbp-status-note" role="note">' + (date ? "Compiled " + date + " from the guidelines cited below. " : "") +
-      "Verify every dose and threshold against the source and your local protocol before use.</div>";
+      "Verify every dose and threshold against the referenced guideline and your local protocol before use.</div>";
   }
   /** The protocol reader as an HTML string. Shared by the Knowledge Library and the OPD Protocol tab.
    *  opts.idPrefix  prefix for section ids (jump targets), so two readers in one DOM never collide
@@ -426,10 +426,10 @@
         }).join("") + "</dl></section>"
       : "";
     if (drugs) toc.push('<button type="button" class="kbp-jump" data-kbp-jump="' + pre + 'Drugs">Drugs</button>');
-    toc.push('<button type="button" class="kbp-jump" data-kbp-jump="' + pre + 'Sources">Sources</button>');
-    var sources = '<section class="kbp-sec kbp-sources" id="' + pre + 'Sources"><h2><span class="kbp-kind">Evidence</span>Sources</h2><ol>' + (p.sources || []).map(function (s) {
+    toc.push('<button type="button" class="kbp-jump" data-kbp-jump="' + pre + 'Sources">References</button>');
+    var sources = '<section class="kbp-sec kbp-sources" id="' + pre + 'Sources"><h2><span class="kbp-kind">Evidence</span>References</h2><ol>' + (p.sources || []).map(function (s) {
       return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a><span>' + esc(s.org) + " · " + esc(s.year) + "</span></li>";
-    }).join("") + '</ol><p class="kbp-foot">Links open the official source. Always consult the current published version. Decision support only: not a substitute for clinical judgement. ' + esc(DUTY_LINE) + '</p></section>';
+    }).join("") + '</ol><p class="kbp-foot">Links open the official guideline. Always consult the current published version. Decision support only: not a substitute for clinical judgement. ' + esc(DUTY_LINE) + '</p></section>';
     return '<div class="kbp-reader">' +
       (opts.back ? '<button type="button" class="kbp-back" data-kbp-back aria-label="Back to protocols"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>All protocols</span></button>' : "") +
       '<header class="kblib-tool-intro kbp-hero">' + (opts.brand ? brandHTML() : "") + '<span class="kblib-tool-kicker">' + esc(subjectLabel(p.subject)) + "</span><h1>" + esc(p.title) + "</h1>" +
@@ -502,7 +502,7 @@
         n++; body.push(n + ". " + l.text);
       });
       var foot = field === PLAN_FIELD
-        ? "Verify every dose and threshold against the source and your local protocol." + (src ? " Source: " + src + "." : "")
+        ? "Verify every dose and threshold against the referenced guideline and your local protocol." + (src ? " Reference: " + src + "." : "")
         : "";
       blocks.push({ field: field, label: FIELD_LABEL[field] || field, count: mine.length,
         text: [head].concat(body).concat(foot ? [foot] : []).join("\n") });
