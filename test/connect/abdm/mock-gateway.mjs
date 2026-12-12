@@ -157,6 +157,15 @@ export async function makeHiuMockGateway({ env, deps, handleIngress, tenantId = 
       const { type, ...body } = await pushPayload({ docs, partial, transactionId });
       return body;
     },
+    // Sign a gateway bearer JWT under the mock CM's pinned RS256 key for V3 callback/push auth.
+    signBearer: async (claimsOver = {}) => {
+      const nowSec = Math.floor(Date.parse(nowIso()) / 1000);
+      return signJws(
+        { alg: "RS256", kid: "abdm-cm-1", typ: "JWT" },
+        { iss: "https://dev.abdm.gov.in/auth/realms/central-registry", exp: nowSec + 600, iat: nowSec - 10, ...claimsOver },
+        rsa.privateKey
+      );
+    },
   };
 
   async function pushPayload({ docs, partial, transactionId }) {
