@@ -4762,12 +4762,13 @@
       wire();
     }
   }
-  // Submit a "please add this hospital" request → admin review (functions/api/hospital-request).
+  // Submit a "please add this hospital" request → admin review (functions/api/hospital-add-requests/[[path]].js).
+  // Bare /api/hospital-request is the Ward Sync EMR email handler (ghis-ward.js), not this feature.
   // Attaches the Firebase ID token when signed in so the admin sees who asked. Resolves true/false.
   function submitHospitalRequest(name) {
     var base = (window.SMD_API_BASE || "");
     function go(headers) {
-      return fetch(base + "/api/hospital-request", { method: "POST", credentials: "same-origin", headers: headers, body: JSON.stringify({ name: name }) })
+      return fetch(base + "/api/hospital-add-requests", { method: "POST", credentials: "same-origin", headers: headers, body: JSON.stringify({ name: name }) })
         .then(function (r) { return r.ok; }).catch(function () { return false; });
     }
     var h = { "Content-Type": "application/json" };
@@ -4802,7 +4803,7 @@
         '<button data-hadm-decline="' + smdEsc(r.id) + '" style="flex:1;border:1px solid var(--hbd,#e2e8f0);background:none;color:var(--hink,#0f172a);font:600 12px system-ui;border-radius:9px;padding:8px;cursor:pointer">Decline</button></div></div>';
     }
     function load() {
-      hospAdminAuthedFetch("/api/hospital-request").then(function (r) { return r.json(); }).then(function (j) {
+      hospAdminAuthedFetch("/api/hospital-add-requests").then(function (r) { return r.json(); }).then(function (j) {
         if (!j || j.error) { lst.innerHTML = '<div style="padding:14px 2px;color:var(--hmut,#64748b);font:500 12.5px system-ui">' + (j && j.error === "forbidden" ? "Owner sign-in required." : "Couldn't load requests.") + '</div>'; return; }
         var rq = j.requests || [];
         lst.innerHTML = rq.length ? rq.map(row).join("") : '<div style="padding:14px 2px;color:var(--hmut,#64748b);font:500 12.5px system-ui">No pending requests.</div>';
@@ -4814,7 +4815,7 @@
       var id = ap ? ap.getAttribute("data-hadm-approve") : (dc ? dc.getAttribute("data-hadm-decline") : null);
       if (!id) return;
       var btn = ap || dc; btn.disabled = true; btn.textContent = "…";
-      hospAdminAuthedFetch("/api/hospital-request/" + (ap ? "approve" : "decline"), { method: "POST", body: JSON.stringify({ id: id }) })
+      hospAdminAuthedFetch("/api/hospital-add-requests/" + (ap ? "approve" : "decline"), { method: "POST", body: JSON.stringify({ id: id }) })
         .then(function (r) { return r.json(); }).then(function (j) {
           if (j && j.ok) { try { if (window.toast) toast(ap ? "Approved — added to directory" : "Declined"); } catch (e) {} load(); }
           else { btn.disabled = false; btn.textContent = ap ? "Approve" : "Decline"; }

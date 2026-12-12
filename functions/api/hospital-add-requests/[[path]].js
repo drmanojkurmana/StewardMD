@@ -1,9 +1,15 @@
-/* StewardMD — hospital/medical-college "please add this" requests.
+/* StewardMD — hospital/medical-college "please add this" requests (the home.js
+ * add-my-hospital picker and its owner review list).
  *
- *   POST /api/hospital-request            → submit a request (any signed-in or guest user)
- *   GET  /api/hospital-request            → list pending requests            (OWNER only)
- *   POST /api/hospital-request/approve     { id }  → approve + add to directory (OWNER only)
- *   POST /api/hospital-request/decline     { id }  → decline                    (OWNER only)
+ *   POST /api/hospital-add-requests            → submit a request (any signed-in or guest user)
+ *   GET  /api/hospital-add-requests            → list pending requests            (OWNER only)
+ *   POST /api/hospital-add-requests/approve     { id }  → approve + add to directory (OWNER only)
+ *   POST /api/hospital-add-requests/decline     { id }  → decline                    (OWNER only)
+ *
+ * This used to live at functions/api/hospital-request/[[path]].js, but the bare
+ * /api/hospital-request path belongs to the Ward Sync EMR-request email handler
+ * (functions/api/hospital-request.js, used by ghis-ward.js): the exact file won the
+ * bare path, so this submit hit the email handler and the owner GET list got a 405.
  *
  * Requests live in Firestore `hospitalRequests/{id}` { name, state, status, requestedBy, ts };
  * approved ones are copied to `hospitalsApproved/{id}` { name, state } which the client picker can
