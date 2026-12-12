@@ -212,6 +212,26 @@
   function shuffleItems(items, seedKey) {
     return (items || []).map(function (it) { return shuffleItem(it, seedKey); });
   }
+  /* KardiQ X quiz questions ({stem, options, correctIndex, explanation, ...}) use different field
+     names from bank items. shuffleQuizQuestion maps one onto the bank shape, shuffles, and maps
+     back, so the pinned-last, ordinal-set and letter-reference rules are shared. The stored
+     question is never mutated; a question that may not move (or is broken) passes through. */
+  function shuffleQuizQuestion(q, seedKey) {
+    if (!q || !Array.isArray(q.options) || q.options.length < 2) return q;
+    if (typeof q.correctIndex !== "number" || q.correctIndex < 0 || q.correctIndex >= q.options.length) return q;
+    var it = { id: q.id != null ? q.id : q.stem, q: q.stem, o: q.options, a: q.correctIndex, exp: q.explanation };
+    var c = shuffleItem(it, seedKey);
+    if (c === it) return q;
+    var out = {}, k;
+    for (k in q) if (Object.prototype.hasOwnProperty.call(q, k)) out[k] = q[k];
+    out.options = c.o;
+    out.correctIndex = c.a;
+    if (typeof q.explanation === "string") out.explanation = c.exp;
+    return out;
+  }
+  function shuffleQuizQuestions(list, seedKey) {
+    return (list || []).map(function (q) { return shuffleQuizQuestion(q, seedKey); });
+  }
   /* unmapIndex(item, shownIndex): the stored-order index behind a shown index (for stats and
      Arena submits, which speak stored indices). The shown index itself when never shuffled. */
   function unmapIndex(item, shown) {
@@ -229,7 +249,8 @@
 
   var PURE = { enabled: enabled, hashStr: hashStr, isPinnedText: isPinnedText, isOrdinalSet: isOrdinalSet,
     hasLetterCombo: hasLetterCombo, permFor: permFor, remapExp: remapExp, shuffleItem: shuffleItem,
-    shuffleItems: shuffleItems, unmapIndex: unmapIndex, mapIndex: mapIndex };
+    shuffleItems: shuffleItems, unmapIndex: unmapIndex, mapIndex: mapIndex,
+    shuffleQuizQuestion: shuffleQuizQuestion, shuffleQuizQuestions: shuffleQuizQuestions };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
   G.PREP_SHUFFLE = PURE;
 })(typeof window !== "undefined" ? window : this);

@@ -210,3 +210,55 @@ test("phase 2: a saved practice set keeps answers in stored order (psPack unmaps
   assert.equal(e2.a[0], 0);
   assert.equal(e2.ok, 1);
 });
+
+const kxq = (o, a, extra) => Object.assign({ stem: "What is the rhythm?", options: o.slice(), correctIndex: a, explanation: "Ans. (A) alpha. Option B is wrong." }, extra || {});
+
+test("phase 3: KardiQ X questions shuffle through the shared bank rules, stored question untouched", () => {
+  const q = kxq(["alpha", "beta", "gamma", "delta"], 0, { category: "rhythm", lessonId: "l1", stemImg: "x.png" });
+  const c = S.shuffleQuizQuestion(q, "kx-session1");
+  assert.notEqual(c, q);
+  assert.equal(c.options[c.correctIndex], "alpha", "correct text follows correctIndex");
+  assert.deepEqual(q.options, ["alpha", "beta", "gamma", "delta"]);
+  assert.equal(q.correctIndex, 0);
+  assert.equal(c.category, "rhythm");
+  assert.equal(c.lessonId, "l1");
+  assert.equal(c.stemImg, "x.png");
+  assert.equal(c.stem, q.stem);
+  // explanation letter references follow the moved options (alpha was A, beta was B)
+  assert.ok(c.explanation.includes("(A)") === false || c.explanation.includes("(" + LET[c.correctIndex] + ") alpha"), c.explanation);
+  assert.ok(c.explanation.includes("Option " + LET[c.options.indexOf("beta")] + " is wrong"), c.explanation);
+  assert.ok(q.explanation.includes("(A) alpha"), "stored explanation untouched");
+});
+
+test("phase 3: KardiQ X shuffle is stable per session seed and reshuffles on a new session", () => {
+  const q = kxq(["alpha", "beta", "gamma", "delta"], 2);
+  const a = S.shuffleQuizQuestion(q, "kx1"), b = S.shuffleQuizQuestion(kxq(q.options, 2), "kx1");
+  assert.deepEqual(a.options, b.options);
+  assert.equal(a.correctIndex, b.correctIndex);
+  let moved = 0;
+  for (let n = 0; n < 20; n++) if (S.shuffleQuizQuestion(q, "kx" + n).correctIndex !== 2) moved++;
+  assert.ok(moved >= 8, "new sessions move the key: " + moved + "/20");
+  const list = S.shuffleQuizQuestions([q, kxq(["w", "x", "y", "z"], 1)], "kx1");
+  assert.equal(list.length, 2);
+  assert.equal(list[1].options[list[1].correctIndex], "x");
+});
+
+test("phase 3: KardiQ X pinned options stay last, ordinal sets and broken questions pass through", () => {
+  const pinned = kxq(["alpha", "beta", "gamma", "All of the above"], 3);
+  for (let n = 0; n < 10; n++) assert.equal(S.shuffleQuizQuestion(pinned, "s" + n).options[3], "All of the above");
+  const ordinal = kxq(["1", "2", "3", "4"], 1);
+  assert.equal(S.shuffleQuizQuestion(ordinal, "s1"), ordinal);
+  assert.equal(S.shuffleQuizQuestion(null, "s1"), null);
+  const broken = kxq(["alpha", "beta"], 9);
+  assert.equal(S.shuffleQuizQuestion(broken, "s1"), broken);
+});
+
+test("phase 3: the KardiQ X quiz screen shuffles at its one resolve seam and index.html loads prep-shuffle first", () => {
+  const screens = fs.readFileSync(join(ROOT, "kardiox-screens.js"), "utf8");
+  assert.ok(screens.includes("shuffleQuizQuestions"), "render10 shuffles resolved questions");
+  assert.ok(screens.includes("state.questions = shufList(res.questions)"), "every resolve path (lesson, daily, practice, analysis) goes through the seam");
+  const html = fs.readFileSync(join(ROOT, "index.html"), "utf8");
+  const shufAt = html.indexOf("/prep-shuffle.js?v=prep265");
+  const kxAt = html.indexOf("/kardiox-screens.js?v=");
+  assert.ok(shufAt > 0 && kxAt > shufAt, "prep-shuffle.js loads before kardiox-screens.js in index.html");
+});

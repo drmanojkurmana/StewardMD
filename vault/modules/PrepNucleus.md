@@ -2609,3 +2609,24 @@ Every remaining MCQ surface shuffles, and every stored-order boundary unmaps:
   stored log, Tests 2 stored chosen, psPack stored answers); `prep-assess`, `prep-play`, `prep-tools`,
   `prep-expfmt`, `sw-activate` and `prep-app` suites pass. Headless UI harnesses could not run in the phase 2
   sandbox (`listen EPERM`, escalation denied); still not seen on a phone. KardiQ X quiz is phase 3.
+
+### Phase 3 (2026-12-12, loader `prep265`, `sw.js` `-shuf3`): KardiQ X quiz
+The last surface from the brief. `kardiox-screens.js` `render10` (lesson quiz, daily challenge, practice set and
+analysis quiz all resolve through the same seam) now shuffles options at `state.questions = shufList(res.questions)`,
+one seed per quiz session, so repaints keep the order and a new quiz reshuffles.
+- **Adapter:** `PREP_SHUFFLE.shuffleQuizQuestion(s)` in `prep-shuffle.js` maps the KardiQ X shape
+  (`stem/options/correctIndex/explanation`, plus `category`/`lessonId`/`stemImg`) onto the bank shape and back, so the
+  pinned-last, ordinal-set and explanation-letter rules are shared. Stored questions are never mutated; broken
+  questions (no options, key out of range) pass through. `recordQuiz` items carry only a correct boolean, so no
+  stored-order unmap is needed there.
+- **Availability:** KardiQ X does not load the PrepNucleus loader, so `index.html` now loads `prep-shuffle.js`
+  (at boot, before `kardiox-screens.js`, token `prep265`); the loader skips its own copy when `PREP_SHUFFLE` exists.
+  Flag `smd_prep_shuffle` governs both, default ON. The design-fallback question shuffles with the same session seed,
+  so the fallback paint and its resolved re-paint show one order.
+- **Checked, left as is:** Kardia Practice spot diagnosis already shuffles seeded per day at build time; its POCUS
+  protocol decisions are not A-biased (3 of 24 steps keyed first in `kardia/practice/protocols.json`) and are a timed
+  scenario, not in the brief's list.
+- **Tests:** `test/prep-shuffle.test.mjs` now 19/19 (phase 3: KardiQ X remap and stored-untouched, session stability,
+  pinned/ordinal/broken, resolve-seam and index load-order source checks); `kardiox-screens`, `prep-app` and
+  `sw-activate` suites pass (38 tests). Headless UI harness retried (`test/run-kardiox-progress-ui.mjs`): Chrome does
+  not launch in this sandbox (`webSocketDebuggerUrl` undefined), same blocker as phase 2; still not seen on a phone.
