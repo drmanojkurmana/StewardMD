@@ -540,6 +540,24 @@ export async function contactBlock(ctx, body) {
   return R(200, { ok: true, id: cid });
 }
 
+/** The caller's own blocks, newest first, so Unblock stays reachable after a reload. Carries only the
+ * caller's contact id for each doctor, their name, specialty and verified flag: never their uid or
+ * registration number (the block doc holds buid/cid server-side only). */
+export async function contactBlocks(ctx) {
+  const d = ctx.deps;
+  const rows = await d.fsQuery("kx_blocks", { where: { field: "uid", value: ctx.uid }, limit: 300 });
+  const blocks = await Promise.all(rows.filter((r) => r.fields && r.fields.buid && r.fields.cid).map(async (r) => {
+    const c = d.getClaims ? (await d.getClaims(r.fields.buid).catch(() => ({}))) || {} : {};
+    return {
+      id: r.fields.cid, name: cleanText(r.fields.name || c.name || "", 80),
+      specialty: cleanText(r.fields.specialty || specialtyOf(c), 80),
+      verified: c.verified === true, at: r.fields.at || 0
+    };
+  }));
+  blocks.sort((a, b) => b.at - a.at);
+  return R(200, { blocks });
+}
+
 /** Lift a block. The contact is not restored: either doctor adds the other again as a fresh request. */
 export async function contactUnblock(ctx, body) {
   if (!verifiedDoctor(ctx.claims)) return R(403, { error: "verify_required" });
@@ -715,5 +733,6 @@ export const ROUTES = {
   "POST reviews": reviewsPut,
   "GET contact/list": contactList, "POST contact/add": contactAdd, "POST contact/remove": contactRemove,
   "GET contact/requests": contactRequests, "POST contact/accept": contactAccept, "POST contact/decline": contactDecline,
+  "GET contact/blocks": contactBlocks,
   "POST contact/block": contactBlock, "POST contact/unblock": contactUnblock, "POST contact/report": contactReport
 };

@@ -336,6 +336,14 @@ test("block: accepted contact and pending request go, sends/adds/invites/pushes 
   const blk = await K.contactBlock(w.ctx("uA"), { id: contactA.id });
   assert.equal(blk.status, 200); assert.equal(blk.body.id, contactA.id);
   assert.ok(!/uB|REG-/.test(JSON.stringify(blk.body)), "the block response never leaks the blocked uid or registration number");
+  const myBlocks = await K.contactBlocks(w.ctx("uA"));
+  assert.equal(myBlocks.body.blocks.length, 1, "the caller's block list survives a reload");
+  assert.equal(myBlocks.body.blocks[0].id, contactA.id);
+  assert.equal(myBlocks.body.blocks[0].name, "Dr Bala");
+  assert.equal(myBlocks.body.blocks[0].specialty, "Cardiology");
+  assert.equal(myBlocks.body.blocks[0].verified, true);
+  assert.ok(!/uB|REG-/.test(JSON.stringify(myBlocks.body)), "the block list never leaks the blocked uid or registration number");
+  assert.equal((await K.contactBlocks(w.ctx("uB"))).body.blocks.length, 0, "the blocked doctor's own list stays empty");
   assert.equal((await K.contactList(w.ctx("uA"))).body.contacts.length, 0, "blocker no longer sees them");
   assert.equal((await K.contactList(w.ctx("uB"))).body.contacts.length, 0, "blocked doctor no longer sees the blocker");
   assert.equal((await K.msgSend(w.ctx("uA"), REF)).body.error, "blocked");
@@ -361,6 +369,7 @@ test("block: accepted contact and pending request go, sends/adds/invites/pushes 
   assert.equal((await K.contactUnblock(w.ctx("uA"), { to: { smdId: "SMD-NOPE00" } })).status, 404);
   assert.equal((await K.contactUnblock(w.ctx("uA"), { id: contactA.id })).status, 200, "unblock by the saved contact id");
   assert.equal((await K.contactUnblock(w.ctx("uA"), { to: { smdId: "SMD-BBB222" } })).status, 404, "a second unblock finds no block");
+  assert.equal((await K.contactBlocks(w.ctx("uA"))).body.blocks.length, 0, "after unblock the block list is empty again");
   assert.deepEqual((await K.contactList(w.ctx("uA"))).body.contacts.map((c) => c.name), ["Dr Chitra"], "unblocking restores no contact: only the case-invite link to Chitra remains");
   const re = await K.contactAdd(w.ctx("uA"), { to: { smdId: "SMD-BBB222" } });
   assert.equal(re.body.contact.status, "pending", "after unblock the add is a fresh request again");

@@ -67,9 +67,9 @@
 
   /* ------------------------------------------------------------------ sheet */
   var S = { view: "inbox", tab: "in", list: null, cases: null, contacts: null, requests: null, blockFor: null, reportFor: null, cur: null, compose: null, busy: false, unitEdit: null, me: "", pendingAdd: "" };
-  // Doctors blocked in this visit of the app ({id, name} with the caller's own contact id, never a uid),
-  // so the Blocked section can offer Unblock. The server keeps the block itself; a reload forgets this
-  // list, and unblocking then needs the contact id from before the block, which only this list holds.
+  // Doctors the caller has blocked ({id, name, specialty, verified} with the caller's own contact id,
+  // never a uid), loaded from GET contact/blocks each time the sheet opens so the Blocked section can
+  // offer Unblock after a reload too.
   var BLOCKED = [];
   // A colleague picked in Contacts before Documents opens: the next compose goes to them. Expires so a
   // forgotten pick never addresses a later, unrelated referral.
@@ -85,7 +85,7 @@
     return el;
   }
   function show() { sheet().classList.add("on"); render(); }
-  function close() { var el = D && D.getElementById("smdShare"), was = !!(el && el.classList.contains("on")); if (el) el.classList.remove("on"); if (was) refreshBadge(true); S.list = null; S.cases = null; S.contacts = null; S.requests = null; S.blockFor = null; S.reportFor = null; S.cur = null; S.compose = null; S.unitEdit = null; S.view = "inbox"; S.pendingAdd = ""; S.sentKind = null; S.caseInv = null; }
+  function close() { var el = D && D.getElementById("smdShare"), was = !!(el && el.classList.contains("on")); if (el) el.classList.remove("on"); if (was) refreshBadge(true); S.list = null; S.cases = null; S.contacts = null; S.requests = null; BLOCKED = []; S.blockFor = null; S.reportFor = null; S.cur = null; S.compose = null; S.unitEdit = null; S.view = "inbox"; S.pendingAdd = ""; S.sentKind = null; S.caseInv = null; }
   function body() { return sheet().querySelector(".kit-sheet-body"); }
   function pill(st) {
     var map = { sent: "Sent", seen: "Seen", accepted: "Accepted", declined: "Declined", acknowledged: "Acknowledged", withdrawn: "Withdrawn", open: "Open", closed: "Closed" };
@@ -129,10 +129,13 @@
     api("GET", "case/list").then(function (r) { S.cases = r.status === 200 ? r.body.cases : []; render(); });
     loadContacts();
     loadRequests();
+    loadBlocks();
   }
   function loadContacts() { return api("GET", "contact/list").then(function (r) { S.contacts = r.status === 200 ? r.body.contacts : []; render(); return S.contacts; }); }
   /** Contact requests waiting on the caller (requests) and requests the caller sent (outgoing). */
   function loadRequests() { return api("GET", "contact/requests").then(function (r) { S.requests = r.status === 200 ? { requests: r.body.requests || [], outgoing: r.body.outgoing || [] } : { requests: [], outgoing: [] }; render(); return S.requests; }); }
+  /** Doctors this caller has blocked, from the server, so Unblock survives a reload. */
+  function loadBlocks() { return api("GET", "contact/blocks").then(function (r) { BLOCKED = r.status === 200 ? r.body.blocks || [] : []; render(); return BLOCKED; }); }
   // Your own StewardMD ID, so you can give it to colleagues (minted on first open if you had none).
   function meHtml() {
     var nudge = S.sentKind ? '<div class="sh-nudge"><span>' + ms("check_circle") + (S.sentKind === "referral" ? "Referral" : "Handover") + ' sent.</span><button type="button" class="kit-link" data-sh-act="wa-nudge">' + ms("chat") + "Tell them on WhatsApp</button></div>" : "";
@@ -296,7 +299,7 @@
   /** The colleague a Block or Report names, from contacts or from either request list. */
   function targetById(id) {
     var pools = [S.contacts || [], S.requests && S.requests.requests || [], S.requests && S.requests.outgoing || []], i, c;
-    for (i = 0; i < pools.length; i++) { c = pools[i].filter(function (x) { return x.id === id; })[0]; if (c) return { id: c.id, name: c.name || c.label || "Colleague" }; }
+    for (i = 0; i < pools.length; i++) { c = pools[i].filter(function (x) { return x.id === id; })[0]; if (c) return { id: c.id, name: c.name || c.label || "Colleague", specialty: c.specialty || "", verified: c.verified !== false }; }
     return null;
   }
   function blockCardHtml(t) {
@@ -331,7 +334,8 @@
   function blockedHtml() {
     if (!BLOCKED.length) return "";
     return '<h3 class="sh-sec">Blocked</h3>' + BLOCKED.map(function (b) {
-      return '<div class="sh-blocked"><span class="sh-pt"><span class="rv-t">' + esc(b.name || "Colleague") + '</span><span class="rv-s">Blocked. They cannot contact you.</span></span><button type="button" class="kit-clear" data-sh-act="unblock:' + esc(b.id) + '" aria-label="Unblock ' + esc(b.name || "colleague") + '">Unblock</button></div>';
+      var sub = (b.specialty ? esc(b.specialty) + ". " : "") + "Blocked. They cannot contact you.";
+      return '<div class="sh-blocked"><span class="sh-pt"><span class="rv-t">' + esc(b.name || "Colleague") + " " + verifiedHtml(b) + '</span><span class="rv-s">' + sub + '</span></span><button type="button" class="kit-clear" data-sh-act="unblock:' + esc(b.id) + '" aria-label="Unblock ' + esc(b.name || "colleague") + '">Unblock</button></div>';
     }).join("");
   }
   function contactsHtml() {
@@ -559,9 +563,9 @@
       api("POST", "contact/block", { id: arg }).then(function (r) {
         S.busy = false; S.blockFor = null;
         if (r.status === 200) {
-          if (!BLOCKED.filter(function (x) { return x.id === r.body.id; }).length) BLOCKED.push({ id: r.body.id, name: bt2.name });
+          if (!BLOCKED.filter(function (x) { return x.id === r.body.id; }).length) BLOCKED.push({ id: r.body.id, name: bt2.name, specialty: bt2.specialty || "", verified: bt2.verified });
           toast("Blocked " + bt2.name + ". They are hidden from your contacts and messages.");
-          S.view = "inbox"; S.tab = "contacts"; S.cur = null; loadContacts(); loadRequests();
+          S.view = "inbox"; S.tab = "contacts"; S.cur = null; loadContacts(); loadRequests(); loadBlocks();
         } else { render(); toast(errText(r.body.error)); }
       });
       return;
@@ -583,7 +587,7 @@
       S.busy = true; render();
       api("POST", "contact/unblock", { id: arg }).then(function (r) {
         S.busy = false;
-        if (r.status === 200) { BLOCKED = BLOCKED.filter(function (x) { return x.id !== arg; }); toast("Unblocked " + (ub.name || "colleague") + ". Send a new request if you want to be contacts again."); render(); }
+        if (r.status === 200) { BLOCKED = BLOCKED.filter(function (x) { return x.id !== arg; }); toast("Unblocked " + (ub.name || "colleague") + ". Send a new request if you want to be contacts again."); loadBlocks(); }
         else { render(); toast(errText(r.body.error)); }
       });
       return;

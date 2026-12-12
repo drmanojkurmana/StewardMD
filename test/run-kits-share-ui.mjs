@@ -270,6 +270,8 @@ try {
   await click('#smdShare [data-sh-act^="confirmblock:"]');
   ok(await toastHas(/Blocked Dr Chitra\./) && await until(`!!document.querySelector('#smdShare [data-sh-act^="unblock:"]')`), 'blocking hides the colleague and offers Unblock');
   ok(await ev(`![...document.querySelectorAll('#smdShare .sh-person')].some(b=>/Dr Chitra/.test(b.textContent))`), 'the blocked colleague is gone from contacts');
+  await click('#smdShare [data-sh-act="close"]'); await ev(`SMD_SHARE.openInbox('contacts');1`);
+  ok(await until(`!!document.querySelector('#smdShare [data-sh-act^="unblock:"]')`), 'after closing and reopening, the Blocked section still offers Unblock');
   await armToasts(); await click('#smdShare [data-sh-act^="unblock:"]');
   ok(await toastHas(/Unblocked Dr Chitra\./) && await until(`!document.querySelector('#smdShare [data-sh-act^="unblock:"]')`), 'unblocking clears the block');
   ok(await ev(`![...document.querySelectorAll('#smdShare .sh-person')].some(b=>/Dr Chitra/.test(b.textContent))`), 'unblock does not restore the contact: a fresh request is needed');
