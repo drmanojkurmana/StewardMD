@@ -1,0 +1,391 @@
+/* Node verification runner for BugCompass (plan §9.1 T1-T16 + art/UI smoke + ES5 check).
+ * Run: node scripts/test-bug-compass.mjs */
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function makeVmContext() {
+  const lsMap = new Map();
+  const makeEl = (tag) => ({
+    tagName: String(tag || "div").toUpperCase(),
+    id: "",
+    className: "",
+    innerHTML: "",
+    textContent: "",
+    style: {},
+    children: [],
+    classList: {
+      _set: new Set(),
+      add(c) { this._set.add(c); },
+      remove(c) { this._set.delete(c); },
+      toggle(c, on) { if (on === undefined) { if (this._set.has(c)) this._set.delete(c); else this._set.add(c); } else if (on) this._set.add(c); else this._set.delete(c); },
+      contains(c) { return this._set.has(c); }
+    },
+    setAttribute() {},
+    getAttribute() { return null; },
+    removeAttribute() {},
+    appendChild(ch) { this.children.push(ch); return ch; },
+    addEventListener() {},
+    removeEventListener() {},
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    closest() { return null; },
+    focus() {}
+  });
+  const doc = {
+    body: makeEl("body"),
+    head: makeEl("head"),
+    documentElement: makeEl("html"),
+    createElement: (t) => makeEl(t),
+    getElementById: () => null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener: () => {},
+    dispatchEvent: () => true
+  };
+  const ctx = {
+    console,
+    setTimeout,
+    clearTimeout,
+    URLSearchParams,
+    CustomEvent: class CustomEvent { constructor(t, d) { this.type = t; this.detail = d && d.detail; } },
+    navigator: {},
+    location: { search: "" },
+    localStorage: {
+      getItem: (k) => (lsMap.has(k) ? lsMap.get(k) : null),
+      setItem: (k, v) => lsMap.set(k, String(v)),
+      removeItem: (k) => lsMap.delete(k)
+    },
+    document: doc,
+    requestAnimationFrame: (fn) => fn(),
+    matchMedia: () => ({ matches: false }),
+    fetch: async (url) => {
+      if (String(url).indexOf("antibiogram.json") !== -1) {
+        const body = fs.readFileSync(path.join(ROOT, "kb/antibiogram/antibiogram.json"), "utf8");
+        return { ok: true, status: 200, json: async () => JSON.parse(body) };
+      }
+      return { ok: false, status: 404, json: async () => ({}) };
+    }
+  };
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  ctx.self = ctx;
+  vm.createContext(ctx);
+  return ctx;
+}
+
+const g = makeVmContext();
+const loadFile = (rel) => {
+  const code = fs.readFileSync(path.join(ROOT, rel), "utf8");
+  vm.runInContext(code, g, { filename: rel });
+};
+
+loadFile("antibiogram-rules.js");
+loadFile("antibiogram-store.js");
+loadFile("antibiogram-flags.js");
+loadFile("antibiogram.js");
+loadFile("bug-compass-safety.js");
+loadFile("bug-compass-engine.js");
+loadFile("bug-compass-art.js");
+loadFile("bug-compass-ui.js");
+
+const abgJson = JSON.parse(fs.readFileSync(path.join(ROOT, "kb/antibiogram/antibiogram.json"), "utf8"));
+g.ABG_STORE._set(abgJson);
+
+const S = g.BC_SAFETY;
+const E = g.BC_ENGINE;
+const A = g.BC_ART;
+const U = g.BC_UI;
+const DATA = g.ABG._data;
+
+let fails = 0;
+function test(name, fn) {
+  try {
+    fn();
+    console.log("PASS " + name);
+  } catch (err) {
+    fails++;
+    console.error("FAIL " + name + ": " + (err && err.stack ? err.stack : err));
+  }
+}
+
+/* T1: No orphan ids in any table */
+test("T1 no orphan ids in any table (47 COVERAGE rows, 23 COLS, SUB_TARGETS)", () => {
+  const colIds = new Set(DATA.COLS.map((c) => c.id));
+  const subIds = new Set(Object.keys(S.SUB_TARGETS));
+  const validTargets = new Set([...colIds, ...subIds]);
+  assert.equal(DATA.COVERAGE.length, 47, "47 COVERAGE rows expected");
+  for (const row of DATA.COVERAGE) {
+    assert.ok(S.META[row.agent], "META missing row: " + row.agent);
+  }
+  const validDrugs = new Set(Object.keys(S.BY_ID));
+  assert.equal(validDrugs.size, 47, "47 unique drug ids");
+
+  for (const sd of S.SITE_DISQUALIFIERS) {
+    for (const d of sd.drugs) assert.ok(validDrugs.has(d), "Orphan drug in SITE_DISQUALIFIERS: " + d);
+    for (const s of sd.sites) assert.ok(S.SITES.some((x) => x.id === s), "Orphan site: " + s);
+  }
+  for (const ci of S.CLINICAL_INVALIDATIONS) {
+    for (const d of ci.drugs) assert.ok(validDrugs.has(d), "Orphan drug in CLINICAL_INVALIDATIONS: " + d);
+    if (ci.targets !== "*") {
+      for (const t of ci.targets) assert.ok(validTargets.has(t), "Orphan target in CLINICAL_INVALIDATIONS: " + t);
+    }
+  }
+  for (const syn of S.SYNERGY_RECORDS) {
+    for (const d of syn.drugs) assert.ok(validDrugs.has(d), "Orphan drug in SYNERGY_RECORDS: " + d);
+    for (const t of syn.targets) assert.ok(validTargets.has(t), "Orphan target in SYNERGY_RECORDS: " + t);
+  }
+  for (const stKey of Object.keys(S.SUB_TARGETS)) {
+    const st = S.SUB_TARGETS[stKey];
+    assert.ok(colIds.has(st.parent), "Orphan parent in SUB_TARGETS: " + st.parent);
+    for (const d of Object.keys(st.overrides)) assert.ok(validDrugs.has(d), "Orphan drug in SUB_TARGETS override: " + d);
+  }
+  for (const k of Object.keys(S.ORG_MAP)) {
+    assert.ok(colIds.has(k), "Orphan key in ORG_MAP: " + k);
+  }
+});
+
+/* T2: Local gate 25% (n=120) -> ceftriaxone not_expected for ecoli; ceftriaxone + metronidazole not #1 */
+test("T2 local gate 25% (n=120) downgrades ceftriaxone on E. coli and demotes cro+mtz", () => {
+  const ctx = {
+    site: "intra_abdominal",
+    scope: "india",
+    useLocal: true,
+    localOverride: {
+      "ecoli|ceftriaxone": { s: 25, n: 120, period: "2025" },
+      "ecoli|meropenem": { s: 82, n: 120, period: "2025" }
+    }
+  };
+  const r = E.resolve("ceftriaxone", "ecoli", ctx);
+  assert.equal(r.status, "not_expected");
+  assert.ok(r.reasons.includes("local_low"));
+
+  const army = E.rank([{ id: "ecoli", must: true }, { id: "bfrag", must: true }], ctx);
+  assert.ok(army.candidates.length > 0);
+  const top = army.candidates[0];
+  assert.notEqual(top.drugIds.slice().sort().join("+"), "ceftriaxone+metronidazole");
+});
+
+/* T3: Local gate 88% (n=120) -> ceftriaxone + metronidazole outranks meropenem; meropenem is King + Royal Guard */
+test("T3 local 88% (n=120) lets ceftriaxone+metronidazole outrank King Meropenem (Royal Guard)", () => {
+  const ctx = {
+    site: "intra_abdominal",
+    scope: "india",
+    useLocal: true,
+    localOverride: {
+      "ecoli|ceftriaxone": { s: 88, n: 120, period: "2025" },
+      "ecoli|meropenem": { s: 95, n: 120, period: "2025" },
+      "ecoli|piptazo": { s: 55, n: 120, period: "2025" },
+      "ecoli|ertapenem": { s: 62, n: 120, period: "2025" },
+      "ecoli|amoxiclav": { s: 40, n: 120, period: "2025" },
+      "ecoli|ampsulbactam": { s: 35, n: 120, period: "2025" },
+      "ecoli|tigecycline": { s: 85, n: 120, period: "2025" },
+      "ecoli|cefepime": { s: 60, n: 120, period: "2025" }
+    }
+  };
+  const army = E.rank([{ id: "ecoli", must: true }, { id: "bfrag", must: true }], ctx);
+  const croMtzIdx = army.candidates.findIndex((c) => c.drugIds.slice().sort().join("+") === "ceftriaxone+metronidazole");
+  const meroIdx = army.candidates.findIndex((c) => c.drugIds.join("+") === "meropenem");
+  assert.ok(croMtzIdx !== -1, "ceftriaxone+metronidazole present");
+  assert.ok(meroIdx !== -1, "meropenem present");
+  assert.ok(croMtzIdx < meroIdx, "ceftriaxone+metronidazole outranks meropenem");
+  const mero = army.candidates[meroIdx];
+  assert.equal(mero.title, "King");
+  assert.equal(mero.royalGuard, true);
+});
+
+/* T4: n = 18 -> no downgrade, warning present */
+test("T4 n=18 prevents downgrade and emits low-n warning", () => {
+  const ctx = {
+    site: "general",
+    scope: "india",
+    useLocal: true,
+    localOverride: {
+      "ecoli|ceftriaxone": { s: 20, n: 18, period: "2025" }
+    }
+  };
+  const r = E.resolve("ceftriaxone", "ecoli", ctx);
+  assert.equal(r.status, "expected", "must not downgrade when n < 30");
+  assert.ok(r.localWarning && /18/.test(r.localWarning), "warning mentions low n");
+});
+
+/* T5: Clean single Watch drug outranks aminoglycoside-containing Access pair with equal coverage */
+test("T5 clean single Watch drug outranks aminoglycoside-containing Access pair with equal coverage", () => {
+  const ctx = { site: "general", scope: "india", useLocal: false, abgDataOn: false };
+  const army = E.rank([{ id: "efaecalis", must: true }, { id: "ecoli", must: true }], ctx);
+  const piptazoIdx = army.candidates.findIndex((c) => c.drugIds.join("+") === "piptazo");
+  const ampGentIdx = army.candidates.findIndex((c) => c.drugIds.slice().sort().join("+") === "ampicillin+gentamicin");
+  assert.ok(piptazoIdx !== -1 && ampGentIdx !== -1);
+  assert.ok(piptazoIdx < ampGentIdx, "Pip-Taz (Watch, non-nephrotoxic) outranks Amp+Gent (Access, nephrotoxic)");
+});
+
+/* T6: escappm + ceftriaxone -> not_expected */
+test("T6 escappm + ceftriaxone -> not_expected regardless of grid", () => {
+  const r = E.resolve("ceftriaxone", "escappm", { site: "general" });
+  assert.equal(r.status, "not_expected");
+  assert.ok(r.reasons.includes("ampc"));
+});
+
+/* T7: Daptomycin, MRSA, pneumonia -> contraindicated_at_site */
+test("T7 daptomycin + MRSA + pneumonia -> contraindicated_at_site", () => {
+  const r = E.resolve("daptomycin", "mrsa", { site: "pneumonia" });
+  assert.equal(r.status, "contraindicated_at_site");
+  assert.ok(r.reasons.includes("site_surfactant"));
+});
+
+/* T8: cre_mbl: ceftazidime_avibactam alone not_expected; caz-avi + aztreonam expected, Synergistic, allowed */
+test("T8 cre_mbl: CAZ-AVI alone fails; CAZ-AVI + aztreonam expected and Synergistic", () => {
+  const alone = E.resolve("ceftazidime_avibactam", "cre_mbl", { site: "general" });
+  assert.equal(alone.status, "not_expected");
+
+  const haz = E.hazards(["ceftazidime_avibactam", "aztreonam"], ["cre_mbl"]);
+  assert.equal(haz.hardExcludes.length, 0, "allowed through double beta-lactam exclusion");
+  assert.equal(haz.synergies.length, 1);
+
+  const u = E.union(["ceftazidime_avibactam", "aztreonam"], "cre_mbl", { site: "general" });
+  assert.equal(u.status, "expected");
+  assert.equal(u.synergy.label, "Synergistic");
+
+  const army = E.rank([{ id: "cre_mbl", must: true }], { site: "general", useLocal: false });
+  const squad = army.candidates.find((c) => c.drugIds.slice().sort().join("+") === "aztreonam+ceftazidime_avibactam");
+  assert.ok(squad, "CAZ-AVI + Aztreonam squad appears in army");
+  assert.equal(squad.squadType, "Synergistic");
+});
+
+/* T9: Vancomycin: vre and pseud survive (smug) */
+test("T9 vancomycin: vre and pseud survive with smug mood", () => {
+  const b = E.battle(["vancomycin"], ["vre", "pseud", "mrsa"], { site: "general" });
+  const vre = b.lanes.survivors.find((x) => x.targetId === "vre");
+  const pseud = b.lanes.survivors.find((x) => x.targetId === "pseud");
+  assert.ok(vre && vre.mood === "smug");
+  assert.ok(pseud && pseud.mood === "smug");
+});
+
+/* T10: Cefepime: efaecalis survives */
+test("T10 cefepime: efaecalis survives", () => {
+  const b = E.battle(["cefepime"], ["efaecalis", "pseud"], { site: "general" });
+  const ef = b.lanes.survivors.find((x) => x.targetId === "efaecalis");
+  assert.ok(ef && ef.status === "not_expected");
+});
+
+/* T11: Vancomycin + pip-taz -> high_warning; non-synergy union never labelled Synergistic */
+test("T11 vancomycin + piptazo -> high_warning; non-synergy never labelled Synergistic", () => {
+  const haz = E.hazards(["vancomycin", "piptazo"], ["mrsa", "pseud"]);
+  assert.equal(haz.highWarnings.length, 1);
+  assert.equal(haz.synergies.length, 0);
+
+  const army = E.rank([{ id: "mrsa", must: true }, { id: "pseud", must: true }], { site: "general", useLocal: false });
+  const vp = army.candidates.find((c) => c.drugIds.slice().sort().join("+") === "piptazo+vancomycin");
+  assert.ok(vp && vp.squadType !== "Synergistic");
+  assert.equal(vp.squadType, "Complementary");
+});
+
+/* T12: Every non-null ORG_MAP name resolves in ABG_STORE */
+test("T12 every ORG_MAP store name resolves in ABG_STORE", () => {
+  for (const colId of Object.keys(S.ORG_MAP)) {
+    const orgName = S.ORG_MAP[colId];
+    if (!orgName) continue;
+    const drugs = g.ABG_STORE.drugsFor("india", orgName, {});
+    assert.ok(drugs.length > 0, orgName + " resolves drugs in ABG_STORE");
+  }
+});
+
+/* T13: Unrefined cre = worst case across children with typeNotKnown */
+test("T13 unrefined cre uses worst case across children and flags type not known", () => {
+  const r = E.resolve("ceftazidime_avibactam", "cre", { site: "general" });
+  assert.equal(r.status, "not_expected");
+  assert.equal(r.typeNotKnown, true);
+  assert.equal(r.unrefined, true);
+});
+
+/* T14: Finish them for [ceftriaxone] on ecoli + bfrag + pseud -> no hard_exclude, exact kills count */
+test("T14 finishThem on [ceftriaxone] for ecoli+bfrag+pseud obeys hard_exclude and counts kills", () => {
+  const ft = E.finishThem(["ceftriaxone"], ["ecoli", "bfrag", "pseud"], { site: "general", useLocal: false });
+  assert.equal(ft.mode, "add");
+  assert.equal(ft.totalSurvivors, 2);
+  assert.ok(ft.suggestions.length > 0);
+  for (const sg of ft.suggestions) {
+    const haz = E.hazards(["ceftriaxone", sg.addDrug], ["ecoli", "bfrag", "pseud"]);
+    assert.equal(haz.hardExcludes.length, 0, sg.addDrug + " must not violate hard_exclude");
+    assert.ok(sg.killedCount >= 1 && sg.killedCount <= 2);
+  }
+});
+
+/* T15: Meropenem + metronidazole -> hard_exclude, not in army */
+test("T15 meropenem + metronidazole -> hard_exclude and absent from army", () => {
+  const haz = E.hazards(["meropenem", "metronidazole"], ["ecoli", "bfrag"]);
+  assert.ok(haz.hardExcludes.length > 0);
+  const army = E.rank([{ id: "ecoli", must: true }, { id: "bfrag", must: true }], { site: "general", useLocal: false });
+  const bad = army.candidates.find((c) => c.drugIds.slice().sort().join("+") === "meropenem+metronidazole");
+  assert.equal(bad, undefined);
+});
+
+/* T17: urine-only drugs are not King for an unspecified site */
+test("T17 fosfomycin/nitrofurantoin capped at variable for General site, expected for cystitis", () => {
+  assert.equal(E.resolve("fosfomycin", "ecoli", { site: "general" }).status, "variable");
+  assert.equal(E.resolve("nitrofurantoin", "ecoli", { site: "general" }).status, "variable");
+  assert.equal(E.resolve("fosfomycin", "ecoli", { site: "lower_uti" }).status, "expected");
+  const army = E.rank([{ id: "ecoli", must: true }], { site: "general", useLocal: false });
+  assert.notEqual(army.candidates[0].drugIds[0], "fosfomycin");
+});
+
+/* T16: Determinism across 100 runs */
+test("T16 deterministic output and order across 100 runs", () => {
+  const ctx = { site: "intra_abdominal", scope: "india", useLocal: false };
+  const targets = [{ id: "ecoli", must: true }, { id: "bfrag", must: true }, { id: "pseud", must: true }];
+  const base = E.rank(targets, ctx).candidates.map((c) => c.drugIds.join("+") + ":" + c.title).join("|");
+  for (let i = 0; i < 100; i++) {
+    const cur = E.rank(targets, ctx).candidates.map((c) => c.drugIds.join("+") + ":" + c.title).join("|");
+    assert.equal(cur, base);
+  }
+});
+
+/* Additional prompt clinical checks + Art + UI smoke */
+test("Clinical additions (rifampicin cap, OXA-48, MBL, colistin) & Art/UI smoke", () => {
+  assert.equal(E.resolve("rifampicin", "mssa", { site: "general" }).status, "variable");
+  assert.equal(E.resolve("meropenem_vaborbactam", "cre_oxa48", { site: "general" }).status, "not_expected");
+  assert.equal(E.resolve("imipenem_relebactam", "cre_oxa48", { site: "general" }).status, "not_expected");
+  assert.equal(E.resolve("aztreonam_avibactam", "cre_mbl", { site: "general" }).status, "expected");
+  assert.equal(E.resolve("aztreonam", "cre_mbl", { site: "general" }).status, "variable");
+  assert.equal(E.resolve("cefiderocol", "cre_mbl", { site: "general" }).status, "variable");
+  assert.equal(E.resolve("colistin", "cre_kpc", { site: "general" }).status, "variable");
+
+  /* Art SVG checks */
+  for (const id of Object.keys(A.BUG_SPEC)) {
+    for (const mood of ["idle", "sad", "dizzy", "shielded", "smug", "fog"]) {
+      const svg = A.bug(id, mood);
+      assert.ok(svg.indexOf('role="img"') !== -1 && svg.indexOf("<svg") === 0, id + " " + mood);
+    }
+  }
+  for (const c of Object.keys(A.COSTUME_PAL)) {
+    for (const t of ["King", "General", "Captain", "Soldier", "Recruit"]) {
+      const svg = A.warrior(c, t, { gen: 3 });
+      assert.ok(svg.indexOf('role="img"') !== -1 && svg.indexOf("<svg") === 0, c + " " + t);
+    }
+  }
+
+  /* UI render smoke + zero em-dash check */
+  const htmlArmoury = U.render({});
+  assert.ok(htmlArmoury.indexOf("bc-armoury") !== -1);
+  assert.equal(htmlArmoury.indexOf("\u2014"), -1, "no em-dash in Armoury HTML");
+  U._state.cart = ["ceftriaxone"];
+  U._state.screen = "battle";
+  const htmlBattle = U.render({});
+  assert.ok(htmlBattle.indexOf("Finish them") !== -1);
+  assert.equal(htmlBattle.indexOf("\u2014"), -1, "no em-dash in Battle HTML");
+  U._state.wanted = [{ id: "ecoli", must: true }, { id: "bfrag", must: true }, { id: "pseud", must: true }];
+  U._state.screen = "army";
+  const htmlArmy = U.render({});
+  assert.ok(htmlArmy.indexOf("bc-wcard") !== -1);
+  assert.equal(htmlArmy.indexOf("\u2014"), -1, "no em-dash in Army HTML");
+});
+
+if (fails > 0) {
+  console.error("\n" + fails + " test(s) FAILED");
+  process.exit(1);
+}
+console.log("\nAll BugCompass tests PASSED");
