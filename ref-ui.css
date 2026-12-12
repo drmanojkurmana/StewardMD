@@ -104,6 +104,12 @@ body.dark .r2 {
 .r2 .icd-card { min-height: 68px; }
 .r2 .icd-card-name { font: 600 17px/1.3 var(--r2-sans); color: var(--r2-ink); overflow-wrap: anywhere; }
 .r2 .icd-card-ch { margin: 0; font: 400 13px/1.4 var(--r2-sans); color: var(--r2-muted); }
+.r2 .icd-offline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; padding: 12px 16px; border-radius: var(--r2-r-ctl); background: var(--r2-warn-bg); color: var(--r2-on-warn); }
+.r2 .icd-offline-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font: 400 13px/1.4 var(--r2-sans); }
+.r2 .icd-offline-txt b { font: 600 14px/1.3 var(--r2-sans); }
+.r2 .icd-offline-retry { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0 16px; border: none; border-radius: var(--r2-r-ctl); background: var(--r2-card); color: var(--r2-ink); font: 600 14px/1 var(--r2-sans); cursor: pointer; transition: transform .12s var(--r2-ease), opacity .12s; }
+.r2 .icd-offline-retry:active { transform: scale(.97); }
+.r2 .icd-off-tag { display: inline-block; padding: 2px 8px; border-radius: var(--r2-r-tag); background: var(--r2-warn-bg); color: var(--r2-on-warn); font: 600 12px/1.5 var(--r2-sans); }
 
 /* ── Scheme Search: states, schemes, categories ── */
 .r2 .gs-crumbs { flex-wrap: nowrap; gap: 0 2px; margin: -8px 0 8px; padding: 0; }

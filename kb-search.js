@@ -12,7 +12,7 @@
  *    vocabulary at edit distance 1 (5 to 7 chars) or 2 (8+ chars). Transposition counts as one edit.
  *  - Ranking: exact name 1000 > exact alias 900 > name prefix 800 (reference article 780; a diagnostic name ending
  *    with the phrase 790) > alias prefix 650 > name words
- *    (700 phrase, 600 all tokens) > alias words 520 > name-initialism 500 > typo 350 > partly body
+ *    (700 phrase, 600 all tokens) > alias words 520 > name-initialism 500 > typo (360 name, 340 alias) > partly body
  *    250 > body 100. Ties: core (non reference-only) entries first, then shorter name, then A-Z.
  *  - Built once (buildIndex), cached by the caller.
  */
@@ -338,7 +338,7 @@
       if (startsWith(e.nameN, v)) return e.ref ? 780 : 800;
       for (var a = 0; a < e.aliasN.length; a++) if (v.length >= 3 && startsWith(e.aliasN[a], v)) return 650;
     }
-    var allName = true, allNA = true, anyF = false, anyB = false, anyNA = false, t, i;
+    var allName = true, allNA = true, anyNF = false, anyAF = false, anyB = false, anyNA = false, t, i;
     for (i = 0; i < vt.length; i++) {
       t = vt[i];
       if (hasWord(e.nameToks, t) || hasWord(e.idToks, t)) { anyNA = true; continue; }
@@ -346,7 +346,10 @@
       if (hasWord(e.aliasToks, t)) { anyNA = true; continue; }
       allNA = false;
       var fz = fzs[i];
-      if (fz && (fuzzyWord(e.nameToks, fz) || fuzzyWord(e.aliasToks, fz))) { anyF = true; anyNA = true; continue; }
+      if (fz) {
+        if (fuzzyWord(e.nameToks, fz)) { anyNF = true; anyNA = true; continue; }
+        if (fuzzyWord(e.aliasToks, fz)) { anyAF = true; anyNA = true; continue; }
+      }
       if (inBody(e, t)) { anyB = true; continue; }
       return -1;   // gate: this token is nowhere in the entry
     }
@@ -356,7 +359,8 @@
     // means. Needed once the 2026-11-13 rebuild added ~600 reference articles with broad titles.
     if (allName) return e.nameN.indexOf(v) >= 0 ? (!e.ref && endsWith(e.baseN, v) ? 790 : 700) : 600;
     if (allNA) return 520;
-    if (anyF) return anyB ? 300 : 350;
+    if (anyNF && !anyAF) return anyB ? 310 : 360;
+    if (anyNF || anyAF) return anyB ? 290 : 340;
     return anyNA ? 250 : 100;
   }
 

@@ -78,3 +78,146 @@ test("localSearch: limit is respected", async () => {
   const rows = await SMD_ICD.localSearch("diabetes", 3);
   assert.equal(rows.length, 3);
 });
+
+function loadIcdDom(fetchImpl) {
+  const els = new Map();
+  const body = { classList: { add() {}, remove() {}, toggle() {} }, appendChild() {} };
+  function makeEl(tag) {
+    const el = {
+      tagName: String(tag || "DIV").toUpperCase(),
+      id: "", className: "", _html: "", value: "",
+      style: {},
+      classList: {
+        _set: new Set(),
+        add(c) { this._set.add(c); },
+        remove(c) { this._set.delete(c); },
+        toggle(c, on) { if (on === undefined) on = !this._set.has(c); if (on) this._set.add(c); else this._set.delete(c); },
+        contains(c) { return this._set.has(c); }
+      },
+      _attrs: {},
+      _listeners: {},
+      setAttribute(k, v) { this._attrs[k] = String(v); },
+      getAttribute(k) { return k in this._attrs ? this._attrs[k] : null; },
+      addEventListener(ev, fn) { (this._listeners[ev] = this._listeners[ev] || []).push(fn); },
+      querySelector(sel) {
+        if (sel.startsWith("#")) return els.get(sel.slice(1)) || null;
+        if (sel === ".icd-sys.on") return null;
+        if (sel === '[data-r2="retry"]') return { addEventListener() {} };
+        if (sel === '[data-r2="copy"]') return { addEventListener() {} };
+        return null;
+      },
+      querySelectorAll() { return []; },
+      focus() {},
+    };
+    Object.defineProperty(el, "innerHTML", {
+      configurable: true,
+      get() { return el._html; },
+      set(v) {
+        el._html = String(v);
+        if (el.id === "icdBody") {
+          const searchEl = makeEl("input"); searchEl.id = "icdSearch";
+          const resEl = makeEl("div"); resEl.id = "icdResults";
+          els.set("icdSearch", searchEl);
+          els.set("icdResults", resEl);
+        }
+        if (el.id === "icdOverlay") {
+          if (!els.has("icdBack")) { const b = makeEl("button"); b.id = "icdBack"; els.set("icdBack", b); }
+          if (!els.has("icdTitle")) { const t = makeEl("div"); t.id = "icdTitle"; els.set("icdTitle", t); }
+          if (!els.has("icdBody")) { const bd = makeEl("div"); bd.id = "icdBody"; els.set("icdBody", bd); }
+        }
+      }
+    });
+    return el;
+  }
+  const doc = {
+    body,
+    documentElement: { classList: { contains: () => false } },
+    createElement(tag) { return makeEl(tag); },
+    getElementById: (id) => els.get(id) || null
+  };
+  const win = {
+    document: doc,
+    ICONS: null,
+    innerWidth: 390,
+    SMD_REFUI: {
+      on: () => true,
+      esc: (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"),
+      CHEV: ">", PLUS: "+",
+      backHTML: () => "Back",
+      searchBar: (o) => '<input id="' + o.id + '" value="' + (o.value || "") + '">',
+      wireClear: () => {},
+      state: (cls, t, x, act) => '<div class="' + cls + '"><b>' + t + '</b><span>' + x + '</span>' + (act ? '<button data-r2="' + act + '">Try again</button>' : '') + '</div>',
+      skeleton: () => '<div class="r2-sk"></div>',
+      hap: () => {},
+      copy: () => Promise.resolve(true)
+    },
+    fetch: fetchImpl
+  };
+  win.window = win;
+  new Function("window", "document", ICD_JS)(win, doc);
+  return { SMD_ICD: win.SMD_ICD, win, els };
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+test("UI fallback: network error on /api/icd/search falls back to icd10.min.json and labels results offline", async () => {
+  const { SMD_ICD, els } = loadIcdDom(async (url) => {
+    if (String(url).startsWith("/api/icd/")) throw new Error("network down");
+    assert.equal(url, "icd/icd10.min.json");
+    return { ok: true, json: async () => JSON.parse(readFileSync(DATA_PATH, "utf8")) };
+  });
+  SMD_ICD.open();
+  const si = els.get("icdSearch");
+  si.value = "cholera";
+  si._listeners.input[0]();
+  await sleep(320);
+  const html = els.get("icdResults").innerHTML;
+  assert.match(html, /Offline ICD-10 index/, "shows offline banner");
+  assert.match(html, /class="icd-off-tag">Offline</, "labels results offline");
+  assert.match(html, /A00/, "renders offline ICD-10 cholera matches");
+});
+
+test("UI fallback: timeout on /api/icd/search falls back to icd10.min.json and labels results offline", async () => {
+  const { SMD_ICD, win, els } = loadIcdDom((url) => {
+    if (String(url).startsWith("/api/icd/")) return sleep(300).then(() => ({ ok: true, json: async () => ({ results: [] }) }));
+    return Promise.resolve({ ok: true, json: async () => JSON.parse(readFileSync(DATA_PATH, "utf8")) });
+  });
+  win.SMD_ICD_TIMEOUT_MS = 30;
+  SMD_ICD.open();
+  const si = els.get("icdSearch");
+  si.value = "E11";
+  si._listeners.input[0]();
+  await sleep(340);
+  const html = els.get("icdResults").innerHTML;
+  assert.match(html, /Offline ICD-10 index/);
+  assert.match(html, /E11\.9/);
+  assert.match(html, /Offline/);
+});
+
+test("UI fallback: server {results:[], error:'unavailable'} falls back to icd10.min.json", async () => {
+  const { SMD_ICD, els } = loadIcdDom(async (url) => {
+    if (String(url).startsWith("/api/icd/")) return { ok: true, json: async () => ({ results: [], error: "unavailable" }) };
+    return { ok: true, json: async () => JSON.parse(readFileSync(DATA_PATH, "utf8")) };
+  });
+  SMD_ICD.open();
+  const si = els.get("icdSearch");
+  si.value = "cholera";
+  si._listeners.input[0]();
+  await sleep(320);
+  const html = els.get("icdResults").innerHTML;
+  assert.match(html, /Offline ICD-10 index/);
+  assert.match(html, /A00/);
+});
+
+test("UI fallback: openCode falls back to offline ICD-10 detail when /api/icd/code fails", async () => {
+  const { SMD_ICD, els } = loadIcdDom(async (url) => {
+    if (String(url).startsWith("/api/icd/")) throw new Error("network down");
+    return { ok: true, json: async () => JSON.parse(readFileSync(DATA_PATH, "utf8")) };
+  });
+  SMD_ICD.openCode("icd10:E11.9");
+  await sleep(50);
+  const html = els.get("icdBody").innerHTML;
+  assert.match(html, /Offline ICD-10 index/);
+  assert.match(html, /E11\.9/);
+  assert.match(html, /Type 2 diabetes mellitus/);
+});

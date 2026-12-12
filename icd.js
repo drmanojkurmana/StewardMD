@@ -31,8 +31,36 @@
   function gsIco(n, cls) { return (window.ICONS && ICONS.get) ? ICONS.get(n, cls || "icd-ico") : ""; }
   function g(o, k) { return (o && o[k] != null) ? o[k] : ""; }
 
+  var API_TIMEOUT_MS = 5000;
+  function apiTimeoutMs() {
+    var ms = (typeof window !== "undefined" && +window.SMD_ICD_TIMEOUT_MS) || 0;
+    return ms > 0 ? ms : API_TIMEOUT_MS;
+  }
   function api(path) {
-    return fetch(path).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    var f = (typeof window !== "undefined" && window.fetch) || (typeof fetch === "function" ? fetch : null);
+    if (!f) return Promise.resolve(null);
+    return new Promise(function (resolve) {
+      var done = false;
+      var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+      var t = setTimeout(function () {
+        if (done) return;
+        done = true;
+        try { if (ctrl) ctrl.abort(); } catch (e) {}
+        resolve(null);
+      }, apiTimeoutMs());
+      function finish(val) {
+        if (done) return;
+        done = true;
+        clearTimeout(t);
+        resolve(val);
+      }
+      var opts = ctrl ? { signal: ctrl.signal } : undefined;
+      var p;
+      try { p = f(path, opts); } catch (e) { finish(null); return; }
+      Promise.resolve(p)
+        .then(function (r) { return (r && r.ok) ? r.json() : null; })
+        .then(finish, function () { finish(null); });
+    });
   }
   var ICDAPI = {
     search: function (q, system, limit) {
@@ -85,14 +113,31 @@
     return { id: "icd10:" + code, system: "ICD-10", code: code, title: title, chapter: code.slice(0, 3), is_leaf: 1 };
   }
   function loadLocalData() {
-    if (localData) return Promise.resolve(localData);
+    if (localData && localData.length) return Promise.resolve(localData);
     if (localLoading) return localLoading;
     if (!window.fetch) return Promise.resolve([]);
     localLoading = window.fetch(DATA_URL)
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (rows) { localData = Array.isArray(rows) ? rows : []; return localData; },
-            function () { localData = []; return localData; });
+      .then(function (r) { return (r && r.ok) ? r.json() : null; })
+      .then(function (rows) {
+        localLoading = null;
+        if (Array.isArray(rows) && rows.length) { localData = rows; return localData; }
+        return [];
+      }, function () {
+        localLoading = null;
+        return [];
+      });
     return localLoading;
+  }
+  function localCodeById(id) {
+    var s = String(id || "");
+    if (s.indexOf("icd10:") !== 0) return Promise.resolve(null);
+    var code = s.slice(6);
+    return loadLocalData().then(function (rows) {
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i][0] === code) return toRow(rows[i]);
+      }
+      return null;
+    });
   }
   // Bedside names the WHO titles never use, each mapped to the title the ICD-10 alphabetical index
   // sends it to ("Abscess, dental" -> K04.7 Periapical abscess without sinus).
@@ -222,6 +267,53 @@
     if (timer) clearTimeout(timer);
     timer = setTimeout(runQuery, DEBOUNCE);
   }
+  function offlineBannerHTML(detail) {
+    return '<div class="icd-offline" role="status">' +
+      '<div class="icd-offline-txt"><b>Offline ICD-10 index</b>' +
+      '<span>' + esc(detail || "Showing bundled codes; ICD service unreachable.") + '</span></div>' +
+      '<button type="button" class="icd-offline-retry" data-r2="retry">Retry</button>' +
+    '</div>';
+  }
+  function renderErrorState(r) {
+    if (U2) {
+      r.innerHTML = R.state("icd-err", "Could not reach the ICD service", "Check your connection, then try again.", "retry");
+      r.querySelector('[data-r2="retry"]').addEventListener("click", runQuery);
+      return;
+    }
+    r.innerHTML = '<div class="icd-err">Could not reach the ICD service. Check your connection and try again.</div>';
+  }
+  function renderResults(r, rows, q, isOffline) {
+    var banner = isOffline ? offlineBannerHTML() : "";
+    if (!rows.length) {
+      if (isOffline) {
+        r.innerHTML = banner + (U2
+          ? R.state("icd-empty", "No offline ICD-10 code matches “" + esc(q) + "”", "Check the spelling or try a shorter term. Connect to search the full ICD-10 and ICD-11 index.")
+          : '<div class="icd-empty">No offline ICD-10 code matches “' + esc(q) + '”.</div>');
+      } else {
+        r.innerHTML = U2
+          ? R.state("icd-empty", "No code matches “" + esc(q) + "”", "Check the spelling or try a shorter term" + (st.system ? ". This search covers " + esc(st.system) + " only; Both searches the two together." : "."))
+          : '<div class="icd-empty">No ICD-10/ICD-11 code matches “' + esc(q) + '”.</div>';
+      }
+      var rb0 = r.querySelector('[data-r2="retry"]');
+      if (rb0) rb0.addEventListener("click", runQuery);
+      return;
+    }
+    var listHtml = rows.map(function (x) { return rowHTML(x, isOffline); }).join("");
+    r.innerHTML = banner + (U2 ? '<div class="r2-list">' + listHtml + '</div>' : listHtml);
+    var rb = r.querySelector('[data-r2="retry"]');
+    if (rb) rb.addEventListener("click", runQuery);
+    r.querySelectorAll(".icd-card").forEach(function (c) {
+      c.addEventListener("click", function () {
+        var id = c.getAttribute("data-id");
+        if (st.onSelect) {
+          var row = rows.filter(function (x) { return x.id === id; })[0];
+          if (row) { var cb = st.onSelect; close(); cb(row); }
+        } else {
+          openDetail(id);
+        }
+      });
+    });
+  }
   function runQuery() {
     var r = root.querySelector("#icdResults"); if (!r) return;
     if (st.q.length < MINLEN) {
@@ -242,45 +334,38 @@
     var mySeq = ++seq, q = st.q;
     ICDAPI.search(q, st.system).then(function (d) {
       if (mySeq !== seq || q !== st.q) return;
-      if (d == null) {
-        if (U2) {
-          r.innerHTML = R.state("icd-err", "Could not reach the ICD service", "Check your connection, then try again.", "retry");
-          r.querySelector('[data-r2="retry"]').addEventListener("click", runQuery);
+      if (d == null || d.error) {
+        if (st.system === "ICD-11") {
+          if (U2) {
+            r.innerHTML = R.state("icd-err", "Could not reach the ICD service", "Offline search covers ICD-10 only. Switch to ICD-10 or Both, or try again.", "retry");
+            r.querySelector('[data-r2="retry"]').addEventListener("click", runQuery);
+            return;
+          }
+          r.innerHTML = '<div class="icd-err">Could not reach the ICD service. Offline search covers ICD-10 only; switch to ICD-10 or Both, or try again.</div>';
           return;
         }
-        r.innerHTML = '<div class="icd-err">Could not reach the ICD service. Check your connection and try again.</div>'; return;
-      }
-      var rows = (d && d.results) || [];
-      if (!rows.length) {
-        r.innerHTML = U2
-          ? R.state("icd-empty", "No code matches “" + esc(q) + "”", "Check the spelling or try a shorter term" + (st.system ? ". This search covers " + esc(st.system) + " only; Both searches the two together." : "."))
-          : '<div class="icd-empty">No ICD-10/ICD-11 code matches “' + esc(q) + '”.</div>';
+        localSearch(q, 40).then(function (localRows) {
+          if (mySeq !== seq || q !== st.q || st.system === "ICD-11") return;
+          if (!(localData && localData.length)) { renderErrorState(r); return; }
+          renderResults(r, localRows || [], q, true);
+        });
         return;
       }
-      r.innerHTML = U2 ? '<div class="r2-list">' + rows.map(rowHTML).join("") + '</div>' : rows.map(rowHTML).join("");
-      r.querySelectorAll(".icd-card").forEach(function (c) {
-        c.addEventListener("click", function () {
-          var id = c.getAttribute("data-id");
-          if (st.onSelect) {
-            var row = rows.filter(function (x) { return x.id === id; })[0];
-            if (row) { var cb = st.onSelect; close(); cb(row); }
-          } else {
-            openDetail(id);
-          }
-        });
-      });
+      renderResults(r, (d && d.results) || [], q, false);
     });
   }
-  function rowHTML(x) {
+  function rowHTML(x, isOffline) {
     if (U2) {
       return '<button type="button" class="icd-card" data-id="' + esc(x.id) + '">' +
         '<span class="r2-main"><span class="icd-card-name">' + esc(g(x, "title")) + '</span>' +
         '<span class="r2-sub"><span class="r2-code">' + esc(g(x, "code")) + '</span><span>' + esc(g(x, "system")) + '</span>' +
-        (g(x, "chapter") ? '<span>Chapter ' + esc(x.chapter) + '</span>' : "") + '</span></span>' +
+        (g(x, "chapter") ? '<span>Chapter ' + esc(x.chapter) + '</span>' : "") +
+        (isOffline ? '<span class="icd-off-tag">Offline</span>' : "") + '</span></span>' +
         (st.onSelect ? R.PLUS : R.CHEV) + '</button>';
     }
     return '<button type="button" class="icd-card" data-id="' + esc(x.id) + '">' +
-      '<div class="icd-card-code">' + esc(g(x, "code")) + '<span class="icd-card-sys">' + esc(g(x, "system")) + '</span></div>' +
+      '<div class="icd-card-code">' + esc(g(x, "code")) + '<span class="icd-card-sys">' + esc(g(x, "system")) + '</span>' +
+      (isOffline ? '<span class="icd-off-tag">Offline</span>' : "") + '</div>' +
       '<div class="icd-card-name">' + esc(g(x, "title")) + '</div>' +
       (g(x, "chapter") ? '<div class="icd-card-ch">' + esc(x.chapter) + '</div>' : "") +
     '</button>';
@@ -302,8 +387,16 @@
     var mySeq = ++dseq;
     ICDAPI.code(id).then(function (d) {
       if (mySeq !== dseq) return;
-      if (d == null || d.error) { detailError(pane, function () { openDetailSplit(id); }); return; }
-      pane.innerHTML = detailHTML(d);
+      if (d == null || d.error) {
+        localCodeById(id).then(function (localRow) {
+          if (mySeq !== dseq) return;
+          if (!localRow) { detailError(pane, function () { openDetailSplit(id); }); return; }
+          pane.innerHTML = detailHTML(localRow, true);
+          wireDetail(pane, localRow, function () { openDetailSplit(id); });
+        });
+        return;
+      }
+      pane.innerHTML = detailHTML(d, false);
       wireDetail(pane, d);
     });
   }
@@ -313,7 +406,9 @@
     box.querySelector('[data-r2="retry"]').addEventListener("click", retry);
   }
   // "CODE - Title", the same line the OPD note gets when a code is picked there.
-  function wireDetail(box, d) {
+  function wireDetail(box, d, retry) {
+    var rb = box.querySelector('[data-r2="retry"]');
+    if (rb && retry) rb.addEventListener("click", retry);
     var btn = box.querySelector('[data-r2="copy"]'); if (!btn) return;
     btn.addEventListener("click", function () {
       R.copy(g(d, "code") + " - " + g(d, "title")).then(function (ok) {
@@ -323,18 +418,21 @@
       });
     });
   }
-  function detailHTML(d) {
+  function detailHTML(d, isOffline) {
+    var banner = isOffline ? offlineBannerHTML("Showing bundled code details; ICD service unreachable.") : "";
     if (U2) {
-      return '<div class="icd-dhead">' +
-          '<div class="icd-dcode"><span>' + esc(g(d, "code")) + '</span><span class="icd-card-sys">' + esc(g(d, "system")) + '</span></div>' +
+      return banner + '<div class="icd-dhead">' +
+          '<div class="icd-dcode"><span>' + esc(g(d, "code")) + '</span><span class="icd-card-sys">' + esc(g(d, "system")) + '</span>' +
+          (isOffline ? '<span class="icd-off-tag">Offline</span>' : "") + '</div>' +
           '<div class="icd-dname">' + esc(g(d, "title")) + '</div>' +
           (g(d, "chapter") ? '<div class="icd-card-ch">Chapter ' + esc(d.chapter) + '</div>' : "") +
         '</div>' +
         '<button type="button" class="r2-btn r2-primary" data-r2="copy">Copy code and name</button>' +
         '<div class="icd-src">Source: WHO ' + esc(g(d, "system")) + ' public reference release. Classification reference data, no patient information.</div>';
     }
-    return '<div class="icd-dhead">' +
-        '<div class="icd-dcode">' + esc(g(d, "code")) + '<span class="icd-card-sys">' + esc(g(d, "system")) + '</span></div>' +
+    return banner + '<div class="icd-dhead">' +
+        '<div class="icd-dcode">' + esc(g(d, "code")) + '<span class="icd-card-sys">' + esc(g(d, "system")) + '</span>' +
+        (isOffline ? '<span class="icd-off-tag">Offline</span>' : "") + '</div>' +
         '<div class="icd-dname">' + esc(g(d, "title")) + '</div>' +
         (g(d, "chapter") ? '<div class="icd-card-ch">Chapter/category ' + esc(d.chapter) + '</div>' : "") +
       '</div>' +
@@ -349,9 +447,18 @@
     var mySeq = ++seq;
     ICDAPI.code(id).then(function (d) {
       if (mySeq !== seq || st.view !== "detail") return;
-      if (d == null || d.error) { detailError(b, function () { openDetail(id); }); return; }
+      if (d == null || d.error) {
+        localCodeById(id).then(function (localRow) {
+          if (mySeq !== seq || st.view !== "detail") return;
+          if (!localRow) { detailError(b, function () { openDetail(id); }); return; }
+          setTitle(U2 ? (g(localRow, "system") || "ICD code") : (g(localRow, "code") || "ICD code"));
+          b.innerHTML = detailHTML(localRow, true);
+          wireDetail(b, localRow, function () { openDetail(id); });
+        });
+        return;
+      }
       setTitle(U2 ? (g(d, "system") || "ICD code") : (g(d, "code") || "ICD code"));
-      b.innerHTML = detailHTML(d);
+      b.innerHTML = detailHTML(d, false);
       wireDetail(b, d);
     });
   }
