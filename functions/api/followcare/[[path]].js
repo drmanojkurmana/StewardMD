@@ -384,7 +384,16 @@ export async function onRequest(context) {
     }
     if (seg === "hospital" && request.method === "POST") {
       const b = await readBody(request);
-      return json(await FC.setDoctorHospital(env, uid, { hospitalId: b.hospitalId, hospitalName: b.hospitalName }), 200, request);
+      const r = await FC.setDoctorHospital(env, uid, { hospitalId: b.hospitalId, hospitalName: b.hospitalName });
+      return json(r, r.ok ? 200 : (r.error === "hospital_forbidden" ? 403 : 400), request);
+    }
+    // Hospital membership grants (owner/admin of that hospital, or the platform owner). Settings writes
+    // need owner/admin and settings reads need any membership — both resolved by _followcare.hospitalRole.
+    if (seg === "hospital-members" && request.method === "POST") {
+      const b = await readBody(request);
+      const isOwner = await ownerOK(request, env);
+      const r = await FC.grantHospitalMembership(env, b.hospitalId, uid, b.memberUid, b.role, { platformOwner: isOwner });
+      return json(r, r.ok ? 200 : (r.error === "hospital_forbidden" ? 403 : (r.error === "owner_protected" ? 409 : 400)), request);
     }
 
     // ---------------- VOICE FALLBACK: clinician settings + manual call ----------------
@@ -394,14 +403,21 @@ export async function onRequest(context) {
       const isOwner = await ownerOK(request, env);
       let hospitalId = bind && bind.hospitalId;
       if (request.method === "GET") {
-        if (isOwner && url.searchParams.get("hospitalId")) hospitalId = url.searchParams.get("hospitalId");
+        const want = url.searchParams.get("hospitalId");
+        if (want) hospitalId = want;
         if (!hospitalId) return json({ error: "hospital_not_set" }, 400, request);
+        // Reads need a verified membership of THAT hospital (platform owner bypasses). A binding alone
+        // is not authority — it is only honoured together with the membership/backfill role.
+        if (!isOwner && !FC.canReadHospital(await FC.resolveHospitalRole(env, hospitalId, uid))) return json({ error: "hospital_forbidden" }, 403, request);
         return json({ ok: true, hospitalId, settings: await FCV.getHospitalSettings(env, hospitalId) }, 200, request);
       }
       if (request.method === "POST") {
         const b = await readBody(request);
-        if (isOwner && b.hospitalId) hospitalId = b.hospitalId;
+        if (b.hospitalId) hospitalId = b.hospitalId;
         if (!hospitalId) return json({ error: "hospital_not_set" }, 400, request);
+        // Writes need owner/admin of THAT hospital. Naming another hospital in the body is never
+        // silently redirected to the caller's own — a stranger gets 403, not a write to their binding.
+        if (!isOwner && !FC.canWriteHospitalSettings(await FC.resolveHospitalRole(env, hospitalId, uid))) return json({ error: "hospital_forbidden" }, 403, request);
         return json(await FCV.setHospitalSettings(env, hospitalId, { name: b.name, voice: b.voice, ambulance: b.ambulance }, "doctor:" + uid), 200, request);
       }
     }

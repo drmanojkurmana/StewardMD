@@ -57,6 +57,33 @@ ships a text `label` alongside colour, which is the rule the ui-ux-pro-max set f
 generic dark-slate palette the tool proposed was NOT adopted; FollowCare keeps StewardMD's teal
 tokens, because consistency with the rest of the app outranks a standalone-pretty module.
 
+## Hospital membership (security fix 2026-12-12, ships ON, no flag)
+
+A signed-in uid could previously bind itself to ANY hospital id (`setDoctorHospital`) and then read/rewrite
+that hospital's voice + ambulance settings. Now a uid may bind only when it is (a) the hospital's
+owner/admin, (b) a member an owner/admin granted, or (c) creating a NEW hospital id (becomes owner).
+Settings reads need any membership; settings writes need owner/admin. Platform owners (adminAuth) bypass.
+
+- Records: `fc_hospitals/{id}` gains `ownerUid` + `claimedMs`; `fc_hospital_members/{id}__{uid}` holds
+  `{ role: owner|admin|member, grantedBy, createdMs, active }`. Claim writes are precondition-guarded.
+- Grant: `POST /api/followcare/hospital-members {hospitalId, memberUid, role}` — owner grants member/admin,
+  admin grants member only, member grants nobody; the owner can never be demoted via a grant.
+- **One-time backfill (legacy hospitals):** on first touch after deploy (bind, settings read/write, grant),
+  an unclaimed hospital is claimed from pre-existing records. Earliest activity per doctor =
+  min(`fc_doctors.updatedMs`, earliest `fc_episodes.createdMs`); that doctor becomes **owner**, every other
+  pre-existing binder/episode doctor becomes **member** (keeps enrolling + reading settings; owner can
+  promote). A uid with no pre-existing record gets 403 until granted. Caps: 500 bound doctors + 500
+  episodes scanned per claim; volumes beyond that need a platform-owner grant cleanup.
+- Enforcement seam: `functions/_followcare.js` (`hospitalRole`, `resolveHospitalRole`, `setDoctorHospital`,
+  `grantHospitalMembership`, `canReadHospital`, `canWriteHospitalSettings`) + routes in
+  `functions/api/followcare/[[path]].js` (POST /hospital 403, GET/POST /voice/settings role checks).
+  `setHospitalSettings` itself stays an internal write only the routes (and service-token test harness) call.
+- Tests: `test/followcare-hospital-membership.test.mjs` (service + route 403s, new hospital, invites,
+  backfill, owner protection).
+- Owner decisions still open: no UI for grants yet (API only); no member revoke endpoint (set `active:false`
+  on the member doc server-side if ever needed); enroll still keys off the binding, so a removed member
+  keeps enrolling until their binding is cleared (follow-up if revocation ships).
+
 ## Gotchas
 - Fixed a live portal crash: Motion `spring()` in `pop()` escaped try/catch → "Connection problem" for unconfirmed non-English patients.
 Deps: [[Infra]] (R2, WhatsApp) · [[Decisions]] (retention).
