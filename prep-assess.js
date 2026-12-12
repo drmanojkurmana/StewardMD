@@ -600,7 +600,7 @@
   /* ---------- in-progress session (saved to IndexedDB by prep-tests.js) ---------- */
   function sessPack(run, now) {
     return { v: 1, saved: now, t2: run.t2, title: run.title, mode: run.mode, i: run.i, ans: run.ans.slice(), mark: ext({}, run.mark || {}), ms: (run.ms || []).slice(), changed: (run.changed || []).slice(), conf: (run.conf || []).slice(), pair: (run.confPair || []).slice(),
-      q: run.items.map(function (it) { return [it._s, it._m || it.t, String(it.id)]; }), sc: run.sc ? JSON.parse(JSON.stringify(run.sc)) : null, t0: run.t0, limit: run.limit || 0, phase: run.phase || "" };
+      q: run.items.map(function (it) { return [it._s, it._m || it.t, String(it.id)]; }), sh: run.shufSeed || "", sc: run.sc ? JSON.parse(JSON.stringify(run.sc)) : null, t0: run.t0, limit: run.limit || 0, phase: run.phase || "" };
   }
   // sessUnpack(pack, lists) -> { items, missing } with lists { "subject|module": items }; a question no longer in its
   // module (withdrawn) is reported missing rather than dropped silently (its answer slot is kept).

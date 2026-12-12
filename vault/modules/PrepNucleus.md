@@ -2563,3 +2563,27 @@ MEDICAL ONCOLOGY SECTION" (a 433-page PDF export, 302 questions).
   `pyq-ssb` / `pyq-ss`); without prep-setup.js it runs straight away.
 - **Tests** `test/prep-pyqss.test.mjs` (parser, tidy, figures, sets on made-up text), `test/prep-server.test.mjs`
   (route), `test/run-prep-pyq-ui.mjs` bank section (fixture `test/fixtures/prep/api/v2/pyq-ssb/` + `v5/pyq-ssb/img/`).
+
+## Option shuffle (2026-12-12, `prep-shuffle.js`, loader `prep263`, brief p1shuffle phase 1)
+Owner-approved audit P1 fix: the bank keys option A in about 44% of items as stored, so position alone leaked the key.
+Options now permute per question at render time. `window.PREP_SHUFFLE` (`prep-shuffle.js`, loaded just before `prep.js`,
+optional) clones each item with a seeded Fisher-Yates order and remaps every position-keyed field: `a`, per-option `r`,
+letter-keyed `x.others`/`why_wrong`, `options` notes, and letter references in `exp`/`x.key` text ("Ans. (A)", "option B",
+"(C)" move; bare letters like "vitamin A" never do). `_o0`/`_a0`/`_shuf` keep the stored order on the clone;
+`unmapIndex(item, shown)` speaks stored indices again.
+- **Stability:** seed = attempt seed + question id. One attempt shows one order (re-renders and a resumed saved
+  session included: `sessPack` saves `run.shufSeed` as `sh`, `prep-tests.js resume()` passes it back as `shufSeed`,
+  and a resume with no seed, saved before this existed, is not shuffled). A new attempt draws a new seed.
+- **Never shuffled:** "All/none of the above" style options stay pinned last in their original relative order;
+  ordinal option sets (1, 2, 3, 4; 10 mg, 20 mg...; I, II, III; one, two, three) and letter-combination options
+  ("A and B only") keep the whole question in its stored order.
+- **Flag:** `smd_prep_shuffle`, default ON (2026-12-12 owner-approved P1 fix, brief exception to the default-off
+  rule); `"0"` or `?shuffle=0` off, `?shuffle=1` on. With it off, or without the file, every screen renders as before.
+- **Wired (phase 1):** the central runner in `prep.js runQuestions` only, for non-custom runs: practice, tests
+  (legacy and Tests 2), lesson quizzes and Play runs that use the runner. Custom runs (Arena events) are NOT
+  shuffled yet: their submit speaks stored indices to the server, so they need an unmap at submit (phase 2,
+  with Arena battle, `prep-play.js` voice feed, `prep-ob2.js`, `prep-medigram.js`, saved practice sets via
+  `openSet`, stats `chosen` indices, and KardiQ X quiz).
+- **Tests:** `test/prep-shuffle.test.mjs` (distribution over the 312-item real corpus in
+  `test/prep-expfmt-corpus.json`: stored A share 47%, shuffled 22%; pinned last; ordinal sets; letter remap;
+  flag). No headless UI run yet (phase 2). Not seen on a phone yet.

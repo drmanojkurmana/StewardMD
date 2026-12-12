@@ -2592,7 +2592,19 @@
     opts = opts || {};
     // PrepNucleus Pro (prep-pro.js): the free tier is checked when a set starts, never mid-set. Arena runs (custom) are free.
     if (!opts.custom && G.PrepPro && !G.PrepPro.can("questions", { items: items })) { rerender(); return G.PrepPro.openLimit("questions"); }
-    st.run = { m0: opts.custom ? null : snapNow(), xp0: opts.custom || opts.norec ? null : xpOfStore(load()), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null };
+    // Option shuffle (prep-shuffle.js, smd_prep_shuffle default ON): items are cloned with permuted options, so
+    // scoring, review and records all read the one order the student saw. Custom runs (Arena events) keep the
+    // stored order because their submit speaks stored indices to the server. A resumed saved session carries
+    // its seed back (opts.shufSeed, saved by sessPack) so its answers still point at the tapped options; a
+    // resume with no seed (saved before the shuffle existed) is not shuffled either.
+    var shufSeed = null;
+    if (!opts.custom && G.PREP_SHUFFLE && G.PREP_SHUFFLE.enabled() && !(opts.resume && !opts.shufSeed)) {
+      var shufOwner = "";
+      try { shufOwner = G.localStorage.getItem("smd_prep_owner") || ""; } catch (e) {}
+      shufSeed = String(opts.shufSeed || (shufOwner + ":" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36)));
+      items = G.PREP_SHUFFLE.shuffleItems(items, shufSeed);
+    }
+    st.run = { m0: opts.custom ? null : snapNow(), xp0: opts.custom || opts.norec ? null : xpOfStore(load()), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null, shufSeed: shufSeed };
     // IQoach capture (prep-coach.js): one confidence chip per question, null until tapped (skippable),
     // plus the confused pair. Shown in every mode; ignoring them changes nothing about the run.
     st.run.conf = items.map(function () { return null; });
