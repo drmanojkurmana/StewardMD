@@ -6,9 +6,16 @@
 (function (G) {
   "use strict";
 
+  /* Rust Cox kernel first (research-stats-rust.js): cox() uses it once compiled, its own JS loop otherwise. Optional. */
+  try {
+    if (G && typeof G.importScripts === "function" && !G.SMD_RESEARCH_STATS_RUST) G.importScripts("/research-stats-rust.js?v=rs1");
+  } catch (eR) {
+    try { if (G && typeof G.importScripts === "function" && !G.SMD_RESEARCH_STATS_RUST) G.importScripts("research-stats-rust.js"); } catch (eR2) {}
+  }
+
   try {
     if (G && typeof G.importScripts === "function" && !G.SMD_RESEARCH_STATS) {
-      G.importScripts("/research-stats.js?v=ra3-rod2-roc1-scia1-scie1-scik1-scirfig4-scir2-3");
+      G.importScripts("/research-stats.js?v=ra3-rod2-roc1-scia1-scie1-scik1-scirfig4-scir2-3-rs1");
     }
   } catch (err) {
     try {
@@ -82,7 +89,13 @@
 
   if (G && typeof G.postMessage === "function" && typeof G.window === "undefined") {
     G.onmessage = function (e) {
-      G.postMessage(handleMessage(e ? e.data : null));
+      var data = e ? e.data : null, R = G.SMD_RESEARCH_STATS_RUST;
+      // The kernel compiles asynchronously when the worker starts; a Cox fit waits for it (at most 2 s, then JS).
+      if (data && data.fn === "cox" && R && R.whenReady && !R.ready()) {
+        R.whenReady(2000).then(function () { G.postMessage(handleMessage(data)); });
+        return;
+      }
+      G.postMessage(handleMessage(data));
     };
   }
 
