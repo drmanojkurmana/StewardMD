@@ -2333,7 +2333,9 @@
       var b = ensureBox();
       var lineObj = { drug: drug, brand: brand, dose: dose, freq: freq, duration: duration };
 
-      SMD_RXCHOICE_UI.resolveLine(lineObj).then(function (res) {
+      /* show(res) paints one resolution. onStrengthPick re-resolves at the strength the doctor
+       * tapped (the core never guesses an unstated strength) and paints that instead. */
+      function show(res) {
         if (!res) { if (b) b.innerHTML = ""; return; }
         var curDrug = String((drugIn && drugIn.value) || "").trim();
         var curBrand = String((brandIn && brandIn.value) || "").trim();
@@ -2353,7 +2355,7 @@
           var lineKey = drug || ("line" + (line.getAttribute("data-i") || "0"));
           sheet._rxChoice[lineKey] = opt;
 
-          SMD_RXCHOICE_UI.renderInlineTray(b, res, opt.brand, onPick);
+          SMD_RXCHOICE_UI.renderInlineTray(b, res, opt.brand, onPick, onStrengthPick);
 
           syncRxChoiceState();
           var lineIdx = 0;
@@ -2370,7 +2372,7 @@
           } catch (e) {}
         }
 
-        SMD_RXCHOICE_UI.renderInlineTray(b, res, curBrand, onPick);
+        SMD_RXCHOICE_UI.renderInlineTray(b, res, curBrand, onPick, onStrengthPick);
 
         if (!sheet._rxChoice) sheet._rxChoice = {};
         var lineKey = drug || ("line" + (line.getAttribute("data-i") || "0"));
@@ -2387,7 +2389,19 @@
         if (!sheet._rxChoice._allSelected[lineIdx]) {
           sheet._rxChoice._allSelected[lineIdx] = "prescribed";
         }
-      }).catch(function () {
+      }
+
+      function onStrengthPick(key) {
+        SMD_RXCHOICE_UI.resolveLine(lineObj, { strengthKey: key }).then(function (res2) {
+          if (!res2) { if (b) b.innerHTML = ""; return; }
+          var curDrug2 = String((drugIn && drugIn.value) || "").trim();
+          var curBrand2 = String((brandIn && brandIn.value) || "").trim();
+          if (curDrug2 !== drug || curBrand2 !== brand) return;
+          show(res2);
+        }).catch(function () { if (b) b.innerHTML = ""; });
+      }
+
+      SMD_RXCHOICE_UI.resolveLine(lineObj).then(function (res) { show(res); }).catch(function () {
         if (b) b.innerHTML = "";
       });
     }
