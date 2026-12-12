@@ -39,13 +39,21 @@
   var _persistQueue = Promise.resolve();
   var _lastPersistErr = null;
   var _initP = null;
+  var _syncTmr = null;
+  var _manualLock = false;
+  var _pendingOpenOpts = null;
+  var _uiNotice = "";
 
   function resetMemory() {
+    if (_syncTmr) { clearTimeout(_syncTmr); _syncTmr = null; }
     _cache = { pts: [], byId: {} };
     _key = null;
     _keyMode = "";
     _passcode = null;
     _unlocked = false;
+    _manualLock = false;
+    _pendingOpenOpts = null;
+    _uiNotice = "";
     _active = {};
     _persistQueue = Promise.resolve();
     _lastPersistErr = null;
@@ -683,6 +691,7 @@
           _keyMode = "passcode";
           _passcode = pw;
           _unlocked = true;
+          _manualLock = false;
           lsRemove(KEY_LEGACY_PW);
           var ssDone = SS() ? ssSet("smd_clinic_pw", pw).then(function () { return ssRemove("smd_clinic_key"); }) : Promise.resolve();
           return ssDone.then(function () {
@@ -714,6 +723,7 @@
             _keyMode = "passcode";
             _passcode = pw;
             _unlocked = true;
+            _manualLock = false;
             lsRemove(KEY_LEGACY_PW);
             return { ok: true, migrated: mig.migrated || 0 };
           });
@@ -749,6 +759,7 @@
             _keyMode = "keychain";
             _passcode = null;
             _unlocked = true;
+            _manualLock = false;
             return { ok: true, mode: "keychain", migrated: mig.migrated || 0 };
           });
         });
@@ -769,6 +780,9 @@
     if (_initP) return _initP;
     _initP = (function () {
       if (hasVerifier()) {
+        if (_manualLock) {
+          return Promise.resolve({ ok: false, mode: "needs_unlock", hasPlaintext: hasPlaintextData() });
+        }
         return ssGet("smd_clinic_pw").then(function (ssPw) {
           if (ssPw) {
             return unlock(ssPw).then(function (r) {
@@ -792,12 +806,14 @@
   }
 
   function lock() {
+    if (_syncTmr) { clearTimeout(_syncTmr); _syncTmr = null; }
     return _persistQueue.then(function () {
       _cache = { pts: [], byId: {} };
       _key = null;
       _keyMode = "";
       _passcode = null;
       _unlocked = false;
+      _manualLock = true;
       _active = {};
       _initP = null;
       return true;
@@ -805,6 +821,13 @@
   }
   function isUnlocked() { return _unlocked; }
   function needsUnlock() { return !_unlocked; }
+  function changePasscode(currentPw, newPw) {
+    if (!hasVerifier()) return setupPasscode(newPw);
+    return verifyPasscode(currentPw).then(function (ok) {
+      if (!ok) return { ok: false, error: "wrong_password" };
+      return setupPasscode(newPw);
+    });
+  }
 
   function setPassword(pw) { return setupPasscode(pw).then(function (r) { return !!(r && r.ok); }); }
   function getPassword() {
@@ -860,7 +883,6 @@
   // Local is the source of truth (instant reads, Drive never read during use). Drive is an encrypted
   // backup after EVERY save — debounced ~15s so a burst of edits in one consult coalesces into a single
   // upload. Clinic data is small text, so per-save backup is cheap AND safe (no on-phone-only window).
-  var _syncTmr = null;
   function autoSyncOn() { try { return lsGet("smd_clinic_autosync") !== "0"; } catch (e) { return true; } }
   function scheduleSync() {
     if (!autoSyncOn()) return;
@@ -898,92 +920,612 @@
       if (!token) return { ok: false, error: "no_token" };
       return downloadFromDrive(token).then(function (env) {
         if (!env) return { ok: false, error: "no_backup" };
-        return restoreFromEnvelope(env, password).then(function (r) { if (r && r.ok) { markBackup(); if (typeof window !== "undefined" && window.SMD_CLINIC) try { renderList(); } catch (e) {} } return r; })
+        return restoreFromEnvelope(env, password).then(function (r) {
+          if (r && r.ok) {
+            markBackup();
+            _uiNotice = "Restored " + (r.added || 0) + " patient" + (r.added === 1 ? "" : "s") + " from Google Drive.";
+            if (typeof window !== "undefined" && window.SMD_CLINIC) try { renderList(); } catch (e) {}
+          }
+          return r;
+        })
           .catch(function () { return { ok: false, error: "wrong_password" }; });
       });
     }).catch(function (e) { return { ok: false, error: String(e && e.message || e) }; });
   }
 
   /* ------------------------------ UI ------------------------------ */
+  var _importDraft = null;
+  var _setupRestoreDraft = null;
+  var _keyBound = false;
+
   function flagOn() { try { return localStorage.getItem("smd_personal_clinic") !== "0"; } catch (e) { return true; } }
   function toast(m) { try { (window.toast || function () {})(m); } catch (e) {} }
-  function root() { var el = document.getElementById("smdClinic"); if (!el) { el = document.createElement("div"); el.id = "smdClinic"; document.body.appendChild(el); injectCSS(); } return el; }
-
-  function open() {
-    if (!flagOn()) { toast("Enable My Clinic in Settings first."); return; }
-    var el = root(); el.classList.add("on");
-    el.onclick = onClick; renderList();
+  function icon(name) {
+    if (name === "close") return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+    if (name === "back") return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+    if (name === "chev") return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
+    if (name === "lock") return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+    if (name === "backup") return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>';
+    if (name === "plus") return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+    if (name === "shield") return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>';
+    if (name === "eye") return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>';
+    return "";
   }
-  function close() { var el = document.getElementById("smdClinic"); if (el) el.classList.remove("on"); }
+  function root() {
+    var el = document.getElementById("smdClinic");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "smdClinic";
+      el.setAttribute("role", "dialog");
+      el.setAttribute("aria-modal", "true");
+      el.setAttribute("aria-label", "My Clinic");
+      document.body.appendChild(el);
+      injectCSS();
+    }
+    if (!_keyBound && typeof document !== "undefined") {
+      _keyBound = true;
+      document.addEventListener("keydown", function (ev) {
+        if (ev && ev.key === "Escape") {
+          var node = document.getElementById("smdClinic");
+          if (node && node.classList.contains("on")) close();
+        }
+      });
+    }
+    return el;
+  }
+  function finishOpenAction() {
+    if (_pendingOpenOpts && typeof _pendingOpenOpts.afterUnlock === "function") {
+      var cb = _pendingOpenOpts.afterUnlock;
+      var closeFirst = _pendingOpenOpts.closeOnUnlock !== false;
+      _pendingOpenOpts = null;
+      if (closeFirst) close();
+      cb();
+      return true;
+    }
+    var targetView = _pendingOpenOpts && _pendingOpenOpts.view;
+    _pendingOpenOpts = null;
+    var node = document.getElementById("smdClinic");
+    if (!node || !node.classList.contains("on")) return false;
+    if (targetView === "backup") renderBackup();
+    else if (targetView === "new") renderNew();
+    else renderList();
+    return true;
+  }
+
+  function open(opts) {
+    if (!flagOn()) { toast("Enable My Clinic in Settings first."); return; }
+    var el = root();
+    el.classList.add("on");
+    try { document.documentElement.classList.add("pc-lock"); } catch (e) {}
+    el.onclick = onClick;
+    _pendingOpenOpts = opts || null;
+    if (_unlocked && _key) {
+      finishOpenAction();
+      return;
+    }
+    renderLoading("Checking clinic encryption...");
+    init().then(function (res) {
+      if (res && res.ok) {
+        if (res.migrated > 0) {
+          _uiNotice = "Encrypted " + res.migrated + " existing patient record" + (res.migrated === 1 ? "" : "s") + " on this device.";
+        }
+        finishOpenAction();
+        return;
+      }
+      var node = document.getElementById("smdClinic");
+      if (!node || !node.classList.contains("on")) return;
+      if (res && res.mode === "no_webcrypto") {
+        renderUnavailable();
+      } else if (res && res.mode === "needs_unlock") {
+        renderUnlock(!!(res && res.hasPlaintext));
+      } else {
+        renderSetup(!!(res && res.hasPlaintext));
+      }
+    });
+  }
+
+  function close() {
+    _pendingOpenOpts = null;
+    _importDraft = null;
+    _setupRestoreDraft = null;
+    var el = document.getElementById("smdClinic");
+    if (el) el.classList.remove("on");
+    try { document.documentElement.classList.remove("pc-lock"); } catch (e) {}
+  }
+
+  function pwFieldHtml(id, name, label, autocomplete, placeholder, minlength) {
+    return '<div class="pc-f">' +
+      '<label for="' + esc(id) + '">' + esc(label) + '</label>' +
+      '<div class="pc-pw-wrap">' +
+        '<input id="' + esc(id) + '" name="' + esc(name) + '" type="password" aria-invalid="false"' +
+          (autocomplete ? ' autocomplete="' + esc(autocomplete) + '"' : '') +
+          (placeholder ? ' placeholder="' + esc(placeholder) + '"' : '') +
+          (minlength ? ' minlength="' + esc(minlength) + '"' : '') +
+          ' required>' +
+        '<button type="button" class="pc-pw-eye" data-pc-eye="' + esc(id) + '" aria-label="Show passcode" aria-pressed="false">' + icon("eye") + '</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function setFieldError(inp, errId, clearOnInput) {
+    if (!inp) return;
+    inp.setAttribute("aria-invalid", "true");
+    if (errId) inp.setAttribute("aria-describedby", errId);
+    try { inp.focus(); } catch (e) {}
+    if (clearOnInput && !inp._pcErrBound) {
+      inp._pcErrBound = true;
+      inp.addEventListener("input", function () {
+        inp.setAttribute("aria-invalid", "false");
+        inp.removeAttribute("aria-describedby");
+      });
+    }
+  }
+
+  function renderLoading(msg) {
+    var el = document.getElementById("smdClinic"); if (!el) return;
+    el.innerHTML =
+      '<div class="pc-top"><button type="button" class="pc-ic" data-pc="close" aria-label="Close">' + icon("close") + '</button>' +
+        '<div class="pc-ttl">My Clinic</div><span class="pc-ic-sp" aria-hidden="true"></span></div>' +
+      '<div class="pc-scroll"><div class="pc-body"><div class="pc-empty" role="status">' + esc(msg || "Loading...") + '</div></div></div>';
+  }
+
+  function renderUnavailable() {
+    var el = document.getElementById("smdClinic"); if (!el) return;
+    el.innerHTML =
+      '<div class="pc-top"><button type="button" class="pc-ic" data-pc="close" aria-label="Close">' + icon("close") + '</button>' +
+        '<div class="pc-ttl">My Clinic</div><span class="pc-ic-sp" aria-hidden="true"></span></div>' +
+      '<div class="pc-scroll"><div class="pc-body">' +
+        '<div class="pc-card">' +
+          '<h2 class="pc-card-t">Device encryption unavailable</h2>' +
+          '<p class="pc-card-s">WebCrypto AES-256-GCM is unavailable in this environment. Patient records cannot be unlocked or saved unencrypted.</p>' +
+          '<button type="button" class="pc-btn2" data-pc="close" style="margin-top:12px">Close</button>' +
+        '</div>' +
+      '</div></div>';
+  }
+
+  function renderSetup(hasPlaintext, errMsg) {
+    var el = document.getElementById("smdClinic"); if (!el) return;
+    var migNote = hasPlaintext
+      ? '<div class="pc-banner pc-banner-warn" role="status">Existing unencrypted records on this device will be encrypted in place and verified before the old copy is removed.</div>'
+      : "";
+    var errHtml = errMsg ? '<div id="pcSetupErr" class="pc-banner pc-banner-bad" role="alert">' + esc(errMsg) + '</div>' : '<div id="pcSetupErr" class="pc-banner pc-banner-bad" role="alert" hidden></div>';
+    var restoreHtml = "";
+    if (_setupRestoreDraft) {
+      restoreHtml =
+        '<div class="pc-card"><h2 class="pc-card-t">Restore encrypted backup</h2>' +
+          '<p class="pc-card-s">Selected file: ' + esc(_setupRestoreDraft.filename) + '. Enter the passcode used when this backup was created.</p>' +
+          '<form id="pcSetupRestoreForm" class="pc-form" style="margin-top:12px">' +
+            pwFieldHtml("pcSetupRestorePw", "pw", "Backup passcode", "current-password", "Enter backup passcode", 1) +
+            '<div id="pcSetupRestoreErr" class="pc-banner pc-banner-bad" role="alert" hidden></div>' +
+            '<button id="pcSetupRestoreBtn" class="pc-btn2" type="submit">Decrypt and restore</button>' +
+            '<button type="button" class="pc-btn-ghost" data-pc="cancelsetuprestore">Cancel file restore</button>' +
+          '</form></div>';
+    } else {
+      restoreHtml =
+        '<div class="pc-card"><h2 class="pc-card-t">Restoring from an existing backup?</h2>' +
+          '<p class="pc-card-s">Setting up on a new phone? Import an encrypted .smdbak backup file to set up your clinic with that backup passcode.</p>' +
+          '<input id="pcSetupImportFile" type="file" accept=".smdbak,.json,application/json" class="sr-only">' +
+          '<button type="button" class="pc-btn2" data-pc="picksetupimport" style="margin-top:12px">Import .smdbak backup</button>' +
+          '<div id="pcSetupRestoreErr" class="pc-banner pc-banner-bad" role="alert" hidden></div>' +
+        '</div>';
+    }
+    el.innerHTML =
+      '<div class="pc-top"><button type="button" class="pc-ic" data-pc="close" aria-label="Close">' + icon("close") + '</button>' +
+        '<div class="pc-ttl">Set up My Clinic</div><span class="pc-ic-sp" aria-hidden="true"></span></div>' +
+      '<div class="pc-scroll"><div class="pc-body">' +
+        migNote +
+        '<div class="pc-card">' +
+          '<h2 class="pc-card-t">Create a clinic passcode</h2>' +
+          '<p class="pc-card-s">All patient records and backups are encrypted on this device with AES-256-GCM (PBKDF2-SHA256). Use at least 12 characters. Keep this passcode safe, it cannot be recovered.</p>' +
+          '<form id="pcSetupForm" class="pc-form" style="margin-top:12px" novalidate>' +
+            pwFieldHtml("pcSetupPw", "pw", "Clinic passcode (12+ characters)", "new-password", "At least 12 characters", 12) +
+            pwFieldHtml("pcSetupPw2", "pw2", "Confirm clinic passcode", "new-password", "Re-enter passcode", 12) +
+            errHtml +
+            '<button id="pcSetupSubmit" class="pc-add" type="submit" style="margin:4px 0 0">' + (hasPlaintext ? "Encrypt records and open" : "Save passcode and open") + '</button>' +
+          '</form>' +
+        '</div>' +
+        restoreHtml +
+      '</div></div>';
+
+    var f = document.getElementById("pcSetupForm");
+    if (f) f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pwInp = f.elements.pw, pw2Inp = f.elements.pw2;
+      var pw = (pwInp && pwInp.value) || "";
+      var pw2 = (pw2Inp && pw2Inp.value) || "";
+      var errEl = document.getElementById("pcSetupErr");
+      var btn = document.getElementById("pcSetupSubmit");
+      function showErr(msg, targetInp) {
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.hidden = false;
+        }
+        if (targetInp) setFieldError(targetInp, "pcSetupErr", true);
+      }
+      if (pw.length < 12) { showErr("Use at least 12 characters for your clinic passcode.", pwInp); return; }
+      if (pw !== pw2) { showErr("Passcodes do not match.", pw2Inp); return; }
+      if (pwInp) pwInp.setAttribute("aria-invalid", "false");
+      if (pw2Inp) pw2Inp.setAttribute("aria-invalid", "false");
+      if (errEl) errEl.hidden = true;
+      if (btn) { btn.disabled = true; btn.textContent = hasPlaintext ? "Encrypting records..." : "Setting up clinic..."; }
+      setupPasscode(pw).then(function (r) {
+        if (r && r.ok) {
+          if (r.migrated > 0) {
+            _uiNotice = "Encrypted " + r.migrated + " existing patient record" + (r.migrated === 1 ? "" : "s") + " on this device.";
+          }
+          finishOpenAction();
+          return;
+        }
+        if (btn) { btn.disabled = false; btn.textContent = hasPlaintext ? "Encrypt records and open" : "Save passcode and open"; }
+        showErr((r && r.error === "no_webcrypto") ? "Device encryption is unavailable." : "Could not encrypt records (" + ((r && r.error) || "error") + "). Existing records were left untouched.", pwInp);
+      });
+    });
+
+    var pickIn = document.getElementById("pcSetupImportFile");
+    if (pickIn) pickIn.addEventListener("change", function () {
+      var file = pickIn.files && pickIn.files[0];
+      if (!file) return;
+      readBackupFile(file, function (err, text, parsed) {
+        var rErr = document.getElementById("pcSetupRestoreErr");
+        if (err) { if (rErr) { rErr.textContent = err; rErr.hidden = false; } return; }
+        if (parsed && parsed.smd_enc === 1) {
+          _setupRestoreDraft = { filename: file.name || "backup.smdbak", text: text };
+          renderSetup(hasPlaintext);
+          return;
+        }
+        if (parsed && Array.isArray(parsed.patients)) {
+          if (rErr) { rErr.textContent = "Create a clinic passcode above first, then import the legacy JSON backup in Backup & Sync."; rErr.hidden = false; }
+          return;
+        }
+        if (rErr) { rErr.textContent = "This file is not a valid My Clinic backup."; rErr.hidden = false; }
+      });
+    });
+
+    var rf = document.getElementById("pcSetupRestoreForm");
+    if (rf) rf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pwInp = rf.elements.pw;
+      var pw = (pwInp && pwInp.value) || "";
+      var errEl = document.getElementById("pcSetupRestoreErr");
+      var btn = document.getElementById("pcSetupRestoreBtn");
+      if (!pw) {
+        if (errEl) { errEl.textContent = "Enter the backup passcode."; errEl.hidden = false; }
+        setFieldError(pwInp, "pcSetupRestoreErr", true);
+        return;
+      }
+      if (pwInp) pwInp.setAttribute("aria-invalid", "false");
+      if (btn) { btn.disabled = true; btn.textContent = "Decrypting backup..."; }
+      restoreFromEnvelope(_setupRestoreDraft.text, pw).then(function (r) {
+        if (r && r.ok) {
+          _setupRestoreDraft = null;
+          _uiNotice = "Restored " + (r.added || 0) + " patient" + (r.added === 1 ? "" : "s") + " from encrypted backup.";
+          finishOpenAction();
+          return;
+        }
+        if (btn) { btn.disabled = false; btn.textContent = "Decrypt and restore"; }
+        if (errEl) { errEl.textContent = "Could not restore: " + ((r && r.error) || "wrong_password"); errEl.hidden = false; }
+        setFieldError(pwInp, "pcSetupRestoreErr", true);
+      }).catch(function (err) {
+        if (btn) { btn.disabled = false; btn.textContent = "Decrypt and restore"; }
+        if (errEl) {
+          var code = err && err.message ? err.message : "";
+          errEl.textContent = (code === "not_clinic_backup" || code === "unsupported_version" || code === "weak_kdf")
+            ? ("Rejected backup: " + code + ".")
+            : "Wrong passcode for this encrypted backup.";
+          errEl.hidden = false;
+        }
+        setFieldError(pwInp, "pcSetupRestoreErr", true);
+      });
+    });
+  }
+
+  function renderUnlock(hasPlaintext, errMsg) {
+    var el = document.getElementById("smdClinic"); if (!el) return;
+    var errHtml = errMsg
+      ? '<div id="pcUnlockErr" class="pc-banner pc-banner-bad" role="alert">' + esc(errMsg) + '</div>'
+      : '<div id="pcUnlockErr" class="pc-banner pc-banner-bad" role="alert" hidden></div>';
+    el.innerHTML =
+      '<div class="pc-top"><button type="button" class="pc-ic" data-pc="close" aria-label="Close">' + icon("close") + '</button>' +
+        '<div class="pc-ttl">Unlock My Clinic</div><span class="pc-ic-sp" aria-hidden="true"></span></div>' +
+      '<div class="pc-scroll"><div class="pc-body">' +
+        '<div class="pc-card">' +
+          '<h2 class="pc-card-t">Enter your clinic passcode</h2>' +
+          '<p class="pc-card-s">Patient records on this device are encrypted with AES-256-GCM.' +
+            (hasPlaintext ? ' Remaining unencrypted legacy records will be migrated once unlocked.' : '') + '</p>' +
+          '<form id="pcUnlockForm" class="pc-form" style="margin-top:12px" novalidate>' +
+            pwFieldHtml("pcUnlockPw", "pw", "Clinic passcode", "current-password", "Enter passcode", 1) +
+            errHtml +
+            '<button id="pcUnlockSubmit" class="pc-add" type="submit" style="margin:4px 0 0">Unlock clinic</button>' +
+          '</form>' +
+        '</div>' +
+      '</div></div>';
+
+    var f = document.getElementById("pcUnlockForm");
+    if (f) f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var inp = f.elements.pw;
+      var pw = (inp && inp.value) || "";
+      var errEl = document.getElementById("pcUnlockErr");
+      var btn = document.getElementById("pcUnlockSubmit");
+      if (!pw) {
+        if (errEl) { errEl.textContent = "Enter your clinic passcode."; errEl.hidden = false; }
+        setFieldError(inp, "pcUnlockErr", true);
+        return;
+      }
+      if (inp) inp.setAttribute("aria-invalid", "false");
+      if (errEl) errEl.hidden = true;
+      if (btn) { btn.disabled = true; btn.textContent = "Unlocking..."; }
+      unlock(pw).then(function (r) {
+        if (r && r.ok) {
+          if (r.migrated > 0) {
+            _uiNotice = "Encrypted " + r.migrated + " existing patient record" + (r.migrated === 1 ? "" : "s") + " on this device.";
+          }
+          finishOpenAction();
+          return;
+        }
+        if (btn) { btn.disabled = false; btn.textContent = "Unlock clinic"; }
+        if (errEl) {
+          errEl.textContent = (r && r.error === "wrong_password")
+            ? "Incorrect passcode. Check your passcode and try again."
+            : "Could not unlock clinic (" + ((r && r.error) || "error") + ").";
+          errEl.hidden = false;
+        }
+        if (inp) inp.value = "";
+        setFieldError(inp, "pcUnlockErr", true);
+      });
+    });
+  }
 
   function renderList() {
     var el = document.getElementById("smdClinic"); if (!el) return;
+    if (!_unlocked || !_key) { open(); return; }
     var pts = listPatients();
+    var verifierSet = hasVerifier();
+    var lockBtn = verifierSet
+      ? '<button type="button" class="pc-ic" data-pc="lock" aria-label="Lock clinic" title="Lock My Clinic">' + icon("lock") + '</button>'
+      : "";
+    var noticeHtml = "";
+    if (_uiNotice) {
+      noticeHtml = '<div class="pc-banner pc-banner-ok" role="status">' + esc(_uiNotice) + '</div>';
+      _uiNotice = "";
+    }
+    var keychainHint = (!verifierSet && _keyMode === "keychain")
+      ? '<div class="pc-card pc-card-inline"><div class="pc-card-s">Records are encrypted with your device Keychain key. Set a clinic passcode to export encrypted backups or sync to Drive.</div>' +
+        '<button type="button" class="pc-btn2" data-pc="backupmenu" style="margin-top:10px">Set clinic passcode</button></div>'
+      : "";
+
     el.innerHTML =
-      '<div class="pc-top"><button class="pc-ic" data-pc="close" aria-label="Close">&#10005;</button>' +
+      '<div class="pc-top"><button type="button" class="pc-ic" data-pc="close" aria-label="Close">' + icon("close") + '</button>' +
         '<div class="pc-ttl">My Clinic</div>' +
-        '<button class="pc-ic" data-pc="backupmenu" aria-label="Backup & sync" title="Backup &amp; Google Drive sync">&#8681;</button></div>' +
-      '<div class="pc-body">' +
-        '<button class="pc-add" data-pc="new">+ New patient</button>' +
+        '<div class="pc-top-acts">' + lockBtn +
+          '<button type="button" class="pc-ic" data-pc="backupmenu" aria-label="Backup and sync" title="Backup &amp; Google Drive sync">' + icon("backup") + '</button>' +
+        '</div></div>' +
+      '<div class="pc-scroll"><div class="pc-body">' +
+        noticeHtml +
+        keychainHint +
+        '<button type="button" class="pc-add" data-pc="new">' + icon("plus") + '<span>New patient</span></button>' +
         (pts.length ? '<div class="pc-list">' + pts.map(function (p) {
           var sub = [p.age && esc(p.age + "y"), esc(p.sex), p.phone && phi("phone", p.phone)].filter(Boolean).join(" · ");
-          return '<button class="pc-row" data-pc="open:' + esc(p.id) + '"><div class="pc-row-b"><span class="pc-row-n">' + phi("name", p.name) + '</span>' +
-            (sub ? '<span class="pc-row-s">' + sub + '</span>' : "") + '</div><span class="pc-row-c">&#8250;</span></button>';
+          return '<button type="button" class="pc-row" data-pc="open:' + esc(p.id) + '"><div class="pc-row-b"><span class="pc-row-n">' + phi("name", p.name) + '</span>' +
+            (sub ? '<span class="pc-row-s">' + sub + '</span>' : "") + '</div><span class="pc-row-c">' + icon("chev") + '</span></button>';
         }).join("") + '</div>'
-          : '<div class="pc-empty">No patients yet. Tap <b>+ New patient</b> to start a consult. Everything stays on this phone.</div>') +
-        '<div class="pc-foot">On-device EMR · back up to Google Drive from the button above</div>' +
-      '</div>';
+          : '<div class="pc-empty">No patients yet. Tap <strong>New patient</strong> to start a consult. Records are encrypted on this device.</div>') +
+        '<div class="pc-foot">' + icon("shield") + '<span>Encrypted on this device (AES-256-GCM)</span></div>' +
+      '</div></div>';
   }
 
   function renderNew() {
     var el = document.getElementById("smdClinic"); if (!el) return;
+    if (!_unlocked || !_key) { open({ view: "new" }); return; }
     el.innerHTML =
-      '<div class="pc-top"><button class="pc-ic" data-pc="list" aria-label="Back">&#8249;</button><div class="pc-ttl">New patient</div><span class="pc-ic"></span></div>' +
-      '<div class="pc-body"><form id="pcForm" class="pc-form">' +
-        '<label class="pc-f"><span>Name</span><input data-phi-input name="name" autocomplete="off" required></label>' +
-        '<div class="pc-frow"><label class="pc-f"><span>Age</span><input name="age" inputmode="numeric"></label>' +
-          '<label class="pc-f"><span>Sex</span><select name="sex"><option value="">-</option><option>Male</option><option>Female</option><option>Other</option></select></label></div>' +
-        '<label class="pc-f"><span>Phone</span><input data-phi-input name="phone" inputmode="tel" autocomplete="off"></label>' +
-        '<button class="pc-add" type="submit">Create + start consult</button>' +
-      '</form></div>';
+      '<div class="pc-top"><button type="button" class="pc-ic" data-pc="list" aria-label="Back">' + icon("back") + '</button><div class="pc-ttl">New patient</div><span class="pc-ic-sp" aria-hidden="true"></span></div>' +
+      '<div class="pc-scroll"><div class="pc-body"><form id="pcForm" class="pc-form" novalidate>' +
+        '<div class="pc-f"><label for="pcNewName">Name</label><input id="pcNewName" data-phi-input name="name" autocomplete="off" aria-invalid="false" required></div>' +
+        '<div class="pc-frow">' +
+          '<div class="pc-f"><label for="pcNewAge">Age</label><input id="pcNewAge" name="age" inputmode="numeric"></div>' +
+          '<div class="pc-f"><label for="pcNewSex">Sex</label><select id="pcNewSex" name="sex"><option value="">-</option><option>Male</option><option>Female</option><option>Other</option></select></div>' +
+        '</div>' +
+        '<div class="pc-f"><label for="pcNewPhone">Phone</label><input id="pcNewPhone" data-phi-input name="phone" inputmode="tel" autocomplete="off"></div>' +
+        '<div id="pcNewErr" class="pc-banner pc-banner-bad" role="alert" hidden></div>' +
+        '<button class="pc-add" type="submit">Create and start consult</button>' +
+      '</form></div></div>';
     var f = document.getElementById("pcForm");
     if (f) f.addEventListener("submit", function (e) {
       e.preventDefault();
       var d = {}; ["name", "age", "sex", "phone"].forEach(function (k) { var i = f.elements[k]; if (i) d[k] = i.value; });
-      if (!String(d.name || "").trim()) return;
+      if (!String(d.name || "").trim()) {
+        var errEl = document.getElementById("pcNewErr");
+        if (errEl) { errEl.textContent = "Enter the patient name."; errEl.hidden = false; }
+        setFieldError(f.elements.name, "pcNewErr", true);
+        return;
+      }
       var id = addPatient(d); openConsult(id);
     });
   }
 
-  function renderBackup() {
+  function readBackupFile(file, cb) {
+    if (!file) return;
+    if (file.size > 20 * 1024 * 1024) { cb("File exceeds 20 MB limit."); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || "");
+      var parsed = null;
+      try { parsed = JSON.parse(text); } catch (e) {}
+      if (!parsed || typeof parsed !== "object") { cb("File is not valid JSON."); return; }
+      cb(null, text, parsed);
+    };
+    reader.onerror = function () { cb("Could not read selected file."); };
+    reader.readAsText(file);
+  }
+
+  function renderBackup(pwFeedback, importFeedback) {
     var el = document.getElementById("smdClinic"); if (!el) return;
+    if (!_unlocked || !_key) { open({ view: "backup" }); return; }
+    var verifierSet = hasVerifier();
+    var pwBanner = pwFeedback
+      ? '<div id="pcPwMsg" class="pc-banner ' + (pwFeedback.ok ? "pc-banner-ok" : "pc-banner-bad") + '" role="' + (pwFeedback.ok ? "status" : "alert") + '">' + esc(pwFeedback.msg) + '</div>'
+      : '<div id="pcPwMsg" class="pc-banner" hidden></div>';
+    var impBanner = importFeedback
+      ? '<div id="pcImportMsg" class="pc-banner ' + (importFeedback.ok ? "pc-banner-ok" : "pc-banner-bad") + '" role="' + (importFeedback.ok ? "status" : "alert") + '">' + esc(importFeedback.msg) + '</div>'
+      : '<div id="pcImportMsg" class="pc-banner" hidden></div>';
+
+    var pwFormFields = verifierSet
+      ? pwFieldHtml("pcCurPw", "cur", "Current passcode", "current-password", "Enter current passcode", 1) +
+        pwFieldHtml("pcNewPw", "pw", "New passcode (12+ characters)", "new-password", "At least 12 characters", 12) +
+        pwFieldHtml("pcNewPw2", "pw2", "Confirm new passcode", "new-password", "Re-enter new passcode", 12)
+      : pwFieldHtml("pcNewPw", "pw", "Clinic passcode (12+ characters)", "new-password", "At least 12 characters", 12) +
+        pwFieldHtml("pcNewPw2", "pw2", "Confirm passcode", "new-password", "Re-enter passcode", 12);
+
+    var importPromptHtml = "";
+    if (_importDraft && _importDraft.encrypted) {
+      importPromptHtml =
+        '<form id="pcImportPwForm" class="pc-form pc-subpanel">' +
+          '<div class="pc-card-s">Enter the passcode used when <strong>' + esc(_importDraft.filename) + '</strong> was created.</div>' +
+          pwFieldHtml("pcImportPw", "pw", "Backup passcode", "current-password", "Enter backup passcode", 1) +
+          '<button id="pcImportPwBtn" class="pc-add" type="submit" style="margin:0">Decrypt and import</button>' +
+          '<button type="button" class="pc-btn-ghost" data-pc="cancelimport">Cancel import</button>' +
+        '</form>';
+    }
+
     el.innerHTML =
-      '<div class="pc-top"><button class="pc-ic" data-pc="list" aria-label="Back">&#8249;</button><div class="pc-ttl">Backup &amp; Sync</div><span class="pc-ic"></span></div>' +
-      '<div class="pc-body">' +
-        '<div class="pc-card"><div class="pc-card-t">Encrypted Google Drive sync</div>' +
-          '<div class="pc-card-s" data-pc-status>Checking…</div>' +
-          '<form id="pcPw" class="pc-form" style="margin-top:10px">' +
-            '<label class="pc-f"><span>Clinic backup password</span><input name="pw" type="password" autocomplete="new-password" placeholder="Set / change password"></label>' +
-            '<button class="pc-add" type="submit" style="margin:0">Save password</button></form>' +
-          '<button class="pc-btn2" data-pc="syncnow" style="margin-top:10px">Sync to Google Drive now</button>' +
+      '<div class="pc-top"><button type="button" class="pc-ic" data-pc="list" aria-label="Back">' + icon("back") + '</button><div class="pc-ttl">Backup &amp; Sync</div><span class="pc-ic-sp" aria-hidden="true"></span></div>' +
+      '<div class="pc-scroll"><div class="pc-body">' +
+        '<div class="pc-card"><h2 class="pc-card-t">' + (verifierSet ? "Change clinic passcode" : "Set clinic passcode") + '</h2>' +
+          '<p class="pc-card-s">' + (verifierSet
+            ? "Your records and backups are encrypted with AES-256-GCM. Changing your passcode re-encrypts all records on this device."
+            : "Set a clinic passcode (12+ characters) to protect your records and enable encrypted .smdbak and Google Drive backups.") + '</p>' +
+          '<form id="pcPw" class="pc-form" style="margin-top:12px" novalidate>' +
+            pwFormFields +
+            pwBanner +
+            '<button id="pcPwSubmit" class="pc-add" type="submit" style="margin:4px 0 0">' + (verifierSet ? "Update passcode" : "Save clinic passcode") + '</button>' +
+          '</form>' +
         '</div>' +
-        '<div class="pc-card"><div class="pc-card-t">Local backup file</div>' +
-          '<div class="pc-card-s">Save an encrypted-or-plain copy to Files / share to Drive manually.</div>' +
-          '<button class="pc-btn2" data-pc="backupfile" style="margin-top:10px">Save backup file</button></div>' +
-        '<div class="pc-card"><div class="pc-card-t">Restore from Google Drive</div>' +
-          '<div class="pc-card-s">New phone or reinstall? Set the SAME clinic password above, then restore all your patients from the encrypted Drive backup.</div>' +
-          '<button class="pc-btn2" data-pc="restore" style="margin-top:10px">Restore from Drive</button></div>' +
-        '<div class="pc-foot">Backups are encrypted with your clinic password (AES-256). Data lives on THIS phone for instant access; Drive is only a daily encrypted backup. Only StewardMD with that password can open a backup — keep the password safe, it cannot be recovered without it.</div>' +
-      '</div>';
+
+        '<div class="pc-card"><h2 class="pc-card-t">Encrypted local backup</h2>' +
+          '<p class="pc-card-s">Exports an AES-256-GCM encrypted .smdbak file (version 1). Import accepts encrypted .smdbak files and legacy .json backups (encrypted on import).</p>' +
+          '<div class="pc-btn-stack" style="margin-top:12px">' +
+            '<button type="button" class="pc-btn2" data-pc="backupfile">Export encrypted backup (.smdbak)</button>' +
+            '<input id="pcImportFile" type="file" accept=".smdbak,.json,application/json" class="sr-only">' +
+            '<button type="button" class="pc-btn2" data-pc="pickimport">Import backup file (.smdbak or .json)</button>' +
+          '</div>' +
+          impBanner +
+          importPromptHtml +
+        '</div>' +
+
+        '<div class="pc-card"><h2 class="pc-card-t">Encrypted Google Drive sync</h2>' +
+          '<div class="pc-card-s" data-pc-status>Checking...</div>' +
+          '<div class="pc-btn-stack" style="margin-top:12px">' +
+            '<button type="button" class="pc-btn2" data-pc="syncnow">Sync to Google Drive now</button>' +
+            '<button type="button" class="pc-btn2" data-pc="restore">Restore from Drive</button>' +
+          '</div>' +
+        '</div>' +
+
+        (verifierSet ? '<button type="button" class="pc-btn-ghost" data-pc="lock">' + icon("lock") + '<span>Lock My Clinic now</span></button>' : '') +
+        '<div class="pc-foot">' + icon("shield") + '<span>Backups are encrypted with AES-256-GCM using your clinic passcode. Keep your passcode safe, it cannot be recovered.</span></div>' +
+      '</div></div>';
+
     var f = document.getElementById("pcPw");
-    if (f) f.addEventListener("submit", function (e) { e.preventDefault(); var v = f.elements.pw && f.elements.pw.value; if (!v || v.length < 12) { toast("Use at least 12 characters (this password encrypts your patient backup)."); return; } setPassword(v).then(function () { toast("Backup password saved."); f.elements.pw.value = ""; refreshBackupStatus(); }); });
+    if (f) f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var curInp = f.elements.cur, pwInp = f.elements.pw, pw2Inp = f.elements.pw2;
+      var cur = curInp ? String(curInp.value || "") : "";
+      var pw = String((pwInp && pwInp.value) || "");
+      var pw2 = String((pw2Inp && pw2Inp.value) || "");
+      var msgEl = document.getElementById("pcPwMsg");
+      var btn = document.getElementById("pcPwSubmit");
+      function showPwMsg(ok, msg, targetInp) {
+        if (msgEl) {
+          msgEl.className = "pc-banner " + (ok ? "pc-banner-ok" : "pc-banner-bad");
+          msgEl.setAttribute("role", ok ? "status" : "alert");
+          msgEl.textContent = msg;
+          msgEl.hidden = false;
+        }
+        if (!ok && targetInp) setFieldError(targetInp, "pcPwMsg", true);
+      }
+      if (verifierSet && !cur) { showPwMsg(false, "Enter your current passcode.", curInp); return; }
+      if (pw.length < 12) { showPwMsg(false, "Use at least 12 characters for the new passcode.", pwInp); return; }
+      if (pw !== pw2) { showPwMsg(false, "New passcodes do not match.", pw2Inp); return; }
+      if (curInp) curInp.setAttribute("aria-invalid", "false");
+      if (pwInp) pwInp.setAttribute("aria-invalid", "false");
+      if (pw2Inp) pw2Inp.setAttribute("aria-invalid", "false");
+      if (btn) { btn.disabled = true; btn.textContent = verifierSet ? "Updating passcode..." : "Saving passcode..."; }
+      changePasscode(cur, pw).then(function (r) {
+        if (r && r.ok) {
+          toast("Clinic passcode updated.");
+          renderBackup({ ok: true, msg: "Clinic passcode saved and all records re-encrypted." });
+          return;
+        }
+        if (btn) { btn.disabled = false; btn.textContent = verifierSet ? "Update passcode" : "Save clinic passcode"; }
+        showPwMsg(false, (r && r.error === "wrong_password") ? "Current passcode is incorrect." : "Could not update passcode.", curInp || pwInp);
+      });
+    });
+
+    var impIn = document.getElementById("pcImportFile");
+    if (impIn) impIn.addEventListener("change", function () {
+      var file = impIn.files && impIn.files[0];
+      if (!file) return;
+      var fname = file.name || "backup";
+      readBackupFile(file, function (err, text, parsed) {
+        if (err) { renderBackup(null, { ok: false, msg: err }); return; }
+        if (parsed && parsed.smd_enc === 1) {
+          getPassword().then(function (curPw) {
+            if (curPw) {
+              return importBackup(text, curPw).then(function (r) {
+                if (r && r.ok) {
+                  _importDraft = null;
+                  renderBackup(null, { ok: true, msg: "Imported " + (r.added || 0) + " new patient" + (r.added === 1 ? "" : "s") + " from encrypted backup." });
+                } else if (r && (r.error === "wrong_password" || r.error === "no_password")) {
+                  _importDraft = { filename: fname, text: text, encrypted: true };
+                  renderBackup(null, { ok: false, msg: "This backup uses a different passcode. Enter it below." });
+                } else {
+                  renderBackup(null, { ok: false, msg: "Could not import backup (" + ((r && r.error) || "invalid") + ")." });
+                }
+              });
+            }
+            _importDraft = { filename: fname, text: text, encrypted: true };
+            renderBackup(null, { ok: true, msg: "Encrypted backup selected. Enter its passcode below." });
+          });
+          return;
+        }
+        if (parsed && Array.isArray(parsed.patients)) {
+          importBackup(text).then(function (r) {
+            if (r && r.ok) {
+              _importDraft = null;
+              renderBackup(null, { ok: true, msg: "Imported " + (r.added || 0) + " new patient" + (r.added === 1 ? "" : "s") + " from legacy JSON backup. Records are now encrypted at rest." });
+            } else {
+              renderBackup(null, { ok: false, msg: "Could not import legacy backup (" + ((r && r.error) || "invalid") + ")." });
+            }
+          });
+          return;
+        }
+        renderBackup(null, { ok: false, msg: "This file is not a valid My Clinic backup." });
+      });
+    });
+
+    var impPwForm = document.getElementById("pcImportPwForm");
+    if (impPwForm) impPwForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var pw = String((impPwForm.elements.pw && impPwForm.elements.pw.value) || "");
+      var btn = document.getElementById("pcImportPwBtn");
+      if (!pw) { renderBackup(null, { ok: false, msg: "Enter the backup passcode." }); return; }
+      if (btn) { btn.disabled = true; btn.textContent = "Decrypting..."; }
+      importBackup(_importDraft.text, pw).then(function (r) {
+        if (r && r.ok) {
+          _importDraft = null;
+          renderBackup(null, { ok: true, msg: "Imported " + (r.added || 0) + " new patient" + (r.added === 1 ? "" : "s") + " from encrypted backup." });
+          return;
+        }
+        renderBackup(null, { ok: false, msg: (r && r.error === "wrong_password") ? "Wrong passcode for this backup." : "Import failed (" + ((r && r.error) || "error") + ")." });
+      });
+    });
+
     refreshBackupStatus();
   }
+
   function refreshBackupStatus() {
     var s = document.querySelector("#smdClinic [data-pc-status]"); if (!s) return;
     hasPassword().then(function (has) {
       var drive = !!(window.SMD_getDriveToken);
-      s.innerHTML = (has ? "Password set. " : "<b>Set a password to enable sync.</b> ") +
+      s.innerHTML = (has ? "Passcode set. " : "<strong>Set a clinic passcode above to enable sync.</strong> ") +
         (drive ? "Auto-syncs an encrypted backup to Google Drive after every save." : "Google sign-in required for Drive sync.");
     });
   }
@@ -996,22 +1538,52 @@
   }
 
   function onClick(e) {
+    var eye = e.target.closest && e.target.closest("[data-pc-eye]");
+    if (eye) {
+      var tid = eye.getAttribute("data-pc-eye");
+      var inp = tid && document.getElementById(tid);
+      if (inp) {
+        var showing = inp.type === "text";
+        inp.type = showing ? "password" : "text";
+        eye.setAttribute("aria-pressed", showing ? "false" : "true");
+        eye.setAttribute("aria-label", showing ? "Show passcode" : "Hide passcode");
+      }
+      return;
+    }
     var b = e.target.closest && e.target.closest("[data-pc]"); if (!b) return;
     var act = b.getAttribute("data-pc");
     if (act === "close") return close();
     if (act === "list") return renderList();
     if (act === "new") return renderNew();
-    if (act === "backupmenu") return renderBackup();
-    if (act === "syncnow") { Promise.resolve(syncNow()).then(function (r) { toast(r && r.ok ? "Synced to Google Drive." : (r && r.error === "no_password" ? "Set a backup password first." : r && r.error === "no_token" ? "Sign in with Google (Drive) to sync." : "Sync failed — check the Drive setup.")); }); return; }
-    if (act === "backupfile") { Promise.resolve(backup()).then(function (r) { toast(r && r.ok ? (r.downloaded ? "Backup downloaded." : "Choose where to save your backup.") : "Backup failed."); }); return; }
+    if (act === "backupmenu") { _importDraft = null; return renderBackup(); }
+    if (act === "pickimport") { var fi = document.getElementById("pcImportFile"); if (fi) { fi.value = ""; fi.click(); } return; }
+    if (act === "cancelimport") { _importDraft = null; return renderBackup(); }
+    if (act === "picksetupimport") { var sfi = document.getElementById("pcSetupImportFile"); if (sfi) { sfi.value = ""; sfi.click(); } return; }
+    if (act === "cancelsetuprestore") { _setupRestoreDraft = null; return renderSetup(hasPlaintextData()); }
+    if (act === "lock") { lock().then(function () { renderUnlock(hasPlaintextData()); toast("My Clinic locked."); }); return; }
+    if (act === "syncnow") { Promise.resolve(syncNow()).then(function (r) { toast(r && r.ok ? "Synced to Google Drive." : (r && r.error === "no_password" ? "Set a clinic passcode first." : r && r.error === "no_token" ? "Sign in with Google (Drive) to sync." : "Sync failed. Check your Google Drive setup.")); }); return; }
+    if (act === "backupfile") {
+      Promise.resolve(backup()).then(function (r) {
+        if (r && r.ok) {
+          var okMsg = r.downloaded ? "Encrypted backup downloaded (.smdbak)." : "Choose where to save your encrypted backup (.smdbak).";
+          toast(okMsg);
+          renderBackup(null, { ok: true, msg: okMsg });
+        } else if (r && r.error === "no_password") {
+          renderBackup(null, { ok: false, msg: "Set a clinic passcode above before exporting a backup." });
+        } else {
+          renderBackup(null, { ok: false, msg: "Could not export backup (" + ((r && r.error) || "error") + ")." });
+        }
+      });
+      return;
+    }
     if (act === "restore") {
       getPassword().then(function (pw) {
-        if (!pw) { toast("Set your clinic password first (the one you backed up with)."); return; }
-        toast("Restoring from Drive…");
+        if (!pw) { toast("Set your clinic passcode first (the one you backed up with)."); return; }
+        toast("Restoring from Drive...");
         Promise.resolve(restoreFromDrive(pw)).then(function (r) {
           toast(r && r.ok ? ("Restored " + (r.added || 0) + " patient(s) from Drive.") :
             r && r.error === "no_backup" ? "No backup found in your Drive." :
-            r && r.error === "wrong_password" ? "Wrong password for this backup." :
+            r && r.error === "wrong_password" ? "Wrong passcode for this backup." :
             r && r.error === "no_token" ? "Sign in with Google to restore." : "Restore failed.");
         });
       });
@@ -1024,33 +1596,72 @@
     if (document.getElementById("smd-clinic-css")) return;
     var s = document.createElement("style"); s.id = "smd-clinic-css";
     s.textContent = [
-      "#smdClinic{position:fixed;inset:0;z-index:12020;display:none;background:var(--bg,#f7f9fb);color:var(--ink,#191c1e);font-family:var(--sans,-apple-system,'Segoe UI',Roboto,system-ui,sans-serif)}",
-      "#smdClinic.on{display:block}",
-      "#smdClinic .pc-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--panel,#fff);border-bottom:1px solid var(--line,#e2e8f0)}",
-      "#smdClinic .pc-ttl{font:800 20px var(--sans);color:var(--ink,#0f172a)}",
-      "#smdClinic .pc-ic{min-width:40px;height:40px;border:1px solid var(--line,#e2e8f0);background:var(--panel,#fff);color:var(--slate,#475569);border-radius:999px;font-size:18px;cursor:pointer;display:grid;place-items:center}",
-      "#smdClinic .pc-body{padding:16px;max-width:640px;margin:0 auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))}",
-      "#smdClinic .pc-add{width:100%;border:none;border-radius:14px;background:var(--teal,#0f766e);color:#fff;font:800 15px var(--sans);padding:14px;cursor:pointer;margin-bottom:16px}",
+      "html.pc-lock,html.pc-lock body{overflow:hidden}",
+      "#smdClinic{--pc-bg:#F6F7F5;--pc-surface:#FFFFFF;--pc-surface-2:#EEF2F5;--pc-ink:#14202B;--pc-muted:#475569;--pc-faint:#526273;--pc-line:#D7DEE3;--pc-accent:#0E6E63;--pc-accent-on:#FFFFFF;--pc-accent-text:#0B564D;--pc-accent-soft:#E3F1EE;--pc-ok:#146B43;--pc-ok-bg:#E7F5EC;--pc-ok-line:#AEDCC1;--pc-warn:#7D4800;--pc-warn-bg:#FEF4E2;--pc-warn-line:#E8C587;--pc-bad:#AB1C2C;--pc-bad-bg:#FBE7E9;--pc-bad-line:#EFA9B1;--pc-ease:cubic-bezier(0.23,1,0.32,1);--pc-sans:var(--sans,-apple-system,'Segoe UI',Roboto,system-ui,sans-serif);position:fixed;inset:0;z-index:12020;display:none;flex-direction:column;background:var(--pc-bg);color:var(--pc-ink);font-family:var(--pc-sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}",
+      "body.dark #smdClinic{--pc-bg:#071318;--pc-surface:#0D1D23;--pc-surface-2:#132830;--pc-ink:#EDF3F5;--pc-muted:#9CB3BE;--pc-faint:#8CA5B2;--pc-line:#1E353E;--pc-accent:#42CDB5;--pc-accent-on:#071318;--pc-accent-text:#42CDB5;--pc-accent-soft:#0F2B2A;--pc-ok:#5EE0A3;--pc-ok-bg:#0B281B;--pc-ok-line:#1C4D37;--pc-warn:#F0C060;--pc-warn-bg:#261C06;--pc-warn-line:#5C4310;--pc-bad:#F27484;--pc-bad-bg:#2B0D14;--pc-bad-line:#611F2D}",
+      "#smdClinic.on{display:flex}",
+      "#smdClinic *,#smdClinic *::before,#smdClinic *::after{box-sizing:border-box}",
+      "#smdClinic :focus-visible{outline:2px solid var(--pc-accent);outline-offset:2px}",
+      "#smdClinic .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
+      "#smdClinic .pc-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--pc-surface);border-bottom:1px solid var(--pc-line)}",
+      "#smdClinic .pc-top-acts{display:flex;align-items:center;gap:8px}",
+      "#smdClinic .pc-ttl{font:600 18px/1.25 var(--pc-sans);color:var(--pc-ink);flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      "#smdClinic .pc-ic{min-width:44px;min-height:44px;border:1px solid var(--pc-line);background:var(--pc-surface);color:var(--pc-ink);border-radius:12px;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform 120ms var(--pc-ease),background-color 140ms ease,border-color 140ms ease}",
+      "#smdClinic .pc-ic:active{transform:scale(0.97)}",
+      "#smdClinic .pc-ic-sp{width:44px;height:44px;flex:0 0 44px}",
+      "#smdClinic .pc-scroll{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}",
+      "#smdClinic .pc-body{padding:16px;max-width:640px;margin:0 auto;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}",
+      "#smdClinic .pc-add{width:100%;min-height:48px;border:none;border-radius:12px;background:var(--pc-accent);color:var(--pc-accent-on);font:600 15px/1.2 var(--pc-sans);padding:12px 16px;cursor:pointer;margin-bottom:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform 120ms var(--pc-ease),opacity 140ms ease}",
+      "#smdClinic .pc-add:active{transform:scale(0.98)}",
+      "#smdClinic .pc-add:disabled{opacity:0.65;cursor:not-allowed}",
       "#smdClinic .pc-list{display:flex;flex-direction:column;gap:8px}",
-      "#smdClinic .pc-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line,#e2e8f0);background:var(--panel,#fff);border-radius:14px;padding:14px;cursor:pointer}",
+      "#smdClinic .pc-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;border:1px solid var(--pc-line);background:var(--pc-surface);border-radius:12px;padding:12px 14px;cursor:pointer;transition:transform 120ms var(--pc-ease),border-color 140ms ease}",
+      "#smdClinic .pc-row:active{transform:scale(0.99)}",
       "#smdClinic .pc-row-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
-      "#smdClinic .pc-row-n{font:700 15px var(--sans);color:var(--ink,#0f172a)}",
-      "#smdClinic .pc-row-s{font:500 12.5px var(--sans);color:var(--slate-soft,#64748b)}",
-      "#smdClinic .pc-row-c{color:var(--slate-soft,#94a3b8);font-size:20px}",
-      "#smdClinic .pc-empty{text-align:center;color:var(--slate-soft,#64748b);font:500 13.5px/1.6 var(--sans);padding:24px 12px;border:1px dashed var(--line,#cbd5e1);border-radius:14px}",
-      "#smdClinic .pc-foot{text-align:center;color:var(--slate-soft,#94a3b8);font:600 11px var(--sans);margin-top:16px}",
+      "#smdClinic .pc-row-n{font:600 15px/1.35 var(--pc-sans);color:var(--pc-ink);overflow-wrap:anywhere}",
+      "#smdClinic .pc-row-s{font:400 13px/1.4 var(--pc-sans);color:var(--pc-muted);overflow-wrap:anywhere}",
+      "#smdClinic .pc-row-c{color:var(--pc-faint);display:grid;place-items:center;flex:0 0 auto}",
+      "#smdClinic .pc-empty{text-align:center;color:var(--pc-muted);font:400 14px/1.55 var(--pc-sans);padding:24px 16px;border:1px dashed var(--pc-line);background:var(--pc-surface);border-radius:12px}",
+      "#smdClinic .pc-foot{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--pc-faint);font:500 12px/1.45 var(--pc-sans);margin-top:20px}",
       "#smdClinic .pc-form{display:flex;flex-direction:column;gap:12px}",
-      "#smdClinic .pc-frow{display:flex;gap:12px}#smdClinic .pc-frow .pc-f{flex:1}",
-      "#smdClinic .pc-f{display:flex;flex-direction:column;gap:5px}",
-      "#smdClinic .pc-f>span{font:700 12px var(--sans);color:var(--slate,#475569)}",
-      "#smdClinic .pc-f input,#smdClinic .pc-f select{border:1.5px solid var(--line,#e2e8f0);border-radius:11px;padding:12px;font:500 15px var(--sans);background:var(--panel,#fff);color:var(--ink,#0f172a)}",
-      "#smdClinic .pc-card{border:1px solid var(--line,#e2e8f0);border-radius:14px;background:var(--panel,#fff);padding:14px;margin-bottom:14px}",
-      "#smdClinic .pc-card-t{font:800 15px var(--sans);color:var(--ink,#0f172a);margin-bottom:4px}",
-      "#smdClinic .pc-card-s{font:500 12.5px/1.5 var(--sans);color:var(--slate-soft,#64748b)}",
-      "#smdClinic .pc-btn2{width:100%;border:1px solid var(--teal,#0f766e);background:var(--teal-soft,#e3f1ee);color:var(--teal,#0f766e);font:800 14px var(--sans);padding:12px;border-radius:11px;cursor:pointer}",
-      "body.dark #smdClinic{--bg:#191c1e;--panel:#1f2325;--ink:#eff1f3;--line:#3d4947}"
+      "#smdClinic .pc-frow{display:flex;gap:12px}#smdClinic .pc-frow .pc-f{flex:1;min-width:0}",
+      "#smdClinic .pc-f{display:flex;flex-direction:column;gap:6px}",
+      "#smdClinic .pc-f label{font:600 13px/1.3 var(--pc-sans);color:var(--pc-ink)}",
+      "#smdClinic .pc-f input,#smdClinic .pc-f select{width:100%;min-height:46px;border:1.5px solid var(--pc-line);border-radius:10px;padding:10px 12px;font:400 16px/1.4 var(--pc-sans);background:var(--pc-surface);color:var(--pc-ink)}",
+      "#smdClinic .pc-f input[aria-invalid=\"true\"],#smdClinic .pc-f select[aria-invalid=\"true\"]{border-color:var(--pc-bad)}",
+      "#smdClinic .pc-f input::placeholder{color:var(--pc-faint);opacity:1}",
+      "#smdClinic .pc-pw-wrap{position:relative;display:flex;align-items:center}",
+      "#smdClinic .pc-pw-wrap input{padding-right:48px}",
+      "#smdClinic .pc-pw-eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);min-width:44px;min-height:44px;border:none;background:transparent;color:var(--pc-muted);border-radius:8px;cursor:pointer;display:grid;place-items:center}",
+      "#smdClinic .pc-card{border:1px solid var(--pc-line);border-radius:14px;background:var(--pc-surface);padding:16px;margin-bottom:16px}",
+      "#smdClinic .pc-card-inline{background:var(--pc-surface-2)}",
+      "#smdClinic .pc-card-t{margin:0 0 6px;font:600 16px/1.3 var(--pc-sans);color:var(--pc-ink)}",
+      "#smdClinic .pc-card-s{margin:0;font:400 13.5px/1.5 var(--pc-sans);color:var(--pc-muted);overflow-wrap:anywhere}",
+      "#smdClinic .pc-btn-stack{display:flex;flex-direction:column;gap:10px}",
+      "#smdClinic .pc-btn2{width:100%;min-height:46px;border:1px solid var(--pc-accent);background:var(--pc-accent-soft);color:var(--pc-accent-text);font:600 14px/1.2 var(--pc-sans);padding:12px 14px;border-radius:10px;cursor:pointer;transition:transform 120ms var(--pc-ease)}",
+      "#smdClinic .pc-btn2:active{transform:scale(0.98)}",
+      "#smdClinic .pc-btn-ghost{width:100%;min-height:44px;border:1px solid var(--pc-line);background:var(--pc-surface);color:var(--pc-ink);font:600 14px/1.2 var(--pc-sans);padding:10px 14px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform 120ms var(--pc-ease)}",
+      "#smdClinic .pc-btn-ghost:active{transform:scale(0.98)}",
+      "#smdClinic .pc-banner{padding:12px 14px;border-radius:10px;border:1px solid var(--pc-line);font:500 13.5px/1.45 var(--pc-sans);margin-bottom:12px;overflow-wrap:anywhere}",
+      "#smdClinic .pc-banner[hidden]{display:none}",
+      "#smdClinic .pc-banner-ok{background:var(--pc-ok-bg);border-color:var(--pc-ok-line);color:var(--pc-ok)}",
+      "#smdClinic .pc-banner-warn{background:var(--pc-warn-bg);border-color:var(--pc-warn-line);color:var(--pc-warn)}",
+      "#smdClinic .pc-banner-bad{background:var(--pc-bad-bg);border-color:var(--pc-bad-line);color:var(--pc-bad)}",
+      "#smdClinic .pc-subpanel{margin-top:14px;padding-top:14px;border-top:1px solid var(--pc-line)}",
+      "@media (prefers-reduced-motion:reduce){#smdClinic .pc-ic,#smdClinic .pc-add,#smdClinic .pc-row,#smdClinic .pc-btn2,#smdClinic .pc-btn-ghost{transition:none}#smdClinic .pc-ic:active,#smdClinic .pc-add:active,#smdClinic .pc-row:active,#smdClinic .pc-btn2:active,#smdClinic .pc-btn-ghost:active{transform:none}}"
     ].join("");
     (document.head || document.documentElement).appendChild(s);
+  }
+
+  function autoMigrateOnBoot() {
+    if (typeof document === "undefined" || typeof window === "undefined") return;
+    if (hasPlaintextData() || hasEncryptedData() || hasVerifier() || (SS() && flagOn())) {
+      try { init(); } catch (e) {}
+    }
+  }
+  if (typeof document !== "undefined" && typeof window !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", autoMigrateOnBoot);
+    else autoMigrateOnBoot();
   }
 
   var API = { open: open, close: close, flagOn: flagOn, localStore: localStore,
@@ -1059,7 +1670,8 @@
     backup: backup, exportBackup: exportBackup, importBackup: importBackup, configure: configure,
     encryptBackup: encryptBackup, decryptBackup: decryptBackup, setPassword: setPassword, getPassword: getPassword, hasPassword: hasPassword,
     init: init, setupPasscode: setupPasscode, unlock: unlock, lock: lock, isUnlocked: isUnlocked, needsUnlock: needsUnlock,
-    hasVerifier: hasVerifier, verifyPasscode: verifyPasscode, hasPlaintextData: hasPlaintextData, migratePlaintext: migratePlaintext, flush: flush,
+    changePasscode: changePasscode, keyMode: function () { return _keyMode; },
+    hasVerifier: hasVerifier, verifyPasscode: verifyPasscode, hasPlaintextData: hasPlaintextData, hasEncryptedData: hasEncryptedData, migratePlaintext: migratePlaintext, flush: flush,
     syncNow: syncNow, restoreFromEnvelope: restoreFromEnvelope, restoreFromDrive: restoreFromDrive, lastBackupAt: lastBackupAt };
   if (typeof window !== "undefined") window.SMD_CLINIC = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
