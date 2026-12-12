@@ -68,9 +68,10 @@
       desc: "Haptic feedback on lesson turns and answer checks (iOS native only)."
     },
     smd_clinix_uncleared_media: {
-      type: "bool", def: true, query: "clinixmedia",
-      desc: "Render media whose licence is not cleared. ON by explicit owner instruction 2026-09-28 " +
-        "(the owner takes responsibility for the media shown; disclosed in Terms/Disclaimer v3.2)."
+      type: "bool", def: false, query: "clinixmedia",
+      desc: "Render media whose licence is not cleared. OFF by owner licence decision 2026-12-12 " +
+        "(supersedes the 2026-09-28 instruction): uncleared slots show \"Visual pending\" with " +
+        "their caption until the licence is cleared. ON is an authoring preview only (?clinixmedia=1)."
     },
     smd_clinix_viva_tier: {
       type: "enum", values: ["mbbs", "pg"], def: "mbbs", query: "clinixtier",

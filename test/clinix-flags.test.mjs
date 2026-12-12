@@ -23,8 +23,14 @@ test("draft mode is ON by default, because ALL content is ai_drafted", () => {
   assert.equal(F.bool("smd_clinix_draft"), true);
 });
 
-test("uncleared media is ON by explicit owner instruction (2026-09-28, disclosed in Terms v3.2)", () => {
-  assert.equal(F.bool("smd_clinix_uncleared_media"), true);
+test("uncleared media is OFF by owner licence decision (2026-12-12, supersedes 2026-09-28)", () => {
+  // Uncleared slots show "Visual pending" with their caption. ON stays available per device
+  // as an authoring preview (?clinixmedia=1), and turning it on must still work.
+  assert.equal(F.DEFS.smd_clinix_uncleared_media.def, false);
+  assert.equal(F.bool("smd_clinix_uncleared_media"), false, "uncleared media must ship OFF");
+  F.set("smd_clinix_uncleared_media", true);
+  assert.equal(F.bool("smd_clinix_uncleared_media"), true, "the authoring preview must still switch on");
+  F.set("smd_clinix_uncleared_media", false);
 });
 
 /* Was "OFF by default, so a lesson is deterministic content only". Owner turned it ON on

@@ -32,6 +32,10 @@
     var hay = ((e.t || "") + " " + (e.c || "")).toLowerCase();
     return q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
   }
+  /* Attribution line under the viewer image: credit and licence the builder parsed (licattr 2026-12-12). */
+  function attributionText(e) {
+    return [e && e.cr, e && e.li].filter(Boolean).join(" · ");
+  }
   function filterItems(items, f) {
     return (items || []).filter(function (e) {
       if (f.from && e.f !== f.from) return false;
@@ -130,6 +134,7 @@
     enabled: enabled,
     imgUrl: imgUrl,
     matches: matches,
+    attributionText: attributionText,
     filterItems: filterItems,
     topicWords: topicWords,
     topicKeys: topicKeys,
@@ -340,7 +345,7 @@
     var v = root().querySelector(".igl-viewer"), e = S.list[S.vi];
     if (!e) { v.hidden = true; return; }
     S.scale = 1;
-    var credit = [e.cr, e.li].filter(Boolean).join(" · ");
+    var credit = attributionText(e);
     v.hidden = false;
     v.innerHTML = '<div class="igl-vbar"><button type="button" class="igl-vclose" data-igl="vclose" aria-label="Close viewer">‹</button>' +
       '<span class="igl-vpos">' + (S.vi + 1) + " of " + S.list.length.toLocaleString() + '</span>' +

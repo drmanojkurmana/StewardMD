@@ -1,7 +1,7 @@
 ---
 tags: [module, surgery, education, documentation]
 status: RELEASED to all users 2026-09-25 (owner decision), no longer labelled Beta; MVP built; ALL OPEN 2026-09-28 (owner decision): review gate always open, no draft/pending notices
-flag: smd_surgx (client, def:true for all users, ?surgx=0 hides) + smd_surgx_draft (def:true, legacy, no longer affects rendering) + smd_surgx_notes (def:true, role-gated at runtime) + smd_surgx_mentor (def:true) + smd_surgx_uncleared_media (def:false, licence gate; owner call pending) + smd_surgx_haptics (def:true) + smd_surgx_dest_drive/_emr (def:true) + smd_surgx_notes_verify (def:false, its ON state is a lock)
+flag: smd_surgx (client, def:true for all users, ?surgx=0 hides) + smd_surgx_draft (def:true, legacy, no longer affects rendering) + smd_surgx_notes (def:true, role-gated at runtime) + smd_surgx_mentor (def:true) + smd_surgx_uncleared_media (def:false, licence gate, owner licence fix 2026-12-12) + smd_surgx_haptics (def:true) + smd_surgx_dest_drive/_emr (def:true) + smd_surgx_notes_verify (def:false, its ON state is a lock)
 ---
 # SURGX (SURGˣ · Surgical Intelligence)
 
@@ -51,7 +51,9 @@ in a shared pack fails the build rather than quietly costing more at procedure 2
 Remove every draft note and pending note. Keep everything turned on by default." Review gate always
 open (only `deprecated` hidden); the "Draft, pending clinician review" pill, the "awaiting clinical
 review / sign-off" empty states and the pending-steps banner are removed (genuine load failures now
-say "could not be loaded"); every SURGX flag defaults ON except `smd_surgx_notes_verify` (ON = lock).
+say "could not be loaded"); every SURGX flag defaults ON except `smd_surgx_notes_verify` (ON = lock)
+and `smd_surgx_uncleared_media`, which the owner licence fix of 2026-12-12 turned OFF so uncleared
+slots show "Visual pending" with their caption.
 Unfinalised operative notes are still stamped DRAFT: that is the note verification gate, not review.
 
 ## The three gates (each fails CLOSED, each has a test both ways)
