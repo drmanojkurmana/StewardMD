@@ -15,71 +15,460 @@
 (function () {
   "use strict";
 
-  var KEY_PTS = "stewardmd.clinic.patients";              // index: [{id,name,age,sex,phone,at,updatedAt}]
-  var KEY_P = function (id) { return "stewardmd.clinic.p." + id; };   // per-patient: {patient, latest, consults:[{at,fields}]}
+  var KEY_PTS = "stewardmd.clinic.patients";              // legacy plaintext index (migrated + deleted)
+  var KEY_P = function (id) { return "stewardmd.clinic.p." + id; };   // legacy plaintext per-patient (migrated + deleted)
+  var KEY_LEGACY_PW = "stewardmd.clinic.pw";              // legacy plaintext password (migrated + deleted)
+
+  var KEY_VERIFIER = "stewardmd.clinic.verifier";         // PBKDF2-SHA256 verifier (never plaintext password)
+  var KEY_DATA_SALT = "stewardmd.clinic.salt";            // 16-byte random salt for at-rest PBKDF2 key
+  var KEY_ENC_PTS = "stewardmd.clinic.enc.patients";      // AES-256-GCM encrypted patient index
+  var KEY_ENC_P = function (id) { return "stewardmd.clinic.enc.p." + id; }; // AES-256-GCM encrypted patient record
+  var KDF_ITER = 200000;
+  var BACKUP_FORMAT_VERSION = 1;
 
   var LS = (function () { try { return (typeof localStorage !== "undefined") ? localStorage : (typeof window !== "undefined" ? window.localStorage : null); } catch (e) { return null; } })();
-  function configure(deps) { if (deps && deps.localStorage) LS = deps.localStorage; }
-  function readJSON(k, dflt) { try { var s = LS && LS.getItem(k); return s ? JSON.parse(s) : dflt; } catch (e) { return dflt; } }
-  function writeJSON(k, v) { try { LS && LS.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  var _customSS = undefined;
+  var _customCrypto = undefined;
+
+  var _cache = { pts: [], byId: {} };
+  var _key = null;
+  var _keyMode = "";       // "" | "passcode" | "keychain"
+  var _passcode = null;    // held in memory only while unlocked (never persisted to localStorage)
+  var _unlocked = false;
+  var _active = {};
+  var _persistQueue = Promise.resolve();
+  var _lastPersistErr = null;
+  var _initP = null;
+
+  function resetMemory() {
+    _cache = { pts: [], byId: {} };
+    _key = null;
+    _keyMode = "";
+    _passcode = null;
+    _unlocked = false;
+    _active = {};
+    _persistQueue = Promise.resolve();
+    _lastPersistErr = null;
+    _initP = null;
+  }
+
+  function configure(deps) {
+    deps = deps || {};
+    if ("localStorage" in deps) LS = deps.localStorage;
+    if ("secureStorage" in deps) _customSS = deps.secureStorage;
+    if ("crypto" in deps) _customCrypto = deps.crypto;
+    resetMemory();
+  }
+
+  function lsGet(k) { try { return LS ? LS.getItem(k) : null; } catch (e) { return null; } }
+  function lsSet(k, v) { try { if (!LS) return false; LS.setItem(k, String(v)); return true; } catch (e) { return false; } }
+  function lsRemove(k) { try { if (LS) LS.removeItem(k); return true; } catch (e) { return false; } }
+  function lsKeys() {
+    var out = [];
+    try {
+      if (!LS || typeof LS.length !== "number" || typeof LS.key !== "function") return out;
+      for (var i = 0; i < LS.length; i++) {
+        var k = LS.key(i);
+        if (k != null) out.push(String(k));
+      }
+    } catch (e) {}
+    return out;
+  }
+  function cloneObj(v) { return JSON.parse(JSON.stringify(v)); }
   function nowISO() { try { return new Date().toISOString(); } catch (e) { return ""; } }
   var _seq = 0;
   function uid() { _seq++; try { return "pc" + Date.now().toString(36) + _seq.toString(36); } catch (e) { return "pc" + _seq; } }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   // Privacy mode (privacy-mode.js): identifiers wrapped so they can be masked on screen; plain esc() without it.
-  function phi(kind, v, html) { var P = window.SMD_PRIVACY_MODE; return P ? P.wrap(kind, v, html) : (html == null ? esc(v) : html); }
+  function phi(kind, v, html) { var P = (typeof window !== "undefined") && window.SMD_PRIVACY_MODE; return P ? P.wrap(kind, v, html) : (html == null ? esc(v) : html); }
+
+  /* ------------------------------ crypto + verifier ------------------------------ */
+  var B64 = {
+    enc: function (s) { return (typeof btoa !== "undefined") ? btoa(s) : Buffer.from(s, "binary").toString("base64"); },
+    dec: function (s) { return (typeof atob !== "undefined") ? atob(s) : Buffer.from(s, "base64").toString("binary"); }
+  };
+  function b64(buf) { var b = new Uint8Array(buf), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return B64.enc(s); }
+  function unb64(str) { var s = B64.dec(str), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+  function utf8Enc(str) { return (typeof TextEncoder !== "undefined") ? new TextEncoder().encode(str) : new Uint8Array(Buffer.from(str, "utf8")); }
+  function utf8Dec(buf) { return (typeof TextDecoder !== "undefined") ? new TextDecoder().decode(buf) : Buffer.from(new Uint8Array(buf)).toString("utf8"); }
+  function subtle() {
+    if (_customCrypto !== undefined) return _customCrypto;
+    var c = (typeof crypto !== "undefined" && crypto) || (typeof window !== "undefined" && window.crypto) || null;
+    return (c && c.subtle && c.getRandomValues) ? c : null;
+  }
+  function randBytes(n) {
+    var c = subtle();
+    if (!c) throw new Error("no_webcrypto");
+    var a = new Uint8Array(n);
+    c.getRandomValues(a);
+    return a;
+  }
+  function ctEqual(a, b) {
+    if (!a || !b || a.length !== b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) diff |= (a[i] ^ b[i]);
+    return diff === 0;
+  }
+  function deepEqual(a, b) {
+    if (a === b) return true;
+    if (a == null || b == null || typeof a !== typeof b) return false;
+    if (typeof a !== "object") return false;
+    var isArrA = Array.isArray(a), isArrB = Array.isArray(b);
+    if (isArrA !== isArrB) return false;
+    var i;
+    if (isArrA) {
+      if (a.length !== b.length) return false;
+      for (i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;
+      return true;
+    }
+    var ka = Object.keys(a), kb = Object.keys(b);
+    if (ka.length !== kb.length) return false;
+    for (i = 0; i < ka.length; i++) {
+      var k = ka[i];
+      if (!Object.prototype.hasOwnProperty.call(b, k)) return false;
+      if (!deepEqual(a[k], b[k])) return false;
+    }
+    return true;
+  }
+
+  function deriveKey(password, salt, iter) {
+    var c = subtle();
+    if (!c) return Promise.reject(new Error("no_webcrypto"));
+    var iterations = iter || KDF_ITER;
+    return c.subtle.importKey("raw", utf8Enc(password), "PBKDF2", false, ["deriveKey"]).then(function (mat) {
+      return c.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: iterations, hash: "SHA-256" }, mat, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  function deriveBits(password, salt, iter) {
+    var c = subtle();
+    if (!c) return Promise.reject(new Error("no_webcrypto"));
+    return c.subtle.importKey("raw", utf8Enc(password), "PBKDF2", false, ["deriveBits"]).then(function (mat) {
+      return c.subtle.deriveBits({ name: "PBKDF2", salt: salt, iterations: iter || KDF_ITER, hash: "SHA-256" }, mat, 256);
+    }).then(function (bits) { return new Uint8Array(bits); });
+  }
+  function importRawKey(rawBytes) {
+    var c = subtle();
+    if (!c) return Promise.reject(new Error("no_webcrypto"));
+    return c.subtle.importKey("raw", rawBytes, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+
+  function readVerifier() {
+    try {
+      var s = lsGet(KEY_VERIFIER);
+      if (!s) return null;
+      var v = JSON.parse(s);
+      if (!v || v.v !== 1 || v.kdf !== "PBKDF2-SHA256" || !v.salt || !v.hash) return null;
+      if (!Number.isFinite(Number(v.iter)) || Number(v.iter) < KDF_ITER) return null;
+      return v;
+    } catch (e) { return null; }
+  }
+  function hasVerifier() { return !!readVerifier(); }
+  function makeVerifier(password) {
+    var salt;
+    try { salt = randBytes(16); } catch (e) { return Promise.reject(e); }
+    return deriveBits(password, salt, KDF_ITER).then(function (bits) {
+      return { v: 1, kdf: "PBKDF2-SHA256", iter: KDF_ITER, salt: b64(salt), hash: b64(bits) };
+    });
+  }
+  function verifyPasscode(password) {
+    var v = readVerifier();
+    if (!v || typeof password !== "string" || !password.length) return Promise.resolve(false);
+    return deriveBits(password, unb64(v.salt), Number(v.iter)).then(function (got) {
+      return ctEqual(got, unb64(v.hash));
+    }).catch(function () { return false; });
+  }
+
+  function encRecord(key, obj, aad) {
+    var c = subtle();
+    if (!c || !key) return Promise.reject(new Error("no_webcrypto"));
+    var iv = randBytes(12);
+    var params = { name: "AES-GCM", iv: iv };
+    if (aad) params.additionalData = utf8Enc(aad);
+    return c.subtle.encrypt(params, key, utf8Enc(JSON.stringify(obj))).then(function (ct) {
+      return JSON.stringify({ v: 1, alg: "AES-GCM", iv: b64(iv), ct: b64(ct) });
+    });
+  }
+  function decRecord(key, rawStr, aad) {
+    var c = subtle();
+    if (!c || !key) return Promise.reject(new Error("no_webcrypto"));
+    var o;
+    try { o = (typeof rawStr === "string") ? JSON.parse(rawStr) : rawStr; } catch (e) { return Promise.reject(new Error("bad_record")); }
+    if (!o || o.v !== 1 || o.alg !== "AES-GCM" || !o.iv || !o.ct) return Promise.reject(new Error("bad_record"));
+    var params = { name: "AES-GCM", iv: unb64(o.iv) };
+    if (aad) params.additionalData = utf8Enc(aad);
+    return c.subtle.decrypt(params, key, unb64(o.ct)).then(function (pt) {
+      return JSON.parse(utf8Dec(pt));
+    });
+  }
+
+  /* ------------------------------ encrypted storage + migration ------------------------------ */
+  function queuePersist(dirtyIds, deletedIds) {
+    if (!_unlocked || !_key) return;
+    var key = _key;
+    var ptsSnap = cloneObj(_cache.pts);
+    var recSnaps = {};
+    (dirtyIds || []).forEach(function (id) {
+      if (_cache.byId[id]) recSnaps[id] = cloneObj(_cache.byId[id]);
+    });
+    var delList = (deletedIds || []).slice();
+    _persistQueue = _persistQueue.then(function () {
+      if (!subtle()) { _lastPersistErr = "no_webcrypto"; return; }
+      var tasks = [
+        encRecord(key, ptsSnap, "patients").then(function (blob) {
+          if (!lsSet(KEY_ENC_PTS, blob)) throw new Error("storage_write_failed");
+        })
+      ];
+      Object.keys(recSnaps).forEach(function (id) {
+        tasks.push(encRecord(key, recSnaps[id], "p:" + id).then(function (blob) {
+          if (!lsSet(KEY_ENC_P(id), blob)) throw new Error("storage_write_failed");
+        }));
+      });
+      delList.forEach(function (id) { lsRemove(KEY_ENC_P(id)); });
+      return Promise.all(tasks);
+    }).catch(function (e) {
+      _lastPersistErr = String((e && e.message) || e || "persist_failed");
+    });
+  }
+  function flush() { return _persistQueue; }
+
+  function legacyPlaintextPatientKeys() {
+    var out = [];
+    var keys = lsKeys();
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf("stewardmd.clinic.p.") === 0) out.push(keys[i]);
+    }
+    return out;
+  }
+  function hasPlaintextData() {
+    if (lsGet(KEY_PTS) !== null) return true;
+    if (lsGet(KEY_LEGACY_PW) !== null) return true;
+    return legacyPlaintextPatientKeys().length > 0;
+  }
+  function hasEncryptedData() {
+    return lsGet(KEY_ENC_PTS) !== null;
+  }
+
+  function loadEncryptedIntoCache(key) {
+    var rawPts = lsGet(KEY_ENC_PTS);
+    if (!rawPts) return Promise.resolve({ pts: [], byId: {} });
+    return decRecord(key, rawPts, "patients").then(function (pts) {
+      if (!Array.isArray(pts)) throw new Error("corrupt_index");
+      var byId = {};
+      var tasks = pts.map(function (p) {
+        if (!p || !p.id) return Promise.resolve();
+        var rawRec = lsGet(KEY_ENC_P(p.id));
+        if (!rawRec) { byId[p.id] = { patient: p, latest: {}, consults: [] }; return Promise.resolve(); }
+        return decRecord(key, rawRec, "p:" + p.id).then(function (rec) {
+          byId[p.id] = rec || { patient: p, latest: {}, consults: [] };
+        });
+      });
+      return Promise.all(tasks).then(function () {
+        return { pts: pts, byId: byId };
+      });
+    });
+  }
+
+  function writeAndVerifySnapshot(key, pts, byId) {
+    var ids = Object.keys(byId);
+    var pWrites = [
+      encRecord(key, pts, "patients").then(function (blob) {
+        if (!lsSet(KEY_ENC_PTS, blob)) throw new Error("storage_write_failed");
+      })
+    ];
+    ids.forEach(function (id) {
+      pWrites.push(encRecord(key, byId[id], "p:" + id).then(function (blob) {
+        if (!lsSet(KEY_ENC_P(id), blob)) throw new Error("storage_write_failed");
+      }));
+    });
+    return Promise.all(pWrites).then(function () {
+      // Read back every encrypted record from localStorage and verify identical before removing plaintext.
+      var rbPtsRaw = lsGet(KEY_ENC_PTS);
+      if (!rbPtsRaw) throw new Error("readback_missing");
+      var checks = [
+        decRecord(key, rbPtsRaw, "patients").then(function (rbPts) {
+          if (!deepEqual(rbPts, pts)) throw new Error("readback_mismatch");
+        })
+      ];
+      ids.forEach(function (id) {
+        var rbRecRaw = lsGet(KEY_ENC_P(id));
+        if (!rbRecRaw) { checks.push(Promise.reject(new Error("readback_missing"))); return; }
+        checks.push(decRecord(key, rbRecRaw, "p:" + id).then(function (rbRec) {
+          if (!deepEqual(rbRec, byId[id])) throw new Error("readback_mismatch");
+        }));
+      });
+      return Promise.all(checks);
+    });
+  }
+
+  function migratePlaintextWithKey(key, baseCache) {
+    var rawPts = lsGet(KEY_PTS);
+    var extraKeys = legacyPlaintextPatientKeys();
+    var hasLegacyPw = lsGet(KEY_LEGACY_PW) !== null;
+    if (rawPts === null && extraKeys.length === 0) {
+      if (hasLegacyPw) lsRemove(KEY_LEGACY_PW);
+      return Promise.resolve({ ok: true, migrated: 0, cache: baseCache || { pts: [], byId: {} } });
+    }
+    var plainPts = [];
+    if (rawPts !== null && rawPts !== "") {
+      try {
+        plainPts = JSON.parse(rawPts);
+        if (!Array.isArray(plainPts)) return Promise.resolve({ ok: false, error: "corrupt_plaintext" });
+      } catch (e) {
+        return Promise.resolve({ ok: false, error: "corrupt_plaintext" });
+      }
+    }
+    var mergedPts = baseCache && Array.isArray(baseCache.pts) ? cloneObj(baseCache.pts) : [];
+    var mergedById = baseCache && baseCache.byId ? cloneObj(baseCache.byId) : {};
+    var seen = {};
+    mergedPts.forEach(function (p) { if (p && p.id) seen[p.id] = true; });
+    var legacyIdsToRemove = [];
+
+    plainPts.forEach(function (p) {
+      if (!p || !p.id) return;
+      legacyIdsToRemove.push(p.id);
+      var rawR = lsGet(KEY_P(p.id));
+      var parsedR = null;
+      if (rawR) { try { parsedR = JSON.parse(rawR); } catch (e) { parsedR = null; } }
+      if (!parsedR || typeof parsedR !== "object") parsedR = { patient: p, latest: {}, consults: [] };
+      if (!parsedR.patient) parsedR.patient = p;
+      if (!seen[p.id]) { mergedPts.push(p); seen[p.id] = true; }
+      if (!mergedById[p.id]) mergedById[p.id] = parsedR;
+    });
+
+    extraKeys.forEach(function (k) {
+      var id = k.slice("stewardmd.clinic.p.".length);
+      if (!id) return;
+      if (legacyIdsToRemove.indexOf(id) < 0) legacyIdsToRemove.push(id);
+      if (mergedById[id]) return;
+      var rawR = lsGet(k);
+      if (!rawR) return;
+      try {
+        var parsedR = JSON.parse(rawR);
+        if (parsedR && typeof parsedR === "object") {
+          var pt = parsedR.patient || { id: id, name: "Unnamed", age: "", sex: "", phone: "", mrn: "", at: nowISO(), updatedAt: nowISO() };
+          if (!parsedR.patient) parsedR.patient = pt;
+          if (!seen[id]) { mergedPts.push(pt); seen[id] = true; }
+          mergedById[id] = parsedR;
+        }
+      } catch (e) {}
+    });
+
+    return writeAndVerifySnapshot(key, mergedPts, mergedById).then(function () {
+      lsRemove(KEY_PTS);
+      legacyIdsToRemove.forEach(function (id) { lsRemove(KEY_P(id)); });
+      if (hasLegacyPw) lsRemove(KEY_LEGACY_PW);
+      return { ok: true, migrated: plainPts.length || legacyIdsToRemove.length, cache: { pts: mergedPts, byId: mergedById } };
+    }).catch(function (e) {
+      return { ok: false, error: String((e && e.message) || e || "migration_failed") };
+    });
+  }
+
+  function migratePlaintext() {
+    if (!_unlocked || !_key) return Promise.resolve({ ok: false, error: "locked" });
+    return _persistQueue.then(function () {
+      return migratePlaintextWithKey(_key, _cache).then(function (res) {
+        if (res && res.ok && res.cache) _cache = res.cache;
+        return { ok: !!(res && res.ok), migrated: (res && res.migrated) || 0, error: res && res.error };
+      });
+    });
+  }
 
   /* ------------------------------ store ------------------------------ */
-  function listPatients() { var a = readJSON(KEY_PTS, []); return Array.isArray(a) ? a : []; }
-  function getPatient(id) { var r = readJSON(KEY_P(id), null); return (r && r.patient) || null; }
+  function listPatients() { return _unlocked ? cloneObj(_cache.pts) : []; }
+  function getPatient(id) {
+    if (!_unlocked) return null;
+    var r = _cache.byId[id];
+    return (r && r.patient) ? cloneObj(r.patient) : null;
+  }
   // Stable hospital-style id (SMD-<clinic code>-<seq>) for every clinic patient, assigned at creation.
   // The clinic code shares the queue's localStorage key so queue- and list-created patients match.
   function pad3(n) { n = String(n); while (n.length < 3) n = "0" + n; return n; }
-  function clinicCode() { try { var k = "smd_opd_clinic_code", v = LS && LS.getItem(k); if (!v) { v = String(Math.random().toString(36).slice(2, 5)).toUpperCase(); LS && LS.setItem(k, v); } return v; } catch (e) { return "CLN"; } }
+  function clinicCode() { try { var k = "smd_opd_clinic_code", v = lsGet(k); if (!v) { v = String(Math.random().toString(36).slice(2, 5)).toUpperCase(); lsSet(k, v); } return v; } catch (e) { return "CLN"; } }
   function addPatient(p) {
+    if (!_unlocked || !_key) return null;
     p = p || {}; var id = uid();
     var mrn = String(p.mrn || "").trim(); if (!mrn) mrn = "SMD-" + clinicCode() + "-" + pad3(listPatients().length + 1);
     var rec = { id: id, name: String(p.name || "").trim() || "Unnamed", age: String(p.age || "").trim(), sex: p.sex || "", phone: String(p.phone || "").trim(), mrn: mrn, at: nowISO(), updatedAt: nowISO() };
-    var idx = listPatients(); idx.unshift(rec); writeJSON(KEY_PTS, idx);
-    writeJSON(KEY_P(id), { patient: rec, latest: {}, consults: [] });
+    _cache.pts.unshift(rec);
+    _cache.byId[id] = { patient: cloneObj(rec), latest: {}, consults: [] };
+    queuePersist([id], null);
     return id;
   }
   function deletePatient(id) {
-    writeJSON(KEY_PTS, listPatients().filter(function (x) { return x.id !== id; }));
-    try { LS && LS.removeItem(KEY_P(id)); } catch (e) {}
+    if (!_unlocked || !_key) return false;
+    _cache.pts = _cache.pts.filter(function (x) { return x.id !== id; });
+    delete _cache.byId[id];
+    queuePersist(null, [id]);
+    return true;
   }
   // opd-emr backend: current assessment values for prefill (carry forward the latest visit).
-  function getConsult(id) { var r = readJSON(KEY_P(id), null); return (r && r.latest) || {}; }
+  function getConsult(id) {
+    if (!_unlocked) return {};
+    var r = _cache.byId[id];
+    return (r && r.latest) ? cloneObj(r.latest) : {};
+  }
   // Per-consult-open history: opening a patient starts a fresh visit; the first save appends a NEW dated
   // consult, later saves in the same open update it. Reopening = a new timeline entry.
-  var _active = {};
   function startConsult(id) { _active[id] = false; }
   // opd-emr backend: persist a saved consult (fields = GHIS payload, vals = form state, meta.author = who).
   function saveConsult(id, fields, vals, meta) {
+    if (!_unlocked || !_key) return false;
     meta = meta || {};
-    var r = readJSON(KEY_P(id), null) || { patient: getPatient(id), latest: {}, consults: [] };
-    r.latest = vals || {}; r.consults = r.consults || [];
-    var entry = { at: nowISO(), fields: fields || {}, vals: vals || {}, author: meta.author || "" };
+    var r = _cache.byId[id] || { patient: getPatient(id), latest: {}, consults: [] };
+    r.latest = cloneObj(vals || {}); r.consults = r.consults || [];
+    var entry = { at: nowISO(), fields: cloneObj(fields || {}), vals: cloneObj(vals || {}), author: meta.author || "" };
     if (_active[id] && r.consults.length) r.consults[0] = entry;   // same open -> update the current entry
     else { r.consults.unshift(entry); _active[id] = true; }        // first save of this open -> new dated entry
-    writeJSON(KEY_P(id), r);
-    var idx = listPatients(); for (var i = 0; i < idx.length; i++) if (idx[i].id === id) { idx[i].updatedAt = nowISO(); break; }
-    writeJSON(KEY_PTS, idx);
+    _cache.byId[id] = r;
+    touchIdxLocal(id);
+    queuePersist([id], null);
     try { scheduleSync(); } catch (e) {}   // auto-encrypt + upload to Drive (debounced)
+    return true;
   }
   function toMs(at) { var ts = 0; try { ts = at ? new Date(at).getTime() : 0; } catch (x) {} return ts; }
-  function touchIdx(id) { var idx = listPatients(); for (var i = 0; i < idx.length; i++) if (idx[i].id === id) { idx[i].updatedAt = nowISO(); break; } writeJSON(KEY_PTS, idx); }
+  function touchIdxLocal(id) { for (var i = 0; i < _cache.pts.length; i++) if (_cache.pts[i].id === id) { _cache.pts[i].updatedAt = nowISO(); break; } }
   function withTs(e) { var o = { ts: toMs(e.at) }; for (var k in e) if (Object.prototype.hasOwnProperty.call(e, k)) o[k] = e[k]; return o; }
   // ---- standalone Investigations + Prescriptions (My Clinic; no GHIS) ----
-  function addInvestigation(id, data, meta) { data = data || {}; meta = meta || {}; var r = readJSON(KEY_P(id), null) || { patient: getPatient(id), latest: {}, consults: [] }; r.investigations = r.investigations || []; r.investigations.unshift({ at: nowISO(), name: String(data.name || "").trim(), note: String(data.note || "").trim(), status: data.status || "ordered", author: meta.author || "" }); writeJSON(KEY_P(id), r); touchIdx(id); try { scheduleSync(); } catch (e) {} }
-  function addPrescription(id, data, meta) { data = data || {}; meta = meta || {}; var r = readJSON(KEY_P(id), null) || { patient: getPatient(id), latest: {}, consults: [] }; r.prescriptions = r.prescriptions || []; r.prescriptions.unshift({ at: nowISO(), drug: String(data.drug || "").trim(), dose: String(data.dose || "").trim(), freq: String(data.freq || "").trim(), duration: String(data.duration || "").trim(), remarks: String(data.remarks || "").trim(), author: meta.author || "" }); writeJSON(KEY_P(id), r); touchIdx(id); try { scheduleSync(); } catch (e) {} }
-  function listInvestigations(id) { var r = readJSON(KEY_P(id), null); return ((r && r.investigations) || []).map(withTs); }
-  function listPrescriptions(id) { var r = readJSON(KEY_P(id), null); return ((r && r.prescriptions) || []).map(withTs); }
+  function addInvestigation(id, data, meta) {
+    if (!_unlocked || !_key) return false;
+    data = data || {}; meta = meta || {};
+    var r = _cache.byId[id] || { patient: getPatient(id), latest: {}, consults: [] };
+    r.investigations = r.investigations || [];
+    r.investigations.unshift({ at: nowISO(), name: String(data.name || "").trim(), note: String(data.note || "").trim(), status: data.status || "ordered", author: meta.author || "" });
+    _cache.byId[id] = r;
+    touchIdxLocal(id);
+    queuePersist([id], null);
+    try { scheduleSync(); } catch (e) {}
+    return true;
+  }
+  function addPrescription(id, data, meta) {
+    if (!_unlocked || !_key) return false;
+    data = data || {}; meta = meta || {};
+    var r = _cache.byId[id] || { patient: getPatient(id), latest: {}, consults: [] };
+    r.prescriptions = r.prescriptions || [];
+    r.prescriptions.unshift({ at: nowISO(), drug: String(data.drug || "").trim(), dose: String(data.dose || "").trim(), freq: String(data.freq || "").trim(), duration: String(data.duration || "").trim(), remarks: String(data.remarks || "").trim(), author: meta.author || "" });
+    _cache.byId[id] = r;
+    touchIdxLocal(id);
+    queuePersist([id], null);
+    try { scheduleSync(); } catch (e) {}
+    return true;
+  }
+  function listInvestigations(id) {
+    if (!_unlocked) return [];
+    var r = _cache.byId[id];
+    return ((r && r.investigations) || []).map(withTs);
+  }
+  function listPrescriptions(id) {
+    if (!_unlocked) return [];
+    var r = _cache.byId[id];
+    return ((r && r.prescriptions) || []).map(withTs);
+  }
   // chronological footprint (newest first): consults + investigations + prescriptions.
   function timeline(id) {
-    var r = readJSON(KEY_P(id), null); if (!r) return [];
+    if (!_unlocked) return [];
+    var r = _cache.byId[id]; if (!r) return [];
     var out = [];
-    (r.consults || []).forEach(function (e) { out.push({ ts: toMs(e.at), kind: "note", author: e.author || "", vals: e.vals || {}, fields: e.fields || {} }); });
+    (r.consults || []).forEach(function (e) { out.push({ ts: toMs(e.at), kind: "note", author: e.author || "", vals: cloneObj(e.vals || {}), fields: cloneObj(e.fields || {}) }); });
     (r.investigations || []).forEach(function (e) { out.push({ ts: toMs(e.at), kind: "investigation", author: e.author || "", text: "Investigation ordered: " + (e.name || "") + (e.note ? " - " + e.note : "") }); });
     (r.prescriptions || []).forEach(function (e) { out.push({ ts: toMs(e.at), kind: "prescription", author: e.author || "", text: "Rx: " + [e.drug, e.dose, e.freq, e.duration].filter(Boolean).join(" ") + (e.remarks ? " - " + e.remarks : "") }); });
     out.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
@@ -89,78 +478,343 @@
 
   /* ------------------------------ backup / Drive ------------------------------ */
   function exportJSON() {
+    if (!_unlocked) return "";
     var out = { app: "StewardMD My Clinic", version: 1, exportedAt: nowISO(), patients: [] };
-    listPatients().forEach(function (p) { out.patients.push(readJSON(KEY_P(p.id), null) || { patient: p, latest: {}, consults: [] }); });
+    _cache.pts.forEach(function (p) { out.patients.push(cloneObj(_cache.byId[p.id] || { patient: p, latest: {}, consults: [] })); });
     return JSON.stringify(out, null, 2);
   }
   function importJSON(json) {
+    if (!_unlocked || !_key) return { ok: false, error: "locked" };
     var data; try { data = (typeof json === "string") ? JSON.parse(json) : json; } catch (e) { return { ok: false, error: "bad_json" }; }
     if (!data || !Array.isArray(data.patients)) return { ok: false, error: "bad_shape" };
-    var idx = listPatients(), byId = {}; idx.forEach(function (p) { byId[p.id] = 1; }); var added = 0;
+    var byId = {}; _cache.pts.forEach(function (p) { byId[p.id] = 1; }); var added = 0; var dirty = [];
     data.patients.forEach(function (rec) {
       var p = rec && rec.patient; if (!p || !p.id) return;
-      writeJSON(KEY_P(p.id), { patient: p, latest: rec.latest || {}, consults: rec.consults || [] });
-      if (!byId[p.id]) { idx.unshift(p); byId[p.id] = 1; added++; }
+      _cache.byId[p.id] = {
+        patient: cloneObj(p),
+        latest: cloneObj(rec.latest || {}),
+        consults: cloneObj(rec.consults || []),
+        investigations: cloneObj(rec.investigations || []),
+        prescriptions: cloneObj(rec.prescriptions || [])
+      };
+      if (!byId[p.id]) { _cache.pts.unshift(cloneObj(p)); byId[p.id] = 1; added++; }
+      dirty.push(p.id);
     });
-    writeJSON(KEY_PTS, idx); return { ok: true, added: added };
+    if (dirty.length) queuePersist(dirty, null);
+    return { ok: true, added: added };
   }
-  // Save a backup file and open the native Share sheet (the doctor picks Google Drive / Files / etc).
-  function backup() {
-    var data = exportJSON(), name = "stewardmd-clinic-backup.json";
-    try {
-      var C = window.Capacitor, P = C && C.Plugins;
-      if (P && P.Filesystem && P.Share) {
-        return P.Filesystem.writeFile({ path: name, data: data, directory: "CACHE", encoding: "utf8" })
-          .then(function (w) { return P.Share.share({ title: "StewardMD clinic backup", text: "My Clinic patients + consults", url: w.uri }); })
-          .then(function () { return { ok: true, shared: true }; })
-          .catch(function (e) { return webDownload(name, data); });
-      }
-    } catch (e) {}
-    return Promise.resolve(webDownload(name, data));
+  function exportBackup(passwordOpt) {
+    var c = subtle();
+    if (!c) return Promise.resolve({ ok: false, error: "no_webcrypto" });
+    if (!_unlocked) return Promise.resolve({ ok: false, error: "locked" });
+    var pwP = (typeof passwordOpt === "string" && passwordOpt.length > 0) ? Promise.resolve(passwordOpt) : getPassword();
+    return pwP.then(function (pw) {
+      if (!pw) return { ok: false, error: "no_password" };
+      var plain = exportJSON();
+      return encryptBackup(plain, pw).then(function (env) {
+        return { ok: true, envelope: env, filename: "stewardmd-clinic-backup.smdbak" };
+      });
+    }).catch(function (e) {
+      return { ok: false, error: String((e && e.message) || e || "encrypt_failed") };
+    });
+  }
+  function importBackup(rawOrObj, passwordOpt) {
+    if (!_unlocked || !_key) return Promise.resolve({ ok: false, error: "locked" });
+    var parsed;
+    if (typeof rawOrObj === "string") {
+      try { parsed = JSON.parse(rawOrObj); } catch (e) { return Promise.resolve({ ok: false, error: "bad_json" }); }
+    } else {
+      parsed = rawOrObj;
+    }
+    if (!parsed || typeof parsed !== "object") return Promise.resolve({ ok: false, error: "bad_shape" });
+    if (parsed.smd_enc === 1) {
+      var pwP = (typeof passwordOpt === "string" && passwordOpt.length > 0) ? Promise.resolve(passwordOpt) : getPassword();
+      return pwP.then(function (pw) {
+        if (!pw) return { ok: false, error: "no_password" };
+        return decryptBackup(parsed, pw).then(function (plain) {
+          var r = importJSON(plain);
+          return flush().then(function () {
+            return { ok: r.ok, added: r.added || 0, encrypted: true, error: r.error };
+          });
+        }, function (err) {
+          var msg = err && err.message ? err.message : "";
+          if (msg === "not_clinic_backup" || msg === "unsupported_version" || msg === "weak_kdf" || msg === "unsupported_alg" || msg === "unsupported_kdf" || msg === "bad_envelope") {
+            return { ok: false, error: msg };
+          }
+          return { ok: false, error: "wrong_password" };
+        });
+      });
+    }
+    if (Array.isArray(parsed.patients)) {
+      var r = importJSON(parsed);
+      return flush().then(function () {
+        return { ok: r.ok, added: r.added || 0, legacyPlaintext: true, error: r.error };
+      });
+    }
+    return Promise.resolve({ ok: false, error: "bad_shape" });
+  }
+  // Save an encrypted backup file and open the native Share sheet (never plaintext).
+  function backup(passwordOpt) {
+    return exportBackup(passwordOpt).then(function (res) {
+      if (!res || !res.ok) return res || { ok: false, error: "encrypt_failed" };
+      var data = res.envelope, name = res.filename || "stewardmd-clinic-backup.smdbak";
+      try {
+        var C = (typeof window !== "undefined") && window.Capacitor, P = C && C.Plugins;
+        if (P && P.Filesystem && P.Share) {
+          return P.Filesystem.writeFile({ path: name, data: data, directory: "CACHE", encoding: "utf8" })
+            .then(function (w) { return P.Share.share({ title: "StewardMD clinic backup", text: "My Clinic encrypted backup", url: w.uri }); })
+            .then(function () { return { ok: true, shared: true, encrypted: true }; })
+            .catch(function () { return webDownload(name, data); });
+        }
+      } catch (e) {}
+      return webDownload(name, data);
+    });
   }
   function webDownload(name, data) {
     try {
       var b = new Blob([data], { type: "application/json" }), u = URL.createObjectURL(b);
       var a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click();
       setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(u); } catch (e) {} }, 500);
-      return { ok: true, downloaded: true };
+      return { ok: true, downloaded: true, encrypted: true };
     } catch (e) { return { ok: false, error: "share_unavailable" }; }
   }
-  /* ---- encryption (AES-GCM + PBKDF2). The Drive file is a readable envelope whose PHI payload is
-     encrypted — only the clinic password (held by StewardMD, in the device Keychain) can open it. ---- */
+  /* ---- encryption (AES-GCM + PBKDF2). Encrypted backups carry format version + KDF metadata. ---- */
   var DRIVE_FILE = "stewardmd-clinic.smdbak";
-  function b64(buf) { var b = new Uint8Array(buf), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
-  function unb64(str) { var s = atob(str), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
-  function subtle() { var c = (typeof crypto !== "undefined" && crypto) || (typeof window !== "undefined" && window.crypto) || null; return c && c.subtle ? c : null; }
-  function deriveKey(password, salt) {
-    var c = subtle(); var enc = new TextEncoder();
-    return c.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]).then(function (mat) {
-      return c.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 200000, hash: "SHA-256" }, mat, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
-    });
-  }
   function encryptBackup(plaintext, password) {
     var c = subtle(); if (!c) return Promise.reject(new Error("no_webcrypto"));
-    var salt = c.getRandomValues(new Uint8Array(16)), iv = c.getRandomValues(new Uint8Array(12));
-    return deriveKey(password, salt).then(function (key) {
-      return c.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(plaintext));
+    var salt = randBytes(16), iv = randBytes(12);
+    return deriveKey(password, salt, KDF_ITER).then(function (key) {
+      return c.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, utf8Enc(plaintext));
     }).then(function (ct) {
-      return JSON.stringify({ smd_enc: 1, app: "StewardMD My Clinic", alg: "AES-GCM", kdf: "PBKDF2-SHA256", iter: 200000, salt: b64(salt), iv: b64(iv), ct: b64(ct) });
+      return JSON.stringify({ smd_enc: 1, version: BACKUP_FORMAT_VERSION, app: "StewardMD My Clinic", alg: "AES-GCM", kdf: "PBKDF2-SHA256", iter: KDF_ITER, salt: b64(salt), iv: b64(iv), ct: b64(ct) });
     });
   }
   function decryptBackup(envelope, password) {
     var c = subtle(); if (!c) return Promise.reject(new Error("no_webcrypto"));
     var e; try { e = (typeof envelope === "string") ? JSON.parse(envelope) : envelope; } catch (x) { return Promise.reject(new Error("bad_envelope")); }
     if (!e || e.smd_enc !== 1) return Promise.reject(new Error("not_encrypted_backup"));
-    return deriveKey(password, unb64(e.salt)).then(function (key) {
+    if (e.version != null && Number(e.version) !== 1) return Promise.reject(new Error("unsupported_version"));
+    if (e.app && e.app !== "StewardMD My Clinic") return Promise.reject(new Error("not_clinic_backup"));
+    if (e.alg && e.alg !== "AES-GCM") return Promise.reject(new Error("unsupported_alg"));
+    if (e.kdf && e.kdf !== "PBKDF2-SHA256") return Promise.reject(new Error("unsupported_kdf"));
+    var iter = (e.iter != null) ? Number(e.iter) : KDF_ITER;
+    if (!Number.isFinite(iter) || iter < KDF_ITER) return Promise.reject(new Error("weak_kdf"));
+    if (!e.salt || !e.iv || !e.ct) return Promise.reject(new Error("bad_envelope"));
+    return deriveKey(password, unb64(e.salt), iter).then(function (key) {
       return c.subtle.decrypt({ name: "AES-GCM", iv: unb64(e.iv) }, key, unb64(e.ct));
-    }).then(function (pt) { return new TextDecoder().decode(pt); });
+    }).then(function (pt) { return utf8Dec(pt); });
   }
 
-  /* ---- clinic password (Keychain via SecureStoragePlugin; localStorage fallback on web) ---- */
-  function SS() { try { var P = window.Capacitor && window.Capacitor.Plugins; return (P && P.SecureStoragePlugin) || null; } catch (e) { return null; } }
-  function setPassword(pw) { var s = SS(); if (s && s.set) return Promise.resolve(s.set({ key: "smd_clinic_pw", value: pw })).then(function () { return true; }).catch(function () { return false; }); try { localStorage.setItem("stewardmd.clinic.pw", pw); } catch (e) {} return Promise.resolve(true); }
-  function getPassword() { var s = SS(); if (s && s.get) return Promise.resolve(s.get({ key: "smd_clinic_pw" })).then(function (r) { return r && r.value || null; }).catch(function () { return null; }); try { return Promise.resolve(localStorage.getItem("stewardmd.clinic.pw")); } catch (e) { return Promise.resolve(null); } }
-  function hasPassword() { return getPassword().then(function (p) { return !!p; }); }
+  /* ---- clinic passcode + native Keychain (SecureStoragePlugin); NO plaintext password in localStorage ---- */
+  function SS() {
+    if (_customSS !== undefined) return _customSS;
+    try { var P = (typeof window !== "undefined") && window.Capacitor && window.Capacitor.Plugins; return (P && P.SecureStoragePlugin) || null; } catch (e) { return null; }
+  }
+  function ssGet(key) {
+    var s = SS();
+    if (!s || !s.get) return Promise.resolve(null);
+    return Promise.resolve(s.get({ key: key })).then(function (r) { return (r && r.value != null && r.value !== "") ? String(r.value) : null; }).catch(function () { return null; });
+  }
+  function ssSet(key, val) {
+    var s = SS();
+    if (!s || !s.set) return Promise.resolve(false);
+    return Promise.resolve(s.set({ key: key, value: String(val) })).then(function () { return true; }).catch(function () { return false; });
+  }
+  function ssRemove(key) {
+    var s = SS();
+    if (!s || !s.remove) return Promise.resolve(false);
+    return Promise.resolve(s.remove({ key: key })).then(function () { return true; }).catch(function () { return false; });
+  }
+
+  function snapshotRawEncrypted() {
+    var snap = {
+      verifier: lsGet(KEY_VERIFIER),
+      salt: lsGet(KEY_DATA_SALT),
+      pts: lsGet(KEY_ENC_PTS),
+      recs: {}
+    };
+    _cache.pts.forEach(function (p) { if (p && p.id) snap.recs[p.id] = lsGet(KEY_ENC_P(p.id)); });
+    return snap;
+  }
+  function restoreRawEncrypted(snap) {
+    if (!snap) return;
+    if (snap.verifier != null) lsSet(KEY_VERIFIER, snap.verifier); else lsRemove(KEY_VERIFIER);
+    if (snap.salt != null) lsSet(KEY_DATA_SALT, snap.salt); else lsRemove(KEY_DATA_SALT);
+    if (snap.pts != null) lsSet(KEY_ENC_PTS, snap.pts); else lsRemove(KEY_ENC_PTS);
+    Object.keys(snap.recs || {}).forEach(function (id) {
+      if (snap.recs[id] != null) lsSet(KEY_ENC_P(id), snap.recs[id]); else lsRemove(KEY_ENC_P(id));
+    });
+  }
+
+  function setupPasscode(pw) {
+    if (!subtle()) return Promise.resolve({ ok: false, error: "no_webcrypto" });
+    if (typeof pw !== "string" || !pw.length) return Promise.resolve({ ok: false, error: "empty_password" });
+    if (hasVerifier() && !_unlocked) return Promise.resolve({ ok: false, error: "locked" });
+    if (!hasVerifier() && !_unlocked && hasEncryptedData() && !hasPlaintextData()) {
+      return Promise.resolve({ ok: false, error: "locked" });
+    }
+    return _persistQueue.then(function () {
+      var prevSnap = snapshotRawEncrypted();
+      var dataSalt = randBytes(16);
+      var dataSaltB64 = b64(dataSalt);
+      return Promise.all([makeVerifier(pw), deriveKey(pw, dataSalt, KDF_ITER)]).then(function (pair) {
+        var verifier = pair[0], newKey = pair[1];
+        var nextAction;
+        if (hasPlaintextData()) {
+          nextAction = migratePlaintextWithKey(newKey, _cache);
+        } else {
+          nextAction = writeAndVerifySnapshot(newKey, _cache.pts, _cache.byId).then(function () {
+            return { ok: true, migrated: 0, cache: _cache };
+          }).catch(function (e) {
+            return { ok: false, error: String((e && e.message) || e || "reencrypt_failed") };
+          });
+        }
+        return nextAction.then(function (res) {
+          if (!res || !res.ok) {
+            restoreRawEncrypted(prevSnap);
+            return { ok: false, error: (res && res.error) || "setup_failed" };
+          }
+          if (!lsSet(KEY_DATA_SALT, dataSaltB64) || !lsSet(KEY_VERIFIER, JSON.stringify(verifier))) {
+            restoreRawEncrypted(prevSnap);
+            return { ok: false, error: "storage_write_failed" };
+          }
+          if (res.cache) _cache = res.cache;
+          _key = newKey;
+          _keyMode = "passcode";
+          _passcode = pw;
+          _unlocked = true;
+          lsRemove(KEY_LEGACY_PW);
+          var ssDone = SS() ? ssSet("smd_clinic_pw", pw).then(function () { return ssRemove("smd_clinic_key"); }) : Promise.resolve();
+          return ssDone.then(function () {
+            return { ok: true, migrated: res.migrated || 0 };
+          });
+        });
+      });
+    }).catch(function (e) {
+      return { ok: false, error: String((e && e.message) || e || "setup_failed") };
+    });
+  }
+
+  function unlock(pw) {
+    if (!subtle()) return Promise.resolve({ ok: false, error: "no_webcrypto" });
+    if (typeof pw !== "string" || !pw.length) return Promise.resolve({ ok: false, error: "wrong_password" });
+    var v = readVerifier();
+    if (!v) return Promise.resolve({ ok: false, error: "no_password" });
+    return verifyPasscode(pw).then(function (match) {
+      if (!match) return { ok: false, error: "wrong_password" };
+      var saltB64 = lsGet(KEY_DATA_SALT);
+      var saltBytes = saltB64 ? unb64(saltB64) : randBytes(16);
+      return deriveKey(pw, saltBytes, KDF_ITER).then(function (key) {
+        if (!saltB64) lsSet(KEY_DATA_SALT, b64(saltBytes));
+        return loadEncryptedIntoCache(key).then(function (loaded) {
+          return migratePlaintextWithKey(key, loaded).then(function (mig) {
+            if (!mig || !mig.ok) return { ok: false, error: (mig && mig.error) || "migration_failed" };
+            _cache = mig.cache || loaded;
+            _key = key;
+            _keyMode = "passcode";
+            _passcode = pw;
+            _unlocked = true;
+            lsRemove(KEY_LEGACY_PW);
+            return { ok: true, migrated: mig.migrated || 0 };
+          });
+        });
+      });
+    }).catch(function () {
+      return { ok: false, error: "wrong_password" };
+    });
+  }
+
+  function unlockWithKeychainSecret() {
+    if (!subtle() || !SS()) return Promise.resolve({ ok: false, error: "no_keychain" });
+    return ssGet("smd_clinic_key").then(function (secretB64) {
+      var rawBytes;
+      if (secretB64) {
+        rawBytes = unb64(secretB64);
+      } else {
+        rawBytes = randBytes(32);
+        return ssSet("smd_clinic_key", b64(rawBytes)).then(function (saved) {
+          if (!saved) return null;
+          return rawBytes;
+        });
+      }
+      return rawBytes;
+    }).then(function (rawBytes) {
+      if (!rawBytes) return { ok: false, error: "keychain_unavailable" };
+      return importRawKey(rawBytes).then(function (key) {
+        return loadEncryptedIntoCache(key).then(function (loaded) {
+          return migratePlaintextWithKey(key, loaded).then(function (mig) {
+            if (!mig || !mig.ok) return { ok: false, error: (mig && mig.error) || "migration_failed" };
+            _cache = mig.cache || loaded;
+            _key = key;
+            _keyMode = "keychain";
+            _passcode = null;
+            _unlocked = true;
+            return { ok: true, mode: "keychain", migrated: mig.migrated || 0 };
+          });
+        });
+      });
+    }).catch(function () {
+      return { ok: false, error: "keychain_unlock_failed" };
+    });
+  }
+
+  function init() {
+    if (_unlocked && _key) {
+      if (hasPlaintextData()) {
+        return migratePlaintext().then(function (m) { return { ok: true, mode: _keyMode, migrated: m.migrated || 0 }; });
+      }
+      return Promise.resolve({ ok: true, mode: _keyMode, migrated: 0 });
+    }
+    if (!subtle()) return Promise.resolve({ ok: false, mode: "no_webcrypto", error: "no_webcrypto" });
+    if (_initP) return _initP;
+    _initP = (function () {
+      if (hasVerifier()) {
+        return ssGet("smd_clinic_pw").then(function (ssPw) {
+          if (ssPw) {
+            return unlock(ssPw).then(function (r) {
+              if (r && r.ok) return { ok: true, mode: "passcode", migrated: r.migrated || 0 };
+              return { ok: false, mode: "needs_unlock", hasPlaintext: hasPlaintextData() };
+            });
+          }
+          return { ok: false, mode: "needs_unlock", hasPlaintext: hasPlaintextData() };
+        });
+      }
+      // No verifier yet: check legacy Keychain password, legacy plaintext password, or native Keychain device key.
+      return ssGet("smd_clinic_pw").then(function (ssPw) {
+        if (ssPw) return setupPasscode(ssPw).then(function (r) { return r && r.ok ? { ok: true, mode: "passcode", migrated: r.migrated || 0 } : { ok: false, mode: "needs_setup", hasPlaintext: hasPlaintextData() }; });
+        var legacyPw = lsGet(KEY_LEGACY_PW);
+        if (legacyPw) return setupPasscode(legacyPw).then(function (r) { return r && r.ok ? { ok: true, mode: "passcode", migrated: r.migrated || 0 } : { ok: false, mode: "needs_setup", hasPlaintext: hasPlaintextData() }; });
+        if (SS()) return unlockWithKeychainSecret();
+        return { ok: false, mode: "needs_setup", hasPlaintext: hasPlaintextData() };
+      });
+    })().then(function (res) { _initP = null; return res; }, function (err) { _initP = null; return { ok: false, error: String(err && err.message || err) }; });
+    return _initP;
+  }
+
+  function lock() {
+    return _persistQueue.then(function () {
+      _cache = { pts: [], byId: {} };
+      _key = null;
+      _keyMode = "";
+      _passcode = null;
+      _unlocked = false;
+      _active = {};
+      _initP = null;
+      return true;
+    });
+  }
+  function isUnlocked() { return _unlocked; }
+  function needsUnlock() { return !_unlocked; }
+
+  function setPassword(pw) { return setupPasscode(pw).then(function (r) { return !!(r && r.ok); }); }
+  function getPassword() {
+    if (_passcode) return Promise.resolve(_passcode);
+    return ssGet("smd_clinic_pw");
+  }
+  function hasPassword() {
+    if (hasVerifier() || _passcode) return Promise.resolve(true);
+    return ssGet("smd_clinic_pw").then(function (p) { return !!p; });
+  }
 
   /* ---- Drive auth token (drive.file scope) — from native-auth's SMD_getDriveToken(), cached ~50 min
      so debounced auto-sync doesn't re-trigger the scoped Google sign-in on every save. ---- */
@@ -190,9 +844,10 @@
       .catch(function (e) { return { ok: false, error: String(e && e.message || e) }; });
   }
   var LAST_KEY = "stewardmd.clinic.lastbackup";
-  function lastBackupAt() { try { return +(localStorage.getItem(LAST_KEY) || 0); } catch (e) { return 0; } }
-  function markBackup() { try { localStorage.setItem(LAST_KEY, String(Date.now())); } catch (e) {} }
+  function lastBackupAt() { try { return +(lsGet(LAST_KEY) || 0); } catch (e) { return 0; } }
+  function markBackup() { try { lsSet(LAST_KEY, String(Date.now())); } catch (e) {} }
   function syncNow() {
+    if (!_unlocked) return Promise.resolve({ ok: false, error: "locked" });
     return getPassword().then(function (pw) {
       if (!pw) return { ok: false, error: "no_password" };
       return getDriveToken().then(function (token) {
@@ -206,7 +861,7 @@
   // backup after EVERY save — debounced ~15s so a burst of edits in one consult coalesces into a single
   // upload. Clinic data is small text, so per-save backup is cheap AND safe (no on-phone-only window).
   var _syncTmr = null;
-  function autoSyncOn() { try { return localStorage.getItem("smd_clinic_autosync") !== "0"; } catch (e) { return true; } }
+  function autoSyncOn() { try { return lsGet("smd_clinic_autosync") !== "0"; } catch (e) { return true; } }
   function scheduleSync() {
     if (!autoSyncOn()) return;
     if (_syncTmr) clearTimeout(_syncTmr);
@@ -214,7 +869,18 @@
   }
   // Restore from an encrypted envelope (reinstall / new device) with the clinic password. Local only after.
   function restoreFromEnvelope(envelope, password) {
-    return decryptBackup(envelope, password).then(function (plain) { return importJSON(plain); });
+    return decryptBackup(envelope, password).then(function (plain) {
+      if (!_unlocked && !hasVerifier() && !hasEncryptedData()) {
+        return setupPasscode(password).then(function (sr) {
+          if (!sr || !sr.ok) return { ok: false, error: (sr && sr.error) || "setup_failed" };
+          var r = importJSON(plain);
+          return flush().then(function () { return r; });
+        });
+      }
+      if (!_unlocked) return { ok: false, error: "locked" };
+      var r = importJSON(plain);
+      return flush().then(function () { return r; });
+    });
   }
   // Download the encrypted backup FROM Drive (one-time, on reinstall) and restore it into local storage.
   function downloadFromDrive(token) {
@@ -232,7 +898,7 @@
       if (!token) return { ok: false, error: "no_token" };
       return downloadFromDrive(token).then(function (env) {
         if (!env) return { ok: false, error: "no_backup" };
-        return restoreFromEnvelope(env, password).then(function (r) { if (r && r.ok) { markBackup(); if (window.SMD_CLINIC) try { renderList(); } catch (e) {} } return r; })
+        return restoreFromEnvelope(env, password).then(function (r) { if (r && r.ok) { markBackup(); if (typeof window !== "undefined" && window.SMD_CLINIC) try { renderList(); } catch (e) {} } return r; })
           .catch(function () { return { ok: false, error: "wrong_password" }; });
       });
     }).catch(function (e) { return { ok: false, error: String(e && e.message || e) }; });
@@ -390,8 +1056,10 @@
   var API = { open: open, close: close, flagOn: flagOn, localStore: localStore,
     listPatients: listPatients, getPatient: getPatient, addPatient: addPatient, deletePatient: deletePatient,
     getConsult: getConsult, saveConsult: saveConsult, startConsult: startConsult, timeline: timeline, exportJSON: exportJSON, importJSON: importJSON,
-    backup: backup, configure: configure,
+    backup: backup, exportBackup: exportBackup, importBackup: importBackup, configure: configure,
     encryptBackup: encryptBackup, decryptBackup: decryptBackup, setPassword: setPassword, getPassword: getPassword, hasPassword: hasPassword,
+    init: init, setupPasscode: setupPasscode, unlock: unlock, lock: lock, isUnlocked: isUnlocked, needsUnlock: needsUnlock,
+    hasVerifier: hasVerifier, verifyPasscode: verifyPasscode, hasPlaintextData: hasPlaintextData, migratePlaintext: migratePlaintext, flush: flush,
     syncNow: syncNow, restoreFromEnvelope: restoreFromEnvelope, restoreFromDrive: restoreFromDrive, lastBackupAt: lastBackupAt };
   if (typeof window !== "undefined") window.SMD_CLINIC = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
