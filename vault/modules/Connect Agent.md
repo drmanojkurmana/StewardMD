@@ -245,4 +245,13 @@ localStorage `smd_connect_guards = "0"` turns them off; `setGuards()` is the tes
   now has a session-patient hospital (allergies answer for the ACTIVATED patient: passes because the check
   activates patient two first; vitals answer for the patient last OPENED and ignore the id: refused).
   Run it here with `CHROME=/opt/pw-browsers/chromium` (it adds `--no-sandbox` only when run as root).
+- **Edge dispatcher `/run/*` SSRF and token hardening (2026-12-12).** `POST /run/:deploymentId/login`
+  (`functions/api/connect/agent/[[path]].js`, `dispatcher.js`, `session.js`, `http.js`) prefers the
+  deployment's stored recipe (`loadRecipeForDeployment` from `connect_deployment.recipe` or the active
+  version's `phone_state`), enforces `assertPublicHttpsUrl` plus the deployment's stored `origins`
+  allow-list on `recipe.origin`, every step URL (before and after template expansion), redirects in
+  `follow()`, and `adapterReq()` (returning 400 `bad-url` before any fetch). `/run/:deploymentId/*`
+  reads the session token from headers only (`X-SMD-Run-Token` or `Authorization: Bearer`), never
+  `?token=`.
+
 

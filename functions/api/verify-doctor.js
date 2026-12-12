@@ -32,6 +32,7 @@ import { regCandidates, nmcNameOf, nmcQueriesFor, pickMatch, uniqueNameMatch, au
 import { gatherReviewContact, contactHtml, escHtml } from "../_review_contact.js";
 import { nmcQuery } from "./_nmc.js";
 import { doApprove } from "./verifications/[[path]].js";
+import { signAction, ACTION_TTL_MS } from "../_verify_action.js";
 import { runwareAvailable, runwareGenerate } from "../_runware.js";
 import { ACCURATE_MODEL } from "../_ai_usage.js";
 // Re-exported: test/verify-cert-recognition.test.mjs imports these from here.
@@ -323,13 +324,10 @@ async function registerLookupByName(env, name) {
 }
 
 // ── Resend — manual-review email ──────────────────────────────────────────────
-// HMAC-sign an email action link so the owner can approve/block from the inbox with a
-// single click, without exposing the admin token. Verified by /api/verifications/action.
-async function signAction(secret, uid, action) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(uid + "|" + action)));
-  return Array.from(sig, (b) => b.toString(16).padStart(2, "0")).join("");
-}
+// HMAC-sign an email action link (signAction in _verify_action.js: uid|action|reg|exp,
+// 7-day expiry) so the owner can open it from the inbox without exposing the admin token.
+// The link only opens a confirm page; the action fires on the POST from that page.
+// Verified by /api/verifications/action.
 
 // auto: reasons for doubt on an account the three tests ALREADY verified (owner, 2026-10-09). The email
 // then says so and carries one button, Revoke, instead of Approve / Block.
@@ -346,10 +344,11 @@ async function emailSupport(env, { uid, email, extracted, reason, imageB64, mime
   let buttons = "<p>To approve: set custom claim verified:true for this UID.</p>";
   if (env.VERIFY_ADMIN_TOKEN) {
     const reg = encodeURIComponent(regForAction);
-    const approveSig = await signAction(env.VERIFY_ADMIN_TOKEN, uid, "approve");
-    const rejectSig  = await signAction(env.VERIFY_ADMIN_TOKEN, uid, "reject");
-    const approveUrl = `${origin}/api/verifications/action?uid=${encodeURIComponent(uid)}&do=approve&reg=${reg}&sig=${approveSig}`;
-    const rejectUrl  = `${origin}/api/verifications/action?uid=${encodeURIComponent(uid)}&do=reject&sig=${rejectSig}`;
+    const exp = Date.now() + ACTION_TTL_MS;
+    const approveSig = await signAction(env.VERIFY_ADMIN_TOKEN, uid, "approve", regForAction, exp);
+    const rejectSig  = await signAction(env.VERIFY_ADMIN_TOKEN, uid, "reject", regForAction, exp);
+    const approveUrl = `${origin}/api/verifications/action?uid=${encodeURIComponent(uid)}&do=approve&reg=${reg}&exp=${exp}&sig=${approveSig}`;
+    const rejectUrl  = `${origin}/api/verifications/action?uid=${encodeURIComponent(uid)}&do=reject&reg=${reg}&exp=${exp}&sig=${rejectSig}`;
     buttons = auto ? (
       `<p style="margin:18px 0"><a href="${rejectUrl}" style="background:#dc2626;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font:700 14px system-ui">Revoke verification</a></p>` +
       `<p style="font:400 12px system-ui;color:#64748b">Already verified and using StewardMD. Do nothing to keep it. Revoke removes the verification and blocks access until they upload a valid document again.</p>`) :

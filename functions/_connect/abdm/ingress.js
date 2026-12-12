@@ -239,7 +239,7 @@ export async function handleIngress(env, deps, request) {
       try {
         await deps.consumeAndLand({
           transactionId: corr.transactionId, hipKeyMaterial: ev.keyMaterial, tenantId: corr.tenantId,
-          consentId: corr.consentId, onBehalfOf: corr.actor || null, sessionStatus: ev.sessionStatus || "TRANSFERRED",
+          consentId: corr.consentId, onBehalfOf: corr.actor || null,
         });
       } catch (e) {
         if (deps.audit) { try { await deps.audit({ action: "abdm.land.failed", tenantId: corr.tenantId, outcome: "error", scope: { reason: String((e && e.name) || "error") } }); } catch { /* an audit that cannot be written does not fail the push */ } }

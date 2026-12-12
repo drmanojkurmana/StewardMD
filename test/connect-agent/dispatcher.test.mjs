@@ -13,10 +13,12 @@ import {
   logoutRun,
   statusRun,
   dataRun,
+  loadRecipeForDeployment,
   decodeEntities,
   parseGhisBody,
   RESOURCES,
 } from "../../functions/_connect/agent/dispatcher.js";
+import { makeAgentDb } from "../connect/agent/agent-db.mjs";
 
 const SSO = "https://sso.example";
 const EMR = "https://emr.example";
@@ -216,4 +218,79 @@ test("an inactive or expired session answers 401 without touching the hospital",
   await logoutRun(env, loggedOut.token);
   const after = await dataRun(env, { deploymentId: "dep-1", resource: "patients", token: loggedOut.token, params: {} }, { fetchImpl });
   assert.equal(after.status, 401);
+});
+
+test("loadRecipeForDeployment loads stored recipe and loginRun prefers it and enforces allow-list", async () => {
+  const { fetchImpl, seen } = fakeHospital();
+  const kv = fakeKV();
+  const db = makeAgentDb({
+    connect_deployment: [{
+      id: "dep-1",
+      tenant_id: "t1",
+      hospital_id: "h1",
+      origins: JSON.stringify([SSO, EMR]),
+      fingerprint: "fp1",
+      active_version_id: "ver-1",
+      status: "active",
+    }],
+    connect_adapter_version: [{
+      id: "ver-1",
+      tenant_id: "t1",
+      deployment_id: "dep-1",
+      manifest_ref: "manifest:h",
+      schema_version: 1,
+      content_hash: "h",
+      capabilities: "[]",
+      lifecycle: "ACTIVE",
+    }],
+    connect_agent_job: [{
+      id: "job-1",
+      tenant_id: "t1",
+      session_id: "ses-1",
+      deployment_id: "dep-1",
+      actor_id: "doc1",
+      state: "ACTIVE",
+      revision: 1,
+      candidate_version_id: "ver-1",
+      phone_state: JSON.stringify({ loginRecipe: RECIPE }),
+    }],
+  });
+
+  const loaded = await loadRecipeForDeployment(db, "t1", "dep-1");
+  assert.ok(loaded && loaded.origin === EMR);
+
+  // Even if caller supplies an untrusted recipe, the stored recipe wins
+  const untrusted = {
+    origin: "https://evil.example",
+    steps: [{ name: "bad", method: "GET", url: "https://127.0.0.1/steal" }],
+  };
+  const out = await loginRun({ GHIS_KV: kv }, { deploymentId: "dep-1", userId: "doc1", password: "right", recipe: untrusted }, { fetchImpl, db, tenantId: "t1" });
+  assert.equal(out.ok, true);
+  assert.ok(seen.every((s) => s.url.startsWith(SSO) || s.url.startsWith(EMR)));
+
+  // When no stored recipe exists, off-allow-list or private URLs are rejected before any fetch
+  const dbNoRecipe = makeAgentDb({
+    connect_deployment: [{
+      id: "dep-2",
+      tenant_id: "t1",
+      hospital_id: "h2",
+      origins: JSON.stringify([EMR]),
+      fingerprint: "fp2",
+      active_version_id: null,
+      status: "active",
+    }],
+    connect_adapter_version: [],
+    connect_agent_job: [],
+  });
+  const beforeCalls = seen.length;
+  await assert.rejects(
+    () => loginRun({ GHIS_KV: kv }, {
+      deploymentId: "dep-2",
+      userId: "doc1",
+      password: "right",
+      recipe: { origin: EMR, steps: [{ method: "GET", url: "https://evil.example/steal" }] },
+    }, { fetchImpl, db: dbNoRecipe, tenantId: "t1" }),
+    (e) => e.klass === "bad-url"
+  );
+  assert.equal(seen.length, beforeCalls, "off-allow-list step URL never fetches");
 });

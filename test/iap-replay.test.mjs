@@ -12,8 +12,8 @@ function fakeKv() {
 
 let verifyOverride = null;
 let who = "fb:u1";
-mock.module("../functions/_fbauth.js", { exports: Object.assign({}, realAuth, { identify: async () => who }) });
-mock.module("../functions/_iap.js", { exports: Object.assign({}, realIap, {
+mock.module("../functions/_fbauth.js", { namedExports: Object.assign({}, realAuth, { identify: async () => who }) });
+mock.module("../functions/_iap.js", { namedExports: Object.assign({}, realIap, {
   verifyPurchase: (...a) => (verifyOverride ? verifyOverride(...a) : realIap.verifyPurchase(...a)),
 }) });
 

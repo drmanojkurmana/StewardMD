@@ -591,7 +591,7 @@ export async function onRequest(context) {
     identifyFn: env.identifyFn || identify,
     ownerOk: env.ownerOk || ownerOK,
     secrets: makeSecrets(env),
-    fetch,
+    fetch: env.fetch || env.fetchImpl || fetch,
     now: env.now || (() => Date.now()),
     env,
   };
@@ -1618,22 +1618,29 @@ export async function onRequest(context) {
     // A 302 drops the KV session (401); a 404/schema drift marks NEEDS_REPAIR via markDrift and
     // never falls back to WebView scraping.
     const bearerOf = (req) => {
+      const runTok = req.headers.get("x-smd-run-token") || "";
+      if (runTok.trim()) return runTok.trim();
       const h = req.headers.get("authorization") || req.headers.get("Authorization") || "";
       const m = /^Bearer\s+(.+)$/i.exec(String(h).trim());
       if (m) return m[1].trim();
-      return url.searchParams.get("token") || (body && body.token) || null;
+      return null;
     };
     // POST /run/:deploymentId/login { userId, password, recipe? } -> { ok, token, doctorName }
     if (method === "POST" && parts.length === 3 && parts[0] === "run" && parts[2] === "login") {
       const deploymentId = parts[1];
       await requireAgent(deps, request, env, tid, "session");
-      await getDeployment(deps.db, tid, deploymentId);
+      const dep = await getDeployment(deps.db, tid, deploymentId);
       const out = await loginRun(env, {
         deploymentId,
         userId: body.userId || body.username,
         password: body.password,
         recipe: body.recipe || null,
-      }, { fetchImpl: deps.fetch });
+      }, {
+        fetchImpl: deps.fetch,
+        db: deps.db,
+        tenantId: tid,
+        allowedOrigins: deploymentOrigins(dep),
+      });
       return jsonResponse(out);
     }
     // POST /run/:deploymentId/logout (Bearer) -> { ok }
@@ -1656,16 +1663,16 @@ export async function onRequest(context) {
       const deploymentId = parts[1];
       const resource = parts[2];
       await requireAgent(deps, request, env, tid, "read");
-      await getDeployment(deps.db, tid, deploymentId);
+      const dep = await getDeployment(deps.db, tid, deploymentId);
       const token = bearerOf(request);
       const params = {};
       url.searchParams.forEach((v, k) => { params[k] = v; });
-      const dep = await getDeployment(deps.db, tid, deploymentId);
       const r = await dataRun(env, { deploymentId, resource, token, params }, {
         fetchImpl: deps.fetch,
         adapter: body && body.adapter ? body.adapter : null,
         db: deps.db, tenantId: tid,
         versionId: dep.active_version_id || null,
+        allowedOrigins: deploymentOrigins(dep),
       });
       return jsonResponse(r.body, { status: r.status });
     }
