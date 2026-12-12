@@ -160,7 +160,7 @@
 .sbr-set-ov[data-settings-ui] .sbr-sw:before{
   content: "";
   position: absolute;
-  inset: -8px;
+  inset: -11px -3px;
 }
 .sbr-set-ov[data-settings-ui] .sbr-sw>span{
   width: 20px;
@@ -357,7 +357,7 @@ html body:is(.dark,.v3-dark) .settings-detail{
   line-height: 1.45;
 }
 .sbr-set-ov[data-settings-ui] .sbr-xa-btn{
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 14px;
   border-radius: 8px;
   touch-action: manipulation;
@@ -554,7 +554,7 @@ html[data-appearance="blend"] #sbrSettings[data-settings-ui]{--st-fill:linear-gr
 #hvSheet#hvSheet.settings-display{--st-bg:#f2f2f7;--st-card:#fff;--st-ink:#000;--st-sep:rgba(60,60,67,.29);--st-sub:rgba(60,60,67,.6);--st-fill:rgba(118,118,128,.12);--st-on:#fff;--st-tint:var(--teal,#0e6e63);background:var(--st-bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--st-ink)}
 body:is(.dark,.v3-dark) #hvSheet#hvSheet.settings-display{--st-bg:#000;--st-card:#1c1c1e;--st-ink:#fff;--st-sep:rgba(84,84,88,.65);--st-sub:rgba(235,235,245,.6);--st-fill:rgba(118,118,128,.26);--st-on:#636366}
 html:not([data-font]) #hvSheet#hvSheet.settings-display *{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",var(--sans,system-ui),sans-serif}
-#hvSheet#hvSheet.settings-display .settings-done{min-height:44px;margin:0 0 2px auto;padding:0;background:none;border:0;border-radius:0;color:var(--st-tint);font-size:17px;font-weight:600;transform:none}
+#hvSheet#hvSheet.settings-display .settings-done{min-width:44px;min-height:44px;margin:0 0 2px auto;padding:0;background:none;border:0;border-radius:0;color:var(--st-tint);font-size:17px;font-weight:600;transform:none}
 #hvSheet#hvSheet.settings-display .settings-done:active{opacity:.5}
 #hvSheet#hvSheet.settings-display .hv-sh-t{margin:0 4px 18px;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--st-ink)}
 #hvSheet#hvSheet.settings-display .hv-d-sec{margin:0 0 16px;padding:14px 16px;border:0;border-radius:18px;background:var(--st-card)}

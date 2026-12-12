@@ -50,17 +50,31 @@ test("shake-to-report switch reports its state", () => {
 });
 
 test("shared sub-44px controls gain a 44px hit area without visual change", () => {
-  for (const sel of ["#themeToggle::before", ".smd-search-btn::before", ".sb-menu-btn::before", ".session-signout::before", ".sbr-sw::before", ".smd-nav-sw::before", ".hv-tg::before", ".bc-sw::before", ".mc-switch::before"]) {
+  for (const sel of ["#themeToggle::before", ".smd-search-btn::before", ".sb-menu-btn::before", ".session-signout::before", ".sbr-sw::before", ".smd-nav-sw::before", ".hv-tg::before", ".bc-sw::before", ".mc-switch::before", ".sb-x::before", ".smd-sba-btn::before", ".sb-foot a::before"]) {
     assert.ok(css.includes(sel), sel + " hit-area rule present");
   }
   assert.match(css, /\.hrf-head \.hrf-menu\.hrf-inline \.rds-icon-btn::before\{content:"";position:absolute;inset:-3px\}/, "Home inline menu button keeps a 44px hit area");
   assert.ok(!css.includes(".hrf-menu.hrf-inline .rds-icon-btn::before{content:none"), "hit area no longer stripped");
+  assert.match(read("today-history.css"), /\.hrf-date\[data-th\]::before\{content:"";position:absolute;inset:-13px 0\}/, "Home date button keeps a 44px hit area");
+  assert.match(read("maik-atmosphere.css"), /\.mk-atmo-pre-btn::before\s*\{[^}]*inset:\s*-8px 0/, "Atmosphere preset chips keep a 44px hit area");
+  assert.match(read("maik-atmosphere.css"), /\.mk-atmo-cpick\s*\{[^}]*width:\s*44px;\s*height:\s*44px/, "Atmosphere color pickers are 44x44");
+  assert.match(read("maik-atmosphere.css"), /\.mk-atmo-ctxt\s*\{[^}]*min-height:\s*44px;[^}]*16px/, "Atmosphere hex inputs are 44px tall and 16px");
 });
 
-test("footer links and 40px shared buttons meet the 44px minimum", () => {
+test("footer links, Settings, and shared kit buttons/inputs meet the 44px minimum", () => {
   assert.match(html, /\.app-footer-link\{[^}]*min-height:44px/, "base footer link is 44px tall");
   assert.match(read("abx-redesign.css"), /\.app-footer-link \{[^}]*min-height: 44px/, "abx footer link is 44px tall");
   assert.ok(!/min-height: 40px/.test(css), "no 40px min-height buttons left in the shared sheet");
+  const sui = read("settings-ui.css");
+  assert.match(sui, /\.sbr-sw:before\{[^}]*inset:\s*-11px -3px/, "Settings switch hit area >= 44px");
+  assert.match(sui, /\.sbr-xa-btn\{[^}]*min-height:\s*44px/, "Experimental action button >= 44px");
+  assert.match(sui, /\.settings-done\{min-width:44px;min-height:44px/, "Display Done button >= 44x44");
+  assert.match(read("sidebar-redesign.js"), /\.sbr-row\{[^}]*min-height:44px/, "Sidebar drawer rows >= 44px");
+  const kits = read("specialty-kits.css");
+  assert.match(kits, /\.kit \.kit-link\s*\{\s*min-height:\s*44px/, "Kit link >= 44px");
+  assert.match(kits, /\.kit \.kit-inp\s*\{[^}]*min-height:\s*44px;[^}]*16px/, "Kit input >= 44px and 16px");
+  assert.match(kits, /\.kit \.kit-add\s*\{[^}]*min-height:\s*44px/, "Kit primary button >= 44px");
+  assert.match(kits, /\.kit \.kit-clear,\s*\.kit \.kit-seg\s*\{\s*min-height:\s*44px/, "Kit secondary/seg buttons >= 44px");
 });
 
 test("sign-out icon button has an accessible name", () => {

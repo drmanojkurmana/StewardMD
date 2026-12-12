@@ -1126,6 +1126,12 @@ button:active, [role="button"]:active, .maik-chip:active, .smd-nav-btn:active, .
 .sbr-sw::before, .smd-nav-sw::before, .hv-tg::before, .bc-sw::before, .mc-switch::before, #cblRoot .cbl-switch::before { content: ""; position: absolute; inset: -11px -3px; }
 #homeV2 .v4-legal a { position: relative; display: inline-block; }
 #homeV2 .v4-legal a::before { content: ""; position: absolute; inset: -15px 0; }
+.sb-x { position: relative; }
+.sb-x::before { content: ""; position: absolute; inset: -10px; }
+.smd-sba-btn { position: relative; }
+.smd-sba-btn::before { content: ""; position: absolute; inset: -8px -4px; }
+.sb-foot a { position: relative; display: inline-block; }
+.sb-foot a::before { content: ""; position: absolute; inset: -16px -4px; }
 
 /* ==== Home reference look (owner 2026-11-08, fix round 2): #homeV2.rnav only. The reference image
    is the spec and overrides the generic no-gradient line for this surface only. Hero/banner keep
