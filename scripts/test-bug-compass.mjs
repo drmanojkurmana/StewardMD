@@ -333,6 +333,15 @@ test("T17 fosfomycin/nitrofurantoin capped at variable for General site, expecte
   assert.notEqual(army.candidates[0].drugIds[0], "fosfomycin");
 });
 
+/* T18: Reserve drugs are never the Wise pick when a non-Reserve option is as complete */
+test("T18 Reserve (colistin) never leads when a non-Reserve regimen covers all must-kill bugs", () => {
+  const army = E.rank([{ id: "ecoli", must: true }, { id: "bfrag", must: true }, { id: "pseud", must: true }], { site: "general", scope: "india", useLocal: false });
+  const lead = army.candidates[0];
+  assert.ok(lead.maxAware < 3, "leader has no Reserve drug: " + lead.name);
+  assert.ok(lead.drugIds.indexOf("colistin") === -1, "colistin is not the lead");
+  army.candidates.forEach((c) => { if (c.maxAware >= 3) assert.notEqual(c.wise, true); });
+});
+
 /* T16: Determinism across 100 runs */
 test("T16 deterministic output and order across 100 runs", () => {
   const ctx = { site: "intra_abdominal", scope: "india", useLocal: false };
@@ -369,18 +378,39 @@ test("Clinical additions (rifampicin cap, OXA-48, MBL, colistin) & Art/UI smoke"
   }
 
   /* UI render smoke + zero em-dash check */
+  const htmlIntroDoors = U.render({});
+  assert.ok(htmlIntroDoors.indexOf("bc-intro") !== -1, "first-run intro shown when smd_bc_intro_seen is unset");
+  assert.ok(htmlIntroDoors.indexOf("bc-doors") !== -1, "door choice screen rendered");
+  assert.equal(htmlIntroDoors.indexOf("\u2014"), -1, "no em-dash in Intro/Doors HTML");
+
+  U._state.introOpen = false;
+  U._state.screen = "armoury";
   const htmlArmoury = U.render({});
-  assert.ok(htmlArmoury.indexOf("bc-armoury") !== -1);
+  assert.ok(htmlArmoury.indexOf("bc-armoury") !== -1, "Armoury renders");
+  assert.ok(htmlArmoury.indexOf("Kills ") !== -1 && htmlArmoury.indexOf("Details") !== -1, "plain spectrum + Details link");
   assert.equal(htmlArmoury.indexOf("\u2014"), -1, "no em-dash in Armoury HTML");
+
+  U._state.settingsOpen = true;
+  const htmlSettings = U.render({});
+  assert.ok(htmlSettings.indexOf("bc-settings-sheet") !== -1, "Settings bottom sheet renders");
+  assert.equal(htmlSettings.indexOf("\u2014"), -1, "no em-dash in Settings sheet HTML");
+  U._state.settingsOpen = false;
+
   U._state.cart = ["ceftriaxone"];
   U._state.screen = "battle";
   const htmlBattle = U.render({});
+  assert.ok(htmlBattle.indexOf("bc-hero-card") !== -1, "Battle hero card renders");
+  assert.ok(htmlBattle.indexOf("Escaped (not covered)") !== -1, "Plain lane title Escaped");
+  assert.ok(htmlBattle.indexOf("Killed (covered)") !== -1, "Plain lane title Killed");
   assert.ok(htmlBattle.indexOf("Finish them") !== -1);
   assert.equal(htmlBattle.indexOf("\u2014"), -1, "no em-dash in Battle HTML");
+
   U._state.wanted = [{ id: "ecoli", must: true }, { id: "bfrag", must: true }, { id: "pseud", must: true }];
   U._state.screen = "army";
   const htmlArmy = U.render({});
   assert.ok(htmlArmy.indexOf("bc-wcard") !== -1);
+  assert.ok(htmlArmy.indexOf("Title = how many of your bugs this drug kills") !== -1, "rank legend shown");
+  assert.ok(htmlArmy.indexOf("Strong, but save it for when the wise pick fails") !== -1, "Royal Guard inline explanation shown");
   assert.equal(htmlArmy.indexOf("\u2014"), -1, "no em-dash in Army HTML");
 });
 
