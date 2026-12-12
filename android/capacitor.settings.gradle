@@ -74,6 +74,8 @@ project(':stewardmd-capacitor-kardia-ble').projectDir = new File('../local-plugi
 include ':stewardmd-capacitor-llama'
 project(':stewardmd-capacitor-llama').projectDir = new File('../local-plugins/capacitor-llama/android')
 
+include ':stewardmd-capacitor-maik-book'
+project(':stewardmd-capacitor-maik-book').projectDir = new File('../local-plugins/capacitor-maik-book/android')
 
 include ':stewardmd-capacitor-prep-sound'
 project(':stewardmd-capacitor-prep-sound').projectDir = new File('../local-plugins/capacitor-prep-sound/android')

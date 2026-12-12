@@ -22,6 +22,7 @@
 //! functions) or `{"ok": false, "error": "<code or message>"}`.
 
 pub mod common;
+pub mod cox_core;
 pub mod dist;
 pub mod regression;
 pub mod survival;

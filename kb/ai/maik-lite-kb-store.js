@@ -75,9 +75,17 @@
   function capP() { return (typeof window !== "undefined" && window.Capacitor) || null; }
   function iosApp() { var c = capP(); try { return !!(c && c.getPlatform && c.getPlatform() === "ios"); } catch (e) { return false; } }
   function nativeSearch() { var c = capP(); return !!(c && c.Plugins && c.Plugins.MaikBook); }
+  function androidApp() { var c = capP(); try { return !!(c && c.getPlatform && c.getPlatform() === "android"); } catch (e) { return false; } }
+  /* Android (owner 2026-12-13: "complete" the Android Rust book): an Android app build with the MaikBook plugin searches the
+   * book in Rust like iOS. Older Android builds, and a phone whose Rust library would not load (NATIVE_OFF, set once by
+   * loadBook), keep building the book in the WebView as before. Flag smd_maik_book_native_android = "0" also keeps that. */
+  var NATIVE_OFF = "smd_maik_book_native_off", FLAG_NATIVE_ANDROID = "smd_maik_book_native_android";
+  function androidNativeOk() {
+    try { return localStorage.getItem(NATIVE_OFF) !== "1" && localStorage.getItem(FLAG_NATIVE_ANDROID) !== "0"; } catch (e) { return true; }
+  }
   var GUIDE_NEEDS_UPDATE = WANT_GUIDE && iosApp() && !nativeSearch();
   var BOOK = (WANT_GUIDE && !GUIDE_CRASHED && !GUIDE_NEEDS_UPDATE) ? BOOKS.guide1 : oncoOn() || WANT_GUIDE ? BOOKS.onco1 : BOOKS.base;
-  var NATIVE = !!(BOOK.native && iosApp() && nativeSearch());
+  var NATIVE = !!(BOOK.native && nativeSearch() && (iosApp() || (androidApp() && androidNativeOk())));
   // Every file this book needs on this phone: the book itself first (keeps the old markers), then the native index files.
   var FILES = [{ name: BOOK.name, bytes: BOOK.bytes, sha: BOOK.sha, mark: "smd_maik_kb_installed", markSha: "smd_maik_kb_sha" }]
     .concat(NATIVE ? BOOK.native.map(function (f) { return { name: f.name, bytes: f.bytes, sha: f.sha, mark: "smd_maik_kb_installed:" + f.name, markSha: "smd_maik_kb_sha:" + f.name }; }) : []);
@@ -442,14 +450,29 @@
     if (_loading) return _loading;
     setTimeout(emit, 0);   // listeners (the pack card's "Preparing the offline book") see loading() flip on
     _err = null;
-    if (NATIVE) {
+    if (NATIVE && !_nativeFailed) {
       _loading = ensure(onProgress).then(function () { return loadNative(RAG); }).then(function (book) {
         _book = book; _loading = null; emit(); return _book;
       }, function (e) {
-        _loading = null; _err = String((e && e.message) || e).slice(0, 120); emit(); throw e;
+        _loading = null;
+        var msg = String((e && e.message) || e);
+        // Android only: the Rust search failed to open, so build the book in the WebView as Android did before (the book file
+        // is already on the phone). A Rust library that cannot load on this phone stays off for later sessions too.
+        if (androidApp()) {
+          _nativeFailed = true; _open = null;
+          if (/not available on this phone/.test(msg)) lset(NATIVE_OFF, "1");
+          return loadJs(RAG, onProgress);
+        }
+        _err = msg.slice(0, 120); emit(); throw e;
       });
       return _loading;
     }
+    _loading = loadJs(RAG, onProgress);
+    return _loading;
+  }
+  var _nativeFailed = false;
+  function loadJs(RAG, onProgress) {
+    var F = fs();
     _loading = ensure(onProgress).then(function () {
       if (BOOK === BOOKS.guide1) lset(INFLIGHT, BOOK.name);
       return readBookText(F);

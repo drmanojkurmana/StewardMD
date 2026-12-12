@@ -1,0 +1,101 @@
+name: Android MaiK book core
+
+# Builds rust/maik-book (feature "jni") into the libmaik_book.so files the Android plugin loads, with the runner's NDK,
+# checks them, compiles the plugin's Java against Capacitor, and commits the libraries to the branch it ran on (a push to a
+# claude/ branch that changes the Rust or the plugin, or a run by hand with commit=true). A pull request only checks. The libraries are committed so an Android app build needs no Rust, like the iOS xcframework.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit the built libraries to this branch"
+        type: boolean
+        default: true
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "rust/maik-book/**"
+      - "local-plugins/capacitor-maik-book/android/**"
+      - "!local-plugins/capacitor-maik-book/android/src/main/jniLibs/**"
+      - "scripts/build-maik-book-android.sh"
+      - ".github/workflows/maik-book-android.yml"
+  pull_request:
+    paths:
+      - "rust/maik-book/**"
+      - "local-plugins/capacitor-maik-book/android/**"
+      - "scripts/build-maik-book-android.sh"
+
+permissions:
+  contents: write
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the libraries (arm64-v8a, armeabi-v7a, x86_64)
+        run: bash scripts/build-maik-book-android.sh
+      - name: Check them (right CPU, JNI entry points, 16 KB pages)
+        run: |
+          set -e
+          BIN="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          D=local-plugins/capacitor-maik-book/android/src/main/jniLibs
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            f="$D/$abi/libmaik_book.so"
+            file "$f"
+            for fn in open search rows openVec vecSearch close; do
+              "$BIN/llvm-nm" -D --defined-only "$f" | grep -q " Java_in_stewardmd_maikbook_MaikBookNative_${fn}$" || { echo "missing $fn in $abi"; exit 1; }
+            done
+            "$BIN/llvm-readelf" -lW "$f" | awk '$1=="LOAD"{print $NF}' | while read a; do
+              [ $((a)) -ge 16384 ] || { echo "$abi LOAD alignment $a < 16 KB"; exit 1; }
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maik-book-jnilibs
+          path: local-plugins/capacitor-maik-book/android/src/main/jniLibs
+      - name: Commit the libraries
+        if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.commit) }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add local-plugins/capacitor-maik-book/android/src/main/jniLibs
+          if git diff --cached --quiet; then echo "libraries unchanged"; exit 0; fi
+          git commit -m "Android MaiK book core: rebuild libmaik_book.so from rust/maik-book ($(git rev-parse --short HEAD))"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14.3"
+      - name: Compile the plugin against Capacitor (a small project with only Capacitor and this plugin)
+        run: |
+          set -e
+          V=$(node -p "require('./package.json').dependencies['@capacitor/android'].replace(/^[~^]/,'')")
+          W="$RUNNER_TEMP/mb"; mkdir -p "$W"
+          npm install --no-save --no-audit --no-fund --prefix "$W" "@capacitor/android@$V"
+          cat > "$W/settings.gradle" <<G
+          include ':capacitor-android'
+          project(':capacitor-android').projectDir = new File('$W/node_modules/@capacitor/android/capacitor')
+          include ':stewardmd-capacitor-maik-book'
+          project(':stewardmd-capacitor-maik-book').projectDir = new File('$GITHUB_WORKSPACE/local-plugins/capacitor-maik-book/android')
+          G
+          cp android/variables.gradle "$W/variables.gradle"
+          cat > "$W/build.gradle" <<G
+          buildscript { repositories { google(); mavenCentral() }; dependencies { classpath 'com.android.tools.build:gradle:8.13.0' } }
+          apply from: 'variables.gradle'
+          allprojects { repositories { google(); mavenCentral() } }
+          G
+          printf 'android.useAndroidX=true\n' > "$W/gradle.properties"
+          cd "$W" && gradle --no-daemon :stewardmd-capacitor-maik-book:assembleRelease
