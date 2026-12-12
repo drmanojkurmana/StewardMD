@@ -25,6 +25,7 @@
 import * as FC from "../../_followcare.js";
 import Pathways from "../../../followcare-pathways.js";
 import { verifyFirebaseToken, cfAccessEmail } from "../../_fbauth.js";
+import { lookupUidByEmail, lookupUserByUid } from "../../_fbadmin.js";
 import { ownerOK } from "../../_adminauth.js";
 import { quotaOn, quotaKv, consume as quotaConsume, quotaRefusal } from "../../_quota.js";
 import { getEntitlement } from "../../_entitlements.js";
@@ -387,12 +388,52 @@ export async function onRequest(context) {
       const r = await FC.setDoctorHospital(env, uid, { hospitalId: b.hospitalId, hospitalName: b.hospitalName });
       return json(r, r.ok ? 200 : (r.error === "hospital_forbidden" ? 403 : 400), request);
     }
-    // Hospital membership grants (owner/admin of that hospital, or the platform owner). Settings writes
+    // Hospital membership (owner/admin of that hospital, or the platform owner). Settings writes
     // need owner/admin and settings reads need any membership — both resolved by _followcare.hospitalRole.
+    // GET lists the doctors (name or email, role, active); POST grants by uid or by StewardMD sign-in
+    // email, and POST with {remove:true} sets the member inactive. A plain member gets 403 on all three.
+    if (seg === "hospital-members" && request.method === "GET") {
+      const hospitalId = url.searchParams.get("hospitalId") || "";
+      const isOwner = await ownerOK(request, env);
+      const r = await FC.listHospitalMembers(env, hospitalId, uid, { platformOwner: isOwner });
+      if (!r.ok) return json(r, r.error === "hospital_forbidden" ? 403 : 400, request);
+      // Fill name/email from the Firebase account for rows a uid grant left blank. Only past the
+      // service authorization above, and a failed lookup just leaves the uid as the label.
+      const members = await Promise.all(r.members.map(async function (m) {
+        if (m.name && m.email) return m;
+        try {
+          const u = await lookupUserByUid(env, m.uid);
+          if (u) return { uid: m.uid, role: m.role, active: m.active, name: m.name || u.name || "", email: m.email || u.email || "" };
+        } catch (e) { /* account lookup unavailable: the uid still identifies the row */ }
+        return m;
+      }));
+      return json({ ok: true, hospitalId: r.hospitalId, yourRole: r.yourRole, members }, 200, request);
+    }
     if (seg === "hospital-members" && request.method === "POST") {
       const b = await readBody(request);
       const isOwner = await ownerOK(request, env);
-      const r = await FC.grantHospitalMembership(env, b.hospitalId, uid, b.memberUid, b.role, { platformOwner: isOwner });
+      if (b.remove === true || b.action === "remove") {
+        const r = await FC.revokeHospitalMembership(env, b.hospitalId, uid, b.memberUid, { platformOwner: isOwner });
+        return json(r, r.ok ? 200 : (r.error === "hospital_forbidden" ? 403 : (r.error === "owner_protected" ? 409 : (r.error === "not_found" ? 404 : 400))), request);
+      }
+      const roleWanted = b.role || "member";
+      const memberEmailRaw = String(b.memberEmail || "").trim().toLowerCase();
+      let memberUid = b.memberUid, memberEmail = "", memberName = "";
+      if (memberEmailRaw) {
+        // Authorise BEFORE the email lookup: a member or stranger must learn nothing about whether
+        // an account exists, so they get the same 403 for a known and an unknown address alike.
+        if (!isOwner) {
+          const actorRole = await FC.resolveHospitalRole(env, b.hospitalId, uid);
+          if (!FC.canWriteHospitalSettings(actorRole)) return json({ ok: false, error: "hospital_forbidden" }, 403, request);
+          if (actorRole === "admin" && roleWanted !== "member") return json({ ok: false, error: "hospital_forbidden" }, 403, request);
+        }
+        if (!/^[^\s@]+@[^\s@]+$/.test(memberEmailRaw)) return json({ ok: false, error: "invalid_email", message: "Enter a valid email address." }, 400, request);
+        let found = null;
+        try { found = await lookupUidByEmail(env, memberEmailRaw); } catch (e) { found = null; }
+        if (!found || !found.uid) return json({ ok: false, error: "no_account_with_that_email", message: "No StewardMD account with that email." }, 404, request);
+        memberUid = found.uid; memberEmail = found.email || memberEmailRaw; memberName = found.name || "";
+      }
+      const r = await FC.grantHospitalMembership(env, b.hospitalId, uid, memberUid, roleWanted, { platformOwner: isOwner, memberEmail, memberName });
       return json(r, r.ok ? 200 : (r.error === "hospital_forbidden" ? 403 : (r.error === "owner_protected" ? 409 : 400)), request);
     }
 

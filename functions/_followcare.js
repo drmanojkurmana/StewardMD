@@ -617,9 +617,67 @@ export async function grantHospitalMembership(env, hospitalId, actorUid, memberU
     if (actorRole === "admin" && roleWanted !== "member") return { ok: false, error: "hospital_forbidden" };
   }
   const now = Date.now();
-  await fsCommit(env, [wUpdate(env, memberPath(hid, target), { hospitalId: hid, uid: target, role: roleWanted, grantedBy: String(actorUid || "platform-owner"), createdMs: now, active: true })]);
+  const fields = { hospitalId: hid, uid: target, role: roleWanted, grantedBy: String(actorUid || "platform-owner"), createdMs: now, active: true };
+  // A grant resolved from a sign-in email (route layer) carries that email/name so the members list
+  // can show them without another lookup. A plain uid grant leaves both unset; the route enriches.
+  if (opts && opts.memberEmail) fields.memberEmail = String(opts.memberEmail).trim().toLowerCase().slice(0, 160);
+  if (opts && opts.memberName) fields.memberName = String(opts.memberName).slice(0, 160);
+  await fsCommit(env, [wUpdate(env, memberPath(hid, target), fields)]);
   await audit(env, { hospitalId: hid, actor: "doctor:" + actorUid, action: "hospital_member_grant", meta: { memberUid: target, role: roleWanted } });
   return { ok: true, hospitalId: hid, memberUid: target, role: roleWanted };
+}
+// Members of a hospital, for its owner/admin. Same authority as a grant (owner/admin, or the platform
+// owner); a plain member gets hospital_forbidden and the app shows no management UI at all. Stored
+// memberEmail/memberName come back when the grant carried them; the route fills name/email from the
+// Firebase account for rows that have neither. The hospital owner is always listed, even if an old
+// hospital doc never got an owner member row.
+export async function listHospitalMembers(env, hospitalId, actorUid, opts) {
+  const hid = validHospitalId(hospitalId);
+  if (!hid) return { ok: false, error: hospitalId ? "invalid_hospitalId" : "missing_hospitalId" };
+  const actorRole = (opts && opts.platformOwner) ? "owner" : await resolveHospitalRole(env, hid, actorUid);
+  if (!canWriteHospitalSettings(actorRole)) return { ok: false, error: "hospital_forbidden" };
+  const rows = await fsQuery(env, "fc_hospital_members", { where: { field: "hospitalId", value: hid }, limit: 500 });
+  const members = rows.map(function (d) {
+    const f = d.fields || {};
+    const uid = String(f.uid || String(d.id || "").slice(hid.length + 2));
+    return {
+      uid, role: f.role || "member", active: f.active !== false,
+      name: f.memberName || "", email: f.memberEmail || "",
+    };
+  });
+  const h = await fsGet(env, "fc_hospitals/" + hid);
+  const ownerUid = h && h.fields && h.fields.ownerUid ? String(h.fields.ownerUid) : "";
+  if (ownerUid && !members.some(function (m) { return m.uid === ownerUid; })) {
+    members.push({ uid: ownerUid, role: "owner", active: true, name: "", email: "" });
+  }
+  const rankRole = function (r) { return r === "owner" ? 0 : (r === "admin" ? 1 : 2); };
+  members.sort(function (a, b) {
+    return (rankRole(a.role) - rankRole(b.role)) || String(a.name || a.email || a.uid).localeCompare(String(b.name || b.email || b.uid));
+  });
+  return { ok: true, hospitalId: hid, yourRole: actorRole, members };
+}
+// Remove a doctor: the member row stays but active becomes false, so hospitalRole and every settings
+// check stop honouring it (the fc_doctors binding alone grants nothing). The hospital owner can never
+// be removed, not even by the platform owner. An admin may remove plain members only, never another
+// admin; the owner may remove admins and members.
+export async function revokeHospitalMembership(env, hospitalId, actorUid, memberUid, opts) {
+  const hid = validHospitalId(hospitalId);
+  const target = String(memberUid || "").trim();
+  if (!hid || !target) return { ok: false, error: "missing_member" };
+  const h = await fsGet(env, "fc_hospitals/" + hid);
+  if (h && h.fields && h.fields.ownerUid && String(h.fields.ownerUid) === target) return { ok: false, error: "owner_protected" };
+  const m = await fsGet(env, memberPath(hid, target));
+  if (!m || !m.fields) return { ok: false, error: "not_found" };
+  if (m.fields.role === "owner") return { ok: false, error: "owner_protected" };
+  if (!(opts && opts.platformOwner)) {
+    const actorRole = await resolveHospitalRole(env, hid, actorUid);
+    if (!canWriteHospitalSettings(actorRole)) return { ok: false, error: "hospital_forbidden" };
+    if (actorRole === "admin" && m.fields.role !== "member") return { ok: false, error: "hospital_forbidden" };
+  }
+  const now = Date.now();
+  await fsCommit(env, [wUpdate(env, memberPath(hid, target), { active: false, revokedBy: String(actorUid || "platform-owner"), revokedMs: now })]);
+  await audit(env, { hospitalId: hid, actor: "doctor:" + actorUid, action: "hospital_member_revoke", meta: { memberUid: target } });
+  return { ok: true, hospitalId: hid, memberUid: target, active: false };
 }
 
 // Clinician acknowledges an episode: clears the peak escalation back to the current level and un-sticks the
