@@ -35,6 +35,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 - [[Neonatal]] - NICU layer: baby record + dosing bands, prep, infusions, fluids/GIR, growth, bilirubin, scores, reference values, procedures, TDM; flag `smd_neo` default ON (Beta); every number quoted, ai_drafted
 - [[Adult Normal Values]] - adult lab reference ranges (ABIM 2026 + RCPA harmonised), a source per row, review pending; MaiK value questions ground on it
 - [[RxChoice]] — same prescribed therapy, four price choices over the same drug DB
+- [[Personal Clinic]] — on-device EMR (AES-256-GCM at rest, PBKDF2 verifier, encrypted `.smdbak` backups, flag `smd_personal_clinic` default ON)
 - [[ICU]] — the ICU flagship workstation
 - [[FollowCare]] — post-discharge recovery intelligence
 - [[KardiQ X]] — ECG interpretation + unified Learn (ECG atlas, echo lessons, cases, ProbeLab, AngioLAB, MCQs)
