@@ -27,7 +27,7 @@ function load({ reply = "ok", searched = [] } = {}) {
 }
 const L = load();
 const HTN = [{ role: "user", text: "Treatment of hypertension?" },
-  { role: "assistant", text: "First-line therapy is a thiazide, an ACE inhibitor or ARB, or a calcium channel blocker.\n- Amlodipine\n- Losartan\n- Hydrochlorothiazide\nVerify against local protocol.\n\nSource: StewardMD Knowledge Base - based on standard medical resources." }];
+  { role: "assistant", text: "First-line therapy is a thiazide, an ACE inhibitor or ARB, or a calcium channel blocker.\n- Amlodipine\n- Losartan\n- Hydrochlorothiazide\nVerify against local protocol.\n\nReference: StewardMD Knowledge Base - based on standard medical resources." }];
 const FUO = [{ role: "user", text: "FUO" }, { role: "assistant", text: "FUO is fever of unknown origin: a prolonged fever without a diagnosis after initial evaluation." }];
 const UTI = [{ role: "user", text: "Treatment of UTI?" }, { role: "assistant", text: "Uncomplicated cystitis is treated with TMP-SMX 160/800 mg twice daily for 3 days." }];
 const FEVER = [{ role: "user", text: "Treatment of Fever" }, { role: "assistant", text: "Acetaminophen 650 mg every 6 hours as needed." }];
@@ -40,7 +40,7 @@ test("'tell me the exact definition' after FUO carries the FUO turn", () => {
 test("'tell me doses' after hypertension carries the DRUG NAMES (bullets survive the cap) and retrieves on hypertension", () => {
   const p = L.buildPrompt({ question: "tell me doses", history: HTN });
   assert.match(p, /Amlodipine; Losartan; Hydrochlorothiazide/);
-  assert.doesNotMatch(p, /Source: StewardMD|Verify against local protocol/, "footer lines are not carried");
+  assert.doesNotMatch(p, /Reference: StewardMD|Verify against local protocol/, "footer lines are not carried");
   assert.match(L.ragQuestion({ question: "tell me doses", history: HTN }), /^Treatment of hypertension\? tell me doses$/);
 });
 
@@ -70,7 +70,7 @@ test("PRODUCTION SHAPE: home.js sends {q, a} turns (_maikTurns); they are read, 
 });
 
 test("carry(): opening line plus bullets/figures, capped, footer stripped", () => {
-  const c = L.carry("Opening sentence. [1]\n- Amlodipine 5 mg [1]\nSome prose without numbers.\n- Losartan 50 mg\nVerify against local protocol.\nSource: StewardMD Knowledge Base - based on standard medical resources.");
+  const c = L.carry("Opening sentence. [1]\n- Amlodipine 5 mg [1]\nSome prose without numbers.\n- Losartan 50 mg\nVerify against local protocol.\nReference: StewardMD Knowledge Base - based on standard medical resources.");
   assert.equal(c, "Opening sentence; Amlodipine 5 mg; Losartan 50 mg");
   assert.ok(L.carry("x\n" + Array.from({ length: 80 }, (_, i) => "- drug" + i + " 10 mg").join("\n")).length <= 701);
 });

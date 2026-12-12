@@ -60,7 +60,7 @@
     var S = doc.sources || {}, ids = {};
     function add(o) { if (o && o.src) ids[o.src] = 1; }
     add(score); (score.items || []).forEach(function (it) { (it.options || []).forEach(add); }); (score.levels || []).forEach(add); (score.groups || []).forEach(function (g) { (g.items || []).forEach(add); }); (score.interpretation || []).forEach(add); add(score.formula);
-    return '<div class="mc-src"><b>Sources</b> (each item summarised in our own words from its source; tap the Neonatal tools for details):' + Object.keys(ids).map(function (k) { var s = S[k] || {}; return "<br>" + esc(s.title || k) + (s.licence ? " · " + esc(s.licence) : ""); }).join("") + "</div>";
+    return '<div class="mc-src"><b>References</b> (each item summarised in our own words from its reference; tap the Neonatal tools for details):' + Object.keys(ids).map(function (k) { var s = S[k] || {}; return "<br>" + esc(s.title || k) + (s.licence ? " · " + esc(s.licence) : ""); }).join("") + "</div>";
   }
   function toCalc(doc, score) {
     var inputs = [];

@@ -51,14 +51,15 @@
     "references": [
       "Harrison's Principles of Internal Medicine, 22e, Chapter 168 (Helicobacter pylori Infections), p.1298.",
       "Choi IJ et al: Helicobacter pylori and prevention of gastric cancer. N Engl J Med.",
-      "Choi IJ et al: Family history of gastric cancer and Helicobacter pylori treatment."
+      "Choi IJ et al: Family history of gastric cancer and Helicobacter pylori treatment.",
+      "Chey WD et al: ACG clinical guideline: treatment of Helicobacter pylori infection. Am J Gastroenterol 119:1730, 2024"
     ],
     "crossLinks": [
       "peptic_ulcer"
     ],
     "management": [
-      "First-line eradication with a proton pump inhibitor plus two antibiotics (clarithromycin-based triple therapy with amoxicillin or metronidazole), reserving bismuth-based quadruple therapy for areas of high clarithromycin resistance or after failure",
-      "Guide antibiotic selection by local resistance patterns and susceptibility testing, using salvage regimens such as levofloxacin-containing therapy for persistent infection",
+      "First-line eradication with optimised bismuth quadruple therapy for 14 days when antibiotic susceptibility is unknown, as the ACG 2024 guideline advises; rifabutin triple therapy or vonoprazan with amoxicillin are alternatives, and clarithromycin-based triple therapy is used only when the strain is known to be clarithromycin-sensitive",
+      "Guide antibiotic selection by local resistance patterns and susceptibility testing, using rifabutin triple therapy after failed bismuth quadruple therapy, and levofloxacin-containing salvage only for strains known to be sensitive",
       "Continue acid suppression with a proton pump inhibitor to promote healing of any associated peptic ulcer",
       "Use eradication as first-line treatment for gastric MALT lymphoma, referring to haematology-oncology for radiotherapy or systemic therapy if t(11;18)-positive or non-responsive",
       "Confirm cure after therapy with a urea breath test or stool antigen test, having stopped the proton pump inhibitor, rather than relying on serology",
@@ -88,7 +89,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: First-line eradication with a proton pump inhibitor plus two antibiotics (clarithromycin-based triple therapy with amoxicillin or metronidazole), reserving bismuth-based quadruple therapy for areas of high"
+          "action": "Targeted management: First-line eradication with optimised bismuth quadruple therapy for 14 days when antibiotic susceptibility is unknown, as the ACG 2024 guideline advises; rifabutin triple therapy or vonoprazan with amoxicillin are alternatives, and clarithromycin-based triple therapy is used only when the strain is known to be clarithromycin-sensitive"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -130,7 +131,7 @@
         ],
         [
           "Management Strategy",
-          "First-line eradication with a proton pump inhibitor plus two antibiotics (clarithromycin-based triple therapy with amoxicillin or",
+          "Bismuth quadruple therapy for 14 days first line (ACG 2024); clarithromycin triple only if susceptible",
           "Core treatment modality"
         ],
         [

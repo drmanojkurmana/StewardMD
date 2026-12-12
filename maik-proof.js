@@ -1,5 +1,5 @@
 /* StewardMD - MaiK Proof client renderer & source sheet (ES5 IIFE).
- * Renders sentence-level superscript citations, quiet unsupported markers ("not in the cited sources"),
+ * Renders sentence-level superscript citations, quiet unsupported markers ("not in the cited references"),
  * and a bottom source sheet listing each source with exact matching words highlighted.
  * Pure helpers are exported via module.exports for Node unit tests.
  */
@@ -251,7 +251,7 @@
         sup.setAttribute("data-proof-sent", String(sentIdx));
         sup.setAttribute("role", "button");
         sup.setAttribute("tabindex", "0");
-        sup.setAttribute("aria-label", "Show source " + n);
+        sup.setAttribute("aria-label", "Show reference " + n);
         sup.textContent = String(n);
         nodes.push(sup);
       }
@@ -259,7 +259,7 @@
       var sp = doc.createElement("span");
       sp.className = "maik-unsup";
       sp.setAttribute("data-proof-sent", String(sentIdx));
-      sp.textContent = "not in the cited sources";
+      sp.textContent = "not in the cited references";
       nodes.push(sp);
     }
     return nodes;
@@ -339,7 +339,7 @@
           page: rawP[p].page ? String(rawP[p].page).slice(0, 30) : undefined
         });
       }
-      cleanSrcs.push({ id: Number(s.id) || (i + 1), title: String(s.title || "Source"), passages: ps });
+      cleanSrcs.push({ id: Number(s.id) || (i + 1), title: String(s.title || "Reference"), passages: ps });
     }
     return {
       sentences: sents.map(function (x) {
@@ -362,13 +362,13 @@
     var pct = Math.round((supported / total) * 100);
     var level, label;
     if (pct >= 75 && supported >= 1) {
-      level = "high"; label = "High source coverage";
+      level = "high"; label = "High reference coverage";
     } else if (pct >= 40 && supported >= 1) {
-      level = "mid"; label = "Moderate source coverage";
+      level = "mid"; label = "Moderate reference coverage";
     } else if (supported > 0) {
-      level = "low"; label = "Limited source coverage";
+      level = "low"; label = "Limited reference coverage";
     } else {
-      level = "none"; label = "No direct source match";
+      level = "none"; label = "No direct reference match";
     }
     return {
       supported: supported,
@@ -384,7 +384,7 @@
     if (!hasSources) return "";
     var cov = computeCoverage(sentences);
     if (!cov) return "";
-    return '<div class="maik-proof-grade is-' + cov.level + '" role="note" aria-label="' + escH(cov.text + ". Based on source overlap only; verify clinically.") + '" title="Share of answer sentences matched to cited sources; verify clinically">' +
+    return '<div class="maik-proof-grade is-' + cov.level + '" role="note" aria-label="' + escH(cov.text + ". Based on reference overlap only; verify clinically.") + '" title="Share of answer sentences matched to cited references; verify clinically">' +
       '<span class="maik-proof-grade-dot" aria-hidden="true"></span>' +
       '<span class="maik-proof-grade-tx">' + escH(cov.text) + '</span>' +
     '</div>';
@@ -607,7 +607,7 @@
     var cov = computeCoverage(payload.sentences);
     if (!cov) return;
     gradeEl.className = "maik-proof-grade is-" + cov.level;
-    gradeEl.setAttribute("aria-label", cov.text + ". Based on source overlap only; verify clinically.");
+    gradeEl.setAttribute("aria-label", cov.text + ". Based on reference overlap only; verify clinically.");
     var tx = gradeEl.querySelector(".maik-proof-grade-tx");
     if (tx) tx.textContent = cov.text;
   }
@@ -619,7 +619,7 @@
   function renderSourcesControl(payload) {
     if (!payload || !payload.sources || !payload.sources.length) return "";
     var n = payload.sources.length;
-    var label = n + " source" + (n > 1 ? "s" : "") + " · View passages";
+    var label = n + " reference" + (n > 1 ? "s" : "") + " · View passages";
     return '<div class="maik-src maik-proof-src">' +
       '<button type="button" class="maik-src-trigger" data-proof-open="1">' +
         bookIconSVG() +
@@ -672,7 +672,7 @@
       '<div class="maik-proof-grab" aria-hidden="true"></div>' +
       '<div class="maik-proof-hd">' +
         '<div class="maik-proof-hd-tx">' +
-          '<h2 id="maikProofTitle" class="maik-proof-title">Sources</h2>' +
+          '<h2 id="maikProofTitle" class="maik-proof-title">References</h2>' +
           '<div id="maikProofMeta" class="maik-proof-meta"></div>' +
         '</div>' +
         '<button type="button" id="maikProofClose" class="maik-proof-close" aria-label="Close sources">' +
@@ -736,7 +736,7 @@
 
     var supCount = 0;
     for (var i = 0; i < sents.length; i++) if (sents[i] && sents[i].supported) supCount++;
-    var metaText = srcs.length + " source" + (srcs.length === 1 ? "" : "s");
+    var metaText = srcs.length + " reference" + (srcs.length === 1 ? "" : "s");
     if (sents.length > 0) metaText += " · " + supCount + " of " + sents.length + " sentences matched";
     els.sheet.querySelector("#maikProofMeta").textContent = metaText;
 
@@ -756,7 +756,7 @@
 
     var listEl = els.sheet.querySelector("#maikProofList");
     if (!srcs.length) {
-      listEl.innerHTML = '<div class="maik-proof-empty">No cited source passages were attached to this answer.</div>';
+      listEl.innerHTML = '<div class="maik-proof-empty">No cited reference passages were attached to this answer.</div>';
       return;
     }
 
@@ -783,7 +783,7 @@
 
       var pHtml = [];
       if (!passages.length) {
-        pHtml.push('<div class="maik-proof-nopass">No direct passage excerpt available for this source.</div>');
+        pHtml.push('<div class="maik-proof-nopass">No direct passage excerpt available for this reference.</div>');
       } else {
         for (var pi = 0; pi < passages.length; pi++) {
           var item = passages[pi];

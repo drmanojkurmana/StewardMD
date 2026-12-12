@@ -74,11 +74,12 @@
     ],
     "prognosis": "Historically PNH carried significant mortality, largely from thrombosis and marrow failure, but complement-inhibitor therapy has markedly improved survival and quality of life. Long-term outcome also depends on clone size and any associated bone marrow failure syndrome, with a small risk of progression to MDS or acute leukemia over time.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Chapter on Hemolytic Anemias and Paroxysmal Nocturnal Hemoglobinuria"
+      "Harrison's Principles of Internal Medicine, 22e, Chapter on Hemolytic Anemias and Paroxysmal Nocturnal Hemoglobinuria",
+      "FDA approval of crovalimab for PNH, Jun 2024"
     ],
     "crossLinks": [],
     "management": [
-      "Control complement-mediated intravascular haemolysis with a terminal C5 inhibitor such as eculizumab or ravulizumab, or a proximal C3 inhibitor such as pegcetacoplan when residual anaemia persists",
+      "Control complement-mediated intravascular haemolysis with a terminal C5 inhibitor (eculizumab, ravulizumab, or subcutaneous crovalimab), or a proximal inhibitor such as pegcetacoplan (C3) or oral iptacopan (factor B), which also control extravascular haemolysis when residual anaemia persists",
       "Vaccinate against meningococcus and other encapsulated organisms before starting complement inhibition, with antibiotic cover during the at-risk period",
       "Treat thrombosis with anticoagulation and consider primary prophylaxis in high-risk patients with large clones",
       "Provide supportive care with red cell transfusion, folic acid, and iron replacement as needed",
@@ -109,7 +110,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Control complement-mediated intravascular haemolysis with a terminal C5 inhibitor such as eculizumab or ravulizumab, or a proximal C3 inhibitor such as pegcetacoplan when residual anaemia persists"
+          "action": "Targeted management: Control complement-mediated intravascular haemolysis with a terminal C5 inhibitor (eculizumab, ravulizumab, or subcutaneous crovalimab), or a proximal inhibitor such as pegcetacoplan (C3) or oral iptacopan (factor B), which also control extravascular haemolysis when residual anaemia persists"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -151,7 +152,7 @@
         ],
         [
           "Management Strategy",
-          "Control complement-mediated intravascular haemolysis with a terminal C5 inhibitor such as eculizumab or ravulizumab, or a",
+          "C5 inhibitor (eculizumab, ravulizumab or crovalimab), or a proximal inhibitor such as pegcetacoplan or iptacopan",
           "Core treatment modality"
         ],
         [
@@ -408,7 +409,7 @@
               "text": "{{hy:Symptomatic anaemia, transfusion need or thrombosis}}"
             },
             {
-              "text": "Ravulizumab needs fewer infusions"
+              "text": "Ravulizumab needs fewer infusions; crovalimab is a subcutaneous option (Jun 2024)"
             }
           ],
           "cite": "c2"

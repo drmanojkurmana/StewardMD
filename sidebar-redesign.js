@@ -906,7 +906,7 @@
 
       '<div class="sbr-sec">Neonatal (Beta)</div>' +
       '<div class="sbr-card">' +
-        toggle({ id: "neo", title: "Neonatal layer (Beta)", sub: "NICU dosing, infusions, fluids, growth, bilirubin, scores. AI-drafted from cited sources, awaiting neonatologist review · reload to apply", def: true, key: "smd_neo" }) +
+        toggle({ id: "neo", title: "Neonatal layer (Beta)", sub: "NICU dosing, infusions, fluids, growth, bilirubin, scores. AI-drafted from cited references, awaiting neonatologist review · reload to apply", def: true, key: "smd_neo" }) +
       '</div>' +
 
       '<div class="sbr-sec">Voice &amp; Protocols</div>' +

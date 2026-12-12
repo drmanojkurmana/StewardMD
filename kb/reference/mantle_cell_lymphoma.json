@@ -60,20 +60,23 @@
     ],
     "references": [
       "WHO Classification of Haematolymphoid Tumours",
-      "British Society for Haematology guidance on mantle cell lymphoma"
+      "British Society for Haematology guidance on mantle cell lymphoma",
+      "TRIANGLE, Dreyling et al, Lancet 2024",
+      "FDA approval of acalabrutinib with bendamustine-rituximab, Jan 2025 (ECHO)",
+      "FDA Novel Drug Approvals for 2026: sonrotoclax for relapsed or refractory mantle cell lymphoma after a BTK inhibitor, approved May 2026"
     ],
     "crossLinks": [],
     "management": [
       "Truly localised (stage I to II) disease is potentially curable with combined chemotherapy plus involved-site radiotherapy, while advanced-stage disease is treated to prolong remission rather than for cure.",
       "A minority with a more indolent presentation (minimal lymphadenopathy, mild splenomegaly, low Ki-67) can be managed with a period of watchful waiting without apparent worsening of eventual response or survival.",
-      "Frontline chemoimmunotherapy should be built around an anti-CD20 antibody; an anthracycline-based combination has been a mainstay, with a bendamustine-based combination preferred in older or less fit patients for better tolerability.",
+      "Frontline chemoimmunotherapy should be built around an anti-CD20 antibody; an anthracycline-based combination has been a mainstay, with bendamustine-rituximab preferred in older or less fit patients, now with acalabrutinib added (FDA-approved for transplant-ineligible patients) to prolong progression-free survival.",
       "Adding a proteasome inhibitor to an anthracycline-based backbone can improve response and progression-free survival but adds toxicity that has limited its routine use; lenalidomide with an anti-CD20 antibody is a promising but not yet established frontline option.",
-      "In younger, fit patients, more intensive cytarabine-containing induction followed by consolidation with autologous stem-cell transplant should be considered, recognising a meaningful risk that intensive induction cannot be completed due to toxicity, which should factor into fitness assessment.",
+      "In younger, fit patients, cytarabine-containing induction with a BTK inhibitor (ibrutinib) added to induction and maintenance is now favoured; once a BTK inhibitor is used, routine autologous stem-cell transplant consolidation adds little and is increasingly omitted, though it remains an option, especially in high-risk disease.",
       "Maintenance anti-CD20 antibody therapy after induction, including after transplant consolidation, should be offered to responders as it improves progression-free and overall survival.",
       "At relapse, prognosis is generally poor and referral for consideration of clinical trials should be part of the discussion.",
       "Bruton tyrosine kinase inhibitors are a mainstay of relapsed treatment; second-generation, more selective agents achieve higher response rates with a more favourable toxicity profile than first-generation ibrutinib.",
       "CD19-directed CAR T-cell therapy should be considered for relapsed or refractory disease after chemoimmunotherapy and a BTK inhibitor, including in high-risk disease, but requires a centre experienced in managing cytokine release syndrome and neurologic toxicity.",
-      "Other agents with activity in relapsed disease include proteasome inhibitors, immunomodulatory agents, the BCL2 antagonist venetoclax, and conventional cytotoxic agents such as purine analogues and bendamustine.",
+      "Other agents with activity in relapsed disease include proteasome inhibitors, immunomodulatory agents, the BCL2 antagonist venetoclax, and conventional cytotoxic agents such as purine analogues and bendamustine, and the next-generation BCL2 inhibitor sonrotoclax is FDA approved for relapsed or refractory disease after a BTK inhibitor (May 2026).",
       "MCL is notably radiosensitive, so radiotherapy, even at modest doses, should be considered for symptomatic or bulky localised disease including at relapse.",
       "TP53 mutation or deletion is an adverse prognostic marker associated with poor response to conventional chemoimmunotherapy and should prompt consideration of a non-chemotherapy-based or trial-based approach.",
       "A minority with an indolent, non-nodal leukaemic course and low proliferation index may be appropriate for active surveillance rather than immediate treatment.",
@@ -298,7 +301,7 @@
           "parameter": "Frontline chemoimmunotherapy",
           "cells": [
             {
-              "text": "Built around an anti-CD20 antibody; anthracycline-based, or bendamustine-based in older or less fit patients"
+              "text": "Built around an anti-CD20 antibody; anthracycline-based, or bendamustine-rituximab with acalabrutinib in older or less fit patients"
             }
           ],
           "cite": "c1"
@@ -316,7 +319,7 @@
           "parameter": "Intensive induction and transplant",
           "cells": [
             {
-              "text": "Younger, fit patients: cytarabine-containing induction, then autologous stem-cell transplant consolidation"
+              "text": "Younger, fit patients: cytarabine-containing induction with ibrutinib, then ibrutinib maintenance; transplant now optional (TRIANGLE)"
             }
           ],
           "cite": "c1"
@@ -420,13 +423,13 @@
         {
           "id": "n8",
           "type": "action",
-          "text": "Frontline anti-CD20 chemoimmunotherapy; bendamustine in older or less fit patients",
+          "text": "Frontline anti-CD20 chemoimmunotherapy; bendamustine-rituximab with acalabrutinib in older or less fit patients",
           "cite": "c1"
         },
         {
           "id": "n9",
           "type": "action",
-          "text": "Intensive induction and autologous transplant for younger, fit patients",
+          "text": "Intensive induction with ibrutinib for younger, fit patients; transplant optional",
           "cite": "c1"
         },
         {

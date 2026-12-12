@@ -77,17 +77,22 @@
     "severityClassification": "Two staging systems, both based on physical exam and labs (no imaging or marrow required). Rai system (more common in the US): low risk (stage 0) = lymphocytosis only; intermediate risk (stage I/II) = lymphocytosis with lymphadenopathy, with or without splenomegaly/hepatomegaly; high risk (stage III/IV) = lymphocytosis with anemia or thrombocytopenia from marrow involvement. Binet system (more common in Europe): A = <3 areas of lymphadenopathy; B = ≥3 areas of lymphadenopathy; C = hemoglobin ≤10 g/dL and/or platelets <100,000/μL. The CLL International Prognostic Index refines outcome prediction using TP53 status, IGHV status, β2-microglobulin, clinical stage, and age (p.854).",
     "references": [
       "Harrison 22e p.849-855",
-      "Harrison 22e p.443"
+      "Harrison 22e p.443",
+      "E1912 (Shanafelt et al, NEJM 2019) and FLAIR (Hillmen et al, Lancet Oncol 2023)",
+      "FDA approval of acalabrutinib with venetoclax, Feb 2026 (AMPLIFY)",
+      "FDA approvals of zanubrutinib, Jan 2023, and pirtobrutinib, Dec 2025",
+      "FDA approval of lisocabtagene maraleucel for CLL, Mar 2024"
     ],
     "crossLinks": [],
     "management": [
       "Active surveillance with watchful waiting for asymptomatic early-stage disease, since many patients never require therapy",
       "Initiation of treatment only for active or symptomatic disease, with choice guided by TP53 or del(17p) status and IGHV mutational status",
-      "Targeted therapy as the mainstay, using BTK inhibitors such as ibrutinib or acalabrutinib and BCL2 inhibition with venetoclax plus an anti-CD20 antibody, favoured especially in TP53-disrupted disease",
-      "Chemoimmunotherapy in selected fit patients with favourable IGHV-mutated biology",
+      "Targeted therapy as the mainstay: continuous covalent BTK inhibitor (acalabrutinib, zanubrutinib or ibrutinib), or fixed-duration venetoclax-based combinations (venetoclax plus obinutuzumab for 12 months, or acalabrutinib plus venetoclax); continuous BTK inhibitor is favoured in TP53-disrupted disease",
+      "Chemoimmunotherapy (FCR or BR) is no longer a preferred first-line option, including for young fit patients, because BTK inhibitor and venetoclax regimens outperform it; FCR is now reserved for rare IGHV-mutated patients without access to targeted agents",
       "Infection prevention with vaccination, immunoglobulin replacement for recurrent infection with hypogammaglobulinaemia, and antimicrobial prophylaxis",
       "Management of autoimmune cytopenias, including corticosteroids for autoimmune haemolytic anaemia, with vigilance for Richter transformation",
-      "Repeat FISH and TP53 testing before each line of therapy, under haematology specialist follow-up"
+      "Repeat FISH and TP53 testing before each line of therapy, under haematology specialist follow-up",
+      "After both a BTK inhibitor and venetoclax (double-refractory disease), options include the non-covalent BTK inhibitor pirtobrutinib, lisocabtagene maraleucel CAR-T, and allogeneic transplant in fit patients"
     ]
   },
   "algorithms": [
@@ -435,13 +440,13 @@
           "cite": "c2"
         },
         {
-          "parameter": "BTK inhibitor (ibrutinib with rituximab, acalabrutinib with obinutuzumab)",
+          "parameter": "Continuous BTK inhibitor (acalabrutinib, zanubrutinib or ibrutinib)",
           "cells": [
             {
               "text": "First line"
             },
             {
-              "text": "Ibrutinib-rituximab beat FCR in patients under 70"
+              "text": "BTK inhibitor regimens beat FCR in fit patients under 70 (E1912, FLAIR)"
             }
           ],
           "cite": "c2"
@@ -450,7 +455,7 @@
           "parameter": "Venetoclax plus obinutuzumab",
           "cells": [
             {
-              "text": "First line, fixed duration"
+              "text": "First line, fixed duration (alternative: acalabrutinib plus venetoclax, AMPLIFY)"
             },
             {
               "text": "12 months"
@@ -459,13 +464,13 @@
           "cite": "c2"
         },
         {
-          "parameter": "Zanubrutinib",
+          "parameter": "Pirtobrutinib or liso-cel CAR-T",
           "cells": [
             {
               "text": "Relapsed or refractory"
             },
             {
-              "text": "Better tolerated than ibrutinib"
+              "text": "After a covalent BTK inhibitor and venetoclax"
             }
           ],
           "cite": "c2"
@@ -674,7 +679,7 @@
         {
           "id": "n10",
           "type": "outcome",
-          "text": "BTK inhibitor or venetoclax plus obinutuzumab",
+          "text": "Continuous BTK inhibitor or fixed-duration venetoclax-based therapy",
           "cite": "c2"
         }
       ],

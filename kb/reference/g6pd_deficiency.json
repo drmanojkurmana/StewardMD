@@ -18,7 +18,7 @@
     "clinicalPearls": [
       "The most common human enzyme defect, inherited in an X-linked pattern so that males are predominantly affected while heterozygous females show variable expression.",
       "Most individuals are asymptomatic between episodes and present only with acute haemolysis triggered by oxidative stress.",
-      "Common triggers include certain infections, fava (broad) beans, and oxidant drugs such as some antimalarials, sulphonamides, and nitrofurantoin.",
+      "Common triggers include certain infections, fava (broad) beans, and oxidant drugs such as primaquine, tafenoquine, dapsone, rasburicase and methylene blue, with nitrofurantoin a medium risk.",
       "Acute haemolysis produces sudden pallor, jaundice, dark urine, and fatigue, typically 1-3 days after exposure to a trigger.",
       "It is an important cause of neonatal jaundice, which can be severe and lead to kernicterus if unrecognised.",
       "The blood film during a crisis may show bite cells, blister cells, and Heinz bodies, with a rise in reticulocytes.",
@@ -57,11 +57,12 @@
       "Prescribing oxidant medications without checking G6PD status in at-risk populations"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "Gammal RS, et al. Expanded Clinical Pharmacogenetics Implementation Consortium (CPIC) guideline for medication use in the context of G6PD genotype. Clin Pharmacol Ther 2023;113(5):973-985"
     ],
     "crossLinks": [],
     "management": [
-      "Cornerstone is strict avoidance of oxidant triggers, including fava (broad) beans and oxidant drugs such as primaquine and other antimalarials, sulphonamides, dapsone and nitrofurantoin, supported by a patient-held list of agents to avoid",
+      "Avoid fava beans and the high-risk drugs (rasburicase, pegloticase, tafenoquine, daily primaquine, dapsone and methylene blue); use medium-risk drugs such as nitrofurantoin or weekly primaquine (0.75 mg/kg for 8 weeks) with caution and monitoring for haemolysis; CPIC 2022 rates sulfamethoxazole and most other sulfonamides as low-to-no risk at standard doses, although some older tables list them as risky (see the CPIC table on this page); give the patient a written list of agents to avoid",
       "Prompt treatment of intercurrent infections, which are a common precipitant of acute haemolysis",
       "Supportive care during haemolytic crises with hydration and red-cell transfusion for severe anaemia, most episodes being self-limiting once the trigger is removed",
       "Manage neonatal jaundice with phototherapy and exchange transfusion where needed to prevent kernicterus",
@@ -141,7 +142,7 @@
         ],
         [
           "Management Strategy",
-          "Cornerstone is strict avoidance of oxidant triggers, including fava (broad) beans and oxidant drugs such as primaquine and other",
+          "Avoid fava beans and high-risk drugs; use medium-risk drugs with caution (CPIC 2022)",
           "Core treatment modality"
         ],
         [
@@ -159,6 +160,12 @@
       "id": "c1",
       "label": "Nelson Textbook of Pediatrics",
       "kind": "entry"
+    },
+    {
+      "id": "c2",
+      "label": "CPIC 2022 G6PD guideline, Table 2 (Gammal, Clin Pharmacol Ther 2023;113:973)",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10281211"
     }
   ],
   "valueTables": [
@@ -324,25 +331,29 @@
     {
       "id": "g6pd_deficiency-ddx-2",
       "kind": "ddx",
-      "title": "Hemolysis risk of drugs in G6PD deficiency",
+      "title": "Haemolysis risk of drugs in G6PD deficiency (CPIC 2022)",
       "rowHeader": "Option",
       "columns": [
-        "Definite risk",
-        "Possible risk",
-        "Doubtful risk"
+        "High risk: avoid",
+        "Medium risk: use with caution",
+        "Low-to-no risk at standard doses",
+        "Not rated by CPIC (older lists)"
       ],
       "rows": [
         {
           "parameter": "Antimalarials",
           "cells": [
             {
-              "text": "primaquine; dapsone/chlorproguanil (asterisk printed, no footnote shown)"
+              "text": "primaquine at standard daily dose (0.25 to 0.5 mg/kg for 14 days); tafenoquine"
             },
             {
-              "text": "chloroquine"
+              "text": "primaquine 0.75 mg/kg or 45 mg once weekly for 8 weeks"
             },
             {
-              "text": "quinine"
+              "text": "chloroquine; hydroxychloroquine; quinine; single low-dose primaquine 0.25 mg/kg"
+            },
+            {
+              "text": "mepacrine"
             }
           ],
           "cite": "c2"
@@ -351,13 +362,16 @@
           "parameter": "Sulphonamides and sulphones",
           "cells": [
             {
-              "text": "sulfamethoxazole; others; dapsone"
+              "text": "dapsone, including dapsone-chlorproguanil"
             },
             {
-              "text": "sulfasalazine; sulfadimidine"
+              "text": "none"
             },
             {
-              "text": "sulfisoxazole; sulfadiazine"
+              "text": "sulfamethoxazole; sulfasalazine; sulfadiazine; sulfadimidine; sulfisoxazole"
+            },
+            {
+              "text": "co-trimoxazole as a product (its sulfamethoxazole component is low-to-no risk)"
             }
           ],
           "cite": "c2"
@@ -366,13 +380,16 @@
           "parameter": "Antibacterials and antibiotics",
           "cells": [
             {
-              "text": "cotrimoxazole; nalidixic acid; nitrofurantoin; niridazole"
+              "text": "none"
             },
             {
-              "text": "ciprofloxacin; norfloxacin"
+              "text": "nitrofurantoin"
             },
             {
-              "text": "chloramphenicol; p-aminosalicylic acid"
+              "text": "ciprofloxacin; norfloxacin; ofloxacin; nalidixic acid; chloramphenicol; 4-aminosalicylic acid"
+            },
+            {
+              "text": "moxifloxacin; niridazole"
             }
           ],
           "cite": "c2"
@@ -381,13 +398,16 @@
           "parameter": "Antipyretics and analgesics",
           "cells": [
             {
-              "text": "acetanilide; phenazopyridine"
+              "text": "none"
             },
             {
-              "text": "acetylsalicylic acid at high dose (above 3 g/day)"
+              "text": "none"
             },
             {
-              "text": "acetylsalicylic acid (below 3 g/day); acetaminophen; phenacetin"
+              "text": "aspirin up to 1 g/day; phenazopyridine"
+            },
+            {
+              "text": "aspirin above 1 g/day; paracetamol; acetanilide"
             }
           ],
           "cite": "c2"
@@ -396,13 +416,16 @@
           "parameter": "Other",
           "cells": [
             {
-              "text": "naphthalene; methylene blue"
+              "text": "methylene blue; toluidine blue; rasburicase; pegloticase"
             },
             {
-              "text": "vitamin K analogues; ascorbic acid above 1 g; rasburicase"
+              "text": "none"
             },
             {
-              "text": "doxorubicin; probenecid"
+              "text": "vitamin C; vitamin K; doxorubicin"
+            },
+            {
+              "text": "probenecid; naphthalene"
             }
           ],
           "cite": "c2"

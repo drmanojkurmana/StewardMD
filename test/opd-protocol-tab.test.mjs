@@ -84,7 +84,7 @@ test("an open clinical protocol renders the shared reader inside the tab with a 
   assert.ok(html.includes('id="oeKbpSources"'), "embedded ids are prefixed so they never collide with the Knowledge Library");
   assert.equal(count(html, /class="kbp-sec kbp-k-/g), SEPSIS.sections.length);
   assert.doesNotMatch(html, /pending clinical review|Draft,/i);
-  assert.match(html, /Verify every dose and threshold against the source/);
+  assert.match(html, /Verify every dose and threshold against the referenced guideline/);
 });
 
 test("flags: oncology off keeps clinical protocols; both off says so", () => {
@@ -152,7 +152,7 @@ test("assignText: a numbered case-sheet block per field, headed by the protocol 
   assert.ok(plan, "a management plan block");
   assert.ok(plan.text.startsWith("Protocol: " + SEPSIS.title), plan.text.slice(0, 80));
   assert.match(plan.text, /\n1\. /, "instructions are numbered");
-  assert.match(plan.text, /Verify every dose and threshold against the source/);
+  assert.match(plan.text, /Verify every dose and threshold against the referenced guideline/);
   assert.equal(KBP.assignText(SEPSIS, []).count, 0, "nothing ticked writes nothing");
   assert.doesNotMatch(plan.text, /[–—]/, "no en or em dash");
 });

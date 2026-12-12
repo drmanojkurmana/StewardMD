@@ -241,11 +241,11 @@ try {
   ok(domState.assumedText.startsWith("Assumed:"), `Assumed bar rendered (${domState.assumedText})`);
   ok(domState.secTitles.join(",") === "Danger signs,Answer,Check first,Steps,Do not", `clinical sections rendered as ordered cards (${domState.secTitles.join(", ")})`);
   ok(domState.secClasses.some(c => c.includes("maik-sec--danger")) && domState.secClasses.some(c => c.includes("maik-sec--donot")), "Danger signs and Do not cards carry distinct calm styling");
-  ok(/source coverage/i.test(domState.gradeText) && !/correct|accurate|verified/i.test(domState.gradeText), `coverage grade rendered honestly (${domState.gradeText})`);
+  ok(/reference coverage/i.test(domState.gradeText) && !/correct|accurate|verified/i.test(domState.gradeText), `coverage grade rendered honestly (${domState.gradeText})`);
   ok(domState.fuBtns.length === 3 && !domState.hasRawMarker, `3 follow-up chips rendered cleanly without marker leak (${domState.fuBtns.length})`);
   ok(domState.fuBtns.every(f => f.h >= 44 - 0.1), `all 3 follow-up chips meet 44px touch target (${domState.fuBtns.map(f => Math.round(f.h)).join(",")}px)`);
   ok(domState.cites.length >= 1, `supported sentences have superscript numbers (${domState.cites.length})`);
-  ok(domState.unsup.length >= 1 && domState.unsup.every(u => u === "not in the cited sources"), `unsupported sentences show quiet marker (${domState.unsup.length})`);
+  ok(domState.unsup.length >= 1 && domState.unsup.every(u => u === "not in the cited references"), `unsupported sentences show quiet marker (${domState.unsup.length})`);
   ok(domState.bold.includes("artemether-lumefantrine"), "markdown bold formatting preserved inside section cards");
   ok(domState.trigH >= 44 - 0.1, `sources trigger meets 44px touch target (${domState.trigH}px)`);
   ok(!domState.overflow, "no horizontal overflow at 390px in light mode");
@@ -278,7 +278,7 @@ try {
       sheetOverflow: s.scrollWidth > s.clientWidth
     };
   })()`);
-  ok(sheetLight.open && sheetLight.title === "Sources", "tapping superscript opens source sheet");
+  ok(sheetLight.open && sheetLight.title === "References", "tapping superscript opens source sheet");
   ok(sheetLight.bg === "rgb(255, 255, 255)", `light mode sheet uses white background (${sheetLight.bg})`);
   ok(sheetLight.focusSrcId === String(firstCiteId) && sheetLight.focusBarVisible, `source sheet focuses cited source ${firstCiteId} and shows supporting sentence`);
   ok(sheetLight.marks.some((m) => /artesunate|impaired consciousness|shock|parasit|falciparum|artemether|lumefantrine|days|twice daily/i.test(m)), "source sheet highlights exact matching words: " + JSON.stringify(sheetLight.marks));
@@ -327,14 +327,14 @@ try {
   await shot("dark-sheet");
   await ev(`SMD_MAIK_PROOF.closeSheet(); document.body.classList.remove('dark'); 1`);
 
-  // Copy stripping check (must exclude "not in the cited sources", coverage grade, follow-up chips, and embedded JSON)
+  // Copy stripping check (must exclude "not in the cited references", coverage grade, follow-up chips, and embedded JSON)
   const copyClean = await ev(`(() => {
     const host = document.querySelector('#maikBody .maik-b.ai:last-of-type');
     const cl = host.cloneNode(true);
     cl.querySelectorAll('.maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu').forEach(x => x.remove());
     return cl.innerText.trim();
   })()`);
-  ok(!copyClean.includes("not in the cited sources") && !copyClean.includes("proofSources") && !copyClean.includes("source coverage") && !copyClean.includes("Follow-up questions"), "Copy strips unsupported markers, coverage grade, follow-up chips, and proof JSON");
+  ok(!copyClean.includes("not in the cited references") && !copyClean.includes("proofSources") && !copyClean.includes("reference coverage") && !copyClean.includes("Follow-up questions"), "Copy strips unsupported markers, coverage grade, follow-up chips, and proof JSON");
 
   // Tap first follow-up chip -> asks with current case context (pkg.history carries malaria turn, newTopic=false)
   const reqsBeforeFu = explainRequests.length;

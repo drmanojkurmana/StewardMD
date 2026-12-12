@@ -25,7 +25,9 @@
       "Acute promyelocytic leukemia (APL), defined by t(15;17)(q22;q12) / PML-RARA fusion, is a distinct, highly curable subtype (~85% long-term survival) treated uniquely with tretinoin (ATRA) and arsenic trioxide; it is excluded from the ELN risk table and is a coagulopathy emergency (Harrison 22e p.826, p.833).",
       "Myeloid sarcoma is a tumor mass of myeloid blasts at sites other than marrow (commonly skin, lymph node, GI tract, soft tissue, testis); it may precede or coincide with blood/marrow involvement, is associated with t(8;21), and patients with isolated myeloid sarcoma typically develop blood/marrow disease quickly and cannot be cured by local therapy alone (Harrison 22e p.828).",
       "Infiltration of gingiva, skin, soft tissues, or meninges with leukemic blasts at diagnosis is characteristic of the monocytic subtypes and those with KMT2A chromosomal abnormalities; gum hypertrophy is a classic monocytic finding (Harrison 22e p.828, p.830).",
-      "Infectious complications during neutropenia are the major cause of morbidity and death during induction and postremission chemotherapy; fever develops in most patients but infection is documented in only about half of febrile patients, and empiric broad-spectrum antibacterial/antifungal therapy at onset of neutropenic fever has substantially reduced infectious deaths (Harrison 22e p.832)."
+      "Infectious complications during neutropenia are the major cause of morbidity and death during induction and postremission chemotherapy; fever develops in most patients but infection is documented in only about half of febrile patients, and empiric broad-spectrum antibacterial/antifungal therapy at onset of neutropenic fever has substantially reduced infectious deaths (Harrison 22e p.832).",
+      "For older or unfit adults treated with less-intensive therapy (venetoclax plus a hypomethylating agent), the 2024 ELN genetic risk scheme applies instead of ELN 2022: favourable = NPM1, IDH1, IDH2 or DDX41 mutation without TP53, FLT3-ITD or NRAS/KRAS mutation (median survival above 2 years); intermediate = those mutations with FLT3-ITD or RAS mutation, or none of the defining lesions; adverse = TP53 mutation (median survival about 5 to 8 months) (Dohner et al, Blood 2024, ELN 2024).",
+      "Menin inhibitors are now approved for relapsed or refractory acute leukaemia: revumenib for KMT2A-rearranged acute leukaemia (FDA, Nov 2024) and for NPM1-mutated AML (FDA, Oct 2025), and ziftomenib for NPM1-mutated AML in adults (FDA, Nov 2025); differentiation syndrome and QTc prolongation are the key toxicities to monitor (FDA approval notices 2024 to 2025)."
     ],
     "pathophysiology": "AML results from clonal proliferation of poorly differentiated myeloid progenitor (blast) cells that infiltrate the marrow, blood, and tissues, crowding out normal hematopoiesis and producing pancytopenia (anemia, neutropenia/leukocyte dysfunction, thrombocytopenia). Leukemogenesis is driven by accumulating somatic mutations; clonal hematopoiesis of indeterminate potential (CHIP), most often involving epigenetic regulators DNMT3A, TET2, and ASXL1, carries a ~10-fold increased risk of hematologic malignancy, though additional 'hits' are required to progress to leukemia. Recurrent genetic lesions define disease biology and presentation: fusion genes (e.g., PML-RARA from t[15;17]; RUNX1-RUNX1T1 from t[8;21]; CBFB-MYH11 from inv[16]/t[16;16] core-binding-factor AML; MLLT3-KMT2A; DEK-NUP214) and gene mutations (NPM1, present in ~30% of AML and ~60% of cytogenetically normal AML; FLT3, activating ITD or TKD mutations in ~30%; CEBPA; TP53; IDH1/IDH2 producing the oncometabolite 2-hydroxyglutarate that disrupts epigenetic processes). KMT2A rearrangements and monocytic differentiation favor extramedullary/tissue infiltration; t(15;17) APL drives DIC.",
     "additionalDifferentials": [
@@ -80,7 +82,10 @@
       "Harrison 22e p.828",
       "Harrison 22e p.829",
       "Harrison 22e p.832",
-      "Harrison 22e p.833"
+      "Harrison 22e p.833",
+      "Dohner et al, ELN 2022 AML recommendations, Blood 2022",
+      "FDA approval of quizartinib for FLT3-ITD AML, Jul 2023 (QuANTUM-First)",
+      "FDA approvals of menin inhibitors: revumenib Nov 2024 and Oct 2025, ziftomenib Nov 2025"
     ],
     "crossLinks": [
       "acute_leukemia",
@@ -91,7 +96,7 @@
       "Intensive induction chemotherapy combining cytarabine with an anthracycline, followed by consolidation, in fit patients",
       "All-trans retinoic acid with arsenic trioxide for acute promyelocytic leukaemia",
       "Lower-intensity venetoclax plus a hypomethylating agent for older or unfit patients",
-      "Addition of targeted agents such as FLT3 inhibitors (midostaurin) or IDH inhibitors guided by molecular findings",
+      "Addition of targeted agents guided by molecular findings: a FLT3 inhibitor with intensive chemotherapy (midostaurin for FLT3-ITD or TKD, quizartinib for FLT3-ITD only), IDH1 or IDH2 inhibitors, and in relapsed or refractory disease menin inhibitors for NPM1-mutated or KMT2A-rearranged AML",
       "Allogeneic haematopoietic stem cell transplantation for intermediate- and adverse-risk disease",
       "Supportive care with transfusion, tumour lysis prophylaxis, antimicrobial prophylaxis and prompt treatment of neutropenic infection, and correction of disseminated intravascular coagulation in promyelocytic leukaemia",
       "Measurable residual disease monitoring to guide post-remission therapy",
@@ -415,7 +420,7 @@
           "parameter": "Midostaurin or quizartinib with chemotherapy",
           "cells": [
             {
-              "text": "FLT3-mutated AML"
+              "text": "FLT3-mutated AML (quizartinib for FLT3-ITD only)"
             },
             {
               "text": "Quizartinib survival about 32 vs 15 months"
@@ -448,7 +453,7 @@
           "cite": "c2"
         },
         {
-          "parameter": "Gilteritinib, IDH inhibitors, gemtuzumab",
+          "parameter": "Gilteritinib, IDH inhibitors, menin inhibitors (revumenib, ziftomenib), gemtuzumab",
           "cells": [
             {
               "text": "Relapsed or refractory disease by target"

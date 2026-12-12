@@ -58,15 +58,17 @@
       "Failing to plan replacement or antifibrinolytic cover before invasive procedures"
     ],
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "Connell NT, et al. ASH ISTH NHF WFH 2021 guidelines on the management of von Willebrand disease. Blood Adv 2021;5(1):301-325"
     ],
     "crossLinks": [],
     "management": [
-      "Use desmopressin to release endogenous von Willebrand factor for bleeding or minor procedures in type 1 and responsive type 2 disease, after confirming response with a therapeutic trial",
-      "Give von Willebrand factor-containing concentrate for type 3, severe type 2, major bleeding or major surgery where desmopressin is ineffective or unsuitable",
-      "Add the antifibrinolytic tranexamic acid for mucosal bleeding, epistaxis, dental extraction and menorrhagia",
-      "Control menorrhagia with hormonal measures such as the combined oral contraceptive or a levonorgestrel-releasing intrauterine system alongside haemostatic therapy",
-      "Avoid antiplatelet agents and NSAIDs, and plan peri-procedural haemostatic cover in advance",
+      "Use desmopressin to release endogenous von Willebrand factor for bleeding or minor procedures in type 1 and responsive type 2 disease, only after a desmopressin trial confirms response, since the 2021 guidelines advise against using it without trial results",
+      "Give von Willebrand factor-containing concentrate for type 3, severe type 2, major bleeding or major surgery where desmopressin is ineffective or unsuitable, aiming for both VWF activity and FVIII of 0.50 IU/mL or more for at least 3 days after major surgery",
+      "Offer long-term prophylaxis to patients with severe and frequent bleeding",
+      "Add the antifibrinolytic tranexamic acid for mucosal bleeding, epistaxis, dental extraction and menorrhagia; it can be used alone for minor procedures in type 1 disease with mild bleeding, and after delivery in type 1 disease or low VWF",
+      "Control menorrhagia with hormonal measures such as the combined oral contraceptive or a levonorgestrel-releasing intrauterine system, or with tranexamic acid, in preference to desmopressin; for neuraxial anaesthesia in labour aim for VWF activity of 0.50 to 1.50 IU/mL",
+      "Avoid NSAIDs and unnecessary antiplatelet agents, but give antiplatelet or anticoagulant therapy when cardiovascular disease needs it, and plan peri-procedural haemostatic cover in advance",
       "Provide genetic counselling for autosomal recessive type 3 and family testing, with patient education and a medical-alert record",
       "Manage through a specialist haemophilia or haematology centre with an individualised bleeding-management plan"
     ]
@@ -101,7 +103,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Use desmopressin to release endogenous von Willebrand factor for bleeding or minor procedures in type 1 and responsive type 2 disease, after confirming response with a therapeutic trial"
+          "action": "Targeted management: Use desmopressin to release endogenous von Willebrand factor for bleeding or minor procedures in type 1 and responsive type 2 disease, only after a desmopressin trial confirms response, since the 2021 guidelines advise against using it without trial results"
         },
         {
           "step": "Monitoring & Critical Pitfalls",

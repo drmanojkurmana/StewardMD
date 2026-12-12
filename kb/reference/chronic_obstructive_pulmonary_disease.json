@@ -87,7 +87,9 @@
     "severityClassification": "Spirometric severity of airflow obstruction (GOLD, post-bronchodilator FEV1/FVC <0.7): Mild FEV1 >=80% predicted; Moderate FEV1 50 to <80%; Severe FEV1 30 to <50%; Very severe FEV1 <30% predicted. ATS/ERS alternative uses FEV1/FVC < lower limit of normal with FEV1 Z-scores (borderline zFEV1 > -1.645; mild -1.65 to -2.5; moderate -2.51 to -4; severe < -4.1). The GOLD ABE assessment additionally incorporates respiratory symptom burden (mMRC dyspnea scale or COPD Assessment Test) and annual exacerbation frequency to guide therapy. Multidimensional BODE index (BMI, obstruction, dyspnea, exercise capacity) is used for prognosis. Ventilatory failure is defined as PaCO2 >45 mmHg, classified as acute (with acidemia) or chronic by arterial pH.",
     "references": [
       "Harrison 22e p.2249-2259",
-      "Harrison 22e Chap. 303 (Tables 303-1; Figs. 303-1 to 303-6)"
+      "Harrison 22e Chap. 303 (Tables 303-1; Figs. 303-1 to 303-6)",
+      "GOLD 2025 report",
+      "FDA approvals for COPD: ensifentrine Jun 2024, dupilumab Sep 2024, mepolizumab May 2025"
     ],
     "crossLinks": [],
     "management": [
@@ -98,7 +100,7 @@
       "Long-term oxygen therapy for chronic resting hypoxaemia to improve survival",
       "Structured exacerbation treatment with intensified bronchodilators, systemic corticosteroids, antibiotics when indicated and non-invasive ventilation for hypercapnic respiratory failure",
       "Alpha-1 antitrypsin augmentation for proven deficiency, with lung volume reduction or transplantation considered in selected advanced disease",
-      "Add-on roflumilast or a macrolide such as azithromycin for frequent exacerbators, plus nutritional support for cachexia"
+      "Add-on roflumilast or a macrolide such as azithromycin for frequent exacerbators; for exacerbations despite triple inhaled therapy with blood eosinophils 300 cells/uL or more, a biologic (dupilumab or mepolizumab); ensifentrine for persistent breathlessness despite dual bronchodilators; plus nutritional support for cachexia"
     ]
   },
   "algorithms": [
@@ -482,7 +484,7 @@
               "text": "Frequent exacerbations, eosinophilic phenotype"
             },
             {
-              "text": "Eosinophil cutoff not stated in sources opened"
+              "text": "Blood eosinophils 300 cells/uL or more favour adding ICS; under 100 cells/uL ICS adds little and raises pneumonia risk"
             }
           ],
           "cite": "c2"

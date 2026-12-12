@@ -76,14 +76,16 @@
     ],
     "severityClassification": "Ann Arbor Staging System: Stage I = single lymph node region or lymphoid structure (e.g., spleen, thymus, Waldeyer's ring); Stage II = two or more node regions on the same side of the diaphragm (mediastinum counts as one site; bilaterally involved hilar nodes constitute stage II); Stage III = node regions/lymphoid structures on both sides of the diaphragm (III1 limited to spleen, splenic hilar, celiac, or portal nodes; III2 adds paraaortic, iliac, or mesenteric nodes); Stage IV = extranodal involvement beyond 'E', more than one extranodal deposit at any location, or any liver/bone marrow involvement. Suffix A = no symptoms; B = unexplained weight loss >10% over 6 months, persistent/recurrent fever >38°C in the previous month, or recurrent drenching night sweats in the previous month; E = localized solitary extralymphatic involvement (excluding liver and bone marrow). Patients are further grouped clinically as early-stage (I/II) versus advanced-stage (III/IV), with early-stage subclassified favorable vs unfavorable and advanced-stage risk-scored by the International Prognostic Score (p.869).",
     "references": [
-      "Harrison 22e p.868-871"
+      "Harrison 22e p.868-871",
+      "S1826, Herrera et al, NEJM 2024",
+      "HD21, Borchmann et al, Lancet 2024"
     ],
     "crossLinks": [
       "non_hodgkin_lymphoma"
     ],
     "management": [
-      "Deliver stage-adapted combination chemotherapy such as ABVD, adding involved-site radiotherapy in early-stage disease",
-      "Use PET-adapted response assessment to guide de-escalation or intensification, such as escalated BEACOPP in advanced disease",
+      "Deliver stage-adapted therapy: abbreviated ABVD or AVD with or without involved-site radiotherapy in early-stage disease; nivolumab-AVD for advanced stage (preferred over BV-AVD and ABVD), or PET-guided BrECADD in fit adults under 60 where the European approach is used",
+      "Use interim PET to guide de-escalation (drop bleomycin, shorten therapy, omit radiotherapy) or intensification; BrECADD has replaced escalated BEACOPP as the intensive option",
       "Treat relapsed or refractory disease with brentuximab vedotin, the anti-CD30 antibody-drug conjugate, and PD-1 checkpoint inhibitors, consolidated with autologous stem-cell transplantation",
       "Provide supportive care with antiemetics, infection and growth-factor support, and fertility-preservation counselling before gonadotoxic therapy",
       "Monitor for and manage treatment toxicities, including bleomycin pulmonary injury, anthracycline cardiotoxicity and secondary malignancy",
@@ -114,7 +116,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Deliver stage-adapted combination chemotherapy such as ABVD, adding involved-site radiotherapy in early-stage disease"
+          "action": "Targeted management: Deliver stage-adapted therapy: abbreviated ABVD or AVD with or without involved-site radiotherapy in early-stage disease; nivolumab-AVD for advanced stage (preferred over BV-AVD and ABVD), or PET-guided BrECADD in fit adults under 60 where the European approach is used"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -156,7 +158,7 @@
         ],
         [
           "Management Strategy",
-          "Deliver stage-adapted combination chemotherapy such as ABVD, adding involved-site radiotherapy in early-stage disease",
+          "Deliver stage-adapted therapy: abbreviated ABVD or AVD with or without involved-site radiotherapy in early-stage disease; nivolumab-AVD for advanced stage (preferred over BV-AVD and ABVD), or PET-guided BrECADD in fit adults under 60 where the European approach is used",
           "Core treatment modality"
         ],
         [
@@ -419,7 +421,7 @@
               "text": "Advanced stage III to IV"
             },
             {
-              "text": "{{hy:Nivolumab-AVD poised to become standard}}"
+              "text": "{{hy:Nivolumab-AVD now preferred: better PFS than BV-AVD (S1826)}}"
             }
           ],
           "cite": "c2"
@@ -437,13 +439,13 @@
           "cite": "c2"
         },
         {
-          "parameter": "Escalated BEACOPP",
+          "parameter": "BrECADD (replaces escalated BEACOPP)",
           "cells": [
             {
               "text": "Advanced or PET-positive disease"
             },
             {
-              "text": "More toxicity; no survival gain over standard in some studies"
+              "text": "PET-guided, 4 to 6 cycles; better PFS and less toxicity than eBEACOPP (HD21)"
             }
           ],
           "cite": "c1"
@@ -728,7 +730,7 @@
         {
           "id": "n8",
           "type": "action",
-          "text": "Advanced: score IPS, start nivolumab-AVD, BV-AVD or ABVD",
+          "text": "Advanced: score IPS, start nivolumab-AVD (preferred), BrECADD, BV-AVD or ABVD",
           "cite": "c2"
         },
         {

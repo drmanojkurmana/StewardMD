@@ -83,7 +83,7 @@
     if (r && a >= 0 && r[a] && clip(r[a], LIM.r) !== clip(exp, LIM.r) && clip(exp, LIM.exp).indexOf(clip(r[a], LIM.r)) < 0) out.push({ k: "r", text: "Why " + letter(a) + " is right: " + clip(r[a], LIM.r) });
     if (kp) out.push({ k: "kp", text: "Exam pearl: " + clip(kp, LIM.kp) });
     if (r) r.forEach(function (x, i) { if (x && i !== a && i !== chosen) out.push({ k: "r", text: "About " + letter(i) + ": " + clip(x, LIM.r) }); });
-    (sents || []).slice(0, LIM.sents).forEach(function (s) { var t = clip(sentText(s), LIM.sent); if (t) out.push({ k: "src", text: "Source: " + t }); });
+    (sents || []).slice(0, LIM.sents).forEach(function (s) { var t = clip(sentText(s), LIM.sent); if (t) out.push({ k: "src", text: "Reference: " + t }); });
     return out;
   }
   /* groundingText(item, chosen, sents) -> the exact text the model sees and the check reads (capped at LIM.total). */

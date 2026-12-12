@@ -58,11 +58,12 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "WHO/NTEP guidelines"
+      "WHO/NTEP guidelines",
+      "WHO consolidated guidelines on tuberculosis, Module 1: prevention, TB preventive treatment, 2nd edition (2024): 6H, 9H, 3HP, 1HP, 3HR, 4R and 6Lfx"
     ],
     "crossLinks": [],
     "management": [
-      "Give TB preventive treatment using a rifamycin-based short-course regimen (rifampicin or rifapentine with isoniazid) or isoniazid monotherapy to reduce progression to active disease",
+      "Give TB preventive treatment using a rifamycin-based short-course regimen (3 months of weekly rifapentine with isoniazid, 1 month of daily rifapentine with isoniazid, 3 months of daily rifampicin with isoniazid, or 4 months of daily rifampicin) or 6 to 9 months of isoniazid, and 6 months of levofloxacin for contacts of MDR or rifampicin-resistant TB to reduce progression to active disease",
       "Exclude active tuberculosis by symptom screening and chest radiography before starting preventive treatment",
       "Test for and treat HIV, and assess other reactivation risks such as anti-TNF therapy, transplantation, silicosis, and diabetes that heighten the need for preventive treatment",
       "Monitor adherence and watch for drug-induced hepatotoxicity during the treatment course, with liver-function checks in those at risk",
@@ -100,7 +101,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Give TB preventive treatment using a rifamycin-based short-course regimen (rifampicin or rifapentine with isoniazid) or isoniazid monotherapy to reduce progression to active disease"
+          "action": "Targeted management: Give TB preventive treatment using a rifamycin-based short-course regimen (3 months of weekly rifapentine with isoniazid, 1 month of daily rifapentine with isoniazid, 3 months of daily rifampicin with isoniazid, or 4 months of daily rifampicin) or 6 to 9 months of isoniazid, and 6 months of levofloxacin for contacts of MDR or rifampicin-resistant TB to reduce progression to active disease"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -142,7 +143,7 @@
         ],
         [
           "Management Strategy",
-          "Give TB preventive treatment using a rifamycin-based short-course regimen (rifampicin or rifapentine with isoniazid) or isoniazid",
+          "Short rifamycin-based TB preventive treatment, or isoniazid; levofloxacin for MDR contacts",
           "Core treatment modality"
         ],
         [
@@ -279,7 +280,7 @@
           "parameter": "Rifamycin-based short-course regimen",
           "cells": [
             {
-              "text": "Rifampicin or rifapentine with isoniazid; or isoniazid monotherapy"
+              "text": "3HP, 1HP, 3HR or 4R; or 6 to 9 months isoniazid; 6 months levofloxacin for MDR-TB contacts"
             }
           ],
           "cite": "c1"

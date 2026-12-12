@@ -174,7 +174,7 @@
     (items || []).forEach(function (it) { if (!out && it && String(it.id) === String(iid)) out = it; });
     return out;
   }
-  /* srcOf(it) -> "Source: <prov> [· ver] [· via]" or "". Shown only when a version-ish field exists
+  /* srcOf(it) -> "Reference: <prov> [· ver] [· via]" or "". Shown only when a version-ish field exists
      (links ver/via or references); a bare prov alone stays unshown, as before. */
   function srcOf(it) {
     var prov = it && it.prov, x = (it && it.x) || {};
@@ -185,7 +185,7 @@
     var via = isStr(L.via) ? String(L.via).trim() : "";
     var refs = asList(x.refs).length + asList(x.references).length;
     if (!ver && !via && !refs) return "";
-    return "Source: " + label + (ver ? " · " + ver : "") + (via ? " · " + via : "");
+    return "Reference: " + label + (ver ? " · " + ver : "") + (via ? " · " + via : "");
   }
 
   /* body(it, o): the new explanation body. o { why (prep.js whyHtml), pearl (text), rs, chosen, md, inl }.
