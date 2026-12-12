@@ -13,7 +13,10 @@
  *                 as a request the other doctor accepts first (verified doctors only, no push and no
  *                 list entry until accepted), and filled in automatically by every referral, handover
  *                 and case room between two doctors. A contact is addressed by an opaque id, never the
- *                 colleague's uid, and no colleague's registration number is ever returned.
+ *                 colleague's uid, and no colleague's registration number is ever returned. A
+ *                 doctor can block a colleague (kx_blocks: contacts and pending requests are deleted,
+ *                 and no request, message, case invite or push from them gets through again) and
+ *                 report one (kx_reports, owner only).
  *
  * Rules, all enforced here rather than trusted from the client:
  *   - Every caller is a Firebase-verified account; sending anything with patient data needs BOTH
@@ -42,7 +45,7 @@ export const LIMITS = {
   unitInvestigations: 30, unitContacts: 10, histKeys: 80, histValue: 600, histEntries: 40, reviews: 600
 };
 export const TTL = { referral: 31 * 864e5, handover: 3 * 864e5, caseIdle: 90 * 864e5, hist: 400 * 864e5 };
-export const RATE = { contactAdd: [30, 3600], send: [30, 3600], caseCreate: [10, 3600], caseInvite: [30, 3600], casePost: [60, 3600], histAdd: [120, 3600], publish: [20, 3600] };
+export const RATE = { contactAdd: [30, 3600], contactBlock: [30, 3600], contactReport: [10, 3600], send: [30, 3600], caseCreate: [10, 3600], caseInvite: [30, 3600], casePost: [60, 3600], histAdd: [120, 3600], publish: [20, 3600] };
 const KINDS = ["referral", "handover"];
 const URGENCY = ["Routine", "Soon (within 2 weeks)", "Urgent (within 24 hours)", "Emergency (now)"];
 const MSG_STATUS = { referral: ["seen", "accepted", "declined", "withdrawn"], handover: ["seen", "acknowledged", "withdrawn"] };
@@ -129,6 +132,31 @@ async function limited(ctx, bucket) {
   const r = await d.hitLimit(bucket, ctx.uid, RATE[bucket][0], RATE[bucket][1]);
   return !!(r && r.ok === false);
 }
+
+/* Block state: kx_blocks/<blocker>__<hash>, the hash keyed by (blocker, blocked) like a contact id,
+ * so either side can be checked with one get and the blocked doctor's uid is never returned. */
+export async function blockId(me, other) {
+  return hex(await crypto.subtle.digest("SHA-256", enc.encode("kx-block\n" + me + "\n" + other))).slice(0, 24);
+}
+async function blockDocPath(me, other) { return "kx_blocks/" + safeDocPart(me) + "__" + await blockId(me, other); }
+/** True when either doctor has blocked the other. */
+async function blockedEither(ctx, a, b) {
+  if (!a || !b || a === b) return false;
+  const d = ctx.deps;
+  const [ab, ba] = await Promise.all([d.fsGet(await blockDocPath(a, b)), d.fsGet(await blockDocPath(b, a))]);
+  return !!((ab && ab.fields && ab.fields.buid) || (ba && ba.fields && ba.fields.buid));
+}
+/** Every uid in a block with the caller, either way round: what lists and pushes must hide. */
+async function blockedSet(ctx) {
+  const d = ctx.deps, out = new Set();
+  const [mine, theirs] = await Promise.all([
+    d.fsQuery("kx_blocks", { where: { field: "uid", value: ctx.uid }, limit: 300 }),
+    d.fsQuery("kx_blocks", { where: { field: "buid", value: ctx.uid }, limit: 300 })
+  ]);
+  mine.forEach((r) => { if (r.fields && r.fields.buid) out.add(r.fields.buid); });
+  theirs.forEach((r) => { if (r.fields && r.fields.uid) out.add(r.fields.uid); });
+  return out;
+}
 /** { smdId } or { email } -> { uid } of a verified doctor, or an error code. */
 async function resolveColleague(ctx, to) {
   const d = ctx.deps; to = to || {};
@@ -137,6 +165,7 @@ async function resolveColleague(ctx, to) {
     if (!c || !c.fields || !c.fields.cuid) return { error: "recipient_not_found" };
     const cc = (await d.getClaims(c.fields.cuid)) || {};
     if (cc.verified !== true) return { error: "recipient_not_verified" };
+    if (await blockedEither(ctx, ctx.uid, c.fields.cuid)) return { error: "blocked" };
     return { uid: c.fields.cuid, label: c.fields.label || "", name: cleanText(cc.name || c.fields.name || "", 80), specialty: cleanText(cc.specialty || cc.speciality || c.fields.specialty || "", 80) };
   }
   const ident = to.smdId ? { smdId: String(to.smdId).slice(0, 20) } : to.email ? { email: String(to.email).slice(0, 120) } : null;
@@ -146,6 +175,7 @@ async function resolveColleague(ctx, to) {
   if (uid === ctx.uid) return { error: "cannot_send_to_self" };
   const c = (await d.getClaims(uid)) || {};
   if (c.verified !== true) return { error: "recipient_not_verified" };
+  if (await blockedEither(ctx, ctx.uid, uid)) return { error: "blocked" };
   return { uid, label: ident.smdId ? String(ident.smdId).toUpperCase() : cleanText(ident.email, 120).toLowerCase(), name: cleanText(c.name || "", 80), specialty: specialtyOf(c) };
 }
 function push(ctx, uid, kind, data) {
@@ -183,7 +213,7 @@ export async function msgSend(ctx, body) {
   const v = validateMessage(body); if (v.error) return bad(v.error);
   // Rate-limited BEFORE the lookup, so failed lookups count too: nobody can probe the directory for free.
   if (await limited(ctx, "send")) return R(429, { error: "rate_limited" });
-  const to = await resolveColleague(ctx, body.to); if (to.error) return R(to.error === "recipient_not_found" ? 404 : 400, { error: to.error });
+  const to = await resolveColleague(ctx, body.to); if (to.error) return R(to.error === "recipient_not_found" ? 404 : to.error === "blocked" ? 403 : 400, { error: to.error });
   const d = ctx.deps, id = newId(18), now = ctx.now;
   const doc = {
     kind: body.kind, fromUid: ctx.uid, toUid: to.uid, fromName: senderName(ctx.claims),
@@ -203,8 +233,8 @@ function msgMeta(id, f, me) {
 }
 export async function msgList(ctx) {
   const d = ctx.deps, now = ctx.now;
-  const [inb, outb] = await Promise.all([d.fsQuery("kx_msgs", { where: { field: "toUid", value: ctx.uid }, limit: 200 }), d.fsQuery("kx_msgs", { where: { field: "fromUid", value: ctx.uid }, limit: 200 })]);
-  const live = (rows) => rows.filter((r) => r.fields && r.fields.expiresAt > now && r.fields.status !== "withdrawn")
+  const [inb, outb, hidden] = await Promise.all([d.fsQuery("kx_msgs", { where: { field: "toUid", value: ctx.uid }, limit: 200 }), d.fsQuery("kx_msgs", { where: { field: "fromUid", value: ctx.uid }, limit: 200 }), blockedSet(ctx)]);
+  const live = (rows) => rows.filter((r) => r.fields && r.fields.expiresAt > now && r.fields.status !== "withdrawn" && !hidden.has(r.fields.fromUid) && !hidden.has(r.fields.toUid))
     .map((r) => msgMeta(r.id, r.fields, ctx.uid)).sort((a, b) => b.createdAt - a.createdAt);
   const expired = inb.concat(outb).filter((r) => r.fields && r.fields.expiresAt <= now).map((r) => d.wDelete("kx_msgs/" + r.id));
   if (expired.length) { const p = d.fsCommit(expired.slice(0, 100)).catch(() => {}); if (ctx.waitUntil) ctx.waitUntil(p); }
@@ -216,6 +246,7 @@ async function loadMsg(ctx, id) {
   if (!doc || !doc.fields) return null;
   const f = doc.fields;
   if (f.fromUid !== ctx.uid && f.toUid !== ctx.uid) return null;   // not a party: indistinguishable from absent
+  if (await blockedEither(ctx, f.fromUid, f.toUid)) return null;   // a block hides the thread both ways
   if (f.expiresAt <= ctx.now) return null;
   return { id, f, updateTime: doc.updateTime };
 }
@@ -290,12 +321,13 @@ export async function caseCreate(ctx, body) {
 }
 export async function caseList(ctx) {
   const d = ctx.deps, mems = (await d.fsQuery("kx_case_mem", { where: { field: "uid", value: ctx.uid }, limit: 200 })).filter((m) => m.fields && m.fields.caseId);
+  const hidden = await blockedSet(ctx);
   // fsBatchGet returns a Map keyed by document path (null when absent).
   const docs = mems.length ? await d.fsBatchGet(mems.map((m) => "kx_cases/" + safeDocPart(m.fields.caseId))) : new Map();
   const out = [];
   for (const m of mems) {
     const id = safeDocPart(m.fields.caseId), c = docs.get("kx_cases/" + id);
-    if (!c || !c.fields || c.fields.expiresAt <= ctx.now) continue;
+    if (!c || !c.fields || c.fields.expiresAt <= ctx.now || hidden.has(c.fields.ownerUid)) continue;
     const box = await unseal(ctx.env, c.fields.box);
     // fresh: never opened, or a colleague wrote since you last opened it.
     const fresh = !m.fields.readAt || (c.fields.updatedAt > m.fields.readAt && c.fields.lastUid !== ctx.uid);
@@ -306,14 +338,15 @@ export async function caseList(ctx) {
 }
 export async function caseRead(ctx, body) {
   const c = await caseFor(ctx, body && body.id); if (!c) return R(404, { error: "not_found" });
-  const d = ctx.deps;
+  if (await blockedEither(ctx, ctx.uid, c.f.ownerUid)) return R(404, { error: "not_found" });
+  const d = ctx.deps, hidden = await blockedSet(ctx);
   const [posts, mems] = await Promise.all([d.fsQuery("kx_case_posts", { where: { field: "caseId", value: c.id }, limit: LIMITS.casePosts }), d.fsQuery("kx_case_mem", { where: { field: "caseId", value: c.id }, limit: 50 })]);
   const memPath = "kx_case_mem/" + c.id + "__" + safeDocPart(ctx.uid);
   const p0 = d.fsCommit([d.wUpdate(memPath, { readAt: ctx.now }, { exists: true })]).catch(() => {}); if (ctx.waitUntil) ctx.waitUntil(p0); else await p0;
   const list = [];
-  for (const p of posts) { const box = await unseal(ctx.env, p.fields.box); list.push({ by: p.fields.authorName, mine: p.fields.authorUid === ctx.uid, at: p.fields.createdAt, text: (box && box.text) || "" }); }
+  for (const p of posts) { if (hidden.has(p.fields.authorUid)) continue; const box = await unseal(ctx.env, p.fields.box); list.push({ by: p.fields.authorName, mine: p.fields.authorUid === ctx.uid, at: p.fields.createdAt, text: (box && box.text) || "" }); }
   return R(200, { case: Object.assign({ id: c.id, ownerName: c.f.ownerName, kitId: c.f.kitId, status: c.f.status, role: c.role, createdAt: c.f.createdAt }, await unseal(ctx.env, c.f.box)),
-    members: mems.map((m) => ({ name: m.fields.name || "", role: m.fields.role })), posts: list.sort((a, b) => a.at - b.at) });
+    members: mems.filter((m) => !hidden.has(m.fields.uid)).map((m) => ({ name: m.fields.name || "", role: m.fields.role })), posts: list.sort((a, b) => a.at - b.at) });
 }
 export async function casePost(ctx, body) {
   const c = await caseFor(ctx, body && body.id); if (!c) return R(404, { error: "not_found" });
@@ -330,7 +363,10 @@ export async function casePost(ctx, body) {
     ]);
   } catch (e) { if (e && e.code === "precondition") return R(409, { error: "changed_retry" }); throw e; }
   const mems = await d.fsQuery("kx_case_mem", { where: { field: "caseId", value: c.id }, limit: 50 });
-  mems.map((m) => m.fields && m.fields.uid).filter((u) => u && u !== ctx.uid).forEach((u) => push(ctx, u, "casePost", { caseId: c.id }));
+  for (const m of mems) {
+    const u = m.fields && m.fields.uid;
+    if (u && u !== ctx.uid && !(await blockedEither(ctx, ctx.uid, u))) push(ctx, u, "casePost", { caseId: c.id });
+  }
   return R(200, { ok: true });
 }
 export async function caseInvite(ctx, body) {
@@ -366,6 +402,7 @@ async function contactPaths(me, other) {
 /** Upserts both directions of a link between the caller and a resolved colleague `to`. Merge writes
  * without a precondition: a second referral only refreshes the name and lastAt. */
 async function linkWrites(ctx, to, via) {
+  if (await blockedEither(ctx, ctx.uid, to.uid)) return [];
   const d = ctx.deps, me = ctx.uid, now = ctx.now, c = ctx.claims || {};
   const mine = contactDoc(me, to.uid, to.name, to.specialty, to.label, now, via || "sent", "accepted");
   const theirs = contactDoc(to.uid, me, senderName(c), specialtyOf(c), "", now, via === "added" ? "added_you" : "received", "accepted");
@@ -380,15 +417,15 @@ function contactView(r) {
   return { id: String(r.id).split("__").pop(), name: r.fields.name || "", specialty: r.fields.specialty || "", label: r.fields.label || "", via: r.fields.via || "", lastAt: r.fields.lastAt || 0, verified: r.fields.verified !== false };
 }
 export async function contactList(ctx) {
-  const rows = await ctx.deps.fsQuery("kx_contacts", { where: { field: "uid", value: ctx.uid }, limit: 300 });
+  const [rows, hidden] = await Promise.all([ctx.deps.fsQuery("kx_contacts", { where: { field: "uid", value: ctx.uid }, limit: 300 }), blockedSet(ctx)]);
   // Pending requests are not contacts yet: they appear only in contact/requests.
-  const out = rows.filter((r) => r.fields && r.fields.cuid && r.fields.status !== "pending_in" && r.fields.status !== "pending_out").map(contactView);
+  const out = rows.filter((r) => r.fields && r.fields.cuid && !hidden.has(r.fields.cuid) && r.fields.status !== "pending_in" && r.fields.status !== "pending_out").map(contactView);
   return R(200, { contacts: out.sort((a, b) => b.lastAt - a.lastAt) });
 }
 /** Requests waiting on the caller (pending_in) and requests the caller sent (pending_out). */
 export async function contactRequests(ctx) {
-  const rows = await ctx.deps.fsQuery("kx_contacts", { where: { field: "uid", value: ctx.uid }, limit: 300 });
-  const pick = (st) => rows.filter((r) => r.fields && r.fields.cuid && r.fields.status === st).map(contactView).sort((a, b) => b.lastAt - a.lastAt);
+  const [rows, hidden] = await Promise.all([ctx.deps.fsQuery("kx_contacts", { where: { field: "uid", value: ctx.uid }, limit: 300 }), blockedSet(ctx)]);
+  const pick = (st) => rows.filter((r) => r.fields && r.fields.cuid && !hidden.has(r.fields.cuid) && r.fields.status === st).map(contactView).sort((a, b) => b.lastAt - a.lastAt);
   return R(200, { requests: pick("pending_in"), outgoing: pick("pending_out") });
 }
 /** Add a colleague by StewardMD ID or email. BOTH doctors must be registration-verified (the caller is
@@ -406,6 +443,7 @@ export async function contactAdd(ctx, body) {
   if (uid === ctx.uid) return bad("cannot_send_to_self");
   const c = (await d.getClaims(uid)) || {};
   if (c.verified !== true) return bad("recipient_not_verified");
+  if (await blockedEither(ctx, ctx.uid, uid)) return R(403, { error: "blocked" });
   const to = { uid, name: cleanText(c.name || "", 80), specialty: specialtyOf(c), label: ident.smdId ? String(ident.smdId).toUpperCase() : cleanText(ident.email, 120).toLowerCase() };
   const [pa, pb] = await contactPaths(ctx.uid, uid);
   const [ea, eb] = await Promise.all([d.fsGet(pa), d.fsGet(pb)]);
@@ -434,6 +472,10 @@ export async function contactAccept(ctx, body) {
   const d = ctx.deps, pa = "kx_contacts/" + safeDocPart(ctx.uid) + "__" + id, cur = await d.fsGet(pa);
   if (!cur || !cur.fields || !cur.fields.cuid || cur.fields.status !== "pending_in") return R(404, { error: "not_found" });
   const other = cur.fields.cuid, pb = await contactId(other, ctx.uid);
+  if (await blockedEither(ctx, ctx.uid, other)) {
+    await d.fsCommit([d.wDelete(pa), d.wDelete("kx_contacts/" + safeDocPart(other) + "__" + pb)]).catch(() => {});
+    return R(403, { error: "blocked" });
+  }
   const pbPath = "kx_contacts/" + safeDocPart(other) + "__" + pb, theirs = await d.fsGet(pbPath);
   const writes = [d.wUpdate(pa, { status: "accepted", lastAt: ctx.now })];
   writes.push(theirs && theirs.fields && theirs.fields.cuid ? d.wUpdate(pbPath, { status: "accepted", lastAt: ctx.now })
@@ -455,6 +497,89 @@ export async function contactRemove(ctx, body) {
   const id = safeDocPart(body && body.id); if (!id) return bad("bad_id");
   const d = ctx.deps; await d.fsCommit([d.wDelete("kx_contacts/" + safeDocPart(ctx.uid) + "__" + id)]);
   return R(200, { ok: true });
+}
+
+/** Who a block or report names: a contact id the caller holds, an existing block's contact id, or a
+ * StewardMD ID / sign-in email resolved through the directory. No verified check on the target: a
+ * doctor must be able to block and report an account that is not verified. */
+async function resolveBlockTarget(ctx, b) {
+  const d = ctx.deps;
+  if (b && b.id) {
+    const id = safeDocPart(b.id); if (!id) return { error: "bad_id", status: 400 };
+    const c = await d.fsGet("kx_contacts/" + safeDocPart(ctx.uid) + "__" + id);
+    if (c && c.fields && c.fields.cuid) return { uid: c.fields.cuid, name: c.fields.name || "", specialty: c.fields.specialty || "" };
+    const mine = await d.fsQuery("kx_blocks", { where: { field: "uid", value: ctx.uid }, limit: 300 });
+    const hit = mine.filter((r) => r.fields && r.fields.cid === id)[0];
+    if (hit) return { uid: hit.fields.buid, name: hit.fields.name || "", specialty: hit.fields.specialty || "", alreadyBlocked: true };
+    return { error: "recipient_not_found", status: 404 };
+  }
+  const t = (b && b.to) || {};
+  const ident = t.smdId ? { smdId: String(t.smdId).slice(0, 20) } : t.email ? { email: String(t.email).slice(0, 120) } : null;
+  if (!ident) return { error: "recipient_required", status: 400 };
+  const uid = await d.resolveUid(ident);
+  if (!uid) return { error: "recipient_not_found", status: 404 };
+  const c = (await d.getClaims(uid)) || {};
+  return { uid, name: cleanText(c.name || "", 80), specialty: specialtyOf(c) };
+}
+
+/** Block a colleague: their contact (accepted or pending) goes on both sides, no request, referral,
+ * handover, case invite or push from them reaches the caller again, and every list hides them. The
+ * response carries only the caller's own contact id for them, never their uid. Rate-limited first. */
+export async function contactBlock(ctx, body) {
+  if (!verifiedDoctor(ctx.claims)) return R(403, { error: "verify_required" });
+  if (await limited(ctx, "contactBlock")) return R(429, { error: "rate_limited" });
+  const to = await resolveBlockTarget(ctx, body || {});
+  if (to.error) return R(to.status, { error: to.error });
+  if (to.uid === ctx.uid) return bad("cannot_block_self");
+  const d = ctx.deps, cid = await contactId(ctx.uid, to.uid);
+  const [pa, pb] = await contactPaths(ctx.uid, to.uid);
+  await d.fsCommit([
+    d.wUpdate(await blockDocPath(ctx.uid, to.uid), { uid: ctx.uid, buid: to.uid, cid, name: cleanText(to.name || "", 80), specialty: cleanText(to.specialty || "", 80), at: ctx.now }),
+    d.wDelete(pa), d.wDelete(pb)
+  ]);
+  return R(200, { ok: true, id: cid });
+}
+
+/** Lift a block. The contact is not restored: either doctor adds the other again as a fresh request. */
+export async function contactUnblock(ctx, body) {
+  if (!verifiedDoctor(ctx.claims)) return R(403, { error: "verify_required" });
+  if (await limited(ctx, "contactBlock")) return R(429, { error: "rate_limited" });
+  const to = await resolveBlockTarget(ctx, body || {});
+  if (to.error) return R(to.status, { error: to.error });
+  if (to.uid === ctx.uid) return bad("cannot_block_self");
+  const d = ctx.deps, path = await blockDocPath(ctx.uid, to.uid), cur = await d.fsGet(path);
+  if (!cur || !cur.fields || !cur.fields.buid) return R(404, { error: "not_found" });
+  await d.fsCommit([d.wDelete(path)]);
+  return R(200, { ok: true });
+}
+
+/** Report a colleague for owner review: stored in kx_reports, read only through reportsAll (owner). */
+export async function contactReport(ctx, body) {
+  if (!verifiedDoctor(ctx.claims)) return R(403, { error: "verify_required" });
+  const b = body || {}, reason = cleanText(b.reason, 500);
+  if (!reason) return bad("reason_required");
+  if (await limited(ctx, "contactReport")) return R(429, { error: "rate_limited" });
+  const to = await resolveBlockTarget(ctx, b);
+  if (to.error) return R(to.status, { error: to.error });
+  if (to.uid === ctx.uid) return bad("cannot_report_self");
+  const d = ctx.deps, id = newId(18);
+  await d.fsCommit([d.wCreate("kx_reports/" + id, {
+    reporterUid: ctx.uid, reporterName: senderName(ctx.claims), reportedUid: to.uid,
+    reportedName: cleanText(to.name || "", 80), reportedSpecialty: cleanText(to.specialty || "", 80),
+    reason, at: ctx.now
+  })]);
+  return R(200, { ok: true, id });
+}
+
+/** Owner only (the router checks): every colleague report, newest first, for the admin console. */
+export async function reportsAll(ctx) {
+  const rows = await ctx.deps.fsQuery("kx_reports", { limit: 500 });
+  const reports = rows.map((r) => ({
+    id: r.id, reporterName: r.fields.reporterName || "", reporterUid: r.fields.reporterUid || "",
+    reportedName: r.fields.reportedName || "", reportedUid: r.fields.reportedUid || "",
+    reportedSpecialty: r.fields.reportedSpecialty || "", reason: r.fields.reason || "", at: r.fields.at || 0
+  })).sort((a, b) => b.at - a.at);
+  return R(200, { reports });
 }
 
 /* ------------------------------------------------------------------ B7: unit versions of a kit */
@@ -589,5 +714,6 @@ export const ROUTES = {
   "POST hist/add": histAdd, "POST hist/read": histRead, "POST hist/forget": histForget,
   "POST reviews": reviewsPut,
   "GET contact/list": contactList, "POST contact/add": contactAdd, "POST contact/remove": contactRemove,
-  "GET contact/requests": contactRequests, "POST contact/accept": contactAccept, "POST contact/decline": contactDecline
+  "GET contact/requests": contactRequests, "POST contact/accept": contactAccept, "POST contact/decline": contactDecline,
+  "POST contact/block": contactBlock, "POST contact/unblock": contactUnblock, "POST contact/report": contactReport
 };
