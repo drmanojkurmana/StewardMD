@@ -29,7 +29,8 @@
   };
 
   var matrixMemo = {};
-  function clearMemo() { matrixMemo = {}; }
+  var titleMemo = {};
+  function clearMemo() { matrixMemo = {}; titleMemo = {}; }
   try {
     if (root.document && root.document.addEventListener) {
       root.document.addEventListener("smd:abg-ready", clearMemo);
@@ -48,15 +49,76 @@
     return true;
   }
 
-  function findCoverageRow(drugIdOrAgent) {
+  var HARD_BUGS = {
+    mrsa: 1,
+    esbl: 1,
+    cre: 1,
+    escappm: 1,
+    pseud: 1,
+    acineto: 1,
+    efaecium: 1,
+    steno: 1
+  };
+
+  function findCoverageEntry(drugIdOrAgent) {
     var safety = S();
     var data = ABGData();
     var rows = data.COVERAGE || [];
     var agentName = safety.getAgent(drugIdOrAgent) || drugIdOrAgent;
     for (var i = 0; i < rows.length; i++) {
-      if (rows[i].agent === agentName) return rows[i];
+      if (rows[i].agent === agentName) return { row: rows[i], index: i };
     }
-    return null;
+    return { row: null, index: -1 };
+  }
+
+  function findCoverageRow(drugIdOrAgent) {
+    return findCoverageEntry(drugIdOrAgent).row;
+  }
+
+  /* Fixed breadth title ladder per drug (independent of battle efficacy). */
+  function titleFor(drugIdOrAgent) {
+    var safety = S();
+    var meta = safety.getMeta(drugIdOrAgent);
+    var drugId = meta ? meta.id : drugIdOrAgent;
+    if (drugId && titleMemo[drugId]) return titleMemo[drugId];
+
+    var entry = findCoverageEntry(drugId || drugIdOrAgent);
+    var row = entry.row;
+    var rowIndex = entry.index;
+    var score = 0;
+    var hasCre = false;
+
+    if (row && row.cov) {
+      for (var k in row.cov) {
+        if (!row.cov.hasOwnProperty(k)) continue;
+        var v = row.cov[k];
+        var base = v === 2 ? 1 : v === 1 ? 0.5 : 0;
+        score += HARD_BUGS[k] ? base * 2 : base;
+      }
+      hasCre = row.cov.cre === 1 || row.cov.cre === 2;
+    }
+
+    var aw = safety.getAware(drugId) || (meta && meta.aware) || "W";
+    var rank = "Squire";
+    if (aw === "R" && hasCre) rank = "Emperor";
+    else if (score >= 12) rank = "King";
+    else if (score >= 9) rank = "Prince";
+    else if (score >= 7) rank = "Duke";
+    else if (score >= 5) rank = "Knight";
+    else if (score >= 3.5) rank = "Soldier";
+
+    var isFemale = rowIndex >= 0 && (rowIndex % 2 === 1);
+    var word = rank;
+    if (isFemale) {
+      if (rank === "Emperor") word = "Empress";
+      else if (rank === "King") word = "Queen";
+      else if (rank === "Prince") word = "Princess";
+      else if (rank === "Duke") word = "Duchess";
+    }
+    var img = "media/bugcompass/warriors/" + rank.toLowerCase() + "-" + (isFemale ? "f" : "m") + ".webp";
+    var res = { rank: rank, word: word, img: img };
+    if (drugId && row) titleMemo[drugId] = res;
+    return res;
   }
 
   function getTargetInfo(targetId) {
@@ -785,11 +847,9 @@
     for (var m = 0; m < normTargets.length; m++) if (normTargets[m].must) mustTargetsCount++;
     var allMustExpected = (mustTargetsCount > 0 && mustExpected === mustTargetsCount) || (mustTargetsCount === 0 && allExpected === normTargets.length);
 
-    var title = "Recruit";
-    if (firepower >= 0.95 && allMustExpected) title = "King";
-    else if (firepower >= 0.80) title = "General";
-    else if (firepower >= 0.60) title = "Captain";
-    else if (firepower >= 0.35) title = "Soldier";
+    var primaryTitle = drugIds.length ? titleFor(drugIds[0]) : { rank: "Squire", word: "Squire", img: "media/bugcompass/warriors/squire-m.webp" };
+    var title = primaryTitle.word;
+    var titles = drugIds.map(function (id) { return titleFor(id); });
 
     var squadType = null;
     if (drugIds.length > 1) {
@@ -817,6 +877,7 @@
       drugIds: drugIds.slice(),
       name: names.join(" + "),
       title: title,
+      titles: titles,
       firepower: firepower,
       mustExpected: mustExpected,
       mustFailed: mustFailed,
@@ -1001,7 +1062,7 @@
       if (i === 0 && c.allMustExpected && c.maxAware < 3) {
         c.wise = true;
       }
-      if (!c.wise && (c.title === "King" || c.title === "General") && c.maxAware >= 2) {
+      if (!c.wise && c.maxAware >= 2.5) {
         c.royalGuard = true;
       }
       c.rankingExplanation = explainAgainst(c, leader, i);
@@ -1139,6 +1200,7 @@
     battle: battle,
     rank: rank,
     finishThem: finishThem,
+    titleFor: titleFor,
     clearMemo: clearMemo,
     getTargetInfo: getTargetInfo,
     allTargetIds: allTargetIds,
