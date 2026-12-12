@@ -132,7 +132,7 @@ try {
   await shot('abg-india-pooled');
 
   /* ---- Sources: in the redesign (flag smd_abg_pro) it opens from the action row, not a tab ---- */
-  ok(await ev(`[...document.querySelectorAll('#abgOverlay .abg-tab')].map(b=>b.dataset.tab).join(',')==='coverage,resistance,mine'`), 'three tabs: Spectrum, Resistance, My hospital');
+  ok(await ev(`[...document.querySelectorAll('#abgOverlay .abg-tab')].map(b=>b.dataset.tab).join(',')==='coverage,compass,resistance,mine'`), 'four tabs: Spectrum, BugCompass, Resistance, My hospital');
   ok(await ev(`(()=>{const t=[...document.querySelectorAll('#abgOverlay .abg-tab')];return t.every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().height<44)})()`), 'each tab label fits on one line at 390 px');
   ok(await ev(`[...document.querySelectorAll('#abgOverlay .v2-foot .v2-btn')].map(b=>b.textContent).join('|')==='Export CSV|Print or save as PDF|Sources'`), 'Sources sits beside the exports');
   await sleep(2500);   // drug-link decorates asynchronously (5 names here without the no-druglink class)
@@ -265,7 +265,7 @@ try {
   await until('window.ABG_STORE&&ABG_STORE.loaded()', 15000);
   await ev(`ABG.open({tab:'resistance'});1`);
   ok(await until(`!!document.querySelector('#abgOverlay .v2-t')`), 'redesign off: the resistance table renders');
-  ok(await ev(`!document.querySelector('#abgOverlay').classList.contains('abg-pro')&&document.querySelectorAll('#abgOverlay .abg-tab').length===4&&!!document.querySelector('#abgOverlay .abg-tab[data-tab="sources"]')&&!document.querySelector('#abgOverlay .v2-foot [data-tab="sources"]')`), 'redesign off: the previous look, with Sources as a tab');
+  ok(await ev(`!document.querySelector('#abgOverlay').classList.contains('abg-pro')&&document.querySelectorAll('#abgOverlay .abg-tab').length===5&&!!document.querySelector('#abgOverlay .abg-tab[data-tab="compass"]')&&!!document.querySelector('#abgOverlay .abg-tab[data-tab="sources"]')&&!document.querySelector('#abgOverlay .v2-foot [data-tab="sources"]')`), 'redesign off: the previous look, with Sources as a tab');
   await ev(`localStorage.removeItem('smd_abg_pro');ABG.close();1`);
 
   /* ---- kill switch smd_abg_data = 0: decision support uses the built-in national summary ---- */

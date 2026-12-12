@@ -77,6 +77,7 @@ const BOOT = `
       window.__sent.push({url:String(url),method:opts.method||"GET",body:opts.body||null});
       var d={audit:[{action:"budget",detail:"<img src=x onerror=alert(1)>",by:"owner",ts:123456789}],daily:{requests:127,estCostInr:18},doctors:[],items:[],tickets:[],errors:[],config:{minBuild:10,maintenance:{on:false,message:""},flags:{keep:true},banners:[{id:"keep",text:"Keep me"}]}};
       if(opts.method==="POST"&&String(url).endsWith("/config"))d={ok:true,config:JSON.parse(opts.body)};
+      if(String(url)==="/api/kits/reports/all")d={reports:[{reportedName:"Dr <b>Bala</b>",reportedSpecialty:"Cardiology",reporterName:"Dr Asha",reason:"Repeated <img src=x> messages",at:1700000000000}]};
       return Promise.resolve(new Response(JSON.stringify(d),{status:window.__failAdmin&&String(url).indexOf("/api/ai/admin")===0?403:200}));
     }
     if (String(url).indexOf("/api/ota/") !== 0) return realFetch(url, opts);
@@ -142,6 +143,10 @@ try {
   ok(await ev('return document.getElementById("auditList").textContent.indexOf("<img")>=0&&!document.querySelector("#auditList img")'),'activity log renders API records as safe text');
   await ev('document.getElementById("auditFilter").value="no-match";document.getElementById("auditFilter").dispatchEvent(new Event("input"));');
   ok(await ev('return document.getElementById("auditList").textContent.indexOf("No activity matches")>=0'),'activity filter provides an empty state');
+  await ev('document.querySelector("[data-p=colreports]").click();');
+  await sleep(200);
+  ok(await ev('return document.querySelector("#pane-colreports").classList.contains("on")&&document.getElementById("colReportsBox").textContent.indexOf("Dr <b>Bala</b>")>=0&&document.querySelector("#colReportsBox b").textContent.indexOf("Dr <b>Bala</b>")>=0&&!document.querySelector("#colReportsBox img")'),'colleague reports pane loads the owner endpoint and renders names as safe text');
+  ok(await ev('return window.__sent.some(x=>x.url==="/api/kits/reports/all")'),'colleague reports pane calls /api/kits/reports/all');
   await ev('document.querySelector("[data-p=overview]").click();');
   await sleep(200);
   await mkdir('/tmp/stewardmd-admin-dashboard',{recursive:true});
