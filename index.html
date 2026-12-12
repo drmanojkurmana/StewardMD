@@ -3405,22 +3405,22 @@ window.openExternal = function (u) {
         }
       }
     } catch (e) {}
-    function openHospitalByUhid(u) {
+    function openHospitalByUhid(uhid) {
       try {
         if (window.OPDEMR && window.OPDEMR.openProfile) {
-          window.OPDEMR.openProfile({ patientId: u, mrn: u, name: "Patient " + u });
+          window.OPDEMR.openProfile({ patientId: uhid, mrn: uhid, name: "Patient " + uhid });
         } else {
-          say("No patient chart available for " + u);
+          say("No patient chart available for " + uhid);
         }
       } catch (e) {}
     }
-    function openLocalByUhid(C, u) {
+    function openLocalByUhid(C, uhid) {
       if (!C || !C.listPatients || !window.OPDEMR || !window.OPDEMR.openProfile) return false;
       var pts = C.listPatients() || [];
       for (var j = 0; j < pts.length; j++) {
         var p = pts[j] || {};
-        if (same(p.stewardId, u) || same(p.mrn, u) || same(p.id, u)) {
-          window.OPDEMR.openProfile({ source: "local", localStore: C.localStore, patientId: p.id, displayId: p.mrn || p.stewardId || "", name: p.name || ("Patient " + u), age: p.age || "", sex: p.sex || "" });
+        if (same(p.stewardId, uhid) || same(p.mrn, uhid) || same(p.id, uhid)) {
+          window.OPDEMR.openProfile({ source: "local", localStore: C.localStore, patientId: p.id, displayId: p.mrn || p.stewardId || "", name: p.name || ("Patient " + uhid), age: p.age || "", sex: p.sex || "" });
           return true;
         }
       }
