@@ -110,10 +110,36 @@ async function verifyGooglePlay(env, purchase, fetchFn) {
   return { configured: true, valid: valid, expiresAt: expiry ? Date.parse(expiry) : null, source: "google-play", state: state };
 }
 
-// Apple App Store Server API — GET /inApps/v1/subscriptions/{transactionId}.
-// VERIFY (owner completes): sign an ES256 JWT with APPLE_ASC_KEY/KEY_ID/ISSUER (bundle APPLE_BUNDLE_ID), call
-// https://api.storekit.itunes.apple.com/inApps/v1/subscriptions/{transactionId} (sandbox host for test), decode
-// the JWS signedTransactionInfo -> expiresDate + status. Return { configured:true, valid, expiresAt, source:"app-store" }.
+// Consumables in StewardMD: MaiK Token packs (in.stewardmd.tokens.<pack>) and quota packs
+// (in.stewardmd.<care|scribe|msg|dict>.<units>). Auto-renewable subscriptions (including
+// in.stewardmd.msg.small|big.monthly) stay on the /subscriptions/ endpoint.
+export function isConsumableProductId(productId) {
+  return /^in\.stewardmd\.(?:tokens\.[a-z]+|(?:care|scribe|msg|dict)\.\d+)$/i.test(String(productId || ""));
+}
+
+function decodeJwsPayload(jws) {
+  try {
+    const seg = String(jws || "").split(".")[1] || "";
+    if (!seg) return null;
+    const payload = JSON.parse(b64urlDecodeToStr(seg));
+    return payload && typeof payload === "object" ? payload : null;
+  } catch (e) { return null; }
+}
+
+async function fetchAppStoreJson(fetchFn, path, jwt) {
+  // Production host first; on 404 (transaction unknown there) retry sandbox — matches Apple's guidance.
+  const hosts = ["https://api.storekit.itunes.apple.com", "https://api.storekit-sandbox.itunes.apple.com"];
+  for (const h of hosts) {
+    const r = await fetchFn(h + path, { headers: { Authorization: "Bearer " + jwt } });
+    if (r.ok) return { ok: true, data: await r.json() };
+    if (r.status !== 404) return { ok: false, reason: "apple-lookup-" + r.status };
+  }
+  return { ok: false, reason: "apple-not-found" };
+}
+
+// Apple App Store Server API:
+//   - Consumables:   GET /inApps/v1/transactions/{transactionId}  (verify productId + bundleId)
+//   - Subscriptions: GET /inApps/v1/subscriptions/{transactionId} (decode status + expiresDate)
 async function verifyAppStore(env, purchase, fetchFn) {
   const txId = purchase && (purchase.transactionId || purchase.purchaseToken || purchase.receipt);
   if (!txId) return { configured: true, valid: false, reason: "no-transaction-id" };
@@ -124,23 +150,46 @@ async function verifyAppStore(env, purchase, fetchFn) {
     { alg: "ES256", kid: a.keyId, typ: "JWT" },
     { iss: a.issuer, iat: nowS, exp: nowS + 1800, aud: "appstoreconnect-v1", bid: a.bundleId },
     a.key, "ES256");
-  // Production host first; on 404 (transaction unknown there) retry sandbox — matches Apple's guidance.
-  const hosts = ["https://api.storekit.itunes.apple.com", "https://api.storekit-sandbox.itunes.apple.com"];
-  let sd = null, okHost = false;
-  for (const h of hosts) {
-    const r = await fetchFn(h + "/inApps/v1/subscriptions/" + encodeURIComponent(txId), { headers: { Authorization: "Bearer " + jwt } });
-    if (r.ok) { sd = await r.json(); okHost = true; break; }
-    if (r.status !== 404) return { configured: true, valid: false, reason: "apple-lookup-" + r.status };
+
+  const expectedProductId = purchase && purchase.productId ? String(purchase.productId) : "";
+  const isConsumable = !!(purchase && (purchase.consumable === true || isConsumableProductId(expectedProductId)));
+  if (isConsumable) {
+    const res = await fetchAppStoreJson(fetchFn, "/inApps/v1/transactions/" + encodeURIComponent(txId), jwt);
+    if (!res.ok) return { configured: true, valid: false, reason: res.reason };
+    const payload = decodeJwsPayload(res.data && res.data.signedTransactionInfo);
+    if (!payload) return { configured: true, valid: false, reason: "bad-transaction-info", source: "app-store" };
+    if (!payload.bundleId || payload.bundleId !== a.bundleId) {
+      return { configured: true, valid: false, reason: "bundle-mismatch", source: "app-store" };
+    }
+    if (!payload.productId || (expectedProductId ? payload.productId !== expectedProductId : !isConsumableProductId(payload.productId))) {
+      return { configured: true, valid: false, reason: "product-mismatch", source: "app-store" };
+    }
+    if (payload.revocationDate) {
+      return { configured: true, valid: false, reason: "transaction-revoked", source: "app-store" };
+    }
+    if (payload.transactionId && String(payload.transactionId) !== String(txId)) {
+      return { configured: true, valid: false, reason: "transaction-mismatch", source: "app-store" };
+    }
+    return {
+      configured: true, valid: true, expiresAt: null,
+      productId: payload.productId,
+      transactionId: payload.transactionId ? String(payload.transactionId) : String(txId),
+      source: "app-store",
+    };
   }
-  if (!okHost || !sd) return { configured: true, valid: false, reason: "apple-not-found" };
+
+  const res = await fetchAppStoreJson(fetchFn, "/inApps/v1/subscriptions/" + encodeURIComponent(txId), jwt);
+  if (!res.ok) return { configured: true, valid: false, reason: res.reason };
+  const sd = res.data;
+  if (!sd) return { configured: true, valid: false, reason: "apple-not-found" };
   // data[].lastTransactions[].{status, signedTransactionInfo(JWS)}. status 1 = active, 2 = expired,
   // 3 = billing retry, 4 = grace, 5 = revoked. Active or grace => valid.
   const groups = sd.data || [];
   for (const g of groups) {
     for (const t of (g.lastTransactions || [])) {
       const active = t.status === 1 || t.status === 4;
-      let expiresAt = null;
-      try { const payload = JSON.parse(b64urlDecodeToStr(String(t.signedTransactionInfo || "").split(".")[1] || "")); expiresAt = payload.expiresDate ? +payload.expiresDate : null; } catch (e) {}
+      const payload = decodeJwsPayload(t.signedTransactionInfo);
+      const expiresAt = payload && payload.expiresDate ? +payload.expiresDate : null;
       if (active) return { configured: true, valid: true, expiresAt: expiresAt, source: "app-store", status: t.status };
     }
   }
