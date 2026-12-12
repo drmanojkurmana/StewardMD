@@ -77,5 +77,5 @@ test("api.js remains valid ES5 in our added NPPA ceiling helper and index.html/s
   const idxHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const swJs = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
   assert.match(idxHtml, /\/api\.js\?v=[^"']*-nppa1/);
-  assert.match(swJs, /var CACHE = "[^"]*-nppa1"/);
+  assert.match(swJs, /var CACHE = "[^"]*-nppa1[-"]/);
 });
