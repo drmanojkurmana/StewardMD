@@ -202,8 +202,8 @@ const flush = (ms = 30) => new Promise((r) => setTimeout(r, ms));
 
 test("index.html loads icu-crypto.js before icu-collab.js with ?v= tokens; build-www.sh copies root *.js", () => {
   const html = read("index.html");
-  const mCrypto = html.match(/<script src="\/icu-crypto\.js\?v=([^"]+)" defer><\/script>/);
-  const mCollab = html.match(/<script src="\/icu-collab\.js\?v=([^"]+)" defer><\/script>/);
+  const mCrypto = html.match(/\/icu-crypto\.js\?v=([^"]+)/);
+  const mCollab = html.match(/\/icu-collab\.js\?v=([^"]+)/);
   assert.ok(mCrypto, "index.html must include /icu-crypto.js with ?v= token");
   assert.ok(mCollab, "index.html must include /icu-collab.js with ?v= token");
   assert.ok(mCrypto.index < mCollab.index, "icu-crypto.js must load before icu-collab.js");

@@ -125,7 +125,16 @@
     } catch (e) { return { total: 0, byKind: {}, repeated: [] }; }
   }
 
-  var api = { version: VERSION, workflow: workflow, orchestrate: orchestrate, safetyScan: safetyScan, gapLog: gapLog, gapReport: gapReport, TOOLS: TOOLS, _drugsIn: drugsIn };
+  function ensureReady() {
+    var LB = G("SMD_LAZY_BOOT");
+    if (!LB || !LB.isLazy || !LB.load) return Promise.resolve();
+    var p = [];
+    if (LB.isLazy("calculators") && !LB.loaded("calculators")) p.push(LB.load("calculators"));
+    if (LB.isLazy("drugs_ddi") && !LB.loaded("drugs_ddi")) p.push(LB.load("drugs_ddi"));
+    return p.length ? Promise.all(p).then(function () {}, function () {}) : Promise.resolve();
+  }
+
+  var api = { version: VERSION, workflow: workflow, orchestrate: orchestrate, safetyScan: safetyScan, ensureReady: ensureReady, gapLog: gapLog, gapReport: gapReport, TOOLS: TOOLS, _drugsIn: drugsIn };
   try { root.MaiKCopilot = api; } catch (e) {}
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));

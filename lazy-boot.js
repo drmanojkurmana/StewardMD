@@ -192,23 +192,25 @@
       back: function () { return false; },
       close: function () {}
     };
-    function forward(method, useLoader) {
+    function forward(method, useLoader, targetGlobal) {
+      var gname = targetGlobal || primary;
       return function () {
         var args = arguments;
         var p = load(mod);
         if (useLoader) p = shown(p);
         return p.then(function () {
-          var real = G[primary];
-          if (real && real !== stub && typeof real[method] === "function") {
+          var real = G[gname];
+          if (real && !real.__lazyBoot && typeof real[method] === "function") {
             return real[method].apply(real, args);
           }
           throw new Error(label + " did not start");
-        }).then(null, function () {
+        }).then(null, function (err) {
           if (useLoader) toast(label + " could not load. Check your connection and try again.");
+          else throw err;
         });
       };
     }
-    stub.open = forward("open", true);
+    stub.open = forward((extra && extra.primaryMethod) || "open", true);
     if (extra) {
       if (extra.asyncMethods) {
         extra.asyncMethods.forEach(function (m) {
@@ -229,6 +231,34 @@
     globals.forEach(function (g) {
       if (!G[g]) G[g] = stub;
     });
+    return stub;
+  }
+
+  function installSub(mod, globalName, methods, label, syncProps) {
+    if (G[globalName]) return G[globalName];
+    var stub = {
+      __lazyBoot: true,
+      isOpen: function () { return false; },
+      close: function () {}
+    };
+    (methods || ["open"]).forEach(function (m) {
+      stub[m] = function () {
+        var args = arguments;
+        return shown(load(mod)).then(function () {
+          var real = G[globalName];
+          if (real && real !== stub && typeof real[m] === "function") {
+            return real[m].apply(real, args);
+          }
+          throw new Error(label + " did not start");
+        }).then(null, function () {
+          toast(label + " could not load. Check your connection and try again.");
+        });
+      };
+    });
+    if (syncProps) {
+      Object.keys(syncProps).forEach(function (k) { stub[k] = syncProps[k]; });
+    }
+    G[globalName] = stub;
     return stub;
   }
 
@@ -487,10 +517,341 @@
     } catch (e) {}
   };
 
+  /* ---- Wave 2 module stubs (heavy clinical & infra modules) ---- */
+
+  STUBS.ward = function () {
+    installOpeners("ward", ["WARD"], "Inpatient ward");
+    installSub("ward", "DISCHARGE", ["open"], "Discharge summary");
+  };
+
+  STUBS.icu = function () {
+    installOpeners("icu", ["ICU"], "ICU", {
+      asyncMethods: [
+        "handleJoinUrl", "resume", "openLabWatch", "openDischarge", "ingestReferral",
+        "openUnits", "openWard", "selectUnitByKey", "addWardPatientToRoster",
+        "ingestFromWard", "ingestWardHistory", "ingestWardImaging"
+      ],
+      syncProps: {
+        curView: function () { return null; },
+        state: function () { return null; },
+        listPatients: function () { return []; }
+      }
+    });
+    try {
+      if (/[?&]icujoin=[^&]+/.test((G.location && G.location.search) || "")) {
+        onReady(function () { load("icu"); });
+      }
+    } catch (e) {}
+  };
+
+  STUBS.onco_dose = function () {};
+
+  STUBS.opd_emr = function () {
+    installOpeners("opd_emr", ["OPDEMR"], "Patient EMR", {
+      primaryMethod: "openProfile",
+      asyncMethods: ["openProfile"],
+      syncProps: { _state: function () { return null; } }
+    });
+  };
+
+  STUBS.onco = function () {
+    installOpeners("onco", ["SMD_ONCOHOME"], "ONCQIS", {
+      syncProps: { foreground: function () {} }
+    });
+    installSub("onco", "SMD_ONCOTREE", ["open"], "OncoTree");
+    installSub("onco", "SMD_ONCOSTAGING", ["openList", "open"], "Cancer Staging");
+    installSub("onco", "SMD_PROTOSHEET", ["open"], "Oncology Protocol");
+    installSub("onco", "SMD_PROTOMAKER", ["open"], "Protocol Maker");
+    try {
+      if (/[?&]oncohome=1\b/.test((G.location && G.location.search) || "") && readBoolFlag(["oncohome"], "smd_onco_home", false)) {
+        onReady(function () { G.SMD_ONCOHOME && G.SMD_ONCOHOME.open(); });
+      }
+    } catch (e) {}
+  };
+
+  STUBS.calculators = function () {
+    installOpeners("calculators", ["MEDCALC"], "Calculators", {
+      primaryMethod: "openList",
+      asyncMethods: ["openList", "open"],
+      syncProps: {
+        _calcs: [],
+        list: function () { return []; },
+        get: function () { return null; },
+        find: function () { return null; },
+        run: function () { return null; }
+      }
+    });
+  };
+
+  STUBS.drugs_ddi = function () {
+    installOpeners("drugs_ddi", ["MEDDRUGS"], "Drug Interactions", {
+      primaryMethod: "openList",
+      asyncMethods: ["openList", "openInteractions"],
+      syncProps: {
+        _list: [],
+        searchIndex: function () { return []; },
+        isKnownGeneric: function () { return false; },
+        findByName: function () { return null; },
+        match: function () { return []; }
+      }
+    });
+    installSub("drugs_ddi", "MEDLIST", ["open"], "Medication list");
+    if (!G.INTERACTIONS) {
+      G.INTERACTIONS = { __lazyBoot: true, checkInteractions: function () { return null; } };
+    }
+  };
+
+  STUBS.rx = function () {
+    installOpeners("rx", ["SMD_RX"], "Prescription pad", {
+      asyncMethods: ["open", "openPad", "openVerify"],
+      syncProps: { getClinic: function () { return {}; } }
+    });
+    installSub("rx", "SMD_RXCHOICE_UI", ["open"], "RxChoice", {
+      available: function () { return false; }
+    });
+    installSub("rx", "SMD_WA_SHARE", ["openConfirm", "shareHtmlPdf"], "WhatsApp Share", {
+      on: function () { return readBoolFlag(["washare"], "smd_wa_share", false); }
+    });
+  };
+
+  STUBS.voice = function () {
+    installOpeners("voice", ["SMD_VOICE"], "Voice intake", {
+      primaryMethod: "openDialog",
+      asyncMethods: ["openDialog"],
+      syncProps: {
+        available: function () { return {}; }
+      }
+    });
+  };
+
+  STUBS.workspaces = function () {
+    var WS_REG = [
+      { id: "internal_medicine", name: "Internal Medicine" },
+      { id: "surgery", name: "Surgery" },
+      { id: "ent", name: "ENT" },
+      { id: "ophthalmology", name: "Ophthalmology" },
+      { id: "obstetrics_gynaecology", name: "Obstetrics & Gynaecology" },
+      { id: "urology", name: "Urology" },
+      { id: "dentistry_omfs", name: "Dentistry / OMFS" },
+      { id: "paediatrics", name: "Paediatrics" }
+    ];
+    function wsActive() {
+      try {
+        var one = G.sessionStorage && G.sessionStorage.getItem("smd_ws_oneshot");
+        if (one) return one;
+      } catch (e) {}
+      try {
+        var raw = G.localStorage && G.localStorage.getItem("stewardmd_ws_" + currentUid());
+        var p = raw ? JSON.parse(raw) : null;
+        return (p && p.defaultClinicalWorkspace) || "internal_medicine";
+      } catch (e2) { return "internal_medicine"; }
+    }
+    function wsStartActiveCase() {
+      if (wsActive() === "internal_medicine") return false;
+      openWith("workspaces", function () {
+        if (G.SMD_WS && !G.SMD_WS.__lazyBoot && G.SMD_WS.startActiveCase) G.SMD_WS.startActiveCase();
+      }, "Workspaces");
+      return true;
+    }
+    installOpeners("workspaces", ["SMD_WS"], "Workspaces", {
+      asyncMethods: ["openInCase"],
+      syncProps: {
+        active: wsActive,
+        registry: WS_REG,
+        startActiveCase: wsStartActiveCase,
+        suggest: function () { return null; }
+      }
+    });
+  };
+
+  STUBS.specialty_kits = function () {
+    var KIT_LABELS = {
+      obgyn: "Obstetrics & Gynaecology", paediatrics: "Paediatrics", orthopaedics: "Orthopaedics",
+      emergency: "Emergency Medicine", ophthalmology: "Ophthalmology", ent: "ENT",
+      dermatology: "Dermatology", psychiatry: "Psychiatry", dental: "Dentistry & OMFS",
+      anaesthesia: "Anaesthesia & Critical Care", "general-surgery": "General Surgery",
+      cardiology: "Cardiology", pulmonology: "Pulmonology", neurology: "Neurology",
+      "nephrology-urology": "Nephrology & Urology", "diabetes-endocrine": "Diabetes & Endocrinology",
+      "gastro-hepatology": "Gastroenterology & Hepatology", rheumatology: "Rheumatology",
+      geriatrics: "Geriatrics", palliative: "Palliative Care", rehabilitation: "Rehabilitation",
+      "community-medicine": "Community & Family Medicine", forensic: "Forensic Medicine",
+      "cancer-screening": "Oncology & Screening"
+    };
+    function mySpec() {
+      try { return (G.localStorage && G.localStorage.getItem("smd_my_specialty")) || ""; } catch (e) { return ""; }
+    }
+    function myLbl() {
+      var id = mySpec();
+      return id ? (KIT_LABELS[id] || id) : "";
+    }
+    installOpeners("specialty_kits", ["SMD_KITS"], "Specialty Kits", {
+      asyncMethods: ["openHostSheet"],
+      bgMethods: ["loadKits", "loadGrowth"],
+      syncProps: {
+        on: function () { return (G.SMD_KITS_FLAGS && G.SMD_KITS_FLAGS.on) ? G.SMD_KITS_FLAGS.on() : readBoolFlag(["kits"], "smd_specialty_kits", true); },
+        mySpecialty: mySpec,
+        myLabel: myLbl,
+        GROWTH_V: "g1"
+      }
+    });
+  };
+
+  STUBS.clinical_docs = function () {
+    installOpeners("clinical_docs", ["SMD_DOCS"], "Clinical Documents");
+  };
+
+  STUBS.review_desk = function () {
+    installOpeners("review_desk", ["SMD_REVIEW"], "Review Desk", {
+      asyncMethods: ["openBulletins"]
+    });
+  };
+
+  STUBS.bulletins = function () {
+    if (!G.SMD_BULLETINS) {
+      G.SMD_BULLETINS = {
+        __lazyBoot: true,
+        html: function () { return ""; },
+        flagOn: function () { return readBoolFlag(["bulletins"], "smd_kb_bulletins", true); }
+      };
+    }
+    installSub("bulletins", "SMD_BULLETINS_DESK", ["open"], "Clinical Bulletins");
+  };
+
+  STUBS.mail = function () {
+    var OWNERS = ["drmanojkurmana@gmail.com", "mkkmanojkumar0@gmail.com", "kdiwakar45@gmail.com"];
+    function mailEnabled() {
+      if (!readBoolFlag(["mail"], "smd_mail", true)) return false;
+      try {
+        var u = G.SMD_AUTH && G.SMD_AUTH.currentUser;
+        var em = String((u && u.email) || "").toLowerCase();
+        return OWNERS.indexOf(em) >= 0;
+      } catch (e) { return false; }
+    }
+    var stub = installOpeners("mail", ["SMD_MAIL"], "Mail", {
+      syncProps: {
+        enabled: mailEnabled,
+        checkUnread: function () {
+          if (!mailEnabled()) return Promise.resolve(0);
+          return load("mail").then(function () {
+            return (G.SMD_MAIL && G.SMD_MAIL !== stub && G.SMD_MAIL.checkUnread) ? G.SMD_MAIL.checkUnread() : 0;
+          }, function () { return 0; });
+        }
+      }
+    });
+  };
+
+  STUBS.kits_share = function () {
+    var stub = installOpeners("kits_share", ["SMD_SHARE"], "Colleagues", {
+      primaryMethod: "openInbox",
+      asyncMethods: ["openInbox", "openAdd"],
+      syncProps: {
+        openFromPush: function (d) {
+          if (!readBoolFlag(["share"], "smd_kits_share", true) || !d) return false;
+          shown(load("kits_share")).then(function () {
+            var real = G.SMD_SHARE;
+            if (real && real !== stub && real.openFromPush) real.openFromPush(d);
+          }).then(null, function () { toast("Colleagues could not load. Check your connection and try again."); });
+          return true;
+        }
+      }
+    });
+  };
+
+  STUBS.dose_calc = function () {
+    installOpeners("dose_calc", ["SMD_DOSECALC"], "Dose Calculator");
+    installSub("dose_calc", "SMD_RENAL_DOSE", ["open"], "Renal Dose");
+  };
+
+  STUBS.adult_ref = function () {
+    installOpeners("adult_ref", ["SMD_ADULT_REF"], "Adult normal values");
+  };
+
+  STUBS.govschemes = function () {
+    installOpeners("govschemes", ["SMD_GOVSCHEMES"], "Scheme Search");
+  };
+
+  STUBS.electrolytes = function () {
+    installOpeners("electrolytes", ["ELYTE"], "Electrolyte correction");
+  };
+
+  STUBS.ipathway = function () {
+    installOpeners("ipathway", ["SMD_IPATHWAY"], "Interactive pathways");
+  };
+
+  STUBS.kb_protocols = function () {
+    installOpeners("kb_protocols", ["SMD_KBPROTO"], "Clinical Protocols", {
+      bgMethods: ["loadIndex", "loadProtocol"],
+      syncProps: {
+        index: function () { return null; }
+      }
+    });
+  };
+
+  STUBS.fig_viewer = function () {
+    installSub("fig_viewer", "SMD_FIG", ["openFig"], "Interactive figures", {
+      matchText: function () { return []; },
+      forArticle: function () { return []; }
+    });
+    installSub("fig_viewer", "SMD_ILEARN", ["render"], "Interactive Learn");
+    installOpeners("fig_viewer", ["SMD_IMGLIB"], "Image Library", {
+      syncProps: {
+        enabled: function () { return readBoolFlag(["imglib"], "smd_imglib", true); }
+      }
+    });
+  };
+
+  STUBS.icd = function () {
+    installOpeners("icd", ["SMD_ICD"], "ICD Search", {
+      asyncMethods: ["openCode"],
+      bgMethods: ["localSearch"]
+    });
+  };
+
+  STUBS.antibiogram = function () {
+    installOpeners("antibiogram", ["ABG"], "Antibiogram");
+  };
+
+  STUBS.onboard = function () {
+    installOpeners("onboard", ["SMD_TOUR"], "App tour", {
+      primaryMethod: "start",
+      asyncMethods: ["start", "replay", "welcome", "app", "icu", "guide"],
+      syncProps: {
+        maybeAuto: function () {}
+      }
+    });
+    if (!G.SMD_OB2) {
+      G.SMD_OB2 = {
+        __lazyBoot: true,
+        preActive: function () { return false; },
+        active: function () { return false; },
+        returning: function () { return true; }
+      };
+    }
+    onSignout("onboard", function () {
+      ["smd_ob2_pre_done", "smd_ob2_pre_v1", "smd_ob2_returning"].forEach(function (k) {
+        try { G.localStorage && G.localStorage.removeItem(k); } catch (e) {}
+      });
+      try { G.sessionStorage && G.sessionStorage.removeItem("smd_ob2_pre_done"); } catch (e) {}
+    });
+  };
+
+  function isReturningUser() {
+    try {
+      return !!(G.localStorage && (G.localStorage.getItem("stewardmd_account") || G.localStorage.getItem("stewardmd_guest_used")));
+    } catch (e) { return false; }
+  }
+
   function block(name, srcs, opts) {
     if (!modOn(name) || !STUBS[name]) {
       writeTags(srcs);
       return;
+    }
+    if (name === "onboard") {
+      var q = ""; try { q = (G.location && G.location.search) || ""; } catch (e) {}
+      if (!isReturningUser() || /[?&](?:tour|ob2)=1\b/.test(q)) {
+        writeTags(srcs);
+        return;
+      }
     }
     opts = opts || {};
     mods[name] = {

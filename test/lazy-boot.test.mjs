@@ -178,16 +178,84 @@ test("experimental-beta-notice wraps real imaging module open() even after lazy 
   assert.equal(realOpenCalls, 0);
 });
 
-test("index.html: lazy-boot.js loads sync after fastup-lazy.js and wraps all 13 Wave 1 modules", () => {
+test("index.html: lazy-boot.js loads sync after fastup-lazy.js and wraps all Wave 1 + Wave 2 modules", () => {
   const fl = HTML.indexOf('<script src="/fastup-lazy.js');
   const lb = HTML.indexOf('<script src="/lazy-boot.js');
   assert.ok(fl > 0 && lb > fl);
   assert.ok(!/<script src="\/lazy-boot\.js[^"]*"[^>]*defer/.test(HTML));
-  const expectedMods = ["fundx", "kardiox", "thorex", "sknx", "clinix", "surgx", "pglog", "cme", "followcare", "queue", "clinic", "atlas", "ophthalmos"];
+  const expectedMods = [
+    "fundx", "kardiox", "thorex", "sknx", "clinix", "surgx", "pglog", "cme", "followcare", "queue", "clinic", "atlas", "ophthalmos",
+    "ward", "icu", "onco_dose", "opd_emr", "onco", "calculators", "drugs_ddi", "rx", "voice", "workspaces",
+    "specialty_kits", "clinical_docs", "review_desk", "bulletins", "mail", "kits_share", "dose_calc",
+    "adult_ref", "govschemes", "electrolytes", "ipathway", "kb_protocols", "fig_viewer", "icd", "antibiogram", "onboard"
+  ];
   for (const mod of expectedMods) {
     const idx = HTML.indexOf(`("${mod}",[`);
     assert.ok(idx > lb, `missing SMD_LAZY_BOOT block for ${mod}`);
   }
   // Ensure no standalone defer tags remain for deferred module files
-  assert.ok(!/<script src="\/(fundx|kardiox|thorex|sknx|surgx|cme|followcare|atlas|ophthalmos|personal-clinic)[^"]*" defer>/.test(HTML));
+  assert.ok(!/<script src="\/(fundx|kardiox|thorex|sknx|surgx|cme|followcare|atlas|ophthalmos|personal-clinic|ward|icu|opd-emr|calculators|drugs|prescription|voice|workspaces|specialty-kits|clinical-docs|review-desk|bulletins|mail|kits-share|dose-calc|adult-ref|govschemes|electrolytes|ipathway|kb-protocols|fig-viewer|image-library|icd|antibiogram)\.js\?[^"]*" defer>/.test(HTML));
+});
+
+test("Wave 2: onboard defers for returning users and loads eagerly for new users or ?tour=1", () => {
+  const ONBOARD = ["/onboarding.js?v=1", "/onboard-v2.js?v=1"];
+  const fresh = boot({ ls: { smd_lazy_boot: "1" } });
+  fresh.win.SMD_LAZY_BOOT.block("onboard", ONBOARD);
+  assert.equal(fresh.written.length, 1, "new user writes eager tags for onboarding");
+  assert.equal(fresh.win.SMD_LAZY_BOOT.isLazy("onboard"), false);
+
+  const forced = boot({ ls: { smd_lazy_boot: "1", stewardmd_account: '{"uid":"u1"}' }, search: "?tour=1" });
+  forced.win.SMD_LAZY_BOOT.block("onboard", ONBOARD);
+  assert.equal(forced.written.length, 1, "?tour=1 loads eagerly");
+
+  const ret = boot({ ls: { smd_lazy_boot: "1", stewardmd_account: '{"uid":"u1"}' } });
+  ret.win.SMD_LAZY_BOOT.block("onboard", ONBOARD);
+  assert.equal(ret.written.length, 0, "returning user defers onboarding");
+  assert.equal(ret.win.SMD_LAZY_BOOT.isLazy("onboard"), true);
+  assert.equal(ret.win.SMD_TOUR.__lazyBoot, true);
+  assert.equal(ret.win.SMD_OB2.returning(), true);
+});
+
+test("Wave 2: dependency loading, workspaces/specialty_kits sync getters, and bgMethods reject cleanly", async () => {
+  let calcOpens = 0, wsOpens = 0, emrOpens = 0;
+  const b = boot({
+    ls: {
+      smd_lazy_boot: "1",
+      stewardmd_account: '{"uid":"u1"}',
+      stewardmd_ws_u1: JSON.stringify({ defaultClinicalWorkspace: "surgery" }),
+      smd_my_specialty: "paediatrics"
+    },
+    onAppend(s) {
+      if (/\/calculators\.js/.test(s.src)) b.win.MEDCALC = { openList: () => {}, open: () => { calcOpens++; } };
+      if (/\/workspaces\.js/.test(s.src)) b.win.SMD_WS = { open: () => { wsOpens++; }, active: () => "surgery", startActiveCase: () => true };
+      if (/\/opd-emr\.js/.test(s.src)) b.win.OPDEMR = { openProfile: () => { emrOpens++; } };
+    }
+  });
+  b.win.SMD_LAZY_BOOT.block("onco_dose", ["/onco-dose.js?v=1"]);
+  b.win.SMD_LAZY_BOOT.block("specialty_kits", ["/specialty-kits.js?v=1"]);
+  b.win.SMD_LAZY_BOOT.block("kb_protocols", ["/kb-protocols.js?v=1"]);
+  b.win.SMD_LAZY_BOOT.block("drugs_ddi", ["/drugs.js?v=1"]);
+  b.win.SMD_LAZY_BOOT.block("rx", ["/prescription.js?v=1"], { deps: ["drugs_ddi"] });
+  b.win.SMD_LAZY_BOOT.block("voice", ["/voice.js?v=1"], { deps: ["drugs_ddi"] });
+  b.win.SMD_LAZY_BOOT.block("opd_emr", ["/opd-emr.js?v=1"], { deps: ["onco_dose", "specialty_kits", "kb_protocols", "drugs_ddi", "rx", "voice"] });
+  b.win.SMD_LAZY_BOOT.block("calculators", ["/calculators.js?v=1"]);
+  b.win.SMD_LAZY_BOOT.block("workspaces", ["/workspaces.js?v=1"]);
+
+  assert.equal(b.win.SMD_WS.active(), "surgery");
+  assert.equal(b.win.SMD_KITS.mySpecialty(), "paediatrics");
+  assert.equal(b.win.SMD_KITS.myLabel(), "Paediatrics");
+
+  await b.win.MEDCALC.open("curb65");
+  assert.equal(calcOpens, 1);
+  await b.win.SMD_WS.open();
+  assert.equal(wsOpens, 1);
+
+  await b.win.OPDEMR.openProfile({ patientId: "p1" });
+  assert.equal(emrOpens, 1);
+  assert.ok(b.appended.some((s) => /onco-dose\.js/.test(s.src)), "deps loaded before opd_emr");
+  assert.ok(b.appended.some((s) => /prescription\.js/.test(s.src)), "rx dep loaded before opd_emr");
+
+  const bFail = boot({ ls: { smd_lazy_boot: "1" }, failSrc: "kb-protocols" });
+  bFail.win.SMD_LAZY_BOOT.block("kb_protocols", ["/kb-protocols.js?v=1"]);
+  await assert.rejects(bFail.win.SMD_KBPROTO.loadIndex(), /load/);
 });

@@ -13,7 +13,7 @@
  */
 (function () {
   "use strict";
-  if (window.SMD_RX) return;
+  if (window.SMD_RX && !window.SMD_RX.__lazyBoot) return;
   function rxIco(n){ return (window.ICONS && ICONS.get) ? ICONS.get(n, "rx-ico") : ""; }
 
   function uid() { try { return (window.SMD_ACCOUNT && SMD_ACCOUNT.uid && SMD_ACCOUNT.uid()) || "guest"; } catch (e) { return "guest"; } }
