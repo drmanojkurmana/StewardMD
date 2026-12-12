@@ -3062,7 +3062,7 @@ window.openExternal = function (u) {
 <script src="/opd-pulse-model.js?v=2" defer></script>
 <script src="/opd-offline-desk.js?v=3" defer></script>
 <script src="/opd-live.js?v=1" defer></script>
-<script src="/queue.js?v=fdesk4-pulse1-profilex1-sid1-phi1-fu1-prio1-off2-live1-pm1-la1-find1-q2d-wa1" defer></script>
+<script src="/queue.js?v=fdesk4-pulse1-profilex1-sid1-phi1-fu1-prio1-off2-live1-pm1-la1-find1-q2d-wa1-p1clinic1" defer></script>
 <!-- Unified NFC bridge (native Capacitor NfcPlugin + Web NFC). The file-tag tap listener below
      (smdNfcBoot) routes a tapped folder to the patient's full chart, or offers to write a UHID
      to a blank tag. No-op on browsers without NFC. -->
@@ -3109,7 +3109,7 @@ window.openExternal = function (u) {
      read proxy; inert unless the flag is on + OPDEMR.openProfile() is called from a queue ticket. -->
 <script src="/opd-emr.js?v=native1-opdcols1-imm1-r6-1-scribe18-sid1-nerdx1-nodash1-proto3-kits3-sttfb2-assign1-edit1-rankv3a-calib1-prior1-nodraft1-oncoapply1-dosecalc1-cost1002-cel1-pm1-ondev2-mkai1-mkw1-ftool2-pbox2-wa1" defer></script>
 <!-- My Clinic — on-device EMR for personal clinics (reuses opd-emr's form; flag smd_personal_clinic). -->
-<script src="/personal-clinic.js?v=gold6-pm1-wa1" defer></script>
+<script src="/personal-clinic.js?v=gold6-pm1-wa1-p1clinic1" defer></script>
 <!-- Shared Clinic — multi-device encrypted EMR for clinics/small hospitals with no EMR (flag
      smd_shared_clinic, default OFF; ?shared=1 to open). Google Drive = encrypted delta sync transport,
      NOT the live DB. Load order is dependency order: model+crypto -> store(needs model) -> sync -> drive
@@ -3405,29 +3405,56 @@ window.openExternal = function (u) {
         }
       }
     } catch (e) {}
+    function openHospitalByUhid(u) {
+      try {
+        if (window.OPDEMR && window.OPDEMR.openProfile) {
+          window.OPDEMR.openProfile({ patientId: u, mrn: u, name: "Patient " + u });
+        } else {
+          say("No patient chart available for " + u);
+        }
+      } catch (e) {}
+    }
+    function openLocalByUhid(C, u) {
+      if (!C || !C.listPatients || !window.OPDEMR || !window.OPDEMR.openProfile) return false;
+      var pts = C.listPatients() || [];
+      for (var j = 0; j < pts.length; j++) {
+        var p = pts[j] || {};
+        if (same(p.stewardId, u) || same(p.mrn, u) || same(p.id, u)) {
+          window.OPDEMR.openProfile({ source: "local", localStore: C.localStore, patientId: p.id, displayId: p.mrn || p.stewardId || "", name: p.name || ("Patient " + u), age: p.age || "", sex: p.sex || "" });
+          return true;
+        }
+      }
+      return false;
+    }
     // 2. On-device clinic store (My Clinic): open the local record directly.
     try {
       var C = window.SMD_CLINIC;
-      if (C && C.listPatients && window.OPDEMR && window.OPDEMR.openProfile) {
-        var pts = C.listPatients() || [];
-        for (var j = 0; j < pts.length; j++) {
-          var p = pts[j] || {};
-          if (same(p.stewardId, uhid) || same(p.mrn, uhid) || same(p.id, uhid)) {
-            window.OPDEMR.openProfile({ source: "local", localStore: C.localStore, patientId: p.id, displayId: p.mrn || p.stewardId || "", name: p.name || ("Patient " + uhid), age: p.age || "", sex: p.sex || "" });
-            return;
-          }
+      if (C && C.needsUnlock && C.needsUnlock()) {
+        var hasLocalClinic = (C.hasVerifier && C.hasVerifier()) || (C.hasEncryptedData && C.hasEncryptedData()) || (C.hasPlaintextData && C.hasPlaintextData());
+        if (hasLocalClinic && C.init) {
+          C.init().then(function (r) {
+            if (r && r.ok) {
+              if (!openLocalByUhid(C, uhid)) openHospitalByUhid(uhid);
+            } else if (C.open) {
+              C.open({
+                afterUnlock: function () {
+                  if (!openLocalByUhid(C, uhid)) openHospitalByUhid(uhid);
+                },
+                closeOnUnlock: true
+              });
+            } else {
+              openHospitalByUhid(uhid);
+            }
+          });
+          return;
         }
+      } else if (openLocalByUhid(C, uhid)) {
+        return;
       }
     } catch (e) {}
     // 3. Hospital record by UHID: OPDEMR loads the profile, vitals, assessment, meds,
     //    investigations and timeline itself (and asks for sign-in when needed).
-    try {
-      if (window.OPDEMR && window.OPDEMR.openProfile) {
-        window.OPDEMR.openProfile({ patientId: uhid, mrn: uhid, name: "Patient " + uhid });
-      } else {
-        say("No patient chart available for " + uhid);
-      }
-    } catch (e) {}
+    openHospitalByUhid(uhid);
   }
   function checkUrlScanOnBoot() {
     try {
