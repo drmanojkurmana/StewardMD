@@ -403,9 +403,11 @@
     try {
       var mc = window.MEDCALC; if (!mc || !mc._calcs) return out;
       var favs = calcFavIds(); if (!favs.length) return out;
-      var byId = {}; mc._calcs.forEach(function (c) { if (c && c.id) byId[c.id] = c; });
+      var byId = {}, seen = {}; mc._calcs.forEach(function (c) { if (c && c.id) byId[c.id] = c; });
       favs.forEach(function (id) {
-        var c = byId[id]; if (!c || typeof c.compute !== "function") return;
+        var c = (mc.get ? mc.get(id) : null) || byId[id];
+        if (!c || typeof c.compute !== "function" || seen[c.id]) return;
+        seen[c.id] = 1;
         var inputs = (c.inputs || []).map(function (f) {
           var o = { id: String(f.id), label: String(f.label || f.id), type: String(f.type || "number") };
           if (f.unit != null) o.unit = String(f.unit);

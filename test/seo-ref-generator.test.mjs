@@ -24,8 +24,8 @@ test("build-ref-pages.mjs --check passes (generated data matches sources)", () =
 });
 
 test("counts match full calculators, top 200 NLEM drugs, and verified antibiogram states", () => {
-  assert.equal(Object.keys(REF_CALCULATORS).length, 875);
-  assert.equal(REF_COUNTS.calculators, 875);
+  assert.equal(Object.keys(REF_CALCULATORS).length, 873);
+  assert.equal(REF_COUNTS.calculators, 873);
   assert.equal(Object.keys(REF_DRUGS).length, 200);
   assert.equal(REF_COUNTS.drugs, 200);
   assert.ok(Object.keys(REF_ANTIBIOGRAM).length >= 12);
