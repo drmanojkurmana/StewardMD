@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { buildAll, buildTopics, topicKey, canonicalSystem, captionOf, commonsSrc, commonsTitle, kindOf, tidyCommonsCaption, writeIndex } from "../tools/build-image-library.mjs";
+import { buildAll, buildTopics, topicKey, canonicalSystem, captionOf, commonsSrc, commonsTitle, kindOf, tidyCommonsCaption, writeIndex, parseAttribution, attributionOf, normLicence, licenceGaps, gapsReport } from "../tools/build-image-library.mjs";
 
 const require = createRequire(import.meta.url);
 const PURE = require("../image-library.js");
@@ -96,6 +96,75 @@ test("builder: caption fallback never invents text", () => {
   assert.equal(captionOf({ alt: { en: "Alt text" }, title: "T" }), "Alt text");
   assert.equal(captionOf({ title: "Only title" }), "Only title");
   assert.equal(captionOf({}), "");
+});
+
+/* Attribution parsed from caption tails (licattr 2026-12-12). Each case is a real shape from kb/reference,
+ * kb/diseases or prep/lessons captions; the parser fills what the caption states and nothing more. */
+test("licattr: attribution parser on real caption shapes", () => {
+  assert.deepEqual(parseAttribution("Barium esophagram showing dilated esophagus with 'bird's beak' narrowing. Image: Farnoosh Farrokhi, Michael F. Vaezi., CC BY 2.0, Wikimedia Commons."),
+    { cr: "Farnoosh Farrokhi, Michael F. Vaezi", li: "CC BY 2.0" });
+  assert.deepEqual(parseAttribution("Renal biopsy, JMS stain, showing glomerular basement membrane spikes. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons."),
+    { cr: "Nephron", li: "CC BY-SA 3.0" }, "single author");
+  assert.deepEqual(parseAttribution("Contrast-enhanced CT showing a dilated aortic lumen. Image: James Heilman, MD, CC BY-SA 3.0, Wikimedia Commons."),
+    { cr: "James Heilman, MD", li: "CC BY-SA 3.0" }, "author with comma and suffix");
+  assert.deepEqual(parseAttribution("Sagittal T2 MRI shows enlarged uterus. Image: Case courtesy of Dr Varun Babu, Radiopaedia.org, rID: 43504, CC BY-SA 4.0, Wikimedia Commons."),
+    { cr: "Case courtesy of Dr Varun Babu, Radiopaedia.org, rID: 43504", li: "CC BY-SA 4.0" }, "hospital source with a period inside");
+  assert.deepEqual(parseAttribution("Clinical photograph of a lower leg ulcer. Image: Crohnie, CC0/PD, Wikimedia Commons."),
+    { cr: "Crohnie", li: "CC0/PD" }, "CC0/PD");
+  assert.deepEqual(parseAttribution("Velvety hyperpigmented plaque along the posterior neck in acanthosis nigricans. Masryyy, CC BY-SA 4.0."),
+    { cr: "Masryyy", li: "CC BY-SA 4.0" }, "bare final sentence, no Image: label");
+  assert.deepEqual(parseAttribution("Classic triad: fever spikes, evanescent rash, and arthritis. Illustration: StewardMD original."),
+    { cr: "StewardMD", li: "StewardMD original" }, "own illustration");
+  assert.deepEqual(parseAttribution("Radial nerve and profunda brachii artery in the humeral spiral groove. [Credit: StewardMD]"),
+    { cr: "StewardMD", li: "" }, "bracket credit states an author, not a licence");
+  assert.deepEqual(parseAttribution("Posterior view of groin anatomy illustrating the deep inguinal ring. [Credit: Dennis M. DePace, PhD / Wikimedia Commons]"),
+    { cr: "Dennis M. DePace, PhD", li: "" }, "bracket credit with source");
+  assert.deepEqual(parseAttribution("Owl-eye inclusion of cytomegalovirus. Public-domain micrograph, Wikimedia Commons."),
+    { cr: "", li: "Public domain" }, "licence with no author: the description is not taken as a name");
+  assert.deepEqual(parseAttribution("Audiogram showing conductive loss with a Carhart notch in otosclerosis. Image: Perk"),
+    { cr: "", li: "" }, "truncated tail guesses nothing");
+  assert.deepEqual(parseAttribution("CT angiogram revealing acute aortic dissection. Image: Dr. Lars Grenacher (www.grenacher.de), uploaded by J. Heuser JHeuser, CC BY-SA 3.0, Wikimedia Commons."),
+    { cr: "Dr. Lars Grenacher (www.grenacher.de), uploaded by J. Heuser JHeuser", li: "CC BY-SA 3.0" }, "uploader credit");
+});
+
+test("licattr: structured fields win, caption tail fills the gaps, viewer line joins credit and licence", () => {
+  const a = attributionOf({ author: "James Heilman, MD", licence: "CC BY-SA 3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Example.jpg",
+    caption: "CT scan. Image: Someone drawn from elsewhere, CC BY 4.0, Wikimedia Commons." });
+  assert.deepEqual(a, { cr: "James Heilman, MD", li: "CC BY-SA 3.0", u: "https://commons.wikimedia.org/wiki/File:Example.jpg" }, "structured author and licence beat the caption tail");
+  assert.deepEqual(attributionOf({ author: "James Heilman, MD", caption: "CT scan. Image: James Heilman, MD, CC BY-SA 3.0, Wikimedia Commons." }),
+    { cr: "James Heilman, MD", li: "CC BY-SA 3.0", u: "" }, "caption tail fills a missing licence");
+  assert.deepEqual(attributionOf({ caption: { en: "Flowchart. Image: Fleseriu M, Auchus R, CC0/PD, Wikimedia Commons." } }),
+    { cr: "Fleseriu M, Auchus R", li: "CC0/PD", u: "" }, "object caption unwrapped like captionOf");
+  assert.equal(normLicence("CC-BY"), "CC BY");
+  assert.equal(normLicence("CC BY - SA 4.0"), "CC BY-SA 4.0");
+  assert.equal(normLicence("public-domain"), "Public domain");
+  assert.equal(PURE.attributionText({ cr: "Nephron", li: "CC BY-SA 3.0" }), "Nephron · CC BY-SA 3.0");
+  assert.equal(PURE.attributionText({ li: "CC0/PD" }), "CC0/PD");
+  assert.equal(PURE.attributionText({}), "");
+  assert.equal(PURE.attributionText(null), "");
+});
+
+test("licattr: built Library and Lessons entries carry parsed credit and licence; gaps stay listed", () => {
+  const d = data();
+  const all = Object.values(d.bySystem).flat();
+  const ach = all.find((e) => e.s.includes("achalasia-fig1"));
+  assert.equal(ach.cr, "Farnoosh Farrokhi, Michael F. Vaezi");
+  assert.equal(ach.li, "CC BY 2.0");
+  const lib = all.filter((e) => e.f === "Library");
+  assert.ok(lib.length > 3000, "Library figures in the bank, got " + lib.length);
+  assert.ok(lib.every((e) => e.li), "every Library entry now determines a licence (structured fields or caption tail)");
+  assert.ok(lib.every((e) => e.cr), "every Library entry now names its credit");
+  const les = all.filter((e) => e.f === "Lessons");
+  assert.ok(les.filter((e) => e.li).length > 2500, "most Lessons entries carry a licence, got " + les.filter((e) => e.li).length);
+  assert.ok(les.some((e) => e.cr === "StewardMD" && e.li === "StewardMD original"), "StewardMD-original lesson figures attributed");
+  const g = licenceGaps(d);
+  assert.equal(g.total, all.filter((e) => !e.li).length, "gap list is exactly the items with no licence");
+  assert.equal(Object.values(g.counts).reduce((a, b) => a + b, 0), g.total, "counts by source add up");
+  assert.ok(g.rows.every((r) => !all.find((e) => e.s === r.s).li), "no gapped item secretly carries a licence");
+  assert.ok(!g.rows.some((r) => r.s.includes("achalasia-fig1")), "an attributed figure is not listed as a gap");
+  const report = gapsReport(d);
+  assert.ok(report.includes("# Image Library licence gaps") && report.includes("| Lessons |"), "report has counts by source");
+  assert.ok(report.includes("Total items with no licence determined: " + g.total), "report states the total");
 });
 
 test("builder: canonical system folding", () => {
