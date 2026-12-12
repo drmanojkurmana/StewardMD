@@ -81,13 +81,13 @@
 
   /* ------------------------------------------------------------------ SITE_DISQUALIFIERS (plan §3.3) --- */
   var SITE_DISQUALIFIERS = [
-    { id: "sd_dapto_pna", drugs: ["daptomycin"], sites: ["pneumonia"], code: "site_surfactant", reason: "Inactivated by pulmonary surfactant (fails in pneumonia)", source: "CLSI / IDSA" },
-    { id: "sd_tige_bsi_uti", drugs: ["tigecycline"], sites: ["bacteraemia", "lower_uti", "pyelonephritis"], code: "site_low_levels", reason: "Low serum and urinary concentrations (avoid in bacteraemia and UTI)", source: "FDA / IDSA" },
-    { id: "sd_nitro_systemic", drugs: ["nitrofurantoin"], sites: ["pyelonephritis", "bacteraemia", "pneumonia", "intra_abdominal", "cns", "endocarditis", "ssti"], code: "site_urine_only", reason: "Lower UTI only: no therapeutic renal parenchymal or serum levels", source: "IDSA UTI" },
-    { id: "sd_fosfo_systemic", drugs: ["fosfomycin"], sites: ["pyelonephritis", "bacteraemia", "cns", "endocarditis"], code: "site_urine_only", reason: "Oral fosfomycin is lower UTI only (insufficient renal/systemic tissue levels)", source: "IDSA UTI" },
-    { id: "sd_moxi_uti", drugs: ["moxifloxacin"], sites: ["lower_uti", "pyelonephritis"], code: "site_low_urine", reason: "Low urinary recovery (avoid in UTI)", source: "Sanford / EUCAST" },
-    { id: "sd_csf_pen", drugs: ["cefazolin", "cefuroxime", "clindamycin", "azithromycin", "doxycycline", "tigecycline"], sites: ["cns"], code: "site_csf", reason: "Inadequate CSF penetration for CNS / meningitis", source: "IDSA Meningitis" },
-    { id: "sd_csf_ag_mono", drugs: ["gentamicin", "amikacin", "plazomicin"], sites: ["cns"], monoOnly: true, code: "site_csf", reason: "Aminoglycoside monotherapy fails in CNS / meningitis (inadequate CSF levels)", source: "IDSA Meningitis" }
+    { id: "sd_dapto_pna", drugs: ["daptomycin"], sites: ["pneumonia"], code: "site_surfactant", reason: "Lung surfactant (the soapy lining of the lungs) switches it off, so it fails in pneumonia", source: "CLSI / IDSA" },
+    { id: "sd_tige_bsi_uti", drugs: ["tigecycline"], sites: ["bacteraemia", "lower_uti", "pyelonephritis"], code: "site_low_levels", reason: "Too little of it reaches the blood and urine, so avoid it for blood and urine infections", source: "FDA / IDSA" },
+    { id: "sd_nitro_systemic", drugs: ["nitrofurantoin"], sites: ["pyelonephritis", "bacteraemia", "pneumonia", "intra_abdominal", "cns", "endocarditis", "ssti"], code: "site_urine_only", reason: "Only for bladder infections. It does not reach the kidney or the blood", source: "IDSA UTI" },
+    { id: "sd_fosfo_systemic", drugs: ["fosfomycin"], sites: ["pyelonephritis", "bacteraemia", "cns", "endocarditis"], code: "site_urine_only", reason: "Fosfomycin tablets only treat bladder infections. Not enough reaches the kidney or blood", source: "IDSA UTI" },
+    { id: "sd_moxi_uti", drugs: ["moxifloxacin"], sites: ["lower_uti", "pyelonephritis"], code: "site_low_urine", reason: "Little of it comes out in the urine, so avoid it for urine infections", source: "Sanford / EUCAST" },
+    { id: "sd_csf_pen", drugs: ["cefazolin", "cefuroxime", "clindamycin", "azithromycin", "doxycycline", "tigecycline"], sites: ["cns"], code: "site_csf", reason: "It does not get into the brain fluid (CSF) well enough for meningitis", source: "IDSA Meningitis" },
+    { id: "sd_csf_ag_mono", drugs: ["gentamicin", "amikacin", "plazomicin"], sites: ["cns"], monoOnly: true, code: "site_csf", reason: "Aminoglycosides alone fail in meningitis. Too little reaches the brain fluid (CSF)", source: "IDSA Meningitis" }
   ];
 
   /* ------------------------------------------------------------------ SUB_TARGETS (plan §3.6) --- */
@@ -197,7 +197,7 @@
       drugs: THIRD_GEN_CEPHS,
       status: "not_expected",
       code: "ampc",
-      reason: "AmpC switches on during treatment with 3rd-gen cephalosporins",
+      reason: "These bugs switch on an AmpC shield (an enzyme) during treatment, so 3rd-generation cephalosporins stop working",
       source: "IDSA AMR Guidance"
     },
     {
@@ -206,7 +206,7 @@
       drugs: ALL_CEPHS.concat(["clindamycin", "cotrimoxazole"]),
       status: "not_expected",
       code: "intrinsic",
-      reason: "Enterococci are intrinsically resistant to cephalosporins, clindamycin and TMP-SMX in vivo",
+      reason: "Enterococci are born resistant to cephalosporins, clindamycin and co-trimoxazole in the body, even if the lab says otherwise",
       source: "CLSI M100 Appendix B"
     },
     {
@@ -216,7 +216,7 @@
       sites: ["bacteraemia"],
       status: "variable",
       code: "merino",
-      reason: "MERINO trial: higher mortality with pip-taz than meropenem in ESBL bacteraemia",
+      reason: "A big trial (MERINO) found more deaths with pip-taz than meropenem for ESBL bloodstream infections",
       source: "MERINO (Harris et al., JAMA)"
     },
     {
@@ -225,7 +225,7 @@
       drugs: ALL_CEPHS,
       status: "not_expected",
       code: "intrinsic",
-      reason: "Listeria has intrinsic resistance to all cephalosporins",
+      reason: "Listeria is born resistant to every cephalosporin",
       source: "CLSI M100"
     },
     {
@@ -234,7 +234,7 @@
       drugs: ALL_CARBAPENEMS,
       status: "not_expected",
       code: "intrinsic",
-      reason: "Intrinsic L1 metallo-beta-lactamase hydrolyses all carbapenems",
+      reason: "This bug carries its own enzyme (L1 metallo-beta-lactamase) that breaks down every carbapenem",
       source: "CLSI M100 Appendix B"
     },
     {
@@ -244,7 +244,7 @@
       capStatus: "variable",
       monoOnly: true,
       code: "synergy_only",
-      reason: "Synergy partner only for Gram-positives; never aminoglycoside monotherapy",
+      reason: "For Gram-positive bugs it only helps alongside another drug. Never use it alone",
       source: "CLSI / IDSA"
     },
     {
@@ -254,7 +254,7 @@
       capStatus: "variable",
       monoOnly: true,
       code: "never_alone",
-      reason: "Never monotherapy: rapid single-step resistance emerges on rifampicin alone",
+      reason: "Never use it alone: bugs become resistant to rifampicin within days",
       source: "IDSA"
     },
     {
@@ -273,7 +273,7 @@
       drugs: ["meropenem_vaborbactam", "imipenem_relebactam"],
       status: "not_expected",
       code: "oxa48",
-      reason: "OXA-48 is not inhibited by vaborbactam or relebactam",
+      reason: "The OXA-48 enzyme is not blocked by vaborbactam or relebactam",
       source: "IDSA AMR Guidance"
     },
     {
@@ -282,7 +282,7 @@
       drugs: ["ceftazidime_avibactam", "meropenem_vaborbactam", "imipenem_relebactam"],
       status: "not_expected",
       code: "mbl",
-      reason: "Metallo-beta-lactamase (NDM/VIM/IMP) resists avibactam, vaborbactam and relebactam",
+      reason: "The NDM-type enzyme (metallo-beta-lactamase) is not blocked by avibactam, vaborbactam or relebactam",
       source: "IDSA AMR Guidance"
     },
     {
@@ -291,7 +291,7 @@
       drugs: ["aztreonam"],
       status: "variable",
       code: "mbl",
-      reason: "Aztreonam resists MBL, but MBL producers frequently co-carry ESBL or AmpC",
+      reason: "Aztreonam survives the NDM enzyme, but these bugs often carry extra ESBL or AmpC enzymes too",
       source: "IDSA AMR Guidance"
     },
     {
@@ -300,7 +300,7 @@
       drugs: ["aztreonam_avibactam"],
       status: "expected",
       code: "mbl_active",
-      reason: "Aztreonam-avibactam blocks co-carried serine beta-lactamases while resisting MBL",
+      reason: "Aztreonam-avibactam survives the NDM enzyme and also blocks the extra enzymes these bugs carry",
       source: "IDSA AMR Guidance"
     },
     {
@@ -309,7 +309,7 @@
       drugs: ["cefiderocol"],
       status: "variable",
       code: "mbl_variable",
-      reason: "Cefiderocol retains activity against many MBLs, though NDM MICs can vary",
+      reason: "Cefiderocol often still works against NDM bugs, but not always",
       source: "IDSA AMR Guidance"
     },
     {
@@ -318,7 +318,7 @@
       drugs: ["colistin"],
       status: "variable",
       code: "polymyxin_caution",
-      reason: "Last-resort polymyxin with variable clinical cure and significant nephrotoxicity",
+      reason: "Last-resort drug: it does not always cure, and it can harm the kidneys",
       source: "IDSA AMR Guidance"
     }
   ];
@@ -332,7 +332,7 @@
       unionStatus: "expected",
       allowDoubleBl: true,
       label: "Synergistic",
-      reason: "Avibactam protects aztreonam from ESBL/AmpC while aztreonam resists NDM/MBL hydrolysis",
+      reason: "Stronger together: aztreonam survives the NDM enzyme, and avibactam shields it from the bug's other enzymes",
       source: "IDSA AMR Guidance"
     },
     {
@@ -342,7 +342,7 @@
       unionStatus: "expected",
       allowDoubleBl: true,
       label: "Synergistic",
-      reason: "Dual beta-lactam PBP saturation (PBP4 + PBP2/3) for E. faecalis endocarditis/bacteraemia",
+      reason: "Stronger together: the two drugs block different targets in the bug's wall. Used for E. faecalis heart-valve and blood infections",
       source: "AHA / ESC Endocarditis"
     },
     {
@@ -352,7 +352,7 @@
       unionStatus: "expected",
       allowDoubleBl: false,
       label: "Synergistic",
-      reason: "Cell-wall disruption enhances aminoglycoside entry (confirm HLAR susceptibility)",
+      reason: "Stronger together: ampicillin opens the bug's wall so gentamicin gets in (check the lab says no high-level gentamicin resistance)",
       source: "IDSA / AHA"
     }
   ];
@@ -366,7 +366,7 @@
       match: function (a, b) {
         return (a.id === "vancomycin" && b.id === "piptazo") || (b.id === "vancomycin" && a.id === "piptazo");
       },
-      text: "Vancomycin + Pip-Taz: kidney injury alarm (increased AKI risk; consider cefepime or meropenem)"
+      text: "Kidney alarm: vancomycin plus pip-taz raises the risk of kidney injury. Cefepime or meropenem is a safer partner"
     },
     {
       id: "ph_nephro_combo",
@@ -377,7 +377,7 @@
         var isAg = function (x) { return x.family === "aminoglycoside"; };
         return (isGlycoOrPoly(a) && isAg(b)) || (isGlycoOrPoly(b) && isAg(a));
       },
-      text: "Additive nephrotoxicity warning (avoid combining polymyxin or glycopeptide with aminoglycoside unless essential)"
+      text: "Kidney alarm: these two together can harm the kidneys. Combine only if there is no other choice"
     },
     {
       id: "ph_double_anaer",
@@ -387,7 +387,7 @@
         var hasCdiff = targets && targets.indexOf("cdiff") !== -1;
         return !hasCdiff && a.anaer && b.anaer;
       },
-      text: "Redundant double anaerobic coverage (do not combine two anti-anaerobic agents)"
+      text: "Do not combine: both drugs already kill anaerobes (bugs that live without air). The second one adds side effects, not kills"
     },
     {
       id: "ph_double_bl",
@@ -409,7 +409,7 @@
         }
         return true;
       },
-      text: "Redundant double beta-lactam regimen (no added spectrum; elevated toxicity/resistance risk)"
+      text: "Do not combine: these are two beta-lactams (the penicillin family). The second one kills nothing new and adds side effects"
     },
     {
       id: "ph_same_class",
@@ -418,7 +418,7 @@
       match: function (a, b) {
         return a.family && b.family && a.family === b.family;
       },
-      text: "Two drugs from the same antibiotic class (redundant mechanism)"
+      text: "Do not combine: both drugs are from the same family and work the same way"
     },
     {
       id: "ph_redundant_gpc",
@@ -432,7 +432,7 @@
             (b.id === "daptomycin" && (a.id === "vancomycin" || a.id === "teicoplanin" || a.id === "dalbavancin"))) return true;
         return false;
       },
-      text: "Redundant Gram-positive agents (do not combine linezolid, vancomycin or daptomycin)"
+      text: "Do not combine: linezolid, vancomycin and daptomycin all do the same job on Gram-positive bugs"
     }
   ];
 
