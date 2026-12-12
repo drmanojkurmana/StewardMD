@@ -1980,6 +1980,7 @@
         // Cleared teaching ECG image (v2); withdrawn legacy paths show pending notice.
         ecgImage: isLegacy ? '' : rawImg,
         ecgImagePending: !!(e.ecgImagePending || isLegacy),
+        ecgImageCredit: e.ecgImageCredit || '',
         // Per-diagnosis content (content-only enrichment; UI components reused). Empty → block skipped.
         ecgStrip: e.ecgStrip || '',
         overview: e.overview || '',
@@ -2000,9 +2001,10 @@
       // where a third-party image was withdrawn, say plainly it is being redrawn.
       var img = kxImg(vm && (vm.ecgImage || vm.ecgImageUrl));
       if (img) {
+        var cap = (vm && vm.ecgImageCredit) ? ('Real 12-lead ECG (' + vm.ecgImageCredit + ')') : 'Example ECG, illustrative';
         return '<figure class="kx-ecg kx-lesson-strip kx-lesson-strip--img">' +
           '<img class="kx-lesson-ecg-img" src="' + esc(img) + '" alt="' + esc((vm.title || 'ECG') + ': example tracing') + '" loading="lazy">' +
-          '<figcaption class="kx-lesson-ecg-cap">Example ECG, illustrative</figcaption>' +
+          '<figcaption class="kx-lesson-ecg-cap">' + esc(cap) + '</figcaption>' +
         '</figure>';
       }
       if (vm && vm.ecgImagePending) {

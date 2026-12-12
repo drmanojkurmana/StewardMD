@@ -45,7 +45,9 @@ test("ECG content packs preserve all 1,141 lessons with no legacy images and no 
   const blogTitles = ecgs.filter((e) => /\[blog\]/i.test(String(e.title || "")));
   assert.equal(blogTitles.length, 0, "no lesson title carries a [blog] prefix");
   const pendingCount = ecgs.filter((e) => e.ecgImagePending === true).length;
-  assert.equal(pendingCount, 1137, "all 1,137 lessons that had legacy images are marked ecgImagePending");
+  const v2Count = ecgs.filter((e) => /^\/assets\/kardiox-learn-v2\/[a-z0-9-]+\.webp$/.test(String(e.ecgImage || ""))).length;
+  assert.equal(pendingCount + v2Count, 1137, "all 1,137 lessons that had legacy images are either v2-rendered or marked ecgImagePending");
+  assert.ok(v2Count >= 700 && pendingCount > 0, `expected v2 + pending split, got v2=${v2Count}, pending=${pendingCount}`);
   assert.ok(ecgs.every((e) => e.title && e.overview), "lesson text preserved on all 1,141 lessons");
 });
 
@@ -58,7 +60,11 @@ test("Image Library dist and placement shards contain no legacy ECGs and every p
     itemsBySys.set(s.slug, body.items);
     for (const it of body.items) {
       assert.doesNotMatch(String(it.s || ""), /kardiox-learn\//, "no legacy ECG URL in " + s.slug);
-      assert.notEqual(it.f, "ECG library", "no unverified ECG library items in " + s.slug);
+      if (it.f === "ECG library") {
+        assert.equal(it.o, "stewardmd", "ECG library item must be stewardmd origin: " + it.s);
+        assert.equal(it.li, "CC BY 4.0", "ECG library item must carry CC BY 4.0 licence: " + it.s);
+        assert.match(String(it.s || ""), /^\/assets\/kardiox-learn-v2\/[a-z0-9-]+\.webp$/, "ECG library item must point to v2 webp");
+      }
     }
   }
   const placeDir = path.join(dir, "place");

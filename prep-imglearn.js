@@ -30,6 +30,7 @@
     var isLegacy = /^\/?assets\/kardiox-learn\//.test(String(rawImg));
     var title = String(e.title || "").replace(/^\[blog\]\s*/i, "");
     return { id: e.id || "", img: isLegacy ? "" : rawImg, pending: !!(e.ecgImagePending || isLegacy || !rawImg),
+      credit: e.ecgImageCredit || "",
       title: title, cat: e.category || "", finding: tags, dx: title, reason: reason, measurements: e.measurements || "" };
   }
   var PURE = { ecgEntries: ecgEntries, ecgCats: ecgCats, ecgCard: ecgCard };
@@ -85,8 +86,10 @@
 
   function cardHtml(c, esc) {
     var kx = kxOn() ? '<button type="button" class="pn-btn" data-act="il-kx" data-id="' + esc(c.id) + '">Open in KardiqX</button>' : "";
-    var fig = c.img
-      ? '<img src="' + esc(c.img) + '" alt="ECG: ' + esc(c.title) + '" loading="lazy" decoding="async"><figcaption class="pn-mut"><small>Teaching ECG (KardiqX)</small></figcaption>'
+    var src = (c.img && c.img.charAt(0) === "/" && G.SMD_API_BASE) ? (G.SMD_API_BASE + c.img) : c.img;
+    var cap = c.credit ? ("Real 12-lead ECG (" + c.credit + ")") : "Teaching ECG (KardiqX)";
+    var fig = src
+      ? '<img src="' + esc(src) + '" alt="ECG: ' + esc(c.title) + '" loading="lazy" decoding="async"><figcaption class="pn-mut"><small>' + esc(cap) + '</small></figcaption>'
       : '<div class="pn-il-pending" role="status">ECG image being redrawn</div>';
     return '<article class="pn-il-card"><figure class="pn-il-fig">' + fig + '</figure>' +
       '<div class="pn-il-body"><h3>' + esc(c.title) + '</h3>' +

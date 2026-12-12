@@ -16,7 +16,7 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
   (`.igl-*`, follows `body.dark`), loaded in `index.html` at `?v=imglib1`.
 - **Data (no hand copying, no image files duplicated):** `tools/build-image-library.mjs`
   reads the Knowledge Library figures (`kb/reference`, `kb/diseases` `figures[]`),
-  PrepNucleus lesson images (`prep/lessons/v1` `vis.kind "image"`), cleared ECGs only (`SMD_KARDIOX_CONTENT.ecgs`, `commons`/`stewardmd` origin with non-NC/ND licence — legacy 872 `assets/kardiox-learn/` images withdrawn in `licecg` Phase 1), the Eye and PSM chart atlases (`prep/imglearn/*.json`),
+  PrepNucleus lesson images (`prep/lessons/v1` `vis.kind "image"`), cleared ECGs only (`SMD_KARDIOX_CONTENT.ecgs`, `commons`/`stewardmd` origin with non-NC/ND licence — legacy 872 `assets/kardiox-learn/` images withdrawn in `licecg` Phase 1; 634 PTB-XL CC BY 4.0 WebPs under `assets/kardiox-learn-v2/` added in Phase 2), the Eye and PSM chart atlases (`prep/imglearn/*.json`),
   the specialty learn media (`ophthalmos/learn/media/credits.json`, Tokós, Narkē),
   licence-cleared CliniX skill images (`clinix/media/manifest.json`, cleared only) and
   the pearl figures (`prep/pearl-figs/credits.json`). Plus openly licensed pathology and histology

@@ -91,9 +91,9 @@ try {
   const hasBlogLib = await ev(`return [].some.call(document.querySelectorAll("#kxLibSections .kx-lib-row"), function(r){ return /\\[blog\\]/i.test(r.textContent); });`);
   ok(hasBlogLib === false, "KardiQ X Learn library has zero [blog] prefixes");
 
-  await ev(`SMD_KARDIOX_ROUTER.openLesson("tb-ecg-blog-high-grade-avb"); return 1;`);
+  await ev(`SMD_KARDIOX_ROUTER.openLesson("brugada-01"); return 1;`);
   ok(await until(`var s=document.getElementById("kxScroll"); return !!(s && /ECG image being redrawn/.test(s.textContent));`, 10000),
-    "withdrawn lesson displays 'ECG image being redrawn'");
+    "withdrawn/unmatched lesson displays 'ECG image being redrawn'");
 
   const lesState = JSON.parse(await ev(`
     var s = document.getElementById("kxScroll");
@@ -126,15 +126,16 @@ try {
   const pnState = JSON.parse(await ev(`
     var cards = document.querySelectorAll(".pn-il-card");
     var pending = document.querySelectorAll(".pn-il-pending").length;
-    var imgs = [].filter.call(document.querySelectorAll(".pn-il-fig img"), function(i){ return /kardiox-learn/.test(i.getAttribute("src")||""); }).length;
+    var legacyImgs = [].filter.call(document.querySelectorAll(".pn-il-fig img"), function(i){ return /^\\/?assets\\/kardiox-learn\\//.test(i.getAttribute("src")||""); }).length;
+    var v2Imgs = [].filter.call(document.querySelectorAll(".pn-il-fig img"), function(i){ return /\\/assets\\/kardiox-learn-v2\\//.test(i.getAttribute("src")||""); }).length;
     var hasBlog = [].some.call(cards, function(c){ return /\\[blog\\]/i.test(c.textContent); });
-    return JSON.stringify({ cards: cards.length, pending: pending, imgs: imgs, hasBlog: hasBlog });
+    return JSON.stringify({ cards: cards.length, pending: pending, legacyImgs: legacyImgs, v2Imgs: v2Imgs, hasBlog: hasBlog });
   `));
-  ok(pnState.pending === 1141 && pnState.imgs === 0 && !pnState.hasBlog,
-    `PrepNucleus ECG atlas shows ${pnState.pending} pending notices, 0 legacy images, and no [blog]`);
+  ok(pnState.pending === 427 && pnState.v2Imgs === 714 && pnState.legacyImgs === 0 && !pnState.hasBlog,
+    `PrepNucleus ECG atlas shows ${pnState.v2Imgs} v2 ECGs, ${pnState.pending} pending notices, 0 legacy images, and no [blog]`);
 
-  const legacyNet = netReqs.filter((u) => /kardiox-learn/.test(u));
-  ok(legacyNet.length === 0, `zero network requests to kardiox-learn/ (got ${legacyNet.length})`);
+  const legacyNet = netReqs.filter((u) => /\/assets\/kardiox-learn\//.test(u));
+  ok(legacyNet.length === 0, `zero network requests to /assets/kardiox-learn/ (got ${legacyNet.length})`);
   ok(errors.length === 0, `zero uncaught JS exceptions (got ${errors.length})`);
 } catch (e) {
   console.error("HARNESS ERROR:", e.message);
