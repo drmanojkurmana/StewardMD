@@ -43,6 +43,18 @@ account lookup minted an `identitytoolkit` token, the Firestore profile read and
 403 "insufficient authentication scopes" (shown as `fs_get 403` / `fs_commit (403)`). It now caches per scope.
 Test: `test/fbadmin-token-scope.test.mjs`.
 
+## Verification email action links confirm before acting (2026-12-12, secvlink Finding 1)
+The approve/reject links in the manual-review email (`functions/api/verify-doctor.js`) are signed by
+`functions/_verify_action.js`: HMAC-SHA256 over `uid|action|reg|exp` with `VERIFY_ADMIN_TOKEN`, 7-day
+expiry. Opening the link (`GET /api/verifications/action`) only shows a confirm page and changes nothing,
+so inbox link scanners and prefetchers cannot approve or block anyone; the page's POST is what acts.
+Expired, altered (including a swapped reg number or action) and old-format links (no `exp`, the previous
+`uid|action` signature) are refused and show "open the admin console". Every value interpolated into the
+confirm and result pages is HTML-escaped. Ships on with no flag (owner-approved security fix).
+Tests: `test/verifications-action.test.mjs` (GET never changes state, tamper/expiry/old-format refused,
+valid POST approves and rejects, escaping). Existing `verify-roles`, `trial-once-routes` and
+`verify-nmc-live` suites still pass.
+
 ## PrepNucleus free access (2026-12-04)
 User control gains a "PrepNucleus Pro" section (give for a period or with no end date, remove). The coupon card
 is now "Coupons: Pro and PrepNucleus": choose what a code unlocks, and for PrepNucleus whether only verified
