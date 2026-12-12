@@ -1096,7 +1096,7 @@
     reasoning: function () { openDxChooser(); },
     search: function () { if (typeof openSearch === "function") openSearch(); else if (window.MEDDB) MEDDB.openList(); },
     cases: function () { if (typeof openMyCases === "function") openMyCases(); else toast("My Cases unavailable"); },
-    calculators: function () { if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else toast("Calculators loading…"); },
+    calculators: function (opts) { if (opts && opts.id && window.MEDCALC && MEDCALC.open) MEDCALC.open(opts.id); else if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else toast("Calculators loading…"); },
     guidelines: function () { if (window.SB && SB.openRef) SB.openRef("guidelines"); else toast("Guidelines loading…"); },
     drugs: function () { if (window.MEDDB && MEDDB.openList) MEDDB.openList(); else toast("Drugs database loading…"); },
     govschemes: function () { if (window.SMD_GOVSCHEMES) SMD_GOVSCHEMES.open(); },
@@ -1443,8 +1443,8 @@
       }
       var key = map[r] || (ACT[r] ? r : null);
       if (key === "home") { try { closeAllModules && closeAllModules(); } catch (e) {} return; }
-      // PrepNucleus and Kardia take link opts (a shared id / a stable deep link); every other entry opens as before.
-      if (key && ACT[key]) { try { if (key === "prep" || key === "kardia") ACT[key](opts); else ACT[key](); } catch (e) {} }
+      // PrepNucleus, Kardia and Calculators take link opts (a shared id / a stable deep link); every other entry opens as before.
+      if (key && ACT[key]) { try { if (key === "prep" || key === "kardia" || key === "calculators") ACT[key](opts); else ACT[key](); } catch (e) {} }
     };
   } catch (e) {}
   // --- Resume where you left off. iOS suspends a backgrounded app and, under memory pressure,

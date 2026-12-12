@@ -1215,6 +1215,8 @@
       // scheme; kardia.js openDeep lands on that exact item). Additive: prep parsing above is untouched.
       var km = /^stewardmd:\/\/kardia\/([A-Za-z]+)\/([A-Za-z0-9_.\-]{1,64})(?:[/?#].*)?$/.exec(s);
       if (km && !ropts) ropts = { deep: { kind: km[1].toLowerCase(), id: km[2] } };
+      var cm = /^stewardmd:\/\/calculators\/([A-Za-z0-9_.\-]{1,64})(?:[/?#].*)?$/.exec(s);
+      if (cm && !ropts) ropts = { id: cm[1] };
       var tries = 0;
       (function go() {
         if (route === "codeblue") {

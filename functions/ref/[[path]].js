@@ -21,6 +21,8 @@ function notFound() {
   });
 }
 
+const CALC_ALIAS = { blood_volume: "ebv", ldl_friedewald: "ldl" };
+
 export async function onRequest(context) {
   const { request, env } = context;
   if (!isSeoPagesEnabled(env)) {
@@ -42,6 +44,11 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const parsed = parseRefPath(url.pathname);
   if (!parsed) return notFound();
+
+  if (parsed.kind === "calculators" && Object.prototype.hasOwnProperty.call(CALC_ALIAS, parsed.slug)) {
+    const dest = new URL(`/ref/calculators/${CALC_ALIAS[parsed.slug]}`, url.origin);
+    return Response.redirect(dest.toString(), 301);
+  }
 
   const entry = resolveRefEntry(parsed.kind, parsed.slug);
   if (!entry) return notFound();
