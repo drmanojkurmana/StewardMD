@@ -86,12 +86,13 @@
     "severityClassification": "Clinical classification: I. Acute pericarditis (<6 weeks) - A. Fibrinous, B. Effusive (serous or sanguineous); II. Subacute pericarditis (6 weeks to 6 months) - A. Effusive-constrictive, B. Constrictive; III. Chronic pericarditis (>6 months) - A. Constrictive, B. Adhesive (nonconstrictive). Etiologic classification: infectious, noninfectious, and presumed autoimmune. Table 281-2 distinguishes tamponade, constrictive pericarditis, restrictive cardiomyopathy, right ventricular myocardial infarction, and effusive-constrictive pericarditis by clinical, ECG, echocardiographic, and CT/MRI features (Harrison 22e p.2078, p.2080).",
     "references": [
       "Harrison 22e p.2078-2084",
-      "Harrison 22e Chapter 281, Pericardial Disease"
+      "Harrison 22e Chapter 281, Pericardial Disease",
+      "Schulz-Menger J, et al. 2025 ESC Guidelines for the management of myocarditis and pericarditis. Eur Heart J 2025. doi:10.1093/eurheartj/ehaf192"
     ],
     "crossLinks": [],
     "management": [
-      "Treat acute idiopathic or viral pericarditis with a non-steroidal anti-inflammatory drug plus colchicine, the latter added to speed resolution and reduce recurrence",
-      "Reserve corticosteroids for refractory, recurrent, or specific-aetiology disease (autoimmune or uraemic) where anti-inflammatories are contraindicated or ineffective, and restrict strenuous exertion until symptoms and inflammatory markers settle",
+      "Treat acute idiopathic or viral pericarditis with a non-steroidal anti-inflammatory drug plus colchicine, the latter added to speed resolution and reduce recurrence, continuing for at least 3 to 6 months with colchicine stopped last once remission is sustained",
+      "Reserve low-to-moderate dose corticosteroids for failure of first-line therapy or specific-aetiology disease (autoimmune or uraemic); for refractory or recurrent disease with raised CRP use an IL-1 inhibitor such as anakinra or rilonacept (ESC 2025); restrict strenuous exertion for an initial month, then individualise by symptoms, inflammation and arrhythmia",
       "Direct therapy at the underlying cause: antituberous chemotherapy for tuberculous pericarditis, dialysis for uraemic disease, and drainage with antineoplastic treatment for malignant effusion",
       "Treat cardiac tamponade as an emergency with urgent pericardiocentesis or surgical drainage to relieve obstruction to ventricular filling, supporting the circulation with intravenous fluids while awaiting drainage",
       "Manage established constrictive pericarditis definitively with pericardiectomy, reserving a trial of anti-inflammatory therapy for transient constriction",
@@ -122,7 +123,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Treat acute idiopathic or viral pericarditis with a non-steroidal anti-inflammatory drug plus colchicine, the latter added to speed resolution and reduce recurrence"
+          "action": "Targeted management: Treat acute idiopathic or viral pericarditis with a non-steroidal anti-inflammatory drug plus colchicine, the latter added to speed resolution and reduce recurrence, continuing for at least 3 to 6 months with colchicine stopped last once remission is sustained"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
