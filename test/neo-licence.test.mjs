@@ -41,6 +41,35 @@ test("every file cites each source by name, year (accessed) and URL", () => {
   }
 });
 
+test("phase 2 files: every quoted object carries own-words text, never the quote verbatim", () => {
+  const phase2 = ["dose-bands-ai.json", "dose-bands-other.json", "prep.json", "infusions.json", "fluids.json", "tdm.json", "paed-register.json"];
+  let checked = 0;
+  for (const f of phase2) {
+    const stack = [load(f)];
+    while (stack.length) {
+      const n = stack.pop();
+      if (Array.isArray(n)) { stack.push.apply(stack, n); continue; }
+      if (!n || typeof n !== "object") continue;
+      if (typeof n.quote === "string") {
+        checked++;
+        assert.ok(typeof n.text === "string" && n.text.trim(), f + ": quoted object has no own-words text: " + String(n.quote).slice(0, 60));
+        assert.notEqual(n.text.trim(), n.quote.trim(), f + ": text must not copy the quote verbatim");
+        assert.ok(!/[—–]/.test(n.text), f + ": text has an em dash or en dash: " + n.text.slice(0, 60));
+      }
+      Object.values(n).forEach((v) => stack.push(v));
+    }
+  }
+  assert.ok(checked > 600, "expected phase 2 quoted objects to be checked, got " + checked);
+});
+
+test("the app never displays a source quote (hub source line and paediatric dose block)", () => {
+  const hub = readFileSync(new URL("../neo-hub.js", import.meta.url), "utf8");
+  const dose = readFileSync(new URL("../neo-dose.js", import.meta.url), "utf8");
+  assert.ok(!hub.includes("item.quote"), "neo-hub srcLine must not print item.quote");
+  assert.ok(!dose.includes("p.quote"), "neo-dose must not print the paediatric register quote");
+  assert.ok(hub.includes("being prepared"), "neo-hub must say plainly when an own-words summary is pending");
+});
+
 test("gentamicin, vancomycin, amikacin and phenobarbital are high-alert (audit 02)", () => {
   const want = { "dose-bands-ai.json": ["gentamicin", "vancomycin", "amikacin"], "dose-bands-other.json": ["phenobarbital"] };
   for (const [f, ids] of Object.entries(want)) {

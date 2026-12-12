@@ -60,6 +60,7 @@
     "auc_target": {
       "lo": 400, "hi": 600, "unit": "mg·h/L", "assumes_mic_mg_l": 1,
       "label": "Daily AUC target for serious MRSA infection (adults and paediatrics)",
+      "text": "Aim for a daily AUC of 400 to 600 mg·h/L when MIC is 1 mg/L, balancing effect against kidney injury risk.",
       "src": "tdm-vanco-2020",
       "quote": "Daily AUC values (assuming a MICBMD of 1 mg/L) should be main- tained between 400 and 600 mg·h/L to maximize efficacy and minimize the likelihood of AKI."
     },
@@ -69,6 +70,7 @@
         "label": "Neonates and infants up to 3 months: dose range to reach AUC 400 mg·h/L",
         "auc_target": 400, "unit": "mg·h/L", "assumes_mic_mg_l": 1, "age_max_months": 3,
         "dose": { "lo": 10, "hi": 20, "unit": "mg/kg" }, "every_h": { "lo": 8, "hi": 48 },
+        "text": "In neonates and infants up to 3 months, 10 to 20 mg/kg every 8 to 48 hours is the range reported to reach AUC 400 mg·h/L (MIC 1 mg/L), varying with postmenstrual age, weight and creatinine.",
         "src": "tdm-vanco-2020",
         "quote": "Doses recommended to achieve an AUC of 400 mg·h/L (assuming a MIC of 1 mg/L) in neonates and infants up to 3 months old range from 10 to 20 mg/kg every 8 to 48 hours, depending on postmenstrual age, weight, and SCr (A-II)."
       },
@@ -76,6 +78,7 @@
         "id": "neo-trough-surrogate-frymoyer",
         "label": "Trough 7 to 11 mg/L predicted AUC24 above 400 in at least 90% of neonates (Frymoyer model)",
         "trough": { "lo": 7, "hi": 11, "unit": "mg/L" }, "auc_gt": 400, "pct_neonates_min": 90,
+        "text": "In the Frymoyer model, troughs of 7 to 11 mg/L predicted AUC24 over 400 in at least 90% of neonates.",
         "src": "tdm-vanco-2020",
         "quote": "trough concentra- tions ranging from 7 to 11 mg/L were highly predictive of an AUC 24 of >400 mg·h/L in at least 90% of neonates."
       },
@@ -83,12 +86,14 @@
         "id": "neo-trough-surrogate-stockmann",
         "label": "Trough 11 mg/L predicted AUC of 400 or more in 93% of neonates, but trough alone is imprecise",
         "trough": { "v": 11, "unit": "mg/L" }, "auc_min": 400, "pct_neonates": 93,
+        "text": "A trough of 11 mg/L predicted AUC of 400 or more in 93% of neonates in the Stockmann data, but trough alone remains imprecise.",
         "src": "tdm-vanco-2020",
         "quote": "While a trough concentration of 11 mg/L predicted the attainment of an AUC of ≥400 mg·h/L in 93% of neonates, Stockmann and colleagues noted that a trough concen- tration alone did not precisely predict AUC and concluded that Bayesian ap- proaches to support vancomycin dosing decisions for neonates in the clinical setting are needed."
       },
       {
         "id": "neo-no-consensus",
         "label": "No consensus neonatal dosing model",
+        "text": "The experts reviewed did not agree on one best neonatal dosing model.",
         "src": "tdm-vanco-2020",
         "quote": "However, when evaluating published neonatal PK models, no consensus on an optimal dosing regimen was achieved by experts on neonatal vancomycin, Zhao et al reported."
       }
@@ -96,6 +101,7 @@
     "trough_only": {
       "trough": { "lo": 15, "hi": 20, "unit": "mg/L" },
       "label": "Trough-only monitoring at 15 to 20 mg/L is no longer recommended (serious MRSA)",
+      "text": "Chasing troughs of 15 to 20 mg/L alone is no longer advised for serious MRSA infection.",
       "src": "tdm-vanco-2020",
       "quote": "Trough-only monitoring, with a target of 15 to 20 mg/L, is no longer recommended based on efficacy and nephrotoxicity data in patients with serious infections due to MRSA (A-II)."
     },
@@ -103,12 +109,14 @@
       {
         "label": "Two-level sampling for equation-based AUC: post-distributional peak and trough in the same interval",
         "peak_after_end_of_infusion_h": { "lo": 1, "hi": 2 },
+        "text": "For equation-based AUC, draw a post-distribution peak 1 to 2 hours after the infusion ends plus a trough in the same interval, ideally at steady state.",
         "src": "tdm-vanco-2020",
         "quote": "It is preferred that a near steady-state, postdistributional peak (1 to 2 hours after end of infusion) and trough con- centrations within the same dosing interval (if possible) are used when estimating the AUC with the equation- based methods."
       },
       {
         "label": "Scale the one-interval AUC to 24 h by the number of doses per day",
         "example": { "multiplier": 2, "interval_h": 12 },
+        "text": "To get AUC24 from one interval, multiply by the doses per day (for example x2 for a 12 hour interval).",
         "src": "tdm-vanco-2020",
         "quote": "AUC must be multiplied by 2 for a 12-hour dosing interval to calculate the true AUC 24"
       }
@@ -167,7 +175,7 @@
       {
         "id": "auc-inf-worksheet",
         "name": "AUC during infusion (worksheet form, zero start concentration after a loading dose)",
-        "text": "Area during infusion = [Ce + Ct (zero if loading dose)]/2 x infusion duration",
+        "text": "During the infusion, AUC = average of the start (Ce) and end (Ct) concentrations, with Ct counted as zero after a loading dose, multiplied by the infusion duration.",
         "src": "tdm-vanco-worksheet",
         "quote": "Area during infusion = [Ce + Ct(zero if loading dose))/2) x infusion duration"
       },
@@ -207,11 +215,13 @@
           { "crcl_ml_min": { "min": 40, "max": 59 }, "every_h": 36 },
           { "crcl_ml_min": { "min": 20, "max": 39 }, "every_h": 48 }
         ],
+        "text": "Hartford style fixed dosing: 7 mg/kg per dose, with the interval set by creatinine clearance (every 24 h at 60 or more, 36 h at 40 to 59, 48 h at 20 to 39 mL/min).",
         "src": "tdm-nicolau1995",
         "quote": "We initiated an ODA program at our institution that utilizes a fixed 7-mg/kg intravenous dose with a drug administration interval based on estimated creatinine clearance: > or = 60 ml/min every 24 h (q24h), 59 to 40 ml/min q36h, and 39 to 20 ml/min q48h. Subsequent interval adjustments are made by using a single concentration in serum and a nomogram designed for monitoring of ODA therapy."
       },
       "level_window": {
         "hours_post_dose": { "lo": 6, "hi": 14 },
+        "text": "With once-daily gentamicin, a mid-interval level 6 to 14 hours after the dose was used with nomogram assessment.",
         "src": "tdm-gent-tdm-audit",
         "quote": "If once daily dosing was used, obtaining a mid-interval gentamicin concentration 6–14 hours post initial dose administration, followed by Hartford nomogram assessment was considered appropriate."
       },
@@ -220,33 +230,41 @@
     "neonatal_gentamicin": {
       "nice": [
         { "id": "trough-timing", "label": "Measure trough immediately before the second dose",
+          "text": "Draw the gentamicin trough just before the second dose is given.",
           "src": "tdm-nice-ng195",
           "quote": "If giving a second dose of gentamicin, measure the trough blood gentamicin concentration immediately before giving the second dose. Take the trough concentrations into account before giving the third dose of gentamicin." },
         { "id": "trough-target", "label": "Trough target", "trough_lt": { "v": 2, "unit": "mg/litre" },
           "long_course": { "doses_gt": 3, "trough_lt": { "v": 1, "unit": "mg/litre" } },
+          "text": "Aim for troughs under 2 mg/litre; if treatment runs past 3 doses, aim under 1 mg/litre.",
           "src": "tdm-nice-ng195",
           "quote": "Adjust the gentamicin dose interval, aiming to achieve trough concentrations of less than 2 mg/litre. If the course of gentamicin lasts for more than 3 doses, aim for a trough concentration of less than 1 mg/litre." },
         { "id": "peak-selected", "label": "Consider peak levels in selected babies (for example macrosomia, birthweight more than 4.5 kg)",
           "bw_gt": { "v": 4.5, "unit": "kg" },
+          "text": "Peak levels may be worth checking in selected babies, for example with macrosomia (birthweight over 4.5 kg).",
           "src": "tdm-nice-ng195",
           "quote": "macrosomia (birthweight more than 4.5 kg)" },
         { "id": "peak-timing", "label": "Peak drawn 1 hour after starting gentamicin", "hours_after_start": 1,
+          "text": "Take the gentamicin peak 1 hour after the dose starts.",
           "src": "tdm-nice-ng195",
           "quote": "When measuring peak blood gentamicin concentrations, take the measurement 1 hour after starting gentamicin." },
         { "id": "peak-low", "label": "Gram-negative or staphylococcal infection: consider a higher dose if peak is below 8 mg/litre",
           "peak_lt": { "v": 8, "unit": "mg/litre" },
+          "text": "For Gram-negative or staphylococcal infection, a peak under 8 mg/litre is a prompt to consider a larger dose.",
           "src": "tdm-nice-ng195",
           "quote": "If a baby has a Gram-negative or staphylococcal infection, consider increasing the dose of gentamicin if the peak concentration is less than 8 mg/litre." },
         { "id": "no-withhold", "label": "Do not withhold a dose while waiting for a trough unless renal impairment",
+          "text": "Do not hold a gentamicin dose just because a trough result is delayed, unless kidney function is impaired.",
           "src": "tdm-nice-ng195",
           "quote": "Do not withhold a dose of gentamicin because of delays in getting a trough concentration measurement, unless there is evidence of impaired renal function" }
       ],
       "fda": [
         { "id": "levels", "label": "Pediatric label: avoid prolonged peaks above 12 mcg/mL and troughs above 2 mcg/mL",
           "peak_avoid_gt": { "v": 12, "unit": "mcg/mL" }, "trough_avoid_gt": { "v": 2, "unit": "mcg/mL" },
+          "text": "Paediatric label limits: keep peaks from running prolonged above 12 mcg/mL and troughs above 2 mcg/mL.",
           "src": "tdm-fda-gent-peds",
           "quote": "When monitoring peak concentrations after intramuscular or intravenous administration, dosage should be adjusted so that prolonged levels above 12 mcg/mL are avoided. When monitoring trough concentrations (just prior to the next dose), dosage should be adjusted so that levels above 2 mcg/mL are avoided." },
         { "id": "expected-peak", "label": "Expected peak after IM injection", "peak": { "lo": 3, "hi": 5, "unit": "mcg/mL" }, "minutes_after_im": { "lo": 30, "hi": 60 },
+          "text": "After IM injection, peaks of 3 to 5 mcg/mL are expected at 30 to 60 minutes.",
           "src": "tdm-fda-gent-peds",
           "quote": "For example, the peak concentration (at 30 to 60 minutes after intramuscular injection) is expected to be in the range of 3 to 5 mcg/mL." },
         { "id": "half-life-bw", "label": "Serum half-life in premature infants by weight",
@@ -255,6 +273,7 @@
             { "wt": { "min": 1500, "max": 2000, "unit": "g" }, "t_half_h": 8 },
             { "wt": { "gt": 2000, "unit": "g" }, "t_half_h": 5, "approx": true }
           ],
+          "text": "Premature infant gentamicin half-life by weight: about 11.5 hours under 1500 g, 8 hours at 1500 to 2000 g, and about 5 hours over 2000 g.",
           "src": "tdm-fda-gent-peds",
           "quote": "In premature infants weighing less than 1500 grams, the half-life is 11 ½ hours; in those weighing 1500 to 2000 grams, the half-life is eight hours; in those weighing over 2000 grams, the half-life is approximately five hours." }
       ]
