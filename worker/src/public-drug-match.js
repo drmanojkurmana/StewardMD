@@ -426,7 +426,8 @@ export function candidateFormsFromBrandRows(rows) {
   const seen = new Set();
   for (const row of rows || []) {
     if (!row) continue;
-    let normForm = normalizeDosageForm(row.form);
+    // brand `form` often leads with a pack quantity ("10 tablets", "60 ml Oral Suspension"): drop it first
+    let normForm = normalizeDosageForm(String(row.form || "").replace(/^\s*\d+(?:\.\d+)?\s*(?:ml|mg|mcg|gm?|iu|l)?\b\s*/i, ""));
     if (!normForm && row.pack) {
       const packPhrase = String(row.pack).replace(/^\s*\d+(?:\.\d+)?\s*/, "").trim();
       if (packPhrase) normForm = normalizeDosageForm(packPhrase);
