@@ -9,8 +9,10 @@
  *   History     kit values saved per patient across visits (the antenatal card), OPD only.
  *   Reviews     the review desk sends its decisions to the owner.
  *   Contacts    saved colleagues (server-side, filled in by every referral, handover and case room, or
- *               added by ID, email or an invite link https://stewardmd.in/add/SMD-XXXXXX). Refer, hand
- *               over or ask about a case straight from a contact.
+ *               added by ID, email or an invite link https://stewardmd.in/add/SMD-XXXXXX). Adding by ID,
+ *               email or link sends a request the other doctor accepts first; only then are you contacts.
+ *               Refer, hand over or ask about a case straight from a contact. Block hides a doctor and
+ *               stops their requests and messages, and Report sends the owner a note for review.
  *
  * Flag smd_kits_share, default ON since the owner turned wave 2 on (2026-09-25). Off for this device
  * with localStorage smd_kits_share = "0" or ?share=0 (one load). The server route has its own kill
@@ -39,7 +41,9 @@
     disabled: "Sharing is not switched on yet.", readback_required: "Read the plan back in your own words to acknowledge the handover.", reason_required: "Give the reason for referral or your question.",
     patient_required: "Add the patient's name or age.", rows_required: "Add at least one patient to the handover.", title_and_question_required: "Give the case a title and your question.",
     not_allowed: "You cannot do that here.", owner_only: "Only the doctor who opened the case can do that.", case_closed: "This case is closed.", empty: "Nothing to save yet.",
-    changed_retry: "It changed while you were looking. Try again.", too_large: "That is too long to send.", recipient_required: "Enter the StewardMD ID or the email your colleague signs in with."
+    changed_retry: "It changed while you were looking. Try again.", too_large: "That is too long to send.", recipient_required: "Enter the StewardMD ID or the email your colleague signs in with.",
+    blocked: "You have blocked this doctor, so you cannot contact them. Unblock them first if you want to get in touch again.", cannot_block_self: "You cannot block yourself.", cannot_report_self: "You cannot report yourself.",
+    not_found: "That colleague could not be found. They may have been removed.", bad_id: "That colleague could not be found. Try again from your contacts list."
   };
   function errText(e) { return ERR[e] || "Could not reach StewardMD. Check your connection and try again."; }
 
@@ -62,7 +66,11 @@
   }
 
   /* ------------------------------------------------------------------ sheet */
-  var S = { view: "inbox", tab: "in", list: null, cases: null, contacts: null, cur: null, compose: null, busy: false, unitEdit: null, me: "", pendingAdd: "" };
+  var S = { view: "inbox", tab: "in", list: null, cases: null, contacts: null, requests: null, blockFor: null, reportFor: null, cur: null, compose: null, busy: false, unitEdit: null, me: "", pendingAdd: "" };
+  // Doctors blocked in this visit of the app ({id, name} with the caller's own contact id, never a uid),
+  // so the Blocked section can offer Unblock. The server keeps the block itself; a reload forgets this
+  // list, and unblocking then needs the contact id from before the block, which only this list holds.
+  var BLOCKED = [];
   // A colleague picked in Contacts before Documents opens: the next compose goes to them. Expires so a
   // forgotten pick never addresses a later, unrelated referral.
   var PRESET = null;
@@ -77,7 +85,7 @@
     return el;
   }
   function show() { sheet().classList.add("on"); render(); }
-  function close() { var el = D && D.getElementById("smdShare"), was = !!(el && el.classList.contains("on")); if (el) el.classList.remove("on"); if (was) refreshBadge(true); S.list = null; S.cases = null; S.contacts = null; S.cur = null; S.compose = null; S.unitEdit = null; S.view = "inbox"; S.pendingAdd = ""; S.sentKind = null; S.caseInv = null; }
+  function close() { var el = D && D.getElementById("smdShare"), was = !!(el && el.classList.contains("on")); if (el) el.classList.remove("on"); if (was) refreshBadge(true); S.list = null; S.cases = null; S.contacts = null; S.requests = null; S.blockFor = null; S.reportFor = null; S.cur = null; S.compose = null; S.unitEdit = null; S.view = "inbox"; S.pendingAdd = ""; S.sentKind = null; S.caseInv = null; }
   function body() { return sheet().querySelector(".kit-sheet-body"); }
   function pill(st) {
     var map = { sent: "Sent", seen: "Seen", accepted: "Accepted", declined: "Declined", acknowledged: "Acknowledged", withdrawn: "Withdrawn", open: "Open", closed: "Closed" };
@@ -116,12 +124,15 @@
 
   /* inbox */
   function loadInbox() {
-    S.list = null; S.cases = null; render();
+    S.list = null; S.cases = null; S.requests = null; render();
     api("GET", "msg/list").then(function (r) { S.list = r.status === 200 ? r.body : { error: r.body.error }; render(); });
     api("GET", "case/list").then(function (r) { S.cases = r.status === 200 ? r.body.cases : []; render(); });
     loadContacts();
+    loadRequests();
   }
   function loadContacts() { return api("GET", "contact/list").then(function (r) { S.contacts = r.status === 200 ? r.body.contacts : []; render(); return S.contacts; }); }
+  /** Contact requests waiting on the caller (requests) and requests the caller sent (outgoing). */
+  function loadRequests() { return api("GET", "contact/requests").then(function (r) { S.requests = r.status === 200 ? { requests: r.body.requests || [], outgoing: r.body.outgoing || [] } : { requests: [], outgoing: [] }; render(); return S.requests; }); }
   // Your own StewardMD ID, so you can give it to colleagues (minted on first open if you had none).
   function meHtml() {
     var nudge = S.sentKind ? '<div class="sh-nudge"><span>' + ms("check_circle") + (S.sentKind === "referral" ? "Referral" : "Handover") + ' sent.</span><button type="button" class="kit-link" data-sh-act="wa-nudge">' + ms("chat") + "Tell them on WhatsApp</button></div>" : "";
@@ -254,11 +265,11 @@
     toast(ok ? "Copied " + t + "." : "Your StewardMD ID is " + t + ".");
   }
   function freshCount(rows) { var n = 0; (rows || []).forEach(function (r) { if (r.fresh) n++; }); return n; }
-  function counts() { return { "in": S.list && !S.list.error ? freshCount(S.list.inbox) : 0, out: S.list && !S.list.error ? freshCount(S.list.sent) : 0, cases: freshCount(S.cases), contacts: 0 }; }
-  /** Unread items for a Home badge: received not yet opened, answers to what you sent, case rooms with news. */
+  function counts() { return { "in": S.list && !S.list.error ? freshCount(S.list.inbox) : 0, out: S.list && !S.list.error ? freshCount(S.list.sent) : 0, cases: freshCount(S.cases), contacts: S.requests ? (S.requests.requests || []).length : 0 }; }
+  /** Unread items for a Home badge: received not yet opened, answers to what you sent, case rooms with news, contact requests waiting on you. */
   function unread() {
-    return Promise.all([api("GET", "msg/list"), api("GET", "case/list")]).then(function (r) {
-      return (r[0].status === 200 ? freshCount(r[0].body.inbox) + freshCount(r[0].body.sent) : 0) + (r[1].status === 200 ? freshCount(r[1].body.cases) : 0);
+    return Promise.all([api("GET", "msg/list"), api("GET", "case/list"), api("GET", "contact/requests")]).then(function (r) {
+      return (r[0].status === 200 ? freshCount(r[0].body.inbox) + freshCount(r[0].body.sent) : 0) + (r[1].status === 200 ? freshCount(r[1].body.cases) : 0) + (r[2].status === 200 ? (r[2].body.requests || []).length : 0);
     });
   }
   function emptyHtml(icon, title, sub, acts) {
@@ -273,33 +284,85 @@
   function initials(n) { var p = String(n || "").replace(/^(Dr\.?|Prof\.?)\s+/i, "").trim().split(/\s+/); return ((p[0] || "?").charAt(0) + (p[1] ? p[1].charAt(0) : "")).toUpperCase(); }
   function contactSub(c) {
     var bits = [];
-    if (c.regNo) bits.push("Reg. No. " + c.regNo);
+    if (c.specialty) bits.push(c.specialty);
     else if (c.label) bits.push(c.label);
     if (c.via === "added_you") bits.push("added you");
     return bits.join(", ");
   }
+  function verifiedHtml(c) { return c && c.verified !== false ? '<span class="sh-verified">' + ms("verified") + "Verified</span>" : ""; }
+  function personHead(c, lg) {
+    return '<span class="sh-av' + (lg ? " lg" : "") + '" aria-hidden="true">' + esc(initials(c.name)) + '</span><span class="sh-pt"><span class="rv-t">' + esc(c.name || c.label || "Colleague") + " " + verifiedHtml(c) + '</span><span class="rv-s">' + esc(contactSub(c)) + "</span></span>";
+  }
+  /** The colleague a Block or Report names, from contacts or from either request list. */
+  function targetById(id) {
+    var pools = [S.contacts || [], S.requests && S.requests.requests || [], S.requests && S.requests.outgoing || []], i, c;
+    for (i = 0; i < pools.length; i++) { c = pools[i].filter(function (x) { return x.id === id; })[0]; if (c) return { id: c.id, name: c.name || c.label || "Colleague" }; }
+    return null;
+  }
+  function blockCardHtml(t) {
+    if (!t || !S.blockFor || S.blockFor.id !== t.id) return "";
+    return '<section class="sh-add-card sh-warn"><b>Block ' + esc(t.name) + '?</b><p class="kit-muted">They disappear from your contacts and you will not see their messages or case replies. They cannot send you requests, referrals, handovers or case invites, and no push reaches you from them. You can unblock them later from Contacts.</p>' +
+      '<div class="kit-row"><button type="button" class="kit-clear sh-danger" data-sh-act="confirmblock:' + esc(t.id) + '"' + (S.busy ? " disabled" : "") + ">" + ms("block") + 'Block ' + esc(t.name) + '</button><button type="button" class="kit-clear" data-sh-act="cancelblockreport">Not now</button></div></section>';
+  }
+  function reportCardHtml(t) {
+    if (!t || !S.reportFor || S.reportFor.id !== t.id) return "";
+    return '<section class="sh-add-card"><b>Report ' + esc(t.name) + '</b><p class="kit-muted">Tell the owner what happened so it can be reviewed. Reporting does not block them. Use Block if you do not want them to contact you again.</p>' +
+      field("sh_report_reason", "What happened", "", "textarea", "e.g. Repeated unwanted messages about a case") +
+      '<div class="kit-row"><button type="button" class="kit-add" data-sh-act="confirmreport:' + esc(t.id) + '"' + (S.busy ? " disabled" : "") + ">" + ms("flag") + 'Send report</button><button type="button" class="kit-clear" data-sh-act="cancelblockreport">Cancel</button></div></section>';
+  }
+  function blockReportBtns(t) {
+    return '<button type="button" class="kit-clear" data-sh-act="reporttarget:' + esc(t.id) + '">' + ms("flag") + 'Report</button><button type="button" class="kit-clear sh-danger" data-sh-act="blocktarget:' + esc(t.id) + '">' + ms("block") + "Block</button>";
+  }
+  function requestsHtml() {
+    if (!S.requests) return "";
+    var h = "", inc = S.requests.requests || [], out = S.requests.outgoing || [];
+    if (inc.length) {
+      h += '<h3 class="sh-sec">Requests waiting on you</h3><div class="sh-reqs" data-sh-req="in">' + inc.map(function (c) {
+        return '<section class="sh-req">' + personHead(c, false) + '<div class="kit-row sh-req-acts"><button type="button" class="kit-add" data-sh-act="reqaccept:' + esc(c.id) + '"' + (S.busy ? " disabled" : "") + ">" + ms("check") + 'Accept</button><button type="button" class="kit-clear" data-sh-act="reqdecline:' + esc(c.id) + '"' + (S.busy ? " disabled" : "") + '>Decline</button>' + blockReportBtns(c) + "</div>" + blockCardHtml(c) + reportCardHtml(c) + "</section>";
+      }).join("") + "</div>";
+    }
+    if (out.length) {
+      h += '<h3 class="sh-sec">Requests you sent</h3><div class="sh-reqs" data-sh-req="out">' + out.map(function (c) {
+        return '<section class="sh-req">' + personHead(c, false) + '<p class="kit-muted">Request sent. You will be contacts once they accept.</p><div class="kit-row sh-req-acts">' + blockReportBtns(c) + "</div>" + blockCardHtml(c) + reportCardHtml(c) + "</section>";
+      }).join("") + "</div>";
+    }
+    return h;
+  }
+  function blockedHtml() {
+    if (!BLOCKED.length) return "";
+    return '<h3 class="sh-sec">Blocked</h3>' + BLOCKED.map(function (b) {
+      return '<div class="sh-blocked"><span class="sh-pt"><span class="rv-t">' + esc(b.name || "Colleague") + '</span><span class="rv-s">Blocked. They cannot contact you.</span></span><button type="button" class="kit-clear" data-sh-act="unblock:' + esc(b.id) + '" aria-label="Unblock ' + esc(b.name || "colleague") + '">Unblock</button></div>';
+    }).join("");
+  }
   function contactsHtml() {
     var h = "";
-    if (S.pendingAdd) h += '<section class="sh-add-card"><b>Add ' + esc(S.pendingAdd) + ' to your contacts?</b><p class="kit-muted">A colleague shared this StewardMD ID with you. Once added, you can send them referrals and handovers in one tap.</p>' +
-      '<div class="kit-row"><button type="button" class="kit-add" data-sh-act="addpending"' + (S.busy ? " disabled" : "") + ">" + ms("person_add") + 'Add colleague</button><button type="button" class="kit-clear" data-sh-act="dropadd">Not now</button></div></section>';
+    if (S.pendingAdd) h += '<section class="sh-add-card"><b>Add ' + esc(S.pendingAdd) + ' to your contacts?</b><p class="kit-muted">A colleague shared this StewardMD ID with you. This sends them a request. You appear in each other\'s contacts only once they accept, and nothing is sent to them before that.</p>' +
+      '<div class="kit-row"><button type="button" class="kit-add" data-sh-act="addpending"' + (S.busy ? " disabled" : "") + ">" + ms("person_add") + 'Send request</button><button type="button" class="kit-clear" data-sh-act="dropadd">Not now</button></div></section>';
     h += '<div class="sh-addrow"><label class="kit-field wide" for="sh_add"><span class="kit-fl">Add a colleague</span><input id="sh_add" class="kit-inp" autocomplete="off" autocapitalize="characters" placeholder="SMD-XXXXXX or name@hospital.in"></label>' +
-      '<button type="button" class="kit-add" data-sh-act="addcontact" aria-label="Add colleague"' + (S.busy ? " disabled" : "") + ">" + ms("person_add") + "Add</button></div>";
-    if (!S.contacts) return h + '<p class="kit-muted">Loading…</p>';
-    if (!S.contacts.length) return h + emptyHtml("group_add", "No colleagues yet", "Add a colleague by their StewardMD ID, or invite them on WhatsApp. Anyone you send to, or who sends to you, is added here too.", "");
+      '<button type="button" class="kit-add" data-sh-act="addcontact" aria-label="Send a contact request"' + (S.busy ? " disabled" : "") + ">" + ms("person_add") + "Add</button></div>" +
+      '<p class="kit-muted">Adding sends a request. You are contacts only once they accept.</p>';
+    if (!S.contacts) return h + requestsHtml() + blockedHtml() + '<p class="kit-muted">Loading…</p>';
+    h += requestsHtml() + blockedHtml();
+    if (!S.contacts.length) {
+      if (!S.requests || (!S.requests.requests.length && !S.requests.outgoing.length)) return h + emptyHtml("group_add", "No colleagues yet", "Add a colleague by their StewardMD ID, or invite them on WhatsApp. They accept your request first, then you are contacts. Anyone you send a referral or handover to is added here too.", "");
+      return h;
+    }
     return h + '<div class="rv-list">' + S.contacts.map(function (c) {
-      return '<button type="button" class="rv-row sh-person" data-sh-act="contact:' + esc(c.id) + '"><span class="sh-av" aria-hidden="true">' + esc(initials(c.name)) + '</span><span class="sh-pt"><span class="rv-t">' + esc(c.name || c.label || "Colleague") + '</span><span class="rv-s">' + esc(contactSub(c)) + "</span></span>" + ms("chevron_right") + "</button>";
+      return '<button type="button" class="rv-row sh-person" data-sh-act="contact:' + esc(c.id) + '">' + personHead(c, false) + ms("chevron_right") + "</button>";
     }).join("") + "</div>";
   }
   function contactById(id) { return (S.contacts || []).filter(function (c) { return c.id === id; })[0] || null; }
   function contactHtml() {
     var c = contactById(S.cur && S.cur.contactId); if (!c) return back() + '<p class="kit-muted">This colleague is no longer in your contacts.</p>';
-    return back() + '<div class="sh-person-head"><span class="sh-av lg" aria-hidden="true">' + esc(initials(c.name)) + '</span><div><h2 class="dl-h">' + esc(c.name || c.label || "Colleague") + '</h2><p class="kit-muted">' + esc([c.regNo ? "Reg. No. " + c.regNo : "", c.label].filter(Boolean).join(", ")) + "</p></div></div>" +
+    var t = { id: c.id, name: c.name || c.label || "Colleague" };
+    return back() + '<div class="sh-person-head"><span class="sh-av lg" aria-hidden="true">' + esc(initials(c.name)) + '</span><div><h2 class="dl-h">' + esc(c.name || c.label || "Colleague") + '</h2><p class="kit-muted">' + esc(contactSub(c)) + "</p>" + verifiedHtml(c) + "</div></div>" +
+      blockCardHtml(t) + reportCardHtml(t) +
       '<div class="sh-acts">' +
       '<button type="button" data-sh-act="cstart:referral">' + ms("outgoing_mail") + "<span>Refer a patient</span></button>" +
       '<button type="button" data-sh-act="cstart:handover">' + ms("swap_horiz") + "<span>Hand over</span></button>" +
       '<button type="button" data-sh-act="cstart:case">' + ms("forum") + "<span>Ask about a case</span></button></div>" +
       '<p class="kit-muted">Patient details go only inside StewardMD, encrypted, and only once both of you have verified your registration.</p>' +
-      '<div class="kit-row"><button type="button" class="kit-clear" data-sh-act="rmcontact">' + ms("person_remove") + "Remove from contacts</button></div>";
+      '<div class="kit-row"><button type="button" class="kit-clear" data-sh-act="rmcontact">' + ms("person_remove") + "Remove from contacts</button>" + blockReportBtns(t) + "</div>";
   }
   function inboxHtml() {
     var n = counts(), tabs = [["in", "Received"], ["out", "Sent"], ["cases", "Cases"], ["contacts", "Contacts"]];
@@ -322,7 +385,7 @@
       ? emptyHtml("inbox", "Nothing received yet", "Referrals and handovers colleagues send you appear here, and you get a notification.", S.me ? '<button type="button" class="kit-clear" data-sh-act="wa-invite">' + ms("chat") + "Invite a colleague</button>" : "")
       : emptyHtml("send", "Nothing sent yet", "Send a referral letter or a shift handover to a colleague. You will see when they read and answer it.", '<button type="button" class="kit-add" data-sh-act="start:referral">' + ms("outgoing_mail") + 'Refer a patient</button><button type="button" class="kit-clear" data-sh-act="start:handover">' + ms("swap_horiz") + "Hand over</button>"));
     return h + '<div class="rv-list">' + rows.map(function (m) {
-      var who = S.tab === "in" ? m.fromName + (m.fromRegNo ? " (Reg. No. " + m.fromRegNo + ")" : "") : "To " + (m.toName || m.toLabel);
+      var who = S.tab === "in" ? m.fromName : "To " + (m.toName || m.toLabel);
       return '<button type="button" class="rv-row' + (m.fresh ? " fresh" : "") + '" data-sh-act="msg:' + esc(m.id) + '"><span class="rv-t">' + (m.fresh ? '<i class="sh-dot" aria-label="New"></i>' : "") + (m.kind === "referral" ? "Referral" : "Handover") + (m.urgency && m.urgency !== "Routine" ? ": " + esc(m.urgency) : "") + '</span><span class="rv-s">' + esc(who) + ", " + esc(fmt(m.createdAt)) + "</span><span>" + pill(m.status) + "</span></button>";
     }).join("") + "</div>";
   }
@@ -336,7 +399,7 @@
     var m = S.cur; if (!m) return back() + '<p class="kit-muted">Loading…</p>';
     if (m.error) return back() + '<p class="kit-muted">' + (m.error === "not_found" ? "This item has expired or was withdrawn." : esc(errText(m.error))) + "</p>";
     var p = m.payload || {}, h = back() + '<h2 class="dl-h">' + (m.kind === "referral" ? "Referral" : "Shift handover") + "</h2>" + pill(m.status) +
-      '<p class="kit-muted">' + (m.dir === "in" ? "From " + esc(m.fromName) + (m.fromRegNo ? ", Reg. No. " + esc(m.fromRegNo) : "") : "To " + esc(m.toName || m.toLabel)) + ", " + esc(fmt(m.createdAt)) + ". Expires " + esc(fmt(m.expiresAt)) + ".</p>";
+      '<p class="kit-muted">' + (m.dir === "in" ? "From " + esc(m.fromName) : "To " + esc(m.toName || m.toLabel)) + ", " + esc(fmt(m.createdAt)) + ". Expires " + esc(fmt(m.expiresAt)) + ".</p>";
     if (m.kind === "referral") {
       var pt = p.patient || {};
       h += '<section class="kit-card">' + kv("Patient", [pt.name, pt.age ? pt.age + (/^\d+$/.test(pt.age) ? " years" : "") : "", pt.sex].filter(Boolean).join(", ")) + kv("Urgency", m.urgency) + kv("Reason for referral", p.reason) +
@@ -467,15 +530,64 @@
       api("POST", "contact/add", { to: em ? { email: who } : { smdId: who } }).then(function (r) {
         S.busy = false;
         if (r.status === 200) {
-          var nm = r.body.contact.name || who; S.pendingAdd = "";
-          toast((r.body.already ? nm + " is already in your contacts." : nm + " added.") + (r.body.contact.verified ? "" : " They have not verified their registration yet, so patient details can be sent once they do."));
+          var ct = r.body.contact || {}, nm = ct.name || who; S.pendingAdd = "";
+          if (ct.status === "pending") toast(r.body.already ? nm + " already has your request. You will be contacts once they accept." : "Request sent to " + nm + ". You will be contacts once they accept.");
+          else toast(r.body.already ? nm + " is already in your contacts." : nm + " accepted. You are now contacts.");
           var inp = D.getElementById("sh_add"); if (inp) inp.value = "";
-          loadContacts();
+          loadContacts(); loadRequests();
         } else { render(); toast(errText(r.body.error)); }
       });
       return;
     }
     if (cmd === "dropadd") { S.pendingAdd = ""; render(); return; }
+    if (cmd === "reqaccept" || cmd === "reqdecline") {
+      var rt = targetById(arg); if (!rt || S.busy) return;
+      S.busy = true; render();
+      api("POST", cmd === "reqaccept" ? "contact/accept" : "contact/decline", { id: arg }).then(function (r) {
+        S.busy = false;
+        if (r.status === 200) { toast(cmd === "reqaccept" ? "You are now contacts with " + rt.name + "." : "Request from " + rt.name + " declined."); loadContacts(); loadRequests(); }
+        else { toast(errText(r.body.error)); loadRequests(); }
+      });
+      return;
+    }
+    if (cmd === "blocktarget") { var bt = targetById(arg); if (!bt) return; S.blockFor = bt; S.reportFor = null; render(); return; }
+    if (cmd === "reporttarget") { var pt2 = targetById(arg); if (!pt2) return; S.reportFor = pt2; S.blockFor = null; render(); return; }
+    if (cmd === "cancelblockreport") { S.blockFor = null; S.reportFor = null; render(); return; }
+    if (cmd === "confirmblock") {
+      var bt2 = targetById(arg); if (!bt2 || S.busy) return;
+      S.busy = true; render();
+      api("POST", "contact/block", { id: arg }).then(function (r) {
+        S.busy = false; S.blockFor = null;
+        if (r.status === 200) {
+          if (!BLOCKED.filter(function (x) { return x.id === r.body.id; }).length) BLOCKED.push({ id: r.body.id, name: bt2.name });
+          toast("Blocked " + bt2.name + ". They are hidden from your contacts and messages.");
+          S.view = "inbox"; S.tab = "contacts"; S.cur = null; loadContacts(); loadRequests();
+        } else { render(); toast(errText(r.body.error)); }
+      });
+      return;
+    }
+    if (cmd === "confirmreport") {
+      var pt3 = targetById(arg), why = val("sh_report_reason");
+      if (!pt3 || S.busy) return;
+      if (!why) { toast("Tell us what happened so the owner can review it."); return; }
+      S.busy = true; render();
+      api("POST", "contact/report", { id: arg, reason: why }).then(function (r) {
+        S.busy = false;
+        if (r.status === 200) { S.reportFor = null; toast("Report sent. Thank you. The owner will review it."); render(); }
+        else { render(); toast(r.body.error === "reason_required" ? "Tell us what happened so the owner can review it." : errText(r.body.error)); }
+      });
+      return;
+    }
+    if (cmd === "unblock") {
+      var ub = BLOCKED.filter(function (x) { return x.id === arg; })[0]; if (!ub || S.busy) return;
+      S.busy = true; render();
+      api("POST", "contact/unblock", { id: arg }).then(function (r) {
+        S.busy = false;
+        if (r.status === 200) { BLOCKED = BLOCKED.filter(function (x) { return x.id !== arg; }); toast("Unblocked " + (ub.name || "colleague") + ". Send a new request if you want to be contacts again."); render(); }
+        else { render(); toast(errText(r.body.error)); }
+      });
+      return;
+    }
     if (cmd === "rmcontact") {
       var rc = contactById(S.cur && S.cur.contactId); if (!rc) return;
       api("POST", "contact/remove", { id: rc.id }).then(function (r) { if (r.status === 200) { toast((rc.name || "Colleague") + " removed from your contacts."); S.view = "inbox"; S.tab = "contacts"; S.cur = null; loadContacts(); } else toast(errText(r.body.error)); });

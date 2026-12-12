@@ -108,6 +108,17 @@
 #smdShare .sh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 4px; }
 #smdShare .sh-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 4px 12px; border-radius: 999px; font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #smdShare .sh-chip .kit-ic { font-size: 16px; }
+#smdShare .sh-sec { margin: 16px 0 8px; font: 700 12.5px var(--q-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--on-surface-variant); }
+#smdShare .sh-verified { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; padding: 1px 7px 1px 5px; border-radius: 999px; background: color-mix(in srgb, var(--primary) 14%, var(--sc-lowest)); color: var(--primary); font: 650 11px/1.5 var(--q-sans); vertical-align: middle; white-space: nowrap; }
+#smdShare .sh-verified .kit-ic { font-size: 13px; }
+#smdShare .sh-req { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px; margin-bottom: 8px; border: 1px solid var(--outline-variant); border-radius: 16px; background: var(--sc-lowest); }
+#smdShare .sh-req > .kit-muted { flex-basis: 100%; margin: -4px 0 0; }
+#smdShare .sh-req-acts { flex-basis: 100%; }
+#smdShare .sh-req > .sh-add-card { flex-basis: 100%; }
+#smdShare .sh-add-card.sh-warn { margin-top: 4px; border-color: var(--error); }
+#smdShare .sh-danger { color: var(--error); border-color: var(--error); }
+#smdShare .sh-blocked { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--outline-variant); border-radius: 14px; background: var(--sc-lowest); }
+#smdShare .sh-blocked .kit-clear { flex: 0 0 auto; min-height: 44px; }
 /* PrepNucleus content editor in the Clinical review desk (review-prepfix.js) */
 #smdReview .pf-opt { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
 #smdReview .pf-opt .kit-inp { flex: 1 1 auto; min-width: 0; }
