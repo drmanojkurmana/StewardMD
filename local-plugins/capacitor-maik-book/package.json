@@ -1,15 +1,21 @@
 {
   "name": "@stewardmd/capacitor-maik-book",
   "version": "1.0.0",
-  "description": "MaiK offline book search in native Rust (rust/maik-book): BM25 over memory-mapped index files, so the guideline book never sits in WebView memory. Exposed as Capacitor.Plugins.MaikBook. iOS only; Android keeps the JS book.",
+  "description": "MaiK offline book search in native Rust (rust/maik-book): BM25 over memory-mapped index files, so the guideline book never sits in WebView memory. Exposed as Capacitor.Plugins.MaikBook on iOS (static xcframework) and Android (JNI, prebuilt libmaik_book.so in android/src/main/jniLibs).",
   "capacitor": {
     "ios": {
       "src": "ios"
+    },
+    "android": {
+      "src": "android"
     }
   },
   "files": [
     "ios/Sources",
     "ios/MaikBookCore.xcframework",
+    "android/src/main",
+    "android/build.gradle",
+    "android/proguard-rules.pro",
     "Package.swift",
     "package.json"
   ],

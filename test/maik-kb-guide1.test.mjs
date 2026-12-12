@@ -64,3 +64,73 @@ test("iOS: the guideline book uses the native Rust search when the app has it, a
     assert.equal(KB.TOTAL_BYTES, KB.BYTES);
   } finally { delete globalThis.window; }
 });
+
+test("Android: the guideline book uses the Rust search only with the new plugin; older builds keep the WebView book (owner 2026-12-13)", () => {
+  const kv = { "stewardmd.maikPack": "maik-clinical" };
+  const android = (plugins) => { globalThis.window = { Capacitor: { getPlatform: () => "android", isNativePlatform: () => true, Plugins: plugins } }; };
+  try {
+    android({ MaikBook: {} });
+    let KB = load(kv);
+    assert.equal(KB.GUIDE, true); assert.equal(KB.NATIVE, true); assert.equal(KB.GUIDE_NEEDS_UPDATE, false);
+    assert.equal(KB.TOTAL_BYTES, 154827810 + 317960438 + 8045472 + 91891968, "same files as iPhone");
+    android({});   // Android build without the plugin: exactly the old behaviour
+    KB = load(kv);
+    assert.equal(KB.GUIDE, true); assert.equal(KB.NATIVE, false); assert.equal(KB.GUIDE_NEEDS_UPDATE, false);
+    assert.equal(KB.TOTAL_BYTES, KB.BYTES);
+    android({ MaikBook: {} });
+    assert.equal(load({ ...kv, smd_maik_book_native_off: "1" }).NATIVE, false, "a phone whose Rust library failed stays on the WebView book");
+    assert.equal(load({ ...kv, smd_maik_book_native_android: "0" }).NATIVE, false, "switch off keeps the WebView book");
+  } finally { delete globalThis.window; }
+});
+
+// Every guideline file pre-installed (markers + sizes), the Rust open failing in a given way; returns what loadBook did.
+async function nativeOpenFails(platform, failure) {
+  const G = { "maik-kb-guide1.jsonl": [154827810, "9842b4269611edaa9c3d24c91c87f43d6391e37396a26651b6725eb041bc8303", ""],
+    "maik-kb-guide1.mbx": [317960438, "3a5b2a682d22a1761ef3c818c3e5e623c42a9d1a2148c2f936e9afbcca0b4524", ":maik-kb-guide1.mbx"],
+    "maik-kb-guide1.mbd": [8045472, "ecf6e746718673a97ec23715c347912706c157118a630a61d983656f9cad23ca", ":maik-kb-guide1.mbd"],
+    "maik-kb-guide1.vec-q8.i8": [91891968, "12e012f9a9d21af256047efa8b75c912f717b102094631bd2f46d74b564f1c74", ":maik-kb-guide1.vec-q8.i8"] };
+  const kv = { "stewardmd.maikPack": "maik-clinical" };
+  for (const [, [, sha, sfx]] of Object.entries(G)) { kv["smd_maik_kb_installed" + sfx] = "1"; kv["smd_maik_kb_sha" + sfx] = sha; }
+  const base = (p) => p.split("/").pop();
+  const did = { open: 0, readFile: 0 };
+  const Filesystem = {
+    stat: async (o) => ({ size: G[base(o.path)][0] }), mkdir: async () => ({}),
+    getUri: async (o) => ({ uri: "file:///data/" + o.path }),
+    readFile: async () => { did.readFile++; return { data: '{"i":0,"text":"a","headings":["A"],"pages":[1]}\n' }; },
+    deleteFile: async () => ({})
+  };
+  const MaikBook = { open: async () => { did.open++; throw new Error(failure); }, close: async () => ({}) };
+  globalThis.window = { Capacitor: { getPlatform: () => platform, isNativePlatform: () => true, Plugins: { Filesystem, MaikBook } }, SMD_MAIK_BOOK_NATIVE: {} };
+  globalThis.localStorage = { getItem: (k) => (k in kv ? kv[k] : null), setItem: (k, v) => { kv[k] = String(v); }, removeItem: (k) => { delete kv[k]; } };
+  delete require.cache[STORE];
+  try {
+    const KB = require(STORE);
+    assert.equal(KB.NATIVE, true);
+    let err = null;
+    await KB.loadBook({ Book: function () {} }).catch((e) => { err = e; });
+    return { ...did, err: err && err.message, off: kv.smd_maik_book_native_off, lastError: KB.lastError() };
+  } finally { delete globalThis.window; }
+}
+
+test("Android: a Rust library that will not load falls back to the WebView book, now and in later sessions", async () => {
+  const r = await nativeOpenFails("android", "native book search is not available on this phone: dlopen failed");
+  assert.equal(r.open, 1);
+  assert.equal(r.readFile, 1, "the book file was read for the WebView build");
+  assert.match(r.err, /KB file corrupt/, "the WebView build ran (the 1-row test file is then rejected by its row check)");
+  assert.equal(r.off, "1");
+});
+
+test("Android: any other Rust open failure also falls back for this session, without switching Rust off for good", async () => {
+  const r = await nativeOpenFails("android", "open index: bad file");
+  assert.equal(r.readFile, 1);
+  assert.match(r.err, /KB file corrupt/);
+  assert.equal(r.off, undefined);
+});
+
+test("iOS keeps its behaviour: a Rust open failure is reported, never a WebView build", async () => {
+  const r = await nativeOpenFails("ios", "open index: bad file");
+  assert.equal(r.readFile, 0);
+  assert.equal(r.err, "open index: bad file");
+  assert.equal(r.lastError, "open index: bad file");
+  assert.equal(r.off, undefined);
+});
