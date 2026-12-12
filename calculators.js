@@ -359,17 +359,26 @@
     } },
 
   { id:"ldl", cat:"Cardiovascular", icon:"", title:"LDL (Friedewald)",
-    desc:"Estimated LDL cholesterol.",
+    desc:"Estimated LDL cholesterol from a fasting lipid profile (mg/dL or mmol/L).",
     inputs:[
-      { id:"tc", label:"Total cholesterol", type:"number", unit:"mg/dL", lab:"chol" },
-      { id:"hdl", label:"HDL", type:"number", unit:"mg/dL", lab:"hdl" },
-      { id:"tg", label:"Triglycerides", type:"number", unit:"mg/dL", lab:"tg" }
+      { id:"unit", label:"Unit", type:"select", def:"mgdl", opts:[{v:"mgdl",t:"mg/dL"},{v:"mmol",t:"mmol/L"}] },
+      { id:"tc", label:"Total cholesterol", type:"number", step:"0.1", lab:"chol" },
+      { id:"hdl", label:"HDL", type:"number", step:"0.1", lab:"hdl" },
+      { id:"tg", label:"Triglycerides", type:"number", step:"0.1", lab:"tg" }
     ],
     compute:function(v){
-      if(!ok(v.tc)||!ok(v.hdl)||!ok(v.tg)) return ERR;
-      if(v.tg>400) return { v:"n/a", u:"", i:"Friedewald is invalid when triglycerides >400 mg/dL — measure LDL directly." };
+      if(!ok(v.tc)||!ok(v.hdl)||!ok(v.tg)||v.tc<0||v.hdl<0||v.tg<0) return ERR;
+      var si=v.unit==="mmol";
+      if(si){
+        if(v.tg>4.5) return { err:"Friedewald is invalid when triglycerides >4.5 mmol/L (>400 mg/dL) - measure LDL directly." };
+        var ldlSi=v.tc-v.hdl-v.tg/2.2;
+        if(ldlSi<0) return { err:"Calculation gives a negative value - check inputs or measure directly." };
+        return { v:r1(ldlSi), u:"mmol/L", i:"Estimated LDL-C (Friedewald 1972). Invalid in non-fasting samples or triglycerides >4.5 mmol/L (>400 mg/dL). Treatment targets depend on ASCVD risk category." };
+      }
+      if(v.tg>400) return { err:"Friedewald is invalid when triglycerides >400 mg/dL - measure LDL directly." };
       var ldl=v.tc-v.hdl-v.tg/5;
-      return { v:r0(ldl), u:"mg/dL", i:"Estimated LDL-C. Treatment targets depend on ASCVD risk category." };
+      if(ldl<0) return { err:"Calculation gives a negative value - check inputs or measure directly." };
+      return { v:r0(ldl), u:"mg/dL", i:"Estimated LDL-C (Friedewald 1972). Invalid in non-fasting samples or triglycerides >400 mg/dL. Treatment targets depend on ASCVD risk category." };
     } },
 
   /* ----------------------------- CRITICAL CARE ----------------------------- */
@@ -1741,16 +1750,18 @@
     } },
 
   { id:"ebv", cat:"General", icon:"", title:"Estimated Blood Volume",
-    desc:"Weight-based estimate of total blood volume.",
+    desc:"Weight-based estimate of total blood volume by age and sex group.",
     inputs:[
-      { id:"wt", label:"Weight", type:"number", unit:"kg", step:"0.5" },
+      { id:"wt", label:"Weight", type:"number", unit:"kg", step:"0.1" },
       { id:"grp", label:"Patient group", type:"select", opts:[
-        {v:"75",t:"Adult male"},{v:"65",t:"Adult female"},{v:"70",t:"Child (1–12 y)"},{v:"80",t:"Infant (<1 y)"},{v:"85",t:"Term neonate"},{v:"95",t:"Premature neonate"} ] }
+        {v:"75",t:"Adult male (75 mL/kg)"},{v:"65",t:"Adult female (65 mL/kg)"},{v:"70",t:"Child 1 to 12 y (70 mL/kg)"},{v:"80",t:"Infant under 1 y (80 mL/kg)"},{v:"85",t:"Term neonate (85 mL/kg)"},{v:"95",t:"Premature neonate (95 mL/kg)"} ] }
     ],
     compute:function(v){
       if(!ok(v.wt)||v.wt<=0) return ERR;
-      var f=parseFloat(v.grp)||70; var ml=r0(v.wt*f);
-      return { v:ml, u:"mL", i:"≈ "+f+" mL/kg for this group. Useful for transfusion, exchange and blood-loss estimates." };
+      var f=parseFloat(v.grp);
+      if(!ok(f)||f<=0) return ERR;
+      var ml=r0(v.wt*f);
+      return { v:ml, u:"mL", i:f+" mL/kg for this group. Useful for transfusion, exchange and blood-loss estimates." };
     } },
 
   { id:"cows", cat:"Psychiatry", icon:"", title:"Clinical Opiate Withdrawal Scale (COWS)",
@@ -4294,21 +4305,6 @@
       return { v:s, u:"points", i:b+" (weigh against bleeding risk). Ref: Caprini, Dis Mon 2005." };
     } },
 
-  { id:"ldl_friedewald", cat:"Cardiovascular", icon:"", title:"LDL Cholesterol (Friedewald)",
-    desc:"Estimates LDL cholesterol from a fasting lipid profile.",
-    inputs:[
-      { id:"tc", label:"Total cholesterol", type:"number", unit:"mmol/L", step:"0.1" },
-      { id:"hdl", label:"HDL cholesterol", type:"number", unit:"mmol/L", step:"0.1" },
-      { id:"tg", label:"Triglycerides", type:"number", unit:"mmol/L", step:"0.1" }
-    ],
-    compute:function(v){
-      if(!ok(v.tc)||!ok(v.hdl)||!ok(v.tg)||v.tc<0||v.hdl<0||v.tg<0) return ERR;
-      if(v.tg>4.5) return { err:"Not valid when triglycerides exceed ~4.5 mmol/L — measure LDL directly" };
-      var ldl=v.tc-v.hdl-v.tg/2.2;
-      if(ldl<0) return { err:"Calculation gives a negative value — check inputs or measure directly" };
-      return { v:r1(ldl), u:"mmol/L", i:"Estimated LDL cholesterol (Friedewald); invalid in non-fasting samples or high triglycerides. Ref: Friedewald 1972." };
-    } },
-
   { id:"non_hdl", cat:"Cardiovascular", icon:"", title:"Non-HDL Cholesterol",
     desc:"Total minus HDL cholesterol; a lipid treatment target valid non-fasting.",
     inputs:[
@@ -4320,18 +4316,6 @@
       var n=v.tc-v.hdl;
       if(n<0) return { err:"HDL should not exceed total cholesterol" };
       return { v:r1(n), u:"mmol/L", i:"Non-HDL cholesterol (valid in non-fasting samples); a target in lipid guidelines. Ref: standard lipidology." };
-    } },
-
-  { id:"blood_volume", cat:"General", icon:"", title:"Estimated Blood Volume",
-    desc:"Total blood volume from weight and patient group.",
-    inputs:[
-      { id:"group", label:"Patient group", type:"select", opts:[{v:"75",t:"Adult male (75 mL/kg)"},{v:"65",t:"Adult female (65 mL/kg)"},{v:"80",t:"Child (80 mL/kg)"},{v:"85",t:"Infant (85 mL/kg)"},{v:"90",t:"Neonate (90 mL/kg)"},{v:"95",t:"Premature neonate (95 mL/kg)"}] },
-      { id:"wt", label:"Weight", type:"number", unit:"kg", step:"0.1" }
-    ],
-    compute:function(v){
-      if(!ok(v.wt)||v.wt<=0) return ERR;
-      var vol=Number(v.group)*v.wt;
-      return { v:r0(vol), u:"mL", i:"Estimated total blood volume ("+Number(v.group)+" mL/kg). Useful for exchange transfusion and maximal allowable blood loss. Ref: standard reference." };
     } },
 
   { id:"femg", cat:"Renal", icon:"", title:"Fractional Excretion of Magnesium (FEMg)",
@@ -5350,14 +5334,16 @@
     desc:"Estimated allowable blood loss before a chosen haematocrit threshold.",
     inputs:[
       { id:"wt", label:"Weight", type:"number", unit:"kg", step:"0.1" },
-      { id:"ebv", label:"Estimated blood volume", type:"select", opts:[{v:"75",t:"Adult male (75 mL/kg)"},{v:"65",t:"Adult female (65 mL/kg)"},{v:"80",t:"Child (80 mL/kg)"},{v:"85",t:"Infant (85 mL/kg)"},{v:"90",t:"Neonate (90 mL/kg)"}] },
+      { id:"ebv", label:"Estimated blood volume", type:"select", opts:[{v:"75",t:"Adult male (75 mL/kg)"},{v:"65",t:"Adult female (65 mL/kg)"},{v:"70",t:"Child 1 to 12 y (70 mL/kg)"},{v:"80",t:"Infant under 1 y (80 mL/kg)"},{v:"85",t:"Term neonate (85 mL/kg)"},{v:"95",t:"Premature neonate (95 mL/kg)"}] },
       { id:"hi", label:"Initial haematocrit", type:"number", unit:"%", step:"0.1" },
       { id:"hf", label:"Lowest acceptable haematocrit", type:"number", unit:"%", step:"0.1" }
     ],
     compute:function(v){
       if(!ok(v.wt)||!ok(v.hi)||!ok(v.hf)||v.wt<=0||v.hi<=0||v.hf<=0) return ERR;
+      var f=parseFloat(v.ebv);
+      if(!ok(f)||f<=0) return ERR;
       if(v.hf>=v.hi) return { err:"Lowest acceptable haematocrit must be below the initial value" };
-      var ebv=Number(v.ebv)*v.wt;
+      var ebv=f*v.wt;
       var abl=ebv*(v.hi-v.hf)/v.hi;
       return { v:r0(abl), u:"mL", i:"Estimated maximum allowable blood loss before reaching the chosen haematocrit. Ref: Gross JB, Anesthesiology 1983." };
     } },
@@ -7298,7 +7284,7 @@
     wells_dvt:["wells","dvt probability","leg clot","deep vein thrombosis"],
     perc:["perc rule","pe rule out"],
     shock_index:["shock index","hr sbp ratio"],
-    ldl:["friedewald","ldl cholesterol","calculated ldl"],
+    ldl:["friedewald","ldl cholesterol","calculated ldl","ldl estimate"],
     curb65:["curb 65","pneumonia severity","cap severity"],
     qsofa:["quick sofa","sepsis screen"],
     sofa:["organ failure","sequential organ failure"],
@@ -7357,7 +7343,7 @@
     mme:["morphine milligram equivalents","mme","opioid conversion","morphine equivalent"],
     saag:["serum ascites albumin gradient","saag","ascites","portal hypertension ascites"],
     ttkg:["transtubular potassium gradient","ttkg","potassium handling","hyperkalaemia aldosterone"],
-    ebv:["estimated blood volume","blood volume","transfusion volume","exchange transfusion"],
+    ebv:["estimated blood volume","blood volume","total blood volume","ebv","transfusion volume","exchange transfusion","allowable blood loss"],
     cows:["clinical opiate withdrawal scale","cows","opioid withdrawal"],
     gahs:["glasgow alcoholic hepatitis score","gahs","alcoholic hepatitis prognosis"],
     das28:["das28","disease activity score","rheumatoid arthritis activity","das 28 esr"],
@@ -7490,9 +7476,7 @@
     pulse_pressure:["pulse pressure","widened pulse pressure","narrow pulse pressure"],
     corrected_anion_gap:["albumin corrected anion gap","corrected anion gap","albumin adjusted anion gap"],
     caprini:["caprini score","vte risk surgical","venous thromboembolism risk","dvt prophylaxis risk"],
-    ldl_friedewald:["ldl cholesterol","friedewald","calculated ldl","ldl estimate"],
     non_hdl:["non hdl cholesterol","non-hdl","atherogenic cholesterol"],
-    blood_volume:["estimated blood volume","total blood volume","ebv","allowable blood loss"],
     femg:["fractional excretion of magnesium","femg","magnesium wasting","renal magnesium"],
     gad2:["gad-2","gad2","anxiety screen","brief anxiety"],
     fagerstrom:["fagerstrom","nicotine dependence","ftnd","smoking dependence"],
@@ -7692,7 +7676,7 @@
     wells_dvt:"Wells PS et al. Lancet 1997;350(9094):1795–8.",
     perc:"Kline JA et al. J Thromb Haemost 2004;2(8):1247–55.",
     shock_index:"Allgöwer M, Burri C. Dtsch Med Wochenschr 1967.",
-    ldl:"Friedewald WT et al. Clin Chem 1972;18(6):499–502.",
+    ldl:"Friedewald WT et al. Clin Chem 1972;18(6):499-502.",
     curb65:"Lim WS et al. Thorax 2003;58(5):377–82.",
     qsofa:"Singer M et al. (Sepsis-3) JAMA 2016;315(8):801–10.",
     sofa:"Vincent JL et al. Intensive Care Med 1996;22(7):707–10.",
@@ -7841,9 +7825,7 @@
     pulse_pressure:"Standard cardiovascular physiology reference.",
     corrected_anion_gap:"Figge J, et al. 1998 (albumin-corrected anion gap).",
     caprini:"Caprini JA. Dis Mon 2005;51(2-3):70–8.",
-    ldl_friedewald:"Friedewald WT, et al. Clin Chem 1972;18(6):499–502.",
     non_hdl:"Standard lipidology reference (total − HDL cholesterol).",
-    blood_volume:"Standard reference (weight-based blood volume estimation).",
     femg:"Standard nephrology reference (fractional excretion of magnesium).",
     gad2:"Kroenke K, et al. Ann Intern Med 2007;146(5):317–25 (GAD-2).",
     fagerstrom:"Heatherton TF, et al. Br J Addict 1991;86(9):1119–27 (FTND).",
@@ -7915,7 +7897,7 @@
     tbw_watson:"Watson PE, et al. Am J Clin Nutr 1980;33(1):27–39 (total body water).",
     nitrogen_balance:"Standard clinical-nutrition reference (protein intake ÷ 6.25 − (UUN + 4)).",
     pcl5:"Blevins CA, et al. J Trauma Stress 2015;28(6):489–98 (PCL-5); US National Center for PTSD.",
-    allowable_blood_loss:"Gross JB. Anesthesiology 1983;58(3):277–80 (allowable blood loss).",
+    allowable_blood_loss:"Gross JB. Anesthesiology 1983;58(3):277-80; Morgan & Mikhail's Clinical Anesthesiology, 7th ed & Litman RS, Basics of Pediatric Anesthesia, 3rd ed (EBV mL/kg).",
     sokolow_lyon:"Sokolow M, Lyon TP. Am Heart J 1949;37(2):161–86.",
     pesi:"Aujesky D, et al. Am J Respir Crit Care Med 2005;172(8):1041–6 (PESI).",
     gold_group:"Global Initiative for Chronic Obstructive Lung Disease (GOLD) 2023 report.",
@@ -8079,7 +8061,7 @@
     mme:"CDC Guideline for Prescribing Opioids for Chronic Pain. CDC 2016, updated 2022. MME conversion table.",
     saag:"Runyon BA et al. Ann Intern Med 1992;117(3):215-220.",
     ttkg:"Standard physiology definition of transtubular potassium gradient; no single defining paper exists.",
-    ebv:"Standard per-kilogram blood volume estimates (adult male 75, adult female 65, child 70, infant 80, term neonate 85, preterm 95 mL/kg), as used in anaesthesia texts.",
+    ebv:"Butterworth JF, Mackey DC, Wasnick JD. Morgan and Mikhail's Clinical Anesthesiology, 7th ed (adult male 75, adult female 65, infant 80 mL/kg); Litman RS. Basics of Pediatric Anesthesia, 3rd ed (child >1 y 70, term neonate 85, preterm neonate 95 mL/kg).",
     cows:"Wesson DR, Ling W. J Psychoactive Drugs 2003;35(2):253-259.",
     gahs:"Forrest EH et al. Gut 2005;54(8):1174-1179.",
     das28:"Prevoo ML et al. Arthritis Rheum 1995;38(1):92-99.",
@@ -8151,10 +8133,25 @@
   var _resultCb = null, _resultCbId = null, _suppressCb = false;   // opener write-back: fired on an explicit Calculate (see open()/run())
 
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-  function byId(id){ for(var i=0;i<CALCS.length;i++) if(CALCS[i].id===id) return CALCS[i]; return null; }
+  var ID_ALIAS = { blood_volume: "ebv", ldl_friedewald: "ldl" };
+  function resolveCalcId(id){ return ID_ALIAS[id] || id; }
+  function dedupeIds(arr){
+    var out=[], seen={};
+    for(var i=0;i<arr.length;i++){ var cid=resolveCalcId(arr[i]); if(cid && !seen[cid]){ seen[cid]=1; out.push(cid); } }
+    return out;
+  }
+  function normalizeCalcInputs(canonId, inputs){
+    var out={};
+    if(inputs && typeof inputs==="object"){
+      for(var k in inputs) if(Object.prototype.hasOwnProperty.call(inputs, k)) out[k]=inputs[k];
+    }
+    if(canonId==="ebv" && out.grp==null && out.group!=null) out.grp=out.group;
+    return out;
+  }
+  function byId(id){ var cid=resolveCalcId(id); for(var i=0;i<CALCS.length;i++) if(CALCS[i].id===cid) return CALCS[i]; return null; }
   function calcV2On(){ try{ return localStorage.getItem("smd_calc_v2")!=="0"; }catch(e){ return true; } }
-  function calcRecent(){ try{ var a=JSON.parse(localStorage.getItem("smd_calc_recent")||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
-  function pushRecent(id){ try{ var a=calcRecent().filter(function(x){return x!==id;}); a.unshift(id); localStorage.setItem("smd_calc_recent", JSON.stringify(a.slice(0,8))); }catch(e){} }
+  function calcRecent(){ try{ var a=JSON.parse(localStorage.getItem("smd_calc_recent")||"[]"); return Array.isArray(a)?dedupeIds(a):[]; }catch(e){ return []; } }
+  function pushRecent(id){ id=resolveCalcId(id); try{ var a=calcRecent().filter(function(x){return x!==id;}); a.unshift(id); localStorage.setItem("smd_calc_recent", JSON.stringify(a.slice(0,8))); }catch(e){} }
   function cleanLabel(label, unit){
     var s=String(label||"");
     if(unit){
@@ -8310,9 +8307,10 @@
 
   // Apple Watch favourites: which calculators to relay to the wrist. Stored as a
   // localStorage id list; toggling triggers an immediate watch re-sync (native only).
-  function watchFavs(){ try{ var a=JSON.parse(localStorage.getItem("smd_watch_calc_favs")||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
-  function isWatchFav(id){ return watchFavs().indexOf(id)>=0; }
+  function watchFavs(){ try{ var a=JSON.parse(localStorage.getItem("smd_watch_calc_favs")||"[]"); return Array.isArray(a)?dedupeIds(a):[]; }catch(e){ return []; } }
+  function isWatchFav(id){ return watchFavs().indexOf(resolveCalcId(id))>=0; }
   function toggleWatchFav(id){
+    id=resolveCalcId(id);
     var a=watchFavs(), i=a.indexOf(id);
     if(i>=0) a.splice(i,1); else a.push(id);
     try{ localStorage.setItem("smd_watch_calc_favs", JSON.stringify(a)); }catch(e){}
@@ -8652,6 +8650,7 @@
   }
   function openCalcView(id){
     var c=byId(id); if(!c) return;
+    id=c.id;
     pushRecent(id); openId=id;
     var view=root.querySelector("#mcCalcView");
     view.hidden=false;
@@ -9127,6 +9126,7 @@
   }
   function renderPanelV2(id){
     var c=byId(id); if(!c) return;
+    id=c.id;
     var view=root.querySelector("#mcCalcView"); if(!view) return;
     loadHow(function(){});
     var favOn=isWatchFav(id);
@@ -9233,6 +9233,7 @@
   }
   function renderPanel(id){
     var c=byId(id); if(!c) return;
+    id=c.id;
     if(calcV2On()){ renderPanelV2(id); return; }
     var el=document.getElementById("mcPanel_"+id); if(!el) return;
     var hasLab=calcHasLab(c);
@@ -9286,6 +9287,8 @@
   // (exact string), number->number. Unknown/blank/NaN values are skipped.
   function applyPrefill(id, prefill){
     var c=byId(id); if(!c || !prefill || typeof prefill!=="object") return;
+    id=c.id;
+    prefill=normalizeCalcInputs(id, prefill);
     c.inputs.forEach(function(f){
       if(!Object.prototype.hasOwnProperty.call(prefill, f.id)) return;
       var val=prefill[f.id];
@@ -9302,9 +9305,11 @@
   // open(id, prefill, onResult): onResult(scoreId, out) is called when the user hits Calculate, so
   // an opener (e.g. the ICU dashboard) can store the computed result back on the patient.
   function open(id, prefill, onResult){
+    var c=byId(id);
+    id=c?c.id:resolveCalcId(id);
     _resultCb = (typeof onResult === "function") ? onResult : null; _resultCbId = _resultCb ? id : null;
     openList();
-    var c=byId(id); if(!c) return;
+    if(!c) return;
     if(calcV2On()){
       activeCat=""; renderCats();
       openCalcView(id);
@@ -9785,12 +9790,12 @@
   // ── Headless facade (for MaiKBrain / programmatic use — no UI) ──────────────
   // get(id) → the calc definition; list() → lightweight schema; run(id, inputs) → the
   // computed result {id,title,value,unit,interpretation,raw}. Additive; UI is unchanged.
-  function calcById(id) { for (var i = 0; i < CALCS.length; i++) if (CALCS[i].id === id) return CALCS[i]; return null; }
+  function calcById(id) { return byId(id); }
   function calcRun(id, inputs) {
     var c = calcById(id); if (!c || typeof c.compute !== "function") return null;
-    var r; try { r = c.compute(inputs || {}); } catch (e) { return null; }
+    var r; try { r = c.compute(normalizeCalcInputs(c.id, inputs)); } catch (e) { return null; }
     if (!r || r === undefined) return null;
-    return { id: id, title: c.title, cat: c.cat, value: r.v, unit: r.u || "", interpretation: r.i || "", raw: r };
+    return { id: c.id, title: c.title, cat: c.cat, value: r.v, unit: r.u || "", interpretation: r.i || "", raw: r };
   }
   function calcList() {
     return CALCS.map(function (c) {
@@ -9816,7 +9821,7 @@
   var FIND_ALIAS = { gcs: "glasgow coma", crcl: "cockcroft gault", map: "mean arterial pressure", "p f": "pao2 fio2", pf: "pao2 fio2", hasbled: "has bled", chadsvasc: "cha 2 ds 2 vasc", chads: "cha 2 ds 2", childpugh: "child pugh", qtc: "qtc" };
   // Extra names a calculator answers to, by id. Kept here rather than on the entries so the
   // registry's clinical content stays untouched by a search concern.
-  var FIND_EXTRA = { crcl: ["creatinine clearance"], gcs: ["gcs"], bmi: ["body mass index"], map: ["mean arterial pressure"], meld3: ["meld"], chadsvasc: ["cha 2 ds 2 vasc"] };
+  var FIND_EXTRA = { crcl: ["creatinine clearance"], gcs: ["gcs"], bmi: ["body mass index"], map: ["mean arterial pressure"], meld3: ["meld"], chadsvasc: ["cha 2 ds 2 vasc"], ebv: ["ebv", "blood volume"], ldl: ["ldl cholesterol", "friedewald"] };
   function findNorm(s) {
     return String(s || "").toLowerCase()
       .replace(/₀/g, "0").replace(/₁/g, "1").replace(/₂/g, "2").replace(/₃/g, "3")
