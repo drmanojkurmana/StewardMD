@@ -1,14 +1,18 @@
 /* StewardMD — iOS StoreKit bridge (window.SMD_IAP).
  * ---------------------------------------------------------------------------
  * Native StoreKit 2 purchases for the Pro paywall (pro-paywall.js, owned by the pricing session). The
- * StoreKit buy returns a transaction id; the SERVER (functions/_iap.js) re-validates it via the App Store
- * Server API and grants the entitlement — a purchase is never trusted from the client. iOS-only; on
- * web/Android SMD_IAP.available() is false and the paywall uses PhonePe/Razorpay.
+ * StoreKit buy returns an UNFINISHED transaction id; the SERVER (functions/_iap.js) re-validates it
+ * via the App Store Server API and grants the entitlement — a purchase is never trusted from the
+ * client, and StoreKit transaction.finish() is called ONLY AFTER the server returns 2xx. On app
+ * start, sign-in, foreground resume, and Transaction.updates events, unfinished transactions are
+ * re-posted (server dedupes idempotently) and finished once confirmed. iOS-only; on web/Android
+ * SMD_IAP.available() is false and the paywall uses PhonePe/Razorpay.
  *
  * CONTRACT the paywall codes against (agreed via the session sync board):
  *   SMD_IAP.purchase(productId) -> Promise that RESOLVES only on a verified successful purchase
- *                                  (StoreKit buy + /api/billing/iap/verify + grant), and REJECTS on
- *                                  cancel / pending / not-configured / verify-failure (err.code carries which).
+ *                                  (StoreKit buy + /api/billing/iap/verify + finishTransaction),
+ *                                  and REJECTS on cancel / pending / not-configured / verify-failure
+ *                                  (err.code carries which).
  *   SMD_IAP.restore()           -> Promise, RESOLVES { ok:true } on a verified active entitlement,
  *                                  REJECTS (err.code "none" | reason) otherwise.
  * The paywall gates its iOS branch on: window.SMD_IAP && typeof SMD_IAP.purchase === "function".
@@ -17,12 +21,32 @@
 (function () {
   "use strict";
   var G = (typeof window !== "undefined") ? window : this;
+  var _inFlight = {};
+  var _finished = {};
+  var _draining = null;
+  var _listenerAttached = false;
+  var _authHooked = false;
+  var _appHooked = false;
 
   function plat() { try { var C = G.Capacitor; return (C && (typeof C.getPlatform === "function" ? C.getPlatform() : C.platform)) || "web"; } catch (e) { return "web"; } }
   function plugin() { try { var C = G.Capacitor; return (C && C.Plugins && C.Plugins.Iap) || null; } catch (e) { return null; } }
   function isIOS() { return plat() === "ios"; }
   function available() { return isIOS() && !!plugin(); }
   function fail(code) { var e = new Error(code); e.code = code; return e; }
+
+  function getAuth() {
+    try {
+      if (G.SMD_AUTH) return G.SMD_AUTH;
+      if (G.firebase && typeof G.firebase.auth === "function") return G.firebase.auth();
+    } catch (e) {}
+    return null;
+  }
+  function currentUser() {
+    try { var a = getAuth(); return (a && a.currentUser) || null; } catch (e) { return null; }
+  }
+  function notifySync() {
+    try { if (G.SMD_PRO && typeof G.SMD_PRO.sync === "function") G.SMD_PRO.sync(); } catch (e) {}
+  }
 
   function getProducts(ids) {
     var p = plugin(); if (!p) return Promise.reject(fail("iap-unavailable"));
@@ -36,52 +60,225 @@
     var p = plugin(); if (!p) return Promise.reject(fail("iap-unavailable"));
     return p.restore().then(function (r) { return (r && r.entitlements) || []; });
   }
-
-  function apiUrl(p) { return (G.SMD_API_BASE || "") + p; }
-  function authHeader() {
-    try { var u = G.SMD_AUTH && G.SMD_AUTH.currentUser; if (!u) return Promise.resolve({}); return u.getIdToken().then(function (t) { return t ? { "Authorization": "Bearer " + t } : {}; }); }
-    catch (e) { return Promise.resolve({}); }
+  function finishTransaction(transactionId) {
+    var p = plugin();
+    var id = transactionId != null ? String(transactionId) : "";
+    if (!p || typeof p.finishTransaction !== "function" || !id) return Promise.resolve(false);
+    return Promise.resolve(p.finishTransaction({ transactionId: id })).then(function (r) {
+      return !!(r && r.finished !== false);
+    });
   }
-  // POST the transaction to the server, which re-validates it (App Store Server API) and grants Pro.
-  function verify(productId, transactionId) {
-    return authHeader().then(function (h) {
-      return fetch(apiUrl("/api/billing/iap/verify"), { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, h), body: JSON.stringify({ platform: "apple", productId: productId, purchaseToken: transactionId }) })
-        .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }, function () { return { s: r.status, d: {} }; }); });
+  function unfinishedTransactions() {
+    var p = plugin();
+    if (!p || typeof p.unfinishedTransactions !== "function") return Promise.resolve([]);
+    return Promise.resolve(p.unfinishedTransactions()).then(function (r) {
+      return (r && r.transactions) || [];
     });
   }
 
-  // purchase(): resolve on verified success, reject otherwise (err.code = cancelled|pending|not-configured|reason).
+  function apiUrl(p) { return (G.SMD_API_BASE || "") + p; }
+  function doFetch(url, opts) {
+    if (G && typeof G.fetch === "function") return G.fetch(url, opts);
+    return fetch(url, opts);
+  }
+  function authHeader() {
+    try {
+      var u = currentUser();
+      if (!u || typeof u.getIdToken !== "function") return Promise.resolve({});
+      return u.getIdToken().then(function (t) { return t ? { "Authorization": "Bearer " + t } : {}; });
+    } catch (e) { return Promise.resolve({}); }
+  }
+  // POST the transaction to the server, which re-validates it (App Store Server API) and grants entitlement.
+  function verify(productId, transactionId) {
+    return authHeader().then(function (h) {
+      return doFetch(apiUrl("/api/billing/iap/verify"), {
+        method: "POST",
+        headers: Object.assign({ "Content-Type": "application/json" }, h),
+        body: JSON.stringify({ platform: "apple", productId: productId, purchaseToken: transactionId })
+      }).then(function (r) {
+        return r.json().then(function (d) { return { s: r.status, d: d }; }, function () { return { s: r.status, d: {} }; });
+      });
+    });
+  }
+  function isConfirmed2xx(x) {
+    return !!(x && x.s >= 200 && x.s < 300 && x.d && x.d.ok && x.d.valid);
+  }
+  function verifyError(x) {
+    if (x && (x.s === 501 || (x.d && x.d.error === "iap-not-configured"))) return fail("not-configured");
+    return fail((x && x.d && (x.d.reason || x.d.error)) || "verify-failed");
+  }
+
+  // Verify with server first, and ONLY after a confirmed 2xx call finishTransaction(id).
+  function verifyAndFinish(tx) {
+    var id = tx && tx.transactionId != null ? String(tx.transactionId) : "";
+    var pid = tx && tx.productId ? String(tx.productId) : "";
+    if (!id) return Promise.reject(fail("no-transaction"));
+    if (!pid) return Promise.reject(fail("no-product"));
+    if (_finished[id]) return Promise.resolve({ ok: true, productId: pid, expiresAt: null, already: true });
+    if (_inFlight[id]) return _inFlight[id];
+
+    var run = verify(pid, id).then(function (x) {
+      if (!isConfirmed2xx(x)) throw verifyError(x);
+      var out = { ok: true, productId: pid, expiresAt: (x.d && x.d.expiresAt) || null, already: !!(x.d && x.d.already) };
+      return finishTransaction(id).then(function () {
+        _finished[id] = true;
+        return out;
+      }, function () {
+        // Server already confirmed & credited; StoreKit keeps it unfinished to retry later.
+        return out;
+      });
+    });
+
+    function clearInFlight() {
+      if (_inFlight[id] === tracked) delete _inFlight[id];
+    }
+    var tracked = run.then(function (res) { clearInFlight(); return res; }, function (err) { clearInFlight(); throw err; });
+    _inFlight[id] = tracked;
+    return tracked;
+  }
+
+  // purchase(): resolve on verified+finished success, reject otherwise (err.code = cancelled|pending|not-configured|reason).
   function purchase(productId) {
+    attachAuthHook(0);
     return purchaseRaw(productId).then(function (res) {
       if (!res || res.cancelled) throw fail("cancelled");
       if (res.pending) throw fail("pending");
       if (!res.transactionId) throw fail("no-transaction");
-      return verify(productId, res.transactionId).then(function (x) {
-        if (x.s === 200 && x.d && x.d.ok && x.d.valid) return { ok: true, productId: productId, expiresAt: x.d.expiresAt || null };
-        if (x.s === 501 || (x.d && x.d.error === "iap-not-configured")) throw fail("not-configured");
-        throw fail((x.d && (x.d.reason || x.d.error)) || "verify-failed");
+      return verifyAndFinish({
+        transactionId: res.transactionId,
+        originalTransactionId: res.originalTransactionId,
+        productId: res.productId || productId
+      }).then(function (out) {
+        return { ok: true, productId: productId, expiresAt: out.expiresAt || null };
       });
     });
   }
   // restore(): resolve { ok:true } on a verified active entitlement, reject ("none" | reason) otherwise.
   function restore() {
+    attachAuthHook(0);
     return restoreRaw().then(function (ents) {
       var e = (ents && ents[0]) || null;
       if (!e) throw fail("none");
-      return verify(e.productId, e.transactionId).then(function (x) {
-        if (x.s === 200 && x.d && x.d.ok && x.d.valid) return { ok: true, productId: e.productId };
-        throw fail((x.d && (x.d.reason || x.d.error)) || "verify-failed");
+      return verifyAndFinish(e).then(function () {
+        return { ok: true, productId: e.productId };
       });
     });
+  }
+
+  function handleIncomingTransaction(tx) {
+    if (!available() || !tx || !tx.transactionId || !tx.productId) return Promise.resolve(null);
+    if (!currentUser()) return Promise.resolve(null);
+    return verifyAndFinish(tx).then(function (r) {
+      if (r && !r.already) notifySync();
+      return r;
+    }, function () {
+      return null;
+    });
+  }
+
+  function processUnfinished() {
+    if (!available()) return Promise.resolve([]);
+    var p = plugin();
+    if (!p || typeof p.unfinishedTransactions !== "function") return Promise.resolve([]);
+    if (!currentUser()) return Promise.resolve([]);
+    if (_draining) return _draining;
+
+    var run = unfinishedTransactions().then(function (list) {
+      var results = [];
+      var chain = Promise.resolve();
+      (list || []).forEach(function (tx) {
+        chain = chain.then(function () {
+          if (!tx || !tx.transactionId || !tx.productId) return null;
+          return verifyAndFinish(tx).then(function (r) {
+            results.push(r);
+            if (r && !r.already) notifySync();
+          }, function () {
+            // Keep unfinished on failure so a later launch/sign-in recovers it.
+          });
+        });
+      });
+      return chain.then(function () { return results; });
+    }, function () {
+      return [];
+    });
+
+    function clearDrain() {
+      if (_draining === tracked) _draining = null;
+    }
+    var tracked = run.then(function (r) { clearDrain(); return r; }, function (e) { clearDrain(); throw e; });
+    _draining = tracked;
+    return tracked;
+  }
+
+  function attachPluginListener() {
+    if (_listenerAttached) return;
+    var p = plugin();
+    if (!p || typeof p.addListener !== "function") return;
+    _listenerAttached = true;
+    try {
+      p.addListener("transactionUpdated", function (tx) {
+        handleIncomingTransaction(tx);
+      });
+    } catch (e) {
+      _listenerAttached = false;
+    }
+  }
+
+  function attachAuthHook(triesLeft) {
+    if (_authHooked) return;
+    var a = getAuth();
+    if (a && typeof a.onAuthStateChanged === "function") {
+      _authHooked = true;
+      try {
+        a.onAuthStateChanged(function (user) {
+          if (user) processUnfinished();
+        });
+      } catch (e) { _authHooked = false; }
+      return;
+    }
+    if (triesLeft > 0 && typeof setTimeout === "function") {
+      setTimeout(function () { attachAuthHook(triesLeft - 1); }, 1000);
+    }
+  }
+
+  function attachAppHooks() {
+    if (_appHooked) return;
+    _appHooked = true;
+    try {
+      var C = G.Capacitor;
+      if (C && C.Plugins && C.Plugins.App && typeof C.Plugins.App.addListener === "function") {
+        C.Plugins.App.addListener("appStateChange", function (st) {
+          if (st && st.isActive) { attachAuthHook(0); processUnfinished(); }
+        });
+      }
+    } catch (e) {}
+    try {
+      if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) { attachAuthHook(0); processUnfinished(); }
+        });
+      }
+    } catch (e) {}
+  }
+
+  function startRecovery() {
+    if (!available()) return;
+    attachPluginListener();
+    attachAuthHook(5);
+    attachAppHooks();
+    if (currentUser()) processUnfinished();
   }
 
   G.SMD_IAP = {
     available: available,
     isIOS: isIOS,
     getProducts: getProducts,     // [{ id, displayName, description, price, priceAmount }]
-    purchase: purchase,           // verified: resolve on success, reject on cancel/failure
+    purchase: purchase,           // verified+finished: resolve on success, reject on cancel/failure
     restore: restore,             // verified: resolve { ok } | reject ("none" | reason)
     verify: verify,               // low-level, if ever needed
+    finishTransaction: finishTransaction,
+    unfinishedTransactions: unfinishedTransactions,
+    processUnfinished: processUnfinished,
     // Product IDs (docs/IOS-IAP-PRODUCTS.md). Auto-renewable subscription tiers (monthly / annual):
     TIERS: {
       trainee:      { monthly: "in.stewardmd.trainee.monthly",      annual: "in.stewardmd.trainee.annual" },
@@ -104,4 +301,6 @@
     // stack on a base plan rather than replacing it.
     MSG: { small: "in.stewardmd.msg.small.monthly", big: "in.stewardmd.msg.big.monthly" }
   };
+
+  startRecovery();
 })();
