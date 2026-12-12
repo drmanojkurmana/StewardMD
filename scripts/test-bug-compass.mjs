@@ -31,22 +31,40 @@ function makeVmContext() {
     appendChild(ch) { this.children.push(ch); return ch; },
     addEventListener() {},
     removeEventListener() {},
-    querySelector() { return null; },
+    querySelector(sel) {
+      if (sel === "#bcArmouryResults" || sel === "#bcScopeList" || sel === "#bcSettingsTopWrap") {
+        if (!this._subEls) this._subEls = {};
+        if (!this._subEls[sel]) this._subEls[sel] = makeEl("div");
+        return this._subEls[sel];
+      }
+      return null;
+    },
     querySelectorAll() { return []; },
     closest() { return null; },
+    contains() { return false; },
+    showModal() { this.open = true; },
+    close() { this.open = false; },
     focus() {}
   });
+  const byId = new Map();
   const doc = {
     body: makeEl("body"),
     head: makeEl("head"),
     documentElement: makeEl("html"),
-    createElement: (t) => makeEl(t),
-    getElementById: () => null,
+    createElement: (t) => {
+      const el = makeEl(t);
+      const origSet = el.setAttribute.bind(el);
+      el.setAttribute = (k, v) => { if (k === "id") { el.id = v; byId.set(v, el); } origSet(k, v); };
+      return el;
+    },
+    getElementById: (id) => byId.get(id) || null,
     querySelector: () => null,
     querySelectorAll: () => [],
     addEventListener: () => {},
     dispatchEvent: () => true
   };
+  const origAppend = doc.body.appendChild.bind(doc.body);
+  doc.body.appendChild = (ch) => { if (ch && ch.id) byId.set(ch.id, ch); return origAppend(ch); };
   const ctx = {
     console,
     setTimeout,
@@ -353,6 +371,44 @@ test("T16 deterministic output and order across 100 runs", () => {
   }
 });
 
+/* Title ladder tests (5 known drugs by weighted breadth & COVERAGE row index) */
+test("Title ladder: meropenem King, piptazo Queen/King, colistin Emperor/Empress, metronidazole Squire, ceftriaxone Duke/Duchess", () => {
+  const idxOf = (id) => DATA.COVERAGE.findIndex((r) => S.getMeta(r.agent).id === id);
+  const mero = E.titleFor("meropenem");
+  assert.equal(mero.rank, "King");
+  assert.equal(mero.word, idxOf("meropenem") % 2 === 0 ? "King" : "Queen");
+  assert.equal(mero.word, "King");
+  assert.ok(/media\/bugcompass\/warriors\/king-[mf]\.webp$/.test(mero.img));
+
+  const pip = E.titleFor("piptazo");
+  assert.equal(pip.rank, "King");
+  assert.equal(pip.word, idxOf("piptazo") % 2 === 0 ? "King" : "Queen");
+  assert.equal(pip.word, "Queen");
+
+  const col = E.titleFor("colistin");
+  assert.equal(col.rank, "Emperor");
+  assert.equal(col.word, idxOf("colistin") % 2 === 0 ? "Emperor" : "Empress");
+  assert.equal(col.word, "Empress");
+  assert.ok(/media\/bugcompass\/warriors\/emperor-[mf]\.webp$/.test(col.img));
+
+  const mtz = E.titleFor("metronidazole");
+  assert.equal(mtz.rank, "Squire");
+  assert.equal(mtz.word, "Squire");
+  assert.ok(/media\/bugcompass\/warriors\/squire-[mf]\.webp$/.test(mtz.img));
+
+  const cro = E.titleFor("ceftriaxone");
+  assert.equal(cro.rank, "Duke");
+  assert.equal(cro.word, idxOf("ceftriaxone") % 2 === 0 ? "Duke" : "Duchess");
+  assert.equal(cro.word, "Duchess");
+
+  /* Watch non-carbapenem (piptazo) is not royalGuard when non-wise; Reserve/carbapenem is */
+  const army = E.rank([{ id: "ecoli", must: true }], { site: "general", useLocal: false });
+  const pipCand = army.candidates.find((c) => c.drugIds.join("+") === "piptazo");
+  assert.equal(pipCand.royalGuard, false, "Watch non-carbapenem is not royalGuard");
+  const meroCand = army.candidates.find((c) => c.drugIds.join("+") === "meropenem");
+  assert.equal(meroCand.royalGuard, true, "Watch-carbapenem non-wise is royalGuard");
+});
+
 /* Additional prompt clinical checks + Art + UI smoke */
 test("Clinical additions (rifampicin cap, OXA-48, MBL, colistin) & Art/UI smoke", () => {
   assert.equal(E.resolve("rifampicin", "mssa", { site: "general" }).status, "variable");
@@ -363,38 +419,63 @@ test("Clinical additions (rifampicin cap, OXA-48, MBL, colistin) & Art/UI smoke"
   assert.equal(E.resolve("cefiderocol", "cre_mbl", { site: "general" }).status, "variable");
   assert.equal(E.resolve("colistin", "cre_kpc", { site: "general" }).status, "variable");
 
-  /* Art SVG checks */
+  /* Art SVG fallback + 3D WebP checks */
   for (const id of Object.keys(A.BUG_SPEC)) {
     for (const mood of ["idle", "sad", "dizzy", "shielded", "smug", "fog"]) {
       const svg = A.bug(id, mood);
       assert.ok(svg.indexOf('role="img"') !== -1 && svg.indexOf("<svg") === 0, id + " " + mood);
+      const html3d = A.bug3d(id, mood, { size: 64 });
+      assert.ok(html3d.indexOf("<img ") !== -1 && html3d.indexOf("onerror=") !== -1, id + " 3d " + mood);
+      assert.ok(html3d.indexOf("media/bugcompass/bugs/") !== -1);
     }
   }
+  assert.ok(A.bugImgPath("cre_mbl", "smug").endsWith("/cre-smug.webp"));
+  assert.ok(A.bugImgPath("vre", "sad").endsWith("/efaecium-sad.webp"));
+  assert.ok(A.bug3d("mrsa", "shielded").indexOf("bc-shield-wall") !== -1);
+  assert.ok(A.bug3d("ecoli", "fog").indexOf("bc-fog-veil") !== -1);
+
   for (const c of Object.keys(A.COSTUME_PAL)) {
-    for (const t of ["King", "General", "Captain", "Soldier", "Recruit"]) {
+    for (const t of ["Emperor", "King", "Queen", "Prince", "Duke", "Knight", "Soldier", "Squire"]) {
       const svg = A.warrior(c, t, { gen: 3 });
       assert.ok(svg.indexOf('role="img"') !== -1 && svg.indexOf("<svg") === 0, c + " " + t);
     }
   }
+  const w3d = A.warrior3d("meropenem", null, { size: 64, lazy: true });
+  assert.ok(w3d.indexOf("warriors/king-m.webp") !== -1 && w3d.indexOf('loading="lazy"') !== -1);
 
-  /* UI render smoke + zero em-dash check */
-  const htmlIntroDoors = U.render({});
-  assert.ok(htmlIntroDoors.indexOf("bc-intro") !== -1, "first-run intro shown when smd_bc_intro_seen is unset");
-  assert.ok(htmlIntroDoors.indexOf("bc-doors") !== -1, "door choice screen rendered");
-  assert.equal(htmlIntroDoors.indexOf("\u2014"), -1, "no em-dash in Intro/Doors HTML");
+  /* UI render smoke + top-layer dialogs + zero em-dash check */
+  const htmlIntro = U.renderIntroHtml();
+  assert.ok(htmlIntro.indexOf("bc-intro") !== -1, "intro HTML renders");
+  assert.equal(htmlIntro.indexOf("\u2014"), -1, "no em-dash in Intro HTML");
+
+  const htmlDoors = U.render({});
+  assert.ok(htmlDoors.indexOf("bc-doors") !== -1, "door choice screen rendered");
+  assert.equal(htmlDoors.indexOf("\u2014"), -1, "no em-dash in Doors HTML");
 
   U._state.introOpen = false;
   U._state.screen = "armoury";
   const htmlArmoury = U.render({});
   assert.ok(htmlArmoury.indexOf("bc-armoury") !== -1, "Armoury renders");
+  assert.ok(htmlArmoury.indexOf("King Meropenem") !== -1, "shows King Meropenem title");
   assert.ok(htmlArmoury.indexOf("Kills ") !== -1 && htmlArmoury.indexOf("Details") !== -1, "plain spectrum + Details link");
+  assert.ok(htmlArmoury.indexOf('id="bcArmouryResults"') !== -1, "separate results container for search focus");
   assert.equal(htmlArmoury.indexOf("\u2014"), -1, "no em-dash in Armoury HTML");
 
-  U._state.settingsOpen = true;
-  const htmlSettings = U.render({});
+  /* Partial search update never replaces #bcSearch */
+  const mockBody = g.document.createElement("div");
+  let renderCalls = 0;
+  U.input({ target: { id: "bcSearch", value: "cef" } }, { root: mockBody, render() { renderCalls++; } });
+  assert.equal(renderCalls, 0, "typing in search must NOT re-render whole tab");
+  assert.ok(mockBody.querySelector("#bcArmouryResults").innerHTML.indexOf("Duchess Ceftriaxone") !== -1);
+  U._state.search = "";
+
+  const htmlSettings = U.renderSettingsHtml({ site: "general", scope: "india", useLocal: false });
   assert.ok(htmlSettings.indexOf("bc-settings-sheet") !== -1, "Settings bottom sheet renders");
   assert.equal(htmlSettings.indexOf("\u2014"), -1, "no em-dash in Settings sheet HTML");
-  U._state.settingsOpen = false;
+
+  const htmlTitles = U.renderTitlesHtml();
+  assert.ok(htmlTitles.indexOf("Emperor / Empress") !== -1 && htmlTitles.indexOf("Squire") !== -1);
+  assert.equal(htmlTitles.indexOf("\u2014"), -1, "no em-dash in Titles sheet HTML");
 
   U._state.cart = ["ceftriaxone"];
   U._state.screen = "battle";
@@ -405,12 +486,19 @@ test("Clinical additions (rifampicin cap, OXA-48, MBL, colistin) & Art/UI smoke"
   assert.ok(htmlBattle.indexOf("Finish them") !== -1);
   assert.equal(htmlBattle.indexOf("\u2014"), -1, "no em-dash in Battle HTML");
 
+  const reportHtml = U.buildBattleReportHtml({ site: "general", scope: "india", useLocal: false });
+  assert.ok(reportHtml.indexOf("BugCompass battle report") !== -1 && reportHtml.indexOf("logo-128.webp") !== -1);
+  assert.ok(reportHtml.indexOf("Duchess Ceftriaxone") !== -1);
+  assert.ok(reportHtml.indexOf("For teaching and decision support, not a prescription.") !== -1);
+  assert.equal(reportHtml.indexOf("\u2014"), -1, "no em-dash in Report HTML");
+
   U._state.wanted = [{ id: "ecoli", must: true }, { id: "bfrag", must: true }, { id: "pseud", must: true }];
   U._state.screen = "army";
   const htmlArmy = U.render({});
   assert.ok(htmlArmy.indexOf("bc-wcard") !== -1);
-  assert.ok(htmlArmy.indexOf("Title = how many of your bugs this drug kills") !== -1, "rank legend shown");
-  assert.ok(htmlArmy.indexOf("Strong, but save it for when the wise pick fails") !== -1, "Royal Guard inline explanation shown");
+  assert.ok(htmlArmy.indexOf("What do the titles mean?") !== -1, "title guide link shown");
+  assert.ok(htmlArmy.indexOf("Covers 3 of your 3 bugs") !== -1, "coverage medal shown");
+  assert.ok(htmlArmy.indexOf("Strong drug, but save it for when the best first choice fails.") !== -1, "Royal Guard plain explanation shown");
   assert.equal(htmlArmy.indexOf("\u2014"), -1, "no em-dash in Army HTML");
 });
 

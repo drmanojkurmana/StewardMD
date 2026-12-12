@@ -1,6 +1,6 @@
-/* StewardMD - BugCompass parametric inline SVG art (bug-compass-art.js).
- * Exposes window.BC_ART. ES5 only, zero external assets, zero emoji.
- * 23 morphologies + 5 sub-targets x 6 moods; 13 warrior costumes x 5 rank markers. */
+/* StewardMD - BugCompass 3D WebP art + parametric SVG fallback (bug-compass-art.js).
+ * Exposes window.BC_ART. ES5 only, zero emoji.
+ * 23 morphologies + 5 sub-targets x 6 moods; 7 warrior ladder ranks x 2 genders. */
 (function (root) {
   "use strict";
 
@@ -31,12 +31,12 @@
     ecoli: { shape: "rod", pal: "gneg", armour: null, name: "E. coli" },
     kleb: { shape: "capsule_rod", pal: "gneg", armour: null, name: "Klebsiella" },
     pmir: { shape: "swarm_rod", pal: "gneg", armour: null, name: "P. mirabilis" },
-    escappm: { shape: "rod", pal: "gneg", armour: "ampc_shield", name: "ESCAPPM (AmpC)" },
-    esbl: { shape: "rod", pal: "gneg", armour: "esbl_shield", name: "ESBL" },
-    cre: { shape: "rod", pal: "gneg", armour: "cre_q", name: "CRE" },
+    escappm: { shape: "rod", pal: "gneg", armour: "ampc_shield", name: "AmpC bugs (Enterobacter and friends)" },
+    esbl: { shape: "rod", pal: "gneg", armour: "esbl_shield", name: "ESBL bugs" },
+    cre: { shape: "rod", pal: "gneg", armour: "cre_q", name: "CRE (carbapenem-resistant)" },
     cre_kpc: { shape: "rod", pal: "gneg", armour: "cre_kpc", name: "CRE (KPC)" },
     cre_oxa48: { shape: "rod", pal: "gneg", armour: "cre_oxa", name: "CRE (OXA-48)" },
-    cre_mbl: { shape: "rod", pal: "gneg", armour: "cre_mbl", name: "CRE (NDM/MBL)" },
+    cre_mbl: { shape: "rod", pal: "gneg", armour: "cre_mbl", name: "CRE (NDM / MBL)" },
     pseud: { shape: "polar_rod", pal: "gneg", armour: null, name: "P. aeruginosa" },
     acineto: { shape: "coccobacilli", pal: "gneg", armour: null, name: "A. baumannii" },
     steno: { shape: "polar_rod", pal: "gneg", armour: "steno_badge", name: "S. maltophilia" },
@@ -335,25 +335,31 @@
   };
 
   function rankMarkerSvg(title) {
-    if (title === "King") {
+    if (title === "Emperor" || title === "Empress") {
+      return '<g class="bc-crown">' +
+        '<path d="M18 16l3.5-8.5 5.5 4.5 5-6.5 5 6.5 5.5-4.5L46 16z" fill="#F59E0B" stroke="#78350F" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<circle cx="32" cy="11.5" r="1.6" fill="#DC2626"/><circle cx="24.5" cy="13" r="1.1" fill="#0EA5E9"/><circle cx="39.5" cy="13" r="1.1" fill="#0EA5E9"/>' +
+      '</g>';
+    }
+    if (title === "King" || title === "Queen") {
       return '<g class="bc-crown">' +
         '<path d="M20 15.5l3-7.5 5 4.2L32 6.5l4 5.7 5-4.2 3 7.5z" fill="#F59E0B" stroke="#78350F" stroke-width="1.6" stroke-linejoin="round"/>' +
         '<circle cx="32" cy="12" r="1.3" fill="#EF4444"/>' +
       '</g>';
     }
-    if (title === "General") {
+    if (title === "Prince" || title === "Princess" || title === "General") {
       return '<path d="M28 12.5c0-6.5 7.5-8.5 13-5.5-2.2 3.4-5.5 5.5-13 5.5z" fill="#DC2626" stroke="#7F1D1D" stroke-width="1.5" stroke-linejoin="round"/>';
     }
-    if (title === "Captain") {
+    if (title === "Duke" || title === "Duchess" || title === "Captain") {
       return '<g>' +
         '<path d="M20 30l24 19" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>' +
         '<circle cx="32" cy="39.5" r="2.2" fill="#FEF3C7" stroke="#92400E" stroke-width="1"/>' +
       '</g>';
     }
-    if (title === "Soldier") {
+    if (title === "Knight" || title === "Soldier") {
       return '<path d="M21.5 21.5c0-6.5 4.8-10.5 10.5-10.5s10.5 4 10.5 10.5z" fill="#94A3B8" stroke="#1E293B" stroke-width="1.6" stroke-linejoin="round"/>';
     }
-    if (title === "Recruit") {
+    if (title === "Squire" || title === "Recruit") {
       return '<path d="M22.5 19.5c1-4.2 4.2-6.5 9.5-6.5s8.5 2.3 9.5 6.5z" fill="#64748B" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>';
     }
     return "";
@@ -490,9 +496,111 @@
     return '<svg class="' + cls + '" viewBox="0 0 64 64" width="' + sz + '" height="' + sz + '" ' + a11y + '>' + body + '</svg>';
   }
 
+  /* ------------------------------------------------------------------ 3D Transparent WebP Helpers --- */
+  var BUG_PARENT_MAP = {
+    cre_kpc: "cre",
+    cre_oxa48: "cre",
+    cre_mbl: "cre",
+    vre: "efaecium",
+    efaecium_vse: "efaecium"
+  };
+
+  function bugImgPath(targetId, mood) {
+    var baseId = BUG_PARENT_MAP[targetId] || targetId;
+    if (!BUG_SPEC[baseId]) baseId = "ecoli";
+    var m = mood || "idle";
+    var imgMood = "idle";
+    if (m === "sad" || m === "smug" || m === "dizzy") imgMood = m;
+    return "media/bugcompass/bugs/" + baseId + "-" + imgMood + ".webp";
+  }
+
+  function warriorImgPath(drugIdOrRank, opts) {
+    if (opts && opts.img) return opts.img;
+    if (root.BC_ENGINE && root.BC_ENGINE.titleFor && drugIdOrRank) {
+      var m = root.BC_SAFETY && root.BC_SAFETY.getMeta && root.BC_SAFETY.getMeta(drugIdOrRank);
+      if (m) return root.BC_ENGINE.titleFor(m.id).img;
+    }
+    var r = String(drugIdOrRank || "squire").toLowerCase();
+    var isF = r === "empress" || r === "queen" || r === "princess" || r === "duchess" || !!(opts && opts.female);
+    var norm = r === "empress" ? "emperor" : r === "queen" ? "king" : r === "princess" ? "prince" : r === "duchess" ? "duke" : r;
+    if (!/^(emperor|king|prince|duke|knight|soldier|squire)$/.test(norm)) norm = "squire";
+    return "media/bugcompass/warriors/" + norm + "-" + (isF ? "f" : "m") + ".webp";
+  }
+
+  function resolveSrc(path, opts) {
+    if (opts && opts.uriMap && opts.uriMap[path]) return opts.uriMap[path];
+    return path;
+  }
+
+  function bug3d(targetId, mood, opts) {
+    opts = opts || {};
+    var spec = BUG_SPEC[targetId] || { shape: "rod", pal: "gneg", armour: null, name: targetId };
+    var m = mood || "idle";
+    var sz = Math.min(320, opts.size || 64);
+    var relPath = bugImgPath(targetId, m);
+    var src = resolveSrc(relPath, opts);
+    var deco = !!opts.decorative;
+    var altTxt = deco ? "" : (opts.alt || opts.label || (spec.name + ", " + (m === "sad" ? "killed" : m === "smug" ? "escaped" : m === "dizzy" ? "maybe" : m === "shielded" ? "blocked here" : m === "fog" ? "no data" : "ready")));
+    var lazyAttr = opts.lazy ? ' loading="lazy"' : '';
+    var imgA11y = deco ? ' alt="" aria-hidden="true"' : ' alt="' + esc(altTxt) + '"';
+    var breatheCls = opts.breathe ? " bc-breathe" : "";
+    var phaseStyle = (opts.breathe && opts.phase != null) ? ";--b-phase:" + opts.phase : "";
+    var extraCls = opts.className ? " " + opts.className : "";
+    var floorShadow = opts.noShadow ? "" : '<span class="bc-floor-shadow" aria-hidden="true"></span>';
+    var fbSvg = bug(targetId, m, { size: sz, decorative: true });
+
+    var overlay = "";
+    if (m === "shielded") {
+      overlay = '<span class="bc-shield-wall" aria-hidden="true">' +
+        '<svg viewBox="0 0 24 24"><path d="M12 2.5l7.5 3v5.5c0 4.8-3.2 8.8-7.5 10.5C7.7 19.8 4.5 15.8 4.5 11V5.5l7.5-3z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 16l8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '</span>';
+    } else if (m === "fog") {
+      overlay = '<span class="bc-fog-veil" aria-hidden="true"></span>';
+    }
+
+    return '<span class="bc-art3d bc-art3d-bug bc-mood-' + esc(m) + breatheCls + extraCls + '" style="width:' + sz + 'px;height:' + sz + 'px' + phaseStyle + '">' +
+      floorShadow +
+      '<img class="bc-art-img' + (m === "fog" ? " bc-art-fog-img" : "") + '" src="' + esc(src) + '" width="' + sz + '" height="' + sz + '" decoding="async"' + lazyAttr + imgA11y + ' onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.hidden=false;" />' +
+      '<span class="bc-art-fb" hidden aria-hidden="true">' + fbSvg + '</span>' +
+      overlay +
+    '</span>';
+  }
+
+  function warrior3d(drugId, titleObj, opts) {
+    opts = opts || {};
+    var safety = root.BC_SAFETY;
+    var meta = safety && safety.getMeta ? safety.getMeta(drugId) : null;
+    var t = titleObj || (root.BC_ENGINE && root.BC_ENGINE.titleFor && drugId ? root.BC_ENGINE.titleFor(drugId) : null) || {
+      rank: "Squire",
+      word: "Squire",
+      img: warriorImgPath(drugId, opts)
+    };
+    var sz = Math.min(320, opts.size || 64);
+    var src = resolveSrc(t.img || warriorImgPath(t.word, opts), opts);
+    var deco = !!opts.decorative;
+    var altTxt = deco ? "" : (opts.alt || opts.label || (t.word + " " + (meta ? meta.short : (drugId || ""))));
+    var lazyAttr = opts.lazy ? ' loading="lazy"' : '';
+    var imgA11y = deco ? ' alt="" aria-hidden="true"' : ' alt="' + esc(altTxt) + '"';
+    var breatheCls = opts.breathe ? " bc-breathe" : "";
+    var phaseStyle = (opts.breathe && opts.phase != null) ? ";--b-phase:" + opts.phase : "";
+    var extraCls = opts.className ? " " + opts.className : "";
+    var floorShadow = opts.noShadow ? "" : '<span class="bc-floor-shadow" aria-hidden="true"></span>';
+    var fbSvg = warrior(meta ? meta.costume : "ceph", t.rank || "King", { gen: meta ? meta.gen : null, size: sz, decorative: true });
+
+    return '<span class="bc-art3d bc-art3d-war bc-rank-' + esc(String(t.rank || "squire").toLowerCase()) + breatheCls + extraCls + '" style="width:' + sz + 'px;height:' + sz + 'px' + phaseStyle + '">' +
+      floorShadow +
+      '<img class="bc-art-img" src="' + esc(src) + '" width="' + sz + '" height="' + sz + '" decoding="async"' + lazyAttr + imgA11y + ' onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.hidden=false;" />' +
+      '<span class="bc-art-fb" hidden aria-hidden="true">' + fbSvg + '</span>' +
+    '</span>';
+  }
+
   var API = {
     bug: bug,
     warrior: warrior,
+    bug3d: bug3d,
+    warrior3d: warrior3d,
+    bugImgPath: bugImgPath,
+    warriorImgPath: warriorImgPath,
     GRAM_PALETTE: GRAM_PALETTE,
     BUG_SPEC: BUG_SPEC,
     COSTUME_PAL: COSTUME_PAL
