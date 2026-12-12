@@ -75,3 +75,32 @@ Closing the sheet by any route (Back, edge drag, a Done or save inside) is caugh
 and un-pushes the sheet after the animation. Overlays that are not the sheet (Apple Watch, Mail, Clinic) are raised above
 Settings and Settings steps under them; a poll restores it when they close. Gotcha: rows inside the pushed sheet are forced to
 `opacity:1` because page-level fade-ins let Settings show through. Test: `test/run-settings-push-ui.mjs`.
+
+## Accessibility P1: zoom, 44px targets, switch names (2026-12-12, audit 08-platform)
+
+Ships ON (owner-approved audit fix; no flag). `index.html` viewport no longer locks zoom
+(`maximum-scale` / `user-scalable` removed, `width=device-width, viewport-fit=cover` kept) and the
+document-level `gesturestart/gesturechange/gestureend` preventDefault guard is gone, so pinch zoom
+works everywhere. Canvas surfaces with their own gestures (Study notebook, ECG/KardiQ, 3D atlas)
+keep local `touch-action` handling and are unaffected.
+
+Hit areas: shared sub-44px controls keep their visual size and gain an invisible `::before` hit area
+in `redesign-system.css` (the 2026-10-12 pattern): header icon buttons (`#themeToggle`,
+`.smd-search-btn`, `.sb-menu-btn`, `.my-cases-btn`, `.dx-launch`, `.session-signout`, Home
+`.hrf-head .rds-icon-btn` incl. the inline menu button whose `content:none!important` strip was
+removed, `.rnav-avatar`) and pill switches (`.sbr-sw`, `.smd-nav-sw`, `.hv-tg`, `.bc-sw`,
+`.mc-switch`, `#cblRoot .cbl-switch`). `.app-footer-link` is now a 44px-tall inline-flex target
+(index base rule + `abx-redesign.css`), and the 40px `min-height` shared buttons in
+`redesign-system.css` (`.mlr-*`, `.mc-back`, `.mc-cat`, `.rc-x/.rc-clr`) are 44px.
+
+Names and state: all three Display sheet switches (`#hvAuto`, `#hvHaptics`, `#hvSounds`) render
+with `role="switch"`, `aria-checked` and `aria-label`, and `refreshD()` in `home.js` syncs all
+three (the sounds switch was missing from the sync loop). The shake-to-report switch in
+`bug-report.js` now renders and updates `aria-checked`. `.session-signout` gained `aria-label`.
+Not changed: `homeFitD()` Home sizing stays as the owner set it on 2026-11-11 (see above).
+
+Test: `node --test --experimental-test-module-mocks --experimental-sqlite test/a11y-zoom.test.mjs`
+(8 pass). Rendered scan: `node test/run-a11y-zoom-ui.mjs` (Home + Display sheet + Documents module;
+`STRICT=1` also fails on any sub-44 target or unlabelled control). The 2026-12-12 session could not
+launch Chrome/Chromium inside its sandbox (macOS Mach-port denial), so the rendered scan is
+unverified there and needs one unsandboxed run.
