@@ -711,6 +711,18 @@
       wireFigButtons(host);
     });
   }
+  function nppaCeilingHTML(cp) {
+    if (!cp || cp.price == null || cp.price === "") return "";
+    var num = Number(cp.price);
+    if (!isFinite(num)) return "";
+    var meta = [];
+    if (cp.date) meta.push("Notified " + esc(cp.date));
+    if (cp.soNo) meta.push("S.O. " + esc(cp.soNo));
+    return '<div class="db-nppa" id="dbNppaCeiling">NPPA ceiling price: <b>' + esc(inr(cp.price)) + '</b>' +
+      (cp.unit ? ' <span class="db-nppa-u">(' + esc(cp.unit) + ')</span>' : '') +
+      (meta.length ? ' <span class="db-nppa-d">· ' + meta.join(' · ') + '</span>' : '') +
+      '</div>';
+  }
   function renderDetail() {
     var d = st.info, b = detailHost();
     var cls = compClass(d.composition, d["class"]);
@@ -723,6 +735,7 @@
       '<div class="db-head"><div class="db-gen">' + esc(d.composition) + '</div><div class="db-chips">' + chips + '</div>' +
         ((window.SMD_RENAL_DOSE && SMD_RENAL_DOSE.buttonHTML) ? SMD_RENAL_DOSE.buttonHTML(d.composition) : '') +
         ((window.SMD_DOSECALC && SMD_DOSECALC.buttonHTML) ? SMD_DOSECALC.buttonHTML(d.composition) : '') + '</div>' +
+      nppaCeilingHTML(d.ceilingPrice) +
       (d.habit_forming ? '<div class="db-hf">Habit forming: <b>' + esc(d.habit_forming) + '</b></div>' : '') +
       figCard(d) +
       '<div id="dbMono" class="db-mono"><div class="db-soon">Loading prescribing details…</div></div>';
@@ -1239,6 +1252,9 @@
       ".gd-sev{color:#1f2d34}.gd-sev .gd-b li{color:#1f2d34}.gd-pearls,.gd-pearls .gd-b li{color:#173a36}",
       ".db-sev{color:#1f2d34}.db-sev .db-b li,.db-sev li{color:#1f2d34}",
       ".db-hf{font:600 12px var(--sans,system-ui);color:var(--slate,#555);margin:0 2px 10px}",
+      ".db-nppa{font:600 12px/1.45 var(--sans,system-ui);color:var(--slate,#555);margin:0 2px 10px}",
+      ".db-nppa b{color:var(--teal,#0a9396);font-weight:800}",
+      ".db-nppa-d{font-weight:500;color:var(--slate-soft,#888)}",
       ".db-brandbtn{display:inline-flex;align-items:center;gap:6px;background:var(--teal,#0a9396);color:#fff;border:none;border-radius:10px;height:34px;padding:0 13px;font:700 12.5px var(--sans,system-ui);cursor:pointer;animation:dbGlow 1.8s ease-in-out infinite;flex:0 1 auto;min-width:0;overflow:hidden}",
       ".db-bb-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       "@media(max-width:430px){.db-brandbtn{padding:0 10px}.db-bb-long{display:none}}",
@@ -1371,6 +1387,6 @@
 
   window.MEDAPI = MEDAPI;
   var MEDDB = { openList: openList, openComposition: openComposition, close: close,
-    _clinical: { clinicalKey: clinicalKey, goldFor: goldFor, compClass: compClass } };   // test seam (node --test)
+    _clinical: { clinicalKey: clinicalKey, goldFor: goldFor, compClass: compClass, nppaCeilingHTML: nppaCeilingHTML } };   // test seam (node --test)
   window.MEDDB = MEDDB;
 })();
