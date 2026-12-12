@@ -9,9 +9,11 @@
  *                 test names, contacts) for its members; versions are immutable
  *   E3/E4 history kit values saved per patient across visits (antenatal card), per doctor
  *   F1 reviews    review-desk decisions synced for the owner, reviewer identity from the token
- *   Contacts      each doctor's saved colleagues: added by StewardMD ID or email (or an invite link),
- *                 and filled in automatically by every referral, handover and case room between two
- *                 doctors. A contact is addressed by an opaque id, never the colleague's uid.
+ *   Contacts      each doctor's saved colleagues: added by StewardMD ID or email (or an invite link)
+ *                 as a request the other doctor accepts first (verified doctors only, no push and no
+ *                 list entry until accepted), and filled in automatically by every referral, handover
+ *                 and case room between two doctors. A contact is addressed by an opaque id, never the
+ *                 colleague's uid, and no colleague's registration number is ever returned.
  *
  * Rules, all enforced here rather than trusted from the client:
  *   - Every caller is a Firebase-verified account; sending anything with patient data needs BOTH
@@ -51,7 +53,8 @@ const PUSH = {
   handover: { title: "StewardMD", body: "A colleague handed over patients to you. Open StewardMD to read it." },
   caseInvite: { title: "StewardMD", body: "A colleague asked for your opinion on a case. Open StewardMD to read it." },
   casePost: { title: "StewardMD", body: "New reply in a case you follow." },
-  contact: { title: "StewardMD", body: "A colleague added you on StewardMD." }
+  contact: { title: "StewardMD", body: "A colleague added you on StewardMD." },
+  contactAccepted: { title: "StewardMD", body: "A colleague accepted your contact request on StewardMD." }
 };
 const REPLY_STATES = ["accepted", "declined", "acknowledged"];
 
@@ -118,6 +121,8 @@ export async function patientKey(env, uid, patientId) {
 
 /* ------------------------------------------------------------------ shared guards */
 function verifiedDoctor(claims) { return !!(claims && claims.verified === true); }
+/** Specialty is shown to colleagues; a registration number never is (audit 07-research-social P0). */
+function specialtyOf(claims) { return cleanText((claims && (claims.specialty || claims.speciality)) || "", 80); }
 function senderName(claims) { return cleanText((claims && claims.name) || "", 80) || "A colleague"; }
 async function limited(ctx, bucket) {
   const d = ctx.deps; if (!d.hitLimit) return false;
@@ -132,7 +137,7 @@ async function resolveColleague(ctx, to) {
     if (!c || !c.fields || !c.fields.cuid) return { error: "recipient_not_found" };
     const cc = (await d.getClaims(c.fields.cuid)) || {};
     if (cc.verified !== true) return { error: "recipient_not_verified" };
-    return { uid: c.fields.cuid, label: c.fields.label || "", name: cleanText(cc.name || c.fields.name || "", 80), regNo: cleanText(cc.regNo || "", 40) };
+    return { uid: c.fields.cuid, label: c.fields.label || "", name: cleanText(cc.name || c.fields.name || "", 80), specialty: cleanText(cc.specialty || cc.speciality || c.fields.specialty || "", 80) };
   }
   const ident = to.smdId ? { smdId: String(to.smdId).slice(0, 20) } : to.email ? { email: String(to.email).slice(0, 120) } : null;
   if (!ident) return { error: "recipient_required" };
@@ -141,7 +146,7 @@ async function resolveColleague(ctx, to) {
   if (uid === ctx.uid) return { error: "cannot_send_to_self" };
   const c = (await d.getClaims(uid)) || {};
   if (c.verified !== true) return { error: "recipient_not_verified" };
-  return { uid, label: ident.smdId ? String(ident.smdId).toUpperCase() : cleanText(ident.email, 120).toLowerCase(), name: cleanText(c.name || "", 80), regNo: cleanText(c.regNo || "", 40) };
+  return { uid, label: ident.smdId ? String(ident.smdId).toUpperCase() : cleanText(ident.email, 120).toLowerCase(), name: cleanText(c.name || "", 80), specialty: specialtyOf(c) };
 }
 function push(ctx, uid, kind, data) {
   const d = ctx.deps; if (!d.push) return;
@@ -181,7 +186,7 @@ export async function msgSend(ctx, body) {
   const to = await resolveColleague(ctx, body.to); if (to.error) return R(to.error === "recipient_not_found" ? 404 : 400, { error: to.error });
   const d = ctx.deps, id = newId(18), now = ctx.now;
   const doc = {
-    kind: body.kind, fromUid: ctx.uid, toUid: to.uid, fromName: senderName(ctx.claims), fromRegNo: cleanText(ctx.claims.regNo || "", 40),
+    kind: body.kind, fromUid: ctx.uid, toUid: to.uid, fromName: senderName(ctx.claims),
     toLabel: to.label, toName: to.name, kitId: v.meta.kitId, urgency: v.meta.urgency, status: "sent",
     createdAt: now, updatedAt: now, expiresAt: now + TTL[body.kind], box: await seal(ctx.env, v.payload), reply: ""
   };
@@ -193,7 +198,7 @@ function msgMeta(id, f, me) {
   const dir = f.toUid === me ? "in" : "out";
   // fresh: the recipient has not opened it yet, or the sender has not yet seen the recipient's answer.
   const fresh = dir === "in" ? f.status === "sent" : REPLY_STATES.indexOf(f.status) >= 0 && f.updatedAt > (f.senderSeenAt || 0);
-  return { id, kind: f.kind, dir, fresh, fromName: f.fromName, fromRegNo: f.fromRegNo, toLabel: f.toLabel, toName: f.toName || "",
+  return { id, kind: f.kind, dir, fresh, fromName: f.fromName, toLabel: f.toLabel, toName: f.toName || "",
     kitId: f.kitId, urgency: f.urgency, status: f.status, createdAt: f.createdAt, updatedAt: f.updatedAt, expiresAt: f.expiresAt };
 }
 export async function msgList(ctx) {
@@ -352,31 +357,46 @@ export async function caseClose(ctx, body) {
 export async function contactId(me, other) {
   return hex(await crypto.subtle.digest("SHA-256", enc.encode("kx-contact\n" + me + "\n" + other))).slice(0, 24);
 }
-function contactDoc(owner, other, name, regNo, label, now, via) {
-  return { uid: owner, cuid: other, name: cleanText(name || "", 80), regNo: cleanText(regNo || "", 40), label: cleanText(label || "", 120), via, addedAt: now, lastAt: now };
+function contactDoc(owner, other, name, specialty, label, now, via, status) {
+  return { uid: owner, cuid: other, name: cleanText(name || "", 80), specialty: cleanText(specialty || "", 80), label: cleanText(label || "", 120), via, status: status || "accepted", verified: true, addedAt: now, lastAt: now };
+}
+async function contactPaths(me, other) {
+  return ["kx_contacts/" + safeDocPart(me) + "__" + await contactId(me, other), "kx_contacts/" + safeDocPart(other) + "__" + await contactId(other, me)];
 }
 /** Upserts both directions of a link between the caller and a resolved colleague `to`. Merge writes
  * without a precondition: a second referral only refreshes the name and lastAt. */
 async function linkWrites(ctx, to, via) {
   const d = ctx.deps, me = ctx.uid, now = ctx.now, c = ctx.claims || {};
-  const mine = contactDoc(me, to.uid, to.name, to.regNo, to.label, now, via || "sent");
-  const theirs = contactDoc(to.uid, me, senderName(c), c.regNo, "", now, via === "added" ? "added_you" : "received");
-  // addedAt and via are kept from the first link: only refreshed fields go in the merge.
-  const keep = (o, existing) => existing ? { name: o.name || existing.name || "", regNo: o.regNo || existing.regNo || "", label: o.label || existing.label || "", lastAt: o.lastAt, uid: o.uid, cuid: o.cuid } : o;
-  const pa = "kx_contacts/" + safeDocPart(me) + "__" + await contactId(me, to.uid), pb = "kx_contacts/" + safeDocPart(to.uid) + "__" + await contactId(to.uid, me);
+  const mine = contactDoc(me, to.uid, to.name, to.specialty, to.label, now, via || "sent", "accepted");
+  const theirs = contactDoc(to.uid, me, senderName(c), specialtyOf(c), "", now, via === "added" ? "added_you" : "received", "accepted");
+  // addedAt, via and status are kept from the first link: only refreshed fields go in the merge. A
+  // referral, handover or case invite is its own consent, so a linked pair is accepted at once.
+  const keep = (o, existing) => existing ? { name: o.name || existing.name || "", specialty: o.specialty || existing.specialty || "", label: o.label || existing.label || "", lastAt: o.lastAt, uid: o.uid, cuid: o.cuid } : o;
+  const [pa, pb] = await contactPaths(me, to.uid);
   const [ea, eb] = await Promise.all([d.fsGet(pa), d.fsGet(pb)]);
   return [d.wUpdate(pa, keep(mine, ea && ea.fields)), d.wUpdate(pb, keep(theirs, eb && eb.fields))];
 }
+function contactView(r) {
+  return { id: String(r.id).split("__").pop(), name: r.fields.name || "", specialty: r.fields.specialty || "", label: r.fields.label || "", via: r.fields.via || "", lastAt: r.fields.lastAt || 0, verified: r.fields.verified !== false };
+}
 export async function contactList(ctx) {
   const rows = await ctx.deps.fsQuery("kx_contacts", { where: { field: "uid", value: ctx.uid }, limit: 300 });
-  const out = rows.filter((r) => r.fields && r.fields.cuid).map((r) => ({
-    id: String(r.id).split("__").pop(), name: r.fields.name || "", regNo: r.fields.regNo || "", label: r.fields.label || "", via: r.fields.via || "", lastAt: r.fields.lastAt || 0
-  }));
+  // Pending requests are not contacts yet: they appear only in contact/requests.
+  const out = rows.filter((r) => r.fields && r.fields.cuid && r.fields.status !== "pending_in" && r.fields.status !== "pending_out").map(contactView);
   return R(200, { contacts: out.sort((a, b) => b.lastAt - a.lastAt) });
 }
-/** Add a colleague by StewardMD ID or email. Any signed-in doctor may add (no patient data moves), and
- * the colleague does not need to be verified yet: sending still checks. Rate-limited before the lookup. */
+/** Requests waiting on the caller (pending_in) and requests the caller sent (pending_out). */
+export async function contactRequests(ctx) {
+  const rows = await ctx.deps.fsQuery("kx_contacts", { where: { field: "uid", value: ctx.uid }, limit: 300 });
+  const pick = (st) => rows.filter((r) => r.fields && r.fields.cuid && r.fields.status === st).map(contactView).sort((a, b) => b.lastAt - a.lastAt);
+  return R(200, { requests: pick("pending_in"), outgoing: pick("pending_out") });
+}
+/** Add a colleague by StewardMD ID or email. BOTH doctors must be registration-verified (the caller is
+ * checked locally, the target from their claims), and the add is a request: neither doctor sees the
+ * other in their contacts and no push fires until the request is accepted (contact/accept). Adding
+ * back someone who already asked you accepts their request. Rate-limited before the lookup. */
 export async function contactAdd(ctx, body) {
+  if (!verifiedDoctor(ctx.claims)) return R(403, { error: "verify_required" });
   const b = body || {}, t = b.to || {};
   if (!t.smdId && !t.email) return bad("recipient_required");
   if (await limited(ctx, "contactAdd")) return R(429, { error: "rate_limited" });
@@ -385,11 +405,51 @@ export async function contactAdd(ctx, body) {
   if (!uid) return R(404, { error: "recipient_not_found" });
   if (uid === ctx.uid) return bad("cannot_send_to_self");
   const c = (await d.getClaims(uid)) || {};
-  const to = { uid, name: cleanText(c.name || "", 80), regNo: cleanText(c.regNo || "", 40), label: ident.smdId ? String(ident.smdId).toUpperCase() : cleanText(ident.email, 120).toLowerCase() };
-  const existed = await d.fsGet("kx_contacts/" + safeDocPart(ctx.uid) + "__" + await contactId(ctx.uid, uid));
-  await d.fsCommit(await linkWrites(ctx, to, "added"));
-  if (!(existed && existed.fields)) push(ctx, uid, "contact", { contacts: 1 });
-  return R(200, { ok: true, contact: { id: await contactId(ctx.uid, uid), name: to.name, regNo: to.regNo, label: to.label, verified: c.verified === true }, already: !!(existed && existed.fields) });
+  if (c.verified !== true) return bad("recipient_not_verified");
+  const to = { uid, name: cleanText(c.name || "", 80), specialty: specialtyOf(c), label: ident.smdId ? String(ident.smdId).toUpperCase() : cleanText(ident.email, 120).toLowerCase() };
+  const [pa, pb] = await contactPaths(ctx.uid, uid);
+  const [ea, eb] = await Promise.all([d.fsGet(pa), d.fsGet(pb)]);
+  const mine = ea && ea.fields && ea.fields.cuid ? ea.fields : null;
+  if (mine && mine.status !== "pending_in" && mine.status !== "pending_out") {
+    return R(200, { ok: true, contact: Object.assign(contactView({ id: pa.split("/").pop(), fields: mine }), { status: "accepted" }), already: true });
+  }
+  if (mine && mine.status === "pending_out") {
+    return R(200, { ok: true, contact: { id: await contactId(ctx.uid, uid), name: to.name, specialty: to.specialty, label: to.label, verified: true, status: "pending" }, already: true });
+  }
+  if (mine && mine.status === "pending_in") {
+    await d.fsCommit([d.wUpdate(pa, { status: "accepted", lastAt: ctx.now }), d.wUpdate(pb, { status: "accepted", lastAt: ctx.now })]);
+    push(ctx, uid, "contactAccepted", { contacts: 1 });
+    return R(200, { ok: true, contact: { id: await contactId(ctx.uid, uid), name: to.name, specialty: to.specialty, label: to.label, verified: true, status: "accepted" }, already: false });
+  }
+  const mc = ctx.claims || {};
+  await d.fsCommit([
+    d.wUpdate(pa, contactDoc(ctx.uid, uid, to.name, to.specialty, to.label, ctx.now, "added", "pending_out")),
+    d.wUpdate(pb, contactDoc(uid, ctx.uid, senderName(mc), specialtyOf(mc), "", ctx.now, "added_you", "pending_in"))
+  ]);
+  return R(200, { ok: true, contact: { id: await contactId(ctx.uid, uid), name: to.name, specialty: to.specialty, label: to.label, verified: true, status: "pending" }, already: false });
+}
+/** The doctor asked accepts: both sides become contacts at once, and only now does a push fire. */
+export async function contactAccept(ctx, body) {
+  const id = safeDocPart(body && body.id); if (!id) return bad("bad_id");
+  const d = ctx.deps, pa = "kx_contacts/" + safeDocPart(ctx.uid) + "__" + id, cur = await d.fsGet(pa);
+  if (!cur || !cur.fields || !cur.fields.cuid || cur.fields.status !== "pending_in") return R(404, { error: "not_found" });
+  const other = cur.fields.cuid, pb = await contactId(other, ctx.uid);
+  const pbPath = "kx_contacts/" + safeDocPart(other) + "__" + pb, theirs = await d.fsGet(pbPath);
+  const writes = [d.wUpdate(pa, { status: "accepted", lastAt: ctx.now })];
+  writes.push(theirs && theirs.fields && theirs.fields.cuid ? d.wUpdate(pbPath, { status: "accepted", lastAt: ctx.now })
+    : d.wUpdate(pbPath, contactDoc(other, ctx.uid, senderName(ctx.claims), specialtyOf(ctx.claims), "", ctx.now, "added_you", "accepted")));
+  await d.fsCommit(writes);
+  push(ctx, other, "contactAccepted", { contacts: 1 });
+  return R(200, { ok: true, contact: Object.assign(contactView({ id, fields: Object.assign({}, cur.fields, { status: "accepted" }) }), { status: "accepted" }) });
+}
+/** The doctor asked declines: both pending docs go, so either side may ask again later. */
+export async function contactDecline(ctx, body) {
+  const id = safeDocPart(body && body.id); if (!id) return bad("bad_id");
+  const d = ctx.deps, pa = "kx_contacts/" + safeDocPart(ctx.uid) + "__" + id, cur = await d.fsGet(pa);
+  if (!cur || !cur.fields || !cur.fields.cuid || cur.fields.status !== "pending_in") return R(404, { error: "not_found" });
+  const other = cur.fields.cuid;
+  await d.fsCommit([d.wDelete(pa), d.wDelete("kx_contacts/" + safeDocPart(other) + "__" + await contactId(other, ctx.uid))]);
+  return R(200, { ok: true });
 }
 export async function contactRemove(ctx, body) {
   const id = safeDocPart(body && body.id); if (!id) return bad("bad_id");
@@ -528,5 +588,6 @@ export const ROUTES = {
   "GET unit": unitGet, "POST unit/publish": unitPublish, "POST unit/retire": unitRetire,
   "POST hist/add": histAdd, "POST hist/read": histRead, "POST hist/forget": histForget,
   "POST reviews": reviewsPut,
-  "GET contact/list": contactList, "POST contact/add": contactAdd, "POST contact/remove": contactRemove
+  "GET contact/list": contactList, "POST contact/add": contactAdd, "POST contact/remove": contactRemove,
+  "GET contact/requests": contactRequests, "POST contact/accept": contactAccept, "POST contact/decline": contactDecline
 };

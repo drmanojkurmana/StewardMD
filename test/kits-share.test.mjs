@@ -46,6 +46,7 @@ test("referral: only between verified doctors, sealed at rest, fixed-text push, 
   assert.ok(!/Lakshmi|Asha|eclampsia/.test(JSON.stringify(w.pushes[0].msg)), "push text is fixed");
   const inbox = (await K.msgList(w.ctx("uB"))).body;
   assert.equal(inbox.inbox.length, 1); assert.equal(inbox.inbox[0].fromName, "Dr Asha"); assert.equal(inbox.inbox[0].payload, undefined);
+  assert.ok(!/regNo|REG-A-111/.test(JSON.stringify(inbox)), "message lists never carry the sender registration number");
   assert.equal((await K.msgList(w.ctx("uA"))).body.sent.length, 1);
   assert.equal((await K.msgRead(w.ctx("uC"), { id: r.body.id })).status, 404, "a third doctor cannot read it");
   const rd = (await K.msgRead(w.ctx("uB"), { id: r.body.id })).body.msg;
@@ -213,6 +214,8 @@ test("contacts: a referral links both doctors, by an opaque id, and the sender c
   await K.msgSend(w.ctx("uA"), REF);
   const a = (await K.contactList(w.ctx("uA"))).body.contacts, b = (await K.contactList(w.ctx("uB"))).body.contacts;
   assert.equal(a.length, 1); assert.equal(a[0].name, "Dr Bala"); assert.equal(a[0].label, "SMD-BBB222"); assert.equal(a[0].via, "sent");
+  assert.equal(a[0].specialty, "Cardiology"); assert.equal(a[0].verified, true);
+  assert.ok(!/regNo|REG-/.test(JSON.stringify(a) + JSON.stringify(b)), "referral-linked contacts carry no registration number");
   assert.equal(b.length, 1); assert.equal(b[0].name, "Dr Asha"); assert.equal(b[0].via, "received");
   assert.ok(!/uB|uA/.test(JSON.stringify(a)) && !/uA|uB/.test(JSON.stringify(b)), "no uid reaches the client");
   assert.match(a[0].id, /^[0-9a-f]{24}$/);
@@ -226,26 +229,72 @@ test("contacts: a referral links both doctors, by an opaque id, and the sender c
   assert.equal(back.status, 200); assert.equal(w.docs.get("kx_msgs/" + back.body.id).fields.toUid, "uA");
 });
 
-test("contacts: add by ID or email (mutual, one fixed push), refuse self and unknown, rate-limited, remove", async () => {
+test("contacts: verified-only pending request, accepted before either list or any push, no regNo anywhere", async () => {
   const w = world();
-  const r = await K.contactAdd(w.ctx("uA"), { to: { smdId: "smd-ccc333" } });
-  assert.equal(r.status, 200); assert.equal(r.body.contact.name, "Dr Chitra"); assert.equal(r.body.contact.verified, true); assert.equal(r.body.already, false);
-  assert.equal((await K.contactList(w.ctx("uC"))).body.contacts[0].via, "added_you", "Chitra sees who added her");
-  assert.equal(w.pushes.length, 1); assert.equal(w.pushes[0].uid, "uC"); assert.ok(!/Asha/.test(JSON.stringify(w.pushes[0].msg)), "push is fixed text");
-  assert.equal((await K.contactAdd(w.ctx("uA"), { to: { email: "Chitra@City.example" } })).body.already, true);
-  assert.equal(w.pushes.length, 1, "no second push for the same colleague");
+  // Unverified caller cannot look anyone up or add: checked before any directory lookup.
+  const uv = await K.contactAdd(w.ctx("uU"), { to: { smdId: "SMD-AAA111" } });
+  assert.equal(uv.status, 403); assert.equal(uv.body.error, "verify_required");
+  assert.equal(w.docs.size, 0); assert.equal(w.pushes.length, 0);
+  // Unverified target is refused too.
+  const ut = await K.contactAdd(w.ctx("uA"), { to: { smdId: "SMD-UNV000" } });
+  assert.equal(ut.status, 400); assert.equal(ut.body.error, "recipient_not_verified");
   assert.equal((await K.contactAdd(w.ctx("uA"), { to: { smdId: "SMD-AAA111" } })).body.error, "cannot_send_to_self");
   assert.equal((await K.contactAdd(w.ctx("uA"), { to: { smdId: "SMD-NOPE00" } })).status, 404);
-  const u = await K.contactAdd(w.ctx("uA"), { to: { smdId: "SMD-UNV000" } });
-  assert.equal(u.status, 200); assert.equal(u.body.contact.verified, false, "an unverified colleague can be saved");
-  assert.equal((await K.msgSend(w.ctx("uA"), { ...REF, to: { contact: u.body.contact.id } })).body.error, "recipient_not_verified", "but not sent patient data");
-  assert.equal((await K.contactAdd(w.ctx("uU"), { to: { smdId: "SMD-AAA111" } })).status, 200, "an unverified doctor can add a contact (no patient data moves)");
+  // A verified add is only a request: pending, in neither contact list, no push, no regNo.
+  const r = await K.contactAdd(w.ctx("uA"), { to: { smdId: "smd-ccc333" } });
+  assert.equal(r.status, 200); assert.equal(r.body.already, false);
+  assert.deepEqual([r.body.contact.name, r.body.contact.specialty, r.body.contact.verified, r.body.contact.status], ["Dr Chitra", "Anaesthesia", true, "pending"]);
+  assert.ok(!/regNo|REG-C-333/.test(JSON.stringify(r.body)), "the response never carries a registration number");
+  assert.equal((await K.contactList(w.ctx("uA"))).body.contacts.length, 0, "the requester does not see a pending contact");
+  assert.equal((await K.contactList(w.ctx("uC"))).body.contacts.length, 0, "the recipient does not see a pending contact");
+  assert.equal(w.pushes.length, 0, "no push before acceptance");
+  const reqC = (await K.contactRequests(w.ctx("uC"))).body;
+  assert.equal(reqC.requests.length, 1); assert.equal(reqC.requests[0].name, "Dr Asha"); assert.equal(reqC.requests[0].via, "added_you");
+  assert.ok(!/regNo|REG-A-111/.test(JSON.stringify(reqC)));
+  const outA = (await K.contactRequests(w.ctx("uA"))).body;
+  assert.equal(outA.outgoing.length, 1); assert.equal(outA.requests.length, 0);
+  // Re-adding while pending is a no-op; the requester cannot accept their own request.
+  const again = await K.contactAdd(w.ctx("uA"), { to: { email: "Chitra@City.example" } });
+  assert.equal(again.body.already, true); assert.equal(again.body.contact.status, "pending");
+  assert.equal((await K.contactAccept(w.ctx("uA"), { id: outA.outgoing[0].id })).status, 404, "only the doctor asked can accept");
+  assert.equal(w.pushes.length, 0);
+  // Acceptance puts both in each other's lists and fires exactly one fixed push, to the requester.
+  const acc = await K.contactAccept(w.ctx("uC"), { id: reqC.requests[0].id });
+  assert.equal(acc.status, 200); assert.equal(acc.body.contact.status, "accepted"); assert.equal(acc.body.contact.name, "Dr Asha");
+  assert.equal((await K.contactList(w.ctx("uC"))).body.contacts[0].via, "added_you", "Chitra sees who asked her");
+  assert.equal((await K.contactList(w.ctx("uA"))).body.contacts[0].name, "Dr Chitra");
+  assert.equal((await K.contactRequests(w.ctx("uC"))).body.requests.length, 0);
+  assert.equal(w.pushes.length, 1); assert.equal(w.pushes[0].uid, "uA"); assert.ok(!/Asha|Chitra/.test(JSON.stringify(w.pushes[0].msg)), "push is fixed text");
+  assert.ok(!/REG-/.test(JSON.stringify((await K.contactList(w.ctx("uA"))).body)), "contact lists never carry a registration number");
+  // Already accepted: no second push. A second accept finds nothing pending.
+  const re = await K.contactAdd(w.ctx("uA"), { to: { smdId: "SMD-CCC333" } });
+  assert.equal(re.body.already, true); assert.equal(re.body.contact.status, "accepted");
+  assert.equal((await K.contactAccept(w.ctx("uC"), { id: reqC.requests[0].id })).status, 404);
+  assert.equal(w.pushes.length, 1, "no second push for the same colleague");
+  // Remove is one-sided.
+  await K.contactRemove(w.ctx("uA"), { id: re.body.contact.id });
+  assert.equal((await K.contactList(w.ctx("uA"))).body.contacts.length, 0);
+  assert.equal((await K.contactList(w.ctx("uC"))).body.contacts.length, 1, "removing is one-sided");
+  // Rate-limited before the lookup.
   w.limits.block = true;
   assert.equal((await K.contactAdd(w.ctx("uA"), { to: { smdId: "SMD-NOPE00" } })).status, 429, "rate-limited before the lookup");
-  w.limits.block = false;
-  await K.contactRemove(w.ctx("uA"), { id: r.body.contact.id });
-  assert.deepEqual((await K.contactList(w.ctx("uA"))).body.contacts.map((c) => c.name), ["Unverified"]);
-  assert.equal((await K.contactList(w.ctx("uC"))).body.contacts.length, 1, "removing is one-sided");
+});
+
+test("contacts: decline clears both sides and allows a fresh ask; adding back accepts the pending request", async () => {
+  const w = world();
+  await K.contactAdd(w.ctx("uA"), { to: { smdId: "SMD-BBB222" } });
+  const reqB = (await K.contactRequests(w.ctx("uB"))).body.requests[0];
+  assert.equal((await K.contactDecline(w.ctx("uA"), { id: reqB.id })).status, 404, "the requester cannot decline for the recipient");
+  assert.equal((await K.contactDecline(w.ctx("uB"), { id: reqB.id })).status, 200);
+  assert.equal((await K.contactRequests(w.ctx("uB"))).body.requests.length, 0);
+  assert.equal((await K.contactRequests(w.ctx("uA"))).body.outgoing.length, 0, "the outgoing request is gone too");
+  assert.equal(w.pushes.length, 0, "a decline never pushes");
+  await K.contactAdd(w.ctx("uA"), { to: { smdId: "SMD-BBB222" } });
+  const back = await K.contactAdd(w.ctx("uB"), { to: { smdId: "SMD-AAA111" } });
+  assert.equal(back.body.contact.status, "accepted", "adding back someone who asked you accepts their request");
+  assert.equal((await K.contactList(w.ctx("uA"))).body.contacts[0].name, "Dr Bala");
+  assert.equal((await K.contactList(w.ctx("uB"))).body.contacts[0].name, "Dr Asha");
+  assert.equal(w.pushes.length, 1); assert.equal(w.pushes[0].uid, "uA", "the original requester is pushed on acceptance");
 });
 
 test("contacts: case rooms invite contacts and link the members; unread markers for inbox, sent and cases", async () => {

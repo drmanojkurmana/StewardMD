@@ -10,6 +10,7 @@
  *   POST /api/kits/unit/publish|retire
  *   POST /api/kits/hist/add|read|forget   per-patient kit history (E3, E4); patient id only in the body
  *   POST /api/kits/reviews             review-desk decisions (F1);  GET /api/kits/reviews/all (owner)
+ *   GET  /api/kits/contact/list|requests, POST /api/kits/contact/add|accept|decline|remove (verified only)
  *
  * ON by default since the owner turned wave 2 on (2026-09-25). Kill switch: env KITS_SHARE_ON = "0" makes
  * every route answer 404 { error: "disabled" }. The default lives here rather than in a wrangler.toml var
