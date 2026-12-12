@@ -319,8 +319,8 @@
   function itemImg(it, host, f) {
     f = String(f);
     if (/^data:image\//.test(f)) return f;
-    // App-bundled teaching illustrations (KardiqX ECGs, Ophthalmos, PSM charts): same-origin, no bank fetch.
-    if (/^\/assets\/(kardiox-learn|ophthalmos|psm)\//.test(f)) return f;
+    // App-bundled teaching illustrations (KardiqX v2 ECGs, Ophthalmos, PSM charts): same-origin, no bank fetch.
+    if (/^\/assets\/(kardiox-learn-v2|ophthalmos|psm)\//.test(f)) return f;
     if (f.indexOf("/") >= 0) { var u = (host.bankApi || "/api/prep/bank/") + f; var uFull = u.charAt(0) === "/" && G.SMD_API_BASE ? G.SMD_API_BASE + u : u; return (G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.signImageUrl) ? G.PREP_BANK_CLIENT.signImageUrl(uFull) : uFull; }
     var u2 = imgBase(it, host) + f;
     if (G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.signImageUrl) return G.PREP_BANK_CLIENT.signImageUrl(u2);

@@ -169,5 +169,36 @@ ok("no navigation to a stale numeric screen id (must use semantic SCREENS keys)"
   ok(kxClassOps.includes("+kx-open"), "KardiQ X overlay restores when Kardia closes");
 }
 
+// ── Phase 1 licence fix: withdrawn ECGs show "ECG image being redrawn" and [blog] prefix stripped ──
+{
+  const pendingContent = [{
+    id: "pending-ecg-01",
+    title: "[blog] High-grade AV block",
+    category: "Blocks",
+    tier: "atlas",
+    ecgImage: "",
+    ecgImagePending: true,
+    overview: "AV block overview.",
+    quiz: { questions: [{ stem: "What is the rhythm?", options: ["Normal", "High-grade AV block"], correctIndex: 1, explanation: "Dropped beats." }] }
+  }];
+  globalThis.SMD_KARDIOX_PROVIDERS.use(globalThis.SMD_KARDIOX_PROVIDERS.mockProviders({ content: pendingContent }));
+  host._html = "";
+  R.nav("library");
+  await delay(40);
+  ok(!/\[blog\]/i.test(host._html) && /High-grade AV block/.test(host._html), "library strips [blog] prefix from title");
+
+  host._html = "";
+  R.openLesson("pending-ecg-01");
+  await delay(40);
+  ok(/ECG image being redrawn/.test(host._html), "lesson shows 'ECG image being redrawn' when image is pending");
+  ok(!/kardiox-learn\//.test(host._html), "lesson never emits legacy kardiox-learn URL");
+  ok(!/\[blog\]/i.test(host._html) && /AV block overview\./.test(host._html), "lesson keeps text and strips [blog]");
+
+  host._html = "";
+  R.nav("quiz", { quizIntent: "lesson", quizLessonId: "pending-ecg-01" });
+  await delay(40);
+  ok(/ECG image being redrawn/.test(host._html), "lesson quiz shows 'ECG image being redrawn' instead of fake strip");
+}
+
 console.log(`\nkardiox-screens: ${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

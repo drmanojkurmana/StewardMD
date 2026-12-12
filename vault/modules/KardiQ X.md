@@ -9,7 +9,7 @@ ECG interpretation + unified cardiology learning (ECG atlas + Kardia echo lesson
 
 ## Key files
 - `kardiox-*.js` — providers (`kardiox-providers.js`), ORT engine (`kardiox-ort.js`), model manager, net client
-- `kardiox-content-pack.js` + `assets/kardiox-learn/*` — the Learn atlas (1,041 lessons + quiz)
+- `kardiox-content-pack.js` + `kardiox-content.js` — the Learn atlas (1,141 lessons + quiz). Legacy 872 third-party JPGs under `assets/kardiox-learn/` were withdrawn in Phase 1 (`licecg`, 2026-12-12): removed from `www/`, Pages (`scripts/pages-build.sh`), `_middleware.js`, `/api/ecg-atlas/[name]`, and `HEAD` (kept in git history; dimensions saved in `tools/kardiox-learn-legacy.json`), `[blog]` prefixes stripped from 65 titles, and lessons/quizzes show `"ECG image being redrawn"` until Phase 2 re-renders them from PTB-XL into `assets/kardiox-learn-v2/`.
 - optional ACS panel: `feat/kardiox-acs` (HEART/TIMI, flag `smd_kardiox_acs`)
 
 ## Model / inference
