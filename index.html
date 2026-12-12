@@ -20,7 +20,7 @@
 <!-- Fleet crash/error telemetry: registers global error + unhandledrejection handlers FIRST (before the
      app) so silent crashes are reported to /api/clientlog. Metadata only, never PHI. -->
 <script src="/client-errors.js?v=clog2"></script>
-<script src="/fastup-lazy.js?v=fl6"></script><script src="/lazy-boot.js?v=lb2"></script><script src="/fastup-blur.js?v=fb3" defer></script>
+<script src="/fastup-lazy.js?v=fl6"></script><script src="/lazy-boot.js?v=lb3"></script><script src="/fastup-blur.js?v=fb3" defer></script>
 <script src="/fastup-css.js?v=fc1" defer></script>
 <!-- Google Identity Services — required for the in-menu Google sign-in button to render. -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -2470,7 +2470,7 @@ window.openExternal = function (u) {
 <script>/* smd_lazy_boot: Clinical Documents */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinical_docs",["/clinical-docs.js?v=docs4-col1-wa1.598e7e3c41bc"],{deps:["specialty_kits"]});</script>
 <!-- Clinical review desk: clinicians approve or comment on AI-drafted protocols, kits and consent templates,
      then export the decisions (applied with scripts/apply-reviews.mjs). Flag smd_review_desk (default ON). -->
-<script>/* smd_lazy_boot: Review Desk */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("review_desk",["/review-prepfix.js?v=pf3","/review-desk.js?v=rev5-prep3-anest2-onc2-ipad1"],{deps:["specialty_kits","kb_protocols"]});</script>
+<script>/* smd_lazy_boot: Review Desk */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("review_desk",["/review-prepfix.js?v=pf3","/review-desk.js?v=rev5-prep3-anest2-onc2-ipad1"],{deps:["specialty_kits","kb_protocols","bulletins"]});</script>
 <!-- Clinical Bulletins: signed practice updates on the disease reader (flag smd_kb_bulletins, default off)
      + the Review Desk signing tab. docs/CLINICAL_AUTO_UPDATE_ENGINEERING_SPEC.md -->
 <script>/* smd_lazy_boot: Clinical Bulletins */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("bulletins",["/bulletins.js?v=bl6-cme1","/bulletins-desk.js?v=bl10"]);</script>
@@ -2893,7 +2893,7 @@ window.openExternal = function (u) {
 <script src="/ward-labels.js?v=1-sid1-tok1" defer></script>
 <script>/* smd_lazy_boot: WardSynQ Inpatient Ward + Discharge */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("ward",["/wardsynq/site/i18n.js?v=64","/wardsynq/site/print-lang.js?v=30","/wardsynq/site/portal.js?v=44","/ward-offline.js?v=3","/ward.js?v=ward76-tele1-pm1-mkai1-mkw1-ipad2","/discharge.js?v=dis8-education-scribe18-pf1-pm1"]);</script>
 <script>/* smd_lazy_boot: Oncology Dose Engine (shared) */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("onco_dose",["/onco-dose.js?v=op1"]);</script>
-<script>/* smd_lazy_boot: OPD EMR + Oncology Treatment Plan */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s,o){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("opd_emr",["/onco-protocols.js?v=op1-draftwarn-nodraft1-apply1","/onco-nurse.js?v=onco1","/onco-protocol-report.js?v=onco1-md1","/opd-emr.js?v=native1-opdcols1-imm1-r6-1-scribe18-sid1-nerdx1-nodash1-proto3-kits3-sttfb2-assign1-edit1-rankv3a-calib1-prior1-nodraft1-oncoapply1-dosecalc1-cost1002-cel1-pm1-ondev2-mkai1-mkw1-ftool2-pbox2-wa1"],{deps:["onco_dose","specialty_kits","kb_protocols","drugs_ddi","rx","voice"]});</script>
+<script>/* smd_lazy_boot: OPD EMR + Oncology Treatment Plan */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s,o){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("opd_emr",["/onco-protocols.js?v=op1-draftwarn-nodraft1-apply1","/onco-nurse.js?v=onco1","/onco-protocol-report.js?v=onco1-md1","/opd-emr.js?v=native1-opdcols1-imm1-r6-1-scribe18-sid1-nerdx1-nodash1-proto3-kits3-sttfb2-assign1-edit1-rankv3a-calib1-prior1-nodraft1-oncoapply1-dosecalc1-cost1002-cel1-pm1-ondev2-mkai1-mkw1-ftool2-pbox2-wa1"],{deps:["onco_dose","specialty_kits","kb_protocols","drugs_ddi","rx","voice","dose_calc","icd"]});</script>
 <!-- My Clinic — on-device EMR for personal clinics (reuses opd-emr's form; flag smd_personal_clinic). -->
 <script src="/clinic-crypto.js?v=sc1" defer></script>
 <script>/* smd_lazy_boot: Personal & Shared Clinic scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinic",["/personal-clinic.js?v=gold6-pm1-wa1","/clinic-model.js?v=sc1","/clinic-store.js?v=sc1","/clinic-sync.js?v=sc1","/clinic-drive.js?v=sc1","/shared-clinic.js?v=sc5","/clinic-app.js?v=sc4","/shared-clinic-ui.js?v=sc2-pm1-sp1-wa1"]);</script>

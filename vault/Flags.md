@@ -494,3 +494,9 @@ regulatory claim, `NMC_PG_LOGBOOK_REQUIREMENTS.md`.
 |---|---|---|
 | `smd_wa_share` | OFF | Master switch for WhatsApp send on Rx pad, OPD EMR, Clinical Documents, Colleagues, and Settings (`?washare=1`). Zero StewardMD server traffic; colleague mode de-identifies via `SMD_redactPHI` + `stripIdentifiers`. See [[WhatsApp Share]]. |
 | `smd_wa_share_footer` | **ON** | Appends `'Sent via StewardMD'` in the WhatsApp footer (`?washarefoot=0`, toggleable in Settings when `smd_wa_share` is ON). |
+
+## Lazy Boot, added 2026-12-12 (`lazy-boot.js`)
+
+| Flag | Def | Why |
+|---|---|---|
+| `smd_lazy_boot` | OFF | Defers 39 module script blocks (241 scripts) in `index.html` until first open (`?lazyboot=1` / `?smd_lazy_boot=1`). Default OFF while owner tests on phone; per-module kill switch `smd_lazy_boot_<name>="0"` (`?lazyboot_<name>=0`) restores eager load for any single module. See [[Lazy Boot]]. |

@@ -67,6 +67,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 ## Cross-cutting
 - [[Iso Figures]] - working isometric equipment figures (circle system, vaporizer, capnography line, syringe pump,
   BP cuff, chest drain, retinoscope) drawn at build time with the MIT Anatomy kit; flag `smd_iso` (default ON)
+- [[Lazy Boot]] - on-demand module script loading at launch (`lazy-boot.js`, 39 module groups / 241 scripts); flag `smd_lazy_boot` (default OFF until owner phone verification)
 - [[Settings]] — grouped settings, search, model disclosures and Display return flow; presentation flag `smd_settings_redesign` defaults ON.
 - [[WhatsApp Share]] - send Rx, follow-up/diet sheets, and clinical documents via WhatsApp (Capacitor Share or `+91` `wa.me`, de-identified for colleagues, flag `smd_wa_share` default OFF).
 - [[OTA Updates]] — push-to-devices update system, self-hosted (Cloudflare R2 + admin console).

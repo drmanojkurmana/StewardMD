@@ -259,3 +259,26 @@ test("Wave 2: dependency loading, workspaces/specialty_kits sync getters, and bg
   bFail.win.SMD_LAZY_BOOT.block("kb_protocols", ["/kb-protocols.js?v=1"]);
   await assert.rejects(bFail.win.SMD_KBPROTO.loadIndex(), /load/);
 });
+
+test("Phase 3: bulletins desk probe stub and ICD pick stub forward cleanly", async () => {
+  let picked = null, probed = 0;
+  const b = boot({
+    ls: { smd_lazy_boot: "1" },
+    onAppend(s) {
+      if (/\/bulletins-desk\.js/.test(s.src)) {
+        b.win.SMD_BULLETINS_DESK = { probe: async () => { probed++; return true; }, html: () => "ok", pendingTotal: () => 2, reset: () => {} };
+      }
+      if (/\/icd\.js/.test(s.src)) {
+        b.win.SMD_ICD = { open: () => {}, pick: (cb) => { picked = cb; } };
+      }
+    }
+  });
+  b.win.SMD_LAZY_BOOT.block("bulletins", ["/bulletins.js?v=1", "/bulletins-desk.js?v=1"]);
+  b.win.SMD_LAZY_BOOT.block("icd", ["/icd.js?v=1"]);
+  assert.equal(b.win.SMD_BULLETINS_DESK.pendingTotal(), 0);
+  assert.equal(await b.win.SMD_BULLETINS_DESK.probe(), true);
+  assert.equal(probed, 1);
+  const cb = () => {};
+  await b.win.SMD_ICD.pick(cb);
+  assert.equal(picked, cb);
+});

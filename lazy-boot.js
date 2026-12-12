@@ -714,7 +714,21 @@
         flagOn: function () { return readBoolFlag(["bulletins"], "smd_kb_bulletins", true); }
       };
     }
-    installSub("bulletins", "SMD_BULLETINS_DESK", ["open"], "Clinical Bulletins");
+    if (!G.SMD_BULLETINS_DESK) {
+      G.SMD_BULLETINS_DESK = {
+        __lazyBoot: true,
+        probe: function () {
+          return load("bulletins").then(function () {
+            return (G.SMD_BULLETINS_DESK && !G.SMD_BULLETINS_DESK.__lazyBoot && G.SMD_BULLETINS_DESK.probe)
+              ? G.SMD_BULLETINS_DESK.probe()
+              : false;
+          }, function () { return false; });
+        },
+        html: function () { return ""; },
+        pendingTotal: function () { return 0; },
+        reset: function () {}
+      };
+    }
   };
 
   STUBS.mail = function () {
@@ -802,7 +816,7 @@
 
   STUBS.icd = function () {
     installOpeners("icd", ["SMD_ICD"], "ICD Search", {
-      asyncMethods: ["openCode"],
+      asyncMethods: ["openCode", "pick"],
       bgMethods: ["localSearch"]
     });
   };
