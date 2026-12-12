@@ -87,6 +87,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 - [[Widgets]] — iOS home-screen and Lock Screen widgets. Ask MaiK ships three surfaces the
   owner picks in Edit Widget; read the `topCritical` contract gotcha before touching the parser.
 - [[Role-Tiers]] - PROPOSED role-based plans (UG Student to Clinician Pro, WardSynQ): who gets what, devices, audit bugs, owner decisions
+- [[iOS IAP]] — StoreKit 2 purchase bridge (`IapPlugin.swift`, `iap.js`, `functions/_iap.js`): server-verified before `finishTransaction`, unfinished recovery, consumable endpoint
 - [[Public Reference Pages]] - crawlable SEO teaser pages (`/ref/calculators/*`, `/ref/drugs/*`, `/ref/antibiogram/*`) behind `SEO_PAGES_ON="1"`, default OFF
 - [[Mail]] - owner-only in-app inbox for hello@maiknowledge.com via the Mailflare API (flag `smd_mail`, owners only; needs `MAILFLARE_URL` + `MAILFLARE_API_KEY`)
 - [[Email and Lifecycle]] — every email the app sends (one premium template), unsubscribe, the promo series, phone OTP
