@@ -1,17 +1,31 @@
-/* StewardMD — Learn-ECG atlas v2 image, behind sign-in (Cloudflare Pages Function)
+/* StewardMD — Learn-ECG atlas image, behind sign-in (Cloudflare Pages Function)
  * ---------------------------------------------------------------------------
  * DEPLOY PATH:  functions/api/ecg-atlas/[name].js  ->  https://stewardmd.in/api/ecg-atlas/<file>
  *
- * Legacy third-party images under /assets/kardiox-learn/ were withdrawn (licence fix).
- * This route ONLY serves StewardMD-rendered v2 images under /assets/kardiox-learn-v2/
- * once generated; until then, requests return 404.
+ * WHY THIS EXISTS
+ * The Learn-ECG atlas (872 teaching ECGs, ~182 MB) is deliberately NOT bundled into the native app
+ * — see scripts/build-www.sh — so kardiox-screens.js fetches each image from stewardmd.in at
+ * runtime. But functions/_middleware.js hard-404s every static asset on that origin, because the
+ * clinical web bundle must not be downloadable or runnable in a browser after the scraping wave.
+ *
+ * Two decisions that are each correct on their own, and together meant the ECGs never loaded: the
+ * atlas asks the one origin that refuses to serve it. Reported as "ecg learn cases not displaying
+ * ecgs"; confirmed with /assets/kardiox-learn/<id>.jpg returning the middleware's 404 in production
+ * while /logo.png (explicitly allowlisted there) returns 200.
+ *
+ * This route is the seam. /api/* already passes the middleware (each endpoint self-authorises), so
+ * a SIGNED-IN doctor can read an atlas image while an anonymous scraper still cannot — the atlas
+ * stays protected, which was the entire point of the gate. Chosen over simply allowlisting
+ * /assets/kardiox-learn/* publicly, which would have exposed all 872 images to anyone.
  *
  * SECURITY
  *   • Firebase ID token required, same check as every other authed endpoint.
- *   • The filename is whitelisted to a flat [\w.-] .webp image name — no slashes, no "..", no query —
- *     and always resolved under /assets/kardiox-learn-v2/, so this can never read any other path.
+ *   • The filename is whitelisted to a flat [\w.-] image name — no slashes, no "..", no query —
+ *     and always resolved under /assets/kardiox-learn/, so this can never be turned into a reader
+ *     for the rest of the deployment.
  *   • env.ASSETS.fetch() reads the deployed asset directly and does NOT re-enter _middleware.js.
- *   • Cached PRIVATE: no shared cache.
+ *     (Fetching the public URL from here would simply 404 again.)
+ *   • Cached PRIVATE: licensed teaching images, not public brand assets, so no shared cache.
  */
 
 import { verifyFirebaseToken } from "../../_fbauth.js";
@@ -20,8 +34,8 @@ const deny = (status, msg) => new Response(msg, {
   status, headers: { "content-type": "text/plain", "cache-control": "no-store" }
 });
 
-// Flat WebP image filename only — v2 atlas uses self-rendered WebP files only.
-const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.webp$/i;
+// Flat image filename only — the atlas is a single flat directory of hashed names.
+const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.(jpg|jpeg|png|webp)$/i;
 
 export async function onRequestGet(context) {
   const { request, env, params } = context;
@@ -39,7 +53,7 @@ export async function onRequestGet(context) {
     console.warn("[ecg-atlas] env.ASSETS binding unavailable");
     return deny(503, "Atlas unavailable");
   }
-  const assetUrl = new URL("/assets/kardiox-learn-v2/" + name, request.url);
+  const assetUrl = new URL("/assets/kardiox-learn/" + name, request.url);
   let res;
   try {
     res = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));

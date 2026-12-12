@@ -74,7 +74,7 @@
     haptic("light");
     // Health-gate the live backend (flag smd_kardiox_backend): flips the analyzer to RemoteAnalyzer if
     // the pipeline is reachable, else stays on the on-device mock. Non-blocking; default OFF.
-    smdLazy('/kardiox-content-pack.js?v=kxpack4').then(function() {
+    smdLazy('/kardiox-content-pack.js?v=kxpack1').then(function() {
       try { if (window.SMD_KARDIOX_PROVIDERS && SMD_KARDIOX_PROVIDERS.checkBackend) SMD_KARDIOX_PROVIDERS.checkBackend(); } catch (e) {}
       try { if (window.SMD_KARDIOX_PROVIDERS && SMD_KARDIOX_PROVIDERS.checkModelLab) SMD_KARDIOX_PROVIDERS.checkModelLab(); } catch (e) {}
       try { if (window.SMD_KARDIOX_ROUTER && SMD_KARDIOX_ROUTER.mountLanding) SMD_KARDIOX_ROUTER.mountLanding(document.getElementById("kxScroll")); } catch (e) {}
@@ -102,7 +102,7 @@
       // PrepNucleus deep link: open one ECG lesson after the library mounts.
       try { if (id && window.SMD_KARDIOX_ROUTER && SMD_KARDIOX_ROUTER.openLesson) SMD_KARDIOX_ROUTER.openLesson(String(id)); } catch (e) {}
     };
-    var lazy = (typeof smdLazy === "function") ? smdLazy('/kardiox-content-pack.js?v=kxpack4') : Promise.resolve();
+    var lazy = (typeof smdLazy === "function") ? smdLazy('/kardiox-content-pack.js?v=kxpack1') : Promise.resolve();
     Promise.resolve(lazy).then(mount, mount);
   }
   // From learn-only mode: the ECG AI needs its access code (or an early-access plan). Same gate +

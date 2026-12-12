@@ -302,21 +302,17 @@ export function buildAll(root = ROOT) {
     });
   }
 
-  /* 3. ECG library (only cleared commons/stewardmd ECGs; legacy assets/kardiox-learn/* excluded) */
+  /* 3. ECG library (KardiqX base 100 + textbook pack, the prep-imglearn ECG atlas) */
   for (const [file, name] of [["kardiox-content.js", "ECGS"], ["kardiox-content-pack.js", "PACK"]]) {
     let list = [];
     try { list = jsArray(path.join(root, file), name); } catch { list = []; }
     for (const e of list) {
       if (!e || !e.ecgImage) continue;
-      if (/^\/?assets\/kardiox-learn\//.test(String(e.ecgImage))) continue;
-      const o = e.ecgImageOrigin || originOf((e.source || "") + " " + (e.ecgImageLicence || ""));
-      const li = clean(e.ecgImageLicence || e.licence || "");
-      if ((o !== "commons" && o !== "stewardmd") || !li || /\b(nc|nd)\b/i.test(li)) continue;
       const cap = clean(e.pearl) || clean((e.diagnosticCriteria || [])[0]) || clean(e.overview) || clean(e.title);
       if (!cap) continue;
-      push({ s: e.ecgImage, t: clean(e.title), c: cap, a: clean(e.title), ar: null, k: "ECG", o,
-        f: "ECG library", ri: e.id, rn: clean(e.title), cr: clean(e.ecgImageCredit || (e.references || [])[0] || e.source || ""),
-        li, lk: "ecg", sys: "cardiology", sysName: "Cardiology" });
+      push({ s: e.ecgImage, t: clean(e.title), c: cap, a: clean(e.title), ar: null, k: "ECG", o: "other",
+        f: "ECG library", ri: e.id, rn: clean(e.title), cr: clean((e.references || [])[0] || e.source || ""),
+        li: "", lk: "ecg", sys: "cardiology", sysName: "Cardiology" });
     }
   }
 
