@@ -6,7 +6,7 @@
  *
  * One NICU workspace: the baby record (neo-patient.js) is pinned at the top of every screen and
  * editable in one tap; the tools (neo-*.js) register here and read the same record. Shared pieces:
- * lazy data loader for data/neo/*.json, Draft badge, source line (title, licence, verbatim quote),
+ * lazy data loader for data/neo/*.json, Draft badge, source line (title, licence, own-words summary),
  * "No data on file", independent second check for high-alert drugs, Copy / Print (infusion-actions.js
  * SMD_PRINT, WebView-safe). Nothing here stores patient data: the record is memory only.
  *
@@ -18,7 +18,7 @@
 (function (G) {
   "use strict";
   var D = G.document, FL = function () { return G.SMD_NEO_FLAGS; };
-  var VER = "neo3-ui3";
+  var VER = "neo3-ui5";
   var TOOLS = [], root = null, cur = "home", curOpts = null, editing = false;
 
   function on() { return !!(FL() && FL().on()); }
@@ -49,11 +49,16 @@
     if (rv.status && rv.status !== "ai_drafted" && rv.by) return '<span class="nh-ok">Reviewed by ' + esc(rv.by) + (rv.date ? ", " + esc(rv.date) : "") + "</span>";
     return '<span class="nh-draft" title="AI-drafted from the cited sources; not yet approved by a neonatologist">Draft</span>';
   }
+  /* Licence fix (licneo): the app shows our own-words summary (`text`), never the verbatim
+   * source quote (`quote` stays in the data file as internal provenance for validate.mjs).
+   * Where no summary exists yet, the screen says so plainly instead of quoting the source. */
+  var SRC_PENDING = "Our own-words summary of this source is being prepared. The cited source details are shown below.";
   function srcLine(doc, item) {
     if (!doc || !item || !item.src) return "";
     var s = (doc.sources || {})[item.src] || {};
+    var own = (typeof item.text === "string" && item.text.replace(/\s/g, "")) ? item.text : SRC_PENDING;
     return '<details class="nh-src"><summary>Where this comes from</summary><div style="font-weight:600;color:var(--nh-ink)">' + esc(s.title || item.src) + "</div>" +
-      (item.quote ? '<blockquote>"' + esc(item.quote) + '"</blockquote>' : "") +
+      '<blockquote>' + esc(own) + "</blockquote>" +
       '<div class="nh-srcm">' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.publisher || s.url) + "</a>" : "") + (s.licence ? " · Licence: " + esc(s.licence) : "") + (s.accessed ? " · Accessed " + esc(s.accessed) : "") + "</div></details>";
   }
   function noData(what) { return '<div class="nh-none">No data on file' + (what ? " for " + esc(what) : "") + ".</div>"; }

@@ -107,6 +107,9 @@
     if (d.weightG != null) h += zRow(A, "Weight", postnatal(doc, d.pmaDays, sx, "weight", d.weightG / 1000), d.weightG + " g");
     if (num(S.len) != null) h += zRow(A, "Length", postnatal(doc, d.pmaDays, sx, "length", num(S.len)), num(S.len) + " cm");
     if (num(S.hc) != null) h += zRow(A, "Head circumference", postnatal(doc, d.pmaDays, sx, "hc", num(S.hc)), num(S.hc) + " cm");
+    /* Licence fix (licneo phase 4): cite the postnatal values source on screen, as birthOut does for birth charts. */
+    var pc = null; (doc.charts || []).forEach(function (c) { if (c.x === "pma") pc = c; });
+    if (h && pc && pc.note) h += A.srcLine(doc, pc.note);
     return h || A.note("Enter weight, length or head circumference.", "info");
   }
   function whoOut(A, d) {
@@ -149,7 +152,8 @@
   }
   function rxOut(A, doc) {
     if (!doc) return A.noData("primitive reflexes");
-    function part(t, x) { if (!x) return ""; var txt = x.text || x.quote || ""; return '<div class="nh-work" style="font-family:inherit"><b>' + A.esc(t) + ":</b> " + A.esc(txt) + "</div>" + A.srcLine(doc, x); }
+    /* Licence fix (licneo): show the own-words `text`, never the source quote; say so plainly when pending. */
+    function part(t, x) { if (!x) return ""; var txt = (typeof x.text === "string" && x.text.replace(/\s/g, "")) ? x.text : "Our own-words summary of this source is being prepared."; return '<div class="nh-work" style="font-family:inherit"><b>' + A.esc(t) + ":</b> " + A.esc(txt) + "</div>" + A.srcLine(doc, x); }
     return (doc.reflexes || []).map(function (r) {
       return "<details class=\"nh-row\"><summary><b>" + A.esc(r.name) + "</b></summary>" + part("Elicit", r.elicit) + part("Response", r.response) + part("Appears", r.appears) + part("Disappears", r.disappears) + part("Abnormal", r.abnormal) + ((r.alt || []).length ? "<details><summary>Other sources disagree</summary>" + r.alt.map(function (a) { return part(a.topic || "Also", a); }).join("") + "</details>" : "") + "</details>";
     }).join("") + ((doc.missing || []).length ? A.note("Not on file: " + doc.missing.map(function (m) { return m.name || m; }).join(", "), "info") : "");

@@ -186,7 +186,8 @@
     h += '<div class="nh-row"><div class="nh-lbl">Paediatric dose (not neonatal)</div>';
     h += '<div class="nh-work">These are child doses from the owner register. They are not doses for newborns.</div>';
     if (!P.length) h += '<div class="nh-work">No paediatric dose on file.</div>';
-    P.forEach(function (p) { h += '<div class="nh-answer"><div class="nh-lbl" style="color:var(--nh-mut)">' + esc(p.label || "Paediatric dose") + '</div><div style="font:600 15px var(--nh-f)">' + esc(p.quote) + "</div>" + A.srcLine(doc, p) + "</div>"; });
+    /* Licence fix (licneo): show the own-words `text`, never the register quote verbatim. */
+    P.forEach(function (p) { h += '<div class="nh-answer"><div class="nh-lbl" style="color:var(--nh-mut)">' + esc(p.label || "Paediatric dose") + '</div><div style="font:600 15px var(--nh-f)">' + esc(p.text || "Our own-words summary of this source is being prepared.") + "</div>" + A.srcLine(doc, p) + "</div>"; });
     return h + "</div>";
   }
 
@@ -294,7 +295,7 @@
   function resultHtml(A, e, d) {
     var esc = A.esc, h = "", lines = [];
     h += '<div class="nh-row"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font:700 19px var(--nh-f)">' + esc(e.name) + "</b>" + chip(e.status) + (e.band ? A.badge(e.band._doc) : "") + "</div>" + (e.cls ? '<div class="nh-work">' + esc(e.cls) + "</div>" : "") + "</div>";
-    if (e.band && e.band.neonatal_status === "none") { h += blockHtml(e.band, d, { noHeader: true }); lines = [e.band.neonatal_note.en].concat((e.band.paediatric || []).map(function (p) { return "Paediatric (not neonatal): " + p.label + ": " + p.quote; })); }
+    if (e.band && e.band.neonatal_status === "none") { h += blockHtml(e.band, d, { noHeader: true }); lines = [e.band.neonatal_note.en].concat((e.band.paediatric || []).map(function (p) { return "Paediatric (not neonatal): " + p.label + ": " + (p.text || "Our own-words summary of this source is being prepared."); })); }
     else if (e.band) { h += blockHtml(e.band, d, { noHeader: true }); lines = lines.concat((blockHtml.last && blockHtml.last._lines) || []); }
     else if (e.neoRows) h += monoHtml(e, d, lines);
     if (!e.band && !e.neoRows) h += '<div class="nh-note bad">' + esc(NO_DOSE) + " Adult and child doses are not shown for newborns.</div>";
