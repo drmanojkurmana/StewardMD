@@ -115,11 +115,12 @@ if [ -d assets/celebrate ]; then mkdir -p "$WWW/assets/celebrate"; cp assets/cel
 [ -f assets/maik-mark-white.webp ] && cp assets/maik-mark-white.webp "$WWW/assets/"
 # Knowledge Base real clinical images (authentic X-rays, CTs, ECGs, photographs under assets/kb-real-images/)
 if [ -d assets/kb-real-images ]; then mkdir -p "$WWW/assets/kb-real-images"; cp assets/kb-real-images/* "$WWW/assets/kb-real-images/" 2>/dev/null || true; fi
-# Learn-ECG atlas images (bundled ECGs for kardiox-content-pack.js lessons)
-# Learn-ECG atlas images (~182 MB, 1,007 lessons) are intentionally NOT bundled — that would
-# bloat the native download. They are served on-demand from Pages (stewardmd.in/assets/kardiox-learn);
-# kardiox-screens.js rewrites /assets/kardiox-learn/* to the live origin when running natively.
-# (To bundle them for full offline use instead, restore the cp here.)
+# Learn-ECG legacy atlas images (assets/kardiox-learn/*) are withdrawn and NEVER bundled or served.
+rm -rf "$WWW/assets/kardiox-learn"
+# PTB-XL Learn ECG images (assets/kardiox-learn-v2/*, CC BY 4.0, rendered by tools/ptbxl-build-atlas.mjs),
+# referenced as /assets/kardiox-learn-v2/ptbxl-*.webp by kardiox-content.js and kardiox-content-pack.js.
+# Without this step the strict-remapped atlas images never ship in the native bundle.
+if [ -d assets/kardiox-learn-v2 ]; then mkdir -p "$WWW/assets/kardiox-learn-v2"; cp assets/kardiox-learn-v2/* "$WWW/assets/kardiox-learn-v2/" 2>/dev/null || true; fi
 
 # Study Studio geometry engine (WebAssembly, loaded by study-core.js).
 [ -f assets/study-core.wasm ] && mkdir -p "$WWW/assets" && cp assets/study-core.wasm "$WWW/assets/"

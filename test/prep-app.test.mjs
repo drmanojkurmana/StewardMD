@@ -489,7 +489,7 @@ test("ECG atlas and PrepNucleus-KardiqX two-way links", () => {
   assert.match(IL, /SMD_KARDIOX_CONTENT/, "atlas reads the shared KardiqX content (no copy)");
   assert.match(IL, /il-ecg/, "atlas opens from the cardiology subject");
   assert.match(IL, /Open in KardiqX/, "atlas cards link to KardiqX Learn");
-  assert.match(Y, /kardiox-learn\|ophthalmos\|psm/, "itemImg passes app-bundled illustrations through");
+  assert.match(Y, /kardiox-learn-v2\|ophthalmos\|psm/, "itemImg passes app-bundled v2 illustrations through");
   assert.match(C, /\.pn-il-card/, "prep.css styles atlas cards");
   assert.match(KX, /function openLearn\(id\)/, "KARDIOX.openLearn takes an ECG id");
   assert.match(KXS, /openLesson: openLesson/, "router exposes openLesson for the PrepNucleus deep link");

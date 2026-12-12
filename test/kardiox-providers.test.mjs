@@ -67,9 +67,9 @@ ok("progress total is the REAL library size, not a frozen 100", (await prov.lear
 
 // ── REAL quiz/daily/streak tracking (localStorage-backed kxProgress) ──
 const QC = [
-  { id: "l1", title: "Atrial fibrillation", category: "Rhythm", ecgImage: "/assets/kardiox-learn/a.jpg", quiz: { questions: [{ stem: "Q1?", options: ["a", "b"], correctIndex: 1, explanation: "e" }] } },
-  { id: "l2", title: "STEMI", category: "Ischemia", ecgImage: "/assets/kardiox-learn/b.jpg", quiz: { questions: [{ stem: "Q2?", options: ["a", "b"], correctIndex: 0, explanation: "e" }] } },
-  { id: "l3", title: "AV block", category: "Blocks", ecgImage: "/assets/kardiox-learn/c.jpg", quiz: { questions: [{ stem: "Q3?", options: ["a", "b"], correctIndex: 0, explanation: "e" }] } }
+  { id: "l1", title: "Atrial fibrillation", category: "Rhythm", ecgImage: "/assets/kardiox-learn-v2/a.webp", quiz: { questions: [{ stem: "Q1?", options: ["a", "b"], correctIndex: 1, explanation: "e" }] } },
+  { id: "l2", title: "STEMI", category: "Ischemia", ecgImage: "/assets/kardiox-learn-v2/b.webp", quiz: { questions: [{ stem: "Q2?", options: ["a", "b"], correctIndex: 0, explanation: "e" }] } },
+  { id: "l3", title: "AV block", category: "Blocks", ecgImage: "/assets/kardiox-learn-v2/c.webp", quiz: { questions: [{ stem: "Q3?", options: ["a", "b"], correctIndex: 0, explanation: "e" }] } }
 ];
 const L = P.mockProviders({ content: QC }).learning;
 ok("learning exposes recordQuiz + quizSet", typeof L.recordQuiz === "function" && typeof L.quizSet === "function");
@@ -122,6 +122,15 @@ await OV.toggleBookmark("l2");
 ok("bookmarks persist through the store, not the content record", (await OV.bookmarks()).indexOf("l2") >= 0);
 ok("the bookmark shows on the row", (await OV.ecgs()).find(e => e.id === "l2").bookmarked === true);
 ok("overlay does not mutate the shipped content record", QC.find(e => e.id === "l2").bookmarked !== true);
+
+// ── Withdrawn legacy image guard in quizSet ──
+{
+  const QP = [
+    { id: "p1", title: "Withdrawn ECG", category: "Rhythm", ecgImage: "/assets/kardiox-learn/old.jpg", ecgImagePending: true, quiz: { questions: [{ stem: "Q?", options: ["a", "b"], correctIndex: 0, explanation: "e" }] } }
+  ];
+  const qs = (await P.mockProviders({ content: QP }).learning.quizSet(1)).questions;
+  ok("quizSet strips legacy kardiox-learn path and sets stemPending", qs.length === 1 && qs[0].stemImg === "" && qs[0].stemPending === true);
+}
 
 console.log(`\nkardiox-providers: ${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

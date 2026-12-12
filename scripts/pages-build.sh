@@ -55,6 +55,7 @@ rm -rf \
   store-assets voice-service voice-benchmark \
   prompts infra qa-report archive .fleet-reports .github .planning .claude \
   data/history \
+  assets/kardiox-learn \
   media/anim clinix/media prep/lessons/media \
   surgx/media \
   kardia/media/clips kardia/learn/diagrams \

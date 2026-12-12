@@ -10,11 +10,13 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function haptic(k) { try { if (window.SMD_KARDIOX_FLAGS && window.SMD_KARDIOX_FLAGS.bool("smd_kardiox_haptics") && window.SMD_HAPTICS && window.SMD_HAPTICS[k]) window.SMD_HAPTICS[k](); } catch (e) {} }
   function toast(m) { try { if (window.toast) window.toast(m); else if (window.SMD_toast) SMD_toast(m); } catch (e) {} }
-  // Learn-ECG atlas images are served from Pages (stewardmd.in), not bundled in the native app
-  // (keeps the download lean). On native, rewrite the root-relative /assets/kardiox-learn/* path
-  // to the live origin so the <img> loads over the network (SW then caches it). Web: unchanged.
+  // Legacy /assets/kardiox-learn/* images are withdrawn and must never be requested.
+  // v2 ECG images under /assets/kardiox-learn-v2/* are served from Pages on native.
+  function kxTitle(t) { return String(t == null ? "" : t).replace(/^\[blog\]\s*/i, ""); }
   function kxImg(u) {
-    try { if (u && u.charAt(0) === "/" && u.indexOf("/assets/kardiox-learn/") === 0 && window.SMD_IS_NATIVE) return "https://stewardmd.in" + u; } catch (e) {}
+    u = String(u || "");
+    if (!u || /^\/?assets\/kardiox-learn\//.test(u)) return "";
+    try { if (u.charAt(0) === "/" && u.indexOf("/assets/kardiox-learn-v2/") === 0 && window.SMD_IS_NATIVE) return "https://stewardmd.in" + u; } catch (e) {}
     return u;
   }
 
@@ -41,7 +43,7 @@
   var _kxAtlas = {};        // filename -> object URL
   var _kxAtlasWait = {};    // filename -> in-flight promise (never fetch the same image twice)
   function kxAtlasName(src) {
-    var m = String(src || "").match(/\/assets\/kardiox-learn\/([A-Za-z0-9._-]+)$/);
+    var m = String(src || "").match(/\/assets\/kardiox-learn-v2\/([A-Za-z0-9._-]+)$/);
     return m ? m[1] : "";
   }
   function kxIdToken() {
@@ -1842,7 +1844,7 @@
     var rowHtml = function (e) {
       return '<button type="button" class="kx-lib-row" data-act="kxnav:lesson" data-id="' + esc(e.id) + '">' +
           thumb(e) +
-          '<span class="kx-lib-row-main"><b class="kx-lib-row-t">' + esc(e.title) + '</b><span class="kx-lib-row-s">' + esc(subLabel(e)) + '</span></span>' +
+          '<span class="kx-lib-row-main"><b class="kx-lib-row-t">' + esc(kxTitle(e.title)) + '</b><span class="kx-lib-row-s">' + esc(subLabel(e)) + '</span></span>' +
           affordance(e) +
         '</button>';
     };
@@ -1959,9 +1961,11 @@
     function normalize(e) {
       if (!e) return AF_DEFAULT;
       var qs = e.quiz && e.quiz.questions ? e.quiz.questions.length : AF_DEFAULT.quizCount;
+      var rawImg = e.ecgImage || e.ecgImageUrl || '';
+      var isLegacy = /^\/?assets\/kardiox-learn\//.test(String(rawImg));
       return {
         id: e.id || id,
-        title: e.title || AF_DEFAULT.title,
+        title: kxTitle(e.title || AF_DEFAULT.title),
         category: e.category || AF_DEFAULT.category,
         tier: e.tier || AF_DEFAULT.tier,
         bookmarked: e.bookmarked != null ? !!e.bookmarked : AF_DEFAULT.bookmarked,
@@ -1973,9 +1977,10 @@
         pearl: e.pearl || '',
         pitfall: e.pitfall || '',
         quizCount: qs || AF_DEFAULT.quizCount,
-        // The REAL teaching ECG image (303 atlas cases have one) — must flow into the view-model so
-        // ecgStrip() renders it instead of the shared synthetic strip ("same ECG for all" bug).
-        ecgImage: e.ecgImage || e.ecgImageUrl || '',
+        // Cleared teaching ECG image (v2); withdrawn legacy paths show pending notice.
+        ecgImage: isLegacy ? '' : rawImg,
+        ecgImagePending: !!(e.ecgImagePending || isLegacy),
+        ecgImageCredit: e.ecgImageCredit || '',
         // Per-diagnosis content (content-only enrichment; UI components reused). Empty → block skipped.
         ecgStrip: e.ecgStrip || '',
         overview: e.overview || '',
@@ -1992,13 +1997,19 @@
     /* The lesson ECG strip (rhythm-strip art from the handoff; colour via CSS). */
     var DEFAULT_STRIP = "0,48 10,46 18,50 26,47 30,48 33,52 36,26 39,60 42,48 60,47 72,50 84,48 88,48 91,52 94,26 97,60 100,48 118,47 130,48 134,48 137,52 140,28 143,60 146,48 172,47 190,48 194,52 197,26 200,60 203,48 230,47 250,48 254,52 257,27 260,60 263,48 290,47 306,48 310,52 313,27 316,60 320,48";
     function ecgStrip(vm) {
-      // Prefer a real teaching ECG when the lesson provides one (vm.ecgImage = URL/data-URI);
-      // otherwise fall back to the schematic rhythm-strip trace.
+      // Prefer a cleared teaching ECG when the lesson provides one (vm.ecgImage = URL/data-URI);
+      // where a third-party image was withdrawn, say plainly it is being redrawn.
       var img = kxImg(vm && (vm.ecgImage || vm.ecgImageUrl));
       if (img) {
+        var cap = (vm && vm.ecgImageCredit) ? ('Real 12-lead ECG (' + vm.ecgImageCredit + ')') : 'Example ECG, illustrative';
         return '<figure class="kx-ecg kx-lesson-strip kx-lesson-strip--img">' +
-          '<img class="kx-lesson-ecg-img" src="' + esc(img) + '" alt="' + esc((vm.title || 'ECG') + ' — example tracing') + '" loading="lazy">' +
-          '<figcaption class="kx-lesson-ecg-cap">Example ECG — illustrative</figcaption>' +
+          '<img class="kx-lesson-ecg-img" src="' + esc(img) + '" alt="' + esc((vm.title || 'ECG') + ': example tracing') + '" loading="lazy">' +
+          '<figcaption class="kx-lesson-ecg-cap">' + esc(cap) + '</figcaption>' +
+        '</figure>';
+      }
+      if (vm && vm.ecgImagePending) {
+        return '<figure class="kx-ecg kx-lesson-strip kx-lesson-strip--pending" role="status">' +
+          '<div class="kx-ecg-pending">' + ic('image') + '<span>ECG image being redrawn</span></div>' +
         '</figure>';
       }
       var pts = (vm && vm.ecgStrip) ? vm.ecgStrip : DEFAULT_STRIP;   // per-diagnosis strip; default only pre-hydration
@@ -2207,7 +2218,7 @@
     };
     var DESIGN_STEM = '<svg viewBox="0 0 320 90" width="100%" preserveAspectRatio="none" focusable="false"><defs><pattern id="kxqz1" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#f6d3d3" stroke-width="1"></path></pattern></defs><rect width="320" height="90" fill="url(#kxqz1)"></rect><polyline points="0,52 20,52 26,20 32,72 38,52 60,52 80,52 86,20 92,72 98,52 120,52 140,52 146,20 152,72 158,52 180,52 200,52 206,20 212,72 218,52 240,52 260,52 266,20 272,72 278,52 300,52 320,52" fill="none" stroke="#161616" stroke-width="1.6"></polyline></svg>';
   
-    var state = { questions: [DESIGN_Q], isDesign: true, stem: null, i: 0, selected: null, submitted: false, correct: 0, items: [], isDaily: false };
+    var state = { questions: [DESIGN_Q], isDesign: true, stem: null, stemPending: false, i: 0, selected: null, submitted: false, correct: 0, items: [], isDaily: false };
   
     // ── helpers ────────────────────────────────────────────────────────────────
     var icon = (typeof ic === 'function') ? ic : function(n){ return '<span class="msr">' + n + '</span>'; };
@@ -2238,8 +2249,11 @@
     }
     function stemMarkup(){
       var q = state.questions[state.i];
-      var img = (q && q.stemImg) ? kxImg(q.stemImg) : state.stem;   // per-question real ECG (practice set) or the lesson stem
+      var img = (q && q.stemImg) ? kxImg(q.stemImg) : state.stem;   // per-question ECG (practice set) or the lesson stem
       if (img) return '<img class="kx-quiz-stem-img" src="' + esc(img) + '" alt="ECG rhythm strip">';
+      if ((q && q.stemPending) || state.stemPending) {
+        return '<div class="kx-ecg-pending kx-quiz-stem-pending" role="status">' + icon('image') + '<span>ECG image being redrawn</span></div>';
+      }
       return DESIGN_STEM;
     }
   
@@ -2371,6 +2385,7 @@
         state.questions = res.questions;
         state.isDesign = !!res.isDesign;
         state.stem = res.stem || null;
+        state.stemPending = !!res.stemPending;
         state.isDaily = !!res.isDaily;
         state.i = 0; state.correct = 0; state.items = [];
         paint();
@@ -2382,11 +2397,16 @@
       try {
         var img = ecg && ecg.image && ecg.image.data;
         if (typeof img === 'string' && img.indexOf('data:') === 0) return img;   // an analyzed upload
-        // The REAL teaching ECG for this lesson — so the quiz stem is a real ECG matching the
-        // question's diagnosis, not the shared synthetic strip.
-        if (ecg && (ecg.ecgImage || ecg.ecgImageUrl)) return kxImg(ecg.ecgImage || ecg.ecgImageUrl);
+        if (ecg && (ecg.ecgImage || ecg.ecgImageUrl)) return kxImg(ecg.ecgImage || ecg.ecgImageUrl) || null;
       } catch (e) {}
       return null;
+    }
+    function stemPendingOf(ecg){
+      try {
+        var raw = ecg && (ecg.ecgImage || ecg.ecgImageUrl || '');
+        return !!(ecg && (ecg.ecgImagePending || /^\/?assets\/kardiox-learn\//.test(String(raw))));
+      } catch (e) {}
+      return false;
     }
     function fromQuiz(quiz, ecg){
       if (quiz && Array.isArray(quiz.questions) && quiz.questions.length){
@@ -2394,7 +2414,7 @@
         // (raw content questions carry only stem/options/correctIndex/explanation).
         var cat = ecg && ecg.category, lid = ecg && ecg.id;
         var qs = quiz.questions.map(function(q){ return { stem: q.stem, options: q.options, correctIndex: q.correctIndex, explanation: q.explanation, category: cat, lessonId: lid }; });
-        return { questions: qs, isDesign: false, stem: stemOf(ecg) };
+        return { questions: qs, isDesign: false, stem: stemOf(ecg), stemPending: stemPendingOf(ecg) };
       }
       return null;
     }
