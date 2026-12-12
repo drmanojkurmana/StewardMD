@@ -12,9 +12,11 @@ import {
   buildNormParts,
   parseStewardComposition,
   matchNppaCeiling,
+  matchNppaCeilings,
   matchCdscoApproval,
+  candidateFormsFromBrandRows,
 } from "../worker/src/public-drug-match.js";
-import { generateSeedSql } from "../tools/public-drug-data/load_d1.mjs";
+import { generateSeedSql, prepareNppaRows } from "../tools/public-drug-data/load_d1.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MIGRATION_PATH = path.join(__dirname, "..", "worker", "migrations", "0001_public_drug_data.sql");
@@ -213,6 +215,102 @@ test("exact matcher refuses missing strength or missing form (both NPPA and CDSC
   assert.deepEqual(parseStewardComposition("", ""), { normGeneric: "", normStrength: "", normForm: "", normKey: "||" });
   assert.equal(matchNppaCeiling({ composition: "", form: "" }, nppa), null);
   assert.equal(matchCdscoApproval({ composition: "", form: "" }, cdsco), null);
+});
+
+test("matchNppaCeilings matches per derived form and candidateFormsFromBrandRows dedupes normalized forms", () => {
+  const nppa = [
+    makeNppaCandidate({ generic: "Paracetamol", strength: "500 mg", form: "Tablet", price: 0.99 }),
+    makeNppaCandidate({ generic: "Paracetamol", strength: "500 mg", form: "Capsule", price: 1.25, unit: "1 Capsule" }),
+    makeNppaCandidate({ generic: "Aspirin", strength: "75 mg", form: "Tablet", price: 0.42 }),
+  ];
+
+  // Both forms match, in query order
+  const both = matchNppaCeilings(
+    [parseStewardComposition("Paracetamol (500mg)", "Tablet"), parseStewardComposition("Paracetamol (500mg)", "Capsule")],
+    nppa
+  );
+  assert.deepEqual(both.map((r) => r.ceiling_price), [0.99, 1.25]);
+
+  // A form with no NPPA row contributes nothing; strength stays exact
+  const one = matchNppaCeilings(
+    [parseStewardComposition("Aspirin (75mg)", "Tablet"), parseStewardComposition("Aspirin (75mg)", "Capsule")],
+    nppa
+  );
+  assert.deepEqual(one.map((r) => r.ceiling_price), [0.42]);
+  assert.deepEqual(
+    matchNppaCeilings([parseStewardComposition("Paracetamol (650mg)", "Tablet")], nppa),
+    []
+  );
+
+  // Duplicate forms collapse; missing form never matches
+  const dup = matchNppaCeilings(
+    [parseStewardComposition("Paracetamol (500mg)", "Tablet"), parseStewardComposition("Paracetamol (500mg)", "Film Coated Tablet"), parseStewardComposition("Paracetamol (500mg)", "")],
+    nppa
+  );
+  assert.deepEqual(dup.map((r) => r.ceiling_price), [0.99]);
+
+  // Brand rows: form column first, pack fallback, normalized dedupe
+  assert.deepEqual(
+    candidateFormsFromBrandRows([
+      { form: "Tablet", pack: "10 Tablets" },
+      { form: "Film Coated Tablet", pack: "10 Tablets" },
+      { form: "Capsule", pack: "15 Capsules" },
+      { form: "", pack: "20 Tablets" },
+      { form: null, pack: "1 Injection" },
+      { form: "Tablet SR", pack: "20 Tablets" },
+      { form: "  ", pack: "" },
+      null,
+    ]),
+    ["tablet", "capsule", "injection", "sustained release tablet"]
+  );
+});
+
+test("prepareNppaRows stores same (generic, strength, form, unit, so_number) once", () => {
+  const base = {
+    generic_name: "Paracetamol",
+    strength: "150 mg",
+    dosage_form: "Injection",
+    unit: "1 ml",
+    ceiling_price: 10.5,
+    notification_date: "2026-03-25",
+    so_number: "1580(E)",
+    nlem_version: "2022",
+    source_url: "https://nppaipdms.gov.in/example",
+    fetched_at: "2026-12-12T12:00:00Z",
+  };
+  const rows = prepareNppaRows([
+    base,
+    { ...base, ceiling_price: 99.9, notification_date: "2020-01-01", nlem_version: "2015" },
+    { ...base, generic_name: "PARACETAMOL", dosage_form: "INJECTION" },
+    { ...base, so_number: "999(E)" },
+    { ...base, unit: "Each Vial" },
+  ]);
+  assert.equal(rows.length, 3);
+  assert.equal(rows[0].ceiling_price, 10.5); // first occurrence wins
+});
+
+test("dedupe_nppa_ceiling.sql collapses triplicated rows, keeping the lowest id", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec(fs.readFileSync(MIGRATION_PATH, "utf8"));
+  const ins = db.prepare(
+    `INSERT INTO drug_nppa_ceiling
+      (generic_name, strength, dosage_form, unit, ceiling_price, notification_date, so_number, nlem_version, norm_generic, norm_strength, norm_form, norm_key, source_url, fetched_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+  const dup = ["Paracetamol", "150 mg", "Injection", "1 ml", 10.5, "2026-03-25", "1580(E)", "2022",
+    "paracetamol", "150mg", "injection", "paracetamol|150mg|injection", "https://nppaipdms.gov.in/example", "2026-12-12T12:00:00Z"];
+  ins.run(...dup);
+  ins.run(...dup);
+  ins.run(...[...dup.slice(0, 4), 77.7, ...dup.slice(5)]);
+  ins.run(...[...dup.slice(0, 6), "999(E)", ...dup.slice(7)]);
+
+  const dedupeSql = fs.readFileSync(path.join(__dirname, "..", "tools", "public-drug-data", "dedupe_nppa_ceiling.sql"), "utf8");
+  db.exec(dedupeSql);
+
+  const rows = db.prepare("SELECT id, ceiling_price, so_number FROM drug_nppa_ceiling ORDER BY id").all();
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].ceiling_price, 10.5);
+  assert.equal(rows[1].so_number, "999(E)");
 });
 
 test("load_d1.mjs generates valid idempotent SQL and executes cleanly in SQLite", () => {
