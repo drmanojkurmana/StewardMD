@@ -305,6 +305,12 @@ export function scribeCaps(env) {
 export const SCRIBE_CALL_SEC = { assessment: 0, "opd-scribe": 45, translate: 15 };
 export const SCRIBE_SEC_MAX_CALL = 300;
 export function isScribeKind(kind) { return Object.prototype.hasOwnProperty.call(SCRIBE_CALL_SEC, kind); }
+/* Kinds metered on the dedicated daily scribe counter (_usage.js type "scribe", env SCRIBE_DAILY)
+ * instead of the 10/day OCR cap: every Scribe refine kind plus the MaiK Ask per-turn kinds
+ * (next question + extraction). Image/report extraction kinds stay on "ocr". */
+export function isScribeDailyKind(kind) {
+  return isScribeKind(kind) || kind === "maik-ask-next" || kind === "maik-ask-extract";
+}
 export function scribeChargeSec(kind, sec) {
   if (!isScribeKind(kind)) return 0;
   const n = Number(sec);
