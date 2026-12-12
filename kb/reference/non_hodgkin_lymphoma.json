@@ -76,13 +76,14 @@
     ],
     "management": [
       "Tailor treatment to histological subtype and pace: observe asymptomatic indolent follicular lymphoma and reserve therapy for symptomatic or high-burden disease",
-      "Treat diffuse large B-cell lymphoma with anti-CD20 immunochemotherapy — rituximab combined with cyclophosphamide, doxorubicin, vincristine and a corticosteroid — with curative intent",
+      "Treat diffuse large B-cell lymphoma with curative-intent anti-CD20 immunochemotherapy: R-CHOP, or polatuzumab vedotin with R-CHP (vincristine replaced) for IPI 2 or more, which improved progression-free survival",
       "Manage highly aggressive Burkitt lymphoma with intensive multi-agent chemotherapy and central nervous system prophylaxis",
       "Give tumour lysis syndrome prophylaxis with hydration and urate-lowering therapy such as allopurinol or rasburicase, plus antimicrobial and growth-factor support during myelosuppression",
       "Use involved-site radiotherapy for localised disease and as consolidation where indicated",
       "Assess response and surveil for relapse with FDG-PET/CT, and biopsy suspected transformation of previously indolent disease",
-      "Offer autologous stem-cell transplantation, CD19-directed CAR T-cell therapy or bispecific antibodies for relapsed or refractory aggressive lymphoma",
-      "Manage through a haemato-oncology multidisciplinary team and escalate urgently for oncological emergencies such as spinal cord compression or superior vena cava obstruction"
+      "For relapsed or refractory aggressive lymphoma, offer CD19 CAR T-cell therapy (axi-cel or liso-cel) as second line when disease is primary refractory or relapses within 12 months, salvage chemotherapy with autologous transplant for later chemosensitive relapse, and CD20xCD3 bispecific antibodies (glofitamab, epcoritamab) in later lines",
+      "Manage through a haemato-oncology multidisciplinary team and escalate urgently for oncological emergencies such as spinal cord compression or superior vena cava obstruction",
+      "Assess CNS relapse risk in DLBCL with CNS-IPI and high-risk sites (testis, kidney or adrenal, breast); high-dose methotrexate prophylaxis is no longer routinely given because it has not reduced CNS relapse, so high-risk patients are better served by baseline CNS imaging and CSF assessment"
     ]
   },
   "algorithms": [
@@ -432,7 +433,7 @@
           "cite": "c2"
         },
         {
-          "parameter": "Anti-CD20 immunochemotherapy (R-CHOP)",
+          "parameter": "Anti-CD20 immunochemotherapy (R-CHOP, or pola-R-CHP if IPI 2 or more)",
           "cells": [
             {
               "text": "Diffuse large B-cell lymphoma"
@@ -486,7 +487,7 @@
               "text": "Relapse or refractory"
             },
             {
-              "text": "Autologous transplant, CAR T-cells or bispecific antibodies"
+              "text": "Second-line CAR T-cells if relapse within 12 months; otherwise salvage then autologous transplant; bispecific antibodies later"
             }
           ],
           "cite": "c1"

@@ -64,7 +64,7 @@
     "management": [
       "Risk stratification using prognostic scores such as DIPSS to direct treatment intensity",
       "Allogeneic haematopoietic stem cell transplantation as the only curative option, offered to eligible higher-risk patients",
-      "JAK inhibition with ruxolitinib to reduce symptomatic splenomegaly and constitutional symptoms",
+      "JAK inhibition to reduce symptomatic splenomegaly and constitutional symptoms, chosen by blood counts: ruxolitinib or fedratinib, momelotinib when anaemia is prominent (it also improves transfusion needs), and pacritinib when platelets are below 50 x 10^9/L",
       "Anaemia management with erythropoiesis-stimulating agents, an androgen such as danazol, luspatercept or red cell transfusion",
       "Splenic irradiation or splenectomy for massive symptomatic splenomegaly refractory to drug therapy",
       "Supportive care including transfusion, iron chelation for transfusional iron overload, and treatment of symptomatic extramedullary haematopoiesis",
@@ -282,10 +282,10 @@
           "cite": "c1"
         },
         {
-          "parameter": "Ruxolitinib",
+          "parameter": "JAK inhibitor",
           "cells": [
             {
-              "text": "JAK inhibition to reduce symptomatic splenomegaly and constitutional symptoms"
+              "text": "Ruxolitinib or fedratinib; momelotinib if anaemic; pacritinib if platelets below 50"
             }
           ],
           "cite": "c1"
@@ -572,7 +572,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "Ruxolitinib to reduce splenomegaly and constitutional symptoms",
+          "text": "JAK inhibitor (momelotinib if anaemic, pacritinib if low platelets) for spleen and symptoms",
           "cite": "c1"
         },
         {

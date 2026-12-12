@@ -83,11 +83,12 @@
     "management": [
       "Active surveillance with watchful waiting for asymptomatic early-stage disease, since many patients never require therapy",
       "Initiation of treatment only for active or symptomatic disease, with choice guided by TP53 or del(17p) status and IGHV mutational status",
-      "Targeted therapy as the mainstay, using BTK inhibitors such as ibrutinib or acalabrutinib and BCL2 inhibition with venetoclax plus an anti-CD20 antibody, favoured especially in TP53-disrupted disease",
-      "Chemoimmunotherapy in selected fit patients with favourable IGHV-mutated biology",
+      "Targeted therapy as the mainstay: continuous covalent BTK inhibitor (acalabrutinib, zanubrutinib or ibrutinib), or fixed-duration venetoclax-based combinations (venetoclax plus obinutuzumab for 12 months, or acalabrutinib plus venetoclax); continuous BTK inhibitor is favoured in TP53-disrupted disease",
+      "Chemoimmunotherapy (FCR or BR) is no longer a preferred first-line option, including for young fit patients, because BTK inhibitor and venetoclax regimens outperform it; FCR is now reserved for rare IGHV-mutated patients without access to targeted agents",
       "Infection prevention with vaccination, immunoglobulin replacement for recurrent infection with hypogammaglobulinaemia, and antimicrobial prophylaxis",
       "Management of autoimmune cytopenias, including corticosteroids for autoimmune haemolytic anaemia, with vigilance for Richter transformation",
-      "Repeat FISH and TP53 testing before each line of therapy, under haematology specialist follow-up"
+      "Repeat FISH and TP53 testing before each line of therapy, under haematology specialist follow-up",
+      "After both a BTK inhibitor and venetoclax (double-refractory disease), options include the non-covalent BTK inhibitor pirtobrutinib, lisocabtagene maraleucel CAR-T, and allogeneic transplant in fit patients"
     ]
   },
   "algorithms": [
@@ -435,13 +436,13 @@
           "cite": "c2"
         },
         {
-          "parameter": "BTK inhibitor (ibrutinib with rituximab, acalabrutinib with obinutuzumab)",
+          "parameter": "Continuous BTK inhibitor (acalabrutinib, zanubrutinib or ibrutinib)",
           "cells": [
             {
               "text": "First line"
             },
             {
-              "text": "Ibrutinib-rituximab beat FCR in patients under 70"
+              "text": "BTK inhibitor regimens beat FCR in fit patients under 70 (E1912, FLAIR)"
             }
           ],
           "cite": "c2"
@@ -450,7 +451,7 @@
           "parameter": "Venetoclax plus obinutuzumab",
           "cells": [
             {
-              "text": "First line, fixed duration"
+              "text": "First line, fixed duration (alternative: acalabrutinib plus venetoclax, AMPLIFY)"
             },
             {
               "text": "12 months"
@@ -459,13 +460,13 @@
           "cite": "c2"
         },
         {
-          "parameter": "Zanubrutinib",
+          "parameter": "Pirtobrutinib or liso-cel CAR-T",
           "cells": [
             {
               "text": "Relapsed or refractory"
             },
             {
-              "text": "Better tolerated than ibrutinib"
+              "text": "After a covalent BTK inhibitor and venetoclax"
             }
           ],
           "cite": "c2"
@@ -674,7 +675,7 @@
         {
           "id": "n10",
           "type": "outcome",
-          "text": "BTK inhibitor or venetoclax plus obinutuzumab",
+          "text": "Continuous BTK inhibitor or fixed-duration venetoclax-based therapy",
           "cite": "c2"
         }
       ],

@@ -62,8 +62,8 @@
     ],
     "crossLinks": [],
     "management": [
-      "Risk-stratify with a validated prognostic scoring system that weights blast count, cytogenetics and depth of cytopenias to guide treatment intensity",
-      "Support lower-risk disease with red-cell transfusions and erythropoiesis-stimulating agents to improve symptomatic anaemia",
+      "Risk-stratify with IPSS-M, which adds somatic gene mutations (for example TP53, SF3B1, FLT3) to blast count, cytogenetics and depth of cytopenias, in preference to IPSS-R when sequencing is available, to guide treatment intensity",
+      "Treat anaemia in lower-risk disease with erythropoiesis-stimulating agents or first-line luspatercept (especially with ring sideroblasts or SF3B1 mutation), then imetelstat for transfusion dependence after or unsuitable for these, with red-cell transfusion as needed",
       "Use lenalidomide for transfusion-dependent disease with an isolated 5q deletion, which responds well",
       "Offer hypomethylating agents such as azacitidine or decitabine for higher-risk disease unsuitable for transplantation",
       "Proceed to allogeneic haematopoietic stem cell transplantation as the only curative option in eligible higher-risk patients",
@@ -290,7 +290,7 @@
           "parameter": "Risk stratification",
           "cells": [
             {
-              "text": "Validated scoring system weighting blast count, cytogenetics and depth of cytopenias"
+              "text": "IPSS-M (adds gene mutations to blasts, cytogenetics and cytopenias); IPSS-R if no sequencing"
             }
           ],
           "cite": "c1"
@@ -299,7 +299,7 @@
           "parameter": "Lower-risk supportive care",
           "cells": [
             {
-              "text": "Red-cell transfusions and erythropoiesis-stimulating agents for symptomatic anaemia"
+              "text": "Erythropoiesis-stimulating agents or luspatercept first; imetelstat later; transfusion as needed"
             }
           ],
           "cite": "c1"
@@ -412,7 +412,7 @@
         {
           "id": "n8",
           "type": "action",
-          "text": "Red-cell transfusions and erythropoiesis-stimulating agents for lower-risk disease",
+          "text": "ESA or luspatercept, then imetelstat, for lower-risk anaemia",
           "cite": "c1"
         },
         {
