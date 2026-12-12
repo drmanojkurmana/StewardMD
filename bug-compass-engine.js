@@ -847,6 +847,10 @@
     if (b.mustExpected !== a.mustExpected) return b.mustExpected - a.mustExpected;
     /* 2. Must-kill failed: not_expected / contraindicated_at_site / unknown (min) */
     if (a.mustFailed !== b.mustFailed) return a.mustFailed - b.mustFailed;
+    /* 2b. WHO Reserve = last resort: an option without a Reserve drug ranks first when it is
+       just as complete on steps 1-2 (local data must not push colistin & co. to the top). */
+    var ra = a.maxAware >= 3 ? 1 : 0, rb = b.maxAware >= 3 ? 1 : 0;
+    if (ra !== rb) return ra - rb;
     /* 3. Lowest local % across must-kill targets with data (max) */
     /* Compared by band (>=80 / 50-79 / <50 / no data) so two reliable options fall through to
        safety and stewardship instead of the higher raw % always winning (plan §4.4, T3). */
@@ -878,6 +882,9 @@
     }
     if (cand.mustFailed !== leader.mustFailed) {
       return ["More uncovered or site-blocked targets than " + leader.name];
+    }
+    if ((cand.maxAware >= 3) !== (leader.maxAware >= 3)) {
+      return ["Reserve antibiotic: keep for confirmed resistance; " + leader.name + " covers the same bugs without one"];
     }
     var la = cand.minLocalPct == null ? -1 : cand.minLocalPct;
     var ll = leader.minLocalPct == null ? -1 : leader.minLocalPct;
@@ -991,7 +998,7 @@
     var mustTargets = normTargets.filter(function (t) { return t.must; });
     for (i = 0; i < candidates.length; i++) {
       var c = candidates[i];
-      if (i === 0 && c.allMustExpected) {
+      if (i === 0 && c.allMustExpected && c.maxAware < 3) {
         c.wise = true;
       }
       if (!c.wise && (c.title === "King" || c.title === "General") && c.maxAware >= 2) {
