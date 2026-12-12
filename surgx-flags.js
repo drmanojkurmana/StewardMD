@@ -18,6 +18,9 @@
  * existing localStorage / ?surgxdraft= values stay harmless.
  * Exception: smd_surgx_notes_verify stays OFF, because its ON state is a LOCK (it would restrict
  * Surgical Notes to verified registrations), which contradicts "keep everything open".
+ * Exception: smd_surgx_uncleared_media is OFF since the owner licence fix 2026-12-12, which
+ * supersedes the 2026-09-28 all-on decision for that one flag. Uncleared slots show
+ * "Visual pending" with their caption until the licence is cleared.
  */
 (function () {
   "use strict";
@@ -46,9 +49,10 @@
         "decision 2026-09-28). Off = the case runs entirely on its authored reasoning."
     },
     smd_surgx_uncleared_media: {
-      type: "bool", def: true, query: "surgxmedia",
-      desc: "Render media whose licence is not cleared. ON by explicit owner instruction 2026-09-28 " +
-        "(the owner takes responsibility for the media shown; disclosed in Terms/Disclaimer v3.2)."
+      type: "bool", def: false, query: "surgxmedia",
+      desc: "Render media whose licence is not cleared. OFF by owner licence decision 2026-12-12 " +
+        "(supersedes the 2026-09-28 all-on decision): uncleared slots show \"Visual pending\" with " +
+        "their caption until the licence is cleared. ON is an authoring preview only (?surgxmedia=1)."
     },
     smd_surgx_step_images: {
       type: "bool", def: true, query: "surgxstepimg",
