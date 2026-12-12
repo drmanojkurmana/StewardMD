@@ -106,8 +106,8 @@ Own-words rewrite of every copied text field in `data/neo/*.json`: facts, number
 exact, the source is cited by name, year and URL, and no copied chart images are embedded (curves
 are drawn by our own chart code from the published numeric values). Work split by file group:
 phase 2 dose/prep/infusions/fluids/TDM (done 2026-12-12, session 2), phase 3 scores/ref-values/
-milestones/reflexes/procedures/age/bili (done 2026-12-12, session 3), phase 4 growth and
-bilirubin curve check. `quote` stays
+milestones/reflexes/procedures/age/bili (done 2026-12-12, session 3), phase 4 growth-preterm
+plus the growth/bilirubin curve check (done 2026-12-12, sessions 4 and 5). `quote` stays
 in the data as internal provenance for `scripts/neo/validate.mjs` (verbatim substring of the
 snapshot) but must not be the text the app displays: `srcLine` in `neo-hub.js` now prints the
 own-words `text` (phase 2) and otherwise says the own-words summary is being prepared, never the
@@ -122,10 +122,19 @@ bili curves and plateaux) build their sentence from our own fields, prose parts 
 Eleven short texts still share most content words with their quote by necessity: short
 factual phrases (reflex timings, site descriptions) and texts that embed our own
 structured `label` fields (hypothermia eligibility items, bili neurotoxicity risk factors).
-Data-only change; screens needed no code change beyond the VER bump (`lic2`, hub `neo3-ui5`).
-Milestone and reflex notes/parts now display their text where the pending sentence showed
-before. Still open for phase 4: the growth
-screen helper `part()` in `neo-growth.js` falls back to `x.quote` (growth file only). Guard:
+Phase 3 was data-only beyond the VER bump (`lic2`, hub `neo3-ui5`): milestone and reflex
+notes/parts display their text where the pending sentence showed before. Phase 4 added own-words
+`text` to the 13 remaining quote-only objects in growth-preterm.json (3 chart notes, 4 licence
+notes, 3 unit notes, 3 velocity definitions), removed the `x.quote` fallback from `part()` in
+`neo-growth.js` (it now shows `text` or the pending sentence, never the quote), cited the
+postnatal chart source on the preterm chart screen (`pnOut`, as `birthOut` already cited the
+birth chart), and changed the MaiK scores source line in `neo-scores.js` from "each item quoted
+from its source" to "each item summarised in our own words from its source". VER bump `lic3`.
+Curve check: no chart images are embedded anywhere in the neonatal layer. Growth z values are
+computed by our own engine (`zVals`/`postnatal` in `neo-growth.js`) from the published numeric
+z tables in growth-preterm.json, and every sex/measure table block carries its `table_src`
+citation; bilirubin thresholds are drawn as our own SVG in `neo-bili.js` from the numeric
+AAP/NICE curve data in bili.json, with `srcLine` citations on screen. Guard:
 `scripts/neo/licneo-numbers.mjs --check` against `test/neo-licence-baseline.json` (hash of every
 numeric leaf per file) plus `test/neo-licence.test.mjs` (baseline, citations, high-alert flags).
 Review status stays `ai_drafted` in every file, per owner decision. Withdrawn content still renders

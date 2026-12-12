@@ -41,13 +41,12 @@ test("every file cites each source by name, year (accessed) and URL", () => {
   }
 });
 
-test("phases 2 and 3 files: every quoted object carries own-words text, never the quote verbatim", () => {
-  const phase2 = ["dose-bands-ai.json", "dose-bands-other.json", "prep.json", "infusions.json", "fluids.json", "tdm.json", "paed-register.json"];
-  // Phase 3 (2026-12-12 session 3): scores, ref-values, milestones, reflexes, procedures, age, bili.
-  // growth-preterm.json stays excluded until phase 4; monograph-neonatal.json has no quote fields.
-  const phase3 = ["scores.json", "ref-values.json", "milestones.json", "reflexes.json", "procedures.json", "age.json", "bili.json"];
+test("every quoted object in every file carries own-words text, never the quote verbatim", () => {
+  // Phases 2 and 3 (2026-12-12 sessions 2 and 3) covered all files except growth-preterm;
+  // phase 4 (session 4) added growth-preterm, so this now loops over every data file
+  // (monograph-neonatal.json has no quote fields and simply checks zero).
   let checked = 0;
-  for (const f of phase2.concat(phase3)) {
+  for (const f of files) {
     const stack = [load(f)];
     while (stack.length) {
       const n = stack.pop();
@@ -62,15 +61,40 @@ test("phases 2 and 3 files: every quoted object carries own-words text, never th
       Object.values(n).forEach((v) => stack.push(v));
     }
   }
-  assert.ok(checked > 1200, "expected phases 2 and 3 quoted objects to be checked, got " + checked);
+  assert.ok(checked > 1200, "expected phases 2 to 4 quoted objects to be checked, got " + checked);
 });
 
-test("the app never displays a source quote (hub source line and paediatric dose block)", () => {
+test("the app never displays a source quote (hub source line, paediatric dose block, growth reflex parts)", () => {
   const hub = readFileSync(new URL("../neo-hub.js", import.meta.url), "utf8");
   const dose = readFileSync(new URL("../neo-dose.js", import.meta.url), "utf8");
+  const growth = readFileSync(new URL("../neo-growth.js", import.meta.url), "utf8");
   assert.ok(!hub.includes("item.quote"), "neo-hub srcLine must not print item.quote");
   assert.ok(!dose.includes("p.quote"), "neo-dose must not print the paediatric register quote");
+  assert.ok(!growth.includes("x.quote"), "neo-growth reflex part() must not fall back to the source quote");
+  assert.ok(growth.includes("being prepared"), "neo-growth must say plainly when an own-words summary is pending");
   assert.ok(hub.includes("being prepared"), "neo-hub must say plainly when an own-words summary is pending");
+});
+
+test("growth and bilirubin curves are drawn by our own code from numeric values, with no copied chart images (phase 4)", () => {
+  const growth = readFileSync(new URL("../neo-growth.js", import.meta.url), "utf8");
+  const bili = readFileSync(new URL("../neo-bili.js", import.meta.url), "utf8");
+  for (const [name, src] of [["neo-growth.js", growth], ["neo-bili.js", bili]]) {
+    assert.ok(!/<img[\s>]/i.test(src), name + " must not embed a chart image");
+    assert.ok(!/\.(png|jpe?g|gif|webp)["']/i.test(src), name + " must not reference a chart image file");
+  }
+  assert.ok(bili.includes("<svg"), "neo-bili must draw its threshold curves with its own SVG code");
+  assert.ok(growth.includes("zVals") && growth.includes("postnatal"), "neo-growth must read the published numeric tables in its own engine");
+  // The published numeric values themselves stay in the data files, each block naming its source table.
+  const gp = load("growth-preterm.json");
+  assert.ok((gp.charts || []).length >= 3, "growth-preterm: INTERGROWTH charts on file");
+  for (const c of gp.charts) {
+    const blocks = Object.values(c.sexes || {}).flatMap((s) => Object.values(s || {}));
+    assert.ok(blocks.length, "growth-preterm " + c.id + ": no sex and measure blocks");
+    for (const b of blocks) {
+      assert.ok(b.table_src, "growth-preterm " + c.id + ": table block missing its source table citation");
+      assert.ok(Array.isArray(b.table) && b.table.length, "growth-preterm " + c.id + ": table block has no numeric values");
+    }
+  }
 });
 
 test("gentamicin, vancomycin, amikacin and phenobarbital are high-alert (audit 02)", () => {
