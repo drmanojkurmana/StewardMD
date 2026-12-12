@@ -17,18 +17,21 @@ Official Indian public-data layer added **alongside** the existing `drugs` table
 
 ## Key Files
 - **Schema migration:** `worker/migrations/0001_public_drug_data.sql` (`drug_nppa_ceiling`, `drug_cdsco_approval`, `norm_key` indexes).
-- **Normalizer & exact matcher:** `worker/src/public-drug-match.js` (`normalizeGeneric`, `normalizeStrength`, `normalizeDosageForm`, `buildNormParts`, `matchNppaCeiling`, `matchCdscoApproval`).
-- **Worker API:** `worker/src/index.js` (`lookupPublicDrugMeta`, `GET /composition?name=...&form=...`, `CACHE_VERSION = "11"`): attaches `ceilingPrice: { price, unit, soNo, date, source }` and `cdsco: { approved, year, source }` on exact normalized match.
+- **Normalizer & exact matcher:** `worker/src/public-drug-match.js` (`normalizeGeneric`, `normalizeStrength`, `normalizeDosageForm`, `buildNormParts`, `matchNppaCeiling`, `matchNppaCeilings`, `matchCdscoApproval`, `candidateFormsFromBrandRows`).
+- **Worker API:** `worker/src/index.js` (`lookupPublicDrugMeta`, `GET /composition?name=...&form=...`, `CACHE_VERSION = "12"`): attaches `ceilingPrice: { price, unit, soNo, date, source }` (or a per-form **list** `[{ form, price, ... }]` when several derived forms match) and `cdsco: { approved, year, source }` on exact normalized match.
 - **Fetch + parse + seed scripts (`tools/public-drug-data/`):**
   - `fetch_nppa.mjs` + `parse_nppa.mjs` — live IPDMS Compendium (`nppaipdms.gov.in`, linked from `nppa.gov.in`) + NPPA PDF text extract parser.
   - `fetch_cdsco.mjs` + `parse_cdsco.mjs` — CDSCO New Drugs & FDC PDF index + `pypdf` layout extraction.
-  - `load_d1.mjs` — deduplicates, builds idempotent SQL batches (`out/seed_public_drug_data.sql`), supports `--apply-local` and `--apply-remote`.
+  - `load_d1.mjs` — deduplicates (same generic+strength+form+unit+`so_number` stored once, first wins), builds idempotent SQL batches (`out/seed_public_drug_data.sql`), supports `--apply-local` and `--apply-remote`.
+  - `dedupe_nppa_ceiling.sql` — one-off remote dedupe of the live table (lead runs it; sessions must not).
   - `fixtures/*` — saved real NPPA HTML/PDF and CDSCO PDF text extracts for deterministic parser tests.
-- **Client UI:** `api.js` (`nppaCeilingHTML`, `renderDetail`, `.db-nppa` CSS), `index.html` (`api.js?v=...-nppa1`), `sw.js` (`CACHE` `-nppa1`).
+- **Client UI:** `api.js` (`nppaCeilingHTML`, `renderDetail`, `.db-nppa` CSS), `index.html` (`api.js?v=...-nppalist1`), `sw.js` (`CACHE` `-nppalist1`).
 
 ## Exact Matching Rules
 - Matching requires an exact match on **all three** normalized parts: `norm_generic`, `norm_strength`, and `norm_form` (including release-form distinction such as `tablet` vs `tablet sr` / `tablet er` / `tablet dr`).
-- Near-misses (e.g., `650mg` vs `500mg`, `Tablet SR` vs `Tablet`, missing strength, or ambiguous multiple dosage forms under one `drugs.composition` string without `?form=`) are strictly refused (`null`) — never guessed.
+- A composition request has no form, so the worker derives the form(s) from that composition's own `drugs` brands (`form` column, `pack` fallback when form is empty) and matches **per form**. One matched form returns the single-object `ceilingPrice`; several matched forms return a list with one labelled entry per form. An explicit `?form=` restricts matching to that form. CDSCO keeps its single-form contract (explicit form, or a composition whose brands use exactly one form).
+- Near-misses (e.g., `650mg` vs `500mg`, `Tablet SR` vs `Tablet`, missing strength) are strictly refused (`null`) — never guessed across strengths or forms. Forms are only ever taken from the composition's actual brands.
+- Loader dedupe: the same (generic, strength, form, unit, `so_number`) is stored once (first occurrence wins). Live-table cleanup is `tools/public-drug-data/dedupe_nppa_ceiling.sql` (lead-run, remote).
 - See [[MaiK Proof]] Phase 4: MaiK Proof Phase 4 can use NPPA `ceilingPrice` (not scraped brand MRPs).
 
 ## How to Test

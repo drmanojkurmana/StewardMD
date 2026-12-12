@@ -2374,8 +2374,8 @@ window.openExternal = function (u) {
      rxchoice-ui.js needs MEDAPI (api.js, loaded earlier) for the Drug Database. Defer keeps them in
      document order. With smd_rxchoice off all three are inert and the pad renders no button. -->
 <script src="/rxchoice-flags.js?v=rxc3" defer></script>
-<script src="/rxchoice-core.js?v=rxc3" defer></script>
-<script src="/rxchoice-ui.js?v=rxc5-fr1" defer></script>
+<script src="/rxchoice-core.js?v=rxc4-p1rx1" defer></script>
+<script src="/rxchoice-ui.js?v=rxc6-p1rx1" defer></script>
 <!-- On-demand loader for the heavy vendor bundles (html2canvas, jsPDF). It defines
      window.smdLazy, which prescription.js needs to export a prescription as JPEG or PDF.
      It was NEVER referenced here, so smdLazy was undefined: prescription.js fell back to a
@@ -2386,7 +2386,7 @@ window.openExternal = function (u) {
      retinoscope): iso-figures.js is the small runtime; each figure (iso-fig-<id>.js, built by tools/iso/build.mjs with
      the MIT Anatomy kit) and iso-figures.css load only when a module shows one. Kill switch: smd_iso = "0" or ?iso=0. -->
 <script src="/iso-figures.js?v=iso3" defer></script>
-<script src="/prescription.js?v=gold982-brandsearch-dict1-ui1-rxscan1-why1-pdfqr1-always1-qrfix1-mask1-rxc4-rxmobile1-rxfull1-rxcde1-fr1-exp1-trainee1-cel1-pf1-ddisync1-ns2-h2cfast1-rpdf1-wa1" defer></script>
+<script src="/prescription.js?v=gold982-brandsearch-dict1-ui1-rxscan1-why1-pdfqr1-always1-qrfix1-mask1-rxc4-rxmobile1-rxfull1-rxcde1-fr1-exp1-trainee1-cel1-pf1-ddisync1-ns2-h2cfast1-rpdf1-wa1-p1rx1" defer></script>
 <script src="/ku.js?v=gold434-thread-authwatch1-ns2" defer></script>
 <!-- Learning-streak active-time engine, achievement share card, and the Clinical Progress
      dashboard (levels / quests / badges / stats / timeline). Load after ku.js + account.js. -->
@@ -2450,7 +2450,7 @@ window.openExternal = function (u) {
 <script src="/fig-guide.js?v=fig18" defer></script>
 <script src="/fig-viewer.js?v=fig18" defer></script>
 <script src="/ilearn.js?v=il1-md1" defer></script>
-<script src="/api.js?v=ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1" defer></script>
+<script src="/api.js?v=ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1-nppalist1" defer></script>
 <!-- Offline drug database (native + Pro only; no-op on web). Loads after api.js so it can
      route MEDAPI drug searches to the local SQLite copy when offline. -->
 <script src="/fflate.min.js" defer></script>
@@ -2473,7 +2473,7 @@ window.openExternal = function (u) {
 <link rel="stylesheet" href="/image-viewer.css?v=iv6">
 <link rel="stylesheet" href="/kb-protocols.css?v=kbp6-hyb1">
 <link rel="stylesheet" href="/specialty-kits.css?v=kits6-a11y1">
-<link rel="stylesheet" href="/clinical-docs.css?v=docs5-pf2-col1">
+<link rel="stylesheet" href="/clinical-docs.css?v=docs5-pf2-col1-req1">
 <script src="/icu-monitor-parser.js?v=hardlocal3" defer></script>
 <script src="/phi-india.js?v=phiindia4" defer></script>
 <script src="/kb-search.js?v=kbs1-refrank1-fu2" defer></script>
@@ -2504,7 +2504,7 @@ window.openExternal = function (u) {
 <script src="/mail.js?v=mailpro2" defer></script>
 <!-- Colleagues (wave 2): referrals, handovers, case rooms, the hospital's version of a kit, kit history.
      Flag smd_kits_share (default ON, ?share=0 turns it off); server kill switch KITS_SHARE_ON=0. -->
-<script src="/kits-share.js?v=share4-col1-digest1-wa1" defer></script>
+<script src="/kits-share.js?v=share4-col1-digest1-wa1-req1-blk1" defer></script>
 <!-- Specialty kits (26 kits in 7 groups, from O&G and Paediatrics to Forensic medicine):
      OPD EMR Specialty tab + Home tile. Flag smd_specialty_kits (default ON, ?kits=0 hides both). The
      specialty-kits.js ?v= token is kept in step with the kit + WHO growth data hashes by
@@ -2828,7 +2828,7 @@ window.openExternal = function (u) {
      upgraded to acoustic energy/pitch clustering when the capture layer supplies per-segment
      features (it does not yet). Pure/inert until a consumer calls label(). -->
 <script src="/scribe-speaker.js?v=gold1" defer></script>
-<script src="/maik-reasoning.js?v=hardlocal3-fu1" defer></script>
+<script src="/maik-reasoning.js?v=scribequota1" defer></script>
 <script src="/maik-pathways.js?v=maik1" defer></script>
 <script src="/maik-ask.js?v=mkfast2-mixlang1" defer></script>
 <script src="/voice-scribe-ground.js?v=gold1" defer></script>

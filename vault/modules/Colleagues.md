@@ -17,7 +17,7 @@ module (`kits-share.js`, `window.SMD_SHARE`, sheet `#smdShare` z 12045) and one 
 | B7 hospital version | Inside any kit: "Colleagues and your hospital" shows each hospital's version (notes, contacts, local test names, order sets that queue). The hospital owner, an `admin` or `pg_hod` member (and verified) edits and publishes. Versions are immutable. | `kx_unit`, `kx_unit_ver` |
 | E3/E4 history | OPD kit: "Save this visit to the patient's kit history", "Previous visits" (O&G: "Antenatal card"): a table by visit. | `kx_hist`, per doctor, 40 visits, 400 days |
 | F1 sync | Review Desk: "Send to StewardMD". Owner downloads `GET /api/kits/reviews/all` and runs `scripts/apply-reviews.mjs` on it as is. | `kx_reviews` |
-| Contacts | Colleagues > Contacts: saved colleagues, each with Refer a patient, Hand over, Ask about a case. Filled in automatically by every referral, handover and case-room invite (both directions), or added by ID/email or the invite link. Compose and case rooms offer contacts as chips, so no ID is typed twice. | `kx_contacts/<uid>__<cid>`, cid = SHA-256("kx-contact", me, them)[:24], never the colleague's uid |
+| Contacts | Colleagues > Contacts: saved colleagues, each with Refer a patient, Hand over, Ask about a case. Filled in automatically by every referral, handover and case-room invite (both directions), or added by ID/email or the invite link as a request the other doctor accepts first (see the 2026-12-12 fix below). Compose and case rooms offer contacts as chips, so no ID is typed twice. | `kx_contacts/<uid>__<cid>`, cid = SHA-256("kx-contact", me, them)[:24], never the colleague's uid |
 
 
 **Colleagues sheet (2026-10-28 redesign):** ID card (Copy icon, Invite on WhatsApp, Share), three quick actions
@@ -36,9 +36,9 @@ Link (host-wide filter) opens the app; `native-bridge.js routeColleagueAdd` call
 which shows "Add SMD-XXXXXX to your contacts?". `stewardmd://add/SMD-XXXXXX` does the same (iOS scheme in
 Info.plist; Android scheme filter added 2026-10-28, needs a native rebuild). Without the app:
 `functions/add/[id].js`, a script-free noindex page with the ID, App Store and Play links; allowlisted in
-`_middleware.js`. Adding a contact needs only sign-in (no patient data moves); the colleague gets a fixed-text
-push "A colleague added you on StewardMD." Sending still needs both verified. Rate limit 30 adds an hour,
-counted before the lookup.
+`_middleware.js`. Adding a contact is a request since the 2026-12-12 fix below: both doctors must be
+registration-verified, no push fires and neither side lists the other until the request is accepted.
+Rate limit 30 adds an hour, counted before the lookup.
 
 Home tile "Colleagues" (`act:"kxinbox"`, defOn false) appears only when the flag is on. Push taps with
 `data.type === "kits"` open the item (`native-push.js`).
@@ -46,6 +46,27 @@ Home tile "Colleagues" (`act:"kxinbox"`, defOn false) appears only when the flag
 **Addressing a colleague:** by StewardMD ID (`SMD-XXXXXX`) or by the email they sign in with. Most doctors
 have no StewardMD ID until something mints one (ICU groups, ID onboarding), so the Colleagues sheet calls
 `SMD_STEWARD_ID.ensure()` and shows "Your StewardMD ID" with a Copy button; email works meanwhile.
+
+## Verified-only contact requests, Block and Report (2026-12-12, audit 07-research-social P0, ships ON)
+- **Lookup and add need a verified doctor.** `contactAdd` refuses an unverified caller (`verify_required`)
+  and an unverified target (`recipient_not_verified`), rate-limited before the directory lookup. An add is a
+  pending request (`pending_out` / `pending_in`): hidden from `contactList` on both sides, no push until the
+  asked doctor accepts (`contact/accept`; `contact/decline` deletes both docs). Adding back a doctor who
+  already asked accepts their request. Referral, handover and case-room links stay accepted at once (their
+  own consent) and still need both sides verified.
+- **No registration number leaves the server for colleagues.** `contactAdd`, `contactList`, `contactRequests`,
+  `contactBlocks` and `msgList` return name, specialty and a verified flag only; new contact and message docs
+  store no registration number, and the sheet shows no Reg. No. anywhere. Owner-only `reviewsAll` still carries
+  the reviewer's own registration number (intentional, for the review-desk sync).
+- **Block** (`kx_blocks/<blocker>__<hash>`, the blocked doctor's uid and contact id in the doc, never returned):
+  `contact/block` deletes both contact docs (accepted or pending), then requests, messages, case invites/posts,
+  lists and pushes stop both ways (`contactBlocks` lists the caller's own blocks newest first, by contact id,
+  name, specialty and verified flag, so Unblock works after a reload). `contact/unblock` deletes the block doc
+  only: the contact is not restored and a fresh request is needed.
+- **Report** (`kx_reports`): a verified caller with a reason (required, capped at 500 chars) stores reporter and
+  reported names and specialty for owner review, with no registration number stored or returned. The owner
+  reads them at `GET /api/kits/reports/all` (owner-gated in `functions/api/kits/[[path]].js`) and in the admin
+  console's "Colleague reports" pane (`admin/index.html`, pane `colreports`). Reporting does not block.
 
 ## Rules (enforced on the server)
 - Identity is the verified Firebase ID token only (`verifiedClaimsFor`); a bare Cf-Access email header
@@ -86,8 +107,12 @@ roles, immutable versions, per-doctor history, review export shape, router gate)
 `test/run-kits-share-ui.mjs` (full app in Chrome at 390px against a local server running the REAL
 handlers; two doctors: hospital version, order set, history, referral, accept, handover read-back, case
 room, publish v2, review sync, contacts: refer from a contact, add by ID, invite link, case room from chips,
-unread counts, Home badge, empty states, flag off). Run it with `CHROME=/opt/pw-browsers/chromium` in a cloud
-container. Shared fixture: `test/helpers/kits-share-world.mjs`.
+unread counts, Home badge, empty states, flag off, plus the 2026-12-12 flow: request sent then accepted,
+report stored with no registration number, block then close and reopen (Blocked section still offers Unblock
+from `contact/blocks`), unblock with no contact restored, fresh request declined). Run it with
+`CHROME=/opt/pw-browsers/chromium` in a cloud container. Shared fixture: `test/helpers/kits-share-world.mjs`.
+The admin reports pane is covered by `test/run-admin-dashboard-ui.mjs` (stubbed `/api/kits/reports/all`,
+names rendered as safe text) and the owner gate plus report storage by `test/kits-share.test.mjs`.
 
 ## Not built / known limits
 - `sendNativeToAll({uid})` scans all native tokens per send (as FollowCare does); fine at beta volume.
