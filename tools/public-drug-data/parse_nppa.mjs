@@ -124,6 +124,13 @@ export function parsePriceAndUnit(raw) {
     let unit = m[2].replace(/\)\(\s*pack\s*$/i, ")").trim();
     // Clean trailing "( Pack" artifact from IPDMS
     unit = unit.replace(/\(\s*pack$/i, "").trim();
+    // Clean unmatched trailing ")" artifacts from IPDMS double-closing parens (e.g. "1 Capsule)")
+    const opens = (unit.match(/\(/g) || []).length;
+    let closes = (unit.match(/\)/g) || []).length;
+    while (closes > opens && unit.endsWith(")")) {
+      unit = unit.slice(0, -1).trim();
+      closes--;
+    }
     return { ceiling_price: Number.isFinite(price) ? price : null, unit };
   }
   const numOnly = s.match(/([0-9]+(?:\.[0-9]+)?)/);

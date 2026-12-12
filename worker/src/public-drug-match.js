@@ -25,6 +25,7 @@ const SPELLING_SYNONYMS = {
   "clavulanate potassium": "clavulanic acid",
   "potassium clavulanate": "clavulanic acid",
   "furosemide": "frusemide",
+  "formoteral": "formoterol",
   "glyceryl trinitrate": "nitroglycerin",
   "guaiphenesin": "guaifenesin",
   "levalbuterol": "levosalbutamol",
@@ -35,6 +36,7 @@ const SPELLING_SYNONYMS = {
   "oestradiol": "estradiol",
   "rifampin": "rifampicin",
   "salbutamol": "albuterol",
+  "tazobactum": "tazobactam",
   "sulphamethoxazole": "sulfamethoxazole",
   "sulphasalazine": "sulfasalazine",
   "sulphadoxine": "sulfadoxine",
@@ -105,6 +107,8 @@ export function normalizeSingleStrength(raw) {
   let s = String(raw == null ? "" : raw).toLowerCase();
   s = s.replace(/\(\s*[a-d]\s*\)/gi, " ");
   s = s.replace(/\b(?:w\/v|w\/w|v\/v|elemental\s+iron|eq\.?\s+to[^+]*)\b/gi, " ");
+  // Strip numeric thousands-grouping commas (e.g. "1,000mg", "15,000 IU")
+  s = s.replace(/(\d),(?=\d{3}\b)/g, "$1");
   s = s.replace(/\s+/g, " ").trim();
   if (!s || s === "--") return "";
 
@@ -118,8 +122,9 @@ export function normalizeSingleStrength(raw) {
   // Handle % symbol where \b after % doesn't match
   s = s.replace(/(\d+(?:\.\d+)?)\s*%/g, (_, num) => `${fmtNum(parseFloat(num))}%`);
 
-  // Normalize slash spacing ("250mg / 5ml" -> "250mg/5ml") and remove stray spaces around units
+  // Normalize slash spacing ("250mg / 5ml" -> "250mg/5ml") and canonicalize "/1ml" -> "/ml"
   s = s.replace(/\s*\/\s*/g, "/").replace(/\s+/g, " ").trim();
+  s = s.replace(/\/1(ml|mg|iu|meq|mmol)\b/g, "/$1");
   // Strip trailing/leading punctuation
   s = s.replace(/^[.,;:]+|[.,;:]+$/g, "").trim();
   return s;
@@ -156,14 +161,22 @@ const FORM_CANON = {
   "tablet xr": "extended release tablet",
   "extended release tablet": "extended release tablet",
   "extended release tablets": "extended release tablet",
+  "xl tablet": "extended release tablet",
+  "tablet xl": "extended release tablet",
   "sr tablet": "sustained release tablet",
   "tablet sr": "sustained release tablet",
   "sustained release tablet": "sustained release tablet",
   "sustained release tablets": "sustained release tablet",
   "prolonged release tablet": "sustained release tablet",
+  "pr tablet": "sustained release tablet",
+  "tablet pr": "sustained release tablet",
   "cr tablet": "controlled release tablet",
   "tablet cr": "controlled release tablet",
   "controlled release tablet": "controlled release tablet",
+  "dr tablet": "delayed release tablet",
+  "tablet dr": "delayed release tablet",
+  "delayed release tablet": "delayed release tablet",
+  "delayed release tablets": "delayed release tablet",
   "mr tablet": "modified release tablet",
   "tablet mr": "modified release tablet",
   "modified release tablet": "modified release tablet",
@@ -173,7 +186,10 @@ const FORM_CANON = {
   "sublingual tablet": "sublingual tablet",
   "sublingual tablets": "sublingual tablet",
   "effervescent tablet": "effervescent tablet",
+  "ec tablet": "enteric coated tablet",
+  "tablet ec": "enteric coated tablet",
   "enteric coated tablet": "enteric coated tablet",
+  "enteric coated tablets": "enteric coated tablet",
   "effervescent/ dispersible/ enteric coated tablet": "effervescent/dispersible/enteric coated tablet",
   "effervescent/dispersible/enteric coated tablet": "effervescent/dispersible/enteric coated tablet",
   "cap": "capsule",
@@ -187,6 +203,12 @@ const FORM_CANON = {
   "sr capsule": "sustained release capsule",
   "capsule sr": "sustained release capsule",
   "sustained release capsule": "sustained release capsule",
+  "pr capsule": "sustained release capsule",
+  "capsule pr": "sustained release capsule",
+  "dr capsule": "delayed release capsule",
+  "capsule dr": "delayed release capsule",
+  "delayed release capsule": "delayed release capsule",
+  "delayed release capsules": "delayed release capsule",
   "modified release capsule": "modified release capsule",
   "inj": "injection",
   "injection": "injection",
@@ -253,6 +275,26 @@ export function normalizeDosageForm(raw) {
   return FORM_CANON[s] || s;
 }
 
+function expandSlashComboStrength(sRaw, expectedCount) {
+  if (!sRaw || sRaw.includes("+") || expectedCount <= 1) return null;
+  const segs = sRaw.split(/\s*\/\s*/).map((x) => x.trim()).filter(Boolean);
+  if (segs.length !== expectedCount) return null;
+  const tailM = segs[segs.length - 1].match(/^(\d+(?:\.\d+)?)\s*(mcg|ug|\u00b5g|mg|gm|g|iu|units?|meq|mmol|%)\s*$/i);
+  if (!tailM) return null;
+  const sharedUnit = tailM[2];
+  const expanded = [];
+  for (const seg of segs) {
+    if (/^\d+(?:\.\d+)?$/.test(seg)) {
+      expanded.push(`${seg} ${sharedUnit}`);
+    } else if (/^\d+(?:\.\d+)?\s*(?:mcg|ug|\u00b5g|mg|gm|g|iu|units?|meq|mmol|%)\s*$/i.test(seg)) {
+      expanded.push(seg);
+    } else {
+      return null;
+    }
+  }
+  return expanded.map(normalizeSingleStrength).filter(Boolean);
+}
+
 /**
  * Build canonical matching key: `norm_generic|norm_strength|norm_form`.
  * When `genericParts` and `strengthParts` have matching counts in a multi-ingredient drug,
@@ -262,9 +304,13 @@ export function normalizeDosageForm(raw) {
 export function buildNormParts({ generic, strength, form }) {
   const gParts = splitGenericParts(generic);
   const sRaw = String(strength == null ? "" : strength).trim();
-  const sParts = (sRaw && sRaw !== "--")
+  let sParts = (sRaw && sRaw !== "--")
     ? sRaw.split(/\s*\+\s*/).map(normalizeSingleStrength).filter(Boolean)
     : [];
+  if (gParts.length > 1 && sParts.length === 1) {
+    const expanded = expandSlashComboStrength(sRaw, gParts.length);
+    if (expanded && expanded.length === gParts.length) sParts = expanded;
+  }
   const normForm = normalizeDosageForm(form);
 
   let normGeneric = "";
@@ -335,7 +381,7 @@ export function parseStewardComposition(composition, form = "") {
  * Never guesses on bare compositions or mismatched strengths/forms.
  */
 export function matchNppaCeiling(query, candidates) {
-  const q = query.normKey ? query : parseStewardComposition(query.composition, query.form);
+  const q = query && query.normKey ? query : parseStewardComposition(query && query.composition, query && query.form);
   if (!q.normGeneric || !q.normStrength || !q.normForm) return null;
   for (const row of candidates || []) {
     if (!row || !row.norm_generic || !row.norm_strength || !row.norm_form) continue;
@@ -347,27 +393,16 @@ export function matchNppaCeiling(query, candidates) {
 }
 
 /**
- * Exact CDSCO approval match:
- *   - If query specifies strength & form AND candidate specifies strength & form: all three must match exactly.
- *   - If query is composition-only (no strength/form in composition name): matches ONLY when candidate
- *     has the exact same normalized generic set (never partial/prefix/subset).
+ * Exact CDSCO approval match: requires exact match on non-empty generic, strength, AND form.
+ * Never guesses on missing strength/form or mismatched strengths/salts/forms.
  */
 export function matchCdscoApproval(query, candidates) {
-  const q = query.normKey ? query : parseStewardComposition(query.composition, query.form);
-  if (!q.normGeneric) return null;
-
-  const hasFullQuery = Boolean(q.normStrength && q.normForm);
-  if (hasFullQuery) {
-    for (const row of candidates || []) {
-      if (row.norm_generic === q.normGeneric && row.norm_strength === q.normStrength && row.norm_form === q.normForm) {
-        return row;
-      }
-    }
-  }
-  // Exact generic match only when query has no strength+form (e.g., "/composition?name=Amoxycillin")
-  if (!hasFullQuery) {
-    for (const row of candidates || []) {
-      if (row.norm_generic === q.normGeneric) return row;
+  const q = query && query.normKey ? query : parseStewardComposition(query && query.composition, query && query.form);
+  if (!q.normGeneric || !q.normStrength || !q.normForm) return null;
+  for (const row of candidates || []) {
+    if (!row || !row.norm_generic || !row.norm_strength || !row.norm_form) continue;
+    if (row.norm_generic === q.normGeneric && row.norm_strength === q.normStrength && row.norm_form === q.normForm) {
+      return row;
     }
   }
   return null;
