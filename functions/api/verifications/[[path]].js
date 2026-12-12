@@ -249,11 +249,11 @@ export async function onRequest(context) {
     if (method === "GET") {
       const rec = (await store.get(doctorKey(uid), "json")) || {};
       const who = escHtml(rec.email || uid);
-      const regShown = escHtml(reg || rec.regNo || rec.extractedRegNo || "");
+      const regRaw = reg || rec.regNo || rec.extractedRegNo || "";
       const roleShown = escHtml(rec.role || "doctor");
       const until = escHtml(new Date(Number(exp)).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }));
       const verb = doWhat === "approve"
-        ? "Approve this account" + (regShown ? " for registration " + regShown : "")
+        ? "Approve this account" + (regRaw ? " for registration " + regRaw : "")
         : "Block this account until the doctor uploads a valid certificate again";
       const hidden = [["uid", uid], ["do", doWhat], ["reg", reg], ["exp", exp], ["sig", sig]]
         .map(([k, v]) => `<input type="hidden" name="${k}" value="${escHtml(v)}">`).join("");

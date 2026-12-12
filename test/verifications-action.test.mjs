@@ -188,6 +188,7 @@ test("confirm page escapes every interpolated value", async () => {
   assert.ok(!r.text.includes(evilReg), "raw reg value leaked into the page");
   assert.match(r.text, /&lt;script&gt;/);
   assert.match(r.text, /&lt;svg/);
+  assert.ok(!r.text.includes("&amp;lt;"), "reg number must be escaped once, not double-escaped, in the visible sentence");
 });
 
 test("result page escapes stored values", async () => {
