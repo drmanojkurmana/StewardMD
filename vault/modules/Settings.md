@@ -75,3 +75,40 @@ Closing the sheet by any route (Back, edge drag, a Done or save inside) is caugh
 and un-pushes the sheet after the animation. Overlays that are not the sheet (Apple Watch, Mail, Clinic) are raised above
 Settings and Settings steps under them; a poll restores it when they close. Gotcha: rows inside the pushed sheet are forced to
 `opacity:1` because page-level fade-ins let Settings show through. Test: `test/run-settings-push-ui.mjs`.
+
+## Accessibility P1: zoom, 44px targets, switch names (2026-12-12, audit 08-platform)
+
+Ships ON (owner-approved audit fix; no flag). `index.html` viewport no longer locks zoom
+(`maximum-scale` / `user-scalable` removed, `width=device-width, viewport-fit=cover` kept) and the
+document-level `gesturestart/gesturechange/gestureend` preventDefault guard is gone, so pinch zoom
+works everywhere. Canvas surfaces with their own gestures (Study notebook, ECG/KardiQ, 3D atlas)
+keep local `touch-action` handling and are unaffected.
+
+Hit areas: shared sub-44px controls keep their visual size and gain an invisible `::before` hit area
+in `redesign-system.css` (the 2026-10-12 pattern): header icon buttons (`#themeToggle`,
+`.smd-search-btn`, `.sb-menu-btn`, `.my-cases-btn`, `.dx-launch`, `.session-signout`, Home
+`.hrf-head .rds-icon-btn` incl. the inline menu button whose `content:none!important` strip was
+removed, `.rnav-avatar`), sidebar controls (`.sb-x`, `.smd-sba-btn`, `.sb-foot a`), and pill
+switches (`.sbr-sw`, `.smd-nav-sw`, `.hv-tg`, `.bc-sw`, `.mc-switch`, `#cblRoot .cbl-switch`).
+`today-history.css` adds a 44px `::before` hit area to `.hrf-date[data-th]` and raises `.th-today`
+and `.th-src` to 44px. `settings-ui.css` aligns `.sbr-sw:before` to `inset: -11px -3px` (48x50),
+raises `.sbr-xa-btn` to 44px, and adds `min-width: 44px` to `.settings-done`. `sidebar-redesign.js`
+sets `min-height: 44px` on `.sbr-row` and `.sbr-xa-btn`. `maik-atmosphere.css` adds a 44px
+`::before` hit area on `.mk-atmo-pre-btn`, sizes `.mk-atmo-cpick` to 44x44 (`padding: 11px` keeps
+the 22px swatch), and raises `.mk-atmo-ctxt` to 44px tall / 16px font (grid `auto-fit` prevents
+clipping). `.app-footer-link` is 44px tall (index base rule + `abx-redesign.css`), 40px buttons in
+`redesign-system.css` (`.mlr-*`, `.mc-back`, `.mc-cat`, `.rc-x/.rc-clr`) are 44px, and shared
+kit controls in `specialty-kits.css` (`.kit-link`, `.kit-inp` at 16px, `.kit-check`, `.kit-add`,
+`.kit-clear`, `.kit-seg`) are 44px.
+
+Names and state: all three Display sheet switches (`#hvAuto`, `#hvHaptics`, `#hvSounds`) render
+with `role="switch"`, `aria-checked` and `aria-label`, and `refreshD()` in `home.js` syncs all
+three (the sounds switch was missing from the sync loop). All Settings and Experimental `.sbr-sw`
+switches carry `role="switch"`, `aria-checked` and `aria-label`. The shake-to-report switch in
+`bug-report.js` renders and updates `aria-checked`. `.session-signout` gained `aria-label`.
+Not changed: `homeFitD()` Home sizing stays as the owner set it on 2026-11-11 (see above).
+
+Test: `node --test --experimental-test-module-mocks --experimental-sqlite test/a11y-zoom.test.mjs`
+(8 pass). Rendered scan: `STRICT=1 node test/run-a11y-zoom-ui.mjs` (390px light + dark: Home,
+Sidebar, Settings, Display sheet incl. expanded Aurora controls, Experimental, and Documents
+module list + form; 0 sub-44px targets and 0 unlabelled controls).

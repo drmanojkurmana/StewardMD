@@ -709,7 +709,7 @@
       "</div>" +
       '<div class="hs-sec">Your conversations</div>' + convs +
       '<div class="bc-tg"><div>Shake to report<small>Shake your phone on any screen to report a problem</small></div>' +
-        '<button type="button" class="bc-sw' + (shakeOk ? " on" : "") + '" id="bcShake" role="switch" aria-label="Shake to report"><span></span></button></div>' +
+        '<button type="button" class="bc-sw' + (shakeOk ? " on" : "") + '" id="bcShake" role="switch" aria-checked="' + !!shakeOk + '" aria-label="Shake to report"><span></span></button></div>' +
       '<p class="hs-note">Solved conversations are kept for 30 days, then deleted.</p>');
     Array.prototype.forEach.call(el.querySelectorAll("[data-new]"), function (b) {
       b.onclick = function () {
@@ -721,8 +721,8 @@
     });
     el.querySelector("#bcShake").onclick = function () {
       var b = this;
-      if (b.classList.contains("on")) { lsSet(SHAKE_KEY, "0"); b.classList.remove("on"); return; }
-      enableShake().then(function (ok) { b.classList.toggle("on", ok); if (!ok) toast("Motion access was not allowed. Turn it on in Settings, then try again."); });
+      if (b.classList.contains("on")) { lsSet(SHAKE_KEY, "0"); b.classList.remove("on"); b.setAttribute("aria-checked", "false"); return; }
+      enableShake().then(function (ok) { b.classList.toggle("on", ok); b.setAttribute("aria-checked", String(ok)); if (!ok) toast("Motion access was not allowed. Turn it on in Settings, then try again."); });
     };
     Array.prototype.forEach.call(el.querySelectorAll("[data-bc]"), function (r) { r.onclick = function () { openThread(r.getAttribute("data-bc")); }; });
   }
