@@ -73,9 +73,31 @@ test("nppaCeilingHTML handles missing optional fields and refuses empty/invalid 
   assert.ok(!/<img/.test(xss), "escapes HTML in unit");
 });
 
+test("nppaCeilingHTML renders a per-form list when several forms match", () => {
+  const MEDDB = loadMedDb();
+  const fn = MEDDB._clinical.nppaCeilingHTML;
+
+  const html = fn([
+    { form: "capsule", price: 1.25, unit: "1 Capsule", soNo: "1575(E)", date: "2026-03-25" },
+    { form: "tablet", price: 0.99, unit: "1 Tablet", soNo: "1575(E)", date: "2026-03-25" },
+    { form: "syrup", price: "" },
+  ]);
+  assert.match(html, /NPPA ceiling price:/);
+  assert.match(html, /Capsule:/);
+  assert.match(html, /₹1\.25/);
+  assert.match(html, /\(1 Capsule\)/);
+  assert.match(html, /Tablet:/);
+  assert.match(html, /₹0\.99/);
+  assert.ok(!/Syrup/.test(html), "invalid entries are skipped");
+  assert.ok(!/[—–]/.test(html), "must contain no em-dash or en-dash");
+
+  assert.equal(fn([]), "");
+  assert.equal(fn([{ price: "not-a-number" }]), "");
+});
+
 test("api.js remains valid ES5 in our added NPPA ceiling helper and index.html/sw.js cache tokens are bumped", () => {
   const idxHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const swJs = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
-  assert.match(idxHtml, /\/api\.js\?v=[^"']*-nppa1/);
-  assert.match(swJs, /var CACHE = "[^"]*-nppa1[-"]/);
+  assert.match(idxHtml, /\/api\.js\?v=[^"']*-nppalist1/);
+  assert.match(swJs, /var CACHE = "[^"]*-nppalist1[^"]*"/);
 });

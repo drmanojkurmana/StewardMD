@@ -2373,7 +2373,7 @@ window.openExternal = function (u) {
      retinoscope): iso-figures.js is the small runtime; each figure (iso-fig-<id>.js, built by tools/iso/build.mjs with
      the MIT Anatomy kit) and iso-figures.css load only when a module shows one. Kill switch: smd_iso = "0" or ?iso=0. -->
 <script src="/iso-figures.js?v=iso3" defer></script>
-<script>/* smd_lazy_boot: Rx, RxChoice & WhatsApp Share scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("rx",["/rx-brand-match.js?v=rxb1","/rxchoice-flags.js?v=rxc3","/rxchoice-core.js?v=rxc3","/rxchoice-ui.js?v=rxc5-fr1-lb2","/washare-flags.js?v=wa1-on1","/washare-core.js?v=wa1","/washare.js?v=wa2","/prescription.js?v=gold982-brandsearch-dict1-ui1-rxscan1-why1-pdfqr1-always1-qrfix1-mask1-rxc4-rxmobile1-rxfull1-rxcde1-fr1-exp1-trainee1-cel1-pf1-ddisync1-ns2-h2cfast1-rpdf1-wa1-lb2"],{deps:["drugs_ddi"]});</script>
+<script>/* smd_lazy_boot: Rx, RxChoice & WhatsApp Share scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("rx",["/rx-brand-match.js?v=rxb1","/rxchoice-flags.js?v=rxc3","/rxchoice-core.js?v=rxc4-p1rx1","/rxchoice-ui.js?v=rxc6-p1rx1-lb2","/washare-flags.js?v=wa1-on1","/washare-core.js?v=wa1","/washare.js?v=wa2","/prescription.js?v=gold982-brandsearch-dict1-ui1-rxscan1-why1-pdfqr1-always1-qrfix1-mask1-rxc4-rxmobile1-rxfull1-rxcde1-fr1-exp1-trainee1-cel1-pf1-ddisync1-ns2-h2cfast1-rpdf1-wa1-p1rx1-lb2"],{deps:["drugs_ddi"]});</script>
 <script src="/ku.js?v=gold434-thread-authwatch1-ns2" defer></script>
 <!-- Learning-streak active-time engine, achievement share card, and the Clinical Progress
      dashboard (levels / quests / badges / stats / timeline). Load after ku.js + account.js. -->
@@ -2425,7 +2425,7 @@ window.openExternal = function (u) {
      JPEG quality is only a bytes lever. pdfParts() reads a PDF's text layer instead of OCR-ing a rasterised
      page, which is both far cheaper and more accurate on numbers. Loads BEFORE the modules that use it. -->
 <script defer src="/img-compress.js?v=imgc1-fu36"></script>
-<script src="/api.js?v=ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1-lb2" defer></script>
+<script src="/api.js?v=ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1-nppalist1-lb2" defer></script>
 <!-- Offline drug database (native + Pro only; no-op on web). Loads after api.js so it can
      route MEDAPI drug searches to the local SQLite copy when offline. -->
 <script src="/fflate.min.js" defer></script>
@@ -2448,7 +2448,7 @@ window.openExternal = function (u) {
 <link rel="stylesheet" href="/image-viewer.css?v=iv6">
 <link rel="stylesheet" href="/kb-protocols.css?v=kbp6-hyb1">
 <link rel="stylesheet" href="/specialty-kits.css?v=kits6-a11y1">
-<link rel="stylesheet" href="/clinical-docs.css?v=docs5-pf2-col1">
+<link rel="stylesheet" href="/clinical-docs.css?v=docs5-pf2-col1-req1">
 <script src="/icu-monitor-parser.js?v=hardlocal3" defer></script>
 <script src="/phi-india.js?v=phiindia4" defer></script>
 <script src="/kb-search.js?v=kbs1-refrank1-fu2" defer></script>
@@ -2477,7 +2477,7 @@ window.openExternal = function (u) {
 <script>/* smd_lazy_boot: Owner Mail */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("mail",["/mail.js?v=mailpro2"]);</script>
 <!-- Colleagues (wave 2): referrals, handovers, case rooms, the hospital's version of a kit, kit history.
      Flag smd_kits_share (default ON, ?share=0 turns it off); server kill switch KITS_SHARE_ON=0. -->
-<script>/* smd_lazy_boot: Colleagues */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("kits_share",["/kits-share.js?v=share4-col1-digest1-wa1"],{deps:["specialty_kits","rx"]});</script>
+<script>/* smd_lazy_boot: Colleagues */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("kits_share",["/kits-share.js?v=share4-col1-digest1-wa1-req1-blk1"],{deps:["specialty_kits","rx"]});</script>
 <!-- Specialty kits (26 kits in 7 groups, from O&G and Paediatrics to Forensic medicine):
      OPD EMR Specialty tab + Home tile. Flag smd_specialty_kits (default ON, ?kits=0 hides both). The
      specialty-kits.js ?v= token is kept in step with the kit + WHO growth data hashes by
@@ -2652,8 +2652,8 @@ window.openExternal = function (u) {
      (default ON; ?haptics=0 disables). Loads after native-bridge so Capacitor.Plugins exists. -->
 <script src="/power-state.js?v=pwr2-text1" defer></script>
 <script src="/haptics.js?v=gold348-hap3-and1-cele1-follow1-rmd1" defer></script>
-<script src="/antibiogram-flags.js?v=abgf3" defer></script>
-<script>/* smd_lazy_boot: Antibiogram UI */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("antibiogram",["/antibiogram-v2.js?v=abgv20-pro1-qa2-undo1-ipad3-ob2v1","/antibiogram.js?v=gold992-rotate-fix-nobooks1-abg6-pro1-red1-ipad2-fu1-ds5"]);</script>
+<script src="/antibiogram-flags.js?v=abgf3-bc1" defer></script>
+<script>/* smd_lazy_boot: Antibiogram UI */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("antibiogram",["/antibiogram-v2.js?v=abgv20-pro1-qa2-undo1-ipad3-ob2v1","/bug-compass-safety.js?v=bc1","/bug-compass-engine.js?v=bc1","/bug-compass-art.js?v=bc1","/bug-compass-ui.js?v=bc1","/antibiogram.js?v=gold992-rotate-fix-nobooks1-abg6-pro1-red1-ipad2-fu1-ds5-bc1"]);</script>
 <script src="/ref-ui.js?v=r2a" defer></script>
 <script>/* smd_lazy_boot: Govt Schemes */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("govschemes",["/govschemes.js?v=gs4-catsearch-ipad1-r2a"]);</script>
 <script>/* smd_lazy_boot: ICD Search */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("icd",["/icd.js?v=hardlocal3-us1-conv5-ipad1-r2a"]);</script>
@@ -2765,7 +2765,7 @@ window.openExternal = function (u) {
 <script>/* smd_lazy_boot: Voice & Scribe scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s,o){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("voice",["/voice.js?v=hardlocal3-uigroups1-scribe18-sttfb2-ondev4-nodash1-nogem1-ipad1","/assessment-schema.js?v=gold1","/voice-vitals.js?v=gold2","/voice-emr-map.js?v=gold1","/voice-ambient.js?v=gold1723-mix-pauseflush1-scribe18-rgate1","/voice-diarize.js?v=gold1","/scribe-speaker.js?v=gold1","/voice-scribe-ground.js?v=gold1","/scribe-drugfix.js?v=gold1","/scribe-rx.js?v=gold1","/scribe-icdsug.js?v=gold1-nerdx1","/scribe-safety.js?v=gold1","/scribe-templates.js?v=gold1-kits2"],{deps:["drugs_ddi"]});</script>
 <!-- First-run resource download (bug SMD-DVVJVN): asks once on native to fetch the voice model and the MaiK pack suited to the phone. Flag smd_first_resources. -->
 <script src="/first-resources.js?v=frs2-calm" defer></script>
-<script src="/maik-reasoning.js?v=hardlocal3-fu1" defer></script>
+<script src="/maik-reasoning.js?v=scribequota1" defer></script>
 <script src="/maik-pathways.js?v=maik1" defer></script>
 <script src="/maik-ask.js?v=mkfast2-mixlang1" defer></script>
 <script src="/recent.js?v=gold983-pm1-wiz2" defer></script>

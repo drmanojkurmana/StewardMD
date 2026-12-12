@@ -51,6 +51,12 @@ Whisper only; consultation audio never leaves the phone.
   The same engine inside the ward round note (`ward.js`) and a discharge summary section
   (`discharge.js`). Accept-per-note, append-only, never overwrites.
 - Server: `SCRIBE_MODEL`, `SCRIBE_CAPS` (Pro-only + time caps), `SCRIBE_SEC_DAY` / `SCRIBE_SEC_WEEK`.
+- Server quota (2026-12-12, audit 01-ai P0, ships ON): Scribe refines (`opd-scribe`/`assessment`/
+  `translate`) and MaiK Ask turns (`maik-ask-next`/`maik-ask-extract`) draw on their own daily
+  counter (`u.scribe`, `_usage.js` type `"scribe"`, env `SCRIBE_DAILY` default 60 for Pro/verified,
+  `SCRIBE_DAILY_OTHER` default 15 otherwise, enforced only under `MAIK_ENFORCE_CAPS=1` like every
+  per-user cap). OCR/image extraction stays on `ocrDaily` (10). Routing: `isScribeDailyKind` in
+  `functions/_ai_usage.js`. Tests: `test/scribe-daily-quota.test.mjs`.
 
 ## Key files
 - `opd-emr.js` — Scribe UI (`oe-vc-*`), `startVoice`/`stopVoice`, `doRefine` (LLM pass), `_applyRefine`
