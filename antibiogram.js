@@ -751,6 +751,7 @@
 
     h += '<div class="abg-dossier-actions">' +
       '<button class="abg-dossier-btn-isolate" data-act="isolate-drug-from-modal" data-drug-idx="' + di + '">Show on the grid</button>' +
+      ((window.BC_UI && window.BC_UI.on()) ? '<button class="abg-dossier-btn-done" data-act="bc-add-cart" data-agent="' + esc(d.agent) + '">Add to BugCompass cart</button>' : '') +
     '</div>';
 
     h += '</div></div>';
@@ -903,6 +904,7 @@
 
     h += '<div class="abg-dossier-actions">' +
       '<button class="abg-dossier-btn-isolate" data-act="isolate-from-dossier" data-org-id="' + esc(orgId) + '">Show on the grid</button>' +
+      ((window.BC_UI && window.BC_UI.on()) ? '<button class="abg-dossier-btn-isolate" data-act="bc-add-wanted" data-org-id="' + esc(orgId) + '">Add to Most Wanted</button>' : '') +
       '<button class="abg-dossier-btn-done" data-act="dismiss-dossier">Done</button>' +
     '</div>';
 
@@ -1071,6 +1073,7 @@
       '</div>' +
       '<div class="abg-tabs" role="tablist">' +
         '<button class="abg-tab on" data-tab="coverage" role="tab">' + (pro() && v2() ? "Spectrum" : "Antibiotic coverage") + '</button>' +
+        ((window.BC_UI && window.BC_UI.on()) ? '<button class="abg-tab" data-tab="compass" role="tab">BugCompass</button>' : '') +
         (v2() ? window.ABG_V2.tabs().map(function (t) { return '<button class="abg-tab" data-tab="' + t[0] + '" role="tab">' + t[1] + '</button>'; }).join("") :
           '<button class="abg-tab" data-tab="resistance" role="tab">Resistance rates</button>') +
       '</div>' +
@@ -1088,17 +1091,22 @@
     return { root: root, render: render, toast: toast,
       setTab: function (t) { tab = t; render(); },
       openDrug: function (name) { showDrugModal(name); },
-      openOrg: function (name) { showOrgDossierByName(name); } };
+      openOrg: function (name) { showOrgDossierByName(name); },
+      openOrgId: function (id) { showOrgDossier(id); } };
   }
 
   /* ───────────────────────────  RENDER  ─────────────────────────── */
   function render() {
+    var compassOn = !!(window.BC_UI && window.BC_UI.on());
+    if (tab === "compass" && !compassOn) tab = "coverage";
     var shownTab = (tab === "sources" && !root.querySelector('.abg-tab[data-tab="sources"]')) ? "resistance" : tab;
     [].forEach.call(root.querySelectorAll(".abg-tab"), function (b) { var on = b.getAttribute("data-tab") === shownTab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
     var body = root.querySelector("#abgBody"), keep = body.scrollTop;
-    if (tab !== "coverage" && v2()) body.innerHTML = window.ABG_V2.render(tab, function () { if (root && tab !== "coverage") render(); });
+    if (tab === "compass" && compassOn) body.innerHTML = window.BC_UI.render(v2api());
+    else if (tab !== "coverage" && v2()) body.innerHTML = window.ABG_V2.render(tab, function () { if (root && tab !== "coverage" && tab !== "compass") render(); });
     else body.innerHTML = tab === "coverage" ? coverageView() : resistanceView();
     body.scrollTop = (tab === lastTab) ? keep : 0; lastTab = tab;
+    if (tab === "compass" && compassOn && window.BC_UI.mounted) window.BC_UI.mounted(body, v2api());
   }
 
   /* Coverage grid + interactive summary + search & category filters */
@@ -1406,6 +1414,7 @@
   /* ───────────────────────────  EVENTS  ─────────────────────────── */
   function bind() {
     root.addEventListener("click", function (e) {
+      if (tab === "compass" && window.BC_UI && window.BC_UI.on() && window.BC_UI.click(e, v2api())) return;
       if (v2() && window.ABG_V2.click(e, v2api())) return;
       // 0. Backdrop click dismiss for all modal sheets
       if (e.target && e.target.classList && e.target.classList.contains("abg-modal-sheet")) {
@@ -1558,6 +1567,26 @@
           if (sumEl) sumEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
           return;
         }
+        if (act === "bc-add-cart") {
+          var bcAgent = btn.getAttribute("data-agent");
+          hideDrugModal();
+          if (bcAgent && window.BC_UI && window.BC_UI.on()) {
+            window.BC_UI.addToCart(bcAgent, v2api());
+            tab = "compass";
+            render();
+          }
+          return;
+        }
+        if (act === "bc-add-wanted") {
+          var bcOrg = btn.getAttribute("data-org-id");
+          hideOrgDossier();
+          if (bcOrg && window.BC_UI && window.BC_UI.on()) {
+            window.BC_UI.addToWanted(bcOrg, v2api());
+            tab = "compass";
+            render();
+          }
+          return;
+        }
       }
 
       // 2. Tab switching
@@ -1617,6 +1646,7 @@
     });
 
     root.addEventListener("input", function (e) {
+      if (tab === "compass" && window.BC_UI && window.BC_UI.on() && window.BC_UI.input && window.BC_UI.input(e, v2api())) return;
       if (v2() && window.ABG_V2.input(e, v2api())) return;
       if (e.target && e.target.id === "abgSearch") {
         filterQuery = e.target.value;
@@ -1625,6 +1655,7 @@
     });
 
     root.addEventListener("change", function (e) {
+      if (tab === "compass" && window.BC_UI && window.BC_UI.on() && window.BC_UI.change(e, v2api())) return;
       if (v2() && window.ABG_V2.change(e, v2api())) return;
       if (e.target && e.target.id === "abgSrc") {
         if (window.HOSPITAL && window.HOSPITAL.setProfile) window.HOSPITAL.setProfile(e.target.value);
@@ -2090,9 +2121,9 @@
          tile. In the redesign the tabs are one segmented control: only the selected segment is raised. */
       "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-tab:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}",
       "html[data-appearance] html #abgOverlay.abg-pro.abg:not(#_) .abg-note{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}"
-    ].join("") + (window.ABG_V2 ? window.ABG_V2.css : "");
+    ].join("") + (window.ABG_V2 ? window.ABG_V2.css : "") + (window.BC_UI ? window.BC_UI.css : "");
     (document.head || document.documentElement).appendChild(s);
   }
 
-  window.ABG = { open: open, close: close, toast: toast, _data: { COVERAGE: COVERAGE, COLS: COLS } };
+  window.ABG = { open: open, close: close, toast: toast, _data: { COVERAGE: COVERAGE, COLS: COLS, GROUPS: GROUPS }, _openDrug: showDrugModal };
 })();
