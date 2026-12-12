@@ -57,11 +57,15 @@
     ],
     "references": [
       "Postgraduate Haematology",
-      "Oxford Textbook of Medicine"
+      "Oxford Textbook of Medicine",
+      "FDA approval of efanesoctocog alfa, Feb 2023",
+      "FDA approval of marstacimab for haemophilia A or B without inhibitors, Oct 2024",
+      "FDA approvals of concizumab, Dec 2024 and 2025",
+      "FDA approval of fitusiran for haemophilia A or B, Mar 2025"
     ],
     "crossLinks": [],
     "management": [
-      "Prevent bleeds with prophylactic factor VIII replacement or the subcutaneous bispecific antibody emicizumab, and treat acute bleeds with factor VIII concentrate",
+      "Prevent bleeds with prophylactic factor VIII replacement (including once-weekly efanesoctocog alfa) or the subcutaneous bispecific antibody emicizumab, and treat acute bleeds with factor VIII concentrate. Newer subcutaneous non-factor options from age 12 include marstacimab or concizumab (anti-tissue factor pathway inhibitor) and fitusiran (lowers antithrombin; boxed warning for thrombosis and gallbladder disease)",
       "Use desmopressin to raise endogenous factor VIII in mild disease, and add an antifibrinolytic such as tranexamic acid for mucosal or dental bleeding",
       "Consider adeno-associated-virus gene therapy in eligible adults to achieve durable endogenous factor VIII expression",
       "Manage inhibitors with immune tolerance induction and control bleeding with bypassing agents such as recombinant activated factor VII or activated prothrombin complex concentrate",
@@ -101,7 +105,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Prevent bleeds with prophylactic factor VIII replacement or the subcutaneous bispecific antibody emicizumab, and treat acute bleeds with factor VIII concentrate"
+          "action": "Targeted management: Prevent bleeds with prophylactic factor VIII replacement (including once-weekly efanesoctocog alfa) or the subcutaneous bispecific antibody emicizumab, and treat acute bleeds with factor VIII concentrate. Newer subcutaneous non-factor options from age 12 include marstacimab or concizumab (anti-tissue factor pathway inhibitor) and fitusiran (lowers antithrombin; boxed warning for thrombosis and gallbladder disease)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -280,7 +284,7 @@
           "parameter": "Prophylactic factor VIII replacement",
           "cells": [
             {
-              "text": "Prevents bleeds; a subcutaneous bispecific antibody is an alternative"
+              "text": "Prevents bleeds; a subcutaneous bispecific antibody, an anti-tissue factor pathway inhibitor antibody or fitusiran are alternatives"
             }
           ],
           "cite": "c1"
@@ -396,7 +400,7 @@
         {
           "id": "n7",
           "type": "action",
-          "text": "Prophylactic factor VIII replacement or subcutaneous bispecific antibody",
+          "text": "Prophylactic factor VIII replacement, subcutaneous bispecific antibody or newer non-factor agents",
           "cite": "c1"
         },
         {

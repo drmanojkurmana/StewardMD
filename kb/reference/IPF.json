@@ -73,11 +73,12 @@
     ],
     "prognosis": "IPF carries a poor prognosis with median survival historically around 3-5 years from diagnosis, though the trajectory is heterogeneous and antifibrotic therapy has modestly slowed functional decline. Acute exacerbations and progression to respiratory failure are the major causes of death, and lung transplantation remains the only intervention altering long-term survival.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Interstitial Lung Diseases / Idiopathic Pulmonary Fibrosis"
+      "Harrison's Principles of Internal Medicine, 22e — Interstitial Lung Diseases / Idiopathic Pulmonary Fibrosis",
+      "FDA approval of nerandomilast 18 mg twice daily for idiopathic pulmonary fibrosis (Oct 2025), slowing FVC decline versus placebo"
     ],
     "crossLinks": [],
     "management": [
-      "Start antifibrotic therapy — pirfenidone or nintedanib — to slow the decline in lung function",
+      "Start antifibrotic therapy with pirfenidone, nintedanib or the oral PDE4B inhibitor nerandomilast to slow the decline in lung function",
       "Provide supplemental oxygen for resting or exertional hypoxaemia and enrol the patient in pulmonary rehabilitation",
       "Manage contributing comorbidities including gastro-oesophageal reflux and pulmonary hypertension, and ensure vaccination against respiratory pathogens",
       "Palliate refractory cough and breathlessness, using opioids for dyspnoea, and integrate palliative care with advance care planning",
@@ -109,7 +110,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Start antifibrotic therapy - pirfenidone or nintedanib - to slow the decline in lung function"
+          "action": "Targeted management: Start antifibrotic therapy with pirfenidone, nintedanib or the oral PDE4B inhibitor nerandomilast to slow the decline in lung function"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -151,7 +152,7 @@
         ],
         [
           "Management Strategy",
-          "Start antifibrotic therapy - pirfenidone or nintedanib - to slow the decline in lung function",
+          "Start antifibrotic therapy with pirfenidone, nintedanib or the oral PDE4B inhibitor nerandomilast to slow the decline in lung function",
           "Core treatment modality"
         ],
         [
@@ -367,7 +368,7 @@
       ],
       "rows": [
         {
-          "parameter": "Pirfenidone or nintedanib",
+          "parameter": "Pirfenidone, nintedanib or nerandomilast",
           "cells": [
             {
               "text": "{{hy:Antifibrotic for confirmed IPF}}"
@@ -504,7 +505,7 @@
         {
           "id": "n8",
           "type": "action",
-          "text": "Start pirfenidone or nintedanib",
+          "text": "Start pirfenidone, nintedanib or nerandomilast",
           "cite": "c2"
         },
         {
