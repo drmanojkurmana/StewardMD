@@ -433,21 +433,106 @@ test("failed write leaves plaintext doc intact (both encrypted write failure and
   }
 });
 
-test("partial doc with corrupt enc never deletes plaintext fields", async () => {
+test("doc with corrupt enc is re-encrypted from plaintext (plaintext wins, old enc discarded)", async () => {
   const h = makeHarness();
   try {
     const G = h.win.SMD_ICU_GROUPS;
+    const C = h.win.SMD_ICU_CRYPTO;
     h.store.set("icuGroups/grp1/patients/ptCorrupt", {
       enc: "eg1:badciphertext",
       name: "Safe Name",
       dx: "Safe Dx",
       bed: "9",
-      state: { patient: { name: "Safe Name" } },
+      state: { patient: { name: "Safe Name", diagnosis: "Safe Dx", bed: "9" } },
     });
-    const ok = await G._migratePatientDoc(h.win.SMD_DB, "grp1", "ptCorrupt", h.store.get("icuGroups/grp1/patients/ptCorrupt")).catch(() => false);
-    assert.equal(ok, false);
-    assert.equal(h.ops.length, 0, "no delete write when enc cannot decrypt");
-    assert.equal(h.store.get("icuGroups/grp1/patients/ptCorrupt").name, "Safe Name");
+    const ok = await G._migratePatientDoc(h.win.SMD_DB, "grp1", "ptCorrupt", h.store.get("icuGroups/grp1/patients/ptCorrupt"));
+    assert.equal(ok, true, "migration succeeds by encrypting from plaintext");
+    assert.equal(h.ops.length, 2, "enc write first, then plaintext delete");
+    assert.ok(C.isCipher(h.ops[0].data.enc), "first write writes fresh enc from plaintext");
+    const stored = h.store.get("icuGroups/grp1/patients/ptCorrupt");
+    assert.ok(C.isCipher(stored.enc), "stored enc replaced with a valid ciphertext");
+    assert.equal("name" in stored, false, "plaintext removed only after confirmed enc write");
+    const round = await C.decObj("grp1", stored.enc);
+    assert.equal(round.name, "Safe Name");
+    assert.equal(round.dx, "Safe Dx");
+    assert.equal(round.bed, "9");
+  } finally {
+    h.restore();
+  }
+});
+
+test("stale enc + newer plaintext: display shows plaintext before migration, migration stores newer plaintext in enc", async () => {
+  const h = makeHarness();
+  try {
+    const G = h.win.SMD_ICU_GROUPS;
+    const C = h.win.SMD_ICU_CRYPTO;
+    const oldState = { patient: { name: "Old Name", diagnosis: "Old Dx", bed: "1" }, vitals: [{ hr: 70 }] };
+    const staleEnc = await C.encObj("grp1", { name: "Old Name", dx: "Old Dx", bed: "1", state: oldState });
+    const newState = { patient: { name: "New Name", diagnosis: "New Dx", bed: "5" }, vitals: [{ hr: 110 }] };
+    const mixed = {
+      enc: staleEnc,
+      name: "New Name",
+      dx: "New Dx",
+      bed: "5",
+      severity: "critical",
+      savedAt: 1700000200000,
+      state: newState,
+    };
+    h.store.set("icuGroups/grp1/patients/ptStale", clone(mixed));
+
+    // Display before migration: newest plaintext wins over stale enc.
+    const shown = await G._mapPatientDocDec("ptStale", clone(mixed), "grp1");
+    assert.equal(shown.name, "New Name", "display shows newer plaintext name, not stale enc");
+    assert.equal(shown.dx, "New Dx");
+    assert.equal(shown.bed, "5");
+    assert.deepEqual(shown.state, newState);
+    assert.equal(shown.locked, undefined, "plaintext beside enc is shown, not locked");
+
+    // Migration: encrypt FROM plaintext, write enc first, then strip plaintext.
+    const ok = await G._migratePatientDoc(h.win.SMD_DB, "grp1", "ptStale", clone(mixed));
+    assert.equal(ok, true);
+    assert.equal(h.ops.length, 2, "enc write first, then plaintext delete");
+    assert.ok(C.isCipher(h.ops[0].data.enc), "first write writes enc");
+    assert.equal(h.ops[0].merge, true);
+    assert.equal("name" in h.ops[0].data, false, "first write does not delete plaintext yet");
+    assert.equal(h.ops[1].data.name, DELETE_SENTINEL, "second write deletes plaintext");
+
+    const stored = h.store.get("icuGroups/grp1/patients/ptStale");
+    assert.ok(C.isCipher(stored.enc), "stored doc has enc");
+    assert.equal("name" in stored, false, "plaintext name removed");
+    assert.equal("dx" in stored, false, "plaintext dx removed");
+    assert.equal("bed" in stored, false, "plaintext bed removed");
+    assert.equal("state" in stored, false, "plaintext state removed");
+    assert.equal(stored.severity, "critical", "operational fields preserved");
+
+    const pii = await C.decObj("grp1", stored.enc);
+    assert.equal(pii.name, "New Name", "stored enc decrypts to the NEWER plaintext, not stale enc");
+    assert.equal(pii.dx, "New Dx");
+    assert.equal(pii.bed, "5");
+    assert.deepEqual(pii.state, newState);
+
+    const readBack = await G._mapPatientDocDec("ptStale", stored, "grp1");
+    assert.equal(readBack.name, "New Name");
+    assert.equal(readBack.dx, "New Dx");
+    assert.deepEqual(readBack.state, newState);
+  } finally {
+    h.restore();
+  }
+});
+
+test("upsertPatient on new client never sends plaintext PHI values in its write", async () => {
+  const h = makeHarness();
+  try {
+    const G = h.win.SMD_ICU_GROUPS;
+    await G.upsertPatient("grp1", "ptUpsert", { patient: { name: "Pat Secret", diagnosis: "Secret Dx", bed: "8" }, vitals: [] }, "Admitted");
+    assert.equal(h.ops.length, 1, "single upsert write");
+    const sent = h.ops[0].data;
+    assert.ok(h.win.SMD_ICU_CRYPTO.isCipher(sent.enc), "write carries enc ciphertext");
+    assert.equal(sent.name, DELETE_SENTINEL, "plaintext name replaced by delete sentinel");
+    assert.equal(sent.dx, DELETE_SENTINEL, "plaintext dx replaced by delete sentinel");
+    assert.equal(sent.bed, DELETE_SENTINEL, "plaintext bed replaced by delete sentinel");
+    assert.equal(sent.state, DELETE_SENTINEL, "plaintext state replaced by delete sentinel");
+    assert.equal(JSON.stringify(sent).includes("Pat Secret"), false, "no plaintext PHI value in the write");
   } finally {
     h.restore();
   }

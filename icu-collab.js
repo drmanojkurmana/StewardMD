@@ -333,6 +333,10 @@
   function mapPatientDocDec(id, data, gid) {
     data = data || {};
     if (!data.enc) return Promise.resolve(mapPatientDoc(id, data));
+    // Both .enc and plaintext present: plaintext is newest. New clients never write
+    // plaintext, so plaintext beside .enc came from an older-bundle device that saved
+    // a newer edit over a stale .enc. Show the plaintext, never the stale ciphertext.
+    if (hasPlaintextPhi(data)) return Promise.resolve(mapPatientDoc(id, data));
     if (!window.SMD_ICU_CRYPTO) return Promise.resolve(lockedPatientDoc(id, data));
     return window.SMD_ICU_CRYPTO.decObj(gid, data.enc).then(function (pii) {
       pii = pii || {};
@@ -941,33 +945,26 @@
     var del = { name: FV.delete(), dx: FV.delete(), bed: FV.delete(), state: FV.delete() };
     return track(ptRef(db, gid, pid).set(del, { merge: true })).then(function () { return true; });
   }
-  // Safe in-place migration: write `.enc` with merge:true and wait for confirmation BEFORE
-  // removing plaintext PHI fields (name/dx/bed/state). Never touches expiresAt (preserves DPDP TTL).
+  // Safe in-place migration: whenever plaintext PHI is present, encrypt FROM the plaintext
+  // and write `.enc` with merge:true, waiting for confirmation BEFORE removing plaintext
+  // fields (name/dx/bed/state). Never touches expiresAt (preserves DPDP TTL). Plaintext
+  // beside an existing .enc is treated as newer (an older-bundle device saved over a stale
+  // .enc), so it is re-encrypted and becomes the stored .enc; the old .enc is never verified
+  // and trusted instead.
   function migratePatientDoc(db, gid, pid, data) {
     if (!db || !gid || !pid || !data || !icuEncOn()) return Promise.resolve(false);
-    var needEnc = !data.enc;
-    var needStrip = hasPlaintextPhi(data);
-    if (!needEnc && !needStrip) return Promise.resolve(false);
+    if (!hasPlaintextPhi(data)) return Promise.resolve(false);
     var key = gid + "/" + pid;
     if (_migrating[key]) return _migrating[key];
     var seq0 = _ptWriteSeq[key] || 0;
-    var p;
-    if (needEnc) {
-      var payload = plaintextPayload(data);
-      p = window.SMD_ICU_CRYPTO.encObj(gid, payload).then(function (blob) {
-        if ((_ptWriteSeq[key] || 0) !== seq0) return false;
-        return track(ptRef(db, gid, pid).set({ enc: blob }, { merge: true })).then(function () {
-          if (!needStrip || (_ptWriteSeq[key] || 0) !== seq0) return true;
-          return deletePlaintextFields(db, gid, pid);
-        });
-      });
-    } else {
-      // Partial migration recovery: verify .enc decrypts before stripping lingering plaintext.
-      p = window.SMD_ICU_CRYPTO.decObj(gid, data.enc).then(function () {
-        if ((_ptWriteSeq[key] || 0) !== seq0) return false;
+    var payload = plaintextPayload(data);
+    var p = window.SMD_ICU_CRYPTO.encObj(gid, payload).then(function (blob) {
+      if ((_ptWriteSeq[key] || 0) !== seq0) return false;
+      return track(ptRef(db, gid, pid).set({ enc: blob }, { merge: true })).then(function () {
+        if ((_ptWriteSeq[key] || 0) !== seq0) return true;
         return deletePlaintextFields(db, gid, pid);
       });
-    }
+    });
     var clear = function () { if (_migrating[key] === p) delete _migrating[key]; };
     p.then(clear, clear);
     _migrating[key] = p;
