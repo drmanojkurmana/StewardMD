@@ -787,3 +787,197 @@ test("GET /tenants lists the caller's tenants without a tenant chosen; unauthent
   const r2 = await onRequest(get("/api/connect/agent/tenants", env));
   assert.equal(r2.status, 401);
 });
+
+// --- /run/:deploymentId/* SSRF, allow-list, stored-recipe preference, and header-only token ---
+
+function makeRunKv() {
+  const m = new Map();
+  return {
+    store: m,
+    async get(k, type) {
+      const v = m.get(k);
+      return v === undefined ? null : (type === "json" ? JSON.parse(v) : v);
+    },
+    async put(k, v) { m.set(k, v); },
+    async delete(k) { m.delete(k); },
+  };
+}
+
+function makeMockEmrFetch() {
+  const seen = [];
+  const res = (status, body, headers = {}) => ({
+    status,
+    headers: {
+      get: (k) => headers[String(k).toLowerCase()] || null,
+      getSetCookie: () => headers["set-cookie"] || [],
+    },
+    text: async () => body,
+  });
+  const fetchImpl = async (url, opts = {}) => {
+    const u = new URL(url);
+    seen.push({ url, method: opts.method || "GET", headers: opts.headers || {} });
+    if (u.pathname === "/login") {
+      return res(200, JSON.stringify({ param1: 200 }), { "set-cookie": ["EMRSESS=ok1; Path=/"] });
+    }
+    if (u.pathname === "/stored-login") {
+      return res(200, JSON.stringify({ param1: 200 }), { "set-cookie": ["EMRSESS=stored1; Path=/"] });
+    }
+    if (u.pathname === "/Doctor/Home/GetIPWL") {
+      return res(200, JSON.stringify([{ patientId: "P1", name: "PATIENT ONE" }]));
+    }
+    return res(404, "");
+  };
+  return { fetchImpl, seen };
+}
+
+test("POST /run/:deploymentId/login rejects private IP, http, metadata, host placeholder, and off-allow-list URLs (400)", async () => {
+  const { env, doc1 } = await setupTestEnv();
+  const { fetchImpl, seen } = makeMockEmrFetch();
+  const runEnv = Object.assign({}, env, { GHIS_KV: makeRunKv(), fetch: fetchImpl });
+
+  const badRecipes = [
+    // http origin
+    { origin: "http://emr1.example.org", steps: [{ method: "POST", url: "https://emr1.example.org/login", body: "u={{userId}}" }] },
+    // http step url under allowed origin
+    { origin: "https://emr1.example.org", steps: [{ method: "POST", url: "http://emr1.example.org/login", body: "u={{userId}}" }] },
+    // private / loopback / metadata IPs and localhost
+    { origin: "https://127.0.0.1", steps: [{ method: "GET", url: "https://127.0.0.1/login" }] },
+    { origin: "https://emr1.example.org", steps: [{ method: "GET", url: "https://127.0.0.1/admin" }] },
+    { origin: "https://emr1.example.org", steps: [{ method: "GET", url: "https://169.254.169.254/latest/meta-data/" }] },
+    { origin: "https://emr1.example.org", steps: [{ method: "GET", url: "https://10.0.0.1/internal" }] },
+    { origin: "https://emr1.example.org", steps: [{ method: "GET", url: "https://localhost/admin" }] },
+    { origin: "https://emr1.example.org", steps: [{ method: "GET", url: "https://[::1]/admin" }] },
+    // userinfo bypass
+    { origin: "https://emr1.example.org", steps: [{ method: "GET", url: "https://user:pass@emr1.example.org/login" }] },
+    // template placeholder in hostname
+    { origin: "https://emr1.example.org", steps: [{ method: "GET", url: "https://{{host}}/login" }] },
+    // off-allow-list public https origin (not in dep-1 origins ["https://emr1.example.org"])
+    { origin: "https://other-public.example.org", steps: [{ method: "POST", url: "https://other-public.example.org/login" }] },
+    { origin: "https://emr1.example.org", steps: [{ method: "GET", url: "https://other-public.example.org/steal" }] },
+  ];
+
+  for (const recipe of badRecipes) {
+    const res = await onRequest(post("/api/connect/agent/run/dep-1/login", {
+      tenantId: "t1",
+      userId: "doc1",
+      password: "pw",
+      recipe,
+    }, runEnv, doc1.headers));
+    assert.equal(res.status, 400, "expected 400 for " + JSON.stringify(recipe));
+    const body = await res.json();
+    assert.equal(body.error, "bad-url", "expected bad-url error for " + JSON.stringify(recipe));
+  }
+  assert.equal(seen.length, 0, "no upstream fetch may occur for any rejected URL");
+});
+
+test("POST /run/:deploymentId/login allows deployment allow-listed https origin and prefers stored recipe", async () => {
+  const { db, env, doc1, nowMs } = await setupTestEnv();
+  const { fetchImpl, seen } = makeMockEmrFetch();
+  const kv = makeRunKv();
+  const runEnv = Object.assign({}, env, { GHIS_KV: kv, fetch: fetchImpl });
+
+  // 1. Without a stored recipe, an allowed-origin recipe passes
+  const okRes = await onRequest(post("/api/connect/agent/run/dep-1/login", {
+    tenantId: "t1",
+    userId: "doc1",
+    password: "pw",
+    recipe: {
+      origin: "https://emr1.example.org",
+      steps: [{ method: "POST", url: "https://emr1.example.org/login", body: "u={{userId}}&p={{password}}", expect: { json: "param1", equals: 200 } }],
+    },
+  }, runEnv, doc1.headers));
+  assert.equal(okRes.status, 200);
+  const okBody = await okRes.json();
+  assert.equal(okBody.ok, true);
+  assert.ok(okBody.token);
+  assert.equal(seen[0].url, "https://emr1.example.org/login");
+
+  // 2. When a stored recipe exists on the active version's job, it is preferred over caller-supplied body.recipe
+  db._tables.connect_adapter_version.push({
+    id: "ver-active-1",
+    tenant_id: "t1",
+    deployment_id: "dep-1",
+    manifest_ref: "manifest:h1",
+    schema_version: 1,
+    content_hash: "h1",
+    capabilities: "[]",
+    lifecycle: "ACTIVE",
+    created_at: new Date(nowMs).toISOString(),
+    updated_at: new Date(nowMs).toISOString(),
+  });
+  db._tables.connect_deployment[0].active_version_id = "ver-active-1";
+  db._tables.connect_agent_job.push({
+    id: "job-1",
+    tenant_id: "t1",
+    session_id: "ses-1",
+    deployment_id: "dep-1",
+    actor_id: doc1.id,
+    state: "ACTIVE",
+    revision: 1,
+    candidate_version_id: "ver-active-1",
+    phone_state: JSON.stringify({
+      loginRecipe: {
+        origin: "https://emr1.example.org",
+        steps: [{ method: "POST", url: "https://emr1.example.org/stored-login", body: "u={{userId}}&p={{password}}", expect: { json: "param1", equals: 200 } }],
+      },
+    }),
+    created_at: new Date(nowMs).toISOString(),
+    updated_at: new Date(nowMs).toISOString(),
+  });
+
+  seen.length = 0;
+  const prefRes = await onRequest(post("/api/connect/agent/run/dep-1/login", {
+    tenantId: "t1",
+    userId: "doc1",
+    password: "pw",
+    recipe: {
+      origin: "https://evil.example.org",
+      steps: [{ method: "GET", url: "https://169.254.169.254/latest/meta-data/" }],
+    },
+  }, runEnv, doc1.headers));
+  assert.equal(prefRes.status, 200, "stored recipe is used instead of malicious caller recipe");
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].url, "https://emr1.example.org/stored-login");
+});
+
+test("/run/:deploymentId/* rejects query-string ?token= and accepts token via header only", async () => {
+  const { env, doc1 } = await setupTestEnv();
+  const { fetchImpl } = makeMockEmrFetch();
+  const kv = makeRunKv();
+  const runEnv = Object.assign({}, env, { GHIS_KV: kv, fetch: fetchImpl });
+
+  const loginRes = await onRequest(post("/api/connect/agent/run/dep-1/login", {
+    tenantId: "t1",
+    userId: "doc1",
+    password: "pw",
+    recipe: {
+      origin: "https://emr1.example.org",
+      steps: [{ method: "POST", url: "https://emr1.example.org/login", body: "u={{userId}}&p={{password}}", expect: { json: "param1", equals: 200 } }],
+    },
+  }, runEnv, doc1.headers));
+  const { token } = await loginRes.json();
+  assert.ok(token);
+
+  // Query-string ?token= must NOT authenticate status, data, or logout
+  const qStatus = await onRequest(get(`/api/connect/agent/run/dep-1/status?tenant=t1&token=${encodeURIComponent(token)}`, runEnv, doc1.headers));
+  assert.equal(qStatus.status, 401);
+  assert.equal((await qStatus.json()).error, "login_required");
+
+  const qData = await onRequest(get(`/api/connect/agent/run/dep-1/patients?tenant=t1&token=${encodeURIComponent(token)}`, runEnv, doc1.headers));
+  assert.equal(qData.status, 401);
+  assert.equal((await qData.json()).error, "login_required");
+
+  const qLogout = await onRequest(post(`/api/connect/agent/run/dep-1/logout?token=${encodeURIComponent(token)}`, { tenantId: "t1" }, runEnv, doc1.headers));
+  assert.equal(qLogout.status, 200);
+  assert.ok(kv.store.get("casess:" + token), "query-string token must not log out the session");
+
+  // Header-based token works via Authorization: Bearer or X-SMD-Run-Token
+  const hStatus = await onRequest(get("/api/connect/agent/run/dep-1/status?tenant=t1", runEnv, Object.assign({}, doc1.headers, { Authorization: "Bearer " + token })));
+  assert.equal(hStatus.status, 200);
+  assert.equal((await hStatus.json()).connected, true);
+
+  const xData = await onRequest(get("/api/connect/agent/run/dep-1/patients?tenant=t1", runEnv, Object.assign({}, doc1.headers, { "X-SMD-Run-Token": token })));
+  assert.equal(xData.status, 200);
+  const rows = await xData.json();
+  assert.equal(rows[0].patientId, "P1");
+});
