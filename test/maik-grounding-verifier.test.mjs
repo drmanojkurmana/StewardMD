@@ -130,7 +130,7 @@ test("answer(): a non-Lite pack with CAPS.kb is grounded, its paraphrase is kept
   assert.doesNotMatch(r.text, /Left out:/, "the verdict no longer sits inside the clinical text (owner audit 2026-09-19)");
   assert.equal(calls.generate.length, 1, "one answer, never a rewrite");
   // With an own-knowledge part the source line names only the checked part (iPhone 2026-12-02).
-  assert.match(r.text, /Source for the checked part: StewardMD Knowledge Base\.$/);
+  assert.match(r.text, /Reference for the checked part: StewardMD Knowledge Base\.$/);
   assert.doesNotMatch(r.text, /p\.\d/, "never a page number");
 });
 
@@ -156,5 +156,5 @@ test("answer(): a pack without the kb capability is not grounded at all (no retr
   const r = await L.answer({ question: "Treatment of pneumonia?" }, { pack: "maik-mxcore" }, null);
   assert.doesNotMatch(calls.generate[0].prompt, /Reference material/);
   assert.equal(r.grounded, false);
-  assert.doesNotMatch(r.text, /Source: StewardMD/);
+  assert.doesNotMatch(r.text, /Reference: StewardMD/);
 });

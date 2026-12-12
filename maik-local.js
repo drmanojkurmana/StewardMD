@@ -748,7 +748,7 @@
   var CARRY_CAP = 700;
   function carry(text, cap) {
     var lines = String(text == null ? "" : text).replace(/\[\s*\d+(?:\s*[,;&]\s*\d+)*\s*\]/g, "").split(/\n+/).map(function (s) { return s.trim(); })
-      .filter(function (s) { return s && !/^source:/i.test(s) && !/^verify against local protocol/i.test(s) && !/^left out:/i.test(s) && !/^not in the stewardmd knowledge base/i.test(s); });
+      .filter(function (s) { return s && !/^(?:source|reference):/i.test(s) && !/^verify against local protocol/i.test(s) && !/^left out:/i.test(s) && !/^not in the stewardmd knowledge base/i.test(s); });
     if (!lines.length) return "";
     var keep = [lines[0]];
     for (var i = 1; i < lines.length; i++) if (/^([-*•]|\d+[.)])\s/.test(lines[i]) || /\d/.test(lines[i])) keep.push(lines[i].replace(/^([-*•]|\d+[.)])\s+/, ""));
@@ -1845,8 +1845,8 @@
   function sourceLine(grounding) {
     var refs = [];
     ((grounding && grounding.passages) || []).forEach(function (p) { (p.ref ? p.sources || [] : []).forEach(function (x) { if (refs.indexOf(x) < 0) refs.push(x); }); });
-    return refs.length ? "Source: StewardMD adult reference ranges (" + refs.join("; ") + "). Ranges vary by laboratory; use the patient's own lab range."
-      : "Source: StewardMD Knowledge Base - based on standard medical resources.";
+    return refs.length ? "Reference: StewardMD adult reference ranges (" + refs.join("; ") + "). Ranges vary by laboratory; use the patient's own lab range."
+      : "Reference: StewardMD Knowledge Base - based on standard medical resources.";
   }
   function curatedPassages(pkg, protos, drugPs) {
     var topic = routerTopic(pkg), gs = (pkg && pkg.grounding) || [];
@@ -2290,7 +2290,7 @@
             // 2026-09-19: offline answers should read like MaiK's, not like a log).
             // With an own-knowledge part the plain source line read as if all of it was checked
             // (iPhone 2026-12-02), so name what the source covers.
-            text += "\n\n" + (g.general ? "Source for the checked part: StewardMD Knowledge Base." : sourceLine(grounding));
+            text += "\n\n" + (g.general ? "Reference for the checked part: StewardMD Knowledge Base." : sourceLine(grounding));
           }
           groundingOut = { verdict: g.verdict, stats: g.stats, claims: g.claims, removed: g.removed, citations: g.citations };
         } else if (grounding) {
@@ -3457,7 +3457,7 @@
     try { if (RAG && RAG.drugsOf) drugs = Array.from(RAG.drugsOf(t)); } catch (e) { drugs = []; }
     if (!drugs.length) { var seen = {}, m; DRUG_FALLBACK_RE.lastIndex = 0; while ((m = DRUG_FALLBACK_RE.exec(t)) !== null) { var w = m[0].toLowerCase(); if (!seen[w]) { seen[w] = 1; drugs.push(w); } } }
     return t.split("\n").map(function (line) {
-      if (/^\s*Source:/i.test(line) || /^\s*Verify against/i.test(line)) return line;
+      if (/^\s*(?:Source|Reference):/i.test(line) || /^\s*Verify against/i.test(line)) return line;
       var out = line.replace(DOSE_RE, "**$1**").replace(DURATION_RE, "**$1**");
       drugs.forEach(function (d) {
         var re = new RegExp("(^|[^\\w*])(" + d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\w*])", "gi");

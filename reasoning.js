@@ -7923,7 +7923,7 @@
       closeList(); html.push('<p class="maik-c-p">' + maikEsc(ln) + "</p>");
     });
     closeList();
-    var cites = (citations && citations.length) ? '<div class="maik-cite">Sources: ' + maikEsc(citations.join("; ")) + "</div>" : "";
+    var cites = (citations && citations.length) ? '<div class="maik-cite">References: ' + maikEsc(citations.join("; ")) + "</div>" : "";
     return '<div class="maik-c-body">' + html.join("") + cites + "</div>";
   }
   function maikCSS() {
@@ -7967,7 +7967,7 @@
       ? r.unsupported.map(function (x) { return String(x == null ? "" : x).trim(); }).filter(Boolean)
       : [];
     var fcShown = fcItems.length > 8 ? fcItems.slice(0, 8).join(", ") + " (+" + (fcItems.length - 8) + " more)" : fcItems.join(", ");
-    var fcHTML = fcShown ? '<div class="maik-verify maik-freecheck" role="note">Not found in the cited sources: ' + maikEsc(fcShown) + '. Check before use.</div>' : "";
+    var fcHTML = fcShown ? '<div class="maik-verify maik-freecheck" role="note">Not found in the cited references: ' + maikEsc(fcShown) + '. Check before use.</div>' : "";
     var tierOn = true;
     try { tierOn = localStorage.getItem("smd_maik_aitiers") !== "0"; } catch (e) {}
     var tierNote = (tierOn && r && (r.tierNote || (r.tierInfo && r.tierInfo.note))) ? String(r.tierNote || r.tierInfo.note).trim() : "";

@@ -125,7 +125,7 @@
     }
     if (!clean.length) return "";
     var shown = clean.length > 8 ? clean.slice(0, 8).join(", ") + " (+" + (clean.length - 8) + " more)" : clean.join(", ");
-    return "Not found in the cited sources: " + shown + ". Check before use.";
+    return "Not found in the cited references: " + shown + ". Check before use.";
   }
 
   // MaiK answer effort tiers (owner decision 2026-12-09, ships ON).
@@ -8803,7 +8803,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           SMD_AI.verifyGrounding(md, pkg).then(function (v) {
             if (!v || !v.checked || !v.flagged || !v.flagged.length || !think || !think.isConnected) return;
             var w = document.createElement("div"); w.className = "maik-verify";
-            w.textContent = "⚠ " + v.flagged.length + " statement" + (v.flagged.length > 1 ? "s" : "") + " not directly supported by the cited sources. Verify before acting.";
+            w.textContent = "⚠ " + v.flagged.length + " statement" + (v.flagged.length > 1 ? "s" : "") + " not directly supported by the cited references. Verify before acting.";
             think.appendChild(w); scroll();
           }).catch(function () {});
         }

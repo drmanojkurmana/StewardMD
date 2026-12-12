@@ -2406,7 +2406,7 @@
       '<p><strong>Title:</strong> ' + esc(title) + '</p>' +
       '<p><strong>Author:</strong> ' + esc(author) + '</p>' +
       '<p><strong>Licence:</strong> ' + (licUrl ? '<a href="' + esc(licUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(lic) + '</a>' : esc(lic)) + '</p>' +
-      (srcUrl ? '<p><strong>Source:</strong> <a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">View original source</a></p>' : '') +
+      (srcUrl ? '<p><strong>Reference:</strong> <a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">View original</a></p>' : '') +
       '</div>' +
       '<div class="pn-sheet-act"><button type="button" class="pn-btn pri" data-act="credit-close">Close</button></div>' +
       '</section>';
