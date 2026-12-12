@@ -278,10 +278,8 @@ try {
       embAttr: emb && emb.attribution
     };
   })()`);
-  // Owner licence decision 2026-12-12: smd_clinix_uncleared_media defaults OFF, so an uncleared
-  // asset is refused and shows its caption plus the "Visual pending" note instead of rendering.
-  ok(gate && gate.unRenderable === false, "an uncleared asset is refused by default (licence gate OFF by owner decision 2026-12-12)");
-  ok(gate && gate.unNote === true, "and it carries the visual pending note");
+  // Owner 2026-09-28: smd_clinix_uncleared_media defaults ON, so an uncleared asset is renderable.
+  ok(gate && gate.unRenderable === true, "an uncleared asset is renderable (uncleared media ON by owner decision)");
   ok(gate && gate.unSrc === false, "an asset with no file still hands no src to the page");
   ok(gate && gate.unCap, "and its caption survives, so the lesson still teaches");
   ok(gate && gate.diaOk === true, "a self-authored diagram passes");

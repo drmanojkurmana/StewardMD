@@ -201,9 +201,7 @@
         for (var k = 0; k < pool.length && out.length < n; k++) {
           var e = pool[k], qs = (e.quiz && e.quiz.questions) || e.questions, q = qs[Math.floor(Math.random() * qs.length)];
           if (!q || !q.options || q.correctIndex == null) continue;
-          var rawImg = e.ecgImage || e.ecgImageUrl || "";
-          var isLegacy = /^\/?assets\/kardiox-learn\//.test(String(rawImg));
-          out.push({ stem: q.stem, options: q.options, correctIndex: q.correctIndex, explanation: q.explanation || "", stemImg: isLegacy ? "" : rawImg, stemPending: !!(e.ecgImagePending || isLegacy), category: e.category, lessonId: e.id });
+          out.push({ stem: q.stem, options: q.options, correctIndex: q.correctIndex, explanation: q.explanation || "", stemImg: e.ecgImage || e.ecgImageUrl || "", category: e.category, lessonId: e.id });
         }
         return Promise.resolve({ questions: out, isDesign: false });
       }

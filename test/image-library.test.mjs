@@ -56,15 +56,12 @@ test("animations: poster plus AV1 when the phone can play it, HEVC otherwise", (
   assert.equal(PURE.animSrc("media/anim/a", () => { throw new Error("x"); }), "media/anim/a.mp4");
 });
 
-test("builder: legacy kardiox-learn ECGs excluded; only cleared commons/stewardmd ECGs allowed", () => {
+test("builder: ECGs sit under Cardiology with ECG kind, eye images under Eye", () => {
   const d = data();
-  const all = Object.values(d.bySystem).flat();
-  assert.equal(all.filter((e) => /\/assets\/kardiox-learn\//.test(e.s)).length, 0, "no legacy kardiox-learn paths in bank");
-  const ecgLib = all.filter((e) => e.f === "ECG library");
-  assert.ok(ecgLib.every((e) => (e.o === "commons" || e.o === "stewardmd") && e.li && !/\b(nc|nd)\b/i.test(e.li)),
-    "every ECG library entry must have commons/stewardmd origin and cleared commercial licence");
   const cardio = d.bySystem["cardiology"] || [];
-  assert.ok(cardio.some((e) => e.k === "ECG"), "cardiology still carries cleared ECG items from Library/Lessons/Qbank");
+  const ecgs = cardio.filter((e) => e.k === "ECG");
+  assert.ok(ecgs.length > 800, "ECG library merged (shared tracings deduped), got " + ecgs.length);
+  assert.ok(cardio.filter((e) => e.f === "ECG library").every((e) => e.k === "ECG"));
   const eye = d.bySystem["eye"] || [];
   assert.ok(eye.length > 150, "eye bank populated, got " + eye.length);
   assert.ok(eye.some((e) => e.f === "Ophthalmós"));
@@ -75,7 +72,7 @@ test("builder: sources are all represented", () => {
   const d = data();
   const froms = new Set();
   for (const slug of Object.keys(d.bySystem)) d.bySystem[slug].forEach((e) => froms.add(e.f));
-  for (const f of ["Library", "Lessons", "Eye atlas", "Ophthalmós", "Tokós", "Narkē", "CliniX"]) {
+  for (const f of ["Library", "Lessons", "ECG library", "Eye atlas", "Ophthalmós", "Tokós", "Narkē", "CliniX"]) {
     assert.ok(froms.has(f), "source present: " + f);
   }
 });

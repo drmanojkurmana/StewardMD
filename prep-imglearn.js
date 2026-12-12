@@ -26,12 +26,8 @@
     e = e || {};
     var tags = (e.ecgFindingTags || []).slice(0, 4).join(" · ");
     var reason = e.pearl || ((e.diagnosticCriteria || [])[0] || "");
-    var rawImg = e.ecgImage || "";
-    var isLegacy = /^\/?assets\/kardiox-learn\//.test(String(rawImg));
-    var title = String(e.title || "").replace(/^\[blog\]\s*/i, "");
-    return { id: e.id || "", img: isLegacy ? "" : rawImg, pending: !!(e.ecgImagePending || isLegacy || !rawImg),
-      credit: e.ecgImageCredit || "",
-      title: title, cat: e.category || "", finding: tags, dx: title, reason: reason, measurements: e.measurements || "" };
+    return { id: e.id || "", img: e.ecgImage || "", title: e.title || "", cat: e.category || "",
+      finding: tags, dx: e.title || "", reason: reason, measurements: e.measurements || "" };
   }
   var PURE = { ecgEntries: ecgEntries, ecgCats: ecgCats, ecgCard: ecgCard };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
@@ -86,12 +82,8 @@
 
   function cardHtml(c, esc) {
     var kx = kxOn() ? '<button type="button" class="pn-btn" data-act="il-kx" data-id="' + esc(c.id) + '">Open in KardiqX</button>' : "";
-    var src = (c.img && c.img.charAt(0) === "/" && G.SMD_API_BASE) ? (G.SMD_API_BASE + c.img) : c.img;
-    var cap = c.credit ? ("Real 12-lead ECG (" + c.credit + ")") : "Teaching ECG (KardiqX)";
-    var fig = src
-      ? '<img src="' + esc(src) + '" alt="ECG: ' + esc(c.title) + '" loading="lazy" decoding="async"><figcaption class="pn-mut"><small>' + esc(cap) + '</small></figcaption>'
-      : '<div class="pn-il-pending" role="status">ECG image being redrawn</div>';
-    return '<article class="pn-il-card"><figure class="pn-il-fig">' + fig + '</figure>' +
+    return '<article class="pn-il-card"><figure class="pn-il-fig"><img src="' + esc(c.img) + '" alt="ECG: ' + esc(c.title) + '" loading="lazy" decoding="async">' +
+      '<figcaption class="pn-mut"><small>Teaching illustration (KardiqX)</small></figcaption></figure>' +
       '<div class="pn-il-body"><h3>' + esc(c.title) + '</h3>' +
       (c.finding ? '<p class="pn-il-find">' + esc(c.finding) + '</p>' : "") +
       (c.reason ? '<p class="pn-il-why">' + esc(c.reason) + '</p>' : "") + kx + "</div></article>";
@@ -101,7 +93,7 @@
     var esc = host.esc, list = ecgEntries(), cats = ecgCats(list);
     var cards = list.filter(function (e) { return !S.cat || e.category === S.cat; }).map(ecgCard);
     host.paint(host.bar("ECG atlas", "ss-cardiology" === S.sid ? "Cardiology" : "", "back") + '<div class="pn-body pn-il">' +
-      '<p class="pn-mut pn-small">The same ' + list.length + ' ECG lessons as KardiqX Learn.</p>' +
+      '<p class="pn-mut pn-small">The same ' + list.length + ' teaching tracings as KardiqX Learn. Drawn illustrations, not patient recordings.</p>' +
       '<div class="pn-il-cats" role="group" aria-label="Filter by category">' +
       '<button type="button" class="pn-chip' + (!S.cat ? " on" : "") + '" data-act="il-cat" data-v="">All</button>' +
       cats.map(function (c) { return '<button type="button" class="pn-chip' + (S.cat === c.name ? " on" : "") + '" data-act="il-cat" data-v="' + esc(c.name) + '">' + esc(c.name) + " (" + c.n + ")</button>"; }).join("") + "</div>" +
