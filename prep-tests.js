@@ -207,7 +207,7 @@
       if (u.missing === u.items.length) { H.toast("The questions of this test did not load. Check the connection and try again."); return H.rerender(); }
       if (u.missing) H.toast(u.missing + (u.missing === 1 ? " question was" : " questions were") + " withdrawn since; " + (u.missing === 1 ? "it is" : "they are") + " left out of the marks.");
       var p = A.profile(pk.t2.exam);
-      H.run(u.items, pk.mode, pk.title, { t2: pk.t2, sections: pk.t2.sections, limit: pk.limit || 0, scheme: p ? A.scheme(p) : null, resume: { i: pk.i, ans: pk.ans, mark: pk.mark, ms: pk.ms, changed: pk.changed, conf: pk.conf, pair: pk.pair, t0: pk.t0, sc: pk.sc, phase: pk.phase } });
+      H.run(u.items, pk.mode, pk.title, { t2: pk.t2, sections: pk.t2.sections, limit: pk.limit || 0, scheme: p ? A.scheme(p) : null, shufSeed: pk.sh || null, resume: { i: pk.i, ans: pk.ans, mark: pk.mark, ms: pk.ms, changed: pk.changed, conf: pk.conf, pair: pk.pair, t0: pk.t0, sc: pk.sc, phase: pk.phase } });
     });
   }
 

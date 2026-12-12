@@ -519,7 +519,7 @@
     var rec = {
       attempt_id: x.attempt_id, idempotency_key: x.idempotency_key || undefined, exam: p.id, profile_version: p.version, blueprint_id: x.blueprint ? x.blueprint.id : undefined, blueprint_version: x.blueprint ? x.blueprint.version : undefined,
       test_type: x.test_type, started_at: new Date(x.started).toISOString(), finished_at: x.finished ? new Date(x.finished).toISOString() : null, state: x.state || "submitted",
-      items: x.items.map(function (it, i) { var a = x.ans[i], o = { item_id: String(it.id), chosen: a >= 0 ? a : null, correct: a >= 0 ? a === it.a : null, ms: Math.round((x.ms && x.ms[i]) || 0), marked: !!(x.mark && x.mark[i]), changed: (x.changed && x.changed[i]) || 0, section: secOf[i] || null }, c = cleanConf(x.conf && x.conf[i]), n = (it.o && it.o.length) || 4, pr = c === "confused" ? cleanPair(x.pair && x.pair[i], n) : null; if (c) o.conf = c; if (pr) o.pair = pr; return o; }),
+      items: x.items.map(function (it, i) { var a = x.ans[i], sa = a >= 0 && it._shuf && it._shuf[a] != null ? it._shuf[a] : a, o = { item_id: String(it.id), chosen: a >= 0 ? sa : null, correct: a >= 0 ? a === it.a : null, ms: Math.round((x.ms && x.ms[i]) || 0), marked: !!(x.mark && x.mark[i]), changed: (x.changed && x.changed[i]) || 0, section: secOf[i] || null }, c = cleanConf(x.conf && x.conf[i]), n = (it.o && it.o.length) || 4, pr = c === "confused" ? cleanPair(x.pair && x.pair[i], n) : null; if (pr && it._shuf) pr = pr.map(function (v) { return it._shuf[v] != null ? it._shuf[v] : v; }); if (c) o.conf = c; if (pr) o.pair = pr; return o; }),
       score: { raw: sc.raw, max: sc.max, correct: sc.correct, incorrect: sc.incorrect, unanswered: sc.unanswered, accuracy: sc.accuracy, avg_ms: sc.avg_ms, scheme: sc.scheme },
       by_section: sc.by_section, by_subject: sc.by_subject, by_topic: sc.by_topic, by_difficulty: sc.by_difficulty,
       distribution: x.asm ? { planned: x.asm.planned, actual: x.asm.actual, deviations: x.asm.deviations.slice() } : { planned: {}, actual: {}, deviations: [] },
@@ -600,7 +600,7 @@
   /* ---------- in-progress session (saved to IndexedDB by prep-tests.js) ---------- */
   function sessPack(run, now) {
     return { v: 1, saved: now, t2: run.t2, title: run.title, mode: run.mode, i: run.i, ans: run.ans.slice(), mark: ext({}, run.mark || {}), ms: (run.ms || []).slice(), changed: (run.changed || []).slice(), conf: (run.conf || []).slice(), pair: (run.confPair || []).slice(),
-      q: run.items.map(function (it) { return [it._s, it._m || it.t, String(it.id)]; }), sc: run.sc ? JSON.parse(JSON.stringify(run.sc)) : null, t0: run.t0, limit: run.limit || 0, phase: run.phase || "" };
+      q: run.items.map(function (it) { return [it._s, it._m || it.t, String(it.id)]; }), sh: run.shufSeed || "", sc: run.sc ? JSON.parse(JSON.stringify(run.sc)) : null, t0: run.t0, limit: run.limit || 0, phase: run.phase || "" };
   }
   // sessUnpack(pack, lists) -> { items, missing } with lists { "subject|module": items }; a question no longer in its
   // module (withdrawn) is reported missing rather than dropped silently (its answer slot is kept).

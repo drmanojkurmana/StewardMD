@@ -546,6 +546,8 @@
       if (out && out[i]) o.push(q.length);
       var x = ans && ans[i] != null ? ans[i] : -1;
       if (x >= 0 && x === it.a) ok++;
+      // Answers are kept in stored order (unmapped from the shown order); openSet shuffles afresh and maps back.
+      if (x >= 0 && it._shuf) x = it._shuf[x] != null ? it._shuf[x] : x;
       q.push([mi[k], String(it.id)]); a.push(x);
     });
     if (!q.length) return null;
@@ -2592,7 +2594,20 @@
     opts = opts || {};
     // PrepNucleus Pro (prep-pro.js): the free tier is checked when a set starts, never mid-set. Arena runs (custom) are free.
     if (!opts.custom && G.PrepPro && !G.PrepPro.can("questions", { items: items })) { rerender(); return G.PrepPro.openLimit("questions"); }
-    st.run = { m0: opts.custom ? null : snapNow(), xp0: opts.custom || opts.norec ? null : xpOfStore(load()), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null };
+    // Option shuffle (prep-shuffle.js, smd_prep_shuffle default ON): items are cloned with permuted options, so
+    // scoring, review and records all read the one order the student saw. Custom runs shuffle too (phase 2):
+    // a custom submit that speaks stored indices unmaps at its seam (Arena events answersOf and key mapping),
+    // while Boss and Revenge compare shown answers with shown keys. A resumed saved session carries
+    // its seed back (opts.shufSeed, saved by sessPack) so its answers still point at the tapped options; a
+    // resume with no seed (saved before the shuffle existed) is not shuffled either.
+    var shufSeed = null;
+    if (G.PREP_SHUFFLE && G.PREP_SHUFFLE.enabled() && !(opts.resume && !opts.shufSeed)) {
+      var shufOwner = "";
+      try { shufOwner = G.localStorage.getItem("smd_prep_owner") || ""; } catch (e) {}
+      shufSeed = String(opts.shufSeed || (shufOwner + ":" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36)));
+      items = G.PREP_SHUFFLE.shuffleItems(items, shufSeed);
+    }
+    st.run = { m0: opts.custom ? null : snapNow(), xp0: opts.custom || opts.norec ? null : xpOfStore(load()), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null, shufSeed: shufSeed };
     // IQoach capture (prep-coach.js): one confidence chip per question, null until tapped (skippable),
     // plus the confused pair. Shown in every mode; ignoring them changes nothing about the run.
     st.run.conf = items.map(function () { return null; });
@@ -3372,8 +3387,11 @@
   }
   function record(it, chosen, cap) {
     var s = load(), ok = chosen === it.a, td = today(), dk = deckKey(it._m || it.t);
+    // Shuffled clones speak shown indices here; the confusion matrix and the anonymous statistics are
+    // keyed by stored order, so both unmap (identity when the item was never shuffled). ok stays as compared.
+    var storedA = it._a0 != null ? it._a0 : it.a, storedCh = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, chosen) : chosen;
     C.review(s, dk, it.id, C.gradeFor(ok), td);
-    C.recordAnswer(s, dk, String(it.a), String(chosen));
+    C.recordAnswer(s, dk, String(storedA), String(storedCh));
     if (G.PrepPro) G.PrepPro.use("questions", { items: [it] });
     var ms = s.mod[it._m || it.t] || (s.mod[it._m || it.t] = { t: 0, ok: 0 });
     ms.t++; if (ok) ms.ok++; ms.last = td;
@@ -3393,7 +3411,8 @@
       var P = cf === "confused" && pr && ASSESS && ASSESS.cleanPair ? ASSESS.cleanPair(pr, (it.o || []).length || 4) : null;
       if (P) {
         if (!s.coach_pairs) s.coach_pairs = {};
-        CO.notePair(s.coach_pairs, tk, { q: it.id, a: P[0], b: P[1], ta: it.o[P[0]] || "", tb: it.o[P[1]] || "", ts: Date.now() });
+        var pA = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, P[0]) : P[0], pB = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, P[1]) : P[1];
+        CO.notePair(s.coach_pairs, tk, { q: it.id, a: pA, b: pB, ta: it.o[P[0]] || "", tb: it.o[P[1]] || "", ts: Date.now() });
       }
     }
     if (chosen >= 0 && insightOn()) G.PREP_INSIGHT.noteAnswer(s, it, ok, cf, td);
@@ -3403,7 +3422,7 @@
     if (G.PREP_NUDGES) G.PREP_NUDGES.studied();
     if (G.PREP_NATIVE) G.PREP_NATIVE.changed();
     // Anonymous practice statistics (prep-tools.js, opt-in); a Tests 2 attempt sends its own from prep-tests.js.
-    if (G.PREP_TOOLS && !(st.run && st.run.t2)) G.PREP_TOOLS.noteAnswer(it, chosen, msT, s.exam);
+    if (G.PREP_TOOLS && !(st.run && st.run.t2)) G.PREP_TOOLS.noteAnswer(it, storedCh, msT, s.exam);
     // Play (prep-play.js): the study hour, this month's subject counts, earned streak freezes.
     if (G.PREP_PLAY && chosen >= 0) G.PREP_PLAY.noteAnswer(s, it, ok, td);
     // Focus (prep-focus.js): answers given during a focus session count toward it and tag it by subject.
@@ -3628,7 +3647,16 @@
       var u = psUnpack(e, by);
       st.stack.pop();
       if (!u.items.length) { toast("The questions of this set did not load. Check the connection and try again."); return rerender(); }
-      st.run = { m0: null, items: u.items, i: 0, mode: e.md, title: e.t, ans: u.ans, mark: {}, done: true, t0: e.f, secs: 0, limit: 0, qsec: 0, scheme: null, custom: null, psId: id, saved: true,
+      // Reopening is a new viewing: shuffle afresh (phase 2) and map the stored answers into the shown order.
+      var psSeed = null;
+      if (G.PREP_SHUFFLE && G.PREP_SHUFFLE.enabled()) {
+        var psOwner = "";
+        try { psOwner = G.localStorage.getItem("smd_prep_owner") || ""; } catch (err) {}
+        psSeed = psOwner + ":ps:" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+        u.items = G.PREP_SHUFFLE.shuffleItems(u.items, psSeed);
+        u.ans = u.ans.map(function (sa, i2) { return sa >= 0 ? G.PREP_SHUFFLE.mapIndex(u.items[i2], sa) : sa; });
+      }
+      st.run = { m0: null, items: u.items, i: 0, mode: e.md, title: e.t, ans: u.ans, mark: {}, done: true, t0: e.f, secs: 0, limit: 0, qsec: 0, scheme: null, custom: null, psId: id, saved: true, shufSeed: psSeed,
         qc: u.out.some(Boolean) ? { sec: 0, rem: [], out: u.out, on: -1, at: 0 } : null, cele: null, ml: "" };
       st.stack.push(renderRun); nav(1); renderRun();
     });

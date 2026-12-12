@@ -325,6 +325,8 @@
           var it = pickQuestion(p2, seed);
           if (!it) return tryAt(k + 1);
           if (!it._s) it._s = sid; if (!it._m) it._m = m.id;
+          // First question shuffles like every other render (phase 2); record unmaps for stats.
+          try { if (G.PREP_SHUFFLE && G.PREP_SHUFFLE.enabled()) it = G.PREP_SHUFFLE.shuffleItem(it, "ob2:" + seed); } catch (e) {}
           return { it: it, sid: sid };
         });
       }, function () { return tryAt(k + 1); }).then(null, function () { return tryAt(k + 1); });
