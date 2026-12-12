@@ -106,15 +106,26 @@ Own-words rewrite of every copied text field in `data/neo/*.json`: facts, number
 exact, the source is cited by name, year and URL, and no copied chart images are embedded (curves
 are drawn by our own chart code from the published numeric values). Work split by file group:
 phase 2 dose/prep/infusions/fluids/TDM (done 2026-12-12, session 2), phase 3 scores/ref-values/
-milestones/reflexes/procedures/age/bili, phase 4 growth and bilirubin curve check. `quote` stays
+milestones/reflexes/procedures/age/bili (done 2026-12-12, session 3), phase 4 growth and
+bilirubin curve check. `quote` stays
 in the data as internal provenance for `scripts/neo/validate.mjs` (verbatim substring of the
 snapshot) but must not be the text the app displays: `srcLine` in `neo-hub.js` now prints the
 own-words `text` (phase 2) and otherwise says the own-words summary is being prepared, never the
 quote. Phase 2 added `text` to all 382 quote-only objects in dose-bands-ai, dose-bands-other,
 prep, infusions, fluids, tdm and paed-register (structured rows built from our own fields, prose
 hand-written), rewrote 22 near-identical existing texts, and `neo-dose.js` now shows register
-`text` instead of `p.quote` (screen and Copy/Print sheet). Still open for phase 4: the growth
-screen helper `part()` in `neo-growth.js` falls back to `x.quote`. Guard:
+`text` instead of `p.quote` (screen and Copy/Print sheet). Phase 3 added `text` to all 565
+quote-only objects in scores (134), ref-values (228), milestones (17), reflexes (80),
+procedures (64), age (3) and bili (39), and rewrote 52 occurrences of 34 near-identical existing
+texts; structured rows (score options, centile rows, reflex timings, procedure table rows,
+bili curves and plateaux) build their sentence from our own fields, prose parts hand-written.
+Eleven short texts still share most content words with their quote by necessity: short
+factual phrases (reflex timings, site descriptions) and texts that embed our own
+structured `label` fields (hypothermia eligibility items, bili neurotoxicity risk factors).
+Data-only change; screens needed no code change beyond the VER bump (`lic2`, hub `neo3-ui5`).
+Milestone and reflex notes/parts now display their text where the pending sentence showed
+before. Still open for phase 4: the growth
+screen helper `part()` in `neo-growth.js` falls back to `x.quote` (growth file only). Guard:
 `scripts/neo/licneo-numbers.mjs --check` against `test/neo-licence-baseline.json` (hash of every
 numeric leaf per file) plus `test/neo-licence.test.mjs` (baseline, citations, high-alert flags).
 Review status stays `ai_drafted` in every file, per owner decision. Withdrawn content still renders

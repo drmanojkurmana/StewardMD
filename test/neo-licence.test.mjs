@@ -41,10 +41,13 @@ test("every file cites each source by name, year (accessed) and URL", () => {
   }
 });
 
-test("phase 2 files: every quoted object carries own-words text, never the quote verbatim", () => {
+test("phases 2 and 3 files: every quoted object carries own-words text, never the quote verbatim", () => {
   const phase2 = ["dose-bands-ai.json", "dose-bands-other.json", "prep.json", "infusions.json", "fluids.json", "tdm.json", "paed-register.json"];
+  // Phase 3 (2026-12-12 session 3): scores, ref-values, milestones, reflexes, procedures, age, bili.
+  // growth-preterm.json stays excluded until phase 4; monograph-neonatal.json has no quote fields.
+  const phase3 = ["scores.json", "ref-values.json", "milestones.json", "reflexes.json", "procedures.json", "age.json", "bili.json"];
   let checked = 0;
-  for (const f of phase2) {
+  for (const f of phase2.concat(phase3)) {
     const stack = [load(f)];
     while (stack.length) {
       const n = stack.pop();
@@ -59,7 +62,7 @@ test("phase 2 files: every quoted object carries own-words text, never the quote
       Object.values(n).forEach((v) => stack.push(v));
     }
   }
-  assert.ok(checked > 600, "expected phase 2 quoted objects to be checked, got " + checked);
+  assert.ok(checked > 1200, "expected phases 2 and 3 quoted objects to be checked, got " + checked);
 });
 
 test("the app never displays a source quote (hub source line and paediatric dose block)", () => {

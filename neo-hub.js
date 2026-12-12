@@ -18,7 +18,7 @@
 (function (G) {
   "use strict";
   var D = G.document, FL = function () { return G.SMD_NEO_FLAGS; };
-  var VER = "neo3-ui4";
+  var VER = "neo3-ui5";
   var TOOLS = [], root = null, cur = "home", curOpts = null, editing = false;
 
   function on() { return !!(FL() && FL().on()); }
