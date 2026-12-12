@@ -27,6 +27,11 @@ body.icd-lock{overflow:hidden}
 
 .icd-hint,.icd-empty,.icd-err{font:500 13px var(--sans,system-ui);color:var(--slate-soft,#888);padding:22px 10px;text-align:center;line-height:1.5}
 .icd-err{color:var(--red,#ab1c2c)}
+.icd-offline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line,#e5e5e0);border-radius:11px;background:var(--panel,#fff);color:var(--ink,#1a1a1a)}
+.icd-offline-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font:500 12.5px/1.4 var(--sans,system-ui);color:var(--slate,#2d4356)}
+.icd-offline-txt b{font-weight:700;font-size:13px;color:var(--ink,#1a1a1a)}
+.icd-offline-retry{flex:0 0 auto;min-width:44px;min-height:44px;padding:0 12px;border:1.5px solid var(--teal,#0a9396);border-radius:9px;background:transparent;color:var(--teal,#0a9396);font:700 12.5px var(--sans,system-ui);cursor:pointer}
+.icd-off-tag{font:700 9.5px var(--sans,system-ui);border-radius:6px;padding:2px 6px;background:var(--amber-soft,#fff3d9);color:var(--amber,#92620a)}
 
 .icd-card{display:block;width:100%;text-align:left;background:var(--panel,#fff);border:1px solid var(--line,#e5e5e0);border-radius:12px;padding:12px 13px;margin-bottom:9px;cursor:pointer;min-height:44px}
 .icd-card-code{display:flex;align-items:center;gap:8px;font:700 12px var(--mono,monospace);color:var(--slate,#2d4356);margin-bottom:5px}

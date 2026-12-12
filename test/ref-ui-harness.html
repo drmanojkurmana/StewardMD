@@ -19,6 +19,7 @@ window.__errs = [];
 window.addEventListener("error", function (e) { window.__errs.push("error: " + (e && (e.message || e.error) || "?")); });
 window.addEventListener("unhandledrejection", function (e) { window.__errs.push("reject: " + (e && e.reason && (e.reason.message || e.reason) || "?")); });
 window.__down = false;   // true: every call fails like a dead network
+window.__apiDown = false; // true: /api/* fails while bundled files (e.g. icd/icd10.min.json) load
 window.__delay = 0;      // ms before an answer, to hold the loading rows on screen
 window.__calls = [];
 window.__copied = [];
@@ -50,12 +51,16 @@ var PK = [];
 for (var i = 0; i < 85; i++) PK.push({ package_id: "p" + i, treatment_name: i === 0 ? "Modified radical mastectomy" : (i === 1 ? "Laparoscopic cholecystectomy with intra-operative cholangiogram and common bile duct exploration, any approach" : "Procedure number " + (i + 1)),
   treatment_code: i === 0 ? "SG075B" : "SG" + (100 + i), speciality_name: i % 3 ? "General Surgery" : "Medical Oncology",
   package_amount: i === 2 ? 0 : 25000 + i * 500, rate_tier: i === 3 ? "" : "Tier 2", scheme: "PM-JAY Bihar (HBP 2022)", state: "Bihar", version_label: "2022" });
-window.fetch = function (url) {
+var origFetch = window.fetch.bind(window);
+window.fetch = function (url, opts) {
   url = String(url); window.__calls.push(url);
   var u = new URL(url, location.href), q = function (k) { return u.searchParams.get(k); };
   function J(o) { return new Promise(function (res) { setTimeout(function () { res({ ok: true, status: 200, json: function () { return Promise.resolve(o); } }); }, window.__delay); }); }
   if (window.__down) return new Promise(function (_, rej) { setTimeout(function () { rej(new Error("offline")); }, window.__delay); });
+  if (url === "icd/icd10.min.json") return origFetch("/icd/icd10.min.json", opts);
   var p = u.pathname;
+  if (p.indexOf("/api/") !== 0) return origFetch(url, opts);
+  if (window.__apiDown) return new Promise(function (_, rej) { setTimeout(function () { rej(new Error("offline")); }, window.__delay); });
   if (p === "/api/icd/search") {
     var t = (q("q") || "").toLowerCase(), sys = q("system");
     return J({ results: ICD.filter(function (x) { return (!sys || x.system === sys) && (x.title.toLowerCase().indexOf(t) >= 0 || x.code.toLowerCase().indexOf(t) === 0); }) });

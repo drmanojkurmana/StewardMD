@@ -118,6 +118,30 @@ try {
   await click('#icdResults [data-r2="retry"]');
   ok(await b.until("return document.querySelectorAll('#icdResults .icd-card').length===1", 3000), "ICD: Try again loads the result");
 
+  // API offline -> falls back to bundled icd/icd10.min.json and labels results offline
+  await b.ev("window.__apiDown = true; return 1;");
+  await type("#icdSearch", "chol");
+  ok(await b.until("return !!document.querySelector('#icdResults .icd-offline') && document.querySelectorAll('#icdResults .icd-card').length > 0", 4000), "ICD offline: falls back to bundled icd10.min.json with offline banner");
+  ok(/Offline ICD-10 index/.test(await txt("#icdResults .icd-offline")) && /Offline/.test(await txt("#icdResults .icd-card .icd-off-tag")), "ICD offline: banner and row tag label results offline");
+  ok(/A00/.test(await txt("#icdResults")), "ICD offline: returns real ICD-10 Cholera codes");
+  await clean("icdOverlay", "ICD offline 390");
+  await shot("icd-offline");
+  await click("#icdResults .icd-card");
+  ok(await b.until("return !!document.querySelector('#icdBody .icd-dhead')", 3000), "ICD offline: tapping a row opens bundled detail");
+  ok(/Offline ICD-10 index/.test(await txt("#icdBody")) && /A00/.test(await txt("#icdBody")), "ICD offline detail: shows code and offline label");
+  await click("#icdBack");
+  await b.until("return !!document.querySelector('#icdResults .icd-offline')", 3000);
+  await clickText(".icd-sys", "/^ICD-11$/");
+  ok(await b.until("return !!document.querySelector('#icdResults .icd-err[role=alert]') && /ICD-10 only/.test(document.getElementById('icdResults').innerText)", 3000), "ICD offline: ICD-11 filter refuses ICD-10 fallback");
+  await clickText(".icd-sys", "/^Both$/");
+  ok(await b.until("return !!document.querySelector('#icdResults .icd-offline')", 3000), "ICD offline: switching back to Both restores offline ICD-10 results");
+  await b.ev("window.__apiDown = false; window.__delay = 300; window.SMD_ICD_TIMEOUT_MS = 40; return 1;");
+  await type("#icdSearch", "E11");
+  ok(await b.until("return !!document.querySelector('#icdResults .icd-offline') && /E11/.test(document.getElementById('icdResults').innerText)", 3000), "ICD timeout: slow API falls back to offline index");
+  await b.ev("window.__delay = 0; window.SMD_ICD_TIMEOUT_MS = 0; return 1;");
+  await click('#icdResults [data-r2="retry"]');
+  ok(await b.until("return !document.querySelector('#icdResults .icd-offline') && document.querySelectorAll('#icdResults .icd-card').length===2", 3000), "ICD offline: Retry loads online results and clears offline banner");
+
   // clear
   await click(".r2-clear");
   ok((await b.ev("return document.getElementById('icdSearch').value;")) === "" && /Look up a diagnosis code/.test(await txt("#icdResults")), "ICD: clear empties the field and brings the hint back");
@@ -157,6 +181,12 @@ try {
   await dark(true);
   await shot("icd-dark-320");
   await clean("icdOverlay", "ICD dark 320");
+  await b.ev("window.__apiDown = true; return 1;");
+  await type("#icdSearch", "chol");
+  await b.until("return !!document.querySelector('#icdResults .icd-offline')", 3000);
+  await clean("icdOverlay", "ICD offline dark 320");
+  await shot("icd-offline-dark-320");
+  await b.ev("window.__apiDown = false; return 1;");
   await dark(false);
   await b.ev("SMD_ICD.close(); return 1;");
   await setSize(390, 844);
@@ -272,6 +302,10 @@ try {
   await type("#icdSearch", "E11");
   ok(await b.until("return document.querySelectorAll('#icdResults > .icd-card').length===2", 3000), "Flag off: ICD results are the earlier cards");
   await shot("icd-flag-off");
+  await b.ev("window.__apiDown = true; return 1;");
+  await type("#icdSearch", "chol");
+  ok(await b.until("return !!document.querySelector('#icdResults .icd-offline') && !!document.querySelector('#icdResults .icd-card .icd-off-tag')", 3000), "Flag off offline: falls back and labels results offline");
+  await b.ev("window.__apiDown = false; return 1;");
   await b.ev("SMD_ICD.close(); SMD_GOVSCHEMES.open(); return 1;");
   ok(await has("#gsOverlay.on") && !(await has("#gsOverlay.r2")) && (await txt("#gsBack")) === "‹ Back", "Flag off: Schemes opens without .r2");
   await clickText(".gs-tab", "/^Browse$/");
