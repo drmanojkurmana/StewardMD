@@ -5182,7 +5182,15 @@
     if (api) {
       _grpSubPt = api.subscribePatient(gid, id, function (vm) {
         _grpPtVM = vm || null;
-        if (vm && vm.patient && vm.patient.state && grpStateHash(vm.patient.state) !== grpStateHash(_raw)) grpApplyState(vm.patient.state, id);
+        if (vm && vm.patient && vm.patient.locked) {
+          Object.keys(DEFAULT_STATE).forEach(function (k) { STATE[k] = clone(DEFAULT_STATE[k]); });
+          STATE.patient._id = id;
+          _grpLastHash = grpStateHash(_raw);
+          _grpPrevSync = grpMirrorPayload(_raw);
+          _grpErr = "Couldn\u2019t unlock this patient\u2019s record. Check your connection and retry.";
+        } else if (vm && vm.patient && vm.patient.state && grpStateHash(vm.patient.state) !== grpStateHash(_raw)) {
+          grpApplyState(vm.patient.state, id);
+        }
         grpNotifTick();
         if (ICU.isOpen() && _screen === "patient") paintLive();
       });
@@ -5208,7 +5216,7 @@
     if (api) {
       _grpSubPt = api.subscribePatient(gid, id, function (vm) {
         _grpPtVM = vm || _grpPtVM;
-        if (vm && vm.patient && vm.patient.state && grpStateHash(vm.patient.state) !== grpStateHash(_raw)) grpApplyState(vm.patient.state, id);
+        if (vm && vm.patient && !vm.patient.locked && vm.patient.state && grpStateHash(vm.patient.state) !== grpStateHash(_raw)) grpApplyState(vm.patient.state, id);
         grpNotifTick();
         if (ICU.isOpen() && _screen === "patient") paintLive();
       });
