@@ -72,13 +72,24 @@ try {
     var w = new Worker("/research-stats-worker.js?v=test");
     var fromWorker = await new Promise(function (res) { w.onmessage = function (e) { res(e.data); }; w.postMessage({ id: 1, fn: "cox", args: [rows, spec] }); });
     w.terminate();
-    return { ready: ready, error: R.error(), engine: engine, same: JSON.stringify(viaRust) === JSON.stringify(viaJs), worker: fromWorker.ok && JSON.stringify(fromWorker.result) === JSON.stringify(viaJs),
+    // Same fields, same iterations and flags; numbers equal to 1e-10 relative (exp/ln can differ in the last bit
+    // between the browser's JS engine and the WebAssembly maths).
+    function diff(a, b) {
+      if (typeof a === "number" && typeof b === "number") return a === b ? 0 : Math.abs(a - b) / Math.max(1, Math.abs(a), Math.abs(b));
+      if (a && b && typeof a === "object") { var m = 0, k, ka = Object.keys(a).sort(), kb = Object.keys(b).sort();
+        if (ka.join() !== kb.join()) return Infinity; for (k in a) m = Math.max(m, diff(a[k], b[k])); return m; }
+      return a === b ? 0 : Infinity;
+    }
+    var dMain = diff(viaRust, viaJs), dWorker = fromWorker.ok ? diff(fromWorker.result, viaJs) : Infinity;
+    return { ready: ready, error: R.error(), engine: engine, dMain: dMain, dWorker: dWorker,
+             same: dMain <= 1e-10 && viaRust.iterations === viaJs.iterations && viaRust.converged === viaJs.converged,
+             worker: dWorker <= 1e-10,
              converged: viaRust.converged, terms: viaRust.coefficients.length, tRust: tRust, tJs: tJs };
   })()`);
   ok("embedded WebAssembly compiles in Chromium", r.ready === true, String(r.error));
   ok("cox() ran through Rust on the main thread", r.engine === "rust", r.engine);
-  ok("Rust result equals the JS loop result exactly", r.same);
-  ok("the stats worker answers with the same result", r.worker);
+  ok("Rust result equals the JS loop result (largest relative difference " + r.dMain + ")", r.same);
+  ok("the stats worker answers with the same result (largest relative difference " + r.dWorker + ")", r.worker);
   ok("the model converged with 4 terms", r.converged === true && r.terms === 4);
   console.log(`  timing (3000 rows, 4 terms): rust ${r.tRust.toFixed(1)} ms, js ${r.tJs.toFixed(1)} ms`);
 } catch (e) {
