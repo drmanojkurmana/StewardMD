@@ -9041,11 +9041,21 @@
     var det=card.querySelector(".mc-score-detail");
     if(miss>0){
       main.innerHTML='<span class="mc-score-todo">Answer '+miss+' more</span>';
-      det.innerHTML="";
-      card.classList.remove("mc-score-done");
+      det.innerHTML=""; det.hidden=true;
+      card.classList.remove("mc-score-done","mc-band-hi","mc-band-lo","mc-score-open","mc-score-is-err");
+      var bar0=document.getElementById("mcScoreBar_"+c.id); if(bar0) bar0.setAttribute("aria-expanded","false");
       return;
     }
-    if(!out||out.err){ main.innerHTML='<span class="mc-score-todo">Answer '+Math.max(miss,1)+' more</span>'; det.innerHTML=""; return; }
+    if(!out||out.err){
+      var errTxt=(out&&out.err)?String(out.err):"Enter valid values.";
+      main.innerHTML='<span class="mc-score-err">'+esc(errTxt)+'</span>';
+      det.innerHTML=""; det.hidden=true;
+      card.classList.remove("mc-score-done","mc-band-hi","mc-band-lo","mc-score-open");
+      card.classList.add("mc-score-is-err");
+      var bar1=document.getElementById("mcScoreBar_"+c.id); if(bar1) bar1.setAttribute("aria-expanded","false");
+      return;
+    }
+    card.classList.remove("mc-score-is-err");
     if(out.html){ main.innerHTML='<div class="mc-score-html">'+out.html+'</div>'; det.innerHTML=""; card.classList.add("mc-score-done"); return; }
     try { if (window.SMD_KU) SMD_KU.emit("calc", c.id); } catch(e){}
     var sc=scaleFor(c, out);
@@ -9206,6 +9216,7 @@
     });
     var bar=document.getElementById("mcScoreBar_"+id), det=view.querySelector(".mc-score-detail");
     bar.addEventListener("click", function(){
+      if(!det.innerHTML) return;
       var open=det.hidden;
       det.hidden=!open; bar.setAttribute("aria-expanded", open?"true":"false");
       view.querySelector(".mc-score").classList.toggle("mc-score-open", open);
@@ -9647,6 +9658,7 @@
       Q+" .mc-score-verdict{margin-top:12px!important;font:500 15.5px/1.45 var(--a-font)!important;color:var(--a-ink)!important}",
       Q+" .mc-score-verdict b{font-weight:800}",
       Q+" .mc-score-todo{font:700 16px var(--a-font)!important}",
+      Q+" .mc-score-err{display:block;font:600 14.5px/1.45 var(--a-font)!important;color:var(--a-hi)!important}",
       Q+" .mc-score-detail{padding:0 20px 16px!important}",
       Q+" .mc-how-pill{display:inline-flex;align-items:center;gap:4px;margin-top:12px;min-height:32px;padding:0 12px;border:1px solid var(--a-line);border-radius:16px;font:600 13px var(--a-font);color:var(--a-mut)}",
       Q+" .mc-how-pill svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform 200ms cubic-bezier(.23,1,.32,1)}",
