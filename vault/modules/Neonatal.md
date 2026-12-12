@@ -101,6 +101,40 @@ the engines convert (g/kg, mcg/mg, mg/kg/min <-> g/kg/day).
 
 - **Iso figure (2026-10-12):** see [[Iso Figures]] for the isometric equipment figure shown here, its flag `smd_iso` and tests.
 
+## Licence fix (licneo, owner-approved 2026-12-12, ships ON)
+Own-words rewrite of every copied text field in `data/neo/*.json`: facts, numbers and doses stay
+exact, the source is cited by name, year and URL, and no copied chart images are embedded (curves
+are drawn by our own chart code from the published numeric values). Work split by file group:
+phase 2 dose/prep/infusions/fluids/TDM, phase 3 scores/ref-values/milestones/reflexes/procedures/
+age/bili, phase 4 growth and bilirubin curve check. `quote` stays in the data as internal
+provenance for `scripts/neo/validate.mjs` (verbatim substring of the snapshot) but must not be the
+text the app displays: `srcLine` in `neo-hub.js` currently prints the quote in a blockquote, so
+display switches to the own-words `text` (adding one where an object has only a quote). Guard:
+`scripts/neo/licneo-numbers.mjs --check` against `test/neo-licence-baseline.json` (hash of every
+numeric leaf per file) plus `test/neo-licence.test.mjs` (baseline, citations, high-alert flags).
+Review status stays `ai_drafted` in every file, per owner decision. Withdrawn content still renders
+a working screen that says what is pending; nothing is removed.
+
+- **High-alert (audit 02):** gentamicin, vancomycin and amikacin (`dose-bands-ai.json`) and
+  phenobarbital (`dose-bands-other.json`) are now `highAlert: true`, so the independent second
+  check fires in dose, prepare and pump paths. `prep.json` has no flag of its own; it reads the
+  dose entry, so marking the dose entries covers it.
+- **INTERGROWTH-21st commercial use (checked 2026-12-12):** the INTERGROWTH-21st pages link to
+  The Global Health Network terms, https://tghn.org/terms/ (redirects to https://hub.tghn.org/terms/).
+  The terms say: "You must not use any part of the content on the site for commercial purposes
+  without obtaining a licence to do so from the University or its licensors." They also say the
+  site is provided for education and other non-commercial purposes. So commercial use needs a
+  University of Oxford licence. The growth curve stays (drawn from the published numeric values
+  by our own code); **owner to-do: obtain an INTERGROWTH-21st commercial licence from the
+  University of Oxford, or replace the tables.**
+- **Owner to-do, permission still needed (content kept, own-words rewrite only):** N-PASS criteria
+  and tables (all rights reserved, Loyola University Health System), AAP 2014 hypothermia and
+  AAP 2022 bilirubin supplement (copyright AAP, not openly licensed), ASHP S4S paediatric infusion
+  standards and the 2020 vancomycin guideline (copyright ASHP), VON neonatal drug concentrations
+  (no licence found), ISMP high-alert list (internal-use reproduction only), NICE guidelines
+  (international reuse needs a NICE licence). StatPearls (CC BY-NC-ND) and WHO 2024 SBI
+  (CC BY-NC-SA IGO) text is rewritten in our own words with citation; the numbers stay.
+
 ## Fixed 2026-10-17: empty GIR boxes read as 0
 `null >= 0` is true in JS, so `gir()`/`pctFor()`/`additive()` in `neo-fluids.js` took an empty box as 0 and printed
 "0 mg/kg/min" and "null mL/h x null%". They now return null until the boxes are filled (test in `neo-engines.test.mjs`).
