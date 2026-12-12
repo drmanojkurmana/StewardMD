@@ -503,14 +503,24 @@
   function gatherFollowCare() {
     var uid = currentUid();
     try {
-      if (!uid || !G.FollowCare || !G.FollowCare.enabled || !G.FollowCare.enabled() || !G.FollowCare._api || !G.FollowCare._api.episodes) {
+      if (!uid || !G.FollowCare || !G.FollowCare.enabled || !G.FollowCare.enabled()) {
         return Promise.resolve({ redFlags: 0, awaitingReview: 0, available: false });
       }
-      return G.FollowCare._api.episodes().then(function (res) {
-        if (!res || res.status !== 200 || !res.body) return { redFlags: 0, awaitingReview: 0, available: false };
-        var c = countFollowCareEpisodes(res.body.episodes || []);
-        c.available = true;
-        return c;
+      var ready = (G.FollowCare.__lazyBoot && G.SMD_LAZY_BOOT && G.SMD_LAZY_BOOT.load)
+        ? G.SMD_LAZY_BOOT.load("followcare")
+        : Promise.resolve();
+      return ready.then(function () {
+        if (!G.FollowCare || !G.FollowCare._api || !G.FollowCare._api.episodes) {
+          return { redFlags: 0, awaitingReview: 0, available: false };
+        }
+        return G.FollowCare._api.episodes().then(function (res) {
+          if (!res || res.status !== 200 || !res.body) return { redFlags: 0, awaitingReview: 0, available: false };
+          var c = countFollowCareEpisodes(res.body.episodes || []);
+          c.available = true;
+          return c;
+        }, function () {
+          return { redFlags: 0, awaitingReview: 0, available: false };
+        });
       }, function () {
         return { redFlags: 0, awaitingReview: 0, available: false };
       });

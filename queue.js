@@ -1860,7 +1860,8 @@
   // sidebar/home tile is a small follow-up. e.g. stewardmd.in/?q=1&queue=1 (preview) or in-app.
   try {
     if (G.SMD_QUEUE_FLAGS && G.SMD_QUEUE_FLAGS.on() && /[?&]queue=1/.test((G.location && G.location.search) || "")) {
-      G.addEventListener("DOMContentLoaded", function () { open(); });
+      if (G.document && G.document.readyState === "loading") G.addEventListener("DOMContentLoaded", function () { open(); });
+      else setTimeout(open, 0);
     }
   } catch (e) {}
 })();

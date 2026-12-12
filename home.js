@@ -4612,7 +4612,19 @@
       }
       if (cmeOn()) {
         var scVal = d.stateCouncil || "";
-        if (!scVal && window.SMD_CME_STORE && SMD_CME_STORE.loadState) {
+        if (!window.SMD_CME_STORE && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) {
+          SMD_LAZY_BOOT.load("cme").then(function () {
+            if (!document.body.contains(card)) return;
+            var cur = d.stateCouncil || "";
+            if (!cur && window.SMD_CME_STORE && SMD_CME_STORE.loadState) {
+              SMD_CME_STORE.loadState().then(function (sr) {
+                var id = sr && sr.state && sr.state.profile && sr.state.profile.stateCouncilId;
+                if (id) paintStateCouncilRow(id);
+              }).catch(function () {});
+            }
+            paintStateCouncilRow(cur);
+          }).catch(function () {});
+        } else if (!scVal && window.SMD_CME_STORE && SMD_CME_STORE.loadState) {
           try {
             SMD_CME_STORE.loadState().then(function (sr) {
               var id = sr && sr.state && sr.state.profile && sr.state.profile.stateCouncilId;
@@ -4697,25 +4709,32 @@
               return;
             }
             if (f === "stateCouncil") {
-              var CS = window.SMD_CME_STORE, CM = window.SMD_CME_MODEL;
-              if (!CS || !CS.loadCouncils) { if (window.toast) toast("Still loading, try again in a moment"); return; }
-              CS.loadCouncils().then(function (cd) {
-                var list = (cd && cd.councils) || [];
-                var labels = list.map(function (c) { return c.name; });
-                if (!labels.length) { if (window.toast) toast("Council list unavailable"); return; }
-                openChoicePicker("Choose your State Medical Council", labels, function (pickedName) {
-                  var c = CM ? CM.findCouncil(cd, pickedName) : null;
-                  var cid = c ? c.id : pickedName;
-                  if (CS.setProfile) CS.setProfile({ stateCouncilId: cid });
-                  save({ stateCouncil: cid }).then(function () {
-                    if (window.toast) toast("State council updated");
-                    openAccount();
-                  }).catch(function () {
-                    if (window.toast) toast("Saved on this device");
-                    openAccount();
+              var openCouncilPicker = function () {
+                var CS = window.SMD_CME_STORE, CM = window.SMD_CME_MODEL;
+                if (!CS || !CS.loadCouncils) { if (window.toast) toast("Still loading, try again in a moment"); return; }
+                CS.loadCouncils().then(function (cd) {
+                  var list = (cd && cd.councils) || [];
+                  var labels = list.map(function (c) { return c.name; });
+                  if (!labels.length) { if (window.toast) toast("Council list unavailable"); return; }
+                  openChoicePicker("Choose your State Medical Council", labels, function (pickedName) {
+                    var c = CM ? CM.findCouncil(cd, pickedName) : null;
+                    var cid = c ? c.id : pickedName;
+                    if (CS.setProfile) CS.setProfile({ stateCouncilId: cid });
+                    save({ stateCouncil: cid }).then(function () {
+                      if (window.toast) toast("State council updated");
+                      openAccount();
+                    }).catch(function () {
+                      if (window.toast) toast("Saved on this device");
+                      openAccount();
+                    });
                   });
                 });
-              });
+              };
+              if (!window.SMD_CME_STORE && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) {
+                SMD_LAZY_BOOT.load("cme").then(openCouncilPicker, function () { if (window.toast) toast("Still loading, try again in a moment"); });
+              } else {
+                openCouncilPicker();
+              }
               return;
             }
             if (f === "degree" || f === "speciality") {
