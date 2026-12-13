@@ -1076,12 +1076,12 @@
   function shell() {
     return '' +
       '<div class="abg-top">' +
-        '<button class="abg-back" data-act="close" aria-label="Back">‹ Back</button>' +
         '<div class="abg-ttl-wrap">' +
           '<div class="abg-ttl">Antibiogram</div>' +
           '<div class="abg-subttl">' + (pro() ? "Expected spectrum of activity, for teaching. Tap a drug, organism or cell." : "Spectrum &amp; Susceptibility Guide") + '</div>' +
         '</div>' +
         '<button class="abg-reset-btn" data-act="reset-all" title="Reset selections and filters" aria-label="Reset selections and filters">' + ((pro() && abIco("refresh")) || "Reset") + '</button>' +
+        '<button class="abg-back" data-act="close" aria-label="Close" title="Close">' + ((pro() && abIco("close")) || "‹ Back") + '</button>' +
       '</div>' +
       '<div class="abg-tabs" role="tablist">' +
         '<button class="abg-tab on" data-tab="coverage" role="tab">' + (pro() && v2() ? "Spectrum" : "Antibiotic coverage") + '</button>' +
@@ -1872,10 +1872,9 @@
       "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn{width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;justify-self:end;background:var(--track);color:var(--ink2)}",
       "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn svg{width:19px;height:19px}",
       "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn:active{opacity:.6}",
-      /* Owner 2026-12-13: on phones the header gives its space back to the content. One compact row:
-         Back, a small centred title, round Reset. The subtitle only appears to carry a short status
-         message (abg-subttl-msg). iPad keeps the large title. */
-      "@media (max-width:699px){html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-top{grid-template-columns:1fr auto 1fr;padding:calc(4px + env(safe-area-inset-top)) 10px 4px;min-height:0}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-back{justify-self:start}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn{justify-self:end;width:36px;height:36px;min-width:36px}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-ttl-wrap{grid-row:1;grid-column:2;justify-self:center;align-items:center;text-align:center!important;padding:0}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-ttl{font:600 17px/1.2 var(--f);letter-spacing:-.01em;text-align:center!important}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-subttl{display:none}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-subttl.abg-subttl-msg{display:block;font:500 12px/1.3 var(--f);margin-top:1px;text-align:center!important}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs{margin-top:2px}}",
+      /* Owner 2026-12-13: keep the big Antibiogram heading and subtitle; move the heading up into the top row,
+         with Reset and Close as two round buttons on the right. */
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-top{grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px;align-items:start;padding:calc(8px + env(safe-area-inset-top)) 14px 6px}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-ttl-wrap{grid-row:1;grid-column:1;padding:2px 2px 0}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn{grid-row:1;grid-column:2}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-back{grid-row:1;grid-column:3;width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--track);color:var(--ink2)}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-back svg{width:18px;height:18px}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-back:active{opacity:.6}",
       "@media (orientation:landscape) and (max-height:560px){html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) .abg-top,html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) .abg-tabs{display:none}html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) #abgBody{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}",
       "body.dark .abg-tabs{background:rgba(255,255,255,.07)}",
       ".abg-tab{flex:1;border:none;background:none;color:var(--mut);font:700 12.5px var(--f);padding:8px 10px;border-radius:10px;cursor:pointer;transition:all .18s cubic-bezier(.2,.8,.2,1);text-align:center}",
