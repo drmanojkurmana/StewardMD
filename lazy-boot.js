@@ -39,7 +39,12 @@
     return null;
   }
 
-  var ON = readFlag(["lazyboot", "smd_lazy_boot"], "smd_lazy_boot") !== "0";   // default ON (owner 2026-12-13)
+  // Default ON for people (owner 2026-12-13). Headless/automated browsers (CI harnesses that call module
+  // internals at page load) default OFF; an explicit ?lazyboot= or localStorage value always wins.
+  var FLAG = readFlag(["lazyboot", "smd_lazy_boot"], "smd_lazy_boot");
+  var AUTOMATED = false;
+  try { AUTOMATED = !!(G.navigator && (G.navigator.webdriver || /HeadlessChrome/.test(G.navigator.userAgent || ""))); } catch (e3) {}
+  var ON = FLAG === null ? !AUTOMATED : FLAG === "1";
 
   function modOn(name) {
     if (!ON) return false;

@@ -8,7 +8,7 @@ const SRC = readFileSync(new URL("../lazy-boot.js", import.meta.url), "utf8");
 const BETA_SRC = readFileSync(new URL("../experimental-beta-notice.js", import.meta.url), "utf8");
 const HTML = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
-function boot({ ls = {}, search = "", failSrc = null, onAppend = null } = {}) {
+function boot({ ls = {}, search = "", failSrc = null, onAppend = null, webdriver = false, ua = "" } = {}) {
   const written = [], appended = [], listeners = {}, deletedIdb = [];
   const storage = { ...ls };
   const doc = {
@@ -32,6 +32,7 @@ function boot({ ls = {}, search = "", failSrc = null, onAppend = null } = {}) {
   const win = {
     document: doc,
     location: { search },
+    navigator: { webdriver, userAgent: ua },
     localStorage: {
       getItem: (k) => (k in storage ? storage[k] : null),
       setItem: (k, v) => { storage[k] = String(v); },
@@ -53,6 +54,13 @@ const ATLAS_LIST = ["/atlas.js?v=atlas5-imm1", "/atlas3d.js?v=a3d20-body1"];
 test("default ON since owner 2026-12-13: nothing set turns lazy boot on", () => {
   const { win } = boot();
   assert.equal(win.SMD_LAZY_BOOT.on, true);
+});
+
+test("automated browsers (navigator.webdriver) default OFF unless the flag is set", () => {
+  assert.equal(boot({ webdriver: true }).win.SMD_LAZY_BOOT.on, false);
+  assert.equal(boot({ webdriver: true, search: "?lazyboot=1" }).win.SMD_LAZY_BOOT.on, true);
+  assert.equal(boot({ ua: "Mozilla/5.0 HeadlessChrome/140.0" }).win.SMD_LAZY_BOOT.on, false);
+  assert.equal(boot({ ua: "Mozilla/5.0 (Linux; Android 15; wv) Chrome/140.0 Mobile" }).win.SMD_LAZY_BOOT.on, true);
 });
 
 test("OFF (?lazyboot=0): SMD_LAZY_BOOT.on is false and block() writes identical defer tags", () => {
