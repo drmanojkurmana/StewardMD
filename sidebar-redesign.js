@@ -100,7 +100,10 @@
     // Shake-to-report bugs and the developer's replies (bug-report.js).
     help: function () { if (window.SMD_HELP && SMD_HELP.openCentre) SMD_HELP.openCentre(); else toast("Help & Support loading…"); },
     bugs: function () { if (window.SMD_HELP && SMD_HELP.openCentre) SMD_HELP.openCentre(); else toast("Help & Support loading…"); },
-    guidelines: function () { if (window.SB && SB.openRef) SB.openRef("guidelines"); else toast("Guidelines loading…"); },
+    guidelines: function () {
+      try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) { ["kb_protocols", "fig_viewer", "bulletins"].forEach(function (m) { SMD_LAZY_BOOT.load(m).catch(function () {}); }); } } catch (e) {}
+      if (window.SB && SB.openRef) SB.openRef("guidelines"); else toast("Guidelines loading…");
+    },
     tour: function () { if (window.SMD_TOUR && SMD_TOUR.start) SMD_TOUR.start({ replay: true }); else toast("Tour loading…"); },
     feedback: function () {
       if (window.SMD_HELP && SMD_HELP.openCentre) return SMD_HELP.openCentre({ compose: "feedback" });
@@ -229,7 +232,7 @@
       "#sbDrawer .smd-sba-btn{background:rgba(14,110,99,.12)!important;color:#0b5a50!important;border:1px solid rgba(14,110,99,.28)!important}",
       "#sbMenu[data-sbr]{background:transparent}",
       "#sbMenu[data-sbr] .sbr-sec{color:#0b5a50}",
-      "#sbMenu[data-sbr] .sbr-row{color:#14202b;border-radius:14px;padding:12px 15px}",
+      "#sbMenu[data-sbr] .sbr-row{color:#14202b;border-radius:14px;padding:12px 15px;min-height:44px}",
       "#sbMenu[data-sbr] .sbr-row:hover{background:rgba(14,110,99,.09)}",
       "#sbMenu[data-sbr] .sbr-ic{color:#0e6e63}",
       "#sbMenu[data-sbr] .sbr-badge{background:rgba(14,110,99,.14);color:#0b5a50}",
@@ -411,7 +414,7 @@
       ".sbr-xa-info{flex:1;min-width:0}",
       ".sbr-xa-title{display:flex;align-items:center;gap:8px;font:600 14px/1.3 var(--sans,system-ui);color:var(--ink,#14202b);flex-wrap:wrap}",
       ".sbr-xa-desc{font:500 11.5px/1.35 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:2px}",
-      ".sbr-xa-btn{flex:0 0 auto;padding:7px 13px;border-radius:8px;font:700 12px/1 var(--sans,system-ui);cursor:pointer;border:none;transition:opacity .15s}",
+      ".sbr-xa-btn{flex:0 0 auto;min-height:44px;padding:7px 13px;border-radius:8px;font:700 12px/1 var(--sans,system-ui);cursor:pointer;border:none;transition:opacity .15s}",
       ".sbr-xa-btn:active{opacity:.7}",
       ".sbr-xa-btn.pri{background:var(--teal,#0e6e63);color:#fff}",
       ".sbr-xa-btn.sec{background:var(--teal-soft,#e3f1ee);color:var(--teal,#0e6e63);border:1px solid rgba(14,110,99,.25)}",
@@ -465,6 +468,8 @@
     try {
       if (window.SMD_VOICE && SMD_VOICE.modelSettingsHTML) {
         html += '<div class="smd-nav-row" style="display:block"><div class="sbr-tg-t" style="margin-bottom:6px">MaiK Scribe · Voice models</div>' + SMD_VOICE.modelSettingsHTML() + "</div>";
+      } else if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("voice") && !SMD_LAZY_BOOT.loaded("voice")) {
+        html += '<div id="sbrLazyVoiceSlot"></div>';
       }
     } catch (e) {}
     // MaiK answer engine (KB only / Cloud / On-device) + the on-device model pack manager.
@@ -1300,7 +1305,9 @@
         // owner 2026-12-07: opt-in encrypted backup of the latest 10 MaiK conversations (maik-backup.js), off by default
         (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.settingsHTML ? '<div class="sbr-card">' + SMD_MAIK_BACKUP.settingsHTML() + "</div>" : "") +
         (window.SMD_DIGEST_UI && SMD_DIGEST_UI.settingsHTML && SMD_DIGEST_UI.settingsHTML() ? '<div class="sbr-card" data-digest-card>' + SMD_DIGEST_UI.settingsHTML() + "</div>" : "") +
-        (window.SMD_WA_SHARE && SMD_WA_SHARE.settingsHTML && SMD_WA_SHARE.settingsHTML() ? '<div class="sbr-card">' + SMD_WA_SHARE.settingsHTML() + "</div>" : "") +
+        (window.SMD_WA_SHARE && SMD_WA_SHARE.settingsHTML && SMD_WA_SHARE.settingsHTML()
+          ? '<div class="sbr-card">' + SMD_WA_SHARE.settingsHTML() + "</div>"
+          : ((window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("rx") && !SMD_LAZY_BOOT.loaded("rx")) ? '<div id="sbrLazyWashareSlot"></div>' : "")) +
         watchRow() +
         otaSectionHTML() +
         '<div class="sbr-sec">Advanced</div>' +
@@ -1315,12 +1322,39 @@
     // let the Image Engine + Voice wire their controls inside the page (same seams as the old block)
     try { if (window.SMD_IMAGE_ENGINE && SMD_IMAGE_ENGINE.wireSettings) SMD_IMAGE_ENGINE.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { if (window.SMD_VOICE && SMD_VOICE.wireModelSettings) SMD_VOICE.wireModelSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
+    try {
+      if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("voice") && !SMD_LAZY_BOOT.loaded("voice")) {
+        SMD_LAZY_BOOT.load("voice").then(function () {
+          var slot = ov.querySelector("#sbrLazyVoiceSlot");
+          if (slot && ov.isConnected !== false && window.SMD_VOICE && SMD_VOICE.modelSettingsHTML) {
+            slot.outerHTML = '<div class="smd-nav-row" style="display:block"><div class="sbr-tg-t" style="margin-bottom:6px">MaiK Scribe · Voice models</div>' + SMD_VOICE.modelSettingsHTML() + "</div>";
+            if (SMD_VOICE.wireModelSettings) SMD_VOICE.wireModelSettings(ov.querySelector(".sbr-set-body"));
+          }
+        }, function () {});
+      }
+    } catch (e) {}
     try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.wireSettings) SMD_MAIK_ENGINE.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { wireOtaSection(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { wireSubSection(ov); } catch (e) {}
     try { if (window.SMD_MAIK_BACKUP && SMD_MAIK_BACKUP.wireSettings) SMD_MAIK_BACKUP.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { if (window.SMD_DIGEST_UI && SMD_DIGEST_UI.wireSettings) SMD_DIGEST_UI.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
     try { if (window.SMD_WA_SHARE && SMD_WA_SHARE.wireSettings) SMD_WA_SHARE.wireSettings(ov.querySelector(".sbr-set-body")); } catch (e) {}
+    try {
+      if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("rx") && !SMD_LAZY_BOOT.loaded("rx")) {
+        SMD_LAZY_BOOT.load("rx").then(function () {
+          var slot = ov.querySelector("#sbrLazyWashareSlot");
+          if (slot && ov.isConnected !== false && window.SMD_WA_SHARE && SMD_WA_SHARE.settingsHTML) {
+            var h = SMD_WA_SHARE.settingsHTML();
+            if (h) {
+              slot.outerHTML = '<div class="sbr-card">' + h + "</div>";
+              if (SMD_WA_SHARE.wireSettings) SMD_WA_SHARE.wireSettings(ov.querySelector(".sbr-set-body"));
+            } else {
+              slot.remove();
+            }
+          }
+        }, function () {});
+      }
+    } catch (e) {}
     ov.addEventListener("click", function (e) {
       var t = e.target; if (!t || !t.closest) return;
       if (t.closest("[data-sset=close]")) { closeSettingsPage(); return; }

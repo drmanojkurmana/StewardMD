@@ -150,15 +150,25 @@
   }
   function kbProvider(q) {
     // FASTUP 3.1: the KB search worker answers off the main thread (same hits); else the synchronous search
-    var mk = function (hits) { return (hits || []).map(function (d) { return { cat: "kb", id: d.id, title: d.name, sub: d.sys || "", kw: "", open: function () { G.SMD_KB.open(d.id); } }; }); };
+    var mk = function (hits) {
+      return (hits || []).map(function (d) {
+        var al = d.aliasN || d.aliases || [];
+        return { cat: "kb", id: d.id, title: d.name, sub: d.sys || "", kw: al.length ? al.join(" ") : "", open: function () { G.SMD_KB.open(d.id); } };
+      });
+    };
     try { if (G.SMD_KB && G.SMD_KB.searchAsync) return G.SMD_KB.searchAsync(q, 40).then(mk, function () { return []; }); } catch (e0) {}
     return new Promise(function (res) {
       var hits = [];
       try { hits = (G.SMD_KB && G.SMD_KB.search) ? G.SMD_KB.search(q, 40) : []; } catch (e) { hits = []; }
-      res(hits.map(function (d) { return { cat: "kb", id: d.id, title: d.name, sub: d.sys || "", kw: "", open: function () { G.SMD_KB.open(d.id); } }; }));
+      res(mk(hits));
     });
   }
   function drugsProvider(q) {
+    try {
+      if (G.SMD_LAZY_BOOT && G.SMD_LAZY_BOOT.isLazy && G.SMD_LAZY_BOOT.isLazy("drugs_ddi") && !G.SMD_LAZY_BOOT.loaded("drugs_ddi")) {
+        G.SMD_LAZY_BOOT.load("drugs_ddi").then(function () { if (isOpen) render(); }, function () {});
+      }
+    } catch (e) {}
     var local = [], B = (G.SMD_BRANDS && G.SMD_BRANDS.BRANDS) || {}, ql = q.toLowerCase(), k;
     for (k in B) if (k.indexOf(ql) === 0) B[k].forEach(function (gen) {          // brand typed: its generics show instantly
       local.push({ cat: "drugs", id: gen, title: gen, sub: "Brand: " + k, kw: k, open: (function (g) { return function () { G.MEDDB.openComposition(g); }; })(gen) });
@@ -215,9 +225,9 @@
   function providers() {
     return [
       { cat: "tools", items: toolsProvider }, { cat: "calcs", items: calcsProvider },
-      { cat: "drugs", query: drugsProvider }, { cat: "kb", query: kbProvider },
-      { cat: "proto", query: protoProvider }, { cat: "kits", query: kitsProvider },
-      { cat: "syn", items: synProvider }, { cat: "icd", query: icdProvider },
+      { cat: "drugs", query: drugsProvider, preRanked: true }, { cat: "kb", query: kbProvider, preRanked: true },
+      { cat: "proto", query: protoProvider, preRanked: true }, { cat: "kits", query: kitsProvider },
+      { cat: "syn", items: synProvider }, { cat: "icd", query: icdProvider, preRanked: true },
       { cat: "settings", items: settingsProvider }
     ];
   }
@@ -333,7 +343,7 @@
           if (!p.query) return;
           p.query(q).then(function (items) {
             if (tok !== ST.token) return;                        // stale response; a newer query is live
-            ST.async[p.cat] = { pending: false, items: rank(q, items) };
+            ST.async[p.cat] = { pending: false, items: p.preRanked ? (items || []) : rank(q, items) };
             render();
           }).catch(function () {
             if (tok !== ST.token) return;
@@ -494,6 +504,15 @@
     }, 50);   // rAF stalls in background tabs; never leave the panel unstyled
     setQuery("");                                                 // fresh open always starts at zero state (recents + browse)
     if (input) input.focus();                                     // synchronous: same tap, keyboard rises on iOS
+    try {
+      if (G.SMD_LAZY_BOOT && G.SMD_LAZY_BOOT.isLazy) {
+        ["calculators", "drugs_ddi"].forEach(function (mod) {
+          if (G.SMD_LAZY_BOOT.isLazy(mod) && !G.SMD_LAZY_BOOT.loaded(mod)) {
+            G.SMD_LAZY_BOOT.load(mod).then(function () { if (isOpen) setQuery(ST.q); }, function () {});
+          }
+        });
+      }
+    } catch (e) {}
   }
   function close() {
     if (!root) return;

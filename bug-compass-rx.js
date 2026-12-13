@@ -1185,6 +1185,13 @@
   /* Async loader helpers */
   function ensureDoseRulesLoaded() {
     var dc = root.SMD_DOSECALC;
+    /* smd_lazy_boot ON: the dose calculator group loads on first use, so ask the loader for it. */
+    if ((!dc || typeof dc.load !== "function") && root.SMD_LAZY_BOOT && typeof root.SMD_LAZY_BOOT.load === "function") {
+      return root.SMD_LAZY_BOOT.load("dose_calc").then(function () {
+        if (!root.SMD_DOSECALC || typeof root.SMD_DOSECALC.load !== "function") throw new Error("Dose calculator unavailable");
+        return ensureDoseRulesLoaded();
+      });
+    }
     if (!dc || typeof dc.load !== "function") return Promise.reject(new Error("Dose calculator unavailable"));
     state.loadingRules = true;
     return dc.load().then(function (data) {

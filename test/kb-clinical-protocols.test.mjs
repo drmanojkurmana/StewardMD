@@ -162,7 +162,7 @@ test("flag defaults ON and has a per-device kill switch", () => {
 
 test("wiring: scripts load after reasoning.js, content ships in the native bundle, SW cache bumped", () => {
   const html = read("index.html");
-  const r = html.indexOf('src="/reasoning.js'), f = html.indexOf('src="/kb-protocols-flags.js'), k = html.indexOf('src="/kb-protocols.js');
+  const r = html.indexOf('src="/reasoning.js'), f = html.indexOf('src="/kb-protocols-flags.js'), k = html.indexOf('/kb-protocols.js?v=');
   assert.ok(r > 0 && f > r && k > f, "kb-protocols-flags.js then kb-protocols.js, after reasoning.js");
   assert.ok(html.indexOf('href="/kb-protocols.css') > html.indexOf('href="/knowledge-library.css'), "protocol CSS after the library CSS");
   assert.match(read("scripts/build-www.sh"), /cp kb\/clinical-protocols\/\*\.json "\$WWW\/kb\/clinical-protocols\/"/);

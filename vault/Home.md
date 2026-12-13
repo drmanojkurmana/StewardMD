@@ -35,6 +35,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 - [[Neonatal]] - NICU layer: baby record + dosing bands, prep, infusions, fluids/GIR, growth, bilirubin, scores, reference values, procedures, TDM; flag `smd_neo` default ON (Beta); every number quoted, ai_drafted
 - [[Adult Normal Values]] - adult lab reference ranges (ABIM 2026 + RCPA harmonised), a source per row, review pending; MaiK value questions ground on it
 - [[RxChoice]] — same prescribed therapy, four price choices over the same drug DB
+- [[Personal Clinic]] — on-device EMR (AES-256-GCM at rest, PBKDF2 verifier, encrypted `.smdbak` backups, flag `smd_personal_clinic` default ON)
 - [[ICU]] — the ICU flagship workstation
 - [[FollowCare]] — post-discharge recovery intelligence
 - [[KardiQ X]] — ECG interpretation + unified Learn (ECG atlas, echo lessons, cases, ProbeLab, AngioLAB, MCQs)
@@ -67,6 +68,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 ## Cross-cutting
 - [[Iso Figures]] - working isometric equipment figures (circle system, vaporizer, capnography line, syringe pump,
   BP cuff, chest drain, retinoscope) drawn at build time with the MIT Anatomy kit; flag `smd_iso` (default ON)
+- [[Lazy Boot]] - on-demand module script loading at launch (`lazy-boot.js`, 39 module groups / 241 scripts); flag `smd_lazy_boot` (default OFF until owner phone verification)
 - [[Settings]] — grouped settings, search, model disclosures and Display return flow; presentation flag `smd_settings_redesign` defaults ON.
 - [[WhatsApp Share]] - send Rx, follow-up/diet sheets, and clinical documents via WhatsApp (Capacitor Share or `+91` `wa.me`, de-identified for colleagues, flag `smd_wa_share` default OFF).
 - [[OTA Updates]] — push-to-devices update system, self-hosted (Cloudflare R2 + admin console).

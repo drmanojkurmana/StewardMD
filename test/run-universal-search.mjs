@@ -6,9 +6,21 @@
  */
 import { spawn } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, "..");
 const BASE = (process.env.BASE || "http://localhost:5173/").replace(/\/?$/, "/");
 const PORT = Number(process.env.CDP_PORT || 9523);
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+let serveProc = null;
+async function ensureServer() {
+  try { await fetch(BASE); return; } catch {}
+  const port = (BASE.match(/:(\d+)/) || [, "5173"])[1];
+  serveProc = spawn("node", [join(HERE, "serve.mjs"), ROOT, port], { stdio: "ignore" });
+  for (let i = 0; i < 30; i++) { try { await fetch(BASE); return; } catch { await sleep(200); } }
+}
+await ensureServer();
 const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${(process.env.CLAUDE_JOB_DIR || "/tmp")}/tmp/usearch-chrome`, "--no-first-run", "--disable-gpu"], { stdio: "ignore" });
 let id = 1; const pend = new Map(); let ws, sid;
 const call = (m, p) => { const i = id++; return new Promise((r) => { pend.set(i, r); ws.send(JSON.stringify({ id: i, method: m, params: p || {}, sessionId: sid })); }); };
@@ -82,6 +94,33 @@ try {
 
   await ev(`window.openSearch(); return 1;`); await sleep(100); await type("zzqxv"); await sleep(400);
   chk("no-results state still offers Ask MaiK", await ev(`return !!document.querySelector("#usBody .us-empty") && document.querySelectorAll('#usBody .us-row[data-cat="ask"]').length===1`) === true);
+
+  // KB matching in Universal Search (abbreviations, typos, body-only terms, exact titles)
+  for (let i = 0; i < 80; i++) {
+    if (await ev(`return !!(window.SMD_KB && window.KB_ENRICHMENT && window.SMD_KBSEARCH)`) === true) break;
+    await sleep(300);
+  }
+  await type("MI"); await sleep(400);
+  const miRows = await rows();
+  chk("KB abbreviation MI surfaces Acute coronary syndrome", miRows.some(r => /^kb:Acute coronary syndrome$/i.test(r)), miRows.filter(r => r.startsWith("kb:")).join(" | "));
+  await type("AKI"); await sleep(400);
+  const akiRows = await rows();
+  chk("KB abbreviation AKI surfaces Acute kidney injury", akiRows.some(r => /^kb:Acute kidney injury$/i.test(r)), akiRows.filter(r => r.startsWith("kb:")).join(" | "));
+  await type("diabetis"); await sleep(400);
+  const diabRows = await rows();
+  chk("KB typo 'diabetis' surfaces Diabetes Mellitus", diabRows.some(r => /^kb:Diabetes Mellitus$/i.test(r)), diabRows.filter(r => r.startsWith("kb:")).join(" | "));
+  await type("koplik");
+  for (let i = 0; i < 60; i++) {
+    const kr = await rows();
+    if (kr.some(r => /^kb:Measles/i.test(r))) break;
+    await sleep(300);
+  }
+  const kopRows = await rows();
+  chk("KB body-only term 'koplik' surfaces Measles", kopRows.some(r => /^kb:Measles/i.test(r)), kopRows.filter(r => r.startsWith("kb:")).join(" | "));
+  await type("sepsis"); await sleep(400);
+  const sepRows = await rows();
+  chk("KB exact title 'sepsis' stays first in Diseases", sepRows.find(r => r.startsWith("kb:")) === "kb:Sepsis", sepRows.filter(r => r.startsWith("kb:")).join(" | "));
+
   await ev(`window.closeSearch(); return 1;`); await sleep(300);
 
   // desktop shortcut: Cmd+K / Ctrl+K
@@ -117,5 +156,5 @@ try {
   chk("?usearch=0: universal panel never created", await ev(`return !document.getElementById("usPanel")`) === true);
 
   console.log(`\n${fails ? "❌ " + fails + " FAILED" : "✅ ALL GREEN — universal search"}`);
-} finally { try { ws && ws.close(); } catch {} chrome.kill(); }
+} finally { try { ws && ws.close(); } catch {} chrome.kill(); if (serveProc) serveProc.kill(); }
 process.exitCode = fails ? 1 : 0;

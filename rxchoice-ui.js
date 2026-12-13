@@ -16,7 +16,7 @@
  */
 (function () {
   "use strict";
-  if (window.SMD_RXCHOICE_UI) return;
+  if (window.SMD_RXCHOICE_UI && !window.SMD_RXCHOICE_UI.__lazyBoot) return;
 
   function F(k) { try { return !!(window.SMD_RXCHOICE_FLAGS && SMD_RXCHOICE_FLAGS.bool(k)); } catch (e) { return false; } }
   function available() { return F("smd_rxchoice") && !!window.SMD_RXCHOICE && !!window.MEDAPI; }
