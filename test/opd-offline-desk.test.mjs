@@ -231,7 +231,7 @@ test("the check-in sheet keeps an unreachable check-in offline with its number a
   assert.match(q, /cmd === "staffout"\) \{ if \(!signOutDesk\(\)\) return;/, "signing out with unsent check-ins asks first");
   assert.match(q, /function signOutDesk\(\) \{ if \(!offSignOut\(\)\) return false;/);
   assert.match(q, /function offSignOut\(\) \{[\s\S]{0,120}if \(d\.pending\(\)\)[\s\S]{0,80}window\.confirm/);
-  assert.match(idx, /<script src="\/opd-offline-desk\.js\?v=/);
+  assert.match(idx, /"\/opd-offline-desk\.js\?v=/); // a tag or a smd_lazy_boot block entry
 });
 
 test("the slip prints the offline number largest, with the hospital and the time", () => {
