@@ -185,12 +185,12 @@ test("ID-01 in discharge.js: a summary in hospital B never sends hospital A's st
 
 test("both real pages load hospital-auth.js before ward.js, and the site build ships it", () => {
   for (const page of ["index.html", "wardsynq/site/index.html"]) {
-    const html = src(page), a = html.indexOf('src="/hospital-auth.js');
-    for (const f of ["ward.js", "discharge.js"]) { const w = html.indexOf('src="/' + f); assert.ok(a > 0 && a < w, page + " " + f); }
+    const html = src(page), a = html.indexOf('"/hospital-auth.js?v=');
+    for (const f of ["ward.js", "discharge.js"]) { const w = html.indexOf('"/' + f + "?v="); assert.ok(a > 0 && a < w, page + " " + f); }
   }
-  assert.ok(src("index.html").indexOf('src="/hospital-auth.js') < src("index.html").indexOf('src="/queue.js'), "index.html queue.js");
+  assert.ok(src("index.html").indexOf('"/hospital-auth.js?v=') < src("index.html").indexOf('"/queue.js?v='), "index.html queue.js");
   const idx = src("index.html");
-  assert.ok(idx.indexOf('src="/hospital-auth.js') < idx.indexOf('src="/wardsynq-alert-ui.js') && idx.indexOf('src="/wardsynq-alert-ui.js') < idx.indexOf('src="/native-push.js'), "auth, then the alert screen, then native push");
+  assert.ok(idx.indexOf('"/hospital-auth.js?v=') < idx.indexOf('"/wardsynq-alert-ui.js?v=') && idx.indexOf('"/wardsynq-alert-ui.js?v=') < idx.indexOf('"/native-push.js?v='), "auth, then the alert screen, then native push");
   assert.match(src("scripts/build-wardsynq-site.sh"), /for f in hospital-auth\.js ward\.js/);
 });
 
