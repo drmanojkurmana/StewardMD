@@ -64,6 +64,7 @@
     share: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7M5.5 5L8 2.5 10.5 5M3.5 9.5v3.2c0 .5.4.8.9.8h7.2c.5 0 .9-.3.9-.8V9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     warn: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.4L14 13H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.4v.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
     chev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6l3.5 4 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    help: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 6.3a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.9.7-.9 1.3v.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="currentColor"/></svg>',
     sliders: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="6" cy="5" r="1.8" fill="currentColor"/><circle cx="10" cy="11" r="1.8" fill="currentColor"/></svg>',
     plus: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
     crown: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12.5l1.3-6.5 3.1 2.8L8 4l1.6 4.8L12.7 6 14 12.5z" fill="currentColor"/></svg>',
@@ -550,37 +551,36 @@
     var scopes = storeLoaded ? st.scopes() : [{ id: "india", label: "India, pooled", group: "Pooled" }];
     var siteObj = safety.getSite(ctx.site);
 
+    var dataTxt = !dataOn
+      ? "Standard rules"
+      : scopeShortLabel(ctx.scope, scopes) + (ctx.useLocal ? " (local on)" : "");
+    /* Owner 2026-12-13: How it works and the Site / Data row become two icon buttons on the mode row.
+       A short caption shows the context only when it is not the default, so it is never hidden. */
+    var nonDefault = (ctx.site && ctx.site !== "general") || (dataOn && ((ctx.scope && ctx.scope !== "india") || ctx.useLocal));
+    var setLabel = "Site and data: " + plainSiteLabel(siteObj) + ", " + dataTxt;
+    var icons = '<div class="bc-top-icons">' +
+        '<button type="button" class="bc-icon-btn" data-bc="open-intro" aria-label="How it works" title="How it works">' + ICONS.help + '</button>' +
+        '<button type="button" class="bc-icon-btn" data-bc="open-settings" data-focus="site" aria-label="' + esc(setLabel) + '" title="Site and data">' + ICONS.sliders +
+          (nonDefault ? '<span class="bc-icon-dot" aria-hidden="true"></span>' : '') + '</button>' +
+      '</div>';
+
     var h = '<div class="bc-top-bar">';
     if (showModeSwitch) {
       h += '<div class="bc-top-row">' +
         '<div class="bc-seg" role="tablist" aria-label="BugCompass mode">' +
           '<button type="button" class="bc-seg-btn' + (state.door === "armoury" ? " on" : "") + '" role="tab" aria-selected="' + (state.door === "armoury") + '" data-bc="door" data-v="armoury">Armoury' + (state.cart.length ? ' <span class="bc-cnt">' + state.cart.length + '</span>' : '') + '</button>' +
           '<button type="button" class="bc-seg-btn' + (state.door === "wanted" ? " on" : "") + '" role="tab" aria-selected="' + (state.door === "wanted") + '" data-bc="door" data-v="wanted">Most Wanted' + (state.wanted.length ? ' <span class="bc-cnt">' + state.wanted.length + '</span>' : '') + '</button>' +
-        '</div>' +
-        '<button type="button" class="bc-how-link" data-bc="open-intro">How it works</button>' +
+        '</div>' + icons +
       '</div>';
     } else {
       h += '<div class="bc-top-row bc-top-row-doors">' +
-        '<span class="bc-brand-sub">Two ways to check antibiotic cover</span>' +
-        '<button type="button" class="bc-how-link" data-bc="open-intro">How it works</button>' +
+        '<span class="bc-brand-sub">Two ways to check antibiotic cover</span>' + icons +
       '</div>';
     }
-
-    var dataTxt = !dataOn
-      ? "Standard rules"
-      : scopeShortLabel(ctx.scope, scopes) + (ctx.useLocal ? " (local on)" : "");
-
-    h += '<div class="bc-settings-row">' +
-      '<button type="button" class="bc-set-chip" data-bc="open-settings" data-focus="site" aria-label="Change body site, currently ' + esc(plainSiteLabel(siteObj)) + '">' +
-        '<span class="bc-set-k">Site:</span> <b>' + esc(siteShortLabel(siteObj)) + '</b> <span class="bc-set-chev" aria-hidden="true">' + ICONS.chev + '</span>' +
-      '</button>' +
-      '<button type="button" class="bc-set-chip' + (ctx.useLocal && dataOn ? " on" : "") + '" data-bc="open-settings" data-focus="scope" aria-label="Change local data source, currently ' + esc(dataTxt) + '">' +
-        '<span class="bc-set-k">Data:</span> <b>' + esc(dataTxt) + '</b> <span class="bc-set-chev" aria-hidden="true">' + ICONS.chev + '</span>' +
-      '</button>' +
-      '<button type="button" class="bc-set-icon" data-bc="open-settings" data-focus="site" aria-label="Site and data settings">' +
-        ICONS.sliders +
-      '</button>' +
-    '</div></div>';
+    if (nonDefault) {
+      h += '<button type="button" class="bc-ctx-line" data-bc="open-settings" data-focus="site">Site: ' + esc(siteShortLabel(siteObj)) + ' · Data: ' + esc(dataTxt) + '</button>';
+    }
+    h += '</div>';
     return h;
   }
 
@@ -944,9 +944,8 @@
     var viewBtnHtml = "";
     if (drugIds.length) {
       var nextView = state.view === "battle" ? "table" : "battle";
-      viewBtnHtml = '<button type="button" class="bc-view-toggle" data-bc="set-view" data-v="' + nextView + '" aria-label="Switch to ' + (nextView === "table" ? "table view" : "battle view") + '">' +
+      viewBtnHtml = '<button type="button" class="bc-view-toggle bc-icon-btn" title="' + (nextView === "table" ? "Table view" : "Battle view") + '" data-bc="set-view" data-v="' + nextView + '" aria-label="Switch to ' + (nextView === "table" ? "table view" : "battle view") + '">' +
         ICONS[nextView === "table" ? "table" : "battle"] +
-        '<span>' + (nextView === "table" ? "Table view" : "Battle view") + '</span>' +
       '</button>';
     }
 
@@ -3200,6 +3199,13 @@
 
     /* Top Bar & Single-Row Settings Bar (375-390px safe) */
     ".bc-top-bar{display:flex;flex-direction:column;gap:8px}",
+    ".bc-top-icons{display:flex;gap:6px;flex:none}" +
+    ".bc-icon-btn{position:relative;width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s cubic-bezier(.23,1,.32,1)}" +
+    ".bc-icon-btn:active{transform:scale(.96)}.bc-icon-btn svg{width:20px;height:20px}" +
+    ".bc-icon-btn:focus-visible{outline:2px solid var(--tl);outline-offset:2px}" +
+    ".bc-icon-dot{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--tl)}" +
+    ".bc-ctx-line{display:block;margin:6px 0 0;padding:4px 0;min-height:32px;border:0;background:none;color:var(--mut);font:500 12.5px var(--f);text-align:left;cursor:pointer}" +
+    ".bc-top-row .bc-seg{flex:1;min-width:0}" +
     ".bc-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px}",
     ".bc-top-row-doors{padding:2px 2px 0}",
     ".bc-brand-sub{font:500 13px var(--f);color:var(--mut)}",
@@ -3333,7 +3339,8 @@
     ".bc-btn-sm{min-height:47px;padding:6px 12px;font-size:13px}",
     ".bc-btn svg,.bc-btn-pri svg{width:14px;height:14px}",
     ".bc-link-btn{min-height:47px;border:0;background:none;color:var(--tl);font:600 14px var(--f);padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:4px}",
-    ".bc-view-toggle{min-height:47px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink2);font:600 13px var(--f);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;flex:none;transition:border-color 150ms var(--bc-ease),background 150ms var(--bc-ease),transform 120ms var(--bc-ease)}",
+    ".bc-view-toggle{min-height:47px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink2);font:600 13px var(--f);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;flex:none;transition:border-color 150ms var(--bc-ease),background 150ms var(--bc-ease),transform 120ms var(--bc-ease)}" +
+    ".bc-view-toggle.bc-icon-btn{width:44px;min-height:44px;height:44px;padding:0;gap:0}",
     ".bc-view-toggle:active{transform:scale(0.97);background:var(--track)}",
     ".bc-view-toggle svg{width:15px;height:15px;color:var(--tl);flex:none}",
 
