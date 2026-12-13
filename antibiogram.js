@@ -1112,7 +1112,8 @@
     var compassOn = !!(window.BC_UI && window.BC_UI.on());
     if (tab === "compass" && !compassOn) tab = "coverage";
     var shownTab = (tab === "sources" && !root.querySelector('.abg-tab[data-tab="sources"]')) ? "resistance" : tab;
-    root.classList.toggle("abg-on-spectrum", tab === "coverage");   // landscape phone: grid only (owner 2026-12-13)
+    root.classList.toggle("abg-on-spectrum", tab === "coverage");
+    root.classList.toggle("abg-on-compass", tab === "compass");   // iPhone: the page never pans sideways (owner recording 2026-12-13)   // landscape phone: grid only (owner 2026-12-13)
     [].forEach.call(root.querySelectorAll(".abg-tab"), function (b) { var on = b.getAttribute("data-tab") === shownTab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
     var body = root.querySelector("#abgBody"), keep = body.scrollTop;
     var prevSc = (tab === "coverage" && lastTab === "coverage") ? body.querySelector(".abg-scroll") : null;
@@ -1859,6 +1860,7 @@
       ".abg-reset-btn{border:none;background:rgba(100,116,139,.1);color:var(--mut);font:700 12px var(--f);padding:6px 11px;border-radius:20px;cursor:pointer;transition:background .15s,color .15s}",
       ".abg-reset-btn:active{background:var(--tls);color:var(--tl)}",
       ".abg-tabs{display:flex;gap:4px;padding:5px;margin:8px 16px 6px;background:rgba(0,0,0,.05);border-radius:14px;position:relative;z-index:10}",
+      "html #abgOverlay.abg-on-compass.abg:not(#_):not(#_) .abg-body{overflow-x:hidden;overscroll-behavior-x:none}",
       "@media (orientation:landscape) and (max-height:560px){html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) .abg-top,html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) .abg-tabs{display:none}html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) #abgBody{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}",
       "body.dark .abg-tabs{background:rgba(255,255,255,.07)}",
       ".abg-tab{flex:1;border:none;background:none;color:var(--mut);font:700 12.5px var(--f);padding:8px 10px;border-radius:10px;cursor:pointer;transition:all .18s cubic-bezier(.2,.8,.2,1);text-align:center}",
