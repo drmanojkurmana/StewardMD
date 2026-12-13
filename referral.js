@@ -320,6 +320,7 @@
   }
 
   function markCopied(btn, msgEl) {
+    try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {}
     toast("Invite code copied");
     if (msgEl) msgEl.textContent = "Invite code copied to clipboard.";
     if (btn) {
@@ -340,6 +341,7 @@
     var payload = formatShareText(c, days);
     if (hasSharePlugin()) {
       try {
+        try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
         return Promise.resolve(G.Capacitor.Plugins.Share.share(payload)).then(function () {
           return true;
         }, function (err) {

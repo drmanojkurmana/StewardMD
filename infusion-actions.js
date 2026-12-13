@@ -65,6 +65,7 @@
     window.INF._copy = function (e, i) {
       var text; try { text = JSON.parse(i); } catch (_) { text = i; }
       smdCopy(text).then(function (ok) {
+        if (ok) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }
         if (e) { var o = e.textContent; e.textContent = ok ? "✓ Copied" : "Copy — long-press to select"; setTimeout(function () { e.textContent = o; }, 1600); }
       });
     };
@@ -151,14 +152,14 @@
     // Best: write a branded HTML file and share it → iOS share sheet offers Print (AirPrint) / Save PDF.
     if (P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
       P.Filesystem.writeFile({ path: "stewardmd-infusion.html", data: html, directory: "CACHE", encoding: "utf8" })
-        .then(function (res) { return P.Share.share({ title: "StewardMD — " + sheet.title, url: res.uri, dialogTitle: "Print or share" }); })
+        .then(function (res) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: "StewardMD — " + sheet.title, url: res.uri, dialogTitle: "Print or share" }); })
         .catch(function () { shareTextOnly(); });
       return;
     }
     shareTextOnly();
     function shareTextOnly() {
-      try { if (P.Share && P.Share.share) { P.Share.share({ title: "StewardMD — " + sheet.title, text: plainText(sheet) }); return; } } catch (e) {}
-      try { if (navigator.share) { navigator.share({ text: plainText(sheet) }); } } catch (e) {}
+      try { if (P.Share && P.Share.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} P.Share.share({ title: "StewardMD — " + sheet.title, text: plainText(sheet) }); return; } } catch (e) {}
+      try { if (navigator.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} navigator.share({ text: plainText(sheet) }); } } catch (e) {}
     }
   }
 

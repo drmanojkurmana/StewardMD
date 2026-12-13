@@ -302,16 +302,18 @@
       if (native && C.Plugins && C.Plugins.Filesystem && C.Plugins.Share) {
         return blobToBase64(blob).then(function (b64) {
           return C.Plugins.Filesystem.writeFile({ path: fname, data: b64, directory: "CACHE" }).then(function (w) {
+            try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
             return C.Plugins.Share.share({ title: "My StewardMD learning streak", text: cap || "", url: w.uri, dialogTitle: "Share your achievement" });
           });
         });
       }
       var file = new File([blob], fname, { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
         return navigator.share({ files: [file], text: cap || "", title: "My StewardMD learning streak" });
       }
       downloadBlob(blob, fname);
-      try { if (navigator.clipboard && cap) navigator.clipboard.writeText(cap); } catch (e) {}
+      try { if (navigator.clipboard && cap) navigator.clipboard.writeText(cap).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); } catch (e) {}
       if (window.SMD_toast) window.SMD_toast("Card downloaded" + (cap ? " · caption copied" : ""));
       return null;
     });

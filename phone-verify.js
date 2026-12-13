@@ -417,7 +417,7 @@
     // The error line collapses when empty, so there is no dead gap above the buttons when nothing
     // is wrong, and the message is scrolled into view inside the card body when there is.
     e.classList.toggle("on", !!msg);
-    if (msg) { try { e.scrollIntoView({ block: "nearest" }); } catch (x) {} }
+    if (msg) { try { window.SMD_HAPTICS && SMD_HAPTICS.error(); } catch (x) {} try { e.scrollIntoView({ block: "nearest" }); } catch (x) {} }
   }
   function busy(on, id, label) {
     state.busy = on;

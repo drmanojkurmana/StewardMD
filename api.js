@@ -1172,7 +1172,7 @@
     var y0 = 0, dy = 0, drag = false;
     grab.addEventListener("pointerdown", function (e) { drag = true; y0 = e.clientY; dy = 0; try { grab.setPointerCapture(e.pointerId); } catch (x) {} });
     grab.addEventListener("pointermove", function (e) { if (!drag) return; dy = Math.max(0, e.clientY - y0); root.style.transform = dy ? ("translateY(" + (dy * 0.7) + "px)") : ""; });
-    grab.addEventListener("pointerup", function () { drag = false; if (dy > 90) { close(); } else { root.style.transform = ""; } dy = 0; });
+    grab.addEventListener("pointerup", function () { drag = false; if (dy > 90) { try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (x) {} close(); } else { root.style.transform = ""; } dy = 0; });
     grab.addEventListener("pointercancel", function () { drag = false; root.style.transform = ""; dy = 0; });
   }
   var dwOpen = false;

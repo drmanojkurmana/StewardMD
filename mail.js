@@ -714,6 +714,7 @@
       var name = String(j.filename || "attachment").replace(/[\/\\:*?"<>|]+/g, "_").slice(0, 120) || "attachment";
       if (G.SMD_IS_NATIVE && P && P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
         return P.Filesystem.writeFile({ path: name, data: j.base64, directory: "CACHE" }).then(function (r) {
+          try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
           return P.Share.share({ title: name, files: [r.uri], dialogTitle: "Open or save attachment" });
         });
       }
@@ -1002,6 +1003,7 @@
     var n = row.nextElementSibling;
     if (!n || !n.classList.contains("mm-ferr")) { n = D.createElement("div"); n.className = "mm-ferr"; n.setAttribute("role", "alert"); row.parentNode.insertBefore(n, row.nextSibling); }
     n.textContent = msg;
+    try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {}
     var inp = row.querySelector("input"); if (inp) { inp.setAttribute("aria-invalid", "true"); try { inp.focus(); } catch (e) {} }
   }
   function clearFieldError(t) {

@@ -1178,7 +1178,7 @@
           clearTimeout(G_.lp.timer);
           G_.lp.timer = G.setTimeout(function () {
             var api2 = lastApi || api;
-            if (api2 && api2.getV() === V) showPasteBubble(api2, lpPos.x, lpPos.y, lpPos.tx, lpPos.ty, n);
+            if (api2 && api2.getV() === V) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.medium(); } catch (x) {} showPasteBubble(api2, lpPos.x, lpPos.y, lpPos.tx, lpPos.ty, n); }
           }, 500);
           G_.lp.pos = lpPos;
         }

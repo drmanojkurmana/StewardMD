@@ -2744,12 +2744,12 @@
   function exportSummary() {
     var txt = buildSummary();
     function fallback() {
-      try { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Summary copied"); }
+      try { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand("copy"); ta.remove(); if (okc) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } toast("Summary copied"); }
       catch (e2) { toast("Select the summary text to copy"); }
     }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () { toast("Summary copied to clipboard"); }, fallback);
+        navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Summary copied to clipboard"); }, fallback);
       } else fallback();
     } catch (e) { fallback(); }
   }
@@ -2812,7 +2812,7 @@
       return;
     }
     try {
-      if (navigator.share) { navigator.share({ title: "StewardMD — Clinical Reasoning", text: txt }).catch(function () {}); return; }
+      if (navigator.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} navigator.share({ title: "StewardMD — Clinical Reasoning", text: txt }).catch(function () {}); return; }
     } catch (e) {}
     exportSummary(); // fallback: copy to clipboard
     toast("Sharing not supported here — copied instead.");

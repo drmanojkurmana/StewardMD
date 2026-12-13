@@ -1023,6 +1023,7 @@
         var text = grade().summaryOfFindingsText(table);
         var msg = container.querySelector("#rmdGradeCopyMsg");
         function done(ok) {
+          if (ok) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} }
           if (msg) msg.textContent = ok ? "Copied" : "Copy failed; select the table manually.";
           G.setTimeout(function () { if (msg) msg.textContent = ""; }, 2500);
         }

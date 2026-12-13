@@ -2311,12 +2311,13 @@
         try { ta.setSelectionRange(0, t.length); } catch (e) {}
         var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
         document.body.removeChild(ta);
+        if (ok) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }
         toast(ok ? "Notes copied" : "Copy not available on this device");
       } catch (e) { toast("Copy not available on this device"); }
     }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(t).then(function () { toast("Notes copied"); }, legacyCopy);
+        navigator.clipboard.writeText(t).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Notes copied"); }, legacyCopy);
         return;
       }
     } catch (e) {}

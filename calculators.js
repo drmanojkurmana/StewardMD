@@ -9086,7 +9086,7 @@
     var cp=document.getElementById("mcCopy_"+c.id);
     if(cp) cp.addEventListener("click", function(){
       var txt=c.title+": "+out.v+(out.u?" "+out.u:"")+". "+stripTags(out.i||"");
-      try{ if(navigator.clipboard) navigator.clipboard.writeText(txt); }catch(e){}
+      try{ if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ try{ window.SMD_HAPTICS && SMD_HAPTICS.success(); }catch(e0){} }, function(){}); }catch(e){}
       var cpl=cp.querySelector("span"); if(cpl){ cpl.textContent="Copied"; setTimeout(function(){ cpl.textContent="Copy result"; }, 1200); }
     });
   }

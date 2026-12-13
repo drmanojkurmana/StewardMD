@@ -6,6 +6,7 @@
   "use strict";
 
   var SAFETY_LINE = "Check allergies, pregnancy and local protocol before giving. Standard adult doses from BNF, IDSA and FDA labels, with kidney and liver rules applied. Verify every dose before giving.";
+  function haptic(kind) { try { var H = root.SMD_HAPTICS; if (H && typeof H[kind] === "function") H[kind](); } catch (e) {} }
 
   /* Single canonical map covering every BugCompass drug id (verified for all 30 EVERYDAY drugs).
    * doseCalc: exact drug name in data/dose-rules.json.gz (null means show monograph text + Check dose).
@@ -1403,6 +1404,7 @@
     state.patientPickerOpen = false;
     state.lastUndo = res && res.undo ? res.undo : null;
     paint();
+    haptic("success");
     var who = target.label || "patient";
     toastMsg("Added " + items.length + " antibiotic" + (items.length === 1 ? "" : "s") + " to " + who);
   }
@@ -2006,11 +2008,13 @@
         try {
           if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) {
             root.navigator.clipboard.writeText(txt).then(function () {
+              haptic("success");
               toastMsg("Prescription copied");
             }).catch(function () { toastMsg("Prescription ready"); });
             return;
           }
         } catch (err3) {}
+        haptic("success");
         toastMsg("Prescription copied");
         return;
       }
@@ -2019,6 +2023,7 @@
         buildRxReportHtmlAsync().then(function (html) {
           try {
             if (root.SMD_NATIVE && typeof root.SMD_NATIVE.sharePdfFromHtml === "function") {
+              haptic("light");
               root.SMD_NATIVE.sharePdfFromHtml(html, "bugcompass-rx", "BugCompass prescription").catch(function () {});
               return;
             }

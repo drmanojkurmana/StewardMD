@@ -186,8 +186,14 @@
     var p = swParts(sw), max = swMax(sw);
     x = Math.max(0, Math.min(max, x));
     p.x = x;
-    var t = x / max, ready = t >= SW_COMMIT;
+    var t = x / max, ready = t >= SW_COMMIT, wasReady = sw.classList.contains("is-ready");
     sw.classList.toggle("is-ready", ready);
+    if (ready && !wasReady && sw.__drag && !sw.__busy && !sw.__readyTick) {
+      sw.__readyTick = true;
+      haptic("selection");
+    } else if (!ready) {
+      sw.__readyTick = false;
+    }
     p.thumb.style.transform = "translate3d(" + x + "px,0,0) scale(" + (ready ? 1.06 : 1 + t * 0.025) + ")";
     p.trail.style.width = x > 1 ? (x + p.thumb.offsetWidth * 0.65 + 6) + "px" : "0px";
     p.trail.style.opacity = String(Math.min(1, t * 1.35));
@@ -275,6 +281,7 @@
     root.cancelAnimationFrame(sw.__raf);
     sw.__busy = false;
     sw.__drag = false;
+    sw.__readyTick = false;
     sw.classList.remove("is-war", "is-clashing", "is-dragging", "is-springing", "is-ready");
     var rings = sw.parentNode.querySelectorAll(".bc-swipe-ring"), i;
     for (i = 0; i < rings.length; i++) rings[i].classList.remove("fire");
@@ -325,6 +332,7 @@
     root.cancelAnimationFrame(sw.__raf);
     sw.__downAt = Date.now();
     sw.__moved = false;
+    sw.__readyTick = false;
     var x0 = e.clientX, start = swParts(sw).x, id = e.pointerId;
     try { sw.setPointerCapture(id); } catch (eCap) {}
     function move(ev) {
@@ -2164,12 +2172,14 @@
         var b = Engine().battle(inp.drugIds, inp.targetSpec, ctx);
         var summary = "BugCompass battle report: Kills " + b.counts.defeated + " of " + b.counts.total + " bugs. " + buildPlainBattleSummary(b, inp.drugIds);
         root.navigator.share({ title: "BugCompass battle report", text: summary }).catch(function () {});
+        haptic("light");
         return;
       }
     }
     buildBattleReportHtmlAsync(ctx).then(function (html) {
       try {
         if (root.SMD_NATIVE && typeof root.SMD_NATIVE.sharePdfFromHtml === "function") {
+          haptic("light");
           root.SMD_NATIVE.sharePdfFromHtml(html, "bugcompass-battle", "BugCompass battle report").catch(function () {});
           return;
         }
@@ -2348,6 +2358,7 @@
         var vel = cur.dy / elapsed;
         dlg.style.transition = "transform 240ms cubic-bezier(0.23, 1, 0.32, 1)";
         if (cur.dy > 84 || vel > 0.11) {
+          haptic("selection");
           dlg.style.transform = "translate3d(0,100%,0)";
           setTimeout(function () {
             closeKind(kind);
@@ -2967,7 +2978,7 @@
         saveCart();
         state.cartBump = true;
         state.addedDrugId = drugId;
-        haptic("light");
+        haptic("success");
         playSound("tick");
         if (state.cart.length === 4 && api.toast) {
           api.toast("Most infections need only 1-2 drugs");
