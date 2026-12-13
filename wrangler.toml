@@ -163,6 +163,8 @@ MAIK_ENFORCE_CAPS = "1"
 # Owner 2026-12-09: new features ON. RZP_SUBS_ON stays invisible to users until RZP_PLAN_* ids are set (rzpSubsOffered).
 REFERRAL2_ON = "1"
 PREP_COHORT_ON = "1"
+# Owner 2026-12-13 (Bet 1): PrepNucleus usage counters by hashed id, counts only. "0" stops them (the app then stops sending).
+PREP_METRICS_ON = "1"
 SEO_PAGES_ON = "1"
 RZP_SUBS_ON = "1"
 # Experimental Access code-gate ENFORCEMENT for the imaging AI cloud-compute endpoints. "1" = the
@@ -243,6 +245,8 @@ MAIK_ENFORCE_CAPS = "1"   # enforce per-user/per-module AI daily+rate caps (owne
 # Owner 2026-12-09: new features ON. RZP_SUBS_ON stays invisible to users until RZP_PLAN_* ids are set (rzpSubsOffered).
 REFERRAL2_ON = "1"
 PREP_COHORT_ON = "1"
+# Owner 2026-12-13 (Bet 1): PrepNucleus usage counters by hashed id, counts only. "0" stops them (the app then stops sending).
+PREP_METRICS_ON = "1"
 SEO_PAGES_ON = "1"
 RZP_SUBS_ON = "1"
 EXPERIMENTAL_ENFORCE_SKNX = "1"   # imaging code-gate enforced server-side (owner + code-holders only); "0" reverts

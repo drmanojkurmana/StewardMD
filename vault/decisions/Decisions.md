@@ -12991,3 +12991,17 @@ Keep it that way: new sync features get a request budget like this before they s
   credential, so enforcing would strand them on old bundles. Revisit after the app sends App Check on every launch.
 - Left as is by owner: AI-drafted content labels, the 47 PUBLIC-RELEASE-GATE waivers, Play Billing (later),
   non-commercial image licences (after 11 Dec 2026).
+
+## 2026-12-13 - PrepNucleus 10x: The Daily for everyone, usage counters, one points system and leagues, lean home
+Owner approved Bets 1, 3, 4, 5, 6 of vault/plans/prep-competitor-audit-2026-12-12.md (not Bet 2, the doctor-checked
+core bank). Daily window chosen by the owner: 19:00 to 23:00 IST. Choices made in the build:
+- The Daily needs a sign-in, not Arena consent; the public board stays consent-first (non-players count in rank and
+  percentile, see only their own). Old sprint ids keep consent, so stored boards do not change meaning.
+- Usage counters are counts by hashed id with a fixed surface list, never question ids or text; max-merge so a resend
+  cannot inflate. Cost: at most one small D1 upsert per student per 10 min of use.
+- Leagues are default ON but anonymous ("Student 4f2a") until the student shows a short name; Leave deletes the rows.
+  Points are the phone's own count, capped and only raised within a week (the cohort board's trust model).
+- Points reward effort as well as accuracy (1 an answer, 1 more when right) so hard questions are not avoided.
+- The lean home hides rows, never removes them; the counters decide what comes back after 60 days.
+- Owner, mid-build: the result screens must feel premium (motion, achievement, celebration): dark stage, drawn ring,
+  count-up, badge, confetti once per Daily for a strong night; reduced motion shows the final state.

@@ -6,7 +6,7 @@
 import { verifiedClaimsFor } from "../../../_fbauth.js";
 import { ownerOK } from "../../../_adminauth.js";
 import { uidHash } from "../../../_prep-arena.js";
-import { clean, record, summary } from "../../../_prep-metrics.js";
+import { clean, record, summary, ensureMetricsTables } from "../../../_prep-metrics.js";
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
@@ -14,6 +14,7 @@ export async function handle(request, env, path, now = Date.now()) {
   if (String(env && env.PREP_METRICS_ON) !== "1") return json({ error: "not-found" }, 404);
   const db = env && env.PREP_ARENA_DB;
   if (!db) return json({ error: "not-configured" }, 503);
+  await ensureMetricsTables(db);
   const p = String(path || "").split("/").filter(Boolean);
   if (request.method === "GET" && p[0] === "summary") {
     if (!(await ownerOK(request, env))) return json({ error: "forbidden" }, 403);

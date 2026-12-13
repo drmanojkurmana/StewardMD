@@ -1659,6 +1659,7 @@
     if (G.PREP_SETUP && G.PREP_SETUP.back()) return true;   // the practice setup sheet (prep-setup.js)
     // Arena: a sheet closes first; a live battle asks before it is left.
     if (G.PREP_ARENA && G.PREP_ARENA.back && G.PREP_ARENA.back()) return true;
+    if (G.PREP_GOAL && G.PREP_GOAL.back && G.PREP_GOAL.back()) return true;
     if (G.PREP_COHORT && G.PREP_COHORT.back && G.PREP_COHORT.back()) return true;
     if (G.STUDY && G.STUDY.back()) return true;
     if (G.PREP_FLASH && G.PREP_FLASH.back()) return true;
@@ -1789,6 +1790,7 @@
     try { if (G.PREP_ARENA && G.PREP_ARENA.leave) G.PREP_ARENA.leave(); } catch (e) {}
     try { if (G.PREP_COHORT && G.PREP_COHORT.leave) G.PREP_COHORT.leave(); } catch (e) {}
     try { if (G.PREP_METRICS) G.PREP_METRICS.closed(); } catch (e) {}
+    try { if (G.PREP_GOAL) G.PREP_GOAL.leave(); } catch (e) {}
     try { if (G.PREP_LESSONS) G.PREP_LESSONS.leave(); } catch (e) {}
     try { if (G.PREP_PYQ) G.PREP_PYQ.leave(); } catch (e) {}
     try { if (G.PREP_RAD) G.PREP_RAD.leave(); } catch (e) {}
@@ -2171,7 +2173,13 @@
       if (grid) grid.innerHTML = subs.map(function (sb) { return tile(sb, st.ix[sb.id]); }).join("");
     });
   }
+  /* Lean home (owner 2026-12-13, Bet 5 of vault/plans/prep-competitor-audit-2026-12-12.md): the goal card and The Daily
+     lead; Practise shows 4 tiles (My mistakes, Weak areas, Cards due, Custom) and More practice opens the rest in place;
+     Play shows 3 games and More games. Every row stays in the page. Flag smd_prep_lean default ON; "0" or ?lean=0 is the
+     previous home. The usage counters (prep-metrics.js) decide what comes back. */
+  function leanOn() { try { var q = (G.location.search.match(/[?&]lean=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on"; return G.localStorage.getItem("smd_prep_lean") !== "0"; } catch (e) { return true; } }
   function renderHome() {
+    var lean = leanOn();
     var s = load(), ex = examOf(s.exam), scope = ssScope(), subs = scope ? planSubjects() : subjectsOf(s.exam), arena = arenaOn();
     // The exam is asked once (onboarding, prep-plan.js) and kept in the synced store; it changes only in Settings (the
     // plan sheet's Exam row), so home shows no exam switcher. Without prep-plan.js the old exam tabs stay.
@@ -2200,35 +2208,40 @@
       // (prep-plan.js); the older Today card without it. IQoach sits after Practise.
       // Question of the day (prep50): one bank question a day, the same for the whole day; drawn once the subject indexes
       // are read (below). Hidden offline when its module is not on this phone.
+      // Points, daily goal and weekly league (prep-goal.js) and The Daily (prep-arena.js, 19:00 to 23:00 IST), owner
+      // 2026-12-13: first on the lean home, under Today's plan otherwise.
+      (lean ? goalDaily(arena) : "") +
       (G.PREP_PLAN ? G.PREP_PLAN.homeHtml(HOST, qotdSec) : qotdSec + '<h2 class="pn-h">Today</h2>' + planCard(s)) +
-      // The Daily (prep-arena.js, owner 2026-12-13): 19:00 to 23:00 IST, every signed-in student; under Today's plan.
-      (arena && G.PREP_ARENA.dailyCardHtml ? G.PREP_ARENA.dailyCardHtml(HOST) : "") +
+      (lean ? "" : goalDaily(arena)) +
       '<h2 class="pn-h">Practise</h2>' +
       '<button type="button" class="pn-next" data-act="solvenext" id="pnNext"' + (nx0 ? ' data-s="' + esc(nx0.subject) + '" data-m="' + esc(nx0.module) + '"' : " hidden") + '><span class="pn-ri" aria-hidden="true">' + ico("target") + '</span><span class="pn-rb"><small>Solve next</small><b id="pnNextT">' + (nx0 ? esc(nextLabel(nx0)) : "") + "</b></span>" + ico("chev") + "</button>" +
       // PrepReels (prep-medigram.js): the one swipe feed (Play's Swipe feed opens it too).
       (G.PREP_MEDIGRAM ? G.PREP_MEDIGRAM.homeHtml(HOST) : "") +
       // With the tab bar the Practise rows are a grid of icon tiles (prep.css .pn-grid4), the same rows and actions.
-      '<div class="pn-group' + (tabbed ? " pn-grid4" : "") + '">' +
+      '<div class="pn-group' + (tabbed ? " pn-grid4" : "") + (lean ? " pn-lean" + (st.moreP ? " pn-xopen" : "") : "") + '">' +
+      (lean ? row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") + (G.PREP_PLAN ? row("weak", ico("target"), "Weak areas", "Mistakes and modules under 60%") : "") +
+        (G.PREP_FLASH ? G.PREP_FLASH.homeRow(HOST) : "") + row("custom", ico("plus"), "Custom module", "Your own mix and count") +
+        row("more-p", ico(st.moreP ? "close" : "dots"), st.moreP ? "Fewer" : "More practice", "Nucleus360, ReWise, bookmarks, papers, decks") + '<div class="pn-xt">' : "") +
       // Nucleus360 (prep-nucleus360.js): learn a topic A to Z. Was only a button inside a module; it leads the Practise group now.
       (G.PREP_NUCLEUS360 && G.PREP_NUCLEUS360.on() ? row("n360-hub", ico("grid"), "Nucleus360", "Learn a topic A to Z through MCQs") : "") +
       (G.PREP_TT ? G.PREP_TT.homeRow(HOST) : "") +
-      row("custom", ico("plus"), "Custom module", "Your own mix and count") +
+      (lean ? "" : row("custom", ico("plus"), "Custom module", "Your own mix and count") +
       row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") +
-      (G.PREP_PLAN ? row("weak", ico("target"), "Weak areas", "Mistakes and modules under 60%") : "") +
+      (G.PREP_PLAN ? row("weak", ico("target"), "Weak areas", "Mistakes and modules under 60%") : "")) +
       row("bookmarks", ico("bm"), "Bookmarks", fmt(nb) + " saved") +
       // Previous year papers (prep-pyq.js): NEET-PG recall papers only, so the row shows on that tab.
       (G.PREP_PYQ && s.exam === "neet-pg" ? G.PREP_PYQ.homeRow(HOST) : "") +
       (tabbed ? "" : (G.PREP_TOOLS ? G.PREP_TOOLS.notebookRow(HOST) : "") + row("mocks", ico("clock"), "Mock exam", "Full pattern, marked")) +
       // Cards due (prep-flash.js): shows once the student has studied any module card.
-      (G.PREP_FLASH ? G.PREP_FLASH.homeRow(HOST) : "") +
+      (G.PREP_FLASH && !lean ? G.PREP_FLASH.homeRow(HOST) : "") +
       (G.PREP_C ? row("c-home", ico("deck"), "Your decks", "Questions and cards from your PDF or notes") : "") +
       // Focus (prep-focus.js): its own tile, amber so it is seen (owner 2026-11-28); Play's Focus row stays too.
       (G.PREP_FOCUS ? G.PREP_FOCUS.homeRow(HOST) : "") +
       (G.STUDY ? G.STUDY.homeRow(HOST) : "") +
-      "</div>" +
+      (lean ? "</div>" : "") + "</div>" +
       // IQoach (My coaching): due today, groups, pairs and Ask MaiK. Nothing without the coach file.
       coachHomeHtml() +
-      (G.PREP_PLAY ? G.PREP_PLAY.homeHtml(HOST) : "") +
+      (G.PREP_PLAY ? G.PREP_PLAY.homeHtml(HOST, lean) : "") +
       psHomeHtml(s) +
       (scope ? ssHomeSubjects(scope, subs, known) :
       // The first 6 subjects, then "Show all" opens the rest in place (prep.css .pn-cut); every subject is also in Tests, QBank.
@@ -2243,6 +2256,7 @@
       '<p class="pn-note">Practice and progress stay on this device.</p></div>');
     if (G.PREP_COHORT && G.PREP_COHORT.enabled()) G.PREP_COHORT.homeMounted(HOST);
     if (arena) G.PREP_ARENA.homeMounted(HOST);
+    if (G.PREP_GOAL && G.PREP_GOAL.enabled()) G.PREP_GOAL.homeMounted(HOST);
     if (G.PrepPro) G.PrepPro.homeMounted(HOST);
     if (G.PREP_PLAY && G.PREP_PLAY.homeMounted) G.PREP_PLAY.homeMounted(HOST);
     Promise.all(subs.map(function (sb) { return loadIndex(sb.id); })).then(function () {
@@ -2254,6 +2268,10 @@
       if (nx && el) { el.hidden = false; el.setAttribute("data-s", nx.subject); el.setAttribute("data-m", nx.module); root.querySelector("#pnNextT").textContent = nextLabel(nx); }
       qotdMount(subs, s);
     }, function () { var q = root && root.querySelector("#pnQotd.pn-qotd-wait"); if (q) q.hidden = true; });
+  }
+  // The goal card and The Daily card, in that order (each empty when its module is off or missing).
+  function goalDaily(arena) {
+    return (G.PREP_GOAL && G.PREP_GOAL.enabled() ? G.PREP_GOAL.cardHtml(HOST) : "") + (arena && G.PREP_ARENA.dailyCardHtml ? G.PREP_ARENA.dailyCardHtml(HOST) : "");
   }
   /* ---------- question of the day (prep50) ----------
      One real bank question a day: the day picks a module of the exam's subjects already on this phone, the day
@@ -3417,6 +3435,8 @@
     if (G.PREP_COHORT && chosen >= 0 && G.PREP_COHORT.noteAnswer) G.PREP_COHORT.noteAnswer(s, ok);
     // Usage counters (prep-metrics.js): today's answer count only, never the question.
     if (G.PREP_METRICS && chosen >= 0) G.PREP_METRICS.answer(ok);
+    // Nucleus points (prep-goal.js): 1 an answer, 1 more when right.
+    if (G.PREP_GOAL && chosen >= 0) G.PREP_GOAL.add("answer", ok);
     // Mistakes (bank questions only; a deck's questions live in Layer C storage): kept until answered right.
     // PYQ items live in their paper, not a module file, so My mistakes (which reloads modules) leaves them out.
     if (it._s !== "deck" && !it._py) { if (ok) delete s.mt[it.id]; else s.mt[it.id] = [it._s, it._m || it.t, (s.mt[it.id] || [])[2] || null, Date.now(), String(it.q || "").slice(0, 140)]; }
@@ -5242,7 +5262,9 @@
     // Sound (prep-sound.js) owns every data-act starting "s-" except "sp-" (the Spotify mini-player owns that; its check runs later).
     if (a.indexOf("s-") === 0 && a.indexOf("sp-") !== 0 && G.PREP_SOUND) return G.PREP_SOUND.act(a, b, HOST);
     if (a.indexOf("n360-") === 0 && G.PREP_NUCLEUS360) return G.PREP_NUCLEUS360.act(a, b, HOST);
+    if (a.indexOf("gl-") === 0 && G.PREP_GOAL) return G.PREP_GOAL.act(a, b, HOST);
     if (a === "back") return back();
+    if (a === "more-p") { st.moreP = !st.moreP; return rerender(); }
     if (a === "retry") { close(); return open(); }
     if (a === "exam") { s.exam = v; save(); nav(0); return rerender(); }
     if (a === "subject") { st.filter = "all"; var sid = b.getAttribute("data-s"); return push(function () { renderSubject(sid); }); }

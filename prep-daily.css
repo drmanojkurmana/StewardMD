@@ -103,3 +103,18 @@
   .pn-root .dy-ring .ar { stroke-dashoffset: var(--dy-off, 603); }
   .pn-root .dy-bar i { width: var(--w); }
 }
+
+/* The Daily card on home (prep-arena.js dailyCardInner): a night-sky card; a pulsing dot while it is open, a gold
+   edge when tonight's result is ready. */
+.pn-root .pn-daily .pn-daily-b { position: relative; overflow: hidden; width: 100%; max-width: none; margin: 0; min-height: 76px; border-radius: 22px; color: #fff;
+  border: 1px solid rgba(255,255,255,.1); background: linear-gradient(135deg, #2b1f4d 0%, #142242 55%, #0a1224 100%); box-shadow: 0 14px 32px -22px rgba(20,20,60,.9); }
+.pn-root .pn-daily .pn-daily-b::before { content: ""; position: absolute; right: -40px; top: -60px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(160,110,255,.45), transparent 65%); filter: blur(24px); pointer-events: none; }
+.pn-root .pn-daily .pn-daily-b .pn-rb small { color: #ffe29a; font-weight: 700; }
+.pn-root .pn-daily .pn-daily-b .pn-rb b { color: #fff; }
+.pn-root .pn-daily .pn-daily-b .pn-ri { position: relative; background: linear-gradient(145deg, #ffe29a, #f0a53c); color: #1b1405; box-shadow: 0 0 0 0 rgba(246,196,83,.6); }
+.pn-root .pn-daily .pn-daily-b.live .pn-ri { animation: dy-pulse 1.8s ease-out infinite; }
+.pn-root .pn-daily .pn-daily-b.live .pn-ri::after { content: ""; position: absolute; right: -1px; top: -1px; width: 11px; height: 11px; border-radius: 50%; background: #ff4d5e; border: 2px solid #142242; }
+.pn-root .pn-daily .pn-daily-b.res { border-color: rgba(246,196,83,.65); box-shadow: 0 0 0 1px rgba(246,196,83,.35), 0 14px 32px -18px rgba(246,196,83,.6); }
+.pn-root .pn-daily .pn-daily-b svg:last-child { color: rgba(255,255,255,.6); }
+@keyframes dy-pulse { 0% { box-shadow: 0 0 0 0 rgba(246,196,83,.6); } 70% { box-shadow: 0 0 0 14px rgba(246,196,83,0); } 100% { box-shadow: 0 0 0 0 rgba(246,196,83,0); } }
+@media (prefers-reduced-motion: reduce) { .pn-root .pn-daily .pn-daily-b.live .pn-ri { animation: none; } }

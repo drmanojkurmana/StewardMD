@@ -430,7 +430,7 @@
       var key = j.key || {};
       r.items.forEach(function (it) { if (key[it.id] != null) it.a = Number(key[it.id]); });
       ev.done = true;
-      if (isDaily2(ev)) { saveDaily(ev.id, { r: j.right || 0, n: r.items.length, g: dailyGrid(r.items, r.ans), s: j.score }); if (G.PREP_METRICS) G.PREP_METRICS.daily(); }
+      if (isDaily2(ev)) { saveDaily(ev.id, { r: j.right || 0, n: r.items.length, g: dailyGrid(r.items, r.ans), s: j.score }); if (G.PREP_METRICS) G.PREP_METRICS.daily(); if (G.PREP_GOAL) G.PREP_GOAL.add("daily"); }
       r.arena = { state: "done", res: j }; H.rerender();
       api("GET", "events/" + encodeURIComponent(ev.id) + "/board?around=me").then(function (b) { r.arena.board = b; if (H.run_() === r) H.rerender(); }, function () {});
     // 409 (already in) and 410 (too late) are final; anything else keeps the answers for "Send again".
@@ -488,16 +488,16 @@
   }
   function dailyCardInner() {
     var now = Date.now(), lab = "The Daily \u00b7 7 to 11 pm \u00b7 20 questions";
-    var shell = function (line, act, v, attr) {
-      return '<button type="button" class="pn-next pn-daily-b" data-act="' + act + '"' + (v ? ' data-v="' + esc(v) + '"' : "") + '><span class="pn-ri" aria-hidden="true">' + H.ico("bolt") + '</span><span class="pn-rb"><small>' + esc(lab) + "</small><b" + (attr || "") + ">" + esc(line) + "</b></span>" + H.ico("chev") + "</button>";
+    var shell = function (line, act, v, attr, cls) {
+      return '<button type="button" class="pn-next pn-daily-b' + (cls ? " " + cls : "") + '" data-act="' + act + '"' + (v ? ' data-v="' + esc(v) + '"' : "") + '><span class="pn-ri" aria-hidden="true">' + H.ico("bolt") + '</span><span class="pn-rb"><small>' + esc(lab) + "</small><b" + (attr || "") + ">" + esc(line) + "</b></span>" + H.ico("chev") + "</button>";
     };
     if (!online()) return shell("Needs a connection", "a-daily");
     if (!user()) return shell("Sign in to take tonight's Daily", "a-daily");
     if (!A.events) return shell("Loading\u2026", "a-daily");
     var d = dailyState(A.events, now);
-    if (d.k === "result") return shell("Tonight's result is ready", "a-dres", d.ev.id);
+    if (d.k === "result") return shell("Tonight's result is ready", "a-dres", d.ev.id, null, "res");
     if (d.k === "done") return shell(eventLine(d.ev, now), "a-dshare", d.ev.id, ' data-cd="' + esc(d.ev.id) + '"');
-    if (d.k === "live") return shell(d.ev.started ? "In progress, resume" : "Open now till 11 pm, same set for everyone", "a-daily");
+    if (d.k === "live") return shell(d.ev.started ? "In progress, resume" : "Open now till 11 pm", "a-daily", null, null, "live");
     if (d.k === "soon") return shell(eventLine(d.ev, now), "a-daily", null, ' data-cd="' + esc(d.ev.id) + '"');
     return "";
   }

@@ -552,11 +552,18 @@
   }
 
   /* ---------- home ---------- */
-  function homeHtml(h) {
+  /* lean (prep.js leanHome, owner 2026-12-13 "cut Play to 3"): Spot diagnosis, Boss, 1v1 battle and a More games card
+     that brings back the full strip for this visit. The weekly league (prep-goal.js) replaces Season there. */
+  function homeHtml(h, lean) {
     H = h;
     var s = freezeTick(), sp = s.spot && s.spot.day === istDay(Date.now()) ? s.spot : null;
     var beaten = Object.keys(s.boss || {}).filter(function (k) { return s.boss[k].won; }).length;
     var arena = !!(G.PREP_ARENA && G.PREP_ARENA.enabled && G.PREP_ARENA.enabled());
+    if (lean && !P.allGames) return '<h2 class="pn-h">Play</h2><div class="pn-group pn-strip">' +
+      card("spot", "v-spot", "Daily case", sp ? (sp.ok ? "Right in " + (sp.ms / 1000).toFixed(1) + " s today" : "Done for today") + " · see the board" : "One image, 10 seconds, everyone gets the same") +
+      card("boss", "v-boss", "Boss battles", (beaten ? beaten + " beaten · " : "") + BOSS_N + " hard questions, " + BOSS_LIVES + " lives") +
+      (arena ? card("season", "a-battle", "1v1 battle", "7 questions, 20 seconds each, live") : "") +
+      card("quick", "v-all", "More games", "Quick fire, Voice mode, Focus, Wrapped") + "</div>";
     // A sideways strip of cards (prep.css .pn-strip). Swipe feed is PrepReels now (reels()); its row stays only without it.
     return '<h2 class="pn-h">Play</h2><div class="pn-group pn-strip">' +
       (reels() ? "" : card("feed", "v-feed", "Swipe feed", "Questions, pearls and images, one swipe each")) +
@@ -749,6 +756,7 @@
     var right = r.items.filter(function (it, i) { return r.ans[i] === it.a; }).length, answered = r.ans.filter(function (x) { return x >= 0; }).length;
     r.bossWon = !r.bossLost && answered === r.items.length;
     b.tries = (b.tries || 0) + 1; b.best = Math.max(b.best || 0, right); if (r.bossWon && !b.won) b.won = Date.now();
+    if (r.bossWon) { try { if (G.PREP_GOAL) G.PREP_GOAL.add("boss"); } catch (e) {} }
     r.bossRight = right; H.save();
     bossResult(r);
     // Owner 2026-11-11: beating a boss is a full celebration (card, big confetti, celebration buzz), once per fight.
@@ -1842,6 +1850,7 @@
     if (a === "v-feed") return feed();
     if (a === "v-fa") return feedAnswer(b);
     if (a === "v-more") return feedMore();
+    if (a === "v-all") { P.allGames = true; return H.rerender(); }
     if (a === "v-spot") return openSpot();
     if (a === "v-spotgo") return spotGo();
     if (a === "v-spota") return spotAnswer(Number(b.getAttribute("data-k")));

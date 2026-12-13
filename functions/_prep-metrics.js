@@ -6,6 +6,15 @@
  * send never lowers a count. Surfaces come from a fixed list; anything else is dropped. No question ids, no text. */
 
 export const IST = 5.5 * 3600e3, DAY = 86400e3;
+// The same tables as migration 0013, made on first use so a missing migration never fails a send.
+export const METRICS_DDL = [
+  "CREATE TABLE IF NOT EXISTS prep_metrics_users (uidh TEXT PRIMARY KEY, first_dn INTEGER NOT NULL, exam TEXT)",
+  "CREATE INDEX IF NOT EXISTS prep_metrics_users_first ON prep_metrics_users (first_dn)",
+  "CREATE TABLE IF NOT EXISTS prep_metrics_day (uidh TEXT NOT NULL, dn INTEGER NOT NULL, q INTEGER NOT NULL DEFAULT 0, ok INTEGER NOT NULL DEFAULT 0, plan_done INTEGER NOT NULL DEFAULT 0, plan_total INTEGER NOT NULL DEFAULT 0, daily INTEGER NOT NULL DEFAULT 0, streak INTEGER NOT NULL DEFAULT 0, pts INTEGER NOT NULL DEFAULT 0, goal INTEGER NOT NULL DEFAULT 0, s TEXT, PRIMARY KEY (uidh, dn))",
+  "CREATE INDEX IF NOT EXISTS prep_metrics_day_dn ON prep_metrics_day (dn)",
+];
+let _ensured = false;
+export async function ensureMetricsTables(db) { if (_ensured) return; for (const q of METRICS_DDL) await db.prepare(q).run(); _ensured = true; }
 export const dnOf = (t) => Math.floor((t + IST) / DAY);
 export const EXAMS = { "neet-pg": 1, "neet-ss": 1, usmle: 1, fmge: 1 };
 // The surface names the app may count (prep-metrics.js maps its data-act values onto these).
