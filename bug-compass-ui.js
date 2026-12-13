@@ -167,6 +167,191 @@
     } catch (e) {}
   }
 
+  /* Swipe-to-start war (owner design 2026-12-13): drag the swords thumb right; past 78% the swords clash,
+     a shockwave and sparks fire, then the prescription opens. A plain tap nudges the thumb as a hint;
+     keyboard and VoiceOver activation run the swipe for you. Reduced motion skips straight to the prescription. */
+  var SW_CHEV = '<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2.5L7.5 8L2 13.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SW_COMMIT = 0.78;
+  var SW_SPARK = ["#FEF08A", "#FBBF24", "#F97316", "#EF4444"];
+  function swParts(sw) {
+    if (!sw.__p) {
+      sw.__p = { thumb: sw.querySelector(".bc-swipe-thumb"), trail: sw.querySelector(".bc-swipe-trail"), idle: sw.querySelector(".bc-swipe-idle"),
+        l: sw.querySelector(".bc-swipe-thumb .bc-sw-l"), r: sw.querySelector(".bc-swipe-thumb .bc-sw-r"), x: 0 };
+    }
+    return sw.__p;
+  }
+  function swMax(sw) { return Math.max(1, sw.clientWidth - swParts(sw).thumb.offsetWidth - 12); }
+  function swReplay(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  function swRender(sw, x) {
+    var p = swParts(sw), max = swMax(sw);
+    x = Math.max(0, Math.min(max, x));
+    p.x = x;
+    var t = x / max, ready = t >= SW_COMMIT;
+    sw.classList.toggle("is-ready", ready);
+    p.thumb.style.transform = "translate3d(" + x + "px,0,0) scale(" + (ready ? 1.06 : 1 + t * 0.025) + ")";
+    p.trail.style.width = x > 1 ? (x + p.thumb.offsetWidth * 0.65 + 6) + "px" : "0px";
+    p.trail.style.opacity = String(Math.min(1, t * 1.35));
+    p.idle.style.opacity = String(Math.max(0, 1 - t * 1.45));
+    p.idle.style.transform = "translate3d(" + (t * 18) + "px,0,0)";
+    if (p.l) p.l.style.transform = "rotate(" + (-t * 22) + "deg) translate(" + (-t * 3.8) + "px," + (-t * 1.2) + "px)";
+    if (p.r) p.r.style.transform = "rotate(" + (t * 22) + "deg) translate(" + (t * 3.8) + "px," + (-t * 1.2) + "px)";
+    if (sw.__drag && t > 0.12 && Math.random() < 0.45 + t * 0.4) swSparks(sw, x, 1, false);
+  }
+  /* Particles live on one canvas per Start war stage; the loop stops as soon as the last spark fades. */
+  function swFx(sw) {
+    var stage = sw.parentNode, c = stage.__fx;
+    if (!c) {
+      c = root.document.createElement("canvas");
+      c.className = "bc-swipe-fx";
+      c.setAttribute("aria-hidden", "true");
+      stage.appendChild(c);
+      stage.__fx = c;
+      stage.__pts = [];
+    }
+    var cr = c.getBoundingClientRect(), sr = sw.getBoundingClientRect(), dpr = Math.min(root.devicePixelRatio || 1, 2);
+    if (c.width !== Math.round(cr.width * dpr) || c.height !== Math.round(cr.height * dpr)) {
+      c.width = Math.round(cr.width * dpr);
+      c.height = Math.round(cr.height * dpr);
+    }
+    var ctx = c.getContext && c.getContext("2d");
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { stage: stage, ctx: ctx, w: cr.width, h: cr.height, ox: sr.left - cr.left, oy: sr.top - cr.top, sh: sr.height, sw: sr.width };
+  }
+  function swSparks(sw, x, n, burst) {
+    if (prefersReducedMotion()) return;
+    var fx = swFx(sw);
+    if (!fx.ctx) return;
+    var pts = fx.stage.__pts, i, a, v;
+    for (i = 0; i < n; i++) {
+      if (burst) {
+        a = Math.random() * Math.PI * 2;
+        v = 2 + Math.random() * 5.6;
+        pts.push({ x: fx.ox + fx.sw * 0.42 + (Math.random() - 0.5) * 10, y: fx.oy + fx.sh / 2 + (Math.random() - 0.5) * 10,
+          vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.5, s: 1.5 + Math.random() * 2.5, a: 1, d: 0.022 + Math.random() * 0.024,
+          g: 1, c: i % 5 === 0 ? "#FFFFFF" : SW_SPARK[i % 4] });
+      } else {
+        pts.push({ x: fx.ox + 6 + x + 8, y: fx.oy + fx.sh / 2 + (Math.random() - 0.5) * 30,
+          vx: -(0.8 + Math.random() * 1.8), vy: (Math.random() - 0.5) * 1.2, s: 1.2 + Math.random() * 2, a: 0.9,
+          d: 0.032 + Math.random() * 0.024, g: 0, c: SW_SPARK[Math.floor(Math.random() * 4)] });
+      }
+    }
+    if (fx.stage.__loop) return;
+    fx.stage.__loop = true;
+    (function step() {
+      var ctx = fx.ctx, j, q;
+      ctx.clearRect(0, 0, fx.w, fx.h);
+      for (j = pts.length - 1; j >= 0; j--) {
+        q = pts[j];
+        q.x += q.vx;
+        q.y += q.vy;
+        if (q.g) { q.vx *= 0.94; q.vy = q.vy * 0.94 + 0.08; } else { q.vx *= 0.95; q.vy -= 0.02; }
+        q.a -= q.d;
+        if (q.a <= 0) { pts.splice(j, 1); continue; }
+        ctx.globalAlpha = q.a;
+        ctx.fillStyle = q.c;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, q.s, 0, 6.2832);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (pts.length) root.requestAnimationFrame(step);
+      else { fx.stage.__loop = false; ctx.clearRect(0, 0, fx.w, fx.h); }
+    })();
+  }
+  function swSpring(sw) {
+    var p = swParts(sw), pos = p.x, v = 0;
+    root.cancelAnimationFrame(sw.__raf);
+    sw.classList.add("is-springing");
+    (function step() {
+      v = (v - pos * 0.22) * 0.72;
+      pos += v;
+      if (Math.abs(pos) < 0.35 && Math.abs(v) < 0.35) { sw.classList.remove("is-springing"); swRender(sw, 0); return; }
+      if (pos >= 0) swRender(sw, pos);
+      else { p.thumb.style.transform = "translate3d(" + (pos * 0.35) + "px,0,0)"; p.trail.style.width = "0px"; }
+      sw.__raf = root.requestAnimationFrame(step);
+    })();
+  }
+  function swReset(sw) {
+    root.cancelAnimationFrame(sw.__raf);
+    sw.__busy = false;
+    sw.__drag = false;
+    sw.classList.remove("is-war", "is-clashing", "is-dragging", "is-springing", "is-ready");
+    var rings = sw.parentNode.querySelectorAll(".bc-swipe-ring"), i;
+    for (i = 0; i < rings.length; i++) rings[i].classList.remove("fire");
+    swRender(sw, 0);
+  }
+  /* Finish the swipe from wherever the thumb is, clash, then hand over to the prescription. */
+  function swCommit(sw, done) {
+    if (sw.__busy) return;
+    sw.__busy = true;
+    root.cancelAnimationFrame(sw.__raf);
+    if (prefersReducedMotion()) { done(); setTimeout(function () { swReset(sw); }, 400); return; }
+    var max = swMax(sw), from = swParts(sw).x, dur = Math.max(160, 680 * (1 - from / max)), t0 = Date.now();
+    sw.__drag = true;
+    sw.classList.add("is-dragging");
+    (function step() {
+      var k = Math.min(1, (Date.now() - t0) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      swRender(sw, from + (max - from) * e);
+      if (k < 1) { sw.__raf = root.requestAnimationFrame(step); return; }
+      sw.__drag = false;
+      sw.classList.remove("is-dragging");
+      sw.classList.add("is-war");
+      swReplay(sw, "is-clashing");
+      var rings = sw.parentNode.querySelectorAll(".bc-swipe-ring"), i;
+      for (i = 0; i < rings.length; i++) swReplay(rings[i], "fire");
+      haptic("heavy");
+      var host = sw.closest ? sw.closest(".bc-battle") : null;
+      if (host) host.classList.add("bc-charge");
+      setTimeout(function () { swReplay(sw.querySelector(".bc-swipe-flash"), "fire"); swSparks(sw, 0, 32, true); }, 120);
+      setTimeout(function () {
+        if (host) host.classList.remove("bc-charge");
+        done();
+        setTimeout(function () { swReset(sw); }, 700);
+      }, 680);
+    })();
+  }
+  function swHint(sw) {
+    var sub = sw.querySelector(".bc-swipe-tx small");
+    swReplay(sw, "is-hint");
+    haptic("light");
+    if (!sub) return;
+    sub.textContent = "Swipe right to start";
+    clearTimeout(sw.__ht);
+    sw.__ht = setTimeout(function () { sub.textContent = "Doses, cost and add to patient"; sw.classList.remove("is-hint"); }, 1600);
+  }
+  /* 1:1 drag with pointer capture; a mostly vertical move is left to the page scroll (touch-action: pan-y). */
+  function swDragStart(sw, e) {
+    if (sw.__busy || (e.button && e.button !== 0)) return;
+    root.cancelAnimationFrame(sw.__raf);
+    sw.__downAt = Date.now();
+    sw.__moved = false;
+    var x0 = e.clientX, start = swParts(sw).x, id = e.pointerId;
+    try { sw.setPointerCapture(id); } catch (eCap) {}
+    function move(ev) {
+      if (ev.pointerId !== id) return;
+      var dx = ev.clientX - x0;
+      if (!sw.__moved && Math.abs(dx) < 6) return;
+      if (!sw.__moved) { sw.__moved = true; sw.__drag = true; sw.classList.add("is-dragging"); sw.classList.remove("is-springing", "is-hint"); }
+      swRender(sw, start + dx);
+    }
+    function end(ev) {
+      if (ev.pointerId !== id) return;
+      sw.removeEventListener("pointermove", move);
+      sw.removeEventListener("pointerup", end);
+      sw.removeEventListener("pointercancel", end);
+      if (!sw.__moved) return;
+      sw.__dragEndAt = Date.now();
+      sw.__drag = false;
+      sw.classList.remove("is-dragging");
+      /* The click handler holds the prescription logic, so a finished swipe goes through it too. */
+      if (ev.type === "pointerup" && swParts(sw).x / swMax(sw) >= SW_COMMIT) { sw.__swiped = true; sw.click(); }
+      else swSpring(sw);
+    }
+    sw.addEventListener("pointermove", move);
+    sw.addEventListener("pointerup", end);
+    sw.addEventListener("pointercancel", end);
+  }
+
   function playSound(kind) {
     try {
       var S = root.SMD_SOUND;
@@ -1008,7 +1193,15 @@
     var canStartWar = !isPreview && drugIds.length >= 1 && drugIds.length <= 4 && root.BC_RX && root.BC_RX.on && root.BC_RX.on();
     h += '</ul>' +
       (canStartWar
-        ? '<div class="bc-startwar-wrap"><button type="button" class="bc-btn-pri bc-btn-startwar" data-bc="start-war"><span class="bc-sw-ic">' + ICONS.swords + '</span><span class="bc-sw-tx"><span>Start war</span><small>Doses, cost and add to patient</small></span></button></div>'
+        ? '<div class="bc-startwar-wrap"><div class="bc-swipe-stage">' +
+          '<span class="bc-swipe-ring" aria-hidden="true"></span><span class="bc-swipe-ring r2" aria-hidden="true"></span>' +
+          '<button type="button" class="bc-swipe" data-bc="start-war" data-no-swipe data-no-vt aria-label="Start war: doses, cost and add to patient. Swipe right, or double tap.">' +
+            '<span class="bc-swipe-trail" aria-hidden="true"></span><span class="bc-swipe-warbg" aria-hidden="true"></span><span class="bc-swipe-shine" aria-hidden="true"></span>' +
+            '<span class="bc-swipe-idle" aria-hidden="true"><span class="bc-swipe-tx"><b>Start war</b><small>Doses, cost and add to patient</small></span>' +
+              '<span class="bc-swipe-chev">' + SW_CHEV + SW_CHEV + SW_CHEV + '</span></span>' +
+            '<span class="bc-swipe-thumb" aria-hidden="true">' + ICONS.swords + '</span>' +
+            '<span class="bc-swipe-war" aria-hidden="true"><i><span class="bc-swipe-flash"></span>' + ICONS.swords + '</i><b>WAR</b></span>' +
+          '</button></div></div>'
         : '') +
       (isPreview ? '<div class="bc-battle-acts is-preview"><button type="button" class="bc-btn-pri bc-btn-sm" data-bc="preview-add-cart">Add to cart</button></div>' : '') +
     '</div>';
@@ -2467,6 +2660,8 @@
     if (!bodyEl.__bcBodyBound) {
       bodyEl.__bcBodyBound = true;
       bodyEl.addEventListener("pointerdown", function (e) {
+        var swipe = e.target && e.target.closest ? e.target.closest(".bc-swipe") : null;
+        if (swipe) { swDragStart(swipe, e); return; }
         var card = e.target && e.target.closest ? e.target.closest("[data-bc-longpress]") : null;
         if (!card || (e.target.closest && e.target.closest("[data-bc='open-drug']"))) return;
         lpFired = false;
@@ -3037,16 +3232,15 @@
         saveCart();
       }
       var openRx = function () { if (root.BC_RX && typeof root.BC_RX.open === "function") root.BC_RX.open({ drugs: rxList.slice(0, 4) }); };
-      /* War charge (owner 2026-12-13): swords clash, warriors lunge, then the prescription opens. ~560 ms,
-         skipped for reduced motion; a second tap during the charge is ignored. */
-      var host = b.closest ? b.closest(".bc-battle") : null;
-      var still = false;
-      try { still = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (eRm) {}
-      if (act !== "start-war" || !host || still) { openRx(); return true; }
-      if (host.classList.contains("bc-charge")) return true;
-      host.classList.add("bc-charge");
-      haptic("medium");
-      setTimeout(function () { host.classList.remove("bc-charge"); openRx(); }, 560);
+      if (act !== "start-war" || !b.classList.contains("bc-swipe")) { openRx(); return true; }
+      if (b.__busy) return true;
+      /* A finished swipe, a keyboard press (detail 0) or an activation with no finger on the track
+         (VoiceOver double tap) starts the war; a plain finger tap only shows the swipe hint. */
+      var swiped = b.__swiped;
+      b.__swiped = false;
+      if (!swiped && b.__dragEndAt && Date.now() - b.__dragEndAt < 500) return true;
+      if (swiped || e.detail === 0 || !b.__downAt || Date.now() - b.__downAt > 1500) { swCommit(b, openRx); return true; }
+      swHint(b);
       return true;
     }
 
@@ -3394,23 +3588,57 @@
     ".bc-cart-row-rm{flex:none;width:47px;height:47px;border:0;border-radius:10px;background:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms var(--bc-ease),transform 120ms var(--bc-ease)}",
     ".bc-cart-row-rm:active{background:var(--track);transform:scale(0.94)}",
     ".bc-cart-row-rm svg{width:14px;height:14px}",
-    ".bc-btn-startwar{display:flex;align-items:center;justify-content:center;gap:12px}" +
-    ".bc-sw-ic{display:inline-flex;width:30px;height:30px;flex:none}.bc-sw-ic svg{width:30px;height:30px;overflow:visible}" +
-    ".bc-sw-tx{display:flex;flex-direction:column;align-items:flex-start;text-align:left}" +
     ".bc-sw-l,.bc-sw-r{transform-box:fill-box;transform-origin:50% 50%}" +
-    "@keyframes bcSwL{0%{transform:rotate(0)}35%{transform:rotate(-28deg) translateX(-2px)}60%{transform:rotate(10deg) translateX(1px)}100%{transform:rotate(0)}}" +
-    "@keyframes bcSwR{0%{transform:rotate(0)}35%{transform:rotate(28deg) translateX(2px)}60%{transform:rotate(-10deg) translateX(-1px)}100%{transform:rotate(0)}}" +
-    "@keyframes bcWarPress{0%{transform:scale(1)}18%{transform:scale(.97)}55%{transform:scale(1.015)}100%{transform:scale(1)}}" +
     "@keyframes bcLunge{0%{transform:translateX(0) rotate(0)}40%{transform:translateX(10px) rotate(-7deg)}70%{transform:translateX(4px) rotate(3deg)}100%{transform:translateX(0) rotate(0)}}" +
-    ".bc-charge .bc-btn-startwar{animation:bcWarPress .56s cubic-bezier(.23,1,.32,1)}" +
-    ".bc-charge .bc-sw-l{animation:bcSwL .56s cubic-bezier(.23,1,.32,1)}.bc-charge .bc-sw-r{animation:bcSwR .56s cubic-bezier(.23,1,.32,1)}" +
     ".bc-charge .bc-cart-row-art{animation:bcLunge .52s cubic-bezier(.23,1,.32,1) both}" +
     ".bc-charge li:nth-child(2) .bc-cart-row-art{animation-delay:40ms}.bc-charge li:nth-child(3) .bc-cart-row-art{animation-delay:80ms}.bc-charge li:nth-child(4) .bc-cart-row-art{animation-delay:120ms}" +
-    "@media (prefers-reduced-motion:reduce){.bc-charge .bc-btn-startwar,.bc-charge .bc-sw-l,.bc-charge .bc-sw-r,.bc-charge .bc-cart-row-art{animation:none}}" +
+    "@media (prefers-reduced-motion:reduce){.bc-charge .bc-cart-row-art{animation:none}}" +
     ".bc-battle-acts{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-top:1px solid var(--line)}",
     ".bc-startwar-wrap{padding:10px 12px 4px;border-top:1px solid var(--line)}",
-    ".bc-btn-startwar{width:100%;flex-direction:row;gap:12px;min-height:56px;padding:8px 16px}",
-    ".bc-btn-startwar small{font:500 11.5px/1.2 var(--f);opacity:.9}",
+    ".bc-swipe-stage{position:relative}",
+    ".bc-swipe{position:relative;z-index:2;display:block;width:100%;height:64px;margin:0;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font:inherit;color:#fff;text-align:left;background:linear-gradient(135deg,#177866 0%,#156E5D 52%,#0F5C4D 100%);box-shadow:0 6px 16px rgba(21,110,93,.24),0 1px 2px rgba(15,92,77,.2),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.12)}",
+    ".bc-swipe:focus-visible{outline:2px solid #42CDB5;outline-offset:3px}.bc-swipe.is-dragging{cursor:grabbing}",
+    ".bc-swipe-trail{position:absolute;top:0;bottom:0;left:0;width:0;opacity:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,#7F1D1D 0%,#991B1B 32%,#DC2626 72%,#F97316 96%,#FBBF24 100%)}",
+    ".bc-swipe-warbg{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;background:radial-gradient(circle at 30% 50%,rgba(249,115,22,.38) 0%,transparent 56%),linear-gradient(135deg,#7F1D1D 0%,#B91C1C 44%,#DC2626 78%,#991B1B 100%);transition:opacity .36s cubic-bezier(.22,1,.36,1)}",
+    ".bc-swipe.is-war .bc-swipe-warbg{opacity:1}",
+    ".bc-swipe-shine{position:absolute;top:-30%;left:-55%;width:44%;height:160%;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(102deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.05) 36%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.05) 64%,rgba(255,255,255,0) 100%);animation:bcxShine 3.6s ease-in-out infinite}",
+    ".bc-swipe.is-dragging .bc-swipe-shine,.bc-swipe.is-war .bc-swipe-shine{animation:none;opacity:0}",
+    "@keyframes bcxShine{0%,42%{transform:translateX(0) skewX(-18deg);opacity:0}52%{opacity:1}88%{transform:translateX(410%) skewX(-18deg);opacity:.9}100%{transform:translateX(425%) skewX(-18deg);opacity:0}}",
+    ".bc-swipe-idle{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 74px;pointer-events:none}",
+    ".bc-swipe-tx{display:flex;flex-direction:column;min-width:0}",
+    ".bc-swipe-tx b{font:700 17px/1.2 var(--f);letter-spacing:-.015em;color:#fff}",
+    ".bc-swipe-tx small{font:500 12.5px/1.25 var(--f);color:rgba(255,255,255,.8);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".bc-swipe-chev{display:flex;gap:1px;flex:none;margin-left:8px;color:rgba(255,255,255,.85)}",
+    ".bc-swipe-chev svg{width:10px;height:16px;opacity:.25;animation:bcxChev 1.6s ease-in-out infinite}",
+    ".bc-swipe-chev svg:nth-child(2){animation-delay:.2s}.bc-swipe-chev svg:nth-child(3){animation-delay:.4s}",
+    "@keyframes bcxChev{0%,100%{opacity:.22;transform:translateX(0)}45%{opacity:.95;transform:translateX(2.5px)}}",
+    ".bc-swipe-thumb{position:absolute;top:6px;left:6px;z-index:5;width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.12));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);box-shadow:0 4px 12px rgba(7,42,35,.26),inset 0 1px 0 rgba(255,255,255,.34);transition:background .25s ease,border-color .25s ease,box-shadow .25s ease,opacity .24s ease}",
+    ".bc-swipe:not(.is-dragging):not(.is-war):not(.is-springing) .bc-swipe-thumb{animation:bcxNudge 2.8s cubic-bezier(.45,0,.55,1) infinite}",
+    ".bc-swipe.bc-swipe.is-hint:not(.is-war):not(.is-dragging) .bc-swipe-thumb{animation:bcxHint .7s cubic-bezier(.22,1,.36,1)}",
+    "@keyframes bcxNudge{0%,62%,100%{transform:translateX(0) scale(1)}74%{transform:translateX(6px) scale(1.02)}84%{transform:translateX(0) scale(1)}92%{transform:translateX(3px) scale(1.01)}}",
+    "@keyframes bcxHint{0%{transform:translateX(0)}35%{transform:translateX(28px)}65%{transform:translateX(-3px)}100%{transform:translateX(0)}}",
+    ".bc-swipe.is-ready .bc-swipe-thumb{background:linear-gradient(145deg,rgba(254,240,138,.36),rgba(249,115,22,.32));border-color:rgba(254,240,138,.72);box-shadow:0 0 18px rgba(251,191,36,.65),0 4px 14px rgba(127,29,29,.4),inset 0 1px 0 rgba(255,255,255,.55)}",
+    ".bc-swipe.is-war .bc-swipe-thumb{opacity:0}",
+    ".bc-swipe-thumb svg,.bc-swipe-war svg{width:28px;height:28px;overflow:visible}",
+    ".bc-swipe-war{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;gap:12px;opacity:0;pointer-events:none;transform:scale(.86);transition:opacity .3s cubic-bezier(.22,1,.36,1) .06s,transform .42s cubic-bezier(.34,1.56,.64,1) .06s}",
+    ".bc-swipe.is-war .bc-swipe-war{opacity:1;transform:scale(1)}",
+    ".bc-swipe-war i{position:relative;display:flex;width:32px;height:32px;align-items:center;justify-content:center}",
+    ".bc-swipe-war b{font:900 24px/1 var(--f);letter-spacing:.2em;padding-left:.12em;color:#FEF3C7;text-shadow:0 2px 8px rgba(127,29,29,.68)}",
+    ".bc-swipe.is-clashing{animation:bcxImpact .54s cubic-bezier(.22,1,.36,1)}",
+    "@keyframes bcxImpact{0%{transform:scale(1)}18%{transform:scale(.955,.91)}38%{transform:scale(1.03,1.045) translate(-2.5px,-1px)}54%{transform:scale(1.01) translate(2.5px,1px)}70%{transform:scale(1.005) translate(-1.5px,.5px)}85%{transform:translate(1px,0)}100%{transform:none}}",
+    ".bc-swipe.is-clashing .bc-swipe-war .bc-sw-l{animation:bcxClashL .48s cubic-bezier(.22,1,.36,1) forwards}.bc-swipe.is-clashing .bc-swipe-war .bc-sw-r{animation:bcxClashR .48s cubic-bezier(.22,1,.36,1) forwards}",
+    "@keyframes bcxClashL{0%{transform:rotate(-28deg) translate(-6px,-2px)}45%{transform:rotate(8deg) translate(1.5px,.5px) scale(1.12)}72%{transform:rotate(-3deg) translate(-.5px,0)}100%{transform:rotate(0) scale(1.05)}}",
+    "@keyframes bcxClashR{0%{transform:rotate(28deg) translate(6px,-2px)}45%{transform:rotate(-8deg) translate(-1.5px,.5px) scale(1.12)}72%{transform:rotate(3deg) translate(.5px,0)}100%{transform:rotate(0) scale(1.05)}}",
+    ".bc-swipe-flash{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff 0%,#FEF08A 36%,rgba(249,115,22,.6) 64%,transparent 78%)}",
+    ".bc-swipe-flash.fire{animation:bcxFlash .44s cubic-bezier(.16,1,.3,1) forwards}",
+    "@keyframes bcxFlash{0%{opacity:0;transform:scale(.2)}28%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(1.8)}}",
+    ".bc-swipe-ring{position:absolute;left:0;right:0;top:0;height:64px;border-radius:16px;pointer-events:none;opacity:0;z-index:1;border:2.5px solid rgba(251,191,36,.9)}",
+    ".bc-swipe-ring.r2{border-width:1.5px;border-color:rgba(220,38,38,.78)}",
+    ".bc-swipe-ring.fire{animation:bcxRing .72s cubic-bezier(.16,1,.3,1) forwards}.bc-swipe-ring.r2.fire{animation:bcxRing2 .88s cubic-bezier(.16,1,.3,1) .08s forwards}",
+    "@keyframes bcxRing{0%{opacity:.95;transform:scale(.98)}50%{opacity:.52}100%{opacity:0;transform:scale(1.14,1.48)}}",
+    "@keyframes bcxRing2{0%{opacity:.78;transform:scale(1)}100%{opacity:0;transform:scale(1.22,1.72)}}",
+    ".bc-swipe-fx{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);pointer-events:none;z-index:6}",
+    "@media (prefers-reduced-motion:reduce){.bc-swipe-shine,.bc-swipe-chev svg,.bc-swipe-thumb,.bc-swipe.is-clashing,.bc-swipe-war .bc-sw-l,.bc-swipe-war .bc-sw-r,.bc-swipe-ring.fire,.bc-swipe-flash.fire{animation:none!important}}",
     ".bc-battle-acts.is-preview{justify-content:flex-start}",
     ".bc-battle-acts.is-preview .bc-btn-pri{flex:1}",
     ".bc-act-clear{padding-right:4px}",
