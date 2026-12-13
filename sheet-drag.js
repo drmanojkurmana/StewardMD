@@ -15,7 +15,7 @@
  * Generic by design: nothing registers; a sheet is recognised at touchstart by its geometry (fixed,
  * full width, sitting on the bottom edge). Touch events only (mobile app); touchmove is cancelled
  * only once a sheet drag has actually begun, so scrolling and taps are untouched.
- * Kill switch: localStorage smd_sheet_drag=0 (smd_sheet_depth=0 for the depth effect alone). */
+ * Kill switch: localStorage smd_sheet_drag=0. The depth effect is OFF unless localStorage smd_sheet_depth=1 (owner 2026-12-13). */
 (function () {
   "use strict";
   // Pure decisions, exported for tests.
@@ -92,7 +92,9 @@
     return fixedKids;
   }
   function depthAllowed() {
-    if (off("smd_sheet_depth") || window.SMD_SPRING && window.SMD_SPRING.reduced()) return false;
+    // Owner 2026-12-13: home must not recede (scale + round) behind a sheet; it read as a ripple. Off unless "1".
+    try { if (localStorage.getItem("smd_sheet_depth") !== "1") return false; } catch (e) { return false; }
+    if (window.SMD_SPRING && window.SMD_SPRING.reduced()) return false;
     var h = homeEl(); return !!(h && h.classList.contains("on") && vis(h) && !hasFixedKids(h));
   }
   // p: 0 = fully receded (sheet open), 1 = home fully forward.
