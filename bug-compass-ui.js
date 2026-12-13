@@ -419,6 +419,26 @@
     return siteObj.label.replace(/\s*\([^)]*\)/g, "");
   }
 
+  function siteRowCopy(siteObj) {
+    if (!siteObj || siteObj.id === "general") return { title: "General (any body site)", sub: "" };
+    if (siteObj.id === "pneumonia") return { title: "Pneumonia", sub: "" };
+    if (siteObj.id === "bacteraemia") return { title: "Bloodstream", sub: "Bacteraemia, sepsis" };
+    if (siteObj.id === "lower_uti") return { title: "Bladder", sub: "Lower UTI, cystitis" };
+    if (siteObj.id === "pyelonephritis") return { title: "Kidney, complicated urine infection", sub: "Pyelonephritis" };
+    if (siteObj.id === "intra_abdominal") return { title: "Belly and gut", sub: "Intra-abdominal" };
+    if (siteObj.id === "cns") return { title: "Brain and spinal fluid", sub: "Meningitis, CNS" };
+    if (siteObj.id === "endocarditis") return { title: "Endocarditis", sub: "" };
+    if (siteObj.id === "ssti") return { title: "Skin and soft tissue", sub: "" };
+    return { title: plainSiteLabel(siteObj), sub: "" };
+  }
+
+  function localNoteText(ctx, dataOn) {
+    if (!dataOn) return "Local lab data is turned off; using standard antibiotic rules only.";
+    return ctx.useLocal
+      ? "On: standard cover drops to Maybe (under 80% treatable) or Escaped (under 50%) when 30 or more lab tests exist."
+      : "Off: standard antibiotic rules decide; local lab numbers are still shown as extra info.";
+  }
+
   function plainSiteLabel(siteObj) {
     if (!siteObj || siteObj.id === "general") return "General (any body site)";
     if (siteObj.id === "bacteraemia") return "Bloodstream (bacteraemia / sepsis)";
@@ -827,89 +847,88 @@
     });
 
     if (!order.length) {
-      return '<div class="bc-scope-empty">No data sources match "' + esc(state.scopeSearch) + '".</div>';
+      return '<div class="bc-set-group"><div class="bc-scope-empty">No data sources match "' + esc(state.scopeSearch) + '".</div></div>';
     }
     return order.map(function (g) {
       return '<div class="bc-scope-grp">' +
         '<div class="bc-scope-grp-h">' + esc(g) + '</div>' +
-        groups[g].map(function (s) {
-          var sel = s.id === ctx.scope;
-          return '<button type="button" class="bc-scope-item' + (sel ? " on" : "") + '" data-bc="pick-scope" data-scope="' + esc(s.id) + '" aria-pressed="' + (sel ? "true" : "false") + '"' + (!dataOn ? " disabled" : "") + '>' +
-            '<span>' + esc(s.label) + '</span>' +
-            (sel ? ICONS.check : '') +
-          '</button>';
-        }).join("") +
+        '<div class="bc-set-group">' +
+          groups[g].map(function (s) {
+            var sel = s.id === ctx.scope;
+            return '<button type="button" class="bc-set-row bc-scope-item' + (sel ? " on" : "") + '" role="radio" aria-checked="' + (sel ? "true" : "false") + '" data-bc="pick-scope" data-scope="' + esc(s.id) + '"' + (!dataOn ? " disabled" : "") + '>' +
+              '<span class="bc-scope-lbl">' + esc(s.label) + '</span>' +
+              '<span class="bc-row-chk" aria-hidden="true">' + ICONS.check + '</span>' +
+            '</button>';
+          }).join("") +
+        '</div>' +
       '</div>';
     }).join("");
   }
 
   function renderSettingsSiteAndToggleHtml(ctx) {
     var safety = Safety();
-    var st = Store();
     var dataOn = abgDataFlagOn();
-    var storeLoaded = !!(st && st.loaded && st.loaded());
-    var scopes = storeLoaded ? st.scopes() : [{ id: "india", label: "India, pooled", group: "Pooled" }];
 
     var siteHtml = safety.SITES.map(function (s) {
       var active = s.id === ctx.site;
-      return '<button type="button" class="bc-site-opt' + (active ? " on" : "") + '" data-bc="pick-site" data-site="' + esc(s.id) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
-        '<span>' + esc(plainSiteLabel(s)) + '</span>' +
-        (s.highRisk ? '<span class="bc-site-hr">High risk</span>' : '') +
+      var copy = siteRowCopy(s);
+      return '<button type="button" class="bc-set-row bc-site-opt' + (active ? " on" : "") + '" role="radio" aria-checked="' + (active ? "true" : "false") + '" data-bc="pick-site" data-site="' + esc(s.id) + '">' +
+        '<span class="bc-site-copy">' +
+          '<span class="bc-site-title">' + esc(copy.title) + '</span>' +
+          (copy.sub ? '<span class="bc-site-sub">' + esc(copy.sub) + '</span>' : '') +
+        '</span>' +
+        '<span class="bc-site-trail">' +
+          (s.highRisk ? '<span class="bc-site-hr"><span class="bc-site-hr-dot" aria-hidden="true"></span>High risk</span>' : '') +
+          '<span class="bc-row-chk" aria-hidden="true">' + ICONS.check + '</span>' +
+        '</span>' +
       '</button>';
     }).join("");
 
-    var localNote = !dataOn
-      ? "Local lab data is turned off; using standard antibiotic rules only."
-      : ctx.useLocal
-        ? "On: standard cover drops to Maybe (under 80% treatable) or Escaped (under 50%) when 30 or more lab tests exist."
-        : "Off: standard antibiotic rules decide; local lab numbers are still shown as extra info.";
+    var localNote = localNoteText(ctx, dataOn);
 
     return '<div class="bc-sheet-sec" id="bcSettingsSiteSec">' +
-      '<h4>Where is the infection?</h4>' +
-      '<div class="bc-site-grid">' + siteHtml + '</div>' +
+      '<h4 class="bc-set-hdr" id="bcSettingsSiteLbl">Where is the infection?</h4>' +
+      '<div class="bc-set-group bc-site-list" role="radiogroup" aria-labelledby="bcSettingsSiteLbl">' + siteHtml + '</div>' +
     '</div>' +
     '<div class="bc-sheet-sec" id="bcSettingsLocalSec">' +
-      '<h4>Local hospital lab numbers (' + scopes.length + ' sources)</h4>' +
-      '<button type="button" class="bc-switch bc-switch-row' + (ctx.useLocal && dataOn ? " on" : "") + '" role="switch" aria-checked="' + (ctx.useLocal && dataOn ? "true" : "false") + '" data-bc="toggle-local"' + (!dataOn ? " disabled" : "") + '>' +
-        '<span class="bc-switch-track"><span class="bc-switch-thumb"></span></span>' +
-        '<span class="bc-switch-copy">' +
-          '<span class="bc-switch-txt">Let local lab resistance change results</span>' +
-          '<span class="bc-switch-sub">' + esc(localNote) + '</span>' +
-        '</span>' +
-      '</button>' +
+      '<h4 class="bc-set-hdr" id="bcSettingsLocalLbl">Local hospital lab numbers</h4>' +
+      '<div class="bc-set-group">' +
+        '<button type="button" class="bc-set-row bc-switch bc-switch-row' + (ctx.useLocal && dataOn ? " on" : "") + '" role="switch" aria-checked="' + (ctx.useLocal && dataOn ? "true" : "false") + '" aria-describedby="bcLocalFoot" data-bc="toggle-local"' + (!dataOn ? " disabled" : "") + '>' +
+          '<span class="bc-switch-txt">Use local resistance</span>' +
+          '<span class="bc-switch-track" aria-hidden="true"><span class="bc-switch-thumb"></span></span>' +
+        '</button>' +
+      '</div>' +
+      '<p class="bc-set-foot" id="bcLocalFoot">' + esc(localNote) + '</p>' +
     '</div>';
   }
 
   function renderSettingsHtml(ctx) {
-    var st = Store();
-    var storeLoaded = !!(st && st.loaded && st.loaded());
-    var scopes = storeLoaded ? st.scopes() : [{ id: "india", label: "India, pooled", group: "Pooled" }];
     var sq = (state.scopeSearch || "").trim();
 
     return '<div class="bc-sheet-chrome">' +
         '<div class="bc-sheet-grab-hit" data-bc-drag="settings"><div class="bc-sheet-grab"></div></div>' +
         '<div class="bc-sheet-head" data-bc-drag="settings">' +
           '<div class="bc-sheet-titles">' +
-            '<h1 class="bc-sheet-title" id="bcSettingsTitle">Site &amp; resistance data</h1>' +
+            '<h1 class="bc-sheet-title" id="bcSettingsTitle" tabindex="-1">Site &amp; resistance data</h1>' +
             '<div class="bc-sheet-sub">Pick the body site and local hospital numbers</div>' +
           '</div>' +
           '<button type="button" class="bc-sheet-close" data-bc="close-settings" aria-label="Close settings">' + ICONS.close + '</button>' +
         '</div>' +
       '</div>' +
       '<div class="bc-sheet-body bc-settings-sheet">' +
-        '<div id="bcSettingsTopWrap">' + renderSettingsSiteAndToggleHtml(ctx) + '</div>' +
-        '<div class="bc-sheet-sec">' +
-          '<h4>Pick a hospital or region (' + scopes.length + ' available)</h4>' +
+        '<div class="bc-settings-top" id="bcSettingsTopWrap">' + renderSettingsSiteAndToggleHtml(ctx) + '</div>' +
+        '<div class="bc-sheet-sec" id="bcSettingsScopeSec">' +
+          '<h4 class="bc-set-hdr" id="bcSettingsScopeLbl">Pick a hospital or region</h4>' +
           '<div class="bc-search-wrap bc-scope-search">' +
             '<span class="bc-search-ic">' + ICONS.search + '</span>' +
             '<input type="search" id="bcScopeSearch" class="bc-search-in" placeholder="Filter India pooled, region, or hospital" value="' + esc(state.scopeSearch) + '" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Filter data sources" />' +
             '<button type="button" id="bcScopeSearchClr" class="bc-search-clr" data-bc="clear-scope-search" aria-label="Clear filter"' + (sq ? '' : ' hidden') + '>' + ICONS.close + '</button>' +
           '</div>' +
-          '<div class="bc-scope-list" id="bcScopeList">' + renderScopeListInner(ctx) + '</div>' +
+          '<div class="bc-scope-list" id="bcScopeList" role="radiogroup" aria-labelledby="bcSettingsScopeLbl">' + renderScopeListInner(ctx) + '</div>' +
         '</div>' +
-        '<div class="bc-sheet-acts">' +
-          '<button type="button" class="bc-btn-pri" data-bc="close-settings">Done</button>' +
-        '</div>' +
+      '</div>' +
+      '<div class="bc-sheet-foot">' +
+        '<button type="button" class="bc-btn-pri" data-bc="close-settings">Done</button>' +
       '</div>';
   }
 
@@ -2369,7 +2388,7 @@
     if (!dlg) {
       dlg = doc.createElement("dialog");
       dlg.id = id;
-      dlg.className = "bc-dlg " + (kind === "intro" ? "bc-dlg-full" : "bc-dlg-sheet") + " no-druglink smd-books-keep";
+      dlg.className = "bc-dlg " + (kind === "intro" ? "bc-dlg-full" : "bc-dlg-sheet bc-dlg-" + kind) + " no-druglink smd-books-keep";
       dlg.setAttribute("data-own-motion", "");
       dlg.setAttribute("data-no-sheet-drag", "");
       if (kind !== "intro") {
@@ -2419,9 +2438,39 @@
       }
     } else if (active === "settings") {
       if (alreadyOpen && dlg.querySelector("#bcSettingsTopWrap") && dlg.querySelector("#bcScopeList")) {
-        /* Partial update: keep #bcScopeSearch focus & caret and preserve scrollTop! */
-        dlg.querySelector("#bcSettingsTopWrap").innerHTML = renderSettingsSiteAndToggleHtml(ctx);
-        dlg.querySelector("#bcScopeList").innerHTML = renderScopeListInner(ctx);
+        /* Partial / in-place update: keeps switch & checkmark transitions smooth, preserves search focus & scrollTop */
+        var siteBtns = dlg.querySelectorAll ? dlg.querySelectorAll("#bcSettingsSiteSec [data-bc='pick-site']") : [];
+        var swBtn = dlg.querySelector ? dlg.querySelector("#bcSettingsLocalSec [data-bc='toggle-local']") : null;
+        var footEl = dlg.querySelector ? dlg.querySelector("#bcLocalFoot") : null;
+        if (siteBtns && siteBtns.length && swBtn && footEl) {
+          var dataOn = abgDataFlagOn();
+          for (var si = 0; si < siteBtns.length; si++) {
+            var sBtn = siteBtns[si];
+            var sAct = sBtn.getAttribute("data-site") === ctx.site;
+            sBtn.classList.toggle("on", sAct);
+            sBtn.setAttribute("aria-checked", sAct ? "true" : "false");
+          }
+          var swOn = !!(ctx.useLocal && dataOn);
+          swBtn.classList.toggle("on", swOn);
+          swBtn.setAttribute("aria-checked", swOn ? "true" : "false");
+          swBtn.disabled = !dataOn;
+          footEl.textContent = localNoteText(ctx, dataOn);
+        } else {
+          dlg.querySelector("#bcSettingsTopWrap").innerHTML = renderSettingsSiteAndToggleHtml(ctx);
+        }
+        var scopeBtns = dlg.querySelectorAll ? dlg.querySelectorAll("#bcScopeList [data-bc='pick-scope']") : [];
+        if (scopeBtns && scopeBtns.length) {
+          var dataOn2 = abgDataFlagOn();
+          for (var ki = 0; ki < scopeBtns.length; ki++) {
+            var kBtn = scopeBtns[ki];
+            var kSel = kBtn.getAttribute("data-scope") === ctx.scope;
+            kBtn.classList.toggle("on", kSel);
+            kBtn.setAttribute("aria-checked", kSel ? "true" : "false");
+            kBtn.disabled = !dataOn2;
+          }
+        } else {
+          dlg.querySelector("#bcScopeList").innerHTML = renderScopeListInner(ctx);
+        }
       } else {
         dlg.innerHTML = renderSettingsHtml(ctx);
       }
@@ -2435,23 +2484,35 @@
 
     if (!alreadyOpen) {
       openDialogElement(dlg);
-      setTimeout(function () {
-        try {
-          if (active === "intro") {
+      if (active === "intro") {
+        setTimeout(function () {
+          try {
             var sk = dlg.querySelector(".bc-intro-skip");
             if (sk) sk.focus();
-          } else if (active === "settings") {
-            var target = state.settingsFocus === "scope" ? dlg.querySelector("#bcScopeSearch") : dlg.querySelector(".bc-sheet-close");
+          } catch (e) {}
+        }, 25);
+      } else if (active === "settings" && state.settingsFocus === "scope") {
+        setTimeout(function () {
+          try {
+            var target = dlg.querySelector("#bcScopeSearch");
             if (target) {
               target.focus();
-              if (state.settingsFocus === "scope" && target.scrollIntoView) target.scrollIntoView({ block: "center" });
+              if (target.scrollIntoView) target.scrollIntoView({ block: "center" });
             }
+          } catch (e) {}
+        }, 25);
+      } else {
+        try {
+          var titleEl = dlg.querySelector(".bc-sheet-title");
+          if (titleEl) {
+            if (!titleEl.hasAttribute("tabindex")) titleEl.setAttribute("tabindex", "-1");
+            titleEl.focus({ preventScroll: true });
           } else {
-            var clsBtn = dlg.querySelector(".bc-sheet-close");
-            if (clsBtn) clsBtn.focus();
+            if (!dlg.hasAttribute("tabindex")) dlg.setAttribute("tabindex", "-1");
+            dlg.focus({ preventScroll: true });
           }
         } catch (e) {}
-      }, 25);
+      }
     }
   }
 
@@ -3341,20 +3402,42 @@
     "dialog.bc-dlg.bc-dlg-fallback{position:fixed;z-index:2100}",
     "dialog.bc-dlg-sheet{position:fixed;inset:auto 0 0 0;margin:0;width:auto;max-width:none;max-height:88%;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 32px rgba(7,19,24,0.22);animation:bcSheetUp 240ms var(--bc-spring-snappy) both}",
     "dialog.bc-dlg-sheet[open]{display:flex;flex-direction:column}",
-    "@media (min-width:820px){dialog.bc-dlg-sheet{inset:0;margin:auto;border-radius:16px;width:min(600px,92%);max-width:600px;max-height:min(88dvh,760px)}}",
+    "dialog.bc-dlg-settings{background:var(--bg)}",
+    "body.dark dialog.bc-dlg-settings{border-top:1px solid var(--line);box-shadow:0 -12px 36px rgba(0,0,0,0.55)}",
+    "@media (min-width:700px){dialog.bc-dlg-settings{inset:0;margin:auto;border-radius:18px;width:min(560px,92%);max-width:560px;max-height:min(86dvh,780px);box-shadow:0 24px 64px -12px rgba(7,19,24,0.26)}body.dark dialog.bc-dlg-settings{border:1px solid var(--line);box-shadow:0 24px 64px -12px rgba(0,0,0,0.68)}}",
+    "@media (min-width:820px){dialog.bc-dlg-sheet:not(.bc-dlg-settings){inset:0;margin:auto;border-radius:16px;width:min(600px,92%);max-width:600px;max-height:min(88dvh,760px)}}",
     "@keyframes bcSheetUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}",
     ".bc-sheet-chrome{flex:0 0 auto;position:sticky;top:0;z-index:3;background:var(--panel);padding:8px 18px 0;border-bottom:1px solid var(--line)}",
+    ".bc-dlg-settings .bc-sheet-chrome{background:var(--bg);padding:6px 16px 0;border-bottom:1px solid rgba(7,19,24,0.08)}",
+    "body.dark .bc-dlg-settings .bc-sheet-chrome{border-bottom-color:var(--line)}",
     ".bc-sheet-grab-hit{padding:2px 0 8px;display:flex;justify-content:center;touch-action:none;cursor:grab}",
-    ".bc-sheet-grab{width:38px;height:4px;border-radius:2px;background:var(--line)}",
-    ".bc-sheet-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;touch-action:none}",
+    ".bc-sheet-grab{width:36px;height:4px;border-radius:999px;background:rgba(7,19,24,0.18)}",
+    "body.dark .bc-sheet-grab{background:rgba(244,248,249,0.22)}",
+    ".bc-sheet-head{display:flex;align-items:center;gap:12px;padding-bottom:10px;touch-action:none}",
+    ".bc-dlg-settings .bc-sheet-head{align-items:flex-start;padding-bottom:12px}",
     ".bc-sheet-bug{flex:none;display:flex;align-items:center;justify-content:center}",
     ".bc-sheet-titles{flex:1;min-width:0}",
     ".bc-sheet-title{margin:0;font:700 17px/1.2 var(--f);color:var(--ink)}",
+    ".bc-sheet-title:focus{outline:none}",
+    ".bc-dlg-settings .bc-sheet-title{font:600 20px/1.2 var(--f);letter-spacing:-0.02em}",
     ".bc-sheet-sub{font:500 12.5px/1.35 var(--f);color:var(--mut);margin-top:2px}",
-    ".bc-sheet-close{width:44px;height:44px;border:0;border-radius:10px;background:var(--track);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}",
-    ".bc-sheet-close svg{width:16px;height:16px}",
+    ".bc-dlg-settings .bc-sheet-sub{font:400 13.5px/1.35 var(--f);margin-top:3px}",
+    ".bc-sheet-close{position:relative;width:32px;height:32px;border:0;border-radius:999px;background:rgba(7,19,24,0.07);color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;transition:transform 120ms var(--bc-ease),background 140ms var(--bc-ease)}",
+    ".bc-sheet-close::after{content:'';position:absolute;inset:-6px}",
+    ".bc-sheet-close:active{transform:scale(0.92);background:rgba(7,19,24,0.13)}",
+    "body.dark .bc-sheet-close{background:rgba(244,248,249,0.12);color:var(--ink2)}",
+    "body.dark .bc-sheet-close:active{background:rgba(244,248,249,0.2)}",
+    ".bc-sheet-close:focus{outline:none}",
+    ".bc-sheet-close:focus-visible{outline:2px solid var(--tl);outline-offset:2px}",
+    ".bc-sheet-close svg{width:14px;height:14px}",
     ".bc-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}",
+    ".bc-settings-sheet{padding:18px 16px 22px;gap:22px;overflow-x:hidden}",
+    ".bc-settings-top{display:flex;flex-direction:column;gap:22px}",
     ".bc-sheet-sec h4{margin:0 0 8px;font:600 13px var(--f);color:var(--mut)}",
+    ".bc-settings-sheet .bc-set-hdr{margin:0 0 7px;padding:0 16px;font:500 13px/1.3 var(--f);color:var(--mut);letter-spacing:0}",
+    ".bc-sheet-foot{flex:0 0 auto;background:var(--bg);border-top:1px solid rgba(7,19,24,0.08);padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}",
+    "body.dark .bc-sheet-foot{border-top-color:var(--line)}",
+    ".bc-sheet-foot .bc-btn-pri{width:100%;min-height:48px;border-radius:12px;font:600 16px var(--f)}",
     ".bc-sheet-sec ul{margin:0;padding-left:18px;font:500 13.5px/1.5 var(--f);color:var(--ink)}",
     ".bc-pd-list{list-style:none!important;padding-left:0!important;display:flex;flex-direction:column;gap:8px}",
     ".bc-pd-list li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}",
@@ -3471,27 +3554,51 @@
     ".bc-door-title{font:700 17px/1.25 var(--f);color:var(--ink)}",
     ".bc-door-desc{font:500 13px/1.4 var(--f);color:var(--mut)}",
 
-    /* Settings Sheet Controls */
-    ".bc-site-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}",
-    ".bc-site-opt{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 12.5px/1.25 var(--f);display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;text-align:left}",
-    ".bc-site-opt.on{border-color:var(--tl);background:var(--tls);color:var(--ink)}",
-    ".bc-site-hr{padding:2px 6px;border-radius:4px;background:var(--yellow-bg);color:var(--yellow);font:600 10.5px var(--f);flex:none}",
-    ".bc-switch-row{width:100%;display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}",
-    ".bc-switch-track{position:relative;width:42px;height:24px;border-radius:999px;background:var(--track);border:1px solid var(--line);transition:background .18s var(--bc-ease);flex:none;margin-top:2px}",
-    ".bc-switch-thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--panel);border:1px solid var(--line);transition:transform .2s var(--bc-spring-snappy)}",
-    ".bc-switch.on .bc-switch-track{background:var(--tl);border-color:var(--tl)}",
-    ".bc-switch.on .bc-switch-thumb{transform:translateX(18px)}",
+    /* Settings Sheet Controls (iOS grouped inset lists) */
+    ".bc-set-group{background:var(--panel);border:1px solid rgba(7,19,24,0.08);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}",
+    "body.dark .bc-set-group{border-color:var(--line)}",
+    ".bc-set-row{position:relative;width:100%;min-height:48px;padding:11px 14px 11px 16px;border:0;border-radius:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;text-align:left;transition:background 110ms var(--bc-ease)}",
+    ".bc-set-group > .bc-set-row + .bc-set-row::before{content:'';position:absolute;top:0;left:16px;right:0;height:1px;background:rgba(7,19,24,0.08);pointer-events:none}",
+    "body.dark .bc-set-group > .bc-set-row + .bc-set-row::before{background:var(--line)}",
+    ".bc-set-row:active{background:var(--track)}",
+    "@media (hover:hover) and (pointer:fine){.bc-set-row:hover{background:rgba(7,19,24,0.03)}body.dark .bc-set-row:hover{background:rgba(244,248,249,0.04)}}",
+    ".bc-set-row:focus-visible{outline:2px solid var(--tl);outline-offset:-2px;z-index:1}",
+    ".bc-set-row.on{background:rgba(14,110,99,0.045)}",
+    "body.dark .bc-set-row.on{background:rgba(66,205,181,0.08)}",
+    ".bc-site-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+    ".bc-site-title{font:500 15px/1.3 var(--f);color:var(--ink)}",
+    ".bc-site-opt.on .bc-site-title{font-weight:600}",
+    ".bc-site-sub{font:400 13px/1.3 var(--f);color:var(--mut)}",
+    ".bc-site-trail{display:inline-flex;align-items:center;gap:10px;flex:none}",
+    ".bc-site-hr{display:inline-flex;align-items:center;gap:5px;font:500 12.5px/1 var(--f);color:var(--yellow);white-space:nowrap}",
+    ".bc-site-hr-dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);flex:none}",
+    ".bc-row-chk{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;color:var(--tl);flex:none;opacity:0;transform:scale(0.82);transition:transform 180ms var(--bc-spring-snappy),opacity 140ms var(--bc-ease)}",
+    ".bc-row-chk svg{width:16px;height:16px}",
+    ".bc-set-row.on .bc-row-chk{opacity:1;transform:scale(1)}",
+    ".bc-switch-row{min-height:50px;padding:10px 14px 10px 16px}",
+    ".bc-switch-row:active{background:transparent}",
+    ".bc-switch-txt{flex:1;min-width:0;font:500 15px/1.3 var(--f);color:var(--ink)}",
+    ".bc-switch-track{position:relative;width:50px;height:30px;border-radius:999px;background:rgba(120,120,128,0.22);border:0;transition:background 180ms var(--bc-ease);flex:none}",
+    "body.dark .bc-switch-track{background:rgba(120,120,128,0.34)}",
+    ".bc-switch-thumb{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 5px rgba(0,0,0,0.2),0 1px 1px rgba(0,0,0,0.08);transition:transform 190ms var(--bc-spring-snappy)}",
+    ".bc-switch.on .bc-switch-track{background:var(--tl)}",
+    ".bc-switch.on .bc-switch-thumb{transform:translateX(20px)}",
     ".bc-switch:disabled{opacity:.5;cursor:not-allowed}",
-    ".bc-switch-copy{display:flex;flex-direction:column;gap:2px}",
-    ".bc-switch-txt{font:600 13.5px var(--f);color:var(--ink)}",
-    ".bc-switch-sub{font:500 12px/1.4 var(--f);color:var(--mut)}",
-    ".bc-scope-search{margin-bottom:8px}",
-    ".bc-scope-list{max-height:240px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px;display:flex;flex-direction:column;gap:8px}",
-    ".bc-scope-grp-h{font:600 11.5px var(--f);color:var(--mut);padding:4px 8px 2px}",
-    ".bc-scope-item{width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:500 13px/1.3 var(--f);display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left}",
-    ".bc-scope-item.on{background:var(--tls);color:var(--ink);font-weight:600}",
-    ".bc-scope-item svg{width:15px;height:15px;color:var(--tl);flex:none}",
-    ".bc-scope-empty{padding:16px;text-align:center;font:500 13px var(--f);color:var(--mut)}",
+    ".bc-set-foot{margin:7px 0 0;padding:0 16px;font:400 12.5px/1.45 var(--f);color:var(--mut)}",
+    ".bc-search-wrap.bc-scope-search{margin-bottom:12px;background:rgba(7,19,24,0.065);border:0;padding:2px 8px 2px 12px}",
+    "body.dark .bc-search-wrap.bc-scope-search{background:rgba(244,248,249,0.09)}",
+    ".bc-search-wrap.bc-scope-search:focus-within{box-shadow:0 0 0 2px var(--tl)}",
+    ".bc-scope-search .bc-search-in:focus-visible{outline:none}",
+    ".bc-scope-search .bc-search-clr{position:relative;width:26px;height:26px;border-radius:999px;background:rgba(7,19,24,0.12);color:var(--ink2)}",
+    ".bc-scope-search .bc-search-clr::after{content:'';position:absolute;inset:-9px}",
+    "body.dark .bc-scope-search .bc-search-clr{background:rgba(244,248,249,0.18)}",
+    ".bc-scope-list{display:flex;flex-direction:column;gap:16px}",
+    ".bc-scope-grp{display:flex;flex-direction:column}",
+    ".bc-scope-grp-h{font:500 12.5px/1.3 var(--f);color:var(--mut);padding:0 16px 6px}",
+    ".bc-scope-lbl{flex:1;min-width:0;font:500 15px/1.35 var(--f);color:var(--ink)}",
+    ".bc-scope-item.on .bc-scope-lbl{font-weight:600}",
+    ".bc-scope-item:disabled{opacity:.5;cursor:not-allowed}",
+    ".bc-scope-empty{padding:20px 16px;text-align:center;font:400 14px/1.4 var(--f);color:var(--mut)}",
 
     /* Search (16px prevents iOS zoom) */
     ".bc-search-wrap{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px;min-height:44px}",
@@ -3896,7 +4003,7 @@
     "@media (min-width:820px){.bc-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.bc-desktop-only{display:block;position:sticky;top:12px;max-height:calc(100vh - 180px);overflow:auto}.bc-cart-dock{display:none}}",
 
     /* Reduced motion */
-    "@media (prefers-reduced-motion:reduce){.bc-stage,.bc-breathe .bc-art-img,.bc-arena.bc-anim-play .bc-arena-w,.bc-arena.bc-anim-play .bc-hero-card::after,.bc-arena.bc-anim-play .bc-meter-fill,.bc-anim-play ~ .bc-lane .bc-bug-card,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-exp .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-taunt,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-var .bc-art-img,.bc-army.bc-army-anim .bc-wcard,.bc-army.bc-army-anim .bc-wcard.hero .bc-crown,.bc-cart-bar.bc-cart-bump,.bc-cart-av.bc-av-bump,.bc-intro-slide.on .bc-intro-copy,dialog.bc-dlg-sheet{animation:none!important}.bc-seg-btn,.bc-view-toggle,.bc-cart-row-rm,.bc-banner-act,.bc-banner-more,.bc-btn,.bc-btn-pri,.bc-btn-ghost,.bc-switch-thumb,.bc-switch-track,.bc-drug-main,.bc-poster-main,.bc-lane-chev,.bc-intro-dot span{transition:none!important}.bc-intro-track{scroll-behavior:auto!important}.bc-arena.bc-anim-play,dialog.bc-dlg{animation:bcFade 150ms ease both}}",
+    "@media (prefers-reduced-motion:reduce){.bc-stage,.bc-breathe .bc-art-img,.bc-arena.bc-anim-play .bc-arena-w,.bc-arena.bc-anim-play .bc-hero-card::after,.bc-arena.bc-anim-play .bc-meter-fill,.bc-anim-play ~ .bc-lane .bc-bug-card,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-exp .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-taunt,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-var .bc-art-img,.bc-army.bc-army-anim .bc-wcard,.bc-army.bc-army-anim .bc-wcard.hero .bc-crown,.bc-cart-bar.bc-cart-bump,.bc-cart-av.bc-av-bump,.bc-intro-slide.on .bc-intro-copy,dialog.bc-dlg-sheet{animation:none!important}.bc-seg-btn,.bc-view-toggle,.bc-cart-row-rm,.bc-banner-act,.bc-banner-more,.bc-btn,.bc-btn-pri,.bc-btn-ghost,.bc-switch-thumb,.bc-switch-track,.bc-drug-main,.bc-poster-main,.bc-lane-chev,.bc-intro-dot span,.bc-sheet-close,.bc-set-row,.bc-row-chk{transition:none!important}.bc-intro-track{scroll-behavior:auto!important}.bc-arena.bc-anim-play,dialog.bc-dlg{animation:bcFade 150ms ease both}}",
     "@keyframes bcFade{from{opacity:0}to{opacity:1}}"
   ].join("");
 
