@@ -2,7 +2,7 @@
 
 Items for clinical review by an obstetrician covering the 29 obstetric and gynaecological instruments in `tokos/decks/instruments.json`.
 
-The dataset was compiled and rewritten from an owner-supplied departmental practicals sheet. Image licence is currently unconfirmed (owner-supplied temporary base). All clinical text is English-only and marked `ai_drafted` pending obstetrician sign-off in the Review Desk.
+The dataset was compiled and rewritten from an owner-supplied departmental practicals sheet. Images are from the owner's own department, and the owner holds the rights (confirmed 2026-12-13). All clinical text is English-only and marked `ai_drafted` pending obstetrician sign-off in the Review Desk.
 
 ---
 
@@ -38,4 +38,4 @@ The dataset was compiled and rewritten from an owner-supplied departmental pract
    - The photograph in `in-23` depicts a bulb-type infant mucus extractor/sucker rather than a traditional trap-bottle catheter De Lee assembly. The text reflects both the bulb type pictured and the classic De Lee catheter extractor. Reviewer to confirm appropriateness of the image or recommend replacement.
 
 8. **Image provenance and licensing:**
-   - All 29 instrument photographs are from the owner-supplied practicals sheet. Manufacturer marks, vendor catalogue numbers, and one watermark have been removed. The image licence is unconfirmed and flagged as temporary. Replacement with CC BY or newly generated original images is planned prior to public release.
+   - All 29 instrument photographs are from the owner-supplied practicals sheet. Manufacturer marks, vendor catalogue numbers, and one watermark have been removed. The owner holds the rights to these images (own department, confirmed 2026-12-13). Replacement with CC BY or newly generated original images is planned prior to public release.

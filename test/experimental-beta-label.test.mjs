@@ -61,7 +61,7 @@ test("the notice script is loaded by index.html after the four modules", () => {
   const at = html.indexOf("experimental-beta-notice.js");
   assert.ok(at > 0, "experimental-beta-notice.js is not loaded by index.html");
   ["fundx.js", "thorex.js", "sknx.js", "kardiox-screens.js"].forEach((f) => {
-    const m = html.indexOf('src="/' + f);
+    const m = html.indexOf('"/' + f + "?v="); // a tag or a smd_lazy_boot block entry
     assert.ok(m > 0 && m < at, f + " must load before the beta notice");
   });
 });

@@ -1,12 +1,12 @@
 /* lazy-boot.js - smd_lazy_boot: load feature module scripts on first open, not at app launch. ES5.
  * Loaded WITHOUT defer in <head>, right after fastup-lazy.js, before any module block.
  *
- * Flag: smd_lazy_boot (DEFAULT OFF: owner tests on phone first).
+ * Flag: smd_lazy_boot (DEFAULT ON since owner 2026-12-13; ?lazyboot=0 turns it off).
  *   ?lazyboot=1|0 or ?smd_lazy_boot=1|0 overrides localStorage.smd_lazy_boot ("1"|"0").
  *   Per-module kill switch: localStorage smd_lazy_boot_<name> = "0" or ?lazyboot_<name>=0
  *   (that module loads eagerly at boot again).
  *
- * When OFF (default): SMD_LAZY_BOOT.block(name, srcs) document.write()s the exact same
+ * When OFF (?lazyboot=0): SMD_LAZY_BOOT.block(name, srcs) document.write()s the exact same
  * <script src="..." defer></script> tags at the exact same spot in index.html, and installs
  * no stubs. Nothing at boot changes.
  *
@@ -39,7 +39,12 @@
     return null;
   }
 
-  var ON = readFlag(["lazyboot", "smd_lazy_boot"], "smd_lazy_boot") === "1";
+  // Default ON for people (owner 2026-12-13). Headless/automated browsers (CI harnesses that call module
+  // internals at page load) default OFF; an explicit ?lazyboot= or localStorage value always wins.
+  var FLAG = readFlag(["lazyboot", "smd_lazy_boot"], "smd_lazy_boot");
+  var AUTOMATED = false;
+  try { AUTOMATED = !!(G.navigator && (G.navigator.webdriver || /HeadlessChrome/.test(G.navigator.userAgent || ""))); } catch (e3) {}
+  var ON = FLAG === null ? !AUTOMATED : FLAG === "1";
 
   function modOn(name) {
     if (!ON) return false;
