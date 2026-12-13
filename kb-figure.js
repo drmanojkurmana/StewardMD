@@ -129,12 +129,58 @@
    * /api/prep/bank/ like lesson media). Anything else never renders: a wrong image is
    * worse than none. No dependencies; pure, so unit tests require() this file. */
   var IMG_SRC_RE = /^v\d{1,3}\/kb\/media\/[a-z0-9-]{2,80}\.webp$/;
+  var BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  var MEDIA_EXT_RE = /\.(?:webp|svg|png|jpe?g|mp4)$/i;
+  var PUBLIC_BANK_RE = /^(?:health|status|image-credits\.json|v\d{1,3}\/(?:lessons\/index\.json|cards\/(?:index|[a-z0-9-]{2,80})\.json|kb\/media\/[a-z0-9-]{2,80}\.webp))$/;
 
   function nonEmpty(s) { return typeof s === "string" && s.trim().length > 0; }
 
   function isImage(fig) {
     return !!(fig && fig.type === "image" && IMG_SRC_RE.test(String(fig.src || "")) &&
       nonEmpty(fig.alt) && nonEmpty(fig.caption));
+  }
+
+  /* Resolve root-relative /api/ or /assets/ URLs with SMD_API_BASE when running in the native shell. */
+  function apiUrl(u) {
+    var s = String(u == null ? "" : u);
+    if (s.charAt(0) === "/" && root.SMD_API_BASE && (s.indexOf("/api/") === 0 || s.indexOf("/assets/") === 0)) {
+      return String(root.SMD_API_BASE).replace(/\/$/, "") + s;
+    }
+    return s;
+  }
+
+  /* Return the gated bank path ("v90/img/x.webp", "v1/lessons/media/y.webp", "app/...") when url requires
+   * signed loading via remote-media.js / PREP_BANK_CLIENT, or null when url is public/local. */
+  function gatedBankPath(src) {
+    var RM = root.SMD_REMOTE_MEDIA;
+    if (RM && RM.key) {
+      var isG = RM.isGatedPath || function (p) {
+        var C = root.PREP_BANK_CLIENT;
+        if (C && C.isGatedPath) return C.isGatedPath(p);
+        p = String(p || "").replace(/^\/+/, "").replace(/^api\/prep\/bank\//, "");
+        return !!p && !PUBLIC_BANK_RE.test(p);
+      };
+      return RM.key(src, { remoteBundle: root.SMD_REMOTE_MEDIA_ON === 1, isGated: isG });
+    }
+    var s = String(src || "");
+    if (!s || /^(?:data|blob):/i.test(s)) return null;
+    s = s.split("#")[0].split("?")[0].replace(/^[a-z][a-z0-9+.-]*:\/\/[^\/]+/i, "");
+    var m = s.match(/(?:^|\/)api\/prep\/bank\/(.+)$/);
+    if (!m) return null;
+    var p = m[1];
+    if (/\.\.|\/\//.test(p) || !MEDIA_EXT_RE.test(p)) return null;
+    var C2 = root.PREP_BANK_CLIENT;
+    if (C2 && C2.isGatedPath) return C2.isGatedPath(p) ? p : null;
+    return PUBLIC_BANK_RE.test(p) ? null : p;
+  }
+
+  /* Build <img> src attributes: never emit a raw gated /api/prep/bank/... URL directly into <img src>
+   * so the WebView never fires an unsigned HTTP 401 request before the gated loader swaps it. */
+  function imgAttrs(url) {
+    var full = apiUrl(url);
+    var bp = gatedBankPath(full);
+    if (bp) return 'src="' + BLANK + '" data-kb-src="' + esc(full) + '" data-smd-rm="' + esc(bp) + '"';
+    return 'src="' + esc(full) + '"';
   }
 
   /* imgUrl(src, bankApi, webBase) -> where an image figure loads from. A bank path goes
@@ -158,8 +204,9 @@
     if (!isImage(fig)) return "";
     var ar = Number(fig.ar);
     var dims = (ar > 0 && isFinite(ar)) ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "";
-    return '<figure class="kbp-diagram-card"><span class="kbp-diagram-host smd-wm-host"><img class="kbp-diagram-img" src="' + esc(String(src || fig.src)) +
-      '" alt="' + esc(fig.alt) + '"' + dims + ' loading="lazy" decoding="async">' + (root.SMD_WM ? root.SMD_WM.html(String(src || fig.src)) : "") + "</span>" +
+    var rawSrc = String(src || fig.src);
+    return '<figure class="kbp-diagram-card"><span class="kbp-diagram-host smd-wm-host"><img class="kbp-diagram-img" ' + imgAttrs(rawSrc) +
+      ' alt="' + esc(fig.alt) + '"' + dims + ' loading="lazy" decoding="async">' + (root.SMD_WM ? root.SMD_WM.html(rawSrc) : "") + "</span>" +
       "<figcaption><strong>" + esc(fig.title || fig.id || "Figure") + "</strong>" +
       '<span class="kbp-diagram-meta">' + esc(fig.caption) + "</span></figcaption></figure>";
   }
@@ -170,14 +217,207 @@
     if (!isImage(fig)) return "";
     var ar = Number(fig.ar);
     var dims = (ar > 0 && isFinite(ar)) ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "";
+    var rawSrc = String(src || fig.src);
     return '<figure class="kbr-fig"><figcaption class="kbr-cap">' + esc(fig.title || fig.id || "Figure") + "</figcaption>" +
       // the StewardMD watermark overlay (image-watermark.js) sits on the image's own box
-      '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" src="' + esc(String(src || fig.src)) + '" alt="' + esc(fig.alt) + '"' + dims + ' loading="lazy" decoding="async">' +
-      (root.SMD_WM ? root.SMD_WM.html(String(src || fig.src)) : "") + "</span>" +
+      '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" ' + imgAttrs(rawSrc) + ' alt="' + esc(fig.alt) + '"' + dims + ' loading="lazy" decoding="async">' +
+      (root.SMD_WM ? root.SMD_WM.html(rawSrc) : "") + "</span>" +
       '<p class="kbr-note">' + esc(fig.caption) + "</p></figure>";
   }
 
-  var api = { render: render, wrap: wrap, isImage: isImage, imgUrl: imgUrl, imageHTML: imageHTML, imageKbrHTML: imageKbrHTML };
+  var _clientP = null;
+  function ensureBankClient() {
+    if (root.PREP_BANK_CLIENT) return Promise.resolve(root.PREP_BANK_CLIENT);
+    if (_clientP) return _clientP;
+    var doc = root.document;
+    if (!doc || !doc.head) return Promise.resolve(null);
+    _clientP = new Promise(function (res) {
+      var s = doc.createElement("script");
+      s.src = "/prep-bank-client.js?v=rm1";
+      s.async = true;
+      s.onload = function () { res(root.PREP_BANK_CLIENT || null); };
+      s.onerror = function () { _clientP = null; res(null); };
+      doc.head.appendChild(s);
+    });
+    return _clientP;
+  }
+
+  function remoteMediaOff() {
+    try { return root.localStorage && root.localStorage.getItem("smd_remote_media") === "0"; } catch (e) { return false; }
+  }
+
+  /* Load a gated bank image via remote-media.js (preferred) or PREP_BANK_CLIENT signed URL. */
+  function loadGatedUrl(fullUrl, bankPath) {
+    var RM = root.SMD_REMOTE_MEDIA;
+    if (RM && RM.load && !remoteMediaOff()) {
+      return RM.load(bankPath);
+    }
+    return ensureBankClient().then(function (C) {
+      if (!C || !C.ensureSession || !C.signImageUrl) throw new Error("no-bank-client");
+      return C.ensureSession().then(function (sess) {
+        if (!sess) throw new Error("signin-required");
+        var signed = C.signImageUrl(fullUrl);
+        if (!signed || signed === fullUrl || signed.indexOf("sig=") < 0) throw new Error("unsigned");
+        return signed;
+      });
+    });
+  }
+
+  function ensureLoadCSS() {
+    var doc = root.document;
+    if (!doc || !doc.head || doc.getElementById("kbFigLoadCSS")) return;
+    var st = doc.createElement("style");
+    st.id = "kbFigLoadCSS";
+    st.textContent =
+      ".kb-fig-loading{position:relative;overflow:hidden;background:rgba(120,130,140,.14)}" +
+      "body.dark .kb-fig-loading{background:rgba(255,255,255,.08)}" +
+      ".kb-fig-loading .smd-wm{opacity:0}" +
+      "img.kb-img-loading{opacity:0;visibility:hidden}" +
+      "img.kb-img-loaded{opacity:1;visibility:visible;transition:opacity 200ms cubic-bezier(.23,1,.32,1)}" +
+      "@media (prefers-reduced-motion:reduce){img.kb-img-loaded{transition:none}}";
+    doc.head.appendChild(st);
+  }
+
+  function removeFigureCard(img, container, opts) {
+    var card = img.closest
+      ? (img.closest(".igl-strip-it") || img.closest(".kbv2-sec") || img.closest(".kbr-fig") || img.closest(".kbp-diagram-card"))
+      : null;
+    if (!card || !card.parentNode) return;
+    var row = card.classList && card.classList.contains("igl-strip-it") ? card.parentNode : null;
+    var protoSec = img.closest ? img.closest(".kbp-sec-diagrams") : null;
+    card.parentNode.removeChild(card);
+    if (row && row.parentNode && (!row.querySelectorAll || !row.querySelectorAll(".igl-strip-it").length)) {
+      var wrap = row.closest ? row.closest(".igl-inl, .igl-strip") : row.parentNode;
+      if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    }
+    if (protoSec && protoSec.parentNode && (!protoSec.querySelectorAll || !protoSec.querySelectorAll(".kbp-diagram-card, .kbfig-wrap, img").length)) {
+      var pid = protoSec.id;
+      protoSec.parentNode.removeChild(protoSec);
+      if (pid && root.document && root.document.querySelectorAll) {
+        var jumps = root.document.querySelectorAll('[data-kbp-jump="' + pid + '"]');
+        for (var j = 0; j < jumps.length; j++) jumps[j].hidden = true;
+      }
+    }
+    if (opts && typeof opts.onEmpty === "function" && container && (!container.children || !container.children.length)) {
+      opts.onEmpty();
+    }
+  }
+
+  /* Wire calm placeholder + fade-in + gated signed loading + 1 retry + failure card removal
+   * across KB disease reader figures (v1, v2, inline, strip) and protocols. */
+  function wire(container, opts) {
+    if (!container || !container.querySelectorAll) return;
+    opts = opts || {};
+    ensureLoadCSS();
+    var sel = opts.selector || "img.kbr-media, img.kbp-diagram-img, .igl-strip-it img";
+    var imgs = container.querySelectorAll(sel);
+    for (var i = 0; i < imgs.length; i++) (function (img) {
+      if (img._kbFigWired) return;
+      img._kbFigWired = 1;
+      var rawSrc = img.getAttribute("data-kb-src") || img.getAttribute("src") || "";
+      if (!rawSrc || rawSrc.charAt(0) === "#") return;
+      var fullUrl = apiUrl(rawSrc);
+      var bp = img.getAttribute("data-smd-rm") || gatedBankPath(fullUrl);
+      var box = (img.closest && img.closest(".kbr-media-host, .kbp-diagram-host, .igl-media-box")) || img.parentNode;
+      var curAttr = img.getAttribute("src") || "";
+      if (!bp && curAttr && curAttr !== BLANK && img.complete && img.naturalWidth > 0) {
+        if (img.classList) { img.classList.remove("kb-img-loading"); img.classList.add("kb-img-loaded"); }
+        if (box && box.classList) box.classList.remove("kb-fig-loading");
+        return;
+      }
+      if (box && box.classList) box.classList.add("kb-fig-loading");
+      if (img.classList) { img.classList.remove("kb-img-loaded"); img.classList.add("kb-img-loading"); }
+
+      var retries = 0, done = false, io = null;
+      function markLoaded() {
+        if (done) return;
+        done = true;
+        if (io) { try { io.disconnect(); } catch (e) {} io = null; }
+        if (box && box.classList) box.classList.remove("kb-fig-loading");
+        if (img.classList) { img.classList.remove("kb-img-loading"); img.classList.add("kb-img-loaded"); }
+      }
+      function failFinal() {
+        if (done) return;
+        done = true;
+        if (io) { try { io.disconnect(); } catch (e) {} io = null; }
+        img.setAttribute("data-smd-rm-state", "fail");
+        removeFigureCard(img, container, opts);
+      }
+      function attemptGated() {
+        if (done || (img.isConnected === false)) return;
+        if (img.getAttribute("src") !== BLANK) img.setAttribute("src", BLANK);
+        img.setAttribute("data-kb-src", fullUrl);
+        img.setAttribute("data-smd-rm", bp);
+        img.setAttribute("data-smd-rm-state", "loading");
+        loadGatedUrl(fullUrl, bp).then(function (resolvedUrl) {
+          if (done || (img.isConnected === false)) return;
+          if (!resolvedUrl) return onFailure();
+          img.setAttribute("data-smd-rm-state", "ok");
+          img.setAttribute("src", resolvedUrl);
+        }, onFailure);
+      }
+      function onFailure() {
+        if (done) return;
+        if (retries < 1) {
+          retries++;
+          if (bp) {
+            try { if (root.PREP_BANK_CLIENT && root.PREP_BANK_CLIENT.clearSession) root.PREP_BANK_CLIENT.clearSession(); } catch (e) {}
+            attemptGated();
+            return;
+          }
+          var C = root.PREP_BANK_CLIENT;
+          if (C && C.mediaFallback && C.mediaFallback(img)) return;
+          root.setTimeout(function () {
+            if (done || (img.isConnected === false)) return;
+            img.removeAttribute("src");
+            img.setAttribute("src", fullUrl);
+          }, 150);
+          return;
+        }
+        failFinal();
+      }
+      img.addEventListener("load", function () {
+        var cur = img.getAttribute("src") || "";
+        if (!cur || cur === BLANK) return;
+        markLoaded();
+      });
+      img.addEventListener("error", onFailure);
+
+      if (bp) {
+        if (img.getAttribute("src") !== BLANK) img.setAttribute("src", BLANK);
+        img.setAttribute("data-kb-src", fullUrl);
+        img.setAttribute("data-smd-rm", bp);
+        if (root.IntersectionObserver && img.getAttribute("loading") === "lazy") {
+          io = new root.IntersectionObserver(function (entries) {
+            for (var j = 0; j < entries.length; j++) {
+              if (entries[j].isIntersecting) {
+                try { io.disconnect(); } catch (e) {}
+                io = null;
+                attemptGated();
+                break;
+              }
+            }
+          }, { rootMargin: "400px 0px" });
+          io.observe(box || img);
+        } else {
+          attemptGated();
+        }
+      }
+    })(imgs[i]);
+  }
+
+  var api = {
+    render: render,
+    wrap: wrap,
+    isImage: isImage,
+    imgUrl: imgUrl,
+    apiUrl: apiUrl,
+    gatedBankPath: gatedBankPath,
+    imgAttrs: imgAttrs,
+    imageHTML: imageHTML,
+    imageKbrHTML: imageKbrHTML,
+    wire: wire
+  };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.KBFigure = api;
 })(typeof window !== "undefined" ? window : globalThis);

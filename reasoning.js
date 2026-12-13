@@ -4511,9 +4511,18 @@
   var KBR_DTYPES = { ecg: "ECG", xray: "X-ray", ct: "CT", diagram: "Diagram", ultrasound: "Ultrasound" };
   function kbrDiagram(d) {
     var dsrc = String(d.src || "");
-    var media = dsrc.charAt(0) === "#"
-      ? '<svg class="kbr-media" role="img" aria-label="' + esc(d.title) + '"><use href="' + esc(dsrc) + '"></use></svg>'
-      : '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" src="' + esc(dsrc) + '" alt="' + esc(d.title) + '" loading="lazy">' + (window.SMD_WM ? window.SMD_WM.html(dsrc) : "") + '</span>';
+    var media;
+    if (dsrc.charAt(0) === "#") {
+      media = '<svg class="kbr-media" role="img" aria-label="' + esc(d.title) + '"><use href="' + esc(dsrc) + '"></use></svg>';
+    } else {
+      var url = (window.KBFigure && window.KBFigure.apiUrl)
+        ? window.KBFigure.apiUrl(dsrc)
+        : ((dsrc.charAt(0) === "/" && window.SMD_API_BASE && (dsrc.indexOf("/api/") === 0 || dsrc.indexOf("/assets/") === 0))
+          ? String(window.SMD_API_BASE).replace(/\/$/, "") + dsrc
+          : dsrc);
+      var imgAttrs = (window.KBFigure && window.KBFigure.imgAttrs) ? window.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+      media = '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" ' + imgAttrs + ' alt="' + esc(d.title) + '" loading="lazy">' + (window.SMD_WM ? window.SMD_WM.html(url) : "") + '</span>';
+    }
     var ann = (d.annotations && d.annotations.length)
       ? '<dl class="kbr-ann">' + d.annotations.map(function (a) { return '<dt>' + esc(a.label) + '</dt><dd>' + esc(a.description) + '</dd>'; }).join("") + '</dl>' : '';
     return '<figure class="kbr-fig"><figcaption class="kbr-cap">' + esc(d.title) + ' <span class="kbr-kind">' + esc(KBR_DTYPES[d.type] || d.type || "") + '</span></figcaption>' +
@@ -4956,6 +4965,7 @@
         '<div class="dx-reader-content">' + (rd.body || '<p class="dx-sel-empty">No reference loaded for this disease.</p>') + '</div>' +
       '</div></div>';
     kbDedupeReader(el);
+    try { if (window.KBFigure && window.KBFigure.wire) window.KBFigure.wire(el); } catch (e) {}
     try { el.querySelectorAll("[data-act='fig-open']").forEach(function (b) { b.addEventListener("click", function () { if (window.SMD_FIG) window.SMD_FIG.openFig(b.getAttribute("data-f"), b.getAttribute("data-q"), b); }); }); } catch (e) {}
     try { kbWireJump(el); } catch (e) {}   // the chips are a convenience; never let them block the page
     try { kbWireRelated(el, id, opts); } catch (e) {}
@@ -4965,7 +4975,10 @@
       var kbRead = el.querySelector(".kbr-read"), kbContent = el.querySelector(".dx-reader-content");
       var kbShown = function (s) {
         var f = String(s).split("/").pop();
-        return !!f && [].some.call(el.querySelectorAll("img"), function (i) { return String(i.getAttribute("src") || "").indexOf(f) >= 0; });
+        return !!f && [].some.call(el.querySelectorAll("img"), function (i) {
+          var u = i.getAttribute("data-kb-src") || i.getAttribute("data-smd-rm") || i.getAttribute("src") || "";
+          return String(u).indexOf(f) >= 0;
+        });
       };
       // Owner 2026-12-03: bank pictures also sit in the text, after the paragraph they illustrate (placed by meaning,
       // offline: image-library.js inline); the strip then carries only what is not already on the page.

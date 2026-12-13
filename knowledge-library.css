@@ -859,6 +859,11 @@ body.dark #dxOverlay #dxMgmt.dx-reader .kbr-fold-sum { color: #f4f5f7; }
 @media (prefers-reduced-motion: reduce) { #dxOverlay #dxMgmt.dx-reader .kbr-fold-sum .dx-chev { transition: none; } }
 /* the figure image's own box, so the watermark overlay (image-viewer.css .smd-wm) covers the picture and its rounded corners */
 #dxOverlay #dxMgmt.dx-reader .kbr-media-host { display: block; border-radius: 12px; }
+#dxOverlay #dxMgmt.dx-reader .kbr-media-host.kb-fig-loading { background: rgba(120, 130, 140, 0.14); border: 1px solid var(--rd-line); min-height: 140px; overflow: hidden; }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-media-host.kb-fig-loading { background: rgba(255, 255, 255, 0.08); }
+#dxOverlay #dxMgmt.dx-reader .kbr-media.kb-img-loading { opacity: 0; visibility: hidden; }
+#dxOverlay #dxMgmt.dx-reader .kbr-media.kb-img-loaded { opacity: 1; visibility: visible; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (prefers-reduced-motion: reduce) { #dxOverlay #dxMgmt.dx-reader .kbr-media.kb-img-loaded { transition: none; } }
 
 /* Reader header and hero, owner photo 2026-11-11: the header carries the StewardMD Knowledge Base mark
    (replacing "Knowledge Library / Clinical disease reference"), Save is a star in the header's right slot,

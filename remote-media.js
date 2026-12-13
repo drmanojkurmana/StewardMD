@@ -95,7 +95,11 @@
   function mediaPath(el) {
     var k = mediaKind(el);
     if (k === "svgimage") return el.getAttribute("href") || el.getAttribute("xlink:href") || "";
-    if (k === "img" || k === "video" || k === "source") return el.getAttribute("src") || "";
+    if (k === "img" || k === "video" || k === "source") {
+      var s = el.getAttribute("src") || "";
+      if (!s || s === BLANK) s = el.getAttribute("data-kb-src") || s;
+      return s;
+    }
     return "";
   }
   function parentVideo(el) {
@@ -184,9 +188,19 @@
     return Promise.resolve(p);
   }
 
+  var PUBLIC_BANK_RE = /^(?:health|status|image-credits\.json|v\d{1,3}\/(?:lessons\/index\.json|cards\/(?:index|[a-z0-9-]{2,80})\.json|kb\/media\/[a-z0-9-]{2,80}\.webp))$/;
+  function gatedTest(p) {
+    var C = G.PREP_BANK_CLIENT;
+    if (C && C.isGatedPath) return C.isGatedPath(p);
+    // Before prep-bank-client.js loads: mirror its classifyBankPath() rule so every gated
+    // /api/prep/bank/... path (including v90/img/*, img/maikimg/*, v*/ss-radiology/*) is claimed.
+    p = String(p || "").replace(/^\/+/, "").replace(/^api\/prep\/bank\//, "");
+    return !!p && !PUBLIC_BANK_RE.test(p);
+  }
+
   if (!D || !D.documentElement) {
     if (typeof module !== "undefined" && module.exports) {
-      module.exports = { key: key, prefixes: BUNDLE_PREFIXES, resolve: resolve, applySwap: applySwap, mediaKind: mediaKind, mediaPath: mediaPath };
+      module.exports = { key: key, prefixes: BUNDLE_PREFIXES, resolve: resolve, applySwap: applySwap, mediaKind: mediaKind, mediaPath: mediaPath, isGatedPath: gatedTest };
     }
     return;
   }
@@ -206,12 +220,6 @@
       D.head.appendChild(s);
     });
     return clientP;
-  }
-  function gatedTest(p) {
-    var C = G.PREP_BANK_CLIENT;
-    if (C && C.isGatedPath) return C.isGatedPath(p);
-    // Before the client is loaded: the same rule for the paths this loader cares about.
-    return /^v\d{1,3}\/lessons\/media\//.test(p) || /^app\//.test(p);
   }
 
   /* ---------- cache + fetch, one request per file at a time ---------- */
@@ -347,6 +355,6 @@
     D.addEventListener("visibilitychange", function () { if (D.visibilityState === "visible" && waiting.length) retryWaiting(); });
   }
 
-  G.SMD_REMOTE_MEDIA = { key: key, load: load, claim: claim, retry: retryWaiting, resolve: resolve, CACHE: CACHE, _prefixes: BUNDLE_PREFIXES };
+  G.SMD_REMOTE_MEDIA = { key: key, load: load, claim: claim, retry: retryWaiting, resolve: resolve, isGatedPath: gatedTest, CACHE: CACHE, _prefixes: BUNDLE_PREFIXES };
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
 })(typeof window !== "undefined" ? window : globalThis);

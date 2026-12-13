@@ -136,7 +136,7 @@
     var sec = slot.closest ? slot.closest("[data-kbr-slotonly]") : null;
     if (!sec) return;
     var all = sec.querySelectorAll(".kbv2-slot");
-    for (var i = 0; i < all.length; i++) if (!all[i].getAttribute("data-kbv2-done") || all[i].innerHTML) return;
+    for (var i = 0; i < all.length; i++) if (!all[i].getAttribute("data-kbv2-done") || all[i].innerHTML.trim()) return;
     sec.hidden = true;
     var chip = document.querySelector('.kbr-chip[data-jump="' + sec.id + '"]');
     if (chip) chip.hidden = true;
@@ -183,6 +183,9 @@
       if (x) {
         slot.innerHTML = render(x, slot.getAttribute("data-kbv2-kind") || "");
         if (slot.getAttribute("data-kbv2-kind") === "flowchart") linkFlowDrugs(slot);
+        if (window.KBFigure && window.KBFigure.wire) {
+          window.KBFigure.wire(slot, { onEmpty: function () { settle(slot); } });
+        }
       }
       settle(slot);
     });
