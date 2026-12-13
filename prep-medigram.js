@@ -124,7 +124,7 @@
       S.loading = false;
       if (!cards.length && !S.cards.length) S.err = true;
       if (more && !cards.length) { H().toast("You have seen every card for now. Come back later for more."); return render(S.cards.length); }
-      S.cards = S.cards.concat(cards);
+      S.cards = S.cards.concat(shufMgCards(cards));
       render(more ? S.cards.length - cards.length : -1);
     }, function () { if (S !== s0) return; S.loading = false; if (!S.cards.length) S.err = true; else H().toast("More cards need a connection."); render(); });
   }
@@ -460,11 +460,23 @@
   function tickBreak() { if (!S || !S.brk || S.mode !== "break") return stopBreakTimer(); if (DATA.breakState(S.brk, Date.now()).expired) stopBreakTimer(); renderBreak(); }
   function stopBreakTimer() { if (S && S.timer) { G.clearInterval(S.timer); S.timer = 0; } }
   function stopMedia() { if (S && S.fs) setFull(S.fs, false); if (MEDIA) MEDIA.release(); if (S) { G.clearTimeout(S.vt); G.clearTimeout(S.ct); lesStop(); } }
-  function setMode(mode) { stopMedia(); stopBreakTimer(); S.brk = null; S.mode = mode; S.cards = []; S.seen = {}; S.top = 0; S.done = S.right = S.run = 0; if (mode === "break") return renderBreak(); load(); }
+  function setMode(mode) { stopMedia(); stopBreakTimer(); S.brk = null; S.mode = mode; S.cards = []; S.seen = {}; S.top = 0; S.done = S.right = S.run = 0; S.shufSeed = mgSeed(); if (mode === "break") return renderBreak(); load(); }
+  // Option shuffle for reel question cards (phase 2): one seed per reel session; record unmaps for stats.
+  function mgSeed() {
+    var own = "";
+    try { own = G.localStorage.getItem("smd_prep_owner") || ""; } catch (e) {}
+    return own + ":mg:" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  }
+  function shufMgCards(cards) {
+    if (!S || !G.PREP_SHUFFLE || !G.PREP_SHUFFLE.enabled || !G.PREP_SHUFFLE.enabled()) return cards;
+    if (!S.shufSeed) S.shufSeed = mgSeed();
+    (cards || []).forEach(function (c) { if (c && c.kind === "q" && c.it) c.it = G.PREP_SHUFFLE.shuffleItem(c.it, S.shufSeed); });
+    return cards;
+  }
 
   function start(host, mode) {
     if (G.PrepPro && G.PrepPro.can && !G.PrepPro.can("questions", { items: [] })) { G.PrepPro.openLimit("questions"); return; }
-    S = { host: host, mode: "study", cards: [], loading: false, err: false, done: 0, right: 0, top: 0, brk: null, timer: 0, vt: 0, seen: {}, shareI: -1, friends: null, first: true };
+    S = { host: host, mode: "study", cards: [], loading: false, err: false, done: 0, right: 0, top: 0, brk: null, timer: 0, vt: 0, seen: {}, shareI: -1, friends: null, first: true, shufSeed: mgSeed() };
     if (mode === "clinical" && FLAGS.discovery) S.mode = "clinical";
     else if (!FLAGS.study && FLAGS.discovery) S.mode = "clinical";
     emit("session_started", { mode: S.mode });
@@ -481,7 +493,7 @@
     var s0 = S;
     Promise.all(refs.map(function (x) { return resolveRef(x.r); })).then(function (cards) {
       if (S !== s0) return;
-      S.loading = false; S.cards = cards.filter(Boolean); S.err = !S.cards.length; render();
+      S.loading = false; S.cards = shufMgCards(cards.filter(Boolean)); S.err = !S.cards.length; render();
     });
   }
   function homeRowHtml(host) {

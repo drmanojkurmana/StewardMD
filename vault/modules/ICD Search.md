@@ -106,3 +106,9 @@ dedup, cap-at-6, and malformed-input handling) — no network/LLM/D1 involved in
 - Tests: `test/ref-ui.test.mjs` (flag, helpers), `test/run-ref-ui.mjs` + `test/ref-ui-harness.html` (headless
   Chrome, every state of both screens, flag off, 320/390, light/dark; CI `.github/workflows/ref-ui.yml`).
   Reference screenshots: `docs/ref-ui/screens/`. **Not yet seen on a phone.**
+
+## Offline fallback (2026-12-13)
+- `icd.js` (`api()`) enforces a 5 s timeout (`AbortController` + `setTimeout` race for CapacitorHttp; overridable via `window.SMD_ICD_TIMEOUT_MS`).
+- On network error, timeout (`d == null`), or `{ error: "unavailable" }`, `runQuery()` falls back to `localSearch(q, 40)` over the bundled `icd/icd10.min.json` (when `st.system !== "ICD-11"`) and `openDetail` / `openDetailSplit` fall back to `localCodeById(id)` for `icd10:` IDs.
+- Offline results and detail render an `"Offline ICD-10 index"` banner (with a Retry button) and `"Offline"` tags; when `st.system === "ICD-11"`, the UI refuses ICD-10 fallback and asks the clinician to switch to ICD-10 or Both, or retry.
+- Tested in `test/icd-offline-index.test.mjs` and `test/run-ref-ui.mjs` (`window.__apiDown` + timeout cases).

@@ -12991,3 +12991,8 @@ Keep it that way: new sync features get a request budget like this before they s
   credential, so enforcing would strand them on old bundles. Revisit after the app sends App Check on every launch.
 - Left as is by owner: AI-drafted content labels, the 47 PUBLIC-RELEASE-GATE waivers, Play Billing (later),
   non-commercial image licences (after 11 Dec 2026).
+
+## 2026-12-13 - Android book search in Rust; Cox stats in Rust (owner: "1.,3 complete both and OTA")
+- Android uses the same `rust/maik-book` core as iOS through a JNI plugin; the .so files are committed (built on a GitHub runner) so an Android app build needs no Rust, like the iOS xcframework. Only Android builds with the plugin use it; on any Rust open failure Android falls back to the old WebView book. Needs a new Android app build; the JS side ships by OTA and stays inert until then.
+- Statistics: only the Cox fit moved to Rust (`research-stats-rust.js`), as a line-for-line port of the JS Newton loop so results stay identical; the rest of `research-stats.js` stays JS (KM/log-rank measured as fast or faster in JS). Not the `run_json` models of `rust/research-stats` (different convergence rules would change published numbers). Flag `smd_research_stats_rust` default ON, "0" = JS.
+

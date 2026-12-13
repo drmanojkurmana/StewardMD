@@ -1099,7 +1099,7 @@
     reasoning: function () { openDxChooser(); },
     search: function () { if (typeof openSearch === "function") openSearch(); else if (window.MEDDB) MEDDB.openList(); },
     cases: function () { if (typeof openMyCases === "function") openMyCases(); else toast("My Cases unavailable"); },
-    calculators: function () { if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else toast("Calculators loading…"); },
+    calculators: function (opts) { if (opts && opts.id && window.MEDCALC && MEDCALC.open) MEDCALC.open(opts.id); else if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else toast("Calculators loading…"); },
     guidelines: function () {
       try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) { ["kb_protocols", "fig_viewer", "bulletins"].forEach(function (m) { SMD_LAZY_BOOT.load(m).catch(function () {}); }); } } catch (e) {}
       if (window.SB && SB.openRef) SB.openRef("guidelines"); else toast("Guidelines loading…");
@@ -1452,8 +1452,8 @@
       }
       var key = map[r] || (ACT[r] ? r : null);
       if (key === "home") { try { closeAllModules && closeAllModules(); } catch (e) {} return; }
-      // PrepNucleus and Kardia take link opts (a shared id / a stable deep link); every other entry opens as before.
-      if (key && ACT[key]) { try { if (key === "prep" || key === "kardia") ACT[key](opts); else ACT[key](); } catch (e) {} }
+      // PrepNucleus, Kardia and Calculators take link opts (a shared id / a stable deep link); every other entry opens as before.
+      if (key && ACT[key]) { try { if (key === "prep" || key === "kardia" || key === "calculators") ACT[key](opts); else ACT[key](); } catch (e) {} }
     };
   } catch (e) {}
   // --- Resume where you left off. iOS suspends a backgrounded app and, under memory pressure,
@@ -11581,9 +11581,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       '<div class="hv-d-sec"><div class="hv-d-row"><h4 style="margin:0">Font size</h4><span class="hv-d-val" id="hvFsv">100%</span></div><input type="range" id="hvFs" min="80" max="200" step="5" value="100" aria-label="Font size percent"><div class="hv-info" style="margin-top:6px">Up to 200% for low vision. Follows your device text size if set larger.</div></div>' +
       '<div class="hv-d-sec"><h4>Display density</h4><div class="hv-seg" id="hvDens"><button data-d="compact">Compact</button><button data-d="default">Default</button><button data-d="comfortable">Comfort</button><button data-d="large">Large</button></div></div>' +
       '<div class="hv-d-sec"><h4>Quick presets</h4><div class="hv-pre" id="hvPre"><button data-p="default">Default</button><button data-p="small">Small screen</button><button data-p="large">Large screen</button><button data-p="senior">Senior friendly</button><button data-p="access">Accessibility XL</button></div></div>' +
-      '<div class="hv-d-sec"><h4>Auto fit</h4><div class="hv-sw"><div><div class="lab">Optimise for this device</div><div class="sub" id="hvDet"></div></div><button class="hv-tg" id="hvAuto"></button></div></div>' +
-      ((window.SMD_HAPTICS && SMD_HAPTICS.supported()) ? '<div class="hv-d-sec"><h4>Haptics</h4><div class="hv-sw"><div><div class="lab">Vibration feedback on tap</div><div class="sub">A subtle tap on buttons and actions</div></div><button class="hv-tg" id="hvHaptics"></button></div></div>' : '') +
-      ((window.SMD_SOUND && SMD_SOUND.supported()) ? '<div class="hv-d-sec"><h4>Sounds</h4><div class="hv-sw"><div><div class="lab">Soft interface sounds</div><div class="sub">Quiet ticks for alerts, refresh and confirmations. Off by default</div></div><button class="hv-tg" id="hvSounds"></button></div></div>' : '') +
+      '<div class="hv-d-sec"><h4>Auto fit</h4><div class="hv-sw"><div><div class="lab">Optimise for this device</div><div class="sub" id="hvDet"></div></div><button class="hv-tg" id="hvAuto" role="switch" aria-checked="false" aria-label="Optimise for this device"></button></div></div>' +
+      ((window.SMD_HAPTICS && SMD_HAPTICS.supported()) ? '<div class="hv-d-sec"><h4>Haptics</h4><div class="hv-sw"><div><div class="lab">Vibration feedback on tap</div><div class="sub">A subtle tap on buttons and actions</div></div><button class="hv-tg" id="hvHaptics" role="switch" aria-checked="false" aria-label="Vibration feedback on tap"></button></div></div>' : '') +
+      ((window.SMD_SOUND && SMD_SOUND.supported()) ? '<div class="hv-d-sec"><h4>Sounds</h4><div class="hv-sw"><div><div class="lab">Soft interface sounds</div><div class="sub">Quiet ticks for alerts, refresh and confirmations. Off by default</div></div><button class="hv-tg" id="hvSounds" role="switch" aria-checked="false" aria-label="Soft interface sounds"></button></div></div>' : '') +
       '<div class="hv-d-sec"><h4>Theme</h4><div class="hv-theme" id="hvTheme">' +
         THEMES.map(function (t) { return '<button class="hv-th" data-t="' + t.id + '" style="--sw-paper:' + t.paper + ';--sw-acc:' + t.accent + '"><span class="hv-th-dot"></span><span class="hv-th-nm">' + t.name + '</span></button>'; }).join("") +
       '</div></div>' +
@@ -11781,7 +11781,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     var a = s.querySelector("#hvAuto"); if (a) a.classList.toggle("on", ds.autoFit);
     var hp = s.querySelector("#hvHaptics"); if (hp) hp.classList.toggle("on", !!(window.SMD_HAPTICS && SMD_HAPTICS.enabled()));
     var sn2 = s.querySelector("#hvSounds"); if (sn2) sn2.classList.toggle("on", !!(window.SMD_SOUND && SMD_SOUND.enabled()));
-    [a, hp].forEach(function (b) { if (b) { b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(b.classList.contains("on"))); b.setAttribute("aria-label", b === a ? "Optimise for this device" : "Vibration feedback on tap"); } });
+    [a, hp, sn2].forEach(function (b) { if (b) { b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(b.classList.contains("on"))); b.setAttribute("aria-label", b === a ? "Optimise for this device" : (b === hp ? "Vibration feedback on tap" : "Soft interface sounds")); } });
     var d = s.querySelector("#hvDet"); if (d) d.textContent = window.innerWidth + "×" + window.innerHeight + " · DPR " + (window.devicePixelRatio || 1).toFixed(2);
     s.querySelectorAll("#hvTheme .hv-th").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === ds.theme); });
     var hcv = s.querySelector("#hvHomeColor"); if (hcv && document.activeElement !== hcv) hcv.value = ds.homeColor || "";

@@ -2207,7 +2207,18 @@
     };
     var DESIGN_STEM = '<svg viewBox="0 0 320 90" width="100%" preserveAspectRatio="none" focusable="false"><defs><pattern id="kxqz1" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#f6d3d3" stroke-width="1"></path></pattern></defs><rect width="320" height="90" fill="url(#kxqz1)"></rect><polyline points="0,52 20,52 26,20 32,72 38,52 60,52 80,52 86,20 92,72 98,52 120,52 140,52 146,20 152,72 158,52 180,52 200,52 206,20 212,72 218,52 240,52 260,52 266,20 272,72 278,52 300,52 320,52" fill="none" stroke="#161616" stroke-width="1.6"></polyline></svg>';
   
-    var state = { questions: [DESIGN_Q], isDesign: true, stem: null, i: 0, selected: null, submitted: false, correct: 0, items: [], isDaily: false };
+    /* Option shuffle (p1shuffle phase 3): one seed per quiz session, so a question keeps its
+       order across repaints and a new quiz reshuffles. prep-shuffle.js loads in index.html
+       before this file; without it (or with smd_prep_shuffle=0) questions render as stored. */
+    var shufSeed = "kx:" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+    function shufList(list){
+      try {
+        var S = (typeof window !== "undefined" ? window.PREP_SHUFFLE : null);
+        if (!S || !S.enabled || !S.enabled() || !S.shuffleQuizQuestions) return list;
+        return S.shuffleQuizQuestions(list, shufSeed);
+      } catch (e) { return list; }
+    }
+    var state = { questions: shufList([DESIGN_Q]), isDesign: true, stem: null, i: 0, selected: null, submitted: false, correct: 0, items: [], isDaily: false };
   
     // ── helpers ────────────────────────────────────────────────────────────────
     var icon = (typeof ic === 'function') ? ic : function(n){ return '<span class="msr">' + n + '</span>'; };
@@ -2368,7 +2379,7 @@
     paint();
     resolveQuiz().then(function(res){
       if (res && res.questions && res.questions.length){
-        state.questions = res.questions;
+        state.questions = shufList(res.questions);
         state.isDesign = !!res.isDesign;
         state.stem = res.stem || null;
         state.isDaily = !!res.isDaily;

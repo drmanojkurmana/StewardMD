@@ -28,7 +28,7 @@
       { "text": "Find the source: chest, abdomen, pelvis, long bones, external, and in the post-operative patient the operative field.", "calcs": ["shock_index", "modified_shock_index"] },
       { "text": "Classify the response to the first transfusion - responder, transient responder, non-responder. That classification is the decision." },
       { "text": "Look for the confounders: beta-blockade blunts tachycardia, a pacemaker fixes the rate, and pregnancy raises baseline volume." },
-      { "text": "Estimate allowable loss and transfusion need rather than guessing.", "calcs": ["allowable_blood_loss", "blood_volume"] }
+      { "text": "Estimate allowable loss and transfusion need rather than guessing.", "calcs": ["allowable_blood_loss", "ebv"] }
     ],
     "investigate": [
       { "text": "Serial venous or arterial gas: lactate and base deficit track resuscitation better than blood pressure." },
@@ -60,5 +60,5 @@
     "The commonest error is repeated crystalloid: it raises pressure, displaces clot, dilutes factors and cools the patient.",
     "Every number in this protocol supports a decision that is fundamentally binary - is the bleeding controlled or not."
   ],
-  "calcs": ["shock_index", "modified_shock_index", "allowable_blood_loss", "blood_volume", "anion_gap"]
+  "calcs": ["shock_index", "modified_shock_index", "allowable_blood_loss", "ebv", "anion_gap"]
 }

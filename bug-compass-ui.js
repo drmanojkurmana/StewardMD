@@ -1,6 +1,7 @@
 /* StewardMD - BugCompass interactive UI (bug-compass-ui.js).
- * Exposes window.BC_UI. ES5 only, scoped under .bc-, uses app theme tokens.
- * Two doors (Armoury | Most Wanted), one battle engine, equal Battle/Table views. */
+ * Exposes window.BC_UI. Pure ES5 IIFE, scoped under .bc-, uses app theme tokens.
+ * Top-layer <dialog> sheets/intro, 3D WebP characters, fixed breadth titles,
+ * designed battle report card + data-URI PDF, partial search updates, plain English, motion. */
 (function (root) {
   "use strict";
 
@@ -10,16 +11,45 @@
   var LS_SITE = "smd_bc_site";
   var LS_LOCAL = "smd_bc_local";
   var LS_SCOPE = "smd_bc_scope";
+  var LS_INTRO = "smd_bc_intro_seen";
 
-  var SAFETY_FOOTER = "BugCompass shows expected antibiotic coverage for learning and decision support. It is not a prescription. Coverage does not guarantee the patient's bug is susceptible. Check culture and sensitivity, infection site, source control, dose, allergies, kidney and liver function, and your hospital's guidelines.";
+  var SAFETY_FOOTER = "BugCompass shows expected antibiotic coverage for teaching and decision support, not a prescription. Coverage does not guarantee the patient's bug is susceptible. Always check lab culture results, body site, source control, dose, allergies, kidney and liver function, and your hospital guidelines.";
 
   var STATUS_META = {
-    expected: { label: "Killed", table: "Expected", cls: "exp", icon: "check" },
-    variable: { label: "Maybe: depends on lab result / local rates", table: "Variable", cls: "var", icon: "half" },
-    contraindicated_at_site: { label: "Drug fails at this site", table: "Site gap", cls: "site", icon: "shield" },
-    not_expected: { label: "Not covered", table: "Not covered", cls: "no", icon: "cross" },
-    unknown: { label: "Not enough evidence", table: "Unknown", cls: "unk", icon: "fog" }
+    expected: { label: "Killed (covered)", table: "Killed", cls: "exp", icon: "check" },
+    variable: { label: "Maybe (depends on lab or local numbers)", table: "Maybe", cls: "var", icon: "half" },
+    contraindicated_at_site: { label: "Doesn't work in this part of the body", table: "Blocked here", cls: "site", icon: "shield" },
+    not_expected: { label: "Escaped (not covered)", table: "Escaped", cls: "no", icon: "cross" },
+    unknown: { label: "Not enough data yet", table: "No data", cls: "unk", icon: "fog" }
   };
+
+  var BUG_GLOSS = {
+    escappm: "AmpC bugs (Enterobacter and friends)",
+    esbl: "ESBL bugs (extended-spectrum beta-lactamase)",
+    cre: "CRE (carbapenem-resistant Enterobacterales)",
+    cre_kpc: "CRE · KPC (serine carbapenemase)",
+    cre_oxa48: "CRE · OXA-48 (oxacillinase carbapenemase)",
+    cre_mbl: "CRE · NDM / MBL (metallo-beta-lactamase)",
+    mrsa: "MRSA (methicillin-resistant Staph)",
+    mssa: "MSSA (methicillin-susceptible Staph)",
+    vre: "VRE (vancomycin-resistant Enterococcus)",
+    efaecium: "E. faecium",
+    efaecium_vse: "E. faecium (VSE, vancomycin-susceptible)",
+    bfrag: "B. fragilis (gut anaerobe)",
+    oralana: "Oral anaerobes (mouth and throat)",
+    atyp: "Mycoplasma / Chlamydia (atypicals)",
+    steno: "S. maltophilia (intrinsically carbapenem-resistant)"
+  };
+
+  var TITLE_LADDER = [
+    { rank: "Emperor", word: "Emperor / Empress", img: "media/bugcompass/warriors/emperor-m.webp", imgF: "media/bugcompass/warriors/emperor-f.webp", desc: "Emperor: last-resort super drugs (WHO Reserve for CRE). Keep them for the toughest bugs." },
+    { rank: "King", word: "King / Queen", img: "media/bugcompass/warriors/king-m.webp", imgF: "media/bugcompass/warriors/king-f.webp", desc: "King: widest-reaching powerhouse drugs that cover many bug families." },
+    { rank: "Prince", word: "Prince / Princess", img: "media/bugcompass/warriors/prince-m.webp", imgF: "media/bugcompass/warriors/prince-f.webp", desc: "Prince: broad-cover drugs active against most common bacteria." },
+    { rank: "Duke", word: "Duke / Duchess", img: "media/bugcompass/warriors/duke-m.webp", imgF: "media/bugcompass/warriors/duke-f.webp", desc: "Duke: strong targeted drugs covering a solid group of bugs." },
+    { rank: "Knight", word: "Knight", img: "media/bugcompass/warriors/knight-m.webp", imgF: "media/bugcompass/warriors/knight-f.webp", desc: "Knight: steady mid-range drugs built for specific bug types." },
+    { rank: "Soldier", word: "Soldier", img: "media/bugcompass/warriors/soldier-m.webp", imgF: "media/bugcompass/warriors/soldier-f.webp", desc: "Soldier: focused drugs with a smaller set of targets." },
+    { rank: "Squire", word: "Squire", img: "media/bugcompass/warriors/squire-m.webp", imgF: "media/bugcompass/warriors/squire-f.webp", desc: "Squire: specialist drugs aimed at just one or two bug types." }
+  ];
 
   var ICONS = {
     check: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.2l3.1 3.1 6.5-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -32,7 +62,14 @@
     close: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     cart: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h2l1.4 6.5h6.8l1.3-4.5H5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="12.5" r="1.1" fill="currentColor"/><circle cx="11.5" cy="12.5" r="1.1" fill="currentColor"/></svg>',
     share: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7M5.5 5L8 2.5 10.5 5M3.5 9.5v3.2c0 .5.4.8.9.8h7.2c.5 0 .9-.3.9-.8V9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    warn: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.4L14 13H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.4v.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+    warn: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.4L14 13H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.4v.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    chev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6l3.5 4 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sliders: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="6" cy="5" r="1.8" fill="currentColor"/><circle cx="10" cy="11" r="1.8" fill="currentColor"/></svg>',
+    plus: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+    crown: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12.5l1.3-6.5 3.1 2.8L8 4l1.6 4.8L12.7 6 14 12.5z" fill="currentColor"/></svg>',
+    pdf: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5l3.5 3.5v7.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 2.5V6h3.5M5.5 9.5h5M5.5 11.8h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    table: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.8" width="11.6" height="10.4" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.2 6.5h11.6M6.8 6.5v6.7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    battle: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l5 2v3.9c0 3.2-2.2 5.2-5 6.2-2.8-1-5-3-5-6.2V4.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.8 8l1.6 1.6 3-3.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
   /* ------------------------------------------------------------------ Persistent State --- */
@@ -47,8 +84,8 @@
   }
 
   var state = {
-    door: "armoury",         /* armoury | wanted */
-    screen: "armoury",       /* armoury | battle | wanted | army | preview */
+    door: "armoury",
+    screen: "doors",
     cart: lsJson(LS_CART, []),
     wanted: lsJson(LS_WANTED, []),
     view: lsGet(LS_VIEW, "battle") === "table" ? "table" : "battle",
@@ -56,15 +93,29 @@
     useLocal: lsGet(LS_LOCAL, "0") === "1",
     scope: lsGet(LS_SCOPE, "india"),
     search: "",
+    scopeSearch: "",
     showAllSingles: false,
     showAllPairs: false,
     showTriples: false,
     previewDrugs: null,
     explainTarget: null,
     explainDrugs: null,
+    settingsOpen: false,
+    settingsFocus: "site",
+    titlesOpen: false,
+    reportOpen: false,
+    introOpen: lsGet(LS_INTRO, "0") !== "1",
+    introSlide: 0,
+    laneOpen: {},
+    hazardsExpanded: false,
+    undoBanner: null,
     animPending: false,
     animPlayedKey: null,
-    lastFlyDrug: null
+    armyAnimPending: false,
+    navAnim: null,
+    cartBump: false,
+    addedDrugId: null,
+    pendingFlip: null
   };
 
   function validateStoredState() {
@@ -120,6 +171,12 @@
     } catch (e) {}
   }
 
+  function prefersReducedMotion() {
+    try {
+      return !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    } catch (e) { return false; }
+  }
+
   function abgData() { return (root.ABG && root.ABG._data) || { COVERAGE: [], COLS: [] }; }
   function Store() { return root.ABG_STORE || null; }
   function Rules() { return root.ABG_RULES || null; }
@@ -159,6 +216,191 @@
     };
   }
 
+  function scopeShortLabel(scopeId, scopes) {
+    for (var i = 0; i < scopes.length; i++) {
+      if (scopes[i].id === scopeId) {
+        return scopes[i].label.replace(/\s*\([^)]*\)/g, "");
+      }
+    }
+    return scopeId === "india" ? "India pooled" : scopeId;
+  }
+
+  function siteShortLabel(siteObj) {
+    if (!siteObj) return "Any site";
+    if (siteObj.id === "general") return "Any site";
+    return siteObj.label.replace(/\s*\([^)]*\)/g, "");
+  }
+
+  function plainSiteLabel(siteObj) {
+    if (!siteObj || siteObj.id === "general") return "General (any body site)";
+    if (siteObj.id === "bacteraemia") return "Bloodstream (bacteraemia / sepsis)";
+    if (siteObj.id === "cns") return "Brain / spinal fluid (CNS / meningitis)";
+    if (siteObj.id === "lower_uti") return "Bladder (lower UTI / cystitis)";
+    if (siteObj.id === "pyelonephritis") return "Kidney / complicated urine infection (pyelonephritis)";
+    if (siteObj.id === "intra_abdominal") return "Belly / gut (intra-abdominal)";
+    if (siteObj.id === "ssti") return "Skin and soft tissue";
+    return siteObj.label;
+  }
+
+  function plainBugLabel(targetId, fallback) {
+    if (BUG_GLOSS[targetId]) return BUG_GLOSS[targetId];
+    return fallback || targetId;
+  }
+
+  function plainDrugName(drugId) {
+    var safety = Safety();
+    var eng = Engine();
+    var m = safety.getMeta(drugId);
+    var t = eng && eng.titleFor ? eng.titleFor(drugId) : null;
+    var shortName = m ? m.short : drugId;
+    return t && t.word ? (t.word + " " + shortName) : shortName;
+  }
+
+  function plainSquadLabel(squadType) {
+    if (squadType === "Synergistic") return "Stronger together";
+    if (squadType === "Complementary") return "Covers each other's gaps";
+    if (squadType === "Overlapping") return "Covers the same bugs";
+    return squadType || "";
+  }
+
+  function plainCopy(text) {
+    if (!text) return "";
+    var s = String(text);
+    if (s.indexOf("Wise pick: covers all must-kill") === 0) {
+      return "Best first choice: covers all your bugs with the least harm.";
+    }
+    if (s.indexOf("Closest available regimen:") === 0) {
+      return s.replace("Closest available regimen: covers ", "Best partial match: covers ").replace(/must-kill target\(s\)/g, "must-cover bugs");
+    }
+    if (s.indexOf("Type not known: assuming the toughest") === 0) {
+      return "We don't know which kind yet, so we assume the toughest one.";
+    }
+    if (s.indexOf("Royal Guard:") === 0) {
+      return "Strong backup drug: save it for when the best first choice fails.";
+    }
+    if (s.indexOf("Reserve antibiotic: keep for confirmed resistance;") === 0) {
+      return s.replace("Reserve antibiotic: keep for confirmed resistance;", "Last-resort drug (WHO Reserve): keep for proven resistant bugs;");
+    }
+    if (s.indexOf("Inactivated by pulmonary surfactant") !== -1) {
+      return "Doesn't work in the lungs (broken down by lung fluid).";
+    }
+    if (s.indexOf("Inadequate CSF penetration") !== -1) {
+      return "Doesn't work in this part of the body (doesn't reach brain fluid well enough).";
+    }
+    if (s.indexOf("Aminoglycoside monotherapy fails in CNS") !== -1) {
+      return "Doesn't work alone in brain or spinal infections (levels are too low).";
+    }
+    if (s.indexOf("Lower UTI only:") !== -1) {
+      return "Doesn't work in this part of the body (only reaches high levels in bladder urine).";
+    }
+    if (s.indexOf("Oral fosfomycin is lower UTI only") !== -1) {
+      return "Doesn't work in this part of the body (oral fosfomycin stays in the bladder).";
+    }
+    if (s.indexOf("Low urinary recovery") !== -1) {
+      return "Doesn't work well in urine infections (too little drug reaches the bladder).";
+    }
+    if (s.indexOf("Low serum and urinary concentrations") !== -1) {
+      return "Doesn't work in this part of the body (levels in blood and urine are too low).";
+    }
+    if (s.indexOf("MERINO trial:") !== -1) {
+      return "Maybe: in bloodstream ESBL infections, meropenem did better than Pip-Taz (MERINO trial).";
+    }
+    if (s.indexOf("Urine-only drug:") !== -1) {
+      return "Bladder-only drug: pick your body site above to see if it works there.";
+    }
+    if (s.indexOf("Never monotherapy:") !== -1) {
+      return "Never use alone: bacteria quickly grow resistant to rifampicin by itself.";
+    }
+    if (s.indexOf("Synergy partner only for Gram-positives") !== -1) {
+      return "Needs a partner drug for Gram-positive bugs; never use alone.";
+    }
+    if (s.indexOf("Expected activity in reference spectrum") !== -1) {
+      return "Usually kills this bug.";
+    }
+    if (s.indexOf("Variable or partial activity") !== -1 || s === "Variable activity") {
+      return "Maybe: works against some strains, check lab results.";
+    }
+    if (s.indexOf("Not active against this target") !== -1 || s === "Not active") {
+      return "Doesn't kill this bug.";
+    }
+    if (s.indexOf("Insufficient evidence") !== -1) {
+      return "Not enough evidence for this bug yet.";
+    }
+    if (s.indexOf("AmpC switches on during treatment") !== -1) {
+      return "Can turn on the bug's AmpC shield during treatment, making it fail.";
+    }
+    if (s.indexOf("Enterococci are intrinsically resistant") !== -1) {
+      return "Enterococcus is naturally immune to cephalosporins, clindamycin and TMP-SMX.";
+    }
+    if (s.indexOf("Listeria has intrinsic resistance") !== -1) {
+      return "Listeria is naturally immune to all cephalosporins.";
+    }
+    if (s.indexOf("Intrinsic L1 metallo-beta-lactamase") !== -1) {
+      return "This bug breaks down all carbapenems naturally.";
+    }
+    s = s.replace(/must-kill targets?/g, "must-cover bugs")
+         .replace(/must-kill/g, "must-cover")
+         .replace(/contraindicated at site/g, "doesn't work in this part of the body")
+         .replace(/no local susceptibility data/gi, "no local numbers yet")
+         .replace(/local susceptibility/gi, "local success rate")
+         .replace(/nephrotoxicity or pair-hazard penalty/g, "higher kidney or side-effect risk")
+         .replace(/higher WHO AWaRe tier/g, "broader antibiotic tier (WHO AWaRe)");
+    return s;
+  }
+
+  function clashHtml(drugIds) {
+    var safety = Safety(), map = (safety && safety.MED_CLASH) || {}, items = [];
+    for (var i = 0; i < drugIds.length; i++) {
+      var m = safety.getMeta(drugIds[i]);
+      if (map[drugIds[i]]) items.push('<li><b>' + esc(m ? m.short : drugIds[i]) + ':</b> ' + esc(map[drugIds[i]]) + '</li>');
+    }
+    if (!items.length) return '';
+    return '<details class="bc-clash"><summary>Check the patient\'s other medicines</summary><ul>' + items.join('') + '</ul></details>';
+  }
+  function hazardDisplayParts(hz) {
+    if (!hz) return { title: "Safety caution", body: "" };
+    if (hz.title && hz.body) {
+      return { title: hz.title, body: plainCopy(hz.body) };
+    }
+    var raw = plainCopy(hz.text || "");
+    var prefixRe = /^(?:Do not combine|Don't combine these|Don't combine same family|Don't double up on anaerobes|Don't combine Gram-positive drugs|Don't combine|Kidney alarm|Safety warning|Safety note|Safety caution)\s*:\s*/i;
+    while (prefixRe.test(raw)) {
+      raw = raw.replace(prefixRe, "");
+    }
+    var title = hz.severity === "hard_exclude"
+      ? "Don't combine these"
+      : (hz.type === "nephrotoxicity" || /kidney/i.test(hz.text || "")) ? "Kidney alarm" : "Safety caution";
+    return { title: title, body: raw };
+  }
+
+  function plainTaunt(item) {
+    var code = item.reasons && item.reasons[0];
+    if (code === "local_low" && item.localPct != null) {
+      return "Only " + Math.round(item.localPct) + "% of local samples are killed (" + (item.n || "?") + " tested).";
+    }
+    if (code === "esbl") return "My ESBL shield blocks that drug.";
+    if (code === "ampc") return "My AmpC shield turns on against that drug.";
+    if (code === "kpc") return "My KPC shield breaks that drug down.";
+    if (code === "oxa48") return "My OXA-48 shield blocks that drug.";
+    if (code === "mbl") return "My NDM/MBL shield destroys it.";
+    if (code === "cre") return "My carbapenemase shield stops it.";
+    if (code === "mrsa") return "Methicillin? Cute. Doesn't touch me.";
+    if (code === "vre") return "Vancomycin doesn't work on my VanA/VanB shield.";
+    if (code === "no_wall") return "I have no cell wall for that drug to hit.";
+    if (code === "site_surfactant") return "Lung fluid breaks that drug down.";
+    if (code === "site_csf") return "That drug can't reach brain fluid.";
+    if (code === "site_urine_only") return "That drug stays in the bladder and can't reach here.";
+    if (code === "site_low_levels" || code === "site_low_urine") return "Too little drug reaches this part of the body.";
+    if (code === "merino") return "Risky in blood infections (MERINO trial).";
+    if (code === "local_moderate" && item.localPct != null) {
+      return "Only " + Math.round(item.localPct) + "% local success (" + (item.n || "?") + " tested).";
+    }
+    if (code === "synergy_only") return "Needs a partner drug to break through.";
+    if (code === "never_alone") return "Resistance grows fast if used alone.";
+    if (code === "intrinsic") return "I'm naturally immune to that drug.";
+    return item.taunt || "Not covered by your choices.";
+  }
+
   /* ------------------------------------------------------------------ Public cross-door helpers --- */
   function addToCart(drugIdOrAgent, api) {
     validateStoredState();
@@ -166,7 +408,7 @@
     if (!m) return false;
     var idx = state.cart.indexOf(m.id);
     if (idx !== -1) {
-      if (api && api.toast) api.toast(m.short + " is already in cart");
+      if (api && api.toast) api.toast(plainDrugName(m.id) + " is already in your cart");
       return true;
     }
     if (state.cart.length >= 4) {
@@ -174,14 +416,17 @@
       return false;
     }
     state.cart.push(m.id);
+    state.addedDrugId = m.id;
     saveCart();
-    state.lastFlyDrug = m.id;
+    state.door = "armoury";
+    if (state.screen === "doors") state.screen = "armoury";
+    state.cartBump = true;
     haptic("light");
     playSound("tick");
     if (state.cart.length === 4 && api && api.toast) {
-      api.toast("Most infections need 1-2 drugs");
+      api.toast("Most infections need only 1-2 drugs");
     } else if (api && api.toast) {
-      api.toast("Added " + m.short + " to cart");
+      api.toast("Added " + plainDrugName(m.id) + " to cart");
     }
     return true;
   }
@@ -200,90 +445,303 @@
     state.door = "wanted";
     state.screen = "wanted";
     haptic("light");
-    if (api && api.toast) api.toast("Added " + Engine().getTargetInfo(orgId).label + " to Most Wanted");
+    if (api && api.toast) api.toast("Added " + plainBugLabel(orgId, Engine().getTargetInfo(orgId).label) + " to Most Wanted");
     return true;
   }
 
-  /* ------------------------------------------------------------------ Rendering Helpers --- */
-  function renderContextBar(ctx) {
+  /* ------------------------------------------------------------------ Intro Carousel (Full-Screen Top-Layer Modal) --- */
+  var INTRO_SLIDES = [
+    {
+      title: "Pick your antibiotics",
+      body: "Tap antibiotics into your cart. Test one drug or combine up to four.",
+      scene: "cart"
+    },
+    {
+      title: "Watch the battle",
+      body: "Sad bugs are killed by your choice. Grinning bugs escape and explain why.",
+      scene: "battle"
+    },
+    {
+      title: "Or start from the bugs",
+      body: "Pick the bugs you suspect on wanted posters. A ranked team of drugs lines up for you.",
+      scene: "wanted"
+    }
+  ];
+
+  function renderIntroScene(kind) {
+    var art = Art();
+    if (kind === "cart") {
+      return '<div class="bc-intro-scene bc-iscene-cart" aria-hidden="true">' +
+        '<div class="bc-iscene-pair bc-parallax">' +
+          '<div class="bc-iscene-w1">' + art.warrior3d("ceftriaxone", null, { size: 152, decorative: true }) + '</div>' +
+          '<div class="bc-iscene-w2">' + art.warrior3d("metronidazole", null, { size: 132, decorative: true }) + '</div>' +
+        '</div>' +
+        '<div class="bc-iscene-tray">' + ICONS.cart + '<span>2 drugs in cart</span></div>' +
+      '</div>';
+    }
+    if (kind === "battle") {
+      return '<div class="bc-intro-scene bc-iscene-battle" aria-hidden="true">' +
+        '<div class="bc-iscene-b1 bc-parallax">' +
+          art.bug3d("ecoli", "sad", { size: 140, decorative: true }) +
+          '<span class="bc-iscene-tag exp">' + ICONS.check + ' Killed</span>' +
+        '</div>' +
+        '<div class="bc-iscene-b2 bc-parallax">' +
+          art.bug3d("mrsa", "smug", { size: 140, decorative: true }) +
+          '<span class="bc-iscene-bubble">Methicillin? Cute.</span>' +
+        '</div>' +
+      '</div>';
+    }
+    return '<div class="bc-intro-scene bc-iscene-wanted" aria-hidden="true">' +
+      '<div class="bc-iscene-posters bc-parallax">' +
+        art.bug3d("ecoli", "idle", { size: 78, decorative: true }) +
+        art.bug3d("bfrag", "idle", { size: 78, decorative: true }) +
+      '</div>' +
+      '<div class="bc-iscene-arrow">' + ICONS.chev + '</div>' +
+      '<div class="bc-iscene-king bc-parallax">' +
+        art.warrior3d("meropenem", null, { size: 164, decorative: true }) +
+        '<span class="bc-iscene-tag exp">King Meropenem</span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderIntroHtml() {
+    var idx = Math.max(0, Math.min(2, state.introSlide || 0));
+    var isLast = idx === INTRO_SLIDES.length - 1;
+    var slide = INTRO_SLIDES[idx];
+
+    var slidesHtml = INTRO_SLIDES.map(function (s, i) {
+      return '<div class="bc-intro-slide' + (i === idx ? " on" : "") + '" data-slide="' + i + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of 3: ' + esc(s.title) + '">' +
+        renderIntroScene(s.scene) +
+        '<div class="bc-intro-copy">' +
+          '<h1 class="bc-intro-h">' + esc(s.title) + '</h1>' +
+          '<p class="bc-intro-p">' + esc(s.body) + '</p>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    var dotsHtml = INTRO_SLIDES.map(function (s, i) {
+      return '<button type="button" class="bc-intro-dot' + (i === idx ? " on" : "") + '" data-bc="intro-dot" data-idx="' + i + '" aria-label="Card ' + (i + 1) + ' of 3: ' + esc(s.title) + '" aria-current="' + (i === idx ? "true" : "false") + '"><span></span></button>';
+    }).join("");
+
+    return '<div class="bc-intro">' +
+      '<div class="bc-intro-top">' +
+        '<span class="bc-intro-step">How it works · ' + (idx + 1) + ' of 3</span>' +
+        '<button type="button" class="bc-btn-ghost bc-intro-skip" data-bc="intro-close">Skip</button>' +
+      '</div>' +
+      '<div class="bc-intro-track" id="bcIntroTrack" tabindex="0" role="group" aria-label="Introduction cards">' +
+        slidesHtml +
+      '</div>' +
+      '<p class="sr-only" id="bcIntroLive" role="status" aria-live="polite">Card ' + (idx + 1) + ' of 3: ' + esc(slide.title) + '</p>' +
+      '<div class="bc-intro-foot">' +
+        '<div class="bc-intro-dots" role="tablist" aria-label="Choose card">' + dotsHtml + '</div>' +
+        '<button type="button" class="bc-btn-pri bc-intro-next" data-bc="' + (isLast ? "intro-close" : "intro-next") + '">' +
+          (isLast ? "Start" : "Next") +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ------------------------------------------------------------------ Header + Single-Row Settings Bar --- */
+  function renderTopBar(ctx, showModeSwitch) {
+    var safety = Safety();
+    var st = Store();
+    var dataOn = abgDataFlagOn();
+    var storeLoaded = !!(st && st.loaded && st.loaded());
+    var scopes = storeLoaded ? st.scopes() : [{ id: "india", label: "India, pooled", group: "Pooled" }];
+    var siteObj = safety.getSite(ctx.site);
+
+    var h = '<div class="bc-top-bar">';
+    if (showModeSwitch) {
+      h += '<div class="bc-top-row">' +
+        '<div class="bc-seg" role="tablist" aria-label="BugCompass mode">' +
+          '<button type="button" class="bc-seg-btn' + (state.door === "armoury" ? " on" : "") + '" role="tab" aria-selected="' + (state.door === "armoury") + '" data-bc="door" data-v="armoury">Armoury' + (state.cart.length ? ' <span class="bc-cnt">' + state.cart.length + '</span>' : '') + '</button>' +
+          '<button type="button" class="bc-seg-btn' + (state.door === "wanted" ? " on" : "") + '" role="tab" aria-selected="' + (state.door === "wanted") + '" data-bc="door" data-v="wanted">Most Wanted' + (state.wanted.length ? ' <span class="bc-cnt">' + state.wanted.length + '</span>' : '') + '</button>' +
+        '</div>' +
+        '<button type="button" class="bc-how-link" data-bc="open-intro">How it works</button>' +
+      '</div>';
+    } else {
+      h += '<div class="bc-top-row bc-top-row-doors">' +
+        '<span class="bc-brand-sub">Two ways to check antibiotic cover</span>' +
+        '<button type="button" class="bc-how-link" data-bc="open-intro">How it works</button>' +
+      '</div>';
+    }
+
+    var dataTxt = !dataOn
+      ? "Standard rules"
+      : scopeShortLabel(ctx.scope, scopes) + (ctx.useLocal ? " (local on)" : "");
+
+    h += '<div class="bc-settings-row">' +
+      '<button type="button" class="bc-set-chip" data-bc="open-settings" data-focus="site" aria-label="Change body site, currently ' + esc(plainSiteLabel(siteObj)) + '">' +
+        '<span class="bc-set-k">Site:</span> <b>' + esc(siteShortLabel(siteObj)) + '</b> <span class="bc-set-chev" aria-hidden="true">' + ICONS.chev + '</span>' +
+      '</button>' +
+      '<button type="button" class="bc-set-chip' + (ctx.useLocal && dataOn ? " on" : "") + '" data-bc="open-settings" data-focus="scope" aria-label="Change local data source, currently ' + esc(dataTxt) + '">' +
+        '<span class="bc-set-k">Data:</span> <b>' + esc(dataTxt) + '</b> <span class="bc-set-chev" aria-hidden="true">' + ICONS.chev + '</span>' +
+      '</button>' +
+      '<button type="button" class="bc-set-icon" data-bc="open-settings" data-focus="site" aria-label="Site and data settings">' +
+        ICONS.sliders +
+      '</button>' +
+    '</div></div>';
+    return h;
+  }
+
+  /* ------------------------------------------------------------------ Door Choice Screen --- */
+  function renderDoors(ctx) {
+    var art = Art();
+    return '<div class="bc-doors">' +
+      '<div class="bc-doors-head">' +
+        '<h2 class="bc-doors-q">Where would you like to start?</h2>' +
+        '<p class="bc-doors-sub">Pick a door below. You can switch any time.</p>' +
+      '</div>' +
+      '<div class="bc-door-grid">' +
+        '<button type="button" class="bc-door-card" data-bc="door" data-v="armoury">' +
+          '<div class="bc-door-art">' +
+            art.warrior3d("ceftriaxone", null, { size: 72, decorative: true, breathe: true, phase: 0 }) +
+          '</div>' +
+          '<div class="bc-door-body">' +
+            '<div class="bc-door-top">' +
+              '<span class="bc-door-kicker">Armoury</span>' +
+              (state.cart.length ? '<span class="bc-door-pill">' + state.cart.length + ' in cart</span>' : '') +
+            '</div>' +
+            '<div class="bc-door-title">Check my antibiotics</div>' +
+            '<div class="bc-door-desc">Pick drugs, see which bugs they kill and which escape</div>' +
+          '</div>' +
+        '</button>' +
+        '<button type="button" class="bc-door-card" data-bc="door" data-v="wanted">' +
+          '<div class="bc-door-art">' +
+            art.bug3d("mrsa", "idle", { size: 72, decorative: true, breathe: true, phase: 2 }) +
+          '</div>' +
+          '<div class="bc-door-body">' +
+            '<div class="bc-door-top">' +
+              '<span class="bc-door-kicker">Most Wanted</span>' +
+              (state.wanted.length ? '<span class="bc-door-pill">' + state.wanted.length + ' picked</span>' : '') +
+            '</div>' +
+            '<div class="bc-door-title">Find drugs for a bug</div>' +
+            '<div class="bc-door-desc">Pick the bugs you suspect, get a ranked list of antibiotics</div>' +
+          '</div>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ------------------------------------------------------------------ Settings Top-Layer Sheet --- */
+  function renderScopeListInner(ctx) {
+    var st = Store();
+    var dataOn = abgDataFlagOn();
+    var storeLoaded = !!(st && st.loaded && st.loaded());
+    var scopes = storeLoaded ? st.scopes() : [{ id: "india", label: "India, pooled", group: "Pooled" }];
+    var sq = (state.scopeSearch || "").trim().toLowerCase();
+
+    var groups = {}, order = [];
+    scopes.forEach(function (s) {
+      if (sq && s.label.toLowerCase().indexOf(sq) === -1 && (s.group || "").toLowerCase().indexOf(sq) === -1) return;
+      var g = s.group || "Sources";
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push(s);
+    });
+
+    if (!order.length) {
+      return '<div class="bc-scope-empty">No data sources match "' + esc(state.scopeSearch) + '".</div>';
+    }
+    return order.map(function (g) {
+      return '<div class="bc-scope-grp">' +
+        '<div class="bc-scope-grp-h">' + esc(g) + '</div>' +
+        groups[g].map(function (s) {
+          var sel = s.id === ctx.scope;
+          return '<button type="button" class="bc-scope-item' + (sel ? " on" : "") + '" data-bc="pick-scope" data-scope="' + esc(s.id) + '" aria-pressed="' + (sel ? "true" : "false") + '"' + (!dataOn ? " disabled" : "") + '>' +
+            '<span>' + esc(s.label) + '</span>' +
+            (sel ? ICONS.check : '') +
+          '</button>';
+        }).join("") +
+      '</div>';
+    }).join("");
+  }
+
+  function renderSettingsSiteAndToggleHtml(ctx) {
     var safety = Safety();
     var st = Store();
     var dataOn = abgDataFlagOn();
     var storeLoaded = !!(st && st.loaded && st.loaded());
     var scopes = storeLoaded ? st.scopes() : [{ id: "india", label: "India, pooled", group: "Pooled" }];
 
-    var siteOpts = safety.SITES.map(function (s) {
-      return '<option value="' + esc(s.id) + '"' + (s.id === ctx.site ? " selected" : "") + '>' + esc(s.label) + '</option>';
+    var siteHtml = safety.SITES.map(function (s) {
+      var active = s.id === ctx.site;
+      return '<button type="button" class="bc-site-opt' + (active ? " on" : "") + '" data-bc="pick-site" data-site="' + esc(s.id) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
+        '<span>' + esc(plainSiteLabel(s)) + '</span>' +
+        (s.highRisk ? '<span class="bc-site-hr">High risk</span>' : '') +
+      '</button>';
     }).join("");
 
-    var groups = {}, order = [];
-    scopes.forEach(function (s) {
-      var g = s.group || "Sources";
-      if (!groups[g]) { groups[g] = []; order.push(g); }
-      groups[g].push(s);
-    });
-    var scopeOpts = order.map(function (g) {
-      return '<optgroup label="' + esc(g) + '">' + groups[g].map(function (s) {
-        return '<option value="' + esc(s.id) + '"' + (s.id === ctx.scope ? " selected" : "") + '>' + esc(s.label) + '</option>';
-      }).join("") + '</optgroup>';
-    }).join("");
+    var localNote = !dataOn
+      ? "Local lab data is turned off; using standard antibiotic rules only."
+      : ctx.useLocal
+        ? "On: standard cover drops to Maybe (under 80% treatable) or Escaped (under 50%) when 30 or more lab tests exist."
+        : "Off: standard antibiotic rules decide; local lab numbers are still shown as extra info.";
 
-    var chipText = !dataOn
-      ? "Using built-in spectrum only"
-      : !storeLoaded
-        ? "Built-in spectrum active (local antibiogram loading)"
-        : ctx.useLocal
-          ? "Local resistance gate ON: " + scopeShortLabel(ctx.scope, scopes)
-          : "Built-in spectrum active (local % shown for " + scopeShortLabel(ctx.scope, scopes) + ")";
-
-    return '<div class="bc-top-controls">' +
-      '<div class="bc-seg" role="tablist" aria-label="BugCompass mode">' +
-        '<button type="button" class="bc-seg-btn' + (state.door === "armoury" ? " on" : "") + '" role="tab" aria-selected="' + (state.door === "armoury") + '" data-bc="door" data-v="armoury">Armoury</button>' +
-        '<button type="button" class="bc-seg-btn' + (state.door === "wanted" ? " on" : "") + '" role="tab" aria-selected="' + (state.door === "wanted") + '" data-bc="door" data-v="wanted">Most Wanted' + (state.wanted.length ? ' <span class="bc-cnt">' + state.wanted.length + '</span>' : '') + '</button>' +
-      '</div>' +
-      '<div class="bc-ctx-row">' +
-        '<label class="bc-field">' +
-          '<span class="bc-field-lbl">Infection site</span>' +
-          '<select id="bcSite" class="bc-sel" aria-label="Infection site">' + siteOpts + '</select>' +
-        '</label>' +
-        '<label class="bc-field">' +
-          '<span class="bc-field-lbl">Local data scope</span>' +
-          '<select id="bcScope" class="bc-sel" aria-label="Local resistance scope"' + (!dataOn ? " disabled" : "") + '>' + scopeOpts + '</select>' +
-        '</label>' +
-      '</div>' +
-      '<div class="bc-local-bar">' +
-        '<button type="button" class="bc-switch' + (ctx.useLocal && dataOn ? " on" : "") + '" role="switch" aria-checked="' + (ctx.useLocal && dataOn ? "true" : "false") + '" data-bc="toggle-local"' + (!dataOn ? " disabled" : "") + '>' +
-          '<span class="bc-switch-track"><span class="bc-switch-thumb"></span></span>' +
-          '<span class="bc-switch-txt">Use local resistance</span>' +
-        '</button>' +
-        '<span class="bc-data-chip">' + esc(chipText) + '</span>' +
-      '</div>' +
+    return '<div class="bc-sheet-sec" id="bcSettingsSiteSec">' +
+      '<h4>Where is the infection?</h4>' +
+      '<div class="bc-site-grid">' + siteHtml + '</div>' +
+    '</div>' +
+    '<div class="bc-sheet-sec" id="bcSettingsLocalSec">' +
+      '<h4>Local hospital lab numbers (' + scopes.length + ' sources)</h4>' +
+      '<button type="button" class="bc-switch bc-switch-row' + (ctx.useLocal && dataOn ? " on" : "") + '" role="switch" aria-checked="' + (ctx.useLocal && dataOn ? "true" : "false") + '" data-bc="toggle-local"' + (!dataOn ? " disabled" : "") + '>' +
+        '<span class="bc-switch-track"><span class="bc-switch-thumb"></span></span>' +
+        '<span class="bc-switch-copy">' +
+          '<span class="bc-switch-txt">Let local lab resistance change results</span>' +
+          '<span class="bc-switch-sub">' + esc(localNote) + '</span>' +
+        '</span>' +
+      '</button>' +
     '</div>';
   }
 
-  function scopeShortLabel(scopeId, scopes) {
-    for (var i = 0; i < scopes.length; i++) {
-      if (scopes[i].id === scopeId) {
-        return scopes[i].label.replace(/\s*\([^)]*\)/g, "");
-      }
-    }
-    return scopeId === "india" ? "India pooled" : scopeId;
+  function renderSettingsHtml(ctx) {
+    var st = Store();
+    var storeLoaded = !!(st && st.loaded && st.loaded());
+    var scopes = storeLoaded ? st.scopes() : [{ id: "india", label: "India, pooled", group: "Pooled" }];
+    var sq = (state.scopeSearch || "").trim();
+
+    return '<div class="bc-sheet-chrome">' +
+        '<div class="bc-sheet-grab-hit" data-bc-drag="settings"><div class="bc-sheet-grab"></div></div>' +
+        '<div class="bc-sheet-head" data-bc-drag="settings">' +
+          '<div class="bc-sheet-titles">' +
+            '<h1 class="bc-sheet-title" id="bcSettingsTitle">Site &amp; resistance data</h1>' +
+            '<div class="bc-sheet-sub">Pick the body site and local hospital numbers</div>' +
+          '</div>' +
+          '<button type="button" class="bc-sheet-close" data-bc="close-settings" aria-label="Close settings">' + ICONS.close + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bc-sheet-body bc-settings-sheet">' +
+        '<div id="bcSettingsTopWrap">' + renderSettingsSiteAndToggleHtml(ctx) + '</div>' +
+        '<div class="bc-sheet-sec">' +
+          '<h4>Pick a hospital or region (' + scopes.length + ' available)</h4>' +
+          '<div class="bc-search-wrap bc-scope-search">' +
+            '<span class="bc-search-ic">' + ICONS.search + '</span>' +
+            '<input type="search" id="bcScopeSearch" class="bc-search-in" placeholder="Filter India pooled, region, or hospital" value="' + esc(state.scopeSearch) + '" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Filter data sources" />' +
+            '<button type="button" id="bcScopeSearchClr" class="bc-search-clr" data-bc="clear-scope-search" aria-label="Clear filter"' + (sq ? '' : ' hidden') + '>' + ICONS.close + '</button>' +
+          '</div>' +
+          '<div class="bc-scope-list" id="bcScopeList">' + renderScopeListInner(ctx) + '</div>' +
+        '</div>' +
+        '<div class="bc-sheet-acts">' +
+          '<button type="button" class="bc-btn-pri" data-bc="close-settings">Done</button>' +
+        '</div>' +
+      '</div>';
   }
 
+  /* ------------------------------------------------------------------ Helpers --- */
   function awareBadgeHtml(drugId) {
     var aw = Safety().getAware(drugId);
     if (!aw) return "";
     var lbl = Safety().awareLabel(aw);
-    return '<span class="bc-aw bc-aw-' + aw + '" title="WHO AWaRe: ' + esc(lbl) + '">' + esc(lbl) + '</span>';
+    return '<span class="bc-aw bc-aw-' + aw + '" title="WHO AWaRe tier: ' + esc(lbl) + '">' + esc(lbl) + '</span>';
   }
 
-  function drugMatchesQuery(row, meta, q) {
+  function drugMatchesQuery(row, meta, titleObj, q) {
     if (!q) return true;
     var ql = q.toLowerCase();
     if (row.agent.toLowerCase().indexOf(ql) !== -1) return true;
     if (row.cls.toLowerCase().indexOf(ql) !== -1) return true;
     if (meta.short.toLowerCase().indexOf(ql) !== -1) return true;
     if (meta.id.toLowerCase().indexOf(ql) !== -1) return true;
+    if (titleObj && titleObj.word && (titleObj.word + " " + meta.short).toLowerCase().indexOf(ql) !== -1) return true;
     var R = Rules();
     if (R && R.canonDrug && R.DRUGS) {
       var k = R.canonDrug(meta.local) || R.canonDrug(meta.short);
@@ -297,32 +755,46 @@
     return false;
   }
 
-  function renderMiniSpectrumDots(drugId, cols, ctx) {
+  function computeDrugSpectrumCounts(drugId, cols, ctx) {
     var eng = Engine();
-    var dots = "";
-    for (var i = 0; i < cols.length; i++) {
+    var exp = 0, vari = 0, site = 0, total = cols.length;
+    for (var i = 0; i < total; i++) {
       var r = eng.resolve(drugId, cols[i].id, ctx);
-      var c = r.status === "expected" ? "d-on" : r.status === "variable" ? "d-var" : r.status === "contraindicated_at_site" ? "d-site" : "d-no";
-      dots += '<i class="bc-dot ' + c + '"></i>';
+      if (r.status === "expected") exp++;
+      else if (r.status === "variable") vari++;
+      else if (r.status === "contraindicated_at_site") site++;
     }
-    return '<span class="bc-dots" aria-hidden="true">' + dots + '</span>';
+    return { exp: exp, vari: vari, site: site, total: total };
+  }
+
+  function renderSpectrumLine(counts) {
+    var total = counts.total || 23;
+    var pExp = Math.round((counts.exp / total) * 100);
+    var pVar = Math.round((counts.vari / total) * 100);
+    var pSite = Math.round((counts.site / total) * 100);
+    var parts = ["Kills " + counts.exp];
+    if (counts.vari) parts.push("Maybe " + counts.vari);
+    if (counts.site) parts.push(counts.site + " blocked here");
+
+    return '<div class="bc-spec-row">' +
+      '<span class="bc-spec-txt">' + esc(parts.join(" · ")) + '</span>' +
+      '<span class="bc-spec-bar" aria-hidden="true">' +
+        (pExp ? '<i class="bc-sb-exp" style="width:' + pExp + '%"></i>' : '') +
+        (pVar ? '<i class="bc-sb-var" style="width:' + pVar + '%"></i>' : '') +
+        (pSite ? '<i class="bc-sb-site" style="width:' + pSite + '%"></i>' : '') +
+      '</span>' +
+    '</div>';
   }
 
   /* ------------------------------------------------------------------ Door 1: Armoury --- */
-  function renderArmoury(ctx) {
+  function renderArmouryResults(ctx) {
     var data = abgData();
     var rows = data.COVERAGE || [];
     var cols = data.COLS || [];
     var safety = Safety();
+    var eng = Engine();
     var art = Art();
     var q = (state.search || "").trim();
-
-    var h = '<div class="bc-armoury">' +
-      '<div class="bc-search-wrap">' +
-        '<span class="bc-search-ic">' + ICONS.search + '</span>' +
-        '<input type="search" id="bcSearch" class="bc-search-in" placeholder="Search antibiotic or lab code (CRO, TZP, MEM)" value="' + esc(state.search) + '" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search antibiotics or lab codes" />' +
-        (q ? '<button type="button" class="bc-search-clr" data-bc="clear-search" aria-label="Clear search">' + ICONS.close + '</button>' : '') +
-      '</div>';
 
     var cardsHtml = "";
     var lastCls = null;
@@ -332,7 +804,8 @@
       var row = rows[i];
       var meta = safety.getMeta(row.agent);
       if (!meta) continue;
-      if (!drugMatchesQuery(row, meta, q)) continue;
+      var tObj = eng.titleFor(meta.id);
+      if (!drugMatchesQuery(row, meta, tObj, q)) continue;
       matchCount++;
       if (row.cls !== lastCls) {
         if (lastCls !== null) cardsHtml += '</div>';
@@ -340,21 +813,24 @@
         lastCls = row.cls;
       }
       var inCart = state.cart.indexOf(meta.id) !== -1;
-      var flyCls = state.lastFlyDrug === meta.id ? " bc-card-pop" : "";
-      cardsHtml += '<div class="bc-drug-card' + (inCart ? " in" : "") + flyCls + '" data-bc-longpress="' + esc(row.agent) + '">' +
-        '<button type="button" class="bc-drug-main" data-bc="toggle-cart" data-drug="' + esc(meta.id) + '" aria-pressed="' + (inCart ? "true" : "false") + '" aria-label="' + esc(meta.short + (inCart ? ", in cart, tap to remove" : ", tap to add to cart")) + '">' +
-          '<span class="bc-drug-art">' + art.warrior(meta.costume, null, { gen: meta.gen, decorative: true }) + '</span>' +
+      var counts = computeDrugSpectrumCounts(meta.id, cols, ctx);
+      var titledName = tObj.word + " " + meta.short;
+      cardsHtml += '<div class="bc-drug-card' + (inCart ? " in" : "") + '" data-bc-longpress="' + esc(row.agent) + '">' +
+        '<button type="button" class="bc-drug-main" data-bc="toggle-cart" data-drug="' + esc(meta.id) + '" aria-pressed="' + (inCart ? "true" : "false") + '" aria-label="' + esc(titledName + (inCart ? ", in cart, tap to remove" : ", tap to add to cart")) + '">' +
+          '<span class="bc-drug-art">' + art.warrior3d(meta.id, tObj, { size: 64, lazy: matchCount > 8, decorative: true, breathe: matchCount <= 24, phase: matchCount % 6 }) + '</span>' +
           '<span class="bc-drug-info">' +
             '<span class="bc-drug-top">' +
-              '<span class="bc-drug-name">' + esc(meta.short) + '</span>' +
+              '<span class="bc-drug-name">' + esc(titledName) + '</span>' +
               awareBadgeHtml(meta.id) +
             '</span>' +
             (meta.short !== row.agent ? '<span class="bc-drug-sub">' + esc(row.agent) + '</span>' : '') +
-            renderMiniSpectrumDots(meta.id, cols, ctx) +
+            renderSpectrumLine(counts) +
           '</span>' +
-          '<span class="bc-drug-act">' + (inCart ? ICONS.check + ' In cart' : '+ Add') + '</span>' +
+          '<span class="bc-drug-toggle' + (inCart ? " on" : "") + '" aria-hidden="true">' +
+            (inCart ? ICONS.check + ' Added' : ICONS.plus + ' Add') +
+          '</span>' +
         '</button>' +
-        '<button type="button" class="bc-info-btn" data-bc="open-drug" data-agent="' + esc(row.agent) + '" aria-label="Details for ' + esc(row.agent) + '">' + ICONS.info + '</button>' +
+        '<button type="button" class="bc-details-link" data-bc="open-drug" data-agent="' + esc(row.agent) + '" aria-label="Details for ' + esc(row.agent) + '">Details</button>' +
       '</div>';
     }
     if (lastCls !== null) cardsHtml += '</div>';
@@ -362,49 +838,97 @@
     if (!matchCount) {
       cardsHtml = '<div class="bc-empty">' +
         '<b>No antibiotics match "' + esc(q) + '"</b>' +
-        '<p>Try a generic name (meropenem) or a lab code (MEM, CRO, TZP).</p>' +
+        '<p>Try a drug name (like meropenem) or a lab code (like MEM, CRO, TZP).</p>' +
         '<button type="button" class="bc-btn" data-bc="clear-search">Clear search</button>' +
       '</div>';
     }
-
-    h += cardsHtml + '</div>';
-    return h;
+    return cardsHtml;
   }
 
-  function renderCartPill(ctx) {
-    var safety = Safety();
+  function renderArmoury(ctx) {
+    var cols = abgData().COLS || [];
+    var q = (state.search || "").trim();
+
+    return '<div class="bc-armoury">' +
+      '<div class="bc-search-wrap">' +
+        '<span class="bc-search-ic">' + ICONS.search + '</span>' +
+        '<input type="search" id="bcSearch" class="bc-search-in" placeholder="Search by drug name or lab code (MEM, CRO)" value="' + esc(state.search) + '" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search antibiotics or lab codes" />' +
+        '<button type="button" id="bcSearchClr" class="bc-search-clr" data-bc="clear-search" aria-label="Clear search"' + (q ? '' : ' hidden') + '>' + ICONS.close + '</button>' +
+      '</div>' +
+      '<div class="bc-spec-legend">' +
+        '<span>Tap a drug to test it. Out of ' + (cols.length || 23) + ' common bugs:</span>' +
+        '<span class="bc-leg-item"><i class="bc-leg-dot exp"></i>Kills</span>' +
+        '<span class="bc-leg-item"><i class="bc-leg-dot var"></i>Maybe</span>' +
+      '</div>' +
+      '<div id="bcArmouryResults" class="bc-armoury-results">' + renderArmouryResults(ctx) + '</div>' +
+    '</div>';
+  }
+
+  function renderCartBar(ctx) {
+    var eng = Engine();
     var art = Art();
     var count = state.cart.length;
-    if (!count) {
-      return '<div class="bc-cart-dock" aria-live="polite">' +
-        '<div class="bc-cart-pill empty">' +
-          '<span class="bc-cart-ic">' + ICONS.cart + '</span>' +
-          '<span class="bc-cart-msg">Pick a warrior to start</span>' +
-        '</div>' +
-      '</div>';
-    }
-    var b = Engine().battle(state.cart, null, extend(ctx, { skipFinishThem: true }));
+    if (!count) return "";
+    var b = eng.battle(state.cart, null, extend(ctx, { skipFinishThem: true }));
     var surv = b.counts.survivors;
     var avatars = state.cart.map(function (id) {
-      var m = safety.getMeta(id);
-      return m ? '<span class="bc-cart-av">' + art.warrior(m.costume, null, { gen: m.gen, decorative: true }) + '</span>' : "";
+      var tObj = eng.titleFor(id);
+      var bumpCls = (state.cartBump && state.addedDrugId === id) ? " bc-av-bump" : "";
+      return '<span class="bc-cart-av' + bumpCls + '" data-drug-av="' + esc(id) + '">' + art.warrior3d(id, tObj, { size: 34, decorative: true, noShadow: true }) + '</span>';
     }).join("");
-    var verdict = surv === 0 ? "All covered" : surv + " survivor" + (surv === 1 ? "" : "s");
+    var drugTxt = count + " drug" + (count === 1 ? "" : "s");
+    var escapeTxt = surv === 0 ? "all " + b.counts.total + " covered" : surv + " bug" + (surv === 1 ? "" : "s") + " escape";
     return '<div class="bc-cart-dock" aria-live="polite">' +
-      '<div class="bc-cart-pill ready">' +
+      '<div class="bc-cart-bar' + (state.cartBump ? " bc-cart-bump" : "") + '">' +
         '<div class="bc-cart-left">' +
           '<div class="bc-cart-avs">' + avatars + '</div>' +
           '<div class="bc-cart-txt">' +
-            '<b>' + count + ' in cart</b>' +
-            '<span>' + esc(verdict) + '</span>' +
+            '<b>' + esc(drugTxt) + ' · ' + esc(escapeTxt) + '</b>' +
           '</div>' +
         '</div>' +
         '<div class="bc-cart-btns">' +
-          '<button type="button" class="bc-btn-ghost" data-bc="clear-cart" aria-label="Clear cart">Clear</button>' +
-          '<button type="button" class="bc-btn-pri" data-bc="open-battle">Open battle</button>' +
+          '<button type="button" class="bc-btn-ghost bc-btn-sm" data-bc="clear-cart" aria-label="Clear cart">Clear</button>' +
+          '<button type="button" class="bc-btn-pri" data-bc="open-battle">See the battle</button>' +
         '</div>' +
       '</div>' +
     '</div>';
+  }
+
+  /* ------------------------------------------------------------------ Plain-language battle summary --- */
+  function buildPlainBattleSummary(b, drugIds) {
+    var sMeta = Safety();
+    var plural = drugIds.length > 1;
+    var drugNames = drugIds.length > 2 ? ("Your " + drugIds.length + " drugs") : drugIds.map(function (d) { var m = sMeta.getMeta(d); return m ? m.short : d; }).join(" + ");
+    var vCover = plural ? " cover all " : " covers all ", vKill = plural ? " kill " : " kills ", vMiss = plural ? " miss " : " misses ";
+    var surv = b.lanes.survivors;
+    var shielded = b.lanes.shielded;
+    var wounded = b.lanes.wounded;
+
+    if (surv.length === 0 && shielded.length === 0 && wounded.length === 0 && b.lanes.fog.length === 0) {
+      return drugNames + vCover + b.counts.total + " bugs in this body site.";
+    }
+    if (surv.length === 0 && shielded.length > 0) {
+      return drugNames + vKill + b.counts.defeated + " of " + b.counts.total + ", and " + shielded.length + (shielded.length === 1 ? " bug is blocked here." : " bugs are blocked here.");
+    }
+    if (surv.length === 0) {
+      return drugNames + vKill + b.counts.defeated + " of " + b.counts.total + " (" + wounded.length + " maybe, depending on lab or local numbers).";
+    }
+    var missed = [];
+    var hasAnaer = false, hasEntero = false;
+    for (var i = 0; i < surv.length; i++) {
+      var id = surv[i].targetId;
+      if (id === "bfrag" || id === "oralana") { hasAnaer = true; continue; }
+      if (id === "efaecalis" || id === "efaecium" || id === "vre" || id === "efaecium_vse") { hasEntero = true; continue; }
+      missed.push(surv[i].short || surv[i].label);
+    }
+    if (hasEntero) missed.splice(Math.min(1, missed.length), 0, "enterococci");
+    if (hasAnaer) missed.push("anaerobes");
+    var shown = missed.slice(0, 4);
+    var tail = missed.length > 4 ? ", and " + (missed.length - 4) + " more" : "";
+    var listTxt = shown.length > 1 && !tail
+      ? shown.slice(0, -1).join(", ") + " and " + shown[shown.length - 1]
+      : shown.join(", ") + tail;
+    return drugNames + vMiss + listTxt + ".";
   }
 
   /* ------------------------------------------------------------------ Battle + Table View --- */
@@ -417,75 +941,126 @@
 
     var h = '<div class="bc-battle' + (embeddedPane ? " bc-pane-battle" : "") + '">';
 
+    var viewBtnHtml = "";
+    if (drugIds.length) {
+      var nextView = state.view === "battle" ? "table" : "battle";
+      viewBtnHtml = '<button type="button" class="bc-view-toggle" data-bc="set-view" data-v="' + nextView + '" aria-label="Switch to ' + (nextView === "table" ? "table view" : "battle view") + '">' +
+        ICONS[nextView === "table" ? "table" : "battle"] +
+        '<span>' + (nextView === "table" ? "Table view" : "Battle view") + '</span>' +
+      '</button>';
+    }
+
     if (!embeddedPane) {
       var backAct = isPreview ? "back-army" : "back-armoury";
       var backLbl = isPreview ? "Back to Army" : "Back to Armoury";
       h += '<div class="bc-subbar">' +
         '<button type="button" class="bc-link-btn" data-bc="' + backAct + '">&lsaquo; ' + backLbl + '</button>' +
-        '<div class="bc-seg bc-seg-sm" role="group" aria-label="Result view">' +
-          '<button type="button" class="bc-seg-btn' + (state.view === "battle" ? " on" : "") + '" data-bc="set-view" data-v="battle" aria-pressed="' + (state.view === "battle") + '">Battle</button>' +
-          '<button type="button" class="bc-seg-btn' + (state.view === "table" ? " on" : "") + '" data-bc="set-view" data-v="table" aria-pressed="' + (state.view === "table") + '">Table</button>' +
-        '</div>' +
+        viewBtnHtml +
       '</div>';
     } else {
       h += '<div class="bc-subbar">' +
         '<span class="bc-pane-title">Live Battle</span>' +
-        '<div class="bc-seg bc-seg-sm" role="group" aria-label="Result view">' +
-          '<button type="button" class="bc-seg-btn' + (state.view === "battle" ? " on" : "") + '" data-bc="set-view" data-v="battle" aria-pressed="' + (state.view === "battle") + '">Battle</button>' +
-          '<button type="button" class="bc-seg-btn' + (state.view === "table" ? " on" : "") + '" data-bc="set-view" data-v="table" aria-pressed="' + (state.view === "table") + '">Table</button>' +
-        '</div>' +
+        viewBtnHtml +
       '</div>';
     }
 
     if (!drugIds.length) {
+      if (state.undoBanner) {
+        h += '<div class="bc-undo-toast" role="status" aria-live="polite">' +
+          '<span class="bc-undo-txt">' + esc(state.undoBanner.message) + '</span>' +
+          '<button type="button" class="bc-undo-btn" data-bc="undo-extras">Undo</button>' +
+        '</div>';
+      }
       h += '<div class="bc-empty">' +
-        '<b>Pick a warrior to start</b>' +
-        '<p>Tap any antibiotic in the Armoury to add it to your cart and watch how bacteria respond.</p>' +
+        '<b>Pick a drug to test coverage</b>' +
+        '<p>Tap any antibiotic in the Armoury to add it to your cart and watch which bugs it covers.</p>' +
       '</div>' +
       '<p class="bc-safety">' + esc(SAFETY_FOOTER) + '</p></div>';
       return h;
     }
 
-    /* Warriors row + actions */
+    /* Tidy cart list inside card + compact action footer */
     h += '<div class="bc-warriors-strip">' +
-      '<div class="bc-warriors-list">';
+      '<ul class="bc-cart-rows" aria-label="Selected antibiotics">';
     for (var wi = 0; wi < drugIds.length; wi++) {
       var m = safety.getMeta(drugIds[wi]);
       if (!m) continue;
       var agent = safety.getAgent(m.id);
-      h += '<div class="bc-wchip">' +
-        '<button type="button" class="bc-wchip-info" data-bc="open-drug" data-agent="' + esc(agent) + '">' +
-          art.warrior(m.costume, null, { gen: m.gen, decorative: true }) +
-          '<span>' + esc(m.short) + '</span>' +
+      var titled = plainDrugName(m.id);
+      h += '<li class="bc-cart-row">' +
+        '<button type="button" class="bc-cart-row-btn" data-bc="open-drug" data-agent="' + esc(agent) + '">' +
+          '<span class="bc-cart-row-art">' + art.warrior3d(m.id, null, { size: 40, decorative: true, noShadow: true }) + '</span>' +
+          '<span class="bc-cart-row-name">' + esc(titled) + '</span>' +
           awareBadgeHtml(m.id) +
         '</button>' +
-        (!isPreview ? '<button type="button" class="bc-wchip-rm" data-bc="remove-cart" data-drug="' + esc(m.id) + '" aria-label="Remove ' + esc(m.short) + '">&times;</button>' : '') +
-      '</div>';
+        (!isPreview ? '<button type="button" class="bc-cart-row-rm" data-bc="remove-cart" data-drug="' + esc(m.id) + '" aria-label="Remove ' + esc(titled) + '">' + ICONS.close + '</button>' : '') +
+      '</li>';
     }
-    h += '</div>' +
-      '<div class="bc-battle-acts">' +
+    h += '</ul>' +
+      '<div class="bc-battle-acts' + (isPreview ? " is-preview" : "") + '">' +
         (isPreview ? '<button type="button" class="bc-btn-pri bc-btn-sm" data-bc="preview-add-cart">Add to cart</button>' : '') +
-        '<button type="button" class="bc-btn bc-btn-sm" data-bc="share-report">' + ICONS.share + ' Report</button>' +
-        (!isPreview ? '<button type="button" class="bc-btn bc-btn-sm" data-bc="clear-cart">Clear</button>' : '') +
+        '<button type="button" class="bc-btn bc-btn-sm bc-act-report" data-bc="share-report">' + ICONS.share + ' Report</button>' +
+        (!isPreview ? '<button type="button" class="bc-btn-ghost bc-btn-sm bc-act-clear" data-bc="clear-cart">Clear</button>' : '') +
       '</div>' +
     '</div>';
 
-    /* Pair hazards banner */
+    if (state.undoBanner) {
+      h += '<div class="bc-undo-toast" role="status" aria-live="polite">' +
+        '<span class="bc-undo-txt">' + esc(state.undoBanner.message) + '</span>' +
+        '<button type="button" class="bc-undo-btn" data-bc="undo-extras">Undo</button>' +
+      '</div>';
+    }
+
+    var battleClash = clashHtml(drugIds);
+    /* Grouped, calm hazard banners (hard_exclude red, caution/kidney amber; max 2 visible) */
     if (b.hazards.length) {
-      for (var hi = 0; hi < b.hazards.length; hi++) {
-        var hz = b.hazards[hi];
-        h += '<div class="bc-banner bc-banner-danger" role="alert">' +
+      var sortedHaz = b.hazards.slice().sort(function (a, c) {
+        var sa = a.severity === "hard_exclude" ? 0 : 1;
+        var sc = c.severity === "hard_exclude" ? 0 : 1;
+        return sa - sc;
+      });
+      var showAllHaz = !!state.hazardsExpanded || sortedHaz.length <= 2;
+      var visibleHaz = showAllHaz ? sortedHaz : sortedHaz.slice(0, 2);
+      var hiddenHazCount = sortedHaz.length - visibleHaz.length;
+
+      for (var hi = 0; hi < visibleHaz.length; hi++) {
+        var hz = visibleHaz[hi];
+        var hParts = hazardDisplayParts(hz);
+        var isHard = hz.severity === "hard_exclude";
+        var canRemExtras = isHard && !isPreview && hz.drugs && hz.drugs.length > 1;
+        var keepId = canRemExtras ? hz.drugs[0] : "";
+        var remIds = canRemExtras ? hz.drugs.slice(1) : [];
+        h += '<div class="bc-banner ' + (isHard ? "bc-banner-danger" : "bc-banner-warn") + '" role="alert">' +
           '<span class="bc-banner-ic">' + ICONS.warn + '</span>' +
-          '<div><b>' + (hz.severity === "hard_exclude" ? "Avoid combination: " : "Safety warning: ") + '</b>' + esc(hz.text) + '</div>' +
+          '<div class="bc-banner-content">' +
+            '<div class="bc-banner-title">' + esc(hParts.title) + '</div>' +
+            '<div class="bc-banner-body">' + esc(hParts.body) + '</div>' +
+            (canRemExtras
+              ? '<div class="bc-banner-acts">' +
+                  '<button type="button" class="bc-banner-act" data-bc="remove-hazard-extras" data-keep="' + esc(keepId) + '" data-remove="' + esc(remIds.join(",")) + '">Remove extras</button>' +
+                '</div>'
+              : '') +
+          '</div>' +
         '</div>';
       }
+      if (sortedHaz.length > 2) {
+        h += '<button type="button" class="bc-banner-more" data-bc="toggle-hazards" aria-expanded="' + (state.hazardsExpanded ? "true" : "false") + '">' +
+          (state.hazardsExpanded
+            ? 'Show fewer warnings'
+            : '+' + hiddenHazCount + ' more warning' + (hiddenHazCount === 1 ? '' : 's')) +
+        '</button>';
+      }
     }
+    h += battleClash;
 
     /* High-risk site safety callout */
     if (siteObj && siteObj.highRisk) {
       h += '<div class="bc-banner bc-banner-warn">' +
         '<span class="bc-banner-ic">' + ICONS.info + '</span>' +
-        '<div><b>High-risk site (' + esc(siteObj.label) + '):</b> check the syndrome pathway and discuss with ID / microbiology.</div>' +
+        '<div class="bc-banner-content">' +
+          '<div class="bc-banner-title">High-risk infection (' + esc(plainSiteLabel(siteObj)) + ')</div>' +
+          '<div class="bc-banner-body">Check the full treatment guide and discuss with infectious diseases or microbiology.</div>' +
+        '</div>' +
       '</div>';
     }
 
@@ -494,7 +1069,10 @@
       for (var si = 0; si < b.synergies.length; si++) {
         h += '<div class="bc-banner bc-banner-syn">' +
           '<span class="bc-banner-ic">' + ICONS.check + '</span>' +
-          '<div><b>Synergistic squad:</b> ' + esc(b.synergies[si].reason) + '</div>' +
+          '<div class="bc-banner-content">' +
+            '<div class="bc-banner-title">Stronger together (synergy)</div>' +
+            '<div class="bc-banner-body">' + esc(plainCopy(b.synergies[si].reason)) + '</div>' +
+          '</div>' +
         '</div>';
       }
     }
@@ -515,98 +1093,138 @@
     var animKey = drugIds.join("+") + "|" + b.site + "|" + (b.useLocal ? 1 : 0) + "|" + b.scope + "|" + (state.screen);
     var shouldAnim = state.animPending && state.animPlayedKey !== animKey;
     var arenaCls = "bc-arena" + (shouldAnim ? " bc-anim-play" : " bc-anim-done");
+    var total = b.counts.total || 1;
+    var pctExp = (b.counts.defeated / total) * 100;
+    var pctVar = (b.counts.wounded / total) * 100;
+    var pctSite = (b.counts.shielded / total) * 100;
+    var pctNo = (b.counts.survivors / total) * 100;
+    var pctUnk = (b.counts.fog / total) * 100;
+
+    var plainSentence = buildPlainBattleSummary(b, drugIds);
+    var shownDrugs = drugIds.slice(0, 4);
+    var heroSize = shownDrugs.length >= 4 ? 74 : shownDrugs.length === 3 ? 80 : shownDrugs.length === 2 ? 88 : 96;
+    var warCls = "bc-arena-warriors" + (shownDrugs.length > 2 ? " overlap" : (shownDrugs.length > 1 ? " pair" : ""));
 
     var h = '<div class="' + arenaCls + '" data-bc="skip-anim" data-anim-key="' + esc(animKey) + '">' +
-      '<div class="bc-arena-head">' +
-        '<div class="bc-arena-warriors">' +
-          drugIds.map(function (id, idx) {
-            var m = safety.getMeta(id);
-            return m ? '<span class="bc-arena-w" style="--stagger:' + (idx * 60) + 'ms">' + art.warrior(m.costume, null, { gen: m.gen, decorative: true }) + '</span>' : "";
-          }).join("") +
+      '<div class="bc-hero-card">' +
+        '<div class="bc-hero-top">' +
+          '<div class="' + warCls + '">' +
+            shownDrugs.map(function (id, idx) {
+              return '<span class="bc-arena-w" style="--stagger:' + (idx * 70) + 'ms">' + art.warrior3d(id, null, { size: heroSize, decorative: true, breathe: !shouldAnim }) + '</span>';
+            }).join("") +
+          '</div>' +
+          '<div class="bc-hero-score">' +
+            '<div class="bc-hero-headline">' +
+              'Kills <span class="bc-hero-num" data-target-num="' + b.counts.defeated + '">' + (shouldAnim ? 0 : b.counts.defeated) + '</span> of ' + b.counts.total + ' bugs' +
+            '</div>' +
+            '<p class="bc-hero-sentence">' + esc(plainSentence) + '</p>' +
+          '</div>' +
         '</div>' +
-        '<div class="bc-arena-vs">vs</div>' +
+        '<div class="bc-meter" aria-hidden="true">' +
+          '<div class="bc-meter-fill">' +
+            (pctExp > 0 ? '<span class="bc-m-seg exp" style="width:' + pctExp.toFixed(2) + '%"></span>' : '') +
+            (pctVar > 0 ? '<span class="bc-m-seg var" style="width:' + pctVar.toFixed(2) + '%"></span>' : '') +
+            (pctSite > 0 ? '<span class="bc-m-seg site" style="width:' + pctSite.toFixed(2) + '%"></span>' : '') +
+            (pctNo > 0 ? '<span class="bc-m-seg no" style="width:' + pctNo.toFixed(2) + '%"></span>' : '') +
+            (pctUnk > 0 ? '<span class="bc-m-seg unk" style="width:' + pctUnk.toFixed(2) + '%"></span>' : '') +
+          '</div>' +
+        '</div>' +
         '<div class="bc-arena-counts">' +
-          '<span class="bc-stat-pill exp">' + b.counts.defeated + ' killed</span>' +
-          '<span class="bc-stat-pill var">' + b.counts.wounded + ' maybe</span>' +
-          (b.counts.shielded ? '<span class="bc-stat-pill site">' + b.counts.shielded + ' site gap</span>' : '') +
-          '<span class="bc-stat-pill no">' + b.counts.survivors + ' survive</span>' +
+          '<span class="bc-stat-pill exp">' + ICONS.check + ' ' + b.counts.defeated + ' killed</span>' +
+          '<span class="bc-stat-pill var">' + ICONS.half + ' ' + b.counts.wounded + ' maybe</span>' +
+          (b.counts.shielded ? '<span class="bc-stat-pill site">' + ICONS.shield + ' ' + b.counts.shielded + ' blocked here</span>' : '') +
+          '<span class="bc-stat-pill no">' + ICONS.cross + ' ' + b.counts.survivors + ' escaped</span>' +
+          (b.counts.fog ? '<span class="bc-stat-pill unk">' + ICONS.fog + ' ' + b.counts.fog + ' no data</span>' : '') +
         '</div>' +
+        (shouldAnim ? '<div class="bc-skip-hint">Tap to skip animation</div>' : '') +
       '</div>' +
-      (shouldAnim ? '<div class="bc-skip-hint">Tap anywhere to skip animation</div>' : '') +
     '</div>';
 
     if (b.counts.survivors === 0 && b.counts.wounded === 0 && b.counts.shielded === 0 && b.counts.fog === 0) {
       h += '<div class="bc-banner bc-banner-ok">' +
         '<span class="bc-banner-ic">' + ICONS.check + '</span>' +
-        '<div><b>All targeted pathogens covered</b> in ' + esc(safety.getSite(b.site).label) + ' (' + b.counts.defeated + '/' + b.counts.total + ').</div>' +
+        '<div class="bc-banner-content">' +
+          '<div class="bc-banner-title">All selected bugs covered</div>' +
+          '<div class="bc-banner-body">Covers ' + b.counts.defeated + ' of ' + b.counts.total + ' for ' + esc(plainSiteLabel(safety.getSite(b.site))) + '.</div>' +
+        '</div>' +
       '</div>';
     }
 
-    /* Render the 5 lanes in clinical priority */
     var laneDefs = [
-      { key: "survivors", title: "Survivors", sub: STATUS_META.not_expected.label, items: b.lanes.survivors, cls: "no" },
-      { key: "shielded", title: "Shielded here", sub: STATUS_META.contraindicated_at_site.label, items: b.lanes.shielded, cls: "site" },
-      { key: "wounded", title: "Wounded", sub: STATUS_META.variable.label, items: b.lanes.wounded, cls: "var" },
-      { key: "defeated", title: "Defeated", sub: STATUS_META.expected.label, items: b.lanes.defeated, cls: "exp" },
-      { key: "fog", title: "In the fog", sub: STATUS_META.unknown.label, items: b.lanes.fog, cls: "unk" }
+      { key: "survivors", title: "Escaped (not covered)", items: b.lanes.survivors, cls: "no" },
+      { key: "wounded", title: "Maybe (depends on lab or local numbers)", items: b.lanes.wounded, cls: "var" },
+      { key: "shielded", title: "Doesn't work in this part of the body", items: b.lanes.shielded, cls: "site" },
+      { key: "defeated", title: "Killed (covered)", items: b.lanes.defeated, cls: "exp" },
+      { key: "fog", title: "Not enough data yet", items: b.lanes.fog, cls: "unk" }
     ];
 
     var drugsParam = drugIds.join(",");
+    var animBudgetLeft = 18;
     for (var li = 0; li < laneDefs.length; li++) {
       var ln = laneDefs[li];
       if (!ln.items.length) continue;
-      h += '<section class="bc-lane bc-lane-' + ln.cls + '" aria-label="' + esc(ln.title) + '">' +
-        '<div class="bc-lane-head">' +
-          '<div class="bc-lane-ttl"><span class="bc-lane-dot ' + ln.cls + '"></span><b>' + esc(ln.title) + '</b> <span class="bc-lane-cnt">' + ln.items.length + '</span></div>' +
-          '<span class="bc-lane-sub">' + esc(ln.sub) + '</span>' +
-        '</div>' +
-        '<ul class="bc-bug-list">';
+      var laneStateKey = animKey + "::" + ln.key;
+      var defaultOpen = !(ln.key === "defeated" && ln.items.length > 6);
+      var isOpen = state.laneOpen.hasOwnProperty(laneStateKey) ? !!state.laneOpen[laneStateKey] : defaultOpen;
 
-      for (var bi = 0; bi < ln.items.length; bi++) {
-        var item = ln.items[bi];
-        var stMeta = STATUS_META[item.status] || STATUS_META.not_expected;
-        var a11yName = item.label + ", " + stMeta.label + ": " + item.taunt;
-        var localTxt = item.localPct != null ? (Math.round(item.localPct) + "% S (n=" + (item.n || "?") + ")") : "";
-        var killerNames = [];
-        if (item.status === "expected") {
-          for (var pi = 0; pi < item.perDrug.length; pi++) {
-            if (item.perDrug[pi].status === "expected") {
-              var km = safety.getMeta(item.perDrug[pi].drugId);
-              if (km) killerNames.push(km.short);
+      h += '<section class="bc-lane bc-lane-' + ln.cls + (isOpen ? " open" : " collapsed") + '" aria-label="' + esc(ln.title) + '">' +
+        '<button type="button" class="bc-lane-toggle" data-bc="toggle-lane" data-lane-key="' + esc(laneStateKey) + '" data-default-open="' + (defaultOpen ? "1" : "0") + '" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+          '<span class="bc-lane-ttl"><span class="bc-lane-dot ' + ln.cls + '"></span><b>' + esc(ln.title) + '</b> <span class="bc-lane-cnt">' + ln.items.length + '</span></span>' +
+          '<span class="bc-lane-chev" aria-hidden="true">' + ICONS.chev + '</span>' +
+        '</button>';
+
+      if (isOpen) {
+        h += '<ul class="bc-bug-list">';
+        for (var bi = 0; bi < ln.items.length; bi++) {
+          var item = ln.items[bi];
+          var stMeta = STATUS_META[item.status] || STATUS_META.not_expected;
+          var bugLabel = plainBugLabel(item.targetId, item.label);
+          var tauntMsg = plainTaunt(item);
+          var a11yName = bugLabel + ", " + stMeta.table.toLowerCase();
+          var localTxt = item.localPct != null ? ("Local lab: " + Math.round(item.localPct) + "% treatable (" + (item.n || "?") + " samples)") : "";
+          var killerNames = [];
+          if (item.status === "expected") {
+            for (var pi = 0; pi < item.perDrug.length; pi++) {
+              if (item.perDrug[pi].status === "expected") {
+                killerNames.push(plainDrugName(item.perDrug[pi].drugId));
+              }
             }
           }
-        }
-        var cardCls = "bc-bug-card bc-st-" + stMeta.cls + (item.status === "not_expected" ? " bc-survivor" : "");
-        h += '<li class="' + cardCls + '" style="--stagger:' + (Math.min(bi, 10) * 45) + 'ms">' +
-          '<div class="bc-bug-art">' + art.bug(item.targetId, item.mood, { label: a11yName }) + '</div>' +
-          '<div class="bc-bug-body">' +
-            '<div class="bc-bug-top">' +
-              '<span class="bc-bug-name">' + esc(item.label) + '</span>' +
-              (item.unrefined ? '<span class="bc-q-badge" title="Type not known: assuming the toughest">?</span>' : '') +
-              '<span class="bc-state-chip ' + stMeta.cls + '">' + ICONS[stMeta.icon] + ' ' + esc(stMeta.table) + '</span>' +
+          var useAnim = animBudgetLeft > 0;
+          if (useAnim) animBudgetLeft--;
+          var cardCls = "bc-bug-card bc-st-" + stMeta.cls + (item.status === "not_expected" ? " bc-survivor" : "") + (useAnim ? " bc-cap-anim" : "");
+          h += '<li class="' + cardCls + '" style="--stagger:' + (Math.min(bi, 8) * 45) + 'ms">' +
+            '<div class="bc-bug-art">' + art.bug3d(item.targetId, item.mood, { size: 64, lazy: bi > 4, alt: a11yName }) + '</div>' +
+            '<div class="bc-bug-body">' +
+              '<div class="bc-bug-top">' +
+                '<span class="bc-bug-name">' + esc(bugLabel) + '</span>' +
+                (item.unrefined ? '<span class="bc-q-badge" title="We don\'t know which kind yet, so we assume the toughest one">?</span>' : '') +
+                '<span class="bc-state-chip ' + stMeta.cls + '">' + ICONS[stMeta.icon] + ' ' + esc(stMeta.table) + '</span>' +
+              '</div>' +
+              (item.status === "not_expected"
+                ? '<div class="bc-taunt">' + esc(tauntMsg) + '</div>'
+                : '<div class="bc-bug-reason">' +
+                    (item.status === "expected" && killerNames.length ? "Covered by " + esc(killerNames.join(", ")) : esc(plainCopy(item.reasonTexts[0] || item.taunt))) +
+                  '</div>') +
+              (localTxt ? '<div class="bc-local-meta">' + esc(localTxt) + (item.localWarning ? ' · ' + esc(plainCopy(item.localWarning)) : '') + '</div>' : (item.localWarning ? '<div class="bc-local-meta">' + esc(plainCopy(item.localWarning)) + '</div>' : '')) +
             '</div>' +
-            (item.status === "not_expected"
-              ? '<div class="bc-taunt">' + esc(item.taunt) + '</div>'
-              : '<div class="bc-bug-reason">' +
-                  (item.status === "expected" && killerNames.length ? "Covered by " + esc(killerNames.join(", ")) : esc(item.reasonTexts[0] || item.taunt)) +
-                '</div>') +
-            (localTxt ? '<div class="bc-local-meta">Local: ' + esc(localTxt) + (item.localWarning ? ' · ' + esc(item.localWarning) : '') + '</div>' : (item.localWarning ? '<div class="bc-local-meta">' + esc(item.localWarning) + '</div>' : '')) +
-          '</div>' +
-          '<button type="button" class="bc-why-btn" data-bc="explain" data-target="' + esc(item.targetId) + '" data-drugs="' + esc(drugsParam) + '" aria-label="Why ' + esc(item.label) + ' is ' + esc(stMeta.table) + '">Why?</button>' +
-        '</li>';
+            '<button type="button" class="bc-why-btn" data-bc="explain" data-target="' + esc(item.targetId) + '" data-drugs="' + esc(drugsParam) + '" aria-label="Why ' + esc(bugLabel) + ' is ' + esc(stMeta.table) + '">Why?</button>' +
+          '</li>';
+        }
+        h += '</ul>';
       }
-      h += '</ul></section>';
+      h += '</section>';
     }
 
-    /* Finish them + Hand-off to Most Wanted (for Armoury cart battle) */
     if (!isPreview && b.lanes.survivors.length > 0) {
       if (b.finishThem && b.finishThem.suggestions && b.finishThem.suggestions.length) {
         h += '<div class="bc-finish-box">' +
-          '<div class="bc-finish-h">Finish them</div>' +
+          '<div class="bc-finish-h">Finish them (cover the remaining bugs)</div>' +
           '<div class="bc-finish-list">' +
           b.finishThem.suggestions.map(function (sg) {
+            var sgTxt = formatFinishSuggestion(sg);
             return '<button type="button" class="bc-finish-btn" data-bc="apply-finish" data-mode="' + esc(sg.mode) + '" data-add="' + esc(sg.addDrug) + '" data-rem="' + esc(sg.removeDrug || "") + '">' +
-              '<span>' + esc(sg.label) + '</span>' +
+              '<span>' + esc(sgTxt) + '</span>' +
               '<span class="bc-finish-go">Apply</span>' +
             '</button>';
           }).join("") +
@@ -615,7 +1233,7 @@
       }
       h += '<div class="bc-handoff-row">' +
         '<button type="button" class="bc-btn-pri bc-handoff-btn" data-bc="handoff-wanted" data-survivors="' + esc(b.lanes.survivors.map(function (s) { return s.targetId; }).join(",")) + '">' +
-          'Find warriors for these ' + b.lanes.survivors.length + ' survivor' + (b.lanes.survivors.length === 1 ? "" : "s") +
+          'Find drugs for these ' + b.lanes.survivors.length + ' escaped bug' + (b.lanes.survivors.length === 1 ? "" : "s") +
         '</button>' +
       '</div>';
     }
@@ -623,25 +1241,34 @@
     return h;
   }
 
-  function renderBattleTable(b) {
+  function formatFinishSuggestion(sg) {
     var safety = Safety();
+    var addTitle = plainDrugName(sg.addDrug);
+    var aw = safety.awareLabel(sg.aware || safety.getAware(sg.addDrug));
+    if (sg.mode === "swap" && sg.removeDrug) {
+      return "Swap " + plainDrugName(sg.removeDrug) + " for " + addTitle + " (" + aw + ") to kill " + sg.killedCount + " of " + sg.totalSurvivors + " escaped bugs";
+    }
+    return "Add " + addTitle + " (" + aw + ") to kill " + sg.killedCount + " of " + sg.totalSurvivors + " escaped bugs";
+  }
+
+  function renderBattleTable(b) {
     var drugs = b.drugIds;
     var drugsParam = drugs.join(",");
     var h = '<div class="bc-tbl-wrap"><table class="bc-tbl"><thead><tr>' +
-      '<th class="bc-tbl-org">Organism</th>' +
+      '<th class="bc-tbl-org">Bug</th>' +
       drugs.map(function (id) {
-        var m = safety.getMeta(id);
-        return '<th>' + esc(m ? m.short : id) + '</th>';
+        return '<th>' + esc(plainDrugName(id)) + '</th>';
       }).join("") +
-      '<th>Regimen</th><th>Local %S</th></tr></thead><tbody>';
+      '<th>Combined</th><th>Local % treatable</th></tr></thead><tbody>';
 
     for (var i = 0; i < b.results.length; i++) {
       var r = b.results[i];
       var um = STATUS_META[r.status] || STATUS_META.not_expected;
-      var localTxt = r.localPct != null ? (Math.round(r.localPct) + "% (n=" + (r.n || "?") + ")") : "-";
+      var localTxt = r.localPct != null ? (Math.round(r.localPct) + "% (" + (r.n || "?") + " tests)") : "No local data";
+      var bugLabel = plainBugLabel(r.targetId, r.label);
       h += '<tr>' +
         '<td class="bc-tbl-org"><button type="button" class="bc-tbl-org-btn" data-bc="explain" data-target="' + esc(r.targetId) + '" data-drugs="' + esc(drugsParam) + '">' +
-          esc(r.label) + (r.unrefined ? ' <span class="bc-q-badge">?</span>' : '') +
+          esc(bugLabel) + (r.unrefined ? ' <span class="bc-q-badge">?</span>' : '') +
         '</button></td>';
       for (var j = 0; j < r.perDrug.length; j++) {
         var pd = r.perDrug[j];
@@ -687,47 +1314,47 @@
     var h = '<div class="bc-wanted">';
 
     if (!state.wanted.length) {
-      h += '<div class="bc-wanted-hint">Pick the bugs you suspect (one or many) to assemble a ranked warrior army.</div>';
+      h += '<div class="bc-wanted-hint">Tap the bugs you suspect (one or many) to get a ranked team of antibiotics.</div>';
     }
 
-    /* Refinement inline chips if CRE or E. faecium is picked */
     var crePicked = findCreChoice();
     if (crePicked) {
       var creOpts = [
         { id: "cre_kpc", label: "KPC" },
         { id: "cre_oxa48", label: "OXA-48" },
         { id: "cre_mbl", label: "NDM / MBL" },
-        { id: "cre", label: "Not known" }
+        { id: "cre", label: "Not known yet" }
       ];
       h += '<div class="bc-refine-card">' +
-        '<div class="bc-refine-q">CRE: which carbapenemase?</div>' +
+        '<div class="bc-refine-q">Which kind of CRE (carbapenem-resistant bug)?</div>' +
         '<div class="bc-refine-chips">' +
         creOpts.map(function (o) {
           return '<button type="button" class="bc-chip' + (crePicked === o.id ? " on" : "") + '" data-bc="refine-wanted" data-family="cre" data-id="' + o.id + '">' + esc(o.label) + '</button>';
         }).join("") +
         '</div>' +
-        (crePicked === "cre" ? '<div class="bc-refine-note">Type not known: assuming the toughest across KPC, OXA-48 and NDM/MBL.</div>' : '') +
+        (crePicked === "cre" ? '<div class="bc-refine-note">We don\'t know which kind yet, so we assume the toughest one (KPC, OXA-48, or NDM/MBL).</div>' : '') +
       '</div>';
     }
 
     var efPicked = findEfaeciumChoice();
     if (efPicked) {
       var efOpts = [
-        { id: "vre", label: "VRE" },
+        { id: "vre", label: "VRE (vancomycin-resistant)" },
         { id: "efaecium_vse", label: "VSE (vancomycin-susceptible)" },
-        { id: "efaecium", label: "Not known" }
+        { id: "efaecium", label: "Not known yet" }
       ];
       h += '<div class="bc-refine-card">' +
-        '<div class="bc-refine-q">E. faecium: VRE status?</div>' +
+        '<div class="bc-refine-q">Does this E. faecium resist vancomycin?</div>' +
         '<div class="bc-refine-chips">' +
         efOpts.map(function (o) {
           return '<button type="button" class="bc-chip' + (efPicked === o.id ? " on" : "") + '" data-bc="refine-wanted" data-family="efaecium" data-id="' + o.id + '">' + esc(o.label) + '</button>';
         }).join("") +
         '</div>' +
-        (efPicked === "efaecium" ? '<div class="bc-refine-note">Type not known: assuming VRE until confirmed.</div>' : '') +
+        (efPicked === "efaecium" ? '<div class="bc-refine-note">We don\'t know yet, so we assume the tougher vancomycin-resistant kind (VRE).</div>' : '') +
       '</div>';
     }
 
+    var posterCount = 0;
     for (var gi = 0; gi < groups.length; gi++) {
       var g = groups[gi];
       h += '<div class="bc-cls-head">' + esc(g.name) + '</div><div class="bc-poster-grid">';
@@ -737,17 +1364,18 @@
         var entry = wantedEntryFor(effId);
         var picked = !!entry;
         var info = Engine().getTargetInfo(effId);
-        var dispLabel = picked && effId !== col.id ? info.label : col.label;
+        var dispLabel = plainBugLabel(effId, picked && effId !== col.id ? info.label : col.label);
+        posterCount++;
 
         h += '<div class="bc-poster' + (picked ? " on" : "") + '">' +
           '<button type="button" class="bc-poster-main" data-bc="toggle-wanted" data-org="' + esc(effId) + '" data-base="' + esc(col.id) + '" aria-pressed="' + (picked ? "true" : "false") + '">' +
-            '<span class="bc-poster-art">' + art.bug(effId, "idle", { decorative: true }) + '</span>' +
+            '<span class="bc-poster-art">' + art.bug3d(effId, "idle", { size: 88, lazy: posterCount > 8, decorative: true, breathe: posterCount <= 24, phase: posterCount % 6 }) + '</span>' +
             '<span class="bc-poster-name">' + esc(dispLabel) + '</span>' +
           '</button>' +
           '<div class="bc-poster-foot">' +
             (picked
-              ? '<button type="button" class="bc-must-btn' + (entry.must ? " must" : " nice") + '" data-bc="toggle-must" data-org="' + esc(effId) + '">' + (entry.must ? "Must kill" : "Nice to kill") + '</button>'
-              : '<button type="button" class="bc-poster-info" data-bc="open-org" data-org="' + esc(col.id) + '" aria-label="Microbiology notes for ' + esc(col.label) + '">' + ICONS.info + '</button>') +
+              ? '<button type="button" class="bc-must-btn' + (entry.must ? " must" : " nice") + '" data-bc="toggle-must" data-org="' + esc(effId) + '">' + (entry.must ? "Must cover" : "Nice to cover") + '</button>'
+              : '<button type="button" class="bc-poster-details" data-bc="open-org" data-org="' + esc(col.id) + '" aria-label="Details for ' + esc(dispLabel) + '">Details</button>') +
           '</div>' +
         '</div>';
       }
@@ -759,23 +1387,23 @@
   }
 
   function renderWantedBar() {
+    var art = Art();
     var count = state.wanted.length;
-    if (!count) {
-      return '<div class="bc-cart-dock" aria-live="polite">' +
-        '<div class="bc-cart-pill empty">' +
-          '<span class="bc-cart-msg">Pick the bugs you suspect</span>' +
-        '</div>' +
-      '</div>';
-    }
+    if (!count) return "";
+    var avs = state.wanted.slice(0, 4).map(function (w) {
+      return '<span class="bc-cart-av">' + art.bug3d(w.id, "idle", { size: 32, decorative: true, noShadow: true }) + '</span>';
+    }).join("");
     return '<div class="bc-cart-dock" aria-live="polite">' +
-      '<div class="bc-cart-pill ready">' +
-        '<div class="bc-cart-txt">' +
-          '<b>' + count + ' bug' + (count === 1 ? "" : "s") + ' wanted</b>' +
-          '<span>Tap to rank warrior army</span>' +
+      '<div class="bc-cart-bar">' +
+        '<div class="bc-cart-left">' +
+          '<div class="bc-cart-avs">' + avs + '</div>' +
+          '<div class="bc-cart-txt">' +
+            '<b>' + count + ' bug' + (count === 1 ? "" : "s") + ' picked</b>' +
+          '</div>' +
         '</div>' +
         '<div class="bc-cart-btns">' +
-          '<button type="button" class="bc-btn-ghost" data-bc="clear-wanted">Clear</button>' +
-          '<button type="button" class="bc-btn-pri" data-bc="assemble-army">Assemble army</button>' +
+          '<button type="button" class="bc-btn-ghost bc-btn-sm" data-bc="clear-wanted">Clear</button>' +
+          '<button type="button" class="bc-btn-pri" data-bc="assemble-army">Find drugs</button>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -784,7 +1412,7 @@
   function renderArmy(ctx, embeddedPane) {
     validateStoredState();
     if (!state.wanted.length) {
-      return '<div class="bc-army"><div class="bc-empty"><b>Pick the bugs you suspect</b><p>Select one or more organisms in Most Wanted to assemble a ranked warrior army.</p></div></div>';
+      return '<div class="bc-army"><div class="bc-empty"><b>Pick the bugs you suspect</b><p>Tap one or more bacteria in Most Wanted to see the best antibiotic choices.</p></div></div>';
     }
 
     var eng = Engine();
@@ -793,31 +1421,34 @@
     var rankCtx = extend(ctx, { includeTriples: state.showTriples });
     var res = eng.rank(state.wanted, rankCtx);
 
-    var h = '<div class="bc-army">';
+    var h = '<div class="bc-army' + (state.armyAnimPending ? " bc-army-anim" : "") + '">';
     if (!embeddedPane) {
       h += '<div class="bc-subbar">' +
         '<button type="button" class="bc-link-btn" data-bc="back-wanted">&lsaquo; Edit Most Wanted</button>' +
-        '<span class="bc-army-count">' + res.pickedTargets.length + ' target' + (res.pickedTargets.length === 1 ? "" : "s") + '</span>' +
+        '<span class="bc-army-count">' + res.pickedTargets.length + ' bug' + (res.pickedTargets.length === 1 ? "" : "s") + '</span>' +
       '</div>';
     } else {
-      h += '<div class="bc-subbar"><span class="bc-pane-title">Warrior Army</span><span class="bc-army-count">' + res.pickedTargets.length + ' target' + (res.pickedTargets.length === 1 ? "" : "s") + '</span></div>';
+      h += '<div class="bc-subbar"><span class="bc-pane-title">Best choices</span><span class="bc-army-count">' + res.pickedTargets.length + ' bug' + (res.pickedTargets.length === 1 ? "" : "s") + '</span></div>';
     }
 
-    /* Target summary strip */
     h += '<div class="bc-target-strip">';
     for (var ti = 0; ti < res.pickedTargets.length; ti++) {
       var pt = res.pickedTargets[ti];
       var info = eng.getTargetInfo(pt.id);
       h += '<span class="bc-tchip' + (pt.must ? " must" : " nice") + '">' +
-        esc(info.short || info.label) + (pt.must ? "" : " (nice)") +
+        esc(info.short || info.label) + (pt.must ? " (must cover)" : " (nice to cover)") +
       '</span>';
     }
     h += '</div>';
 
+    h += '<div class="bc-titles-link-row">' +
+      '<button type="button" class="bc-titles-link" data-bc="open-titles">' + ICONS.info + ' What do the titles mean?</button>' +
+    '</div>';
+
     if (res.hasUnrefined) {
       h += '<div class="bc-banner bc-banner-warn">' +
         '<span class="bc-banner-ic">' + ICONS.info + '</span>' +
-        '<div><b>Type not known: assuming the toughest.</b> Refine carbapenemase or VRE status in Most Wanted for narrower options.</div>' +
+        '<div><b>We don\'t know which kind yet, so we assume the toughest one.</b> Pick the exact CRE or VRE subtype in Most Wanted for narrower options.</div>' +
       '</div>';
     }
 
@@ -825,71 +1456,87 @@
     if (!anyFullCover) {
       h += '<div class="bc-banner bc-banner-danger">' +
         '<span class="bc-banner-ic">' + ICONS.warn + '</span>' +
-        '<div><b>No 1- or 2-drug option covers all must-kill bugs.</b> Showing closest partial options. ' +
-        (!state.showTriples ? 'Try 3-drug squads below or talk to ID / microbiology.' : 'Talk to ID / microbiology for targeted therapy.') +
+        '<div><b>No 1- or 2-drug option covers all your must-cover bugs.</b> Showing closest partial options. ' +
+        (!state.showTriples ? 'Try 3-drug options below or talk to infectious diseases or microbiology.' : 'Talk to infectious diseases or microbiology for targeted advice.') +
         '</div>' +
       '</div>';
     }
 
-    var shownSingles = state.showAllSingles ? res.singles : res.singles.filter(function (c) { return c.title !== "Recruit"; }).slice(0, 5);
-    if (!shownSingles.length && res.singles.length) shownSingles = res.singles.slice(0, 3);
-    var shownPairs = state.showAllPairs ? res.pairs : res.pairs.filter(function (c) { return c.title !== "Recruit"; }).slice(0, 8);
-    if (!shownPairs.length && res.pairs.length) shownPairs = res.pairs.slice(0, 5);
+    var wiseHero = null;
+    for (var wi = 0; wi < res.candidates.length; wi++) { if (res.candidates[wi].wise) { wiseHero = res.candidates[wi]; break; } }
+    var wiseKey = wiseHero ? wiseHero.drugIds.join("+") : null;
+    var cardIndex = 0;
 
-    if (shownSingles.length) {
-      h += '<div class="bc-cls-head">Single warriors</div><div class="bc-army-list">';
-      for (var si = 0; si < shownSingles.length; si++) {
-        h += renderWarriorCard(shownSingles[si], safety, art);
-      }
-      h += '</div>';
-      if (res.singles.length > shownSingles.length) {
-        h += '<button type="button" class="bc-btn bc-show-more" data-bc="show-all-singles">Show all single warriors (' + res.singles.length + ')</button>';
-      }
+    if (wiseHero) {
+      h += '<div class="bc-cls-head">Best first choice</div>';
+      h += renderWarriorCard(wiseHero, safety, eng, art, true, cardIndex++);
     }
 
-    if (shownPairs.length) {
-      h += '<div class="bc-cls-head">2-drug squads</div><div class="bc-army-list">';
-      for (var pi = 0; pi < shownPairs.length; pi++) {
-        h += renderWarriorCard(shownPairs[pi], safety, art);
+    var SECS = [
+      { key: "e", every: true, title: "Everyday options", sub: "Commonly used antibiotics, best coverage first" },
+      { key: "s", every: false, title: "Specialist and last-resort options", sub: "Use when everyday options miss a bug, or on expert advice" }
+    ];
+    for (var sx = 0; sx < SECS.length; sx++) {
+      var sec = SECS[sx];
+      var inSec = function (c) { return (!!c.everyday === sec.every) && (!wiseKey || c.drugIds.join("+") !== wiseKey); };
+      var fS = res.singles.filter(inSec), fP = res.pairs.filter(inSec);
+      var allS = !!state["showAllSingles_" + sec.key], allP = !!state["showAllPairs_" + sec.key];
+      var sS = allS ? fS : fS.filter(function (c) { return c.firepower >= 0.35; }).slice(0, 5);
+      if (!sS.length && fS.length) sS = fS.slice(0, 3);
+      var sP = allP ? fP : fP.filter(function (c) { return c.firepower >= 0.35; }).slice(0, 8);
+      if (!sP.length && fP.length) sP = fP.slice(0, 5);
+      if (!sS.length && !sP.length) continue;
+      h += '<div class="bc-sec-head"><div class="bc-sec-title">' + sec.title + '</div><div class="bc-sec-sub">' + sec.sub + '</div></div>';
+      if (sS.length) {
+        h += '<div class="bc-cls-head">Single antibiotics</div><div class="bc-army-list">';
+        for (var si = 0; si < sS.length; si++) h += renderWarriorCard(sS[si], safety, eng, art, false, cardIndex++);
+        h += '</div>';
+        if (fS.length > sS.length) h += '<button type="button" class="bc-btn bc-show-more" data-bc="show-all-singles" data-sec="' + sec.key + '">Show all single antibiotics (' + fS.length + ')</button>';
       }
-      h += '</div>';
-      if (res.pairs.length > shownPairs.length) {
-        h += '<button type="button" class="bc-btn bc-show-more" data-bc="show-all-pairs">Show all 2-drug squads (' + res.pairs.length + ')</button>';
+      if (sP.length) {
+        h += '<div class="bc-cls-head">2-drug combinations</div><div class="bc-army-list">';
+        for (var pi = 0; pi < sP.length; pi++) h += renderWarriorCard(sP[pi], safety, eng, art, false, cardIndex++);
+        h += '</div>';
+        if (fP.length > sP.length) h += '<button type="button" class="bc-btn bc-show-more" data-bc="show-all-pairs" data-sec="' + sec.key + '">Show all 2-drug combinations (' + fP.length + ')</button>';
       }
     }
 
     if (state.showTriples && res.triples.length) {
-      h += '<div class="bc-cls-head">3-drug squads</div><div class="bc-army-list">';
+      h += '<div class="bc-cls-head">3-drug combinations</div><div class="bc-army-list">';
       for (var tri = 0; tri < Math.min(8, res.triples.length); tri++) {
-        h += renderWarriorCard(res.triples[tri], safety, art);
+        h += renderWarriorCard(res.triples[tri], safety, eng, art, false, cardIndex++);
       }
       h += '</div>';
     } else if (!state.showTriples) {
-      h += '<button type="button" class="bc-btn bc-show-more" data-bc="show-triples">Show 3-drug squads</button>';
+      h += '<button type="button" class="bc-btn bc-show-more" data-bc="show-triples">Show 3-drug combinations</button>';
     }
 
     h += '<p class="bc-safety">' + esc(SAFETY_FOOTER) + '</p></div>';
     return h;
   }
 
-  function renderWarriorCard(cand, safety, art) {
+  function renderWarriorCard(cand, safety, eng, art, isHero, idx) {
     var drugsParam = cand.drugIds.join(",");
-    var titledName = cand.drugIds.map(function (id, idx) {
-      var m = safety.getMeta(id);
-      var t = idx === 0 ? cand.title : "";
-      return (t ? t + " " : "") + (m ? m.short : id);
-    }).join(" + ");
+    var titledName = cand.drugIds.map(plainDrugName).join(" + ");
 
-    var artHtml = cand.drugIds.map(function (id, idx) {
-      var m = safety.getMeta(id);
-      return m ? art.warrior(m.costume, idx === 0 ? cand.title : null, { gen: m.gen, decorative: true }) : "";
+    var artSize = 64;
+    var artHtml = cand.drugIds.map(function (id, i) {
+      var tObj = (cand.titles && cand.titles[i]) || eng.titleFor(id);
+      return art.warrior3d(id, tObj, { size: artSize, lazy: idx > 6, decorative: true });
     }).join("");
+
+    var totalTargets = cand.results.length;
+    var coveredCount = cand.allExpected;
+    var medalText = "Covers " + coveredCount + " of your " + totalTargets + " " + (totalTargets === 1 ? "bug" : "bugs");
+    if (cand.allVariable > 0) {
+      medalText += " (" + cand.allVariable + " maybe)";
+    }
 
     var chipsHtml = cand.results.map(function (r) {
       var u = r.union;
       var sm = STATUS_META[u.status] || STATUS_META.not_expected;
-      var info = Engine().getTargetInfo(r.target.id);
-      var loc = u.localPct != null ? (" " + Math.round(u.localPct) + "% (n=" + (u.n || "?") + ")") : "";
+      var info = eng.getTargetInfo(r.target.id);
+      var loc = u.localPct != null ? (" " + Math.round(u.localPct) + "% (" + (u.n || "?") + " tests)") : "";
       return '<span class="bc-ochip ' + sm.cls + '">' + ICONS[sm.icon] + ' <b>' + esc(info.short || info.label) + '</b>' + esc(loc) + '</span>';
     }).join("");
 
@@ -899,20 +1546,41 @@
       if (aw) awLabels.push(awareBadgeHtml(id));
     });
 
-    return '<article class="bc-wcard' + (cand.wise ? " wise" : "") + '">' +
+    var staggerMs = Math.min(idx || 0, 10) * 40;
+    var whyRaw = isHero
+      ? (cand.rankingExplanation[0] || "Best first choice: covers all your bugs with the least harm")
+      : (cand.rankingExplanation[0] || "");
+    var whyText = plainCopy(whyRaw);
+
+    var hazWarnHtml = "";
+    if (cand.highWarnings.length) {
+      var hwParts = hazardDisplayParts(cand.highWarnings[0]);
+      hazWarnHtml = '<div class="bc-wcard-warn">' + ICONS.warn + ' <span><b>' + esc(hwParts.title) + ':</b> ' + esc(hwParts.body) + '</span></div>';
+    }
+    /* Honest when even the best option is weak locally (India Klebsiella): culture first, then narrow. */
+    if (isHero && cand.minLocalPct != null && cand.minLocalPct < 50) {
+      hazWarnHtml += '<div class="bc-wcard-warn">' + ICONS.warn + ' <span><b>Local data is weak:</b> only ' + Math.round(cand.minLocalPct) + '% of ' + esc(cand.minLocalTarget || "one bug") + ' samples are killed by this choice. Send cultures before the first dose and narrow when results arrive.</span></div>';
+    }
+
+    return '<article class="bc-wcard' + (cand.wise ? " wise" : "") + (isHero ? " hero" : "") + '" style="--stagger:' + staggerMs + 'ms">' +
       '<div class="bc-wcard-top" data-bc="preview-army" data-drugs="' + esc(drugsParam) + '" role="button" tabindex="0">' +
-        '<div class="bc-wcard-art' + (cand.drugIds.length > 1 ? " squad" : "") + '">' + artHtml + '</div>' +
-        '<div class="bc-wcard-main">' +
-          '<div class="bc-wcard-badges">' +
-            (cand.wise ? '<span class="bc-badge-wise">Wise pick</span>' : '') +
-            (cand.royalGuard ? '<span class="bc-badge-guard">Royal Guard</span>' : '') +
-            (cand.squadType ? '<span class="bc-badge-sq ' + cand.squadType.toLowerCase() + '">' + esc(cand.squadType) + '</span>' : '') +
-            awLabels.join("") +
-          '</div>' +
+        '<div class="bc-wcard-badges">' +
+          (cand.wise ? '<span class="bc-badge-wise bc-crown">' + ICONS.crown + ' Best first choice</span>' : '') +
+          '<span class="bc-badge-medal' + (coveredCount === totalTargets ? " full" : "") + '">' + esc(medalText) + '</span>' +
+          (cand.royalGuard ? '<span class="bc-badge-guard">Backup guard (save for last)</span>' : '') +
+          (cand.squadType ? '<span class="bc-badge-sq ' + cand.squadType.toLowerCase() + '">' + esc(plainSquadLabel(cand.squadType)) + '</span>' : '') +
+          awLabels.join("") +
+        '</div>' +
+        '<div class="bc-wcard-head">' +
+          '<div class="bc-wcard-art' + (cand.drugIds.length > 1 ? " squad" : "") + (isHero ? " hero-art" : "") + '">' + artHtml + '</div>' +
           '<div class="bc-wcard-title">' + esc(titledName) + '</div>' +
+        '</div>' +
+        '<div class="bc-wcard-main">' +
+          (whyText ? '<div class="bc-wcard-why">' + esc(whyText) + '</div>' : '') +
+          (cand.royalGuard ? '<div class="bc-guard-note">Strong drug, but save it for when the best first choice fails.</div>' : '') +
           '<div class="bc-wcard-chips">' + chipsHtml + '</div>' +
-          (cand.rankingExplanation.length ? '<div class="bc-wcard-why">' + esc(cand.rankingExplanation[0]) + '</div>' : '') +
-          (cand.highWarnings.length ? '<div class="bc-wcard-warn">' + ICONS.warn + ' ' + esc(cand.highWarnings[0].text) + '</div>' : '') +
+          hazWarnHtml +
+          clashHtml(cand.drugIds) +
         '</div>' +
       '</div>' +
       '<div class="bc-wcard-foot">' +
@@ -922,8 +1590,43 @@
     '</article>';
   }
 
-  /* ------------------------------------------------------------------ Why? Explanation Sheet --- */
-  function renderExplainSheet(ctx) {
+  /* ------------------------------------------------------------------ Titles Ladder Sheet --- */
+  function renderTitlesHtml() {
+    var art = Art();
+    var rowsHtml = TITLE_LADDER.map(function (row) {
+      return '<div class="bc-ladder-row">' +
+        '<div class="bc-ladder-arts">' +
+          art.warrior3d(row.rank, { rank: row.rank, word: row.rank, img: row.img }, { size: 56, decorative: true }) +
+          art.warrior3d(row.rank, { rank: row.rank, word: row.rank, img: row.imgF }, { size: 56, decorative: true }) +
+        '</div>' +
+        '<div class="bc-ladder-copy">' +
+          '<div class="bc-ladder-name">' + esc(row.word) + '</div>' +
+          '<div class="bc-ladder-desc">' + esc(row.desc) + '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    return '<div class="bc-sheet-chrome">' +
+        '<div class="bc-sheet-grab-hit" data-bc-drag="titles"><div class="bc-sheet-grab"></div></div>' +
+        '<div class="bc-sheet-head" data-bc-drag="titles">' +
+          '<div class="bc-sheet-titles">' +
+            '<h1 class="bc-sheet-title" id="bcTitlesTitle">What do the titles mean?</h1>' +
+            '<div class="bc-sheet-sub">Every drug has a fixed rank by how many bugs it covers (not which is best).</div>' +
+          '</div>' +
+          '<button type="button" class="bc-sheet-close" data-bc="close-titles" aria-label="Close title guide">' + ICONS.close + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bc-sheet-body">' +
+        '<p class="bc-ladder-note">A higher rank means a wider spectrum, not a better first choice. Always pick the narrowest drug that covers your bugs.</p>' +
+        '<div class="bc-ladder-list">' + rowsHtml + '</div>' +
+        '<div class="bc-sheet-acts">' +
+          '<button type="button" class="bc-btn-pri" data-bc="close-titles">Got it</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ------------------------------------------------------------------ Why? Explanation Top-Layer Sheet --- */
+  function renderExplainHtml(ctx) {
     if (!state.explainTarget) return "";
     var targetId = state.explainTarget;
     var drugIds = state.explainDrugs && state.explainDrugs.length ? state.explainDrugs : state.cart;
@@ -931,41 +1634,41 @@
     var eng = Engine();
     var art = Art();
     var info = eng.getTargetInfo(targetId);
+    var bugLabel = plainBugLabel(targetId, info.label);
     var u = eng.union(drugIds, targetId, ctx);
     var stMeta = STATUS_META[u.status] || STATUS_META.not_expected;
     var siteObj = safety.getSite(ctx.site);
 
-    var h = '<div class="bc-sheet-backdrop" data-bc="close-explain" role="dialog" aria-modal="true" aria-label="Coverage explanation">' +
-      '<div class="bc-sheet">' +
-        '<div class="bc-sheet-grab"></div>' +
-        '<div class="bc-sheet-head">' +
-          '<div class="bc-sheet-bug">' + art.bug(targetId, u.mood, { decorative: true }) + '</div>' +
+    var h = '<div class="bc-sheet-chrome">' +
+        '<div class="bc-sheet-grab-hit" data-bc-drag="explain"><div class="bc-sheet-grab"></div></div>' +
+        '<div class="bc-sheet-head" data-bc-drag="explain">' +
+          '<div class="bc-sheet-bug">' + art.bug3d(targetId, u.mood, { size: 56, decorative: true }) + '</div>' +
           '<div class="bc-sheet-titles">' +
-            '<div class="bc-sheet-title">' + esc(info.label) + '</div>' +
-            '<div class="bc-sheet-sub">' + esc(stMeta.table) + ' in ' + esc(siteObj.label) + '</div>' +
+            '<h1 class="bc-sheet-title" id="bcExplainTitle">' + esc(bugLabel) + '</h1>' +
+            '<div class="bc-sheet-sub">' + esc(stMeta.label) + ' · ' + esc(plainSiteLabel(siteObj)) + '</div>' +
           '</div>' +
           '<button type="button" class="bc-sheet-close" data-bc="close-explain" aria-label="Close">' + ICONS.close + '</button>' +
         '</div>' +
-        '<div class="bc-sheet-body">';
+      '</div>' +
+      '<div class="bc-sheet-body">';
 
     if (u.unrefined) {
-      h += '<div class="bc-banner bc-banner-warn"><span class="bc-banner-ic">' + ICONS.info + '</span><div>Type not known: assuming the toughest mechanism across subtypes.</div></div>';
+      h += '<div class="bc-banner bc-banner-warn"><span class="bc-banner-ic">' + ICONS.info + '</span><div>We don\'t know which kind yet, so we assume the toughest one across subtypes.</div></div>';
     }
 
-    h += '<div class="bc-sheet-sec"><h4>Why this verdict</h4><ul>' +
-      u.reasonTexts.map(function (rt) { return '<li>' + esc(rt) + '</li>'; }).join("") +
+    h += '<div class="bc-sheet-sec"><h4>Why this result</h4><ul>' +
+      u.reasonTexts.map(function (rt) { return '<li>' + esc(plainCopy(rt)) + '</li>'; }).join("") +
     '</ul></div>';
 
     if (u.perDrug.length) {
-      h += '<div class="bc-sheet-sec"><h4>Per-antibiotic breakdown</h4><ul class="bc-pd-list">';
+      h += '<div class="bc-sheet-sec"><h4>Each drug on its own</h4><ul class="bc-pd-list">';
       for (var i = 0; i < u.perDrug.length; i++) {
         var pd = u.perDrug[i];
-        var m = safety.getMeta(pd.drugId);
         var pm = STATUS_META[pd.status] || STATUS_META.not_expected;
-        var loc = pd.localPct != null ? (Math.round(pd.localPct) + "% S (n=" + (pd.n || "?") + ")") : "No local data for this bug";
+        var loc = pd.localPct != null ? ("Local lab: " + Math.round(pd.localPct) + "% treatable (" + (pd.n || "?") + " samples)") : "No local numbers for this bug yet";
         h += '<li>' +
-          '<div class="bc-pd-row"><b>' + esc(m ? m.short : pd.drugId) + '</b><span class="bc-state-chip ' + pm.cls + '">' + esc(pm.table) + '</span></div>' +
-          '<div class="bc-pd-why">' + esc(pd.reasonTexts[0] || "") + '</div>' +
+          '<div class="bc-pd-row"><b>' + esc(plainDrugName(pd.drugId)) + '</b><span class="bc-state-chip ' + pm.cls + '">' + esc(pm.table) + '</span></div>' +
+          '<div class="bc-pd-why">' + esc(plainCopy(pd.reasonTexts[0] || "")) + '</div>' +
           '<div class="bc-pd-loc">' + esc(loc) + '</div>' +
         '</li>';
       }
@@ -974,140 +1677,786 @@
 
     var dossierId = safety.SUB_TARGETS[targetId] ? safety.SUB_TARGETS[targetId].parent : targetId;
     h += '<div class="bc-sheet-acts">' +
-      '<button type="button" class="bc-btn" data-bc="open-org" data-org="' + esc(dossierId) + '">Open microbiology dossier</button>' +
+      '<button type="button" class="bc-btn" data-bc="open-org" data-org="' + esc(dossierId) + '">Open bug guide</button>' +
       '<button type="button" class="bc-btn-pri" data-bc="close-explain">Done</button>' +
-    '</div></div></div></div>';
+    '</div></div>';
     return h;
   }
 
-  /* ------------------------------------------------------------------ PDF / Share Report --- */
-  function buildBattleReportHtml(ctx) {
-    var safety = Safety();
-    var eng = Engine();
-    var drugIds = state.screen === "preview" && state.previewDrugs ? state.previewDrugs : state.cart;
-    var targetSpec = state.screen === "preview" && state.wanted.length ? state.wanted : null;
-    var b = eng.battle(drugIds, targetSpec, ctx);
-    var st = Store();
-    var ver = (st && st.loaded && st.loaded() && st.data() && st.data().version) || "builtin";
-    var drugList = drugIds.map(function (id) { var m = safety.getMeta(id); return m ? m.short : id; }).join(" + ") || "None";
-
-    var lanesHtml = [
-      ["Survivors (Not covered)", b.lanes.survivors],
-      ["Shielded at site", b.lanes.shielded],
-      ["Wounded (Variable)", b.lanes.wounded],
-      ["Defeated (Killed)", b.lanes.defeated],
-      ["In the fog", b.lanes.fog]
-    ].map(function (pair) {
-      if (!pair[1].length) return "";
-      return '<h3>' + esc(pair[0]) + ' (' + pair[1].length + ')</h3><ul>' +
-        pair[1].map(function (item) {
-          var loc = item.localPct != null ? " | Local: " + Math.round(item.localPct) + "% S (n=" + (item.n || "?") + ")" : "";
-          return '<li><b>' + esc(item.label) + '</b>: ' + esc(item.reasonTexts[0] || item.taunt) + esc(loc) + '</li>';
-        }).join("") +
-      '</ul>';
-    }).join("");
-
-    return '<!doctype html><html><head><meta charset="utf-8"><title>BugCompass Battle Report</title>' +
-      '<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#101820;padding:24px;line-height:1.45}' +
-      'h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:14px 0 6px}h3{font-size:13px;margin:12px 0 4px}' +
-      '.meta{font-size:12px;color:#475569;margin-bottom:12px;border-bottom:1px solid #cbd5e1;padding-bottom:8px}' +
-      '.haz{background:#fbe7e9;border:1px solid #efa9b1;padding:8px 10px;border-radius:6px;margin:8px 0;font-size:12px}' +
-      'ul{margin:4px 0 10px;padding-left:18px;font-size:12px}li{margin:3px 0}' +
-      '.ft{margin-top:18px;border-top:1px solid #cbd5e1;padding-top:8px;font-size:11px;color:#475569}</style></head><body>' +
-      '<h1>StewardMD BugCompass Battle Report</h1>' +
-      '<div class="meta"><b>Regimen:</b> ' + esc(drugList) + '<br>' +
-      '<b>Site:</b> ' + esc(safety.getSite(b.site).label) + ' | <b>Scope:</b> ' + esc(b.scopeLabel) +
-      ' | <b>Local gate:</b> ' + (b.useLocal ? "ON" : "OFF") + ' | <b>KB version:</b> ' + esc(ver) + '</div>' +
-      b.hazards.map(function (hz) { return '<div class="haz"><b>Warning:</b> ' + esc(hz.text) + '</div>'; }).join("") +
-      lanesHtml +
-      '<div class="ft">' + esc(SAFETY_FOOTER) + '</div></body></html>';
+  /* ------------------------------------------------------------------ Designed Battle Report Card & PDF --- */
+  function formatReportDate() {
+    try {
+      return new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
   }
 
-  function shareBattleReport(ctx, api) {
-    var html = buildBattleReportHtml(ctx);
-    try {
-      if (root.SMD_NATIVE && typeof root.SMD_NATIVE.sharePdfFromHtml === "function") {
-        root.SMD_NATIVE.sharePdfFromHtml(html, "bugcompass-battle", "BugCompass Battle Report").catch(function () {});
+  function currentBattleInputs() {
+    var drugIds = state.screen === "preview" && state.previewDrugs ? state.previewDrugs : state.cart;
+    var targetSpec = state.screen === "preview" && state.wanted.length ? state.wanted : null;
+    return { drugIds: drugIds || [], targetSpec: targetSpec };
+  }
+
+  function renderReportCardBody(ctx, uriMap, isPdf) {
+    var safety = Safety();
+    var eng = Engine();
+    var art = Art();
+    var inp = currentBattleInputs();
+    var drugIds = inp.drugIds;
+    var b = eng.battle(drugIds, inp.targetSpec, ctx);
+    var siteObj = safety.getSite(b.site);
+    var total = b.counts.total || 1;
+    var pctExp = (b.counts.defeated / total) * 100;
+    var pctVar = (b.counts.wounded / total) * 100;
+    var pctSite = (b.counts.shielded / total) * 100;
+    var pctNo = (b.counts.survivors / total) * 100;
+    var pctUnk = (b.counts.fog / total) * 100;
+    var logoPath = "media/bugcompass/logo-128.webp";
+    var logoSrc = (uriMap && uriMap[logoPath]) || logoPath;
+    var warSize = isPdf ? 56 : 64;
+    var bugSize = isPdf ? 28 : 34;
+
+    var cartCardsHtml = drugIds.map(function (id) {
+      var m = safety.getMeta(id);
+      var t = eng.titleFor(id);
+      var aw = safety.getAware(id);
+      var awLbl = safety.awareLabel(aw);
+      return '<div class="bcr-drug">' +
+        '<div class="bcr-drug-art">' + art.warrior3d(id, t, { size: warSize, decorative: true, noShadow: true, uriMap: uriMap }) + '</div>' +
+        '<div class="bcr-drug-meta">' +
+          '<div class="bcr-drug-name">' + esc(t.word + " " + (m ? m.short : id)) + '</div>' +
+          (aw ? '<span class="bcr-aw bcr-aw-' + esc(aw) + '">' + esc(awLbl) + '</span>' : '') +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    var maybeCombined = b.lanes.wounded.concat(b.lanes.shielded).concat(b.lanes.fog);
+
+    function renderCol(title, cls, items, emptyText) {
+      var listHtml = items.length
+        ? items.map(function (item) {
+            var lbl = plainBugLabel(item.targetId, item.short || item.label);
+            return '<div class="bcr-bug">' +
+              art.bug3d(item.targetId, item.mood, { size: bugSize, decorative: true, noShadow: true, uriMap: uriMap }) +
+              '<span class="bcr-bug-n">' + esc(lbl) + '</span>' +
+            '</div>';
+          }).join("")
+        : '<div class="bcr-none">' + esc(emptyText) + '</div>';
+      return '<div class="bcr-col bcr-col-' + cls + '">' +
+        '<div class="bcr-col-h"><span>' + esc(title) + '</span><b>' + items.length + '</b></div>' +
+        '<div class="bcr-col-list">' + listHtml + '</div>' +
+      '</div>';
+    }
+
+    var finishHtml = "";
+    if (b.finishThem && b.finishThem.suggestions && b.finishThem.suggestions.length) {
+      finishHtml = '<div class="bcr-finish">' +
+        '<div class="bcr-finish-h">Finish them (ways to cover escaped bugs)</div>' +
+        '<ul>' + b.finishThem.suggestions.map(function (sg) {
+          return '<li>' + esc(formatFinishSuggestion(sg)) + '</li>';
+        }).join("") + '</ul>' +
+      '</div>';
+    }
+
+    var hazHtml = b.hazards.length
+      ? b.hazards.map(function (hz) {
+          var parts = hazardDisplayParts(hz);
+          var cls = hz.severity === "hard_exclude" ? "bcr-warn" : "bcr-warn bcr-warn-amber";
+          return '<div class="' + cls + '"><b>' + esc(parts.title) + ':</b> ' + esc(parts.body) + '</div>';
+        }).join("")
+      : "";
+
+    var plainSentence = buildPlainBattleSummary(b, drugIds);
+
+    return '<div class="bcr-card">' +
+      '<div class="bcr-head">' +
+        '<div class="bcr-brand">' +
+          '<img class="bcr-logo" src="' + esc(logoSrc) + '" width="36" height="36" alt="StewardMD" />' +
+          '<div>' +
+            '<div class="bcr-wordmark">StewardMD · BugCompass</div>' +
+            '<div class="bcr-title">BugCompass battle report</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="bcr-date">' + esc(formatReportDate()) + '</div>' +
+      '</div>' +
+      '<div class="bcr-ctx">' +
+        '<span><b>Body site:</b> ' + esc(plainSiteLabel(siteObj)) + '</span>' +
+        '<span><b>Data:</b> ' + esc(b.scopeLabel) + (b.useLocal ? " (local lab filter on)" : " (standard rules)") + '</span>' +
+      '</div>' +
+      '<div class="bcr-cart">' + cartCardsHtml + '</div>' +
+      hazHtml +
+      '<div class="bcr-hero">' +
+        '<div class="bcr-hero-num">Kills ' + b.counts.defeated + ' of ' + b.counts.total + ' bugs</div>' +
+        '<div class="bcr-meter">' +
+          (pctExp > 0 ? '<span class="bcr-m exp" style="width:' + pctExp.toFixed(2) + '%"></span>' : '') +
+          (pctVar > 0 ? '<span class="bcr-m var" style="width:' + pctVar.toFixed(2) + '%"></span>' : '') +
+          (pctSite > 0 ? '<span class="bcr-m site" style="width:' + pctSite.toFixed(2) + '%"></span>' : '') +
+          (pctNo > 0 ? '<span class="bcr-m no" style="width:' + pctNo.toFixed(2) + '%"></span>' : '') +
+          (pctUnk > 0 ? '<span class="bcr-m unk" style="width:' + pctUnk.toFixed(2) + '%"></span>' : '') +
+        '</div>' +
+        '<div class="bcr-hero-sub">' + esc(plainSentence) + '</div>' +
+      '</div>' +
+      '<div class="bcr-cols">' +
+        renderCol("Killed", "exp", b.lanes.defeated, "None killed") +
+        renderCol("Maybe", "var", maybeCombined, "None") +
+        renderCol("Escaped", "no", b.lanes.survivors, "None escaped") +
+      '</div>' +
+      finishHtml +
+      '<div class="bcr-foot">' +
+        '<div>' + esc(SAFETY_FOOTER) + '</div>' +
+        '<div class="bcr-foot-line">For teaching and decision support, not a prescription.</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  var REPORT_DOC_CSS = [
+    "@page{size:A4 portrait;margin:10mm}",
+    "*{box-sizing:border-box}",
+    "body{margin:0;padding:12px;background:#ffffff;color:#071318;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}",
+    ".bcr-card{max-width:740px;margin:0 auto;border:1px solid #d5e0e4;border-radius:14px;padding:14px 16px;background:#ffffff}",
+    ".bcr-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:2px solid #0D1D23}",
+    ".bcr-brand{display:flex;align-items:center;gap:10px}",
+    ".bcr-logo{width:34px;height:34px;border-radius:8px;object-fit:contain;flex:none}",
+    ".bcr-wordmark{font-size:11px;font-weight:700;color:#0E6E63;letter-spacing:0.01em}",
+    ".bcr-title{font-size:16px;font-weight:800;color:#071318;line-height:1.15}",
+    ".bcr-date{font-size:11.5px;font-weight:600;color:#475569;font-variant-numeric:tabular-nums;white-space:nowrap}",
+    ".bcr-ctx{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:#0D1D23;background:#F4F8F9;border:1px solid #d5e0e4;border-radius:8px;padding:6px 10px;margin-top:10px}",
+    ".bcr-cart{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}",
+    ".bcr-drug{display:flex;align-items:center;gap:8px;border:1px solid #d5e0e4;border-radius:10px;padding:6px 8px;background:#ffffff;break-inside:avoid}",
+    ".bcr-drug-art{flex:none;display:flex;align-items:center;justify-content:center}",
+    ".bcr-drug-meta{min-width:0;display:flex;flex-direction:column;gap:3px}",
+    ".bcr-drug-name{font-size:11.5px;font-weight:700;color:#071318;line-height:1.2}",
+    ".bcr-aw{display:inline-block;align-self:flex-start;padding:1px 6px;border-radius:4px;font-size:9.5px;font-weight:700}",
+    ".bcr-aw-A{background:#e7f5ec;color:#1c7a4a}.bcr-aw-W{background:#fdf2de;color:#92620a}.bcr-aw-R{background:#fbe7e9;color:#ab1c2c}",
+    ".bcr-warn{margin-top:8px;padding:6px 10px;border-radius:8px;background:#fbe7e9;border:1px solid #efa9b1;color:#7c1522;font-size:11px}",
+    ".bcr-warn-amber{background:#fdf2de;border-color:#f0d49b;color:#784f08}",
+    ".bcr-hero{margin-top:10px;padding:10px 12px;border-radius:10px;background:#071318;color:#ffffff}",
+    ".bcr-hero-num{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}",
+    ".bcr-meter{display:flex;height:8px;border-radius:999px;background:#1A2F36;overflow:hidden;gap:2px;margin:7px 0 6px}",
+    ".bcr-m{display:block;height:100%}.bcr-m.exp{background:#42CDB5}.bcr-m.var{background:#EAB308}.bcr-m.site{background:#38BDF8}.bcr-m.no{background:#EF4444}.bcr-m.unk{background:#64748B}",
+    ".bcr-hero-sub{font-size:11.5px;color:#D8E4E8;line-height:1.35}",
+    ".bcr-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}",
+    ".bcr-col{border:1px solid #d5e0e4;border-radius:10px;padding:8px;background:#ffffff}",
+    ".bcr-col-h{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;padding-bottom:5px;margin-bottom:6px;border-bottom:1px solid #e2e8f0}",
+    ".bcr-col-exp .bcr-col-h{color:#1c7a4a}.bcr-col-var .bcr-col-h{color:#92620a}.bcr-col-no .bcr-col-h{color:#ab1c2c}",
+    ".bcr-col-list{display:flex;flex-direction:column;gap:4px}",
+    ".bcr-bug{display:flex;align-items:center;gap:5px;font-size:10.5px;line-height:1.2;color:#0D1D23}",
+    ".bcr-bug-n{min-width:0;overflow-wrap:anywhere}",
+    ".bcr-none{font-size:10.5px;color:#64748B;font-style:italic}",
+    ".bcr-finish{margin-top:8px;padding:7px 10px;border:1px solid #42CDB5;border-radius:8px;background:#F2FBF9}",
+    ".bcr-finish-h{font-size:11px;font-weight:800;color:#0D1D23;margin-bottom:3px}",
+    ".bcr-finish ul{margin:0;padding-left:16px;font-size:10.5px;color:#0D1D23}",
+    ".bcr-foot{margin-top:10px;padding-top:8px;border-top:1px solid #d5e0e4;font-size:9.5px;color:#475569;line-height:1.35}",
+    ".bcr-foot-line{margin-top:4px;font-weight:700;color:#071318}",
+    ".bc-art3d{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none}",
+    ".bc-art-img{display:block;width:100%;height:100%;object-fit:contain}",
+    "@media print{body{padding:0}.bcr-card{border:0;padding:0;max-width:none}}"
+  ].join("");
+
+  function buildBattleReportHtml(ctx, uriMap) {
+    var body = renderReportCardBody(ctx, uriMap || {}, true);
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>BugCompass battle report</title>' +
+      '<style>' + REPORT_DOC_CSS + '</style></head><body>' + body + '</body></html>';
+  }
+
+  var _dataUriCache = {};
+  function fetchAsDataUri(url) {
+    if (_dataUriCache[url]) return Promise.resolve(_dataUriCache[url]);
+    if (typeof root.fetch !== "function" || typeof root.FileReader === "undefined") {
+      return Promise.resolve(null);
+    }
+    return root.fetch(url).then(function (resp) {
+      if (!resp || !resp.ok) return null;
+      return resp.blob().then(function (blob) {
+        return new Promise(function (resolve) {
+          var fr = new root.FileReader();
+          fr.onloadend = function () {
+            var res = typeof fr.result === "string" ? fr.result : null;
+            if (res) _dataUriCache[url] = res;
+            resolve(res);
+          };
+          fr.onerror = function () { resolve(null); };
+          fr.readAsDataURL(blob);
+        });
+      });
+    }).catch(function () { return null; });
+  }
+
+  function collectReportImageUrls(ctx) {
+    var eng = Engine();
+    var art = Art();
+    var inp = currentBattleInputs();
+    var b = eng.battle(inp.drugIds, inp.targetSpec, ctx);
+    var seen = {};
+    var urls = ["media/bugcompass/logo-128.webp"];
+    seen["media/bugcompass/logo-128.webp"] = 1;
+    inp.drugIds.forEach(function (id) {
+      var u = eng.titleFor(id).img;
+      if (u && !seen[u]) { seen[u] = 1; urls.push(u); }
+    });
+    b.results.forEach(function (r) {
+      var u = art.bugImgPath(r.targetId, r.mood);
+      if (u && !seen[u]) { seen[u] = 1; urls.push(u); }
+    });
+    return urls;
+  }
+
+  function buildBattleReportHtmlAsync(ctx) {
+    var urls = collectReportImageUrls(ctx);
+    var uriMap = {};
+    return Promise.all(urls.map(function (u) {
+      return fetchAsDataUri(u).then(function (dataUri) {
+        if (dataUri) uriMap[u] = dataUri;
+      });
+    })).then(function () {
+      return buildBattleReportHtml(ctx, uriMap);
+    });
+  }
+
+  function renderReportPreviewHtml(ctx) {
+    return '<div class="bc-sheet-chrome">' +
+        '<div class="bc-sheet-grab-hit" data-bc-drag="report"><div class="bc-sheet-grab"></div></div>' +
+        '<div class="bc-sheet-head" data-bc-drag="report">' +
+          '<div class="bc-sheet-titles">' +
+            '<h1 class="bc-sheet-title" id="bcReportTitle">BugCompass battle report</h1>' +
+            '<div class="bc-sheet-sub">Ready to share or save as a one-page PDF</div>' +
+          '</div>' +
+          '<button type="button" class="bc-sheet-close" data-bc="close-report" aria-label="Close report">' + ICONS.close + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bc-sheet-body bc-report-preview-body">' +
+        renderReportCardBody(ctx, null, false) +
+        '<div class="bc-sheet-acts bc-report-acts">' +
+          '<button type="button" class="bc-btn" data-bc="report-share">' + ICONS.share + ' Share</button>' +
+          '<button type="button" class="bc-btn-pri" data-bc="report-pdf">' + ICONS.pdf + ' Save PDF</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function exportBattleReport(ctx, api, mode) {
+    if (mode === "share" && !(root.SMD_NATIVE && typeof root.SMD_NATIVE.sharePdfFromHtml === "function")) {
+      if (root.navigator && typeof root.navigator.share === "function") {
+        var inp = currentBattleInputs();
+        var b = Engine().battle(inp.drugIds, inp.targetSpec, ctx);
+        var summary = "BugCompass battle report: Kills " + b.counts.defeated + " of " + b.counts.total + " bugs. " + buildPlainBattleSummary(b, inp.drugIds);
+        root.navigator.share({ title: "BugCompass battle report", text: summary }).catch(function () {});
         return;
       }
-    } catch (e) {}
-    try {
-      var pw = root.open("", "_blank");
-      if (pw && pw.document) {
-        pw.document.open(); pw.document.write(html); pw.document.close();
-        setTimeout(function () { try { pw.focus(); pw.print(); } catch (x) {} }, 250);
+    }
+    buildBattleReportHtmlAsync(ctx).then(function (html) {
+      try {
+        if (root.SMD_NATIVE && typeof root.SMD_NATIVE.sharePdfFromHtml === "function") {
+          root.SMD_NATIVE.sharePdfFromHtml(html, "bugcompass-battle", "BugCompass battle report").catch(function () {});
+          return;
+        }
+      } catch (e) {}
+      try {
+        var pw = root.open("", "_blank");
+        if (pw && pw.document) {
+          pw.document.open();
+          pw.document.write(html);
+          pw.document.close();
+          setTimeout(function () { try { pw.focus(); pw.print(); } catch (x) {} }, 220);
+          return;
+        }
+      } catch (e2) {}
+      try {
+        if (typeof root.print === "function") { root.print(); return; }
+      } catch (e3) {}
+      if (api && api.toast) api.toast("Battle report ready");
+    });
+  }
+
+  /* ------------------------------------------------------------------ Top-Layer <dialog> Management --- */
+  var _dialogIds = {
+    intro: "bcIntroDialog",
+    settings: "bcSettingsDialog",
+    explain: "bcExplainDialog",
+    titles: "bcTitlesDialog",
+    report: "bcReportDialog"
+  };
+  var _lastOpener = null;
+  var _lastApi = null;
+  var _overlayObserverBound = false;
+
+  function activeDialogKind() {
+    if (state.introOpen) return "intro";
+    if (state.reportOpen) return "report";
+    if (state.titlesOpen) return "titles";
+    if (state.explainTarget) return "explain";
+    if (state.settingsOpen) return "settings";
+    return null;
+  }
+
+  function closeKind(kind) {
+    if (kind === "intro") {
+      state.introOpen = false;
+      lsSet(LS_INTRO, "1");
+    } else if (kind === "settings") {
+      state.settingsOpen = false;
+    } else if (kind === "explain") {
+      state.explainTarget = null;
+      state.explainDrugs = null;
+    } else if (kind === "titles") {
+      state.titlesOpen = false;
+    } else if (kind === "report") {
+      state.reportOpen = false;
+    }
+  }
+
+  function isDialogOpen(dlg) {
+    return !!(dlg && (dlg.open || dlg.classList.contains("bc-dlg-open")));
+  }
+
+  function closeDialogElement(dlg) {
+    if (!dlg) return;
+    if (dlg.open && typeof dlg.close === "function") {
+      try { dlg.close(); } catch (e) {}
+    }
+    dlg.classList.remove("bc-dlg-open");
+    dlg.removeAttribute("open");
+    dlg.style.transform = "";
+    dlg.style.transition = "";
+  }
+
+  function openDialogElement(dlg) {
+    if (!dlg || isDialogOpen(dlg)) return;
+    if (typeof dlg.showModal === "function") {
+      try {
+        dlg.showModal();
         return;
+      } catch (e) {}
+    }
+    dlg.classList.add("bc-dlg-open", "bc-dlg-fallback");
+    dlg.setAttribute("open", "");
+  }
+
+  function bindDialogEvents(dlg, kind) {
+    if (!dlg || dlg.__bcDlgBound) return;
+    dlg.__bcDlgBound = true;
+
+    dlg.addEventListener("click", function (e) {
+      if (_lastApi) click(e, _lastApi);
+    });
+
+    dlg.addEventListener("input", function (e) {
+      if (_lastApi) input(e, _lastApi);
+    });
+
+    dlg.addEventListener("change", function (e) {
+      if (_lastApi) change(e, _lastApi);
+    });
+
+    dlg.addEventListener("cancel", function (e) {
+      e.preventDefault();
+      closeKind(kind);
+      closeDialogElement(dlg);
+      if (_lastApi) {
+        _lastApi.render();
       }
-    } catch (e2) {}
-    if (api && api.toast) api.toast("Battle report ready");
+      restoreFocusAfterClose();
+    });
+
+    dlg.addEventListener("keydown", function (e) {
+      if (kind === "intro" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+        var delta = e.key === "ArrowRight" ? 1 : -1;
+        scrollIntroTrackTo(dlg, state.introSlide + delta);
+      }
+      if (e.key === "Escape" && !dlg.open) {
+        e.preventDefault();
+        closeKind(kind);
+        closeDialogElement(dlg);
+        if (_lastApi) _lastApi.render();
+        restoreFocusAfterClose();
+      }
+    });
+
+    /* Light-dismiss backdrop tap (covers Safari/iOS where closedby="any" is unsupported) */
+    if (kind !== "intro") {
+      var pressedOut = false;
+      var outside = function (ev) {
+        if (ev.target !== dlg) return false;
+        var r = dlg.getBoundingClientRect ? dlg.getBoundingClientRect() : null;
+        if (!r || !r.width) return false;
+        return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+      };
+      dlg.addEventListener("pointerdown", function (ev) {
+        pressedOut = outside(ev);
+      });
+      dlg.addEventListener("pointerup", function (ev) {
+        if (pressedOut && outside(ev)) {
+          pressedOut = false;
+          closeKind(kind);
+          closeDialogElement(dlg);
+          if (_lastApi) _lastApi.render();
+          restoreFocusAfterClose();
+        }
+        pressedOut = false;
+      });
+    }
+
+    /* Drag-handle drag-to-close on bottom sheets */
+    if (kind !== "intro") {
+      var ds = null;
+      dlg.addEventListener("pointerdown", function (e) {
+        var grab = e.target && e.target.closest ? e.target.closest("[data-bc-drag]") : null;
+        if (!grab || (e.target.closest && e.target.closest("button"))) return;
+        ds = {
+          startY: e.clientY,
+          startTime: Date.now(),
+          dy: 0
+        };
+        dlg.style.transition = "none";
+        try { if (grab.setPointerCapture) grab.setPointerCapture(e.pointerId); } catch (x) {}
+      });
+      dlg.addEventListener("pointermove", function (e) {
+        if (!ds) return;
+        var dy = e.clientY - ds.startY;
+        if (dy < 0) dy = dy * 0.2;
+        ds.dy = dy;
+        dlg.style.transform = "translate3d(0," + dy + "px,0)";
+      });
+      var finishDrag = function () {
+        if (!ds) return;
+        var cur = ds;
+        ds = null;
+        var elapsed = Math.max(1, Date.now() - cur.startTime);
+        var vel = cur.dy / elapsed;
+        dlg.style.transition = "transform 240ms cubic-bezier(0.23, 1, 0.32, 1)";
+        if (cur.dy > 84 || vel > 0.11) {
+          dlg.style.transform = "translate3d(0,100%,0)";
+          setTimeout(function () {
+            closeKind(kind);
+            closeDialogElement(dlg);
+            if (_lastApi) _lastApi.render();
+            restoreFocusAfterClose();
+          }, 180);
+        } else {
+          dlg.style.transform = "translate3d(0,0,0)";
+        }
+      };
+      dlg.addEventListener("pointerup", finishDrag);
+      dlg.addEventListener("pointercancel", finishDrag);
+    }
+  }
+
+  function restoreFocusAfterClose() {
+    var target = _lastOpener;
+    _lastOpener = null;
+    setTimeout(function () {
+      try {
+        if (target && target.isConnected && typeof target.focus === "function") {
+          target.focus();
+          return;
+        }
+        var doc = root.document;
+        var fallback = doc && (doc.querySelector("#abgOverlay .bc-door-card") || doc.querySelector("#abgOverlay .bc-seg-btn"));
+        if (fallback && typeof fallback.focus === "function") fallback.focus();
+      } catch (e) {}
+    }, 30);
+  }
+
+  function ensureDialog(kind) {
+    var doc = root.document;
+    if (!doc || !doc.body) return null;
+    var id = _dialogIds[kind];
+    var dlg = doc.getElementById ? doc.getElementById(id) : null;
+    if (!dlg) {
+      dlg = doc.createElement("dialog");
+      dlg.id = id;
+      dlg.className = "bc-dlg " + (kind === "intro" ? "bc-dlg-full" : "bc-dlg-sheet") + " no-druglink smd-books-keep";
+      dlg.setAttribute("data-own-motion", "");
+      dlg.setAttribute("data-no-sheet-drag", "");
+      if (kind !== "intro") {
+        dlg.setAttribute("closedby", "any");
+        dlg.setAttribute("aria-labelledby", kind === "settings" ? "bcSettingsTitle" : kind === "explain" ? "bcExplainTitle" : kind === "titles" ? "bcTitlesTitle" : "bcReportTitle");
+      } else {
+        dlg.setAttribute("aria-label", "How BugCompass works");
+      }
+      doc.body.appendChild(dlg);
+      bindDialogEvents(dlg, kind);
+    }
+    return dlg;
+  }
+
+  function syncDialogs(api) {
+    var doc = root.document;
+    if (!doc || !doc.body) return;
+    var active = activeDialogKind();
+
+    /* Close inactive dialogs first */
+    var kinds = ["intro", "settings", "explain", "titles", "report"];
+    for (var i = 0; i < kinds.length; i++) {
+      var k = kinds[i];
+      if (k !== active) {
+        var existing = doc.getElementById ? doc.getElementById(_dialogIds[k]) : null;
+        if (existing && isDialogOpen(existing)) closeDialogElement(existing);
+      }
+    }
+
+    if (!active) return;
+
+    var dlg = ensureDialog(active);
+    if (!dlg) return;
+
+    /* Capture opener if not already inside a dialog */
+    if (!isDialogOpen(dlg) && doc.activeElement && (!dlg.contains || !dlg.contains(doc.activeElement))) {
+      _lastOpener = doc.activeElement;
+    }
+
+    var ctx = currentCtx();
+    var alreadyOpen = isDialogOpen(dlg);
+
+    if (active === "intro") {
+      if (!alreadyOpen || !dlg.querySelector("#bcIntroTrack")) {
+        dlg.innerHTML = renderIntroHtml();
+        setupIntroEvents(dlg);
+      }
+    } else if (active === "settings") {
+      if (alreadyOpen && dlg.querySelector("#bcSettingsTopWrap") && dlg.querySelector("#bcScopeList")) {
+        /* Partial update: keep #bcScopeSearch focus & caret and preserve scrollTop! */
+        dlg.querySelector("#bcSettingsTopWrap").innerHTML = renderSettingsSiteAndToggleHtml(ctx);
+        dlg.querySelector("#bcScopeList").innerHTML = renderScopeListInner(ctx);
+      } else {
+        dlg.innerHTML = renderSettingsHtml(ctx);
+      }
+    } else if (active === "explain") {
+      dlg.innerHTML = renderExplainHtml(ctx);
+    } else if (active === "titles") {
+      dlg.innerHTML = renderTitlesHtml();
+    } else if (active === "report") {
+      dlg.innerHTML = renderReportPreviewHtml(ctx);
+    }
+
+    if (!alreadyOpen) {
+      openDialogElement(dlg);
+      setTimeout(function () {
+        try {
+          if (active === "intro") {
+            var sk = dlg.querySelector(".bc-intro-skip");
+            if (sk) sk.focus();
+          } else if (active === "settings") {
+            var target = state.settingsFocus === "scope" ? dlg.querySelector("#bcScopeSearch") : dlg.querySelector(".bc-sheet-close");
+            if (target) {
+              target.focus();
+              if (state.settingsFocus === "scope" && target.scrollIntoView) target.scrollIntoView({ block: "center" });
+            }
+          } else {
+            var clsBtn = dlg.querySelector(".bc-sheet-close");
+            if (clsBtn) clsBtn.focus();
+          }
+        } catch (e) {}
+      }, 25);
+    }
+  }
+
+  function closeAllDialogs() {
+    var doc = root.document;
+    if (!doc || !doc.getElementById) return;
+    ["intro", "settings", "explain", "titles", "report"].forEach(function (k) {
+      var dlg = doc.getElementById(_dialogIds[k]);
+      if (dlg && isDialogOpen(dlg)) closeDialogElement(dlg);
+    });
   }
 
   /* ------------------------------------------------------------------ Main Render --- */
   function render() {
     validateStoredState();
     var ctx = currentCtx();
-    var h = '<div class="bc">';
-    h += renderContextBar(ctx);
+    var navCls = state.navAnim === "x-pos" ? " bc-enter-x-pos" : state.navAnim === "x-neg" ? " bc-enter-x-neg" : "";
+    var h = '<div class="bc"><div class="bc-main-shell">';
 
-    if (state.screen === "battle") {
-      h += renderBattleScreen(ctx, state.cart, null, false, false);
+    if (state.screen === "doors") {
+      h += renderTopBar(ctx, false);
+      h += '<div class="bc-stage' + navCls + '">' + renderDoors(ctx) + '</div>';
+    } else if (state.screen === "battle") {
+      h += renderTopBar(ctx, true);
+      h += '<div class="bc-stage' + navCls + '">' + renderBattleScreen(ctx, state.cart, null, false, false) + '</div>';
     } else if (state.screen === "preview") {
-      h += renderBattleScreen(ctx, state.previewDrugs || [], state.wanted.length ? state.wanted : null, true, false);
+      h += renderTopBar(ctx, true);
+      h += '<div class="bc-stage' + navCls + '">' + renderBattleScreen(ctx, state.previewDrugs || [], state.wanted.length ? state.wanted : null, true, false) + '</div>';
     } else if (state.screen === "army") {
-      h += '<div class="bc-split">' +
+      h += renderTopBar(ctx, true);
+      h += '<div class="bc-stage' + navCls + '"><div class="bc-split bc-army-screen">' +
         '<div class="bc-split-left">' + renderWanted(ctx) + '</div>' +
         '<div class="bc-split-right">' + renderArmy(ctx, false) + '</div>' +
-      '</div>';
+      '</div></div>';
     } else if (state.door === "wanted") {
-      h += '<div class="bc-split">' +
+      h += renderTopBar(ctx, true);
+      h += '<div class="bc-stage' + navCls + '"><div class="bc-split">' +
         '<div class="bc-split-left">' + renderWanted(ctx) + '</div>' +
         '<div class="bc-split-right bc-desktop-only">' + renderArmy(ctx, true) + '</div>' +
-      '</div>';
+      '</div></div>';
       h += renderWantedBar();
     } else {
-      h += '<div class="bc-split">' +
+      h += renderTopBar(ctx, true);
+      h += '<div class="bc-stage' + navCls + '"><div class="bc-split">' +
         '<div class="bc-split-left">' + renderArmoury(ctx) + '</div>' +
         '<div class="bc-split-right bc-desktop-only">' + renderBattleScreen(ctx, state.cart, null, false, true) + '</div>' +
-      '</div>';
-      h += renderCartPill(ctx);
+      '</div></div>';
+      h += renderCartBar(ctx);
     }
 
-    h += renderExplainSheet(ctx);
-    h += '</div>';
+    h += '</div></div>';
     return h;
   }
 
-  /* ------------------------------------------------------------------ Lifecycle & Events --- */
+  /* ------------------------------------------------------------------ Motion & Lifecycle Helpers --- */
   var animTimer = null;
+  var countRaf = null;
   var lpTimer = null;
   var lpFired = false;
-  var _lastApi = null;
 
-  function mounted(bodyEl, api) {
-    if (api) _lastApi = api;
-    if (!bodyEl) return;
-    /* One-shot battle animation on open */
-    var arena = bodyEl.querySelector(".bc-arena.bc-anim-play");
-    if (arena && state.animPending) {
-      var key = arena.getAttribute("data-anim-key");
-      state.animPlayedKey = key;
-      state.animPending = false;
-      clearTimeout(animTimer);
-      animTimer = setTimeout(function () {
-        if (arena) {
-          arena.classList.remove("bc-anim-play");
-          arena.classList.add("bc-anim-done");
-        }
-      }, 1400);
+  function runHeroCountUp(arena) {
+    if (countRaf) { try { root.cancelAnimationFrame(countRaf); } catch (e) {} countRaf = null; }
+    var numEl = arena && arena.querySelector(".bc-hero-num");
+    if (!numEl) return;
+    var target = parseInt(numEl.getAttribute("data-target-num"), 10);
+    if (isNaN(target)) return;
+    if (prefersReducedMotion() || target === 0 || !root.requestAnimationFrame) {
+      numEl.textContent = String(target);
+      return;
     }
-    state.lastFlyDrug = null;
+    var dur = 620;
+    var start = Date.now();
+    function step() {
+      var t = Math.min(1, (Date.now() - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      numEl.textContent = String(Math.round(target * eased));
+      if (t < 1 && arena.classList.contains("bc-anim-play")) {
+        countRaf = root.requestAnimationFrame(step);
+      } else {
+        numEl.textContent = String(target);
+        countRaf = null;
+      }
+    }
+    countRaf = root.requestAnimationFrame(step);
+  }
 
-    /* Long-press handler for Armoury drug cards */
-    if (!bodyEl.__bcLpBound) {
-      bodyEl.__bcLpBound = true;
+  function runCartFlip(bodyEl) {
+    var flip = state.pendingFlip;
+    state.pendingFlip = null;
+    if (!flip || prefersReducedMotion() || !bodyEl || !root.document) return;
+    var endAv = bodyEl.querySelector('.bc-cart-av[data-drug-av="' + flip.drugId + '"]');
+    if (!endAv || !endAv.getBoundingClientRect) return;
+    var endRect = endAv.getBoundingClientRect();
+    var startRect = flip.rect;
+    if (!startRect || !endRect.width || !startRect.width) return;
+
+    var clone = root.document.createElement("div");
+    clone.className = "bc-flip-clone";
+    clone.style.left = startRect.left + "px";
+    clone.style.top = startRect.top + "px";
+    clone.style.width = startRect.width + "px";
+    clone.style.height = startRect.height + "px";
+    clone.innerHTML = flip.html;
+    root.document.body.appendChild(clone);
+
+    var dx = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
+    var dy = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
+    var scale = Math.max(0.45, endRect.width / startRect.width);
+
+    if (clone.animate) {
+      var anim = clone.animate([
+        { transform: "translate3d(0,0,0) scale(1) rotate(0deg)", opacity: 1 },
+        { transform: "translate3d(" + (dx * 0.45) + "px," + (dy * 0.45 - 30) + "px,0) scale(0.92) rotate(-10deg)", opacity: 0.96, offset: 0.45 },
+        { transform: "translate3d(" + dx + "px," + dy + "px,0) scale(" + scale + ") rotate(12deg)", opacity: 0.25 }
+      ], { duration: 360, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "forwards" });
+      anim.onfinish = function () { if (clone.parentNode) clone.parentNode.removeChild(clone); };
+    } else {
+      setTimeout(function () { if (clone.parentNode) clone.parentNode.removeChild(clone); }, 380);
+    }
+  }
+
+  function setupIntroEvents(dlg) {
+    if (!dlg || dlg.__bcIntroTrackBound) return;
+    var track = dlg.querySelector("#bcIntroTrack");
+    if (!track) return;
+    dlg.__bcIntroTrackBound = true;
+    if (track.clientWidth && state.introSlide > 0) {
+      track.scrollLeft = state.introSlide * track.clientWidth;
+    }
+    var scrollT = null;
+    var parallaxRaf = null;
+    track.addEventListener("scroll", function () {
+      if (!prefersReducedMotion() && root.requestAnimationFrame && !parallaxRaf) {
+        parallaxRaf = root.requestAnimationFrame(function () {
+          parallaxRaf = null;
+          var w = track.clientWidth || 1;
+          var slides = track.querySelectorAll(".bc-intro-slide");
+          for (var i = 0; i < slides.length; i++) {
+            var sl = slides[i];
+            var rel = (sl.offsetLeft - track.scrollLeft) / w;
+            var px = Math.max(-1, Math.min(1, rel)) * 24;
+            var arts = sl.querySelectorAll(".bc-parallax");
+            for (var j = 0; j < arts.length; j++) {
+              arts[j].style.transform = "translate3d(" + px.toFixed(1) + "px,0,0)";
+            }
+          }
+        });
+      }
+      clearTimeout(scrollT);
+      scrollT = setTimeout(function () {
+        if (!track.clientWidth) return;
+        var nextIdx = Math.round(track.scrollLeft / track.clientWidth);
+        nextIdx = Math.max(0, Math.min(2, nextIdx));
+        if (nextIdx !== state.introSlide) {
+          state.introSlide = nextIdx;
+          updateIntroControls(dlg, nextIdx);
+        }
+      }, 65);
+    }, { passive: true });
+  }
+
+  function updateIntroControls(dlg, idx) {
+    var dots = dlg.querySelectorAll(".bc-intro-dot");
+    for (var i = 0; i < dots.length; i++) {
+      var active = i === idx;
+      dots[i].classList.toggle("on", active);
+      dots[i].setAttribute("aria-current", active ? "true" : "false");
+    }
+    var slides = dlg.querySelectorAll(".bc-intro-slide");
+    for (var s = 0; s < slides.length; s++) {
+      slides[s].classList.toggle("on", s === idx);
+    }
+    var step = dlg.querySelector(".bc-intro-step");
+    if (step) step.textContent = "How it works · " + (idx + 1) + " of 3";
+    var nextBtn = dlg.querySelector(".bc-intro-next");
+    if (nextBtn) {
+      var isLast = idx === 2;
+      nextBtn.textContent = isLast ? "Start" : "Next";
+      nextBtn.setAttribute("data-bc", isLast ? "intro-close" : "intro-next");
+    }
+    var live = dlg.querySelector("#bcIntroLive");
+    if (live && INTRO_SLIDES[idx]) {
+      live.textContent = "Card " + (idx + 1) + " of 3: " + INTRO_SLIDES[idx].title;
+    }
+  }
+
+  function scrollIntroTrackTo(dlg, idx) {
+    if (!dlg) return;
+    var track = dlg.querySelector("#bcIntroTrack");
+    state.introSlide = Math.max(0, Math.min(2, idx));
+    if (track && track.clientWidth) {
+      try {
+        track.scrollTo({
+          left: state.introSlide * track.clientWidth,
+          behavior: prefersReducedMotion() ? "auto" : "smooth"
+        });
+      } catch (e) {
+        track.scrollLeft = state.introSlide * track.clientWidth;
+      }
+    }
+    updateIntroControls(dlg, state.introSlide);
+  }
+
+  function bindBodyEvents(bodyEl) {
+    if (!bodyEl.__bcBodyBound) {
+      bodyEl.__bcBodyBound = true;
       bodyEl.addEventListener("pointerdown", function (e) {
-        var card = e.target.closest && e.target.closest("[data-bc-longpress]");
-        if (!card || e.target.closest("[data-bc='open-drug']")) return;
+        var card = e.target && e.target.closest ? e.target.closest("[data-bc-longpress]") : null;
+        if (!card || (e.target.closest && e.target.closest("[data-bc='open-drug']"))) return;
         lpFired = false;
         clearTimeout(lpTimer);
         var agent = card.getAttribute("data-bc-longpress");
@@ -1122,6 +2471,46 @@
         bodyEl.addEventListener(ev, function () { clearTimeout(lpTimer); });
       });
     }
+
+    if (!_overlayObserverBound && root.document && root.document.getElementById) {
+      var ov = root.document.getElementById("abgOverlay");
+      if (ov && typeof root.MutationObserver === "function") {
+        _overlayObserverBound = true;
+        var mo = new root.MutationObserver(function () {
+          if (!ov.classList.contains("on")) closeAllDialogs();
+        });
+        mo.observe(ov, { attributes: true, attributeFilter: ["class"] });
+      }
+    }
+  }
+
+  function mounted(bodyEl, api) {
+    if (api) _lastApi = api;
+    if (!bodyEl) return;
+
+    bindBodyEvents(bodyEl);
+    syncDialogs(api);
+    runCartFlip(bodyEl);
+
+    var arena = bodyEl.querySelector(".bc-arena.bc-anim-play");
+    if (arena && state.animPending) {
+      var key = arena.getAttribute("data-anim-key");
+      state.animPlayedKey = key;
+      state.animPending = false;
+      runHeroCountUp(arena);
+      clearTimeout(animTimer);
+      animTimer = setTimeout(function () {
+        if (arena) {
+          arena.classList.remove("bc-anim-play");
+          arena.classList.add("bc-anim-done");
+        }
+      }, 1700);
+    }
+
+    state.navAnim = null;
+    state.cartBump = false;
+    state.addedDrugId = null;
+    state.armyAnimPending = false;
   }
 
   function click(e, api) {
@@ -1131,16 +2520,60 @@
     if (!b) return false;
     var act = b.getAttribute("data-bc");
     var ctx = currentCtx();
+    var doc = root.document;
 
-    if (act === "door") {
-      var d = b.getAttribute("data-v");
-      state.door = d === "wanted" ? "wanted" : "armoury";
-      state.screen = state.door;
+    /* Intro modal controls */
+    if (act === "open-intro") {
+      state.introOpen = true;
+      state.introSlide = 0;
+      syncDialogs(api);
+      return true;
+    }
+    if (act === "intro-next") {
+      var introDlg = doc && doc.getElementById && doc.getElementById(_dialogIds.intro);
+      scrollIntroTrackTo(introDlg, state.introSlide + 1);
+      return true;
+    }
+    if (act === "intro-dot") {
+      var dotIdx = parseInt(b.getAttribute("data-idx"), 10) || 0;
+      var introDlg2 = doc && doc.getElementById && doc.getElementById(_dialogIds.intro);
+      scrollIntroTrackTo(introDlg2, dotIdx);
+      return true;
+    }
+    if (act === "intro-close") {
+      closeKind("intro");
+      syncDialogs(api);
+      restoreFocusAfterClose();
+      return true;
+    }
+
+    /* Settings sheet */
+    if (act === "open-settings") {
+      state.settingsOpen = true;
+      state.settingsFocus = b.getAttribute("data-focus") || "site";
+      syncDialogs(api);
+      return true;
+    }
+    if (act === "close-settings") {
+      closeKind("settings");
+      syncDialogs(api);
+      restoreFocusAfterClose();
+      return true;
+    }
+    if (act === "pick-site") {
+      state.site = b.getAttribute("data-site") || "general";
+      savePrefs();
       haptic("selection");
       api.render();
       return true;
     }
-
+    if (act === "pick-scope") {
+      state.scope = b.getAttribute("data-scope") || "india";
+      savePrefs();
+      haptic("selection");
+      api.render();
+      return true;
+    }
     if (act === "toggle-local") {
       state.useLocal = !state.useLocal;
       savePrefs();
@@ -1148,23 +2581,89 @@
       api.render();
       return true;
     }
+    if (act === "clear-scope-search") {
+      state.scopeSearch = "";
+      var scopeIn = doc && doc.getElementById && doc.getElementById("bcScopeSearch");
+      var scopeList = doc && doc.getElementById && doc.getElementById("bcScopeList");
+      var scopeClr = doc && doc.getElementById && doc.getElementById("bcScopeSearchClr");
+      if (scopeIn) scopeIn.value = "";
+      if (scopeClr) scopeClr.hidden = true;
+      if (scopeList) scopeList.innerHTML = renderScopeListInner(ctx);
+      if (scopeIn) scopeIn.focus();
+      return true;
+    }
 
+    /* Titles sheet */
+    if (act === "open-titles") {
+      state.titlesOpen = true;
+      syncDialogs(api);
+      return true;
+    }
+    if (act === "close-titles") {
+      closeKind("titles");
+      syncDialogs(api);
+      restoreFocusAfterClose();
+      return true;
+    }
+
+    /* Report sheet + share/PDF */
+    if (act === "share-report") {
+      state.reportOpen = true;
+      syncDialogs(api);
+      return true;
+    }
+    if (act === "close-report") {
+      closeKind("report");
+      syncDialogs(api);
+      restoreFocusAfterClose();
+      return true;
+    }
+    if (act === "report-pdf") {
+      exportBattleReport(ctx, api, "pdf");
+      return true;
+    }
+    if (act === "report-share") {
+      exportBattleReport(ctx, api, "share");
+      return true;
+    }
+
+    /* Door switching */
+    if (act === "door") {
+      var d = b.getAttribute("data-v") === "wanted" ? "wanted" : "armoury";
+      state.navAnim = d === "wanted" ? "x-pos" : "x-neg";
+      state.door = d;
+      state.screen = d;
+      haptic("selection");
+      api.render();
+      return true;
+    }
+
+    /* Armoury search clear without replacing input */
     if (act === "clear-search") {
       state.search = "";
-      api.render();
-      var si = api.root && api.root.querySelector("#bcSearch");
-      if (si) si.focus();
+      var sIn = (api.root && api.root.querySelector("#bcSearch")) || (doc && doc.getElementById && doc.getElementById("bcSearch"));
+      var sClr = (api.root && api.root.querySelector("#bcSearchClr")) || (doc && doc.getElementById && doc.getElementById("bcSearchClr"));
+      var sRes = (api.root && api.root.querySelector("#bcArmouryResults")) || (doc && doc.getElementById && doc.getElementById("bcArmouryResults"));
+      if (sIn) sIn.value = "";
+      if (sClr) sClr.hidden = true;
+      if (sRes) sRes.innerHTML = renderArmouryResults(ctx);
+      else api.render();
+      if (sIn) sIn.focus();
       return true;
     }
 
     if (act === "open-drug") {
       var agent = b.getAttribute("data-agent");
+      closeAllDialogs();
+      state.explainTarget = null;
       if (agent && api.openDrug) api.openDrug(agent);
       return true;
     }
 
     if (act === "open-org") {
       var oid = b.getAttribute("data-org");
+      closeKind("explain");
+      syncDialogs(api);
       if (oid) {
         if (api.openOrgId) api.openOrgId(oid);
         else if (api.openOrg) api.openOrg(Engine().getTargetInfo(oid).label || oid);
@@ -1175,22 +2674,35 @@
     if (act === "toggle-cart") {
       var drugId = b.getAttribute("data-drug");
       var idx = state.cart.indexOf(drugId);
+      state.undoBanner = null;
+      state.hazardsExpanded = false;
       if (idx !== -1) {
         state.cart.splice(idx, 1);
         saveCart();
+        state.cartBump = true;
+        state.addedDrugId = null;
         haptic("light");
       } else {
         if (state.cart.length >= 4) {
           api.toast && api.toast("Cart holds up to 4 drugs (most infections need 1-2)");
           return true;
         }
+        var artEl = b.querySelector && b.querySelector(".bc-drug-art");
+        if (artEl && artEl.getBoundingClientRect) {
+          state.pendingFlip = {
+            drugId: drugId,
+            rect: artEl.getBoundingClientRect(),
+            html: artEl.innerHTML
+          };
+        }
         state.cart.push(drugId);
         saveCart();
-        state.lastFlyDrug = drugId;
+        state.cartBump = true;
+        state.addedDrugId = drugId;
         haptic("light");
         playSound("tick");
         if (state.cart.length === 4 && api.toast) {
-          api.toast("Most infections need 1-2 drugs");
+          api.toast("Most infections need only 1-2 drugs");
         }
       }
       api.render();
@@ -1199,26 +2711,112 @@
 
     if (act === "remove-cart") {
       var rId = b.getAttribute("data-drug");
+      state.undoBanner = null;
+      state.hazardsExpanded = false;
       state.cart = state.cart.filter(function (x) { return x !== rId; });
       saveCart();
       haptic("light");
-      if (!state.cart.length && state.screen === "battle") state.screen = "armoury";
+      if (!state.cart.length && state.screen === "battle") {
+        state.screen = "armoury";
+        state.navAnim = "x-neg";
+      }
       api.render();
       return true;
     }
 
     if (act === "clear-cart") {
+      state.undoBanner = null;
+      state.hazardsExpanded = false;
       state.cart = [];
       saveCart();
-      if (state.screen === "battle") state.screen = "armoury";
+      if (state.screen === "battle") {
+        state.screen = "armoury";
+        state.navAnim = "x-neg";
+      }
       haptic("light");
       api.render();
+      return true;
+    }
+
+    if (act === "toggle-hazards") {
+      state.hazardsExpanded = !state.hazardsExpanded;
+      haptic("selection");
+      api.render();
+      return true;
+    }
+
+    if (act === "remove-hazard-extras") {
+      var keepId = b.getAttribute("data-keep") || "";
+      var remRaw = b.getAttribute("data-remove") || "";
+      var remList = remRaw ? remRaw.split(",").filter(Boolean) : [];
+      if (!remList.length) return true;
+      var prevCart = state.cart.slice();
+      var keptMeta = Safety().getMeta(keepId);
+      var keptName = keptMeta ? keptMeta.short : keepId;
+      var remNames = remList.map(function (id) {
+        var rm = Safety().getMeta(id);
+        return rm ? rm.short : id;
+      });
+      var remNamesTxt = remNames.length > 1
+        ? remNames.slice(0, -1).join(", ") + " and " + remNames[remNames.length - 1]
+        : remNames[0];
+      var doRemove = function () {
+        state.cart = state.cart.filter(function (x) { return remList.indexOf(x) === -1; });
+        state.hazardsExpanded = false;
+        saveCart();
+        api.render();
+      };
+      var doRestore = function () {
+        state.cart = prevCart.slice();
+        state.undoBanner = null;
+        saveCart();
+        api.render();
+      };
+      haptic("light");
+      playSound("tick");
+      var usedSmdUndo = false;
+      try {
+        if (root.SMD_undo && typeof root.SMD_undo.run === "function") {
+          usedSmdUndo = root.SMD_undo.run({
+            message: "Removed " + remNamesTxt,
+            detail: "Kept " + keptName,
+            perform: doRemove,
+            restore: doRestore
+          });
+        }
+      } catch (eUndo) { usedSmdUndo = false; }
+      if (!usedSmdUndo) {
+        state.undoBanner = {
+          message: "Removed " + remNamesTxt + " (kept " + keptName + ")",
+          prevCart: prevCart
+        };
+        doRemove();
+        if (api && api.toast) api.toast("Removed " + remNamesTxt + " (kept " + keptName + ")");
+        setTimeout(function () {
+          if (state.undoBanner && state.undoBanner.prevCart === prevCart) {
+            state.undoBanner = null;
+            if (_lastApi) _lastApi.render();
+          }
+        }, 6000);
+      }
+      return true;
+    }
+
+    if (act === "undo-extras") {
+      if (state.undoBanner && state.undoBanner.prevCart) {
+        state.cart = state.undoBanner.prevCart.slice();
+        state.undoBanner = null;
+        saveCart();
+        haptic("success");
+        api.render();
+      }
       return true;
     }
 
     if (act === "open-battle") {
       if (!state.cart.length) return true;
       state.screen = "battle";
+      state.navAnim = "x-pos";
       state.animPending = true;
       state.animPlayedKey = null;
       var battleRes = Engine().battle(state.cart, null, extend(ctx, { skipFinishThem: true }));
@@ -1235,17 +2833,30 @@
 
     if (act === "skip-anim") {
       state.animPending = false;
+      if (countRaf) { try { root.cancelAnimationFrame(countRaf); } catch (e0) {} countRaf = null; }
       var arena = api.root && api.root.querySelector(".bc-arena");
       if (arena) {
         arena.classList.remove("bc-anim-play");
         arena.classList.add("bc-anim-done");
+        var numEl = arena.querySelector(".bc-hero-num");
+        if (numEl) numEl.textContent = numEl.getAttribute("data-target-num") || numEl.textContent;
       }
+      return true;
+    }
+
+    if (act === "toggle-lane") {
+      var lk = b.getAttribute("data-lane-key");
+      var defOpen = b.getAttribute("data-default-open") === "1";
+      var cur = state.laneOpen.hasOwnProperty(lk) ? !!state.laneOpen[lk] : defOpen;
+      state.laneOpen[lk] = !cur;
+      api.render();
       return true;
     }
 
     if (act === "back-armoury") {
       state.door = "armoury";
       state.screen = "armoury";
+      state.navAnim = "x-neg";
       api.render();
       return true;
     }
@@ -1253,6 +2864,7 @@
     if (act === "back-wanted") {
       state.door = "wanted";
       state.screen = "wanted";
+      state.navAnim = "x-neg";
       api.render();
       return true;
     }
@@ -1260,6 +2872,7 @@
     if (act === "back-army") {
       state.door = "wanted";
       state.screen = "army";
+      state.navAnim = "x-neg";
       api.render();
       return true;
     }
@@ -1275,6 +2888,8 @@
       var mode = b.getAttribute("data-mode");
       var addId = b.getAttribute("data-add");
       var remId = b.getAttribute("data-rem");
+      state.undoBanner = null;
+      state.hazardsExpanded = false;
       if (mode === "swap" && remId) {
         state.cart = state.cart.map(function (x) { return x === remId ? addId : x; });
       } else if (addId && state.cart.indexOf(addId) === -1) {
@@ -1296,13 +2911,9 @@
       saveWanted();
       state.door = "wanted";
       state.screen = "wanted";
+      state.navAnim = "x-pos";
       haptic("selection");
       api.render();
-      return true;
-    }
-
-    if (act === "share-report") {
-      shareBattleReport(ctx, api);
       return true;
     }
 
@@ -1315,6 +2926,7 @@
         state.wanted.push({ id: wOrg, must: true });
       }
       saveWanted();
+      state.cartBump = true;
       haptic("light");
       api.render();
       return true;
@@ -1362,13 +2974,15 @@
       state.showAllPairs = false;
       state.showTriples = false;
       state.screen = "army";
+      state.navAnim = "x-pos";
+      state.armyAnimPending = true;
       haptic("medium");
       api.render();
       return true;
     }
 
-    if (act === "show-all-singles") { state.showAllSingles = true; api.render(); return true; }
-    if (act === "show-all-pairs") { state.showAllPairs = true; api.render(); return true; }
+    if (act === "show-all-singles") { state["showAllSingles_" + (b.getAttribute("data-sec") || "e")] = true; state.showAllSingles = true; api.render(); return true; }
+    if (act === "show-all-pairs") { state["showAllPairs_" + (b.getAttribute("data-sec") || "e")] = true; state.showAllPairs = true; api.render(); return true; }
     if (act === "show-triples") { state.showTriples = true; api.render(); return true; }
 
     if (act === "preview-army") {
@@ -1376,6 +2990,7 @@
       if (!pDrugs.length) return true;
       state.previewDrugs = pDrugs;
       state.screen = "preview";
+      state.navAnim = "x-pos";
       state.animPending = true;
       state.animPlayedKey = null;
       api.render();
@@ -1396,6 +3011,7 @@
       if (act === "preview-add-cart") {
         state.door = "armoury";
         state.screen = "battle";
+        state.navAnim = "x-pos";
       }
       api.render();
       return true;
@@ -1405,17 +3021,14 @@
       state.explainTarget = b.getAttribute("data-target");
       var dp = b.getAttribute("data-drugs") || "";
       state.explainDrugs = dp ? dp.split(",").filter(Boolean) : state.cart.slice();
-      api.render();
-      var closeBtn = api.root && api.root.querySelector(".bc-sheet-close");
-      if (closeBtn) closeBtn.focus();
+      syncDialogs(api);
       return true;
     }
 
     if (act === "close-explain") {
-      if (b.classList.contains("bc-sheet-backdrop") && target !== b) return true;
-      state.explainTarget = null;
-      state.explainDrugs = null;
-      api.render();
+      closeKind("explain");
+      syncDialogs(api);
+      restoreFocusAfterClose();
       return true;
     }
 
@@ -1441,284 +3054,555 @@
 
   function input(e, api) {
     var id = e.target && e.target.id;
+    var doc = root.document;
+    var ctx = currentCtx();
     if (id === "bcSearch") {
       state.search = e.target.value || "";
-      var pos = e.target.selectionStart;
-      api.render();
-      var el = api.root && api.root.querySelector("#bcSearch");
-      if (el) {
-        el.focus();
-        try { el.setSelectionRange(pos, pos); } catch (x) {}
-      }
+      var clr = (api && api.root && api.root.querySelector("#bcSearchClr")) || (doc && doc.getElementById && doc.getElementById("bcSearchClr"));
+      if (clr) clr.hidden = !state.search.trim();
+      var resEl = (api && api.root && api.root.querySelector("#bcArmouryResults")) || (doc && doc.getElementById && doc.getElementById("bcArmouryResults"));
+      if (resEl) resEl.innerHTML = renderArmouryResults(ctx);
+      return true;
+    }
+    if (id === "bcScopeSearch") {
+      state.scopeSearch = e.target.value || "";
+      var clr2 = doc && doc.getElementById && doc.getElementById("bcScopeSearchClr");
+      if (clr2) clr2.hidden = !state.scopeSearch.trim();
+      var listEl = doc && doc.getElementById && doc.getElementById("bcScopeList");
+      if (listEl) listEl.innerHTML = renderScopeListInner(ctx);
       return true;
     }
     return false;
   }
 
-  /* ------------------------------------------------------------------ Scoped CSS (.bc-*) --- */
+  /* ------------------------------------------------------------------ Scoped CSS (.bc-* & Top-Layer .bc-dlg) --- */
   var css = [
     "@media (max-width:420px){html #abgOverlay.abg-pro.abg:not(#_) .abg-tabs:has([data-tab='compass']){gap:14px;padding:0 16px}html #abgOverlay.abg-pro.abg:not(#_) .abg-tabs:has([data-tab='compass']) .abg-tab{font-size:14px}}",
-    ".bc{display:flex;flex-direction:column;gap:12px;padding-bottom:84px;min-width:0;max-width:100%;font-family:var(--f)}",
-    ".bc *{box-sizing:border-box}",
-    ".bc button:focus-visible,.bc select:focus-visible,.bc input:focus-visible,[data-bc]:focus-visible{outline:2px solid var(--tl);outline-offset:2px}",
-    ".bc-top-controls{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}",
-    ".bc-seg{display:flex;background:var(--track);padding:3px;border-radius:9px;gap:3px}",
+    ".bc,.bc-dlg{--bc-ease:cubic-bezier(0.23,1,0.32,1);--bc-spring:cubic-bezier(0.22,1,0.36,1);--bc-spring-snappy:cubic-bezier(0.22,1,0.36,1);--bg:#F7FAFC;--panel:#FFFFFF;--ink:#071318;--ink2:#0D1D23;--mut:#56687D;--line:#D8E1EA;--tl:#0E6E63;--tls:#E3F1EE;--track:#E9EEF3;--f:var(--sans,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif);--green:#1C7A4A;--green-bg:#E7F5EC;--green-line:#AEDCC1;--yellow:#92620A;--yellow-bg:#FDF2DE;--yellow-line:#F0D49B;--red:#AB1C2C;--red-bg:#FBE7E9;--red-line:#EFA9B1;font-family:var(--f);-webkit-tap-highlight-color:transparent}",
+    "body.dark .bc,body.dark .bc-dlg{--bg:#071318;--panel:#0D1D23;--ink:#F4F8F9;--ink2:#D4E1E5;--mut:#93A8B0;--line:#1F353D;--tl:#42CDB5;--tls:#113137;--track:#142830;--green:#4DD68C;--green-bg:#0A2218;--green-line:#1A4A30;--yellow:#F0C060;--yellow-bg:#1E1800;--yellow-line:#3A2E00;--red:#F4877D;--red-bg:#2C1619;--red-line:#5A232B;color-scheme:dark}",
+    "@supports (transition-timing-function:linear(0,1)){.bc,.bc-dlg{--bc-spring:linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1.004 83.8%,1);--bc-spring-snappy:linear(0,0.012,0.048 2.2%,0.188 4.8%,0.779 11.9%,0.985 15.8%,1.069 19.3%,1.091 22.1%,1.079 25.8%,1.018 33.4%,0.992 39.6%,0.99 45%,1.001 60%,1)}}",
+    ".bc{display:flex;flex-direction:column;gap:12px;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));min-width:0;max-width:100%;position:relative}",
+    ".bc *,.bc-dlg *{box-sizing:border-box}",
+    ".bc button,.bc [role='button'],.bc-dlg button,.bc-dlg [role='button']{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}",
+    ".bc button:focus-visible,.bc select:focus-visible,.bc input:focus-visible,[data-bc]:focus-visible,.bc-dlg button:focus-visible,.bc-dlg input:focus-visible,.bc-intro-track:focus-visible{outline:2px solid var(--tl);outline-offset:2px}",
+    ".bc-main-shell{display:flex;flex-direction:column;gap:12px}",
+    ".bc-stage{display:flex;flex-direction:column;gap:12px}",
+    ".bc-stage.bc-enter-x-pos{animation:bcSlidePos 240ms var(--bc-ease) both}",
+    ".bc-stage.bc-enter-x-neg{animation:bcSlideNeg 240ms var(--bc-ease) both}",
+    "@keyframes bcSlidePos{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}",
+    "@keyframes bcSlideNeg{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}",
+
+    /* 3D Character Art & Floor Shadow (no boxes) */
+    ".bc-art3d{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none}",
+    ".bc-art-img{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:1}",
+    ".bc-art-fb{display:inline-flex;align-items:center;justify-content:center;width:100%;height:100%;position:relative;z-index:1}",
+    ".bc-art-fb[hidden]{display:none!important}",
+    ".bc-floor-shadow{position:absolute;left:16%;right:16%;bottom:3%;height:15%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(7,19,24,0.22) 0%,rgba(7,19,24,0) 72%);pointer-events:none;z-index:0}",
+    "body.dark .bc-floor-shadow{background:radial-gradient(ellipse at center,rgba(0,0,0,0.48) 0%,rgba(0,0,0,0) 72%)}",
+    ".bc-breathe .bc-art-img{animation:bcBreathe 2.8s ease-in-out calc(var(--b-phase,0) * -0.45s) 3}",
+    "@keyframes bcBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}",
+    ".bc-shield-wall{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:flex-end;padding:2px;pointer-events:none}",
+    ".bc-shield-wall svg{width:28px;height:28px;color:var(--tl);background:var(--panel);border-radius:50%;padding:3px;border:1.5px solid var(--tl)}",
+    ".bc-art-fog-img{opacity:0.58;filter:blur(1.6px) saturate(0.7)}",
+    ".bc-fog-veil{position:absolute;inset:8%;z-index:2;border-radius:50%;background:rgba(244,248,249,0.34);pointer-events:none}",
+    "body.dark .bc-fog-veil{background:rgba(7,19,24,0.42)}",
+
+    /* Top-Layer <dialog> Modals & Sheets (use inset + auto sizing so html zoom:0.95 still fills 100%) */
+    "dialog.bc-dlg{border:0;padding:0;background:var(--panel);color:var(--ink);overscroll-behavior:contain}",
+    "dialog.bc-dlg::backdrop{background:rgba(7,19,24,0.58);overflow:hidden;overscroll-behavior:contain}",
+    "dialog.bc-dlg:not([open]){display:none}",
+    "dialog.bc-dlg.bc-dlg-fallback{position:fixed;z-index:2100}",
+    "dialog.bc-dlg-sheet{position:fixed;inset:auto 0 0 0;margin:0;width:auto;max-width:none;max-height:88%;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 32px rgba(7,19,24,0.22);animation:bcSheetUp 240ms var(--bc-spring-snappy) both}",
+    "dialog.bc-dlg-sheet[open]{display:flex;flex-direction:column}",
+    "@media (min-width:820px){dialog.bc-dlg-sheet{inset:0;margin:auto;border-radius:16px;width:min(600px,92%);max-width:600px;max-height:min(88dvh,760px)}}",
+    "@keyframes bcSheetUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}",
+    ".bc-sheet-chrome{flex:0 0 auto;position:sticky;top:0;z-index:3;background:var(--panel);padding:8px 18px 0;border-bottom:1px solid var(--line)}",
+    ".bc-sheet-grab-hit{padding:2px 0 8px;display:flex;justify-content:center;touch-action:none;cursor:grab}",
+    ".bc-sheet-grab{width:38px;height:4px;border-radius:2px;background:var(--line)}",
+    ".bc-sheet-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;touch-action:none}",
+    ".bc-sheet-bug{flex:none;display:flex;align-items:center;justify-content:center}",
+    ".bc-sheet-titles{flex:1;min-width:0}",
+    ".bc-sheet-title{margin:0;font:700 17px/1.2 var(--f);color:var(--ink)}",
+    ".bc-sheet-sub{font:500 12.5px/1.35 var(--f);color:var(--mut);margin-top:2px}",
+    ".bc-sheet-close{width:44px;height:44px;border:0;border-radius:10px;background:var(--track);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}",
+    ".bc-sheet-close svg{width:16px;height:16px}",
+    ".bc-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}",
+    ".bc-sheet-sec h4{margin:0 0 8px;font:600 13px var(--f);color:var(--mut)}",
+    ".bc-sheet-sec ul{margin:0;padding-left:18px;font:500 13.5px/1.5 var(--f);color:var(--ink)}",
+    ".bc-pd-list{list-style:none!important;padding-left:0!important;display:flex;flex-direction:column;gap:8px}",
+    ".bc-pd-list li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}",
+    ".bc-pd-row{display:flex;align-items:center;justify-content:space-between;gap:8px}",
+    ".bc-pd-why{font:500 13px/1.4 var(--f);color:var(--ink2);margin-top:4px}",
+    ".bc-pd-loc{font:500 12px var(--f);color:var(--mut);margin-top:3px;font-variant-numeric:tabular-nums}",
+    ".bc-sheet-acts{display:flex;gap:8px;padding-top:4px}.bc-sheet-acts button{flex:1}",
+
+    /* Full-Screen Top-Layer Intro Modal (fits 100dvh at 375x667, 390x844, 820x1180 with zero scroll) */
+    "dialog.bc-dlg-full{position:fixed;inset:0;margin:0;width:auto;max-width:none;height:auto;max-height:none;border-radius:0;background:var(--bg);overflow:hidden}",
+    "dialog.bc-dlg-full[open]{display:flex;flex-direction:column}",
+    ".bc-intro{width:100%;max-width:560px;height:100%;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 18px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}",
+    ".bc-intro-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}",
+    ".bc-intro-step{font:600 13px var(--f);color:var(--mut);font-variant-numeric:tabular-nums}",
+    ".bc-intro-skip{min-height:44px;min-width:56px}",
+    ".bc-intro-track{flex:1 1 auto;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-y;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}",
+    ".bc-intro-track::-webkit-scrollbar{display:none}",
+    ".bc-intro-slide{flex:0 0 100%;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 6px;gap:clamp(10px,2.4dvh,22px);overflow:hidden}",
+    ".bc-intro-scene{width:100%;max-width:340px;height:clamp(146px,31dvh,240px);display:flex;align-items:center;justify-content:center;gap:14px;position:relative}",
+    ".bc-iscene-cart{flex-direction:column;gap:8px}",
+    ".bc-iscene-pair{display:flex;align-items:flex-end;justify-content:center;gap:4px}",
+    ".bc-iscene-pair .bc-art3d{width:clamp(108px,21dvh,172px)!important;height:clamp(108px,21dvh,172px)!important}",
+    ".bc-iscene-battle .bc-art3d{width:clamp(100px,19dvh,156px)!important;height:clamp(100px,19dvh,156px)!important}",
+    ".bc-iscene-wanted .bc-iscene-posters .bc-art3d{width:clamp(54px,11dvh,86px)!important;height:clamp(54px,11dvh,86px)!important}",
+    ".bc-iscene-wanted .bc-iscene-king .bc-art3d{width:clamp(112px,22dvh,176px)!important;height:clamp(112px,22dvh,176px)!important}",
+    ".bc-iscene-tray{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--tl);color:var(--ink);font:600 12.5px var(--f)}",
+    ".bc-iscene-tray svg{width:15px;height:15px;color:var(--tl)}",
+    ".bc-iscene-b1,.bc-iscene-b2{display:flex;flex-direction:column;align-items:center;gap:6px}",
+    ".bc-iscene-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;font:600 12px var(--f)}",
+    ".bc-iscene-tag svg{width:12px;height:12px}",
+    ".bc-iscene-tag.exp{background:var(--green-bg);color:var(--green)}",
+    ".bc-iscene-bubble{background:var(--panel);border:1px solid var(--red-line);border-radius:8px;padding:4px 9px;font:600 11.5px var(--f);color:var(--ink)}",
+    ".bc-iscene-wanted{justify-content:space-evenly}",
+    ".bc-iscene-posters{display:flex;flex-direction:column;gap:4px;padding:4px}",
+    ".bc-iscene-arrow{transform:rotate(-90deg);color:var(--tl);display:flex}.bc-iscene-arrow svg{width:20px;height:20px}",
+    ".bc-iscene-king{display:flex;flex-direction:column;align-items:center;gap:6px}",
+    ".bc-intro-copy{display:flex;flex-direction:column;align-items:center;gap:6px}",
+    ".bc-intro-slide.on .bc-intro-copy{animation:bcTextUp 300ms var(--bc-ease) both}",
+    "@keyframes bcTextUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}",
+    ".bc-intro-h{margin:0;font:700 clamp(19px,3.1dvh,25px)/1.2 var(--f);color:var(--ink);letter-spacing:-0.015em}",
+    ".bc-intro-p{margin:0;font:500 clamp(13.5px,2.1dvh,15.5px)/1.45 var(--f);color:var(--mut);max-width:34ch}",
+    ".bc-intro-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px}",
+    ".bc-intro-dots{display:flex;align-items:center;gap:4px}",
+    ".bc-intro-dot{min-width:30px;min-height:44px;padding:0 4px;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
+    ".bc-intro-dot span{display:block;width:20px;height:8px;border-radius:999px;background:var(--line);border:1px solid var(--mut);clip-path:inset(0 6px 0 6px round 999px);transition:clip-path 220ms var(--bc-ease),background 180ms var(--bc-ease)}",
+    ".bc-intro-dot.on span{background:var(--tl);border-color:var(--tl);clip-path:inset(0 0 0 0 round 999px)}",
+    ".bc-intro-next{min-width:116px}",
+
+    /* Top Bar & Single-Row Settings Bar (375-390px safe) */
+    ".bc-top-bar{display:flex;flex-direction:column;gap:8px}",
+    ".bc-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px}",
+    ".bc-top-row-doors{padding:2px 2px 0}",
+    ".bc-brand-sub{font:500 13px var(--f);color:var(--mut)}",
+    ".bc-how-link{min-height:44px;padding:6px 0;border:0;background:none;color:var(--tl);font:600 13px var(--f);cursor:pointer;white-space:nowrap;flex:none;text-decoration:underline;text-underline-offset:3px}",
+    ".bc-seg{flex:1;display:flex;background:var(--track);padding:3px;border-radius:10px;gap:3px}",
     ".bc-seg-sm{flex:none;width:auto}",
-    ".bc-seg-btn{flex:1;min-height:40px;padding:8px 12px;border:0;border-radius:7px;background:transparent;color:var(--ink2);font:600 13.5px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s ease-out,color .15s ease-out,transform 120ms ease-out}",
+    ".bc-seg-btn{flex:1;min-height:40px;padding:6px 10px;border:0;border-radius:7px;background:transparent;color:var(--ink2);font:600 13.5px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .16s var(--bc-ease),color .16s var(--bc-ease),transform 120ms var(--bc-ease)}",
     ".bc-seg-btn:active{transform:scale(0.97)}",
-    ".bc-seg-btn.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}",
+    ".bc-seg-btn.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(7,19,24,0.12)}",
     ".bc-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--tl);color:#fff;font:700 11px var(--f);font-variant-numeric:tabular-nums}",
-    "body.dark .bc-cnt{color:#101820}",
-    ".bc-ctx-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}",
-    "@media (max-width:440px){.bc-ctx-row{grid-template-columns:1fr}}",
-    ".bc-field{display:flex;flex-direction:column;gap:4px;min-width:0}",
-    ".bc-field-lbl{font:600 12px var(--f);color:var(--mut)}",
-    ".bc-sel{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 13.5px var(--f)}",
-    ".bc-local-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px solid var(--line)}",
-    ".bc-switch{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:4px 0;border:0;background:none;color:var(--ink);font:600 13px var(--f);cursor:pointer;text-align:left}",
-    ".bc-switch-track{position:relative;width:40px;height:24px;border-radius:999px;background:var(--track);border:1px solid var(--line);transition:background .18s ease-out;flex:none}",
-    ".bc-switch-thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--panel);border:1px solid var(--line);transition:transform .18s cubic-bezier(.23,1,.32,1)}",
+    "body.dark .bc-cnt{color:#071318}",
+    ".bc-settings-row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0;max-width:100%}",
+    ".bc-set-chip{flex:1 1 0;min-width:0;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:500 12.5px/1.25 var(--f);display:inline-flex;align-items:center;justify-content:space-between;gap:4px;cursor:pointer;text-align:left;overflow:hidden;transition:border-color 150ms var(--bc-ease),transform 120ms var(--bc-ease)}",
+    ".bc-set-chip:active{transform:scale(0.98)}",
+    ".bc-set-chip.on{border-color:var(--tl);background:var(--tls)}",
+    ".bc-set-k{color:var(--mut);flex:none}",
+    ".bc-set-chip b{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0}",
+    ".bc-set-chev{display:inline-flex;color:var(--mut);flex:none}.bc-set-chev svg{width:14px;height:14px}",
+    ".bc-set-icon{flex:0 0 44px;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform 120ms var(--bc-ease)}",
+    ".bc-set-icon:active{transform:scale(0.96)}.bc-set-icon svg{width:17px;height:17px}",
+
+    /* Door Choice Screen */
+    ".bc-doors{display:flex;flex-direction:column;gap:14px;padding-top:4px}",
+    ".bc-doors-head{display:flex;flex-direction:column;gap:4px;padding:0 2px}",
+    ".bc-doors-q{margin:0;font:700 22px/1.2 var(--f);color:var(--ink)}",
+    ".bc-doors-sub{margin:0;font:500 13.5px/1.4 var(--f);color:var(--mut)}",
+    ".bc-door-grid{display:grid;grid-template-columns:1fr;gap:12px}",
+    "@media (min-width:640px){.bc-door-grid{grid-template-columns:1fr 1fr}}",
+    ".bc-door-card{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;min-height:112px;transition:border-color 180ms var(--bc-ease),transform 130ms var(--bc-ease)}",
+    ".bc-door-card:active{transform:scale(0.985)}",
+    "@media (hover:hover) and (pointer:fine){.bc-door-card:hover,.bc-drug-card:hover,.bc-poster:hover{border-color:var(--tl)}}",
+    ".bc-door-art{flex:none;display:flex;align-items:center;justify-content:center}",
+    ".bc-door-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}",
+    ".bc-door-top{display:flex;align-items:center;justify-content:space-between;gap:8px}",
+    ".bc-door-kicker{font:600 12px var(--f);color:var(--tl)}",
+    ".bc-door-pill{padding:2px 8px;border-radius:999px;background:var(--tls);color:var(--tl);font:600 11.5px var(--f);font-variant-numeric:tabular-nums}",
+    ".bc-door-title{font:700 17px/1.25 var(--f);color:var(--ink)}",
+    ".bc-door-desc{font:500 13px/1.4 var(--f);color:var(--mut)}",
+
+    /* Settings Sheet Controls */
+    ".bc-site-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}",
+    ".bc-site-opt{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 12.5px/1.25 var(--f);display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;text-align:left}",
+    ".bc-site-opt.on{border-color:var(--tl);background:var(--tls);color:var(--ink)}",
+    ".bc-site-hr{padding:2px 6px;border-radius:4px;background:var(--yellow-bg);color:var(--yellow);font:600 10.5px var(--f);flex:none}",
+    ".bc-switch-row{width:100%;display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}",
+    ".bc-switch-track{position:relative;width:42px;height:24px;border-radius:999px;background:var(--track);border:1px solid var(--line);transition:background .18s var(--bc-ease);flex:none;margin-top:2px}",
+    ".bc-switch-thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--panel);border:1px solid var(--line);transition:transform .2s var(--bc-spring-snappy)}",
     ".bc-switch.on .bc-switch-track{background:var(--tl);border-color:var(--tl)}",
-    ".bc-switch.on .bc-switch-thumb{transform:translateX(16px)}",
+    ".bc-switch.on .bc-switch-thumb{transform:translateX(18px)}",
     ".bc-switch:disabled{opacity:.5;cursor:not-allowed}",
-    ".bc-data-chip{font:500 12px/1.35 var(--f);color:var(--mut)}",
-    /* Search */
+    ".bc-switch-copy{display:flex;flex-direction:column;gap:2px}",
+    ".bc-switch-txt{font:600 13.5px var(--f);color:var(--ink)}",
+    ".bc-switch-sub{font:500 12px/1.4 var(--f);color:var(--mut)}",
+    ".bc-scope-search{margin-bottom:8px}",
+    ".bc-scope-list{max-height:240px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px;display:flex;flex-direction:column;gap:8px}",
+    ".bc-scope-grp-h{font:600 11.5px var(--f);color:var(--mut);padding:4px 8px 2px}",
+    ".bc-scope-item{width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:500 13px/1.3 var(--f);display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left}",
+    ".bc-scope-item.on{background:var(--tls);color:var(--ink);font-weight:600}",
+    ".bc-scope-item svg{width:15px;height:15px;color:var(--tl);flex:none}",
+    ".bc-scope-empty{padding:16px;text-align:center;font:500 13px var(--f);color:var(--mut)}",
+
+    /* Search (16px prevents iOS zoom) */
     ".bc-search-wrap{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px;min-height:44px}",
     ".bc-search-wrap:focus-within{border-color:var(--tl)}",
     ".bc-search-ic{display:flex;color:var(--mut)}.bc-search-ic svg{width:16px;height:16px}",
-    ".bc-search-in{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:500 14px var(--f);padding:8px 0;outline:none}",
-    ".bc-search-in::placeholder{color:var(--mut)}",
+    ".bc-search-in{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:500 16px/1.3 var(--f);padding:7px 0;outline:none}",
+    ".bc-search-in::-webkit-search-cancel-button{display:none;-webkit-appearance:none}",
+    ".bc-search-in::placeholder{color:var(--mut);font-size:14px}",
     ".bc-search-clr{border:0;background:var(--track);color:var(--ink);width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
+    ".bc-search-clr[hidden]{display:none}",
     ".bc-search-clr svg{width:14px;height:14px}",
-    /* Class headers & drug cards */
-    ".bc-cls-head{font:600 12.5px var(--f);color:var(--mut);margin:14px 2px 6px}",
+
+    /* Armoury legend & cards */
+    ".bc-spec-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 2px 2px;font:500 12px/1.4 var(--f);color:var(--mut)}",
+    ".bc-leg-item{display:inline-flex;align-items:center;gap:5px;color:var(--ink2);font-weight:600}",
+    ".bc-leg-dot{width:8px;height:8px;border-radius:50%;display:inline-block}",
+    ".bc-leg-dot.exp{background:var(--green)}.bc-leg-dot.var{background:var(--yellow)}",
+    ".bc-sec-head{margin:22px 2px 6px}.bc-sec-title{font:700 17px/1.3 var(--f,inherit);color:var(--ink)}.bc-sec-sub{font:500 13px/1.4 var(--f,inherit);color:var(--mut,var(--slate-soft))}.bc-clash{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel)}.bc-clash summary{cursor:pointer;font:600 13.5px/1.4 var(--f,inherit);color:var(--ink);min-height:32px;display:flex;align-items:center;list-style:none}.bc-clash summary::-webkit-details-marker{display:none}.bc-clash summary::after{content:'';margin-left:auto;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .2s}.bc-clash[open] summary::after{transform:rotate(-135deg)}.bc-clash ul{margin:6px 0 2px;padding-left:18px;font:500 13px/1.45 var(--f,inherit);color:var(--ink2,var(--slate))}.bc-clash li{margin:4px 0}.bc-cls-head{font:600 13px var(--f);color:var(--mut);margin:14px 0 6px}",
     ".bc-drug-grid{display:grid;grid-template-columns:1fr;gap:8px}",
-    ".bc-drug-card{display:flex;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .15s ease-out,transform 140ms ease-out}",
+    ".bc-drug-card{display:flex;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color 150ms var(--bc-ease),background 150ms var(--bc-ease)}",
     ".bc-drug-card.in{border-color:var(--tl);background:var(--tls)}",
-    ".bc-drug-card.bc-card-pop{animation:bcPop 260ms cubic-bezier(.23,1,.32,1)}",
-    "@keyframes bcPop{0%{transform:scale(0.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}",
-    ".bc-drug-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 8px 10px 10px;border:0;background:none;text-align:left;cursor:pointer;min-height:60px;color:var(--ink)}",
+    ".bc-drug-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 6px 10px 10px;border:0;background:none;text-align:left;cursor:pointer;min-height:80px;color:var(--ink);transition:transform 120ms var(--bc-ease)}",
     ".bc-drug-main:active{transform:scale(0.985)}",
-    ".bc-drug-art{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}",
+    ".bc-drug-art{flex:none;display:flex;align-items:center;justify-content:center}",
     ".bc-drug-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}",
     ".bc-drug-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}",
-    ".bc-drug-name{font:600 14.5px/1.25 var(--f);color:var(--ink)}",
-    ".bc-drug-sub{font:500 11.5px/1.25 var(--f);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".bc-drug-name{font:700 15px/1.25 var(--f);color:var(--ink)}",
+    ".bc-drug-sub{font:500 12px/1.25 var(--f);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".bc-aw{display:inline-block;padding:1px 6px;border-radius:4px;font:700 10.5px/1.35 var(--f)}",
-    ".bc-aw-A{background:var(--green-bg,#e7f5ec);color:var(--green,#1c7a4a)}",
-    ".bc-aw-W{background:var(--yellow-bg,#fdf2de);color:var(--yellow,#92620a)}",
-    ".bc-aw-R{background:var(--red-bg,#fbe7e9);color:var(--red,#ab1c2c)}",
-    ".bc-dots{display:flex;flex-wrap:wrap;gap:2.5px;margin-top:2px}",
-    ".bc-dot{width:5px;height:5px;border-radius:50%;display:inline-block}",
-    ".bc-dot.d-on{background:var(--green,#1c7a4a)}.bc-dot.d-var{background:var(--yellow,#92620a)}.bc-dot.d-site{background:var(--tl)}.bc-dot.d-no{background:var(--track)}",
-    ".bc-drug-act{flex:none;font:600 12.5px var(--f);color:var(--tl);display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px}",
-    ".bc-drug-act svg{width:13px;height:13px}",
-    ".bc-info-btn{flex:none;width:44px;min-height:44px;border:0;border-left:1px solid var(--line);background:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
-    ".bc-info-btn:active{background:var(--track);color:var(--ink)}.bc-info-btn svg{width:17px;height:17px}",
-    /* Sticky cart pill */
-    ".bc-cart-dock{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:12;margin-top:8px}",
-    ".bc-cart-pill{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(15,23,42,.12)}",
-    ".bc-cart-pill.empty{justify-content:center;min-height:48px;color:var(--mut);font:500 13.5px var(--f)}",
-    ".bc-cart-pill.ready{border-color:var(--tl)}",
-    ".bc-cart-ic{display:flex;color:var(--mut)}.bc-cart-ic svg{width:16px;height:16px}",
-    ".bc-cart-left{display:flex;align-items:center;gap:8px;min-width:0}",
-    ".bc-cart-avs{display:flex;align-items:center}",
-    ".bc-cart-av{width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;margin-left:-6px;overflow:hidden}",
-    ".bc-cart-av:first-child{margin-left:0}.bc-cart-av svg{width:24px;height:24px}",
-    ".bc-cart-txt{display:flex;flex-direction:column;min-width:0;font-variant-numeric:tabular-nums}",
-    ".bc-cart-txt b{font:600 13.5px/1.2 var(--f);color:var(--ink)}",
-    ".bc-cart-txt span{font:500 12px/1.25 var(--f);color:var(--mut)}",
-    ".bc-cart-btns{display:flex;align-items:center;gap:6px;flex:none}",
+    ".bc-aw-A{background:var(--green-bg);color:var(--green)}",
+    ".bc-aw-W{background:var(--yellow-bg);color:var(--yellow)}",
+    ".bc-aw-R{background:var(--red-bg);color:var(--red)}",
+    ".bc-spec-row{display:flex;flex-direction:column;gap:4px;margin-top:2px}",
+    ".bc-spec-txt{font:600 12px/1.25 var(--f);color:var(--ink2);font-variant-numeric:tabular-nums}",
+    ".bc-spec-bar{display:flex;height:4px;width:100%;max-width:140px;border-radius:999px;background:var(--track);overflow:hidden}",
+    ".bc-sb-exp{background:var(--green);display:block;height:100%}",
+    ".bc-sb-var{background:var(--yellow);display:block;height:100%}",
+    ".bc-sb-site{background:var(--tl);display:block;height:100%}",
+    ".bc-drug-toggle{flex:none;min-height:36px;padding:6px 10px;border-radius:9px;border:1px solid var(--tl);background:var(--panel);color:var(--tl);font:600 12.5px var(--f);display:inline-flex;align-items:center;gap:4px;transition:background 150ms var(--bc-ease),color 150ms var(--bc-ease)}",
+    ".bc-drug-toggle.on{background:var(--tl);color:#fff}",
+    "body.dark .bc-drug-toggle.on{color:#071318}",
+    ".bc-drug-toggle svg{width:13px;height:13px}",
+    ".bc-details-link{flex:none;min-width:56px;min-height:44px;padding:0 10px;border:0;border-left:1px solid var(--line);background:none;color:var(--tl);font:600 12.5px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}",
+    ".bc-details-link:active{background:var(--track)}",
+
+    /* FLIP Clone */
+    ".bc-flip-clone{position:fixed;z-index:2200;pointer-events:none;display:flex;align-items:center;justify-content:center;will-change:transform,opacity}",
+
+    /* Safe-area aware bottom bar */
+    ".bc-cart-dock{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:8px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}",
+    ".bc-cart-bar{max-width:840px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--tl);border-radius:14px;padding:8px 10px}",
+    ".bc-cart-bar.bc-cart-bump{animation:bcBump 260ms var(--bc-spring-snappy)}",
+    ".bc-cart-av.bc-av-bump{animation:bcAvBump 280ms var(--bc-spring-snappy)}",
+    "@keyframes bcBump{0%{transform:scale(0.97)}50%{transform:scale(1.02)}100%{transform:scale(1)}}",
+    "@keyframes bcAvBump{0%{transform:scale(0.84)}55%{transform:scale(1.16)}100%{transform:scale(1)}}",
+    ".bc-cart-left{display:flex;align-items:center;gap:9px;min-width:0}",
+    ".bc-cart-avs{display:flex;align-items:center;flex:none}",
+    ".bc-cart-av{width:34px;height:34px;border-radius:50%;background:var(--bg);border:2px solid var(--panel);display:inline-flex;align-items:center;justify-content:center;margin-left:-8px;overflow:hidden}",
+    ".bc-cart-av:first-child{margin-left:0}",
+    ".bc-cart-txt{min-width:0;font-variant-numeric:tabular-nums}",
+    ".bc-cart-txt b{display:block;font:600 13.5px/1.25 var(--f);color:var(--ink)}",
+    ".bc-cart-btns{display:flex;align-items:center;gap:4px;flex:none}",
+
     /* Shared buttons */
-    ".bc-btn,.bc-btn-pri,.bc-btn-ghost{min-height:44px;padding:8px 14px;border-radius:8px;font:600 13.5px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform 120ms ease-out}",
+    ".bc-btn,.bc-btn-pri,.bc-btn-ghost{min-height:47px;padding:8px 14px;border-radius:10px;font:600 13.5px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform 120ms var(--bc-ease)}",
     ".bc-btn:active,.bc-btn-pri:active,.bc-btn-ghost:active{transform:scale(0.97)}",
     ".bc-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink)}",
     ".bc-btn-pri{border:1px solid var(--tl);background:var(--tl);color:#fff}",
-    "body.dark .bc-btn-pri{color:#101820}",
+    "body.dark .bc-btn-pri{color:#071318}",
     ".bc-btn-ghost{border:0;background:none;color:var(--mut);padding:8px 10px}",
-    ".bc-btn-sm{min-height:40px;padding:6px 11px;font-size:12.5px}",
+    ".bc-btn-sm{min-height:47px;padding:6px 12px;font-size:13px}",
     ".bc-btn svg,.bc-btn-pri svg{width:14px;height:14px}",
-    ".bc-link-btn{min-height:44px;border:0;background:none;color:var(--tl);font:600 14px var(--f);padding:6px 4px;cursor:pointer}",
-    /* Battle */
-    ".bc-subbar{display:flex;align-items:center;justify-content:space-between;gap:8px}",
+    ".bc-link-btn{min-height:47px;border:0;background:none;color:var(--tl);font:600 14px var(--f);padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:4px}",
+    ".bc-view-toggle{min-height:47px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink2);font:600 13px var(--f);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;flex:none;transition:border-color 150ms var(--bc-ease),background 150ms var(--bc-ease),transform 120ms var(--bc-ease)}",
+    ".bc-view-toggle:active{transform:scale(0.97);background:var(--track)}",
+    ".bc-view-toggle svg{width:15px;height:15px;color:var(--tl);flex:none}",
+
+    /* Battle & Hero Card */
+    ".bc-battle{display:flex;flex-direction:column;gap:12px}",
+    ".bc-subbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:47px}",
     ".bc-pane-title{font:600 15px var(--f);color:var(--ink)}",
-    ".bc-warriors-strip{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}",
-    ".bc-warriors-list{display:flex;flex-wrap:wrap;gap:6px}",
-    ".bc-wchip{display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}",
-    ".bc-wchip-info{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 8px;min-height:40px;color:var(--ink);font:600 13px var(--f);cursor:pointer}",
-    ".bc-wchip-info svg{width:28px;height:28px}",
-    ".bc-wchip-rm{width:36px;min-height:40px;border:0;border-left:1px solid var(--line);background:none;color:var(--mut);font:700 16px var(--f);cursor:pointer}",
-    ".bc-battle-acts{display:flex;flex-wrap:wrap;gap:8px}",
-    ".bc-banner{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font:500 13px/1.45 var(--f);color:var(--ink)}",
-    ".bc-banner-ic{flex:none;display:flex;margin-top:2px}.bc-banner-ic svg{width:16px;height:16px}",
-    ".bc-banner-danger{background:var(--red-bg,#fbe7e9);border-color:var(--red-line,#efa9b1)}.bc-banner-danger .bc-banner-ic{color:var(--red,#ab1c2c)}",
-    ".bc-banner-warn{background:var(--yellow-bg,#fdf2de);border-color:var(--yellow-line,#f0d49b)}.bc-banner-warn .bc-banner-ic{color:var(--yellow,#92620a)}",
-    ".bc-banner-ok,.bc-banner-syn{background:var(--green-bg,#e7f5ec);border-color:var(--green-line,#aedcc1)}.bc-banner-ok .bc-banner-ic,.bc-banner-syn .bc-banner-ic{color:var(--green,#1c7a4a)}",
-    ".bc-arena{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}",
-    ".bc-arena-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
-    ".bc-arena-warriors{display:flex;align-items:center;gap:6px}",
-    ".bc-arena-w svg{width:40px;height:40px}",
-    ".bc-arena-vs{font:700 12px var(--f);color:var(--mut)}",
+    ".bc-warriors-strip{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}",
+    ".bc-cart-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}",
+    ".bc-cart-row{display:flex;align-items:center;gap:6px;min-height:58px;padding:5px 4px 5px 12px}",
+    ".bc-cart-row + .bc-cart-row{border-top:1px solid var(--line)}",
+    ".bc-cart-row-btn{flex:1;min-width:0;min-height:47px;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;color:var(--ink);text-align:left;cursor:pointer}",
+    ".bc-cart-row-art{flex:none;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}",
+    ".bc-cart-row-name{font:600 14.5px/1.25 var(--f);color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".bc-cart-row-rm{flex:none;width:47px;height:47px;border:0;border-radius:10px;background:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms var(--bc-ease),transform 120ms var(--bc-ease)}",
+    ".bc-cart-row-rm:active{background:var(--track);transform:scale(0.94)}",
+    ".bc-cart-row-rm svg{width:14px;height:14px}",
+    ".bc-battle-acts{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-top:1px solid var(--line)}",
+    ".bc-battle-acts.is-preview{justify-content:flex-start}",
+    ".bc-battle-acts.is-preview .bc-btn-pri{flex:1}",
+    ".bc-act-clear{padding-right:4px}",
+    ".bc-banner{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font:500 13px/1.45 var(--f);color:var(--ink)}",
+    ".bc-banner-ic{flex:none;display:flex;margin-top:1px}.bc-banner-ic svg{width:17px;height:17px}",
+    ".bc-banner-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}",
+    ".bc-banner-title{font:700 14px/1.3 var(--f);color:var(--ink)}",
+    ".bc-banner-body{font:500 13px/1.4 var(--f);color:var(--ink2)}",
+    ".bc-banner-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}",
+    ".bc-banner-act{min-height:47px;padding:0 12px;border-radius:9px;border:1px solid var(--red-line);background:var(--panel);color:var(--red);font:600 13px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform 120ms var(--bc-ease),background 140ms var(--bc-ease)}",
+    ".bc-banner-act:active{transform:scale(0.97);background:var(--track)}",
+    ".bc-banner-more{width:100%;min-height:47px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);font:600 13px var(--f);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 140ms var(--bc-ease),transform 120ms var(--bc-ease)}",
+    ".bc-banner-more:active{transform:scale(0.98);background:var(--track)}",
+    ".bc-undo-toast{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font:500 13px/1.35 var(--f)}",
+    ".bc-undo-txt{flex:1;min-width:0}",
+    ".bc-undo-btn{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--tl);font:700 13.5px var(--f);cursor:pointer}",
+    "body.dark .bc-undo-toast{background:var(--panel);color:var(--ink);border:1px solid var(--line)}",
+    ".bc-banner-danger{background:var(--red-bg);border-color:var(--red-line)}.bc-banner-danger .bc-banner-ic{color:var(--red)}",
+    ".bc-banner-warn{background:var(--yellow-bg);border-color:var(--yellow-line)}.bc-banner-warn .bc-banner-ic{color:var(--yellow)}",
+    ".bc-banner-ok,.bc-banner-syn{background:var(--green-bg);border-color:var(--green-line)}.bc-banner-ok .bc-banner-ic,.bc-banner-syn .bc-banner-ic{color:var(--green)}",
+
+    ".bc-hero-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;cursor:pointer}",
+    ".bc-hero-top{display:flex;flex-direction:column;align-items:flex-start;gap:10px}",
+    ".bc-arena-warriors{display:flex;align-items:center;flex:none;max-width:100%}",
+    ".bc-arena-warriors.pair{gap:8px}",
+    ".bc-arena-warriors.overlap .bc-arena-w + .bc-arena-w{margin-left:-16px}",
+    ".bc-arena-w{display:inline-flex}",
+    ".bc-hero-score{width:100%;min-width:0;display:flex;flex-direction:column;gap:4px}",
+    ".bc-hero-headline{font:700 clamp(19px,5.2vw,22px)/1.2 var(--f);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}",
+    ".bc-hero-sentence{margin:0;font:500 13.5px/1.45 var(--f);color:var(--ink2)}",
+    ".bc-meter{height:10px;width:100%;border-radius:999px;background:var(--track);overflow:hidden}",
+    ".bc-meter-fill{display:flex;width:100%;height:100%;gap:2px;transform-origin:left center}",
+    ".bc-m-seg{display:block;height:100%}",
+    ".bc-m-seg.exp{background:var(--green)}.bc-m-seg.var{background:var(--yellow)}.bc-m-seg.site{background:var(--tl)}.bc-m-seg.no{background:var(--red)}.bc-m-seg.unk{background:var(--mut)}",
     ".bc-arena-counts{display:flex;flex-wrap:wrap;gap:6px;font-variant-numeric:tabular-nums}",
-    ".bc-stat-pill{padding:4px 8px;border-radius:6px;font:600 12px var(--f)}",
-    ".bc-stat-pill.exp{background:var(--green-bg,#e7f5ec);color:var(--green,#1c7a4a)}",
-    ".bc-stat-pill.var{background:var(--yellow-bg,#fdf2de);color:var(--yellow,#92620a)}",
+    ".bc-stat-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:7px;font:600 12px var(--f)}",
+    ".bc-stat-pill svg{width:12px;height:12px}",
+    ".bc-stat-pill.exp{background:var(--green-bg);color:var(--green)}",
+    ".bc-stat-pill.var{background:var(--yellow-bg);color:var(--yellow)}",
     ".bc-stat-pill.site{background:var(--tls);color:var(--tl)}",
-    ".bc-stat-pill.no{background:var(--red-bg,#fbe7e9);color:var(--red,#ab1c2c)}",
-    ".bc-skip-hint{font:500 11.5px var(--f);color:var(--mut);margin-top:6px;text-align:right}",
-    ".bc-arena.bc-anim-play .bc-arena-w{animation:bcCharge 520ms cubic-bezier(.23,1,.32,1) both;animation-delay:var(--stagger,0ms)}",
-    "@keyframes bcCharge{0%{opacity:0;transform:translateX(-18px) scale(0.95)}65%{opacity:1;transform:translateX(8px)}100%{opacity:1;transform:none}}",
+    ".bc-stat-pill.no{background:var(--red-bg);color:var(--red)}",
+    ".bc-stat-pill.unk{background:var(--track);color:var(--mut)}",
+    ".bc-skip-hint{font:500 12px var(--f);color:var(--mut);text-align:right}",
+    ".bc-arena.bc-anim-done .bc-skip-hint{display:none}",
+
+    /* Battle Choreography (<= 1.7s, transform/opacity/filter only, <=30 animated nodes) */
+    ".bc-arena.bc-anim-play .bc-arena-w{animation:bcStride 420ms var(--bc-spring-snappy) both;animation-delay:var(--stagger,0ms);will-change:transform,opacity}",
+    ".bc-arena.bc-anim-play .bc-hero-card::after{content:'';position:absolute;inset:0;background:var(--tls);opacity:0;pointer-events:none;animation:bcStrikeSweep 460ms var(--bc-ease) 160ms 1;will-change:transform,opacity}",
+    ".bc-arena.bc-anim-play .bc-meter-fill{animation:bcMeterFill 620ms var(--bc-ease) 220ms both;will-change:transform}",
+    "@keyframes bcStride{0%{opacity:0;transform:translateX(-26px) scale(0.94)}65%{opacity:1;transform:translateX(6px) scale(1.02)}100%{opacity:1;transform:none}}",
+    "@keyframes bcStrikeSweep{0%{opacity:0;transform:translateX(-100%)}35%{opacity:0.42}100%{opacity:0;transform:translateX(100%)}}",
+    "@keyframes bcMeterFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}",
+    ".bc-anim-play ~ .bc-lane .bc-bug-card.bc-cap-anim{animation:bcBugEnter 280ms var(--bc-ease) both;animation-delay:calc(var(--stagger,0ms) + 200ms);will-change:transform,opacity}",
+    ".bc-anim-play ~ .bc-lane .bc-bug-card.bc-cap-anim.bc-st-exp .bc-art-img{animation:bcBugTipOver 480ms var(--bc-ease) calc(var(--stagger,0ms) + 340ms) both;will-change:transform,filter}",
+    ".bc-arena.bc-anim-done ~ .bc-lane .bc-bug-card.bc-st-exp .bc-art-img{transform:rotate(80deg) translateY(5px);filter:grayscale(1)}",
+    ".bc-anim-play ~ .bc-lane .bc-bug-card.bc-cap-anim.bc-survivor .bc-art-img{animation:bcSmugHopTwice 720ms var(--bc-spring) calc(var(--stagger,0ms) + 460ms) 1 both;will-change:transform}",
+    ".bc-anim-play ~ .bc-lane .bc-bug-card.bc-cap-anim.bc-survivor .bc-taunt{transform-origin:-8px 10px;animation:bcBubblePop 320ms var(--bc-spring-snappy) calc(var(--stagger,0ms) + 600ms) both;will-change:transform,opacity}",
+    ".bc-anim-play ~ .bc-lane .bc-bug-card.bc-cap-anim.bc-st-var .bc-art-img{animation:bcMaybeWobble 600ms ease-in-out calc(var(--stagger,0ms) + 380ms) both;will-change:transform}",
+    "@keyframes bcBugEnter{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}",
+    "@keyframes bcBugTipOver{0%{transform:rotate(0deg) translateY(0);filter:grayscale(0)}100%{transform:rotate(80deg) translateY(5px);filter:grayscale(1)}}",
+    "@keyframes bcSmugHopTwice{0%{transform:translateY(0)}22%{transform:translateY(-9px) scale(1.04)}45%{transform:translateY(0)}68%{transform:translateY(-7px) scale(1.03)}100%{transform:translateY(0)}}",
+    "@keyframes bcMaybeWobble{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}",
+    "@keyframes bcBubblePop{0%{opacity:0;transform:scale(0.84)}70%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}",
+
     /* Lanes */
-    ".bc-lane{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}",
-    ".bc-lane-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}",
-    ".bc-lane-ttl{display:flex;align-items:center;gap:7px;font:600 14.5px var(--f);color:var(--ink)}",
-    ".bc-lane-dot{width:8px;height:8px;border-radius:50%;flex:none}",
-    ".bc-lane-dot.exp{background:var(--green,#1c7a4a)}.bc-lane-dot.var{background:var(--yellow,#92620a)}.bc-lane-dot.site{background:var(--tl)}.bc-lane-dot.no{background:var(--red,#ab1c2c)}.bc-lane-dot.unk{background:var(--mut)}",
-    ".bc-lane-cnt{font:600 12.5px var(--f);color:var(--mut);font-variant-numeric:tabular-nums}",
-    ".bc-lane-sub{font:500 12px var(--f);color:var(--mut)}",
+    ".bc-lane{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 14px 12px}",
+    ".bc-lane.collapsed{padding-bottom:6px}",
+    ".bc-lane-toggle{width:100%;min-height:44px;padding:6px 0;border:0;background:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left}",
+    ".bc-lane-ttl{display:flex;align-items:center;gap:8px;font:600 14.5px var(--f);color:var(--ink)}",
+    ".bc-lane-dot{width:9px;height:9px;border-radius:50%;flex:none}",
+    ".bc-lane-dot.exp{background:var(--green)}.bc-lane-dot.var{background:var(--yellow)}.bc-lane-dot.site{background:var(--tl)}.bc-lane-dot.no{background:var(--red)}.bc-lane-dot.unk{background:var(--mut)}",
+    ".bc-lane-cnt{padding:1px 7px;border-radius:999px;background:var(--track);font:600 12px var(--f);color:var(--ink2);font-variant-numeric:tabular-nums}",
+    ".bc-lane-chev{display:inline-flex;color:var(--mut);transition:transform 200ms var(--bc-ease)}",
+    ".bc-lane-chev svg{width:16px;height:16px}",
+    ".bc-lane.open .bc-lane-chev{transform:rotate(180deg)}",
     ".bc-bug-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}",
-    ".bc-bug-card{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}",
-    ".bc-bug-card.bc-st-no{border-color:var(--red-line,#efa9b1);background:var(--red-bg,#fbe7e9)}",
-    ".bc-bug-card.bc-st-var{border-color:var(--yellow-line,#f0d49b)}",
-    ".bc-anim-play ~ .bc-lane .bc-bug-card{animation:bcBugEnter 360ms cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--stagger,0ms) + 260ms)}",
-    ".bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-bug-art{animation:bcSmugBounce 700ms cubic-bezier(.23,1,.32,1) 600ms 1 both}",
-    "@keyframes bcBugEnter{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}",
-    "@keyframes bcSmugBounce{0%{transform:translateY(0)}40%{transform:translateY(-6px) scale(1.04)}75%{transform:translateY(1px)}100%{transform:translateY(0)}}",
-    ".bc-bug-art{flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center}",
-    ".bc-bug-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}",
+    ".bc-bug-card{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}",
+    ".bc-bug-card.bc-st-no{border-color:var(--red-line);background:var(--red-bg)}",
+    ".bc-bug-card.bc-st-var{border-color:var(--yellow-line)}",
+    ".bc-bug-art{flex:none;display:flex;align-items:center;justify-content:center}",
+    ".bc-bug-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}",
     ".bc-bug-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px}",
-    ".bc-bug-name{font:600 14px/1.25 var(--f);color:var(--ink)}",
+    ".bc-bug-name{font:700 14.5px/1.25 var(--f);color:var(--ink)}",
     ".bc-q-badge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 11px var(--f)}",
     ".bc-state-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:6px;font:600 11.5px var(--f)}",
     ".bc-state-chip svg{width:12px;height:12px}",
-    ".bc-state-chip.exp{background:var(--green-bg,#e7f5ec);color:var(--green,#1c7a4a)}",
-    ".bc-state-chip.var{background:var(--yellow-bg,#fdf2de);color:var(--yellow,#92620a)}",
+    ".bc-state-chip.exp{background:var(--green-bg);color:var(--green)}",
+    ".bc-state-chip.var{background:var(--yellow-bg);color:var(--yellow)}",
     ".bc-state-chip.site{background:var(--tls);color:var(--tl)}",
-    ".bc-state-chip.no{background:var(--panel);border:1px solid var(--red-line,#efa9b1);color:var(--red,#ab1c2c)}",
+    ".bc-state-chip.no{background:var(--panel);border:1px solid var(--red-line);color:var(--red)}",
     ".bc-state-chip.unk{background:var(--track);color:var(--mut)}",
-    ".bc-taunt{display:inline-block;align-self:flex-start;background:var(--panel);border:1px solid var(--red-line,#efa9b1);border-radius:8px;padding:4px 9px;font:600 12.5px/1.35 var(--f);color:var(--ink);margin-top:2px}",
+    ".bc-taunt{position:relative;display:inline-block;align-self:flex-start;background:var(--panel);border:1px solid var(--red-line);border-radius:9px;padding:5px 10px;font:600 12.5px/1.35 var(--f);color:var(--ink);margin-top:2px;margin-left:5px}",
+    ".bc-taunt::before{content:'';position:absolute;left:-6px;top:9px;width:9px;height:9px;background:var(--panel);border-left:1px solid var(--red-line);border-bottom:1px solid var(--red-line);transform:rotate(45deg)}",
     ".bc-bug-reason{font:500 12.5px/1.4 var(--f);color:var(--ink2)}",
     ".bc-local-meta{font:500 11.5px/1.35 var(--f);color:var(--mut);font-variant-numeric:tabular-nums}",
-    ".bc-why-btn{flex:none;min-width:48px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--tl);font:600 12.5px var(--f);cursor:pointer}",
+    ".bc-why-btn{flex:none;min-width:52px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--tl);font:600 12.5px var(--f);cursor:pointer}",
     ".bc-why-btn:active{background:var(--track)}",
+
     /* Finish them & handoff */
-    ".bc-finish-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}",
-    ".bc-finish-h{font:600 14px var(--f);color:var(--ink)}",
+    ".bc-finish-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}",
+    ".bc-finish-h{font:700 14.5px var(--f);color:var(--ink)}",
     ".bc-finish-list{display:flex;flex-direction:column;gap:6px}",
-    ".bc-finish-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 13px/1.35 var(--f);text-align:left;cursor:pointer}",
+    ".bc-finish-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:600 13px/1.35 var(--f);text-align:left;cursor:pointer}",
     ".bc-finish-btn:active{background:var(--tls);border-color:var(--tl)}",
     ".bc-finish-go{color:var(--tl);flex:none}",
     ".bc-handoff-row{display:flex}.bc-handoff-btn{width:100%}",
+
     /* Table view */
     ".bc-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid var(--line);border-radius:12px}",
     ".bc-tbl{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font:500 12.5px var(--f);font-variant-numeric:tabular-nums}",
     ".bc-tbl th,.bc-tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}",
     ".bc-tbl th{font:600 12px var(--f);color:var(--mut);background:var(--panel)}",
-    ".bc-tbl-org{position:sticky;left:0;background:var(--panel);z-index:2;border-right:1px solid var(--line);min-width:128px;max-width:164px}",
-    ".bc-tbl-org-btn{border:0;background:none;color:var(--ink);font:600 12.5px/1.3 var(--f);padding:6px 2px;min-height:36px;text-align:left;cursor:pointer}",
-    ".bc-tbl-cell{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 8px;border:0;border-radius:6px;font:600 12px var(--f);cursor:pointer;white-space:nowrap}",
+    ".bc-tbl-org{position:sticky;left:0;background:var(--panel);z-index:2;border-right:1px solid var(--line);min-width:128px;max-width:176px}",
+    ".bc-tbl-org-btn{border:0;background:none;color:var(--ink);font:600 12.5px/1.3 var(--f);padding:6px 2px;min-height:44px;text-align:left;cursor:pointer}",
+    ".bc-tbl-cell{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 8px;border:0;border-radius:6px;font:600 12px var(--f);cursor:pointer;white-space:nowrap}",
     ".bc-tbl-cell svg{width:12px;height:12px}",
-    ".bc-tbl-cell.exp{background:var(--green-bg,#e7f5ec);color:var(--green,#1c7a4a)}",
-    ".bc-tbl-cell.var{background:var(--yellow-bg,#fdf2de);color:var(--yellow,#92620a)}",
+    ".bc-tbl-cell.exp{background:var(--green-bg);color:var(--green)}",
+    ".bc-tbl-cell.var{background:var(--yellow-bg);color:var(--yellow)}",
     ".bc-tbl-cell.site{background:var(--tls);color:var(--tl)}",
-    ".bc-tbl-cell.no{background:var(--red-bg,#fbe7e9);color:var(--red,#ab1c2c)}",
+    ".bc-tbl-cell.no{background:var(--red-bg);color:var(--red)}",
     ".bc-tbl-cell.unk{background:var(--track);color:var(--mut)}",
     ".bc-tbl-loc{white-space:nowrap;color:var(--mut)}",
+
     /* Most Wanted */
     ".bc-wanted-hint{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 13px/1.45 var(--f);color:var(--mut)}",
     ".bc-refine-card{background:var(--panel);border:1px solid var(--tl);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:4px}",
     ".bc-refine-q{font:600 13.5px var(--f);color:var(--ink)}",
     ".bc-refine-chips{display:flex;flex-wrap:wrap;gap:6px}",
-    ".bc-chip{min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 12.5px var(--f);cursor:pointer}",
+    ".bc-chip{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:600 12.5px var(--f);cursor:pointer}",
     ".bc-chip.on{background:var(--tl);border-color:var(--tl);color:#fff}",
-    "body.dark .bc-chip.on{color:#101820}",
+    "body.dark .bc-chip.on{color:#071318}",
     ".bc-refine-note{font:500 12px/1.4 var(--f);color:var(--mut)}",
     ".bc-poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}",
     "@media (min-width:540px){.bc-poster-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}",
-    ".bc-poster{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .15s ease-out}",
+    ".bc-poster{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s var(--bc-ease)}",
     ".bc-poster.on{border-color:var(--tl);background:var(--tls)}",
-    ".bc-poster-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 8px 6px;border:0;background:none;color:var(--ink);cursor:pointer;min-height:84px}",
+    ".bc-poster-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 8px 8px;border:0;background:none;color:var(--ink);cursor:pointer;min-height:118px;transition:transform 120ms var(--bc-ease)}",
     ".bc-poster-main:active{transform:scale(0.97)}",
-    ".bc-poster-art{width:48px;height:48px;display:flex;align-items:center;justify-content:center}",
+    ".bc-poster-art{display:flex;align-items:center;justify-content:center}",
     ".bc-poster-name{font:600 13px/1.25 var(--f);text-align:center;color:var(--ink)}",
-    ".bc-poster-foot{display:flex;justify-content:center;border-top:1px solid var(--line);min-height:38px}",
-    ".bc-must-btn{flex:1;min-height:38px;border:0;background:none;font:600 12px var(--f);cursor:pointer;padding:4px 8px}",
-    ".bc-must-btn.must{color:var(--red,#ab1c2c)}",
+    ".bc-poster-foot{display:flex;justify-content:center;border-top:1px solid var(--line);min-height:44px}",
+    ".bc-must-btn{flex:1;min-height:44px;border:0;background:none;font:600 12.5px var(--f);cursor:pointer;padding:4px 8px}",
+    ".bc-must-btn.must{color:var(--red)}",
     ".bc-must-btn.nice{color:var(--mut)}",
-    ".bc-poster-info{flex:1;min-height:38px;border:0;background:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
-    ".bc-poster-info svg{width:15px;height:15px}",
-    /* Army cards */
+    ".bc-poster-details{flex:1;min-height:44px;border:0;background:none;color:var(--tl);font:600 12.5px var(--f);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
+
+    /* Army cards + Title link + Ladder Sheet */
     ".bc-army{display:flex;flex-direction:column;gap:10px}",
     ".bc-army-count{font:600 12.5px var(--f);color:var(--mut);font-variant-numeric:tabular-nums}",
     ".bc-target-strip{display:flex;flex-wrap:wrap;gap:6px}",
     ".bc-tchip{padding:4px 9px;border-radius:6px;font:600 12px var(--f);background:var(--panel);border:1px solid var(--line);color:var(--ink)}",
-    ".bc-tchip.must{border-color:var(--red-line,#efa9b1);color:var(--red,#ab1c2c);background:var(--red-bg,#fbe7e9)}",
+    ".bc-tchip.must{border-color:var(--red-line);color:var(--red);background:var(--red-bg)}",
+    ".bc-titles-link-row{display:flex;align-items:center}",
+    ".bc-titles-link{min-height:44px;padding:6px 0;border:0;background:none;color:var(--tl);font:600 13px var(--f);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px}",
+    ".bc-titles-link svg{width:15px;height:15px}",
     ".bc-army-list{display:flex;flex-direction:column;gap:10px}",
-    ".bc-wcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}",
-    ".bc-wcard.wise{border-color:var(--green,#1c7a4a)}",
-    ".bc-wcard-top{display:flex;align-items:flex-start;gap:10px;cursor:pointer}",
-    ".bc-wcard-art{flex:none;display:flex;align-items:center}.bc-wcard-art svg{width:46px;height:46px}",
-    ".bc-wcard-art.squad svg{width:36px;height:36px}",
-    ".bc-wcard-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}",
+    ".bc-wcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}",
+    ".bc-wcard.wise{border-color:var(--green)}",
+    ".bc-wcard.hero{padding:16px;border-width:2px}",
+    ".bc-army.bc-army-anim .bc-wcard{animation:bcBugEnter 280ms var(--bc-ease) both;animation-delay:var(--stagger,0ms)}",
+    ".bc-army.bc-army-anim .bc-wcard.hero .bc-crown{transform-origin:center bottom;animation:bcCrownSettle 420ms var(--bc-spring-snappy) 100ms both}",
+    "@keyframes bcCrownSettle{0%{opacity:0;transform:translateY(-8px) scale(0.92)}65%{opacity:1;transform:translateY(2px) scale(1.04)}100%{opacity:1;transform:none}}",
+    ".bc-wcard-top{display:flex;flex-direction:column;gap:8px;cursor:pointer}",
+    ".bc-wcard-head{display:flex;align-items:center;gap:12px}",
+    ".bc-wcard-art{flex:none;display:flex;align-items:center;justify-content:center}",
+    ".bc-wcard-art.squad .bc-art3d + .bc-art3d{margin-left:-14px}",
+    ".bc-wcard-main{width:100%;min-width:0;display:flex;flex-direction:column;gap:6px}",
     ".bc-wcard-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}",
-    ".bc-badge-wise{padding:2px 7px;border-radius:5px;background:var(--green-bg,#e7f5ec);color:var(--green,#1c7a4a);font:700 11px var(--f)}",
-    ".bc-badge-guard{padding:2px 7px;border-radius:5px;background:var(--yellow-bg,#fdf2de);color:var(--yellow,#92620a);font:700 11px var(--f)}",
+    ".bc-badge-wise{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:5px;background:var(--green-bg);color:var(--green);font:700 11.5px var(--f)}",
+    ".bc-badge-wise svg{width:12px;height:12px}",
+    ".bc-badge-medal{padding:2px 8px;border-radius:5px;background:var(--track);color:var(--ink2);font:600 11.5px var(--f);font-variant-numeric:tabular-nums}",
+    ".bc-badge-medal.full{background:var(--tls);color:var(--tl)}",
+    ".bc-badge-guard{padding:2px 8px;border-radius:5px;background:var(--yellow-bg);color:var(--yellow);font:700 11.5px var(--f)}",
     ".bc-badge-sq{padding:2px 7px;border-radius:5px;font:600 11px var(--f);background:var(--track);color:var(--ink2)}",
     ".bc-badge-sq.synergistic{background:var(--tls);color:var(--tl)}",
-    ".bc-wcard-title{font:700 15.5px/1.25 var(--f);color:var(--ink)}",
+    ".bc-wcard-title{font:700 16px/1.25 var(--f);color:var(--ink)}",
+    ".bc-wcard.hero .bc-wcard-title{font-size:18px}",
+    ".bc-wcard-why{font:500 13px/1.4 var(--f);color:var(--ink2)}",
+    ".bc-guard-note{font:500 12px/1.35 var(--f);color:var(--yellow);background:var(--yellow-bg);padding:4px 8px;border-radius:6px;align-self:flex-start}",
     ".bc-wcard-chips{display:flex;flex-wrap:wrap;gap:5px}",
     ".bc-ochip{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:6px;font:500 11.5px var(--f);font-variant-numeric:tabular-nums}",
     ".bc-ochip svg{width:11px;height:11px}",
-    ".bc-ochip.exp{background:var(--green-bg,#e7f5ec);color:var(--green,#1c7a4a)}",
-    ".bc-ochip.var{background:var(--yellow-bg,#fdf2de);color:var(--yellow,#92620a)}",
+    ".bc-ochip.exp{background:var(--green-bg);color:var(--green)}",
+    ".bc-ochip.var{background:var(--yellow-bg);color:var(--yellow)}",
     ".bc-ochip.site{background:var(--tls);color:var(--tl)}",
-    ".bc-ochip.no{background:var(--red-bg,#fbe7e9);color:var(--red,#ab1c2c)}",
+    ".bc-ochip.no{background:var(--red-bg);color:var(--red)}",
     ".bc-ochip.unk{background:var(--track);color:var(--mut)}",
-    ".bc-wcard-why{font:500 12.5px/1.4 var(--f);color:var(--ink2)}",
-    ".bc-wcard-warn{display:flex;align-items:center;gap:5px;font:600 12px/1.35 var(--f);color:var(--red,#ab1c2c)}",
-    ".bc-wcard-warn svg{width:13px;height:13px;flex:none}",
+    ".bc-wcard-warn{display:flex;align-items:flex-start;gap:6px;padding:8px 10px;border-radius:8px;background:var(--yellow-bg);border:1px solid var(--yellow-line);font:500 12px/1.4 var(--f);color:var(--ink2)}",
+    ".bc-wcard-warn b{color:var(--ink);font-weight:700}",
+    ".bc-wcard-warn svg{width:14px;height:14px;flex:none;margin-top:1px;color:var(--yellow)}",
     ".bc-wcard-foot{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px}",
     ".bc-wcard-foot button{flex:1}",
     ".bc-show-more{width:100%}",
-    /* Empty + safety footer */
-    ".bc-empty{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 16px;text-align:center;color:var(--mut);display:flex;flex-direction:column;gap:8px;align-items:center}",
+
+    ".bc-ladder-note{margin:0;font:500 13px/1.45 var(--f);color:var(--mut)}",
+    ".bc-ladder-list{display:flex;flex-direction:column;gap:8px}",
+    ".bc-ladder-row{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}",
+    ".bc-ladder-arts{display:flex;align-items:center;flex:none}",
+    ".bc-ladder-arts .bc-art3d + .bc-art3d{margin-left:-12px}",
+    ".bc-ladder-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+    ".bc-ladder-name{font:700 14.5px/1.25 var(--f);color:var(--ink)}",
+    ".bc-ladder-desc{font:500 12.5px/1.4 var(--f);color:var(--ink2)}",
+
+    /* Report Preview Card (inside sheet, always crisp light editorial card) */
+    ".bc-report-preview-body .bcr-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#ffffff;color:#071318}",
+    ".bcr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:2px solid #0D1D23}",
+    ".bcr-brand{display:flex;align-items:center;gap:10px}",
+    ".bcr-logo{width:36px;height:36px;border-radius:8px;object-fit:contain;flex:none}",
+    ".bcr-wordmark{font-size:11.5px;font-weight:700;color:#0E6E63}",
+    ".bcr-title{font-size:16px;font-weight:800;color:#071318;line-height:1.15}",
+    ".bcr-date{font-size:12px;font-weight:600;color:#475569;font-variant-numeric:tabular-nums;white-space:nowrap}",
+    ".bcr-ctx{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#0D1D23;background:#F4F8F9;border:1px solid #D8E1EA;border-radius:8px;padding:7px 10px;margin-top:10px}",
+    ".bcr-cart{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}",
+    ".bcr-drug{display:flex;align-items:center;gap:8px;border:1px solid #D8E1EA;border-radius:10px;padding:6px 8px;background:#ffffff}",
+    ".bcr-drug-art{flex:none;display:flex;align-items:center;justify-content:center}",
+    ".bcr-drug-meta{min-width:0;display:flex;flex-direction:column;gap:3px}",
+    ".bcr-drug-name{font-size:12.5px;font-weight:700;color:#071318;line-height:1.2}",
+    ".bcr-aw{display:inline-block;align-self:flex-start;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:700}",
+    ".bcr-aw-A{background:#E7F5EC;color:#1C7A4A}.bcr-aw-W{background:#FDF2DE;color:#92620A}.bcr-aw-R{background:#FBE7E9;color:#AB1C2C}",
+    ".bcr-warn{margin-top:8px;padding:7px 10px;border-radius:8px;background:#FBE7E9;border:1px solid #EFA9B1;color:#7C1522;font-size:12px}",
+    ".bcr-warn-amber{background:#FDF2DE;border-color:#F0D49B;color:#784F08}",
+    ".bcr-hero{margin-top:10px;padding:12px;border-radius:12px;background:#071318;color:#ffffff}",
+    ".bcr-hero-num{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}",
+    ".bcr-meter{display:flex;height:8px;border-radius:999px;background:#1A2F36;overflow:hidden;gap:2px;margin:8px 0 6px}",
+    ".bcr-m{display:block;height:100%}.bcr-m.exp{background:#42CDB5}.bcr-m.var{background:#EAB308}.bcr-m.site{background:#38BDF8}.bcr-m.no{background:#EF4444}.bcr-m.unk{background:#64748B}",
+    ".bcr-hero-sub{font-size:12.5px;color:#D8E4E8;line-height:1.35}",
+    ".bcr-cols{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}",
+    "@media (min-width:520px){.bcr-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}",
+    ".bcr-col{border:1px solid #D8E1EA;border-radius:10px;padding:9px;background:#ffffff}",
+    ".bcr-col-h{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #E2E8F0}",
+    ".bcr-col-exp .bcr-col-h{color:#1C7A4A}.bcr-col-var .bcr-col-h{color:#92620A}.bcr-col-no .bcr-col-h{color:#AB1C2C}",
+    ".bcr-col-list{display:flex;flex-direction:column;gap:5px}",
+    ".bcr-bug{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.25;color:#0D1D23}",
+    ".bcr-bug-n{min-width:0;overflow-wrap:anywhere}",
+    ".bcr-none{font-size:12px;color:#64748B;font-style:italic}",
+    ".bcr-finish{margin-top:10px;padding:8px 10px;border:1px solid #42CDB5;border-radius:10px;background:#F2FBF9}",
+    ".bcr-finish-h{font-size:12px;font-weight:800;color:#0D1D23;margin-bottom:4px}",
+    ".bcr-finish ul{margin:0;padding-left:16px;font-size:11.5px;color:#0D1D23}",
+    ".bcr-foot{margin-top:10px;padding-top:8px;border-top:1px solid #D8E1EA;font-size:11px;color:#475569;line-height:1.4}",
+    ".bcr-foot-line{margin-top:4px;font-weight:700;color:#071318}",
+
+    /* Empty + quiet safety note */
+    ".bc-empty{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 16px;text-align:center;color:var(--mut);display:flex;flex-direction:column;gap:8px;align-items:center}",
     ".bc-empty b{font:600 15px var(--f);color:var(--ink)}.bc-empty p{margin:0;font:500 13px/1.45 var(--f);max-width:36ch}",
-    ".bc-safety{margin:8px 0 0;padding:12px;border-top:1px solid var(--line);font:500 11.5px/1.5 var(--f);color:var(--mut)}",
-    /* Why? sheet */
-    ".bc-sheet-backdrop{position:fixed;inset:0;z-index:965;background:rgba(16,24,32,.48);display:flex;align-items:flex-end;justify-content:center}",
-    ".bc-sheet{background:var(--panel);color:var(--ink);width:100%;max-width:600px;max-height:85vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding:10px 18px calc(20px + env(safe-area-inset-bottom));overflow:hidden;box-shadow:0 -10px 30px rgba(15,23,42,.2)}",
-    ".bc-sheet-grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 10px;flex:none}",
-    ".bc-sheet-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}",
-    ".bc-sheet-bug svg{width:44px;height:44px}",
-    ".bc-sheet-titles{flex:1;min-width:0}.bc-sheet-title{font:700 16px/1.25 var(--f);color:var(--ink)}.bc-sheet-sub{font:500 12.5px var(--f);color:var(--mut)}",
-    ".bc-sheet-close{width:40px;height:40px;border:0;border-radius:8px;background:var(--track);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
-    ".bc-sheet-close svg{width:16px;height:16px}",
-    ".bc-sheet-body{overflow-y:auto;padding-top:12px;display:flex;flex-direction:column;gap:12px}",
-    ".bc-sheet-sec h4{margin:0 0 6px;font:600 12.5px var(--f);color:var(--mut)}",
-    ".bc-sheet-sec ul{margin:0;padding-left:18px;font:500 13px/1.5 var(--f);color:var(--ink)}",
-    ".bc-pd-list{list-style:none!important;padding-left:0!important;display:flex;flex-direction:column;gap:8px}",
-    ".bc-pd-list li{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}",
-    ".bc-pd-row{display:flex;align-items:center;justify-content:space-between;gap:8px}",
-    ".bc-pd-why{font:500 12px/1.4 var(--f);color:var(--ink2);margin-top:3px}",
-    ".bc-pd-loc{font:500 11.5px var(--f);color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}",
-    ".bc-sheet-acts{display:flex;gap:8px;padding-top:6px}.bc-sheet-acts button{flex:1}",
+    ".bc-safety{margin:8px 0 0;padding:12px 0 0;border-top:1px solid var(--line);font:400 12px/1.55 var(--f);color:var(--mut);max-width:65ch}",
+
     /* Two-pane tablet/landscape layout */
     ".bc-desktop-only{display:none}",
-    "@media (min-width:820px){.bc-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.bc-desktop-only{display:block;position:sticky;top:12px;max-height:calc(100vh - 180px);overflow:auto}.bc-cart-dock{display:none}.bc-sheet{border-radius:16px;margin-bottom:6vh}.bc-sheet-backdrop{align-items:center}}",
+    "@media (max-width:819px){.bc-split.bc-army-screen .bc-split-left{display:none}}",
+    "@media (min-width:820px){.bc-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.bc-desktop-only{display:block;position:sticky;top:12px;max-height:calc(100vh - 180px);overflow:auto}.bc-cart-dock{display:none}}",
+
     /* Reduced motion */
-    "@media (prefers-reduced-motion:reduce){.bc-arena.bc-anim-play .bc-arena-w,.bc-anim-play ~ .bc-lane .bc-bug-card,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-bug-art,.bc-drug-card.bc-card-pop{animation:none!important}.bc-seg-btn,.bc-btn,.bc-btn-pri,.bc-btn-ghost,.bc-switch-thumb,.bc-switch-track,.bc-drug-main,.bc-poster-main{transition:none!important}.bc-arena.bc-anim-play{animation:bcFade 150ms ease both}}",
+    "@media (prefers-reduced-motion:reduce){.bc-stage,.bc-breathe .bc-art-img,.bc-arena.bc-anim-play .bc-arena-w,.bc-arena.bc-anim-play .bc-hero-card::after,.bc-arena.bc-anim-play .bc-meter-fill,.bc-anim-play ~ .bc-lane .bc-bug-card,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-exp .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-taunt,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-var .bc-art-img,.bc-army.bc-army-anim .bc-wcard,.bc-army.bc-army-anim .bc-wcard.hero .bc-crown,.bc-cart-bar.bc-cart-bump,.bc-cart-av.bc-av-bump,.bc-intro-slide.on .bc-intro-copy,dialog.bc-dlg-sheet{animation:none!important}.bc-seg-btn,.bc-view-toggle,.bc-cart-row-rm,.bc-banner-act,.bc-banner-more,.bc-btn,.bc-btn-pri,.bc-btn-ghost,.bc-switch-thumb,.bc-switch-track,.bc-drug-main,.bc-poster-main,.bc-lane-chev,.bc-intro-dot span{transition:none!important}.bc-intro-track{scroll-behavior:auto!important}.bc-arena.bc-anim-play,dialog.bc-dlg{animation:bcFade 150ms ease both}}",
     "@keyframes bcFade{from{opacity:0}to{opacity:1}}"
   ].join("");
 
   var API = {
     on: on,
     render: render,
+    renderIntroHtml: renderIntroHtml,
+    renderSettingsHtml: renderSettingsHtml,
+    renderExplainHtml: renderExplainHtml,
+    renderTitlesHtml: renderTitlesHtml,
+    renderReportPreviewHtml: renderReportPreviewHtml,
+    buildBattleReportHtml: buildBattleReportHtml,
+    buildBattleReportHtmlAsync: buildBattleReportHtmlAsync,
     click: click,
     change: change,
     input: input,
     mounted: mounted,
     addToCart: addToCart,
     addToWanted: addToWanted,
+    closeAllDialogs: closeAllDialogs,
     css: css,
     _state: state
   };

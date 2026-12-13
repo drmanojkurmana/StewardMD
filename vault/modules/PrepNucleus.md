@@ -2563,3 +2563,70 @@ MEDICAL ONCOLOGY SECTION" (a 433-page PDF export, 302 questions).
   `pyq-ssb` / `pyq-ss`); without prep-setup.js it runs straight away.
 - **Tests** `test/prep-pyqss.test.mjs` (parser, tidy, figures, sets on made-up text), `test/prep-server.test.mjs`
   (route), `test/run-prep-pyq-ui.mjs` bank section (fixture `test/fixtures/prep/api/v2/pyq-ssb/` + `v5/pyq-ssb/img/`).
+
+## Option shuffle (2026-12-12, `prep-shuffle.js`, loader `prep263`, brief p1shuffle phase 1)
+Owner-approved audit P1 fix: the bank keys option A in about 44% of items as stored, so position alone leaked the key.
+Options now permute per question at render time. `window.PREP_SHUFFLE` (`prep-shuffle.js`, loaded just before `prep.js`,
+optional) clones each item with a seeded Fisher-Yates order and remaps every position-keyed field: `a`, per-option `r`,
+letter-keyed `x.others`/`why_wrong`, `options` notes, and letter references in `exp`/`x.key` text ("Ans. (A)", "option B",
+"(C)" move; bare letters like "vitamin A" never do). `_o0`/`_a0`/`_shuf` keep the stored order on the clone;
+`unmapIndex(item, shown)` speaks stored indices again.
+- **Stability:** seed = attempt seed + question id. One attempt shows one order (re-renders and a resumed saved
+  session included: `sessPack` saves `run.shufSeed` as `sh`, `prep-tests.js resume()` passes it back as `shufSeed`,
+  and a resume with no seed, saved before this existed, is not shuffled). A new attempt draws a new seed.
+- **Never shuffled:** "All/none of the above" style options stay pinned last in their original relative order;
+  ordinal option sets (1, 2, 3, 4; 10 mg, 20 mg...; I, II, III; one, two, three) and letter-combination options
+  ("A and B only") keep the whole question in its stored order.
+- **Flag:** `smd_prep_shuffle`, default ON (2026-12-12 owner-approved P1 fix, brief exception to the default-off
+  rule); `"0"` or `?shuffle=0` off, `?shuffle=1` on. With it off, or without the file, every screen renders as before.
+- **Wired (phase 1):** the central runner in `prep.js runQuestions` only, for non-custom runs: practice, tests
+  (legacy and Tests 2), lesson quizzes and Play runs that use the runner. Custom runs (Arena events) are NOT
+  shuffled yet: their submit speaks stored indices to the server, so they need an unmap at submit (phase 2,
+  with Arena battle, `prep-play.js` voice feed, `prep-ob2.js`, `prep-medigram.js`, saved practice sets via
+  `openSet`, stats `chosen` indices, and KardiQ X quiz).
+- **Tests:** `test/prep-shuffle.test.mjs` (distribution over the 312-item real corpus in
+  `test/prep-expfmt-corpus.json`: stored A share 47%, shuffled 22%; pinned last; ordinal sets; letter remap;
+  flag). No headless UI run yet (phase 2). Not seen on a phone yet.
+
+### Phase 2 (2026-12-12, loader `prep264`, `sw.js` `-shuf2`)
+Every remaining MCQ surface shuffles, and every stored-order boundary unmaps:
+- **Runner custom runs** (`prep.js runQuestions`): the `!opts.custom` guard is gone. Arena events unmap at the seam
+  (`prep-arena.js answersOf` sends stored indices; the returned key maps back to the shown seat in `submitEvent`),
+  Boss battles and Revenge compare shown answers with shown keys.
+- **Arena battle** (`prep-arena.js`): `battleStep` stores `b.perm` (shown -> stored, seeded by battle id + round,
+  so a reconnect resend shows the same order). State, result key, both picks and the Revenge log stay stored;
+  only the paint (`dispO`, mapped key/picks) and the pick send (`storedOf`) convert. `shownOf`/`storedOf` exported.
+- **Own renders:** Play swipe feed cards (`prep-play.js`, one seed per feed session; voice mode already rides the
+  runner; Spot diagnosis already shuffles seeded per day for everyone), onboarding first question (`prep-ob2.js`),
+  MediGram reels and the Saved reel (`prep-medigram.js`, one seed per reel session).
+- **Saved sets:** `psPack` stores answers in stored order; `openSet` shuffles afresh and maps stored answers into
+  the shown order. Sets saved by phase 1 alone (same day) kept shown answers and may highlight the wrong pick.
+- **Statistics in stored order:** `record()` unmaps for the confusion matrix, coach pairs and anonymous practice
+  stats (`prep-tools.js statRow` compares against `_a0`); `peerHtml` walks stored percentages in shown order;
+  Tests 2 `prep-assess.js result()` sends stored `chosen` and stored confused-pair indices.
+- `PREP_SHUFFLE.mapIndex(item, stored)` added (inverse of `unmapIndex`).
+- **Tests:** `test/prep-shuffle.test.mjs` now 15/15 (phase 2: mapIndex inverse, Arena answers/key, battle perm and
+  stored log, Tests 2 stored chosen, psPack stored answers); `prep-assess`, `prep-play`, `prep-tools`,
+  `prep-expfmt`, `sw-activate` and `prep-app` suites pass. Headless UI harnesses could not run in the phase 2
+  sandbox (`listen EPERM`, escalation denied); still not seen on a phone. KardiQ X quiz is phase 3.
+
+### Phase 3 (2026-12-12, loader `prep265`, `sw.js` `-shuf3`): KardiQ X quiz
+The last surface from the brief. `kardiox-screens.js` `render10` (lesson quiz, daily challenge, practice set and
+analysis quiz all resolve through the same seam) now shuffles options at `state.questions = shufList(res.questions)`,
+one seed per quiz session, so repaints keep the order and a new quiz reshuffles.
+- **Adapter:** `PREP_SHUFFLE.shuffleQuizQuestion(s)` in `prep-shuffle.js` maps the KardiQ X shape
+  (`stem/options/correctIndex/explanation`, plus `category`/`lessonId`/`stemImg`) onto the bank shape and back, so the
+  pinned-last, ordinal-set and explanation-letter rules are shared. Stored questions are never mutated; broken
+  questions (no options, key out of range) pass through. `recordQuiz` items carry only a correct boolean, so no
+  stored-order unmap is needed there.
+- **Availability:** KardiQ X does not load the PrepNucleus loader, so `index.html` now loads `prep-shuffle.js`
+  (at boot, before `kardiox-screens.js`, token `prep265`); the loader skips its own copy when `PREP_SHUFFLE` exists.
+  Flag `smd_prep_shuffle` governs both, default ON. The design-fallback question shuffles with the same session seed,
+  so the fallback paint and its resolved re-paint show one order.
+- **Checked, left as is:** Kardia Practice spot diagnosis already shuffles seeded per day at build time; its POCUS
+  protocol decisions are not A-biased (3 of 24 steps keyed first in `kardia/practice/protocols.json`) and are a timed
+  scenario, not in the brief's list.
+- **Tests:** `test/prep-shuffle.test.mjs` now 19/19 (phase 3: KardiQ X remap and stored-untouched, session stability,
+  pinned/ordinal/broken, resolve-seam and index load-order source checks); `kardiox-screens`, `prep-app` and
+  `sw-activate` suites pass (38 tests). Headless UI harness retried (`test/run-kardiox-progress-ui.mjs`): Chrome does
+  not launch in this sandbox (`webSocketDebuggerUrl` undefined), same blocker as phase 2; still not seen on a phone.
