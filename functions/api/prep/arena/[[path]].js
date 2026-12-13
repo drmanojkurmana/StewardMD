@@ -12,6 +12,12 @@
  *   POST   events/<id>/start          -> { id, items:[{id,q,o}], secs, startedAt, endsAt }   (no keys)
  *   POST   events/<id>/submit {ans}   -> { score, right, wrong, blank, rank, of, key }       (once: 409 after)
  *   GET    events/<id>/board          -> { rows:[{rank,name,score,ms}], me }
+ *   GET    events/<id>/result         -> after the close only (425 before): { takers, mean, me:{rank,pct,score}, missed:[{id,q,o,a,e,right,of}] }
+ *
+ * The Daily (owner 2026-12-13): a daily event is open to every signed-in student without Arena consent (PREP_DAILY_OPEN
+ * "0" turns that off). Boards still list only Arena players (JOIN arena_players); everyone counts in rank and percentile,
+ * shown to each student about themselves only. A daily submit also stores the picks (arena_entries.ans, migration 0012)
+ * for the most-missed questions; without the column the submit still counts.
  *   GET    board?exam=&period=week|all -> battle rating board { rows:[{rank,name,rating,battles,wins}], me }
  *   GET    me/stats                   -> { player, events, battles, trend }
  *
@@ -19,13 +25,15 @@
  * min(start + secs, window end) + 60 s. Bindings: PREP_ARENA_DB (D1), PREP_BANK_R2 (the screened bank).
  */
 import { verifiedClaimsFor } from "../../../_fbauth.js";
-import { EXAMS, SCHEMES, schemeFor, uidHash, displayName, markEntry, eventFromId, scheduleFor, submitDeadline, bankFrom, drawItems } from "../../../_prep-arena.js";
+import { EXAMS, SCHEMES, schemeFor, uidHash, displayName, markEntry, eventFromId, scheduleFor, submitDeadline, bankFrom, drawItems, picksOf, dailyResult } from "../../../_prep-arena.js";
 import { socialDeleteStmts } from "../../../_prep-social.js";
 import { passed, safely } from "../../../_prep-nudge-push.js";
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const DAY = 86400e3;
 const _draws = new Map();   // event id -> drawn items, per isolate (bank files are immutable within v1)
+const _results = new Map(); // closed daily id -> { at, rows } for 5 min, per isolate
+const dailyOpen = (env, ev) => ev.kind === "daily" && String(env && env.PREP_DAILY_OPEN) !== "0";
 
 async function itemsFor(env, ev) {
   if (_draws.has(ev.id)) return _draws.get(ev.id);
@@ -114,8 +122,31 @@ export async function handle(request, env, path, now = Date.now(), bg = null) {
       return json({ event: pubEvent(ev, now, mine), rows, me });
     }
 
+    if (act === "result" && method === "GET") {
+      if (ev.kind !== "daily") return json({ error: "not-found" }, 404);
+      if (now < ev.ends_at) return json({ error: "not-closed", endsAt: ev.ends_at }, 425);
+      let c = _results.get(ev.id);
+      if (!c || now - c.at > 5 * 60e3) {
+        let res;
+        try { res = await db.prepare("SELECT score, ms, ans FROM arena_entries WHERE event_id = ? AND submitted_at IS NOT NULL LIMIT 20000").bind(ev.id).all(); }
+        catch (e) { res = await db.prepare("SELECT score, ms FROM arena_entries WHERE event_id = ? AND submitted_at IS NOT NULL LIMIT 20000").bind(ev.id).all(); }
+        const rows = (res.results || []).map((r) => { let picks = null; try { picks = r.ans ? JSON.parse(r.ans) : null; } catch (e) { picks = null; } return { score: r.score, ms: r.ms, picks }; });
+        c = { at: now, rows };
+        if (_results.size > 50) _results.clear();
+        _results.set(ev.id, c);
+      }
+      const items = await itemsFor(env, ev);
+      const mine = await entryOf(db, ev.id, uidh);
+      const r = dailyResult(c.rows, items, mine && mine.submitted_at ? { score: mine.score, ms: mine.ms } : null);
+      return json({
+        id: ev.id, takers: r.takers, mean: r.mean,
+        me: r.me ? { ...r.me, score: mine.score, right: mine.right, wrong: mine.wrong, blank: mine.blank } : null,
+        missed: r.missed.map((x) => { const it = items[x.i]; return { id: it.id, q: it.q, o: it.o, a: it.a, e: it.e || null, right: x.right, of: x.of }; }),
+      });
+    }
+
     if (method !== "POST" || (act !== "start" && act !== "submit")) return json({ error: "not-found" }, 404);
-    if (!(await playerOf(db, uidh))) return json({ error: "consent-required" }, 403);
+    if (!dailyOpen(env, ev) && !(await playerOf(db, uidh))) return json({ error: "consent-required" }, 403);
     if (now < ev.starts_at) return json({ error: "not-open", startsAt: ev.starts_at }, 425);
     let entry = await entryOf(db, ev.id, uidh);
     if (entry && entry.submitted_at) return json({ error: "already-submitted" }, 409);
@@ -149,6 +180,9 @@ export async function handle(request, env, path, now = Date.now(), bg = null) {
     const r = await db.prepare("UPDATE arena_entries SET submitted_at = ?, score = ?, \"right\" = ?, wrong = ?, blank = ?, ms = ? WHERE event_id = ? AND uidh = ? AND submitted_at IS NULL")
       .bind(now, m.score, m.right, m.wrong, m.blank, ms, ev.id, uidh).run();
     if (!(r && r.meta && r.meta.changes === 1)) return json({ error: "already-submitted" }, 409);
+    if (ev.kind === "daily") {
+      try { await db.prepare("UPDATE arena_entries SET ans = ? WHERE event_id = ? AND uidh = ?").bind(JSON.stringify(picksOf(items, ans)), ev.id, uidh).run(); } catch (e) { /* no ans column yet (migration 0012) */ }
+    }
     const better = await db.prepare("SELECT COUNT(*) AS c FROM arena_entries WHERE event_id = ? AND submitted_at IS NOT NULL AND (score > ? OR (score = ? AND ms < ?))").bind(ev.id, m.score, m.score, ms).first();
     const of = await db.prepare("SELECT COUNT(*) AS c FROM arena_entries WHERE event_id = ? AND submitted_at IS NOT NULL").bind(ev.id).first();
     const pq = safely(passed(env, db, uidh, m.score, now));
