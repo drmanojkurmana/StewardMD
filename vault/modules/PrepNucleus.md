@@ -2597,7 +2597,7 @@ local tag `prep-pre-10x-2026-12-13` (main at c6ab6acd). Checklist: [[plans/prep-
   tiers Intern..Legend, "Student 4f2a" until Show my name, Leave deletes rows (a bare left marker stays so a GET does
   not re-place them). League screen: tier emblem, ladder, rank hero, zones, my row; a promotion is celebrated once.
   The old "Season" card is off the lean Play strip (the league replaces it); Arena XP and lesson XP still exist.
-- **Lean home (Bet 5):** `prep.js leanOn()` (flag `smd_prep_lean` default ON, `?lean=0`): goal card and Daily first;
+- **Lean home (Bet 5):** `prep.js leanOn()` (flag `smd_prep_lean` default ON, `?lean=0`): the Daily first, the goal card right under the Question of the day (owner 2026-12-13, prep266; goal card glow cut to 10%);
   Practise shows My mistakes, Weak areas, Cards due, Custom and More practice (`more-p`, the rest in `.pn-xt`, still in
   the DOM); Play (`PREP_PLAY.homeHtml(h, lean)`) shows Daily case, Boss, 1v1 battle, More games (`v-all`).
 - **Tests:** `test/prep-daily.test.mjs`, `prep-metrics.test.mjs`, `prep-league.test.mjs`, `prep-goal.test.mjs`, new

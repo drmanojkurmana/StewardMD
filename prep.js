@@ -2210,8 +2210,9 @@
       // are read (below). Hidden offline when its module is not on this phone.
       // Points, daily goal and weekly league (prep-goal.js) and The Daily (prep-arena.js, 19:00 to 23:00 IST), owner
       // 2026-12-13: first on the lean home, under Today's plan otherwise.
-      (lean ? goalDaily(arena) : "") +
-      (G.PREP_PLAN ? G.PREP_PLAN.homeHtml(HOST, qotdSec) : qotdSec + '<h2 class="pn-h">Today</h2>' + planCard(s)) +
+      // Lean home: the Daily first, the goal card right under the Question of the day (owner 2026-12-13)
+      (lean ? dailyCard(arena) : "") +
+      (G.PREP_PLAN ? G.PREP_PLAN.homeHtml(HOST, qotdSec + (lean ? goalCard() : "")) : qotdSec + (lean ? goalCard() : "") + '<h2 class="pn-h">Today</h2>' + planCard(s)) +
       (lean ? "" : goalDaily(arena)) +
       '<h2 class="pn-h">Practise</h2>' +
       '<button type="button" class="pn-next" data-act="solvenext" id="pnNext"' + (nx0 ? ' data-s="' + esc(nx0.subject) + '" data-m="' + esc(nx0.module) + '"' : " hidden") + '><span class="pn-ri" aria-hidden="true">' + ico("target") + '</span><span class="pn-rb"><small>Solve next</small><b id="pnNextT">' + (nx0 ? esc(nextLabel(nx0)) : "") + "</b></span>" + ico("chev") + "</button>" +
@@ -2270,8 +2271,10 @@
     }, function () { var q = root && root.querySelector("#pnQotd.pn-qotd-wait"); if (q) q.hidden = true; });
   }
   // The goal card and The Daily card, in that order (each empty when its module is off or missing).
+  function goalCard() { return G.PREP_GOAL && G.PREP_GOAL.enabled() ? G.PREP_GOAL.cardHtml(HOST) : ""; }
+  function dailyCard(arena) { return arena && G.PREP_ARENA.dailyCardHtml ? G.PREP_ARENA.dailyCardHtml(HOST) : ""; }
   function goalDaily(arena) {
-    return (G.PREP_GOAL && G.PREP_GOAL.enabled() ? G.PREP_GOAL.cardHtml(HOST) : "") + (arena && G.PREP_ARENA.dailyCardHtml ? G.PREP_ARENA.dailyCardHtml(HOST) : "");
+    return goalCard() + dailyCard(arena);
   }
   /* ---------- question of the day (prep50) ----------
      One real bank question a day: the day picks a module of the exam's subjects already on this phone, the day
