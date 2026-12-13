@@ -1,0 +1,2035 @@
+/* StewardMD BugCompass Rx - antibiotic prescription (doses, cost, ICU/WardSynQ link)
+ * Loaded after bug-compass-ui.js. Controlled by flag smd_bc_rx (default ON; ?bcrx=0 disables).
+ * Pure ES5 IIFE. No em-dash in app-facing text. PHI stays strictly in memory (no localStorage).
+ */
+(function (root) {
+  "use strict";
+
+  var SAFETY_LINE = "Check allergies, pregnancy and local protocol before giving. Doses from the StewardMD monograph.";
+
+  /* Single canonical map covering every BugCompass drug id (verified for all 30 EVERYDAY drugs).
+   * doseCalc: exact drug name in data/dose-rules.json.gz (null means show monograph text + Check dose).
+   * compQueries: Drugs Database composition names for MEDAPI.composition / searchCompositions.
+   * abxSlug: slug in SMD_SAFETY.renalDoseFor / renal-dose.js.
+   * defaultDays: sensible adult inpatient course default (editable per drug).
+   */
+  var DRUG_MAP = {
+    penicillin: {
+      doseCalc: "Penicillin (natural penicillins: benzylpenicillin/Penicillin G and phenoxymethylpenicillin/Penicillin V)",
+      abxSlug: "penicillin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Benzylpenicillin", "Penicillin G", "Phenoxymethylpenicillin"]
+    },
+    ampicillin: {
+      doseCalc: "Ampicillin",
+      abxSlug: "ampicillin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Ampicillin"]
+    },
+    cloxacillin: {
+      doseCalc: "Cloxacillin",
+      abxSlug: "cloxacillin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Cloxacillin", "Flucloxacillin"]
+    },
+    amoxiclav: {
+      doseCalc: null,
+      abxSlug: "amoxiclav",
+      defaultDays: 7,
+      preferRoute: "IV",
+      monographNote: "Adult: 1.2 g IV every 8 hours (or 625 mg PO every 8 hours). Reduce frequency if CrCl <30 mL/min.",
+      compQueries: ["Amoxycillin + Clavulanic Acid", "Amoxicillin + Clavulanic Acid"]
+    },
+    ampsulbactam: {
+      doseCalc: "Sulbactam (sulbactam sodium)",
+      abxSlug: "ampsulbactam",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Ampicillin + Sulbactam", "Sulbactam + Ampicillin"]
+    },
+    piptazo: {
+      doseCalc: null,
+      abxSlug: "piptazo",
+      defaultDays: 7,
+      preferRoute: "IV",
+      monographNote: "Standard adult sepsis/HAP: 4.5 g IV every 6-8 hours (4.5 g q8h or q12h in moderate-severe renal impairment).",
+      compQueries: ["Piperacillin + Tazobactam"]
+    },
+    cefoperazone_sulbactam: {
+      doseCalc: null,
+      abxSlug: "cefoperazone_sulbactam",
+      defaultDays: 7,
+      preferRoute: "IV",
+      monographNote: "Cefoperazone component: 2-4 g/day IV in divided doses q12h (max 4 g/day in hepatic/biliary dysfunction). Check combination product monograph.",
+      compQueries: ["Cefoperazone + Sulbactam"]
+    },
+    ceftazidime_avibactam: {
+      doseCalc: null,
+      abxSlug: "cefta_avi",
+      defaultDays: 7,
+      preferRoute: "IV",
+      monographNote: "Usual adult IV dose: 2.5 g every 8 hours (adjust for CrCl <=50 mL/min).",
+      compQueries: ["Ceftazidime + Avibactam"]
+    },
+    ceftolozane_tazobactam: {
+      doseCalc: null,
+      abxSlug: "ceftolozane",
+      defaultDays: 7,
+      preferRoute: "IV",
+      monographNote: "Check StewardMD monograph for indication-specific IV dose and renal adjustment.",
+      compQueries: ["Ceftolozane + Tazobactam"]
+    },
+    meropenem_vaborbactam: {
+      doseCalc: null,
+      abxSlug: "meropenem_vaborbactam",
+      defaultDays: 7,
+      preferRoute: "IV",
+      monographNote: "Check StewardMD monograph for carbapenemase-producing Enterobacterales IV regimen and renal adjustment.",
+      compQueries: ["Meropenem + Vaborbactam"]
+    },
+    imipenem_relebactam: {
+      doseCalc: null,
+      abxSlug: "imipenem_relebactam",
+      defaultDays: 7,
+      preferRoute: "IV",
+      monographNote: "Check StewardMD monograph for IV regimen and renal adjustment.",
+      compQueries: ["Imipenem + Cilastatin + Relebactam"]
+    },
+    aztreonam_avibactam: {
+      doseCalc: null,
+      abxSlug: "aztreonam_avibactam",
+      defaultDays: 7,
+      preferRoute: "IV",
+      monographNote: "Check StewardMD monograph for MBL-producing Gram-negative IV regimen and loading dose.",
+      compQueries: ["Aztreonam + Avibactam"]
+    },
+    cefazolin: {
+      doseCalc: "Cefazolin",
+      abxSlug: "cefazolin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Cefazolin"]
+    },
+    cefuroxime: {
+      doseCalc: "Cefuroxime",
+      abxSlug: "cefuroxime",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Cefuroxime"]
+    },
+    cefoxitin: {
+      doseCalc: null,
+      abxSlug: "cefoxitin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      monographNote: "Check StewardMD monograph for cefoxitin / cefotetan IV anaerobic and surgical regimens.",
+      compQueries: ["Cefoxitin"]
+    },
+    ceftriaxone: {
+      doseCalc: "Ceftriaxone",
+      abxSlug: "ceftriaxone",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Ceftriaxone"]
+    },
+    cefixime: {
+      doseCalc: "Cefixime",
+      abxSlug: "cefixime",
+      defaultDays: 7,
+      preferRoute: "PO",
+      compQueries: ["Cefixime", "Cefpodoxime"]
+    },
+    ceftazidime: {
+      doseCalc: "Ceftazidime",
+      abxSlug: "ceftazidime",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Ceftazidime"]
+    },
+    cefepime: {
+      doseCalc: "Cefepime",
+      abxSlug: "cefepime",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Cefepime"]
+    },
+    ceftaroline: {
+      doseCalc: null,
+      abxSlug: "ceftaroline",
+      defaultDays: 7,
+      preferRoute: "IV",
+      monographNote: "Check StewardMD monograph (usual adult 600 mg IV every 12 hours; adjust if CrCl <=50 mL/min).",
+      compQueries: ["Ceftaroline"]
+    },
+    cefiderocol: {
+      doseCalc: "Cefiderocol",
+      abxSlug: "cefiderocol",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Cefiderocol"]
+    },
+    ertapenem: {
+      doseCalc: "Ertapenem (sodium)",
+      abxSlug: "ertapenem",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Ertapenem"]
+    },
+    meropenem: {
+      doseCalc: "Meropenem",
+      abxSlug: "meropenem",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Meropenem"]
+    },
+    aztreonam: {
+      doseCalc: "Aztreonam",
+      abxSlug: "aztreonam",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Aztreonam"]
+    },
+    ciprofloxacin: {
+      doseCalc: "Ciprofloxacin",
+      abxSlug: "ciprofloxacin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Ciprofloxacin"]
+    },
+    levofloxacin: {
+      doseCalc: "Levofloxacin",
+      abxSlug: "levofloxacin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Levofloxacin"]
+    },
+    moxifloxacin: {
+      doseCalc: "Moxifloxacin",
+      abxSlug: "moxifloxacin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Moxifloxacin"]
+    },
+    gentamicin: {
+      doseCalc: "Gentamicin",
+      abxSlug: "gentamicin",
+      defaultDays: 5,
+      preferRoute: "IV",
+      compQueries: ["Gentamicin"]
+    },
+    amikacin: {
+      doseCalc: "Amikacin",
+      abxSlug: "amikacin",
+      defaultDays: 5,
+      preferRoute: "IV",
+      compQueries: ["Amikacin"]
+    },
+    plazomicin: {
+      doseCalc: null,
+      abxSlug: "plazomicin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      monographNote: "Check StewardMD monograph for weight-based IV dosing and therapeutic drug monitoring.",
+      compQueries: ["Plazomicin"]
+    },
+    vancomycin: {
+      doseCalc: "Vancomycin",
+      abxSlug: "vancomycin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Vancomycin"]
+    },
+    teicoplanin: {
+      doseCalc: "Teicoplanin",
+      abxSlug: "teicoplanin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Teicoplanin"]
+    },
+    daptomycin: {
+      doseCalc: "Daptomycin",
+      abxSlug: "daptomycin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Daptomycin"]
+    },
+    dalbavancin: {
+      doseCalc: null,
+      abxSlug: "dalbavancin",
+      defaultDays: 1,
+      preferRoute: "IV",
+      monographNote: "Single/two-dose long-acting lipoglycopeptide: check StewardMD monograph for exact infusion schedule.",
+      compQueries: ["Dalbavancin", "Oritavancin"]
+    },
+    linezolid: {
+      doseCalc: "Linezolid",
+      abxSlug: "linezolid",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Linezolid"]
+    },
+    clindamycin: {
+      doseCalc: "Clindamycin",
+      abxSlug: "clindamycin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Clindamycin"]
+    },
+    azithromycin: {
+      doseCalc: "Azithromycin",
+      abxSlug: "azithromycin",
+      defaultDays: 5,
+      preferRoute: "IV",
+      compQueries: ["Azithromycin"]
+    },
+    doxycycline: {
+      doseCalc: "Doxycycline",
+      abxSlug: "doxycycline",
+      defaultDays: 7,
+      preferRoute: "PO",
+      compQueries: ["Doxycycline"]
+    },
+    tigecycline: {
+      doseCalc: "Tigecycline",
+      abxSlug: "tigecycline",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Tigecycline"]
+    },
+    colistin: {
+      doseCalc: "Colistin Sulphate",
+      abxSlug: "colistin",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Colistin", "Colistimethate Sodium", "Polymyxin B"]
+    },
+    cotrimoxazole: {
+      doseCalc: "Co-Trimoxazole (Trimethoprim/Sulfamethoxazole, TMP-SMX)",
+      abxSlug: "cotrimoxazole",
+      defaultDays: 7,
+      preferRoute: "PO",
+      compQueries: ["Sulfamethoxazole + Trimethoprim", "Co-trimoxazole"]
+    },
+    nitrofurantoin: {
+      doseCalc: "Nitrofurantoin",
+      abxSlug: "nitrofurantoin",
+      defaultDays: 5,
+      preferRoute: "PO",
+      compQueries: ["Nitrofurantoin"]
+    },
+    fosfomycin: {
+      doseCalc: "Fosfomycin",
+      abxSlug: "fosfomycin",
+      defaultDays: 1,
+      preferRoute: "PO",
+      compQueries: ["Fosfomycin"]
+    },
+    metronidazole: {
+      doseCalc: "Metronidazole",
+      abxSlug: "metronidazole",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Metronidazole"]
+    },
+    chloramphenicol: {
+      doseCalc: "Chloramphenicol (sodium succinate)",
+      abxSlug: "chloramphenicol",
+      defaultDays: 7,
+      preferRoute: "IV",
+      compQueries: ["Chloramphenicol"]
+    },
+    rifampicin: {
+      doseCalc: "Rifampicin (Rifampin)",
+      abxSlug: "rifampicin",
+      defaultDays: 7,
+      preferRoute: "PO",
+      compQueries: ["Rifampicin"]
+    },
+    fidaxomicin: {
+      doseCalc: null,
+      abxSlug: "fidaxomicin",
+      defaultDays: 10,
+      preferRoute: "PO",
+      monographNote: "C. difficile colitis (adult): check StewardMD monograph (200 mg PO every 12 hours for 10 days).",
+      compQueries: ["Fidaxomicin"]
+    }
+  };
+
+  function on() {
+    try {
+      if (root.SMD_ABG_FLAGS && typeof root.SMD_ABG_FLAGS.bool === "function") {
+        return root.SMD_ABG_FLAGS.bool("smd_bc_rx");
+      }
+      var q = new URLSearchParams((root.location && root.location.search) || "").get("bcrx");
+      if (q === "0" || q === "false") return false;
+      if (q === "1" || q === "true") return true;
+    } catch (e) {}
+    return true;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function stripEmDash(s) {
+    return String(s == null ? "" : s).replace(/\u2014/g, " - ").replace(/\u2013/g, "-");
+  }
+
+  function defaultPatient() {
+    return {
+      age: 40,
+      ageUnit: "years",
+      weight: 60,
+      sex: "M",
+      height: "",
+      scr: "",
+      childPugh: "",
+      dialysis: "none",
+      sourceLabel: ""
+    };
+  }
+
+  /* Strictly in-memory session state (zero persistence to localStorage/URL/logs) */
+  var state = {
+    open: false,
+    drugIds: [],
+    patient: defaultPatient(),
+    daysByDrug: {},
+    selectedBrandByDrug: {},
+    resultsByDrug: {},
+    priceStateByDrug: {},
+    editorOpen: false,
+    brandPickerDrug: null,
+    patientPickerOpen: false,
+    patientsCache: [],
+    loadingRules: false,
+    rulesFailed: false,
+    lastUndo: null,
+    lastToastText: "",
+    fromHost: "",
+    onUpdated: null
+  };
+
+  var _rulesCache = null;
+  var _compCache = {};
+  var _monographCache = {};
+  var _dialogEl = null;
+  var _lastTrigger = null;
+  var _renderReqSeq = 0;
+
+  function clonePatient(p) {
+    var src = p || {};
+    var ageN = parseFloat(src.age);
+    var wtN = parseFloat(src.weight);
+    var scrRaw = src.scr != null && String(src.scr).trim() !== "" ? String(src.scr).trim() : "";
+    var cp = String(src.childPugh || "").toUpperCase();
+    if (cp !== "A" && cp !== "B" && cp !== "C") cp = "";
+    var dia = String(src.dialysis || "none").toUpperCase();
+    if (dia !== "HD" && dia !== "PD" && dia !== "CRRT") dia = "none";
+    var sx = String(src.sex || "M").toUpperCase();
+    if (sx !== "M" && sx !== "F") sx = "M";
+    return {
+      age: (isFinite(ageN) && ageN > 0) ? ageN : 40,
+      ageUnit: "years",
+      weight: (isFinite(wtN) && wtN > 0) ? wtN : 60,
+      sex: sx,
+      height: src.height != null && String(src.height).trim() !== "" ? String(src.height).trim() : "",
+      scr: scrRaw,
+      childPugh: cp,
+      dialysis: dia,
+      sourceLabel: src.sourceLabel ? String(src.sourceLabel) : ""
+    };
+  }
+
+  function formatSummaryChipsText(p, daysVal) {
+    var parts = [];
+    parts.push((p.age || 40) + " y");
+    parts.push((p.weight || 60) + " kg");
+    parts.push(p.sex === "F" ? "Female" : "Male");
+    if (p.dialysis && p.dialysis !== "none") {
+      parts.push("Dialysis: " + p.dialysis);
+    } else if (p.scr !== "" && isFinite(parseFloat(p.scr)) && parseFloat(p.scr) > 0) {
+      parts.push("SCr " + p.scr + " mg/dL");
+    } else {
+      parts.push("Kidneys normal");
+    }
+    if (p.childPugh) parts.push("Liver CP-" + p.childPugh);
+    if (daysVal) parts.push(daysVal + (daysVal === 1 ? " day" : " days"));
+    return parts.join(" · ");
+  }
+
+  function defaultDaysSummary(drugIds, daysByDrug) {
+    if (!drugIds || !drugIds.length) return 7;
+    var vals = [];
+    for (var i = 0; i < drugIds.length; i++) {
+      vals.push(getDrugDays(drugIds[i], daysByDrug));
+    }
+    var first = vals[0];
+    for (var j = 1; j < vals.length; j++) {
+      if (vals[j] !== first) return first + "-" + Math.max.apply(null, vals);
+    }
+    return first;
+  }
+
+  function getDrugDays(drugId, daysByDrug) {
+    var map = daysByDrug || state.daysByDrug;
+    var n = map && map[drugId] != null ? parseInt(map[drugId], 10) : NaN;
+    if (isFinite(n) && n >= 1) return Math.min(90, n);
+    var cfg = DRUG_MAP[drugId];
+    return (cfg && cfg.defaultDays) || 7;
+  }
+
+  function toEnginePatient(p) {
+    var scrNum = (p.scr !== "" && isFinite(parseFloat(p.scr)) && parseFloat(p.scr) > 0) ? parseFloat(p.scr) : "";
+    return {
+      weight: p.weight,
+      age: p.age,
+      ageUnit: "years",
+      sex: p.sex,
+      height: p.height || "",
+      scr: scrNum,
+      crcl: "",
+      childPugh: p.childPugh || "",
+      dialysis: !!(p.dialysis && p.dialysis !== "none")
+    };
+  }
+
+  function rowDisqualifyingScore(ctx, rt, d) {
+    var txt = (String(ctx || "") + " " + String(rt || "") + " " + String(d || "")).toLowerCase();
+    if (/topical|acne|ophthalm|ear drop|eye drop|vaginos|reconstitution|hepatic dysfunction|combined hepatic/.test(txt)) return -400;
+    if (/gonorrh|chlamydia|syphilis|prophylaxis|suppression|c\.\s*diff|clostridioides|amoebias|trichomon|bacterial vagin|malaria|capd|intraperitoneal|chronic bronchitis|sinusitis|pharyngitis/.test(txt)) return -200;
+    if (/renal\s+impairment|crcl\s*[<>=0-9]|crcl reduced|impaired renal|elderly/.test(txt)) return -180;
+    if (/\bobesity\b/.test(txt)) return -150;
+    return 0;
+  }
+
+  function scoreRowCandidate(item, preferRoute) {
+    var row = item.raw || item.row || item;
+    var ctx = item.ctx || row.ctx || "";
+    var rt = item.rt || row.rt || "";
+    var d = item.d || row.d || "";
+    var t = item.t || row.t || "";
+    var s = rowDisqualifyingScore(ctx, rt, d);
+    var combined = (ctx + " " + rt + " " + d + " " + t).toLowerCase();
+
+    if (item.kind === "perkg") s += 30;
+    else if (item.kind === "fixed") s += 20;
+
+    var hasIV = /\biv\b|intravenous/i.test(rt + " " + d);
+    var hasPO = /\b(po|oral|orally)\b/i.test(rt + " " + d);
+    if ((preferRoute || "IV") === "IV") {
+      if (hasIV) s += 45;
+      else if (hasPO) s -= 15;
+    } else {
+      if (hasPO) s += 40;
+      else if (hasIV) s += 10;
+    }
+
+    if (/most adult|serious|severe|systemic|intra-abdominal|hospital|pneumonia|usual|moderate to severe/i.test(ctx)) s += 22;
+    if (item.hasNumericDose) s += 12;
+    return s;
+  }
+
+  function parseMassToMg(val, unit) {
+    if (val == null || !isFinite(val)) return null;
+    var u = String(unit || "mg").toLowerCase();
+    if (u === "g" || u === "gm") return val * 1000;
+    if (u === "mcg" || u === "ug") return val / 1000;
+    return val;
+  }
+
+  function formatMgConcise(mg) {
+    if (mg == null || !isFinite(mg)) return "";
+    if (mg >= 1000 && mg % 250 === 0) {
+      var g = mg / 1000;
+      return (Math.round(g * 100) / 100) + " g";
+    }
+    return Math.round(mg) + " mg";
+  }
+
+  function parseFreqPerDay(freqText, doseText) {
+    var txt = (String(freqText || "") + " " + String(doseText || "")).toLowerCase();
+    var m;
+    if (/single\s*dose|\bonce\b(?!.*daily)/i.test(txt) && !/once daily|q24h|every 24/i.test(txt)) {
+      return { perDay: 1, intervalH: 24, label: "single dose", singleDose: true };
+    }
+    if (/once daily|q\.?d\.?\b|every 24\s*h|q24h|at bedtime|once a day/i.test(txt)) {
+      return { perDay: 1, intervalH: 24, label: "every 24 hours", singleDose: false };
+    }
+    if (/every 12\s*h|q12h|twice daily|\bbid\b|\bbd\b|every 12 hours/i.test(txt)) {
+      return { perDay: 2, intervalH: 12, label: "every 12 hours", singleDose: false };
+    }
+    if (/every 8-12\s*h|q8-12h/i.test(txt)) {
+      return { perDay: 2, intervalH: 12, label: "every 8-12 hours", singleDose: false };
+    }
+    if (/every 8\s*h|q8h|three times|thrice|\btid\b|\btds\b/i.test(txt)) {
+      return { perDay: 3, intervalH: 8, label: "every 8 hours", singleDose: false };
+    }
+    if (/every 6-8\s*h|q6-8h/i.test(txt)) {
+      return { perDay: 3, intervalH: 8, label: "every 6-8 hours", singleDose: false };
+    }
+    if (/every 6\s*h|q6h|four times|\bqid\b|\bqds\b/i.test(txt)) {
+      return { perDay: 4, intervalH: 6, label: "every 6 hours", singleDose: false };
+    }
+    if (/every 4-6\s*h|q4-6h/i.test(txt)) {
+      return { perDay: 4, intervalH: 6, label: "every 4-6 hours", singleDose: false };
+    }
+    if (/every 4\s*h|q4h/i.test(txt)) {
+      return { perDay: 6, intervalH: 4, label: "every 4 hours", singleDose: false };
+    }
+    if (/2-4\s*equal doses/i.test(txt)) {
+      return { perDay: 3, intervalH: 8, label: "every 8 hours", singleDose: false };
+    }
+    if (/in\s*2-3\s*divided/i.test(txt)) {
+      return { perDay: 2, intervalH: 12, label: "every 12 hours", singleDose: false };
+    }
+    m = txt.match(/every\s+(\d+)\s*(?:hours?|h\b)/i);
+    if (m) {
+      var h = parseInt(m[1], 10);
+      if (h > 0 && h <= 72) return { perDay: Math.max(1 / 3, 24 / h), intervalH: h, label: "every " + h + " hours", singleDose: false };
+    }
+    return { perDay: 1, intervalH: 24, label: (freqText || "daily"), singleDose: false };
+  }
+
+  /* Extract a clean per-dose mg range from a fixed row's raw parts or dose string. */
+  function extractFixedDoseMg(row) {
+    var d = String((row && row.d) || "");
+    // Prefer serious Pseudomonas / higher standard hospital bracket if explicitly in parentheses e.g. "(1 g q8h ...)"
+    // Look for pattern like "1-2 g", "500 mg to 1 g", "1 g", "600 mg", "500-750 mg", "1.5 g to 3 g"
+    var rangeG = d.match(/(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*g\b/i);
+    if (rangeG) {
+      return { loMg: parseFloat(rangeG[1]) * 1000, hiMg: parseFloat(rangeG[2]) * 1000, text: rangeG[1] + "-" + rangeG[2] + " g", isDaily: /\/day\b/i.test(d) };
+    }
+    var rangeMgToG = d.match(/(\d+(?:\.\d+)?)\s*mg\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*g\b/i);
+    if (rangeMgToG) {
+      return { loMg: parseFloat(rangeMgToG[1]), hiMg: parseFloat(rangeMgToG[2]) * 1000, text: rangeMgToG[1] + " mg-" + rangeMgToG[2] + " g", isDaily: /\/day\b/i.test(d) };
+    }
+    var rangeMg = d.match(/(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*mg\b/i);
+    if (rangeMg) {
+      return { loMg: parseFloat(rangeMg[1]), hiMg: parseFloat(rangeMg[2]), text: rangeMg[1] + "-" + rangeMg[2] + " mg", isDaily: /\/day\b/i.test(d) };
+    }
+    var singleG = d.match(/(\d+(?:\.\d+)?)\s*(?:g|gm|gram)\b/i);
+    if (singleG) {
+      return { loMg: parseFloat(singleG[1]) * 1000, hiMg: null, text: singleG[1] + " g", isDaily: /\/day\b/i.test(d) };
+    }
+    var singleMg = d.match(/(\d+(?:\.\d+)?)\s*mg\b/i);
+    if (singleMg) {
+      return { loMg: parseFloat(singleMg[1]), hiMg: null, text: singleMg[1] + " mg", isDaily: /\/day\b/i.test(d) };
+    }
+    return null;
+  }
+
+  function findRuleByName(rulesData, name) {
+    if (!rulesData || !name) return null;
+    var list = rulesData.drugs || rulesData;
+    if (!Array.isArray(list)) return null;
+    var q = String(name).toLowerCase();
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].n || "").toLowerCase() === q) return list[i];
+    }
+    return null;
+  }
+
+  function cleanRoute(rtStr, dStr, preferRoute) {
+    var combined = (String(rtStr || "") + " " + String(dStr || ""));
+    if (/\bIV\b/i.test(combined) && /\bPO\b|\bOral\b/i.test(combined)) return preferRoute === "PO" ? "PO" : "IV";
+    if (/\bIV\b|intravenous/i.test(combined)) return "IV";
+    if (/\bIM\b/i.test(combined)) return "IM";
+    if (/\bPO\b|\bOral\b/i.test(combined)) return "PO";
+    return preferRoute || "IV";
+  }
+
+  function renalCrclCompute(p) {
+    var EP = root.SMD_DOSECALC && root.SMD_DOSECALC.engine;
+    if (EP && EP.derive) {
+      var d = EP.derive(toEnginePatient(p));
+      if (d && d.renal && isFinite(d.renal.value)) return d.renal;
+    }
+    if (root.SMD_RENAL_DOSE && root.SMD_RENAL_DOSE.computeCrCl && p.scr !== "") {
+      var v = root.SMD_RENAL_DOSE.computeCrCl(p.age, p.weight, p.scr, p.sex === "F" ? "female" : "male");
+      if (isFinite(v)) return { value: Math.round(v), how: "Cockcroft-Gault" };
+    }
+    return null;
+  }
+
+  /* Pure resolver: combines SMD_DOSECALC.engine.compute + renal/hepatic/dialysis + PO alternative.
+   * Works both in browser (via window.SMD_DOSECALC) and in Node tests when engine/rulesData are supplied.
+   */
+  function resolveDrugDose(drugId, patientInput, daysInput, deps) {
+    var meta = (root.BC_SAFETY && root.BC_SAFETY.BY_ID && root.BC_SAFETY.BY_ID[drugId]) || { id: drugId, short: drugId, agent: drugId };
+    var cfg = DRUG_MAP[drugId] || { doseCalc: null, abxSlug: drugId, defaultDays: 7, preferRoute: "IV", compQueries: [meta.short || drugId] };
+    var p = clonePatient(patientInput);
+    var days = (daysInput != null && isFinite(parseInt(daysInput, 10)) && parseInt(daysInput, 10) >= 1)
+      ? Math.min(90, parseInt(daysInput, 10))
+      : getDrugDays(drugId);
+
+    var dc = (deps && deps.doseCalc) || root.SMD_DOSECALC;
+    var engine = (deps && deps.engine) || (dc && dc.engine);
+    var safety = (deps && deps.safety) || root.SMD_SAFETY;
+    var rulesData = (deps && deps.rulesData) || _rulesCache;
+
+    var drugObj = null;
+    if (cfg.doseCalc) {
+      if (rulesData) drugObj = findRuleByName(rulesData, cfg.doseCalc);
+      if (!drugObj && dc && typeof dc.find === "function") drugObj = dc.find(cfg.doseCalc);
+    }
+
+    var renalFn = renalCrclCompute(p);
+    var crclVal = renalFn ? renalFn.value : null;
+
+    var abxSlug = cfg.abxSlug || drugId;
+    var extraRenal = null;
+    if (safety && typeof safety.renalDoseFor === "function" && crclVal != null && crclVal < 60) {
+      try { extraRenal = safety.renalDoseFor(abxSlug, meta.short || meta.agent, crclVal); } catch (e) {}
+    }
+
+    /* No dose-calc rule (e.g., amoxiclav, piptazo, cefoperazone_sulbactam, reserve combos) */
+    if (!drugObj || !engine) {
+      var monoLines = [];
+      if (cfg.monographNote) monoLines.push(cfg.monographNote);
+      if (extraRenal && extraRenal.dose) monoLines.push("Renal (" + crclVal + " mL/min): " + extraRenal.dose + (extraRenal.note ? " - " + extraRenal.note : ""));
+      if (_monographCache[drugId]) monoLines.push(_monographCache[drugId]);
+      if (!monoLines.length) monoLines.push("No weight/renal rule on file for this combination. Check StewardMD drug monograph before giving.");
+      return {
+        drugId: drugId,
+        name: (meta && meta.short) || drugId,
+        agent: (meta && meta.agent) || (meta && meta.short) || drugId,
+        status: "check",
+        checkDose: true,
+        doseSummary: "Check dose",
+        doseAmountText: "",
+        route: cfg.preferRoute || "IV",
+        freqLabel: "",
+        days: days,
+        singleDose: false,
+        perDay: 0,
+        unitDoseMg: null,
+        totalMg: null,
+        poAlt: "",
+        monographText: stripEmDash(monoLines.join(" ")),
+        adjustmentText: (p.dialysis && p.dialysis !== "none")
+          ? "Dialysis (" + p.dialysis + "): check renal/dialysis dosing in monograph."
+          : (extraRenal && extraRenal.dose ? "Renal (CrCl " + crclVal + " mL/min): " + stripEmDash(extraRenal.dose) : ""),
+        adjustmentSeverity: (extraRenal || (p.dialysis && p.dialysis !== "none") || p.childPugh) ? "warn" : "",
+        hepaticText: p.childPugh ? "Liver Child-Pugh " + p.childPugh + ": check monograph." : "",
+        crcl: crclVal,
+        compQueries: cfg.compQueries || [meta.short || drugId]
+      };
+    }
+
+    var ep = toEnginePatient(p);
+    var res = engine.compute(drugObj, ep);
+    var candidates = [];
+
+    (res.rows || []).forEach(function (r, idx) {
+      var raw = r.row || r;
+      candidates.push({
+        kind: "perkg",
+        idx: idx,
+        ctx: raw.ctx || "",
+        rt: raw.rt || "",
+        d: raw.d || "",
+        t: raw.t || "",
+        note: raw.note || "",
+        lines: r.lines || [],
+        raw: raw,
+        hasNumericDose: !!(r.lines && r.lines.length)
+      });
+    });
+
+    (res.other || []).forEach(function (r, idx) {
+      candidates.push({
+        kind: r.fixed ? "fixed" : "text",
+        idx: idx,
+        ctx: r.ctx,
+        rt: r.rt,
+        d: r.d,
+        t: r.t,
+        note: r.note,
+        lines: [],
+        raw: r,
+        hasNumericDose: !!extractFixedDoseMg(r)
+      });
+    });
+
+    candidates.sort(function (a, b) {
+      return scoreRowCandidate(b, cfg.preferRoute) - scoreRowCandidate(a, cfg.preferRoute);
+    });
+
+    var best = candidates[0] || null;
+    if (!best) {
+      return {
+        drugId: drugId,
+        name: meta.short || drugId,
+        agent: meta.agent || meta.short || drugId,
+        status: "check",
+        checkDose: true,
+        doseSummary: "Check dose",
+        doseAmountText: "",
+        route: cfg.preferRoute || "IV",
+        freqLabel: "",
+        days: days,
+        singleDose: false,
+        perDay: 0,
+        unitDoseMg: null,
+        totalMg: null,
+        poAlt: "",
+        monographText: "No adult row returned. Check StewardMD monograph.",
+        adjustmentText: "",
+        adjustmentSeverity: "",
+        hepaticText: "",
+        crcl: crclVal,
+        compQueries: cfg.compQueries || [meta.short || drugId]
+      };
+    }
+
+    var route = cleanRoute(best.rt, best.d, cfg.preferRoute);
+    var freq = parseFreqPerDay(best.t, best.d);
+    var isDailyDivided = false;
+    var doseAmountText = "";
+    var loMg = null, hiMg = null, baseUnitDoseMg = null;
+    var monographBasisText = stripEmDash((best.ctx ? best.ctx + ": " : "") + best.d + (best.t ? " (" + best.t + ")" : ""));
+
+    if (best.kind === "perkg" && best.lines && best.lines.length) {
+      // Pick main maintenance/per-dose line (prefer non-loading line when both loading & maintenance exist, or single line)
+      var line = best.lines[0];
+      for (var li = 0; li < best.lines.length; li++) {
+        if (!/loading|initial/i.test(String(best.lines[li].label || ""))) {
+          line = best.lines[li];
+          break;
+        }
+      }
+      isDailyDivided = /\/day\b/i.test(String(line.raw && line.raw.tm || "")) || /\/day\b|\/24\s*h/i.test(String(best.d || ""));
+      // Note: ENGINE.compute already multiplied line.raw.lo/hi by patient weight!
+      var rawLo = line.raw && line.raw.lo != null ? parseMassToMg(line.raw.lo, line.raw.u) : null;
+      var rawHi = line.raw && line.raw.hi != null ? parseMassToMg(line.raw.hi, line.raw.u) : null;
+
+      if (isDailyDivided) {
+        // e.g. Gentamicin 3 mg/kg/day (=180 mg/day) in 3 divided doses -> 60 mg q8h
+        var divisor = Math.max(1, Math.round(freq.perDay));
+        loMg = rawLo != null ? rawLo / divisor : null;
+        hiMg = rawHi != null ? rawHi / divisor : null;
+        baseUnitDoseMg = hiMg || loMg;
+        doseAmountText = hiMg && loMg
+          ? (formatMgConcise(loMg) + "-" + formatMgConcise(hiMg))
+          : (formatMgConcise(loMg || hiMg) + " per dose (" + stripEmDash(line.value || "") + "/day)");
+      } else {
+        loMg = rawLo;
+        hiMg = rawHi;
+        baseUnitDoseMg = loMg && hiMg ? Math.round((loMg + hiMg) / 2) : (hiMg || loMg);
+        if (loMg && hiMg) {
+          doseAmountText = formatMgConcise(loMg) + "-" + formatMgConcise(hiMg);
+        } else {
+          doseAmountText = stripEmDash(line.value || "");
+          if (line.practical) doseAmountText += " (~" + stripEmDash(line.practical) + ")";
+        }
+      }
+    } else {
+      var fx = extractFixedDoseMg(best);
+      if (fx) {
+        isDailyDivided = !!fx.isDaily && freq.perDay > 1;
+        loMg = isDailyDivided ? fx.loMg / Math.max(1, freq.perDay) : fx.loMg;
+        hiMg = fx.hiMg != null ? (isDailyDivided ? fx.hiMg / Math.max(1, freq.perDay) : fx.hiMg) : null;
+        // Standardize hospital adult dosing: for ranges like "1-2 g once daily", preserve monograph range "1-2 g"
+        // and use upper adult dose (hiMg) or single dose (loMg) for unit counting so course vials/price cover the prescribed range.
+        baseUnitDoseMg = hiMg || loMg;
+        doseAmountText = fx.isDaily && isDailyDivided
+          ? (formatMgConcise(loMg) + (hiMg ? "-" + formatMgConcise(hiMg) : "") + " per dose (" + fx.text + "/day)")
+          : fx.text;
+      } else {
+        doseAmountText = stripEmDash(best.d || "");
+      }
+    }
+
+    /* Apply renal / hepatic / dialysis adjustment */
+    var adjParts = [];
+    var adjSeverity = "";
+    var effPerDay = freq.perDay;
+    var effFreqLabel = freq.label;
+    var effUnitDoseMg = baseUnitDoseMg;
+    var effDoseAmountText = doseAmountText;
+    var factor = 1;
+
+    if (p.dialysis && p.dialysis !== "none") {
+      adjSeverity = "warn";
+      var diaAdvice = (res.renal && res.renal.advice) || (drugObj.ren && drugObj.ren.dia) || (res.renal && res.renal.note) || "Check renal/dialysis monograph dosing.";
+      adjParts.push(p.dialysis + ": " + stripEmDash(diaAdvice));
+    } else if (res.renal && res.renal.band) {
+      var band = res.renal.band;
+      adjSeverity = band.avoid ? "bad" : "warn";
+      if (band.avoid) {
+        adjParts.push("Avoid in CrCl " + crclVal + " mL/min (" + band.src + "): " + stripEmDash(band.advice || ""));
+      } else {
+        if (band.factor && isFinite(band.factor) && band.factor > 0 && band.factor < 1) {
+          factor = band.factor;
+          effUnitDoseMg = baseUnitDoseMg ? Math.round(baseUnitDoseMg * factor) : null;
+          if (loMg != null) {
+            var adjLo = loMg * factor;
+            var adjHi = hiMg != null ? hiMg * factor : null;
+            effDoseAmountText = adjHi ? (formatMgConcise(adjLo) + "-" + formatMgConcise(adjHi)) : formatMgConcise(adjLo);
+          }
+        }
+        if (band.every && isFinite(band.every) && band.every > 0) {
+          effPerDay = 24 / band.every;
+          effFreqLabel = "every " + band.every + " hours";
+        }
+        adjParts.push("Renal adjustment (CrCl " + crclVal + " mL/min, " + band.src + "): " + stripEmDash(band.advice || ""));
+      }
+    } else if (crclVal != null && crclVal < 60) {
+      if (extraRenal && extraRenal.dose && !extraRenal.noChange) {
+        adjSeverity = "warn";
+        adjParts.push("Renal adjustment (CrCl " + crclVal + " mL/min): " + stripEmDash(extraRenal.dose) + (extraRenal.note ? " - " + stripEmDash(extraRenal.note) : ""));
+      } else if (res.renal && res.renal.text && !/no dosage adjustment usually needed/i.test(res.renal.text)) {
+        adjSeverity = "warn";
+        adjParts.push("Renal caution (CrCl " + crclVal + " mL/min): " + stripEmDash(res.renal.text));
+      }
+    }
+
+    var hepaticText = "";
+    if (p.childPugh && res.hepatic) {
+      if (res.hepatic.cls && !res.hepatic.cls.none) {
+        adjSeverity = res.hepatic.cls.avoid ? "bad" : (adjSeverity || "warn");
+        hepaticText = "Child-Pugh " + p.childPugh + ": " + stripEmDash(res.hepatic.cls.advice || "adjust dose");
+      } else if (res.hepatic.text && !/no adjustment/i.test(res.hepatic.text)) {
+        adjSeverity = adjSeverity || "warn";
+        hepaticText = "Liver (Child-Pugh " + p.childPugh + "): " + stripEmDash(res.hepatic.text);
+      } else if (res.hepatic.noRule) {
+        hepaticText = "Liver (Child-Pugh " + p.childPugh + "): no explicit hepatic band on file; monitor.";
+      }
+    }
+
+    /* PO alternative from monograph if primary route is IV/IM */
+    var poAlt = "";
+    if (route !== "PO") {
+      for (var ci = 0; ci < candidates.length; ci++) {
+        var cand = candidates[ci];
+        if (cand === best) continue;
+        if (rowDisqualifyingScore(cand.ctx, cand.rt, cand.d) < -100) continue;
+        var isPoOnly = /\b(po|oral)\b/i.test(String(cand.rt || "")) && !/\biv\b/i.test(String(cand.rt || ""));
+        if (isPoOnly && cand.d) {
+          poAlt = "PO alternative: " + stripEmDash(cand.d) + (cand.t && cand.d.indexOf(cand.t) === -1 ? " (" + stripEmDash(cand.t) + ")" : "");
+          break;
+        }
+      }
+    }
+
+    var effDays = freq.singleDose ? 1 : days;
+    var totalDoses = Math.max(1, Math.round(effPerDay * effDays));
+    var totalMg = effUnitDoseMg != null ? Math.round(effUnitDoseMg * totalDoses) : null;
+    var durTxt = freq.singleDose ? "single dose" : ("for " + days + (days === 1 ? " day" : " days"));
+    var fullLine = effDoseAmountText
+      ? ((meta.short || drugId) + " " + effDoseAmountText + " " + route + " " + effFreqLabel + " " + durTxt)
+      : ((meta.short || drugId) + " " + route + " " + stripEmDash(best.d) + " " + durTxt);
+
+    return {
+      drugId: drugId,
+      name: meta.short || drugId,
+      agent: meta.agent || meta.short || drugId,
+      status: res.avoid ? "avoid" : (effUnitDoseMg != null ? "ok" : "check"),
+      checkDose: effUnitDoseMg == null,
+      avoid: !!res.avoid,
+      doseSummary: stripEmDash(fullLine),
+      doseAmountText: stripEmDash(effDoseAmountText),
+      route: route,
+      freqLabel: effFreqLabel,
+      singleDose: !!freq.singleDose,
+      perDay: effPerDay,
+      days: effDays,
+      totalDoses: totalDoses,
+      unitDoseMg: effUnitDoseMg,
+      totalMg: totalMg,
+      poAlt: stripEmDash(poAlt),
+      monographText: monographBasisText,
+      adjustmentText: adjParts.join(" | "),
+      adjustmentSeverity: adjSeverity,
+      hepaticText: stripEmDash(hepaticText),
+      crcl: crclVal,
+      compQueries: cfg.compQueries || [meta.short || drugId]
+    };
+  }
+
+  /* Parse strength in mg from a Drug DB candidate (brand, composition, pack) */
+  function extractCandStrengthMg(cand, rxCore) {
+    if (!cand) return null;
+    if (rxCore && typeof rxCore.strengthKey === "function") {
+      var sk = rxCore.strengthKey(cand);
+      if (sk) {
+        var mSk = sk.match(/:(\d+(?:\.\d+)?)(mcg|mg|g|ml)/i);
+        if (mSk && mSk[2] !== "ml") {
+          return parseMassToMg(parseFloat(mSk[1]), mSk[2]);
+        }
+      }
+    }
+    var src = [cand.composition, cand.brand, cand.pack].filter(Boolean).join(" ");
+    var mG = src.match(/\b(\d+(?:\.\d+)?)\s*(?:gm|g)\b/i);
+    if (mG) return parseFloat(mG[1]) * 1000;
+    var mMg = src.match(/\b(\d+(?:\.\d+)?)\s*mg\b/i);
+    if (mMg) return parseFloat(mMg[1]);
+    return null;
+  }
+
+  function unitWordForForm(normForm, packUnit) {
+    if (packUnit === "vial" || normForm === "injection") return "vial";
+    if (packUnit === "tablet" || normForm === "tablet") return "tablet";
+    if (packUnit === "capsule" || normForm === "capsule") return "capsule";
+    if (packUnit === "sachet" || normForm === "powder") return "sachet";
+    if (packUnit === "ampoule") return "ampoule";
+    if (normForm === "liquid") return "bottle";
+    return packUnit || "unit";
+  }
+
+  /* Price a resolved drug dose against candidate Drug DB brands using SMD_RXCHOICE.courseCost. */
+  function priceBrandsForDrug(doseRes, brands, rxCore) {
+    var rxc = rxCore || root.SMD_RXCHOICE;
+    if (!doseRes || doseRes.checkDose || !doseRes.unitDoseMg || !doseRes.totalDoses || !rxc || typeof rxc.courseCost !== "function") {
+      return { available: false, reason: doseRes && doseRes.checkDose ? "Verify dose in monograph to price." : "Price unavailable", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
+    }
+    if (!Array.isArray(brands) || !brands.length) {
+      return { available: false, reason: "Price unavailable", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
+    }
+
+    var wantInj = doseRes.route === "IV" || doseRes.route === "IM";
+    var scored = [];
+    for (var i = 0; i < brands.length; i++) {
+      var b = brands[i];
+      if (!b || b.discontinued === 1 || b.mrp == null || !isFinite(Number(b.mrp)) || Number(b.mrp) <= 0) continue;
+      var formNorm = rxc.normalizeForm ? rxc.normalizeForm(b.form || b.pack || "") : "";
+      // Route matching guard: never price an IV injection with oral drops/tablets or vice versa
+      if (wantInj && formNorm && formNorm !== "injection" && formNorm !== "infusion" && formNorm !== "powder") {
+        if (/tablet|capsule|syrup|suspension|drop|ointment|cream|gel/i.test(String(b.form || "") + " " + String(b.pack || ""))) continue;
+      }
+      if (!wantInj && (formNorm === "injection" || /injection|vial|ampoule|infusion/i.test(String(b.form || "") + " " + String(b.pack || "")))) {
+        continue;
+      }
+
+      var candMg = extractCandStrengthMg(b, rxc);
+      if (!candMg || candMg <= 0) continue;
+      // Avoid extreme mismatch ratios (e.g. 50 mg tablet for 2 g dose)
+      var perDoseUnitsRaw = doseRes.unitDoseMg / candMg;
+      if (perDoseUnitsRaw > 6 || perDoseUnitsRaw < 0.24) continue;
+      var unitsPerDose = wantInj ? Math.ceil(perDoseUnitsRaw) : Math.max(1, Math.round(perDoseUnitsRaw));
+      var totalUnits = unitsPerDose * doseRes.totalDoses;
+      var pack = rxc.parsePack ? (rxc.parsePack(b.pack) || rxc.parsePack(b.form)) : null;
+      if (!pack || !(pack.units > 0)) continue;
+
+      var costRes;
+      if (pack.unit === "g" || pack.unit === "mg") {
+        // Pack specifies active drug weight per vial/pack (e.g. "vial of 1 gm Injection")
+        var reqMass = pack.unit === "g" ? (totalUnits * candMg / 1000) : (totalUnits * candMg);
+        costRes = rxc.courseCost(b, { units: reqMass, unit: pack.unit });
+      } else if (pack.unit === "ml") {
+        // Vial volume pack: 1 vial/ampoule equals pack.units mL
+        costRes = rxc.courseCost(b, { units: totalUnits * pack.units, unit: "ml" });
+      } else {
+        // Countable strips/packs/vials/sachets
+        costRes = rxc.courseCost(b, { units: totalUnits, unit: pack.unit });
+      }
+      if (!costRes || !isFinite(costRes.courseCost) || costRes.courseCost <= 0) continue;
+
+      var uWord = unitWordForForm(formNorm, pack.unit);
+      var strText = formatMgConcise(candMg);
+      var unitsLabel = totalUnits + " " + uWord + (totalUnits === 1 ? "" : "s") + (strText ? " of " + strText : "");
+      scored.push({
+        id: b.id,
+        brand: b.brand,
+        manufacturer: b.manufacturer || "",
+        composition: b.composition || "",
+        form: b.form || "",
+        pack: b.pack || "",
+        mrp: Number(b.mrp),
+        strengthMg: candMg,
+        totalUnits: totalUnits,
+        unitsLabel: unitsLabel,
+        courseCost: Math.round(costRes.courseCost * 100) / 100,
+        wholePackCost: Math.round(costRes.wholePackCost * 100) / 100,
+        packsRequired: costRes.packsRequired
+      });
+    }
+
+    if (!scored.length) {
+      return { available: false, reason: "Price unavailable", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
+    }
+
+    scored.sort(function (a, b) {
+      return a.courseCost - b.courseCost || a.mrp - b.mrp;
+    });
+
+    var cheapest = scored[0];
+    var mid = Math.floor(scored.length / 2);
+    var typicalOpt = scored[mid];
+    var medianCost = (scored.length % 2 === 1)
+      ? scored[mid].courseCost
+      : Math.round(((scored[mid - 1].courseCost + scored[mid].courseCost) / 2) * 100) / 100;
+
+    return {
+      available: true,
+      options: scored.slice(0, 25),
+      cheapest: cheapest,
+      typical: typicalOpt,
+      typicalCost: medianCost,
+      defaultUnitsLabel: cheapest.unitsLabel
+    };
+  }
+
+  function formatInr(v) {
+    if (v == null || !isFinite(v)) return "";
+    var n = Math.round(v);
+    try { return "Rs " + n.toLocaleString("en-IN"); } catch (e) { return "Rs " + n; }
+  }
+
+  /* Async loader helpers */
+  function ensureDoseRulesLoaded() {
+    var dc = root.SMD_DOSECALC;
+    if (!dc || typeof dc.load !== "function") return Promise.reject(new Error("Dose calculator unavailable"));
+    state.loadingRules = true;
+    return dc.load().then(function (data) {
+      _rulesCache = data;
+      state.loadingRules = false;
+      state.rulesFailed = false;
+      return data;
+    }).catch(function (err) {
+      state.loadingRules = false;
+      state.rulesFailed = true;
+      throw err;
+    });
+  }
+
+  function fetchBrandsForDrug(drugId, compQueries) {
+    var api = root.MEDAPI;
+    if (!api || typeof api.composition !== "function") return Promise.resolve([]);
+    var qs = compQueries || (DRUG_MAP[drugId] && DRUG_MAP[drugId].compQueries) || [drugId];
+    var cacheKey = drugId + "::" + qs.join("|");
+    if (_compCache[cacheKey]) return Promise.resolve(_compCache[cacheKey]);
+
+    var exactFirst = Promise.resolve([]);
+    if (typeof api.searchCompositions === "function") {
+      exactFirst = Promise.all(qs.slice(0, 2).map(function (q) {
+        return api.searchCompositions(q, 12).catch(function () { return null; });
+      })).then(function (lists) {
+        var names = [], seen = {};
+        qs.forEach(function (q) { if (!seen[q.toLowerCase()]) { seen[q.toLowerCase()] = 1; names.push(q); } });
+        lists.forEach(function (r) {
+          var arr = (r && (r.results || r.compositions)) || [];
+          arr.forEach(function (it) {
+            var nm = typeof it === "string" ? it : (it && (it.composition || it.name));
+            if (nm && !seen[nm.toLowerCase()] && names.length < 8) {
+              // Ensure exact ingredient match prefix and avoid multi-ingredient combinations unless asked
+              var q0 = qs[0].toLowerCase().split(" ")[0];
+              if (nm.toLowerCase().indexOf(q0) === 0 && (qs[0].indexOf("+") !== -1 || nm.indexOf("+") === -1)) {
+                seen[nm.toLowerCase()] = 1;
+                names.push(nm);
+              }
+            }
+          });
+        });
+        return names;
+      });
+    } else {
+      exactFirst = Promise.resolve(qs.slice(0, 3));
+    }
+
+    return exactFirst.then(function (compNames) {
+      return Promise.all(compNames.slice(0, 5).map(function (cn) {
+        return api.composition(cn, "price_asc", "all", 40, 0).catch(function () { return null; });
+      })).then(function (resList) {
+        var merged = [], seenId = {};
+        resList.forEach(function (res) {
+          var list = (res && res.brands) || [];
+          list.forEach(function (b) {
+            var k = b.id || (b.brand + "|" + b.pack);
+            if (!seenId[k]) { seenId[k] = 1; merged.push(b); }
+          });
+        });
+        _compCache[cacheKey] = merged;
+        return merged;
+      });
+    }).catch(function () { return []; });
+  }
+
+  function fetchMonographIfNeeded(drugId, compQueries) {
+    if (_monographCache[drugId]) return Promise.resolve(_monographCache[drugId]);
+    var api = root.MEDAPI;
+    var q = (compQueries && compQueries[0]) || drugId;
+    if (!api || typeof api.structured !== "function") return Promise.resolve("");
+    return api.structured(q).then(function (res) {
+      var g = res && res.data && res.data.gold;
+      var txt = (g && (g.dosage || g.renal_dosing || g.indications)) || "";
+      if (txt) _monographCache[drugId] = stripEmDash(String(txt).slice(0, 260));
+      return _monographCache[drugId] || "";
+    }).catch(function () { return ""; });
+  }
+
+  /* Compute doses + pricing across current cart cleanly */
+  function recomputeSync() {
+    var list = state.drugIds || [];
+    for (var i = 0; i < list.length; i++) {
+      var id = list[i];
+      var days = getDrugDays(id);
+      var doseRes = resolveDrugDose(id, state.patient, days);
+      state.resultsByDrug[id] = doseRes;
+      var cachedBrands = _compCache[id + "::" + ((doseRes.compQueries || [id]).join("|"))];
+      if (cachedBrands) {
+        state.priceStateByDrug[id] = priceBrandsForDrug(doseRes, cachedBrands);
+      } else if (!state.priceStateByDrug[id]) {
+        state.priceStateByDrug[id] = { loading: true, available: false, reason: "Loading prices...", options: [] };
+      }
+    }
+  }
+
+  function refreshAllAsync() {
+    var seq = ++_renderReqSeq;
+    recomputeSync();
+    paint();
+    var pRules = _rulesCache ? Promise.resolve(_rulesCache) : ensureDoseRulesLoaded().catch(function () { return null; });
+    return pRules.then(function () {
+      if (seq !== _renderReqSeq) return;
+      recomputeSync();
+      paint();
+      var list = state.drugIds || [];
+      return Promise.all(list.map(function (id) {
+        var r = state.resultsByDrug[id] || {};
+        var jobs = [];
+        if (r.checkDose) {
+          jobs.push(fetchMonographIfNeeded(id, r.compQueries).then(function () {
+            if (seq === _renderReqSeq) {
+              state.resultsByDrug[id] = resolveDrugDose(id, state.patient, getDrugDays(id));
+            }
+          }));
+        }
+        jobs.push(fetchBrandsForDrug(id, r.compQueries).then(function (brands) {
+          if (seq !== _renderReqSeq) return;
+          var curDose = state.resultsByDrug[id];
+          state.priceStateByDrug[id] = priceBrandsForDrug(curDose, brands);
+        }));
+        return Promise.all(jobs);
+      })).then(function () {
+        if (seq === _renderReqSeq) paint();
+      });
+    });
+  }
+
+  function computeTotals() {
+    var list = state.drugIds || [];
+    var minTotal = 0, typTotal = 0, selTotal = 0;
+    var pricedCount = 0, unpricedCount = 0, hasSelection = false;
+    var loadingAny = false;
+
+    for (var i = 0; i < list.length; i++) {
+      var id = list[i];
+      var ps = state.priceStateByDrug[id];
+      if (!ps || ps.loading) { loadingAny = true; continue; }
+      if (!ps.available || !ps.cheapest) { unpricedCount++; continue; }
+      pricedCount++;
+      minTotal += ps.cheapest.courseCost;
+      typTotal += (ps.typicalCost != null ? ps.typicalCost : ps.cheapest.courseCost);
+      var pickedId = state.selectedBrandByDrug[id];
+      var pickedOpt = null;
+      if (pickedId && ps.options) {
+        for (var j = 0; j < ps.options.length; j++) {
+          if (String(ps.options[j].id) === String(pickedId)) { pickedOpt = ps.options[j]; break; }
+        }
+      }
+      if (pickedOpt) { hasSelection = true; selTotal += pickedOpt.courseCost; }
+      else selTotal += ps.cheapest.courseCost;
+    }
+
+    return {
+      loadingAny: loadingAny,
+      pricedCount: pricedCount,
+      unpricedCount: unpricedCount,
+      minTotal: Math.round(minTotal * 100) / 100,
+      typTotal: Math.round(typTotal * 100) / 100,
+      selTotal: Math.round(selTotal * 100) / 100,
+      hasSelection: hasSelection
+    };
+  }
+
+  function activeHazards(drugIds) {
+    try {
+      if (root.BC_ENGINE && typeof root.BC_ENGINE.hazards === "function") {
+        var h = root.BC_ENGINE.hazards(drugIds || [], []);
+        return (h && h.hazards) || [];
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  function toastMsg(msg) {
+    state.lastToastText = String(msg || "");
+    try { if (root.toast) root.toast(state.lastToastText); } catch (e) {}
+    paintFooterStatus();
+  }
+
+  /* Convert BugCompass Rx row into exact icu.js STATE.treatment shape */
+  function buildIcuTreatmentItems() {
+    var list = state.drugIds || [];
+    var items = [];
+    for (var i = 0; i < list.length; i++) {
+      var id = list[i];
+      var dr = state.resultsByDrug[id] || resolveDrugDose(id, state.patient, getDrugDays(id));
+      items.push({
+        name: dr.name,
+        dose: dr.checkDose ? "Check monograph" : (dr.doseAmountText || ""),
+        route: dr.route || "IV",
+        freq: dr.freqLabel || "",
+        cat: "abx"
+      });
+    }
+    return items;
+  }
+
+  function applyToPatientTarget(target) {
+    if (!target) return;
+    if (target.patient) {
+      state.patient = clonePatient(Object.assign({}, state.patient, target.patient, { sourceLabel: target.label || "" }));
+      recomputeSync();
+    }
+    var items = buildIcuTreatmentItems();
+    var res = null;
+    try {
+      if (root.ICU && typeof root.ICU.addTreatmentItems === "function") {
+        res = root.ICU.addTreatmentItems(target, items);
+      }
+    } catch (e) { res = null; }
+    state.patientPickerOpen = false;
+    state.lastUndo = res && res.undo ? res.undo : null;
+    paint();
+    var who = target.label || "patient";
+    toastMsg("Added " + items.length + " antibiotic" + (items.length === 1 ? "" : "s") + " to " + who);
+  }
+
+  function buildCopyText() {
+    var list = state.drugIds || [];
+    var p = state.patient;
+    var lines = [];
+    lines.push("BugCompass Prescription (" + formatSummaryChipsText(p, null) + ")");
+    for (var i = 0; i < list.length; i++) {
+      var id = list[i];
+      var dr = state.resultsByDrug[id];
+      var ps = state.priceStateByDrug[id];
+      if (!dr) continue;
+      var line = (i + 1) + ". " + dr.doseSummary;
+      if (dr.adjustmentText) line += " [" + dr.adjustmentText + "]";
+      if (ps && ps.available && ps.cheapest) {
+        line += " | " + ps.cheapest.unitsLabel + " | " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ") to " + formatInr(ps.typicalCost) + " median";
+      } else {
+        line += " | Price unavailable";
+      }
+      lines.push(stripEmDash(line));
+    }
+    var tot = computeTotals();
+    if (tot.pricedCount > 0) {
+      lines.push("Estimated total course cost: " + formatInr(tot.minTotal) + " - " + formatInr(tot.typTotal) + (tot.unpricedCount ? " (excludes unpriced items)" : ""));
+    }
+    lines.push(SAFETY_LINE);
+    return lines.join("\n");
+  }
+
+  /* Build Rx table HTML appended to the BugCompass battle report card style */
+  function buildRxReportHtmlAsync() {
+    var list = state.drugIds || [];
+    var p = state.patient;
+    var tot = computeTotals();
+    var rowsHtml = list.map(function (id) {
+      var dr = state.resultsByDrug[id] || resolveDrugDose(id, p, getDrugDays(id));
+      var ps = state.priceStateByDrug[id] || {};
+      var units = (ps.available && ps.cheapest) ? ps.cheapest.unitsLabel : "-";
+      var cost = (ps.available && ps.cheapest)
+        ? (formatInr(ps.cheapest.courseCost) + " (" + esc(ps.cheapest.brand) + ") - " + formatInr(ps.typicalCost) + " median")
+        : "Price unavailable";
+      return "<tr>" +
+        "<td><b>" + esc(dr.name) + "</b>" + (dr.checkDose ? ' <span class="bcr-aw bcr-aw-W">Check dose</span>' : "") + "</td>" +
+        "<td>" + esc(dr.doseSummary) +
+          (dr.poAlt ? "<br><small>" + esc(dr.poAlt) + "</small>" : "") +
+          (dr.adjustmentText ? "<br><small style=\"color:#92620a\"><b>" + esc(dr.adjustmentText) + "</b></small>" : "") +
+        "</td>" +
+        "<td>" + esc(units) + "</td>" +
+        "<td>" + cost + "</td>" +
+      "</tr>";
+    }).join("");
+
+    var rxSection = '<div class="bcr-rx-box">' +
+      '<div class="bcr-rx-h">Antibiotic prescription summary</div>' +
+      '<div class="bcr-rx-pt">Patient parameters: ' + esc(formatSummaryChipsText(p, null)) + '</div>' +
+      '<table class="bcr-rx-tbl"><thead><tr><th>Drug</th><th>Regimen</th><th>Units</th><th>Course cost</th></tr></thead>' +
+      '<tbody>' + rowsHtml + '</tbody></table>' +
+      '<div class="bcr-rx-tot">' + (tot.pricedCount > 0 ? ('Estimated total: ' + esc(formatInr(tot.minTotal)) + ' - ' + esc(formatInr(tot.typTotal))) : 'Estimated total: Price unavailable') + '</div>' +
+      '<div class="bcr-rx-safe">' + esc(SAFETY_LINE) + '</div>' +
+    '</div>';
+
+    var extraCss = ".bcr-rx-box{margin-top:12px;border:1px solid #d5e0e4;border-radius:10px;padding:10px;background:#ffffff}" +
+      ".bcr-rx-h{font-size:13px;font-weight:800;color:#071318;margin-bottom:3px}" +
+      ".bcr-rx-pt{font-size:11px;color:#475569;margin-bottom:8px}" +
+      ".bcr-rx-tbl{width:100%;border-collapse:collapse;font-size:11px}" +
+      ".bcr-rx-tbl th,.bcr-rx-tbl td{border-top:1px solid #e2e8f0;padding:5px 6px;text-align:left;vertical-align:top}" +
+      ".bcr-rx-tbl th{font-weight:700;color:#0D1D23;background:#F4F8F9}" +
+      ".bcr-rx-tot{margin-top:8px;font-size:12px;font-weight:800;color:#0E6E63}" +
+      ".bcr-rx-safe{margin-top:4px;font-size:10px;color:#475569}";
+
+    var baseP = (root.BC_UI && typeof root.BC_UI.buildBattleReportHtmlAsync === "function")
+      ? root.BC_UI.buildBattleReportHtmlAsync()
+      : Promise.resolve('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>BugCompass Prescription</title><style></style></head><body><div class="bcr-card"></div></body></html>');
+
+    return baseP.then(function (html) {
+      html = html.replace("</style>", extraCss + "</style>");
+      if (html.indexOf('<div class="bcr-foot">') !== -1) {
+        return html.replace('<div class="bcr-foot">', rxSection + '<div class="bcr-foot">');
+      }
+      return html.replace("</body>", rxSection + "</body>");
+    });
+  }
+
+  /* ---------------------------------------------------------------- CSS --- */
+  function ensureCss() {
+    var doc = root.document;
+    if (!doc || !doc.head || doc.getElementById("bc-rx-css")) return;
+    var s = doc.createElement("style");
+    s.id = "bc-rx-css";
+    s.textContent = [
+      ".bc-rx-dlg{--rx-bg:#F4F8F9;--rx-panel:#FFFFFF;--rx-ink:#071318;--rx-ink2:#0D1D23;--rx-mut:#4B636E;--rx-line:#D5E0E4;--rx-acc:#0E6E63;--rx-acc-s:#E3F1EE;--rx-warn:#925808;--rx-warn-s:#FEF3DB;--rx-warn-b:#E8C987;--rx-bad:#AB1C2C;--rx-bad-s:#FBE7E9;--rx-bad-b:#EFA9B1;--rx-track:rgba(7,19,24,0.06);--rx-f:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif}",
+      "body.dark .bc-rx-dlg,body.v3-dark .bc-rx-dlg{--rx-bg:#071318;--rx-panel:#0D1D23;--rx-ink:#EDF4F5;--rx-ink2:#C7D8DD;--rx-mut:#8EA4AE;--rx-line:#1D323A;--rx-acc:#42CDB5;--rx-acc-s:#113630;--rx-warn:#F4C35C;--rx-warn-s:#2A210D;--rx-warn-b:#634C1A;--rx-bad:#FF8882;--rx-bad-s:#301518;--rx-bad-b:#6B2A31;--rx-track:rgba(255,255,255,0.09)}",
+      "dialog.bc-rx-dlg,dialog.bc-rx-dlg:modal{position:fixed;inset:0;margin:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;box-sizing:border-box;border:0;background:var(--rx-bg);color:var(--rx-ink);font:15px/1.45 var(--rx-f);display:flex;flex-direction:column;overflow:hidden;z-index:12700}",
+      ".bc-rx-dlg :focus-visible{outline:2px solid var(--rx-acc);outline-offset:2px}",
+      ".bc-rx-dlg button:focus:not(:focus-visible){outline:none}",
+      ".bc-rx-dlg:not([open]){display:none}",
+      ".bc-rx-dlg::backdrop{background:rgba(7,19,24,0.52)}",
+      "@keyframes bcRxIn{from{transform:translateY(28px);opacity:.6}to{transform:translateY(0);opacity:1}}",
+      ".bc-rx-dlg[open]{animation:bcRxIn 260ms cubic-bezier(.22,1,.36,1)}",
+      "@media (prefers-reduced-motion:reduce){.bc-rx-dlg[open]{animation:none}.bc-rx-num-tick{animation:none}}",
+      "@keyframes bcRxTick{0%{opacity:.55}100%{opacity:1}}",
+      ".bc-rx-num-tick{animation:bcRxTick 160ms ease-out}",
+      ".bc-rx-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:var(--rx-panel);border-bottom:1px solid var(--rx-line)}",
+      ".bc-rx-back{min-height:44px;min-width:68px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:var(--rx-acc);font:600 15px var(--rx-f);display:inline-flex;align-items:center;gap:4px;cursor:pointer;text-align:left}",
+      ".bc-rx-back:active{opacity:.65}",
+      ".bc-rx-title-wrap{flex:1;min-width:0;text-align:center}",
+      ".bc-rx-title{margin:0;font:700 16.5px/1.2 var(--rx-f);color:var(--rx-ink);letter-spacing:-.01em}",
+      ".bc-rx-sub{font:500 11.5px/1.3 var(--rx-f);color:var(--rx-mut)}",
+      ".bc-rx-head{flex:none;background:var(--rx-panel);border-bottom:1px solid var(--rx-line);padding:8px 14px}",
+      ".bc-rx-chipbar{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--rx-line);border-radius:12px;background:var(--rx-bg);color:var(--rx-ink);font:600 13.5px/1.35 var(--rx-f);display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}",
+      ".bc-rx-chipbar:hover,.bc-rx-chipbar:focus-visible{border-color:var(--rx-acc);outline:none}",
+      ".bc-rx-chipbar-lbl{flex:1;min-width:0}",
+      ".bc-rx-chipbar-edit{flex:none;color:var(--rx-acc);font:600 12.5px var(--rx-f);white-space:nowrap}",
+      ".bc-rx-editor{margin-top:8px;padding:12px;border:1px solid var(--rx-line);border-radius:12px;background:var(--rx-bg);display:flex;flex-direction:column;gap:10px}",
+      ".bc-rx-ed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}",
+      "@media (max-width:360px){.bc-rx-ed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+      ".bc-rx-fld{display:flex;flex-direction:column;gap:4px;min-width:0}",
+      ".bc-rx-fld label,.bc-rx-fld-lbl{font:600 11.5px var(--rx-f);color:var(--rx-mut)}",
+      ".bc-rx-in{width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;border:1px solid var(--rx-line);border-radius:10px;background:var(--rx-panel);color:var(--rx-ink);font:600 16px/1.2 var(--rx-f);font-variant-numeric:tabular-nums}",
+      ".bc-rx-in:focus{outline:2px solid var(--rx-acc);outline-offset:-1px}",
+      ".bc-rx-seg{display:flex;background:var(--rx-track);border-radius:10px;padding:3px;gap:3px}",
+      ".bc-rx-seg button{flex:1;min-height:40px;padding:4px 6px;border:0;border-radius:7px;background:transparent;color:var(--rx-ink2);font:600 13px var(--rx-f);cursor:pointer;white-space:nowrap}",
+      ".bc-rx-seg button[aria-pressed=true]{background:var(--rx-panel);color:var(--rx-ink);border:1px solid var(--rx-line)}",
+      ".bc-rx-body{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 14px 20px;display:flex;flex-direction:column;gap:10px}",
+      ".bc-rx-safety-top{border:1px solid var(--rx-line);border-left:3px solid var(--rx-acc);border-radius:10px;background:var(--rx-panel);padding:9px 12px;font:600 12.5px/1.4 var(--rx-f);color:var(--rx-ink2)}",
+      ".bc-rx-haz{border:1px solid var(--rx-bad-b);background:var(--rx-bad-s);color:var(--rx-bad);border-radius:10px;padding:9px 12px;font:500 12.5px/1.4 var(--rx-f)}",
+      ".bc-rx-haz.warn{border-color:var(--rx-warn-b);background:var(--rx-warn-s);color:var(--rx-warn)}",
+      ".bc-rx-card{background:var(--rx-panel);border:1px solid var(--rx-line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}",
+      ".bc-rx-card-top{display:flex;align-items:center;gap:10px}",
+      ".bc-rx-av{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center}",
+      ".bc-rx-card-titles{flex:1;min-width:0}",
+      ".bc-rx-drug-name{font:700 16px/1.25 var(--rx-f);color:var(--rx-ink)}",
+      ".bc-rx-drug-sub{font:500 12px/1.3 var(--rx-f);color:var(--rx-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".bc-rx-badge{flex:none;padding:3px 8px;border-radius:6px;font:700 11px var(--rx-f);background:var(--rx-warn-s);color:var(--rx-warn);border:1px solid var(--rx-warn-b)}",
+      ".bc-rx-badge.bad{background:var(--rx-bad-s);color:var(--rx-bad);border-color:var(--rx-bad-b)}",
+      ".bc-rx-dose{font:700 16.5px/1.35 var(--rx-f);color:var(--rx-ink);font-variant-numeric:tabular-nums}",
+      ".bc-rx-po{font:500 12.5px/1.4 var(--rx-f);color:var(--rx-mut)}",
+      ".bc-rx-mono{font:500 12.5px/1.4 var(--rx-f);color:var(--rx-ink2);background:var(--rx-bg);border-radius:8px;padding:7px 9px}",
+      ".bc-rx-adj{font:600 12.5px/1.4 var(--rx-f);color:var(--rx-warn);background:var(--rx-warn-s);border:1px solid var(--rx-warn-b);border-radius:9px;padding:7px 10px}",
+      ".bc-rx-adj.bad{color:var(--rx-bad);background:var(--rx-bad-s);border-color:var(--rx-bad-b)}",
+      ".bc-rx-ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px solid var(--rx-line);flex-wrap:wrap}",
+      ".bc-rx-days-grp{display:inline-flex;align-items:center;gap:6px}",
+      ".bc-rx-step{min-width:44px;min-height:44px;border:1px solid var(--rx-line);border-radius:10px;background:var(--rx-bg);color:var(--rx-ink);font:700 17px var(--rx-f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}",
+      ".bc-rx-days-in{width:56px;min-height:44px;text-align:center;border:1px solid var(--rx-line);border-radius:10px;background:var(--rx-bg);color:var(--rx-ink);font:600 16px var(--rx-f);font-variant-numeric:tabular-nums}",
+      ".bc-rx-units{font:600 13px/1.35 var(--rx-f);color:var(--rx-ink2);font-variant-numeric:tabular-nums}",
+      ".bc-rx-price-btn{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--rx-line);border-radius:10px;background:var(--rx-bg);color:var(--rx-ink);text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}",
+      ".bc-rx-price-btn:hover,.bc-rx-price-btn:focus-visible{border-color:var(--rx-acc);outline:none}",
+      ".bc-rx-price-main{display:flex;flex-direction:column;gap:2px;min-width:0}",
+      ".bc-rx-price-main b{font:700 13.5px/1.3 var(--rx-f);color:var(--rx-acc)}",
+      ".bc-rx-price-main small{font:500 12px/1.3 var(--rx-f);color:var(--rx-mut)}",
+      ".bc-rx-price-chg{flex:none;font:600 12px var(--rx-f);color:var(--rx-acc)}",
+      ".bc-rx-skel{height:14px;border-radius:6px;background:var(--rx-track)}",
+      ".bc-rx-sheet-box{background:var(--rx-panel);border:1px solid var(--rx-acc);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}",
+      ".bc-rx-sheet-h{display:flex;align-items:center;justify-content:space-between;gap:8px}",
+      ".bc-rx-sheet-h b{font:700 14.5px var(--rx-f)}",
+      ".bc-rx-list-btn{width:100%;min-height:44px;padding:9px 10px;border:1px solid var(--rx-line);border-radius:10px;background:var(--rx-bg);color:var(--rx-ink);text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13px/1.35 var(--rx-f)}",
+      ".bc-rx-list-btn.on{border-color:var(--rx-acc);background:var(--rx-acc-s)}",
+      ".bc-rx-list-btn small{display:block;font:500 11.5px var(--rx-f);color:var(--rx-mut)}",
+      ".bc-rx-foot{flex:none;background:var(--rx-panel);border-top:1px solid var(--rx-line);padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}",
+      ".bc-rx-tot-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}",
+      ".bc-rx-tot-row span{font:600 12.5px var(--rx-f);color:var(--rx-mut)}",
+      ".bc-rx-tot-row b{font:700 15px var(--rx-f);color:var(--rx-ink);white-space:nowrap}",
+      ".bc-rx-acts{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:8px}",
+      "@media (max-width:350px){.bc-rx-acts{grid-template-columns:1fr 1fr}}",
+      ".bc-rx-btn,.bc-rx-pri{min-height:44px;padding:8px 10px;border-radius:10px;font:600 13.5px var(--rx-f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}",
+      ".bc-rx-pri{border:1px solid var(--rx-acc);background:var(--rx-acc);color:#fff}",
+      "body.dark .bc-rx-pri,body.v3-dark .bc-rx-pri{color:#071318}",
+      ".bc-rx-btn{border:1px solid var(--rx-line);background:var(--rx-bg);color:var(--rx-ink)}",
+      ".bc-rx-toast{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:var(--rx-acc-s);border:1px solid var(--rx-acc);color:var(--rx-ink);font:600 12.5px var(--rx-f)}",
+      ".bc-rx-undo{min-height:44px;padding:0 10px;border:0;border-radius:8px;background:var(--rx-panel);color:var(--rx-acc);font:700 13px var(--rx-f);cursor:pointer}",
+      ".bc-rx-empty{text-align:center;padding:24px 12px;color:var(--rx-mut);font:500 14px var(--rx-f)}"
+    ].join("");
+    doc.head.appendChild(s);
+  }
+
+  function ensureDialog() {
+    var doc = root.document;
+    if (!doc || !doc.body) return null;
+    ensureCss();
+    if (_dialogEl && _dialogEl.parentNode) return _dialogEl;
+    _dialogEl = doc.getElementById("bcRxDlg");
+    if (!_dialogEl) {
+      _dialogEl = doc.createElement("dialog");
+      _dialogEl.id = "bcRxDlg";
+      _dialogEl.className = "bc-rx-dlg";
+      _dialogEl.setAttribute("aria-labelledby", "bcRxTitle");
+      doc.body.appendChild(_dialogEl);
+      bindDialogEvents(_dialogEl);
+    }
+    return _dialogEl;
+  }
+
+  /* Update DOM outputs in place when editing inputs/days without replacing focused inputs */
+  function paintHeaderChipText() {
+    if (!_dialogEl) return;
+    var el = _dialogEl.querySelector("#bcRxChipLbl");
+    if (el) el.textContent = formatSummaryChipsText(state.patient, defaultDaysSummary(state.drugIds, state.daysByDrug));
+    var crEl = _dialogEl.querySelector("#bcRxCrclVal");
+    if (crEl) {
+      var rf = renalCrclCompute(state.patient);
+      crEl.textContent = rf ? ("Estimated CrCl: " + rf.value + " mL/min (" + rf.how + ")") : "Kidneys assumed normal (enter SCr mg/dL to compute CrCl)";
+    }
+  }
+
+  function renderCardsHtml() {
+    var list = state.drugIds || [];
+    if (!list.length) {
+      return '<div class="bc-rx-empty">No antibiotics in your cart yet. Add 1-4 drugs on the Battle or Armoury screen, then tap Start war.</div>';
+    }
+    var art = root.BC_ART;
+    var eng = root.BC_ENGINE;
+    var haz = activeHazards(list);
+    var h = '<div class="bc-rx-safety-top" role="note">' + esc(SAFETY_LINE) + '</div>';
+
+    if (haz.length) {
+      haz.forEach(function (hz) {
+        var cls = hz.severity === "hard_exclude" ? "bc-rx-haz" : "bc-rx-haz warn";
+        h += '<div class="' + cls + '" role="alert"><b>' + esc(stripEmDash(hz.title || "Cart warning")) + ':</b> ' + esc(stripEmDash(hz.body || hz.text || "")) + '</div>';
+      });
+    }
+
+    if (state.loadingRules && !_rulesCache) {
+      h += list.map(function () {
+        return '<div class="bc-rx-card" aria-busy="true"><div class="bc-rx-skel" style="width:45%"></div><div class="bc-rx-skel" style="width:85%"></div><div class="bc-rx-skel" style="width:60%"></div></div>';
+      }).join("");
+      return h;
+    }
+
+    if (state.rulesFailed && !_rulesCache) {
+      h += '<div class="bc-rx-haz">Could not load the StewardMD dosing rules. Check your connection or try reopening Start war.</div>';
+    }
+
+    for (var i = 0; i < list.length; i++) {
+      var id = list[i];
+      var dr = state.resultsByDrug[id] || resolveDrugDose(id, state.patient, getDrugDays(id));
+      var ps = state.priceStateByDrug[id] || { loading: false, available: false, reason: "Price unavailable" };
+      var days = getDrugDays(id);
+      var titleObj = eng && eng.titleFor ? eng.titleFor(id) : { word: "" };
+      var av = (art && art.warrior3d) ? art.warrior3d(id, titleObj, { size: 40, decorative: true, noShadow: true }) : "";
+      var badge = dr.avoid
+        ? '<span class="bc-rx-badge bad">Avoid</span>'
+        : (dr.checkDose ? '<span class="bc-rx-badge">Check dose</span>' : "");
+
+      var pickedOpt = null;
+      if (state.selectedBrandByDrug[id] && ps.options) {
+        for (var j = 0; j < ps.options.length; j++) {
+          if (String(ps.options[j].id) === String(state.selectedBrandByDrug[id])) { pickedOpt = ps.options[j]; break; }
+        }
+      }
+
+      var priceHtml = "";
+      if (ps.loading) {
+        priceHtml = '<div class="bc-rx-skel" style="width:70%"></div>';
+      } else if (ps.available && ps.cheapest) {
+        var shownOpt = pickedOpt || ps.cheapest;
+        var primaryCostTxt = pickedOpt
+          ? ("Selected: " + formatInr(pickedOpt.courseCost) + " (" + pickedOpt.brand + ") · Typical " + formatInr(ps.typicalCost))
+          : ("Cheapest: " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ") · Typical " + formatInr(ps.typicalCost));
+        var secondaryTxt = pickedOpt
+          ? ("Cheapest option: " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ") · " + ps.options.length + " brands")
+          : (ps.cheapest.pack + (ps.cheapest.manufacturer ? " · " + ps.cheapest.manufacturer : ""));
+        priceHtml = '<button type="button" class="bc-rx-price-btn" data-rx="pick-brand" data-drug="' + esc(id) + '">' +
+          '<span class="bc-rx-price-main"><b class="bc-rx-num-tick">' + esc(primaryCostTxt) + '</b><small>' + esc(secondaryTxt) + '</small></span>' +
+          '<span class="bc-rx-price-chg">Brands</span></button>';
+      } else {
+        priceHtml = '<div class="bc-rx-price-btn" style="cursor:default"><span class="bc-rx-price-main"><b style="color:var(--rx-mut)">Price unavailable</b><small>' + esc(ps.reason || "No priced matching pack in Drug Database") + '</small></span></div>';
+      }
+
+      var pickerInline = "";
+      if (state.brandPickerDrug === id) {
+        pickerInline = renderBrandPickerHtml(id, ps);
+      }
+
+      h += '<div class="bc-rx-card" data-rx-card="' + esc(id) + '">' +
+        '<div class="bc-rx-card-top">' +
+          '<div class="bc-rx-av">' + av + '</div>' +
+          '<div class="bc-rx-card-titles">' +
+            '<div class="bc-rx-drug-name">' + esc((titleObj.word ? titleObj.word + " " : "") + dr.name) + '</div>' +
+            '<div class="bc-rx-drug-sub">' + esc(dr.agent) + '</div>' +
+          '</div>' +
+          badge +
+        '</div>' +
+        '<div class="bc-rx-dose bc-rx-num-tick">' + esc(dr.doseSummary) + '</div>' +
+        (dr.poAlt ? '<div class="bc-rx-po">' + esc(dr.poAlt) + '</div>' : '') +
+        (dr.checkDose ? '<div class="bc-rx-mono">' + esc(dr.monographText) + '</div>' : '') +
+        (dr.adjustmentText ? '<div class="bc-rx-adj' + (dr.avoid ? " bad" : "") + '">' + esc(dr.adjustmentText) + '</div>' : '') +
+        (dr.hepaticText ? '<div class="bc-rx-adj' + (dr.avoid ? " bad" : "") + '">' + esc(dr.hepaticText) + '</div>' : '') +
+        '<div class="bc-rx-ctrl-row">' +
+          '<div class="bc-rx-days-grp" aria-label="Course duration days for ' + esc(dr.name) + '">' +
+            '<button type="button" class="bc-rx-step" data-rx="days-dec" data-drug="' + esc(id) + '" aria-label="Decrease days">-</button>' +
+            '<input class="bc-rx-days-in" type="number" inputmode="numeric" min="1" max="90" data-rx-days="' + esc(id) + '" value="' + esc(days) + '" aria-label="Days for ' + esc(dr.name) + '">' +
+            '<button type="button" class="bc-rx-step" data-rx="days-inc" data-drug="' + esc(id) + '" aria-label="Increase days">+</button>' +
+            '<span style="font-size:12.5px;color:var(--rx-mut)">days</span>' +
+          '</div>' +
+          '<div class="bc-rx-units bc-rx-num-tick">' + esc((ps.available && (pickedOpt || ps.cheapest)) ? (pickedOpt || ps.cheapest).unitsLabel : (dr.checkDose ? "Units: verify dose" : "")) + '</div>' +
+        '</div>' +
+        priceHtml +
+        pickerInline +
+      '</div>';
+    }
+
+    if (state.patientPickerOpen) {
+      h += renderPatientPickerHtml();
+    }
+
+    return h;
+  }
+
+  function renderBrandPickerHtml(drugId, ps) {
+    var curId = state.selectedBrandByDrug[drugId] || (ps.cheapest && ps.cheapest.id) || "";
+    var h = '<div class="bc-rx-sheet-box" role="region" aria-label="Pick brand for ' + esc(drugId) + '">' +
+      '<div class="bc-rx-sheet-h"><b>Pick a brand</b><button type="button" class="bc-rx-back" style="min-width:auto" data-rx="close-brand">Done</button></div>';
+    if (!ps || !ps.options || !ps.options.length) {
+      h += '<div class="bc-rx-sub">Price unavailable for this drug in Drug Database.</div></div>';
+      return h;
+    }
+    for (var i = 0; i < ps.options.length; i++) {
+      var o = ps.options[i];
+      var isOn = String(o.id) === String(curId);
+      h += '<button type="button" class="bc-rx-list-btn' + (isOn ? " on" : "") + '" data-rx="select-brand" data-drug="' + esc(drugId) + '" data-brand-id="' + esc(o.id) + '">' +
+        '<span><b>' + esc(o.brand) + '</b><small>' + esc(o.unitsLabel) + ' · ' + esc(o.pack) + (o.manufacturer ? " · " + esc(o.manufacturer) : "") + '</small></span>' +
+        '<span>' + esc(formatInr(o.courseCost)) + '</span></button>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function renderPatientPickerHtml() {
+    var list = state.patientsCache || [];
+    var h = '<div class="bc-rx-sheet-box" id="bcRxPatientPicker" role="region" aria-label="Add to ICU or Ward Sync patient">' +
+      '<div class="bc-rx-sheet-h"><b>Add antibiotics to patient</b><button type="button" class="bc-rx-back" style="min-width:auto" data-rx="close-patient-picker">Cancel</button></div>';
+    if (!list.length) {
+      h += '<div class="bc-rx-sub">No open or saved ICU / Ward Sync patients found yet. Open a patient in ICU first, or add to current open ICU slot.</div>' +
+        '<button type="button" class="bc-rx-list-btn" data-rx="pick-patient" data-idx="-1"><span><b>Current ICU workspace</b><small>Adds as active ICU treatment lines</small></span><span>Add</span></button>';
+    } else {
+      for (var i = 0; i < list.length; i++) {
+        var pt = list[i];
+        h += '<button type="button" class="bc-rx-list-btn" data-rx="pick-patient" data-idx="' + i + '">' +
+          '<span><b>' + esc(pt.label) + '</b><small>' + esc(pt.src) + (pt.sub ? " · " + esc(pt.sub) : "") + '</small></span>' +
+          '<span>Select</span></button>';
+      }
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function renderEditorHtml() {
+    if (!state.editorOpen) return "";
+    var p = state.patient;
+    var rf = renalCrclCompute(p);
+    var crclTxt = rf ? ("Estimated CrCl: " + rf.value + " mL/min (" + rf.how + ")") : "Kidneys assumed normal (enter SCr mg/dL to compute CrCl)";
+    var cpVals = ["", "A", "B", "C"];
+    var cpLabels = ["None", "CP-A", "CP-B", "CP-C"];
+    var diaVals = ["none", "HD", "PD", "CRRT"];
+
+    return '<div class="bc-rx-editor" id="bcRxEditor">' +
+      '<div class="bc-rx-ed-grid">' +
+        '<div class="bc-rx-fld"><label for="bcRxAge">Age (y)</label><input id="bcRxAge" class="bc-rx-in" type="number" inputmode="decimal" min="1" max="120" data-rx-in="age" value="' + esc(p.age) + '"></div>' +
+        '<div class="bc-rx-fld"><label for="bcRxWeight">Weight (kg)</label><input id="bcRxWeight" class="bc-rx-in" type="number" inputmode="decimal" min="1" max="300" data-rx-in="weight" value="' + esc(p.weight) + '"></div>' +
+        '<div class="bc-rx-fld"><label for="bcRxScr">SCr (mg/dL)</label><input id="bcRxScr" class="bc-rx-in" type="number" inputmode="decimal" step="0.1" min="0" max="30" placeholder="Normal" data-rx-in="scr" value="' + esc(p.scr) + '"></div>' +
+      '</div>' +
+      '<div class="bc-rx-sub" id="bcRxCrclVal">' + esc(crclTxt) + '</div>' +
+      '<div class="bc-rx-fld"><span class="bc-rx-fld-lbl">Sex</span>' +
+        '<div class="bc-rx-seg" role="group" aria-label="Patient sex">' +
+          '<button type="button" data-rx="set-sex" data-val="M" aria-pressed="' + (p.sex !== "F" ? "true" : "false") + '">Male</button>' +
+          '<button type="button" data-rx="set-sex" data-val="F" aria-pressed="' + (p.sex === "F" ? "true" : "false") + '">Female</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bc-rx-fld"><span class="bc-rx-fld-lbl">Liver (Child-Pugh)</span>' +
+        '<div class="bc-rx-seg" role="group" aria-label="Liver function Child-Pugh">' +
+          cpVals.map(function (v, idx) {
+            return '<button type="button" data-rx="set-cp" data-val="' + v + '" aria-pressed="' + (p.childPugh === v ? "true" : "false") + '">' + cpLabels[idx] + '</button>';
+          }).join("") +
+        '</div>' +
+      '</div>' +
+      '<div class="bc-rx-fld"><span class="bc-rx-fld-lbl">Dialysis</span>' +
+        '<div class="bc-rx-seg" role="group" aria-label="Dialysis status">' +
+          diaVals.map(function (v) {
+            return '<button type="button" data-rx="set-dia" data-val="' + v + '" aria-pressed="' + (p.dialysis === v ? "true" : "false") + '">' + (v === "none" ? "None" : v) + '</button>';
+          }).join("") +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderFooterHtml() {
+    var tot = computeTotals();
+    var totTxt = "Price unavailable";
+    if (tot.loadingAny && tot.pricedCount === 0) totTxt = "Calculating cost...";
+    else if (tot.pricedCount > 0) {
+      totTxt = formatInr(tot.minTotal) + " - " + formatInr(tot.typTotal) + (tot.unpricedCount ? " (partial)" : "");
+      if (tot.hasSelection) totTxt = "Selected " + formatInr(tot.selTotal) + " (Range " + formatInr(tot.minTotal) + "-" + formatInr(tot.typTotal) + ")";
+    }
+
+    var toastRow = "";
+    if (state.lastToastText) {
+      toastRow = '<div class="bc-rx-toast" role="status"><span>' + esc(state.lastToastText) + '</span>' +
+        (state.lastUndo ? '<button type="button" class="bc-rx-undo" data-rx="undo-add">Undo</button>' : '') +
+      '</div>';
+    }
+
+    return toastRow +
+      '<div class="bc-rx-tot-row"><span>Total course (cheapest - typical)</span><b class="bc-rx-num-tick">' + esc(totTxt) + '</b></div>' +
+      '<div class="bc-rx-acts">' +
+        '<button type="button" class="bc-rx-pri" data-rx="open-patient-picker">Add to patient</button>' +
+        '<button type="button" class="bc-rx-btn" data-rx="share-report">Share / Report</button>' +
+        '<button type="button" class="bc-rx-btn" data-rx="copy-rx">Copy</button>' +
+      '</div>';
+  }
+
+  function paintFooterStatus() {
+    if (!_dialogEl) return;
+    var ft = _dialogEl.querySelector("#bcRxFoot");
+    if (ft) ft.innerHTML = renderFooterHtml();
+  }
+
+  function paintPartialUpdates() {
+    if (!_dialogEl) return;
+    paintHeaderChipText();
+    var body = _dialogEl.querySelector("#bcRxBody");
+    if (body) body.innerHTML = renderCardsHtml();
+    paintFooterStatus();
+  }
+
+  function paint() {
+    var dlg = ensureDialog();
+    if (!dlg || !state.open) return;
+    var p = state.patient;
+    var daysSum = defaultDaysSummary(state.drugIds, state.daysByDrug);
+
+    // Preserve focused editor input selection cleanly if editor stays open
+    var doc = root.document;
+    var activeId = doc && doc.activeElement && doc.activeElement.id;
+    var activeInRx = activeId && dlg.contains(doc.activeElement);
+
+    if (!dlg.querySelector("#bcRxBody")) {
+      dlg.innerHTML =
+        '<div class="bc-rx-top">' +
+          '<button type="button" class="bc-rx-back" data-rx="close" aria-label="Back to BugCompass">&lsaquo; Back</button>' +
+          '<div class="bc-rx-title-wrap"><h1 class="bc-rx-title" id="bcRxTitle">Start war Rx</h1><div class="bc-rx-sub">Adult dosing &amp; course cost</div></div>' +
+          '<span style="min-width:68px"></span>' +
+        '</div>' +
+        '<div class="bc-rx-head" id="bcRxHead"></div>' +
+        '<div class="bc-rx-body" id="bcRxBody"></div>' +
+        '<div class="bc-rx-foot" id="bcRxFoot"></div>';
+    }
+
+    if (!activeInRx || !state.editorOpen || !/^bcRx(Age|Weight|Scr)$/.test(activeId)) {
+      var head = dlg.querySelector("#bcRxHead");
+      if (head) {
+        head.innerHTML =
+          '<button type="button" class="bc-rx-chipbar" data-rx="toggle-editor" aria-expanded="' + (state.editorOpen ? "true" : "false") + '">' +
+            '<span class="bc-rx-chipbar-lbl" id="bcRxChipLbl">' + esc(formatSummaryChipsText(p, daysSum)) + '</span>' +
+            '<span class="bc-rx-chipbar-edit">' + (state.editorOpen ? "Done" : "Edit") + '</span>' +
+          '</button>' +
+          renderEditorHtml();
+      }
+    } else {
+      paintHeaderChipText();
+    }
+
+    // If user is typing inside per-drug days input, avoid replacing that card input unless needed
+    if (!activeInRx || !doc.activeElement.hasAttribute("data-rx-days")) {
+      var body = dlg.querySelector("#bcRxBody");
+      if (body) body.innerHTML = renderCardsHtml();
+    }
+
+    paintFooterStatus();
+  }
+
+  function bindDialogEvents(dlg) {
+    dlg.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t === dlg) { close(); return; }
+      var btn = t && t.closest ? t.closest("[data-rx]") : null;
+      if (!btn) return;
+      var act = btn.getAttribute("data-rx");
+      var drug = btn.getAttribute("data-drug");
+
+      if (act === "close") { close(); return; }
+      if (act === "toggle-editor") {
+        state.editorOpen = !state.editorOpen;
+        paint();
+        return;
+      }
+      if (act === "set-sex") { state.patient.sex = btn.getAttribute("data-val") === "F" ? "F" : "M"; recomputeSync(); paint(); return; }
+      if (act === "set-cp") { state.patient.childPugh = btn.getAttribute("data-val") || ""; recomputeSync(); paint(); return; }
+      if (act === "set-dia") { state.patient.dialysis = btn.getAttribute("data-val") || "none"; recomputeSync(); paint(); return; }
+
+      if (act === "days-dec" || act === "days-inc") {
+        var cur = getDrugDays(drug);
+        var next = act === "days-inc" ? Math.min(90, cur + 1) : Math.max(1, cur - 1);
+        state.daysByDrug[drug] = next;
+        recomputeSync();
+        paint();
+        return;
+      }
+
+      if (act === "pick-brand") {
+        state.brandPickerDrug = (state.brandPickerDrug === drug) ? null : drug;
+        paint();
+        return;
+      }
+      if (act === "close-brand") {
+        state.brandPickerDrug = null;
+        paint();
+        return;
+      }
+      if (act === "select-brand") {
+        state.selectedBrandByDrug[drug] = btn.getAttribute("data-brand-id");
+        state.brandPickerDrug = null;
+        paint();
+        return;
+      }
+
+      if (act === "open-patient-picker") {
+        var list = [];
+        try {
+          if (root.SMD_DOSECALC && typeof root.SMD_DOSECALC.listPatients === "function") {
+            list = root.SMD_DOSECALC.listPatients() || [];
+          }
+        } catch (err) {}
+        state.patientsCache = list;
+        state.patientPickerOpen = true;
+        paint();
+        var box = dlg.querySelector("#bcRxPatientPicker");
+        if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      if (act === "close-patient-picker") {
+        state.patientPickerOpen = false;
+        paint();
+        return;
+      }
+      if (act === "pick-patient") {
+        var idx = parseInt(btn.getAttribute("data-idx"), 10);
+        var target = (idx >= 0 && state.patientsCache[idx])
+          ? state.patientsCache[idx]
+          : { label: "ICU workspace", kind: "icu_open", patient: null };
+        applyToPatientTarget(target);
+        return;
+      }
+      if (act === "undo-add") {
+        if (state.lastUndo) {
+          try { state.lastUndo(); } catch (err2) {}
+          state.lastUndo = null;
+          toastMsg("Removed antibiotics from patient");
+        }
+        return;
+      }
+
+      if (act === "copy-rx") {
+        var txt = buildCopyText();
+        try {
+          if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) {
+            root.navigator.clipboard.writeText(txt).then(function () {
+              toastMsg("Prescription copied");
+            }).catch(function () { toastMsg("Prescription ready"); });
+            return;
+          }
+        } catch (err3) {}
+        toastMsg("Prescription copied");
+        return;
+      }
+
+      if (act === "share-report") {
+        buildRxReportHtmlAsync().then(function (html) {
+          try {
+            if (root.SMD_NATIVE && typeof root.SMD_NATIVE.sharePdfFromHtml === "function") {
+              root.SMD_NATIVE.sharePdfFromHtml(html, "bugcompass-rx", "BugCompass prescription").catch(function () {});
+              return;
+            }
+          } catch (e1) {}
+          try {
+            var pw = root.open("", "_blank");
+            if (pw && pw.document) {
+              pw.document.open();
+              pw.document.write(html);
+              pw.document.close();
+              setTimeout(function () { try { pw.focus(); pw.print(); } catch (x) {} }, 220);
+              return;
+            }
+          } catch (e2) {}
+          toastMsg("Report generated");
+        });
+        return;
+      }
+    });
+
+    dlg.addEventListener("input", function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var k = t.getAttribute("data-rx-in");
+      if (k) {
+        if (k === "age") {
+          var an = parseFloat(t.value);
+          state.patient.age = (isFinite(an) && an > 0) ? Math.min(120, an) : 40;
+        } else if (k === "weight") {
+          var wn = parseFloat(t.value);
+          state.patient.weight = (isFinite(wn) && wn > 0) ? Math.min(300, wn) : 60;
+        } else if (k === "scr") {
+          state.patient.scr = String(t.value || "").trim();
+        }
+        recomputeSync();
+        paintPartialUpdates();
+        return;
+      }
+      var dk = t.getAttribute("data-rx-days");
+      if (dk) {
+        var dn = parseInt(t.value, 10);
+        if (isFinite(dn) && dn >= 1) {
+          state.daysByDrug[dk] = Math.min(90, dn);
+          recomputeSync();
+          paintHeaderChipText();
+          // Refresh dose summary & price on that card only
+          var card = dlg.querySelector('[data-rx-card="' + dk + '"]');
+          var dr = state.resultsByDrug[dk];
+          var ps = state.priceStateByDrug[dk];
+          if (card && dr) {
+            var dEl = card.querySelector(".bc-rx-dose");
+            if (dEl) dEl.textContent = dr.doseSummary;
+            var uEl = card.querySelector(".bc-rx-units");
+            if (uEl) uEl.textContent = (ps && ps.available && ps.cheapest) ? ps.cheapest.unitsLabel : "";
+            var pMain = card.querySelector(".bc-rx-price-main");
+            if (pMain && ps && ps.available && ps.cheapest) {
+              var selId = state.selectedBrandByDrug[dk];
+              var selOpt = null;
+              if (selId && ps.options) {
+                for (var oi = 0; oi < ps.options.length; oi++) {
+                  if (String(ps.options[oi].id) === String(selId)) { selOpt = ps.options[oi]; break; }
+                }
+              }
+              var pb = pMain.querySelector("b"), psEl = pMain.querySelector("small");
+              if (pb) {
+                pb.textContent = selOpt
+                  ? ("Selected: " + formatInr(selOpt.courseCost) + " (" + selOpt.brand + ") · Typical " + formatInr(ps.typicalCost))
+                  : ("Cheapest: " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ") · Typical " + formatInr(ps.typicalCost));
+              }
+              if (psEl) {
+                psEl.textContent = selOpt
+                  ? ("Cheapest option: " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ") · " + ps.options.length + " brands")
+                  : (ps.cheapest.pack + (ps.cheapest.manufacturer ? " · " + ps.cheapest.manufacturer : ""));
+              }
+            }
+          }
+          paintFooterStatus();
+        }
+      }
+    });
+
+    dlg.addEventListener("cancel", function (e) {
+      e.preventDefault();
+      close();
+    });
+  }
+
+  /* ------------------------------------------------------------- Public API --- */
+  function setPatient(p, sourceLabel) {
+    state.patient = clonePatient(Object.assign({}, p || {}, { sourceLabel: sourceLabel || (p && p.sourceLabel) || "" }));
+  }
+
+  function clearPatientMemory() {
+    state.patient = defaultPatient();
+    state.patientsCache = [];
+    state.lastUndo = null;
+    state.lastToastText = "";
+  }
+
+  function open(opts) {
+    if (!on()) return false;
+    opts = opts || {};
+    var doc = root.document;
+    _lastTrigger = doc && doc.activeElement ? doc.activeElement : null;
+
+    var drugs = Array.isArray(opts.drugs) ? opts.drugs.slice(0, 4)
+      : (root.BC_UI && root.BC_UI._state && Array.isArray(root.BC_UI._state.cart) ? root.BC_UI._state.cart.slice(0, 4) : []);
+    state.drugIds = drugs;
+    if (opts.patient) setPatient(opts.patient, opts.source || "");
+    if (opts.fromHost) state.fromHost = opts.fromHost;
+    state.editorOpen = !!opts.openEditor;
+    state.brandPickerDrug = null;
+    state.patientPickerOpen = false;
+    state.open = true;
+
+    var dlg = ensureDialog();
+    paint();
+    if (dlg && typeof dlg.showModal === "function" && !dlg.open) {
+      try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); }
+    } else if (dlg) {
+      dlg.setAttribute("open", "");
+    }
+    refreshAllAsync();
+    return true;
+  }
+
+  function close() {
+    state.open = false;
+    state.brandPickerDrug = null;
+    state.patientPickerOpen = false;
+    if (_dialogEl) {
+      try {
+        if (typeof _dialogEl.close === "function" && _dialogEl.open) _dialogEl.close();
+        else _dialogEl.removeAttribute("open");
+      } catch (e) {
+        _dialogEl.removeAttribute("open");
+      }
+    }
+    if (_lastTrigger && typeof _lastTrigger.focus === "function") {
+      try { _lastTrigger.focus({ preventScroll: true }); } catch (e2) {}
+    }
+    _lastTrigger = null;
+  }
+
+  var API = {
+    on: on,
+    open: open,
+    close: close,
+    setPatient: setPatient,
+    clearPatientMemory: clearPatientMemory,
+    DRUG_MAP: DRUG_MAP,
+    SAFETY_LINE: SAFETY_LINE,
+    resolveDrugDose: resolveDrugDose,
+    priceBrandsForDrug: priceBrandsForDrug,
+    formatSummaryChipsText: formatSummaryChipsText,
+    buildCopyText: buildCopyText,
+    _setRulesCache: function (r) { _rulesCache = r; },
+    _state: state
+  };
+
+  root.BC_RX = API;
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+})(typeof window !== "undefined" ? window : globalThis);

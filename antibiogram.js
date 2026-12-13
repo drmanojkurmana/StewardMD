@@ -999,12 +999,19 @@
     _rotateDismissed = false;
     if (opts && opts.tab) tab = opts.tab;
     if (opts && opts.scope && window.ABG_V2) window.ABG_V2.state.scope = opts.scope;
-    if (root) { root.classList.add("on"); document.body.style.overflow = "hidden"; enableRotate(); if (opts) render(); return; }
+    if (opts && opts.rxPatient && window.BC_RX && typeof window.BC_RX.setPatient === "function") {
+      window.BC_RX.setPatient(opts.rxPatient, opts.rxSource || "");
+    }
+    var overHost = !!(opts && (opts.fromHost === "icu" || opts.fromHost === "ward"));
+    if (root) {
+      if (overHost) root.classList.add("abg-over-host");
+      root.classList.add("on"); document.body.style.overflow = "hidden"; enableRotate(); if (opts) render(); return;
+    }
     injectCSS();
     // smd-books-keep: page numbers here are source locators ("page 12"), not textbook citations for
     // the app-wide book scrub (emoji-icons.js) to remove.
     // no-druglink (pro): drug-link.js leaves names in this data screen plain (no glow, no bold).
-    root = document.createElement("div"); root.className = "abg smd-books-keep" + (pro() ? " abg-pro no-druglink" : ""); root.id = "abgOverlay";
+    root = document.createElement("div"); root.className = "abg smd-books-keep" + (pro() ? " abg-pro no-druglink" : "") + (overHost ? " abg-over-host" : ""); root.id = "abgOverlay";
     root.innerHTML = shell();
     document.body.appendChild(root);
     render();
@@ -1013,7 +1020,11 @@
     document.body.style.overflow = "hidden";
     enableRotate();
   }
-  function close() { if (root) { root.classList.remove("on"); document.body.style.overflow = ""; } disableRotate(); }
+  function close() {
+    if (root) { root.classList.remove("on"); root.classList.remove("abg-over-host"); document.body.style.overflow = ""; }
+    disableRotate();
+    try { if (window.BC_RX && typeof window.BC_RX.clearPatientMemory === "function") window.BC_RX.clearPatientMemory(); } catch (e) {}
+  }
 
   /* ─────────────── Rotation: unlock for the wide grid + rotate hint ─────────────── */
   var _isPortrait = function () {
@@ -1836,6 +1847,7 @@
     s.textContent = [
       ".abg{--bg:#F8FAFC;--panel:#FFFFFF;--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--tl:#0F766E;--tls:#CCFBF1;--f:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;position:fixed;inset:0;z-index:950;background:var(--bg);color:var(--ink);font-family:var(--f);display:flex;flex-direction:column;opacity:0;transform:translateY(8px);transition:opacity .22s cubic-bezier(.2,.8,.2,1),transform .22s cubic-bezier(.2,.8,.2,1);pointer-events:none}",
       ".abg.on{opacity:1;transform:none;pointer-events:auto}",
+      ".abg.abg-over-host{z-index:12600}",
       "body.dark .abg{--bg:#0B0F19;--panel:#111827;--ink:#F1F5F9;--mut:#94A3B8;--line:#1E293B;--tls:#0d3b36}",
       ".abg-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}",
       "body.dark .abg-top{background:rgba(17,24,39,.88)}",

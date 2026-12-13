@@ -2513,7 +2513,7 @@ window.openExternal = function (u) {
 <script src="/specialty-kits.js?v=kits11.ef23a9daa6" defer></script>
 <script src="/renal-dose.js?v=rd2-pick1" defer></script>
 <!-- Dose calculator (dose-calc.js): flag smd_dose_calc, DEFAULT ON (owner 2026-09-28); "0" hides it. Rules: data/dose-rules.json.gz (scripts/build-dose-rules.mjs). vault/modules/Dose Calculator.md -->
-<script src="/dose-calc.js?v=dc6-v4" defer></script>
+<script src="/dose-calc.js?v=dc6-v4-bc5" defer></script>
 <!-- ResearchMD (Phase 1.2): flag smd_research, DEFAULT ON (owner 2026-11-24); "0" turns it off. vault/modules/ResearchMD.md -->
 <script>/* FASTUP 1.2: ResearchMD loads on first open when smd_fastup_lazy is on; otherwise these are written back as the same defer tags here (fastup-lazy.js). */(window.SMD_LAZY?SMD_LAZY.block:function(n,s){for(var i=0;i<s.length;i++)document.write('<script src="'+s[i]+'" defer><\/script>');})("research",[
 "/research-contracts.js?v=ra1-scir2-1",
@@ -2687,13 +2687,14 @@ window.openExternal = function (u) {
      (default ON; ?haptics=0 disables). Loads after native-bridge so Capacitor.Plugins exists. -->
 <script src="/power-state.js?v=pwr2-text1" defer></script>
 <script src="/haptics.js?v=gold348-hap3-and1-cele1-follow1-rmd1" defer></script>
-<script src="/antibiogram-flags.js?v=abgf3-bc1" defer></script>
+<script src="/antibiogram-flags.js?v=abgf3-bc5" defer></script>
 <script src="/antibiogram-v2.js?v=abgv20-pro1-qa2-undo1-ipad3-ob2v1" defer></script>
-<script src="/bug-compass-safety.js?v=bc4" defer></script>
-<script src="/bug-compass-engine.js?v=bc4" defer></script>
-<script src="/bug-compass-art.js?v=bc4" defer></script>
-<script src="/bug-compass-ui.js?v=bc4" defer></script>
-<script src="/antibiogram.js?v=gold992-rotate-fix-nobooks1-abg6-pro1-red1-ipad2-fu1-ds5-bc1" defer></script>
+<script src="/bug-compass-safety.js?v=bc5" defer></script>
+<script src="/bug-compass-engine.js?v=bc5" defer></script>
+<script src="/bug-compass-art.js?v=bc5" defer></script>
+<script src="/bug-compass-ui.js?v=bc5" defer></script>
+<script src="/bug-compass-rx.js?v=bc5" defer></script>
+<script src="/antibiogram.js?v=gold992-rotate-fix-nobooks1-abg6-pro1-red1-ipad2-fu1-ds5-bc5" defer></script>
 <script src="/ref-ui.js?v=r2a" defer></script>
 <script src="/govschemes.js?v=gs4-catsearch-ipad1-r2a" defer></script>
 <script src="/icd.js?v=hardlocal3-us1-conv5-ipad1-r2a" defer></script>
@@ -2745,7 +2746,7 @@ window.openExternal = function (u) {
 <!-- Clinical vocabulary registry (SMD_VOCAB) - deterministic offline finding autocomplete for the
      ICU complaint/finding picker. Separate from disease scoring; maps to existing canonical finding IDs. -->
 <script src="/clinical-vocab.js?v=gold363" defer></script>
-<script src="/icu.js?v=hardlocal3-qa24-fr1r925-pushdiag1-dosecalc1-cel1-pm2-wg1-mkai1-mkw1-la1-snd1-grp1-ui1-kit1-ov1-ty2-wpick1-fu36-phi1-digest1-mkproof3-secicu1" defer></script>
+<script src="/icu.js?v=hardlocal3-qa24-fr1r925-pushdiag1-dosecalc1-cel1-pm2-wg1-mkai1-mkw1-la1-snd1-grp1-ui1-kit1-ov1-ty2-wpick1-fu36-phi1-digest1-mkproof3-secicu1-bc5" defer></script>
 <script src="/discharge-ghis.js?v=dg1" defer></script>
 
 <!-- WardSynQ shadow observation of GHIS ingest. BOTH DEFAULT OFF and neither ships enabled.
@@ -3086,7 +3087,7 @@ window.openExternal = function (u) {
 <!-- G2: the offline outbox for the six bedside writes (window.WARD_OFFLINE). Before ward.js, which uses it. -->
 <script src="/ward-offline.js?v=3" defer></script>
 <script src="/ward-labels.js?v=1-sid1-tok1" defer></script>
-<script src="/ward.js?v=ward76-tele1-pm1-mkai1-mkw1-ipad2" defer></script>
+<script src="/ward.js?v=ward76-tele1-pm1-mkai1-mkw1-ipad2-bc5" defer></script>
 <!-- Discharge summary workstation (window.DISCHARGE). Reads the assembled summary, lets a treating
      clinician correct it section by section, and signs it into an immutable version. Opened from a
      discharged patient on the ward screen: DISCHARGE.open({orgId, encounterId}). -->
