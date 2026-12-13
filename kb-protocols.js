@@ -560,7 +560,11 @@
   function renderReader(p) {
     st.view = "reader"; st.openId = p.id;
     shell(readerHTML(p, { idPrefix: "kbp", back: true, brand: true }));
-    var body = bodyEl(); if (body) body.scrollTop = 0;
+    var body = bodyEl();
+    if (body) {
+      if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(body);
+      body.scrollTop = 0;
+    }
   }
   // Every navigation bumps st.nav, so a protocol that finishes loading after the user moved on
   // (back, another tab, closed the sheet) is dropped instead of painting over what they chose.

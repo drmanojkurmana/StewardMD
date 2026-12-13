@@ -22,6 +22,30 @@
     }
     return s;
   }
+  var BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  function gatedBankPath(url) {
+    if (G.KBFigure && G.KBFigure.gatedBankPath) return G.KBFigure.gatedBankPath(url);
+    var RM = G.SMD_REMOTE_MEDIA;
+    if (RM && RM.key) return RM.key(url, { remoteBundle: G.SMD_REMOTE_MEDIA_ON === 1, isGated: RM.isGatedPath });
+    return null;
+  }
+  function libImgAttrs(src) {
+    var url = imgUrl(src);
+    return gatedBankPath(url) ? 'src="' + BLANK_IMG + '" data-kb-src="' + esc(url) + '"' : 'src="' + esc(url) + '"';
+  }
+  function stripImgHTML(e) {
+    var url = imgUrl(e.s), alt = esc(e.a || e.t);
+    var ar = Number(e.ar);
+    var style = (ar > 0 && isFinite(ar)) ? ' style="--igl-ar:' + ar.toFixed(4) + '"' : "";
+    var attrs = (G.KBFigure && G.KBFigure.imgAttrs)
+      ? G.KBFigure.imgAttrs(url)
+      : libImgAttrs(e.s);
+    return '<span class="igl-media-box kb-fig-loading"' + style + '><img class="kb-img-loading" ' + attrs +
+      ' alt="' + alt + '" loading="lazy" decoding="async"></span>';
+  }
+  function imgMatchSrc(i) {
+    return String(i.getAttribute("data-kb-src") || i.getAttribute("data-smd-rm") || i.getAttribute("src") || "");
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -246,7 +270,7 @@
     r.querySelector(".igl-body").innerHTML = '<p class="igl-intro">Every captioned image in the app, in one place. Pick a system to browse, or search across all of them.</p>' +
       '<div class="igl-sysgrid">' + ix.systems.map(function (s) {
         return '<button type="button" class="igl-sys" data-igl="sys" data-v="' + esc(s.slug) + '">' +
-          '<span class="igl-sysimg"><img src="' + esc(imgUrl(s.sample)) + '" alt="" loading="lazy" decoding="async"></span>' +
+          '<span class="igl-sysimg"><img ' + libImgAttrs(s.sample) + ' alt="" loading="lazy" decoding="async"></span>' +
           '<span class="igl-sysname">' + esc(s.name) + '</span><span class="igl-syscount">' + s.count.toLocaleString() + " images</span></button>";
       }).join("") + "</div>";
   }
@@ -262,8 +286,8 @@
     r.querySelector(".igl-body").innerHTML =
       (shown.length ? '<div class="igl-grid">' + shown.map(function (e, i) {
         return '<button type="button" class="igl-card" data-igl="open" data-i="' + i + '">' +
-          '<span class="igl-thumb smd-wm-host"><img src="' + esc(imgUrl(e.s)) +
-          '" alt="' + esc(e.a || e.t) + '" loading="lazy" decoding="async">' + (G.SMD_WM ? G.SMD_WM.html(e.s) : "") + '</span>' +
+          '<span class="igl-thumb smd-wm-host"><img ' + libImgAttrs(e.s) +
+          ' alt="' + esc(e.a || e.t) + '" loading="lazy" decoding="async">' + (G.SMD_WM ? G.SMD_WM.html(e.s) : "") + '</span>' +
           '<span class="igl-cardt">' + esc(e.t) + '</span><span class="igl-cardf">' + esc(e.f) + " · " + esc(e.k) + "</span></button>";
       }).join("") + "</div>" : '<p class="igl-empty">No images match. Try a shorter search or clear a filter.</p>') +
       (list.length > S.shown ? '<button type="button" class="igl-more" data-igl="more">Show more (' +
@@ -317,7 +341,7 @@
     var file = String(e.s || "").split("/").pop(), tries = 0;
     (function find() {
       var ov = document.getElementById("dxOverlay"), img = null;
-      if (ov && file) img = [].filter.call(ov.querySelectorAll("img"), function (i) { return String(i.getAttribute("src") || "").indexOf(file) >= 0 && i.getClientRects().length; })[0];
+      if (ov && file) img = [].filter.call(ov.querySelectorAll("img"), function (i) { return imgMatchSrc(i).indexOf(file) >= 0 && i.getClientRects().length; })[0];
       if (img) { try { img.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (x) { img.scrollIntoView(); } return; }
       if (++tries < 25) setTimeout(find, 200);
     })();
@@ -354,7 +378,7 @@
       (G.SMD_IMGZOOM ? '<button type="button" class="igl-vnav" data-igl="vreport" aria-label="Report this image">Report</button>' : "") + '</div>' +
       '<div class="igl-vstage">' + (animBase(e)
         ? '<video class="igl-vimg" autoplay loop muted playsinline disablepictureinpicture aria-label="' + esc(e.a || e.t) + '"></video>'
-        : '<img class="igl-vimg" src="' + esc(imgUrl(e.s)) + '" alt="' + esc(e.a || e.t) + '" draggable="false">') + '</div>' +
+        : '<img class="igl-vimg" ' + libImgAttrs(e.s) + ' alt="' + esc(e.a || e.t) + '" draggable="false">') + '</div>' +
       '<div class="igl-vmeta"><h2>' + esc(e.t) + '</h2><p class="igl-vcap">' + esc(e.c) + "</p>" +
       '<p class="igl-vfrom">From ' + esc(e.f) + (e.rn && e.rn !== e.t ? ": " + esc(e.lk === "kb" && e.kn ? e.kn : e.rn) : "") + " · " + esc(e.k) + "</p>" +
       (credit ? '<p class="igl-vcredit">' + esc(credit) + "</p>" : "") + viewerLinks(e) + "</div>";
@@ -746,7 +770,7 @@
       box.innerHTML = '<h3 class="igl-strip-h">Pictures and animations</h3><div class="igl-strip-row">' +
         list.map(function (e, i) {
           return '<button type="button" class="igl-strip-it" data-i="' + i + '" aria-label="' + esc(e.t) + '">' +
-            '<img src="' + esc(imgUrl(e.s)) + '" alt="' + esc(e.a || e.t) + '" loading="lazy" decoding="async">' +
+            stripImgHTML(e) +
             (e.k === "Animation" ? '<span class="igl-strip-play" aria-hidden="true">&#9654;</span>' : "") +
             '<span class="igl-strip-t">' + esc(e.t) + "</span></button>";
         }).join("") + "</div>";
@@ -755,6 +779,7 @@
         if (b) openList(list, +b.getAttribute("data-i"));
       });
       if (opts.before && opts.before.parentNode === host) host.insertBefore(box, opts.before); else host.appendChild(box);
+      if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(box);
       return list.length;
     }, function () { return 0; });
   }
@@ -805,7 +830,7 @@
         refs.forEach(function (x) { var s = P.ix.sys[x[0]]; if (slugs.indexOf(s) < 0) slugs.push(s); });
       });
       if (!places.length) return 0;
-      var shown = [].map.call(host.querySelectorAll("img"), function (i) { return String(i.getAttribute("src") || "").split("/").pop(); });
+      var shown = [].map.call(host.querySelectorAll("img"), function (i) { return imgMatchSrc(i).split("/").pop(); });
       return Promise.all(slugs.map(loadSystem)).then(function () {
         var count = 0, seen = {};
         places.forEach(function (p) {
@@ -820,7 +845,7 @@
           fig.className = "igl-inl" + (list.length === 1 ? " igl-inl-one" : "");
           fig.innerHTML = '<div class="igl-strip-row">' + list.map(function (e, i) {
             return '<button type="button" class="igl-strip-it" data-i="' + i + '" aria-label="' + esc(e.t) + '">' +
-              '<img src="' + esc(imgUrl(e.s)) + '" alt="' + esc(e.a || e.t) + '" loading="lazy" decoding="async">' +
+              stripImgHTML(e) +
               (e.k === "Animation" ? '<span class="igl-strip-play" aria-hidden="true">&#9654;</span>' : "") +
               '<span class="igl-strip-t">' + esc(list.length === 1 ? (e.c || e.t) : e.t) + "</span></button>";
           }).join("") + "</div>";
@@ -829,6 +854,7 @@
             if (b) openList(list, +b.getAttribute("data-i"));
           });
           p.at.parentNode.insertBefore(fig, p.at.nextSibling);
+          if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(fig);
           count += list.length;
         });
         return count;
