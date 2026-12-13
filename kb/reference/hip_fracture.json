@@ -57,16 +57,17 @@
       "Overlooking underlying osteoporosis and failing to institute secondary prevention"
     ],
     "references": [
-      "Apley & Solomon's System of Orthopaedics and Fractures"
+      "Apley & Solomon's System of Orthopaedics and Fractures",
+      "National Institute for Health and Care Excellence. Hip fracture: management (CG124), updated January 2023"
     ],
     "crossLinks": [],
     "management": [
-      "Early surgery, generally within a day or two of admission, to reduce complications",
-      "Arthroplasty (hemiarthroplasty or total hip replacement) for displaced intracapsular fractures in older patients",
+      "Surgery on the day of or the day after admission to reduce complications, correcting anaemia, anticoagulation or uncontrolled diabetes promptly so they do not delay it",
+      "Cemented arthroplasty for displaced intracapsular fractures in older patients, offering total hip replacement rather than hemiarthroplasty to those who walked outdoors with no more than a stick, are fit for it, and are expected to stay independent beyond 2 years",
       "Internal fixation to preserve the femoral head for undisplaced intracapsular fractures and in younger patients",
-      "Internal fixation with a dynamic hip screw or intramedullary device for extracapsular fractures",
+      "Internal fixation for extracapsular fractures: a sliding hip screw for trochanteric fractures up to the lesser trochanter (not reverse oblique), and an intramedullary nail for subtrochanteric fractures",
       "Multimodal analgesia including regional fascia iliaca nerve blocks, with venous thromboembolism prophylaxis",
-      "Orthogeriatric co-management with early mobilisation and prevention of delirium, pressure sores and chest infection",
+      "Orthogeriatric co-management with physiotherapy and mobilisation from the day after surgery and prevention of delirium, pressure sores and chest infection",
       "Osteoporosis treatment with bisphosphonates or other bone-protective agents plus falls prevention for secondary fracture prevention"
     ]
   },
@@ -100,7 +101,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Early surgery, generally within a day or two of admission, to reduce complications"
+          "action": "Targeted management: Surgery on the day of or the day after admission to reduce complications, correcting anaemia, anticoagulation or uncontrolled diabetes promptly so they do not delay it"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -142,7 +143,7 @@
         ],
         [
           "Management Strategy",
-          "Early surgery, generally within a day or two of admission, to reduce complications",
+          "Surgery on the day of or the day after admission to reduce complications",
           "Core treatment modality"
         ],
         [
@@ -270,7 +271,7 @@
           "parameter": "Early surgery",
           "cells": [
             {
-              "text": "Generally within a day or two of admission"
+              "text": "On the day of or the day after admission"
             }
           ],
           "cite": "c1"
@@ -279,7 +280,7 @@
           "parameter": "Arthroplasty",
           "cells": [
             {
-              "text": "Hemiarthroplasty or total hip replacement"
+              "text": "Cemented; total hip replacement if previously walking outdoors with at most a stick and fit"
             }
           ],
           "cite": "c1"
@@ -297,7 +298,7 @@
           "parameter": "Dynamic hip screw or intramedullary nail",
           "cells": [
             {
-              "text": "Fixation of trochanteric fractures"
+              "text": "Sliding hip screw for trochanteric; nail for subtrochanteric"
             }
           ],
           "cite": "c1"
@@ -377,7 +378,7 @@
         {
           "id": "n7",
           "type": "action",
-          "text": "Early surgery, generally within a day or two of admission",
+          "text": "Surgery on the day of or the day after admission",
           "cite": "c1"
         },
         {
@@ -395,7 +396,7 @@
         {
           "id": "n10",
           "type": "action",
-          "text": "Orthogeriatric co-management with early mobilisation",
+          "text": "Orthogeriatric co-management with physiotherapy and mobilisation from the day after surgery",
           "cite": "c1"
         },
         {

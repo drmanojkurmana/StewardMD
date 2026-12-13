@@ -84,16 +84,17 @@
     ],
     "prognosis": "Course is variable: some patients have a self-limited monophasic illness, others a chronic intermittent pattern, and a subset develop chronic destructive polyarthritis. Most patients respond well to anti-inflammatory and immunosuppressive therapy, though macrophage activation syndrome significantly increases morbidity and mortality.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Chapter on Rheumatoid Arthritis and related autoinflammatory/systemic rheumatic disease section covering Adult-onset Still disease"
+      "Harrison's Principles of Internal Medicine, 22e, Chapter on Rheumatoid Arthritis and related autoinflammatory/systemic rheumatic disease section covering Adult-onset Still disease",
+      "Fautrel B, et al. EULAR/PReS recommendations for the diagnosis and management of Still's disease, comprising systemic juvenile idiopathic arthritis and adult-onset Still's disease. Ann Rheum Dis 2024;83(12):1614"
     ],
     "crossLinks": [
       "systemic_lupus_erythematosus"
     ],
     "management": [
-      "Non-steroidal anti-inflammatory drugs for mild disease, with systemic corticosteroids as the mainstay for active systemic or articular disease.",
-      "Steroid-sparing therapy with methotrexate, and biologic agents targeting interleukin-1 (anakinra, canakinumab) or interleukin-6 (tocilizumab) for refractory or systemic-predominant disease.",
+      "Limit NSAIDs to fever and joint pain during the diagnostic work-up, as no trials support them; use systemic corticosteroids for active disease, aiming for under 0.1 mg/kg/day by month 3 and inactive disease off steroids by month 6.",
+      "Start an interleukin-1 inhibitor (anakinra, canakinumab) or interleukin-6 inhibitor (tocilizumab) as early as possible once the diagnosis is established, to avoid prolonged steroids, with methotrexate as a steroid-sparing option; treat to target, aiming for inactive disease and ultimately drug-free remission, and taper biologics only after 3 to 6 months of inactive disease off steroids.",
       "Vigilant surveillance for macrophage activation syndrome through ferritin, blood counts, liver function and coagulation.",
-      "Aggressive treatment of macrophage activation syndrome with pulsed corticosteroids, anakinra or ciclosporin.",
+      "Aggressive treatment of macrophage activation syndrome with high-dose corticosteroids, considering anakinra (often above standard doses), ciclosporin or an interferon-gamma inhibitor such as emapalumab as part of initial therapy.",
       "Monitoring of disease activity, joint damage and drug toxicity.",
       "Multidisciplinary rheumatology-led care, with escalation for macrophage activation syndrome or cardiac involvement such as pericarditis or myocarditis."
     ]
@@ -121,7 +122,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Non-steroidal anti-inflammatory drugs for mild disease, with systemic corticosteroids as the mainstay for active systemic or articular disease."
+          "action": "Targeted management: Limit NSAIDs to fever and joint pain during the diagnostic work-up, as no trials support them; use systemic corticosteroids for active disease, aiming for under 0.1 mg/kg/day by month 3 and inactive disease off steroids by month 6."
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -163,7 +164,7 @@
         ],
         [
           "Management Strategy",
-          "Non-steroidal anti-inflammatory drugs for mild disease, with systemic corticosteroids as the mainstay for active systemic or",
+          "NSAIDs only during work-up; steroids tapered to stop by month 6",
           "Core treatment modality"
         ],
         [
@@ -542,7 +543,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "NSAIDs and prednisone 0.5 to 1 mg/kg/day",
+          "text": "Prednisone 0.5 to 1 mg/kg/day plus an early IL-1 or IL-6 inhibitor",
           "cite": "c3"
         },
         {

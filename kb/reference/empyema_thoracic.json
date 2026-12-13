@@ -55,13 +55,15 @@
     ],
     "references": [
       "Nelson Textbook of Pediatrics, 22e",
-      "Bailey & Love's Short Practice of Surgery"
+      "Bailey & Love's Short Practice of Surgery",
+      "Roberts ME, Rahman NM, Maskell NA, et al. British Thoracic Society Guideline for pleural disease. Thorax. 2023;78(Suppl 3):s1-s42.",
+      "Rahman NM, Maskell NA, West A, et al. Intrapleural use of tissue plasminogen activator and DNase in pleural infection (MIST2). N Engl J Med. 2011;365(6):518-526."
     ],
     "crossLinks": [],
     "management": [
       "Prompt intravenous antibiotics targeting the causative organisms of parapneumonic infection, tailored to culture results and local resistance",
       "Pleural drainage by ultrasound-guided intercostal chest-tube insertion",
-      "Intrapleural fibrinolytics instilled through the chest drain to break down loculations in the fibrinopurulent stage",
+      "Intrapleural tPA 10 mg plus DNase 5 mg twice daily for 3 days when drainage stops with a residual collection (BTS 2023, based on MIST2 in adults); a lower tPA dose of 5 mg can be used where bleeding risk is higher, and tPA or DNase alone is not recommended",
       "Thoracoscopic (VATS) debridement for organised, loculated disease not responding to drainage, with decortication where a thick fibrous peel restricts the lung",
       "Supportive care with oxygen, analgesia, antipyretics, nutrition and fluids",
       "Monitoring of fever, inflammatory markers and imaging for resolution, with testing for tuberculosis where relevant",
@@ -301,10 +303,10 @@
           "cite": "c1"
         },
         {
-          "parameter": "Intrapleural fibrinolytics",
+          "parameter": "Intrapleural tPA plus DNase",
           "cells": [
             {
-              "text": "Break loculations in the fibrinopurulent stage"
+              "text": "Adults: tPA 10 mg plus DNase 5 mg twice daily for 3 days for a residual collection; not either alone (BTS 2023)"
             }
           ],
           "cite": "c1"
@@ -396,7 +398,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "Intrapleural fibrinolytics for loculated collections",
+          "text": "Intrapleural tPA plus DNase for a residual collection",
           "cite": "c1"
         },
         {

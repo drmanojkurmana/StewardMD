@@ -54,14 +54,16 @@
     ],
     "references": [
       "Sleisenger and Fordtran's Gastrointestinal and Liver Disease",
-      "British Society of Gastroenterology guidance on microscopic colitis"
+      "British Society of Gastroenterology guidance on microscopic colitis",
+      "Miehlke S et al: European guidelines on microscopic colitis: United European Gastroenterology and European Microscopic Colitis Group statements and recommendations. United European Gastroenterol J 9:13, 2021",
+      "Nguyen GC et al: American Gastroenterological Association Institute guideline on the medical management of microscopic colitis. Gastroenterology 150:242, 2016"
     ],
     "crossLinks": [],
     "management": [
       "Oral budesonide as first-line therapy to induce remission",
-      "Withdraw implicated drugs such as non-steroidal anti-inflammatory drugs, proton-pump inhibitors and other culprit agents",
+      "Withdraw drugs whose start matches symptom onset, such as non-steroidal anti-inflammatory drugs, proton-pump inhibitors and SSRIs",
       "Antidiarrhoeal agents such as loperamide for mild symptoms, with bile-acid sequestrants where bile-acid malabsorption contributes",
-      "Escalate refractory or steroid-dependent disease to immunomodulators or biologic therapy",
+      "Use low-dose budesonide maintenance for relapsing disease, and escalate budesonide-refractory disease to thiopurines, anti-TNF drugs or vedolizumab; mesalazine, probiotics and systemic prednisolone are not recommended",
       "Screen for and treat associated coeliac disease with a gluten-free diet, and associated autoimmune thyroid disease",
       "Reassure regarding the benign course with no increased colorectal cancer risk, and re-treat relapses with repeat budesonide courses"
     ]
@@ -284,7 +286,7 @@
           "parameter": "Withdraw culprit drugs",
           "cells": [
             {
-              "text": "NSAIDs, proton-pump inhibitors and other agents"
+              "text": "NSAIDs, proton-pump inhibitors and SSRIs whose start matches symptom onset"
             }
           ],
           "cite": "c1"
@@ -302,7 +304,7 @@
           "parameter": "Refractory disease",
           "cells": [
             {
-              "text": "Immunomodulators or biologic therapy"
+              "text": "Thiopurine, anti-TNF or vedolizumab after budesonide failure; not mesalazine"
             }
           ],
           "cite": "c1"

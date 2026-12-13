@@ -60,14 +60,15 @@
     ],
     "references": [
       "Williams Obstetrics",
-      "Novak's Gynecology"
+      "Novak's Gynecology",
+      "American College of Obstetricians and Gynecologists. Committee Opinion No. 712: Intrapartum Management of Intraamniotic Infection. Obstet Gynecol 2017;130(2):e95-e101 (reaffirmed 2022). doi:10.1097/AOG.0000000000002236"
     ],
     "crossLinks": [],
     "management": [
-      "Start prompt broad-spectrum intravenous antibiotics covering ascending genital flora — a penicillin combined with an aminoglycoside and anaerobic cover such as metronidazole or clindamycin",
+      "Start prompt intravenous antibiotics covering ascending genital flora: ampicillin 2 g every 6 hours plus gentamicin (2 mg/kg load then 1.5 mg/kg every 8 hours, or 5 mg/kg daily), with cefazolin, clindamycin or vancomycin substituted for ampicillin in penicillin allergy (ACOG 2017)",
       "Expedite delivery, since the infection will not resolve while the pregnancy continues, with mode guided by obstetric conditions and foetal status",
       "Give supportive sepsis care with antipyretics, intravenous fluids and oxygen, guided by continuous maternal observation and foetal heart-rate monitoring",
-      "Continue antibiotics into the postpartum period, particularly after caesarean, to prevent endometritis",
+      "After caesarean, give one more dose plus anaerobic cover (clindamycin 900 mg or metronidazole 500 mg); after vaginal birth do not continue antibiotics routinely, only for bacteraemia, persistent fever or endometritis risk; infection alone is rarely a reason for caesarean",
       "Arrange neonatal team attendance at delivery and paediatric evaluation of the newborn for early-onset sepsis",
       "Monitor for and manage maternal complications including uterine atony with postpartum haemorrhage and wound infection",
       "Escalate to critical care when maternal sepsis progresses to septic shock or organ dysfunction"
@@ -265,7 +266,7 @@
           "parameter": "Broad-spectrum antibiotics",
           "cells": [
             {
-              "text": "Intravenous penicillin with an aminoglycoside and anaerobic cover such as metronidazole or clindamycin"
+              "text": "IV ampicillin plus gentamicin; cefazolin, clindamycin or vancomycin if penicillin allergic"
             },
             {
               "text": "Ascending genital flora"
@@ -301,10 +302,10 @@
           "parameter": "Postpartum antibiotics",
           "cells": [
             {
-              "text": "Continue antibiotics after delivery, particularly after caesarean"
+              "text": "One extra dose with anaerobic cover after caesarean; not routine after vaginal birth"
             },
             {
-              "text": "Prevents endometritis"
+              "text": "Guided by fever, bacteraemia and endometritis risk"
             }
           ],
           "cite": "c1"
@@ -411,7 +412,7 @@
         {
           "id": "n10",
           "type": "action",
-          "text": "Continue antibiotics after delivery, particularly after caesarean",
+          "text": "One extra dose with anaerobic cover after caesarean; not routine after vaginal birth",
           "cite": "c1"
         },
         {

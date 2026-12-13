@@ -21,7 +21,7 @@
       "Chronic toxicity is often precipitated by renal impairment, hypokalaemia, hypomagnesaemia, hypercalcaemia, and interacting drugs, and occurs at lower levels than acute overdose",
       "In acute overdose, hyperkalaemia results from poisoning of the sodium-potassium pump and is an important marker of severity and prognosis",
       "Digoxin-specific antibody fragments (digoxin immune Fab) are the definitive antidote and are indicated for life-threatening arrhythmia, significant hyperkalaemia in acute poisoning, or haemodynamic instability",
-      "In acute toxicity, treat hyperkalaemia cautiously and avoid intravenous calcium, which is traditionally cautioned against for fear of worsening myocardial contracture",
+      "Digoxin-specific antibody is the first treatment for hyperkalaemia; intravenous calcium was traditionally avoided for fear of myocardial contracture, but this rests on weak evidence and it need not be withheld in life-threatening hyperkalaemia",
       "Correct hypokalaemia and hypomagnesaemia in chronic toxicity, as these potentiate glycoside effects and provoke arrhythmias",
       "Bradyarrhythmias may respond to atropine and temporary pacing, but definitive treatment of serious toxicity is the specific antibody"
     ],
@@ -51,21 +51,24 @@
     "pitfalls": [
       "Overlooking chronic toxicity because the digoxin level is only modestly raised",
       "Failing to correct hypokalaemia and hypomagnesaemia that perpetuate arrhythmia in chronic toxicity",
-      "Giving intravenous calcium for hyperkalaemia in acute digoxin poisoning, traditionally avoided",
+      "Relying on standard hyperkalaemia treatment instead of giving digoxin-specific antibody; the old ban on intravenous calcium is weakly supported, but antibody is the treatment of choice",
       "Delaying digoxin-specific antibody in a patient with life-threatening arrhythmia or severe hyperkalaemia"
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "WHO/national toxicology guidance"
+      "WHO/national toxicology guidance",
+      "Mowry JB et al: Extracorporeal treatment for digoxin poisoning: systematic review and recommendations from the EXTRIP Workgroup. Clin Toxicol 54:103, 2016",
+      "Levine M et al: The effects of intravenous calcium in patients with digoxin toxicity. J Emerg Med 40:41, 2011"
     ],
     "crossLinks": [],
     "management": [
       "Digoxin-specific antibody fragments (digoxin immune Fab) as the definitive antidote for life-threatening arrhythmia, significant hyperkalaemia in acute poisoning or haemodynamic instability",
       "Immediate cessation of digoxin and review and withdrawal of interacting or precipitating drugs",
-      "Correct electrolytes, replacing potassium and magnesium in chronic toxicity with hypokalaemia or hypomagnesaemia, while treating acute hyperkalaemia cautiously and avoiding intravenous calcium",
+      "Correct electrolytes, replacing potassium and magnesium in chronic toxicity with hypokalaemia or hypomagnesaemia, while treating hyperkalaemia first with digoxin-specific antibody; the traditional ban on intravenous calcium rests on weak evidence and a retrospective study in chronic toxicity found no harm, so calcium need not be withheld in life-threatening hyperkalaemia, though data in acute overdose are lacking",
       "Activated charcoal for recent significant ingestion, with attention to airway protection",
       "Manage bradyarrhythmias and conduction block with atropine and temporary pacing if needed, and treat ventricular arrhythmias including with magnesium",
       "Continuous cardiac monitoring with serial digoxin levels, potassium and renal function",
+      "Do not use haemodialysis to remove digoxin, which is mostly bound in tissue; it should not replace digoxin-specific antibody (EXTRIP 2016)",
       "Early involvement of toxicology or the poisons information service"
     ]
   },
@@ -413,7 +416,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "Replace potassium and magnesium in chronic toxicity; avoid IV calcium in acute",
+          "text": "Replace potassium and magnesium in chronic toxicity; treat hyperkalaemia with digoxin antibody first",
           "cite": "c1"
         },
         {

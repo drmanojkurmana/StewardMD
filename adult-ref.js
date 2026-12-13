@@ -147,7 +147,7 @@
   }
   function sourcesHtml() {
     var S = doc.sources || {};
-    return '<section class="nh-card"><h3>Sources</h3><div class="ar-srcs">' + Object.keys(S).map(function (k) {
+    return '<section class="nh-card"><h3>References</h3><div class="ar-srcs">' + Object.keys(S).map(function (k) {
       var s = S[k]; return "<div><b>" + esc(s.title) + "</b><br>" + esc(s.publisher || "") + (s.url ? '<br><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + "</a>" : "") + (s.accessed ? "<br>Accessed " + esc(s.accessed) : "") + (s.licence ? "<br>" + esc(s.licence) : "") + "</div>";
     }).join("") + "</div></section>";
   }

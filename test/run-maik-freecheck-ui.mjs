@@ -1,4 +1,4 @@
-// Real-browser test: MaiK FreeCheck shows "Not found in the cited sources: <items>. Check before use."
+// Real-browser test: MaiK FreeCheck shows "Not found in the cited references: <items>. Check before use."
 // using existing .maik-verify styles without blocking or rewriting the answer, and honours ?freecheck=0.
 //   node test/run-maik-freecheck-ui.mjs      (CHROME=/path/to/chrome to override the browser)
 import { spawn } from 'node:child_process';
@@ -150,7 +150,7 @@ try {
 
   ok(/Start amoxicillin 999 mg PO TDS for 21 days or inventicillin 250 mg daily\./.test(sseInfo.bubText),
     'answer text is intact and never blocked or rewritten');
-  ok(sseInfo.fcText === 'Not found in the cited sources: 999 mg, 21 days, inventicillin. Check before use.',
+  ok(sseInfo.fcText === 'Not found in the cited references: 999 mg, 21 days, inventicillin. Check before use.',
     'exact quiet line shown: ' + JSON.stringify(sseInfo.fcText));
   ok(sseInfo.role === 'note' && sseInfo.hasVerifyClass, 'uses .maik-verify with role="note"');
   ok(!sseInfo.overflow && sseInfo.fitsWidth, `390px mobile layout has no horizontal overflow (fitsWidth=${sseInfo.fitsWidth})`);
@@ -178,7 +178,7 @@ try {
   await ask('Management of unusual xyzzy digoxin toxicity?');
   const gotJson = await until(`(()=>{const bs=document.querySelectorAll('#maikBody .maik-b.ai');const b=bs[bs.length-1];return !!(b&&/Administer digoxin 500 mg once daily/.test(b.innerText||''));})()`, 15000);
   const jsonFc = await ev(`(()=>{const bs=document.querySelectorAll('#maikBody .maik-b.ai');const b=bs[bs.length-1];return (b&&b.querySelector('.maik-freecheck')||{}).innerText||'';})()`);
-  ok(gotJson && jsonFc === 'Not found in the cited sources: 500 mg. Check before use.',
+  ok(gotJson && jsonFc === 'Not found in the cited references: 500 mg. Check before use.',
     'JSON /explain path renders quiet line: ' + JSON.stringify(jsonFc));
 
   // 4. Supported answer (no unsupported items -> no .maik-freecheck)

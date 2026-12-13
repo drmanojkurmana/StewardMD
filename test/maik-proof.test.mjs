@@ -292,7 +292,7 @@ test("Phase 2: computeCoverage computes honest coverage grades and omits when no
   const high = MaiKProof.computeCoverage([{ supported: true }, { supported: true }, { supported: true }, { supported: false }]);
   assert.equal(high.level, "high");
   assert.equal(high.pct, 75);
-  assert.equal(high.text, "High source coverage · 3/4 sentences");
+  assert.equal(high.text, "High reference coverage · 3/4 sentences");
   assert.doesNotMatch(high.text, /correct|accurate|true|verified/i);
 
   const mid = MaiKProof.computeCoverage([{ supported: true }, { supported: false }]);
@@ -306,7 +306,7 @@ test("Phase 2: computeCoverage computes honest coverage grades and omits when no
   assert.equal(none.level, "none");
 
   assert.equal(MaiKProof.renderCoverageHTML([{ supported: true }], false), "");
-  assert.ok(MaiKProof.renderCoverageHTML([{ supported: true }], true).includes("High source coverage · 1/1 sentence"));
+  assert.ok(MaiKProof.renderCoverageHTML([{ supported: true }], true).includes("High reference coverage · 1/1 sentence"));
 });
 
 test("Phase 2: parseClinicalStructure & renderStructuredHTML render calm cards, drop empty Danger signs, and keep chat prose plain", () => {

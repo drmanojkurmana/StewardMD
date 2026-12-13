@@ -312,11 +312,11 @@ test("client reasoning.js: maikCompose renders quiet unsupported line and honour
   };
   const pkg = { reasoning: { differential: [] } };
   const htmlOn = makeCompose(null)(pkg, { text: "Give amoxicillin 999 mg.", unsupported: ["999 mg", "inventicillin"] });
-  assert.match(htmlOn, /Not found in the cited sources: 999 mg, inventicillin\. Check before use\./);
+  assert.match(htmlOn, /Not found in the cited references: 999 mg, inventicillin\. Check before use\./);
   assert.match(htmlOn, /class="maik-verify maik-freecheck"/);
 
   const htmlOff = makeCompose("0")(pkg, { text: "Give amoxicillin 999 mg.", unsupported: ["999 mg"] });
-  assert.doesNotMatch(htmlOff, /Not found in the cited sources/);
+  assert.doesNotMatch(htmlOff, /Not found in the cited references/);
 });
 
 test("client home.js: freeCheckOn defaults ON, supports ?freecheck=0/1, and maikFreeCheckText formats cleanly", () => {
@@ -341,10 +341,10 @@ test("client home.js: freeCheckOn defaults ON, supports ?freecheck=0/1, and maik
 
   const { api } = runWith("");
   assert.equal(api.maikFreeCheckText([]), "");
-  assert.equal(api.maikFreeCheckText(["999 mg", "inventicillin"]), "Not found in the cited sources: 999 mg, inventicillin. Check before use.");
+  assert.equal(api.maikFreeCheckText(["999 mg", "inventicillin"]), "Not found in the cited references: 999 mg, inventicillin. Check before use.");
   assert.equal(
     api.maikFreeCheckText(["1 mg", "2 mg", "3 mg", "4 mg", "5 mg", "6 mg", "7 mg", "8 mg", "9 mg", "10 mg"]),
-    "Not found in the cited sources: 1 mg, 2 mg, 3 mg, 4 mg, 5 mg, 6 mg, 7 mg, 8 mg (+2 more). Check before use."
+    "Not found in the cited references: 1 mg, 2 mg, 3 mg, 4 mg, 5 mg, 6 mg, 7 mg, 8 mg (+2 more). Check before use."
   );
   assert.doesNotMatch(api.maikFreeCheckText(["999 mg"]), /[\u2013\u2014]/, "no en-dash or em-dash in app-facing text");
 });

@@ -57,14 +57,15 @@
     ],
     "references": [
       "Mandell, Douglas and Bennett's Principles and Practice of Infectious Diseases",
-      "UpToDate: BK polyomavirus-associated nephropathy in kidney transplantation"
+      "UpToDate: BK polyomavirus-associated nephropathy in kidney transplantation",
+      "Kotton CN, Kamar N, Wojciechowski D, et al. The Second International Consensus Guidelines on the Management of BK Polyomavirus in Kidney Transplantation. Transplantation 2024;108(9):1834-1866. doi:10.1097/TP.0000000000004976"
     ],
     "crossLinks": [],
     "management": [
-      "Reduction of net immunosuppression — lowering calcineurin-inhibitor and antiproliferative agent exposure — as the primary intervention to enable immune clearance of the virus",
-      "Guide therapy by quantitative plasma BK virus DNA surveillance, intervening at viraemia before nephropathy becomes established",
+      "Reduction of net immunosuppression, lowering antiproliferative and calcineurin-inhibitor exposure in predefined steps, as the primary intervention to enable immune clearance of the virus",
+      "Guide therapy by plasma BK virus DNA screening (monthly to month 9, then every 3 months to 2 years), reducing immunosuppression when loads stay above 1000 copies/mL for over 2 weeks (probable nephropathy) or exceed 10,000 copies/mL (presumptive nephropathy)",
       "Confirm and stage disease with allograft biopsy and SV40 large T antigen immunostaining, distinguishing nephropathy from concurrent acute rejection",
-      "Consider adjunctive agents such as intravenous immunoglobulin, leflunomide or cidofovir where reduction of immunosuppression alone fails, acknowledging limited evidence",
+      "Current evidence does not support intravenous immunoglobulin, leflunomide, cidofovir or fluoroquinolones; offer a clinical trial where reduction of immunosuppression alone fails",
       "Relieve ureteric stenosis or obstruction where it complicates infection",
       "Manage under transplant nephrology with serial graft-function monitoring, balancing viral control against rejection risk"
     ]
@@ -110,7 +111,7 @@
     },
     {
       "id": "bk_virus_nephropathy-bk-polyomavirus-nephropathy-bkpyvan-kidney-transplant-total-management-tts-2024-international-consensus-kdigo-ast",
-      "title": "BK Polyomavirus Nephropathy (BKPyVAN — Kidney Transplant) Total Management (TTS 2024 International Consensus / KDIGO / AST)",
+      "title": "BK Polyomavirus Nephropathy (BKPyVAN, Kidney Transplant) Total Management (TTS 2024 International Consensus / KDIGO / AST)",
       "page": "/kb/pathways/bk-polyomavirus-nephropathy-bkpyvan-kidney-transplant-total-management-tts-2024-international-consensus-kdigo-ast.html"
     }
   ],
@@ -306,7 +307,7 @@
           "parameter": "Adjunctive agents",
           "cells": [
             {
-              "text": "Intravenous immunoglobulin, leflunomide or cidofovir where reduction alone fails"
+              "text": "Not supported by current evidence (IVIG, leflunomide, cidofovir, fluoroquinolones); offer a trial where reduction alone fails"
             },
             {
               "text": "Limited evidence"
@@ -410,7 +411,7 @@
         {
           "id": "n11",
           "type": "action",
-          "text": "Consider IVIG, leflunomide or cidofovir where reduction fails; evidence is limited",
+          "text": "If reduction fails, consider a clinical trial; IVIG, leflunomide and cidofovir are not supported",
           "cite": "c1"
         },
         {

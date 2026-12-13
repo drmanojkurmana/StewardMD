@@ -45,7 +45,7 @@
   function hy(t) { return window.KBHy ? window.KBHy.html(t || "") : esc(t || ""); }
 
   var KIND = { diagnostic: "Diagnostic criteria and key values", ddx: "Differential diagnosis", treatment: "Treatment" };
-  var NOTE = '<p class="kbv2-foot">AI-drafted from cited sources. Not clinician reviewed.</p>';
+  var NOTE = '<p class="kbv2-foot">AI-drafted from cited references. Not clinician reviewed.</p>';
   // A flowchart that only works a problem up belongs with Diagnosis; anything that treats goes to Management.
   function fcKind(fc) {
     var t = String(fc.title || "").toLowerCase();
@@ -77,7 +77,7 @@
   function srcLine(vt, cites) {
     var seen = [], out = [];
     (vt.rows || []).forEach(function (r) { var c = r.cite; if (c && seen.indexOf(c) < 0) { seen.push(c); if (cites[c]) out.push(esc(cites[c])); } });
-    return out.length ? '<p class="kbv2-foot kbv2-src">Source: ' + out.join("; ") + "</p>" : "";
+    return out.length ? '<p class="kbv2-foot kbv2-src">Reference: ' + out.join("; ") + "</p>" : "";
   }
   /* Illustrations for the disease page (figures[] in kb/reference and kb/diseases, carried by
    * kb/tools/build-kb-v2.mjs): drawn svg-spec pathways plus image figures. Images reuse the
@@ -115,7 +115,7 @@
    * single-slot form. */
   function render(x, kind) {
     var cites = {};
-    // Owner 2026-11-27: the internal "Tables PDF" working source is never shown as a Source line
+    // Owner 2026-11-27: the internal "Tables PDF" working file is never shown as a Reference line
     // (stripped from kb/ data too; this guards a bucket cached before that rebuild).
     (x.citations || []).forEach(function (c) { if (!/^Tables PDF/i.test(String(c.label || ""))) cites[c.id] = c.label || c.id; });
     var fcs = x.flowcharts || [], vts = x.valueTables || [];
@@ -225,7 +225,7 @@
       });
       var u = list(x.urgent);
       if (u) h += '<section class="kbh-sec kbh-urgent"><h5>Get urgent care if</h5>' + u + "</section>";
-      return h + '<p class="kbh-note">' + (x.status === "ai_drafted" ? "AI-drafted from cited sources. Not clinician reviewed. " : "") + "Plain-language leaflet for the patient.</p>";
+      return h + '<p class="kbh-note">' + (x.status === "ai_drafted" ? "AI-drafted from cited references. Not clinician reviewed. " : "") + "Plain-language leaflet for the patient.</p>";
     }
     function fillH(slot) {
       if (slot.getAttribute("data-kbh-done")) return;

@@ -47,7 +47,7 @@
     var rv = (doc && doc.review) || {};
     if (rv.status === "verified") return '<span class="nh-ok">Verified</span>';
     if (rv.status && rv.status !== "ai_drafted" && rv.by) return '<span class="nh-ok">Reviewed by ' + esc(rv.by) + (rv.date ? ", " + esc(rv.date) : "") + "</span>";
-    return '<span class="nh-draft" title="AI-drafted from the cited sources; not yet approved by a neonatologist">Draft</span>';
+    return '<span class="nh-draft" title="AI-drafted from the cited references; not yet approved by a neonatologist">Draft</span>';
   }
   /* Licence fix (licneo): the app shows our own-words summary (`text`), never the verbatim
    * source quote (`quote` stays in the data file as internal provenance for validate.mjs).
@@ -300,7 +300,7 @@
     css();
     if (!root) {
       root = D.createElement("div"); root.id = "neoHub"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", "Neonatal tools");
-      root.innerHTML = '<div class="nh-top"><button type="button" class="nh-x" data-nh="back" aria-label="Back">‹ Close</button><div class="nh-t">Neonatal</div><span class="nh-beta" title="Beta: AI-drafted from cited sources, awaiting neonatologist review">Beta</span></div><div class="nh-body"></div>';
+      root.innerHTML = '<div class="nh-top"><button type="button" class="nh-x" data-nh="back" aria-label="Back">‹ Close</button><div class="nh-t">Neonatal</div><span class="nh-beta" title="Beta: AI-drafted from cited references, awaiting neonatologist review">Beta</span></div><div class="nh-body"></div>';
       root.addEventListener("click", onClick);
       root.addEventListener("input", onInput);
       root.addEventListener("change", onInput);

@@ -91,15 +91,17 @@
     "severityClassification": "Severity is staged largely by oxygenation. Moderate-to-severe disease is defined by an initial room-air PaO2 <70 mmHg or an alveolar-arterial oxygen gradient >=35 mmHg; this threshold identifies patients (with HIV, and probably other immunodeficiencies) who benefit from adjunctive glucocorticoids in addition to specific antimicrobial therapy. Arterial blood-gas measurement both aids diagnosis and directs treatment by staging severity (Harrison 22e p.1731, 1734).",
     "references": [
       "Harrison 22e p.1730-1734 (Ch.227, Pneumocystis Infections)",
-      "Harrison 22e p.1730 (Ch.208, HIV/AIDS clinical manifestations - PCP)"
+      "Harrison 22e p.1730 (Ch.208, HIV/AIDS clinical manifestations - PCP)",
+      "NIH, CDC and HIVMA/IDSA. Guidelines for the prevention and treatment of opportunistic infections in adults and adolescents with HIV: Pneumocystis pneumonia (clinicalinfo.hiv.gov)",
+      "Early adjunctive corticosteroid therapy in HIV-negative severe pneumocystis pneumonia: a propensity-matched multicentre study. Thorax 2025"
     ],
     "crossLinks": [],
     "management": [
-      "First-line therapy is high-dose co-trimoxazole for confirmed or strongly suspected infection",
-      "Adjunctive corticosteroids for moderate-to-severe disease with significant hypoxaemia to reduce respiratory deterioration and mortality",
+      "First-line therapy is high-dose co-trimoxazole for confirmed or strongly suspected infection, given for 21 days in HIV-associated disease",
+      "Adjunctive prednisone for 21 days, started within 72 hours, in HIV-associated disease with room-air PaO2 below 70 mmHg or an A-a gradient of 35 mmHg or more; in HIV-negative patients the benefit is unproven, and a 2025 matched cohort study found no lower 90-day mortality",
       "Alternative regimens for sulfa intolerance or treatment failure, such as clindamycin with primaquine, intravenous pentamidine, or atovaquone for milder disease",
       "Supportive care with supplemental oxygen and ventilatory support for respiratory failure",
-      "Address the underlying immunosuppression with antiretroviral therapy in HIV and review of immunosuppressive or glucocorticoid regimens",
+      "Address the underlying immunosuppression, starting antiretroviral therapy within 2 weeks of diagnosis in HIV where possible, and reviewing immunosuppressive or glucocorticoid regimens",
       "Secondary prophylaxis with co-trimoxazole after treatment until immune reconstitution, and primary prophylaxis in at-risk immunocompromised hosts",
       "Escalate to critical care for progressive hypoxaemia, and adjust immunosuppression in transplant recipients"
     ]
@@ -127,7 +129,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: First-line therapy is high-dose co-trimoxazole for confirmed or strongly suspected infection"
+          "action": "Targeted management: First-line therapy is high-dose co-trimoxazole for confirmed or strongly suspected infection, given for 21 days in HIV-associated disease"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -169,7 +171,7 @@
         ],
         [
           "Management Strategy",
-          "First-line therapy is high-dose co-trimoxazole for confirmed or strongly suspected infection",
+          "First-line therapy is high-dose co-trimoxazole for confirmed or strongly suspected infection, given for 21 days in HIV-associated disease",
           "Core treatment modality"
         ],
         [

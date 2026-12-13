@@ -78,7 +78,9 @@
     "severityClassification": "Nonsevere disease limited to the lungs or other non-CNS sites is distinguished from severe disease or CNS involvement; severe/CNS cryptococcosis is treated with induction, consolidation, and maintenance phases (p.1705).",
     "references": [
       "Harrison 22e p.1703-1706",
-      "Harrison 22e p.1606-1607"
+      "Harrison 22e p.1606-1607",
+      "World Health Organization. Guidelines for diagnosing, preventing and managing cryptococcal disease among adults, adolescents and children living with HIV. Geneva: WHO; 2022",
+      "Ngan NTT, Flower B, Day JN. Treatment of Cryptococcal Meningitis: How Have We Got Here and Where are We Going? Drugs 2022;82(12):1237-1249. doi:10.1007/s40265-022-01757-5"
     ],
     "crossLinks": [
       "MENINGITIS",
@@ -86,6 +88,7 @@
     ],
     "management": [
       "Treat meningoencephalitis and severe disease with induction antifungal therapy combining liposomal amphotericin B and flucytosine",
+      "In HIV-associated meningitis, the WHO preferred induction is a single 10 mg/kg dose of liposomal amphotericin B with flucytosine 100 mg/kg/day in 4 doses and fluconazole 1200 mg daily for 14 days, then fluconazole 800 mg daily for 8 weeks",
       "Follow induction with consolidation and prolonged maintenance therapy using the azole fluconazole",
       "Control raised intracranial pressure in meningitis with repeated therapeutic lumbar punctures and cerebrospinal fluid diversion where needed",
       "Address the underlying immune deficit by starting or optimising antiretroviral therapy in HIV, timed to reduce immune reconstitution inflammatory syndrome, and by reducing immunosuppression where feasible",
@@ -421,7 +424,7 @@
               "text": "WHO preferred induction in people with HIV"
             },
             {
-              "text": "Flucytosine and fluconazole for 2 weeks; less toxic, as effective as older standard"
+              "text": "Liposomal amphotericin B 10 mg/kg once; flucytosine and fluconazole 1200 mg daily for 2 weeks; less toxic, as effective as older standard"
             }
           ],
           "cite": "c3"
@@ -445,7 +448,7 @@
               "text": "After consolidation"
             },
             {
-              "text": "6 to 12 months without HIV; in HIV continue until CD4 >100 cells/uL on ART"
+              "text": "6 to 12 months without HIV; in HIV 200 mg daily until CD4 is above 200 cells/uL with an undetectable viral load on ART"
             }
           ],
           "cite": "c2"
@@ -493,13 +496,13 @@
               "text": "CRAg-positive without meningitis on screening"
             },
             {
-              "text": "Dose not stated in opened sources"
+              "text": "Blood CrAg titre 1:320 or lower; continue until on ART with CD4 above 200 cells/uL; titre 1:640 or higher is treated as meningitis"
             }
           ],
           "cite": "c1"
         }
       ],
-      "footnote": "Avoid echinocandins (inactive) and prophylactic dexamethasone in HIV-associated disease (higher mortality). Doses for amphotericin, flucytosine and fluconazole were not stated in the opened sources."
+      "footnote": "Avoid echinocandins (inactive) and prophylactic dexamethasone in HIV-associated disease (higher mortality). Doses for amphotericin, flucytosine and fluconazole were not stated in the opened references."
     },
     {
       "id": "cryptococcosis-ddx-2",
@@ -639,7 +642,7 @@
           "cite": "c5"
         }
       ],
-      "footnote": "The source groups the first four rows as one block of mixed settings; source footnotes (a) and (b) are not legible."
+      "footnote": "The reference groups the first four rows as one block of mixed settings; reference footnotes (a) and (b) are not legible."
     },
     {
       "id": "cryptococcosis-diagnostic-3",
@@ -773,7 +776,7 @@
           "cite": "c6"
         }
       ],
-      "footnote": "The source column headings leave a gap between 4 and 6 months."
+      "footnote": "The reference column headings leave a gap between 4 and 6 months."
     }
   ],
   "flowcharts": [
