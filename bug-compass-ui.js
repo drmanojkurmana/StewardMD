@@ -3463,7 +3463,8 @@
     ".bc-handoff-row{display:flex}.bc-handoff-btn{width:100%}",
 
     /* Table view */
-    ".bc-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid var(--line);border-radius:12px}",
+    ".bc-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;background:var(--panel);border:1px solid var(--line);border-radius:12px}" +
+    ".bc-tbl th:first-child,.bc-tbl td:first-child{position:sticky;left:0;z-index:1;background:var(--panel)}",
     ".bc-tbl{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font:500 12.5px var(--f);font-variant-numeric:tabular-nums}",
     ".bc-tbl th,.bc-tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}",
     ".bc-tbl th{font:600 12px var(--f);color:var(--mut);background:var(--panel)}",
