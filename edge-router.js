@@ -460,6 +460,13 @@
     return resultFor(cands[0], text, "rules", null);
   }
   function route(text, ctx) {
+    try {
+      if (G.SMD_LAZY_BOOT && G.SMD_LAZY_BOOT.isLazy && G.SMD_LAZY_BOOT.isLazy("calculators") && !G.SMD_LAZY_BOOT.loaded("calculators") && !(ctx && ctx._lazyDone)) {
+        var nextCtx = { _lazyDone: true };
+        if (ctx && ctx.patient_session_id != null) nextCtx.patient_session_id = ctx.patient_session_id;
+        return G.SMD_LAZY_BOOT.load("calculators").then(function () { return route(text, nextCtx); }, function () { return route(text, nextCtx); });
+      }
+    } catch (e) {}
     stats.requests++;
     if (!flagOn()) return Promise.resolve(null);
     if (guarded(text)) { stats.passed++; return Promise.resolve(null); }

@@ -79,9 +79,9 @@
   // Wrap what already exists; for anything defined later (a lazily loaded module), intercept the
   // assignment so the notice cannot be bypassed by load order.
   Object.keys(COPY).forEach(function (key) {
-    if (window[key]) { wrap(window[key], key); return; }
+    if (window[key] && !window[key].__lazyBoot) { wrap(window[key], key); return; }
     try {
-      var held;
+      var held = window[key];
       Object.defineProperty(window, key, {
         configurable: true,
         get: function () { return held; },
