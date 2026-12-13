@@ -1,4 +1,4 @@
-// Accessibility P1 (audit 08-platform): pinch zoom allowed, 44px hit areas, labelled switches.
+// Accessibility P1 (audit 08-platform): 44px hit areas, labelled switches. Zoom stays LOCKED (owner rule 2026-12-13).
 // Static contract tests over the shipped sources; the rendered scan lives in test/run-a11y-zoom-ui.mjs.
 // node --test --experimental-test-module-mocks --experimental-sqlite test/a11y-zoom.test.mjs
 import { test } from "node:test";
@@ -11,18 +11,18 @@ const home = read("home.js");
 const css = read("redesign-system.css");
 const bug = read("bug-report.js");
 
-test("viewport allows pinch zoom but keeps device width and cover", () => {
+// Owner rule 2026-12-13: the app NEVER zooms (pinch, double-tap or input focus). Do not remove this lock.
+test("viewport locks zoom: maximum-scale=1 and user-scalable=no, keeps device width and cover", () => {
   const m = html.match(/<meta name="viewport" content="([^"]+)">/);
   assert.ok(m, "viewport meta present");
   assert.match(m[1], /width=device-width/);
   assert.match(m[1], /viewport-fit=cover/);
-  assert.ok(!/user-scalable/.test(m[1]), "no user-scalable lock");
-  assert.ok(!/maximum-scale/.test(m[1]), "no maximum-scale lock");
+  assert.match(m[1], /maximum-scale=1(\.0)?/, "maximum-scale lock (stops double-tap and focus zoom)");
+  assert.match(m[1], /user-scalable=no/, "user-scalable lock");
 });
 
-test("no document-level gesture cancellation blocks iOS pinch zoom", () => {
-  assert.ok(!/gesturestart/.test(html) || !/preventDefault/.test(html.split("gesturestart")[0].slice(-400)), "gesture guard removed");
-  assert.ok(!html.includes('["gesturestart","gesturechange","gestureend"].forEach'), "gesture preventDefault listener gone");
+test("iOS pinch is blocked by a document-level gesture guard", () => {
+  assert.ok(html.includes('["gesturestart","gesturechange","gestureend"].forEach'), "gesture preventDefault listener present");
 });
 
 test("canvas gesture surfaces keep their own touch-action handling", () => {
