@@ -33,8 +33,8 @@
     // Brand-name search — returns individual brands whose name matches q (e.g.
     // "pantocid"). Degrades to empty if the API predates the endpoint (404 → null).
     searchBrands: function (q, limit) { return api("/brand-search?q=" + encodeURIComponent(q || "") + "&limit=" + (limit || 12)).then(function (d) { return d || { results: [], unavailable: true }; }); },
-    composition: function (name, sort, tier, limit, offset, q) {
-      return api("/composition?name=" + encodeURIComponent(name) + "&sort=" + (sort || "relevance") + "&tier=" + (tier || "all") + "&limit=" + (limit || PAGE) + "&offset=" + (offset || 0) + (q ? "&q=" + encodeURIComponent(q) : ""));
+    composition: function (name, sort, tier, limit, offset, q, form) {
+      return api("/composition?name=" + encodeURIComponent(name) + "&sort=" + (sort || "relevance") + "&tier=" + (tier || "all") + "&limit=" + (limit || PAGE) + "&offset=" + (offset || 0) + (q ? "&q=" + encodeURIComponent(q) : "") + (form ? "&form=" + encodeURIComponent(form) : ""));
     },
     // A-to-Z browse of molecule names (composition only — no brands). Null if the deployed API
     // predates the endpoint, so the caller can fall back to the on-device formulary.
@@ -121,9 +121,12 @@
    * Drugs Database — full-screen browser overlay (window.MEDDB)
    * ============================================================ */
   var root = null, q2 = "", t2 = null;
-  var st = { name: null, sort: "relevance", tier: "all", info: null, brands: [], total: 0, offset: 0, loading: false, bq: "" };
+  var st = { name: null, sort: "relevance", tier: "all", info: null, brands: [], total: 0, offset: 0, loading: false, loadingMore: false, bq: "", compSeq: 0, bqSeq: 0 };
   var TIER_LABEL = { all: "", branded: "top-branded", generic: "top-generic" };
+  var SORT_LABEL = { relevance: "Relevance", price_asc: "Price: Low to high", price_desc: "Price: High to low" };
+  var SORT_SHORT = { relevance: "Relevance", price_asc: "Low to high", price_desc: "High to low" };
   var monoCache = {};
+  var nppaBareCache = {};
 
   // Shared monochrome SVG icon accessor (window.ICONS catalog from home.js); guarded for
   // load order with an empty-string fallback. Keeps the Drugs Database (#dbOverlay) chrome
@@ -598,28 +601,30 @@
   }
 
   // Resolve molecule detail when bare composition has no direct D1 row (e.g. "Tirzepatide")
-  function resolveMoleculeDetail(name) {
+  function resolveMoleculeDetail(name, seq) {
     var base = (typeof clinicalKey === "function") ? clinicalKey(name) : name;
     MEDAPI.searchCompositions(base, 8).then(function (res) {
+      if (seq && seq !== st.compSeq) return;
       var hits = (res && res.results) || [];
       var withBrands = hits.filter(function (h) { return (h.brands || 0) > 0; });
       if (withBrands.length) {
         var top = withBrands[0];
         st._variantComp = top.composition;
         MEDAPI.composition(top.composition, st.sort, st.tier, PAGE, 0, st.bq).then(function (vd) {
+          if (seq && seq !== st.compSeq) return;
           if (vd && vd.brands && vd.brands.length) {
-            st.info = { composition: name, "class": vd["class"] || compClass(name, ""), action_class: vd.action_class, habit_forming: vd.habit_forming };
+            st.info = { composition: name, "class": vd["class"] || compClass(name, ""), action_class: vd.action_class, habit_forming: vd.habit_forming, ceilingPrice: vd.ceilingPrice };
             st.total = vd.total || vd.brands.length;
-            st.brands = vd.brands;
+            st.brands = sortBrands(vd.brands, st.sort);
             renderDetail();
             return;
           }
           fallbackMoleculeDetail(name);
-        }).catch(function () { fallbackMoleculeDetail(name); });
+        }).catch(function () { if (!seq || seq === st.compSeq) fallbackMoleculeDetail(name); });
         return;
       }
       fallbackMoleculeDetail(name);
-    }).catch(function () { fallbackMoleculeDetail(name); });
+    }).catch(function () { if (!seq || seq === st.compSeq) fallbackMoleculeDetail(name); });
   }
 
   function fallbackMoleculeDetail(name) {
@@ -629,43 +634,83 @@
     renderDetail();
   }
 
+  /* ---- deterministic brand price sort ---- */
+  function sortBrands(brands, sort) {
+    var list = (brands || []).slice();
+    if (sort !== "price_asc" && sort !== "price_desc") return list;
+    var asc = sort === "price_asc";
+    list.sort(function (a, b) {
+      var av = (a && a.mrp != null && a.mrp !== "") ? Number(a.mrp) : NaN;
+      var bv = (b && b.mrp != null && b.mrp !== "") ? Number(b.mrp) : NaN;
+      var aOk = typeof av === "number" && isFinite(av);
+      var bOk = typeof bv === "number" && isFinite(bv);
+      if (aOk !== bOk) return aOk ? -1 : 1;
+      if (aOk && av !== bv) return asc ? (av - bv) : (bv - av);
+      return String((a && a.brand) || "").localeCompare(String((b && b.brand) || ""));
+    });
+    return list;
+  }
+
   /* ---- composition detail view ---- */
   function openComposition(name, sort, tier) {
     try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("drugs_ddi") && !SMD_LAZY_BOOT.loaded("drugs_ddi")) SMD_LAZY_BOOT.load("drugs_ddi").catch(function () {}); } catch (e) {}
     ensureRoot();
     if (!root.classList.contains("on")) { root.classList.add("on"); document.body.classList.add("db-lock"); }
     if (st.name !== name) { st.bq = ""; st._variantComp = null; }
-    st.name = name; st.sort = sort || "relevance"; st.tier = tier || "all"; st.info = null; st.brands = []; st.total = 0; st.offset = 0;
+    st.name = name; st.sort = sort || "relevance"; st.tier = tier || "all"; st.info = null; st.brands = []; st.total = 0; st.offset = 0; st.loadingMore = false;
     setTitle(name, true);
     detailHost().innerHTML = '<div class="db-empty">Loading ' + esc(name) + '…</div>';
     if (isWide() && !root.querySelector("#dbSide #dbSearch")) renderSideList();
     loadComposition(true);
   }
   function loadComposition(first) {
-    if (st.loading) return; st.loading = true;
-    MEDAPI.composition(st.name, st.sort, st.tier, PAGE, st.offset, st.bq).then(function (d) {
-      st.loading = false;
-      if (!d || st.name !== d.composition) {
+    if (!first && st.loadingMore) return;
+    if (first) { st.loading = true; } else { st.loadingMore = true; }
+    var seq = first ? ++st.compSeq : st.compSeq;
+    var reqSort = st.sort, reqTier = st.tier, reqName = st.name, reqBq = st.bq;
+    var compName = (!first && st._variantComp) ? st._variantComp : reqName;
+    MEDAPI.composition(compName, reqSort, reqTier, PAGE, st.offset, reqBq).then(function (d) {
+      if (seq !== st.compSeq || reqName !== st.name) return;
+      st.loading = false; st.loadingMore = false;
+      if (!d || (compName !== d.composition && reqName !== d.composition)) {
         if (first) {
-          resolveMoleculeDetail(st.name);
+          resolveMoleculeDetail(reqName, seq);
           return;
         }
         return;
       }
-      if (first) { st.info = d; st.total = d.total || 0; st.brands = d.brands || []; renderDetail(); }
-      else { st.brands = st.brands.concat(d.brands || []); appendBrands(d.brands || []); }
-    }).catch(function () {
-      st.loading = false;
       if (first) {
-        resolveMoleculeDetail(st.name);
+        st.info = d;
+        st.total = d.total || 0;
+        st.brands = sortBrands(d.brands || [], st.sort);
+        renderDetail();
+      } else {
+        st.brands = sortBrands(st.brands.concat(d.brands || []), st.sort);
+        if (st.sort === "price_asc" || st.sort === "price_desc") {
+          var l = root.querySelector("#dbBrands");
+          if (l) l.innerHTML = st.brands.map(brandHTML).join("");
+          renderMore();
+        } else {
+          appendBrands(d.brands || []);
+        }
+      }
+    }).catch(function () {
+      if (seq !== st.compSeq || reqName !== st.name) return;
+      st.loading = false; st.loadingMore = false;
+      if (first) {
+        resolveMoleculeDetail(reqName, seq);
       }
     });
   }
   function sortBtn(key, label) {
-    return '<button class="db-sort' + (st.sort === key ? " on" : "") + '" data-sort="' + key + '">' + label + '</button>';
+    var on = st.sort === key;
+    return '<button type="button" class="db-sort' + (on ? " on" : "") + '" role="menuitemradio" aria-checked="' + (on ? "true" : "false") + '" data-sort="' + key + '">' +
+      '<span class="db-sort-lbl">' + esc(label) + '</span>' +
+      '<span class="db-sort-chk" aria-hidden="true">' + (on ? "&#10003;" : "") + '</span></button>';
   }
   function tierBtn(key, label) {
-    return '<button class="db-tier' + (st.tier === key ? " on" : "") + '" data-tier="' + key + '">' + label + '</button>';
+    var on = st.tier === key;
+    return '<button type="button" class="db-tier' + (on ? " on" : "") + '" aria-pressed="' + (on ? "true" : "false") + '" data-tier="' + key + '">' + esc(label) + '</button>';
   }
   function brandHTML(b) {
     var meta = [b.form, b.pack].filter(Boolean).join(" · ");
@@ -712,40 +757,209 @@
       wireFigButtons(host);
     });
   }
+  function nppaItemLabel(cp) {
+    if (!cp) return "";
+    var parts = [];
+    if (cp.strength) parts.push(String(cp.strength).trim());
+    if (cp.form) {
+      var f = String(cp.form).trim();
+      parts.push(f.charAt(0).toUpperCase() + f.slice(1));
+    }
+    return parts.join(" ");
+  }
   function nppaCeilingInner(cp) {
     if (!cp || cp.price == null || cp.price === "") return "";
     var num = Number(cp.price);
     if (!isFinite(num)) return "";
     var meta = [];
-    if (cp.date) meta.push("Notified " + esc(cp.date));
-    if (cp.soNo) meta.push("S.O. " + esc(cp.soNo));
+    if (cp.date) meta.push('<span class="db-nppa-nw">Notified ' + esc(cp.date) + '</span>');
+    if (cp.soNo) meta.push('<span class="db-nppa-nw">S.O. ' + esc(cp.soNo) + '</span>');
     return '<b>' + esc(inr(cp.price)) + '</b>' +
       (cp.unit ? ' <span class="db-nppa-u">(' + esc(cp.unit) + ')</span>' : '') +
       (meta.length ? ' <span class="db-nppa-d">· ' + meta.join(' · ') + '</span>' : '');
   }
-  function nppaCeilingHTML(cp) {
-    if (Array.isArray(cp)) {
-      var lines = [];
-      for (var i = 0; i < cp.length; i++) {
-        var inner = nppaCeilingInner(cp[i]);
-        if (!inner) continue;
-        var label = cp[i].form ? '<span class="db-nppa-f">' + esc(String(cp[i].form).charAt(0).toUpperCase() + String(cp[i].form).slice(1)) + ':</span> ' : "";
-        lines.push(label + inner);
-      }
-      if (!lines.length) return "";
-      return '<div class="db-nppa" id="dbNppaCeiling">NPPA ceiling price: ' + lines.join("<br>") + '</div>';
+  function nppaCeilingLines(cp) {
+    var list = Array.isArray(cp) ? cp : [cp];
+    var lines = [];
+    for (var i = 0; i < list.length; i++) {
+      var inner = nppaCeilingInner(list[i]);
+      if (!inner) continue;
+      var lbl = (Array.isArray(cp) || (list[i] && list[i].strength)) ? nppaItemLabel(list[i]) : "";
+      lines.push((lbl ? '<span class="db-nppa-f">' + esc(lbl) + ':</span> ' : "") + inner);
     }
-    var one = nppaCeilingInner(cp);
-    if (!one) return "";
-    return '<div class="db-nppa" id="dbNppaCeiling">NPPA ceiling price: ' + one + '</div>';
+    return lines;
+  }
+  function nppaCeilingHTML(cp) {
+    var lines = nppaCeilingLines(cp);
+    if (!lines.length) return "";
+    return '<div class="db-nppa" id="dbNppaCeiling">NPPA ceiling price: ' + lines.join("<br>") + '</div>';
+  }
+  function nppaDrawerHTML(cp) {
+    var list = Array.isArray(cp) ? cp : [cp];
+    var rows = [];
+    for (var i = 0; i < list.length; i++) {
+      var inner = nppaCeilingInner(list[i]);
+      if (!inner) continue;
+      var lbl = nppaItemLabel(list[i]);
+      rows.push('<div class="db-dw-nppa-row">' + (lbl ? '<span class="db-nppa-f">' + esc(lbl) + ':</span> ' : "") + inner + '</div>');
+    }
+    if (!rows.length) return "";
+    return '<div class="db-dw-nppa" id="dbDwNppa" role="region" aria-label="NPPA ceiling price"><div class="db-dw-nppa-h">NPPA ceiling price</div>' + rows.join("") + '</div>';
+  }
+  function hasInlineStrength(comp) {
+    return /\([^)]*\d/.test(String(comp || ""));
+  }
+  function fmtStrengthTag(s) {
+    return String(s || "").trim().replace(/(\d+(?:\.\d+)?)\s*(mg|mcg|ug|gm|g|ml|iu|%)\b/gi, function (_, n, u) {
+      return n + " " + u.toLowerCase();
+    });
+  }
+  function strengthNum(s) {
+    var m = String(s || "").match(/(\d+(?:\.\d+)?)\s*(mg|mcg|ug|gm|g)/i);
+    if (!m) return 999999;
+    var v = parseFloat(m[1]), u = m[2].toLowerCase();
+    if (u === "g" || u === "gm") v *= 1000;
+    else if (u === "mcg" || u === "ug") v *= 0.001;
+    return v;
+  }
+  function hasModifiedReleaseBrands(brands) {
+    for (var i = 0; i < (brands || []).length; i++) {
+      var b = brands[i];
+      if (/\b(sr|er|pr|xl|mr|cr|sustained|extended|modified)\b/i.test([b.brand, b.form, b.pack].join(" "))) return true;
+    }
+    return false;
+  }
+  function resolveBareCeilingPrice(d) {
+    if (!d || !d.composition || d.ceilingPrice) return;
+    var comp = String(d.composition).trim();
+    if (!comp || hasInlineStrength(comp) || /\s\+\s/.test(comp)) return;
+    if (Object.prototype.hasOwnProperty.call(nppaBareCache, comp)) {
+      if (nppaBareCache[comp]) applyResolvedCeiling(comp, nppaBareCache[comp]);
+      return;
+    }
+    var reBase = new RegExp("^" + comp.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*\\(([^)]+)\\)$", "i");
+    MEDAPI.searchCompositions(comp, 25).then(function (res) {
+      var hits = ((res && res.results) || []).filter(function (h) {
+        var m = h && h.composition && String(h.composition).match(reBase);
+        return !!(m && /\d/.test(m[1]));
+      });
+      if (!hits.length) { nppaBareCache[comp] = null; return; }
+      hits.sort(function (a, b) { return (b.brands || 0) - (a.brands || 0); });
+      var top = hits.slice(0, 4);
+      var reqs = [];
+      var wantMR = hasModifiedReleaseBrands(st.brands);
+      top.forEach(function (h, idx) {
+        var sm = String(h.composition).match(reBase);
+        var stLabel = fmtStrengthTag(sm ? sm[1] : "");
+        var baseP = MEDAPI.composition(h.composition, "relevance", "all", 1, 0).then(function (vd) {
+          return { strength: stLabel, cp: vd && vd.ceilingPrice, defForm: "tablet" };
+        }).catch(function () { return null; });
+        reqs.push(baseP);
+        if (wantMR && idx < 2) {
+          reqs.push(Promise.all([
+            baseP,
+            MEDAPI.composition(h.composition, "relevance", "all", 1, 0, "", "Modified Release Tablet").catch(function () { return null; })
+          ]).then(function (pair) {
+            var baseRes = pair[0], vd = pair[1];
+            var cp = vd && vd.ceilingPrice;
+            if (!cp) return null;
+            var bc = baseRes && baseRes.cp;
+            if (!Array.isArray(cp) && !Array.isArray(bc) && bc && !cp.form && bc.price === cp.price && (bc.unit || "") === (cp.unit || "") && (bc.soNo || "") === (cp.soNo || "")) {
+              return null;
+            }
+            return { strength: stLabel, cp: cp, defForm: "modified release tablet" };
+          }));
+        }
+      });
+      Promise.all(reqs).then(function (results) {
+        var out = [], seen = {};
+        results.forEach(function (item) {
+          if (!item || !item.cp) return;
+          var arr = Array.isArray(item.cp) ? item.cp : [item.cp];
+          arr.forEach(function (c) {
+            if (!c || c.price == null || c.price === "" || !isFinite(Number(c.price))) return;
+            var frm = c.form || item.defForm || "";
+            var key = [item.strength, frm, c.price, c.unit || "", c.soNo || ""].join("|");
+            if (seen[key]) return;
+            seen[key] = 1;
+            out.push({ strength: item.strength, form: frm, price: c.price, unit: c.unit || "", soNo: c.soNo || "", date: c.date || "", source: c.source || "" });
+          });
+        });
+        out.sort(function (a, b) {
+          var ds = strengthNum(a.strength) - strengthNum(b.strength);
+          if (ds !== 0) return ds;
+          return String(a.form || "").localeCompare(String(b.form || ""));
+        });
+        nppaBareCache[comp] = out.length ? out : null;
+        if (out.length) applyResolvedCeiling(comp, out);
+      });
+    }).catch(function () {});
+  }
+  function applyResolvedCeiling(comp, cp) {
+    if (!st.info || st.name !== comp) return;
+    st.info.ceilingPrice = cp;
+    var host = detailHost();
+    if (host) {
+      var existing = host.querySelector("#dbNppaCeiling");
+      var html = nppaCeilingHTML(cp);
+      if (html) {
+        if (existing) existing.outerHTML = html;
+        else {
+          var head = host.querySelector(".db-head");
+          if (head) head.insertAdjacentHTML("afterend", html);
+        }
+      }
+    }
+    var dw = root && root.querySelector("#dbDwBody");
+    if (dw) {
+      var dwe = dw.querySelector("#dbDwNppa");
+      var dwh = nppaDrawerHTML(cp);
+      if (dwh) {
+        if (dwe) dwe.outerHTML = dwh;
+        else {
+          var bh = dw.querySelector(".db-brands-h");
+          if (bh) bh.insertAdjacentHTML("beforebegin", dwh);
+        }
+      }
+    }
+  }
+  function closeSortMenu() {
+    if (!root) return;
+    var m = root.querySelector("#dbSortMenu"), b = root.querySelector("#dbSortBtn");
+    if (m) m.hidden = true;
+    if (b) b.setAttribute("aria-expanded", "false");
+  }
+  function syncDrawerControls() {
+    var dw = root && root.querySelector("#dbDwBody");
+    if (!dw) return;
+    dw.querySelectorAll(".db-tier").forEach(function (x) {
+      var on = x.getAttribute("data-tier") === st.tier;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var sb = dw.querySelector("#dbSortBtn");
+    if (sb) {
+      var sl = sb.querySelector(".db-sort-btn-txt");
+      if (sl) sl.textContent = "Sort: " + (SORT_SHORT[st.sort] || "Relevance");
+      sb.setAttribute("aria-label", "Sort brands, currently " + (SORT_LABEL[st.sort] || "Relevance"));
+    }
+    dw.querySelectorAll(".db-sort").forEach(function (x) {
+      var on = x.getAttribute("data-sort") === st.sort;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-checked", on ? "true" : "false");
+      var chk = x.querySelector(".db-sort-chk");
+      if (chk) chk.innerHTML = on ? "&#10003;" : "";
+    });
   }
   function renderDetail() {
     var d = st.info, b = detailHost();
+    if (!d.ceilingPrice && nppaBareCache[d.composition]) d.ceilingPrice = nppaBareCache[d.composition];
     var cls = compClass(d.composition, d["class"]);
     var chips = [cls, d.action_class].filter(Boolean).map(function (c) { return '<span class="db-chip">' + esc(c) + '</span>'; }).join("");
     var brandsBody = st.brands.length ? st.brands.map(brandHTML).join("")
       : '<div class="db-empty">No ' + (TIER_LABEL[st.tier] ? TIER_LABEL[st.tier] + " " : "") + 'brands listed for this generic.</div>';
     var cnt = st.total ? st.total.toLocaleString() : st.brands.length;
+    var cntLabel = cnt + (Number(st.total || st.brands.length) === 1 ? " brand" : " brands");
     // monograph + footer disclaimer in the main body (no top banner)
     b.innerHTML =
       '<div class="db-head"><div class="db-gen">' + esc(d.composition) + '</div><div class="db-chips">' + chips + '</div>' +
@@ -768,9 +982,21 @@
     var dw = root.querySelector("#dbDwBody");
     dw.innerHTML =
       '<div class="db-dwsearch">' + dbIco("search", "db-dwsearch-ic") + '<input id="dbBrandQ" class="db-dwsearch-i" type="text" placeholder="Search brands by name…" autocomplete="off" value="' + esc(st.bq) + '"></div>' +
-      '<div class="db-filters"><span class="db-filt-l">Show</span>' + tierBtn("all", "All") + tierBtn("branded", "Top branded") + tierBtn("generic", "Top generic") + '</div>' +
-      '<div class="db-brands-h"><span>' + cnt + ' brands</span>' +
-        '<span class="db-sorts">' + sortBtn("relevance", "Relevance") + sortBtn("price_asc", "Price: Low→High") + sortBtn("price_desc", "Price: High→Low") + '</span></div>' +
+      '<div class="db-filters" role="group" aria-label="Filter brands by manufacturer tier"><span class="db-filt-l">Show</span>' + tierBtn("all", "All") + tierBtn("branded", "Top branded") + tierBtn("generic", "Top generic") + '</div>' +
+      nppaDrawerHTML(d.ceilingPrice) +
+      '<div class="db-brands-h"><span class="db-brands-cnt" role="status" aria-atomic="true">' + cntLabel + '</span>' +
+        '<div class="db-sort-wrap" id="dbSortWrap">' +
+          '<button type="button" class="db-sort-btn" id="dbSortBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Sort brands, currently ' + esc(SORT_LABEL[st.sort] || "Relevance") + '">' +
+            '<span class="db-sort-btn-txt">Sort: ' + esc(SORT_SHORT[st.sort] || "Relevance") + '</span>' +
+            dbIco("chev", "db-ico db-sort-chev") +
+          '</button>' +
+          '<div class="db-sort-menu" id="dbSortMenu" role="menu" aria-label="Sort brands" hidden>' +
+            sortBtn("relevance", "Relevance") +
+            sortBtn("price_asc", "Price: Low to high") +
+            sortBtn("price_desc", "Price: High to low") +
+          '</div>' +
+        '</div>' +
+      '</div>' +
       '<div id="dbBrands" class="db-brand-list">' + brandsBody + '</div>' +
       '<div id="dbMore"></div>';
     var bqi = dw.querySelector("#dbBrandQ");
@@ -782,11 +1008,47 @@
         st._bqt = setTimeout(function () { if (v !== st.bq) { st.bq = v; reloadBrands(); } }, DEBOUNCE);
       });
     }
+    var sbtn = dw.querySelector("#dbSortBtn"), smenu = dw.querySelector("#dbSortMenu");
+    if (sbtn && smenu) {
+      sbtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = smenu.hidden;
+        smenu.hidden = !open;
+        sbtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          var act = smenu.querySelector(".db-sort.on") || smenu.querySelector(".db-sort");
+          if (act) try { act.focus(); } catch (x) {}
+        }
+      });
+      smenu.addEventListener("keydown", function (e) {
+        var items = Array.prototype.slice.call(smenu.querySelectorAll(".db-sort"));
+        var idx = items.indexOf(document.activeElement);
+        if (e.key === "Escape") { e.stopPropagation(); closeSortMenu(); try { sbtn.focus(); } catch (x) {} }
+        else if (e.key === "ArrowDown" && items.length) { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+        else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+      });
+    }
     dw.querySelectorAll(".db-sort").forEach(function (x) {
-      x.addEventListener("click", function () { var s = x.getAttribute("data-sort"); if (s !== st.sort) { dwOpen = true; openComposition(st.name, s, st.tier); } });
+      x.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var s = x.getAttribute("data-sort");
+        closeSortMenu();
+        if (s && s !== st.sort) {
+          st.sort = s;
+          syncDrawerControls();
+          reloadBrands();
+        }
+      });
     });
     dw.querySelectorAll(".db-tier").forEach(function (x) {
-      x.addEventListener("click", function () { var tt = x.getAttribute("data-tier"); if (tt !== st.tier) { dwOpen = true; openComposition(st.name, st.sort, tt); } });
+      x.addEventListener("click", function () {
+        var tt = x.getAttribute("data-tier");
+        if (tt && tt !== st.tier) {
+          st.tier = tt;
+          syncDrawerControls();
+          reloadBrands();
+        }
+      });
     });
     // glowing "Available brands (N)" button in the header
     var bb = root.querySelector("#dbBrandBtn");
@@ -800,6 +1062,7 @@
     }
     if (dwOpen) openDrawer();
     loadStructured(d.composition);
+    resolveBareCeilingPrice(d);
     renderMore();
   }
 
@@ -861,21 +1124,31 @@
     } else m.innerHTML = '<div class="db-allshown">All ' + st.brands.length.toLocaleString() + ' brands shown</div>';
   }
 
-  // Re-query only the brand list for the drawer's "search brands by name" box.
-  // Replaces the list in place (keeps the search input focused); race-safe via a
-  // query token so a slower earlier response can't clobber a newer search.
+  // Re-query only the brand list for the drawer's search, tier filter, and sort controls.
+  // Replaces the list in place (keeps the search input focused); race-safe via monotonic
+  // bqSeq so a slower earlier response can't clobber a newer sort, tier, or search.
   function reloadBrands() {
-    var myq = st.bq; st.offset = 0;
-    var list = root.querySelector("#dbBrands"); if (list) list.innerHTML = '<div class="db-empty">Searching…</div>';
-    var compName = st._variantComp || st.name;
-    MEDAPI.composition(compName, st.sort, st.tier, PAGE, 0, myq).then(function (d) {
-      if (myq !== st.bq || !d) return;
-      st.total = d.total || 0; st.brands = d.brands || [];
+    var seq = ++st.bqSeq;
+    var reqName = st.name, reqSort = st.sort, reqTier = st.tier, myq = st.bq;
+    st.offset = 0; st.loadingMore = false;
+    var list = root.querySelector("#dbBrands"); if (list) list.innerHTML = '<div class="db-empty">Updating…</div>';
+    var more = root.querySelector("#dbMore"); if (more) more.innerHTML = "";
+    var compName = st._variantComp || reqName;
+    MEDAPI.composition(compName, reqSort, reqTier, PAGE, 0, myq).then(function (d) {
+      if (seq !== st.bqSeq || reqName !== st.name || !d) return;
+      st.total = d.total || 0;
+      st.brands = sortBrands(d.brands || [], st.sort);
       var l = root.querySelector("#dbBrands");
       if (l) l.innerHTML = st.brands.length ? st.brands.map(brandHTML).join("")
-        : '<div class="db-empty">No brands' + (st.bq ? ' match “' + esc(st.bq) + '”' : ' listed') + '.</div>';
-      var h = root.querySelector(".db-brands-h span"); if (h) h.textContent = (st.total ? st.total.toLocaleString() : st.brands.length) + ' brands';
+        : '<div class="db-empty">No ' + (TIER_LABEL[st.tier] ? TIER_LABEL[st.tier] + " " : "") + 'brands' + (st.bq ? ' match “' + esc(st.bq) + '”' : ' listed') + '.</div>';
+      var h = root.querySelector(".db-brands-cnt");
+      var n = st.total || st.brands.length;
+      if (h) h.textContent = (st.total ? st.total.toLocaleString() : st.brands.length) + (n === 1 ? " brand" : " brands");
       renderMore();
+    }).catch(function () {
+      if (seq !== st.bqSeq || reqName !== st.name) return;
+      var l = root.querySelector("#dbBrands");
+      if (l) l.innerHTML = '<div class="db-empty">Couldn\'t load brands right now. Please try again.</div>';
     });
   }
 
@@ -904,8 +1177,20 @@
   }
   var dwOpen = false;
   function openDrawer() { dwOpen = true; if (!root) return; var s = root.querySelector("#dbScrim"), d = root.querySelector("#dbDrawer"); if (s) s.classList.add("on"); if (d) d.classList.add("on"); }
-  function closeDrawer() { dwOpen = false; if (!root) return; var s = root.querySelector("#dbScrim"), d = root.querySelector("#dbDrawer"); if (s) s.classList.remove("on"); if (d) d.classList.remove("on"); }
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root && root.classList.contains("on")) close(); });
+  function closeDrawer() { dwOpen = false; closeSortMenu(); if (!root) return; var s = root.querySelector("#dbScrim"), d = root.querySelector("#dbDrawer"); if (s) s.classList.remove("on"); if (d) d.classList.remove("on"); }
+  document.addEventListener("click", function (e) {
+    if (!root || !dwOpen) return;
+    var wrap = root.querySelector("#dbSortWrap");
+    if (wrap && !wrap.contains(e.target)) closeSortMenu();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && root && root.classList.contains("on")) {
+      var m = root.querySelector("#dbSortMenu");
+      if (m && !m.hidden) { closeSortMenu(); var sb = root.querySelector("#dbSortBtn"); if (sb) try { sb.focus(); } catch (x) {} return; }
+      if (dwOpen) { closeDrawer(); return; }
+      close();
+    }
+  });
 
   /* ---- structured clinical cards (new default) ---- */
   var ST_SECS = [["Indications","summary"],["Dosage","adult_dose"],["Paediatric dose","ped_dose"],
@@ -1280,30 +1565,68 @@
       ".db-bb-ct{background:rgba(255,255,255,.24);border-radius:6px;padding:1px 7px;font-size:11.5px}",
       "@keyframes dbGlow{0%,100%{box-shadow:0 0 0 0 rgba(10,147,150,.55)}50%{box-shadow:0 0 0 7px rgba(10,147,150,0)}}",
       "@media(prefers-reduced-motion:reduce){.db-brandbtn{animation:none;box-shadow:0 0 0 3px rgba(10,147,150,.35)}}",
-      ".db-scrim{position:fixed;inset:0;background:rgba(0,0,0,.34);opacity:0;pointer-events:none;transition:opacity .2s;z-index:889}.db-scrim.on{opacity:1;pointer-events:auto}",
-      ".db-drawer{position:fixed;top:0;right:0;height:100%;width:390px;max-width:90vw;background:var(--panel,#fff);border-left:1px solid var(--line,#e5e5e0);box-shadow:-6px 0 24px rgba(0,0,0,.13);transform:translateX(100%);transition:transform .24s ease;z-index:890;display:flex;flex-direction:column}.db-drawer.on{transform:none}",
-      ".db-dwh{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line,#e5e5e0)}.db-dwt{font:800 15px var(--sans,system-ui);color:var(--ink,#1a1a1a)}.db-dwx{margin-left:auto;background:transparent;border:1px solid var(--line,#e5e5e0);border-radius:8px;height:32px;width:32px;font-size:15px;cursor:pointer;color:var(--slate,#555)}",
-      ".db-dwbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px calc(30px + env(safe-area-inset-bottom))}",
+      ".db-scrim{position:fixed;inset:0;background:rgba(0,0,0,.34);opacity:0;pointer-events:none;transition:opacity .2s cubic-bezier(.23,1,.32,1);z-index:889}.db-scrim.on{opacity:1;pointer-events:auto}",
+      ".db-drawer{position:fixed;top:0;right:0;height:100%;width:390px;max-width:92vw;background:var(--panel,#fff);border-left:1px solid var(--line,#d7dee3);box-shadow:-8px 0 28px rgba(15,23,42,.10);transform:translateX(100%);transition:transform .24s cubic-bezier(.32,.72,0,1);z-index:890;display:flex;flex-direction:column}.db-drawer.on{transform:none}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer{box-shadow:-8px 0 28px rgba(0,0,0,.35)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwh{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line,#d7dee3);background:var(--panel,#fff)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwt{display:inline-flex;align-items:center;gap:8px;font:700 16px/1.2 var(--sans,system-ui);letter-spacing:-.015em;color:var(--ink,#14202b)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwt .db-ico{width:17px;height:17px;color:var(--teal,#0e6e63)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwx{margin-left:auto;background:var(--paper,#f6f7f5);border:1px solid var(--line,#d7dee3);border-radius:10px;height:47px;width:47px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--slate,#2d4356);transition:transform 120ms cubic-bezier(.23,1,.32,1),background-color 140ms ease}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwx:active{transform:scale(.96)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwx:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px calc(28px + env(safe-area-inset-bottom))}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwsearch{position:relative;margin:0 0 10px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwsearch-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--slate-soft,#5a7184);pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwsearch-i{width:100%;box-sizing:border-box;min-height:47px;border:1px solid var(--line,#d7dee3);border-radius:11px;padding:10px 12px 10px 38px;font:500 14px/1.3 var(--sans,system-ui);background:var(--paper,#f6f7f5);color:var(--ink,#14202b);transition:border-color 140ms ease,box-shadow 140ms ease}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwsearch-i::placeholder{color:var(--slate-soft,#5a7184);opacity:1}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dwsearch-i:focus{outline:none;border-color:var(--teal,#0e6e63);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal,#0e6e63) 20%,transparent)}",
       ".db-disc-foot{font:500 11px var(--sans,system-ui);color:var(--slate-soft,#888);line-height:1.55;margin:14px 2px 4px;padding-top:11px;border-top:1px solid var(--line,#e5e5e0)}.db-disc-foot b{color:var(--slate,#555)}",
-      ".db-brands-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 2px 9px;font:800 13px var(--sans,system-ui);color:var(--ink,#1a1a1a)}",
-      ".db-sorts{display:flex;gap:6px}",
-      ".db-sort{background:var(--panel,#fff);border:1px solid var(--line,#e5e5e0);border-radius:8px;padding:5px 10px;font:600 11.5px var(--sans,system-ui);color:var(--slate,#555);cursor:pointer}",
-      ".db-sort.on{background:var(--teal,#0a9396);border-color:var(--teal,#0a9396);color:#fff}",
-      ".db-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 2px 0}",
-      ".db-filt-l{font:700 10.5px var(--sans,system-ui);text-transform:uppercase;letter-spacing:.04em;color:var(--slate-soft,#888);margin-right:2px}",
-      ".db-tier{background:var(--panel,#fff);border:1px solid var(--line,#e5e5e0);border-radius:8px;padding:5px 11px;font:600 11.5px var(--sans,system-ui);color:var(--slate,#555);cursor:pointer}",
-      ".db-tier.on{background:var(--ink,#1a1a1a);border-color:var(--ink,#1a1a1a);color:#fff}",
-      ".db-brand-list{display:flex;flex-direction:column;gap:7px}",
-      ".db-brand{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line,#e5e5e0);border-radius:10px;background:var(--panel,#fff);padding:10px 13px}",
-      ".db-brand.disc{opacity:.6}",
-      ".db-brand-main{flex:1;min-width:0}",
-      ".db-brand-name{font:700 13.5px var(--sans,system-ui);color:var(--ink,#1a1a1a)}",
-      ".db-disc{font-size:9px;font-weight:800;background:var(--red-bg,#fdecea);color:var(--red,#c0392b);border-radius:4px;padding:1px 5px;vertical-align:middle;text-transform:uppercase}",
-      ".db-brand-mfr{font:500 12px var(--sans,system-ui);color:var(--slate,#555);margin-top:2px}",
-      ".db-brand-meta{font:500 11px var(--sans,system-ui);color:var(--slate-soft,#888);margin-top:2px}",
-      ".db-brand-price{font:800 15px var(--sans,system-ui);color:var(--teal,#0a9396);white-space:nowrap;flex:0 0 auto}",
-      ".db-na{color:var(--slate-soft,#888);font-weight:600}",
-      ".db-more{width:100%;border:1px dashed var(--teal,#0a9396);background:var(--teal-soft,#e0f2f1);color:var(--teal,#0a9396);border-radius:10px;padding:11px;font:700 12.5px var(--sans,system-ui);cursor:pointer;margin-top:10px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-filters{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin:0}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-filt-l{font:600 12px var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-right:2px;flex:0 0 auto}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-tier{min-height:47px;padding:0 11px;border-radius:999px;border:1px solid var(--line,#d7dee3);background:var(--paper,#f6f7f5);color:var(--slate,#2d4356);font:600 12.5px/1 var(--sans,system-ui);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 1 auto;transition:transform 120ms cubic-bezier(.23,1,.32,1),background-color 140ms ease,border-color 140ms ease,color 140ms ease}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-tier:active{transform:scale(.97)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-tier:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-tier.on{background:var(--teal,#0e6e63);border-color:var(--teal,#0e6e63);color:#fff}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-tier.on{background:var(--teal,#2f9184);border-color:var(--teal,#2f9184);color:#071318}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dw-nppa{margin:10px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#d7dee3);background:var(--paper,#f6f7f5);font:500 12px/1.45 var(--sans,system-ui);color:var(--slate,#2d4356)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dw-nppa-h{font:600 11.5px/1.3 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-bottom:3px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dw-nppa-row{font:500 12px/1.45 var(--sans,system-ui);color:var(--slate,#2d4356);font-variant-numeric:tabular-nums}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dw-nppa-row+.db-dw-nppa-row{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line,#d7dee3)}",
+      ".db-nppa-nw{white-space:nowrap}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-dw-nppa b{color:var(--teal,#0e6e63);font-weight:700}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-dw-nppa b{color:color-mix(in srgb,var(--teal,#2f9184) 65%,var(--ink,#e8edf2))}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brands-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;margin:12px 0 8px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brands-cnt{font:600 13px/1.2 var(--sans,system-ui);color:var(--slate,#2d4356);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-wrap{position:relative;flex:0 0 auto}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-btn{min-height:47px;padding:0 12px;border-radius:10px;border:1px solid var(--line,#d7dee3);background:var(--paper,#f6f7f5);color:var(--ink,#14202b);font:600 12.5px/1 var(--sans,system-ui);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;transition:transform 120ms cubic-bezier(.23,1,.32,1),border-color 140ms ease}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-btn:active{transform:scale(.97)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-btn:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-chev{width:14px;height:14px;color:var(--slate-soft,#5a7184);transform:rotate(90deg);transition:transform 150ms cubic-bezier(.23,1,.32,1)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-btn[aria-expanded=\"true\"] .db-sort-chev{transform:rotate(-90deg)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:196px;z-index:20;background:var(--panel,#fff);border:1px solid var(--line,#d7dee3);border-radius:12px;padding:4px;box-shadow:0 6px 20px rgba(15,23,42,.12);transform-origin:top right;animation:dbSortPop 150ms cubic-bezier(.23,1,.32,1)}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-menu[hidden]{display:none}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-sort-menu{box-shadow:0 8px 24px rgba(0,0,0,.45)}",
+      "@keyframes dbSortPop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort{width:100%;min-height:47px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--ink,#14202b);font:500 13px/1.2 var(--sans,system-ui);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;cursor:pointer}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort:hover,#dbOverlay#dbOverlay #dbDrawer .db-sort:focus-visible{background:var(--paper,#f6f7f5);outline:none}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort.on{color:var(--teal,#0e6e63);font-weight:700}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-sort.on{color:color-mix(in srgb,var(--teal,#2f9184) 65%,var(--ink,#e8edf2))}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-sort-chk{font-size:13px;font-weight:700;flex:0 0 auto}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-list{display:flex;flex-direction:column;gap:8px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line,#d7dee3);border-radius:12px;background:var(--panel,#fff);padding:12px 14px;box-shadow:0 1px 2px rgba(15,23,42,.03)}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-brand{box-shadow:none}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand.disc{opacity:.62}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-main{flex:1;min-width:0}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-name{font:600 14.5px/1.3 var(--sans,system-ui);color:var(--ink,#14202b);overflow-wrap:anywhere}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-disc{font-size:9.5px;font-weight:700;background:var(--red-bg,#fbe7e9);color:var(--red,#ab1c2c);border-radius:4px;padding:1px 5px;vertical-align:middle;text-transform:uppercase;margin-left:4px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-mfr{font:500 12.5px/1.35 var(--sans,system-ui);color:var(--slate,#2d4356);margin-top:3px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-meta{font:400 11.5px/1.35 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:2px}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-brand-price{font:700 15px/1.3 var(--sans,system-ui);font-variant-numeric:tabular-nums;color:var(--teal,#0e6e63);background:transparent;border-radius:0;padding:0;white-space:nowrap;flex:0 0 auto}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-brand-price{color:color-mix(in srgb,var(--teal,#2f9184) 65%,var(--ink,#e8edf2))}",
+      ".db-na{color:var(--slate-soft,#5a7184);font-weight:600}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-more{width:100%;min-height:47px;border:1px solid var(--line,#d7dee3);background:var(--paper,#f6f7f5);color:var(--teal,#0e6e63);border-radius:10px;padding:10px 14px;font:600 13px var(--sans,system-ui);cursor:pointer;margin-top:10px}",
+      "body.dark #dbOverlay#dbOverlay #dbDrawer .db-more{color:color-mix(in srgb,var(--teal,#2f9184) 65%,var(--ink,#e8edf2))}",
+      "@media(prefers-reduced-motion:reduce){.db-scrim,.db-drawer,#dbOverlay#dbOverlay #dbDrawer .db-dwx,#dbOverlay#dbOverlay #dbDrawer .db-tier,#dbOverlay#dbOverlay #dbDrawer .db-sort-btn,#dbOverlay#dbOverlay #dbDrawer .db-sort-chev{transition:none}#dbOverlay#dbOverlay #dbDrawer .db-sort-menu{animation:none}}",
       // Visible Demo-A pass: segmented browse tabs, refined rows, tighter type.
       // Pure CSS, later rules win on equal specificity; no markup or logic touched.
       ".db-btabs{background:var(--panel,#fff);border:1px solid var(--line,#e5e5e0);border-radius:13px;padding:3px;gap:3px}",
@@ -1371,7 +1694,6 @@
       "body.dark #dbOverlay#dbOverlay.db-float .db-back{color:#e8f3ef!important}body.dark #dbOverlay#dbOverlay.db-float .db-brandbtn{color:#8fe3c8!important}",
       "@media(prefers-reduced-transparency:reduce){html body #dbOverlay#dbOverlay.db-float .db-back,html body #dbOverlay#dbOverlay.db-float .db-brandbtn{background:var(--panel,#fff)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}",
       "@media(prefers-reduced-motion:reduce){.db-overlay.db-sheet{transition:none}}",
-      ".db-brand-price{background:var(--teal-soft,#e0f2f1);color:var(--teal,#0a9396);border-radius:999px;padding:4px 11px;font-size:13px}",
       ".db-bh-comp{font-weight:700}",
       // adaptive split view (option C): persistent browse sidebar + detail pane on wide screens
       ".db-body.db-widebody{max-width:1180px}",
@@ -1404,6 +1726,6 @@
 
   window.MEDAPI = MEDAPI;
   var MEDDB = { openList: openList, openComposition: openComposition, close: close,
-    _clinical: { clinicalKey: clinicalKey, goldFor: goldFor, compClass: compClass, nppaCeilingHTML: nppaCeilingHTML } };   // test seam (node --test)
+    _clinical: { clinicalKey: clinicalKey, goldFor: goldFor, compClass: compClass, nppaCeilingHTML: nppaCeilingHTML, nppaDrawerHTML: nppaDrawerHTML, sortBrands: sortBrands } };   // test seam (node --test)
   window.MEDDB = MEDDB;
 })();
