@@ -11,9 +11,9 @@
     {
       "tier": "guideline",
       "line": "management",
-      "regimenLabel": "Aggressive IV fluids + analgesia + antiemetic (no routine antibiotics)",
+      "regimenLabel": "Moderate goal-directed IV fluids + analgesia + antiemetic (no routine antibiotics)",
       "steps": [
-        "Aggressive early IV fluid resuscitation (balanced crystalloid) with monitoring.",
+        "Early goal-directed, moderate IV fluid resuscitation with a balanced crystalloid (aggressive fluids caused more overload with no benefit in WATERFALL; ACG 2024).",
         "Analgesia (opioids), antiemetics; early enteral nutrition as tolerated (avoid prolonged NBM).",
         "NO routine antibiotics (only for proven infected necrosis/cholangitis).",
         "Gallstone cause with cholangitis/obstruction: urgent ERCP; cholecystectomy on the same admission for mild biliary pancreatitis.",
@@ -50,14 +50,16 @@
         "refs": [
           "Harrison's Principles of Internal Medicine, 22e — Acute and Chronic Pancreatitis",
           "American College of Gastroenterology Guideline — Management of Acute Pancreatitis",
-          "IAP/APA Evidence-Based Guidelines for the Management of Acute Pancreatitis"
+          "IAP/APA Evidence-Based Guidelines for the Management of Acute Pancreatitis",
+          "de-Madaria E, Buxbaum JL, Maisonneuve P, et al. Aggressive or moderate fluid resuscitation in acute pancreatitis (WATERFALL). N Engl J Med 2022;387:989-1000",
+          "Tenner S, Vege SS, Sheth SG, et al. American College of Gastroenterology guidelines: management of acute pancreatitis. Am J Gastroenterol 2024;119:419-437"
         ]
       }
     }
   ],
   "decision": {
     "status": "amber",
-    "label": "Aggressive IV fluids + analgesia; no routine antibiotics"
+    "label": "Moderate goal-directed IV fluids + analgesia; no routine antibiotics"
   },
   "antibioticRelevant": false,
   "confirm": "Severe epigastric pain radiating to back with lipase/amylase >3× upper limit (or imaging). Identify cause (gallstones, alcohol); score severity.",
