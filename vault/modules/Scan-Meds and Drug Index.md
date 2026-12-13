@@ -225,3 +225,34 @@ A sweep of `prep/` + `kb/reference` against the DailyMed generic-name list and N
   Before, components were bundle-only, so "Piperacillin + Tazobactum" lost its Tazobactum section and label-only components showed nothing.
 - `build-www.sh` copies `data/authored/`. Tokens: `IDX_VER` idx17, `LABEL_VER` lbl3, `api.js -empty3`, sidebar `-drugdraft1`.
 - UI test `test/run-drug-missing-ui.mjs` covers drafts hidden/shown, banner, and the Tazobactum combination.
+
+### Richer drug page: `smd_mono_plus` (2026-12-13, owner: "make ours better than DermKobo's")
+- `drug-mono-plus.js` (`window.SMD_MONO_PLUS`), flag `smd_mono_plus` default ON; off with `"0"` or `?monoplus=0`, and then
+  every helper returns "" so `api.js` renders exactly as before. All `api.js` hooks are guarded by `SMD_MONO_PLUS.on()`.
+- `goldHTML(g, opts)`: each section gets `data-sec` (keys from `secKey(title)`); inserts the boxed card after the draft banner,
+  Strengths after Quick Facts, screening + infusion + lab calendar after Administration, the unchecked note before References.
+- New optional gold fields (filled only from the FDA label): `boxed`, `forms`, `screening`, `infusion`, `labcal`, `verify`.
+  Fallbacks: boxed from `BOXED WARNING - ` pearls, else the label's Boxed warning (all-caps headings skipped, shouted text
+  sentence-cased); Strengths from the label's Dosage forms and strengths, else Indian brand form + pack (`st.brands`).
+- Header: badges filled after the record loads (`fillBadges`), Save button, Check interactions (adds the drug to
+  `MEDLIST` once, opens `MEDDRUGS.openInteractions()`, lifts `#miOverlay` to z 1100 via `body.mp-ix-top`; `#miClose` drops it).
+- Jump bar is sticky inside `#dbBody`; chips scroll the nearest scrolling ancestor; `.gd-h` taps toggle `gd-folded`.
+- Store: `smd_drug_saved`, `smd_drug_recent` (12 max, newest first, case-insensitive de-dup). Drugs home shows `#dbShelf`
+  above the A-Z browser, hidden while a search is typed.
+- Tests: `test/drug-mono-plus.test.mjs` (fixture `test/fixtures/mono-plus-fixture.json`, "Testumab"),
+  `test/run-drug-mono-plus-ui.mjs` (Playwright, 390x844). Tokens: `drug-mono-plus.js?v=monoplus1`, `api.js -monoplus1`, sw `-monoplus1`.
+
+- **20 skin drugs moved from label-only to full monographs** (same day): Abrocitinib, Ritlecitinib, Upadacitinib, Deucravacitinib,
+  Crisaborole, Dupilumab, Tralokinumab, Lebrikizumab, Nemolizumab, Tapinarof, Ixekizumab, Bimekizumab, Brodalumab, Spesolimab,
+  Certolizumab Pegol, Guselkumab, Risankizumab, Tildrakizumab, Ustekinumab, Clascoterone. Written from `data/fda-labels/*.json` only
+  (DailyMed/openFDA were unreachable from the build sandbox); the label rides along verbatim. New gold files need `git add -f`
+  (`worker/.gitignore` ignores `data/`, existing ones are tracked).
+- `scripts/monograph-grounding.mjs`: every number+unit in dosage, boxed, forms, screening, infusion and labcal must appear in the
+  record's own verbatim label (or be listed in `verify.unchecked`). CLI over `worker/data/gold`; `test/monograph-grounding.test.mjs`
+  runs it over every record that has `verify`.
+- Synonym rows: an `EXTRA_ALIASES` synonym of a full record now blocks the label-only row of that name, so "cyclosporine" opens
+  Ciclosporin (also collapsed: "epoetin alfa", "lignocaine"). Index 2,503 rows; supplement 73 molecules (551 KB, the verbatim labels).
+- Rebuilt: supplement, index, `data/neo/monograph-neonatal.json` (+7 drugs), `data/dose-rules.json.gz`. Tokens: sup5, idx18, dr2,
+  `offline-clinical.js -idx18-...-monoplus1`, `dose-calc.js -dr2`, `dutypack-core.js -monoplus1`.
+- Not run here: the Playwright UI test (no browser in the sandbox; a jsdom check of the same flows passed). Layout on the phone
+  (sticky jump bar, lab calendar swipe at 390 px, dark mode) still needs a look.

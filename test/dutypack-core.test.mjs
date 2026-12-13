@@ -64,12 +64,12 @@ test("buildManifest: builds all 8 packs with real loader URLs and manual MaiK mo
 
   // Drugs & dose rules
   const drugUrls = byId.drugs.items.map((x) => x.url);
-  assert.ok(drugUrls.includes("/dose-rules.json.gz?v=dr1"));
-  assert.ok(drugUrls.includes("/clinical-index.js?v=idx17"));
+  assert.ok(drugUrls.includes("/dose-rules.json.gz?v=dr2"));
+  assert.ok(drugUrls.includes("/clinical-index.js?v=idx18"));
   assert.ok(drugUrls.includes("/offline-clinical.json.gz?v=gold241"));
-  assert.ok(drugUrls.includes("/clinical-supplement.json.gz?v=sup4"));
+  assert.ok(drugUrls.includes("/clinical-supplement.json.gz?v=sup5"));
   const doseItem = byId.drugs.items.find((x) => x.url.startsWith("/dose-rules.json.gz"));
-  assert.deepEqual(doseItem.altUrls, ["/dose-rules.json?v=dr1"]);
+  assert.deepEqual(doseItem.altUrls, ["/dose-rules.json?v=dr2"]);
 
   // Antibiogram
   assert.deepEqual(
