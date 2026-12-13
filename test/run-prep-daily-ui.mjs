@@ -166,7 +166,10 @@ try {
   await click("#smdPrep [data-act=next]"); await click('#smdPrep .pn-opt[data-k="0"]');
   await click("#smdPrep [data-act=qgrid]");
   await click("#smdPrep .pn-qgrid + p + [data-act=submit]");
-  ok(await until(`return /percentile comes at 11 pm/.test(document.getElementById("smdPrep").textContent) && !!document.querySelector("#smdPrep [data-act=a-dshare]");`, 8000), "after submit: percentile at 11 pm, Share your grid");
+  ok(await until(`var st=document.querySelector("#smdPrep .dy-stage"); return !!st && /Locked in/.test(st.textContent) && /lands at 11 pm/.test(st.textContent) && /of 5 right/.test(st.getAttribute("aria-label")) && !!document.querySelector("#smdPrep .dy-share[data-act=a-dshare]");`, 8000), "after submit: Locked in stage, percentile at 11 pm, Share your night");
+  ok(await ev(`return document.querySelectorAll("#smdPrep .dy-grid i").length===5 && document.querySelectorAll("#smdPrep .dy-grid i.ok").length===2 && document.querySelectorAll("#smdPrep .dy-stat").length===3 && !!document.querySelector("#smdPrep .dy-ring .ar");`) === true, "stage: drawn ring, 3 stat tiles, the 5-square grid with 2 right");
+  await sleep(2600);
+  ok(await ev(`return document.querySelector("#smdPrep .dy-num").textContent === "2" && getComputedStyle(document.querySelector("#smdPrep .dy-badge")).opacity === "1";`) === true, "the count-up ends on the real number and the badge has popped in");
   ok(S.submitted === 1 && S.lastSubmit && typeof S.lastSubmit.ans === "object", "one submit with { ans }");
   ok(await ev(`var r=JSON.parse(localStorage.getItem("smd_prep_daily")||"{}")["${ID}"]; return !!r && r.n===5 && /^[\u25A0\u25A1\\n]+$/.test(r.g);`) === true, "the grid is kept on this phone, squares only");
   await shot("submitted");
@@ -182,7 +185,12 @@ try {
   await openPrep();
   ok(await until(`var d=document.getElementById("pnDaily"); return !!d && /result is ready/.test(d.textContent);`, 8000), "after 11 pm the card offers tonight's result");
   await click("#pnDaily [data-act=a-dres]");
-  ok(await until(`var t=document.getElementById("smdPrep").textContent; return /92nd percentile/.test(t) && /412 students took it/.test(t) && /Most missed tonight/.test(t) && /61 of 412 got it right/.test(t);`, 6000), "result: 92nd percentile, 412 took it, the most missed with its answer");
+  ok(await until(`var st=document.querySelector("#smdPrep .dy-stage"); return !!st && /92nd percentile/.test(st.getAttribute("aria-label")) && /Top 10% tonight/.test(st.textContent) && /beat 378 of 412 students tonight/.test(st.textContent);`, 6000), "result stage: 92nd percentile, Top 10% badge, beat 378 of 412");
+  ok(await ev(`var m=document.querySelector("#smdPrep .dy-miss"); return !!m && /Only 15% got this right/.test(m.textContent) && /Median/.test(m.textContent) && !!m.querySelector(".dy-bar i");`) === true, "most missed: answer chip and a bar of who got it right");
+  ok(await ev(`return document.querySelectorAll("#smdPrep .dy-spark").length===3;`) === true, "a top-10% night gets the orbiting sparks");
+  await sleep(2600);
+  ok(await ev(`return document.querySelector("#smdPrep .dy-num").textContent;`) === "92nd", "count-up lands on 92nd");
+  ok(await ev(`return !!document.getElementById("smdConfetti") || "hidden:" + document.hidden + " cel:" + typeof window.SMD_CELEBRATE + " on:" + (window.SMD_CELEBRATE && SMD_CELEBRATE.enabled());`) === true, "a top-10% night fires the confetti");
   await shot("result");
   await ev(`window.__shared=null; return 1;`);
   await click("#smdPrep [data-act=a-dshare]");

@@ -192,8 +192,23 @@
   function dailyShare(dayLabel, rec, pct) {
     return "PrepNucleus Daily, " + dayLabel + "\n" + rec.r + "/" + rec.n + " right" + (pct != null ? ", " + ordinal(pct) + " percentile" : "") + "\n" + rec.g + "\nPractise free on StewardMD";
   }
+  /* The achievement for a night: by percentile (enough takers) or by share right. -> { t: text, g: gold?, i: icon } */
+  function dailyBadge(pct, frac) {
+    if (pct != null) return pct >= 99 ? { t: "Top 1% tonight", g: 1, i: "crown" } : pct >= 90 ? { t: "Top 10% tonight", g: 1, i: "trophy" } : pct >= 75 ? { t: "Top quarter tonight", g: 1, i: "star" } : pct >= 50 ? { t: "Above the middle", g: 0, i: "up" } : { t: "Showed up. That counts.", g: 0, i: "bolt" };
+    return frac >= 0.9 ? { t: "Near perfect", g: 1, i: "crown" } : frac >= 0.75 ? { t: "Strong night", g: 1, i: "trophy" } : frac >= 0.5 ? { t: "Solid round", g: 0, i: "up" } : { t: "Every night counts", g: 0, i: "bolt" };
+  }
+  // Students beaten: pct of the other takers.
+  function beatOf(pct, takers) { return Math.max(0, Math.round(pct * Math.max(0, takers - 1) / 100)); }
+  /* Nights in a row the Daily was taken on this phone, ending with the newest taken one. recs: { id: rec }. */
+  function dailyRun(recs) {
+    var days = Object.keys(recs || {}).map(function (id) { var m = /-(\d{4})(\d{2})(\d{2})$/.exec(id); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : null; }).filter(function (d) { return d != null; });
+    var set = {}; days.forEach(function (d) { set[d] = 1; });
+    var top = days.length ? Math.max.apply(null, days) : null, n = 0;
+    while (top != null && set[top - n]) n++;
+    return n;
+  }
   var PCT_MIN_N = 20;   // below this many takers a percentile says little: the result names the count instead
-  var PURE = { enabled: enabled, dailyState: dailyState, dailyGrid: dailyGrid, dailyShare: dailyShare, ordinal: ordinal, isDaily2: isDaily2, PCT_MIN_N: PCT_MIN_N, ms: ms, normEvent: normEvent, eventsFrom: eventsFrom, phase: phase, pickEvent: pickEvent, countdown: countdown, eventLine: eventLine,
+  var PURE = { enabled: enabled, dailyBadge: dailyBadge, beatOf: beatOf, dailyRun: dailyRun, dailyState: dailyState, dailyGrid: dailyGrid, dailyShare: dailyShare, ordinal: ordinal, isDaily2: isDaily2, PCT_MIN_N: PCT_MIN_N, ms: ms, normEvent: normEvent, eventsFrom: eventsFrom, phase: phase, pickEvent: pickEvent, countdown: countdown, eventLine: eventLine,
     lastDays: lastDays, heatWeeks: heatWeeks, heatLevel: heatLevel, bestStreak: bestStreak, accuracyBySubject: accuracyBySubject, signed: signed, answersOf: answersOf, battleNew: battleNew, battleStep: battleStep, battleClosed: battleClosed, canPick: canPick, liveBattle: liveBattle, errWord: errWord, soonFor: soonFor };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
 
@@ -438,6 +453,7 @@
     var x = a.res, missed = [];
     r.items.forEach(function (it, i) { if (it.a != null && r.ans[i] !== it.a) missed.push(i); });
     var daily = isDaily2(A.ev) && A.ev.id === (r.items[0] && r.items[0]._m);
+    if (daily) return renderDailyLocked(r, x, missed);
     H.paint(head + '<div class="pn-body"><section class="pn-panel pn-score"><p class="pn-big">' + esc(String(x.score)) + "</p>" +
       (daily ? '<p class="pn-mut">Your percentile comes at 11 pm, when the Daily closes.</p><button type="button" class="pn-btn" data-act="a-dshare" data-v="' + esc(A.ev.id) + '">' + H.ico("share") + " Share your grid</button>" : rankLine(x)) +
       '<p class="pn-mut">' + (x.right || 0) + " right · " + (x.wrong || 0) + " wrong · " + (x.blank || 0) + " unanswered · " + H.fmtTime(x.ms != null ? x.ms / 1000 : r.secs) + "</p></section>" +
@@ -509,18 +525,103 @@
       return H.paint(head + '<div class="pn-body" id="pnDres"><p class="pn-load" role="status">Loading tonight\u2019s result\u2026</p></div>');
     }
     if (x.err) return H.paint(head + '<div class="pn-body" id="pnDres"><p class="pn-empty">' + esc(x.err) + "</p></div>");
-    var j = x.j, me = j.me, rec = dailyRecs()[ev.id] || null, showPct = me && j.takers >= PCT_MIN_N;
-    var big = me ? (showPct ? ordinal(me.pct) + " percentile" : (me.right || 0) + " of " + (ev.n || 20) + " right") : "You did not take this Daily";
-    H.paint(head + '<div class="pn-body" id="pnDres"><section class="pn-panel pn-score"><p class="pn-big">' + esc(big) + "</p>" +
-      (me ? '<p class="pn-mut">' + (me.right || 0) + " right · " + (me.wrong || 0) + " wrong · " + (me.blank || 0) + " unanswered · score " + esc(String(me.score)) + "</p>" : "") +
-      '<p class="pn-mut pn-small">' + H.fmt(j.takers) + (j.takers === 1 ? " student" : " students") + " took it. Average score " + esc(String(j.mean)) + "." +
-      (me && !showPct ? " A percentile shows from " + PCT_MIN_N + " students." : "") + "</p>" +
-      (me && rec ? '<button type="button" class="pn-btn" data-act="a-dshare" data-v="' + esc(ev.id) + '">' + H.ico("share") + " Share your grid</button>" : "") + "</section>" +
-      ((j.missed || []).length ? '<h2 class="pn-h">Most missed tonight</h2><ol class="pn-missed">' + j.missed.map(function (m) {
-        var q = String(m.q || ""), ans = (m.o || [])[m.a];
-        return '<li><div class="pn-mod static"><span class="pn-mb"><b>' + esc(q.length > 160 ? q.slice(0, 156) + "\u2026" : q) + "</b><small>Answer: " + esc(ans == null ? "" : String(ans)) + " · " + H.fmt(m.right) + " of " + H.fmt(m.of) + " got it right</small></span></div></li>";
-      }).join("") + "</ol>" : "") +
-      '<div class="pn-navrow"><button type="button" class="pn-btn pri" data-act="back">Done</button></div></div>');
+    var j = x.j, me = j.me, recs = dailyRecs(), rec = recs[ev.id] || null, n = ev.n || (rec && rec.n) || 20, showPct = !!(me && j.takers >= PCT_MIN_N);
+    if (!me) return H.paint(head + '<div class="pn-body dy" id="pnDres">' + dyStage({ kick: "The Daily \u00b7 " + dayOf(ev), value: j.takers, unit: "took it tonight", frac: 1,
+      badge: { t: "Next one at 7 pm", g: 0, i: "bolt" }, line: "You missed this one.", sub: "Tomorrow's 20 open at 7 pm. Same set for everyone." }) + missedHtml(j) + doneBtn() + "</div>");
+    var right = me.right || 0, frac = showPct ? me.pct / 100 : right / n, run = dailyRun(recs);
+    var line = showPct ? "You beat <b>" + H.fmt(beatOf(me.pct, j.takers)) + "</b> of " + H.fmt(j.takers) + " students tonight." : "<b>" + right + " of " + n + "</b> right. " + H.fmt(j.takers) + (j.takers === 1 ? " student" : " students") + " took it.";
+    var sub = showPct ? (me.pct >= 50 ? "Average score " + esc(String(j.mean)) + ". Yours " + esc(String(me.score)) + ". Keep the run going at 7 pm." : "Average score " + esc(String(j.mean)) + ". The most missed are below: fix them now and they are yours tomorrow.")
+      : "A percentile shows from " + PCT_MIN_N + " students. Bring your batch.";
+    H.paint(head + '<div class="pn-body dy" id="pnDres">' +
+      dyStage({ kick: "The Daily \u00b7 " + dayOf(ev), value: showPct ? me.pct : right, sup: showPct ? ordinal(me.pct).replace(/^\d+/, "") : "", unit: showPct ? "percentile" : "of " + n + " right",
+        frac: frac, badge: dailyBadge(showPct ? me.pct : null, right / n), line: line, sub: sub, run: run, score: me.score, spark: frac >= 0.9 }) +
+      statsHtml(right, me.wrong || 0, me.blank || 0) + (rec ? gridHtml(rec.g) : "") +
+      (rec ? '<button type="button" class="dy-share" data-act="a-dshare" data-v="' + esc(ev.id) + '">' + H.ico("share") + " Share your night</button>" : "") +
+      missedHtml(j) + doneBtn() + "</div>");
+    dyAnimate(ev.id, frac >= 0.75);
+  }
+  function doneBtn() { return '<button type="button" class="pn-btn pri dy-done" data-act="back">Done</button>'; }
+  var DY_ICO = {
+    crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/>',
+    trophy: '<path d="M7 4h10v4a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 13v4M8 20h8M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/>',
+    up: '<path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z" fill="currentColor"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    flame: '<path d="M12 3c1 3 5 5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z" fill="currentColor"/>'
+  };
+  function dyIco(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (DY_ICO[k] || DY_ICO.bolt) + "</svg>"; }
+  /* The dark stage: kicker, ring that draws to frac with a count-up in the middle, badge, line, sub, chips. */
+  function dyStage(o) {
+    var C = 603.19, off = Math.round(C * (1 - Math.max(0, Math.min(1, o.frac))) * 100) / 100, ang = Math.max(0, Math.min(1, o.frac)) * 2 * Math.PI;
+    var tx = 108 + 96 * Math.cos(ang), ty = 108 + 96 * Math.sin(ang);
+    var chips = [];
+    if (o.run >= 2) chips.push('<span class="dy-chip fire">' + dyIco("flame") + o.run + "-night Daily streak</span>");
+    if (o.score != null) chips.push('<span class="dy-chip">' + dyIco("bolt") + "Score " + esc(String(o.score)) + "</span>");
+    return '<section class="dy-stage" aria-label="' + esc(String(o.value) + (o.sup || "") + " " + o.unit + ". " + o.badge.t) + '">' +
+      '<p class="dy-kick">' + esc(o.kick) + "</p>" +
+      '<div class="dy-ring" style="--dy-off:' + off + '"><svg viewBox="0 0 216 216" aria-hidden="true"><defs><linearGradient id="dyGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs>' +
+      '<circle class="tr" cx="108" cy="108" r="96"/><circle class="ar" cx="108" cy="108" r="96"/>' + (o.frac > 0.02 ? '<circle class="tip" cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="5"/>' : "") + "</svg>" +
+      (o.spark ? '<i class="dy-spark"></i><i class="dy-spark"></i><i class="dy-spark"></i>' : "") +
+      '<div class="dy-mid" aria-hidden="true"><span class="dy-num" data-to="' + (Number(o.value) || 0) + '">' + (Number(o.value) || 0) + (o.sup ? "<sup>" + esc(o.sup) + "</sup>" : "") + '</span><span class="dy-unit">' + esc(o.unit) + "</span></div></div>" +
+      '<span class="dy-badge' + (o.badge.g ? "" : " t-plain") + '">' + dyIco(o.badge.i) + esc(o.badge.t) + "</span>" +
+      '<p class="dy-line">' + o.line + "</p>" + (o.sub ? '<p class="dy-sub">' + o.sub + "</p>" : "") +
+      (chips.length ? '<div class="dy-chips">' + chips.join("") + "</div>" : "") + "</section>";
+  }
+  function statsHtml(r, w, b) {
+    return '<div class="dy-stats"><div class="dy-stat ok"><b data-to="' + r + '">' + r + '</b><small>Right</small></div><div class="dy-stat bad"><b data-to="' + w + '">' + w + '</b><small>Wrong</small></div><div class="dy-stat"><b data-to="' + b + '">' + b + "</b><small>Skipped</small></div></div>";
+  }
+  function gridHtml(g) {
+    var cells = String(g || "").replace(/\n/g, "").split(""), i = 0;
+    if (!cells.length) return "";
+    return '<section class="dy-gridw"><h3>Tonight, question by question</h3><div class="dy-grid" role="img" aria-label="' + cells.filter(function (c) { return c === "\u25A0"; }).length + " of " + cells.length + ' right">' +
+      cells.map(function (c) { return '<i class="' + (c === "\u25A0" ? "ok" : "") + '" style="--i:' + (i++) + '"></i>'; }).join("") + "</div></section>";
+  }
+  function missedHtml(j) {
+    if (!(j.missed || []).length) return "";
+    return '<h2 class="dy-h">Most missed tonight</h2>' + j.missed.map(function (m, k) {
+      var q = String(m.q || ""), ans = (m.o || [])[m.a], pc = m.of ? Math.round(100 * m.right / m.of) : 0;
+      return '<article class="dy-miss" style="--i:' + k + '"><p>' + esc(q.length > 180 ? q.slice(0, 176) + "\u2026" : q) + '</p><span class="dy-ans">' + dyIco("check").replace("<svg", '<svg style="width:15px;height:15px"') + esc(ans == null ? "" : String(ans)) + "</span>" +
+        '<div class="dy-bar"><i style="--w:' + Math.max(3, pc) + '%"></i></div><small>Only ' + pc + "% got this right (" + H.fmt(m.right) + " of " + H.fmt(m.of) + ")</small></article>";
+    }).join("");
+  }
+  function reducedMotion() { try { return !!(G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return true; } }
+  /* Count-ups on the ring and the tiles, then the celebration once per Daily on this phone (confetti + buzz for a
+     strong night, a success tap otherwise). Reduced motion: the numbers are already final in the markup. */
+  function dyAnimate(id, big) {
+    var r = root(); if (!r) return;
+    var els = r.querySelectorAll(".dy [data-to]");
+    if (!reducedMotion()) {
+      var t0 = null, dur = 1400, wait = 250, list = [];
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i], sup = el.querySelector("sup"), to = Number(el.getAttribute("data-to")) || 0, isTile = !!(el.parentNode && el.parentNode.classList.contains("dy-stat"));
+        list.push({ el: el, sup: sup ? sup.outerHTML : "", to: to, delay: isTile ? 2150 : wait, dur: isTile ? 700 : dur });
+        el.innerHTML = "0" + (sup ? sup.outerHTML : "");
+      }
+      var step = function (ts) {
+        if (t0 == null) t0 = ts;
+        var live = false;
+        list.forEach(function (x) {
+          var k = Math.max(0, Math.min(1, (ts - t0 - x.delay) / x.dur)), e = 1 - Math.pow(1 - k, 3);
+          if (k < 1) live = true;
+          if (x.el.isConnected) x.el.innerHTML = Math.round(x.to * e) + x.sup;
+        });
+        if (live && r.isConnected) G.requestAnimationFrame(step);
+      };
+      G.requestAnimationFrame(step);
+    }
+    var recs = dailyRecs(), key = id + ":cel";
+    var shown = false; try { shown = G.sessionStorage.getItem("smd_prep_dycel") === key; } catch (e) {}
+    if (shown) return;
+    try { G.sessionStorage.setItem("smd_prep_dycel", key); } catch (e) {}
+    G.setTimeout(function () {
+      if (!r.isConnected || !r.querySelector(".dy")) return;
+      try {
+        if (big && G.SMD_CELEBRATE && G.SMD_CELEBRATE.confetti) G.SMD_CELEBRATE.confetti({ count: 170, haptic: true });
+        else if (G.SMD_HAPTICS && G.SMD_HAPTICS.success) G.SMD_HAPTICS.success();
+      } catch (e) {}
+    }, reducedMotion() ? 0 : 1650);
+    return recs;
   }
   function shareDaily(id) {
     var rec = dailyRecs()[id]; if (!rec) return H.toast("Take the Daily on this phone to share its grid.");
@@ -532,6 +633,22 @@
       if (G.navigator && G.navigator.share) return G.navigator.share({ text: text }).then(null, function () {});
       if (G.navigator && G.navigator.clipboard) return G.navigator.clipboard.writeText(text).then(function () { H.toast("Copied. Paste it anywhere."); }, function () {});
     } catch (e) {}
+  }
+
+  /* Just submitted (before 11 pm): the same stage, right answers on the ring, the percentile promised for 11 pm. */
+  function renderDailyLocked(r, x, missed) {
+    var ev = A.ev, n = r.items.length, right = x.right || 0, frac = n ? right / n : 0, run = dailyRun(dailyRecs());
+    H.paint(H.bar("The Daily", esc(dayOf(ev)), "back") + '<div class="pn-body dy">' +
+      dyStage({ kick: "Locked in \u00b7 " + dayOf(ev), value: right, unit: "of " + n + " right", frac: frac, badge: dailyBadge(null, frac),
+        line: "Your percentile lands at <b>11 pm</b>.", sub: "Everyone got the same " + n + ". Come back at 11 to see where you stand.", run: run, score: x.score, spark: frac >= 0.9 }) +
+      statsHtml(right, x.wrong || 0, x.blank || 0) + gridHtml(dailyGrid(r.items, r.ans)) +
+      '<button type="button" class="dy-share" data-act="a-dshare" data-v="' + esc(ev.id) + '">' + H.ico("share") + " Share your night</button>" +
+      (missed.length ? '<h2 class="dy-h">Fix these now</h2><ol class="pn-missed">' + missed.map(function (i) {
+        var it = r.items[i];
+        return '<li><button type="button" class="pn-mod" data-act="reviewq" data-i="' + i + '"><span class="pn-mb"><b>' + esc(it.q.length > 120 ? it.q.slice(0, 116) + "\u2026" : it.q) + "</b><small>Answer: " + esc(it.o[it.a]) + (r.ans[i] >= 0 ? " \u00b7 you chose " + esc(it.o[r.ans[i]]) : " \u00b7 not answered") + "</small></span></button></li>";
+      }).join("") + "</ol>" : "") +
+      '<div class="pn-navrow"><button type="button" class="pn-btn pri dy-done" data-act="donerun">Done</button></div></div>');
+    dyAnimate(ev.id + ":locked", frac >= 0.75);
   }
 
   /* ---------- leaderboards ---------- */
