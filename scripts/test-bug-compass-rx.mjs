@@ -257,6 +257,12 @@ test("6b. Vancomycin at CrCl ~28: kidney rule replaces the usual-dose headline; 
   const pt = RX.resolveDrugDose("piptazo", { age: 40, weight: 60, sex: "M", scr: "3" }, 7);
   assert.ok(/3\.375 g IV every 6 hours/.test(pt.doseSummary), "pip-taz kidney step shows grams: " + pt.doseSummary);
   assert.ok(RX.resolveDrugDose("nitrofurantoin", { age: 40, weight: 60, sex: "M", scr: "3" }, 5).avoid, "nitrofurantoin avoided at CrCl 28");
+  /* FDA label kidney steps (owner 2026-12-13: our database is FDA labels; use them where doubtful) */
+  const at = (d, scr, age) => RX.resolveDrugDose(d, { age: age || 40, weight: 60, sex: "M", scr: scr }, 7);
+  assert.ok(at("nitrofurantoin", "1.6", 40).avoid, "nitrofurantoin contraindicated below CrCl 60 (label)");
+  assert.ok(/Cefixime 260 mg PO every 24 hours/.test(at("cefixime", "1.6").doseSummary), "cefixime 21-59: 260 mg daily: " + at("cefixime", "1.6").doseSummary);
+  assert.ok(/every 24 hours/.test(at("ciprofloxacin", "2").doseSummary), "cipro below CrCl 50 every 18-24 h: " + at("ciprofloxacin", "2").doseSummary);
+  assert.ok(/kidney-adjusted dose below/.test(at("penicillin", "3").doseSummary), "penicillin: no invented factor, points to pharmacy");
 });
 
 test("7. Missing price database returns Price unavailable without inventing values", () => {

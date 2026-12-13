@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  var SAFETY_LINE = "Check allergies, pregnancy and local protocol before giving. Standard adult doses from BNF and IDSA, with kidney and liver rules applied.";
+  var SAFETY_LINE = "Check allergies, pregnancy and local protocol before giving. Standard adult doses from BNF, IDSA and FDA labels, with kidney and liver rules applied. Verify every dose before giving.";
 
   /* Single canonical map covering every BugCompass drug id (verified for all 30 EVERYDAY drugs).
    * doseCalc: exact drug name in data/dose-rules.json.gz (null means show monograph text + Check dose).
@@ -667,9 +667,9 @@
      mg = fixed dose; kg = mg per kg (max = cap per dose); h = hours between doses; r = kidney steps,
      checked top-down, each [CrCl below, {f: dose factor, h: new interval, lv: dose by levels, av: avoid}, text]. */
   var BOOK = {
-    penicillin: { mg: 2400, text: "2.4 g (4 million units)", rt: "IV", h: 4, src: "BNF", r: [[50, { f: 0.75 }, "CrCl 10-50: give 75% of each dose"], [10, { f: 0.5 }, "CrCl below 10: give half of each dose"]] },
+    penicillin: { mg: 2400, text: "2.4 g (4 million units)", rt: "IV", h: 4, src: "BNF", r: [[50, { lv: 1 }, "CrCl below 50: reduce the dose or lengthen the interval (FDA label gives no fixed step); check with pharmacy"]] },
     ampicillin: { mg: 2000, rt: "IV", h: 6, src: "BNF / IDSA", note: "Meningitis or endocarditis: every 4 hours.", r: [[50, { h: 8 }, "CrCl 10-50: every 8 hours"], [10, { h: 12 }, "CrCl below 10: every 12 hours"]] },
-    cloxacillin: { mg: 2000, rt: "IV", h: 6, src: "BNF (flucloxacillin)", note: "Endocarditis: every 4 hours." },
+    cloxacillin: { mg: 2000, rt: "IV", h: 6, src: "BNF (flucloxacillin)", note: "Endocarditis: every 4 hours.", r: [[10, { lv: 1 }, "CrCl below 10: reduce the dose or lengthen the interval (FDA label)"]] },
     amoxiclav: { mg: 1200, text: "1.2 g", rt: "IV", h: 8, src: "BNF", po: "PO step-down: 625 mg every 8 hours", r: [[30, { f: 0.5, h: 12 }, "CrCl 10-30: 1.2 g first dose, then 600 mg every 12 hours"], [10, { f: 0.5, h: 24 }, "CrCl below 10: 1.2 g first dose, then 600 mg every 24 hours"]], hep: "Can cause cholestatic jaundice: check liver tests, avoid if it happened before." },
     ampsulbactam: { mg: 3000, rt: "IV", h: 6, src: "Sanford / IDSA", r: [[30, { h: 12 }, "CrCl 15-29: every 12 hours"], [15, { h: 24 }, "CrCl 5-14: every 24 hours"]] },
     piptazo: { mg: 4500, text: "4.5 g", rt: "IV", h: 6, src: "IDSA / Sanford", note: "Extended infusion over 4 hours if your unit uses it.", r: [[40, { f: 0.75 }, "CrCl 20-40: 3.375 g every 6 hours"], [20, { f: 0.5 }, "CrCl below 20: 2.25 g every 6 hours"]] },
@@ -677,12 +677,12 @@
     cefazolin: { mg: 2000, rt: "IV", h: 8, src: "IDSA / Sanford", r: [[35, { f: 0.5, h: 12 }, "CrCl 11-34: 1 g every 12 hours"], [11, { f: 0.5, h: 24 }, "CrCl 10 or below: 1 g every 24 hours"]] },
     cefuroxime: { mg: 1500, rt: "IV", h: 8, src: "BNF", r: [[20, { h: 12 }, "CrCl 10-20: every 12 hours"], [10, { h: 24 }, "CrCl below 10: every 24 hours"]] },
     ceftriaxone: { mg: 2000, rt: "IV", h: 24, src: "BNF / IDSA", note: "Meningitis: 2 g every 12 hours. Mild infection: 1 g daily.", hep: "Liver AND kidney failure together: maximum 2 g a day." },
-    cefixime: { mg: 200, rt: "PO", h: 12, src: "BNF", r: [[20, { h: 24 }, "CrCl below 20: 200 mg once daily"]] },
-    ceftazidime: { mg: 2000, rt: "IV", h: 8, src: "Sanford / IDSA", r: [[50, { f: 0.5, h: 12 }, "CrCl 31-50: 1 g every 12 hours"], [31, { f: 0.5, h: 24 }, "CrCl 16-30: 1 g every 24 hours"], [16, { f: 0.25, h: 24 }, "CrCl 6-15: 500 mg every 24 hours"]] },
+    cefixime: { mg: 200, rt: "PO", h: 12, src: "BNF / FDA label", r: [[60, { f: 1.3, h: 24 }, "CrCl 21-59: 260 mg once daily (FDA label)"], [21, { f: 0.86, h: 24 }, "CrCl 20 or below: 172 mg once daily (FDA label)"]] },
+    ceftazidime: { mg: 2000, rt: "IV", h: 8, src: "Sanford / IDSA", r: [[50, { f: 0.5, h: 12 }, "CrCl 31-50: 1 g every 12 hours"], [31, { f: 0.5, h: 24 }, "CrCl 16-30: 1 g every 24 hours"], [16, { f: 0.25, h: 24 }, "CrCl 6-15: 500 mg every 24 hours"], [6, { f: 0.25, h: 48 }, "CrCl below 6: 500 mg every 48 hours (FDA label)"]] },
     cefepime: { mg: 2000, rt: "IV", h: 8, src: "Product label / IDSA", r: [[60, { h: 12 }, "CrCl 30-60: 2 g every 12 hours"], [30, { h: 24 }, "CrCl 11-29: 2 g every 24 hours"], [11, { f: 0.5, h: 24 }, "CrCl 10 or below: 1 g every 24 hours"]] },
     ertapenem: { mg: 1000, rt: "IV", h: 24, src: "BNF", r: [[31, { f: 0.5 }, "CrCl 30 or below: 500 mg every 24 hours"]] },
     meropenem: { mg: 1000, rt: "IV", h: 8, src: "BNF / IDSA", note: "Meningitis: 2 g every 8 hours.", r: [[51, { h: 12 }, "CrCl 26-50: 1 g every 12 hours"], [26, { f: 0.5, h: 12 }, "CrCl 10-25: 500 mg every 12 hours"], [10, { f: 0.5, h: 24 }, "CrCl below 10: 500 mg every 24 hours"]] },
-    ciprofloxacin: { mg: 400, rt: "IV", h: 12, src: "BNF / IDSA", po: "PO: 500-750 mg every 12 hours", note: "Pseudomonas: 400 mg every 8 hours.", r: [[30, { h: 24 }, "CrCl below 30: 400 mg every 24 hours"]] },
+    ciprofloxacin: { mg: 400, rt: "IV", h: 12, src: "BNF / IDSA", po: "PO: 500-750 mg every 12 hours", note: "Pseudomonas: 400 mg every 8 hours.", r: [[50, { h: 24 }, "CrCl below 50: every 18 to 24 hours (FDA label)"]] },
     levofloxacin: { mg: 750, rt: "IV", h: 24, src: "IDSA / Sanford", po: "Same dose by mouth", r: [[50, { h: 48 }, "CrCl 20-49: 750 mg every 48 hours"], [20, { f: 0.67, h: 48 }, "CrCl 10-19: 750 mg first, then 500 mg every 48 hours"]] },
     moxifloxacin: { mg: 400, rt: "IV", h: 24, src: "BNF", po: "Same dose by mouth" },
     gentamicin: { kg: 5, max: 600, rt: "IV", h: 24, src: "BNF (once daily)", note: "Check a level after the first dose; ideal body weight if obese.", r: [[60, { lv: 1 }, "CrCl below 60: give 5 mg/kg once, then redose only by levels (often every 36 to 48 hours)"]] },
@@ -694,9 +694,9 @@
     azithromycin: { mg: 500, rt: "IV", h: 24, src: "IDSA (CAP)", po: "Same dose by mouth", hep: "Avoid in severe liver disease." },
     doxycycline: { mg: 100, rt: "PO", h: 12, src: "BNF", note: "200 mg on day 1." },
     cotrimoxazole: { mg: 960, text: "960 mg (1 double-strength tablet)", rt: "PO", h: 12, src: "BNF", r: [[30, { f: 0.5 }, "CrCl 15-30: half the dose"], [15, { av: 1 }, "CrCl below 15: avoid unless levels can be checked"]], hep: "Avoid in severe liver disease." },
-    nitrofurantoin: { mg: 100, rt: "PO", h: 12, src: "BNF (cystitis, modified-release)", r: [[45, { av: 1 }, "eGFR below 45: avoid (it stops working in the urine)"]] },
+    nitrofurantoin: { mg: 100, rt: "PO", h: 12, src: "BNF (cystitis, modified-release)", r: [[60, { av: 1 }, "CrCl below 60: contraindicated (FDA label: more toxic and does not work in the urine)"]] },
     fosfomycin: { mg: 3000, rt: "PO", h: 0, single: 1, src: "BNF (uncomplicated cystitis)", r: [[10, { av: 1 }, "CrCl below 10: avoid"]] },
-    metronidazole: { mg: 500, rt: "IV", h: 8, src: "BNF", po: "Same dose by mouth", hep: "Child-Pugh C: give half the dose." }
+    metronidazole: { mg: 500, rt: "IV", h: 8, src: "BNF / IDSA", po: "Same dose by mouth", note: "FDA label for serious anaerobic infection: 15 mg/kg loading, then 7.5 mg/kg (about 500 mg) every 6 hours.", hep: "Child-Pugh C: give half the dose." }
   };
 
   function bookResolve(drugId, b, meta, cfg, p, days, crclVal) {
@@ -1566,6 +1566,7 @@
       ".bc-rx-list-btn{width:100%;min-height:44px;padding:9px 10px;border:1px solid var(--rx-line);border-radius:10px;background:var(--rx-bg);color:var(--rx-ink);text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 13px/1.35 var(--rx-f)}",
       ".bc-rx-list-btn.on{border-color:var(--rx-acc);background:var(--rx-acc-s)}",
       ".bc-rx-list-btn small{display:block;font:500 11.5px var(--rx-f);color:var(--rx-mut)}",
+      ".bc-rx-verify{font-size:11.5px;line-height:1.35;color:var(--rx-mut);text-align:center;margin-top:-2px}",
       ".bc-rx-foot{flex:none;background:var(--rx-panel);border-top:1px solid var(--rx-line);padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}",
       ".bc-rx-tot-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}",
       ".bc-rx-tot-row span{font:600 12.5px var(--rx-f);color:var(--rx-mut)}",
@@ -1818,7 +1819,8 @@
         '<button type="button" class="bc-rx-pri" data-rx="open-patient-picker">Add to patient</button>' +
         '<button type="button" class="bc-rx-btn" data-rx="share-report">Share / Report</button>' +
         '<button type="button" class="bc-rx-btn" data-rx="copy-rx">Copy</button>' +
-      '</div>';
+      '</div>' +
+      '<div class="bc-rx-verify" role="note">Verify every dose against the patient, the label and local protocol before giving.</div>';
   }
 
   function paintFooterStatus() {
