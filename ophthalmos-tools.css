@@ -57,7 +57,7 @@
 .tl-box { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 14px;
   background: var(--op-s1); border: 1px solid var(--op-line); border-radius: 12px;
   transition: border-color 140ms ease, box-shadow 140ms ease; }
-.tl-box:focus-within { border-color: color-mix(in srgb, var(--op-text) 32%, var(--op-line)); box-shadow: none; }
+.tl-box:focus-within { border-color: var(--op-acc); box-shadow: 0 0 0 1px var(--op-acc); }
 .tl-box input { flex: 1 1 auto; min-width: 0; width: 100%; height: 46px; padding: 0; border: 0; outline: 0; background: transparent;
   color: var(--op-text); caret-color: var(--op-acc); font: inherit; font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .tl-pre { font-size: 18px; font-weight: 650; color: var(--op-mut); }

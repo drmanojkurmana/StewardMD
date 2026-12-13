@@ -1417,3 +1417,7 @@ html[data-theme="tiranga"]{--sbr-acc:#1a7a41}
 html[data-theme="amber"]{--sbr-acc:#a86412}
 html[data-theme="slate"]{--sbr-acc:#3d5166}
 html[data-theme="contrast"]{--sbr-acc:#00463d}
+
+/* Owner 2026-12-14: no coloured focus box on text fields. Ophthalmos CSS is byte-synced with its module repo,
+ * so its tools search box is calmed here: a neutral border instead of the accent. */
+html:not(.no-native-feel) .tl-box:focus-within { border-color: color-mix(in srgb, var(--op-mut, #5a6b78) 45%, transparent); }
