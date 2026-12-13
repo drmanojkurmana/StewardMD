@@ -469,11 +469,8 @@
     for (var i = 0; i < drugIds.length; i++) {
       vals.push(getDrugDays(drugIds[i], daysByDrug));
     }
-    var first = vals[0];
-    for (var j = 1; j < vals.length; j++) {
-      if (vals[j] !== first) return first + "-" + Math.max.apply(null, vals);
-    }
-    return first;
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    return lo === hi ? lo : lo + "-" + hi;
   }
 
   function getDrugDays(drugId, daysByDrug) {
@@ -1571,8 +1568,27 @@
       ".bc-rx-tot-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}",
       ".bc-rx-tot-row span{font:600 12.5px var(--rx-f);color:var(--rx-mut)}",
       ".bc-rx-tot-row b{font:700 15px var(--rx-f);color:var(--rx-ink);white-space:nowrap}",
-      ".bc-rx-acts{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:8px}",
-      "@media (max-width:350px){.bc-rx-acts{grid-template-columns:1fr 1fr}}",
+      ".bc-rx-acts{display:grid;grid-template-columns:1fr 48px 48px;gap:8px}",
+      ".bc-rx-pri svg{width:18px;height:18px;flex:none}.bc-rx-ic{padding:0}.bc-rx-ic svg{width:20px;height:20px}",
+      ".bc-rx-pri:active,.bc-rx-btn:active,.bc-rx-edit:active,.bc-rx-step:active{transform:scale(.96)}",
+      ".bc-rx-btn,.bc-rx-pri,.bc-rx-edit,.bc-rx-step{transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .15s ease}",
+      ".bc-rx-title:focus{outline:none}",
+      ".bc-rx-top-r{min-width:68px;display:flex;justify-content:flex-end}",
+      ".bc-rx-edit{width:40px;height:40px;border:0;border-radius:50%;background:var(--rx-bg);color:var(--rx-acc);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
+      ".bc-rx-edit.on{background:var(--rx-acc);color:#fff}body.dark .bc-rx-edit.on,body.v3-dark .bc-rx-edit.on{color:#071318}",
+      ".bc-rx-edit svg{width:19px;height:19px}",
+      ".bc-rx-card-top .bc-rx-days-grp{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--rx-line);border-radius:999px;background:var(--rx-bg)}",
+      ".bc-rx-card-top .bc-rx-step{min-width:32px;min-height:32px;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;font:600 18px/1 var(--rx-f);color:var(--rx-acc);position:relative}",
+      ".bc-rx-card-top .bc-rx-step::after{content:'';position:absolute;inset:-6px}",
+      ".bc-rx-days-box{display:inline-flex;align-items:baseline;gap:1px;font:600 14px var(--rx-f);color:var(--rx-ink)}",
+      ".bc-rx-days-box span{font-size:12px;color:var(--rx-mut)}",
+      ".bc-rx-card-top .bc-rx-days-in{width:26px;min-height:28px;padding:0;border:0;background:transparent;text-align:right;font:700 15px var(--rx-f);-moz-appearance:textfield}",
+      ".bc-rx-card-top .bc-rx-days-in::-webkit-outer-spin-button,.bc-rx-card-top .bc-rx-days-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}",
+      ".bc-rx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+      ".bc-rx-dparts{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}",
+      ".bc-rx-dz{font:700 22px/1.1 var(--rx-f);color:var(--rx-ink);letter-spacing:-.01em}",
+      ".bc-rx-dp{font:600 13.5px/1 var(--rx-f);color:var(--rx-ink2);padding:5px 9px;border-radius:999px;background:var(--rx-bg);border:1px solid var(--rx-line)}",
+      "@media (prefers-reduced-motion:reduce){.bc-rx-pri:active,.bc-rx-btn:active,.bc-rx-edit:active,.bc-rx-step:active{transform:none}}",
       ".bc-rx-btn,.bc-rx-pri{min-height:44px;padding:8px 10px;border-radius:10px;font:600 13.5px var(--rx-f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}",
       ".bc-rx-pri{border:1px solid var(--rx-acc);background:var(--rx-acc);color:#fff}",
       "body.dark .bc-rx-pri,body.v3-dark .bc-rx-pri{color:#071318}",
@@ -1611,6 +1627,24 @@
       var rf = renalCrclCompute(state.patient);
       crEl.textContent = rf ? ("Estimated CrCl: " + rf.value + " mL/min (" + rf.how + ")") : "Kidneys assumed normal (enter SCr mg/dL to compute CrCl)";
     }
+  }
+
+  /* Owner sketch 2026-12-14: icon controls, dose split into its parts, compact days stepper. */
+  var RX_IC = {
+    pencil: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>'
+  };
+  /* "every 8 hours" -> "every 8 h"; checked or avoided doses keep their full sentence. */
+  function doseChipsHtml(dr) {
+    if (!dr || dr.checkDose || dr.avoid || !dr.doseAmountText || !dr.route) return esc(dr && dr.doseSummary);
+    var fq = String(dr.freqLabel || "").replace(/ hours?$/, " h");
+    var parts = '<b class="bc-rx-dz">' + esc(dr.doseAmountText) + '</b><span class="bc-rx-dp">' + esc(dr.route) + '</span>' +
+      (fq ? '<span class="bc-rx-dp">' + esc(fq) + '</span>' : '') +
+      (!dr.singleDose && dr.days ? '<span class="bc-rx-dp">' + esc(dr.days + (dr.days === 1 ? " day" : " days")) + '</span>' : '');
+    return '<span class="bc-rx-sr">' + esc(dr.doseSummary) + '</span><span class="bc-rx-dparts" aria-hidden="true">' + parts + '</span>';
   }
 
   function renderCardsHtml() {
@@ -1692,22 +1726,19 @@
             '<div class="bc-rx-drug-sub">' + esc(dr.agent) + '</div>' +
           '</div>' +
           badge +
+          '<div class="bc-rx-days-grp" role="group" aria-label="Course duration days for ' + esc(dr.name) + '">' +
+            '<button type="button" class="bc-rx-step" data-rx="days-dec" data-drug="' + esc(id) + '" aria-label="Decrease days">&minus;</button>' +
+            '<label class="bc-rx-days-box"><input class="bc-rx-days-in" type="number" inputmode="numeric" min="1" max="90" data-rx-days="' + esc(id) + '" value="' + esc(days) + '" aria-label="Days for ' + esc(dr.name) + '"><span>d</span></label>' +
+            '<button type="button" class="bc-rx-step" data-rx="days-inc" data-drug="' + esc(id) + '" aria-label="Increase days">+</button>' +
+          '</div>' +
         '</div>' +
-        '<div class="bc-rx-dose bc-rx-num-tick">' + esc(dr.doseSummary) + '</div>' +
+        '<div class="bc-rx-dose bc-rx-num-tick">' + doseChipsHtml(dr) + '</div>' +
         (dr.poAlt ? '<div class="bc-rx-po">' + esc(dr.poAlt) + '</div>' : '') +
         (dr.countedAt ? '<div class="bc-rx-po">' + esc(dr.countedAt) + '</div>' : '') +
         (dr.checkDose ? '<div class="bc-rx-mono">' + esc(dr.monographText) + '</div>' : '') +
         (dr.adjustmentText ? '<div class="bc-rx-adj' + (dr.avoid ? " bad" : "") + '">' + esc(dr.adjustmentText) + '</div>' : '') +
         (dr.hepaticText ? '<div class="bc-rx-adj' + (dr.avoid ? " bad" : "") + '">' + esc(dr.hepaticText) + '</div>' : '') +
-        '<div class="bc-rx-ctrl-row">' +
-          '<div class="bc-rx-days-grp" aria-label="Course duration days for ' + esc(dr.name) + '">' +
-            '<button type="button" class="bc-rx-step" data-rx="days-dec" data-drug="' + esc(id) + '" aria-label="Decrease days">-</button>' +
-            '<input class="bc-rx-days-in" type="number" inputmode="numeric" min="1" max="90" data-rx-days="' + esc(id) + '" value="' + esc(days) + '" aria-label="Days for ' + esc(dr.name) + '">' +
-            '<button type="button" class="bc-rx-step" data-rx="days-inc" data-drug="' + esc(id) + '" aria-label="Increase days">+</button>' +
-            '<span style="font-size:12.5px;color:var(--rx-mut)">days</span>' +
-          '</div>' +
-          '<div class="bc-rx-units bc-rx-num-tick">' + esc((ps.available && (pickedOpt || ps.cheapest)) ? (pickedOpt || ps.cheapest).unitsLabel : (dr.checkDose ? "Units: verify dose" : "")) + '</div>' +
-        '</div>' +
+        '<div class="bc-rx-units bc-rx-num-tick">' + esc((ps.available && (pickedOpt || ps.cheapest)) ? (pickedOpt || ps.cheapest).unitsLabel : (dr.checkDose ? "Units: verify dose" : "")) + '</div>' +
         priceHtml +
         pickerInline +
       '</div>';
@@ -1816,9 +1847,9 @@
     return toastRow +
       '<div class="bc-rx-tot-row"><span>Total course (cheapest - typical)</span><b class="bc-rx-num-tick">' + esc(totTxt) + '</b></div>' +
       '<div class="bc-rx-acts">' +
-        '<button type="button" class="bc-rx-pri" data-rx="open-patient-picker">Add to patient</button>' +
-        '<button type="button" class="bc-rx-btn" data-rx="share-report">Share / Report</button>' +
-        '<button type="button" class="bc-rx-btn" data-rx="copy-rx">Copy</button>' +
+        '<button type="button" class="bc-rx-pri" data-rx="open-patient-picker">' + RX_IC.plus + '<span>Add to patient</span></button>' +
+        '<button type="button" class="bc-rx-btn bc-rx-ic" data-rx="share-report" aria-label="Share or save report" title="Share or save report">' + RX_IC.share + '</button>' +
+        '<button type="button" class="bc-rx-btn bc-rx-ic" data-rx="copy-rx" aria-label="Copy prescription" title="Copy prescription">' + RX_IC.copy + '</button>' +
       '</div>' +
       '<div class="bc-rx-verify" role="note">Verify every dose against the patient, the label and local protocol before giving.</div>';
   }
@@ -1852,8 +1883,8 @@
       dlg.innerHTML =
         '<div class="bc-rx-top">' +
           '<button type="button" class="bc-rx-back" data-rx="close" aria-label="Back to BugCompass">&lsaquo; Back</button>' +
-          '<div class="bc-rx-title-wrap"><h1 class="bc-rx-title" id="bcRxTitle">Start war Rx</h1><div class="bc-rx-sub">Adult dosing &amp; course cost</div></div>' +
-          '<span style="min-width:68px"></span>' +
+          '<div class="bc-rx-title-wrap"><h1 class="bc-rx-title" id="bcRxTitle" tabindex="-1" autofocus>Start war Rx</h1><div class="bc-rx-sub">Adult dosing &amp; course cost</div></div>' +
+          '<span class="bc-rx-top-r"><button type="button" class="bc-rx-edit" id="bcRxEditBtn" data-rx="toggle-editor" aria-label="Edit patient details" aria-expanded="false">' + RX_IC.pencil + '</button></span>' +
         '</div>' +
         '<div class="bc-rx-head" id="bcRxHead"></div>' +
         '<div class="bc-rx-body" id="bcRxBody"></div>' +
@@ -1866,9 +1897,15 @@
         head.innerHTML =
           '<button type="button" class="bc-rx-chipbar" data-rx="toggle-editor" aria-expanded="' + (state.editorOpen ? "true" : "false") + '">' +
             '<span class="bc-rx-chipbar-lbl" id="bcRxChipLbl">' + esc(formatSummaryChipsText(p, daysSum)) + '</span>' +
-            '<span class="bc-rx-chipbar-edit">' + (state.editorOpen ? "Done" : "Edit") + '</span>' +
           '</button>' +
           renderEditorHtml();
+        var eb = dlg.querySelector("#bcRxEditBtn");
+        if (eb) {
+          eb.innerHTML = state.editorOpen ? RX_IC.check : RX_IC.pencil;
+          eb.setAttribute("aria-expanded", state.editorOpen ? "true" : "false");
+          eb.setAttribute("aria-label", state.editorOpen ? "Done editing patient details" : "Edit patient details");
+          eb.classList.toggle("on", !!state.editorOpen);
+        }
       }
     } else {
       paintHeaderChipText();
@@ -2033,7 +2070,7 @@
           var ps = state.priceStateByDrug[dk];
           if (card && dr) {
             var dEl = card.querySelector(".bc-rx-dose");
-            if (dEl) dEl.textContent = dr.doseSummary;
+            if (dEl) dEl.innerHTML = doseChipsHtml(dr);
             var uEl = card.querySelector(".bc-rx-units");
             if (uEl) uEl.textContent = (ps && ps.available && ps.cheapest) ? ps.cheapest.unitsLabel : "";
             var pMain = card.querySelector(".bc-rx-price-main");
