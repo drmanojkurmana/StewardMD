@@ -78,7 +78,8 @@ html.sknx-lock, html.sknx-lock body { height: 100%; overflow: hidden !important;
 #sknxRoot .sknx-btn-primary { background: var(--sknx-primary); color: #fff; box-shadow: 0 6px 16px rgba(15, 118, 110, .28); }
 #sknxRoot .sknx-btn-secondary { background: var(--sknx-card); color: var(--sknx-text); border-color: var(--sknx-hairline); }
 #sknxRoot button:focus-visible, #sknxRoot [role="button"]:focus-visible, #sknxRoot a:focus-visible,
-#sknxRoot [tabindex]:focus-visible, #sknxRoot input:focus-visible {
+#sknxRoot [tabindex]:not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]):focus-visible,
+#sknxRoot input:is([type="checkbox"], [type="radio"], [type="range"]):focus-visible {
   outline: 2px solid var(--sknx-primary); outline-offset: 2px; border-radius: 6px;
 }
 
@@ -477,7 +478,7 @@ body.dark #sknxRoot .sknx-hero-dark, body.v3-dark #sknxRoot .sknx-hero-dark { di
 #sknxRoot .sknx-review-footer p { font-size: 11px; text-align: center; color: var(--sknx-text-2); margin: 10px 0 0; }
 #sknxRoot .sknx-btn { font-family: inherit; transition: background .15s, transform .15s; }
 #sknxRoot .sknx-btn:active { transform: translateY(1px); }
-#sknxRoot :is(button, a, summary, textarea, input):focus-visible { outline: 3px solid var(--sknx-primary); outline-offset: 3px; }
+#sknxRoot :is(button, a, summary, input[type="checkbox"], input[type="radio"], input[type="range"]):focus-visible { outline: 3px solid var(--sknx-primary); outline-offset: 3px; }
 #sknxRoot .sknx-proc-inner { max-width: 420px; padding: 24px 12px; }
 #sknxRoot .sknx-proc-title { font-size: 24px; letter-spacing: -.03em; }
 #sknxRoot .sknx-proc-sub { line-height: 1.6; margin: 10px 0 24px; }

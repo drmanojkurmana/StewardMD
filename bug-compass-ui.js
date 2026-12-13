@@ -3311,7 +3311,7 @@
     ".bc{display:flex;flex-direction:column;gap:12px;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));min-width:0;max-width:100%;position:relative}",
     ".bc *,.bc-dlg *{box-sizing:border-box}",
     ".bc button,.bc [role='button'],.bc-dlg button,.bc-dlg [role='button']{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}",
-    ".bc button:focus-visible,.bc select:focus-visible,.bc input:focus-visible,[data-bc]:focus-visible,.bc-dlg button:focus-visible,.bc-dlg input:focus-visible,.bc-intro-track:focus-visible{outline:2px solid var(--tl);outline-offset:2px}",
+    ".bc button:focus-visible,[data-bc]:focus-visible,.bc-dlg button:focus-visible,.bc-intro-track:focus-visible{outline:2px solid var(--tl);outline-offset:2px}",
     ".bc-main-shell{display:flex;flex-direction:column;gap:12px}",
     ".bc-stage{display:flex;flex-direction:column;gap:12px}",
     ".bc-stage.bc-enter-x-pos{animation:bcSlidePos 240ms var(--bc-ease) both}",
@@ -3494,10 +3494,11 @@
     ".bc-scope-empty{padding:16px;text-align:center;font:500 13px var(--f);color:var(--mut)}",
 
     /* Search (16px prevents iOS zoom) */
-    ".bc-search-wrap{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px;min-height:44px}",
-    ".bc-search-wrap:focus-within{border-color:var(--tl)}",
+    ".bc-search-wrap{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px;min-height:44px;transition:border-color 140ms ease}",
+    ".bc-search-wrap:focus-within{border-color:color-mix(in srgb,var(--ink) 32%,var(--line))}",
     ".bc-search-ic{display:flex;color:var(--mut)}.bc-search-ic svg{width:16px;height:16px}",
-    ".bc-search-in{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:500 16px/1.3 var(--f);padding:7px 0;outline:none}",
+    ".bc-search-in{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:500 16px/1.3 var(--f);padding:7px 0;outline:none;box-shadow:none}",
+    ".bc-search-in:focus,.bc-search-in:focus-visible{border:0;outline:none;box-shadow:none}",
     ".bc-search-in::-webkit-search-cancel-button{display:none;-webkit-appearance:none}",
     ".bc-search-in::placeholder{color:var(--mut);font-size:14px}",
     ".bc-search-clr{border:0;background:var(--track);color:var(--ink);width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",

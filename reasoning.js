@@ -8934,7 +8934,7 @@
       ".smd-safety-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px;margin:0 0 12px;padding:12px;border:1px solid var(--line,#e2e8f0);border-radius:12px;background:var(--paper,#f6f7f5)}" +
       ".smd-safety-inputs label{display:flex;flex-direction:column;gap:4px;font:700 10px var(--sans,system-ui);color:var(--slate-soft,#64748b);text-transform:uppercase;letter-spacing:.05em}" +
       ".smd-safety-inputs input[type=number],.smd-safety-inputs select{width:100%;box-sizing:border-box;padding:8px 9px;border:1px solid var(--line,#d7dee3);border-radius:9px;background:var(--panel,#fff);color:var(--ink,#14202b);font:600 13.5px var(--sans,system-ui);transition:border-color .15s,box-shadow .15s}" +
-      ".smd-safety-inputs input[type=number]:focus,.smd-safety-inputs select:focus{outline:none;border-color:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.16)}" +
+      ".smd-safety-inputs input[type=number]:focus,.smd-safety-inputs select:focus{outline:none;border-color:color-mix(in srgb,var(--ink,#14202b) 32%,var(--line,#d7dee3));box-shadow:none}" +
       ".smd-safety-inputs label.chk{grid-column:1/-1;position:relative;flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;background:var(--panel,#fff);border:1px solid var(--line,#e2e8f0);border-radius:999px;padding:7px 14px 7px 7px;cursor:pointer;transition:border-color .15s,background .15s}" +
       ".smd-safety-inputs label.chk:has(input:checked){border-color:#d97706;background:#fffbeb}" +
       ".smd-safety-inputs label.chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}" +

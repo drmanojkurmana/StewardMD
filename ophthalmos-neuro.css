@@ -35,7 +35,7 @@
   color: var(--op-text); font: inherit; font-size: 15px; padding: 0 40px 0 14px; text-overflow: ellipsis; }
 .nr-sel { min-height: 44px; font-size: 14px; }
 .nr-panel option, .nr-panel optgroup { background-color: var(--op-s1); color: var(--op-text); }
-.nr-field select:focus-visible, .nr-sel:focus-visible { outline: 2px solid var(--op-acc); outline-offset: 2px; }
+.nr-field select:focus, .nr-field select:focus-visible, .nr-sel:focus, .nr-sel:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--op-text) 32%, var(--op-line)); }
 .nr-row { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 10px; }
 .nr-stack { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 0; }
 

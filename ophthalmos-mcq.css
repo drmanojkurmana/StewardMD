@@ -12,7 +12,7 @@
 .mcq-search input { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--op-line); background: var(--op-s1);
   color: var(--op-text); padding: 0 14px; font: inherit; font-size: 16px; margin-bottom: 6px; }
 .mcq-search input::placeholder { color: var(--op-mut); }
-.mcq-search input:focus-visible { outline: 2px solid var(--op-acc); outline-offset: 2px; }
+.mcq-search input:focus, .mcq-search input:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--op-text) 32%, var(--op-line)); }
 .mcq-q { padding-top: 8px; }
 .mcq-stem { font-size: 18px; line-height: 1.5; font-weight: 550; margin: 4px 0 16px; overflow-wrap: anywhere; }
 .oph-ans[data-state="picked"] { border-color: var(--op-acc); background: rgba(10, 102, 208, .08); }

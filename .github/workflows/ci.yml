@@ -155,3 +155,6 @@ jobs:
       # Rust Cox kernel (research-stats-rust.js): compiles in Chromium, equals the JS loop, works in the stats worker.
       - name: Research stats Rust kernel harness
         run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-research-stats-rust-ui.mjs
+      # App-wide calm focus rings and uninterrupted multi-character typing (no dropped focus/keyboard).
+      - name: Input focus & calm-ring UI
+        run: CHROME="$(command -v google-chrome || command -v chromium)" CHROME_FLAGS="--disable-dev-shm-usage" node test/run-input-focus-ui.mjs

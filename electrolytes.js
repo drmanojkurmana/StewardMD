@@ -399,7 +399,7 @@
       ".ece *{box-sizing:border-box}.ece button,.ece input,.ece select{font-family:var(--ece-font)}",
       ".ece-top{flex:none;padding:calc(8px + env(safe-area-inset-top)) 20px 0;background:var(--ece-bg)}",
       ".ece-back{display:inline-flex;align-items:center;gap:7px;min-height:44px;border:0;background:none;color:var(--ece-accent);font-size:14px;font-weight:700;cursor:pointer;padding:0 4px}",
-      ".ece :is(button,input,select):focus-visible{outline:2px solid var(--ece-accent);outline-offset:3px}",
+      ".ece button:focus-visible{outline:2px solid var(--ece-accent);outline-offset:3px}",
       ".ece-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 20px calc(105px + env(safe-area-inset-bottom));scrollbar-gutter:stable}",
       ".ece-scroll>*{max-width:760px;margin-left:auto;margin-right:auto}",
       ".ece-hero{padding:23px 0 13px}.ece-h1{max-width:18ch;font-size:clamp(30px,5vw,39px);line-height:1.12;font-weight:740;letter-spacing:-.035em;margin:0}.ece-sub{font-size:14px;line-height:1.5;color:var(--ece-muted);margin:10px 0 0}",

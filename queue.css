@@ -257,7 +257,7 @@ body.dark #smdQueue { --bg: #191c1e; --surface: #191c1e; --on-surface: #eff1f3; 
 #smdQueue .q-gate-h { margin: 8px 0 2px; text-align: center; font: 800 21px var(--q-sans); color: var(--on-surface); }
 #smdQueue .q-gate-sub { margin: 0 0 18px; text-align: center; font: 500 13px var(--q-sans); color: var(--on-surface-variant); line-height: 1.4; }
 #smdQueue .q-gate-in { width: 100%; box-sizing: border-box; background: var(--bg); border: 1px solid var(--outline-variant); border-radius: 10px; color: var(--on-surface); font: 500 15px var(--q-sans); padding: 13px 14px; margin-bottom: 10px; }
-#smdQueue .q-gate-in:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,104,95,.12); }
+#smdQueue .q-gate-in:focus { outline: none; border-color: color-mix(in srgb, var(--on-surface) 32%, var(--outline-variant)); box-shadow: none; }
 #smdQueue .q-gate-remember { display: flex; align-items: center; gap: 8px; margin: 2px 2px 12px; color: var(--secondary); font: 500 13px var(--q-sans); cursor: pointer; user-select: none; }
 #smdQueue .q-gate-remember input { width: 17px; height: 17px; accent-color: var(--primary); flex: 0 0 auto; }
 #smdQueue .q-gate-err { min-height: 18px; color: #dc2626; font: 600 12px var(--q-sans); margin: 0 2px 8px; }
@@ -1206,7 +1206,7 @@ body.dark #smdQueue .q2app {
 #smdQueue .q2 .q-fld { margin: 16px 0 0; }
 #smdQueue .q2 .q-fld label { margin-bottom: 8px; font: 600 15px/1.3 var(--q-sans); }
 #smdQueue .q2 .q-fld input { height: 50px; padding: 0 16px; border: none; border-radius: var(--r-ctl); background: var(--sc-low); font: 600 17px var(--q-sans); font-variant-numeric: tabular-nums; }
-#smdQueue .q2 .q-fld input:focus { outline: 2px solid var(--primary); outline-offset: 0; }
+#smdQueue .q2 .q-fld input:focus { outline: none; box-shadow: none; }
 #smdQueue .q2 .q-out { margin-top: 16px; padding: 12px 0; border-top: 1px solid var(--sc-high); border-bottom: none; font: 600 14px var(--q-sans); }
 #smdQueue .q2 .q-togrow { min-height: 60px; padding: 8px 0; border-top-color: var(--sc-high); }
 #smdQueue .q2 .q-togl { font: 600 16px/1.3 var(--q-sans); }
@@ -1220,7 +1220,7 @@ body.dark #smdQueue .q2app {
 #smdQueue .q2 .q-set-btn { height: 50px; margin-top: 12px; padding: 0 16px; border: none; border-radius: var(--r-ctl); background: color-mix(in srgb, var(--primary) 12%, var(--sc-lowest)); color: var(--primary); font: 600 16px var(--q-sans); }
 #smdQueue .q2 .q-warn { margin-top: 12px; }
 
-#smdQueue .q2 button:focus-visible, #smdQueue .q2-sheet button:focus-visible, #smdQueue .q2-sheet input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+#smdQueue .q2 button:focus-visible, #smdQueue .q2-sheet button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 #smdQueue .q2-now button:focus-visible { outline-color: var(--q2-on-hero); }
 @media (max-width: 359px) {
   #smdQueue .q2-next .q2-acts { flex-wrap: wrap; }
@@ -1274,7 +1274,7 @@ body.dark #smdQueue .q2app {
 #smdQueue .q2app .q-gate-btn[data-q-act^="type"] .material-symbols-outlined, #smdQueue .q2app .q-gate-btn[data-q-act^="pick"] .material-symbols-outlined, #smdQueue .q2app .q-gate-btn[data-q-act="newclinic"] .material-symbols-outlined, #smdQueue .q2app .q-gate-btn[data-q-act="addhosp"] .material-symbols-outlined { color: var(--primary); }
 #smdQueue .q2app .q-gate-demo { min-height: 50px; border: none; border-radius: var(--r-ctl); background: none; color: var(--primary); font: 600 15px var(--q-sans); }
 #smdQueue .q2app .q-gate-in { height: 50px; margin-bottom: 16px; border: none; border-radius: var(--r-ctl); background: var(--sc-low); font: 400 16px var(--q-sans); }
-#smdQueue .q2app .q-gate-in:focus { outline: 2px solid var(--primary); box-shadow: none; }
+#smdQueue .q2app .q-gate-in:focus { outline: none; box-shadow: none; }
 #smdQueue .q2app .q-gate-lbl { font: 600 14px var(--q-sans); color: var(--on-surface); margin-bottom: 8px; }
 #smdQueue .q2app .q-gate-err { color: var(--error); font: 600 13px var(--q-sans); }
 #smdQueue .q2app .q-gate-close { font: 600 15px var(--q-sans); color: var(--secondary); }

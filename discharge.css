@@ -129,7 +129,7 @@ body.dark #smdDischarge {
 
 /* ---- editing ------------------------------------------------------------------------------- */
 #smdDischarge .d-ta { width: 100%; box-sizing: border-box; border: 1px solid var(--outline); border-radius: 10px; background: var(--sc-low); color: var(--on-surface); font: 400 15px/1.6 var(--d-sans); padding: 12px 14px; resize: vertical; min-height: 140px; }
-#smdDischarge .d-ta:focus { outline: 2px solid var(--primary); outline-offset: -2px; background: var(--sc-lowest); }
+#smdDischarge .d-ta:focus { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--on-surface) 32%, var(--outline)); background: var(--sc-lowest); }
 #smdDischarge .d-editbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 #smdDischarge .d-hint { display: flex; align-items: flex-start; gap: 6px; margin: 10px 0 0; font: 400 12px/1.5 var(--d-sans); color: var(--on-surface-variant); }
 #smdDischarge .d-hint .material-symbols-outlined { font-size: 15px; flex: 0 0 auto; margin-top: 1px; }

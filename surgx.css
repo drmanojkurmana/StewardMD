@@ -63,7 +63,7 @@
 }
 /* Browser surfaces drawn from the palette, not left at the WebView's blue defaults. */
 #surgxRoot ::selection { background: rgba(15,94,85,.22); color: inherit; }
-#surgxRoot :focus-visible { outline: 2px solid var(--sgx-steel); outline-offset: 2px; }
+#surgxRoot :focus-visible:not(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"]), textarea, select, [contenteditable]) { outline: 2px solid var(--sgx-steel); outline-offset: 2px; }
 #surgxRoot .sgx-scroll { scrollbar-width: thin; scrollbar-color: rgba(15,94,85,.35) transparent; }
 #surgxRoot.sgx-open { display: flex; }
 html.sgx-lock, html.sgx-lock body { overflow: hidden; }
@@ -363,7 +363,7 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
   font: 500 14px/1.5 var(--sgx-sans); resize: vertical; -webkit-appearance: none;
 }
 #surgxRoot .sgx-fld textarea { min-height: 44px; }
-#surgxRoot .sgx-fld input:focus, #surgxRoot .sgx-fld textarea:focus { outline: 2px solid var(--sgx-steel); outline-offset: -1px; border-color: var(--sgx-steel); }
+#surgxRoot .sgx-fld input:focus, #surgxRoot .sgx-fld input:focus-visible, #surgxRoot .sgx-fld textarea:focus, #surgxRoot .sgx-fld textarea:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--sgx-ink) 32%, var(--sgx-line)); }
 
 /* PROVENANCE. The whole point of the Notes design: a clinician can see at a glance which words
    are theirs. Colour is doubled by a text label, never colour alone. */
@@ -558,7 +558,7 @@ body.dark #surgxRoot, body.v3-dark #surgxRoot { --sgx-body: #C9D4DA; }
   padding: 11px 13px; background: var(--sgx-surface); color: var(--sgx-ink);
   font: 500 14px/1.4 var(--sgx-sans); -webkit-appearance: none; margin-bottom: 12px;
 }
-#surgxRoot .sgx-search:focus { outline: 2px solid var(--sgx-steel); outline-offset: -1px; }
+#surgxRoot .sgx-search:focus, #surgxRoot .sgx-search:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--sgx-ink) 32%, var(--sgx-line)); }
 
 /* ── dark mode: the tokens already flip; only the hero needs a hand ───────── */
 
@@ -591,7 +591,7 @@ body.dark #surgxRoot .sgx-choice .sgx-chip.on, body.v3-dark #surgxRoot .sgx-choi
 /* Every tappable control clears the 44px minimum. */
 #surgxRoot button, #surgxRoot .sgx-chip, #surgxRoot .sgx-tab { min-height: 38px; }
 #surgxRoot .sgx-sec, #surgxRoot .sgx-row, #surgxRoot .sgx-opt, #surgxRoot .sgx-btn { min-height: 46px; }
-#surgxRoot :focus-visible { outline: 2px solid var(--sgx-steel); outline-offset: 2px; }
+#surgxRoot :focus-visible:not(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"]), textarea, select, [contenteditable]) { outline: 2px solid var(--sgx-steel); outline-offset: 2px; }
 
 /* ── deep-linked calculators must render ABOVE the SURGX overlay ─────────────
    SURGX has no calculators of its own; a score chip deep-links into the
@@ -657,8 +657,8 @@ html.sgx-lock .abg { z-index: 1300; }
 #surgxRoot .sgx-fld input, #surgxRoot .sgx-fld textarea {
   transition: border-color var(--sgx-dur, .2s) var(--sgx-ease, ease), box-shadow var(--sgx-dur, .2s) var(--sgx-ease, ease);
 }
-#surgxRoot .sgx-fld input:focus, #surgxRoot .sgx-fld textarea:focus {
-  outline: none; border-color: var(--sgx-steel); box-shadow: 0 0 0 3px rgba(15,94,85,.25);
+#surgxRoot .sgx-fld input:focus, #surgxRoot .sgx-fld input:focus-visible, #surgxRoot .sgx-fld textarea:focus, #surgxRoot .sgx-fld textarea:focus-visible {
+  outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--sgx-ink) 32%, var(--sgx-line));
 }
 
 /* iPad pass (2026-10-16): the "Ask the senior surgeon" box had no styling (171 px, monospace, browser border). */
