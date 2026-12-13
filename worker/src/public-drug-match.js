@@ -32,6 +32,7 @@ const SPELLING_SYNONYMS = {
   "lignocaine": "lidocaine",
   "magnesium sulphate": "magnesium sulfate",
   "medroxyprogesteroneacetate": "medroxyprogesterone acetate",
+  "metformin hydrochloride": "metformin",
   "noradrenaline": "norepinephrine",
   "oestradiol": "estradiol",
   "rifampin": "rifampicin",
