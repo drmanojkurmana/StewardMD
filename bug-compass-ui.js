@@ -996,7 +996,11 @@
         (!isPreview ? '<button type="button" class="bc-cart-row-rm" data-bc="remove-cart" data-drug="' + esc(m.id) + '" aria-label="Remove ' + esc(titled) + '">' + ICONS.close + '</button>' : '') +
       '</li>';
     }
+    var canStartWar = !isPreview && drugIds.length >= 1 && drugIds.length <= 4 && root.BC_RX && root.BC_RX.on && root.BC_RX.on();
     h += '</ul>' +
+      (canStartWar
+        ? '<div class="bc-startwar-wrap"><button type="button" class="bc-btn-pri bc-btn-startwar" data-bc="start-war"><span>Start war</span><small>Doses, cost and add to patient</small></button></div>'
+        : '') +
       '<div class="bc-battle-acts' + (isPreview ? " is-preview" : "") + '">' +
         (isPreview ? '<button type="button" class="bc-btn-pri bc-btn-sm" data-bc="preview-add-cart">Add to cart</button>' : '') +
         '<button type="button" class="bc-btn bc-btn-sm bc-act-report" data-bc="share-report">' + ICONS.share + ' Report</button>' +
@@ -1585,7 +1589,9 @@
       '</div>' +
       '<div class="bc-wcard-foot">' +
         '<button type="button" class="bc-btn bc-btn-sm" data-bc="preview-army" data-drugs="' + esc(drugsParam) + '">Preview battle</button>' +
-        '<button type="button" class="bc-btn-pri bc-btn-sm" data-bc="army-add-cart" data-drugs="' + esc(drugsParam) + '">Add to cart</button>' +
+        (cand.drugIds.every(function (d) { return state.cart.indexOf(d) !== -1; }) && root.BC_RX && root.BC_RX.on && root.BC_RX.on()
+          ? '<button type="button" class="bc-btn-pri bc-btn-sm" data-bc="start-war-drugs" data-drugs="' + esc(drugsParam) + '">Start war</button>'
+          : '<button type="button" class="bc-btn-pri bc-btn-sm" data-bc="army-add-cart" data-drugs="' + esc(drugsParam) + '">Add to cart</button>') +
       '</div>' +
     '</article>';
   }
@@ -3017,6 +3023,22 @@
       return true;
     }
 
+    if (act === "start-war" || act === "start-war-drugs") {
+      var rxList = act === "start-war-drugs"
+        ? (b.getAttribute("data-drugs") || "").split(",").filter(Boolean)
+        : state.cart.slice();
+      if (act === "start-war-drugs" && rxList.length) {
+        rxList.forEach(function (id) {
+          if (state.cart.indexOf(id) === -1 && state.cart.length < 4) state.cart.push(id);
+        });
+        saveCart();
+      }
+      if (root.BC_RX && typeof root.BC_RX.open === "function") {
+        root.BC_RX.open({ drugs: rxList.slice(0, 4) });
+      }
+      return true;
+    }
+
     if (act === "explain") {
       state.explainTarget = b.getAttribute("data-target");
       var dp = b.getAttribute("data-drugs") || "";
@@ -3330,6 +3352,9 @@
     ".bc-cart-row-rm:active{background:var(--track);transform:scale(0.94)}",
     ".bc-cart-row-rm svg{width:14px;height:14px}",
     ".bc-battle-acts{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-top:1px solid var(--line)}",
+    ".bc-startwar-wrap{padding:10px 12px 4px;border-top:1px solid var(--line)}",
+    ".bc-btn-startwar{width:100%;flex-direction:column;gap:2px;min-height:52px;padding:8px 14px}",
+    ".bc-btn-startwar small{font:500 11.5px/1.2 var(--f);opacity:.9}",
     ".bc-battle-acts.is-preview{justify-content:flex-start}",
     ".bc-battle-acts.is-preview .bc-btn-pri{flex:1}",
     ".bc-act-clear{padding-right:4px}",

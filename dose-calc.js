@@ -337,19 +337,20 @@
   function listPatients() {
     var out = [], seen = {};
     try {
-      if (G.ICU && G.ICU.state) { var cur = G.ICU.state(); if (cur && cur.patient && (cur.patient.name || cur.patient.weightKg)) { var c = fromIcuState(cur); c.src = "ICU, open now"; out.push(c); seen[cur.patient._id || c.label] = 1; } }
+      if (G.ICU && G.ICU.state) { var cur = G.ICU.state(); if (cur && cur.patient && (cur.patient.name || cur.patient.weightKg)) { var c = fromIcuState(cur); c.src = "ICU, open now"; c.id = cur.patient._id || ""; c.kind = "icu_open"; out.push(c); seen[cur.patient._id || c.label] = 1; } }
     } catch (e) {}
     try {
       if (G.ICU && G.ICU.listPatients) G.ICU.listPatients().forEach(function (e) {
         var st = e && e.state; if (!st || !st.patient) return;
         var k = st.patient._id || e.id || e.name; if (seen[k]) return; seen[k] = 1;
-        var x = fromIcuState(st, e.name); x.src = e.source === "ward" || e.ward ? "Ward Sync" : "Saved patient"; out.push(x);
+        var isWard = !!(e.source === "ward" || e.ward);
+        var x = fromIcuState(st, e.name); x.src = isWard ? "Ward Sync" : "Saved patient"; x.id = e.id || st.patient._id || ""; x.kind = isWard ? "ward_sync" : "icu_saved"; out.push(x);
       });
     } catch (e) {}
     try {
       if (G.OPDEMR && G.OPDEMR._state) {
         var o = G.OPDEMR._state(), op = (o && o.patient) || null, v = (o && o.assessVals) || {};
-        if (op && (op.name || v.Weight)) out.push({ label: op.name || "OPD patient", src: "OPD, open now", sub: [op.age ? op.age + " y" : "", op.sex || op.gender || "", v.Weight ? v.Weight + " kg" : "no weight"].filter(Boolean).join(" · "),
+        if (op && (op.name || v.Weight)) out.push({ label: op.name || "OPD patient", src: "OPD, open now", id: op.id || "", kind: "opd_open", sub: [op.age ? op.age + " y" : "", op.sex || op.gender || "", v.Weight ? v.Weight + " kg" : "no weight"].filter(Boolean).join(" · "),
           patient: { weight: v.Weight || "", height: v.Height || "", age: op.age || "", ageUnit: "years", sex: /^m/i.test(op.sex || op.gender || "") ? "M" : /^f/i.test(op.sex || op.gender || "") ? "F" : "", scr: "" } });
       }
     } catch (e) {}
