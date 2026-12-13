@@ -20,8 +20,9 @@ android {
         // Play rejects a duplicate or lower code, so every upload needs this raised. 13 -> 14 for the
         // build carrying the prescription QR verifier + native scanner (and the minSdk 24 -> 26 move).
         // 14 -> 15 for the Capacitor 8.4.3 security build (GHSA-rvm3-566m-v7fv).
-        versionCode 18
-        versionName "8"
+        // 18 -> 19 (release 9) for the build carrying the MaiK book's Rust search (libmaik_book.so).
+        versionCode 19
+        versionName "9"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
