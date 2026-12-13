@@ -268,8 +268,8 @@ async function handleBrandSearch(url, env) {
 
 const SORTS = {
   relevance: "discontinued ASC, brand COLLATE NOCASE ASC",
-  price_asc: "(mrp IS NULL) ASC, mrp ASC, brand COLLATE NOCASE ASC",
-  price_desc: "(mrp IS NULL) ASC, mrp DESC, brand COLLATE NOCASE ASC",
+  price_asc: "(mrp IS NULL OR mrp = '') ASC, CAST(mrp AS REAL) ASC, brand COLLATE NOCASE ASC",
+  price_desc: "(mrp IS NULL OR mrp = '') ASC, CAST(mrp AS REAL) DESC, brand COLLATE NOCASE ASC",
 };
 
 // Company-tier filters — prefix-anchored manufacturer names (lowercased) so
