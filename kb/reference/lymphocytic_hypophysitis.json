@@ -60,14 +60,15 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "DeGroot's Endocrinology"
+      "DeGroot's Endocrinology",
+      "Husebye ES et al. Endocrine-related adverse conditions in patients receiving immune checkpoint inhibition: an ESE clinical practice guideline. Eur J Endocrinol 2022;187(6):G1-G21. doi:10.1530/EJE-22-0689"
     ],
     "crossLinks": [],
     "management": [
       "Replace deficient hormones, giving glucocorticoids first to avoid adrenal crisis, then thyroid hormone, sex steroids and growth hormone as needed",
       "Desmopressin for cranial diabetes insipidus arising from posterior lobe or stalk involvement",
-      "High-dose glucocorticoids to reduce inflammatory gland enlargement causing headache or visual compromise",
-      "Withhold the triggering checkpoint inhibitor and manage jointly with oncology when therapy-induced",
+      "High-dose glucocorticoids only for gland enlargement causing optic chiasm compression or severe headache; in checkpoint inhibitor hypophysitis without compression, physiological hydrocortisone 15 to 25 mg daily in divided doses is enough",
+      "When checkpoint inhibitor-induced, continue immunotherapy once hormone replacement is in place; pause it only for optic chiasm or nerve compression after joint oncology and endocrinology discussion, as stopping it does not aid endocrine recovery",
       "Reserve trans-sphenoidal surgery for significant mass effect or diagnostic uncertainty rather than as routine treatment",
       "Serial pituitary hormone testing and interval MRI to monitor recovery, relapse or gland atrophy",
       "Counsel on likely lifelong corticotroph replacement and sick-day steroid rules given frequent irreversibility"
@@ -309,16 +310,16 @@
           "parameter": "High-dose glucocorticoids",
           "cells": [
             {
-              "text": "Headache or visual compromise from gland enlargement"
+              "text": "Only for chiasm compression or severe headache from gland enlargement"
             }
           ],
           "cite": "c1"
         },
         {
-          "parameter": "Trigger withdrawal",
+          "parameter": "Checkpoint inhibitor",
           "cells": [
             {
-              "text": "Hold checkpoint inhibitor; manage jointly with oncology"
+              "text": "Usually continue checkpoint inhibitor once replaced; pause only for chiasm compression"
             }
           ],
           "cite": "c1"
@@ -398,7 +399,7 @@
         {
           "id": "n10",
           "type": "action",
-          "text": "Withhold checkpoint inhibitor and involve oncology",
+          "text": "Continue checkpoint inhibitor once replaced unless chiasm is compressed; involve oncology",
           "cite": "c1"
         },
         {
