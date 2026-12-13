@@ -3737,6 +3737,7 @@
         '<button class="icu-btn" data-icu-act="txadd">＋ Add treatment</button>' +
         // Dose calculator (flag smd_dose_calc): this patient's weight, age, sex, height and creatinine prefilled.
         (window.SMD_DOSECALC && SMD_DOSECALC.on() ? ' <button class="icu-btn" data-icu-act="dosecalc">Dose for this patient</button>' : "") +
+        (window.BC_RX && typeof BC_RX.on === "function" && BC_RX.on() ? ' <button class="icu-btn" data-icu-act="bugcompass">Open BugCompass</button>' : "") +
         txPresetBarHTML(tx);
       if (!tx.length) {
         out += '<div class="icu-card" style="margin-top:12px"><div class="icu-empty">No treatment recorded yet. Tap ＋ Add treatment to add antibiotics, fluids or supportive drugs — from the drug database or your own.</div></div>';
@@ -9339,6 +9340,26 @@
           SMD_DOSECALC.open({ source: _dp.name || "ICU patient", drug: arg ? decodeURIComponent(arg) : null, patient: { weight: _dp.weightKg, age: _dp.age, ageUnit: "years", sex: _dp.sex === "M" || _dp.sex === "F" ? _dp.sex : "", height: _dp.heightCm, scr: _dsc } }); }
         break;
       }
+      case "bugcompass": {
+        if (window.ABG && typeof ABG.open === "function") {
+          var _bp = STATE.patient || {}, _bl = (STATE.labs && STATE.labs.recent) || {}, _bsc = _bl.creat;
+          if (_bsc && typeof _bsc === "object") _bsc = _bsc.value != null ? _bsc.value : _bsc.v;
+          ABG.open({
+            tab: "compass",
+            fromHost: "icu",
+            rxSource: _bp.name || "ICU patient",
+            rxPatient: {
+              weight: _bp.weightKg,
+              age: _bp.age,
+              ageUnit: "years",
+              sex: _bp.sex === "M" || _bp.sex === "F" ? _bp.sex : "",
+              height: _bp.heightCm,
+              scr: _bsc
+            }
+          });
+        }
+        break;
+      }
       case "txadd": _txDraft = { name: "", dose: "", route: "", freq: "", cat: "other" }; _txHits = []; openTxForm(); break;
       case "txcat": txSyncInputs(); if (_txDraft) _txDraft.cat = arg; openTxForm(); break;
       case "txfreq": txSyncInputs(); if (_txDraft) _txDraft.freq = (_txDraft.freq === arg ? "" : arg); openTxForm(); break;
@@ -9888,6 +9909,84 @@
     },
     // patient roster (save current / reopen previous / share / clear)
     savePatient: savePatient, loadPatient: loadPatient, listPatients: loadRoster, deletePatient: deletePatient, newPatient: newPatient,
+    // Additive helper used by BugCompass Rx to add antibiotic treatment lines and support Undo.
+    addTreatmentItems: function (target, items) {
+      var list = Array.isArray(items) ? items : [items];
+      var byName = txAuthorName();
+      var uid = "";
+      try { var o = ownerNow(); if (o && o !== "anon") uid = o; } catch (e) {}
+      var added = [];
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i];
+        if (!it || !it.name) continue;
+        added.push({
+          id: "tx_" + nowTs() + "_" + Math.floor(Math.random() * 1e6),
+          name: String(it.name || "").trim(),
+          dose: String(it.dose || "").trim(),
+          route: String(it.route || "").trim(),
+          freq: String(it.freq || "").trim(),
+          cat: it.cat || "abx",
+          by: byName,
+          byUid: uid,
+          ts: nowTs()
+        });
+      }
+      if (!added.length) return { added: [], undo: function () {} };
+      var addedIds = {};
+      for (var j = 0; j < added.length; j++) addedIds[added[j].id] = 1;
+
+      var targetId = target && target.id ? String(target.id) : "";
+      var curId = (_raw.patient && _raw.patient._id) ? String(_raw.patient._id) : "";
+      var isCurrentOpen = !target || target.kind === "icu_open" || !targetId || targetId === curId;
+
+      if (isCurrentOpen) {
+        STATE.treatment = (_raw.treatment || []).concat(added);
+        for (var k = 0; k < added.length; k++) txLogTimeline("add", added[k]);
+        paint();
+        return {
+          added: added,
+          undo: function () {
+            STATE.treatment = (_raw.treatment || []).filter(function (x) { return !addedIds[String(x.id)]; });
+            for (var u = 0; u < added.length; u++) txLogTimeline("del", added[u]);
+            paint();
+          }
+        };
+      }
+
+      var r = loadRoster(), idx = -1;
+      for (var ri = 0; ri < r.length; ri++) {
+        if (String(r[ri].id) === targetId || (r[ri].state && r[ri].state.patient && String(r[ri].state.patient._id) === targetId)) { idx = ri; break; }
+      }
+      if (idx >= 0 && r[idx] && r[idx].state) {
+        r[idx].state.treatment = (r[idx].state.treatment || []).concat(added);
+        r[idx].savedAt = nowTs();
+        saveRoster(r);
+        return {
+          added: added,
+          undo: function () {
+            var r2 = loadRoster();
+            for (var ri2 = 0; ri2 < r2.length; ri2++) {
+              if (String(r2[ri2].id) === String(r[idx].id) && r2[ri2].state) {
+                r2[ri2].state.treatment = (r2[ri2].state.treatment || []).filter(function (x) { return !addedIds[String(x.id)]; });
+              }
+            }
+            saveRoster(r2);
+          }
+        };
+      }
+
+      STATE.treatment = (_raw.treatment || []).concat(added);
+      for (var k2 = 0; k2 < added.length; k2++) txLogTimeline("add", added[k2]);
+      paint();
+      return {
+        added: added,
+        undo: function () {
+          STATE.treatment = (_raw.treatment || []).filter(function (x) { return !addedIds[String(x.id)]; });
+          for (var u2 = 0; u2 < added.length; u2++) txLogTimeline("del", added[u2]);
+          paint();
+        }
+      };
+    },
     listCasesForMyCases: listCasesForMyCases, countAnonCases: countAnonCases, migrateAnonCases: migrateAnonCases,
     shareCase: shareCase, clearFindings: clearFindings, summary: buildSummary,
     // Lab Watch (Phase 1, in-app) + Discharge Creator

@@ -1900,7 +1900,9 @@
         (m.orderId ? ' <button class="w-btn ghost" data-w-act="medstop:' + esc(m.orderId) + '">' + ms("block") + wTH("ward.stop-medication", "Stop") + "</button>" : "") +
         "</li>";
     }).join("");
-    return '<div class="w-card"><div class="w-card-h">' + ms("pill") + "<h3>" + wTH("ward.active-medications", "Active medications") + "</h3></div>" +
+    return '<div class="w-card"><div class="w-card-h">' + ms("pill") + "<h3>" + wTH("ward.active-medications", "Active medications") + "</h3>" +
+      (window.BC_RX && typeof window.BC_RX.on === "function" && window.BC_RX.on() ? '<button type="button" class="w-btn ghost" data-w-act="bugcompass">Open BugCompass</button>' : "") +
+      "</div>" +
       (rows ? "<ul class=\"w-mini\">" + rows + "</ul>" : "<p class=\"w-empty\">" + wTH("ward.nothing-currently-active", "Nothing currently active.") + "</p>") + "</div>";
   }
 
@@ -16662,6 +16664,45 @@
     if (cmd === "admitconfirm") { admitConfirm(); return; }
     if (cmd === "admitnew") { admitNew(); return; }
     if (cmd === "medorder") { orderMedication(); return; }
+    if (cmd === "bugcompass") {
+      if (G.ABG && typeof G.ABG.open === "function") {
+        var ws = st.sel || {}, wWt = "", wScr = "", wSex = "", wAge = "";
+        if (ws.ageYears != null && ws.ageYears !== "") wAge = ws.ageYears;
+        else if (ws.dob) {
+          try { var dobD = new Date(ws.dob); if (!isNaN(dobD.getTime())) wAge = Math.max(0, Math.floor((Date.now() - dobD.getTime()) / (365.25 * 86400000))); } catch (e) {}
+        }
+        var rawSex = String(ws.sex || ws.gender || "");
+        if (/^m/i.test(rawSex)) wSex = "M";
+        else if (/^f/i.test(rawSex)) wSex = "F";
+        if (st.flowsheet && Array.isArray(st.flowsheet.rows)) {
+          for (var fi = 0; fi < st.flowsheet.rows.length; fi++) {
+            var fr = st.flowsheet.rows[fi];
+            if (fr && /weight/i.test(String(fr.label || fr.key || "")) && Array.isArray(fr.cells)) {
+              for (var ci = fr.cells.length - 1; ci >= 0; ci--) {
+                var c = fr.cells[ci];
+                if (c && !c.empty && c.value != null && isFinite(Number(c.value))) {
+                  var wn = Number(c.value);
+                  if (/lb/i.test(String(c.unit || ""))) wn = Math.round(wn * 0.453592 * 10) / 10;
+                  wWt = wn;
+                  break;
+                }
+              }
+              if (wWt !== "") break;
+            }
+          }
+        }
+        if (st.pathology && st.pathology.renal && st.pathology.renal.value != null && isFinite(Number(st.pathology.renal.value))) {
+          wScr = Number(st.pathology.renal.value);
+        }
+        G.ABG.open({
+          tab: "compass",
+          fromHost: "ward",
+          rxSource: ws.name || "Ward patient",
+          rxPatient: { age: wAge, weight: wWt, sex: wSex, scr: wScr }
+        });
+      }
+      return;
+    }
     if (cmd === "moconfirm") { confirmMedOrder(); return; }
     if (cmd === "mocancel") {
       if (st.moSending) return;
