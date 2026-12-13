@@ -61,6 +61,8 @@
     search: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 10.5l3.3 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     close: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     cart: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h2l1.4 6.5h6.8l1.3-4.5H5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="12.5" r="1.1" fill="currentColor"/><circle cx="11.5" cy="12.5" r="1.1" fill="currentColor"/></svg>',
+    trash: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3.2h3v1.3M4.6 4.5l.6 8.3c0 .5.4.7.8.7h4c.4 0 .8-.2.8-.7l.6-8.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    swords: '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="bc-sw-l"><path d="M4 4l10.5 10.5M4 4h3.2L17 13.8M4 4v3.2l9.8 9.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 17.5l3.5-3.5M16 19.5l1.8-1.8 1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g><g class="bc-sw-r"><path d="M20 4L9.5 14.5M20 4h-3.2L7 13.8M20 4v3.2l-9.8 9.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17.5L6.5 14M8 19.5l-1.8-1.8-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g></svg>',
     share: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7M5.5 5L8 2.5 10.5 5M3.5 9.5v3.2c0 .5.4.8.9.8h7.2c.5 0 .9-.3.9-.8V9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     warn: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.4L14 13H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.4v.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
     chev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6l3.5 4 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -952,9 +954,14 @@
     if (!embeddedPane) {
       var backAct = isPreview ? "back-army" : "back-armoury";
       var backLbl = isPreview ? "Back to Army" : "Back to Armoury";
+      /* Owner 2026-12-13: Report and Clear move up next to the view icon; the cart card ends with Start war. */
+      var toolsHtml = (drugIds.length
+          ? '<button type="button" class="bc-icon-btn" data-bc="share-report" aria-label="Report" title="Report">' + ICONS.share + '</button>' +
+            (!isPreview ? '<button type="button" class="bc-icon-btn" data-bc="clear-cart" aria-label="Clear cart" title="Clear cart">' + ICONS.trash + '</button>' : '')
+          : '') + viewBtnHtml;
       h += '<div class="bc-subbar">' +
         '<button type="button" class="bc-link-btn" data-bc="' + backAct + '">&lsaquo; ' + backLbl + '</button>' +
-        viewBtnHtml +
+        '<div class="bc-top-icons">' + toolsHtml + '</div>' +
       '</div>';
     } else {
       h += '<div class="bc-subbar">' +
@@ -998,13 +1005,9 @@
     var canStartWar = !isPreview && drugIds.length >= 1 && drugIds.length <= 4 && root.BC_RX && root.BC_RX.on && root.BC_RX.on();
     h += '</ul>' +
       (canStartWar
-        ? '<div class="bc-startwar-wrap"><button type="button" class="bc-btn-pri bc-btn-startwar" data-bc="start-war"><span>Start war</span><small>Doses, cost and add to patient</small></button></div>'
+        ? '<div class="bc-startwar-wrap"><button type="button" class="bc-btn-pri bc-btn-startwar" data-bc="start-war"><span class="bc-sw-ic">' + ICONS.swords + '</span><span class="bc-sw-tx"><span>Start war</span><small>Doses, cost and add to patient</small></span></button></div>'
         : '') +
-      '<div class="bc-battle-acts' + (isPreview ? " is-preview" : "") + '">' +
-        (isPreview ? '<button type="button" class="bc-btn-pri bc-btn-sm" data-bc="preview-add-cart">Add to cart</button>' : '') +
-        '<button type="button" class="bc-btn bc-btn-sm bc-act-report" data-bc="share-report">' + ICONS.share + ' Report</button>' +
-        (!isPreview ? '<button type="button" class="bc-btn-ghost bc-btn-sm bc-act-clear" data-bc="clear-cart">Clear</button>' : '') +
-      '</div>' +
+      (isPreview ? '<div class="bc-battle-acts is-preview"><button type="button" class="bc-btn-pri bc-btn-sm" data-bc="preview-add-cart">Add to cart</button></div>' : '') +
     '</div>';
 
     if (state.undoBanner) {
@@ -2730,14 +2733,11 @@
     }
 
     if (act === "clear-cart") {
-      state.undoBanner = null;
+      var prevCart = state.cart.slice();
+      state.undoBanner = prevCart.length ? { message: "Cart cleared", prevCart: prevCart } : null;
       state.hazardsExpanded = false;
       state.cart = [];
       saveCart();
-      if (state.screen === "battle") {
-        state.screen = "armoury";
-        state.navAnim = "x-neg";
-      }
       haptic("light");
       api.render();
       return true;
@@ -3032,9 +3032,17 @@
         });
         saveCart();
       }
-      if (root.BC_RX && typeof root.BC_RX.open === "function") {
-        root.BC_RX.open({ drugs: rxList.slice(0, 4) });
-      }
+      var openRx = function () { if (root.BC_RX && typeof root.BC_RX.open === "function") root.BC_RX.open({ drugs: rxList.slice(0, 4) }); };
+      /* War charge (owner 2026-12-13): swords clash, warriors lunge, then the prescription opens. ~560 ms,
+         skipped for reduced motion; a second tap during the charge is ignored. */
+      var host = b.closest ? b.closest(".bc-battle") : null;
+      var still = false;
+      try { still = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (eRm) {}
+      if (act !== "start-war" || !host || still) { openRx(); return true; }
+      if (host.classList.contains("bc-charge")) return true;
+      host.classList.add("bc-charge");
+      haptic("medium");
+      setTimeout(function () { host.classList.remove("bc-charge"); openRx(); }, 560);
       return true;
     }
 
@@ -3342,7 +3350,7 @@
     ".bc-view-toggle{min-height:47px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink2);font:600 13px var(--f);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;flex:none;transition:border-color 150ms var(--bc-ease),background 150ms var(--bc-ease),transform 120ms var(--bc-ease)}" +
     ".bc-view-toggle.bc-icon-btn{width:44px;min-height:44px;height:44px;padding:0;gap:0}",
     ".bc-view-toggle:active{transform:scale(0.97);background:var(--track)}",
-    ".bc-view-toggle svg{width:15px;height:15px;color:var(--tl);flex:none}",
+    ".bc-view-toggle svg{width:20px;height:20px;color:var(--ink2);flex:none}",
 
     /* Battle & Hero Card */
     ".bc-battle{display:flex;flex-direction:column;gap:12px}",
@@ -3358,9 +3366,22 @@
     ".bc-cart-row-rm{flex:none;width:47px;height:47px;border:0;border-radius:10px;background:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms var(--bc-ease),transform 120ms var(--bc-ease)}",
     ".bc-cart-row-rm:active{background:var(--track);transform:scale(0.94)}",
     ".bc-cart-row-rm svg{width:14px;height:14px}",
+    ".bc-btn-startwar{display:flex;align-items:center;justify-content:center;gap:12px}" +
+    ".bc-sw-ic{display:inline-flex;width:30px;height:30px;flex:none}.bc-sw-ic svg{width:30px;height:30px;overflow:visible}" +
+    ".bc-sw-tx{display:flex;flex-direction:column;align-items:flex-start;text-align:left}" +
+    ".bc-sw-l,.bc-sw-r{transform-box:fill-box;transform-origin:50% 50%}" +
+    "@keyframes bcSwL{0%{transform:rotate(0)}35%{transform:rotate(-28deg) translateX(-2px)}60%{transform:rotate(10deg) translateX(1px)}100%{transform:rotate(0)}}" +
+    "@keyframes bcSwR{0%{transform:rotate(0)}35%{transform:rotate(28deg) translateX(2px)}60%{transform:rotate(-10deg) translateX(-1px)}100%{transform:rotate(0)}}" +
+    "@keyframes bcWarPress{0%{transform:scale(1)}18%{transform:scale(.97)}55%{transform:scale(1.015)}100%{transform:scale(1)}}" +
+    "@keyframes bcLunge{0%{transform:translateX(0) rotate(0)}40%{transform:translateX(10px) rotate(-7deg)}70%{transform:translateX(4px) rotate(3deg)}100%{transform:translateX(0) rotate(0)}}" +
+    ".bc-charge .bc-btn-startwar{animation:bcWarPress .56s cubic-bezier(.23,1,.32,1)}" +
+    ".bc-charge .bc-sw-l{animation:bcSwL .56s cubic-bezier(.23,1,.32,1)}.bc-charge .bc-sw-r{animation:bcSwR .56s cubic-bezier(.23,1,.32,1)}" +
+    ".bc-charge .bc-cart-row-art{animation:bcLunge .52s cubic-bezier(.23,1,.32,1) both}" +
+    ".bc-charge li:nth-child(2) .bc-cart-row-art{animation-delay:40ms}.bc-charge li:nth-child(3) .bc-cart-row-art{animation-delay:80ms}.bc-charge li:nth-child(4) .bc-cart-row-art{animation-delay:120ms}" +
+    "@media (prefers-reduced-motion:reduce){.bc-charge .bc-btn-startwar,.bc-charge .bc-sw-l,.bc-charge .bc-sw-r,.bc-charge .bc-cart-row-art{animation:none}}" +
     ".bc-battle-acts{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-top:1px solid var(--line)}",
     ".bc-startwar-wrap{padding:10px 12px 4px;border-top:1px solid var(--line)}",
-    ".bc-btn-startwar{width:100%;flex-direction:column;gap:2px;min-height:52px;padding:8px 14px}",
+    ".bc-btn-startwar{width:100%;flex-direction:row;gap:12px;min-height:56px;padding:8px 16px}",
     ".bc-btn-startwar small{font:500 11.5px/1.2 var(--f);opacity:.9}",
     ".bc-battle-acts.is-preview{justify-content:flex-start}",
     ".bc-battle-acts.is-preview .bc-btn-pri{flex:1}",
