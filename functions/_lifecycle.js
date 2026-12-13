@@ -334,6 +334,9 @@ export async function purgeUserData(env, uid) {
       pdb.prepare("DELETE FROM prep_decks WHERE uh = ?").bind(pd),
       pdb.prepare("DELETE FROM prep_deck_keys WHERE uh = ?").bind(pd),
       pdb.prepare("DELETE FROM prep_deck_month WHERE uh = ?").bind(pd),
+      // usage counters (migration 0013): primary key and its prefix
+      pdb.prepare("DELETE FROM prep_metrics_users WHERE uidh = ?").bind(uidh),
+      pdb.prepare("DELETE FROM prep_metrics_day WHERE uidh = ?").bind(uidh),
     ]);
     // Every lookup here is a primary key or an index. A Spot or mnemonic row needs an Arena player row (play route).
     let used = true;

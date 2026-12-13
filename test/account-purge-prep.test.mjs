@@ -71,7 +71,7 @@ test("an account that never used PrepNucleus: primary-key deletes and one indexe
   D.log.length = 0;
   const out = await purgeUserData({ PREP_ARENA_DB: D }, "uid-plain-3");
   assert.equal(count(D, "maik_backup", "uh", mb), 0);
-  assert.equal(out.prep, 4);
-  assert.equal(D.log.length, 6, D.log.join("\n"));   // maik_backup, 4 prep deletes, the probe
+  assert.equal(out.prep, 6);
+  assert.equal(D.log.length, 8, D.log.join("\n"));   // maik_backup, 6 prep deletes (4 + usage counters, migration 0013), the probe
   assert.ok(!D.log.some((q) => / OR (b|to_uidh|mn IN)|social_groups|arena_battles/.test(q)), "no scanning statement ran");
 });

@@ -14,7 +14,7 @@
  *   GET    events/<id>/board          -> { rows:[{rank,name,score,ms}], me }
  *   GET    events/<id>/result         -> after the close only (425 before): { takers, mean, me:{rank,pct,score}, missed:[{id,q,o,a,e,right,of}] }
  *
- * The Daily (owner 2026-12-13): a daily event is open to every signed-in student without Arena consent (PREP_DAILY_OPEN
+ * The Daily (owner 2026-12-13): a daily event from DAILY_V2_FROM is open to every signed-in student without Arena consent (PREP_DAILY_OPEN
  * "0" turns that off). Boards still list only Arena players (JOIN arena_players); everyone counts in rank and percentile,
  * shown to each student about themselves only. A daily submit also stores the picks (arena_entries.ans, migration 0012)
  * for the most-missed questions; without the column the submit still counts.
@@ -25,7 +25,7 @@
  * min(start + secs, window end) + 60 s. Bindings: PREP_ARENA_DB (D1), PREP_BANK_R2 (the screened bank).
  */
 import { verifiedClaimsFor } from "../../../_fbauth.js";
-import { EXAMS, SCHEMES, schemeFor, uidHash, displayName, markEntry, eventFromId, scheduleFor, submitDeadline, bankFrom, drawItems, picksOf, dailyResult } from "../../../_prep-arena.js";
+import { EXAMS, SCHEMES, schemeFor, uidHash, displayName, markEntry, eventFromId, scheduleFor, submitDeadline, bankFrom, drawItems, picksOf, dailyResult, dailyV2 } from "../../../_prep-arena.js";
 import { socialDeleteStmts } from "../../../_prep-social.js";
 import { passed, safely } from "../../../_prep-nudge-push.js";
 
@@ -33,7 +33,7 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 const DAY = 86400e3;
 const _draws = new Map();   // event id -> drawn items, per isolate (bank files are immutable within v1)
 const _results = new Map(); // closed daily id -> { at, rows } for 5 min, per isolate
-const dailyOpen = (env, ev) => ev.kind === "daily" && String(env && env.PREP_DAILY_OPEN) !== "0";
+const dailyOpen = (env, ev) => ev.kind === "daily" && dailyV2(ev.id.slice(-8)) && String(env && env.PREP_DAILY_OPEN) !== "0";
 
 async function itemsFor(env, ev) {
   if (_draws.has(ev.id)) return _draws.get(ev.id);

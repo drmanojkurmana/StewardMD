@@ -212,7 +212,7 @@ test("route: no token is 401 everywhere; no DB is 503", async () => {
 test("consent: join stores a hash and the token name; email never stored; leave deletes everything", async () => {
   const env = envOf();
   assert.deepEqual((await call(env, "GET", "consent", "tok-a")).body, { joined: false, name: "Asha Rao" });
-  assert.equal((await call({ ...env, PREP_DAILY_OPEN: "0" }, "POST", `events/${EV}/start`, "tok-a")).status, 403, "with the Daily closed to non-players, start needs consent");
+  assert.equal((await call(env, "POST", `events/${EV}/start`, "tok-a")).status, 403, "start needs consent (an old sprint id)");
   assert.deepEqual((await call(env, "POST", "consent", "tok-a")).body, { joined: true, name: "Asha Rao" });
   assert.deepEqual((await call(env, "POST", "consent", "tok-c")).body.name.startsWith("Doctor "), true, "an email-shaped name is not shown");
   const rows = env.PREP_ARENA_DB.db.prepare("SELECT * FROM arena_players").all();
@@ -296,7 +296,7 @@ test("timing: late submits are refused after the entry's time + 60 s grace; junk
   const ok = await call(env, "POST", `events/${EV}/submit`, "tok-b", { ans: {} }, T0 + 1200e3 + 59000);
   assert.equal(ok.status, 200);
   assert.equal(ok.body.ms, 600e3, "ms stops at the window end; the grace minute does not count");
-  assert.equal((await call(env, "POST", `events/${EV}/start`, "tok-c", null, T0 + 1200e3)).status, 410, "the Daily needs no consent, but this one has closed for a new entry");
+  assert.equal((await call(env, "POST", `events/${EV}/start`, "tok-c", null, T0 + 1200e3)).status, 403, "no consent (an old 20:00 sprint still needs it)");
   await call(env, "POST", "consent", "tok-c");
   assert.equal((await call(env, "POST", `events/${EV}/start`, "tok-c", null, T0 + 1200e3)).status, 410, "window over: no new start");
 });
@@ -468,6 +468,7 @@ test("daily route: no consent needed to take it; boards list only Arena players;
   assert.ok(board.body.me && board.body.me.rank >= 1, "but sees their own rank");
 
   assert.equal((await call(env, "GET", `events/${ID}/result`, "tok-a", null, open)).status, 425, "no result before 23:00");
+  assert.equal((await call({ ...env, PREP_DAILY_OPEN: "0" }, "POST", "events/daily-neet-pg-20261214/start", "tok-c", {}, open)).status, 403, "PREP_DAILY_OPEN=0: consent again");
   const res = await call(env, "GET", `events/${ID}/result`, "tok-a", null, Date.parse("2026-12-14T17:31:00Z"));
   assert.equal(res.status, 200);
   assert.equal(res.body.takers, 2);

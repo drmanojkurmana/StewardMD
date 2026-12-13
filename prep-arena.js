@@ -54,7 +54,7 @@
   function eventLine(ev, now) {
     var p = phase(ev, now);
     if (p === "none") return "No event scheduled";
-    if (ev.done) return "Submitted. See the leaderboard";
+    if (ev.done) return isDaily2(ev) && p !== "closed" ? "Taken. Your percentile comes at 11 pm" : "Submitted. See the leaderboard";
     if (ev.started && p === "live") return "In progress, ends in " + countdown(ev.end - now);
     if (p === "soon") return "Starts in " + countdown(ev.start - now);
     if (p === "live") return "Live now, ends in " + countdown(ev.end - now);
@@ -167,7 +167,33 @@
     if (st === "coming") return (p.bank && p.bank.note) || "no questions for this exam in the bank yet";
     return null;
   }
-  var PURE = { enabled: enabled, ms: ms, normEvent: normEvent, eventsFrom: eventsFrom, phase: phase, pickEvent: pickEvent, countdown: countdown, eventLine: eventLine,
+  /* ---------- The Daily (owner 2026-12-13): 19:00 to 23:00 IST, every signed-in student, same 20 questions ----------
+     From DAILY_V2 a daily event is The Daily. dailyState(events, now) -> { k, ev } for the home card:
+     result (tonight's Daily closed and the student took it, until 20 h after the close), done (taken, results at 11 pm),
+     live, soon, none. */
+  // By the event id's IST date, as the server decides it (functions/_prep-arena.js DAILY_V2_FROM).
+  var DAILY_V2_FROM = "20261214";
+  function isDaily2(ev) { var m = ev && ev.kind === "daily" && /-(\d{8})$/.exec(String(ev.id || "")); return !!m && m[1] >= DAILY_V2_FROM; }
+  function dailyState(events, now) {
+    var last = null, ev = pickEvent(events, "daily", now);
+    if (ev && phase(ev, now) === "live") return { k: ev.done ? "done" : "live", ev: ev };
+    (events || []).forEach(function (e) { if (e.kind === "daily" && phase(e, now) === "closed" && (!last || e.end > last.end)) last = e; });
+    if (last && last.done && isDaily2(last) && now - last.end < 20 * 3600e3) return { k: "result", ev: last };
+    return ev ? { k: "soon", ev: ev } : { k: "none", ev: null };
+  }
+  // The share grid: one square a question, filled when right, open when wrong or blank; rows of 5. No answers in it.
+  function dailyGrid(items, ans) {
+    var out = "";
+    items.forEach(function (it, i) { out += (it.a != null && ans[i] === it.a) ? "\u25A0" : "\u25A1"; if (i % 5 === 4 && i < items.length - 1) out += "\n"; });
+    return out;
+  }
+  function ordinal(n) { n = Math.round(n); var t = n % 100, u = n % 10; return n + (t >= 11 && t <= 13 ? "th" : u === 1 ? "st" : u === 2 ? "nd" : u === 3 ? "rd" : "th"); }
+  // dayLabel: "14 Dec"; rec: { r, n, g }; pct: number or null (shown once the Daily has closed and enough took it).
+  function dailyShare(dayLabel, rec, pct) {
+    return "PrepNucleus Daily, " + dayLabel + "\n" + rec.r + "/" + rec.n + " right" + (pct != null ? ", " + ordinal(pct) + " percentile" : "") + "\n" + rec.g + "\nPractise free on StewardMD";
+  }
+  var PCT_MIN_N = 20;   // below this many takers a percentile says little: the result names the count instead
+  var PURE = { enabled: enabled, dailyState: dailyState, dailyGrid: dailyGrid, dailyShare: dailyShare, ordinal: ordinal, isDaily2: isDaily2, PCT_MIN_N: PCT_MIN_N, ms: ms, normEvent: normEvent, eventsFrom: eventsFrom, phase: phase, pickEvent: pickEvent, countdown: countdown, eventLine: eventLine,
     lastDays: lastDays, heatWeeks: heatWeeks, heatLevel: heatLevel, bestStreak: bestStreak, accuracyBySubject: accuracyBySubject, signed: signed, answersOf: answersOf, battleNew: battleNew, battleStep: battleStep, battleClosed: battleClosed, canPick: canPick, liveBattle: liveBattle, errWord: errWord, soonFor: soonFor };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
 
@@ -215,7 +241,7 @@
     var line = function (e) { return A.events ? eventLine(e || null, now) : "Loading…"; };
     var cdAttr = function (e) { return e ? ' data-cd="' + esc(e.id) + '"' : ""; };
     return '<div class="pn-group">' +
-      H.row("a-event", H.ico("bolt"), "Daily sprint", '<span class="pn-cd"' + cdAttr(d) + ">" + esc(line(d)) + "</span>", ' data-k="daily"') +
+      H.row("a-event", H.ico("bolt"), isDaily2(d) ? "The Daily" : "Daily sprint", '<span class="pn-cd"' + cdAttr(d) + ">" + esc(line(d)) + "</span>", ' data-k="daily"') +
       H.row("a-event", H.ico("cal"), "Weekly grand test", '<span class="pn-cd"' + cdAttr(w) + ">" + esc(line(w)) + "</span>", ' data-k="weekly"') +
       H.row("a-battle", H.ico("versus"), "1v1 battle", "7 questions, 20 seconds each, live") +
       H.row("a-boards", H.ico("trophy"), "Leaderboard", "Today's sprint, this week, all time") + "</div>";
@@ -224,7 +250,7 @@
     H = host;
     var planEx = (H.planProfileId && H.planProfileId()) || exam();
     if (!online() || !user() || soonFor(planEx) || soonFor(exam())) return;
-    if (!A.events || Date.now() - A.evAt > 60e3) loadEvents().then(function () { var box = root() && root().querySelector("#pnCompete"); if (box) box.innerHTML = homeHtml(H); tick(); }, function () {
+    if (!A.events || Date.now() - A.evAt > 60e3) loadEvents().then(function () { var box = root() && root().querySelector("#pnCompete"); if (box) box.innerHTML = homeHtml(H); paintDailyCard(); tick(); }, function () {
       var box = root() && root().querySelector("#pnCompete");
       if (box) box.innerHTML = '<div class="pn-group">' + H.row("a-retryhome", H.ico("off"), "Arena did not load", "Tap to try again") + "</div>";
     });
@@ -294,7 +320,22 @@
   }
 
   /* ---------- events: lobby, runner, result ---------- */
+  function dailyFlag() { try { return G.localStorage.getItem("smd_prep_daily") !== "0"; } catch (e) { return true; } }
+  // The Daily needs a signed-in account and a connection, not Arena consent (the server agrees: PREP_DAILY_OPEN).
+  function openToAll(then) {
+    if (!online()) return H.toast("Needs a connection. Practice works offline.");
+    if (!user()) return H.toast("Sign in to take the Daily. Practice works without an account.");
+    then();
+  }
   function openEvent(kind) {
+    // The Daily (ids from 2026-12-14) opens with a sign-in only; the old sprint and the weekly need Arena consent.
+    if (kind === "daily" && dailyFlag()) return openToAll(function () {
+      var go = function () { var ev = pickEvent(A.events, "daily", Date.now()); if (isDaily2(ev)) { A.ev = ev; H.push(function () { renderLobby("daily"); }); } else joinedLobby(kind); };
+      if (A.events) go(); else loadEvents().then(go, function (e) { H.toast(errText(e)); });
+    });
+    joinedLobby(kind);
+  }
+  function joinedLobby(kind) {
     joined(function () {
       var go = function () {
         var ev = pickEvent(A.events, kind, Date.now());
@@ -314,12 +355,13 @@
     return line;
   }
   function renderLobby(kind) {
-    var now = Date.now(), ev = A.ev && A.ev.kind === kind ? A.ev : pickEvent(A.events, kind, now), title = kind === "weekly" ? "Weekly grand test" : "Daily sprint";
+    var now = Date.now(), ev = A.ev && A.ev.kind === kind ? A.ev : pickEvent(A.events, kind, now), title = kind === "weekly" ? "Weekly grand test" : isDaily2(ev) ? "The Daily" : "Daily sprint";
     if (!ev) {
       H.paint(H.bar(title, planLabel(), "back") + '<div class="pn-body"><p class="pn-empty pn-art-sc">No ' + (kind === "weekly" ? "weekly test" : "sprint") + " is scheduled for this exam yet.</p></div>");
       return;
     }
     A.ev = ev;
+    if (isDaily2(ev) && ev.done && phase(ev, now) === "closed") return renderDailyResult(ev);
     var p = phase(ev, now), when = new Date(ev.start), end = new Date(ev.end);
     var t = function (d) { try { return d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }); } catch (e) { return d.toTimeString().slice(0, 5); } };
     var day = function (d) { try { return d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }); } catch (e) { return ""; } };
@@ -331,7 +373,9 @@
         : '<button type="button" class="pn-btn pri" data-act="a-start"' + (p === "live" ? "" : " disabled") + ">" + H.ico("play") + (p === "soon" ? " Opens at " + esc(t(when)) : p === "live" ? (ev.started ? " Resume" : " Start") : " Closed") + "</button>") +
       '<p class="pn-err" id="pnLobbyErr" role="alert" hidden></p></section>' +
       '<ul class="pn-rules"><li>One attempt. Answers are marked when you submit or when the time runs out.</li><li>Questions come from the screened bank, spread across subjects. Answer keys stay hidden until you submit.</li>' +
-      "<li>Your name and score appear on the leaderboard.</li></ul>" +
+      (isDaily2(ev) ? "<li>Open 7 to 11 pm, 20 minutes from when you start. Your percentile comes at 11 pm.</li>" +
+        (A.consent && A.consent.joined ? "<li>Your name and score appear on the leaderboard.</li>" : "<li>Your answers and score go to StewardMD to mark the test and work out the percentile. Only you see your result. Your name is on the leaderboard only if you join the Arena.</li>")
+        : "<li>Your name and score appear on the leaderboard.</li>") + "</ul>" +
       '<button type="button" class="pn-link" data-act="a-board" data-v="' + esc(ev.id) + '">' + H.ico("trophy") + " Leaderboard</button></div>");
     tick();
   }
@@ -371,6 +415,7 @@
       var key = j.key || {};
       r.items.forEach(function (it) { if (key[it.id] != null) it.a = Number(key[it.id]); });
       ev.done = true;
+      if (isDaily2(ev)) { saveDaily(ev.id, { r: j.right || 0, n: r.items.length, g: dailyGrid(r.items, r.ans), s: j.score }); if (G.PREP_METRICS) G.PREP_METRICS.daily(); }
       r.arena = { state: "done", res: j }; H.rerender();
       api("GET", "events/" + encodeURIComponent(ev.id) + "/board?around=me").then(function (b) { r.arena.board = b; if (H.run_() === r) H.rerender(); }, function () {});
     // 409 (already in) and 410 (too late) are final; anything else keeps the answers for "Send again".
@@ -392,8 +437,9 @@
     if (a.state === "dup") return H.paint(head + '<div class="pn-body"><p class="pn-empty">' + esc(a.msg) + '</p><button type="button" class="pn-btn pri" data-act="donerun">Done</button></div>');
     var x = a.res, missed = [];
     r.items.forEach(function (it, i) { if (it.a != null && r.ans[i] !== it.a) missed.push(i); });
+    var daily = isDaily2(A.ev) && A.ev.id === (r.items[0] && r.items[0]._m);
     H.paint(head + '<div class="pn-body"><section class="pn-panel pn-score"><p class="pn-big">' + esc(String(x.score)) + "</p>" +
-      rankLine(x) +
+      (daily ? '<p class="pn-mut">Your percentile comes at 11 pm, when the Daily closes.</p><button type="button" class="pn-btn" data-act="a-dshare" data-v="' + esc(A.ev.id) + '">' + H.ico("share") + " Share your grid</button>" : rankLine(x)) +
       '<p class="pn-mut">' + (x.right || 0) + " right · " + (x.wrong || 0) + " wrong · " + (x.blank || 0) + " unanswered · " + H.fmtTime(x.ms != null ? x.ms / 1000 : r.secs) + "</p></section>" +
       '<h2 class="pn-h">Leaderboard</h2>' + boardHtml(a.board, "score", 10) +
       (missed.length ? '<h2 class="pn-h">Review the missed</h2><ol class="pn-missed">' + missed.map(function (i) {
@@ -401,6 +447,91 @@
         return '<li><button type="button" class="pn-mod" data-act="reviewq" data-i="' + i + '"><span class="pn-mb"><b>' + esc(it.q.length > 120 ? it.q.slice(0, 116) + "\u2026" : it.q) + "</b><small>Answer: " + esc(it.o[it.a]) + (r.ans[i] >= 0 ? " · you chose " + esc(it.o[r.ans[i]]) : " · not answered") + "</small></span></button></li>";
       }).join("") + "</ol>" : "") +
       '<div class="pn-navrow"><button type="button" class="pn-btn pri" data-act="donerun">Done</button></div></div>');
+  }
+
+  /* ---------- The Daily: home card, result after the close, share ---------- */
+  var DKEY = "smd_prep_daily";
+  function dailyRecs() { try { return JSON.parse(G.localStorage.getItem(DKEY) || "{}") || {}; } catch (e) { return {}; } }
+  function saveDaily(id, rec) {
+    try { var all = dailyRecs(); all[id] = rec; var ks = Object.keys(all).sort(); while (ks.length > 14) delete all[ks.shift()]; G.localStorage.setItem(DKEY, JSON.stringify(all)); } catch (e) {}
+  }
+  // "14 Dec" from the event id's IST date (the Daily's own day), else from its start.
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function dayOf(ev) {
+    var m = /-(\d{4})(\d{2})(\d{2})$/.exec(String(ev && ev.id || ""));
+    if (m) return (+m[3]) + " " + MON[+m[2] - 1];
+    try { return new Date(ev.start).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" }); } catch (e) { return ""; }
+  }
+  // Home card, top of PrepNucleus home (prep.js). Every student of an exam with Arena events; no Arena consent needed.
+  function dailyCardHtml(host) {
+    H = host;
+    if (!on() || !dailyFlag()) return "";
+    var planEx = (H.planProfileId && H.planProfileId()) || exam();
+    if (soonFor(planEx) || soonFor(exam())) return "";
+    return '<section class="pn-daily" id="pnDaily" aria-label="The Daily">' + dailyCardInner() + "</section>";
+  }
+  function dailyCardInner() {
+    var now = Date.now(), lab = "The Daily \u00b7 7 to 11 pm \u00b7 20 questions";
+    var shell = function (line, act, v, attr) {
+      return '<button type="button" class="pn-next pn-daily-b" data-act="' + act + '"' + (v ? ' data-v="' + esc(v) + '"' : "") + '><span class="pn-ri" aria-hidden="true">' + H.ico("bolt") + '</span><span class="pn-rb"><small>' + esc(lab) + "</small><b" + (attr || "") + ">" + esc(line) + "</b></span>" + H.ico("chev") + "</button>";
+    };
+    if (!online()) return shell("Needs a connection", "a-daily");
+    if (!user()) return shell("Sign in to take tonight's Daily", "a-daily");
+    if (!A.events) return shell("Loading\u2026", "a-daily");
+    var d = dailyState(A.events, now);
+    if (d.k === "result") return shell("Tonight's result is ready", "a-dres", d.ev.id);
+    if (d.k === "done") return shell(eventLine(d.ev, now), "a-dshare", d.ev.id, ' data-cd="' + esc(d.ev.id) + '"');
+    if (d.k === "live") return shell(d.ev.started ? "In progress, resume" : "Open now till 11 pm, same set for everyone", "a-daily");
+    if (d.k === "soon") return shell(eventLine(d.ev, now), "a-daily", null, ' data-cd="' + esc(d.ev.id) + '"');
+    return "";
+  }
+  function paintDailyCard() { var el = root() && root().querySelector("#pnDaily"); if (el) { el.innerHTML = dailyCardInner(); tick(); } }
+  function openDaily(host) { if (host) H = host; openEvent("daily"); }
+  function openDailyResult(id) {
+    openToAll(function () {
+      A.ev = evById(id) || normEvent({ id: id, kind: "daily" });
+      A.dres = null; A.dresFor = null;   // a fresh visit asks again
+      H.push(function () { renderDailyResult(A.ev); });
+    });
+  }
+  // One GET per Daily per screen visit; repaints the result screen if it is still on top.
+  function fetchDres(ev) {
+    if (A.dresFor === ev.id) return;
+    A.dresFor = ev.id;
+    var again = function () { if (root() && root().querySelector("#pnDres")) renderDailyResult(ev); };
+    api("GET", "events/" + encodeURIComponent(ev.id) + "/result").then(function (j) { A.dres = { id: ev.id, j: j }; again(); },
+      function (e) { A.dres = { id: ev.id, err: e && e.status === 425 ? "The result comes at 11 pm, when the Daily closes." : errText(e) }; again(); });
+  }
+  function renderDailyResult(ev) {
+    var head = H.bar("The Daily", esc(dayOf(ev)), "back"), x = A.dres && A.dres.id === ev.id ? A.dres : null;
+    if (!x) {
+      fetchDres(ev);
+      return H.paint(head + '<div class="pn-body" id="pnDres"><p class="pn-load" role="status">Loading tonight\u2019s result\u2026</p></div>');
+    }
+    if (x.err) return H.paint(head + '<div class="pn-body" id="pnDres"><p class="pn-empty">' + esc(x.err) + "</p></div>");
+    var j = x.j, me = j.me, rec = dailyRecs()[ev.id] || null, showPct = me && j.takers >= PCT_MIN_N;
+    var big = me ? (showPct ? ordinal(me.pct) + " percentile" : (me.right || 0) + " of " + (ev.n || 20) + " right") : "You did not take this Daily";
+    H.paint(head + '<div class="pn-body" id="pnDres"><section class="pn-panel pn-score"><p class="pn-big">' + esc(big) + "</p>" +
+      (me ? '<p class="pn-mut">' + (me.right || 0) + " right · " + (me.wrong || 0) + " wrong · " + (me.blank || 0) + " unanswered · score " + esc(String(me.score)) + "</p>" : "") +
+      '<p class="pn-mut pn-small">' + H.fmt(j.takers) + (j.takers === 1 ? " student" : " students") + " took it. Average score " + esc(String(j.mean)) + "." +
+      (me && !showPct ? " A percentile shows from " + PCT_MIN_N + " students." : "") + "</p>" +
+      (me && rec ? '<button type="button" class="pn-btn" data-act="a-dshare" data-v="' + esc(ev.id) + '">' + H.ico("share") + " Share your grid</button>" : "") + "</section>" +
+      ((j.missed || []).length ? '<h2 class="pn-h">Most missed tonight</h2><ol class="pn-missed">' + j.missed.map(function (m) {
+        var q = String(m.q || ""), ans = (m.o || [])[m.a];
+        return '<li><div class="pn-mod static"><span class="pn-mb"><b>' + esc(q.length > 160 ? q.slice(0, 156) + "\u2026" : q) + "</b><small>Answer: " + esc(ans == null ? "" : String(ans)) + " · " + H.fmt(m.right) + " of " + H.fmt(m.of) + " got it right</small></span></div></li>";
+      }).join("") + "</ol>" : "") +
+      '<div class="pn-navrow"><button type="button" class="pn-btn pri" data-act="back">Done</button></div></div>');
+  }
+  function shareDaily(id) {
+    var rec = dailyRecs()[id]; if (!rec) return H.toast("Take the Daily on this phone to share its grid.");
+    var ev = evById(id) || { start: 0 }, pct = A.dres && A.dres.id === id && A.dres.j && A.dres.j.me && A.dres.j.takers >= PCT_MIN_N ? A.dres.j.me.pct : null;
+    var text = dailyShare(dayOf(ev), rec, pct);
+    try {
+      var C = G.Capacitor;
+      if (C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Share && C.Plugins.Share.share) return C.Plugins.Share.share({ text: text }).then(null, function () {});
+      if (G.navigator && G.navigator.share) return G.navigator.share({ text: text }).then(null, function () {});
+      if (G.navigator && G.navigator.clipboard) return G.navigator.clipboard.writeText(text).then(function () { H.toast("Copied. Paste it anywhere."); }, function () {});
+    } catch (e) {}
   }
 
   /* ---------- leaderboards ---------- */
@@ -717,6 +848,9 @@
     if (!on() && !A.sheet && !A.battle) return;
     if (a === "a-retryhome") { A.events = null; return H.rerender(); }
     if (a === "a-event") return openEvent(b.getAttribute("data-k"));
+    if (a === "a-daily") return openEvent("daily");
+    if (a === "a-dres") return openDailyResult(v);
+    if (a === "a-dshare") return shareDaily(v);
     if (a === "a-start") return startEvent(b);
     if (a === "a-resubmit") { var r = H.run_(); if (r) submitEvent(r); return; }
     if (a === "a-board") return openBoards("event", v);
@@ -751,5 +885,5 @@
     joined(function () { A.room = (opts && opts.room) ? String(opts.room) : null; A.roomExam = (opts && opts.exam) ? String(opts.exam) : null; H.push(renderBattle); startBattle(); });
   }
   function leaveFor(host) { if (useHost(host)) leaveArena(); }
-  G.PREP_ARENA = { enabled: on, homeHtml: homeHtml, homeMounted: homeMounted, act: act, back: back, leave: leave, joined: joinedFor, startBattle: startRoomBattle, leaveArena: leaveFor, _pure: PURE, _a: A };
+  G.PREP_ARENA = { enabled: on, homeHtml: homeHtml, homeMounted: homeMounted, dailyCardHtml: dailyCardHtml, openDaily: openDaily, act: act, back: back, leave: leave, joined: joinedFor, startBattle: startRoomBattle, leaveArena: leaveFor, _pure: PURE, _a: A };
 })(typeof window !== "undefined" ? window : this);

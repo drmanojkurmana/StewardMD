@@ -2040,6 +2040,9 @@ html body .pn-root .pn-lm .pn-lm-list .pn-km-fb::before { background: var(--pn-s
 html body .pn-root .pn-lm .pn-lm-list .pn-km-fb::after { background: var(--pn-mut); }
 /* The ID: a quiet meta line on the same left edge as everything above, still a 44px copy target. */
 .pn-root .pn-run .pn-fb > .pi-chip { align-self: flex-start; margin: 4px 0 0; padding: 0 2px; background: transparent; color: var(--pn-mut); }
+/* The Daily card (prep-arena.js dailyCardHtml, owner 2026-12-13): the Solve next button's look, under Today's plan. */
+.pn-root .pn-daily { margin: 12px 0 4px; }
+
 
 /* ---- Reasoning explanations (prep-reason.js): scannable sections, collapsed wrong-option rows, Learn more,
    the one next action, related questions. Old items never match these selectors, so they render as before. ---- */
