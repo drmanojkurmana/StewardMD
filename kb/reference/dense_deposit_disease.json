@@ -62,15 +62,17 @@
     "references": [
       "Comprehensive Clinical Nephrology (standard reference)",
       "Brenner and Rector's The Kidney (standard reference)",
-      "Consensus guidance on C3 glomerulopathy (standard reference)"
+      "Consensus guidance on C3 glomerulopathy (standard reference)",
+      "US Food and Drug Administration. FDA approves first treatment for adults with complement 3 glomerulopathy to reduce proteinuria (iptacopan). 20 March 2025.",
+      "Empaveli (pegcetacoplan) approval for C3 glomerulopathy and primary immune complex membranoproliferative glomerulonephritis in patients aged 12 years and older (VALIANT trial). 28 July 2025."
     ],
     "crossLinks": [],
     "management": [
-      "Complement-directed therapy with the terminal complement (C5) inhibitor eculizumab for active or rapidly progressive disease",
+      "Complement-directed therapy for C3 glomerulopathy: the oral factor B inhibitor iptacopan in adults (approved March 2025; proteinuria fell 35% against placebo in APPEAR-C3G) or the C3 inhibitor pegcetacoplan from age 12, including recurrence after transplant (approved July 2025; proteinuria fell 68% in VALIANT); the C5 inhibitor eculizumab has been used off label for rapidly progressive disease",
       "Renin-angiotensin system blockade with an ACE inhibitor or angiotensin receptor blocker to control proteinuria and hypertension and slow progression",
       "Immunosuppression with corticosteroids and mycophenolate mofetil in progressive disease, with plasma exchange or plasma infusion where factor H deficiency or complement autoantibodies drive the disease",
       "Supportive management of nephritic-nephrotic features with diuretics for oedema, blood-pressure control, lipid-lowering therapy and dietary sodium restriction",
-      "Investigate and address the underlying complement dysregulation — C3 nephritic factor, anti-factor H and anti-factor B antibodies and regulatory gene variants — to guide targeted therapy",
+      "Investigate and address the underlying complement dysregulation (C3 nephritic factor, anti-factor H and anti-factor B antibodies and regulatory gene variants) to guide targeted therapy",
       "Monitor renal function, proteinuria and serum C3, with ophthalmological surveillance for retinal drusen",
       "Nephrology and transplant planning with counselling on the high recurrence risk in the transplanted kidney, escalating to kidney replacement therapy as disease progresses"
     ]
@@ -105,7 +107,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Complement-directed therapy with the terminal complement (C5) inhibitor eculizumab for active or rapidly progressive disease"
+          "action": "Targeted management: Complement-directed therapy for C3 glomerulopathy: the oral factor B inhibitor iptacopan in adults (approved March 2025; proteinuria fell 35% against placebo in APPEAR-C3G) or the C3 inhibitor pegcetacoplan from age 12, including recurrence after transplant (approved July 2025; proteinuria fell 68% in VALIANT); the C5 inhibitor eculizumab has been used off label for rapidly progressive disease"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -147,7 +149,7 @@
         ],
         [
           "Management Strategy",
-          "Complement-directed therapy with the terminal complement (C5) inhibitor eculizumab for active or rapidly progressive disease",
+          "Complement-directed therapy for C3 glomerulopathy: the oral factor B inhibitor iptacopan in adults (approved March 2025; proteinuria fell 35% against placebo in APPEAR-C3G) or the C3 inhibitor pegcetacoplan from age 12, including recurrence after transplant (approved July 2025; proteinuria fell 68% in VALIANT); the C5 inhibitor eculizumab has been used off label for rapidly progressive disease",
           "Core treatment modality"
         ],
         [
@@ -290,10 +292,10 @@
       ],
       "rows": [
         {
-          "parameter": "Eculizumab",
+          "parameter": "Iptacopan or pegcetacoplan",
           "cells": [
             {
-              "text": "Terminal C5 inhibitor for active or rapidly progressive disease"
+              "text": "Approved 2025 for C3 glomerulopathy; eculizumab off label for rapidly progressive disease"
             }
           ],
           "cite": "c1"
@@ -414,7 +416,7 @@
         {
           "id": "n3",
           "type": "outcome",
-          "text": "Urgent nephrology review; consider eculizumab for rapidly progressive disease",
+          "text": "Urgent nephrology review; complement inhibitor (iptacopan or pegcetacoplan)",
           "cite": "c1"
         },
         {
