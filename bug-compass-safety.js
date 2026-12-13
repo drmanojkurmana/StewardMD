@@ -358,6 +358,38 @@
   ];
 
   /* ------------------------------------------------------------------ PAIR_HAZARDS (plan §3.5) --- */
+
+  /* Everyday antibiotics (owner 2026-12-13): army shows regimens made only of these first. */
+  var EVERYDAY = {"penicillin": 1, "ampicillin": 1, "cloxacillin": 1, "amoxiclav": 1, "ampsulbactam": 1, "piptazo": 1, "cefoperazone_sulbactam": 1, "cefazolin": 1, "cefuroxime": 1, "ceftriaxone": 1, "cefixime": 1, "ceftazidime": 1, "cefepime": 1, "ertapenem": 1, "meropenem": 1, "ciprofloxacin": 1, "levofloxacin": 1, "moxifloxacin": 1, "gentamicin": 1, "amikacin": 1, "vancomycin": 1, "teicoplanin": 1, "linezolid": 1, "clindamycin": 1, "azithromycin": 1, "doxycycline": 1, "cotrimoxazole": 1, "nitrofurantoin": 1, "fosfomycin": 1, "metronidazole": 1};
+  /* What to check in the patient's other medicines, per drug (plain English). */
+  var MED_CLASH = {
+      "meropenem": "Valproate: carbapenems make valproate levels crash within a day (seizure risk). Use another antibiotic or another seizure drug.",
+      "ertapenem": "Valproate: carbapenems make valproate levels crash within a day (seizure risk). Use another antibiotic or another seizure drug.",
+      "imipenem_relebactam": "Valproate: carbapenems make valproate levels crash within a day (seizure risk). Ganciclovir: seizures.",
+      "meropenem_vaborbactam": "Valproate: carbapenems make valproate levels crash within a day (seizure risk).",
+      "linezolid": "SSRIs, SNRIs, MAO inhibitors, tramadol, pethidine: serotonin syndrome risk. Check the blood count weekly if used for more than 2 weeks.",
+      "azithromycin": "Other QT drugs (ondansetron, haloperidol, amiodarone, hydroxychloroquine): check the ECG (QTc). Warfarin: INR may rise.",
+      "ciprofloxacin": "QT drugs and warfarin (INR rises); theophylline (levels rise). Antacids, iron, calcium and zinc block absorption: give 2 hours apart. Steroids raise tendon-rupture risk.",
+      "levofloxacin": "QT drugs and warfarin (INR rises). Antacids, iron, calcium and zinc block absorption: give 2 hours apart. Steroids raise tendon-rupture risk.",
+      "moxifloxacin": "QT drugs and warfarin (INR rises). Antacids, iron, calcium and zinc block absorption: give 2 hours apart. Steroids raise tendon-rupture risk.",
+      "metronidazole": "Alcohol (flushing and vomiting); warfarin (INR rises sharply); lithium (levels rise).",
+      "cotrimoxazole": "Warfarin (INR rises), methotrexate (marrow damage), ACE inhibitors, ARBs or spironolactone (high potassium), phenytoin (levels rise).",
+      "rifampicin": "Strong enzyme inducer: lowers warfarin, DOACs, the contraceptive pill, steroids, HIV drugs, tacrolimus and many more. Check every other medicine.",
+      "doxycycline": "Antacids, iron, calcium and zinc block absorption (give 2 hours apart). Avoid in pregnancy and under 8 years.",
+      "tigecycline": "Warfarin: INR may rise.",
+      "ceftriaxone": "Newborns: never with calcium-containing IV fluids (deadly precipitates); avoid in jaundiced newborns.",
+      "gentamicin": "Other kidney or ear toxic drugs (furosemide, NSAIDs, IV contrast, vancomycin, colistin): check levels and creatinine.",
+      "amikacin": "Other kidney or ear toxic drugs (furosemide, NSAIDs, IV contrast, vancomycin, colistin): check levels and creatinine.",
+      "plazomicin": "Other kidney or ear toxic drugs (furosemide, NSAIDs, IV contrast): check levels and creatinine.",
+      "vancomycin": "Other kidney-toxic drugs (aminoglycosides, NSAIDs, IV contrast, pip-taz): check levels and creatinine.",
+      "teicoplanin": "Other kidney-toxic drugs (aminoglycosides, NSAIDs, IV contrast): check creatinine.",
+      "colistin": "Other kidney-toxic drugs; muscle relaxants used in anaesthesia (paralysis lasts longer).",
+      "clindamycin": "Muscle relaxants used in anaesthesia (effect may last longer). High C. difficile risk.",
+      "chloramphenicol": "Phenytoin, warfarin and sulfonylureas (levels rise). Grey baby syndrome in newborns.",
+      "nitrofurantoin": "Do not use if eGFR is below 30 (it stops working and gets more toxic).",
+      "daptomycin": "Statins: muscle damage risk (pause the statin, check CK weekly).",
+      "piptazo": "Vancomycin (kidney injury). Methotrexate (levels rise)."
+  };
   var PAIR_HAZARDS = [
     {
       id: "ph_vanc_piptazo",
@@ -409,7 +441,7 @@
         }
         return true;
       },
-      text: "Do not combine: these are two beta-lactams (the penicillin family). The second one kills nothing new and adds side effects"
+      text: "Do not combine: these are two beta-lactams (the penicillin and cephalosporin family). The second one kills nothing new and adds side effects"
     },
     {
       id: "ph_same_class",
@@ -433,6 +465,78 @@
         return false;
       },
       text: "Do not combine: linezolid, vancomycin and daptomycin all do the same job on Gram-positive bugs"
+    }
+    ,{
+      id: "ph_50s_antag",
+      severity: "hard_exclude",
+      type: "antagonism",
+      match: function (a, b) {
+        var f = [a.family, b.family].sort().join("+");
+        return f === "lincosamide+macrolide" || f === "amphenicol+macrolide" || f === "amphenicol+lincosamide";
+      },
+      title: "These two work against each other",
+      body: "{drugs} fight for the same spot on the bug's ribosome (50S), so together they kill less, not more. Pick one.",
+      text: "Do not combine: they block each other on the bug's ribosome"
+    },
+    {
+      id: "ph_cns_static_bl",
+      severity: "hard_exclude",
+      type: "antagonism",
+      match: function (a, b, targets, site) {
+        if (site !== "cns") return false;
+        var stat = function (x) { return x.family === "tetracycline" || x.family === "glycylcycline" || x.family === "amphenicol" || x.family === "macrolide" || x.family === "lincosamide"; };
+        return (a.bl && stat(b)) || (b.bl && stat(a));
+      },
+      title: "Not together in meningitis",
+      body: "In meningitis {drugs} work against each other: a drug that only stops bug growth blunts the killing power of a beta-lactam. Use the beta-lactam without it.",
+      text: "Do not combine in meningitis: a growth-stopping drug blunts the beta-lactam"
+    },
+    {
+      id: "ph_qt",
+      severity: "high_warning",
+      type: "qt",
+      match: function (a, b) {
+        var f = [a.family, b.family].sort().join("+");
+        return f === "fq+macrolide";
+      },
+      title: "Heart rhythm alarm",
+      body: "{drugs} both lengthen the QT interval (the heart's recharge time) and can trigger a dangerous rhythm. They also both cover atypical bugs, so one is wasted. Pick one, or check the ECG and potassium first.",
+      text: "Heart rhythm alarm: both lengthen the QT interval"
+    },
+    {
+      id: "ph_colistin_glyco",
+      severity: "high_warning",
+      type: "nephrotoxicity",
+      match: function (a, b) {
+        var g = function (x) { return x.id === "vancomycin" || x.id === "teicoplanin"; };
+        return (a.id === "colistin" && g(b)) || (b.id === "colistin" && g(a));
+      },
+      title: "Kidney alarm",
+      body: "{drugs} together can badly harm the kidneys. Check creatinine daily and drug levels, and combine only if there is no other choice.",
+      text: "Kidney alarm: colistin with a glycopeptide"
+    },
+    {
+      id: "ph_rif_levels",
+      severity: "info",
+      type: "interaction",
+      match: function (a, b) {
+        var low = function (x) { return x.id === "linezolid" || x.id === "doxycycline" || x.id === "tigecycline"; };
+        return (a.id === "rifampicin" && low(b)) || (b.id === "rifampicin" && low(a));
+      },
+      title: "Good to know",
+      body: "Rifampicin speeds up how fast the body clears its partner in {drugs}, so the partner's blood level drops. Consider a higher dose or a different partner.",
+      text: "Caution: rifampicin lowers its partner's level"
+    },
+    {
+      id: "ph_bl_ag_line",
+      severity: "info",
+      type: "admin",
+      match: function (a, b) {
+        return (a.bl && b.family === "aminoglycoside") || (b.bl && a.family === "aminoglycoside");
+      },
+      title: "Good to know",
+      body: "{drugs} can inactivate each other if mixed in the same bag or line. Give them through separate lines or flush between them.",
+      text: "Give through separate IV lines"
     }
   ];
 
@@ -509,6 +613,8 @@
     CLINICAL_INVALIDATIONS: CLINICAL_INVALIDATIONS,
     PAIR_HAZARDS: PAIR_HAZARDS,
     SYNERGY_RECORDS: SYNERGY_RECORDS,
+    EVERYDAY: EVERYDAY,
+    MED_CLASH: MED_CLASH,
     SUB_TARGETS: SUB_TARGETS,
     PARENT_CHILDREN: PARENT_CHILDREN,
     UNKNOWN_CELLS: UNKNOWN_CELLS,

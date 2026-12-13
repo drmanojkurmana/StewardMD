@@ -348,6 +348,15 @@
     return s;
   }
 
+  function clashHtml(drugIds) {
+    var safety = Safety(), map = (safety && safety.MED_CLASH) || {}, items = [];
+    for (var i = 0; i < drugIds.length; i++) {
+      var m = safety.getMeta(drugIds[i]);
+      if (map[drugIds[i]]) items.push('<li><b>' + esc(m ? m.short : drugIds[i]) + ':</b> ' + esc(map[drugIds[i]]) + '</li>');
+    }
+    if (!items.length) return '';
+    return '<details class="bc-clash"><summary>Check the patient\'s other medicines</summary><ul>' + items.join('') + '</ul></details>';
+  }
   function hazardDisplayParts(hz) {
     if (!hz) return { title: "Safety caution", body: "" };
     if (hz.title && hz.body) {
@@ -887,19 +896,22 @@
 
   /* ------------------------------------------------------------------ Plain-language battle summary --- */
   function buildPlainBattleSummary(b, drugIds) {
-    var drugNames = drugIds.map(plainDrugName).join(" + ");
+    var sMeta = Safety();
+    var plural = drugIds.length > 1;
+    var drugNames = drugIds.length > 2 ? ("Your " + drugIds.length + " drugs") : drugIds.map(function (d) { var m = sMeta.getMeta(d); return m ? m.short : d; }).join(" + ");
+    var vCover = plural ? " cover all " : " covers all ", vKill = plural ? " kill " : " kills ", vMiss = plural ? " miss " : " misses ";
     var surv = b.lanes.survivors;
     var shielded = b.lanes.shielded;
     var wounded = b.lanes.wounded;
 
     if (surv.length === 0 && shielded.length === 0 && wounded.length === 0 && b.lanes.fog.length === 0) {
-      return drugNames + " covers all " + b.counts.total + " bugs in this body site.";
+      return drugNames + vCover + b.counts.total + " bugs in this body site.";
     }
     if (surv.length === 0 && shielded.length > 0) {
-      return drugNames + " kills " + b.counts.defeated + " of " + b.counts.total + ", and " + shielded.length + (shielded.length === 1 ? " bug is blocked here." : " bugs are blocked here.");
+      return drugNames + vKill + b.counts.defeated + " of " + b.counts.total + ", and " + shielded.length + (shielded.length === 1 ? " bug is blocked here." : " bugs are blocked here.");
     }
     if (surv.length === 0) {
-      return drugNames + " kills " + b.counts.defeated + " of " + b.counts.total + " (" + wounded.length + " maybe, depending on lab or local numbers).";
+      return drugNames + vKill + b.counts.defeated + " of " + b.counts.total + " (" + wounded.length + " maybe, depending on lab or local numbers).";
     }
     var missed = [];
     var hasAnaer = false, hasEntero = false;
@@ -916,7 +928,7 @@
     var listTxt = shown.length > 1 && !tail
       ? shown.slice(0, -1).join(", ") + " and " + shown[shown.length - 1]
       : shown.join(", ") + tail;
-    return drugNames + " misses " + listTxt + ".";
+    return drugNames + vMiss + listTxt + ".";
   }
 
   /* ------------------------------------------------------------------ Battle + Table View --- */
@@ -999,6 +1011,7 @@
       '</div>';
     }
 
+    var battleClash = clashHtml(drugIds);
     /* Grouped, calm hazard banners (hard_exclude red, caution/kidney amber; max 2 visible) */
     if (b.hazards.length) {
       var sortedHaz = b.hazards.slice().sort(function (a, c) {
@@ -1038,6 +1051,7 @@
         '</button>';
       }
     }
+    h += battleClash;
 
     /* High-risk site safety callout */
     if (siteObj && siteObj.highRisk) {
@@ -1448,7 +1462,8 @@
       '</div>';
     }
 
-    var wiseHero = (res.candidates.length && res.candidates[0].wise) ? res.candidates[0] : null;
+    var wiseHero = null;
+    for (var wi = 0; wi < res.candidates.length; wi++) { if (res.candidates[wi].wise) { wiseHero = res.candidates[wi]; break; } }
     var wiseKey = wiseHero ? wiseHero.drugIds.join("+") : null;
     var cardIndex = 0;
 
@@ -1457,37 +1472,32 @@
       h += renderWarriorCard(wiseHero, safety, eng, art, true, cardIndex++);
     }
 
-    var filteredSingles = res.singles.filter(function (c) {
-      return !wiseKey || c.drugIds.join("+") !== wiseKey;
-    });
-    var shownSingles = state.showAllSingles ? filteredSingles : filteredSingles.filter(function (c) { return c.firepower >= 0.35; }).slice(0, 5);
-    if (!shownSingles.length && filteredSingles.length) shownSingles = filteredSingles.slice(0, 3);
-
-    var filteredPairs = res.pairs.filter(function (c) {
-      return !wiseKey || c.drugIds.join("+") !== wiseKey;
-    });
-    var shownPairs = state.showAllPairs ? filteredPairs : filteredPairs.filter(function (c) { return c.firepower >= 0.35; }).slice(0, 8);
-    if (!shownPairs.length && filteredPairs.length) shownPairs = filteredPairs.slice(0, 5);
-
-    if (shownSingles.length) {
-      h += '<div class="bc-cls-head">Single antibiotics</div><div class="bc-army-list">';
-      for (var si = 0; si < shownSingles.length; si++) {
-        h += renderWarriorCard(shownSingles[si], safety, eng, art, false, cardIndex++);
+    var SECS = [
+      { key: "e", every: true, title: "Everyday options", sub: "Commonly used antibiotics, best coverage first" },
+      { key: "s", every: false, title: "Specialist and last-resort options", sub: "Use when everyday options miss a bug, or on expert advice" }
+    ];
+    for (var sx = 0; sx < SECS.length; sx++) {
+      var sec = SECS[sx];
+      var inSec = function (c) { return (!!c.everyday === sec.every) && (!wiseKey || c.drugIds.join("+") !== wiseKey); };
+      var fS = res.singles.filter(inSec), fP = res.pairs.filter(inSec);
+      var allS = !!state["showAllSingles_" + sec.key], allP = !!state["showAllPairs_" + sec.key];
+      var sS = allS ? fS : fS.filter(function (c) { return c.firepower >= 0.35; }).slice(0, 5);
+      if (!sS.length && fS.length) sS = fS.slice(0, 3);
+      var sP = allP ? fP : fP.filter(function (c) { return c.firepower >= 0.35; }).slice(0, 8);
+      if (!sP.length && fP.length) sP = fP.slice(0, 5);
+      if (!sS.length && !sP.length) continue;
+      h += '<div class="bc-sec-head"><div class="bc-sec-title">' + sec.title + '</div><div class="bc-sec-sub">' + sec.sub + '</div></div>';
+      if (sS.length) {
+        h += '<div class="bc-cls-head">Single antibiotics</div><div class="bc-army-list">';
+        for (var si = 0; si < sS.length; si++) h += renderWarriorCard(sS[si], safety, eng, art, false, cardIndex++);
+        h += '</div>';
+        if (fS.length > sS.length) h += '<button type="button" class="bc-btn bc-show-more" data-bc="show-all-singles" data-sec="' + sec.key + '">Show all single antibiotics (' + fS.length + ')</button>';
       }
-      h += '</div>';
-      if (filteredSingles.length > shownSingles.length) {
-        h += '<button type="button" class="bc-btn bc-show-more" data-bc="show-all-singles">Show all single antibiotics (' + filteredSingles.length + ')</button>';
-      }
-    }
-
-    if (shownPairs.length) {
-      h += '<div class="bc-cls-head">2-drug combinations</div><div class="bc-army-list">';
-      for (var pi = 0; pi < shownPairs.length; pi++) {
-        h += renderWarriorCard(shownPairs[pi], safety, eng, art, false, cardIndex++);
-      }
-      h += '</div>';
-      if (filteredPairs.length > shownPairs.length) {
-        h += '<button type="button" class="bc-btn bc-show-more" data-bc="show-all-pairs">Show all 2-drug combinations (' + filteredPairs.length + ')</button>';
+      if (sP.length) {
+        h += '<div class="bc-cls-head">2-drug combinations</div><div class="bc-army-list">';
+        for (var pi = 0; pi < sP.length; pi++) h += renderWarriorCard(sP[pi], safety, eng, art, false, cardIndex++);
+        h += '</div>';
+        if (fP.length > sP.length) h += '<button type="button" class="bc-btn bc-show-more" data-bc="show-all-pairs" data-sec="' + sec.key + '">Show all 2-drug combinations (' + fP.length + ')</button>';
       }
     }
 
@@ -1547,6 +1557,10 @@
       var hwParts = hazardDisplayParts(cand.highWarnings[0]);
       hazWarnHtml = '<div class="bc-wcard-warn">' + ICONS.warn + ' <span><b>' + esc(hwParts.title) + ':</b> ' + esc(hwParts.body) + '</span></div>';
     }
+    /* Honest when even the best option is weak locally (India Klebsiella): culture first, then narrow. */
+    if (isHero && cand.minLocalPct != null && cand.minLocalPct < 50) {
+      hazWarnHtml += '<div class="bc-wcard-warn">' + ICONS.warn + ' <span><b>Local data is weak:</b> only ' + Math.round(cand.minLocalPct) + '% of ' + esc(cand.minLocalTarget || "one bug") + ' samples are killed by this choice. Send cultures before the first dose and narrow when results arrive.</span></div>';
+    }
 
     return '<article class="bc-wcard' + (cand.wise ? " wise" : "") + (isHero ? " hero" : "") + '" style="--stagger:' + staggerMs + 'ms">' +
       '<div class="bc-wcard-top" data-bc="preview-army" data-drugs="' + esc(drugsParam) + '" role="button" tabindex="0">' +
@@ -1566,6 +1580,7 @@
           (cand.royalGuard ? '<div class="bc-guard-note">Strong drug, but save it for when the best first choice fails.</div>' : '') +
           '<div class="bc-wcard-chips">' + chipsHtml + '</div>' +
           hazWarnHtml +
+          clashHtml(cand.drugIds) +
         '</div>' +
       '</div>' +
       '<div class="bc-wcard-foot">' +
@@ -2966,8 +2981,8 @@
       return true;
     }
 
-    if (act === "show-all-singles") { state.showAllSingles = true; api.render(); return true; }
-    if (act === "show-all-pairs") { state.showAllPairs = true; api.render(); return true; }
+    if (act === "show-all-singles") { state["showAllSingles_" + (b.getAttribute("data-sec") || "e")] = true; state.showAllSingles = true; api.render(); return true; }
+    if (act === "show-all-pairs") { state["showAllPairs_" + (b.getAttribute("data-sec") || "e")] = true; state.showAllPairs = true; api.render(); return true; }
     if (act === "show-triples") { state.showTriples = true; api.render(); return true; }
 
     if (act === "preview-army") {
@@ -3240,7 +3255,7 @@
     ".bc-leg-item{display:inline-flex;align-items:center;gap:5px;color:var(--ink2);font-weight:600}",
     ".bc-leg-dot{width:8px;height:8px;border-radius:50%;display:inline-block}",
     ".bc-leg-dot.exp{background:var(--green)}.bc-leg-dot.var{background:var(--yellow)}",
-    ".bc-cls-head{font:600 13px var(--f);color:var(--mut);margin:14px 0 6px}",
+    ".bc-sec-head{margin:22px 2px 6px}.bc-sec-title{font:700 17px/1.3 var(--f,inherit);color:var(--ink)}.bc-sec-sub{font:500 13px/1.4 var(--f,inherit);color:var(--mut,var(--slate-soft))}.bc-clash{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel)}.bc-clash summary{cursor:pointer;font:600 13.5px/1.4 var(--f,inherit);color:var(--ink);min-height:32px;display:flex;align-items:center;list-style:none}.bc-clash summary::-webkit-details-marker{display:none}.bc-clash summary::after{content:'';margin-left:auto;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .2s}.bc-clash[open] summary::after{transform:rotate(-135deg)}.bc-clash ul{margin:6px 0 2px;padding-left:18px;font:500 13px/1.45 var(--f,inherit);color:var(--ink2,var(--slate))}.bc-clash li{margin:4px 0}.bc-cls-head{font:600 13px var(--f);color:var(--mut);margin:14px 0 6px}",
     ".bc-drug-grid{display:grid;grid-template-columns:1fr;gap:8px}",
     ".bc-drug-card{display:flex;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color 150ms var(--bc-ease),background 150ms var(--bc-ease)}",
     ".bc-drug-card.in{border-color:var(--tl);background:var(--tls)}",

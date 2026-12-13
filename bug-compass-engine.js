@@ -525,6 +525,7 @@
     return String(text || "").replace(/^(?:Do not combine|Don't combine|Kidney alarm|Safety warning|Safety note)\s*:\s*/i, "");
   }
 
+  var curSite = "general";
   function formatGroupedHazard(rule, drugNames) {
     var namesList = joinDrugNames(drugNames);
     var many = drugNames.length > 2;
@@ -532,8 +533,8 @@
     if (rule.id === "ph_double_bl") {
       title = "Don't combine these";
       body = namesList + (many
-        ? " are all beta-lactams (the penicillin family). Extra ones kill nothing new and add side effects."
-        : " are both beta-lactams (the penicillin family). The second one kills nothing new and adds side effects.");
+        ? " are all beta-lactams (the penicillin and cephalosporin family). Extra ones kill nothing new and add side effects."
+        : " are both beta-lactams (the penicillin and cephalosporin family). The second one kills nothing new and adds side effects.");
     } else if (rule.id === "ph_same_class") {
       title = "Don't combine same family";
       body = namesList + (many
@@ -553,6 +554,9 @@
     } else if (rule.id === "ph_nephro_combo") {
       title = "Kidney alarm";
       body = namesList + " together can harm the kidneys. Combine only if there is no other choice.";
+    } else if (rule.title) {
+      title = rule.title;
+      body = (rule.body || "").replace("{drugs}", namesList);
     } else {
       title = rule.severity === "hard_exclude" ? "Don't combine these" : "Safety caution";
       body = stripHazardPrefix(rule.text);
@@ -581,8 +585,8 @@
         if (!a || !b) continue;
         for (var h = 0; h < safety.PAIR_HAZARDS.length; h++) {
           var rule = safety.PAIR_HAZARDS[h];
-          if (rule.match(a, b, tIds)) {
-            if (rule.severity !== "hard_exclude") rawHighWarningCount++;
+          if (rule.match(a, b, tIds, curSite)) {
+            if (rule.severity === "high_warning") rawHighWarningCount++;
             var grp = groupsByRule[rule.id];
             if (!grp) {
               grp = {
@@ -630,7 +634,7 @@
       };
       list.push(item);
       if (g.rule.severity === "hard_exclude") hardExcludes.push(item);
-      else highWarnings.push(item);
+      else if (g.rule.severity === "high_warning") highWarnings.push(item);
     }
 
     var syns = matchingSynergies(ids, tIds);
@@ -800,6 +804,7 @@
   }
 
   function battle(drugIds, targets, ctx) {
+    curSite = (ctx && ctx.site) || "general";
     var ids = uniqueDrugIds(drugIds);
     var normTargets = normalizeTargets(targets);
     var targetIdList = normTargets.map(function (t) { return t.id; });
@@ -879,7 +884,34 @@
     };
   }
 
+  /* Ranking-only stand-in when no drug in the regimen has a local number for this bug (chips stay
+     honest): MSSA is beta-lactam-susceptible by definition; otherwise borrow the WEAKEST number of the
+     same family for that bug, so an untested drug never outranks a tested one (amp-sulbactam on
+     Klebsiella borrows amox-clav). */
+  function proxyLocalPct(drugIds, targetId, tCtx) {
+    var safety = S();
+    if (targetId !== "mssa" && !(safety.ORG_MAP || {})[targetId]) return null;
+    var best = null;
+    for (var i = 0; i < drugIds.length; i++) {
+      var m = safety.getMeta(drugIds[i]);
+      if (!m || union([m.id], targetId, tCtx).status !== "expected") continue;
+      var p = null;
+      if (targetId === "mssa" && m.bl) p = 100;
+      else if (m.family) {
+        for (var agent in safety.META) {
+          var m2 = safety.META[agent];
+          if (!safety.META.hasOwnProperty(agent) || m2.id === m.id || m2.family !== m.family) continue;
+          var u2 = union([m2.id], targetId, tCtx);
+          if (u2.localPct != null && !u2.localWarning && (p == null || u2.localPct < p)) p = u2.localPct;
+        }
+      }
+      if (p != null && (best == null || p > best)) best = p;
+    }
+    return best;
+  }
+
   function evaluateCandidate(drugIds, normTargets, ctx) {
+    curSite = (ctx && ctx.site) || "general";
     var safety = S();
     var tIds = normTargets.map(function (t) { return t.id; });
     var haz = hazards(drugIds, tIds);
@@ -922,10 +954,12 @@
       } else if (t.must) {
         mustFailed++;
       }
-      if (t.must && u.localPct != null && !u.localWarning) {
-        if (minLocalPct == null || u.localPct < minLocalPct) {
-          minLocalPct = u.localPct;
-          minLocalTarget = getTargetInfo(t.id).short || t.id;
+      var lp = u.localPct;
+      if (lp == null && t.must && u.status === "expected") lp = proxyLocalPct(drugIds, t.id, tCtx);
+      if (t.must && lp != null && !u.localWarning) {
+        if (minLocalPct == null || lp < minLocalPct) {
+          minLocalPct = lp;
+          minLocalTarget = getTargetInfo(t.id).short || getTargetInfo(t.id).label || t.id;
         }
       }
     }
@@ -976,6 +1010,7 @@
       nephroCount: nephroCount,
       maxAware: maxAware,
       drugCount: drugIds.length,
+      everyday: drugIds.every(function (d) { return !!(S().EVERYDAY || {})[d]; }),
       niceExpected: niceExpected,
       allExpected: allExpected,
       allVariable: allVariable,
@@ -989,8 +1024,13 @@
     };
   }
 
-  function localBand(p) { return p == null ? 0 : p >= 80 ? 3 : p >= 50 ? 2 : 1; }
+  /* >=80% is one band (reliable: safety and stewardship decide). Below 80% the weakest local
+     number decides in 10-point steps, so 37% beats 17% when every option is poor (India Klebsiella).
+     shortcut: hard 10-point edges (39 vs 40 differ), upgrade to a tolerance if owners report flips. */
+  function localBand(p) { return p == null ? 0 : p >= 80 ? 10 : Math.floor(p / 10) + 1; }
   function compareCandidates(a, b) {
+    /* Owner 2026-12-13: everyday antibiotics first; specialist and last-resort below. */
+    if (!!a.everyday !== !!b.everyday) return a.everyday ? -1 : 1;
     /* Plan §4.4 fixed 8-step tuple: */
     /* 1. Must-kill expected (max) */
     if (b.mustExpected !== a.mustExpected) return b.mustExpected - a.mustExpected;
@@ -1064,6 +1104,7 @@
   }
 
   function rank(targets, ctx) {
+    curSite = (ctx && ctx.site) || "general";
     ctx = ctx || {};
     var normTargets = normalizeTargets(targets);
     if (!normTargets.length) {
@@ -1143,12 +1184,14 @@
 
     candidates.sort(compareCandidates);
 
+    var wiseTaken = false;
     var leader = candidates[0] || null;
     var mustTargets = normTargets.filter(function (t) { return t.must; });
     for (i = 0; i < candidates.length; i++) {
       var c = candidates[i];
-      if (i === 0 && c.allMustExpected && c.maxAware < 3) {
+      if (!wiseTaken && c.allMustExpected && c.maxAware < 3) {
         c.wise = true;
+        wiseTaken = true;
       }
       if (!c.wise && c.maxAware >= 2.5) {
         c.royalGuard = true;
@@ -1187,6 +1230,7 @@
   }
 
   function finishThem(cartIds, targets, ctx) {
+    curSite = (ctx && ctx.site) || "general";
     var ids = uniqueDrugIds(cartIds);
     var normTargets = normalizeTargets(targets);
     var targetIdList = normTargets.map(function (t) { return t.id; });
