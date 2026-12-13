@@ -479,18 +479,18 @@
           '<div class="bc-iscene-w1">' + art.warrior3d("ceftriaxone", null, { size: 152, decorative: true }) + '</div>' +
           '<div class="bc-iscene-w2">' + art.warrior3d("metronidazole", null, { size: 132, decorative: true }) + '</div>' +
         '</div>' +
-        '<div class="bc-iscene-tray">' + ICONS.cart + '<span>2 drugs in cart</span></div>' +
+        '<div class="bc-iscene-tray bc-glass">' + ICONS.cart + '<span>2 drugs in cart</span></div>' +
       '</div>';
     }
     if (kind === "battle") {
       return '<div class="bc-intro-scene bc-iscene-battle" aria-hidden="true">' +
         '<div class="bc-iscene-b1 bc-parallax">' +
           art.bug3d("ecoli", "sad", { size: 140, decorative: true }) +
-          '<span class="bc-iscene-tag exp">' + ICONS.check + ' Killed</span>' +
+          '<span class="bc-iscene-tag bc-glass exp"><i class="bc-glass-ic">' + ICONS.check + '</i>Killed</span>' +
         '</div>' +
         '<div class="bc-iscene-b2 bc-parallax">' +
           art.bug3d("mrsa", "smug", { size: 140, decorative: true }) +
-          '<span class="bc-iscene-bubble">Methicillin? Cute.</span>' +
+          '<span class="bc-iscene-bubble bc-glass"><i class="bc-glass-dot"></i>\u201CMethicillin? Cute.\u201D</span>' +
         '</div>' +
       '</div>';
     }
@@ -502,7 +502,7 @@
       '<div class="bc-iscene-arrow">' + ICONS.chev + '</div>' +
       '<div class="bc-iscene-king bc-parallax">' +
         art.warrior3d("meropenem", null, { size: 164, decorative: true }) +
-        '<span class="bc-iscene-tag exp">King Meropenem</span>' +
+        '<span class="bc-iscene-tag bc-glass bc-glass-king"><i class="bc-glass-ic">' + ICONS.check + '</i>King Meropenem</span>' +
       '</div>' +
     '</div>';
   }
@@ -529,16 +529,16 @@
     return '<div class="bc-intro">' +
       '<div class="bc-intro-top">' +
         '<span class="bc-intro-step">How it works · ' + (idx + 1) + ' of 3</span>' +
-        '<button type="button" class="bc-btn-ghost bc-intro-skip" data-bc="intro-close">Skip</button>' +
+        '<button type="button" class="bc-intro-skip bc-glass" data-bc="intro-close">Skip</button>' +
       '</div>' +
       '<div class="bc-intro-track" id="bcIntroTrack" tabindex="0" role="group" aria-label="Introduction cards">' +
         slidesHtml +
       '</div>' +
       '<p class="sr-only" id="bcIntroLive" role="status" aria-live="polite">Card ' + (idx + 1) + ' of 3: ' + esc(slide.title) + '</p>' +
       '<div class="bc-intro-foot">' +
-        '<div class="bc-intro-dots" role="tablist" aria-label="Choose card">' + dotsHtml + '</div>' +
-        '<button type="button" class="bc-btn-pri bc-intro-next" data-bc="' + (isLast ? "intro-close" : "intro-next") + '">' +
-          (isLast ? "Start" : "Next") +
+        '<div class="bc-intro-dots bc-glass" role="tablist" aria-label="Choose card">' + dotsHtml + '</div>' +
+        '<button type="button" class="bc-intro-next" data-bc="' + (isLast ? "intro-close" : "intro-next") + '">' +
+          '<span>' + (isLast ? "Start" : "Next") + '</span><i class="bc-intro-next-ic" aria-hidden="true">' + ICONS.chev + '</i>' +
         '</button>' +
       '</div>' +
     '</div>';
@@ -819,10 +819,13 @@
       var titledName = tObj.word + " " + meta.short;
       cardsHtml += '<div class="bc-drug-card' + (inCart ? " in" : "") + '" data-bc-longpress="' + esc(row.agent) + '">' +
         '<button type="button" class="bc-drug-main" data-bc="toggle-cart" data-drug="' + esc(meta.id) + '" aria-pressed="' + (inCart ? "true" : "false") + '" aria-label="' + esc(titledName + (inCart ? ", in cart, tap to remove" : ", tap to add to cart")) + '">' +
-          '<span class="bc-drug-art">' + art.warrior3d(meta.id, tObj, { size: 64, lazy: matchCount > 8, decorative: true, breathe: matchCount <= 24, phase: matchCount % 6 }) + '</span>' +
+          /* Owner 2026-12-13: bigger warrior with its rank on a plate underneath; the name stays the drug. */
+          '<span class="bc-drug-art">' + art.warrior3d(meta.id, tObj, { size: 88, lazy: matchCount > 8, decorative: true, breathe: matchCount <= 24, phase: matchCount % 6 }) +
+            '<span class="bc-rank bc-rank-' + (/^(Emperor|King)$/.test(tObj.rank) ? "gold" : (/^(Prince|Duke)$/.test(tObj.rank) ? "silver" : "bronze")) + '">' + esc(tObj.word) + '</span>' +
+          '</span>' +
           '<span class="bc-drug-info">' +
             '<span class="bc-drug-top">' +
-              '<span class="bc-drug-name">' + esc(titledName) + '</span>' +
+              '<span class="bc-drug-name">' + esc(meta.short) + '</span>' +
               awareBadgeHtml(meta.id) +
             '</span>' +
             (meta.short !== row.agent ? '<span class="bc-drug-sub">' + esc(row.agent) + '</span>' : '') +
@@ -2433,7 +2436,8 @@
     var nextBtn = dlg.querySelector(".bc-intro-next");
     if (nextBtn) {
       var isLast = idx === 2;
-      nextBtn.textContent = isLast ? "Start" : "Next";
+      var nextLbl = nextBtn.querySelector("span");
+      (nextLbl || nextBtn).textContent = isLast ? "Start" : "Next";
       nextBtn.setAttribute("data-bc", isLast ? "intro-close" : "intro-next");
     }
     var live = dlg.querySelector("#bcIntroLive");
@@ -3107,8 +3111,8 @@
   /* ------------------------------------------------------------------ Scoped CSS (.bc-* & Top-Layer .bc-dlg) --- */
   var css = [
     "@media (max-width:420px){html #abgOverlay.abg-pro.abg:not(#_) .abg-tabs:has([data-tab='compass']){gap:14px;padding:0 16px}html #abgOverlay.abg-pro.abg:not(#_) .abg-tabs:has([data-tab='compass']) .abg-tab{font-size:14px}}",
-    ".bc,.bc-dlg{--bc-ease:cubic-bezier(0.23,1,0.32,1);--bc-spring:cubic-bezier(0.22,1,0.36,1);--bc-spring-snappy:cubic-bezier(0.22,1,0.36,1);--bg:#F7FAFC;--panel:#FFFFFF;--ink:#071318;--ink2:#0D1D23;--mut:#56687D;--line:#D8E1EA;--tl:#0E6E63;--tls:#E3F1EE;--track:#E9EEF3;--f:var(--sans,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif);--green:#1C7A4A;--green-bg:#E7F5EC;--green-line:#AEDCC1;--yellow:#92620A;--yellow-bg:#FDF2DE;--yellow-line:#F0D49B;--red:#AB1C2C;--red-bg:#FBE7E9;--red-line:#EFA9B1;font-family:var(--f);-webkit-tap-highlight-color:transparent}",
-    "body.dark .bc,body.dark .bc-dlg{--bg:#071318;--panel:#0D1D23;--ink:#F4F8F9;--ink2:#D4E1E5;--mut:#93A8B0;--line:#1F353D;--tl:#42CDB5;--tls:#113137;--track:#142830;--green:#4DD68C;--green-bg:#0A2218;--green-line:#1A4A30;--yellow:#F0C060;--yellow-bg:#1E1800;--yellow-line:#3A2E00;--red:#F4877D;--red-bg:#2C1619;--red-line:#5A232B;color-scheme:dark}",
+    ".bc,.bc-dlg{--glass:rgba(255,255,255,.58);--glass-rim:rgba(255,255,255,.85);--glass-hi:rgba(255,255,255,.95);--glass-shadow:0 8px 24px -6px rgba(7,19,24,.16),0 1px 2px rgba(7,19,24,.08);--bc-ease:cubic-bezier(0.23,1,0.32,1);--bc-spring:cubic-bezier(0.22,1,0.36,1);--bc-spring-snappy:cubic-bezier(0.22,1,0.36,1);--bg:#F7FAFC;--panel:#FFFFFF;--ink:#071318;--ink2:#0D1D23;--mut:#56687D;--line:#D8E1EA;--tl:#0E6E63;--tls:#E3F1EE;--track:#E9EEF3;--f:var(--sans,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif);--green:#1C7A4A;--green-bg:#E7F5EC;--green-line:#AEDCC1;--yellow:#92620A;--yellow-bg:#FDF2DE;--yellow-line:#F0D49B;--red:#AB1C2C;--red-bg:#FBE7E9;--red-line:#EFA9B1;font-family:var(--f);-webkit-tap-highlight-color:transparent}",
+    "body.dark .bc,body.dark .bc-dlg{--glass:rgba(22,42,50,.52);--glass-rim:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.18);--glass-shadow:0 10px 28px -8px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.4);--bg:#071318;--panel:#0D1D23;--ink:#F4F8F9;--ink2:#D4E1E5;--mut:#93A8B0;--line:#1F353D;--tl:#42CDB5;--tls:#113137;--track:#142830;--green:#4DD68C;--green-bg:#0A2218;--green-line:#1A4A30;--yellow:#F0C060;--yellow-bg:#1E1800;--yellow-line:#3A2E00;--red:#F4877D;--red-bg:#2C1619;--red-line:#5A232B;color-scheme:dark}",
     "@supports (transition-timing-function:linear(0,1)){.bc,.bc-dlg{--bc-spring:linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1.004 83.8%,1);--bc-spring-snappy:linear(0,0.012,0.048 2.2%,0.188 4.8%,0.779 11.9%,0.985 15.8%,1.069 19.3%,1.091 22.1%,1.079 25.8%,1.018 33.4%,0.992 39.6%,0.99 45%,1.001 60%,1)}}",
     ".bc{display:flex;flex-direction:column;gap:12px;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));min-width:0;max-width:100%;position:relative}",
     ".bc *,.bc-dlg *{box-sizing:border-box}",
@@ -3203,7 +3207,27 @@
     ".bc-intro-dot{min-width:30px;min-height:44px;padding:0 4px;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
     ".bc-intro-dot span{display:block;width:20px;height:8px;border-radius:999px;background:var(--line);border:1px solid var(--mut);clip-path:inset(0 6px 0 6px round 999px);transition:clip-path 220ms var(--bc-ease),background 180ms var(--bc-ease)}",
     ".bc-intro-dot.on span{background:var(--tl);border-color:var(--tl);clip-path:inset(0 0 0 0 round 999px)}",
-    ".bc-intro-next{min-width:116px}",
+    /* Liquid Glass intro (owner 2026-12-13): captions float as glass over a soft tinted stage, so the
+       material has something to refract; a top rim highlight reads as light catching the edge. */
+    ".bc-glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}",
+    ".bc-intro-scene::before{content:'';position:absolute;inset:-10% -8% -6%;z-index:0;pointer-events:none;background:radial-gradient(closest-side at 30% 58%,rgba(66,205,181,.22),rgba(66,205,181,0)),radial-gradient(closest-side at 72% 46%,rgba(214,92,132,.15),rgba(214,92,132,0))}",
+    ".bc-intro-scene>*{position:relative;z-index:1}",
+    ".bc-iscene-b1,.bc-iscene-b2,.bc-iscene-king{gap:0}",
+    ".bc-iscene-tag,.bc-iscene-bubble{margin-top:-20px;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 10px;border-radius:999px;font:600 14px/1 var(--f);letter-spacing:-0.01em;color:var(--ink);white-space:nowrap}",
+    ".bc-iscene-tag.exp,.bc-iscene-tag.bc-glass-king{background:var(--glass);color:var(--ink)}",
+    ".bc-glass-ic{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;background:var(--green);color:#fff;font-style:normal;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}.bc-glass-ic svg{width:12px;height:12px}",
+    ".bc-glass-king .bc-glass-ic{background:#C9952B}",
+    ".bc-iscene-bubble{padding-left:13px}.bc-glass-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none;box-shadow:0 0 0 3px rgba(214,60,80,.16)}",
+    ".bc-iscene-tray{border-radius:999px;padding:9px 15px;font:600 14px/1 var(--f)}",
+    ".bc-intro-skip{min-height:36px;padding:0 16px;border-radius:999px;color:var(--ink2);font:600 14px var(--f);cursor:pointer;transition:transform 100ms var(--bc-ease)}.bc-intro-skip:active{transform:scale(.96)}",
+    ".bc-intro-dots{padding:0 6px;border-radius:999px;gap:0}",
+    ".bc-intro-dot{min-width:26px}",
+    ".bc-intro-next{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:148px;height:54px;padding:0 22px 0 28px;border:0;border-radius:999px;overflow:hidden;cursor:pointer;background:#0F6E60;color:#fff;font:600 16.5px var(--f);letter-spacing:-0.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(0,0,0,.18),0 12px 28px -10px rgba(15,110,96,.65),0 2px 4px rgba(15,110,96,.25);transition:transform 110ms var(--bc-ease),box-shadow 110ms var(--bc-ease)}",
+    ".bc-intro-next::before{content:'';position:absolute;inset:1px 1px 50%;border-radius:999px 999px 0 0;background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,0));pointer-events:none}",
+    ".bc-intro-next:active{transform:scale(.97);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px -8px rgba(15,110,96,.6)}",
+    ".bc-intro-next-ic{display:inline-flex;transform:rotate(-90deg);font-style:normal}.bc-intro-next-ic svg{width:18px;height:18px}",
+    "body.dark .bc .bc-intro-next{background:#42CDB5;color:#071318;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 28px -12px rgba(66,205,181,.5)}",
+    "@media (prefers-reduced-transparency:reduce){.bc-glass{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}}",
 
     /* Top Bar & Single-Row Settings Bar (375-390px safe) */
     ".bc-top-bar{display:flex;flex-direction:column;gap:8px}",
@@ -3297,7 +3321,11 @@
     ".bc-drug-card.in{border-color:var(--tl);background:var(--tls)}",
     ".bc-drug-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 6px 10px 10px;border:0;background:none;text-align:left;cursor:pointer;min-height:80px;color:var(--ink);transition:transform 120ms var(--bc-ease)}",
     ".bc-drug-main:active{transform:scale(0.985)}",
-    ".bc-drug-art{flex:none;display:flex;align-items:center;justify-content:center}",
+    ".bc-drug-art{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:0}",
+    ".bc-drug-art .bc-art3d{width:88px!important;height:88px!important}",
+    ".bc-rank{margin-top:-10px;position:relative;z-index:1;max-width:92px;padding:4px 10px;border-radius:999px;font:700 11.5px/1.1 var(--f);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-hi),0 4px 10px -4px rgba(7,19,24,.25)}",
+    ".bc-rank-gold{color:#8A5A00}.bc-rank-silver{color:#4B5A66}.bc-rank-bronze{color:#7A4A26}",
+    "body.dark .bc .bc-rank-gold{color:#F0C35A}body.dark .bc .bc-rank-silver{color:#C9D3DB}body.dark .bc .bc-rank-bronze{color:#E0A47A}",
     ".bc-drug-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}",
     ".bc-drug-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}",
     ".bc-drug-name{font:700 15px/1.25 var(--f);color:var(--ink)}",
