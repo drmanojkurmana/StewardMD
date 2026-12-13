@@ -12,7 +12,7 @@
   var DEFAULT_MAX_SECONDS = 120;
   var GLOBAL_MAX_SECONDS = 240;
   var GLOBAL_MAX_ROWS = 100000;
-  var WORKER_URL = "/research-stats-worker.js?v=rod2-scik1";
+  var WORKER_URL = "/research-stats-worker.js?v=rod2-scik1-rs1";
 
   var _worker = null;
   var _nextId = 1;
@@ -48,6 +48,13 @@
         return localStorage.getItem(FLAG) !== "0";
       }
     } catch (e) {}
+    return true;
+  }
+
+  /* Rust Cox kernel (research-stats-rust.js, owner 2026-12-13): DEFAULT ON, localStorage.smd_research_stats_rust = "0" keeps
+   * cox() on its JS loop. Same numbers either way (test/research-stats-rust.test.mjs). */
+  function rustStatsOn() {
+    try { if (typeof localStorage !== "undefined") return localStorage.getItem("smd_research_stats_rust") !== "0"; } catch (e) {}
     return true;
   }
 
@@ -817,6 +824,7 @@
         usedCols = [spec.time, spec.event].concat(covNames);
         var coxRows = sliceRowObjects(dataset, usedCols);
         var coxSpec = { time: spec.time, event: spec.event, predictors: coxPreds, ties: "efron", confLevel: level, maxIter: 100 };
+        if (!rustStatsOn()) coxSpec.engine = "js";   /* flag smd_research_stats_rust "0": the worker cannot read localStorage */
         csvStr = canonicalCsv(dataset, usedCols);
         var cleanCoxSpec = { family: "cox", ties: "efron", covariates: covNames, level: level };
         return sha256Hex(csvStr).then(function (dataHash) {

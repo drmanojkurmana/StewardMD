@@ -227,7 +227,7 @@ use std::panic::catch_unwind;
 
 fn cstr(p: *const c_char) -> String { if p.is_null() { String::new() } else { unsafe { CStr::from_ptr(p) }.to_string_lossy().into_owned() } }
 fn out(s: String) -> *mut c_char { CString::new(s).unwrap_or_else(|_| CString::new("{\"error\":\"nul\"}").unwrap()).into_raw() }
-fn err(e: &str) -> String { serde_json::json!({ "error": e }).to_string() }
+pub(crate) fn err(e: &str) -> String { serde_json::json!({ "error": e }).to_string() }
 
 /// Opens the index + book. Returns a handle, or null (error text in *err_out if given, free with mb_free).
 #[no_mangle]
@@ -240,30 +240,46 @@ pub extern "C" fn mb_open(mbx: *const c_char, book: *const c_char, err_out: *mut
     }
 }
 
+/// The JSON answers shared by the C ABI (iOS) and the JNI layer (Android), so both platforms return the same bytes.
+/// {"hits": [[score, row], ...]} or {"error": ...}
+pub fn search_json(bk: &Book, req: &str) -> String {
+    match catch_unwind(std::panic::AssertUnwindSafe(|| serde_json::from_str::<Request>(req).map(|r| bk.search(&r)))) {
+        Ok(Ok(hits)) => serde_json::json!({ "hits": hits }).to_string(),
+        Ok(Err(e)) => err(&format!("bad request: {e}")),
+        Err(_) => err("search panicked"),
+    }
+}
+
+/// ids JSON [1,2,3] -> {"rows": ["<json line>", ...]} or {"error": ...}
+pub fn rows_json(bk: &Book, ids: &str) -> String {
+    match catch_unwind(std::panic::AssertUnwindSafe(|| serde_json::from_str::<Vec<usize>>(ids).map(|v| v.iter().map(|&i| bk.row(i).unwrap_or("")).collect::<Vec<_>>()))) {
+        Ok(Ok(rows)) => serde_json::json!({ "rows": rows }).to_string(),
+        Ok(Err(e)) => err(&format!("bad ids: {e}")),
+        Err(_) => err("rows panicked"),
+    }
+}
+
+/// {"q":[...],"k":40,"scale":...} -> {"hits": [[cosine, row], ...]} or {"error": ...}
+pub fn vec_search_json(bk: &Book, req: &str) -> String {
+    match catch_unwind(std::panic::AssertUnwindSafe(|| serde_json::from_str::<VecRequest>(req).map_err(|e| e.to_string()).and_then(|r| bk.vec_search(&r)))) {
+        Ok(Ok(hits)) => serde_json::json!({ "hits": hits }).to_string(),
+        Ok(Err(e)) => err(&e),
+        Err(_) => err("vector search panicked"),
+    }
+}
+
 /// {"hits": [[score, row], ...]}
 #[no_mangle]
 pub extern "C" fn mb_search(h: *const Book, req: *const c_char) -> *mut c_char {
     if h.is_null() { return out(err("book not open")); }
-    let bk = unsafe { &*h };
-    let q = cstr(req);
-    out(match catch_unwind(|| serde_json::from_str::<Request>(&q).map(|r| bk.search(&r))) {
-        Ok(Ok(hits)) => serde_json::json!({ "hits": hits }).to_string(),
-        Ok(Err(e)) => err(&format!("bad request: {e}")),
-        Err(_) => err("search panicked"),
-    })
+    out(search_json(unsafe { &*h }, &cstr(req)))
 }
 
 /// ids JSON [1,2,3] -> {"rows": ["<json line>", ...]}
 #[no_mangle]
 pub extern "C" fn mb_rows(h: *const Book, ids: *const c_char) -> *mut c_char {
     if h.is_null() { return out(err("book not open")); }
-    let bk = unsafe { &*h };
-    let q = cstr(ids);
-    out(match catch_unwind(|| serde_json::from_str::<Vec<usize>>(&q).map(|v| v.iter().map(|&i| bk.row(i).unwrap_or("")).collect::<Vec<_>>())) {
-        Ok(Ok(rows)) => serde_json::json!({ "rows": rows }).to_string(),
-        Ok(Err(e)) => err(&format!("bad ids: {e}")),
-        Err(_) => err("rows panicked"),
-    })
+    out(rows_json(unsafe { &*h }, &cstr(ids)))
 }
 
 /// Maps the vectors file. Returns null on success, else an error string (free with mb_free).
@@ -283,13 +299,7 @@ pub extern "C" fn mb_open_vec(h: *mut Book, path: *const c_char, dims: u32) -> *
 #[no_mangle]
 pub extern "C" fn mb_vec_search(h: *const Book, req: *const c_char) -> *mut c_char {
     if h.is_null() { return out(err("book not open")); }
-    let bk = unsafe { &*h };
-    let q = cstr(req);
-    out(match catch_unwind(|| serde_json::from_str::<VecRequest>(&q).map_err(|e| e.to_string()).and_then(|r| bk.vec_search(&r))) {
-        Ok(Ok(hits)) => serde_json::json!({ "hits": hits }).to_string(),
-        Ok(Err(e)) => err(&e),
-        Err(_) => err("vector search panicked"),
-    })
+    out(vec_search_json(unsafe { &*h }, &cstr(req)))
 }
 
 #[no_mangle]
@@ -297,3 +307,7 @@ pub extern "C" fn mb_free(s: *mut c_char) { if !s.is_null() { unsafe { drop(CStr
 
 #[no_mangle]
 pub extern "C" fn mb_close(h: *mut Book) { if !h.is_null() { unsafe { drop(Box::from_raw(h)) } } }
+
+// ---- JNI for the Android plugin (owner 2026-12-13: Android on the same Rust book as iPhone). ----
+#[cfg(feature = "jni")]
+mod android;

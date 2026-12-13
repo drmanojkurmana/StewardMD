@@ -31,22 +31,40 @@ function makeVmContext() {
     appendChild(ch) { this.children.push(ch); return ch; },
     addEventListener() {},
     removeEventListener() {},
-    querySelector() { return null; },
+    querySelector(sel) {
+      if (sel === "#bcArmouryResults" || sel === "#bcScopeList" || sel === "#bcSettingsTopWrap") {
+        if (!this._subEls) this._subEls = {};
+        if (!this._subEls[sel]) this._subEls[sel] = makeEl("div");
+        return this._subEls[sel];
+      }
+      return null;
+    },
     querySelectorAll() { return []; },
     closest() { return null; },
+    contains() { return false; },
+    showModal() { this.open = true; },
+    close() { this.open = false; },
     focus() {}
   });
+  const byId = new Map();
   const doc = {
     body: makeEl("body"),
     head: makeEl("head"),
     documentElement: makeEl("html"),
-    createElement: (t) => makeEl(t),
-    getElementById: () => null,
+    createElement: (t) => {
+      const el = makeEl(t);
+      const origSet = el.setAttribute.bind(el);
+      el.setAttribute = (k, v) => { if (k === "id") { el.id = v; byId.set(v, el); } origSet(k, v); };
+      return el;
+    },
+    getElementById: (id) => byId.get(id) || null,
     querySelector: () => null,
     querySelectorAll: () => [],
     addEventListener: () => {},
     dispatchEvent: () => true
   };
+  const origAppend = doc.body.appendChild.bind(doc.body);
+  doc.body.appendChild = (ch) => { if (ch && ch.id) byId.set(ch.id, ch); return origAppend(ch); };
   const ctx = {
     console,
     setTimeout,
@@ -342,6 +360,57 @@ test("T18 Reserve (colistin) never leads when a non-Reserve regimen covers all m
   army.candidates.forEach((c) => { if (c.maxAware >= 3) assert.notEqual(c.wise, true); });
 });
 
+/* T19: antibiotic-antibiotic interaction rules (senior clinician pass, 2026-12-13) */
+test("T19 interaction rules: QT, 50S antagonism, meningitis antagonism, kidney, line note", () => {
+  const ids = (h) => h.hazards.map((x) => x.ruleId);
+  const qt = E.hazards(["levofloxacin", "azithromycin"], ["atyp"]);
+  assert.ok(ids(qt).includes("ph_qt") && qt.highWarnings.length >= 1, "FQ + macrolide QT warning");
+  assert.ok(E.hazards(["azithromycin", "clindamycin"], ["strep"]).hardExcludes.some((x) => x.ruleId === "ph_50s_antag"), "macrolide + clindamycin never together");
+  E.rank([{ id: "nmen", must: true }], { site: "cns" });
+  assert.ok(E.hazards(["doxycycline", "ceftriaxone"], ["nmen"]).hardExcludes.some((x) => x.ruleId === "ph_cns_static_bl"), "static + beta-lactam blocked in meningitis");
+  E.rank([{ id: "strep", must: true }], { site: "general" });
+  assert.ok(!E.hazards(["doxycycline", "ceftriaxone"], ["strep"]).hazards.some((x) => x.ruleId === "ph_cns_static_bl"), "allowed outside meningitis");
+  assert.ok(E.hazards(["colistin", "vancomycin"], ["acineto"]).highWarnings.some((x) => x.ruleId === "ph_colistin_glyco"), "colistin + vancomycin kidney alarm");
+  const ag = E.hazards(["ampicillin", "gentamicin"], ["efaecalis"]);
+  assert.ok(ids(ag).includes("ph_bl_ag_line"), "separate lines note");
+  assert.equal(ag.highWarnings.length, 0, "line note is info only, no ranking penalty");
+  const t = ag.hazards.find((x) => x.ruleId === "ph_bl_ag_line");
+  assert.ok(/Ampicillin/.test(t.body) && !/\{drugs\}/.test(t.body), "drug names filled in");
+});
+
+/* T20: everyday antibiotics come first (owner 2026-12-13) */
+test("T20 everyday regimens rank before specialist / last-resort ones", () => {
+  const tg = ["ecoli", "kleb", "pseud", "mssa", "strep", "hflu", "atyp", "legio", "bfrag", "oralana"].map((id) => ({ id, must: true }));
+  const army = E.rank(tg, { site: "general", scope: "india", useLocal: false });
+  const firstSpecial = army.candidates.findIndex((c) => !c.everyday);
+  const lastEveryday = army.candidates.map((c) => c.everyday).lastIndexOf(true);
+  assert.ok(firstSpecial === -1 || lastEveryday < firstSpecial, "no specialist option above an everyday one");
+  const tige = army.candidates.findIndex((c) => c.drugIds.indexOf("tigecycline") !== -1);
+  const meroAzi = army.candidates.findIndex((c) => c.drugIds.slice().sort().join("+") === "azithromycin+meropenem");
+  if (tige !== -1 && meroAzi !== -1) assert.ok(meroAzi < tige, "meropenem + azithromycin above any tigecycline regimen");
+});
+
+/* T21: other-medicine checks exist for the key drugs */
+test("T21 MED_CLASH covers carbapenem-valproate, linezolid-SSRI, macrolide/FQ QT", () => {
+  const C = g.BC_SAFETY.MED_CLASH;
+  assert.ok(/valproate/i.test(C.meropenem) && /valproate/i.test(C.ertapenem));
+  assert.ok(/SSRI/.test(C.linezolid));
+  assert.ok(/QT/.test(C.azithromycin) && /QT/.test(C.levofloxacin));
+});
+
+/* T22: weakest local number decides below 80%; missing numbers never jump ahead of tested drugs */
+test("T22 local-resistance ranking: MSSA gets a beta-lactam, Klebsiella untested drug borrows its family", () => {
+  const ms = E.rank([{ id: "mssa", must: true }, { id: "strep", must: true }], { site: "general", scope: "india", useLocal: false });
+  assert.ok(!/Vancomycin/.test(ms.candidates[0].name), "MSSA + Strep must not lead with vancomycin, got " + ms.candidates[0].name);
+  const kl = E.rank([{ id: "kleb", must: true }], { site: "general", scope: "india", useLocal: false });
+  const iAs = kl.candidates.findIndex((c) => c.name === "Amp-Sulbactam");
+  const iMe = kl.candidates.findIndex((c) => c.name === "Meropenem");
+  if (iAs !== -1 && iMe !== -1) assert.ok(iMe < iAs, "meropenem (37%) above untested amp-sulbactam");
+  const ten = ["ecoli","kleb","pseud","mssa","strep","hflu","atyp","legio","bfrag","oralana"].map((id) => ({ id, must: true }));
+  const big = E.rank(ten, { site: "general", scope: "india", useLocal: false });
+  assert.ok(!/Amox-Clav \+ Ciprofloxacin/.test(big.candidates[0].name), "17% E. coli regimen must not lead");
+});
+
 /* T16: Determinism across 100 runs */
 test("T16 deterministic output and order across 100 runs", () => {
   const ctx = { site: "intra_abdominal", scope: "india", useLocal: false };
@@ -351,6 +420,44 @@ test("T16 deterministic output and order across 100 runs", () => {
     const cur = E.rank(targets, ctx).candidates.map((c) => c.drugIds.join("+") + ":" + c.title).join("|");
     assert.equal(cur, base);
   }
+});
+
+/* Title ladder tests (5 known drugs by weighted breadth & COVERAGE row index) */
+test("Title ladder: meropenem King, piptazo Queen/King, colistin Emperor/Empress, metronidazole Squire, ceftriaxone Duke/Duchess", () => {
+  const idxOf = (id) => DATA.COVERAGE.findIndex((r) => S.getMeta(r.agent).id === id);
+  const mero = E.titleFor("meropenem");
+  assert.equal(mero.rank, "King");
+  assert.equal(mero.word, idxOf("meropenem") % 2 === 0 ? "King" : "Queen");
+  assert.equal(mero.word, "King");
+  assert.ok(/media\/bugcompass\/warriors\/king-[mf]\.webp$/.test(mero.img));
+
+  const pip = E.titleFor("piptazo");
+  assert.equal(pip.rank, "King");
+  assert.equal(pip.word, idxOf("piptazo") % 2 === 0 ? "King" : "Queen");
+  assert.equal(pip.word, "Queen");
+
+  const col = E.titleFor("colistin");
+  assert.equal(col.rank, "Emperor");
+  assert.equal(col.word, idxOf("colistin") % 2 === 0 ? "Emperor" : "Empress");
+  assert.equal(col.word, "Empress");
+  assert.ok(/media\/bugcompass\/warriors\/emperor-[mf]\.webp$/.test(col.img));
+
+  const mtz = E.titleFor("metronidazole");
+  assert.equal(mtz.rank, "Squire");
+  assert.equal(mtz.word, "Squire");
+  assert.ok(/media\/bugcompass\/warriors\/squire-[mf]\.webp$/.test(mtz.img));
+
+  const cro = E.titleFor("ceftriaxone");
+  assert.equal(cro.rank, "Duke");
+  assert.equal(cro.word, idxOf("ceftriaxone") % 2 === 0 ? "Duke" : "Duchess");
+  assert.equal(cro.word, "Duchess");
+
+  /* Watch non-carbapenem (piptazo) is not royalGuard when non-wise; Reserve/carbapenem is */
+  const army = E.rank([{ id: "ecoli", must: true }], { site: "general", useLocal: false });
+  const pipCand = army.candidates.find((c) => c.drugIds.join("+") === "piptazo");
+  assert.equal(pipCand.royalGuard, false, "Watch non-carbapenem is not royalGuard");
+  const meroCand = army.candidates.find((c) => c.drugIds.join("+") === "meropenem");
+  assert.equal(meroCand.royalGuard, true, "Watch-carbapenem non-wise is royalGuard");
 });
 
 /* Additional prompt clinical checks + Art + UI smoke */
@@ -363,38 +470,63 @@ test("Clinical additions (rifampicin cap, OXA-48, MBL, colistin) & Art/UI smoke"
   assert.equal(E.resolve("cefiderocol", "cre_mbl", { site: "general" }).status, "variable");
   assert.equal(E.resolve("colistin", "cre_kpc", { site: "general" }).status, "variable");
 
-  /* Art SVG checks */
+  /* Art SVG fallback + 3D WebP checks */
   for (const id of Object.keys(A.BUG_SPEC)) {
     for (const mood of ["idle", "sad", "dizzy", "shielded", "smug", "fog"]) {
       const svg = A.bug(id, mood);
       assert.ok(svg.indexOf('role="img"') !== -1 && svg.indexOf("<svg") === 0, id + " " + mood);
+      const html3d = A.bug3d(id, mood, { size: 64 });
+      assert.ok(html3d.indexOf("<img ") !== -1 && html3d.indexOf("onerror=") !== -1, id + " 3d " + mood);
+      assert.ok(html3d.indexOf("media/bugcompass/bugs/") !== -1);
     }
   }
+  assert.ok(A.bugImgPath("cre_mbl", "smug").endsWith("/cre-smug.webp"));
+  assert.ok(A.bugImgPath("vre", "sad").endsWith("/efaecium-sad.webp"));
+  assert.ok(A.bug3d("mrsa", "shielded").indexOf("bc-shield-wall") !== -1);
+  assert.ok(A.bug3d("ecoli", "fog").indexOf("bc-fog-veil") !== -1);
+
   for (const c of Object.keys(A.COSTUME_PAL)) {
-    for (const t of ["King", "General", "Captain", "Soldier", "Recruit"]) {
+    for (const t of ["Emperor", "King", "Queen", "Prince", "Duke", "Knight", "Soldier", "Squire"]) {
       const svg = A.warrior(c, t, { gen: 3 });
       assert.ok(svg.indexOf('role="img"') !== -1 && svg.indexOf("<svg") === 0, c + " " + t);
     }
   }
+  const w3d = A.warrior3d("meropenem", null, { size: 64, lazy: true });
+  assert.ok(w3d.indexOf("warriors/king-m.webp") !== -1 && w3d.indexOf('loading="lazy"') !== -1);
 
-  /* UI render smoke + zero em-dash check */
-  const htmlIntroDoors = U.render({});
-  assert.ok(htmlIntroDoors.indexOf("bc-intro") !== -1, "first-run intro shown when smd_bc_intro_seen is unset");
-  assert.ok(htmlIntroDoors.indexOf("bc-doors") !== -1, "door choice screen rendered");
-  assert.equal(htmlIntroDoors.indexOf("\u2014"), -1, "no em-dash in Intro/Doors HTML");
+  /* UI render smoke + top-layer dialogs + zero em-dash check */
+  const htmlIntro = U.renderIntroHtml();
+  assert.ok(htmlIntro.indexOf("bc-intro") !== -1, "intro HTML renders");
+  assert.equal(htmlIntro.indexOf("\u2014"), -1, "no em-dash in Intro HTML");
+
+  const htmlDoors = U.render({});
+  assert.ok(htmlDoors.indexOf("bc-doors") !== -1, "door choice screen rendered");
+  assert.equal(htmlDoors.indexOf("\u2014"), -1, "no em-dash in Doors HTML");
 
   U._state.introOpen = false;
   U._state.screen = "armoury";
   const htmlArmoury = U.render({});
   assert.ok(htmlArmoury.indexOf("bc-armoury") !== -1, "Armoury renders");
+  assert.ok(htmlArmoury.indexOf("King Meropenem") !== -1, "shows King Meropenem title");
   assert.ok(htmlArmoury.indexOf("Kills ") !== -1 && htmlArmoury.indexOf("Details") !== -1, "plain spectrum + Details link");
+  assert.ok(htmlArmoury.indexOf('id="bcArmouryResults"') !== -1, "separate results container for search focus");
   assert.equal(htmlArmoury.indexOf("\u2014"), -1, "no em-dash in Armoury HTML");
 
-  U._state.settingsOpen = true;
-  const htmlSettings = U.render({});
+  /* Partial search update never replaces #bcSearch */
+  const mockBody = g.document.createElement("div");
+  let renderCalls = 0;
+  U.input({ target: { id: "bcSearch", value: "cef" } }, { root: mockBody, render() { renderCalls++; } });
+  assert.equal(renderCalls, 0, "typing in search must NOT re-render whole tab");
+  assert.ok(mockBody.querySelector("#bcArmouryResults").innerHTML.indexOf("Duchess Ceftriaxone") !== -1);
+  U._state.search = "";
+
+  const htmlSettings = U.renderSettingsHtml({ site: "general", scope: "india", useLocal: false });
   assert.ok(htmlSettings.indexOf("bc-settings-sheet") !== -1, "Settings bottom sheet renders");
   assert.equal(htmlSettings.indexOf("\u2014"), -1, "no em-dash in Settings sheet HTML");
-  U._state.settingsOpen = false;
+
+  const htmlTitles = U.renderTitlesHtml();
+  assert.ok(htmlTitles.indexOf("Emperor / Empress") !== -1 && htmlTitles.indexOf("Squire") !== -1);
+  assert.equal(htmlTitles.indexOf("\u2014"), -1, "no em-dash in Titles sheet HTML");
 
   U._state.cart = ["ceftriaxone"];
   U._state.screen = "battle";
@@ -405,13 +537,68 @@ test("Clinical additions (rifampicin cap, OXA-48, MBL, colistin) & Art/UI smoke"
   assert.ok(htmlBattle.indexOf("Finish them") !== -1);
   assert.equal(htmlBattle.indexOf("\u2014"), -1, "no em-dash in Battle HTML");
 
+  const reportHtml = U.buildBattleReportHtml({ site: "general", scope: "india", useLocal: false });
+  assert.ok(reportHtml.indexOf("BugCompass battle report") !== -1 && reportHtml.indexOf("logo-128.webp") !== -1);
+  assert.ok(reportHtml.indexOf("Duchess Ceftriaxone") !== -1);
+  assert.ok(reportHtml.indexOf("For teaching and decision support, not a prescription.") !== -1);
+  assert.equal(reportHtml.indexOf("\u2014"), -1, "no em-dash in Report HTML");
+
   U._state.wanted = [{ id: "ecoli", must: true }, { id: "bfrag", must: true }, { id: "pseud", must: true }];
   U._state.screen = "army";
   const htmlArmy = U.render({});
   assert.ok(htmlArmy.indexOf("bc-wcard") !== -1);
-  assert.ok(htmlArmy.indexOf("Title = how many of your bugs this drug kills") !== -1, "rank legend shown");
-  assert.ok(htmlArmy.indexOf("Strong, but save it for when the wise pick fails") !== -1, "Royal Guard inline explanation shown");
+  assert.ok(htmlArmy.indexOf("What do the titles mean?") !== -1, "title guide link shown");
+  assert.ok(htmlArmy.indexOf("Covers 3 of your 3 bugs") !== -1, "coverage medal shown");
+  assert.ok(htmlArmy.indexOf("Strong drug, but save it for when the best first choice fails.") !== -1, "Royal Guard plain explanation shown");
   assert.equal(htmlArmy.indexOf("\u2014"), -1, "no em-dash in Army HTML");
+});
+
+/* Grouped hazards (3 beta-lactams -> 1 entry naming all 3), no doubled prefix, single view toggle, cart rows, Remove extras + Undo */
+test("Grouped hazards: 3 beta-lactams -> 1 entry naming all 3, no doubled prefix, battle UI & report clean", () => {
+  const fourCart = ["ceftriaxone", "levofloxacin", "ceftazidime", "cefepime"];
+  const haz = E.hazards(fourCart, []);
+  assert.equal(haz.hazards.length, 1, "3 beta-lactams grouped into 1 hazard entry");
+  assert.equal(haz.hardExcludes.length, 1);
+  assert.deepEqual(Array.from(haz.hazards[0].drugs), ["ceftriaxone", "ceftazidime", "cefepime"]);
+  assert.ok(haz.hazards[0].body.indexOf("Ceftriaxone, Ceftazidime and Cefepime") !== -1, "body names all 3 beta-lactams");
+  assert.ok(!/^(?:Do not combine|Don't combine|Kidney alarm):\s*(?:Do not combine|Don't combine|Kidney alarm)/i.test(haz.hazards[0].text), "no doubled prefix in engine hazard text");
+
+  U._state.introOpen = false;
+  U._state.cart = fourCart.slice();
+  U._state.screen = "battle";
+  U._state.view = "battle";
+  U._state.hazardsExpanded = false;
+  U._state.undoBanner = null;
+
+  const htmlBattle = U.render({});
+  assert.ok(!/(?:Do not combine|Don't combine|Kidney alarm|Safety warning|Safety note):\s*(?:Do not combine|Don't combine|Kidney alarm)/i.test(htmlBattle), "no doubled prefix in battle banner");
+  assert.equal((htmlBattle.match(/bc-banner-danger/g) || []).length, 1, "exactly 1 red danger banner for 3 beta-lactams");
+  assert.equal((htmlBattle.match(/class="bc-cart-row"/g) || []).length, 4, "4 tidy full-width cart rows");
+  assert.ok(htmlBattle.indexOf("bc-view-toggle") !== -1 && htmlBattle.indexOf("Table view") !== -1, "single view toggle shows Table view");
+  assert.equal(htmlBattle.indexOf('role="group" aria-label="Result view"'), -1, "old two-button segment removed");
+  assert.ok(htmlBattle.indexOf("Remove extras") !== -1, "Remove extras action shown for hard_exclude");
+  assert.equal(htmlBattle.indexOf("\u2014"), -1, "no em-dash in 4-drug battle HTML");
+
+  const repHtml = U.buildBattleReportHtml({ site: "general", scope: "india", useLocal: false });
+  assert.ok(!/(?:Do not combine|Don't combine|Kidney alarm|Safety warning|Safety note):\s*(?:Do not combine|Don't combine|Kidney alarm)/i.test(repHtml), "no doubled prefix in battle report");
+  assert.equal((repHtml.match(/class="bcr-warn"/g) || []).length, 1, "1 grouped warning in battle report");
+
+  /* Remove extras removes Ceftazidime & Cefepime, leaves Ceftriaxone + Levofloxacin, and Undo restores */
+  const mockApi = { root: g.document.createElement("div"), render() {}, toast() {} };
+  const fakeBtn = { getAttribute: (k) => (k === "data-bc" ? "remove-hazard-extras" : k === "data-keep" ? "ceftriaxone" : k === "data-remove" ? "ceftazidime,cefepime" : null) };
+  U.click({ target: { closest: () => fakeBtn } }, mockApi);
+  assert.deepEqual(Array.from(U._state.cart), ["ceftriaxone", "levofloxacin"], "Remove extras keeps first beta-lactam + non-beta-lactam");
+  assert.ok(U._state.undoBanner && U._state.undoBanner.prevCart.length === 4, "Undo fallback stores previous 4-drug cart");
+  const undoBtn = { getAttribute: (k) => (k === "data-bc" ? "undo-extras" : null) };
+  U.click({ target: { closest: () => undoBtn } }, mockApi);
+  assert.deepEqual(Array.from(U._state.cart), fourCart, "Undo restores all 4 drugs");
+
+  /* > 2 distinct hazard rules cap at 2 visible + expand toggle */
+  U._state.cart = ["meropenem", "ertapenem", "ceftriaxone", "vancomycin"];
+  U._state.hazardsExpanded = false;
+  const htmlMany = U.render({});
+  assert.equal((htmlMany.match(/role="alert"/g) || []).length, 2, "max 2 hazard banners visible by default");
+  assert.ok(htmlMany.indexOf("+1 more warning") !== -1, "shows +1 more warning expand button");
 });
 
 if (fails > 0) {
