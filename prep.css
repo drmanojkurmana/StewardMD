@@ -1616,6 +1616,20 @@ body.dark .pn-root .pl-orb .pl-hl small, body.dark .pn-root .pl-orb .pl-hl svg {
 .pn-root .pn-qotd { padding: 16px 16px 14px; border-radius: var(--pn-r-lg); background: var(--pn-card); box-shadow: var(--pn-elev), inset 0 0 0 1px var(--pn-card-edge); }
 .pn-root .pn-qotd[hidden] { display: none; }
 .pn-root .pn-qotd.pn-qotd-wait { min-height: 300px; }
+/* ---- Never an empty box while loading (owner 2026-12-13): "take time to load but don't show empty screens; keep showing
+   the PrepNucleus logo (the one at the end of the intro)". The Question-of-the-day placeholder and every page-level
+   loading skeleton show the intro's logo, breathing slowly; no glow. Reduced motion: the logo stays still. ---- */
+.pn-root .pn-qotd.pn-qotd-wait { display: flex; align-items: center; justify-content: center; }
+.pn-root .pn-qotd.pn-qotd-wait::before { content: ""; width: 88px; height: 88px; background: url(/prepnucleus-logo.png) center / contain no-repeat;
+  animation: pn-logo-breathe 1800ms ease-in-out infinite; }
+.pn-root .pn-load::before { left: 50%; right: auto; top: 96px; width: 88px; height: 88px; margin-left: -44px; border-radius: 0; box-shadow: none;
+  background: url(/prepnucleus-logo.png) center / contain no-repeat; animation: pn-logo-breathe 1800ms ease-in-out infinite; }
+.pn-root .pn-body > .pn-load::before { height: 88px; border-radius: 0; box-shadow: none; }
+.pn-root .pn-load::after { content: none; }
+body.dark .pn-root .pn-qotd.pn-qotd-wait::before, body.dark .pn-root .pn-load::before { background: var(--pn-pri);
+  -webkit-mask: url(/prepnucleus-logo.png) center / contain no-repeat; mask: url(/prepnucleus-logo.png) center / contain no-repeat; }
+@keyframes pn-logo-breathe { 0%, 100% { opacity: .5; transform: scale(.95); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .pn-root .pn-qotd.pn-qotd-wait::before, .pn-root .pn-load::before { animation: none; opacity: 1; } }
 .pn-root .pn-qd-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; letter-spacing: -.005em; color: var(--pn-pri-ink); }
 body.dark .pn-root .pn-qd-h { color: var(--pn-c-amber); }
 .pn-root .pn-qd-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pn-c-amber); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pn-c-amber) 28%, transparent); }

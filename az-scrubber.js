@@ -139,6 +139,9 @@
     if (!touching) peekT = setTimeout(function () { if (!touching) hideNow(); }, PEEK_MS);
   }
   document.addEventListener("scroll", function () { if (avail) reveal(); }, true);
+  // A tap (Back, Close, a tab) can hide the list's screen by a class toggle, which the childList observer cannot see.
+  // Re-check right after it so the strip leaves with the screen (owner 2026-12-13: it hung over Home after Drugs Back).
+  document.addEventListener("click", function (e) { if (!avail) return; if (strip && !strip.contains(e.target)) hideNow(); [0, 200, 400].forEach(function (ms) { setTimeout(function () { if (avail) sync(); }, ms); }); }, true);
   function sync() {
     timer = 0;
     var ch = findChips(), show = !!(ch && overlayVisible(ch.row));
