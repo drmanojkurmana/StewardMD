@@ -360,6 +360,57 @@ test("T18 Reserve (colistin) never leads when a non-Reserve regimen covers all m
   army.candidates.forEach((c) => { if (c.maxAware >= 3) assert.notEqual(c.wise, true); });
 });
 
+/* T19: antibiotic-antibiotic interaction rules (senior clinician pass, 2026-12-13) */
+test("T19 interaction rules: QT, 50S antagonism, meningitis antagonism, kidney, line note", () => {
+  const ids = (h) => h.hazards.map((x) => x.ruleId);
+  const qt = E.hazards(["levofloxacin", "azithromycin"], ["atyp"]);
+  assert.ok(ids(qt).includes("ph_qt") && qt.highWarnings.length >= 1, "FQ + macrolide QT warning");
+  assert.ok(E.hazards(["azithromycin", "clindamycin"], ["strep"]).hardExcludes.some((x) => x.ruleId === "ph_50s_antag"), "macrolide + clindamycin never together");
+  E.rank([{ id: "nmen", must: true }], { site: "cns" });
+  assert.ok(E.hazards(["doxycycline", "ceftriaxone"], ["nmen"]).hardExcludes.some((x) => x.ruleId === "ph_cns_static_bl"), "static + beta-lactam blocked in meningitis");
+  E.rank([{ id: "strep", must: true }], { site: "general" });
+  assert.ok(!E.hazards(["doxycycline", "ceftriaxone"], ["strep"]).hazards.some((x) => x.ruleId === "ph_cns_static_bl"), "allowed outside meningitis");
+  assert.ok(E.hazards(["colistin", "vancomycin"], ["acineto"]).highWarnings.some((x) => x.ruleId === "ph_colistin_glyco"), "colistin + vancomycin kidney alarm");
+  const ag = E.hazards(["ampicillin", "gentamicin"], ["efaecalis"]);
+  assert.ok(ids(ag).includes("ph_bl_ag_line"), "separate lines note");
+  assert.equal(ag.highWarnings.length, 0, "line note is info only, no ranking penalty");
+  const t = ag.hazards.find((x) => x.ruleId === "ph_bl_ag_line");
+  assert.ok(/Ampicillin/.test(t.body) && !/\{drugs\}/.test(t.body), "drug names filled in");
+});
+
+/* T20: everyday antibiotics come first (owner 2026-12-13) */
+test("T20 everyday regimens rank before specialist / last-resort ones", () => {
+  const tg = ["ecoli", "kleb", "pseud", "mssa", "strep", "hflu", "atyp", "legio", "bfrag", "oralana"].map((id) => ({ id, must: true }));
+  const army = E.rank(tg, { site: "general", scope: "india", useLocal: false });
+  const firstSpecial = army.candidates.findIndex((c) => !c.everyday);
+  const lastEveryday = army.candidates.map((c) => c.everyday).lastIndexOf(true);
+  assert.ok(firstSpecial === -1 || lastEveryday < firstSpecial, "no specialist option above an everyday one");
+  const tige = army.candidates.findIndex((c) => c.drugIds.indexOf("tigecycline") !== -1);
+  const meroAzi = army.candidates.findIndex((c) => c.drugIds.slice().sort().join("+") === "azithromycin+meropenem");
+  if (tige !== -1 && meroAzi !== -1) assert.ok(meroAzi < tige, "meropenem + azithromycin above any tigecycline regimen");
+});
+
+/* T21: other-medicine checks exist for the key drugs */
+test("T21 MED_CLASH covers carbapenem-valproate, linezolid-SSRI, macrolide/FQ QT", () => {
+  const C = g.BC_SAFETY.MED_CLASH;
+  assert.ok(/valproate/i.test(C.meropenem) && /valproate/i.test(C.ertapenem));
+  assert.ok(/SSRI/.test(C.linezolid));
+  assert.ok(/QT/.test(C.azithromycin) && /QT/.test(C.levofloxacin));
+});
+
+/* T22: weakest local number decides below 80%; missing numbers never jump ahead of tested drugs */
+test("T22 local-resistance ranking: MSSA gets a beta-lactam, Klebsiella untested drug borrows its family", () => {
+  const ms = E.rank([{ id: "mssa", must: true }, { id: "strep", must: true }], { site: "general", scope: "india", useLocal: false });
+  assert.ok(!/Vancomycin/.test(ms.candidates[0].name), "MSSA + Strep must not lead with vancomycin, got " + ms.candidates[0].name);
+  const kl = E.rank([{ id: "kleb", must: true }], { site: "general", scope: "india", useLocal: false });
+  const iAs = kl.candidates.findIndex((c) => c.name === "Amp-Sulbactam");
+  const iMe = kl.candidates.findIndex((c) => c.name === "Meropenem");
+  if (iAs !== -1 && iMe !== -1) assert.ok(iMe < iAs, "meropenem (37%) above untested amp-sulbactam");
+  const ten = ["ecoli","kleb","pseud","mssa","strep","hflu","atyp","legio","bfrag","oralana"].map((id) => ({ id, must: true }));
+  const big = E.rank(ten, { site: "general", scope: "india", useLocal: false });
+  assert.ok(!/Amox-Clav \+ Ciprofloxacin/.test(big.candidates[0].name), "17% E. coli regimen must not lead");
+});
+
 /* T16: Determinism across 100 runs */
 test("T16 deterministic output and order across 100 runs", () => {
   const ctx = { site: "intra_abdominal", scope: "india", useLocal: false };
@@ -500,6 +551,54 @@ test("Clinical additions (rifampicin cap, OXA-48, MBL, colistin) & Art/UI smoke"
   assert.ok(htmlArmy.indexOf("Covers 3 of your 3 bugs") !== -1, "coverage medal shown");
   assert.ok(htmlArmy.indexOf("Strong drug, but save it for when the best first choice fails.") !== -1, "Royal Guard plain explanation shown");
   assert.equal(htmlArmy.indexOf("\u2014"), -1, "no em-dash in Army HTML");
+});
+
+/* Grouped hazards (3 beta-lactams -> 1 entry naming all 3), no doubled prefix, single view toggle, cart rows, Remove extras + Undo */
+test("Grouped hazards: 3 beta-lactams -> 1 entry naming all 3, no doubled prefix, battle UI & report clean", () => {
+  const fourCart = ["ceftriaxone", "levofloxacin", "ceftazidime", "cefepime"];
+  const haz = E.hazards(fourCart, []);
+  assert.equal(haz.hazards.length, 1, "3 beta-lactams grouped into 1 hazard entry");
+  assert.equal(haz.hardExcludes.length, 1);
+  assert.deepEqual(Array.from(haz.hazards[0].drugs), ["ceftriaxone", "ceftazidime", "cefepime"]);
+  assert.ok(haz.hazards[0].body.indexOf("Ceftriaxone, Ceftazidime and Cefepime") !== -1, "body names all 3 beta-lactams");
+  assert.ok(!/^(?:Do not combine|Don't combine|Kidney alarm):\s*(?:Do not combine|Don't combine|Kidney alarm)/i.test(haz.hazards[0].text), "no doubled prefix in engine hazard text");
+
+  U._state.introOpen = false;
+  U._state.cart = fourCart.slice();
+  U._state.screen = "battle";
+  U._state.view = "battle";
+  U._state.hazardsExpanded = false;
+  U._state.undoBanner = null;
+
+  const htmlBattle = U.render({});
+  assert.ok(!/(?:Do not combine|Don't combine|Kidney alarm|Safety warning|Safety note):\s*(?:Do not combine|Don't combine|Kidney alarm)/i.test(htmlBattle), "no doubled prefix in battle banner");
+  assert.equal((htmlBattle.match(/bc-banner-danger/g) || []).length, 1, "exactly 1 red danger banner for 3 beta-lactams");
+  assert.equal((htmlBattle.match(/class="bc-cart-row"/g) || []).length, 4, "4 tidy full-width cart rows");
+  assert.ok(htmlBattle.indexOf("bc-view-toggle") !== -1 && htmlBattle.indexOf("Table view") !== -1, "single view toggle shows Table view");
+  assert.equal(htmlBattle.indexOf('role="group" aria-label="Result view"'), -1, "old two-button segment removed");
+  assert.ok(htmlBattle.indexOf("Remove extras") !== -1, "Remove extras action shown for hard_exclude");
+  assert.equal(htmlBattle.indexOf("\u2014"), -1, "no em-dash in 4-drug battle HTML");
+
+  const repHtml = U.buildBattleReportHtml({ site: "general", scope: "india", useLocal: false });
+  assert.ok(!/(?:Do not combine|Don't combine|Kidney alarm|Safety warning|Safety note):\s*(?:Do not combine|Don't combine|Kidney alarm)/i.test(repHtml), "no doubled prefix in battle report");
+  assert.equal((repHtml.match(/class="bcr-warn"/g) || []).length, 1, "1 grouped warning in battle report");
+
+  /* Remove extras removes Ceftazidime & Cefepime, leaves Ceftriaxone + Levofloxacin, and Undo restores */
+  const mockApi = { root: g.document.createElement("div"), render() {}, toast() {} };
+  const fakeBtn = { getAttribute: (k) => (k === "data-bc" ? "remove-hazard-extras" : k === "data-keep" ? "ceftriaxone" : k === "data-remove" ? "ceftazidime,cefepime" : null) };
+  U.click({ target: { closest: () => fakeBtn } }, mockApi);
+  assert.deepEqual(Array.from(U._state.cart), ["ceftriaxone", "levofloxacin"], "Remove extras keeps first beta-lactam + non-beta-lactam");
+  assert.ok(U._state.undoBanner && U._state.undoBanner.prevCart.length === 4, "Undo fallback stores previous 4-drug cart");
+  const undoBtn = { getAttribute: (k) => (k === "data-bc" ? "undo-extras" : null) };
+  U.click({ target: { closest: () => undoBtn } }, mockApi);
+  assert.deepEqual(Array.from(U._state.cart), fourCart, "Undo restores all 4 drugs");
+
+  /* > 2 distinct hazard rules cap at 2 visible + expand toggle */
+  U._state.cart = ["meropenem", "ertapenem", "ceftriaxone", "vancomycin"];
+  U._state.hazardsExpanded = false;
+  const htmlMany = U.render({});
+  assert.equal((htmlMany.match(/role="alert"/g) || []).length, 2, "max 2 hazard banners visible by default");
+  assert.ok(htmlMany.indexOf("+1 more warning") !== -1, "shows +1 more warning expand button");
 });
 
 if (fails > 0) {
