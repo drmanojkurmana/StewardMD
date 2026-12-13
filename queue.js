@@ -617,7 +617,11 @@
       if (app) return { store: app, source: "shared", map: "stewardmd.opd.sharedmap" };
       return { store: null, source: "shared", needUnlock: true, map: "stewardmd.opd.sharedmap" };
     }
-    return { store: G.SMD_CLINIC, source: "local", map: "stewardmd.opd.localmap" };
+    var C = G.SMD_CLINIC;
+    if (C && C.needsUnlock && C.needsUnlock()) {
+      return { store: C, source: "local", needUnlock: true, map: "stewardmd.opd.localmap" };
+    }
+    return { store: C, source: "local", map: "stewardmd.opd.localmap" };
   }
   // A toggle row wired to a local action (data-q-act) instead of a server config key. onclick:return false
   // stops the native checkbox flip so the visual is driven purely by `on` on the next paint().
@@ -693,9 +697,10 @@
     C.syncNow().then(function (r) {
       var m = (r && r.ok) ? "Backed up to Google Drive."
         : (r && r.error === "no_password") ? "Set a backup password first."
+        : (r && r.error === "locked") ? "Unlock My Clinic to back up."
         : (r && r.error === "no_token") ? "Sign in to Google Drive first." : "Backup failed. Try again.";
       try { G.toast && G.toast(m); } catch (e) {}
-      if (r && (r.error === "no_password")) { try { localStorage.setItem("smd_personal_clinic", "1"); } catch (e) {} if (C.open) C.open(); }
+      if (r && (r.error === "no_password" || r.error === "locked")) { try { localStorage.setItem("smd_personal_clinic", "1"); } catch (e) {} if (C.open) C.open({ view: "backup" }); }
       loadBackupState();
     });
   }
@@ -975,7 +980,7 @@
     // Case-storage prefs are LOCAL (device) - work with no session and in demo, and never touch the server.
     if (cmd === "storagetoggle") { try { localStorage.setItem("smd_clinic_autosync", storeAutoSyncOn() ? "0" : "1"); } catch (e) {} paint(); return; }
     if (cmd === "storagesync") { storageSyncNow(); return; }
-    if (cmd === "storagesetup") { try { localStorage.setItem("smd_personal_clinic", "1"); } catch (e) {} if (G.SMD_CLINIC && G.SMD_CLINIC.open) G.SMD_CLINIC.open(); return; }
+    if (cmd === "storagesetup") { try { localStorage.setItem("smd_personal_clinic", "1"); } catch (e) {} if (G.SMD_CLINIC && G.SMD_CLINIC.open) G.SMD_CLINIC.open({ view: "backup" }); return; }
     if (cmd === "storagemode") { try { localStorage.setItem("smd_opd_storage_mode", arg === "shared" ? "shared" : "device"); if (arg === "shared") localStorage.setItem("smd_shared_clinic", "1"); } catch (e) {} if (arg === "shared" && !(G.SMD_SHARED && G.SMD_SHARED.app && G.SMD_SHARED.app()) && G.SMD_SHARED && G.SMD_SHARED.open) G.SMD_SHARED.open(); paint(); return; }
     if (cmd === "sharedsetup") { try { localStorage.setItem("smd_shared_clinic", "1"); } catch (e) {} if (G.SMD_SHARED && G.SMD_SHARED.open) G.SMD_SHARED.open(); return; }
     if (cmd === "sharedsync") { var _sa = (G.SMD_SHARED && G.SMD_SHARED.app && G.SMD_SHARED.app()); if (_sa && _sa.syncNow) { try { G.toast && G.toast("Syncing…"); } catch (e) {} Promise.resolve(_sa.syncNow()).then(function () { paint(); }); } return; }
@@ -1113,7 +1118,29 @@
     }
     // Personal / shared clinic -> the on-device record. Never touches GHIS.
     var oc = opdClinic();
-    if (oc.needUnlock) { try { G.toast && G.toast("Unlock your Shared Clinic to save this case."); } catch (e) {} if (G.SMD_SHARED && G.SMD_SHARED.open) G.SMD_SHARED.open(); return; }
+    if (oc.needUnlock) {
+      if (oc.source === "shared") {
+        try { G.toast && G.toast("Unlock your Shared Clinic to save this case."); } catch (e) {}
+        if (G.SMD_SHARED && G.SMD_SHARED.open) G.SMD_SHARED.open();
+        return;
+      }
+      var cs = oc.store;
+      if (cs && cs.init) {
+        cs.init().then(function (ir) {
+          if (ir && ir.ok) { openTicketEmr(ticketId, tab); return; }
+          if (cs.open) {
+            try { G.toast && G.toast("Unlock My Clinic to open this record."); } catch (e) {}
+            cs.open({ afterUnlock: function () { openTicketEmr(ticketId, tab); }, closeOnUnlock: true });
+          }
+        });
+        return;
+      }
+      if (cs && cs.open) {
+        try { G.toast && G.toast("Unlock My Clinic to open this record."); } catch (e) {}
+        cs.open({ afterUnlock: function () { openTicketEmr(ticketId, tab); }, closeOnUnlock: true });
+        return;
+      }
+    }
     var store = oc.store;
     if (store && store.addPatient && store.localStore) {
       var pid = localClinicId(t, store, oc.map);
