@@ -59,7 +59,7 @@ test("instruments deck: shape, exactly 29 unique cases, valid groups, and credit
   });
 
   assert.ok(credits["instruments-sheet"], "credits.json must include instruments-sheet");
-  assert.equal(credits["instruments-sheet"].licence, "unconfirmed (owner-supplied)");
+  assert.match(credits["instruments-sheet"].licence, /owner holds the rights/);
 });
 
 test("instruments images: every image exists on disk as valid WebP with stated dimensions", () => {

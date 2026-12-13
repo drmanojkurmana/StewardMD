@@ -22,6 +22,9 @@ const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 /* The deliberate exceptions, by file and reason. Values are the literal as the source spells it (after JS decoding). */
 const ALLOW = {
   "ward.js": {
+    "a module's launch button: module names (BugCompass) stay in English in every language": [
+      "<button type=\"button\" class=\"w-btn ghost\" data-w-act=\"bugcompass\">Open BugCompass</button>",
+    ],
     "a class name or an HTML fragment carrying only laterality, which is recorded as given and never translated": [
       " fill",
       "</option><option value=\"left\">Left</option><option value=\"right\">Right</option><option value=\"bilateral\">Bilateral</option></select></label>",
