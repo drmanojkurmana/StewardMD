@@ -102,7 +102,7 @@ test("api.js remains valid ES5 in our added NPPA ceiling helper and index.html/s
   assert.match(idxHtml, /\/api\.js\?v=[^"']*-nppalist1/);
   assert.match(idxHtml, /\/api\.js\?v=[^"']*-brands2/);
   assert.match(swJs, /var CACHE = "[^"]*-nppalist1[-"]/); // contains, not ends with: later PRs append their own markers
-  assert.match(swJs, /var CACHE = "[^"]*-brands2[^"]*";/);
+  assert.match(swJs, /var CACHE = "[^"]*-brands2[-"]/); // contains, not ends with
   assert.ok(!/\.db-tier\b/.test(appCss), "appearance.css must not override .db-tier filter chip background");
   assert.ok(!/\.db-brand\b/.test(appCss), "appearance.css must not apply heavy glass shadows to .db-brand rows");
 });
