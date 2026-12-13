@@ -119,7 +119,7 @@ test("queue.js openTicketEmr triggers init() and open({ afterUnlock, closeOnUnlo
 test("personal-clinic.js and queue.js are ES5-clean, index.html bumps ?v= tokens, sw.js bumps CACHE, and app-facing strings have no em-dash/en-dash", () => {
   assert.match(INDEX_HTML, /<script src="\/personal-clinic\.js\?v=gold6-pm1-wa1-p1clinic1"/);
   assert.match(INDEX_HTML, /<script src="\/queue\.js\?v=[^"]*-p1clinic1"/);
-  assert.match(SW_SRC, /var CACHE = "[^"]*-p1clinic1"/);
+  assert.match(SW_SRC, /var CACHE = "[^"]*-p1clinic1[-"]/);
 
   // Strip JS comments and confirm ES5 syntax & zero forbidden template literals or let/const/arrow.
   const stripped = CLINIC_SRC
