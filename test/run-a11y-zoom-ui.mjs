@@ -1,4 +1,4 @@
-/* Accessibility audit P1 (08-platform): pinch-zoom allowed, 44px targets, labelled switches.
+/* Accessibility audit P1 (08-platform): zoom LOCKED (owner rule 2026-12-13), 44px targets, labelled switches.
  * Headless scan at 390px: Home, Sidebar, Settings, Display & Accessibility sheet, and one module (Documents).
  * Reports counts of sub-44px visible targets and unlabelled controls.
  * USAGE: node test/run-a11y-zoom-ui.mjs          (report mode: prints counts, fails only on viewport/gesture/switch semantics)
@@ -126,14 +126,14 @@ try {
   if (!(await until(`typeof window.SMD_openDisplay==="function" && typeof window.SMD_openSettings==="function" && !!document.querySelector("#rnavToolsGrid .rnav-tile")`, 30000))) throw new Error("app/home not loaded");
   await sleep(600);
 
-  // (a) viewport meta allows pinch zoom but keeps device width + cover
+  // (a) viewport meta LOCKS zoom (owner rule 2026-12-13) and keeps device width + cover
   const vp = await ev(`var m=document.querySelector('meta[name="viewport"]'); return m ? m.getAttribute("content") : "";`);
   console.log("viewport:", vp);
   ok(/width=device-width/.test(vp) && /viewport-fit=cover/.test(vp), "viewport keeps width=device-width and viewport-fit=cover");
-  ok(!/user-scalable/.test(vp) && !/maximum-scale/.test(vp), "viewport has no user-scalable / maximum-scale lock");
-  // (b) iOS gesture events are not cancelled at document level
-  ok(await ev(`var e=new Event("gesturestart",{cancelable:true}); document.dispatchEvent(e); return !e.defaultPrevented;`) === true, "gesturestart is not preventDefaulted (pinch zoom allowed on iOS)");
-  ok(await ev(`var e=new Event("gesturechange",{cancelable:true}); document.dispatchEvent(e); return !e.defaultPrevented;`) === true, "gesturechange is not preventDefaulted");
+  ok(/user-scalable=no/.test(vp) && /maximum-scale=1/.test(vp), "viewport locks zoom (user-scalable=no, maximum-scale=1)");
+  // (b) iOS pinch gesture events are cancelled at document level
+  ok(await ev(`var e=new Event("gesturestart",{cancelable:true}); document.dispatchEvent(e); return e.defaultPrevented;`) === true, "gesturestart is preventDefaulted (iOS pinch blocked)");
+  ok(await ev(`var e=new Event("gesturechange",{cancelable:true}); document.dispatchEvent(e); return e.defaultPrevented;`) === true, "gesturechange is preventDefaulted");
 
   // (c) Home scan
   const home = report("Home", await runScan("document.body"));

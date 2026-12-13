@@ -15,7 +15,12 @@
      (script-src is intentionally not locked down here because the app uses inline handlers;
      full script-src/frame-ancestors/HSTS should be set as Cloudflare response headers.) -->
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<script>
+/* Owner rule 2026-12-13: the app never zooms (no pinch, no double-tap, no zoom on focusing an input).
+   iOS ignores user-scalable=no, so the pinch gesture is blocked here; maximum-scale=1.0 stops double-tap and focus zoom. */
+(function(){["gesturestart","gesturechange","gestureend"].forEach(function(ev){try{document.addEventListener(ev,function(e){e.preventDefault();},{passive:false});}catch(x){}});})();
+</script>
 <script src="/no-copy.js?v=1"></script>
 <!-- Fleet crash/error telemetry: registers global error + unhandledrejection handlers FIRST (before the
      app) so silent crashes are reported to /api/clientlog. Metadata only, never PHI. -->

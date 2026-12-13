@@ -76,13 +76,14 @@ and un-pushes the sheet after the animation. Overlays that are not the sheet (Ap
 Settings and Settings steps under them; a poll restores it when they close. Gotcha: rows inside the pushed sheet are forced to
 `opacity:1` because page-level fade-ins let Settings show through. Test: `test/run-settings-push-ui.mjs`.
 
-## Accessibility P1: zoom, 44px targets, switch names (2026-12-12, audit 08-platform)
+## Accessibility P1: 44px targets, switch names (2026-12-12, audit 08-platform); zoom stays locked
 
-Ships ON (owner-approved audit fix; no flag). `index.html` viewport no longer locks zoom
-(`maximum-scale` / `user-scalable` removed, `width=device-width, viewport-fit=cover` kept) and the
-document-level `gesturestart/gesturechange/gestureend` preventDefault guard is gone, so pinch zoom
-works everywhere. Canvas surfaces with their own gestures (Study notebook, ECG/KardiQ, 3D atlas)
-keep local `touch-action` handling and are unaffected.
+**Zoom is LOCKED (owner rule 2026-12-13, PR "no-zoom").** The 2026-12-12 change that unlocked pinch zoom made iOS zoom the
+whole app when a search box was focused, and the zoom stayed after closing it (seen in Drugs). The owner ruled that the app must
+never zoom or scroll sideways anywhere. `index.html` keeps `maximum-scale=1.0, user-scalable=no` (stops double-tap and input-focus
+zoom) and the document-level `gesturestart/gesturechange/gestureend` preventDefault guard (iOS ignores user-scalable=no).
+`test/a11y-zoom.test.mjs` and `test/run-a11y-zoom-ui.mjs` now FAIL if either lock is removed. Never unlock zoom for an audit.
+Canvas surfaces with their own gestures (Study notebook, ECG/KardiQ, 3D atlas) keep local `touch-action` handling.
 
 Hit areas: shared sub-44px controls keep their visual size and gain an invisible `::before` hit area
 in `redesign-system.css` (the 2026-10-12 pattern): header icon buttons (`#themeToggle`,
