@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  var SAFETY_LINE = "Check allergies, pregnancy and local protocol before giving. Doses from the StewardMD monograph.";
+  var SAFETY_LINE = "Check allergies, pregnancy and local protocol before giving. Standard adult doses from BNF and IDSA, with kidney and liver rules applied.";
 
   /* Single canonical map covering every BugCompass drug id (verified for all 30 EVERYDAY drugs).
    * doseCalc: exact drug name in data/dose-rules.json.gz (null means show monograph text + Check dose).
@@ -660,6 +660,85 @@
   /* Pure resolver: combines SMD_DOSECALC.engine.compute + renal/hepatic/dialysis + PO alternative.
    * Works both in browser (via window.SMD_DOSECALC) and in Node tests when engine/rulesData are supplied.
    */
+
+  /* Standard adult hospital regimens, serious infection, normal kidneys (owner 2026-12-13: book doses,
+     each labelled; kidney steps from the same books; clinical sign-off owed). Used before the monograph
+     row picker, which chose STI / single-dose / oral-era rows for several drugs.
+     mg = fixed dose; kg = mg per kg (max = cap per dose); h = hours between doses; r = kidney steps,
+     checked top-down, each [CrCl below, {f: dose factor, h: new interval, lv: dose by levels, av: avoid}, text]. */
+  var BOOK = {
+    penicillin: { mg: 2400, text: "2.4 g (4 million units)", rt: "IV", h: 4, src: "BNF", r: [[50, { f: 0.75 }, "CrCl 10-50: give 75% of each dose"], [10, { f: 0.5 }, "CrCl below 10: give half of each dose"]] },
+    ampicillin: { mg: 2000, rt: "IV", h: 6, src: "BNF / IDSA", note: "Meningitis or endocarditis: every 4 hours.", r: [[50, { h: 8 }, "CrCl 10-50: every 8 hours"], [10, { h: 12 }, "CrCl below 10: every 12 hours"]] },
+    cloxacillin: { mg: 2000, rt: "IV", h: 6, src: "BNF (flucloxacillin)", note: "Endocarditis: every 4 hours." },
+    amoxiclav: { mg: 1200, text: "1.2 g", rt: "IV", h: 8, src: "BNF", po: "PO step-down: 625 mg every 8 hours", r: [[30, { f: 0.5, h: 12 }, "CrCl 10-30: 1.2 g first dose, then 600 mg every 12 hours"], [10, { f: 0.5, h: 24 }, "CrCl below 10: 1.2 g first dose, then 600 mg every 24 hours"]], hep: "Can cause cholestatic jaundice: check liver tests, avoid if it happened before." },
+    ampsulbactam: { mg: 3000, rt: "IV", h: 6, src: "Sanford / IDSA", r: [[30, { h: 12 }, "CrCl 15-29: every 12 hours"], [15, { h: 24 }, "CrCl 5-14: every 24 hours"]] },
+    piptazo: { mg: 4500, text: "4.5 g", rt: "IV", h: 6, src: "IDSA / Sanford", note: "Extended infusion over 4 hours if your unit uses it.", r: [[40, { f: 0.75 }, "CrCl 20-40: 3.375 g every 6 hours"], [20, { f: 0.5 }, "CrCl below 20: 2.25 g every 6 hours"]] },
+    cefoperazone_sulbactam: { mg: 2000, text: "2 g (1 g + 1 g)", rt: "IV", h: 12, src: "Product label (India)", r: [[15, { f: 0.5 }, "CrCl below 15: 1 g every 12 hours (sulbactam max 1 g a day)"]], hep: "Liver disease or bile blockage: do not exceed 4 g a day." },
+    cefazolin: { mg: 2000, rt: "IV", h: 8, src: "IDSA / Sanford", r: [[35, { f: 0.5, h: 12 }, "CrCl 11-34: 1 g every 12 hours"], [11, { f: 0.5, h: 24 }, "CrCl 10 or below: 1 g every 24 hours"]] },
+    cefuroxime: { mg: 1500, rt: "IV", h: 8, src: "BNF", r: [[20, { h: 12 }, "CrCl 10-20: every 12 hours"], [10, { h: 24 }, "CrCl below 10: every 24 hours"]] },
+    ceftriaxone: { mg: 2000, rt: "IV", h: 24, src: "BNF / IDSA", note: "Meningitis: 2 g every 12 hours. Mild infection: 1 g daily.", hep: "Liver AND kidney failure together: maximum 2 g a day." },
+    cefixime: { mg: 200, rt: "PO", h: 12, src: "BNF", r: [[20, { h: 24 }, "CrCl below 20: 200 mg once daily"]] },
+    ceftazidime: { mg: 2000, rt: "IV", h: 8, src: "Sanford / IDSA", r: [[50, { f: 0.5, h: 12 }, "CrCl 31-50: 1 g every 12 hours"], [31, { f: 0.5, h: 24 }, "CrCl 16-30: 1 g every 24 hours"], [16, { f: 0.25, h: 24 }, "CrCl 6-15: 500 mg every 24 hours"]] },
+    cefepime: { mg: 2000, rt: "IV", h: 8, src: "Product label / IDSA", r: [[60, { h: 12 }, "CrCl 30-60: 2 g every 12 hours"], [30, { h: 24 }, "CrCl 11-29: 2 g every 24 hours"], [11, { f: 0.5, h: 24 }, "CrCl 10 or below: 1 g every 24 hours"]] },
+    ertapenem: { mg: 1000, rt: "IV", h: 24, src: "BNF", r: [[31, { f: 0.5 }, "CrCl 30 or below: 500 mg every 24 hours"]] },
+    meropenem: { mg: 1000, rt: "IV", h: 8, src: "BNF / IDSA", note: "Meningitis: 2 g every 8 hours.", r: [[51, { h: 12 }, "CrCl 26-50: 1 g every 12 hours"], [26, { f: 0.5, h: 12 }, "CrCl 10-25: 500 mg every 12 hours"], [10, { f: 0.5, h: 24 }, "CrCl below 10: 500 mg every 24 hours"]] },
+    ciprofloxacin: { mg: 400, rt: "IV", h: 12, src: "BNF / IDSA", po: "PO: 500-750 mg every 12 hours", note: "Pseudomonas: 400 mg every 8 hours.", r: [[30, { h: 24 }, "CrCl below 30: 400 mg every 24 hours"]] },
+    levofloxacin: { mg: 750, rt: "IV", h: 24, src: "IDSA / Sanford", po: "Same dose by mouth", r: [[50, { h: 48 }, "CrCl 20-49: 750 mg every 48 hours"], [20, { f: 0.67, h: 48 }, "CrCl 10-19: 750 mg first, then 500 mg every 48 hours"]] },
+    moxifloxacin: { mg: 400, rt: "IV", h: 24, src: "BNF", po: "Same dose by mouth" },
+    gentamicin: { kg: 5, max: 600, rt: "IV", h: 24, src: "BNF (once daily)", note: "Check a level after the first dose; ideal body weight if obese.", r: [[60, { lv: 1 }, "CrCl below 60: give 5 mg/kg once, then redose only by levels (often every 36 to 48 hours)"]] },
+    amikacin: { kg: 15, max: 1500, rt: "IV", h: 24, src: "BNF / Sanford (once daily)", note: "Check levels; ideal body weight if obese.", r: [[60, { lv: 1 }, "CrCl below 60: give 15 mg/kg once, then redose only by levels"]] },
+    vancomycin: { kg: 15, max: 2000, rt: "IV", h: 12, src: "IDSA / ASHP", note: "Severe infection: 25 mg/kg loading dose first. Target AUC 400-600 (trough 15-20).", r: [[50, { lv: 1 }, "CrCl below 50: give 15-20 mg/kg once, then redose only by trough or AUC levels"]] },
+    teicoplanin: { kg: 6, max: 800, rt: "IV", h: 24, extra: 2, src: "BNF", note: "Start with 3 loading doses every 12 hours. Severe infection: 12 mg/kg.", r: [[80, { h: 48 }, "From day 4, CrCl 30-80: every 48 hours"], [30, { h: 72 }, "From day 4, CrCl below 30: every 72 hours"]] },
+    linezolid: { mg: 600, rt: "IV", h: 12, src: "BNF", po: "Same dose by mouth" },
+    clindamycin: { mg: 600, rt: "IV", h: 8, src: "BNF / IDSA", po: "PO: 300-450 mg every 6 hours", hep: "Severe liver disease: watch liver tests; consider longer gaps between doses." },
+    azithromycin: { mg: 500, rt: "IV", h: 24, src: "IDSA (CAP)", po: "Same dose by mouth", hep: "Avoid in severe liver disease." },
+    doxycycline: { mg: 100, rt: "PO", h: 12, src: "BNF", note: "200 mg on day 1." },
+    cotrimoxazole: { mg: 960, text: "960 mg (1 double-strength tablet)", rt: "PO", h: 12, src: "BNF", r: [[30, { f: 0.5 }, "CrCl 15-30: half the dose"], [15, { av: 1 }, "CrCl below 15: avoid unless levels can be checked"]], hep: "Avoid in severe liver disease." },
+    nitrofurantoin: { mg: 100, rt: "PO", h: 12, src: "BNF (cystitis, modified-release)", r: [[45, { av: 1 }, "eGFR below 45: avoid (it stops working in the urine)"]] },
+    fosfomycin: { mg: 3000, rt: "PO", h: 0, single: 1, src: "BNF (uncomplicated cystitis)", r: [[10, { av: 1 }, "CrCl below 10: avoid"]] },
+    metronidazole: { mg: 500, rt: "IV", h: 8, src: "BNF", po: "Same dose by mouth", hep: "Child-Pugh C: give half the dose." }
+  };
+
+  function bookResolve(drugId, b, meta, cfg, p, days, crclVal) {
+    var w = parseFloat(p.weight);
+    var unit = b.kg ? Math.min(b.max || 1e9, Math.round((b.kg * (isFinite(w) && w > 0 ? w : 60)) / 50) * 50) : b.mg;
+    var h = b.h, f = 1, adj = "", sev = "", lv = false, av = false;
+    if (p.dialysis && p.dialysis !== "none") {
+      sev = "warn"; lv = !!b.r;
+      adj = p.dialysis + ": check the dialysis dose with pharmacy; give after the session where the drug is removed.";
+    } else if (b.r && crclVal != null) {
+      for (var i = 0; i < b.r.length; i++) if (crclVal < b.r[i][0]) { var st = b.r[i]; f = st[1].f || 1; h = st[1].h || h; lv = !!st[1].lv; av = !!st[1].av; adj = "Kidney dose (CrCl " + crclVal + " mL/min): " + st[2]; }
+      if (adj) sev = av ? "bad" : "warn";
+    }
+    var hep = "";
+    if (p.childPugh) hep = "Liver (Child-Pugh " + p.childPugh + "): " + (b.hep || "no routine dose change in the books; watch liver tests.");
+    if (hep && b.hep) sev = sev || "warn";
+    var mg = Math.round(unit * f);
+    var amt = (f === 1 && b.text) ? b.text : (mg >= 1000 ? parseFloat((mg / 1000).toFixed(3)) + " g" : formatMgConcise(mg));
+    var single = !!b.single;
+    var useDays = single ? 1 : days;
+    var freqLabel = single ? "single dose" : ("every " + h + " hours");
+    var perDay = single ? 1 : 24 / h;
+    var doses = single ? 1 : Math.max(1, Math.round(perDay * useDays)) + (b.extra || 0);
+    var name = meta.short || drugId;
+    var line = name + " " + amt + " " + b.rt + " " + freqLabel + (single ? "" : " for " + useDays + (useDays === 1 ? " day" : " days"));
+    var unitDose = mg;
+    if (av) { line = name + ": avoid at this kidney function"; unitDose = null; }
+    else if (lv) { line = name + " " + b.rt + ": use the kidney-adjusted dose below, not the usual " + amt + " " + freqLabel; unitDose = null; }
+    return {
+      drugId: drugId, name: name, agent: meta.agent || name,
+      status: av ? "avoid" : (unitDose != null ? "ok" : "check"),
+      checkDose: unitDose == null, avoid: av,
+      doseSummary: line, doseAmountText: amt, route: b.rt, freqLabel: freqLabel, singleDose: single,
+      perDay: perDay, days: useDays, totalDoses: doses, unitDoseMg: unitDose,
+      totalMg: unitDose != null ? unitDose * doses : null,
+      poAlt: b.po || "", countedAt: (b.extra ? "Includes " + b.extra + " extra loading doses." : ""),
+      monographText: "Standard adult hospital dose (" + b.src + ")" + (b.kg ? ", " + b.kg + " mg/kg" + (b.max ? " up to " + formatMgConcise(b.max) : "") : "") + (b.note ? ". " + b.note : ""),
+      adjustmentText: adj, adjustmentSeverity: sev, hepaticText: hep, crcl: crclVal,
+      compQueries: cfg.compQueries || [name]
+    };
+  }
+
   function resolveDrugDose(drugId, patientInput, daysInput, deps) {
     var meta = (root.BC_SAFETY && root.BC_SAFETY.BY_ID && root.BC_SAFETY.BY_ID[drugId]) || { id: drugId, short: drugId, agent: drugId };
     var cfg = DRUG_MAP[drugId] || { doseCalc: null, abxSlug: drugId, defaultDays: 7, preferRoute: "IV", compQueries: [meta.short || drugId] };
@@ -681,6 +760,8 @@
 
     var renalFn = renalCrclCompute(p);
     var crclVal = renalFn ? renalFn.value : null;
+
+    if (BOOK[drugId]) return bookResolve(drugId, BOOK[drugId], meta, cfg, p, days, crclVal);
 
     var abxSlug = cfg.abxSlug || drugId;
     var extraRenal = null;
@@ -854,19 +935,25 @@
     var effUnitDoseMg = baseUnitDoseMg;
     var effDoseAmountText = doseAmountText;
     var factor = 1;
+    /* A kidney rule that changes the dose but cannot be turned into numbers (levels-only, dialysis,
+       avoid) must replace the usual-dose headline, never sit under it (vancomycin at CrCl 28). */
+    var renalChanged = false, renalQuant = false;
 
     if (p.dialysis && p.dialysis !== "none") {
+      renalChanged = true;
       adjSeverity = "warn";
       var diaAdvice = (res.renal && res.renal.advice) || (drugObj.ren && drugObj.ren.dia) || (res.renal && res.renal.note) || "Check renal/dialysis monograph dosing.";
       adjParts.push(p.dialysis + ": " + stripEmDash(diaAdvice));
     } else if (res.renal && res.renal.band) {
       var band = res.renal.band;
       adjSeverity = band.avoid ? "bad" : "warn";
+      renalChanged = true;
       if (band.avoid) {
         adjParts.push("Avoid in CrCl " + crclVal + " mL/min (" + band.src + "): " + stripEmDash(band.advice || ""));
       } else {
         if (band.factor && isFinite(band.factor) && band.factor > 0 && band.factor < 1) {
           factor = band.factor;
+          renalQuant = true;
           effUnitDoseMg = baseUnitDoseMg ? Math.round(baseUnitDoseMg * factor) : null;
           if (loMg != null) {
             var adjLo = loMg * factor;
@@ -877,14 +964,18 @@
         if (band.every && isFinite(band.every) && band.every > 0) {
           effPerDay = 24 / band.every;
           effFreqLabel = "every " + band.every + " hours";
+          renalQuant = true;
         }
         adjParts.push("Renal adjustment (CrCl " + crclVal + " mL/min, " + band.src + "): " + stripEmDash(band.advice || ""));
       }
     } else if (crclVal != null && crclVal < 60) {
       if (extraRenal && extraRenal.dose && !extraRenal.noChange) {
+        renalChanged = true;
         adjSeverity = "warn";
         adjParts.push("Renal adjustment (CrCl " + crclVal + " mL/min): " + stripEmDash(extraRenal.dose) + (extraRenal.note ? " - " + stripEmDash(extraRenal.note) : ""));
       } else if (res.renal && res.renal.text && !/no dosage adjustment usually needed/i.test(res.renal.text)) {
+        if (/\b(adjustment is required|reduce the dose|dose reduction|extend the interval|lower the dose|avoid|contraindicated|redose based on levels)/i.test(res.renal.text) &&
+            !/\bno (renal |dose |dosage )?(adjustment|change|reduction)|not (required|needed|necessary)/i.test(res.renal.text)) renalChanged = true;
         adjSeverity = "warn";
         adjParts.push("Renal caution (CrCl " + crclVal + " mL/min): " + stripEmDash(res.renal.text));
       }
@@ -921,10 +1012,18 @@
     var effDays = freq.singleDose ? 1 : days;
     var totalDoses = Math.max(1, Math.round(effPerDay * effDays));
     var totalMg = effUnitDoseMg != null ? Math.round(effUnitDoseMg * totalDoses) : null;
-    var durTxt = freq.singleDose ? "single dose" : ("for " + days + (days === 1 ? " day" : " days"));
+    var durTxt = freq.singleDose ? "" : ("for " + days + (days === 1 ? " day" : " days"));
     var fullLine = effDoseAmountText
-      ? ((meta.short || drugId) + " " + effDoseAmountText + " " + route + " " + effFreqLabel + " " + durTxt)
+      ? ((meta.short || drugId) + " " + effDoseAmountText + " " + route + " " + effFreqLabel + (durTxt ? " " + durTxt : ""))
       : ((meta.short || drugId) + " " + route + " " + stripEmDash(best.d) + " " + durTxt);
+    var countedAt = "";
+    if (renalChanged && !renalQuant) {
+      fullLine = (meta.short || drugId) + " " + route + ": use the kidney-adjusted dose below" +
+        (effDoseAmountText ? ", not the usual " + effDoseAmountText + " " + freq.label : "");
+      effUnitDoseMg = null; totalMg = null;
+    } else if (loMg != null && hiMg != null && hiMg !== loMg && effUnitDoseMg != null) {
+      countedAt = "Vials and cost counted at the top dose, " + formatMgConcise(effUnitDoseMg) + " per dose.";
+    }
 
     return {
       drugId: drugId,
@@ -944,6 +1043,7 @@
       unitDoseMg: effUnitDoseMg,
       totalMg: totalMg,
       poAlt: stripEmDash(poAlt),
+      countedAt: countedAt,
       monographText: monographBasisText,
       adjustmentText: adjParts.join(" | "),
       adjustmentSeverity: adjSeverity,
@@ -1529,7 +1629,8 @@
       return h;
     }
 
-    if (state.rulesFailed && !_rulesCache) {
+    /* Book-regimen drugs do not need the monograph rules; warn only when a cart drug does. */
+    if (state.rulesFailed && !_rulesCache && (state.drugIds || []).some(function (d) { return !BOOK[d]; })) {
       h += '<div class="bc-rx-haz">Could not load the StewardMD dosing rules. Check your connection or try reopening Start war.</div>';
     }
 
@@ -1566,7 +1667,8 @@
           '<span class="bc-rx-price-main"><b class="bc-rx-num-tick">' + esc(primaryCostTxt) + '</b><small>' + esc(secondaryTxt) + '</small></span>' +
           '<span class="bc-rx-price-chg">Brands</span></button>';
       } else {
-        priceHtml = '<div class="bc-rx-price-btn" style="cursor:default"><span class="bc-rx-price-main"><b style="color:var(--rx-mut)">Price unavailable</b><small>' + esc(ps.reason || "No priced matching pack in Drug Database") + '</small></span></div>';
+        var why = (ps.reason && ps.reason !== "Price unavailable") ? ps.reason : "No priced pack in the Drug Database yet";
+        priceHtml = '<div class="bc-rx-price-btn" style="cursor:default"><span class="bc-rx-price-main"><b style="color:var(--rx-mut)">Price unavailable</b><small>' + esc(why) + '</small></span></div>';
       }
 
       var pickerInline = "";
@@ -1585,6 +1687,7 @@
         '</div>' +
         '<div class="bc-rx-dose bc-rx-num-tick">' + esc(dr.doseSummary) + '</div>' +
         (dr.poAlt ? '<div class="bc-rx-po">' + esc(dr.poAlt) + '</div>' : '') +
+        (dr.countedAt ? '<div class="bc-rx-po">' + esc(dr.countedAt) + '</div>' : '') +
         (dr.checkDose ? '<div class="bc-rx-mono">' + esc(dr.monographText) + '</div>' : '') +
         (dr.adjustmentText ? '<div class="bc-rx-adj' + (dr.avoid ? " bad" : "") + '">' + esc(dr.adjustmentText) + '</div>' : '') +
         (dr.hepaticText ? '<div class="bc-rx-adj' + (dr.avoid ? " bad" : "") + '">' + esc(dr.hepaticText) + '</div>' : '') +

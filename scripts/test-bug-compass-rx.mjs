@@ -170,13 +170,12 @@ test("3. Canonical DRUG_MAP covers all 47 META drugs and all 30 EVERYDAY drugs",
     assert.ok(RX.DRUG_MAP[eid], "EVERYDAY drug covered in DRUG_MAP: " + eid);
     const r = RX.resolveDrugDose(eid, { age: 40, weight: 60, sex: "M", scr: "" }, 7);
     assert.ok(r.doseSummary && r.doseSummary.length > 0, "EVERYDAY drug resolves to dose or Check dose: " + eid);
-    if (RX.DRUG_MAP[eid].doseCalc === null) {
-      assert.equal(r.checkDose, true, eid + " without dose-calc rule uses Check dose");
-      assert.ok(r.monographText && r.monographText.length > 10, eid + " includes real monograph text");
-    } else if (eid === "penicillin") {
-      // Penicillin G IV monograph row uses million units (non-mg), so dose line displays monograph MU and checkDose stays true for safe pricing
-      assert.ok(/million units/i.test(r.doseSummary), "penicillin shows IV million units monograph dose: " + r.doseSummary);
-    } else {
+    /* Every everyday drug now has a labelled book adult regimen (owner 2026-12-13), so no Check dose. */
+    assert.ok(/Standard adult hospital dose \(/.test(r.monographText), eid + " labels its book source: " + r.monographText);
+    if (eid === "penicillin") {
+      assert.ok(/million units/i.test(r.doseSummary), "penicillin shows million units: " + r.doseSummary);
+    }
+    {
       assert.equal(r.checkDose, false, eid + " resolves numeric dose without Check dose fallback");
     }
   }
@@ -186,7 +185,7 @@ test("4. Ceftriaxone 60 kg 40 y normal kidneys -> 1-2 g IV every 24 hours from m
   const r7 = RX.resolveDrugDose("ceftriaxone", { age: 40, weight: 60, sex: "M", scr: "" }, 7);
   assert.equal(r7.checkDose, false);
   assert.equal(r7.route, "IV");
-  assert.ok(/1-2 g/.test(r7.doseSummary), "Ceftriaxone dose line uses monograph 1-2 g: " + r7.doseSummary);
+  assert.ok(/Ceftriaxone 2 g IV every 24 hours/.test(r7.doseSummary), "Ceftriaxone book adult dose 2 g daily: " + r7.doseSummary);
   assert.ok(/every 24 hours/.test(r7.doseSummary), "Ceftriaxone frequency is q24h / every 24 hours: " + r7.doseSummary);
   assert.equal(r7.perDay, 1);
   assert.equal(r7.totalDoses, 7);
@@ -229,8 +228,8 @@ test("5. Meropenem with creatinine 3 mg/dL (CrCl ~ 28 mL/min) -> renal-adjusted 
 test("6. Vancomycin per-kg scales cleanly with weight 60 kg -> 90 kg", () => {
   const v60 = RX.resolveDrugDose("vancomycin", { age: 40, weight: 60, sex: "M", scr: "" }, 7);
   const v90 = RX.resolveDrugDose("vancomycin", { age: 40, weight: 90, sex: "M", scr: "" }, 7);
-  assert.ok(/900\s*(?:mg)?-1(?:,?200\s*mg|\.2\s*g)/.test(v60.doseSummary), "Vancomycin 60kg = 900-1200 mg: " + v60.doseSummary);
-  assert.ok(/1(?:,?350\s*mg|\.35\s*g)-1(?:,?800\s*mg|\.8\s*g)/.test(v90.doseSummary), "Vancomycin 90kg = 1350-1800 mg: " + v90.doseSummary);
+  assert.ok(/Vancomycin 900 mg IV every 12 hours/.test(v60.doseSummary), "Vancomycin 60 kg = 15 mg/kg = 900 mg q12h: " + v60.doseSummary);
+  assert.ok(/Vancomycin 1\.35 g IV every 12 hours/.test(v90.doseSummary), "Vancomycin 90 kg = 1.35 g q12h: " + v90.doseSummary);
   assert.ok(v90.unitDoseMg > v60.unitDoseMg, "per-kg unitDoseMg scales strictly 60 -> 90");
 
   const vancoBrands = [
@@ -240,6 +239,24 @@ test("6. Vancomycin per-kg scales cleanly with weight 60 kg -> 90 kg", () => {
   const pv90 = RX.priceBrandsForDrug(v90, vancoBrands);
   assert.ok(pv90.cheapest.totalUnits > pv60.cheapest.totalUnits, "vials needed scale 60 kg -> 90 kg");
   assert.ok(pv90.cheapest.courseCost > pv60.cheapest.courseCost, "course cost scales 60 kg -> 90 kg");
+});
+
+test("6b. Vancomycin at CrCl ~28: kidney rule replaces the usual-dose headline; no vial count from the usual dose", () => {
+  const v = RX.resolveDrugDose("vancomycin", { age: 40, weight: 60, sex: "M", scr: "3" }, 7);
+  assert.ok(v.adjustmentText, "kidney adjustment present: " + v.adjustmentText);
+  assert.ok(/kidney-adjusted dose below/.test(v.doseSummary), "headline points to the kidney dose: " + v.doseSummary);
+  assert.ok(!/every 8-12 hours for 7 days/.test(v.doseSummary), "usual regimen is not the headline");
+  assert.equal(v.unitDoseMg, null, "no unit dose from the usual regimen");
+  const m = RX.resolveDrugDose("meropenem", { age: 40, weight: 60, sex: "M", scr: "3" }, 7);
+  assert.ok(/1 g IV every 12 hours/.test(m.doseSummary), "a quantified band still shows the adjusted numbers: " + m.doseSummary);
+  const norm = (d) => RX.resolveDrugDose(d, { age: 40, weight: 60, sex: "M", scr: "" }, 7).doseSummary;
+  assert.ok(/Pip-Taz 4\.5 g IV every 6 hours/.test(norm("piptazo")), "pip-taz book dose: " + norm("piptazo"));
+  assert.ok(/Ampicillin 2 g IV every 6 hours/.test(norm("ampicillin")), "ampicillin not the 3.5 g gonorrhoea row: " + norm("ampicillin"));
+  assert.ok(/Azithromycin 500 mg IV every 24 hours/.test(norm("azithromycin")), "azithromycin not the 1 g STI row: " + norm("azithromycin"));
+  assert.ok(/Metronidazole 500 mg IV every 8 hours/.test(norm("metronidazole")), "metronidazole 500 mg q8h: " + norm("metronidazole"));
+  const pt = RX.resolveDrugDose("piptazo", { age: 40, weight: 60, sex: "M", scr: "3" }, 7);
+  assert.ok(/3\.375 g IV every 6 hours/.test(pt.doseSummary), "pip-taz kidney step shows grams: " + pt.doseSummary);
+  assert.ok(RX.resolveDrugDose("nitrofurantoin", { age: 40, weight: 60, sex: "M", scr: "3" }, 5).avoid, "nitrofurantoin avoided at CrCl 28");
 });
 
 test("7. Missing price database returns Price unavailable without inventing values", () => {
