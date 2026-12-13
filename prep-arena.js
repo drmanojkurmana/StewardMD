@@ -265,7 +265,8 @@
     H = host;
     var planEx = (H.planProfileId && H.planProfileId()) || exam();
     if (!online() || !user() || soonFor(planEx) || soonFor(exam())) return;
-    if (!A.events || Date.now() - A.evAt > 60e3) loadEvents().then(function () { var box = root() && root().querySelector("#pnCompete"); if (box) box.innerHTML = homeHtml(H); paintDailyCard(); tick(); }, function () {
+    if (!A.events || Date.now() - A.evAt > 60e3) loadEvents().then(function () { A.evErr = false; var box = root() && root().querySelector("#pnCompete"); if (box) box.innerHTML = homeHtml(H); paintDailyCard(); tick(); }, function () {
+      A.evErr = true; paintDailyCard();
       var box = root() && root().querySelector("#pnCompete");
       if (box) box.innerHTML = '<div class="pn-group">' + H.row("a-retryhome", H.ico("off"), "Arena did not load", "Tap to try again") + "</div>";
     });
@@ -493,7 +494,7 @@
     };
     if (!online()) return shell("Needs a connection", "a-daily");
     if (!user()) return shell("Sign in to take tonight's Daily", "a-daily");
-    if (!A.events) return shell("Loading\u2026", "a-daily");
+    if (!A.events) return A.evErr ? shell("Did not load. Tap to try again", "a-retryhome") : shell("Loading\u2026", "a-daily");
     var d = dailyState(A.events, now);
     if (d.k === "result") return shell("Tonight's result is ready", "a-dres", d.ev.id, null, "res");
     if (d.k === "done") return shell(eventLine(d.ev, now), "a-dshare", d.ev.id, ' data-cd="' + esc(d.ev.id) + '"');
