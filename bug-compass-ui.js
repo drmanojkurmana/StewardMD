@@ -941,7 +941,7 @@
     var b = eng.battle(drugIds, targetSpec, ctx);
     var siteObj = safety.getSite(ctx.site);
 
-    var h = '<div class="bc-battle' + (embeddedPane ? " bc-pane-battle" : "") + '">';
+    var h = '<div class="bc-battle' + (embeddedPane ? " bc-pane-battle" : "") + (drugIds.length ? " bc-has-cart" : "") + '">';
 
     var viewBtnHtml = "";
     if (drugIds.length) {
@@ -3540,6 +3540,10 @@
     ".bc-titles-link{min-height:44px;padding:6px 0;border:0;background:none;color:var(--tl);font:600 13px var(--f);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px}",
     ".bc-titles-link svg{width:15px;height:15px}",
     ".bc-army-list{display:flex;flex-direction:column;gap:10px}",
+    /* iPad (owner 2026-12-13): use the width. Doors side by side, bug and army lists in two columns;
+       landscape splits the battle: cart + Start war pinned left, results scroll right. */
+    "@media (min-width:700px){.bc-door-grid{grid-template-columns:1fr 1fr}.bc-bug-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bc-army-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.bc-army-list .bc-wcard.hero{grid-column:1/-1}}",
+    "@media (min-width:960px){.bc-battle.bc-has-cart:not(.bc-pane-battle){display:grid;grid-template-columns:minmax(320px,380px) minmax(0,1fr);column-gap:20px;row-gap:0;grid-auto-flow:row dense;align-items:start}.bc-battle.bc-has-cart:not(.bc-pane-battle)>*{grid-column:2;margin-bottom:12px}.bc-battle.bc-has-cart:not(.bc-pane-battle)>.bc-subbar{grid-column:1/-1}.bc-battle.bc-has-cart:not(.bc-pane-battle)>.bc-warriors-strip{grid-column:1;grid-row:2/span 40;position:sticky;top:0}}",
     ".bc-wcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}",
     ".bc-wcard.wise{border-color:var(--green)}",
     ".bc-wcard.hero{padding:16px;border-width:2px}",

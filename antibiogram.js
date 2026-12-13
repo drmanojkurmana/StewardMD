@@ -1864,11 +1864,13 @@
       /* Owner 2026-12-13 (iPhone, larger text): the tab row stretched the whole screen wider than the phone,
          cutting the right edge. Tabs now scroll inside their own row; the screen is capped at the phone width.
          Reset is a round icon on the Back row (owner drawing). */
-      "html #abgOverlay.abg-pro.abg:not(#_):not(#_){max-width:100vw;overflow-x:hidden}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_){overflow-x:hidden}",
       "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;min-width:0;max-width:100%}",
       "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs::-webkit-scrollbar{display:none}",
       "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tab{flex:none}",
-      "@media (max-width:379px){html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs{gap:16px;padding:0 16px}}",
+      /* Owner 2026-12-13: tab text lines up with the content edges; on phones the row spans edge to edge. */
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs{padding:0 16px;gap:12px;justify-content:space-between}html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tab{padding-left:0;padding-right:0}",
+      "@media (min-width:700px){html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs{padding:0 15px;gap:32px;justify-content:flex-start}}",
       "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn{width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;justify-self:end;background:var(--track);color:var(--ink2)}",
       "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn svg{width:19px;height:19px}",
       "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn:active{opacity:.6}",
