@@ -3347,7 +3347,7 @@
     ".bc-cart-row + .bc-cart-row{border-top:1px solid var(--line)}",
     ".bc-cart-row-btn{flex:1;min-width:0;min-height:47px;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;color:var(--ink);text-align:left;cursor:pointer}",
     ".bc-cart-row-art{flex:none;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}",
-    ".bc-cart-row-name{font:600 14.5px/1.25 var(--f);color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".bc-cart-row-name{font:600 14.5px/1.25 var(--f);color:var(--ink);min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}",
     ".bc-cart-row-rm{flex:none;width:47px;height:47px;border:0;border-radius:10px;background:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms var(--bc-ease),transform 120ms var(--bc-ease)}",
     ".bc-cart-row-rm:active{background:var(--track);transform:scale(0.94)}",
     ".bc-cart-row-rm svg{width:14px;height:14px}",

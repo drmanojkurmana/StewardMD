@@ -1081,7 +1081,7 @@
           '<div class="abg-ttl">Antibiogram</div>' +
           '<div class="abg-subttl">' + (pro() ? "Expected spectrum of activity, for teaching. Tap a drug, organism or cell." : "Spectrum &amp; Susceptibility Guide") + '</div>' +
         '</div>' +
-        '<button class="abg-reset-btn" data-act="reset-all" title="Reset selections and filters">Reset</button>' +
+        '<button class="abg-reset-btn" data-act="reset-all" title="Reset selections and filters" aria-label="Reset selections and filters">' + ((pro() && abIco("refresh")) || "Reset") + '</button>' +
       '</div>' +
       '<div class="abg-tabs" role="tablist">' +
         '<button class="abg-tab on" data-tab="coverage" role="tab">' + (pro() && v2() ? "Spectrum" : "Antibiotic coverage") + '</button>' +
@@ -1861,6 +1861,17 @@
       ".abg-reset-btn:active{background:var(--tls);color:var(--tl)}",
       ".abg-tabs{display:flex;gap:4px;padding:5px;margin:8px 16px 6px;background:rgba(0,0,0,.05);border-radius:14px;position:relative;z-index:10}",
       "html #abgOverlay.abg-on-compass.abg:not(#_):not(#_) .abg-body{overflow-x:hidden;overscroll-behavior-x:none}",
+      /* Owner 2026-12-13 (iPhone, larger text): the tab row stretched the whole screen wider than the phone,
+         cutting the right edge. Tabs now scroll inside their own row; the screen is capped at the phone width.
+         Reset is a round icon on the Back row (owner drawing). */
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_){max-width:100vw;overflow-x:hidden}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;min-width:0;max-width:100%}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs::-webkit-scrollbar{display:none}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tab{flex:none}",
+      "@media (max-width:379px){html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-tabs{gap:16px;padding:0 16px}}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn{width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;justify-self:end;background:var(--track);color:var(--ink2)}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn svg{width:19px;height:19px}",
+      "html #abgOverlay.abg-pro.abg:not(#_):not(#_) .abg-reset-btn:active{opacity:.6}",
       "@media (orientation:landscape) and (max-height:560px){html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) .abg-top,html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) .abg-tabs{display:none}html #abgOverlay.abg-on-spectrum.abg:not(#_):not(#_) #abgBody{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}",
       "body.dark .abg-tabs{background:rgba(255,255,255,.07)}",
       ".abg-tab{flex:1;border:none;background:none;color:var(--mut);font:700 12.5px var(--f);padding:8px 10px;border-radius:10px;cursor:pointer;transition:all .18s cubic-bezier(.2,.8,.2,1);text-align:center}",
