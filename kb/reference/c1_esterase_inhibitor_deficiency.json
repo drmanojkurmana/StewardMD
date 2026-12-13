@@ -59,13 +59,14 @@
     "references": [
       "Clinical immunology reference texts",
       "International hereditary angio-oedema management guidelines",
-      "Allergy and clinical immunology reference texts"
+      "Allergy and clinical immunology reference texts",
+      "US Food and Drug Administration. Novel drug approvals for 2025: Ekterly (sebetralstat, 3 July 2025), Andembry (garadacimab, 16 June 2025), Dawnzera (donidalorsen, 21 August 2025)."
     ],
     "crossLinks": [],
     "management": [
-      "Treat acute bradykinin-mediated attacks with C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, or a kallikrein inhibitor such as ecallantide, and do not rely on antihistamines, corticosteroids or adrenaline",
+      "Treat acute bradykinin-mediated attacks with C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, a kallikrein inhibitor such as ecallantide, or the oral kallikrein inhibitor sebetralstat taken at attack onset from age 12 (approved July 2025), and do not rely on antihistamines, corticosteroids or adrenaline",
       "Manage laryngeal attacks as airway emergencies with immediate specific therapy and readiness to secure the airway by intubation or surgical means",
-      "Provide long-term prophylaxis for frequent or severe attacks with C1-inhibitor replacement, the anti-kallikrein antibody lanadelumab or oral berotralstat, using attenuated androgens or antifibrinolytics where these are unavailable",
+      "Provide long-term prophylaxis for frequent or severe attacks with C1-inhibitor replacement, the anti-kallikrein antibody lanadelumab, oral berotralstat, the monthly factor XIIa antibody garadacimab (June 2025) or the prekallikrein antisense drug donidalorsen every 4 or 8 weeks (August 2025), using attenuated androgens or antifibrinolytics where these are unavailable",
       "Give short-term prophylaxis with C1-inhibitor concentrate before dental, surgical or other high-risk procedures",
       "Advise avoidance of triggers, particularly ACE inhibitors and oestrogen-containing contraceptives, and manage infection and trauma as precipitants",
       "Train patients in self-administration, provide an emergency action plan and ensure on-demand therapy is carried at all times",
@@ -103,7 +104,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Treat acute bradykinin-mediated attacks with C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, or a kallikrein inhibitor such as ecallantide, and do not rely on antihistamines, corticosteroids"
+          "action": "Targeted management: Treat acute bradykinin-mediated attacks with C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, a kallikrein inhibitor such as ecallantide, or the oral kallikrein inhibitor sebetralstat taken at attack onset from age 12 (approved July 2025), and do not rely on antihistamines, corticosteroids"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -278,7 +279,7 @@
           "parameter": "Acute attacks",
           "cells": [
             {
-              "text": "C1-inhibitor concentrate, icatibant, or ecallantide"
+              "text": "C1-inhibitor concentrate, icatibant, ecallantide or oral sebetralstat"
             },
             {
               "text": "Antihistamines, corticosteroids and adrenaline are ineffective"
@@ -302,7 +303,7 @@
           "parameter": "Long-term prophylaxis",
           "cells": [
             {
-              "text": "C1-inhibitor replacement, lanadelumab or oral berotralstat; attenuated androgens or antifibrinolytics where unavailable"
+              "text": "C1-inhibitor replacement, lanadelumab, oral berotralstat, garadacimab or donidalorsen; attenuated androgens or antifibrinolytics where unavailable"
             },
             {
               "text": "Frequent or severe attacks"
