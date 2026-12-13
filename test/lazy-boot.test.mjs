@@ -50,8 +50,13 @@ function boot({ ls = {}, search = "", failSrc = null, onAppend = null } = {}) {
 
 const ATLAS_LIST = ["/atlas.js?v=atlas5-imm1", "/atlas3d.js?v=a3d20-body1"];
 
-test("default OFF (nothing set): SMD_LAZY_BOOT.on is false and block() writes identical defer tags", () => {
-  const { win, written, appended } = boot();
+test("default ON since owner 2026-12-13: nothing set turns lazy boot on", () => {
+  const { win } = boot();
+  assert.equal(win.SMD_LAZY_BOOT.on, true);
+});
+
+test("OFF (?lazyboot=0): SMD_LAZY_BOOT.on is false and block() writes identical defer tags", () => {
+  const { win, written, appended } = boot({ search: "?lazyboot=0" });
   assert.equal(win.SMD_LAZY_BOOT.on, false);
   assert.equal(win.SMD_LAZY_BOOT.enabled(), false);
   win.SMD_LAZY_BOOT.block("atlas", ATLAS_LIST);
