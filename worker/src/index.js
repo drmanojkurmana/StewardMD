@@ -37,7 +37,8 @@ import {
 
 const ALLOWED_ORIGINS = [
   "https://stewardmd.in", "https://www.stewardmd.in",
-  "capacitor://localhost", "ionic://localhost", "http://localhost",
+  // The native apps run at https://localhost (capacitor.config iosScheme/androidScheme "https").
+  "https://localhost", "capacitor://localhost", "ionic://localhost", "http://localhost",
 ];
 const DEV_ORIGIN_RE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const TTL = { search: 300, suggest: 600, comp: 600, drug: 86400, list: 86400 };

@@ -306,3 +306,13 @@ test("worker CACHE_VERSION is bumped past 10 and /health works", async () => {
   assert.equal(res.body.ok, true);
   assert.equal(res.body.dbReady, true);
 });
+
+test("CORS allows the native app origin https://localhost (iOS/Android WebView), else prices never load in the app", async () => {
+  const ctx = { waitUntil() {} };
+  for (const origin of ["https://localhost", "capacitor://localhost", "https://stewardmd.in"]) {
+    const res = await worker.fetch(new Request("https://api.stewardmd.in/composition?name=Meropenem", { method: "OPTIONS", headers: { Origin: origin } }), {}, ctx);
+    assert.equal(res.headers.get("Access-Control-Allow-Origin"), origin, origin);
+  }
+  const other = await worker.fetch(new Request("https://api.stewardmd.in/health", { method: "OPTIONS", headers: { Origin: "https://evil.example" } }), {}, ctx);
+  assert.equal(other.headers.get("Access-Control-Allow-Origin"), "https://stewardmd.in");
+});
