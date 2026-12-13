@@ -514,6 +514,56 @@
     return out;
   }
 
+  function joinDrugNames(names) {
+    if (!names || !names.length) return "";
+    if (names.length === 1) return names[0];
+    if (names.length === 2) return names[0] + " and " + names[1];
+    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+
+  function stripHazardPrefix(text) {
+    return String(text || "").replace(/^(?:Do not combine|Don't combine|Kidney alarm|Safety warning|Safety note)\s*:\s*/i, "");
+  }
+
+  function formatGroupedHazard(rule, drugNames) {
+    var namesList = joinDrugNames(drugNames);
+    var many = drugNames.length > 2;
+    var title, body;
+    if (rule.id === "ph_double_bl") {
+      title = "Don't combine these";
+      body = namesList + (many
+        ? " are all beta-lactams (the penicillin family). Extra ones kill nothing new and add side effects."
+        : " are both beta-lactams (the penicillin family). The second one kills nothing new and adds side effects.");
+    } else if (rule.id === "ph_same_class") {
+      title = "Don't combine same family";
+      body = namesList + (many
+        ? " are all from the same family and work the same way. Extra ones add side effects, not kills."
+        : " are from the same family and work the same way. Pick one.");
+    } else if (rule.id === "ph_double_anaer") {
+      title = "Don't double up on anaerobes";
+      body = namesList + (many
+        ? " all kill anaerobes (bugs that live without air). Extra ones add side effects, not kills."
+        : " both kill anaerobes (bugs that live without air). The second one adds side effects, not kills.");
+    } else if (rule.id === "ph_redundant_gpc") {
+      title = "Don't combine Gram-positive drugs";
+      body = namesList + " do the same job on Gram-positive bugs. Pick one.";
+    } else if (rule.id === "ph_vanc_piptazo") {
+      title = "Kidney alarm";
+      body = "Vancomycin plus Pip-Taz raises the risk of kidney injury. Cefepime or meropenem is a safer partner.";
+    } else if (rule.id === "ph_nephro_combo") {
+      title = "Kidney alarm";
+      body = namesList + " together can harm the kidneys. Combine only if there is no other choice.";
+    } else {
+      title = rule.severity === "hard_exclude" ? "Don't combine these" : "Safety caution";
+      body = stripHazardPrefix(rule.text);
+    }
+    return {
+      title: title,
+      body: body,
+      text: title + ": " + body
+    };
+  }
+
   function hazards(drugIds, targets) {
     var safety = S();
     var ids = uniqueDrugIds(drugIds);
@@ -521,9 +571,9 @@
     for (var ti = 0; ti < (targets || []).length; ti++) {
       tIds.push(typeof targets[ti] === "string" ? targets[ti] : targets[ti].id);
     }
-    var list = [];
-    var highWarnings = [];
-    var hardExcludes = [];
+    var groupsByRule = {};
+    var groupOrder = [];
+    var rawHighWarningCount = 0;
     for (var i = 0; i < ids.length; i++) {
       for (var j = i + 1; j < ids.length; j++) {
         var a = safety.getMeta(ids[i]);
@@ -532,25 +582,63 @@
         for (var h = 0; h < safety.PAIR_HAZARDS.length; h++) {
           var rule = safety.PAIR_HAZARDS[h];
           if (rule.match(a, b, tIds)) {
-            var item = {
-              pair: [a.id, b.id],
-              severity: rule.severity,
-              ruleId: rule.id,
-              type: rule.type,
-              text: rule.text
-            };
-            list.push(item);
-            if (rule.severity === "hard_exclude") hardExcludes.push(item);
-            else highWarnings.push(item);
+            if (rule.severity !== "hard_exclude") rawHighWarningCount++;
+            var grp = groupsByRule[rule.id];
+            if (!grp) {
+              grp = {
+                rule: rule,
+                pairs: [],
+                drugSet: {}
+              };
+              groupsByRule[rule.id] = grp;
+              groupOrder.push(rule.id);
+            }
+            grp.pairs.push([a.id, b.id]);
+            grp.drugSet[a.id] = 1;
+            grp.drugSet[b.id] = 1;
           }
         }
       }
     }
+
+    var list = [];
+    var highWarnings = [];
+    var hardExcludes = [];
+    for (var gi = 0; gi < groupOrder.length; gi++) {
+      var g = groupsByRule[groupOrder[gi]];
+      var drugs = [];
+      var drugNames = [];
+      for (var di = 0; di < ids.length; di++) {
+        if (g.drugSet[ids[di]]) {
+          drugs.push(ids[di]);
+          var dm = safety.getMeta(ids[di]);
+          drugNames.push(dm ? dm.short : ids[di]);
+        }
+      }
+      var copy = formatGroupedHazard(g.rule, drugNames);
+      var item = {
+        pair: g.pairs[0],
+        pairs: g.pairs,
+        drugs: drugs,
+        drugNames: drugNames,
+        severity: g.rule.severity,
+        ruleId: g.rule.id,
+        type: g.rule.type,
+        title: copy.title,
+        body: copy.body,
+        text: copy.text
+      };
+      list.push(item);
+      if (g.rule.severity === "hard_exclude") hardExcludes.push(item);
+      else highWarnings.push(item);
+    }
+
     var syns = matchingSynergies(ids, tIds);
     return {
       hazards: list,
       highWarnings: highWarnings,
       hardExcludes: hardExcludes,
+      rawHighWarningCount: rawHighWarningCount,
       synergies: syns
     };
   }
@@ -800,7 +888,7 @@
     var allExpected = 0, allVariable = 0;
     var minLocalPct = null;
     var minLocalTarget = null;
-    var anyHighWarning = haz.highWarnings.length;
+    var anyHighWarning = haz.rawHighWarningCount != null ? haz.rawHighWarningCount : haz.highWarnings.length;
     var nephroCount = 0;
     var maxAware = 1;
     var names = [];

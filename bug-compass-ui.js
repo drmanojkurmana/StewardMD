@@ -67,7 +67,9 @@
     sliders: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="6" cy="5" r="1.8" fill="currentColor"/><circle cx="10" cy="11" r="1.8" fill="currentColor"/></svg>',
     plus: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
     crown: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12.5l1.3-6.5 3.1 2.8L8 4l1.6 4.8L12.7 6 14 12.5z" fill="currentColor"/></svg>',
-    pdf: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5l3.5 3.5v7.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 2.5V6h3.5M5.5 9.5h5M5.5 11.8h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
+    pdf: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5l3.5 3.5v7.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 2.5V6h3.5M5.5 9.5h5M5.5 11.8h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    table: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.8" width="11.6" height="10.4" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.2 6.5h11.6M6.8 6.5v6.7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    battle: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l5 2v3.9c0 3.2-2.2 5.2-5 6.2-2.8-1-5-3-5-6.2V4.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.8 8l1.6 1.6 3-3.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
   /* ------------------------------------------------------------------ Persistent State --- */
@@ -105,6 +107,8 @@
     introOpen: lsGet(LS_INTRO, "0") !== "1",
     introSlide: 0,
     laneOpen: {},
+    hazardsExpanded: false,
+    undoBanner: null,
     animPending: false,
     animPlayedKey: null,
     armyAnimPending: false,
@@ -342,6 +346,22 @@
          .replace(/nephrotoxicity or pair-hazard penalty/g, "higher kidney or side-effect risk")
          .replace(/higher WHO AWaRe tier/g, "broader antibiotic tier (WHO AWaRe)");
     return s;
+  }
+
+  function hazardDisplayParts(hz) {
+    if (!hz) return { title: "Safety caution", body: "" };
+    if (hz.title && hz.body) {
+      return { title: hz.title, body: plainCopy(hz.body) };
+    }
+    var raw = plainCopy(hz.text || "");
+    var prefixRe = /^(?:Do not combine|Don't combine these|Don't combine same family|Don't double up on anaerobes|Don't combine Gram-positive drugs|Don't combine|Kidney alarm|Safety warning|Safety note|Safety caution)\s*:\s*/i;
+    while (prefixRe.test(raw)) {
+      raw = raw.replace(prefixRe, "");
+    }
+    var title = hz.severity === "hard_exclude"
+      ? "Don't combine these"
+      : (hz.type === "nephrotoxicity" || /kidney/i.test(hz.text || "")) ? "Kidney alarm" : "Safety caution";
+    return { title: title, body: raw };
   }
 
   function plainTaunt(item) {
@@ -909,27 +929,36 @@
 
     var h = '<div class="bc-battle' + (embeddedPane ? " bc-pane-battle" : "") + '">';
 
+    var viewBtnHtml = "";
+    if (drugIds.length) {
+      var nextView = state.view === "battle" ? "table" : "battle";
+      viewBtnHtml = '<button type="button" class="bc-view-toggle" data-bc="set-view" data-v="' + nextView + '" aria-label="Switch to ' + (nextView === "table" ? "table view" : "battle view") + '">' +
+        ICONS[nextView === "table" ? "table" : "battle"] +
+        '<span>' + (nextView === "table" ? "Table view" : "Battle view") + '</span>' +
+      '</button>';
+    }
+
     if (!embeddedPane) {
       var backAct = isPreview ? "back-army" : "back-armoury";
       var backLbl = isPreview ? "Back to Army" : "Back to Armoury";
       h += '<div class="bc-subbar">' +
         '<button type="button" class="bc-link-btn" data-bc="' + backAct + '">&lsaquo; ' + backLbl + '</button>' +
-        '<div class="bc-seg bc-seg-sm" role="group" aria-label="Result view">' +
-          '<button type="button" class="bc-seg-btn' + (state.view === "battle" ? " on" : "") + '" data-bc="set-view" data-v="battle" aria-pressed="' + (state.view === "battle") + '">Battle</button>' +
-          '<button type="button" class="bc-seg-btn' + (state.view === "table" ? " on" : "") + '" data-bc="set-view" data-v="table" aria-pressed="' + (state.view === "table") + '">Table</button>' +
-        '</div>' +
+        viewBtnHtml +
       '</div>';
     } else {
       h += '<div class="bc-subbar">' +
         '<span class="bc-pane-title">Live Battle</span>' +
-        '<div class="bc-seg bc-seg-sm" role="group" aria-label="Result view">' +
-          '<button type="button" class="bc-seg-btn' + (state.view === "battle" ? " on" : "") + '" data-bc="set-view" data-v="battle" aria-pressed="' + (state.view === "battle") + '">Battle</button>' +
-          '<button type="button" class="bc-seg-btn' + (state.view === "table" ? " on" : "") + '" data-bc="set-view" data-v="table" aria-pressed="' + (state.view === "table") + '">Table</button>' +
-        '</div>' +
+        viewBtnHtml +
       '</div>';
     }
 
     if (!drugIds.length) {
+      if (state.undoBanner) {
+        h += '<div class="bc-undo-toast" role="status" aria-live="polite">' +
+          '<span class="bc-undo-txt">' + esc(state.undoBanner.message) + '</span>' +
+          '<button type="button" class="bc-undo-btn" data-bc="undo-extras">Undo</button>' +
+        '</div>';
+      }
       h += '<div class="bc-empty">' +
         '<b>Pick a drug to test coverage</b>' +
         '<p>Tap any antibiotic in the Armoury to add it to your cart and watch which bugs it covers.</p>' +
@@ -938,39 +967,75 @@
       return h;
     }
 
-    /* Warriors strip + actions */
+    /* Tidy cart list inside card + compact action footer */
     h += '<div class="bc-warriors-strip">' +
-      '<div class="bc-warriors-list">';
+      '<ul class="bc-cart-rows" aria-label="Selected antibiotics">';
     for (var wi = 0; wi < drugIds.length; wi++) {
       var m = safety.getMeta(drugIds[wi]);
       if (!m) continue;
       var agent = safety.getAgent(m.id);
       var titled = plainDrugName(m.id);
-      h += '<div class="bc-wchip">' +
-        '<button type="button" class="bc-wchip-info" data-bc="open-drug" data-agent="' + esc(agent) + '">' +
-          art.warrior3d(m.id, null, { size: 32, decorative: true, noShadow: true }) +
-          '<span>' + esc(titled) + '</span>' +
+      h += '<li class="bc-cart-row">' +
+        '<button type="button" class="bc-cart-row-btn" data-bc="open-drug" data-agent="' + esc(agent) + '">' +
+          '<span class="bc-cart-row-art">' + art.warrior3d(m.id, null, { size: 40, decorative: true, noShadow: true }) + '</span>' +
+          '<span class="bc-cart-row-name">' + esc(titled) + '</span>' +
           awareBadgeHtml(m.id) +
         '</button>' +
-        (!isPreview ? '<button type="button" class="bc-wchip-rm" data-bc="remove-cart" data-drug="' + esc(m.id) + '" aria-label="Remove ' + esc(titled) + '">&times;</button>' : '') +
-      '</div>';
+        (!isPreview ? '<button type="button" class="bc-cart-row-rm" data-bc="remove-cart" data-drug="' + esc(m.id) + '" aria-label="Remove ' + esc(titled) + '">' + ICONS.close + '</button>' : '') +
+      '</li>';
     }
-    h += '</div>' +
-      '<div class="bc-battle-acts">' +
+    h += '</ul>' +
+      '<div class="bc-battle-acts' + (isPreview ? " is-preview" : "") + '">' +
         (isPreview ? '<button type="button" class="bc-btn-pri bc-btn-sm" data-bc="preview-add-cart">Add to cart</button>' : '') +
-        '<button type="button" class="bc-btn bc-btn-sm" data-bc="share-report">' + ICONS.share + ' Report</button>' +
-        (!isPreview ? '<button type="button" class="bc-btn bc-btn-sm" data-bc="clear-cart">Clear</button>' : '') +
+        '<button type="button" class="bc-btn bc-btn-sm bc-act-report" data-bc="share-report">' + ICONS.share + ' Report</button>' +
+        (!isPreview ? '<button type="button" class="bc-btn-ghost bc-btn-sm bc-act-clear" data-bc="clear-cart">Clear</button>' : '') +
       '</div>' +
     '</div>';
 
-    /* Pair hazards banner */
+    if (state.undoBanner) {
+      h += '<div class="bc-undo-toast" role="status" aria-live="polite">' +
+        '<span class="bc-undo-txt">' + esc(state.undoBanner.message) + '</span>' +
+        '<button type="button" class="bc-undo-btn" data-bc="undo-extras">Undo</button>' +
+      '</div>';
+    }
+
+    /* Grouped, calm hazard banners (hard_exclude red, caution/kidney amber; max 2 visible) */
     if (b.hazards.length) {
-      for (var hi = 0; hi < b.hazards.length; hi++) {
-        var hz = b.hazards[hi];
-        h += '<div class="bc-banner bc-banner-danger" role="alert">' +
+      var sortedHaz = b.hazards.slice().sort(function (a, c) {
+        var sa = a.severity === "hard_exclude" ? 0 : 1;
+        var sc = c.severity === "hard_exclude" ? 0 : 1;
+        return sa - sc;
+      });
+      var showAllHaz = !!state.hazardsExpanded || sortedHaz.length <= 2;
+      var visibleHaz = showAllHaz ? sortedHaz : sortedHaz.slice(0, 2);
+      var hiddenHazCount = sortedHaz.length - visibleHaz.length;
+
+      for (var hi = 0; hi < visibleHaz.length; hi++) {
+        var hz = visibleHaz[hi];
+        var hParts = hazardDisplayParts(hz);
+        var isHard = hz.severity === "hard_exclude";
+        var canRemExtras = isHard && !isPreview && hz.drugs && hz.drugs.length > 1;
+        var keepId = canRemExtras ? hz.drugs[0] : "";
+        var remIds = canRemExtras ? hz.drugs.slice(1) : [];
+        h += '<div class="bc-banner ' + (isHard ? "bc-banner-danger" : "bc-banner-warn") + '" role="alert">' +
           '<span class="bc-banner-ic">' + ICONS.warn + '</span>' +
-          '<div><b>' + (hz.severity === "hard_exclude" ? "Do not combine: " : "Safety warning: ") + '</b>' + esc(plainCopy(hz.text)) + '</div>' +
+          '<div class="bc-banner-content">' +
+            '<div class="bc-banner-title">' + esc(hParts.title) + '</div>' +
+            '<div class="bc-banner-body">' + esc(hParts.body) + '</div>' +
+            (canRemExtras
+              ? '<div class="bc-banner-acts">' +
+                  '<button type="button" class="bc-banner-act" data-bc="remove-hazard-extras" data-keep="' + esc(keepId) + '" data-remove="' + esc(remIds.join(",")) + '">Remove extras</button>' +
+                '</div>'
+              : '') +
+          '</div>' +
         '</div>';
+      }
+      if (sortedHaz.length > 2) {
+        h += '<button type="button" class="bc-banner-more" data-bc="toggle-hazards" aria-expanded="' + (state.hazardsExpanded ? "true" : "false") + '">' +
+          (state.hazardsExpanded
+            ? 'Show fewer warnings'
+            : '+' + hiddenHazCount + ' more warning' + (hiddenHazCount === 1 ? '' : 's')) +
+        '</button>';
       }
     }
 
@@ -978,7 +1043,10 @@
     if (siteObj && siteObj.highRisk) {
       h += '<div class="bc-banner bc-banner-warn">' +
         '<span class="bc-banner-ic">' + ICONS.info + '</span>' +
-        '<div><b>High-risk infection (' + esc(plainSiteLabel(siteObj)) + '):</b> check the full treatment guide and discuss with infectious diseases or microbiology.</div>' +
+        '<div class="bc-banner-content">' +
+          '<div class="bc-banner-title">High-risk infection (' + esc(plainSiteLabel(siteObj)) + ')</div>' +
+          '<div class="bc-banner-body">Check the full treatment guide and discuss with infectious diseases or microbiology.</div>' +
+        '</div>' +
       '</div>';
     }
 
@@ -987,7 +1055,10 @@
       for (var si = 0; si < b.synergies.length; si++) {
         h += '<div class="bc-banner bc-banner-syn">' +
           '<span class="bc-banner-ic">' + ICONS.check + '</span>' +
-          '<div><b>Stronger together (synergy):</b> ' + esc(plainCopy(b.synergies[si].reason)) + '</div>' +
+          '<div class="bc-banner-content">' +
+            '<div class="bc-banner-title">Stronger together (synergy)</div>' +
+            '<div class="bc-banner-body">' + esc(plainCopy(b.synergies[si].reason)) + '</div>' +
+          '</div>' +
         '</div>';
       }
     }
@@ -1016,13 +1087,15 @@
     var pctUnk = (b.counts.fog / total) * 100;
 
     var plainSentence = buildPlainBattleSummary(b, drugIds);
-    var heroSize = drugIds.length > 2 ? 78 : drugIds.length > 1 ? 94 : 120;
+    var shownDrugs = drugIds.slice(0, 4);
+    var heroSize = shownDrugs.length >= 4 ? 74 : shownDrugs.length === 3 ? 80 : shownDrugs.length === 2 ? 88 : 96;
+    var warCls = "bc-arena-warriors" + (shownDrugs.length > 2 ? " overlap" : (shownDrugs.length > 1 ? " pair" : ""));
 
     var h = '<div class="' + arenaCls + '" data-bc="skip-anim" data-anim-key="' + esc(animKey) + '">' +
       '<div class="bc-hero-card">' +
         '<div class="bc-hero-top">' +
-          '<div class="bc-arena-warriors' + (drugIds.length > 1 ? " multi" : "") + '">' +
-            drugIds.map(function (id, idx) {
+          '<div class="' + warCls + '">' +
+            shownDrugs.map(function (id, idx) {
               return '<span class="bc-arena-w" style="--stagger:' + (idx * 70) + 'ms">' + art.warrior3d(id, null, { size: heroSize, decorative: true, breathe: !shouldAnim }) + '</span>';
             }).join("") +
           '</div>' +
@@ -1056,7 +1129,10 @@
     if (b.counts.survivors === 0 && b.counts.wounded === 0 && b.counts.shielded === 0 && b.counts.fog === 0) {
       h += '<div class="bc-banner bc-banner-ok">' +
         '<span class="bc-banner-ic">' + ICONS.check + '</span>' +
-        '<div><b>All selected bugs covered</b> for ' + esc(plainSiteLabel(safety.getSite(b.site))) + ' (' + b.counts.defeated + ' of ' + b.counts.total + ').</div>' +
+        '<div class="bc-banner-content">' +
+          '<div class="bc-banner-title">All selected bugs covered</div>' +
+          '<div class="bc-banner-body">Covers ' + b.counts.defeated + ' of ' + b.counts.total + ' for ' + esc(plainSiteLabel(safety.getSite(b.site))) + '.</div>' +
+        '</div>' +
       '</div>';
     }
 
@@ -1466,22 +1542,30 @@
       : (cand.rankingExplanation[0] || "");
     var whyText = plainCopy(whyRaw);
 
+    var hazWarnHtml = "";
+    if (cand.highWarnings.length) {
+      var hwParts = hazardDisplayParts(cand.highWarnings[0]);
+      hazWarnHtml = '<div class="bc-wcard-warn">' + ICONS.warn + ' <span><b>' + esc(hwParts.title) + ':</b> ' + esc(hwParts.body) + '</span></div>';
+    }
+
     return '<article class="bc-wcard' + (cand.wise ? " wise" : "") + (isHero ? " hero" : "") + '" style="--stagger:' + staggerMs + 'ms">' +
       '<div class="bc-wcard-top" data-bc="preview-army" data-drugs="' + esc(drugsParam) + '" role="button" tabindex="0">' +
-        '<div class="bc-wcard-art' + (cand.drugIds.length > 1 ? " squad" : "") + (isHero ? " hero-art" : "") + '">' + artHtml + '</div>' +
-        '<div class="bc-wcard-main">' +
-          '<div class="bc-wcard-badges">' +
-            (cand.wise ? '<span class="bc-badge-wise bc-crown">' + ICONS.crown + ' Best first choice</span>' : '') +
-            '<span class="bc-badge-medal' + (coveredCount === totalTargets ? " full" : "") + '">' + esc(medalText) + '</span>' +
-            (cand.royalGuard ? '<span class="bc-badge-guard">Backup guard (save for last)</span>' : '') +
-            (cand.squadType ? '<span class="bc-badge-sq ' + cand.squadType.toLowerCase() + '">' + esc(plainSquadLabel(cand.squadType)) + '</span>' : '') +
-            awLabels.join("") +
-          '</div>' +
+        '<div class="bc-wcard-badges">' +
+          (cand.wise ? '<span class="bc-badge-wise bc-crown">' + ICONS.crown + ' Best first choice</span>' : '') +
+          '<span class="bc-badge-medal' + (coveredCount === totalTargets ? " full" : "") + '">' + esc(medalText) + '</span>' +
+          (cand.royalGuard ? '<span class="bc-badge-guard">Backup guard (save for last)</span>' : '') +
+          (cand.squadType ? '<span class="bc-badge-sq ' + cand.squadType.toLowerCase() + '">' + esc(plainSquadLabel(cand.squadType)) + '</span>' : '') +
+          awLabels.join("") +
+        '</div>' +
+        '<div class="bc-wcard-head">' +
+          '<div class="bc-wcard-art' + (cand.drugIds.length > 1 ? " squad" : "") + (isHero ? " hero-art" : "") + '">' + artHtml + '</div>' +
           '<div class="bc-wcard-title">' + esc(titledName) + '</div>' +
+        '</div>' +
+        '<div class="bc-wcard-main">' +
           (whyText ? '<div class="bc-wcard-why">' + esc(whyText) + '</div>' : '') +
           (cand.royalGuard ? '<div class="bc-guard-note">Strong drug, but save it for when the best first choice fails.</div>' : '') +
           '<div class="bc-wcard-chips">' + chipsHtml + '</div>' +
-          (cand.highWarnings.length ? '<div class="bc-wcard-warn">' + ICONS.warn + ' ' + esc(plainCopy(cand.highWarnings[0].text)) + '</div>' : '') +
+          hazWarnHtml +
         '</div>' +
       '</div>' +
       '<div class="bc-wcard-foot">' +
@@ -1662,7 +1746,9 @@
 
     var hazHtml = b.hazards.length
       ? b.hazards.map(function (hz) {
-          return '<div class="bcr-warn"><b>' + (hz.severity === "hard_exclude" ? "Do not combine: " : "Safety note: ") + '</b>' + esc(plainCopy(hz.text)) + '</div>';
+          var parts = hazardDisplayParts(hz);
+          var cls = hz.severity === "hard_exclude" ? "bcr-warn" : "bcr-warn bcr-warn-amber";
+          return '<div class="' + cls + '"><b>' + esc(parts.title) + ':</b> ' + esc(parts.body) + '</div>';
         }).join("")
       : "";
 
@@ -1729,6 +1815,7 @@
     ".bcr-aw{display:inline-block;align-self:flex-start;padding:1px 6px;border-radius:4px;font-size:9.5px;font-weight:700}",
     ".bcr-aw-A{background:#e7f5ec;color:#1c7a4a}.bcr-aw-W{background:#fdf2de;color:#92620a}.bcr-aw-R{background:#fbe7e9;color:#ab1c2c}",
     ".bcr-warn{margin-top:8px;padding:6px 10px;border-radius:8px;background:#fbe7e9;border:1px solid #efa9b1;color:#7c1522;font-size:11px}",
+    ".bcr-warn-amber{background:#fdf2de;border-color:#f0d49b;color:#784f08}",
     ".bcr-hero{margin-top:10px;padding:10px 12px;border-radius:10px;background:#071318;color:#ffffff}",
     ".bcr-hero-num{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}",
     ".bcr-meter{display:flex;height:8px;border-radius:999px;background:#1A2F36;overflow:hidden;gap:2px;margin:7px 0 6px}",
@@ -2572,6 +2659,8 @@
     if (act === "toggle-cart") {
       var drugId = b.getAttribute("data-drug");
       var idx = state.cart.indexOf(drugId);
+      state.undoBanner = null;
+      state.hazardsExpanded = false;
       if (idx !== -1) {
         state.cart.splice(idx, 1);
         saveCart();
@@ -2607,6 +2696,8 @@
 
     if (act === "remove-cart") {
       var rId = b.getAttribute("data-drug");
+      state.undoBanner = null;
+      state.hazardsExpanded = false;
       state.cart = state.cart.filter(function (x) { return x !== rId; });
       saveCart();
       haptic("light");
@@ -2619,6 +2710,8 @@
     }
 
     if (act === "clear-cart") {
+      state.undoBanner = null;
+      state.hazardsExpanded = false;
       state.cart = [];
       saveCart();
       if (state.screen === "battle") {
@@ -2627,6 +2720,81 @@
       }
       haptic("light");
       api.render();
+      return true;
+    }
+
+    if (act === "toggle-hazards") {
+      state.hazardsExpanded = !state.hazardsExpanded;
+      haptic("selection");
+      api.render();
+      return true;
+    }
+
+    if (act === "remove-hazard-extras") {
+      var keepId = b.getAttribute("data-keep") || "";
+      var remRaw = b.getAttribute("data-remove") || "";
+      var remList = remRaw ? remRaw.split(",").filter(Boolean) : [];
+      if (!remList.length) return true;
+      var prevCart = state.cart.slice();
+      var keptMeta = Safety().getMeta(keepId);
+      var keptName = keptMeta ? keptMeta.short : keepId;
+      var remNames = remList.map(function (id) {
+        var rm = Safety().getMeta(id);
+        return rm ? rm.short : id;
+      });
+      var remNamesTxt = remNames.length > 1
+        ? remNames.slice(0, -1).join(", ") + " and " + remNames[remNames.length - 1]
+        : remNames[0];
+      var doRemove = function () {
+        state.cart = state.cart.filter(function (x) { return remList.indexOf(x) === -1; });
+        state.hazardsExpanded = false;
+        saveCart();
+        api.render();
+      };
+      var doRestore = function () {
+        state.cart = prevCart.slice();
+        state.undoBanner = null;
+        saveCart();
+        api.render();
+      };
+      haptic("light");
+      playSound("tick");
+      var usedSmdUndo = false;
+      try {
+        if (root.SMD_undo && typeof root.SMD_undo.run === "function") {
+          usedSmdUndo = root.SMD_undo.run({
+            message: "Removed " + remNamesTxt,
+            detail: "Kept " + keptName,
+            perform: doRemove,
+            restore: doRestore
+          });
+        }
+      } catch (eUndo) { usedSmdUndo = false; }
+      if (!usedSmdUndo) {
+        state.undoBanner = {
+          message: "Removed " + remNamesTxt + " (kept " + keptName + ")",
+          prevCart: prevCart
+        };
+        doRemove();
+        if (api && api.toast) api.toast("Removed " + remNamesTxt + " (kept " + keptName + ")");
+        setTimeout(function () {
+          if (state.undoBanner && state.undoBanner.prevCart === prevCart) {
+            state.undoBanner = null;
+            if (_lastApi) _lastApi.render();
+          }
+        }, 6000);
+      }
+      return true;
+    }
+
+    if (act === "undo-extras") {
+      if (state.undoBanner && state.undoBanner.prevCart) {
+        state.cart = state.undoBanner.prevCart.slice();
+        state.undoBanner = null;
+        saveCart();
+        haptic("success");
+        api.render();
+      }
       return true;
     }
 
@@ -2705,6 +2873,8 @@
       var mode = b.getAttribute("data-mode");
       var addId = b.getAttribute("data-add");
       var remId = b.getAttribute("data-rem");
+      state.undoBanner = null;
+      state.hazardsExpanded = false;
       if (mode === "swap" && remId) {
         state.cart = state.cart.map(function (x) { return x === remId ? addId : x; });
       } else if (addId && state.cart.indexOf(addId) === -1) {
@@ -2996,7 +3166,7 @@
     ".bc-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px}",
     ".bc-top-row-doors{padding:2px 2px 0}",
     ".bc-brand-sub{font:500 13px var(--f);color:var(--mut)}",
-    ".bc-how-link{min-height:44px;padding:6px 4px;border:0;background:none;color:var(--tl);font:600 13px var(--f);cursor:pointer;white-space:nowrap;flex:none;text-decoration:underline;text-underline-offset:3px}",
+    ".bc-how-link{min-height:44px;padding:6px 0;border:0;background:none;color:var(--tl);font:600 13px var(--f);cursor:pointer;white-space:nowrap;flex:none;text-decoration:underline;text-underline-offset:3px}",
     ".bc-seg{flex:1;display:flex;background:var(--track);padding:3px;border-radius:10px;gap:3px}",
     ".bc-seg-sm{flex:none;width:auto}",
     ".bc-seg-btn{flex:1;min-height:40px;padding:6px 10px;border:0;border-radius:7px;background:transparent;color:var(--ink2);font:600 13.5px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .16s var(--bc-ease),color .16s var(--bc-ease),transform 120ms var(--bc-ease)}",
@@ -3070,7 +3240,7 @@
     ".bc-leg-item{display:inline-flex;align-items:center;gap:5px;color:var(--ink2);font-weight:600}",
     ".bc-leg-dot{width:8px;height:8px;border-radius:50%;display:inline-block}",
     ".bc-leg-dot.exp{background:var(--green)}.bc-leg-dot.var{background:var(--yellow)}",
-    ".bc-cls-head{font:600 13px var(--f);color:var(--mut);margin:14px 2px 6px}",
+    ".bc-cls-head{font:600 13px var(--f);color:var(--mut);margin:14px 0 6px}",
     ".bc-drug-grid{display:grid;grid-template-columns:1fr;gap:8px}",
     ".bc-drug-card{display:flex;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color 150ms var(--bc-ease),background 150ms var(--bc-ease)}",
     ".bc-drug-card.in{border-color:var(--tl);background:var(--tls)}",
@@ -3117,39 +3287,63 @@
     ".bc-cart-btns{display:flex;align-items:center;gap:4px;flex:none}",
 
     /* Shared buttons */
-    ".bc-btn,.bc-btn-pri,.bc-btn-ghost{min-height:44px;padding:8px 14px;border-radius:10px;font:600 13.5px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform 120ms var(--bc-ease)}",
+    ".bc-btn,.bc-btn-pri,.bc-btn-ghost{min-height:47px;padding:8px 14px;border-radius:10px;font:600 13.5px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform 120ms var(--bc-ease)}",
     ".bc-btn:active,.bc-btn-pri:active,.bc-btn-ghost:active{transform:scale(0.97)}",
     ".bc-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink)}",
     ".bc-btn-pri{border:1px solid var(--tl);background:var(--tl);color:#fff}",
     "body.dark .bc-btn-pri{color:#071318}",
     ".bc-btn-ghost{border:0;background:none;color:var(--mut);padding:8px 10px}",
-    ".bc-btn-sm{min-height:44px;padding:6px 12px;font-size:13px}",
+    ".bc-btn-sm{min-height:47px;padding:6px 12px;font-size:13px}",
     ".bc-btn svg,.bc-btn-pri svg{width:14px;height:14px}",
-    ".bc-link-btn{min-height:44px;border:0;background:none;color:var(--tl);font:600 14px var(--f);padding:6px 4px;cursor:pointer}",
+    ".bc-link-btn{min-height:47px;border:0;background:none;color:var(--tl);font:600 14px var(--f);padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:4px}",
+    ".bc-view-toggle{min-height:47px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink2);font:600 13px var(--f);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;flex:none;transition:border-color 150ms var(--bc-ease),background 150ms var(--bc-ease),transform 120ms var(--bc-ease)}",
+    ".bc-view-toggle:active{transform:scale(0.97);background:var(--track)}",
+    ".bc-view-toggle svg{width:15px;height:15px;color:var(--tl);flex:none}",
 
     /* Battle & Hero Card */
-    ".bc-subbar{display:flex;align-items:center;justify-content:space-between;gap:8px}",
+    ".bc-battle{display:flex;flex-direction:column;gap:12px}",
+    ".bc-subbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:47px}",
     ".bc-pane-title{font:600 15px var(--f);color:var(--ink)}",
-    ".bc-warriors-strip{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}",
-    ".bc-warriors-list{display:flex;flex-wrap:wrap;gap:6px}",
-    ".bc-wchip{display:inline-flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:9px;overflow:hidden}",
-    ".bc-wchip-info{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 8px;min-height:44px;color:var(--ink);font:600 13px var(--f);cursor:pointer}",
-    ".bc-wchip-rm{width:40px;min-height:44px;border:0;border-left:1px solid var(--line);background:none;color:var(--mut);font:700 16px var(--f);cursor:pointer}",
-    ".bc-battle-acts{display:flex;flex-wrap:wrap;gap:8px}",
-    ".bc-banner{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font:500 13px/1.45 var(--f);color:var(--ink)}",
-    ".bc-banner-ic{flex:none;display:flex;margin-top:2px}.bc-banner-ic svg{width:16px;height:16px}",
+    ".bc-warriors-strip{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}",
+    ".bc-cart-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}",
+    ".bc-cart-row{display:flex;align-items:center;gap:6px;min-height:58px;padding:5px 4px 5px 12px}",
+    ".bc-cart-row + .bc-cart-row{border-top:1px solid var(--line)}",
+    ".bc-cart-row-btn{flex:1;min-width:0;min-height:47px;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;color:var(--ink);text-align:left;cursor:pointer}",
+    ".bc-cart-row-art{flex:none;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}",
+    ".bc-cart-row-name{font:600 14.5px/1.25 var(--f);color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".bc-cart-row-rm{flex:none;width:47px;height:47px;border:0;border-radius:10px;background:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms var(--bc-ease),transform 120ms var(--bc-ease)}",
+    ".bc-cart-row-rm:active{background:var(--track);transform:scale(0.94)}",
+    ".bc-cart-row-rm svg{width:14px;height:14px}",
+    ".bc-battle-acts{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-top:1px solid var(--line)}",
+    ".bc-battle-acts.is-preview{justify-content:flex-start}",
+    ".bc-battle-acts.is-preview .bc-btn-pri{flex:1}",
+    ".bc-act-clear{padding-right:4px}",
+    ".bc-banner{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font:500 13px/1.45 var(--f);color:var(--ink)}",
+    ".bc-banner-ic{flex:none;display:flex;margin-top:1px}.bc-banner-ic svg{width:17px;height:17px}",
+    ".bc-banner-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}",
+    ".bc-banner-title{font:700 14px/1.3 var(--f);color:var(--ink)}",
+    ".bc-banner-body{font:500 13px/1.4 var(--f);color:var(--ink2)}",
+    ".bc-banner-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}",
+    ".bc-banner-act{min-height:47px;padding:0 12px;border-radius:9px;border:1px solid var(--red-line);background:var(--panel);color:var(--red);font:600 13px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform 120ms var(--bc-ease),background 140ms var(--bc-ease)}",
+    ".bc-banner-act:active{transform:scale(0.97);background:var(--track)}",
+    ".bc-banner-more{width:100%;min-height:47px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);font:600 13px var(--f);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 140ms var(--bc-ease),transform 120ms var(--bc-ease)}",
+    ".bc-banner-more:active{transform:scale(0.98);background:var(--track)}",
+    ".bc-undo-toast{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font:500 13px/1.35 var(--f)}",
+    ".bc-undo-txt{flex:1;min-width:0}",
+    ".bc-undo-btn{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--tl);font:700 13.5px var(--f);cursor:pointer}",
+    "body.dark .bc-undo-toast{background:var(--panel);color:var(--ink);border:1px solid var(--line)}",
     ".bc-banner-danger{background:var(--red-bg);border-color:var(--red-line)}.bc-banner-danger .bc-banner-ic{color:var(--red)}",
     ".bc-banner-warn{background:var(--yellow-bg);border-color:var(--yellow-line)}.bc-banner-warn .bc-banner-ic{color:var(--yellow)}",
     ".bc-banner-ok,.bc-banner-syn{background:var(--green-bg);border-color:var(--green-line)}.bc-banner-ok .bc-banner-ic,.bc-banner-syn .bc-banner-ic{color:var(--green)}",
 
-    ".bc-hero-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;cursor:pointer}",
-    ".bc-hero-top{display:flex;align-items:center;gap:12px}",
-    ".bc-arena-warriors{display:flex;align-items:center;flex:none}",
-    ".bc-arena-warriors.multi .bc-arena-w{margin-left:-16px}",
-    ".bc-arena-warriors.multi .bc-arena-w:first-child{margin-left:0}",
+    ".bc-hero-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;cursor:pointer}",
+    ".bc-hero-top{display:flex;flex-direction:column;align-items:flex-start;gap:10px}",
+    ".bc-arena-warriors{display:flex;align-items:center;flex:none;max-width:100%}",
+    ".bc-arena-warriors.pair{gap:8px}",
+    ".bc-arena-warriors.overlap .bc-arena-w + .bc-arena-w{margin-left:-16px}",
     ".bc-arena-w{display:inline-flex}",
-    ".bc-hero-score{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}",
-    ".bc-hero-headline{font:700 21px/1.15 var(--f);color:var(--ink);font-variant-numeric:tabular-nums}",
+    ".bc-hero-score{width:100%;min-width:0;display:flex;flex-direction:column;gap:4px}",
+    ".bc-hero-headline{font:700 clamp(19px,5.2vw,22px)/1.2 var(--f);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}",
     ".bc-hero-sentence{margin:0;font:500 13.5px/1.45 var(--f);color:var(--ink2)}",
     ".bc-meter{height:10px;width:100%;border-radius:999px;background:var(--track);overflow:hidden}",
     ".bc-meter-fill{display:flex;width:100%;height:100%;gap:2px;transform-origin:left center}",
@@ -3186,9 +3380,9 @@
     "@keyframes bcBubblePop{0%{opacity:0;transform:scale(0.84)}70%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}",
 
     /* Lanes */
-    ".bc-lane{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 12px 10px}",
+    ".bc-lane{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 14px 12px}",
     ".bc-lane.collapsed{padding-bottom:6px}",
-    ".bc-lane-toggle{width:100%;min-height:44px;padding:6px 2px;border:0;background:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left}",
+    ".bc-lane-toggle{width:100%;min-height:44px;padding:6px 0;border:0;background:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left}",
     ".bc-lane-ttl{display:flex;align-items:center;gap:8px;font:600 14.5px var(--f);color:var(--ink)}",
     ".bc-lane-dot{width:9px;height:9px;border-radius:50%;flex:none}",
     ".bc-lane-dot.exp{background:var(--green)}.bc-lane-dot.var{background:var(--yellow)}.bc-lane-dot.site{background:var(--tl)}.bc-lane-dot.no{background:var(--red)}.bc-lane-dot.unk{background:var(--mut)}",
@@ -3274,19 +3468,20 @@
     ".bc-tchip{padding:4px 9px;border-radius:6px;font:600 12px var(--f);background:var(--panel);border:1px solid var(--line);color:var(--ink)}",
     ".bc-tchip.must{border-color:var(--red-line);color:var(--red);background:var(--red-bg)}",
     ".bc-titles-link-row{display:flex;align-items:center}",
-    ".bc-titles-link{min-height:44px;padding:6px 4px;border:0;background:none;color:var(--tl);font:600 13px var(--f);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px}",
+    ".bc-titles-link{min-height:44px;padding:6px 0;border:0;background:none;color:var(--tl);font:600 13px var(--f);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px}",
     ".bc-titles-link svg{width:15px;height:15px}",
     ".bc-army-list{display:flex;flex-direction:column;gap:10px}",
-    ".bc-wcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:10px}",
+    ".bc-wcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}",
     ".bc-wcard.wise{border-color:var(--green)}",
     ".bc-wcard.hero{padding:16px;border-width:2px}",
     ".bc-army.bc-army-anim .bc-wcard{animation:bcBugEnter 280ms var(--bc-ease) both;animation-delay:var(--stagger,0ms)}",
     ".bc-army.bc-army-anim .bc-wcard.hero .bc-crown{transform-origin:center bottom;animation:bcCrownSettle 420ms var(--bc-spring-snappy) 100ms both}",
     "@keyframes bcCrownSettle{0%{opacity:0;transform:translateY(-8px) scale(0.92)}65%{opacity:1;transform:translateY(2px) scale(1.04)}100%{opacity:1;transform:none}}",
-    ".bc-wcard-top{display:flex;align-items:flex-start;gap:12px;cursor:pointer}",
+    ".bc-wcard-top{display:flex;flex-direction:column;gap:8px;cursor:pointer}",
+    ".bc-wcard-head{display:flex;align-items:center;gap:12px}",
     ".bc-wcard-art{flex:none;display:flex;align-items:center;justify-content:center}",
     ".bc-wcard-art.squad .bc-art3d + .bc-art3d{margin-left:-14px}",
-    ".bc-wcard-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}",
+    ".bc-wcard-main{width:100%;min-width:0;display:flex;flex-direction:column;gap:6px}",
     ".bc-wcard-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}",
     ".bc-badge-wise{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:5px;background:var(--green-bg);color:var(--green);font:700 11.5px var(--f)}",
     ".bc-badge-wise svg{width:12px;height:12px}",
@@ -3307,8 +3502,9 @@
     ".bc-ochip.site{background:var(--tls);color:var(--tl)}",
     ".bc-ochip.no{background:var(--red-bg);color:var(--red)}",
     ".bc-ochip.unk{background:var(--track);color:var(--mut)}",
-    ".bc-wcard-warn{display:flex;align-items:center;gap:5px;font:600 12px/1.35 var(--f);color:var(--red)}",
-    ".bc-wcard-warn svg{width:13px;height:13px;flex:none}",
+    ".bc-wcard-warn{display:flex;align-items:flex-start;gap:6px;padding:8px 10px;border-radius:8px;background:var(--yellow-bg);border:1px solid var(--yellow-line);font:500 12px/1.4 var(--f);color:var(--ink2)}",
+    ".bc-wcard-warn b{color:var(--ink);font-weight:700}",
+    ".bc-wcard-warn svg{width:14px;height:14px;flex:none;margin-top:1px;color:var(--yellow)}",
     ".bc-wcard-foot{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px}",
     ".bc-wcard-foot button{flex:1}",
     ".bc-show-more{width:100%}",
@@ -3339,6 +3535,7 @@
     ".bcr-aw{display:inline-block;align-self:flex-start;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:700}",
     ".bcr-aw-A{background:#E7F5EC;color:#1C7A4A}.bcr-aw-W{background:#FDF2DE;color:#92620A}.bcr-aw-R{background:#FBE7E9;color:#AB1C2C}",
     ".bcr-warn{margin-top:8px;padding:7px 10px;border-radius:8px;background:#FBE7E9;border:1px solid #EFA9B1;color:#7C1522;font-size:12px}",
+    ".bcr-warn-amber{background:#FDF2DE;border-color:#F0D49B;color:#784F08}",
     ".bcr-hero{margin-top:10px;padding:12px;border-radius:12px;background:#071318;color:#ffffff}",
     ".bcr-hero-num{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}",
     ".bcr-meter{display:flex;height:8px;border-radius:999px;background:#1A2F36;overflow:hidden;gap:2px;margin:8px 0 6px}",
@@ -3362,7 +3559,7 @@
     /* Empty + quiet safety note */
     ".bc-empty{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 16px;text-align:center;color:var(--mut);display:flex;flex-direction:column;gap:8px;align-items:center}",
     ".bc-empty b{font:600 15px var(--f);color:var(--ink)}.bc-empty p{margin:0;font:500 13px/1.45 var(--f);max-width:36ch}",
-    ".bc-safety{margin:8px 0 0;padding:12px 4px 0;border-top:1px solid var(--line);font:400 12px/1.55 var(--f);color:var(--mut);max-width:65ch}",
+    ".bc-safety{margin:8px 0 0;padding:12px 0 0;border-top:1px solid var(--line);font:400 12px/1.55 var(--f);color:var(--mut);max-width:65ch}",
 
     /* Two-pane tablet/landscape layout */
     ".bc-desktop-only{display:none}",
@@ -3370,7 +3567,7 @@
     "@media (min-width:820px){.bc-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.bc-desktop-only{display:block;position:sticky;top:12px;max-height:calc(100vh - 180px);overflow:auto}.bc-cart-dock{display:none}}",
 
     /* Reduced motion */
-    "@media (prefers-reduced-motion:reduce){.bc-stage,.bc-breathe .bc-art-img,.bc-arena.bc-anim-play .bc-arena-w,.bc-arena.bc-anim-play .bc-hero-card::after,.bc-arena.bc-anim-play .bc-meter-fill,.bc-anim-play ~ .bc-lane .bc-bug-card,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-exp .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-taunt,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-var .bc-art-img,.bc-army.bc-army-anim .bc-wcard,.bc-army.bc-army-anim .bc-wcard.hero .bc-crown,.bc-cart-bar.bc-cart-bump,.bc-cart-av.bc-av-bump,.bc-intro-slide.on .bc-intro-copy,dialog.bc-dlg-sheet{animation:none!important}.bc-seg-btn,.bc-btn,.bc-btn-pri,.bc-btn-ghost,.bc-switch-thumb,.bc-switch-track,.bc-drug-main,.bc-poster-main,.bc-lane-chev,.bc-intro-dot span{transition:none!important}.bc-intro-track{scroll-behavior:auto!important}.bc-arena.bc-anim-play,dialog.bc-dlg{animation:bcFade 150ms ease both}}",
+    "@media (prefers-reduced-motion:reduce){.bc-stage,.bc-breathe .bc-art-img,.bc-arena.bc-anim-play .bc-arena-w,.bc-arena.bc-anim-play .bc-hero-card::after,.bc-arena.bc-anim-play .bc-meter-fill,.bc-anim-play ~ .bc-lane .bc-bug-card,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-exp .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-art-img,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-survivor .bc-taunt,.bc-anim-play ~ .bc-lane .bc-bug-card.bc-st-var .bc-art-img,.bc-army.bc-army-anim .bc-wcard,.bc-army.bc-army-anim .bc-wcard.hero .bc-crown,.bc-cart-bar.bc-cart-bump,.bc-cart-av.bc-av-bump,.bc-intro-slide.on .bc-intro-copy,dialog.bc-dlg-sheet{animation:none!important}.bc-seg-btn,.bc-view-toggle,.bc-cart-row-rm,.bc-banner-act,.bc-banner-more,.bc-btn,.bc-btn-pri,.bc-btn-ghost,.bc-switch-thumb,.bc-switch-track,.bc-drug-main,.bc-poster-main,.bc-lane-chev,.bc-intro-dot span{transition:none!important}.bc-intro-track{scroll-behavior:auto!important}.bc-arena.bc-anim-play,dialog.bc-dlg{animation:bcFade 150ms ease both}}",
     "@keyframes bcFade{from{opacity:0}to{opacity:1}}"
   ].join("");
 

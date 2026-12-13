@@ -502,6 +502,54 @@ test("Clinical additions (rifampicin cap, OXA-48, MBL, colistin) & Art/UI smoke"
   assert.equal(htmlArmy.indexOf("\u2014"), -1, "no em-dash in Army HTML");
 });
 
+/* Grouped hazards (3 beta-lactams -> 1 entry naming all 3), no doubled prefix, single view toggle, cart rows, Remove extras + Undo */
+test("Grouped hazards: 3 beta-lactams -> 1 entry naming all 3, no doubled prefix, battle UI & report clean", () => {
+  const fourCart = ["ceftriaxone", "levofloxacin", "ceftazidime", "cefepime"];
+  const haz = E.hazards(fourCart, []);
+  assert.equal(haz.hazards.length, 1, "3 beta-lactams grouped into 1 hazard entry");
+  assert.equal(haz.hardExcludes.length, 1);
+  assert.deepEqual(Array.from(haz.hazards[0].drugs), ["ceftriaxone", "ceftazidime", "cefepime"]);
+  assert.ok(haz.hazards[0].body.indexOf("Ceftriaxone, Ceftazidime and Cefepime") !== -1, "body names all 3 beta-lactams");
+  assert.ok(!/^(?:Do not combine|Don't combine|Kidney alarm):\s*(?:Do not combine|Don't combine|Kidney alarm)/i.test(haz.hazards[0].text), "no doubled prefix in engine hazard text");
+
+  U._state.introOpen = false;
+  U._state.cart = fourCart.slice();
+  U._state.screen = "battle";
+  U._state.view = "battle";
+  U._state.hazardsExpanded = false;
+  U._state.undoBanner = null;
+
+  const htmlBattle = U.render({});
+  assert.ok(!/(?:Do not combine|Don't combine|Kidney alarm|Safety warning|Safety note):\s*(?:Do not combine|Don't combine|Kidney alarm)/i.test(htmlBattle), "no doubled prefix in battle banner");
+  assert.equal((htmlBattle.match(/bc-banner-danger/g) || []).length, 1, "exactly 1 red danger banner for 3 beta-lactams");
+  assert.equal((htmlBattle.match(/class="bc-cart-row"/g) || []).length, 4, "4 tidy full-width cart rows");
+  assert.ok(htmlBattle.indexOf("bc-view-toggle") !== -1 && htmlBattle.indexOf("Table view") !== -1, "single view toggle shows Table view");
+  assert.equal(htmlBattle.indexOf('role="group" aria-label="Result view"'), -1, "old two-button segment removed");
+  assert.ok(htmlBattle.indexOf("Remove extras") !== -1, "Remove extras action shown for hard_exclude");
+  assert.equal(htmlBattle.indexOf("\u2014"), -1, "no em-dash in 4-drug battle HTML");
+
+  const repHtml = U.buildBattleReportHtml({ site: "general", scope: "india", useLocal: false });
+  assert.ok(!/(?:Do not combine|Don't combine|Kidney alarm|Safety warning|Safety note):\s*(?:Do not combine|Don't combine|Kidney alarm)/i.test(repHtml), "no doubled prefix in battle report");
+  assert.equal((repHtml.match(/class="bcr-warn"/g) || []).length, 1, "1 grouped warning in battle report");
+
+  /* Remove extras removes Ceftazidime & Cefepime, leaves Ceftriaxone + Levofloxacin, and Undo restores */
+  const mockApi = { root: g.document.createElement("div"), render() {}, toast() {} };
+  const fakeBtn = { getAttribute: (k) => (k === "data-bc" ? "remove-hazard-extras" : k === "data-keep" ? "ceftriaxone" : k === "data-remove" ? "ceftazidime,cefepime" : null) };
+  U.click({ target: { closest: () => fakeBtn } }, mockApi);
+  assert.deepEqual(Array.from(U._state.cart), ["ceftriaxone", "levofloxacin"], "Remove extras keeps first beta-lactam + non-beta-lactam");
+  assert.ok(U._state.undoBanner && U._state.undoBanner.prevCart.length === 4, "Undo fallback stores previous 4-drug cart");
+  const undoBtn = { getAttribute: (k) => (k === "data-bc" ? "undo-extras" : null) };
+  U.click({ target: { closest: () => undoBtn } }, mockApi);
+  assert.deepEqual(Array.from(U._state.cart), fourCart, "Undo restores all 4 drugs");
+
+  /* > 2 distinct hazard rules cap at 2 visible + expand toggle */
+  U._state.cart = ["meropenem", "ertapenem", "ceftriaxone", "vancomycin"];
+  U._state.hazardsExpanded = false;
+  const htmlMany = U.render({});
+  assert.equal((htmlMany.match(/role="alert"/g) || []).length, 2, "max 2 hazard banners visible by default");
+  assert.ok(htmlMany.indexOf("+1 more warning") !== -1, "shows +1 more warning expand button");
+});
+
 if (fails > 0) {
   console.error("\n" + fails + " test(s) FAILED");
   process.exit(1);
