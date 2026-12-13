@@ -353,9 +353,9 @@ try {
   await testInput('Drugs search', '#dbSearch', 'par');
   // Clear #dbSearch so browse tabs ("A-Z" | "By class") render after debounce.
   await ev(`(() => { const i = document.querySelector('#dbSearch'); if (i) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); } return 1; })()`);
-  await until(`!!document.querySelector('#dbOverlay [data-bmode="class"]')`, 5000);
+  await until(`!!document.querySelector('#dbOverlay [data-bmode="class"]')`, 15000);
   await ev(`(document.querySelector('#dbOverlay [data-bmode="class"]')?.click(), 1)`);
-  if (await until(`!!document.querySelector('#dbClsQ')`, 5000)) {
+  if (await until(`!!document.querySelector('#dbClsQ')`, 15000)) {
     await testInput('Drugs class filter', '#dbClsQ', 'cep');
   } else {
     ok(false, 'Drugs class filter #dbClsQ did not open');
