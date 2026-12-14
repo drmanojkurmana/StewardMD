@@ -211,6 +211,8 @@ if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node 
 [ -d kb/dist/v2 ] && mkdir -p "$WWW/kb/dist/v2" && cp kb/dist/v2/*.json "$WWW/kb/dist/v2/"
 # Image Library index (tools/build-image-library.mjs): one small JSON per system, lazy loaded by image-library.js.
 [ -d kb/dist/imglib ] && mkdir -p "$WWW/kb/dist/imglib" && cp kb/dist/imglib/*.json "$WWW/kb/dist/imglib/"
+# Redrawn textbook figure links for CliniX and PrepNucleus (tools/build-redraw-links.mjs); encrypted inside www/kb/.
+[ -f kb/imglib/redraw-figures-links.json ] && mkdir -p "$WWW/kb/imglib" && cp kb/imglib/redraw-figures-links.json "$WWW/kb/imglib/"
 # Which bank picture goes after which paragraph of each screen (tools/place-images.py; SMD_IMGLIB.inline reads it).
 [ -d kb/dist/imglib/place ] && mkdir -p "$WWW/kb/dist/imglib/place" && cp kb/dist/imglib/place/*.json "$WWW/kb/dist/imglib/place/"
 # Teaching animations (still WebP poster + AV1 and HEVC MP4) shared by every module; kb/imglib/gifs.json lists them for the Image Library.

@@ -891,6 +891,27 @@
       });
     }).catch(function () { return 0; });
   }
+  var redrawLinksP = null;
+  function loadRedrawLinks() {
+    if (!redrawFigsOn()) return Promise.resolve(null);
+    if (!redrawLinksP) {
+      redrawLinksP = fetchJSON("/kb/imglib/redraw-figures-links.json").catch(function () {
+        redrawLinksP = null;
+        return null;
+      });
+    }
+    return redrawLinksP;
+  }
+  function redrawLinksFor(bucket, id) {
+    if (!redrawFigsOn() || !bucket || !id) return Promise.resolve([]);
+    return loadRedrawLinks().then(function (data) {
+      if (!data || !data[bucket] || !data.figures) return [];
+      var ids = data[bucket][id];
+      if (!ids || !ids.length) return [];
+      return ids.map(function (fid) { return data.figures[fid]; }).filter(Boolean).slice(0, 2);
+    });
+  }
+
   function openList(list, i) {
     ensureRoot();
     S = { view: "strip", slug: "", name: "", items: list, shown: list.length, list: list, q: "", from: "", kind: "", origin: "", vi: i || 0, scale: 1 };
@@ -901,5 +922,5 @@
     paintViewer();
   }
 
-  G.SMD_IMGLIB = { enabled: enabled, redrawFigsOn: redrawFigsOn, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, inline: inline, openList: openList, _blocks: blocksOf, _pure: PURE, _state: viewerState };
+  G.SMD_IMGLIB = { enabled: enabled, redrawFigsOn: redrawFigsOn, loadRedrawLinks: loadRedrawLinks, redrawLinksFor: redrawLinksFor, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, inline: inline, openList: openList, _blocks: blocksOf, _pure: PURE, _state: viewerState };
 })(typeof window !== "undefined" ? window : this);

@@ -2438,3 +2438,95 @@ body.dark .pn-root .pn-proto-sheet .pn-sheet-act .pn-btn {
 @media (prefers-reduced-motion: reduce) {
   .pn-root .pn-why-chip { transition: none; }
 }
+
+/* Redrawn clinical figures (smd_redraw_figs): MCQ explanations, lesson steps, and flashcards.
+   Uses existing dark palette tokens with crisp 1px borders and flat surfaces. */
+.pn-root .pn-rfig-slot:empty { display: none; }
+.pn-root .pn-rfigs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.pn-root .pn-rfig {
+  margin: 0;
+  padding: 10px;
+  border-radius: var(--pn-r-md);
+  background: var(--pn-card);
+  border: 1px solid var(--pn-edge);
+  gap: 8px;
+}
+.pn-root .pn-rfig .pn-vimg {
+  min-height: 44px;
+  border-radius: var(--pn-r-sm);
+  background: var(--pn-card);
+}
+.pn-root .pn-rfig .pn-vimg:focus-visible {
+  outline: 2px solid var(--pn-pri);
+  outline-offset: 2px;
+}
+.pn-root .pn-rfig-box {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ar, 16 / 10);
+  max-height: 240px;
+  overflow: hidden;
+  background: transparent;
+}
+.pn-root .pn-rfig-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 240px;
+  object-fit: contain;
+}
+.pn-root .pn-rfig figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--pn-mut);
+}
+.pn-root .pn-rfig-t {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--pn-text);
+  overflow-wrap: anywhere;
+}
+.pn-root .pn-rfig-c {
+  font-size: 12.5px;
+  color: var(--pn-mut);
+  overflow-wrap: anywhere;
+}
+.pn-root .pn-rfig-o {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--pn-pri);
+}
+body.dark .pn-root .pn-rfig {
+  background: var(--pn-km-card);
+  border-color: color-mix(in srgb, var(--pn-km-mint) 18%, transparent);
+}
+body.dark .pn-root .pn-rfig .pn-vimg {
+  background: var(--pn-km-deep);
+}
+body.dark .pn-root .pn-rfig .pn-vimg:focus-visible {
+  outline-color: var(--pn-km-mint);
+}
+body.dark .pn-root .pn-rfig-t {
+  color: var(--pn-km-ink);
+}
+body.dark .pn-root .pn-rfig-c {
+  color: var(--pn-km-mut);
+}
+body.dark .pn-root .pn-rfig-o,
+body.dark .pn-root .pn-rfig .pn-vzi {
+  color: var(--pn-km-mint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn-root .pn-rfig .pn-vimg { transition: none; }
+}
