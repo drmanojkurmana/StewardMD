@@ -6702,6 +6702,17 @@ body.dark .maik-b.ai{box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .maik-figs.one .maik-fig img{height:260px}
 .maik-fig-cap{display:block;padding:7px 9px;font:500 11.5px/1.35 'Inter';color:var(--slate-soft,#5a7184);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--mk-bd)}
 .maik-fig-cap b{color:var(--mk-teal);font-weight:700}
+.maik-rfig{flex:0 0 auto;width:min(320px,86%);min-height:44px;display:block;text-align:left;padding:0;cursor:zoom-in;color:inherit;border:1px solid var(--mk-bd);border-radius:12px;overflow:hidden;background:var(--panel,#fff);transition:transform .12s ease,border-color .15s ease}
+.maik-rfig:active{transform:scale(.985)}
+.maik-rfig:focus-visible{outline:2px solid var(--mk-teal,#0e6e63);outline-offset:2px}
+.maik-figs.one .maik-rfig{width:100%}
+.maik-rfig-img{display:block;width:100%;height:180px;object-fit:contain;background:#fbfcfc}
+.maik-figs.one .maik-rfig-img{height:220px}
+.maik-rfig-body{display:block;padding:9px 11px;border-top:1px solid var(--mk-bd)}
+.maik-rfig-t{display:block;font:600 12.5px/1.35 'Inter',system-ui,sans-serif;color:var(--mk-ink);margin-bottom:3px}
+.maik-rfig-fact{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:450 11.5px/1.4 'Inter',system-ui,sans-serif;color:var(--mk-mut)}
+body.dark .maik-rfig,body.v3-dark #maikSheet .maik-rfig{background:var(--mk-soft)}
+body.dark .maik-rfig-img,body.v3-dark #maikSheet .maik-rfig-img{background:#0f172a}
 /* full-size viewer */
 body.maik-lb-on{overflow:hidden}
 .maik-lb{position:fixed;inset:0;z-index:3000;background:rgba(9,17,22,.94);display:flex;flex-direction:column;animation:mkLbIn .16s ease}
@@ -8546,6 +8557,45 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         function _persist() { try { var lb = document.getElementById("maikBody") || body; if (lb) { _maikBodyHTML = lb.innerHTML; maikSaveThread(_maikBodyHTML); } } catch (e) {} }
       }).catch(function () {});
     }
+    function maikRedrawFigsStrip(bubble, question, cacheKey, active) {
+      var F = window.SMD_MAIK_FIGS;
+      if (!F || !F.flagOn || !F.flagOn() || !question || !bubble) return;
+      if (bubble.querySelector(".maik-rfigs")) return;
+      F.search(question).then(function (figs) {
+        if (!figs || !figs.length || !bubble || !bubble.isConnected || bubble.querySelector(".maik-rfigs")) return;
+        var rmOff = false;
+        try { rmOff = localStorage.getItem("smd_remote_media") === "0"; } catch (e) {}
+        var cleanList = figs.slice(0, 2).map(function (f) {
+          return {
+            id: f.id, s: f.s, t: f.t, c: f.c, a: f.a, ar: f.ar, k: f.k,
+            o: f.o, f: f.f, ri: f.ri, rn: f.rn, tg: f.tg,
+            cr: f.cr, li: f.li, lk: f.lk, rf: 1
+          };
+        });
+        var cards = cleanList.map(function (f, idx) {
+          var url = (window.KBFigure && window.KBFigure.apiUrl) ? window.KBFigure.apiUrl(f.s) : f.s;
+          var imgAttrs = (!rmOff && window.KBFigure && window.KBFigure.imgAttrs)
+            ? window.KBFigure.imgAttrs(url)
+            : ('src="' + maikEscH(url) + '"');
+          return '<button type="button" class="maik-rfig" data-rfig-idx="' + idx + '" data-rfig-id="' + maikEscH(f.id) + '" aria-label="View figure: ' + maikEscH(f.t) + '">' +
+            '<img class="maik-rfig-img" ' + imgAttrs + ' alt="' + maikEscH(f.a || f.t) + '" loading="lazy" decoding="async">' +
+            '<span class="maik-rfig-body">' +
+              '<span class="maik-rfig-t">' + maikEscH(f.t) + '</span>' +
+              (f.c ? '<span class="maik-rfig-fact">' + maikEscH(f.c) + '</span>' : '') +
+            '</span></button>';
+        }).join("");
+        if (!cards) return;
+        var strip = document.createElement("div");
+        strip.className = "maik-figs maik-rfigs" + (cleanList.length === 1 ? " one" : "");
+        strip.setAttribute("data-rfigs", JSON.stringify(cleanList));
+        strip.innerHTML = '<div class="maik-figs-h">Related clinical figures</div><div class="maik-figs-row">' + cards + '</div>';
+        var before = bubble.querySelector(".maik-figs:not(.maik-rfigs), .maik-refine, .maik-followups, .maik-proof-fu, .maik-fb");
+        bubble.insertBefore(strip, before || null);
+        try { if (!active && cacheKey && (cacheKey in _maikCache)) _maikCache[cacheKey] = bubble.innerHTML; } catch (e) {}
+        try { var lb = document.getElementById("maikBody") || body; if (lb) { _maikBodyHTML = lb.innerHTML; maikSaveThread(_maikBodyHTML); } } catch (e) {}
+        try { if (!rmOff && window.KBFigure && window.KBFigure.wire) window.KBFigure.wire(strip, { selector: "img.maik-rfig-img" }); } catch (e) {}
+      }).catch(function () {});
+    }
     function maikRenderAnswer(think, r, pkg, active, cacheKey, topicLabel, question, depth, assume) {
       // The provider call has returned and we are rendering the interactive answer, so clear the busy
       // guard NOW rather than in the trailing .then(). On native the answer is revealed via a
@@ -8801,6 +8851,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // it (SMD_AI.figures -> /api/ai/figures -> TinyFish). The image is loaded by the phone straight
       // from the source site: nothing hosted, cached or regenerated by us. Hidden when nothing fits,
       // and any image that fails to load removes its own card, so a broken hotlink never shows.
+      try { maikRedrawFigsStrip(think, question || topicLabel, cacheKey, active); } catch (e) {}
       try { maikFiguresStrip(think, topicLabel || question, question); } catch (e) {}
       var chipsHTML = (_proofOn && _proofFollowups.length)
         ? SMD_MAIK_PROOF.renderFollowupsHTML(_proofFollowups, { topic: _maikKbName || topicLabel || "", active: !!active })
@@ -8899,7 +8950,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var userQ = _maikUserQ || question; _maikUserQ = null;   // what the clinician typed, before any topic prefix
       var _isProofFu = _maikProofFuCase; _maikProofFuCase = false;
       var cacheKey = maikCacheKey(question, active);
-      if (!active && _maikCache[cacheKey]) { bubble("ai", _maikCache[cacheKey]); try { var _cm = document.createElement("div"); _cm.innerHTML = _maikCache[cacheKey]; maikRememberTurn(question, maikAnswerText(_cm)); } catch (e) {} if (maikV2()) _maikTopic = { topic: topicLabel, question: question, depth: depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; return; }
+      if (!active && _maikCache[cacheKey]) { bubble("ai", _maikCache[cacheKey]); try { var _cb = body.lastElementChild; if (_cb && !_cb.querySelector(".maik-rfigs")) maikRedrawFigsStrip(_cb, question || topicLabel, cacheKey, active); } catch (e) {} try { var _cm = document.createElement("div"); _cm.innerHTML = _maikCache[cacheKey]; maikRememberTurn(question, maikAnswerText(_cm)); } catch (e) {} if (maikV2()) _maikTopic = { topic: topicLabel, question: question, depth: depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; return; }
       _maikBusy = true; maikSetSendMode(true);
       var think = bubble("ai", maikBufferHTML("Searching StewardMD knowledge", "maik-thinking"));
       // Tie the answer to the CONVERSATION, not this sheet instance. If the user closes MaiK and reopens
@@ -9391,7 +9442,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               var acts = document.createElement("span"); acts.className = "maik-acts";
               acts.appendChild(act("Copy", function () {
                 var txt = "";
-                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-tiernote,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
+                try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-tiernote,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-rfigs,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
                 var okMsg = function () { try { toast("Copied"); } catch (e) {} };
                 try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} okMsg(); }, okMsg); else okMsg(); } catch (e) { okMsg(); }
               }));
@@ -9939,6 +9990,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); save(); } else if (e.key === "Escape") done(); });
     }
     function maikRewire(host, q) {
+      try { if (window.KBFigure && window.KBFigure.wire && host.querySelector(".maik-rfigs")) window.KBFigure.wire(host, { selector: "img.maik-rfig-img" }); } catch (e) {}
       var rx = host.querySelector(".maik-rx");
       if (rx) rx.addEventListener("click", function () { try { SMD_RX.open({ topic: q, answerText: maikAnswerText(host) }); } catch (e) {} });
       Array.prototype.forEach.call(host.querySelectorAll(".maik-fb-q"), function (s) { if (/^Was this helpful\?$/.test(s.textContent.trim())) s.textContent = ""; });
@@ -10606,6 +10658,25 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (sendChip.hasAttribute("data-maik-disambig")) _maikDisambigResolved = true;
         try { qEl.value = sendChip.getAttribute("data-maik-send"); } catch (e) {}
         send(); return;
+      }
+      var rfigEl = ev.target && ev.target.closest ? ev.target.closest(".maik-rfig") : null;
+      if (rfigEl) {
+        var rwrap = rfigEl.closest(".maik-rfigs");
+        var rraw = rwrap && rwrap.getAttribute("data-rfigs");
+        if (rraw) {
+          try {
+            var rlist = JSON.parse(rraw);
+            var ridx = parseInt(rfigEl.getAttribute("data-rfig-idx") || "0", 10) || 0;
+            if (Array.isArray(rlist) && rlist.length) {
+              if (window.SMD_IMGLIB && SMD_IMGLIB.openList) SMD_IMGLIB.openList(rlist, ridx);
+              else {
+                var rfItem = rlist[ridx] || rlist[0];
+                maikFigLightbox(rfItem.s, "", "StewardMD", (rfItem.t || "") + (rfItem.c ? " - " + rfItem.c : ""));
+              }
+            }
+          } catch (e) {}
+        }
+        return;
       }
       var figEl = ev.target && ev.target.closest ? ev.target.closest(".maik-fig") : null;
       if (figEl) { maikFigLightbox(figEl.getAttribute("data-fig-img"), figEl.getAttribute("data-fig-page"), figEl.getAttribute("data-fig-site"), figEl.getAttribute("data-fig-title")); return; }

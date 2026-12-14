@@ -141,3 +141,6 @@ body.dark .pn-root .pk-peek { background: var(--pn-card); }
   .pn-root .pk-peek { transition: none; }
 }
 .pn-root .pk-body { padding-top: 22px; }
+.pn-root .pk-flip:not(.on) .pn-rfigs { display: none; }
+.pn-root .pk-back .pn-rfigs, .pn-root .pk-bk-w .pn-rfigs { margin-top: 12px; }
+.pn-root .pk-back .pn-rfigs { max-height: 46dvh; overflow-y: auto; }
