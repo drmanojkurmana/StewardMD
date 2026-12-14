@@ -10,6 +10,9 @@
 .pn-root .pn-ix-tag svg { flex: 0 0 auto; }
 .pn-root .pn-ix-q { flex: 1 1 100%; font-size: 16px; font-weight: 650; line-height: 1.4; text-wrap: pretty; }
 .pn-root .pn-ix-stage { position: relative; display: block; width: 100%; overflow: hidden; border-radius: var(--pn-r-md); background: #fff; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* Compare slider: a horizontal-only drag inside the vertically scrolling lesson body; pan-y keeps Android
+   Chrome from claiming the drag as a horizontal browser pan and pointercancelling it (2026-12-15). */
+.pn-root .pn-cmp-sl { touch-action: pan-y; }
 .pn-root .pn-ix-stage img { display: block; width: 100%; height: auto; pointer-events: none; }
 body.dark .pn-root .pn-ix-stage img, body.dark .pn-root .pn-cmp-cell img { filter: brightness(.94); }
 .pn-root .pn-ix-zb { position: absolute; right: 8px; top: 8px; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--pn-r-pill);

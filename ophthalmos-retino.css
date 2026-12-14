@@ -1,6 +1,8 @@
 /* Retinoscopy simulator (ophthalmos-retino.js). Reuses the encounter layout: card, stage, panel, foot;
    tablet landscape puts the stage left through the .oph-enc grid in ophthalmos.css. */
-.ret-stage { width: 100%; aspect-ratio: 1 / 1; max-height: 40vh; min-height: 220px; flex: 0 0 auto; cursor: grab; }
+/* touch-action:none: one-finger drag moves the streak, two fingers rotate it (ophthalmos-retino.js pointer
+   handlers); without it Android Chrome claims the drag for page scroll and fires pointercancel (2026-12-15). */
+.ret-stage { width: 100%; aspect-ratio: 1 / 1; max-height: 40vh; min-height: 220px; flex: 0 0 auto; cursor: grab; touch-action: none; }
 .ret-stage:active { cursor: grabbing; }
 .ret-done .ret-stage { max-height: 26vh; min-height: 150px; } /* prescription and result: the numbers matter more */
 .ret-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

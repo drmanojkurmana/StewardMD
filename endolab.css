@@ -73,7 +73,9 @@ body.edl-lock { overflow: hidden; }
 .edl-coach { min-height: 2.9em; margin: 6px 0 4px; font-size: 14px; color: var(--el-acc); text-align: center; max-width: 560px; }
 .edl-ctl { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 8px; }
 .edl-row { display: flex; gap: 8px; }
-.edl-btn { flex: 1 1 0; min-width: 0; min-height: 54px; border: 1px solid var(--el-line); background: var(--el-s1); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; touch-action: none; user-select: none; -webkit-user-select: none; }
+/* .edl-overlay prefix: the generic ".edl-overlay button{manipulation}" (0,1,1) outranked this rule's none
+   (0,1,0), so the hold buttons lost press-and-hold to the browser on Android; (0,2,0) wins back (2026-12-15). */
+.edl-overlay .edl-btn { flex: 1 1 0; min-width: 0; min-height: 54px; border: 1px solid var(--el-line); background: var(--el-s1); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; touch-action: none; user-select: none; -webkit-user-select: none; }
 .edl-btn span:last-child { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .edl-btn.edl-big { flex-grow: 1.4; background: var(--el-s2); }
 .edl-btn.down, .edl-btn.on { background: var(--el-acc-fill); border-color: var(--el-acc); }

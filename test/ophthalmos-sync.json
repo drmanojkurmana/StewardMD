@@ -1,7 +1,7 @@
 {
  "source": "github.com/drmanojkurmana/ophthalmos",
  "commit": "b2d7b7a6b1ffb564be68f82b96b2a109f9db6502",
- "note": "sha256 of every Ophthalmós file synced into StewardMD. Regenerate from the module repo after each sync; test/ophthalmos-module.test.mjs checks the copies match. ophthalmos-learn.js and ophthalmos-explore.js carry a StewardMD remote-media patch on top of commit b2d7b7a6b1ffb564be68f82b96b2a109f9db6502 (canvas and SVG text go through SMD_REMOTE_MEDIA.resolve). After a module sync, re-apply that patch and refresh these two hashes.",
+ "note": "sha256 of every Ophthalm\u00f3s file synced into StewardMD. Regenerate from the module repo after each sync; test/ophthalmos-module.test.mjs checks the copies match. ophthalmos-learn.js and ophthalmos-explore.js carry a StewardMD remote-media patch on top of commit b2d7b7a6b1ffb564be68f82b96b2a109f9db6502 (canvas and SVG text go through SMD_REMOTE_MEDIA.resolve). After a module sync, re-apply that patch and refresh these two hashes. ophthalmos-retino.css carries a StewardMD Android touch-action patch on the same commit (.ret-stage touch-action:none, 2026-12-15); re-apply it after a module sync and refresh its hash.",
  "files": {
   "ophthalmos-core.js": "0656bb7e06e4d68053a7f727c80e245df83fc4fe25c86c975ddb04673147cc7a",
   "ophthalmos-data.js": "34bd2d46951a78615784edcc83644621cabbf21051b0dbfd2582d631e322c753",
@@ -16,7 +16,7 @@
   "ophthalmos-notes.css": "bef7eb713b9352ad9ffbe548e4433c4eb8587ace9efee958f851f769532421bc",
   "ophthalmos-notes.js": "2a1d8b520ccd96d8c1f51801c7fc7c1cff989fb53e13779470f6338ec475eea7",
   "ophthalmos-retino-model.js": "cc48d435e5536b0fbab5017f614907d0752271efd4598724d5c673d4df88f918",
-  "ophthalmos-retino.css": "3d9d3adae820ca3ec0ba68ac7424dc761d2fa12856facd2bb94b28ba478f9706",
+  "ophthalmos-retino.css": "b9580abe1f4c647f2283433145ad684082e055bd853fb03cafe890b26a3e5afb",
   "ophthalmos-retino.js": "598c85b92289e53506ad79bdf072d8f20888fc0d25832d77bcbd1add31d8048b",
   "ophthalmos-screens.js": "ef6e744a066a0a7a04d6bdd404de0a6032433c89663e92f84b77f61b141b77d5",
   "ophthalmos-stage.js": "e85282593fe4d73de0a497d6bb810ef371ddc23493cf434891f30f1173133b2e",
