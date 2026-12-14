@@ -16,6 +16,7 @@
 
 import { cfgFlag, cfgPrice } from "./_billingcfg.js";
 import { istDay, istNextMidnightMs, readSpend } from "./_counters.js";
+import { fsGet } from "./_fbfirestore.js";
 // IST day + midnight: the same key the spend writer and /usage use, and what the UI means by "midnight".
 function _day(now) { return istDay(now || Date.now()); }
 function _nextMidnightMs(now) { return istNextMidnightMs(now || Date.now()); }
@@ -102,9 +103,72 @@ export async function grantFoundingPool(env, store, id) {
 /* Per-role daily rupee caps (were [vars] in wrangler.toml; moved here 2026-11-13 because Pages allows at most 128
  * text bindings). KV billing:cfg flags or env AI_COST_CAP_<ROLE> still override. Inert unless AI_COST_CAP_ON="1". */
 export const ROLE_COST_CAP_DEFAULT = {
-  AI_COST_CAP_STUDENT: "5", AI_COST_CAP_RESIDENT: "5", AI_COST_CAP_CO_RESIDENT: "6",   // co-resident is pooled across 2 accounts
-  AI_COST_CAP_INTERN: "5", AI_COST_CAP_PHYSICIAN: "10", AI_COST_CAP_PHYSICIAN_PRO: "25",
+  AI_COST_CAP_STUDENT: "5", AI_COST_CAP_TRAINEE: "5", AI_COST_CAP_INTERN: "5",
+  AI_COST_CAP_RESIDENT: "5", AI_COST_CAP_PRO: "5",
+  AI_COST_CAP_CO_RESIDENT: "6", AI_COST_CAP_CORESIDENT: "6",   // co-resident is pooled across 2 accounts
+  AI_COST_CAP_PHYSICIAN: "10",
+  AI_COST_CAP_PHYSICIAN_PRO: "25", AI_COST_CAP_PHYSICIANPRO: "25", AI_COST_CAP_ULTIMATE: "25",
 };
+const PAID_CAP_TIERS = ["trainee", "coresident", "pro", "physician", "physicianpro", "ultimate"];
+const LEGACY_BILLING_ROLES = ["pro", "co_resident", "physician_pro"];
+const CAP_ROLE_TTL_MS = 10 * 60 * 1000;
+
+export function uidFromWho(who) {
+  return (who && typeof who.id === "string" && who.id.indexOf("fb:") === 0) ? who.id.slice(3) : null;
+}
+
+export function capRoleCacheKey(uid) { return "ai:caprole:" + uid; }
+
+export function costCapRoleFor(ent, now) {
+  if (!ent || typeof ent !== "object") return null;
+  now = now || Date.now();
+  const t = String(ent.tier == null ? "" : ent.tier).trim().toLowerCase().replace(/[^a-z]/g, "");
+  if (PAID_CAP_TIERS.indexOf(t) >= 0) {
+    const exp = ent.tierExp;
+    if (exp == null || +exp > now) return t;
+  }
+  const r = String(ent.role == null ? "" : ent.role).trim().toLowerCase().replace(/[\s-]+/g, "_");
+  return LEGACY_BILLING_ROLES.indexOf(r) >= 0 ? r : null;
+}
+
+export async function clearCostCapRoleCache(env, uid, deps) {
+  if (!uid) return false;
+  const kv = (deps && deps.kv) || (env && env.MAIK_KV);
+  if (!kv || typeof kv.delete !== "function") return false;
+  try { await kv.delete(capRoleCacheKey(uid)); return true; } catch (e) { return false; }
+}
+
+export async function resolveCostCapRole(env, store, uid, now, deps) {
+  if (!uid) return null;
+  now = now || Date.now();
+  const key = capRoleCacheKey(uid);
+  if (store && typeof store.get === "function") {
+    try {
+      const c = await store.get(key, "json");
+      if (c && typeof c === "object" && Number(c.exp) > now) return c.r || null;
+    } catch (e) {}
+  }
+  let ent = null;
+  try {
+    if (deps && typeof deps.getEntitlement === "function") {
+      ent = await deps.getEntitlement(env, uid);
+    } else if (env && env.FIREBASE_SERVICE_ACCOUNT) {
+      const doc = await fsGet(env, "entitlements/" + uid);
+      ent = (doc && doc.fields) ? doc.fields : null;
+    } else {
+      return null;
+    }
+  } catch (e) {
+    return null;   // fail-open; never cache transient lookup errors
+  }
+  const role = costCapRoleFor(ent, now);
+  if (store && typeof store.put === "function") {
+    try {
+      await store.put(key, JSON.stringify({ r: role, exp: now + CAP_ROLE_TTL_MS }), { expirationTtl: 600 });
+    } catch (e) {}
+  }
+  return role;
+}
 // Resolve a user's daily rupee cap: per-user KV override > env per-role > env global > 0 (unlimited).
 export async function dailyCostCap(env, store, email, role) {
   if (store && email) {
