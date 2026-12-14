@@ -3,7 +3,8 @@
  *   - MaiK answer strip (.maik-rfigs) renders thumbnail + fact text, loads local WebP, opens #smdImgLib viewer
  *   - PrepNucleus lesson (med-acs) renders linked figure (.pn-rfigs), loads local WebP, opens zoom viewer
  *   - CliniX pathway (copd) renders linked figure (.cx-redraw-fig)
- *   - Image Library shows base count (15,327) when off vs 17,239 when on
+ *   - Image Library shows base count (15,329) when off vs 17,474 when on
+ *   - Image Library Procedure filter renders an animated procedure figure (800x450 WebP)
  *
  * USAGE: node test/run-redraw-figs-ui.mjs   (WEB_DIR=~/prep-data/imgbank/web)
  */
@@ -302,13 +303,13 @@ try {
     await page.evaluate(() => { try { CLINIX.close(); } catch (e) {} });
 
     // Phase 1 Flag OFF checks: KB disease, Protocol, Neo
-    await page.evaluate(() => { try { window.DX && DX.openRef("COPD_EXACERBATION", { standalone: true }); } catch (e) {} });
+    await page.evaluate(() => { try { window.DX && DX.openRef("copd_exac_ni", { standalone: true }); } catch (e) {} });
     await sleep(400);
     ok(await page.evaluate(() => document.querySelectorAll(".kbr-redraw-fig").length === 0),
       "flag OFF: Knowledge Library renders zero .kbr-redraw-fig");
     await page.evaluate(() => { try { var b = document.getElementById("dxMgmtBack"); if (b) b.click(); } catch (e) {} });
 
-    await page.evaluate(() => { try { window.SMD_KBPROTO && SMD_KBPROTO.open({ id: "acute-compartment-syndrome" }); } catch (e) {} });
+    await page.evaluate(() => { try { window.SMD_KBPROTO && SMD_KBPROTO.open({ id: "acute-asthma-adult" }); } catch (e) {} });
     await sleep(400);
     ok(await page.evaluate(() => document.querySelectorAll(".kbp-redraw-fig").length === 0),
       "flag OFF: Clinical Protocol renders zero .kbp-redraw-fig");
@@ -322,9 +323,9 @@ try {
 
     await page.evaluate(() => SMD_IMGLIB.open());
     await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
-    await page.waitForFunction(() => /15,327/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
-    ok(await page.evaluate(() => /15,327/.test(document.querySelector("#smdImgLib .igl-count").textContent) && !document.querySelector('[data-from="Redrawn figures"]')),
-      "flag OFF: Image Library shows base count (15,327) without Redrawn figures");
+    await page.waitForFunction(() => /15,329/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+    ok(await page.evaluate(() => /15,329/.test(document.querySelector("#smdImgLib .igl-count").textContent) && !document.querySelector('[data-from="Redrawn figures"]')),
+      "flag OFF: Image Library shows base count (15,329) without Redrawn figures");
     await page.evaluate(() => SMD_IMGLIB.close());
 
     ok(fetched.length === 0, "flag OFF: zero redraw data/image network requests (" + JSON.stringify(fetched) + ")");
@@ -461,16 +462,40 @@ try {
     if (theme === "light") {
       await page.evaluate(() => SMD_IMGLIB.open());
       await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
-      await page.waitForFunction(() => /17,239/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
-      ok(await page.evaluate(() => /17,239/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
-        `${theme}: Image Library shows 17,239 total with flag ON`);
+      await page.waitForFunction(() => /17,474/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+      ok(await page.evaluate(() => /17,474/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
+        `${theme}: Image Library shows 17,474 total with flag ON`);
+
+      // Image Library Procedure filter renders animated procedure figure
+      await page.click('#smdImgLib .igl-sys[data-v="emergency-and-critical-care"]');
+      await page.waitForSelector('#smdImgLib .igl-chip[data-k="kind"][data-v="Procedure"]', { timeout: 10000 });
+      await page.click('#smdImgLib .igl-chip[data-k="kind"][data-v="Procedure"]');
+      await page.waitForFunction(() => {
+        const im = document.querySelector("#smdImgLib .igl-grid .igl-card img");
+        return !!(im && im.complete && im.naturalWidth === 800 && im.naturalHeight === 450);
+      }, null, { timeout: 12000 });
+      const procInfo = await page.evaluate(() => {
+        const cards = Array.from(document.querySelectorAll("#smdImgLib .igl-grid .igl-card"));
+        const im = cards[0] && cards[0].querySelector("img");
+        return {
+          countText: (document.querySelector("#smdImgLib .igl-count") || {}).textContent || "",
+          cards: cards.length,
+          src: im ? (im.getAttribute("data-kb-src") || im.getAttribute("src") || "") : "",
+          w: im ? im.naturalWidth : 0,
+          h: im ? im.naturalHeight : 0,
+        };
+      });
+      ok(procInfo.cards === 3 && /3 images/.test(procInfo.countText) && /\/figs-redraw\/procedures\/[a-z0-9_-]+\.webp/.test(procInfo.src) && procInfo.w === 800 && procInfo.h === 450,
+        `${theme}: Image Library Procedure filter renders animated procedure WebP (${procInfo.cards} cards, ${procInfo.w}x${procInfo.h})`);
+      await assertAntiSave(page, "#smdImgLib .igl-grid", ".igl-card img", `${theme}: Image Library Procedure card`);
+
       await page.evaluate(() => SMD_IMGLIB.close());
     }
 
     // 2e. Phase 1 surfaces (light pass): KB disease, Clinical Protocol, CliniX OSCE station, Prep ECG atlas, Neo Bili, Tokós & Ophthalmós Learn
     if (theme === "light") {
       // Knowledge Library disease
-      await page.evaluate(() => { window.DX && DX.openRef("COPD_EXACERBATION", { standalone: true }); });
+      await page.evaluate(() => { window.DX && DX.openRef("copd_exac_ni", { standalone: true }); });
       await page.waitForSelector(".kbr-redraw-fig img", { state: "attached", timeout: 12000 });
       await page.evaluate(() => { const f = document.querySelector(".kbr-redraw-fig"); if (f) f.scrollIntoView(); });
       await page.waitForFunction(() => {
@@ -480,12 +505,12 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector(".kbr-redraw-fig img");
         return !!(im && im.naturalWidth > 100 && document.documentElement.scrollWidth <= window.innerWidth + 2);
-      }), "light: Knowledge Library COPD_EXACERBATION renders .kbr-redraw-fig WebP");
+      }), "light: Knowledge Library copd_exac_ni renders .kbr-redraw-fig WebP");
       await assertAntiSave(page, ".kbr-redraw-fig", "img.kbr-media", "light: Knowledge Library figure");
       await page.evaluate(() => { try { var b = document.getElementById("dxMgmtBack"); if (b) b.click(); var r = document.getElementById("dxOverlay"); if (r) r.classList.remove("on", "dx-reference-mode"); document.body.classList.remove("dx-lock"); } catch (e) {} });
 
-      // Clinical Protocol (Orthopaedics: Acute Compartment Syndrome)
-      await page.evaluate(() => { window.SMD_KBPROTO && SMD_KBPROTO.open({ id: "acute-compartment-syndrome" }); });
+      // Clinical Protocol (Respiratory: Acute Asthma in Adults)
+      await page.evaluate(() => { window.SMD_KBPROTO && SMD_KBPROTO.open({ id: "acute-asthma-adult" }); });
       await page.waitForSelector(".kbp-redraw-fig img", { state: "attached", timeout: 12000 });
       await page.evaluate(() => { const f = document.querySelector(".kbp-redraw-fig"); if (f) f.scrollIntoView(); });
       await page.waitForFunction(() => {
@@ -495,19 +520,19 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector(".kbp-redraw-fig img");
         return !!(im && im.naturalWidth > 100);
-      }), "light: Clinical Protocol acute-compartment-syndrome renders .kbp-redraw-fig WebP");
+      }), "light: Clinical Protocol acute-asthma-adult renders .kbp-redraw-fig WebP");
       await assertAntiSave(page, ".kbp-redraw-fig", "img.kbp-diagram-img", "light: Clinical Protocol figure");
       await page.evaluate(() => { try { document.querySelectorAll(".sb-ov").forEach((el) => el.removeAttribute("open")); var r = document.getElementById("sbref"); if (r) { r.classList.remove("on"); r.hidden = true; } } catch (e) {} });
 
-      // CliniX OSCE station intro (osce.rhd.history) + Skill lesson (skill.approach.hygiene)
+      // CliniX OSCE station intro (osce.caesarean.surgical_steps_complications) + Skill lesson (skill.approach.hygiene)
       await page.evaluate(() => {
         window.CLINIX && CLINIX.open();
         if (window.SMD_PRO) { SMD_PRO.isProSync = () => true; SMD_PRO.isPro = () => Promise.resolve(true); }
       });
       await page.waitForFunction(() => !!(window.SMD_CLINIX_SCREENS), null, { timeout: 15000 });
-      await page.evaluate(() => SMD_CLINIX_SCREENS.openDisease("rheumatic-heart-disease"));
-      await page.waitForSelector('#clinixScroll [data-act="cx-station"][data-id="osce.rhd.history"]', { timeout: 10000 });
-      await page.evaluate(() => document.querySelector('#clinixScroll [data-act="cx-station"][data-id="osce.rhd.history"]').click());
+      await page.evaluate(() => SMD_CLINIX_SCREENS.openDisease("caesarean-section"));
+      await page.waitForSelector('#clinixScroll [data-act="cx-station"][data-id="osce.caesarean.surgical_steps_complications"]', { timeout: 10000 });
+      await page.evaluate(() => document.querySelector('#clinixScroll [data-act="cx-station"][data-id="osce.caesarean.surgical_steps_complications"]').click());
       await page.waitForSelector("#clinixScroll .cx-station .cx-redraw-fig", { timeout: 12000 });
       await page.waitForFunction(() => {
         const im = document.querySelector("#clinixScroll .cx-station .cx-redraw-img");
@@ -516,7 +541,7 @@ try {
       ok(await page.evaluate(() => {
         const im = document.querySelector("#clinixScroll .cx-station .cx-redraw-img");
         return !!(im && im.naturalWidth > 100);
-      }), "light: CliniX OSCE station osce.rhd.history renders .cx-redraw-fig WebP");
+      }), "light: CliniX OSCE station osce.caesarean.surgical_steps_complications renders .cx-redraw-fig WebP");
       await assertAntiSave(page, "#clinixScroll .cx-station .cx-redraw-fig", ".cx-redraw-img", "light: CliniX OSCE figure");
 
       // Navigate into a CliniX skill lesson (skill.approach.hygiene) via chapter or skills screen
@@ -578,17 +603,17 @@ try {
       await assertAntiSave(page, "#neoHub .nh-redraw-fig", ".nh-redraw-img", "light: Neonatal Bilirubin figure");
       await page.evaluate(() => { try { SMD_NEO_HUB.close(); } catch (e) {} });
 
-      // Ophthalmós Learn lesson (retina-macula) -> advance to "See it" step where .oph-redraw-img mounts
+      // Ophthalmós Learn lesson (amd-basics) -> advance to "See it" step where .oph-redraw-img mounts
       await page.evaluate(() => { window.OPHTHALMOS && OPHTHALMOS.open(); });
       await page.waitForSelector('#smdOphthalmos [data-act="lnpick"][data-t="learn"], #smdOphthalmos [data-act="lesson"]', { timeout: 20000 });
       await page.evaluate(() => {
         var pk = document.querySelector('#smdOphthalmos [data-act="lnpick"][data-t="learn"]');
         if (pk) pk.click();
       });
-      await page.waitForSelector('#smdOphthalmos [data-act="lesson"][data-l="retina-macula"], #smdOphthalmos .ln-unit', { timeout: 12000 });
+      await page.waitForSelector('#smdOphthalmos [data-act="lesson"][data-l="amd-basics"], #smdOphthalmos .ln-unit', { timeout: 12000 });
       await page.evaluate(() => {
         document.querySelectorAll('#smdOphthalmos .ln-unit').forEach((d) => { d.open = true; });
-        var r = document.querySelector('#smdOphthalmos [data-act="lesson"][data-l="retina-macula"]');
+        var r = document.querySelector('#smdOphthalmos [data-act="lesson"][data-l="amd-basics"]');
         if (r) r.click();
       });
       for (let stp = 0; stp < 5; stp++) {

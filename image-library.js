@@ -326,6 +326,10 @@
       (list.length > S.shown ? '<button type="button" class="igl-more" data-igl="more">Show more (' +
         (list.length - S.shown).toLocaleString() + " left)</button>" : "");
     S.list = list;
+    var gImgs = r.querySelectorAll(".igl-card img");
+    for (var gi = 0; gi < gImgs.length; gi++) {
+      try { gImgs[gi].style.webkitTouchCallout = "none"; } catch (x) {}
+    }
   }
 
   function openSystem(slug, name) {
@@ -741,6 +745,8 @@
       kind: opts.kind || "", origin: "", vi: 0, scale: 1 };
     root().hidden = false;
     root().classList.remove("igl-top");
+    var v = root().querySelector(".igl-viewer");
+    if (v) v.hidden = true;
     G.document.body.classList.add("igl-open");
     var q = root().querySelector(".igl-q"); if (q) q.value = "";
     loadIndex().then(function () {
@@ -759,7 +765,15 @@
     return true;
   }
   function close() {
-    var r = root(); if (r) r.hidden = true;
+    var r = root();
+    if (r) {
+      var v = r.querySelector(".igl-viewer");
+      if (v) {
+        if (v._cleanup) { try { v._cleanup(); } catch (x) {} }
+        v.hidden = true;
+      }
+      r.hidden = true;
+    }
     G.document.body.classList.remove("igl-open");
     G.document.removeEventListener("keydown", onKey);
   }
