@@ -818,7 +818,7 @@
   }
   // width and height from the image's shape reserve its box before it loads (no jump under the text).
   function imgTag(src, alt, ar) {
-    return '<img src="' + escH(imgSrc(src)) + '" alt="' + escH(alt) + '"' + (ar ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "") + ' loading="lazy" decoding="async" onerror="var C=window.PREP_BANK_CLIENT;C&&!(C.mediaFallback&&C.mediaFallback(this))&&C.resignImg&&C.resignImg(this)">';
+    return '<img src="' + escH(imgSrc(src)) + '" alt="' + escH(alt) + '"' + (ar ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "") + ' draggable="false" loading="lazy" decoding="async" onerror="var C=window.PREP_BANK_CLIENT;C&&!(C.mediaFallback&&C.mediaFallback(this))&&C.resignImg&&C.resignImg(this)">';
   }
   // The brand watermark (image-watermark.js) over a lesson figure, as on every other content image: inside PrepNucleus
   // that is the faint centre mark plus the PrepNucleus lockup in the corner (image-viewer.css). Drawn over the image,
@@ -1129,7 +1129,7 @@
   function zoomHtml() {
     var z = L.zoom;
     return '<div class="pn-zoom" role="dialog" aria-modal="true" aria-label="Image, enlarged" id="pnZoom"><div class="pn-zoom-top"><p>' + escH(z.caption) + '</p><button type="button" class="pn-ib" data-act="l-unzoom" aria-label="Close image">' + ic("close") + "</button></div>" +
-      '<div class="pn-zoom-sc"><button type="button" class="pn-zoom-b" data-act="l-zoom2" aria-pressed="false" aria-label="Enlarge further"><img src="' + escH(imgSrc(z.src)) + '" alt="' + escH(z.alt) + '" onerror="var C=window.PREP_BANK_CLIENT;C&&!(C.mediaFallback&&C.mediaFallback(this))&&C.resignImg&&C.resignImg(this)"></button></div><p class="pn-zoom-h">Pinch or tap to zoom, drag to look around</p></div>';
+      '<div class="pn-zoom-sc"><button type="button" class="pn-zoom-b" data-act="l-zoom2" aria-pressed="false" aria-label="Enlarge further"><img src="' + escH(imgSrc(z.src)) + '" alt="' + escH(z.alt) + '" draggable="false" onerror="var C=window.PREP_BANK_CLIENT;C&&!(C.mediaFallback&&C.mediaFallback(this))&&C.resignImg&&C.resignImg(this)"></button></div><p class="pn-zoom-h">Pinch or tap to zoom, drag to look around</p></div>';
   }
   function zoomOf(z) {
     var p = page(), v = typeof p === "number" && L.les.steps[p].vis;

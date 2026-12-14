@@ -203,7 +203,7 @@
           var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
           var cap = (f.t || "") + (f.c ? ": " + f.c : "");
           return '<figure class="oph-fig oph-redraw-fig"><button class="oph-fig-b" data-act="mcq-rzoom" data-rf-id="' + esc(f.id || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '">' +
-            '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" loading="lazy" decoding="async"></button>' +
+            '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
             "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="oph-credit">' + esc(f.o || "StewardMD redrawn figure") + "</span></figcaption></figure>";
         }).join("");
         if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(sl, { selector: "img.oph-redraw-img" });

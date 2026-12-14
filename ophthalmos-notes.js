@@ -143,7 +143,7 @@
             var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
             var cap = (f.t || "") + (f.c ? ": " + f.c : "");
             return '<figure class="oph-fig oph-redraw-fig"><button class="oph-fig-b" data-act="zoomrfig" data-rf-src="' + esc(url) + '" data-rf-alt="' + esc(f.a || f.t || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '">' +
-              '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" loading="lazy" decoding="async"></button>' +
+              '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
               "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="oph-credit">' + esc(f.o || "StewardMD redrawn figure") + "</span></figcaption></figure>";
           }).join("");
           if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(rfSlot, { selector: "img.oph-redraw-img" });
@@ -210,8 +210,9 @@
     zoomEl.innerHTML = I.top("Close image", "Enlarged image", "Pinch, double-tap or + and -",
         '<button class="oph-icon" data-act="zoomin" aria-label="Zoom in">' + ico("plus") + "</button>" +
         '<button class="oph-icon" data-act="zoomfit" aria-label="Fit image">' + ico("target") + "</button>") +
-      '<div class="oph-stage" id="ophZStage"><img id="ophZImg" src="' + esc(live) + '" alt="' + esc(alt) + '" width="' + w + '" height="' + h + '" decoding="async"></div>' +
+      '<div class="oph-stage" id="ophZStage"><img id="ophZImg" src="' + esc(live) + '" alt="' + esc(alt) + '" width="' + w + '" height="' + h + '" draggable="false" decoding="async"></div>' +
       '<p class="oph-zcap">' + esc(cap) + "</p>";
+    zoomEl.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     Array.prototype.forEach.call(root.children, function (c) { c.inert = true; });
     root.appendChild(zoomEl);
     zoomEl._z = S.attach(G.document.getElementById("ophZStage"), G.document.getElementById("ophZImg"));

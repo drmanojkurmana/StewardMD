@@ -4521,7 +4521,7 @@
           ? String(window.SMD_API_BASE).replace(/\/$/, "") + dsrc
           : dsrc);
       var imgAttrs = (window.KBFigure && window.KBFigure.imgAttrs) ? window.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
-      media = '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" ' + imgAttrs + ' alt="' + esc(d.title) + '" loading="lazy">' + (window.SMD_WM ? window.SMD_WM.html(url) : "") + '</span>';
+      media = '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" ' + imgAttrs + ' alt="' + esc(d.title) + '" draggable="false" loading="lazy">' + (window.SMD_WM ? window.SMD_WM.html(url) : "") + '</span>';
     }
     var ann = (d.annotations && d.annotations.length)
       ? '<dl class="kbr-ann">' + d.annotations.map(function (a) { return '<dt>' + esc(a.label) + '</dt><dd>' + esc(a.description) + '</dd>'; }).join("") + '</dl>' : '';

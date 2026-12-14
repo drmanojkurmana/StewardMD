@@ -154,7 +154,7 @@
       "#neoHub .nh-redraw-fig{margin:0;background:var(--nh-bg);border:1px solid var(--nh-line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}",
       "#neoHub .nh-redraw-btn{display:block;width:100%;min-height:44px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer}",
       "body.dark #neoHub .nh-redraw-btn,body.v3-dark #neoHub .nh-redraw-btn{background:#141a20}",
-      "#neoHub .nh-redraw-img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain}",
+      "#neoHub .nh-redraw-img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}",
       "#neoHub .nh-redraw-fig figcaption{font:500 12.5px/1.4 var(--nh-f);color:var(--nh-mut);display:flex;flex-direction:column;gap:2px}#neoHub .nh-redraw-fig figcaption b{color:var(--nh-ink);font-size:13px}",
       "#neoHub .nh-foot{font:500 12px var(--nh-f);color:var(--nh-mut);text-align:center;padding:4px 8px}",
       "#neoHub :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--nh-acc);outline-offset:2px}",
@@ -347,7 +347,7 @@
         var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
         var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
         return '<figure class="nh-redraw-fig"><button type="button" class="nh-redraw-btn" data-rf-i="' + i + '" aria-label="Enlarge figure: ' + esc(f.t || "Figure") + '">' +
-          '<img class="nh-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" loading="lazy" decoding="async"></button>' +
+          '<img class="nh-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
           '<figcaption><b>' + esc(f.t || "") + "</b>" + (f.c ? "<span>" + esc(f.c) + "</span>" : "") +
           '<span class="nh-work">' + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></figcaption></figure>";
       }).join("") + "</div>";

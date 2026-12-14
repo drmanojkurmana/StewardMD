@@ -1707,6 +1707,10 @@
     // The lesson voice (Phonon 31M) loads the moment PrepNucleus opens, so a lesson's Play speaks at once (owner 2026-11-14).
     try { if (G.PREP_LESSONS && G.PREP_LESSONS.warmVoice) G.PREP_LESSONS.warmVoice(); } catch (e) {}
     root.addEventListener("click", onClick);
+    root.addEventListener("contextmenu", function (e) {
+      var t = e && e.target;
+      if (t && (t.tagName === "IMG" || (t.closest && t.closest(".pn-rfig, .pn-vimg, .pn-zoom")))) e.preventDefault();
+    });
     root.addEventListener("error", function (e) {
       var t = e && e.target;
       if (t && t.tagName === "IMG" && G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.resignImg) G.PREP_BANK_CLIENT.resignImg(t);
@@ -2932,7 +2936,7 @@
       var cap = f.c ? (f.t + ": " + f.c) : f.t;
       return '<figure class="pn-vfig pn-rfig' + cls + '">' +
         '<button type="button" class="pn-vimg" data-act="' + esc(act) + '" data-u="' + esc(u) + '" data-id="' + esc(f.id || "") + '" data-cap="' + esc(cap) + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
-        '<span class="pn-rfig-box"' + st + '><img class="pn-rfig-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" decoding="async" onerror="window.PREP_BANK_CLIENT&&window.PREP_BANK_CLIENT.resignImg&&window.PREP_BANK_CLIENT.resignImg(this)"></span></button>' +
+        '<span class="pn-rfig-box"' + st + '><img class="pn-rfig-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async" onerror="window.PREP_BANK_CLIENT&&window.PREP_BANK_CLIENT.resignImg&&window.PREP_BANK_CLIENT.resignImg(this)"></span></button>' +
         '<figcaption><b class="pn-rfig-t">' + esc(f.t) + "</b>" +
         (f.c ? '<span class="pn-rfig-c">' + esc(f.c) + "</span>" : "") +
         '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>" + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></span></figcaption></figure>";

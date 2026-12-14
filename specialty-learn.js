@@ -499,7 +499,7 @@
           var ar = Number(f.ar), arS = (ar > 0 && isFinite(ar)) ? ' style="aspect-ratio:' + ar.toFixed(4) + '"' : "";
           var cap = (f.t || "") + (f.c ? ": " + f.c : "");
           return '<figure class="ln-mfig sp-redraw-fig"><button type="button" class="ln-mpic" data-act="lnzoom" data-rf-src="' + esc(url) + '" data-rf-alt="' + esc(f.a || f.t || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="' + s("enlarge", { x: f.t || "Figure" }) + '"' + arS + ">" +
-            '<img class="sp-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" loading="lazy" decoding="async"></button>' +
+            '<img class="sp-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
             "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="sp-credit" lang="en">' + esc(f.o || "StewardMD redrawn figure") + "</span></figcaption></figure>";
         }).join("") + "</div>";
         slot.innerHTML = html;
@@ -622,8 +622,9 @@
       z.innerHTML = I.top(rawS("closeImg"), s("enlarged"), s("zoomHint"),
           '<button type="button" class="sp-icon" data-act="lnzin" aria-label="' + s("zoomIn") + '">' + (ico("plus") || "+") + "</button>" +
           '<button type="button" class="sp-icon" data-act="lnzfit" aria-label="' + s("fit") + '">' + (ico("target") || "=") + "</button>") +
-        '<div class="sp-stage' + (see.img ? "" : " ln-zdiag") + '" id="lnZStage"><img id="lnZImg" src="' + esc(see.src || imgSrc(see)) + '" alt="' + esc(plain(see.alt)) + '" width="' + sz.w + '" height="' + sz.h + '" decoding="async"></div>' +
+        '<div class="sp-stage' + (see.img ? "" : " ln-zdiag") + '" id="lnZStage"><img id="lnZImg" src="' + esc(see.src || imgSrc(see)) + '" alt="' + esc(plain(see.alt)) + '" width="' + sz.w + '" height="' + sz.h + '" draggable="false" decoding="async"></div>' +
         '<p class="sp-zcap">' + tx(see.caption) + "</p>";
+      z.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       Array.prototype.forEach.call(r.children, function (c) { c.inert = true; });
       r.appendChild(z);
       W.zoom = z; W.zoomFrom = b && b.nodeType === 1 ? b : null;

@@ -93,7 +93,7 @@
       var attrs = (window.KBFigure && KBFigure.imgAttrs) ? KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
       return '<figure class="cx-media cx-redraw-fig">' +
         '<button type="button" class="cx-redraw-btn" data-act="cx-rfig" data-rf-key="' + esc(key) + '" data-rf-bucket="' + esc(b) + '" data-i="' + i + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
-        '<span class="cx-redraw-box"' + st + '><img class="cx-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" decoding="async"></span></button>' +
+        '<span class="cx-redraw-box"' + st + '><img class="cx-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async"></span></button>' +
         '<figcaption class="cx-media-cap"><b>' + esc(f.t) + "</b>" +
         (f.c ? "<span>" + esc(f.c) + "</span>" : "") +
         '<span class="cx-media-src">' + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></figcaption></figure>";

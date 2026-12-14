@@ -355,7 +355,7 @@ html[data-appearance] #sbrefOverlay #sbrefBody .kblib-searchbox { --kl-sticky: v
 #dxOverlay #dxMgmt.dx-reader .kbr-step--crit::before { border-color: currentColor; color: var(--rd-red); }
 #dxOverlay #dxMgmt.dx-reader .kbr-branch { font: 500 13px var(--sans, system-ui); color: var(--rd-mut); }
 #dxOverlay #dxMgmt.dx-reader .kbr-act { display: block; margin-top: 2px; }
-#dxOverlay #dxMgmt.dx-reader .kbr-media { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--rd-line); border-radius: 12px; background: var(--panel, #fff); }
+#dxOverlay #dxMgmt.dx-reader .kbr-media { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--rd-line); border-radius: 12px; background: var(--panel, #fff); -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 #dxOverlay #dxMgmt.dx-reader .kbr-ann { margin: 10px 0 0; }
 #dxOverlay #dxMgmt.dx-reader .kbr-ann dt { font-weight: 600; font-size: 14px; color: var(--rd-ink); }
 #dxOverlay #dxMgmt.dx-reader .kbr-ann dd { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--rd-ink); }

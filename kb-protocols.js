@@ -568,7 +568,7 @@
         var cap = (f.c || "") + (f.o ? (f.c ? " · " : "") + f.o : "");
         return '<figure class="kbp-diagram-card kbp-redraw-fig" id="kbpRedrawFig' + i + '">' +
           '<span class="kbp-diagram-type">' + esc(f.k || "Diagram") + "</span>" +
-          '<span class="kbp-diagram-host smd-wm-host"><img class="kbp-diagram-img" ' + attrs + ' alt="' + esc(f.a || f.t || "Figure") + '"' + dims + ' loading="lazy" decoding="async">' +
+          '<span class="kbp-diagram-host smd-wm-host"><img class="kbp-diagram-img" ' + attrs + ' alt="' + esc(f.a || f.t || "Figure") + '"' + dims + ' draggable="false" loading="lazy" decoding="async">' +
           (G.SMD_WM ? G.SMD_WM.html(url) : "") + "</span>" +
           "<figcaption><strong>" + esc(f.t || "Figure") + '</strong><span class="kbp-diagram-meta">' + esc(cap) + "</span></figcaption></figure>";
       }).join("") + "</section>";

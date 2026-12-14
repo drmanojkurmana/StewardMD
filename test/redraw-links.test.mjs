@@ -4,6 +4,9 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import vm from "node:vm";
+import { bankPath } from "../functions/api/prep/bank/[[path]].js";
+import { classifyBankPath, isGatedBankPath, mintBankSession, verifyImageQuery, resetBankGateMemory } from "../functions/_prep_bank_gate.js";
 import {
   norm,
   stemWord,
@@ -192,9 +195,165 @@ test("prep-lessons assignRedrawSteps: places up to 2 figures on best-matching no
   assert.deepEqual(assignRedrawSteps(steps, []), { byStep: {}, all: [] });
 });
 
+test("every redraw figure link resolves to a gated signed bank path (client + server)", async () => {
+  const KBFigure = require("../kb-figure.js");
+  const RM = require("../remote-media.js");
+  const links = JSON.parse(readFileSync(new URL("../kb/imglib/redraw-figures-links.json", import.meta.url), "utf8"));
+  const figs = Object.values(links.figures);
+  assert.ok(figs.length >= 500);
+
+  // Load prep-bank-client.js in a clean VM context with a minted bank session
+  resetBankGateMemory();
+  const sess = await mintBankSession({ id: "fb:test-user" }, {});
+  const clientCode = readFileSync(new URL("../prep-bank-client.js", import.meta.url), "utf8");
+  const clientCtx = {
+    window: {
+      SMD_IDTOKEN: () => "tok-test",
+      SMD_DEVICEID: () => "dev-test",
+      fetch: async () => ({
+        ok: true,
+        status: 200,
+        json: async () => sess,
+      }),
+    },
+    fetch: async () => ({ ok: true, status: 200, json: async () => sess }),
+    module: { exports: {} },
+    Date, Math, Promise, Array, Object, String, Number, Error, encodeURIComponent,
+  };
+  clientCtx.window.window = clientCtx.window;
+  vm.runInNewContext(clientCode, clientCtx);
+  const PBC = clientCtx.module.exports;
+  assert.ok(await PBC.ensureSession());
+
+  const prevPBC = globalThis.PREP_BANK_CLIENT;
+  const prevRM = globalThis.SMD_REMOTE_MEDIA;
+  globalThis.PREP_BANK_CLIENT = PBC;
+  globalThis.SMD_REMOTE_MEDIA = RM;
+  try {
+    for (const fig of figs) {
+      const bp = KBFigure.gatedBankPath(fig.s);
+      assert.ok(bp && bp.startsWith("figs-redraw/"), `${fig.id}: gatedBankPath returned ${bp}`);
+      assert.equal(bankPath({ path: bp.split("/") }), bp, `${fig.id}: server bankPath accepts ${bp}`);
+      assert.equal(classifyBankPath(bp), "gated", `${fig.id}: never public`);
+      assert.equal(isGatedBankPath(bp), true, `${fig.id}: isGatedBankPath`);
+      assert.equal(PBC.isGatedPath(fig.s), true, `${fig.id}: client isGatedPath`);
+      assert.equal(PBC.isImagePath(fig.s), true, `${fig.id}: client isImagePath`);
+      assert.equal(RM.key(fig.s, { isGated: RM.isGatedPath }), bp, `${fig.id}: remote-media key`);
+      const attrs = KBFigure.imgAttrs(fig.s);
+      assert.match(attrs, /^src="data:image\/gif;base64,/);
+      assert.match(attrs, /data-kb-src="\/api\/prep\/bank\/figs-redraw\//);
+      assert.match(attrs, /draggable="false"/);
+    }
+
+    // Verify full HMAC signing + server verifyImageQuery across representative figures from every book
+    const seenBooks = new Set();
+    for (const fig of figs) {
+      const bp = KBFigure.gatedBankPath(fig.s);
+      const book = bp.split("/")[1];
+      if (seenBooks.has(book)) continue;
+      seenBooks.add(book);
+      const signed = PBC.signImageUrl(fig.s);
+      const qIdx = signed.indexOf("?");
+      assert.ok(qIdx > 0 && signed.indexOf("sig=") > qIdx, `${fig.id}: signImageUrl must append signature`);
+      const sp = new URLSearchParams(signed.slice(qIdx + 1));
+      const v = await verifyImageQuery({}, bp, sp);
+      assert.equal(v.ok, true, `${fig.id}: server verifyImageQuery rejected signed path (${v.code})`);
+      const exp = Number(sp.get("exp"));
+      const now = Math.floor(Date.now() / 1000);
+      assert.ok(exp > now && exp <= now + 310, `${fig.id}: signed URL TTL must stay <= 5 min`);
+    }
+    assert.ok(seenBooks.size >= 10, `checked multiple books, got ${seenBooks.size}`);
+  } finally {
+    if (prevPBC === undefined) delete globalThis.PREP_BANK_CLIENT; else globalThis.PREP_BANK_CLIENT = prevPBC;
+    if (prevRM === undefined) delete globalThis.SMD_REMOTE_MEDIA; else globalThis.SMD_REMOTE_MEDIA = prevRM;
+  }
+});
+
+test("anti-save guards: sw.js skips /api/prep/bank/, KBFigure.wire locks img, home.js strips signed URLs before storage", () => {
+  // 1. Service worker never caches /api/prep/bank/ responses
+  const swSrc = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+  const listeners = {};
+  const swCtx = {
+    self: {
+      location: { origin: "https://stewardmd.in" },
+      registration: { showNotification: async () => {} },
+      clients: { claim: async () => {}, matchAll: async () => [] },
+      skipWaiting: () => {},
+      addEventListener: (ev, fn) => { listeners[ev] = fn; },
+    },
+    caches: { keys: async () => [], open: async () => { throw new Error("must not open cache for /api/"); } },
+    fetch: async () => { throw new Error("must not intercept /api/"); },
+    URL, Array, Promise,
+  };
+  vm.runInNewContext(swSrc, swCtx);
+  assert.equal(typeof listeners.fetch, "function");
+  let responded = false;
+  listeners.fetch({
+    request: { method: "GET", url: "https://stewardmd.in/api/prep/bank/figs-redraw/anaesthesia/anae-0022-p115.webp?s=ps_1&exp=9999&sig=abc", mode: "no-cors", headers: { get: () => "" } },
+    respondWith: () => { responded = true; },
+  });
+  assert.equal(responded, false, "sw.js must pass /api/prep/bank/ through without caching");
+
+  // 2. KBFigure.wire sets draggable=false, touch-callout:none, user-select:none, and prevents contextmenu
+  const KBFigure = require("../kb-figure.js");
+  const listenersMap = new Map();
+  const img = {
+    tagName: "IMG",
+    isConnected: true,
+    complete: true,
+    naturalWidth: 400,
+    draggable: true,
+    style: {},
+    attrs: { src: "/api/prep/bank/figs-redraw/a/b.webp", "data-kb-src": "/api/prep/bank/figs-redraw/a/b.webp" },
+    classList: { add() {}, remove() {}, contains() { return false; } },
+    getAttribute(k) { return this.attrs[k] ?? null; },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    removeAttribute(k) { delete this.attrs[k]; },
+    addEventListener(ev, fn) { if (!listenersMap.has(ev)) listenersMap.set(ev, []); listenersMap.get(ev).push(fn); },
+  };
+  const container = {
+    addEventListener() {},
+    querySelectorAll: () => [img],
+  };
+  KBFigure.wire(container, { selector: "img" });
+  assert.equal(img.draggable, false);
+  assert.equal(img.getAttribute("draggable"), "false");
+  assert.equal(img.style.webkitTouchCallout, "none");
+  assert.equal(img.style.userSelect, "none");
+  let prevented = false;
+  (listenersMap.get("contextmenu") || []).forEach((fn) => fn({ preventDefault: () => { prevented = true; } }));
+  assert.equal(prevented, true, "contextmenu prevented on wired figure img");
+
+  // 3. home.js strips signed URLs and blob URLs before saving thread/answers to MKS/localStorage
+  const homeSrc = readFileSync(new URL("../home.js", import.meta.url), "utf8");
+  const mClean = homeSrc.match(/var MAIK_BLANK_IMG = "[^"]+";\s*function maikCleanHtmlForStore\(h\) \{[\s\S]*?\n  \}/);
+  assert.ok(mClean, "maikCleanHtmlForStore helper present in home.js");
+  const cleanFn = new Function(mClean[0] + "; return maikCleanHtmlForStore;")();
+  const dirty = '<div class="maik-rfigs"><button class="maik-rfig"><img class="maik-rfig-img" src="https://stewardmd.in/api/prep/bank/figs-redraw/a/b.webp?s=ps_123&exp=999999&sig=deadbeef" data-kb-src="https://stewardmd.in/api/prep/bank/figs-redraw/a/b.webp"></button></div>';
+  const cleaned = cleanFn(dirty);
+  assert.doesNotMatch(cleaned, /sig=/);
+  assert.doesNotMatch(cleaned, /s=ps_123/);
+  assert.match(cleaned, /src="data:image\/gif;base64,/);
+  assert.match(cleaned, /data-kb-src="https:\/\/stewardmd\.in\/api\/prep\/bank\/figs-redraw\/a\/b\.webp"/);
+  const dirtyBlob = '<img class="maik-rfig-img" src="blob:https://stewardmd.in/abc-123" data-kb-src="/api/prep/bank/figs-redraw/a/b.webp">';
+  assert.doesNotMatch(cleanFn(dirtyBlob), /blob:/);
+
+  // 4. Static checks: no Capacitor Share/Filesystem in image viewers; CSS anti-save present
+  for (const vf of ["../image-library.js", "../prep-viewer.js", "../fig-viewer.js", "../image-zoom.js", "../kb-figure.js"]) {
+    const s = readFileSync(new URL(vf, import.meta.url), "utf8");
+    assert.equal(/Plugins\.Share|Plugins\.Filesystem/.test(s), false, `${vf} must not use Capacitor Share or Filesystem`);
+  }
+  assert.match(readFileSync(new URL("../image-viewer.css", import.meta.url), "utf8"), /-webkit-touch-callout:\s*none[\s\S]*user-select:\s*none/);
+  assert.match(readFileSync(new URL("../image-library.css", import.meta.url), "utf8"), /\.igl-vimg\{[^}]*-webkit-touch-callout:none[^}]*user-select:none/);
+});
+
 test("client integration files stay ES5-clean (no let/const/arrow/class/template literals)", () => {
   const files = [
     "../image-library.js",
+    "../kb-figure.js",
+    "../prep-viewer.js",
+    "../fig-viewer.js",
+    "../image-zoom.js",
     "../lazy-boot.js",
     "../reasoning.js",
     "../kb-protocols.js",
@@ -203,6 +362,7 @@ test("client integration files stay ES5-clean (no let/const/arrow/class/template
     "../prep-loader.js",
     "../prep.js",
     "../prep-lessons.js",
+    "../prep-pyq.js",
     "../prep-flash.js",
     "../prep-imglearn.js",
     "../specialty-learn.js",

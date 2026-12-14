@@ -5375,7 +5375,15 @@
    * per account, like conversations: [{id, topic, q, html, ts}], newest first. */
   function maikSavedKey() { return "smd_maik_saved_" + maikAcctKey(); }
   function maikSavedLoad() { try { var a = JSON.parse(MKS.get(maikSavedKey()) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function maikSavedStore(a) { try { return MKS.set(maikSavedKey(), JSON.stringify((a || []).slice(0, 300))) !== false; } catch (e) { return false; } }
+  function maikSavedStore(a) {
+    try {
+      var cleaned = (a || []).slice(0, 300).map(function (r) {
+        if (!r || typeof r.html !== "string") return r;
+        return { id: r.id, topic: r.topic, q: r.q, html: maikCleanHtmlForStore(r.html), ts: r.ts };
+      });
+      return MKS.set(maikSavedKey(), JSON.stringify(cleaned)) !== false;
+    } catch (e) { return false; }
+  }
   function maikMeLoad() { try { var m = JSON.parse(localStorage.getItem(maikMeKey()) || "{}"); return (m && typeof m === "object") ? m : {}; } catch (e) { return {}; } }
   function maikMeStore(m) { try { localStorage.setItem(maikMeKey(), JSON.stringify(m || {})); } catch (e) {} }
   // A patient's identity must never ride along: long digit runs (MRN, UHID, phone) and record words are refused.
@@ -5449,7 +5457,7 @@
         try {
           var list = maikLoadConvos(), i = -1;
           for (var k = 0; k < list.length; k++) if (list[k].id === id) { i = k; break; }
-          MKS.set(maikConvHtmlKey(id), html);
+          MKS.set(maikConvHtmlKey(id), maikCleanHtmlForStore(html));
           var rec = { id: id, title: maikConvTitle(html), ts: ts };
           if (i >= 0) list[i] = rec; else list.unshift(rec);
           list.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
@@ -5459,9 +5467,20 @@
       });
     } catch (e) {}
   }
+  var MAIK_BLANK_IMG = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  function maikCleanHtmlForStore(h) {
+    var s = String(h || "");
+    if (!s) return s;
+    if (s.indexOf("data-kb-src") >= 0 || s.indexOf("sig=") >= 0 || s.indexOf("blob:") >= 0) {
+      s = s.replace(/(<img\b[^>]*?\bsrc=")(?:blob:[^"]*|[^"]*?[?&]sig=[0-9a-fA-F]+[^"]*)("[^>]*?\bdata-kb-src=)/gi, "$1" + MAIK_BLANK_IMG + "$2");
+      s = s.replace(/(<img\b[^>]*?\bdata-kb-src=[^>]*?\bsrc=")(?:blob:[^"]*|[^"]*?[?&]sig=[0-9a-fA-F]+[^"]*)(")/gi, "$1" + MAIK_BLANK_IMG + "$2");
+      s = s.replace(/([?&])s=[^&"'\s<>]+&exp=\d+&sig=[0-9a-fA-F]+/g, "");
+    }
+    return s;
+  }
   var _maikSaveTimer = null;
   function maikSaveThread(h) {
-    _maikBodyHTML = h || "";
+    _maikBodyHTML = maikCleanHtmlForStore(h || "");
     if (_maikSaveTimer) clearTimeout(_maikSaveTimer);
     _maikSaveTimer = setTimeout(function () {
       _maikSaveTimer = null;
@@ -5471,7 +5490,7 @@
   }
   function maikFlushThread(h) {
     if (_maikSaveTimer) { clearTimeout(_maikSaveTimer); _maikSaveTimer = null; }
-    var target = (h != null) ? h : (_maikBodyHTML || "");
+    var target = maikCleanHtmlForStore((h != null) ? h : (_maikBodyHTML || ""));
     MKS.set(maikThreadKey(), target);
     try { maikUpsertConv(target); } catch (e) {}
   }
@@ -6694,7 +6713,7 @@ body.dark .maik-b.ai{box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .maik-rfig:active{transform:scale(.985)}
 .maik-rfig:focus-visible{outline:2px solid var(--mk-teal,#0e6e63);outline-offset:2px}
 .maik-figs.one .maik-rfig{width:100%}
-.maik-rfig-img{display:block;width:100%;height:180px;object-fit:contain;background:#fbfcfc}
+.maik-rfig-img{display:block;width:100%;height:180px;object-fit:contain;background:#fbfcfc;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .maik-figs.one .maik-rfig-img{height:220px}
 .maik-rfig-body{display:block;padding:9px 11px;border-top:1px solid var(--mk-bd)}
 .maik-rfig-t{display:block;font:600 12.5px/1.35 'Inter',system-ui,sans-serif;color:var(--mk-ink);margin-bottom:3px}
@@ -6708,7 +6727,7 @@ body.maik-lb-on{overflow:hidden}
 .maik-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#e8f1ef;font:700 12px/1 'Inter'}
 .maik-lb-x{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:32px;height:32px;font-size:15px;cursor:pointer}
 .maik-lb-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 10px;overflow:auto}
-.maik-lb-wrap img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:10px;cursor:pointer}
+.maik-lb-wrap img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:10px;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .maik-lb-foot{padding:10px 16px calc(14px + env(safe-area-inset-bottom));color:#b9cbc7;font:500 12px/1.45 'Inter';text-align:center}
 .maik-lb-foot span{display:block;margin-top:3px;color:#7fd6c4;font-weight:700}
 /* Research: one primary action, visibly not a chip. Own class, because .maik-research is the
@@ -8455,17 +8474,22 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // clicks on it it takes to web").
     function maikFigLightbox(img, page, site, title) {
       if (!img) return;
+      var isBank = /\/api\/prep\/bank\//.test(String(img || "")) || !!(window.KBFigure && KBFigure.gatedBankPath && KBFigure.gatedBankPath(img));
+      var fullImg = (isBank && window.KBFigure && KBFigure.apiUrl) ? KBFigure.apiUrl(img) : img;
+      var imgAttrs = (isBank && window.KBFigure && KBFigure.imgAttrs) ? KBFigure.imgAttrs(fullImg) : ('src="' + maikEscH(fullImg) + '" draggable="false"');
       var ov = document.createElement("div"); ov.className = "maik-lb";
       ov.innerHTML = '<div class="maik-lb-bar"><span class="maik-lb-src">' + maikEscH(site || "") + '</span>' +
         '<button type="button" class="maik-lb-x" aria-label="Close">✕</button></div>' +
-        '<div class="maik-lb-wrap"><img src="' + maikEscH(img) + '" alt="' + maikEscH(title || "") + '" referrerpolicy="no-referrer"></div>' +
-        '<div class="maik-lb-foot">' + maikEscH((title || "").slice(0, 120)) + '<span>Tap the figure to open ' + maikEscH(site || "the source") + ' ↗</span></div>';
+        '<div class="maik-lb-wrap"><img ' + imgAttrs + ' alt="' + maikEscH(title || "") + '" referrerpolicy="no-referrer" draggable="false"></div>' +
+        '<div class="maik-lb-foot">' + maikEscH((title || "").slice(0, 120)) + (page && !isBank ? ('<span>Tap the figure to open ' + maikEscH(site || "the source") + ' ↗</span>') : '') + '</div>';
       function close() { try { ov.remove(); document.body.classList.remove("maik-lb-on"); } catch (e) {} }
+      ov.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       ov.addEventListener("click", function (e) {
         if (e.target.closest(".maik-lb-x") || e.target === ov || e.target.closest(".maik-lb-bar") === null && e.target === ov) { close(); return; }
-        if (e.target.tagName === "IMG" && page) { try { window.open(page, "_blank", "noopener"); } catch (e2) {} }
+        if (e.target.tagName === "IMG" && page && !isBank) { try { window.open(page, "_blank", "noopener"); } catch (e2) {} }
       });
       document.body.appendChild(ov); document.body.classList.add("maik-lb-on");
+      if (isBank && window.KBFigure && KBFigure.wire) { try { KBFigure.wire(ov, { selector: "img" }); } catch (e) {} }
       try { ov.querySelector(".maik-lb-x").focus(); } catch (e) {}
     }
     // One row for the answer's next steps (prescription, research), created on first use.
@@ -8566,7 +8590,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             ? window.KBFigure.imgAttrs(url)
             : ('src="' + maikEscH(url) + '"');
           return '<button type="button" class="maik-rfig" data-rfig-idx="' + idx + '" data-rfig-id="' + maikEscH(f.id) + '" aria-label="View figure: ' + maikEscH(f.t) + '">' +
-            '<img class="maik-rfig-img" ' + imgAttrs + ' alt="' + maikEscH(f.a || f.t) + '" loading="lazy" decoding="async">' +
+            '<img class="maik-rfig-img" ' + imgAttrs + ' alt="' + maikEscH(f.a || f.t) + '" draggable="false" loading="lazy" decoding="async">' +
             '<span class="maik-rfig-body">' +
               '<span class="maik-rfig-t">' + maikEscH(f.t) + '</span>' +
               (f.c ? '<span class="maik-rfig-fact">' + maikEscH(f.c) + '</span>' : '') +
@@ -8578,8 +8602,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         strip.setAttribute("data-rfigs", JSON.stringify(cleanList));
         strip.innerHTML = '<div class="maik-figs-h">Related clinical figures</div><div class="maik-figs-row">' + cards + '</div>';
         var before = bubble.querySelector(".maik-figs:not(.maik-rfigs), .maik-refine, .maik-followups, .maik-proof-fu, .maik-fb");
+        strip.addEventListener("contextmenu", function (e) { e.preventDefault(); });
         bubble.insertBefore(strip, before || null);
-        try { if (!active && cacheKey && (cacheKey in _maikCache)) _maikCache[cacheKey] = bubble.innerHTML; } catch (e) {}
+        try { if (!active && cacheKey && (cacheKey in _maikCache)) _maikCache[cacheKey] = maikCleanHtmlForStore(bubble.innerHTML); } catch (e) {}
         try { var lb = document.getElementById("maikBody") || body; if (lb) { _maikBodyHTML = lb.innerHTML; maikSaveThread(_maikBodyHTML); } } catch (e) {}
         try { if (!rmOff && window.KBFigure && window.KBFigure.wire) window.KBFigure.wire(strip, { selector: "img.maik-rfig-img" }); } catch (e) {}
       }).catch(function () {});
@@ -9965,7 +9990,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (!MKS.ready) { MKS.whenReady(save); return; }   // never write the list over a copy still loading
         var t = inp.value.replace(/\s+/g, " ").trim() || "Saved";
         var cl = host.cloneNode(true);
-        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-tiernote,.maik-save-row,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu,button"), function (x) { x.remove(); });
+        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-tiernote,.maik-save-row,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu,.maik-rfigs,button"), function (x) { x.remove(); });
         var list = maikSavedLoad();
         list.unshift({ id: "s" + Date.now().toString(36), topic: t, q: String(q || "").slice(0, 500), html: cl.innerHTML, ts: Date.now() });
         if (!maikSavedStore(list)) { try { toast("Couldn’t save: this device’s storage is full."); } catch (e) {} return; }

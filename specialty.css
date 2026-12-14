@@ -340,6 +340,7 @@ body.sp-lock { overflow: hidden; }
 .sp-root .ln-more { display: grid; gap: 28px; }
 .sp-root .sp-mcq-rfigs { margin-top: 14px; }
 .sp-root .sp-redraw-fig .ln-mpic { min-height: 44px; }
+.sp-root .sp-redraw-img, .sp-root .sp-zoom img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 .sp-root .ln-mfig { margin: 0; }
 .sp-root .ln-mpic, .sp-root .ln-anim { display: block; width: 100%; max-height: 52vh; margin: 0 auto; background: var(--sp-plate); border-radius: 12px; overflow: hidden; }
 .sp-root .ln-mpic { padding: 0; border: 0; cursor: zoom-in; }
