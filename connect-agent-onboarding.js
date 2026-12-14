@@ -144,7 +144,7 @@
       ".smd-connect-btn:disabled{opacity:.5;cursor:not-allowed}",
       ".smd-connect-btn:active{transform:scale(.97);transition:transform 100ms ease-out}",
       ".smd-connect-x:active{background:var(--paper,#f6f7f5)}",
-      ".smd-connect-btn:focus-visible,.smd-connect-x:focus-visible,.smd-connect-input:focus-visible,.smd-connect-hosp:focus-visible,.smd-connect-check:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
+      ".smd-connect-btn:focus-visible,.smd-connect-x:focus-visible,.smd-connect-hosp:focus-visible,.smd-connect-check:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
       ".smd-connect-hosp{display:flex;align-items:center;gap:0.75rem;width:100%;box-sizing:border-box;text-align:left;border:1px solid var(--line,#d7dee3);border-radius:0.875rem;padding:0.875rem;background:var(--panel,#fff);color:var(--ink,#14202b);font:600 0.9375rem var(--sans,system-ui);margin:0.5rem 0;min-height:3.25rem;letter-spacing:0}",
       "button.smd-connect-hosp{cursor:pointer}",
       "button.smd-connect-hosp:active{transform:scale(.98);transition:transform 100ms ease-out}",

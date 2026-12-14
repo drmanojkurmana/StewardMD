@@ -58,7 +58,7 @@ body:not(.dark):not(.v3-dark) .tok-root { --tkx-fsh: #0369a1; --tkx-lh: #a15c07;
 .tok-root .tkx-field { display: block; }
 .tok-root .tkx-select { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--sp-line); background: var(--sp-s1); color: var(--sp-text);
   font: inherit; font-size: 16px; padding: 0 12px; }
-.tok-root .tkx-select:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.tok-root .tkx-select:focus, .tok-root .tkx-select:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--sp-text) 32%, var(--sp-line)); }
 .tok-root .tkx-list { display: grid; gap: 6px; }
 .tok-root .tkx-toggle { width: 100%; min-height: 48px; display: flex; align-items: flex-start; gap: 12px; text-align: left; padding: 12px; margin: 8px 0 0;
   border-radius: 12px; border: 1px solid var(--sp-line); background: transparent; color: var(--sp-text); font: inherit; font-size: 15px; line-height: 1.4;

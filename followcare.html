@@ -86,7 +86,8 @@
   .scale .opt{ padding:11px 0; min-width:0; }
   .scale-ends{ display:flex; justify-content:space-between; font-size:.78rem; color:var(--slate); margin-top:6px; }
   input[type="number"]{ width:100%; font-size:1.05rem; padding:12px 14px; border:1.5px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); min-height:48px; }
-  input[type="number"]:focus, .opt:focus-visible, button:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+  input[type="number"]:focus, input[type="number"]:focus-visible{ outline:none; box-shadow:none; border-color:color-mix(in srgb, var(--ink) 32%, var(--line)); }
+  .opt:focus-visible, button:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
   .cta{ width:100%; border:none; border-radius:14px; background:var(--teal); color:#fff; font-weight:750; font-size:1.05rem; padding:15px; min-height:52px; cursor:pointer; }
   .cta:hover{ background:var(--teal-2); }
   .cta:disabled{ opacity:.55; cursor:progress; }

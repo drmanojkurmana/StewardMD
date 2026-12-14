@@ -133,7 +133,7 @@ body.dark .pn-root .pa-sb.on { background: var(--pn-seg); }
 .pn-root .pa-q:focus-visible { outline: 2px solid var(--pn-pri); outline-offset: 2px; }
 .pn-root .pa-box { display: flex; align-items: flex-end; gap: 8px; padding: 3px 3px 3px 16px; border-radius: 24px; border: 1.5px solid var(--pn-s2); background: var(--pn-bg);
   transition: border-color var(--pn-d-quick) ease; }
-.pn-root .pa-box:focus-within { border-color: var(--pn-pri); }
+.pn-root .pa-box:focus-within { border-color: color-mix(in srgb, var(--pn-text) 32%, var(--pn-s2)); }
 .pn-root #paIn { flex: 1 1 auto; min-width: 0; min-height: 44px; max-height: 112px; padding: 11px 0; border: 0; outline: none; resize: none; background: transparent; color: var(--pn-text);
   font: inherit; font-size: 16px; line-height: 1.4; field-sizing: content; }
 .pn-root #paIn::placeholder { color: var(--pn-mut); }

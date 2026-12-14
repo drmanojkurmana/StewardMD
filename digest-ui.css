@@ -51,12 +51,11 @@ body:is(.dark, .v3-dark) .dg-time-fld input[type="time"] {
   color: #EDF5F2;
   color-scheme: dark;
 }
+.dg-time-fld input[type="time"]:focus,
 .dg-time-fld input[type="time"]:focus-visible {
-  outline: 2px solid var(--settings-primary, #0a5c4f);
-  outline-offset: 2px;
-}
-body:is(.dark, .v3-dark) .dg-time-fld input[type="time"]:focus-visible {
-  outline-color: #42CDB5;
+  outline: none;
+  box-shadow: none;
+  border-color: color-mix(in srgb, currentColor 32%, var(--st-sep, rgba(60, 60, 67, .22)));
 }
 .dg-sec-hdr {
   padding: 10px 0 4px;

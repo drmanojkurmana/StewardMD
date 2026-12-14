@@ -48,7 +48,7 @@
   button:active{transform:scale(.96)}
   button:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
   input,select{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;width:100%;background:var(--card);color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease}
-  input:focus,select:focus{outline:0;border-color:var(--tl);box-shadow:0 0 0 3.5px var(--tl-glow)}
+  input:focus,select:focus{outline:0;border-color:color-mix(in srgb,var(--ink) 32%,var(--line));box-shadow:none}
   .wrap{max-width:1260px;margin:0 auto;padding:16px}
   /* header */
   header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -308,9 +308,9 @@
   .opd-view-switch{display:flex;padding:4px;background:var(--btn);border-radius:10px;gap:3px}
   .opd-view-switch button{padding:8px 12px;color:var(--mut);background:none;font-size:12px;font-weight:500;border-radius:7px}
   .opd-view-switch button[aria-pressed=true]{color:var(--ink);background:var(--card);box-shadow:var(--sh)}
-  .opd-search{display:flex;align-items:center;gap:6px;flex:1;max-width:290px;min-width:170px;background:var(--card);border-radius:10px;padding:0 11px;box-shadow:var(--sh)}
-  .opd-search input{border:0;background:none;padding:10px 0;font-size:13px;box-shadow:none;min-width:0}
-  .opd-search:focus-within{outline:2px solid var(--tl);outline-offset:2px}.opd-search input:focus{box-shadow:none}
+  .opd-search{display:flex;align-items:center;gap:6px;flex:1;max-width:290px;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 11px;box-shadow:var(--sh);transition:border-color .15s ease}
+  .opd-search input{border:0;background:none;padding:10px 0;font-size:13px;outline:none;box-shadow:none;min-width:0}
+  .opd-search:focus-within{border-color:color-mix(in srgb,var(--ink) 32%,var(--line))}.opd-search input:focus{outline:none;box-shadow:none}
   .opd-filter-label{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--mut)}
   .opd-filter-label select{width:auto;font-size:12px;padding:9px 10px;border-width:1px;max-width:190px}
   #opdFilterCount{font-size:11px;color:var(--mut);margin-left:auto}

@@ -137,7 +137,7 @@
 /* Blanket visible-focus for every interactive control in the module (buttons, [role=button], chips,
    tiles, links, inputs) — README a11y requires a visible focus ring on all controls. */
 #kardioxRoot button:focus-visible, #kardioxRoot [role="button"]:focus-visible, #kardioxRoot a:focus-visible,
-#kardioxRoot [tabindex]:focus-visible, #kardioxRoot input:focus-visible, #kardioxRoot select:focus-visible {
+#kardioxRoot [tabindex]:focus-visible {
   outline: 2px solid var(--kx-primary); outline-offset: 2px; border-radius: 6px;
 }
 

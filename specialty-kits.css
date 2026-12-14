@@ -285,7 +285,7 @@ body.dark .kit .kit-foot { background: var(--sc-lowest); }
 body.dark #smdOpdEmr .kit { --primary: #3fc7b3; --on-primary: #04322c; }
 /* A visible, themed focus ring for keyboard and switch users (the browser default was near-black, lost on dark). */
 .kit :is(button, a[href], summary, input[type="checkbox"], input[type="radio"]):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.kit .kit-inp:focus-visible { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent); }
+.kit .kit-inp:focus, .kit .kit-inp:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, currentColor 32%, transparent); }
 /* Text floor: nothing readable under 12 px (units, hints, table heads, jaw labels, tooth numbers, legal line). */
 .kit .kit-fl small { font-size: 12px; }
 .kit .kit-hint { font-size: 12.5px; }

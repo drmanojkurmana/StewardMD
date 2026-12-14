@@ -33,7 +33,7 @@ body:not(.dark):not(.v3-dark) .nrk-root { --nkx-skin: #ebe4d4; --nkx-block: rgba
 .nrk-root .nkx-fl { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .nrk-root .nkx-val { font-size: 15px; font-weight: 650; color: var(--sp-text); font-variant-numeric: tabular-nums; }
 .nrk-root .nkx-range { width: 100%; height: 44px; margin: 0; accent-color: var(--sp-acc); background: transparent; }
-.nrk-root .nkx-range:focus-visible, .nrk-root .nkx-select:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; border-radius: 8px; }
+.nrk-root .nkx-range:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; border-radius: 8px; }
 .nrk-root .nkx-select { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--sp-line); background: var(--sp-s1); color: var(--sp-text); font: inherit; font-size: 16px; padding: 0 12px; }
 .nrk-root .nkx-segrow { display: grid; gap: 6px; margin: 14px 0 0; }
 .nrk-root .nkx-seg { justify-self: start; flex-wrap: wrap; }

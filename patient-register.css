@@ -151,8 +151,8 @@
   color: var(--pr-muted); opacity: .75;
 }
 #smdPatReg .pr-f input:focus-visible, #smdPatReg .pr-f input:focus {
-  outline: none; border-color: var(--pr-teal);
-  box-shadow: 0 0 0 3.5px var(--pr-teal-glow);
+  outline: none; border-color: color-mix(in srgb, var(--pr-ink) 32%, var(--pr-line));
+  box-shadow: none;
   background: var(--pr-panel);
 }
 #smdPatReg .pr-f.bad input {
