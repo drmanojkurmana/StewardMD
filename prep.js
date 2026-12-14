@@ -1568,6 +1568,7 @@
     try { if (G.PREP_TIDE) G.PREP_TIDE.sync(root); } catch (e) {}
     try { if (G.PREP_NAV) G.PREP_NAV.sync(root); } catch (e) {}   // the floating tab bar (prep-nav.js)
     try { tableFit(root); } catch (e) {}
+    try { wireRedrawDom(root); } catch (e) {}
     // MaiK buddy (prep-buddy.js): stands in the corner of a practice set only, gone on every other screen.
     try { if (G.PREP_BUDDY) G.PREP_BUDDY.sync(top === renderRun ? st.run : null, HOST); } catch (e) {}
   }
@@ -2888,16 +2889,136 @@
   }
   /* The explanation under the answer: the key line and topic notes when the item has x, else its stored text (old "*"
      bullets made into a list), else a plain "not written yet" line. */
+  /* Redrawn clinical figures (smd_redraw_figs flag): lazy-loaded once from redraw-figures-links.json
+     and shared across PrepNucleus MCQs, Lessons, and Flashcards via HOST. */
+  var rfData = null, rfP = null;
+  var RF_ZOOM_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>';
+  function redrawFigsOn() {
+    try {
+      if (G.SMD_IMGLIB && typeof G.SMD_IMGLIB.redrawFigsOn === "function") return !!G.SMD_IMGLIB.redrawFigsOn();
+      var q = (G.location && G.location.search ? String(G.location.search) : "").match(/[?&]redrawfigs=([^&]+)/);
+      if (q && q[1] != null) return q[1] === "1" || q[1] === "on" || q[1] === "true";
+      if (G.SMD_FLAGS && typeof G.SMD_FLAGS.isOn === "function") return !!G.SMD_FLAGS.isOn("smd_redraw_figs");
+      return !!(G.localStorage && G.localStorage.getItem("smd_redraw_figs") === "1");
+    } catch (e) { return false; }
+  }
+  function loadRedrawLinks() {
+    if (!redrawFigsOn()) return Promise.resolve(null);
+    if (rfData) return Promise.resolve(rfData);
+    if (rfP) return rfP;
+    var p = (G.SMD_IMGLIB && typeof G.SMD_IMGLIB.loadRedrawLinks === "function")
+      ? G.SMD_IMGLIB.loadRedrawLinks()
+      : (G.SMD_CONTENT && G.SMD_CONTENT.fetchJSON
+          ? G.SMD_CONTENT.fetchJSON("/kb/imglib/redraw-figures-links.json")
+          : (G.fetch ? G.fetch("/kb/imglib/redraw-figures-links.json").then(function (r) { if (!r || !r.ok) throw new Error(r && r.status); return r.json(); }) : Promise.resolve(null)));
+    rfP = Promise.resolve(p).then(function (d) { rfData = d; return d; }).catch(function () { rfP = null; return null; });
+    return rfP;
+  }
+  function redrawSrcUrl(raw) {
+    var s = String(raw || "");
+    if (!s) return "";
+    if (G.KBFigure && G.KBFigure.apiUrl) return G.KBFigure.apiUrl(s);
+    if (s.charAt(0) === "/" && G.SMD_API_BASE) s = G.SMD_API_BASE + s;
+    if (G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.signImageUrl) return G.PREP_BANK_CLIENT.signImageUrl(s);
+    return s;
+  }
+  function redrawFigsHtml(figs, actName, extraCls) {
+    if (!figs || !figs.length) return "";
+    var act = actName || "rfig-zoom", cls = extraCls ? " " + extraCls : "";
+    return '<div class="pn-rfigs" role="group" aria-label="Redrawn clinical figures">' + figs.slice(0, 2).map(function (f) {
+      var u = redrawSrcUrl(f.s), ar = Number(f.ar);
+      var st = (ar > 0 && isFinite(ar)) ? ' style="--ar:' + ar.toFixed(4) + '"' : "";
+      var attrs = (G.KBFigure && G.KBFigure.imgAttrs) ? G.KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
+      var cap = f.c ? (f.t + ": " + f.c) : f.t;
+      return '<figure class="pn-vfig pn-rfig' + cls + '">' +
+        '<button type="button" class="pn-vimg" data-act="' + esc(act) + '" data-u="' + esc(u) + '" data-id="' + esc(f.id || "") + '" data-cap="' + esc(cap) + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
+        '<span class="pn-rfig-box"' + st + '><img class="pn-rfig-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" decoding="async" onerror="window.PREP_BANK_CLIENT&&window.PREP_BANK_CLIENT.resignImg&&window.PREP_BANK_CLIENT.resignImg(this)"></span></button>' +
+        '<figcaption><b class="pn-rfig-t">' + esc(f.t) + "</b>" +
+        (f.c ? '<span class="pn-rfig-c">' + esc(f.c) + "</span>" : "") +
+        '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>" + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></span></figcaption></figure>";
+    }).join("") + "</div>";
+  }
+  function rankFigsByText(figs, text) {
+    if (!figs || figs.length <= 1 || !text) return figs ? figs.slice(0, 2) : [];
+    var ws = String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" "), set = {};
+    for (var i = 0; i < ws.length; i++) if (ws[i].length > 2) set[ws[i]] = 1;
+    var scored = figs.map(function (f, idx) {
+      var hay = String((f.t || "") + " " + (f.tg ? f.tg.join(" ") : "")).toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" "), sc = 0;
+      for (var j = 0; j < hay.length; j++) if (set[hay[j]]) sc++;
+      return { f: f, sc: sc, idx: idx };
+    });
+    scored.sort(function (a, b) { return b.sc - a.sc || a.idx - b.idx; });
+    return scored.slice(0, 2).map(function (x) { return x.f; });
+  }
+  function wireRedrawImgs(scope) {
+    if (scope && G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(scope, { selector: "img.pn-rfig-img" });
+  }
+  function openRedrawZoom(btn) {
+    if (!btn) return false;
+    var im = btn.querySelector ? btn.querySelector("img") : null;
+    var cur = im && im.currentSrc ? im.currentSrc : "";
+    var attr = im ? (im.getAttribute("src") || "") : "";
+    var live = cur || (attr && attr.charAt(0) !== "#" && attr.indexOf("data:image/gif") !== 0 ? attr : "");
+    var raw = live || (im && im.getAttribute("data-kb-src")) || btn.getAttribute("data-u") || "";
+    var src = redrawSrcUrl(raw);
+    if (live && (live.indexOf("blob:") === 0 || live.indexOf("data:") === 0 || live.indexOf("sig=") >= 0)) src = live;
+    var cap = btn.getAttribute("data-cap") || "";
+    var alt = (im && im.getAttribute("alt")) || cap || "Redrawn clinical figure";
+    if (G.PREP_VIEWER && G.PREP_VIEWER.open) return G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, from: btn });
+    var fig = null;
+    if (rfData && rfData.figures) fig = rfData.figures[btn.getAttribute("data-id")];
+    if (G.SMD_IMGLIB && G.SMD_IMGLIB.openList && fig) return G.SMD_IMGLIB.openList([fig], 0);
+    return false;
+  }
+  function mcqRedrawFigs(mid, hint) {
+    if (!rfData || !rfData.modules || !rfData.figures || !mid) return [];
+    var ids = rfData.modules[mid];
+    if (!ids || !ids.length) return [];
+    var list = ids.map(function (fid) { return rfData.figures[fid]; }).filter(Boolean);
+    return rankFigsByText(list, hint);
+  }
+  function mcqRedrawSlot(it, xo, why) {
+    if (!redrawFigsOn()) return "";
+    var mid = (it && (it._m || it.t)) || "";
+    if (!mid) return "";
+    var hint = String((it && it.q) || "") + " " + String((xo && xo.x && xo.x.key) || why || "");
+    if (rfData) {
+      var figs = mcqRedrawFigs(mid, hint);
+      return figs.length ? redrawFigsHtml(figs, "rfig-zoom", "pn-xfig") : "";
+    }
+    return '<div class="pn-rfig-slot" data-rf-m="' + esc(mid) + '" data-rf-q="' + esc(hint.slice(0, 220)) + '"></div>';
+  }
+  function wireRedrawDom(scope) {
+    if (!scope || !redrawFigsOn()) return;
+    wireRedrawImgs(scope);
+    var slots = scope.querySelectorAll ? scope.querySelectorAll(".pn-rfig-slot[data-rf-m]") : [];
+    if (!slots || !slots.length) return;
+    loadRedrawLinks().then(function () {
+      if (!rfData) return;
+      for (var i = 0; i < slots.length; i++) {
+        var sl = slots[i];
+        if (!sl.isConnected || sl.getAttribute("data-rf-done")) continue;
+        sl.setAttribute("data-rf-done", "1");
+        var figs = mcqRedrawFigs(sl.getAttribute("data-rf-m"), sl.getAttribute("data-rf-q"));
+        if (figs.length) {
+          sl.innerHTML = redrawFigsHtml(figs, "rfig-zoom", "pn-xfig");
+          wireRedrawImgs(sl);
+        }
+      }
+    });
+  }
+
   function whyHtml(it, xo, why, L, chosen) {
     // images placed in the explanation (imgPlace "exp") follow the notes, with the same tap to enlarge
     var fig = G.PREP_PYQ ? G.PREP_PYQ.figure(it, HOST, "exp") : "";
-    if (xo.x) return "<h3>Why " + L[it.a] + ' is right</h3><p class="pn-xkey">' + inlineMd(xo.x.key) + "</p>" + (xo.x.notes ? '<div class="pn-xnotes">' + mdLite(xo.x.notes) + "</div>" : "") + fig + (it._ax || it.ax ? '<p class="pn-mut pn-small pn-axby">Explanation written by MaiK AI. Report it if something looks wrong.</p>' : "");
-    if (why) return "<h3>" + (xo.r ? "Why " + L[it.a] + " is right" : "Explanation") + '</h3><div class="pn-exp">' + (lfExp(why) || xfExp(why, it) || mdLite(legacyExp(why))) + "</div>" + fig;
-    if (fig) return "<h3>Explanation</h3>" + fig;
+    var rfig = mcqRedrawSlot(it, xo, why);
+    if (xo.x) return "<h3>Why " + L[it.a] + ' is right</h3><p class="pn-xkey">' + inlineMd(xo.x.key) + "</p>" + (xo.x.notes ? '<div class="pn-xnotes">' + mdLite(xo.x.notes) + "</div>" : "") + fig + rfig + (it._ax || it.ax ? '<p class="pn-mut pn-small pn-axby">Explanation written by MaiK AI. Report it if something looks wrong.</p>' : "");
+    if (why) return "<h3>" + (xo.r ? "Why " + L[it.a] + " is right" : "Explanation") + '</h3><div class="pn-exp">' + (lfExp(why) || xfExp(why, it) || mdLite(legacyExp(why))) + "</div>" + fig + rfig;
+    if (fig) return "<h3>Explanation</h3>" + fig + rfig;
     // Nothing stored: MaiK writes one (autoExplain, /api/prep/explain), and the block fills in when it arrives.
-    if (!it || it._gone || !it.o) return '<p class="pn-mut">No explanation for this question.</p>';
+    if (!it || it._gone || !it.o) return '<p class="pn-mut">No explanation for this question.</p>' + rfig;
     if (autoExplain(it) && explainOf(it).x) return whyHtml(it, explainOf(it), "", L, chosen);
-    return '<div class="pn-ax" data-ax="' + axKey(it) + '" data-ch="' + (chosen >= 0 ? chosen : -1) + '" role="status" aria-live="polite"><h3>Explanation</h3><p class="pn-mut">' + (axState[axKey(it)] === "fail" ? 'The explanation could not be loaded. <button type="button" class="pn-link" data-act="axretry" data-v="' + axKey(it) + '">Try again</button>' : "MaiK is writing the explanation for this question...") + "</p></div>";
+    return '<div class="pn-ax" data-ax="' + axKey(it) + '" data-ch="' + (chosen >= 0 ? chosen : -1) + '" role="status" aria-live="polite"><h3>Explanation</h3><p class="pn-mut">' + (axState[axKey(it)] === "fail" ? 'The explanation could not be loaded. <button type="button" class="pn-link" data-act="axretry" data-v="' + axKey(it) + '">Try again</button>' : "MaiK is writing the explanation for this question...") + "</p></div>" + rfig;
   }
   /* Auto explanations (owner 2026-11-20: "I shouldnt see a single mcq without explanation"). An item with no exp, x, r
      or figure gets one written once by claude-haiku-5-5 on the server and kept there for every phone; this phone keeps
@@ -5459,6 +5580,7 @@
     if (a === "qotd") return qotdAnswer(+b.getAttribute("data-k"));
     if (a === "qotd-why") return qotdAnswer(-1);
     if (a === "fig-open") { if (G.SMD_FIG) G.SMD_FIG.openFig(b.getAttribute("data-f"), b.getAttribute("data-q"), b); return; }
+    if (a === "rfig-zoom") { openRedrawZoom(b); return; }
     if (a === "dlget") return download(b.getAttribute("data-s"));
     if (a === "dlrm") return removeDownload(b.getAttribute("data-s"));
     // PrepNucleus Pro (prep-pro.js): a lesson or card batch checks the free tier before it starts; "pro-" acts are its own.
@@ -5625,7 +5747,9 @@
     // MaiK modules (prep-qgen.js): the bank and overlay files of a module, for the owner's duplicate check on the server.
     modulePath: modulePath, overlaysOf: function (sid) { return overlaysOfSid(sid); },
     // Play (prep-play.js): record an answer given outside the runner (the feed), finish the run in progress.
-    record: function (it, k, cap) { record(it, k, cap); }, finish: function () { finish(); }, poolFor: poolFor, countFor: countFor };
+    record: function (it, k, cap) { record(it, k, cap); }, finish: function () { finish(); }, poolFor: poolFor, countFor: countFor,
+    // Redrawn figures (smd_redraw_figs): shared loader/renderer/viewer for lessons and flashcards.
+    redrawFigsOn: redrawFigsOn, loadRedrawLinks: loadRedrawLinks, redrawLinksData: function () { return rfData; }, redrawSrcUrl: redrawSrcUrl, redrawFigsHtml: redrawFigsHtml, wireRedrawImgs: wireRedrawImgs, openRedrawZoom: openRedrawZoom };
 
   var API_OBJ = { open: open, close: close, back: back, loadItems: function (subject, module) { return loadModule(subject, module); }, fixesFor: fixesFor,
     // After an editor saves or reverts a fix on this phone: forget the cached index and the loaded modules so the next open shows it.
