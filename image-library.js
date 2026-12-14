@@ -17,7 +17,7 @@
     try {
       var q = (G.location.search.match(/[?&]redrawfigs=([^&]+)/) || [])[1];
       if (q != null) return q === "1" || q === "on" || q === "true";
-      return G.localStorage.getItem("smd_redraw_figs") === "1";
+      return G.localStorage.getItem("smd_redraw_figs") !== "0";
     } catch (e) { return false; }
   }
   function imgUrl(src) {

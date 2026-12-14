@@ -25,7 +25,7 @@
 <!-- Fleet crash/error telemetry: registers global error + unhandledrejection handlers FIRST (before the
      app) so silent crashes are reported to /api/clientlog. Metadata only, never PHI. -->
 <script src="/client-errors.js?v=clog2"></script>
-<script src="/fastup-lazy.js?v=fl6"></script><script src="/lazy-boot.js?v=lb3-on2"></script><script src="/fastup-blur.js?v=fb3" defer></script>
+<script src="/fastup-lazy.js?v=fl6"></script><script src="/lazy-boot.js?v=lb3-on2-rdfon1"></script><script src="/fastup-blur.js?v=fb3" defer></script>
 <script src="/fastup-css.js?v=fc1" defer></script>
 <!-- Google Identity Services — required for the in-menu Google sign-in button to render. -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -2602,7 +2602,7 @@ window.openExternal = function (u) {
      actual book text instead of trusting its own recollection. Loaded before maik-local.js, which
      reads these globals lazily (only when a maik-lite question is actually asked). -->
 <script src="/kb/ai/maik-lite-rag.js?v=rag1-audOff-convo1002-native1-rdf1" defer></script>
-<script src="/kb/ai/maik-figs.js?v=mkfigs1" defer></script>
+<script src="/kb/ai/maik-figs.js?v=mkfigs1-rdfon1" defer></script>
 <!-- Claim-level grounding verifier (2026-09-18): checks each statement of an on-device answer against the
      retrieved passages on facts (doses, drugs, figures), not wording. Loaded before maik-local.js. -->
 <script src="/kb/ai/maik-grounding.js?v=ground1-nerdrugs1-codedb1-audOff-combo2-phfix1" defer></script>
@@ -2813,7 +2813,7 @@ window.openExternal = function (u) {
      licence gates), and store before screens (screens read window.SMD_CLINIX_PROGRESS at mount).
      Content itself is NOT bundled here - it is lazily fetched from /clinix/*.json on first open,
      deliberately unlike kardiox-content-pack.js which parses 1.9 MB on every page load. -->
-<script>/* smd_lazy_boot: CliniX entry scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinix",["/clinix-flags.js?v=cx14r925d928-media-pn2-on2","/clinix.js?v=cx14-lazy1-own4-obg1-cel1-nk1-mkai1-osce2-pn2-prac1-hyb1-cme1-rdf3"]);</script>
+<script>/* smd_lazy_boot: CliniX entry scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinix",["/clinix-flags.js?v=cx14r925d928-media-pn2-on2","/clinix.js?v=cx14-lazy1-own4-obg1-cel1-nk1-mkai1-osce2-pn2-prac1-hyb1-cme1-rdf3-rdfon1"]);</script>
 <!-- SURGX (SURGˣ) · Surgical Intelligence (additive, flag-gated smd_surgx; ON for testers, flip to
      false before any non-tester release - see surgx-flags.js). Scoped #surgxRoot + .sgx-* +
      SMD_SURGX_* globals. Flag off = clinix-style total no-op: surgx.js never mounts the root and
@@ -3246,7 +3246,7 @@ window.openExternal = function (u) {
 </script>
 <script>/* smd_lazy_boot: RadioAnatome scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("atlas",["/atlas.js?v=atlas5-imm1","/atlas3d.js?v=a3d20-body1-hap1"]);</script>
 <script>/* smd_lazy_boot: Ophthalmós scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("ophthalmos",["/ophthalmos-core.js?v=oph16","/ophthalmos-data.js?v=oph16","/ophthalmos-stage.js?v=oph16","/ophthalmos.js?v=oph16","/ophthalmos-screens.js?v=oph16","/ophthalmos-mcq.js?v=oph16","/ophthalmos-notes.js?v=oph16","/ophthalmos-retino-model.js?v=oph16","/ophthalmos-retino.js?v=oph16","/ophthalmos-neuro.js?v=oph16","/ophthalmos-tools-model.js?v=oph16","/ophthalmos-tools.js?v=oph16","/ophthalmos-learn.js?v=oph16","/ophthalmos-explore.js?v=oph16"]);</script>
-<script>/* smd_lazy_boot: Figures & Image Library */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("fig_viewer",["/fig-guide.js?v=fig18","/fig-viewer.js?v=fig19","/ilearn.js?v=il1-md1","/image-library.js?v=imglib7-video1-zoom2-inl2-attr1-kbimg1-rdf2"]);</script>
+<script>/* smd_lazy_boot: Figures & Image Library */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("fig_viewer",["/fig-guide.js?v=fig18","/fig-viewer.js?v=fig19","/ilearn.js?v=il1-md1","/image-library.js?v=imglib7-video1-zoom2-inl2-attr1-kbimg1-rdf2-rdfon1"]);</script>
 <script src="/image-watermark.js?v=wm4" defer></script>
 <script src="/image-zoom.js?v=iz2-nosave1" defer></script>
 <script src="/prep-viewer.js?v=pv-wm2-nosave1" defer></script>
@@ -3258,7 +3258,7 @@ window.openExternal = function (u) {
      Flag smd_prep, default ON ("0" or ?prep=0 turns it off). -->
 <script src="/prep-startup.js?v=pnstart5-hap1-skip1" defer></script>
 <script src="/prep-cohort-flags.js?v=pncoh1-on1" defer></script>
-<script src="/prep-loader.js?v=prep269" defer></script>
+<script src="/prep-loader.js?v=prep270" defer></script>
 <script src="/smd-speak.js?v=speak1" defer></script>
 <!-- Anaesthetica (Anaesthesia, code id narke): only the loader at boot; the engine and its files load on first open (narke-loader.js) -->
 <script src="/narke-loader.js?v=nrk16" defer></script>
