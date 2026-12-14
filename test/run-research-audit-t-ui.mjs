@@ -242,7 +242,7 @@ try {
   const initProg = await ev(`(() => {
     const p = document.querySelector('[data-rmd="proj-progress"]');
     const txt = p ? (p.innerText || '') : '';
-    const next = document.querySelector('[data-rmd-action="next-step"]');
+    const next = document.querySelector('[data-rmd-action="next-step"], #rmdStepBanner [data-rmd-action="help-next"]');
     const banner = document.querySelector('#researchMD .rmd-step-banner');
     const stepBack = document.querySelector('[data-rmd-action="step-back"]');
     return {
@@ -258,7 +258,7 @@ try {
   ok(initProg.noStepBackInitially, 'Step-back pill hidden on initial screen before any step history');
 
   // Click Next step -> should advance & show [data-rmd-action="step-back"]
-  await ev(`document.querySelector('[data-rmd-action="next-step"]').click(); 1`);
+  await ev(`document.querySelector('[data-rmd-action="next-step"], #rmdStepBanner [data-rmd-action="help-next"]').click(); 1`);
   await sleep(200);
   const afterNext = await ev(`(() => {
     const sb = document.querySelector('[data-rmd-action="step-back"]');
