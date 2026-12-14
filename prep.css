@@ -914,6 +914,9 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 /* ---- sheets: a real grab handle, drag state, a sticky action bar on scrolling sheets ---- */
 .pn-root .pn-sheet { --pn-sheet: var(--pn-card); }
 .pn-root .pn-grab { position: relative; flex: 0 0 auto; touch-action: none; }
+/* The sheet drag also starts from the header row (prep.js bindSheetDrag); without none here Android Chrome
+   claimed a downward header drag as overscroll and pointercancelled the sheet drag (2026-12-15). */
+.pn-root .pn-sheet-h { touch-action: none; }
 .pn-root .pn-grab::before { content: ""; position: absolute; inset: -14px -120px -12px; }
 .pn-root .pn-sheet > * { flex-shrink: 0; }
 .pn-root .pn-sheet.pn-drag { will-change: transform; }
