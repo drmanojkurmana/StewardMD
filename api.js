@@ -156,6 +156,16 @@
     document.body.appendChild(root);
     root.querySelector("#dbBrandBtn").addEventListener("click", openDrawer);
     root.querySelector("#dbDwx").addEventListener("click", closeDrawer);
+    root.addEventListener("click", function (e) {
+      var row = pickCb && e.target && e.target.closest ? e.target.closest(".db-pick[data-pick-id]") : null;
+      if (!row) return;
+      var id = row.getAttribute("data-pick-id"), hit = null;
+      for (var i = 0; i < st.brands.length; i++) if (String(st.brands[i].id) === id) { hit = st.brands[i]; break; }
+      if (!hit) return;
+      var cb = pickCb; pickCb = null;
+      close();
+      try { cb(hit); } catch (err) {}
+    });
     root.querySelector("#dbScrim").addEventListener("click", closeDrawer);
     root.querySelector("#dbBack").addEventListener("click", function () {
       closeDrawer(); if (st.name) { st.name = null; renderList(); } else close();
@@ -725,6 +735,12 @@
   }
   function brandHTML(b) {
     var meta = [b.form, b.pack].filter(Boolean).join(" · ");
+    // Pick mode (opened from BugCompass Start war): each brand is a real button that hands the brand back.
+    if (pickCb) return '<button type="button" class="db-brand db-pick' + (b.discontinued ? " disc" : "") + '" data-pick-id="' + esc(String(b.id)) + '" aria-label="Use ' + esc(b.brand) + ' in the prescription">' +
+      '<span class="db-brand-main"><span class="db-brand-name">' + esc(b.brand) + '</span>' +
+      '<span class="db-brand-mfr">' + esc(b.manufacturer || "—") + '</span>' +
+      (meta ? '<span class="db-brand-meta">' + esc(meta) + '</span>' : '') + '</span>' +
+      '<span class="db-brand-price">' + (b.mrp != null ? esc(inr(b.mrp)) : '<span class="db-na">—</span>') + '</span></button>';
     return '<div class="db-brand' + (b.discontinued ? " disc" : "") + '">' +
       '<div class="db-brand-main"><div class="db-brand-name">' + esc(b.brand) + (b.discontinued ? ' <span class="db-disc">discontinued</span>' : '') + '</div>' +
       '<div class="db-brand-mfr">' + esc(b.manufacturer || "—") + '</div>' +
@@ -1010,6 +1026,7 @@
           '</div>' +
         '</div>' +
       '</div>' +
+      (pickCb ? '<div class="db-pick-hint">Tap a brand to use it in your prescription</div>' : '') +
       '<div id="dbBrands" class="db-brand-list">' + brandsBody + '</div>' +
       '<div id="dbMore"></div>';
     var bqi = dw.querySelector("#dbBrandQ");
@@ -1176,7 +1193,7 @@
     root.classList.add("on"); document.body.classList.add("db-lock");
     renderList();
   }
-  function close() { if (root) { closeDrawer(); var bb = root.querySelector("#dbBrandBtn"); if (bb) bb.style.display = "none"; root.classList.remove("on"); document.body.classList.remove("db-lock"); root.style.transform = ""; } }
+  function close() { pickCb = null; if (root) { closeDrawer(); var bb = root.querySelector("#dbBrandBtn"); if (bb) bb.style.display = "none"; root.classList.remove("on"); document.body.classList.remove("db-lock"); root.style.transform = ""; } }
   // Demo-A sheet gesture: 1:1 drag on the grab handle dismisses, with rubber-band resistance.
   function attachSheetGestures() {
     if (!root) return;
@@ -1189,6 +1206,7 @@
     grab.addEventListener("pointercancel", function () { drag = false; root.style.transform = ""; dy = 0; });
   }
   var dwOpen = false;
+  var pickCb = null;
   function openDrawer() { dwOpen = true; if (!root) return; var s = root.querySelector("#dbScrim"), d = root.querySelector("#dbDrawer"); if (s) s.classList.add("on"); if (d) d.classList.add("on"); }
   function closeDrawer() { dwOpen = false; closeSortMenu(); if (!root) return; var s = root.querySelector("#dbScrim"), d = root.querySelector("#dbDrawer"); if (s) s.classList.remove("on"); if (d) d.classList.remove("on"); }
   document.addEventListener("click", function (e) {
@@ -1641,6 +1659,10 @@
       "#dbOverlay#dbOverlay #dbDrawer .db-brand{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line,#d7dee3);border-radius:12px;background:var(--panel,#fff);padding:12px 14px;box-shadow:0 1px 2px rgba(15,23,42,.03)}",
       "body.dark #dbOverlay#dbOverlay #dbDrawer .db-brand{box-shadow:none}",
       "#dbOverlay#dbOverlay #dbDrawer .db-brand.disc{opacity:.62}",
+      "#dbOverlay#dbOverlay #dbDrawer button.db-pick{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-pick .db-brand-main,#dbOverlay#dbOverlay #dbDrawer .db-pick .db-brand-name,#dbOverlay#dbOverlay #dbDrawer .db-pick .db-brand-mfr,#dbOverlay#dbOverlay #dbDrawer .db-pick .db-brand-meta{display:block}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-pick .db-brand-main{flex:1;min-width:0}",
+      "#dbOverlay#dbOverlay #dbDrawer .db-pick-hint{font-size:13px;color:var(--slate,#5b6b75);margin:0 2px 8px}",
       "#dbOverlay#dbOverlay #dbDrawer .db-brand-main{flex:1;min-width:0}",
       "#dbOverlay#dbOverlay #dbDrawer .db-brand-name{font:600 14.5px/1.3 var(--sans,system-ui);color:var(--ink,#14202b);overflow-wrap:anywhere}",
       "#dbOverlay#dbOverlay #dbDrawer .db-disc{font-size:9.5px;font-weight:700;background:var(--red-bg,#fbe7e9);color:var(--red,#ab1c2c);border-radius:4px;padding:1px 5px;vertical-align:middle;text-transform:uppercase;margin-left:4px}",
@@ -1751,7 +1773,8 @@
 
   window.MEDAPI = MEDAPI;
   // Opens a molecule with its "Available brands" drawer already open (BugCompass "See all brands").
-  function openBrands(name) { dwOpen = true; openComposition(name); }
+  // opts.onPick(brand): pick mode. Tapping a brand returns it and closes the Drugs screen (BugCompass Start war).
+  function openBrands(name, opts) { pickCb = (opts && typeof opts.onPick === "function") ? opts.onPick : null; dwOpen = true; openComposition(name); }
   var MEDDB = { openList: openList, openComposition: openComposition, openBrands: openBrands, close: close,
     _clinical: { clinicalKey: clinicalKey, goldFor: goldFor, compClass: compClass, nppaCeilingHTML: nppaCeilingHTML, nppaDrawerHTML: nppaDrawerHTML, sortBrands: sortBrands } };   // test seam (node --test)
   window.MEDDB = MEDDB;
