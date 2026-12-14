@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "40 hand-written clinician questions across all 10 specialties (including natural paraphrases and symptom-led queries) to tune and evaluate MaiK figure HybridRAG (hit@2).",
+  "description": "45 hand-written clinician questions across all 10 specialties and 5 procedure animations (including natural paraphrases and symptom-led queries) to tune and evaluate MaiK figure HybridRAG (hit@2).",
   "questions": [
     {
       "id": "q01",
@@ -241,6 +241,36 @@
       "q": "pork tapeworm life cycle causing neurocysticercosis",
       "expected": ["rdf-trop-104-p475"],
       "book": "tropical-medicine"
+    },
+    {
+      "id": "q41",
+      "q": "how to do a cricothyroidotomy",
+      "expected": ["rdf-proc-scalpel_bougie_cricothyroidotomy_3d"],
+      "book": "procedures"
+    },
+    {
+      "id": "q42",
+      "q": "passive leg raise test",
+      "expected": ["rdf-proc-passive_leg_raising_test_3d"],
+      "book": "procedures"
+    },
+    {
+      "id": "q43",
+      "q": "how to insert an intraosseous needle in the proximal tibia",
+      "expected": ["rdf-proc-intraosseous_cannulation_proximal_tibia_3d"],
+      "book": "procedures"
+    },
+    {
+      "id": "q44",
+      "q": "how to perform Seldinger technique for vascular cannulation",
+      "expected": ["rdf-proc-seldinger_cannulation_3d"],
+      "book": "procedures"
+    },
+    {
+      "id": "q45",
+      "q": "how to measure cardiac output by thermodilution with pulmonary artery catheter",
+      "expected": ["rdf-proc-thermodilution_cardiac_output_3d"],
+      "book": "procedures"
     }
   ],
   "negatives": [

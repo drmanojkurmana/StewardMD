@@ -1,6 +1,6 @@
 /* test/maik-figs.test.mjs — MaiK figure HybridRAG (kb/ai/maik-figs.js + tools/build-figs-vec.mjs).
  * Pins: flag gating (off -> null), BM25 reuse via maik-lite-rag.js, int8 dense scoring,
- * RRF fusion (k=60), relevance floor filtering, max-2 cap, and 40-question fixture evaluation. */
+ * RRF fusion (k=60), relevance floor filtering, max-2 cap, and 45-question fixture evaluation. */
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -110,7 +110,7 @@ test("int8 dense vectors + hybrid search work when embedder is ready and degrade
   assert.equal(bmOnly[0].id, "rdf-b");
 });
 
-test("build-figs-vec helpers strip internal provenance and bundle data matches 1,912-figure bank", () => {
+test("build-figs-vec helpers strip internal provenance and bundle data matches 2,145-figure bank (incl. 5 procedures)", () => {
   const compacted = compactFigure({
     id: "rdf-x", src: "/api/prep/bank/figs-redraw/x.webp", title: "T", caption: "C", alt: "A",
     tags: ["t1"], system: "Cardiology", kind: "diagram", w: 1600, h: 800,
@@ -122,20 +122,34 @@ test("build-figs-vec helpers strip internal provenance and bundle data matches 1
 
   const data = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-data.json", import.meta.url), "utf8"));
   const vecMeta = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-vec.json", import.meta.url), "utf8"));
-  assert.equal(data.items.length, 1912);
-  assert.equal(vecMeta.rows, 1912);
+  const vecBin = readFileSync(new URL("../kb/ai/maik-figs-vec.i8", import.meta.url));
+  assert.equal(data.items.length, 2145);
+  assert.equal(vecMeta.rows, 2145);
+  assert.equal(vecMeta.ids.length, 2145);
+  assert.equal(vecBin.byteLength, 2145 * 768);
   assert.equal(vecMeta.dims, 768);
   assert.equal(vecMeta.docPrefix, "title: none | text: ");
   assert.equal(vecMeta.queryPrefix, "task: search result | query: ");
+
+  const procs = data.items.filter((x) => x.k === "procedure");
+  assert.equal(procs.length, 5);
+  const vecIdSet = new Set(vecMeta.ids);
+  const F = fresh();
+  for (const p of procs) {
+    assert.ok(p.id.startsWith("rdf-proc-"));
+    assert.ok(vecIdSet.has(p.id), `missing vector id ${p.id}`);
+    assert.equal("provenance" in p, false);
+    assert.equal(F.viewerItem(p).k, "Procedure");
+  }
 });
 
-test("40-question fixture (test/fixtures/maik-figs-questions.json) has valid schema and strong BM25 hit@2", async () => {
+test("45-question fixture (test/fixtures/maik-figs-questions.json) has valid schema and strong BM25 hit@2", async () => {
   const F = fresh();
   F.reset();
   const fixtures = JSON.parse(readFileSync(new URL("./fixtures/maik-figs-questions.json", import.meta.url), "utf8"));
   const data = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-data.json", import.meta.url), "utf8"));
   const idSet = new Set(data.items.map((x) => x.id));
-  assert.equal(fixtures.questions.length, 40);
+  assert.equal(fixtures.questions.length, 45);
   for (const item of fixtures.questions) {
     assert.ok(item.q && item.expected.length > 0, `invalid fixture ${item.id}`);
     for (const id of item.expected) assert.ok(idSet.has(id), `missing expected id ${id}`);
@@ -146,7 +160,7 @@ test("40-question fixture (test/fixtures/maik-figs-questions.json) has valid sch
     assert.ok(res.length <= 2);
     if (res.some((r) => item.expected.includes(r.id))) hits++;
   }
-  assert.ok(hits >= 36, `BM25 hit@2 expected >=36/40, got ${hits}/40`);
+  assert.ok(hits >= 39, `BM25 hit@2 expected >=39/45, got ${hits}/45`);
 });
 
 test("kb/ai/maik-figs.js uses ES5 syntax only (no let/const/arrow/class/template literals)", () => {
