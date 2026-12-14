@@ -1140,6 +1140,7 @@
           errEl.hidden = false;
         }
         if (targetInp) setFieldError(targetInp, "pcSetupErr", true);
+        if (msg) { try { window.SMD_HAPTICS && SMD_HAPTICS.error(); } catch (e0) {} }
       }
       if (pw.length < 12) { showErr("Use at least 12 characters for your clinic passcode.", pwInp); return; }
       if (pw !== pw2) { showErr("Passcodes do not match.", pw2Inp); return; }

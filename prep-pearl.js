@@ -103,7 +103,7 @@
     doc.addEventListener("click", function (e) {
       var t = e.target;
       var c = t.closest && t.closest("[data-pearl-copy]");
-      if (c && !c.hasAttribute("data-copy-id")) { var txt = c.getAttribute("data-pearl-copy"); if (typeof navigator !== "undefined" && navigator.clipboard) navigator.clipboard.writeText(txt); var old = c.textContent; c.textContent = "Copied"; setTimeout(function () { c.textContent = old; }, 1200); return; }
+      if (c && !c.hasAttribute("data-copy-id")) { var txt = c.getAttribute("data-pearl-copy"); if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); var old = c.textContent; c.textContent = "Copied"; setTimeout(function () { c.textContent = old; }, 1200); return; }
       if (c) return; /* data-copy-id chips are handled by prep-action-row (single Copied status) */
       var cl = t.closest && t.closest("[data-pearl-close]");
       if (cl) { closeSheet(doc); return; }

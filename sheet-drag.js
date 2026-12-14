@@ -210,6 +210,7 @@
     }
     var v = st.tr ? st.tr.velocity() : 0, y = st.base + rubber(st.dy), totalDy = st.base + st.dy;
     if (shouldDismiss(totalDy, v, st.h)) {
+      try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (x) {}
       var finish = function () {
         // Leave the sheet parked off-screen while the app closes it, then hand styling back to CSS.
         try { st.dismiss.close(); } catch (x) {}

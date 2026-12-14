@@ -2325,7 +2325,7 @@
     var txt = summaryText(state);
     try {
       if (G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
-        G.navigator.clipboard.writeText(txt).then(function () { if (G.toast) G.toast("Pathway summary copied"); }, function () { if (G.toast) G.toast("Copy failed"); });
+        G.navigator.clipboard.writeText(txt).then(function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} if (G.toast) G.toast("Pathway summary copied"); }, function () { if (G.toast) G.toast("Copy failed"); });
       } else if (G.toast) { G.toast("Clipboard unavailable"); }
     } catch (e) { if (G.toast) G.toast("Copy failed"); }
   }

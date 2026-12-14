@@ -461,6 +461,7 @@
       var b = e.target; while (b && b !== hostEl && !b.getAttribute("data-ink")) b = b.parentNode;
       if (!b || b.getAttribute("data-ink") !== "width") return;
       pressTimer = setTimeout(function () {
+        try { G.SMD_HAPTICS && G.SMD_HAPTICS.medium(); } catch (x) {}
         var V = api.getV(), s = settingsOf(api), ts = toolSettings(s, V.tool), i = +b.getAttribute("data-v");
         var val = G.prompt("Width preset " + (i + 1) + " (1 to 12)", String(Math.round(ts.widths[i] * 1500)));
         var n = parseFloat(val); if (n >= 1 && n <= 12) { ts.widths[i] = n / 1500; persist(api); }
@@ -570,7 +571,7 @@
         var shape = recognizeShape(cur.pts, cachedW || ov.clientWidth, cachedH || ov.clientHeight);
         if (!shape) return;
         cur._free = cur.pts; cur.pts = shape.pts; cur.snap = shape.kind; snapped = shape;
-        try { if (G.navigator && G.navigator.vibrate) G.navigator.vibrate(8); } catch (x) {}
+        try { G.SMD_HAPTICS && G.SMD_HAPTICS.medium(); } catch (x) {}
         drawPredicted();
       }, 500);
     }

@@ -765,8 +765,8 @@
   function shareCase(out) {
     if (window.CASESHARE && CASESHARE.shareCurrent) { try { CASESHARE.shareCurrent(); return; } catch (e) {} }
     var txt = caseText();
-    try { if (navigator.share) { navigator.share({ title: "StewardMD — Clinical decision", text: txt }).catch(function () {}); return; } } catch (e) {}
-    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt); toast("Case copied to clipboard"); return; } } catch (e) {}
+    try { if (navigator.share) { navigator.share({ title: "StewardMD — Clinical decision", text: txt }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Case copied to clipboard"); return; } } catch (e) {}
     toast("Sharing not supported here");
   }
   // Build the full differential (all DDs) from the reasoning engine for the current findings.
@@ -2471,7 +2471,7 @@
       if(row){e.preventDefault();armMove(true);return beginDrag(row,row.parentElement,".hv-tool-tog","data-tool",e);}
       var tile=e.target.closest("#rnavToolsGrid .rnav-tile:not(.addtool):not([data-reorder-ghost])"),grid=tile&&tile.parentElement;
       if(!grid)return;clearPress();armMove(true);
-      function start(){clearPress();homeEditMode(true);beginDrag(tile,grid,".rnav-tile:not(.addtool):not([data-reorder-ghost])","data-act",e);}
+      function start(){clearPress();if(!_reorderMode){try{window.SMD_HAPTICS&&SMD_HAPTICS.medium();}catch(x){}}homeEditMode(true);beginDrag(tile,grid,".rnav-tile:not(.addtool):not([data-reorder-ghost])","data-act",e);}
       if(_reorderMode){e.preventDefault();start();return;}
       pending={id:e.pointerId,x:e.clientX,y:e.clientY};_pressT=setTimeout(start,450);
     });
@@ -3258,7 +3258,7 @@
         // Past the threshold: leave the transform at its dragged offset and let dialog-motion.js's
         // Motion-driven close (.hv-sheet is in its SEL) carry it the rest of the way down — one
         // continuous slide, not a snap back to open followed by a separate close animation.
-        function end() { if (!drag) return; drag = false; sh.style.transition = ""; var far = dy > 90; if (far) closeSheet(); else sh.style.transform = ""; }
+        function end() { if (!drag) return; drag = false; sh.style.transition = ""; var far = dy > 90; if (far) { try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e) {} closeSheet(); } else sh.style.transform = ""; }
         sh.addEventListener("touchend", end); sh.addEventListener("touchcancel", end);
       })(s);
       try { injectCSS(); } catch (e) {}
@@ -4326,8 +4326,8 @@
         copy.hidden = false;
         copy.onclick = function () {
           try {
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id);
-            else { var t = document.createElement("textarea"); t.value = id; document.body.appendChild(t); t.select(); document.execCommand("copy"); document.body.removeChild(t); }
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {});
+            else { var t = document.createElement("textarea"); t.value = id; document.body.appendChild(t); t.select(); if (document.execCommand("copy")) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } document.body.removeChild(t); }
             if (window.toast) toast("StewardMD ID copied");
           } catch (e) {}
         };
@@ -9372,7 +9372,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
                   b.dataset.busy = "1";
                   maikActIcon(b, label, label === "Copy" ? "Copied" : label === "Edit" ? "Editing" : "Done"); b.classList.add("done");
                   setTimeout(function () { maikActIcon(b, label); b.classList.remove("done"); delete b.dataset.busy; }, 1200);
-                  try { if (navigator.vibrate) navigator.vibrate(8); } catch (e2) {}
+                  if (label !== "Copy") { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e2) {} }
                 });
                 return b;
               }
@@ -9381,7 +9381,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
                 var txt = "";
                 try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-tiernote,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); txt = cl.innerText.trim(); } catch (e) { try { txt = host.innerText; } catch (e2) {} }
                 var okMsg = function () { try { toast("Copied"); } catch (e) {} };
-                try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(okMsg, okMsg); else okMsg(); } catch (e) { okMsg(); }
+                try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} okMsg(); }, okMsg); else okMsg(); } catch (e) { okMsg(); }
               }));
               acts.appendChild(act("Regenerate", function () {
                 // Drop the cached render for this question, ask for sampling jitter, and re-run the SAME
@@ -9938,7 +9938,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         b.addEventListener("click", function () {
           if (label === "Copy") {
             var txt = maikAnswerText(host), ok = function () { try { toast("Copied"); } catch (e) {} };
-            try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, ok); else ok(); } catch (e) { ok(); }
+            try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} ok(); }, ok); else ok(); } catch (e) { ok(); }
           } else if (label === "Regenerate") {
             if (_maikBusy || !q) return;
             try { delete _maikCache[maikCacheKey(q, maikActiveCase())]; } catch (e) {}
@@ -9979,7 +9979,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             }
             return;
           } else return;
-          try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+          try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e) {}
         });
       });
     }
@@ -10064,12 +10064,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function maikExpClose() { var p = sheet.querySelector("#maikExpMenu"); if (p) p.remove(); document.removeEventListener("pointerdown", maikExpOutside, true); }
     function maikExpOutside(ev) { var p = sheet.querySelector("#maikExpMenu"), b = sheet.querySelector("#maikExport"); if (p && !p.contains(ev.target) && ev.target !== b && !(b && b.contains(ev.target))) maikExpClose(); }
     function maikCopyText(text) {
-      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { toast("Copied conversation."); }, function () { maikCopyFallback(text); }); return; } } catch (e) {}
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Copied conversation."); }, function () { maikCopyFallback(text); }); return; } } catch (e) {}
       maikCopyFallback(text);
     }
-    function maikCopyFallback(text) { try { var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0;left:-9999px"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Copied conversation."); } catch (e) { toast("Couldn’t export — please try again."); } }
+    function maikCopyFallback(text) { try { var ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0;left:-9999px"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand("copy"); ta.remove(); if (okc) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } toast("Copied conversation."); } catch (e) { toast("Couldn’t export — please try again."); } }
     function maikExportText(tr) {
-      try { if (navigator.share) { navigator.share({ title: "MaiK conversation", text: tr.text }).catch(function () {}); return; } } catch (e) {}
+      try { if (navigator.share) { navigator.share({ title: "MaiK conversation", text: tr.text }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
       try { var blob = new Blob([tr.text], { type: "text/plain" }); var url = URL.createObjectURL(blob); var a = document.createElement("a"); a.href = url; a.download = "maik-conversation.txt"; document.body.appendChild(a); a.click(); setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 800); toast("Saved conversation."); } catch (e) { maikCopyText(tr.text); }
     }
     function maikExportPDF(tr) {
@@ -10078,6 +10078,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // is why "Save as PDF" was silently giving text). Web: keep print-to-PDF.
       if (window.SMD_IS_NATIVE && window.SMD_NATIVE && SMD_NATIVE.sharePdfFromHtml) {
         toast("Building PDF…");
+        try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
         SMD_NATIVE.sharePdfFromHtml(full, "maik-conversation", "MaiK conversation").catch(function () { toast("Couldn’t make a PDF, so sharing it as text."); maikExportText(tr); });
         return;
       }
@@ -10333,7 +10334,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // continuous slide, not a snap back to open followed by a separate close animation.
       // The sheet owns its motion (data-own-motion, maik-polish.css): clearing the inline offset lets the
       // CSS transition carry it from where the finger let go, down to closed or back up to open.
-      function end() { if (!drag) return; drag = false; sheet.style.transition = ""; sheet.style.borderTopLeftRadius = ""; sheet.style.borderTopRightRadius = ""; var far = dy > 90; sheet.style.transform = ""; if (far) close(); }
+      function end() { if (!drag) return; drag = false; sheet.style.transition = ""; sheet.style.borderTopLeftRadius = ""; sheet.style.borderTopRightRadius = ""; var far = dy > 90; sheet.style.transform = ""; if (far) { try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e) {} close(); } }
       [_grab, hd].forEach(function (el) {
         if (!el) return;
         el.addEventListener("touchstart", start, { passive: true });
@@ -10810,7 +10811,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (!utxt) return;
         if (uAct.hasAttribute("data-maik-ucopy")) {
           var uok = function () { try { toast("Copied"); } catch (e) {} };
-          try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(utxt).then(uok, uok); else uok(); } catch (e) { uok(); }
+          try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(utxt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} uok(); }, uok); else uok(); } catch (e) { uok(); }
         } else {
           try { qEl.value = utxt; qEl.focus(); qEl.setSelectionRange(utxt.length, utxt.length); } catch (e) {}
         }
@@ -11283,7 +11284,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     if (micBtn) {
       micBtn.addEventListener("click", function () { if (longPressed) { longPressed = false; return; } scTap(); });
       if (INLINE_MIC) {
-        micBtn.addEventListener("pointerdown", function () { longPressed = false; lpTimer = setTimeout(function () { if (recActive || recStopping) return; longPressed = true; scChooser(false); }, 500); });
+        micBtn.addEventListener("pointerdown", function () { longPressed = false; lpTimer = setTimeout(function () { if (recActive || recStopping) return; longPressed = true; try { window.SMD_HAPTICS && SMD_HAPTICS.medium(); } catch (e0) {} scChooser(false); }, 500); });
         var scClrLP = function () { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
         micBtn.addEventListener("pointerup", scClrLP); micBtn.addEventListener("pointerleave", scClrLP); micBtn.addEventListener("pointercancel", scClrLP);
       }
@@ -12173,26 +12174,30 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       }, { passive: true });
     }
     // pull to refresh (touch only; native-feeling resistance)
-    var ptr = root.querySelector(".mu-ptr"), ic = ptr && ptr.querySelector(".mu-ptr-ic"), y0 = null, pull = 0, MAX = 76, GO = 58;
+    var ptr = root.querySelector(".mu-ptr"), ic = ptr && ptr.querySelector(".mu-ptr-ic"), y0 = null, pull = 0, MAX = 76, GO = 58, ptrArmed = false;
     if (sc && ptr) {
-      sc.addEventListener("touchstart", function (e) { if (sc.scrollTop <= 0 && !ptr.classList.contains("is-loading")) { y0 = e.touches[0].clientY; pull = 0; ptr.style.transition = "none"; } else y0 = null; }, { passive: true });
+      sc.addEventListener("touchstart", function (e) { ptrArmed = false; if (sc.scrollTop <= 0 && !ptr.classList.contains("is-loading")) { y0 = e.touches[0].clientY; pull = 0; ptr.style.transition = "none"; } else y0 = null; }, { passive: true });
       sc.addEventListener("touchmove", function (e) {
         if (y0 == null) return;
-        var dy = e.touches[0].clientY - y0; if (dy <= 0) { pull = 0; ptr.style.height = "0px"; return; }
+        var dy = e.touches[0].clientY - y0; if (dy <= 0) { pull = 0; ptr.style.height = "0px"; ptrArmed = false; return; }
         pull = Math.min(MAX, dy * 0.45);
         ptr.style.height = pull + "px";
         if (ic) { ic.style.opacity = String(Math.min(1, pull / GO)); ic.style.transform = "rotate(" + (pull / GO) * 270 + "deg)"; }
-        ptr.classList.toggle("is-armed", pull >= GO);
+        var isArmed = pull >= GO;
+        ptr.classList.toggle("is-armed", isArmed);
+        if (isArmed && !ptrArmed) { ptrArmed = true; try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (e0) {} }
+        else if (!isArmed && ptrArmed) { ptrArmed = false; }
       }, { passive: true });
       sc.addEventListener("touchend", function () {
-        if (y0 == null) return; y0 = null;
+        if (y0 == null) return; y0 = null; ptrArmed = false;
         ptr.style.transition = "";
         if (pull >= GO && _activeTab === "updates") {
           ptr.classList.add("is-loading"); ptr.style.height = "48px";
-          try { if (window.SMD_haptic) SMD_haptic("light"); } catch (e) {}
+          try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e) {}
           muLoadFeed(true, true);
         } else if (pull >= GO && _activeTab === "notices") {
           ptr.classList.add("is-loading"); ptr.style.height = "48px";
+          try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e) {}
           fetchNotices().then(function () { renderNotices(); muPtrDone(); });
         } else ptr.style.height = "0px";
         ptr.classList.remove("is-armed"); pull = 0;
@@ -12268,8 +12273,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     var sh = body.querySelector("#dtShare");
     if (sh) sh.addEventListener("click", function () {
       var url = it.url || location.href, txt = it.title || "StewardMD medical update";
-      if (navigator.share) { navigator.share({ title: txt, url: url }).catch(function () {}); }
-      else { try { navigator.clipboard.writeText(txt + " — " + url); toast("Link copied"); } catch (e) {} }
+      if (navigator.share) { navigator.share({ title: txt, url: url }).catch(function () {}); try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} }
+      else { try { navigator.clipboard.writeText(txt + " — " + url).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Link copied"); } catch (e) {} }
     });
     var dl = body.querySelector("#dtDelete");
     if (dl) dl.addEventListener("click", function () {

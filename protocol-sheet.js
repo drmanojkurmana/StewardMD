@@ -1633,6 +1633,7 @@
 
     var N = G.SMD_NATIVE;
     if (G.SMD_IS_NATIVE && N && N.sharePdfFromHtml) {
+      try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
       N.sharePdfFromHtml(fullHtml, name, "StewardMD - " + (pr.name || "Protocol sheet")).catch(function () {
         if (G.SMD_PDF && G.SMD_PDF.fromHtml) {
           G.SMD_PDF.fromHtml(fullHtml, name, "StewardMD - " + (pr.name || "Protocol sheet")).catch(function () {

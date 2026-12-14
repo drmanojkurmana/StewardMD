@@ -2906,8 +2906,8 @@
         var SheetApi = (typeof window !== "undefined" && window.CodeBlueSheet) || null;
         var dtext = SheetApi && SheetApi.renderText ? SheetApi.renderText(SheetApi.parsePayload(dpayload)) : JSON.stringify(dpayload);
         var nav2 = (typeof navigator !== "undefined") ? navigator : {};
-        if (typeof nav2.share === "function") nav2.share({ text: dtext });
-        else if (nav2.clipboard && nav2.clipboard.writeText) nav2.clipboard.writeText(dtext);
+        if (typeof nav2.share === "function") { try { typeof window !== "undefined" && window.SMD_HAPTICS && window.SMD_HAPTICS.light(); } catch (e0) {} nav2.share({ text: dtext }); }
+        else if (nav2.clipboard && nav2.clipboard.writeText) nav2.clipboard.writeText(dtext).then(function () { try { typeof window !== "undefined" && window.SMD_HAPTICS && window.SMD_HAPTICS.success(); } catch (e0) {} }, function () {});
       } catch (eShare) {}
       return;
     }

@@ -242,6 +242,7 @@
   function copyTextToClipboard(text, cb) {
     if (G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
       G.navigator.clipboard.writeText(text).then(function () {
+        try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {}
         cb(true);
       }).catch(function () {
         fallbackCopy(text, cb);
@@ -261,6 +262,7 @@
       ta.select();
       var ok = D.execCommand("copy");
       D.body.removeChild(ta);
+      if (ok) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} }
       cb(ok);
     } catch (e) {
       cb(false);

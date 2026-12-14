@@ -1683,7 +1683,7 @@
     if (a === "go-convert") return go("convert");
     if (a === "go-history") return go("history");
     if (a === "hist-filter") { st.histFilter = t.getAttribute("data-v"); var hb = document.querySelectorAll('[data-ins="hist-filter"]'); for (var hi = 0; hi < hb.length; hi++) hb[hi].setAttribute("aria-pressed", hb[hi].getAttribute("data-v") === st.histFilter); renderHistList(); return; }
-    if (a === "hist-export") { var csv = histCSV(); try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(csv); } catch (e) {} if (window.toast) toast("Dose history CSV copied to clipboard"); else t.textContent = "Copied"; return; }
+    if (a === "hist-export") { var csv = histCSV(); try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(csv).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); } catch (e) {} if (window.toast) toast("Dose history CSV copied to clipboard"); else t.textContent = "Copied"; return; }
     if (a === "conv-confirm") {
       var cc = document.querySelector(".ins-cta"); if (cc && cc.disabled) return;
       if (cc) cc.style.display = "none";

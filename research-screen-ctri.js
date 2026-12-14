@@ -215,6 +215,7 @@
       var txt = textEl ? (textEl.textContent || "") : "";
       if (!txt) return;
       var markCopied = function () {
+        try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {}
         btn.textContent = "Copied!";
         setTimeout(function () { btn.textContent = "Copy"; }, 2000);
       };

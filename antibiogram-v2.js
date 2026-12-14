@@ -556,7 +556,7 @@
     if (window.SMD_IS_NATIVE && P && P.Filesystem && P.Filesystem.writeFile && P.Filesystem.getUri && P.Share && P.Share.share) {
       return P.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" })
         .then(function () { return P.Filesystem.getUri({ path: name, directory: "CACHE" }); })
-        .then(function (r) { return P.Share.share({ title: name, files: [r.uri], dialogTitle: "Save or share" }); });
+        .then(function (r) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: name, files: [r.uri], dialogTitle: "Save or share" }); });
     }
     try {
       var b = new Blob([text], { type: mime || "text/csv" }), u = URL.createObjectURL(b), a = document.createElement("a");
@@ -647,7 +647,7 @@
     if (a === "pick-a") { st.drugA = b.getAttribute("data-drug"); api.render(); var w = api.root.querySelector(".v2-wis"); if (w && w.scrollIntoView) w.scrollIntoView({ block: "start" }); return true; }
     if (a === "csv") { var t = S().table(st.scope, st.spec, st.set); saveText(S().csv(t, { scope: S().scopeLabel(st.scope) }), "antibiogram-" + st.scope.replace(/[^a-z0-9]+/gi, "-") + "-" + st.spec + "-" + st.set + ".csv", "text/csv"); return true; }
     if (a === "pdf") {
-      if (nativePdf()) { window.SMD_NATIVE.sharePdfFromHtml(pdfHtml(), "antibiogram-" + st.spec, "Antibiogram").catch(function () {}); return true; }
+      if (nativePdf()) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} window.SMD_NATIVE.sharePdfFromHtml(pdfHtml(), "antibiogram-" + st.spec, "Antibiogram").catch(function () {}); return true; }
       // Web: open the printable page and the print dialog, where "Save as PDF" is offered.
       var pw = null; try { pw = window.open("", "_blank"); } catch (x) {}
       if (pw && pw.document) { pw.document.open(); pw.document.write(pdfHtml()); pw.document.close(); setTimeout(function () { try { pw.focus(); pw.print(); } catch (x) {} }, 300); }
@@ -683,18 +683,20 @@
   }
   function runImport(api) {
     var root = api.root, name = (root.querySelector("#v2Name") || {}).value || "", per = readPeriod(root), period = per.text;
-    if (per.err) { st.imp = { name: name, period: period, res: { rows: [], errors: [per.err], warnings: [] } }; api.render(); return; }
+    var hapErr = function () { try { window.SMD_HAPTICS && SMD_HAPTICS.error(); } catch (e0) {} };
+    if (per.err) { hapErr(); st.imp = { name: name, period: period, res: { rows: [], errors: [per.err], warnings: [] } }; api.render(); return; }
     var file = root.querySelector("#v2File"), paste = (root.querySelector("#v2Paste") || {}).value || "";
     var go = function (text) {
       var res = st.impMode === "summary" ? R().importSummaryCsv(text, { measure: st.impMeasure }) : R().importIsolateCsv(text);
+      if (res && res.errors && res.errors.length) hapErr();
       st.imp = { name: name.trim(), period: period.trim(), res: res, text: text }; api.render();
     };
     if (file && file.files && file.files[0]) {
       var f = file.files[0];
-      if (f.size > 20 * 1024 * 1024) { st.imp = { name: name, period: period, res: { rows: [], errors: ["The file is larger than 20 MB."], warnings: [] } }; api.render(); return; }
-      var fr = new FileReader(); fr.onload = function () { go(String(fr.result || "")); }; fr.onerror = function () { st.imp = { name: name, period: period, res: { rows: [], errors: ["The file could not be read."], warnings: [] } }; api.render(); }; fr.readAsText(f);
+      if (f.size > 20 * 1024 * 1024) { hapErr(); st.imp = { name: name, period: period, res: { rows: [], errors: ["The file is larger than 20 MB."], warnings: [] } }; api.render(); return; }
+      var fr = new FileReader(); fr.onload = function () { go(String(fr.result || "")); }; fr.onerror = function () { hapErr(); st.imp = { name: name, period: period, res: { rows: [], errors: ["The file could not be read."], warnings: [] } }; api.render(); }; fr.readAsText(f);
     } else if (paste.trim()) go(paste);
-    else { st.imp = { name: name, period: period, res: { rows: [], errors: ["Choose a CSV file or paste the table first."], warnings: [] } }; api.render(); }
+    else { hapErr(); st.imp = { name: name, period: period, res: { rows: [], errors: ["Choose a CSV file or paste the table first."], warnings: [] } }; api.render(); }
   }
   // Re-read the text already checked, with the other measure (no need to choose the file again).
   function rerunImport(api) {

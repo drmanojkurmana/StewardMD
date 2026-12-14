@@ -898,11 +898,11 @@
     var P = rxPlugins();
     if (P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
       P.Filesystem.writeFile({ path: "stewardmd-prescription.html", data: html, directory: "CACHE", encoding: "utf8" })
-        .then(function (res) { return P.Share.share({ title: "StewardMD Prescription", url: res.uri, dialogTitle: "Print or share prescription" }); })
-        .catch(function () { try { if (P.Share && P.Share.share) P.Share.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); } catch (e) {} });
+        .then(function (res) { rxHaptic("light"); return P.Share.share({ title: "StewardMD Prescription", url: res.uri, dialogTitle: "Print or share prescription" }); })
+        .catch(function () { try { if (P.Share && P.Share.share) { rxHaptic("light"); P.Share.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); } } catch (e) {} });
       return true;
     }
-    try { if (navigator.share) { navigator.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); return true; } } catch (e) {}
+    try { if (navigator.share) { rxHaptic("light"); navigator.share({ title: "StewardMD Prescription", text: (sheet && sheet.innerText) || "" }); return true; } } catch (e) {}
     return false;
   }
   function doRxPrint(topic, regNo) {
@@ -2917,6 +2917,7 @@
             return { uri: "" };
           })
           .then(function (res) {
+            rxHaptic("light");
             return P.Share.share({ title: "Prescription", url: (res && res.uri) || "", dialogTitle: "Save or share prescription" });
           })
           .catch(function () { rxToast("Export failed"); });

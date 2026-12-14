@@ -397,7 +397,7 @@
       var sheet = ov.querySelector(".smd-eng"), y0 = 0, dy = 0, on = false;
       function start(e) { if (!e.touches || e.touches.length !== 1) return; if (!e.target.closest(".smd-eng-grab, .smd-eng-hd") || e.target.closest(".smd-eng-x")) return; on = true; y0 = e.touches[0].clientY; dy = 0; sheet.classList.add("drag"); }
       function move(e) { if (!on) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = dy ? "translateY(" + dy + "px)" : ""; }
-      function end() { if (!on) return; on = false; sheet.classList.remove("drag"); if (dy > 110) { close(); return; } sheet.style.transition = "transform .2s ease"; sheet.style.transform = ""; setTimeout(function () { sheet.style.transition = ""; }, 220); }
+      function end() { if (!on) return; on = false; sheet.classList.remove("drag"); if (dy > 110) { try { window.SMD_HAPTICS && SMD_HAPTICS.selection(); } catch (x) {} close(); return; } sheet.style.transition = "transform .2s ease"; sheet.style.transform = ""; setTimeout(function () { sheet.style.transition = ""; }, 220); }
       sheet.addEventListener("touchstart", start, { passive: true }); sheet.addEventListener("touchmove", move, { passive: true });
       sheet.addEventListener("touchend", end); sheet.addEventListener("touchcancel", end);
     })();

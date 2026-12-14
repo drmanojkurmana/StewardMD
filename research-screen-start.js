@@ -259,6 +259,7 @@
     if (!text) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
+        try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {}
         if (p2().flashNotice) p2().flashNotice(container, msg || "Copied to clipboard.", "info");
       }).catch(function () {
         fallbackCopy(text, container, msg);
@@ -276,7 +277,7 @@
     document.body.appendChild(ta);
     ta.select();
     try {
-      document.execCommand("copy");
+      if (document.execCommand("copy")) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }
       if (p2().flashNotice) p2().flashNotice(container, msg || "Copied to clipboard.", "info");
     } catch (e) {}
     document.body.removeChild(ta);

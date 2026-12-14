@@ -337,17 +337,19 @@
   function shareText(text, what) {
     var P = capShare(), p = null;
     try { p = P ? P.share({ text: text, dialogTitle: what }) : G.navigator.share ? G.navigator.share({ text: text }) : null; } catch (e) { p = null; }
+    if (p) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} }
     if (p && p.then) p.then(null, function () {});
     return !!p;
   }
   // @capacitor/clipboard (native, from the next store build): copy and paste with no WebView rules at all.
   function capClip() { var C = G.Capacitor; return C && C.Plugins && C.Plugins.Clipboard && C.Plugins.Clipboard.write ? C.Plugins.Clipboard : null; }
   function copy(host, text, what) {
+    var okHap = function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} };
     var N = capClip();
-    if (N) return N.write({ string: text }).then(function () { host.toast(what + " copied."); }, function () { if (execCopy(text)) host.toast(what + " copied."); else shareText(text, what); });
-    if (execCopy(text)) return host.toast(what + " copied.");
+    if (N) return N.write({ string: text }).then(function () { okHap(); host.toast(what + " copied."); }, function () { if (execCopy(text)) { okHap(); host.toast(what + " copied."); } else shareText(text, what); });
+    if (execCopy(text)) { okHap(); return host.toast(what + " copied."); }
     function share() { if (!shareText(text, what)) host.toast("Copy is blocked on this phone. Use Open ChatGPT."); }
-    try { if (G.navigator.clipboard && G.navigator.clipboard.writeText) return G.navigator.clipboard.writeText(text).then(function () { host.toast(what + " copied."); }, share); } catch (e) {}
+    try { if (G.navigator.clipboard && G.navigator.clipboard.writeText) return G.navigator.clipboard.writeText(text).then(function () { okHap(); host.toast(what + " copied."); }, share); } catch (e) {}
     share();
   }
   function subjectNames(host) {
