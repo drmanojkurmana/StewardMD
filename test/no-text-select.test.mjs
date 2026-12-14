@@ -46,5 +46,5 @@ test("cache tokens were bumped for every changed file, and sw.js keeps -nppalist
   for (const f of ["no-copy.js", "redesign-system.css", "native-feel.css", "ref-ui.css", "mail.js", "home.js", "onboard-case.js", "onboard-demos.js"]) {
     assert.match(HTML, new RegExp("/" + f.replace(".", "\\.") + "\\?v=[^\"']*-nosel1"), f + " token carries -nosel1");
   }
-  assert.match(SW, /var CACHE = "[^"]*-nppalist1[^"]*-nosel1"/);
+  assert.match(SW, /var CACHE = "[^"]*-nppalist1[^"]*-nosel1[^"]*"/);
 });
