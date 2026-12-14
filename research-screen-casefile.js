@@ -144,6 +144,76 @@
     return out;
   }
 
+  /* Pure SVG visual CARE clinical timeline diagram for manuscripts and PDFs. */
+  function buildTimelineSvg(casefile, opts) {
+    opts = opts || {};
+    var entries = Object.prototype.toString.call(casefile) === "[object Array]" ? casefile : buildTimeline(casefile);
+    if (!entries.length) return "";
+    function svgEsc(v) {
+      return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function wrapTxt(strVal, maxLen) {
+      var words = String(strVal || "").replace(/\s+/g, " ").trim().split(" ");
+      var lines = [], cur = "";
+      for (var wi = 0; wi < words.length; wi++) {
+        var w = words[wi];
+        if (!cur) cur = w;
+        else if (cur.length + 1 + w.length <= maxLen) cur += " " + w;
+        else { lines.push(cur); cur = w; }
+      }
+      if (cur) lines.push(cur);
+      return lines.slice(0, 3);
+    }
+    function phaseMeta(text) {
+      var low = String(text || "").toLowerCase();
+      if (/^presenting complaint:/.test(low)) return { tag: "PRESENTATION", col: "#1b41bf", bg: "#eef2ff" };
+      if (/^diagnosis:/.test(low)) return { tag: "DIAGNOSIS", col: "#be123c", bg: "#fff1f2" };
+      if (/^treatment:/.test(low)) return { tag: "INTERVENTION", col: "#047857", bg: "#ecfdf5" };
+      if (/^outcome:/.test(low)) return { tag: "OUTCOME", col: "#b45309", bg: "#fffbeb" };
+      if (/^follow-up:/.test(low)) return { tag: "FOLLOW-UP", col: "#0f766e", bg: "#f0fdfa" };
+      return { tag: "INVESTIGATION", col: "#4338ca", bg: "#f5f3ff" };
+    }
+    var width = opts.width || 720;
+    var title = opts.title || "Clinical Timeline (CARE Chronological Summary)";
+    var items = entries.slice(0, 14);
+    var rowYs = [], curY = 58, i;
+    for (i = 0; i < items.length; i++) {
+      var lines = wrapTxt(items[i].text, 74);
+      var cardH = Math.max(38, 18 + lines.length * 14);
+      rowYs.push({ item: items[i], lines: lines, y: curY, h: cardH, meta: phaseMeta(items[i].text) });
+      curY += cardH + 10;
+    }
+    var height = Math.max(150, curY + 14);
+    var spineX = 118;
+    var s = [];
+    s.push('<svg class="smd-care-timeline-svg" viewBox="0 0 ' + width + ' ' + height + '" width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">');
+    s.push('<rect x="0" y="0" width="' + width + '" height="' + height + '" fill="#ffffff" rx="6"/>');
+    s.push('<text x="20" y="28" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111c44">' + svgEsc(title) + '</text>');
+    s.push('<line x1="20" y1="38" x2="' + (width - 20) + '" y2="38" stroke="#e2e8f0" stroke-width="1"/>');
+    if (rowYs.length > 1) {
+      s.push('<line x1="' + spineX + '" y1="' + (rowYs[0].y + 16) + '" x2="' + spineX + '" y2="' + (rowYs[rowYs.length - 1].y + 16) + '" stroke="#cbd5e1" stroke-width="2.5"/>');
+    }
+    for (i = 0; i < rowYs.length; i++) {
+      var r = rowYs[i];
+      var dayLbl = r.item.day === null ? "Undated" : (r.item.day === 0 ? "Day 0" : ("Day " + r.item.day));
+      var dateLbl = r.item.date || "";
+      s.push('<text x="' + (spineX - 14) + '" y="' + (r.y + 15) + '" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111c44">' + svgEsc(dayLbl) + '</text>');
+      if (dateLbl) {
+        s.push('<text x="' + (spineX - 14) + '" y="' + (r.y + 28) + '" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#64748b">' + svgEsc(dateLbl) + '</text>');
+      }
+      s.push('<circle cx="' + spineX + '" cy="' + (r.y + 16) + '" r="6" fill="' + r.meta.col + '" stroke="#ffffff" stroke-width="2"/>');
+      var cx = spineX + 18, cw = width - cx - 20;
+      s.push('<rect x="' + cx + '" y="' + r.y + '" width="' + cw + '" height="' + r.h + '" rx="5" fill="' + r.meta.bg + '" stroke="#dbe3ef" stroke-width="1"/>');
+      s.push('<rect x="' + cx + '" y="' + r.y + '" width="3.5" height="' + r.h + '" rx="1.5" fill="' + r.meta.col + '"/>');
+      s.push('<text x="' + (cx + 11) + '" y="' + (r.y + 14) + '" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" fill="' + r.meta.col + '">' + svgEsc(r.meta.tag) + '</text>');
+      for (var li = 0; li < r.lines.length; li++) {
+        s.push('<text x="' + (cx + 11) + '" y="' + (r.y + 28 + li * 13) + '" font-family="Helvetica, Arial, sans-serif" font-size="10.8" fill="#1e293b">' + svgEsc(r.lines[li]) + '</text>');
+      }
+    }
+    s.push('</svg>');
+    return s.join("");
+  }
+
   function splitValueUnit(rawVal, rawUnit) {
     var u = trim(rawUnit);
     var v = trim(rawVal);
@@ -671,11 +741,16 @@
     load();
   }
 
-  SMD.screens[KEY] = { render: render };
+  SMD.screens[KEY] = {
+    render: render,
+    buildTimeline: buildTimeline,
+    buildTimelineSvg: buildTimelineSvg
+  };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       render: render,
       buildTimeline: buildTimeline,
+      buildTimelineSvg: buildTimelineSvg,
       emptyCasefile: emptyCasefile,
       normCasefile: normCasefile,
       exampleCasefile: exampleCasefile,

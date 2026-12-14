@@ -495,4 +495,111 @@ describe("ResearchMD Acceptance Fixes — PDF, DOCX, Master Chart, Protocol, Met
     assert.match(autoSrc, /clientPdfText/);
     assert.match(autoSrc, /oaPdfUrl/);
   });
+
+  it("renders italics, GRADE symbols, table footnotes, coverPage, keyPoints, CARE timeline SVG/tables, SR sensitivity+LOO, and 27-section PG Thesis PDF", () => {
+    const win = makeFakeWindow();
+    loadScriptIntoSandbox("research-explain.js", win);
+    loadScriptIntoSandbox("research-stats.js", win);
+    loadScriptIntoSandbox("research-engine.js", win);
+    loadScriptIntoSandbox("research-plots.js", win);
+    loadScriptIntoSandbox("research-grade.js", win);
+    loadScriptIntoSandbox("research-pdf-doc.js", win);
+    loadScriptIntoSandbox("research-screen-prisma.js", win);
+    loadScriptIntoSandbox("research-screen-masterchart.js", win);
+    loadScriptIntoSandbox("research-screen-casefile.js", win);
+    loadScriptIntoSandbox("research-screen-protocol.js", win);
+    loadScriptIntoSandbox("research-screen-manuscript.js", win);
+
+    // 1) PDF engine: /F3 italic, /F4 bold-italic, GRADE symbols, table footnotes, colWidths, coverPage, keyPoints, structured abstract split
+    const pdfGen = win.SMD_RESEARCH.pdfFromSections;
+    const pdfBytes = pdfGen("Italic *E. coli* & ***Critical*** Check", [
+      { id: "abstract", heading: "Abstract", text: "**Background:** Clinical summary. **Results:** Significant gain (*p* < 0.001). **Conclusion:** Effective." }
+    ], {
+      coverPage: {
+        category: "Clinical Report",
+        title: "Cover Title Example",
+        fields: [{ label: "Design", value: "Cohort Study" }],
+        toc: ["1. Abstract"]
+      },
+      keyPoints: {
+        title: "Key Points",
+        items: [{ label: "Question", text: "Does early screening reduce mortality?" }]
+      },
+      tables: [{
+        caption: "GRADE Profile",
+        headers: ["Outcome", "Certainty"],
+        colWidths: [60, 40],
+        rows: [["Mortality", "\u2295\u2295\u2295\u25EF Moderate"]],
+        footnotes: ["GRADE footnote explanation here."]
+      }]
+    });
+    const pdfTxt = Buffer.from(pdfBytes).toString("latin1");
+    assert.match(pdfTxt, /\/F3 .*\/BaseFont \/Helvetica-Oblique|\/BaseFont \/Helvetica-Oblique/);
+    assert.match(pdfTxt, /\/BaseFont \/Helvetica-BoldOblique/);
+    assert.match(pdfTxt, /\+\+\+o Moderate/);
+    assert.match(pdfTxt, /GRADE footnote explanation here\./);
+    assert.match(pdfTxt, /CLINICAL REPORT/);
+    assert.match(pdfTxt, /KEY POINTS/);
+    assert.match(pdfTxt, /\/F3 8\.2 Tf [^\n]*\(GRADE footnote explanation here\.\) Tj/);
+
+    // 2) Case Report spec + visual timeline SVG
+    const cfApi = win.SMD_RESEARCH.screens.casefile;
+    const sampleCf = {
+      age: "34", sex: "Male",
+      presenting: "Chest pain after ingestion", presentingDate: "2026-03-02",
+      investigations: [{ date: "2026-03-02", test: "Troponin I", value: "8.4", unit: "ng/mL" }],
+      diagnosis: "Anterior STEMI", diagnosisDate: "2026-03-02",
+      treatment: "Supportive ACS therapy", treatmentDate: "2026-03-02",
+      outcome: "Discharged day 7", outcomeDate: "2026-03-09",
+      followup: "LVEF 55% at 6 weeks", followupDate: "2026-04-13"
+    };
+    const tlSvg = cfApi.buildTimelineSvg(sampleCf);
+    assert.match(tlSvg, /smd-care-timeline-svg/);
+    assert.match(tlSvg, /Day 0/);
+    const crSpec = win.SMD_RESEARCH.screens.manuscript._buildCaseReportDocxSpec([{ id: "case", value: sampleCf }], { title: "Case" });
+    assert.equal(crSpec.tables.length, 2);
+    assert.deepEqual(Array.from(crSpec.tables.map((t) => t.id)), ["case_timeline", "case_investigations"]);
+    assert.equal(crSpec.figureSvgs.length, 1);
+    assert.equal(crSpec.figureSvgs[0].id, "care_timeline");
+
+    // 3) SR Meta-analysis sensitivity table + Leave-One-Out SVG under includeSensitivity: true
+    const bcgStudies = [
+      { id: "s1", label: "Trial A", verified: true, inputs: { events1: 4, n1: 123, events2: 11, n2: 139 } },
+      { id: "s2", label: "Trial B", verified: true, inputs: { events1: 6, n1: 306, events2: 29, n2: 303 } },
+      { id: "s3", label: "Trial C", verified: true, inputs: { events1: 3, n1: 231, events2: 11, n2: 220 } }
+    ];
+    const srFit = win.SMD_RESEARCH_ENGINE.run({
+      measure: "RR", model: "random_reml", test: "knha", level: 0.95,
+      studies: bcgStudies.map((s) => ({ id: s.id, ...s.inputs, verified: true }))
+    });
+    const srSpec = win.SMD_RESEARCH.screens.manuscript._buildSrDocxSpec({
+      studies: bcgStudies,
+      runs: [{ id: "r1", measure: "RR", model: "random_reml", manifest: { measure: "RR", model: "random_reml", test: "knha", level: 0.95, inputs: bcgStudies.map((s) => ({ id: s.id, values: s.inputs })) }, result: srFit }],
+      includeSensitivity: true
+    });
+    assert.ok(srSpec.tables.some((t) => t.id === "sensitivity"), "Sensitivity estimator comparison table generated");
+    assert.ok(srSpec.figureSvgs.some((f) => f.id === "leave_one_out"), "Leave-one-out sensitivity SVG generated");
+    const forestFig = srSpec.figureSvgs.find((f) => f.id === "forest");
+    assert.ok(forestFig && /prediction interval/i.test(forestFig.caption), "Forest caption includes 95% prediction interval");
+
+    // 4) Protocol 27-section PDF with cover page, sample size table, ethics checklist, CRF, dummy Master Chart, Gantt chart
+    const protoApi = win.SMD_RESEARCH.screens.protocol;
+    const pPdf = protoApi._buildProtocolPdfBytes(
+      { version: 1, content: { pico: { population: "Adult ICU sepsis", intervention: "LAR", comparison: "Survivors", outcome: "28-day mortality" }, eligibility: ["Age >= 18y"], outcomes: { primary: "28-day mortality" } } },
+      { id: "pt1", title: "LAR in Sepsis PG Thesis", studyType: "Prospective Cohort", researchQuestion: "Does LAR predict 28-day mortality?" },
+      { candidate: "Dr. Test Resident", guide: "Prof. Test Guide" }
+    );
+    const pTxt = Buffer.from(pPdf).toString("latin1");
+    assert.match(pTxt, /Dr\. Test Resident/);
+    assert.match(pTxt, /Months 1-2/);
+    assert.match(pTxt, /PT_001/);
+    assert.match(pTxt, /ICMR 2017/);
+
+    // 5) Master Chart audit table + colWidths
+    const mcBuilt = win.SMD_RESEARCH.screens.masterchart._buildDocxTablesAndFigures({
+      audit: { rows: [["Total uploaded rows", "299", "Retained raw upload read-only"]] }
+    });
+    assert.equal(mcBuilt.tables.length, 1);
+    assert.equal(mcBuilt.tables[0].id, "data_audit");
+  });
 });
