@@ -110,7 +110,7 @@ test("int8 dense vectors + hybrid search work when embedder is ready and degrade
   assert.equal(bmOnly[0].id, "rdf-b");
 });
 
-test("build-figs-vec helpers strip internal provenance and bundle data matches 1,570-figure bank", () => {
+test("build-figs-vec helpers strip internal provenance and bundle data matches 1,912-figure bank", () => {
   const compacted = compactFigure({
     id: "rdf-x", src: "/api/prep/bank/figs-redraw/x.webp", title: "T", caption: "C", alt: "A",
     tags: ["t1"], system: "Cardiology", kind: "diagram", w: 1600, h: 800,
@@ -122,8 +122,8 @@ test("build-figs-vec helpers strip internal provenance and bundle data matches 1
 
   const data = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-data.json", import.meta.url), "utf8"));
   const vecMeta = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-vec.json", import.meta.url), "utf8"));
-  assert.equal(data.items.length, 1570);
-  assert.equal(vecMeta.rows, 1570);
+  assert.equal(data.items.length, 1912);
+  assert.equal(vecMeta.rows, 1912);
   assert.equal(vecMeta.dims, 768);
   assert.equal(vecMeta.docPrefix, "title: none | text: ");
   assert.equal(vecMeta.queryPrefix, "task: search result | query: ");
