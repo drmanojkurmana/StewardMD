@@ -487,6 +487,7 @@ regulatory claim, `NMC_PG_LOGBOOK_REQUIREMENTS.md`.
 | Flag | Def | Why |
 |---|---|---|
 | `smd_drug_drafts` | OFF | Shows the 126 StewardMD-authored draft drug monographs (`data/authored/`) for catalogue molecules with no US/Canadian/EU label. Owner's clinical call to turn on after review. See [[Scan-Meds and Drug Index]]. |
+| `smd_mono_plus` | **ON** | Richer drug page (`drug-mono-plus.js`, 2026-12-13): boxed-warning card and header badges, jump chips + tap-to-fold sections, Strengths, Before-the-first-dose checklist, infusion steps, lab calendar, Save + Recently viewed, Check interactions button. Off per device with `smd_mono_plus = "0"` or `?monoplus=0`; off renders the page exactly as before. See [[Scan-Meds and Drug Index]]. |
 
 ## WhatsApp Share, added 2026-12-09 (`washare-flags.js`)
 

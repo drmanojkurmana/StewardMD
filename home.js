@@ -1753,7 +1753,7 @@
       ".hv-pf-v.unset{font-weight:500;color:var(--hmut,#64748b)}",
       ".hv-pf-edit{flex:0 0 auto;border:0;background:none;color:var(--hp,#0F766E);font:600 12.5px var(--hfont,system-ui);cursor:pointer;padding:6px 2px 6px 6px;min-height:34px}",
       ".hv-pf-in{flex:1;min-width:0;border:1px solid var(--hp,#0F766E);border-radius:8px;padding:8px 10px;font:500 14px var(--hfont,system-ui);background:var(--hpanel,#fff);color:var(--hink,#0f172a)}",
-      ".hv-pf-in:focus{outline:none;box-shadow:0 0 0 3px var(--hps,rgba(15,118,110,.14))}",
+      ".hv-pf-in:focus{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--hink,#0f172a) 36%,var(--hbd,#e2e8f0))}",
       ".hv-pf-ok{flex:0 0 auto;border:0;border-radius:8px;background:var(--hp,#0F766E);color:#fff;font:600 12.5px var(--hfont,system-ui);padding:9px 12px;cursor:pointer}",
       ".hv-pf-cancel{flex:0 0 auto;border:0;background:none;color:var(--hmut,#64748b);font:600 12.5px var(--hfont,system-ui);cursor:pointer;padding:9px 4px}",
       // The ID block: monospaced, generously tracked, sized to be read out loud over a phone.
@@ -6555,7 +6555,7 @@
       ".maik-me-lbl{display:block;margin:12px 0 6px;font:700 13px 'Inter',system-ui;color:var(--mk-ink,#0f172a)}" +
       ".maik-me-in{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--mk-bd,rgba(148,163,184,.35));border-radius:12px;background:var(--mk-field,rgba(148,163,184,.12));font:500 16px/1.4 'Inter',system-ui;color:var(--mk-ink,#0f172a);resize:vertical}" +
       ".maik-me-in::placeholder{color:var(--mk-faint,#94a3b8)}" +
-      ".maik-me-in:focus{outline:2px solid var(--mk-teal,#0e6e63);outline-offset:1px}" +
+      ".maik-me-in:focus{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--mk-ink,#0f172a) 34%,var(--mk-bd,rgba(148,163,184,.35)))}" +
       ".maik-me-chips{display:flex;flex-wrap:wrap;gap:8px}" +
       ".maik-me-chip{min-height:44px;padding:0 14px;border:1px solid rgba(148,163,184,.55);border-radius:22px;background:transparent;font:600 14px 'Inter',system-ui;color:var(--mk-ink,#0f172a);white-space:nowrap;cursor:pointer}" +
       ".maik-me-chip.on{background:var(--mk-teal,#0e6e63);border-color:var(--mk-teal,#0e6e63);color:#fff}" +
@@ -13067,11 +13067,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       ".mu .mu-ptr-ic{display:grid;place-items:center;opacity:0}.mu .mu-ptr-ic .smd-ico{width:22px;height:22px}",
       ".mu .mu-ptr.is-armed{color:var(--mu-acc)}.mu .mu-ptr.is-loading .mu-ptr-ic{opacity:1!important;color:var(--mu-acc);animation:muSpin .8s linear infinite}",
       // search + filters
-      ".mu .mu-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--mu-fill);color:var(--mu-mut)}",
+      ".mu .mu-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;border:1px solid transparent;background:var(--mu-fill);color:var(--mu-mut)}",
       ".mu .mu-search .smd-ico{width:18px;height:18px;flex:0 0 18px}",
       ".mu .mu-search input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font:400 16px var(--mu-f);color:var(--mu-ink);-webkit-appearance:none;appearance:none}",
       ".mu .mu-search input::placeholder{color:var(--mu-mut);opacity:1}",
-      ".mu .mu-search:focus-within{box-shadow:0 0 0 2px var(--mu-acc)}",
+      ".mu .mu-search:focus-within{box-shadow:none;border-color:color-mix(in srgb,var(--mu-ink) 28%,transparent)}",
       ".mu .mu-filters{display:flex;align-items:center;gap:6px;margin:10px -16px 0}",
       ".mu .mu-chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:6px 8px 6px 16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}.mu .mu-chips::-webkit-scrollbar{display:none}",
       ".mu .mu-chip{position:relative;flex:0 0 auto;height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--mu-line);background:var(--mu-surface);color:var(--mu-ink);font:500 14px var(--mu-f);white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:background .18s,color .18s,border-color .18s}",
@@ -13082,7 +13082,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       ".mu .mu-branch{position:relative;flex:0 0 auto;margin-right:16px}",
       ".mu .mu-branch::after{content:'';position:absolute;right:2px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.6px solid var(--mu-acc);border-bottom:1.6px solid var(--mu-acc);transform:rotate(45deg);pointer-events:none}",
       ".mu .mu-branch select{height:44px;max-width:130px;padding:0 16px 0 4px;border:0;background:none;font:600 14px var(--mu-f);color:var(--mu-acc);-webkit-appearance:none;appearance:none;text-overflow:ellipsis;cursor:pointer}",
-      ".mu .mu-branch select:focus-visible{outline:2px solid var(--mu-acc);outline-offset:0;border-radius:6px}",
+      ".mu .mu-branch select:focus-visible{outline:none;box-shadow:none}",
       // phone alert status
       ".mu .mu-push:empty{display:none}.mu .mu-push{margin:12px 0 0}",
       ".mu .mu-pstat{display:flex;align-items:center;gap:6px;font:400 13.5px var(--mu-f);color:var(--mu-mut)}",

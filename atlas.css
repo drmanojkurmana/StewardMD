@@ -411,7 +411,7 @@ body.atlas-lock { overflow: hidden; }
   display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; padding: 0 14px;
   min-height: 48px; border-radius: 14px; background: var(--at-s2); border: 1px solid var(--at-line); color: var(--at-mut);
 }
-.atlas-search:focus-within { border-color: var(--at-acc); box-shadow: 0 0 0 1px var(--at-acc); }
+.atlas-search:focus-within { border-color: color-mix(in srgb, var(--at-text) 30%, var(--at-line)); box-shadow: none; }
 .atlas-search svg { width: 20px; height: 20px; flex: 0 0 auto; }
 .atlas-search input {
   flex: 1 1 auto; min-width: 0; height: 46px; border: 0; outline: none; background: transparent;
@@ -486,7 +486,7 @@ body.atlas-lock { overflow: hidden; }
   height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--at-line); background: var(--at-s1);
   color: var(--at-text); font-size: 16px; font-family: inherit;
 }
-.atlas-field input:focus { outline: 2px solid var(--at-acc); outline-offset: 0; }
+.atlas-field input:focus { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--at-text) 34%, var(--at-line)); }
 .atlas-menu-item {
   display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 6px;
   border: 0; border-radius: 10px; background: none; color: var(--at-text); font-size: 15px; text-align: left; cursor: pointer;

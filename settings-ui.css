@@ -52,8 +52,8 @@
   transition: border-color var(--smd-dur-routine, 160ms) var(--smd-ease, ease-out), box-shadow var(--smd-dur-routine, 160ms) var(--smd-ease, ease-out);
 }
 .settings-search input:focus{
-  border-color: var(--settings-primary);
-  box-shadow: 0 0 0 3px rgba(14, 110, 99, .15);
+  border-color: color-mix(in srgb, var(--ink, #14202b) 34%, var(--settings-line));
+  box-shadow: none;
   outline: none;
 }
 .settings-search input::placeholder{
@@ -199,8 +199,8 @@
   margin: 0 0 12px;
   padding: 14px;
 }
-.sbr-set-ov[data-settings-ui] :is(button,input,summary,select):focus-visible,
-#hvSheet.settings-display :is(button,input,summary):focus-visible{
+.sbr-set-ov[data-settings-ui] :is(button,input[type="checkbox"],input[type="radio"],input[type="range"],summary):focus-visible,
+#hvSheet.settings-display :is(button,input[type="checkbox"],input[type="radio"],input[type="range"],summary):focus-visible{
   outline: 2px solid var(--settings-primary);
   outline-offset: 2px;
 }
@@ -221,8 +221,9 @@ html body:is(.dark,.v3-dark) .settings-search input{
   color: #f8fafc;
 }
 html body:is(.dark,.v3-dark) .settings-search input:focus{
-  border-color: #14b8a6;
-  box-shadow: 0 0 0 3px rgba(20, 184, 166, .2);
+  border-color: #475569;
+  box-shadow: none;
+  outline: none;
 }
 html body:is(.dark,.v3-dark) .settings-nav button{
   border-color: #233242;

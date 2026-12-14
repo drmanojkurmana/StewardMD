@@ -29,8 +29,6 @@ html.abx-ui {
 
 /* Strong, consistent focus ring on every interactive element (a11y). */
 html.abx-ui #inputCard button:focus-visible,
-html.abx-ui #inputCard input:focus-visible,
-html.abx-ui #inputCard select:focus-visible,
 html.abx-ui #inputCard label:focus-visible,
 html.abx-ui #outputArea button:focus-visible,
 html.abx-ui #inputCard .group-tab:focus-visible,
@@ -167,7 +165,7 @@ html.abx-ui #inputCard .numeric-field select {
   background: var(--panel); font: 500 15px var(--mono); padding: 10px 12px; color: var(--ink);
 }
 html.abx-ui #inputCard .numeric-field input:focus,
-html.abx-ui #inputCard .numeric-field select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14,110,99,.14); }
+html.abx-ui #inputCard .numeric-field select:focus { outline: none; border-color: color-mix(in srgb, var(--ink) 34%, var(--line)); box-shadow: none; }
 html.abx-ui #inputCard .numeric-field.filled input,
 html.abx-ui #inputCard .numeric-field.filled select { border-color: var(--teal); }
 
@@ -277,7 +275,7 @@ html.abx-ui :is(#outputArea, #abxWizard) .ref-chip {
 /* ---- Reasoning workspace (#dxOverlay) — light matching pass --------------- */
 html.abx-ui #dxOverlay .dx-title { font: 800 19px var(--sans); letter-spacing: -.4px; }
 html.abx-ui #dxOverlay .dx-search { min-height: 48px; border-radius: 12px; font: 500 15px var(--sans); }
-html.abx-ui #dxOverlay .dx-search:focus { box-shadow: 0 0 0 3px rgba(14,110,99,.14); }
+html.abx-ui #dxOverlay .dx-search:focus { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--ink) 34%, var(--line)); }
 html.abx-ui #dxOverlay .dx-chip,
 html.abx-ui #dxOverlay .dx-sys,
 html.abx-ui #dxOverlay .dx-sel-chip { min-height: 40px; display: inline-flex; align-items: center; border-radius: var(--abx-r-pill); }

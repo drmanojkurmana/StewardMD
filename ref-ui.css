@@ -48,7 +48,7 @@ body.dark .r2 {
 .r2 button, .r2 input, .r2 select { font-family: var(--r2-sans); -webkit-tap-highlight-color: transparent; }
 .r2 button { touch-action: manipulation; }
 .r2 ::selection { background: color-mix(in srgb, var(--r2-primary) 22%, transparent); }
-.r2 :focus-visible { outline: 2px solid var(--r2-primary); outline-offset: 2px; }
+.r2 :not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]):focus-visible { outline: 2px solid var(--r2-primary); outline-offset: 2px; }
 .r2 svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .r2 .r2-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -67,7 +67,7 @@ body.dark .r2 {
 .r2 .r2-search input { width: 100%; height: 48px; padding: 0 48px 0 44px; border: none; border-radius: var(--r2-r-ctl); background: var(--r2-card); color: var(--r2-ink); font: 400 17px/1.2 var(--r2-sans); -webkit-appearance: none; appearance: none; }
 .r2 .r2-search input { text-overflow: ellipsis; }
 .r2 .r2-search input::placeholder { color: var(--r2-muted); opacity: 1; }
-.r2 .r2-search input:focus { outline: 2px solid var(--r2-primary); outline-offset: -2px; }
+.r2 .r2-search input:focus { outline: none; box-shadow: none; }
 .r2 .r2-glass { position: absolute; left: 14px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--r2-muted); pointer-events: none; }
 .r2 .r2-search .icd-search-ic, .r2 .r2-search .gs-search-ic { display: none; }
 .r2 .r2-clear { position: absolute; right: 2px; top: 2px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: none; border-radius: var(--r2-r-ctl); background: none; color: var(--r2-muted); cursor: pointer; }

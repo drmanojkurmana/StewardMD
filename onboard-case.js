@@ -105,7 +105,7 @@
     "position:fixed;inset:0;z-index:2147482050;background:var(--k-bg);color:var(--k-ink);display:flex;flex-direction:column;font:400 1rem/1.45 " + F + ";-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
     "#smdCase *{box-sizing:border-box}" +
     "#smdCase button{font-family:inherit;color:var(--k-ink)}" +
-    "#smdCase :focus-visible{outline:2px solid var(--k-acc);outline-offset:2px}" +
+    "#smdCase :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--k-acc);outline-offset:2px}" +
     ".k-top{padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 0;max-width:560px;width:100%;margin:0 auto}" +
     ".k-bars{display:flex;gap:4px}.k-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}" +
     ".k-bars i b{display:block;height:100%;width:100%;background:var(--k-ink);transform-origin:left;transform:scaleX(0);transition:transform .45s var(--k-ease)}.k-bars i.on b{transform:scaleX(1)}" +

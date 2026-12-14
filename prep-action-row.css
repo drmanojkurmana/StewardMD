@@ -13,7 +13,7 @@
 .pn-act-btn[disabled],.pn-act-btn[aria-disabled="true"]{opacity:.5;cursor:default}
 .pn-act-btn[disabled]:active,.pn-act-btn[aria-disabled="true"]:active{transform:none}
 .pn-act-btn[aria-busy="true"]{opacity:.65;pointer-events:none}
-.pn-act-btn:focus-visible,.pn-act-chip:focus-visible,.pn-rpt-send:focus-visible,.pn-rpt-text:focus-visible{outline:2px solid var(--pn-pri,#42CDB5);outline-offset:2px}
+.pn-act-btn:focus-visible,.pn-act-chip:focus-visible,.pn-rpt-send:focus-visible{outline:2px solid var(--pn-pri,#42CDB5);outline-offset:2px}
 .pn-act-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:8px 0 0}
 .pn-act-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:var(--pn-r-pill,999px);background:var(--pn-s1,#0D1D23);color:var(--pn-mut,#94B4AB);font:inherit;font-size:13.5px;cursor:pointer;touch-action:manipulation;transition:transform var(--pn-d-press,120ms) var(--pn-ease,cubic-bezier(.23,1,.32,1)),background-color var(--pn-d-press,120ms) ease}
 .pn-act-chip:active{transform:scale(.97)}

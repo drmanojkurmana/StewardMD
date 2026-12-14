@@ -394,7 +394,7 @@
   background: var(--cbp-accent, #3b82f6); border-color: var(--cbp-accent, #3b82f6);
   color: var(--cbp-accent-ink, #101317); min-height: 52px;
 }
-#cbpRoot .cbp-btn:focus-visible, #cbpRoot .cbp-input:focus-visible,
+#cbpRoot .cbp-btn:focus-visible,
 #cbpRoot .cbp-range:focus-visible {
   outline: 2px solid var(--cbp-accent, #3b82f6); outline-offset: 2px;
 }

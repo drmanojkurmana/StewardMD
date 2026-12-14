@@ -657,7 +657,7 @@
 #thorexRoot .tx-clin-mic .material-symbols-rounded{font-size:16px}
 #thorexRoot .tx-clin-mic:active{transform:scale(.97)}
 #thorexRoot .tx-clin-ta{width:100%;box-sizing:border-box;border:1px solid var(--tx-hairline);border-radius:12px;padding:10px 12px;font:500 13px/1.5 var(--tx-sans);background:var(--tx-card);color:var(--tx-text);resize:vertical;text-align:left}
-#thorexRoot .tx-clin-ta:focus-visible{outline:2px solid var(--tx-primary);outline-offset:-1px}
+#thorexRoot .tx-clin-ta:focus,#thorexRoot .tx-clin-ta:focus-visible{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--tx-text) 32%,var(--tx-hairline))}
 /* dialog field: MaiK Scribe pill (right) above a full-width textarea, inside the centered sheet */
 #thorexRoot .tx-clin-dlg-field{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:2px 0 14px}
 #thorexRoot .tx-clin-dlg-field .tx-clin-mic{align-self:flex-end}

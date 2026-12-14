@@ -346,7 +346,7 @@
       ".ob2-mut{color:var(--o-mut);font-size:.875rem}.ob2-big{font:700 1.375rem/1.2 var(--o-f);margin:6px 0}" +
       ".ob2-foot{padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px);max-width:560px;width:100%;margin:0 auto;background:var(--o-bg)}" +
       ".ob2-btn{width:100%;min-height:56px;border:none;border-radius:18px;background:var(--o-ink);color:var(--o-bg);font:700 1.0625rem/1 var(--o-f);cursor:pointer;transition:transform .14s ease,opacity .2s ease}.ob2-btn:active{transform:scale(.98)}" +
-      ".ob2-btn[disabled]{opacity:.32;cursor:default}.ob2-btn[disabled]:active{transform:none}#ob2Root :focus-visible{outline:2px solid var(--o-acc);outline-offset:2px}#ob2Root .ob2-h:focus,#ob2Root .ob2-h:focus-visible{outline:none}.ob2-h:focus{outline:none}" +
+      ".ob2-btn[disabled]{opacity:.32;cursor:default}.ob2-btn[disabled]:active{transform:none}#ob2Root :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--o-acc);outline-offset:2px}#ob2Root .ob2-h:focus,#ob2Root .ob2-h:focus-visible{outline:none}.ob2-h:focus{outline:none}" +
       ".ob2-tonal{min-height:44px;padding:0 16px;border:none;border-radius:12px;background:var(--o-acc-soft);color:var(--o-ink);font:600 .9375rem/1 var(--o-f);cursor:pointer;margin-top:12px}" +
       ".ob2-ref-row{display:flex;gap:8px;margin-top:10px;align-items:stretch}" +
       ".ob2-ref-in{flex:1;min-width:0;min-height:44px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--o-line);background:var(--o-card);color:var(--o-ink);font:600 16px/1.3 var(--o-f);letter-spacing:.06em;text-transform:uppercase}" +

@@ -116,7 +116,7 @@
       "#neoHub .nh-u{display:flex;align-items:center;gap:6px}#neoHub .nh-u input{flex:1;min-width:0}#neoHub .nh-u span{flex:0 0 auto;font:600 13px var(--nh-f);color:var(--nh-mut)}",
       "#neoHub input,#neoHub select{width:100%;font:500 16px var(--nh-f);color:var(--nh-ink);background:var(--nh-bg);border:1.5px solid var(--nh-line);border-radius:10px;padding:10px 11px;min-height:44px;-webkit-appearance:none;appearance:none;min-width:0}",
       "#neoHub input[type=checkbox]{width:22px;height:22px;min-height:0;padding:0;-webkit-appearance:checkbox;appearance:auto;flex:0 0 auto}",
-      "#neoHub input:focus,#neoHub select:focus{outline:none;border-color:var(--nh-acc)}",
+      "#neoHub input:focus,#neoHub select:focus{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--nh-ink) 34%,var(--nh-line))}",
       "#neoHub .nh-full{grid-column:1/-1}",
       "#neoHub .nh-seg{display:flex;border:1.5px solid var(--nh-line);border-radius:10px;overflow:hidden;min-height:44px}#neoHub .nh-seg button{flex:1;border:0;background:var(--nh-bg);color:var(--nh-ink);font:600 14px var(--nh-f);cursor:pointer;min-height:44px}#neoHub .nh-seg button+button{border-left:1.5px solid var(--nh-line)}#neoHub .nh-seg button[aria-pressed=true]{background:var(--nh-acc);color:#fff}",
       // Tabs that wrap (growth has six): a grid of pills, never a sideways scroll at 360 px.
@@ -150,8 +150,7 @@
       "#neoHub .nh-list{display:flex;flex-direction:column;min-width:0}#neoHub .nh-li>span{min-width:0;overflow-wrap:anywhere}#neoHub .nh-li>.nh-chip{flex-shrink:0}#neoHub .nh-li{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:0;border-top:1px solid var(--nh-line);background:none;color:var(--nh-ink);font:600 15px var(--nh-f);padding:11px 2px;min-height:44px;cursor:pointer;width:100%}#neoHub .nh-li:first-child{border-top:0}#neoHub .nh-li small{font:500 12.5px var(--nh-f);color:var(--nh-mut)}",
       "#neoHub svg{max-width:100%;height:auto;display:block}",
       "#neoHub .nh-foot{font:500 12px var(--nh-f);color:var(--nh-mut);text-align:center;padding:4px 8px}",
-      "#neoHub :focus-visible{outline:2px solid var(--nh-acc);outline-offset:2px}",
-      "#neoHub input:focus-visible,#neoHub select:focus-visible{box-shadow:0 0 0 2px var(--nh-acc-soft)}",
+      "#neoHub :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--nh-acc);outline-offset:2px}",
       "#neoHub .nh-btn{transition:background-color .12s ease,border-color .12s ease}",
       "#neoHub .nh-tool:active,#neoHub .nh-btn:not(:disabled):active{background:var(--nh-acc-soft)}#neoHub .nh-btn:disabled{opacity:.5;cursor:not-allowed}",
       "@media(hover:hover){#neoHub .nh-tool:hover{background:var(--nh-bg)}#neoHub .nh-btn:not(:disabled):hover{background:var(--nh-acc-soft)}#neoHub .nh-btn.pri:not(:disabled):hover{opacity:.88}}",
