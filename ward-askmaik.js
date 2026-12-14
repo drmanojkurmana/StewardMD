@@ -955,8 +955,15 @@
         ? opts.overridePrompt
         : buildFinalPrompt(rawQ, aiInstruction || rawQ, pkt, priorTurns);
 
-      // FAIL CLOSED: scan the final outgoing prompt string for any surviving identifier
-      var chk = checkNoIdentifiers(prompt, pkt.identifiers);
+      var caseData = {
+        age: pkt.meta.ageBand || undefined,
+        sex: pkt.meta.sex || undefined,
+        abnormalLabs: pkt.meta.abnormalSummary || [],
+        radiologyImpressions: pkt.meta.imagingSummary || []
+      };
+      // FAIL CLOSED: scan EVERYTHING that can leave the phone (prompt, grounding caseData, the
+      // fallback explain() context) for any surviving identifier, not only the prompt string.
+      var chk = checkNoIdentifiers(prompt + "\n" + str(pkt.text) + "\n" + JSON.stringify(caseData), pkt.identifiers);
       if (!chk.ok) {
         _state.busy = false;
         _state.err = "phi-blocked";
@@ -969,12 +976,6 @@
       _state.log.push({ q: shownQ || rawQ, a: "" });
       renderBody();
 
-      var caseData = {
-        age: pkt.meta.ageBand || undefined,
-        sex: pkt.meta.sex || undefined,
-        abnormalLabs: pkt.meta.abnormalSummary || [],
-        radiologyImpressions: pkt.meta.imagingSummary || []
-      };
       var assess = { infectious: [], nonInfectious: [] };
 
       var call;
