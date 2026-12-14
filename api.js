@@ -436,6 +436,7 @@
       (isWide() ? '' : '<h1 class="db-bigt">Drugs</h1>') +
       '<div class="db-searchbar">' + dbIco("search", "db-search-ic") + '<input id="dbSearch" class="db-search" type="text" placeholder="Search a drug or brand (e.g. pantoprazole, augmentin, monocef)…" autocomplete="off" value="' + esc(q2) + '"></div>' +
       '<div class="db-note"><span id="dbCount">412,224</span> Indian brands · search a molecule or brand name, or browse the molecules A-Z below.</div>' +
+      ((window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) ? '<div id="dbShelf"' + (q2.length >= MINLEN ? ' hidden' : '') + '>' + SMD_MONO_PLUS.shelfHTML() + '</div>' : '') +
       '<div id="dbResults" class="db-results"></div>';
     updateCount();
     var si = b.querySelector("#dbSearch");
@@ -454,6 +455,7 @@
   function onListInput(v) {
     q2 = (v || "").trim();
     if (t2) clearTimeout(t2);
+    var shelf = root.querySelector("#dbShelf"); if (shelf) shelf.hidden = q2.length >= MINLEN;   // smd_mono_plus Saved / Recent
     var r = root.querySelector("#dbResults");
     if (q2.length < MINLEN) { az.seq++; renderBrowse(true); return; }       // back to the browser as the query is cleared
     var q = q2;
@@ -973,11 +975,13 @@
     b.innerHTML =
       '<div class="db-head"><div class="db-gen">' + esc(d.composition) + '</div><div class="db-chips">' + chips + '</div>' +
         ((window.SMD_RENAL_DOSE && SMD_RENAL_DOSE.buttonHTML) ? SMD_RENAL_DOSE.buttonHTML(d.composition) : '') +
-        ((window.SMD_DOSECALC && SMD_DOSECALC.buttonHTML) ? SMD_DOSECALC.buttonHTML(d.composition) : '') + '</div>' +
+        ((window.SMD_DOSECALC && SMD_DOSECALC.buttonHTML) ? SMD_DOSECALC.buttonHTML(d.composition) : '') +
+        ((window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) ? SMD_MONO_PLUS.headHTML(d.composition) : '') + '</div>' +
       nppaCeilingHTML(d.ceilingPrice) +
       (d.habit_forming ? '<div class="db-hf">Habit forming: <b>' + esc(d.habit_forming) + '</b></div>' : '') +
       figCard(d) +
       '<div id="dbMono" class="db-mono"><div class="db-soon">Loading prescribing details…</div></div>';
+    if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) { try { SMD_MONO_PLUS.pushRecent(d.composition); } catch (e) {} }
     wireFigButtons(b);
     figCardLate(d);
     // Shared pictures and animations for this drug and its class, from the one Image Library bank (owner 2026-11-23).
@@ -1279,15 +1283,20 @@
       var html = '<div class="db-msrc">Combination product — clinical details per component. Verify locally.</div>';
       (resp.components || []).forEach(function (cp) {
         var body;
-        if (cp.data) body = (cp.data.gold && parseGold(cp.data.gold)) ? goldHTML(parseGold(cp.data.gold)) : (qfGrid(cp.data) + stSections(cp.data, { summary: 1 }));
+        if (cp.data) body = (cp.data.gold && parseGold(cp.data.gold)) ? goldHTML(parseGold(cp.data.gold), { brands: st.brands }) : (qfGrid(cp.data) + stSections(cp.data, { summary: 1 }));
         else body = '<div class="db-mono-none">No structured record for this component yet.</div>';
         html += '<div class="db-cmono"><div class="db-cmono-h">' + dbIco("pills") + ' ' + esc(cp.name) + '</div>' + body + '</div>';
       });
-      c.innerHTML = html; wireToggles(c); return;
+      c.innerHTML = html; wireToggles(c); monoPlusAfter(c, null); return;
     }
     var g = resp.data && resp.data.gold && parseGold(resp.data.gold);
-    if (g) { c.innerHTML = goldHTML(g); return; }
+    if (g) { c.innerHTML = goldHTML(g, { brands: st.brands }); monoPlusAfter(c, g); return; }
     c.innerHTML = qfGrid(resp.data) + stSections(resp.data, ST_OPEN); wireToggles(c);
+  }
+  // smd_mono_plus: header badges for this record, then the jump chips + folding on the monograph.
+  function monoPlusAfter(c, g) {
+    if (!(window.SMD_MONO_PLUS && SMD_MONO_PLUS.on())) return;
+    try { SMD_MONO_PLUS.fillBadges(root, g || null); SMD_MONO_PLUS.mount(c); } catch (e) {}
   }
   // Strip strength / concentration / form so a brand-list composition ("Ceftriaxone (1000mg)",
   // "Ceftriaxone 500 mg", "Vitamin D3 (60000IU)") resolves to its BASE molecule's gold record.
@@ -1404,18 +1413,24 @@
   }
 
   /* ---- GOLD-STANDARD template renderer (from curated gold JSON) ---- */
-  function goldHTML(g) {
+  function goldHTML(g, opts) {
+    // smd_mono_plus (drug-mono-plus.js, default ON): section keys for the jump chips, plus the boxed,
+    // strengths, screening, infusion, lab-calendar and unchecked cards. Flag off = the page as before.
+    var MP = (window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) ? SMD_MONO_PLUS : null;
     function bl(a) { return '<ul class="gd-b">' + (a || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>'; }
-    function S(ic, t, q, body, cls) { return '<div class="gd-sec' + (cls ? ' ' + cls : '') + '"><div class="gd-h">' + esc(t) + (q ? '<span class="gd-q">' + esc(q) + '</span>' : '') + '</div>' + body + '</div>'; }
+    function S(ic, t, q, body, cls) { return '<div class="gd-sec' + (cls ? ' ' + cls : '') + '"' + (MP ? ' data-sec="' + MP.secKey(t) + '"' : '') + '><div class="gd-h">' + esc(t) + (q ? '<span class="gd-q">' + esc(q) + '</span>' : '') + '</div>' + body + '</div>'; }
     var H = "";
     // StewardMD-authored draft (data/authored/, flag smd_drug_drafts): no regulatory label exists for
     // this molecule, so say so above everything else rather than let it read like a label monograph.
     if (g.status === "ai_drafted") H += '<div class="gd-draft"><b>Draft monograph.</b> No US, Canadian or EU drug label exists for this molecule. AI-drafted from published references and awaiting clinician review. Verify before prescribing.</div>';
+    if (MP) H += MP.boxedCardHTML(g);
     if (g.quick) H += S('⚡', 'Quick Facts', '10 seconds', '<div class="gd-qf">' + g.quick.map(function (p) { return '<div><div class="gd-qk">' + esc(p[0]) + '</div><div class="gd-qv">' + esc(p[1]) + '</div></div>'; }).join("") + '</div>');
+    if (MP) H += MP.formsHTML(g, opts && opts.brands);
     if (g.summary) H += S('📋', 'Summary', 'What is it?', '<div>' + esc(g.summary) + '</div>');
     if (g.indications) H += S('🎯', 'Indications', 'When?', bl(g.indications));
     if (g.dosage) H += S('💊', 'Dosage', 'How much?', '<div class="gd-tw"><table class="gd-t"><tr><th>Condition</th><th>Route</th><th>Dose</th><th>Duration</th><th>Notes</th></tr>' + g.dosage.map(function (r) { return '<tr><td><b>' + esc(r.c) + '</b></td><td>' + esc(r.r) + '</td><td><b>' + esc(r.d) + '</b></td><td>' + esc(r.t) + '</td><td>' + esc(r.n) + '</td></tr>'; }).join("") + '</table></div>', 'gd-sec-dosage');
     if (g.admin) H += S('✓', 'Administration', 'How to give?', '<ul class="gd-chk">' + g.admin.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>');
+    if (MP) H += MP.screeningHTML(g) + MP.infusionHTML(g) + MP.labcalHTML(g);
     if (g.moa) H += S('🧭', 'Mechanism', 'How it works', '<div>' + esc(g.moa) + '</div>');
     if (g.contra) H += S('⛔', 'Contraindications & Cautions', 'Avoid when?', '<div class="gd-sev red"><h4>Absolute</h4>' + bl(g.contra.absolute) + '</div><div class="gd-sev amber"><h4>Relative / precautions</h4>' + bl(g.contra.relative) + '</div><div class="gd-sev blue"><h4>Monitor</h4>' + bl(g.contra.monitor) + '</div>');
     H += '<div class="gd-2">' + S('🤰', 'Pregnancy & Lactation', 'Can I use it?', '<div class="gd-kv"><b>Preg</b><span>' + esc(g.preg || '—') + '</span></div><div class="gd-kv"><b>Lact</b><span>' + esc(g.lact || '—') + '</span></div>') + S('🫘', 'Renal / Hepatic', 'Adjust?', '<div class="gd-kv"><b>Renal</b><span>' + esc(g.renal || '—') + '</span></div><div class="gd-kv"><b>Hepatic</b><span>' + esc(g.hepatic || '—') + '</span></div>') + '</div>';
@@ -1423,7 +1438,7 @@
     if (g.se) { var s = g.se; H += S('⚠️', 'Side Effects', 'What happens?', '<div class="gd-2"><div class="gd-sev green"><h4>Common</h4>' + bl(s.common) + '</div><div class="gd-sev red"><h4>Serious</h4>' + bl(s.serious) + '</div><div class="gd-sev amber"><h4>Rare (long-term)</h4>' + bl(s.rare) + '</div><div class="gd-sev red"><h4>Emergency</h4>' + bl(s.emergency) + '</div></div>'); }
     if (g.monitoring) H += S('📈', 'Monitoring', 'Follow what?', '<ul class="gd-mon">' + g.monitoring.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>');
     H += '<div class="gd-2">' + (g.counsel ? S('🗣', 'Counselling', 'Tell patient', bl(g.counsel)) : '') + S('⏱', 'Pharmacokinetics', 'Onset / duration', '<div class="gd-pk">' + (g.pk || []).map(function (p) { return '<div><div class="gd-qk">' + esc(p[0]) + '</div><div class="gd-qv">' + esc(p[1]) + '</div></div>'; }).join("") + '</div>' + (g.missed ? '<div class="gd-kv"><b>Missed</b><span>' + esc(g.missed) + '</span></div>' : '') + (g.overdose ? '<div class="gd-kv"><b>Overdose</b><span>' + esc(g.overdose) + '</span></div>' : '')) + '</div>';
-    if (g.pearls) H += '<div class="gd-sec gd-pearls"><div class="gd-h">Clinical Pearls <span class="gd-q">Expert tips</span></div>' + bl(g.pearls) + '</div>';
+    if (g.pearls) H += '<div class="gd-sec gd-pearls"' + (MP ? ' data-sec="pearls"' : '') + '><div class="gd-h">Clinical Pearls <span class="gd-q">Expert tips</span></div>' + bl(g.pearls) + '</div>';
     /* FDA-label records (scripts/build-fda-monographs.py): every label section, verbatim, one collapsible each.
      * Shown in the order the label gives them; nothing is rewritten. */
     if (g.label && typeof g.label === "object") {
@@ -1431,6 +1446,7 @@
         return '<details class="gd-lbl"><summary>' + esc(k) + '</summary><div class="gd-lbl-t">' + esc(g.label[k]).replace(/\n/g, '<br>') + '</div></details>';
       }).join(""));
     }
+    if (MP) H += MP.verifyHTML(g);
     H += S('📚', 'References', 'Source', '<div class="gd-src">' + (g.refs || []).map(function (r) { return '<a href="' + r[1] + '" target="_blank">' + esc(r[0]) + '</a>'; }).join(" · ") + '</div><div class="gd-foot">' + esc(g.footer || "Faithful summary - pending clinician sign-off; verify locally. Full official label preserved internally.") + '</div>');
     return H;
   }
