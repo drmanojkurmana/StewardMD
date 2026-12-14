@@ -11,8 +11,9 @@
  * users simply can't originate a manual selection to copy from.
  *
  * Exceptions (stay fully selectable/editable): form fields
- * (input/textarea/select/[contenteditable]) so typing/editing works, plus any
- * element the app explicitly opts in with class="smd-selectable".
+ * (input/textarea/select/[contenteditable]) so typing/editing works, and
+ * PrepNucleus only (owner 2026-12-14): its root #smdPrep.pn-root and the
+ * buddy bubble #pnBuddy / .pnb-bub that prep-buddy.js mounts on <body>.
  *
  * Loaded very early from index.html so the rule applies before content paints.
  */
@@ -20,9 +21,10 @@
   "use strict";
   try {
     var css =
-      "html{-webkit-touch-callout:none}" +
-      "body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}" +
-      "input,textarea,select,[contenteditable],[contenteditable] *,.smd-selectable,.smd-selectable *{" +
+      "html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}" +
+      "input,textarea,select,[contenteditable],[contenteditable] *{" +
+      "-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}" +
+      ".pn-root,.pn-root *,#pnBuddy,#pnBuddy *,.pnb-bub,.pnb-bub *{" +
       "-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}";
     var s = document.createElement("style");
     s.id = "smd-no-select";
@@ -31,14 +33,19 @@
   } catch (e) {}
 
   // Belt-and-suspenders: block the gestures/menus that start a selection or expose a copy/inspect
-  // menu — but only outside editable/opted-in regions. Capture phase so it wins over page handlers.
+  // menu, but only outside editable and PrepNucleus regions. Capture phase so it wins over page handlers.
   function allowSel(t) {
-    try { return !!(t && t.closest && t.closest("input,textarea,select,[contenteditable],.smd-selectable")); }
+    try { return !!(t && t.closest && t.closest("input,textarea,select,[contenteditable],.pn-root,#pnBuddy,.pnb-bub")); }
+    catch (e) { return false; }
+  }
+  function allowDrag(t) {
+    try { return !!(t && t.closest && t.closest("input,textarea,select,[contenteditable]")); }
     catch (e) { return false; }
   }
   ["contextmenu", "selectstart", "dragstart"].forEach(function (ev) {
     document.addEventListener(ev, function (e) {
-      if (allowSel(e.target)) return;
+      // Drag stays blocked outside editable fields even in PrepNucleus, so the Study notebook pen canvas behaves as before.
+      if (ev === "dragstart" ? allowDrag(e.target) : allowSel(e.target)) return;
       try { e.preventDefault(); } catch (x) {}
     }, true);
   });
