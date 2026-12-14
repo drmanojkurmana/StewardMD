@@ -428,15 +428,40 @@ export function buildAll(root = ROOT) {
     push(e);
   }
 
+  /* 9. Redrawn textbook figures (kb/imglib/redraw-figures.json): phone-sized WebPs on R2 (/api/prep/bank/figs-redraw/).
+   *    Appended after Commons so every existing item keeps its exact index in <slug>.json (placement shards).
+   *    Internal provenance (book/page) is NEVER emitted into kb/dist/imglib/. */
+  const REDRAW_KINDS = { diagram: "Diagram", chart: "Chart", table: "Table", flowchart: "Flowchart", anatomy: "Anatomy", other: "Illustration" };
+  const rf = readJSON(path.join(root, "kb/imglib/redraw-figures.json"));
+  for (const m of (rf && rf.items) || []) {
+    const src = clean(m && m.src);
+    const cap = clean(m && m.caption);
+    if (!/^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]{2,40}\/[a-z0-9_-]{2,80}\.webp$/.test(src) || !cap) continue;
+    const system = canonicalSystem(m.system);
+    const slug = slugify(system);
+    const k = REDRAW_KINDS[String(m.kind || "").toLowerCase()] || "Illustration";
+    const tags = Array.isArray(m.tags) ? m.tags.map(clean).filter(Boolean) : [];
+    push({ s: src, t: clean(m.title) || m.id, c: cap, a: clean(m.alt),
+      ar: Number(m.ar) || null, k, o: "stewardmd", f: "Redrawn figures",
+      ri: clean(m.id), rn: clean(m.title), ...(tags.length ? { tg: tags } : {}),
+      cr: "StewardMD", li: "StewardMD redrawn figure", lk: "redraw", rf: 1,
+      sys: slug, sysName: sysName(slug, system) });
+  }
+
   /* Group by system, stable order: count desc, then name. */
   const bySys = new Map();
   for (const e of items) {
     if (!bySys.has(e.sys)) bySys.set(e.sys, { slug: e.sys, name: e.sysName, items: [] });
     bySys.get(e.sys).items.push(e);
   }
-  const systems = [...bySys.values()].map((g) => ({
-    slug: g.slug, name: g.name, count: g.items.length, sample: g.items[0] ? g.items[0].s : "",
-  })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  const systems = [...bySys.values()].map((g) => {
+    const base0 = g.items.find((e) => !e.rf) || g.items[0];
+    return {
+      slug: g.slug, name: g.name, count: g.items.length,
+      baseCount: g.items.filter((e) => !e.rf).length,
+      sample: base0 ? base0.s : "",
+    };
+  }).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   const bySystem = {};
   for (const g of bySys.values()) bySystem[g.slug] = g.items.map(({ sys, sysName, ...rest }) => rest);
   return { total: items.length, dupes, systems, bySystem };
@@ -445,14 +470,30 @@ export function buildAll(root = ROOT) {
 export function writeIndex(outDir, data) {
   fs.mkdirSync(outDir, { recursive: true });
   for (const f of fs.readdirSync(outDir)) if (f.endsWith(".json")) fs.unlinkSync(path.join(outDir, f));
-  const index = { v: 1, total: data.total, systems: data.systems };
-  fs.writeFileSync(path.join(outDir, "index.json"), JSON.stringify(index));
   const sizes = {};
+  const sysMeta = [];
+  let baseTotal = 0;
   for (const s of data.systems) {
-    const body = JSON.stringify({ v: 1, system: s.slug, name: s.name, items: data.bySystem[s.slug] });
+    const all = data.bySystem[s.slug] || [];
+    const base = all.filter((e) => !e.rf);
+    const redraw = all.filter((e) => !!e.rf);
+    baseTotal += base.length;
+    const body = JSON.stringify({ v: 1, system: s.slug, name: s.name, items: base });
     fs.writeFileSync(path.join(outDir, s.slug + ".json"), body);
     sizes[s.slug] = Buffer.byteLength(body);
+    if (redraw.length) {
+      const rbody = JSON.stringify({ v: 1, system: s.slug, name: s.name, items: redraw });
+      fs.writeFileSync(path.join(outDir, s.slug + "-redraw.json"), rbody);
+      sizes[s.slug + "-redraw"] = Buffer.byteLength(rbody);
+    }
+    sysMeta.push({
+      slug: s.slug, name: s.name, count: s.count, baseCount: base.length,
+      ...(redraw.length ? { redrawCount: redraw.length } : {}),
+      sample: s.sample,
+    });
   }
+  const index = { v: 1, total: data.total, baseTotal, systems: sysMeta };
+  fs.writeFileSync(path.join(outDir, "index.json"), JSON.stringify(index));
   return sizes;
 }
 
@@ -507,12 +548,12 @@ export function buildTopics(data, root = ROOT, cap = 16) {
   // Short picture titles are topics too ("Pneumonia", "Appendicitis"), so a lesson or article of that name finds them.
   for (const slug of Object.keys(data.bySystem)) for (const e of data.bySystem[slug]) if (topicWords(e.t).length <= 4) addName(e.t);
 
-  const sys = data.systems.map((s) => s.slug), direct = new Map(), byClass = new Map();
+  const sys = data.systems.map((s) => s.slug), bc = data.systems.map((s) => (s.baseCount != null ? s.baseCount : s.count)), direct = new Map(), byClass = new Map();
   // Order inside a topic: named in the picture's title before only in its caption, then animation, own, Commons.
   const rank = (e, inTitle) => (inTitle ? 0 : 3) + (e.k === "Animation" ? 0 : e.o === "stewardmd" ? 1 : 2);
   const classRe = figs.map((fg) => { try { return new RegExp("\\b(?:" + (fg.terms || []).join("|") + ")", "i"); } catch { return null; } });
   sys.forEach((slug, si) => (data.bySystem[slug] || []).forEach((e, ii) => {
-    const text = [e.t, e.c, e.rn].join(" "), tg = ngrams(topicWords(e.t));
+    const text = [e.t, e.c, e.rn, ...(e.tg || [])].join(" "), tg = ngrams(topicWords(e.t));
     for (const g of ngrams(topicWords(text))) if (vocab.has(g)) { if (!direct.has(g)) direct.set(g, []); direct.get(g).push([si, ii, rank(e, tg.has(g))]); }
     figs.forEach((fg, fi) => { if (classRe[fi] && (fg.terms || []).length && classRe[fi].test(text)) { if (!byClass.has(fi)) byClass.set(fi, []); byClass.get(fi).push([si, ii, rank(e, classRe[fi].test(e.t))]); } });
   }));
@@ -528,7 +569,7 @@ export function buildTopics(data, root = ROOT, cap = 16) {
     for (const g of Object.keys(fg.drugs || {})) put(topicKey(g), refs);
     for (const k of phrasesOf(fg.title)) if (k.includes(" ")) put(k, refs);
   });
-  return { v: 1, sys, t };
+  return { v: 1, sys, bc, t };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

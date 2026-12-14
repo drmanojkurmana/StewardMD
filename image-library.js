@@ -13,6 +13,13 @@
       return G.localStorage.getItem("smd_imglib") !== "0";
     } catch (e) { return true; }
   }
+  function redrawFigsOn() {
+    try {
+      var q = (G.location.search.match(/[?&]redrawfigs=([^&]+)/) || [])[1];
+      if (q != null) return q === "1" || q === "on" || q === "true";
+      return G.localStorage.getItem("smd_redraw_figs") === "1";
+    } catch (e) { return false; }
+  }
   function imgUrl(src) {
     var s = String(src || "");
     if (/^https?:\/\//.test(s)) return s;
@@ -53,7 +60,7 @@
   /* Pure helpers, unit tested in test/image-library.test.mjs. */
   function matches(e, q) {
     if (!q) return true;
-    var hay = ((e.t || "") + " " + (e.c || "")).toLowerCase();
+    var hay = ((e.t || "") + " " + (e.c || "") + (e.tg && e.tg.length ? " " + e.tg.join(" ") : "")).toLowerCase();
     return q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; });
   }
   /* Attribution line under the viewer image: credit and licence the builder parsed (licattr 2026-12-12). */
@@ -156,6 +163,7 @@
 
   var PURE = {
     enabled: enabled,
+    redrawFigsOn: redrawFigsOn,
     imgUrl: imgUrl,
     matches: matches,
     attributionText: attributionText,
@@ -176,12 +184,17 @@
     shouldSwipeNav: shouldSwipeNav
   };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
-  if (!enabled()) { G.SMD_IMGLIB = { enabled: enabled, open: function () { return false; }, close: function () {}, back: function () { return false; }, _pure: PURE }; return; }
+  if (!enabled()) { G.SMD_IMGLIB = { enabled: enabled, redrawFigsOn: redrawFigsOn, open: function () { return false; }, close: function () {}, back: function () { return false; }, _pure: PURE }; return; }
 
   var BASE = "/kb/dist/imglib/";
-  var ix = null, cache = {}, loading = {};
+  var ix = null, cache = {}, loading = {}, cacheRf = null;
   var S = null; /* { view, slug, name, items, shown, q, from, kind, origin, vi, scale } */
 
+  function syncCacheMode() {
+    var rf = redrawFigsOn();
+    if (cacheRf !== rf) { cache = {}; loading = {}; cacheRf = rf; }
+    return rf;
+  }
   function fetchJSON(url) {
     if (window.SMD_CONTENT && window.SMD_CONTENT.fetchJSON) {
       return window.SMD_CONTENT.fetchJSON(url);
@@ -193,10 +206,22 @@
     return fetchJSON(BASE + "index.json").then(function (j) { ix = j; return j; });
   }
   function loadSystem(slug) {
+    var rf = syncCacheMode();
     if (cache[slug]) return Promise.resolve(cache[slug]);
     if (loading[slug]) return loading[slug];
-    loading[slug] = fetchJSON(BASE + slug + ".json").then(function (j) {
-      cache[slug] = j.items || []; delete loading[slug]; return cache[slug];
+    var p = !rf
+      ? fetchJSON(BASE + slug + ".json").then(function (j) { return j.items || []; })
+      : loadIndex().then(function (meta) {
+          var sys = (meta.systems || []).filter(function (s) { return s.slug === slug; })[0];
+          var baseP = fetchJSON(BASE + slug + ".json");
+          if (!sys || !sys.redrawCount) return baseP.then(function (j) { return j.items || []; });
+          var redP = fetchJSON(BASE + slug + "-redraw.json").catch(function () { return { items: [] }; });
+          return Promise.all([baseP, redP]).then(function (res) {
+            return (res[0].items || []).concat(res[1].items || []);
+          });
+        });
+    loading[slug] = p.then(function (items) {
+      cache[slug] = items; delete loading[slug]; return items;
     }, function (e) { delete loading[slug]; throw e; });
     return loading[slug];
   }
@@ -264,14 +289,17 @@
 
   function paintSystems() {
     var r = root(); if (!r || !ix) return;
+    var rf = redrawFigsOn();
+    var total = rf ? ix.total : (ix.baseTotal != null ? ix.baseTotal : ix.total);
     r.querySelector(".igl-title").textContent = "Image Library";
-    r.querySelector(".igl-count").textContent = ix.total.toLocaleString() + " images";
+    r.querySelector(".igl-count").textContent = total.toLocaleString() + " images";
     r.querySelector(".igl-tools").hidden = true;
     r.querySelector(".igl-body").innerHTML = '<p class="igl-intro">Every captioned image in the app, in one place. Pick a system to browse, or search across all of them.</p>' +
       '<div class="igl-sysgrid">' + ix.systems.map(function (s) {
+        var count = rf ? s.count : (s.baseCount != null ? s.baseCount : s.count);
         return '<button type="button" class="igl-sys" data-igl="sys" data-v="' + esc(s.slug) + '">' +
           '<span class="igl-sysimg"><img ' + libImgAttrs(s.sample) + ' alt="" loading="lazy" decoding="async"></span>' +
-          '<span class="igl-sysname">' + esc(s.name) + '</span><span class="igl-syscount">' + s.count.toLocaleString() + " images</span></button>";
+          '<span class="igl-sysname">' + esc(s.name) + '</span><span class="igl-syscount">' + count.toLocaleString() + " images</span></button>";
       }).join("") + "</div>";
   }
 
@@ -362,7 +390,7 @@
     var out = "";
     if (e.ls) out += '<button type="button" class="igl-vlink" data-igl="vlesson">Open the lesson' + (isPro() ? "" : ' <span class="igl-pro">Pro</span>') + "</button>";
     if (e.ka) out += '<button type="button" class="igl-vlink' + (e.ls ? " igl-vlink2" : "") + '" data-igl="varticle">Read the article</button>';
-    if (!out) out = '<button type="button" class="igl-vlink" data-igl="vlink">' + esc(LINK_LABEL[e.lk] || "Open where it is from") + "</button>";
+    if (!out && e.lk !== "redraw") out = '<button type="button" class="igl-vlink" data-igl="vlink">' + esc(LINK_LABEL[e.lk] || "Open where it is from") + "</button>";
     return '<div class="igl-vlinks">' + out + "</div>";
   }
   function paintViewer() {
@@ -628,8 +656,8 @@
     };
     G.addEventListener("resize", V.onResize);
 
-    if (img.complete && img.naturalWidth) viewerFit(V);
-    else img.addEventListener(img.tagName === "VIDEO" ? "loadedmetadata" : "load", function () { if (!V.destroyed) { viewerFit(V); viewerApply(V, false); } });
+    img.addEventListener(img.tagName === "VIDEO" ? "loadedmetadata" : "load", function () { if (!V.destroyed) { viewerFit(V); viewerApply(V, false); } });
+    if (img.complete && (img.naturalWidth > 1 || img.videoWidth > 1)) viewerFit(V);
 
     v._cleanup = function () {
       V.destroyed = true;
@@ -737,6 +765,7 @@
   /* related(phrases) -> Promise<[entry]>: pictures for the topics these phrases name, longest topics first, no repeats. */
   function related(phrases, max) {
     max = max || 12;
+    var rf = syncCacheMode();
     return loadTopics().then(function (T) {
       var has = function (k) { return Object.prototype.hasOwnProperty.call(T.t, k); };
       var main = topicKeys(phrases, has), extra = topicKeys(phrases, has, true).slice(main.length);
@@ -744,6 +773,7 @@
       function take(keys, cap) {
         for (var r = 0; r < 16 && refs.length < cap; r++) keys.forEach(function (k) {
           var x = T.t[k][r]; if (!x || refs.length >= cap) return;
+          if (!rf && T.bc && x[1] >= T.bc[x[0]]) return;
           var id = x[0] + ":" + x[1]; if (seen[id]) return; seen[id] = 1; refs.push(x);
         });
       }
@@ -871,5 +901,5 @@
     paintViewer();
   }
 
-  G.SMD_IMGLIB = { enabled: enabled, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, inline: inline, openList: openList, _blocks: blocksOf, _pure: PURE, _state: viewerState };
+  G.SMD_IMGLIB = { enabled: enabled, redrawFigsOn: redrawFigsOn, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, inline: inline, openList: openList, _blocks: blocksOf, _pure: PURE, _state: viewerState };
 })(typeof window !== "undefined" ? window : this);
