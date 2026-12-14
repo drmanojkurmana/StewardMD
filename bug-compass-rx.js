@@ -1744,7 +1744,7 @@
       state.resultsByDrug[id] = doseRes;
       var cachedBrands = _compCache[brandCacheKey(id, doseRes.route, doseRes.compQueries)];
       if (cachedBrands) {
-        state.priceStateByDrug[id] = priceBrandsForDrug(doseRes, cachedBrands);
+        state.priceStateByDrug[id] = priceForDrug(id, doseRes, cachedBrands);
       } else if (!state.priceStateByDrug[id]) {
         state.priceStateByDrug[id] = { loading: true, available: false, reason: "Loading prices...", options: [] };
       }
@@ -1778,7 +1778,7 @@
         jobs.push(fetchBrandsForDrug(id, r.compQueries, rt).then(function (brands) {
           if (seq !== _renderReqSeq) return;
           var curDose = state.resultsByDrug[id];
-          state.priceStateByDrug[id] = priceBrandsForDrug(curDose, brands);
+          state.priceStateByDrug[id] = priceForDrug(id, curDose, brands);
         }));
         return Promise.all(jobs);
       })).then(function () {
@@ -2069,6 +2069,7 @@
       ".bc-rx-tot-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}",
       ".bc-rx-tot-row span{font:600 12.5px var(--rx-f);color:var(--rx-mut)}",
       ".bc-rx-tot-row b{font:700 15px var(--rx-f);color:var(--rx-ink);white-space:nowrap}",
+      ".bc-rx-tot-sub{text-align:right;font:500 12px var(--rx-f);color:var(--rx-mut);font-variant-numeric:tabular-nums;margin-top:1px}",
       ".bc-rx-acts{display:grid;grid-template-columns:1fr 48px 48px;gap:8px}",
       ".bc-rx-allbrands{width:100%;min-height:44px;margin-top:6px;border:1px dashed var(--rx-line);border-radius:10px;background:transparent;color:var(--rx-acc);font:600 13.5px var(--rx-f);cursor:pointer}",
       ".bc-rx-pri svg{width:18px;height:18px;flex:none}.bc-rx-ic{padding:0}.bc-rx-ic svg{width:20px;height:20px}",
@@ -2301,6 +2302,42 @@
 
   /* The Drugs screen is an ordinary overlay and this prescription is a modal dialog (top layer), so
      step the dialog aside while the drawer is open and bring it back when the Drugs screen closes. */
+  /* Price a drug's brand list, keeping a brand picked from the full Drugs list even when it is outside
+     the 25 cheapest options (the selection must survive re-pricing on day or patient changes). */
+  function priceForDrug(id, dose, brands) {
+    var ps = priceBrandsForDrug(dose, brands);
+    var x = state.pickedExtraByDrug && state.pickedExtraByDrug[id];
+    if (x && ps && ps.available) {
+      var have = false;
+      for (var i = 0; i < ps.options.length; i++) if (String(ps.options[i].id) === String(x.id)) { have = true; break; }
+      if (!have) { var one = priceBrandsForDrug(dose, [x]); if (one && one.available) ps.options = ps.options.concat(one.options); }
+    }
+    return ps;
+  }
+
+  function pickFromAllBrands(drugId, brand) {
+    var dose = state.resultsByDrug[drugId];
+    var one = priceBrandsForDrug(dose, [brand]);
+    if (!one || !one.available) {
+      var rt = getDrugRoute(drugId) === "PO" ? "Oral" : "IV";
+      try { if (root.toast) root.toast(brand.brand + " does not fit the " + rt + " dose here. Pick another, or switch IV / Oral."); } catch (e) {}
+      haptic("error");
+      return false;
+    }
+    if (!state.pickedExtraByDrug) state.pickedExtraByDrug = {};
+    state.pickedExtraByDrug[drugId] = brand;
+    var ps = state.priceStateByDrug[drugId];
+    if (ps && ps.available) {
+      var have = false;
+      for (var i = 0; i < ps.options.length; i++) if (String(ps.options[i].id) === String(brand.id)) { have = true; break; }
+      if (!have) ps.options = ps.options.concat(one.options);
+    }
+    state.selectedBrandByDrug[drugId] = String(brand.id);
+    state.brandPickerDrug = null;
+    haptic("success");
+    return true;
+  }
+
   function openAllBrands(drugId) {
     var dr = state.resultsByDrug[drugId];
     var qs = (dr && dr.compQueries) || compQueriesForRoute(drugId, getDrugRoute(drugId));
@@ -2308,7 +2345,7 @@
     var dlg = _dialogEl;
     if (!root.MEDDB || typeof root.MEDDB.openBrands !== "function") return;
     try { if (dlg && dlg.open && typeof dlg.close === "function") dlg.close(); } catch (e) {}
-    root.MEDDB.openBrands(name);
+    root.MEDDB.openBrands(name, { onPick: function (b) { pickFromAllBrands(drugId, b); } });
     var ov = root.document.getElementById("dbOverlay");
     if (!ov || typeof root.MutationObserver !== "function") return;
     var mo = new root.MutationObserver(function () {
@@ -2381,11 +2418,11 @@
 
   function renderFooterHtml() {
     var tot = computeTotals();
-    var totTxt = "Price unavailable";
+    var totTxt = "Price unavailable", totSub = "";
     if (tot.loadingAny && tot.pricedCount === 0) totTxt = "Calculating cost...";
     else if (tot.pricedCount > 0) {
       totTxt = formatInr(tot.minTotal) + " - " + formatInr(tot.typTotal) + (tot.unpricedCount ? " (partial)" : "");
-      if (tot.hasSelection) totTxt = "Selected " + formatInr(tot.selTotal) + " (Range " + formatInr(tot.minTotal) + "-" + formatInr(tot.typTotal) + ")";
+      if (tot.hasSelection) { totTxt = formatInr(tot.selTotal); totSub = "Range " + formatInr(tot.minTotal) + " - " + formatInr(tot.typTotal); }
     }
 
     var toastRow = "";
@@ -2396,7 +2433,8 @@
     }
 
     return toastRow +
-      '<div class="bc-rx-tot-row"><span>Total course (cheapest - typical)</span><b class="bc-rx-num-tick">' + esc(totTxt) + '</b></div>' +
+      '<div class="bc-rx-tot-row"><span>' + (totSub ? "Total course (your brands)" : "Total course (cheapest - typical)") + '</span><b class="bc-rx-num-tick">' + esc(totTxt) + '</b></div>' +
+      (totSub ? '<div class="bc-rx-tot-sub">' + esc(totSub) + '</div>' : '') +
       '<div class="bc-rx-acts">' +
         '<button type="button" class="bc-rx-pri" data-rx="open-patient-picker">' + RX_IC.plus + '<span>Add to patient</span></button>' +
         '<button type="button" class="bc-rx-btn bc-rx-ic" data-rx="share-report" aria-label="Share or save report" title="Share or save report">' + RX_IC.share + '</button>' +
@@ -2507,6 +2545,7 @@
         haptic("selection");
         state.routeByDrug[drug] = nextRoute;
         delete state.selectedBrandByDrug[drug];
+        if (state.pickedExtraByDrug) delete state.pickedExtraByDrug[drug];
         if (state.brandPickerDrug === drug) state.brandPickerDrug = null;
         recomputeSync();
         var drRt = state.resultsByDrug[drug];
@@ -2517,7 +2556,7 @@
           paint();
           fetchBrandsForDrug(drug, drRt && drRt.compQueries, nextRoute).then(function (brands) {
             if (seqRt !== _renderReqSeq) return;
-            state.priceStateByDrug[drug] = priceBrandsForDrug(state.resultsByDrug[drug], brands);
+            state.priceStateByDrug[drug] = priceForDrug(drug, state.resultsByDrug[drug], brands);
             paint();
           });
         } else {
@@ -2738,6 +2777,7 @@
     if (!drugId || avail.indexOf(route) === -1) return false;
     state.routeByDrug[drugId] = route;
     delete state.selectedBrandByDrug[drugId];
+    if (state.pickedExtraByDrug) delete state.pickedExtraByDrug[drugId];
     return true;
   }
 
