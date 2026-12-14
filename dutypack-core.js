@@ -2,8 +2,8 @@
  * readiness computation, and partial-failure reporting.
  * ES5 IIFE, dual export (window.SMD_DUTYPACK_CORE and module.exports for node:test).
  * Asset URLs match the app's real loaders:
- *   - dose-calc.js: /dose-rules.json.gz?v=dr1 (fallback /dose-rules.json?v=dr1)
- *   - offline-clinical.js: /clinical-index.js?v=idx17, /offline-clinical.json.gz?v=gold241, /clinical-supplement.json.gz?v=sup4
+ *   - dose-calc.js: /dose-rules.json.gz?v=dr2 (fallback /dose-rules.json?v=dr2)
+ *   - offline-clinical.js: /clinical-index.js?v=idx18, /offline-clinical.json.gz?v=gold241, /clinical-supplement.json.gz?v=sup5
  *   - antibiogram-store.js: /kb/antibiogram/antibiogram.json?v=cf3668260f3d, /kb/antibiogram/antibiogram-detail.json?v=cf3668260f3d
  *   - calculators.js: /calculators.js?<q>, /calculators-how.js?<q>, /calculators-ext.js?v=ext2
  *   - icd.js: /icd/icd10.min.json
@@ -20,10 +20,10 @@
   "use strict";
 
   var DEFAULTS = {
-    doseRulesVer: "dr1",
+    doseRulesVer: "dr2",
     clinicalVer: "gold241",
-    supplementVer: "sup4",
-    clinicalIndexVer: "idx17",
+    supplementVer: "sup5",
+    clinicalIndexVer: "idx18",
     abgVer: "cf3668260f3d",
     kbCoreVer: "gold364",
     kbEnrichVer: "gold411",
