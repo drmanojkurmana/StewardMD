@@ -169,7 +169,7 @@ body.dark .r2 {
 @keyframes r2Pulse { 50% { opacity: .45; } }
 
 /* ── detail: ICD code ── */
-.r2 .icd-dhead, .r2 .gs-dhead { margin: 0 0 16px; padding: 20px; border-radius: var(--r2-r-card); background: var(--r2-card); -webkit-user-select: text; user-select: text; }
+.r2 .icd-dhead, .r2 .gs-dhead { margin: 0 0 16px; padding: 20px; border-radius: var(--r2-r-card); background: var(--r2-card); -webkit-user-select: none; user-select: none; }
 .r2 .icd-dcode { gap: 12px; margin: 0 0 8px; font: 700 34px/1.15 var(--mono, ui-monospace, monospace); color: var(--r2-ink); letter-spacing: -.01em; overflow-wrap: anywhere; }
 .r2 .icd-dname { font: 600 20px/1.3 var(--r2-sans); color: var(--r2-ink); overflow-wrap: anywhere; }
 .r2 .icd-dhead .icd-card-ch { margin-top: 8px; font-size: 15px; }
@@ -183,7 +183,7 @@ body.dark .r2 {
 .r2 .gs-warn .gs-ico { width: 20px; height: 20px; margin-top: 1px; }
 .r2 .gs-sec { margin: 0 0 16px; padding: 4px 16px; border: none; border-radius: var(--r2-r-card); background: var(--r2-card); }
 .r2 .gs-sec-h { margin: 0; padding: 12px 0 4px; font: 600 13px/1.4 var(--r2-sans); letter-spacing: 0; text-transform: none; color: var(--r2-muted); }
-.r2 .gs-kv { gap: 12px; padding: 12px 0; border-top-color: var(--r2-line); font: 400 16px/1.45 var(--r2-sans); color: var(--r2-ink); -webkit-user-select: text; user-select: text; }
+.r2 .gs-kv { gap: 12px; padding: 12px 0; border-top-color: var(--r2-line); font: 400 16px/1.45 var(--r2-sans); color: var(--r2-ink); -webkit-user-select: none; user-select: none; }
 .r2 .gs-kv b { flex: 0 0 44%; font: 400 15px/1.45 var(--r2-sans); color: var(--r2-muted); }
 .r2 .gs-kv.long { flex-direction: column; gap: 4px; }
 .r2 .gs-kv.long b { flex: 0 0 auto; font-size: 13px; }

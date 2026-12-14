@@ -1086,12 +1086,12 @@ html body.rds-on #csOverlay, html body.rds-on #eceOverlay, html body.rds-on #abg
    - hover styles that STICK after a touch (a touch screen has no hover) - scoped to hover-capable devices
    - a 300 ms tap delay where touch-action is unset
    - no press feedback: controls now compress 2% on press, spring back on release
-   Text the doctor reads (answers, notes) stays selectable. */
+   Nothing is selectable (owner 2026-12-14) except form fields and PrepNucleus (native-feel.css). */
 html { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; overscroll-behavior: none; }
 button, [role="button"], .maik-chip, .smd-nav-btn, .ot-btn, .tile, .maik-fu, .maik-tools, summary, label, nav, header {
   -webkit-user-select: none; user-select: none; touch-action: manipulation; -webkit-touch-callout: none;
 }
-.maik-answer, .maik-streaming, .maik-stopped-answer, p, li, td, textarea, input, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+textarea, input, select, [contenteditable="true"], [contenteditable="true"] * { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 img, svg { -webkit-user-drag: none; user-select: none; }
 button, [role="button"], .maik-chip, .smd-nav-btn, .ot-btn { transition: transform 90ms ease-out, opacity 90ms ease-out; }
 button:active, [role="button"]:active, .maik-chip:active, .smd-nav-btn:active, .ot-btn:active { transform: scale(0.98); opacity: 0.85; }
