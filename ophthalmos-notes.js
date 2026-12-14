@@ -109,6 +109,9 @@
       '<p class="oph-meta">' + n.minutes + " min read · " + imgCount(n) + (imgCount(n) === 1 ? " real image" : " real images") +
       "</p>" +
       n.blocks.map(block).join("") +
+      (G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn()
+        ? '<div class="oph-redraw-slot" data-rf-key="note:' + esc(n.id) + '"></div>'
+        : "") +
       '<section class="oph-practise" aria-label="Practise this">' + practiseHtml(n) + "</section>" +
       '<h2 class="oph-nh" id="ophSrc">Sources</h2><ol class="oph-refs">' + srcs + "</ol>" +
       (nx ? '<button class="oph-nextnote" data-act="note" data-n="' + esc(nx.id) + '"><span class="oph-small">Next note</span><b>' + esc(nx.title) + "</b>" +
@@ -130,6 +133,23 @@
     } else markRead(n.id);
     st.onBack = function () { if (zoomEl) { closeZoom(); return true; } if (st.ret) return false; openList(n.id); return true; }; // st.ret: opened from a lesson
     st.onLeave = function () { if (io) io.disconnect(); io = null; if (zoomEl) { zoomEl.remove(); zoomEl = null; } };
+    if (G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor) {
+      var rfSlot = scroller && scroller.querySelector('.oph-redraw-slot[data-rf-key="note:' + n.id + '"]');
+      if (rfSlot) {
+        G.SMD_IMGLIB.redrawLinksFor("ophthalmos", "note:" + n.id).then(function (figs) {
+          if (!rfSlot.isConnected || !cur || cur.id !== n.id || !figs || !figs.length) return;
+          rfSlot.innerHTML = figs.slice(0, 2).map(function (f) {
+            var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+            var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+            var cap = (f.t || "") + (f.c ? ": " + f.c : "");
+            return '<figure class="oph-fig oph-redraw-fig"><button class="oph-fig-b" data-act="zoomrfig" data-rf-src="' + esc(url) + '" data-rf-alt="' + esc(f.a || f.t || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '">' +
+              '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" loading="lazy" decoding="async"></button>' +
+              "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="oph-credit">' + esc(f.o || "StewardMD redrawn figure") + "</span></figcaption></figure>";
+          }).join("");
+          if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(rfSlot, { selector: "img.oph-redraw-img" });
+        });
+      }
+    }
   }
 
   function markRead(id) {
@@ -175,6 +195,30 @@
   var A = I.ACTIONS;
   A.note = function (b) { openNote(b.getAttribute("data-n")); };
   A.zoomfig = function (b) { zoom(+b.getAttribute("data-k")); };
+  A.zoomrfig = function (b) {
+    var root = G.document.getElementById("smdOphthalmos");
+    if (!b || !root || zoomEl) return;
+    var im = b.querySelector("img");
+    var live = (im && (im.currentSrc || (im.getAttribute("src") && im.getAttribute("src").indexOf("data:image/gif") !== 0 && im.getAttribute("src")))) || b.getAttribute("data-rf-src") || "";
+    var alt = b.getAttribute("data-rf-alt") || "Figure";
+    var cap = b.getAttribute("data-rf-cap") || "";
+    var w = (im && im.naturalWidth) || 800, h = (im && im.naturalHeight) || 600;
+    zoomEl = G.document.createElement("div");
+    zoomEl.className = "oph-zoom pre";
+    zoomEl.setAttribute("role", "dialog");
+    zoomEl.setAttribute("aria-label", "Enlarged image");
+    zoomEl.innerHTML = I.top("Close image", "Enlarged image", "Pinch, double-tap or + and -",
+        '<button class="oph-icon" data-act="zoomin" aria-label="Zoom in">' + ico("plus") + "</button>" +
+        '<button class="oph-icon" data-act="zoomfit" aria-label="Fit image">' + ico("target") + "</button>") +
+      '<div class="oph-stage" id="ophZStage"><img id="ophZImg" src="' + esc(live) + '" alt="' + esc(alt) + '" width="' + w + '" height="' + h + '" decoding="async"></div>' +
+      '<p class="oph-zcap">' + esc(cap) + "</p>";
+    Array.prototype.forEach.call(root.children, function (c) { c.inert = true; });
+    root.appendChild(zoomEl);
+    zoomEl._z = S.attach(G.document.getElementById("ophZStage"), G.document.getElementById("ophZImg"));
+    zoomEl._from = -1;
+    G.requestAnimationFrame(function () { G.requestAnimationFrame(function () { if (zoomEl) zoomEl.classList.remove("pre"); }); });
+    try { zoomEl.querySelector(".oph-back").focus({ preventScroll: true }); } catch (e) {}
+  };
   A.zoomin = function () { if (zoomEl) zoomEl._z.zoomBy(1.5); };
   A.zoomfit = function () { if (zoomEl) zoomEl._z.reset(); };
   I.KEYS.note = function (e) {

@@ -497,7 +497,7 @@
     // Each step rises in once (motion grammar: 6 px, 200 ms); keyboard steps and reduced motion skip the rise.
     var art = G.document.getElementById("lnArt");
     if (!noAnim && art) { art.classList.add("oph-reveal", "pre"); G.requestAnimationFrame(function () { G.requestAnimationFrame(function () { art.classList.remove("pre"); }); }); }
-    if (k === "see") { wireSee(l); fillSvgs(); }
+    if (k === "see") { wireSee(l); fillSvgs(); wireRedrawSee(l); }
     if (k === "fields") paintFields();
     var ban = G.document.querySelector(".ln-banner img");
     if (ban) ban.addEventListener("error", function () { ban.parentNode.hidden = true; });
@@ -576,7 +576,28 @@
       '<p class="oph-small ln-tap" id="lnTap">' + s("tapPoints") + "</p>" +
       '<ol class="ln-hotlist" id="lnHotList">' + hotList(l) + "</ol>" +
       (hs.length && hs.some(function (h, i) { return !W.hot[i]; }) ? '<button class="oph-btn sec ln-showall" data-act="lnshowall">' + s("showAll") + "</button>" : "") +
-      moreHtml(l);
+      moreHtml(l) +
+      (G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn()
+        ? '<div class="oph-redraw-slot" data-rf-key="lesson:' + esc(l.id) + '"></div>'
+        : "");
+  }
+  function wireRedrawSee(l) {
+    if (!l || !(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor)) return;
+    var slot = G.document.querySelector('#lnArt .oph-redraw-slot[data-rf-key="lesson:' + l.id + '"]');
+    if (!slot) return;
+    G.SMD_IMGLIB.redrawLinksFor("ophthalmos", "lesson:" + l.id).then(function (figs) {
+      if (!slot.isConnected || !figs || !figs.length || !W.les || W.les.id !== l.id) return;
+      slot.innerHTML = '<h3 class="ln-moreh">' + s("more") + '</h3><div class="ln-more">' + figs.slice(0, 2).map(function (f) {
+        var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+        var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+        var ar = Number(f.ar), arS = (ar > 0 && isFinite(ar)) ? ' style="aspect-ratio:' + ar.toFixed(4) + '"' : "";
+        var cap = (f.t || "") + (f.c ? ": " + f.c : "");
+        return '<figure class="ln-mfig oph-redraw-fig"><button class="ln-mpic" data-act="lnzoom" data-rf-src="' + esc(url) + '" data-rf-alt="' + esc(f.a || f.t || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="' + s("enlarge", { x: f.t || "Figure" }) + '"' + arS + ">" +
+          '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" loading="lazy" decoding="async"></button>' +
+          "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="oph-credit" lang="en">' + esc(f.o || "StewardMD redrawn figure") + "</span></figcaption></figure>";
+      }).join("") + "</div>";
+      if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(slot, { selector: "img.oph-redraw-img" });
+    });
   }
   /* ---------- More pictures: image-library items under the main one, each with its caption and credit ---------- */
   function moreHtml(l) {
@@ -867,7 +888,12 @@
     var l = W.les, mid = b && b.getAttribute && b.getAttribute("data-m"), m = mid && W.media && W.media[mid], r = root();
     var pic = G.document.getElementById("lnPic"), see, sz;
     if (!l || W.zoom) return;
-    if (m) { see = { img: m.kind === "photo", alt: m.alt, caption: m.caption, src: mediaUrl(m) }; sz = { w: m.w, h: m.h }; }
+    if (b && b.getAttribute && b.getAttribute("data-rf-src")) {
+      var im = b.querySelector("img");
+      var live = (im && (im.currentSrc || im.src)) || b.getAttribute("data-rf-src");
+      see = { img: true, alt: b.getAttribute("data-rf-alt") || "", caption: b.getAttribute("data-rf-cap") || "", src: live };
+      sz = { w: (im && im.naturalWidth) || 800, h: (im && im.naturalHeight) || 600 };
+    } else if (m) { see = { img: m.kind === "photo", alt: m.alt, caption: m.caption, src: mediaUrl(m) }; sz = { w: m.w, h: m.h }; }
     else {
       see = l.see;
       if (!pic || pic.classList.contains("err")) return;

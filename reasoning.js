@@ -4980,11 +4980,53 @@
           return String(u).indexOf(f) >= 0;
         });
       };
+      var kbRedrawHome = function (f) {
+        var t = (String((f && f.t) || "") + " " + String((f && f.c) || "")).toLowerCase();
+        if (/\bmri\b|\bct\b|x-?ray|radiograph|ultraso|sonograph|echocardio|\bscan\b|\becg\b|\beeg\b|smear|biops|histolog|micrograph|endoscop|fundus|angiogra|\bpet\b|imaging/.test(t)) return "dx";
+        if (/patho(?:physiolog|genesis)|mechanism|pathway of (?:injury|disease)|life ?cycle|aetiolog|etiolog/.test(t)) return "patho";
+        if (/\btreat|manag|therap|\bdos(?:e|ing)\b|regimen|surgical|procedure/.test(t)) return "mgmt";
+        return "dx";
+      };
+      var insertKbRedraw = function () {
+        if (!window.SMD_IMGLIB || !SMD_IMGLIB.redrawFigsOn || !SMD_IMGLIB.redrawFigsOn() || !SMD_IMGLIB.redrawLinksFor) return Promise.resolve(0);
+        return SMD_IMGLIB.redrawLinksFor("kb", id).then(function (figs) {
+          if (!figs || !figs.length || el.isConnected === false || _openRefId !== id) return 0;
+          var added = 0;
+          figs.slice(0, 2).forEach(function (f) {
+            if (!f || !f.s || kbShown(f.s)) return;
+            var home = kbRedrawHome(f);
+            var sec = el.querySelector("#kbr-" + home) || el.querySelector("#kbr-dx") || el.querySelector("#kbr-mgmt") || el.querySelector("#kbr-patho");
+            if (!sec && kbContent) {
+              sec = document.createElement("section");
+              sec.className = "dx-reader-sec kbr-sec kbr-sec--dx";
+              sec.id = "kbr-dx";
+              sec.setAttribute("tabindex", "-1");
+              sec.innerHTML = "<h3>Diagnosis and investigations</h3>";
+              var rel = kbContent.querySelector("#kbr-related");
+              if (rel) kbContent.insertBefore(sec, rel); else kbContent.appendChild(sec);
+            }
+            if (!sec) return;
+            sec.hidden = false;
+            var chip = el.querySelector('.kbr-chip[data-jump="' + sec.id + '"]');
+            if (chip) chip.hidden = false;
+            var cap = (f.c || "") + (f.o ? (f.c ? " · " : "") + f.o : "");
+            var html = kbrDiagram({ src: f.s, title: f.t || "Figure", type: f.k || "diagram", caption: cap })
+              .replace('<figure class="kbr-fig">', '<figure class="kbr-fig kbr-redraw-fig">');
+            sec.insertAdjacentHTML("beforeend", html);
+            added++;
+          });
+          if (added && window.KBFigure && window.KBFigure.wire) window.KBFigure.wire(el);
+          return added;
+        }).catch(function () { return 0; });
+      };
       // Owner 2026-12-03: bank pictures also sit in the text, after the paragraph they illustrate (placed by meaning,
       // offline: image-library.js inline); the strip then carries only what is not already on the page.
       var runImgLib = function () {
-        var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { screen: "kb", id: id, skip: kbShown }) : Promise.resolve(0);
-        if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: kbShown }); });
+        insertKbRedraw().then(function () {
+          if (el.isConnected === false || _openRefId !== id) return;
+          var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { screen: "kb", id: id, skip: kbShown }) : Promise.resolve(0);
+          if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { SMD_IMGLIB.strip(kbRead, [name], { before: kbContent, skip: kbShown }); });
+        });
       };
       if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("fig_viewer") && !SMD_LAZY_BOOT.loaded("fig_viewer")) {
         SMD_LAZY_BOOT.load("fig_viewer").then(function () {

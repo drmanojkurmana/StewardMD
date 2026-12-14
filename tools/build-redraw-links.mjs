@@ -117,6 +117,7 @@ const SYS_GROUPS = {
 };
 
 export function compatSystemsFor(hint) {
+  if (hint instanceof Set) return hint;
   const s = String(hint || "").toLowerCase().trim();
   if (!s || s === "general" || s === "medicine" || s === "adult-health-medicine" || s === "ss-general-medicine" || s === "mcc-acute-care" || s === "mcc-chronic-care") {
     return null; // broad medical subjects may draw across all clinical systems (subject to population/gender/topic guards)
@@ -140,6 +141,50 @@ export function compatSystemsFor(hint) {
   if (base === "statistics" || base === "biostatistics") return new Set(["Community Medicine"]);
   if (base === "population-health-and-ethics" || base === "health-promotion") return new Set(SYS_GROUPS["community-medicine"]);
   return null;
+}
+
+const KB_SYS_RULES = [
+  [/\bcardio|\bheart\b|\bvascular|\bhypertens|\belectrophysiolog|\bcoronary/i, "cardiovascular"],
+  [/\brespirat|\bpulm|\bchest\b|\bthorac|\blung\b|\basthma|\bcopd/i, "respiratory"],
+  [/\bgastro|\bhepat|\bliver\b|\bbiliar|\bpancrea|\bcolorectal|\babdom|\bbowel|\besophag/i, "gastroenterology"],
+  [/\bneuro|\bcns\b|\bbrain\b|\bspinal|\bautonomic|\bcerebr/i, "neurology"],
+  [/\bobstet|\bgynaec|\bgynec|\bmatern|\bfetal|\bplacenta|\breproduc/i, "obgyn"],
+  [/\bneonat/i, ["Paediatrics", "Emergency and Critical Care"]],
+  [/\bpaed|\bpediat|\bchild|\binfant/i, "paediatrics"],
+  [/\bsurg|\btrauma\b|\bbreast\b|\bhernia|\burolog/i, "surgery"],
+  [/\banaes|\banes|\bperioper/i, "anaesthesia"],
+  [/\bophth|\beye\b|\bretina|\bcornea|\bglaucoma|\bocul|\bvisu/i, "ophthalmology"],
+  [/\bderm|\bskin\b|\bcutane|\bnail|\btrichol|\bpigment/i, "dermatology"],
+  [/\bortho|\bskelet|\bmusculoskelet|\bjoint\b|\bbone\b|\bfracture/i, "orthopaedics"],
+  [/\binfect|\btubercul|\bmicrobial|\bparasit|\bviral|\btropical/i, "infectious-diseases"],
+  [/\bpharm|\btoxicol/i, "pharmacology"],
+  [/\bphysiol/i, "physiology"],
+  [/\banatom/i, "anatomy"],
+  [/\bradiol|\bimaging/i, "radiology"],
+  [/\bcommunit|\bprevent|\bepidemiol|\bpublic health/i, "community-medicine"],
+  [/\bforens/i, "forensic-medicine"],
+  [/\bhaem|\bhem|\bcoagulat|\banemi|\bbleeding/i, "haematology"],
+  [/\boncol|\bcancer|\btumou?r|\bmalignan|\bleukem|\blymphom/i, "oncology"],
+  [/\bendocr|\bmetabol|\bdiabet|\bthyroid|\badrenal|\bpituitar/i, "endocrinology"],
+  [/\bnephr|\brenal|\bkidney|\burin/i, "nephrology"],
+  [/\brheum|\bautoimmun|\bconnective/i, "rheumatology"],
+  [/\bent\b|\botorhin|\bear\b|\baudit|\bnose\b|\bthroat|\blaryng|\botolog/i, "ent"],
+  [/\bcritical|\bemergen|\bshock\b|\bsepsis|\bicu\b/i, "critical-care"],
+  [/\bpsych|\bmental\b/i, "psychiatry"],
+  [/\bbiochem|\bnutrit|\blysosom/i, "biochemistry"],
+  [/\bpathol|\bimmunol/i, "pathology"],
+];
+
+export function compatForKbSystem(sysStr) {
+  const s = String(sysStr || "").trim();
+  if (!s || /\b(multisystem|general medicine|internal medicine|genetics)\b/i.test(s)) return null;
+  const out = new Set();
+  for (const [re, target] of KB_SYS_RULES) {
+    if (!re.test(s)) continue;
+    const list = Array.isArray(target) ? target : SYS_GROUPS[target] || [];
+    for (const sys of list) out.add(sys);
+  }
+  return out.size ? out : null;
 }
 
 const PREFIX_SUBJECT = [
@@ -306,6 +351,19 @@ function readJSON(p) {
   return JSON.parse(fs.readFileSync(p, "utf8"));
 }
 
+function readJSONSafe(p) {
+  try {
+    return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null;
+  } catch {
+    return null;
+  }
+}
+
+function listJsonFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+}
+
 function compactFigure(f) {
   return {
     id: f.id,
@@ -318,6 +376,53 @@ function compactFigure(f) {
     o: f.origin || "StewardMD redrawn figure",
     tg: f.tags || [],
   };
+}
+
+function matchSpecialtyHost(root, modDir, sysHint, matchTarget) {
+  const out = {};
+  const lix = readJSONSafe(path.join(root, modDir, "learn/index.json"));
+  if (lix) {
+    const lMap = lix.lessons || {};
+    const ids = new Set(Object.keys(lMap));
+    for (const u of lix.units || []) for (const lid of u.lessons || []) ids.add(lid);
+    for (const lid of ids) {
+      let title = lMap[lid] && lMap[lid].title;
+      if (!title) {
+        const lDoc = readJSONSafe(path.join(root, modDir, "learn/lessons", lid + ".json"));
+        title = lDoc && lDoc.title;
+      }
+      const en = (title && (title.en || title)) || "";
+      if (!en) continue;
+      const hits = matchTarget([en], sysHint, 2);
+      if (hits.length) out["lesson:" + lid] = hits;
+    }
+  }
+  const mcqIx = readJSONSafe(path.join(root, modDir, "decks/mcq/index.json"));
+  if (mcqIx && Array.isArray(mcqIx.topics)) {
+    for (const t of mcqIx.topics) {
+      const en = (t.title && (t.title.en || t.title)) || t.id || "";
+      const hits = matchTarget([en], sysHint, 2);
+      if (hits.length) out["mcq:" + t.id] = hits;
+    }
+  }
+  const singleMcq = readJSONSafe(path.join(root, modDir, "decks/mcq.json"));
+  if (singleMcq && singleMcq.topics && !Array.isArray(singleMcq.topics)) {
+    for (const [tid, label] of Object.entries(singleMcq.topics)) {
+      const en = (label && (label.en || label)) || tid;
+      const hits = matchTarget([en], sysHint, 2);
+      if (hits.length) out["mcq:" + tid] = hits;
+    }
+  }
+  const notesDoc = readJSONSafe(path.join(root, modDir, "notes.json"));
+  if (notesDoc && Array.isArray(notesDoc.notes)) {
+    for (const n of notesDoc.notes) {
+      const t = (n.title && (n.title.en || n.title)) || "";
+      const sub = (n.sub && (n.sub.en || n.sub)) || "";
+      const hits = matchTarget([t, sub], sysHint, 2);
+      if (hits.length) out["note:" + n.id] = hits;
+    }
+  }
+  return out;
 }
 
 export function buildRedrawLinks(root = ROOT) {
@@ -349,6 +454,31 @@ export function buildRedrawLinks(root = ROOT) {
     } catch {}
     const ids = matchTarget([p.title], pSys, 2);
     if (ids.length) clinix[p.id] = ids;
+  }
+
+  const clinixSkills = {};
+  for (const sp of man.skillPacks || []) {
+    const doc = readJSONSafe(path.join(root, "clinix", sp.file));
+    if (!doc || !doc.skills) continue;
+    const arr = Array.isArray(doc.skills) ? doc.skills : Object.values(doc.skills);
+    const sys = (sp.id === "core" || sp.id === "general") ? "" : sp.id;
+    for (const sk of arr) {
+      if (!sk || !sk.id || !sk.title) continue;
+      const ids = matchTarget([sk.title], sys, 2);
+      if (ids.length) clinixSkills[sk.id] = ids;
+    }
+  }
+
+  const clinixStations = {};
+  for (const s of man.systems || []) {
+    for (const d of s.diseases || []) {
+      const doc = readJSONSafe(path.join(root, "clinix", d.file));
+      for (const st of (doc && doc.osce && doc.osce.stations) || []) {
+        if (!st || !st.id) continue;
+        const ids = matchTarget([st.title, st.task], s.id, 2);
+        if (ids.length) clinixStations[st.id] = ids;
+      }
+    }
   }
 
   const modules = {};
@@ -383,8 +513,110 @@ export function buildRedrawLinks(root = ROOT) {
     if (ids.length) lessons[key] = ids;
   }
 
+  // Knowledge Library: kb/diseases and kb/reference
+  const kb = {};
+  for (const subDir of ["kb/diseases", "kb/reference"]) {
+    const dir = path.join(root, subDir);
+    for (const fn of listJsonFiles(dir)) {
+      const doc = readJSONSafe(path.join(dir, fn));
+      if (!doc) continue;
+      const id = doc.id || fn.replace(/\.json$/, "");
+      if (kb[id]) continue;
+      const phrases = [doc.name, ...(Array.isArray(doc.aliases) ? doc.aliases : [])].filter(Boolean);
+      if (!phrases.length) continue;
+      const compat = compatForKbSystem(doc.system);
+      const ids = matchTarget(phrases, compat, 2);
+      if (ids.length) kb[id] = ids;
+    }
+  }
+
+  // Knowledge Library Clinical Protocols (covers orthopaedics, dermatology, paediatrics, etc.)
+  const protocols = {};
+  const protoDir = path.join(root, "kb/clinical-protocols");
+  for (const fn of listJsonFiles(protoDir)) {
+    const doc = readJSONSafe(path.join(protoDir, fn));
+    if (!doc) continue;
+    const id = doc.id || fn.replace(/\.json$/, "");
+    const compat = compatForKbSystem(doc.subject);
+    const ids = matchTarget([doc.title], compat, 2);
+    if (ids.length) protocols[id] = ids;
+  }
+
+  // PrepNucleus Image Library atlases (ECG, Eye, Community Medicine)
+  const atlases = {};
+  const eyeAtlas = readJSONSafe(path.join(root, "prep/imglearn/eye.json"));
+  if (eyeAtlas && Array.isArray(eyeAtlas.items)) {
+    const allIds = matchTarget(["Ophthalmology", ...eyeAtlas.items.map((x) => x.dx)], "ophthalmology", 2);
+    if (allIds.length) atlases.eye = allIds;
+    const decks = [...new Set(eyeAtlas.items.map((x) => x.deck).filter(Boolean))];
+    for (const dk of decks) {
+      const ph = [dk, ...eyeAtlas.items.filter((x) => x.deck === dk).map((x) => x.dx)];
+      const ids = matchTarget(ph, "ophthalmology", 2);
+      if (ids.length) atlases["eye:" + dk] = ids;
+    }
+  }
+  const psmAtlas = readJSONSafe(path.join(root, "prep/imglearn/psm.json"));
+  if (psmAtlas && Array.isArray(psmAtlas.items)) {
+    const allIds = matchTarget(["Community Medicine Epidemiology Biostatistics", ...psmAtlas.items.map((x) => x.dx)], "community-medicine", 2);
+    if (allIds.length) atlases.psm = allIds;
+    const decks = [...new Set(psmAtlas.items.map((x) => x.deck).filter(Boolean))];
+    for (const dk of decks) {
+      const ph = [dk, ...psmAtlas.items.filter((x) => x.deck === dk).map((x) => x.dx)];
+      const ids = matchTarget(ph, "community-medicine", 2);
+      if (ids.length) atlases["psm:" + dk] = ids;
+    }
+  }
+  const kxPath = path.join(root, "kardiox-content.js");
+  if (fs.existsSync(kxPath)) {
+    const kxSrc = fs.readFileSync(kxPath, "utf8");
+    const ecgEntries = [...kxSrc.matchAll(/"title":"([^"]+)","category":"([^"]+)"/g)].map((m) => ({ title: m[1], cat: m[2] }));
+    if (ecgEntries.length) {
+      const allIds = matchTarget(["Electrocardiogram ECG", ...ecgEntries.map((x) => x.title)], "cardiology", 2);
+      if (allIds.length) atlases.ecg = allIds;
+      const cats = [...new Set(ecgEntries.map((x) => x.cat).filter(Boolean))];
+      for (const cat of cats) {
+        const ph = [cat, ...ecgEntries.filter((x) => x.cat === cat).map((x) => x.title)];
+        const ids = matchTarget(ph, "cardiology", 2);
+        if (ids.length) atlases["ecg:" + cat] = ids;
+      }
+    }
+  }
+
+  // Specialty modules matching the redrawn textbook figures
+  const narke = matchSpecialtyHost(root, "narke", "anaesthesia", matchTarget);
+  const tokos = matchSpecialtyHost(root, "tokos", "obstetrics-gynaecology", matchTarget);
+  const ophthalmos = matchSpecialtyHost(root, "ophthalmos", "ophthalmology", matchTarget);
+
+  // Neonatal / Paediatrics screens (strictly Paediatrics system figures to avoid adult/OB false positives)
+  const neo = {};
+  const neoSys = new Set(["Paediatrics"]);
+  const neoBili = readJSONSafe(path.join(root, "data/neo/bili.json"));
+  if (neoBili) {
+    const ids = matchTarget(["Bhutani Hour-Specific Neonatal Total Serum Bilirubin Nomogram", "Neonatal Hyperbilirubinemia", "Neonatal Cholestasis"], neoSys, 2);
+    if (ids.length) neo.bili = ids;
+  }
+  const neoScores = readJSONSafe(path.join(root, "data/neo/scores.json"));
+  if (neoScores && Array.isArray(neoScores.scores)) {
+    const allIds = matchTarget(["Expanded Apgar Scoring", "Neonatal Encephalopathy", ...neoScores.scores.map((s) => s.name)], neoSys, 2);
+    if (allIds.length) neo.scores = allIds;
+    for (const sc of neoScores.scores) {
+      const ids = matchTarget([sc.name, sc.purpose], neoSys, 2);
+      if (ids.length) neo["scores:" + sc.id] = ids;
+    }
+  }
+  const neoMs = readJSONSafe(path.join(root, "data/neo/milestones.json"));
+  if (neoMs) {
+    const ids = matchTarget(["Speech-Language and Audiologic Referral", "Developmental Milestones"], neoSys, 2);
+    if (ids.length) neo["growth:ms"] = ids;
+  }
+  const neoRx = readJSONSafe(path.join(root, "data/neo/reflexes.json"));
+  if (neoRx && Array.isArray(neoRx.reflexes)) {
+    const ids = matchTarget(["Primitive Reflexes", ...neoRx.reflexes.map((r) => r.name)], neoSys, 2);
+    if (ids.length) neo["growth:rx"] = ids;
+  }
+
   const usedIds = new Set();
-  for (const map of [clinix, modules, lessons]) {
+  for (const map of [clinix, clinixSkills, clinixStations, modules, lessons, kb, protocols, atlases, narke, tokos, ophthalmos, neo]) {
     for (const ids of Object.values(map)) for (const id of ids) usedIds.add(id);
   }
   const figures = {};
@@ -399,13 +631,31 @@ export function buildRedrawLinks(root = ROOT) {
     counts: {
       figures: Object.keys(figures).length,
       clinix: Object.keys(clinix).length,
+      clinixSkills: Object.keys(clinixSkills).length,
+      clinixStations: Object.keys(clinixStations).length,
       lessons: Object.keys(lessons).length,
       modules: Object.keys(modules).length,
+      kb: Object.keys(kb).length,
+      protocols: Object.keys(protocols).length,
+      atlases: Object.keys(atlases).length,
+      narke: Object.keys(narke).length,
+      tokos: Object.keys(tokos).length,
+      ophthalmos: Object.keys(ophthalmos).length,
+      neo: Object.keys(neo).length,
     },
     figures,
     clinix,
+    clinixSkills,
+    clinixStations,
     lessons,
     modules,
+    kb,
+    protocols,
+    atlases,
+    narke,
+    tokos,
+    ophthalmos,
+    neo,
   };
 }
 
@@ -417,9 +667,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const body = JSON.stringify(data);
   fs.writeFileSync(outPath, body);
   if (!process.argv.includes("--quiet")) {
+    const c = data.counts;
     console.log(
-      `redraw-figures-links: ${data.counts.figures} unique figures -> ` +
-      `${data.counts.clinix} clinix pathways, ${data.counts.lessons} lessons, ${data.counts.modules} modules ` +
+      `redraw-figures-links: ${c.figures} unique figures -> ` +
+      `clinix ${c.clinix} (skills ${c.clinixSkills}, stations ${c.clinixStations}), ` +
+      `prep (lessons ${c.lessons}, modules ${c.modules}, atlases ${c.atlases}), ` +
+      `kb ${c.kb} (protocols ${c.protocols}), ` +
+      `narke ${c.narke}, tokos ${c.tokos}, ophthalmos ${c.ophthalmos}, neo ${c.neo} ` +
       `(${Math.round(Buffer.byteLength(body) / 1024)} KB) -> ${outPath}`
     );
   }

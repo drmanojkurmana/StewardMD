@@ -184,13 +184,38 @@
     I.haptic(right ? "success" : "error");
     var note = $("mcqNote");
     note.innerHTML = explain(it, right, k);
+    wireRedrawSlots(note);
     var nx = $("mcqNext"); nx.hidden = false;
     try { nx.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function wireRedrawSlots(scope) {
+    if (!scope || !(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor)) return;
+    var slots = scope.querySelectorAll ? scope.querySelectorAll(".oph-redraw-slot[data-rf-key]") : [];
+    if (!slots || !slots.length) return;
+    [].forEach.call(slots, function (sl) {
+      if (sl.getAttribute("data-rf-done")) return;
+      sl.setAttribute("data-rf-done", "1");
+      var key = sl.getAttribute("data-rf-key") || "";
+      G.SMD_IMGLIB.redrawLinksFor("ophthalmos", key).then(function (figs) {
+        if (!sl.isConnected || !figs || !figs.length) return;
+        sl.innerHTML = figs.slice(0, 2).map(function (f) {
+          var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+          var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+          var cap = (f.t || "") + (f.c ? ": " + f.c : "");
+          return '<figure class="oph-fig oph-redraw-fig"><button class="oph-fig-b" data-act="mcq-rzoom" data-rf-id="' + esc(f.id || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '">' +
+            '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" loading="lazy" decoding="async"></button>' +
+            "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="oph-credit">' + esc(f.o || "StewardMD redrawn figure") + "</span></figcaption></figure>";
+        }).join("");
+        if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(sl, { selector: "img.oph-redraw-img" });
+      });
+    });
   }
   function explain(it, right, k) {
     return '<div class="mcq-x oph-reveal"><p class="oph-verdict ' + (right ? "ok" : "bad") + '">' + ico(right ? "check" : "close") + (right ? " Right" : " Not this one") + "</p>" +
       (right ? "" : '<p class="mcq-key">Answer <b>' + LETTERS[it.a] + ". " + esc(it.o[it.a]) + "</b>" + (k != null ? "; you chose " + LETTERS[k] + "." : ".") + "</p>") +
       '<h3 class="oph-h3">Explanation</h3><p class="mcq-xt">' + esc(it.x) + "</p>" +
+      (G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && it.t
+        ? '<div class="oph-redraw-slot" data-rf-key="mcq:' + esc(it.t) + '"></div>' : "") +
       I.maikBtn("Ophthalmology question: " + it.q + " Options: " + it.o.map(function (o, j) { return LETTERS[j] + ") " + o; }).join("; ") +
         ". The keyed answer is " + LETTERS[it.a] + ") " + it.o[it.a] + ". Explain why it is correct and why the others are not.") + "</div>";
   }
@@ -240,6 +265,7 @@
       '<div class="oph-foot"><div class="mcq-foot2">' +
       (wrong.length ? '<button class="oph-btn sec" data-act="mcqredo">Retry the missed</button>' : '<button class="oph-btn sec" data-act="mcqbank">Question bank</button>') +
       '<button class="oph-btn pri" data-act="mcqstart">Next set</button></div></div>', "#mcqScore");
+    wireRedrawSlots(G.document.getElementById("smdOphthalmos"));
   }
   function nextDueLine() {
     var n = 0, tomorrow = I.today() + 1, k;
@@ -281,6 +307,20 @@
     start(items, false);
   };
   A.mcqans = function (b) { answer(+b.getAttribute("data-k")); };
+  A["mcq-rzoom"] = function (b) {
+    var im = b && b.querySelector ? b.querySelector("img") : null;
+    var src = (im && (im.currentSrc || (im.getAttribute("src") && im.getAttribute("src").indexOf("data:image/gif") !== 0 && im.getAttribute("src")))) || (im && im.getAttribute("data-kb-src")) || "";
+    var cap = (b && b.getAttribute("data-rf-cap")) || "";
+    var alt = (im && im.getAttribute("alt")) || cap || "Redrawn clinical figure";
+    if (G.PREP_VIEWER && G.PREP_VIEWER.open && src) { G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, from: b }); return; }
+    var fid = b && b.getAttribute("data-rf-id");
+    if (fid && G.SMD_IMGLIB && G.SMD_IMGLIB.loadRedrawLinks && G.SMD_IMGLIB.openList) {
+      G.SMD_IMGLIB.loadRedrawLinks().then(function (d) {
+        var fig = d && d.figures && d.figures[fid];
+        if (fig) G.SMD_IMGLIB.openList([fig], 0);
+      });
+    }
+  };
   A.mcqnext = next;
   A.mcqflag = function (b) {
     var it = Q.run.items[Q.run.i], f = flags(), on = !f[it.id];

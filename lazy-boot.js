@@ -814,7 +814,14 @@
     installSub("fig_viewer", "SMD_ILEARN", ["render"], "Interactive Learn");
     installOpeners("fig_viewer", ["SMD_IMGLIB"], "Image Library", {
       syncProps: {
-        enabled: function () { return readBoolFlag(["imglib"], "smd_imglib", true); }
+        enabled: function () { return readBoolFlag(["imglib"], "smd_imglib", true); },
+        redrawFigsOn: function () { return readBoolFlag(["redrawfigs"], "smd_redraw_figs", false); },
+        redrawLinksFor: function (bucket, id) {
+          if (!readBoolFlag(["redrawfigs"], "smd_redraw_figs", false)) return Promise.resolve([]);
+          return load("fig_viewer").then(function () {
+            return G.SMD_IMGLIB && G.SMD_IMGLIB.redrawLinksFor ? G.SMD_IMGLIB.redrawLinksFor(bucket, id) : [];
+          }, function () { return []; });
+        }
       }
     });
   };

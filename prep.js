@@ -2970,23 +2970,83 @@
     if (G.SMD_IMGLIB && G.SMD_IMGLIB.openList && fig) return G.SMD_IMGLIB.openList([fig], 0);
     return false;
   }
-  function mcqRedrawFigs(mid, hint) {
-    if (!rfData || !rfData.modules || !rfData.figures || !mid) return [];
-    var ids = rfData.modules[mid];
-    if (!ids || !ids.length) return [];
-    var list = ids.map(function (fid) { return rfData.figures[fid]; }).filter(Boolean);
-    return rankFigsByText(list, hint);
+  function rfKbOf(it) {
+    if (!it) return "";
+    if (it.kb) return String(it.kb);
+    var x = it.x;
+    if (!x) return "";
+    if (x.kb) return String(x.kb);
+    var l = x.links;
+    if (!l) return "";
+    if (l.kb) return Array.isArray(l.kb) ? String(l.kb[0] || "") : String(l.kb);
+    if (l.kb_ids && l.kb_ids.length) return String(l.kb_ids[0] || "");
+    return "";
+  }
+  function rfNormWords(s) {
+    return String(s || "").toLowerCase().replace(/[\u2019'"]/g, "")
+      .replace(/oedema/g, "edema").replace(/anaemia/g, "anemia").replace(/diarrhoea/g, "diarrhea")
+      .replace(/tumour/g, "tumor").replace(/labour/g, "labor").replace(/ae/g, "e").replace(/oe/g, "e")
+      .replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean).map(function (w) {
+        if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + "y";
+        if (w.length > 4 && /[^s]s$/.test(w) && !/(?:is|us|os)$/.test(w)) return w.slice(0, -1);
+        return w;
+      });
+  }
+  var RF_STOP = { and: 1, or: 1, of: 1, in: 1, the: 1, a: 1, an: 1, to: 1, for: 1, with: 1, on: 1, by: 1, from: 1, at: 1, as: 1, is: 1, are: 1, type: 1, sign: 1, cause: 1, stage: 1, feature: 1, symptom: 1, patient: 1, clinical: 1, management: 1, treatment: 1, diagnosis: 1 };
+  function rfMatchPyqFigs(hint) {
+    if (!rfData || !rfData.figures || !hint) return [];
+    var ws = rfNormWords(hint), set = {}, i;
+    for (i = 0; i < ws.length; i++) if (ws[i].length > 2 && !RF_STOP[ws[i]]) set[ws[i]] = 1;
+    var hNorm = ws.join(" ");
+    var isPreg = /\b(pregnancy|pregnant|gestational|obstetric|maternal|intrapartum|postpartum|antenatal|labor|preeclampsia|eclampsia)\b/.test(hNorm);
+    var isCan = /\b(cancer|carcinoma|sarcoma|malignancy|malignant|neoplasm|tumor|lymphoma|leukemia|melanoma|myeloma)\b/.test(hNorm);
+    var scored = [], ids = Object.keys(rfData.figures);
+    for (i = 0; i < ids.length; i++) {
+      var f = rfData.figures[ids[i]];
+      if (!f || !f.tg || !f.tg.length) continue;
+      var tNorm = rfNormWords(f.t).join(" ");
+      if (!isPreg && /\b(pregnancy|pregnant|gestational|obstetric|maternal|intrapartum|postpartum|antenatal|labor|preeclampsia|eclampsia)\b/.test(tNorm)) continue;
+      if (isCan && !/\b(cancer|carcinoma|sarcoma|malignancy|malignant|neoplasm|tumor|lymphoma|leukemia|melanoma|myeloma)\b/.test(tNorm + " " + rfNormWords((f.tg || []).join(" ")).join(" "))) continue;
+      var best = 0;
+      for (var ti = 0; ti < f.tg.length; ti++) {
+        var tws = rfNormWords(f.tg[ti]).filter(function (w) { return w.length > 2 && !RF_STOP[w]; });
+        if (tws.length < 2) continue;
+        var allHit = true;
+        for (var j = 0; j < tws.length; j++) if (!set[tws[j]]) { allHit = false; break; }
+        if (allHit) {
+          var sc = tws.length * 10 + (ti <= 1 ? 4 : 0);
+          if (sc > best) best = sc;
+        }
+      }
+      if (!best) continue;
+      var titleWs = rfNormWords(f.t).filter(function (w) { return w.length > 3 && !RF_STOP[w] && set[w]; });
+      if (!titleWs.length) continue;
+      scored.push({ f: f, sc: best + titleWs.length * 3 });
+    }
+    scored.sort(function (a, b) { return b.sc - a.sc; });
+    return scored.slice(0, 2).map(function (x) { return x.f; });
+  }
+  function mcqRedrawFigs(mid, hint, kbId, isPyq) {
+    if (!rfData || !rfData.figures) return [];
+    var ids = (mid && mid !== "pyq" && rfData.modules && rfData.modules[mid]) || null;
+    if ((!ids || !ids.length) && kbId && rfData.kb && rfData.kb[kbId]) ids = rfData.kb[kbId];
+    if (ids && ids.length) {
+      var list = ids.map(function (fid) { return rfData.figures[fid]; }).filter(Boolean);
+      return rankFigsByText(list, hint);
+    }
+    if (isPyq || mid === "pyq") return rfMatchPyqFigs(hint);
+    return [];
   }
   function mcqRedrawSlot(it, xo, why) {
     if (!redrawFigsOn()) return "";
-    var mid = (it && (it._m || it.t)) || "";
-    if (!mid) return "";
-    var hint = String((it && it.q) || "") + " " + String((xo && xo.x && xo.x.key) || why || "");
+    var mid = (it && (it._m || it.t)) || "", kbId = rfKbOf(it), isPyq = !!(it && it._py);
+    if (!mid && !kbId && !isPyq) return "";
+    var hint = String((it && (it.topic || it.dom)) || "") + " " + String((it && it.q) || "") + " " + String((xo && xo.x && xo.x.key) || why || "");
     if (rfData) {
-      var figs = mcqRedrawFigs(mid, hint);
+      var figs = mcqRedrawFigs(mid, hint, kbId, isPyq);
       return figs.length ? redrawFigsHtml(figs, "rfig-zoom", "pn-xfig") : "";
     }
-    return '<div class="pn-rfig-slot" data-rf-m="' + esc(mid) + '" data-rf-q="' + esc(hint.slice(0, 220)) + '"></div>';
+    return '<div class="pn-rfig-slot" data-rf-m="' + esc(mid) + '" data-rf-kb="' + esc(kbId) + '" data-rf-py="' + (isPyq ? "1" : "") + '" data-rf-q="' + esc(hint.slice(0, 320)) + '"></div>';
   }
   function wireRedrawDom(scope) {
     if (!scope || !redrawFigsOn()) return;
@@ -2999,7 +3059,7 @@
         var sl = slots[i];
         if (!sl.isConnected || sl.getAttribute("data-rf-done")) continue;
         sl.setAttribute("data-rf-done", "1");
-        var figs = mcqRedrawFigs(sl.getAttribute("data-rf-m"), sl.getAttribute("data-rf-q"));
+        var figs = mcqRedrawFigs(sl.getAttribute("data-rf-m"), sl.getAttribute("data-rf-q"), sl.getAttribute("data-rf-kb"), sl.getAttribute("data-rf-py") === "1");
         if (figs.length) {
           sl.innerHTML = redrawFigsHtml(figs, "rfig-zoom", "pn-xfig");
           wireRedrawImgs(sl);
@@ -3087,6 +3147,7 @@
         return "<li" + (j === ch ? ' class="mine"' : "") + '><span class="pn-l">' + L[j] + "</span><p><small>" + (j === ch ? "Your pick: " : "") + lfOpt(it.o[j]) + "</small><span>" + xfInline(rs[j], it) + "</span></p></li>";
       }).join("") + "</ul>" : "") + pearlHtml(it, xo) + "</div>";
     }
+    try { wireRedrawDom(root); } catch (e) {}
   }
   /* One figure, every place it helps (fig-viewer.js registry): after the explanation, a "How it works" button when the question
      names a drug or class that has an interactive figure. A link only; the answer flow is unchanged. */

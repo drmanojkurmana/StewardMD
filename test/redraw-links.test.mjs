@@ -9,6 +9,7 @@ import {
   stemWord,
   words,
   compatSystemsFor,
+  compatForKbSystem,
   inferSubjectFromKey,
   buildMatcher,
 } from "../tools/build-redraw-links.mjs";
@@ -39,6 +40,16 @@ test("build-redraw-links: compatSystemsFor and inferSubjectFromKey map subjects 
   assert.equal(inferSubjectFromKey("oph-glaucoma"), "ophthalmology");
   assert.equal(inferSubjectFromKey("ana-axilla-plexus"), "anatomy");
   assert.equal(inferSubjectFromKey("unknown-topic"), "");
+
+  assert.ok(compatForKbSystem("Paediatrics").has("Paediatrics"));
+  assert.ok(compatForKbSystem("Obstetrics").has("Obstetrics and Gynaecology"));
+  assert.ok(compatForKbSystem("Ophthalmology").has("Eye"));
+  assert.ok(compatForKbSystem("Orthopaedics").has("Orthopaedics and Rheumatology"));
+  assert.ok(compatForKbSystem("Dermatology").has("Dermatology"));
+  assert.equal(compatForKbSystem("Internal Medicine"), null);
+
+  const neoHint = compatSystemsFor(new Set(["Paediatrics"]));
+  assert.ok(neoHint && neoHint.has("Paediatrics") && neoHint.size === 1);
 });
 
 test("build-redraw-links: buildMatcher enforces tag specificity, system compatibility, population guards and max-2 cap", () => {
@@ -102,25 +113,35 @@ test("redraw-figures-links.json: schema, counts, no provenance leak, no em/en da
   assert.equal(links.origin, "StewardMD redrawn figure");
 
   const figIds = Object.keys(links.figures);
-  const clinixKeys = Object.keys(links.clinix);
-  const lessonKeys = Object.keys(links.lessons);
-  const moduleKeys = Object.keys(links.modules);
+  const buckets = [
+    "clinix", "clinixSkills", "clinixStations",
+    "lessons", "modules", "atlases",
+    "kb", "protocols",
+    "narke", "tokos", "ophthalmos", "neo",
+  ];
 
   assert.equal(links.counts.figures, figIds.length);
-  assert.equal(links.counts.clinix, clinixKeys.length);
-  assert.equal(links.counts.lessons, lessonKeys.length);
-  assert.equal(links.counts.modules, moduleKeys.length);
+  for (const b of buckets) {
+    assert.ok(links[b] && typeof links[b] === "object", `missing bucket ${b}`);
+    assert.equal(links.counts[b], Object.keys(links[b]).length, `counts.${b} mismatch`);
+    assert.ok(Object.keys(links[b]).length > 0, `expected non-empty bucket ${b}`);
+  }
   assert.ok(figIds.length >= 500, `expected >= 500 linked figures, got ${figIds.length}`);
-  assert.ok(clinixKeys.length >= 30, `expected >= 30 clinix links, got ${clinixKeys.length}`);
-  assert.ok(lessonKeys.length >= 800, `expected >= 800 lesson links, got ${lessonKeys.length}`);
-  assert.ok(moduleKeys.length >= 400, `expected >= 400 module links, got ${moduleKeys.length}`);
+  assert.ok(Object.keys(links.clinix).length >= 30);
+  assert.ok(Object.keys(links.clinixSkills).length >= 50);
+  assert.ok(Object.keys(links.clinixStations).length >= 20);
+  assert.ok(Object.keys(links.lessons).length >= 800);
+  assert.ok(Object.keys(links.modules).length >= 400);
+  assert.ok(Object.keys(links.kb).length >= 500);
+  assert.ok(Object.keys(links.protocols).length >= 40);
+  assert.ok(Object.keys(links.atlases).length >= 10);
 
   const referenced = new Set();
-  for (const map of [links.clinix, links.lessons, links.modules]) {
-    for (const [k, ids] of Object.entries(map)) {
-      assert.ok(Array.isArray(ids) && ids.length >= 1 && ids.length <= 2, `${k}: expected 1..2 ids`);
+  for (const b of buckets) {
+    for (const [k, ids] of Object.entries(links[b])) {
+      assert.ok(Array.isArray(ids) && ids.length >= 1 && ids.length <= 2, `${b}.${k}: expected 1..2 ids`);
       for (const id of ids) {
-        assert.ok(links.figures[id], `missing figure ${id} referenced by ${k}`);
+        assert.ok(links.figures[id], `missing figure ${id} referenced by ${b}.${k}`);
         referenced.add(id);
       }
     }
@@ -141,7 +162,13 @@ test("redraw-figures-links.json: schema, counts, no provenance leak, no em/en da
   // Spot-check real linked targets used in the app
   assert.ok(links.lessons["med-acs"] && links.lessons["med-acs"].length >= 1);
   assert.ok(links.clinix["copd"] && links.clinix["copd"].length >= 1);
+  assert.ok(links.clinixSkills["skill.approach.hygiene"] && links.clinixSkills["skill.approach.hygiene"].length >= 1);
+  assert.ok(links.clinixStations["osce.rhd.history"] && links.clinixStations["osce.rhd.history"].length >= 1);
   assert.ok(links.modules["med-acs"] && links.modules["med-acs"].length >= 1);
+  assert.ok(links.atlases["ecg"] && links.atlases["ecg"].length >= 1);
+  assert.ok(links.kb["COPD_EXACERBATION"] && links.kb["COPD_EXACERBATION"].length >= 1);
+  assert.ok(links.protocols["acute-compartment-syndrome"] && links.protocols["acute-compartment-syndrome"].length >= 1);
+  assert.ok(links.neo["bili"] && links.neo["bili"].length >= 1);
 });
 
 test("prep-lessons assignRedrawSteps: places up to 2 figures on best-matching non-image steps", () => {
@@ -166,7 +193,32 @@ test("prep-lessons assignRedrawSteps: places up to 2 figures on best-matching no
 });
 
 test("client integration files stay ES5-clean (no let/const/arrow/class/template literals)", () => {
-  const files = ["../image-library.js", "../clinix-screens.js", "../prep-lessons.js", "../prep-flash.js", "../kb/ai/maik-figs.js"];
+  const files = [
+    "../image-library.js",
+    "../lazy-boot.js",
+    "../reasoning.js",
+    "../kb-protocols.js",
+    "../clinix.js",
+    "../clinix-screens.js",
+    "../prep-loader.js",
+    "../prep.js",
+    "../prep-lessons.js",
+    "../prep-flash.js",
+    "../prep-imglearn.js",
+    "../specialty-learn.js",
+    "../specialty-bank.js",
+    "../narke-loader.js",
+    "../tokos-loader.js",
+    "../ophthalmos-learn.js",
+    "../ophthalmos-notes.js",
+    "../ophthalmos-mcq.js",
+    "../neo-flags.js",
+    "../neo-hub.js",
+    "../neo-bili.js",
+    "../neo-scores.js",
+    "../neo-growth.js",
+    "../kb/ai/maik-figs.js",
+  ];
   for (const rel of files) {
     const raw = readFileSync(new URL(rel, import.meta.url), "utf8");
     const stripped = raw

@@ -38,6 +38,20 @@ Phone-sized redrawn textbook figures wired into the [[Image Library]] (Phase 3),
     - Serves local WebPs from `~/prep-data/imgbank/web/` over a `/api/prep/bank/figs-redraw/**` route stub at 390x844 (light and dark).
     - Verifies flag OFF (`?redrawfigs=0`) renders nothing in MaiK, PrepNucleus, CliniX, or Image Library (15,327 base count) with zero redraw network fetches; flag ON (`?redrawfigs=1`) renders MaiK thumbnails + `#smdImgLib` viewer, PrepNucleus `med-acs` lesson figure + `PREP_VIEWER` zoom (dark `#0d1d23`), CliniX `copd` figure, and Image Library (16,884 total).
   - Bundle check: `bash scripts/build-www.sh` copies `kb/ai/maik-figs*`, `kb/imglib/redraw-figures-links.json`, and 28 `kb/dist/imglib/*-redraw.json` files into `www/` with zero provenance fields.
+- **Session `imgbank2` Phase 1 — App-wide reuse of existing `rdf-*` figures (`DEFAULT OFF`, `smd_redraw_figs`):**
+  - `tools/build-redraw-links.mjs` extended and regenerated `kb/imglib/redraw-figures-links.json` (1,033 KB, provenance stripped, max 2 figures per target, relevance floor preserved):
+    - **866 unique figures** referenced across **12 buckets**:
+      - CliniX: `clinix` **39** (pathways/presentations), `clinixSkills` **96** (skill lessons), `clinixStations` **42** (OSCE station intros).
+      - PrepNucleus: `lessons` **975**, `modules` **489**, `atlases` **20** (ECG, Eye, PSM Chart atlases + category filters).
+      - Knowledge Library & Protocols: `kb` **1,184** (disease/reference articles), `protocols` **81** (including orthopaedics/dermatology/paediatrics protocols).
+      - Specialty modules: `narke` **18**, `tokos` **40**, `ophthalmos` **63**, `neo` **5** (`bili`, `scores`, `scores:capurro`, `scores:hypothermia-nichd`, `growth:rx`).
+  - Client wiring (all via `KBFigure.imgAttrs` + `KBFigure.wire` / `SMD_IMGLIB` / `PREP_VIEWER`, zero network overhead when `smd_redraw_figs` is off):
+    - `lazy-boot.js` (`lb3-on2`): forwards `SMD_IMGLIB.redrawFigsOn` and `redrawLinksFor` cleanly through the `fig_viewer` stub only when `smd_redraw_figs` is on.
+    - `reasoning.js` (`insertKbRedraw`): inserts up to 2 disease/reference `.kbr-redraw-fig` cards before `SMD_IMGLIB.inline`/`strip` deduplication.
+    - `kb-protocols.js` (`kbp13rdf1`): async `.kbp-redraw-fig` cards in `renderReader(p)` using `.kbp-diagram-card`.
+    - `prep.js`, `prep-flash.js`, `prep-imglearn.js` (`prep-loader.js` `prep268`): adds `kb` and PYQ multi-word tag fallback in `prep.js` (MCQs, PYQs, flashcards), renders `.pn-il-redraw` on ECG/Eye/PSM atlases. Note: `prep.css`, `specialty.css`, and all `?v=` tokens bumped cleanly.
+    - `clinix-screens.js` (`clinix.js` `...-rdf2`): bucket-aware `wireRedrawSlot` / `cx-rfig` wiring for `clinixSkills` (teaching/show skill lesson steps) and `clinixStations` (OSCE station intro via `st.id || state.stationDef.id`), plus cleanup of two dead `p.id` calls.
+    - Specialty engine & hosts: `specialty-learn.js` + `specialty-bank.js` (`narke-loader.js` `nrk15`, `tokos-loader.js` `tok15`); `ophthalmos-learn.js` + `ophthalmos-notes.js` + `ophthalmos-mcq.js` (`oph15`, `test/ophthalmos-sync.json` hashes updated); `neo-hub.js` + `neo-bili.js` + `neo-scores.js` + `neo-growth.js` (`neo-flags.js` `...-rdf1`). Note: SknX (`sknx-screens.js`) has no reference figure surface (only patient photos + heatmap); orthopaedics and dermatology figures reuse `kb`, `protocols`, `clinix`, and `prep`.
 - **Open owner decisions:**
   - Approve running `node tools/upload-redraw-figures.mjs --yes` to publish the 1,557 WebP files to R2 `stewardmd-offline/prep-bank/figs-redraw/`.
   - Approve flipping `smd_redraw_figs` default ON (`image-library.js`, `kb/ai/maik-figs.js`, `clinix-screens.js`, `prep.js`) once the R2 upload is live.
