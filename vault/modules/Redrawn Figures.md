@@ -1,14 +1,21 @@
 # Redrawn Figures
 
-Phone-sized redrawn textbook figures wired into the [[Image Library]] (Phase 3), with MaiK HybridRAG and CliniX / PrepNucleus reuse following in later phases.
+Phone-sized redrawn textbook figures wired into the [[Image Library]] (Phase 3) and [[MaiK]] HybridRAG (Phase 4), with CliniX / PrepNucleus reuse following in Phase 5.
 
-- **Flag + default:** `smd_redraw_figs`, default **OFF**. `?redrawfigs=1` or `localStorage.smd_redraw_figs = "1"` turns it on; `?redrawfigs=0` overrides. Rule lives in `image-library.js` (`redrawFigsOn`).
+- **Flag + default:** `smd_redraw_figs`, default **OFF**. `?redrawfigs=1` or `localStorage.smd_redraw_figs = "1"` turns it on; `?redrawfigs=0` overrides. Rule lives in `image-library.js` (`redrawFigsOn`) and `kb/ai/maik-figs.js` (`flagOn`).
 - **Counts (Phase 2 -> Phase 3):** 1,937 redrawn PNGs reviewed against originals; 1,557 passed, 380 rejected (plus 5 files excluded via `~/Desktop/Redraw-Drawings/REDO-LIST.md`). All 1,557 passed figures converted to WebP (longest side 1600 px, quality 80; 108.8 MB total) in `~/prep-data/imgbank/web/<book>/<stem>.webp`.
-- **Files:**
+- **Files (Phase 3 — Image Library):**
   - `kb/imglib/redraw-figures.json` (1,557 entries: `id: "rdf-<stem>"`, `src: "/api/prep/bank/figs-redraw/<book>/<stem>.webp"`, `title`, `caption`, `alt`, `tags`, `system`, `kind`, `w`, `h`, `ar`, `origin: "StewardMD redrawn figure"`, `exam`, and internal `provenance: { book, page }`, never emitted into `kb/dist/imglib/` or displayed as a textbook citation).
   - `tools/build-image-library.mjs` merges `redraw-figures.json` as source `"Redrawn figures"` after Commons so existing item indices in `<slug>.json` stay aligned with `kb/dist/imglib/place/`. `writeIndex` writes `<slug>-redraw.json` sidecars (loaded by `image-library.js` only when `smd_redraw_figs` is `"1"`).
   - `functions/api/prep/bank/[[path]].js` (`FIGS_REDRAW_RE`) serves `figs-redraw/<book>/<stem>.webp` from R2 bucket `stewardmd-offline` (`prep-bank/figs-redraw/...`) behind the standard signed-in image gate (`private, max-age=300`).
   - `tools/upload-redraw-figures.mjs` uploads the WebP files to R2 via `wrangler` (dry-run by default).
+- **Files (Phase 4 — MaiK HybridRAG):**
+  - `tools/build-figs-vec.mjs` builds compact metadata (`kb/ai/maik-figs-data.json`, 1,557 rows, provenance stripped) + EmbeddingGemma 2 int8 vectors (`kb/ai/maik-figs-vec.json`, `kb/ai/maik-figs-vec.i8`, 1.1 MB, `docPrefix: "title: none | text: "`, `queryPrefix: "task: search result | query: "`).
+  - `kb/ai/maik-figs.js` (`window.SMD_MAIK_FIGS`, ES5 IIFE): reuses `kb/ai/maik-lite-rag.js` (`RAG.Book` with `opts.minChunk = 0`) for BM25 over title + fact + tags, uses `window.SMD_EMBED_LOCAL` when the On-phone search pack is ready (else BM25 only), fuses with RRF (`k=60`), applies the tuned relevance floor (`BM_MIN = 24.0`, `DENSE_MIN = 0.77`, `BM_STRONG = 45.0`, `DENSE_FLOOR_HYBRID = 0.70`), and returns at most 2 figures. Hard Local policy: zero cloud calls.
+  - `home.js` (`maikRedrawFigsStrip`): renders `.maik-rfigs` / `.maik-rfig` thumbnails with fact text under every MaiK answer (Cloud, On-device, KB-only) when `smd_redraw_figs === "1"`; tapping opens `SMD_IMGLIB.openList` (existing full-screen image viewer).
+  - Evaluation on 40 hand-written clinician questions (`test/fixtures/maik-figs-questions.json`) + 8 negative probes:
+    - **Hybrid (BM25 + EmbeddingGemma 2 + RRF k=60):** `hit@2 = 40/40 (100.0%)`, negative false positives `0/8`.
+    - **BM25-only (without search pack):** `hit@2 = 38/40 (95.0%)`, negative false positives `1/8` (CURB-65 pneumonia query matching childhood pneumonia criteria).
 - **R2 upload command (owner approval required, NOT run):**
   ```bash
   node tools/upload-redraw-figures.mjs        # dry run: verify 1,557 files (108.8 MB)
