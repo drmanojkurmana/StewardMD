@@ -5,6 +5,16 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-14 · Endoscopy Lab: 3D view in raw WebGL
+- **Decision.** The Endoscopy Lab wall is now a lit, wet 3D mesh (`endolab-gl.js`, WebGL 1, no libraries), behind
+  flag `smd_endolab3d` (default on, `"0"` or `?endolab3d=0` off). Owner tried v1, rated it "-1/100", and picked
+  "3D rebuild first" over real images.
+- **Why raw WebGL, not Three.js.** One tube mesh and one shader; a library would add a large lazy download for little.
+  The mesh is placed with the model's own `ringCentre`/`ringRadius`, so the tap test and `project()` stay the same.
+- **Trade-off.** Per-pixel shading costs GPU on older phones; it falls back to the 2D drawing with no WebGL or a lost
+  context, and the flag turns it off. Still procedural, not photographic. Content still ai_drafted.
+- **Status.** Draft PR, branch `feat/endoscopy-lab-3d`. Frames checked with headless-gl; not yet checked on a device.
+
 ## 2026-12-14 · Endoscopy Lab: a drawn OGD and colonoscopy simulator
 - **Decision.** New module `endolab` (see [[Endoscopy Lab]]): a lazy-loaded simulator where the trainee steers a drawn
   scope, takes the photo set and grades lesions (Forrest, Los Angeles, Paris, Boston). Owner asked for "an Endoscopy

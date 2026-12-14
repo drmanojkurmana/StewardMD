@@ -57,6 +57,9 @@ body.edl-lock { overflow: hidden; }
 .edl-stage { position: relative; width: min(100%, 56vh, 560px); aspect-ratio: 1 / 1; flex: 0 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; }
 .edl-stage-still { width: min(100%, 52vh, 480px); margin: 0 auto; }
 .edl-canvas { width: 100%; height: 100%; display: block; border-radius: 50%; background: #000; touch-action: none; }
+/* 3D view: the WebGL canvas sits under the 2D canvas, which then only carries the overlay and takes the taps. */
+.edl-gl { position: absolute; inset: 0; pointer-events: none; }
+.edl-stage.edl-3d #edlCanvas { position: relative; background: transparent; }
 .edl-hud { position: absolute; font-size: 12px; font-weight: 600; color: #f4f6f8; text-shadow: 0 1px 2px #000; pointer-events: none; font-variant-numeric: tabular-nums; }
 .edl-hud-tl { left: 2px; top: 2px; } .edl-hud-tr { right: 2px; top: 2px; text-align: right; }
 .edl-hud-bl { left: 2px; bottom: 2px; max-width: 50%; } .edl-hud-br { right: 2px; bottom: 6px; }

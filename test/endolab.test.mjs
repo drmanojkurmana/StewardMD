@@ -7,15 +7,16 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const FILES = ['endolab-model.js', 'endolab-render.js', 'endolab.js', 'endolab-loader.js'];
+const FILES = ['endolab-model.js', 'endolab-render.js', 'endolab-gl.js', 'endolab.js', 'endolab-loader.js'];
 
 function loadModel() {
   const w = {}; w.window = w;
   vm.runInNewContext(read('endolab-model.js'), { window: w, Math, JSON });
   vm.runInNewContext(read('endolab-render.js'), { window: w, Math, JSON });
-  return { M: w.ENDOLAB_MODEL, R: w.ENDOLAB_RENDER };
+  vm.runInNewContext(read('endolab-gl.js'), { window: w, Math, JSON, Float32Array, Uint16Array });
+  return { M: w.ENDOLAB_MODEL, R: w.ENDOLAB_RENDER, GL: w.ENDOLAB_GL };
 }
-const { M, R } = loadModel();
+const { M, R, GL } = loadModel();
 
 // Steer the tip onto the lumen ahead (what a trainee does by eye) and push; pull back with a clockwise twist when a loop builds.
 function autopilot(st, until, maxSteps = 20000) {
@@ -224,4 +225,71 @@ test('wiring: loader at boot, Home tile with kill switch, back gesture, tool gro
   };
   assert.equal(run({}, ''), true); assert.equal(run({ smd_endolab: '0' }, ''), false);
   assert.equal(run({}, '?endolab=0'), false); assert.equal(run({ smd_endolab: '0' }, '?endolab=1'), true);
+});
+
+test('3D view: the mesh is sound along every route, in retroflexion and for every drill still', () => {
+  const F = GL.FLOATS;
+  const check = (st, t, label, force) => {
+    const sc = GL.buildScene(st, t, { force: !!force }), B = sc.buf;
+    assert.ok(B.nv > 50 && B.ni > 50, label + ' builds a mesh');
+    for (let k = 0; k < B.nv * F; k++) assert.ok(Number.isFinite(B.v[k]), label + ' finite vertex data');
+    for (let k = 0; k < B.ni; k++) assert.ok(B.i[k] < B.nv, label + ' index in range');
+    assert.ok(sc.decals.length <= GL.NDEC, label + ' decals fit the shader');
+    return sc;
+  };
+  for (const c of M.CASES) {
+    const st = M.newState(c.id, 3), end = M.routeEnd(M.ROUTES[st.routeId]);
+    for (let s = 0.6; s < end - 0.3; s += 1.3) { st.s = s; centreTip(st); check(st, s, c.id + ' at ' + s.toFixed(1)); }
+  }
+  const st = M.newState('ogd-photo', 1); st.s = 48; st.air = 0.7; M.toggleRetro(st);
+  assert.ok(check(st, 1, 'retroflexion').retro);
+  for (const sc of ['forrest', 'la', 'paris']) for (const cl of M.SCHEMES[sc].classes) {
+    const q = Object.assign(M.drillQuestion(5, sc), { cls: cl.id });
+    check(R.drillState(q), 0.5, sc + ' ' + cl.id, true);
+  }
+});
+
+test('3D view: the wall lands where the tap test expects it, faces inward and fills the view', () => {
+  const F = GL.FLOATS;
+  for (const [cid, s, air] of [['ogd-photo', 25, 0.7], ['ogd-photo', 44, 0.5], ['colon-screen', 30, 0.6], ['colon-screen', 12, 0.15]]) {
+    const st = M.newState(cid, 4); st.s = s; st.air = air; centreTip(st);
+    const B = GL.buildScene(st, 0).buf;
+    let inward = 0, n = 0;
+    for (let k = 0; k < (GL.NSEG + 1) * 8; k++) {
+      const o = k * F, x = B.v[o], y = B.v[o + 1], z = B.v[o + 2];
+      // The wall vertex projects back onto the model's screen units, the same ones model.project uses.
+      const sa = B.v[o + 6], th = B.v[o + 7], w = GL.wallScreen(st, sa, th, 0, 0.012 * Math.sin(0));
+      assert.ok(Math.abs(x / z - w.x) < 1e-3 && Math.abs(-y / z - w.y) < 1e-3, cid + ' vertex ' + k + ' off its screen place');
+      // Normals point into the lumen, towards the ring centre.
+      const cx = w.cx * z, cy = -w.cy * z, dx = cx - x, dy = cy - y;
+      if (B.v[o + 3] * dx + B.v[o + 4] * dy > 0) inward++; n++;
+    }
+    assert.ok(inward / n > 0.95, cid + ' normals face inward ' + inward + '/' + n);
+    // The nearest ring is wider than the view, so a collapsed lumen never leaves black corners.
+    let minR = Infinity;
+    for (let j = 0; j < GL.NSEG; j++) { const o = j * F; minR = Math.min(minR, Math.hypot(B.v[o] / B.v[o + 2], B.v[o + 1] / B.v[o + 2])); }
+    assert.ok(minR > 1.05, cid + ' near ring covers the view (' + minR.toFixed(2) + ')');
+  }
+});
+
+test('3D view: the flag, the 2D fallback and the overlay', () => {
+  const src = read('endolab-gl.js');
+  const run = (store, search) => {
+    const w = { localStorage: { getItem: (k) => (k in store ? store[k] : null) }, location: { search }, ENDOLAB_MODEL: M };
+    w.window = w; vm.runInNewContext(src, { window: w, Math, JSON, Float32Array, Uint16Array });
+    return w.ENDOLAB_GL.enabled();
+  };
+  assert.equal(run({}, ''), true); assert.equal(run({ smd_endolab3d: '0' }, ''), false);
+  assert.equal(run({}, '?endolab3d=0'), false); assert.equal(run({ smd_endolab3d: '0' }, '?endolab3d=1'), true);
+  // No WebGL: create gives null and the screens keep the 2D drawing.
+  assert.equal(GL.create({ getContext: () => null }), null);
+  const ui = read('endolab.js');
+  assert.ok(/G\.ENDOLAB_GL/.test(ui) && /R\.drawOverlay\(/.test(ui) && /R\.draw\(ctx/.test(ui), 'screens use the 3D view with a 2D fallback');
+  assert.ok(/webglcontextlost/.test(ui) && /dispose\(\)/.test(ui), 'a lost context falls back and the context is released');
+  const L = read('endolab-loader.js');
+  assert.ok(L.indexOf('"endolab-gl.js"') > 0 && L.indexOf('"endolab-gl.js"') < L.indexOf('"endolab.js"'), 'loader injects the 3D view before the screens');
+  const f = fakeCtx(); const st = M.newState('ogd-bleed', 2); st.s = 50; st.contact = 0.7;
+  R.drawOverlay(f.ctx, st, { now: 100 }); assert.equal(f.bad(), 0);
+  // The oesophagitis drill shows the breaks: each grade's top sits inside its own streaks.
+  for (const g of ['A', 'B', 'C', 'D']) assert.ok(M.esophAt(g) > 37 && M.esophAt(g) < 39.15, 'grade ' + g);
 });

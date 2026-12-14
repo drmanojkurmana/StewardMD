@@ -9,7 +9,7 @@
   "use strict";
   var M = G.ENDOLAB_MODEL, R = G.ENDOLAB_RENDER;
   var ROOT_ID = "smdEndolab", STORE = "smd_endolab_v1", DRILL_N = 10;
-  var st = { view: "hub", run: null, raf: 0, sheet: null, onLeave: null, store: null, drill: null };
+  var st = { view: "hub", run: null, raf: 0, sheet: null, onLeave: null, store: null, drill: null, gl: null };
 
   /* ---------- helpers ---------- */
   function $(id) { return G.document.getElementById(id); }
@@ -52,7 +52,38 @@
     } catch (e) {}
   }
   function routeLabel(c) { return c.route === "ogd" ? "OGD" : "Colonoscopy"; }
-  function leave() { stopLoop(); var f = st.onLeave; st.onLeave = null; st.sheet = null; if (f) try { f(); } catch (e) {} }
+  function leave() { stopLoop(); dropGL(); var f = st.onLeave; st.onLeave = null; st.sheet = null; if (f) try { f(); } catch (e) {} }
+
+  /* ---------- 3D view ----------
+     When WebGL works (and smd_endolab3d is not "0"), the wall is drawn in 3D on #edlGL by ENDOLAB_GL and the 2D canvas
+     on top carries only the overlay (bleeding, wash, bubbles, frame, marks). Taps still read #edlCanvas, which is the
+     same size and in the same place, so the tap test is unchanged. Without WebGL the 2D drawing is used as before. */
+  function startGL() {
+    dropGL();
+    var gc = $("edlGL"), stage = $("edlStage");
+    var GLM = G.ENDOLAB_GL;
+    if (gc && GLM && GLM.enabled()) { try { st.gl = GLM.create(gc); } catch (e) { st.gl = null; } }
+    if (!st.gl) { if (gc && gc.parentNode) gc.parentNode.removeChild(gc); return; }
+    if (stage) stage.classList.add("edl-3d");
+    gc.addEventListener("webglcontextlost", function (e) { try { e.preventDefault(); } catch (x) {} dropGL(); });
+  }
+  function dropGL() {
+    if (!st.gl) return;
+    try { st.gl.dispose(); } catch (e) {}
+    st.gl = null;
+    var stage = $("edlStage"); if (stage) stage.classList.remove("edl-3d");
+    var gc = $("edlGL"); if (gc && gc.parentNode) gc.parentNode.removeChild(gc);
+  }
+  function stillMotion() { try { return !!(G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
+  function paintView(s, t, opts) {
+    var cv = $("edlCanvas"); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d");
+    if (st.gl) {
+      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); return; }
+      catch (e) { dropGL(); }
+    }
+    try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); } catch (e) {}
+  }
 
   /* ---------- open, close, back ---------- */
   function open() {
@@ -134,6 +165,7 @@
       '<div class="edl-run">' +
       '<div class="edl-brief"><p>' + esc(c.stem) + "</p></div>" +
       '<div class="edl-stage" id="edlStage">' +
+      '<canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
       '<canvas id="edlCanvas" class="edl-canvas" role="img" aria-label="Endoscopic view"></canvas>' +
       '<div class="edl-hud edl-hud-tl" id="edlCm">0 cm</div><div class="edl-hud edl-hud-tr" id="edlTime">0:00</div>' +
       '<div class="edl-hud edl-hud-bl" id="edlSeg"></div>' +
@@ -164,6 +196,7 @@
     paint(html);
     wireRun();
     st.onLeave = unwireRun;
+    startGL();
     sizeCanvas();
     st.run.last = now();
     loop();
@@ -175,6 +208,9 @@
     var cv = $("edlCanvas"), stage = $("edlStage"); if (!cv || !stage) return;
     var w = stage.clientWidth || 320, dpr = Math.min(2, G.devicePixelRatio || 1), px = Math.round(w * dpr);
     if (cv.width !== px) { cv.width = px; cv.height = px; }
+    // The 3D view is capped a little lower: its shading runs per pixel, and 1.5x is sharp on a phone.
+    var gc = $("edlGL"), gp = Math.round(w * Math.min(1.5, G.devicePixelRatio || 1));
+    if (gc && gc.width !== gp) { gc.width = gp; gc.height = gp; }
   }
   function stopLoop() { if (st.raf) { try { (G.cancelAnimationFrame || G.clearTimeout)(st.raf); } catch (e) {} st.raf = 0; } }
   function loop() {
@@ -182,11 +218,7 @@
     var t = now(), dt = Math.min(0.1, Math.max(0, (t - r.last) / 1000)); r.last = t;
     keyInput(r);
     if (!st.sheet) M.step(r.s, r.input, dt);
-    var cv = $("edlCanvas");
-    if (cv && cv.getContext) {
-      var marks = r.s.marks.map(function (m) { return m.id; });
-      try { R.draw(cv.getContext("2d"), r.s, { now: t, marks: marks }); } catch (e) {}
-    }
+    paintView(r.s, t, { marks: r.s.marks.map(function (m) { return m.id; }) });
     hud(r, t);
     st.raf = (G.requestAnimationFrame || function (f) { return G.setTimeout(f, 33); })(loop);
   }
@@ -410,18 +442,21 @@
     d.answered = false;
     var html = top("Back to cases", "Quick classify", "Question " + (d.i + 1) + " of " + d.qs.length + " · " + d.right + " right") +
       '<div class="edl-scroll"><div class="edl-col">' +
-      '<div class="edl-stage edl-stage-still" id="edlStage"><canvas id="edlCanvas" class="edl-canvas" role="img" aria-label="Endoscopic still for classification"></canvas></div>' +
+      '<div class="edl-stage edl-stage-still" id="edlStage"><canvas id="edlGL" class="edl-canvas edl-gl" aria-hidden="true"></canvas>' +
+      '<canvas id="edlCanvas" class="edl-canvas" role="img" aria-label="Endoscopic still for classification"></canvas></div>' +
       '<h2 class="edl-h2">' + esc(sc.name) + "</h2><p class=\"edl-small edl-mut\">" + esc(sc.what) + (q.scheme === "paris" ? ". Give the shape only." : ".") + "</p>" +
       '<div class="edl-opts">' + sc.classes.map(function (c) { return '<button class="edl-opt" data-act="dpick" data-id="' + c.id + '">' + esc(c.name) + "</button>"; }).join("") + "</div>" +
       '<div class="edl-fb" id="edlFb" aria-live="polite"></div>' +
       "</div></div>";
     paint(html);
+    startGL();
     sizeCanvas();
-    var t0 = now();
+    var t0 = now(), still = R.drillState(q);
     (function tick() {
       if (st.view !== "drill" || !st.drill) return;
-      var cv = $("edlCanvas"); if (cv && cv.getContext) { try { R.drawDrill(cv.getContext("2d"), q, { now: now() - t0 }); } catch (e) {} }
-      if (q.scheme === "forrest" && (q.cls === "Ia" || q.cls === "Ib")) st.raf = (G.requestAnimationFrame || function (f) { return G.setTimeout(f, 33); })(tick);
+      paintView(still, now() - t0, { force: true });
+      // Keep drawing while something moves: active bleeding, or the living 3D view (breathing, waves, pulsation).
+      if ((q.scheme === "forrest" && (q.cls === "Ia" || q.cls === "Ib")) || (st.gl && !stillMotion())) st.raf = (G.requestAnimationFrame || function (f) { return G.setTimeout(f, 33); })(tick);
     })();
   }
   function drillPick(id) {

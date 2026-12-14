@@ -1,5 +1,7 @@
 /* endolab-render.js - Endoscopy Lab: draws the endoscopic view on a 2D canvas. ES5, no images, no libraries.
-   window.ENDOLAB_RENDER = { draw(ctx, st, opts), drawDrill(ctx, q, size, opts), drillState(q) }.
+   window.ENDOLAB_RENDER = { draw(ctx, st, opts), drawOverlay(ctx, st, opts), drawDrill(ctx, q, size, opts), drillState(q) }.
+   draw is the full 2D view (used when WebGL is not available or the 3D view is off); drawOverlay is the layer over
+   the 3D view from endolab-gl.js.
    Everything is drawn from ENDOLAB_MODEL: the lumen is a stack of rings, near to far, each placed and sized by
    model.ringCentre and model.ringRadius, so the picture and the tap test (model.project) always agree. Rings sit at
    fixed positions along the route, so they stream past as the scope moves. Lesions are drawn where model.project
@@ -335,22 +337,12 @@
   function drawUlcer(ctx, f, q, s, ang, now, st) {
     ctx.translate(q.x, q.y); ctx.rotate(ang + Math.PI / 2);
     crater(ctx, s, [244, 238, 214]);
-    var t = (now || 0) / 1000;
     if (f.cls === "Ia") {
       ctx.fillStyle = "rgba(150,10,10,0.8)"; ctx.beginPath(); ctx.ellipse(0, s * 0.1, s * 0.5, s * 0.32, 0, 0, Math.PI * 2); ctx.fill();
-      var pulse = 0.55 + 0.45 * Math.max(0, Math.sin(t * 7.5));
-      ctx.strokeStyle = "rgba(200,0,0," + (0.55 + 0.4 * pulse) + ")"; ctx.lineCap = "round";
-      for (var j = 0; j < 3; j++) {
-        ctx.lineWidth = Math.max(1, s * (0.22 - j * 0.05));
-        ctx.beginPath(); ctx.moveTo(0, s * 0.1); ctx.quadraticCurveTo(s * (0.4 + j * 0.2), s * (1.4 + pulse * 0.8), s * (0.2 + j * 0.3), s * (2.4 + pulse * 1.4)); ctx.stroke();
-      }
-      ctx.fillStyle = "rgba(190,0,0,0.7)";
-      for (var d = 0; d < 5; d++) { var u = (t * 1.7 + d * 0.2) % 1; ctx.beginPath(); ctx.arc(s * (0.3 + u * 0.4), s * (0.4 + u * 3), Math.max(1, s * 0.09), 0, Math.PI * 2); ctx.fill(); }
+      drawBleed(ctx, f, s, now);
     } else if (f.cls === "Ib") {
       ctx.fillStyle = "rgba(170,15,15,0.75)"; ctx.beginPath(); ctx.ellipse(0, s * 0.2, s * 0.6, s * 0.35, 0.3, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "rgba(175,10,10,0.8)"; ctx.lineWidth = Math.max(1, s * 0.12); ctx.lineCap = "round";
-      var drip = (t * 0.5) % 1;
-      for (var k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(k * s * 0.3, s * 0.4); ctx.lineTo(k * s * 0.35, s * (0.9 + 0.8 * ((drip + k * 0.33 + 1) % 1))); ctx.stroke(); }
+      drawBleed(ctx, f, s, now);
     } else if (f.cls === "IIa") {
       var g = ctx.createRadialGradient(-s * 0.06, s * 0.02, 0, 0, s * 0.08, s * 0.28);
       g.addColorStop(0, "rgb(255,170,170)"); g.addColorStop(0.5, "rgb(170,20,40)"); g.addColorStop(1, "rgb(90,10,30)");
@@ -365,6 +357,33 @@
       for (var m = 0; m < 6; m++) { var a = hash(m + 3) * 6.28, dd = hash(m + 9) * s * 0.35; ctx.beginPath(); ctx.ellipse(Math.cos(a) * dd, s * 0.08 + Math.sin(a) * dd * 0.6, s * 0.1, s * 0.07, a, 0, Math.PI * 2); ctx.fill(); }
     }
   }
+  /* Active bleeding: a pulsing spurt (Forrest Ia) or an ooze running down from the base (Ib), in the lesion's own frame. */
+  function drawBleed(ctx, f, s, now) {
+    var t = (now || 0) / 1000;
+    if (f.cls === "Ia") {
+      // A pulsatile arterial jet: a tapered stream that lengthens with each beat, then breaks into spray.
+      var ph = (t * 1.2) % 1, pulse = ph < 0.35 ? Math.sin(ph / 0.35 * Math.PI) : 0;
+      var L = s * (1.6 + 1.6 * pulse), bend = s * (0.25 + 0.15 * pulse);
+      var gr = ctx.createLinearGradient ? ctx.createLinearGradient(0, 0, bend, L) : null;
+      if (gr) { gr.addColorStop(0, "rgba(120,0,0,0.95)"); gr.addColorStop(0.6, "rgba(185,10,10,0.85)"); gr.addColorStop(1, "rgba(215,40,30,0)"); }
+      ctx.fillStyle = gr || "rgba(170,0,0,0.85)";
+      var w0 = s * 0.16, w1 = s * (0.05 + 0.06 * pulse);
+      ctx.beginPath(); ctx.moveTo(-w0, s * 0.05);
+      ctx.quadraticCurveTo(bend * 0.6 - w1, L * 0.55, bend - w1 * 0.4, L);
+      ctx.lineTo(bend + w1 * 0.4, L);
+      ctx.quadraticCurveTo(bend * 0.6 + w1, L * 0.55, w0, s * 0.05);
+      ctx.closePath(); ctx.fill();
+      for (var d = 0; d < 9; d++) {
+        var u = (t * 1.4 + d * 0.111) % 1, sp = (d % 3 - 1) * 0.35;
+        ctx.fillStyle = "rgba(" + (150 + d * 6) + ",0,0," + (0.75 * (1 - u)) + ")";
+        ctx.beginPath(); ctx.arc(bend * (0.6 + u * 0.5) + sp * s * u, L * (0.6 + u * 0.7), Math.max(0.8, s * (0.05 + 0.03 * (d % 3)) * (1 - u * 0.5)), 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (f.cls === "Ib") {
+      ctx.strokeStyle = "rgba(175,10,10,0.8)"; ctx.lineWidth = Math.max(1, s * 0.12); ctx.lineCap = "round";
+      var drip = (t * 0.5) % 1;
+      for (var k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(k * s * 0.3, s * 0.4); ctx.lineTo(k * s * 0.35, s * (0.9 + 0.8 * ((drip + k * 0.33 + 1) % 1))); ctx.stroke(); }
+    }
+  }
   /* Los Angeles erosions: streaks running along the oesophagus (radially in the view) above the Z-line. */
   function drawEsoph(ctx, st, f, cx, cy, R) {
     var g = f.cls, streaks;
@@ -374,7 +393,7 @@
     else streaks = [{ c: 0, w: 5, l: 2 }];
     var top = 38.9;   // breaks run up from the Z-line
     for (var i = 0; i < streaks.length; i++) {
-      var sk = streaks[i], cl = f.clock + sk.c, s0 = top, s1 = top - sk.l - (f.at < top ? Math.max(0, top - f.at - 1.2) * (i === 0 ? 1 : 0) : 0);
+      var sk = streaks[i], cl = f.clock + sk.c, s0 = top, s1 = top - sk.l;
       band(ctx, st, s1, s0, cl - sk.w, cl + sk.w, cx, cy, R, "rgba(200,40,40,0.65)", 1.12);
       band(ctx, st, s1 + 0.08, s0 - 0.05, cl - sk.w * 0.7, cl + sk.w * 0.7, cx, cy, R, "rgba(246,236,200,0.9)", 1);
     }
@@ -413,7 +432,7 @@
   }
 
   /* ---------- overlays ---------- */
-  function drawOverlays(ctx, st, cx, cy, R, now) {
+  function drawOverlays(ctx, st, cx, cy, R, now, soft) {
     if (st.washing > 0) {
       var a = Math.min(1, st.washing * 2), t = (now || 0) / 120;
       ctx.save(); ctx.strokeStyle = "rgba(235,245,255," + (0.45 * a) + ")"; ctx.lineCap = "round";
@@ -421,13 +440,18 @@
       ctx.restore();
     }
     if (st.contact > 0.05) {
+      var ca = soft ? st.contact * 0.45 : st.contact;
       var g = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R);
-      g.addColorStop(0, "rgba(232,96,86," + (0.85 * st.contact) + ")"); g.addColorStop(1, "rgba(150,30,30," + (0.9 * st.contact) + ")");
+      g.addColorStop(0, "rgba(232,96,86," + (0.85 * ca) + ")"); g.addColorStop(1, "rgba(150,30,30," + (0.9 * ca) + ")");
       ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     }
     if (st.routeId === "ogd" && st.s < 41 && !st.clean.oesophagus && st.s > 18) {
       ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 1;
-      for (var b = 0; b < 6; b++) { var bx = cx + (hash(b * 3.1) - 0.5) * R * 1.2, by = cy + (hash(b * 7.7) - 0.2) * R * 0.9, br = R * (0.02 + hash(b) * 0.04); ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.stroke(); }
+      for (var b = 0; b < 6; b++) {
+        var bx = cx + (hash(b * 3.1) - 0.5) * R * 1.2, by = cy + (hash(b * 7.7) - 0.2) * R * 0.9, br = R * (0.02 + hash(b) * 0.04);
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.stroke();
+        if (soft) { ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.beginPath(); ctx.arc(bx - br * 0.35, by - br * 0.35, Math.max(0.8, br * 0.22), 0, Math.PI * 2); ctx.fill(); }
+      }
     }
     // Vignette and the round endoscope frame.
     var v = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R);
@@ -453,6 +477,34 @@
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
     ctx.restore();
   }
+  /* The layer drawn over the 3D view on a transparent canvas: active bleeding, the wash jet, bubbles, a light red-out
+     wash, the vignette and the marks. The wall itself, lesions included, comes from ENDOLAB_GL. */
+  function drawOverlay(ctx, st, opts) {
+    opts = opts || {};
+    var W = ctx.canvas.width, H = ctx.canvas.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 * 0.97, now = opts.now || 0;
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+    if (!st.retro) {
+      for (var i = 0; i < st.findings.length; i++) {
+        var f = st.findings[i];
+        if (f.kind !== "ulcer" || (f.cls !== "Ia" && f.cls !== "Ib")) continue;
+        if (!opts.force && !M.findingVisible(st, f) && (f.hidden || f.at - st.s < 0.6 || f.at - st.s > 9)) continue;
+        var p = M.project(st, f.at, f.clock, 0.96); if (!p || !p.onScreen) continue;
+        var size = M.findingRadius(st, f, p) * R, q = toPx(p, cx, cy, R);
+        var cen = M.ringCentre(st, p.z), ang = Math.atan2(p.y - cen.y, p.x - cen.x);
+        ctx.save(); ctx.globalAlpha = Math.max(0.3, Math.min(1, light(p.z) * 1.3));
+        ctx.translate(q.x, q.y); ctx.rotate(ang + Math.PI / 2);
+        drawBleed(ctx, f, size, now);
+        ctx.restore();
+      }
+    }
+    drawOverlays(ctx, st, cx, cy, R, now, true);
+    if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
+    ctx.restore();
+    // Black outside the round view, as on the endoscopy screen.
+    ctx.fillStyle = "#000"; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(cx, cy, R, 0, Math.PI * 2, true); ctx.fill();
+  }
   function drawMarks(ctx, st, ids, cx, cy, R) {
     for (var i = 0; i < st.findings.length; i++) {
       var f = st.findings[i]; if (ids.indexOf(f.id) < 0 || !M.findingVisible(st, f)) continue;
@@ -465,9 +517,9 @@
   function drillState(q) {
     var caseId = q.kind === "polyp" ? "colon-polyps" : (q.kind === "esoph" ? "ogd-la" : "ogd-bleed");
     var st = M.newState(caseId, q.seed || 1);
-    var at = q.kind === "polyp" ? 44 : (q.kind === "esoph" ? 36.6 : 58.5);
+    var at = q.kind === "polyp" ? 44 : (q.kind === "esoph" ? M.esophAt(q.cls) : 58.5);
     st.findings = [{ id: "q", kind: q.kind, scheme: q.scheme, cls: q.cls, at: at, clock: q.kind === "esoph" ? q.clock : 6, sizeMm: q.kind === "polyp" ? Math.max(9, q.sizeMm) : q.sizeMm, hidden: false }];
-    st.s = q.kind === "esoph" ? 35.6 : at - (q.kind === "polyp" ? 1.25 : 1.5);
+    st.s = q.kind === "esoph" ? at - 2.1 : at - (q.kind === "polyp" ? 1.25 : 1.5);
     st.reached = false; st.bloodLake = q.scheme === "forrest" && (q.cls === "Ia" || q.cls === "Ib") ? 0.5 : 0;
     if (st.bbps) { st.bbps = { right: 3, transverse: 3, left: 3 }; st.residue = { right: 0, transverse: 0, left: 0 }; }
     st.clean.oesophagus = 1;
@@ -477,7 +529,7 @@
   }
   function drawDrill(ctx, q, opts) { var st = drillState(q); draw(ctx, st, { now: (opts && opts.now) || 0, force: true }); return st; }
 
-  var API = { draw: draw, drawDrill: drawDrill, drillState: drillState, _light: light };
+  var API = { draw: draw, drawOverlay: drawOverlay, drawDrill: drawDrill, drillState: drillState, _light: light };
   G.ENDOLAB_RENDER = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);
