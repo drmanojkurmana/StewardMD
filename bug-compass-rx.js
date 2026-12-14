@@ -1403,7 +1403,7 @@
     var rxc = rxCore || root.SMD_RXCHOICE;
     var isNotMarketed = !!(doseRes && (doseRes.notMarketedInIndia || (DRUG_MAP[doseRes.drugId] && DRUG_MAP[doseRes.drugId].notMarketedInIndia)));
     if (isNotMarketed && (!Array.isArray(brands) || !brands.length)) {
-      return { available: false, reason: "Not marketed in India", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
+      return { available: false, reason: "No Indian brand in Drug Database", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
     }
     var useIU = !!(doseRes && doseRes.unitDoseIU > 0);
     var targetDose = useIU ? doseRes.unitDoseIU : (doseRes ? doseRes.unitDoseMg : null);
@@ -1515,7 +1515,7 @@
     }
 
     if (!scored.length) {
-      return { available: false, reason: isNotMarketed ? "Not marketed in India" : "Price unavailable", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
+      return { available: false, reason: isNotMarketed ? "No Indian brand in Drug Database" : "Price unavailable", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
     }
 
     // Oral: never more than 2 tablets per dose when a higher strength exists; prefer exact divisor
@@ -1917,7 +1917,7 @@
         var opt = findPickedOpt(id, ps) || ps.cheapest;
         line += " | " + opt.unitsLabel + " | " + formatInr(opt.courseCost) + " (" + opt.brand + ") to " + formatInr(ps.typicalCost) + " typical";
       } else {
-        line += " | " + ((ps && ps.reason === "Not marketed in India") ? "Not marketed in India" : "Price unavailable");
+        line += " | " + ((ps && ps.reason === "No Indian brand in Drug Database") ? "No Indian brand in Drug Database" : "Price unavailable");
       }
       lines.push(stripEmDash(line));
     }
@@ -1945,7 +1945,7 @@
       var units = opt ? opt.unitsLabel : "-";
       var cost = opt
         ? (formatInr(opt.courseCost) + " (" + esc(opt.brand) + ") - " + formatInr(ps.typicalCost) + " typical")
-        : ((ps.reason === "Not marketed in India") ? "Not marketed in India" : "Price unavailable");
+        : ((ps.reason === "No Indian brand in Drug Database") ? "No Indian brand in Drug Database" : "Price unavailable");
       return "<tr>" +
         "<td><b>" + esc(dr.name) + "</b>" + (dr.checkDose ? ' <span class="bcr-aw bcr-aw-W">Check dose</span>' : "") + "</td>" +
         "<td>" + esc(dr.doseSummary) +
@@ -2225,8 +2225,8 @@
         priceHtml = '<button type="button" class="bc-rx-price-btn" data-rx="pick-brand" data-drug="' + esc(id) + '">' +
           '<span class="bc-rx-price-main"><b class="bc-rx-num-tick">' + esc(pl.primary) + '</b><small>' + esc(pl.secondary) + '</small></span>' +
           '<span class="bc-rx-price-chg">Brands</span></button>';
-      } else if (ps.reason === "Not marketed in India") {
-        priceHtml = '<div class="bc-rx-price-btn" style="cursor:default"><span class="bc-rx-price-main"><b style="color:var(--rx-mut)">Not marketed in India</b><small>No licensed brand in the Indian Drug Database</small></span></div>';
+      } else if (ps.reason === "No Indian brand in Drug Database") {
+        priceHtml = '<div class="bc-rx-price-btn" style="cursor:default"><span class="bc-rx-price-main"><b style="color:var(--rx-mut)">No Indian brand in Drug Database</b><small>The price appears once a brand is listed</small></span></div>';
       } else {
         var why = (ps.reason && ps.reason !== "Price unavailable") ? ps.reason : "No priced pack in the Drug Database yet";
         priceHtml = '<div class="bc-rx-price-btn" style="cursor:default"><span class="bc-rx-price-main"><b style="color:var(--rx-mut)">Price unavailable</b><small>' + esc(why) + '</small></span></div>';
