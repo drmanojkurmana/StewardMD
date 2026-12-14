@@ -1198,8 +1198,9 @@
         getProxyBase: function() { return PROXY; },
         // Clear the selection + any GHIS import draft (called on disconnect / patient-switch).
         clearSelectedPatient: function() {
-          GHIS._selectedPatient = null; GHIS._patientId = null;
+          GHIS._selectedPatient = null; GHIS._patientId = null; GHIS._drawerCache = null;
           try { if (window.GHISMEDS && window.GHISMEDS.clearDraft) window.GHISMEDS.clearDraft(); } catch (e) {}
+          try { if (window.SMD_WARD_ASKMAIK && SMD_WARD_ASKMAIK.onClosePatient) SMD_WARD_ASKMAIK.onClosePatient(); } catch (e) {}
         },
         // Deep-link target from a background lab-watch push (/?ghisRef=<ref>, resolved to a real
         // patientId first — see SMD_WATCH.resolveRef): open Ward Sync, wait for the ward list to
@@ -1237,6 +1238,7 @@
           // _selectedPatient.episodeId, which was always undefined until now.
           GHIS._selectedPatient = { patientId: patientId, name: name, episodeId: episodeId || '' };
           GHIS._patientId = patientId;
+          GHIS._drawerCache = { patientId: String(patientId), labs: null, imaging: null, meds: null };
           title.innerHTML = phi('name', name, esc(name)) + ' (' + phi('id', patientId, esc(patientId)) + ')';
           var lwOk = !!(window.ICU && ICU.openLabWatch && (!ICU.labWatchOn || ICU.labWatchOn()));
           // Background (closed-app) alerts via native push — only for signed-in doctors, and only
@@ -1289,13 +1291,16 @@
           GHIS.loadRadiology(patientId);
           GHIS.loadLabs(patientId);
           GHIS.renderTrends(patientId);
+          try { if (window.SMD_WARD_ASKMAIK && SMD_WARD_ASKMAIK.onOpenPatient) SMD_WARD_ASKMAIK.onOpenPatient(patientId); } catch (e) {}
         },
         // Latest value of every numeric lab with its trend line (normal range shaded when the lab gives one).
         // Abnormal results first. Values are only shown and flagged, never interpreted.
         renderTrends: function(patientId) {
           var box = document.getElementById('ghisTrendSection');
           if (!box || !GHIS.fetchLabTests) { if (box) box.innerHTML = ''; return; }
-          GHIS.fetchLabTests(patientId).then(function(rows) {
+          var labP = GHIS.fetchLabTests(patientId);
+          if (GHIS._drawerCache && GHIS._drawerCache.patientId === String(patientId)) GHIS._drawerCache.labs = labP;
+          labP.then(function(rows) {
             if (String(GHIS._patientId) !== String(patientId)) return;   // the doctor already opened someone else
             var by = {}, keys = [];
             (rows || []).forEach(function(r) {
@@ -1678,7 +1683,14 @@
           // Medications sit LAST in the drawer and fold shut: a 166-item chart pushed labs and imaging
           // off the screen (owner, 2026-09-15). Labs and imaging are what the doctor opened this for.
           try { if (sec.parentNode && sec.parentNode.lastElementChild !== sec) sec.parentNode.appendChild(sec); } catch (e) {}
-          authFetch('/medications?patientId=' + encodeURIComponent(patientId))
+          var medP = authFetch('/medications?patientId=' + encodeURIComponent(patientId));
+          if (GHIS._drawerCache && GHIS._drawerCache.patientId === String(patientId)) {
+            GHIS._drawerCache.meds = medP.then(function(j) {
+              if (!j || j.error || notReadHtml(j)) return { rows: [], failed: true };
+              return { rows: j.rows || [], failed: false };
+            }).catch(function() { return { rows: [], failed: true }; });
+          }
+          medP
             .then(function(j) {
               var nr = notReadHtml(j);
               if (nr) { sec.innerHTML = nr; return; }
@@ -1893,7 +1905,7 @@
             var per = [];
             return Promise.all(orders.map(function(o, oi) {
               return authFetch('/lab-detail?renderId=' + encodeURIComponent(o.renderId) + '&episodeId=' + encodeURIComponent(o.episodeId) + '&patientId=' + encodeURIComponent(patientId))
-                .then(function(d) { per[oi] = (d && d.tests || []).map(function(t) { return { test: t.test, result: t.result, units: t.units, low: t.low, high: t.high, range: t.range, critical: t.critical, order: o.serviceName, date: o.orderDate, _oi: oi }; }); })
+                .then(function(d) { per[oi] = (d && d.tests || []).map(function(t) { return { test: t.test, result: t.result, units: t.units, low: t.low, high: t.high, range: t.range, critical: t.critical, antibiogram: t.antibiogram, method: t.method, collected: d && d.collected, reported: d && d.reported, order: o.serviceName, date: o.orderDate || o.date || '', _oi: oi }; }); })
                 .catch(function() {});
             })).then(function() {
               // Newest first, whatever order the replies came back in: callers (calculator fill) take the first hit as the latest value.
@@ -1902,6 +1914,28 @@
               return rows;
             });
           });
+        },
+        getPatientRecord: function(patientId) {
+          var list = _patients || [], p = null;
+          for (var i = 0; i < list.length; i++) {
+            if (String(list[i].patientId) === String(patientId)) { p = list[i]; break; }
+          }
+          if (!p) return null;
+          var copy = Object.assign({}, p);
+          copy.hospital = _hospitalName();
+          try { if (typeof location !== 'undefined' && location.hostname) copy.host = location.hostname; } catch (e) {}
+          return copy;
+        },
+        fetchMedications: function(patientId) {
+          return authFetch('/medications?patientId=' + encodeURIComponent(patientId))
+            .then(function(j) {
+              if (!j || j.error || notReadHtml(j)) return { rows: [], failed: true };
+              return { rows: j.rows || [], failed: false };
+            }).catch(function() { return { rows: [], failed: true }; });
+        },
+        getDrawerCache: function(patientId) {
+          if (GHIS._drawerCache && String(GHIS._drawerCache.patientId) === String(patientId)) return GHIS._drawerCache;
+          return null;
         }
       });
     
@@ -1943,6 +1977,8 @@
       };
     
       window.closeLabDrawer = function() {
+        try { if (window.SMD_WARD_ASKMAIK && SMD_WARD_ASKMAIK.onClosePatient) SMD_WARD_ASKMAIK.onClosePatient(); } catch (e) {}
+        GHIS._drawerCache = null;
         document.getElementById('ghisLabDrawer').style.display = 'none';
         try { Array.prototype.forEach.call(document.querySelectorAll('#ghisPatientList .ghis-pt-sel'), function (c) { c.classList.remove('ghis-pt-sel'); }); } catch (e) {}
         // Restore the patient-list scroll position saved when the drawer opened (openLab reset it
@@ -1954,6 +1990,7 @@
       // a keyboard/hardware-back escape hatch in addition to the header buttons.
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
+        if (window.SMD_WARD_ASKMAIK && SMD_WARD_ASKMAIK.isOpen && SMD_WARD_ASKMAIK.isOpen()) return;
         var panel = document.getElementById('ghisPanel');
         if (!panel || !panel.classList.contains('open')) return;
         var drawer = document.getElementById('ghisLabDrawer');

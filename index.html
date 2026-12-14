@@ -2939,7 +2939,8 @@ window.openExternal = function (u) {
   // #sbMenu is rebuilt on each SB.open, so re-inject the item every open (mirrors home.js).
   function ghisWrapSB() { try { if (window.SB && typeof SB.open === "function" && !SB.__ghisWrapped) { var o = SB.open; SB.open = function () { var r = o.apply(this, arguments); setTimeout(ghisSidebarItem, 50); return r; }; SB.__ghisWrapped = true; } } catch (e) {} }
   function loadGhis() {
-    if (!document.getElementById("ghis-ward-script")) { var s = document.createElement("script"); s.id = "ghis-ward-script"; s.src = "/ghis-ward.js?v=gw-assess1-demohosp3-adapter18-endpointonly16-labdates2-hosp-signin1Reg1-wslabs1-fr1-pm1-ipad1-pick2-ward3-multi1-exa1-anyemr1"; document.body.appendChild(s); }
+    if (!document.getElementById("ghis-ward-script")) { var s = document.createElement("script"); s.id = "ghis-ward-script"; s.async = false; s.src = "/ghis-ward.js?v=gw-assess1-demohosp3-adapter18-endpointonly16-labdates2-hosp-signin1Reg1-wslabs1-fr1-pm1-ipad1-pick2-ward3-multi1-exa1-anyemr1-wardaskmaik1"; document.body.appendChild(s); }
+    if (!document.getElementById("ward-askmaik-script")) { var wa = document.createElement("script"); wa.id = "ward-askmaik-script"; wa.async = false; wa.src = "/ward-askmaik.js?v=wardaskmaik1"; document.body.appendChild(wa); }
     // Offline "Test Hospital" demo dataset — 25 fictional patients, real-shaped labs, no GHIS
     // login needed. Loaded alongside ghis-ward.js so the setup screen's demo button works the
     // moment Ward Sync opens.
@@ -2952,8 +2953,8 @@ window.openExternal = function (u) {
     [400, 1200, 2500].forEach(function (ms) { setTimeout(function () { ghisWrapSB(); ghisSidebarItem(); }, ms); });
   }
   function killGhis() {
-    ["ghisBtn", "ghisPanel"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
-    ["style[data-ghis]", "#ghis-nofab", "[data-ghis-menu]", "#ghis-ward-script"].forEach(function (sel) { var e = document.querySelector(sel); if (e) e.remove(); });
+    ["ghisBtn", "ghisPanel", "wardAskMaikDlg", "ghisAskMaikBtn"].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
+    ["style[data-ghis]", "#ghis-nofab", "[data-ghis-menu]", "#ghis-ward-script", "#ward-askmaik-script", "#ward-askmaik-css"].forEach(function (sel) { var e = document.querySelector(sel); if (e) e.remove(); });
     try { window.__ghisWardLoaded = false; } catch (e) {}
   }
   // reversible toggle — flip the flag and add/remove the whole feature live (no redeploy)
