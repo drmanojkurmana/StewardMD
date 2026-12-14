@@ -132,7 +132,7 @@ test("redraw-figures-links.json: schema, counts, no provenance leak, no em/en da
   assert.ok(figIds.length >= 500, `expected >= 500 linked figures, got ${figIds.length}`);
   assert.ok(Object.keys(links.clinix).length >= 30);
   assert.ok(Object.keys(links.clinixSkills).length >= 50);
-  assert.ok(Object.keys(links.clinixStations).length >= 20);
+  assert.ok(Object.keys(links.clinixStations).length >= 15);
   assert.ok(Object.keys(links.lessons).length >= 800);
   assert.ok(Object.keys(links.modules).length >= 400);
   assert.ok(Object.keys(links.kb).length >= 500);
@@ -142,7 +142,7 @@ test("redraw-figures-links.json: schema, counts, no provenance leak, no em/en da
   const referenced = new Set();
   for (const b of buckets) {
     for (const [k, ids] of Object.entries(links[b])) {
-      assert.ok(Array.isArray(ids) && ids.length >= 1 && ids.length <= 2, `${b}.${k}: expected 1..2 ids`);
+      assert.ok(Array.isArray(ids) && ids.length >= 1 && ids.length <= 4, `${b}.${k}: expected 1..4 ids`);
       for (const id of ids) {
         assert.ok(links.figures[id], `missing figure ${id} referenced by ${b}.${k}`);
         referenced.add(id);
@@ -168,31 +168,40 @@ test("redraw-figures-links.json: schema, counts, no provenance leak, no em/en da
   assert.ok(links.lessons["med-acs"] && links.lessons["med-acs"].length >= 1);
   assert.ok(links.clinix["copd"] && links.clinix["copd"].length >= 1);
   assert.ok(links.clinixSkills["skill.approach.hygiene"] && links.clinixSkills["skill.approach.hygiene"].length >= 1);
-  assert.ok(links.clinixStations["osce.rhd.history"] && links.clinixStations["osce.rhd.history"].length >= 1);
+  assert.ok(links.clinixStations["osce.caesarean.surgical_steps_complications"] && links.clinixStations["osce.caesarean.surgical_steps_complications"].length >= 1);
   assert.ok(links.modules["med-acs"] && links.modules["med-acs"].length >= 1);
   assert.ok(links.atlases["ecg"] && links.atlases["ecg"].length >= 1);
-  assert.ok(links.kb["COPD_EXACERBATION"] && links.kb["COPD_EXACERBATION"].length >= 1);
-  assert.ok(links.protocols["acute-compartment-syndrome"] && links.protocols["acute-compartment-syndrome"].length >= 1);
+  assert.ok(links.kb["cystic_fibrosis"] && links.kb["cystic_fibrosis"].length >= 1);
+  assert.ok(links.protocols["acute-asthma-adult"] && links.protocols["acute-asthma-adult"].length >= 1);
   assert.ok(links.neo["bili"] && links.neo["bili"].length >= 1);
 });
 
-test("prep-lessons assignRedrawSteps: places up to 2 figures on best-matching non-image steps", () => {
+test("prep-lessons assignRedrawSteps: places up to 4 figures on best-matching distinct steps (max 1 per step)", () => {
   const { assignRedrawSteps } = PREP_LESSONS_PURE;
   const steps = [
     { tx: "Overview with an existing picture.", vis: { kind: "image", src: "a.webp", alt: "A" } },
     { tx: "Troponin and **ECG** criteria confirm acute coronary syndrome.", say: "Check ST elevation on ECG." },
     { tx: "Dual antiplatelet therapy and heparin anticoagulation." },
+    { tx: "Primary PCI and door-to-balloon reperfusion targets." },
+    { tx: "Secondary prevention with beta-blocker, ACE inhibitor, and statin." },
   ];
   const figs = [
     { id: "f1", t: "Acute Coronary Syndrome ECG Algorithm", tg: ["ecg", "troponin", "stemi"] },
     { id: "f2", t: "Antiplatelet Therapy in ACS", tg: ["antiplatelet", "heparin"] },
-    { id: "f3", t: "Third Figure Should Be Ignored", tg: ["overview"] },
+    { id: "f3", t: "Primary PCI Reperfusion Timeline", tg: ["pci", "reperfusion"] },
+    { id: "f4", t: "Post-MI Secondary Prevention", tg: ["statin", "beta blocker"] },
+    { id: "f5", t: "Fifth Figure Should Be Ignored", tg: ["overview"] },
   ];
   const res = assignRedrawSteps(steps, figs);
-  assert.equal(res.all.length, 2, "capped at 2 figures");
+  assert.equal(res.all.length, 4, "capped at 4 figures");
   assert.equal(res.byStep[1][0].id, "f1", "matched step 1 by ECG/troponin");
   assert.equal(res.byStep[2][0].id, "f2", "matched step 2 by antiplatelet/heparin");
+  assert.equal(res.byStep[3][0].id, "f3", "matched step 3 by PCI/reperfusion");
+  assert.equal(res.byStep[4][0].id, "f4", "matched step 4 by secondary prevention");
   assert.equal(res.byStep[0], undefined, "avoided step with existing image");
+  for (const list of Object.values(res.byStep)) assert.equal(list.length, 1, "at most 1 figure per step");
+  const shortRes = assignRedrawSteps(steps.slice(0, 2), figs);
+  assert.equal(shortRes.all.length, 2, "never exceeds step count (max 1 per step)");
   assert.deepEqual(assignRedrawSteps([], figs), { byStep: {}, all: [] });
   assert.deepEqual(assignRedrawSteps(steps, []), { byStep: {}, all: [] });
 });
@@ -390,4 +399,57 @@ test("client integration files stay ES5-clean (no let/const/arrow/class/template
     assert.equal(/(?:^|[;{(\n,])\s*(?:let|const|class)\s+[A-Za-z_$]/.test(stripped), false, `${rel} contains let/const/class`);
     assert.equal(/=>|`/.test(stripped), false, `${rel} contains arrow function or template literal`);
   }
+});
+
+test("buildMatcher enforces semantic floors, lexical anchors, tagCosFloor, and subtype guards", () => {
+  const unitVec = (dims) => {
+    const v = new Float32Array(768);
+    let sum = 0;
+    for (const [i, val] of dims) sum += val * val;
+    const mag = Math.sqrt(sum) || 1;
+    for (const [i, val] of dims) v[i] = val / mag;
+    return v;
+  };
+  const vecWithCos = (targetCos) => unitVec([[0, targetCos], [1, Math.sqrt(Math.max(0, 1 - targetCos * targetCos))]]);
+  const basePlace = unitVec([[0, 1]]);
+  const makeItems = () => [
+    { id: "fig-mh", title: "Malignant Hyperthermia Crisis Algorithm", caption: "Dantrolene for malignant hyperthermia.", tags: ["malignant hyperthermia", "dantrolene"], system: "Anaesthesia", kind: "flowchart" },
+    { id: "fig-gaba-a", title: "GABA-A Receptor Function and Anesthetic Modulation", caption: "Propofol and isoflurane potentiate GABA-A.", tags: ["gaba a", "propofol"], system: "Pharmacology", kind: "diagram" },
+    { id: "fig-tall", title: "Evaluation of Tall Stature and Overgrowth Syndromes", caption: "Marfan and Sotos overgrowth workup.", tags: ["tall stature", "overgrowth"], system: "Paediatrics", kind: "flowchart" },
+    { id: "fig-high-sem", title: "Novel Cardiac Preload Curve", caption: "Venous return intersection.", tags: ["guyton"], system: "Cardiology", kind: "chart" },
+    { id: "fig-mid-sem", title: "Psoriasis Vulgaris Pathogenesis", caption: "IL-23/Th17 plaques.", tags: ["psoriasis"], system: "Dermatology", kind: "diagram" },
+    { id: "fig-tag-trap", title: "Optic Atrophy in Pituitary Macroadenoma", caption: "Chiasmal compression.", tags: ["optic atrophy"], system: "Eye", kind: "diagram" },
+  ];
+  const items = makeItems();
+  const figVecs = new Float32Array(items.length * 768);
+  figVecs.set(vecWithCos(0.80), 0 * 768);
+  figVecs.set(vecWithCos(0.79), 1 * 768);
+  figVecs.set(vecWithCos(0.80), 2 * 768);
+  figVecs.set(vecWithCos(0.84), 3 * 768);
+  figVecs.set(vecWithCos(0.79), 4 * 768);
+  figVecs.set(vecWithCos(0.65), 5 * 768);
+
+  const { matchTargetScored } = buildMatcher(items, { figVecs, semFloor: 0.77, highSemFloor: 0.82, tagCosFloor: 0.72 });
+
+  // Malignant hyperthermia is exempt from cancer gate when target is malignant hyperthermia
+  const mhHits = matchTargetScored(["General Anaesthetics and Malignant Hyperthermia"], "pharmacology", 4, basePlace, "General anaesthetics Dantrolene malignant hyperthermia");
+  assert.ok(mhHits.some((h) => h.id === "fig-mh"), "malignant hyperthermia allowed on pharmacology anaesthesia target");
+
+  // GABA-A must not match GABA-B; tall stature must not match short stature
+  const gabaBHits = matchTargetScored(["GABA-B receptor encephalitis"], "neurology", 4, basePlace, "GABA-B receptor autoimmune encephalitis");
+  assert.equal(gabaBHits.some((h) => h.id === "fig-gaba-a"), false, "GABA-A blocked on GABA-B target");
+  const shortHits = matchTargetScored(["Constitutional Delay vs Familial Short Stature"], "paediatrics", 4, basePlace, "Short stature constitutional delay");
+  assert.equal(shortHits.some((h) => h.id === "fig-tall"), false, "tall stature blocked on short stature target");
+
+  // High cosine (>= 0.82) passes without verbatim title word, mid cosine [0.77, 0.82) needs anchor word
+  const guytonNoWord = matchTargetScored(["Cardiac function curve"], "cardiology", 4, basePlace, "Right atrial pressure venous return equilibrium");
+  assert.ok(guytonNoWord.some((h) => h.id === "fig-high-sem"), "high cosine (>= 0.82) matches semantically without verbatim word");
+  const dermNoWord = matchTargetScored(["Seborrheic dermatitis"], "dermatology", 4, basePlace, "Malassezia cradle cap scalp erythema");
+  assert.equal(dermNoWord.some((h) => h.id === "fig-mid-sem"), false, "mid cosine (< 0.82) rejected without lexical anchor");
+  const dermWithWord = matchTargetScored(["Plaque Psoriasis Management"], "dermatology", 4, basePlace, "Psoriasis vulgaris plaque biologics");
+  assert.ok(dermWithWord.some((h) => h.id === "fig-mid-sem"), "mid cosine matches when lexical anchor appears");
+
+  // tagScore hit below tagCosFloor (0.65 < 0.72) is rejected
+  const trapHits = matchTargetScored(["Wolfram syndrome"], "eye", 4, basePlace, "Wolfram syndrome diabetes insipidus optic atrophy deafness");
+  assert.equal(trapHits.some((h) => h.id === "fig-tag-trap"), false, "tag trap below tagCosFloor rejected");
 });

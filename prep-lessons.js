@@ -225,10 +225,10 @@
   function sliderPair(v) { return !!(v && v.pair && v.ar && v.pair.ar && Math.abs(v.ar / v.pair.ar - 1) <= 0.12); }
   function nextSpeed(r) { var i = SPEEDS.indexOf(r); return SPEEDS[(i + 1) % SPEEDS.length]; }
   function speedLabel(r) { return String(r).replace(/^0\./, ".") + "x"; }
-  /* assignRedrawSteps(steps, figs) -> { byStep: { <idx>: [fig] }, all: [fig] }: maps up to 2 redrawn figures to
-     the step(s) whose text best matches the figure title/tags, favouring steps without an existing image. */
+  /* assignRedrawSteps(steps, figs) -> { byStep: { <idx>: [fig] }, all: [fig] }: maps up to 4 redrawn figures to
+     distinct step(s) whose text best matches the figure title/caption/tags (at most 1 per step), favouring steps without an existing image. */
   function assignRedrawSteps(steps, figs) {
-    var out = { byStep: {}, all: [] }, st = Array.isArray(steps) ? steps : [], fl = Array.isArray(figs) ? figs.slice(0, 2) : [];
+    var out = { byStep: {}, all: [] }, st = Array.isArray(steps) ? steps : [], fl = Array.isArray(figs) ? figs.slice(0, 4) : [];
     if (!st.length || !fl.length) return out;
     var used = {};
     var stepWs = st.map(function (s) {
@@ -239,16 +239,19 @@
     function normText(s) { return str(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
     fl.forEach(function (f) {
       if (!f) return;
-      var fws = normText((f.t || "") + " " + (f.tg ? f.tg.join(" ") : "")).split(" "), bestI = 0, bestSc = -1;
+      var fws = normText((f.t || "") + " " + (f.tg ? f.tg.join(" ") : "")).split(" ");
+      var cws = f.c ? normText(f.c).split(" ") : [];
+      var bestI = -1, bestSc = -1;
       for (var i = 0; i < st.length; i++) {
-        if (used[i] && st.length >= 2) continue;
+        if (used[i]) continue;
         var sc = (st[i] && st[i].vis && st[i].vis.kind === "image") ? 0 : 10;
         for (var j = 0; j < fws.length; j++) if (fws[j].length > 2 && stepWs[i][fws[j]]) sc += 4;
+        for (var k = 0; k < cws.length; k++) if (cws[k].length > 3 && stepWs[i][cws[k]]) sc += 1;
         if (sc > bestSc) { bestSc = sc; bestI = i; }
       }
+      if (bestI < 0) return;
       used[bestI] = 1;
-      if (!out.byStep[bestI]) out.byStep[bestI] = [];
-      out.byStep[bestI].push(f);
+      out.byStep[bestI] = [f];
       out.all.push(f);
     });
     return out;
@@ -1081,7 +1084,7 @@
     if (!d || !d.figures) return { byStep: {}, all: [] };
     var ids = (d.lessons && key && d.lessons[key]) || (d.modules && (d.modules[(les && les.module) || mid] || d.modules[mid])) || null;
     if (!ids || !ids.length) return { byStep: {}, all: [] };
-    var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean).slice(0, 2);
+    var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean).slice(0, 4);
     return assignRedrawSteps(les && les.steps, figs);
   }
   function stepRedrawHtml(les, key, mid, p) {

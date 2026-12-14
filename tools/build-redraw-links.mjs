@@ -14,11 +14,20 @@
  * Never emits internal provenance (source book/page) into the output.
  * Pure helpers exported for unit testing.
  */
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { spawn } from "node:child_process";
+import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+export const DOC_PREFIX = "title: none | text: ";
+export const QUERY_PREFIX = "task: search result | query: ";
+export const EMB_DIMS = 768;
+export const DEFAULT_EMB_MODEL = "/Users/mkk/emb-bench/embeddinggemma-2-UD-Q5_K_XL.gguf";
+export const DEFAULT_LLAMA_SERVER = "/Users/mkk/emb-bench/llama.cpp/build/bin/llama-server";
+export const DEFAULT_EMB_CACHE_DIR = path.join(process.env.HOME || "/Users/mkk", "prep-data/imgbank/cache");
 
 export function norm(s) {
   return String(s || "").toLowerCase()
@@ -28,6 +37,9 @@ export function norm(s) {
     .replace(/\bcaesar/g, "cesar").replace(/\bleukaem/g, "leukem")
     .replace(/oedema/g, "edema").replace(/anaemia/g, "anemia").replace(/diarrhoea/g, "diarrhea")
     .replace(/tumour/g, "tumor").replace(/labour/g, "labor").replace(/praevia/g, "previa")
+    .replace(/([a-z]{3,})isation\b/g, "$1ization")
+    .replace(/([a-z]{3,})ising\b/g, "$1izing")
+    .replace(/([a-z]{3,})ised\b/g, "$1ized")
     .replace(/ae/g, "e").replace(/oe/g, "e")
     .replace(/[^a-z0-9]+/g, " ").trim();
 }
@@ -55,7 +67,9 @@ const STOP = new Set([
   "factor", "factors", "risk", "score", "scores", "scoring", "classification", "staging", "grading", "algorithm", "pathway", "pathways", "guidelines", "protocol", "protocols",
   "short", "long", "case", "cases", "osce", "viva", "station", "stations", "core", "skills", "skill", "bedside", "emergency", "emergencies",
   "essential", "essentials", "differential", "key", "topic", "topics", "concept", "concepts", "principle", "update", "updates",
-  "mechanism", "mechanisms", "agent", "agents", "pattern", "patterns", "type", "types", "stage", "stages", "criteria", "comparison", "versus", "vs"
+  "mechanism", "mechanisms", "agent", "agents", "pattern", "patterns", "type", "types", "stage", "stages", "criteria", "criterion", "comparison", "versus", "vs",
+  "manifestation", "manifestations", "characteristic", "characteristics", "spectrum", "relationship", "relationships", "distribution", "implication", "implications",
+  "dynamic", "dynamics", "cascade", "model", "models", "pathway", "concept", "concepts", "strategy", "strategies", "scalar", "scalars"
 ].map(stemWord));
 
 const GENERIC_SINGLE = new Set([
@@ -80,7 +94,8 @@ const GENERIC_SINGLE = new Set([
   "upper", "lower", "limb", "neck", "head", "chest", "back", "face", "scalp", "ear", "nose", "throat", "mouth", "tongue",
   "dislocation", "injury", "failure", "deficiency", "obstruction", "inflammation", "stenosis", "regurgitation", "effusion", "embolism", "thrombosis",
   "health", "genetic", "genetics", "molecular", "traction", "preservation", "transplantation", "transplant", "targeted", "ventricular", "atrial",
-  "vascular", "systemic", "deformity", "deformities", "neuromodulation", "stimulation", "preparedness", "provider", "regulation", "palsy", "neuropathy", "plexus"
+  "vascular", "systemic", "deformity", "deformities", "neuromodulation", "stimulation", "preparedness", "provider", "regulation", "palsy", "neuropathy", "plexus",
+  "tenderness", "prolapse", "pressure", "exertion", "exertional", "exercise", "rotational", "osteotomy"
 ].map(stemWord));
 
 const SYS_GROUPS = {
@@ -89,18 +104,18 @@ const SYS_GROUPS = {
   abdomen: ["Gastroenterology", "Surgery", "Infectious Diseases", "Radiology", "Paediatrics", "Medicine", "Clinical Skills"],
   gastroenterology: ["Gastroenterology", "Surgery", "Infectious Diseases", "Radiology", "Paediatrics", "Medicine"],
   neurology: ["Neurology", "Anatomy", "Physiology", "Emergency and Critical Care", "Paediatrics", "Anaesthesia", "Orthopaedics and Rheumatology"],
-  obgyn: ["Obstetrics and Gynaecology", "Paediatrics", "Endocrine and Metabolic", "Surgery", "Haematology", "Pharmacology"],
-  paediatrics: ["Paediatrics", "Infectious Diseases", "Emergency and Critical Care", "Obstetrics and Gynaecology", "Neurology", "Cardiology", "Respiratory", "Haematology", "Endocrine and Metabolic", "Gastroenterology", "Renal and Urology", "Dermatology", "Orthopaedics and Rheumatology"],
+  obgyn: ["Obstetrics and Gynaecology", "Paediatrics", "Endocrine and Metabolic", "Surgery", "Haematology", "Pharmacology", "Anatomy"],
+  paediatrics: ["Paediatrics", "Infectious Diseases", "Emergency and Critical Care", "Anaesthesia", "Obstetrics and Gynaecology", "Neurology", "Cardiology", "Respiratory", "Haematology", "Endocrine and Metabolic", "Gastroenterology", "Renal and Urology", "Dermatology", "Orthopaedics and Rheumatology"],
   surgery: ["Surgery", "Orthopaedics and Rheumatology", "Gastroenterology", "Renal and Urology", "Anaesthesia", "Emergency and Critical Care", "Oncology", "Anatomy", "Clinical Skills"],
   anaesthesia: ["Anaesthesia", "Emergency and Critical Care", "Physiology", "Pharmacology", "Cardiology", "Respiratory", "Anatomy", "Clinical Skills", "Neurology"],
   ophthalmology: ["Eye", "Neurology", "Anatomy"],
   dermatology: ["Dermatology", "Infectious Diseases", "Pathology and Immunology"],
   orthopaedics: ["Orthopaedics and Rheumatology", "Anatomy", "Surgery", "Paediatrics"],
-  "infectious-diseases": ["Infectious Diseases", "Paediatrics", "Dermatology", "Respiratory", "Community Medicine", "Pharmacology"],
-  microbiology: ["Infectious Diseases", "Dermatology", "Respiratory", "Pathology and Immunology"],
-  pharmacology: ["Pharmacology", "Anaesthesia", "Cardiology", "Respiratory", "Infectious Diseases", "Emergency and Critical Care", "Neurology", "Endocrine and Metabolic"],
-  physiology: ["Physiology", "Cardiology", "Respiratory", "Neurology", "Renal and Urology", "Endocrine and Metabolic", "Anaesthesia", "Haematology"],
-  anatomy: ["Anatomy", "Orthopaedics and Rheumatology", "Neurology", "Eye", "ENT and Head and Neck", "Surgery", "Obstetrics and Gynaecology"],
+  "infectious-diseases": ["Infectious Diseases", "Paediatrics", "Dermatology", "Respiratory", "Community Medicine", "Pharmacology", "Obstetrics and Gynaecology"],
+  microbiology: ["Infectious Diseases", "Dermatology", "Respiratory", "Pathology and Immunology", "Clinical Skills", "Pharmacology"],
+  pharmacology: ["Pharmacology", "Anaesthesia", "Cardiology", "Respiratory", "Infectious Diseases", "Emergency and Critical Care", "Neurology", "Endocrine and Metabolic", "Eye"],
+  physiology: ["Physiology", "Cardiology", "Respiratory", "Neurology", "Renal and Urology", "Endocrine and Metabolic", "Anaesthesia", "Haematology", "Gastroenterology", "Pharmacology"],
+  anatomy: ["Anatomy", "Orthopaedics and Rheumatology", "Neurology", "Eye", "ENT and Head and Neck", "Surgery", "Obstetrics and Gynaecology", "Renal and Urology", "Respiratory", "Cardiology", "Gastroenterology"],
   radiology: ["Radiology", "Orthopaedics and Rheumatology", "Respiratory", "Emergency and Critical Care", "Surgery", "Neurology", "Cardiology", "Gastroenterology", "Obstetrics and Gynaecology", "Paediatrics"],
   "community-medicine": ["Community Medicine", "Infectious Diseases", "Paediatrics", "Obstetrics and Gynaecology"],
   "forensic-medicine": ["Forensic and Toxicology", "Emergency and Critical Care", "Pharmacology"],
@@ -113,7 +128,7 @@ const SYS_GROUPS = {
   "critical-care": ["Emergency and Critical Care", "Anaesthesia", "Respiratory", "Cardiology", "Infectious Diseases", "Paediatrics", "Physiology"],
   psychiatry: ["Neurology", "Pharmacology", "Paediatrics"],
   biochemistry: ["Biochemistry", "Endocrine and Metabolic", "Haematology", "Paediatrics"],
-  pathology: ["Pathology and Immunology", "Haematology", "Oncology", "Dermatology", "Infectious Diseases"]
+  pathology: ["Pathology and Immunology", "Haematology", "Oncology", "Dermatology", "Infectious Diseases", "Neurology"]
 };
 
 export function compatSystemsFor(hint) {
@@ -124,13 +139,21 @@ export function compatSystemsFor(hint) {
   }
   const base = s.replace(/^(?:plab|mrcs|mrcp|ss)-/, "");
   if (SYS_GROUPS[base]) return new Set(SYS_GROUPS[base]);
-  if (base === "obstetrics-gynaecology" || base === "obg" || base === "gynaecological-oncology" || base === "fetal-medicine") return new Set(SYS_GROUPS.obgyn);
+  if (base === "obstetrics-gynaecology" || base === "obg" || base === "gynaecological-oncology" || base === "fetal-medicine" || base === "womens-health" || base === "reproductive-medicine") return new Set(SYS_GROUPS.obgyn);
   if (base === "child-health" || base === "neonatology" || base === "paediatric-anaesthesia") return new Set(SYS_GROUPS.paediatrics);
+  if (base === "paediatric-cardiology") return new Set([...SYS_GROUPS.paediatrics, ...SYS_GROUPS.cardiovascular]);
+  if (base === "paediatric-surgery" || base === "paediatric-orthopaedics") return new Set([...SYS_GROUPS.paediatrics, ...SYS_GROUPS.surgery, ...SYS_GROUPS.orthopaedics]);
+  if (base === "paediatric-radiology") return new Set([...SYS_GROUPS.paediatrics, ...SYS_GROUPS.radiology]);
+  if (base.startsWith("paediatric-")) return new Set(SYS_GROUPS.paediatrics);
   if (base === "pulmonology") return new Set(SYS_GROUPS.respiratory);
   if (base === "cardiology" || base === "ctvs" || base === "cardiac-anaesthesia") return new Set(SYS_GROUPS.cardiovascular);
   if (base === "hepatology") return new Set(SYS_GROUPS.gastroenterology);
   if (base === "neurosurgery" || base === "neuroanaesthesia") return new Set(SYS_GROUPS.neurology);
   if (base === "hand-surgery" || base === "adult-health-surgery" || base === "general-surgery" || base === "gi-surgery") return new Set(SYS_GROUPS.surgery);
+  if (base === "surgical-gastroenterology") return new Set([...SYS_GROUPS.surgery, ...SYS_GROUPS.gastroenterology]);
+  if (base === "surgical-oncology") return new Set([...SYS_GROUPS.surgery, ...SYS_GROUPS.oncology]);
+  if (base === "plastic-surgery") return new Set([...SYS_GROUPS.surgery, "Dermatology"]);
+  if (base === "urology") return new Set(["Renal and Urology", "Surgery", "Paediatrics", "Oncology", "Radiology"]);
   if (base === "head-neck-surgery") return new Set([...SYS_GROUPS.ent, ...SYS_GROUPS.surgery]);
   if (base === "medical-oncology" || base === "onco-pathology") return new Set(SYS_GROUPS.oncology);
   if (base === "haematology-oncology") return new Set([...SYS_GROUPS.haematology, ...SYS_GROUPS.oncology]);
@@ -188,22 +211,33 @@ export function compatForKbSystem(sysStr) {
 }
 
 const PREFIX_SUBJECT = [
-  ["ahm-", "medicine"], ["med-", "medicine"], ["sgm-", "medicine"],
-  ["ahs-", "surgery"], ["sur-", "surgery"],
-  ["obg-", "obstetrics-gynaecology"], ["obs-", "obstetrics-gynaecology"],
-  ["ped-", "paediatrics"], ["pae-", "paediatrics"],
-  ["ort-", "orthopaedics"], ["oph-", "ophthalmology"], ["der-", "dermatology"],
-  ["ane-", "anaesthesia"], ["ana-", "anatomy"], ["phy-", "physiology"],
-  ["pha-", "pharmacology"], ["pat-", "pathology"], ["mic-", "microbiology"],
+  ["ahm-", "medicine"], ["med-", "medicine"], ["sgm-", "medicine"], ["mgeri-", "medicine"], ["mcc-", "medicine"],
+  ["ahs-", "surgery"], ["sur-", "surgery"], ["sgs-", "surgery"], ["ssg-", "surgery"], ["sva-", "surgery"], ["spl-", "ss-plastic-surgery"], ["hnd-", "hand-surgery"],
+  ["obg-", "obstetrics-gynaecology"], ["obs-", "obstetrics-gynaecology"], ["sob-", "obstetrics-gynaecology"], ["sgo-", "ss-gynaecological-oncology"], ["srm-", "ss-reproductive-medicine"], ["rep-", "ss-reproductive-medicine"], ["gyn-", "ss-gynaecological-oncology"], ["wh-", "womens-health"],
+  ["ped-", "paediatrics"], ["pae-", "paediatrics"], ["sps-", "ss-paediatric-surgery"], ["prd-", "ss-paediatric-radiology"], ["pnp-", "ss-paediatric-nephrology"], ["pcc-", "paediatrics"], ["pcd-", "ss-paediatric-cardiology"], ["pen-", "ss-paediatric-endocrinology"], ["pgt-", "ss-paediatric-gastroenterology"], ["phm-", "paediatrics"], ["php-", "paediatrics"], ["pnr-", "ss-paediatric-neurology"], ["pon-", "paediatrics"], ["por-", "ss-paediatric-orthopaedics"], ["ch-", "child-health"], ["neo-", "neonatology"], ["cap-", "paediatrics"],
+  ["ort-", "orthopaedics"], ["oph-", "ophthalmology"], ["mopht-", "ophthalmology"], ["der-", "dermatology"], ["mderm-", "dermatology"],
+  ["ane-", "anaesthesia"], ["ans-", "anaesthesia"], ["nan-", "neuroanaesthesia"], ["pan-", "paediatric-anaesthesia"], ["can-", "cardiac-anaesthesia"], ["tan-", "anaesthesia"],
+  ["ana-", "anatomy"], ["phy-", "physiology"], ["mbsci-", "basic-science"],
+  ["pha-", "pharmacology"], ["mphar-", "pharmacology"], ["cph-", "pharmacology"],
+  ["pat-", "pathology"], ["mic-", "microbiology"], ["vir-", "microbiology"],
   ["radbook-", "radiology"], ["rad-", "radiology"], ["srd-", "ss-radiology"],
-  ["com-", "community-medicine"], ["psm-", "community-medicine"],
+  ["com-", "community-medicine"], ["psm-", "community-medicine"], ["cm-", "community-medicine"], ["phe-", "population-health-and-ethics"], ["mstat-", "biostatistics"], ["sbs-", "biostatistics"],
   ["fmt-", "forensic-medicine"], ["for-", "forensic-medicine"],
-  ["ent-", "ent"], ["psy-", "psychiatry"], ["bio-", "biochemistry"],
-  ["car-", "cardiology"], ["scs-", "ss-cardiology"],
-  ["sge-", "ss-gastroenterology"], ["sne-", "ss-neurology"], ["neu-", "neurology"],
-  ["snp-", "ss-nephrology"], ["sen-", "ss-endocrinology"], ["shm-", "ss-haematology"],
-  ["shp-", "ss-hepatology"], ["sid-", "ss-infectious-diseases"], ["son-", "ss-medical-oncology"],
-  ["spu-", "ss-pulmonology"], ["srh-", "ss-rheumatology-immunology"], ["scc-", "ss-critical-care"],
+  ["ent-", "ent"], ["hnc-", "head-neck-surgery"],
+  ["psy-", "psychiatry"], ["mpsyc-", "psychiatry"], ["gmh-", "psychiatry"], ["mh-", "psychiatry"],
+  ["bio-", "biochemistry"],
+  ["car-", "cardiology"], ["scs-", "ss-cardiology"], ["mcard-", "cardiology"], ["sct-", "ss-ctvs"],
+  ["sge-", "ss-gastroenterology"], ["mgas-", "gastroenterology"], ["sgi-", "ss-surgical-gastroenterology"],
+  ["sne-", "ss-neurology"], ["neu-", "neurology"], ["mneur-", "neurology"], ["sns-", "neurosurgery"],
+  ["snp-", "ss-nephrology"], ["mneph-", "nephrology"],
+  ["sen-", "ss-endocrinology"], ["mendo-", "endocrinology"],
+  ["shm-", "ss-haematology"], ["mhaem-", "haematology"],
+  ["shp-", "ss-hepatology"],
+  ["sid-", "ss-infectious-diseases"], ["minf-", "infectious-diseases"],
+  ["son-", "ss-medical-oncology"], ["onc-", "oncology"], ["sso-", "ss-surgical-oncology"],
+  ["spu-", "ss-pulmonology"], ["mresp-", "respiratory"],
+  ["srh-", "ss-rheumatology-immunology"], ["mrheu-", "rheumatology"],
+  ["scc-", "ss-critical-care"],
 ];
 
 export function inferSubjectFromKey(key) {
@@ -212,12 +246,12 @@ export function inferSubjectFromKey(key) {
   return "";
 }
 
-const CANCER_RE = /\b(cancer|carcinoma|sarcoma|malignancy|malignant|neoplasm|tumor|lymphoma|leukemia|melanoma|myeloma)\b/;
+const CANCER_RE = /\b(cancer|carcinoma|sarcoma|malignancy|malignant(?!\s+(?:hyperthermia|hypertension|otitis|hyperpyrexia))|neoplasm|tumor|lymphoma|leukemia|melanoma|myeloma)\b/;
 const PREG_RE = /\b(pregnancy|pregnant|gestational|obstetric|maternal|intrapartum|postpartum|antenatal|labor|preeclampsia|eclampsia)\b/;
 const PED_RE = /\b(pediatric|child|children|childhood|infant|neonatal|newborn)\b/;
 const ADULT_RE = /\b(adult|elderly|geriatric)\b/;
 
-export function buildMatcher(items) {
+export function buildMatcher(items, opts = {}) {
   const df = new Map();
   const byWord = new Map();
   const figIndex = items.map((f, idx) => {
@@ -248,7 +282,7 @@ export function buildMatcher(items) {
   const N = items.length || 1;
   const idf = (w) => Math.log((N + 1) / ((df.get(w) || 0) + 1)) + 1;
 
-  function matchTarget(phrases, sysHint, max = 2) {
+  function matchTargetScored(phrases, sysHint, max = 4, placeVec = null, embedText = "", placeMeta = null) {
     const subPhrases = [];
     for (const p of phrases) {
       for (const part of String(p || "").replace(/\([^)]*\)/g, " ").split(/\s*(?:\/|,|;|:| - |\band\b|\bor\b)\s*/i)) {
@@ -260,33 +294,62 @@ export function buildMatcher(items) {
     }
     const targetWs = new Set();
     for (const sp of subPhrases) for (const w of sp.ws) targetWs.add(w);
-    if (!targetWs.size) return [];
+    if (!targetWs.size && !placeVec) return [];
 
-    // Candidate indices via inverted index (only figures sharing at least 1 non-stop word)
-    const candSet = new Set();
-    for (const w of targetWs) {
-      const list = byWord.get(w);
-      if (list) for (const idx of list) candSet.add(idx);
+    const figVecs = opts.figVecs || null;
+    const useVec = !!(figVecs && placeVec && placeVec.length === EMB_DIMS);
+    const semFloor = opts.semFloor != null ? opts.semFloor : 0.77;
+    const highSemFloor = opts.highSemFloor != null ? opts.highSemFloor : 0.82;
+    const tagCosFloor = opts.tagCosFloor != null ? opts.tagCosFloor : 0.72;
+    const embedWs = new Set(words(embedText || phrases.join(" ")).filter((w) => !STOP.has(w) && w.length >= 3));
+
+    let candIndices;
+    if (useVec) {
+      candIndices = Array.from({ length: figIndex.length }, (_, i) => i);
+    } else {
+      const candSet = new Set();
+      for (const w of targetWs) {
+        const list = byWord.get(w);
+        if (list) for (const idx of list) candSet.add(idx);
+      }
+      if (!candSet.size) return [];
+      candIndices = [...candSet];
     }
-    if (!candSet.size) return [];
 
     const tStr = phrases.map(norm).join(" ");
+    const sysLower = typeof sysHint === "string" ? sysHint.toLowerCase() : "";
     const targetIsCancer = CANCER_RE.test(tStr);
-    const targetIsPreg = PREG_RE.test(tStr) || sysHint === "obgyn" || sysHint === "obstetrics-gynaecology";
-    const targetIsPed = PED_RE.test(tStr) || sysHint === "paediatrics" || sysHint === "child-health" || sysHint === "ss-neonatology";
+    const targetIsPreg = PREG_RE.test(tStr) || /\b(obgyn|obstetrics|womens-health|obg|reproductive-medicine|gynaecological-oncology|fetal-medicine)\b/.test(sysLower);
+    const targetIsPed = PED_RE.test(tStr) || /\b(paediatrics|child-health|neonatology|paediatric)\b/.test(sysLower);
+    const targetIsAdultOnly = ADULT_RE.test(tStr) && !PED_RE.test(tStr) && !targetIsPed;
     const compat = compatSystemsFor(sysHint);
+    const isEcgAtlas = !!(placeMeta && placeMeta.bucket === "atlases" && /^ecg\b/.test(String(placeMeta.id || "")));
 
     const scored = [];
-    for (const idx of candSet) {
+    for (const idx of candIndices) {
       const item = figIndex[idx];
       const sys = item.f.system;
       if (compat && !compat.has(sys)) continue;
 
-      if (/\bmale\b|\btestis\b|\btesticular\b|\bscrot|\bprostat|\bpenis\b|\bepididym/.test(tStr) && sys === "Obstetrics and Gynaecology") continue;
-      if (/\bfemale\b|\buter|\bovari|\bcervi|\bpregnan|\bplacenta|\bobstet|\bgynec/.test(tStr) && /\bmale\b|\btestis\b|\bprostat/.test(item.titleNorm)) continue;
+      if (/\bmale\b|\btestis\b|\btesticular\b|\bscrot|\bprostat|\bpenis\b|\bepididym/.test(tStr) && (sys === "Obstetrics and Gynaecology" || /\bfemale\b|\bwoman\b|\bwomen\b|\buter|\bovari|\bcervi|\bpregnan|\bamenorrhea/.test(item.titleNorm))) continue;
+      if (/\bfemale\b|\buter|\bovari|\bcervi|\bpregnan|\bplacenta|\bobstet|\bgynec|\bamenorrhea/.test(tStr) && /\bmale\b|\btestis\b|\btesticular\b|\bprostat/.test(item.titleNorm)) continue;
       if (targetIsCancer && !CANCER_RE.test(item.allTextNorm)) continue;
       if (!targetIsPreg && PREG_RE.test(item.titleNorm)) continue;
       if (targetIsPed && ADULT_RE.test(item.titleNorm) && !PED_RE.test(item.titleNorm)) continue;
+      if (targetIsAdultOnly && PED_RE.test(item.titleNorm) && !ADULT_RE.test(item.titleNorm)) continue;
+      if ((/\btall stature\b|\bovergrowth\b/.test(tStr) && /\bshort stature\b|\bconstitutional delay\b/.test(item.titleNorm)) ||
+          (/\bshort stature\b|\bconstitutional delay\b/.test(tStr) && /\btall stature\b|\bovergrowth\b/.test(item.titleNorm))) continue;
+      if ((/\bgaba a\b/.test(tStr) && /\bgaba b\b/.test(item.titleNorm)) ||
+          (/\bgaba b\b/.test(tStr) && /\bgaba a\b/.test(item.titleNorm))) continue;
+      if (!targetIsPreg && !/\bplacenta|\bparturition\b/.test(tStr) && /\bparturition\b|\bplacental?\b/.test(item.titleNorm)) continue;
+      if ((/\bvertical talus\b/.test(item.titleNorm) && /\bclubfoot\b|\btalipes\b/.test(tStr) && !/\bvertical talus\b/.test(tStr)) ||
+          (/\bclubfoot\b|\btalipes\b/.test(item.titleNorm) && /\bvertical talus\b/.test(tStr) && !/\bclubfoot\b|\btalipes\b/.test(tStr))) continue;
+      if ((/\bpemphigus vulgaris\b/.test(item.titleNorm) && /\biga pemphigus\b|\bpemphigus foliaceus\b|\bbullous pemphigoid\b|\bparaneoplastic pemphigus\b/.test(tStr) && !/\bpemphigus vulgaris\b/.test(tStr)) ||
+          (/\biga pemphigus\b|\bpemphigus foliaceus\b|\bbullous pemphigoid\b|\bparaneoplastic pemphigus\b/.test(item.titleNorm) && /\bpemphigus vulgaris\b/.test(tStr))) continue;
+      if (targetIsPed && !PED_RE.test(item.titleNorm) && /\b(1,?000\s*ml|500\s*ml\s*colloid|sbp\s*<\s*90)\b/i.test(item.f.caption || "")) continue;
+      if (/\bhyper ige\b|\bjob syndrome\b/.test(tStr) && /\batopic dermatitis\b/.test(item.titleNorm) && !/\bhyper ige\b|\bjob\b/.test(item.allTextNorm)) continue;
+      if (/\buterine atony\b/.test(tStr) && /\bplacenta\b/.test(item.titleNorm) && !/\batony\b/.test(item.allTextNorm)) continue;
+      if (isEcgAtlas && item.f.kind !== "ecg" && !/\becg\b|\belectrocardiogra|\brhythm\b|\btracing\b|\bqrs\b|\bp wave\b|\bt wave\b|\bst segment\b|\binterval\b|\bblock\b|\bfibrillation\b|\bflutter\b|\btachycardia\b/.test(item.allTextNorm)) continue;
 
       let bestTagScore = 0;
       let matchedTagInTitle = false;
@@ -319,32 +382,89 @@ export function buildMatcher(items) {
           if (sc > bestTagScore) { bestTagScore = sc; matchedTagInTitle = inTitle; }
         }
       }
-      if (bestTagScore <= 0) continue;
 
-      const titleHits = [...targetWs].filter((w) => item.titleWs.has(w));
-      const titleNonGen = titleHits.filter((w) => !GENERIC_SINGLE.has(w));
-      if (!matchedTagInTitle && titleNonGen.length === 0 && titleHits.length < 2) continue;
+      let tagScore = 0;
+      if (bestTagScore > 0) {
+        const titleHits = [...targetWs].filter((w) => item.titleWs.has(w));
+        const titleNonGen = titleHits.filter((w) => !GENERIC_SINGLE.has(w));
+        if (matchedTagInTitle || titleNonGen.length > 0 || titleHits.length >= 2) {
+          const titleBonus = titleHits.length * 3 + titleNonGen.length * 6;
+          tagScore = bestTagScore + titleBonus;
+        }
+      }
 
-      const titleBonus = titleHits.length * 3 + titleNonGen.length * 6;
-      scored.push({
-        id: item.f.id,
-        titleNorm: item.titleNorm,
-        score: bestTagScore + titleBonus,
-      });
+      let cos = null;
+      if (useVec) {
+        const off = idx * EMB_DIMS;
+        let dot = 0;
+        for (let d = 0; d < EMB_DIMS; d++) dot += figVecs[off + d] * placeVec[d];
+        cos = dot;
+      }
+
+      if (tagScore > 0) {
+        if (cos !== null && cos < tagCosFloor) continue;
+        scored.push({
+          id: item.f.id,
+          titleNorm: item.titleNorm,
+          tagScore,
+          cosine: cos,
+          score: cos !== null ? (cos * 100 + Math.min(12, tagScore * 0.15)) : tagScore,
+        });
+      } else if (cos !== null && cos >= semFloor) {
+        let anchorBonus = 0;
+        if (cos < highSemFloor) {
+          let specTitleHits = 0;
+          let titleHits = 0;
+          for (const w of item.titleWs) {
+            if (!embedWs.has(w)) continue;
+            titleHits++;
+            if (!GENERIC_SINGLE.has(w) && idf(w) >= 3.2) {
+              specTitleHits++;
+              anchorBonus = Math.max(anchorBonus, idf(w));
+            }
+          }
+          let tagAnchor = false;
+          for (const tg of item.tags) {
+            if (tg.idx > 4 || !tg.ws.length) continue;
+            if (tg.ws.length === 1) {
+              const w = tg.ws[0];
+              if (!GENERIC_SINGLE.has(w) && idf(w) >= 4.0 && embedWs.has(w)) {
+                tagAnchor = true;
+                anchorBonus = Math.max(anchorBonus, idf(w));
+              }
+            } else if (tg.ws.some((w) => !GENERIC_SINGLE.has(w) && idf(w) >= 3.2) && tg.ws.every((w) => embedWs.has(w))) {
+              tagAnchor = true;
+              anchorBonus = Math.max(anchorBonus, 5.0);
+            }
+          }
+          if (specTitleHits === 0 && !tagAnchor && titleHits < 2) continue;
+        }
+        scored.push({
+          id: item.f.id,
+          titleNorm: item.titleNorm,
+          tagScore: 0,
+          cosine: cos,
+          score: cos * 100 + Math.min(6, anchorBonus * 0.8),
+        });
+      }
     }
 
     scored.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
     const out = [];
     for (const s of scored) {
       if (out.length >= max) break;
-      // Avoid near-duplicate titles when picking the 2nd figure
+      // Avoid near-duplicate titles on the same place
       if (out.some((o) => o.titleNorm === s.titleNorm)) continue;
       out.push(s);
     }
-    return out.map((o) => o.id);
+    return out;
   }
 
-  return { matchTarget };
+  function matchTarget(phrases, sysHint, max = 4, placeVec = null, embedText = "") {
+    return matchTargetScored(phrases, sysHint, max, placeVec, embedText).map((o) => o.id);
+  }
+
+  return { matchTarget, matchTargetScored };
 }
 
 function readJSON(p) {
@@ -378,39 +498,70 @@ function compactFigure(f) {
   };
 }
 
-function matchSpecialtyHost(root, modDir, sysHint, matchTarget) {
-  const out = {};
+function clipText(s, max = 950) {
+  const clean = String(s || "")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\[\[([^\]]+)\]\]/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  return clean.length > max ? clean.slice(0, max) : clean;
+}
+
+export function figureDocText(f) {
+  return [String(f.title || "").trim(), String(f.caption || "").trim(), Array.isArray(f.tags) ? f.tags.join(", ") : ""]
+    .filter(Boolean)
+    .join(". ");
+}
+
+function extractSpecialtyPlaces(root, modDir, sysHint, pushPlace) {
   const lix = readJSONSafe(path.join(root, modDir, "learn/index.json"));
   if (lix) {
     const lMap = lix.lessons || {};
     const ids = new Set(Object.keys(lMap));
     for (const u of lix.units || []) for (const lid of u.lessons || []) ids.add(lid);
     for (const lid of ids) {
-      let title = lMap[lid] && lMap[lid].title;
-      if (!title) {
-        const lDoc = readJSONSafe(path.join(root, modDir, "learn/lessons", lid + ".json"));
-        title = lDoc && lDoc.title;
-      }
+      const lDoc = readJSONSafe(path.join(root, modDir, "learn/lessons", lid + ".json"));
+      const title = (lMap[lid] && lMap[lid].title) || (lDoc && lDoc.title);
       const en = (title && (title.en || title)) || "";
       if (!en) continue;
-      const hits = matchTarget([en], sysHint, 2);
-      if (hits.length) out["lesson:" + lid] = hits;
+      const idea = lDoc && lDoc.idea && (lDoc.idea.en || lDoc.idea);
+      const rem = lDoc && lDoc.remember && (lDoc.remember.en || lDoc.remember);
+      pushPlace({
+        bucket: modDir,
+        id: "lesson:" + lid,
+        phrases: [en],
+        embedText: clipText([en, idea, rem].filter(Boolean).join(". ")),
+        sysHint,
+        label: `${modDir} lesson: ${en}`,
+      });
     }
   }
   const mcqIx = readJSONSafe(path.join(root, modDir, "decks/mcq/index.json"));
   if (mcqIx && Array.isArray(mcqIx.topics)) {
     for (const t of mcqIx.topics) {
       const en = (t.title && (t.title.en || t.title)) || t.id || "";
-      const hits = matchTarget([en], sysHint, 2);
-      if (hits.length) out["mcq:" + t.id] = hits;
+      pushPlace({
+        bucket: modDir,
+        id: "mcq:" + t.id,
+        phrases: [en],
+        embedText: clipText(en),
+        sysHint,
+        label: `${modDir} MCQ: ${en}`,
+      });
     }
   }
   const singleMcq = readJSONSafe(path.join(root, modDir, "decks/mcq.json"));
   if (singleMcq && singleMcq.topics && !Array.isArray(singleMcq.topics)) {
     for (const [tid, label] of Object.entries(singleMcq.topics)) {
       const en = (label && (label.en || label)) || tid;
-      const hits = matchTarget([en], sysHint, 2);
-      if (hits.length) out["mcq:" + tid] = hits;
+      pushPlace({
+        bucket: modDir,
+        id: "mcq:" + tid,
+        phrases: [en],
+        embedText: clipText(en),
+        sysHint,
+        label: `${modDir} MCQ: ${en}`,
+      });
     }
   }
   const notesDoc = readJSONSafe(path.join(root, modDir, "notes.json"));
@@ -418,45 +569,75 @@ function matchSpecialtyHost(root, modDir, sysHint, matchTarget) {
     for (const n of notesDoc.notes) {
       const t = (n.title && (n.title.en || n.title)) || "";
       const sub = (n.sub && (n.sub.en || n.sub)) || "";
-      const hits = matchTarget([t, sub], sysHint, 2);
-      if (hits.length) out["note:" + n.id] = hits;
+      pushPlace({
+        bucket: modDir,
+        id: "note:" + n.id,
+        phrases: [t, sub],
+        embedText: clipText([t, sub].filter(Boolean).join(". ")),
+        sysHint,
+        label: `${modDir} note: ${t}`,
+      });
     }
   }
-  return out;
 }
 
-export function buildRedrawLinks(root = ROOT) {
-  const rf = readJSON(path.join(root, "kb/imglib/redraw-figures.json")).items || [];
+export function extractPlaces(root = ROOT) {
   const man = readJSON(path.join(root, "clinix/manifest.json"));
   const tax = readJSON(path.join(root, "prep/taxonomy.json"));
   const lix = (readJSON(path.join(root, "prep/lessons/v1/index.json")) || {}).modules || {};
   const cix = (readJSON(path.join(root, "prep/cards/v1/index.json")) || {}).modules || {};
 
-  const byId = new Map(rf.map((f) => [f.id, f]));
-  const { matchTarget } = buildMatcher(rf);
+  const places = [];
+  const seen = new Set();
+  const pushPlace = (p) => {
+    const key = p.bucket + "\0" + p.id;
+    if (seen.has(key)) return;
+    seen.add(key);
+    places.push(p);
+  };
 
-  const clinix = {};
   for (const s of man.systems || []) {
     if (s.module) {
-      const ids = matchTarget([s.module.title], s.id, 2);
-      if (ids.length) clinix[s.module.id] = ids;
+      pushPlace({
+        bucket: "clinix",
+        id: s.module.id,
+        phrases: [s.module.title],
+        embedText: clipText(s.module.title),
+        sysHint: s.id,
+        label: `CliniX module: ${s.module.title}`,
+      });
     }
     for (const d of s.diseases || []) {
-      const ids = matchTarget([d.title, d.subtitle], s.id, 2);
-      if (ids.length) clinix[d.id] = ids;
+      const doc = readJSONSafe(path.join(root, "clinix", d.file));
+      const oneLine = (doc && doc.oneLine) || "";
+      pushPlace({
+        bucket: "clinix",
+        id: d.id,
+        phrases: [d.title, d.subtitle],
+        embedText: clipText([d.title, d.subtitle, oneLine].filter(Boolean).join(". ")),
+        sysHint: s.id,
+        label: `CliniX disease: ${d.title}${d.subtitle ? " — " + d.subtitle : ""}`,
+      });
     }
   }
   for (const p of man.presentations || []) {
     let pSys = "";
-    try {
-      const pDoc = readJSON(path.join(root, "clinix", p.file));
-      pSys = (pDoc && pDoc.system) || "";
-    } catch {}
-    const ids = matchTarget([p.title], pSys, 2);
-    if (ids.length) clinix[p.id] = ids;
+    let sub = "";
+    const pDoc = readJSONSafe(path.join(root, "clinix", p.file));
+    if (pDoc) {
+      pSys = pDoc.system || "";
+      sub = pDoc.subtitle || "";
+    }
+    pushPlace({
+      bucket: "clinix",
+      id: p.id,
+      phrases: [p.title],
+      embedText: clipText([p.title, sub].filter(Boolean).join(". ")),
+      sysHint: pSys,
+      label: `CliniX presentation: ${p.title}`,
+    });
   }
 
-  const clinixSkills = {};
   for (const sp of man.skillPacks || []) {
     const doc = readJSONSafe(path.join(root, "clinix", sp.file));
     if (!doc || !doc.skills) continue;
@@ -464,106 +645,167 @@ export function buildRedrawLinks(root = ROOT) {
     const sys = (sp.id === "core" || sp.id === "general") ? "" : sp.id;
     for (const sk of arr) {
       if (!sk || !sk.id || !sk.title) continue;
-      const ids = matchTarget([sk.title], sys, 2);
-      if (ids.length) clinixSkills[sk.id] = ids;
+      pushPlace({
+        bucket: "clinixSkills",
+        id: sk.id,
+        phrases: [sk.title],
+        embedText: clipText([sk.title, sk.oneLine].filter(Boolean).join(". ")),
+        sysHint: sys,
+        label: `CliniX skill: ${sk.title}`,
+      });
     }
   }
 
-  const clinixStations = {};
   for (const s of man.systems || []) {
     for (const d of s.diseases || []) {
       const doc = readJSONSafe(path.join(root, "clinix", d.file));
       for (const st of (doc && doc.osce && doc.osce.stations) || []) {
         if (!st || !st.id) continue;
-        const ids = matchTarget([st.title, st.task], s.id, 2);
-        if (ids.length) clinixStations[st.id] = ids;
+        pushPlace({
+          bucket: "clinixStations",
+          id: st.id,
+          phrases: [st.title, st.task],
+          embedText: clipText([st.title, st.task].filter(Boolean).join(". ")),
+          sysHint: s.id,
+          label: `CliniX OSCE: ${st.title}`,
+        });
       }
     }
   }
 
-  const modules = {};
+  // Preload lesson texts once so both lessons and modules can use them
+  const lessonDocs = new Map();
+  for (const key of Object.keys(lix)) {
+    const lDoc = readJSONSafe(path.join(root, "prep/lessons/v1", key + ".json"));
+    if (lDoc) lessonDocs.set(key, lDoc);
+  }
+
   const modSubject = new Map();
+  const seenMods = new Set();
+  const addModulePlace = (mid, name, subj) => {
+    if (seenMods.has(mid)) return;
+    seenMods.add(mid);
+    const ownLsn = lessonDocs.get(mid);
+    const ownStep = ownLsn && Array.isArray(ownLsn.steps) && ownLsn.steps[0] ? ownLsn.steps[0].tx : "";
+    let cardHint = "";
+    if (!ownStep) {
+      const cDoc = readJSONSafe(path.join(root, "prep/cards/v1", mid + ".json"));
+      if (cDoc && Array.isArray(cDoc.cards)) {
+        cardHint = cDoc.cards.slice(0, 3).map((c) => c.fr || "").filter(Boolean).join(" ");
+      }
+    }
+    pushPlace({
+      bucket: "modules",
+      id: mid,
+      phrases: [name],
+      embedText: clipText([name, ownLsn && ownLsn.title !== name ? ownLsn.title : "", ownStep || cardHint].filter(Boolean).join(". ")),
+      sysHint: subj,
+      label: `Prep module (${subj || "general"}): ${name}`,
+    });
+  };
+
   for (const b of tax.branches || []) {
     for (const s of b.subjects || []) {
       for (const sec of s.sections || []) {
         for (const m of sec.modules || []) {
           if (!modSubject.has(m.id)) modSubject.set(m.id, s.id);
-          if (modules[m.id]) continue;
           const name = (m.name && (m.name.en || m.name)) || "";
           if (!name || /^Mixed practice/i.test(name)) continue;
-          const ids = matchTarget([name], s.id, 2);
-          if (ids.length) modules[m.id] = ids;
+          addModulePlace(m.id, name, s.id);
         }
       }
     }
   }
   for (const mid of Object.keys(cix)) {
-    if (modules[mid]) continue;
+    if (seenMods.has(mid)) continue;
     const subj = modSubject.get(mid) || inferSubjectFromKey(mid);
-    const ids = matchTarget([mid.replace(/^[a-z]+-/, "").replace(/-/g, " ")], subj, 2);
-    if (ids.length) modules[mid] = ids;
+    addModulePlace(mid, mid.replace(/^[a-z]+-/, "").replace(/-/g, " "), subj);
   }
 
-  const lessons = {};
   for (const [key, meta] of Object.entries(lix)) {
-    const title = (meta && meta.title) || "";
+    const lDoc = lessonDocs.get(key);
+    const title = (meta && meta.title) || (lDoc && lDoc.title) || "";
     if (!title || /^Mixed practice/i.test(title)) continue;
-    const subj = (meta.module && modSubject.get(meta.module)) || inferSubjectFromKey(key) || inferSubjectFromKey(meta.module);
-    const ids = matchTarget([title], subj, 2);
-    if (ids.length) lessons[key] = ids;
+    const subj = (lDoc && lDoc.subject) || (meta.module && modSubject.get(meta.module)) || inferSubjectFromKey(key) || inferSubjectFromKey(meta.module);
+    const stepText = (lDoc && Array.isArray(lDoc.steps) ? lDoc.steps : []).map((s) => (s && s.tx) || "").filter(Boolean).join(" ");
+    pushPlace({
+      bucket: "lessons",
+      id: key,
+      phrases: [title],
+      embedText: clipText([title, stepText].filter(Boolean).join(". ")),
+      sysHint: subj,
+      label: `Prep lesson (${subj || "general"}): ${title}`,
+    });
   }
 
   // Knowledge Library: kb/diseases and kb/reference
-  const kb = {};
   for (const subDir of ["kb/diseases", "kb/reference"]) {
     const dir = path.join(root, subDir);
     for (const fn of listJsonFiles(dir)) {
       const doc = readJSONSafe(path.join(dir, fn));
       if (!doc) continue;
       const id = doc.id || fn.replace(/\.json$/, "");
-      if (kb[id]) continue;
       const phrases = [doc.name, ...(Array.isArray(doc.aliases) ? doc.aliases : [])].filter(Boolean);
       if (!phrases.length) continue;
       const compat = compatForKbSystem(doc.system);
-      const ids = matchTarget(phrases, compat, 2);
-      if (ids.length) kb[id] = ids;
+      let summary = "";
+      if (subDir === "kb/diseases") {
+        const hy = Array.isArray(doc.hyTerms) ? doc.hyTerms.slice(0, 10).join(", ") : "";
+        const inv = Array.isArray(doc.investigations) ? doc.investigations.slice(0, 3).map((x) => [x.test, x.why].filter(Boolean).join(" ")).join(" ") : "";
+        summary = [hy, inv].filter(Boolean).join(". ");
+      } else {
+        const ref = doc.reference || {};
+        const pearls = Array.isArray(ref.clinicalPearls) ? ref.clinicalPearls.slice(0, 2).join(" ") : "";
+        const patho = ref.pathophysiology || "";
+        const hy = Array.isArray(doc.hyTerms) ? doc.hyTerms.slice(0, 8).join(", ") : "";
+        summary = [pearls, patho, hy].filter(Boolean).join(". ");
+      }
+      pushPlace({
+        bucket: "kb",
+        id,
+        phrases,
+        embedText: clipText([...phrases.slice(0, 3), summary].filter(Boolean).join(". ")),
+        sysHint: compat,
+        label: `KB (${doc.system || "general"}): ${doc.name}`,
+      });
     }
   }
 
-  // Knowledge Library Clinical Protocols (covers orthopaedics, dermatology, paediatrics, etc.)
-  const protocols = {};
+  // Knowledge Library Clinical Protocols
   const protoDir = path.join(root, "kb/clinical-protocols");
   for (const fn of listJsonFiles(protoDir)) {
     const doc = readJSONSafe(path.join(protoDir, fn));
     if (!doc) continue;
     const id = doc.id || fn.replace(/\.json$/, "");
     const compat = compatForKbSystem(doc.subject);
-    const ids = matchTarget([doc.title], compat, 2);
-    if (ids.length) protocols[id] = ids;
+    const phrases = [doc.title, ...(Array.isArray(doc.aliases) ? doc.aliases : [])].filter(Boolean);
+    pushPlace({
+      bucket: "protocols",
+      id,
+      phrases: [doc.title],
+      embedText: clipText([...phrases.slice(0, 3), doc.summary].filter(Boolean).join(". ")),
+      sysHint: compat,
+      label: `Protocol (${doc.subject || "general"}): ${doc.title}`,
+    });
   }
 
   // PrepNucleus Image Library atlases (ECG, Eye, Community Medicine)
-  const atlases = {};
   const eyeAtlas = readJSONSafe(path.join(root, "prep/imglearn/eye.json"));
   if (eyeAtlas && Array.isArray(eyeAtlas.items)) {
-    const allIds = matchTarget(["Ophthalmology", ...eyeAtlas.items.map((x) => x.dx)], "ophthalmology", 2);
-    if (allIds.length) atlases.eye = allIds;
-    const decks = [...new Set(eyeAtlas.items.map((x) => x.deck).filter(Boolean))];
-    for (const dk of decks) {
+    const allPh = ["Ophthalmology", ...eyeAtlas.items.map((x) => x.dx)];
+    pushPlace({ bucket: "atlases", id: "eye", phrases: allPh, embedText: clipText(allPh.slice(0, 20).join(". ")), sysHint: "ophthalmology", label: "Atlas: Ophthalmology" });
+    for (const dk of [...new Set(eyeAtlas.items.map((x) => x.deck).filter(Boolean))]) {
       const ph = [dk, ...eyeAtlas.items.filter((x) => x.deck === dk).map((x) => x.dx)];
-      const ids = matchTarget(ph, "ophthalmology", 2);
-      if (ids.length) atlases["eye:" + dk] = ids;
+      pushPlace({ bucket: "atlases", id: "eye:" + dk, phrases: ph, embedText: clipText(ph.slice(0, 20).join(". ")), sysHint: "ophthalmology", label: `Atlas Eye: ${dk}` });
     }
   }
   const psmAtlas = readJSONSafe(path.join(root, "prep/imglearn/psm.json"));
   if (psmAtlas && Array.isArray(psmAtlas.items)) {
-    const allIds = matchTarget(["Community Medicine Epidemiology Biostatistics", ...psmAtlas.items.map((x) => x.dx)], "community-medicine", 2);
-    if (allIds.length) atlases.psm = allIds;
-    const decks = [...new Set(psmAtlas.items.map((x) => x.deck).filter(Boolean))];
-    for (const dk of decks) {
+    const allPh = ["Community Medicine Epidemiology Biostatistics", ...psmAtlas.items.map((x) => x.dx)];
+    pushPlace({ bucket: "atlases", id: "psm", phrases: allPh, embedText: clipText(allPh.slice(0, 20).join(". ")), sysHint: "community-medicine", label: "Atlas: Community Medicine" });
+    for (const dk of [...new Set(psmAtlas.items.map((x) => x.deck).filter(Boolean))]) {
       const ph = [dk, ...psmAtlas.items.filter((x) => x.deck === dk).map((x) => x.dx)];
-      const ids = matchTarget(ph, "community-medicine", 2);
-      if (ids.length) atlases["psm:" + dk] = ids;
+      pushPlace({ bucket: "atlases", id: "psm:" + dk, phrases: ph, embedText: clipText(ph.slice(0, 20).join(". ")), sysHint: "community-medicine", label: `Atlas PSM: ${dk}` });
     }
   }
   const kxPath = path.join(root, "kardiox-content.js");
@@ -571,52 +813,297 @@ export function buildRedrawLinks(root = ROOT) {
     const kxSrc = fs.readFileSync(kxPath, "utf8");
     const ecgEntries = [...kxSrc.matchAll(/"title":"([^"]+)","category":"([^"]+)"/g)].map((m) => ({ title: m[1], cat: m[2] }));
     if (ecgEntries.length) {
-      const allIds = matchTarget(["Electrocardiogram ECG", ...ecgEntries.map((x) => x.title)], "cardiology", 2);
-      if (allIds.length) atlases.ecg = allIds;
-      const cats = [...new Set(ecgEntries.map((x) => x.cat).filter(Boolean))];
-      for (const cat of cats) {
+      const allPh = ["Electrocardiogram ECG", ...ecgEntries.map((x) => x.title)];
+      pushPlace({ bucket: "atlases", id: "ecg", phrases: allPh, embedText: clipText(allPh.slice(0, 20).join(". ")), sysHint: "cardiology", label: "Atlas: ECG" });
+      for (const cat of [...new Set(ecgEntries.map((x) => x.cat).filter(Boolean))]) {
         const ph = [cat, ...ecgEntries.filter((x) => x.cat === cat).map((x) => x.title)];
-        const ids = matchTarget(ph, "cardiology", 2);
-        if (ids.length) atlases["ecg:" + cat] = ids;
+        pushPlace({ bucket: "atlases", id: "ecg:" + cat, phrases: ph, embedText: clipText(ph.slice(0, 20).join(". ")), sysHint: "cardiology", label: `Atlas ECG: ${cat}` });
       }
     }
   }
 
-  // Specialty modules matching the redrawn textbook figures
-  const narke = matchSpecialtyHost(root, "narke", "anaesthesia", matchTarget);
-  const tokos = matchSpecialtyHost(root, "tokos", "obstetrics-gynaecology", matchTarget);
-  const ophthalmos = matchSpecialtyHost(root, "ophthalmos", "ophthalmology", matchTarget);
+  // Specialty modules
+  extractSpecialtyPlaces(root, "narke", "anaesthesia", pushPlace);
+  extractSpecialtyPlaces(root, "tokos", "obstetrics-gynaecology", pushPlace);
+  extractSpecialtyPlaces(root, "ophthalmos", "ophthalmology", pushPlace);
 
-  // Neonatal / Paediatrics screens (strictly Paediatrics system figures to avoid adult/OB false positives)
-  const neo = {};
+  // Neonatal / Paediatrics screens
   const neoSys = new Set(["Paediatrics"]);
   const neoBili = readJSONSafe(path.join(root, "data/neo/bili.json"));
   if (neoBili) {
-    const ids = matchTarget(["Bhutani Hour-Specific Neonatal Total Serum Bilirubin Nomogram", "Neonatal Hyperbilirubinemia", "Neonatal Cholestasis"], neoSys, 2);
-    if (ids.length) neo.bili = ids;
+    const ph = ["Bhutani Hour-Specific Neonatal Total Serum Bilirubin Nomogram", "Neonatal Hyperbilirubinemia", "Neonatal Cholestasis"];
+    pushPlace({ bucket: "neo", id: "bili", phrases: ph, embedText: clipText(ph.join(". ")), sysHint: neoSys, label: "Neo: Neonatal Bilirubin" });
   }
   const neoScores = readJSONSafe(path.join(root, "data/neo/scores.json"));
   if (neoScores && Array.isArray(neoScores.scores)) {
-    const allIds = matchTarget(["Expanded Apgar Scoring", "Neonatal Encephalopathy", ...neoScores.scores.map((s) => s.name)], neoSys, 2);
-    if (allIds.length) neo.scores = allIds;
+    const ph = ["Expanded Apgar Scoring", "Neonatal Encephalopathy", ...neoScores.scores.map((s) => s.name)];
+    pushPlace({ bucket: "neo", id: "scores", phrases: ph, embedText: clipText(ph.join(". ")), sysHint: neoSys, label: "Neo: Neonatal Scores" });
     for (const sc of neoScores.scores) {
-      const ids = matchTarget([sc.name, sc.purpose], neoSys, 2);
-      if (ids.length) neo["scores:" + sc.id] = ids;
+      const sph = [sc.name, sc.purpose].filter(Boolean);
+      pushPlace({ bucket: "neo", id: "scores:" + sc.id, phrases: sph, embedText: clipText(sph.join(". ")), sysHint: neoSys, label: `Neo score: ${sc.name}` });
     }
   }
   const neoMs = readJSONSafe(path.join(root, "data/neo/milestones.json"));
   if (neoMs) {
-    const ids = matchTarget(["Speech-Language and Audiologic Referral", "Developmental Milestones"], neoSys, 2);
-    if (ids.length) neo["growth:ms"] = ids;
+    const ph = ["Speech-Language and Audiologic Referral", "Developmental Milestones"];
+    pushPlace({ bucket: "neo", id: "growth:ms", phrases: ph, embedText: clipText(ph.join(". ")), sysHint: neoSys, label: "Neo: Developmental Milestones" });
   }
   const neoRx = readJSONSafe(path.join(root, "data/neo/reflexes.json"));
   if (neoRx && Array.isArray(neoRx.reflexes)) {
-    const ids = matchTarget(["Primitive Reflexes", ...neoRx.reflexes.map((r) => r.name)], neoSys, 2);
-    if (ids.length) neo["growth:rx"] = ids;
+    const ph = ["Primitive Reflexes", ...neoRx.reflexes.map((r) => r.name)];
+    pushPlace({ bucket: "neo", id: "growth:rx", phrases: ph, embedText: clipText(ph.join(". ")), sysHint: neoSys, label: "Neo: Primitive Reflexes" });
+  }
+
+  return places;
+}
+
+function normaliseF32(vec) {
+  let ss = 0;
+  for (let d = 0; d < EMB_DIMS; d++) {
+    const v = Number(vec[d]);
+    ss += v * v;
+  }
+  const inv = 1 / (Math.sqrt(ss) + 1e-12);
+  const out = new Float32Array(EMB_DIMS);
+  for (let d = 0; d < EMB_DIMS; d++) out[d] = Number(vec[d]) * inv;
+  return out;
+}
+
+async function embHealthOk(baseUrl) {
+  try {
+    const r = await fetch(baseUrl.replace(/\/v1\/embeddings$/, "") + "/health");
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function embBatch(url, inputs) {
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ input: inputs }),
+  });
+  if (!r.ok) throw new Error(`embeddings HTTP ${r.status}: ${await r.text()}`);
+  const j = await r.json();
+  if (!j || !Array.isArray(j.data) || j.data.length !== inputs.length) {
+    throw new Error("unexpected embeddings response shape");
+  }
+  return j.data.sort((a, b) => (a.index || 0) - (b.index || 0)).map((d) => d.embedding);
+}
+
+async function ensureEmbServer(url, serverBin, modelPath) {
+  if (await embHealthOk(url)) return null;
+  if (!fs.existsSync(serverBin)) throw new Error(`llama-server not found at ${serverBin}`);
+  if (!fs.existsSync(modelPath)) throw new Error(`EmbeddingGemma model not found at ${modelPath}`);
+  const u = new URL(url);
+  const port = u.port || "8096";
+  const proc = spawn(serverBin, [
+    "-m", modelPath,
+    "--embeddings",
+    "--host", u.hostname || "127.0.0.1",
+    "--port", String(port),
+    "-c", "8192",
+    "-b", "4096",
+    "-ub", "1024",
+  ], { stdio: ["ignore", "pipe", "pipe"] });
+  let stderr = "";
+  proc.stderr.on("data", (d) => { stderr = (stderr + d.toString()).slice(-4000); });
+  for (let i = 0; i < 120; i++) {
+    if (proc.exitCode !== null) throw new Error(`llama-server exited (${proc.exitCode}): ${stderr}`);
+    if (await embHealthOk(url)) return proc;
+    await sleep(250);
+  }
+  proc.kill("SIGTERM");
+  throw new Error(`llama-server failed to become healthy within 30s: ${stderr}`);
+}
+
+export async function embedTextsCached(texts, opts = {}) {
+  const cacheDir = opts.cacheDir || DEFAULT_EMB_CACHE_DIR;
+  const idxPath = path.join(cacheDir, "redraw-emb-v1.idx.json");
+  const binPath = path.join(cacheDir, "redraw-emb-v1.f32");
+  const url = opts.url || "http://127.0.0.1:8096/v1/embeddings";
+  const modelPath = opts.modelPath || DEFAULT_EMB_MODEL;
+  const serverBin = opts.serverBin || DEFAULT_LLAMA_SERVER;
+
+  fs.mkdirSync(cacheDir, { recursive: true });
+  let hashes = [];
+  let rowMap = new Map();
+  let buf = Buffer.alloc(0);
+  if (fs.existsSync(idxPath) && fs.existsSync(binPath)) {
+    hashes = JSON.parse(fs.readFileSync(idxPath, "utf8"));
+    buf = fs.readFileSync(binPath);
+    if (buf.length === hashes.length * EMB_DIMS * 4) {
+      for (let i = 0; i < hashes.length; i++) rowMap.set(hashes[i], i);
+    } else {
+      hashes = [];
+      buf = Buffer.alloc(0);
+    }
+  }
+
+  const textHashes = texts.map((t) => createHash("sha256").update(t).digest("hex").slice(0, 24));
+  const missing = [];
+  const missingSeen = new Set();
+  for (let i = 0; i < texts.length; i++) {
+    const h = textHashes[i];
+    if (!rowMap.has(h) && !missingSeen.has(h)) {
+      missingSeen.add(h);
+      missing.push({ h, text: texts[i] });
+    }
+  }
+
+  if (missing.length) {
+    let proc = null;
+    const newChunks = [];
+    const saveCache = () => {
+      if (!newChunks.length) return;
+      buf = Buffer.concat([buf, ...newChunks]);
+      newChunks.length = 0;
+      fs.writeFileSync(binPath, buf);
+      fs.writeFileSync(idxPath, JSON.stringify(hashes));
+    };
+    try {
+      proc = await ensureEmbServer(url, serverBin, modelPath);
+      const t0 = Date.now();
+      const batchSize = 8;
+      for (let i = 0; i < missing.length; i += batchSize) {
+        const sl = missing.slice(i, i + batchSize);
+        const vecs = await embBatch(url, sl.map((x) => x.text));
+        const chunk = Buffer.allocUnsafe(sl.length * EMB_DIMS * 4);
+        for (let k = 0; k < sl.length; k++) {
+          const u = normaliseF32(vecs[k]);
+          Buffer.from(u.buffer, u.byteOffset, u.byteLength).copy(chunk, k * EMB_DIMS * 4);
+          rowMap.set(sl[k].h, hashes.length);
+          hashes.push(sl[k].h);
+        }
+        newChunks.push(chunk);
+        if ((i / batchSize) % 40 === 0 || i + batchSize >= missing.length) {
+          if (!opts.quiet) {
+            console.log(`embedded ${Math.min(i + batchSize, missing.length)}/${missing.length} uncached (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+          }
+          saveCache();
+        }
+      }
+      saveCache();
+    } finally {
+      if (proc && proc.exitCode === null) proc.kill("SIGTERM");
+    }
+  }
+
+  const out = new Float32Array(texts.length * EMB_DIMS);
+  const f32All = new Float32Array(buf.buffer, buf.byteOffset, Math.floor(buf.byteLength / 4));
+  for (let i = 0; i < texts.length; i++) {
+    const row = rowMap.get(textHashes[i]);
+    out.set(f32All.subarray(row * EMB_DIMS, (row + 1) * EMB_DIMS), i * EMB_DIMS);
+  }
+  return out;
+}
+
+export function buildRedrawLinks(root = ROOT, opts = {}) {
+  const rf = readJSON(path.join(root, "kb/imglib/redraw-figures.json")).items || [];
+  const byId = new Map(rf.map((f) => [f.id, f]));
+  const places = opts.places || extractPlaces(root);
+  const placeVecs = opts.placeVecs || null;
+  const maxPerPlace = opts.maxPerPlace != null ? opts.maxPerPlace : 4;
+  const { matchTargetScored } = buildMatcher(rf, {
+    figVecs: opts.figVecs || null,
+    semFloor: opts.semFloor,
+    highSemFloor: opts.highSemFloor,
+    tagCosFloor: opts.tagCosFloor,
+  });
+
+  const buckets = {
+    clinix: {},
+    clinixSkills: {},
+    clinixStations: {},
+    lessons: {},
+    modules: {},
+    kb: {},
+    protocols: {},
+    atlases: {},
+    narke: {},
+    tokos: {},
+    ophthalmos: {},
+    neo: {},
+  };
+  const linkMeta = [];
+
+  const poolSize = maxPerPlace * 3;
+  const placeCandidates = [];
+  const chosenHits = [];
+  const figPlaceCount = new Map();
+
+  for (let i = 0; i < places.length; i++) {
+    const p = places[i];
+    const pv = placeVecs ? placeVecs.subarray(i * EMB_DIMS, (i + 1) * EMB_DIMS) : null;
+    const pool = matchTargetScored(p.phrases, p.sysHint, poolSize, pv, p.embedText, p);
+    placeCandidates.push(pool);
+    const chosen = pool.slice(0, maxPerPlace);
+    chosenHits.push(chosen);
+    for (const h of chosen) figPlaceCount.set(h.id, (figPlaceCount.get(h.id) || 0) + 1);
+  }
+
+  // Rescue pass: if a figure met the floor & all guards for at least one place,
+  // but every such place already filled its 4 slots with multi-placed figures,
+  // swap it into the lowest-scoring multi-placed slot so no covered figure is orphaned.
+  if (maxPerPlace >= 2) {
+    const candsByFig = new Map();
+    for (let i = 0; i < placeCandidates.length; i++) {
+      for (const h of placeCandidates[i]) {
+        if (!candsByFig.has(h.id)) candsByFig.set(h.id, []);
+        candsByFig.get(h.id).push({ placeIdx: i, hit: h });
+      }
+    }
+    for (const f of rf) {
+      if ((figPlaceCount.get(f.id) || 0) > 0) continue;
+      const cands = candsByFig.get(f.id);
+      if (!cands || !cands.length) continue;
+      cands.sort((a, b) => b.hit.score - a.hit.score);
+      for (const { placeIdx, hit } of cands) {
+        const cur = chosenHits[placeIdx];
+        let swapPos = -1;
+        for (let k = cur.length - 1; k >= 0; k--) {
+          if ((figPlaceCount.get(cur[k].id) || 0) >= 2 &&
+              !cur.some((x, xi) => xi !== k && x.titleNorm === hit.titleNorm)) {
+            swapPos = k;
+            break;
+          }
+        }
+        if (swapPos >= 0) {
+          const evicted = cur[swapPos];
+          figPlaceCount.set(evicted.id, figPlaceCount.get(evicted.id) - 1);
+          cur[swapPos] = hit;
+          figPlaceCount.set(hit.id, 1);
+          break;
+        }
+      }
+    }
+  }
+
+  for (let i = 0; i < places.length; i++) {
+    const p = places[i];
+    const hits = chosenHits[i];
+    if (hits.length) {
+      buckets[p.bucket][p.id] = hits.map((h) => h.id);
+      if (opts.collectMeta) {
+        for (const h of hits) {
+          linkMeta.push({
+            figId: h.id,
+            bucket: p.bucket,
+            placeId: p.id,
+            placeLabel: p.label,
+            placeText: p.embedText,
+            score: h.score,
+            tagScore: h.tagScore,
+            cosine: h.cosine,
+          });
+        }
+      }
+    }
   }
 
   const usedIds = new Set();
-  for (const map of [clinix, clinixSkills, clinixStations, modules, lessons, kb, protocols, atlases, narke, tokos, ophthalmos, neo]) {
+  for (const map of Object.values(buckets)) {
     for (const ids of Object.values(map)) for (const id of ids) usedIds.add(id);
   }
   const figures = {};
@@ -625,48 +1112,74 @@ export function buildRedrawLinks(root = ROOT) {
     if (f) figures[id] = compactFigure(f);
   }
 
-  return {
+  const out = {
     v: 1,
     origin: "StewardMD original",
     counts: {
       figures: Object.keys(figures).length,
-      clinix: Object.keys(clinix).length,
-      clinixSkills: Object.keys(clinixSkills).length,
-      clinixStations: Object.keys(clinixStations).length,
-      lessons: Object.keys(lessons).length,
-      modules: Object.keys(modules).length,
-      kb: Object.keys(kb).length,
-      protocols: Object.keys(protocols).length,
-      atlases: Object.keys(atlases).length,
-      narke: Object.keys(narke).length,
-      tokos: Object.keys(tokos).length,
-      ophthalmos: Object.keys(ophthalmos).length,
-      neo: Object.keys(neo).length,
+      clinix: Object.keys(buckets.clinix).length,
+      clinixSkills: Object.keys(buckets.clinixSkills).length,
+      clinixStations: Object.keys(buckets.clinixStations).length,
+      lessons: Object.keys(buckets.lessons).length,
+      modules: Object.keys(buckets.modules).length,
+      kb: Object.keys(buckets.kb).length,
+      protocols: Object.keys(buckets.protocols).length,
+      atlases: Object.keys(buckets.atlases).length,
+      narke: Object.keys(buckets.narke).length,
+      tokos: Object.keys(buckets.tokos).length,
+      ophthalmos: Object.keys(buckets.ophthalmos).length,
+      neo: Object.keys(buckets.neo).length,
     },
     figures,
-    clinix,
-    clinixSkills,
-    clinixStations,
-    lessons,
-    modules,
-    kb,
-    protocols,
-    atlases,
-    narke,
-    tokos,
-    ophthalmos,
-    neo,
+    ...buckets,
+  };
+  if (opts.collectMeta) out._linkMeta = linkMeta;
+  return out;
+}
+
+export async function buildRedrawLinksWithEmbeddings(root = ROOT, opts = {}) {
+  const rf = readJSON(path.join(root, "kb/imglib/redraw-figures.json")).items || [];
+  const places = extractPlaces(root);
+  const texts = [
+    ...rf.map((f) => DOC_PREFIX + figureDocText(f)),
+    ...places.map((p) => QUERY_PREFIX + p.embedText),
+  ];
+  const allVecs = await embedTextsCached(texts, opts);
+  const figVecs = allVecs.subarray(0, rf.length * EMB_DIMS);
+  const placeVecs = allVecs.subarray(rf.length * EMB_DIMS);
+  return {
+    data: buildRedrawLinks(root, { ...opts, places, figVecs, placeVecs }),
+    rf,
+    places,
+    figVecs,
+    placeVecs,
   };
 }
 
+function argVal(flag, def = null) {
+  const i = process.argv.indexOf(flag);
+  return i >= 0 && i + 1 < process.argv.length ? process.argv[i + 1] : def;
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  const oi = process.argv.indexOf("--out");
-  const outPath = oi >= 0 ? path.resolve(process.argv[oi + 1]) : path.join(ROOT, "kb/imglib/redraw-figures-links.json");
-  const data = buildRedrawLinks(ROOT);
+  const outPath = path.resolve(argVal("--out", path.join(ROOT, "kb/imglib/redraw-figures-links.json")));
+  const tagOnly = process.argv.includes("--tag-only");
+  const quiet = process.argv.includes("--quiet");
+  const semFloor = argVal("--sem-floor") != null ? Number(argVal("--sem-floor")) : undefined;
+  const tagCosFloor = argVal("--tag-cos-floor") != null ? Number(argVal("--tag-cos-floor")) : undefined;
+
+  let data;
+  if (tagOnly) {
+    data = buildRedrawLinks(ROOT, { semFloor, tagCosFloor });
+  } else {
+    const res = await buildRedrawLinksWithEmbeddings(ROOT, { semFloor, tagCosFloor, quiet });
+    data = res.data;
+  }
+
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   const body = JSON.stringify(data);
   fs.writeFileSync(outPath, body);
-  if (!process.argv.includes("--quiet")) {
+  if (!quiet) {
     const c = data.counts;
     console.log(
       `redraw-figures-links: ${c.figures} unique figures -> ` +

@@ -560,7 +560,7 @@
   function redrawProtocolHTML(figs) {
     if (!figs || !figs.length || !G.KBFigure) return "";
     return '<section class="kbp-sec kbp-sec-diagrams kbp-redraw-sec" id="kbpRedrawFigs"><h2><span class="kbp-kind">Figures</span>Clinical diagrams</h2>' +
-      figs.slice(0, 2).map(function (f, i) {
+      figs.slice(0, 4).map(function (f, i) {
         var url = G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
         var attrs = G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
         var ar = Number(f.ar);

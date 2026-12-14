@@ -4992,7 +4992,7 @@
         return SMD_IMGLIB.redrawLinksFor("kb", id).then(function (figs) {
           if (!figs || !figs.length || el.isConnected === false || _openRefId !== id) return 0;
           var added = 0;
-          figs.slice(0, 2).forEach(function (f) {
+          figs.slice(0, 4).forEach(function (f) {
             if (!f || !f.s || kbShown(f.s)) return;
             var home = kbRedrawHome(f);
             var sec = el.querySelector("#kbr-" + home) || el.querySelector("#kbr-dx") || el.querySelector("#kbr-mgmt") || el.querySelector("#kbr-patho");

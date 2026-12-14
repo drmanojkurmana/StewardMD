@@ -927,7 +927,7 @@
       if (!data || !data[bucket] || !data.figures) return [];
       var ids = data[bucket][id];
       if (!ids || !ids.length) return [];
-      return ids.map(function (fid) { return data.figures[fid]; }).filter(Boolean).slice(0, 2);
+      return ids.map(function (fid) { return data.figures[fid]; }).filter(Boolean).slice(0, 4);
     });
   }
 

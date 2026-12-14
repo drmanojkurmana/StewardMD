@@ -2929,7 +2929,7 @@
   function redrawFigsHtml(figs, actName, extraCls) {
     if (!figs || !figs.length) return "";
     var act = actName || "rfig-zoom", cls = extraCls ? " " + extraCls : "";
-    return '<div class="pn-rfigs" role="group" aria-label="Redrawn clinical figures">' + figs.slice(0, 2).map(function (f) {
+    return '<div class="pn-rfigs" role="group" aria-label="Redrawn clinical figures">' + figs.slice(0, 4).map(function (f) {
       var u = redrawSrcUrl(f.s), ar = Number(f.ar);
       var st = (ar > 0 && isFinite(ar)) ? ' style="--ar:' + ar.toFixed(4) + '"' : "";
       var attrs = (G.KBFigure && G.KBFigure.imgAttrs) ? G.KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
@@ -2943,7 +2943,7 @@
     }).join("") + "</div>";
   }
   function rankFigsByText(figs, text) {
-    if (!figs || figs.length <= 1 || !text) return figs ? figs.slice(0, 2) : [];
+    if (!figs || figs.length <= 1 || !text) return figs ? figs.slice(0, 4) : [];
     var ws = String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" "), set = {};
     for (var i = 0; i < ws.length; i++) if (ws[i].length > 2) set[ws[i]] = 1;
     var scored = figs.map(function (f, idx) {
@@ -2952,7 +2952,7 @@
       return { f: f, sc: sc, idx: idx };
     });
     scored.sort(function (a, b) { return b.sc - a.sc || a.idx - b.idx; });
-    return scored.slice(0, 2).map(function (x) { return x.f; });
+    return scored.slice(0, 4).map(function (x) { return x.f; });
   }
   function wireRedrawImgs(scope) {
     if (scope && G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(scope, { selector: "img.pn-rfig-img" });
@@ -3028,7 +3028,7 @@
       scored.push({ f: f, sc: best + titleWs.length * 3 });
     }
     scored.sort(function (a, b) { return b.sc - a.sc; });
-    return scored.slice(0, 2).map(function (x) { return x.f; });
+    return scored.slice(0, 4).map(function (x) { return x.f; });
   }
   function mcqRedrawFigs(mid, hint, kbId, isPyq) {
     if (!rfData || !rfData.figures) return [];

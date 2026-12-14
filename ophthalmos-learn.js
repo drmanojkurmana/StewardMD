@@ -587,7 +587,7 @@
     if (!slot) return;
     G.SMD_IMGLIB.redrawLinksFor("ophthalmos", "lesson:" + l.id).then(function (figs) {
       if (!slot.isConnected || !figs || !figs.length || !W.les || W.les.id !== l.id) return;
-      slot.innerHTML = '<h3 class="ln-moreh">' + s("more") + '</h3><div class="ln-more">' + figs.slice(0, 2).map(function (f) {
+      slot.innerHTML = '<h3 class="ln-moreh">' + s("more") + '</h3><div class="ln-more">' + figs.slice(0, 4).map(function (f) {
         var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
         var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
         var ar = Number(f.ar), arS = (ar > 0 && isFinite(ar)) ? ' style="aspect-ratio:' + ar.toFixed(4) + '"' : "";
