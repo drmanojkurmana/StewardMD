@@ -1204,6 +1204,16 @@
     });
   }
 
+  /* The course-cost engine (SMD_RXCHOICE) ships in the "rx" lazy-boot group with the Drugs and
+     prescription screens; without it every drug read "Price unavailable" in the app. */
+  function ensureRxChoiceLoaded() {
+    if (root.SMD_RXCHOICE && typeof root.SMD_RXCHOICE.courseCost === "function") return Promise.resolve(true);
+    if (root.SMD_LAZY_BOOT && typeof root.SMD_LAZY_BOOT.load === "function") {
+      return root.SMD_LAZY_BOOT.load("rx").then(function () { return !!root.SMD_RXCHOICE; }, function () { return false; });
+    }
+    return Promise.resolve(false);
+  }
+
   function fetchBrandsForDrug(drugId, compQueries) {
     var api = root.MEDAPI;
     if (!api || typeof api.composition !== "function") return Promise.resolve([]);
@@ -1290,7 +1300,10 @@
     var seq = ++_renderReqSeq;
     recomputeSync();
     paint();
-    var pRules = _rulesCache ? Promise.resolve(_rulesCache) : ensureDoseRulesLoaded().catch(function () { return null; });
+    var pRules = Promise.all([
+      _rulesCache ? Promise.resolve(_rulesCache) : ensureDoseRulesLoaded().catch(function () { return null; }),
+      ensureRxChoiceLoaded()
+    ]);
     return pRules.then(function () {
       if (seq !== _renderReqSeq) return;
       recomputeSync();
