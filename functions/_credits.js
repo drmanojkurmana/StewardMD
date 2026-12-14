@@ -16,37 +16,34 @@
 
 import { cfgFlag, cfgPrice } from "./_billingcfg.js";
 import { istDay, istNextMidnightMs, readSpend } from "./_counters.js";
-import { fsGet } from "./_fbfirestore.js";
 // IST day + midnight: the same key the spend writer and /usage use, and what the UI means by "midnight".
 function _day(now) { return istDay(now || Date.now()); }
 function _nextMidnightMs(now) { return istNextMidnightMs(now || Date.now()); }
 function r2(n) { return Math.round(n * 100) / 100; }
+function r6(n) { return Math.round(n * 1e6) / 1e6; }
 
 export function costCapOn(env) { return String(cfgFlag(env, "AI_COST_CAP_ON")) === "1"; }
 export function creditConversion(env) { const v = Number(cfgFlag(env, "CREDIT_CONVERSION")); return Number.isFinite(v) && v > 0 && v <= 1 ? v : 0.5; }
 
 // ---- MaiK Tokens: the user-facing unit for AI allowance --------------------------------------
 // Everything internal is rupees; the UI, the token packs and the rate card all speak MaiK Tokens.
-// ONE conversion, exported, so the paywall, the dashboard and pack fulfilment can never drift apart
-// (they had: packs promised 750k MT for ₹499 while the credit math would have paid out 499k).
-export const MT_PER_INR = 2000;
+// ONE conversion, exported, so the paywall, the dashboard and pack fulfilment can never drift apart:
+// 1,000 MT = ₹1 retail at 6x provider-cost markup (₹1 provider AI cost = 6,000 MT; ₹10 cost = 60,000 MT).
+export const MT_PER_INR = 6000;
 export function inrToMt(inr) { return Math.round(Math.max(0, Number(inr) || 0) * MT_PER_INR); }
-export function mtToInr(mt) { return r2(Math.max(0, Number(mt) || 0) / MT_PER_INR); }
+export function mtToInr(mt) { return r6(Math.max(0, Number(mt) || 0) / MT_PER_INR); }
 // The MaiK Token packs as sold. The App Store, Play and web checkouts all charge these prices
 // (docs/IOS-IAP-PRODUCTS.md), amounts in PAISE, live-overridable like every price (cfgPrice). The
 // paywall (billing plans) and the AI Usage wallet both read them here, so "what your tokens are worth"
 // is always quoted at the price the doctor pays, never at our AI cost (MT_PER_INR).
 const TOKEN_PACKS = [
   { id: "boost", mt: 50000, price: ["TOKENS_BOOST", 4900], label: "Boost" },
-  { id: "plus", mt: 250000, price: ["TOKENS_PLUS", 19900], regular: ["TOKENS_PLUS_REGULAR", 24500], label: "Plus", popular: true },
-  { id: "power", mt: 750000, price: ["TOKENS_POWER", 49900], regular: ["TOKENS_POWER_REGULAR", 73500], label: "Power" },
+  { id: "plus", mt: 200000, price: ["TOKENS_PLUS", 19900], regular: ["TOKENS_PLUS_REGULAR", 24500], label: "Plus", popular: true },
+  { id: "power", mt: 500000, price: ["TOKENS_POWER", 49900], regular: ["TOKENS_POWER_REGULAR", 73500], label: "Power" },
 ];
-/* From PACKS_V2_FROM (default 2026-12-26, 3 months after the owner's 2026-09-26 call) each pack holds
- * fewer tokens at the same price: the sizes above sold 2,000 MT for Rs 1 while 2,000 MT is also Rs 1 of
- * our AI cost, so the Power pack lost money after the App Store fee (vault/Role-Tiers.md finding 13).
- * Introductory sizes until then. Fulfilment reads this same table, so what is shown is what is credited.
- * Struck anchors are dropped on the new sizes: they are no longer a genuine saving. */
-const TOKEN_PACKS_V2_MT = { boost: 10000, plus: 40000, power: 100000 };
+/* V2 pack table (both active right now at 6x retail markup: 50k / 200k / 500k MT for ₹49 / ₹199 / ₹499,
+ * so provider AI cost is ~₹8.33 / ₹33.33 / ₹83.33 even with Store cuts). */
+const TOKEN_PACKS_V2_MT = { boost: 50000, plus: 200000, power: 500000 };
 export const PACKS_V2_FROM_DEFAULT = Date.parse("2026-12-26T00:00:00+05:30");
 export function packsV2Active(env, now) {
   const raw = env && env.PACKS_V2_FROM;
@@ -82,7 +79,7 @@ export function tokenPackFor(planKey) {
 export async function addTokens(store, id, mt) {
   const rec = await getCreditRecord(store, id);
   const add = mtToInr(mt);
-  rec.balance = r2((rec.balance || 0) + add);
+  rec.balance = r6((rec.balance || 0) + add);
   await putCreditRecord(store, id, rec);
   return { balance: rec.balance, addedInr: add, addedMt: inrToMt(add) };
 }
@@ -94,20 +91,21 @@ export function foundingDailyCap(env) { const v = Number(env && env.FOUNDING_DAI
 // On founding redeem: load the fixed annual pool + mark the record so it auto-refills exactly ONCE.
 export async function grantFoundingPool(env, store, id) {
   const rec = await getCreditRecord(store, id);
-  rec.balance = r2((rec.balance || 0) + foundingGrant(env));
+  rec.balance = r6((rec.balance || 0) + foundingGrant(env));
   rec.plan = "founding"; if (rec.refillsUsed == null) rec.refillsUsed = 0;
   await putCreditRecord(store, id, rec);
   return { balance: rec.balance, plan: "founding" };
 }
 
 /* Per-role daily rupee caps (were [vars] in wrangler.toml; moved here 2026-11-13 because Pages allows at most 128
- * text bindings). KV billing:cfg flags or env AI_COST_CAP_<ROLE> still override. Inert unless AI_COST_CAP_ON="1". */
+ * text bindings). At MT_PER_INR=6000: 1k MT Free (~0.1667), 10k Trainee/Resident/Pro (~1.6667),
+ * 12k Co-Resident (2), 20k Clinician (~3.3333), 50k Clinician Pro/Ultimate (~8.3333). Inert unless AI_COST_CAP_ON="1". */
 export const ROLE_COST_CAP_DEFAULT = {
-  AI_COST_CAP_STUDENT: "5", AI_COST_CAP_TRAINEE: "5", AI_COST_CAP_INTERN: "5",
-  AI_COST_CAP_RESIDENT: "5", AI_COST_CAP_PRO: "5",
-  AI_COST_CAP_CO_RESIDENT: "6", AI_COST_CAP_CORESIDENT: "6",   // co-resident is pooled across 2 accounts
-  AI_COST_CAP_PHYSICIAN: "10",
-  AI_COST_CAP_PHYSICIAN_PRO: "25", AI_COST_CAP_PHYSICIANPRO: "25", AI_COST_CAP_ULTIMATE: "25",
+  AI_COST_CAP_STUDENT: "1.6667", AI_COST_CAP_TRAINEE: "1.6667", AI_COST_CAP_INTERN: "1.6667",
+  AI_COST_CAP_RESIDENT: "1.6667", AI_COST_CAP_PRO: "1.6667",
+  AI_COST_CAP_CO_RESIDENT: "2", AI_COST_CAP_CORESIDENT: "2",   // co-resident is pooled across 2 accounts
+  AI_COST_CAP_PHYSICIAN: "3.3333",
+  AI_COST_CAP_PHYSICIAN_PRO: "8.3333", AI_COST_CAP_PHYSICIANPRO: "8.3333", AI_COST_CAP_ULTIMATE: "8.3333",
 };
 const PAID_CAP_TIERS = ["trainee", "coresident", "pro", "physician", "physicianpro", "ultimate"];
 const LEGACY_BILLING_ROLES = ["pro", "co_resident", "physician_pro"];
@@ -153,6 +151,7 @@ export async function resolveCostCapRole(env, store, uid, now, deps) {
     if (deps && typeof deps.getEntitlement === "function") {
       ent = await deps.getEntitlement(env, uid);
     } else if (env && env.FIREBASE_SERVICE_ACCOUNT) {
+      const { fsGet } = await import("./_fbfirestore.js");
       const doc = await fsGet(env, "entitlements/" + uid);
       ent = (doc && doc.fields) ? doc.fields : null;
     } else {
@@ -198,21 +197,21 @@ export async function getCreditRecord(store, id) {
   if (!store || !id) return { balance: 0, day: "", chargedToday: 0 };
   try { return (await store.get(creditKey(id), "json")) || { balance: 0, day: "", chargedToday: 0 }; } catch (e) { return { balance: 0, day: "", chargedToday: 0 }; }
 }
-export async function getCredits(store, id) { return r2((await getCreditRecord(store, id)).balance || 0); }
+export async function getCredits(store, id) { return r6((await getCreditRecord(store, id)).balance || 0); }
 export async function putCreditRecord(store, id, rec) { try { await store.put(creditKey(id), JSON.stringify(rec)); } catch (e) {} }
 
 // Buy: ₹purchaseInr paid → +₹(purchaseInr*conversion) allowance. Returns new balance.
 export async function addCredits(env, store, id, purchaseInr) {
   const rec = await getCreditRecord(store, id);
-  const add = r2(Math.max(0, Number(purchaseInr) || 0) * creditConversion(env));
-  rec.balance = r2((rec.balance || 0) + add);
+  const add = r6(Math.max(0, Number(purchaseInr) || 0) * creditConversion(env));
+  rec.balance = r6((rec.balance || 0) + add);
   await putCreditRecord(store, id, rec);
   return { balance: rec.balance, added: add };
 }
 // Admin: set absolute balance (grant/adjust/revoke → 0).
 export async function adminSetCredits(store, id, inr) {
   const rec = await getCreditRecord(store, id);
-  rec.balance = r2(Math.max(0, Number(inr) || 0));
+  rec.balance = r6(Math.max(0, Number(inr) || 0));
   await putCreditRecord(store, id, rec);
   return { balance: rec.balance };
 }
@@ -232,17 +231,17 @@ export async function checkCostCap(env, store, doctorId, cap, now) {
   const newCharge = overage - (rec.chargedToday || 0);
   if (newCharge > 0 && rec.balance > 0) {                              // lazily debit credits for over-cap spend
     const charge = Math.min(newCharge, rec.balance);
-    rec.balance = r2(rec.balance - charge); rec.chargedToday = r2((rec.chargedToday || 0) + charge); dirty = true;
+    rec.balance = r6(rec.balance - charge); rec.chargedToday = r6((rec.chargedToday || 0) + charge); dirty = true;
   }
   // Founding plan: one automatic refill of the fixed annual pool when it first runs dry.
   if (rec.plan === "founding" && rec.balance <= 0 && (rec.refillsUsed || 0) < 1) {
-    rec.balance = r2(rec.balance + foundingRefill(env)); rec.refillsUsed = 1; dirty = true;
+    rec.balance = r6(rec.balance + foundingRefill(env)); rec.refillsUsed = 1; dirty = true;
   }
   if (dirty) await putCreditRecord(store, doctorId, rec);
   const resetAt = _nextMidnightMs(now);
   // creditsMt/usedMt: the same numbers in MaiK Tokens, so the "limit hit" sheet never has to hold its
   // own copy of the conversion (it did, and it would have drifted the day MT_PER_INR moved).
-  if (dayCost < cap) return { ok: true, cap, dayCost: r2(dayCost), credits: r2(rec.balance), creditsMt: inrToMt(rec.balance), resetAt };
-  if (rec.balance > 0) return { ok: true, onCredits: true, cap, dayCost: r2(dayCost), credits: r2(rec.balance), creditsMt: inrToMt(rec.balance), resetAt };
+  if (dayCost < cap) return { ok: true, cap, dayCost: r2(dayCost), credits: r6(rec.balance), creditsMt: inrToMt(rec.balance), resetAt };
+  if (rec.balance > 0) return { ok: true, onCredits: true, cap, dayCost: r2(dayCost), credits: r6(rec.balance), creditsMt: inrToMt(rec.balance), resetAt };
   return { ok: false, reason: "ai-cost-cap", cap, dayCost: r2(dayCost), credits: 0, creditsMt: 0, usedMt: inrToMt(dayCost), capMt: inrToMt(cap), resetAt };
 }

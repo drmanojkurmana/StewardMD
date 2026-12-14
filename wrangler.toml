@@ -188,7 +188,7 @@ ONCO_ADDON_MONTHLY = "8900"          # Physician Onco add-on +₹89/mo
 CLINIC_ADDON_MONTHLY = "13900"       # extra personal clinic ₹139/mo each (beyond tier limit)
 FOUNDING_PRICE_YEAR = "39900"        # Founding-Doctor ₹399 for the whole year (first 500)
 # ── Per-user daily AI COST cap (₹/day) by role. Read by functions/_credits.js. INERT unless AI_COST_CAP_ON="1".
-AI_DAILY_COST_CAP_INR = "0.5"        # Free default
+AI_DAILY_COST_CAP_INR = "0.1667"     # Free default (1,000 MT/day at MT_PER_INR=6000)
 CREDIT_CONVERSION = "0.5"            # buy ₹50 credits → ₹25 of AI allowance
 # ── Founding-Doctor fixed annual AI pool (₹): ₹120 grant + one ₹120 auto-refill = ₹240/yr ceiling.
 FOUNDING_AI_GRANT_INR = "120"
@@ -259,7 +259,7 @@ PHYSICIAN_PRICE_MONTHLY = "149900"   # Physician ₹1,499/mo
 PHYSICIAN_PRICE_ANNUAL = "1499900"   # Physician ₹14,999/yr
 PHYSICIANPRO_PRICE_MONTHLY = "249900"  # Physician Pro ₹2,499/mo
 PHYSICIANPRO_PRICE_ANNUAL = "2499900"  # Physician Pro ₹24,999/yr
-AI_DAILY_COST_CAP_INR = "0.5"        # Free default (₹/day)
+AI_DAILY_COST_CAP_INR = "0.1667"     # Free default (1,000 MT/day at MT_PER_INR=6000)
 # PHYSICIAN_REGULAR, PHYSICIANPRO_REGULAR, ONCO_ADDON_MONTHLY, CLINIC_ADDON_MONTHLY, FOUNDING_PRICE_YEAR,
 # CREDIT_CONVERSION, FOUNDING_AI_GRANT_INR, FOUNDING_AI_REFILL_INR, FOUNDING_DAILY_CAP_INR and FOUNDING_SEATS
 # removed from [env.production.vars]: each equals its code default in functions/_credits.js and

@@ -41,7 +41,7 @@ test("REGRESSION: real spend now reaches the record the cap reads", async () => 
   const after = await doctorUsageSummary({}, kv, KEY, NOW);
   assert.equal(after.estCostInr, 1, "two calls of ₹0.42 + ₹0.58 accumulate to ₹1.00");
   assert.equal(after.tokens, 4000, "and the token counts accumulate (dashboard tile was always 0)");
-  assert.equal(inrToMt(after.estCostInr), 2000, "which the dashboard shows as 2,000 MT spent");
+  assert.equal(inrToMt(after.estCostInr), 6000, "which the dashboard shows as 6,000 MT spent (₹1 * 6x)");
 });
 
 test("addAiSpend never touches the counts recordAiUsage keeps (its own key: no lost updates), yet the summary sums both", async () => {
@@ -63,28 +63,28 @@ test("a zero-cost call (cache hit / failure) writes nothing", async () => {
 
 test("SAFETY: flag OFF -> free/Pro usage is completely untouched", async () => {
   const kv = fakeKv();
-  await addTokens(kv, KEY, 750000);
+  await addTokens(kv, KEY, 500000);
   await addAiSpend(kv, KEY, DAY, 50, 100000);          // a huge day of AI
   assert.equal(costCapOn({}), false, "gateAndCount therefore never calls checkCostCap at all");
-  assert.equal(inrToMt(await getCredits(kv, KEY)), 750000, "wallet untouched while the flag is off");
+  assert.equal(inrToMt(await getCredits(kv, KEY)), 500000, "wallet untouched while the flag is off");
 });
 
 test("SAFETY: flag ON but no rupee cap set -> still nothing blocks, nothing is debited", async () => {
   const kv = fakeKv();
-  await addTokens(kv, KEY, 750000);
+  await addTokens(kv, KEY, 500000);
   await addAiSpend(kv, KEY, DAY, 50, 100000);
   const cap = await dailyCostCap(ON, kv, "doc@x.in", null);
   assert.equal(cap, 0, "AI_DAILY_COST_CAP_INR unset => 0 => unlimited");
   const c = await checkCostCap(ON, kv, KEY, cap, NOW);
   assert.equal(c.ok, true);
   assert.equal(c.unlimited, true);
-  assert.equal(inrToMt(await getCredits(kv, KEY)), 750000, "no cap means no debit — the flag alone does nothing");
+  assert.equal(inrToMt(await getCredits(kv, KEY)), 500000, "no cap means no debit — the flag alone does nothing");
 });
 
 test("ENABLED end to end: free allowance first, then the wallet, then a clean block", async () => {
   const kv = fakeKv();
   const env = Object.assign({ AI_DAILY_COST_CAP_INR: "5" }, ON);
-  await addTokens(kv, KEY, 750000);                     // the ₹499 Power pack
+  await addTokens(kv, KEY, 500000);                     // the ₹499 Power pack
   const cap = await dailyCostCap(env, kv, "doc@x.in", null);
   assert.equal(cap, 5);
 
@@ -92,13 +92,13 @@ test("ENABLED end to end: free allowance first, then the wallet, then a clean bl
   let c = await checkCostCap(env, kv, KEY, cap, NOW);
   assert.equal(c.ok, true);
   assert.ok(!c.onCredits, "free allowance is spent first");
-  assert.equal(inrToMt(await getCredits(kv, KEY)), 750000, "wallet untouched");
+  assert.equal(inrToMt(await getCredits(kv, KEY)), 500000, "wallet untouched");
 
   await addAiSpend(kv, KEY, DAY, 7, 40000);             // ₹10 total — ₹5 over
   c = await checkCostCap(env, kv, KEY, cap, NOW);
   assert.equal(c.ok, true);
   assert.equal(c.onCredits, true, "AI keeps working on the wallet — no interruption mid-consult");
-  assert.equal(inrToMt(await getCredits(kv, KEY)), 750000 - 10000, "exactly the ₹5 overage = 10,000 MT");
+  assert.equal(inrToMt(await getCredits(kv, KEY)), 500000 - 30000, "exactly the ₹5 overage = 30,000 MT");
 
   await addAiSpend(kv, KEY, DAY, 380, 2000000);         // blow through the whole pack
   c = await checkCostCap(env, kv, KEY, cap, NOW);
@@ -191,24 +191,24 @@ test("resolveCostCapRole caches in KV, avoids repeat Firestore lookups, fails op
 
 test("gateAndCount enforces tier daily free allowances: Free 1k MT, Clinician Pro 50k MT, owner exempt", async () => {
   const kv = fakeKv();
-  const env = Object.assign({ AI_DAILY_COST_CAP_INR: "0.5" }, ON);
+  const env = Object.assign({ AI_DAILY_COST_CAP_INR: "0.1667" }, ON);
   assert.equal(uidFromWho({ id: "fb:uid_123" }), "uid_123");
   assert.equal(uidFromWho({ id: "dev:abc" }), null);
 
   await kv.put(capRoleCacheKey("uid_free"), JSON.stringify({ r: null, exp: NOW + 999999 }));
   await kv.put(capRoleCacheKey("uid_ppro"), JSON.stringify({ r: "physicianpro", exp: NOW + 999999 }));
 
-  await addAiSpend(kv, "em:free@x.in", DAY, 0.50, 1000);
+  await addAiSpend(kv, "em:free@x.in", DAY, 0.17, 1000);
   const freeBlocked = await gateAndCount(env, kv, "maik", "em:free@x.in", "unknown", NOW, "free@x.in", null, false, true, "uid_free");
   assert.equal(freeBlocked.ok, false);
   assert.equal(freeBlocked.reason, "ai-cost-cap");
   assert.equal(freeBlocked.capMt, 1000);
 
-  await addAiSpend(kv, "em:ppro@x.in", DAY, 10, 20000);
+  await addAiSpend(kv, "em:ppro@x.in", DAY, 5, 20000);
   const pproAllowed = await gateAndCount(env, kv, "maik", "em:ppro@x.in", "unknown", NOW, "ppro@x.in", null, false, true, "uid_ppro");
-  assert.equal(pproAllowed.ok, true, "Clinician Pro stays allowed inside 50,000 MT/day (₹25)");
+  assert.equal(pproAllowed.ok, true, "Clinician Pro stays allowed inside 50,000 MT/day (₹8.3333)");
 
-  await addAiSpend(kv, "em:ppro@x.in", DAY, 15, 30000);
+  await addAiSpend(kv, "em:ppro@x.in", DAY, 3.5, 30000);
   const pproBlocked = await gateAndCount(env, kv, "maik", "em:ppro@x.in", "unknown", NOW, "ppro@x.in", null, false, true, "uid_ppro");
   assert.equal(pproBlocked.ok, false);
   assert.equal(pproBlocked.reason, "ai-cost-cap");
