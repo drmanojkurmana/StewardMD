@@ -1750,7 +1750,9 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
   window.MEDAPI = MEDAPI;
-  var MEDDB = { openList: openList, openComposition: openComposition, close: close,
+  // Opens a molecule with its "Available brands" drawer already open (BugCompass "See all brands").
+  function openBrands(name) { dwOpen = true; openComposition(name); }
+  var MEDDB = { openList: openList, openComposition: openComposition, openBrands: openBrands, close: close,
     _clinical: { clinicalKey: clinicalKey, goldFor: goldFor, compClass: compClass, nppaCeilingHTML: nppaCeilingHTML, nppaDrawerHTML: nppaDrawerHTML, sortBrands: sortBrands } };   // test seam (node --test)
   window.MEDDB = MEDDB;
 })();
