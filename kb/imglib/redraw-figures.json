@@ -1,7 +1,7 @@
 {
   "v": 1,
   "origin": "StewardMD original",
-  "total": 2140,
+  "total": 2145,
   "items": [
     {
       "id": "rdf-anae-0022-p115",
@@ -67552,6 +67552,140 @@
         "book": "anaesthesia",
         "page": 3245
       }
+    },
+    {
+      "id": "rdf-proc-intraosseous_cannulation_proximal_tibia_3d",
+      "src": "/api/prep/bank/figs-redraw/procedures/intraosseous_cannulation_proximal_tibia_3d.webp",
+      "title": "Intraosseous cannulation of the proximal tibia",
+      "caption": "Intraosseous access is placed on the flat anteromedial surface of the proximal tibia, 1 to 2 cm below and medial to the tibial tuberosity, with the needle advanced perpendicular to bone until a loss of resistance shows entry into the marrow cavity. It gives rapid vascular access in arrest or shock when a vein cannot be found.",
+      "alt": "Animated 3D view of a needle being inserted into the anteromedial proximal tibia below the tibial tuberosity and into the marrow cavity.",
+      "tags": [
+        "intraosseous access",
+        "proximal tibia",
+        "vascular access",
+        "cardiac arrest",
+        "shock",
+        "resuscitation",
+        "tibial tuberosity",
+        "emergency procedure"
+      ],
+      "system": "Anaesthesia",
+      "kind": "procedure",
+      "w": 800,
+      "h": 450,
+      "ar": 1.7778,
+      "origin": "StewardMD original",
+      "exam": [
+        "final-mbbs",
+        "neet-pg"
+      ]
+    },
+    {
+      "id": "rdf-proc-scalpel_bougie_cricothyroidotomy_3d",
+      "src": "/api/prep/bank/figs-redraw/procedures/scalpel_bougie_cricothyroidotomy_3d.webp",
+      "title": "Scalpel-bougie cricothyroidotomy",
+      "caption": "In a cannot-intubate, cannot-oxygenate emergency, the cricothyroid membrane is identified, incised with a scalpel, the blade turned, a bougie passed into the trachea and a cuffed 6.0 tube railroaded over it. It is the final step of the difficult airway algorithm.",
+      "alt": "Animated 3D view of the neck showing the cricothyroid membrane incised with a scalpel, a bougie passed into the trachea and a tube railroaded over it.",
+      "tags": [
+        "cricothyroidotomy",
+        "front of neck access",
+        "difficult airway",
+        "cannot intubate cannot oxygenate",
+        "cricothyroid membrane",
+        "bougie",
+        "airway management",
+        "emergency airway"
+      ],
+      "system": "Anaesthesia",
+      "kind": "procedure",
+      "w": 800,
+      "h": 450,
+      "ar": 1.7778,
+      "origin": "StewardMD original",
+      "exam": [
+        "final-mbbs",
+        "neet-pg"
+      ]
+    },
+    {
+      "id": "rdf-proc-seldinger_cannulation_3d",
+      "src": "/api/prep/bank/figs-redraw/procedures/seldinger_cannulation_3d.webp",
+      "title": "Seldinger technique for vascular cannulation",
+      "caption": "The Seldinger technique places a catheter over a guidewire: the vessel is punctured with a needle, a guidewire is passed through it, the needle is removed, the tract is dilated, and the catheter is advanced over the wire before the wire is withdrawn. Never let go of the wire.",
+      "alt": "Animated 3D sequence of needle puncture of a vessel, guidewire insertion, needle removal, dilation and catheter advanced over the wire.",
+      "tags": [
+        "seldinger technique",
+        "central venous catheter",
+        "guidewire",
+        "vascular access",
+        "arterial line",
+        "cannulation",
+        "critical care procedure",
+        "central line"
+      ],
+      "system": "Emergency and Critical Care",
+      "kind": "procedure",
+      "w": 800,
+      "h": 450,
+      "ar": 1.7778,
+      "origin": "StewardMD original",
+      "exam": [
+        "final-mbbs",
+        "neet-pg"
+      ]
+    },
+    {
+      "id": "rdf-proc-passive_leg_raising_test_3d",
+      "src": "/api/prep/bank/figs-redraw/procedures/passive_leg_raising_test_3d.webp",
+      "title": "Passive leg raising test for fluid responsiveness",
+      "caption": "Moving the patient from a 45 degree semi-recumbent position to legs raised at 45 degrees with the trunk flat returns about 300 mL of venous blood to the heart. A rise in cardiac output or stroke volume of 10 percent or more within about a minute predicts fluid responsiveness without giving any fluid.",
+      "alt": "Animated 3D view of a patient moved from semi-recumbent to supine with both legs raised at 45 degrees.",
+      "tags": [
+        "passive leg raising",
+        "fluid responsiveness",
+        "preload",
+        "cardiac output",
+        "stroke volume",
+        "shock",
+        "haemodynamic monitoring",
+        "fluid resuscitation"
+      ],
+      "system": "Emergency and Critical Care",
+      "kind": "procedure",
+      "w": 800,
+      "h": 450,
+      "ar": 1.7778,
+      "origin": "StewardMD original",
+      "exam": [
+        "final-mbbs",
+        "neet-pg"
+      ]
+    },
+    {
+      "id": "rdf-proc-thermodilution_cardiac_output_3d",
+      "src": "/api/prep/bank/figs-redraw/procedures/thermodilution_cardiac_output_3d.webp",
+      "title": "Thermodilution measurement of cardiac output",
+      "caption": "A known volume of cold injectate is given through the proximal port of a pulmonary artery catheter and a thermistor near the tip records the temperature change in the pulmonary artery. Cardiac output is inversely proportional to the area under the temperature curve (Stewart-Hamilton principle).",
+      "alt": "Animated 3D view of cold injectate entering the right heart through a pulmonary artery catheter with a thermistor recording the temperature curve.",
+      "tags": [
+        "thermodilution",
+        "cardiac output",
+        "pulmonary artery catheter",
+        "swan-ganz catheter",
+        "stewart-hamilton",
+        "haemodynamic monitoring",
+        "critical care",
+        "right heart"
+      ],
+      "system": "Emergency and Critical Care",
+      "kind": "procedure",
+      "w": 800,
+      "h": 450,
+      "ar": 1.7778,
+      "origin": "StewardMD original",
+      "exam": [
+        "neet-pg"
+      ]
     }
   ]
 }

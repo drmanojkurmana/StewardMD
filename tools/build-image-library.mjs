@@ -431,7 +431,7 @@ export function buildAll(root = ROOT) {
   /* 9. Redrawn textbook figures (kb/imglib/redraw-figures.json): phone-sized WebPs on R2 (/api/prep/bank/figs-redraw/).
    *    Appended after Commons so every existing item keeps its exact index in <slug>.json (placement shards).
    *    Internal provenance (book/page) is NEVER emitted into kb/dist/imglib/. */
-  const REDRAW_KINDS = { diagram: "Diagram", chart: "Chart", table: "Table", flowchart: "Flowchart", anatomy: "Anatomy", other: "Illustration" };
+  const REDRAW_KINDS = { diagram: "Diagram", chart: "Chart", table: "Table", flowchart: "Flowchart", anatomy: "Anatomy", procedure: "Procedure", other: "Illustration" };
   const rf = readJSON(path.join(root, "kb/imglib/redraw-figures.json"));
   for (const m of (rf && rf.items) || []) {
     const src = clean(m && m.src);
