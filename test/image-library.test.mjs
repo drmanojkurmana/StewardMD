@@ -416,7 +416,7 @@ test("builder: redrawn figures join the bank cleanly with no internal provenance
   }
 });
 
-test("client pure: smd_redraw_figs defaults OFF, respects ?redrawfigs= and localStorage, and searches tags", () => {
+test("client pure: smd_redraw_figs defaults ON, respects ?redrawfigs= and localStorage, and searches tags", () => {
   const vm = require("node:vm");
   const code = fs.readFileSync(new URL("../image-library.js", import.meta.url), "utf8");
   const runFlag = (search, stored) => {
@@ -431,8 +431,8 @@ test("client pure: smd_redraw_figs defaults OFF, respects ?redrawfigs= and local
     vm.runInNewContext(code, ctx);
     return ctx.module.exports.redrawFigsOn();
   };
-  assert.equal(runFlag("", null), false, "default OFF");
-  assert.equal(runFlag("", "0"), false);
+  assert.equal(runFlag("", null), true, "default ON");
+  assert.equal(runFlag("", "0"), false, "localStorage 0 disables");
   assert.equal(runFlag("", "1"), true, "localStorage 1 enables");
   assert.equal(runFlag("?redrawfigs=1", null), true, "?redrawfigs=1 enables");
   assert.equal(runFlag("?redrawfigs=0", "1"), false, "query param overrides localStorage");

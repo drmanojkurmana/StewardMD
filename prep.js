@@ -2903,7 +2903,7 @@
       var q = (G.location && G.location.search ? String(G.location.search) : "").match(/[?&]redrawfigs=([^&]+)/);
       if (q && q[1] != null) return q[1] === "1" || q[1] === "on" || q[1] === "true";
       if (G.SMD_FLAGS && typeof G.SMD_FLAGS.isOn === "function") return !!G.SMD_FLAGS.isOn("smd_redraw_figs");
-      return !!(G.localStorage && G.localStorage.getItem("smd_redraw_figs") === "1");
+      return !!(G.localStorage && G.localStorage.getItem("smd_redraw_figs") !== "0");
     } catch (e) { return false; }
   }
   function loadRedrawLinks() {
