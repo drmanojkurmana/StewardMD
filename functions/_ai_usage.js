@@ -36,7 +36,7 @@ export const AI_MODULES = {
   prep_qgen:   { id: "prep_qgen",   label: "PrepNucleus MaiK modules", group: "PrepNucleus", daily: 60, provider: "anthropic" }, // "Create a module with MaiK" (Claude). Unit = requests (one round = generate + verify). The real student limits are in _prep-qgen.js (modules a day, questions a module, daily USD breaker); this is the per-user backstop. env AI_LIMIT_PREP_QGEN / admin KV override.
   prep_tutor:  { id: "prep_tutor",  label: "PrepNucleus Ask MaiK", group: "PrepNucleus", daily: 0, provider: "vertex" }, // Ask MaiK online. daily 0 = unlimited ON PURPOSE: the owner meters it by the student's MaiK Token balance (gateAndCount + AI_COST_CAP_ON), not a count cap.
 };
-import { costCapOn, dailyCostCap, checkCostCap } from "./_credits.js";
+import { costCapOn, dailyCostCap, checkCostCap, resolveCostCapRole } from "./_credits.js";
 import { cfgFlag, warmBillingCfg } from "./_billingcfg.js";
 import { bump, readDay, mergeCounters, AIU_GROUPS, istDay, istNextMidnightMs, readSpend, spendKey, readMediumSpeed } from "./_counters.js";   // atomic D1 rollups (T53)
 export function isAiModule(m) { return Object.prototype.hasOwnProperty.call(AI_MODULES, m); }
@@ -610,7 +610,7 @@ export async function poolKeyFor(store, doctorId) {
 /* deferRecord (optional, T36): check the cap now but DON'T count yet. The result carries commit(), which
  * the caller runs only once an answer was actually generated, so a cache hit or a failed generation
  * never uses up one of the doctor's daily questions. The cap check itself is unchanged. */
-export async function gateAndCount(env, store, moduleId, doctorId, subscription, now, email, waitUntil, ownerExempt, deferRecord) {
+export async function gateAndCount(env, store, moduleId, doctorId, subscription, now, email, waitUntil, ownerExempt, deferRecord, uid) {
   const _t = { t0: Date.now() };
   const [, pooled] = await Promise.all([
     warmBillingCfg(store).catch(function () {}),           // live enforce/cost-cap flags (cached 30s)
@@ -624,7 +624,8 @@ export async function gateAndCount(env, store, moduleId, doctorId, subscription,
   if (!q.ok && !ownerExempt) return q;                     // at the per-module daily cap → block
   // Per-user daily AI-COST cap (rupees), then prepaid credits. Inert unless AI_COST_CAP_ON=1.
   if (costCapOn(env) && !ownerExempt) {
-    const cap = await dailyCostCap(env, store, email, null);   // role-based cap wired in Phase 4
+    const capRole = uid ? await resolveCostCapRole(env, store, uid, now) : null;
+    const cap = await dailyCostCap(env, store, email, capRole);
     const cc = await checkCostCap(env, store, doctorId, cap, now);
     if (!cc.ok) return cc;                                 // { ok:false, reason:"ai-cost-cap", resetAt, ... }
   }

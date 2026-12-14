@@ -230,8 +230,8 @@ test("estimateAutoCost calibrates a 341-page thesis to a range that contains the
   };
   const est = TA.estimateAutoCost([{ n: 1, text: "x".repeat(total) }], mapping, { wordLimit: 3500, abstractLimit: 250 });
   assert.ok(est.aiCalls >= 10, "a 341-page thesis is many AI calls");
-  assert.ok(est.minMaikTokens <= 5860 && est.maxMaikTokens >= 5860,
-    "the quote contains the live 5,860 MT charge, not 2,040 MT: " + est.minMaikTokens + " to " + est.maxMaikTokens);
+  assert.ok(est.minMaikTokens <= 17580 && est.maxMaikTokens >= 17580,
+    "the quote contains the live ~₹2.93 run (17,580 MT at 6x): " + est.minMaikTokens + " to " + est.maxMaikTokens);
   assert.ok(est.maxCostInr < 20, "upper bound stays a sane multiple of the real charge");
 });
 

@@ -40,7 +40,7 @@
  * 503 not-configured | busy, 504 ai-timeout. The key and the provider's error text never appear in a reply or a log. */
 import { checkQuota, usageKv, kvGetFirst, identify, usageKeyFor, meterEmail, addDailyCostInr } from "../../_usage.js";
 import { gateAndCount, buildUsageRecord, recordAiUsage, poolKeyFor } from "../../_ai_usage.js";
-import { getCredits, inrToMt, costCapOn } from "../../_credits.js";
+import { getCredits, inrToMt, costCapOn, uidFromWho } from "../../_credits.js";
 import { bump, istDay } from "../../_counters.js";
 import { ownerOK } from "../../_adminauth.js";
 import { verifiedClaimsFor, verifiedEmailOf } from "../../_fbauth.js";
@@ -196,7 +196,7 @@ export async function handlePrepQgen(ctx) {
 
   let commit = null;
   try {
-    const mq = await gateAndCount(env, store, "prep_qgen", usageKeyFor(who), "unknown", now, meterEmail(who), ctx.waitUntil, owner, true);
+    const mq = await gateAndCount(env, store, "prep_qgen", usageKeyFor(who), "unknown", now, meterEmail(who), ctx.waitUntil, owner, true, uidFromWho(who));
     if (mq && !mq.ok) {
       if (mq.reason === "ai-cost-cap") return quota("ai-cost-cap", "You have used today's free MaiK Tokens. Add MaiK Tokens to keep creating modules.", { resetAt: mq.resetAt, creditsMt: mq.creditsMt, usedMt: mq.usedMt, capMt: mq.capMt });
       return quota(mq.reason || "module-daily", "MaiK modules are at their limit for today.");

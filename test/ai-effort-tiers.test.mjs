@@ -92,9 +92,9 @@ test("MODEL_RATES: Luna ($0.10/$0.50), cheapest non-retired Gemini = 3.1-flash-l
   assert.equal(rateConfirmed({}, "gemini-3-flash-preview"), true);
   assert.equal(tierModel({ MAIK_HIGH_MODEL: "gemini-3-flash-preview" }, "high", after25Retire), "gemini-3-flash-preview");
 
-  // Rupee cap limits untouched
-  assert.equal(ROLE_COST_CAP_DEFAULT.AI_COST_CAP_STUDENT, "5");
-  assert.equal(ROLE_COST_CAP_DEFAULT.AI_COST_CAP_PHYSICIAN_PRO, "25");
+  // Rupee cap limits scaled for 6x MaiK Token markup (10k / 50k MT/day)
+  assert.equal(ROLE_COST_CAP_DEFAULT.AI_COST_CAP_STUDENT, "1.6667");
+  assert.equal(ROLE_COST_CAP_DEFAULT.AI_COST_CAP_PHYSICIAN_PRO, "8.3333");
 });
 
 test("depthToEffort maps brief / normal / detailed cleanly", () => {
