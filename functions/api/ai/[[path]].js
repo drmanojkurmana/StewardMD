@@ -130,7 +130,7 @@ function withCors(request, resp) {
 import { checkQuota, proDailyTokensView, allowanceView, recordUsage, adminReport, estTokens, identify, usageKv, sha256hex, usageKeyFor, meterEmail, deviceCheck } from "../../_usage.js";
 import { gateAndCount, checkModuleQuota, doctorUsageSummary, globalUsageReport, getModelOverride, setModelOverride, ALLOWED_MODELS, MODEL_RATES, MODEL_HARD_DEFAULT, ACCURATE_MODEL, MODEL_RETIRES, envModel, overrideModel, allowedModels, limitOverrides, setLimitOverride, resolveLimit, moduleDailyLimit, aiModuleList, getEmergency, setEmergency, getBudget, setBudget, getProDailyTokens, setProDailyTokens, proDailyTokensDefault, getUserProTokens, setUserProTokens, auditRecord, getAudit, CHEAP_MODEL, EMERGENCY_MODES, getAbuseThreshold, setAbuseThreshold, usersReport, getUserLimit, setUserLimit, scribeCaps, checkScribeTime, addScribeTime, scribeChargeSec, isScribeKind, isScribeDailyKind, poolKeyFor, capsEnforced, resolveModel, modelRate, rateConfirmed, estCostInr as aiEstCostInr, cheapestGeminiModel } from "../../_ai_usage.js";
 import { listRecentSignups, userDetail } from "../../_admin_users.js";
-import { getCredits, dailyCostCap, costCapOn, inrToMt, MT_PER_INR, tokenPackList } from "../../_credits.js";
+import { getCredits, dailyCostCap, costCapOn, inrToMt, MT_PER_INR, tokenPackList, resolveCostCapRole, uidFromWho } from "../../_credits.js";
 import { warmBillingCfg } from "../../_billingcfg.js";
 import { istDay, recordMediumSpeed } from "../../_counters.js";
 import { proFromRequest } from "../../_entitlement.js";
@@ -1688,7 +1688,8 @@ export async function onRequest(context) {
     out.allowance = await allowanceView(env, request, who, store);   // MaiK Tokens: today left, this week, this month (the screen)
     try {
       out.balanceMt = inrToMt(await getCredits(store, key));
-      out.dailyFreeMt = inrToMt(await dailyCostCap(env, store, meterEmail(who), null));
+      const capRole = await resolveCostCapRole(env, store, uidFromWho(who), Date.now());
+      out.dailyFreeMt = inrToMt(await dailyCostCap(env, store, meterEmail(who), capRole));
     } catch (e) { out.balanceMt = 0; out.dailyFreeMt = 0; }
     // Rate card: what one unit of AI costs, priced off the SAME cost model that debits the wallet
     // (_ai_usage.estCostInr), so the published rate can never drift from what is actually charged.
@@ -1870,7 +1871,7 @@ export async function onRequest(context) {
     if (_capped) {
       try {
         const _who = await _whoP;
-        const _mq = await gateAndCount(env, _acStore, _mod, usageKeyFor(_who), _who.guest ? "guest" : "unknown", Date.now(), meterEmail(_who), context.waitUntil.bind(context), await _ownerP, seg === "explain");
+        const _mq = await gateAndCount(env, _acStore, _mod, usageKeyFor(_who), _who.guest ? "guest" : "unknown", Date.now(), meterEmail(_who), context.waitUntil.bind(context), await _ownerP, seg === "explain", uidFromWho(_who));
         if (_mq && typeof _mq.commit === "function") _moduleCommit = _mq.commit;
         try { _hm.gateMs = _mq && _mq._ms; } catch (e) {}
         // Mirror the existing quota response shape so the client's quota handling surfaces it unchanged.
@@ -2629,7 +2630,7 @@ export async function onRequest(context) {
         let usedNow = 0, capNow = 2;
         if (store) {
           const who = await identify(request, env);
-          const mq = await gateAndCount(env, store, "research", usageKeyFor(who), who.guest ? "guest" : "unknown", Date.now(), meterEmail(who));
+          const mq = await gateAndCount(env, store, "research", usageKeyFor(who), who.guest ? "guest" : "unknown", Date.now(), meterEmail(who), undefined, undefined, undefined, uidFromWho(who));
           if (!mq.ok) {
             // Over-cap denial must NOT burn a general MaiK slot (no AI work done, and recordUsage's
             // general counter would decrement the shared 60/day allowance). gateAndCount already

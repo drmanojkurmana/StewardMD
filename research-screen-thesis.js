@@ -5078,7 +5078,7 @@
 
   function recalcAutoTotals(a) {
     var ta = TA();
-    var perInr = (ta && ta.MT_PER_INR) || 2000;
+    var perInr = (ta && ta.MT_PER_INR) || 6000;
     var calls = 0, inr = 0;
     for (var k in a.steps) {
       if (!Object.prototype.hasOwnProperty.call(a.steps, k)) continue;
@@ -5457,7 +5457,7 @@
       var prevInr = Number((a.steps[stepId] && a.steps[stepId].costInr) || 0);
       var newCalls = prevCalls + Number(extraCalls || 0);
       var newInr = prevInr + Number(extraInr || 0);
-      var perInr = (ta && ta.MT_PER_INR) || 2000;
+      var perInr = (ta && ta.MT_PER_INR) || 6000;
       a.steps[stepId] = {
         status: "done",
         detail: detail || "Done",
@@ -5557,7 +5557,7 @@
             durationMs: Date.now() - t0,
             aiCalls: prevCallsS,
             costInr: Math.round(prevInrS * 10000) / 10000,
-            maikTokens: Math.round(prevInrS * ((ta && ta.MT_PER_INR) || 2000))
+            maikTokens: Math.round(prevInrS * ((ta && ta.MT_PER_INR) || 6000))
           };
           a.status = "stopped";
           saveAutoState(a);
@@ -5588,7 +5588,7 @@
             durationMs: Date.now() - t0,
             aiCalls: prevCallsP,
             costInr: Math.round(prevInrP * 10000) / 10000,
-            maikTokens: Math.round(prevInrP * ((ta && ta.MT_PER_INR) || 2000))
+            maikTokens: Math.round(prevInrP * ((ta && ta.MT_PER_INR) || 6000))
           };
           a.status = "error";
           a.lastError = "Some sections failed: " + res.draft._missingSections.join(", ") + ". Failed calls were not charged.";
@@ -5599,7 +5599,7 @@
         return finishStep(((ts.draft && ts.draft.words) || 0) + " words across " + ((ts.draft && ts.draft.aiDraftedIds && ts.draft.aiDraftedIds.length) || 0) + " sections", runCalls, runInr);
       }).catch(function (err) {
         if (err && err.quoteExceeded) {
-          var perInrQ = (ta && ta.MT_PER_INR) || 2000;
+          var perInrQ = (ta && ta.MT_PER_INR) || 6000;
           var capQ = Number(err.capInr) || capInr || 0;
           var nextQ = Math.max(capQ * 1.6, (Number(err.spentInr) || 0) + (Number(err.nextCallInr) || 0) * 6, capQ + 1);
           a.quoteCapInr = Math.round(nextQ * 10000) / 10000;

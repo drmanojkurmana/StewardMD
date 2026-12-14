@@ -56,7 +56,7 @@ import { checkQuota, usageKv, kvGetFirst, identify, usageKeyFor, meterEmail, add
 import { gateAndCount, buildUsageRecord, recordAiUsage, estCostInr, envModel, MODEL_HARD_DEFAULT, poolKeyFor } from "../../_ai_usage.js";
 import { bump, istDay, istNextMidnightMs } from "../../_counters.js";
 import { ownerOK } from "../../_adminauth.js";
-import { getCredits, inrToMt, costCapOn } from "../../_credits.js";
+import { getCredits, inrToMt, costCapOn, uidFromWho } from "../../_credits.js";
 import {
   PREP_OPS, PREP_LIMITS, getProfile, cleanText, prepScrub, parseModelJson,
   buildFactsPrompt, buildMcqPrompt, buildSolvePrompt, buildReviewPrompt, buildImageMcqPrompt, sanitizeImageMcq, gateImgSupport, imageStemOk, imageStemReads, IMG_FIGURES, runCodeGates, sha12,
@@ -351,7 +351,7 @@ export async function handlePrepGenerate(ctx) {
   let commit = null;
   try {
     const owner = await Promise.resolve(ownerOK(request, env)).catch(() => false);
-    const mq = await gateAndCount(env, store, "prep", usageKeyFor(who), "unknown", now, meterEmail(who), ctx.waitUntil, owner, true);
+    const mq = await gateAndCount(env, store, "prep", usageKeyFor(who), "unknown", now, meterEmail(who), ctx.waitUntil, owner, true, uidFromWho(who));
     if (mq && !mq.ok && mq.reason === "ai-cost-cap") return quota("ai-cost-cap", Math.max(1, Math.ceil(((Number(mq.resetAt) || istNextMidnightMs(now)) - now) / 1000)), { usedMt: mq.usedMt, capMt: mq.capMt, creditsMt: mq.creditsMt });
     if (mq && !mq.ok) return quota("daily-calls", Math.ceil((istNextMidnightMs(now) - now) / 1000), { limit: mq.limit, used: mq.used });
     if (mq && typeof mq.commit === "function") commit = mq.commit;

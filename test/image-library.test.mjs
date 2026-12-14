@@ -376,3 +376,79 @@ test("client blockKey: FNV-1a over lowercase letters and digits, the key rule to
   assert.deepEqual(Object.keys(PURE.PLACE_PROFILES).sort(), ["cx", "kb", "les", "sgx"]);
 });
 
+import { listFiles as listRedrawFiles, putArgs as redrawPutArgs, BUCKET as REDRAW_BUCKET, PREFIX as REDRAW_PREFIX } from "../tools/upload-redraw-figures.mjs";
+
+test("builder: redrawn figures join the bank cleanly with no internal provenance leaked", () => {
+  const src = JSON.parse(fs.readFileSync(new URL("../kb/imglib/redraw-figures.json", import.meta.url), "utf8"));
+  assert.equal(src.items.length, 1557);
+  for (const m of src.items) {
+    assert.match(m.id, /^rdf-[a-z0-9_-]+$/);
+    assert.match(m.src, /^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]+\/[a-z0-9_-]+\.webp$/);
+    assert.ok(m.w > 0 && m.h > 0 && Math.max(m.w, m.h) <= 1600, m.id);
+    assert.equal(m.origin, "StewardMD redrawn figure");
+    assert.ok(m.provenance && m.provenance.book && m.provenance.page != null, "internal provenance kept in source file");
+  }
+  const d = data();
+  const rf = Object.values(d.bySystem).flat().filter((e) => e.f === "Redrawn figures");
+  assert.equal(rf.length, 1557);
+  for (const e of rf) {
+    assert.match(e.s, /^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]+\/[a-z0-9_-]+\.webp$/);
+    assert.equal(e.o, "stewardmd");
+    assert.equal(e.cr, "StewardMD");
+    assert.equal(e.li, "StewardMD redrawn figure");
+    assert.equal(e.lk, "redraw");
+    assert.equal(e.rf, 1);
+    assert.equal(e.provenance, undefined, "provenance must never reach built dist");
+    assert.equal(e.book, undefined);
+    assert.equal(e.page, undefined);
+  }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "imglib-rf-"));
+  const sizes = writeIndex(dir, d);
+  const ix = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
+  assert.equal(ix.baseTotal + 1557, ix.total);
+  for (const s of ix.systems) {
+    assert.equal((s.baseCount || 0) + (s.redrawCount || 0), s.count);
+    const baseItems = JSON.parse(fs.readFileSync(path.join(dir, s.slug + ".json"), "utf8")).items;
+    assert.ok(baseItems.every((e) => !e.rf), "base file holds zero redrawn figures");
+    if (s.redrawCount) {
+      assert.ok(sizes[s.slug + "-redraw"] > 0 && sizes[s.slug + "-redraw"] < 700 * 1024);
+    }
+  }
+});
+
+test("client pure: smd_redraw_figs defaults OFF, respects ?redrawfigs= and localStorage, and searches tags", () => {
+  const vm = require("node:vm");
+  const code = fs.readFileSync(new URL("../image-library.js", import.meta.url), "utf8");
+  const runFlag = (search, stored) => {
+    const ctx = {
+      window: {
+        location: { search },
+        localStorage: { getItem: (k) => (k === "smd_redraw_figs" ? stored : null) },
+      },
+      module: { exports: {} },
+    };
+    ctx.window.window = ctx.window;
+    vm.runInNewContext(code, ctx);
+    return ctx.module.exports.redrawFigsOn();
+  };
+  assert.equal(runFlag("", null), false, "default OFF");
+  assert.equal(runFlag("", "0"), false);
+  assert.equal(runFlag("", "1"), true, "localStorage 1 enables");
+  assert.equal(runFlag("?redrawfigs=1", null), true, "?redrawfigs=1 enables");
+  assert.equal(runFlag("?redrawfigs=0", "1"), false, "query param overrides localStorage");
+  assert.equal(PURE.filterItems([{ t: "PDSA", c: "Quality cycle", tg: ["audit", "pdsa cycle"] }], { q: "audit" }).length, 1);
+});
+
+test("upload-redraw-figures: lists webp files under prep-bank/figs-redraw/ and rejects invalid names", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rf-up-"));
+  fs.mkdirSync(path.join(tmp, "anaesthesia"));
+  fs.writeFileSync(path.join(tmp, "anaesthesia", "anae-0022-p115.webp"), "RIFF");
+  const files = listRedrawFiles(tmp);
+  assert.equal(files.length, 1);
+  assert.equal(files[0].key, REDRAW_PREFIX + "anaesthesia/anae-0022-p115.webp");
+  assert.deepEqual(redrawPutArgs(files[0]).slice(0, 4), ["wrangler", "r2", "object", "put"]);
+  assert.equal(redrawPutArgs(files[0])[4], `${REDRAW_BUCKET}/${REDRAW_PREFIX}anaesthesia/anae-0022-p115.webp`);
+  fs.writeFileSync(path.join(tmp, "anaesthesia", "BAD.webp"), "RIFF");
+  assert.throws(() => listRedrawFiles(tmp), /refuse/);
+});
+

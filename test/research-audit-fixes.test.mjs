@@ -134,7 +134,7 @@ test("research-tutorial covers all 9 study designs, defaults ON, and celebrates 
   assert.match(shell, /#researchMD \.rmd-shell-center\s*\{/);
   assert.match(shell, /header-paste-link/);
   assert.match(shell, /open-read-study/);
-  assert.match(shell, /data-rmd="open-read-study"[^>]*>RStudy</);
+  assert.match(shell, /data-rmd="open-read-study"[^>]*>Read paper</);
   assert.doesNotMatch(read("research-screen-studies.js"), /rmdStudiesPasteWrap/);
   assert.match(shell, /rmdTutWrap/);
   assert.match(shell, /submission-tracker/);

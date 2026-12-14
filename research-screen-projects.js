@@ -254,7 +254,7 @@
     h.push('      <h3 style="margin:0 0 4px;">Not sure what to study?</h3>');
     h.push('      <p class="rmd-muted" style="margin:0;">Find a thesis topic. We check real published papers, sample size and the time you have.</p>');
     h.push('    </div>');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="find-topic">Find a thesis topic</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="find-topic">Find a thesis topic</button>');
     h.push('  </div>');
     h.push('  <div id="rmdTopicEntryErr"></div>');
 

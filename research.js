@@ -1838,7 +1838,7 @@
       "#researchMD .rmd-head-read-bar .rmd-head-read-input { flex: 1 1 0; width: auto; min-width: 0; height: 36px; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); font: 400 13px var(--rmd-f); color: var(--rmd-ink); box-sizing: border-box; }",
       "#researchMD .rmd-head-read-bar .rmd-head-read-btn { min-height: 36px; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; flex: 0 0 auto; }",
       "#researchMD .rmd-shell-right { display: flex; align-items: center; gap: 8px; justify-content: flex-end; flex: 0 0 auto; }",
-      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { display: none; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; flex: 0 0 auto; }",
+      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { display: none; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; flex: 0 0 auto; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); box-shadow: none; }",
       "@media (max-width: 767px) {",
       "  #researchMD .rmd-shell-top { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding-left: 10px; padding-right: 10px; }",
       "  #researchMD .rmd-shell-brand { gap: 6px; }",
@@ -1846,7 +1846,7 @@
       "  #researchMD .rmd-sync-pill { padding: 4px 10px; font-size: 11px; min-height: 48px; min-width: 48px; }",
       "  #researchMD .rmd-shell-close { width: 44px; height: 44px; }",
       "  #researchMD .rmd-shell-center { display: none; }",
-      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; min-height: 44px; padding: 0 11px; font-size: 12px; }",
+      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; min-height: 44px; padding: 0 12px; font-size: 12px; }",
       "}",
       "#researchMD .rmd-sync-pill {",
       "  font: 500 12px/1.3 var(--rmd-f); border-radius: 999px; padding: 6px 12px;",
@@ -2015,8 +2015,8 @@
       "#researchMD .rmd-studies-welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }",
       "#researchMD .rmd-studies-welcome-actions .rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }",
-      "#researchMD .rmd-chip { border: 0; background: var(--rmd-fill); color: var(--rmd-mut); font: 500 12.5px var(--rmd-f); border-radius: 999px; padding: 4px 10px; cursor: pointer; }",
-      "#researchMD .rmd-chip.rmd-chip-active { background: var(--rmd-acc-grad); color: #fff; font-weight: 600; }",
+      "#researchMD .rmd-chip { border: 1px solid transparent; background: var(--rmd-fill); color: var(--rmd-mut); font: 500 12.5px var(--rmd-f); border-radius: 999px; padding: 4px 10px; cursor: pointer; min-height: 36px; }",
+      "#researchMD .rmd-chip.rmd-chip-active { background: var(--rmd-acc-soft); color: var(--rmd-acc); border-color: rgba(27, 65, 191, 0.35); font-weight: 600; }",
       "#researchMD .rmd-studies-list { display: flex; flex-direction: column; min-width: 0; }",
       "#researchMD .rmd-study-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--rmd-line); cursor: pointer; transition: background 0.1s ease; min-width: 0; max-width: 100%; }",
       "#researchMD .rmd-study-row:hover { background: var(--rmd-acc-soft); }",
@@ -2149,10 +2149,15 @@
       "#researchMD .rmd-conflict-ver { font-size: 12px; color: var(--rmd-mut); }",
       "/* Responsive Breakpoints: Tablet (>= 768px) vs Phone (< 768px) */",
       "@media (max-width: 767px) {",
+      "  #researchMD .rmd-shell-tabs { padding: 2px 10px 6px; }",
+      "  #researchMD #rmdHelpWrap { padding: 0 10px; }",
       "  #researchMD .rmd-studies-screen { flex: 0 0 auto; height: auto; min-height: 0; overflow: visible; }",
+      "  #researchMD .rmd-studies-topbar { padding: 8px 12px; gap: 8px; }",
+      "  #researchMD .rmd-studies-topbar [data-rmd='to-projects'] { display: none; }",
+      "  #researchMD .rmd-pane-header { padding: 8px 12px; }",
+      "  #researchMD .rmd-study-row { flex-wrap: wrap; padding: 10px 12px; }",
       "  #researchMD .rmd-topbar-actions { width: 100%; }",
       "  #researchMD .rmd-topbar-actions .rmd-btn { flex: 1 1 auto; min-height: 44px; min-width: 0; max-width: 100%; }",
-      "  #researchMD .rmd-study-row { flex-wrap: wrap; }",
       "  #researchMD .rmd-split-layout { flex-direction: column; flex: none; min-height: auto; overflow: visible; min-width: 0; width: 100%; }",
       "  #researchMD .rmd-pane-left { flex: none; border-right: 0; min-width: 0; width: 100%; overflow-y: visible; }",
       "  #researchMD .rmd-pane-right { flex: none; padding: 14px; min-width: 0; width: 100%; overflow-y: visible; }",
@@ -2191,6 +2196,9 @@
       "#researchMD .rmd-p2-screen { padding: 16px 16px 48px; display: flex; flex-direction: column; gap: 16px; max-width: 1080px; margin: 0 auto; width: 100%; }",
       "#researchMD .rmd-p2-cols { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }",
       "#researchMD .rmd-banner { border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; align-items: flex-start; }",
+      "#researchMD .rmd-banner.rmd-banner-compact { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 6px 10px; margin: 4px 0 2px; font-size: 12.5px; }",
+      "#researchMD .rmd-banner.rmd-banner-compact > span { flex: 1 1 180px; min-width: 0; line-height: 1.3; }",
+      "#researchMD .rmd-banner.rmd-banner-compact .rmd-btn { background: var(--rmd-panel); color: var(--rmd-acc); border: 1px solid rgba(27, 65, 191, 0.25); flex: 0 0 auto; }",
       "#researchMD .rmd-banner-error { background: var(--rmd-bad-soft); border: 1px solid var(--rmd-bad); color: var(--rmd-bad); }",
       "#researchMD .rmd-banner-warn { background: var(--rmd-warn-soft); border: 1px solid var(--rmd-warn); color: var(--rmd-warn); }",
       "#researchMD .rmd-banner-info { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-acc); color: var(--rmd-acc); }",
@@ -2363,7 +2371,7 @@
       "#researchMD .rmd-step-text { flex: 1 1 180px; min-width: 0; line-height: 1.35; }",
       "#researchMD .rmd-step-text strong { color: var(--rmd-acc); font-weight: 700; }",
       "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }",
-      "#researchMD .rmd-step-next { border: 0; background: var(--rmd-acc-grad); color: #fff; border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; }",
+      "#researchMD .rmd-step-next { border: 1px solid rgba(27, 65, 191, 0.28); background: var(--rmd-panel); color: var(--rmd-acc); border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; }",
       "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12.5px var(--rmd-f); cursor: pointer; padding: 6px 6px; min-height: 44px; text-decoration: underline; touch-action: manipulation; }",
       "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
       "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",
@@ -2385,6 +2393,7 @@
       "#researchMD .rmd-more-search { padding: 0 14px 6px; display: flex; align-items: center; gap: 8px; }",
       "#researchMD .rmd-more-search-input { width: 100%; max-width: 420px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 400 13.5px var(--rmd-f); box-sizing: border-box; }",
       "#researchMD .rmd-proj-progress { padding: 0 14px 8px; display: flex; flex-direction: column; gap: 5px; }",
+      "#researchMD .rmd-proj-progress.rmd-proj-progress-slim { padding: 0 14px 4px; gap: 0; }",
       "#researchMD .rmd-proj-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
       "#researchMD .rmd-proj-progress-txt { font: 500 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-proj-progress-txt strong { color: var(--rmd-ink); font-weight: 600; }",
@@ -2828,6 +2837,40 @@
     scheduleSyncCheck(q);
   }
 
+  function renderProjProgressHtml(proj, curScreen) {
+    var journey = journeyFor(proj);
+    var curIdx = -1;
+    for (var ji = 0; ji < journey.length; ji++) {
+      if (journey[ji] === curScreen) curIdx = ji;
+    }
+    var pct = journey.length ? Math.round(((curIdx >= 0 ? curIdx + 1 : 0) / journey.length) * 100) : 0;
+    var curLabel = TAB_LABELS[curScreen] || curScreen;
+    var nextScreen = (curIdx >= 0 && curIdx + 1 < journey.length) ? journey[curIdx + 1] : "";
+    var nextLabel = nextScreen ? (TAB_LABELS[nextScreen] || nextScreen) : "";
+    var hasStepBanner = !!(HELP[curScreen] && curIdx >= 0 && !(proj && proj.tutorial) && helpPrefs()[curScreen] !== "closed");
+    var p = [];
+    if (hasStepBanner) {
+      p.push('<div class="rmd-proj-progress rmd-proj-progress-slim" data-rmd="proj-progress-track">');
+      p.push('  <div class="rmd-proj-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>');
+      p.push('</div>');
+      return p.join("\n");
+    }
+    p.push('<div class="rmd-proj-progress" data-rmd="proj-progress">');
+    p.push('  <div class="rmd-proj-progress-row">');
+    if (curIdx >= 0) {
+      p.push('    <span class="rmd-proj-progress-txt">Step <strong>' + (curIdx + 1) + '</strong> of <strong>' + journey.length + '</strong>: ' + esc(curLabel) + ' (' + pct + '%)</span>');
+    } else {
+      p.push('    <span class="rmd-proj-progress-txt">Tool: <strong>' + esc(curLabel) + '</strong></span>');
+    }
+    if (nextLabel) {
+      p.push('    <button type="button" class="rmd-proj-next" data-rmd-action="next-step">Next: ' + esc(nextLabel) + ' &gt;</button>');
+    }
+    p.push('  </div>');
+    p.push('  <div class="rmd-proj-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>');
+    p.push('</div>');
+    return p.join("\n");
+  }
+
   function renderShell() {
     if (!root) {
       root = D.createElement("div");
@@ -2849,9 +2892,9 @@
     h.push('<div class="rmd-shell-top">');
     h.push('  <div class="rmd-shell-nav">');
     if (showBack) {
-      h.push('    <button type="button" class="rmd-nav-back" data-rmd="back">');
+      h.push('    <button type="button" class="rmd-nav-back" data-rmd="back" aria-label="Back to Research Projects">');
       h.push('      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>');
-      h.push('      <span>ResearchMD</span>');
+      h.push('      <span>Projects</span>');
       h.push('    </button>');
     } else {
       var brandProj = store ? store.getActiveProject() : null;
@@ -2874,7 +2917,7 @@
     h.push('  </div>');
 
     h.push('  <div class="rmd-shell-right">');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm rmd-head-rstu-btn" data-rmd="open-read-study" title="Read Study: open and highlight a published paper" aria-label="Open Read Study to inspect a published paper">RStudy</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm rmd-head-rstu-btn" data-rmd="open-read-study" title="Read paper: open and highlight a published paper" aria-label="Open Read paper to inspect a published paper">Read paper</button>');
     h.push(getSyncBadgeHtml(syncState, queueCount, queue));
     h.push('    <button type="button" class="rmd-shell-close" data-rmd="close" aria-label="Close ResearchMD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>');
     h.push('  </div>');
@@ -2908,23 +2951,7 @@
         h.push(renderMoreTabButtons(proj, journey, featureQuery));
         h.push('</nav>');
       }
-      var pct = journey.length ? Math.round(((curIdx >= 0 ? curIdx + 1 : 0) / journey.length) * 100) : 0;
-      var curLabel = TAB_LABELS[currentScreen] || currentScreen;
-      var nextScreen = (curIdx >= 0 && curIdx + 1 < journey.length) ? journey[curIdx + 1] : "";
-      var nextLabel = nextScreen ? (TAB_LABELS[nextScreen] || nextScreen) : "";
-      h.push('<div class="rmd-proj-progress" data-rmd="proj-progress">');
-      h.push('  <div class="rmd-proj-progress-row">');
-      if (curIdx >= 0) {
-        h.push('    <span class="rmd-proj-progress-txt">Step <strong>' + (curIdx + 1) + '</strong> of <strong>' + journey.length + '</strong>: ' + esc(curLabel) + ' (' + pct + '%)</span>');
-      } else {
-        h.push('    <span class="rmd-proj-progress-txt">Tool: <strong>' + esc(curLabel) + '</strong></span>');
-      }
-      if (nextLabel) {
-        h.push('    <button type="button" class="rmd-proj-next" data-rmd-action="next-step">Next: ' + esc(nextLabel) + ' &gt;</button>');
-      }
-      h.push('  </div>');
-      h.push('  <div class="rmd-proj-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>');
-      h.push('</div>');
+      h.push(renderProjProgressHtml(proj, currentScreen));
     }
 
     h.push('<div id="rmdHelpWrap"></div>');
@@ -3892,9 +3919,9 @@
       accountSaveNotice = "";
     }
     if (screenName === "studies" && localOnly(proj)) {
-      h += '<div class="rmd-banner rmd-banner-info" role="status">';
-      h += '<span>' + (proj.practice ? "Practice project (on this phone only). The numbers work offline." : "This project is saved on this phone only.") + '</span>';
-      h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="save">' + (proj.practice ? "Make a copy for me" : "Save this project to your account") + '</button>';
+      h += '<div class="rmd-banner rmd-banner-info rmd-banner-compact" role="status">';
+      h += '<span>' + (proj.practice ? "Practice project (offline). Explore freely or make your own copy." : "Saved on this phone only.") + '</span>';
+      h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-action="save">' + (proj.practice ? "Make a copy for me" : "Save this project to your account") + '</button>';
       h += '</div>';
     }
     var info = HELP[screenName];
@@ -3908,7 +3935,7 @@
       var tip = STEP_TIPS[screenName] || "";
       var label = TAB_LABELS[screenName] || info.name;
       var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
-      h += '<div class="rmd-step-banner" id="rmdStepBanner">';
+      h += '<div class="rmd-step-banner" id="rmdStepBanner" data-rmd="proj-progress">';
       h += '<div class="rmd-step-line">';
       h += '<span class="rmd-step-text"><strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + (tip ? ": " + esc(tip) : "") + '</span>';
       h += '<span class="rmd-step-actions">';
@@ -3952,6 +3979,10 @@
         p[screenName] = "closed";
         try { localStorage.setItem("smd_rmd_help", JSON.stringify(p)); } catch (e) {}
         renderHelp(screenName, proj);
+        var progTrack = root ? root.querySelector('[data-rmd="proj-progress-track"]') : null;
+        if (progTrack && progTrack.parentNode) {
+          progTrack.outerHTML = renderProjProgressHtml(proj, screenName);
+        }
       };
     }
   }
@@ -4884,7 +4915,7 @@
       currentScreen = opts.screen;
     } else {
       var curProj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
-      currentScreen = curProj ? (getResumeScreen(curProj) || journeyFor(curProj)[0] || "studies") : "projects";
+      currentScreen = (curProj && !curProj.practice) ? (getResumeScreen(curProj) || journeyFor(curProj)[0] || "studies") : "projects";
     }
     navStack = [];
     featureQuery = "";
