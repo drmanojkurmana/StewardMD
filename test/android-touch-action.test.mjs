@@ -110,9 +110,11 @@ test("cache tokens bumped with -and2 for every changed file; sw.js keeps -nppali
   const html = read("index.html"), sw = read("sw.js");
   for (const f of ["oncotree.css", "ophthalmos-retino.css", "home.js"])
     assert.match(html, new RegExp("/" + f.replace(".", "\\.") + "\\?v=[^\"']*-and2"), f + " token carries -and2");
-  assert.match(html, /prep-loader\.js\?v=[^"']*-and2/);
+  // prep-loader's own tests require a plain "prepNNN" token; it only has to move forward with this change.
+  const pv = read("prep-loader.js").match(/var V = "prep(\d+)"/);
+  assert.ok(pv && Number(pv[1]) >= 271, "prep-loader bumped to prep271+");
+  assert.ok(html.includes("prep-loader.js?v=prep" + pv[1] + '"'), "index.html matches prep-loader");
   assert.match(html, /endolab-loader\.js\?v=[^"']*-and2/);
-  assert.match(read("prep-loader.js"), /var V = "prep269-and2"/);
   assert.match(read("endolab-loader.js"), /var V = "edl2-and2"/);
   assert.match(sw, /var CACHE = "[^"]*-nppalist1[^"]*-and2"/);
 });
