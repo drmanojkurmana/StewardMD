@@ -155,7 +155,7 @@
       var t = e.target, chip = t.closest && t.closest("[data-copy-id]");
       if (chip) {
         var txt = chip.getAttribute("data-copy-id"), live = chip.parentNode && chip.parentNode.querySelector(".pn-act-copied");
-        if (typeof navigator !== "undefined" && navigator.clipboard) navigator.clipboard.writeText(txt);
+        if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {});
         if (live) { live.textContent = "Copied"; setTimeout(function () { live.textContent = ""; }, 1500); }
         return;
       }

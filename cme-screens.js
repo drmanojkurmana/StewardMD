@@ -810,6 +810,7 @@
     if (!v.ok) {
       state.formErrors = v.fieldErrors || {};
       state.formNotice = v.errors[0] || "Check the highlighted fields.";
+      haptic("error");
       paint();
       return;
     }
@@ -840,6 +841,7 @@
         state.formNotice = (res && res.reason === "no-crypto")
           ? "Device encryption unavailable; cannot save."
           : ((res && res.errors && res.errors[0]) || "Could not save CME entry.");
+        haptic("error");
         paint();
         return;
       }

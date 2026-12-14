@@ -505,7 +505,7 @@
     copyText(show(id)).then(function (ok) {
       var H = I.host, live = I.sheet && I.sheet.querySelector("#piLive");
       if (!ok) { if (H) H.toast("Copy did not work here. Long-press the ID to select it."); return; }
-      haptic("light");
+      haptic("success");
       if (live) live.textContent = "ID copied";
       if (b && b.classList && b.isConnected) {
         b.classList.add("pi-done");
@@ -524,6 +524,7 @@
     try {
       p = k === "cap" ? G.Capacitor.Plugins.Share.share({ title: "PrepNucleus " + word(id), text: text, dialogTitle: "Share " + show(id) })
         : k === "web" ? G.navigator.share({ title: "PrepNucleus " + word(id), text: text }) : null;
+      if (p) haptic("light");
     } catch (e) { p = null; }
     if (!p || !p.then) return copy(id, I.sheet && I.sheet.querySelector(".pi-copy"));
     p.then(function () { haptic("light"); }, function (e) {

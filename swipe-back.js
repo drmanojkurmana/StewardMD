@@ -318,7 +318,8 @@
 
   var enable = isNative || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
   if (enable) {
-    var sx = 0, sy = 0, t0 = 0, tracking = false, dragging = false, dragEl = null, curDx = 0, finishing = false;
+    var sx = 0, sy = 0, t0 = 0, tracking = false, dragging = false, crossed = false, dragEl = null, curDx = 0, finishing = false;
+    function hap(kind) { try { var H = window.SMD_HAPTICS; if (H && typeof H[kind] === "function") H[kind](); } catch (e) {} }
     var lx = 0, lt = 0, vx = 0;                               // last sample + smoothed finger velocity (px/ms)
     var DIST = 70, EDGE = 30, MAXTIME = 800;                  // start <=30px from the left edge; >=70px (or 32% width) completes
     // (The drawer settle curve lives in settleTransition below.)
@@ -354,8 +355,9 @@
     }
     function clearEl(el) { try { el.style.transition = ""; el.style.transform = ""; el.style.boxShadow = ""; } catch (e) {} }
     function endDrag(complete) {
-      var el = dragEl; dragging = false; dragEl = null;
+      var el = dragEl; dragging = false; dragEl = null; crossed = false;
       if (complete) {
+        hap("light");
         if (el && depthOn()) {
           // Finish the slide off-screen on the drawer curve, THEN go back, so the screen is not yanked.
           var ms = settleMs(vw() - curDx, vx);
@@ -379,7 +381,7 @@
     document.addEventListener("touchstart", function (e) {
       armMove(false);
       if (finishing) return;
-      dragging = false; dragEl = null; curDx = 0; tracking = false; vx = 0;
+      dragging = false; crossed = false; dragEl = null; curDx = 0; tracking = false; vx = 0;
       if (e.touches.length !== 1) return;
       var t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now(); lx = sx; lt = t0;
       if (!swipeOn()) return;                                  // switched off in Settings
@@ -408,6 +410,9 @@
       curDx = Math.max(0, dx);
       var nt = Date.now();
       if (nt > lt) { vx = vx * 0.6 + ((t.clientX - lx) / (nt - lt)) * 0.4; lx = t.clientX; lt = nt; }
+      var over = swipeCommit(curDx, nt - t0, vx, vw(), depthOn());
+      if (over && !crossed) { crossed = true; hap("selection"); }
+      else if (!over && crossed) { crossed = false; }
       if (dragEl) { setX(dragEl, curDx, false); if (e.cancelable) e.preventDefault(); }   // own the horizontal drag
     }
     if (!lazyMove) document.addEventListener("touchmove", onTouchMove, { passive: false });
@@ -427,7 +432,7 @@
       var dx = t ? (t.clientX - sx) : curDx, dyEnd = t ? Math.abs(t.clientY - sy) : 0;
       var far = swipeCommit(dx, dt, vx, vw(), depthOn()) && dyEnd <= Math.max(48, dx * 0.5);
       if (dragging) endDrag(far);
-      else if (far) edgeSwipeAction();                          // valid edge flick with no draggable overlay (at home: opens the menu)
+      else if (far) { hap("light"); edgeSwipeAction(); }                          // valid edge flick with no draggable overlay (at home: opens the menu)
     }, { passive: true });
   }
 

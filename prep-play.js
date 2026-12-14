@@ -1071,7 +1071,7 @@
   function copyVoiceLog() {
     var V = P.voice, head = "StewardMD voice log " + new Date().toISOString() + " · mode " + (V ? V.mode : "off") + " · " + (G.navigator ? G.navigator.userAgent : "");
     var txt = head + "\n" + VLOG.join("\n");
-    function ok() { H.toast("Voice log copied. Paste it to send it."); }
+    function ok() { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} H.toast("Voice log copied. Paste it to send it."); }
     try { G.navigator.clipboard.writeText(txt).then(ok, function () { H.toast("Could not copy the voice log."); }); } catch (e) { H.toast("Could not copy the voice log."); }
   }
   function liveHeard(V, t, from) {
@@ -1837,10 +1837,10 @@
     x.fillStyle = "#8c95ae"; x.font = "600 34px " + F; x.fillText("StewardMD", M, HT - 110);
     btn.disabled = true;
     var Pl = G.Capacitor && G.Capacitor.Plugins, data = cv.toDataURL("image/png"), name = "prepnucleus-wrapped.png";
-    var p = G.SMD_IS_NATIVE && Pl && Pl.Filesystem && Pl.Share ? Pl.Filesystem.writeFile({ path: name, data: data.split(",")[1], directory: "CACHE" }).then(function (wr) { return Pl.Share.share({ title: "My PrepNucleus Wrapped", url: wr.uri, dialogTitle: "Share Wrapped" }); }) :
+    var p = G.SMD_IS_NATIVE && Pl && Pl.Filesystem && Pl.Share ? Pl.Filesystem.writeFile({ path: name, data: data.split(",")[1], directory: "CACHE" }).then(function (wr) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return Pl.Share.share({ title: "My PrepNucleus Wrapped", url: wr.uri, dialogTitle: "Share Wrapped" }); }) :
       new Promise(function (res) { cv.toBlob(res, "image/png"); }).then(function (b) {
         var f = null; try { f = new G.File([b], name, { type: "image/png" }); } catch (e) {}
-        if (f && G.navigator.canShare && G.navigator.canShare({ files: [f] })) return G.navigator.share({ files: [f], title: "My PrepNucleus Wrapped" });
+        if (f && G.navigator.canShare && G.navigator.canShare({ files: [f] })) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return G.navigator.share({ files: [f], title: "My PrepNucleus Wrapped" }); }
         var a = D.createElement("a"); a.href = data; a.download = name; D.body.appendChild(a); a.click(); a.remove();
       });
     P.lastShare = data.length;

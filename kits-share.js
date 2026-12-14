@@ -253,8 +253,8 @@
   }
   function shareText(text) {
     var P = G.Capacitor && G.Capacitor.Plugins;
-    if (G.SMD_IS_NATIVE && P && P.Share && P.Share.share) { P.Share.share({ title: "StewardMD", text: text, dialogTitle: "Share" }).catch(function () {}); return; }
-    if (G.navigator && G.navigator.share) { G.navigator.share({ title: "StewardMD", text: text }).catch(function () {}); return; }
+    if (G.SMD_IS_NATIVE && P && P.Share && P.Share.share) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} P.Share.share({ title: "StewardMD", text: text, dialogTitle: "Share" }).catch(function () {}); return; }
+    if (G.navigator && G.navigator.share) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} G.navigator.share({ title: "StewardMD", text: text }).catch(function () {}); return; }
     copyText(text);
   }
   function loadMe() {
@@ -264,7 +264,8 @@
   function copyText(t) {
     var ok = false;
     try { var ta = D.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; D.body.appendChild(ta); ta.select(); ok = D.execCommand("copy"); D.body.removeChild(ta); } catch (e) {}
-    if (!ok) { try { G.navigator.clipboard.writeText(t); ok = true; } catch (e) {} }
+    if (!ok) { try { G.navigator.clipboard.writeText(t).then(function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); ok = true; } catch (e) {} }
+    else { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} }
     toast(ok ? "Copied " + t + "." : "Your StewardMD ID is " + t + ".");
   }
   function freshCount(rows) { var n = 0; (rows || []).forEach(function (r) { if (r.fresh) n++; }); return n; }

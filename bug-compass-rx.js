@@ -6,6 +6,7 @@
   "use strict";
 
   var SAFETY_LINE = "Check allergies, pregnancy and local protocol before giving. Standard adult doses from BNF, IDSA and FDA labels, with kidney and liver rules applied. Verify every dose before giving.";
+  function haptic(kind) { try { var H = root.SMD_HAPTICS; if (H && typeof H[kind] === "function") H[kind](); } catch (e) {} }
 
   /* Single canonical map covering every BugCompass drug id (verified for all 30 EVERYDAY drugs).
    * doseCalc: exact drug name in data/dose-rules.json.gz (null means show monograph text + Check dose).
@@ -1416,6 +1417,7 @@
     state.patientPickerOpen = false;
     state.lastUndo = res && res.undo ? res.undo : null;
     paint();
+    haptic("success");
     var who = target.label || "patient";
     toastMsg("Added " + items.length + " antibiotic" + (items.length === 1 ? "" : "s") + " to " + who);
   }
@@ -1582,10 +1584,11 @@
       ".bc-rx-tot-row span{font:600 12.5px var(--rx-f);color:var(--rx-mut)}",
       ".bc-rx-tot-row b{font:700 15px var(--rx-f);color:var(--rx-ink);white-space:nowrap}",
       ".bc-rx-acts{display:grid;grid-template-columns:1fr 48px 48px;gap:8px}",
+      ".bc-rx-allbrands{width:100%;min-height:44px;margin-top:6px;border:1px dashed var(--rx-line);border-radius:10px;background:transparent;color:var(--rx-acc);font:600 13.5px var(--rx-f);cursor:pointer}",
       ".bc-rx-pri svg{width:18px;height:18px;flex:none}.bc-rx-ic{padding:0}.bc-rx-ic svg{width:20px;height:20px}",
       ".bc-rx-pri:active,.bc-rx-btn:active,.bc-rx-edit:active,.bc-rx-step:active{transform:scale(.96)}",
       ".bc-rx-btn,.bc-rx-pri,.bc-rx-edit,.bc-rx-step{transition:transform .12s cubic-bezier(.23,1,.32,1),background-color .15s ease}",
-      ".bc-rx-title:focus{outline:none}",
+      ".bc-rx-dlg .bc-rx-title:focus,.bc-rx-dlg .bc-rx-title:focus-visible{outline:none!important;box-shadow:none!important}",
       ".bc-rx-top-r{min-width:68px;display:flex;justify-content:flex-end}",
       ".bc-rx-edit{width:40px;height:40px;border:0;border-radius:50%;background:var(--rx-bg);color:var(--rx-acc);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}",
       ".bc-rx-edit.on{background:var(--rx-acc);color:#fff}body.dark .bc-rx-edit.on,body.v3-dark .bc-rx-edit.on{color:#071318}",
@@ -1772,15 +1775,42 @@
       h += '<div class="bc-rx-sub">Price unavailable for this drug in Drug Database.</div></div>';
       return h;
     }
-    for (var i = 0; i < ps.options.length; i++) {
-      var o = ps.options[i];
+    /* Owner 2026-12-14: the 3 cheapest packs for this course inline, the full Drugs brands drawer one tap away. */
+    var shown = ps.options.slice(0, 3);
+    for (var k = 3; k < ps.options.length; k++) if (String(ps.options[k].id) === String(curId)) shown.push(ps.options[k]);
+    for (var i = 0; i < shown.length; i++) {
+      var o = shown[i];
       var isOn = String(o.id) === String(curId);
       h += '<button type="button" class="bc-rx-list-btn' + (isOn ? " on" : "") + '" data-rx="select-brand" data-drug="' + esc(drugId) + '" data-brand-id="' + esc(o.id) + '">' +
         '<span><b>' + esc(o.brand) + '</b><small>' + esc(o.unitsLabel) + ' · ' + esc(o.pack) + (o.manufacturer ? " · " + esc(o.manufacturer) : "") + '</small></span>' +
         '<span>' + esc(formatInr(o.courseCost)) + '</span></button>';
     }
+    if (root.MEDDB && typeof root.MEDDB.openBrands === "function") {
+      h += '<button type="button" class="bc-rx-allbrands" data-rx="see-all-brands" data-drug="' + esc(drugId) + '">See all brands, NPPA ceiling and filters</button>';
+    }
     h += '</div>';
     return h;
+  }
+
+  /* The Drugs screen is an ordinary overlay and this prescription is a modal dialog (top layer), so
+     step the dialog aside while the drawer is open and bring it back when the Drugs screen closes. */
+  function openAllBrands(drugId) {
+    var cfg = DRUG_MAP[drugId] || {};
+    var name = (cfg.compQueries && cfg.compQueries[0]) || drugId;
+    var dlg = _dialogEl;
+    if (!root.MEDDB || typeof root.MEDDB.openBrands !== "function") return;
+    try { if (dlg && dlg.open && typeof dlg.close === "function") dlg.close(); } catch (e) {}
+    root.MEDDB.openBrands(name);
+    var ov = root.document.getElementById("dbOverlay");
+    if (!ov || typeof root.MutationObserver !== "function") return;
+    var mo = new root.MutationObserver(function () {
+      if (ov.classList.contains("on")) return;
+      mo.disconnect();
+      if (!state.open || !dlg) return;
+      try { if (!dlg.open && typeof dlg.showModal === "function") dlg.showModal(); } catch (e2) { dlg.setAttribute("open", ""); }
+      paint();
+    });
+    mo.observe(ov, { attributes: true, attributeFilter: ["class"] });
   }
 
   function renderPatientPickerHtml() {
@@ -1961,6 +1991,8 @@
         return;
       }
 
+      if (act === "see-all-brands") { openAllBrands(drug); return; }
+
       if (act === "pick-brand") {
         state.brandPickerDrug = (state.brandPickerDrug === drug) ? null : drug;
         paint();
@@ -2019,11 +2051,13 @@
         try {
           if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) {
             root.navigator.clipboard.writeText(txt).then(function () {
+              haptic("success");
               toastMsg("Prescription copied");
             }).catch(function () { toastMsg("Prescription ready"); });
             return;
           }
         } catch (err3) {}
+        haptic("success");
         toastMsg("Prescription copied");
         return;
       }
@@ -2032,6 +2066,7 @@
         buildRxReportHtmlAsync().then(function (html) {
           try {
             if (root.SMD_NATIVE && typeof root.SMD_NATIVE.sharePdfFromHtml === "function") {
+              haptic("light");
               root.SMD_NATIVE.sharePdfFromHtml(html, "bugcompass-rx", "BugCompass prescription").catch(function () {});
               return;
             }

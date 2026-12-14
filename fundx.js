@@ -1480,21 +1480,21 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         // Await the write: writeText rejects when the document isn't focused or permission is denied,
         // so the toast must reflect the actual result rather than a premature "copied".
-        navigator.clipboard.writeText(text).then(function () { toast("Report copied to clipboard."); }, function () { toast("Sharing not available on this device."); });
+        navigator.clipboard.writeText(text).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Report copied to clipboard."); }, function () { toast("Sharing not available on this device."); });
         return;
       }
     } catch (e) {}
     toast("Sharing not available on this device.");
   }
   function webShareOrClipboard(text) {
-    try { if (navigator.share) { navigator.share({ title: SHARE_TITLE, text: text }).catch(function (e) { if (!shareCancelled(e)) clipboardShare(text); }); return; } } catch (e) {}
+    try { if (navigator.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} navigator.share({ title: SHARE_TITLE, text: text }).catch(function (e) { if (!shareCancelled(e)) clipboardShare(text); }); return; } } catch (e) {}
     clipboardShare(text);
   }
   function shareReport(record) {
     var text = buildReportText(record);
     try {
       var Sh = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
-      if (Sh && Sh.share) { Sh.share({ title: SHARE_TITLE, text: text, dialogTitle: "Share assessment" }).catch(function (e) { if (!shareCancelled(e)) webShareOrClipboard(text); }); return; }
+      if (Sh && Sh.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} Sh.share({ title: SHARE_TITLE, text: text, dialogTitle: "Share assessment" }).catch(function (e) { if (!shareCancelled(e)) webShareOrClipboard(text); }); return; }
     } catch (e) {}
     webShareOrClipboard(text);
   }

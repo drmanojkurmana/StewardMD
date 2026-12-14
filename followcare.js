@@ -620,9 +620,9 @@
       submit.addEventListener("click", function () {
         errBox.innerHTML = "";
         var v = validateEnroll(form, PATHWAYS ? { get: function (id) { return PATHWAYS.filter(function (p) { return p.id === id; })[0]; } } : null);
-        if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); return; }
-        if (!form.consentAttested) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("consent_required") })); return; }
-        if (form.isMinor && String(form.guardianPhone).replace(/[^\d]/g, "").length < 10) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("guardian_required") })); return; }
+        if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
+        if (!form.consentAttested) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("consent_required") })); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
+        if (form.isMinor && String(form.guardianPhone).replace(/[^\d]/g, "").length < 10) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("guardian_required") })); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
         var payload = Object.assign({}, v.value, { consentAttested: true, isMinor: form.isMinor, guardianPhone: form.guardianPhone });
         submit.disabled = true; submit.textContent = "Creating…";
         API.enroll(payload).then(function (res) {
@@ -750,8 +750,8 @@
     load();
   }
   function shareLink(link) {
-    try { if (G.navigator && navigator.share) { navigator.share({ title: "Your recovery check-in", text: "Open your StewardMD recovery check-in:", url: link }); return; } } catch (e) {}
-    try { if (G.navigator && navigator.clipboard) { navigator.clipboard.writeText(link); toast("Link copied"); return; } } catch (e) {}
+    try { if (G.navigator && navigator.share) { navigator.share({ title: "Your recovery check-in", text: "Open your StewardMD recovery check-in:", url: link }); try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
+    try { if (G.navigator && navigator.clipboard) { navigator.clipboard.writeText(link).then(function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Link copied"); return; } } catch (e) {}
     toast("Copy this link: " + link);
   }
 
@@ -1157,7 +1157,7 @@
     submit.addEventListener("click", function () {
       errBox.innerHTML = "";
       var v = CM.validateAction(type, form);
-      if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); return; }
+      if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
       if (def.confirm) {
         var q = type === "emergency" ? "Send this emergency advisory to the patient now?" : "Close this FollowCare episode? The patient will be told their follow-up is complete.";
         if (!(G.confirm && confirm(q))) return;

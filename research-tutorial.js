@@ -40,7 +40,7 @@
 
   function copyText(str) {
     if (G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
-      return G.navigator.clipboard.writeText(str).catch(function () { fallbackCopy(str); });
+      return G.navigator.clipboard.writeText(str).then(function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} }, function () { fallbackCopy(str); });
     }
     fallbackCopy(str);
     return Promise.resolve();
@@ -55,7 +55,7 @@
       ta.style.opacity = "0";
       D.body.appendChild(ta);
       ta.select();
-      D.execCommand("copy");
+      if (D.execCommand("copy")) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} }
       D.body.removeChild(ta);
     } catch (e) {}
   }

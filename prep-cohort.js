@@ -667,6 +667,7 @@
     if (!batchYear) {
       say("chCollegeMsg", "Choose your batch year first.");
       if (yEl) { yEl.setAttribute("aria-invalid", "true"); try { yEl.focus(); } catch (e) {} }
+      try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {}
       return;
     }
     if (yEl) yEl.removeAttribute("aria-invalid");
@@ -701,6 +702,7 @@
     if (!COHORT_CODE_RE.test(code)) {
       say("chCodeMsg", "Enter the 6 to 12 character code shared by your batch admin.");
       if (cEl) { cEl.setAttribute("aria-invalid", "true"); try { cEl.focus(); } catch (e) {} }
+      try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {}
       return;
     }
     if (cEl) cEl.removeAttribute("aria-invalid");
@@ -762,10 +764,10 @@
 
   function shareCode(code) {
     var text = "Join my PrepNucleus college batch in StewardMD. Batch code: " + code;
-    try { if (G.navigator && G.navigator.share) return G.navigator.share({ text: text }).then(null, function () {}); } catch (e) {}
+    try { if (G.navigator && G.navigator.share) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return G.navigator.share({ text: text }).then(null, function () {}); } } catch (e) {}
     try {
       if (G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
-        return G.navigator.clipboard.writeText(text).then(function () { if (H && H.toast) H.toast("Batch code copied."); }, function () { if (H && H.toast) H.toast("Batch code: " + code); });
+        return G.navigator.clipboard.writeText(text).then(function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} if (H && H.toast) H.toast("Batch code copied."); }, function () { if (H && H.toast) H.toast("Batch code: " + code); });
       }
     } catch (e) {}
     if (H && H.toast) H.toast("Batch code: " + code);

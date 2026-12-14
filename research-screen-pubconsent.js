@@ -1966,6 +1966,7 @@
         var sCode = langCodeFor(sName);
         var textToCopy = (sCode !== "en" && sName !== "English" && saved.local) ? saved.local : (saved.english || "");
         var markCopied = function () {
+          try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {}
           copyBtn.textContent = "Copied!";
           setTimeout(function () { copyBtn.textContent = "Copy"; }, 2000);
         };

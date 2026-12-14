@@ -1559,7 +1559,7 @@
       if (G.SMD_IS_NATIVE && P && P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
         return blobB64(r.blob).then(function (b64) {
           return P.Filesystem.writeFile({ path: r.name, data: b64, directory: "CACHE" });
-        }).then(function (w) { return P.Share.share({ title: r.title, url: w.uri, dialogTitle: "Share image" }); });
+        }).then(function (w) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (x) {} return P.Share.share({ title: r.title, url: w.uri, dialogTitle: "Share image" }); });
       }
       var file = null; try { file = new G.File([r.blob], r.name, { type: "image/png" }); } catch (e) {}
       var nav = G.navigator;
@@ -1801,7 +1801,7 @@
 
   function onClick(e) {
     var grab = e.target && e.target.closest ? e.target.closest(".a3d-sheet .atlas-grab, .a3d-sheet .atlas-sheet-ttl") : null;
-    if (grab) { var sh = G.document.getElementById("a3dSheet"); if (sh) sh.classList.toggle("full"); return; }
+    if (grab) { var sh = G.document.getElementById("a3dSheet"); if (sh) { sh.classList.toggle("full"); try { G.SMD_HAPTICS && G.SMD_HAPTICS.selection(); } catch (x) {} } return; }
     var ctBox = st.imm && e.target && e.target.closest ? e.target.closest("#a3dCtBox") : null;
     if (ctBox) { immTapCt(e, ctBox); return; }
     var t = e.target && e.target.closest ? e.target.closest("[data-a3d-act]") : null;

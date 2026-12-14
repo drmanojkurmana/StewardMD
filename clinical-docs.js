@@ -349,7 +349,7 @@
     try { native = !!(C && (C.isNativePlatform ? C.isNativePlatform() : C.isNative)); } catch (e) {}
     if (native && P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
       P.Filesystem.writeFile({ path: "stewardmd-" + name + ".html", data: html, directory: "CACHE", encoding: "utf8" })
-        .then(function (res) { return P.Share.share({ title: "StewardMD document", url: res.uri, dialogTitle: "Print or share" }); })
+        .then(function (res) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: "StewardMD document", url: res.uri, dialogTitle: "Print or share" }); })
         .catch(function () { toast("Could not open the share sheet."); });
       return;
     }
