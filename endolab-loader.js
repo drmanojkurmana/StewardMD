@@ -1,14 +1,14 @@
 /* Endoscopy Lab loader: the only Endoscopy Lab file loaded at app boot. ES5.
    window.ENDOLAB starts as this small stand-in with the module's public surface (open, isOpen, back, close).
-   The first open injects endolab.css and the model, renderer and screens, in order, all at one ?v= token, under the
+   The first open injects endolab.css and the model, 2D renderer, 3D view and screens, in order, all at one ?v= token, under the
    full-screen loader. endolab.js replaces window.ENDOLAB with the real module, and the call that started the load
    goes through to it.
    Kill switch (same rule as the home tile in home.js): localStorage smd_endolab = "0" or ?endolab=0 for this load. */
 (function (G) {
   "use strict";
-  var V = "edl1";
+  var V = "edl2";
   var CSS = ["endolab.css"];
-  var JS = ["endolab-model.js", "endolab-render.js", "endolab.js"];
+  var JS = ["endolab-model.js", "endolab-render.js", "endolab-gl.js", "endolab.js"];
   var loading = null, done = {};
 
   function enabled() {

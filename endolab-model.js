@@ -245,7 +245,7 @@
       refs: SCHEMES.la.refs,
       findings: function (r) {
         var g = pick(r, ["A", "B", "C", "D"]);
-        return [{ id: "la1", kind: "esoph", scheme: "la", cls: g, at: 36.5, clock: pick(r, [1, 3, 5, 7, 9, 11]), sizeMm: g === "A" ? 4 : 9, hidden: false }];
+        return [{ id: "la1", kind: "esoph", scheme: "la", cls: g, at: esophAt(g), clock: pick(r, [1, 3, 5, 7, 9, 11]), sizeMm: g === "A" ? 4 : 9, hidden: false }];
       }
     },
     {
@@ -291,6 +291,9 @@
       }
     }
   ];
+  /* Where an erosion's tap target sits: the middle of its longest streak, which runs up from the Z-line (38.9 cm) for
+     0.45 cm (grade A), 1.3 (B), 1.6 (C) or 2 (D). */
+  function esophAt(grade) { return { A: 38.67, B: 38.25, C: 38.1, D: 37.9 }[grade] || 38.25; }
   function caseById(id) { for (var i = 0; i < CASES.length; i++) if (CASES[i].id === id) return CASES[i]; return null; }
 
   /* ---------- state ---------- */
@@ -636,7 +639,7 @@
     CASES: CASES, SIZE_BUCKETS: SIZE_BUCKETS,
     clamp: clamp, lerp: lerp, rng: rng, rot: rot, clockRad: clockRad,
     segAt: segAt, segById: segById, bendAt: bendAt, radiusAt: radiusAt, routeEnd: routeEnd,
-    caseById: caseById, newState: newState, step: step, setTip: setTip, toggleRetro: toggleRetro, canRetro: canRetro,
+    caseById: caseById, esophAt: esophAt, newState: newState, step: step, setTip: setTip, toggleRetro: toggleRetro, canRetro: canRetro,
     setPosition: setPosition, press: press, capture: capture, markAt: markAt, hitTest: hitTest, answer: answer, end: end,
     lumenOffset: lumenOffset, misalign: misalign, ringRadius: ringRadius, ringCentre: ringCentre, project: project,
     findingVisible: findingVisible, findingRadius: findingRadius, landmarkVisible: landmarkVisible, visibleLandmarks: visibleLandmarks,
