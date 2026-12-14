@@ -642,7 +642,7 @@
 
   function formatMgConcise(mg) {
     if (mg == null || !isFinite(mg)) return "";
-    if (mg >= 1000 && mg % 250 === 0) {
+    if (mg >= 1000 && mg % 50 === 0) {
       var g = mg / 1000;
       return (Math.round(g * 100) / 100) + " g";
     }
@@ -1712,7 +1712,8 @@
           }
           hits.forEach(function (h) { ingest(h, false); });
           extraHits.forEach(function (h) { ingest(h, true); });
-          _compCache[cacheKey] = merged;
+          // Never cache an empty answer: a slow or failed request would pin "Price unavailable" for the session.
+          if (merged.length) _compCache[cacheKey] = merged;
           return merged;
         });
       });
