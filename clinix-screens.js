@@ -96,7 +96,7 @@
         '<span class="cx-redraw-box"' + st + '><img class="cx-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async"></span></button>' +
         '<figcaption class="cx-media-cap"><b>' + esc(f.t) + "</b>" +
         (f.c ? "<span>" + esc(f.c) + "</span>" : "") +
-        '<span class="cx-media-src">' + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></figcaption></figure>";
+        '<span class="cx-media-src">' + esc(f.o || "StewardMD original") + " · Tap to enlarge</span></figcaption></figure>";
     }).join("") + "</div>";
   }
   function wireRedrawSlot(host, key, bucket) {

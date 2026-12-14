@@ -373,7 +373,7 @@ function compactFigure(f) {
     a: f.alt,
     ar: f.ar,
     k: f.kind,
-    o: f.origin || "StewardMD redrawn figure",
+    o: f.origin || "StewardMD original",
     tg: f.tags || [],
   };
 }
@@ -627,7 +627,7 @@ export function buildRedrawLinks(root = ROOT) {
 
   return {
     v: 1,
-    origin: "StewardMD redrawn figure",
+    origin: "StewardMD original",
     counts: {
       figures: Object.keys(figures).length,
       clinix: Object.keys(clinix).length,

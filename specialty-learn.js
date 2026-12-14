@@ -500,7 +500,7 @@
           var cap = (f.t || "") + (f.c ? ": " + f.c : "");
           return '<figure class="ln-mfig sp-redraw-fig"><button type="button" class="ln-mpic" data-act="lnzoom" data-rf-src="' + esc(url) + '" data-rf-alt="' + esc(f.a || f.t || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="' + s("enlarge", { x: f.t || "Figure" }) + '"' + arS + ">" +
             '<img class="sp-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
-            "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="sp-credit" lang="en">' + esc(f.o || "StewardMD redrawn figure") + "</span></figcaption></figure>";
+            "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="sp-credit" lang="en">' + esc(f.o || "StewardMD original") + "</span></figcaption></figure>";
         }).join("") + "</div>";
         slot.innerHTML = html;
         if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(slot, { selector: "img.sp-redraw-img" });

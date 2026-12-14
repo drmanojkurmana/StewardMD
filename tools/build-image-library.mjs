@@ -444,7 +444,7 @@ export function buildAll(root = ROOT) {
     push({ s: src, t: clean(m.title) || m.id, c: cap, a: clean(m.alt),
       ar: Number(m.ar) || null, k, o: "stewardmd", f: "Redrawn figures",
       ri: clean(m.id), rn: clean(m.title), ...(tags.length ? { tg: tags } : {}),
-      cr: "StewardMD", li: "StewardMD redrawn figure", lk: "redraw", rf: 1,
+      cr: "StewardMD original", li: "StewardMD original", lk: "redraw", rf: 1,
       sys: slug, sysName: sysName(slug, system) });
   }
 

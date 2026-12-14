@@ -129,8 +129,8 @@
       ri: String(it.id || ""),
       rn: String(it.t || it.title || ""),
       tg: tags,
-      cr: "StewardMD",
-      li: "StewardMD redrawn figure",
+      cr: "StewardMD original",
+      li: "StewardMD original",
       lk: "redraw",
       rf: 1
     };

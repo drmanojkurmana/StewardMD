@@ -349,7 +349,7 @@
         return '<figure class="nh-redraw-fig"><button type="button" class="nh-redraw-btn" data-rf-i="' + i + '" aria-label="Enlarge figure: ' + esc(f.t || "Figure") + '">' +
           '<img class="nh-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
           '<figcaption><b>' + esc(f.t || "") + "</b>" + (f.c ? "<span>" + esc(f.c) + "</span>" : "") +
-          '<span class="nh-work">' + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></figcaption></figure>";
+          '<span class="nh-work">' + esc(f.o || "StewardMD original") + " · Tap to enlarge</span></figcaption></figure>";
       }).join("") + "</div>";
       if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(slot, { selector: "img.nh-redraw-img" });
       [].forEach.call(slot.querySelectorAll("[data-rf-i]"), function (b) {

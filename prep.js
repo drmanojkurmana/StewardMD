@@ -2939,7 +2939,7 @@
         '<span class="pn-rfig-box"' + st + '><img class="pn-rfig-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async" onerror="window.PREP_BANK_CLIENT&&window.PREP_BANK_CLIENT.resignImg&&window.PREP_BANK_CLIENT.resignImg(this)"></span></button>' +
         '<figcaption><b class="pn-rfig-t">' + esc(f.t) + "</b>" +
         (f.c ? '<span class="pn-rfig-c">' + esc(f.c) + "</span>" : "") +
-        '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>" + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></span></figcaption></figure>";
+        '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>" + esc(f.o || "StewardMD original") + " · Tap to enlarge</span></span></figcaption></figure>";
     }).join("") + "</div>";
   }
   function rankFigsByText(figs, text) {

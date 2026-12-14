@@ -65,7 +65,9 @@
   }
   /* Attribution line under the viewer image: credit and licence the builder parsed (licattr 2026-12-12). */
   function attributionText(e) {
-    return [e && e.cr, e && e.li].filter(Boolean).join(" · ");
+    var cr = e && e.cr, li = e && e.li;
+    if (cr && li && String(cr).toLowerCase() === String(li).toLowerCase()) return cr;
+    return [cr, li].filter(Boolean).join(" · ");
   }
   function filterItems(items, f) {
     return (items || []).filter(function (e) {

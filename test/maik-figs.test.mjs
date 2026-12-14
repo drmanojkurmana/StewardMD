@@ -58,7 +58,7 @@ test("BM25 reuses maik-lite-rag.js over title + fact + tags and applies BM_MIN f
   assert.equal(hit[0].id, "rdf-icu-006-p24");
   assert.equal(hit[0].f, "Redrawn figures");
   assert.equal(hit[0].lk, "redraw");
-  assert.equal(hit[0].cr, "StewardMD");
+  assert.equal(hit[0].cr, "StewardMD original");
 
   // Below floor -> empty array
   const missed = await F.search("Seldinger", { force: true, rag: RAG, data: sample, bmMin: 999 });

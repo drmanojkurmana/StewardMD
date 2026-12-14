@@ -10696,7 +10696,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               if (window.SMD_IMGLIB && SMD_IMGLIB.openList) SMD_IMGLIB.openList(rlist, ridx);
               else {
                 var rfItem = rlist[ridx] || rlist[0];
-                maikFigLightbox(rfItem.s, "", "StewardMD", (rfItem.t || "") + (rfItem.c ? " - " + rfItem.c : ""));
+                maikFigLightbox(rfItem.s, "", rfItem.li || rfItem.cr || "StewardMD original", (rfItem.t || "") + (rfItem.c ? " - " + rfItem.c : ""));
               }
             }
           } catch (e) {}

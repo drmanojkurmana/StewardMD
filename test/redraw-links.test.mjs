@@ -113,7 +113,7 @@ test("build-redraw-links: buildMatcher enforces tag specificity, system compatib
 test("redraw-figures-links.json: schema, counts, no provenance leak, no em/en dashes, valid targets", () => {
   const links = JSON.parse(readFileSync(new URL("../kb/imglib/redraw-figures-links.json", import.meta.url), "utf8"));
   assert.equal(links.v, 1);
-  assert.equal(links.origin, "StewardMD redrawn figure");
+  assert.equal(links.origin, "StewardMD original");
 
   const figIds = Object.keys(links.figures);
   const buckets = [
@@ -153,6 +153,8 @@ test("redraw-figures-links.json: schema, counts, no provenance leak, no em/en da
 
   for (const [id, fig] of Object.entries(links.figures)) {
     assert.equal(fig.id, id);
+    assert.equal(fig.o, "StewardMD original");
+    assert.equal(/gemini/i.test(JSON.stringify(fig)), false, `${id} must not mention gemini`);
     assert.match(fig.s, /^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]+\/[a-z0-9_-]+\.webp$/);
     assert.ok(fig.t && fig.c && Array.isArray(fig.tg) && fig.tg.length >= 6);
     assert.equal("provenance" in fig, false, `${id} must not expose provenance`);

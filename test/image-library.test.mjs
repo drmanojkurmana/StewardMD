@@ -139,6 +139,7 @@ test("licattr: structured fields win, caption tail fills the gaps, viewer line j
   assert.equal(normLicence("CC BY - SA 4.0"), "CC BY-SA 4.0");
   assert.equal(normLicence("public-domain"), "Public domain");
   assert.equal(PURE.attributionText({ cr: "Nephron", li: "CC BY-SA 3.0" }), "Nephron · CC BY-SA 3.0");
+  assert.equal(PURE.attributionText({ cr: "StewardMD original", li: "StewardMD original" }), "StewardMD original");
   assert.equal(PURE.attributionText({ li: "CC0/PD" }), "CC0/PD");
   assert.equal(PURE.attributionText({}), "");
   assert.equal(PURE.attributionText(null), "");
@@ -380,22 +381,22 @@ import { listFiles as listRedrawFiles, putArgs as redrawPutArgs, BUCKET as REDRA
 
 test("builder: redrawn figures join the bank cleanly with no internal provenance leaked", () => {
   const src = JSON.parse(fs.readFileSync(new URL("../kb/imglib/redraw-figures.json", import.meta.url), "utf8"));
-  assert.equal(src.items.length, 1912);
+  assert.equal(src.items.length, 2140);
   for (const m of src.items) {
     assert.match(m.id, /^rdf-[a-z0-9_-]+$/);
     assert.match(m.src, /^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]+\/[a-z0-9_-]+\.webp$/);
     assert.ok(m.w > 0 && m.h > 0 && Math.max(m.w, m.h) <= 1600, m.id);
-    assert.equal(m.origin, "StewardMD redrawn figure");
+    assert.equal(m.origin, "StewardMD original");
     assert.ok(m.provenance && m.provenance.book && m.provenance.page != null, "internal provenance kept in source file");
   }
   const d = data();
   const rf = Object.values(d.bySystem).flat().filter((e) => e.f === "Redrawn figures");
-  assert.equal(rf.length, 1912);
+  assert.equal(rf.length, 2140);
   for (const e of rf) {
     assert.match(e.s, /^\/api\/prep\/bank\/figs-redraw\/[a-z0-9-]+\/[a-z0-9_-]+\.webp$/);
     assert.equal(e.o, "stewardmd");
-    assert.equal(e.cr, "StewardMD");
-    assert.equal(e.li, "StewardMD redrawn figure");
+    assert.equal(e.cr, "StewardMD original");
+    assert.equal(e.li, "StewardMD original");
     assert.equal(e.lk, "redraw");
     assert.equal(e.rf, 1);
     assert.equal(e.provenance, undefined, "provenance must never reach built dist");
@@ -405,7 +406,7 @@ test("builder: redrawn figures join the bank cleanly with no internal provenance
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "imglib-rf-"));
   const sizes = writeIndex(dir, d);
   const ix = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
-  assert.equal(ix.baseTotal + 1912, ix.total);
+  assert.equal(ix.baseTotal + 2140, ix.total);
   for (const s of ix.systems) {
     assert.equal((s.baseCount || 0) + (s.redrawCount || 0), s.count);
     const baseItems = JSON.parse(fs.readFileSync(path.join(dir, s.slug + ".json"), "utf8")).items;
@@ -450,5 +451,29 @@ test("upload-redraw-figures: lists webp files under prep-bank/figs-redraw/ and r
   assert.equal(redrawPutArgs(files[0])[4], `${REDRAW_BUCKET}/${REDRAW_PREFIX}anaesthesia/anae-0022-p115.webp`);
   fs.writeFileSync(path.join(tmp, "anaesthesia", "BAD.webp"), "RIFF");
   assert.throws(() => listRedrawFiles(tmp), /refuse/);
+});
+
+test("credits: no redraw-figures or built kb/dist/imglib item mentions gemini and every redraw credit is StewardMD original", () => {
+  const src = JSON.parse(fs.readFileSync(new URL("../kb/imglib/redraw-figures.json", import.meta.url), "utf8"));
+  assert.equal(src.origin, "StewardMD original");
+  for (const m of src.items) {
+    assert.equal(/gemini/i.test(JSON.stringify(m)), false, "redraw-figures item must not contain gemini: " + m.id);
+    assert.equal(m.origin, "StewardMD original", m.id);
+  }
+  const distDir = new URL("../kb/dist/imglib/", import.meta.url);
+  let redrawChecked = 0;
+  for (const f of fs.readdirSync(distDir)) {
+    if (!f.endsWith(".json") || f === "index.json" || f === "topics.json") continue;
+    const doc = JSON.parse(fs.readFileSync(new URL(f, distDir), "utf8"));
+    for (const e of doc.items || []) {
+      assert.equal(/gemini/i.test(JSON.stringify(e)), false, f + " item must not contain gemini: " + e.s);
+      if (e.rf === 1 || e.f === "Redrawn figures") {
+        redrawChecked++;
+        assert.equal(e.cr, "StewardMD original", f + " redraw credit: " + e.s);
+        assert.equal(e.li, "StewardMD original", f + " redraw licence: " + e.s);
+      }
+    }
+  }
+  assert.equal(redrawChecked, src.items.length, "all redraw items present in built kb/dist/imglib");
 });
 
