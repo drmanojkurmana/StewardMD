@@ -256,8 +256,8 @@
     try { G.location.href = u; } catch (e) {}
   }
   function nativeShare(text) {
-    try { var P = G.Capacitor && G.Capacitor.Plugins; if (P && P.Share && P.Share.share) return P.Share.share({ text: text, dialogTitle: "Share" }); } catch (e) {}
-    if (G.navigator && G.navigator.share) return G.navigator.share({ text: text });
+    try { var P = G.Capacitor && G.Capacitor.Plugins; if (P && P.Share && P.Share.share) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ text: text, dialogTitle: "Share" }); } } catch (e) {}
+    if (G.navigator && G.navigator.share) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return G.navigator.share({ text: text }); }
     return Promise.reject(new Error("no share"));
   }
   function social() { return G.PrepSocial && G.PrepSocial.api ? G.PrepSocial : null; }

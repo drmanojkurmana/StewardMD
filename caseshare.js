@@ -263,9 +263,9 @@
     var o=overlay();
     o.querySelector("#csCopyCode").addEventListener("click", function(){ copy(code, "Code copied"); });
     o.querySelector("#csCopyLink").addEventListener("click", function(){ copy(link, "Link copied"); });
-    o.querySelector("#csShareLink").addEventListener("click", function(){ if(window.SMD_IS_NATIVE && window.SMD_NATIVE){ window.SMD_NATIVE.share({title:"StewardMD case "+code, text:"Open StewardMD case "+code+"\n"+link, url:link}).catch(function(){ copy(link,"Link copied"); }); return; } try { if(navigator.share){ navigator.share({title:"StewardMD case "+code, text:"Open StewardMD case "+code, url:link}).catch(function(){}); } else copy(link,"Link copied"); } catch(e){ copy(link,"Link copied"); } });
+    o.querySelector("#csShareLink").addEventListener("click", function(){ if(window.SMD_IS_NATIVE && window.SMD_NATIVE){ window.SMD_NATIVE.share({title:"StewardMD case "+code, text:"Open StewardMD case "+code+"\n"+link, url:link}).catch(function(){ copy(link,"Link copied"); }); return; } try { if(navigator.share){ try{ window.SMD_HAPTICS && SMD_HAPTICS.light(); }catch(e0){} navigator.share({title:"StewardMD case "+code, text:"Open StewardMD case "+code, url:link}).catch(function(){}); } else copy(link,"Link copied"); } catch(e){ copy(link,"Link copied"); } });
   }
-  function copy(t,msg){ try { if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t); toast(msg); return; } } catch(e){} toast(t); }
+  function copy(t,msg){ try { if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ try{ window.SMD_HAPTICS && SMD_HAPTICS.success(); }catch(e0){} }, function(){}); toast(msg); return; } } catch(e){} toast(t); }
 
   function openPrompt(){
     show('<div class="cs-head"><h3>Open shared case</h3><button class="cs-x" data-cs-x aria-label="Close">×</button></div>'

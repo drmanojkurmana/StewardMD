@@ -250,7 +250,7 @@
   background: var(--cx-surface); border: 1px solid var(--cx-line);
   border-radius: var(--cx-r-ctl); color: var(--cx-ink); resize: vertical;
 }
-#clinixRoot .cx-input:focus { outline: 2px solid var(--cx-primary); outline-offset: -1px; }
+#clinixRoot .cx-input:focus { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--cx-ink) 32%, var(--cx-line)); }
 
 #clinixRoot .cx-fb { margin-top: 16px; padding: 14px; border-radius: var(--cx-r-ctl); }
 #clinixRoot .cx-fb--ok { background: var(--cx-ok-bg); }
@@ -1210,7 +1210,7 @@ html.cx-lock .mc-overlay { z-index: 1300; }
   transition: border-color var(--cx-dur, .2s) var(--cx-ease, ease), box-shadow var(--cx-dur, .2s) var(--cx-ease, ease);
 }
 #clinixRoot .cx-input:focus {
-  outline: none; border-color: var(--cx-primary); box-shadow: 0 0 0 3px rgba(15,118,110,.25);
+  outline: none; border-color: color-mix(in srgb, var(--cx-ink) 32%, var(--cx-line)); box-shadow: none;
 }
 
 /* ── Bedside Simulation Cockpit & Vitals Monitor ───────────────────────────── */

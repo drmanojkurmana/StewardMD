@@ -133,7 +133,7 @@ body.dark .pn-root .fo-wk li.td .fo-wkb i { background: var(--pn-fill); }
 .pn-root .fo-stepc .pn-ib { font-size: 20px; line-height: 1; color: var(--pn-text); }
 .pn-root .fo-stepc input { width: 64px; height: 44px; padding: 0 6px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-md); background: var(--pn-s1); color: var(--pn-text); font: 650 18px/1 var(--pn-disp, inherit); font-variant-numeric: tabular-nums; text-align: center; -moz-appearance: textfield; appearance: textfield; }
 .pn-root .fo-stepc input::-webkit-inner-spin-button, .pn-root .fo-stepc input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.pn-root .fo-stepc input:focus-visible { outline: 2px solid var(--pn-pri); outline-offset: 2px; }
+.pn-root .fo-stepc input:focus, .pn-root .fo-stepc input:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--pn-text) 32%, var(--pn-edge)); }
 .pn-root .fo-unit { min-width: 46px; font-size: 13px; color: var(--pn-mut); }
 
 /* Home tile in the Practise grid (prep.js .pn-grid4, owner 2026-11-28: Focus clearly visible). Same tile as its

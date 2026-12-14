@@ -233,6 +233,7 @@
     var native = false;
     try { native = !!(C && (C.isNativePlatform ? C.isNativePlatform() : C.isNative)); } catch (e) {}
     if (native && P.Share && P.Share.share) {
+      try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
       return P.Share.share({
         title: opts.title || "StewardMD",
         text: opts.text || "",
@@ -242,6 +243,7 @@
       });
     }
     if (G.navigator && G.navigator.share) {
+      try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
       return G.navigator.share({ title: opts.title || "StewardMD", text: opts.text || "" });
     }
     return Promise.resolve();
@@ -263,6 +265,7 @@
         })
         .then(function (res) {
           var uri = (res && res.uri) || "";
+          try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
           return P.Share.share({
             title: opts.title || "StewardMD",
             text: opts.text || "",
@@ -274,6 +277,7 @@
     }
     openUrlFallback(dataURL, filename);
     if (G.navigator && G.navigator.share) {
+      try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
       return G.navigator.share({ title: opts.title || "StewardMD", text: opts.text || "" }).catch(function () {});
     }
     return Promise.resolve();
@@ -333,6 +337,7 @@
           })
           .then(function (res) {
             var uri = (res && res.uri) || "";
+            try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
             return P.Share.share({
               title: opts.title || "StewardMD",
               text: opts.text || "",
@@ -371,6 +376,7 @@
         return P.VisionOcr.htmlToPdf({ html: String(html || ""), filename: safeName }).then(function (res) {
           var uri = res && (res.uri || res.path);
           if (!uri) throw new Error("no-pdf");
+          try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
           return P.Share.share({
             title: opts.title || "StewardMD",
             text: opts.text || "",

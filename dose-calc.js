@@ -248,7 +248,7 @@
   if (typeof module !== "undefined" && module.exports) { module.exports = ENGINE; return; }
 
   /* ================================ DATA ================================ */
-  var VER = "dr1", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
+  var VER = "dr2", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
   function gunzipText(gz) {
     // A server that sends the .gz with Content-Encoding: gzip has already inflated it.
     if (!(gz[0] === 0x1f && gz[1] === 0x8b)) return Promise.resolve(new TextDecoder().decode(gz));
@@ -396,7 +396,7 @@
       "#doseCalc input::placeholder{color:var(--dc-mut);opacity:1}",
       "#doseCalc label{display:flex;flex-direction:column;gap:4px;font:600 12.5px var(--dc-f);color:var(--dc-mut);min-width:0}",
       "#doseCalc input,#doseCalc select{width:100%;box-sizing:border-box;font:400 16px var(--dc-f);color:var(--dc-ink);background:var(--dc-fill);border:0;border-radius:10px;padding:10px 12px;min-height:44px;-webkit-appearance:none;appearance:none}",
-      "#doseCalc input:focus,#doseCalc select:focus{outline:2px solid var(--dc-acc);outline-offset:-2px}",
+      "#doseCalc input:focus,#doseCalc select:focus{outline:none;box-shadow:none}",
       "#doseCalc .dc-req{color:var(--dc-bad)}",
       "#doseCalc .dc-age{display:flex;align-items:center;flex:1;min-width:0;gap:10px}#doseCalc .dc-age input{flex:1;min-width:0}#doseCalc .dc-age select{flex:0 0 78px;width:78px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' fill='none' stroke='%23808b90' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5l3.5-3.5L8 5M1 9l3.5 3.5L8 9'/%3E%3C/svg%3E\") right center no-repeat;color:var(--dc-acc);padding:0 14px 0 0;min-height:44px;border-radius:0;text-align:right;text-align-last:right}",
       "#doseCalc .dc-seg{display:flex;flex:0 0 190px;background:var(--dc-fill);border-radius:9px;padding:2px}#doseCalc .dc-seg button{position:relative;flex:1;min-height:32px;border:0;border-radius:7px;background:none;color:var(--dc-ink);font:500 14px var(--dc-f);cursor:pointer;transition:background-color .16s ease-out,box-shadow .16s ease-out}#doseCalc .dc-seg button::after{content:'';position:absolute;inset:-6px 0}#doseCalc .dc-seg button[aria-pressed=true]{background:var(--dc-on);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.16)}#doseCalc button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}#doseCalc button:active{opacity:.65}",
@@ -660,7 +660,7 @@
   function showChip() { var c = root && root.querySelector(".dc-ind [aria-pressed=true]"); if (c) { var st = c.parentNode; st.scrollLeft = Math.max(0, c.offsetLeft - 16); } }
   function resHtml() { return root && root.classList.contains("dc3") ? resultHtml3() : resultHtml(); }
   function copyDose(btn) {
-    var t = S._copy || "", done = function () { haptic(); btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy dose"; }, 1500); };
+    var t = S._copy || "", done = function () { try { if (G.SMD_HAPTICS && G.SMD_HAPTICS.success) G.SMD_HAPTICS.success(); } catch (e0) {} btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy dose"; }, 1500); };
     try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, function () { fallback(); }); return; } } catch (e) {}
     fallback();
     function fallback() { try { var a = D.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0"; D.body.appendChild(a); a.select(); D.execCommand("copy"); a.remove(); done(); } catch (e) {} }

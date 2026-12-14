@@ -84,7 +84,7 @@ html.cme-lock body {
   box-sizing: border-box;
 }
 
-#cmeRoot :focus-visible {
+#cmeRoot :not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]):focus-visible {
   outline: 2px solid var(--cme-accent);
   outline-offset: 2px;
 }

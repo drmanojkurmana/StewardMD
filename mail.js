@@ -202,11 +202,11 @@
     "#smdMail .mm-ib:active{background:var(--mpress);transform:scale(.94)}#smdMail .mm-ib.on{color:var(--mstar)}#smdMail .mm-ib[aria-busy=true]{opacity:.45;pointer-events:none}#smdMail .mm-ib.danger{color:var(--mdanger)}",
     "#smdMail .mm-ib.spin svg{animation:mmSpin .8s linear infinite}@keyframes mmSpin{to{transform:rotate(360deg)}}",
     "@media (hover:hover) and (pointer:fine){#smdMail .mm-ib:hover{background:var(--mpress)}#smdMail .mm-row:hover{background:var(--mpress)}#smdMail .mm-tab:hover{border-color:var(--mmut)}}",
-    "#smdMail :focus-visible{outline:2px solid var(--mp);outline-offset:2px}",
+    "#smdMail :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--mp);outline-offset:2px}",
     "#smdMail .mm-tabs{display:flex;gap:6px;padding:8px 10px;overflow-x:auto;background:var(--mpanel);border-bottom:1px solid var(--mbd);scrollbar-width:none;flex:0 0 auto;overscroll-behavior-x:contain}#smdMail .mm-tabs::-webkit-scrollbar{display:none}",
     "#smdMail .mm-tab{flex:0 0 auto;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--mbd);background:var(--mbg);color:var(--mink);font:600 13px var(--mfont);cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease}#smdMail .mm-tab.on{background:var(--mp);border-color:var(--mp);color:#fff}body.dark #smdMail .mm-tab.on{color:#04211e}",
     "#smdMail .mm-search{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--mpanel);border-bottom:1px solid var(--mbd);flex:0 0 auto}",
-    "#smdMail .mm-sbox{flex:1;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:10px;background:var(--mbg);border:1px solid var(--mbd);color:var(--mmut)}#smdMail .mm-sbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--mink);font:400 16px var(--mfont);padding:8px 0;outline:none}",
+    "#smdMail .mm-sbox{flex:1;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:10px;background:var(--mbg);border:1px solid var(--mbd);color:var(--mmut);transition:border-color 140ms ease}#smdMail .mm-sbox:focus-within{border-color:color-mix(in srgb,var(--mink) 32%,var(--mbd))}#smdMail .mm-sbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--mink);font:400 16px var(--mfont);padding:8px 0;outline:none;box-shadow:none}",
     "#smdMail .mm-link{border:0;background:transparent;color:var(--mp);font:600 15px var(--mfont);min-height:44px;padding:0 6px;cursor:pointer}",
     "#smdMail .mm-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}",
     "#smdMail .mm-list{padding-bottom:env(safe-area-inset-bottom,0px)}#smdMail .mm-msg{background:var(--mpanel)}",
@@ -714,6 +714,7 @@
       var name = String(j.filename || "attachment").replace(/[\/\\:*?"<>|]+/g, "_").slice(0, 120) || "attachment";
       if (G.SMD_IS_NATIVE && P && P.Filesystem && P.Filesystem.writeFile && P.Share && P.Share.share) {
         return P.Filesystem.writeFile({ path: name, data: j.base64, directory: "CACHE" }).then(function (r) {
+          try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
           return P.Share.share({ title: name, files: [r.uri], dialogTitle: "Open or save attachment" });
         });
       }
@@ -1002,6 +1003,7 @@
     var n = row.nextElementSibling;
     if (!n || !n.classList.contains("mm-ferr")) { n = D.createElement("div"); n.className = "mm-ferr"; n.setAttribute("role", "alert"); row.parentNode.insertBefore(n, row.nextSibling); }
     n.textContent = msg;
+    try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {}
     var inp = row.querySelector("input"); if (inp) { inp.setAttribute("aria-invalid", "true"); try { inp.focus(); } catch (e) {} }
   }
   function clearFieldError(t) {

@@ -652,8 +652,8 @@
     } catch (e) { return false; }
   }
   function copyText(text) {
-    if (legacyCopy(text)) { toast("Copied to the clipboard."); return; }
-    var settled = false, finish = function (ok) { if (settled) return; settled = true; toast(ok ? "Copied to the clipboard." : "Could not copy. " + text); };
+    if (legacyCopy(text)) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} toast("Copied to the clipboard."); return; }
+    var settled = false, finish = function (ok) { if (settled) return; settled = true; if (ok) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} } toast(ok ? "Copied to the clipboard." : "Could not copy. " + text); };
     try {
       if (G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
         G.navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(false); });

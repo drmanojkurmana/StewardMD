@@ -911,7 +911,7 @@
     try { var ta = document.createElement("textarea"); ta.value = s; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand && document.execCommand("copy"); document.body.removeChild(ta); return !!okc; } catch (e) { return false; }
   }
   function copyText(s) {
-    function done(okc) { try { G.toast && G.toast(okc ? "Clinic ID copied" : "Could not copy - long-press to select it"); } catch (e) {} }
+    function done(okc) { if (okc) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} } try { G.toast && G.toast(okc ? "Clinic ID copied" : "Could not copy - long-press to select it"); } catch (e) {} }
     try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(s).then(function () { done(true); }, function () { done(legacyCopy(s)); }); return; } } catch (e) {}
     done(legacyCopy(s));
   }

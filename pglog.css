@@ -194,7 +194,7 @@ html.pgl-lock, html.pgl-lock body { overflow: hidden; }
 #pglogRoot select { background-image: none; }
 #pglogRoot textarea { min-height: 86px; resize: vertical; line-height: 1.45; }
 #pglogRoot input:focus, #pglogRoot select:focus, #pglogRoot textarea:focus {
-  outline: 2px solid color-mix(in srgb, var(--pgl-primary) 45%, transparent); outline-offset: 1px; border-color: var(--pgl-primary);
+  outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--pgl-ink) 32%, var(--pgl-line));
 }
 #pglogRoot .pgl-err { color: var(--pgl-bad); font-size: 12px; font-weight: 600; margin-top: 4px; }
 #pglogRoot .pgl-field.bad input, #pglogRoot .pgl-field.bad select, #pglogRoot .pgl-field.bad textarea { border-color: var(--pgl-bad); }

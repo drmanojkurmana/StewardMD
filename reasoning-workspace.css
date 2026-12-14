@@ -189,7 +189,7 @@ body.dark #dxOverlay.dx-simple .ev-top { background:none; }
 body.dark #dxOverlay.dx-simple .ev-top-ic { background:var(--paper); border-color:var(--dx-border); }
 body.dark #dxOverlay.dx-simple .ev-top-title { color:var(--ink); }
 body.dark #dxOverlay.dx-simple .ev-top-sub { color:var(--teal); }
-#dxOverlay :is(button,input,textarea,[role=button]):focus-visible { outline:3px solid var(--dx-accent); outline-offset:3px; }
+#dxOverlay :is(button,[role=button]):focus-visible { outline:3px solid var(--dx-accent); outline-offset:3px; }
 #dxOverlay h2[tabindex='-1']:focus { outline:none; }
 @media(min-width:1024px) { #dxOverlay .dx-body { display:grid; grid-template-columns:minmax(360px,.85fr) minmax(0,1.15fr); gap:32px; align-items:start; } #dxOverlay .dx-review { padding-top:0; } #dxOverlay .dx-work-nav { padding-inline:max(20px,calc((100vw - 1000px)/2)); } }
 @media(max-width:360px) { #dxOverlay .dx-top { padding-inline:10px; gap:8px; } #dxOverlay .dx-title { font-size:16px; } #dxOverlay .dx-body { padding-inline:14px; } #dxOverlay .dx-work-nav { padding-inline:10px; } #dxOverlay .dx-work-nav button { font-size:12px; } }

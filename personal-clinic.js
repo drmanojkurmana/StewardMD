@@ -1140,6 +1140,7 @@
           errEl.hidden = false;
         }
         if (targetInp) setFieldError(targetInp, "pcSetupErr", true);
+        if (msg) { try { window.SMD_HAPTICS && SMD_HAPTICS.error(); } catch (e0) {} }
       }
       if (pw.length < 12) { showErr("Use at least 12 characters for your clinic passcode.", pwInp); return; }
       if (pw !== pw2) { showErr("Passcodes do not match.", pw2Inp); return; }
@@ -1601,7 +1602,7 @@
       "body.dark #smdClinic{--pc-bg:#071318;--pc-surface:#0D1D23;--pc-surface-2:#132830;--pc-ink:#EDF3F5;--pc-muted:#9CB3BE;--pc-faint:#8CA5B2;--pc-line:#1E353E;--pc-accent:#42CDB5;--pc-accent-on:#071318;--pc-accent-text:#42CDB5;--pc-accent-soft:#0F2B2A;--pc-ok:#5EE0A3;--pc-ok-bg:#0B281B;--pc-ok-line:#1C4D37;--pc-warn:#F0C060;--pc-warn-bg:#261C06;--pc-warn-line:#5C4310;--pc-bad:#F27484;--pc-bad-bg:#2B0D14;--pc-bad-line:#611F2D}",
       "#smdClinic.on{display:flex}",
       "#smdClinic *,#smdClinic *::before,#smdClinic *::after{box-sizing:border-box}",
-      "#smdClinic :focus-visible{outline:2px solid var(--pc-accent);outline-offset:2px}",
+      "#smdClinic :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--pc-accent);outline-offset:2px}",
       "#smdClinic .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}",
       "#smdClinic .pc-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--pc-surface);border-bottom:1px solid var(--pc-line)}",
       "#smdClinic .pc-top-acts{display:flex;align-items:center;gap:8px}",

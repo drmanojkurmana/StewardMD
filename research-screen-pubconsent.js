@@ -821,7 +821,7 @@
       "#researchMD .rmd-pubconsent-screen .rmd-ce-btn[aria-pressed=\"true\"], .rmd-pubconsent-screen .rmd-ce-btn[aria-pressed=\"true\"] { background: var(--rmd-acc-soft, #e4e9f8); color: var(--rmd-acc, #1b41bf); border-color: var(--rmd-acc, #1b41bf); }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-btn svg, .rmd-pubconsent-screen .rmd-ce-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-body, .rmd-pubconsent-screen .rmd-ce-body { min-height: 180px; max-height: 360px; overflow-y: auto; padding: 12px; border: 1px solid var(--rmd-line, #e5ddce); border-radius: 8px; background: var(--rmd-bg, #f8f1e4); color: var(--rmd-ink, #111c44); font-size: 15px; line-height: 1.6; outline: none; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }",
-      "#researchMD .rmd-pubconsent-screen .rmd-ce-body:focus, .rmd-pubconsent-screen .rmd-ce-body:focus { border-color: var(--rmd-acc, #1b41bf); box-shadow: 0 0 0 2px var(--rmd-acc-soft, #e4e9f8); }",
+      "#researchMD .rmd-pubconsent-screen .rmd-ce-body:focus, #researchMD .rmd-pubconsent-screen .rmd-ce-body:focus-visible, .rmd-pubconsent-screen .rmd-ce-body:focus, .rmd-pubconsent-screen .rmd-ce-body:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink, #111c44) 30%, var(--rmd-line, #e5ddce)); }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-body[data-empty=\"true\"]:before, .rmd-pubconsent-screen .rmd-ce-body[data-empty=\"true\"]:before { content: attr(data-placeholder); color: var(--rmd-mut, #5b607a); pointer-events: none; }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-body p, #researchMD .rmd-pubconsent-screen .rmd-consent-rich-view p, .rmd-pubconsent-screen .rmd-ce-body p, .rmd-pubconsent-screen .rmd-consent-rich-view p { margin: 0 0 8px; }",
       "#researchMD .rmd-pubconsent-screen .rmd-ce-body p:last-child, #researchMD .rmd-pubconsent-screen .rmd-consent-rich-view p:last-child, .rmd-pubconsent-screen .rmd-ce-body p:last-child, .rmd-pubconsent-screen .rmd-consent-rich-view p:last-child { margin-bottom: 0; }",
@@ -1966,6 +1966,7 @@
         var sCode = langCodeFor(sName);
         var textToCopy = (sCode !== "en" && sName !== "English" && saved.local) ? saved.local : (saved.english || "");
         var markCopied = function () {
+          try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {}
           copyBtn.textContent = "Copied!";
           setTimeout(function () { copyBtn.textContent = "Copy"; }, 2000);
         };

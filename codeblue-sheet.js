@@ -366,6 +366,7 @@
       try {
         if (nav.clipboard && typeof nav.clipboard.writeText === "function") {
           return nav.clipboard.writeText(text).then(function () {
+            try { if (typeof window !== "undefined" && window.SMD_HAPTICS && window.SMD_HAPTICS.success) window.SMD_HAPTICS.success(); } catch (e0) {}
             setStatus(handle, "Copied to clipboard.");
           }, function () {
             setStatus(handle, "Copy failed. The sheet text is on screen.");

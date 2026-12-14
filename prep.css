@@ -318,7 +318,7 @@ body.dark .pn-root .pn-link { color: var(--pn-pri); }
 /* ---- search ---- */
 .pn-root .pn-sl { display: flex; flex-direction: column; gap: 6px; }
 .pn-root .pn-in { width: 100%; min-height: 50px; padding: 0 16px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-md); background: var(--pn-card); color: var(--pn-text); font: inherit; font-size: 16px; transition: border-color var(--pn-d-press) ease, box-shadow var(--pn-d-press) ease; }
-.pn-root .pn-in:focus { outline: none; border-color: var(--pn-pri); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pn-pri) 22%, transparent); }
+.pn-root .pn-in:focus { outline: none; border-color: color-mix(in srgb, var(--pn-text) 32%, var(--pn-edge)); box-shadow: none; }
 
 /* ---- question runner ---- */
 .pn-root .pn-run { gap: 14px; }
@@ -1412,11 +1412,11 @@ body.dark .pn-root .pn-tabs { background: var(--pn-s1); }
 .pn-root .pn-tab { border-radius: 9px; color: var(--pn-mut); font-weight: 600; transition: background-color var(--pn-d-quick) ease, color var(--pn-d-quick) ease, box-shadow var(--pn-d-quick) ease; }
 .pn-root .pn-tab.on { background: var(--pn-seg); color: var(--pn-text); box-shadow: var(--pn-shadow); }
 
-/* Fields: a filled well, the focus ring in the accent. */
-.pn-root .pn-in { border: 0; border-radius: var(--pn-r-md); background: var(--pn-card); box-shadow: var(--pn-elev); }
+/* Fields: a filled well, calm focus without a coloured ring. */
+.pn-root .pn-in { border: 1px solid transparent; border-radius: var(--pn-r-md); background: var(--pn-card); box-shadow: var(--pn-elev); }
 body.dark .pn-root .pn-in { background: var(--pn-s1); box-shadow: none; }
 .pn-root .pn-sheet .pn-in { background: var(--pn-s1); box-shadow: none; }
-.pn-root .pn-in:focus { box-shadow: 0 0 0 2px var(--pn-pri); }
+.pn-root .pn-in:focus { outline: none; border-color: color-mix(in srgb, var(--pn-text) 28%, var(--pn-edge)); box-shadow: none; }
 
 /* Meters and progress: capsules. */
 .pn-root :is(.pn-prog, .pn-meter, .pn-lvbar, .pl-sbar, .pl-lvbar, .pn-yq-bar, .pn-dlbar, .pn-mm-bar) { height: 5px; border-radius: 3px; }

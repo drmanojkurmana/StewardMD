@@ -920,7 +920,7 @@
       lpT = setTimeout(function () {
         if (!pd || pd.moved) return;
         pd.long = true;
-        try { if (navigator.vibrate) navigator.vibrate(10); } catch (x) {}
+        try { if (window.SMD_HAPTICS && SMD_HAPTICS.medium) SMD_HAPTICS.medium(); } catch (x) {}
         if (opts.onLongPress) { try { opts.onLongPress(); } catch (x) {} }
       }, 560);
     }

@@ -1738,7 +1738,7 @@
   background: var(--kx-card); color: var(--kx-text);
   font: 500 14px/1.45 var(--kx-sans); -webkit-appearance: none;
 }
-#kardioxRoot .kx-note-ta:focus { outline: none; border-color: var(--kx-primary); box-shadow: 0 0 0 3px var(--kx-soft); }
+#kardioxRoot .kx-note-ta:focus { outline: none; border-color: color-mix(in srgb, var(--kx-text) 32%, var(--kx-hairline)); box-shadow: none; }
 #kardioxRoot .kx-note-actions { display: flex; gap: 10px; }
 #kardioxRoot .kx-note-actions .kx-btn { flex: 1; }
 

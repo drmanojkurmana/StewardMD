@@ -135,7 +135,7 @@
      * compares click targets against it. */
     return '<div id="proPay" style="--pp-f:-apple-system,BlinkMacSystemFont,\'SF Pro Text\',\'SF Pro Display\',system-ui,\'Helvetica Neue\',sans-serif;position:fixed;inset:0;z-index:760;background:rgba(6,14,20,.5);display:flex;align-items:flex-end;justify-content:center;font-family:var(--pp-f);-webkit-font-smoothing:antialiased">' +
       '<div role="dialog" aria-modal="true" aria-label="StewardMD Pro" style="background:var(--paper,#f6f7f5);color:var(--ink,#14202b);width:100%;max-width:520px;max-height:calc(100vh - env(safe-area-inset-top, 0px) - 14px);max-height:calc(100dvh - env(safe-area-inset-top, 0px) - 14px);overflow:auto;border-radius:20px 20px 0 0;box-shadow:0 -12px 44px rgba(0,0,0,.28)">' + inner + '</div>' +
-      '<style>#proPay button:focus-visible,#proPay input:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}</style></div>';
+      '<style>#proPay button:focus-visible,#proPay input[type="radio"]:focus-visible,#proPay input[type="checkbox"]:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}</style></div>';
   }
   // Header for the other sheets (loading, AI limit, token top-up). The Pro sheet uses hero().
   function header(sub) {

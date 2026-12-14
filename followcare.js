@@ -260,7 +260,7 @@
       "body.dark .fc-sheet.fcai .fc-btn:hover,body.v3-dark .fc-sheet.fcai .fc-btn:hover{filter:brightness(1.08);box-shadow:0 20px 44px -12px rgba(34,211,191,.95)}body.dark .fc-sheet.fcai .fc-btn:active,body.v3-dark .fc-sheet.fcai .fc-btn:active{transform:translateY(1px) scale(.99)}",
       "body.dark .fc-sheet.fcai .fc-btn.sec,body.v3-dark .fc-sheet.fcai .fc-btn.sec{background:rgba(94,234,212,.07);color:#8ef0df;border:1px solid rgba(94,234,212,.38);box-shadow:none}",
       "body.dark .fc-sheet.fcai .fc-field input,body.dark .fc-sheet.fcai .fc-field select,body.dark .fc-sheet.fcai .fc-ta,body.dark .fc-sheet.fcai input,body.dark .fc-sheet.fcai select,body.dark .fc-sheet.fcai textarea,body.v3-dark .fc-sheet.fcai .fc-field input,body.v3-dark .fc-sheet.fcai .fc-field select,body.v3-dark .fc-sheet.fcai .fc-ta,body.v3-dark .fc-sheet.fcai input,body.v3-dark .fc-sheet.fcai select,body.v3-dark .fc-sheet.fcai textarea{background:rgba(6,20,24,.72);border:1px solid rgba(94,234,212,.22);color:#e9f6f3;border-radius:12px}",
-      "body.dark .fc-sheet.fcai .fc-field input:focus,body.dark .fc-sheet.fcai select:focus,body.dark .fc-sheet.fcai textarea:focus,body.v3-dark .fc-sheet.fcai .fc-field input:focus,body.v3-dark .fc-sheet.fcai select:focus,body.v3-dark .fc-sheet.fcai textarea:focus{outline:none;border-color:rgba(94,234,212,.6);box-shadow:0 0 0 3px rgba(94,234,212,.16)}",
+      "body.dark .fc-sheet.fcai .fc-field input:focus,body.dark .fc-sheet.fcai select:focus,body.dark .fc-sheet.fcai textarea:focus,body.v3-dark .fc-sheet.fcai .fc-field input:focus,body.v3-dark .fc-sheet.fcai select:focus,body.v3-dark .fc-sheet.fcai textarea:focus{outline:none;border-color:rgba(148,163,184,.48);box-shadow:none}",
       "body.dark .fc-sheet.fcai .fc-field label,body.v3-dark .fc-sheet.fcai .fc-field label{color:#bcd6d1}body.dark .fc-sheet.fcai .fc-empty,body.v3-dark .fc-sheet.fcai .fc-empty{color:#82a09b}",
       "body.dark .fc-sheet.fcai .fc-tmpl,body.v3-dark .fc-sheet.fcai .fc-tmpl{background:rgba(94,234,212,.06);border:1px solid rgba(94,234,212,.22);color:#bff3ea}",
       "body.dark .fc-sheet.fcai .fc-ai-draft,body.v3-dark .fc-sheet.fcai .fc-ai-draft{border-color:rgba(94,234,212,.5);color:#8ef0df;background:rgba(94,234,212,.06)}",
@@ -339,10 +339,10 @@
        * external keyboard (or any switch/AT user) had no idea where they were. Browser defaults do
        * not survive here because these are restyled buttons and divs. :focus-visible keeps it off
        * the pointer path, so nothing changes for touch. */
-      ".fc-sheet :focus-visible{outline:2.5px solid #0e6e63;outline-offset:2px;border-radius:10px}",
+      ".fc-sheet :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2.5px solid #0e6e63;outline-offset:2px;border-radius:10px}",
       // On the teal header a teal ring is invisible, so the ring inverts there.
-      ".fc-hd :focus-visible{outline-color:#fff;outline-offset:2px}",
-      "body.dark .fc-sheet :focus-visible,body.v3-dark .fc-sheet :focus-visible{outline-color:#5eead4}",
+      ".fc-hd :not(input,textarea,select,[contenteditable]):focus-visible{outline-color:#fff;outline-offset:2px}",
+      "body.dark .fc-sheet :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible,body.v3-dark .fc-sheet :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline-color:#5eead4}",
 
       /* == Reduced motion =====================================================================
        * The JS guard (_RM) only covers the motion.dev helpers. It never covered the CSS: UI v2 adds
@@ -620,9 +620,9 @@
       submit.addEventListener("click", function () {
         errBox.innerHTML = "";
         var v = validateEnroll(form, PATHWAYS ? { get: function (id) { return PATHWAYS.filter(function (p) { return p.id === id; })[0]; } } : null);
-        if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); return; }
-        if (!form.consentAttested) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("consent_required") })); return; }
-        if (form.isMinor && String(form.guardianPhone).replace(/[^\d]/g, "").length < 10) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("guardian_required") })); return; }
+        if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
+        if (!form.consentAttested) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("consent_required") })); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
+        if (form.isMinor && String(form.guardianPhone).replace(/[^\d]/g, "").length < 10) { errBox.appendChild(h("div", { "class": "fc-err", text: enrollError("guardian_required") })); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
         var payload = Object.assign({}, v.value, { consentAttested: true, isMinor: form.isMinor, guardianPhone: form.guardianPhone });
         submit.disabled = true; submit.textContent = "Creating…";
         API.enroll(payload).then(function (res) {
@@ -750,8 +750,8 @@
     load();
   }
   function shareLink(link) {
-    try { if (G.navigator && navigator.share) { navigator.share({ title: "Your recovery check-in", text: "Open your StewardMD recovery check-in:", url: link }); return; } } catch (e) {}
-    try { if (G.navigator && navigator.clipboard) { navigator.clipboard.writeText(link); toast("Link copied"); return; } } catch (e) {}
+    try { if (G.navigator && navigator.share) { navigator.share({ title: "Your recovery check-in", text: "Open your StewardMD recovery check-in:", url: link }); try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {} return; } } catch (e) {}
+    try { if (G.navigator && navigator.clipboard) { navigator.clipboard.writeText(link).then(function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); toast("Link copied"); return; } } catch (e) {}
     toast("Copy this link: " + link);
   }
 
@@ -1157,7 +1157,7 @@
     submit.addEventListener("click", function () {
       errBox.innerHTML = "";
       var v = CM.validateAction(type, form);
-      if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); return; }
+      if (!v.ok) { Object.keys(v.errors).forEach(function (k) { errBox.appendChild(h("div", { "class": "fc-err", text: v.errors[k] })); }); try { G.SMD_HAPTICS && G.SMD_HAPTICS.error(); } catch (e0) {} return; }
       if (def.confirm) {
         var q = type === "emergency" ? "Send this emergency advisory to the patient now?" : "Close this FollowCare episode? The patient will be told their follow-up is complete.";
         if (!(G.confirm && confirm(q))) return;

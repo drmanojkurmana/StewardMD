@@ -513,8 +513,8 @@ body.dark .ot-header { background: rgba(14, 17, 23, 0.85); }
 }
 body.dark .ot-search-box { background: rgba(255, 255, 255, 0.06); }
 .ot-search-box:focus-within {
-  background: var(--ot-card); border-color: var(--ot-accent);
-  box-shadow: 0 0 0 3.5px var(--ot-accent-glow);
+  background: var(--ot-card); border-color: color-mix(in srgb, var(--ot-ink) 32%, var(--ot-line));
+  box-shadow: none;
 }
 .ot-search-box .material-symbols-outlined { font-size: 20px; color: var(--ot-faint); flex: 0 0 auto; }
 .ot-search-input {
@@ -2396,7 +2396,7 @@ body.dark .ot-search-box { background: rgba(255, 255, 255, 0.06); }
   background: var(--ot-card); color: var(--ot-ink); font: 600 13.5px var(--ot-font, system-ui); outline: none;
 }
 .ot-calc-f input:focus, .ot-calc-f select:focus {
-  border-color: var(--ot-accent); box-shadow: 0 0 0 3px var(--ot-accent-glow);
+  outline: none; border-color: color-mix(in srgb, var(--ot-ink) 32%, var(--ot-line)); box-shadow: none;
 }
 .ot-calc-f-wide { grid-column: 1 / -1; }
 .ot-calc-auc-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

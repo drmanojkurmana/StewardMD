@@ -247,17 +247,17 @@
     "#smdStory .ss-in .ss-cta{opacity:1;transform:none}#smdStory .ss-cta:active{transform:scale(.97)}" +
     "#smdStory .ss-cta::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:ss-sheen 2.8s ease-in-out 1.4s infinite}" +
     "@keyframes ss-sheen{0%{left:-60%}45%,100%{left:130%}}" +
-    "#smdStory :focus-visible{outline:2px solid #efc07b;outline-offset:2px}#smdStory .ss-l:focus{outline:none}" +
+    "#smdStory :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid #efc07b;outline-offset:2px}#smdStory .ss-l:focus{outline:none}" +
     "#smdStory .ss-hint{margin:0;font-size:12px;color:rgba(245,243,238,.45);pointer-events:none;transition:opacity .6s ease}" +
     // The onboarding opener: owner palette, no glow, no sheen, no frosted glass; the fifth option spans the row.
     "#smdStory.ss-ob2 .ss-glow,#smdStory.ss-ob2 .ss-cta::after{display:none}#smdStory.ss-ob2 .ss-opt{-webkit-backdrop-filter:none;backdrop-filter:none;background:#141414;border-color:rgba(255,255,255,.12)}" +
-    "#smdStory.ss-ob2 .ss-opt:last-child:nth-child(odd){grid-column:1/-1}#smdStory.ss-ob2 .ss-opt.on{background:#f2f2f0;color:#0a0a0a}#smdStory.ss-ob2 :focus-visible{outline-color:#1f9e8a}" +
+    "#smdStory.ss-ob2 .ss-opt:last-child:nth-child(odd){grid-column:1/-1}#smdStory.ss-ob2 .ss-opt.on{background:#f2f2f0;color:#0a0a0a}#smdStory.ss-ob2 :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline-color:#1f9e8a}" +
     "#smdStory.ss-pairmode .ss-skip{display:none}" +
     // Light phone: the same black-and-white look, inverted.
     "#smdStory.ss-light{color:#141414}#smdStory.ss-light .ss-bars i{background:rgba(0,0,0,.14)}#smdStory.ss-light .ss-bars b{background:#141414}" +
     "#smdStory.ss-light .ss-l + .ss-l{color:rgba(20,20,20,.66)}#smdStory.ss-light .ss-l em{color:#075c50}#smdStory.ss-light .ss-src,#smdStory.ss-light .ss-hint{color:rgba(20,20,20,.5)}" +
     "#smdStory.ss-light .ss-skip{background:rgba(0,0,0,.06)}" +
-    "#smdStory.ss-light .ss-cta{background:#141414;color:#f6f5f2}#smdStory.ss-light :focus-visible{outline-color:#075c50}" +
+    "#smdStory.ss-light .ss-cta{background:#141414;color:#f6f5f2}#smdStory.ss-light :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline-color:#075c50}" +
     "@media (prefers-reduced-motion:reduce){#smdStory,#smdStory .ss-w,#smdStory .ss-opt,#smdStory .ss-cta,#smdStory .ss-glow{transition:none;animation:none}#smdStory .ss-w{filter:none;transform:none}#smdStory .ss-cta::after{display:none}}";
 
   var S = null; // the running story

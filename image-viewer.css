@@ -58,7 +58,7 @@
 .izr-b { min-height: 44px; padding: 0 16px; border: 1px solid #c9cfd8; border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .izr-send { border-color: #0f766e; background: #0f766e; color: #fff; }
 .izr-send:disabled { opacity: .55; }
-.izr :focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+.izr :not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]):focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
 body.dark .izr-card { background: #171b22; color: #eef1f5; }
 body.dark :is(.izr-sub, .izr-reasons legend, .izr-l, .izr-fname, .izr-note) { color: #aab3c0; }
 body.dark .izr-r, body.dark .izr-card textarea { border-color: #2e3542; background: #10141a; }

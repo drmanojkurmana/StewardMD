@@ -41,3 +41,20 @@ html:not(.no-native-feel) :is(input, textarea, [contenteditable], [contenteditab
   -webkit-touch-callout: default;
   touch-action: manipulation;
 }
+
+/* Calm focus: text-entry fields, selects and contenteditable never draw a focus outline or box-shadow ring.
+ * Container wrappers convey focus subtly via :focus-within border-color shifts where present. */
+html:not(.no-native-feel) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"]), textarea, select, [contenteditable]):is(:focus, :focus-visible) {
+  outline: none;
+  outline-offset: 0;
+  box-shadow: none;
+}
+/* Ophthalmos CSS is byte-synced with its module repo (test/ophthalmos-sync.json), so its rings are calmed here. */
+html:not(.no-native-feel) .mcq-search input:focus-visible,
+html:not(.no-native-feel) .nr-field select:focus-visible,
+html:not(.no-native-feel) .nr-sel:focus-visible {
+  outline: none;
+}
+html:not(.no-native-feel) .tl-box:focus-within {
+  box-shadow: none;
+}

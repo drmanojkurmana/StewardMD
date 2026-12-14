@@ -1542,7 +1542,7 @@
     if (!text) { toast("Nothing to copy."); return; }
     try {
       if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { toast("Report copied."); }).catch(function () { toast("Couldn't copy report."); });
+        navigator.clipboard.writeText(text).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Report copied."); }).catch(function () { toast("Couldn't copy report."); });
         return;
       }
     } catch (e) {}
