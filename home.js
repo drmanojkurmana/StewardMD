@@ -629,7 +629,7 @@
     var apis = [
       window.ATLAS && window.ATLAS.close,
     window.DX && window.DX.close, window.ELYTE && window.ELYTE.close,
-      window.MEDCALC && window.MEDCALC.close, window.INF && window.INF.close,
+      window.MEDCALC && window.MEDCALC.close, window.INF && window.INF.close, window.ENDOLAB && window.ENDOLAB.close,
       window.MEDDB && window.MEDDB.close, window.SB && window.SB.closeRef,
       window.SB && window.SB.close, window.ABG && window.ABG.close,
       window.closeCalc, window.closeMyCases, window.closeSearch
@@ -1166,6 +1166,13 @@
       if (!t || !homeToolEligible(t)) return;
       modHold("TOKOS");
       if (window.TOKOS && TOKOS.open) TOKOS.open(); else toast("Tokós loading…");
+    },
+    // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): same quiet no-op when its flag is off.
+    endolab: function () {
+      var t = HOME_TOOLS.filter(function (x) { return x.act === "endolab"; })[0];
+      if (!t || !homeToolEligible(t)) return;
+      modHold("ENDOLAB");
+      if (window.ENDOLAB && ENDOLAB.open) ENDOLAB.open(); else toast("Endoscopy Lab loading…");
     },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): same quiet no-op when its flag is off.
     // opts: PREP.open options from a nudge tap (plan, due reviews, a subject, friends); an open PrepNucleus reopens there.
@@ -2308,6 +2315,11 @@
     // obstetrician approves each case in the Review Desk.
     { act: "tokos", ic: "monitor_heart", tt: "Tokós", sub: "Learn O&G and CTG",
       eligible: function () { try { var q = (location.search.match(/[?&]tokos=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_tokos") !== "0"; } catch (e) { return true; } } },
+    // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): an OGD and colonoscopy simulator with
+    // drawn views (steer, photo set, mark and grade lesions: Forrest, Los Angeles, Paris, Boston). Default ON;
+    // kill switch smd_endolab="0" or ?endolab=0. Content is ai_drafted: the overlay carries the draft mark.
+    { act: "endolab", ic: "gastroenterology", tt: "Endoscopy Lab", sub: "Steer a scope, grade lesions",
+      eligible: function () { try { var q = (location.search.match(/[?&]endolab=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_endolab") !== "0"; } catch (e) { return true; } } },
     // PrepNucleus (prep.js, loaded on first open by prep-loader.js): the NEET-PG, INI-CET, NEET-SS and USMLE question
     // bank (vault/plans/PrepNucleus.md). ON for all (owner 2026-10-06); smd_prep="0" or ?prep=0 hides it.
     { act: "prep", ic: "quiz", anim: "prep", tt: "PrepNucleus", sub: "NEET-PG and exam questions",

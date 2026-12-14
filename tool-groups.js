@@ -15,7 +15,7 @@
   var ROLE_ORDER = ["student", "intern", "resident", "doctor"];
   var GROUPS = [
     { role: "student", tt: "Students", sub: "Learn and practise",
-      acts: ["clinix", "prep", "kxlearn", "atlas", "ophthalmos", "tokos", "narke", "guidelines", "codeblue", "research"] },
+      acts: ["clinix", "prep", "kxlearn", "atlas", "ophthalmos", "tokos", "narke", "endolab", "guidelines", "codeblue", "research"] },
     { role: "intern", tt: "Interns", sub: "Bedside and ward work",
       acts: ["startcase", "reasoning", "askai", "drugmenu", "calculators", "dosecalc", "dosing", "insulin", "electrolytes",
         "interactions", "syndromes", "antibiogram", "neo", "icu", "speckit", "docs", "dictate", "icdsearch"] },
@@ -51,6 +51,7 @@
     atlas: "Radiological anatomy atlas.",
     ophthalmos: "Eye imaging clinic trainer.",
     tokos: "Obstetrics and gynaecology: learn, CTG clinic, drills.",
+    endolab: "Endoscopy simulator: steer, find and grade lesions.",
     prep: "NEET-PG, INI-CET, NEET-SS and USMLE question bank.",
     narke: "Anaesthesia learning with working equipment models.",
     electrolytes: "Correct sodium, potassium and other electrolytes.",
@@ -90,7 +91,7 @@
     emergency: ["icu", "kardiox"], "general-surgery": ["surgx", "staging"], orthopaedics: ["surgx", "atlas"],
     cardiology: ["kardiox", "kxlearn"], pulmonology: ["thorex"], dermatology: ["sknx"], "cancer-screening": ["oncotree", "staging"],
     "diabetes-endocrine": ["insulin", "electrolytes"], "nephrology-urology": ["electrolytes", "dosecalc"], neurology: ["atlas"],
-    "community-medicine": ["govschemes"]
+    "community-medicine": ["govschemes"], "gastro-hepatology": ["endolab"]
   };
   var MAX_STARTER = 8, MAX_RECENT = 4, RECENT_KEY = "smd_tools_recent";
 
@@ -162,7 +163,7 @@
    * Flag: smd_home_tabs, default ON; "0" (localStorage) or ?hometabs=0 restores the single grid. */
   var TASKS = [
     { id: "learn", tt: "Learn", sub: "Study, practise and prepare for exams",
-      acts: ["prep", "kxlearn", "clinix", "atlas", "ophthalmos", "tokos", "narke", "guidelines", "research"] },
+      acts: ["prep", "kxlearn", "clinix", "atlas", "ophthalmos", "tokos", "narke", "endolab", "guidelines", "research"] },
     { id: "bedside", tt: "Bedside", sub: "For the patient in front of you",
       acts: ["dosecalc", "icu", "neo", "codeblue", "insulin", "electrolytes", "interactions", "speckit", "surgx", "oncohome", "oncotree",
         "staging", "kardiox", "thorex", "sknx", "retinalscan", "docs", "dictate", "icdsearch"] },
@@ -174,7 +175,7 @@
   // Every branch also offers its Specialty Kit (the speckit tile, named after the kit).
   var BRANCHES = [
     { id: "medicine", tt: "Medicine", kits: ["diabetes-endocrine", "nephrology-urology", "gastro-hepatology", "rheumatology", "geriatrics"],
-      acts: ["insulin", "electrolytes", "dosecalc", "kxlearn", "guidelines"] },
+      acts: ["insulin", "electrolytes", "dosecalc", "endolab", "kxlearn", "guidelines"] },
     { id: "surgery", tt: "Surgery", kits: ["general-surgery"], acts: ["surgx", "staging", "atlas", "codeblue"] },
     { id: "oncology", tt: "Oncology", kits: ["cancer-screening"], acts: ["oncohome", "oncotree", "staging", "surgx"] },
     { id: "obgyn", tt: "O&G", kits: ["obgyn"], acts: ["tokos", "neo", "docs"] },
@@ -264,6 +265,7 @@
     retinalscan: ["fundus", "retina", "retinopathy", "diabetic eye"],
     ophthalmos: ["eye", "oct", "slit lamp", "glaucoma", "cataract"],
     tokos: ["pregnan", "ctg", "labour", "labor", "obstetric", "antenatal", "gynae", "pph"],
+    endolab: ["endoscop", "colonoscop", "ogd", "gastroscop", "polyp", "forrest", "oesophagitis", "esophagitis", "bowel prep", "upper gi bleed"],
     narke: ["anaesthe", "anesthe", "airway", "intubat", "capnog", "nerve block", "spinal", "ventilator"],
     prep: ["neet", "inicet", "ini-cet", "usmle", "mcq", "exam", "question bank", "pyq", "fmge", "next exam"],
     clinix: ["osce", "viva", "examination skill", "clinical exam", "case presentation", "history taking"],
