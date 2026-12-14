@@ -8581,6 +8581,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         bubble.insertBefore(strip, before || null);
         try { if (!active && cacheKey && (cacheKey in _maikCache)) _maikCache[cacheKey] = bubble.innerHTML; } catch (e) {}
         try { var lb = document.getElementById("maikBody") || body; if (lb) { _maikBodyHTML = lb.innerHTML; maikSaveThread(_maikBodyHTML); } } catch (e) {}
+        try { if (!rmOff && window.KBFigure && window.KBFigure.wire) window.KBFigure.wire(strip, { selector: "img.maik-rfig-img" }); } catch (e) {}
       }).catch(function () {});
     }
     function maikRenderAnswer(think, r, pkg, active, cacheKey, topicLabel, question, depth, assume) {
@@ -9977,6 +9978,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); save(); } else if (e.key === "Escape") done(); });
     }
     function maikRewire(host, q) {
+      try { if (window.KBFigure && window.KBFigure.wire && host.querySelector(".maik-rfigs")) window.KBFigure.wire(host, { selector: "img.maik-rfig-img" }); } catch (e) {}
       var rx = host.querySelector(".maik-rx");
       if (rx) rx.addEventListener("click", function () { try { SMD_RX.open({ topic: q, answerText: maikAnswerText(host) }); } catch (e) {} });
       Array.prototype.forEach.call(host.querySelectorAll(".maik-fb-q"), function (s) { if (/^Was this helpful\?$/.test(s.textContent.trim())) s.textContent = ""; });
