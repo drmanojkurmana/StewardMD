@@ -249,6 +249,13 @@
     // The image is laid out at the largest size that fits the stage (a small image is enlarged to fit too).
     if (v.img.complete && v.img.naturalWidth) fit(v); else v.img.addEventListener("load", function () { if (V === v) { fit(v); apply(v, false); } });
     st.addEventListener("pointerdown", function () { try { el.focus({ preventScroll: true }); } catch (x) {} }, true);
+    var preventCtx = function (e) { e.preventDefault(); };
+    el.addEventListener("contextmenu", preventCtx);
+    if (v.img) {
+      v.img.draggable = false;
+      try { v.img.style.webkitTouchCallout = "none"; v.img.style.webkitUserSelect = "none"; v.img.style.userSelect = "none"; } catch (x) {}
+      v.img.addEventListener("contextmenu", preventCtx);
+    }
   }
   // A double tap (two taps within 300 ms and 32 px) zooms to 2.5x at the tap, or back to fit when zoomed.
   function onTap(v, x, y) {

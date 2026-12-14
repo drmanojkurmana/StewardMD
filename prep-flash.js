@@ -263,8 +263,9 @@
   function cardRedrawHtml(c) {
     if (!c || !host || !host.redrawFigsOn || !host.redrawFigsOn() || !host.redrawFigsHtml) return "";
     var d = host.redrawLinksData && host.redrawLinksData();
-    if (!d || !d.modules || !d.figures || !c._m) return "";
-    var ids = d.modules[c._m];
+    if (!d || !d.figures) return "";
+    var kbId = c.src && c.src.kb ? String(c.src.kb) : "";
+    var ids = (kbId && d.kb && d.kb[kbId]) || (c._m && d.modules && d.modules[c._m]) || null;
     if (!ids || !ids.length) return "";
     var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean);
     if (figs.length > 1) {

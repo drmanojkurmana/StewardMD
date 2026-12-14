@@ -48,7 +48,7 @@
       ? G.KBFigure.imgAttrs(url)
       : libImgAttrs(e.s);
     return '<span class="igl-media-box kb-fig-loading"' + style + '><img class="kb-img-loading" ' + attrs +
-      ' alt="' + alt + '" loading="lazy" decoding="async"></span>';
+      ' alt="' + alt + '" draggable="false" loading="lazy" decoding="async"></span>';
   }
   function imgMatchSrc(i) {
     return String(i.getAttribute("data-kb-src") || i.getAttribute("data-smd-rm") || i.getAttribute("src") || "");
@@ -253,6 +253,9 @@
       '<div class="igl-body"></div><div class="igl-viewer" hidden></div>';
     G.document.body.appendChild(r);
     r.addEventListener("click", onClick);
+    r.addEventListener("contextmenu", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest(".igl-viewer, .igl-card, .igl-sys, img, video")) ev.preventDefault();
+    });
     var q = r.querySelector(".igl-q"), t = null;
     q.addEventListener("input", function () {
       clearTimeout(t);
@@ -298,7 +301,7 @@
       '<div class="igl-sysgrid">' + ix.systems.map(function (s) {
         var count = rf ? s.count : (s.baseCount != null ? s.baseCount : s.count);
         return '<button type="button" class="igl-sys" data-igl="sys" data-v="' + esc(s.slug) + '">' +
-          '<span class="igl-sysimg"><img ' + libImgAttrs(s.sample) + ' alt="" loading="lazy" decoding="async"></span>' +
+          '<span class="igl-sysimg"><img ' + libImgAttrs(s.sample) + ' alt="" draggable="false" loading="lazy" decoding="async"></span>' +
           '<span class="igl-sysname">' + esc(s.name) + '</span><span class="igl-syscount">' + count.toLocaleString() + " images</span></button>";
       }).join("") + "</div>";
   }
@@ -315,7 +318,7 @@
       (shown.length ? '<div class="igl-grid">' + shown.map(function (e, i) {
         return '<button type="button" class="igl-card" data-igl="open" data-i="' + i + '">' +
           '<span class="igl-thumb smd-wm-host"><img ' + libImgAttrs(e.s) +
-          ' alt="' + esc(e.a || e.t) + '" loading="lazy" decoding="async">' + (G.SMD_WM ? G.SMD_WM.html(e.s) : "") + '</span>' +
+          ' alt="' + esc(e.a || e.t) + '" draggable="false" loading="lazy" decoding="async">' + (G.SMD_WM ? G.SMD_WM.html(e.s) : "") + '</span>' +
           '<span class="igl-cardt">' + esc(e.t) + '</span><span class="igl-cardf">' + esc(e.f) + " · " + esc(e.k) + "</span></button>";
       }).join("") + "</div>" : '<p class="igl-empty">No images match. Try a shorter search or clear a filter.</p>') +
       (list.length > S.shown ? '<button type="button" class="igl-more" data-igl="more">Show more (' +
@@ -343,8 +346,12 @@
   var LINK_LABEL = { kb: "Read the article", lesson: "Open the lesson", ecg: "Open in KardiqX", eye: "Open in Ophthalmós",
     ophthalmos: "Open in Ophthalmós", prep: "Open in PrepNucleus", clinix: "Open in CliniX", tokos: "Open in Tokós", narke: "Open in Narkē",
     commons: "Open on Wikimedia Commons" };
+  function isBankEntry(e) {
+    return !!(e && (e.rf === 1 || e.lk === "redraw" || /\/api\/prep\/bank\//.test(String(e.s || ""))));
+  }
   /* A Commons file page opens outside the app (Capacitor Browser in the app, a new window in the test harness). */
   function openExternal(url) {
+    if (/\/api\/prep\/bank\//.test(String(url || ""))) return false;
     try { var P = G.Capacitor && G.Capacitor.Plugins; if (P && P.Browser && P.Browser.open) { P.Browser.open({ url: url }); return true; } } catch (x) {}
     try { if (G.open && G.open(url, "_blank")) return true; } catch (x) {}
     return false;
@@ -381,7 +388,7 @@
       if ((e.lk === "eye" || e.lk === "ophthalmos") && G.OPHTHALMOS && G.OPHTHALMOS.open) { close(); G.OPHTHALMOS.open(); return; }
       if ((e.lk === "lesson" || e.lk === "prep") && G.PREP && G.PREP.open) { close(); G.PREP.open({}); return; }
       if (e.lk === "clinix" && G.CLINIX && G.CLINIX.open) { close(); G.CLINIX.open(); return; }
-      if (e.lk === "commons" && /^https:\/\/commons\.wikimedia\.org\//.test(String(e.u || "")) && openExternal(e.u)) return;
+      if (!isBankEntry(e) && e.lk === "commons" && /^https:\/\/commons\.wikimedia\.org\//.test(String(e.u || "")) && openExternal(e.u)) return;
     } catch (x) {}
     try { if (G.toast) G.toast("Open it from " + (e.f || "its module") + ": " + (e.rn || e.t)); } catch (x) {}
   }
@@ -390,7 +397,7 @@
     var out = "";
     if (e.ls) out += '<button type="button" class="igl-vlink" data-igl="vlesson">Open the lesson' + (isPro() ? "" : ' <span class="igl-pro">Pro</span>') + "</button>";
     if (e.ka) out += '<button type="button" class="igl-vlink' + (e.ls ? " igl-vlink2" : "") + '" data-igl="varticle">Read the article</button>';
-    if (!out && e.lk !== "redraw") out = '<button type="button" class="igl-vlink" data-igl="vlink">' + esc(LINK_LABEL[e.lk] || "Open where it is from") + "</button>";
+    if (!out && !isBankEntry(e)) out = '<button type="button" class="igl-vlink" data-igl="vlink">' + esc(LINK_LABEL[e.lk] || "Open where it is from") + "</button>";
     return '<div class="igl-vlinks">' + out + "</div>";
   }
   function paintViewer() {
@@ -550,12 +557,14 @@
     S.scale = 1;
 
     stage.style.touchAction = "none";
+    img.draggable = false;
     img.style.transformOrigin = "50% 50%";
     img.style.willChange = "transform";
     img.style.pointerEvents = "none";
     img.style.userSelect = "none";
     if (img.style.webkitUserSelect !== undefined) img.style.webkitUserSelect = "none";
     if (img.style.webkitUserDrag !== undefined) img.style.webkitUserDrag = "none";
+    try { img.style.webkitTouchCallout = "none"; } catch (x) {}
 
     var onPointerDown = function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -648,7 +657,10 @@
     stage.addEventListener("wheel", onWheel, { passive: false });
     stage.addEventListener("touchmove", onPrevent, { passive: false });
     stage.addEventListener("gesturestart", onPrevent);
+    stage.addEventListener("contextmenu", onPrevent);
+    img.addEventListener("contextmenu", onPrevent);
     v.addEventListener("gesturestart", onPrevent);
+    v.addEventListener("contextmenu", onPrevent);
     v.addEventListener("touchmove", onTouchMove, { passive: false });
 
     V.onResize = function () {
@@ -669,7 +681,10 @@
       stage.removeEventListener("wheel", onWheel);
       stage.removeEventListener("touchmove", onPrevent);
       stage.removeEventListener("gesturestart", onPrevent);
+      stage.removeEventListener("contextmenu", onPrevent);
+      img.removeEventListener("contextmenu", onPrevent);
       v.removeEventListener("gesturestart", onPrevent);
+      v.removeEventListener("contextmenu", onPrevent);
       v.removeEventListener("touchmove", onTouchMove);
     };
   }
@@ -808,6 +823,7 @@
         var b = ev.target.closest ? ev.target.closest(".igl-strip-it") : null;
         if (b) openList(list, +b.getAttribute("data-i"));
       });
+      box.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
       if (opts.before && opts.before.parentNode === host) host.insertBefore(box, opts.before); else host.appendChild(box);
       if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(box);
       return list.length;
@@ -883,6 +899,7 @@
             var b = ev.target.closest ? ev.target.closest(".igl-strip-it") : null;
             if (b) openList(list, +b.getAttribute("data-i"));
           });
+          fig.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
           p.at.parentNode.insertBefore(fig, p.at.nextSibling);
           if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(fig);
           count += list.length;

@@ -542,7 +542,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pn-zoom-sc { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; padding: 8px; overscroll-behavior: contain; }
 .pn-root .pn-zoom-b { display: block; flex: 0 0 auto; width: 100%; margin: auto; padding: 0; border: 0; border-radius: var(--pn-r-sm); background: #fff; cursor: zoom-in; }
 .pn-root .pn-zoom-b.big { cursor: zoom-out; }
-.pn-root .pn-zoom-b img { display: block; width: 100%; height: auto; border-radius: var(--pn-r-sm); }
+.pn-root .pn-zoom-b img { display: block; width: 100%; height: auto; border-radius: var(--pn-r-sm); -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 .pn-root .pn-zoom-h { padding: 6px 16px calc(14px + env(safe-area-inset-bottom, 0px)); font-size: 12px; text-align: center; color: #a9b1c7; }
 @keyframes pn-step-f { from { opacity: 0; transform: translateX(16px); } }
 @keyframes pn-step-r { from { opacity: 0; transform: translateX(-16px); } }
@@ -2326,7 +2326,9 @@ body.dark .pn-root .pn-proto-sheet .pn-sheet-act .pn-btn {
 .pn-root .pn-lsn-tx, .pn-root .pn-lsn-tx .pn-sent, .pn-root .pn-lsn-tx .pn-sent * { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: none; }
 /* Redrawn clinical figures (smd_redraw_figs): MCQ explanations, lesson steps, and flashcards.
    Uses existing dark palette tokens with crisp 1px borders and flat surfaces. */
-.pn-root .pn-rfig-slot:empty { display: none; }
+.pn-root .pn-rfig-slot:empty,
+.pn-root .pn-il-redraw:empty { display: none; }
+.pn-root .pn-il-redraw { margin: 14px 0 18px; }
 .pn-root .pn-rfigs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -2364,6 +2366,10 @@ body.dark .pn-root .pn-proto-sheet .pn-sheet-act .pn-btn {
   height: 100%;
   max-height: 240px;
   object-fit: contain;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 .pn-root .pn-rfig figcaption {
   display: flex;

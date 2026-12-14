@@ -149,6 +149,13 @@
       "#neoHub .nh-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}",
       "#neoHub .nh-list{display:flex;flex-direction:column;min-width:0}#neoHub .nh-li>span{min-width:0;overflow-wrap:anywhere}#neoHub .nh-li>.nh-chip{flex-shrink:0}#neoHub .nh-li{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:0;border-top:1px solid var(--nh-line);background:none;color:var(--nh-ink);font:600 15px var(--nh-f);padding:11px 2px;min-height:44px;cursor:pointer;width:100%}#neoHub .nh-li:first-child{border-top:0}#neoHub .nh-li small{font:500 12.5px var(--nh-f);color:var(--nh-mut)}",
       "#neoHub svg{max-width:100%;height:auto;display:block}",
+      "#neoHub .nh-redraw-slot:empty{display:none}",
+      "#neoHub .nh-redraw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px}",
+      "#neoHub .nh-redraw-fig{margin:0;background:var(--nh-bg);border:1px solid var(--nh-line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}",
+      "#neoHub .nh-redraw-btn{display:block;width:100%;min-height:44px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer}",
+      "body.dark #neoHub .nh-redraw-btn,body.v3-dark #neoHub .nh-redraw-btn{background:#141a20}",
+      "#neoHub .nh-redraw-img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}",
+      "#neoHub .nh-redraw-fig figcaption{font:500 12.5px/1.4 var(--nh-f);color:var(--nh-mut);display:flex;flex-direction:column;gap:2px}#neoHub .nh-redraw-fig figcaption b{color:var(--nh-ink);font-size:13px}",
       "#neoHub .nh-foot{font:500 12px var(--nh-f);color:var(--nh-mut);text-align:center;padding:4px 8px}",
       "#neoHub :not(input:not([type=checkbox],[type=radio],[type=range]),textarea,select,[contenteditable]):focus-visible{outline:2px solid var(--nh-acc);outline-offset:2px}",
       "#neoHub .nh-btn{transition:background-color .12s ease,border-color .12s ease}",
@@ -324,7 +331,43 @@
     }));
   }
 
-  API = { css: css, data: data, dataOrNull: dataOrNull, esc: esc, clean: clean, fmt: fmt, badge: badge, srcLine: srcLine, noData: noData, note: note, secondCheckHtml: secondCheckHtml, actionsHtml: actionsHtml, setSheet: setSheet, go: go, neo: function () { return neo().derived(); }, record: function () { return neo(); }, featureOn: featureOn, toast: toast, root: function () { return root; } };
+  function redrawSlotHtml(key) {
+    if (!key || !(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn())) return "";
+    return '<div class="nh-redraw-slot" data-rf-key="' + esc(key) + '"></div>';
+  }
+  function wireRedraw(scope, key) {
+    if (!scope || !key || !(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor)) return;
+    var slot = scope.querySelector ? scope.querySelector('.nh-redraw-slot[data-rf-key="' + key + '"]') : null;
+    if (!slot || slot.getAttribute("data-rf-done")) return;
+    slot.setAttribute("data-rf-done", "1");
+    G.SMD_IMGLIB.redrawLinksFor("neo", key).then(function (figs) {
+      if (!slot.isConnected || !figs || !figs.length) return;
+      var list = figs.slice(0, 2);
+      slot.innerHTML = '<div class="nh-redraw-grid" role="group" aria-label="Redrawn clinical figures">' + list.map(function (f, i) {
+        var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+        var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+        return '<figure class="nh-redraw-fig"><button type="button" class="nh-redraw-btn" data-rf-i="' + i + '" aria-label="Enlarge figure: ' + esc(f.t || "Figure") + '">' +
+          '<img class="nh-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
+          '<figcaption><b>' + esc(f.t || "") + "</b>" + (f.c ? "<span>" + esc(f.c) + "</span>" : "") +
+          '<span class="nh-work">' + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></figcaption></figure>";
+      }).join("") + "</div>";
+      if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(slot, { selector: "img.nh-redraw-img" });
+      [].forEach.call(slot.querySelectorAll("[data-rf-i]"), function (b) {
+        b.addEventListener("click", function () {
+          var idx = parseInt(b.getAttribute("data-rf-i"), 10) || 0;
+          var item = list[idx];
+          if (!item) return;
+          if (G.SMD_IMGLIB && G.SMD_IMGLIB.openList) { G.SMD_IMGLIB.openList(list, idx); return; }
+          if (G.PREP_VIEWER && G.PREP_VIEWER.open) {
+            var u = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(item.s) : item.s;
+            G.PREP_VIEWER.open({ src: u, alt: item.a || item.t || "", caption: item.c || item.t || "", from: b });
+          }
+        });
+      });
+    });
+  }
+
+  API = { css: css, data: data, dataOrNull: dataOrNull, esc: esc, clean: clean, fmt: fmt, badge: badge, srcLine: srcLine, noData: noData, note: note, secondCheckHtml: secondCheckHtml, actionsHtml: actionsHtml, redrawSlotHtml: redrawSlotHtml, wireRedraw: wireRedraw, setSheet: setSheet, go: go, neo: function () { return neo().derived(); }, record: function () { return neo(); }, featureOn: featureOn, toast: toast, root: function () { return root; } };
   G.SMD_NEO_HUB = { open: open, close: close, isOpen: isOpen, register: register, on: on, api: API, searchItems: searchItems, tools: visibleTools, VER: VER };
   D.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen() && !(G.SMD_DOSECALC && D.getElementById("doseCalc") && !D.getElementById("doseCalc").hidden)) close(); }, false);
 })(window);

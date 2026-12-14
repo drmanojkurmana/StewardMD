@@ -557,6 +557,23 @@
       '<p class="kbp-as-duty">' + esc(DUTY_LINE) + "</p></div></div>";
   }
 
+  function redrawProtocolHTML(figs) {
+    if (!figs || !figs.length || !G.KBFigure) return "";
+    return '<section class="kbp-sec kbp-sec-diagrams kbp-redraw-sec" id="kbpRedrawFigs"><h2><span class="kbp-kind">Figures</span>Clinical diagrams</h2>' +
+      figs.slice(0, 2).map(function (f, i) {
+        var url = G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+        var attrs = G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+        var ar = Number(f.ar);
+        var dims = (ar > 0 && isFinite(ar)) ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "";
+        var cap = (f.c || "") + (f.o ? (f.c ? " · " : "") + f.o : "");
+        return '<figure class="kbp-diagram-card kbp-redraw-fig" id="kbpRedrawFig' + i + '">' +
+          '<span class="kbp-diagram-type">' + esc(f.k || "Diagram") + "</span>" +
+          '<span class="kbp-diagram-host smd-wm-host"><img class="kbp-diagram-img" ' + attrs + ' alt="' + esc(f.a || f.t || "Figure") + '"' + dims + ' draggable="false" loading="lazy" decoding="async">' +
+          (G.SMD_WM ? G.SMD_WM.html(url) : "") + "</span>" +
+          "<figcaption><strong>" + esc(f.t || "Figure") + '</strong><span class="kbp-diagram-meta">' + esc(cap) + "</span></figcaption></figure>";
+      }).join("") + "</section>";
+  }
+
   function renderReader(p) {
     st.view = "reader"; st.openId = p.id;
     shell(readerHTML(p, { idPrefix: "kbp", back: true, brand: true }));
@@ -564,6 +581,22 @@
     if (body) {
       if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(body);
       body.scrollTop = 0;
+      if (G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor) {
+        G.SMD_IMGLIB.redrawLinksFor("protocols", p.id).then(function (figs) {
+          if (st.view !== "reader" || st.openId !== p.id || !body.isConnected || !figs || !figs.length) return;
+          var old = body.querySelector("#kbpRedrawFigs");
+          if (old && old.parentNode) old.parentNode.removeChild(old);
+          var html = redrawProtocolHTML(figs);
+          if (!html) return;
+          var anchor = body.querySelector("#kbpCalcs, #kbpDrugs, #kbpSources");
+          if (anchor) anchor.insertAdjacentHTML("beforebegin", html);
+          else {
+            var rdr = body.querySelector(".kbp-reader") || body;
+            rdr.insertAdjacentHTML("beforeend", html);
+          }
+          if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(body);
+        });
+      }
     }
   }
   // Every navigation bumps st.nav, so a protocol that finishes loading after the user moved on
