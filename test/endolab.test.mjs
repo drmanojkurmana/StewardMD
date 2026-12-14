@@ -1,0 +1,295 @@
+// Endoscopy Lab: the scope model (endolab-model.js), the drawn view (endolab-render.js, against a stand-in 2D
+// context), the screens' text and the app wiring.
+//   node --test test/endolab.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const FILES = ['endolab-model.js', 'endolab-render.js', 'endolab-gl.js', 'endolab.js', 'endolab-loader.js'];
+
+function loadModel() {
+  const w = {}; w.window = w;
+  vm.runInNewContext(read('endolab-model.js'), { window: w, Math, JSON });
+  vm.runInNewContext(read('endolab-render.js'), { window: w, Math, JSON });
+  vm.runInNewContext(read('endolab-gl.js'), { window: w, Math, JSON, Float32Array, Uint16Array });
+  return { M: w.ENDOLAB_MODEL, R: w.ENDOLAB_RENDER, GL: w.ENDOLAB_GL };
+}
+const { M, R, GL } = loadModel();
+
+// Steer the tip onto the lumen ahead (what a trainee does by eye) and push; pull back with a clockwise twist when a loop builds.
+function autopilot(st, until, maxSteps = 20000) {
+  let n = 0;
+  while (!until(st) && n < maxSteps) {
+    const rt = M.ROUTES[st.routeId], seg = M.segAt(rt, st.s), b = M.bendAt(rt, st.s + 1.5);
+    const h = seg.helps && seg.helps.position === st.position ? 0.55 : 1;
+    const v = M.rot(b.x * h, b.y * h, -st.torque);
+    M.setTip(st, v.x, v.y);
+    if (seg.helps && seg.helps.position) M.setPosition(st, seg.helps.position);
+    if (st.loop > 8) M.step(st, { push: -1, twist: 1 }, 0.05); else M.step(st, { push: 1 }, 0.05);
+    n++;
+  }
+  return n;
+}
+function centreTip(st) { const b = M.bendAt(M.ROUTES[st.routeId], st.s + 1.5); const v = M.rot(b.x, b.y, -st.torque); M.setTip(st, v.x, v.y); }
+
+test('every case can be driven to its target without hurting the patient', () => {
+  for (const c of M.CASES) for (const seed of [1, 7, 42]) {
+    const st = M.newState(c.id, seed);
+    const n = autopilot(st, (s) => s.reached);
+    assert.ok(st.reached, c.id + ' seed ' + seed + ' did not reach the target');
+    assert.ok(st.comfort > 40, c.id + ' comfort ' + st.comfort);
+    assert.ok(st.wallTime < 1, c.id + ' time on the wall ' + st.wallTime);
+    assert.ok(n * 0.05 < 90, c.id + ' took ' + (n * 0.05) + ' real seconds');
+  }
+});
+
+test('pushing blind into the wall gives a red-out, hurts and barely advances', () => {
+  const st = M.newState('colon-screen', 3);
+  st.s = 20;
+  const b = M.bendAt(M.ROUTES.colon, st.s + 1.5); M.setTip(st, b.x + 0.95, b.y);
+  const s0 = st.s;
+  for (let i = 0; i < 60; i++) M.step(st, { push: 1 }, 0.05);
+  assert.ok(st.contact > 0.5, 'contact ' + st.contact);
+  assert.ok(st.comfort < 100, 'comfort did not fall');
+  assert.ok(st.s - s0 < 1.5, 'advanced ' + (st.s - s0) + ' cm blind');
+});
+
+test('a sphincter passes only with the lumen centred', () => {
+  const st = M.newState('ogd-photo', 1);
+  st.s = 16.2;
+  const b = M.bendAt(M.ROUTES.ogd, st.s + 1.5);
+  M.setTip(st, b.x + 0.6, b.y);
+  for (let i = 0; i < 40; i++) M.step(st, { push: 1 }, 0.05);
+  assert.ok(st.s < 19, 'passed the upper sphincter off centre: ' + st.s);
+  autopilot(st, (s) => s.s > 20, 400);
+  assert.ok(st.s > 20, 'did not pass the upper sphincter when centred');
+});
+
+test('a sigmoid loop builds on pushing and comes out with pull and a clockwise twist', () => {
+  const st = M.newState('colon-screen', 5);
+  st.s = 20;
+  for (let i = 0; i < 80; i++) { centreTip(st); M.step(st, { push: 1 }, 0.05); }
+  assert.ok(st.loop > 2, 'no loop formed: ' + st.loop);
+  const before = st.loop;
+  for (let i = 0; i < 40; i++) M.step(st, { push: -1, twist: 1 }, 0.05);
+  assert.ok(st.loop < before / 2, 'loop ' + before + ' only fell to ' + st.loop);
+});
+
+test('every landmark in a photo set can be photographed', () => {
+  for (const routeId of ['ogd', 'colon']) {
+    const caseId = routeId === 'ogd' ? 'ogd-photo' : 'colon-screen';
+    for (const lm of M.LANDMARKS[routeId]) {
+      const st = M.newState(caseId, 1);
+      let ok = false;
+      if (lm.retro) { st.s = 48; st.air = 0.7; ok = M.toggleRetro(st) && M.visibleLandmarks(st).some((l) => l.id === lm.id); }
+      else for (let z = lm.near + 0.1; z <= lm.far && !ok; z += 0.25) {
+        st.s = lm.at - z; centreTip(st); st.contact = 0;
+        ok = M.visibleLandmarks(st).some((l) => l.id === lm.id);
+      }
+      assert.ok(ok, routeId + ' landmark ' + lm.id + ' never came into view');
+      const got = M.capture(st);
+      assert.ok(got.some((g) => g.id === lm.id), 'photo missed ' + lm.id);
+    }
+  }
+});
+
+test('every finding can be seen and marked, hidden polyps only by looking behind the fold', () => {
+  for (const c of M.CASES) for (let seed = 1; seed <= 12; seed++) {
+    const st = M.newState(c.id, seed);
+    if (st.bbps) { st.residue = { right: 0, transverse: 0, left: 0 }; st.bbps = { right: 3, transverse: 3, left: 3 }; }
+    for (const f of st.findings) {
+      let hit = false, plainView = false;
+      for (let z = 0.8; z <= 6 && !hit; z += 0.4) {
+        st.s = f.at - z;
+        const b = M.bendAt(M.ROUTES[st.routeId], st.s + 1.5);
+        for (let dx = -0.6; dx <= 0.6 && !hit; dx += 0.15) for (let dy = -0.6; dy <= 0.6 && !hit; dy += 0.15) {
+          M.setTip(st, b.x + dx, b.y + dy);
+          if (!M.findingVisible(st, f)) continue;
+          if (Math.hypot(dx, dy) < 0.2) plainView = true;
+          const p = M.project(st, f.at, f.clock, f.kind === 'esoph' ? 1 : 0.96);
+          const got = M.hitTest(st, p.x, p.y);
+          if (got && got.id === f.id) hit = true;
+        }
+      }
+      assert.ok(hit, c.id + ' seed ' + seed + ': ' + f.kind + ' ' + f.cls + ' at ' + f.at.toFixed(1) + ' could not be marked');
+      if (f.hidden) assert.ok(!plainView, c.id + ' seed ' + seed + ': hidden polyp seen without deflecting');
+    }
+  }
+});
+
+test('scoring: right answers score full marks, wrong ones none, Paris size counts', () => {
+  const st = M.newState('colon-polyps', 9);
+  autopilot(st, (s) => s.reached);
+  for (const f of st.findings) M.answer(st, f.id, f.cls, M.sizeBucket(f.sizeMm));
+  M.end(st);
+  let sc = M.score(st);
+  const cls = sc.parts.find((p) => p.id === 'classify'), det = sc.parts.find((p) => p.id === 'detect');
+  assert.equal(det.got, det.max); assert.equal(cls.got, cls.max);
+  const st2 = M.newState('colon-polyps', 9);
+  for (const f of st2.findings) M.answer(st2, f.id, f.cls === 'Is' ? 'IIa' : 'Is', 'large');
+  sc = M.score(st2);
+  const c2 = sc.parts.find((p) => p.id === 'classify');
+  assert.ok(c2.got < c2.max * 0.35, 'wrong answers scored ' + c2.got);
+  assert.ok(sc.total >= 0 && sc.total <= 100);
+});
+
+test('Boston bowel preparation: adequacy rule and scoring', () => {
+  assert.equal(M.bbpsAdequate({ right: 2, transverse: 2, left: 2 }), true);
+  assert.equal(M.bbpsAdequate({ right: 1, transverse: 3, left: 3 }), false);
+  assert.equal(M.bbpsAdequate({ right: 2, transverse: 2, left: 1 }), false);
+  const st = M.newState('colon-screen', 4);
+  st.bbpsAnswer = { right: st.bbps.right, transverse: st.bbps.transverse, left: st.bbps.left };
+  const p = M.score(st).parts.find((x) => x.id === 'bbps');
+  assert.equal(p.got, p.max);
+});
+
+test('Forrest, Los Angeles and Paris carry every class, a look and a reference', () => {
+  const want = { forrest: ['Ia', 'Ib', 'IIa', 'IIb', 'IIc', 'III'], la: ['A', 'B', 'C', 'D'], paris: ['Ip', 'Isp', 'Is', 'IIa', 'IIb', 'IIc', 'III'], bbps: ['0', '1', '2', '3'] };
+  for (const k of Object.keys(want)) {
+    assert.equal(JSON.stringify(M.SCHEMES[k].classes.map((c) => c.id)), JSON.stringify(want[k]));
+    for (const c of M.SCHEMES[k].classes) assert.ok(c.look && c.look.length > 10, k + ' ' + c.id + ' has no look');
+    assert.ok(M.SCHEMES[k].refs.length >= 1);
+  }
+  for (const c of M.SCHEMES.forrest.classes) assert.ok(c.plan, 'Forrest ' + c.id + ' has no plan');
+  for (const c of M.CASES) assert.ok(c.refs.length >= 1 && c.teach && c.stem, c.id);
+  assert.equal(M.REVIEW, 'ai_drafted');
+});
+
+// A 2D context stand-in: every method is a no-op, gradients take colour stops. Catches throws and NaN coordinates.
+function fakeCtx(size = 300) {
+  let bad = 0;
+  const grad = { addColorStop() {} };
+  const target = { canvas: { width: size, height: size } };
+  const ctx = new Proxy(target, {
+    get(t, k) {
+      if (k in t) return t[k];
+      if (k === 'createRadialGradient' || k === 'createLinearGradient') return (...a) => { if (a.some((x) => !Number.isFinite(x))) bad++; return grad; };
+      return (...a) => { if (a.some((x) => typeof x === 'number' && !Number.isFinite(x))) bad++; };
+    },
+    set(t, k, v) { t[k] = v; return true; }
+  });
+  return { ctx, bad: () => bad };
+}
+
+test('the view draws along every route, in retroflexion, with a red-out and with every lesion', () => {
+  for (const c of M.CASES) for (const seed of [2, 11]) {
+    const st = M.newState(c.id, seed), end = M.routeEnd(M.ROUTES[st.routeId]);
+    for (let s = 0.6; s < end - 0.3; s += 0.7) {
+      st.s = s; centreTip(st);
+      const f = fakeCtx(); R.draw(f.ctx, st, { now: s * 100, marks: st.findings.map((x) => x.id) });
+      assert.equal(f.bad(), 0, c.id + ' bad numbers at ' + s);
+    }
+    st.contact = 0.9; st.washing = 0.5; const f2 = fakeCtx(); R.draw(f2.ctx, st, { now: 1 }); assert.equal(f2.bad(), 0);
+  }
+  const st = M.newState('ogd-photo', 1); st.s = 48; st.air = 0.7; M.toggleRetro(st);
+  const f = fakeCtx(); R.draw(f.ctx, st, { now: 1 }); assert.equal(f.bad(), 0);
+  for (const sc of ['forrest', 'la', 'paris']) for (const cl of M.SCHEMES[sc].classes) {
+    const q = Object.assign(M.drillQuestion(5, sc), { cls: cl.id });
+    const g = fakeCtx(); const dst = R.drawDrill(g.ctx, q, { now: 500 });
+    assert.equal(g.bad(), 0, sc + ' ' + cl.id);
+    assert.ok(M.findingVisible(dst, dst.findings[0]) || sc === 'la', 'drill still hides ' + sc + ' ' + cl.id);
+  }
+});
+
+test('text: ES5, no dashes, Reference not Source, the draft mark', () => {
+  for (const f of FILES.concat(['endolab.css'])) {
+    const src = read(f);
+    assert.ok(!/[–—]/.test(src), f + ' has an en or em dash');
+    if (f.endsWith('.js')) assert.ok(!/(^|[^.\w])(let|const) |=>|`/.test(src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')), f + ' is not ES5');
+  }
+  const ui = read('endolab.js');
+  assert.ok(/>Reference</.test(ui), 'debrief heading says Reference');
+  const strings = [...ui.matchAll(/"([^"\n]*)"/g)].map((m) => m[1]).concat([...read('endolab-model.js').matchAll(/"([^"\n]*)"/g)].map((m) => m[1]));
+  assert.ok(!strings.some((s) => /\bsources?\b/i.test(s)), 'user text says Source');
+  assert.ok(/Draft content, awaiting clinical review/.test(ui));
+  assert.ok(!/web app/i.test(ui + read('endolab-model.js')));
+});
+
+test('wiring: loader at boot, Home tile with kill switch, back gesture, tool groups', () => {
+  const INDEX = read('index.html'), HOME = read('home.js'), SWIPE = read('swipe-back.js'), TG = read('tool-groups.js'), L = read('endolab-loader.js');
+  assert.ok(/<script src="\/endolab-loader\.js\?v=edl\d+" defer><\/script>/.test(INDEX));
+  assert.ok(!/src="\/endolab\.js/.test(INDEX), 'endolab.js must load on first open only');
+  assert.ok(/\{ act: "endolab", ic: "gastroenterology", tt: "Endoscopy Lab"/.test(HOME));
+  assert.ok(/endolab: function \(\) \{[\s\S]{0,200}homeToolEligible\(t\)/.test(HOME));
+  assert.ok(/ENDOLAB\.isOpen\(\)\) return true/.test(SWIPE) && /ENDOLAB\.back\(\)/.test(SWIPE));
+  assert.ok(/endolab: "/.test(TG));
+  const V = (L.match(/var V = "(edl\d+)"/) || [])[1];
+  assert.ok(V && INDEX.includes('endolab-loader.js?v=' + V), 'loader token matches index.html');
+  // Kill switch: default on, "0" off, ?endolab=0 off, ?endolab=1 on.
+  const run = (store, search) => {
+    const w = { localStorage: { getItem: (k) => (k in store ? store[k] : null) }, location: { search }, document: {} };
+    w.window = w; vm.runInNewContext(L, { window: w });
+    return w.ENDOLAB_LOADER.enabled();
+  };
+  assert.equal(run({}, ''), true); assert.equal(run({ smd_endolab: '0' }, ''), false);
+  assert.equal(run({}, '?endolab=0'), false); assert.equal(run({ smd_endolab: '0' }, '?endolab=1'), true);
+});
+
+test('3D view: the mesh is sound along every route, in retroflexion and for every drill still', () => {
+  const F = GL.FLOATS;
+  const check = (st, t, label, force) => {
+    const sc = GL.buildScene(st, t, { force: !!force }), B = sc.buf;
+    assert.ok(B.nv > 50 && B.ni > 50, label + ' builds a mesh');
+    for (let k = 0; k < B.nv * F; k++) assert.ok(Number.isFinite(B.v[k]), label + ' finite vertex data');
+    for (let k = 0; k < B.ni; k++) assert.ok(B.i[k] < B.nv, label + ' index in range');
+    assert.ok(sc.decals.length <= GL.NDEC, label + ' decals fit the shader');
+    return sc;
+  };
+  for (const c of M.CASES) {
+    const st = M.newState(c.id, 3), end = M.routeEnd(M.ROUTES[st.routeId]);
+    for (let s = 0.6; s < end - 0.3; s += 1.3) { st.s = s; centreTip(st); check(st, s, c.id + ' at ' + s.toFixed(1)); }
+  }
+  const st = M.newState('ogd-photo', 1); st.s = 48; st.air = 0.7; M.toggleRetro(st);
+  assert.ok(check(st, 1, 'retroflexion').retro);
+  for (const sc of ['forrest', 'la', 'paris']) for (const cl of M.SCHEMES[sc].classes) {
+    const q = Object.assign(M.drillQuestion(5, sc), { cls: cl.id });
+    check(R.drillState(q), 0.5, sc + ' ' + cl.id, true);
+  }
+});
+
+test('3D view: the wall lands where the tap test expects it, faces inward and fills the view', () => {
+  const F = GL.FLOATS;
+  for (const [cid, s, air] of [['ogd-photo', 25, 0.7], ['ogd-photo', 44, 0.5], ['colon-screen', 30, 0.6], ['colon-screen', 12, 0.15]]) {
+    const st = M.newState(cid, 4); st.s = s; st.air = air; centreTip(st);
+    const B = GL.buildScene(st, 0).buf;
+    let inward = 0, n = 0;
+    for (let k = 0; k < (GL.NSEG + 1) * 8; k++) {
+      const o = k * F, x = B.v[o], y = B.v[o + 1], z = B.v[o + 2];
+      // The wall vertex projects back onto the model's screen units, the same ones model.project uses.
+      const sa = B.v[o + 6], th = B.v[o + 7], w = GL.wallScreen(st, sa, th, 0, 0.012 * Math.sin(0));
+      assert.ok(Math.abs(x / z - w.x) < 1e-3 && Math.abs(-y / z - w.y) < 1e-3, cid + ' vertex ' + k + ' off its screen place');
+      // Normals point into the lumen, towards the ring centre.
+      const cx = w.cx * z, cy = -w.cy * z, dx = cx - x, dy = cy - y;
+      if (B.v[o + 3] * dx + B.v[o + 4] * dy > 0) inward++; n++;
+    }
+    assert.ok(inward / n > 0.95, cid + ' normals face inward ' + inward + '/' + n);
+    // The nearest ring is wider than the view, so a collapsed lumen never leaves black corners.
+    let minR = Infinity;
+    for (let j = 0; j < GL.NSEG; j++) { const o = j * F; minR = Math.min(minR, Math.hypot(B.v[o] / B.v[o + 2], B.v[o + 1] / B.v[o + 2])); }
+    assert.ok(minR > 1.05, cid + ' near ring covers the view (' + minR.toFixed(2) + ')');
+  }
+});
+
+test('3D view: the flag, the 2D fallback and the overlay', () => {
+  const src = read('endolab-gl.js');
+  const run = (store, search) => {
+    const w = { localStorage: { getItem: (k) => (k in store ? store[k] : null) }, location: { search }, ENDOLAB_MODEL: M };
+    w.window = w; vm.runInNewContext(src, { window: w, Math, JSON, Float32Array, Uint16Array });
+    return w.ENDOLAB_GL.enabled();
+  };
+  assert.equal(run({}, ''), true); assert.equal(run({ smd_endolab3d: '0' }, ''), false);
+  assert.equal(run({}, '?endolab3d=0'), false); assert.equal(run({ smd_endolab3d: '0' }, '?endolab3d=1'), true);
+  // No WebGL: create gives null and the screens keep the 2D drawing.
+  assert.equal(GL.create({ getContext: () => null }), null);
+  const ui = read('endolab.js');
+  assert.ok(/G\.ENDOLAB_GL/.test(ui) && /R\.drawOverlay\(/.test(ui) && /R\.draw\(ctx/.test(ui), 'screens use the 3D view with a 2D fallback');
+  assert.ok(/webglcontextlost/.test(ui) && /dispose\(\)/.test(ui), 'a lost context falls back and the context is released');
+  const L = read('endolab-loader.js');
+  assert.ok(L.indexOf('"endolab-gl.js"') > 0 && L.indexOf('"endolab-gl.js"') < L.indexOf('"endolab.js"'), 'loader injects the 3D view before the screens');
+  const f = fakeCtx(); const st = M.newState('ogd-bleed', 2); st.s = 50; st.contact = 0.7;
+  R.drawOverlay(f.ctx, st, { now: 100 }); assert.equal(f.bad(), 0);
+  // The oesophagitis drill shows the breaks: each grade's top sits inside its own streaks.
+  for (const g of ['A', 'B', 'C', 'D']) assert.ok(M.esophAt(g) > 37 && M.esophAt(g) < 39.15, 'grade ' + g);
+});

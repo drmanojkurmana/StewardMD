@@ -5,6 +5,28 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-14 · Endoscopy Lab: 3D view in raw WebGL
+- **Decision.** The Endoscopy Lab wall is now a lit, wet 3D mesh (`endolab-gl.js`, WebGL 1, no libraries), behind
+  flag `smd_endolab3d` (default on, `"0"` or `?endolab3d=0` off). Owner tried v1, rated it "-1/100", and picked
+  "3D rebuild first" over real images.
+- **Why raw WebGL, not Three.js.** One tube mesh and one shader; a library would add a large lazy download for little.
+  The mesh is placed with the model's own `ringCentre`/`ringRadius`, so the tap test and `project()` stay the same.
+- **Trade-off.** Per-pixel shading costs GPU on older phones; it falls back to the 2D drawing with no WebGL or a lost
+  context, and the flag turns it off. Still procedural, not photographic. Content still ai_drafted.
+- **Status.** Draft PR, branch `feat/endoscopy-lab-3d`. Frames checked with headless-gl; not yet checked on a device.
+
+## 2026-12-14 · Endoscopy Lab: a drawn OGD and colonoscopy simulator
+- **Decision.** New module `endolab` (see [[Endoscopy Lab]]): a lazy-loaded simulator where the trainee steers a drawn
+  scope, takes the photo set and grades lesions (Forrest, Los Angeles, Paris, Boston). Owner asked for "an Endoscopy
+  stimulation like Kardia X has Probelab for echo".
+- **Why drawn, not photographed.** No licence question, small download, and the picture and the tap test come from one
+  model, so a lesion is markable exactly where it is drawn. Look and content are original, not a copy of Probe Lab.
+- **Why its own module, not the specialty engine.** It is a real-time sim with its own loop and input, closer to Scan
+  Lab than to the deck-based engines. Only `endolab-loader.js` loads at boot (same pattern as `kardia-loader.js`).
+- **Trade-off.** Canvas 2D drawing is schematic next to real video; content is ai_drafted until a gastroenterologist
+  reviews it. Default ON with kill switch `smd_endolab="0"` / `?endolab=0`.
+- **Status.** Draft PR, branch `feat/endoscopy-lab`. Unit tests and a node DOM smoke run pass; not yet checked on a device.
+
 ## 2026-12-05 · OTA on by default; launch never white; Code Blue film in every toolkit
 - Owner: "ON OTA BY DEFAULT FOR ALL PHONE AND SHOULD START AUTO DOWNLOAD UNLESS STOPPED ONCE OPENED". `native-ota.js` `isAuto()` is now true unless `smd_ota_auto` is "0" (Settings > Automatic updates off). Every phone is switched on once (`smd_ota_auto_mig1` clears an older "0"). Every cold open checks 4 s after launch (no cooldown); returning to the app checks at most every 30 min. The auto path still queues with `next()`, so the new bundle lands on the next open, never mid-session. Publishing stays an owner act (ota-publish).
 - Owner: "starting 1-2 sec blank or white screen". The phone was in light mode: iOS `LaunchBackground` and the light Splash images were white, Android `values/colors.xml launch_background` was #FFFFFF, and the HTML boot splash was #fff and only went dark under prefers-color-scheme dark. All are now the dark boot-splash teal #08302B in both modes, and `#smdBootSplash` always gets `sbs-dark`. The native part needs a native rebuild; the HTML part ships by OTA.

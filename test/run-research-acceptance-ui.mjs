@@ -112,6 +112,8 @@ try {
   await call('Emulation.setDeviceMetricsOverride', { width: 1100, height: 900, deviceScaleFactor: 2, mobile: false });
   await call('Page.navigate', { url: `http://127.0.0.1:${PORT}/?research=1` });
 
+  await until("document.readyState !== 'loading' && !!window.SMD_LAZY", 30000);
+  await ev(`(window.SMD_LAZY && SMD_LAZY.isLazy('research')) ? SMD_LAZY.load('research').then(() => 1) : 1`);
   ok(await until('!!(window.SMD_RESEARCH && SMD_RESEARCH.screens && SMD_RESEARCH.pdfFromSections && SMD_RESEARCH.screens.masterchart)', 30000), 'App + ResearchMD + PDF exporter loaded');
 
   // Seed observational project AND SR project with serverId + practice:false so server screens mount cleanly

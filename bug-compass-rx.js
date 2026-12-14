@@ -20,13 +20,17 @@
       abxSlug: "penicillin",
       defaultDays: 7,
       preferRoute: "IV",
-      compQueries: ["Benzylpenicillin", "Penicillin G", "Phenoxymethylpenicillin"]
+      routes: ["IV", "PO"],
+      doseUnit: "IU",
+      compQueries: ["Penicillin G", "Penicillin G (1000000IU)", "Benzylpenicillin"],
+      poCompQueries: ["Penicillin V", "Penicillin V (250mg)", "Penicillin V (500mg)"]
     },
     ampicillin: {
       doseCalc: "Ampicillin",
       abxSlug: "ampicillin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
       compQueries: ["Ampicillin"]
     },
     cloxacillin: {
@@ -34,6 +38,7 @@
       abxSlug: "cloxacillin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
       compQueries: ["Cloxacillin", "Flucloxacillin"]
     },
     amoxiclav: {
@@ -41,6 +46,8 @@
       abxSlug: "amoxiclav",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
+      strengthBasis: "sum",
       monographNote: "Adult: 1.2 g IV every 8 hours (or 625 mg PO every 8 hours). Reduce frequency if CrCl <30 mL/min.",
       compQueries: ["Amoxycillin + Clavulanic Acid", "Amoxicillin + Clavulanic Acid"]
     },
@@ -49,6 +56,8 @@
       abxSlug: "ampsulbactam",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
+      strengthBasis: "sum",
       compQueries: ["Ampicillin + Sulbactam", "Sulbactam + Ampicillin"]
     },
     piptazo: {
@@ -56,38 +65,50 @@
       abxSlug: "piptazo",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
+      strengthBasis: "sum",
       monographNote: "Standard adult sepsis/HAP: 4.5 g IV every 6-8 hours (4.5 g q8h or q12h in moderate-severe renal impairment).",
-      compQueries: ["Piperacillin + Tazobactam"]
+      compQueries: ["Piperacillin + Tazobactum", "Piperacillin (4000mg) + Tazobactum (500mg)", "Piperacillin (2000mg) + Tazobactum (250mg)", "Piperacillin (1000mg) + Tazobactum (125mg)", "Piperacillin + Tazobactam"]
     },
     cefoperazone_sulbactam: {
       doseCalc: null,
       abxSlug: "cefoperazone_sulbactam",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
+      strengthBasis: "sum",
       monographNote: "Cefoperazone component: 2-4 g/day IV in divided doses q12h (max 4 g/day in hepatic/biliary dysfunction). Check combination product monograph.",
-      compQueries: ["Cefoperazone + Sulbactam"]
+      compQueries: ["Cefoperazone + Sulbactam", "Cefoperazone (1000mg) + Sulbactam (500mg)"]
     },
     ceftazidime_avibactam: {
       doseCalc: null,
       abxSlug: "cefta_avi",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
+      strengthBasis: "sum",
       monographNote: "Usual adult IV dose: 2.5 g every 8 hours (adjust for CrCl <=50 mL/min).",
-      compQueries: ["Ceftazidime + Avibactam"]
+      compQueries: ["Ceftazidime (2000mg) + Avibactam (500mg)", "Ceftazidime (2gm) + Avibactam (0.5gm)", "Ceftazidime (2.0gm) + Avibactam (0.5gm)", "Ceftazidime + Avibactam", "Avibactam + Ceftazidime"]
     },
     ceftolozane_tazobactam: {
       doseCalc: null,
       abxSlug: "ceftolozane",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
+      strengthBasis: "sum",
+      notMarketedInIndia: true,
       monographNote: "Check StewardMD monograph for indication-specific IV dose and renal adjustment.",
-      compQueries: ["Ceftolozane + Tazobactam"]
+      compQueries: ["Ceftolozane + Tazobactam", "Ceftolozane + Tazobactum"]
     },
     meropenem_vaborbactam: {
       doseCalc: null,
       abxSlug: "meropenem_vaborbactam",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
+      strengthBasis: "sum",
+      notMarketedInIndia: true,
       monographNote: "Check StewardMD monograph for carbapenemase-producing Enterobacterales IV regimen and renal adjustment.",
       compQueries: ["Meropenem + Vaborbactam"]
     },
@@ -96,6 +117,9 @@
       abxSlug: "imipenem_relebactam",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
+      strengthBasis: "sum",
+      notMarketedInIndia: true,
       monographNote: "Check StewardMD monograph for IV regimen and renal adjustment.",
       compQueries: ["Imipenem + Cilastatin + Relebactam"]
     },
@@ -104,6 +128,9 @@
       abxSlug: "aztreonam_avibactam",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
+      strengthBasis: "sum",
+      notMarketedInIndia: true,
       monographNote: "Check StewardMD monograph for MBL-producing Gram-negative IV regimen and loading dose.",
       compQueries: ["Aztreonam + Avibactam"]
     },
@@ -112,6 +139,7 @@
       abxSlug: "cefazolin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Cefazolin"]
     },
     cefuroxime: {
@@ -119,6 +147,7 @@
       abxSlug: "cefuroxime",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
       compQueries: ["Cefuroxime"]
     },
     cefoxitin: {
@@ -126,6 +155,8 @@
       abxSlug: "cefoxitin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
+      notMarketedInIndia: true,
       monographNote: "Check StewardMD monograph for cefoxitin / cefotetan IV anaerobic and surgical regimens.",
       compQueries: ["Cefoxitin"]
     },
@@ -134,6 +165,7 @@
       abxSlug: "ceftriaxone",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Ceftriaxone"]
     },
     cefixime: {
@@ -141,6 +173,7 @@
       abxSlug: "cefixime",
       defaultDays: 7,
       preferRoute: "PO",
+      routes: ["PO"],
       compQueries: ["Cefixime", "Cefpodoxime"]
     },
     ceftazidime: {
@@ -148,6 +181,7 @@
       abxSlug: "ceftazidime",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Ceftazidime"]
     },
     cefepime: {
@@ -155,6 +189,7 @@
       abxSlug: "cefepime",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Cefepime"]
     },
     ceftaroline: {
@@ -162,14 +197,17 @@
       abxSlug: "ceftaroline",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       monographNote: "Check StewardMD monograph (usual adult 600 mg IV every 12 hours; adjust if CrCl <=50 mL/min).",
-      compQueries: ["Ceftaroline"]
+      compQueries: ["Ceftaroline Fosamil (600mg)", "Ceftaroline Fosamil", "Ceftaroline"]
     },
     cefiderocol: {
       doseCalc: "Cefiderocol",
       abxSlug: "cefiderocol",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
+      notMarketedInIndia: true,
       compQueries: ["Cefiderocol"]
     },
     ertapenem: {
@@ -177,6 +215,7 @@
       abxSlug: "ertapenem",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Ertapenem"]
     },
     meropenem: {
@@ -184,6 +223,7 @@
       abxSlug: "meropenem",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Meropenem"]
     },
     aztreonam: {
@@ -191,6 +231,7 @@
       abxSlug: "aztreonam",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Aztreonam"]
     },
     ciprofloxacin: {
@@ -198,6 +239,7 @@
       abxSlug: "ciprofloxacin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
       compQueries: ["Ciprofloxacin"]
     },
     levofloxacin: {
@@ -205,6 +247,7 @@
       abxSlug: "levofloxacin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
       compQueries: ["Levofloxacin"]
     },
     moxifloxacin: {
@@ -212,6 +255,7 @@
       abxSlug: "moxifloxacin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
       compQueries: ["Moxifloxacin"]
     },
     gentamicin: {
@@ -219,6 +263,7 @@
       abxSlug: "gentamicin",
       defaultDays: 5,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Gentamicin"]
     },
     amikacin: {
@@ -226,6 +271,7 @@
       abxSlug: "amikacin",
       defaultDays: 5,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Amikacin"]
     },
     plazomicin: {
@@ -233,6 +279,8 @@
       abxSlug: "plazomicin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
+      notMarketedInIndia: true,
       monographNote: "Check StewardMD monograph for weight-based IV dosing and therapeutic drug monitoring.",
       compQueries: ["Plazomicin"]
     },
@@ -241,6 +289,7 @@
       abxSlug: "vancomycin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Vancomycin"]
     },
     teicoplanin: {
@@ -248,6 +297,7 @@
       abxSlug: "teicoplanin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Teicoplanin"]
     },
     daptomycin: {
@@ -255,6 +305,7 @@
       abxSlug: "daptomycin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Daptomycin"]
     },
     dalbavancin: {
@@ -262,14 +313,16 @@
       abxSlug: "dalbavancin",
       defaultDays: 1,
       preferRoute: "IV",
+      routes: ["IV"],
       monographNote: "Single/two-dose long-acting lipoglycopeptide: check StewardMD monograph for exact infusion schedule.",
-      compQueries: ["Dalbavancin", "Oritavancin"]
+      compQueries: ["Dalbavancin (500mg)", "Dalbavancin", "Oritavancin"]
     },
     linezolid: {
       doseCalc: "Linezolid",
       abxSlug: "linezolid",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
       compQueries: ["Linezolid"]
     },
     clindamycin: {
@@ -277,6 +330,7 @@
       abxSlug: "clindamycin",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
       compQueries: ["Clindamycin"]
     },
     azithromycin: {
@@ -284,6 +338,7 @@
       abxSlug: "azithromycin",
       defaultDays: 5,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
       compQueries: ["Azithromycin"]
     },
     doxycycline: {
@@ -291,6 +346,7 @@
       abxSlug: "doxycycline",
       defaultDays: 7,
       preferRoute: "PO",
+      routes: ["IV", "PO"],
       compQueries: ["Doxycycline"]
     },
     tigecycline: {
@@ -298,6 +354,7 @@
       abxSlug: "tigecycline",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV"],
       compQueries: ["Tigecycline"]
     },
     colistin: {
@@ -305,20 +362,25 @@
       abxSlug: "colistin",
       defaultDays: 7,
       preferRoute: "IV",
-      compQueries: ["Colistin", "Colistimethate Sodium", "Polymyxin B"]
+      routes: ["IV"],
+      doseUnit: "IU",
+      compQueries: ["Colistimethate Sodium"]
     },
     cotrimoxazole: {
       doseCalc: "Co-Trimoxazole (Trimethoprim/Sulfamethoxazole, TMP-SMX)",
       abxSlug: "cotrimoxazole",
       defaultDays: 7,
       preferRoute: "PO",
-      compQueries: ["Sulfamethoxazole + Trimethoprim", "Co-trimoxazole"]
+      routes: ["IV", "PO"],
+      strengthBasis: "sum",
+      compQueries: ["Sulfamethoxazole + Trimethoprim", "Sulfamethoxazole (800mg) + Trimethoprim (160mg)", "Sulfamethoxazole (400mg) + Trimethoprim (80mg)", "Co-trimoxazole"]
     },
     nitrofurantoin: {
       doseCalc: "Nitrofurantoin",
       abxSlug: "nitrofurantoin",
       defaultDays: 5,
       preferRoute: "PO",
+      routes: ["PO"],
       compQueries: ["Nitrofurantoin"]
     },
     fosfomycin: {
@@ -326,13 +388,15 @@
       abxSlug: "fosfomycin",
       defaultDays: 1,
       preferRoute: "PO",
-      compQueries: ["Fosfomycin"]
+      routes: ["PO"],
+      compQueries: ["Fosfomycin (3gm)", "Fosfomycin"]
     },
     metronidazole: {
       doseCalc: "Metronidazole",
       abxSlug: "metronidazole",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
       compQueries: ["Metronidazole"]
     },
     chloramphenicol: {
@@ -340,6 +404,7 @@
       abxSlug: "chloramphenicol",
       defaultDays: 7,
       preferRoute: "IV",
+      routes: ["IV", "PO"],
       compQueries: ["Chloramphenicol"]
     },
     rifampicin: {
@@ -347,6 +412,7 @@
       abxSlug: "rifampicin",
       defaultDays: 7,
       preferRoute: "PO",
+      routes: ["IV", "PO"],
       compQueries: ["Rifampicin"]
     },
     fidaxomicin: {
@@ -354,6 +420,8 @@
       abxSlug: "fidaxomicin",
       defaultDays: 10,
       preferRoute: "PO",
+      routes: ["PO"],
+      notMarketedInIndia: true,
       monographNote: "C. difficile colitis (adult): check StewardMD monograph (200 mg PO every 12 hours for 10 days).",
       compQueries: ["Fidaxomicin"]
     }
@@ -401,6 +469,7 @@
     drugIds: [],
     patient: defaultPatient(),
     daysByDrug: {},
+    routeByDrug: {},
     selectedBrandByDrug: {},
     resultsByDrug: {},
     priceStateByDrug: {},
@@ -482,6 +551,35 @@
     return (cfg && cfg.defaultDays) || 7;
   }
 
+  function getDrugRoutes(drugId) {
+    var cfg = DRUG_MAP[drugId];
+    if (cfg && Array.isArray(cfg.routes) && cfg.routes.length) return cfg.routes;
+    return [(cfg && cfg.preferRoute) || "IV"];
+  }
+
+  function getDrugRoute(drugId, routeByDrug) {
+    var map = routeByDrug || state.routeByDrug;
+    var avail = getDrugRoutes(drugId);
+    var r = map && map[drugId];
+    if (r && avail.indexOf(r) !== -1) return r;
+    var cfg = DRUG_MAP[drugId];
+    if (cfg && cfg.preferRoute && avail.indexOf(cfg.preferRoute) !== -1) return cfg.preferRoute;
+    return avail[0];
+  }
+
+  function compQueriesForRoute(drugId, route) {
+    var cfg = DRUG_MAP[drugId];
+    if (!cfg) return [drugId];
+    if (route === "PO" && Array.isArray(cfg.poCompQueries) && cfg.poCompQueries.length) return cfg.poCompQueries;
+    return cfg.compQueries || [drugId];
+  }
+
+  function brandCacheKey(drugId, route, compQueries) {
+    var rt = route || getDrugRoute(drugId);
+    var qs = compQueries || compQueriesForRoute(drugId, rt);
+    return drugId + "::" + rt + "::" + qs.join("|");
+  }
+
   function toEnginePatient(p) {
     var scrNum = (p.scr !== "" && isFinite(parseFloat(p.scr)) && parseFloat(p.scr) > 0) ? parseFloat(p.scr) : "";
     return {
@@ -520,14 +618,15 @@
 
     var hasIV = /\biv\b|intravenous/i.test(rt + " " + d);
     var hasPO = /\b(po|oral|orally)\b/i.test(rt + " " + d);
-    if ((preferRoute || "IV") === "IV") {
+    if (preferRoute === "IV" || preferRoute === "IM") {
       if (hasIV) s += 45;
       else if (hasPO) s -= 15;
     } else {
       if (hasPO) s += 40;
-      else if (hasIV) s += 10;
+      else if (hasIV) s -= 10;
     }
 
+    if (/bacteremia|bacteraemia|endocarditis/i.test(ctx)) s += 35;
     if (/most adult|serious|severe|systemic|intra-abdominal|hospital|pneumonia|usual|moderate to severe/i.test(ctx)) s += 22;
     if (item.hasNumericDose) s += 12;
     return s;
@@ -543,11 +642,20 @@
 
   function formatMgConcise(mg) {
     if (mg == null || !isFinite(mg)) return "";
-    if (mg >= 1000 && mg % 250 === 0) {
+    if (mg >= 1000 && mg % 50 === 0) {
       var g = mg / 1000;
       return (Math.round(g * 100) / 100) + " g";
     }
     return Math.round(mg) + " mg";
+  }
+
+  function formatIUConcise(iu) {
+    if (iu == null || !isFinite(iu)) return "";
+    if (iu >= 1000000) {
+      var mu = Math.round((iu / 1000000) * 100) / 100;
+      return mu + " MU";
+    }
+    try { return Math.round(iu).toLocaleString("en-US") + " IU"; } catch (e) { return Math.round(iu) + " IU"; }
   }
 
   function parseFreqPerDay(freqText, doseText) {
@@ -597,7 +705,23 @@
   /* Extract a clean per-dose mg range from a fixed row's raw parts or dose string. */
   function extractFixedDoseMg(row) {
     var d = String((row && row.d) || "");
-    // Prefer serious Pseudomonas / higher standard hospital bracket if explicitly in parentheses e.g. "(1 g q8h ...)"
+    // Handle "Loading 100 mg, then 50 mg q12h" so maintenance dose drives per-dose pricing + extra loading dose
+    var loadMaint = d.match(/loading\s+(\d+(?:\.\d+)?)\s*(g|gm|mg)\b[^,;]*[,;]\s*then\s+(\d+(?:\.\d+)?)\s*(g|gm|mg)\b/i);
+    if (loadMaint) {
+      var loadMg = parseMassToMg(parseFloat(loadMaint[1]), loadMaint[2]);
+      var maintMg = parseMassToMg(parseFloat(loadMaint[3]), loadMaint[4]);
+      if (loadMg && maintMg && maintMg > 0) {
+        var extra = Math.max(0, Math.round(loadMg / maintMg) - 1);
+        return {
+          loMg: maintMg,
+          hiMg: null,
+          text: formatMgConcise(maintMg),
+          isDaily: false,
+          extraDoses: extra,
+          loadNote: "Includes " + formatMgConcise(loadMg) + " initial loading dose."
+        };
+      }
+    }
     // Look for pattern like "1-2 g", "500 mg to 1 g", "1 g", "600 mg", "500-750 mg", "1.5 g to 3 g"
     var rangeG = d.match(/(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*g\b/i);
     if (rangeG) {
@@ -697,53 +821,132 @@
     metronidazole: { mg: 500, rt: "IV", h: 8, src: "BNF / IDSA", po: "Same dose by mouth", note: "FDA label for serious anaerobic infection: 15 mg/kg loading, then 7.5 mg/kg (about 500 mg) every 6 hours.", hep: "Child-Pugh C: give half the dose." }
   };
 
+  /* Route-specific oral step-down and IV regimens (keeps BOOK untouched). */
+  var PO_BOOK = {
+    penicillin: { mg: 500, rt: "PO", h: 6, src: "BNF (Penicillin V)", r: [[10, { h: 8 }, "CrCl below 10: every 8 hours"]] },
+    ampicillin: { mg: 500, rt: "PO", h: 6, src: "BNF", r: [[50, { h: 8 }, "CrCl 10-50: every 8 hours"], [10, { h: 12 }, "CrCl below 10: every 12 hours"]] },
+    cloxacillin: { mg: 500, rt: "PO", h: 6, src: "BNF (flucloxacillin)", r: [[10, { lv: 1 }, "CrCl below 10: reduce the dose or lengthen the interval (FDA label)"]] },
+    amoxiclav: { mg: 625, rt: "PO", h: 8, src: "BNF", r: [[30, { f: 0.6, h: 12 }, "CrCl 10-30: 375 mg every 12 hours"], [10, { f: 0.6, h: 24 }, "CrCl below 10: 375 mg every 24 hours"]], hep: "Can cause cholestatic jaundice: check liver tests, avoid if it happened before." },
+    ampsulbactam: { mg: 375, text: "375 mg (sultamicillin)", rt: "PO", h: 12, src: "Product label (Sultamicillin)", r: [[30, { h: 24 }, "CrCl below 30: every 24 hours"]] },
+    cefuroxime: { mg: 500, rt: "PO", h: 12, src: "BNF / FDA label", r: [[20, { h: 24 }, "CrCl below 20: 500 mg every 24 hours"]] },
+    ciprofloxacin: { mg: 500, rt: "PO", h: 12, src: "BNF / IDSA", note: "Severe / Pseudomonas: 750 mg every 12 hours.", r: [[50, { h: 24 }, "CrCl below 50: 500 mg every 24 hours"]] },
+    levofloxacin: { mg: 750, rt: "PO", h: 24, src: "IDSA / Sanford", r: [[50, { h: 48 }, "CrCl 20-49: 750 mg every 48 hours"], [20, { f: 0.67, h: 48 }, "CrCl 10-19: 750 mg first, then 500 mg every 48 hours"]] },
+    moxifloxacin: { mg: 400, rt: "PO", h: 24, src: "BNF" },
+    linezolid: { mg: 600, rt: "PO", h: 12, src: "BNF" },
+    clindamycin: { mg: 300, rt: "PO", h: 6, src: "BNF / IDSA", note: "Severe infection: 450 mg every 6 hours.", hep: "Severe liver disease: watch liver tests; consider longer gaps between doses." },
+    azithromycin: { mg: 500, rt: "PO", h: 24, src: "IDSA (CAP)", hep: "Avoid in severe liver disease." },
+    metronidazole: { mg: 400, rt: "PO", h: 8, src: "BNF", note: "Serious anaerobic infection: 400-500 mg every 8 hours.", hep: "Child-Pugh C: give half the dose." }
+  };
+
+  var IV_BOOK = {
+    doxycycline: { mg: 100, rt: "IV", h: 12, src: "BNF", note: "200 mg on day 1." },
+    cotrimoxazole: { mg: 960, text: "960 mg (160 mg TMP / 800 mg SMX)", rt: "IV", h: 12, src: "BNF", r: [[30, { f: 0.5 }, "CrCl 15-30: half the dose"], [15, { av: 1 }, "CrCl below 15: avoid unless levels can be checked"]], hep: "Avoid in severe liver disease." }
+  };
+
+  /* Fixed/weight-based adult regimens for non-BOOK drugs without numeric dose-calc rows (or IU colistin). */
+  var NON_BOOK_DOSES = {
+    ceftazidime_avibactam: { mg: 2500, text: "2.5 g (2 g + 0.5 g)", rt: "IV", h: 8, src: "IDSA / FDA label", r: [[51, { f: 0.5 }, "CrCl 31-50: 1.25 g every 8 hours"], [31, { f: 0.375, h: 12 }, "CrCl 16-30: 0.94 g every 12 hours"], [16, { f: 0.375, h: 24 }, "CrCl 6-15: 0.94 g every 24 hours"], [6, { f: 0.375, h: 48 }, "CrCl 5 or below: 0.94 g every 48 hours"]] },
+    ceftolozane_tazobactam: { mg: 1500, text: "1.5 g (1 g + 0.5 g)", rt: "IV", h: 8, src: "IDSA / FDA label", note: "Nosocomial pneumonia: 3 g every 8 hours.", r: [[51, { f: 0.5 }, "CrCl 30-50: 750 mg every 8 hours"], [30, { f: 0.25 }, "CrCl 15-29: 375 mg every 8 hours"], [15, { lv: 1 }, "CrCl below 15: 750 mg load then 150 mg every 8 hours"]] },
+    meropenem_vaborbactam: { mg: 4000, text: "4 g (2 g + 2 g)", rt: "IV", h: 8, src: "IDSA / FDA label", r: [[50, { f: 0.5 }, "eGFR 30-49: 2 g every 8 hours"], [30, { f: 0.5, h: 12 }, "eGFR 15-29: 2 g every 12 hours"], [15, { f: 0.25, h: 12 }, "eGFR below 15: 1 g every 12 hours"]] },
+    imipenem_relebactam: { mg: 1250, text: "1.25 g", rt: "IV", h: 6, src: "IDSA / FDA label", r: [[90, { f: 0.8 }, "CrCl 60-89: 1 g every 6 hours"], [60, { f: 0.6 }, "CrCl 30-59: 750 mg every 6 hours"], [30, { f: 0.4 }, "CrCl 15-29: 500 mg every 6 hours"], [15, { av: 1 }, "CrCl below 15: avoid unless HD within 48 hours"]] },
+    aztreonam_avibactam: { mg: 2000, text: "2 g (1.5 g + 0.5 g)", rt: "IV", h: 8, src: "EMA / IDSA", note: "Loading dose 2.67 g, then 2 g every 6-8 hours.", r: [[51, { f: 0.5 }, "CrCl 31-50: reduce maintenance dose per label"]] },
+    cefoxitin: { mg: 2000, rt: "IV", h: 6, src: "IDSA / FDA label", r: [[51, { h: 8 }, "CrCl 30-50: 1-2 g every 8-12 hours"], [30, { h: 12 }, "CrCl 10-29: 1-2 g every 12-24 hours"], [10, { f: 0.5, h: 24 }, "CrCl below 10: 0.5-1 g every 24-48 hours"]] },
+    ceftaroline: { mg: 600, rt: "IV", h: 12, src: "FDA label / IDSA", r: [[51, { f: 2 / 3 }, "CrCl 31-50: 400 mg every 12 hours"], [31, { f: 0.5 }, "CrCl 15-30: 300 mg every 12 hours"], [15, { f: 1 / 3 }, "CrCl below 15 / ESRD: 200 mg every 12 hours"]] },
+    plazomicin: { kg: 15, max: 1500, rt: "IV", h: 24, src: "FDA label", note: "Check trough concentration if CrCl <90 mL/min.", r: [[60, { kg: 10 }, "CrCl 30-59: 10 mg/kg every 24 hours"], [30, { kg: 10, h: 48 }, "CrCl 15-29: 10 mg/kg every 48 hours"], [15, { lv: 1 }, "CrCl below 15: check label / TDM"]] },
+    dalbavancin: { mg: 1500, rt: "IV", h: 0, single: 1, src: "FDA label", r: [[30, { f: 0.75 }, "CrCl below 30 (not on regular HD): 1.125 g single dose"]] },
+    colistin: { iuPerKg: 75000, iuMax: 4500000, iuStep: 500000, extra: 1, rt: "IV", h: 12, src: "IDSA / Sanford (Colistimethate)", note: "9 MU loading dose, then maintenance every 12 hours.", r: [[50, { iuFixed: 3000000, extra: 0 }, "CrCl 30-49: 9 MU load, then 3 MU every 12 hours"], [30, { iuFixed: 2000000, extra: 0 }, "CrCl 10-29: 9 MU load, then 2 MU every 12 hours"], [10, { iuFixed: 1500000, extra: 0 }, "CrCl below 10: 9 MU load, then 1.5 MU every 12 hours"]] },
+    fidaxomicin: { mg: 200, rt: "PO", h: 12, src: "IDSA / FDA label" }
+  };
+
   function bookResolve(drugId, b, meta, cfg, p, days, crclVal) {
     var w = parseFloat(p.weight);
-    var unit = b.kg ? Math.min(b.max || 1e9, Math.round((b.kg * (isFinite(w) && w > 0 ? w : 60)) / 50) * 50) : b.mg;
-    var h = b.h, f = 1, adj = "", sev = "", lv = false, av = false;
+    var wt = (isFinite(w) && w > 0) ? w : 60;
+    var isIU = !!(b.iuPerKg || b.iuFixed);
+    var h = b.h, f = 1, adj = "", sev = "", lv = false, av = false, kgOverride = null, iuOverride = null, extraDoses = b.extra || 0;
     if (p.dialysis && p.dialysis !== "none") {
       sev = "warn"; lv = !!b.r;
       adj = p.dialysis + ": check the dialysis dose with pharmacy; give after the session where the drug is removed.";
     } else if (b.r && crclVal != null) {
-      for (var i = 0; i < b.r.length; i++) if (crclVal < b.r[i][0]) { var st = b.r[i]; f = st[1].f || 1; h = st[1].h || h; lv = !!st[1].lv; av = !!st[1].av; adj = "Kidney dose (CrCl " + crclVal + " mL/min): " + st[2]; }
+      for (var i = 0; i < b.r.length; i++) if (crclVal < b.r[i][0]) {
+        var st = b.r[i];
+        f = st[1].f || 1;
+        h = st[1].h || h;
+        if (st[1].kg != null) kgOverride = st[1].kg;
+        if (st[1].iuFixed != null) iuOverride = st[1].iuFixed;
+        if (st[1].extra != null) extraDoses = st[1].extra;
+        lv = !!st[1].lv;
+        av = !!st[1].av;
+        adj = "Kidney dose (CrCl " + crclVal + " mL/min): " + st[2];
+      }
       if (adj) sev = av ? "bad" : "warn";
     }
     var hep = "";
     if (p.childPugh) hep = "Liver (Child-Pugh " + p.childPugh + "): " + (b.hep || "no routine dose change in the books; watch liver tests.");
     if (hep && b.hep) sev = sev || "warn";
-    var mg = Math.round(unit * f);
-    var amt = (f === 1 && b.text) ? b.text : (mg >= 1000 ? parseFloat((mg / 1000).toFixed(3)) + " g" : formatMgConcise(mg));
+
     var single = !!b.single;
     var useDays = single ? 1 : days;
     var freqLabel = single ? "single dose" : ("every " + h + " hours");
     var perDay = single ? 1 : 24 / h;
-    var doses = single ? 1 : Math.max(1, Math.round(perDay * useDays)) + (b.extra || 0);
+    var doses = single ? 1 : Math.max(1, Math.round(perDay * useDays)) + extraDoses;
     var name = meta.short || drugId;
+
+    var unitDose = null, unitDoseIU = null, amt = "", totalMg = null;
+    if (isIU) {
+      var stepIU = b.iuStep || 500000;
+      var baseIU = iuOverride != null ? iuOverride : Math.min(b.iuMax || 1e9, Math.round((b.iuPerKg * wt) / stepIU) * stepIU);
+      var effIU = Math.round(baseIU * f);
+      amt = formatIUConcise(effIU);
+      unitDoseIU = effIU;
+    } else {
+      var useKg = kgOverride != null ? kgOverride : b.kg;
+      var unit = useKg ? Math.min(b.max || 1e9, Math.round((useKg * wt) / 50) * 50) : b.mg;
+      var mg = Math.round(unit * f);
+      amt = (f === 1 && b.text) ? b.text : (mg >= 1000 ? parseFloat((mg / 1000).toFixed(3)) + " g" : formatMgConcise(mg));
+      unitDose = mg;
+      if (drugId === "penicillin" && b.rt === "IV") {
+        unitDoseIU = Math.round(mg * (1000000 / 600));
+      }
+    }
+
     var line = name + " " + amt + " " + b.rt + " " + freqLabel + (single ? "" : " for " + useDays + (useDays === 1 ? " day" : " days"));
-    var unitDose = mg;
-    if (av) { line = name + ": avoid at this kidney function"; unitDose = null; }
-    else if (lv) { line = name + " " + b.rt + ": use the kidney-adjusted dose below, not the usual " + amt + " " + freqLabel; unitDose = null; }
+    if (av) { line = name + ": avoid at this kidney function"; unitDose = null; unitDoseIU = null; }
+    else if (lv) { line = name + " " + b.rt + ": use the kidney-adjusted dose below, not the usual " + amt + " " + freqLabel; unitDose = null; unitDoseIU = null; }
+    if (unitDose != null) totalMg = unitDose * doses;
+
+    var countedTxt = "";
+    if (extraDoses) {
+      countedTxt = (drugId === "colistin") ? "Includes 9 MU loading dose." : ("Includes " + extraDoses + " extra loading doses.");
+    }
+
     return {
       drugId: drugId, name: name, agent: meta.agent || name,
-      status: av ? "avoid" : (unitDose != null ? "ok" : "check"),
-      checkDose: unitDose == null, avoid: av,
+      status: av ? "avoid" : ((unitDose != null || unitDoseIU != null) ? "ok" : "check"),
+      checkDose: (unitDose == null && unitDoseIU == null), avoid: av,
       doseSummary: line, doseAmountText: amt, route: b.rt, freqLabel: freqLabel, singleDose: single,
-      perDay: perDay, days: useDays, totalDoses: doses, unitDoseMg: unitDose,
-      totalMg: unitDose != null ? unitDose * doses : null,
-      poAlt: b.po || "", countedAt: (b.extra ? "Includes " + b.extra + " extra loading doses." : ""),
-      monographText: "Standard adult hospital dose (" + b.src + ")" + (b.kg ? ", " + b.kg + " mg/kg" + (b.max ? " up to " + formatMgConcise(b.max) : "") : "") + (b.note ? ". " + b.note : ""),
+      perDay: perDay, days: useDays, totalDoses: doses,
+      unitDoseMg: unitDose, unitDoseIU: unitDoseIU, doseUnit: unitDoseIU ? "IU" : "mg",
+      totalMg: totalMg,
+      poAlt: b.rt !== "PO" ? (b.po || "") : "",
+      countedAt: countedTxt,
+      monographText: "Standard adult hospital dose (" + b.src + ")" + (b.kg ? ", " + b.kg + " mg/kg" + (b.max ? " up to " + formatMgConcise(b.max) : "") : "") + (b.iuPerKg ? ", 75,000 IU/kg up to 4.5 MU" : "") + (b.note ? ". " + b.note : ""),
       adjustmentText: adj, adjustmentSeverity: sev, hepaticText: hep, crcl: crclVal,
-      compQueries: cfg.compQueries || [name]
+      compQueries: compQueriesForRoute(drugId, b.rt),
+      strengthBasis: cfg.strengthBasis || "first",
+      notMarketedInIndia: !!cfg.notMarketedInIndia,
+      availableRoutes: getDrugRoutes(drugId)
     };
   }
 
   function resolveDrugDose(drugId, patientInput, daysInput, deps) {
     var meta = (root.BC_SAFETY && root.BC_SAFETY.BY_ID && root.BC_SAFETY.BY_ID[drugId]) || { id: drugId, short: drugId, agent: drugId };
-    var cfg = DRUG_MAP[drugId] || { doseCalc: null, abxSlug: drugId, defaultDays: 7, preferRoute: "IV", compQueries: [meta.short || drugId] };
+    var cfg = DRUG_MAP[drugId] || { doseCalc: null, abxSlug: drugId, defaultDays: 7, preferRoute: "IV", routes: ["IV"], compQueries: [meta.short || drugId] };
     var p = clonePatient(patientInput);
     var days = (daysInput != null && isFinite(parseInt(daysInput, 10)) && parseInt(daysInput, 10) >= 1)
       ? Math.min(90, parseInt(daysInput, 10))
       : getDrugDays(drugId);
+    var availRoutes = getDrugRoutes(drugId);
+    var chosenRoute = (deps && deps.route && availRoutes.indexOf(deps.route) !== -1) ? deps.route : getDrugRoute(drugId);
 
     var dc = (deps && deps.doseCalc) || root.SMD_DOSECALC;
     var engine = (deps && deps.engine) || (dc && dc.engine);
@@ -759,7 +962,18 @@
     var renalFn = renalCrclCompute(p);
     var crclVal = renalFn ? renalFn.value : null;
 
-    if (BOOK[drugId]) return bookResolve(drugId, BOOK[drugId], meta, cfg, p, days, crclVal);
+    if (chosenRoute === "PO" && PO_BOOK[drugId]) {
+      return bookResolve(drugId, PO_BOOK[drugId], meta, cfg, p, days, crclVal);
+    }
+    if (chosenRoute === "IV" && IV_BOOK[drugId]) {
+      return bookResolve(drugId, IV_BOOK[drugId], meta, cfg, p, days, crclVal);
+    }
+    if (BOOK[drugId] && (BOOK[drugId].rt === chosenRoute || (!PO_BOOK[drugId] && !IV_BOOK[drugId]))) {
+      return bookResolve(drugId, BOOK[drugId], meta, cfg, p, days, crclVal);
+    }
+    if (NON_BOOK_DOSES[drugId] && NON_BOOK_DOSES[drugId].rt === chosenRoute) {
+      return bookResolve(drugId, NON_BOOK_DOSES[drugId], meta, cfg, p, days, crclVal);
+    }
 
     var abxSlug = cfg.abxSlug || drugId;
     var extraRenal = null;
@@ -767,7 +981,7 @@
       try { extraRenal = safety.renalDoseFor(abxSlug, meta.short || meta.agent, crclVal); } catch (e) {}
     }
 
-    /* No dose-calc rule (e.g., amoxiclav, piptazo, cefoperazone_sulbactam, reserve combos) */
+    /* No dose-calc rule (fallback when rulesData not loaded) */
     if (!drugObj || !engine) {
       var monoLines = [];
       if (cfg.monographNote) monoLines.push(cfg.monographNote);
@@ -782,12 +996,14 @@
         checkDose: true,
         doseSummary: "Check dose",
         doseAmountText: "",
-        route: cfg.preferRoute || "IV",
+        route: chosenRoute,
         freqLabel: "",
         days: days,
         singleDose: false,
         perDay: 0,
         unitDoseMg: null,
+        unitDoseIU: null,
+        doseUnit: "mg",
         totalMg: null,
         poAlt: "",
         monographText: stripEmDash(monoLines.join(" ")),
@@ -797,7 +1013,10 @@
         adjustmentSeverity: (extraRenal || (p.dialysis && p.dialysis !== "none") || p.childPugh) ? "warn" : "",
         hepaticText: p.childPugh ? "Liver Child-Pugh " + p.childPugh + ": check monograph." : "",
         crcl: crclVal,
-        compQueries: cfg.compQueries || [meta.short || drugId]
+        compQueries: compQueriesForRoute(drugId, chosenRoute),
+        strengthBasis: cfg.strengthBasis || "first",
+        notMarketedInIndia: !!cfg.notMarketedInIndia,
+        availableRoutes: availRoutes
       };
     }
 
@@ -837,7 +1056,7 @@
     });
 
     candidates.sort(function (a, b) {
-      return scoreRowCandidate(b, cfg.preferRoute) - scoreRowCandidate(a, cfg.preferRoute);
+      return scoreRowCandidate(b, chosenRoute) - scoreRowCandidate(a, chosenRoute);
     });
 
     var best = candidates[0] || null;
@@ -850,12 +1069,14 @@
         checkDose: true,
         doseSummary: "Check dose",
         doseAmountText: "",
-        route: cfg.preferRoute || "IV",
+        route: chosenRoute,
         freqLabel: "",
         days: days,
         singleDose: false,
         perDay: 0,
         unitDoseMg: null,
+        unitDoseIU: null,
+        doseUnit: "mg",
         totalMg: null,
         poAlt: "",
         monographText: "No adult row returned. Check StewardMD monograph.",
@@ -863,15 +1084,18 @@
         adjustmentSeverity: "",
         hepaticText: "",
         crcl: crclVal,
-        compQueries: cfg.compQueries || [meta.short || drugId]
+        compQueries: compQueriesForRoute(drugId, chosenRoute),
+        strengthBasis: cfg.strengthBasis || "first",
+        notMarketedInIndia: !!cfg.notMarketedInIndia,
+        availableRoutes: availRoutes
       };
     }
 
-    var route = cleanRoute(best.rt, best.d, cfg.preferRoute);
+    var route = (availRoutes.indexOf(chosenRoute) !== -1) ? chosenRoute : cleanRoute(best.rt, best.d, chosenRoute);
     var freq = parseFreqPerDay(best.t, best.d);
     var isDailyDivided = false;
     var doseAmountText = "";
-    var loMg = null, hiMg = null, baseUnitDoseMg = null;
+    var loMg = null, hiMg = null, baseUnitDoseMg = null, extraLoadDoses = 0, loadNoteTxt = "";
     var monographBasisText = stripEmDash((best.ctx ? best.ctx + ": " : "") + best.d + (best.t ? " (" + best.t + ")" : ""));
 
     if (best.kind === "perkg" && best.lines && best.lines.length) {
@@ -914,6 +1138,8 @@
         isDailyDivided = !!fx.isDaily && freq.perDay > 1;
         loMg = isDailyDivided ? fx.loMg / Math.max(1, freq.perDay) : fx.loMg;
         hiMg = fx.hiMg != null ? (isDailyDivided ? fx.hiMg / Math.max(1, freq.perDay) : fx.hiMg) : null;
+        extraLoadDoses = fx.extraDoses || 0;
+        loadNoteTxt = fx.loadNote || "";
         // Standardize hospital adult dosing: for ranges like "1-2 g once daily", preserve monograph range "1-2 g"
         // and use upper adult dose (hiMg) or single dose (loMg) for unit counting so course vials/price cover the prescribed range.
         baseUnitDoseMg = hiMg || loMg;
@@ -1008,19 +1234,19 @@
     }
 
     var effDays = freq.singleDose ? 1 : days;
-    var totalDoses = Math.max(1, Math.round(effPerDay * effDays));
+    var totalDoses = Math.max(1, Math.round(effPerDay * effDays)) + extraLoadDoses;
     var totalMg = effUnitDoseMg != null ? Math.round(effUnitDoseMg * totalDoses) : null;
     var durTxt = freq.singleDose ? "" : ("for " + days + (days === 1 ? " day" : " days"));
     var fullLine = effDoseAmountText
       ? ((meta.short || drugId) + " " + effDoseAmountText + " " + route + " " + effFreqLabel + (durTxt ? " " + durTxt : ""))
       : ((meta.short || drugId) + " " + route + " " + stripEmDash(best.d) + " " + durTxt);
-    var countedAt = "";
+    var countedAt = loadNoteTxt || "";
     if (renalChanged && !renalQuant) {
       fullLine = (meta.short || drugId) + " " + route + ": use the kidney-adjusted dose below" +
         (effDoseAmountText ? ", not the usual " + effDoseAmountText + " " + freq.label : "");
       effUnitDoseMg = null; totalMg = null;
     } else if (loMg != null && hiMg != null && hiMg !== loMg && effUnitDoseMg != null) {
-      countedAt = "Vials and cost counted at the top dose, " + formatMgConcise(effUnitDoseMg) + " per dose.";
+      countedAt = (countedAt ? countedAt + " " : "") + "Vials and cost counted at the top dose, " + formatMgConcise(effUnitDoseMg) + " per dose.";
     }
 
     return {
@@ -1039,6 +1265,8 @@
       days: effDays,
       totalDoses: totalDoses,
       unitDoseMg: effUnitDoseMg,
+      unitDoseIU: null,
+      doseUnit: "mg",
       totalMg: totalMg,
       poAlt: stripEmDash(poAlt),
       countedAt: countedAt,
@@ -1047,91 +1275,224 @@
       adjustmentSeverity: adjSeverity,
       hepaticText: stripEmDash(hepaticText),
       crcl: crclVal,
-      compQueries: cfg.compQueries || [meta.short || drugId]
+      compQueries: compQueriesForRoute(drugId, route),
+      strengthBasis: cfg.strengthBasis || "first",
+      notMarketedInIndia: !!cfg.notMarketedInIndia,
+      availableRoutes: availRoutes
     };
   }
 
-  /* Parse strength in mg from a Drug DB candidate (brand, composition, pack) */
-  function extractCandStrengthMg(cand, rxCore) {
-    if (!cand) return null;
-    if (rxCore && typeof rxCore.strengthKey === "function") {
-      var sk = rxCore.strengthKey(cand);
-      if (sk) {
-        var mSk = sk.match(/:(\d+(?:\.\d+)?)(mcg|mg|g|ml)/i);
-        if (mSk && mSk[2] !== "ml") {
-          return parseMassToMg(parseFloat(mSk[1]), mSk[2]);
-        }
-      }
-    }
-    var src = [cand.composition, cand.brand, cand.pack].filter(Boolean).join(" ");
-    var mG = src.match(/\b(\d+(?:\.\d+)?)\s*(?:gm|g)\b/i);
-    if (mG) return parseFloat(mG[1]) * 1000;
-    var mMg = src.match(/\b(\d+(?:\.\d+)?)\s*mg\b/i);
-    if (mMg) return parseFloat(mMg[1]);
+  function parseIUFromStr(str) {
+    var s = String(str || "");
+    var m = s.match(/(\d+(?:\.\d+)?)\s*(?:million\s*iu|miu|mu)\b/i);
+    if (m) return parseFloat(m[1]) * 1000000;
+    m = s.match(/(\d+(?:\.\d+)?)\s*(?:lac|lakh)\s*units?\b/i);
+    if (m) return parseFloat(m[1]) * 100000;
+    m = s.match(/(\d+(?:\.\d+)?)\s*(?:iu|units?)\b/i);
+    if (m) return parseFloat(m[1]);
     return null;
   }
 
-  function unitWordForForm(normForm, packUnit) {
-    if (packUnit === "vial" || normForm === "injection") return "vial";
+  function extractCandStrengthIU(cand) {
+    if (!cand) return null;
+    var v = parseIUFromStr(cand.composition);
+    if (v && v > 0) return v;
+    v = parseIUFromStr(cand.brand);
+    if (v && v > 0) return v;
+    v = parseIUFromStr(cand.pack || cand.form);
+    if (v && v > 0) return v;
+    return null;
+  }
+
+  /* Parse strength in mg from a Drug DB candidate (brand, composition, pack) */
+  function extractCandStrengthMg(cand, rxCore, strengthBasis, formNorm, wantInj) {
+    if (!cand) return null;
+    var basis = strengthBasis || "first";
+    if (cand.composition && rxCore && typeof rxCore.parseComposition === "function") {
+      var parsed = rxCore.parseComposition(cand.composition);
+      if (parsed && parsed.strengthsKnown && parsed.ingredients && parsed.ingredients.length) {
+        var compVals = [];
+        for (var ci = 0; ci < parsed.ingredients.length; ci++) {
+          var ing = parsed.ingredients[ci];
+          if (ing && ing.strength && ing.strength.unit === "mg" && ing.strength.value > 0) {
+            compVals.push(ing.strength.value);
+          }
+        }
+        if (compVals.length) {
+          if (basis === "sum") {
+            var sumC = 0;
+            for (var sj = 0; sj < compVals.length; sj++) sumC += compVals[sj];
+            return Math.round(sumC * 1e6) / 1e6;
+          }
+          return compVals[0];
+        }
+      }
+    }
+
+    var brandStr = String(cand.brand || "");
+    var bVals = [], m;
+    var re = /(\d+(?:\.\d+)?)\s*(mcg|ug|mg|gm|g)\b/gi;
+    while ((m = re.exec(brandStr)) !== null) {
+      var mv = parseMassToMg(parseFloat(m[1]), m[2]);
+      if (mv != null && mv > 0) bVals.push(mv);
+    }
+    if (bVals.length) {
+      if (basis === "sum") {
+        var sumB = 0;
+        for (var bj = 0; bj < bVals.length; bj++) sumB += bVals[bj];
+        return Math.round(sumB * 1e6) / 1e6;
+      }
+      return bVals[0];
+    }
+
+    var ff = formNorm || (rxCore && rxCore.normalizeForm ? rxCore.normalizeForm(cand.form || "") : "");
+    if ((ff === "tablet" || ff === "capsule") && rxCore && typeof rxCore.brandStrengths === "function") {
+      var bs = rxCore.brandStrengths(brandStr, ff);
+      var bareVals = [];
+      for (var bi = 0; bi < bs.length; bi++) {
+        if (bs[bi] && bs[bi].unit === "mg" && bs[bi].value > 0) bareVals.push(bs[bi].value);
+      }
+      if (bareVals.length) {
+        if (basis === "sum") {
+          var sumBare = 0;
+          for (var bk = 0; bk < bareVals.length; bk++) sumBare += bareVals[bk];
+          return Math.round(sumBare * 1e6) / 1e6;
+        }
+        return bareVals[0];
+      }
+    }
+
+    if (wantInj) {
+      var packSrc = String(cand.pack || cand.form || "");
+      if (/\b(vial|injection|infusion|ampoule)\b/i.test(packSrc)) {
+        var pVals = [];
+        re.lastIndex = 0;
+        while ((m = re.exec(packSrc)) !== null) {
+          var pv = parseMassToMg(parseFloat(m[1]), m[2]);
+          if (pv != null && pv > 0) pVals.push(pv);
+        }
+        if (pVals.length) {
+          if (basis === "sum") {
+            var sumP = 0;
+            for (var pk = 0; pk < pVals.length; pk++) sumP += pVals[pk];
+            return Math.round(sumP * 1e6) / 1e6;
+          }
+          return pVals[0];
+        }
+      }
+    }
+    return null;
+  }
+
+  function unitWordForForm(normForm, packUnit, cand) {
+    var txt = String((cand && ((cand.pack || "") + " " + (cand.form || "") + " " + (cand.brand || ""))) || "").toLowerCase();
+    if (packUnit === "sachet" || normForm === "sachet" || (normForm === "powder" && !/\b(injection|vial)\b/.test(txt)) || (/\b(sachet|granules|powder for oral|oral powder)\b/.test(txt) && !/\b(injection|vial)\b/.test(txt))) return "sachet";
+    if (packUnit === "ampoule" || /\bampoule\b/.test(txt)) return "ampoule";
+    if (packUnit === "vial" || /\bvial\b/.test(txt)) return "vial";
+    if (/\bbottle\b/.test(txt) || normForm === "liquid") return "bottle";
+    if (normForm === "injection" || /\b(injection|infusion|prefilled syringe)\b/.test(txt)) return "vial";
     if (packUnit === "tablet" || normForm === "tablet") return "tablet";
     if (packUnit === "capsule" || normForm === "capsule") return "capsule";
-    if (packUnit === "sachet" || normForm === "powder") return "sachet";
-    if (packUnit === "ampoule") return "ampoule";
-    if (normForm === "liquid") return "bottle";
     return packUnit || "unit";
   }
+
+  var INVALID_ROUTE_FORM_RE = /\b(eye|ear|ophthalm\w*|otic|nasal|vaginal|pessar\w*|ointment|cream|gel|lotion|topical|spray|inhaler|rotacap|respule|nebuli[sz]\w*|mouthwash|gargle|suppositor\w*|transdermal|patch|drops?)\b/i;
 
   /* Price a resolved drug dose against candidate Drug DB brands using SMD_RXCHOICE.courseCost. */
   function priceBrandsForDrug(doseRes, brands, rxCore) {
     var rxc = rxCore || root.SMD_RXCHOICE;
-    if (!doseRes || doseRes.checkDose || !doseRes.unitDoseMg || !doseRes.totalDoses || !rxc || typeof rxc.courseCost !== "function") {
-      return { available: false, reason: doseRes && doseRes.checkDose ? "Verify dose in monograph to price." : "Price unavailable", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
+    var isNotMarketed = !!(doseRes && (doseRes.notMarketedInIndia || (DRUG_MAP[doseRes.drugId] && DRUG_MAP[doseRes.drugId].notMarketedInIndia)));
+    if (isNotMarketed && (!Array.isArray(brands) || !brands.length)) {
+      return { available: false, reason: "No Indian brand in Drug Database", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
+    }
+    var useIU = !!(doseRes && doseRes.unitDoseIU > 0);
+    var targetDose = useIU ? doseRes.unitDoseIU : (doseRes ? doseRes.unitDoseMg : null);
+    if (!doseRes || doseRes.checkDose || !targetDose || targetDose <= 0 || !doseRes.totalDoses || !rxc || typeof rxc.courseCost !== "function") {
+      return { available: false, reason: (doseRes && doseRes.checkDose) ? "Verify dose in monograph to price." : "Price unavailable", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
     }
     if (!Array.isArray(brands) || !brands.length) {
       return { available: false, reason: "Price unavailable", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
     }
 
     var wantInj = doseRes.route === "IV" || doseRes.route === "IM";
+    var basis = doseRes.strengthBasis || (DRUG_MAP[doseRes.drugId] && DRUG_MAP[doseRes.drugId].strengthBasis) || "first";
     var scored = [];
     for (var i = 0; i < brands.length; i++) {
       var b = brands[i];
-      if (!b || b.discontinued === 1 || b.mrp == null || !isFinite(Number(b.mrp)) || Number(b.mrp) <= 0) continue;
-      var formNorm = rxc.normalizeForm ? rxc.normalizeForm(b.form || b.pack || "") : "";
-      // Route matching guard: never price an IV injection with oral drops/tablets or vice versa
-      if (wantInj && formNorm && formNorm !== "injection" && formNorm !== "infusion" && formNorm !== "powder") {
-        if (/tablet|capsule|syrup|suspension|drop|ointment|cream|gel/i.test(String(b.form || "") + " " + String(b.pack || ""))) continue;
-      }
-      if (!wantInj && (formNorm === "injection" || /injection|vial|ampoule|infusion/i.test(String(b.form || "") + " " + String(b.pack || "")))) {
-        continue;
+      if (!b || b.discontinued === 1 || b.discontinued === true || b.mrp == null || !isFinite(Number(b.mrp)) || Number(b.mrp) <= 0) continue;
+      var formRaw = String(b.form || "");
+      var packRaw = String(b.pack || "");
+      var brandRaw = String(b.brand || "");
+      var formTxt = (formRaw + " " + packRaw + " " + brandRaw).toLowerCase();
+      if (INVALID_ROUTE_FORM_RE.test(formTxt)) continue;
+
+      var formNorm = rxc.normalizeForm ? rxc.normalizeForm(formRaw || packRaw) : "";
+      var isParenteral = (formNorm === "injection") || /\b(injection|inj|infusion|powder for injection|solution for infusion|vial|ampoule|prefilled syringe)\b/.test(formTxt);
+      var isOral = (formNorm === "tablet" || formNorm === "capsule" || formNorm === "sachet" || formNorm === "powder" || formNorm === "liquid") ||
+        /\b(tablet|capsule|syrup|suspension|sachet|granules|oral solution|oral powder|dry syrup|powder for oral)\b/.test(formTxt);
+
+      // Route matching guard: never mix IV and Oral, and exclude non-IV procaine/benzathine combos for Penicillin G IV
+      if (wantInj) {
+        if (!isParenteral || /\b(tablet|capsule|syrup|suspension|sachet|granules|oral)\b/.test(formTxt)) continue;
+        if (doseRes.drugId === "penicillin" && /\b(procaine|p\.p\.f|f\.p\.f|fortified|fort\.proc|bistrepen|strepto|longacillin|bpg)\b/i.test(brandRaw)) continue;
+      } else {
+        if (isParenteral || !isOral) continue;
+        if (/\b(syrup|suspension|dry syrup|kid|paediatric|pediatric|junior)\b/i.test(formTxt)) continue;
       }
 
-      var candMg = extractCandStrengthMg(b, rxc);
-      if (!candMg || candMg <= 0) continue;
-      // Avoid extreme mismatch ratios (e.g. 50 mg tablet for 2 g dose)
-      var perDoseUnitsRaw = doseRes.unitDoseMg / candMg;
-      if (perDoseUnitsRaw > 6 || perDoseUnitsRaw < 0.24) continue;
-      var unitsPerDose = wantInj ? Math.ceil(perDoseUnitsRaw) : Math.max(1, Math.round(perDoseUnitsRaw));
+      var candStrength = useIU
+        ? extractCandStrengthIU(b)
+        : extractCandStrengthMg(b, rxc, basis, formNorm, wantInj);
+      if (!candStrength || candStrength <= 0) continue;
+
+      var perDoseUnitsRaw = targetDose / candStrength;
+      if (useIU) {
+        if (perDoseUnitsRaw > 9 || perDoseUnitsRaw < 0.24) continue;
+      } else if (wantInj) {
+        if (perDoseUnitsRaw > 6 || perDoseUnitsRaw < 0.24) continue;
+      } else {
+        if (perDoseUnitsRaw > 6 || perDoseUnitsRaw < 0.75) continue;
+      }
+
+      // Never round below prescribed dose (no under-dosing for either IV or Oral)
+      var unitsPerDose = Math.max(1, Math.ceil(perDoseUnitsRaw));
+      var exactMatch = Math.abs(perDoseUnitsRaw - Math.round(perDoseUnitsRaw)) < 0.03;
       var totalUnits = unitsPerDose * doseRes.totalDoses;
+      var bForCost = b;
       var pack = rxc.parsePack ? (rxc.parsePack(b.pack) || rxc.parsePack(b.form)) : null;
+      if (!pack && wantInj) {
+        var mCountForm = String(b.pack || b.form || "").trim().match(/^(\d+)\s+(?:solution\s+for\s+infusion|powder\s+for\s+injection|injection|infusion)\b/i);
+        if (mCountForm) {
+          var cntUnits = parseInt(mCountForm[1], 10);
+          if (cntUnits > 0) {
+            pack = { units: cntUnits, unit: "vial" };
+            bForCost = Object.assign({}, b, { pack: "vial of " + cntUnits + " Injection" });
+          }
+        }
+      }
       if (!pack || !(pack.units > 0)) continue;
 
       var costRes;
-      if (pack.unit === "g" || pack.unit === "mg") {
-        // Pack specifies active drug weight per vial/pack (e.g. "vial of 1 gm Injection")
-        var reqMass = pack.unit === "g" ? (totalUnits * candMg / 1000) : (totalUnits * candMg);
-        costRes = rxc.courseCost(b, { units: reqMass, unit: pack.unit });
-      } else if (pack.unit === "ml") {
-        // Vial volume pack: 1 vial/ampoule equals pack.units mL
-        costRes = rxc.courseCost(b, { units: totalUnits * pack.units, unit: "ml" });
+      if (pack.unit === "g" || pack.unit === "mg" || pack.unit === "ml") {
+        // Pack specifies single container mass/volume (e.g. "vial of 1.2 gm Injection", "bottle of 100 ml Infusion", "sachet of 8 gm Powder")
+        var reqPacked = Math.round(totalUnits * pack.units * 1e6) / 1e6;
+        costRes = rxc.courseCost(bForCost, { units: reqPacked, unit: pack.unit });
       } else {
-        // Countable strips/packs/vials/sachets
-        costRes = rxc.courseCost(b, { units: totalUnits, unit: pack.unit });
+        costRes = rxc.courseCost(bForCost, { units: totalUnits, unit: pack.unit });
       }
       if (!costRes || !isFinite(costRes.courseCost) || costRes.courseCost <= 0) continue;
 
-      var uWord = unitWordForForm(formNorm, pack.unit);
-      var strText = formatMgConcise(candMg);
-      var unitsLabel = totalUnits + " " + uWord + (totalUnits === 1 ? "" : "s") + (strText ? " of " + strText : "");
+      var uWord = unitWordForForm(formNorm, pack.unit, b);
+      var strText = useIU ? formatIUConcise(candStrength) : formatMgConcise(candStrength);
+      var unitsLabel;
+      if (doseRes.drugId === "fosfomycin" && uWord === "sachet" && ((pack.unit === "mg" && pack.units === 8000) || (pack.unit === "g" && pack.units === 8)) && candStrength === 3000) {
+        unitsLabel = totalUnits + " sachet" + (totalUnits === 1 ? "" : "s") + " of 8 g (3 g fosfomycin)";
+      } else {
+        unitsLabel = totalUnits + " " + uWord + (totalUnits === 1 ? "" : "s") +
+          (strText ? " of " + strText : "") +
+          (unitsPerDose > 1 ? " (" + unitsPerDose + " per dose)" : "");
+      }
+
       scored.push({
         id: b.id,
         brand: b.brand,
@@ -1140,29 +1501,49 @@
         form: b.form || "",
         pack: b.pack || "",
         mrp: Number(b.mrp),
-        strengthMg: candMg,
+        strengthMg: useIU ? null : candStrength,
+        strengthIU: useIU ? candStrength : null,
+        unitsPerDose: unitsPerDose,
+        exactMatch: exactMatch,
         totalUnits: totalUnits,
         unitsLabel: unitsLabel,
         courseCost: Math.round(costRes.courseCost * 100) / 100,
         wholePackCost: Math.round(costRes.wholePackCost * 100) / 100,
-        packsRequired: costRes.packsRequired
+        packsRequired: costRes.packsRequired,
+        _fromRelevance: !!b._fromRelevance
       });
     }
 
     if (!scored.length) {
-      return { available: false, reason: "Price unavailable", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
+      return { available: false, reason: isNotMarketed ? "No Indian brand in Drug Database" : "Price unavailable", options: [], cheapest: null, typical: null, typicalCost: null, defaultUnitsLabel: "" };
+    }
+
+    // Oral: never more than 2 tablets per dose when a higher strength exists; prefer exact divisor
+    if (!wantInj) {
+      var hasMaxTwo = scored.some(function (x) { return x.unitsPerDose <= 2; });
+      if (hasMaxTwo) {
+        scored = scored.filter(function (x) { return x.unitsPerDose <= 2; });
+      }
+      var hasExact = scored.some(function (x) { return x.exactMatch; });
+      if (hasExact) {
+        scored = scored.filter(function (x) { return x.exactMatch; });
+      }
     }
 
     scored.sort(function (a, b) {
-      return a.courseCost - b.courseCost || a.mrp - b.mrp;
+      return a.courseCost - b.courseCost || a.unitsPerDose - b.unitsPerDose || a.mrp - b.mrp;
     });
 
     var cheapest = scored[0];
-    var mid = Math.floor(scored.length / 2);
-    var typicalOpt = scored[mid];
-    var medianCost = (scored.length % 2 === 1)
-      ? scored[mid].courseCost
-      : Math.round(((scored[mid - 1].courseCost + scored[mid].courseCost) / 2) * 100) / 100;
+    var relPool = scored.filter(function (x) { return !!x._fromRelevance; });
+    var medPool = relPool.length >= 5
+      ? relPool.slice().sort(function (a, b) { return a.courseCost - b.courseCost || a.mrp - b.mrp; })
+      : scored;
+    var mid = Math.floor(medPool.length / 2);
+    var typicalOpt = medPool[mid];
+    var medianCost = (medPool.length % 2 === 1)
+      ? medPool[mid].courseCost
+      : Math.round(((medPool[mid - 1].courseCost + medPool[mid].courseCost) / 2) * 100) / 100;
 
     return {
       available: true,
@@ -1214,12 +1595,35 @@
     return Promise.resolve(false);
   }
 
-  function fetchBrandsForDrug(drugId, compQueries) {
+  function compNameMatchesQuery(nm, qs) {
+    var nl = String(nm || "").toLowerCase().trim();
+    var q0 = String((qs && qs[0]) || "").toLowerCase().trim();
+    if (!nl || !q0) return false;
+    var qBase = q0.replace(/\s*\([^)]*\)/g, "").trim();
+    if (qBase.indexOf("+") !== -1) {
+      var qParts = qBase.split(/\s*\+\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var nParts = nl.replace(/\s*\([^)]*\)/g, "").split(/\s*\+\s*/).filter(Boolean);
+      if (nParts.length !== qParts.length) return false;
+      for (var i = 0; i < qParts.length; i++) {
+        var stem = qParts[i].slice(0, Math.min(qParts[i].length, 7));
+        if (nl.indexOf(stem) === -1) return false;
+      }
+      return true;
+    }
+    if (nl.indexOf("+") !== -1) return false;
+    return nl.indexOf(qBase) === 0;
+  }
+
+  function fetchBrandsForDrug(drugId, compQueries, route) {
     var api = root.MEDAPI;
     if (!api || typeof api.composition !== "function") return Promise.resolve([]);
-    var qs = compQueries || (DRUG_MAP[drugId] && DRUG_MAP[drugId].compQueries) || [drugId];
-    var cacheKey = drugId + "::" + qs.join("|");
+    var rt = route || getDrugRoute(drugId);
+    var qs = compQueries || compQueriesForRoute(drugId, rt);
+    var cacheKey = brandCacheKey(drugId, rt, qs);
     if (_compCache[cacheKey]) return Promise.resolve(_compCache[cacheKey]);
+
+    var wantInj = (rt === "IV" || rt === "IM");
+    var bqList = wantInj ? ["Injection", "Infusion"] : (drugId === "fosfomycin" ? [""] : ["Tablet", "Capsule"]);
 
     var exactFirst = Promise.resolve([]);
     if (typeof api.searchCompositions === "function") {
@@ -1232,36 +1636,86 @@
           var arr = (r && (r.results || r.compositions)) || [];
           arr.forEach(function (it) {
             var nm = typeof it === "string" ? it : (it && (it.composition || it.name));
-            if (nm && !seen[nm.toLowerCase()] && names.length < 8) {
-              // Ensure exact ingredient match prefix and avoid multi-ingredient combinations unless asked
-              var q0 = qs[0].toLowerCase().split(" ")[0];
-              if (nm.toLowerCase().indexOf(q0) === 0 && (qs[0].indexOf("+") !== -1 || nm.indexOf("+") === -1)) {
-                seen[nm.toLowerCase()] = 1;
-                names.push(nm);
-              }
+            if (nm && !seen[nm.toLowerCase()] && names.length < 8 && compNameMatchesQuery(nm, qs)) {
+              seen[nm.toLowerCase()] = 1;
+              names.push(nm);
             }
           });
         });
         return names;
       });
     } else {
-      exactFirst = Promise.resolve(qs.slice(0, 3));
+      exactFirst = Promise.resolve(qs.slice(0, 4));
     }
 
     return exactFirst.then(function (compNames) {
-      return Promise.all(compNames.slice(0, 5).map(function (cn) {
-        return api.composition(cn, "price_asc", "all", 40, 0).catch(function () { return null; });
-      })).then(function (resList) {
-        var merged = [], seenId = {};
-        resList.forEach(function (res) {
-          var list = (res && res.brands) || [];
-          list.forEach(function (b) {
-            var k = b.id || (b.brand + "|" + b.pack);
-            if (!seenId[k]) { seenId[k] = 1; merged.push(b); }
-          });
+      var targets = compNames.slice(0, 4);
+      var jobs = [];
+      targets.forEach(function (cn, cIdx) {
+        bqList.forEach(function (bq, bIdx) {
+          if (cIdx >= 2 && bIdx > 0) return;
+          var lim = bq ? 40 : 60;
+          jobs.push(
+            api.composition(cn, "price_asc", "all", lim, 0, bq || undefined)
+              .then(function (res) { return { cn: cn, bq: bq, res: res }; })
+              .catch(function () { return { cn: cn, bq: bq, res: null }; })
+          );
         });
-        _compCache[cacheKey] = merged;
-        return merged;
+      });
+
+      return Promise.all(jobs).then(function (hits) {
+        var bestHit = null;
+        var anyTotal = 0;
+        hits.forEach(function (h) {
+          var cnt = (h.res && h.res.brands) ? h.res.brands.length : 0;
+          var tot = (h.res && h.res.total) ? Number(h.res.total) : cnt;
+          if (tot > anyTotal) anyTotal = tot;
+          if (cnt > 0 && (!bestHit || cnt > bestHit.cnt)) {
+            bestHit = { cn: h.cn, bq: h.bq, cnt: cnt, total: tot };
+          }
+        });
+
+        var extraJobs = [];
+        if (!bestHit && bqList[0] !== "" && targets[0]) {
+          extraJobs.push(
+            api.composition(targets[0], "price_asc", "all", 40, 0)
+              .then(function (res) { return { cn: targets[0], bq: "", res: res, rel: true }; })
+              .catch(function () { return null; })
+          );
+        } else if (bestHit && bestHit.total > bestHit.cnt) {
+          extraJobs.push(
+            api.composition(bestHit.cn, "relevance", "all", 60, 0, bestHit.bq || undefined)
+              .then(function (res) { return { cn: bestHit.cn, bq: bestHit.bq, res: res, rel: true }; })
+              .catch(function () { return null; })
+          );
+        }
+
+        return Promise.all(extraJobs).then(function (extraHits) {
+          var merged = [], byKey = {};
+          function ingest(hit, fromRel) {
+            if (!hit || !hit.res || !Array.isArray(hit.res.brands)) return;
+            var resComp = hit.res.composition || hit.cn || "";
+            var allIncluded = hit.res.total != null && hit.res.total <= hit.res.brands.length;
+            hit.res.brands.forEach(function (b) {
+              var k = b.id || (b.brand + "|" + b.pack);
+              var isRel = !!(fromRel || allIncluded);
+              if (!byKey[k]) {
+                var copy = Object.assign({}, b);
+                if (!copy.composition && resComp) copy.composition = resComp;
+                if (isRel) copy._fromRelevance = true;
+                byKey[k] = copy;
+                merged.push(copy);
+              } else if (isRel) {
+                byKey[k]._fromRelevance = true;
+              }
+            });
+          }
+          hits.forEach(function (h) { ingest(h, false); });
+          extraHits.forEach(function (h) { ingest(h, true); });
+          // Never cache an empty answer: a slow or failed request would pin "Price unavailable" for the session.
+          if (merged.length) _compCache[cacheKey] = merged;
+          return merged;
+        });
       });
     }).catch(function () { return []; });
   }
@@ -1285,9 +1739,10 @@
     for (var i = 0; i < list.length; i++) {
       var id = list[i];
       var days = getDrugDays(id);
-      var doseRes = resolveDrugDose(id, state.patient, days);
+      var rt = getDrugRoute(id);
+      var doseRes = resolveDrugDose(id, state.patient, days, { route: rt });
       state.resultsByDrug[id] = doseRes;
-      var cachedBrands = _compCache[id + "::" + ((doseRes.compQueries || [id]).join("|"))];
+      var cachedBrands = _compCache[brandCacheKey(id, doseRes.route, doseRes.compQueries)];
       if (cachedBrands) {
         state.priceStateByDrug[id] = priceBrandsForDrug(doseRes, cachedBrands);
       } else if (!state.priceStateByDrug[id]) {
@@ -1311,15 +1766,16 @@
       var list = state.drugIds || [];
       return Promise.all(list.map(function (id) {
         var r = state.resultsByDrug[id] || {};
+        var rt = r.route || getDrugRoute(id);
         var jobs = [];
         if (r.checkDose) {
           jobs.push(fetchMonographIfNeeded(id, r.compQueries).then(function () {
             if (seq === _renderReqSeq) {
-              state.resultsByDrug[id] = resolveDrugDose(id, state.patient, getDrugDays(id));
+              state.resultsByDrug[id] = resolveDrugDose(id, state.patient, getDrugDays(id), { route: getDrugRoute(id) });
             }
           }));
         }
-        jobs.push(fetchBrandsForDrug(id, r.compQueries).then(function (brands) {
+        jobs.push(fetchBrandsForDrug(id, r.compQueries, rt).then(function (brands) {
           if (seq !== _renderReqSeq) return;
           var curDose = state.resultsByDrug[id];
           state.priceStateByDrug[id] = priceBrandsForDrug(curDose, brands);
@@ -1383,13 +1839,37 @@
     paintFooterStatus();
   }
 
+  function findPickedOpt(drugId, ps) {
+    var pickedId = state.selectedBrandByDrug[drugId];
+    if (pickedId && ps && ps.options) {
+      for (var j = 0; j < ps.options.length; j++) {
+        if (String(ps.options[j].id) === String(pickedId)) return ps.options[j];
+      }
+    }
+    return null;
+  }
+
+  function cardPriceLines(ps, pickedOpt) {
+    if (!ps || !ps.available || !ps.cheapest) return null;
+    if (pickedOpt) {
+      return {
+        primary: "Selected: " + formatInr(pickedOpt.courseCost) + " (" + pickedOpt.brand + ") · Typical " + formatInr(ps.typicalCost),
+        secondary: pickedOpt.unitsLabel + " · Cheapest: " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ")"
+      };
+    }
+    return {
+      primary: "Cheapest: " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ") · Typical " + formatInr(ps.typicalCost),
+      secondary: ps.cheapest.unitsLabel + (ps.cheapest.pack ? " · " + ps.cheapest.pack : "") + (ps.cheapest.manufacturer ? " · " + ps.cheapest.manufacturer : "")
+    };
+  }
+
   /* Convert BugCompass Rx row into exact icu.js STATE.treatment shape */
   function buildIcuTreatmentItems() {
     var list = state.drugIds || [];
     var items = [];
     for (var i = 0; i < list.length; i++) {
       var id = list[i];
-      var dr = state.resultsByDrug[id] || resolveDrugDose(id, state.patient, getDrugDays(id));
+      var dr = state.resultsByDrug[id] || resolveDrugDose(id, state.patient, getDrugDays(id), { route: getDrugRoute(id) });
       items.push({
         name: dr.name,
         dose: dr.checkDose ? "Check monograph" : (dr.doseAmountText || ""),
@@ -1429,21 +1909,26 @@
     lines.push("BugCompass Prescription (" + formatSummaryChipsText(p, null) + ")");
     for (var i = 0; i < list.length; i++) {
       var id = list[i];
-      var dr = state.resultsByDrug[id];
+      var dr = state.resultsByDrug[id] || resolveDrugDose(id, p, getDrugDays(id), { route: getDrugRoute(id) });
       var ps = state.priceStateByDrug[id];
       if (!dr) continue;
       var line = (i + 1) + ". " + dr.doseSummary;
       if (dr.adjustmentText) line += " [" + dr.adjustmentText + "]";
       if (ps && ps.available && ps.cheapest) {
-        line += " | " + ps.cheapest.unitsLabel + " | " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ") to " + formatInr(ps.typicalCost) + " median";
+        var opt = findPickedOpt(id, ps) || ps.cheapest;
+        line += " | " + opt.unitsLabel + " | " + formatInr(opt.courseCost) + " (" + opt.brand + ") to " + formatInr(ps.typicalCost) + " typical";
       } else {
-        line += " | Price unavailable";
+        line += " | " + ((ps && ps.reason === "No Indian brand in Drug Database") ? "No Indian brand in Drug Database" : "Price unavailable");
       }
       lines.push(stripEmDash(line));
     }
     var tot = computeTotals();
     if (tot.pricedCount > 0) {
-      lines.push("Estimated total course cost: " + formatInr(tot.minTotal) + " - " + formatInr(tot.typTotal) + (tot.unpricedCount ? " (excludes unpriced items)" : ""));
+      if (tot.hasSelection) {
+        lines.push("Selected total course cost: " + formatInr(tot.selTotal) + " (Range " + formatInr(tot.minTotal) + " - " + formatInr(tot.typTotal) + ")" + (tot.unpricedCount ? " (excludes unpriced items)" : ""));
+      } else {
+        lines.push("Estimated total course cost: " + formatInr(tot.minTotal) + " - " + formatInr(tot.typTotal) + (tot.unpricedCount ? " (excludes unpriced items)" : ""));
+      }
     }
     lines.push(SAFETY_LINE);
     return lines.join("\n");
@@ -1455,12 +1940,13 @@
     var p = state.patient;
     var tot = computeTotals();
     var rowsHtml = list.map(function (id) {
-      var dr = state.resultsByDrug[id] || resolveDrugDose(id, p, getDrugDays(id));
+      var dr = state.resultsByDrug[id] || resolveDrugDose(id, p, getDrugDays(id), { route: getDrugRoute(id) });
       var ps = state.priceStateByDrug[id] || {};
-      var units = (ps.available && ps.cheapest) ? ps.cheapest.unitsLabel : "-";
-      var cost = (ps.available && ps.cheapest)
-        ? (formatInr(ps.cheapest.courseCost) + " (" + esc(ps.cheapest.brand) + ") - " + formatInr(ps.typicalCost) + " median")
-        : "Price unavailable";
+      var opt = (ps.available && ps.cheapest) ? (findPickedOpt(id, ps) || ps.cheapest) : null;
+      var units = opt ? opt.unitsLabel : "-";
+      var cost = opt
+        ? (formatInr(opt.courseCost) + " (" + esc(opt.brand) + ") - " + formatInr(ps.typicalCost) + " typical")
+        : ((ps.reason === "No Indian brand in Drug Database") ? "No Indian brand in Drug Database" : "Price unavailable");
       return "<tr>" +
         "<td><b>" + esc(dr.name) + "</b>" + (dr.checkDose ? ' <span class="bcr-aw bcr-aw-W">Check dose</span>' : "") + "</td>" +
         "<td>" + esc(dr.doseSummary) +
@@ -1604,7 +2090,15 @@
       ".bc-rx-dparts{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}",
       ".bc-rx-dz{font:700 22px/1.1 var(--rx-f);color:var(--rx-ink);letter-spacing:-.01em}",
       ".bc-rx-dp{font:600 13.5px/1 var(--rx-f);color:var(--rx-ink2);padding:5px 9px;border-radius:999px;background:var(--rx-bg);border:1px solid var(--rx-line)}",
-      "@media (prefers-reduced-motion:reduce){.bc-rx-pri:active,.bc-rx-btn:active,.bc-rx-edit:active,.bc-rx-step:active{transform:none}}",
+      ".bc-rx-dose-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}",
+      ".bc-rx-dose-row .bc-rx-dose{flex:1;min-width:140px}",
+      ".bc-rx-rseg{flex:none;display:inline-flex;align-items:center;background:var(--rx-track);border-radius:10px;padding:3px;gap:4px}",
+      ".bc-rx-rseg button{position:relative;min-width:44px;min-height:36px;padding:4px 10px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--rx-ink2);font:600 12.5px/1 var(--rx-f);cursor:pointer;white-space:nowrap;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 140ms ease}",
+      ".bc-rx-rseg button::after{content:'';position:absolute;inset:-4px -1px}",
+      ".bc-rx-rseg button:active{transform:scale(.97)}",
+      ".bc-rx-rseg button[aria-pressed=true]{background:var(--rx-panel);color:var(--rx-ink);border-color:var(--rx-line)}",
+      ".bc-rx-rseg-only{flex:none;display:inline-flex;align-items:center;min-height:30px;padding:4px 10px;border-radius:8px;background:var(--rx-bg);border:1px solid var(--rx-line);color:var(--rx-ink2);font:600 12.5px/1 var(--rx-f);white-space:nowrap}",
+      "@media (prefers-reduced-motion:reduce){.bc-rx-pri:active,.bc-rx-btn:active,.bc-rx-edit:active,.bc-rx-step:active,.bc-rx-rseg button:active{transform:none}.bc-rx-rseg button{transition:none}}",
       ".bc-rx-btn,.bc-rx-pri{min-height:44px;padding:8px 10px;border-radius:10px;font:600 13.5px var(--rx-f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}",
       ".bc-rx-pri{border:1px solid var(--rx-acc);background:var(--rx-acc);color:#fff}",
       "body.dark .bc-rx-pri,body.v3-dark .bc-rx-pri{color:#071318}",
@@ -1653,11 +2147,30 @@
     share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>'
   };
+  function routeLabel(rt) {
+    return rt === "PO" ? "Oral" : rt;
+  }
+
+  function renderRouteSwitchHtml(drugId, dr) {
+    var avail = getDrugRoutes(drugId);
+    var cur = (dr && dr.route) || getDrugRoute(drugId);
+    if (avail.length <= 1) {
+      var onlyRt = avail[0] || cur || "IV";
+      return '<span class="bc-rx-rseg-only" aria-label="Route: ' + esc(routeLabel(onlyRt)) + ' only">' + esc(routeLabel(onlyRt)) + '</span>';
+    }
+    var nm = (dr && dr.name) || drugId;
+    var btns = avail.map(function (rt) {
+      var pressed = (rt === cur) ? "true" : "false";
+      return '<button type="button" data-rx="set-route" data-drug="' + esc(drugId) + '" data-route="' + esc(rt) + '" aria-pressed="' + pressed + '">' + esc(routeLabel(rt)) + '</button>';
+    }).join("");
+    return '<div class="bc-rx-rseg" role="group" aria-label="Route for ' + esc(nm) + '">' + btns + '</div>';
+  }
+
   /* "every 8 hours" -> "every 8 h"; checked or avoided doses keep their full sentence. */
   function doseChipsHtml(dr) {
     if (!dr || dr.checkDose || dr.avoid || !dr.doseAmountText || !dr.route) return esc(dr && dr.doseSummary);
     var fq = String(dr.freqLabel || "").replace(/ hours?$/, " h");
-    var parts = '<b class="bc-rx-dz">' + esc(dr.doseAmountText) + '</b><span class="bc-rx-dp">' + esc(dr.route) + '</span>' +
+    var parts = '<b class="bc-rx-dz">' + esc(dr.doseAmountText) + '</b>' +
       (fq ? '<span class="bc-rx-dp">' + esc(fq) + '</span>' : '') +
       (!dr.singleDose && dr.days ? '<span class="bc-rx-dp">' + esc(dr.days + (dr.days === 1 ? " day" : " days")) + '</span>' : '');
     return '<span class="bc-rx-sr">' + esc(dr.doseSummary) + '</span><span class="bc-rx-dparts" aria-hidden="true">' + parts + '</span>';
@@ -1694,7 +2207,7 @@
 
     for (var i = 0; i < list.length; i++) {
       var id = list[i];
-      var dr = state.resultsByDrug[id] || resolveDrugDose(id, state.patient, getDrugDays(id));
+      var dr = state.resultsByDrug[id] || resolveDrugDose(id, state.patient, getDrugDays(id), { route: getDrugRoute(id) });
       var ps = state.priceStateByDrug[id] || { loading: false, available: false, reason: "Price unavailable" };
       var days = getDrugDays(id);
       var titleObj = eng && eng.titleFor ? eng.titleFor(id) : { word: "" };
@@ -1703,27 +2216,18 @@
         ? '<span class="bc-rx-badge bad">Avoid</span>'
         : (dr.checkDose ? '<span class="bc-rx-badge">Check dose</span>' : "");
 
-      var pickedOpt = null;
-      if (state.selectedBrandByDrug[id] && ps.options) {
-        for (var j = 0; j < ps.options.length; j++) {
-          if (String(ps.options[j].id) === String(state.selectedBrandByDrug[id])) { pickedOpt = ps.options[j]; break; }
-        }
-      }
+      var pickedOpt = findPickedOpt(id, ps);
 
       var priceHtml = "";
       if (ps.loading) {
         priceHtml = '<div class="bc-rx-skel" style="width:70%"></div>';
       } else if (ps.available && ps.cheapest) {
-        var shownOpt = pickedOpt || ps.cheapest;
-        var primaryCostTxt = pickedOpt
-          ? ("Selected: " + formatInr(pickedOpt.courseCost) + " (" + pickedOpt.brand + ") · Typical " + formatInr(ps.typicalCost))
-          : ("Cheapest: " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ") · Typical " + formatInr(ps.typicalCost));
-        var secondaryTxt = pickedOpt
-          ? ("Cheapest option: " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ") · " + ps.options.length + " brands")
-          : (ps.cheapest.pack + (ps.cheapest.manufacturer ? " · " + ps.cheapest.manufacturer : ""));
+        var pl = cardPriceLines(ps, pickedOpt);
         priceHtml = '<button type="button" class="bc-rx-price-btn" data-rx="pick-brand" data-drug="' + esc(id) + '">' +
-          '<span class="bc-rx-price-main"><b class="bc-rx-num-tick">' + esc(primaryCostTxt) + '</b><small>' + esc(secondaryTxt) + '</small></span>' +
+          '<span class="bc-rx-price-main"><b class="bc-rx-num-tick">' + esc(pl.primary) + '</b><small>' + esc(pl.secondary) + '</small></span>' +
           '<span class="bc-rx-price-chg">Brands</span></button>';
+      } else if (ps.reason === "No Indian brand in Drug Database") {
+        priceHtml = '<div class="bc-rx-price-btn" style="cursor:default"><span class="bc-rx-price-main"><b style="color:var(--rx-mut)">No Indian brand in Drug Database</b><small>The price appears once a brand is listed</small></span></div>';
       } else {
         var why = (ps.reason && ps.reason !== "Price unavailable") ? ps.reason : "No priced pack in the Drug Database yet";
         priceHtml = '<div class="bc-rx-price-btn" style="cursor:default"><span class="bc-rx-price-main"><b style="color:var(--rx-mut)">Price unavailable</b><small>' + esc(why) + '</small></span></div>';
@@ -1748,7 +2252,10 @@
             '<button type="button" class="bc-rx-step" data-rx="days-inc" data-drug="' + esc(id) + '" aria-label="Increase days">+</button>' +
           '</div>' +
         '</div>' +
-        '<div class="bc-rx-dose bc-rx-num-tick">' + doseChipsHtml(dr) + '</div>' +
+        '<div class="bc-rx-dose-row">' +
+          '<div class="bc-rx-dose bc-rx-num-tick">' + doseChipsHtml(dr) + '</div>' +
+          renderRouteSwitchHtml(id, dr) +
+        '</div>' +
         (dr.poAlt ? '<div class="bc-rx-po">' + esc(dr.poAlt) + '</div>' : '') +
         (dr.countedAt ? '<div class="bc-rx-po">' + esc(dr.countedAt) + '</div>' : '') +
         (dr.checkDose ? '<div class="bc-rx-mono">' + esc(dr.monographText) + '</div>' : '') +
@@ -1795,8 +2302,9 @@
   /* The Drugs screen is an ordinary overlay and this prescription is a modal dialog (top layer), so
      step the dialog aside while the drawer is open and bring it back when the Drugs screen closes. */
   function openAllBrands(drugId) {
-    var cfg = DRUG_MAP[drugId] || {};
-    var name = (cfg.compQueries && cfg.compQueries[0]) || drugId;
+    var dr = state.resultsByDrug[drugId];
+    var qs = (dr && dr.compQueries) || compQueriesForRoute(drugId, getDrugRoute(drugId));
+    var name = (qs && qs[0]) || drugId;
     var dlg = _dialogEl;
     if (!root.MEDDB || typeof root.MEDDB.openBrands !== "function") return;
     try { if (dlg && dlg.open && typeof dlg.close === "function") dlg.close(); } catch (e) {}
@@ -1991,6 +2499,33 @@
         return;
       }
 
+      if (act === "set-route") {
+        var nextRoute = btn.getAttribute("data-route");
+        var avail = getDrugRoutes(drug);
+        if (!drug || !nextRoute || avail.indexOf(nextRoute) === -1) return;
+        if (getDrugRoute(drug) === nextRoute) return;
+        haptic("selection");
+        state.routeByDrug[drug] = nextRoute;
+        delete state.selectedBrandByDrug[drug];
+        if (state.brandPickerDrug === drug) state.brandPickerDrug = null;
+        recomputeSync();
+        var drRt = state.resultsByDrug[drug];
+        var ck = brandCacheKey(drug, nextRoute, drRt && drRt.compQueries);
+        if (!_compCache[ck]) {
+          var seqRt = _renderReqSeq;
+          state.priceStateByDrug[drug] = { loading: true, available: false, reason: "Loading prices...", options: [] };
+          paint();
+          fetchBrandsForDrug(drug, drRt && drRt.compQueries, nextRoute).then(function (brands) {
+            if (seqRt !== _renderReqSeq) return;
+            state.priceStateByDrug[drug] = priceBrandsForDrug(state.resultsByDrug[drug], brands);
+            paint();
+          });
+        } else {
+          paint();
+        }
+        return;
+      }
+
       if (act === "see-all-brands") { openAllBrands(drug); return; }
 
       if (act === "pick-brand") {
@@ -2123,24 +2658,11 @@
             if (uEl) uEl.textContent = (ps && ps.available && ps.cheapest) ? ps.cheapest.unitsLabel : "";
             var pMain = card.querySelector(".bc-rx-price-main");
             if (pMain && ps && ps.available && ps.cheapest) {
-              var selId = state.selectedBrandByDrug[dk];
-              var selOpt = null;
-              if (selId && ps.options) {
-                for (var oi = 0; oi < ps.options.length; oi++) {
-                  if (String(ps.options[oi].id) === String(selId)) { selOpt = ps.options[oi]; break; }
-                }
-              }
+              var selOpt = findPickedOpt(dk, ps);
+              var plDay = cardPriceLines(ps, selOpt);
               var pb = pMain.querySelector("b"), psEl = pMain.querySelector("small");
-              if (pb) {
-                pb.textContent = selOpt
-                  ? ("Selected: " + formatInr(selOpt.courseCost) + " (" + selOpt.brand + ") · Typical " + formatInr(ps.typicalCost))
-                  : ("Cheapest: " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ") · Typical " + formatInr(ps.typicalCost));
-              }
-              if (psEl) {
-                psEl.textContent = selOpt
-                  ? ("Cheapest option: " + formatInr(ps.cheapest.courseCost) + " (" + ps.cheapest.brand + ") · " + ps.options.length + " brands")
-                  : (ps.cheapest.pack + (ps.cheapest.manufacturer ? " · " + ps.cheapest.manufacturer : ""));
-              }
+              if (pb && plDay) pb.textContent = plDay.primary;
+              if (psEl && plDay) psEl.textContent = plDay.secondary;
             }
           }
           paintFooterStatus();
@@ -2211,18 +2733,33 @@
     _lastTrigger = null;
   }
 
+  function setRoute(drugId, route) {
+    var avail = getDrugRoutes(drugId);
+    if (!drugId || avail.indexOf(route) === -1) return false;
+    state.routeByDrug[drugId] = route;
+    delete state.selectedBrandByDrug[drugId];
+    return true;
+  }
+
   var API = {
     on: on,
     open: open,
     close: close,
     setPatient: setPatient,
     clearPatientMemory: clearPatientMemory,
+    setRoute: setRoute,
+    getDrugRoute: getDrugRoute,
+    getDrugRoutes: getDrugRoutes,
     DRUG_MAP: DRUG_MAP,
     SAFETY_LINE: SAFETY_LINE,
     resolveDrugDose: resolveDrugDose,
     priceBrandsForDrug: priceBrandsForDrug,
+    fetchBrandsForDrug: fetchBrandsForDrug,
+    extractCandStrengthMg: extractCandStrengthMg,
+    extractCandStrengthIU: extractCandStrengthIU,
     formatSummaryChipsText: formatSummaryChipsText,
     buildCopyText: buildCopyText,
+    _renderCardsHtml: renderCardsHtml,
     _setRulesCache: function (r) { _rulesCache = r; },
     _state: state
   };

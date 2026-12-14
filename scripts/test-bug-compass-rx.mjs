@@ -307,6 +307,73 @@ test("9. BugCompass UI renders Start war button on Battle and after Army Add to 
   assert.ok(armyHtml2.indexOf('data-bc="start-war-drugs" data-drugs="' + m[1] + '"') !== -1, "After Army Add to cart, Start war is one tap away on that card");
 });
 
+/* Deep price audit 2026-12-14: real Drug Database rows have an EMPTY composition, the strength is only in
+   the brand name, and combinations were counted by one component (126 vials of 200 mg for amox-clav 1.2 g). */
+const PT = { age: 40, weight: 60, sex: "M", scr: "" };
+function row(id, brand, form, pack, mrp) { return { id: id, brand: brand, manufacturer: "", composition: "", form: form, pack: pack, mrp: mrp }; }
+
+test("Audit A. amox-clav IV 1.2 g q8h prices 21 vials of 1.2 g (not 126 of 200 mg), both pack styles", () => {
+  const d = RX.resolveDrugDose("amoxiclav", PT, 7, { route: "IV" });
+  assert.equal(d.route, "IV");
+  assert.equal(d.unitDoseMg, 1200);
+  const p = RX.priceBrandsForDrug(d, [
+    row(1, "Megaclav 1000mg/200mg Injection", "injection", "vial of 1.2 gm Injection", 36.82),
+    row(2, "Megox 1000 mg/200 mg Injection", "injection", "vial of 1 Injection", 24)
+  ]);
+  assert.equal(p.available, true);
+  p.options.forEach(function (o) { assert.equal(o.totalUnits, 21, o.brand + " -> 21 vials"); });
+  const megox = p.options.filter(function (o) { return o.brand.indexOf("Megox") === 0; })[0];
+  assert.equal(megox.courseCost, 21 * 24, "count pack: 21 x MRP, not 126 x MRP");
+});
+
+test("Audit A. amp-sulbactam 3 g uses the summed vial strength (1 g + 0.5 g = 1.5 g -> 2 per dose)", () => {
+  const d = RX.resolveDrugDose("ampsulbactam", PT, 7, { route: "IV" });
+  const p = RX.priceBrandsForDrug(d, [row(1, "Astreak 1000 mg/500 mg Injection", "injection", "vial of 1 Injection", 100)]);
+  assert.equal(p.cheapest.totalUnits, 2 * d.totalDoses);
+});
+
+test("Audit A. co-trimoxazole 960 mg PO never prices 6 tablets per dose", () => {
+  const d = RX.resolveDrugDose("cotrimoxazole", PT, 7, { route: "PO" });
+  assert.equal(d.unitDoseMg, 960);
+  const p = RX.priceBrandsForDrug(d, [row(1, "Supristol DS 800mg/160mg Tablet", "tablet", "strip of 6 tablets", 10)]);
+  assert.equal(p.cheapest.totalUnits, d.totalDoses, "1 DS tablet (960 mg) per dose");
+});
+
+test("Audit route. IV and Oral each price only their own forms", () => {
+  const brands = [
+    row(1, "Megaclav 1000mg/200mg Injection", "injection", "vial of 1.2 gm Injection", 36.82),
+    row(2, "Clavmox 500mg/125mg Tablet", "tablet", "strip of 6 tablets", 13.65),
+    row(3, "Clavam Eye Drops", "drops", "packet of 5 ml Eye Drops", 9)
+  ];
+  const iv = RX.priceBrandsForDrug(RX.resolveDrugDose("amoxiclav", PT, 7, { route: "IV" }), brands);
+  const po = RX.priceBrandsForDrug(RX.resolveDrugDose("amoxiclav", PT, 7, { route: "PO" }), brands);
+  assert.equal(JSON.stringify(iv.options.map(function (o) { return o.id; })), "[1]");
+  assert.equal(JSON.stringify(po.options.map(function (o) { return o.id; })), "[2]");
+  assert.equal(po.cheapest.totalUnits, 21, "625 mg q8h x 7 d = 21 tablets of 625 mg");
+  assert.ok(RX.getDrugRoutes("amoxiclav").indexOf("PO") !== -1 && RX.getDrugRoutes("amoxiclav").indexOf("IV") !== -1);
+});
+
+test("Audit D. fosfomycin sachet label reads sachet, not mg", () => {
+  const d = RX.resolveDrugDose("fosfomycin", PT, 1, { route: "PO" });
+  const p = RX.priceBrandsForDrug(d, [row(1, "Fosforal 3gm Granules", "other", "sachet of 8 gm Granules", 270)]);
+  assert.equal(p.available, true);
+  assert.equal(p.cheapest.totalUnits, 1);
+  assert.ok(/sachet/.test(p.cheapest.unitsLabel) && !/^1 mg/.test(p.cheapest.unitsLabel), p.cheapest.unitsLabel);
+});
+
+test("Audit E. oral pricing never rounds below the prescribed dose", () => {
+  const d = RX.resolveDrugDose("linezolid", PT, 7, { route: "PO" });
+  const p = RX.priceBrandsForDrug(d, [row(1, "Lizo 400mg Tablet", "tablet", "strip of 10 tablets", 100)]);
+  if (p.available) p.options.forEach(function (o) { assert.ok(o.strengthMg * o.totalUnits / d.totalDoses >= d.unitDoseMg, "per-dose >= prescribed"); });
+});
+
+test("Audit C. a drug with no Indian brand says so honestly", () => {
+  const d = RX.resolveDrugDose("plazomicin", PT, 7, { route: "IV" });
+  const p = RX.priceBrandsForDrug(d, []);
+  assert.equal(p.available, false);
+  assert.ok(/No Indian brand in Drug Database|Price unavailable|Verify dose/.test(p.reason), p.reason);
+});
+
 if (fails > 0) {
   console.error("\n" + fails + " test(s) FAILED");
   process.exit(1);

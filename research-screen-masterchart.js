@@ -3689,11 +3689,16 @@
           if (hasMedian && hasMean) fnParts.push("Continuous variables are presented as median (IQR) or mean +/- SD as appropriate");
           else if (hasMean) fnParts.push("Continuous variables are presented as mean +/- SD");
           else if (hasMedian) fnParts.push("Continuous variables are presented as median (IQR)");
-          fnParts.push("categorical variables as n (%).");
+          fnParts.push("categorical variables as n (%). Continuous comparisons use Student t or Mann-Whitney U test following Shapiro-Wilk normality assessment; categorical variables use chi-square or Fisher exact test; two-sided exact p values.");
+          var t1Widths = [30, 20];
+          var grpShare = Math.floor(38 / Math.max(1, t.groups.length));
+          for (i = 0; i < t.groups.length; i++) t1Widths.push(Math.max(12, grpShare));
+          t1Widths.push(12);
           tables.push({
             id: "table1",
             caption: "Baseline characteristics stratified by " + humanColumnLabel(r1.group) + " (n = " + total + ").",
             headers: headers,
+            colWidths: t1Widths,
             rows: rows,
             footnotes: [fnParts.join("; ")]
           });
@@ -3786,6 +3791,7 @@
               id: "logistic",
               caption: "Unadjusted and multivariable logistic regression for " + humanColumnLabel(rl.outcome) + " (n = " + lg.n + ", events = " + lg.events + ").",
               headers: headers,
+              colWidths: hasUnadj ? [28, 28, 28, 16] : [42, 42, 16],
               rows: rows,
               footnotes: fnotes
             });
@@ -3836,6 +3842,7 @@
               id: "linear",
               caption: "Multivariable linear regression for " + humanColumnLabel(rlin.outcome) + " (n = " + ln.n + ").",
               headers: ["Factor", "Estimate (95% CI)", "SE", "t", "p"],
+              colWidths: [28, 32, 13, 13, 14],
               rows: rows,
               footnotes: ["R2 = " + fmt(ln.r2, 3) + ", adjusted R2 = " + fmt(ln.adjR2, 3) + ", AIC = " + fmt(ln.aic, 2) + (rlin.robust === "HC3" ? " (HC3 robust standard errors)." : ".")]
             });
@@ -3937,6 +3944,7 @@
                 id: "cox",
                 caption: "Unadjusted and multivariable Cox proportional hazards regression for " + humanColumnLabel(rs.event || "outcome") + ".",
                 headers: cHeaders,
+                colWidths: hasUnadjCox ? [28, 28, 28, 16] : [42, 42, 16],
                 rows: cRows,
                 footnotes: cNotes
               });
@@ -4039,6 +4047,7 @@
               id: "roc",
               caption: "Diagnostic accuracy and 2x2 cross-tabulation against " + humanColumnLabel(rroc.outcome || rr.truth || "reference standard") + " (positive = " + (rr.positiveLevel || "positive") + ").",
               headers: ["Index test", "AUC (95% CI)", "Youden cut-off", "TP / FP / FN / TN", "Sensitivity (95% CI)", "Specificity (95% CI)", "PPV / NPV", "LR+ / LR-"],
+              colWidths: [16, 15, 11, 13, 13, 13, 10, 9],
               rows: rocRows,
               footnotes: rocNotes
             });
@@ -4072,6 +4081,17 @@
           });
         });
       })(map.related);
+    }
+
+    if (map.audit && map.audit.rows && map.audit.rows.length) {
+      tables.push({
+        id: "data_audit",
+        caption: map.audit.caption || "Master Chart data quality, de-identification, and complete-case audit.",
+        headers: map.audit.headers || ["Audit Domain", "Observed Count / Status", "Action / Handling"],
+        colWidths: [34, 24, 42],
+        rows: map.audit.rows,
+        footnotes: map.audit.footnotes || ["Raw upload preserved read-only; no synthetic imputation or patient identifiers included."]
+      });
     }
 
     return { tables: tables, figureSvgs: figureSvgs };
