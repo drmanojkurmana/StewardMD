@@ -529,8 +529,13 @@
     if (st.retro) return REAL ? 3.2 : 1.25;   // real look: the fundus seen from the body is close and lit (HyperKvasir retroflex L 44)
     var rt = M.ROUTES[st.routeId], z = 1.5, s = Math.min(st.s + z, M.routeEnd(rt) - 0.01);
     var rw = M.ringRadius(st, z, s) * z;
-    // Real look: light falls off steeply, so the processor's gain climbs harder in a wide lumen such as the stomach.
-    if (REAL) { rw *= 1 + 0.85 * stomachOpen(s); return 1.18 * clamp(Math.pow(rw / 0.85, 2.4), 0.6, 5.8); }
+    // Real look: light falls off steeply, so the processor's gain climbs harder in a wide lumen such as the stomach,
+    // stepping down slightly when the tip is steered close to a wall so near mucosa does not blow out.
+    if (REAL) {
+      var tip = Math.sqrt((st.tipX || 0) * (st.tipX || 0) + (st.tipY || 0) * (st.tipY || 0));
+      rw *= (1 + 0.78 * stomachOpen(s)) * (1 - 0.28 * clamp(tip, 0, 1) * (rw > 1.0 ? 1 : 0));
+      return 1.18 * clamp(Math.pow(rw / 0.85, 2.15), 0.6, 5.2);
+    }
     return 1.15 * clamp(Math.pow(rw / 0.85, 1.4), 0.6, 3.2);
   }
 
@@ -582,7 +587,7 @@
     "  float vstr=vCol.a;",
     // Tiles repeat a whole number of times round the tube, so there is no seam where th wraps. Sampled outside any
     // branch so the mip level stays right.
-    "  vec2 uvS=vec2(s*0.9, th*(6.0/TAU)), uvG=vec2(s*1.5, th*(18.0/TAU));",
+    "  vec2 uvS=vec2(s*0.9, th*(6.0/TAU)), uvG=vec2(s*0.95, th*(11.0/TAU));",
     "  vec3 tSq=texture2D(uSqA,uvS).rgb, tGa=texture2D(uGaA,uvG).rgb; float hSq=texture2D(uSqH,uvS).r, hGa=texture2D(uGaH,uvG).r;",
     // Palisade capillaries run along the tube in the last few cm above the Z-line (the tile's vertical = along s).
     "  vec3 tPal=texture2D(uPal,vec2(th*(8.0/TAU), s*0.7)).rgb; float wPal= uZline>0.0 ? (1.0-smoothstep(0.3,4.5,uZline-s))*step(s,uZline+0.3) : 0.0;",
@@ -619,7 +624,7 @@
     "  }",
     // Gastric: areae gastricae (a fine mosaic of grooves), mucus sheen in patches, faint vessels.
     "  if(wGa>0.0 && tex){",
-    "    vec3 gDet=mix(vec3(1.0),tGa/max(texture2D(uGaA,uvG,5.0).rgb,vec3(0.05)),uFar>50.0?0.45:0.65); alb=mix(alb,uReal>0.5 ? mix(vec3(0.84,0.54,0.45),tGa,0.55)*gDet : tGa,wGa); if(uReal>0.5){ alb=mix(alb,mix(vec3(dot(alb,vec3(0.333))),alb,0.72)*1.46,wGa); } h+=wGa*(uReal>0.5?0.035:0.18)*(hGa-0.5); float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,1.0+0.9*mucus,wGa); shin=mix(shin,60.0+55.0*mucus,wGa);",
+    "    vec3 gDet=mix(vec3(1.0),tGa/max(texture2D(uGaA,uvG,5.0).rgb,vec3(0.05)),uFar>50.0?0.85:1.50); alb=mix(alb,uReal>0.5 ? mix(vec3(0.88,0.70,0.63),tGa*vec3(1.06,1.32,1.26),0.62)*gDet : tGa,wGa); h+=wGa*(uReal>0.5?0.16:0.18)*(hGa-0.5); float mucus=smoothstep(0.45,0.75,fbm(p*1.6+11.0)); spec=mix(spec,0.95+0.95*mucus,wGa); shin=mix(shin,125.0+115.0*mucus,wGa);",
     "  } else if(wGa>0.0){",
     "    float cell=vn(p*5.0+vn(p*2.0)*1.2); float groove=(1.0-smoothstep(0.02,0.08,abs(cell-0.5)))*fadeF(lod,5.0);",
     "    alb=mix(alb,alb*vec3(0.9,0.82,0.8),wGa*groove*0.25);",
@@ -656,8 +661,8 @@
     "  if(tex && wZb>0.0){ alb=mix(alb,tZb*vec3(1.04,1.01,1.00)*(0.94+0.12*hSq),wZb); }",
     // Fold crests catch a little paler colour.
     "  alb=mix(alb,min(alb*1.12+0.03,vec3(1.0)),vMat.x*(uReal>0.5?0.12+0.3*wCo+0.15*wGa:0.4));",
-    // Real look: the valleys between rugae are shadowed (the lights sit beside the lens, so a deep groove gets little).
-    "  if(uReal>0.5 && !obj && wCo<0.5){ alb*=1.0-0.82*clamp(vMat.y,0.0,1.0)*(wGa+wSq*smoothstep(37.5,39.0,s)); }",
+    // Real look: the valleys between rugae are shadowed (warm reddish shade in the body, deeper into the closed LES/pylorus).
+    "  if(uReal>0.5 && !obj && wCo<0.5){ float vy=clamp(vMat.y,0.0,1.0); float pyl=smoothstep(59.5,61.5,s); alb*=1.0-0.82*vy*wSq*smoothstep(37.5,39.0,s); alb*=mix(vec3(1.0),mix(vec3(0.84,0.62,0.56),vec3(0.24,0.14,0.13),pyl),vy*wGa*(0.46+0.54*pyl)); }",
     // Colon residue: patches of stool and cloudy fluid where the preparation is poor.
     "  if(!obj && vMat.y>0.02 && wCo>0.5){",
     "    float n=fbm(p*1.1+2.0); float pch=smoothstep(1.0-vMat.y*0.75,1.06-vMat.y*0.75,n);",
@@ -775,34 +780,40 @@
     // The wet film: a finer, stronger relief used only for the specular glints.
     "  vec3 pw= uReal>0.5 ? vec3(p.x*3.0,p.y*10.0,p.z*10.0) : p*9.0;",
     "  float wet=(vn(pw)*0.75+vn(pw*1.35)*0.25)*fadeF(lod,18.0)*(1.0-wSh)*(obj?0.3*(1.0-wLe):1.0)*(1.0-0.95*wCo*uReal); wet+=(wCo*0.6+wGa*2.6)*uReal*smoothstep(0.55,0.8,vn(vec3(p.x*3.0,p.y*7.0,p.z*7.0)))*fadeF(lod,7.0); float dwx=dFdx(wet), dwy=dFdy(wet);",
+    "  float wetG=wGa*uReal*(vn(p*4.0)*0.7+vn(p*8.5)*0.3)*fadeF(lod,8.5); float dwgx=dFdx(wetG), dwgy=dFdy(wetG);",
     "  float zDamp=1.0-0.85*clamp(wSq*wGa*4.0,0.0,1.0);",
-    "  vec3 gNs=(grad*(0.4-0.32*wGa*uReal)*(1.0-0.8*wGa)*zDamp+sign(det)*(dwx*r1+dwy*r2)*(uReal>0.5?0.06*(1.0-0.96*wGa)*(1.0-0.75*max(wDu,0.8*wCo)):0.06))*bFade*(1.0-uContact); float gLimS=0.8*abs(det); if(length(gNs)>gLimS) gNs*=gLimS/max(length(gNs),1e-12);",
+    "  vec3 gNs=(grad*(0.4-0.32*wGa*uReal)*(1.0-0.15*wGa)*zDamp+sign(det)*((dwx*r1+dwy*r2)*(uReal>0.5?0.06*(1.0-0.96*wGa)*(1.0-0.75*max(wDu,0.8*wCo)):0.06)+(dwgx*r1+dwgy*r2)*0.025))*bFade*(1.0-uContact); float gLimS=0.8*abs(det); if(length(gNs)>gLimS) gNs*=gLimS/max(length(gNs),1e-12);",
     "  vec3 Ns=normalize(max(abs(det),1e-10)*N0-gNs);",
     // Specular anti-aliasing: where the wet normal swings within a pixel (a sharp ulcer rim seen far off), widen and
     // dim the glint, so it reads as a soft sheen instead of crawling white pixels.
     "  float gl2=dot(grad*bFade,grad*bFade)/max(det*det,1e-12); float aa=1.0/(1.0+gl2*0.04);",
     "  float shin0=shin; spec*=aa; shin=mix(24.0,shin,aa);",
-    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.85*(1.0-0.7*step(s,15.8)*(1.0-dry))*(1.0-0.35*wGa); drop=0.45*smoothstep(0.84,0.92,vn(p*8.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,8.0)*(1.0-wGa)*(1.0-wDu)*(1.0-wCo)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
+    "  float gaPeak=smoothstep(0.56,0.78,vn(p*3.2+2.1))*(0.35+0.65*smoothstep(0.45,0.72,vn(p*8.0+6.3)));",
+    "  float gaGlint=clamp(vMat.x*1.35+gaPeak*0.95,0.0,1.0)*(1.0-0.65*clamp(vMat.y,0.0,1.0));",
+    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.85*(1.0-0.7*step(s,15.8)*(1.0-dry))*(1.0-wGa*(0.52-0.75*gaGlint)); drop=0.45*smoothstep(0.84,0.92,vn(p*8.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,8.0)*(1.0-wGa)*(1.0-wDu)*(1.0-wCo)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
     "  vec3 a=pow(clamp(alb,0.0,1.0),vec3(2.2));",
     "  a=mix(a,vec3(0.75,0.12,0.09),uContact*0.85);",
     "  vec3 col=vec3(0.0); float hl=0.0;",
     "  for(int k=0;k<2;k++){",
     "    vec3 Lv=(k==0?uL0:uL1)-vPos; float d2=dot(Lv,Lv); vec3 L=Lv*inversesqrt(d2);",
-    "    float att= uReal>0.5 ? 0.9/(0.25+pow(d2,1.3)) : 1.7/(0.2+d2);",
+    "    float att= uReal>0.5 ? (wGa>0.01 ? mix(0.9/(0.25+pow(d2,1.3)),1.0/(0.55+pow(d2,1.00)),wGa) : 0.9/(0.25+pow(d2,1.3))) : 1.7/(0.2+d2);",
     "    float ndl=dot(N,L); float wrap=max((ndl+0.3)/1.3,0.0); float sFade=smoothstep(-0.06,0.16,ndl);",
     "    vec3 H=normalize(L+V); float nh=max(dot(Ns,H),0.0);",
-    "    float sp=(pow(nh,shin)*0.9+pow(max(dot(N,H),0.0),10.0)*0.06)*sFade*spec + drop*pow(max(dot(N,H),0.0),6.0)*0.9;",
+    "    float sp=(pow(nh,shin)*0.9+pow(max(dot(N,H),0.0),10.0)*0.06*(1.0-0.85*wGa))*sFade*spec + drop*pow(max(dot(N,H),0.0),6.0)*0.9;",
     "    float sss= uReal>0.5 ? 0.16+0.12*(1.0-max(ndl,0.0)) : 0.22*(1.0-max(ndl,0.0));",
-    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact)*(uReal>0.5 ? min(1.0,1.45/uExp)*(1.0-0.25*wGa) : 1.0) + a*vec3(0.9,0.22,0.16)*att*sss; hl+=pow(nh,max(shin0*0.52,28.0))*sFade*spec*aa*min(att*2.2,0.9)*(1.0-0.7*uContact);",
+    "    float hlExp=mix(max(shin0*0.52,28.0),max(shin0*1.1,160.0),wGa);",
+    "    float hlAtt=mix(min(att*2.2,0.9),min(att*1.2,0.68)*gaGlint,wGa);",
+    "    col+=a*wrap*att + vec3(1.0,0.97,0.94)*sp*att*(1.0-0.7*uContact)*(uReal>0.5 ? min(1.0,1.45/uExp)*(1.0-0.38*wGa) : 1.0) + a*mix(vec3(0.9,0.22,0.16),vec3(0.9,0.34,0.26),wGa)*att*sss; hl+=pow(nh,hlExp)*sFade*spec*aa*hlAtt*(1.0-0.7*uContact);",
     "  }",
+    "  if(uReal>0.5 && wGa>0.01){ col+=a*vec3(0.92,0.54,0.48)*0.025*wGa*(1.0-0.75*clamp(vMat.y,0.0,1.0)*smoothstep(59.5,61.5,s))/max(uExp*0.35,1.0); }",
     "  col*=1.0+uContact*0.8;",
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
-    "  if(uReal>0.5){ float lm=dot(col,vec3(0.4,0.4,0.2))*uExp; vec3 tint=pow(vec3(clamp(lm*1.1,0.02,1.0)),vec3(0.0,0.4,0.45)); col*=mix(vec3(1.0),tint,0.45); }",
-    "  float fz=smoothstep(uFar-6.0,uFar-0.8,vPos.z); col= uReal>0.5 ? mix(col,vec3(0.0004,0.00006,0.00005)/max(uExp,1.0),fz*fz) : col*(1.0-fz);",
+    "  if(uReal>0.5){ float lm=dot(col,vec3(0.4,0.4,0.2))*uExp; vec3 tp=mix(vec3(0.0,0.4,0.45),vec3(0.0,0.38,0.34),wGa); vec3 tint=pow(vec3(clamp(lm*mix(1.1,1.65,wGa),0.02,1.0)),tp); col*=mix(vec3(1.0),tint,mix(0.45,0.42,wGa)); }",
+    "  float fz=smoothstep(uFar-6.0+1.0*wGa,uFar-0.8,vPos.z); col= uReal>0.5 ? mix(col,vec3(0.0004,0.00006,0.00005)/max(uExp,1.0),fz*fz) : col*(1.0-fz);",
     "  if(uReal>0.5){ col*=uWb; }",
     // A real sensor clips on wet glints: the broad part of the specular burns to white after the tone curve (matched to
     // HyperKvasir Z-line frames: ~0.3% of the view white in a typical frame).
-    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.99,0.985)*max(hl*min(uExp,1.45)*mix(1.0,0.55,wGa)-0.25-0.05*wGa+0.15*wCo,0.0)*3.0; }",
+    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3)*(1.0-0.75*wGa); col+=vec3(1.0,0.99,0.985)*max(hl*min(uExp,1.45)*mix(1.0,0.95,wGa)-0.25+0.02*wGa+0.15*wCo,0.0)*3.0; }",
     "  else { col=vec3(1.0)-exp(-col*uExp); }",
     "  col=pow(col,vec3(1.0/2.2));",
     "  gl_FragColor=vec4(col,1.0);",
