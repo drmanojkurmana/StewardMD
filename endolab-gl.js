@@ -98,7 +98,7 @@
       // Real look: the lower oesophageal sphincter keeps the junction closed into a rosette of about five folds that
       // meet in the middle (grooves between them stay a little open); air opens it. Off on the nearest rings.
       if (REAL) {
-        var les = gauss(s - 40.0, 0.8) * (1 - 0.5 * air) * smooth((s - st.s - 0.8) / 1.5);
+        var les = gauss(s - 40.0, 0.8) * (1 - 0.2 * air) * smooth((s - st.s - 0.8) / 1.5);
         if (les > 0.001) { var fr = Math.pow(0.5 + 0.5 * Math.cos(5 * th + 0.8 * Math.sin(3 * th + 0.7)), 2); m *= 1 - les * (0.72 + 0.24 * fr); crest = Math.max(crest, les * fr); }
       }
       // Diaphragmatic pinch, moving with breathing.
@@ -461,7 +461,7 @@
     "uniform vec3 uL0, uL1;",
     "uniform vec4 uDecA[NDEC]; uniform vec4 uDecB[NDEC];",
     // Real mucosa tiles (real look): albedo and relief for squamous (oesophagus) and gastric lining.
-    "uniform float uTex, uReal; uniform sampler2D uSqA, uSqH, uGaA, uGaH, uPal, uZb;",
+    "uniform float uTex, uReal; uniform vec4 uPat; uniform vec3 uWb; uniform sampler2D uSqA, uSqH, uGaA, uGaH, uPal, uZb;",
     "#define PI 3.14159265\n#define TAU 6.2831853\n",
     "float h3(vec3 p){ p=fract(p*0.3183099+vec3(0.71,0.113,0.419)); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }",
     "float vn(vec3 x){ vec3 i=floor(x); vec3 f=fract(x); f=f*f*(3.0-2.0*f);",
@@ -496,6 +496,8 @@
     "  float zbv=(s-(uZline-0.95))/3.0; float wZb= (uZline>0.0 && zbv>0.0 && zbv<1.0) ? smoothstep(0.0,0.12,zbv)*(1.0-smoothstep(0.85,1.0,zbv)) : 0.0;",
     "  vec3 tZb=texture2D(uZb,vec2(th/TAU,clamp(zbv,0.0,1.0))).rgb;",
     "  bool tex=uTex>0.5 && !obj;",
+    // This patient: some have paler, more lavender squamous lining; some a redder stomach.
+    "  tSq=mix(tSq,min(tSq*vec3(1.06,1.14,1.16),vec3(1.0)),uPat.x); tGa=mix(tGa,tGa*vec3(1.0,0.86,0.84),uPat.y);",
     "  vec3 cSq= tex ? tSq : uSq, cGa= tex ? tGa : uGa;",
     // Z-line: squamous above, salmon gastric below, along a jagged line with tongues.
     "  if(uZline>0.0 && !obj && abs(s-uZline)<1.2){",
@@ -642,6 +644,7 @@
     // Real look: light that goes into the mucosa comes back red, so the dimmer the wall the redder it is.
     "  if(uReal>0.5){ float lm=dot(col,vec3(0.4,0.4,0.2))*uExp; vec3 tint=pow(vec3(clamp(lm*1.1,0.02,1.0)),vec3(0.0,0.4,0.45)); col*=mix(vec3(1.0),tint,0.45); }",
     "  float fz=smoothstep(uFar-3.5,uFar,vPos.z); col= uReal>0.5 ? mix(col,vec3(0.035,0.008,0.006),fz) : col*(1.0-fz);",
+    "  if(uReal>0.5){ col*=uWb; }",
     "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); }",
     "  else { col=vec3(1.0)-exp(-col*uExp); }",
     "  col=pow(col,vec3(1.0/2.2));",
@@ -662,6 +665,9 @@
     "  vec3 c=texture2D(uS,vUv).rgb;",
     "  vec3 b=texture2D(uS,vUv+vec2(uPx.x,0.0)).rgb+texture2D(uS,vUv-vec2(uPx.x,0.0)).rgb+texture2D(uS,vUv+vec2(0.0,uPx.y)).rgb+texture2D(uS,vUv-vec2(0.0,uPx.y)).rgb;",
     "  c=mix(c,b*0.25,0.4);",
+    // The wall right next to the lens is nearer than the focus, so the rim of the view is soft.
+    "  float rr=length(vUv-0.5)*2.0; float df=smoothstep(0.55,0.95,rr)*2.5;",
+    "  if(df>0.05){ vec3 bb=vec3(0.0); for(int i=0;i<8;i++){ float a=float(i)*0.785398+0.3; bb+=texture2D(uS,vUv+uPx*vec2(cos(a),sin(a))*df*2.2).rgb; } c=mix(c,bb*0.125,min(1.0,df*0.6)); }",
     "  vec3 bl=vec3(0.0);",
     // Eight taps on a ring, turned a little each ring, so the bloom is round with no cross.
     "  for(int i=0;i<8;i++){ float a=float(i)*0.785398; bl+=br(uPx*vec2(cos(a),sin(a))*3.0)+0.7*br(uPx*vec2(cos(a+0.39),sin(a+0.39))*7.0)+0.4*br(uPx*vec2(cos(a+0.2),sin(a+0.2))*12.0); }",
@@ -721,10 +727,12 @@
     var vb = gl.createBuffer(), ib = gl.createBuffer(), B = new Buf();
     var decA = new Float32Array(NDEC * 4), decB = new Float32Array(NDEC * 4);
     var dead = false;
-    ["uTex", "uReal", "uSqA", "uSqH", "uGaA", "uGaH", "uPal", "uZb"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ["uTex", "uReal", "uPat", "uWb", "uSqA", "uSqH", "uGaA", "uGaH", "uPal", "uZb"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
 
     // Real look: four mucosa tiles on units 0 to 3 (a 1 pixel grey stand-in until each loads), and the camera pass.
     var real = realOn(), texs = [], texReady = 0;
+    // Sharp tiles on a wall seen at a grazing angle smear into radial streaks without anisotropic filtering.
+    var aniso = gl.getExtension("EXT_texture_filter_anisotropic") || gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
     for (var ti = 0; ti < TEXF.length; ti++) {
       var tx = gl.createTexture(); texs.push(tx);
       gl.bindTexture(gl.TEXTURE_2D, tx);
@@ -736,6 +744,7 @@
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
       gl.generateMipmap(gl.TEXTURE_2D);
       texReady++;
     }
@@ -788,7 +797,7 @@
       var pass = target(W, H);
       gl.bindFramebuffer(gl.FRAMEBUFFER, pass ? fbo : null);
       gl.viewport(0, 0, W, H);
-      if (real) gl.clearColor(0.2, 0.06, 0.05, 1); else gl.clearColor(0, 0, 0, 1);
+      if (real) gl.clearColor(0.07, 0.015, 0.012, 1); else gl.clearColor(0, 0, 0, 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       var sc = buildScene(st, t, opts, B);
       if (!B.ni) { if (pass) gl.bindFramebuffer(gl.FRAMEBUFFER, null); return; }
@@ -808,7 +817,12 @@
       if (expS == null || opts.force || lastNow == null || !real) expS = ex;
       else expS += (ex - expS) * clamp((now - lastNow) / 1000 * 3.0, 0, 1);
       lastNow = now;
-      gl.uniform1f(loc.uExp, expS);
+      // This patient and this processor (seeded, so a run looks the same throughout): exposure bias, white balance,
+      // lining colour. Real frames vary this much from one patient and one unit to the next.
+      var sd = st.seed || 1, hp = function (k) { var x = Math.sin(sd * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+      gl.uniform1f(loc.uExp, expS * (real ? 0.74 + 0.34 * hp(1) : 1));
+      gl.uniform4f(loc.uPat, real ? hp(2) : 0, real ? hp(3) : 0, 0, 0);
+      gl.uniform3f(loc.uWb, 1, real ? 0.93 + 0.12 * hp(4) : 1, real ? 0.92 + 0.16 * hp(5) : 1);
       for (var tu = 0; tu < TEXF.length; tu++) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, texs[tu]); }
       gl.activeTexture(gl.TEXTURE0);
       gl.uniform1i(loc.uSqA, 0); gl.uniform1i(loc.uSqH, 1); gl.uniform1i(loc.uGaA, 2); gl.uniform1i(loc.uGaH, 3); gl.uniform1i(loc.uPal, 4); gl.uniform1i(loc.uZb, 5);
