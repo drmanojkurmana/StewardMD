@@ -548,3 +548,22 @@ test('real-video colon: depth picks frames through the segment ranges, the base 
   assert.ok(/VID\.active\(s\)/.test(read('endolab.js')) && /endolab-video\.js/.test(read('endolab-loader.js')), 'wired in paintView and the loader');
   assert.ok(/smd_endolab_video"\) !== "0"/.test(read('endolab-video.js')), 'kill switch');
 });
+
+test('real-video colon: the frame is turned so its lumen lies on the side the coach names', () => {
+  const imgs = [];
+  const w = { ENDOLAB_MODEL: M, Image: function () { imgs.push(this); this.complete = true; this.naturalWidth = 384; }, localStorage: { getItem: () => null } }; w.window = w;
+  vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO;
+  // Every frame has its lumen on the LEFT of the picture.
+  V.use({ frames: Array.from({ length: 40 }, () => ({ cx: 0.2, cy: 0.5, lumen: true, clear: true })), segments: {} });
+  const st = M.newState('colon-screen', 2); st.s = 30; st.lens = null;
+  // Put the model's lumen to the right: find a tip pose where ringCentre is clearly right of centre.
+  st.tipX = -0.6; st.tipY = 0; let c = M.ringCentre(st, 6); if (c.x < 0) { st.tipX = 0.6; c = M.ringCentre(st, 6); }
+  assert.ok(c.x > 0.1 && Math.abs(c.y) < Math.abs(c.x), 'model lumen is to the right ' + JSON.stringify(c));
+  let rot = 0;
+  const ctx = { save() {}, restore() {}, translate() {}, rotate(a) { rot = a; }, drawImage() {}, fillRect() {}, set fillStyle(v) {}, set globalAlpha(v) {} };
+  const base = V.base(st);
+  for (let k = 0; k < 60; k++) assert.equal(base(ctx, 150, 150, 145), true);   // eased: settles over frames
+  // The frame's lumen direction (-1, 0) turned by rot must point right (+x).
+  assert.ok(Math.cos(rot) * -1 > 0.9, 'frame lumen now points right, rot ' + rot);
+});

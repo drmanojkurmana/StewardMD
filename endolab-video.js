@@ -72,7 +72,17 @@
       keep(i);
       var a = img(i), b = j > i ? img(j) : null;
       if (!a && !b) return false;
-      var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, tq = M.twist(st), S0 = R * 2.2;
+      var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, S0 = R * 2.2;
+      // Turn the frame so its own lumen lies where the model's lumen is: the coach and the picture then agree on which
+      // way to steer. With no lumen in the frame, or the model's lumen centred, it turns with the twist alone.
+      var fr = data.frames[i], tq = M.twist(st), lm = Math.sqrt(c.x * c.x + c.y * c.y);
+      if (fr && fr.lumen && fr.cx != null) {
+        var fdx = fr.cx - 0.5, fdy = fr.cy - 0.5, fm = Math.sqrt(fdx * fdx + fdy * fdy);
+        if (fm > 0.06 && lm > 0.08) tq = Math.atan2(c.y, c.x) - Math.atan2(fdy, fdx);
+      }
+      // Ease towards the new angle (shortest way round) so a frame change never spins the picture.
+      var prev = st.vidRot == null ? tq : st.vidRot, dq = Math.atan2(Math.sin(tq - prev), Math.cos(tq - prev));
+      tq = st.vidRot = prev + dq * 0.18;
       ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
       // Frame i+1 is nearer the anus: the scope is between them. Going in grows both and fades i+1 out.
       if (b) drawFrame(ctx, b, data.frames[j], px, py, tq, S0 * (1.1 + 0.12 * (1 - f)), cx, cy, R);
@@ -83,7 +93,7 @@
     };
   }
 
-  var API = { on: on, load: load, active: active, base: base, idxAt: idxAt };
+  var API = { on: on, load: load, active: active, base: base, idxAt: idxAt, use: function (d) { data = d; } };
   G.ENDOLAB_VIDEO = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : this);
