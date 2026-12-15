@@ -17,3 +17,14 @@ removes the scope-position box and device text, and resizing. They are chosen by
 removed; the HyperKvasir class of each is kept (for example esophagitis-a, esophagitis-b-d, z-line, pylorus,
 retroflex-stomach, polyps, cecum, ileum, retroflex-rectum). Same dataset, licence and reference as above; the source
 file of each photo is listed under "photos" in SOURCES.json.
+
+## Real-video colon
+
+The rc-*.jpg files are withdrawal frames from one complete real colonoscopy in the REAL-Colon dataset (video 001-011),
+cropped to the octagonal frame bounding square and resized to 384x384. No frames outside the body or patient text are
+included. Frame indices, lumen centres and segment boundaries are recorded in rc.json.
+
+- Dataset: REAL-Colon, video 001-011. https://doi.org/10.25452/figshare.plus.22202866
+- Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: withdrawal frames selected, cropped, resized.
+- Reference: Biffi et al. 2024, Figshare, doi:10.25452/figshare.plus.22202866
+- Details are recorded under "realcolon" in SOURCES.json.

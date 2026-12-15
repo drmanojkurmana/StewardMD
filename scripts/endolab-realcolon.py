@@ -3,8 +3,10 @@
 
 Uses python3, numpy, and Pillow only (no cv2).
 
-Phase 1 usage:
+Phase 1-3 usage:
     python3 scripts/endolab-realcolon.py score
+    python3 scripts/endolab-realcolon.py sheets
+    python3 scripts/endolab-realcolon.py ship
 """
 import argparse
 import json
@@ -346,6 +348,175 @@ def cmd_sheets(args) -> None:
         print(f"Wrote {out_path} ({len(chunk)} frames: {chunk[0]}..{chunk[-1]})")
 
 
+DEFAULT_SEGMENT_CUTOFFS = [
+    ("caecum", 12500),
+    ("ascending", 13670),
+    ("hepatic", 14420),
+    ("transverse", 16900),
+    ("splenic", 17000),
+    ("descending", 19250),
+    ("sigmoid", 21040),
+    ("rectum", 10**9),
+]
+
+
+def _normalise_sharp(raw_lap: float, lap_min: float, lap_p99: float) -> float:
+    denom = max(1e-6, lap_p99 - lap_min)
+    return max(0.0, min(1.0, (raw_lap - lap_min) / denom))
+
+
+def _export_frame(task: tuple[str, tuple[int, int, int, int], str, int, int]) -> tuple[str, int]:
+    """Crop, resize, and save one progressive JPEG frame; return (filename, byte_size)."""
+    src_path_str, crop_box, dst_path_str, size, quality = task
+    im = Image.open(src_path_str).crop(crop_box)
+    im = im.resize((size, size), Image.Resampling.LANCZOS)
+    im.save(dst_path_str, "JPEG", quality=quality, progressive=True, optimize=True)
+    return Path(dst_path_str).name, os.path.getsize(dst_path_str)
+
+
+def _compute_segment_ranges(selected_frames: list[dict]) -> dict[str, list[int]]:
+    """Map landmark frame boundaries onto contiguous index ranges in selected_frames."""
+    ranges: dict[str, list[int]] = {}
+    idx = 0
+    n = len(selected_frames)
+    for seg_id, cutoff in DEFAULT_SEGMENT_CUTOFFS:
+        start_idx = idx
+        while idx < n and selected_frames[idx]["f"] < cutoff:
+            idx += 1
+        end_idx = idx - 1
+        ranges[seg_id] = [start_idx, end_idx] if end_idx >= start_idx else []
+    return ranges
+
+
+def cmd_ship(args) -> None:
+    """Phase 3: select withdrawal frames, write 384x384 JPEGs and rc.json."""
+    t0 = time.time()
+    src_dir = Path(args.src)
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    json_out = Path(args.json_out)
+
+    all_indices = find_frame_indices(src_dir)
+    all_set = set(all_indices)
+
+    scores_path = Path(args.scores)
+    if scores_path.exists():
+        with open(scores_path) as fh:
+            sc_data = json.load(fh)
+        crop_box = tuple(sc_data["crop_box"])
+        lap_min = float(sc_data["lap_norm"]["min"])
+        lap_p99 = float(sc_data["lap_norm"]["p99"])
+        _, eroded, inner_roi = detect_octagon_crop(src_dir, all_indices)
+    else:
+        raise FileNotFoundError(f"Scores file not found: {scores_path}")
+
+    # Generate evenly spaced slot centres across [start, end]
+    slots = [
+        round(args.start + i * (args.end - args.start) / max(1, args.count - 1))
+        for i in range(args.count)
+    ]
+    windows = [
+        (max(args.start, s - args.window), min(args.end, s + args.window))
+        for s in slots
+    ]
+    cand_indices = sorted({
+        f for lo, hi in windows for f in range(lo, hi + 1) if f in all_set
+    })
+
+    workers = args.workers or min(8, os.cpu_count() or 4)
+    print(f"Scoring {len(cand_indices)} candidate frames across {len(slots)} slots...")
+    with ProcessPoolExecutor(
+        max_workers=workers,
+        initializer=_init_worker,
+        initargs=(str(src_dir), crop_box, eroded, inner_roi),
+    ) as pool:
+        raw_results = list(pool.map(_score_one, cand_indices, chunksize=50))
+
+    cand_map: dict[int, dict] = {}
+    for r in raw_results:
+        r["sharp"] = round(_normalise_sharp(r["raw_lap"], lap_min, lap_p99), 4)
+        cand_map[r["f"]] = r
+
+    picked: list[dict] = []
+    for lo, hi in windows:
+        inside_cands = [
+            cand_map[f]
+            for f in range(lo, hi + 1)
+            if f in cand_map and cand_map[f]["inside"]
+        ]
+        if not inside_cands:
+            continue
+        non_ro = [c for c in inside_cands if c["redout"] < 0.5]
+        pool_cands = non_ro if non_ro else inside_cands
+        best = max(pool_cands, key=lambda c: (c["sharp"], -c["redout"], -abs(c["f"] - (lo + hi) * 0.5)))
+        picked.append(best)
+
+    # Keep red-outs strictly under max_redout_frac (default 8%)
+    while picked:
+        ro_items = [c for c in picked if c["redout"] >= 0.5]
+        if len(ro_items) < args.max_redout_frac * len(picked):
+            break
+        worst = max(ro_items, key=lambda c: (c["redout"], -c["sharp"]))
+        picked.remove(worst)
+
+    # Clean any stale rc-*.jpg files before exporting
+    for old_jpg in out_dir.glob("rc-*.jpg"):
+        old_jpg.unlink()
+
+    export_tasks = [
+        (
+            str(src_dir / f"001-011_{c['f']}.jpg"),
+            crop_box,
+            str(out_dir / f"rc-{i:03d}.jpg"),
+            args.size,
+            args.quality,
+        )
+        for i, c in enumerate(picked)
+    ]
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        exported = list(pool.map(_export_frame, export_tasks, chunksize=20))
+
+    sizes = [sz for _, sz in exported]
+    total_bytes = sum(sizes)
+    max_bytes = max(sizes) if sizes else 0
+
+    frames_json = [
+        {
+            "f": c["f"],
+            "cx": c["cx"],
+            "cy": c["cy"],
+            "lumen": c["cx"] is not None and c["cy"] is not None,
+            "redout": bool(c["redout"] >= 0.5),
+            "sharp": c["sharp"],
+        }
+        for c in picked
+    ]
+    segments_json = _compute_segment_ranges(frames_json)
+    rc_payload = {
+        "source": "REAL-Colon 001-011",
+        "licence": "CC BY 4.0",
+        "fps": 30,
+        "frames": frames_json,
+        "segments": segments_json,
+    }
+    with open(json_out, "w") as fh:
+        json.dump(rc_payload, fh, separators=(",", ":"))
+        fh.write("\n")
+
+    ro_final = sum(1 for f in frames_json if f["redout"])
+    lumen_final = sum(1 for f in frames_json if f["lumen"])
+    dt = time.time() - t0
+    print(
+        f"Shipped {len(frames_json)} frames in {dt:.1f}s -> {out_dir}/rc-000..rc-{len(frames_json)-1:03d}.jpg & {json_out}\n"
+        f"  f range: {frames_json[0]['f']}..{frames_json[-1]['f']}, "
+        f"redouts: {ro_final}/{len(frames_json)} ({100.0 * ro_final / len(frames_json):.1f}%), "
+        f"lumen: {lumen_final}/{len(frames_json)} ({100.0 * lumen_final / len(frames_json):.1f}%)\n"
+        f"  max file: {max_bytes} B ({max_bytes / 1024:.1f} KB), "
+        f"total: {total_bytes} B ({total_bytes / (1024 * 1024):.2f} MB)\n"
+        f"  segments: {segments_json}"
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="REAL-Colon 001-011 frame processor")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -368,6 +539,21 @@ def build_parser() -> argparse.ArgumentParser:
     sh.add_argument("--rows", type=int, default=7, help="Rows per sheet")
     sh.add_argument("--tile-size", type=int, default=240, help="Square tile size in px")
     sh.set_defaults(func=cmd_sheets)
+
+    sp = sub.add_parser("ship", help="Phase 3: select and export withdrawal frames")
+    sp.add_argument("--src", default=str(DEFAULT_SRC), help="Input frames directory")
+    sp.add_argument("--scores", default=str(DEFAULT_SCORES), help="Scores JSON path")
+    sp.add_argument("--out-dir", default="assets/endolab", help="Output directory for rc-*.jpg")
+    sp.add_argument("--json-out", default="assets/endolab/rc.json", help="Output rc.json path")
+    sp.add_argument("--start", type=int, default=11360, help="Withdrawal start frame (caecum)")
+    sp.add_argument("--end", type=int, default=23375, help="Withdrawal end frame (distal rectum)")
+    sp.add_argument("--count", type=int, default=320, help="Target frame count (up to 320)")
+    sp.add_argument("--window", type=int, default=15, help="Half-window +-frames around each slot")
+    sp.add_argument("--max-redout-frac", type=float, default=0.08, help="Max redout fraction (<0.08)")
+    sp.add_argument("--size", type=int, default=384, help="Output square image size")
+    sp.add_argument("--quality", type=int, default=70, help="JPEG quality")
+    sp.add_argument("--workers", type=int, default=0, help="Parallel worker count")
+    sp.set_defaults(func=cmd_ship)
     return p
 
 
