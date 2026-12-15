@@ -10,6 +10,9 @@
    Pure functions are exported under node (module.exports) and as window.TOKOS_US in the browser. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   var node = typeof module !== "undefined" && module.exports;
 
   /* ================= pure geometry ================= */
@@ -212,11 +215,10 @@
   }
   function creditHtml(c, deck) {
     var w = W(), src = deck.source || {}, cr = us.credits && us.credits[src.credit], file = cr && cr.files ? cr.files[c.img] : null;
-    return '<p class="tus-credit">' + esc(w.credit) + ": " + esc(src.dataset || "") + (file ? ", " + esc(file) : "") + ". " +
-      (cr && cr.author ? esc(cr.author) + ". " : "") +
-      (src.url ? '<a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.doi || src.url) + "</a>. " : "") +
-      (cr && cr.licenceUrl ? '<a href="' + esc(cr.licenceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(src.licence || cr.licence) + "</a>" : esc(src.licence || "")) +
-      (deck.id === "fetal-planes" ? ", " + esc(w.adapted) : "") + ".</p>";
+    void w;
+    var who = [src.dataset, file, cr && cr.author].filter(Boolean).join(", ");
+    var line = attribLine({ cr: who, li: (src.licence || (cr && cr.licence) || "") + (deck.id === "fetal-planes" ? ", " + W().adapted : ""), u: src.url || "" });
+    return line ? '<p class="tus-credit">' + line + "</p>" : "";
   }
   function sourcesHtml(keys) {
     return '<details class="tus-src"><summary>' + esc(W().sources) + "</summary><ul>" + keys.map(function (k) {

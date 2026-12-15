@@ -228,11 +228,10 @@
     return '<img class="krdc-video" src="' + esc(url) + '" alt="' + esc(label || clip.title || "Real patient still") + '" loading="lazy" decoding="async">';
   }
   function creditHtml(clip) {
-    var lic = clip.licenceUrl
-      ? '<a href="' + esc(clip.licenceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(clip.licence || "licence") + "</a>"
-      : esc(clip.licence || "");
-    return '<p class="krdc-credit"><span>' + esc(attributionLine(clip)) + "</span>" +
-      (lic ? ' <span class="krdc-lic">' + lic + "</span>" : "") + "</p>";
+    // The credit shows only on tap (smd-attrib.js, owner 2026-12-16).
+    var line = G.SMD_ATTRIB ? G.SMD_ATTRIB.link({ cr: clip.attribution || clip.author || clip.title || "", li: clip.licence,
+      u: clip.sourceUrl || clip.source || clip.url || "", video: /\.(?:mp4|webm|mov)(?:$|\?)/i.test(String(clip.file || clip.src || clip.url || "")) }) : "";
+    return line ? '<p class="krdc-credit">' + line + "</p>" : "";
   }
   /* One compare panel: the first matching clip beside the simulated
    * view (the caller places this under its sector), with attribution. */

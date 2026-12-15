@@ -19,6 +19,9 @@
  */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
 
   var STORE_KEY = "smd_clinix_practicals_v1";
   var BASE = "/clinix/";
@@ -197,6 +200,14 @@
   }
 
   // Image credit line. Never repeats a Commons file title: in the spotter quiz that would name the answer.
+  /* The small attribution line under a practical's picture; the credit shows only on tap. */
+  function attribInfo(c) {
+    if (!c) return "";
+    var line = typeof c === "string" ? attribLine({ cr: c })
+      : c.generated ? attribLine({ cr: "StewardMD", o: "stewardmd", ai: true })
+      : attribLine({ cr: c.author && !/^See the Commons/i.test(c.author) ? c.author : (c.source || "Wikimedia Commons"), li: c.licence, u: c.url || c.page || "" });
+    return line ? '<div class="cx-prac-img-credit">' + line + "</div>" : "";
+  }
   function creditText(c) {
     if (!c) return "";
     if (typeof c === "string") return "Image: " + c;
@@ -909,7 +920,7 @@
     if (item.image && item.image.file) {
       html += '<div class="cx-prac-img-stage">' +
         '<img src="' + esc(item.image.file) + '" class="cx-prac-img" alt="' + esc(title + ', photograph') + '" loading="lazy">' +
-        (creditText(item.image.credit) ? '<div class="cx-prac-img-credit">' + esc(creditText(item.image.credit)) + '</div>' : '') +
+        attribInfo(item.image.credit) +
         '</div>';
     } else {
       html += '<div class="cx-prac-placeholder" aria-label="Exam spotter item">' +
@@ -1085,7 +1096,7 @@
     if (q.hasImage && q.imageFile) {
       html += '<div class="cx-prac-q-img-stage">' +
         '<img src="' + esc(q.imageFile) + '" class="cx-prac-q-img" alt="Spotter item photograph">' +
-        (creditText(q.imageCredit) ? '<div class="cx-prac-img-credit">' + esc(creditText(q.imageCredit)) + '</div>' : '') +
+        attribInfo(q.imageCredit) +
         '</div>';
     } else {
       html += '<div class="cx-prac-masked-prompt">' +

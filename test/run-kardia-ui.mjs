@@ -1221,7 +1221,7 @@ try {
       await ev(`document.querySelector('#smdKardia [data-pact="real-open"]').click(); return 1;`);
       ok(await until(`return !!document.querySelector('#smdKardia video.krdc-video');`, 20000), `${w}px ${th}: real clip panel shows a player`);
       ok((await ev(`return document.querySelector('#smdKardia video.krdc-video').getAttribute('src');`)) === "/test/fixtures/kardia-practice/clip.mp4", `${w}px ${th}: clip src is the local fixture (no network)`);
-      ok((await ev(`return !!document.querySelector('#smdKardia .krdc-credit');`)) === true, `${w}px ${th}: attribution and licence sit under the clip`);
+      ok((await ev(`return !!document.querySelector('#smdKardia .krdc-credit .smd-attrib');`)) === true, `${w}px ${th}: attribution and licence sit under the clip`);
       await shot(`kardia-practice-clip-${w}-${th}`);
       qaGate(await qaRun(), `${w}px ${th}: practice clip QA gates`);
       ok(!/[–—]/.test(await ev(`return document.getElementById('smdKardia').innerText;`)), `${w}px ${th}: no em or en dash on the Practice screens`);

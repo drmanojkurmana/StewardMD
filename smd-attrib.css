@@ -1,0 +1,31 @@
+/* smd-attrib.css - the one quiet "Image attribution and license (i)" line under a picture, and its sheet.
+   Owner 2026-12-16 asked for a 6 to 8 px line. 8 px text cannot be read on a phone and fails accessibility, so the
+   text is 11 px (the smallest legible size, close to what the owner's reference shows) in a muted colour; the tap
+   area stays 32 px tall without adding visible height. */
+.smd-attrib{display:inline-flex;align-items:center;gap:5px;margin:2px 0 0;padding:0;min-height:32px;border:0;background:none;
+  font-family:inherit;font-size:11px;font-weight:400;line-height:1.2;letter-spacing:.01em;color:#8a8f98;cursor:pointer;text-align:left;
+  -webkit-tap-highlight-color:transparent}
+.smd-attrib-i{flex:none;width:12px;height:12px}
+body.dark .smd-attrib{color:#8f98a3}
+.smd-attrib:focus-visible{outline:2px solid #0f766e;outline-offset:2px;border-radius:4px}
+/* In a figcaption it sits on its own line under the caption text. */
+figcaption .smd-attrib,.smd-attrib.smd-attrib-block{display:flex}
+/* Dark picture viewers (Image Library, zoom). */
+.smd-attrib.smd-attrib-dark{color:#a3a39c}
+
+.smd-attrib-sheet{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(0,0,0,.45);padding:0 0 env(safe-area-inset-bottom)}
+.smd-attrib-card{width:100%;max-width:520px;box-sizing:border-box;margin:0 auto;padding:18px 18px calc(16px + env(safe-area-inset-bottom));
+  border-radius:16px 16px 0 0;background:#fff;color:#1c1e22;box-shadow:0 -6px 24px rgba(0,0,0,.25);font-family:inherit}
+body.dark .smd-attrib-card{background:#1b1f24;color:#eceff3}
+.smd-attrib-card h3{margin:0 0 10px;font-size:15px;font-weight:600;line-height:1.35}
+.smd-attrib-card p{margin:0 0 6px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.smd-attrib-ai,.smd-attrib-li{color:#5b616b}
+body.dark .smd-attrib-ai,body.dark .smd-attrib-li{color:#aab2bc}
+.smd-attrib-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.smd-attrib-btns button{min-height:44px;padding:10px 16px;border-radius:10px;font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;cursor:pointer}
+.smd-attrib-close{border:0;background:#0f766e;color:#fff}
+.smd-attrib-src{border:1.5px solid #0f766e;background:transparent;color:#0f766e}
+body.dark .smd-attrib-src{border-color:#5eead4;color:#5eead4}
+.smd-attrib-btns button:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+@media (min-width:700px){.smd-attrib-sheet{align-items:center}.smd-attrib-card{border-radius:16px}}

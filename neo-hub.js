@@ -17,6 +17,9 @@
  */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   var D = G.document, FL = function () { return G.SMD_NEO_FLAGS; };
   var VER = "neo3-ui5";
   var TOOLS = [], root = null, cur = "home", curOpts = null, editing = false;
@@ -349,7 +352,7 @@
         return '<figure class="nh-redraw-fig"><button type="button" class="nh-redraw-btn" data-rf-i="' + i + '" aria-label="Enlarge figure: ' + esc(f.t || "Figure") + '">' +
           '<img class="nh-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
           '<figcaption><b>' + esc(f.t || "") + "</b>" + (f.c ? "<span>" + esc(f.c) + "</span>" : "") +
-          '<span class="nh-work">' + esc(f.o || "StewardMD redrawn figure") + " · Tap to enlarge</span></figcaption></figure>";
+          '<span class="nh-work">Tap to enlarge</span>' + attribLine({ cr: f.o || "StewardMD redrawn figure" }) + "</figcaption></figure>";
       }).join("") + "</div>";
       if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(slot, { selector: "img.nh-redraw-img" });
       [].forEach.call(slot.querySelectorAll("[data-rf-i]"), function (b) {

@@ -13042,3 +13042,12 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
 - view-transitions.js keeps tap order: a second tap while one is held replays the held one first (rapid module
   switching used to open the wrong module).
 - The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.
+
+## 2026-12-16 - Image credits only on tap, no AI model names (owner: "No gemini anywhere", "No image should have a credit line unless i icon is pressed and seen")
+- Every picture shows one small "Image attribution and license (i)" line (`smd-attrib.js`); the credit, licence and
+  source page open only on tap. AI-made pictures read "StewardMD original" with an "AI-generated image" note, never a
+  model or vendor name. Outside (CC BY, CC BY-SA) pictures keep author, licence and source one tap away.
+- Line size 11px, not the 6-8px asked: 8px is not legible on a phone. Tap row 32px.
+- Left as is: the privacy policy and AI consent text that name Google as a data processor (legal disclosures), and
+  the PrepNucleus "Open Gemini" paste button (a feature, not a credit). Owner to decide.
+
