@@ -15,7 +15,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 DEFAULT_SRC = Path("/Users/mkk/Downloads/Approved Images for Reuse/001-011_frames")
 DEFAULT_SCORES = Path(".claude-tmp/rc-scores.json")
@@ -253,6 +253,99 @@ def cmd_score(args) -> None:
     )
 
 
+def _render_sheet(
+    src_dir: Path,
+    crop_box: tuple[int, int, int, int],
+    scores_map: dict[int, dict],
+    indices: list[int],
+    out_path: Path,
+    cols: int = 6,
+    tile_size: int = 240,
+    label_h: int = 28,
+) -> None:
+    """Render a labelled JPEG contact sheet for the given frame indices."""
+    rows = math.ceil(len(indices) / cols)
+    pad = 4
+    cell_w = tile_size + pad
+    cell_h = tile_size + label_h + pad
+    sheet = Image.new("RGB", (cols * cell_w + pad, rows * cell_h + pad), (18, 18, 22))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.load_default(size=16)
+
+    for k, idx in enumerate(indices):
+        r = k // cols
+        c = k % cols
+        x0 = pad + c * cell_w
+        y0 = pad + r * cell_h
+
+        im = Image.open(src_dir / f"001-011_{idx}.jpg").crop(crop_box)
+        im = im.resize((tile_size, tile_size), Image.Resampling.BILINEAR)
+        sheet.paste(im, (x0, y0))
+
+        sc = scores_map.get(idx)
+        if sc and sc.get("cx") is not None and sc.get("cy") is not None:
+            lx = x0 + int(sc["cx"] * tile_size)
+            ly = y0 + int(sc["cy"] * tile_size)
+            draw.ellipse((lx - 5, ly - 5, lx + 5, ly + 5), outline=(0, 230, 255), width=2)
+
+        t_sec = idx / 30.0
+        mm = int(t_sec // 60)
+        ss = int(t_sec % 60)
+        if sc:
+            tag = "OUT" if not sc["inside"] else f"r{sc['redout']:.1f} s{sc['sharp']:.2f}"
+            color = (255, 110, 110) if not sc["inside"] else (
+                (255, 190, 90) if sc["redout"] >= 0.5 else (235, 240, 245)
+            )
+            label = f"{idx:05d} ({mm}:{ss:02d}) {tag}"
+        else:
+            color = (235, 240, 245)
+            label = f"{idx:05d} ({mm}:{ss:02d})"
+
+        draw.rectangle((x0, y0 + tile_size, x0 + tile_size - 1, y0 + tile_size + label_h - 1), fill=(28, 30, 36))
+        draw.text((x0 + 4, y0 + tile_size + 5), label, fill=color, font=font)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out_path, "JPEG", quality=85)
+
+
+def cmd_sheets(args) -> None:
+    """Generate labelled contact sheets for Phase 2 visual inspection."""
+    src_dir = Path(args.src)
+    scores_path = Path(args.scores)
+    scores_map: dict[int, dict] = {}
+    crop_box = None
+    if scores_path.exists():
+        with open(scores_path) as fh:
+            data = json.load(fh)
+        crop_box = tuple(data["crop_box"])
+        scores_map = {item["f"]: item for item in data["frames"]}
+
+    all_indices = find_frame_indices(src_dir)
+    if crop_box is None:
+        crop_box, _, _ = detect_octagon_crop(src_dir, all_indices)
+
+    end = args.end if args.end >= 0 else all_indices[-1]
+    selected = [
+        i for i in all_indices
+        if args.start <= i <= end and (i - args.start) % args.stride == 0
+    ]
+    per_sheet = args.cols * args.rows
+    n_sheets = math.ceil(len(selected) / per_sheet)
+    for s in range(n_sheets):
+        chunk = selected[s * per_sheet:(s + 1) * per_sheet]
+        out_path = Path(f"{args.prefix}-{s + 1:02d}.jpg")
+        _render_sheet(
+            src_dir,
+            crop_box,
+            scores_map,
+            chunk,
+            out_path,
+            cols=args.cols,
+            tile_size=args.tile_size,
+        )
+        print(f"Wrote {out_path} ({len(chunk)} frames: {chunk[0]}..{chunk[-1]})")
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="REAL-Colon 001-011 frame processor")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -263,6 +356,18 @@ def build_parser() -> argparse.ArgumentParser:
     sc.add_argument("--stride", type=int, default=10, help="Frame stride (default 10)")
     sc.add_argument("--workers", type=int, default=0, help="Parallel worker count")
     sc.set_defaults(func=cmd_score)
+
+    sh = sub.add_parser("sheets", help="Phase 2: render labelled contact sheets")
+    sh.add_argument("--src", default=str(DEFAULT_SRC), help="Input frames directory")
+    sh.add_argument("--scores", default=str(DEFAULT_SCORES), help="Scores JSON path")
+    sh.add_argument("--prefix", default=".claude-tmp/rc-sheet", help="Output sheet prefix")
+    sh.add_argument("--start", type=int, default=0, help="Start frame index")
+    sh.add_argument("--end", type=int, default=-1, help="End frame index (-1 for last)")
+    sh.add_argument("--stride", type=int, default=100, help="Frame stride (default 100)")
+    sh.add_argument("--cols", type=int, default=6, help="Columns per sheet")
+    sh.add_argument("--rows", type=int, default=7, help="Rows per sheet")
+    sh.add_argument("--tile-size", type=int, default=240, help="Square tile size in px")
+    sh.set_defaults(func=cmd_sheets)
     return p
 
 
