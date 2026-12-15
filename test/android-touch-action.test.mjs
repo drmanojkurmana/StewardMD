@@ -115,6 +115,6 @@ test("cache tokens bumped with -and2 for every changed file; sw.js keeps -nppali
   assert.ok(pv && Number(pv[1]) >= 271, "prep-loader bumped to prep271+");
   assert.ok(html.includes("prep-loader.js?v=prep" + pv[1] + '"'), "index.html matches prep-loader");
   assert.match(html, /endolab-loader\.js\?v=[^"']*-and2/);
-  assert.match(read("endolab-loader.js"), /var V = "[^"]*-and2"/);
+  assert.match(read("endolab-loader.js"), /var V = "edl\d+-and2"/);
   assert.match(sw, /var CACHE = "[^"]*-nppalist1[^"]*-and2"/);
 });

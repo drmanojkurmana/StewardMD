@@ -297,6 +297,174 @@
    "name": "Urinary bladder",
    "category": "urinary",
    "definition": "The urinary bladder is a musculomembranous reservoir for urine situated in the pelvis behind the pubic symphysis."
+  },
+  "vertebra-c1": {
+   "name": "C1 vertebra (atlas)",
+   "category": "bone",
+   "definition": "The first cervical vertebra (atlas) carries the skull. It has no body and no spinous process: an anterior and a posterior arch join two lateral masses, which hold the occipital condyles.",
+   "parent": "cervical-vertebra"
+  },
+  "vertebra-c2": {
+   "name": "C2 vertebra (axis)",
+   "category": "bone",
+   "definition": "The second cervical vertebra (axis) carries the dens, a peg rising from its body around which the atlas and the head turn.",
+   "parent": "cervical-vertebra"
+  },
+  "vertebra-c3": {
+   "name": "C3 vertebra",
+   "category": "bone",
+   "definition": "The third cervical vertebra (C3). Cervical vertebrae have small bodies and a hole in each transverse process (foramen transversarium) for the vertebral artery.",
+   "parent": "cervical-vertebra"
+  },
+  "vertebra-c7": {
+   "name": "C7 vertebra",
+   "category": "bone",
+   "definition": "The seventh cervical vertebra (vertebra prominens) has a long spinous process that is not split in two and is usually the first one felt at the base of the neck.",
+   "parent": "cervical-vertebra"
+  },
+  "vertebra-t1": {
+   "name": "T1 vertebra",
+   "category": "bone",
+   "definition": "The first thoracic vertebra, where the neck meets the chest. Like every thoracic vertebra it carries facets for the heads of the ribs.",
+   "parent": "thoracic-vertebra"
+  },
+  "vertebra-t2": {
+   "name": "T2 vertebra",
+   "category": "bone",
+   "definition": "The second thoracic vertebra (T2). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+   "parent": "thoracic-vertebra"
+  },
+  "vertebra-t3": {
+   "name": "T3 vertebra",
+   "category": "bone",
+   "definition": "The third thoracic vertebra (T3). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+   "parent": "thoracic-vertebra"
+  },
+  "vertebra-t4": {
+   "name": "T4 vertebra",
+   "category": "bone",
+   "definition": "The fourth thoracic vertebra (T4). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+   "parent": "thoracic-vertebra"
+  },
+  "vertebra-t7": {
+   "name": "T7 vertebra",
+   "category": "bone",
+   "definition": "The seventh thoracic vertebra (T7). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+   "parent": "thoracic-vertebra"
+  },
+  "vertebra-t8": {
+   "name": "T8 vertebra",
+   "category": "bone",
+   "definition": "The eighth thoracic vertebra (T8). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+   "parent": "thoracic-vertebra"
+  },
+  "vertebra-t9": {
+   "name": "T9 vertebra",
+   "category": "bone",
+   "definition": "The ninth thoracic vertebra (T9). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+   "parent": "thoracic-vertebra"
+  },
+  "vertebra-t11": {
+   "name": "T11 vertebra",
+   "category": "bone",
+   "definition": "The eleventh thoracic vertebra (T11). Thoracic vertebrae carry facets for the heads and tubercles of the ribs.",
+   "parent": "thoracic-vertebra"
+  },
+  "vertebra-t12": {
+   "name": "T12 vertebra",
+   "category": "bone",
+   "definition": "The twelfth thoracic vertebra, the last to carry a rib (the 12th). Its lower joints are shaped like those of a lumbar vertebra.",
+   "parent": "thoracic-vertebra"
+  },
+  "vertebra-l1": {
+   "name": "L1 vertebra",
+   "category": "bone",
+   "definition": "The first lumbar vertebra. In adults the spinal cord usually ends near the L1-L2 level.",
+   "parent": "lumbar-vertebra"
+  },
+  "vertebra-l2": {
+   "name": "L2 vertebra",
+   "category": "bone",
+   "definition": "The second lumbar vertebra (L2). Lumbar vertebrae have the largest bodies in the column and no rib facets or transverse foramina.",
+   "parent": "lumbar-vertebra"
+  },
+  "vertebra-l3": {
+   "name": "L3 vertebra",
+   "category": "bone",
+   "definition": "The third lumbar vertebra (L3). Lumbar vertebrae have the largest bodies in the column and no rib facets or transverse foramina.",
+   "parent": "lumbar-vertebra"
+  },
+  "vertebra-l4": {
+   "name": "L4 vertebra",
+   "category": "bone",
+   "definition": "The fourth lumbar vertebra (L4). Lumbar vertebrae have the largest bodies in the column and no rib facets or transverse foramina.",
+   "parent": "lumbar-vertebra"
+  },
+  "vertebra-l5": {
+   "name": "L5 vertebra",
+   "category": "bone",
+   "definition": "The fifth lumbar vertebra, the largest of the column. It sits on the sacrum at the lumbosacral joint.",
+   "parent": "lumbar-vertebra"
+  },
+  "rib-1": {
+   "name": "1st rib",
+   "category": "bone",
+   "definition": "The first rib is the shortest, broadest and most curved rib. The subclavian artery and vein cross its upper surface.",
+   "parent": "rib"
+  },
+  "rib-2": {
+   "name": "2nd rib",
+   "category": "bone",
+   "definition": "The second rib joins the sternum at the sternal angle, the usual landmark for counting ribs from the front.",
+   "parent": "rib"
+  },
+  "rib-3": {
+   "name": "3rd rib",
+   "category": "bone",
+   "definition": "The third rib, a true rib: its costal cartilage joins the sternum directly.",
+   "parent": "rib"
+  },
+  "rib-4": {
+   "name": "4th rib",
+   "category": "bone",
+   "definition": "The fourth rib, a true rib: its costal cartilage joins the sternum directly.",
+   "parent": "rib"
+  },
+  "rib-5": {
+   "name": "5th rib",
+   "category": "bone",
+   "definition": "The fifth rib, a true rib: its costal cartilage joins the sternum directly.",
+   "parent": "rib"
+  },
+  "rib-6": {
+   "name": "6th rib",
+   "category": "bone",
+   "definition": "The sixth rib, a true rib: its costal cartilage joins the sternum directly.",
+   "parent": "rib"
+  },
+  "rib-7": {
+   "name": "7th rib",
+   "category": "bone",
+   "definition": "The seventh rib, a true rib: its costal cartilage joins the sternum directly (it is the last true rib).",
+   "parent": "rib"
+  },
+  "rib-8": {
+   "name": "8th rib",
+   "category": "bone",
+   "definition": "The eighth rib, a false rib: its costal cartilage joins the cartilage of the rib above, not the sternum.",
+   "parent": "rib"
+  },
+  "rib-9": {
+   "name": "9th rib",
+   "category": "bone",
+   "definition": "The ninth rib, a false rib: its costal cartilage joins the cartilage of the rib above, not the sternum.",
+   "parent": "rib"
+  },
+  "rib-10": {
+   "name": "10th rib",
+   "category": "bone",
+   "definition": "The tenth rib, a false rib: its costal cartilage joins the cartilage of the rib above, not the sternum.",
+   "parent": "rib"
   }
  },
  "slices": [
@@ -536,7 +704,7 @@
      "y": 94.3
     },
     {
-     "s": "rib",
+     "s": "rib-10",
      "x": 65.3,
      "y": 58.8
     }
@@ -594,12 +762,12 @@
      "y": 94.4
     },
     {
-     "s": "rib",
+     "s": "rib-8",
      "x": 55.1,
      "y": 53.2
     },
     {
-     "s": "rib",
+     "s": "rib-9",
      "x": 68.1,
      "y": 53.2
     }
@@ -677,12 +845,12 @@
      "y": 94.0
     },
     {
-     "s": "rib",
+     "s": "rib-8",
      "x": 43.9,
      "y": 57.7
     },
     {
-     "s": "rib",
+     "s": "rib-7",
      "x": 70.2,
      "y": 48.4
     }
@@ -775,12 +943,12 @@
      "y": 90.1
     },
     {
-     "s": "rib",
+     "s": "rib-5",
      "x": 62.8,
      "y": 43.7
     },
     {
-     "s": "rib",
+     "s": "rib-6",
      "x": 69.5,
      "y": 44.9
     }
@@ -873,12 +1041,12 @@
      "y": 89.4
     },
     {
-     "s": "rib",
+     "s": "rib-4",
      "x": 64.2,
      "y": 40.5
     },
     {
-     "s": "rib",
+     "s": "rib-6",
      "x": 76.8,
      "y": 43.3
     }
@@ -976,12 +1144,12 @@
      "y": 87.8
     },
     {
-     "s": "rib",
+     "s": "rib-3",
      "x": 51.9,
      "y": 39.6
     },
     {
-     "s": "rib",
+     "s": "rib-4",
      "x": 70.5,
      "y": 38.8
     }
@@ -1094,12 +1262,12 @@
      "y": 86.0
     },
     {
-     "s": "rib",
+     "s": "rib-5",
      "x": 81.1,
      "y": 39.3
     },
     {
-     "s": "rib",
+     "s": "rib-6",
      "x": 85.3,
      "y": 41.4
     }
@@ -1242,12 +1410,12 @@
      "y": 82.5
     },
     {
-     "s": "rib",
+     "s": "rib-2",
      "x": 58.6,
      "y": 34.6
     },
     {
-     "s": "rib",
+     "s": "rib-5",
      "x": 83.5,
      "y": 38.6
     }
@@ -1395,12 +1563,12 @@
      "y": 80.6
     },
     {
-     "s": "rib",
+     "s": "rib-2",
      "x": 43.5,
      "y": 37.0
     },
     {
-     "s": "rib",
+     "s": "rib-2",
      "x": 63.5,
      "y": 33.5
     }
@@ -1538,12 +1706,12 @@
      "y": 80.0
     },
     {
-     "s": "rib",
+     "s": "rib-2",
      "x": 66.7,
      "y": 32.5
     },
     {
-     "s": "rib",
+     "s": "rib-6",
      "x": 89.1,
      "y": 40.0
     }
@@ -1706,12 +1874,12 @@
      "y": 9.7
     },
     {
-     "s": "rib",
+     "s": "rib-1",
      "x": 56.8,
      "y": 32.8
     },
     {
-     "s": "rib",
+     "s": "rib-2",
      "x": 68.1,
      "y": 31.8
     }
@@ -1874,12 +2042,12 @@
      "y": 10.9
     },
     {
-     "s": "rib",
+     "s": "rib-1",
      "x": 40.0,
      "y": 35.4
     },
     {
-     "s": "rib",
+     "s": "rib-2",
      "x": 69.1,
      "y": 31.1
     }
@@ -1982,12 +2150,12 @@
      "y": 79.8
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l5",
      "x": 79.3,
      "y": 76.0
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l3",
      "x": 80.4,
      "y": 69.4
     },
@@ -2072,12 +2240,12 @@
      "y": 17.4
     },
     {
-     "s": "rib",
+     "s": "rib-1",
      "x": 43.2,
      "y": 34.8
     },
     {
-     "s": "rib",
+     "s": "rib-1",
      "x": 62.1,
      "y": 30.6
     }
@@ -2185,17 +2353,17 @@
      "y": 81.2
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l5",
      "x": 75.1,
      "y": 76.3
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l4",
      "x": 78.2,
      "y": 73.0
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t9",
      "x": 92.6,
      "y": 48.2
     },
@@ -2285,12 +2453,12 @@
      "y": 16.8
     },
     {
-     "s": "rib",
+     "s": "rib-1",
      "x": 62.1,
      "y": 30.0
     },
     {
-     "s": "rib",
+     "s": "rib-2",
      "x": 68.1,
      "y": 30.7
     }
@@ -2403,27 +2571,27 @@
      "y": 80.9
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l4",
      "x": 70.5,
      "y": 73.2
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l5",
      "x": 73.7,
      "y": 76.9
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t8",
      "x": 91.2,
      "y": 45.4
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t9",
      "x": 91.6,
      "y": 48.2
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c1",
      "x": 43.2,
      "y": 19.8
     },
@@ -2513,12 +2681,12 @@
      "y": 16.7
     },
     {
-     "s": "rib",
+     "s": "rib-2",
      "x": 66.7,
      "y": 30.8
     },
     {
-     "s": "rib",
+     "s": "rib-3",
      "x": 73.0,
      "y": 32.3
     },
@@ -2641,32 +2809,32 @@
      "y": 82.8
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l2",
      "x": 71.2,
      "y": 65.3
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l1",
      "x": 74.7,
      "y": 61.6
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t12",
      "x": 80.0,
      "y": 58.1
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t11",
      "x": 82.5,
      "y": 54.6
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c1",
      "x": 43.5,
      "y": 19.6
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c2",
      "x": 46.3,
      "y": 21.7
     },
@@ -2914,32 +3082,32 @@
      "y": 81.9
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l3",
      "x": 67.7,
      "y": 69.2
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l2",
      "x": 70.2,
      "y": 65.2
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t12",
      "x": 76.1,
      "y": 57.8
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t7",
      "x": 79.3,
      "y": 43.5
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c2",
      "x": 44.6,
      "y": 20.9
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c3",
      "x": 49.5,
      "y": 22.5
     },
@@ -3182,32 +3350,32 @@
      "y": 82.9
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l2",
      "x": 70.2,
      "y": 65.4
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l1",
      "x": 73.7,
      "y": 61.6
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t12",
      "x": 78.2,
      "y": 58.0
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t11",
      "x": 81.1,
      "y": 54.6
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c2",
      "x": 44.6,
      "y": 21.5
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c7",
      "x": 56.1,
      "y": 29.3
     },
@@ -3490,32 +3658,32 @@
      "y": 80.9
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l2",
      "x": 72.6,
      "y": 65.5
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l1",
      "x": 75.1,
      "y": 61.6
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t12",
      "x": 79.6,
      "y": 58.1
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t11",
      "x": 81.8,
      "y": 54.6
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c2",
      "x": 44.2,
      "y": 21.5
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c7",
      "x": 56.1,
      "y": 29.3
     },
@@ -3758,32 +3926,32 @@
      "y": 79.5
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l1",
      "x": 75.4,
      "y": 62.8
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l5",
      "x": 77.2,
      "y": 76.3
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t3",
      "x": 66.7,
      "y": 34.9
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t4",
      "x": 71.9,
      "y": 36.4
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c1",
      "x": 41.8,
      "y": 19.6
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c2",
      "x": 43.9,
      "y": 20.9
     },
@@ -4021,32 +4189,32 @@
      "y": 80.1
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l5",
      "x": 79.6,
      "y": 76.1
     },
     {
-     "s": "lumbar-vertebra",
+     "s": "vertebra-l3",
      "x": 81.4,
      "y": 69.4
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t1",
      "x": 62.1,
      "y": 29.9
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t2",
      "x": 67.0,
      "y": 31.9
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c1",
      "x": 43.9,
      "y": 19.1
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c7",
      "x": 58.6,
      "y": 28.3
     },
@@ -4171,12 +4339,12 @@
      "y": 20.9
     },
     {
-     "s": "rib",
+     "s": "rib-9",
      "x": 89.8,
      "y": 47.9
     },
     {
-     "s": "rib",
+     "s": "rib-10",
      "x": 90.5,
      "y": 50.9
     },
@@ -4294,22 +4462,22 @@
      "y": 81.1
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t3",
      "x": 74.7,
      "y": 33.0
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t4",
      "x": 80.0,
      "y": 35.4
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c1",
      "x": 44.2,
      "y": 19.6
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c7",
      "x": 58.2,
      "y": 28.1
     },
@@ -4429,12 +4597,12 @@
      "y": 16.0
     },
     {
-     "s": "rib",
+     "s": "rib-8",
      "x": 90.5,
      "y": 45.4
     },
     {
-     "s": "rib",
+     "s": "rib-9",
      "x": 91.9,
      "y": 48.2
     }
@@ -4517,17 +4685,17 @@
      "y": 80.8
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t1",
      "x": 63.5,
      "y": 29.3
     },
     {
-     "s": "thoracic-vertebra",
+     "s": "vertebra-t2",
      "x": 69.8,
      "y": 31.0
     },
     {
-     "s": "cervical-vertebra",
+     "s": "vertebra-c7",
      "x": 57.9,
      "y": 28.4
     },
@@ -4632,12 +4800,12 @@
      "y": 16.4
     },
     {
-     "s": "rib",
+     "s": "rib-4",
      "x": 79.3,
      "y": 35.3
     },
     {
-     "s": "rib",
+     "s": "rib-5",
      "x": 83.2,
      "y": 37.7
     }
@@ -4770,12 +4938,12 @@
      "y": 9.6
     },
     {
-     "s": "rib",
+     "s": "rib-1",
      "x": 42.5,
      "y": 35.4
     },
     {
-     "s": "rib",
+     "s": "rib-2",
      "x": 68.8,
      "y": 31.1
     }
@@ -4903,12 +5071,12 @@
      "y": 11.6
     },
     {
-     "s": "rib",
+     "s": "rib-1",
      "x": 40.4,
      "y": 36.2
     },
     {
-     "s": "rib",
+     "s": "rib-10",
      "x": 94.7,
      "y": 52.6
     }
@@ -5011,12 +5179,12 @@
      "y": 82.0
     },
     {
-     "s": "rib",
+     "s": "rib-1",
      "x": 60.7,
      "y": 31.4
     },
     {
-     "s": "rib",
+     "s": "rib-10",
      "x": 94.0,
      "y": 53.3
     }
@@ -5119,12 +5287,12 @@
      "y": 84.8
     },
     {
-     "s": "rib",
+     "s": "rib-1",
      "x": 56.8,
      "y": 33.1
     },
     {
-     "s": "rib",
+     "s": "rib-9",
      "x": 93.3,
      "y": 50.2
     }
@@ -5212,12 +5380,12 @@
      "y": 91.4
     },
     {
-     "s": "rib",
+     "s": "rib-2",
      "x": 67.4,
      "y": 33.6
     },
     {
-     "s": "rib",
+     "s": "rib-7",
      "x": 88.1,
      "y": 44.9
     }
@@ -5305,12 +5473,12 @@
      "y": 92.1
     },
     {
-     "s": "rib",
+     "s": "rib-2",
      "x": 64.9,
      "y": 34.5
     },
     {
-     "s": "rib",
+     "s": "rib-7",
      "x": 84.9,
      "y": 45.6
     }
@@ -5393,12 +5561,12 @@
      "y": 94.8
     },
     {
-     "s": "rib",
+     "s": "rib-7",
      "x": 36.5,
      "y": 58.7
     },
     {
-     "s": "rib",
+     "s": "rib-7",
      "x": 81.8,
      "y": 46.3
     }
@@ -5471,12 +5639,12 @@
      "y": 94.8
     },
     {
-     "s": "rib",
+     "s": "rib-6",
      "x": 44.9,
      "y": 49.4
     },
     {
-     "s": "rib",
+     "s": "rib-3",
      "x": 65.3,
      "y": 38.6
     }
@@ -5539,12 +5707,12 @@
      "y": 94.8
     },
     {
-     "s": "rib",
+     "s": "rib-6",
      "x": 55.4,
      "y": 48.7
     },
     {
-     "s": "rib",
+     "s": "rib-7",
      "x": 58.6,
      "y": 51.3
     }
@@ -5592,7 +5760,7 @@
      "y": 87.1
     },
     {
-     "s": "rib",
+     "s": "rib-8",
      "x": 60.0,
      "y": 56.0
     }

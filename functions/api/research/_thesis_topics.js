@@ -110,7 +110,7 @@ export function buildPrompt(intake) {
     feasibilityRule(intake) + " " +
     "Use plain English. Do not name any paper, author, journal, DOI or PMID: the server verifies the literature separately. " +
     "searchQuery must be 3 to 8 plain literature keywords only (no quotes, brackets, boolean words, dates or names). " +
-    "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or} or correlation {r}. " +
+    "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or}, correlation {r}, or diagnosticAccuracy {sensitivity, specificity, prevalence, precision}. " +
     "Values must be realistic for this setting. ethicsRisk and costRisk are low, moderate or high.";
 }
 
@@ -132,7 +132,7 @@ export function buildTopUpPrompt(intake, acceptedTitles, rejectedTitles, need) {
     feasibilityRule(intake) + " " +
     "Use plain English. Do not name any paper, author, journal, DOI or PMID: the server verifies the literature separately. " +
     "searchQuery must be 2 to 5 plain literature keywords only (no quotes, brackets, boolean words, dates or names). " +
-    "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or} or correlation {r}. " +
+    "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or}, correlation {r}, or diagnosticAccuracy {sensitivity, specificity, prevalence, precision}. " +
     "Values must be realistic for this setting. ethicsRisk and costRisk are low, moderate or high.";
 }
 
@@ -170,7 +170,7 @@ export function buildRefinePrompt(intake, topic, mode, newOutcome) {
     feasibilityRule(intake) + " " +
     "Use plain English. Do not name any paper, author, journal, DOI or PMID: the server verifies the literature separately. " +
     "searchQuery must be 3 to 8 plain literature keywords only (no quotes, brackets, boolean words, dates or names). " +
-    "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or} or correlation {r}. " +
+    "sample must use one kind: singleProportion {p, precision}, twoProportions {p1, p2}, caseControl {p0, or}, correlation {r}, or diagnosticAccuracy {sensitivity, specificity, prevalence, precision}. " +
     "Values must be realistic for this setting. ethicsRisk and costRisk are low, moderate or high.";
 }
 
@@ -253,6 +253,19 @@ export function sampleSizeFor(sample) {
     if (kind === "singleMean") {
       out = sampleSize.singleMean({ sd: Number(s.sd), precision: Number(s.precision), dropout: 0.1 });
       return { needed: out.totalWithDropout || out.n, paragraph: out.paragraph, method: out.formula };
+    }
+    if (kind === "diagnosticAccuracy" || kind === "diagnosticROC" || kind === "diagnostic_accuracy") {
+      if (typeof sampleSize.diagnosticAccuracy === "function") {
+        out = sampleSize.diagnosticAccuracy({
+          sensitivity: Number(s.sensitivity != null ? s.sensitivity : (s.sens != null ? s.sens : 0.85)),
+          specificity: Number(s.specificity != null ? s.specificity : (s.spec != null ? s.spec : 0.85)),
+          prevalence: Number(s.prevalence != null ? s.prevalence : (s.prev != null ? s.prev : 0.30)),
+          precision: Number(s.precision != null ? s.precision : 0.05),
+          dropout: 0.1,
+        });
+        if (!out || !out.ok) return null;
+        return { needed: out.totalWithDropout || out.n, paragraph: out.paragraph, method: out.method };
+      }
     }
     out = sampleSize.singleProportion({ p: Number(s.p), precision: Number(s.precision), dropout: 0.1 });
     return { needed: out.totalWithDropout || out.n, paragraph: out.paragraph, method: out.formula };

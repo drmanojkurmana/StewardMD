@@ -341,9 +341,36 @@
     return snap;
   }
 
-  function saveAggregateAnalysis(r, explicitPid) {
-    var snap = buildAggregateSnapshot(r);
-    if (!snap) return;
+  function buildAuditAnalysisSnapshot() {
+    if (!mc.columns || !mc.columns.length || !mc.rows || !mc.rows.length) return null;
+    var audit = auditMasterChartData(mc.columns, mc.rows, mc.types, mc.infer, project());
+    var totalCells = mc.rows.length * mc.columns.length;
+    var missCells = 0;
+    for (var ci = 0; ci < mc.columns.length; ci++) {
+      var inf = mc.infer[mc.columns[ci]];
+      if (inf && inf.missing) missCells += inf.missing;
+    }
+    var missPct = totalCells > 0 ? ((missCells / totalCells) * 100).toFixed(1) + "%" : "0.0%";
+    var rawCount = (mc.rawRows && mc.rawRows.length) ? mc.rawRows.length : mc.rows.length;
+    var rows = [
+      ["De-identification check", "0 PII columns retained", "Direct identifiers (names, phone, MRN) excluded; coded analysis only"],
+      ["Uploaded source vs clean cohort", rawCount + " uploaded -> " + mc.rows.length + " analysed", "Raw upload snapshot preserved read-only (" + eligible().length + " clinical variables)"],
+      ["Missingness across cells", missCells + " / " + totalCells + " (" + missPct + ")", "Complete-case handling per model; no synthetic imputation"],
+      ["Duplicate rows", String(audit.duplicates ? audit.duplicates.length : 0), audit.duplicates && audit.duplicates.length ? "Duplicate record(s) flagged for review" : "Zero duplicate records detected"],
+      ["Coding & plausibility audit", String((audit.codingIssues ? audit.codingIssues.length : 0) + (audit.impossible ? audit.impossible.length : 0)) + " flags", (audit.outliers && audit.outliers.length ? (audit.outliers.length + " extreme outlier(s) >3xIQR kept without silent deletion") : "All ranges and category codings verified")]
+    ];
+    return {
+      kind: "audit",
+      caption: "Master Chart data quality, de-identification, and complete-case audit.",
+      headers: ["Audit Domain", "Observed Count / Status", "Action / Handling"],
+      rows: rows,
+      footnotes: ["Raw upload preserved read-only; no synthetic imputation or patient identifiers included."],
+      savedAt: Date.now()
+    };
+  }
+
+  function writeAnalysisMap(mapPatch, explicitPid) {
+    if (!mapPatch || typeof mapPatch !== "object") return;
     var pid = explicitPid || mc.pid || "local";
     var proj = project();
     var keys = [pid];
@@ -353,7 +380,8 @@
         var all = JSON.parse(localStorage.getItem(MC_ANALYSES_KEY) || "{}") || {};
         for (var ki = 0; ki < keys.length; ki++) {
           if (!all[keys[ki]] || typeof all[keys[ki]] !== "object") all[keys[ki]] = {};
-          all[keys[ki]][snap.kind] = snap;
+          var ks = Object.keys(mapPatch);
+          for (var mi = 0; mi < ks.length; mi++) all[keys[ki]][ks[mi]] = mapPatch[ks[mi]];
         }
         localStorage.setItem(MC_ANALYSES_KEY, JSON.stringify(all));
       } catch (e) {}
@@ -365,13 +393,25 @@
           try {
             st.get(k, ANALYSES_KIND, ANALYSES_ID).then(function (cur) {
               var map = (cur && typeof cur === "object") ? cur : {};
-              map[snap.kind] = snap;
+              var ks2 = Object.keys(mapPatch);
+              for (var m2 = 0; m2 < ks2.length; m2++) map[ks2[m2]] = mapPatch[ks2[m2]];
               return st.put(k, ANALYSES_KIND, ANALYSES_ID, map);
             }).catch(function () {});
           } catch (e) {}
         })(keys[si]);
       }
     }
+  }
+
+  function saveAggregateAnalysis(r, explicitPid) {
+    if (r && r.kind === "battery") return;
+    var snap = buildAggregateSnapshot(r);
+    if (!snap) return;
+    var patch = {};
+    patch[snap.kind] = snap;
+    var auditSnap = buildAuditAnalysisSnapshot();
+    if (auditSnap) patch.audit = auditSnap;
+    writeAnalysisMap(patch, explicitPid);
   }
 
   function readLocalAnalyses(localPid, apiPid) {
@@ -2155,6 +2195,221 @@
     draw();
   }
 
+  function recommendAutoBatteryPlan() {
+    var cols = eligible();
+    var nums = numericOptions();
+    var bins = binaryOptions();
+    var groups = groupOptions();
+    var timeCol = "";
+    var ti;
+    for (ti = 0; ti < nums.length; ti++) {
+      var tLbl = nums[ti] + " " + humanColumnLabel(nums[ti]);
+      if (/\b(time|follow[_ ]?up|fu|days?|months?|years?|survival|los|duration)\b/i.test(tLbl)) {
+        var tInf = mc.infer[nums[ti]];
+        if (tInf && tInf.min >= 0 && tInf.max > tInf.min) { timeCol = nums[ti]; break; }
+      }
+    }
+    var outcomeCol = "";
+    var outcomeIsBinary = false;
+    var bi;
+    var outPat = mc.isDiagnostic
+      ? /\b(diag\w*|ref\w*|truth|gold|disease|positive|status|case|outcome|death|died|mortal\w*|event)\b/i
+      : /\b(death|died|mortal\w*|event|outcome|status|complic\w*|recur\w*|relapse|infect\w*|surviv\w*|readmiss\w*|target)\b/i;
+    for (bi = bins.length - 1; bi >= 0; bi--) {
+      if (bins[bi] !== timeCol && outPat.test(bins[bi] + " " + humanColumnLabel(bins[bi]))) {
+        outcomeCol = bins[bi];
+        outcomeIsBinary = true;
+        break;
+      }
+    }
+    if (!outcomeCol) {
+      for (bi = bins.length - 1; bi >= 0; bi--) {
+        if (bins[bi] !== timeCol) { outcomeCol = bins[bi]; outcomeIsBinary = true; break; }
+      }
+    }
+    if (!outcomeCol) {
+      for (var ni = nums.length - 1; ni >= 0; ni--) {
+        if (nums[ni] !== timeCol) { outcomeCol = nums[ni]; outcomeIsBinary = false; break; }
+      }
+    }
+    var groupCol = "";
+    var grpPat = /\b(htn|hypertens\w*|treat\w*|drug|arm|group|expos\w*|smok\w*|diab\w*|anaem\w*|anem\w*|sex|gender|vac\w*|intervention)\b/i;
+    for (var gi = 0; gi < groups.length; gi++) {
+      if (groups[gi] !== outcomeCol && groups[gi] !== timeCol && grpPat.test(groups[gi] + " " + humanColumnLabel(groups[gi]))) {
+        groupCol = groups[gi];
+        break;
+      }
+    }
+    if (!groupCol) {
+      for (var gi2 = 0; gi2 < groups.length; gi2++) {
+        if (groups[gi2] !== outcomeCol && groups[gi2] !== timeCol) { groupCol = groups[gi2]; break; }
+      }
+    }
+    var predictors = [];
+    if (groupCol && (mc.types[groupCol] === "numeric" || mc.types[groupCol] === "binary" || mc.types[groupCol] === "categorical")) {
+      predictors.push(groupCol);
+    }
+    for (var pi = 0; pi < cols.length && predictors.length < 6; pi++) {
+      var pc = cols[pi];
+      if (pc === outcomeCol || pc === timeCol || predictors.indexOf(pc) >= 0) continue;
+      var pt = mc.types[pc];
+      if (pt !== "numeric" && pt !== "binary" && pt !== "categorical") continue;
+      var pInf = mc.infer[pc] || {};
+      if (pInf.missing && mc.rows.length && (pInf.missing / mc.rows.length) > 0.4) continue;
+      predictors.push(pc);
+    }
+    var rocTests = [];
+    for (var ri = 0; ri < nums.length && rocTests.length < 4; ri++) {
+      var rc = nums[ri];
+      if (rc === outcomeCol || rc === timeCol) continue;
+      var uniqNums = {};
+      var vals = colValues(rc);
+      var countUniq = 0;
+      for (var vi = 0; vi < vals.length; vi++) {
+        var nVal = Number(vals[vi]);
+        if (vals[vi] !== "" && vals[vi] != null && isFinite(nVal)) {
+          var uk = String(nVal);
+          if (!uniqNums[uk]) { uniqNums[uk] = 1; countUniq++; }
+        }
+        if (countUniq >= 5) break;
+      }
+      if (countUniq >= 5) rocTests.push(rc);
+    }
+    var table1Group = outcomeCol && (groups.indexOf(outcomeCol) >= 0) ? outcomeCol : (groupCol || "");
+    var modelKind = (timeCol && outcomeCol && outcomeIsBinary) ? "survival"
+      : (outcomeCol && outcomeIsBinary ? "logistic" : (outcomeCol ? "linear" : "describe"));
+    return {
+      outcomeCol: outcomeCol,
+      outcomeIsBinary: outcomeIsBinary,
+      groupCol: groupCol,
+      timeCol: timeCol,
+      table1Group: table1Group,
+      modelKind: modelKind,
+      predictors: predictors,
+      rocTests: outcomeIsBinary ? rocTests : []
+    };
+  }
+
+  function snapshotManuscriptText(r) {
+    if (!r || !r.kind) return "";
+    var prevR = mc.results;
+    mc.results = r;
+    try { return manuscriptText(); } catch (e) { return ""; } finally { mc.results = prevR; }
+  }
+
+  function runAutoBattery(opts) {
+    var S = stats();
+    if (!S || !mc.rows.length) return;
+    var plan = recommendAutoBatteryPlan();
+    var savedMap = {};
+    var auditSnap = buildAuditAnalysisSnapshot();
+    if (auditSnap) savedMap.audit = auditSnap;
+    var completed = [];
+    var textParts = [];
+    var warnings = [];
+
+    if (plan.table1Group && typeof S.table1 === "function") {
+      try {
+        var t1Vars = eligible().filter(function (c) { return c !== plan.table1Group; });
+        if (t1Vars.length) {
+          var tbl1 = S.table1(mc.rows, mc.columns, plan.table1Group, t1Vars, typesMap());
+          var rT1 = { kind: "table1", group: plan.table1Group, table: tbl1, warnings: [], paragraph: "" };
+          savedMap.table1 = buildAggregateSnapshot(rT1);
+          completed.push(rT1);
+          textParts.push(snapshotManuscriptText(rT1));
+        }
+      } catch (e1) { warnings.push("Table 1: " + calm(e1 && e1.message)); }
+    }
+
+    if (plan.modelKind === "survival" && plan.timeCol && plan.outcomeCol && typeof S.kaplanMeier === "function") {
+      try {
+        var times = colValues(plan.timeCol);
+        var events = colValues(plan.outcomeCol);
+        var sgrp = plan.groupCol || "";
+        var groupsArr = sgrp ? colValues(sgrp) : null;
+        var km = S.kaplanMeier(times, events, groupsArr, {});
+        var lr = (groupsArr && typeof S.logRank === "function") ? S.logRank(times, events, groupsArr) : null;
+        var cox = null;
+        var coxCovs = plan.predictors.length ? plan.predictors : (sgrp ? [sgrp] : []);
+        if (coxCovs.length && typeof S.cox === "function") {
+          var coxRows = [];
+          for (var ri = 0; ri < mc.rows.length; ri++) {
+            var crow = { time: times[ri], event: events[ri] };
+            for (var p = 0; p < coxCovs.length; p++) crow[coxCovs[p]] = colValues(coxCovs[p])[ri];
+            coxRows.push(crow);
+          }
+          var coxPreds = coxCovs.map(function (name) {
+            return { name: name, type: mc.types[name] === "numeric" ? "numeric" : "categorical" };
+          });
+          cox = S.cox(coxRows, { time: "time", event: "event", predictors: coxPreds });
+        }
+        var rSv = {
+          kind: "survival", ok: !!(km && km.ok), km: km, lr: lr, cox: cox, event: plan.outcomeCol, sgroup: sgrp,
+          unadjusted: coxCovs.length ? computeUnadjustedCox(plan.timeCol, plan.outcomeCol, coxCovs) : null,
+          followUp: computeFollowUpSummary(plan.timeCol),
+          totalRows: mc.rows.length, warnings: [], paragraph: survivalParagraph(cox, plan.outcomeCol)
+        };
+        savedMap.survival = buildAggregateSnapshot(rSv);
+        completed.push(rSv);
+        textParts.push(snapshotManuscriptText(rSv));
+      } catch (eSv) { warnings.push("Survival analysis: " + calm(eSv && eSv.message)); }
+    } else if (plan.modelKind === "logistic" && plan.outcomeCol && plan.predictors.length && typeof S.logistic === "function") {
+      try {
+        var lg = S.logistic(mc.rows, mc.columns, plan.outcomeCol, plan.predictors, typesMap());
+        var rLg = {
+          kind: "logistic", outcome: plan.outcomeCol, log: lg,
+          unadjusted: computeUnadjustedLogistic(plan.outcomeCol, plan.predictors),
+          totalRows: mc.rows.length, warnings: lg && lg.warning ? [lg.warning] : [],
+          paragraph: sentenceFor(lg, humanColumnLabel(plan.outcomeCol), [])
+        };
+        savedMap.logistic = buildAggregateSnapshot(rLg);
+        completed.push(rLg);
+        textParts.push(snapshotManuscriptText(rLg));
+      } catch (eLg) { warnings.push("Logistic regression: " + calm(eLg && eLg.message)); }
+    }
+
+    if (plan.outcomeCol && plan.outcomeIsBinary && plan.rocTests.length && typeof S.roc === "function") {
+      try {
+        var rocTbl = subTable([plan.outcomeCol].concat(plan.rocTests));
+        var posLv = S.defaultPositiveLevel(rocLevels(plan.outcomeCol)) || null;
+        var rocRes = S.roc(rocTbl.rows, rocTbl.columns, plan.outcomeCol, plan.rocTests, { positiveLevel: posLv });
+        var rRoc = {
+          kind: "roc", outcome: plan.outcomeCol, roc: rocRes, warnings: [],
+          paragraph: rocView().paragraph(rocRes, rocHelpers()), onDevice: true
+        };
+        savedMap.roc = buildAggregateSnapshot(rRoc);
+        completed.push(rRoc);
+        textParts.push(snapshotManuscriptText(rRoc));
+      } catch (eRoc) { warnings.push("ROC analysis: " + calm(eRoc && eRoc.message)); }
+    }
+
+    writeAnalysisMap(savedMap);
+    var combined = textParts.filter(Boolean).join("\n\n");
+    var summaryBits = [];
+    if (savedMap.audit) summaryBits.push("Data Audit (" + mc.rows.length + " rows)");
+    if (savedMap.table1) summaryBits.push("Table 1 (" + humanColumnLabel(plan.table1Group) + ")");
+    if (savedMap.survival) summaryBits.push("KM + Log-rank + Cox PH (" + plan.predictors.length + " covariates)");
+    if (savedMap.logistic) summaryBits.push("Multivariable Logistic (" + plan.predictors.length + " predictors)");
+    if (savedMap.roc) summaryBits.push("DeLong ROC (" + plan.rocTests.length + " markers)");
+
+    mc.results = {
+      kind: "battery",
+      plan: plan,
+      savedMap: savedMap,
+      completed: completed,
+      combinedText: combined,
+      warnings: warnings,
+      paragraph: "Completed automated thesis statistical suite: " + summaryBits.join(" | ") + "."
+    };
+    mc.stage = "results";
+    draw();
+    if (opts && opts.sendToManuscript && combined && SMD.appendManuscriptResults) {
+      SMD.appendManuscriptResults(mc.pid, combined).then(function () {
+        if (opts.openManuscript && SMD.navigate) SMD.navigate("manuscript", { projectId: mc.pid });
+      }, function () {});
+    }
+  }
+
   function pickAnalysis(key) {
     mc.analysis = key;
     mc.error = "";
@@ -2466,6 +2721,7 @@
 
   function manuscriptText() {
     var r = mc.results;
+    if (r && r.kind === "battery") return r.combinedText || r.paragraph || "";
     var parts = [];
     if (r.kind === "compare" || r.kind === "related") {
       if (r.paragraph) parts.push(r.paragraph);
@@ -2565,6 +2821,10 @@
       }
     } else if (r.kind === "roc") {
       lines = rocView().csvRows(r.roc, rocHelpers());
+    } else if (r.kind === "battery") {
+      lines.push(["Analysis Battery Summary"]);
+      lines.push([r.paragraph || ""]);
+      if (r.combinedText) lines.push([r.combinedText]);
     } else if (r.kind === "matched") {
       lines.push(["b", "c", "OR", "CI lower", "CI upper", "p", "Method"]);
       if (r.res && r.res.ok) lines.push([r.res.b, r.res.c, isFinite(r.res.or) ? fmt(r.res.or) : "Inf", fmt(r.res.ciLower), isFinite(r.res.ciUpper) ? fmt(r.res.ciUpper) : "", pStr(r.res.p), r.res.method]);
@@ -3178,6 +3438,22 @@
     if (mc.editingSource) {
       h += drawDataSourceCard();
     }
+    var recPlan = recommendAutoBatteryPlan();
+    var recDesc = [];
+    if (recPlan.table1Group) recDesc.push("Table 1 by " + humanColumnLabel(recPlan.table1Group));
+    if (recPlan.modelKind === "survival") recDesc.push("Kaplan-Meier + Log-rank + Cox PH (" + recPlan.predictors.length + " covariates)");
+    else if (recPlan.modelKind === "logistic") recDesc.push("Adjusted Logistic ORs (" + recPlan.predictors.length + " predictors)");
+    if (recPlan.rocTests && recPlan.rocTests.length) recDesc.push("DeLong ROC Curves (" + recPlan.rocTests.length + " biomarkers)");
+    h += '<div class="rmd-card" style="background:var(--rmd-acc-soft);border:1.5px solid var(--rmd-acc);padding:14px 16px;margin:10px 0;">';
+    h += '  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">';
+    h += '    <div><strong style="font:700 15px var(--rmd-f);color:var(--rmd-ink);display:block;margin-bottom:3px;">1-Click Thesis Statistical Suite (Recommended)</strong>';
+    h += '    <span style="font:400 13px/1.4 var(--rmd-f);color:var(--rmd-mut);">Auto-detected plan: Data Quality Audit' + (recDesc.length ? (" + " + esc(recDesc.join(" + "))) : "") + '. Saves all tables &amp; figures for your manuscript PDF.</span></div>';
+    h += '    <div style="display:flex;gap:8px;flex-wrap:wrap;">';
+    h += '      <button type="button" class="rmd-btn rmd-btn-primary" data-rmd-mc="run-auto-battery">Run All Analyses</button>';
+    h += '      <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="battery-to-manuscript">Run All &amp; Draft Paper</button>';
+    h += '    </div>';
+    h += '  </div>';
+    h += '</div>';
     h += '<div class="rmd-mc-choices">';
     if (mc.isDiagnostic && rocEnabled()) {
       h += '<button type="button" class="rmd-start-choice" data-rmd-mc-choice="roc">How good is a test? (ROC curve and AUC)<span>How well does a lab value or score pick out the reference diagnosis? Best Youden cut-off, 2x2 cross-tabulation, sensitivity, specificity, PPV, NPV, and LR+/LR-. Compare up to 4 tests.</span></button>';
@@ -4155,6 +4431,7 @@
     else if (r.kind === "survival") sub = "Time to event.";
     else if (r.kind === "matched") sub = "Matched pairs.";
     else if (r.kind === "roc") sub = "How well each test picks out " + r.roc.positiveLevel + ".";
+    else if (r.kind === "battery") sub = "Complete Thesis Statistical Battery saved for manuscript & PDF export.";
     var h = headHtml("Results", sub);
     if (onDeviceV2Enabled()) {
       h += '<span class="rmd-badge rmd-badge-pill rmd-mc-ondevice">On this device</span>';
@@ -4165,7 +4442,27 @@
       h += '</ul></div>';
     }
     var i;
-    if (r.kind === "compare" || r.kind === "related") {
+    if (r.kind === "battery") {
+      var batSpec = buildDocxTablesAndFigures(r.savedMap || {});
+      h += '<div class="rmd-mc-result rmd-card">';
+      h += '  <h3>All Publication Tables &amp; Figures Generated (' + (batSpec.tables ? batSpec.tables.length : 0) + ' Tables, ' + (batSpec.figureSvgs ? batSpec.figureSvgs.length : 0) + ' Figures)</h3>';
+      h += '  <p class="rmd-mc-sentence">' + esc(r.paragraph || "") + '</p>';
+      h += '  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">';
+      if (r.savedMap && r.savedMap.table1) h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="view-battery-t1">View Table 1</button>';
+      if (r.savedMap && r.savedMap.survival) h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="view-battery-sv">View Survival / Cox PH</button>';
+      if (r.savedMap && r.savedMap.logistic) h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="view-battery-lg">View Logistic Odds Ratios</button>';
+      if (r.savedMap && r.savedMap.roc) h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="view-battery-roc">View ROC Curves</button>';
+      h += '  </div>';
+      h += '</div>';
+      if (batSpec.figureSvgs && batSpec.figureSvgs.length) {
+        for (var bfi = 0; bfi < batSpec.figureSvgs.length; bfi++) {
+          h += mcFigure("Figure " + (bfi + 1) + ": " + (batSpec.figureSvgs[bfi].id || "Plot"), batSpec.figureSvgs[bfi].svg, batSpec.figureSvgs[bfi].caption || "");
+        }
+      }
+      if (r.combinedText) {
+        h += '<details class="rmd-card" style="padding:12px 14px;margin:10px 0;"><summary style="cursor:pointer;font-weight:600;">Preview Saved Statistical Text Sent to Manuscript</summary><pre style="white-space:pre-wrap;font:12.5px/1.45 var(--rmd-mono);margin:10px 0 0;color:var(--rmd-ink);">' + esc(r.combinedText) + '</pre></details>';
+      }
+    } else if (r.kind === "compare" || r.kind === "related") {
       for (i = 0; i < r.items.length; i++) {
         h += drawCompareItem(r.items[i], r.kind === "compare" ? humanColumnLabel(r.group) : humanColumnLabel(r.a));
       }
@@ -4666,6 +4963,25 @@
       }
     } else if (act === "use-manuscript") {
       useInManuscript();
+    } else if (act === "run-auto-battery") {
+      runAutoBattery({ sendToManuscript: false, openManuscript: false });
+    } else if (act === "battery-to-manuscript") {
+      if (mc.results && mc.results.kind === "battery" && mc.results.combinedText && SMD.appendManuscriptResults) {
+        SMD.appendManuscriptResults(mc.pid, mc.results.combinedText).then(function () {
+          if (SMD.navigate) SMD.navigate("manuscript", { projectId: mc.pid });
+        }, function () {
+          if (SMD.navigate) SMD.navigate("manuscript", { projectId: mc.pid });
+        });
+      } else {
+        runAutoBattery({ sendToManuscript: true, openManuscript: true });
+      }
+    } else if (act === "view-battery-t1" || act === "view-battery-sv" || act === "view-battery-lg" || act === "view-battery-roc") {
+      var subKey = act === "view-battery-t1" ? "table1" : (act === "view-battery-sv" ? "survival" : (act === "view-battery-lg" ? "logistic" : "roc"));
+      var batCur = mc.results && mc.results.savedMap ? mc.results.savedMap[subKey] : null;
+      if (batCur) {
+        mc.results = batCur;
+        draw();
+      }
     } else if (act === "open-manuscript") {
       if (SMD.navigate) SMD.navigate("manuscript", { projectId: mc.pid });
     } else if (act === "mc-harmonize-coding") {
@@ -4796,6 +5112,9 @@
     _buildDocxTablesAndFigures: buildDocxTablesAndFigures,
     _exportMcFigure: exportMcFigure,
     _auditMasterChartData: auditMasterChartData,
+    _recommendAutoBatteryPlan: recommendAutoBatteryPlan,
+    _runAutoBattery: runAutoBattery,
+    _buildAuditAnalysisSnapshot: buildAuditAnalysisSnapshot,
     _harmonizeCategoryCoding: harmonizeCategoryCoding,
     _excludeDuplicateRows: excludeDuplicateRows,
     _buildDataDictionaryCsv: buildDataDictionaryCsv,

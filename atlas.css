@@ -525,6 +525,10 @@ body.atlas-lock { overflow: hidden; }
 }
 .atlas-note-h { margin: 14px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--at-mut); }
 .atlas-note-h:first-of-type { margin-top: 0; }
+.atlas-note-from { margin: 0 0 10px; font-size: 13px; color: var(--at-mut); }
+.atlas-live-h { margin-top: 16px; }
+.atlas-live-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.atlas-note-flag { margin: 14px 0 0; font-size: 12px; line-height: 1.4; color: var(--at-mut); }
 
 /* ---------- side panel (900 px and up) ---------- */
 /* top/bottom come from atlas.js placeSide(): the panel spans exactly the stage, so the tool row

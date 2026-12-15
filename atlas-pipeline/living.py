@@ -32,6 +32,9 @@ voxel n of a slab spans image fractions [n/N, (n+1)/N) exactly.
 Usage (volumes live only in the main checkout's gitignored work dir):
   atlas-pipeline/.venv/bin/python atlas-pipeline/living.py --work /abs/path/to/atlas-pipeline/work [--write]
 Re-run it after build.py rebuilds any of these modules: build.py writes no q.
+
+AFTER THIS: run `python3 levels.py --write`. It re-applies the vertebra/rib levels and the curated
+Z-Anatomy links (za_links.py), which a rebuild of the manifest or the living-CT modules drops.
 """
 import argparse
 import json
