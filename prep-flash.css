@@ -6,7 +6,11 @@
 .pn-root .pk-body { gap: 12px; touch-action: pan-y; }
 
 /* ---- the card ---- */
-.pn-root .pk-card { position: relative; display: grid; min-height: clamp(280px, 52dvh, 480px); border-radius: var(--pn-r-xl); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+/* touch-action:none on the card (the swipe surface itself): left/right grade horizontally and up grades Easy,
+   so both axes belong to the gesture. The body's pan-y alone let Android Chrome claim the up-swipe as a page
+   scroll and pointercancel it, so Easy never graded on Android (2026-12-15). Scrolling still works from
+   anywhere on the body outside the card. */
+.pn-root .pk-card { position: relative; display: grid; min-height: clamp(280px, 52dvh, 480px); border-radius: var(--pn-r-xl); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none;
   transition: transform var(--pn-d-quick) var(--pn-ease), opacity var(--pn-d-quick) var(--pn-ease); }
 .pn-root .pk-card[data-act] { cursor: pointer; }
 .pn-root .pk-card:focus-visible, .pn-root .pk-face:focus-visible { outline: 2px solid var(--pn-pri); outline-offset: 2px; }
@@ -143,4 +147,4 @@ body.dark .pn-root .pk-peek { background: var(--pn-card); }
 .pn-root .pk-body { padding-top: 22px; }
 .pn-root .pk-flip:not(.on) .pn-rfigs { display: none; }
 .pn-root .pk-back .pn-rfigs, .pn-root .pk-bk-w .pn-rfigs { margin-top: 12px; }
-.pn-root .pk-back .pn-rfigs { max-height: 46dvh; overflow-y: auto; }
+.pn-root .pk-back .pn-rfigs { max-height: 46dvh; overflow-y: auto; touch-action: pan-y; } /* own scroller inside the touch-action:none card: keep its vertical scroll */

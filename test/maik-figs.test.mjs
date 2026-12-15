@@ -22,15 +22,16 @@ function withWindow(w, fn) {
 }
 const ls = (o) => ({ getItem: (k) => (k in o ? o[k] : null), setItem() {} });
 
-test("flag gating: smd_redraw_figs defaults OFF and search() resolves null when off", async () => {
+test("flag gating: smd_redraw_figs defaults ON; localStorage 0 turns it off and search() resolves null", async () => {
   const F = fresh();
   F.reset();
   let fetched = false;
   const fetch = async () => { fetched = true; return { ok: false, status: 500 }; };
-  const out = await withWindow({ localStorage: ls({}), location: { search: "" } }, () => F.search("acls cardiac arrest", { rag: RAG, fetch }));
+  const out = await withWindow({ localStorage: ls({ smd_redraw_figs: "0" }), location: { search: "" } }, () => F.search("acls cardiac arrest", { rag: RAG, fetch }));
   assert.equal(out, null);
   assert.equal(fetched, false, "must not fetch data when flag is off");
 
+  assert.equal(withWindow({ localStorage: ls({}), location: { search: "" } }, () => F.flagOn()), true, "default ON");
   assert.equal(withWindow({ localStorage: ls({ smd_redraw_figs: "1" }), location: { search: "" } }, () => F.flagOn()), true);
   assert.equal(withWindow({ localStorage: ls({}), location: { search: "?redrawfigs=1" } }, () => F.flagOn()), true);
   assert.equal(withWindow({ localStorage: ls({ smd_redraw_figs: "1" }), location: { search: "?redrawfigs=0" } }, () => F.flagOn()), false);

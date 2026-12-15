@@ -6637,10 +6637,12 @@ body.dark #maikSheet{
   --mk-userbub:linear-gradient(140deg,#0f766e,#0b5a53);--mk-userink:#eafff9;--mk-usersh:0 4px 12px rgba(0,0,0,.35);
   box-shadow:0 -8px 40px rgba(0,0,0,.6)}
 
-.maik-grab{width:38px;height:5px;border-radius:3px;background:var(--mk-bd);margin:9px auto 2px;flex:0 0 auto;cursor:grab}
+.maik-grab{width:38px;height:5px;border-radius:3px;background:var(--mk-bd);margin:9px auto 2px;flex:0 0 auto;cursor:grab;touch-action:none}
 
 /* header (shared) */
-.maik-hd{position:relative;padding:8px 14px 10px;background:linear-gradient(180deg,var(--mk-tsoft),transparent);flex:0 0 auto}
+/* touch-action:none on grab+header: the sheet-dismiss drag starts here (touch handlers, home.js) and the
+   browser must never claim a downward drag from the header as its own scroll on Android (2026-12-15). */
+.maik-hd{position:relative;padding:8px 14px 10px;background:linear-gradient(180deg,var(--mk-tsoft),transparent);flex:0 0 auto;touch-action:none}
 .maik-hd-row{display:flex;align-items:center;gap:11px}
 .maik-logo-wrap{position:relative;display:flex;align-items:center;flex:0 0 auto}
 .maik-logo-glow{position:absolute;left:-8px;right:-8px;top:-4px;bottom:-4px;border-radius:50%;background:radial-gradient(ellipse,var(--mk-glow),transparent 70%)}

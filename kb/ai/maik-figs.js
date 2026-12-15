@@ -6,7 +6,7 @@
  * when the On-phone search pack is ready, else falls back cleanly to BM25 only.
  *
  * Hard Local policy: never makes any cloud AI or search call.
- * Flag smd_redraw_figs (DEFAULT OFF, ?redrawfigs=1 alias): when off, search() resolves null.
+ * Flag smd_redraw_figs (DEFAULT ON for everyone since 2026-12-15; ?redrawfigs=0 or localStorage "0" turns it off): when off, search() resolves null.
  */
 (function (root, factory) {
   var api = factory();
@@ -59,7 +59,7 @@
       var m = srch ? srch.match(/[?&]redrawfigs=([^&]+)/) : null;
       var q = m && m[1];
       if (q != null) return q === "1" || q === "on" || q === "true";
-      return g().localStorage.getItem(FLAG) === "1";
+      return g().localStorage.getItem(FLAG) !== "0";
     } catch (e) { return false; }
   }
 

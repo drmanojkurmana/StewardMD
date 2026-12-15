@@ -56,7 +56,7 @@
       var q = (window.location && window.location.search ? String(window.location.search) : "").match(/[?&]redrawfigs=([^&]+)/);
       if (q && q[1] != null) return q[1] === "1" || q[1] === "on" || q[1] === "true";
       if (window.SMD_FLAGS && typeof SMD_FLAGS.isOn === "function") return !!SMD_FLAGS.isOn("smd_redraw_figs");
-      return !!(window.localStorage && window.localStorage.getItem("smd_redraw_figs") === "1");
+      return !!(window.localStorage && window.localStorage.getItem("smd_redraw_figs") !== "0");
     } catch (e) { return false; }
   }
   function loadRedrawLinks() {
