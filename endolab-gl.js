@@ -684,7 +684,7 @@
   function realOn() {
     try { var q = (G.location.search.match(/[?&]endolabreal=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return G.localStorage.getItem("smd_endolab_real") !== "0"; } catch (e) { return true; }
   }
-  var TEXV = (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "edl3";
+  var TEXV = (G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "edl3-and2";
   var TEXF = ["sq_albedo.jpg", "sq_height.jpg", "ga_albedo.jpg", "ga_height.jpg", "sq_palisade.jpg", "zline_band.jpg", "zline_band_2.jpg", "zline_band_3.jpg"];
   var NZB = 3;                  // real Z-line bands (the last NZB tiles); each patient gets one
 
