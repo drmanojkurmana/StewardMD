@@ -512,7 +512,7 @@
     }
     ctx.restore();
   }
-  function drawOverlays(ctx, st, cx, cy, R, now, soft, lens) {
+  function drawOverlays(ctx, st, cx, cy, R, now, soft, lens, real) {
     if (st.washing > 0) {
       var a = Math.min(1, st.washing * 2), t = (now || 0) / 120;
       ctx.save(); ctx.strokeStyle = "rgba(235,245,255," + (0.45 * a) + ")"; ctx.lineCap = "round";
@@ -528,6 +528,7 @@
     if (st.routeId === "ogd" && st.s < 41 && st.s > 18 && !(st.contact > 0.5)) drawSaliva(ctx, st, cx, cy, R);
     if (lens) drawLens(ctx, st, cx, cy, R, lens === "full");
     // Vignette and the round endoscope frame.
+    if (real) return;   // a real video frame carries its own vignette
     var v = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R);
     var vig = G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() && soft ? 0.18 : 0.55;   // a real scope's frame is barely vignetted
     v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0," + vig + ")");
@@ -558,7 +559,7 @@
       if (!real) { drawFoam(ctx, st, cx, cy, R); drawResidue(ctx, st, cx, cy, R); }
       drawFindings(ctx, st, cx, cy, R, now, !!opts.force);
     }
-    drawOverlays(ctx, st, cx, cy, R, now, false, "full");
+    drawOverlays(ctx, st, cx, cy, R, now, false, "full", real);
     if (opts.marks) drawMarks(ctx, st, opts.marks, cx, cy, R);
     ctx.restore();
   }

@@ -63,15 +63,22 @@
   function base(st) {
     return function (ctx, cx, cy, R) {
       if (!active(st)) return false;
-      var segs = M.ROUTES.colon.segments, u = idxAt(data, segs, st.s), i = Math.floor(u), f = u - i;
+      var segs = M.ROUTES.colon.segments, u = idxAt(data, segs, st.s), n = data.frames.length;
+      // Step only between clear frames (no stool, jet, blur or red-out); the rest of the video is passed over.
+      var i = Math.floor(u), j = Math.min(i + 1, n - 1);
+      while (i > 0 && data.frames[i].clear === false) i--;
+      while (j < n - 1 && data.frames[j].clear === false) j++;
+      var f = j > i ? Math.max(0, Math.min(1, (u - i) / (j - i))) : 0;
       keep(i);
-      var a = img(i), b = img(Math.min(i + 1, data.frames.length - 1));
+      var a = img(i), b = j > i ? img(j) : null;
       if (!a && !b) return false;
-      var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, tq = M.twist(st), S0 = R * 3;
+      var c = M.ringCentre(st, 6), px = cx + c.x * R * 0.8, py = cy + c.y * R * 0.8, tq = M.twist(st), S0 = R * 2.2;
       ctx.fillStyle = "#1a0806"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
       // Frame i+1 is nearer the anus: the scope is between them. Going in grows both and fades i+1 out.
-      if (b) drawFrame(ctx, b, data.frames[i + 1], px, py, tq, S0 * (1.12 + 0.15 * (1 - f)), cx, cy, R);
-      if (a) { ctx.globalAlpha = b ? 1 - f : 1; drawFrame(ctx, a, data.frames[i], px, py, tq, S0 * (1.12 - 0.15 * f), cx, cy, R); ctx.globalAlpha = 1; }
+      if (b) drawFrame(ctx, b, data.frames[j], px, py, tq, S0 * (1.1 + 0.12 * (1 - f)), cx, cy, R);
+      // A short dissolve in the middle of each step: a real video never shows two frames for long.
+      var w = Math.max(0, Math.min(1, (f - 0.35) / 0.3)); w = w * w * (3 - 2 * w);
+      if (a) { ctx.globalAlpha = b ? 1 - w : 1; drawFrame(ctx, a, data.frames[i], px, py, tq, S0 * (1.1 - 0.12 * f), cx, cy, R); ctx.globalAlpha = 1; }
       return true;
     };
   }
