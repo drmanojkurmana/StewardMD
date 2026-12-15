@@ -259,7 +259,7 @@
   /* ================================= browser ================================= */
   var D = G.document, ROOT_ID = "ob2Root", FLAG = "smd_onboard_v2";
   var _animStep = null;
-  var S = null, _decision = null, _arm = "none", _doneHere = false, _resolve = null, _root = null, _t0 = 0;
+  var S = null, _decision = null, _arm = "none", _doneHere = false, _resolve = null, _root = null, _t0 = 0, _wh = null;
 
   function flag() {
     try {
@@ -425,6 +425,28 @@
       track("ob2_story_done", {});
       playCase();
     }, after);
+  }
+
+  /* ------------------------------- welcome (before sign-in) ------------------------------- */
+  /* Owner, 2026-12-16: a full-screen, interactive welcome ahead of "Who are you?" (welcome-hero.js, flag
+     smd_welcome_hero, default ON). The arrow goes on to the step the flow started at before it existed; Skip
+     sits where the "Sign in" pill was and does the same thing (straight to the disclaimer and sign-in). */
+  function welcomeOn() { return !!(G.SMD_WELCOME && G.SMD_WELCOME.enabled && G.SMD_WELCOME.enabled()); }
+  function firstPreStep() { return personaOn() ? 10 : storyReady() ? 0 : 1; }
+  function whOff() {
+    if (_wh) { try { _wh.destroy(); } catch (e) {} _wh = null; }
+    D.documentElement.classList.remove("smd-wh-on");
+  }
+  function step9() {
+    if (_wh) return;
+    _root.innerHTML = "";
+    D.documentElement.classList.add("smd-wh-on");
+    _wh = G.SMD_WELCOME.mount(_root, {
+      dots: 3, active: 0, hap: hap,
+      onNext: function () { if (!S || S.finished) return; track("ob2_welcome_next", {}); S.step = firstPreStep(); render(); },
+      onSkip: function () { track("ob2_welcome_skip", {}); finishPre("signin"); }
+    });
+    if (!S.viewed9) { S.viewed9 = 1; track("ob2_welcome_view", {}); }
   }
 
   /* ------------------------------- persona: who, toolkit, Pro ------------------------------- */
@@ -955,6 +977,8 @@
   function render() {
     if (!_root) return;
     var n = S.step;
+    if (n !== 9) whOff();
+    if (n === 9) { return step9(); }
     if (n === 0) { return step0(); }
     if (n === 10) { step10(); if (!S.viewed10) { S.viewed10 = 1; track("ob2_who_view", {}); } }
     else if (n === 11) { step11(); }
@@ -1119,7 +1143,7 @@
     css(); preCss();
     D.documentElement.classList.add("smd-ob2pre");
     var pa = preAnswers() || {};
-    S = { v: 1, pre: true, step: personaOn() ? 10 : storyReady() ? 0 : 1, role: pa.role || null, job: pa.job || null, pain: pa.pain || null, speciality: pa.speciality || null,
+    S = { v: 1, pre: true, step: welcomeOn() ? 9 : firstPreStep(), role: pa.role || null, job: pa.job || null, pain: pa.pain || null, speciality: pa.speciality || null,
       practice: [], state: null, exam: null, examMonth: "undecided", push: null, startedAt: Date.now(), finished: false, storyRunning: false };
     _t0 = Date.now(); _animStep = null;
     _root = D.createElement("div"); _root.id = ROOT_ID; _root.setAttribute("role", "dialog"); _root.setAttribute("aria-modal", "true"); _root.setAttribute("aria-label", "Welcome to StewardMD");
@@ -1145,6 +1169,7 @@
     try { G.sessionStorage.setItem(PRE_DONE, "1"); } catch (e) {}
     try { if (how === "signin") G.localStorage.setItem(RETURNING, "1"); else G.localStorage.removeItem(RETURNING); } catch (e) {}
     if (_root) { try { if (G.SMD_FLOW) G.SMD_FLOW.releaseEl(_root); } catch (e) {} try { _root.remove(); } catch (e) {} _root = null; }
+    whOff();   // after the dust copy of the screen is taken, so the welcome itself crumbles away
     if (_bar) { try { _bar.remove(); } catch (e) {} _bar = null; }
     D.documentElement.classList.remove("smd-ob2pre"); D.body.style.overflow = "";
     S = null;

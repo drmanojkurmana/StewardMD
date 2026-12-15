@@ -13042,3 +13042,11 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
 - view-transitions.js keeps tap order: a second tap while one is held replays the held one first (rapid module
   switching used to open the wrong module).
 - The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.
+
+## 2026-12-15 - Welcome screen (owner: "build it", spec "Adapt this as per our app")
+- New full-screen welcome (step 9) sits between the brand logo intro and "Who are you?". The logo intro stays (owner
+  restored it 12-05). Flag `smd_welcome_hero`, default ON, "0" goes back to the old flow.
+- Adapted from his reference (travel app): StewardMD teal instead of blue/pink, a glossy antibiotic capsule with the mark
+  instead of a suitcase (the mark is two capsule halves; the app began as antibiotic stewardship), ring text is the intro's
+  own tagline, no new claims.
+- Skip replaces the Sign in pill on this one screen and does the same thing. Built with CSS keyframes, no new library.
