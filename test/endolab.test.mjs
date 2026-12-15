@@ -449,15 +449,10 @@ test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for 
   assert.ok(!/drawBleed/.test(ov) && /function drawUlcer[\s\S]*?drawBleed/.test(r), 'jet in 3D, flat jet only in the 2D fallback');
 });
 
-test('throat: the glottis is a V between vocal cords that part with breathing; less glare on the pharynx', () => {
+test('throat: no painted glottis decal (it read as a cartoon on the phone); less glare on the pharynx', () => {
   const st = M.newState('ogd-photo', 2); st.s = 10.2; centreTip(st);
-  const g = GL.buildScene(st, 0).decals.filter((d) => d.kind === 4 && d.cls === 1);
-  assert.equal(g.length, 1, 'the glottis is drawn in the hypopharynx');
-  const fs = GL.FS, gl = fs.slice(fs.indexOf('float op='), fs.indexOf('dry=max(dry,inn+cord)') + 30);
-  assert.ok(/float op=0\.62\+0\.38\*sin\(6\.2831853\*uTime\/4\.5\)/.test(gl), 'the cords part on the 4.5 s breath, as the wall breathes');
-  assert.ok(/breath\(t\) \{ return Math\.sin\(TAU \* t \/ 4\.5\)/.test(read('endolab-gl.js')), 'same breath period as the wall');
-  assert.ok(/wo=0\.72\*tg/.test(gl) && /cord=/.test(gl) && /ary=/.test(gl) && /fwidth\(u\)/.test(gl), 'fixed outer V, moving cord edges, arytenoids, anti-aliased edges');
-  assert.ok(/dry=max\(dry,inn\+cord\)/.test(gl) && /\(1\.0-dry\)\*\(1\.0-0\.9\*step\(s,15\.8\)\)/.test(fs), 'no wet glints in the glottis, fewer on the pharynx');
+  assert.equal(GL.buildScene(st, 0).decals.filter((d) => d.kind === 4 && d.cls === 1).length, 0, 'no glottis decal');
+  assert.ok(/\(1\.0-dry\)\*\(1\.0-0\.9\*step\(s,15\.8\)\)/.test(GL.FS), 'fewer wet glints on the pharynx');
 });
 
 test('retroflexion, pylorus, duodenum: the shaft enters the cardia from the near edge, no seam, villi and folds', () => {
@@ -502,8 +497,10 @@ test('colon real look: fine vessel tree, deeper haustra kept off the near rings,
 
 test('stomach real look: tortuous rugae with shaded valleys, full tile detail, blob highlights, froth on the body', () => {
   const st = M.newState('ogd-photo', 4); st.s = 44; st.air = 0.55;
-  let lo = 9, val = 0; for (let s = 46; s < 50; s += 0.1) for (let j = 0; j < 64; j++) { const w = GL.wallAt(st, s, j / 64 * Math.PI * 2, 0); lo = Math.min(lo, w.m); val = Math.max(val, w.valley); }
-  assert.ok(lo < 0.75 && val > 0.5, 'rugae stand out and record their valleys ' + lo + ' ' + val);
+  // The body is a cavity (it opens out past the cardia) carrying rugae: within one ring the wall rises and falls.
+  let ratio = 9, val = 0, open = 0;
+  for (let s = 46; s < 50; s += 0.1) { let lo = 9, hi = 0; for (let j = 0; j < 64; j++) { const w = GL.wallAt(st, s, j / 64 * Math.PI * 2, 0); lo = Math.min(lo, w.m); hi = Math.max(hi, w.m); val = Math.max(val, w.valley); } ratio = Math.min(ratio, lo / hi); open = Math.max(open, hi); }
+  assert.ok(open > 1.3 && ratio < 0.75 && val > 0.5, 'a cavity with rugae and recorded valleys ' + open + ' ' + ratio + ' ' + val);
   const B = GL.buildScene(st, 0).buf; let vy = 0; for (let k = 0; k < B.nv; k++) vy = Math.max(vy, B.v[k * GL.FLOATS + 15]);
   assert.ok(vy > 0.3, 'valley depth reaches the shader (aMat.y) on the upper GI route');
   const fs = GL.FS;
