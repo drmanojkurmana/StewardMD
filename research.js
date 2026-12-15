@@ -4047,7 +4047,11 @@
               version: stCreated.version || 1,
               verified: true
             }).then(function (r2) {
-              copied.push((r2 && r2.study) || Object.assign({}, stCreated, { verified: true }));
+              var cpRow = {}, ck;
+              if (r2 && r2.study) { copied.push(r2.study); return; }
+              for (ck in stCreated) { if (Object.prototype.hasOwnProperty.call(stCreated, ck)) cpRow[ck] = stCreated[ck]; }
+              cpRow.verified = true;
+              copied.push(cpRow);
             }, function () {
               copied.push(stCreated);
             });

@@ -246,6 +246,16 @@
         if (!s || !s.id || seen[s.id]) continue;
         seen[s.id] = true;
         var meta = EXTRA_SECTION_META[s.id];
+        if (!meta) {
+          for (var jc = 0; jc < IMRAD_SECTIONS.length; jc++) {
+            if (IMRAD_SECTIONS[jc].id === s.id) {
+              meta = (isPrimary && PRIMARY_IMRAD_HINTS[s.id])
+                ? { id: s.id, label: IMRAD_SECTIONS[jc].label, hint: PRIMARY_IMRAD_HINTS[s.id] }
+                : IMRAD_SECTIONS[jc];
+              break;
+            }
+          }
+        }
         items.push({
           id: s.id,
           level: s.level || 1,
@@ -853,9 +863,7 @@
       } else if (st.poStatus === "cancelled" || st.poStatus === "paused" || st.poCancelError) {
         stateClass = " rmd-po-status-warn rmd-verify-warn";
       }
-      if (!isJobActive) {
-        inner = '<span class="rmd-po-status-text' + stateClass + '">' + esc(statusText) + '</span>';
-      }
+      inner = '<span class="rmd-po-status-text' + stateClass + '">' + esc(statusText) + '</span>';
       if (st.poActualMt != null && (st.poStatus === "succeeded" || st.poStatus === "failed" || st.poStatus === "cancelled")) {
         inner += ' <span class="rmd-ai-charged" role="status">Charged: ' + esc(poMtText(st.poActualMt)) + ' MaiK Tokens* (*Conditions apply)</span>';
       }
@@ -864,7 +872,7 @@
         var poSec = Math.max(0, Math.floor((Date.now() - st.poStartedAt) / 1000));
         inner += '<div style="margin-top:10px;display:grid;gap:10px;width:100%;">';
         if (typeof SMD.orbHtml === "function") {
-          inner += SMD.orbHtml("Ask MaiK Pro is drafting your manuscript", statusText || "Planning sections, verifying numbers, and cross-checking citations");
+          inner += SMD.orbHtml("Ask MaiK Pro is drafting your manuscript", "Planning sections, verifying numbers, and cross-checking citations");
         }
         inner += '  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">';
         inner += '    <span class="rmd-elapsed-pill" data-rmd-elapsed-start="' + st.poStartedAt + '">Elapsed: ' + poSec + 's</span>';
@@ -3593,9 +3601,17 @@
 
       if (noteLines.length) input.notes = noteLines.join("\n").slice(0, 3500);
 
-      var isSplitWhole = !(input.draftOption && input.draftOption.sectionId) && !(Array.isArray(input.sectionIds) && input.sectionIds.length);
+      function es5Extend(src, extra) {
+        var out = {}, k;
+        if (src) { for (k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) out[k] = src[k]; } }
+        if (extra) { for (k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) out[k] = extra[k]; } }
+        return out;
+      }
+      var hasHeavyResults = !!(input.masterchart || (input.resultsText && String(input.resultsText).length > 1200) ||
+        (input.notes && String(input.notes).length > 2200) || (Array.isArray(input.backgroundRefs) && input.backgroundRefs.length >= 6));
+      var isSplitWhole = hasHeavyResults && !(input.draftOption && input.draftOption.sectionId) && !(Array.isArray(input.sectionIds) && input.sectionIds.length);
       var pass1Payload = isSplitWhole
-        ? Object.assign({}, input, { sectionIds: ["abstract", "methods", "results"] })
+        ? es5Extend(input, { sectionIds: ["abstract", "methods", "results"] })
         : input;
 
       return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
@@ -3615,7 +3631,7 @@
 
         var pass2Promise;
         if (isSplitWhole && !hasIntroAndDisc) {
-          var pass2Input = Object.assign({}, input, {
+          var pass2Input = es5Extend(input, {
             sectionIds: ["introduction", "discussion", "declarations"],
             existingSections: secs1.map(function (s1) {
               return { id: s1.id, heading: s1.heading, text: String(s1.text || "").slice(0, 900) };
