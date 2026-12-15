@@ -7073,17 +7073,20 @@
           else if (skHead.indexOf("result") >= 0 && !resSec) resSec = secList[kpi];
           else if (skHead.indexOf("conclusion") >= 0 && !concSec) concSec = secList[kpi];
         }
+        var splitSent = function (txt) {
+          return String(txt || "").replace(/([.!?])\s+/g, "$1\u0001").split("\u0001");
+        };
         if (absSec && absSec.text) {
           var absPlain = String(absSec.text || "");
           var resM = absPlain.match(/(?:^|\n)\s*Results\s*:\s*([^\n]+)/i);
           var concM = absPlain.match(/(?:^|\n)\s*Conclusions?\s*:\s*([^\n]+)/i);
           var methM = absPlain.match(/(?:^|\n)\s*(?:Methods|Objectives?)\s*:\s*([^\n]+)/i);
-          if (methM && methM[1]) autoKps.push(methM[1].split(/(?<=[.!?])\s+/)[0].trim());
-          if (resM && resM[1]) autoKps.push(resM[1].split(/(?<=[.!?])\s+/).slice(0, 2).join(" ").trim());
-          if (concM && concM[1]) autoKps.push(concM[1].split(/(?<=[.!?])\s+/)[0].trim());
+          if (methM && methM[1]) autoKps.push(splitSent(methM[1])[0].trim());
+          if (resM && resM[1]) autoKps.push(splitSent(resM[1]).slice(0, 2).join(" ").trim());
+          if (concM && concM[1]) autoKps.push(splitSent(concM[1])[0].trim());
         }
         if (autoKps.length < 2 && resSec && resSec.text) {
-          var resSents = String(resSec.text || "").replace(/^###[^\n]+\n/gm, "").replace(/\n\|[^\n]+/g, "").trim().split(/(?<=[.!?])\s+/);
+          var resSents = splitSent(String(resSec.text || "").replace(/^###[^\n]+\n/gm, "").replace(/\n\|[^\n]+/g, "").trim());
           for (var rsi = 0; rsi < resSents.length && autoKps.length < 3; rsi++) {
             var rsn = String(resSents[rsi] || "").trim();
             if (rsn.length >= 30 && rsn.length <= 260) autoKps.push(rsn);
