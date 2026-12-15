@@ -293,3 +293,31 @@ test('3D view: the flag, the 2D fallback and the overlay', () => {
   // The oesophagitis drill shows the breaks: each grade's top sits inside its own streaks.
   for (const g of ['A', 'B', 'C', 'D']) assert.ok(M.esophAt(g) > 37 && M.esophAt(g) < 39.15, 'grade ' + g);
 });
+
+test('real look: flag, real mucosa tiles with credits, camera pass, saliva on the wall', () => {
+  const src = read('endolab-gl.js');
+  const run = (store, search) => {
+    const w = { localStorage: { getItem: (k) => (k in store ? store[k] : null) }, location: { search }, ENDOLAB_MODEL: M };
+    w.window = w; vm.runInNewContext(src, { window: w, Math, JSON, Float32Array, Uint16Array });
+    return w.ENDOLAB_GL.realOn();
+  };
+  assert.equal(run({}, ''), true); assert.equal(run({ smd_endolab_real: '0' }, ''), false);
+  assert.equal(run({}, '?endolabreal=0'), false); assert.equal(run({ smd_endolab_real: '0' }, '?endolabreal=1'), true);
+  // Every tile the view asks for ships, is small, and is credited; build-www copies the folder to the app.
+  for (const f of GL.TEXF) {
+    const b = readFileSync(new URL('../assets/endolab/' + f, import.meta.url));
+    assert.ok(b[0] === 0xff && b[1] === 0xd8, f + ' is a JPEG');
+    assert.ok(b.length < 90 * 1024, f + ' is under 90 KB (' + b.length + ')');
+  }
+  const cr = read('assets/endolab/CREDITS.md');
+  assert.ok(/HyperKvasir/.test(cr) && /CC BY 4\.0/.test(cr) && /osf\.io\/mh9sj/.test(cr), 'credits name the dataset, licence and link');
+  assert.ok(/assets\/endolab/.test(read('scripts/build-www.sh')), 'build-www copies the tiles');
+  // The tiles wrap a whole number of times round the tube (no seam where th wraps).
+  for (const m of GL.FS.match(/th\*\((\d+\.\d+)\/TAU\)/g)) assert.ok(/\((\d+)\.0\//.test(m), 'whole repeats: ' + m);
+  assert.ok(/uReal/.test(GL.FS) && /uniform sampler2D uS/.test(GL.PFS), 'real shading and the camera pass are in');
+  // Saliva is placed with project(), so it sits on the wall and moves with the view.
+  const r = read('endolab-render.js');
+  assert.ok(/function drawSaliva[\s\S]*?M\.project\(st, cl\.at/.test(r), 'saliva is fixed to the wall');
+  const f = fakeCtx(); const st = M.newState('ogd-photo', 2); st.s = 25; st.tipX = 0.3;
+  R.drawOverlay(f.ctx, st, { now: 100 }); assert.equal(f.bad(), 0);
+});

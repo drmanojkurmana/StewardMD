@@ -432,6 +432,29 @@
   }
 
   /* ---------- overlays ---------- */
+  /* Saliva on the oesophageal wall: frothy clusters of small bubbles fixed to the wall (so they come towards you as
+     you advance), mostly on the dependent side. Each bubble is clear with a thin bright rim, a sharp glint towards the
+     light and a faint shadow on the far side. */
+  var SALIVA = [{ at: 22.5, clock: 6.5, n: 14 }, { at: 26, clock: 8, n: 9 }, { at: 29.5, clock: 5.5, n: 18 }, { at: 33, clock: 7, n: 11 }, { at: 36.5, clock: 4.5, n: 8 }];
+  function drawSaliva(ctx, st, cx, cy, R) {
+    for (var c = 0; c < SALIVA.length; c++) {
+      var cl = SALIVA[c], z = cl.at - st.s; if (z < 0.4 || z > 9) continue;
+      var p = M.project(st, cl.at, cl.clock, 0.97); if (!p || !p.onScreen) continue;
+      var q = toPx(p, cx, cy, R), unit = Math.max(1.2, p.r * R * 0.06), fade = Math.max(0, Math.min(1, light(p.z) * 1.4));
+      var cen = M.ringCentre(st, p.z), ang = Math.atan2(p.y - cen.y, p.x - cen.x);
+      ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(ang + Math.PI / 2); ctx.globalAlpha = fade;
+      for (var i = 0; i < cl.n; i++) {
+        var hx = (hash(c * 31 + i * 7.3) - 0.5) * unit * 7, hy = (hash(c * 17 + i * 3.9) - 0.5) * unit * 2.6;
+        var br = unit * (0.35 + Math.pow(hash(c * 5 + i * 11.1), 2) * 1.1);
+        ctx.fillStyle = "rgba(255,240,240,0.10)"; ctx.beginPath(); ctx.arc(hx, hy, br, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(255,250,250,0.55)"; ctx.lineWidth = Math.max(0.6, br * 0.14); ctx.stroke();
+        ctx.strokeStyle = "rgba(90,20,25,0.25)"; ctx.lineWidth = Math.max(0.5, br * 0.12);
+        ctx.beginPath(); ctx.arc(hx, hy, br * 1.02, 0.2, 1.6); ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.beginPath(); ctx.arc(hx - br * 0.38, hy - br * 0.4, Math.max(0.6, br * 0.2), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
   function drawOverlays(ctx, st, cx, cy, R, now, soft) {
     if (st.washing > 0) {
       var a = Math.min(1, st.washing * 2), t = (now || 0) / 120;
@@ -445,17 +468,11 @@
       g.addColorStop(0, "rgba(232,96,86," + (0.85 * ca) + ")"); g.addColorStop(1, "rgba(150,30,30," + (0.9 * ca) + ")");
       ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
     }
-    if (st.routeId === "ogd" && st.s < 41 && !st.clean.oesophagus && st.s > 18) {
-      ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 1;
-      for (var b = 0; b < 6; b++) {
-        var bx = cx + (hash(b * 3.1) - 0.5) * R * 1.2, by = cy + (hash(b * 7.7) - 0.2) * R * 0.9, br = R * (0.02 + hash(b) * 0.04);
-        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.stroke();
-        if (soft) { ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.beginPath(); ctx.arc(bx - br * 0.35, by - br * 0.35, Math.max(0.8, br * 0.22), 0, Math.PI * 2); ctx.fill(); }
-      }
-    }
+    if (st.routeId === "ogd" && st.s < 41 && !st.clean.oesophagus && st.s > 18) drawSaliva(ctx, st, cx, cy, R);
     // Vignette and the round endoscope frame.
     var v = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R);
-    v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.55)");
+    var vig = G.ENDOLAB_GL && G.ENDOLAB_GL.realOn && G.ENDOLAB_GL.realOn() && soft ? 0.18 : 0.55;   // a real scope's frame is barely vignetted
+    v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0," + vig + ")");
     ctx.fillStyle = v; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
   }
 
