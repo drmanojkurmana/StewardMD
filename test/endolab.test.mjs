@@ -709,3 +709,155 @@ test('real-video landmarks: landmarks() matches drawFrame transform, drawn marks
   stOff.s = 90; stOff.hand = null; centreTip(stOff);
   assert.ok(MOff.capture(stOff).some((g) => g.id === 'ao'), 'video off uses model path');
 });
+
+test('real lesion decals: every patch exists, is a PNG under 60 KB with alpha, skips drawn path when loaded, colour-matches within 25%', () => {
+  const decalsJson = JSON.parse(read('assets/endolab/decals.json'));
+  assert.equal(decalsJson.polyp.length, 8, '8 polyp decals');
+  assert.equal(decalsJson['la-ab'].length, 6, '6 LA A/B decals');
+  assert.equal(decalsJson['la-cd'].length, 6, '6 LA C/D decals');
+  assert.ok(Array.isArray(decalsJson.ulcer), 'ulcer list present');
+
+  const srcJson = JSON.parse(read('assets/endolab/SOURCES.json')).decals.images;
+  const creditsMd = read('assets/endolab/CREDITS.md');
+  assert.ok(/decal-/.test(creditsMd), 'CREDITS.md documents decals');
+
+  const PNG_SIG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  for (const [group, list] of Object.entries(decalsJson)) {
+    for (const item of list) {
+      const b = readFileSync(new URL('../assets/endolab/' + item.file, import.meta.url));
+      assert.ok(b.length < 60 * 1024, `${group}/${item.file} is under 60 KB (${b.length})`);
+      for (let k = 0; k < 8; k++) assert.equal(b[k], PNG_SIG[k], `${item.file} has PNG signature`);
+      const w = b.readUInt32BE(16), h = b.readUInt32BE(20), ct = b[25];
+      assert.ok(w > 0 && h > 0 && Math.max(w, h) <= 256, `${item.file} dimensions ${w}x${h}`);
+      let off = 8, hasTrnsAlpha = false;
+      while (off + 8 <= b.length) {
+        const len = b.readUInt32BE(off), type = b.subarray(off + 4, off + 8).toString('ascii');
+        if (type === 'tRNS' && len > 0) {
+          for (let j = 0; j < len; j++) if (b[off + 8 + j] < 255) { hasTrnsAlpha = true; break; }
+        }
+        off += 12 + len;
+        if (type === 'IEND') break;
+      }
+      assert.ok(ct === 4 || ct === 6 || (ct === 3 && hasTrnsAlpha), `${item.file} has alpha (ct=${ct}, tRNS=${hasTrnsAlpha})`);
+      assert.ok(srcJson && srcJson[item.file], `${item.file} recorded in SOURCES.json`);
+    }
+  }
+
+  // Isolated VM to test lazy fallback, real decal drawImage path (no drawn polyp), OGD activation, and 25% tint cap.
+  let imgReady = false;
+  const makeEnv = (withCanvasTint) => {
+    const patchPx = new Uint8ClampedArray(16 * 16 * 4);
+    for (let i = 0; i < patchPx.length; i += 4) { patchPx[i] = 200; patchPx[i + 1] = 120; patchPx[i + 2] = 110; patchPx[i + 3] = 255; }
+    let lastPut = null;
+    const makeOffscreen = () => ({
+      width: 0, height: 0,
+      getContext: () => ({
+        drawImage() {},
+        getImageData: (x, y, w, h) => ({ data: patchPx, width: w, height: h }),
+        createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }),
+        putImageData: (imgd) => { lastPut = imgd; }
+      })
+    });
+    const w = {
+      Image: function () {
+        this.complete = imgReady;
+        this.naturalWidth = imgReady ? 256 : 0;
+        this.naturalHeight = imgReady ? 256 : 0;
+      },
+      localStorage: { getItem: () => null },
+      document: withCanvasTint ? { createElement: () => makeOffscreen() } : {}
+    };
+    w.window = w;
+    vm.runInNewContext(read('endolab-model.js'), { window: w, Math, JSON });
+    vm.runInNewContext(read('endolab-render.js'), { window: w, Math, JSON });
+    vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+    return { M: w.ENDOLAB_MODEL, R: w.ENDOLAB_RENDER, V: w.ENDOLAB_VIDEO, lastPut: () => lastPut };
+  };
+
+  const countDraws = (R, st, base, spotRgb) => {
+    let ellipses = 0, rects = 0, fills = 0, strokes = 0;
+    const drawnImgs = [];
+    const f = fakeCtx();
+    if (spotRgb) {
+      f.ctx.getImageData = (x, y, sw, sh) => {
+        const d = new Uint8ClampedArray(sw * sh * 4);
+        for (let i = 0; i < d.length; i += 4) { d[i] = spotRgb[0]; d[i + 1] = spotRgb[1]; d[i + 2] = spotRgb[2]; d[i + 3] = 255; }
+        return { data: d, width: sw, height: sh };
+      };
+    }
+    const proxy = new Proxy(f.ctx, {
+      get(t, k) {
+        if (k === 'ellipse') return (...a) => { ellipses++; return t.ellipse(...a); };
+        if (k === 'fillRect') return (...a) => { rects++; return t.fillRect(...a); };
+        if (k === 'fill') return (...a) => { fills++; return t.fill(...a); };
+        if (k === 'stroke') return (...a) => { strokes++; return t.stroke(...a); };
+        if (k === 'drawImage') return (src, ...a) => { drawnImgs.push(src); return t.drawImage(src, ...a); };
+        return t[k];
+      }
+    });
+    R.draw(proxy, st, { now: 100, base });
+    assert.equal(f.bad(), 0);
+    return { ellipses, rects, fills, strokes, drawnImgs };
+  };
+
+  const env = makeEnv(false);
+  const stPolyp = env.M.newState('colon-polyps', 5);
+  stPolyp.s = 82.0; stPolyp.lens = null; stPolyp.hand = null;
+  const bP = env.M.bendAt(env.M.ROUTES.colon, stPolyp.s + 1.5);
+  stPolyp.tipX = bP.x; stPolyp.tipY = bP.y;
+
+  // Before decals load: with real base, falls back to drawn polyp (no drawImage, uses ellipse/stroke).
+  imgReady = false;
+  env.R.useDecals(null);
+  const beforeLoad = countDraws(env.R, stPolyp, () => true);
+  assert.equal(beforeLoad.drawnImgs.length, 0, 'no decal drawn before decals.json loads');
+  assert.ok(beforeLoad.ellipses > 0, 'falls back to drawn polyp while loading');
+
+  // Once loaded: with real base, every Paris type with a decal uses drawImage and skips drawPolyp.
+  imgReady = true;
+  env.R.useDecals(decalsJson);
+  for (const cls of ['Ip', 'Isp', 'Is', 'IIa', 'IIb', 'IIc']) {
+    stPolyp.findings = [{ id: 'p1', kind: 'polyp', scheme: 'paris', cls, at: 83.4, clock: 4, sizeMm: 10, hidden: false }];
+    const withDecal = countDraws(env.R, stPolyp, () => true);
+    assert.equal(withDecal.drawnImgs.length, 1, `${cls} draws a decal image`);
+    assert.ok(new RegExp('decal-polyp-').test(withDecal.drawnImgs[0].src), `${cls} picked polyp decal`);
+    assert.equal(withDecal.ellipses, 0, `${cls} skips drawn polyp ellipses`);
+    assert.equal(withDecal.strokes, 0, `${cls} skips drawn polyp strokes`);
+    assert.equal(withDecal.rects, 1, `${cls} skips drawn plaque speckles (only canvas clear)`);
+  }
+
+  // Without real base (drawn mode): drawPolyp runs, drawImage does not.
+  stPolyp.findings = [{ id: 'p1', kind: 'polyp', scheme: 'paris', cls: 'Is', at: 83.4, clock: 4, sizeMm: 10, hidden: false }];
+  const drawnMode = countDraws(env.R, stPolyp, null);
+  assert.equal(drawnMode.drawnImgs.length, 0, 'drawn mode does not use decals');
+  assert.ok(drawnMode.ellipses > 0, 'drawn mode uses drawn polyp');
+
+  // OGD oesophagitis: real video stays active for esoph (unlike ulcer), and renders LA decal instead of drawEsoph.
+  env.V.use({ frames: Array.from({ length: 60 }, () => ({ cx: 0.5, cy: 0.5, lumen: true, clear: true })), segments: { oesophagus: [0, 39], zline: [40, 44], stomach: [45, 59] } }, 'ogd');
+  const stLa = env.M.newState('ogd-la', 2);
+  stLa.s = 37; stLa.lens = null; stLa.hand = null;
+  const bLa = env.M.bendAt(env.M.ROUTES.ogd, stLa.s + 1.5);
+  stLa.tipX = bLa.x; stLa.tipY = bLa.y;
+  assert.equal(env.V.active(stLa), true, 'OGD video stays active for esoph findings');
+  const laDraw = countDraws(env.R, stLa, () => true);
+  assert.equal(laDraw.drawnImgs.length, 1, 'esoph draws a decal image');
+  assert.ok(/decal-la-(ab|cd)-/.test(laDraw.drawnImgs[0].src), 'picked LA decal');
+  assert.equal(laDraw.fills, 0, 'esoph skips drawn streak bands');
+  const stUlc = env.M.newState('ogd-bleed', 2); stUlc.s = 37;
+  assert.equal(env.V.active(stUlc), false, 'OGD video stays off for ulcer findings (no decals)');
+
+  // Colour-matching: sampled frame colour shifts the patch towards it by at most 25%.
+  const envTint = makeEnv(true);
+  envTint.R.useDecals(decalsJson);
+  const stT = envTint.M.newState('colon-polyps', 5);
+  stT.s = 82.0; stT.lens = null; stT.hand = null;
+  const bT = envTint.M.bendAt(envTint.M.ROUTES.colon, stT.s + 1.5);
+  stT.tipX = bT.x; stT.tipY = bT.y;
+  stT.findings = [{ id: 'p1', kind: 'polyp', scheme: 'paris', cls: 'Is', at: 83.4, clock: 4, sizeMm: 10, hidden: false }];
+  countDraws(envTint.R, stT, () => true, [40, 20, 20]);
+  const lp = envTint.lastPut();
+  assert.ok(lp, 'tinted image data generated');
+  assert.equal(lp.data[0], 150, 'red channel clamped to -25% (200 * 0.75 = 150)');
+  assert.equal(lp.data[1], 90, 'green channel clamped to -25% (120 * 0.75 = 90)');
+  assert.equal(lp.data[2], 82, 'blue channel clamped to -25% (110 * 0.75 = 82.5 -> 82)');
+});
