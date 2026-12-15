@@ -3,7 +3,7 @@
  * Pure core only (prep-arena-worker/src/core.js), driven with a fake clock. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { matchQueue, queueWakeAt, botFor, botWinsFor, botPlan, newBattle, battleEvent, wakeAt, BOT_MIN_MS, N_ROUNDS } from "../prep-arena-worker/src/core.js";
+import { matchQueue, queueWakeAt, botFor, botWinsFor, botPlan, newBattle, battleEvent, wakeAt, BOT_MIN_MS, N_ROUNDS, ROUND_SECS } from "../prep-arena-worker/src/core.js";
 
 const mk = (i) => ({ id: "q" + i, q: "Question " + i + " about a clinical vignette that is long enough", o: ["A", "B", "C", "D"], a: i % 4 });
 const items = Array.from({ length: N_ROUNDS }, (_, i) => mk(i));
@@ -49,6 +49,9 @@ test("the first practice battle goes to the player, the second to the opponent, 
 });
 
 // Plays a whole battle against the practice opponent. The player answers right after userMs every round.
+// The opponent's pauses take the same share of a round at any length (tuned at 20 s, rounds are 50 s since 2026-12-16),
+// so the player's times below are given as a share of a 20 s round and scaled with SCALE.
+const SCALE = ROUND_SECS / 20;
 function play(userMs, botWins, id = "b1") {
   let t = 1e6;
   const s = newBattle({ id, exam: "neet-pg", players: [{ uidh: "u", name: "You", rating: 1200 }, botFor(id, 1200)], items, now: t, bot: { wins: botWins } });
@@ -68,10 +71,10 @@ function play(userMs, botWins, id = "b1") {
   return { end, s };
 }
 test("a practice battle the player must win: they win when they answer right and fast", () => {
-  for (let i = 0; i < 12; i++) { const r = play(2500, false, "w" + i); assert.equal(r.end.result, "win", "battle w" + i + " " + r.end.score); }
+  for (let i = 0; i < 12; i++) { const r = play(2500 * SCALE, false, "w" + i); assert.equal(r.end.result, "win", "battle w" + i + " " + r.end.score); }
 });
 test("a practice battle the opponent must win: it wins against an ordinary right-answering player", () => {
-  for (let i = 0; i < 12; i++) { const r = play(9000, true, "l" + i); assert.equal(r.end.result, "loss", "battle l" + i + " " + r.end.score); }
+  for (let i = 0; i < 12; i++) { const r = play(9000 * SCALE, true, "l" + i); assert.equal(r.end.result, "loss", "battle l" + i + " " + r.end.score); }
 });
 test("the opponent answers inside every round and the battle always ends", () => {
   for (const wins of [true, false]) for (let i = 0; i < 6; i++) {
