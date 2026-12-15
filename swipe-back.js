@@ -203,7 +203,8 @@
     if (window.OPHTHALMOS && window.OPHTHALMOS.isOpen && window.OPHTHALMOS.isOpen()) { _last = now; return window.OPHTHALMOS.back() !== false; }
     // Tokós opens the CliniX OSCE above itself (CLINIX.openDeep): while CliniX is open, back belongs to CliniX (step 1).
     if (window.TOKOS && window.TOKOS.isOpen && window.TOKOS.isOpen() && !(window.CLINIX && window.CLINIX.isOpen && window.CLINIX.isOpen())) { _last = now; return window.TOKOS.back() !== false; }
-    if (window.PREP && window.PREP.isOpen && window.PREP.isOpen()) { _last = now; return window.PREP.back() !== false; }
+    // PrepNucleus opens a CliniX topic above itself (clinix-bridge.js): while CliniX is on top, back belongs to CliniX (step 1).
+    if (window.PREP && window.PREP.isOpen && window.PREP.isOpen() && !(window.CLINIX && window.CLINIX.isOnTop && window.CLINIX.isOnTop())) { _last = now; return window.PREP.back() !== false; }
     if (window.NARKE && window.NARKE.isOpen && window.NARKE.isOpen() && !(window.CLINIX && window.CLINIX.isOpen && window.CLINIX.isOpen())) { _last = now; return window.NARKE.back() !== false; }
     try { var kxRoot = document.getElementById("kardioxRoot"); var kxOpen = !!(kxRoot && kxRoot.classList && kxRoot.classList.contains("kx-open")); if (window.KARDIA && window.KARDIA.isOpen && window.KARDIA.isOpen() && !kxOpen) { _last = now; return window.KARDIA.back() !== false; } } catch (e) {}
     if (window.FUNDX && window.FUNDX.isOpen && window.FUNDX.isOpen()) { _last = now; return window.FUNDX.back() !== false; }

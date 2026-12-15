@@ -2630,3 +2630,10 @@ one seed per quiz session, so repaints keep the order and a new quiz reshuffles.
   pinned/ordinal/broken, resolve-seam and index load-order source checks); `kardiox-screens`, `prep-app` and
   `sw-activate` suites pass (38 tests). Headless UI harness retried (`test/run-kardiox-progress-ui.mjs`): Chrome does
   not launch in this sandbox (`webSocketDebuggerUrl` undefined), same blocker as phase 2; still not seen on a phone.
+
+## CliniX bridge (2026-12-16, loader `prep272`, flag `smd_clinix_bridge` in clinix-flags.js)
+- Answer feedback / review "Learn more" group gains "<topic> in CliniX" (`cxRowHtml`, act `cxb-topic`) when the module maps to a CliniX topic
+  (`SMD_CX_BRIDGE.forModule`). Home Practise group gains a CliniX row ("CliniX today: <topic>" once a CliniX plan exists, act `cxb-open`).
+- `PREP.goModule(sid, mid)`: used by CliniX when PrepNucleus is already open underneath. Refuses while a run is in progress.
+- Shared streak: `save()` mirrors days to `SMD_STUDY.prepSaved`; `load()` adds a non-enumerable `store.xdays` getter (CliniX days) that
+  specialty-core.js `streak()` now counts. Not saved into smd_prep_v1. See [[CliniX]].

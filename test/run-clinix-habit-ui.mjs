@@ -1,0 +1,167 @@
+/* test/run-clinix-habit-ui.mjs - CliniX daily habit + PrepNucleus bridge, real-browser test (CDP).
+ * Harness copied from test/run-clinix-ui.mjs.
+ *
+ * Drives the ACTUAL app: real index.html, real script load order, real content fetched over HTTP.
+ * The load-bearing assertions are the two gates and the flag-off no-op, because those are the three
+ * things that would do harm if they silently regressed.
+ *
+ * Linux: CHROME=/opt/pw-browsers/chromium-1194/chrome-linux/chrome node test/run-clinix-ui.mjs
+ */
+import { spawn } from "node:child_process";
+import { rmSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+// Node 22's built-in WebSocket, same as test/run-abx-ui.mjs. Do not import "ws": it is not a
+// dependency of this repo and the harness must run with no install step.
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const BASE = (process.env.BASE || "http://localhost:8994/").replace(/\/?$/, "/");
+const PORT = 9391;
+const userDir = (process.env.CLAUDE_JOB_DIR || "/tmp") + "/clinix-habit-ui-chrome";
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
+let serveProc = null;
+async function ensureServer() {
+  try { await fetch(BASE); return; } catch {}
+  const port = (BASE.match(/:(\d+)/) || [, "8994"])[1];
+  serveProc = spawn("node", [join(HERE, "serve.mjs"), join(HERE, ".."), port], { stdio: "ignore" });
+  for (let i = 0; i < 40; i++) { try { await fetch(BASE); return; } catch { await sleep(200); } }
+}
+await ensureServer();
+
+/* A FRESH profile every run. CliniX flags persist to localStorage, and this harness deliberately
+ * toggles one (viva voice mode, smd_clinix_viva_voice) as part of its own assertions - so reusing
+ * the profile carried that ON into the next run and made "voice mode is off by default" fail,
+ * plus the two checks after it, against code that was perfectly fine. A test that fails because
+ * the LAST run of itself passed is worse than no test. */
+try { rmSync(userDir, { recursive: true, force: true }); } catch {}
+
+const chrome = spawn(CHROME, [
+  ...(process.env.CHROME_FLAGS || "").split(" ").filter(Boolean),
+  "--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${userDir}`,
+  "--no-first-run", "--disable-gpu", "--mute-audio", "--no-sandbox"
+], { stdio: "ignore" });
+
+let msgId = 1;
+const pending = new Map();
+let ws, sessionId;
+const call = (m, p) => {
+  const i = msgId++;
+  return new Promise((r) => { pending.set(i, r); ws.send(JSON.stringify({ id: i, method: m, params: p || {}, sessionId })); });
+};
+const ev = async (expr) => {
+  const r = await call("Runtime.evaluate", {
+    expression: `(() => { try { return (${expr}); } catch (e) { return { __err: String(e) }; } })()`,
+    returnByValue: true, awaitPromise: true
+  });
+  return r?.result?.result?.value;
+};
+
+let fails = 0;
+const ok = (cond, msg) => { console.log((cond ? "✅" : "❌") + " " + msg); if (!cond) fails++; };
+
+async function attach(url) {
+  const { result } = await call("Target.createTarget", { url: "about:blank" });
+  const t = await call("Target.attachToTarget", { targetId: result.targetId, flatten: true });
+  sessionId = t.result.sessionId;
+  await call("Page.enable");
+  await call("Runtime.enable");
+  await call("Page.navigate", { url });
+  // Wait for the app shell, then dismiss the gates that sit in front of every screen.
+  for (let i = 0; i < 80; i++) {
+    const ready = await ev("!!(window.SMD_CLINIX_FLAGS && window.CLINIX)");
+    if (ready) break;
+    await sleep(400);
+  }
+  await ev(`["introPoster","splash","accountGate","introOverlay"].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); }); true`);
+  await sleep(300);
+}
+
+
+const until = async (expr, ms = 15000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await ev(expr)) return true; await sleep(150); } return false; };
+const errors = [];
+
+try {
+  let wsUrl = null;
+  for (let i = 0; i < 60; i++) {
+    try { wsUrl = (await (await fetch(`http://localhost:${PORT}/json/version`)).json()).webSocketDebuggerUrl; break; }
+    catch { await sleep(300); }
+  }
+  if (!wsUrl) throw new Error("Chrome did not expose a debugger. Set CHROME to a chromium binary.");
+  ws = new WebSocket(wsUrl);
+  await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+  ws.onmessage = (e) => {
+    const m = JSON.parse(typeof e.data === "string" ? e.data : String(e.data));
+    if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+    if (m.method === "Runtime.exceptionThrown") errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+  };
+  async function openCx() {
+    await ev("window.CLINIX.open()");
+    return until("!!(window.SMD_CLINIX_SCREENS && document.querySelector('#clinixRoot .cx-sys'))", 20000);
+  }
+
+  /* 1. Flags off: no Today card, no bridge rows. */
+  console.log("\n--- habit and bridge flags OFF ---");
+  await attach(BASE + "?clinix=1&clinixhabit=0&clinixbridge=0");
+  await ev("window.SMD_PREP_ONBOARD=false; true");
+  await openCx();
+  ok((await ev("!document.querySelector('#clinixRoot .cxh-today')")) === true, "no Today card with smd_clinix_habit off");
+  ok((await ev("window.SMD_CX_BRIDGE.prepRowHtml({_s:'medicine',_m:'med-copd'}) === ''")) === true, "no PrepNucleus answer row with smd_clinix_bridge off");
+
+  /* 2. The Today card, the plan, the topic's Keep going section. */
+  console.log("\n--- CliniX Today card and study plan ---");
+  await attach(BASE + "?clinix=1");
+  await ev("window.SMD_PREP_ONBOARD=false; true");
+  ok(await openCx(), "CliniX home renders");
+  ok(await until("!!document.querySelector('#clinixRoot .cxh-today')"), "the Today card is on CliniX home");
+  ok((await ev("document.querySelectorAll('#clinixRoot .cxh-item').length >= 2")) === true, "it lists today's items");
+  ok((await ev("document.querySelectorAll('#clinixRoot .cxh-wd').length")) === 7, "seven day dots");
+  ok((await ev("getComputedStyle(document.querySelector('#clinixRoot .cxh-today')).display !== 'none'")) === true, "clinix-habit.css is applied");
+  await ev("document.querySelector('#clinixRoot [data-act=\"cx-h-plan\"]').click()");
+  ok(await until("!!document.querySelector('#clinixRoot [data-act=\"cx-h-save\"]')"), "Make your study plan opens the setup");
+  await ev("document.querySelector('#clinixRoot [data-act=\"cx-h-save\"]').click()");
+  ok(await until("!!(window.SMD_CLINIX_HABIT.store().plan)"), "Save stores the plan");
+  ok(await until("/Topics in order/.test(document.getElementById('clinixRoot').textContent)"), "the plan screen lists the topics in order");
+
+  await attach(BASE + "?clinix=1");
+  await ev("window.SMD_PREP_ONBOARD=false; true");
+  await openCx();
+  await ev("[...document.querySelectorAll('#clinixRoot .cx-sys')].find(b => b.textContent.includes('Respiratory')).click()");
+  await until("!!document.querySelector('#clinixRoot .cx-row--dz')");
+  await ev("document.querySelector('#clinixRoot .cx-row--dz').click()");
+  ok(await until("/Keep going/.test(document.getElementById('clinixRoot').textContent)"), "the COPD screen has Keep going");
+  ok((await ev("!!document.querySelector('#clinixRoot [data-act=\"cx-h-mcq\"]')")) === true, "with Practise MCQs in PrepNucleus");
+  ok((await ev("!!document.querySelector('#clinixRoot [data-act=\"cx-h-learnt\"]')")) === true, "and Mark as learnt");
+  await ev("document.querySelector('#clinixRoot [data-act=\"cx-h-learnt\"]').click()");
+  ok(await until("!!window.SMD_CLINIX_HABIT.store().learnt.copd"), "Mark as learnt records the topic");
+  ok((await ev("SMD_STUDY.count('clinix') >= 0 && SMD_STUDY.streak() >= 0")) === true, "the shared streak is readable");
+
+  /* 3. CliniX -> PrepNucleus -> back to CliniX. */
+  console.log("\n--- bridge: CliniX to PrepNucleus and back ---");
+  await ev("document.querySelector('#clinixRoot [data-act=\"cx-h-mcq\"]').click()");
+  ok(await until("!!document.querySelector('#smdPrep')", 20000), "PrepNucleus opens");
+  ok((await ev("document.getElementById('clinixRoot').classList.contains('cx-away')")) === true, "CliniX steps aside (hidden, not closed)");
+  ok(await until("/COPD/i.test(document.getElementById('smdPrep').textContent)", 20000), "on the COPD module");
+  await ev("window.PREP.close()");
+  ok(await until("!document.getElementById('clinixRoot').classList.contains('cx-away')", 5000), "closing PrepNucleus brings CliniX back");
+  ok((await ev("/Keep going/.test(document.getElementById('clinixRoot').textContent)")) === true, "on the same COPD screen");
+
+  /* 4. PrepNucleus -> a CliniX topic -> one Back returns. */
+  console.log("\n--- bridge: a CliniX topic from PrepNucleus ---");
+  await ev("window.CLINIX.close(); true");
+  await sleep(300);
+  await ev("window.SMD_CX_BRIDGE.openTopic('copd'); true");
+  ok(await until("/Keep going/.test((document.getElementById('clinixRoot')||{}).textContent||'')", 20000), "openTopic lands on the COPD screen");
+  await ev("window.SMD_CLINIX_SCREENS.back(); true");
+  ok(await until("!document.querySelector('#clinixRoot.cx-open')", 5000), "one Back closes CliniX (back to where the student came from)");
+
+  ok(errors.length === 0, "no uncaught errors" + (errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""));
+} catch (e) {
+  console.log("❌ harness error: " + (e && e.stack || e)); fails++;
+} finally {
+  try { chrome.kill(); } catch {}
+  try { serveProc && serveProc.kill(); } catch {}
+  console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
+  process.exit(fails ? 1 : 0);
+}

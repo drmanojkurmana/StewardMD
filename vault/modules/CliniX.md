@@ -385,3 +385,27 @@ station in `skills/obgyn.json` / `systems/obgyn.json` if wanted).
   the official CBME 2024 list in `origin/feat/tokos2-nmc`. CliniX ignores the field; the Tokos mapping file can read it.
 
 - **Iso figure (2026-10-12):** see [[Iso Figures]] for the isometric equipment figure shown here, its flag `smd_iso` and tests.
+
+## Daily habit and the PrepNucleus bridge (2026-12-16, owner: "make CliniX interactive ... able to make a plan and complete ... add a bridge between Prepnucleus and CliniX")
+Flags (clinix-flags.js, both default ON): `smd_clinix_habit` (`?clinixhabit=`), `smd_clinix_bridge` (`?clinixbridge=`). Off = the Today card, plan,
+Keep going section and PrepNucleus rows are gone; nothing else changes.
+- `clinix-habit.js` (lazy, in clinix.js SCRIPTS before clinix-screens.js) + `clinix-habit.css` (injected on first render, scoped to #clinixRoot).
+  Store `smd_clinix_habit_v1` (wiped on sign-out). Today card on CliniX home: Learn (one lesson in the plan topic), Practise
+  (station, case or 3 viva answers), Review (spaced review 1/3/7/14/30 days after learnt), 10 MCQs in PrepNucleus (bridge).
+  Ticks come only from `note(kind, topic)`, called by clinix-screens.js when a lesson / station / case / viva / spotter / ward round finishes.
+  Study plan (screens `hsetup`, `hplan`): goal, optional exam date, minutes a day, systems, reminders. A QUEUE of topics, never fixed dates.
+  A topic is learnt after an assessment in it or "Mark as learnt" (topic screen, Keep going section). Pace line is plain arithmetic.
+- `clinix-bridge.js` (BOOT-loaded, own script tag after the clinix lazy-boot block: the PrepNucleus rows need it without CliniX open).
+  `SMD_CX_BRIDGE.TOPICS`: all 117 CliniX topics -> PrepNucleus `subject|module` (first = main). Test checks it against
+  clinix/manifest.json and prep/taxonomy.json: a renamed topic or module fails CI. `SMD_STUDY` (`smd_study_days_v1`): CliniX days + a mirror of
+  PrepNucleus days -> ONE streak. Reminders: Capacitor LocalNotifications (already in the native build, no store build), ids 2147483200-210,
+  daily at the chosen time naming that day's topic, skipped once the day is done; evening one at 21:00 only with a streak and nothing studied.
+  Permission is asked only when the student turns the reminder on.
+- Hand-off: CliniX -> PrepNucleus hides CliniX (`CLINIX.away(true)`, class cx-away) instead of lifting #smdPrep over z 1250 (prep has body-level
+  overlays at 886-925 that would end up under CliniX). A watcher brings CliniX back when #smdPrep goes. If PrepNucleus is already open
+  underneath, `PREP.goModule` + close CliniX. PrepNucleus -> CliniX: `CLINIX.openTopic(id, {closeOnBack:true})`; one Back closes CliniX.
+  swipe-back.js gives Back to CliniX first when `CLINIX.isOnTop()`.
+- Honest rules (owner 2026-11-27): no fake urgency, no guilt copy, no badges on clinical screens. Celebrations fire once each (SMD_CELEBRATE keys).
+- Tests: test/clinix-bridge.test.mjs, test/clinix-habit.test.mjs; real browser: test/run-clinix-habit-ui.mjs (written 2026-12-16 in a box with
+  no Chrome: not yet run, run it on the Mac).
+- Not done: prep-nudges.js streak nudges still look only at PrepNucleus days; PrepNucleus and CliniX reminders are separate.

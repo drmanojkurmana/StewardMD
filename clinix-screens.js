@@ -48,6 +48,8 @@
   function C() { try { return window.SMD_CLINIX_CONTENT || null; } catch (e) { return null; } }
   function M() { try { return window.SMD_CLINIX_MODEL || null; } catch (e) { return null; } }
   function P() { try { return window.SMD_CLINIX_PROGRESS || null; } catch (e) { return null; } }
+  // The daily habit (clinix-habit.js): Today card, study plan, spaced review. Optional: absent, every call site no-ops.
+  function HB() { try { return window.SMD_CLINIX_HABIT || null; } catch (e) { return null; } }
   function flag(k) { try { return !!(window.SMD_CLINIX_FLAGS && SMD_CLINIX_FLAGS.bool(k)); } catch (e) { return false; } }
   var redrawData = null, redrawPromise = null;
   function redrawFigsOn() {
@@ -331,6 +333,9 @@
     html += '<div class="cx-mode-note">' + (isPg
         ? "Diagnostic dilemmas, POCUS (BLUE, FOCUS), invasive haemodynamics and the trials behind them."
         : "NMC CBME practical syllabus: long and short cases, bedside manoeuvres and viva traps.") + "</div>";
+
+    // Today: the daily plan, streak and ticks (clinix-habit.js). Nothing when the flag is off.
+    if (HB()) html += HB().todayHtml(habitCtx());
 
     // Continue where you left off.
     if (pos && pos.diseaseId) {
@@ -739,6 +744,9 @@
       html += row("cx-viva", "record_voice_over", "Viva on " + d.name, "One question at a time, adapting as you go");
       html += "</div></section>";
     }
+
+    // Keep going: this topic's MCQs in PrepNucleus and Mark as learnt (clinix-habit.js).
+    if (HB()) html += HB().diseaseHtml(d.id, habitCtx());
 
     host.innerHTML = html;
     var rail = host.querySelector(".cx-rail");
@@ -2365,6 +2373,7 @@
     if (r.ddx && r.ddx.shotgun) r.verdict = r.verdict === "good" ? "right-answer-thin-workup" : r.verdict;
     if (r.plan && (r.plan.harmful.length || r.plan.correct === false)) r.verdict = "incomplete";
     state.caseResult = r;
+    habitNote("case");
     if (P()) {
       // Choosing to examine a relevant finding is a real clinical decision, but tapping to reveal
       // it demonstrates neither reading nor interpreting it - no question is asked. Record null
@@ -3914,8 +3923,22 @@
     tutor: renderTutor, case: renderCase, skills: renderSkills, sandbox: renderPhysiologySandbox,
     presentations: renderPresentations, presentation: renderPresentation, script: renderScript,
     abg: renderAbg, spotter: renderSpotter, chief: renderChief, soundlab: renderSoundLab,
-    practice: renderPractice, practicals: renderPracticals
+    practice: renderPractice, practicals: renderPracticals,
+    hplan: function (h) { if (HB()) HB().renderPlan(h, habitCtx()); else h.innerHTML = header("Study plan"); },
+    hsetup: function (h) { if (HB()) HB().renderSetup(h, habitCtx()); else h.innerHTML = header("Study plan"); }
   };
+
+  /* What clinix-habit.js may use from the screens. */
+  function habitCtx() {
+    return {
+      state: state, catalog: state.catalog, ic: ic, esc: esc, header: header, row: row, progressBar: progressBar,
+      go: go, back: back, repaint: repaint, toast: toast, haptic: haptic, celebrate: celebrate, locked: locked, P: P,
+      openDisease: function (id, o) { state.jumpAssess = !!(o && o.assess) && !diseaseLocked(id); openDisease(id); }
+    };
+  }
+  // The topic the student is in right now (a lesson, station, case or viva inside a topic), else null.
+  function topicNow() { return state.stack.indexOf("disease") >= 0 ? state.diseaseId || null : null; }
+  function habitNote(kind, topic) { try { if (HB()) HB().note(kind, topic === undefined ? topicNow() : topic); } catch (e) {} }
 
   function host() { return document.getElementById("clinixScroll"); }
 
@@ -4005,6 +4028,8 @@
     stopAudio();
     stopSpotterTimer();
     if (state.stack.length <= 1) { haptic("light"); closeMod(); return; }
+    // Opened on a topic from PrepNucleus (clinix-bridge.js): one Back from that topic returns to the question.
+    if (state.closeOnBack && state.stack.length === state.closeOnBack) { state.closeOnBack = 0; haptic("light"); closeMod(); return; }
     state.stack.pop();
     show(state.stack[state.stack.length - 1] || "home");
   }
@@ -4157,6 +4182,7 @@
       }));
     } catch (e) {}
     if (!celebrate("Lesson completed", (state.built && state.built.disease && state.built.disease.name) || "CliniX", "clinix-lesson:" + state.diseaseId + ":" + state.skillId)) haptic("success");
+    habitNote("lesson", state.diseaseId);
     back();
   }
 
@@ -4222,6 +4248,7 @@
       r = M().scoreStation(state.station, checked);
     }
     state.stationResult = r;
+    habitNote("station");
     /* One recorded attempt per CHECKLIST ITEM, exactly like Learn and Viva record one per probe.
      *
      * This used to collapse every item for a skill into a single verdict -
@@ -4290,6 +4317,7 @@
     if (!cur || state.vivaState.lastAnswer) return;
     var res = M().markAnswer(cur.q.probe, given);
     state.vivaState.count++;   // answering counts now, whether or not a verdict is in yet
+    if (state.vivaState.count >= 3 && !state.vivaState.habitNoted) { state.vivaState.habitNoted = true; habitNote("viva"); }   // three answers: a viva session for the daily plan
     if (res.needsJudge && flag("smd_clinix_tutor") && window.SMD_CLINIX_TUTOR && SMD_CLINIX_TUTOR.vivaAvailable()) {
       state.vivaState.lastAnswer = { correct: null, given: given, pending: true };
       repaint();
@@ -5004,6 +5032,7 @@
         state.spotterIndex++;
         if (state.spotterIndex >= SPOTTER_QUESTIONS.length) {
           state.spotterDone = true;
+          habitNote("spotter", null);
         } else {
           startSpotterTimer();
         }
@@ -5022,6 +5051,7 @@
         state.chiefIndex++;
         if (state.chiefIndex >= CHIEF_QUESTIONS.length) {
           state.chiefDone = true;
+          habitNote("chief", null);
         }
         haptic("tap"); repaint(); return;
       }
@@ -5038,6 +5068,7 @@
         go("practicals");
         return;
       default: {
+        if (act.indexOf("cx-h-") === 0 && HB() && HB().act(act, t, habitCtx())) return;
         var Prac = PRACTICALS();
         if (Prac && act.indexOf("cx-prac-") === 0) {
           if (Prac.handleAction(act, t, state, {
@@ -5151,6 +5182,7 @@
     if (!scrollHostOf(root)) root.innerHTML = '<div class="cx-scroll" id="clinixScroll"></div>';
     init(root);
     state.stack = ["home"];
+    state.closeOnBack = 0;
     show("home");
     // Catalog loads after the first paint, so the shell appears immediately and then fills in.
     C().loadCatalog().then(function (cat) {
@@ -5160,7 +5192,7 @@
   }
 
   /* Progress is per person and must not survive into the next account on this device. */
-  function wipe() { stopAudio(); try { if (P() && P().deleteAll) P().deleteAll(); } catch (e) {} }
+  function wipe() { stopAudio(); try { if (P() && P().deleteAll) P().deleteAll(); } catch (e) {} try { if (HB()) HB().wipe(); } catch (e) {} }
   var _signoutWired = false;
   function wireSignout() {
     if (_signoutWired || typeof window === "undefined") return;
@@ -5178,6 +5210,8 @@
   var API = {
     mount: mount, go: go, back: back, wipe: wipe,
     openDisease: openDisease,   // deep links (clinix.js openDeep): the Pro lock is enforced inside it
+    // clinix.js openTopic(): a topic from PrepNucleus; closeOnBack makes one Back from it return to PrepNucleus.
+    openTopic: function (id, o) { state.closeOnBack = o && o.closeOnBack ? 2 : 0; openDisease(id); },
     SCREENS: SCREENS,
     _state: function () { return state; },
     _finishStation: finishStation,
