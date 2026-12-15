@@ -15,6 +15,9 @@ humerus, ...) gets a canon entry of kind "live" carrying only body parts, so the
 show it on the whole body without claiming a BodyParts3D mesh.
 
 Usage: .venv/bin/python body_merge.py --base 2293 [--write]
+
+AFTER THIS: run `python3 levels.py --write`. It re-applies the vertebra/rib levels and the curated
+Z-Anatomy links (za_links.py), which a rebuild of the manifest or the living-CT modules drops.
 """
 import argparse
 import copy

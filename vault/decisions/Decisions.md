@@ -13026,3 +13026,19 @@ Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
 - Android uses the same `rust/maik-book` core as iOS through a JNI plugin; the .so files are committed (built on a GitHub runner) so an Android app build needs no Rust, like the iOS xcframework. Only Android builds with the plugin use it; on any Rust open failure Android falls back to the old WebView book. Needs a new Android app build; the JS side ships by OTA and stays inert until then.
 - Statistics: only the Cox fit moved to Rust (`research-stats-rust.js`), as a line-for-line port of the JS Newton loop so results stay identical; the rest of `research-stats.js` stays JS (KM/log-rank measured as fast or faster in JS). Not the `run_json` models of `rust/research-stats` (different convergence rules would change published numbers). Flag `smd_research_stats_rust` default ON, "0" = JS.
 
+
+## 2026-12-15 - RadioAnatome audit fixes (owner: "Fix all six", "Dont hide aythinf", "I want you to make it 10/10")
+- Nothing is hidden. The 7 rejected cadaver modules stay visible; fixes go in the data, and anything only a radiologist
+  can settle stays on the review list (`vault/modules/RadioAnatome.md`).
+- AI-drafted clinical notes now carry one small line, "Drafted with AI. Not yet reviewed by a radiologist." This reverses
+  the 2026-09-28 "no draft badge" choice and the 2026-12-09 "left as is", at the owner's ask. A line, not a badge.
+- Vertebra and rib levels (T1-L5, ribs 1-11) on the whole-body living CT come from that scan's own per-level masks
+  (`atlas-pipeline/levels.py`, run last after any 3D or living-CT pipeline step; `--check` in CI). A pin is kept generic
+  when two levels are within 3 mm.
+- Z-Anatomy links are curated by exact mesh name in `atlas-pipeline/za_links.py` (called from levels.py). A branch is not
+  its parent vessel: SMA, coeliac, renal, lumbar arteries etc. are unlinked (they showed as "Aorta" through a stamped
+  FMA), azygos and brachiocephalic veins left "Superior vena cava". 108 of 132 canon rows now show on the atlas body (was 73).
+- Cadaver modules point to the living CT ("On a living patient's CT" rows on a structure's sheet) instead of being hidden.
+- view-transitions.js keeps tap order: a second tap while one is held replays the held one first (rapid module
+  switching used to open the wrong module).
+- The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.
