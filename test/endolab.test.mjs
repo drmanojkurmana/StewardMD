@@ -359,3 +359,173 @@ test('real photos: every photo the sheet can show ships, is small, credited, and
   assert.ok(/ph-\*\.jpg/.test(read('assets/endolab/CREDITS.md')), 'credits describe the photos');
 });
 
+test('lens: fog on entry clears, a wash leaves a drop that slides off, the wall smears, fast moves blur', () => {
+  const st = M.newState('ogd-photo', 3), run = (sec, input) => { for (let i = 0; i < sec * 20; i++) M.step(st, input || {}, 0.05); };
+  assert.ok(st.lens.fog === 1, 'fogged on entry');
+  run(2); assert.ok(st.lens.fog > 0.2 && st.lens.fog < 0.6, 'fog clearing ' + st.lens.fog);
+  run(2); assert.equal(st.lens.fog, 0, 'fog gone in about 4 s');
+  run(0.5, { wash: true }); assert.ok(st.lens.wet === 1 && !st.lens.drop, 'wet while washing, no drop yet');
+  run(0.05); const d = st.lens.drop; assert.ok(d && Math.abs(d.x) < 1 && d.r > 0.1, 'a drop is left after the wash');
+  const y0 = d.y; run(1.5); assert.ok(st.lens.drop && st.lens.drop.y > y0, 'the drop slides down');
+  run(7); assert.ok(!st.lens.drop && st.lens.wet === 0, 'drop and film gone within about 9 s');
+  st.contact = 1; M.lensStep(st, false, 1); assert.ok(st.lens.smear > 0.8, 'the wall smears the lens');
+  st.contact = 0; M.lensStep(st, true, 1); assert.ok(st.lens.smear < 0.2, 'a wash clears the smear');
+  // Stills for the drill are clean photos.
+  assert.equal(R.drillState(M.drillQuestion(5, 'paris')).lens, null);
+  // Motion blur: none when still or after a pause, along the move when fast, capped.
+  const a = GL.viewPose(st), same = GL.motionBlur(a, a, 1 / 60);
+  assert.ok(same.every((v) => v === 0), "no blur when still");
+  const st2 = Object.assign({}, st, { tipX: st.tipX + 0.05 }), mb = GL.motionBlur(a, GL.viewPose(st2), 1 / 60);
+  assert.ok(Math.abs(mb[0]) > 0.005 && Math.abs(mb[1]) < 1e-9, 'a sideways move blurs sideways ' + mb);
+  assert.ok(Math.hypot(mb[0], mb[1]) <= 0.05 + 1e-9, 'capped');
+  assert.ok(GL.motionBlur(a, GL.viewPose(st2), 0.5).every((v) => v === 0), 'a pause is not a move');
+  assert.ok(/uniform vec4 uLens, uDrop, uMb/.test(GL.PFS), 'the camera pass takes the lens and the motion');
+  // Without the camera pass the 2D layer draws the lens; the full 2D view refracts the drop.
+  st.lens = { fog: 0.5, wet: 0.5, smear: 0.5, smearSeed: 2, drop: { x: 0.2, y: 0.1, r: 0.15, a: 1 } };
+  const f = fakeCtx(); R.drawOverlay(f.ctx, st, { now: 10, lens: true }); assert.equal(f.bad(), 0);
+  const f2 = fakeCtx(); R.draw(f2.ctx, st, { now: 10 }); assert.equal(f2.bad(), 0);
+  assert.ok(/lens: !st\.gl\.postOk\(\)/.test(read('endolab.js')), 'the 2D lens is used only when the pass did not draw');
+});
+
+test('saliva: foam on the upper oesophagus wall that suction clears, bubbles that drift and pop', () => {
+  const st = M.newState('ogd-photo', 5);
+  assert.equal(st.froth.length, M.FOAM.length); assert.equal(st.bubbles.length, M.SALIVA.length);
+  for (const f of M.FOAM.filter((x) => x.at < 30)) assert.ok(f.at > 19 && f.at < 25, 'foam sits just below the upper sphincter');
+  assert.ok(M.FOAM.some((x) => x.at > 41 && x.at < 55), 'and froth lies on the gastric body');
+  // Suction clears the patches just ahead of the tip, not those far down; a wash only thins them.
+  st.s = 19.2; const far = st.froth[3];
+  for (let i = 0; i < 80; i++) M.step(st, { suction: true }, 0.05);
+  assert.ok(st.froth[0] < 0.1 && st.froth[1] < 0.5, 'near foam sucked away ' + st.froth);
+  assert.ok(st.froth[3] > far * 0.5, 'far foam stays ' + st.froth[3]);
+  const st2 = M.newState('ogd-photo', 5); st2.s = 19.2;
+  for (let i = 0; i < 40; i++) M.step(st2, { wash: true }, 0.05);
+  assert.ok(st2.froth[0] > 0.5 && st2.froth[0] < 1, 'wash thins foam a little ' + st2.froth[0]);
+  // The 3D view gets the patches in reach with what is left of each; the shader shades them on the wall.
+  const sc = GL.buildScene(st2, 0);
+  assert.ok(sc.foam.length >= 2 && sc.foam.every((f) => f.a > 0 && f.hl > 0), 'foam patches go to the 3D view');
+  assert.equal(GL.buildScene(st, 0).foam.filter((f) => f.s === M.FOAM[0].at).length, 0, 'a cleared patch is not drawn');
+  assert.ok(/uniform vec4 uFoamA\[4\]; uniform vec4 uFoamB/.test(GL.FS), 'foam is part of the lit wall');
+  assert.equal(GL.buildScene(M.newState('colon-screen', 1), 0).foam.length, 0, 'no saliva foam in the colon');
+  // Bubbles: suction near a cluster pops them; time alone pops them too; the drill still has none.
+  const st3 = M.newState('ogd-photo', 5); st3.s = 21;
+  for (let i = 0; i < 60; i++) M.step(st3, { suction: true }, 0.05);
+  assert.ok(st3.bubbles[0] < 0.2 && st3.bubbles[4] === 1, 'suction pops the near cluster only');
+  const r = read('endolab-render.js');
+  assert.ok(/var tp = 60 \+ hash/.test(r) && /Math\.sin\(t \* 0\.021/.test(r), 'bubbles have their own pop time and drift');
+  const ds = R.drillState(M.drillQuestion(3, 'la')); assert.ok(ds.froth === null && ds.bubbles === null, 'drill stills are clean');
+  for (const t of [0, 200, 900]) { const f = fakeCtx(); const s4 = M.newState('ogd-photo', 2); s4.s = 20; s4.t = t; R.draw(f.ctx, s4, { now: 1 }); R.drawOverlay(f.ctx, s4, { now: 1 }); assert.equal(f.bad(), 0); }
+});
+
+test('hand: the idle view is never still but moves like a quiet real hand; the tip lags the wheels; taps stay true', () => {
+  const st = M.newState('ogd-photo', 9); st.s = 28; centreTip(st);
+  const dt = 1 / 30, pans = [], rolls = []; let prev = null;
+  for (let i = 0; i < 30 * 40; i++) {
+    M.step(st, {}, dt);
+    const c = M.ringCentre(st, 3), r = M.twist(st);
+    if (prev) { pans.push(Math.hypot(c.x - prev.x, c.y - prev.y) / dt / 2); rolls.push(Math.abs(r - prev.r) / dt * 57.3); }
+    prev = { x: c.x, y: c.y, r };
+  }
+  const med = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
+  // REAL-Colon 001-011, quietest third of frames: pan 0.004 to 0.07 frame widths/s, roll about 0.1 to 0.5 deg/s.
+  assert.ok(med(pans) > 0.01 && med(pans) < 0.05, 'idle pan ' + med(pans));
+  assert.ok(Math.max(...pans) < 0.09, 'idle never jumps');
+  assert.ok(med(rolls) > 0.03 && med(rolls) < 0.5, 'idle roll ' + med(rolls));
+  assert.ok(pans.filter((x) => x < 1e-4).length === 0, 'never perfectly still');
+  // Lag: a sudden turn of the wheels moves the view about two thirds of the way in 0.15 s and fully by 0.6 s.
+  const o0 = M.lumenOffset(st, 1.5).x; M.setTip(st, st.tipX + 0.3, st.tipY);
+  M.step(st, {}, 0.15); const o1 = M.lumenOffset(st, 1.5).x;
+  for (let i = 0; i < 9; i++) M.step(st, {}, 0.05); const o2 = M.lumenOffset(st, 1.5).x;
+  assert.ok(o0 - o1 > 0.14 && o0 - o1 < 0.26, 'lag at 0.15 s ' + (o0 - o1));
+  assert.ok(Math.abs(o0 - o2 - 0.3) < 0.05, 'caught up ' + (o0 - o2));
+  // Whatever the hand does, the tap test, the 2D drawing and the 3D wall use the same pose.
+  const f = { id: 'x', kind: 'polyp', at: st.s + 3, clock: 4 }, p = M.project(st, f.at, f.clock, 1);
+  const w = GL.wallScreen(st, f.at, M.clockRad(f.clock), 0, 0);
+  assert.ok(Math.abs(w.x - (w.cx + (p.x - w.cx) * w.m)) < 0.06 && Math.abs(p.x - M.ringCentre(st, 3).x - Math.sin(M.clockRad(4) + M.twist(st)) * p.r) < 1e-9, 'one pose for all');
+  assert.ok(/M\.twist\(st\)/.test(read('endolab-gl.js')) && !/st\.torque/.test(read('endolab-gl.js')) && !/st\.torque/.test(read('endolab-render.js')), 'the views read the twist with the hand roll');
+  assert.ok(/if \(stillMotion\(\)\) s\.hand = null/.test(read('endolab.js')), 'reduced motion turns the hand off');
+});
+
+test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for Ia and Ib, washed off and creeping back', () => {
+  const mk = (cls) => { const st = M.newState('ogd-bleed', 4); st.findings = [{ id: 'u', kind: 'ulcer', scheme: 'forrest', cls, at: 58.5, clock: 7, sizeMm: 12, hidden: false }]; st.s = 56.6; centreTip(st); return st; };
+  const blood = (sc) => { let n = 0; for (let k = 0; k < sc.buf.nv; k++) if (sc.buf.v[k * GL.FLOATS + 16] === 8) n++; return n; };
+  const runs = (sc) => sc.decals.filter((d) => d.kind === 7);
+  const ia = GL.buildScene(mk('Ia'), 1.1), ib = GL.buildScene(mk('Ib'), 1.1), iia = GL.buildScene(mk('IIa'), 1.1);
+  assert.ok(blood(ia) > 150 && runs(ia).length === 1, 'Ia: a jet and a run of blood');
+  assert.ok(blood(ib) > 0 && blood(ib) < blood(ia) && runs(ib).length === 1, 'Ib: a welling bead and a run, no jet');
+  assert.ok(blood(iia) === 0 && runs(iia).length === 0, 'IIa has no active bleeding');
+  // The jet pulses with the heart: longer at the beat than between beats.
+  const reach = (t) => { const sc = GL.buildScene(mk('Ia'), t); let m = 0; const o = sc.buf.v; for (let k = 0; k < sc.buf.nv; k++) if (o[k * GL.FLOATS + 16] === 8) m = Math.max(m, Math.hypot(o[k * GL.FLOATS], o[k * GL.FLOATS + 1], o[k * GL.FLOATS + 2])); return m; };
+  assert.ok(reach(1 / 1.2 * 0.175 + 5) > reach(1 / 1.2 * 0.7 + 5), 'the jet lengthens with each beat');
+  // The run heads for 6 o'clock (the dependent wall) and the wash clears it; it creeps back afterwards.
+  const st = mk('Ib'); const d0 = runs(GL.buildScene(st, 1))[0];
+  assert.ok(Math.abs(d0.hw) >= 0.35 && d0.cls > 0.8, 'run towards the dependent wall');
+  for (let i = 0; i < 20; i++) M.step(st, { wash: true }, 0.05);
+  assert.ok(st.bleedFilm < 0.01, 'a wash clears the run');
+  for (let i = 0; i < 40; i++) M.step(st, {}, 0.05);
+  assert.ok(st.bleedFilm > 0.3 && st.bleedFilm < 0.6, 'blood creeps back ' + st.bleedFilm);
+  assert.ok(/B\.x>6\.5\){/.test(GL.FS) && /wBl=max/.test(GL.FS), 'the run and fresh blood are shaded on the wall');
+  // The 2D layer over the 3D view no longer draws the flat jet; the 2D fallback still does.
+  const r = read('endolab-render.js'), ov = r.slice(r.indexOf('function drawOverlay('), r.indexOf('function drawMarks('));
+  assert.ok(!/drawBleed/.test(ov) && /function drawUlcer[\s\S]*?drawBleed/.test(r), 'jet in 3D, flat jet only in the 2D fallback');
+});
+
+test('throat: no painted glottis decal (it read as a cartoon on the phone); less glare on the pharynx', () => {
+  const st = M.newState('ogd-photo', 2); st.s = 10.2; centreTip(st);
+  assert.equal(GL.buildScene(st, 0).decals.filter((d) => d.kind === 4 && d.cls === 1).length, 0, 'no glottis decal');
+  assert.ok(/\(1\.0-dry\)\*\(1\.0-0\.9\*step\(s,15\.8\)\)/.test(GL.FS), 'fewer wet glints on the pharynx');
+});
+
+test('retroflexion, pylorus, duodenum: the shaft enters the cardia from the near edge, no seam, villi and folds', () => {
+  const st = M.newState('ogd-photo', 1); st.s = 48; st.air = 0.7; M.toggleRetro(st);
+  const B = GL.buildScene(st, 1).buf, F = GL.FLOATS;
+  // Shaft vertices (zone 5): the far end round the cardia (upper half, as in HyperKvasir and GastroHUN retroflexion),
+  // the near end at the top edge on the same side.
+  let far = null, near = null;
+  for (let k = 0; k < B.nv; k++) { const o = k * F; if (B.v[o + 16] !== 5) continue; const y = -B.v[o + 1] / B.v[o + 2], z = B.v[o + 2]; if (!far || z > far.z) far = { y, z }; if (!near || z < near.z) near = { y, z }; }
+  assert.ok(far.y < -0.2 && near.y < -1, 'shaft from the cardia to the top edge ' + far.y.toFixed(2) + ' ' + near.y.toFixed(2));
+  assert.ok(/41 \+ dc \* 9, th, 2\.1/.test(read('endolab-gl.js')), 'the retroflexed wall is textured round the view, with no seam');
+  assert.ok(/vn\(p\*60\.0\)/.test(GL.FS), 'duodenal villi have a fine grain');
+  // Circular folds of D2 stand out but stay off the nearest rings (no blown-out wall at the rim).
+  const d = M.newState('ogd-photo', 1); d.s = 69.5;
+  const at = (s) => { let lo = 9; for (let j = 0; j < 64; j++) lo = Math.min(lo, GL.wallAt(d, s, j / 64 * Math.PI * 2, 0).m); return lo; };
+  let deepest = 9; for (let s = 71; s < 73; s += 0.05) deepest = Math.min(deepest, at(s));
+  assert.ok(deepest < 0.78, 'a D2 fold narrows the lumen ' + deepest);
+  assert.ok(at(69.9) > 0.97, 'no fold on the nearest ring');
+});
+
+test('disease look: ragged erosions with pale slough, adenoma surface pattern, a close oesophagitis still', () => {
+  const fs = GL.FS;
+  assert.ok(/sqrt\(max\(0\.05,1\.0-0\.85\*u\*u\)\)/.test(fs), 'erosions taper to points (flame shapes, not bars)');
+  assert.ok(/vec3\(0\.94,0\.91,0\.85\)/.test(fs) && !/vec3\(0\.90,0\.86,0\.70\)/.test(fs), 'whitish slough, not saturated yellow');
+  assert.ok(/gy=vessel\(p\*4\.5,0\.1\)/.test(fs), 'polyps carry a gyriform pit and vessel pattern');
+  // The LA still sits 1.5 cm above the breaks, close enough to see them as a real photo does.
+  for (const g of ['A', 'B', 'C', 'D']) { const st = R.drillState(Object.assign(M.drillQuestion(5, 'la'), { cls: g })); assert.ok(Math.abs(st.s - (M.esophAt(g) - 1.5)) < 1e-9, g); }
+});
+
+test('colon real look: fine vessel tree, deeper haustra kept off the near rings, no glitter', () => {
+  const fs = GL.FS;
+  assert.ok(/vessel\(p\*2\.3,0\.011\)/.test(fs), 'finer, denser colon vessels in the real look');
+  assert.ok(/\(1\.0-wCo\)\*\(1\.0-dry\)/.test(fs) && /0\.95\*wCo\*uReal/.test(fs), 'no droplet or wet-film glitter on colonic mucosa');
+  const st = M.newState('colon-screen', 3); st.s = 30; st.air = 0.5;
+  let lo = 9; for (let s = 31; s < 36; s += 0.05) for (let j = 0; j < 64; j++) lo = Math.min(lo, GL.wallAt(st, s, j / 64 * Math.PI * 2, 0).m);
+  assert.ok(lo < 0.7, 'haustral folds narrow the lumen ' + lo);
+  let near = 9; for (let j = 0; j < 64; j++) near = Math.min(near, GL.wallAt(st, 30.3, j / 64 * Math.PI * 2, 0).m);
+  assert.ok(near > 0.95, 'no fold on the nearest ring ' + near);
+  const r = M.newState('colon-screen', 3); r.s = 7.6; let nr = 9; for (let j = 0; j < 64; j++) nr = Math.min(nr, GL.wallAt(r, 7.9, j / 64 * Math.PI * 2, 0).m);
+  assert.ok(nr > 0.95, 'no valve of Houston on the nearest ring ' + nr);
+});
+
+test('stomach real look: tortuous rugae with shaded valleys, full tile detail, blob highlights, froth on the body', () => {
+  const st = M.newState('ogd-photo', 4); st.s = 44; st.air = 0.55;
+  // The body is a cavity (it opens out past the cardia) carrying rugae: within one ring the wall rises and falls.
+  let ratio = 9, val = 0, open = 0;
+  for (let s = 46; s < 50; s += 0.1) { let lo = 9, hi = 0; for (let j = 0; j < 64; j++) { const w = GL.wallAt(st, s, j / 64 * Math.PI * 2, 0); lo = Math.min(lo, w.m); hi = Math.max(hi, w.m); val = Math.max(val, w.valley); } ratio = Math.min(ratio, lo / hi); open = Math.max(open, hi); }
+  assert.ok(open > 1.3 && ratio < 0.75 && val > 0.5, 'a cavity with rugae and recorded valleys ' + open + ' ' + ratio + ' ' + val);
+  const B = GL.buildScene(st, 0).buf; let vy = 0; for (let k = 0; k < B.nv; k++) vy = Math.max(vy, B.v[k * GL.FLOATS + 15]);
+  assert.ok(vy > 0.3, 'valley depth reaches the shader (aMat.y) on the upper GI route');
+  const fs = GL.FS;
+  assert.ok(/vMat\.y>0\.02 && wCo>0\.5/.test(fs), 'colon residue no longer reads the gastric valley channel');
+  assert.ok(/tGa\/max\(texture2D\(uGaA,uvG,5\.0\)/.test(fs), 'gastric tile keeps its full local detail at the calibrated colour');
+  assert.ok(/wGa\*2\.6\)\*uReal\*smoothstep\(0\.55,0\.8,vn\(vec3\(p\.x\*3\.0/.test(fs) && /grad\*\(0\.4-0\.32\*wGa\*uReal\)/.test(fs), 'coarse wet relief for blob highlights; specular ignores the fine tile relief (no sparkle)');
+  assert.ok(GL.buildScene(Object.assign(M.newState('ogd-photo', 4), { s: 44 }), 0).foam.length >= 1, 'froth on the gastric body is drawn');
+});

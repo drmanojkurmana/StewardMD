@@ -224,6 +224,25 @@
       { id: "ao", name: "Appendiceal orifice", at: 91.2, near: 0.3, far: 4.5, centred: false }
     ]
   };
+  /* Saliva in the oesophagus, fixed to the wall. FOAM: patches of fine white froth just below the upper sphincter (as in
+     real video: a carpet of tiny bubbles round the lumen), drawn as part of the 3D wall; hl is the half length in cm,
+     hw the half width in clock hours. SALIVA: clusters of larger clear bubbles further down, drawn on the 2D layer.
+     Each has an amount in the state (st.froth, st.bubbles) that suction near the tip takes away, and a wash thins. */
+  var FOAM = [{ at: 20.0, clock: 6, hl: 1.1, hw: 3.2 }, { at: 21.2, clock: 10.5, hl: 0.9, hw: 2.4 }, { at: 21.9, clock: 2, hl: 1.0, hw: 2.6 }, { at: 23.6, clock: 7.5, hl: 0.7, hw: 1.8 },
+    // Swallowed saliva and mucus froth on the dependent wall of the gastric body (GastroHUN: bubbles and strands there).
+    { at: 45.5, clock: 6.5, hl: 1.4, hw: 1.6 }, { at: 48.8, clock: 5, hl: 1.0, hw: 1.2 }];
+  var SALIVA = [{ at: 22.5, clock: 6.5, n: 14 }, { at: 26, clock: 8, n: 9 }, { at: 29.5, clock: 5.5, n: 18 }, { at: 33, clock: 7, n: 11 }, { at: 36.5, clock: 4.5, n: 8 }];
+  function salivaStep(st, suction, wash, dt) {
+    function clear(list, amt) {
+      for (var i = 0; i < list.length; i++) {
+        var z = list[i].at - st.s;
+        if (suction && z > -0.5 && z < 3.5) amt[i] = Math.max(0, amt[i] - dt * 0.5 * (1.15 - z / 3.5));
+        if (wash && z > -0.5 && z < 5) amt[i] = Math.max(0, amt[i] - dt * 0.15);
+      }
+    }
+    if (st.froth) clear(FOAM, st.froth);
+    if (st.bubbles) clear(SALIVA, st.bubbles);
+  }
   function landmarkById(routeId, id) { var l = LANDMARKS[routeId]; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
 
   /* ---------- cases ---------- */
@@ -307,7 +326,11 @@
       retro: false, pressure: 0, position: "left", washing: 0, suctioning: 0,
       reached: false, reachedT: null, withdrawEndT: null, ended: false,
       captures: [], marks: [], misses: 0, bbpsAnswer: null,
-      look: {}, fluid: {}, clean: {}, msgs: [], swallowT: 0
+      look: {}, fluid: {}, clean: {}, msgs: [], swallowT: 0,
+      // The lens: fogged on entry, wet after a wash (a film and a drop that slides off), smeared by the wall.
+      lens: { fog: 1, wet: 0, smear: 0, smearSeed: 0, drop: null, washing: false },
+      // The hand on the scope: the view's offset from the set tip (lag behind the wheels, drift, tremor) and roll.
+      hand: { x: 0, y: 0, roll: 0, lx: 0, ly: 0, px: null, py: null, t: 0, ph: ((seed || 1) * 0.618) % 1 * 6.283 }
     };
     st.findings = c.findings(r);
     if (route.id === "colon") {
@@ -317,7 +340,12 @@
       st.bbps = { right: pp[0], transverse: pp[1], left: pp[2] };
       st.residue = { right: 0.55, transverse: 0.55, left: 0.55 };
     }
-    if (c.blood) st.bloodLake = 0.8;
+    if (c.blood) { st.bloodLake = 0.8; st.bleedFilm = 1; }
+    if (route.id === "ogd") {
+      var r2 = rng((seed || 1) * 7 + 1);
+      st.froth = FOAM.map(function (f, i) { return i === 0 ? 1 : 0.55 + 0.45 * r2(); });
+      st.bubbles = SALIVA.map(function () { return 1; });
+    }
     return st;
   }
   function route(st) { return ROUTES[st.routeId]; }
@@ -333,8 +361,25 @@
   function lumenOffset(st, ahead) {
     var rt = route(st), s = st.s + (ahead || 0), b = bendAt(rt, s), seg = segAt(rt, s);
     var h = helpFactor(st, seg);
-    var v = rot(b.x * h, b.y * h, -st.torque);
-    return { x: v.x - st.tipX, y: v.y - st.tipY };
+    var v = rot(b.x * h, b.y * h, -twist(st)), H = st.hand;
+    return { x: v.x - st.tipX - (H ? H.x : 0), y: v.y - st.tipY - (H ? H.y : 0) };
+  }
+  /* The twist the view shows: the scope's torque plus the hand's small roll. Everything that draws or hit-tests the
+     view uses this, so the picture and the tap test move together. */
+  function twist(st) { return st.torque + (st.hand ? st.hand.roll : 0); }
+  /* The hand, in real seconds. Lag: the tip follows the wheels with about 0.15 s of slack. Drift and tremor: sums of
+     slow and fast sines, sized so an idle hand moves the view about as the quietest third of real colonoscopy video
+     does (REAL-Colon 001-011: pan 0.004 to 0.07 frame widths a second, roll about 0.1 to 0.5 degrees a second). */
+  var HAND_LAG = 0.15;
+  function handStep(st, dt) {
+    var H = st.hand; if (!H) return;
+    if (H.px != null) { H.lx -= st.tipX - H.px; H.ly -= st.tipY - H.py; }
+    var k = Math.exp(-dt / HAND_LAG); H.lx *= k; H.ly *= k; H.px = st.tipX; H.py = st.tipY;
+    H.t += dt;
+    var t = H.t * 6.2832, p = H.ph;
+    H.x = H.lx + 0.016 * Math.sin(0.23 * t + p) + 0.009 * Math.sin(0.61 * t + 2.1 * p) + 0.0012 * Math.sin(8.7 * t + p);
+    H.y = H.ly + 0.014 * Math.sin(0.29 * t + 1.7 * p) + 0.008 * Math.sin(0.53 * t + 0.4 * p) + 0.0012 * Math.sin(9.3 * t);
+    H.roll = 0.0032 * Math.sin(0.17 * t + 3 * p) + 0.0014 * Math.sin(0.47 * t + p);
   }
   function misalign(st) { var o = lumenOffset(st, 1.5); return len(o.x, o.y); }
 
@@ -354,7 +399,7 @@
     var z = sAbs - st.s;
     if (z < 0.25) return null;
     var c = ringCentre(st, z), r = ringRadius(st, z, sAbs) * (lift == null ? 1 : lift);
-    var a = clockRad(clock) + st.torque;
+    var a = clockRad(clock) + twist(st);
     var x = c.x + Math.sin(a) * r, y = c.y - Math.cos(a) * r;
     return { x: x, y: y, z: z, r: r, onScreen: x * x + y * y < 1.1 };
   }
@@ -435,8 +480,13 @@
       st.washing = 0.6;
       if (seg.prep) st.residue[seg.prep] = Math.max(0, st.residue[seg.prep] - 0.18 * dt);
       if (st.bloodLake) st.bloodLake = Math.max(0.1, st.bloodLake - 0.12 * dt);
+      if (st.bleedFilm != null) st.bleedFilm = Math.max(0, st.bleedFilm - 1.2 * dt);
       st.clean[seg.id] = 1;
-    } else st.washing = Math.max(0, st.washing - dt);
+    } else {
+      st.washing = Math.max(0, st.washing - dt);
+      // Blood from an active bleeder runs back over the washed wall within a few seconds.
+      if (st.bleedFilm != null) st.bleedFilm = Math.min(1, st.bleedFilm + 0.22 * dt);
+    }
 
     var mis = misalign(st), canGo = st.comfort > 12;
     var contact = 0;
@@ -474,6 +524,10 @@
     if (seg.sphincter && push > 0 && mis <= seg.sphincter) st.swallowT += dt;
     st.contact = lerp(st.contact, contact, clamp(dt * 8, 0, 1));
     if (st.contact > 0.5) st.wallTime += dt;
+    lensStep(st, !!input.wash, dt);
+    handStep(st, dt);
+    st.suctioning = input.suction ? 1 : Math.max(0, (st.suctioning || 0) - dt * 3);
+    salivaStep(st, !!input.suction, !!input.wash, dt);
     st.maxLoop = Math.max(st.maxLoop, st.loop);
     st.maxS = Math.max(st.maxS, st.s);
 
@@ -500,6 +554,33 @@
       }
     }
     return st;
+  }
+
+  /* The lens, in real seconds (timings measured on real video: fog clears in a few seconds, the view stays soft for
+     about 5 s after a flush, a smear lasts until washed or wiped off by the mucosa). Drop position in view units. */
+  function lensStep(st, wash, dt) {
+    var L = st.lens; if (!L) return;
+    L.fog = Math.max(0, L.fog - dt / 3.5 - (wash ? dt * 1.5 : 0));
+    if (st.contact > 0.5) {
+      if (L.smear < 0.05) L.smearSeed = (st.t * 7.13) % 10;
+      L.smear = Math.min(1, L.smear + dt * 0.9 * st.contact);
+    } else L.smear = Math.max(0, L.smear - dt / 7 - (wash ? dt * 1.2 : 0));
+    if (wash) { L.wet = 1; L.washing = true; L.drop = null; }
+    else {
+      L.wet = Math.max(0, L.wet - dt / 2.5);
+      if (L.washing) {
+        // The flush leaves a drop on the lens, off centre, that slides down and off.
+        var h = function (k) { var x = Math.sin((st.t + k) * 91.7) * 43758.5; return x - Math.floor(x); };
+        L.drop = { x: (h(1) - 0.5) * 1.1, y: -0.55 + 0.5 * h(2), r: 0.13 + 0.07 * h(3), vy: 0, age: 0, a: 1 };
+      }
+      L.washing = false;
+    }
+    var d = L.drop;
+    if (d) {
+      d.age += dt; d.vy += dt * (d.age < 0.8 ? 0.02 : 0.12); d.y += d.vy * dt; d.x += Math.sin(d.age * 2.1) * 0.01 * dt;
+      if (d.age > 4) d.a = Math.max(0, d.a - dt / 1.5);
+      if (d.y - d.r > 1.05 || d.a <= 0) L.drop = null;
+    }
   }
 
   /* Photo: records the landmarks in view now. */
@@ -645,7 +726,7 @@
     findingVisible: findingVisible, findingRadius: findingRadius, landmarkVisible: landmarkVisible, visibleLandmarks: visibleLandmarks,
     obscured: obscured, lookDir: lookDir, coverage: coverage, withdrawalMinutes: withdrawalMinutes,
     score: score, schemeClass: schemeClass, sizeBucket: sizeBucket, polypPlan: polypPlan, bbpsTotal: bbpsTotal, bbpsAdequate: bbpsAdequate,
-    coach: coach, hasCapture: hasCapture, drillQuestion: drillQuestion, landmarkById: landmarkById
+    coach: coach, hasCapture: hasCapture, drillQuestion: drillQuestion, landmarkById: landmarkById, lensStep: lensStep, handStep: handStep, twist: twist, FOAM: FOAM, SALIVA: SALIVA, salivaStep: salivaStep
   };
   G.ENDOLAB_MODEL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;

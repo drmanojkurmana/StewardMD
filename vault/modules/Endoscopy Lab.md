@@ -29,6 +29,75 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   balance, faint wall rings, octagonal processor frame, red-out to even orange, NBI button (post-pass 540/415 nm mapping),
   stomach gain and lining, hole fill at the rim, and a hypopharynx with the larynx (epiglottis rim, glottis decal, pyriform
   pockets). Measure with `.claude-tmp/col.py`-style stats (L, contrast, hue, chroma, dark %) per region before changing.
+- **Lens (`edl5`, 2026-12-15):** `st.lens` in the model (`lensStep`, real seconds): fog on entry that clears in about
+  4 s (centre first, in patches), a wash leaves a wet film (about 2.5 s) and a drop that magnifies what is behind it and
+  slides off (gone in under 9 s), wall contact smears the lens until a wash or time clears it, and a fast move blurs
+  (`motionBlur`, about 1/50 s exposure, capped). Drawn in the camera pass (uniforms `uLens`, `uDrop`, `uMb`); the 2D
+  layer draws milky veils and the drop rim only when the pass did not run (`opts.lens`). Drill stills have no lens.
+  Measured on real video1 frames (sharpness relative to clear, after a light blur so grain does not count): fog 3%
+  real vs 6% sim, after a flush 7% vs 25%, smear 15% vs 28%; fog keeps its warm colour (chroma 28.6 real, 27.8 sim).
+- **Saliva (`edl6`, 2026-12-15):** `M.FOAM` (four patches of fine foam at 20 to 24 cm, as in real video just below
+  the upper sphincter) is shaded as part of the 3D wall (`uFoamA`/`uFoamB`: two staggered layers of clear bubbles with
+  bright rims and their own glints, a lighter film at a distance); `M.SALIVA` clusters of larger bubbles stay on the 2D
+  layer, drift slowly and pop (each at its own sim time, and one by one under suction). `st.froth` and `st.bubbles` hold
+  what is left; `salivaStep` takes suction within about 3.5 cm ahead (faster nearer) and thins with a wash. The old
+  `clean.oesophagus` hide is gone. Matched to video5a: foam L +12 over the wall (real +9 to +13), contrast about twice
+  the wall's, same chroma, hue a few degrees yellower. Drill stills have none.
+- **Hand (`edl7`, 2026-12-15):** `st.hand` (`handStep`): the view lags the wheels by about 0.15 s and an idle hand
+  drifts and trembles (sums of sines, seeded phase). Applied inside `lumenOffset` and `M.twist(st)` (torque plus hand
+  roll), which `project`, `ringCentre`, the 2D layer and the 3D wall all read, so taps stay true; nothing outside the
+  model reads `st.torque` for drawing any more (`lookDir` still uses the set torque). Off with reduced motion. Idle
+  motion matched to the quietest third of REAL-Colon 001-011: pan median 0.025 frame widths/s (real quiet third 0.004
+  to 0.067), roll median about 0.17 deg/s (real 0.1 to 0.5), never fully still.
+- **Bleeding in 3D (`edl8`, 2026-12-15):** active bleeding is part of the lit wall, no longer a flat 2D jet on the
+  overlay (the 2D fallback keeps `drawBleed`). Forrest Ia: a smooth lit tube of fresh blood off the base that lengthens
+  with each beat and sheds drops (`bleed` in `endolab-gl.js`, zone 8). Ia and Ib: decal kind 7, a run of blood from the
+  base to the dependent wall (6 o'clock) that pools and darkens; Ib adds a welling bead. `st.bleedFilm` (model): a wash
+  clears the run, it creeps back over about 4 s. The gastric blood lake (kind 5 cls 1) is now a soft pool in the body
+  (s 43 to 57), dark where deep, with a meniscus. Colours from HyperKvasir ulcerative colitis grade 3 blood (no real
+  active bleeding footage was available): fresh L 42 / chroma 66 / hue 38 (real 40 to 52 / 57 to 75 / 37), pooled about
+  L 12 / chroma 25 to 34 (real 14 to 17 / 28 to 35). Not checked against a real spurting vessel.
+- **Throat (`edl9`, 2026-12-15):** the glottis decal (kind 4 cls 1) is a V with a fixed outer edge (the cords'
+  attachments) and medial edges that part on the 4.5 s breath (`uTime`, same period as the wall's `breath`), ivory
+  cords, a recessed vestibule, arytenoid mounds and a dark trachea with faint rings; edges anti-aliased with `fwidth`,
+  no wet glints inside. Above 15.8 cm the wet specular is cut (`step(s,15.8)`): glare in the top third of the view at
+  10.7 cm went from 14.5% to 1.7% (video2 hypopharynx: median 0.02%, p90 1.25%; the white cords count in this metric).
+  Still simplified: no aryepiglottic folds or epiglottis tip over the glottis.
+- **Retroflexion, pylorus, duodenum (`edl10`, 2026-12-15):** retroflexion now matches HyperKvasir and GastroHUN:
+  the cardia near the top with a plain dark shaft entering it from the near edge, a few irregular fundal folds (no ring
+  of spokes), exposure 3.2 in the real look (sim L 43 vs HyperKvasir retroflex 44), the wall textured round the view
+  (the old cardia-centred angle left a seam). Gastric mucosa: no wet droplets and less fine wet relief (the antrum
+  glittered), broad highlights kept. Duodenum: fine villous grain (`vn(p*60)`), D2 circular folds deeper (0.3) but off
+  the nearest rings. Colour stays matched to GastroHUN (hue 45, chroma 36); HyperKvasir's processor is cooler (hue 35
+  to 38, chroma 22 to 31). Known gap: the sim stomach has almost no glare (real median about 0.7% of the view), as
+  before this change.
+- **Disease look (`edl11`, 2026-12-15):** compared with HyperKvasir esophagitis-a, esophagitis-b-d and polyps.
+  Erosions (decal kind 1) taper to points with ragged edges, whitish patchy slough and a soft pink-red margin (were
+  red-outlined bars and a solid cream sheet); the LA drill still sits 1.5 cm above the breaks (was 2.1). Polyps: a
+  gyriform pit and fine vessel pattern (`vessel(p*4.5)`), lobulation, thicker mucosa-covered Ip stalk, smoother relief
+  (polyp glare 1.3 to 1.8%, inside the real range). Still orange because the colon wall is (item 9). Barrett's is not
+  modelled, so not compared. UC Mayo drill from LIMUC stills: not built, because the drill engine renders every still
+  from the model and has no image-still path (`drillQuestion` and `renderDrillQ`); needs a small image path first.
+- **Colon, first pass (`edl12`, 2026-12-15, partial):** colour, contrast and dark lumen already matched HyperKvasir
+  normal colon (sim L 43 / Lsd 15 / chroma 40 / hue 47 / dark 9%; HyperKvasir bbps 2-3: 40 / 14 / 37 / 44 / 12%;
+  REAL-Colon frames are brighter and redder, L 53 / chroma 50, as they are mostly close-wall withdrawal; LIMUC Mayo 0 is
+  a cooler processor, chroma 27 / hue 58). Changed in the real look: a finer, denser vessel tree; haustral folds 0.42
+  deep and valves of Houston both kept off the nearest rings (they pulled the wall inside the view and the hole fill
+  drew white radial streaks); no droplet or fine wet-film glitter on colonic mucosa, a coarser wet relief instead that
+  gives a few crisp blob glints (sim glare p90 1.0% vs REAL-Colon 2.6%, median 0 vs 0.65%). Left to do: real colon is
+  wetter (more glints) and its folds read as concentric rings with dark gaps behind (needs occlusion-like shading); the
+  near rectal wall still shows radial streaks at the rim; the triangular transverse colon was not compared.
+- **Stomach body by KID (`edl13`, 2026-12-15):** realism is scored with KID (ResNet-50 features, cubic kernel,
+  unbiased MMD^2, 60 per side, 20 resamples, x1000, lower is closer), not a classifier (a classifier tells two real
+  datasets apart 98% of the time). Stomach sim vs GastroHUN went 127 -> 68 (forward views only) and 65 with a
+  quarter of the views retroflexed as in GastroHUN's station protocol; control HyperKvasir retroflex vs GastroHUN 33,
+  so still about twice the control. Z-line sim vs HyperKvasir 59 -> 48 (control 80), mid oesophagus 67 unchanged
+  (control 78). What moved it: the gastric tile keeps its full local detail at the calibrated colour (divided by its
+  own blurred mip, the biggest gain), tortuous rugae over most of the wall with shaded valleys (valley depth goes to the
+  shader in aMat.y on the upper GI route; colon residue now reads that channel only on colonic mucosa), a coarse wet
+  relief so highlights are blobs (specular ignores the fine tile relief, so no sparkle), and two froth patches on the
+  dependent body. Left: the stomach is still a tube with the dark antrum and pylorus in view; real views show a wide
+  chamber, mucus strands and fluid.
 - **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
   gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
   agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band

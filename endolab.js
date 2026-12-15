@@ -149,7 +149,7 @@
     nbiFilter(cv, nbi);
     nbiFilter($("edlGL"), nbi && !(st.gl && st.gl.postOk && st.gl.postOk()));
     if (st.gl) {
-      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); return; }
+      try { st.gl.draw(s, { now: stillMotion() ? 0 : t, force: !!opts.force }); R.drawOverlay(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, lens: !st.gl.postOk() }); return; }
       catch (e) { dropGL(); }
     }
     try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force }); } catch (e) {}
@@ -227,6 +227,7 @@
     var c = M.caseById(id); if (!c) return renderHub();
     seed = seed || ((Math.random() * 1e9) | 0) + 1;
     var s = M.newState(id, seed);
+    if (stillMotion()) s.hand = null;   // reduced motion: no hand tremor
     st.view = "run";
     st.run = { c: c, s: s, input: { push: 0, twist: 0, air: false, suction: false, wash: false }, keys: {}, msgN: 0, msgUntil: 0, msg: "", flash: 0, last: 0, coached: st.store.mode !== "exam", hudT: 0 };
     var ogd = c.route === "ogd";
