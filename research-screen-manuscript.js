@@ -3668,10 +3668,7 @@
 
         function buildFollowPassInput(secIds, withBgRefs) {
           var fp = es5Extend(input, {
-            sectionIds: secIds,
-            existingSections: secs1.map(function (s1) {
-              return { id: s1.id, heading: s1.heading, text: String(s1.text || "").slice(0, 350) };
-            })
+            sectionIds: secIds
           });
           fp.fetchBackgroundRefs = false;
           if (withBgRefs) {

@@ -3448,17 +3448,11 @@ export async function aiDraft(ctx, projectId, body) {
       hasSurvival: hasSurvivalAnalysis,
     });
     const lengthRule = directives.lengthRule;
-    const existingSecsContext = (draftOpt.sectionId || (Array.isArray(input.sectionIds) && input.sectionIds.length))
+    const existingSecsContext = draftOpt.sectionId
       ? (Array.isArray(input.existingSections) && input.existingSections.length
         ? input.existingSections
         : (bits.sections || []).map((s) => ({ id: s.section_id, heading: s.heading, text: s.text })))
-          .filter((s) => {
-            const sid = String((s && s.id) || "").toLowerCase();
-            if (!sid || !String((s && s.text) || "").trim()) return false;
-            if (draftOpt.sectionId && sid === draftOpt.sectionId) return false;
-            if (Array.isArray(input.sectionIds) && input.sectionIds.some((x) => String(x || "").toLowerCase() === sid)) return false;
-            return true;
-          })
+          .filter((s) => s && s.id && String(s.id).toLowerCase() !== draftOpt.sectionId && String(s.text || "").trim())
           .map((s) => "[" + (s.heading || s.id) + "]: " + String(s.text).slice(0, 350))
           .join("\n")
       : "";
