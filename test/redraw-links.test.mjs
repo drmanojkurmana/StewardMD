@@ -14,6 +14,8 @@ import {
   compatSystemsFor,
   compatForKbSystem,
   inferSubjectFromKey,
+  figureVersion,
+  figureBaseId,
   buildMatcher,
 } from "../tools/build-redraw-links.mjs";
 
@@ -452,4 +454,57 @@ test("buildMatcher enforces semantic floors, lexical anchors, tagCosFloor, and s
   // tagScore hit below tagCosFloor (0.65 < 0.72) is rejected
   const trapHits = matchTargetScored(["Wolfram syndrome"], "eye", 4, basePlace, "Wolfram syndrome diabetes insipidus optic atrophy deafness");
   assert.equal(trapHits.some((h) => h.id === "fig-tag-trap"), false, "tag trap below tagCosFloor rejected");
+});
+
+test("buildMatcher never places two versions of the same figure and prefers v2 over v1", () => {
+  const v1 = {
+    id: "rdf-anae-0022-p115",
+    title: "Model for Improvement and PDSA Cycle",
+    system: "Anaesthesia",
+    tags: ["pdsa cycle", "model for improvement", "quality improvement"],
+    version: 1,
+  };
+  const v2 = {
+    id: "rdf-anae-0022-p115-v2",
+    title: "Model for Improvement and PDSA Cycle",
+    system: "Anaesthesia",
+    tags: ["pdsa cycle", "model for improvement", "quality improvement"],
+    version: 2,
+    v1: "rdf-anae-0022-p115",
+  };
+  const v1AltTitle = {
+    id: "rdf-other-01",
+    title: "PDSA Quality Improvement Cycle",
+    system: "Anaesthesia",
+    tags: ["pdsa cycle", "quality improvement", "clinical audit"],
+    version: 1,
+  };
+  const v2AltTitle = {
+    id: "rdf-other-01-v2",
+    title: "Plan Do Study Act Cycle Overview",
+    system: "Anaesthesia",
+    tags: ["pdsa cycle", "quality improvement", "clinical audit"],
+    version: 2,
+    v1: "rdf-other-01",
+  };
+  const soloV1 = {
+    id: "rdf-solo-01",
+    title: "Clinical Audit Loop",
+    system: "Anaesthesia",
+    tags: ["clinical audit", "pdsa cycle"],
+    version: 1,
+  };
+
+  assert.equal(figureVersion(v1), 1);
+  assert.equal(figureVersion(v2), 2);
+  assert.equal(figureBaseId(v1), "rdf-anae-0022-p115");
+  assert.equal(figureBaseId(v2), "rdf-anae-0022-p115");
+  assert.equal(figureVersion({ id: "rdf-x-v2" }), 2);
+  assert.equal(figureBaseId({ id: "rdf-x-v2" }), "rdf-x");
+
+  const { matchTarget } = buildMatcher([v1, v2, v1AltTitle, v2AltTitle, soloV1]);
+  const hits = matchTarget(["PDSA Cycle and Clinical Audit"], "anaesthesia", 6);
+  assert.deepEqual(hits, ["rdf-anae-0022-p115-v2", "rdf-other-01-v2", "rdf-solo-01"]);
+  assert.equal(hits.includes("rdf-anae-0022-p115"), false, "v1 excluded when v2 matches");
+  assert.equal(hits.includes("rdf-other-01"), false, "v1 excluded even with a distinct title when v2 matches");
 });

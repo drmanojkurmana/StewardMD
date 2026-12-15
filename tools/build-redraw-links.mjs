@@ -251,6 +251,16 @@ const PREG_RE = /\b(pregnancy|pregnant|gestational|obstetric|maternal|intrapartu
 const PED_RE = /\b(pediatric|child|children|childhood|infant|neonatal|newborn)\b/;
 const ADULT_RE = /\b(adult|elderly|geriatric)\b/;
 
+export function figureVersion(f) {
+  if (f && f.version != null) return Number(f.version) || 1;
+  return (f && (f.v1 || /-v2$/.test(String(f.id || "")))) ? 2 : 1;
+}
+
+export function figureBaseId(f) {
+  if (f && f.v1) return String(f.v1);
+  return String((f && f.id) || "").replace(/-v2$/, "");
+}
+
 export function buildMatcher(items, opts = {}) {
   const df = new Map();
   const byWord = new Map();
@@ -272,6 +282,8 @@ export function buildMatcher(items, opts = {}) {
     }
     return {
       f,
+      baseId: figureBaseId(f),
+      version: figureVersion(f),
       tags,
       titleNorm: norm(f.title),
       titleWs,
@@ -405,6 +417,8 @@ export function buildMatcher(items, opts = {}) {
         if (cos !== null && cos < tagCosFloor) continue;
         scored.push({
           id: item.f.id,
+          baseId: item.baseId,
+          version: item.version,
           titleNorm: item.titleNorm,
           tagScore,
           cosine: cos,
@@ -441,6 +455,8 @@ export function buildMatcher(items, opts = {}) {
         }
         scored.push({
           id: item.f.id,
+          baseId: item.baseId,
+          version: item.version,
           titleNorm: item.titleNorm,
           tagScore: 0,
           cosine: cos,
@@ -449,12 +465,21 @@ export function buildMatcher(items, opts = {}) {
       }
     }
 
-    scored.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
-    const out = [];
+    // Never place two versions of the same figure in the same place; where both match, place v2.
+    const bestByBase = new Map();
     for (const s of scored) {
+      const prev = bestByBase.get(s.baseId);
+      if (!prev || s.version > prev.version || (s.version === prev.version && s.score > prev.score)) {
+        bestByBase.set(s.baseId, s);
+      }
+    }
+    const deduped = [...bestByBase.values()];
+    deduped.sort((a, b) => b.score - a.score || b.version - a.version || a.id.localeCompare(b.id));
+    const out = [];
+    for (const s of deduped) {
       if (out.length >= max) break;
-      // Avoid near-duplicate titles on the same place
-      if (out.some((o) => o.titleNorm === s.titleNorm)) continue;
+      // Avoid near-duplicate titles or duplicate base figures on the same place
+      if (out.some((o) => o.baseId === s.baseId || o.titleNorm === s.titleNorm)) continue;
       out.push(s);
     }
     return out;
@@ -1032,6 +1057,7 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
   const placeCandidates = [];
   const chosenHits = [];
   const figPlaceCount = new Map();
+  const basePlaceCount = new Map();
 
   for (let i = 0; i < places.length; i++) {
     const p = places[i];
@@ -1040,7 +1066,10 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
     placeCandidates.push(pool);
     const chosen = pool.slice(0, maxPerPlace);
     chosenHits.push(chosen);
-    for (const h of chosen) figPlaceCount.set(h.id, (figPlaceCount.get(h.id) || 0) + 1);
+    for (const h of chosen) {
+      figPlaceCount.set(h.id, (figPlaceCount.get(h.id) || 0) + 1);
+      basePlaceCount.set(h.baseId, (basePlaceCount.get(h.baseId) || 0) + 1);
+    }
   }
 
   // Rescue pass: if a figure met the floor & all guards for at least one place,
@@ -1054,8 +1083,10 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
         candsByFig.get(h.id).push({ placeIdx: i, hit: h });
       }
     }
-    for (const f of rf) {
+    const rescueOrder = [...rf].sort((a, b) => figureVersion(b) - figureVersion(a));
+    for (const f of rescueOrder) {
       if ((figPlaceCount.get(f.id) || 0) > 0) continue;
+      if ((basePlaceCount.get(figureBaseId(f)) || 0) > 0) continue;
       const cands = candsByFig.get(f.id);
       if (!cands || !cands.length) continue;
       cands.sort((a, b) => b.hit.score - a.hit.score);
@@ -1064,7 +1095,7 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
         let swapPos = -1;
         for (let k = cur.length - 1; k >= 0; k--) {
           if ((figPlaceCount.get(cur[k].id) || 0) >= 2 &&
-              !cur.some((x, xi) => xi !== k && x.titleNorm === hit.titleNorm)) {
+              !cur.some((x, xi) => xi !== k && (x.baseId === hit.baseId || x.titleNorm === hit.titleNorm))) {
             swapPos = k;
             break;
           }
@@ -1072,8 +1103,10 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
         if (swapPos >= 0) {
           const evicted = cur[swapPos];
           figPlaceCount.set(evicted.id, figPlaceCount.get(evicted.id) - 1);
+          basePlaceCount.set(evicted.baseId, Math.max(0, (basePlaceCount.get(evicted.baseId) || 1) - 1));
           cur[swapPos] = hit;
           figPlaceCount.set(hit.id, 1);
+          basePlaceCount.set(hit.baseId, (basePlaceCount.get(hit.baseId) || 0) + 1);
           break;
         }
       }
