@@ -2933,13 +2933,18 @@
       var u = redrawSrcUrl(f.s), ar = Number(f.ar);
       var st = (ar > 0 && isFinite(ar)) ? ' style="--ar:' + ar.toFixed(4) + '"' : "";
       var attrs = (G.KBFigure && G.KBFigure.imgAttrs) ? G.KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
+      var leg = f.c || f.t || "";
       var cap = f.c ? (f.t + ": " + f.c) : f.t;
+      var zoomHint = '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>Tap to enlarge</span></span>";
+      var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+        ? G.KBFigure.redrawCaptionHtml(f, { titleClass: "pn-rfig-t", legendClass: "pn-rfig-c", creditClass: "pn-rfig-cr", extraHtml: zoomHint })
+        : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t pn-rfig-t">' + esc(f.t) + "</b>" +
+          (leg ? '<span class="smd-rfig-leg pn-rfig-c">' + esc(leg) + "</span>" : "") +
+          '<span class="smd-rfig-cr pn-rfig-cr">Credits: StewardMD Original</span>' + zoomHint + "</figcaption>");
       return '<figure class="pn-vfig pn-rfig' + cls + '">' +
-        '<button type="button" class="pn-vimg" data-act="' + esc(act) + '" data-u="' + esc(u) + '" data-id="' + esc(f.id || "") + '" data-cap="' + esc(cap) + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
+        '<button type="button" class="pn-vimg" data-act="' + esc(act) + '" data-u="' + esc(u) + '" data-id="' + esc(f.id || "") + '" data-cap="' + esc(cap) + '" data-leg="' + esc(leg) + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
         '<span class="pn-rfig-box"' + st + '><img class="pn-rfig-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async" onerror="window.PREP_BANK_CLIENT&&window.PREP_BANK_CLIENT.resignImg&&window.PREP_BANK_CLIENT.resignImg(this)"></span></button>' +
-        '<figcaption><b class="pn-rfig-t">' + esc(f.t) + "</b>" +
-        (f.c ? '<span class="pn-rfig-c">' + esc(f.c) + "</span>" : "") +
-        '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>" + esc(f.o || "StewardMD original") + " · Tap to enlarge</span></span></figcaption></figure>";
+        figCap + "</figure>";
     }).join("") + "</div>";
   }
   function rankFigsByText(figs, text) {
@@ -2967,8 +2972,9 @@
     var src = redrawSrcUrl(raw);
     if (live && (live.indexOf("blob:") === 0 || live.indexOf("data:") === 0 || live.indexOf("sig=") >= 0)) src = live;
     var cap = btn.getAttribute("data-cap") || "";
+    var leg = btn.getAttribute("data-leg") || cap;
     var alt = (im && im.getAttribute("alt")) || cap || "Redrawn clinical figure";
-    if (G.PREP_VIEWER && G.PREP_VIEWER.open) return G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, from: btn });
+    if (G.PREP_VIEWER && G.PREP_VIEWER.open) return G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, legend: leg, isRedraw: true, from: btn });
     var fig = null;
     if (rfData && rfData.figures) fig = rfData.figures[btn.getAttribute("data-id")];
     if (G.SMD_IMGLIB && G.SMD_IMGLIB.openList && fig) return G.SMD_IMGLIB.openList([fig], 0);

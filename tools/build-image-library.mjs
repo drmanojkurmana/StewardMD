@@ -431,7 +431,12 @@ export function buildAll(root = ROOT) {
   /* 9. Redrawn textbook figures (kb/imglib/redraw-figures.json): phone-sized WebPs on R2 (/api/prep/bank/figs-redraw/).
    *    Appended after Commons so every existing item keeps its exact index in <slug>.json (placement shards).
    *    Internal provenance (book/page) is NEVER emitted into kb/dist/imglib/. */
-  const REDRAW_KINDS = { diagram: "Diagram", chart: "Chart", table: "Table", flowchart: "Flowchart", anatomy: "Anatomy", procedure: "Procedure", other: "Illustration" };
+  const REDRAW_KINDS = {
+    diagram: "Diagram", chart: "Chart", table: "Table", flowchart: "Flowchart",
+    anatomy: "Anatomy", procedure: "Procedure",
+    clinical_photo: "Clinical photo", photo: "Clinical photo", microscopy: "Clinical photo", ecg_tracing: "Clinical photo",
+    other: "Illustration",
+  };
   const rf = readJSON(path.join(root, "kb/imglib/redraw-figures.json"));
   for (const m of (rf && rf.items) || []) {
     const src = clean(m && m.src);
@@ -482,15 +487,41 @@ export function writeIndex(outDir, data) {
     fs.writeFileSync(path.join(outDir, s.slug + ".json"), body);
     sizes[s.slug] = Buffer.byteLength(body);
     if (redraw.length) {
-      const rbody = JSON.stringify({ v: 1, system: s.slug, name: s.name, items: redraw });
-      fs.writeFileSync(path.join(outDir, s.slug + "-redraw.json"), rbody);
-      sizes[s.slug + "-redraw"] = Buffer.byteLength(rbody);
+      const MAX_PART = 650 * 1024;
+      const parts = [];
+      let cur = [];
+      const hdrLen = Buffer.byteLength(JSON.stringify({ v: 1, system: s.slug, name: s.name, items: [] }));
+      let curLen = hdrLen;
+      for (const item of redraw) {
+        const itemLen = Buffer.byteLength(JSON.stringify(item)) + (cur.length ? 1 : 0);
+        if (cur.length && curLen + itemLen > MAX_PART) {
+          parts.push(cur);
+          cur = [item];
+          curLen = hdrLen + Buffer.byteLength(JSON.stringify(item));
+        } else {
+          cur.push(item);
+          curLen += itemLen;
+        }
+      }
+      if (cur.length) parts.push(cur);
+      parts.forEach((part, pi) => {
+        const suffix = pi === 0 ? "-redraw" : `-redraw-${pi + 1}`;
+        const rbody = JSON.stringify({ v: 1, system: s.slug, name: s.name, items: part });
+        fs.writeFileSync(path.join(outDir, s.slug + suffix + ".json"), rbody);
+        sizes[s.slug + suffix] = Buffer.byteLength(rbody);
+      });
+      sysMeta.push({
+        slug: s.slug, name: s.name, count: s.count, baseCount: base.length,
+        redrawCount: redraw.length,
+        ...(parts.length > 1 ? { redrawParts: parts.length } : {}),
+        sample: s.sample,
+      });
+    } else {
+      sysMeta.push({
+        slug: s.slug, name: s.name, count: s.count, baseCount: base.length,
+        sample: s.sample,
+      });
     }
-    sysMeta.push({
-      slug: s.slug, name: s.name, count: s.count, baseCount: base.length,
-      ...(redraw.length ? { redrawCount: redraw.length } : {}),
-      sample: s.sample,
-    });
   }
   const index = { v: 1, total: data.total, baseTotal, systems: sysMeta };
   fs.writeFileSync(path.join(outDir, "index.json"), JSON.stringify(index));

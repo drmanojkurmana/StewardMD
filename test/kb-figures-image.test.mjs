@@ -278,3 +278,19 @@ test("gated /api/prep/bank src routes through the signed loader, fades in on loa
     if (prevIO === undefined) delete globalThis.IntersectionObserver; else globalThis.IntersectionObserver = prevIO;
   }
 });
+
+test("redrawCaptionHtml renders figcaption with legend and exact Credits: StewardMD Original line", () => {
+  assert.equal(KBFigure.REDRAW_CREDIT, "Credits: StewardMD Original");
+  const html = KBFigure.redrawCaptionHtml({ t: "Mitral stenosis", c: "Opening snap precedes the diastolic rumble." });
+  assert.match(html, /^<figcaption class="smd-rfig-cap">[\s\S]*<\/figcaption>$/);
+  assert.match(html, /<b class="smd-rfig-t">Mitral stenosis<\/b>/);
+  assert.match(html, /<span class="smd-rfig-leg">Opening snap precedes the diastolic rumble\.<\/span>/);
+  assert.match(html, /<span class="smd-rfig-cr">Credits: StewardMD Original<\/span>/);
+  assert.equal(/[\u2013\u2014]/.test(html), false, "no em/en dash");
+
+  // Escapes unsafe HTML and falls back to title when caption is absent
+  const escaped = KBFigure.redrawCaptionHtml({ t: "A <script> & B", c: "" }, { showTitle: false });
+  assert.doesNotMatch(escaped, /<script>/);
+  assert.match(escaped, /A &lt;script&gt; &amp; B/);
+  assert.match(escaped, /Credits: StewardMD Original/);
+});

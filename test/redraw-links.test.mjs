@@ -16,6 +16,7 @@ import {
   inferSubjectFromKey,
   figureVersion,
   figureBaseId,
+  figureLinkPriority,
   buildMatcher,
 } from "../tools/build-redraw-links.mjs";
 
@@ -512,10 +513,62 @@ test("buildMatcher never places two versions of the same figure and prefers v2 o
   assert.equal(figureBaseId(v2), "rdf-anae-0022-p115");
   assert.equal(figureVersion({ id: "rdf-x-v2" }), 2);
   assert.equal(figureBaseId({ id: "rdf-x-v2" }), "rdf-x");
+  assert.equal(figureBaseId({ id: "rdf-x-g", v1: "rdf-x" }), "rdf-x");
+  assert.equal(figureLinkPriority({ id: "rdf-x-v2", version: 2 }), 3);
+  assert.equal(figureLinkPriority({ id: "rdf-x", version: 1 }), 2);
+  assert.equal(figureLinkPriority({ id: "rdf-x-g", version: 2, v1: "rdf-x" }), 1);
 
-  const { matchTarget } = buildMatcher([v1, v2, v1AltTitle, v2AltTitle, soloV1]);
+  const gDrawing = {
+    id: "rdf-anae-0022-p115-g",
+    title: "Model for Improvement and PDSA Cycle",
+    system: "Anaesthesia",
+    tags: ["pdsa cycle", "model for improvement", "quality improvement"],
+    version: 2,
+    v1: "rdf-anae-0022-p115",
+  };
+  const photoPrem = {
+    id: "rdf-photo-01",
+    title: "PDSA Audit Photo",
+    system: "Anaesthesia",
+    tags: ["pdsa cycle", "clinical audit"],
+    version: 1,
+    kind: "clinical_photo",
+  };
+  const photoGem = {
+    id: "rdf-photo-01-g",
+    title: "PDSA Audit Photo",
+    system: "Anaesthesia",
+    tags: ["pdsa cycle", "clinical audit"],
+    version: 2,
+    v1: "rdf-photo-01",
+    kind: "clinical_photo",
+  };
+
+  const { matchTarget } = buildMatcher([v1, gDrawing, v2, v1AltTitle, v2AltTitle, soloV1, photoGem, photoPrem]);
   const hits = matchTarget(["PDSA Cycle and Clinical Audit"], "anaesthesia", 6);
-  assert.deepEqual(hits, ["rdf-anae-0022-p115-v2", "rdf-other-01-v2", "rdf-solo-01"]);
+  assert.deepEqual(new Set(hits), new Set(["rdf-anae-0022-p115-v2", "rdf-other-01-v2", "rdf-solo-01", "rdf-photo-01"]));
+  assert.equal(hits.length, 4);
   assert.equal(hits.includes("rdf-anae-0022-p115"), false, "v1 excluded when v2 matches");
+  assert.equal(hits.includes("rdf-anae-0022-p115-g"), false, "-g excluded when -v2 matches");
+  assert.equal(hits.includes("rdf-photo-01-g"), false, "-g photo excluded when PHOTO_PREMIUM matches");
   assert.equal(hits.includes("rdf-other-01"), false, "v1 excluded even with a distinct title when v2 matches");
+});
+
+test("redraw-figures-links.json leaves zero orphan distinct figures or photos", () => {
+  const bank = JSON.parse(readFileSync(new URL("../kb/imglib/redraw-figures.json", import.meta.url), "utf8")).items;
+  const links = JSON.parse(readFileSync(new URL("../kb/imglib/redraw-figures-links.json", import.meta.url), "utf8"));
+  const allBases = new Set();
+  const placedBases = new Set();
+  for (const f of bank) {
+    const base = figureBaseId(f);
+    allBases.add(base);
+    if (links.figures[f.id]) placedBases.add(base);
+  }
+  assert.equal(placedBases.size, allBases.size, "every distinct base figure and photo is placed at least once");
+  for (const id of Object.keys(links.figures)) {
+    if (id.endsWith("-g")) {
+      const base = id.slice(0, -2);
+      assert.equal(bank.some((f) => f.id === base || f.id === base + "-v2"), false, `${id} must not be linked when a premium sibling exists`);
+    }
+  }
 });

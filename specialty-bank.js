@@ -473,9 +473,15 @@
             var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
             var ar = Number(f.ar), arS = (ar > 0 && isFinite(ar)) ? ' style="aspect-ratio:' + ar.toFixed(4) + '"' : "";
             var cap = (f.t || "") + (f.c ? ": " + f.c : "");
-            return '<figure class="ln-mfig sp-redraw-fig"><button type="button" class="ln-mpic" data-act="mcq-rzoom" data-rf-id="' + esc(f.id || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '"' + arS + ">" +
+            var leg = f.c || f.t || "";
+            var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+              ? G.KBFigure.redrawCaptionHtml(f, { creditClass: "sp-credit" })
+              : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t">' + esc(f.t || "") + "</b>" +
+                (leg ? '<span class="smd-rfig-leg">' + esc(leg) + "</span>" : "") +
+                '<span class="smd-rfig-cr sp-credit" lang="en">Credits: StewardMD Original</span></figcaption>');
+            return '<figure class="ln-mfig sp-redraw-fig"><button type="button" class="ln-mpic" data-act="mcq-rzoom" data-rf-id="' + esc(f.id || "") + '" data-rf-cap="' + esc(cap) + '" data-rf-leg="' + esc(leg) + '" aria-label="Enlarge: ' + esc(f.t || "Figure") + '"' + arS + ">" +
               '<img class="sp-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
-              "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="sp-credit" lang="en">' + esc(f.o || "StewardMD original") + "</span></figcaption></figure>";
+              figCap + "</figure>";
           }).join("") + "</div>";
           if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(sl, { selector: "img.sp-redraw-img" });
         });
@@ -596,8 +602,9 @@
       var im = b && b.querySelector ? b.querySelector("img") : null;
       var src = (im && (im.currentSrc || (im.getAttribute("src") && im.getAttribute("src").indexOf("data:image/gif") !== 0 && im.getAttribute("src")))) || (im && im.getAttribute("data-kb-src")) || "";
       var cap = (b && b.getAttribute("data-rf-cap")) || "";
+      var leg = (b && b.getAttribute("data-rf-leg")) || cap;
       var alt = (im && im.getAttribute("alt")) || cap || "Redrawn clinical figure";
-      if (G.PREP_VIEWER && G.PREP_VIEWER.open && src) { G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, from: b }); return; }
+      if (G.PREP_VIEWER && G.PREP_VIEWER.open && src) { G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, legend: leg, isRedraw: true, from: b }); return; }
       var fid = b && b.getAttribute("data-rf-id");
       if (fid && G.SMD_IMGLIB && G.SMD_IMGLIB.loadRedrawLinks && G.SMD_IMGLIB.openList) {
         G.SMD_IMGLIB.loadRedrawLinks().then(function (d) {

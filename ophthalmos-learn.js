@@ -592,9 +592,15 @@
         var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
         var ar = Number(f.ar), arS = (ar > 0 && isFinite(ar)) ? ' style="aspect-ratio:' + ar.toFixed(4) + '"' : "";
         var cap = (f.t || "") + (f.c ? ": " + f.c : "");
-        return '<figure class="ln-mfig oph-redraw-fig"><button class="ln-mpic" data-act="lnzoom" data-rf-src="' + esc(url) + '" data-rf-alt="' + esc(f.a || f.t || "") + '" data-rf-cap="' + esc(cap) + '" aria-label="' + s("enlarge", { x: f.t || "Figure" }) + '"' + arS + ">" +
+        var leg = f.c || f.t || "";
+        var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+          ? G.KBFigure.redrawCaptionHtml(f, { creditClass: "oph-credit" })
+          : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t">' + esc(f.t || "") + "</b>" +
+            (leg ? '<span class="smd-rfig-leg">' + esc(leg) + "</span>" : "") +
+            '<span class="smd-rfig-cr oph-credit" lang="en">Credits: StewardMD Original</span></figcaption>');
+        return '<figure class="ln-mfig oph-redraw-fig"><button class="ln-mpic" data-act="lnzoom" data-rf-src="' + esc(url) + '" data-rf-alt="' + esc(f.a || f.t || "") + '" data-rf-cap="' + esc(cap) + '" data-rf-leg="' + esc(leg) + '" aria-label="' + s("enlarge", { x: f.t || "Figure" }) + '"' + arS + ">" +
           '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
-          "<figcaption><b>" + esc(f.t || "") + "</b>" + (f.c ? " " + esc(f.c) : "") + ' <span class="oph-credit" lang="en">' + esc(f.o || "StewardMD original") + "</span></figcaption></figure>";
+          figCap + "</figure>";
       }).join("") + "</div>";
       if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(slot, { selector: "img.oph-redraw-img" });
     });
@@ -891,7 +897,7 @@
     if (b && b.getAttribute && b.getAttribute("data-rf-src")) {
       var im = b.querySelector("img");
       var live = (im && (im.currentSrc || im.src)) || b.getAttribute("data-rf-src");
-      see = { img: true, alt: b.getAttribute("data-rf-alt") || "", caption: b.getAttribute("data-rf-cap") || "", src: live };
+      see = { img: true, alt: b.getAttribute("data-rf-alt") || "", caption: b.getAttribute("data-rf-cap") || "", legend: b.getAttribute("data-rf-leg") || "", isRedraw: true, src: live };
       sz = { w: (im && im.naturalWidth) || 800, h: (im && im.naturalHeight) || 600 };
     } else if (m) { see = { img: m.kind === "photo", alt: m.alt, caption: m.caption, src: mediaUrl(m) }; sz = { w: m.w, h: m.h }; }
     else {
@@ -904,11 +910,16 @@
     z.setAttribute("role", "dialog");
     z.setAttribute("aria-modal", "true");
     z.setAttribute("aria-label", D.t(STR.enlarged, L()));
+    var zCap = see.isRedraw
+      ? ((G.KBFigure && G.KBFigure.redrawCaptionHtml)
+          ? G.KBFigure.redrawCaptionHtml({ c: see.legend || see.caption }, { showTitle: false, captionClass: "oph-zcap", creditClass: "oph-credit" })
+          : ('<figcaption class="smd-rfig-cap oph-zcap"><span class="smd-rfig-leg">' + esc(see.legend || see.caption) + '</span><span class="smd-rfig-cr oph-credit">Credits: StewardMD Original</span></figcaption>'))
+      : ('<p class="oph-zcap">' + tx(see.caption) + "</p>");
     z.innerHTML = I.top(s("closeImg"), s("enlarged"), s("zoomHint"),
         '<button class="oph-icon" data-act="lnzin" aria-label="' + s("zoomIn") + '">' + ico("plus") + "</button>" +
         '<button class="oph-icon" data-act="lnzfit" aria-label="' + s("fit") + '">' + ico("target") + "</button>") +
       '<div class="oph-stage' + (see.img ? "" : " ln-zdiag") + '" id="lnZStage"><img id="lnZImg" src="' + esc(see.src || imgSrc(see)) + '" alt="' + esc(plain(see.alt)) + '" width="' + sz.w + '" height="' + sz.h + '" draggable="false" decoding="async"></div>' +
-      '<p class="oph-zcap">' + tx(see.caption) + "</p>";
+      zCap;
     z.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     Array.prototype.forEach.call(r.children, function (c) { c.inert = true; });
     r.appendChild(z);

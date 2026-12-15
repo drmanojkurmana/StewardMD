@@ -258,7 +258,14 @@ export function figureVersion(f) {
 
 export function figureBaseId(f) {
   if (f && f.v1) return String(f.v1);
-  return String((f && f.id) || "").replace(/-v2$/, "");
+  return String((f && f.id) || "").replace(/-(?:v2|g)$/, "");
+}
+
+/* Link-placement preference: paired/standalone v2 drawings (3) > paired v1 / premium photos (2) > Gemini -g alternates (1). */
+export function figureLinkPriority(f) {
+  const id = String((f && f.id) || "");
+  if (/-g$/.test(id)) return 1;
+  return figureVersion(f) >= 2 ? 3 : 2;
 }
 
 export function buildMatcher(items, opts = {}) {
@@ -285,21 +292,98 @@ export function buildMatcher(items, opts = {}) {
     for (const w of capAltWs) {
       capAltDf.set(w, (capAltDf.get(w) || 0) + 1);
     }
+    const titleNorm = norm(f.title);
+    const allTextNorm = norm(f.title + " " + (f.tags || []).join(" "));
     return {
       f,
       baseId: figureBaseId(f),
       version: figureVersion(f),
+      priority: figureLinkPriority(f),
       tags,
-      titleNorm: norm(f.title),
+      titleNorm,
       titleWs,
       capAltWs,
-      allTextNorm: norm(f.title + " " + (f.tags || []).join(" ")),
+      allWs,
+      allTextNorm,
+      gFemaleTitle: /\bfemale\b|\bwoman\b|\bwomen\b|\buter|\bovari|\bcervi|\bpregnan|\bamenorrhea/.test(titleNorm),
+      gMaleTitle: /\bmale\b|\btestis\b|\btesticular\b|\bprostat/.test(titleNorm),
+      gPregTitle: PREG_RE.test(titleNorm),
+      gCancerAll: CANCER_RE.test(allTextNorm),
+      gAdultTitle: ADULT_RE.test(titleNorm),
+      gPedTitle: PED_RE.test(titleNorm),
+      gShortStatureTitle: /\bshort stature\b|\bconstitutional delay\b/.test(titleNorm),
+      gTallStatureTitle: /\btall stature\b|\bovergrowth\b/.test(titleNorm),
+      gGabaATitle: /\bgaba a\b/.test(titleNorm),
+      gGabaBTitle: /\bgaba b\b/.test(titleNorm),
+      gPlacentaPartTitle: /\bparturition\b|\bplacental?\b/.test(titleNorm),
+      gVertTalusTitle: /\bvertical talus\b/.test(titleNorm),
+      gClubfootTitle: /\bclubfoot\b|\btalipes\b/.test(titleNorm),
+      gPemphVulgTitle: /\bpemphigus vulgaris\b/.test(titleNorm),
+      gPemphOtherTitle: /\biga pemphigus\b|\bpemphigus foliaceus\b|\bbullous pemphigoid\b|\bparaneoplastic pemphigus\b/.test(titleNorm),
+      gAdultFluidCap: /\b(1,?000\s*ml|500\s*ml\s*colloid|sbp\s*<\s*90)\b/i.test(f.caption || ""),
+      gAtopicDermTitle: /\batopic dermatitis\b/.test(titleNorm),
+      gHyperIgeAll: /\bhyper ige\b|\bjob\b/.test(allTextNorm),
+      gPlacentaTitle: /\bplacenta\b/.test(titleNorm),
+      gAtonyAll: /\batony\b/.test(allTextNorm),
+      gEcgAll: f.kind === "ecg" || /\becg\b|\belectrocardiogra|\brhythm\b|\btracing\b|\bqrs\b|\bp wave\b|\bt wave\b|\bst segment\b|\binterval\b|\bblock\b|\bfibrillation\b|\bflutter\b|\btachycardia\b/.test(allTextNorm),
     };
   });
 
   const N = items.length || 1;
   const idf = (w) => Math.log((N + 1) / ((df.get(w) || 0) + 1)) + 1;
   const capAltIdf = (w) => Math.log((N + 1) / ((capAltDf.get(w) || 0) + (df.get(w) || 0) + 1)) + 1;
+
+  function buildTargetContext(phrases, sysHint, embedText = "", placeMeta = null) {
+    const tStr = phrases.map(norm).join(" ");
+    const sysLower = typeof sysHint === "string" ? sysHint.toLowerCase() : "";
+    const targetIsCancer = CANCER_RE.test(tStr);
+    const targetIsPreg = PREG_RE.test(tStr) || /\b(obgyn|obstetrics|womens-health|obg|reproductive-medicine|gynaecological-oncology|fetal-medicine)\b/.test(sysLower);
+    const targetIsPed = PED_RE.test(tStr) || /\b(paediatrics|child-health|neonatology|paediatric)\b/.test(sysLower);
+    const targetIsAdultOnly = ADULT_RE.test(tStr) && !PED_RE.test(tStr) && !targetIsPed;
+    const compat = compatSystemsFor(sysHint);
+    const isEcgAtlas = !!(placeMeta && placeMeta.bucket === "atlases" && /^ecg\b/.test(String(placeMeta.id || "")));
+    const embedWs = new Set(words(embedText || phrases.join(" ")).filter((w) => !STOP.has(w) && w.length >= 3));
+    return {
+      tStr, targetIsCancer, targetIsPreg, targetIsPed, targetIsAdultOnly, compat, isEcgAtlas, embedWs,
+      tMale: /\bmale\b|\btestis\b|\btesticular\b|\bscrot|\bprostat|\bpenis\b|\bepididym/.test(tStr),
+      tFemale: /\bfemale\b|\buter|\bovari|\bcervi|\bpregnan|\bplacenta|\bobstet|\bgynec|\bamenorrhea/.test(tStr),
+      tTallStature: /\btall stature\b|\bovergrowth\b/.test(tStr),
+      tShortStature: /\bshort stature\b|\bconstitutional delay\b/.test(tStr),
+      tGabaA: /\bgaba a\b/.test(tStr),
+      tGabaB: /\bgaba b\b/.test(tStr),
+      tPlacentaPart: /\bplacenta|\bparturition\b/.test(tStr),
+      tClubfoot: /\bclubfoot\b|\btalipes\b/.test(tStr),
+      tVertTalus: /\bvertical talus\b/.test(tStr),
+      tPemphOther: /\biga pemphigus\b|\bpemphigus foliaceus\b|\bbullous pemphigoid\b|\bparaneoplastic pemphigus\b/.test(tStr),
+      tPemphVulg: /\bpemphigus vulgaris\b/.test(tStr),
+      tHyperIgeJob: /\bhyper ige\b|\bjob syndrome\b/.test(tStr),
+      tUterineAtony: /\buterine atony\b/.test(tStr),
+    };
+  }
+
+  function passesClinicalGuards(item, ctx, optsGuard = {}) {
+    const checkCompat = optsGuard.checkCompat !== false;
+    const strictSubtype = optsGuard.strictSubtype !== false;
+    const sys = item.f.system;
+    if (checkCompat && ctx.compat && !ctx.compat.has(sys)) return false;
+    if (ctx.tMale && (sys === "Obstetrics and Gynaecology" || item.gFemaleTitle)) return false;
+    if (ctx.tFemale && item.gMaleTitle) return false;
+    if (!ctx.targetIsPreg && item.gPregTitle) return false;
+    if (!strictSubtype) return true;
+    if (ctx.targetIsCancer && !item.gCancerAll) return false;
+    if (ctx.targetIsPed && item.gAdultTitle && !item.gPedTitle) return false;
+    if (ctx.targetIsAdultOnly && item.gPedTitle && !item.gAdultTitle) return false;
+    if ((ctx.tTallStature && item.gShortStatureTitle) || (ctx.tShortStature && item.gTallStatureTitle)) return false;
+    if ((ctx.tGabaA && item.gGabaBTitle) || (ctx.tGabaB && item.gGabaATitle)) return false;
+    if (!ctx.targetIsPreg && !ctx.tPlacentaPart && item.gPlacentaPartTitle) return false;
+    if ((item.gVertTalusTitle && ctx.tClubfoot && !ctx.tVertTalus) || (item.gClubfootTitle && ctx.tVertTalus && !ctx.tClubfoot)) return false;
+    if ((item.gPemphVulgTitle && ctx.tPemphOther && !ctx.tPemphVulg) || (item.gPemphOtherTitle && ctx.tPemphVulg)) return false;
+    if (ctx.targetIsPed && !item.gPedTitle && item.gAdultFluidCap) return false;
+    if (ctx.tHyperIgeJob && item.gAtopicDermTitle && !item.gHyperIgeAll) return false;
+    if (ctx.tUterineAtony && item.gPlacentaTitle && !item.gAtonyAll) return false;
+    if (ctx.isEcgAtlas && !item.gEcgAll) return false;
+    return true;
+  }
 
   function matchTargetScored(phrases, sysHint, max = 6, placeVec = null, embedText = "", placeMeta = null) {
     const subPhrases = [];
@@ -335,70 +419,54 @@ export function buildMatcher(items, opts = {}) {
       candIndices = [...candSet];
     }
 
-    const tStr = phrases.map(norm).join(" ");
-    const sysLower = typeof sysHint === "string" ? sysHint.toLowerCase() : "";
-    const targetIsCancer = CANCER_RE.test(tStr);
-    const targetIsPreg = PREG_RE.test(tStr) || /\b(obgyn|obstetrics|womens-health|obg|reproductive-medicine|gynaecological-oncology|fetal-medicine)\b/.test(sysLower);
-    const targetIsPed = PED_RE.test(tStr) || /\b(paediatrics|child-health|neonatology|paediatric)\b/.test(sysLower);
-    const targetIsAdultOnly = ADULT_RE.test(tStr) && !PED_RE.test(tStr) && !targetIsPed;
-    const compat = compatSystemsFor(sysHint);
-    const isEcgAtlas = !!(placeMeta && placeMeta.bucket === "atlases" && /^ecg\b/.test(String(placeMeta.id || "")));
+    const ctx = buildTargetContext(phrases, sysHint, embedText, placeMeta);
 
+    const minCosNeeded = Math.min(tagCosFloor, semFloor);
     const scored = [];
     for (const idx of candIndices) {
       const item = figIndex[idx];
-      const sys = item.f.system;
-      if (compat && !compat.has(sys)) continue;
+      if (!passesClinicalGuards(item, ctx)) continue;
 
-      if (/\bmale\b|\btestis\b|\btesticular\b|\bscrot|\bprostat|\bpenis\b|\bepididym/.test(tStr) && (sys === "Obstetrics and Gynaecology" || /\bfemale\b|\bwoman\b|\bwomen\b|\buter|\bovari|\bcervi|\bpregnan|\bamenorrhea/.test(item.titleNorm))) continue;
-      if (/\bfemale\b|\buter|\bovari|\bcervi|\bpregnan|\bplacenta|\bobstet|\bgynec|\bamenorrhea/.test(tStr) && /\bmale\b|\btestis\b|\btesticular\b|\bprostat/.test(item.titleNorm)) continue;
-      if (targetIsCancer && !CANCER_RE.test(item.allTextNorm)) continue;
-      if (!targetIsPreg && PREG_RE.test(item.titleNorm)) continue;
-      if (targetIsPed && ADULT_RE.test(item.titleNorm) && !PED_RE.test(item.titleNorm)) continue;
-      if (targetIsAdultOnly && PED_RE.test(item.titleNorm) && !ADULT_RE.test(item.titleNorm)) continue;
-      if ((/\btall stature\b|\bovergrowth\b/.test(tStr) && /\bshort stature\b|\bconstitutional delay\b/.test(item.titleNorm)) ||
-          (/\bshort stature\b|\bconstitutional delay\b/.test(tStr) && /\btall stature\b|\bovergrowth\b/.test(item.titleNorm))) continue;
-      if ((/\bgaba a\b/.test(tStr) && /\bgaba b\b/.test(item.titleNorm)) ||
-          (/\bgaba b\b/.test(tStr) && /\bgaba a\b/.test(item.titleNorm))) continue;
-      if (!targetIsPreg && !/\bplacenta|\bparturition\b/.test(tStr) && /\bparturition\b|\bplacental?\b/.test(item.titleNorm)) continue;
-      if ((/\bvertical talus\b/.test(item.titleNorm) && /\bclubfoot\b|\btalipes\b/.test(tStr) && !/\bvertical talus\b/.test(tStr)) ||
-          (/\bclubfoot\b|\btalipes\b/.test(item.titleNorm) && /\bvertical talus\b/.test(tStr) && !/\bclubfoot\b|\btalipes\b/.test(tStr))) continue;
-      if ((/\bpemphigus vulgaris\b/.test(item.titleNorm) && /\biga pemphigus\b|\bpemphigus foliaceus\b|\bbullous pemphigoid\b|\bparaneoplastic pemphigus\b/.test(tStr) && !/\bpemphigus vulgaris\b/.test(tStr)) ||
-          (/\biga pemphigus\b|\bpemphigus foliaceus\b|\bbullous pemphigoid\b|\bparaneoplastic pemphigus\b/.test(item.titleNorm) && /\bpemphigus vulgaris\b/.test(tStr))) continue;
-      if (targetIsPed && !PED_RE.test(item.titleNorm) && /\b(1,?000\s*ml|500\s*ml\s*colloid|sbp\s*<\s*90)\b/i.test(item.f.caption || "")) continue;
-      if (/\bhyper ige\b|\bjob syndrome\b/.test(tStr) && /\batopic dermatitis\b/.test(item.titleNorm) && !/\bhyper ige\b|\bjob\b/.test(item.allTextNorm)) continue;
-      if (/\buterine atony\b/.test(tStr) && /\bplacenta\b/.test(item.titleNorm) && !/\batony\b/.test(item.allTextNorm)) continue;
-      if (isEcgAtlas && item.f.kind !== "ecg" && !/\becg\b|\belectrocardiogra|\brhythm\b|\btracing\b|\bqrs\b|\bp wave\b|\bt wave\b|\bst segment\b|\binterval\b|\bblock\b|\bfibrillation\b|\bflutter\b|\btachycardia\b/.test(item.allTextNorm)) continue;
+      let cos = null;
+      if (useVec) {
+        const off = idx * EMB_DIMS;
+        let dot = 0;
+        for (let d = 0; d < EMB_DIMS; d++) dot += figVecs[off + d] * placeVec[d];
+        cos = dot;
+        if (cos < minCosNeeded) continue;
+      }
 
       let bestTagScore = 0;
       let matchedTagInTitle = false;
 
-      for (const tg of item.tags) {
-        if (!tg.ws.length) continue;
-        // Require ALL non-stop words of the tag to fit inside a single sub-phrase
-        const fitSub = subPhrases.find((sp) => tg.ws.every((w) => sp.ws.has(w)));
-        if (!fitSub) continue;
+      if (!useVec || cos >= tagCosFloor) {
+        for (const tg of item.tags) {
+          if (!tg.ws.length) continue;
+          // Require ALL non-stop words of the tag to fit inside a single sub-phrase
+          const fitSub = subPhrases.find((sp) => tg.ws.every((w) => sp.ws.has(w)));
+          if (!fitSub) continue;
 
-        const inTitle = tg.ws.every((w) => item.titleWs.has(w)) || item.titleNorm.includes(tg.norm);
-        const isPrimary = tg.idx <= 1;
+          const inTitle = tg.ws.every((w) => item.titleWs.has(w)) || item.titleNorm.includes(tg.norm);
+          const isPrimary = tg.idx <= 1;
 
-        if (tg.ws.length === 1) {
-          const w = tg.ws[0];
-          if (GENERIC_SINGLE.has(w)) continue;
-          // Reject multi-word tags whose stop words stripped down to a single word unless exact phrase matches
-          if (tg.origCount >= 2 && !fitSub.norm.includes(tg.norm)) continue;
-          if (!inTitle && !(tg.idx === 0 && fitSub.norm === tg.norm)) continue;
-          if (idf(w) < 3.6) continue;
-          const sc = (fitSub.norm === tg.norm ? 18 : 12) + idf(w) * 2.5 + (inTitle ? 10 : 0);
-          if (sc > bestTagScore) { bestTagScore = sc; matchedTagInTitle = inTitle; }
-        } else {
-          const nonGen = tg.ws.filter((w) => !GENERIC_SINGLE.has(w));
-          if (!nonGen.length && !inTitle) continue;
-          const exactSub = fitSub.norm === tg.norm || fitSub.norm.includes(tg.norm) || (tg.norm.includes(fitSub.norm) && fitSub.ws.size >= 2);
-          if (!inTitle && !isPrimary && !exactSub) continue;
-          const sumIdf = tg.ws.reduce((a, w) => a + idf(w), 0);
-          const sc = (exactSub ? 26 : 16) + sumIdf * 2.5 + (inTitle ? 12 : isPrimary ? 5 : 0);
-          if (sc > bestTagScore) { bestTagScore = sc; matchedTagInTitle = inTitle; }
+          if (tg.ws.length === 1) {
+            const w = tg.ws[0];
+            if (GENERIC_SINGLE.has(w)) continue;
+            // Reject multi-word tags whose stop words stripped down to a single word unless exact phrase matches
+            if (tg.origCount >= 2 && !fitSub.norm.includes(tg.norm)) continue;
+            if (!inTitle && !(tg.idx === 0 && fitSub.norm === tg.norm)) continue;
+            if (idf(w) < 3.6) continue;
+            const sc = (fitSub.norm === tg.norm ? 18 : 12) + idf(w) * 2.5 + (inTitle ? 10 : 0);
+            if (sc > bestTagScore) { bestTagScore = sc; matchedTagInTitle = inTitle; }
+          } else {
+            const nonGen = tg.ws.filter((w) => !GENERIC_SINGLE.has(w));
+            if (!nonGen.length && !inTitle) continue;
+            const exactSub = fitSub.norm === tg.norm || fitSub.norm.includes(tg.norm) || (tg.norm.includes(fitSub.norm) && fitSub.ws.size >= 2);
+            if (!inTitle && !isPrimary && !exactSub) continue;
+            const sumIdf = tg.ws.reduce((a, w) => a + idf(w), 0);
+            const sc = (exactSub ? 26 : 16) + sumIdf * 2.5 + (inTitle ? 12 : isPrimary ? 5 : 0);
+            if (sc > bestTagScore) { bestTagScore = sc; matchedTagInTitle = inTitle; }
+          }
         }
       }
 
@@ -412,13 +480,7 @@ export function buildMatcher(items, opts = {}) {
         }
       }
 
-      let cos = null;
-      if (useVec) {
-        const off = idx * EMB_DIMS;
-        let dot = 0;
-        for (let d = 0; d < EMB_DIMS; d++) dot += figVecs[off + d] * placeVec[d];
-        cos = dot;
-      }
+      if (tagScore <= 0 && (cos === null || cos < semFloor)) continue;
 
       let specCapAltHits = 0;
       for (const w of item.capAltWs) {
@@ -433,12 +495,13 @@ export function buildMatcher(items, opts = {}) {
           id: item.f.id,
           baseId: item.baseId,
           version: item.version,
+          priority: item.priority,
           titleNorm: item.titleNorm,
           tagScore,
           cosine: cos,
           score: (cos !== null ? (cos * 100 + Math.min(12, tagScore * 0.15)) : tagScore) + Math.min(2, specCapAltHits * 0.6),
         });
-      } else if (cos !== null && cos >= semFloor) {
+      } else {
         let anchorBonus = Math.min(2, specCapAltHits * 0.6);
         if (cos < highSemFloor) {
           let specTitleHits = 0;
@@ -472,6 +535,7 @@ export function buildMatcher(items, opts = {}) {
           id: item.f.id,
           baseId: item.baseId,
           version: item.version,
+          priority: item.priority,
           titleNorm: item.titleNorm,
           tagScore: 0,
           cosine: cos,
@@ -480,16 +544,16 @@ export function buildMatcher(items, opts = {}) {
       }
     }
 
-    // Never place two versions of the same figure in the same place; where both match, place v2.
+    // Never place two versions of the same figure in the same place; prefer highest link priority (-v2 > premium photo > v1/-g).
     const bestByBase = new Map();
     for (const s of scored) {
       const prev = bestByBase.get(s.baseId);
-      if (!prev || s.version > prev.version || (s.version === prev.version && s.score > prev.score)) {
+      if (!prev || s.priority > prev.priority || (s.priority === prev.priority && s.score > prev.score)) {
         bestByBase.set(s.baseId, s);
       }
     }
     const deduped = [...bestByBase.values()];
-    deduped.sort((a, b) => b.score - a.score || b.version - a.version || a.id.localeCompare(b.id));
+    deduped.sort((a, b) => b.score - a.score || b.priority - a.priority || b.version - a.version || a.id.localeCompare(b.id));
     if (!Number.isFinite(max)) return deduped;
     const out = [];
     for (const s of deduped) {
@@ -505,7 +569,65 @@ export function buildMatcher(items, opts = {}) {
     return matchTargetScored(phrases, sysHint, max, placeVec, embedText).map((o) => o.id);
   }
 
-  return { matchTarget, matchTargetScored };
+  function scoreFallbackFor(figIdx, placeContexts, placeVecs) {
+    const item = figIndex[figIdx];
+    if (!item) return [];
+    const figVecs = opts.figVecs || null;
+    const useVec = !!(figVecs && placeVecs && figVecs.length >= (figIdx + 1) * EMB_DIMS);
+    const figOff = figIdx * EMB_DIMS;
+    const figAllWs = item.allWs;
+
+    const runPass = (optsGuard) => {
+      const cands = [];
+      for (let i = 0; i < placeContexts.length; i++) {
+        const pc = placeContexts[i];
+        if (!passesClinicalGuards(item, pc.ctx, optsGuard)) continue;
+        let cos = null;
+        if (useVec) {
+          const pOff = i * EMB_DIMS;
+          let dot = 0;
+          for (let d = 0; d < EMB_DIMS; d++) dot += figVecs[figOff + d] * placeVecs[pOff + d];
+          cos = dot;
+        }
+        let lexBonus = 0;
+        for (const w of figAllWs) {
+          if (pc.ctx.embedWs.has(w)) lexBonus += idf(w) * (item.titleWs.has(w) ? 1.5 : 1.0);
+        }
+        if (lexBonus < 24) {
+          for (const w of item.capAltWs) {
+            if (w.length >= 4 && !GENERIC_SINGLE.has(w) && !figAllWs.has(w) && pc.ctx.embedWs.has(w)) {
+              lexBonus += capAltIdf(w) * 0.4;
+              if (lexBonus >= 24) break;
+            }
+          }
+        }
+        const sysMatchBonus = pc.ctx.compat && pc.ctx.compat.has(item.f.system) ? 0.5 : 0;
+        const score = (cos !== null ? cos * 100 : 0) + Math.min(24, lexBonus) + sysMatchBonus + pc.bucketBoost;
+        cands.push({
+          placeIdx: i,
+          hit: {
+            id: item.f.id,
+            baseId: item.baseId,
+            version: item.version,
+            priority: item.priority,
+            titleNorm: item.titleNorm,
+            tagScore: 0,
+            cosine: cos,
+            score,
+          },
+        });
+      }
+      cands.sort((a, b) => b.hit.score - a.hit.score || a.placeIdx - b.placeIdx);
+      return cands;
+    };
+
+    let res = runPass({ checkCompat: true, strictSubtype: true });
+    if (!res.length) res = runPass({ checkCompat: false, strictSubtype: true });
+    if (!res.length) res = runPass({ checkCompat: false, strictSubtype: false });
+    return res;
+  }
+
+  return { matchTarget, matchTargetScored, buildTargetContext, scoreFallbackFor };
 }
 
 function readJSON(p) {
@@ -1051,7 +1173,7 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
   const placeVecs = opts.placeVecs || null;
   const maxPerPlace = opts.maxPerPlace != null ? opts.maxPerPlace : 6;
   const maxPlacesPerFig = opts.maxPlacesPerFig != null ? opts.maxPlacesPerFig : 12;
-  const { matchTargetScored } = buildMatcher(rf, {
+  const { matchTargetScored, buildTargetContext, scoreFallbackFor } = buildMatcher(rf, {
     figVecs: opts.figVecs || null,
     semFloor: opts.semFloor,
     highSemFloor: opts.highSemFloor,
@@ -1093,6 +1215,7 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
   // Global best-score-first allocation obeying both maxPerPlace (6) and maxPlacesPerFig (12).
   allPairs.sort((a, b) =>
     b.hit.score - a.hit.score ||
+    b.hit.priority - a.hit.priority ||
     b.hit.version - a.hit.version ||
     a.hit.id.localeCompare(b.hit.id) ||
     a.placeIdx - b.placeIdx
@@ -1107,6 +1230,9 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
     basePlaceCount.set(hit.baseId, (basePlaceCount.get(hit.baseId) || 0) + 1);
   }
 
+  const figIdxById = new Map(rf.map((f, idx) => [f.id, idx]));
+  const rescueOrder = [...rf].sort((a, b) => figureLinkPriority(b) - figureLinkPriority(a) || figureVersion(b) - figureVersion(a));
+
   // Rescue pass: if a figure met the floor & all guards for at least one place,
   // but every such place already filled its slots with multi-placed figures,
   // swap it into the lowest-scoring multi-placed slot so no covered figure is orphaned.
@@ -1118,7 +1244,6 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
         candsByFig.get(h.id).push({ placeIdx: i, hit: h });
       }
     }
-    const rescueOrder = [...rf].sort((a, b) => figureVersion(b) - figureVersion(a));
     for (const f of rescueOrder) {
       if ((figPlaceCount.get(f.id) || 0) > 0) continue;
       if ((basePlaceCount.get(figureBaseId(f)) || 0) > 0) continue;
@@ -1154,8 +1279,57 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
     }
   }
 
+  // No-orphans fallback: every remaining unplaced distinct figure/photo gets its single highest-scoring place even below the floor.
+  let fallbackCount = 0;
+  if (opts.noOrphans !== false && places.length > 0 && maxPerPlace >= 1) {
+    const placeContexts = places.map((p) => ({
+      ctx: buildTargetContext(p.phrases, p.sysHint, p.embedText, p),
+      bucketBoost: (p.bucket === "lessons" || p.bucket === "kb" || p.bucket === "clinix") ? 0.05 : 0,
+    }));
+    const tryPlaceCandidate = (cands, allowTitleDup) => {
+      for (const { placeIdx, hit } of cands) {
+        const cur = chosenHits[placeIdx];
+        const dup = (x) => x.baseId === hit.baseId || (!allowTitleDup && x.titleNorm === hit.titleNorm);
+        if (cur.length < maxPerPlace && !cur.some(dup)) {
+          cur.push(hit);
+          figPlaceCount.set(hit.id, 1);
+          basePlaceCount.set(hit.baseId, (basePlaceCount.get(hit.baseId) || 0) + 1);
+          return true;
+        }
+        let swapPos = -1;
+        for (let k = cur.length - 1; k >= 0; k--) {
+          if ((figPlaceCount.get(cur[k].id) || 0) >= 2 &&
+              !cur.some((x, xi) => xi !== k && dup(x))) {
+            swapPos = k;
+            break;
+          }
+        }
+        if (swapPos >= 0) {
+          const evicted = cur[swapPos];
+          figPlaceCount.set(evicted.id, figPlaceCount.get(evicted.id) - 1);
+          basePlaceCount.set(evicted.baseId, Math.max(0, (basePlaceCount.get(evicted.baseId) || 1) - 1));
+          cur[swapPos] = hit;
+          figPlaceCount.set(hit.id, 1);
+          basePlaceCount.set(hit.baseId, (basePlaceCount.get(hit.baseId) || 0) + 1);
+          return true;
+        }
+      }
+      return false;
+    };
+    for (const f of rescueOrder) {
+      if ((figPlaceCount.get(f.id) || 0) > 0) continue;
+      if ((basePlaceCount.get(figureBaseId(f)) || 0) > 0) continue;
+      const figIdx = figIdxById.get(f.id);
+      if (figIdx == null) continue;
+      const cands = scoreFallbackFor(figIdx, placeContexts, placeVecs);
+      if (tryPlaceCandidate(cands, false) || tryPlaceCandidate(cands, true)) {
+        fallbackCount++;
+      }
+    }
+  }
+
   for (const cur of chosenHits) {
-    cur.sort((a, b) => b.score - a.score || b.version - a.version || a.id.localeCompare(b.id));
+    cur.sort((a, b) => b.score - a.score || b.priority - a.priority || b.version - a.version || a.id.localeCompare(b.id));
   }
 
   for (let i = 0; i < places.length; i++) {
@@ -1212,6 +1386,7 @@ export function buildRedrawLinks(root = ROOT, opts = {}) {
     ...buckets,
   };
   if (opts.collectMeta) out._linkMeta = linkMeta;
+  Object.defineProperty(out, "_fallbackCount", { value: fallbackCount, enumerable: false });
   return out;
 }
 
@@ -1267,6 +1442,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       `prep (lessons ${c.lessons}, modules ${c.modules}, atlases ${c.atlases}), ` +
       `kb ${c.kb} (protocols ${c.protocols}), ` +
       `narke ${c.narke}, tokos ${c.tokos}, ophthalmos ${c.ophthalmos}, neo ${c.neo} ` +
+      `(fallback ${data._fallbackCount || 0}) ` +
       `(${Math.round(Buffer.byteLength(body) / 1024)} KB) -> ${outPath}`
     );
   }

@@ -263,6 +263,39 @@
     });
   }
 
+  var REDRAW_CREDIT = "Credits: StewardMD Original";
+
+  function redrawLegendOf(fig) {
+    if (!fig) return "";
+    var c = typeof fig.c === "string" ? fig.c : (typeof fig.caption === "string" ? fig.caption : "");
+    c = c.replace(/\s+/g, " ").trim();
+    if (c) return c;
+    var t = typeof fig.t === "string" ? fig.t : (typeof fig.title === "string" ? fig.title : "");
+    return t.replace(/\s+/g, " ").trim();
+  }
+
+  function redrawCaptionInnerHtml(fig, opts) {
+    opts = opts || {};
+    var title = (opts.showTitle !== false && fig && (fig.t || fig.title)) ? String(fig.t || fig.title).trim() : "";
+    var legend = (opts.legend != null ? String(opts.legend) : redrawLegendOf(fig)).trim();
+    var credit = String(opts.credit || REDRAW_CREDIT).trim();
+    var tCls = "smd-rfig-t" + (opts.titleClass ? " " + opts.titleClass : "");
+    var lCls = "smd-rfig-leg" + (opts.legendClass ? " " + opts.legendClass : "");
+    var cCls = "smd-rfig-cr" + (opts.creditClass ? " " + opts.creditClass : "");
+    var out = "";
+    if (title) out += '<b class="' + esc(tCls) + '">' + esc(title) + "</b>";
+    if (legend) out += '<span class="' + esc(lCls) + '">' + esc(legend) + "</span>";
+    if (credit) out += '<span class="' + esc(cCls) + '">' + esc(credit) + "</span>";
+    if (opts.extraHtml) out += String(opts.extraHtml);
+    return out;
+  }
+
+  function redrawCaptionHtml(fig, opts) {
+    opts = opts || {};
+    var capCls = "smd-rfig-cap" + (opts.captionClass ? " " + opts.captionClass : "");
+    return '<figcaption class="' + esc(capCls) + '">' + redrawCaptionInnerHtml(fig, opts) + "</figcaption>";
+  }
+
   function ensureLoadCSS() {
     var doc = root.document;
     if (!doc || !doc.head || doc.getElementById("kbFigLoadCSS")) return;
@@ -274,6 +307,10 @@
       ".kb-fig-loading .smd-wm{opacity:0}" +
       "img.kb-img-loading{opacity:0;visibility:hidden}" +
       "img.kb-img-loaded{opacity:1;visibility:visible;transition:opacity 200ms cubic-bezier(.23,1,.32,1)}" +
+      ".smd-rfig-cap{display:flex;flex-direction:column;gap:4px;margin:0}" +
+      ".smd-rfig-t{display:block;font-size:14px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}" +
+      ".smd-rfig-leg{display:block;font-size:13.5px;line-height:1.48;overflow-wrap:anywhere}" +
+      ".smd-rfig-cr{display:block;font-size:12px;font-weight:500;line-height:1.35;opacity:.78;overflow-wrap:anywhere}" +
       "img[data-kb-src],img[data-smd-rm],img[src*=\"/api/prep/bank/\"]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}" +
       "@media (prefers-reduced-motion:reduce){img.kb-img-loaded{transition:none}}";
     doc.head.appendChild(st);
@@ -456,6 +493,10 @@
   }
 
   var api = {
+    REDRAW_CREDIT: REDRAW_CREDIT,
+    redrawLegendOf: redrawLegendOf,
+    redrawCaptionInnerHtml: redrawCaptionInnerHtml,
+    redrawCaptionHtml: redrawCaptionHtml,
     render: render,
     wrap: wrap,
     isImage: isImage,

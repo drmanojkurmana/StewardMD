@@ -38,6 +38,11 @@
     table: "Table",
     flowchart: "Flowchart",
     anatomy: "Anatomy",
+    procedure: "Procedure",
+    clinical_photo: "Clinical photo",
+    photo: "Clinical photo",
+    microscopy: "Clinical photo",
+    ecg_tracing: "Clinical photo",
     other: "Figure"
   };
 
@@ -324,11 +329,13 @@
           var raw = ctx.items[hits[i].idx];
           if (!raw) continue;
           var rawId = String(raw.id || "");
-          var baseId = rawId.replace(/-v2$/, "");
+          var baseId = rawId.replace(/-(?:v2|g)$/, "");
           if (seen[baseId]) continue;
           seen[baseId] = true;
           if (!/-v2$/.test(rawId) && (baseId + "-v2") in ctx.idToIdx) {
             raw = ctx.items[ctx.idToIdx[baseId + "-v2"]] || raw;
+          } else if (/-g$/.test(rawId) && (baseId in ctx.idToIdx)) {
+            raw = ctx.items[ctx.idToIdx[baseId]] || raw;
           }
           var item = viewerItem(raw);
           if (item) {

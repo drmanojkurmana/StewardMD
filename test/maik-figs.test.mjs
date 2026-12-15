@@ -65,11 +65,13 @@ test("BM25 reuses maik-lite-rag.js over title + fact + tags and applies BM_MIN f
   const missed = await F.search("Seldinger", { force: true, rag: RAG, data: sample, bmMin: 999 });
   assert.deepEqual(missed, []);
 
-  // Paired v1/v2 figures never occupy both slots and v2 is preferred over v1
+  // Paired v1/v2/-g figures never occupy both slots; -v2 beats v1/-g, and PHOTO_PREMIUM beats -g
   const paired = [
     { id: "rdf-dup-1", s: "/api/prep/bank/figs-redraw/a/dup-1.webp", t: "Seldinger vascular cannulation", c: "Guidewire central venous catheter placement.", a: "A", tg: ["seldinger", "guidewire"], sys: "Critical care", k: "diagram", ar: 1 },
+    { id: "rdf-dup-1-g", s: "/api/prep/bank/figs-redraw/a/dup-1-g.webp", t: "Seldinger vascular cannulation", c: "Guidewire central venous catheter placement.", a: "A", tg: ["seldinger", "guidewire"], sys: "Critical care", k: "diagram", ar: 1 },
     { id: "rdf-dup-1-v2", s: "/api/prep/bank/figs-redraw/a/dup-1-v2.webp", t: "Seldinger vascular cannulation", c: "Guidewire central venous catheter placement.", a: "A", tg: ["seldinger", "guidewire"], sys: "Critical care", k: "diagram", ar: 1 },
-    { id: "rdf-other-2", s: "/api/prep/bank/figs-redraw/a/other-2.webp", t: "Central venous catheter anatomy", c: "Internal jugular vein Seldinger cannulation landmarks.", a: "B", tg: ["central venous catheter", "seldinger"], sys: "Critical care", k: "diagram", ar: 1 },
+    { id: "rdf-photo-2", s: "/api/prep/bank/figs-redraw/a/photo-2.webp", t: "Central venous catheter anatomy", c: "Internal jugular vein Seldinger cannulation landmarks.", a: "B", tg: ["central venous catheter", "seldinger"], sys: "Critical care", k: "clinical_photo", ar: 1 },
+    { id: "rdf-photo-2-g", s: "/api/prep/bank/figs-redraw/a/photo-2-g.webp", t: "Central venous catheter anatomy", c: "Internal jugular vein Seldinger cannulation landmarks.", a: "B", tg: ["central venous catheter", "seldinger"], sys: "Critical care", k: "clinical_photo", ar: 1 },
     { id: "rdf-pad-1", s: "/api/prep/bank/figs-redraw/a/pad-1.webp", t: "Malaria life cycle", c: "Plasmodium sporozoite liver stage.", a: "C", tg: ["malaria"], sys: "Medicine", k: "diagram", ar: 1 },
     { id: "rdf-pad-2", s: "/api/prep/bank/figs-redraw/a/pad-2.webp", t: "Retinal detachment", c: "Photoreceptor separation fundus exam.", a: "D", tg: ["retina"], sys: "Eye", k: "diagram", ar: 1 },
     { id: "rdf-pad-3", s: "/api/prep/bank/figs-redraw/a/pad-3.webp", t: "Pneumothorax chest drain", c: "Pleural space decompression intercostal tube.", a: "E", tg: ["pneumothorax"], sys: "Respiratory", k: "diagram", ar: 1 }
@@ -77,7 +79,8 @@ test("BM25 reuses maik-lite-rag.js over title + fact + tags and applies BM_MIN f
   const deduped = await F.search("Seldinger guidewire central venous catheter", { force: true, rag: RAG, data: paired, bmMin: 1 });
   assert.equal(deduped.length, 2);
   assert.equal(deduped[0].id, "rdf-dup-1-v2");
-  assert.equal(deduped[1].id, "rdf-other-2");
+  assert.equal(deduped[1].id, "rdf-photo-2");
+  assert.equal(deduped[1].k, "Clinical photo");
 });
 
 test("RRF fusion (k=60) combines BM25 + dense, respects relevance floor, caps at 2", () => {
@@ -125,7 +128,7 @@ test("int8 dense vectors + hybrid search work when embedder is ready and degrade
   assert.equal(bmOnly[0].id, "rdf-b");
 });
 
-test("build-figs-vec helpers strip internal provenance and bundle data matches 4,598-figure bank (incl. 5 procedures)", () => {
+test("build-figs-vec helpers strip internal provenance and bundle data matches 8,163-figure bank (incl. 5 procedures + 3,531 photos)", () => {
   const compacted = compactFigure({
     id: "rdf-x", src: "/api/prep/bank/figs-redraw/x.webp", title: "T", caption: "C", alt: "A",
     tags: ["t1"], system: "Cardiology", kind: "diagram", w: 1600, h: 800,
@@ -138,10 +141,10 @@ test("build-figs-vec helpers strip internal provenance and bundle data matches 4
   const data = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-data.json", import.meta.url), "utf8"));
   const vecMeta = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-vec.json", import.meta.url), "utf8"));
   const vecBin = readFileSync(new URL("../kb/ai/maik-figs-vec.i8", import.meta.url));
-  assert.equal(data.items.length, 4598);
-  assert.equal(vecMeta.rows, 4598);
-  assert.equal(vecMeta.ids.length, 4598);
-  assert.equal(vecBin.byteLength, 4598 * 768);
+  assert.equal(data.items.length, 8163);
+  assert.equal(vecMeta.rows, 8163);
+  assert.equal(vecMeta.ids.length, 8163);
+  assert.equal(vecBin.byteLength, 8163 * 768);
   assert.equal(vecMeta.dims, 768);
   assert.equal(vecMeta.docPrefix, "title: none | text: ");
   assert.equal(vecMeta.queryPrefix, "task: search result | query: ");

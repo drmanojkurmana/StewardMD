@@ -217,9 +217,15 @@
           var sys = (meta.systems || []).filter(function (s) { return s.slug === slug; })[0];
           var baseP = fetchJSON(BASE + slug + ".json");
           if (!sys || !sys.redrawCount) return baseP.then(function (j) { return j.items || []; });
-          var redP = fetchJSON(BASE + slug + "-redraw.json").catch(function () { return { items: [] }; });
-          return Promise.all([baseP, redP]).then(function (res) {
-            return (res[0].items || []).concat(res[1].items || []);
+          var redPs = [fetchJSON(BASE + slug + "-redraw.json").catch(function () { return { items: [] }; })];
+          var parts = sys.redrawParts || 1;
+          for (var pi = 2; pi <= parts; pi++) {
+            redPs.push(fetchJSON(BASE + slug + "-redraw-" + pi + ".json").catch(function () { return { items: [] }; }));
+          }
+          return Promise.all([baseP].concat(redPs)).then(function (res) {
+            var out = res[0].items || [];
+            for (var ri = 1; ri < res.length; ri++) out = out.concat(res[ri].items || []);
+            return out;
           });
         });
     loading[slug] = p.then(function (items) {
@@ -411,18 +417,24 @@
     if (!e) { v.hidden = true; return; }
     S.scale = 1;
     var credit = attributionText(e);
+    var isRf = isBankEntry(e);
+    var capMeta = isRf
+      ? ((G.KBFigure && G.KBFigure.redrawCaptionInnerHtml)
+          ? G.KBFigure.redrawCaptionInnerHtml(e, { showTitle: false, legendClass: "igl-vcap", creditClass: "igl-vcredit" })
+          : ('<span class="smd-rfig-leg igl-vcap">' + esc(e.c || e.t || "") + '</span><span class="smd-rfig-cr igl-vcredit">Credits: StewardMD Original</span>'))
+      : ('<p class="igl-vcap">' + esc(e.c) + "</p>" + (credit ? '<p class="igl-vcredit">' + esc(credit) + "</p>" : ""));
     v.hidden = false;
     v.innerHTML = '<div class="igl-vbar"><button type="button" class="igl-vclose" data-igl="vclose" aria-label="Close viewer">‹</button>' +
       '<span class="igl-vpos">' + (S.vi + 1) + " of " + S.list.length.toLocaleString() + '</span>' +
       '<button type="button" class="igl-vnav" data-igl="vprev" aria-label="Previous image">‹ Prev</button>' +
       '<button type="button" class="igl-vnav" data-igl="vnext" aria-label="Next image">Next ›</button>' +
       (G.SMD_IMGZOOM ? '<button type="button" class="igl-vnav" data-igl="vreport" aria-label="Report this image">Report</button>' : "") + '</div>' +
-      '<div class="igl-vstage">' + (animBase(e)
+      '<figure class="igl-vfig"><div class="igl-vstage">' + (animBase(e)
         ? '<video class="igl-vimg" autoplay loop muted playsinline disablepictureinpicture aria-label="' + esc(e.a || e.t) + '"></video>'
         : '<img class="igl-vimg" ' + libImgAttrs(e.s) + ' alt="' + esc(e.a || e.t) + '" draggable="false">') + '</div>' +
-      '<div class="igl-vmeta"><h2>' + esc(e.t) + '</h2><p class="igl-vcap">' + esc(e.c) + "</p>" +
+      '<figcaption class="igl-vmeta"><h2>' + esc(e.t) + "</h2>" + capMeta +
       '<p class="igl-vfrom">From ' + esc(e.f) + (e.rn && e.rn !== e.t ? ": " + esc(e.lk === "kb" && e.kn ? e.kn : e.rn) : "") + " · " + esc(e.k) + "</p>" +
-      (credit ? '<p class="igl-vcredit">' + esc(credit) + "</p>" : "") + viewerLinks(e) + "</div>";
+      viewerLinks(e) + "</figcaption></figure>";
     if (animBase(e)) playAnim(v.querySelector("video.igl-vimg"), e);
     bindViewerTouch(v);
   }

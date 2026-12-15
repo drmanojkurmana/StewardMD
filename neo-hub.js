@@ -346,10 +346,14 @@
       slot.innerHTML = '<div class="nh-redraw-grid" role="group" aria-label="Redrawn clinical figures">' + list.map(function (f, i) {
         var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
         var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+        var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+          ? G.KBFigure.redrawCaptionHtml(f, { extraHtml: '<span class="nh-work">Tap to enlarge</span>' })
+          : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t">' + esc(f.t || "") + "</b>" +
+            (f.c ? '<span class="smd-rfig-leg">' + esc(f.c) + "</span>" : "") +
+            '<span class="smd-rfig-cr">Credits: StewardMD Original</span><span class="nh-work">Tap to enlarge</span></figcaption>');
         return '<figure class="nh-redraw-fig"><button type="button" class="nh-redraw-btn" data-rf-i="' + i + '" aria-label="Enlarge figure: ' + esc(f.t || "Figure") + '">' +
           '<img class="nh-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
-          '<figcaption><b>' + esc(f.t || "") + "</b>" + (f.c ? "<span>" + esc(f.c) + "</span>" : "") +
-          '<span class="nh-work">' + esc(f.o || "StewardMD original") + " · Tap to enlarge</span></figcaption></figure>";
+          figCap + "</figure>";
       }).join("") + "</div>";
       if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(slot, { selector: "img.nh-redraw-img" });
       [].forEach.call(slot.querySelectorAll("[data-rf-i]"), function (b) {
@@ -360,7 +364,7 @@
           if (G.SMD_IMGLIB && G.SMD_IMGLIB.openList) { G.SMD_IMGLIB.openList(list, idx); return; }
           if (G.PREP_VIEWER && G.PREP_VIEWER.open) {
             var u = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(item.s) : item.s;
-            G.PREP_VIEWER.open({ src: u, alt: item.a || item.t || "", caption: item.c || item.t || "", from: b });
+            G.PREP_VIEWER.open({ src: u, alt: item.a || item.t || "", caption: item.c || item.t || "", legend: item.c || item.t || "", isRedraw: true, from: b });
           }
         });
       });
