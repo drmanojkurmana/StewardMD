@@ -78,6 +78,15 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   (polyp glare 1.3 to 1.8%, inside the real range). Still orange because the colon wall is (item 9). Barrett's is not
   modelled, so not compared. UC Mayo drill from LIMUC stills: not built, because the drill engine renders every still
   from the model and has no image-still path (`drillQuestion` and `renderDrillQ`); needs a small image path first.
+- **Colon, first pass (`edl12`, 2026-12-15, partial):** colour, contrast and dark lumen already matched HyperKvasir
+  normal colon (sim L 43 / Lsd 15 / chroma 40 / hue 47 / dark 9%; HyperKvasir bbps 2-3: 40 / 14 / 37 / 44 / 12%;
+  REAL-Colon frames are brighter and redder, L 53 / chroma 50, as they are mostly close-wall withdrawal; LIMUC Mayo 0 is
+  a cooler processor, chroma 27 / hue 58). Changed in the real look: a finer, denser vessel tree; haustral folds 0.42
+  deep and valves of Houston both kept off the nearest rings (they pulled the wall inside the view and the hole fill
+  drew white radial streaks); no droplet or fine wet-film glitter on colonic mucosa, a coarser wet relief instead that
+  gives a few crisp blob glints (sim glare p90 1.0% vs REAL-Colon 2.6%, median 0 vs 0.65%). Left to do: real colon is
+  wetter (more glints) and its folds read as concentric rings with dark gaps behind (needs occlusion-like shading); the
+  near rectal wall still shows radial streaks at the rim; the triangular transverse colon was not compared.
 - **Real look (`edl3`, flag `smd_endolab_real`, default ON; `"0"` or `?endolabreal=0` turns it off):** the squamous and
   gastric lining use real mucosa tiles in `assets/endolab/` (made from HyperKvasir Z-line photos, CC BY 4.0; tiles by the
   agy worker, then high-passed so only fine real detail repeats), a palisade tile above the Z-line and a real Z-line band

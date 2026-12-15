@@ -146,16 +146,18 @@
       if (seg.id === "rectum") {
         // Valves of Houston: three half-moon shelves on alternating sides.
         var vs = [[5, 3], [8, 9], [11, 3]];
-        for (var i = 0; i < 3; i++) { k = gauss(s - vs[i][0], 0.38) * clockMask(th, vs[i][1], 4.6); m *= 1 - 0.32 * k; crest = Math.max(crest, k); }
+        for (var i = 0; i < 3; i++) { k = gauss(s - vs[i][0], 0.38) * clockMask(th, vs[i][1], 4.6) * (REAL ? smooth((s - st.s - 0.6) / 0.9) : 1); m *= 1 - 0.32 * k; crest = Math.max(crest, k); }
       } else if (seg.foldKind === "haustra") {
         // Haustral folds: three crescents per round, staggered along the bowel; in the transverse colon they line
         // the three flat sides of the triangle.
-        var fh = 0.3 * (1.25 - 0.5 * air);
+        // Real look: deeper folds (the receding crescents of real colonoscopy), kept off the nearest rings so the wall
+        // never pulls inside the view at the rim.
+        var fh = (REAL ? 0.42 : 0.3) * (1.25 - 0.5 * air), fnr = REAL ? smooth((s - st.s - 0.6) / 0.9) : 1;
         for (var j = 0; j < 3; j++) {
           var hp = (s - seg.from) / seg.folds - j / 3, hk = Math.round(hp);
           d = (hp - hk) * seg.folds;
           var a0 = seg.shape === "tri" ? 0.914 + j * TAU / 3 : j * TAU / 3 + hash(hk * 3 + j + seg.from) * 0.9;
-          k = gauss(d, 0.3) * angMask(th, a0, 1.45);
+          k = gauss(d, 0.3) * angMask(th, a0, 1.45) * fnr;
           m *= 1 - fh * k; crest = Math.max(crest, k);
         }
       }
@@ -605,9 +607,10 @@
     "  }",
     // Colonic: a clear network of branching submucosal vessels, glossy.",
     "  if(wCo>0.0){",
-    "    float big=vessel(p*1.4,0.018)*fadeF(lod,1.4), mid=vessel(p*3.2,0.03)*fadeF(lod,3.2), fine=vessel(p*7.0,0.05)*fadeF(lod,7.0);",
-    "    alb=mix(alb,vec3(0.60,0.20,0.27),wCo*vstr*clamp(big*0.75+mid*0.45+fine*0.25,0.0,1.0));",
-    "    h+=wCo*0.06*fbm(p*10.0)*fadeF(lod,10.0); spec=mix(spec,1.1,wCo); shin=mix(shin,80.0,wCo);",
+    // Real look: a finer, denser branching tree (real colon vessels are delicate, not thick loops).
+    "    float big= uReal>0.5 ? vessel(p*2.3,0.011)*fadeF(lod,2.3) : vessel(p*1.4,0.018)*fadeF(lod,1.4), mid= uReal>0.5 ? vessel(p*4.8,0.022)*fadeF(lod,4.8) : vessel(p*3.2,0.03)*fadeF(lod,3.2), fine=vessel(p*(uReal>0.5?10.0:7.0),0.05)*fadeF(lod,10.0);",
+    "    alb=mix(alb,uReal>0.5 ? vec3(0.66,0.27,0.3) : vec3(0.60,0.20,0.27),wCo*vstr*clamp(uReal>0.5 ? big*0.6+mid*0.5+fine*0.3 : big*0.75+mid*0.45+fine*0.25,0.0,1.0));",
+    "    h+=wCo*(uReal>0.5?0.012:0.06)*fbm(p*10.0)*fadeF(lod,10.0); spec=mix(spec,1.5,wCo); shin=mix(shin,60.0,wCo);",
     "  }",
     // Raised lesion (polyp): redder, lobulated, a pit pattern, fewer vessels.
     "  if(wLe>0.0){",
@@ -624,7 +627,7 @@
     "  if(wNo>0.0){ alb=mix(alb,alb*(0.92+0.16*vn(p*9.0)),wNo); h+=wNo*hs*0.2*vn(p*5.0); spec=mix(spec,0.6,wNo); shin=mix(shin,40.0,wNo); }",
     "  if(tex && wZb>0.0){ alb=mix(alb,tZb*(0.92+0.16*hSq),wZb); }",
     // Fold crests catch a little paler colour.
-    "  alb=mix(alb,min(alb*1.12+0.03,vec3(1.0)),vMat.x*(uReal>0.5?0.12:0.4));",
+    "  alb=mix(alb,min(alb*1.12+0.03,vec3(1.0)),vMat.x*(uReal>0.5?0.12+0.3*wCo:0.4));",
     // Colon residue: patches of stool and cloudy fluid where the preparation is poor.
     "  if(!obj && vMat.y>0.02){",
     "    float n=fbm(p*1.1+2.0); float pch=smoothstep(1.0-vMat.y*0.75,1.06-vMat.y*0.75,n);",
@@ -736,13 +739,13 @@
     "  N=normalize(abs(det)*N-grad*0.22*(1.0-uContact));",
     // The wet film: a finer, stronger relief used only for the specular glints.
     "  vec3 pw= uReal>0.5 ? vec3(p.x*4.0,p.y*16.0,p.z*16.0) : p*9.0;",
-    "  float wet=(vn(pw)*0.65+vn(pw*2.3)*0.35)*fadeF(lod,30.0)*(1.0-wSh)*(obj?0.3*(1.0-wLe):1.0); float dwx=dFdx(wet), dwy=dFdy(wet);",
-    "  vec3 Ns=normalize(abs(det)*N0-(grad*0.4+sign(det)*(dwx*r1+dwy*r2)*(uReal>0.5?0.13*(1.0-0.75*max(wGa,wDu)):0.06))*(1.0-uContact));",
+    "  float wet=(vn(pw)*0.65+vn(pw*2.3)*0.35)*fadeF(lod,30.0)*(1.0-wSh)*(obj?0.3*(1.0-wLe):1.0)*(1.0-0.95*wCo*uReal); wet+=wCo*uReal*smoothstep(0.55,0.8,vn(vec3(p.x*3.0,p.y*7.0,p.z*7.0)))*0.6*fadeF(lod,7.0); float dwx=dFdx(wet), dwy=dFdy(wet);",
+    "  vec3 Ns=normalize(abs(det)*N0-(grad*0.4+sign(det)*(dwx*r1+dwy*r2)*(uReal>0.5?0.13*(1.0-0.75*max(max(wGa,wDu),0.8*wCo)):0.06))*(1.0-uContact));",
     // Specular anti-aliasing: where the wet normal swings within a pixel (a sharp ulcer rim seen far off), widen and
     // dim the glint, so it reads as a soft sheen instead of crawling white pixels.
     "  float gl2=dot(grad,grad)/max(det*det,1e-12); float aa=1.0/(1.0+gl2*0.02);",
     "  spec*=aa; shin=mix(12.0,shin,aa);",
-    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.9*(1.0-0.7*step(s,15.8)*(1.0-dry))*(1.0-0.45*wGa); drop=smoothstep(0.80,0.86,vn(p*26.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,26.0)*(1.0-wGa)*(1.0-wDu)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
+    "  float drop=0.0; if(uReal>0.5 && !obj){ spec*=1.9*(1.0-0.7*step(s,15.8)*(1.0-dry))*(1.0-0.45*wGa); drop=smoothstep(0.80,0.86,vn(p*26.0+1.3))*smoothstep(0.35,0.7,vn(p*1.3+5.0))*fadeF(lod,26.0)*(1.0-wGa)*(1.0-wDu)*(1.0-wCo)*(1.0-dry)*(1.0-0.9*step(s,15.8)); }",
     "  vec3 V=normalize(-vPos);",
     "  if(dot(N,V)<0.0 && !obj){ N=-N; Ns=-Ns; }",
     "  vec3 a=pow(clamp(alb,0.0,1.0),vec3(2.2));",
@@ -764,7 +767,7 @@
     "  if(uReal>0.5){ col*=uWb; }",
     // A real sensor clips on wet glints: the broad part of the specular burns to white after the tone curve (matched to
     // HyperKvasir Z-line frames: ~0.3% of the view white in a typical frame).
-    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.98,0.96)*max(hl*min(uExp,1.6)-0.35-0.4*wGa,0.0)*2.0; }",
+    "  if(uReal>0.5){ float L0=max(dot(col,vec3(0.3,0.5,0.2)),1e-5); float Lt=1.0-exp(-L0*uExp); col=col*(Lt/L0); col=col+max(col-1.0,0.0).r*vec3(0.0,0.35,0.3); col+=vec3(1.0,0.98,0.96)*max(hl*min(uExp,1.6)-0.35-0.4*wGa+0.15*wCo,0.0)*2.0; }",
     "  else { col=vec3(1.0)-exp(-col*uExp); }",
     "  col=pow(col,vec3(1.0/2.2));",
     "  gl_FragColor=vec4(col,1.0);",

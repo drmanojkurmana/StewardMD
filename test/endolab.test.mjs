@@ -485,3 +485,16 @@ test('disease look: ragged erosions with pale slough, adenoma surface pattern, a
   // The LA still sits 1.5 cm above the breaks, close enough to see them as a real photo does.
   for (const g of ['A', 'B', 'C', 'D']) { const st = R.drillState(Object.assign(M.drillQuestion(5, 'la'), { cls: g })); assert.ok(Math.abs(st.s - (M.esophAt(g) - 1.5)) < 1e-9, g); }
 });
+
+test('colon real look: fine vessel tree, deeper haustra kept off the near rings, no glitter', () => {
+  const fs = GL.FS;
+  assert.ok(/vessel\(p\*2\.3,0\.011\)/.test(fs), 'finer, denser colon vessels in the real look');
+  assert.ok(/\(1\.0-wCo\)\*\(1\.0-dry\)/.test(fs) && /0\.95\*wCo\*uReal/.test(fs), 'no droplet or wet-film glitter on colonic mucosa');
+  const st = M.newState('colon-screen', 3); st.s = 30; st.air = 0.5;
+  let lo = 9; for (let s = 31; s < 36; s += 0.05) for (let j = 0; j < 64; j++) lo = Math.min(lo, GL.wallAt(st, s, j / 64 * Math.PI * 2, 0).m);
+  assert.ok(lo < 0.7, 'haustral folds narrow the lumen ' + lo);
+  let near = 9; for (let j = 0; j < 64; j++) near = Math.min(near, GL.wallAt(st, 30.3, j / 64 * Math.PI * 2, 0).m);
+  assert.ok(near > 0.95, 'no fold on the nearest ring ' + near);
+  const r = M.newState('colon-screen', 3); r.s = 7.6; let nr = 9; for (let j = 0; j < 64; j++) nr = Math.min(nr, GL.wallAt(r, 7.9, j / 64 * Math.PI * 2, 0).m);
+  assert.ok(nr > 0.95, 'no valve of Houston on the nearest ring ' + nr);
+});
