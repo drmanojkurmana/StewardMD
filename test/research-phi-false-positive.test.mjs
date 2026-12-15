@@ -143,6 +143,8 @@ describe("False-positive prevention across all PHI layers", () => {
     "complete response CR rate AML",
     "MRN complex DNA repair",
     "outcomes 2019 2020 2021 meta-analysis",
+    "Youden cut-off at 217500.0 kiloplatelets/mL",
+    "platelets at 217500 cells/uL",
 
     // Grok phone negatives
     "SGLT2 inhibitors in heart failure",

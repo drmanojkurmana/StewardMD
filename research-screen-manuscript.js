@@ -3609,10 +3609,50 @@
       }
       var hasHeavyResults = !!(input.masterchart || (input.resultsText && String(input.resultsText).length > 1200) ||
         (input.notes && String(input.notes).length > 2200) || (Array.isArray(input.backgroundRefs) && input.backgroundRefs.length >= 6));
+      var hasMcOrLargeRes = !!(input.masterchart || (input.resultsText && String(input.resultsText).length > 1000));
       var isSplitWhole = hasHeavyResults && !(input.draftOption && input.draftOption.sectionId) && !(Array.isArray(input.sectionIds) && input.sectionIds.length);
       var pass1Payload = isSplitWhole
-        ? es5Extend(input, { sectionIds: ["abstract", "methods", "results"] })
+        ? es5Extend(input, hasMcOrLargeRes ? { sectionIds: ["abstract", "methods"], fetchBackgroundRefs: false } : { sectionIds: ["abstract", "methods", "results"] })
         : input;
+
+      function mergeDraftPassInto(targetRes, nextRes) {
+        var dt = targetRes && (targetRes.draft || targetRes);
+        var dn = nextRes && (nextRes.draft || nextRes);
+        if (dt && dn && Array.isArray(dn.sections)) {
+          if (!Array.isArray(dt.sections)) dt.sections = [];
+          var seenIds = {};
+          for (var mi = 0; mi < dt.sections.length; mi++) {
+            if (dt.sections[mi] && dt.sections[mi].id) seenIds[String(dt.sections[mi].id).toLowerCase()] = true;
+          }
+          for (var mj = 0; mj < dn.sections.length; mj++) {
+            var sn = dn.sections[mj];
+            if (sn && sn.id && !seenIds[String(sn.id).toLowerCase()]) {
+              seenIds[String(sn.id).toLowerCase()] = true;
+              dt.sections.push(sn);
+            }
+          }
+          var refsMerged = Array.isArray(dt.references) ? dt.references.slice() : [];
+          var seenRk = {};
+          for (var rk1 = 0; rk1 < refsMerged.length; rk1++) {
+            if (refsMerged[rk1] && refsMerged[rk1].key) seenRk[refsMerged[rk1].key] = true;
+          }
+          var refsN = Array.isArray(dn.references) ? dn.references : [];
+          for (var rk2 = 0; rk2 < refsN.length; rk2++) {
+            if (refsN[rk2] && refsN[rk2].key && !seenRk[refsN[rk2].key]) {
+              seenRk[refsN[rk2].key] = true;
+              refsMerged.push(refsN[rk2]);
+            }
+          }
+          if (refsMerged.length) dt.references = refsMerged;
+          if (nextRes && nextRes.costInr != null && targetRes && targetRes.costInr != null) {
+            targetRes.costInr = Math.round((Number(targetRes.costInr) + Number(nextRes.costInr)) * 100) / 100;
+          }
+          if (nextRes && nextRes.costMt != null && targetRes && targetRes.costMt != null) {
+            targetRes.costMt = Math.round(Number(targetRes.costMt) + Number(nextRes.costMt));
+          }
+        }
+        return targetRes;
+      }
 
       return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
         task: "manuscript_draft",
@@ -3620,68 +3660,72 @@
       }).then(function (res) {
         var d1 = res && (res.draft || res);
         var secs1 = (d1 && Array.isArray(d1.sections)) ? d1.sections : [];
-        var hasIntroAndDisc = false;
-        var hasI = false, hasD = false;
+        var present1 = {};
         for (var c1 = 0; c1 < secs1.length; c1++) {
           var cid1 = secs1[c1] && String(secs1[c1].id || "").toLowerCase();
-          if (cid1 === "introduction" && String(secs1[c1].text || "").trim()) hasI = true;
-          if (cid1 === "discussion" && String(secs1[c1].text || "").trim()) hasD = true;
+          if (cid1 && String(secs1[c1].text || "").trim()) present1[cid1] = true;
         }
-        hasIntroAndDisc = hasI && hasD;
+
+        function buildFollowPassInput(secIds, withBgRefs, sourceRes) {
+          var fp = es5Extend(input, {
+            sectionIds: secIds
+          });
+          var srcDraft = sourceRes ? (sourceRes.draft || sourceRes) : d1;
+          fp.fetchBackgroundRefs = false;
+          if (withBgRefs) {
+            if (srcDraft && Array.isArray(srcDraft.backgroundRefs) && srcDraft.backgroundRefs.length) {
+              fp.backgroundRefs = srcDraft.backgroundRefs;
+            } else if (d1 && Array.isArray(d1.backgroundRefs) && d1.backgroundRefs.length) {
+              fp.backgroundRefs = d1.backgroundRefs;
+            } else if (srcDraft && Array.isArray(srcDraft.references) && srcDraft.references.length) {
+              fp.backgroundRefs = srcDraft.references.filter(function (rf) { return rf && !rf.studyId; });
+            }
+          } else {
+            fp.backgroundRefs = [];
+          }
+          return fp;
+        }
 
         var pass2Promise;
-        if (isSplitWhole && !hasIntroAndDisc) {
-          var pass2Input = es5Extend(input, {
-            sectionIds: ["introduction", "discussion", "declarations"],
-            existingSections: secs1.map(function (s1) {
-              return { id: s1.id, heading: s1.heading, text: String(s1.text || "").slice(0, 900) };
-            })
-          });
-          if (d1 && Array.isArray(d1.backgroundRefs) && d1.backgroundRefs.length) {
-            pass2Input.backgroundRefs = d1.backgroundRefs;
-            pass2Input.fetchBackgroundRefs = false;
-          } else if (d1 && Array.isArray(d1.references) && d1.references.length) {
-            pass2Input.backgroundRefs = d1.references.filter(function (rf) { return rf && !rf.studyId; });
-            pass2Input.fetchBackgroundRefs = false;
+        if (isSplitWhole && hasMcOrLargeRes) {
+          var pChain = Promise.resolve(res);
+          if (!present1.introduction) {
+            pChain = pChain.then(function (acc) {
+              var introIn = es5Extend(input, { sectionIds: ["introduction"], fetchBackgroundRefs: true });
+              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+                task: "manuscript_draft",
+                input: introIn
+              }).then(function (resI) {
+                var di = resI && (resI.draft || resI);
+                if (di && Array.isArray(di.backgroundRefs) && di.backgroundRefs.length && d1) {
+                  d1.backgroundRefs = di.backgroundRefs;
+                }
+                return mergeDraftPassInto(acc, resI);
+              });
+            });
           }
+          if (!present1.results) {
+            pChain = pChain.then(function (acc) {
+              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+                task: "manuscript_draft",
+                input: buildFollowPassInput(["results"], false, acc)
+              }).then(function (resR) { return mergeDraftPassInto(acc, resR); });
+            });
+          }
+          if (!present1.discussion) {
+            pChain = pChain.then(function (acc) {
+              return SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
+                task: "manuscript_draft",
+                input: buildFollowPassInput(["discussion", "declarations"], true, acc)
+              }).then(function (resD) { return mergeDraftPassInto(acc, resD); });
+            });
+          }
+          pass2Promise = pChain;
+        } else if (isSplitWhole && !(present1.introduction && present1.discussion)) {
           pass2Promise = SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(pid) + "/ai-draft", {
             task: "manuscript_draft",
-            input: pass2Input
-          }).then(function (res2) {
-            var d2 = res2 && (res2.draft || res2);
-            if (d1 && d2 && Array.isArray(d2.sections)) {
-              var seenIds1 = {};
-              for (var m1 = 0; m1 < secs1.length; m1++) {
-                if (secs1[m1] && secs1[m1].id) seenIds1[String(secs1[m1].id).toLowerCase()] = true;
-              }
-              for (var m2 = 0; m2 < d2.sections.length; m2++) {
-                var s2 = d2.sections[m2];
-                if (s2 && s2.id && !seenIds1[String(s2.id).toLowerCase()]) {
-                  secs1.push(s2);
-                }
-              }
-              var refsMerged = Array.isArray(d1.references) ? d1.references.slice() : [];
-              var seenRk = {};
-              for (var rk1 = 0; rk1 < refsMerged.length; rk1++) {
-                if (refsMerged[rk1] && refsMerged[rk1].key) seenRk[refsMerged[rk1].key] = true;
-              }
-              var refs2 = Array.isArray(d2.references) ? d2.references : [];
-              for (var rk2 = 0; rk2 < refs2.length; rk2++) {
-                if (refs2[rk2] && refs2[rk2].key && !seenRk[refs2[rk2].key]) {
-                  seenRk[refs2[rk2].key] = true;
-                  refsMerged.push(refs2[rk2]);
-                }
-              }
-              if (refsMerged.length) d1.references = refsMerged;
-              if (res2 && res2.costInr != null && res && res.costInr != null) {
-                res.costInr = Math.round((Number(res.costInr) + Number(res2.costInr)) * 100) / 100;
-              }
-              if (res2 && res2.costMt != null && res && res.costMt != null) {
-                res.costMt = Math.round(Number(res.costMt) + Number(res2.costMt));
-              }
-            }
-            return res;
-          });
+            input: buildFollowPassInput(["introduction", "discussion", "declarations"], true)
+          }).then(function (res2) { return mergeDraftPassInto(res, res2); });
         } else {
           pass2Promise = Promise.resolve(res);
         }
@@ -6701,10 +6745,16 @@
       return "Investigation";
     }
     if (tlEntries.length) {
+      var cfHelper = G.RESEARCH_CASEFILE;
       var tlRows = [];
       for (var ti = 0; ti < tlEntries.length; ti++) {
         var e = tlEntries[ti];
-        var when = (e.day != null ? ("Day " + e.day) : "Undated") + (e.date ? (" (" + e.date + ")") : "");
+        var baseWhen = e.day != null
+          ? ("Day " + e.day)
+          : ((e.relativeWhen && String(e.relativeWhen).trim()) ||
+             (cfHelper && typeof cfHelper.relativeWhen === "function" ? cfHelper.relativeWhen(e) : "") ||
+             "Clinical course");
+        var when = baseWhen + (e.date ? (" (" + e.date + ")") : "");
         var cleanEvent = String(e.text || "").replace(/^(?:Presenting complaint|Diagnosis|Treatment|Outcome|Follow-up):\s*/i, "");
         tlRows.push([when, phaseOfTl(e.text), cleanEvent]);
       }
