@@ -337,8 +337,16 @@
     var sel = opts.selector || "img.kbr-media, img.kbp-diagram-img, .igl-strip-it img";
     var imgs = container.querySelectorAll(sel);
     for (var i = 0; i < imgs.length; i++) (function (img) {
-      if (img._kbFigWired) return;
-      img._kbFigWired = 1;
+      var rawSrc = img.getAttribute("data-kb-src") || img.getAttribute("src") || "";
+      if (!rawSrc || rawSrc.charAt(0) === "#") return;
+      var fullUrl = apiUrl(rawSrc);
+      var bp = img.getAttribute("data-smd-rm") || gatedBankPath(fullUrl);
+      var curAttr = img.getAttribute("src") || "";
+      var rmState = img.getAttribute("data-smd-rm-state") || "";
+      // Re-wire if a DOM morpher (e.g. consecutive lesson steps) reused this <img> for a new URL or reset src to BLANK
+      if (img._kbFigWired === fullUrl && (!bp || (curAttr && curAttr !== BLANK) || rmState === "loading")) return;
+      img._kbFigWired = fullUrl;
+      if (img._kbIo) { try { img._kbIo.disconnect(); } catch (e) {} img._kbIo = null; }
       try {
         img.draggable = false;
         if (img.setAttribute) img.setAttribute("draggable", "false");
@@ -353,12 +361,7 @@
         img._kbCtx = 1;
         img.addEventListener("contextmenu", function (e) { if (e && e.preventDefault) e.preventDefault(); });
       }
-      var rawSrc = img.getAttribute("data-kb-src") || img.getAttribute("src") || "";
-      if (!rawSrc || rawSrc.charAt(0) === "#") return;
-      var fullUrl = apiUrl(rawSrc);
-      var bp = img.getAttribute("data-smd-rm") || gatedBankPath(fullUrl);
       var box = (img.closest && img.closest(".kbr-media-host, .kbp-diagram-host, .igl-media-box")) || img.parentNode;
-      var curAttr = img.getAttribute("src") || "";
       if (!bp && curAttr && curAttr !== BLANK && img.complete && img.naturalWidth > 0) {
         if (img.classList) { img.classList.remove("kb-img-loading"); img.classList.add("kb-img-loaded"); }
         if (box && box.classList) box.classList.remove("kb-fig-loading");
@@ -369,34 +372,34 @@
 
       var retries = 0, done = false, io = null;
       function markLoaded() {
-        if (done) return;
+        if (done || img._kbFigWired !== fullUrl) return;
         done = true;
-        if (io) { try { io.disconnect(); } catch (e) {} io = null; }
+        if (io) { try { io.disconnect(); } catch (e) {} io = null; img._kbIo = null; }
         if (box && box.classList) box.classList.remove("kb-fig-loading");
         if (img.classList) { img.classList.remove("kb-img-loading"); img.classList.add("kb-img-loaded"); }
       }
       function failFinal() {
-        if (done) return;
+        if (done || img._kbFigWired !== fullUrl) return;
         done = true;
-        if (io) { try { io.disconnect(); } catch (e) {} io = null; }
+        if (io) { try { io.disconnect(); } catch (e) {} io = null; img._kbIo = null; }
         img.setAttribute("data-smd-rm-state", "fail");
         removeFigureCard(img, container, opts);
       }
       function attemptGated() {
-        if (done || (img.isConnected === false)) return;
+        if (done || (img.isConnected === false) || img._kbFigWired !== fullUrl) return;
         if (img.getAttribute("src") !== BLANK) img.setAttribute("src", BLANK);
         img.setAttribute("data-kb-src", fullUrl);
         img.setAttribute("data-smd-rm", bp);
         img.setAttribute("data-smd-rm-state", "loading");
         loadGatedUrl(fullUrl, bp).then(function (resolvedUrl) {
-          if (done || (img.isConnected === false)) return;
+          if (done || (img.isConnected === false) || img._kbFigWired !== fullUrl) return;
           if (!resolvedUrl) return onFailure();
           img.setAttribute("data-smd-rm-state", "ok");
           img.setAttribute("src", resolvedUrl);
         }, onFailure);
       }
       function onFailure() {
-        if (done) return;
+        if (done || img._kbFigWired !== fullUrl) return;
         if (retries < 1) {
           retries++;
           if (bp) {
@@ -407,7 +410,7 @@
           var C = root.PREP_BANK_CLIENT;
           if (C && C.mediaFallback && C.mediaFallback(img)) return;
           root.setTimeout(function () {
-            if (done || (img.isConnected === false)) return;
+            if (done || (img.isConnected === false) || img._kbFigWired !== fullUrl) return;
             img.removeAttribute("src");
             img.setAttribute("src", fullUrl);
           }, 150);
@@ -415,12 +418,17 @@
         }
         failFinal();
       }
-      img.addEventListener("load", function () {
+      img._kbOnLoad = function () {
         var cur = img.getAttribute("src") || "";
         if (!cur || cur === BLANK) return;
         markLoaded();
-      });
-      img.addEventListener("error", onFailure);
+      };
+      img._kbOnError = onFailure;
+      if (!img._kbLoadBound && img.addEventListener) {
+        img._kbLoadBound = 1;
+        img.addEventListener("load", function () { if (img._kbOnLoad) img._kbOnLoad(); });
+        img.addEventListener("error", function () { if (img._kbOnError) img._kbOnError(); });
+      }
 
       if (bp) {
         if (img.getAttribute("src") !== BLANK) img.setAttribute("src", BLANK);
@@ -432,11 +440,13 @@
               if (entries[j].isIntersecting) {
                 try { io.disconnect(); } catch (e) {}
                 io = null;
+                img._kbIo = null;
                 attemptGated();
                 break;
               }
             }
           }, { rootMargin: "400px 0px" });
+          img._kbIo = io;
           io.observe(box || img);
         } else {
           attemptGated();

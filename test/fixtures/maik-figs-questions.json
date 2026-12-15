@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "45 hand-written clinician questions across all 10 specialties and 5 procedure animations (including natural paraphrases and symptom-led queries) to tune and evaluate MaiK figure HybridRAG (hit@2).",
+  "description": "50 hand-written clinician questions across all 11+ specialties and 5 procedure animations (including natural paraphrases, symptom-led queries, and imgbank6 premium topics) to tune and evaluate MaiK figure HybridRAG (hit@2).",
   "questions": [
     {
       "id": "q01",
@@ -53,7 +53,7 @@
     {
       "id": "q09",
       "q": "oval trunk rash with herald patch and christmas tree distribution",
-      "expected": ["rdf-derm-0084-p64"],
+      "expected": ["rdf-derm-0084-p64", "rdf-derm-0084-p64-v2"],
       "book": "dermatology"
     },
     {
@@ -65,7 +65,7 @@
     {
       "id": "q11",
       "q": "false negative syphilis screening test due to prozone effect",
-      "expected": ["rdf-derm-0478-p328", "rdf-derm-0479-p329"],
+      "expected": ["rdf-derm-0478-p328", "rdf-derm-0479-p329", "rdf-derm-0478-p328-v2", "rdf-derm-0479-p329-v2"],
       "book": "dermatology"
     },
     {
@@ -77,7 +77,7 @@
     {
       "id": "q13",
       "q": "cutaneous tuberculosis forms scrofuloderma and lupus vulgaris",
-      "expected": ["rdf-derm-0371-p271"],
+      "expected": ["rdf-derm-0371-p271", "rdf-derm-0371-p271-v2"],
       "book": "dermatology"
     },
     {
@@ -107,13 +107,13 @@
     {
       "id": "q18",
       "q": "frank breech fetal presentation attitude in utero",
-      "expected": ["rdf-obs-0312-p1038"],
+      "expected": ["rdf-obs-0312-p1038", "rdf-obs-0312-p1038-v2"],
       "book": "obstetrics"
     },
     {
       "id": "q19",
       "q": "fetal skull sutures fontanelles and biparietal diameter",
-      "expected": ["rdf-obs-0422-p1363"],
+      "expected": ["rdf-obs-0422-p1363", "rdf-obs-0422-p1363-v2"],
       "book": "obstetrics"
     },
     {
@@ -125,31 +125,31 @@
     {
       "id": "q21",
       "q": "placenta umbilical cord and cervix anatomy in situ",
-      "expected": ["rdf-obs-0001-p1"],
+      "expected": ["rdf-obs-0001-p1", "rdf-obs-0001-p1-v2"],
       "book": "obstetrics"
     },
     {
       "id": "q22",
       "q": "surgical steps of trabeculectomy scleral flap for glaucoma",
-      "expected": ["rdf-eye-0283-p726"],
+      "expected": ["rdf-eye-0283-p726", "rdf-eye-0283-p726-v2"],
       "book": "ophthalmology"
     },
     {
       "id": "q23",
       "q": "vertical double vision diplopia chart in fourth cranial nerve palsy",
-      "expected": ["rdf-eye-0407-p1023"],
+      "expected": ["rdf-eye-0407-p1023", "rdf-eye-0407-p1023-v2"],
       "book": "ophthalmology"
     },
     {
       "id": "q24",
       "q": "differential diagnosis of acute painful red eye with vision loss",
-      "expected": ["rdf-eye-0521-p1325"],
+      "expected": ["rdf-eye-0521-p1325", "rdf-eye-0521-p1325-v2"],
       "book": "ophthalmology"
     },
     {
       "id": "q25",
       "q": "corneal ulcer perforation with iris prolapse and peaked pupil",
-      "expected": ["rdf-eye-0179-p459"],
+      "expected": ["rdf-eye-0179-p459", "rdf-eye-0179-p459-v2"],
       "book": "ophthalmology"
     },
     {
@@ -191,7 +191,7 @@
     {
       "id": "q32",
       "q": "glomerular filtration barrier podocyte foot processes and basement membrane",
-      "expected": ["rdf-paed2-0697-p986"],
+      "expected": ["rdf-paed2-0697-p986", "rdf-paed2-0697-p986-v2"],
       "book": "paediatrics-v2"
     },
     {
@@ -271,6 +271,36 @@
       "q": "how to measure cardiac output by thermodilution with pulmonary artery catheter",
       "expected": ["rdf-proc-thermodilution_cardiac_output_3d"],
       "book": "procedures"
+    },
+    {
+      "id": "q46",
+      "q": "biplane Simpson method of discs for left ventricular ejection fraction",
+      "expected": ["rdf-cardiology-fig-0201"],
+      "book": "cardiology"
+    },
+    {
+      "id": "q47",
+      "q": "proton beam Bragg peak depth dose profile versus photon radiotherapy",
+      "expected": ["rdf-oncology-fig-0045"],
+      "book": "oncology"
+    },
+    {
+      "id": "q48",
+      "q": "Veress needle spring loaded blunt obturator mechanism during closed laparoscopic abdominal entry",
+      "expected": ["rdf-surgery-fig-0082"],
+      "book": "surgery"
+    },
+    {
+      "id": "q49",
+      "q": "physiologic and reversed paradoxical splitting of the second heart sound S2",
+      "expected": ["rdf-harrison-fig-0148"],
+      "book": "medicine"
+    },
+    {
+      "id": "q50",
+      "q": "mediastinal junction lines and stripes by axial level on chest radiograph",
+      "expected": ["rdf-radiology-fig-0040"],
+      "book": "radiology"
     }
   ],
   "negatives": [

@@ -1,6 +1,6 @@
 /* test/maik-figs.test.mjs — MaiK figure HybridRAG (kb/ai/maik-figs.js + tools/build-figs-vec.mjs).
  * Pins: flag gating (off -> null), BM25 reuse via maik-lite-rag.js, int8 dense scoring,
- * RRF fusion (k=60), relevance floor filtering, max-2 cap, and 45-question fixture evaluation. */
+ * RRF fusion (k=60), relevance floor filtering, max-2 cap, and 50-question fixture evaluation. */
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -64,6 +64,20 @@ test("BM25 reuses maik-lite-rag.js over title + fact + tags and applies BM_MIN f
   // Below floor -> empty array
   const missed = await F.search("Seldinger", { force: true, rag: RAG, data: sample, bmMin: 999 });
   assert.deepEqual(missed, []);
+
+  // Paired v1/v2 figures never occupy both slots and v2 is preferred over v1
+  const paired = [
+    { id: "rdf-dup-1", s: "/api/prep/bank/figs-redraw/a/dup-1.webp", t: "Seldinger vascular cannulation", c: "Guidewire central venous catheter placement.", a: "A", tg: ["seldinger", "guidewire"], sys: "Critical care", k: "diagram", ar: 1 },
+    { id: "rdf-dup-1-v2", s: "/api/prep/bank/figs-redraw/a/dup-1-v2.webp", t: "Seldinger vascular cannulation", c: "Guidewire central venous catheter placement.", a: "A", tg: ["seldinger", "guidewire"], sys: "Critical care", k: "diagram", ar: 1 },
+    { id: "rdf-other-2", s: "/api/prep/bank/figs-redraw/a/other-2.webp", t: "Central venous catheter anatomy", c: "Internal jugular vein Seldinger cannulation landmarks.", a: "B", tg: ["central venous catheter", "seldinger"], sys: "Critical care", k: "diagram", ar: 1 },
+    { id: "rdf-pad-1", s: "/api/prep/bank/figs-redraw/a/pad-1.webp", t: "Malaria life cycle", c: "Plasmodium sporozoite liver stage.", a: "C", tg: ["malaria"], sys: "Medicine", k: "diagram", ar: 1 },
+    { id: "rdf-pad-2", s: "/api/prep/bank/figs-redraw/a/pad-2.webp", t: "Retinal detachment", c: "Photoreceptor separation fundus exam.", a: "D", tg: ["retina"], sys: "Eye", k: "diagram", ar: 1 },
+    { id: "rdf-pad-3", s: "/api/prep/bank/figs-redraw/a/pad-3.webp", t: "Pneumothorax chest drain", c: "Pleural space decompression intercostal tube.", a: "E", tg: ["pneumothorax"], sys: "Respiratory", k: "diagram", ar: 1 }
+  ];
+  const deduped = await F.search("Seldinger guidewire central venous catheter", { force: true, rag: RAG, data: paired, bmMin: 1 });
+  assert.equal(deduped.length, 2);
+  assert.equal(deduped[0].id, "rdf-dup-1-v2");
+  assert.equal(deduped[1].id, "rdf-other-2");
 });
 
 test("RRF fusion (k=60) combines BM25 + dense, respects relevance floor, caps at 2", () => {
@@ -111,7 +125,7 @@ test("int8 dense vectors + hybrid search work when embedder is ready and degrade
   assert.equal(bmOnly[0].id, "rdf-b");
 });
 
-test("build-figs-vec helpers strip internal provenance and bundle data matches 2,145-figure bank (incl. 5 procedures)", () => {
+test("build-figs-vec helpers strip internal provenance and bundle data matches 4,598-figure bank (incl. 5 procedures)", () => {
   const compacted = compactFigure({
     id: "rdf-x", src: "/api/prep/bank/figs-redraw/x.webp", title: "T", caption: "C", alt: "A",
     tags: ["t1"], system: "Cardiology", kind: "diagram", w: 1600, h: 800,
@@ -124,10 +138,10 @@ test("build-figs-vec helpers strip internal provenance and bundle data matches 2
   const data = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-data.json", import.meta.url), "utf8"));
   const vecMeta = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-vec.json", import.meta.url), "utf8"));
   const vecBin = readFileSync(new URL("../kb/ai/maik-figs-vec.i8", import.meta.url));
-  assert.equal(data.items.length, 2145);
-  assert.equal(vecMeta.rows, 2145);
-  assert.equal(vecMeta.ids.length, 2145);
-  assert.equal(vecBin.byteLength, 2145 * 768);
+  assert.equal(data.items.length, 4598);
+  assert.equal(vecMeta.rows, 4598);
+  assert.equal(vecMeta.ids.length, 4598);
+  assert.equal(vecBin.byteLength, 4598 * 768);
   assert.equal(vecMeta.dims, 768);
   assert.equal(vecMeta.docPrefix, "title: none | text: ");
   assert.equal(vecMeta.queryPrefix, "task: search result | query: ");
@@ -144,13 +158,13 @@ test("build-figs-vec helpers strip internal provenance and bundle data matches 2
   }
 });
 
-test("45-question fixture (test/fixtures/maik-figs-questions.json) has valid schema and strong BM25 hit@2", async () => {
+test("50-question fixture (test/fixtures/maik-figs-questions.json) has valid schema and strong BM25 hit@2", async () => {
   const F = fresh();
   F.reset();
   const fixtures = JSON.parse(readFileSync(new URL("./fixtures/maik-figs-questions.json", import.meta.url), "utf8"));
   const data = JSON.parse(readFileSync(new URL("../kb/ai/maik-figs-data.json", import.meta.url), "utf8"));
   const idSet = new Set(data.items.map((x) => x.id));
-  assert.equal(fixtures.questions.length, 45);
+  assert.equal(fixtures.questions.length, 50);
   for (const item of fixtures.questions) {
     assert.ok(item.q && item.expected.length > 0, `invalid fixture ${item.id}`);
     for (const id of item.expected) assert.ok(idSet.has(id), `missing expected id ${id}`);
@@ -161,7 +175,7 @@ test("45-question fixture (test/fixtures/maik-figs-questions.json) has valid sch
     assert.ok(res.length <= 2);
     if (res.some((r) => item.expected.includes(r.id))) hits++;
   }
-  assert.ok(hits >= 39, `BM25 hit@2 expected >=39/45, got ${hits}/45`);
+  assert.ok(hits >= 44, `BM25 hit@2 expected >=44/50, got ${hits}/50`);
 });
 
 test("kb/ai/maik-figs.js uses ES5 syntax only (no let/const/arrow/class/template literals)", () => {

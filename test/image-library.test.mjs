@@ -381,7 +381,7 @@ import { listFiles as listRedrawFiles, putArgs as redrawPutArgs, BUCKET as REDRA
 
 test("builder: redrawn figures join the bank cleanly with no internal provenance leaked", () => {
   const src = JSON.parse(fs.readFileSync(new URL("../kb/imglib/redraw-figures.json", import.meta.url), "utf8"));
-  assert.equal(src.items.length, 2145);
+  assert.equal(src.items.length, 4598);
   let procCount = 0;
   for (const m of src.items) {
     assert.match(m.id, /^rdf-[a-z0-9_-]+$/);
@@ -402,7 +402,7 @@ test("builder: redrawn figures join the bank cleanly with no internal provenance
   assert.equal(procCount, 5);
   const d = data();
   const rf = Object.values(d.bySystem).flat().filter((e) => e.f === "Redrawn figures");
-  assert.equal(rf.length, 2145);
+  assert.equal(rf.length, 4598);
   const procs = rf.filter((e) => e.k === "Procedure");
   assert.equal(procs.length, 5);
   assert.equal(PURE.filterItems(rf, { kind: "Procedure" }).length, 5);
@@ -420,7 +420,7 @@ test("builder: redrawn figures join the bank cleanly with no internal provenance
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "imglib-rf-"));
   const sizes = writeIndex(dir, d);
   const ix = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
-  assert.equal(ix.baseTotal + 2145, ix.total);
+  assert.equal(ix.baseTotal + 4598, ix.total);
   for (const s of ix.systems) {
     assert.equal((s.baseCount || 0) + (s.redrawCount || 0), s.count);
     const baseItems = JSON.parse(fs.readFileSync(path.join(dir, s.slug + ".json"), "utf8")).items;

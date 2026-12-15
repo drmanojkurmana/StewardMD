@@ -3,7 +3,7 @@
  *   - MaiK answer strip (.maik-rfigs) renders thumbnail + fact text, loads local WebP, opens #smdImgLib viewer
  *   - PrepNucleus lesson (med-acs) renders linked figure (.pn-rfigs), loads local WebP, opens zoom viewer
  *   - CliniX pathway (copd) renders linked figure (.cx-redraw-fig)
- *   - Image Library shows base count (15,329) when off vs 17,474 when on
+ *   - Image Library shows base count (15,329) when off vs 19,927 when on
  *   - Image Library Procedure filter renders an animated procedure figure (800x450 WebP)
  *
  * USAGE: node test/run-redraw-figs-ui.mjs   (WEB_DIR=~/prep-data/imgbank/web)
@@ -403,6 +403,7 @@ try {
     // 2b. PrepNucleus lesson (med-acs step 6)
     const stepCounts = await openMedAcsLessonStep6(page);
     ok(stepCounts[5] >= 1, `${theme}: PrepNucleus med-acs step 6 shows linked figure (${JSON.stringify(stepCounts)})`);
+    await page.evaluate(() => { const f = document.querySelector("#smdPrep .pn-rfig"); if (f) f.scrollIntoView(); });
     await page.waitForFunction(() => {
       const img = document.querySelector("#smdPrep .pn-rfig-img");
       return !!(img && img.complete && img.naturalWidth > 100);
@@ -462,9 +463,9 @@ try {
     if (theme === "light") {
       await page.evaluate(() => SMD_IMGLIB.open());
       await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
-      await page.waitForFunction(() => /17,474/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
-      ok(await page.evaluate(() => /17,474/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
-        `${theme}: Image Library shows 17,474 total with flag ON`);
+      await page.waitForFunction(() => /19,927/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+      ok(await page.evaluate(() => /19,927/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
+        `${theme}: Image Library shows 19,927 total with flag ON`);
 
       // Image Library Procedure filter renders animated procedure figure
       await page.click('#smdImgLib .igl-sys[data-v="emergency-and-critical-care"]');
